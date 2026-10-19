@@ -1,5 +1,6 @@
 // Sidebar wiring. Inputs write through store.update(); one sync() pulls every control back from the scene,
 // so undo/redo, file open and pointer drags all refresh the panels the same way.
+import { LEVELS, onPerf, perf, setAuto, setLevel } from '../render/perf';
 import { lifeStages } from '../data/lifestages';
 import { rng } from '../art/paint';
 import { GRAIN_LOOK, SUBSTRATES, drawFishCard } from '../art/placeholder';
@@ -10,14 +11,15 @@ import { BACKDROPS } from '../render/backdrop';
 import { MAP_DIV, MAP_STEP, emitters, mapStepOf } from '../render/lighting';
 import { darkOf, darkStats } from '../render/lightShells';
 import { whyAnimal, type AnimalWhy } from '../scene/animalfit';
-import { CARE_NAME, FIT_LABEL, FIT_LIGHTS, FIT_PAR, fitCaption, whyNot, type FitLight } from '../scene/plantfit';
-import { VERDICT_TEXT, itemLights, tankSummary } from '../scene/lightcheck';
+import { EXPERTISE_NAME } from '../data/care';
+import { CARE_NAME, FIT_PAR, fitCaption, whyNot, type FitLight } from '../scene/plantfit';
+import { itemLights, tankSummary } from '../scene/lightcheck';
 import { EXP_MAX, EXP_MIN, FIXTURES, FIX_SPEC, MH_BULBS, TECHS, fitFixture, fixtureOf, mountOf, powerRange, lightOutCached, readout as lightReadout, techOf, techsFor, tubeLayout, tubeOf, TUBE_SP_MAX, bestPos, ledBarDepth, posMax, wattsOf, type Fixture } from '../scene/lightout';
 import { SpeciesPreview } from '../render/preview3d';
 import type { Viewer } from '../render/viewer';
 import { emptyScene, TANK_PRESETS } from '../scene/defaults';
 import { COMPS, DEFAULT_DENS, STYLE_GROUPS, STYLE_KIND, isLandStyle, EPIPHYTES, KINDS, perch, densName, LAYOUTS, LIBRARY, LIFT_SINK, clampItem, hasSpread, itemDims, makeItem, spreadMax, type Layer } from '../scene/items';
-import { handEdits, regenerate } from '../scene/starter';
+import { handEdits, randomStyle, regenerate, shuffleHard } from '../scene/starter';
 import { styleGround } from '../scene/scapeground';
 import { growthOf, isClump, isFloat, isPatch, type PlantType } from '../art/plants';
 import { clumpAuto } from '../render/plant3d';
@@ -41,6 +43,7 @@ import { BOWL_DEFAULT, BOWL_MAX, BOWL_MIN, PIE_DEFAULT, POLY_SIDES, SHAPES, bowM
 import { TABLE_MAX, tableOn, tableRange, wallGap } from '../scene/table';
 import type { BgFit, BgSide, CompId, Fish, GrowFeed, GrowMode, Item, ItemKind, LayoutId, LightTech, Scene, TableSettings, Tank, TankSetup, TankShape } from '../scene/types';
 import { FEED_NAMES, beginGrow, endGrow, setGrowTime, setPlantGrowth, timeChanges } from '../scene/growtime';
+import { syncBroods } from '../scene/propagate';
 import { GLASS_CHOICES, LIMITS, SceneError, parseScene } from '../scene/validate';
 import { deleteFromLib, listLib, loadFromLib, saveToLib } from '../scene/library';
 import { EXAMPLES, exampleScenes } from '../examples';
@@ -516,17 +519,24 @@ Cancel, then change the name, to keep both.`)) return;
   /** The species list shows only animals for this tank's water (2026-10-13): salt species in a saltwater tank, the rest
    *  (no `salt` flag) in a freshwater or dry one. */
   const findSpecies = (q: string, c?: Category) => searchSpecies(q, c).filter(sp => fitsWater(sp, S()));
-  /** "Show only tank-appropriate animals": null while off or until an expertise is chosen (the hint says so). */
+  /** What each care level asks of the keeper: rough, typical aquarium / vivarium practice, not a rule. */
+  const CARE_LEVEL: Record<1 | 2 | 3, string> = {
+    1: 'Hardy, forgiving animals that take small mistakes: a basic filter or a simple setup, a weekly water change of about a quarter, and 15 to 30 minutes of care a week.',
+    2: 'Animals that are fussier about temperature, water chemistry or food: stable, tested water, steady routines, a tuned or planted setup, and about an hour a week.',
+    3: 'Demanding or delicate animals: tight water parameters with frequent tests and changes, special foods, quarantine for new arrivals, and several hours a week plus a daily check.',
+  };
+  /** The care gates (Quick Setup): the box is shown while "Stock by care gates" is on; the list is grayed by them when its own box is ticked too. Null while off. */
   function animalGate(s: TankSetup): ((sp: Species) => AnimalWhy | null) | null {
-    const on = !!s.layout.gateAnimals, ex = s.layout.expertise, hint = $('gateAnimalsHint');
-    $<HTMLInputElement>('gateAnimals').checked = on; setVal('expertise', ex ? String(ex) : '');
-    hint.hidden = !on; hint.textContent = on && !ex ? 'Choose an expertise level above first, then this list can be filtered to what suits the tank.' : on ? 'Grayed: does not suit this tank, your expertise or the animals already in it. They can still be added.' : '';
-    if (!on || !ex) return null;
+    const stock = !!s.layout.gateStock, on = stock && !!s.layout.gateAnimals, ex = (s.layout.expertise ?? 1) as 1 | 2 | 3, hint = $('gateAnimalsHint');
+    $<HTMLInputElement>('gateStock').checked = stock; $('gateBox').hidden = !stock;
+    $<HTMLInputElement>('gateAnimals').checked = !!s.layout.gateAnimals; setVal('expertise', ex);
+    $('oExpertise').textContent = EXPERTISE_NAME[ex]; $('expertiseHint').textContent = CARE_LEVEL[ex];
+    hint.hidden = !on; hint.textContent = on ? 'Grayed in the list: does not suit this tank, the care level or the animals already in it. They can still be added.' : '';
+    if (!on) return null;
     const litres = volume(s.tank).litres, present = [...new Set(s.fish.map(f => f.species))].map(getSpecies).filter((x): x is Species => !!x);
     return sp => whyAnimal(sp, litres, ex, present);
   }
   $('gateAnimals').onchange = e => store.edit(s => { if ((e.target as HTMLInputElement).checked) s.layout.gateAnimals = true; else delete s.layout.gateAnimals; });
-  $('expertise').onchange = e => { const v = +(e.target as HTMLSelectElement).value; store.edit(s => { if (v) s.layout.expertise = v as 1 | 2 | 3; else delete s.layout.expertise; }); };
   function renderResults() {
     const salt = isSalt(S());
     for (const b of cats.children as HTMLCollectionOf<HTMLButtonElement>) {
@@ -923,6 +933,7 @@ Cancel, then change the name, to keep both.`)) return;
   $('lBeams').onchange = e => store.edit(s => { s.render.beams = (e.target as HTMLInputElement).checked; });
   $('lSlice').oninput = e => store.edit(s => { const v = +(e.target as HTMLInputElement).value; if (v > 0) s.light.mapSlice = v; else delete s.light.mapSlice; }, { coalesce: 'lSlice' });
   $('lShade').onchange = e => store.edit(s => { if ((e.target as HTMLInputElement).checked) s.light.mapShade = true; else delete s.light.mapShade; });
+  $('lOutcomes').onchange = e => store.edit(s => { if ((e.target as HTMLInputElement).checked) s.light.outcomes = true; else delete s.light.outcomes; });
   $('lShells').onchange = e => store.edit(s => { if ((e.target as HTMLInputElement).checked) s.light.mapShells = true; else delete s.light.mapShells; });
   $('lDark').oninput = e => store.edit(s => { const v = +(e.target as HTMLInputElement).value; s.light.mapDark = (s.light.mapUnit ?? 'par') === 'lux' ? v / 50 : v; }, { coalesce: 'lDark' });
   $('lStep').oninput = e => store.edit(s => { const v = +(e.target as HTMLInputElement).value; if ((s.light.mapUnit ?? 'par') === 'lux') s.light.mapStepLux = v; else s.light.mapStep = v; }, { coalesce: 'lStep' });
@@ -973,6 +984,11 @@ Cancel, then change the name, to keep both.`)) return;
   $<HTMLSelectElement>('edge').onchange = e => store.update(s => { for (const t of s.tanks) t.render.edge = (e.target as HTMLSelectElement).value as TankSetup['render']['edge']; });
   $('pop').oninput = e => store.update(s => { for (const t of s.tanks) t.render.pop = +(e.target as HTMLInputElement).value / 100; });
   $('gridOn').onchange = e => store.edit(s => { s.render.grid = (e.target as HTMLInputElement).checked; });
+  // Performance: a per-viewer preference too (render/perf.ts); the readout is the frame rate while the camera moves
+  { const sl = $('perf'), au = $('perfAuto');
+    const show = () => { (sl as HTMLInputElement).value = String(perf.level); au.checked = perf.auto; $('oPerf').textContent = LEVELS[perf.level].name;
+      $('perfFps').textContent = perf.fps == null ? '' : `${Math.round(perf.fps)} fps while moving`; };
+    sl.oninput = () => setLevel(+(sl as HTMLInputElement).value); au.onchange = () => setAuto(au.checked); onPerf(show); show(); }
   // viewpoint map: a per-viewer display preference (browser storage), not scene data
   // the map's own × and "⌖ Map" button do the same as the checkbox; the viewer places and shows one map per view
   const mapCb = $('mapOn'), applyMap = () => { $('mapShow').classList.toggle('off', mapCb.checked); viewer.invalidate(); };
@@ -1028,7 +1044,14 @@ Cancel, then change the name, to keep both.`)) return;
   // the picker (lane SS2): Bare tank, then Freshwater / biotopes / Marine / Terrarium groups; the marine styles show in a
   // saltwater tank only and the freshwater biotopes in a freshwater one (refreshed with the water type, below)
   const styleOpt = (k: LayoutId) => `<option value="${k}" title="${esc(LAYOUTS[k].hint)}">${esc(LAYOUTS[k].label)}</option>`;
-  $<HTMLSelectElement>('layout').innerHTML = styleOpt('none') + STYLE_GROUPS.map(g => `<optgroup label="${g.label}">${g.ids.map(styleOpt).join('')}</optgroup>`).join('');
+  /** "Any style": each Shuffle draws the style too, from the tank's own kind of water. A picker state only, not saved with the tank. */
+  let anyStyle = false;
+  const showStyle = (s: TankSetup) => {
+    setVal('layout', anyStyle ? 'any' : s.layout.id); // "Bare tank" says there is nothing in it, which stops being true once a piece is added by hand (G2, 2026-10-14)
+    $('layoutHint').textContent = anyStyle ? `Any style: each Shuffle draws a new style too${s.layout.id === 'none' ? '' : ` (now ${LAYOUTS[s.layout.id].label})`}.` : s.layout.id === 'none' && s.items.length ? 'A starter set replaces every piece; or add, move and remove pieces yourself.' : LAYOUTS[s.layout.id].hint;
+    ($('layoutShuffle') as HTMLButtonElement).disabled = s.layout.id === 'none' && !anyStyle;
+  };
+  $<HTMLSelectElement>('layout').innerHTML = '<option value="any" title="Every Shuffle draws a new style as well. Pick a style to keep the shuffles to it">Any style (random)</option>' + styleOpt('none') + STYLE_GROUPS.map(g => `<optgroup label="${g.label}">${g.ids.map(styleOpt).join('')}</optgroup>`).join('');
   $<HTMLSelectElement>('layoutComp').innerHTML = Object.entries(COMPS).map(([k, c]) => `<option value="${k}" title="${esc(c.hint)}">${esc(c.label)}</option>`).join('');
   // a starter set replaces every piece (undoable), and the animals when its animal stop is above None; the pieces are
   // then ordinary items
@@ -1038,7 +1061,7 @@ Cancel, then change the name, to keep both.`)) return;
   /** A redraw is complete (Nathan 2026-10-15): when it would throw away pieces or animals placed, moved or removed by
    *  hand, a warning asks first. Resolves true to go ahead; on "Keep my scape" `revert` puts the control back. */
   const warnDlg = $<HTMLDialogElement>('scapeWarn');
-  const okToReplace = (what: Layer | 'all', revert: () => void, ground = false) => new Promise<boolean>(done => {
+  const okToReplace = (what: Layer | 'all' | 'none', revert: () => void, ground = false) => new Promise<boolean>(done => {
     const lost = handEdits(S(), what, ground);
     if (!lost.length) { done(true); return; }
     const list = lost.length === 1 ? lost[0] : `${lost.slice(0, -1).join(', ')} and ${lost[lost.length - 1]}`;
@@ -1052,20 +1075,27 @@ Cancel, then change the name, to keep both.`)) return;
   const showDens = () => { const d = S().layout.dens ?? DEFAULT_DENS; for (const [k, inp, out] of DENS_IN) { setVal(inp, d[k]); $(out).textContent = stopName(k, d[k]); } };
   // leaving swamp brings back the level it lowered, unless the level was moved since (audit #13)
   let preSwamp = emptyScene().tanks[0].water.level;
+  /** Move the layout to style `to` with what goes with it: land for a swamp, the water off for a terrarium, tea water for blackwater. */
+  const applyStyle = (s: TankSetup, to: LayoutId) => {
+    const was = s.layout.id;
+    s.layout.id = to;
+    if ((s.layout.id === 'swamp' || s.layout.id === 'paludarium') && s.water.level > SWAMP_LEVEL) { preSwamp = s.water.level; setWaterLevel(s, SWAMP_LEVEL); } // land needs to stand out of the water
+    else if ((was === 'swamp' || was === 'paludarium') && s.layout.id !== 'swamp' && s.layout.id !== 'paludarium' && s.water.level === SWAMP_LEVEL) setWaterLevel(s, preSwamp);
+    // a terrarium starter (lane SS2) is dry: the water goes off, and comes back when a water style replaces it
+    if (isLandStyle(to)) s.water.on = false; else if (isLandStyle(was) && to !== 'none') s.water.on = true;
+    // blackwater tints the water tea; leaving it clears that tint again (a colour the user set is left alone)
+    if (to === 'blackwater') Object.assign(s.water, { color: BLACKWATER[0], opacity: BLACKWATER[1] });
+    else if (was === 'blackwater' && s.water.color === BLACKWATER[0] && s.water.opacity === BLACKWATER[1]) [s.water.color, s.water.opacity] = s.water.salt ? SALT_CLEAR : FRESH_CLEAR;
+  };
   $<HTMLSelectElement>('layout').onchange = async e => {
-    const to = (e.target as HTMLSelectElement).value as LayoutId;
+    const v = (e.target as HTMLSelectElement).value;
+    if (v === 'any') { anyStyle = true; showStyle(S()); status('Any style: each Shuffle now draws a new style too.'); return; }
+    anyStyle = false;
+    const to = v as LayoutId;
     if (!await okToReplace('all', () => setVal('layout', S().layout.id), to !== 'none')) return;
     store.selectItem(null); fishId0 = store.nextId();
     store.edit(s => {
-      const was = s.layout.id;
-      s.layout.id = to;
-      if ((s.layout.id === 'swamp' || s.layout.id === 'paludarium') && s.water.level > SWAMP_LEVEL) { preSwamp = s.water.level; setWaterLevel(s, SWAMP_LEVEL); } // land needs to stand out of the water
-      else if ((was === 'swamp' || was === 'paludarium') && s.layout.id !== 'swamp' && s.layout.id !== 'paludarium' && s.water.level === SWAMP_LEVEL) setWaterLevel(s, preSwamp);
-      // a terrarium starter (lane SS2) is dry: the water goes off, and comes back when a water style replaces it
-      if (isLandStyle(to)) s.water.on = false; else if (isLandStyle(was) && to !== 'none') s.water.on = true;
-      // blackwater tints the water tea; leaving it clears that tint again (a colour the user set is left alone)
-      if (to === 'blackwater') Object.assign(s.water, { color: BLACKWATER[0], opacity: BLACKWATER[1] });
-      else if (was === 'blackwater' && s.water.color === BLACKWATER[0] && s.water.opacity === BLACKWATER[1]) [s.water.color, s.water.opacity] = s.water.salt ? SALT_CLEAR : FRESH_CLEAR;
+      applyStyle(s, to);
       styleGround(s); // the style's own substrate and terrain (Quick aquascape setup); a bare tank keeps its ground
       replaced(s);
     });
@@ -1081,33 +1111,72 @@ Cancel, then change the name, to keep both.`)) return;
     store.edit(s => { if (to === 'any') delete s.layout.comp; else s.layout.comp = to; styleGround(s); regenerate(s, 'hard', 0); });
     status(`Composition: ${COMPS[to].label}. Ctrl+Z brings the previous pieces back.`);
   };
-  // Auto-populate by light and care (lane PG step 4): the plants are redrawn from only the kinds that fit
-  $<HTMLSelectElement>('layoutFit').innerHTML = '<option value="any">Any plants</option>' + FIT_LIGHTS.map(k => `<option value="${k}"></option>`).join('');
-  $<HTMLSelectElement>('layoutCare').innerHTML = (Object.keys(CARE_NAME) as GrowFeed[]).map(k => `<option value="${k}">${esc(CARE_NAME[k][0].toUpperCase() + CARE_NAME[k].slice(1))}</option>`).join('');
+  // Plant care (2026-10-16): light, CO2 + fertiliser and the effort they ask are one setting, since they move together in a
+  // real tank (more light needs more CO2 and feeding, which needs more trimming and testing). One slider: Any, then Low,
+  // Medium, High, which sets the light band the plants are drawn for (`layout.fit`) and the growth feed (`grow.feed`).
+  // The light is a band (a low-light plant fails in strong light); the effort only a ceiling.
+  const TIERS: (FitLight | null)[] = [null, 'low', 'medium', 'high'], TIER_FEED: Record<FitLight, GrowFeed> = { low: 'low', medium: 'ferts', high: 'co2' };
+  const TIER_NAME = ['Any', 'Low', 'Medium', 'High'];
+  const TIER_HINT: Record<'fresh' | 'reef', string[]> = {
+    fresh: ['Any plant the style draws, whatever it needs.',
+      'About 25 PAR, no CO2 and no fertiliser beyond root tabs: ferns, anubias, crypts, mosses. Easy to keep, about 15 minutes a week.',
+      'About 40 PAR, liquid fertiliser, CO2 optional: most stem plants and some carpets. About 30 minutes a week.',
+      'About 65 PAR, CO2 and daily dosing: demanding stems and carpets. Trimming two or three times a week, and algae punishes slips.'],
+    reef: ['Any coral the style draws, whatever it needs.',
+      'Soft corals, about 75 PAR: leathers, mushrooms, zoanthids. Basic dosing and weekly water changes.',
+      'LPS corals, about 110 PAR: stable alkalinity and calcium, and regular dosing.',
+      'SPS corals, about 250 PAR: tight parameters, daily dosing and testing, and a daily check.'] };
+  const tierOf = (s: TankSetup) => s.layout.fit ? TIERS.indexOf(s.layout.fit) : 0;
+  const showTier = (s: TankSetup) => { const i = tierOf(s); setVal('plantTier', i); $('oPlantTier').textContent = TIER_NAME[i]; $('plantTierHint').textContent = TIER_HINT[s.water.salt ? 'reef' : 'fresh'][i]; };
+  const tierEl = $<HTMLInputElement>('plantTier');
+  tierEl.oninput = () => { const i = +tierEl.value; $('oPlantTier').textContent = TIER_NAME[i]; $('plantTierHint').textContent = TIER_HINT[S().water.salt ? 'reef' : 'fresh'][i]; };
   const refit = async (revert: () => void, edit: (s: TankSetup) => void, msg: string) => {
     if (!await okToReplace('plant', revert)) return;
     store.selectItem(null); fishId0 = store.nextId();
     store.edit(s => { edit(s); regenerate(s, 'plant', fishId0); });
     status(msg + ' Ctrl+Z brings the previous plants back.');
   };
-  const showFit = () => { const s = S(); setVal('layoutFit', s.layout.fit ?? 'any'); setVal('layoutCare', s.grow.feed); };
-  $<HTMLSelectElement>('layoutFit').onchange = e => {
-    const v = (e.target as HTMLSelectElement).value;
-    refit(showFit, s => { if (v === 'any') delete s.layout.fit; else s.layout.fit = v as FitLight; }, v === 'any' ? 'Plants redrawn: any kind.' : 'Plants redrawn for the light and care.');
+  tierEl.onchange = () => {
+    const fit = TIERS[+tierEl.value];
+    refit(() => showTier(S()), s => { if (!fit) delete s.layout.fit; else { s.layout.fit = fit; s.grow.feed = TIER_FEED[fit]; s.layout.careSet = true; } }, fit ? `Plants redrawn for ${TIER_NAME[TIERS.indexOf(fit)].toLowerCase()} light and care.` : 'Plants redrawn: any kind.');
   };
-  $<HTMLSelectElement>('layoutCare').onchange = e => {
-    const v = (e.target as HTMLSelectElement).value as GrowFeed;
-    refit(showFit, s => { s.grow.feed = v; s.layout.careSet = true; }, `Care set to ${CARE_NAME[v]}.`);
-  };
-  // Quick aquascape setup (Nathan 2026-10-15): one Shuffle for the whole set, the substrate and terrain, rock and wood,
-  // and plants, at the same style, composition and densities; the animals stay (Animals has its own Shuffle). The
-  // Hardscape and Plants menus are for tweaking the pieces by hand afterwards.
+  // Quick aquascape setup (Nathan 2026-10-15): one Shuffle for the whole tank. The ticks say what it redraws; untick a part
+  // to lock it (2026-10-16) and keep shuffling the rest. The style gates everything it draws; "Any style" has no gate and
+  // draws the style too. Seeds pin what is locked: `tSeed` the substrate type, `gSeed` / `gFoc` its shape, `plantSeed` the
+  // plants, `animalSeed` the animals. The Hardscape and Plants menus are for tweaking the pieces by hand afterwards.
+  const tick = (id: string) => $<HTMLInputElement>(id).checked;
   $('layoutShuffle').onclick = async () => {
-    if (!await okToReplace('hard', () => {}, true)) return;
+    const t = tick('shufType'), g = tick('shufShape'), h = tick('shufHard'), p = tick('shufPlant'), a = tick('shufAnimal');
+    if (!(t || g || h || p || a)) { status('Tick at least one part to shuffle.'); return; }
+    if (S().layout.id === 'none' && !anyStyle) { status('Pick a style, or Any style, first.'); return; }
+    const stocked = (S().layout.dens ?? DEFAULT_DENS).animal > 0;
+    // a locked part is never touched; the redrawn ones ask first when a hand edit would be lost
+    const checks: (Layer | 'all')[] = h ? [a && stocked ? 'all' : 'hard'] : [];
+    if (!h && p) checks.push('plant');
+    if (!h && a && stocked) checks.push('animal');
+    if (!checks.length) checks.push('none' as 'all');
+    for (const [i, c] of checks.entries()) if (!await okToReplace(c, () => {}, (t || g) && i === 0)) return;
     const seed = 1 + Math.floor(Math.random() * 1e6);
-    store.selectItem(null);
-    store.edit(s => { s.layout.animalSeed ??= s.layout.seed; s.layout.seed = seed; delete s.layout.plantSeed; styleGround(s); regenerate(s, 'hard', 0); });
-    status('New substrate, hardscape and plants in the same style; the animals stayed. Ctrl+Z brings the previous ones back.');
+    store.selectItem(null); fishId0 = store.nextId();
+    store.edit(s => {
+      const L = s.layout, old = L.seed, gm = t && g ? 'both' : t ? 'type' : 'shape';
+      if (anyStyle) applyStyle(s, randomStyle(s, Math.random));
+      L.animalSeed ??= old;
+      if (t) L.tSeed = seed; else L.tSeed ??= L.gSeed ?? old;
+      if (h) {
+        if (g) { delete L.gSeed; delete L.gFoc; } else { L.gSeed ??= old; L.gFoc ??= old; }
+        if (p) { L.seed = seed; delete L.plantSeed; if (t || g) styleGround(s, gm); regenerate(s, 'hard', 0); }
+        else { shuffleHard(s, seed); if (t || g) styleGround(s, gm); }
+      } else {
+        if (g) L.gSeed = seed;
+        if (t || g) styleGround(s, gm);
+        if (p) { L.plantSeed = seed; regenerate(s, 'plant', 0); }
+      }
+      if (a) { L.animalSeed = seed; if ((L.dens ?? DEFAULT_DENS).animal > 0) regenerate(s, 'animal', fishId0); }
+    });
+    dropGoneFish();
+    const names = [t && 'substrate type', g && 'substrate shape', h && 'hardscape', p && 'plants', a && stocked && 'animals'].filter(Boolean).join(', ');
+    status(`${anyStyle ? `New style (${LAYOUTS[S().layout.id].label}) and ` : 'New '}${names}${a && !stocked ? '; Stocking is None, so no animals' : ''}${t && g && h && p && a ? '' : '; the unticked parts stayed'}. Ctrl+Z brings the previous ones back.`);
   };
   // Density sliders (lane SD): one in each of Hardscape, Plants and Animals, continuous from one piece (one animal) to
   // far too much (Nathan 2026-10-15). Dragging only names the level; the layer is redrawn once, on release (a slider
@@ -1130,6 +1199,24 @@ Cancel, then change the name, to keep both.`)) return;
           : v ? `Animals restocked (${stopName(k, v)} of 10), within a safe bioload. Ctrl+Z brings the previous ones back.` : 'Starter animals removed. Ctrl+Z brings them back.');
     };
   }
+
+  // Animals in Quick Setup: their own Shuffle, and the care gates. With "Stock by care gates" on, the stocking and its Shuffle
+  // keep to animals that suit the care level, the tank and each other; moving the level or the toggle restocks.
+  const restock = async (revert: () => void, edit: (s: TankSetup) => void, msg: string) => {
+    const stocked = (S().layout.dens ?? DEFAULT_DENS).animal > 0;
+    if (stocked && !await okToReplace('animal', revert)) return;
+    fishId0 = store.nextId();
+    store.edit(s => { edit(s); if ((s.layout.dens ?? DEFAULT_DENS).animal > 0) regenerate(s, 'animal', fishId0); });
+    dropGoneFish();
+    status(stocked ? `${msg} Ctrl+Z brings the previous animals back.` : msg);
+  };
+  $('gateStock').onchange = e => {
+    const on = (e.target as HTMLInputElement).checked;
+    restock(() => { $<HTMLInputElement>('gateStock').checked = !!S().layout.gateStock; }, s => { if (on) { s.layout.gateStock = true; s.layout.expertise ??= 1; } else delete s.layout.gateStock; }, on ? 'Stocking now keeps to animals that suit the care level.' : 'Care gates off: stocking is free again.');
+  };
+  const exEl = $<HTMLInputElement>('expertise');
+  exEl.oninput = () => { const v = +exEl.value as 1 | 2 | 3; $('oExpertise').textContent = EXPERTISE_NAME[v]; $('expertiseHint').textContent = CARE_LEVEL[v]; };
+  exEl.onchange = () => { const v = +exEl.value as 1 | 2 | 3; restock(() => setVal('expertise', S().layout.expertise ?? 1), s => { s.layout.expertise = v; }, `Care level ${EXPERTISE_NAME[v].toLowerCase()}.`); };
 
   // ---------- Aquascape items: library, selection ----------
   // stones, wood and caves under Hardscape; plants and corals under Plants (Nathan 2026-10-14)
@@ -1239,6 +1326,7 @@ Cancel, then change the name, to keep both.`)) return;
       // where each plant will be at its new growth (a grown clump near the glass is pushed in, onto other ground): not
       // built there yet = it waits for the worker, built first. At most one plant a frame is built here: without a
       // worker, or one that has waited 20 frames (the worker never holds a plant back for good)
+      syncBroods(s, t, feed); // (daughters born by this Time are plants too, from here on)
       const byId = new Map(s.items.map(it => [it.id, it])), next: Item[] = [];
       let here = worker ? 0 : 1;
       for (const c of timeChanges(s, t, feed)) {
@@ -1739,7 +1827,7 @@ Cancel, then change the name, to keep both.`)) return;
       $('wMisfit').textContent = `Not ${isSalt(s) ? 'saltwater' : 'freshwater'} animals: ${[...by].map(([nm, n]) => `${n} ${nm}`).join(', ')}.`;
       $('wMisfitDel').textContent = `Remove ${mis.length}`;
     }
-    const wk = `${isSalt(s)}|${s.layout.gateAnimals ? s.layout.expertise ?? 0 : 'off'}|${s.layout.gateAnimals ? Math.round(volume(s.tank).litres) + [...new Set(s.fish.map(f => f.species))].join() : ''}`; if (wk !== waterKind) { waterKind = wk; renderResults(); } // the species list follows the water
+    const wk = `${isSalt(s)}|${s.layout.gateStock ? 1 : 0}${s.layout.gateAnimals ? 1 : 0}${s.layout.expertise ?? 1}|${s.layout.gateStock && s.layout.gateAnimals ? Math.round(volume(s.tank).litres) + [...new Set(s.fish.map(f => f.species))].join() : ''}`; if (wk !== waterKind) { waterKind = wk; renderResults(); } // the species list follows the water
     setVal('wLevel', wa.level); setOut('oLevel', wa.level >= 1 ? 'Full' : `${fmt(waterY(A, wa.level))} high`);
     const cl = s.condition.level; setVal('cond', Math.round(cl * 100)); setOut('oCond', cl <= 0 ? 'Pristine' : cl < 0.35 ? 'A few weeks' : cl < 0.7 ? 'Overdue' : 'Neglected');
     setVal('wOpac', wa.opacity); setOut('oOpac', wa.opacity < 0.01 ? 'Clear' : Math.round(wa.opacity * 100) + '%'); setVal('wColor', wa.color);
@@ -1794,6 +1882,7 @@ Cancel, then change the name, to keep both.`)) return;
     const lo = watts ? lightOutCached(s) : null;
     $('lOut').textContent = lo ? lightReadout(lo) : 'Set Power to estimate the light (PAR and lux) at the substrate.'; $('lOut').hidden = l.type === 'flat';
     { const c = $('lCheck'), t = lo ? tankSummary(s) : null; c.hidden = !t; c.textContent = t ?? ''; }
+    $('lOutcomesRow').style.display = lo ? '' : 'none'; ($('lOutcomes') as HTMLInputElement).checked = !!l.outcomes;
     $('lBrightLab').textContent = watts ? 'Exposure' : 'Brightness';
     $('lBrightLab').parentElement!.style.display = l.type === 'flat' ? 'none' : ''; // no fixture: nothing to brighten
     $('lBrightLab').title = watts ? 'Like a camera: how bright the render looks for the light the fixture gives (x1/4 to x16; high washes out). The PAR and lux do not change' : '';
@@ -1836,15 +1925,11 @@ Cancel, then change the name, to keep both.`)) return;
     ($('split') as HTMLButtonElement).disabled = store.split;
     $('splitHint').textContent = store.split ? 'Two tanks is the most: Delete one on its tab to split again. Each view’s tab (top of the view) opens on hover: what differs, Download that tank on its own, or Delete it. Save and Download at the top keep both tanks together.' : 'Copy this tank into a second, independent one beside it, then change anything in either.';
     setVal('edge', s.render.edge); $('gridOn').checked = s.render.grid; setVal('pop', Math.round(s.render.pop * 100)); setOut('oPop', s.render.pop ? `${Math.round(s.render.pop * 100)} %` : 'off');
-    { const salt = !!s.water.salt, fs = $<HTMLSelectElement>('layoutFit'), fit = s.layout.fit;
-      [...fs.options].forEach(o => { if (o.value !== 'any') o.textContent = FIT_LABEL[o.value as FitLight][salt ? 'reef' : 'fresh']; });
-      setVal('layoutFit', fit ?? 'any'); setVal('layoutCare', s.grow.feed);
-      fs.disabled = s.layout.id === 'none'; ($('layoutCare') as HTMLSelectElement).disabled = s.layout.id === 'none' || s.grow.time > 0;
-      const n = $('fitNote'); n.hidden = !fit; if (fit) n.textContent = fitCaption(s.items, fit, s.grow.feed, salt, v => LIBRARY[v]?.label ?? v); }
+    { const fit = s.layout.fit;
+      showTier(s); ($('plantTier') as HTMLInputElement).disabled = s.layout.id === 'none' || s.grow.time > 0; $('plantTier').title = s.grow.time > 0 ? 'Needs Time (Growth) at 0: the care sets the growth feed' : '';
+      const n = $('fitNote'); n.hidden = !fit; if (fit) n.textContent = fitCaption(s.items, fit, s.grow.feed, !!s.water.salt, v => LIBRARY[v]?.label ?? v); }
     setVal('layoutComp', s.layout.comp ?? 'any'); ($('layoutComp') as HTMLSelectElement).disabled = s.layout.id === 'none';
-    setVal('layout', s.layout.id); // "Bare tank" says there is nothing in it, which stops being true once a piece is added by hand (G2, 2026-10-14)
-    $('layoutHint').textContent = s.layout.id === 'none' && s.items.length ? 'A starter set replaces every piece; or add, move and remove pieces yourself.' : LAYOUTS[s.layout.id].hint;
-    ($('layoutShuffle') as HTMLButtonElement).disabled = s.layout.id === 'none';
+    showStyle(s);
     const dn = s.layout.dens ?? DEFAULT_DENS;
     for (const [k, inp, out] of DENS_IN) { setVal(inp, dn[k]); setOut(out, stopName(k, dn[k])); ($(inp) as HTMLInputElement).disabled = s.layout.id === 'none'; }
     const nk = (k: ItemKind) => s.items.filter(q => q.kind === k).length;
@@ -1862,7 +1947,7 @@ Cancel, then change the name, to keep both.`)) return;
     if (it) {
       const v = LIBRARY[it.variant], [l, h, w] = itemDims(it);
       { const b = $('iLight'), lt = it.kind === 'plant' || it.kind === 'coral' ? itemLights(s)?.get(it.id) : undefined;
-        b.hidden = !lt; if (lt) { b.textContent = `Light here: ${Math.round(lt.par)} PAR, ${VERDICT_TEXT[lt.verdict]}`; b.dataset.verdict = lt.verdict; } }
+        b.hidden = !lt; if (lt) { const o = lt.outcome; b.textContent = `Light here: ${Math.round(lt.par)} PAR${o.state === 'thrive' ? ', fine' : `. ${o.text}`}`; b.dataset.verdict = o.state === 'struggle' ? (lt.verdict === 'bright' ? 'bright' : 'dim') : 'fine'; } }
       $('itemName').innerHTML = `${esc(v.label)} <i>${fmt(l)} × ${fmt(h)} high × ${fmt(w)}</i>`;
       $('iSizeLab').textContent = it.kind === 'plant' ? (isPatch(it.variant) ? 'Width' : 'Height') : it.variant === 'manzanita' ? 'Height' : it.kind === 'coral' ? 'Width' : 'Length';
       const probe = { ...it, size: 1e6 }; clampItem(probe, A);

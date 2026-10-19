@@ -3,11 +3,12 @@
 // from its own random stream (seed x layer), so redrawing one leaves the layers it does not feed exactly as they were.
 import { rng } from '../art/paint';
 import { getSpecies, type Species } from '../data/species';
-import { DEFAULT_DENS, EPIPHYTES, STYLES, clampItem, isLandStyle, isSwampy, layerOf, perch, starterItems, type Layer } from './items';
+import { DEFAULT_DENS, EPIPHYTES, STYLES, STYLE_KIND, clampItem, isLandStyle, isSwampy, layerOf, perch, starterItems, type Layer } from './items';
 import { volume } from './physics';
+import { whyAnimal } from './animalfit';
 import { groundEdited } from './scapeground';
 import { placeNew, randomPose, randomSize } from './scatter';
-import type { Fish, Item, TankSetup } from './types';
+import type { Fish, Item, LayoutId, TankSetup } from './types';
 
 /** Share of the tank's bioload cap each animal stop fills (None .. Full). Full stays under the cap. */
 export const ANIMAL_FILL = [0, 0.35, 0.6, 0.8, 0.9] as const;
@@ -64,6 +65,11 @@ export function starterAnimals(s: TankSetup, firstId: number): Fish[] {
   // shuffled, with a schooling or shoaling swimmer up front (one whose group fits the tank) so there is a group to
   // watch; the same order at every stop, so a fuller stop adds to the tank rather than swapping its species
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  if (s.layout.gateStock) { // stock by the care gates (Quick Setup): only animals that suit the care level, the tank and each other
+    const ex = s.layout.expertise ?? 1, litres = volume(T).litres, kept: Species[] = [];
+    for (const sp of pool) if (!whyAnimal(sp, litres, ex, kept)) kept.push(sp);
+    pool.splice(0, pool.length, ...kept);
+  }
   const cap = bioloadLitres(s) * ANIMAL_FILL[4];
   const lead = pool.findIndex(sp => sp.group && sp.zone !== 'bottom' && !isInvert(sp) && sp.habitat === 'water' && stocking(sp).start * litresFor(sp) <= cap);
   if (lead > 0) pool.unshift(...pool.splice(lead, 1));
@@ -110,6 +116,15 @@ export function regenerate(s: TankSetup, what: Layer | 'all', firstFishId: numbe
   if (what === 'animal' || (what === 'all' && (s.layout.dens ?? DEFAULT_DENS).animal > 0)) s.fish = starterAnimals(s, firstFishId);
 }
 
+/** A style drawn at random for "Any style" (Quick Setup): from the tank's own family, so a shuffle never turns a fish tank
+ *  into a terrarium or a freshwater tank into a reef; a different one from the current style when there is a choice. */
+export function randomStyle(s: TankSetup, roll: () => number): Exclude<LayoutId, 'none'> {
+  const cur = s.layout.id, land = !s.water.on || isLandStyle(cur) || isSwampy(cur), salt = !land && !!s.water.salt;
+  const ids = (Object.keys(STYLES) as Exclude<LayoutId, 'none'>[]).filter(id => land ? isLandStyle(id) || isSwampy(id) : salt ? STYLE_KIND[id] === 'salt' : STYLE_KIND[id] !== 'salt' && STYLE_KIND[id] !== 'land' && !isSwampy(id));
+  const pool = ids.filter(id => id !== cur);
+  return (pool.length ? pool : ids)[Math.floor(roll() * (pool.length || ids.length))];
+}
+
 /** The parts of an item a hand edit changes (a coral's lift is left out: the renderer seats it on the rock). */
 const pose = (it: Item) => [it.variant, Math.round(it.x), Math.round(it.depth), Math.round(it.size), it.yaw, it.pitch ?? 0, it.tilt ?? 0, it.kind === 'coral' ? 0 : Math.round(it.lift)].join();
 const sameItems = (a: Item[], b: Item[]) => a.length === b.length && a.map(pose).sort().join('|') === b.map(pose).sort().join('|');
@@ -121,14 +136,14 @@ const speciesCount = (fish: Fish[]) => fish.map(f => f.species + (f.sex ?? '')).
  * but warn first that it gets rid of the current scape). `ground`: the redraw restyles the substrate as well (the Quick
  * aquascape setup). Empty = nothing of the user's is lost; the caller just redraws.
  */
-export function handEdits(s: TankSetup, what: Layer | 'all', ground = false): ('substrate' | 'hardscape' | 'plants' | 'animals')[] {
+export function handEdits(s: TankSetup, what: Layer | 'all' | 'none', ground = false): ('substrate' | 'hardscape' | 'plants' | 'animals')[] {
   const out: ('substrate' | 'hardscape' | 'plants' | 'animals')[] = [], dens = s.layout.dens ?? DEFAULT_DENS;
   if (ground && groundEdited(s)) out.push('substrate'); // the quick setup redraws the ground too
   const hardNow = s.items.filter(it => layerOf(it) === 'hard'), plantNow = s.items.filter(it => layerOf(it) === 'plant');
   if (what === 'hard' || what === 'all') {
     if (!sameItems(hardNow, starterItems(s).filter(it => layerOf(it) === 'hard'))) out.push('hardscape');
   }
-  if (what !== 'animal') {
+  if (what !== 'animal' && what !== 'none') {
     if (!sameItems(plantNow, starterItems(s, hardNow).filter(it => layerOf(it) === 'plant'))) out.push('plants');
   }
   if ((what === 'animal' || (what === 'all' && dens.animal > 0)) && s.fish.length && speciesCount(s.fish) !== speciesCount(starterAnimals(s, 1))) out.push('animals');

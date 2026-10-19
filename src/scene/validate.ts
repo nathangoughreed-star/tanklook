@@ -232,6 +232,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       ...(l.mapStep != null ? { mapStep: Math.round(num(l.mapStep, 10, 5, 100) / 5) * 5 } : {}),
       ...(l.mapShells === true ? { mapShells: true } : {}),
       ...(l.mapShade === true ? { mapShade: true } : {}),
+      ...(l.outcomes === true ? { outcomes: true } : {}),
       ...(l.mapDark != null ? { mapDark: Math.round(num(l.mapDark, 30, 5, 100) / 5) * 5 } : {}),
       ...(l.mapSlice != null && Number(l.mapSlice) > 0 ? { mapSlice: Math.round(num(l.mapSlice, 0, 0, tankA.H)) } : {}),
       ...(l.mapStepLux != null ? { mapStepLux: Math.round(num(l.mapStepLux, 500, 250, 5000) / 250) * 250 } : {}),
@@ -258,7 +259,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       const stop = (v: unknown, k: keyof typeof old) => Math.round(num(v, old[k], k === 'animal' ? ANIMAL_RANGE[0] : DENS_RANGE[0], k === 'animal' ? ANIMAL_RANGE[1] : DENS_RANGE[1]) * 100) / 100; // continuous since 2026-10-15
       const own = (v: unknown) => typeof v === 'number' && Number.isFinite(v) ? { v: Math.round(num(v, seed, 1, 1e9)) } : null;
       const ps = own(lay.plantSeed), as = own(lay.animalSeed), comp = pick(lay.comp, COMP_IDS, 'any');
-      return { id: pick(lay.id, LAYOUT_IDS, d.layout.id), seed, ...(ps ? { plantSeed: ps.v } : {}), ...(as ? { animalSeed: as.v } : {}), dens: ld ? { hard: stop(ld.hard, 'hard'), plant: stop(ld.plant, 'plant'), animal: stop(ld.animal, 'animal') } : old, ...(comp !== 'any' ? { comp } : {}), ...(lay.ground === true ? { ground: true } : {}), ...(lay.fit === 'low' || lay.fit === 'medium' || lay.fit === 'high' ? { fit: lay.fit } : {}), ...(lay.careSet === true ? { careSet: true as const } : {}), ...(lay.gatePlants === true ? { gatePlants: true as const } : {}), ...(lay.expertise === 1 || lay.expertise === 2 || lay.expertise === 3 ? { expertise: lay.expertise } : {}), ...(lay.gateAnimals === true ? { gateAnimals: true as const } : {}) };
+      return { id: pick(lay.id, LAYOUT_IDS, d.layout.id), seed, ...(ps ? { plantSeed: ps.v } : {}), ...(as ? { animalSeed: as.v } : {}), ...(own(lay.gSeed) ? { gSeed: own(lay.gSeed)!.v } : {}), ...(own(lay.gFoc) ? { gFoc: own(lay.gFoc)!.v } : {}), ...(own(lay.tSeed) ? { tSeed: own(lay.tSeed)!.v } : {}), dens: ld ? { hard: stop(ld.hard, 'hard'), plant: stop(ld.plant, 'plant'), animal: stop(ld.animal, 'animal') } : old, ...(comp !== 'any' ? { comp } : {}), ...(lay.ground === true ? { ground: true } : {}), ...(lay.fit === 'low' || lay.fit === 'medium' || lay.fit === 'high' ? { fit: lay.fit } : {}), ...(lay.careSet === true ? { careSet: true as const } : {}), ...(lay.gatePlants === true ? { gatePlants: true as const } : {}), ...(lay.expertise === 1 || lay.expertise === 2 || lay.expertise === 3 ? { expertise: lay.expertise } : {}), ...(lay.gateAnimals === true ? { gateAnimals: true as const } : {}), ...(lay.gateStock === true ? { gateStock: true as const } : {}) };
     })(),
     water: {
       on: bool(wa.on, true), level: num(wa.level, d.water.level, ...LIMITS.level), opacity: num(wa.opacity, d.water.opacity, ...LIMITS.opacity),
@@ -347,10 +348,14 @@ function parseItems(raw: unknown[], T: Tank, warn: (m: string) => void, g: Groun
       ...(typeof o.stems === 'number' && Number.isFinite(o.stems) ? { stems: o.stems } : {}),
       ...(typeof o.dens === 'number' && Number.isFinite(o.dens) ? { dens: o.dens } : {}),
       ...(typeof o.growth === 'number' && Number.isFinite(o.growth) ? { growth: o.growth } : {}),
+      ...(v.kind === 'plant' && typeof o.parent === 'number' && Number.isInteger(o.parent) && o.parent > 0 && o.parent !== id ? { parent: o.parent } : {}),
       ...(v.kind === 'plant' && typeof o.planted === 'number' && Number.isFinite(o.planted) ? { planted: Math.round(clamp(o.planted, -GROW_RATE_MAX, 1) * 1000) / 1000 } : {}),
     };
     clampItem(it, T, g); out.push(it);
   }
+  // a parent that is gone (or never was) is just no parent
+  const ids = new Set(out.map(it => it.id));
+  for (const it of out) if (it.parent != null && !ids.has(it.parent)) delete it.parent;
   if (bad) warn(`${bad} unknown aquascape items were skipped.`);
   if (raw.length > MAX_ITEMS) warn(`Only the first ${MAX_ITEMS} aquascape items were loaded.`);
   return out;

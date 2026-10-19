@@ -3,14 +3,18 @@ export type PlantType = 'stem' | 'stemred' | 'grass' | 'sword' | 'fern' | 'anubi
   | 'buce' | 'rotala' | 'ludwigia' | 'balansae' | 'sagittaria' | 'ozelot' | 'moss'
   | 'redroot' | 'salvinia' | 'frogbit' | 'lettuce' | 'lotus'
   | 'pothos' | 'bromeliad' | 'tropfern' | 'fittonia' | 'sphagnum' | 'creeper'
-  | 'hairgrass' | 'hornwort' | 'anacharis';
+  | 'hairgrass' | 'hornwort' | 'anacharis'
+  | 'echeveria' | 'haworthia' | 'jade' | 'aloe' | 'burrotail' | 'barrel'
+  | 'sansevieria' | 'agave' | 'columnar';
 
 /** Height / width per plant type (sizes and footprints; the ratio of the old 2D cards). */
 export const PLANT_ASPECT: Record<PlantType, number> = { stem: 3.2, stemred: 3.2, grass: 3.6, sword: 1.1, fern: 1.3, anubias: 0.8, carpet: 0.32, crypt: 1,
   buce: 0.9, rotala: 3.6, ludwigia: 3, balansae: 3, sagittaria: 0.45, ozelot: 1.1, moss: 0.45,
   redroot: 0.35, salvinia: 0.25, frogbit: 0.4, lettuce: 0.45, lotus: 0.85,
   pothos: 1.3, bromeliad: 0.6, tropfern: 1, fittonia: 0.5, sphagnum: 0.35, creeper: 1.2,
-  hairgrass: 0.4, hornwort: 3, anacharis: 3.2 };
+  hairgrass: 0.4, hornwort: 3, anacharis: 3.2,
+  echeveria: 0.55, haworthia: 0.7, jade: 1.1, aloe: 1.1, burrotail: 0.5, barrel: 1,
+  sansevieria: 1.6, agave: 0.8, columnar: 2.4 };
 /** Plants that grow as a low patch (size = patch width, height = CARPET_H) rather than upright (size = height). */
 export const isCarpet = (v: string) => v === 'carpet';
 /** Plants that float at the water line (size = patch width; roots hang below; not drawn in a dry tank). */
@@ -65,6 +69,9 @@ export interface Leaf3D {
   /** A compound frond (lane T2): the blade is a thin rachis carrying `n` pairs of leaflets (`leaf`, its len a fraction
    *  of the frond's length), `ang` off the rachis toward the tip, rad; their length along the frond as `prof`. */
   pinnae?: { n: [number, number]; ang: number; prof: [number, number]; leaf: Leaf3D };
+  /** A fleshy leaf (lane CP, succulents): half its thickness over the blade's width at the middle; the upper side bulges up
+   *  and the underside down, meeting at the rim (absent = a flat sheet). */
+  thick?: number;
   /** Samples along the blade and across it (3 = a midrib, 5 = room for a cup or a ripple). */
   seg: [number, number];
 }
@@ -105,6 +112,8 @@ export interface Plant3D {
     follow?: number; wrap?: number };
   /** Stem plants: leaves per node, set round the stem (absent = a pair; lane T2: hornwort, anacharis). */
   whorl?: number;
+  /** Stem plants: stem radius as a fraction of the height (absent = 0.006; lane CP: a jade plant's thick trunk). */
+  stemK?: number;
   /** Stem plants: how far the stems lean out by the top, times the usual (lane T2: fittonia sprawls; absent = 1). */
   lean?: number;
   /** The most a plant's later growth lengthens its stems / leaves, times their length at the species' `size` (absent = no cap;
@@ -283,6 +292,45 @@ export const PLANT3D: Partial<Record<PlantType, Plant3D>> = {
     len: [14, 26], wid: 0.78, prof: [0.5, 0.55], rise: [1.15, 1.45], arch: 0.25, twist: 0.15, fold: 0.15, wave: [0, 0], pet: 0.18,
     cols: [['#2e5a24', '#4a7e36'], ['#34622a', '#52863c'], ['#2a5422', '#467a34']], under: '#5a7a46', seg: [5, 5] } },
 
+  // ---------- Succulents (lane CP, 2026-10-16): the arid starter's plants, drawn dry; slow, high light, hardly any care ----------
+  // Echeveria: a tight rosette of thick, spoon-shaped blue-grey leaves, the tips blushing pink; inner leaves stand up cupped
+  echeveria: { land: true, grow: { speed: 'slow', overflow: 'none', len: [30, 150], more: 3, prop: true }, cap: 1.5, sway: 0, form: 'rosette', n: [60, 80], crowns: [1, 1], spread: 0.03, stalk: '#7a8a72', leaf: {
+    len: [0.5, 1], wid: 0.6, prof: [1.2, 0.45], rise: [0.1, 1.1], arch: -0.05, twist: 0.05, fold: 0.3, thick: 0.4, wave: [0, 0], pet: 0,
+    cols: [['#6f8f86', '#9bb8ac'], ['#7a9a8e', '#a6c2b4'], ['#6a8a84', '#94b0a6']], under: '#86a498', tip: ['#c4687a', 0.22], seg: [8, 5] } },
+  // Haworthia (zebra type): a small rosette of stiff, pointed, dark leaves banded with white tubercles
+  haworthia: { land: true, grow: { speed: 'slow', overflow: 'none', len: [25, 110], more: 3, prop: true }, cap: 1.6, sway: 0, form: 'rosette', n: [14, 22], crowns: [1, 3], spread: 0.1, stalk: '#4a5a3a', leaf: {
+    len: [0.5, 0.95], wid: 0.4, prof: [0.6, 0.5], rise: [0.08, 0.75], arch: 0.2, twist: 0.05, fold: 0.15, thick: 0.5, wave: [0, 0], pet: 0,
+    cols: [['#26462a', '#46743c'], ['#2c4e2e', '#4c7a42']], under: '#4a6e3e', spots: { col: '#e8f0e0', n: [12, 24], r: 0.022 }, seg: [8, 5] } },
+  // Jade plant (Crassula ovata): a thick brown trunk branching into fat, glossy, oval leaves in pairs, red at the rims
+  jade: { land: true, grow: { speed: 'slow', overflow: 'none', len: [50, 420], more: 3, shoots: 1 }, sway: 0, form: 'stem', n: [2, 3], nodes: 7, lean: 0.8, stemK: 0.03, spread: 0.18, stalk: '#7a6a52', leaf: {
+    len: [0.14, 0.2], wid: 0.8, prof: [1, 0.5], rise: [0.8, 1.45], arch: 0.2, twist: 0.1, fold: 0.25, thick: 0.7, wave: [0, 0], pet: 0,
+    cols: [['#2e6a3a', '#58a060'], ['#34723e', '#62aa66'], ['#2a6236', '#4e9658']], under: '#4a8a52', tip: ['#b04a3e', 0.18], seg: [5, 5] } },
+  // Small aloe (Aloe vera type): thick, upright, spear-shaped grey-green leaves, flecked cream, a brown tip
+  aloe: { land: true, grow: { speed: 'slow', overflow: 'none', len: [40, 240], more: 3, prop: true }, cap: 1.5, sway: 0, form: 'rosette', n: [12, 18], crowns: [1, 1], spread: 0.04, stalk: '#5a7a52', leaf: {
+    len: [0.7, 1], wid: 0.17, prof: [0.6, 0.65], rise: [0.05, 0.85], arch: 0.3, twist: 0.1, fold: 0.5, thick: 0.55, wave: [0, 0], pet: 0,
+    cols: [['#4a7a56', '#74a47c'], ['#52825c', '#7aaa84']], under: '#5e8a62', tip: ['#7a6a4a', 0.08], spots: { col: '#d6e4cc', n: [6, 14], r: 0.02 }, seg: [10, 5] } },
+  // Burro's tail (Sedum morganianum): trailing stems packed with plump, pale blue-green teardrop leaves
+  burrotail: { land: true, grow: { speed: 'slow', overflow: 'trail', len: [50, 500], more: 2.5 }, sway: 0, form: 'vine', n: [4, 6], spread: 0.1, stalk: '#7a9a84',
+    vine: { climb: 0, node: 6, back: 0, fan: 1.3, thick: 3.2, wander: 0.2, follow: 0.8 }, leaf: {
+    len: [13, 18], wid: 0.7, prof: [0.8, 0.7], rise: [0.9, 1.4], arch: 0.1, twist: 0.2, fold: 0.5, thick: 0.9, wave: [0, 0], pet: 0,
+    cols: [['#6a9a84', '#98c4aa'], ['#74a48c', '#a0ccb2']], under: '#88b09a', seg: [3, 4] } },
+  // Barrel cactus (Echinocactus type): a squat ribbed ball of green with rows of pale spines
+  barrel: { land: true, grow: { speed: 'slow', overflow: 'none', len: [30, 150], more: 1.5, prop: true }, cap: 1.2, sway: 0, form: 'rosette', n: [14, 18], crowns: [1, 1], spread: 0.02, stalk: '#3a6a3a', leaf: {
+    len: [1, 1], wid: 0.7, prof: [0.5, 0.45], rise: [0.8, 1.2], arch: -1.8, twist: 0, fold: 0.1, thick: 0.8, wave: [0, 0], pet: 0,
+    cols: [['#2a5a34', '#42744a'], ['#2e6038', '#487a4e']], under: '#2a5a34', tip: ['#e8dcb0', 0.1], seg: [10, 5] } },
+
+  // Snake plant (Sansevieria / Dracaena trifasciata): stiff, upright, sword-shaped leaves, dark green banded, yellow rims
+  sansevieria: { land: true, grow: { speed: 'slow', overflow: 'none', len: [60, 420], more: 3, prop: true }, cap: 1.4, sway: 0, form: 'rosette', n: [7, 11], crowns: [1, 2], spread: 0.12, stalk: '#3a5a2e', leaf: {
+    len: [0.7, 1], wid: 0.16, prof: [0.7, 0.6], rise: [0.02, 0.28], arch: 0.1, twist: 0.25, fold: 0.15, thick: 0.45, wave: [0, 0], pet: 0,
+    cols: [['#7e8a3a', '#2e5a34'], ['#88903e', '#366238'], ['#747e36', '#2a5030']], under: '#3a6a3c', spots: { col: '#8aae7a', n: [14, 22], r: 0.05 }, seg: [12, 5] } },
+  // Agave (small, Agave americana / Parryi type): a tight rosette of thick, stiff, blue-grey spears with a dark tip
+  agave: { land: true, grow: { speed: 'slow', overflow: 'none', len: [40, 260], more: 3, prop: true }, cap: 1.4, sway: 0, form: 'rosette', n: [22, 32], crowns: [1, 1], spread: 0.03, stalk: '#6a8a7a', leaf: {
+    len: [0.6, 1], wid: 0.17, prof: [0.65, 0.6], rise: [0.08, 1.0], arch: 0.1, twist: 0.05, fold: 0.35, thick: 0.6, wave: [0, 0], pet: 0,
+    cols: [['#6a8a86', '#9ab4ae'], ['#72928c', '#a2bab2']], under: '#7a9a92', tip: ['#5a3a2a', 0.07], seg: [10, 5] } },
+  // Columnar cactus (Cereus type): a tall, ribbed, blue-green column with pale spines
+  columnar: { land: true, grow: { speed: 'slow', overflow: 'none', len: [60, 420], more: 1.5, prop: true }, cap: 1.2, sway: 0, form: 'rosette', n: [10, 12], crowns: [1, 1], spread: 0.02, stalk: '#3a6a4a', leaf: {
+    len: [1, 1], wid: 0.17, prof: [0.4, 0.4], rise: [0.12, 0.22], arch: -0.2, twist: 0, fold: 0.1, thick: 0.9, wave: [0, 0], pet: 0,
+    cols: [['#3a6a56', '#58907a'], ['#3e705a', '#5c9480']], under: '#3a6a56', tip: ['#e8dcb0', 0.06], seg: [12, 5] } },
   // ---------- Aquatic follow-ons (lane T2, roadmap section 6; Monte Carlo stays the existing carpet: Nathan 2026-10-14) ----------
   // Dwarf hairgrass (Eleocharis acicularis): dense tufts of needle-fine bright green blades on runners, a fine lawn
   hairgrass: { grow: { speed: 'medium', overflow: 'spread', len: [25, 140], more: 10 }, sway: 0.35, form: 'rosette', n: [320, 420], lawn: 2400, crowns: [9, 14], spread: 0.9, stalk: '#4a7a30', leaf: {
@@ -315,3 +363,55 @@ export function grownSize(type: PlantType, size: number, growth?: number) {
   if (growth == null) return size;
   return size * growthLen(type, growth) / growthLen(type, growthOf(type, size));
 }
+
+// ---------- Breeding (lane PR, 2026-10-16; scene/propagate.ts) ----------
+/**
+ * How a plant makes more plants as Time runs (design in research/plant-propagation.md). `runner`: a daughter crown on a
+ * thin runner `hop` mm away; `offset`: a pup beside the crown; `rhizome`: a new crown along the rhizome, kept on the wood
+ * or rock the parent sits on; `bulb`: a daughter bulb a little way off; `cuttings`: a side shoot that roots (stem plants,
+ * once tall); `float`: a new patch at the water line, beside the first (stops when the surface is covered); `mat`: no new
+ * plants, the patch just widens (`rate` = how many times wider by growth 1).
+ */
+export type BreedMode = 'runner' | 'offset' | 'rhizome' | 'mat' | 'float' | 'bulb' | 'cuttings';
+export interface Breed {
+  mode: BreedMode;
+  /** Daughters per unit of Time from a mature plant in a low-tech tank (feeding scales it like growth); for 'mat' the widening. */
+  rate: number;
+  /** Distance of a daughter from its parent, mm (min, max); floaters: as a fraction of the parent's patch width. */
+  hop: [number, number];
+  /** The most daughters one plant makes (absent = 10). */
+  cap?: number;
+  /** The parent's growth from which it breeds (absent = 0.3). */
+  from?: number;
+}
+export const BREED: Partial<Record<PlantType, Breed>> = {
+  sagittaria: { mode: 'runner', rate: 5, hop: [40, 150], cap: 12 },
+  grass: { mode: 'runner', rate: 4, hop: [60, 160], cap: 10 }, // vallisneria
+  hairgrass: { mode: 'runner', rate: 5, hop: [30, 90], cap: 12 },
+  sword: { mode: 'runner', rate: 1.5, hop: [150, 300], cap: 4, from: 0.5 },
+  ozelot: { mode: 'runner', rate: 1.5, hop: [120, 250], cap: 4, from: 0.5 },
+  crypt: { mode: 'offset', rate: 2.5, hop: [15, 80], cap: 8 },
+  balansae: { mode: 'offset', rate: 2, hop: [30, 120], cap: 8 },
+  bromeliad: { mode: 'offset', rate: 1.5, hop: [10, 60], cap: 4, from: 0.5 },
+  echeveria: { mode: 'offset', rate: 1.5, hop: [15, 60], cap: 5, from: 0.5 },
+  haworthia: { mode: 'offset', rate: 1.2, hop: [15, 50], cap: 5, from: 0.5 },
+  aloe: { mode: 'offset', rate: 1, hop: [20, 70], cap: 4, from: 0.5 },
+  barrel: { mode: 'offset', rate: 0.8, hop: [20, 60], cap: 3, from: 0.6 },
+  anubias: { mode: 'rhizome', rate: 1.5, hop: [20, 60], cap: 5 },
+  buce: { mode: 'rhizome', rate: 1.5, hop: [20, 60], cap: 5 },
+  fern: { mode: 'rhizome', rate: 1.5, hop: [20, 70], cap: 5 },
+  tropfern: { mode: 'rhizome', rate: 1.2, hop: [20, 70], cap: 4 },
+  lotus: { mode: 'bulb', rate: 1.5, hop: [100, 250], cap: 4, from: 0.5 },
+  stem: { mode: 'cuttings', rate: 2.5, hop: [30, 90], cap: 6, from: 0.7 },
+  stemred: { mode: 'cuttings', rate: 2.5, hop: [30, 90], cap: 6, from: 0.7 },
+  rotala: { mode: 'cuttings', rate: 3, hop: [30, 90], cap: 6, from: 0.7 },
+  ludwigia: { mode: 'cuttings', rate: 2, hop: [30, 90], cap: 6, from: 0.7 },
+  hornwort: { mode: 'cuttings', rate: 3, hop: [40, 120], cap: 6, from: 0.7 },
+  anacharis: { mode: 'cuttings', rate: 3, hop: [40, 120], cap: 6, from: 0.7 },
+  redroot: { mode: 'float', rate: 6, hop: [0.4, 0.9], cap: 8, from: 0.4 },
+  salvinia: { mode: 'float', rate: 7, hop: [0.4, 0.9], cap: 8, from: 0.4 },
+  frogbit: { mode: 'float', rate: 5, hop: [0.4, 0.9], cap: 8, from: 0.4 },
+  lettuce: { mode: 'float', rate: 4, hop: [0.4, 0.9], cap: 8, from: 0.4 },
+  moss: { mode: 'mat', rate: 2.2, hop: [0, 0] },
+  sphagnum: { mode: 'mat', rate: 2, hop: [0, 0] },
+};

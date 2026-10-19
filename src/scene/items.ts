@@ -32,6 +32,8 @@ export const LIBRARY: Record<string, Variant> = {
   tube: { kind: 'cave', label: 'Clay tube', hint: 'A terracotta spawning tube (plecos, cichlids).', size: 130, min: 40, max: 400 },
   coconut: { kind: 'cave', label: 'Coconut cave', hint: 'Half a coconut shell with a doorway.', size: 110, min: 50, max: 250 },
   halflog: { kind: 'cave', label: 'Half-log hide', hint: 'Half a hollow log, bark outside, open at both ends: a hide for frogs, geckos and other small animals.', size: 200, min: 60, max: 500 },
+  dish: { kind: 'cave', label: 'Water dish (ceramic)', hint: 'A shallow glazed bowl holding clear water: a drinking and soaking dish for reptiles, amphibians and small mammals. Size = width.', size: 120, min: 40, max: 400 },
+  stonedish: { kind: 'cave', label: 'Water dish (stone)', hint: 'A shallow bowl of grey stone holding clear water: a drinking dish or a feeding bowl. Size = width.', size: 120, min: 40, max: 400 },
   fern: { kind: 'plant', label: 'Java fern', hint: 'Grows on wood and rock.', size: 150, min: 30, max: 450 },
   anubias: { kind: 'plant', label: 'Anubias', hint: 'Grows on wood and rock.', size: 90, min: 25, max: 300 },
   sword: { kind: 'plant', label: 'Amazon sword', hint: 'A big rosette.', size: 250, min: 50, max: 600 },
@@ -60,6 +62,16 @@ export const LIBRARY: Record<string, Variant> = {
   sphagnum: { kind: 'plant', label: 'Sphagnum moss', hint: 'Terrarium: soft pale-green cushions; spread them over the ground or raise them onto wood.', size: 40, min: 15, max: 90 },
   creeper: { kind: 'plant', label: 'Creeping fig', hint: 'Terrarium: a flexible vine of small leaves that climbs flat up the back wall. Size = vine length.', size: 450, min: 60, max: 1400 },
   hairgrass: { kind: 'plant', label: 'Dwarf hairgrass', hint: 'Needle-fine tufts that spread on runners into a fine lawn.', size: 60, min: 25, max: 140 },
+  // succulents (lane CP): drought plants for the arid terrarium, slow growing
+  echeveria: { kind: 'plant', label: 'Echeveria', hint: 'Terrarium: a tight rosette of thick blue-grey leaves with pink tips. Slow; wants bright light and little water.', size: 90, min: 30, max: 220 },
+  haworthia: { kind: 'plant', label: 'Haworthia', hint: 'Terrarium: a small rosette of stiff dark leaves banded with white. Slow; takes less sun than most succulents.', size: 70, min: 25, max: 150 },
+  jade: { kind: 'plant', label: 'Jade plant', hint: 'Terrarium: a thick trunk with fat, glossy oval leaves. Slow; bright light, sparing water. Size = height.', size: 200, min: 50, max: 500 },
+  aloe: { kind: 'plant', label: 'Small aloe', hint: 'Terrarium: upright, fleshy grey-green spears flecked cream. Slow; bright light, sparing water.', size: 150, min: 40, max: 360 },
+  burrotail: { kind: 'plant', label: "Burro's tail", hint: 'Terrarium: trailing stems of plump blue-green leaves; raise it onto a rock or wood and let it hang. Size = stem length.', size: 220, min: 50, max: 600 },
+  barrel: { kind: 'plant', label: 'Barrel cactus', hint: 'Terrarium: a squat ribbed green ball with pale spines. Very slow; full sun, almost no water.', size: 90, min: 30, max: 240 },
+  sansevieria: { kind: 'plant', label: 'Snake plant', hint: 'Terrarium: stiff upright sword leaves, banded dark green with yellow rims. Very tough; tolerates dim light and dry soil.', size: 220, min: 50, max: 520 },
+  agave: { kind: 'plant', label: 'Agave', hint: 'Terrarium: a tight rosette of thick blue-grey spears. Slow; full sun, very little water.', size: 130, min: 40, max: 320 },
+  columnar: { kind: 'plant', label: 'Columnar cactus', hint: 'Terrarium: a tall ribbed blue-green column with pale spines. Very slow; full sun, almost no water. Size = height.', size: 220, min: 60, max: 520 },
   hornwort: { kind: 'plant', label: 'Hornwort', hint: 'Bushy stems of whorled needle leaves; fast, trails along the surface.', size: 300, min: 60, max: 900 },
   anacharis: { kind: 'plant', label: 'Anacharis', hint: 'Long stems densely set with whorls of small bright leaves; fast.', size: 300, min: 60, max: 900 },
   // corals (2026-10-14): size = width
@@ -151,7 +163,7 @@ export interface Limb { pts: V3[]; r0: number; r1: number; tone: number }
 /** Stone length, height and width (mm) for its variant and seed. */
 export function stoneDims(variant: string, seed: number, size: number): V3 {
   const r = rng(seed * 31 + 7);
-  const [h0, h1, w0, w1] = ({ river: [0.45, 0.65, 0.7, 0.85], seiryu: [0.9, 1.4, 0.55, 0.75], dragon: [0.55, 0.9, 0.6, 0.8], lava: [0.5, 0.8, 0.65, 0.85], slate: [0.12, 0.24, 0.5, 0.8], ledge: [0.2, 0.28, 0.55, 0.72], liverock: [0.5, 0.75, 0.6, 0.85] } as Record<string, number[]>)[variant] ?? [0.6, 0.6, 0.7, 0.7];
+  const [h0, h1, w0, w1] = ({ river: [0.45, 0.65, 0.7, 0.85], seiryu: [0.9, 1.4, 0.55, 0.75], dragon: [0.55, 0.9, 0.6, 0.8], lava: [0.5, 0.8, 0.65, 0.85], slate: [0.12, 0.24, 0.5, 0.8], ledge: [0.12, 0.5, 0.55, 0.72], liverock: [0.5, 0.75, 0.6, 0.85] } as Record<string, number[]>)[variant] ?? [0.6, 0.6, 0.7, 0.7];
   return [size, size * (h0 + r() * (h1 - h0)), size * (w0 + r() * (w1 - w0))];
 }
 
@@ -292,6 +304,7 @@ export function itemDims(it: Pick<Item, 'kind' | 'variant' | 'seed' | 'size' | '
   if (it.kind === 'plant') return isCarpet(it.variant) ? [s, CARPET_H, s] : isFloat(it.variant) ? ((w: number) => [w, s * PLANT_ASPECT[it.variant as PlantType], w])(it.spread ? floatWidth(it) : s) : ((w: number) => [w, s, w])(it.spread ? Math.max(it.spread, sw / PLANT_ASPECT[it.variant as PlantType]) : sw / PLANT_ASPECT[it.variant as PlantType]) as [number, number, number];
   if (it.kind === 'coral') return [s, s * ({ acropora: 0.6, montipora: 0.45, mushroom: 0.4, leather: 0.6, acrofine: 0.55, zoanthid: 0.3, hammer: 0.4, torch: 0.55, anemone: 0.4, montiplate: 0.35, seafan: 0.8, macroalgae: 0.55 } as Record<string, number>)[it.variant], s];
   if (it.kind === 'cave' && it.variant in SHELLS) return shellDims(it.variant, s);
+  if (it.kind === 'cave' && (it.variant === 'dish' || it.variant === 'stonedish')) return [s, 0.2 * s, s];
   if (it.kind === 'cave') return it.variant === 'arch' ? [s, 0.5 * s, 0.45 * s] : it.variant === 'tube' ? [s, 0.42 * s, 0.42 * s] : [s, 0.5 * s, s];
   if (it.variant in SHELLS) return shellDims(it.variant, s);
   if (it.variant === 'climb') { const b = limbBox(woodLimbs(it.variant, it.seed, s)); return [b[0], b[1], b[2]]; }
@@ -366,15 +379,21 @@ export function itemToTank(S: TankSetup, it: Item, p: V3) {
   return { x: it.x + p[0] * c + p[2] * s, depth: it.depth - (-p[0] * s + p[2] * c), y: groundHeight(S, S.tank, it.x, it.depth) + it.lift - itemSink(it) + p[1] };
 }
 
+/** Plants with broad leaves an animal can sit on, and how their area counts against the hardscape's tops in Shuffle. */
+const LEAFY: Readonly<Record<string, number>> = { crypt: 1, anubias: 0.6, lotus: 0.6, ozelot: 0.5, sagittaria: 0.4, buce: 0.3, sword: 0.3, fern: 0.3, balansae: 0.2 };
+const LEAF_SHARE = 0.5;
 /**
  * The tops of the solid pieces (stones, wood, caves) as somewhere a clinging animal can sit: their rough upward-facing
  * area (mm²) and a random spot on them in proportion to it, (x, depth) and an estimate of the height there. The renderer
  * finds the exact top under (x, depth); this only has to land on the piece. `perchK` weights the perches (climbing
  * branch, ledge) over their area: a tree frog's Shuffle favours them.
  */
-export function hardscape(S: TankSetup, pieces = S.items, perchK = 1) {
+export function hardscape(S: TankSetup, pieces = S.items, perchK = 1, leaves = false) {
   const parts: { area: number; spot: (r: () => number) => { x: number; depth: number; y: number } }[] = [];
   for (const it of pieces) {
+    // broad leaves (anubias, swords, ferns...) as somewhere to sit, when asked: a spot on the crown's spread at about half
+    // its height; the renderer finds the leaf there (none: the animal lands on the ground under it)
+    if (leaves && it.kind === 'plant' && it.variant in LEAFY) { parts.push(leafPart(S, it)); continue; }
     if (it.kind === 'plant' || it.kind === 'coral') continue; // no grazing on live coral (Nathan 2026-10-14)
     if (it.kind === 'wood' && isLimbWood(it.variant)) {
       for (const l of woodLimbs(it.variant, it.seed, it.size)) {
@@ -387,6 +406,12 @@ export function hardscape(S: TankSetup, pieces = S.items, perchK = 1) {
     const [l, h, w] = itemDims(it);
     parts.push({ area: l * w * 0.5 * (it.variant === 'ledge' ? perchK : 1), spot: r => itemToTank(S, it, [(r() - 0.5) * l * 0.4, h, (r() - 0.5) * w * 0.4]) });
   }
+  return pickFrom(parts);
+}
+export type Hardscape = ReturnType<typeof hardscape>;
+type SpotPart = { area: number; spot: (r: () => number) => { x: number; depth: number; y: number } };
+/** Spots in proportion to the parts' areas. */
+const pickFrom = (parts: SpotPart[]) => {
   const area = parts.reduce((a, p) => a + p.area, 0);
   return {
     area,
@@ -396,8 +421,40 @@ export function hardscape(S: TankSetup, pieces = S.items, perchK = 1) {
       return parts.length ? parts[parts.length - 1].spot(r) : null;
     },
   };
+};
+/** A broad-leaved plant as a part: a spot on its crown's spread at about half its height (the renderer finds the leaf). */
+function leafPart(S: TankSetup, it: Item): SpotPart {
+  const [l, h, w] = itemDims(it);
+  return { area: l * w * 0.35 * LEAF_SHARE * LEAFY[it.variant], spot: r => { const ang = r() * 2 * Math.PI, d = Math.sqrt(r()) * 0.35; return { x: it.x + Math.cos(ang) * d * l, depth: it.depth + Math.sin(ang) * d * w, y: groundHeight(S, S.tank, it.x, it.depth) + h * 0.45 }; } };
 }
-export type Hardscape = ReturnType<typeof hardscape>;
+/** Pieces with an underside to hang from: a ledge's, the roof of a cave, tube, hide or cork round, a cork slab. */
+/** How much of a piece's side area counts as somewhere to cling, against the floor and the tops. */
+const SIDE_SHARE = 0.6;
+const OVERHANGS: ReadonlySet<string> = new Set(['ledge', 'arch', 'tube', 'coconut', 'halflog', 'corkflat', 'corktube']);
+/**
+ * Somewhere a clinging animal can hang or cling to, as `hardscape` is somewhere to sit on: the broad leaves of the plants, the
+ * undersides of ledges and roofs, and the sides of every rock, piece of wood and cave. A spot is only a guess (x, depth, height); the renderer finds the underside nearest it,
+ * and the animal rests on the ground if there is none.
+ */
+export function underside(S: TankSetup, pieces = S.items) {
+  const parts: SpotPart[] = [];
+  for (const it of pieces) {
+    if (it.kind === 'plant') { if (it.variant in LEAFY) parts.push(leafPart(S, it)); continue; }
+    if (it.kind === 'coral') continue;
+    const [l, h, w] = itemDims(it);
+    if (OVERHANGS.has(it.variant)) parts.push({ area: l * w * 0.5, spot: r => itemToTank(S, it, [(r() - 0.5) * l * 0.5, it.variant === 'ledge' || it.variant === 'corkflat' ? 0 : h * 0.4, (r() - 0.5) * w * 0.5]) });
+    // the sides: a point just outside the piece at about its half height (the renderer looks sideways from there for the face)
+    if (it.kind === 'wood' && isLimbWood(it.variant)) {
+      for (const lb of woodLimbs(it.variant, it.seed, it.size)) {
+        const len = lb.pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - lb.pts[i][0], p[1] - lb.pts[i][1], p[2] - lb.pts[i][2]), 0);
+        parts.push({ area: len * (lb.r0 + lb.r1) * 2 * SIDE_SHARE, spot: r => { const t = 0.1 + r() * 0.8, p = itemToTank(S, it, along(lb.pts, t)), a = r() * 2 * Math.PI, o = 1.5 * (lb.r0 + (lb.r1 - lb.r0) * t) + 10; return { x: p.x + Math.cos(a) * o, depth: p.depth + Math.sin(a) * o, y: p.y }; } });
+      }
+      continue;
+    }
+    parts.push({ area: (l + w) * h * 0.4 * SIDE_SHARE, spot: r => { const a = r() * 2 * Math.PI; return itemToTank(S, it, [Math.cos(a) * l * 0.53, h * (0.2 + r() * 0.6), Math.sin(a) * w * 0.53]); } });
+  }
+  return pickFrom(parts);
+}
 
 /** Plants grown tied onto wood or rock rather than planted in the substrate (Nathan 2026-10-15: substrate, hardscape,
  *  then plants, some of them attached to the hardscape by type, then animals). */
@@ -447,7 +504,8 @@ export function starterStyle(seed: number, comp: CompId = 'any'): Style {
     side: () => [{ x: s(0.22) + j(), d: 0.6 + j(), k: 1 }, { x: s(0.45) + j(), d: 0.45 + j(), k: 0.35 + q() * 0.15 }],
     u: () => [{ x: 0.15 + j(), d: 0.62 + j(), k: 1 }, { x: 0.85 + j(), d: 0.62 + j(), k: 0.75 + q() * 0.2 }],
     v: () => [{ x: s(0.28) + j(), d: 0.52 + j(), k: 1 }, { x: s(0.73) + j(), d: 0.48 + j(), k: 0.55 + q() * 0.25 }],
-    scattered: (n = 3 + Math.floor(q() * 2)) => Array.from({ length: n }, (_, i) => ({ x: (i + 0.5 + (q() - 0.5) * 0.5) / n, d: 0.3 + q() * 0.45, k: 0.4 + q() * 0.35 })),
+    // groups zig-zag between the back and the front (not one row across the middle), so a deep or round tank fills
+    scattered: (n = 3 + Math.floor(q() * 2), flip = Math.floor(q() * 2)) => Array.from({ length: n }, (_, i) => ({ x: (i + 0.5 + (q() - 0.5) * 0.5) / n, d: ((i + flip) % 2 ? 0.72 : 0.28) + (q() - 0.5) * 0.14, k: 0.4 + q() * 0.35 })),
   }[comp]();
   const open = comp === 'side' ? s(0.8) : comp === 'u' ? 0.5 : comp === 'v' ? (foci[0].x + foci[1].x) / 2 : -1;
   return { ...st, classic: false, foci, open, comp };
@@ -556,7 +614,7 @@ export const STYLES: Record<Exclude<LayoutId, 'none'>, StyleSpec> = {
   frogs: { hard: [0.4, 2], plant: [0.4, 2.2], animals: ['treefrog', 'dartfrog'] },
   paludarium: { hard: [0.3, 2.5], plant: [0.5, 2.2], animals: ['dartfrog', 'treefrog', 'firetoad', 'firenewt', 'chili', 'ember', 'guppy', 'ramshorn'] },
   blackwater: { hard: [0.5, 2.2], plant: [0.3, 1.8], animals: ['cardinal', 'rummynose', 'harlequin', 'ember', 'angel', 'bolivianram', 'pandacory', 'bristlenose', 'kuhli', 'hatchet'] },
-  malawi: { hard: [0.5, 2], plant: [0.2, 1.4], animals: ['yellowlab', 'cockatoo', 'bristlenose', 'nerite'] },
+  malawi: { hard: [0.5, 2], plant: [0.2, 1.4], animals: ['yellowlab', 'peacock', 'demasoni', 'kadango', 'syno', 'nerite'] },
   stream: { hard: [0.4, 2], plant: [0.5, 2.2], animals: ['danio', 'whitecloud', 'tigerbarb', 'cherrybarb', 'chili', 'ember', 'kuhli', 'oto', 'amano', 'nerite'] },
   hillstream: { hard: [0.5, 2.2], plant: [0.3, 1.8], animals: ['hillstream', 'danio', 'whitecloud', 'oto', 'nerite', 'cherryshrimp'] },
   softreef: { hard: [0.4, 2], plant: [0.4, 2.2], animals: ['ocellaris', 'royalgramma', 'firefish', 'banggai', 'chromis', 'watchman', 'cleanershrimp', 'turbo', 'hermit'] },
@@ -1169,7 +1227,7 @@ export function starterItems(S: TankSetup, keepHard?: Item[]): Item[] {
     });
   } else if (id === 'arid') {
     // Leopard-gecko desert: a stack of rock ledges on the warm side to bask on, a hide at each end (warm and cool), a few
-    // lumps of rock and dry tufts; the plants are sparse stand-ins (there are no succulents in the library yet).
+    // lumps of rock and dry tufts; the plants are succulents (lane CP) and a few dry tufts.
     const F = designed ? DESIGNED_FOCI.arid! : st.foci, warm = F[0].x < 0.5 ? 1 : -1;
     layer('hard', () => {
       const f = F[0], base = clamp(Math.min(L * 0.3, D * 1.2), 90, 320) * (designed ? 1 : 0.85 + 0.25 * st.scale), mat = designed ? 'ledge' : 'ledge';
@@ -1186,8 +1244,13 @@ export function starterItems(S: TankSetup, keepHard?: Item[]): Item[] {
       if (dens > 0.5) put('corktube', L * (warm > 0 ? 0.82 : 0.18), D * 0.3, hide * 1.1, { yaw: Math.round((r() - 0.5) * 40) });
     });
     layer('plant', () => {
-      for (let i = 0, n = many(5); i < n; i++) put('hairgrass', L * (0.08 + r() * 0.84), D * (0.35 + r() * 0.55), clamp(H * 0.12, 40, 90) * (0.7 + r() * 0.6));
-      for (let i = 0, n = many(2); i < n; i++) plant('bromeliad', L * (0.1 + r() * 0.8), D * (0.55 + r() * 0.35), clamp(H * 0.13, 45, 100));
+      // succulents (lane CP): each kind with the height it reaches in a desert tank; a few dry hairgrass tufts between
+      const SUCC: [PlantType, number][] = [['echeveria', 0.17], ['haworthia', 0.12], ['aloe', 0.22], ['echeveria', 0.2], ['barrel', 0.16], ['burrotail', 0.2]];
+      for (let i = 0, n = many(6); i < n; i++) {
+        const [t, k] = SUCC[Math.floor(r() * SUCC.length)];
+        put(t, L * (0.08 + r() * 0.84), D * (0.3 + r() * 0.6), clamp(H * k, 40, 160) * (0.75 + r() * 0.5));
+      }
+      for (let i = 0, n = many(2); i < n; i++) put('hairgrass', L * (0.08 + r() * 0.84), D * (0.35 + r() * 0.55), clamp(H * 0.12, 40, 90) * (0.7 + r() * 0.6));
     });
   } else if (id === 'python') {
     // Ball python: bark floor, a hide at each end (warm side and cool side), a ledge to bask on under a branch, the rest

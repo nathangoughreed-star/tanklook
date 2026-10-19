@@ -82,9 +82,11 @@ export interface Fish {
  * Where a clinging animal sits: the substrate, the inside of the glass at (x, depth) on the outline, any pane or curved
  * shell (v8; before that the four rectangle panes 'front' | 'back' | 'left' | 'right', migrated to 'glass'), or the top
  * of a rock, piece of wood or cave ('hardscape'), or floating at the water surface ('top': African dwarf frog; its height
- * is the water line's, the stored y is ignored).
+
+ * is the water line's, the stored y is ignored), or hanging under a broad plant leaf ('under': snails, shrimp, otos; (x, depth) is
+ * the point under the leaf, y the height of its underside, the leaf nearest that height; the floor if none is there).
  */
-export type Surface = 'floor' | 'glass' | 'hardscape' | 'top';
+export type Surface = 'floor' | 'glass' | 'hardscape' | 'top' | 'under';
 
 export interface CameraSettings {
   dist: number; // eye to centre of the front glass, mm; identical for every tank
@@ -163,6 +165,8 @@ export interface LightSettings {
   mapShells?: boolean;
   /** Light map: count the aquascape's shade (floaters, canopy, hardscape); absent = the fixture only (an app preference, added 2026-10-16). */
   mapShade?: boolean;
+  /** Show expected plant outcomes (an app preference, added 2026-10-16): a plant that will struggle in this tank's light or care is drawn the way it would look (pale, leggy, small). Absent = every plant drawn healthy. */
+  outcomes?: boolean;
   /** Dark spots: the level below which the water counts as dark, PAR (lux: x 50); absent = 30. */
   mapDark?: number;
 }
@@ -217,7 +221,11 @@ export type CompId = 'any' | 'mound' | 'side' | 'u' | 'v' | 'scattered';
 export interface LayerDens { hard: number; plant: number; animal: number }
 /** `seed` draws the style and the hardscape (and a swamp's land); `plantSeed` / `animalSeed` draw the plants and the
  *  starter animals, so each menu's Shuffle redraws its own layer only (Nathan 2026-10-15). Absent = `seed`. */
-export interface LayoutSettings { id: LayoutId; seed: number; plantSeed?: number; animalSeed?: number; dens?: LayerDens; comp?: CompId;
+export interface LayoutSettings { id: LayoutId; seed: number; plantSeed?: number; animalSeed?: number;
+  /** The ground's own draws (Shuffle with parts locked, 2026-10-16): `gSeed` the substrate and terrain, `gFoc` where its hills stand (the groups' seed). Absent = `seed`. */
+  gSeed?: number; gFoc?: number;
+  /** The substrate's type and blend have their own draw, so Shuffle can keep the type while it reshapes the ground (and the reverse). Absent = `gSeed`, then `seed`. */
+  tSeed?: number; dens?: LayerDens; comp?: CompId;
   /** The substrate and terrain were drawn for this style by the Quick aquascape setup (scene/scapeground.ts). */
   ground?: boolean;
   /** Auto-populate by light (lane PG step 4, 2026-10-16): the starter set keeps only plants / corals that fit this light level and the tank's care (grow.feed). Absent = every plant the style draws. */
@@ -225,7 +233,7 @@ export interface LayoutSettings { id: LayoutId; seed: number; plantSeed?: number
   /** The owner picked a care level (Care menu), so gating can use it (lane AD, 2026-10-16). */
   careSet?: true;
   /** "Show only tank-appropriate" toggles in the Plants and Animals lists: unfit ones sink to the bottom, grayed, each with its reason. Advice only. */
-  gatePlants?: true; gateAnimals?: true;
+  gatePlants?: true; gateAnimals?: true; gateStock?: true;
   /** The keeper's expertise (1 beginner .. 3 expert), chosen in Animals; gating waits for it. */
   expertise?: 1 | 2 | 3 }
 
@@ -268,6 +276,12 @@ export interface Item {
   /** Plants, set by the tank's growth Time (scene/growtime.ts, lane GR3): the growth this plant had at Time 0, so
    *  moving Time back returns it exactly. Below 0 = put in after Time 0 (it shows as just planted until then). */
   planted?: number;
+  /** Plants that spread (lane PR, 2026-10-16, no version bump): the plant this one grew from (a runner's daughter, a pup, a
+   *  cutting). Only a note: it is a real plant that can be selected, moved and deleted on its own. Absent = planted. */
+  parent?: number;
+  /** A daughter shown in a Time preview (scene/propagate.ts): who and which (`<root id>/<n>/...`). Never saved: keeping
+   *  the preview drops it and the daughter stays as a plant. */
+  brood?: string;
 }
 
 /**

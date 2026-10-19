@@ -5,10 +5,11 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { rng } from '../art/paint';
-import { PLANT3D, growthOf, isCarpet, isFloat, isVine, type PlantType } from '../art/plants';
+import { BREED, PLANT3D, growthOf, isCarpet, isFloat, isVine, type PlantType } from '../art/plants';
 import { CARPET_W, SHELLS, itemDims, itemSink, seatHook, stoneDims, woodLimbs, type Limb } from '../scene/items';
-import { turnOut, type AnchorProbe } from '../scene/anchors';
+import { turnOut, type AnchorProbe, type V3 } from '../scene/anchors';
 import { lampHeight } from '../scene/lightout';
+import { struggleOf } from '../scene/lightcheck';
 import { D2R, waterY } from '../scene/physics';
 import { bowlDims, footprint, shapeOf } from '../scene/shape';
 import { clampGround, groundHeight, groundInsideBy } from '../scene/terrain';
@@ -56,7 +57,7 @@ export function clean(g: THREE.BufferGeometry, indexed: boolean) {
 // grain, pits and cracks on stone, grain, splits and knots on wood. Kinds: 1 river, 2 seiryu / arch, 3 dragon, 4 lava,
 // 5 slate, 6 bark (coordinates = along the limb, angle around, radius), 7 terracotta, 8 coconut, 9 end grain, 10 plain wood,
 // 11 hard coral (corallite dots), 12 soft coral tissue (polyp fuzz); the reef pieces (render/coral3d.ts) set their own.
-const GRIT_KIND: Record<string, number> = { river: 1, seiryu: 2, dragon: 3, lava: 4, slate: 5, ledge: 2, tube: 7, coconut: 8, arch: 2 };
+const GRIT_KIND: Record<string, number> = { river: 1, seiryu: 2, dragon: 3, lava: 4, slate: 5, ledge: 2, tube: 7, coconut: 8, arch: 2, dish: 7, stonedish: 2 };
 const gritOffset = (seed: number) => [0.6180339, 0.4142135, 0.7320508].map((k, i) => ((seed * k + i * 0.37) % 1) * 400);
 /** aGrit from the vertex positions (shifted per seed so no two pieces share a pattern); left alone if already set. */
 export function grit(g: THREE.BufferGeometry, kind: number, seed: number) {
@@ -107,16 +108,37 @@ function stoneShape(variant: string, seed: number, size: number) {
 }
 /** Slate: a slab with chipped edges and layered bands. */
 function slab(r: R, l: number, h: number, w: number, base: THREE.Color, level = false) {
-  const g = new THREE.BoxGeometry(1, 1, 1, 6, 3, 5), nz = waves(r), p = g.attributes.position, v = new THREE.Vector3();
+  const g = new THREE.BoxGeometry(1, 1, 1, level ? 12 : 6, level ? 6 : 3, level ? 10 : 5), nz = waves(r), p = g.attributes.position, v = new THREE.Vector3();
+  // a ledge (lane CP, Nathan 2026-10-16): each one draws how worn it is, wv (0 = fractured: flat facets, chipped rim, sharp
+  // corners; 1 = weathered: rolled corners and rim, smooth faces), how irregular it is, nv (0.05 = near a clean block), and
+  // how much its sides lean and swell, so no two ledges look alike. A ledge keeps a top flat enough to sit on.
+  const wv = level ? r() : 0, nv = level ? 0.05 + 0.2 * r() : 0.12, lk = level ? 0.1 + 0.35 * r() : 0;
+  const lean = level ? [(r() - 0.5) * lk, (r() - 0.5) * lk, (0.04 + r() * 0.2) * lk * 2, (r() - 0.5) * 0.1, (r() - 0.5) * 0.08] : [0, 0, 0, 0, 0];
+  const soft = level ? waves(r, 2) : () => 0, chip = level ? waves(r, 9) : () => 0, coarse = level ? waves(r, 3) : () => 0;
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
-    const e = nz(v.clone().multiplyScalar(3.2)), edge = Math.max(Math.abs(v.x), Math.abs(v.z)) * 2; // 1 at the rim
-    const x = v.x * (1 + 0.12 * e), z = v.z * (1 + 0.12 * nz(v.clone().addScalar(3).multiplyScalar(2.6)));
-    // a ledge keeps a level top to sit on (only its rim is worn)
-    const y = (v.y + 0.5) * (v.y > 0 ? (level ? 1 - 0.18 * Math.max(0, edge - 0.85) + 0.015 * e : 1 - 0.25 * Math.max(0, edge - 0.6) + 0.06 * e) : 1);
+    const e = nz(v.clone().multiplyScalar(3.2)), ax = Math.abs(v.x) * 2, az = Math.abs(v.z) * 2, edge = Math.max(ax, az); // 1 at the rim
+    const yy = v.y + 0.5, tp = level ? 1 - lean[2] * yy : 1, k = nv;
+    let x = v.x * tp * (1 + k * e) + lean[0] * yy * 0.5, z = v.z * tp * (1 + k * nz(v.clone().addScalar(3).multiplyScalar(2.6))) + lean[1] * yy * 0.5;
+    let y = yy * (v.y > 0 ? (level ? 1 + 0.04 * soft(v.clone().multiplyScalar(2)) + lean[3] * v.x + lean[4] * v.z : 1 - 0.25 * Math.max(0, edge - 0.6) + 0.06 * e) : 1);
+    if (level) {
+      const fr = 1 - wv, roll = Math.max(0, edge - 0.7) / 0.3, mid = Math.sin(Math.PI * Math.min(1, Math.max(0, yy)));
+      // fractured: a chipped, ragged rim
+      if (edge > 0.6 && fr > 0.05) {
+        const c = 0.07 * fr * (edge - 0.6) * (chip(v.clone().multiplyScalar(7)) + 0.6 * coarse(v.clone().multiplyScalar(2)));
+        x += v.x * c * 2; z += v.z * c * 2;
+        if (v.y > 0) y *= 1 - 0.3 * fr * Math.max(0, edge - 0.72) * (0.55 + 0.9 * Math.abs(chip(v.clone().multiplyScalar(5)))) + c * 0.6;
+      }
+      // weathered: the middle swells, the corners and the top rim roll over
+      const corner = ax * az;
+      x *= 1 + 0.06 * wv * mid; z *= 1 + 0.06 * wv * mid;
+      x *= 1 - 0.2 * wv * corner * corner * corner; z *= 1 - 0.2 * wv * corner * corner * corner;
+      if (v.y > 0) { const f = wv * roll * roll; x *= 1 - 0.1 * f; z *= 1 - 0.1 * f; y *= 1 - 0.12 * f; }
+    }
     p.setXYZ(i, x * l, y * h, z * w);
   }
-  const ng = clean(g, false) as THREE.BufferGeometry;
+  let ng = clean(g, false) as THREE.BufferGeometry;
+  if (level && wv > 0.5) { ng.deleteAttribute('normal'); ng.deleteAttribute('uv'); ng = mergeVertices(ng); } // smooth, worn faces
   ng.computeVertexNormals();
   return paint(ng, q => shade(base, 1 + 0.1 * Math.sin(q.y / h * 22 + q.x * 0.01) + 0.06 * Math.sin(q.x * 0.05 + q.z * 0.07)));
 }
@@ -248,7 +270,35 @@ function shellShape(variant: string, seed: number, size: number) {
 }
 
 // ---------- Caves ----------
+/** A shallow water / feeding dish, lathed: wall, rolled rim, floor, and a clear slightly blue water surface (a darker
+ *  ring at the wall where it climbs in a meniscus, a pale line at the rim of the water). Width = s, height 0.2 s. */
+function dishShape(variant: string, seed: number, s: number) {
+  const r = rng(seed * 5 + 3), stone = variant === 'stonedish', R = s / 2, H = 0.2 * s, wall = Math.max(1.6, 0.045 * s), nz = waves(r, 4);
+  const body = stone ? [C('#7d8084'), C('#9a9c9c')] : [C('#c9633c'), C('#e8e0cf')], inner = stone ? C('#8f9296') : C('#efe8d8'), glaze = stone ? C('#8c8f92') : C('#35607a');
+  const level = 0.84 * H, floorY = 0.1 * H, parts: THREE.BufferGeometry[] = [];
+  const lathe = (pts: [number, number][], col: (q: THREE.Vector3) => THREE.Color, flip: boolean) => {
+    let g: THREE.BufferGeometry = new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(q[0], q[1])), 48);
+    if (flip) g = inward(g); else g.computeVertexNormals();
+    return paint(clean(g, true), col);
+  };
+  const out: [number, number][] = [[0.001, 0], [R * 0.55, 0], [R * 0.8, 0.05 * H], [R * 0.96, 0.4 * H], [R, 0.9 * H], [R * 0.985, H]];
+  const rim: [number, number][] = [[R * 0.985, H], [R - wall * 0.5, H * 1.03], [R - wall, H]];
+  const inn: [number, number][] = [[R - wall, H], [R - wall * 1.6, 0.8 * H], [R * 0.78, 0.35 * H], [R * 0.5, floorY], [0.001, floorY]];
+  parts.push(lathe(out, q => shade(body[0].clone().lerp(body[1], stone ? 0.1 + 0.2 * nz(q.clone().multiplyScalar(0.05)) : Math.max(0, q.y / H - 0.7) * 3), 1 + 0.06 * nz(q.clone().multiplyScalar(0.08))), false));
+  parts.push(lathe(rim, () => shade(body[1], 0.95), false));
+  parts.push(lathe(inn, q => shade(stone ? inner : glaze.clone().lerp(inner, 0.35), q.y > level ? 1.15 : 0.85), true));
+  // the water: a flat disc, clear blue-green over the pale floor, brighter ring at the edge (the meniscus line)
+  const rw = R - wall * 1.6 - (H * 0.8 - level) / (0.8 * H - 0.35 * H) * (R - wall * 1.6 - R * 0.78) ;
+  const w = new THREE.CircleGeometry(rw, 48).rotateX(-Math.PI / 2).translate(0, level, 0);
+  const ring = new THREE.RingGeometry(rw * 0.965, rw, 48).rotateX(-Math.PI / 2).translate(0, level + 0.15, 0);
+  parts.push(paint(clean(w, true), q => C('#4a8fa8').lerp(C('#79b6c8'), Math.min(1, Math.hypot(q.x, q.z) / rw) ** 2 * 0.6).multiplyScalar(1 + 0.025 * nz(q.clone().multiplyScalar(0.12)))));
+  parts.push(paint(clean(ring, true), () => C('#b8dde8')));
+  // glaze and water are smooth (grit kind 0); a stone dish's own body takes the stone grain
+  parts.forEach((g, i) => grit(g, stone && i < 3 ? 2 : 0, seed));
+  return mergeGeometries(parts)!;
+}
 function caveShape(variant: string, seed: number, size: number) {
+  if (variant === 'dish' || variant === 'stonedish') return dishShape(variant, seed, size);
   const r = rng(seed * 7 + 11), s = size;
   if (variant === 'tube') {
     const rad = 0.21 * s, outer = C('#b0603a'), inner = C('#6a3a24'), nz = waves(r, 4);
@@ -526,7 +576,15 @@ function capMaterials(T: Tank): CapMats {
   };
   const cap = new THREE.MeshBasicMaterial({ vertexColors: true, clippingPlanes: planes, side: THREE.BackSide,
     stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc, stencilZFail: THREE.ZeroStencilOp, stencilZPass: THREE.ZeroStencilOp });
-  const pre = (sh: THREE.WebGLProgramParametersWithUniforms) => { patch(sh); look(sh); };
+  // the cap draws the piece's far-side back faces, whose vertex colours carry the light baked for THEIR normals (facets of the
+  // inside, so the cut face read as a hollow); the cap takes the albedo back out (aBake) and bakes in the light for its own
+  // flat face, the glass's outward normal (the same 0.42 + 0.72 (n.L) + 0.08 n.y as bakedShape, LIGHT in the room's frame)
+  const pre = (sh: THREE.WebGLProgramParametersWithUniforms) => {
+    patch(sh); look(sh);
+    sh.vertexShader = 'attribute float aBake;\nvarying float vBake;\n' + sh.vertexShader.replace('vGlassW = ', 'vBake = aBake; vGlassW = ');
+    sh.fragmentShader = 'varying float vBake;\n' + sh.fragmentShader.replace('#include <color_fragment>',
+      `#include <color_fragment>\n  { vec3 Lw = normalize(vec3(${LIGHT.x.toFixed(5)}, ${LIGHT.y.toFixed(5)}, ${LIGHT.z.toFixed(5)})); diffuseColor.rgb *= (0.42 + 0.72 * max(0.0, dot(aqCapN, Lw)) + 0.08 * aqCapN.y) / max(vBake, 0.05); }`);
+  };
   cap.onBeforeCompile = pre;
   cap.customProgramCacheKey = () => 'glass-cap';
   Object.assign(cap.userData, { keep: true, solid: true, pre, post: capShader });
@@ -616,13 +674,15 @@ function bakedShape(it: Item) {
   const src = solidShape(it), q = new THREE.Quaternion().setFromEuler(itemEuler(it)).invert();
   const L = LIGHT.clone().applyQuaternion(q), U = V(0, 1, 0).applyQuaternion(q);
   g = src.clone();
-  const n = g.attributes.normal, a = src.attributes.color, out = new Float32Array(n.count * 3), nn = new THREE.Vector3();
+  const n = g.attributes.normal, a = src.attributes.color, out = new Float32Array(n.count * 3), bake = new Float32Array(n.count), nn = new THREE.Vector3();
   for (let i = 0; i < n.count; i++) {
     nn.fromBufferAttribute(n, i);
     const k2 = 0.42 + 0.72 * Math.max(0, nn.dot(L)) + 0.08 * nn.dot(U);
+    bake[i] = k2;
     out[i * 3] = a.getX(i) * k2; out[i * 3 + 1] = a.getY(i) * k2; out[i * 3 + 2] = a.getZ(i) * k2;
   }
   g.setAttribute('color', new THREE.BufferAttribute(out, 3));
+  g.setAttribute('aBake', new THREE.BufferAttribute(bake, 1)); // the baked light's factor per vertex (the glass cap relights: capPasses)
   g.computeBoundingBox(); g.computeBoundingSphere();
   const pos = src.attributes.position, qt = q.clone().invert(), pv = new THREE.Vector3();
   let low0 = Infinity, low = Infinity;
@@ -665,6 +725,10 @@ function vineLimbs(S: TankSetup, T: Tank, it: Item, y: number, c: number, s: num
 /** What else an item's mesh depends on besides its own data (render/build.ts item key): for a vine, the wood it runs
  *  along (lane T2); '' for everything else. */
 export function itemDeps(S: TankSetup, it: Item) {
+  const st = S.light.outcomes && it.kind === 'plant' ? struggleBucket(S, it) : 0; // (a struggling plant is drawn pale and stretched: lane OC)
+  return (st ? `|S${st}` : '') + vineDeps(S, it);
+}
+function vineDeps(S: TankSetup, it: Item) {
   if (it.kind !== 'plant' || !isVine(it.variant) || it.pitch || it.tilt) return '';
   const y = groundHeight(S, S.tank, it.x, it.depth) + it.lift - itemSink(it), c = Math.cos(it.yaw * D2R), s = Math.sin(it.yaw * D2R), l = vineLimbs(S, S.tank, it, y, c, s);
   return l.length ? `|L${hashNums(l)}` : '';
@@ -857,6 +921,39 @@ function spotsFor(P: Want['P'], a: Float32Array, done: (q: Float32Array) => void
   slice();
 }
 
+/** Show expected plant outcomes (lane OC): how hard a plant struggles in this tank's light and care, in steps of 0.2 so a
+ *  light nudge does not rebuild every plant (0 = healthy). */
+const struggleBucket = (S: TankSetup, it: Item) => Math.round(struggleOf(S, it) * 5);
+const REDS = new Set(['stemred', 'rotala', 'ludwigia', 'redroot']), LEGGY = new Set(['stem', 'stemred', 'rotala', 'ludwigia', 'hornwort', 'anacharis', 'sagittaria', 'grass', 'balansae']);
+const tinted = new WeakMap<THREE.BufferAttribute | THREE.InterleavedBufferAttribute, Map<string, THREE.BufferAttribute>>();
+/** The colours of a plant that struggles (k 0-1): paler, yellower, the reds losing their red; shared per source colours. */
+function strugglingColors(c: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, k: number, red: boolean) {
+  const key = `${k}${red ? 'r' : ''}`;
+  let m = tinted.get(c);
+  if (!m) tinted.set(c, m = new Map());
+  let a = m.get(key);
+  if (a) return a;
+  const out = new Float32Array(c.count * 3), w = 0.55 * k;
+  for (let i = 0; i < c.count; i++) {
+    let r = c.getX(i), g = c.getY(i), b = c.getZ(i);
+    if (red) { r *= 1 - 0.4 * k; g *= 1 + 0.2 * k; }
+    const l = 0.3 * r + 0.59 * g + 0.11 * b;
+    out[i * 3] = r + (l * 1.15 + 0.05 - r) * w; out[i * 3 + 1] = g + (l * 1.15 + 0.04 - g) * w; out[i * 3 + 2] = b + (l * 0.6 - b) * w;
+  }
+  m.set(key, a = new THREE.BufferAttribute(out, 3));
+  return a;
+}
+/** g with its colours replaced (every other attribute and the growth data shared, so it costs one colour buffer per look). */
+function withColors(g: THREE.BufferGeometry, c: THREE.BufferAttribute) {
+  const t = new THREE.BufferGeometry();
+  for (const k of Object.keys(g.attributes)) t.setAttribute(k, g.attributes[k]);
+  t.setAttribute('color', c);
+  if (g.index) t.setIndex(g.index);
+  t.boundingBox = g.boundingBox; t.boundingSphere = g.boundingSphere;
+  Object.assign(t.userData, g.userData);
+  return t;
+}
+
 /** A bend that changes nothing (nothing reaches the water or the glass): remembered so it is not tried again. */
 const noBend = (ks: string) => { if (unbent.size > 4000) unbent.clear(); unbent.add(ks); };
 
@@ -887,9 +984,17 @@ export function itemMesh(S: TankSetup, T: Tank, it: Item): THREE.Mesh | null {
       if (plant3d.gpu) g = grownView(src, gr, () => shown.get(kr) ?? remember(shown, kr, revealPlant(from, gr), 80));
       else g = shownCpu.get(kr) ?? (() => { const v = revealPlant(src, gr); return v === src ? v : remember(shownCpu, kr, v, 80, dispose); })(); // (review switch: GR3's CPU reveal)
     }
+    // expected outcome (lane OC): a plant that will struggle here looks it: paler, and stems leggy and thin, the rest smaller
+    const st = S.light.outcomes ? struggleBucket(S, it) / 5 : 0;
+    if (st > 0 && g.attributes.color) g = withColors(g, strugglingColors(g.attributes.color, st, REDS.has(it.variant)));
     m = new THREE.Mesh(g, plantMaterial(T));
+    if (st > 0 && !isFloat(it.variant)) { const leggy = LEGGY.has(it.variant); m.scale.set(1 - (leggy ? 0.15 : 0.1) * st, 1 + (leggy ? 0.2 : -0.2) * st, 1 - (leggy ? 0.15 : 0.1) * st); }
     if (g.userData.cpu) m.raycast = plantRaycast;
     m.userData.plant = true;
+    // a mat (moss) spreads with Time: its patch widens past the size it was planted at, no new plants (lane PR)
+    const mat = BREED[it.variant as PlantType];
+    const g0 = growthOf(it.variant as PlantType, it.size);
+    if (mat?.mode === 'mat' && it.growth != null && gr > g0) { const k = 1 + (mat.rate - 1) * (gr - g0) / (1 - g0 || 1); m.scale.set(k * m.scale.x, m.scale.y, k * m.scale.z); }
   } else m = new THREE.Mesh(bakedShape(it), solidMaterial(T));
   m.position.set(it.x, it.kind === 'plant' && isFloat(it.variant) ? waterY(T, S.water.level) : y + (m.geometry.userData.rise ?? 0), -it.depth);
   m.rotation.copy(itemEuler(it));
@@ -917,6 +1022,76 @@ export function solidProbe(T: Tank, solids: THREE.Object3D[]): NonNullable<Ancho
       y: h.point.y, n: [n.x, n.y, -n.z], item: o.userData.item, local: [l.x, l.y, l.z],
       toTank: v => { const w = o.localToWorld(V(...v)); return [w.x, w.y, -w.z]; },
     };
+  };
+}
+
+/**
+ * The anchors' look straight down onto plant leaves (scene/anchors.ts `leaf`): the first leaf surface under (x, depth)
+ * whose normal points up at least `up` (its y component: 0.6 = a perch, 0.3 = steep enough for an animal that clings) and
+ * that sits at least `clear` mm above the ground there (the carpet and the crowns are the ground's).
+ * `plants` = the plant meshes (matrices up to date); they are raycast on what shows at their growth (plantRaycast).
+ */
+export function leafProbe(T: Tank, plants: THREE.Object3D[], ground: (x: number, depth: number) => number, clear = 8): NonNullable<AnchorProbe['leaf']> {
+  const rc = new THREE.Raycaster(), nm = new THREE.Matrix3();
+  return (x, depth, up) => {
+    rc.set(_o.set(x, T.H * 3 + 1000, -depth), PROBE_DOWN);
+    const g = ground(x, depth);
+    for (const h of rc.intersectObjects(plants, false)) {
+      if (!h.face || h.point.y < g + clear) continue;
+      const n = h.face.normal.clone().applyMatrix3(nm.getNormalMatrix(h.object.matrixWorld)).normalize();
+      if (n.y < 0) n.negate();
+      if (n.y >= up) return { y: h.point.y, n: [n.x, n.y, -n.z] };
+    }
+    return null;
+  };
+}
+
+/** How far sideways (mm) a clinger looks for a steep face to take, and the steepest that still counts (|normal.y|). */
+export const SIDE_REACH = 150;
+const SIDE_STEEP = 0.5, SIDE_RAYS = 16;
+/**
+ * The anchors' look for something to cling to (anchors `under`) from the point (x, y0, depth): straight up from the ground
+ * at what it can hang under (the plant `leaves`: one thin surface, so either face counts, turned to point down; the `solids`:
+ * only a true downward face, a ledge's or a roof's), facing down at least `up` (normal -y), clearing the ground by `clear` mm,
+ * the one nearest y0; and sideways in 16 directions at the steep faces (|normal.y| <= SIDE_STEEP; solids from outside only)
+ * within `reach` mm. The nearer of the two wins. Solids carry their piece's id; a side face carries where it is (`at`).
+ */
+export function underProbe(leaves: THREE.Object3D[], solids: THREE.Object3D[], ground: (x: number, depth: number) => number, clear = 8): NonNullable<AnchorProbe['under']> {
+  const rc = new THREE.Raycaster(), nm = new THREE.Matrix3(), UPV = V(0, 1, 0), dir = V(0, 0, 0);
+  const orient = (h: THREE.Intersection, thin: boolean, d: THREE.Vector3) => {
+    const n = h.face!.normal.clone().applyMatrix3(nm.getNormalMatrix(h.object.matrixWorld)).normalize();
+    if (thin ? n.dot(d) > 0 : false) n.negate();
+    return n;
+  };
+  return (x, depth, y0, up, reach = SIDE_REACH) => {
+    const g = ground(x, depth);
+    rc.set(_o.set(x, g + 1, -depth), UPV);
+    let best: { y: number; n: V3; item?: number; at?: V3 } | null = null;
+    for (const set of [leaves, solids]) for (const h of rc.intersectObjects(set, false)) {
+      if (!h.face || h.point.y < g + clear) continue;
+      const n = h.face.normal.clone().applyMatrix3(nm.getNormalMatrix(h.object.matrixWorld)).normalize();
+      if (set === leaves && n.y > 0) n.negate();
+      if (-n.y >= up && (!best || Math.abs(h.point.y - y0) < Math.abs(best.y - y0))) best = { y: h.point.y, n: [n.x, n.y, -n.z], ...(set === solids ? { item: h.object.userData.item } : {}) };
+    }
+    // sideways from the point itself: the nearest steep face; nearer than the underside's vertical gap, it wins
+    let gap = best ? Math.abs(best.y - y0) : Infinity, side: typeof best = null;
+    const o = new THREE.Vector3(x, y0, -depth);
+    rc.far = Math.min(reach, gap);
+    for (let k = 0; k < SIDE_RAYS; k++) {
+      const a = k / SIDE_RAYS * 2 * Math.PI;
+      rc.set(o, dir.set(Math.cos(a), 0, Math.sin(a)));
+      for (const set of [leaves, solids]) {
+        const h = rc.intersectObjects(set, false)[0];
+        if (!h || !h.face || h.point.y < g + clear || h.distance >= rc.far) continue;
+        const n = orient(h, set === leaves, dir);
+        if (set === solids && n.dot(dir) >= 0) continue; // from inside a solid: no face to cling to
+        if (Math.abs(n.y) > SIDE_STEEP) continue;
+        rc.far = h.distance;
+        side = { y: h.point.y, n: [n.x, n.y, -n.z], at: [h.point.x, h.point.y, -h.point.z], ...(set === solids ? { item: h.object.userData.item } : {}) };
+      }
+    }
+    rc.far = Infinity;
+    return side ?? best;
   };
 }
 

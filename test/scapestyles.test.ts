@@ -158,3 +158,51 @@ describe('Quick aquascape setup: the style draws its substrate and terrain too (
     expect(parseScene(JSON.parse(JSON.stringify(sc))).scene.tanks[0].layout.ground).toBe(true);
   });
 });
+
+describe('Quick Setup: shuffle with parts kept, ground relief, care-gated stocking (2026-10-16)', () => {
+  it('shuffleHard keeps the plants; a ground shuffle (gSeed) leaves the rocks alone and changes the ground', () => {
+    const s = setup('stones', 5, undefined, { hard: 3, plant: 3, animal: 0 }); s.items = starterItems(s);
+    const rocks = JSON.stringify(hard(s.items).map(it => [it.variant, it.x, it.depth]));
+    const g0 = JSON.stringify([s.substrate, s.terrain]);
+    s.layout.gSeed = 777; styleGround(s);
+    expect(JSON.stringify(hard(starterItems(s)).map(it => [it.variant, it.x, it.depth]))).toBe(rocks);
+    expect(JSON.stringify([s.substrate, s.terrain])).not.toBe(g0);
+    expect(groundEdited(s)).toBe(false);
+  });
+  it('ground relief varies from one seed to the next', () => {
+    const range = (seed: number) => { const s = setup('stones', seed); styleGround(s); const h = s.terrain.h; return Math.max(...h) - Math.min(...h); };
+    const r = [1, 2, 3, 4, 5, 6].map(range);
+    expect(Math.max(...r) - Math.min(...r)).toBeGreaterThan(10);
+  });
+  it('stocking by the care gates leaves out animals above the care level', async () => {
+    const { starterAnimals } = await import('../src/scene/starter');
+    const { CARE } = await import('../src/data/care');
+    for (let seed = 1; seed <= 12; seed++) {
+      const s = setup('planted', seed, undefined, { hard: 2, plant: 2, animal: 4 }); s.layout.gateStock = true; s.layout.expertise = 1;
+      for (const f of starterAnimals(s, 1)) expect(CARE[f.species]?.care ?? 1).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+describe('one Shuffle with locks: substrate type and shape drawn apart, Any style (2026-10-16)', () => {
+  it('a new type seed changes the substrate and leaves the shape; a new shape seed does the reverse', () => {
+    const s = setup('planted', 5); styleGround(s);
+    const shape = () => JSON.stringify([s.substrate.fl, s.substrate.fr, s.substrate.bl, s.substrate.br, s.terrain.h]);
+    const type0 = JSON.stringify([s.substrate.type, s.substrate.custom]), shape0 = shape();
+    const types = new Set<string>(), shapes = new Set<string>();
+    for (let seed = 1; seed <= 12; seed++) { s.layout.tSeed = seed; styleGround(s, 'type'); types.add(JSON.stringify([s.substrate.type, s.substrate.custom])); expect(shape()).toBe(shape0); }
+    expect(types.size).toBeGreaterThan(1);
+    const type1 = JSON.stringify([s.substrate.type, s.substrate.custom]);
+    for (let seed = 1; seed <= 12; seed++) { s.layout.gSeed = seed; styleGround(s, 'shape'); shapes.add(shape()); expect(JSON.stringify([s.substrate.type, s.substrate.custom])).toBe(type1); }
+    expect(shapes.size).toBeGreaterThan(1);
+    expect(type0).toBeTypeOf('string');
+  });
+  it('Any style draws from the tank\'s own kind: never a terrarium in a fish tank, nor a reef in fresh water', async () => {
+    const { randomStyle } = await import('../src/scene/starter');
+    const { isLandStyle, isSwampy, STYLE_KIND } = await import('../src/scene/items');
+    for (const [water, salt, check] of [[true, false, (id: LayoutId) => !isLandStyle(id) && !isSwampy(id) && STYLE_KIND[id] !== 'salt'], [true, true, (id: LayoutId) => STYLE_KIND[id] === 'salt'], [false, false, (id: LayoutId) => isLandStyle(id) || isSwampy(id)]] as const) {
+      const s = setup('none', 1); s.water.on = water; s.water.salt = salt;
+      for (let i = 0; i < 40; i++) { const id = randomStyle(s, Math.random); expect(check(id), `${water} ${salt} ${id}`).toBe(true); }
+    }
+  });
+});
