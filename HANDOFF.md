@@ -45,6 +45,23 @@ models on /review.html (and its drawImage error), TG leftovers (heater product p
 Gotcha: the dev server reads the build number at start-up; restart it after merging main and before pressing Record.
 
 ## Lane sections (current)
+## S228: Fine now, outgrows it in N months (2026-10-26, branch `s228`, worktree `.claude/worktrees/s228`, port 5931; Coordinator 9; NOT pushed)
+- **What:** young animals are judged at their size and stepped forward along their growth curves. A size that fits now but not grown reads
+  amber "⏱ for now, about N months", and the verdict names the first check that fails, with when and at what length. Design, Nathan's
+  answers, readings, screenshots: research/outgrows.md.
+- **Files:** new src/data/growth.ts (curves, FishBase K for 4 fish, `shareOf`, `youngLengths`), src/scene/outgrows.ts (`firstFail`, the
+  one stepping function), src/scene/growcheck.ts (the editor's fish growth line); changed tankMin.ts (`scaleMin`, a juvenile's lines),
+  animalfit.ts (`preyRisk` lengths, `AnimalEnv.tl`), territory.ts (compatRisks passes lengths), herpcheck.ts (`herpRooms` / `herpShort`;
+  its "should last" loop is now `firstFail`), tankfit.ts (`AnimalCount.tl` honoured for females, land animals judged dry with terrariums,
+  herp floor and height fails, `Fit.short`), lifestages.ts (fish stages from 100 mm), ui/stockPlanLogic.ts (`Pk.tl`, `Plan.later`,
+  `laterOf` / `laterLine`, `preyLater`), ui/stockPlan.ts (Size now buttons, amber rows and verdict), ui/panels.ts (one-line hook: Animal
+  checks also shows growthCheck), style.css; test/outgrows.test.ts; test/tankfit.test.ts (two expectations: land animals now get a tank).
+- **Moved numbers:** only the 9 land herps (tankFor, steps, builds: they now get sizes) and fire toad x50 (now also floor);
+  starters / examples / sumps 0. research/outgrows/moved-numbers-s228.txt. The calibration locks (v1-3a and v4 tables) pass unchanged,
+  so no retable.
+- **Open:** survey module E is a draft (research/calib/v4/module-e-draft.json), for the calibration lane once calib-v4-notes is merged;
+  24 big fish use a class-default growth rate (est).
+
 ## S224: Tank library, Petco's rimless Imagitarium line (2026-10-26, branch `s223`, worktree `.claude/worktrees/s223`; Coordinator 9; S223 was the audit)
 - Added as variants (rimless, Imagitarium (Petco), retailer Petco, checked 2026-10-26; price_usd = the 50 % sale price, regular_usd = list): Open-Glass Rimless 2.5 / 5.5 / 10 gal (under g2_5, g5_5, g10), Open-Glass Frameless Cube 3 / 6 gal (g3c, g6c), Frameless Cube 14 / 35 and Frameless Shallow 6.8 / 13.3 / 28 (new bases below). Kits (price_kind 'kit', plain variants: no `kit` record, they run on ordinary gear): Frameless Freshwater Kit 6.8 gal (under g6c), Shallow Glass Shrimp & Aquatic Plants 6.8 (shallow 6.8), Glass Shrimp & Aquatic Plants 5 gal (g5; the page does not say frameless, the photo shows no rim). The 38 gal shallow (SKU 3966880) is off Petco's site: not added.
 - **Picks or preloads (Nathan 2026-10-26: preloads only):** a size with no generic entry gets a base named for the product, so the engine never picks it (its candidates are names matching /^[\d.]+ (gal|ft)/): `n_imagitarium_cube_14`, `n_imagitarium_cube_35`, `n_imagitarium_shallow_6_8`, `n_imagitarium_shallow_13_3`, `n_imagitarium_shallow_28` ('Imagitarium Frameless Cube 14', ...). Glass on the new bases follows the catalogue's height rule (5 / 6 / 8 mm); Petco lists none except the 5.5 (6 mm, Q&A).

@@ -16,6 +16,8 @@ import { volume } from './physics';
 import { countsAgainstWater, isOver, stockingOf } from './stocking';
 import { MIN_SLACK_PCT } from './animalfit';
 import { minDataOf, tankMinimum } from './tankMin';
+import { herpRooms, herpShort } from './herpcheck';
+import { HERP } from '../data/herpstock';
 import { applyPreset, optionCost, PRESETS, ROOM_C, rowsFor, sumpOffered, tempFit, withChoice } from './tech';
 import type { Fish, TankSetup, Units } from './types';
 
@@ -32,6 +34,13 @@ export interface Needs {
   /** salt water needed */
   salt: boolean;
 }
+
+/** Animals with a herp rule (data/herpstock.ts): their floor and height by stage are part of the fit (S228). */
+/** Animals the tank list can judge: some in the water, or land animals with a herp rule. */
+const kept = (animals: AnimalCount[]) => wet(animals).length > 0 || landOnly(animals);
+const herps = (animals: AnimalCount[]) => animals.filter(a => { const sp = getSpecies(a.species); return sp && a.n > 0 && HERP[sp.sci]; });
+/** Land animals only (no animal in the water, a herp among them): judged in a dry enclosure (S228: the planner lists sizes for them). */
+export const landOnly = (animals: AnimalCount[]) => !wet(animals).length && herps(animals).length > 0;
 
 function wet(animals: AnimalCount[]) {
   return animals.flatMap(a => { const sp = getSpecies(a.species); return sp && a.n > 0 && countsAgainstWater(sp) ? [{ sp, n: a.n, tl: a.tl ?? sp.tl }] : []; });
@@ -53,6 +62,12 @@ const CANDIDATES = TANK_MODELS.filter(m => !m.terrarium && (m.shape ?? 'rect') =
   .map(m => { const T = tankFromModel(m); return { m, T, litres: volume(T).litres }; })
   .sort((a, b) => a.litres - b.litres || a.m.id.localeCompare(b.m.id));
 type Candidate = (typeof CANDIDATES)[number];
+/** For land animals: the same generic sizes (a 10 gal or a 40 breeder is a common terrarium) and the catalogue's terrariums; the list
+ *  smallest first, the smallest that holds them looked for among the generic sizes first (a 20 long, not one maker's 20 gal terrarium). */
+const TERRA = TANK_MODELS.filter(m => m.terrarium).map(m => { const T = tankFromModel(m); return { m, T, litres: volume(T).litres }; });
+const LAND = [...CANDIDATES, ...TERRA].sort((a, b) => a.litres - b.litres || a.m.id.localeCompare(b.m.id));
+const candidatesFor = (animals: AnimalCount[]) => landOnly(animals) ? LAND : CANDIDATES;
+const searchFor = (animals: AnimalCount[]) => landOnly(animals) ? [...CANDIDATES, ...TERRA] : CANDIDATES;
 
 /**
  * The two builds, for these animals in this tank (the animals' part of a build: plants and CO2 belong to the scape step, lane P6).
@@ -70,13 +85,15 @@ export type BuildKind = keyof typeof FILTRATION_TARGET;
 
 /** The bare tank with the animals in it and the build's gear: what stockingOf and the demand model are asked about. */
 function setupFor(c: Candidate, animals: AnimalCount[], build: BuildKind): TankSetup {
-  const S = bareSetup(), salt = needsOf(animals).salt;
+  const S = bareSetup(), salt = needsOf(animals).salt, land = landOnly(animals);
   S.tank = c.T;
-  S.water.on = true; S.water.level = WATER_LEVEL; S.water.salt = salt;
+  S.water.on = !land; S.water.level = WATER_LEVEL; S.water.salt = salt;
   let id = 1;
-  // females at their own adult length (a molly female is 96 mm to the male's 85): the tank list then reads what the tile reads
-  S.fish = animals.flatMap(a => { const fem = getSpecies(a.species)?.female; return Array.from({ length: Math.max(0, a.n) }, (_, i): Fish => ({ id: id++, species: a.species, x: 0, y: 0, depth: 0, yaw: 0, pitch: 0, roll: 0, bend: 0,
-    ...(fem && i < (a.f ?? 0) ? { sex: 'f' as const, tl: fem.tl } : a.tl ? { tl: a.tl } : {}) })); });
+  // females at their own adult length (a molly female is 96 mm to the male's 85): the tank list then reads what the tile reads;
+  // a young pick (S228 `tl`) at that length, its females at the same share of theirs
+  S.fish = animals.flatMap(a => { const sp = getSpecies(a.species), fem = sp?.female; return Array.from({ length: Math.max(0, a.n) }, (_, i): Fish => ({ id: id++, species: a.species, x: 0, y: 0, depth: 0, yaw: 0, pitch: 0, roll: 0, bend: 0,
+    ...(fem && i < (a.f ?? 0) ? { sex: 'f' as const, tl: a.tl && sp ? Math.round(fem.tl * a.tl / sp.tl) : fem.tl } : a.tl ? { tl: a.tl } : {}) })); });
+  if (land) return S; // a dry enclosure: no filter or heater to choose
   const preset = BASE_PRESET[salt ? 'salt' : 'fresh'];
   if (PRESETS.some(p => p.id === preset)) S.tech = applyPreset(S, preset);
   S.light = { ...S.light, type: 'led', tech: 'led-white', count: 1, watts: undefined };
@@ -110,8 +127,10 @@ export interface Fit {
   minPct: number;
   /** workable but cramped for some species (comfortable size over the tank) */
   cramped: boolean;
+  /** S228: what a herp lacks here at its stage, in words ("2.48 sq ft of floor"), when its floor or height fails */
+  short?: string;
   /** why a tank is out, empty when it fits */
-  fails: ('space' | 'minimum' | 'length' | 'depth' | 'floor' | 'filtration')[];
+  fails: ('space' | 'minimum' | 'length' | 'depth' | 'floor' | 'height' | 'filtration')[];
 }
 
 function fitOf(c: Candidate, animals: AnimalCount[]): Fit {
@@ -124,7 +143,16 @@ function fitOf(c: Candidate, animals: AnimalCount[]): Fit {
   // lane HB: every limit is the engines' own (stockingOf: water and floor; tankMinimum: red lines, length with the same 10 % slack (S207), depth); no math here
   if (tm.lengthShort) fails.push('length');
   if (tm.tooDeep) fails.push('depth');
-  return { spacePct: r.spacePercent, filtrationPct: r.filtrationPercent, minPct: tm.percent, cramped: tm.comfortPercent > 100, fails };
+  // S228: a herp's floor and height at its stage (herpcheck.ts); for land animals they are the whole verdict and the bars
+  const rooms = herps(animals).length ? herpRooms(S).filter(x => !x.tiered) : [];
+  if (rooms.some(x => x.area < x.need)) fails.push('floor');
+  if (rooms.some(x => x.hNeed && x.height < x.hNeed)) fails.push('height');
+  const short = rooms.map(herpShort).find(Boolean);
+  if (landOnly(animals)) {
+    const floorPct = Math.max(0, ...rooms.map(x => 100 * x.need / x.area)), hPct = Math.max(0, ...rooms.map(x => x.hNeed ? 100 * x.hNeed / x.height : 0));
+    return { spacePct: floorPct, filtrationPct: 0, minPct: Math.max(floorPct, hPct), cramped: rooms.some(x => x.area < x.want), fails, ...(short ? { short } : {}) };
+  }
+  return { spacePct: r.spacePercent, filtrationPct: r.filtrationPercent, minPct: tm.percent, cramped: tm.comfortPercent > 100, fails, ...(short ? { short } : {}) };
 }
 
 export interface TankFit extends Fit {
@@ -137,29 +165,29 @@ const fitOfTank = (c: Candidate, animals: AnimalCount[], needs: Needs): TankFit 
 
 /** The smallest catalogue tank that holds these animals (space, filtration with the strongest catalogue filter, species limits); the largest one (still failing, `fails` says why) when none does. Undefined with no animals in the water. */
 export function tankFor(animals: AnimalCount[]): TankFit | undefined {
-  if (!wet(animals).length) return undefined;
+  if (!kept(animals)) return undefined;
   const needs = needsOf(animals);
   let last: TankFit | undefined;
-  for (const c of CANDIDATES) { last = fitOfTank(c, animals, needs); if (!last.fails.length) return last; }
-  return last;
+  for (const c of searchFor(animals)) { last = fitOfTank(c, animals, needs); if (!last.fails.length) return last; }
+  return landOnly(animals) ? fitOfTank(LAND[LAND.length - 1], animals, needs) : last; // none holds them: the largest, as for the water
 }
 
 /** Every catalogue size, smallest first, each judged for these animals (`fails` empty = it holds them). For the stocking screen's tank list. */
 export function tankOptions(animals: AnimalCount[]): TankFit[] {
-  if (!wet(animals).length) return [];
+  if (!kept(animals)) return [];
   const needs = needsOf(animals);
-  return CANDIDATES.map(c => fitOfTank(c, animals, needs));
+  return candidatesFor(animals).map(c => fitOfTank(c, animals, needs));
 }
 
 /** A model as a candidate: its catalogue entry, else (the editor's own tank) built from the model. */
-const candidateOf = (m: TankModel): Candidate => CANDIDATES.find(c => c.m.id === m.id) ?? { m, T: tankFromModel(m), litres: volume(tankFromModel(m)).litres };
+const candidateOf = (m: TankModel): Candidate => LAND.find(c => c.m.id === m.id) ?? { m, T: tankFromModel(m), litres: volume(tankFromModel(m)).litres };
 
 /** These animals judged in ONE given tank (the verdict tankOptions gives that size): the chosen tank with a tankmate added, the fork card's
  *  in-space tank. A tank with more litres can still fail where a smaller one holds them (cubes and talls fail length / minimum), so comparing
  *  litres against tankFor's answer is not a fit (S207 2026-10-22). Undefined with no animals in the water. */
 export function fitIn(animals: AnimalCount[], tank: TankModel | string): TankFit | undefined {
   const m = typeof tank === 'string' ? getTankModel(tank) : tank;
-  if (!m || !wet(animals).length) return undefined;
+  if (!m || !kept(animals)) return undefined;
   return fitOfTank(candidateOf(m), animals, needsOf(animals));
 }
 
