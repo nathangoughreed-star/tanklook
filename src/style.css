@@ -1001,3 +1001,11 @@ li.ftc-problem { color: #ff8a7a } li.ftc-caution { color: #f0b24a } li.ftc-unkno
 @media (max-width: 520px) { .gv-dock .gv-r:not(.current):not(:last-child) button { font-size: 11px; padding: 2px 2px } }
 .gvNeeds { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 6px }
 .gvNeeds li { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border-radius: 8px; font-size: 12.5px; background: #1d3140; border-left: 3px solid #7fd0de } .gvNeeds li.gvHave { opacity: .7; border-color: #5aa86a } .gvNeeds button { align-self: flex-start; font-size: 12px }
+
+/* lane GV5: a look for this tank (ui/lookPick.ts) */
+.look-cards { flex-wrap: wrap } .look-cards .bpCard { flex: 1 1 210px }
+.look-tag { margin-left: 6px; padding: 1px 7px; border-radius: 9px; font-size: 11px; background: color-mix(in srgb, #2e8b57 22%, transparent); }
+.look-cost { width: 100%; font-size: 12px; border-collapse: collapse; margin: 4px 0 8px; }
+.look-cost td { padding: 2px 0; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.look-cost td:last-child { text-align: right; white-space: nowrap; }
+.look-low { outline: 1px solid color-mix(in srgb, #2e8b57 55%, transparent); }
