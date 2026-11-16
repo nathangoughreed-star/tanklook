@@ -575,3 +575,8 @@ body.placing, body.placing * { cursor: copy !important; user-select: none }
 .ui2app.tankonly .viewer .ov { display: none !important; }
 .fsexit { position: fixed; top: var(--s3); right: var(--s3); z-index: var(--z-toast); transition: opacity .4s; display: inline-flex; align-items: center; gap: var(--s1); }
 .fsexit.idle { opacity: 0; pointer-events: none; }
+
+/* R104: where-from chips under the group chips, and the native-range line on the animal card */
+.origincap { margin-top: var(--s2); }
+.detail .origin { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1); font-size: 13px; color: var(--text-2); }
+.detail .origin .tag { font-size: 11px; font-weight: 600; color: var(--accent); border: 1px solid var(--border, currentColor); border-radius: 999px; padding: 1px 8px; }
