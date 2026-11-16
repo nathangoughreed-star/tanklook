@@ -575,3 +575,9 @@ body.placing, body.placing * { cursor: copy !important; user-select: none }
 .ui2app.tankonly .viewer .ov { display: none !important; }
 .fsexit { position: fixed; top: var(--s3); right: var(--s3); z-index: var(--z-toast); transition: opacity .4s; display: inline-flex; align-items: center; gap: var(--s1); }
 .fsexit.idle { opacity: 0; pointer-events: none; }
+
+/* GS4: where the glass fails / deflection view */
+.failview { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.failgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.failcard { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.failsvg { width: 100%; height: auto; display: block; max-height: 300px; }
