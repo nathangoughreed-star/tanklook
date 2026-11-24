@@ -74,6 +74,7 @@
   {"id": "bristlenose", "albino": "https://www.aquariadise.com/albino-bristlenose-pleco/", "name": "Bristlenose pleco", "sci": "Ancistrus sp.", "tl": 125, "zone": "bottom", "cling": "any", "art": "bristlenose"},
   {"id": "oto", "name": "Otocinclus", "sci": "Otocinclus vittatus", "tl": 33, "zone": "bottom", "cling": "any", "group": "shoal", "art": "oto"},
   {"id": "kuhli", "name": "Kuhli loach", "sci": "Pangio kuhlii", "tl": 100, "zone": "bottom", "group": "shoal", "art": "kuhli"},
+  {"id": "bichir", "name": "Senegal bichir", "sci": "Polypterus senegalus", "tl": 445, "zone": "bottom", "art": "bichir", "note": "Sold at 3-5 in but grows to about 17-18 in in aquariums and lives for decades; eats any fish it can swallow; an escape artist that needs a tight lid; breathes air at the surface (Seriously Fish, LiveAquaria, FishLab)."},
   {"id": "clownloach", "name": "Clown loach", "sci": "Chromobotia macracanthus", "tl": 230, "zone": "bottom", "group": "shoal", "art": "clownloach", "note": "Commonly 15-20 cm in aquaria; can reach 30 cm."},
   {"id": "sae", "name": "Siamese algae eater", "sci": "Crossocheilus oblongus", "tl": 150, "zone": "bottom", "art": "sae"},
   {"id": "balashark", "name": "Bala shark", "sci": "Balantiocheilos melanopterus", "tl": 330, "group": "school", "art": "balashark", "note": "Not a true shark: a big, fast open-water minnow, 300-350 mm SL (Seriously Fish), that needs a school of 5+ and about a 240 x 60 cm tank; eats very small fish and jumps, so keep a tight lid."},

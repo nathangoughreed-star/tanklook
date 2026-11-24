@@ -86,6 +86,7 @@ export const CARE: Record<string, AnimalCare> = {
   ramshorn: A(1, 5, 0, [18, 28]), trumpet: A(1, 20, 0, [18, 28]),
   ocellaris: A(1, 57, 1, [24, 27]), royalgramma: A(1, 115, 0, [24, 27], { solo: true }), yellowtang: A(1, 379, 1, [24, 27], { solo: true, fam: 'tang' }),
   koletang: A(1, 307, 1, [24, 26], { solo: true, fam: 'bristletooth', preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
+  bichir: A(1, 360, 0, [24.5, 28], { prey: { mm: 150 } }), // RX-BICHIR, 2026-11-23: Seriously Fish, FishBase, LiveAquaria, FishLab, Aquarium Source averaged (provenance.ts)
   foxface: A(1, 322, 0, [24, 26], { solo: true, fam: 'rabbitfish', preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
   flameangel: A(2, 216, 1, [22, 26], { solo: true, fam: 'dwarfangel', preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
   lawnmowerblenny: A(2, 159, 0, [24, 26], { solo: true, fam: 'blenny', preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)

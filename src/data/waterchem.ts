@@ -47,6 +47,9 @@ export const CHEM: Record<string, { ph: R; gh?: R; phOk?: R; ghOk?: R }> = {
   // kuhli: wild water is pH 5.5-6.5, very soft (FishBase); farmed stock is kept to pH 7.5, GH 10 (common aquarium practice), so that is its
   // acceptable range, the preferred one stays soft and acidic (Nathan 2026-10-26)
   oto: { ph: [6.0, 7.5], gh: [5, 19] }, kuhli: { ph: [5.5, 7.0], gh: [1, 6], phOk: [5.5, 7.5], ghOk: [1, 10] }, clownloach: { ph: [5, 7.5], gh: [1, 12] }, sae: { ph: [6.5, 8], gh: [1, 15] },
+  // Senegal bichir (RX-BICHIR 2026-11-23): pH the mean of Seriously Fish 6.2-7.8, FishBase 6.0-8.0, Aquarium Source 6.2-7.8, FishLab 6-8, LiveAquaria 6.5-7.5;
+  // the widest (FishBase, FishLab 6.0-8.0) is the acceptable band. GH: Seriously Fish 5-20 dGH, FishBase dH 5-19 (the others give KH or nothing).
+  bichir: { ph: [6.2, 7.8], gh: [5, 20], phOk: [6.0, 8.0] },
   hillstream: { ph: [6, 7.5], gh: [2, 15] }, peapuffer: { ph: [7.0, 8.0], gh: [5, 25] },
   // invertebrates: snails need some hardness for their shells
   cherryshrimp: { ph: [6.5, 8.0], gh: [4, 14] }, amano: { ph: [6.0, 8.0], gh: [3, 15] }, nerite: { ph: [7.0, 8.5], gh: [6, 18] },

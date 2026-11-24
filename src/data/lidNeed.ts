@@ -26,6 +26,7 @@ const REQUIRED: Record<string, SpeciesLid> = {
   danio: req('danios jump at the smallest startle'),
   betta: req('bettas jump, and they breathe the air above the water, so a lid also keeps that air warm'),
   kuhli: req('kuhli loaches find and squeeze through any gap in the top'),
+  bichir: req('bichirs are escape artists; Seriously Fish and LiveAquaria call for a tight-fitting, well-sealed lid'),
   hillstream: req('hillstream loaches climb the glass and flow out of the water'),
   balashark: req('bala sharks are known to jump and have a powerful leap; Seriously Fish advises a heavy, tight lid'),
   croakinggourami: req('croaking gouramis are excellent jumpers, and as labyrinth fish they also need warm humid air above the water; Seriously Fish advises a well-covered tank'),

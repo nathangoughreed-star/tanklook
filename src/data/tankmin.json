@@ -2685,6 +2685,25 @@
    },
    "why": "one care page: the 75 gal low end for a 15 in adult; the footprint is the standard 75 gal tank, because the page gives no base"
   },
+  "bichir": {
+   "red": {
+    "L": 1440,
+    "W": 530,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/polypterus-senegalus/",
+    "states": "every base found, averaged (Nathan 2026-11-19): Seriously Fish 150 x 60 cm; FishLab six feet long, two feet wide (183 x 61 cm); LiveAquaria 90 gal and Aquarium Source (genus page) 90 gal give no base, taken as the standard 90 gal tank (122 x 46 cm) = 144 x 53 cm",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 95,
+    "mark": "derived (est)",
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/polypterus-senegalus/"
+   },
+   "why": "the mean of every minimum found (4 figures: Seriously Fish about 143 gal from its 150 x 60 x 60 cm; LiveAquaria 90 gal; Aquarium Source 90 gal for the genus; FishLab 55 gal, though its own six by two by two feet is about 180 gal), 94.5 gal; the footprint is the mean of the stated bases and the standard 90 gal tank for the two volume-only pages (RX-BICHIR, 2026-11-23)"
+  },
   "clownpleco": {
    "red": {
     "L": 765,

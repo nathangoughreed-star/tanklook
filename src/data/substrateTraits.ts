@@ -47,6 +47,7 @@ export const DWELLER: Record<string, DwellerRule> = {
   yoyoloach: { prefers: 'sand', sharp: true, why: 'a barbelled loach that sifts the bottom for food; sharp or coarse gravel can wear the barbels and belly (hobby practice, as for the other loaches here; no page opened)' },
   pleco: { why: 'rasps algae and wood from hard surfaces and sits on the floor; no special grain need, but the waste of an adult fouls a shallow bed fast' },
   clownpleco: { why: 'grazes driftwood and hard surfaces; no special grain need' },
+  bichir: { prefers: 'sand', sharp: true, why: 'lies and hunts on the floor; Aquarium Source and FishLab advise sand, since gravel is rough on its belly and can be swallowed with food (Seriously Fish: a soft substrate)' },
   saltpepper: { prefers: 'sand', sharp: true, why: 'sifts the bottom with its barbels, which sharp or coarse gravel can wear down and infect' },
   falsejulii: { prefers: 'sand', sharp: true, why: 'sifts the bottom with its barbels, which sharp or coarse gravel can wear down and infect' },
   pygmycory: { sharp: true, why: 'forages with its barbels, which sharp gravel can wear down' },

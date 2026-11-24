@@ -106,6 +106,7 @@
   "src": "estimate",
   "note": "corydoras estimate: the peppered cory's FishBase Bayesian a, b used (no species row read)"
  },
+ "bichir": {"a": 0.00457, "b": 2.99, "src": "fishbase-bayes", "note": "FishBase length-weight page, Polypterus senegalus Bayesian a 0.00457, b 2.99 (cm TL; six studies listed), opened 2026-11-23. At the species tl (44.5 cm) it gives about 388 g, above FishBase's heaviest published weight (207 g, about 36 cm on the same curve): the aquarium length is on the high side for wild fish"},
  "clownpleco": {
   "a": 0.01479,
   "b": 2.98,

@@ -236,6 +236,7 @@
    "kind": "internal",
    "note": "one url per species; (est) rows are judgement"
   },
+  "fishlab.com": {"title": "FishLab care guides", "by": "FishLab", "url": "https://fishlab.com", "accessed": "2026-11-23", "kind": "consensus"},
   "fishbase.se": {
    "title": "FishBase species summary pages (max / common length)",
    "by": "Froese & Pauly (eds.), FishBase",

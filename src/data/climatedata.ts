@@ -12,6 +12,7 @@ export const WATER: Record<string, { ok: R; tol: R; est?: true }> = {
   royalgramma: { ok: [22,26], tol: [20,28] },
   yellowtang: { ok: [24,26], tol: [22,28] },
   koletang: { ok: [24,26], tol: [22,28] },
+  bichir: { ok: [24.5,28], tol: [23,29] },
   foxface: { ok: [24,26], tol: [22,28] },
   flameangel: { ok: [22,26], tol: [20,28] },
   lawnmowerblenny: { ok: [24,26], tol: [22,28] },
