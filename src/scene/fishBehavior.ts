@@ -104,6 +104,14 @@ export const STYLE: Record<string, StyleSpec> = {
  * (only breathing: gill covers and mouth, and tiny fin shifts) between short foraging trips along the floor. A shoal rests and
  * roams together. A bottom dweller not listed keeps the old mix (about 70 % rest).
  */
+/**
+ * Resting angle on the bottom (2026-11-24, Nathan: "it should lay flat against the bottom"): degrees, negative = nose down; a quarter of it is
+ * kept while it moves along the floor. A bottom dweller not listed rests at -20 (a cory propped on its pectorals, head down). A listed fish also takes
+ * its body radius from its drawing (render/build.ts), so a slim body rests on the bed instead of 0.12 body lengths up (the bichir floated 1.6 in).
+ */
+export const REST_PITCH: Record<string, number> = {
+  bichir: 0, // lies flat on the floor, body resting on the substrate (Seriously Fish, FishBase: "lies quiet or glides about with snake-like movements")
+};
 export const BENTHIC: Record<string, number> = {
   bronzecory: 0.85, pepperedcory: 0.85, saltpepper: 0.85, falsejulii: 0.85, pandacory: 0.85, sterbai: 0.85, pygmycory: 0.8, // corys: mostly still, the shoal goes foraging now and then
   watchman: 0.88, // FB3: sits on its sand patch, hops now and then
