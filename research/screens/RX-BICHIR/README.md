@@ -2,6 +2,8 @@
 
 Species id `bichir` (art `bichir`, a drawn `fishgen.ts` plan). The build-B photo-art model (`bichirb`, branch `claude/glbfish-e5`, behind `?photoart`) is separate and was not touched. When that branch merges, its `bichirb` species row will duplicate this species: point `bichir`'s art at the photo model or drop the `bichirb` row. Note the e5 row uses tl 305 mm; this one uses 445 mm (reason below).
 
+**Decided by Nathan 2026-11-24: "B model, keep drawn".** `bichir` shows the B photo model with `?photoart` and this drawn plan without it; the `bichirb` row goes away. Merge step for e5: rename the B model's art key `bichirb` -> `bichir` (anatomy.json `art` and `render.photo.art`, and the four `public/art/fish/bichirb*.webp`), delete the `bichirb` species row. photofish.ts mutates `PLANS[render.photo.art]` in place, so that gives exactly this. Settle tl at the merge (305 vs 445 mm).
+
 ## Sources (all opened 2026-11-23)
 - Seriously Fish, https://www.seriouslyfish.com/species/polypterus-senegalus/ : max 500 mm SL; base 150 x 60 cm (~540 l, ~143 US gal); 24-28 C; pH 6.2-7.8; 5-20 dGH; tight-fitting cover, "excellent escape artist"; soft substrate, driftwood and smooth rocks for hiding; floor space over depth; predatory, not to be trusted with tankmates it can fit in its mouth, relatively peaceful otherwise; male has a thicker anal fin; nocturnal; can drown without access to air.
 - FishBase, https://www.fishbase.se/summary/Polypterus-senegalus.html : 25-28 C; pH 6.0-8.0; dH 5-19; max 70.0 cm SL; max published weight 207 g; dorsal finlets 8-11; facultative air-breather; eats insects, crustaceans, molluscs, frogs, fishes; male's anal fin enlarged and swollen. Length-weight (Bayesian): a 0.00457, b 2.99 (cm TL).

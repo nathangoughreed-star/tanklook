@@ -110,6 +110,7 @@ export const STYLE: Record<string, StyleSpec> = {
  * its body radius from its drawing (render/build.ts), so a slim body rests on the bed instead of 0.12 body lengths up (the bichir floated 1.6 in).
  */
 export const REST_PITCH: Record<string, number> = {
+  kuhli: 0, // eel-shaped: lies along the bed or half buried in it (DIG), never propped on its fins; floated about 0.5 in up and tilted before (2026-11-24)
   bichir: 0, // lies flat on the floor, body resting on the substrate (Seriously Fish, FishBase: "lies quiet or glides about with snake-like movements")
 };
 export const BENTHIC: Record<string, number> = {
