@@ -372,5 +372,12 @@
  },
  "sat": 1.15,
  "outline": "--level --thr 8 --open 9 --face 6",
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "pigmented, pectoral clear (photo check): Commons: Melanochromis auratus (male).jpg, (female).jpg, Turkisgoldbarsch female/male; dorsal and caudal carry dark/orange pigment and block the plants, pectorals clear over rock and gravel"
 }

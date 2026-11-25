@@ -339,5 +339,12 @@
   ]
  },
  "sat": 0.67,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear (photo check): Commons: Mikrogeophagus altispinosus4.JPG, male.jpg, A Bolivian Ram, Male altispinosa (3229597033); gravel and rock visible through caudal, anal and dorsal membranes, pectorals clear"
 }

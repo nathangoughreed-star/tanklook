@@ -376,5 +376,15 @@
   16.2
  ],
  "sat": 0.58,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "translucent"
+  }
+ },
+ "fin_opacity_source": "pigmented, pectoral clear, pelvic translucent (photo check): Commons: Melanotaenia boesemani - Karlsruhe Zoo 01, Melanotaeniidae boesemani 1, Ouwehands Dierenpark, Lodz Zoo; orange/yellow second dorsal, anal and caudal mostly opaque with faint see-through at edges, pectorals clear"
 }
