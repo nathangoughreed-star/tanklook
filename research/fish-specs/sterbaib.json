@@ -339,5 +339,15 @@
  "plan_extra": {
   "barbels": 0.045,
   "barbelR": 0.006
- }
+ },
+ "fin_opacity": {
+  "preset": "translucent",
+  "dorsal": {
+   "preset": "pigmented"
+  },
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, dorsal pigmented, pectoral clear (photo check): Commons: Corydoras Sterbai.jpg, Corydoras-sterbai-4, sterbai 02, DSC 0701; spotted dorsal blocks the background, caudal barred but see-through, orange pectorals translucent"
 }

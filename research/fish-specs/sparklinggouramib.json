@@ -323,5 +323,12 @@
   ]
  },
  "sat": 0.69,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear (photo check): Commons: Trichopsis pumila.jpg, Sparkling gourami.jpg, Trichopsis pumila4/5; blue-spotted dorsal/anal/caudal membranes translucent over dark plants, pectorals hyaline"
 }

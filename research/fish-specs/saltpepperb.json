@@ -341,5 +341,12 @@
   "barbels": 0.045,
   "barbelR": 0.006
  },
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear (photo check): Commons: Corydoras habrosus - Maennchen und Weibchen, Three Corydoras habrosus, 2corydoras-habrosus; pectorals clear over bark/gravel, dorsal and caudal faintly speckled but see-through"
 }
