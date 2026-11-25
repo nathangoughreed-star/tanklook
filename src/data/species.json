@@ -103,7 +103,7 @@
   {"id": "bolivianramb", "name": "Bolivian ram", "sci": "Mikrogeophagus altispinosus", "tl": 89, "art": "bolivianramb", "aspect": 0.581},
   {"id": "cpdb", "name": "Celestial pearl danio", "sci": "Danio margaritatus", "tl": 25, "art": "cpdb", "aspect": 0.402},
   {"id": "croakinggouramib", "name": "Croaking gourami", "sci": "Trichopsis vittata", "tl": 80, "art": "croakinggouramib", "aspect": 0.377},
-  {"id": "dwarfrasborab", "name": "Dwarf spotted rasbora", "sci": "Boraras maculatus", "tl": 30, "art": "dwarfrasborab", "aspect": 0.396},
+  {"id": "dwarfrasborab", "name": "Dwarf spotted rasbora", "sci": "Boraras maculatus", "tl": 30, "art": "dwarfrasborab", "aspect": 0.397},
   {"id": "emberb", "name": "Ember tetra", "sci": "Hyphessobrycon amandae", "tl": 23, "art": "emberb", "aspect": 0.476},
   {"id": "falsejuliib", "name": "False julii corydoras", "sci": "Corydoras trilineatus", "tl": 66, "art": "falsejuliib", "aspect": 0.66},
   {"id": "hatchetb", "name": "Marbled hatchetfish", "sci": "Carnegiella strigata", "tl": 40, "art": "hatchetb", "aspect": 0.586},

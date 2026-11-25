@@ -171,6 +171,7 @@ os.makedirs(shots, exist_ok=True)
 card = os.path.join(shots, ID + '-card.png')
 er = sum([['--erase', ','.join(map(str, e))] for e in spec.get('erase', [])], [])
 common = ['--aspect', asp, '--clip-head', spec.get('clip_head', 25), '--alo', alo, '--aw', aw, '--sat', sat]
+if spec.get('fin_tone'): common += ['--tone-inv', 1]
 if spec.get('sat_lin'): common += ['--sat-lin', 1]   # sat applied in linear light: keeps the hue (cutout-card desat_lin); opt-in, b6 2026-11-24
 if spec.get('solid', 5): common += ['--solid', spec.get('solid', 5)]   # opaque inside the fish silhouette (method row 45); 'solid': 0 = brightness alpha only
 side_card = os.path.join(work, 'side_full.png')
@@ -203,7 +204,7 @@ mem = ['--membrane', ','.join(map(str, spec['membrane']))] if spec.get('membrane
 run(S('fish-cutout-card.py'), side_card, anat, card, *common, *er, *mem)
 fincard = os.path.join(shots, ID + '-fincard.png')
 fincommon = [v for i, v in enumerate(common) if not (v == '--clip-head' or (i and common[i - 1] == '--clip-head'))]   # the fin card is read only inside the fin polygons: no head clip, which cut the tailspot blenny's throat pelvics (method row 47)
-run(S('fish-cutout-card.py'), os.path.join(work, 'side_full.png'), anat, fincard, *fincommon)
+run(S('fish-cutout-card.py'), os.path.join(work, 'side_full.png'), anat, fincard, *fincommon)   # fin_tone (in common): the cards invert the whole shader chain incl. ACES (cutout-card tone_inv); opt-in
 run(S('fish-projcards.py'), os.path.join(work, 'sheet.png'), os.path.join(work, 'sheet.png'), at, os.path.join(shots, ID + '-proj'),
     '--top', '%d,%d' % (ty0 - 6, ty1 + 6), '--front', '%d,%d,%d,%d' % (fx0, fy0_ - 4, fx1, fy1_ + 4), '--sat', sat, *(['--mask-thr', BAND_THR] if BAND_THR < 40 else []))
 out = os.path.join(ROOT, 'public', 'art', 'fish')

@@ -335,5 +335,13 @@
   16.3
  ],
  "sat": 0.74,
- "sat_lin": true
+ "sat_lin": true,
+ "fin_tone": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear (photo check): translucent (photo check): Wikimedia Commons Danio_margaritatus_(zoom)_2.jpg and Celestial_pearl_danio_(male).jpg: red-and-black bands in dorsal, anal and caudal lobes, membrane between them shows the background (clear caudal centre, clear pectoral); pelvics orange-edged, faintly see-through"
 }

@@ -343,5 +343,15 @@
   ]
  },
  "sat": 0.74,
- "sat_lin": true
+ "sat_lin": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear, pelvic clear (photo check): translucent (photo check): Wikimedia Commons Boraras_Maculata.jpg and Cyprinidae_Boraras_maculatus_1.jpg: tiny fins, tail and dorsal faintly red / dark-tipped with the plants showing through, paired fins clear"
 }

@@ -11,6 +11,18 @@ from PIL import Image
 def desat(a, f):   # --sat f: the app's lighting boosts fish saturation ~1.35x, so orange reads red; pre-desaturate the photo by f (0.72 for the flame angel)
     a = a.astype(float); l = (0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2])[..., None]
     return np.clip(l + (a - l) * f, 0, 255).astype(np.uint8)
+def tone_inv(a, pop=0.15, it=40):   # --tone-inv: the card that RENDERS as the sheet. Inverts the shader's whole colour chain (lighting.ts fish-card boost, then ACES blend of AQ_TONE) per pixel by damped fixed point,
+    # not just the boost: ACES pulls saturated orange toward red (CPD fins hue 16 -> 12 deg, b6 2026-11-24). Opt-in (spec fin_tone); light assumed neutral
+    M1 = np.array([[0.59719, 0.35458, 0.04823], [0.07600, 0.90834, 0.01566], [0.02840, 0.13383, 0.83777]]); M2 = np.array([[1.60475, -0.53108, -0.07367], [-0.10208, 1.10813, -0.00605], [-0.00327, -0.07276, 1.07602]])
+    W = np.array([0.2126, 0.7152, 0.0722]); lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    sr = lambda c: np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 0) ** (1 / 2.4) - 0.055)
+    def F(c):
+        L = lin(c); y = (L @ W)[..., None]; o = np.maximum(y + (L - y) * (1.35 + 0.35 * pop), 0) * (1 + 0.2 * pop)
+        t = (o / 0.6 * 0.877) @ M1.T; t = (t * (t + 0.0245786) - 0.000090537) / (t * (0.983729 * t + 0.4329510) + 0.238081); t = np.clip(t @ M2.T, 0, 1)
+        w = (0.35 + 0.65 * np.clip((o @ W)[..., None] / 0.18, 0, 1)); return sr(w * t + (1 - w) * np.minimum(o, 1))
+    t = a.astype(float) / 255; c = t.copy()
+    for _ in range(it): c = np.clip(c + 0.8 * (t - F(c)), 0, 1)
+    return np.clip(np.round(c * 255), 0, 255).astype(np.uint8)
 pos = [a for i, a in enumerate(sys.argv[1:]) if not a.startswith('--') and not (i > 0 and sys.argv[i].startswith('--'))]
 opt = {a: sys.argv[i + 2] for i, a in enumerate(sys.argv[1:-1]) if a.startswith('--')}
 src, js, out = pos
@@ -25,7 +37,8 @@ def desat_lin(a, f):   # --sat-lin: the same mix in LINEAR light, the exact inve
     c = a.astype(float) / 255; c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4); y = (c @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
     c = np.clip(y + (c - y) * f, 0, 1); c = np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
     return np.clip(np.round(c * 255), 0, 255).astype(np.uint8)
-if '--sat' in opt: a = (desat_lin if '--sat-lin' in sys.argv else desat)(a, float(opt['--sat']))
+if '--tone-inv' in opt: a = tone_inv(a)
+elif '--sat' in opt: a = (desat_lin if '--sat-lin' in sys.argv else desat)(a, float(opt['--sat']))
 k = im.width / J['source']['px'][0]
 sx, sy = [v * k for v in J['anatomy']['landmarks']['snoutPxOriginal']]
 TL = J['anatomy']['tlPx'] * k
