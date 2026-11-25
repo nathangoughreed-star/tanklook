@@ -28,15 +28,19 @@
 ## Steps
 1. Prompts: done 2026-11-25 (32 folders, prompts copied to `research/fish-sheets/prompts/<id>-f1-5row.md`).
 2. Sheets (Nathan), one queue only, from the folder that has the R147 scripts:
-   `python scripts/sheet-queue.py --batch f1`
+   `python ".claude/worktrees/fervent-agnesi-dabc03/scripts/sheet-queue.py" --batch f1` from the shared folder
+   (or `python scripts/sheet-queue.py --batch f1` once the R147 branch is merged). Never while the b7 queue runs: one queue only.
    (`--batch` is new with R147; `--all` would also pick up the 20 waiting b7 folders.) Per fish: clear the box, Ctrl+V, Enter, download.
-3. Builds (background): `python -I scripts/fish-batch.py --batch f1 --idle 45`, end the turn; grid at `shots/f1-grid.jpg`.
+3. Builds (background), from the R147 worktree (it holds formLooks.json with the fish-batch filing):
+   `python -I scripts/fish-batch.py --batch f1 --idle 45`, end the turn; grid at `shots/f1-grid.jpg`.
 4. Review: per species, one picture of the default build-B fish beside each built form (tank light; `review.html?q=angelb,angelkoi,...`).
-   Show Nathan, then approve per form in `formLooks.json`.
+   Add 2+ real photos of the form to that picture (the photo check Nathan moved here), show Nathan, then approve per form in `formLooks.json`.
 
 ## Open: the colour text is from written sources, not photos
 The three researchers (Sonnet subagents) could read pages only as text: no photo was seen, and several retailer pages were blocked.
-The house rule wants each look drawn from 2+ real photos. Until a photo check, treat every colour paragraph as a draft.
+The house rule wants each look drawn from 2+ real photos. **Nathan 2026-11-25: "No, check after build"**: the sheets are made from these prompts as they are; each built form is compared
+with real photos (2+ per form) at review, before its approval date goes in. A form whose colours are wrong gets its COLORATION fixed
+from the photos, then a redo sheet (`--redo`, b6 "Row 2 kept a fin" commands).
 Disagreements they flagged: platy sunburst (sources put yellow at the front and orange-red at the rear, the reverse of forms.json's
 name "red front, yellow rear"; the prompt follows the sources); guppy white (drawn as the non-albino pearl white, dark eye); angel
 smokey (grey front, smoky rear half, faint bars; another source says marbled); angel koi (amount of orange); guppy gold (weakest
