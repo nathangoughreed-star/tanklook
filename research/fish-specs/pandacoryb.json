@@ -343,5 +343,12 @@
  "plan_extra": {
   "barbels": 0.045,
   "barbelR": 0.006
- }
+ },
+ "fin_opacity": {
+  "preset": "translucent",
+  "dorsal": {
+   "preset": "pigmented"
+  }
+ },
+ "fin_opacity_source": "translucent, dorsal pigmented (photo check): Wikimedia Commons: Panda_Corydoras.jpg (Chronotopian, 2009) and two more Commons thumbnails over gravel: dorsal black, near opaque at the front, smoky toward the rear; caudal, anal, pelvic, pectoral show the gravel faintly through"
 }
