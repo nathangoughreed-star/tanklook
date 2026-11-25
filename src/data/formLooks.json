@@ -2,10 +2,10 @@
   "_about": "R147: a colour form drawn from its own build-B model sheet. Key: species id (species.json) -> colour form id (forms.json, or 'albino' for the AL1 albino form) -> look: the build-B row whose art draws that form (e.g. discusc). approved: the date Nathan approved it; only approved looks load for every visitor (main.ts), ?photoart shows every entry. A form without an entry keeps its repaint of the old model (src/art/forms.ts). A look draws the male / unsexed fish in that colour with standard fins; a fin form or a female falls back to the repaint.",
   "looks": {
     "discus": {
-      "red-turquoise": { "look": "discusc" }
+      "red-turquoise": { "look": "discusc", "approved": "2026-11-25" }
     },
     "swordtail": {
-      "green": { "look": "swordtailb" }
+      "green": { "look": "swordtailb", "approved": "2026-11-25" }
     }
   }
 }
