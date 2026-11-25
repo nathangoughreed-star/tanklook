@@ -335,5 +335,15 @@
   ]
  },
  "sat": 1.11,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "translucent"
+  },
+  "caudal": {
+   "preset": "solid"
+  }
+ },
+ "fin_opacity_source": "pigmented, pectoral translucent, caudal solid (photo check): Commons: Epalzeorhynchos bicolor, Red Tailed Black Shark in an aquarium, Red-tailed black shark (gravel photo); dorsal/anal/pelvic dark and opaque, red tail solid, pectorals paler"
 }

@@ -357,5 +357,12 @@
   "barbelR": 0.006
  },
  "sat": 0.86,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear (photo check): Commons: Corydoras pygmaeus5333, carnat joel, Pygmy Corydoras.png, C.pygmaeus; fins nearly hyaline over gravel with only faint rays"
 }

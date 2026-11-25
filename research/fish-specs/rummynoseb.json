@@ -348,5 +348,12 @@
   14.6
  ],
  "sat": 0.69,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear (photo check): Commons: Hemigrammus rhodostomus.jpg, Petitella rhodostomus 2013, Hemigrammus Rhodostomus - Tetra Testa Rossa, Rummy-nose tetra in Leningrad zoo; plants show through fins, caudal black/white bars on clear membrane"
 }
