@@ -34,6 +34,15 @@
 4. Review: per species, one picture of the default build-B fish beside each built form (tank light; `review.html?q=angelb,angelkoi,...`).
    Show Nathan, then approve per form in `formLooks.json`.
 
+## Open: the colour text is from written sources, not photos
+The three researchers (Sonnet subagents) could read pages only as text: no photo was seen, and several retailer pages were blocked.
+The house rule wants each look drawn from 2+ real photos. Until a photo check, treat every colour paragraph as a draft.
+Disagreements they flagged: platy sunburst (sources put yellow at the front and orange-red at the rear, the reverse of forms.json's
+name "red front, yellow rear"; the prompt follows the sources); guppy white (drawn as the non-albino pearl white, dark eye); angel
+smokey (grey front, smoky rear half, faint bars; another source says marbled); angel koi (amount of orange); guppy gold (weakest
+sourcing: no male description found); guppy cobra (bars and rosettes on gold); platy calico, platy blue, three-spot gold fin marks.
+Eye colours were not sourced for most angel forms (dark with an orange / red-orange rim, kept from the base).
+
 ## Watch list
 - The sheet may drift back to the wild-type colour (ChatGPT's prior): check row 1 colours against `refs.md` before building.
 - Albino angel: no black at all, red-pink eye; the bars must not come back as grey.
@@ -43,4 +52,39 @@
 - Platinum / white forms: a white body on the white sheet background may lose its outline in the mask; same remedy.
 
 ## The 32
-TABLE_PENDING
+Shape source: the base fish's b5 `species.txt`. Sources per form (domains; full notes in `research/fish-sheets/f1-refs.md`):
+
+| model id | species | form | sources |
+|---|---|---|---|
+| angelalbino | angel | albino | aboutangelfish.com, buildyouraquarium.com, tfhmagazine.com |
+| angelblack | angel | black | aboutangelfish.com, aquaticcommunity.com, tfhmagazine.com |
+| angelblushing | angel | blushing (est) | aboutangelfish.com, aquaticcommunity.com, tfhmagazine.com |
+| angelgold | angel | gold | aboutangelfish.com, aquaticcommunity.com, tfhmagazine.com |
+| angelkoi | angel | koi | aquaticcommunity.com, liveaquaria.com, tfhmagazine.com |
+| angelmarble | angel | marble | aboutangelfish.com, aquaticcommunity.com, thatpetplace.com |
+| angelplatinum | angel | platinum | aquaticcommunity.com, liveaquaria.com, tfhmagazine.com |
+| angelsmokey | angel | smokey (est) | aboutangelfish.com, aquaticcommunity.com, aquaticsunlimited.com |
+| angelzebra | angel | zebra | aboutangelfish.com, aquaticcommunity.com, tfhmagazine.com |
+| guppyblackmoscow | guppy | black-moscow | aquaticarts.com, liveaquaria.com |
+| guppybluegrass | guppy | blue-grass (est) | creatures.com, tankfacts.com |
+| guppycobra | guppy | cobra | creatures.com, liveaquaria.com |
+| guppyfullred | guppy | full-red | creatures.com, tropicaltreasureswyo.com |
+| guppygold | guppy | gold (est) | fishforums.net, publikationen.uni-tuebingen.de |
+| guppyjapanblue | guppy | japan-blue | aquaticarts.com, creatures.com |
+| guppyleopard | guppy | leopard (est) | creatures.com, liveaquaria.com |
+| guppymoscowblue | guppy | moscow-blue | livefish.com.au, tankfacts.com |
+| guppymoscowgreen | guppy | moscow-green | aquaticarts.com, tankfacts.com |
+| guppymoscowpurple | guppy | moscow-purple (est) | light.fish, tankfacts.com |
+| guppytuxedo | guppy | tuxedo | aquaticarts.com, creatures.com |
+| guppywhite | guppy | white (est) | aquaatlantis.co.za, creatures.com |
+| platyblue | platy | blue (est) | en.wikipedia.org, fishkeepingworld.com, modestfish.com |
+| platycalico | platy | calico | fishkeepingworld.com, modestfish.com |
+| platygold | platy | gold | fishkeepingworld.com, modestfish.com |
+| platymickey | platy | mickey | aquariumglaser.de, fishkeepingworld.com, modestfish.com, petsmart.com |
+| platyred | platy | red (est) | fishkeepingworld.com, modestfish.com |
+| platysaltpepper | platy | salt-pepper (est) | en.wikipedia.org, fishkeepingworld.com |
+| platysunburst | platy | sunburst (est) | fishkeepingworld.com, modestfish.com |
+| platytuxedo | platy | tuxedo | fishkeepingworld.com, modestfish.com |
+| threespotblue | threespot | blue | en.wikipedia.org, fishkeepingworld.com |
+| threespotgold | threespot | gold | en.wikipedia.org, fishkeepingworld.com |
+| threespotopaline | threespot | opaline | en.wikipedia.org, fishkeepingworld.com, thevetdesk.com |
