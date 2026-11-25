@@ -1,5 +1,17 @@
 # Handoff: colour-form batch f1 (32 forms of angel, guppy, platy, three-spot), written 2026-11-25
 
+## PAUSED 2026-11-25 (Nathan): species first, colour forms after
+Nathan: "maybe the move is to fill out all the species first, then go back and add color variants ... we should abort the
+current queue and start doing unique species again (from the existing library, old model to current version B updates)."
+- The f1 queue was stopped after 13 sheets (all 9 angel forms; guppy blackmoscow, bluegrass, cobra, fullred). Nothing built,
+  nothing filed in formLooks.json. The 19 folders with no sheet keep their prompts.
+- The method for colour forms will likely change. A full 5-view sheet per form redraws the shape. Proposed instead: one
+  variant sheet holding 4 to 6 forms in side view only, the same pose as the default. Each strip is lined up with the default
+  model's outline and painted onto that model (opposite side mirrored; top and front colours taken from the side). Pilot on
+  angel, with the 9 full-sheet angel forms already made as the comparison set. Not started; it waits until the species are
+  filled out.
+- Until then: one queue only = the species queue (b7: `--batch b7`, then the next species batch).
+
 ## Start here
 - R147 (`research/requests.md`): a colour form of a species is drawn from its own build-B sheet. The app side is done
   (`src/data/formLooks.json`, species.ts `formLookLive`); this batch makes the first 32 form models.
