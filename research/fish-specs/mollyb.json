@@ -347,5 +347,12 @@
   24.1
  ],
  "sat": 0.73,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "translucent"
+  }
+ },
+ "fin_opacity_source": "pigmented, pectoral translucent (photo check): Commons: Poecilia sphenops 9830047, Black Molly 2/3, Chocolate mollies, sailfin black molly photos; black dorsal, caudal and anal block the background, small pectorals/pelvics lighter"
 }

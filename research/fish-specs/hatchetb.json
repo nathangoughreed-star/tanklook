@@ -315,5 +315,12 @@
   ]
  },
  "sat": 0.78,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear (photo check): Commons: Carnegiella strigata.jpg, Characiformes - Carnegiella strigata - 1/2, Gasteropelecidae (5806481295); wing-like pectorals and caudal see-through against plants, dorsal and anal faint"
 }

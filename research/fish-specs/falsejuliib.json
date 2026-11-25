@@ -333,5 +333,15 @@
   "barbels": 0.045,
   "barbelR": 0.006
  },
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "dorsal": {
+   "preset": "pigmented"
+  },
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, dorsal pigmented, pectoral clear (photo check): Commons: Corydoras trilineatus3, 2010, (2), h080/1; dorsal carries a black blotch that blocks the background, caudal barred but see-through between bars, pectorals clear"
 }
