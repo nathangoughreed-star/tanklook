@@ -3,7 +3,7 @@
 // model is made of (geometry + texture thumbnails + colours); when it no longer matches model-versions.json the row says
 // "changed", and on the dev server "Record" bumps those models' versions and writes the file (commit it with the change).
 import * as THREE from 'three';
-import { CATEGORIES, REVIEW_LOOKS, SPECIES as LISTED, type Species } from '../data/species';
+import { ALBINO, CATEGORIES, FORM_LOOKS, REVIEW_LOOKS, SPECIES as LISTED, getSpecies, speciesOf, type Species } from '../data/species';
 // the review page shows every model, the build-B review looks included (species.ts keeps them out of the app's lists)
 const SPECIES = [...LISTED, ...REVIEW_LOOKS.filter(s => !LISTED.includes(s))];
 import { speciesModel } from '../render/preview3d';
@@ -32,6 +32,9 @@ const FAKES = new Map(Object.entries(LIBRARY).filter(([, v]) => v.kind === 'arti
 LOOKS.push(...[...FAKES].map(([look, f]) => ({ id: look, look, name: f.label, sci: 'artificial plant', tl: 1, aspect: 1, art: 'fake', cat: 'fake' }) as unknown as Species));
 // ?q=guppyb,bettab: build only those models (exact look/id), so a batch of new fish opens fast instead of all ~300
 const Q_IDS = (new URLSearchParams(location.search).get('q') ?? '').toLowerCase().split(',').map(t => t.trim()).filter(Boolean);
+// R147: a colour form's current repaint ('<species>~f:<form>:'), asked for by ?q, so it can sit beside the form's own build-B sheet
+for (const e of FORM_LOOKS) { const r = speciesOf({ species: e.species, form: e.form, albino: e.form === ALBINO }); const nm = e.form === ALBINO ? 'albino' : getSpecies(e.species)?.forms?.colour.find(c => c.id === e.form)?.name ?? e.form;
+  if (r && Q_IDS.includes(r.look.toLowerCase()) && !LOOKS.includes(r)) LOOKS.push({ ...r, name: `${r.name} (${nm}, repaint)` }); }
 if (Q_IDS.length) { const keep = LOOKS.filter(s => Q_IDS.includes(s.look) || Q_IDS.includes(s.id)); LOOKS.splice(0, LOOKS.length, ...keep); }
 function fakeModel(S: typeof setup, variant: string) {
   const it = makeItem(S.tank, variant, 1, 7, S.tank.L / 2, S.tank.D / 2), m = itemMesh(S, S.tank, it)!, g = new THREE.Group();
