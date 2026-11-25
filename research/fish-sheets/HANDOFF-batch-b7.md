@@ -8,7 +8,7 @@
   if they are gone, regenerate with `scripts/fishshapes.py` and `scripts/fish-prompt-fill.py` as in b6 step 1). **No sheet exists yet.**
 - **Nathan's list approval:** 2026-11-25, "Approve all 20" (asked in the b7 prompt-writing chat, with the list below).
 - Next: Nathan runs the sheet queue (one only; see b6 "Never again"):
-  `python scripts/sheet-queue.py --all` from the shared folder. Only the 20 b7 folders have a prompt and no sheet, so `--all` is safe.
+  `python scripts/sheet-queue.py --batch b7` from the shared folder. (Was `--all`: since 11-25 the 32 colour-form folders of batch f1, R147, also have a prompt and no sheet, so `--all` would queue both batches. `--batch` comes with the R147 branch `claude/fervent-agnesi-dabc03`; if the shared folder's sheet-queue.py lacks it, pass the 20 `*-b7-gen` folders by path instead.)
   Then build in the background: `python -I scripts/fish-batch.py --batch b7 --idle 45`, and end the turn.
 - The model id is `<id>b`, the folder `<id>-b7-gen`, as in b6. All 20 ids are already in `src/data/species.json`.
 

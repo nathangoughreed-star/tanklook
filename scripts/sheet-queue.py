@@ -7,6 +7,7 @@ For each fish folder in the queue it:
 Nathan's part per fish: Ctrl+V, Enter, wait, click download. One new chat per sheet (rule 2: earlier images steer the next one).
 While waiting:  s = skip this fish,  r = copy the prompt and open a new chat again,  q = quit.
 Usage: python scripts/sheet-queue.py --all              every C:/Users/nreed/fish-sheets/*-gen folder with prompt.txt and no sheet.webp
+       python scripts/sheet-queue.py --batch f1         only that batch's folders (*-f1-gen), same rule
        python scripts/sheet-queue.py <folder> [<folder>...] [--redo] [--downloads DIR] [--no-open]
   --redo keeps an existing sheet.webp as sheet-prev-<n>.webp and asks again. Then tell the fish chat "sheets are in"."""
 import sys, os, time, glob, json, shutil, subprocess, webbrowser
@@ -81,10 +82,11 @@ def single_instance():
 
 def main(argv):
     single_instance()
-    opt = {argv[i]: argv[i + 1] for i in range(len(argv) - 1) if argv[i] in ('--downloads',)}
+    opt = {argv[i]: argv[i + 1] for i in range(len(argv) - 1) if argv[i] in ('--downloads', '--batch')}
     dl = opt.get('--downloads', os.path.join(os.path.expanduser('~'), 'Downloads')); redo = '--redo' in argv; noopen = '--no-open' in argv
-    if '--all' in argv: q = sorted(d for d in glob.glob(SHEETS + '/*-gen') if os.path.exists(d + '/prompt.txt') and not os.path.exists(d + '/sheet.webp'))
-    else: q = [a for i, a in enumerate(argv) if not a.startswith('--') and not (i > 0 and argv[i - 1] == '--downloads')]
+    pat = SHEETS + ('/*-%s-gen' % opt['--batch'] if '--batch' in opt else '/*-gen')   # --batch b7 / f1: only that batch's folders (R147)
+    if '--all' in argv or '--batch' in opt: q = sorted(d for d in glob.glob(pat) if os.path.exists(d + '/prompt.txt') and not os.path.exists(d + '/sheet.webp'))
+    else: q = [a for i, a in enumerate(argv) if not a.startswith('--') and not (i > 0 and argv[i - 1] in ('--downloads', '--batch'))]
     q = [d for d in q if os.path.exists(os.path.join(d, 'prompt.txt'))]
     for p in glob.glob(SHEETS + '/*/sheet-download.*'): FILED.add(digest(p))   # sheets filed by earlier runs count as repeats too
     if not q: sys.exit('nothing in the queue (folders need prompt.txt' + ('' if redo else ' and no sheet.webp') + ')')

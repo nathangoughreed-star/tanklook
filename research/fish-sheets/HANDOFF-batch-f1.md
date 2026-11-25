@@ -1,0 +1,46 @@
+# Handoff: colour-form batch f1 (32 forms of angel, guppy, platy, three-spot), written 2026-11-25
+
+## Start here
+- R147 (`research/requests.md`): a colour form of a species is drawn from its own build-B sheet. The app side is done
+  (`src/data/formLooks.json`, species.ts `formLookLive`); this batch makes the first 32 form models.
+- **Why these 32 first:** angel, guppy, platy and three-spot already draw their default look from a build-B model, while their
+  colour forms still repaint the OLD procedural model, so today the forms look like a different fish. Full list of the 104 forms
+  still needing a sheet: `research/r147/forms-sheet-list.md`.
+- **Nathan's go:** 2026-11-25, "set that up yes" (to setting up this batch). No sheet exists yet.
+- Same pipeline as b6 / b7 (`HANDOFF-batch-b6.md`: steps, known fixes, "Never again"). Only the differences are below.
+
+## What is different for a colour form
+- **Folder:** `C:/Users/nreed/fish-sheets/<id>-f1-gen/`, `<id>` = species + form id without dashes (`angelkoi`, `guppyjapanblue`).
+  It holds `form.json` ({species, form, name, est, id, base_prompt}), `fishshapes.json` (copied from the base fish's b5 folder),
+  `species.txt`, `prompt.txt`, and `refs.md` (the reference photos for that colour, 2+ per form, with the written look).
+- **Shape = the approved default's prompt, word for word.** Each `species.txt` is a copy of the base fish's b5 `species.txt`
+  (the prompt behind the live angelb / guppyb / platyb / threespotb); only COLORATION, the fin colour words, MARKS_SHORT,
+  TOP_PATTERN, PATTERN_SHORT and the "Adult, ..." line change. So a form is the same body in another colour, and fins stay the
+  standard ones (fin forms still repaint). The b7 snout / nose wording is not added, on purpose: it would change the shape away
+  from the approved default.
+- **Model id is the form id** (`angelkoi`, not `angelb`). fish-batch reads `form.json`, builds that id with the base species' name,
+  sci and TL (fish-build adds the bare species.json row as for any build-B fish).
+- **Filing:** when a form builds OK, fish-batch adds it to `src/data/formLooks.json` as that form's look, without an approval
+  date. `?photoart` (and `review.html?q=<id>,<species>~f:<form>:`) then shows it; nothing changes for visitors. Nathan's OK on a
+  form = add `"approved": "<date>"` to its entry and commit. A form he rejects: delete the entry (the repaint comes back).
+- Models are the male / unsexed look (guppy and platy forms are male colours); a female of the species keeps the repaint.
+
+## Steps
+1. Prompts: done 2026-11-25 (32 folders, prompts copied to `research/fish-sheets/prompts/<id>-f1-5row.md`).
+2. Sheets (Nathan), one queue only, from the folder that has the R147 scripts:
+   `python scripts/sheet-queue.py --batch f1`
+   (`--batch` is new with R147; `--all` would also pick up the 20 waiting b7 folders.) Per fish: clear the box, Ctrl+V, Enter, download.
+3. Builds (background): `python -I scripts/fish-batch.py --batch f1 --idle 45`, end the turn; grid at `shots/f1-grid.jpg`.
+4. Review: per species, one picture of the default build-B fish beside each built form (tank light; `review.html?q=angelb,angelkoi,...`).
+   Show Nathan, then approve per form in `formLooks.json`.
+
+## Watch list
+- The sheet may drift back to the wild-type colour (ChatGPT's prior): check row 1 colours against `refs.md` before building.
+- Albino angel: no black at all, red-pink eye; the bars must not come back as grey.
+- Guppy strains carry most colour in the tail: the tail colour lives in FIN_BULLETS; check the build keeps it (fin cut + autosat).
+- Black forms (black angel, black Moscow guppy, tuxedo platy / guppy): the mask threshold (`--thr 8`) and autosat on very dark
+  bodies are untested; if the body cuts out wrong, raise the threshold or set `sat` by hand (b6 "Colour hue shift").
+- Platinum / white forms: a white body on the white sheet background may lose its outline in the mask; same remedy.
+
+## The 32
+TABLE_PENDING
