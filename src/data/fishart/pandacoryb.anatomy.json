@@ -715,7 +715,8 @@
     "pupilFrac": 0.349,
     "proj": {
      "fk": 774.0,
-     "y0": 0.0257
+     "y0": 0.0257,
+     "ramp": [0.65, 0.92]
     },
     "thickx": 1.0,
     "noTail": false,
@@ -724,7 +725,8 @@
     "finImg": true,
     "planExtra": {
      "barbels": 0.045,
-     "barbelR": 0.006
+     "barbelR": 0.006,
+     "sharp": true
     },
     "opacity": true,
     "stalkEdge": [

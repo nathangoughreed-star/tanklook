@@ -340,9 +340,11 @@
   31.8
  ],
  "outline": "--level --thr 8 --open 9 --snout-open 15",
+ "proj_ramp": [0.65, 0.92],
  "plan_extra": {
   "barbels": 0.045,
-  "barbelR": 0.006
+  "barbelR": 0.006,
+  "sharp": true
  },
  "fin_opacity": {
   "preset": "translucent",
