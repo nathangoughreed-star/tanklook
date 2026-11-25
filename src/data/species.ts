@@ -5,6 +5,7 @@ import { herpMeta } from '../art/herps';
 import { snailAspect, snailRest } from '../art/snails';
 import type { Surface } from '../scene/types';
 import data from './species.json';
+import formLooks from './formLooks.json';
 
 export type Habitat = 'water' | 'land' | 'both';
 /** The Animals panel's sub menus, in menu order (Nathan 2026-10-13). */
@@ -124,9 +125,25 @@ export function goLive(id: string, look: string): boolean {
 /** The look a fish is drawn and sized with: the species, or its female for a female of a dimorphic species. */
 export const speciesOf = (f: { species: string; sex?: Sex; albino?: boolean; form?: string; finForm?: string }) => {
   const sp = byId.get(f.species), s = sp && f.sex === 'f' && sp.female ? sp.female : sp;
-  if (s && f.albino && s.albinoForm) return s.albinoForm;   // AL1: the albino look of the same model
+  if (s && f.albino && s.albinoForm) return formLookOf(s, ALBINO) ?? s.albinoForm;   // AL1: the albino look of the same model (R147: or its own sheet)
   return s && (f.form || f.finForm) ? formSpecies(s, f.form, f.finForm) : s;
 };
+/** R147: the colour-form id the albino form goes by in the Colour menu and in formLooks.json (saved files keep `Fish.albino`). */
+export const ALBINO = 'albino';
+export interface FormLookEntry { species: string; form: string; look: string; approved?: string }
+/** R147: every colour form with its own build-B sheet (src/data/formLooks.json), approved or not. */
+export const FORM_LOOKS: FormLookEntry[] = Object.entries(formLooks.looks as Record<string, Record<string, { look: string; approved?: string }>>)
+  .flatMap(([species, m]) => Object.entries(m).map(([form, e]) => ({ species, form, look: e.look, ...(e.approved ? { approved: e.approved } : {}) })));
+const formLook = new Map<string, Species>();   // '<species>:<form>' -> the drawn look, set by formLookLive once its images loaded
+/** R147: a colour form whose build-B sheet loaded (main.ts) is drawn with that look row's art and size from then on. */
+export function formLookLive(species: string, form: string, look: string): boolean {
+  const s = byId.get(species), l = byId.get(look);
+  if (!s || !l || s === l || (form !== ALBINO && !hasForm(species, 'colour', form)) || (form === ALBINO && !s.albino)) return false;
+  formLook.set(species + ':' + form, { ...s, art: l.art, aspect: l.aspect, rest: l.rest, look: l.look, formBase: undefined, albinoForm: undefined, female: undefined });
+  return true;
+}
+/** R147: the build-B look of this form, if it has one live; a female (own drawing) keeps the repaint. */
+const formLookOf = (s: Species, form: string) => s.sex === 'f' ? undefined : formLook.get(s.id + ':' + form);
 /** CM3: the GloFish colour a species is added in from the GloFish group (electric green, else its first glo- colour); undefined = not sold as a GloFish. */
 export const gloForm = (sp: Species) => { const c = sp.forms?.colour.filter(x => x.id.startsWith('glo-')); return c?.length ? (c.find(x => x.id === 'glo-green') ?? c[0]).id : undefined; };
 /** CM3: is this a colour (`axis` 'colour') or fin form of the species? */
@@ -136,6 +153,8 @@ const formCache = new Map<string, Species>();
 function formSpecies(s: Species, form?: string, fin?: string): Species {
   const c = form && hasForm(s.id, 'colour', form) ? form : undefined, t = fin && hasForm(s.id, 'fin', fin) ? fin : undefined;
   if (!c && !t) return s;
+  const own = c && !t ? formLookOf(s, c) : undefined;   // R147: the colour form's own sheet (a fin form still repaints)
+  if (own) return own;
   // a species gone live on a build-B look (goLive) has no form plans of its own: its forms repaint the old model (formBase),
   // whose plans fishgen registered at load; without this the form asked for '<look>~f:...', which has no plan (2026-11-25)
   const base = s.formBase ?? s.art, art = formArt(base, c, t), k = s.look + '|' + art;

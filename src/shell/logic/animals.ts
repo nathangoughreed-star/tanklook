@@ -1,7 +1,7 @@
 // UI2 shell step 4 (lane S4, 2026-11-14): the Animals section, Water look and the Selection drawer as pure view-models + edits
 // (screen map §2a rows "Section Animals", inventory rows 28-29). No DOM. Engine calls go ONLY through P2's scene/stockEdit.ts and
 // ui/logic/animalPicker.ts; the selected-animal edits are the old panel's, moved here unchanged in behaviour.
-import { SPECIES, fishTL, getSpecies, searchSpecies, gloForm, speciesOf, speciesTag, type Sex, type Species } from '../../data/species';
+import { ALBINO, SPECIES, fishTL, getSpecies, searchSpecies, gloForm, speciesOf, speciesTag, type Sex, type Species } from '../../data/species';
 import { HERP } from '../../data/herpstock';
 import { pairRule } from '../../data/groups';
 import { pairingIn, setPairing } from '../../scene/pairs';
@@ -279,15 +279,18 @@ export function selectionView(S: TankSetup, id: number | null | undefined, units
 }
 
 /** CM3: the forms menu of one animal: each axis lists the species' own look first, then every form with the art that draws it (the swatch). */
+// R147: albino is one more colour form (the old AL1 switch); a fish keeps storing it as `albino: true`, so saved tanks load unchanged
 function formsView(S: TankSetup, f: Fish, sp: Species): SelectionView['forms'] {
-  const F = sp.forms; if (!F) return null;
+  const F = sp.forms ?? (sp.albino ? { src: sp.albino, colour: [], fin: [] } : undefined); if (!F) return null;
   const base = speciesOf({ species: f.species, sex: f.sex })!;
   const list = (axis: 'colour' | 'fin', own: string) => [{ id: '', name: own, est: false, art: speciesOf({ species: f.species, sex: f.sex, ...(axis === 'colour' ? { finForm: f.finForm } : { form: f.form }) })!.art, aspect: base.aspect },
-    ...F[axis].map(x => { const s = speciesOf({ species: f.species, sex: f.sex, form: f.form, finForm: f.finForm, [axis === 'colour' ? 'form' : 'finForm']: x.id })!; return { id: x.id, name: x.name, est: !!x.est, art: s.art, aspect: s.aspect }; })];
+    ...F[axis].map(x => { const s = speciesOf({ species: f.species, sex: f.sex, form: f.form, finForm: f.finForm, [axis === 'colour' ? 'form' : 'finForm']: x.id })!; return { id: x.id, name: x.name, est: !!x.est, art: s.art, aspect: s.aspect }; }),
+    ...(axis === 'colour' && sp.albino ? [(() => { const s = speciesOf({ species: f.species, sex: f.sex, albino: true })!; return { id: ALBINO, name: 'Albino', est: false, art: s.art, aspect: s.aspect }; })()] : [])];
   const axes: NonNullable<SelectionView['forms']>['axes'] = [];
-  if (F.colour.length) axes.push({ axis: 'colour', title: sp.id === 'cherryshrimp' ? 'Colour' : 'Colour / pattern', on: f.form ?? '', list: list('colour', 'Standard') });
+  if (F.colour.length || sp.albino) axes.push({ axis: 'colour', title: sp.id === 'cherryshrimp' ? 'Colour' : 'Colour / pattern', on: f.albino && sp.albino ? ALBINO : f.form ?? '', list: list('colour', 'Standard') });
   if (F.fin.length) axes.push({ axis: 'fin', title: 'Fins', on: f.finForm ?? '', list: list('fin', 'Standard') });
-  return { n: S.fish.filter(x => x.species === f.species).length, src: F.src, note: [F.finNote, F.colourNote].filter((x): x is string => !!x), axes };
+  const albinoNote = sp.albino && sp.forms ? [`Albino: no melanin (pale body, pink eyes). Source: ${sp.albino}`] : sp.albino ? ['Albino: no melanin (pale body, pink eyes).'] : [];
+  return { n: S.fish.filter(x => x.species === f.species).length, src: F.src, note: [F.finNote, F.colourNote, ...albinoNote].filter((x): x is string => !!x), axes };
 }
 
 type SelStore = Pick<Store, 'edit' | 'nextId' | 'select' | 'selId' | 'tank'>;
@@ -331,13 +334,16 @@ export const setAlbino = (store: SelStore, on: boolean) => {
   store.edit(s => { for (const f of s.fish) if (f.species === sel.species) { if (on) { f.albino = true; delete f.form; } else delete f.albino; } });
 };
 
-/** CM3: a colour / pattern form or fin form (`id` '' = the species' own look). `all`: every animal of the species (a group looks alike), else only the selected one. Forms and albino exclude each other. */
+/** CM3: a colour / pattern form or fin form (`id` '' = the species' own look). `all`: every animal of the species (a group looks alike), else only the selected one. Forms and albino exclude each other; R147: id 'albino' is the albino form. */
 export const setForm = (store: SelStore, axis: 'colour' | 'fin', id: string, all = true) => {
   const sid = store.selId, sel = sid == null ? undefined : store.tank.fish.find(q => q.id === sid), sp = sel && getSpecies(sel.species);
-  if (!sel || !sp?.forms || (id && !sp.forms[axis].some(x => x.id === id))) return;
+  const albino = axis === 'colour' && id === ALBINO && !!sp?.albino;   // R147: the albino entry of the Colour menu sets the old flag
+  if (!sel || !sp || (!albino && (!sp.forms || (id && !sp.forms[axis].some(x => x.id === id))))) return;
   store.edit(s => { for (const f of s.fish) if (f.species === sel.species && (all || f.id === sel.id)) {
+    if (albino) { f.albino = true; delete f.form; continue; }
     const k = axis === 'colour' ? 'form' : 'finForm';
-    if (id) { f[k] = id; if (axis === 'colour') delete f.albino; } else delete f[k];
+    if (axis === 'colour') delete f.albino;   // a colour form, or Standard, clears albino
+    if (id) f[k] = id; else delete f[k];
   } });
 };
 
@@ -419,7 +425,7 @@ const rng = (r: [number, number], f: (n: number) => string) => (r[0] === r[1] ? 
 export function speciesDetail(S: TankSetup, sp: Species, fit: Fit, units: Units): SpeciesDetail {
   const c = CARE[sp.id], chem = CHEM[sp.id], g = startGroup(sp), rows: [string, string][] = [];
   if (c) rows.push(['Care level', `${EXPERTISE_NAME[c.care]} (level ${c.care} of 3)`]);
-  if (sp.albino) rows.push(['Albino form', 'Sold in an albino form: switch it on in the Selection drawer once it is in the tank']);
+  if (sp.albino) rows.push(['Albino form', 'Sold in an albino form: pick Albino under Colour in the Selection drawer once it is in the tank']);
   rows.push(['Adult size', sp.female ? `${fmtLen(sp.tl, units)} male, ${fmtLen(sp.female.tl, units)} female` : fmtLen(sp.tl, units)]);
   if (c) rows.push(['Smallest tank', fmtVol(c.minL, units)]);
   const min = recommendedMin(sp.id);
