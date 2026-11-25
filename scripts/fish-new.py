@@ -10,13 +10,15 @@
    5. Build (fish-build.py: thickx from the measured width in the same pass, mass check against every specimen).
    6. Colour (row 58): fish-autosat.py renders the side headless, sets sat so the mid-body saturation matches the sheet, rebuilds
       (2 passes typical). Skipped when the spec has a hand-set sat; --no-autosat skips it.
+   7. Fin transparency (row 61 (11)): new specs get fin_opacity {"preset": "solid"} (the fin-map rules on, fins as solid as before) and a PHOTO CHECK NEEDED
+      line until scripts/fish-fin-class.py records the class from reference photos (fin_opacity_source). fin_opacity: false = opaque fins.
   Pictures stay a separate step: scripts/fish-shots.js in the page (or scripts/fish-autoshot.mjs headless), then fish-contact.py.
 Usage: python fish-new.py <work> <id> "<Common name>" "<Genus species>" <tl_mm> [--body-from-map] [--no-stretch] [--no-autosat]"""
 import sys, os, json, shutil, subprocess, importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 KEEP = ('sat', 'alo', 'aw', 'taper', 'smooth_tail', 'pedt_max', 'clip_head', 'outline', 'fy0', 'erase', 'pec_window', 'anchor_top',
-        'no_tail', 'dorsals', 'smooth', 'warm', 'plan', 'plan_extra', 'fin_gap', 'card_sheet_off', 'sat_auto', 'membrane')
+        'no_tail', 'dorsals', 'smooth', 'warm', 'plan', 'plan_extra', 'fin_gap', 'card_sheet_off', 'sat_auto', 'membrane', 'stalk', 'fin_opacity', 'fin_opacity_source')
 STRETCH_AT = 0.08   # band around the median when there is no measured range (proxy numbers only)
 TOL = 0.02          # built depth within 2 % of the target: no (further) stretch
 
@@ -113,6 +115,11 @@ def build_once(W, ID, NAME, SCI, TL, fsh, flags, S):
         for kk, v in kept.items():
             if '.' not in kk: spec[kk] = v
         if kept: print('kept from the existing spec:', kept)
+    if 'fin_opacity' not in spec: spec['fin_opacity'] = {'preset': 'solid'}   # solid until the photo check sets the class: the translucent type defaults washed out coloured fins (oscar, guppy, gramma; sweep 2026-11-24)
+    if spec.get('fin_opacity') is not False and not spec.get('fin_opacity_source'):
+        print('PHOTO CHECK NEEDED: fin transparency is on defaults. Look at reference photos, then record the class:')
+        print('  python -I scripts/fish-fin-class.py %s --urls' % ID)
+        print('  python -I scripts/fish-fin-class.py %s <clear|translucent|pigmented|solid> [--fin pectoral=clear] --source "..." --maps' % ID)
     json.dump(spec, open(dst, 'w'), indent=1); print('spec ->', os.path.relpath(dst, ROOT))
     run(S('fish-build.py'), dst)
     return built_depth(ID)

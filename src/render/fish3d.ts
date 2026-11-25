@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { analBox, bodyPlan, finRange, drawAnal, drawTail, eyeSpot, pairedFins, profile, tailBox, type Plan } from '../art/fishgen';
 import { FIN_A, FIN_A2C, rng, style } from '../art/paint';
 import type { EdgeMode } from '../scene/types';
-import { cardMaterial, pairedFinTexture } from './textures';
+import { cardMaterial, pairedFinOpacity, pairedFinTexture } from './textures';
 import { PROJ_ART, type ProjLayer } from '../art/projart';
 import { isShrimp3D, shrimpBody } from './shrimp3d';
 
@@ -123,8 +123,11 @@ function bodyGeometry(p: Plan, aspect: number, bend: number, swim = false) {
     const k = 1 - 0.28 * Math.max(0, -ny) + 0.04 * Math.max(0, ny)
       + glow * (0.07 * Math.pow(Math.max(0, ny * 0.6 + nz * 0.4), 4) - 0.045 * Math.max(0, -ny));
     col.push(k, k, k);
+    // tail blend (fin-opacity fish, method row 61): the solid's last stretch fades out (alpha to coverage, so it stays in the opaque pass and
+    // needs no sorting against other fish) onto the card's painting of the same scales, instead of ending in a hard cap where the fin starts
+    if (p.tailBlend) { const t = Math.min(1, Math.max(0, (g.attributes.position.getX(i) + 0.5 - p.pedU) / p.tailBlend)); col.push(t * t * (3 - 2 * t)); }
   }
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, p.tailBlend ? 4 : 3));
   g.setAttribute('aSwL', new THREE.Float32BufferAttribute(new Array(n.count).fill(swim ? 1 : 0), 1)); // swim in place (swim.ts): 1 = the unit body moves, 0 = holds still
   // how squarely the surface faces the side (1 = flank, 0 = edge-on to the projection): where the paint is reliable
   g.setAttribute('aSide', new THREE.Float32BufferAttribute(Array.from({ length: n.count }, (_, i) => Math.abs(n.getZ(i))), 1));
@@ -427,12 +430,15 @@ function finMeshes(art: string, p: Plan, bend: number, edge: EdgeMode, cling = f
       // root at the origin; card frame (x = u, y = -v)
       g.translate(box.u0 + box.w / 2 - f.root[0], -(box.v0 + box.h / 2 - f.root[1]), 0); g.userData.keep = true; geoCache.set(key, g);
     }
-    const mat = cardMaterial(key, pairedFinTexture(art, f, box, edge), edge); mat.userData.fishCard = true; // outlined by fish stand out
+    const mat = cardMaterial(key, pairedFinTexture(art, f, box, edge), edge, THREE.DoubleSide, pairedFinOpacity(art, f, box)); mat.userData.fishCard = true; // outlined by fish stand out
     for (const side of [1, -1]) {
       // flat (plan option, off by default): held out flat like a fish on the glass all the time (hillstream loach)
       const flat = cling || !!(f.kind === 'pelvic' ? p.pelvic?.flat : p.pec?.flat), mesh = new THREE.Mesh(g, mat), a = (f.spread ?? (flat ? SPLAY : SPREAD)[f.kind]) * (finRange(art) && !cling ? 0.3 + 0.7 * Math.min(1, Math.max(0, fin)) : 1); // a folded fish holds its paired fins close too
       // root slightly inside the surface so the base never shows a gap
-      const s = surfaceAt(p, f.root[0], f.root[1], side, bend), z0 = bendZ(bend, s.x);
+      // fin-map fish (tailBlend, method row 61): the belly can sit above the sheet's root (the depth profile is clamped to the fin map), so the
+      // root is held on the solid; otherwise the pelvic hung in the water under the belly
+      const [rt, rb] = profile(p)(f.root[0]), rv = p.tailBlend ? Math.min(rb - 0.004, Math.max(rt + 0.004, f.root[1])) : f.root[1];
+      const s = surfaceAt(p, f.root[0], rv, side, bend), z0 = bendZ(bend, s.x);
       mesh.position.set(s.x, s.y, z0 + (s.z - z0) * 0.85);
       if (f.kind === 'pelvic') mesh.rotation.x = -side * a;
       else if (flat) mesh.rotation.set(-side * a, side * (f.sweep ?? 0.35), 0, 'YXZ'); // flat fin: a = swing of its span out about the body axis (pitch/roll), sweep = swing back about the vertical
@@ -692,7 +698,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
   let g = geoCache.get(key); if (!g) { g = bodyGeometry(p, aspect, b, swim); geoCache.set(key, g); }
   const grp = new THREE.Group(); grp.scale.setScalar(w);
   grp.add(new THREE.Mesh(g, fishMat(`body:${map.uuid}:${fish3d.fade}:${fish3d.wrap}`, () => {
-    const t = bledTexture(map), m = new THREE.MeshBasicMaterial({ map: t.map, vertexColors: true }); m.userData.swim = true; if (p.bodyA !== undefined) { m.transparent = true; m.opacity = Math.min(1, p.bodyA + 0.15); m.depthWrite = false; } if (fish3d.fade) { m.userData.plain = p.sharp ? t.map : t.plain; m.userData.side = p.sharp ? SIDE_SHARP : fish3d.wrap ? SIDE : new THREE.Vector2(0.3, 0.75); } return m;
+    const t = bledTexture(map), m = new THREE.MeshBasicMaterial({ map: t.map, vertexColors: true }); m.userData.swim = true; if (p.tailBlend) m.alphaToCoverage = true; if (p.bodyA !== undefined) { m.transparent = true; m.opacity = Math.min(1, p.bodyA + 0.15); m.depthWrite = false; } if (fish3d.fade) { m.userData.plain = p.sharp ? t.map : t.plain; m.userData.side = p.sharp ? SIDE_SHARP : fish3d.wrap ? SIDE : new THREE.Vector2(0.3, 0.75); } return m;
   })));
   if (p.bodyA === undefined) { const o = new THREE.Mesh(g, outlineMat); o.userData.nolight = true; grp.add(o); }
   const pa = PROJ_ART[art];

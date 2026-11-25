@@ -5,14 +5,16 @@
  */
 import { PLANS, profile } from './fishgen';
 import { FISH_ART } from './placeholder';
-import { PHOTO_FINS } from '../render/textures';
+import { FIN_OPACITY, PHOTO_FINS } from '../render/textures';
 import { PROJ_ART } from './projart';
 
 const base = import.meta.env.BASE_URL;
-const load = (f: string) => new Promise<HTMLCanvasElement>((res, rej) => {
+// `v` = the build's stamp (render.photo.ver, fish-build.py): a rebuilt fish's images keep their URLs, and the browser's image cache served the
+// old opacity map across reloads (2026-11-24); the stamp makes each build's URLs new
+const load = (f: string, v?: string) => new Promise<HTMLCanvasElement>((res, rej) => {
   const im = new Image();
   im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d')!.drawImage(im, 0, 0); res(c); };
-  im.onerror = () => rej(new Error('photofish: ' + f + ' failed to load')); im.src = `${base}art/fish/${f}.webp`;
+  im.onerror = () => rej(new Error('photofish: ' + f + ' failed to load')); im.src = `${base}art/fish/${f}.webp${v ? '?v=' + v : ''}`;
 });
 const files = import.meta.glob('../data/fishart/*.anatomy.json', { eager: true, import: 'default' }) as Record<string, any>;
 
@@ -21,7 +23,9 @@ for (const J of Object.values(files)) {
   if (!R) continue;
   const id: string = R.art;
   try {
-    const [card, top, front, fin] = await Promise.all([load(id), load(id + '-top'), load(id + '-front'), R.finImg ? load(id + '-fin') : Promise.resolve(null)]);
+    const v = R.ver as string | undefined;
+    const [card, top, front, fin, op, finop] = await Promise.all([load(id, v), load(id + '-top', v), load(id + '-front', v), R.finImg ? load(id + '-fin', v) : Promise.resolve(null),
+      R.opacity ? load(id + '-op', v) : Promise.resolve(null), R.opacity ? load(id + '-finop', v) : Promise.resolve(null)]);   // fin opacity maps (method row 61)
     const P: any = (PLANS[id] ??= { ...PLANS[R.plan ?? 'oscar'] }), A = J.anatomy, d = A.depthProfile, F: any = A.fins;
     delete P.fins; delete P.finGrid;
     const pedU = 1 - 1 / A.tlOverSl, SLc = 1 - pedU, U = (s: number) => pedU + SLc * (1 - s / 100), Wd = (x: number) => x / 100 * SLc;
@@ -55,6 +59,7 @@ for (const J of Object.values(files)) {
       if (spans.length) P.finletSpans = spans;
     }
     if (R.finlets && P.dorsal) P.dorsal = { at: P.dorsal.at, len: P.dorsal.len, h: P.dorsal.h, spines: 0, lead: 1, rake: 0.5, tip: 'round', trail: 0, a: P.dorsal.a };
+    if (F.adipose) P.rootedTop = [[U(F.adipose.baseEndPctSL), U(F.adipose.baseStartPctSL)]];   // from the fin map (fish-build.py): the card cut its base away and the adipose floated (black skirt, sweep 2026-11-24)
     if (F.dorsal2) P.dorsal2 = { ...P.dorsal2, at: U(F.dorsal2.baseStartPctSL), len: Wd(F.dorsal2.baseEndPctSL - F.dorsal2.baseStartPctSL), h: Wd(F.dorsal2.maxHeightPctSL) };
     if (F.anal) P.anal = { ...P.anal, at: U(F.anal.baseStartPctSL), len: Wd(F.anal.baseEndPctSL - F.anal.baseStartPctSL), h: Wd(F.anal.maxHeightPctSL), rake: 0.85 };
     // the template plan's spines (oscar: spineH 0.04-0.07) stood taller than a low measured fin and drew a slab of card around it
@@ -81,6 +86,7 @@ for (const J of Object.values(files)) {
       P.eye = { ...P.eye, u, dv: (v - et) / (eb - et) - 0.38, r: (R.eyeFull ?? er) / sl * SLc, iris: R.eyeIris ?? ['#c8902a', '#0a0206'], ...(R.eyePupil ? { pupil: R.eyePupil } : {}), ...(R.pupilFrac ? { pupilFrac: R.pupilFrac } : {}) }; }   // iris sampled from the sheet's own eye (fish-eye-colour.py); amber only for older builds
     if (R.planExtra) Object.assign(P, R.planExtra); // per-model Plan knobs from the spec's plan_extra (cory barbels: method row 53)
     PHOTO_FINS[id] = { img: fin ?? card };
+    if (op && finop) { FIN_OPACITY[id] = { card: op, fin: finop }; P.tailBlend = 0.05; }   // the solid fades onto the card over 5 % of TL before the fin
     PROJ_ART[id] = { top: { img: top }, front: { img: front, k: R.proj.fk, y0: R.proj.y0 } };
     FISH_ART[id] = (ctx, _p, W) => ctx.drawImage(card, 0, 0, W, W * (ctx.canvas.height / ctx.canvas.width));
   } catch (e) { console.warn(e); }

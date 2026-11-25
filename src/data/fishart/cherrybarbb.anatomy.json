@@ -56,7 +56,7 @@
     100
    ],
    "top": [
-    0.53,
+    0.113,
     0.78,
     1.03,
     1.85,
@@ -74,23 +74,23 @@
     15.82,
     17.02,
     18.01,
-    19.11,
-    19.78,
-    19.86,
-    19.7,
-    19.16,
-    16.88,
+    19.085,
+    18.73,
+    18.199,
+    17.135,
+    15.716,
+    14.652,
     12.75,
     11.28,
     9.95,
     8.65,
     8.03,
-    8.11,
-    8.21,
-    8.31
+    8.011,
+    7.856,
+    4.901
    ],
    "bottom": [
-    4.61,
+    2.596,
     5.04,
     5.29,
     5.76,
@@ -109,19 +109,19 @@
     17.73,
     18.09,
     18.09,
-    18.44,
-    19.44,
-    18.62,
+    17.489,
+    17.489,
+    17.135,
     15.96,
-    15.25,
-    16.96,
-    15.19,
-    13.42,
-    11.65,
+    14.83,
+    13.057,
+    11.106,
+    9.333,
+    8.27,
     7.61,
     7.71,
-    7.91,
-    8.11
+    7.853,
+    5.078
    ],
    "axis": "snout tip to peduncle centre, level; values are distance from the axis in % SL; BODY ONLY (opened mask)"
   },
@@ -146,7 +146,7 @@
   },
   "fins": {
    "dorsal": {
-    "baseStartPctSL": 47.52,
+    "baseStartPctSL": 45.21,
     "baseEndPctSL": 71.99,
     "maxHeightPctSL": 11.85,
     "heightProfile": [
@@ -226,8 +226,8 @@
     "note": "fin spines are dark/translucent: heights are lower bounds"
    },
    "anal": {
-    "baseStartPctSL": 77.3,
-    "baseEndPctSL": 88.65,
+    "baseStartPctSL": 68.97,
+    "baseEndPctSL": 89.36,
     "maxHeightPctSL": 4.75,
     "heightProfile": [
      [
@@ -646,13 +646,69 @@
     "pupilFrac": 0.463,
     "proj": {
      "fk": 704.0,
-     "y0": 0.0017
+     "y0": 0.004
     },
     "thickx": 0.756,
     "noTail": false,
     "measuredWidth": true,
     "aspect": 0.52,
-    "finImg": true
+    "finImg": true,
+    "opacity": true,
+    "stalkEdge": [
+     [
+      298.4,
+      196.0
+     ],
+     [
+      296.7,
+      203.3
+     ],
+     [
+      294.1,
+      210.7
+     ],
+     [
+      292.4,
+      218.0
+     ],
+     [
+      291.0,
+      225.3
+     ],
+     [
+      290.7,
+      232.7
+     ],
+     [
+      290.0,
+      240.0
+     ],
+     [
+      290.5,
+      247.3
+     ],
+     [
+      291.1,
+      254.7
+     ],
+     [
+      292.2,
+      262.0
+     ],
+     [
+      293.9,
+      269.3
+     ],
+     [
+      295.7,
+      276.7
+     ],
+     [
+      298.0,
+      284.0
+     ]
+    ],
+    "ver": "59f3567e"
    },
    "fit": "{'thick': 0.78, 'pedT': 0.3, 'rmsPctSL': 2.32, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
   }

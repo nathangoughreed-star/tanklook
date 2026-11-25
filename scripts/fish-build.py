@@ -58,6 +58,16 @@ sq.paste(sheet.crop((0, 0, sheet.width, sy1 + 8)), (0, 0))
 sq.save(os.path.join(work, 'side_full.png'))
 sq.resize((N // 2, N // 2), Image.LANCZOS).save(os.path.join(work, 'side.png'))
 LM = spec['landmarks']
+EDGE = None   # flesh-to-tail-fin line from panel 5's fin map (scripts/fish-stalk-edge.py, method row 61): the SL end and the stalk depth
+if spec.get('fin_opacity') not in (None, False) and spec.get('stalk_edge', True):
+    sw_ = os.path.join(os.path.dirname(spec['sheet']), 'sheet.webp')
+    if os.path.exists(sw_):
+        EDGE = json.loads(run(S('fish-stalk-edge.py'), sw_, LM['ped'][0], LM['ped'][1]).strip() or 'null')
+    if EDGE:
+        print('stalk edge from the fin map: ped %s -> %s (%+.0f px)' % (LM['ped'], EDGE['ped'], EDGE['shift']))
+        LM['ped'] = EDGE['ped']
+    else:
+        print('stalk edge: no 5-panel sheet.webp beside the sheet (or no edge found): ped kept at', LM['ped'])
 for k_ in ('dorsalBase', 'analBase'):  # the fins overhang the tail stalk: a base line that stops short lets the rear outline read fin lobes as body (E5), so run it to the tail base
     pl_ = LM.get(k_) or []
     if pl_:
@@ -95,6 +105,41 @@ for k_ in ('top', 'bottom'):   # from 85 % SL back, the stalk may flare at most 
         v_ = abs(dp_[k_][i_])
         if lo_ is not None and v_ > 1.15 * lo_: dp_[k_][i_] = round(np.sign(dp_[k_][i_]) * 1.15 * lo_, 3); v_ = 1.15 * lo_
         lo_ = v_ if lo_ is None else min(lo_, v_)
+if EDGE:   # the whole depth profile against panel 5's grey body (method row 61): fin roots along the back and belly are not body
+    import importlib.util as ilu_se
+    sp_se = ilu_se.spec_from_file_location('stalkedge', S('fish-stalk-edge.py')); se_ = ilu_se.module_from_spec(sp_se); sp_se.loader.exec_module(se_)
+    A['_rotationDeg'] = J['method']['rotationDeg']
+    SW_ = os.path.join(os.path.dirname(spec['sheet']), 'sheet.webp')
+    ch_ = se_.clamp_profile(SW_, A)
+    for fk_, runs_ in se_.fin_bases(SW_, A).items():   # fin bases from the fin map: only ever widened (a short base cut the fin's front off)
+        cand_ = [(n_, r_) for n_ in (fk_, fk_ + '2') if A['fins'].get(n_) and A['fins'][n_].get('baseStartPctSL') is not None for r_ in runs_]
+        if not cand_: continue
+        n_, (b0_, b1_) = max(cand_, key=lambda c: min(c[1][1], A['fins'][c[0]]['baseEndPctSL']) - max(c[1][0], A['fins'][c[0]]['baseStartPctSL']))
+        if fk_ == 'dorsal':   # a red piece behind every dorsal that does not overlap one: the adipose (black skirt, neon), so the card keeps its root
+            ends_ = [A['fins'][n]['baseEndPctSL'] for n in ('dorsal', 'dorsal2') if A['fins'].get(n) and A['fins'][n].get('baseEndPctSL') is not None]
+            rear_ = [r for r in runs_ if ends_ and r[0] > max(ends_) + 2]
+            if rear_: A['fins']['adipose'] = {'baseStartPctSL': rear_[-1][0], 'baseEndPctSL': rear_[-1][1]}; print('adipose from the fin map: %.1f-%.1f %% SL' % tuple(rear_[-1]))
+        f_ = A['fins'][n_]; o0_, o1_ = f_['baseStartPctSL'], f_['baseEndPctSL']
+        if min(b1_, o1_) - max(b0_, o0_) < 0: continue   # no overlap: a different fin, leave it
+        f_['baseStartPctSL'], f_['baseEndPctSL'] = round(min(o0_, b0_), 2), round(max(o1_, b1_), 2)
+        if (f_['baseStartPctSL'], f_['baseEndPctSL']) != (o0_, o1_): print('%s base from the fin map: %.1f-%.1f -> %.1f-%.1f %% SL' % (n_, o0_, o1_, f_['baseStartPctSL'], f_['baseEndPctSL']))
+    del A['_rotationDeg']
+    if ch_: print('depth profile clamped to the fin map at %d station sides: %s' % (len(ch_), ', '.join('%g %s %.1f->%.1f' % c for c in ch_[:8])))
+STALK = spec.get('stalk')
+if STALK is None and EDGE:   # the fin map's stalk height where the fin starts, split about the axis at the SL end
+    sl_e = A['slPx'] * 2; ax_e = A['landmarks']['snoutPxOriginal'][1] * 2
+    STALK = [round((ax_e - EDGE['top']) / sl_e * 100, 2), round((EDGE['bottom'] - ax_e) / sl_e * 100, 2)]
+    print('stalk depth from the fin map: top %.1f / bottom %.1f %% SL' % tuple(STALK))
+if STALK:   # 'stalk': [top, bottom] % SL, the painted tail stalk's half-depths at 100 % SL (method row 61). Long fin bases that run over the
+    # stalk (betta: dorsal and anal to 98-104 % SL) read as body there, so the solid filled the fin roots and a see-through fin showed it as a
+    # darker block (two layers). From 80 % SL the profile eases down to these values; never raised
+    st_ = dp_['stations']
+    for k_, cap_ in zip(('top', 'bottom'), STALK):
+        v80_ = abs(float(np.interp(80, st_, dp_[k_])))
+        for i_, s_ in enumerate(st_):
+            if s_ <= 80 or v80_ <= cap_: continue
+            u_ = (s_ - 80) / 20; want_ = v80_ + (cap_ - v80_) * u_ * u_ * (3 - 2 * u_)
+            if abs(dp_[k_][i_]) > want_: dp_[k_][i_] = round(float(np.sign(dp_[k_][i_]) or 1) * want_, 3)
 if spec.get('measured_width') and spec.get('smooth_tail', True):   # rear half-widths ease from 60 % SL down to the stalk's measured width (a sheet's top view often ends the body in a step: thick stub, then a thin stalk)
     st_, hw_ = A['depthProfile']['stations'], A['thickness']['halfWidthPctSL']
     i0_ = min(range(len(st_)), key=lambda i: abs(st_[i] - 60)); h0_ = hw_[i0_]; he_ = min(hw_[-5:])
@@ -130,9 +175,31 @@ if spec.get('sat_lin'): common += ['--sat-lin', 1]   # sat applied in linear lig
 if spec.get('solid', 5): common += ['--solid', spec.get('solid', 5)]   # opaque inside the fish silhouette (method row 45); 'solid': 0 = brightness alpha only
 side_card = os.path.join(work, 'side_full.png')
 if spec.get('card_sheet'):   # the body card from a sheet whose panel 1 has the paired fins replaced by the finless flank (the 3D fins draw themselves); the fin card keeps them
-    cs_ = Image.open(spec['card_sheet']).convert('RGB'); sqc = Image.new('RGB', (N, N)); sqc.paste(cs_.crop((0, 0, cs_.width, sy1 + 8)), (0, 0))
+    cs_ = Image.open(spec['card_sheet']).convert('RGB')
+    # flank holes (convict, 2026-11-24): where the finless flank replaced the pectoral, dark stripe pixels came out pure black, and the cutout
+    # reads pure black as background: holes in the body texture. Pixels black on the card sheet but not on the fin sheet are filled from
+    # their surroundings (harmonic fill: each pass, every hole pixel takes the mean of its filled neighbours)
+    ca_ = np.asarray(cs_).astype(float); sa_ = np.asarray(sheet).astype(float)
+    if ca_.shape == sa_.shape:
+        from scipy import ndimage as nd_
+        pasted_ = nd_.binary_dilation(np.abs(ca_ - sa_).max(2) > 30, iterations=15)   # where the finless flank was pasted in (the pectoral's place)
+        body_ = nd_.binary_fill_holes(nd_.binary_closing(sa_.max(2) > 40, iterations=3))   # inside the fish (black not reaching the background)
+        hole_ = (ca_.max(2) < 14) & pasted_ & body_; hole_[sy1 + 8:] = False
+        ex_, ey_, er_ = spec['eye']; yy_, xx_ = np.ogrid[:hole_.shape[0], :hole_.shape[1]]; hole_ &= (xx_ - ex_) ** 2 + (yy_ - ey_) ** 2 > (2.5 * er_) ** 2   # never the pupil
+        hole_ = nd_.binary_dilation(hole_, iterations=3) & body_ & (ca_.max(2) < 60)   # and its dark anti-aliased rim, so the fill does not take its colour
+        if hole_.any():
+            known_ = (~hole_).astype(float); img_ = ca_ * known_[..., None]; k_ = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]], float)
+            ys_, xs_ = np.nonzero(hole_); y0h_, y1h_, x0h_, x1h_ = max(0, ys_.min() - 2), ys_.max() + 3, max(0, xs_.min() - 2), xs_.max() + 3
+            sub_ = img_[y0h_:y1h_, x0h_:x1h_].copy(); w_ = known_[y0h_:y1h_, x0h_:x1h_].copy(); hs_ = hole_[y0h_:y1h_, x0h_:x1h_]
+            for _ in range(400):
+                num_ = np.dstack([nd_.convolve(sub_[..., c] * w_, k_, mode='nearest') for c in range(3)]); den_ = nd_.convolve(w_, k_, mode='nearest')
+                upd_ = hs_ & (den_ > 0); sub_[upd_] = num_[upd_] / den_[upd_, None]; w_[upd_] = 1.0
+            ca_[y0h_:y1h_, x0h_:x1h_] = np.where(hs_[..., None], sub_, ca_[y0h_:y1h_, x0h_:x1h_])
+            cs_ = Image.fromarray(np.clip(ca_, 0, 255).astype(np.uint8)); print('card sheet: %d black flank px filled' % hole_.sum())
+    sqc = Image.new('RGB', (N, N)); sqc.paste(cs_.crop((0, 0, cs_.width, sy1 + 8)), (0, 0))
     side_card = os.path.join(work, 'side_full_card.png'); sqc.save(side_card)
-mem = ['--membrane', ','.join(map(str, spec['membrane']))] if spec.get('membrane') else []   # see-through median fins (method row 61): body card only, the fin card feeds the paired fins, which get their own membrane in textures.ts
+FO = spec.get('fin_opacity')   # per-fin opacity profiles (method row 61): the card keeps coverage only, scripts/fish-fin-opacity.py writes the maps below
+mem = ['--membrane', ','.join(map(str, spec['membrane']))] if spec.get('membrane') and FO is None else []   # see-through median fins (method row 61): body card only, the fin card feeds the paired fins, which get their own membrane in textures.ts
 run(S('fish-cutout-card.py'), side_card, anat, card, *common, *er, *mem)
 fincard = os.path.join(shots, ID + '-fincard.png')
 fincommon = [v for i, v in enumerate(common) if not (v == '--clip-head' or (i and common[i - 1] == '--clip-head'))]   # the fin card is read only inside the fin polygons: no head clip, which cut the tailspot blenny's throat pelvics (method row 47)
@@ -205,9 +272,17 @@ if spec.get('width_pct_sl'):   # handoff step 8 in one pass (method row 44): thi
     print('width: drawn %.1f %% SL, target %.1f%s -> thickx %.3f%s' % (drawn_, want_, ' (proxy range %s)' % spec['width_range'] if spec.get('width_range') else '', THICKX, '' if spec.get('thickx') in (None, THICKX) else ' (spec thickx %s ignored)' % spec['thickx']))
 photo = {'art': ID, 'plan': spec.get('plan', 'oscar'), 'sx': round(sx, 1), 'sl': round(sl, 1), 'ax': round(ax, 1), 'eye': e,
          'pec': spec.get('pectoral'), 'pelvic': spec.get('pelvic'), 'eyeIris': lin_hex(spec.get('eye_iris')), 'eyePupil': spec.get('eye_pupil'), 'eyeFull': spec.get('eye_full'), 'pupilFrac': spec.get('eye_pupil_frac'),
-         'proj': {'fk': round(TL, 1), 'y0': spec.get('fy0', FY0)}, 'thickx': THICKX, 'noTail': bool(spec.get('no_tail')), 'measuredWidth': bool(spec.get('measured_width')), 'aspect': asp, 'finImg': bool(er or spec.get('card_sheet')), **({'planExtra': spec['plan_extra']} if spec.get('plan_extra') else {}), **({'finlets': spec['finlets']} if spec.get('finlets') else {})}
+         'proj': {'fk': round(TL, 1), 'y0': spec.get('fy0', FY0)}, 'thickx': THICKX, 'noTail': bool(spec.get('no_tail')), 'measuredWidth': bool(spec.get('measured_width')), 'aspect': asp, 'finImg': bool(er or spec.get('card_sheet')), **({'planExtra': spec['plan_extra']} if spec.get('plan_extra') else {}), **({'finlets': spec['finlets']} if spec.get('finlets') else {}), **({'opacity': True} if FO is not None and FO is not False else {}), **({'stalkEdge': EDGE['curve']} if EDGE else {})}
 A['render'] = {'note': 'built by scripts/fish-build.py from ' + os.path.basename(sys.argv[1]), 'photo': photo, 'fit': fit}
 J['art'] = ID
+json.dump(J, open(os.path.join(ROOT, 'src', 'data', 'fishart', ID + '.anatomy.json'), 'w', encoding='utf8'), indent=1)
+if FO is not None and FO is not False:   # {} = the defaults by fin type; false = opaque fins as before
+    print(run(S('fish-fin-opacity.py'), ID).strip())
+import hashlib   # build stamp: photofish.ts puts it on the image URLs, so a rebuilt fish's images are never served from the browser's cache
+h_ = hashlib.sha1()
+for f_ in sorted(os.listdir(out)):
+    if f_.startswith(ID + '.') or f_.startswith(ID + '-'): h_.update(open(os.path.join(out, f_), 'rb').read())
+photo['ver'] = h_.hexdigest()[:8]
 json.dump(J, open(os.path.join(ROOT, 'src', 'data', 'fishart', ID + '.anatomy.json'), 'w', encoding='utf8'), indent=1)
 sp = os.path.join(ROOT, 'src', 'data', 'species.json')
 txt = open(sp, encoding='utf8').read()
@@ -220,6 +295,10 @@ else:   # a rebuild keeps the entry but its aspect must follow the new card (gup
     import re as re_
     new_ = re_.sub(r'(\{"id": "%s"[^\n]*?"aspect": )[0-9.]+' % re_.escape(ID), lambda m_: m_.group(1) + str(asp), txt, count=1)
     if new_ != txt: open(sp, 'w', encoding='utf8').write(new_)
+if EDGE:   # self-check picture + warnings against the fin map (method row 61): shots/<id>-mapcheck.png
+    A['_rotationDeg'] = J['method']['rotationDeg']
+    for w_ in se_.check_picture(SW_, A, card, os.path.join(shots, ID + '-mapcheck.png')): print('CHECK body vs fin map:', w_)
+    del A['_rotationDeg']
 print('OK', ID, 'aspect', asp, 'SL px', round(sl), 'TL px', round(TL), fit)
 fsh_ = spec.get('fishshapes') or {}
 if fsh_.get('specimens'):   # mass check against the real specimens at their own SL (rows 35, 44); deep-bodied fish ran 1.1-1.4x so far

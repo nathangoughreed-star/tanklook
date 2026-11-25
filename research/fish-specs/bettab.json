@@ -340,5 +340,12 @@
  },
  "sat": 1.1,
  "dorsals": 2,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "solid",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "solid, pectorals clear (photo check 2026-11-24; Commons: Betta splendens rot.jpg, Betta-splendens-male.jpg; veiltails over plants): long fins solid, plants show only through the thin trailing edges; pectorals small, clear and colourless (the earlier guess had them solid)."
 }
