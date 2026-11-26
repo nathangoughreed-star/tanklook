@@ -341,5 +341,12 @@
    ]
   ]
  },
- "card_sheet": "C:/Users/nreed/fish-sheets/bluetang2-gen/sheet3card.png"
+ "card_sheet": "C:/Users/nreed/fish-sheets/bluetang2-gen/sheet3card.png",
+ "fin_opacity": {
+  "preset": "solid",
+  "pectoral": {
+   "preset": "translucent"
+  }
+ },
+ "fin_opacity_source": "solid, pectoral translucent (photo check): 2026-11-26; Blue_tang__Paracanthurus_hepatus__02.jpg, Paracanthurus_hepatus_-_Wilhelma_01.jpg, 2 more; reef not visible through fins, one photo faint through pectoral"
 }

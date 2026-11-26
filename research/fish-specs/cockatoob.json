@@ -363,8 +363,12 @@
   18.7
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "clear"
+  }
  },
  "sat": 0.72,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "pigmented, pectoral clear (photo check): 2026-11-26; Apistogramma_cacatuoides.jpg, _Happy.jpg, Adult_male_Apistogramma_Cacatuoides.jpg; spotted dorsal and caudal opaque, pectoral clear"
 }

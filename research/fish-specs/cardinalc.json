@@ -358,5 +358,9 @@
  "body_clear": {
   "zones": {}
  },
- "body_clear_source": "solid (photo check): 2026-11-25; Commons: Paracheirodon axelrodi 2.jpg, Cardinal Paracheirodon axelrodi (1).jpg: red the full length, stripe and back opaque over gravel and plants; nothing shows through the body"
+ "body_clear_source": "solid (photo check): 2026-11-25; Commons: Paracheirodon axelrodi 2.jpg, Cardinal Paracheirodon axelrodi (1).jpg: red the full length, stripe and back opaque over gravel and plants; nothing shows through the body",
+ "fin_opacity": {
+  "preset": "clear"
+ },
+ "fin_opacity_source": "clear (photo check): 2026-11-26; Cardinal_Paracheirodon_axelrodi__1_.jpg, __3_.jpg, Paracheirodon_axelrodi_2.jpg; gravel and plant stem showed through every fin"
 }

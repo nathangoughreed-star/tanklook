@@ -355,8 +355,12 @@
   19.6
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "clear"
+  }
  },
  "sat": 0.72,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "pigmented, pectoral clear (photo check): 2026-11-26; Thorichthys_meeki_-_Wilhelma_01.jpg, Thorichthys_meeki_2019_G1.jpg, Cichlasoma_meeki.jpg, Feuermaulbuntbarsch.jpg; speckled dorsal, anal, caudal barely show background, pectoral shows plant stem"
 }

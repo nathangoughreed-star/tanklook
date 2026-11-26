@@ -982,7 +982,7 @@
       226.0
      ]
     ],
-    "ver": "58e7c515"
+    "ver": "a0e06fcd"
    },
    "fit": "{'thick': 0.69, 'pedT': 0.3, 'rmsPctSL': 0.72, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
   }

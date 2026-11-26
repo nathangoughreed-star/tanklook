@@ -431,7 +431,7 @@
   13.1
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "clear"
  },
  "sat": 0.5,
  "sat_auto": true,
@@ -447,5 +447,6 @@
    "sac": null
   }
  },
- "body_clear_source": "head translucent, trunk clear, belly clear, lowerrear clear (photo check): 2026-11-25; Commons Aquarium_de_la_Porte_Dor\u00e9e_-_Kryptopterus_vitreolus_01.jpg (viewed): plants and gravel plainly through the trunk, belly and rear; spine visible as a thin line; head darker (skull, organs) so translucent"
+ "body_clear_source": "head translucent, trunk clear, belly clear, lowerrear clear (photo check): 2026-11-25; Commons Aquarium_de_la_Porte_Dor\u00e9e_-_Kryptopterus_vitreolus_01.jpg (viewed): plants and gravel plainly through the trunk, belly and rear; spine visible as a thin line; head darker (skull, organs) so translucent",
+ "fin_opacity_source": "clear (photo check): 2026-11-26; Kryptopterus_vitreolus.jpg, (Cologne Zoo), (Vivarium Darmstadt); plants and background fully visible through anal, caudal and body"
 }

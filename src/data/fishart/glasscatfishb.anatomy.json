@@ -898,7 +898,7 @@
       "sac": null
      }
     },
-    "ver": "ad7a7fd3"
+    "ver": "7ca350d6"
    },
    "fit": "{'thick': 0.45, 'pedT': 0.0, 'rmsPctSL': 0.7, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
   }
