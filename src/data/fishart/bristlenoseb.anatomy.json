@@ -365,6 +365,7 @@
    "pelvicOrPectoral": null,
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -27.17,
     "outline": [
      [
@@ -487,7 +488,7 @@
     100
    ],
    "halfWidthPctSL": [
-    1.52,
+    1.39,
     1.39,
     2.86,
     4.21,
@@ -756,7 +757,7 @@
      "#2f1f0e"
     ],
     "eyePupil": "#12110b",
-    "eyeFull": 11,
+    "eyeFull": 15,
     "pupilFrac": 0.463,
     "proj": {
      "fk": 880.0,
@@ -826,7 +827,7 @@
       246.0
      ]
     ],
-    "ver": "9aefb826"
+    "ver": "f4fe6594"
    },
    "fit": "{'thick': 1.36, 'pedT': 0.3, 'rmsPctSL': 1.68, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
   }

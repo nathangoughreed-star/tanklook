@@ -317,7 +317,7 @@
   "#2f1f0e"
  ],
  "eye_pupil": "#12110b",
- "eye_full": 11,
+ "eye_full": 15,
  "eye_pupil_frac": 0.463,
  "width_pct_sl": 35.1,
  "fishshapes": {
@@ -346,7 +346,7 @@
  "fin_opacity": {
   "preset": "solid"
  },
- "sat": 0.88,
+ "sat": 1.0,
  "sat_auto": true,
  "outline": "--level --thr 8 --open 9 --snout-open 15",
  "plan_extra": {
