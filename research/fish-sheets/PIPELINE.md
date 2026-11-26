@@ -17,6 +17,11 @@ One runbook, start to finish. Entry point for every fish chat. Written 2026-11-2
 - Run builds in the background and end the turn; no polling.
 - Every fish drawn from real photos with a written look (CLAUDE.md memory: fish art from reference photos). Not cartoony, not photographic.
 - Every number in chat in US units where it is a user-facing size.
+- **Lesson ratchet (2026-11-26).** Every build-time fix (anything in `fish-build.py`, `fish-new.py`, `fishroot.py`, `fish-autosat.py`, `fish-outline.py`, or a new spec field)
+  adds an entry to `research/fish-sheets/lessons.json` **in the same commit**: id, commit, `commit_time`, what it requires (a build stamp, a spec field, or an anatomy path).
+  Where `fish-build.py` itself applies the fix, also set `stamp_by: "fish-build"` so it writes the id into `render.pipeline.lessons` of every fish it builds. Render-time fixes
+  (`photofish.ts`, `fish3d.ts`, `projart.ts`) get a `kind: "render"` entry (history only, no check). The chat that lands the fix then **rebuilds the affected live fish or lists
+  them as owed** in its report (`python -I scripts/fish-gate.py --live` prints exactly who is missing what). Before telling Nathan a batch is done, run `--live` and name anything it flags.
 
 ## 1. Pick the species
 - Nathan approves the list (b7: "Approve all 20", 2026-11-25). Popular roster fish with no sheet, prompt or `fishLive.json` entry.

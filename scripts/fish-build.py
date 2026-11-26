@@ -267,6 +267,11 @@ photo = {'art': ID, 'plan': spec.get('plan', 'oscar'), 'sx': round(sx, 1), 'sl':
 if spec.get('width_fit'): photo['widthFit'] = spec['width_fit']   # 'uniform': one thickx for every station instead of photofish.ts widthScale()'s soft cap
 if spec.get('body_clear') is not None: photo['bodyClear'] = spec['body_clear']   # see-through body zones from the photo check (scripts/fish-body-class.py, method row 62)
 A['render'] = {'note': 'built by scripts/fish-build.py from ' + os.path.basename(sys.argv[1]), 'photo': photo, 'fit': fit}
+try:   # lesson ratchet: stamp the build-time lessons this script applied (research/fish-sheets/lessons.json, read by fish-gate.py --live)
+    import datetime as dt_
+    L_ = json.load(open(os.path.join(ROOT, 'research', 'fish-sheets', 'lessons.json'), encoding='utf8'))
+    A['render']['pipeline'] = {'rev': L_['rev'], 'built': dt_.date.today().isoformat(), 'lessons': [l_['id'] for l_ in L_['lessons'] if l_.get('stamp_by') == 'fish-build' and (l_.get('stamp_if') != 'root_band' or spec.get('root_band', 1))]}
+except Exception as ex_: print('lesson stamp skipped:', ex_)
 J['art'] = ID
 json.dump(J, open(os.path.join(ROOT, 'src', 'data', 'fishart', ID + '.anatomy.json'), 'w', encoding='utf8'), indent=1)
 if FO is not None and FO is not False:   # {} = the defaults by fin type; false = opaque fins as before

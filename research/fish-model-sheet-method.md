@@ -6,6 +6,7 @@ the chat adds it here in the same commit (section 6 says how). The goal is that 
 
 Origin: chat "Pixel-measured outline test: orchid dottyback" (2026-11-19, worktree `inspiring-mendeleev-e8f95e`). Nathan on the
 result: "that model looks pretty great", "Side view very strong". It is the first fish he was happy with.
+**Lesson ratchet:** every build-time fix is registered in `research/fish-sheets/lessons.json` in the same commit, and `python -I scripts/fish-gate.py --live` lists live fish that lack one; the lander rebuilds them or lists them as owed (PIPELINE.md section 0).
 This method sits under `research/species-art-method.md` (reference first) and `research/species-onboarding.md`.
 
 **This is the only fish-model document.** The earlier fish painter (hand-annotated JSON plans, still drawing four fish in the app) is
