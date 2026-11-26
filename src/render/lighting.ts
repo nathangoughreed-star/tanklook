@@ -484,6 +484,9 @@ const AQ_MAP = `#ifdef USE_MAP
     vec2 aqD = fwidth(vMapUv) * max(2.5 * uPop, 1.0); float aqA = 0.0;
     for (int i = 0; i < 8; i++) { float a = float(i) * 0.785398; aqA = max(aqA, texture2D(map, vMapUv + aqD * vec2(cos(a), sin(a))).a); }
     float aqO = smoothstep(0.1, 0.35, aqA - aqTex.a);
+    // a pale fringe (ocellaris b7: the sheet's thin white fin edge) keeps a faint ring only: cards built with colour bleed (fish-cutout-card.py) carry the
+    // fin's own colour in the texels just outside it, so the ring's strength follows it. Older cards' outside texels are black: unchanged.
+    aqO *= 1.0 - 0.75 * smoothstep(0.12, 0.45, dot(aqTex.rgb, vec3(0.2126, 0.7152, 0.0722)));
     aqTex = vec4(mix(aqTex.rgb, vec3(0.05, 0.04, 0.035), aqO), max(aqTex.a, aqO * mix(0.5, 1.0, smoothstep(0.7, 0.95, aqA))));
   }
   diffuseColor *= aqTex;
