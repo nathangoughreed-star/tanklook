@@ -27,6 +27,8 @@ def S(n):
 
 
 sheet = Image.open(spec['sheet']).convert('RGB')
+if spec.get('sheet_fix'):   # painted strokes to remove from every panel (danio barbels; scripts/fishfix.py, method row 66)
+    import fishfix; sheet, n_fix_ = fishfix.sheet_fix(sheet, spec['sheet_fix']); print('sheet_fix: %d px replaced' % n_fix_)
 sheet.save(os.path.join(work, 'sheet.png'))
 def find_bands(thr, gap):
     rows = np.nonzero((np.asarray(sheet).max(2) > thr).any(1))[0]
@@ -163,6 +165,7 @@ if spec.get('root_band', 1):   # pale band at the body / tail-fin join (scripts/
     import fishroot; print('root band: %d px darkened in side_full.png' % fishroot.smooth_root(side_card, LM['ped']))
 if spec.get('card_sheet'):   # the body card from a sheet whose panel 1 has the paired fins replaced by the finless flank (the 3D fins draw themselves); the fin card keeps them
     cs_ = Image.open(spec['card_sheet']).convert('RGB')
+    if spec.get('sheet_fix'): import fishfix; cs_, _ = fishfix.sheet_fix(cs_, spec['sheet_fix'])
     # flank holes (convict, 2026-11-24): where the finless flank replaced the pectoral, dark stripe pixels came out pure black, and the cutout
     # reads pure black as background: holes in the body texture. Pixels black on the card sheet but not on the fin sheet are filled from
     # their surroundings (harmonic fill: each pass, every hole pixel takes the mean of its filled neighbours)

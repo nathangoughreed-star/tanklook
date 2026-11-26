@@ -34,6 +34,20 @@ export function widthScale(hw: number[], thickx: number, fit?: string): number[]
   return hw.map((h, i) => (h > 0 && i < im ? soft[i] * k / h : thickx));
 }
 
+/** Gourami-type feelers: a pelvic whose polygon is a ribbon (area under 5 % of length squared) is a drawn thread 0.3-0.5 % SL wide; at tank size it was
+ *  under a pixel and read as missing (Nathan 2026-11-26, gourami / dwarf / three-spot). The renderer widens it to THREAD_HALF_W each side and fills it with the
+ *  thread's own colour (textures.ts pairedFinTexture, `fill`). Renderer-wide: any build-B fish with a thread-like pelvic gets it. */
+const THREAD_HALF_W = 0.0035;
+const shoelace = (poly: number[][]) => { let a = 0; for (let i = 0; i < poly.length; i++) { const [x0, y0] = poly[i], [x1, y1] = poly[(i + 1) % poly.length]; a += x0 * y1 - x1 * y0; } return a / 2; };
+function threadLike(poly: number[][], len: number): boolean { return len > 0 && Math.abs(shoelace(poly)) < 0.05 * len * len; }
+function inflate(poly: [number, number][], d: number): [number, number][] {
+  const s = shoelace(poly) > 0 ? 1 : -1;   // outward normal = tangent rotated by the winding sign
+  return poly.map((p, i) => {
+    if (i === 0) return p;   // the root stays on the body
+    const q = poly[i - 1], r = poly[(i + 1) % poly.length], tx = r[0] - q[0], ty = r[1] - q[1], n = Math.hypot(tx, ty) || 1;
+    return [p[0] + s * ty / n * d, p[1] - s * tx / n * d] as [number, number];
+  });
+}
 /** The 3D eye covers the iris only: eye_full (fish-eye-colour.py, 1.35 x the sheet's eye r) reached the dark socket round the eye on
  *  nearly every build-B fish, and the dome painted it as iris: a wide pale ring that read as an oversized eye (Nathan 2026-11-25, zebra
  *  danio; all 25 live cards checked: the iris edge sits at 1.0-1.15 r). 1.1 r = 0.815 eye_full; the card's own socket shows round it. */
@@ -110,8 +124,9 @@ export async function loadPhotoFish(only?: ReadonlySet<string>): Promise<Set<str
       P.fins.pectoral = poly; P.fins.pectoralRoot = poly[0];
     }
     if (R.pelvic) {
-      const poly = R.pelvic.poly?.map(([x, y]: number[]) => cv(x, y));
+      let poly = R.pelvic.poly?.map(([x, y]: number[]) => cv(x, y));
       P.pelvic = { u: cv(R.pelvic.root[0], R.pelvic.root[1])[0], len: (R.pelvic.len ?? 120) / sl * SLc, tint: R.pelvic.tint ?? '#6b6354' };
+      if (poly && threadLike(poly, P.pelvic.len)) { poly = inflate(poly, THREAD_HALF_W * SLc); P.pelvic.fill = true; }   // gourami feelers (method row 66)
       if (poly) { P.fins.pelvic = poly; P.fins.pelvicRoot = poly[0]; }
     } else delete P.pelvic;
     delete P.gape; delete P.gapeDrop; P.gillLine = 0;
