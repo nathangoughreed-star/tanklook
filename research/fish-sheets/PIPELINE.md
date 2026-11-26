@@ -95,7 +95,10 @@ One runbook, start to finish. Entry point for every fish chat. Written 2026-11-2
   in the side render. Fish built before 2026-11-25 (the 25 live ones) still have the band until rebuilt with `fish-build.py`.
 - **See-through band at the tail root in Preview light** (Nathan 2026-11-26, method row 66): a runtime issue (tail-blend body wrote its fade into the canvas alpha), fixed in `fish3d.ts` for every fish; no rebuild. If a new fish shows it again, check `p.tailBlend` and the alpha-restore mesh before touching the sheet.
 - **Card blob below the belly** (bristlenose): a pocket left where the sheet's pelvic was erased can hang below the belly; spec `erase: [[x0,y0,x1,y1]]` (sheet px) blacks it out before the cutout.
-- Rows: 44 (fish-new), 56 (depth), 58 (colour), 61 (batch).
+- **Painted barbels / whiskers on the lip** (danio): spec `sheet_fix: [[x0,y0,x1,y1],...]` removes thin pale strokes in all panels before the build (`scripts/fishfix.py`, row 69). `erase` only blacks out and is for things outside the body (row 72); a box on the body edge cuts the body (row 73).
+- **Thread pelvic missing in the spec** (honey gourami: the thread overlaps the anal in panel 1 and `fish-fin-cut.py` merged them): check `pelvic` in the spec of every gourami-type fish; write it from the cyan thread of the label map (row 68). The renderer widens any thread pelvic itself (`photofish.ts threadLike`).
+- **A dark point on a fin tip** that renders as a grey needle (neon rainbow dorsal): spec `erase` over the point (row 72).
+- Rows: 44 (fish-new), 56 (depth), 58 (colour), 61 (batch), 66-67, 70-71.
 
 ## 7. Registration checks (panel, eye, mouth, tail, snout)
 Read the side/3-4/front/top renders beside the sheet. Fix through the spec, then
@@ -114,7 +117,7 @@ Read the side/3-4/front/top renders beside the sheet. Fix through the spec, then
 ## 8. Mass and proportion check
 - `fish-new` prints model g vs every FishBase/specimen value; `scripts/fish-mass.py <anatomy.json> <tl_mm> <a> <b>` recomputes. thickx is set so the mass matches.
 - Proxy fish: compare built depth with a real photo (fish-new stretches the drawn depth to the median; a shallow proxy gives a thin fish).
-- Colour: autosat fixes saturation, not hue. If the render's hue is off (platy red vs sheet orange), set `sat` by hand (drop `sat_auto`) and rebuild (row 54, 58).
+- Colour: autosat fixes saturation, not hue, and now prints `hue render - sheet` per pass with `HUE OFF` beyond 8 deg. If it is off (platy: -19 deg, red vs orange), set `sat` by hand (`sat_auto` false) and re-measure the hue: a lower sat pulled the platy back to the sheet's hue (0.55 gives -2 deg) (rows 54, 58, 70). A fish that hits autosat's 0.5-1.3 clamp with the ratio still off (yellowtangb) needs a look by eye: more sat may only darken it (row 74).
 - Gate: ratio about 1.0; depth within the real photo's range.
 
 ## 9. Fin opacity class (every fish)
@@ -172,11 +175,11 @@ first). Send with SendUserFile, ask approve / fix per fish. Images of a question
   appends a row to `research/fish-sheets/log.csv` (audit numbers only from the script).
 - Update the batch handoff state table (fish, built, verdict, sha, live) and `research/requests.md` (R146). New corrections: method doc rows.
 
-## Open items from b5 (not a batch's job unless Nathan asks)
-platy too red; gourami feelers missing; neon rainbow dorsal spike; danio barbels; angel dark patch at the dorsal base.
+## Open items from b5
+Fixed 2026-11-26 (branch `fish-fixes-pre-b7`, not live until Nathan approves): platy hue (row 70), gourami feelers (68), neon rainbow spike (72), danio barbels (69). Still open: the angel dark patch at the dorsal base could not be reproduced (row 73).
 
 ## Backup of the stored sheets (FG1, 2026-11-26)
 `C:/Users/nreed/fish-sheets` is the only copy of the source sheets (4,298 files, 1.29 GB, outside the repo). Dated copy made 2026-11-26 at `C:/Users/nreed/fish-sheets-backup-2026-11-26` (same machine; Nathan has not named an off-machine place). Weekly, from PowerShell: `robocopy C:\Users\nreed\fish-sheets C:\Users\nreed\fish-sheets-backup-$(Get-Date -f yyyy-MM-dd) /E /COPY:DAT /NFL /NDL /NP`. Never publish the sheets.
 
 ## Build gate (`scripts/fish-gate.py`, FG1, REPORT mode)
-`fish-batch.py` calls `gate()` after each build and writes `gate: {mode, pass, flags, soft, facts}` into `build.json`; the batch end prints a gate table and a "needs a fix" list. Hard flags: mass outside 0.7-1.6x, tlOverSl under 1.15, head/mid width under 0.55, eye outside 2-9 % SL, pectoral spread outside 0.05-0.6, no root-band line in a new build. Soft (to do / watch): mass 0.8-1.45x band, `fin-class-unconfirmed`, `no-visual-check`. Report mode never changes `ok`; block mode is Nathan's call (`MODE` in the script). Backtest of the 81 stored builds: `python -I scripts/fish-gate.py --scan`; test: `python -I scripts/fish-gate-test.py`.
+`fish-batch.py` calls `gate()` after each build and writes `gate: {mode, pass, flags, soft, facts}` into `build.json`; the batch end prints a gate table and a "needs a fix" list. Hard flags: mass outside 0.7-1.6x (hard only when the median of the references is outside too, else soft `mass-outlier`, row 71), tlOverSl under 1.15, head/mid width under 0.55 (judged after the render-time `widthScale`, row 71), eye outside 2-9 % SL, pectoral spread outside 0.05-0.6, no root-band line in a new build. Soft (to do / watch): mass 0.8-1.45x band, `fin-class-unconfirmed`, `no-visual-check`. Report mode never changes `ok`; block mode is Nathan's call (`MODE` in the script). Backtest of the 81 stored builds: `python -I scripts/fish-gate.py --scan`; test: `python -I scripts/fish-gate-test.py`.

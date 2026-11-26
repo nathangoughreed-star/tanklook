@@ -330,13 +330,14 @@
    ]
   ]
  },
- "sat": 1.1,
- "sat_auto": true,
+ "sat": 0.55,
+ "sat_auto": false,
  "fin_opacity": {
   "preset": "pigmented",
   "pectoral": {
    "preset": "clear"
   }
  },
- "fin_opacity_source": "pigmented, pectoral clear (photo check): red / yellow-finned platies in planted tanks: coloured fins barely see-through, clearer only at the caudal edge; pectorals clear. Commons: Xiphophorus maculatus in aqarium.JPG, Xiphophorus maculatus Platy.JPG, Two Xiphophorus maculatus in aquarium.jpg, Rainbow wag platy.jpg"
+ "fin_opacity_source": "pigmented, pectoral clear (photo check): red / yellow-finned platies in planted tanks: coloured fins barely see-through, clearer only at the caudal edge; pectorals clear. Commons: Xiphophorus maculatus in aqarium.JPG, Xiphophorus maculatus Platy.JPG, Two Xiphophorus maculatus in aquarium.jpg, Rainbow wag platy.jpg",
+ "sat_note": "2026-11-26 hand-set: autosat (saturation only) left the render 19 deg redder than the orange sheet; sat 0.55 brings render hue to the sheet hue (render 18 vs sheet 17 deg)"
 }

@@ -474,6 +474,7 @@
    },
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -20.56,
     "outline": [
      [
@@ -916,7 +917,7 @@
       214.0
      ]
     ],
-    "ver": "c8058539"
+    "ver": "92ed0314"
    },
    "fit": "{'thick': 0.71, 'pedT': 0.3, 'rmsPctSL': 0.56, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
   }

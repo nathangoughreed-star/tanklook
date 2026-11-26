@@ -91,13 +91,13 @@
    ],
    "bottom": [
     -0.27,
-    0.23,
-    0.5,
-    0.96,
-    1.46,
-    2.46,
-    3.23,
+    0.48,
+    0.77,
+    1.23,
+    1.61,
+    3.0,
     3.49,
+    3.66,
     4.03,
     4.57,
     4.84,
@@ -332,14 +332,10 @@
      ]
     ]
    },
-   "pelvicOrPectoral": {
-    "rootPctSL": 5.11,
-    "tipPctSL": 5.38,
-    "maxDropPctSL": 1.88,
-    "note": "any fin material under the belly in the head half; pelvic and pectoral are not separable in a side photo"
-   },
+   "pelvicOrPectoral": null,
    "caudal": {
-    "type": "round",
+    "type": "forked",
+    "notchFrac": 0.266,
     "tipUPctSL": -21.24,
     "outline": [
      [
@@ -452,44 +448,44 @@
     100
    ],
    "halfWidthPctSL": [
-    2.92,
-    2.92,
-    2.92,
-    2.92,
-    2.92,
-    2.92,
-    3.28,
-    3.67,
-    4.21,
-    4.57,
-    5.0,
-    6.75,
-    6.79,
-    7.73,
-    8.19,
-    8.64,
-    9.1,
-    9.55,
+    0.81,
+    2.31,
+    2.97,
+    3.05,
+    3.27,
+    3.47,
+    4.03,
+    4.4,
+    4.85,
+    5.39,
+    6.32,
+    7.23,
+    7.0,
+    7.86,
+    8.29,
+    8.72,
+    9.15,
+    9.58,
     10.01,
     9.74,
     9.34,
-    8.8,
-    8.565,
-    7.895,
-    6.892,
-    5.71,
-    4.528,
-    3.525,
-    2.855,
+    8.75,
+    8.517,
+    7.852,
+    6.858,
+    5.685,
+    4.512,
+    3.518,
+    2.853,
     2.705,
     2.377,
     2.096
    ],
    "source": "top panel of the generated sheet, blue-share mask (thr 0.60); the narrower side of the centre line",
    "fit": {
-    "thick": 0.85,
+    "thick": 0.87,
     "pedT": 0.3,
-    "rmsPctSL": 0.83,
+    "rmsPctSL": 0.61,
     "note": "least-squares fit of fish3d sections() half-thickness to the top-view half-width"
    }
   },
@@ -792,9 +788,9 @@
       217.0
      ]
     ],
-    "ver": "8b543b60"
+    "ver": "3c25834b"
    },
-   "fit": "{'thick': 0.85, 'pedT': 0.3, 'rmsPctSL': 0.83, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.87, 'pedT': 0.3, 'rmsPctSL': 0.61, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
   }
  },
  "reliability": {
