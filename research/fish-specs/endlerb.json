@@ -351,8 +351,12 @@
   21.9
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
  },
  "sat": 0.81,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, pectoral clear (photo check): 2026-11-26; Poecilia wingei Campoma Guppy male 008 en 20130428.jpg, Tres picos.jpg, Cologne Zoo 2.jpg; plants through caudal, dorsal, pectoral, rays visible"
 }

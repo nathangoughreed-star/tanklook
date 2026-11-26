@@ -278,7 +278,8 @@
    },
    "pelvicOrPectoral": null,
    "caudal": {
-    "type": "round",
+    "type": "forked",
+    "notchFrac": 0.269,
     "tipUPctSL": -18.01,
     "outline": [
      [
@@ -716,7 +717,7 @@
       226.0
      ]
     ],
-    "ver": "20586d4d"
+    "ver": "ab29937f"
    },
    "fit": "{'thick': 0.75, 'pedT': 0.3, 'rmsPctSL': 0.65, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
   }

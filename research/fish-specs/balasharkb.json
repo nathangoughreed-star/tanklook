@@ -343,8 +343,9 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented"
  },
  "sat": 0.68,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "pigmented (photo check): 2026-11-26; 4 Commons Bala shark photos (Haibarbe); black margins opaque, pale inner band slightly translucent, pelvics and pectorals dark"
 }

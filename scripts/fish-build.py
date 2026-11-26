@@ -217,9 +217,9 @@ run(S('fish-projcards.py'), os.path.join(work, 'sheet.png'), os.path.join(work, 
 out = os.path.join(ROOT, 'public', 'art', 'fish')
 os.makedirs(out, exist_ok=True)
 for src, dst in ((card, ID), (os.path.join(shots, ID + '-proj-top.png'), ID + '-top'), (os.path.join(shots, ID + '-proj-front.png'), ID + '-front')):
-    Image.open(src).save(os.path.join(out, dst + '.webp'), quality=85)
+    Image.open(src).save(os.path.join(out, dst + '.webp'), quality=85, exact=True)   # exact: keep the colour under alpha 0 (the cutout's colour bleed)
 if er or spec.get('card_sheet'):
-    Image.open(fincard).save(os.path.join(out, ID + '-fin.webp'), quality=85)
+    Image.open(fincard).save(os.path.join(out, ID + '-fin.webp'), quality=85, exact=True)
 e = spec['eye']
 # front-layer registration (checklist row 29): fy0 = eye height above the axis minus the front eyes' offset above the front crop's centre row, in TL units.
 # The front eyes are found as the two darkest round blobs of similar height in the upper-middle of the front panel; fall back to the old default.

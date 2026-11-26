@@ -347,8 +347,12 @@
   18.3
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
  },
  "sat": 0.77,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, pectoral clear (photo check): 2026-11-26; Botia almorhae.jpg, Yoyo Loach.jpg, Botia almorhae panoramio; gravel and plants through banded tail and pectoral (medium-low)"
 }

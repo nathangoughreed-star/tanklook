@@ -345,6 +345,16 @@
  "sat": 0.98,
  "sat_auto": true,
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "clear"
+  },
+  "anal": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear, pelvic clear, anal clear (photo check): 2026-11-26; 01.Rasbora_heteromorpha.jpg, Cyprinidae_Trigonostigma_heteromorpha_3.jpg + 1; plants through orange caudal, small fins glassy"
 }

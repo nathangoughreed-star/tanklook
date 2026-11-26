@@ -447,7 +447,8 @@
     "note": "any fin material under the belly in the head half; pelvic and pectoral are not separable in a side photo"
    },
    "caudal": {
-    "type": "round",
+    "type": "forked",
+    "notchFrac": 0.408,
     "tipUPctSL": -17.23,
     "outline": [
      [
@@ -897,7 +898,7 @@
       "sac": null
      }
     },
-    "ver": "490c87a7"
+    "ver": "7ca350d6"
    },
    "fit": "{'thick': 0.45, 'pedT': 0.0, 'rmsPctSL': 0.7, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
   }

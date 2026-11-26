@@ -317,7 +317,7 @@
   "#2f1f0e"
  ],
  "eye_pupil": "#12110b",
- "eye_full": 11,
+ "eye_full": 15,
  "eye_pupil_frac": 0.463,
  "width_pct_sl": 35.1,
  "fishshapes": {
@@ -344,9 +344,12 @@
   36.9
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "translucent"
+  }
  },
- "sat": 0.88,
+ "sat": 1.0,
  "sat_auto": true,
  "outline": "--level --thr 8 --open 9 --snout-open 15",
  "plan_extra": {
@@ -360,5 +363,6 @@
    585,
    325
   ]
- ]
+ ],
+ "fin_opacity_source": "pigmented, pectoral translucent (photo check): 2026-11-26; Ancistrus.jpg, Ancistrus_sp._in_aquarium.jpg, Ancistrus_cirrhosus.jpg, Ancistrus_sp_L144.jpg; spotted fins mostly opaque, gravel faint through pectoral; no clean side view (low confidence)"
 }

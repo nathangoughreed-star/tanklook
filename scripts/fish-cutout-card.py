@@ -49,11 +49,20 @@ if '--solid' in opt:   # --solid T (method row 45): the background is near-black
     else: fish = np.ones(a.shape[:2], bool)
     IN = int(opt.get('--solid-in', 3))   # keep the brightness ramp on a 3 px rim: at 1 px the near-black antialiased fin edges turned into black flecks (ram tail close-up)
     al = np.maximum(al, nd.binary_erosion(fish, iterations=IN).astype(float))
-rgba = Image.fromarray(np.dstack([a, (al * 255).astype(np.uint8)]), 'RGBA').rotate(J['method']['rotationDeg'], resample=Image.BICUBIC, center=(sx, sy))
+if True:   # colour bleed (ocellaris b7, Nathan 2026-11-26: every fin edge a ragged grey halo): the sheet's anti-aliased edge pixels are the fin
+    # colour mixed with the black background, and the brightness ramp keeps them at partial alpha, so a white fringe drew as a grey line. Every pixel
+    # that is not fully opaque takes the colour of its nearest opaque pixel (alpha untouched), so edges carry the fin's own colour.
+    from scipy import ndimage as nd_b
+    _soft = al < 0.98
+    if _soft.any() and (~_soft).any():
+        _ii = nd_b.distance_transform_edt(_soft, return_distances=False, return_indices=True)
+        a = np.where(_soft[..., None], a[_ii[0], _ii[1]], a)
+_rot = lambda i: i.rotate(J['method']['rotationDeg'], resample=Image.BICUBIC, center=(sx, sy))
+rgb_i, al_i = _rot(Image.fromarray(a, 'RGB')), _rot(Image.fromarray((al * 255).astype(np.uint8), 'L'))   # colour and coverage resized apart: an RGBA resize premultiplies and zeroes the colour under alpha 0, which the bleed (above) put there on purpose
 s = 1022 / TL; H = round(1024 * asp)
 card = Image.new('RGBA', (1024, H), (0, 0, 0, 0))
-big = rgba.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-card.paste(big, (round(1022 - sx * s), round(H / 2 - sy * s)), big)
+big = Image.merge('RGBA', (*rgb_i.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS).split(), al_i.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)))
+card.paste(big, (round(1022 - sx * s), round(H / 2 - sy * s)))   # no mask: a masked paste blended RGBA with the empty card, darkening every partly transparent edge pixel (rgb x alpha, alpha squared): the grey fin halo (ocellaris b7, 2026-11-26)
 if '--clip-head' in opt:   # --clip-head 30: head stations (0..30 % SL) have no free fins, so card pixels outside the measured body outline there are slivers the lofted body doesn't cover: remove them
     c = float(opt['--clip-head']); d = J['anatomy']['depthProfile']; SLc = 1022 / J['anatomy']['tlOverSl']
     c_a = np.asarray(card).copy()
