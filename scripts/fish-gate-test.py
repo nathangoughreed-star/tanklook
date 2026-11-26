@@ -19,9 +19,7 @@ else:
     n = sum(not gt['pass'] for gt in rows.values())
     if n / len(rows) > 0.30: bad.append(f'{n} of {len(rows)} hard-flagged: more than 30 %')
     print(f'{len(rows)} builds, {n} hard-flagged; known-good: {good}')
-    print('FAIL
-' + '
-'.join(bad) if bad else 'ok'); rc1 = 1 if bad else 0
+    print('FAIL\n' + '\n'.join(bad) if bad else 'ok'); rc1 = 1 if bad else 0
 
 # --- lesson ratchet (--live): needs no stored sheets; runs on a scratch tree so it does not depend on the live fish
 import tempfile, shutil, json
