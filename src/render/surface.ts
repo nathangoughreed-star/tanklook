@@ -78,6 +78,9 @@ float surfWave(vec2 p, float t) {
 interface Pass { rt: THREE.WebGLRenderTarget; key: string }
 /** One picture per view slot (side A / B), reused across rebuilds (as castPass.ts). */
 const passes = new Map<number, Pass>();
+/** `live`: the animals are in the picture too, so it is redrawn on every frame (their swimming moves them). Off: redrawn only on its key. */
+export const mirrorOpts = { live: false };
+let liveTick = 0;
 /** Counts mirror pictures drawn (tests and the A/B scripts: swimming and caustic steps must add none). */
 export const mirrorStats = { passes: 0 };
 const vcam = new THREE.PerspectiveCamera();
@@ -126,7 +129,7 @@ export function mirrorPass(r: THREE.WebGLRenderer, slot: number, sc: THREE.Scene
   cam.updateMatrixWorld();
   if (!surf || wy === undefined || !surf.visible || !mirrorWanted(cam.matrixWorld.elements[13], wy)) { mirrorOff(); return false; }
   const rw = Math.max(16, Math.round(w / 2)), rh = Math.max(16, Math.round(h / 2));
-  const key = [sc.id, rev, rw, rh, extraKey, ...cam.matrixWorld.elements.map(x => x.toFixed(2)), ...cam.projectionMatrix.elements.map(x => x.toPrecision(6))].join(',');
+  const key = [sc.id, rev, rw, rh, extraKey, mirrorOpts.live ? ++liveTick : 0, ...cam.matrixWorld.elements.map(x => x.toFixed(2)), ...cam.projectionMatrix.elements.map(x => x.toPrecision(6))].join(',');
   let p = passes.get(slot);
   if (!p) {
     const rt = new THREE.WebGLRenderTarget(rw, rh, { depthBuffer: true, stencilBuffer: true, type: THREE.UnsignedByteType, colorSpace: THREE.SRGBColorSpace });
@@ -148,7 +151,7 @@ const ANIMALS = 5;
 
 function draw(r: THREE.WebGLRenderer, sc: THREE.Scene, vc: THREE.Camera, rt: THREE.WebGLRenderTarget) {
   const held: THREE.Object3D[] = [];
-  for (const o of sc.children) if (o.visible && (o.userData.waterSurface || o.userData.surfaceLine || (o.userData.part === ANIMALS && !o.userData.coral))) { o.visible = false; held.push(o); }
+  for (const o of sc.children) if (o.visible && (o.userData.waterSurface || o.userData.surfaceLine || (!mirrorOpts.live && o.userData.part === ANIMALS && !o.userData.coral))) { o.visible = false; held.push(o); }
   const prev = r.getRenderTarget(), on = SURF.uMirOn.value;
   SURF.uMirOn.value = 0; // never sample the picture being drawn
   try {
@@ -158,3 +161,5 @@ function draw(r: THREE.WebGLRenderer, sc: THREE.Scene, vc: THREE.Camera, rt: THR
     for (const o of held) o.visible = true;
   }
 }
+
+if (import.meta.env?.DEV && typeof window !== 'undefined') (window as unknown as { __mirror: unknown }).__mirror = { passes, SURF, stats: mirrorStats, opts: mirrorOpts };
