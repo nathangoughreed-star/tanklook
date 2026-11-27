@@ -188,7 +188,7 @@ export function terrainDisc(T: Tank) {
 const RING_A0 = -Math.PI / 2;
 
 /** Grid rows for a column count, so cells stay roughly square. */
-export const terrainRows = (T: Tank, cols: number) => clamp(Math.round((cols - 1) * T.D / T.L) + 1, 2, 25);
+export const terrainRows = (T: Tank, cols: number) => clamp(Math.round((cols - 1) * T.D / T.L) + 1, 2, Math.max(25, cols));
 
 /** Position (mm, Tank T) of every grid point, in the order of h. */
 export function terrainPoints(t: TerrainSettings, T: Tank): { x: number; depth: number }[] {

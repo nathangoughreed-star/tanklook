@@ -18,6 +18,7 @@ import { NEW_POOL, sampleTerrain } from '../../scene/terrain';
 import { isSalt } from '../../scene/stockEdit';
 import { aquariumOnly } from '../../scope';
 import { BRUSHES, brushDef, isPlantBrush, plantBrushes } from '../../scene/brush';
+import { POUR_SIZE, reposeDeg, roundHeights, settle, smoothAll, type PourTool } from '../../scene/pour';
 import { COPY_DEFAULTS, copyGroup, groupSize, removeGroup, scaleGroup, turnGroup, type Group } from '../../scene/duplicate';
 import { MAX_ITEMS } from '../../scene/items';
 import { LIMITS } from '../../scene/validate';
@@ -294,6 +295,23 @@ export function pickBrush(store: Store, id: string): void {
   store.setBrush({ id: id as never, erase: false, size: Math.min(d.radius[1], Math.max(d.radius[0], store.brush.size)) });
 }
 export const brushIsPlant = isPlantBrush;
+
+// SP2 / R194: the Pour brush. It shapes the custom terrain with the substrate already picked (same swatches, nothing new to choose).
+export interface PourView { on: boolean; tool: PourTool; size: number; sizeMin: number; sizeMax: number; sizeText: string; flow: number; flowText: string; grain: string; repose: number; terrainOn: boolean }
+export function pourView(store: Store, units: Units): PourView {
+  const P = store.pour, sub = store.tank.substrate;
+  const grain = sub.type === 'custom' ? 'your blend' : (SUBSTRATES[sub.type as keyof typeof SUBSTRATES]?.label ?? 'substrate').toLowerCase();
+  return { on: P.on, tool: P.tool, size: P.size, sizeMin: POUR_SIZE[0], sizeMax: POUR_SIZE[1], sizeText: fmtLen(P.size * 2, units), flow: P.flow, flowText: `${P.flow}%`,
+    grain, repose: Math.round(reposeDeg(sub)), terrainOn: store.tank.terrain.on };
+}
+export const pourOn = (store: Store, on: boolean) => store.setPour({ on });
+export const setPourTool = (store: Store, tool: PourTool) => store.setPour({ tool });
+export const setPourSize = (store: Store, size: number) => store.setPour({ size: Math.round(Math.min(POUR_SIZE[1], Math.max(POUR_SIZE[0], size))) });
+export const setPourFlow = (store: Store, flow: number) => store.setPour({ flow: Math.round(Math.min(100, Math.max(5, flow))) });
+/** Smooth the whole poured ground once (one undo step). */
+export const smoothGround = (store: Store) => store.edit(s => { if (!s.terrain.on || !s.terrain.h.length) return; smoothAll(s.terrain, s.tank); roundHeights(s.terrain); });
+/** Let the whole ground slump to the substrate's angle of repose (one undo step). */
+export const settleGround = (store: Store) => store.edit(s => { if (!s.terrain.on || !s.terrain.h.length) return; settle(s.terrain, s.tank, reposeDeg(s.substrate), 40); roundHeights(s.terrain); });
 
 export interface GroupBarView { show: boolean; text: string; n: number }
 export function groupBarView(g: Group): GroupBarView {

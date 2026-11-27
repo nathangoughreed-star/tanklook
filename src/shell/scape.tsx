@@ -9,7 +9,7 @@ import {
   terrainView, placedView, pieceView, brushView, groupBarView, scapeSec, type ScapeSec, type LibraryView, type PlacedView,
   setBlendGrain, setBlendColor, setBlendShare, setBlendMix, addBlendGrain, removeBlendGrain, shuffleBlend, setTerrainOn, setTerrainCols, flattenTerrain,
   removePool, setPoolField, removePiece, duplicatePiece, clearPieces, toggleKeep, reshapePiece, dropPiece, nudgePiece, setField, colourPiece, typePiece, resetLookPiece,
-  brushOn, pickBrush, groupTurn, groupSizeBy, groupDelete, groupDuplicate, GRAINS, KEEP_PROPS,
+  brushOn, pickBrush, pourView, pourOn, setPourTool, setPourSize, setPourFlow, smoothGround, settleGround, groupTurn, groupSizeBy, groupDelete, groupDuplicate, GRAINS, KEEP_PROPS,
 } from './logic/scape';
 import { Icon } from './ui';
 import { MAX_GRAINS } from '../scene/blend';
@@ -150,14 +150,16 @@ export function TerrainBlock({ store, getViewer, slopes }: { store: Store; getVi
   const [pool, setPool] = useState(0);
   const [, setN] = useState(0);
   const tv = terrainView(S, pool), edit = !!getViewer()?.terrainEdit.on;
-  const terrainEdit = (on: boolean, k = pool) => { const v = getViewer(); if (!v) return; v.terrainEdit.on = on; v.terrainEdit.pool = k; v.rebuild(); setN(n => n + 1); };
-  // leaving ends the point editing, as closing the old menu does
-  useEffect(() => () => { const v = getViewer(); if (v?.terrainEdit.on) { v.terrainEdit.on = false; v.rebuild(); } }, []);
+  const terrainEdit = (on: boolean, k = pool) => { const v = getViewer(); if (!v) return; if (on) pourOn(store, false); v.terrainEdit.on = on; v.terrainEdit.pool = k; v.rebuild(); setN(n => n + 1); };
+  // leaving ends the point editing and the pouring, as closing the old menu does
+  useEffect(() => () => { const v = getViewer(); if (v?.terrainEdit.on) { v.terrainEdit.on = false; v.rebuild(); } if (store.pour.on) { pourOn(store, false); if (v) { v.pourRing = null; v.invalidate(); } } }, []);
+  const pouring = () => { if (edit) terrainEdit(false); };
   return (
     <>
       <button type="button" class="tglrow" role="switch" aria-checked={tv.on} onClick={() => { const on = !tv.on; const v = getViewer(); if (v) { v.terrainEdit.on = on; } setTerrainOn(store, on); v?.rebuild(); setN(n => n + 1); }}>
         <span class={`toggle${tv.on ? ' on' : ''}`} />Custom terrain</button>
       <div class="hint">{tv.on ? 'A grid of heights you shape by dragging its points in the tank. Lower the water to make pools.' : 'Off: set the depth at each corner or pick a slope. Turn on for a grid of heights you shape in the tank.'}</div>
+      <PourBlock store={store} getViewer={getViewer} onStart={pouring} />
       {!tv.on ? slopes : (<>
         <SliderRow label="Grid" title="More points shape finer detail" min={3} max={25} value={tv.cols} text={tv.colsText} onInput={v => setTerrainCols(store, v)} />
         <div class="btns">
@@ -172,6 +174,32 @@ export function TerrainBlock({ store, getViewer, slopes }: { store: Store; getVi
         </> : null}
       </>)}
     </>
+  );
+}
+
+/**
+ * Pour (SP2 / R194, Nathan 2026-11-27: pour substrate "to make it exactly how you want"): a brush over the custom
+ * terrain. Press and hold in the tank to pour the substrate picked above (its grain and colour, nothing new to choose);
+ * Shift scoops. It settles to that grain's natural slope (sand flatter, gravel and soil steeper).
+ */
+export function PourBlock({ store, getViewer, onStart }: { store: Store; getViewer: () => Viewer | undefined; onStart?: () => void }) {
+  const pv = pourView(store, store.scene.units);
+  const toggle = () => { const on = !pv.on; if (on) onStart?.(); pourOn(store, on); if (!on) { const v = getViewer(); if (v) { v.pourRing = null; v.invalidate(); } } };
+  const tools = [['pour', 'Pour'], ['scoop', 'Scoop'], ['smooth', 'Smooth']] as const;
+  return (
+    <div class="pourblock">
+      <button type="button" class={`btn sm${pv.on ? ' on' : ''}`} aria-pressed={pv.on} title="Shape the ground by pouring substrate into the tank" onClick={toggle}>{pv.on ? 'Done pouring' : 'Pour substrate'}</button>
+      {pv.on ? (<div class="card">
+        <div class="chips" role="radiogroup" aria-label="Pour tool">{tools.map(([id, label]) => <button type="button" role="radio" class={`chip${pv.tool === id ? ' on' : ''}`} aria-checked={pv.tool === id} onClick={() => setPourTool(store, id)}>{label}</button>)}</div>
+        <SliderRow label="Brush" title="How wide the stream of substrate is" min={pv.sizeMin} max={pv.sizeMax} value={pv.size} text={pv.sizeText} onInput={v => setPourSize(store, v)} />
+        <SliderRow label="Flow" title="How fast it pours (or scoops)" min={5} max={100} value={pv.flow} text={pv.flowText} onInput={v => setPourFlow(store, v)} />
+        <div class="hint">Press and hold in the tank to {pv.tool === 'smooth' ? 'smooth the ground' : `${pv.tool} ${pv.grain}`}{pv.tool === 'smooth' ? '' : '; hold Shift to ' + (pv.tool === 'pour' ? 'scoop' : 'pour')}. It settles to the grain's natural slope, about {pv.repose}°. Undo takes back one stroke.</div>
+        <div class="btns">
+          <button type="button" class="btn sm" disabled={!pv.terrainOn} title="Soften every bump and edge once" onClick={() => smoothGround(store)}>Smooth all</button>
+          <button type="button" class="btn sm" disabled={!pv.terrainOn} title={`Let the whole ground slump to about ${pv.repose}°, as it would once wet`} onClick={() => settleGround(store)}>Settle all</button>
+        </div>
+      </div>) : null}
+    </div>
   );
 }
 

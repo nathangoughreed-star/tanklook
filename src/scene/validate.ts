@@ -65,7 +65,7 @@ export const LIMITS = {
   backdrop: [20, 100] as const,            // mm, 3D back wall depth
   size: [0.15, 1.3] as const,              // custom fish length, fraction of the adult length
   level: [0.1, 1] as const,
-  terrainCols: [3, 25] as const,             // custom terrain grid points along the length
+  terrainCols: [3, 49] as const,             // custom terrain grid points along the length
   terrainMax: 0.95,                        // highest point, fraction of interior height                // water level, fraction of full
   opacity: [0, 0.95] as const,             // water tint after 300 mm
 };
@@ -332,7 +332,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       ...(bool(wa.salt, false) ? { salt: true } : {}),
     },
     terrain: (() => {
-      const cols = Math.round(num(te.cols, d.terrain.cols, ...LIMITS.terrainCols)), rows = Math.round(num(te.rows, 0, 0, 25));
+      const cols = Math.round(num(te.cols, d.terrain.cols, ...LIMITS.terrainCols)), rows = Math.round(num(te.rows, 0, 0, 49)); // 49: the Pour brush's grid (SP2)
       const radial = te.radial === true, arc = radial && typeof te.arc === 'number' ? Math.round(clamp(te.arc, 45, 180)) : 0;
       const size = radial ? (rows >= 1 ? (arc ? pieSize(rows, arc) : radialSize(rows)) : -1) : rows >= 2 ? cols * rows : -1;
       const h = Array.isArray(te.h) && te.h.length === size && te.h.every(v => typeof v === 'number' && Number.isFinite(v))

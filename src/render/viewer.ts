@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { rayHitsDoorBox } from '../interact/doorBox';
 import { fishTL, speciesOf } from '../data/species';
 import { D2R, clamp, depthRatio, floorY, tankUnderside } from '../scene/physics';
+import { groundHeight } from '../scene/terrain';
 import { eyeClear, eyeDist, lensZoom, limitOrbit } from '../scene/orbit';
 import { roomOf } from '../scene/roomlight';
 import { tableOn, tableRing } from '../scene/table';
@@ -357,6 +358,27 @@ export class Viewer {
   }
   /** Custom terrain editing: show grid dots in the edited tanks; `hot` = the dot being dragged. UI state, not scene data. */
   terrainEdit: TerrainEdit = { on: false, hot: null, pool: 0 };
+  /** Pour brush (SP2): where its ring sits on the ground (view i, floor-plan mm, radius mm); null = hidden. */
+  pourRing: { i: number; x: number; depth: number; r: number; scoop?: boolean } | null = null;
+  private pourLine: THREE.LineLoop | null = null;
+  /** Draw the Pour brush's ring hugging the ground (re-added after a rebuild, which replaces the scene). */
+  private placePourRing(active: Viewport[]) {
+    const R = this.pourRing, vp = R && active.find(v => v.i === R.i);
+    if (!R || !vp?.scene) { if (this.pourLine) this.pourLine.visible = false; return; }
+    if (!this.pourLine) {
+      this.pourLine = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, depthTest: false }));
+      this.pourLine.renderOrder = 50; this.pourLine.frustumCulled = false;
+    }
+    const L = this.pourLine, N = 64, pos = new Float32Array(N * 3), S = this.store.scene.tanks[R.i] ?? vp.S;
+    for (let k = 0; k < N; k++) {
+      const a = 2 * Math.PI * k / N, x = R.x + R.r * Math.cos(a), d = R.depth + R.r * Math.sin(a);
+      pos[3 * k] = x; pos[3 * k + 1] = groundHeight(S, vp.T, clamp(x, 0, vp.T.L), clamp(d, 0, vp.T.D)) + 1.5; pos[3 * k + 2] = -d;
+    }
+    L.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3)); L.geometry.computeBoundingSphere();
+    (L.material as THREE.LineBasicMaterial).color.set(R.scoop ? 0xffb070 : 0xffffff);
+    if (L.parent !== vp.scene) vp.scene.add(L);
+    L.visible = true;
+  }
   private drawnListeners = new Set<() => void>();
   /**
    * Middle-drag pan per view, screen px: slides the image window (a lens shift, like the framing), so the eye,
@@ -845,6 +867,7 @@ export class Viewer {
       placeCamera(vp.cam, vp.T, vp.S.camera);
       for (const o of vp.overhead ?? []) o.visible = !this.hideOverhead || vp.cam.position.y < o.userData.overhead;
     }
+    this.placePourRing(active);
     // framing counts the tank and a hood on it, never the lights above: a fixture shows only once zoomed out enough (Nathan 2026-10-09)
     const headroom = (S: TankSetup) => (S.lid === 'hood' ? HOOD_H + 6 : rimHeadroom(S)); // (houseplants on rim planters, lane OG2)
     const bottom = (S: TankSetup) => (S.stand.show ? floorY(S.tank, S.render, S.stand) : 0);

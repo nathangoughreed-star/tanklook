@@ -14,6 +14,7 @@ import { prunePairs } from './pairs';
 import { ensureUids } from './uid';
 import { groupSize, type Group } from './duplicate';
 import type { BrushState } from './brush';
+import { POUR_DEFAULT, type PourState } from './pour';
 import type { CameraSettings, Fish, Item, Scene, TankSetup } from './types';
 
 /** 'scene' = 3D content changed (rebuild), 'view' = camera only (redraw), 'select' = selection only. */
@@ -47,7 +48,10 @@ export class Store {
   selPatches: number[] = [];
   /** Scatter brush (lane SB): the brush tool's state; a UI state, never saved. */
   brush: BrushState = { on: false, erase: false, target: null, id: 'leaf', size: 60, density: 60, leaf: 'mixed' };
-  setBrush(b: Partial<BrushState>) { Object.assign(this.brush, b); if (b.on) this.multi = false; this.emit('select'); }
+  setBrush(b: Partial<BrushState>) { Object.assign(this.brush, b); if (b.on) { this.multi = false; this.pour.on = false; } this.emit('select'); }
+  /** Pour brush (lane SP2, 2026-11-27): shapes the custom terrain by pouring / scooping; a UI state, never saved. */
+  pour: PourState = { ...POUR_DEFAULT };
+  setPour(b: Partial<PourState>) { Object.assign(this.pour, b); if (b.on) { this.multi = false; this.brush.on = false; } this.emit('select'); }
   /** Multi mode (the Multi button, for touch): a plain tap adds to or takes from the group, an empty drag draws a box. */
   multi = false;
   /** Per view: does the panel's editing apply to that tank (the "Edit" box on each view's tab). UI state, not saved. */
@@ -300,7 +304,7 @@ export class Store {
     const cur = this.group;
     this.selectGroup({ fish: [...new Set([...cur.fish, ...g.fish])], items: [...new Set([...cur.items, ...g.items])], patches: [...new Set([...(cur.patches ?? []), ...(g.patches ?? [])])] });
   }
-  setMulti(on: boolean) { if (this.multi !== on) { this.multi = on; if (on) this.brush.on = false; this.emit('select'); } }
+  setMulti(on: boolean) { if (this.multi !== on) { this.multi = on; if (on) { this.brush.on = false; this.pour.on = false; } this.emit('select'); } }
 
   /** Drop group members that no longer exist (deleted, undone, another tank). */
   private pruneExtras() {

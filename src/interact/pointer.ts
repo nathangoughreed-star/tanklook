@@ -30,6 +30,7 @@ import { cycle, gearSel, setGearSel } from '../render/gearSel';
 import { clickTarget, type ClickTarget } from './clickMenu';
 import { viewLocked } from './viewLock';
 import { MAX_PATCHES, addArea, placeSingle, erasable, erasePatches, extendPath, newPatch, patchAt } from '../scene/brush';
+import { POUR_COLS, pourGrid, pourStep, pressTool, roundHeights } from '../scene/pour';
 
 type DragMode = 'front' | 'top' | 'side' | 'glass';
 
@@ -96,6 +97,13 @@ export function placeAt(viewer: Viewer, store: Store, clientX: number, clientY: 
 }
 export type PlaceAt = NonNullable<ReturnType<typeof placeAt>>;
 
+/** The ground itself under the pointer (pieces ignored: the Pour brush shapes the ground under them), in a tank being edited. */
+export function groundAt(viewer: Viewer, store: Store, clientX: number, clientY: number) {
+  const hit = viewer.hitTest(clientX, clientY); if (!hit || viewer.pairShown || !store.isEditing(hit.vp.i)) return null;
+  const S = store.scene.tanks[hit.vp.i], p = surfaceHit(hit.vp, S, hit.ray, new Set(S.items.map(q => q.id))); if (!p) return null;
+  return { vi: hit.vp.i, x: p.x, depth: -p.z };
+}
+
 /** Animals and pieces whose middle lies inside the dragged rectangle (client coordinates) of a view: the box select. */
 function boxPickIn(viewer: Viewer, store: Store, vp: Viewport, x0: number, y0: number, x1: number, y1: number): Group {
   const r = viewer.host.getBoundingClientRect(), S = store.scene.tanks[vp.i], g: Group = { fish: [], items: [] };
@@ -142,6 +150,28 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
   // scatter brush (lane SB): a stroke in progress (paint: the patch it extends; erase: cuts); a held patch being dragged (Multi mode)
   let stroke: { vi: number; id: number | null; erase: boolean } | null = null;
   let pdrag: { vi: number; x: number; d: number; moved: boolean } | null = null;
+  // Pour brush (SP2): press and hold pours (Shift held: scoops); the ground keeps growing under the pointer every frame until release
+  let pourS: { vi: number; x: number; y: number; t: number; raf: number; shift: boolean } | null = null;
+  const pourRing = (clientX: number, clientY: number, shift: boolean) => {
+    const g = store.pour.on ? groundAt(viewer, store, clientX, clientY) : null;
+    viewer.pourRing = g ? { i: g.vi, x: g.x, depth: g.depth, r: store.pour.size, scoop: pressTool(store.pour.tool, shift) === 'scoop' } : null;
+    viewer.invalidate();
+    return g;
+  };
+  const pourTick = (now: number) => {
+    const st = pourS; if (!st) return;
+    const dt = Math.min(0.25, (now - st.t) / 1000); st.t = now;
+    const g = pourRing(st.x, st.y, st.shift);
+    if (g && g.vi === st.vi && dt > 0) {
+      const P = store.pour, tool = pressTool(P.tool, st.shift);
+      store.update(sc => { const S = sc.tanks[st.vi]; pourStep(S.terrain, S.tank, S.substrate, g.x, g.depth, P, tool, dt); }, { coalesce: 'pour-stroke' });
+    }
+    st.raf = requestAnimationFrame(pourTick);
+  };
+  const pourEnd = () => {
+    const st = pourS; if (!st) return; pourS = null; cancelAnimationFrame(st.raf);
+    store.update(sc => { roundHeights(sc.tanks[st.vi].terrain); }, { coalesce: 'pour-stroke' }); store.seal(); // one undo step per stroke
+  };
   let patchPick: number | null = null; // a plain click on painted ground selects that patch (on release, unless it turned the view)
   const brushAt = (clientX: number, clientY: number) => {
     if (!stroke) return;
@@ -192,7 +222,7 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
     if (e.pointerType === 'touch') {
       if (pinch || touches.size >= 2) return;
       if (touches.size === 1) { // the second finger: a pinch, unless something is being dragged
-        if (drag || move || lift || stroke || pdrag) return;
+        if (drag || move || lift || stroke || pdrag || pourS) return;
         const hit0 = viewer.hitTest(e.clientX, e.clientY); if (!hit0) return;
         touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
         try { canvas.setPointerCapture(e.pointerId); } catch { /* not all pointers can be captured */ }
@@ -217,6 +247,16 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
       hit = viewer.hitTest(e.clientX, e.clientY); if (!hit) return;
     }
     try { canvas.setPointerCapture(e.pointerId); } catch { /* not all pointers can be captured */ }
+    // Pour brush: pour (or scoop) while held; Shift flips pour / scoop, Alt orbits as usual. The first press moves the
+    // ground onto the pouring grid (custom terrain, POUR_COLS points across), in the same undo step as the stroke.
+    if (editable && store.pour.on && !e.altKey && hit.dot == null && !hit.pool) {
+      const g = groundAt(viewer, store, e.clientX, e.clientY);
+      if (g && g.vi === vi) {
+        store.update(sc => { const S = sc.tanks[vi]; if (!S.terrain.on || S.terrain.cols < POUR_COLS || !S.terrain.h.length) S.terrain = { ...pourGrid(S, S.tank), on: true }; S.substrate.show = true; }, { coalesce: 'pour-stroke' });
+        pourS = { vi, x: e.clientX, y: e.clientY, t: performance.now(), raf: 0, shift: e.shiftKey };
+        canvas.classList.add('dragging'); pourS.raf = requestAnimationFrame(pourTick); return;
+      }
+    }
     // group select: modifier or Multi mode; a piece or animal toggles, empty water starts a box
     if (editable && hit.dot == null && !hit.pool && (e.shiftKey || e.ctrlKey || e.metaKey || store.multi)) {
       const it = hit.itemId != null ? store.scene.tanks[vi].items.find(q => q.id === hit!.itemId) : undefined;
@@ -318,6 +358,8 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
     if (e.pointerType === 'touch' && first != null && e.pointerId !== first) return;
     if (!e.buttons && e.pointerType === 'mouse') canvas.style.cursor = viewLocked() ? '' : viewer.handleAt(e.clientX, e.clientY) && viewer.standAt(e.clientX, e.clientY) ? 'pointer' : ''; // over a door's handle box
     if (pan) { viewer.setPan(pan.i, e.clientX - pan.x, e.clientY - pan.y); return; }
+    if (pourS) { pourS.x = e.clientX; pourS.y = e.clientY; pourS.shift = e.shiftKey; return; }
+    if (store.pour.on && !e.buttons) pourRing(e.clientX, e.clientY, e.shiftKey);
     if (stroke) { brushAt(e.clientX, e.clientY); return; }
     if (pdrag) {
       const pl = placeAt(viewer, store, e.clientX, e.clientY), g = store.group, pd = pdrag; if (!pl || pl.vi !== pd.vi) return;
@@ -431,6 +473,7 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
     }
     if (pan) { pan = null; canvas.classList.remove('panning'); return; }
     if (gear) { if (gear.moved) store.seal(); else if (e.type === 'pointerup' && focus) { const h = viewer.hitTest(e.clientX, e.clientY); const t = h && clickTarget(viewer, store, h); if (t) focus(t); } /* what is drawn there wins: the grab boxes are loose (clickMenu.ts) */ gear = null; canvas.classList.remove('dragging'); return; }
+    if (pourS) { pourEnd(); canvas.classList.remove('dragging'); return; }
     if (stroke || pdrag) { stroke = null; pdrag = null; store.seal(); canvas.classList.remove('dragging'); return; }
     if (box) {
       const b = box; box = null; boxEl.hidden = true;
@@ -472,6 +515,7 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
   });
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('pointerleave', () => { if (!pourS && viewer.pourRing) { viewer.pourRing = null; viewer.invalidate(); } });
 
   canvas.addEventListener('dblclick', e => {
     const hit = viewer.hitTest(e.clientX, e.clientY); if (!hit || hit.fishId != null || hit.itemId != null) return;
