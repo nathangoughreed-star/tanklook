@@ -14,6 +14,7 @@ import { HOOD_H, PART, buildTank, disposeScene, envKey, lookKey, patchLook, patc
 import { drawViewMap } from './viewmap';
 import { applyFraming, fovFor, frameBox, frameStraightOn, pairCentre, pairEnvelope, placeCamera, windowCentre } from './camera';
 import { castShadows, off as castOff } from './castPass';
+import { mirrorOff, mirrorPass } from './surface';
 import { glowColor, placeSlice, roomLevel, setLightUniforms, setWaterUniforms } from './lighting';
 import { FROST } from './build';
 import { autoStep, levelOf, onPerf, perf, setFps, AUTO_QUALITY } from './perf';
@@ -935,6 +936,8 @@ export class Viewer {
       if (this.hidden.size) for (const o of vp.scene!.children) if (o.visible && this.isHidden(o)) { o.visible = false; held.push(o); }
       // the owner's dashed space outline is a planning aid: never in a PNG export or a thumbnail (Nathan 2026-10-21)
       if (this.exporting) vp.scene!.traverse(o => { if (o.visible && (o.userData.spaceOutline || o.userData.gearSelBox)) { o.visible = false; held.push(o); } });
+      // the water surface from below mirrors the scape (render/surface.ts, VF2 S4): its picture, redrawn only when the view or scene changed
+      const pr = r.getPixelRatio(); mirrorPass(r, vp.i, vp.scene!, vp.cam, this.castRev, vp.w * pr, vp.h * pr, [...this.hidden].join() + (upTo < PART.animals ? '|' + upTo : ''));
       // a painted patch being edited (render/brushmesh.ts): the rest of the tank is drawn, faded toward the room, then the patch over it
       let focus = vp.scene!.children.filter(o => o.userData.focus && o.visible), fade = 0.68;
       // menu focus (render/menuFocus.ts): the open Tech / Animals / Hardscape / Plants menu's parts, the rest faded; never in an export
@@ -949,7 +952,7 @@ export class Viewer {
       for (const o of culled) { o.onBeforeRender = THREE.Object3D.prototype.onBeforeRender; o.onAfterRender = THREE.Object3D.prototype.onAfterRender; }
       cb.setLocked(false); cb.setMask(true); gl.colorMask(true, true, true, true);
     }
-    r.setScissorTest(false); castOff();
+    r.setScissorTest(false); castOff(); mirrorOff();
     if (this.reveal) this.keepFrame();
     if (this.swayFrame) return; // only the plants moved: the maps and the panels that follow each frame stay as they are
     // one viewpoint map per view, at its bottom-left corner, drawn from that view's own camera, tank and person
