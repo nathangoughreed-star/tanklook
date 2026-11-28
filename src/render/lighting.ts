@@ -308,7 +308,7 @@ const AQ_VERT = 'varying vec3 vAqP; varying vec3 vAqN;';
 const AQ_FRAG = `
 uniform vec4 uEm[${AQ_MAX}]; uniform int uEmN; uniform float uMode, uAmb, uBright, uNorm, uBeamM, uRef, uCard, uSub, uFish, uPane; uniform vec3 uLCol;
 float aqSpec = 0.0;
-uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
+uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue, uFxRelief; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
 uniform float uKeyDir, uKeyAtt, uKeyComp, uKeySat; uniform vec4 uKeyK;
 uniform float uFishCap; uniform float uRoomMat, uRoomK, uSpillR, uTankRound, uAlgH; uniform vec3 uSpill, uTankMin, uTankMax; uniform vec4 uWater, uWTint; uniform vec3 uWCol; uniform float uPop, uFishCard, uFishRing;
 varying vec3 vAqP; varying vec3 vAqN;
@@ -583,10 +583,14 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
     Object.assign(shader.uniforms, SWIM);
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\n' + SWIM_DECL).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + SWIM_VERT);
   }
-  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\n' + AQ_FRAG + AQ_TONE_GLSL)
+  // hardscape relief (lane HS): a solid's lighting reads aqNn, the normal bent by the grit height field (items.ts gritN)
+  const relief = this.userData.solid && shader.fragmentShader.includes('gritK()');
+  const aqFrag = relief ? 'vec3 aqNn = vec3(0.0, 1.0, 0.0);\n' + AQ_FRAG.replaceAll('normalize(vAqN)', 'aqNn') : AQ_FRAG;
+  if (relief) shader.fragmentShader = shader.fragmentShader.replace('diffuseColor.rgb *= gritK();', 'diffuseColor.rgb *= gritK();\n  aqNn = normalize(vAqN); if (uFxRelief > 0.5) aqNn = gritN(aqNn, vAqP);');
+  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\n' + aqFrag + AQ_TONE_GLSL)
     .replace('#include <opaque_fragment>', 'vec3 aqLt = aqLight();\n' +
       // caustics (plan VF5): the fixture's share of the light, redistributed into the focused net
-      'aqLt += max(aqLt - vec3(uAmb), 0.0) * aqCaus(normalize(vAqN));\n' +
+      'aqLt += max(aqLt - vec3(uAmb), 0.0) * aqCaus(' + (relief ? 'aqNn' : 'normalize(vAqN)') + ');\n' +
       // fish only (lane FA2): the light may dim a fish but never lift it past its painted colour (a gain above 1 plus the low shoulder flattened pale flanks toward white)
       'if (max(uFish, uFishCard) > 0.5 && uFishCap > 0.5) aqLt /= max(dot(aqLt, vec3(0.2126, 0.7152, 0.0722)), 1.0);\n' +
       '  outgoingLight *= aqLt;\n' + ALGAE_STEP +

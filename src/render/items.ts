@@ -478,6 +478,7 @@ function caveShape(variant: string, seed: number, size: number) {
 /** Fragment code: gritK() = how much darker or lighter this pixel of a solid is, from vGrit (see grit()). Detail finer than
  *  about a pixel fades out (px = mm per pixel), so distant pieces do not shimmer. */
 const GRIT = `varying vec4 vGrit;
+float gHt = 0.0;  // gritK's height field (mm), for gritN
 uniform mediump sampler3D gNoiseT;
 uniform mediump sampler3D gCellT;
 // random numbers from the baked tables (render/gritTex.ts), not hashed here: the D3D compiler inlines every hash, which
@@ -501,13 +502,22 @@ float gFade(float f, float px) { return 1.0 - smoothstep(0.4, 0.9, px * f); }
 const mat3 gR = mat3(0.0, 0.8, 0.6, -0.8, 0.36, -0.48, -0.6, -0.48, 0.64);
 // a line where e < w, antialiased, thinning out (instead of shimmering) once it is under a pixel wide
 float gLine(float e, float w) { float fw = fwidth(e) + 1e-4; return (1.0 - smoothstep(max(w - fw, 0.0), w + fw, e)) * min(1.0, 2.0 * w / fw); }
+// a groove's depth profile where e < w (relief): fades out once it is under ~3 pixels wide, where its slope would
+// only step along the line in 2 x 2 pixel blocks (a dotted line)
+float gGroove(float e, float w) { return (1.0 - smoothstep(0.0, w, e)) * clamp(w / (3.0 * fwidth(e) + 1e-4) - 0.5, 0.0, 1.0); }
 float gStone(vec3 p, float px, float rough, float cracks) {
-  float k = 1.0 + (gF(p * 0.4) - 0.5) * 0.24 * gFade(0.4, px) + (gF(p * 0.07 + 3.0) - 0.5) * 0.2;
-  k *= 1.0 - 0.45 * rough * smoothstep(0.66, 0.76, gN(p * 0.5 + 5.0)) * gFade(0.5, px);  // pits
-  k *= 1.0 - 0.3 * rough * smoothstep(0.7, 0.8, gN(p * 0.18 + 2.0));                         // bigger pocks
+  float fine = (gF(p * 0.4) - 0.5) * gFade(0.4, px), broad = gF(p * 0.07 + 3.0) - 0.5;
+  float nP = gN(p * 0.5 + 5.0), nK = gN(p * 0.18 + 2.0);
+  float pit = smoothstep(0.64, 0.8, nP) * gFade(0.5, px), pock = smoothstep(0.68, 0.84, nK);
+  float pockH = smoothstep(0.6, 0.9, nK);  // relief: the pit noises themselves, unthresholded (thresholded spots embossed into stamped rims)
+  float rd = 1.0 - abs(gN(p * 0.055 + 17.0) * 2.0 - 1.0);  // mid relief (lane HS): ridges and hollows ~1/2 in across
+  float k = 1.0 + fine * 0.24 + broad * 0.2 + (rd - 0.5) * 0.1;
+  k *= 1.0 - 0.45 * rough * pit;  // pits
+  k *= 1.0 - 0.3 * rough * pock;  // bigger pocks
   vec3 q = p * 0.026 + 0.7 * vec3(gN(p * 0.07), gN(p * 0.07 + 3.1), gN(p * 0.07 + 7.7));
   float e = gEdge(q), m = smoothstep(0.5, 0.68, gN(p * 0.02 + 13.0)) * smoothstep(0.3, 0.55, gN(p * 0.06 + 21.0)) * cracks, c = gLine(e, 0.03) * m;
   float lip = (1.0 - smoothstep(0.03, 0.1, e)) * m * gFade(0.12, px);
+  gHt = 0.12 * fine + 3.0 * broad + 2.4 * (rd - 0.5) * (0.6 + 0.4 * rough) - rough * (1.4 * (nK - 0.5) + 0.5 * (nP - 0.5) * gFade(0.5, px) + 0.5 * pockH * pockH) - 1.2 * gGroove(e, 0.05) * m;
   return k * (1.0 + 0.1 * lip * (1.0 - c)) * (1.0 - 0.62 * c);
 }
 float gWood(vec3 g) {
@@ -527,15 +537,19 @@ float gWood(vec3 g) {
   }
   float t2 = th + warp;
   vec3 c = vec3(s, r * cos(t2), r * sin(t2));
-  float k = 1.0 + (gN(vec3(s * 0.03, c.y * 0.45, c.z * 0.45)) - 0.5) * 0.32 * gFade(0.4, px)  // fine grain streaks
-              + (gF(vec3(s * 0.006, c.y * 0.15, c.z * 0.15)) - 0.5) * 0.22;                   // weathered patches
+  float st = (gN(vec3(s * 0.03, c.y * 0.45, c.z * 0.45)) - 0.5) * gFade(0.4, px), wx = gF(vec3(s * 0.006, c.y * 0.15, c.z * 0.15)) - 0.5;
+  float gr = gN(vec3(s * 0.012, c.y * 0.18, c.z * 0.18) + 23.0) - 0.5;  // relief only (lane HS): soft ridges along the grain
+  float k = 1.0 + st * 0.32   // fine grain streaks
+              + wx * 0.22;    // weathered patches
   float e = abs(gN(vec3(s * 0.009, c.y * 0.28, c.z * 0.28) + 5.0) * 2.0 - 1.0);             // splits along the grain
   float m = smoothstep(0.45, 0.65, gN(vec3(s * 0.011, c.y * 0.05, c.z * 0.05) + 9.0));
   k *= 1.0 - 0.6 * gLine(e, 0.045) * m;
+  float fib = abs(gN(vec3(s * 0.02, c.y * 0.6, c.z * 0.6) + 41.0) * 2.0 - 1.0);  // fibres: sharp-bottomed grooves between rounded ridges
+  gHt = 0.25 * st + 1.6 * wx + 2.4 * gr * gFade(0.15, px) + 0.9 * (fib - 0.5) * gFade(0.3, px) - 0.9 * gGroove(e, 0.07) * m + 0.9 * core - 0.25 * ring;
   return k * (1.0 - 0.22 * ring - 0.5 * core);
 }
 float gritK() {
-  int t = int(vGrit.w + 0.5); vec3 p = vGrit.xyz; float px = length(fwidth(p)), k = 1.0; vec3 q = gR * p;
+  int t = int(vGrit.w + 0.5); vec3 p = vGrit.xyz; float px = length(fwidth(p)), k = 1.0; vec3 q = gR * p; gHt = 0.0;
   float tx = vGrit.w - float(t);  // the piece's Texture setting (HG1): -0.4 smooth .. 0 its own .. 0.4 rough
   // stones 1-5 share ONE gStone call (roughness and cracks picked first): the D3D compiler inlines each call site, and
   // five copies of its crack search made this program take 10-22 s to link on a first visit (lane E1 / EF1)
@@ -552,6 +566,7 @@ float gritK() {
     if (tx > 0.0) {  // bark: furrows along the grain, deeper the rougher
       float s = p.x, th = p.y, rr = max(p.z, 0.5), e = abs(gN(vec3(s * 0.025, rr * cos(th) * 0.5, rr * sin(th) * 0.5) + 31.0) * 2.0 - 1.0);
       k *= 1.0 - 1.6 * tx * gLine(e, 0.16) * gFade(0.5, px);
+      gHt -= 3.0 * tx * gGroove(e, 0.2) * gFade(0.5, px);
     }
   }
   else if (t == 7) k = (1.0 + (gF(q * 0.4) - 0.5) * 0.34 * gFade(0.4, px) + (gF(q * 0.05) - 0.5) * 0.3   // clay grain and firing blotches
@@ -563,7 +578,22 @@ float gritK() {
   else if (t == 11) k = (1.0 + (gF(q * 0.08) - 0.5) * 0.2 + (gN(q * 0.45) - 0.5) * 0.18 * gFade(0.45, px))   // hard coral: mottling, corallite cups
                    * (1.0 - 0.3 * smoothstep(0.6, 0.72, gN(q * 0.7 + 3.0)) * gFade(0.7, px));
   else if (t == 12) k = 1.0 + (gF(q * 0.06) - 0.5) * 0.18 + 0.22 * smoothstep(0.55, 0.7, gN(q * 0.6 + 5.0)) * gFade(0.6, px); // soft: pale polyp fuzz
+  // relief (lane HS): the same detail as a height field in mm, darker = deeper (pits, cracks, bark furrows, grain);
+  // gritN bends the lighting normal by its slope, so the key light picks the detail out instead of it being paint only
+  bool own = (t >= 1 && t <= 6) || t == 13 || t == 14;  // stones and wood set gHt themselves
+  if (!own) gHt = t == 9 ? 0.0 : (k - 1.0) * (t == 7 ? 0.6 : t >= 11 ? 0.8 : 1.0);
+  gHt *= 1.0 + 1.5 * tx;
   return k;
+}
+// the normal n bent by the slope of gHt across the screen (Mikkelsen's bump mapping from derivatives, no tangents
+// needed); P = the world position in mm. Slopes are capped so sub-pixel noise cannot flip a facet.
+vec3 gritN(vec3 n, vec3 P) {
+  vec3 dx = dFdx(P), dy = dFdy(P), r1 = cross(dy, n), r2 = cross(n, dx);
+  float det = dot(dx, r1), hx = dFdx(gHt), hy = dFdy(gHt);
+  vec3 g = sign(det) * (hx * r1 + hy * r2);
+  float ad = abs(det), gl = length(g);
+  if (gl > 1.4 * ad) g *= 1.4 * ad / gl;
+  return normalize(ad * n - g);
 }
 `;
 
