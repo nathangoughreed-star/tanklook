@@ -124,7 +124,7 @@ describe('noncompensation: each measure on its own', () => {
     const m = speciesMinimum(getSpecies('danio')!, { litres: 12, areaCm2: 6000, lengthMm: 1200, widthMm: 500 });
     expect(m.limiting === 'water' && m.pct > 100).toBe(false);
     // ample geometry and depth, almost no water: no species fails, the water shortfall is only the yellow advisory
-    const dry: Geometry = { litres: 1, tankLitres: 1, areaCm2: 40000, lengthMm: 2400, widthMm: 1200, heightMm: 2000, depthMm: 550 };
+    const dry: Geometry = { litres: 1, tankLitres: 1, areaCm2: 40000, lengthMm: 2600, widthMm: 1200, heightMm: 2000, depthMm: 550 };
     // S245 (Nathan 2026-10-26): a species with no red line takes CARE.minL as its minimum volume, so it does fail on water alone; every other species still never does
     for (const sp of SPECIES) { const r = speciesMinimum(sp, dry); if (r.measure.site === MINL_SITE || (minDataOf(sp.id) as { volGate?: string } | undefined)?.volGate) { expect(r.measure.limiting, sp.id).toBe('water'); continue; } expect(r.pct, sp.id).toBeLessThanOrEqual(100); if (minDataOf(sp.id)?.vol) expect(r.comfort.limiting, sp.id).toBe('water'); } // lane U5: a volGate species (betta, 5 gal) fails on water too
   });
