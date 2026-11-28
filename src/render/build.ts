@@ -2007,6 +2007,6 @@ export function disposeScene(sc: THREE.Object3D | undefined) {
     const m = o as THREE.Mesh;
     if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose(); // its instance buffers (leaf litter)
     if (!m.geometry?.userData.keep) m.geometry?.dispose();
-    if (m.material) for (const mat of ([] as THREE.Material[]).concat(m.material)) if (!mat.userData.cached && !mat.userData.keep) mat.dispose();
+    if (m.material) for (const mat of ([] as THREE.Material[]).concat(m.material)) if ((!mat.userData.cached && !mat.userData.keep) || mat.userData.perFish) mat.dispose(); // perFish: a fish's own copy of a shared material (swim.ts hookCalm)
   });
 }
