@@ -138,7 +138,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
     const P = poses[i];
     a.yaw = ((a.yaw + 540) % 360) - 180;
     P.x = a.x; P.y = a.y; P.z = a.z; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
-    P.calm = 0; P.fan = 0; P.dig = 0; P.bend = 0; P.und = a.und; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip;
+    P.calm = 0; P.fan = 0; P.dig = 0; P.bend = 0; P.und = a.und; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
     P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : 0; // the mouth works while it sifts
   }
   agents.forEach((a, i) => write(a, i));
