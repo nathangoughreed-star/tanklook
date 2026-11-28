@@ -20,3 +20,7 @@ Code: `src/behavior/clock.ts` (burst / glide / pause), `restPose.ts` (belly on a
 - The tail beats only in a burst (a dart in the cory's case), the body is still in glide and pause, pectorals fan in pauses and at rest.
 - Not in S2: drives and personality, grouping and piles (S4), hiding inside caves and roots, pleco and kuhli (S3), displays (S5). Fish do not avoid each other yet; place capacity keeps rest spots apart.
 - Stuck guard: no progress for 5 s picks another spot; rocks are slid along, not pressed into. A fish's centre is inside rock or wood about 2 % of the time (rest stands at a place edge): accepted for now.
+
+## S2 fixes (Nathan 2026-11-28) and S3 requirements he added
+- Fixed: the whole body (centre, snout, tail) is kept out of rock, wood, glass and caves (the cave interior is off limits to the S2 pilots, S3 opens it for hiding); a resting fish lies flat and fully still (no pectoral fanning, no breathing swell, no tilt); the nose-down pitch (-20 for the cory) applies only while moving along the bottom, and the centre height follows the sand at snout and tail so the snout does not bury; belly rest height is 1.3 x body radius (the old rest height).
+- S3 kuhli (Nathan, 2026-11-28): firmly planted on the substrate or surface, never hovering; far more noodle-like: mostly curved in U and S shapes, rarely straight, head down at the substrate sifting for food. Needs real spine bend (a curved rest pose and a bend driven while sifting), not just the travelling wave.

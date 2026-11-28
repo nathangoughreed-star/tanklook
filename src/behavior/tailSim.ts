@@ -10,7 +10,7 @@ import type { V3 } from './shapes';
 import data from './species.json';
 
 type RestKind = 'belly' | 'perch' | 'hover';
-export interface BhSpecies { zone: 'bottom' | 'water'; speedBL: number; clock: ClockSpec; turn: [number, number]; rest: [number, number]; tilt: number; places: [string, number, RestKind][] }
+export interface BhSpecies { zone: 'bottom' | 'water'; speedBL: number; clock: ClockSpec; turn: [number, number]; rest: [number, number]; tilt: number; moveTilt: number; places: [string, number, RestKind][] }
 export const BH_SPECIES = Object.fromEntries(Object.entries(data).filter(([k]) => !k.startsWith('_'))) as unknown as Record<string, BhSpecies>;
 export const PILOTS = Object.keys(BH_SPECIES);
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -33,6 +33,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   const env = map.env, perch = perches(map), poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>();
   const g: V3 = [0, 0, 0];
   const clear = (x: number, y: number, z: number, out: V3): number => {
+    const hol = map.hollowAt(x, y, z);
+    if (hol && hol.hollow.kind === 'cave') { const m = hol.hollow.mouths[0].dir; out[0] = m[0]; out[1] = m[1]; out[2] = m[2]; return -25; } // inside a cave: out through the mouth (S3 lets fish hide in there)
     const c = env.clearance(x, y, z, out, 60), h = map.hardDist(x, y, z);
     if (h < c) { const n = map.hardNormal(x, y, z); out[0] = n[0]; out[1] = n[1]; out[2] = n[2]; return h; }
     return c;
@@ -67,7 +69,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   }
   /** Where the body centre sits for a goal. */
   const stand = (a: Agent, G: Goal): V3 => {
-    const off = G.kind === 'belly' ? a.rad * 1.15 : G.kind === 'perch' ? a.rad * 1.1 : (G.p[1] - floor(G.p[0], G.p[2]) < a.rad * 3 ? a.rad * 1.5 : 0);
+    const off = G.kind === 'belly' ? a.rad * 1.3 : G.kind === 'perch' ? a.rad * 1.1 : (G.p[1] - floor(G.p[0], G.p[2]) < a.rad * 3 ? a.rad * 1.5 : 0);
     const n: V3 = G.kind === 'hover' ? [0, 1, 0] : G.n;
     return [G.p[0] + n[0] * off, G.p[1] + n[1] * off, G.p[2] + n[2] * off];
   };
@@ -81,14 +83,35 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, fan: 0, calm: 1, dig: 0 });
   }
 
+
+  /** Body-centre height that keeps a bottom fish on the sand: the lowest of centre, snout and tail (pitched nose-down it must not bury the snout). */
+  function groundY(a: Agent): number {
+    const half = a.spec.len * 0.45, cp = Math.cos(a.pitch * D2R), hx = Math.cos(a.yaw * D2R) * cp * half, hz = -Math.sin(a.yaw * D2R) * cp * half, sp = Math.sin(a.pitch * D2R) * half;
+    const off = a.rad * 1.3;
+    return Math.max(floor(a.x, a.z) + off, floor(a.x + hx, a.z + hz) + off - sp * 0.6 + Math.max(0, -sp) * 0.4, floor(a.x - hx, a.z - hz) + off + sp * 0.6 * (sp > 0 ? 1 : 0) - Math.max(0, sp) * 0.4);
+  }
+  /** Keep the WHOLE body out of glass, water line, rock, wood and caves: centre, snout and tail are each pushed clear (a long fish used to poke its nose through). */
+  function collide(a: Agent, dist: number) {
+    const half = a.spec.len * 0.42, cp = Math.cos(a.pitch * D2R), dx = Math.cos(a.yaw * D2R) * cp * half, dz = -Math.sin(a.yaw * D2R) * cp * half, dy = Math.sin(a.pitch * D2R) * half;
+    for (let pass = 0; pass < 2; pass++) {
+      for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, a.rad * 0.9], [-1, a.rad * 0.9]] as [number, number][]) {
+        const cl = clear(a.x + dx * k, a.y + dy * k, a.z + dz * k, g);
+        if (cl < keep) { const push = keep - cl; a.x += g[0] * push; a.y += g[1] * push; a.z += g[2] * push; }
+      }
+    }
+    if (a.sp.zone === 'bottom') a.y = Math.max(a.y, groundY(a));
+    a.x = Math.min(env.max[0] - a.rad, Math.max(a.rad, a.x)); a.z = Math.min(-a.rad, Math.max(env.min[2] + a.rad, a.z)); a.y = Math.min(env.waterTop - a.tall, Math.max(a.rad, a.y));
+  }
+
   function settle(a: Agent, dt: number) {
     const G = a.goal, st = stand(a, G), k = Math.min(1, dt * 5);
     a.x += (st[0] - a.x) * k; a.y += (st[1] - a.y) * k; a.z += (st[2] - a.z) * k;
     const n: V3 = G.kind === 'belly' ? G.n : levelled(G.n, G.kind === 'perch' ? 0.55 : 1);
     if (G.face != null) a.yaw += angDiff(a.yaw, G.face) * Math.min(1, dt * 3);
-    const ang = restAngles(n, a.yaw), tilt = G.kind === 'belly' ? a.sp.tilt : 0, kr = Math.min(1, dt * 4);
+    const ang = restAngles(n, a.yaw), tilt = 0, kr = Math.min(1, dt * 4);
     a.pitch += (ang.pitch + tilt - a.pitch) * kr; a.roll += (ang.roll - a.roll) * kr;
     a.speed = 0;
+    collide(a, 0);
   }
 
   function travel(a: Agent, dt: number) {
@@ -111,22 +134,19 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
     const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min(c.v * peak * facing, dist * 4 + 20);
     a.speed = v;
-    const wantP = bottom ? 0 : Math.max(-35, Math.min(35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D));
+    const wantP = bottom ? (c.phase === 'pause' ? 0 : a.sp.moveTilt) : Math.max(-35, Math.min(35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D));
     a.pitch += (wantP - a.pitch) * Math.min(1, dt * 4); a.roll += (0 - a.roll) * Math.min(1, dt * 4);
     const cp = Math.cos(a.pitch * D2R), step = a.speed * dt;
     a.x += cp * Math.cos(a.yaw * D2R) * step; a.z += -cp * Math.sin(a.yaw * D2R) * step; a.y += Math.sin(a.pitch * D2R) * step;
-    if (bottom) a.y += (floor(a.x, a.z) + a.rad * 1.15 - a.y) * Math.min(1, dt * 10);
-    // stay clear of glass, water line, rock and wood (right at the goal only the centre may not be inside the material), and inside the tank
-    const cl = clear(a.x, a.y, a.z, g), keep = dist > 4 * a.rad ? a.rad * 1.6 : 1;
-    if (cl < keep) { const push = keep - cl; a.x += g[0] * push; a.y += g[1] * push; a.z += g[2] * push; if (bottom) a.y = Math.max(a.y, floor(a.x, a.z) + a.rad); }
-    a.x = Math.min(env.max[0] - a.rad, Math.max(a.rad, a.x)); a.z = Math.min(-a.rad, Math.max(env.min[2] + a.rad, a.z)); a.y = Math.min(env.waterTop - a.tall, Math.max(a.rad, a.y));
+    if (bottom) a.y += (groundY(a) - a.y) * Math.min(1, dt * 12);
+    collide(a, dist);
     a.act = c.phase === 'pause' ? ACT.hover : ACT.swim;
   }
 
   function write(a: Agent, i: number) {
     const P = poses[i], c = a.clock.out;
     P.x = a.x; P.y = a.y; P.z = a.z; a.yaw = ((a.yaw + 540) % 360) - 180; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
-    P.calm = a.mode === 'rest' ? 0 : c.calm; P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? 0.7 : 0.3) : c.fan; P.dig = 0; P.breath = a.mode === 'rest' && a.sp.zone === 'bottom' ? 0.6 : 0;
+    P.calm = a.mode === 'rest' ? 0 : c.calm; P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? 0.7 : 0) : c.fan; P.dig = 0; P.breath = 0;
   }
   agents.forEach(write);
 
@@ -141,7 +161,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
         const a = agents[i];
         if (a.mode === 'rest') {
           settle(a, dt); a.restT -= dt;
-          if (a.restT <= 0) { if (a.goal.place) map.release(a.goal.place, a.spec.id); a.goal = pickGoal(a); a.mode = 'go'; a.clock.kick(); }
+          if (a.restT <= 0) { if (a.goal.place) map.release(a.goal.place, a.spec.id); a.goal = pickGoal(a); a.mode = 'go'; a.act = ACT.swim; a.clock.kick(); }
         } else travel(a, dt);
         write(a, i);
       }

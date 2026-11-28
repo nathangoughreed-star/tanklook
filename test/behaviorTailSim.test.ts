@@ -80,11 +80,34 @@ describe('tail swimmers in the review tank', () => {
     expect(worstPitch).toBeLessThan(90);
   });
   it('a cory at rest lies belly-down on the sand: level on flat ground, near the floor', () => {
-    const cory = specs.find(s => s.kind === 'pandacory')!; let checked = 0;
-    for (let t = 0; t < 120 && checked < 5; t += 0.1) {
+    const cory = specs.find(s => s.kind === 'pandacory')!; let checked = 0, streak = 0;
+    for (let t = 0; t < 240 && checked < 5; t += 0.1) {
       sim.step(0.1); const p = sim.pose(cory.id)!;
-      if (sim.act(cory.id) === 1 && map.hardDist(p.x, p.y, p.z) > 40) { checked++; expect(Math.abs(p.roll)).toBeLessThan(12); expect(p.y - map.env.floorAt(p.x, p.z)).toBeLessThan(cory.len * 0.25); }
+      streak = sim.act(cory.id) === 1 ? streak + 1 : 0;
+      if (streak > 15 && map.hardDist(p.x, p.y, p.z) > 40) { checked++; expect(Math.abs(p.roll)).toBeLessThan(12); expect(p.y - map.env.floorAt(p.x, p.z)).toBeLessThan(cory.len * 0.25); }
     }
+  });
+  it('no fish goes inside the cave, and head and tail stay out of the rock too', () => {
+    const s3 = makeBehaviorSim(specs, map, 11); let inCave = 0, tipsIn = 0, n = 0;
+    for (let t = 0; t < 240; t += 0.05) {
+      s3.step(0.05);
+      for (const sp of specs) {
+        const p = s3.pose(sp.id)!, h = sp.len * 0.4 * Math.cos(p.pitch * Math.PI / 180), yw = p.yaw * Math.PI / 180; n++;
+        if (map.hollowAt(p.x, p.y, p.z)) inCave++;
+        for (const k of [1, -1]) if (map.hardDist(p.x + k * Math.cos(yw) * h, p.y, p.z - k * Math.sin(yw) * h) < 0) tipsIn++;
+      }
+    }
+    expect(inCave / n).toBeLessThan(0.002); expect(tipsIn / n).toBeLessThan(0.03);
+  });
+  it('a cory rests flat and still, and is nose-down only while it moves along the bottom', () => {
+    const cory = specs.find(s => s.kind === 'pandacory')!, s4 = makeBehaviorSim(specs, map, 21); let rests = 0, moves = 0, minMovePitch = 0, streak = 0;
+    for (let t = 0; t < 240; t += 0.05) {
+      s4.step(0.05); const p = s4.pose(cory.id)!, a = s4.act(cory.id);
+      streak = a === 1 ? streak + 1 : 0;
+      if (streak > 30 && map.hardDist(p.x, p.y, p.z) > 40) { const q = s4.pose(cory.id)!; if (Math.abs(q.pitch) < 3 && Math.abs(q.roll) < 6) rests++; expect(q.fan).toBe(0); expect(q.calm).toBe(0); }
+      if (a === 0) { moves++; minMovePitch = Math.min(minMovePitch, p.pitch); }
+    }
+    expect(rests).toBeGreaterThan(100); expect(moves).toBeGreaterThan(10); expect(minMovePitch).toBeLessThan(-12);
   });
   it('mixed sim: non-pilots keep the old sim, pilots the new', () => {
     const other: SwimmerSpec = { ...specs[0], id: 999, kind: 'neon' };
