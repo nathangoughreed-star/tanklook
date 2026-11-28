@@ -19,8 +19,8 @@ describe('kuhli undulator', () => {
       if (map.permeableAt(p.x, p.y, p.z)?.kind === 'root') st.inRoot++;
       else if (p.y - fl > 14) st.hover++;                  // planted: never more than a body width above the bed (roots excepted)
       if (p.y < fl) st.buried++;
-      if (act === 1 && p.y > fl + 2) { st.rest++; if (Math.abs(p.curl ?? 0) > 0.12 || Math.abs(p.ss ?? 0) > 0.04) st.restCurved++; st.restUnd += p.und ?? 0; if ((p.dip ?? 0) > 0.08) st.dipFrames++; st.maxDip = Math.max(st.maxDip, p.dip ?? 0); }
-      else if (act !== 1) { st.move++; st.moveUnd += p.und ?? 0; }
+      if ([1, 4, 5, 6].includes(act) && p.y > fl + 2) { st.rest++; if (Math.abs(p.curl ?? 0) > 0.12 || Math.abs(p.ss ?? 0) > 0.04) st.restCurved++; st.restUnd += p.und ?? 0; if ((p.dip ?? 0) > 0.08) st.dipFrames++; st.maxDip = Math.max(st.maxDip, p.dip ?? 0); }
+      else if (![1, 4, 5, 6].includes(act)) { st.move++; st.moveUnd += p.und ?? 0; }
     }
   }
   it('stays planted on the bed, never hovering, and inside the tank', () => { expect(st.hover / st.n).toBeLessThan(0.02); expect(st.out).toBe(0); });

@@ -56,6 +56,8 @@ export interface SwimmerSpec {
   tall?: number;
   /** BR: species key (opaque: the sim only compares keys). With `foes` it says who this fish may rush. */
   kind?: string;
+  /** R208 S4: 'f' = female (the scene's Fish.sex); absent = male. Owned homes (gudgeon, krib male) go to males. */
+  sex?: 'f';
   /** BR: kinds this fish rushes now and then: built by foes.ts from the same pair rule the compatibility chips use, so a tank shows only the trouble its verdict flags. Absent / empty = peaceful. */
   foes?: string[];
   /** BR: a home keeper that rushes an intruder (a different kind, not much bigger) within about half its leash of home (care.temper >= 1 or care.guard). Needs `habit` with a short leash. */

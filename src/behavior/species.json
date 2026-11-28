@@ -1,8 +1,495 @@
 {
-  "_about": "R208 BH species files for the tail-swimmer pilots (S2). Numbers are judgement tuned on screen, not measurements (the ethograms say the measurements do not exist). belly = how far the body centre sits above the belly as a share of body length, measured from the drawn mesh 2026-11-28 (a resting or perched fish puts its belly on the surface with it); speedBL = peak speed in body lengths per second; turn = [burst, glide] deg/s; rest = seconds held at a place; tilt = degrees added to the rest pitch (always 0: a resting fish lies flat); moveTilt = pitch while moving along the bottom (negative = nose down, the foraging posture); places = [tag, weight, rest pose]; tags are affordance place tags or 'perch' (the top of a rock or wood).",
-  "pandacory": { "zone": "bottom", "belly": 0.096, "speedBL": 6, "clock": { "burst": [0.15, 0.4], "glide": [0.2, 0.6], "pause": [0.1, 0.6], "explosive": true }, "turn": [420, 90], "rest": [3, 14], "tilt": 0, "moveTilt": -20, "places": [["open-sand", 1, "belly"]] },
-  "peacockgudgeon": { "zone": "water", "belly": 0.096, "speedBL": 5, "clock": { "burst": [0.2, 0.45], "glide": [0.3, 0.8], "pause": [0.2, 0.8] }, "turn": [320, 120], "rest": [8, 28], "tilt": 0, "moveTilt": 0, "places": [["perch", 4, "perch"], ["cave-mouth", 2, "perch"], ["overhang", 1, "hover"]] },
-  "kribensis": { "zone": "water", "belly": 0.133, "speedBL": 3, "clock": { "burst": [0.3, 0.8], "glide": [0.6, 1.6], "pause": [0.3, 1.2] }, "turn": [220, 80], "rest": [4, 12], "tilt": 0, "moveTilt": 0, "places": [["overhang", 3, "hover"], ["cave-mouth", 2, "hover"], ["open-sand", 1, "hover"]] },
-  "kuhli": { "zone": "bottom", "belly": 0.044, "body": "und", "speedBL": 1.3, "clock": { "burst": [2, 6], "glide": [0.4, 1], "pause": [0.3, 2.5] }, "turn": [110, 70], "rest": [12, 60], "tilt": 0, "moveTilt": 0, "places": [["open-sand", 5, "sift"], ["open-sand", 2, "bury"], ["root-mass", 2, "root"], ["crevice", 2, "lie"], ["cave-in", 1, "lie"]] },
-  "bristlenose": { "zone": "bottom", "body": "crawl", "speedBL": 0.6, "clock": { "burst": [0.3, 0.7], "glide": [0.01, 0.02], "pause": [1.5, 5] }, "turn": [0, 0], "rest": [0, 0], "tilt": 0, "moveTilt": 0, "places": [] }
+  "_about": "R208 BH species files for the tail-swimmer pilots (S2). Numbers are judgement tuned on screen, not measurements (the ethograms say the measurements do not exist). belly = how far the body centre sits above the belly as a share of body length, measured from the drawn mesh 2026-11-28 (a resting or perched fish puts its belly on the surface with it); speedBL = peak speed in body lengths per second; turn = [burst, glide] deg/s; rest = seconds held at a place; tilt = degrees added to the rest pitch (always 0: a resting fish lies flat); moveTilt = pitch while moving along the bottom (negative = nose down, the foraging posture); places = [tag, weight, rest pose]; tags are affordance place tags or 'perch' (the top of a rock or wood). S4: mind = drives, personality weights, startle escape, home, grouping, foraging (see mind.ts MindSpec). w = species weight per behavior; rise/fall = drive change per second while unmet / met; escape.run = body lengths of the run when no cover is near; home.range in body lengths; group.pull = how much resting neighbours attract a rest spot; forage.eat = patch share per second.",
+  "pandacory": {
+    "zone": "bottom",
+    "belly": 0.096,
+    "speedBL": 6,
+    "clock": {
+      "burst": [
+        0.15,
+        0.4
+      ],
+      "glide": [
+        0.2,
+        0.6
+      ],
+      "pause": [
+        0.1,
+        0.6
+      ],
+      "explosive": true
+    },
+    "turn": [
+      420,
+      90
+    ],
+    "rest": [
+      3,
+      14
+    ],
+    "tilt": 0,
+    "moveTilt": -20,
+    "places": [
+      [
+        "open-sand",
+        1,
+        "belly"
+      ]
+    ],
+    "mind": {
+      "w": {
+        "rest": 1,
+        "forage": 1.4,
+        "explore": 0.7,
+        "follow": 1.3,
+        "hide": 0.8,
+        "air": 1
+      },
+      "rise": {
+        "rest": 0.02,
+        "forage": 0.03,
+        "explore": 0.02,
+        "company": 0.05
+      },
+      "fall": {
+        "rest": 0.06,
+        "forage": 0.04,
+        "explore": 0.12,
+        "company": 0.1
+      },
+      "escape": {
+        "tags": [
+          "overhang",
+          "cave-mouth"
+        ],
+        "how": "dart",
+        "speed": 2.4,
+        "freeze": [
+          3,
+          9
+        ],
+        "spread": 0.9,
+        "run": 6
+      },
+      "home": {
+        "kind": "none"
+      },
+      "group": {
+        "kind": "pile",
+        "pull": 2.2,
+        "radius": 3,
+        "leave": 0.25
+      },
+      "forage": {
+        "kind": "sift",
+        "eat": 0.03,
+        "time": [
+          12,
+          28
+        ]
+      },
+      "airPerHour": 5
+    }
+  },
+  "peacockgudgeon": {
+    "zone": "water",
+    "belly": 0.096,
+    "speedBL": 5,
+    "clock": {
+      "burst": [
+        0.2,
+        0.45
+      ],
+      "glide": [
+        0.3,
+        0.8
+      ],
+      "pause": [
+        0.2,
+        0.8
+      ]
+    },
+    "turn": [
+      320,
+      120
+    ],
+    "rest": [
+      8,
+      28
+    ],
+    "tilt": 0,
+    "moveTilt": 0,
+    "places": [
+      [
+        "perch",
+        4,
+        "perch"
+      ],
+      [
+        "cave-mouth",
+        2,
+        "perch"
+      ],
+      [
+        "overhang",
+        1,
+        "hover"
+      ]
+    ],
+    "mind": {
+      "w": {
+        "rest": 1.2,
+        "forage": 0.9,
+        "explore": 1,
+        "follow": 0.5,
+        "hide": 0.8,
+        "home": 1.2
+      },
+      "rise": {
+        "rest": 0.015,
+        "forage": 0.025,
+        "explore": 0.025,
+        "company": 0.02
+      },
+      "fall": {
+        "rest": 0.05,
+        "forage": 0.05,
+        "explore": 0.12,
+        "company": 0.08
+      },
+      "escape": {
+        "tags": [
+          "cave-mouth",
+          "overhang"
+        ],
+        "how": "dart",
+        "speed": 2.2,
+        "freeze": [
+          5,
+          14
+        ],
+        "spread": 0.6,
+        "run": 5
+      },
+      "home": {
+        "kind": "owned",
+        "tags": [
+          "cave-mouth",
+          "overhang"
+        ],
+        "range": 9,
+        "pose": "perch"
+      },
+      "group": {
+        "kind": "loose",
+        "pull": 0.4,
+        "radius": 4
+      },
+      "forage": {
+        "kind": "pick",
+        "eat": 0.04,
+        "time": [
+          8,
+          20
+        ]
+      }
+    }
+  },
+  "kribensis": {
+    "zone": "water",
+    "belly": 0.133,
+    "speedBL": 3,
+    "clock": {
+      "burst": [
+        0.3,
+        0.8
+      ],
+      "glide": [
+        0.6,
+        1.6
+      ],
+      "pause": [
+        0.3,
+        1.2
+      ]
+    },
+    "turn": [
+      220,
+      80
+    ],
+    "rest": [
+      4,
+      12
+    ],
+    "tilt": 0,
+    "moveTilt": 0,
+    "places": [
+      [
+        "overhang",
+        3,
+        "hover"
+      ],
+      [
+        "cave-mouth",
+        2,
+        "hover"
+      ],
+      [
+        "open-sand",
+        1,
+        "hover"
+      ]
+    ],
+    "mind": {
+      "w": {
+        "rest": 1,
+        "forage": 0.8,
+        "explore": 1,
+        "follow": 1.2,
+        "hide": 0.7,
+        "home": 1.4
+      },
+      "rise": {
+        "rest": 0.015,
+        "forage": 0.025,
+        "explore": 0.025,
+        "company": 0.04
+      },
+      "fall": {
+        "rest": 0.05,
+        "forage": 0.05,
+        "explore": 0.12,
+        "company": 0.08
+      },
+      "escape": {
+        "tags": [
+          "cave-mouth",
+          "overhang"
+        ],
+        "how": "dart",
+        "speed": 2.0,
+        "freeze": [
+          5,
+          12
+        ],
+        "spread": 0.5,
+        "run": 5
+      },
+      "home": {
+        "kind": "owned",
+        "tags": [
+          "cave-mouth",
+          "overhang"
+        ],
+        "range": 8,
+        "pose": "hover"
+      },
+      "group": {
+        "kind": "pair",
+        "pull": 0.5,
+        "radius": 4
+      },
+      "forage": {
+        "kind": "pick",
+        "eat": 0.04,
+        "time": [
+          8,
+          20
+        ]
+      }
+    }
+  },
+  "kuhli": {
+    "zone": "bottom",
+    "belly": 0.044,
+    "body": "und",
+    "speedBL": 1.3,
+    "clock": {
+      "burst": [
+        2,
+        6
+      ],
+      "glide": [
+        0.4,
+        1
+      ],
+      "pause": [
+        0.3,
+        2.5
+      ]
+    },
+    "turn": [
+      110,
+      70
+    ],
+    "rest": [
+      12,
+      60
+    ],
+    "tilt": 0,
+    "moveTilt": 0,
+    "places": [
+      [
+        "open-sand",
+        2,
+        "bury"
+      ],
+      [
+        "open-sand",
+        1.6,
+        "lie"
+      ],
+      [
+        "root-mass",
+        2,
+        "root"
+      ],
+      [
+        "crevice",
+        2,
+        "lie"
+      ],
+      [
+        "cave-in",
+        1,
+        "lie"
+      ]
+    ],
+    "mind": {
+      "w": {
+        "rest": 1.1,
+        "forage": 1.2,
+        "explore": 0.5,
+        "follow": 0.6,
+        "hide": 1
+      },
+      "rise": {
+        "rest": 0.012,
+        "forage": 0.03,
+        "explore": 0.012,
+        "company": 0.03
+      },
+      "fall": {
+        "rest": 0.03,
+        "forage": 0.03,
+        "explore": 0.1,
+        "company": 0.08
+      },
+      "escape": {
+        "tags": [
+          "root-mass",
+          "crevice",
+          "cave-in"
+        ],
+        "how": "dart",
+        "speed": 2.0,
+        "freeze": [
+          8,
+          24
+        ],
+        "spread": 0.9,
+        "run": 4
+      },
+      "home": {
+        "kind": "shared"
+      },
+      "group": {
+        "kind": "knot",
+        "pull": 2.6,
+        "radius": 1.2,
+        "leave": 0.55
+      },
+      "forage": {
+        "kind": "sift",
+        "eat": 0.03,
+        "time": [
+          14,
+          34
+        ]
+      }
+    }
+  },
+  "bristlenose": {
+    "zone": "bottom",
+    "body": "crawl",
+    "speedBL": 0.6,
+    "clock": {
+      "burst": [
+        0.3,
+        0.7
+      ],
+      "glide": [
+        0.01,
+        0.02
+      ],
+      "pause": [
+        1.5,
+        5
+      ]
+    },
+    "turn": [
+      0,
+      0
+    ],
+    "rest": [
+      0,
+      0
+    ],
+    "tilt": 0,
+    "moveTilt": 0,
+    "places": [],
+    "mind": {
+      "w": {
+        "rest": 1,
+        "forage": 1.6,
+        "explore": 0.7,
+        "hide": 0.8,
+        "home": 1.2
+      },
+      "rise": {
+        "rest": 0.012,
+        "forage": 0.02,
+        "explore": 0.012
+      },
+      "fall": {
+        "rest": 0.03,
+        "forage": 0.03,
+        "explore": 0.1
+      },
+      "escape": {
+        "tags": [
+          "cave-in"
+        ],
+        "how": "clamp",
+        "speed": 1,
+        "freeze": [
+          6,
+          15
+        ],
+        "spread": 0.3,
+        "run": 0
+      },
+      "home": {
+        "kind": "owned",
+        "tags": [
+          "cave-in"
+        ],
+        "range": 14,
+        "pose": "ceil"
+      },
+      "group": {
+        "kind": "none",
+        "pull": 0,
+        "radius": 0
+      },
+      "forage": {
+        "kind": "graze",
+        "eat": 0.06,
+        "time": [
+          8,
+          22
+        ]
+      }
+    }
+  }
 }

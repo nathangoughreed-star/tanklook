@@ -1106,6 +1106,7 @@ export class Viewer {
   /** BR: a click on open water in the look-only view sets off an alarm there (fish bolt, schools tighten); false when it hit an animal or a piece, or missed the water. */
   startleAtPoint(clientX: number, clientY: number): boolean {
     const h = this.hitTest0(clientX, clientY); if (!h || h.fishId != null || h.itemId != null) return false;
+    if (!this.roam.onStartle) this.roam.onStartle = (x, y, z, r) => this.cling.startle(x, y, z, r);
     return this.roam.startleRay(h.ray);
   }
   private hitTest0(clientX: number, clientY: number) {

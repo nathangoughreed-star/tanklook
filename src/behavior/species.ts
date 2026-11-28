@@ -2,10 +2,12 @@
 // 'crawl' (crawlSim.ts, the bristlenose: it runs through render/cling.ts, not roam).
 import type { ClockSpec } from './clock';
 import data from './species.json';
+import type { MindSpec } from './mind';
 
 export interface BhSpecies {
   zone: 'bottom' | 'water'; belly?: number; body?: 'tail' | 'und' | 'crawl'; speedBL: number; clock: ClockSpec; turn: [number, number]; rest: [number, number]; tilt: number; moveTilt: number;
   places: [string, number, string][];
+  mind: MindSpec;
 }
 export const BH_SPECIES = Object.fromEntries(Object.entries(data).filter(([k]) => !k.startsWith('_'))) as unknown as Record<string, BhSpecies>;
 export const bodyOf = (id: string | undefined): 'tail' | 'und' | 'crawl' | null => { const s = id ? BH_SPECIES[id] : undefined; return s ? s.body ?? 'tail' : null; };
