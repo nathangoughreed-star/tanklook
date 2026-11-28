@@ -93,6 +93,8 @@ export const CARE: Record<string, AnimalCare> = {
   bichir: A(2, 445, 0, [24, 28], { prey: { mm: 110 } }), // R150 (2026-11-25): minL = the mean of 5 minimums, 117.5 gal; prey = an estimate, a third of its length
   clownknife: A(3, 757, 1, [24, 28], { prey: { mm: 450 }, solo: true }), // R150: minL = 200 gal (Furry Critter's minimum); prey = half its length (a knifefish care page)
   bambooshark: A(3, 859, 1, [22, 26], { prey: { mm: 150 }, solo: true }), // R150: minL = the mean of 3 minimums, 227 gal; prey = an estimate (crabs, shrimp, small fish)
+  domino: A(1, 132, 2, [22, 26], { solo: true, preyChecked: true, coral: 1 }), // R202 (2026-11-28): minL = the mean of 5 minimums, 35 gal
+  flamehawk: A(2, 139, 1, [23, 27], { solo: true, fam: 'hawkfish', prey: { mm: 40, cats: ['sw-invert', 'sw-fish'] } }), // R202 (2026-11-28): minL = the mean of 3 minimums, 36.7 gal; prey = an estimate
   pajamacardinal: A(1, 98, 0, [22, 26], { preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
   yellowtailblue: A(1, 106, 1, [22, 26], { preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
   tailspotblenny: A(1, 45, 0, [24, 26], { solo: true, fam: 'blenny', preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)

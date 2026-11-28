@@ -845,6 +845,18 @@
    "src": "fishbase-bayes",
    "model": 1.39
   },
+  "domino": {
+   "a": 0.03467,
+   "b": 2.93,
+   "src": "fishbase-bayes",
+   "note": "FishBase Bayesian estimate (TL cm) for the species' body-shape group; no species length-weight rows were found (R202)"
+  },
+  "flamehawk": {
+   "a": 0.01585,
+   "b": 3.05,
+   "src": "fishbase-bayes",
+   "note": "FishBase Bayesian estimate (TL cm) from subfamily and body-shape data; no species length-weight rows exist (R202)"
+  },
   "pajamacardinal": {
    "a": 0.02188,
    "b": 3.09,

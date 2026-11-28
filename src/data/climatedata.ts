@@ -19,6 +19,8 @@ export const WATER: Record<string, { ok: R; tol: R; est?: true }> = {
   flameangel: { ok: [22,26], tol: [20,28] },
   lawnmowerblenny: { ok: [24,26], tol: [22,28] },
   orchiddottyback: { ok: [24,26], tol: [22,28] },
+  domino: { ok: [22,26], tol: [20,28] },
+  flamehawk: { ok: [23,27], tol: [21,29], est: true },
   pajamacardinal: { ok: [22,26], tol: [20,28] },
   yellowtailblue: { ok: [22,26], tol: [20,28] },
   tailspotblenny: { ok: [24,26], tol: [22,28] },

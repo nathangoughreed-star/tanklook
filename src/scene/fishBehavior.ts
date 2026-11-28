@@ -42,6 +42,8 @@ export const HOVER: Record<string, HoverSpec> = {
   lawnmowerblenny: { w: 0.4, pec: 1, caudal: 0.2 },
   orchiddottyback: { w: 0.3, pec: 0.7, caudal: 0.3 },
   pajamacardinal: { w: 0.2, pec: 0.6, caudal: 0.3 },
+  domino: { w: 0.3, pec: 0.7, caudal: 0.35 }, // R202: a damsel that hovers by its rock and fans its pectorals
+  flamehawk: { w: 0.4, pec: 0.8, caudal: 0.15 }, // R202: no swim bladder, props itself on its pectorals and sits still
   yellowtailblue: { w: 0.3, pec: 0.7, caudal: 0.35 },
   tailspotblenny: { w: 0.5, pec: 1, caudal: 0.2 },
   ocellaris: { w: 0.45, pec: 0.9, caudal: 0.25 }, mandarin: { w: 0.5, pec: 1, caudal: 0.2 }, coralbeauty: { w: 0.35, pec: 0.7, caudal: 0.3 },
@@ -166,6 +168,8 @@ export const HABIT: Record<string, HabitSpec> = {
   lawnmowerblenny: H('crevice', 'perch',    15,  1.2, 0.2,  0,   0.45, 0.6, 12,  0.8, 1,   3,   [3, 15]),
   orchiddottyback: H('crevice', 'hoverLow', 8,   1.3, 0,    1,   0.6,  1.2, 2,   1,   1,   0,   [3, 12]),
   pajamacardinal: H('host',    'mid',      8,   1.5, 0,    2,   0.3,  0.4, 0,   0.3, 0,   0.5, [4, 15]),
+  domino: H('host',    'hoverLow', 6,   1.4, 0,    1.5, 0.55, 1,   2,   1.2, 1,   0.5, [3, 12]), // R202: guards its rock or coral head
+  flamehawk: H('crevice', 'perch',    8,   1.3, 0,    0,   0.5,  0.5, 2,   0.8, 0,   0.3, [10, 60]), // R202: sits on a high rock perch, drops to snatch food
   yellowtailblue: H('host',    'hoverLow', 6,   1.4, 0,    1.5, 0.55, 1,   2,   1.2, 1,   0.5, [3, 12]),
   tailspotblenny: H('crevice', 'perch',    5,   1.2, 0.2,  0,   0.2,  1.5, 3,   0.3, 2,   2,   [4, 25]),
   firefish:    H('bolt',    'hoverLow', 4,   1.2, 0,    3,   0.35, 0.5, 0,   0,   7,   2,   [4, 12]),  // hangs over its bolt-hole, flicks the dorsal, dives in when startled

@@ -60,6 +60,8 @@ export const SPACE_FACTOR: Record<string, [number, string]> = {
   lawnmowerblenny: [0.83, "mid body, fish 2 to 30 g: the class median; no AqAdvisor row to fit it against yet (RX2, 2026-11-19)"],
   orchiddottyback: [0.83, "mid body, fish 2 to 30 g: the class median; no AqAdvisor row to fit it against yet (RX2, 2026-11-19)"],
   tailspotblenny: [0.83, 'mid body, fish 2 to 30 g: the class median; no AqAdvisor row to fit it against yet (RX2, 2026-11-19)'],
+  domino: [1.36, "big body, fish over 30 g (FishBase Bayesian length-weight puts 126 mm at about 58 g): the class median; no AqAdvisor row to fit it against yet (R202, 2026-11-28)"],
+  flamehawk: [0.83, "mid body, fish 2 to 30 g (FishBase Bayesian length-weight puts 92 mm at about 14 g): the class median; no AqAdvisor row to fit it against yet (R202, 2026-11-28)"],
   pajamacardinal: [0.83, "mid body, fish 2 to 30 g: the class median; no AqAdvisor row to fit it against yet (RX2, 2026-11-19)"],
   yellowtailblue: [0.83, "mid body, fish 2 to 30 g: the class median; no AqAdvisor row to fit it against yet (RX2, 2026-11-19)"],
   glowlight: [1.58, 'tiny body, fish under 2 g: the class median; no AqAdvisor row to fit it against yet (RX1, 2026-11-18)'],

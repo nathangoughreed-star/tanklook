@@ -2147,6 +2147,20 @@
    "unit": "each; AquariumFishSale $9.29, Reef Chasers $14.99, LiveAquaria from $24.99 (RX2 search 2026-11-19)",
    "url": "https://reefchasers.com/products/yellowtail-blue-damselfish"
   },
+  "animal:domino": {
+   "lo": 9,
+   "mode": 14,
+   "hi": 19,
+   "unit": "each, 1.5-1.75 in; SaltwaterFish $13.99 (regular $18.99), That Pet Place $14.99, LiveAquaria $8.99 (sold out; search snippet) (R202 search 2026-11-28)",
+   "url": "https://www.saltwaterfish.com/product-domino-damsel-25021"
+  },
+  "animal:flamehawk": {
+   "lo": 50,
+   "mode": 70,
+   "hi": 100,
+   "unit": "each, 2-3 in; SaltwaterFish $86 on its page (search snippets show $50-58 sale), Petco $69.99, Whitlyn $64.99, LiveAquaria $99.99 (sold out); snippets unverified (R202 search 2026-11-28)",
+   "url": "https://www.saltwaterfish.com/product-flame-hawk-haw"
+  },
   "animal:pajamacardinal": {
    "lo": 29,
    "mode": 35,

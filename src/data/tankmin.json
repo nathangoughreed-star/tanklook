@@ -2745,6 +2745,46 @@
    },
    "why": "the mean of every minimum found (5 figures: LiveAquaria 30 gal; Wikipedia 30 gal; SaltwaterFish 30 gal; Reefs.com 30 gal; Animal-World 20 gal), 28 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base"
   },
+  "domino": {
+   "red": {
+    "L": 902,
+    "W": 445,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.thatpetplace.com/Dascyllus-trimaculatus-domino-damsel-213599",
+    "states": "every figure found, averaged: LiveAquaria 30 gal; That Pet Place 30 gal; SaltwaterFish 30 gal; Aquatic Community 30 gal; Aquarium Source 55 gal = 35.0 gal",
+    "from": "volume",
+    "ref": "g30b"
+   },
+   "vol": {
+    "gal": 35,
+    "mark": "derived (est)",
+    "site": "averaged retail and care pages",
+    "url": "https://www.thatpetplace.com/Dascyllus-trimaculatus-domino-damsel-213599"
+   },
+   "why": "the mean of every minimum found (5 figures: LiveAquaria 30 gal [search snippet]; That Pet Place 30 gal; SaltwaterFish 30 gal; Aquatic Community 30 gal; Aquarium Source 55 gal), 35 gal; the footprint is the standard g30b tank (902 x 445 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
+  },
+  "flamehawk": {
+   "red": {
+    "L": 902,
+    "W": 445,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.saltwaterfish.com/product-flame-hawk-haw",
+    "states": "every figure found, averaged: SaltwaterFish 30 gal; Salt Water Aquarium Blog 40 gal; Top Shelf Aquatics 40 gal = 36.7 gal",
+    "from": "volume",
+    "ref": "g30b"
+   },
+   "vol": {
+    "gal": 37,
+    "mark": "derived (est)",
+    "site": "averaged retail and care pages",
+    "url": "https://www.saltwaterfish.com/product-flame-hawk-haw"
+   },
+   "why": "the mean of every minimum found (3 figures: SaltwaterFish 30 gal; Salt Water Aquarium Blog 40 gal; Top Shelf Aquatics 40 gal), 36.7 gal; the footprint is the standard g30b tank (902 x 445 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
+  },
   "pajamacardinal": {
    "red": {
     "L": 756,

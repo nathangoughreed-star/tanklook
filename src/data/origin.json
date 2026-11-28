@@ -131,6 +131,8 @@
  "purplepincher": {"c": ["caribbean"], "r": "Caribbean islands, southern Florida to Venezuela", "s": "SeaLifeBase"},
  "tailspotblenny": {"c": ["indopacific"], "r": "Western Pacific: Philippines and Indonesia", "s": "FishBase"},
  "yellowtailblue": {"c": ["indopacific"], "r": "Western Pacific: Solomon Islands, northern Papua New Guinea, Philippines and the Ryukyu Islands", "s": "FishBase"},
+ "domino": {"c": ["indopacific"], "r": "Indo-Pacific: Red Sea and East Africa to the Line and Pitcairn Islands, north to southern Japan, south to Sydney; not Hawaii or the Marquesas", "s": "FishBase"},
+ "flamehawk": {"c": ["indopacific"], "r": "Pacific Ocean: Ryukyu Islands to the Line Islands and Mangareva, south to the Great Barrier Reef and Austral Islands; also the Caroline, Mariana and Wake Islands", "s": "FishBase"},
  "pajamacardinal": {"c": ["indopacific"], "r": "Indo-Pacific: Java to Fiji, north to the Ryukyu Islands, south to the Great Barrier Reef", "s": "FishBase"},
  "orchiddottyback": {"c": ["redsea"], "r": "Western Indian Ocean: known only from the Red Sea", "s": "FishBase"},
  "lawnmowerblenny": {"c": ["indopacific"], "r": "Indo-Pacific: Red Sea and East Africa to Samoa, north to the Ryukyu Islands", "s": "FishBase"},
