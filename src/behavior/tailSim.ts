@@ -21,7 +21,7 @@ interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
-  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3;
+  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number;
 }
 
 /** Spots to perch on: the upward-facing patches of rock and wood the map found. */
@@ -70,7 +70,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** Where the body centre sits for a goal. */
   const stand = (a: Agent, G: Goal): V3 => {
     const off = G.kind === 'belly' ? a.rad * 1.3 : G.kind === 'perch' ? a.rad * 1.1 : (G.p[1] - floor(G.p[0], G.p[2]) < a.rad * 3 ? a.rad * 1.5 : 0);
-    const n: V3 = G.kind === 'hover' ? [0, 1, 0] : G.n;
+    const n: V3 = G.kind === 'hover' || G.place ? [0, 1, 0] : G.n; // a place's own facing is where it looks (a cave mouth: outward), the body rests on what is below it
     return [G.p[0] + n[0] * off, G.p[1] + n[1] * off, G.p[2] + n[2] * off];
   };
 
@@ -78,7 +78,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0] };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0 };
     a.goal = pickGoal(a);
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, fan: 0, calm: 1, dig: 0 });
   }
@@ -111,6 +111,13 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const ang = restAngles(n, a.yaw), tilt = 0, kr = Math.min(1, dt * 4);
     a.pitch += (ang.pitch + tilt - a.pitch) * kr; a.roll += (ang.roll - a.roll) * kr;
     a.speed = 0;
+    // contact: a perched or lying fish must actually touch what it rests on (the spot was found on the surface, but the body can end up an inch off it):
+    // measure the real distance to rock, wood or sand and close the gap
+    if (G.kind !== 'hover') {
+      const hd = map.hardDist(a.x, a.y, a.z), fd = a.y - floor(a.x, a.z), want = G.kind === 'belly' ? a.rad * 1.3 : a.rad * 1.1, kc = Math.min(1, dt * 8);
+      if (hd < fd && hd < 47) { const nn = map.hardNormal(a.x, a.y, a.z), e = (want - hd) * kc; a.x += nn[0] * e; a.y += nn[1] * e; a.z += nn[2] * e; }
+      else if (fd < 47) a.y += (want - fd) * kc;
+    }
     collide(a, 0);
   }
 
@@ -155,7 +162,17 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const big = Math.min(1.6, Math.max(0.5, a.spec.len / 80)), bursting = a.mode === 'go' && c.phase === 'burst';
     a.burstT = bursting ? a.burstT + dt : 0;
     const kick = bursting ? Math.max(0, 1 - a.burstT / 0.6) : 0, hz = 3.4 / Math.sqrt(big), sway = bursting ? (4 + 9 * kick) * big * Math.sin(6.2832 * hz * a.burstT) * Math.min(1, a.burstT * 12) : 0;
-    P.yaw = a.yaw + sway; P.pitch = a.pitch; P.roll = a.roll;
+    P.yaw = a.yaw + sway;
+    // body bend: into a turn (head leads, tail follows on the inside of the arc, from the yaw rate), a stroke-by-stroke S during a burst, and a lazy
+    // sway while hovering; smoothed so it flows. Larger fish bend less in proportion.
+    if (dt > 0) {
+      const yr = angDiff(a.lastYaw, a.yaw) / dt; a.lastYaw = a.yaw;
+      const turn = -Math.max(-1, Math.min(1, yr / 260)) * (a.mode === 'go' ? 0.32 : 0.1), stroke = bursting ? 0.07 * big * Math.sin(6.2832 * hz * a.burstT + 1.2) : 0;
+      const idle = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause') ? 0.025 * Math.sin(a.t * 1.3 + a.ph) : 0;
+      a.bend += (turn + stroke + idle - a.bend) * Math.min(1, dt * 9);
+      a.bank += ((a.sp.zone === 'water' && a.mode === 'go' ? -Math.max(-1, Math.min(1, yr / 260)) * 14 : 0) - a.bank) * Math.min(1, dt * 6); // the top leans into the turn
+    }
+    P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; P.pitch = a.pitch; P.roll = a.roll + a.bank;
     // a hovering fish never holds dead still: small irregular tail wafts (calm 0.05-0.2, the dorsal and anal fins ripple with 1 - calm) and pectorals that
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
     a.t += dt;

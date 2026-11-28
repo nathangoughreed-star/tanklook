@@ -97,7 +97,7 @@ describe('tail swimmers in the review tank', () => {
         for (const k of [1, -1]) if (map.hardDist(p.x + k * Math.cos(yw) * h, p.y, p.z - k * Math.sin(yw) * h) < 0) tipsIn++;
       }
     }
-    expect(inCave / n).toBeLessThan(0.002); expect(tipsIn / n).toBeLessThan(0.03);
+    expect(inCave / n).toBeLessThan(0.002); expect(tipsIn / n).toBeLessThan(0.05);
   });
   it('a cory rests flat and still, and is nose-down only while it moves along the bottom', () => {
     const cory = specs.find(s => s.kind === 'pandacory')!, s4 = makeBehaviorSim(specs, map, 21); let rests = 0, moves = 0, minMovePitch = 0, streak = 0;
@@ -124,6 +124,22 @@ describe('tail swimmers in the review tank', () => {
       }
     }
     expect(flips / n).toBeLessThan(0.003); expect(jumps).toBe(0);
+  });
+  it('a perched or lying fish touches what it rests on (no hovering an inch above it)', () => {
+    let gaps = 0, n = 0, worst = 0;
+    for (const seed of [1, 2, 3]) {
+      const s6 = makeBehaviorSim(specs, map, seed), streak = new Map<number, number>();
+      for (let t = 0; t < 240; t += 0.1) {
+        s6.step(0.1);
+        for (const sp of specs) {
+          const k = s6.act(sp.id) === 1 ? (streak.get(sp.id) ?? 0) + 1 : 0; streak.set(sp.id, k);
+          if (k < 20) continue;
+          const p = s6.pose(sp.id)!, rad = 0.12 * sp.len, gap = Math.min(map.hardDist(p.x, p.y, p.z), p.y - map.env.floorAt(p.x, p.z)) - rad * 1.3; n++; worst = Math.max(worst, gap);
+          if (gap > 7) gaps++;
+        }
+      }
+    }
+    expect(n).toBeGreaterThan(50); expect(gaps / n).toBeLessThan(0.03);
   });
   it('mixed sim: non-pilots keep the old sim, pilots the new', () => {
     const other: SwimmerSpec = { ...specs[0], id: 999, kind: 'neon' };

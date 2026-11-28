@@ -74,6 +74,8 @@ export interface SwimmerSpec {
 export interface SwimPose { x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   /** FB1: pectoral fanning 0..1 (0 = folded, for swimming), tail-beat strength (1 = the usual beat, near 0 = still, above 1 = a wriggle) and how deep the body is sunk into the bed (mm, already taken off `y`). Absent = 0, 1, 0. */
   fan?: number; calm?: number; dig?: number;
+  /** R208: body bend into a turn, fraction of body length at the tail tip (+ = tail toward the fish's +z, i.e. the outside of a left turn). Absent = 0 (straight). */
+  bend?: number;
   /** FB2: for a burst-and-coast species, which style it is in now: 0 pulse-glide, 1 slow steady cruise, 2 hover. Absent for every other fish. */
   sub?: number;
   /** FB2: gill / mouth breathing 0..1 of a bottom dweller sitting still (the shader swells the head); absent = 0. */

@@ -11,10 +11,11 @@ import { groundHeight } from '../scene/terrain';
 import { SUBSTRATE_TRAITS } from '../data/substrateTraits';
 import { swimFieldFor } from '../render/swimWorld';
 import { buildSwimField } from '../render/swimField';
+import { genRock, isGenRock } from '../render/rockgen';
 import type { Item, Tank, TankSetup } from '../scene/types';
 import type { SwimField } from '../scene/swimTypes';
 import {
-  archSolid, capSolid, domeSolid, hollowOf, rboxSolid, sdSolid, shellFor, toWorld,
+  ROUNDNESS, archSolid, starSolid, capSolid, domeSolid, hollowOf, rboxSolid, sdSolid, shellFor, toWorld,
   type Frame, type Hollow, type Solid, type V3,
 } from './shapes';
 
@@ -122,7 +123,8 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
       if (h >= 40) plants.push({ item: it.id, x: it.x, z: -it.depth, r: Math.max(3, Math.max(l, w) / 2 * 0.5), y0: base, y1: base + h });
       continue;
     }
-    if (it.kind === 'stone' || it.kind === 'ornament') { solids.push(rboxSolid(it.id, it.kind === 'stone' ? 'rock' : 'ornament', f, l, h, w)); continue; }
+    if (it.kind === 'stone' && isGenRock(it.variant)) { solids.push(starSolid(it.id, 'rock', f, genRock(it.variant, it.seed, it.size, it.hs).attributes.position.array)); continue; }
+    if (it.kind === 'stone' || it.kind === 'ornament') { solids.push(rboxSolid(it.id, it.kind === 'stone' ? 'rock' : 'ornament', f, l, h, w, it.kind === 'stone' ? ROUNDNESS[it.variant] ?? 0.5 : 0.3)); continue; }
     if (it.kind === 'coral') continue; // soft
     if (it.kind === 'cave') {
       if (it.variant === 'dish' || it.variant === 'stonedish') continue;
@@ -241,8 +243,8 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
   const fg: V3 = [0, 0, 0];
   const surfaceAt = (x: number, y: number, z: number): SurfaceHit => {
     const coarse = field.clearance(x, y, z, fg, 200), cn: V3 = [fg[0], fg[1], fg[2]];
-    const hd = hardDist(x, y, z);
-    if (hd < CAP - 1 && hd <= coarse + 1) return { dist: hd, n: grad(x, y, z), item: nearestItem(x, y, z), exact: true };
+    const hd = hardDist(x, y, z), wall = env.clearance(x, y, z, undefined, 200); // glass, floor and water line: the swim field's boxes round rocks and caves are not the truth
+    if (hd < CAP - 1 && hd <= wall + 1) return { dist: hd, n: grad(x, y, z), item: nearestItem(x, y, z), exact: true };
     return { dist: coarse, n: cn, item: null, exact: false };
   };
   const permeableAt = (x: number, y: number, z: number): Permeable | null => {

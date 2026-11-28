@@ -18,6 +18,7 @@ export const dirToWorld = (f: Frame, q: V3): V3 => [f.c * q[0] + f.s * q[2], q[1
 export type SolidKind = 'rock' | 'wood' | 'cave' | 'ornament';
 export type Solid =
   | { t: 'rbox'; item: number; kind: SolidKind; f: Frame; hx: number; hy: number; hz: number; r: number; bound: [number, number, number, number] }
+  | { t: 'star'; item: number; kind: SolidKind; f: Frame; c: V3; R: Float32Array; nl: number; nb: number; bound: [number, number, number, number] }
   | { t: 'cap'; item: number; kind: SolidKind; a: V3; b: V3; r0: number; r1: number; bound: [number, number, number, number] }
   | { t: 'shell'; item: number; kind: SolidKind; f: Frame; len: number; R: number; w: number; arc: number; yc: number; bound: [number, number, number, number] }
   | { t: 'dome'; item: number; kind: SolidKind; f: Frame; R: number; th0: number; eps: number; bound: [number, number, number, number] }
@@ -29,8 +30,11 @@ export const boundOf = (f: Frame, hx: number, hy: number, hz: number, cyLocal = 
   return [c[0], c[1], c[2], Math.hypot(hx, hy, hz) + 2];
 };
 
-export const rboxSolid = (item: number, kind: SolidKind, f: Frame, l: number, h: number, w: number): Solid => {
-  const r = Math.max(1, 0.3 * Math.min(l, h, w) / 2), hx = l / 2 - r, hy = h / 2 - r, hz = w / 2 - r;
+/** How round a stone is, as a share of its smallest half-size: river stones are pebbles (an ellipsoid-like pill), the pitted ones are lumpy, slabs and crags keep their edges.
+ *  The drawn rock falls away toward its edges; a box with sharp corners would hold a perched fish above the real surface there (Nathan 2026-11-28). */
+export const ROUNDNESS: Record<string, number> = { river: 0.9, lava: 0.6, dragon: 0.6, holey: 0.55, lace: 0.55, liverock: 0.6, seiryu: 0.3, shale: 0.2, slate: 0.15, ledge: 0.15 };
+export const rboxSolid = (item: number, kind: SolidKind, f: Frame, l: number, h: number, w: number, round = 0.6): Solid => {
+  const r = Math.max(1, round * Math.min(l, h, w) / 2), hx = l / 2 - r, hy = h / 2 - r, hz = w / 2 - r;
   return { t: 'rbox', item, kind, f, hx: Math.max(0, hx), hy: Math.max(0, hy), hz: Math.max(0, hz), r, bound: boundOf(f, l / 2, h / 2, w / 2) };
 };
 export const capSolid = (item: number, kind: SolidKind, a: V3, b: V3, r0: number, r1: number): Solid => ({
@@ -55,12 +59,46 @@ export const archSolid = (item: number, kind: SolidKind, f: Frame, s: number): S
   return { t: 'arch', item, kind, f, R0, tr, bound: boundOf(f, 0.5 * s, 0.5 * s, 1.4 * tr, 0.25 * s) };
 };
 
+const STAR_K = 0.8; // radial distance overstates the true distance where the surface slopes: scaled down so a fish is never told it is farther than it is
+/** The radius of a star-shaped rock at a direction, bilinear over the table (longitude x latitude). */
+export function starRadius(R: Float32Array, nl: number, nb: number, dx: number, dy: number, dz: number): number {
+  const lon = (Math.atan2(dz, dx) / (2 * Math.PI) + 1) % 1 * nl, lat = (Math.acos(Math.max(-1, Math.min(1, dy))) / Math.PI) * (nb - 1);
+  const i0 = Math.floor(lon) % nl, i1 = (i0 + 1) % nl, j0 = Math.min(nb - 2, Math.floor(lat)), tx = lon - Math.floor(lon), ty = lat - j0;
+  return (R[j0 * nl + i0] * (1 - tx) + R[j0 * nl + i1] * tx) * (1 - ty) + (R[(j0 + 1) * nl + i0] * (1 - tx) + R[(j0 + 1) * nl + i1] * tx) * ty;
+}
+/** A rock from its generated vertices (render/rockgen.ts genRock: the very mesh that is drawn, from scene data), as a radial table about its centre. */
+export function starSolid(item: number, kind: SolidKind, f: Frame, verts: ArrayLike<number>): Solid {
+  const n = verts.length / 3; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
+  for (let i = 0; i < n; i++) { const x = verts[i * 3], y = verts[i * 3 + 1], z = verts[i * 3 + 2]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+  const c: V3 = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], nl = 48, nb = 25, R = new Float32Array(nl * nb);
+  let rmax = 0;
+  for (let i = 0; i < n; i++) {
+    const dx = verts[i * 3] - c[0], dy = verts[i * 3 + 1] - c[1], dz = verts[i * 3 + 2] - c[2], r = Math.hypot(dx, dy, dz) || 1e-9;
+    const j = Math.round(Math.acos(Math.max(-1, Math.min(1, dy / r))) / Math.PI * (nb - 1)), k = Math.floor((Math.atan2(dz, dx) / (2 * Math.PI) + 1) % 1 * nl);
+    if (r > R[j * nl + k]) R[j * nl + k] = r; rmax = Math.max(rmax, r);
+  }
+  for (let pass = 0; pass < 4; pass++) { // fill empty cells (the poles, sparse bins) from their neighbours, then relax a little
+    const o = R.slice();
+    for (let j = 0; j < nb; j++) for (let k = 0; k < nl; k++) {
+      const a = o[j * nl + k], nb4 = [o[j * nl + (k + 1) % nl], o[j * nl + (k + nl - 1) % nl], j > 0 ? o[(j - 1) * nl + k] : 0, j < nb - 1 ? o[(j + 1) * nl + k] : 0].filter(v => v > 0);
+      if (a === 0 && nb4.length) R[j * nl + k] = nb4.reduce((s, v) => s + v, 0) / nb4.length;
+    }
+  }
+  const b = toWorld(f, c);
+  return { t: 'star', item, kind, f, c, R, nl, nb, bound: [b[0], b[1], b[2], rmax + 2] };
+}
+
 /** Signed distance (mm, negative inside the material) from a world point to a solid. Exact for boxes and capsules, close for the shells (a few mm). */
 export function sdSolid(sh: Solid, x: number, y: number, z: number): number {
   switch (sh.t) {
     case 'rbox': {
       const l = toLocal(sh.f, [x, y, z]), qx = Math.abs(l[0]) - sh.hx, qy = Math.abs(l[1] - (sh.hy + sh.r)) - sh.hy, qz = Math.abs(l[2]) - sh.hz;
       return Math.min(Math.max(qx, qy, qz), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0)) - sh.r;
+    }
+    case 'star': {
+      const l = toLocal(sh.f, [x, y, z]), dx = l[0] - sh.c[0], dy = l[1] - sh.c[1], dz = l[2] - sh.c[2], r = Math.hypot(dx, dy, dz);
+      if (r < 1e-6) return -sh.R[0];
+      return (r - starRadius(sh.R, sh.nl, sh.nb, dx / r, dy / r, dz / r)) * STAR_K;
     }
     case 'cap': {
       const abx = sh.b[0] - sh.a[0], aby = sh.b[1] - sh.a[1], abz = sh.b[2] - sh.a[2], apx = x - sh.a[0], apy = y - sh.a[1], apz = z - sh.a[2];
