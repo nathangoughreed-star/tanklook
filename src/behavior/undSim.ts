@@ -156,8 +156,16 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
           rest(a, dt); a.restT -= dt;
           if (a.restT <= 0) { if (a.goal.place) map.release(a.goal.place, a.spec.id); a.goal = pickGoal(a); a.mode = 'go'; a.act = ACT.swim; a.clock.kick(); }
         } else travel(a, dt);
-        write(a, i);
       }
+      // two kuhlis never lie in the same spot: bodies that overlap in a near-identical pose read as one fish with a ghost (Nathan 2026-11-28). A soft push keeps their
+      // middles apart; side by side and parallel is fine (a knot, S4).
+      for (let i = 0; i < agents.length; i++) for (let j = i + 1; j < agents.length; j++) {
+        const A = agents[i], B = agents[j], dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz), min = 0.16 * A.spec.len;
+        if (d >= min || Math.abs(A.y - B.y) > 4 * A.rad) continue;
+        const push = (min - d) * Math.min(1, dt * 6) * 0.5, nx = d > 1e-3 ? dx / d : Math.cos(A.ph), nz = d > 1e-3 ? dz / d : Math.sin(A.ph);
+        A.x -= nx * push; A.z -= nz * push; B.x += nx * push; B.z += nz * push;
+      }
+      for (let i = 0; i < agents.length; i++) write(agents[i], i);
     },
     pose: id => { const i = byId.get(id); return i == null ? null : poses[i]; },
     reset(ids) {

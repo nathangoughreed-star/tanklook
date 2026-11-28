@@ -29,5 +29,10 @@ describe('kuhli undulator', () => {
   it('undulates along the whole body whenever it moves, and is still when lying', () => {
     expect(st.move).toBeGreaterThan(300); expect(st.moveUnd / st.move).toBeGreaterThan(0.45);
   });
+  it('two kuhlis never lie on top of each other (that reads as one fish with a ghost)', () => {
+    const s3 = makeUndulatorSim(specs, map, 21); let close = 0, n = 0;
+    for (let t = 0; t < 600; t += 0.1) { s3.step(0.1); const ps = specs.map(q => s3.pose(q.id)!); for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { n++; if (Math.hypot(ps[i].x - ps[j].x, ps[i].z - ps[j].z) < 10) close++; } }
+    expect(close / n).toBeLessThan(0.01);
+  });
   it('is quick', () => { const s2 = makeUndulatorSim(specs, map, 9), t0 = performance.now(); for (let t = 0; t < 600; t += 0.05) s2.step(0.05); expect(performance.now() - t0).toBeLessThan(3000); });
 });

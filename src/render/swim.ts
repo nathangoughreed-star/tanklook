@@ -53,11 +53,12 @@ if (uSwim.y > 0.0 && aRig > 0.5) { vec2 swRg = swimRig(0.5 - transformed.x); tra
 
 
 /** Gives every swim-shaded mesh under `root` a per-draw tail strength read from `root.userData.calm` (default 1), so one fish can hover while the next beats on (the materials are shared between fish). */
+// uSwO carries a per-fish offset so two fish side by side never undulate in step
 export function hookCalm(root: THREE.Object3D) {
   root.traverse(o => {
     const mesh = o as THREE.Mesh, mat = mesh.material as THREE.Material | undefined;
     if (!mesh.isMesh || !mat || Array.isArray(mat)) return;
     if (!(mat.userData.swim || mat.userData.fin || (mat as THREE.ShaderMaterial).uniforms?.uCalm)) return; // fin: the pectorals open and beat when hovering (fish3d FLEX_VERT)
-    mesh.onBeforeRender = () => { SWIM.uCalm.value = (root.userData.calm as number | undefined) ?? 1; SWIM.uBreath.value = (root.userData.breath as number | undefined) ?? 0; SWIM.uBeatT.value = (root.userData.beatT as number | undefined) ?? -1; SWIM.uBend.value = (root.userData.bend as number | undefined) ?? 0; SWIM.uUnd.value = (root.userData.und as number | undefined) ?? 0; SWIM.uCurl.value = (root.userData.curl as number | undefined) ?? 0; SWIM.uSS.value = (root.userData.ss as number | undefined) ?? 0; SWIM.uDip.value = (root.userData.dip as number | undefined) ?? 0; SWIM.uSwL.value = ((root.userData.roam ?? root.userData.cling) as { spec: { len: number } } | undefined)?.spec.len ?? 0; SWIM.uSwO.value.set(root.position.x, root.position.z); (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
+    mesh.onBeforeRender = () => { SWIM.uCalm.value = (root.userData.calm as number | undefined) ?? 1; SWIM.uBreath.value = (root.userData.breath as number | undefined) ?? 0; SWIM.uBeatT.value = (root.userData.beatT as number | undefined) ?? -1; SWIM.uBend.value = (root.userData.bend as number | undefined) ?? 0; SWIM.uUnd.value = (root.userData.und as number | undefined) ?? 0; SWIM.uCurl.value = (root.userData.curl as number | undefined) ?? 0; SWIM.uSS.value = (root.userData.ss as number | undefined) ?? 0; SWIM.uDip.value = (root.userData.dip as number | undefined) ?? 0; SWIM.uSwL.value = ((root.userData.roam ?? root.userData.cling) as { spec: { len: number } } | undefined)?.spec.len ?? 0; { const id = (((root.userData.roam ?? root.userData.cling) as { spec: { id: number } } | undefined)?.spec.id ?? 0); SWIM.uSwO.value.set(root.position.x + id * 137.3, root.position.z + id * 71.1); } (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
   });
 }
