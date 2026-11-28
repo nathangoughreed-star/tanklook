@@ -80,9 +80,11 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       G.p = [G.p[0] + gx * Math.min(worst, 4), G.p[1] + gy * Math.min(worst, 4), G.p[2] + gz * Math.min(worst, 4)];
     }
   }
+  /** Height of the body centre over what it lies or perches on: the measured belly depth of the drawn fish (not a guess from its radius, which left fish an inch up). */
+  const bellyOff = (a: Agent) => (a.sp.belly ? a.sp.belly * a.spec.len - 0.5 : a.rad * 1.2);
   /** Where the body centre sits for a goal. */
   const stand = (a: Agent, G: Goal): V3 => {
-    const off = G.kind === 'belly' ? a.rad * 1.3 : G.kind === 'perch' ? a.rad * 1.1 : (G.p[1] - floor(G.p[0], G.p[2]) < a.rad * 3 ? a.rad * 1.5 : 0);
+    const off = G.kind === 'belly' || G.kind === 'perch' ? bellyOff(a) : (G.p[1] - floor(G.p[0], G.p[2]) < a.rad * 3 ? a.rad * 1.5 : 0);
     const n: V3 = G.kind === 'hover' || G.place ? [0, 1, 0] : G.n; // a place's own facing is where it looks (a cave mouth: outward), the body rests on what is below it
     return [G.p[0] + n[0] * off, G.p[1] + n[1] * off, G.p[2] + n[2] * off];
   };
@@ -100,7 +102,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** Body-centre height that keeps a bottom fish on the sand: the lowest of centre, snout and tail (pitched nose-down it must not bury the snout). */
   function groundY(a: Agent): number {
     const half = a.spec.len * 0.45, cp = Math.cos(a.pitch * D2R), hx = Math.cos(a.yaw * D2R) * cp * half, hz = -Math.sin(a.yaw * D2R) * cp * half, sp = Math.sin(a.pitch * D2R) * half;
-    const off = a.rad * 1.3;
+    const off = bellyOff(a);
     return Math.max(floor(a.x, a.z) + off, floor(a.x + hx, a.z + hz) + off - sp * 0.6 + Math.max(0, -sp) * 0.4, floor(a.x - hx, a.z - hz) + off + sp * 0.6 * (sp > 0 ? 1 : 0) - Math.max(0, sp) * 0.4);
   }
   /** Keep the WHOLE body out of glass, water line, rock, wood and caves: centre, snout and tail are each pushed clear (a long fish used to poke its nose through). */
@@ -127,7 +129,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // contact: a perched or lying fish must actually touch what it rests on (the spot was found on the surface, but the body can end up an inch off it):
     // measure the real distance to rock, wood or sand and close the gap
     if (G.kind !== 'hover') {
-      const hd = map.hardDist(a.x, a.y, a.z), fd = a.y - floor(a.x, a.z), want = G.kind === 'belly' ? a.rad * 1.3 : a.rad * 1.1, kc = Math.min(1, dt * 8);
+      const hd = map.hardDist(a.x, a.y, a.z), fd = a.y - floor(a.x, a.z), want = bellyOff(a), kc = Math.min(1, dt * 8);
       if (hd < fd && hd < 47) { const nn = map.hardNormal(a.x, a.y, a.z), e = (want - hd) * kc; a.x += nn[0] * e; a.y += nn[1] * e; a.z += nn[2] * e; }
       else if (fd < 47) a.y += (want - fd) * kc;
     }

@@ -54,10 +54,11 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
   }
   /** Body centre for a goal: on the sand a little above it (the body is round), under the sand for a buried fish, in the middle of a root mass for a threaded one. */
   const stand = (a: Agent, G: Goal): V3 => {
-    if (G.kind === 'root') { const fl = floor(G.p[0], G.p[2]); return [G.p[0], fl + a.rad * 2 + 10, G.p[2]]; } // low in the roots, resting on the bed under them, never floating in the middle
+    if (G.kind === 'root') { const fl = floor(G.p[0], G.p[2]); return [G.p[0], fl + bellyOff(a) + 10, G.p[2]]; } // low in the roots, resting on the bed under them, never floating in the middle
     const fl = floor(G.p[0], G.p[2]);
-    return [G.p[0], G.kind === 'bury' ? fl - a.rad * 1.2 : Math.max(G.p[1] - 6, fl) + a.rad * 1.1, G.p[2]];
+    return [G.p[0], G.kind === 'bury' ? fl - a.rad * 1.2 : Math.max(G.p[1] - 6, fl) + bellyOff(a), G.p[2]];
   };
+  const bellyOff = (a: Agent) => (a.sp.belly ? a.sp.belly * a.spec.len - 0.5 : a.rad * 1.1); // measured belly depth of the drawn fish
   const inRoot = (x: number, y: number, z: number) => { const q = map.permeableAt(x, y, z); return q && q.kind === 'root' ? q : null; };
 
   for (const spec of specs) {
@@ -99,7 +100,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
     const v = Math.min(c.v * a.sp.speedBL * a.spec.len * a.clock.peak * slow * facing, dist * 3 + 10), step = v * dt;
     a.x += Math.cos(a.yaw * D2R) * step; a.z += -Math.sin(a.yaw * D2R) * step;
     if (threaded && dist < a.spec.len * 2) a.y = lerp(a.y, st[1], dt * 3);
-    else a.y = lerp(a.y, groundY(a, a.rad * 1.1), dt * 10);
+    else a.y = lerp(a.y, groundY(a, bellyOff(a)), dt * 10);
     keepIn(a, false);
     // pose: lying along the bed (pitch and roll from the ground under it), the wave on at every speed
     const n: V3 = [-(floor(a.x + 8, a.z) - floor(a.x - 8, a.z)) / 16, 1, -(floor(a.x, a.z + 8) - floor(a.x, a.z - 8)) / 16], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
@@ -119,12 +120,12 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
       const bob = 0.5 + 0.5 * Math.sin(a.t * 5.2 + a.ph), creep = a.spec.len * 0.08 * (0.4 + 0.6 * bob);
       a.x += Math.cos(a.yaw * D2R) * creep * dt; a.z += -Math.sin(a.yaw * D2R) * creep * dt;
       a.dip = lerp(a.dip, 0.1 + 0.07 * bob, dt * 6);
-      a.y = lerp(a.y, groundY(a, a.rad * 1.1 + a.dip * a.spec.len * 0.4), dt * 8);
+      a.y = lerp(a.y, groundY(a, bellyOff(a) + a.dip * a.spec.len * 0.4), dt * 8);
       keepIn(a, false);
     } else {
       a.x = lerp(a.x, st[0], k); a.z = lerp(a.z, st[2], k);
       a.dip = lerp(a.dip, 0, dt * 4);
-      a.y = lerp(a.y, G.kind === 'root' ? st[1] : G.kind === 'bury' ? groundY(a, -a.rad * 1.2) : groundY(a, a.rad * 1.1), dt * 4);
+      a.y = lerp(a.y, G.kind === 'root' ? st[1] : G.kind === 'bury' ? groundY(a, -a.rad * 1.2) : groundY(a, bellyOff(a)), dt * 4);
     }
     const n: V3 = [-(floor(a.x + 8, a.z) - floor(a.x - 8, a.z)) / 16, 1, -(floor(a.x, a.z + 8) - floor(a.x, a.z - 8)) / 16], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
     a.pitch = lerp(a.pitch, G.kind === 'bury' ? 24 : G.kind === 'root' ? ang.pitch + 10 * Math.sin(a.ph) : ang.pitch, dt * 3); a.roll = lerp(a.roll, G.kind === 'root' ? 25 * Math.sin(a.ph * 2) : ang.roll, dt * 3);

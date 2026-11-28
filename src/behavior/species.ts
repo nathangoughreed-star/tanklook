@@ -4,7 +4,7 @@ import type { ClockSpec } from './clock';
 import data from './species.json';
 
 export interface BhSpecies {
-  zone: 'bottom' | 'water'; body?: 'tail' | 'und' | 'crawl'; speedBL: number; clock: ClockSpec; turn: [number, number]; rest: [number, number]; tilt: number; moveTilt: number;
+  zone: 'bottom' | 'water'; belly?: number; body?: 'tail' | 'und' | 'crawl'; speedBL: number; clock: ClockSpec; turn: [number, number]; rest: [number, number]; tilt: number; moveTilt: number;
   places: [string, number, string][];
 }
 export const BH_SPECIES = Object.fromEntries(Object.entries(data).filter(([k]) => !k.startsWith('_'))) as unknown as Record<string, BhSpecies>;
