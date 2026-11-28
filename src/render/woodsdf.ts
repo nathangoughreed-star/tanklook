@@ -19,7 +19,7 @@ export interface WoodSdfLook {
 }
 type V = [number, number, number];
 interface Seg { a: V; b: V; ra: number; rb: number; limb: number; s: number; len: number; n: V; bn: V; n1: V; bn1: V; tw: number; nF: number; ph: number; ph2: number; end: number }
-interface Hit { d: number; groove: number; s: number; ang: number; r: number; limb: number }
+interface Hit { d: number; groove: number; s: number; ang: number; r: number; limb: number; gs: number; gc: number; gn: number; gr: number }
 
 // ---------- small vector and noise helpers (no allocation in the inner loop) ----------
 function hash3(x: number, y: number, z: number, s: number) {
@@ -58,7 +58,8 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     // where the limb gets too thin for the grid: the rest of it is a tube
     let tc = 1;
     for (let i = 0; i <= N; i++) if (radAt(L, i / N) < RMIN) { tc = Math.max(0.05, (i - 1) / N); break; }
-    const nF = 3 + Math.floor(r(li) * 3), tw = (r(li + 50) < 0.5 ? -1 : 1) * (0.25 + r(li + 90) * 0.5) / Math.max(4, L.r0 * 3), ph = r(li + 130) * 6.28, ph2 = r(li + 170) * 6.28;
+    const nF = Math.max(3, Math.min(13, Math.round(6.283 * radAt(L, 0) / 17 + r(li) * 2))),  // channel width about constant (~17 mm), so a big trunk gets many fine channels, not a few huge terraces
+       tw = (r(li + 50) < 0.5 ? -1 : 1) * (0.25 + r(li + 90) * 0.5) / Math.max(4, L.r0 * 3), ph = r(li + 130) * 6.28, ph2 = r(li + 170) * 6.28;
     const iEnd = Math.ceil(tc * N);
     for (let i = 0; i < iEnd; i++) {
       const ta = i / N, tb = Math.min(tc, (i + 1) / N), pa = curve.getPointAt(ta), pb = curve.getPointAt(tb);
@@ -96,7 +97,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
   const FAR = 4 * h;
   // noise scales for the lumps and holes, fixed per piece from its thickest limbs
   const NS = Math.max(6, rmax * 0.9), HS = Math.max(6, rmax * 0.7);
-  const hit: Hit = { d: 0, groove: 0, s: 0, ang: 0, r: 0, limb: 0 };
+  const hit: Hit = { d: 0, groove: 0, s: 0, ang: 0, r: 0, limb: 0, gs: 0, gc: 0, gn: 0, gr: 0 };
   const per = new Float64Array(limbs.length).fill(1e9), perSeg = new Int32Array(limbs.length), perT = new Float64Array(limbs.length);
   const touched: number[] = [];
   /** The field at (x, y, z); fills `hit` (nearest limb's grain coordinates, groove depth 0..1). */
@@ -120,8 +121,8 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     for (const li of touched) bd = Math.min(bd, per[li]);
     let ws = 0, wr = 0;
     for (const li of touched) { const s = segs[perSeg[li]], t = perT[li], w = Math.exp(-(per[li] - bd) / 3); ws += w; wr += w * (s.ra + (s.rb - s.ra) * t); }
-    const k = Math.max(0.6, Math.min(12, 0.25 * wr / ws));
-    let sum = 0, gw = 0, gv = 0, hw = -1;
+    const k = Math.max(0.6, Math.min(5, 0.1 * wr / ws));  // tighter blend: forks join without filling the gaps between limbs
+    let sum = 0, gw = 0, gv = 0, hw = -1, as = 0, ac = 0, an = 0, ar = 0;
     for (const li of touched) {
       const s = segs[perSeg[li]], t = perT[li], rl = s.ra + (s.rb - s.ra) * t;
       let di = per[li];
@@ -134,9 +135,10 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
         const u0 = 1 - t;
         ang = Math.atan2(px * (s.bn[0] * u0 + s.bn1[0] * t) + py * (s.bn[1] * u0 + s.bn1[1] * t) + pz * (s.bn[2] * u0 + s.bn1[2] * t), px * (s.n[0] * u0 + s.n1[0] * t) + py * (s.n[1] * u0 + s.n1[1] * t) + pz * (s.n[2] * u0 + s.n1[2] * t));
         const at = ang + s.tw * sl;
-        const ch = Math.max(Math.pow(0.5 + 0.5 * Math.cos(s.nF * at + s.ph), 6), 0.6 * Math.pow(0.5 + 0.5 * Math.cos((s.nF + 2) * at + s.ph2 + sl * 0.01), 10));
+        const aw = at + 0.45 * Math.sin(sl * 0.045 + s.ph2) + 0.25 * Math.sin(sl * 0.11 + s.ph), ch = Math.pow(0.5 + 0.5 * Math.cos(s.nF * aw + s.ph), 4 + 3 * (0.5 + 0.5 * Math.sin(sl * 0.03 + s.ph2)));  // one family of channels that wander along the limb (a second family crossed it into a brick pattern)
         const fl = look.flute * (0.6 + 0.4 * Math.sin(sl * 0.02 + s.ph2));
-        di += rl * fl * ch; groove = fl * ch * 2.2;
+        const dep = rl * fl / (1 + rl / 22);  // shallower on fat limbs: a channel is a few mm deep, not a third of a 60 mm radius
+        di += dep * ch; groove = (dep / rl) * ch * 2.2 * (1 + rl / 22);
       }
       // torn end: the whole limb is cut by a ragged plane across its far end (splinters standing up), whichever of its
       // segments is nearest (applying it only when the end segment was nearest made the field jump)
@@ -150,15 +152,17 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
       }
       const w = Math.exp(-(di - bd) / k);
       sum += w; gw += w; gv += w * groove;
+      as += w * sl; ac += w * Math.cos(ang) * rl; an += w * Math.sin(ang) * rl; ar += w * rl;
       if (w > hw) { hw = w; hit.s = sl + li * 977; hit.ang = ang; hit.r = rl; hit.limb = li; }
     }
     for (const li of touched) per[li] = 1e9;
     let d = bd - k * Math.log(sum);
     if (!full) return d;
     hit.groove = gw > 0 ? gv / gw : 0;
+    if (sum > 0) { hit.gs = as / sum; hit.gc = ac / sum; hit.gn = an / sum; hit.gr = ar / sum; }  // smooth blends for the grain (the nearest limb's values jump between limbs, and the jump got interpolated across triangles as bands)
     const rl = wr / ws;  // the blended radius (smooth; hit.r jumps between limbs)
     // lumps and gnarls
-    d -= rl * look.gnarl * (noise3(x / NS, y / NS, z / NS, look.seed) - 0.5);  // one noise scale per piece: a scale that varied with the radius warped the noise into cliffs
+    d -= Math.min(rl, 14) * look.gnarl * (noise3(x / NS, y / NS, z / NS, look.seed) - 0.5);  // one noise scale per piece: a scale that varied with the radius warped the noise into cliffs
     // holes dug through the thick parts (and hollows where they open to the surface)
     if (look.holes > 0) {  // fewer and fewer on thinner limbs, none under ~4 mm (a smooth rise: an on / off step would tear the mesh)
       const sc = HS, n = noise3(x / sc, y / sc, z / sc, look.seed + 11), thr = 0.82 - 0.14 * look.holes + Math.max(0, 7 - rl) * 0.06;
@@ -220,7 +224,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
       x -= gx * d; y -= gy * d; z -= gz * d;
     }
     field(x, y, z, true);
-    const groove = Math.min(1, hit.groove), s = hit.s, ang = hit.ang, rl = hit.r;
+    const groove = Math.min(1, hit.groove);
     // enclosure: how far the surface lets you out along the normal (forks, crevices and holes come out dark)
     const open = Math.min(1, Math.max(0, field(x + gx * AO, y + gy * AO, z + gz * AO, true) / AO));
     P[v * 3] = x; P[v * 3 + 1] = y; P[v * 3 + 2] = z; Nn[v * 3] = gx; Nn[v * 3 + 1] = gy; Nn[v * 3 + 2] = gz;
@@ -230,7 +234,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     const ridge = Math.max(0, 1 - groove * 2.2) * Math.min(1, Math.max(0, (patch * 0.5 + fine * 0.3 + mid * 0.2) - 0.38) * 2.4);
     q.copy(look.base).multiplyScalar(0.9 + 0.2 * mid).lerp(look.light, Math.min(1, ridge * 1.15)).lerp(look.deep, Math.min(0.9, groove * 0.95 + (1 - open) * 0.35)).multiplyScalar(0.8 + 0.2 * open);
     col[v * 3] = q.r; col[v * 3 + 1] = q.g; col[v * 3 + 2] = q.b;
-    gr[v * 4] = look.s0 + s; gr[v * 4 + 1] = rl * Math.cos(ang); gr[v * 4 + 2] = rl * Math.sin(ang); gr[v * 4 + 3] = 15;  // kind 15: the shader takes the angle per pixel
+    gr[v * 4] = look.s0 + hit.gs; gr[v * 4 + 1] = hit.gc; gr[v * 4 + 2] = hit.gn; gr[v * 4 + 3] = 15;  // kind 15: the shader takes the angle per pixel
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(P, 3));
