@@ -4,24 +4,28 @@ import { makeSwimSim } from '../scene/swimSim';
 import type { SwimField, SwimSim, SwimmerSpec } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
 import { buildAffordance } from './affordance';
-import { PILOTS, makeBehaviorSim } from './tailSim';
+import { bodyOf } from './species';
+import { makeBehaviorSim } from './tailSim';
+import { makeUndulatorSim } from './undSim';
 
-export const isPilot = (s: SwimmerSpec) => PILOTS.includes(s.kind ?? '');
+export const isPilot = (s: SwimmerSpec) => { const b = bodyOf(s.kind); return b === 'tail' || b === 'und'; };
 export function makeMixedSim(specs: SwimmerSpec[], field: SwimField, seed: number, world: { S: TankSetup; T: Tank }): SwimSim {
-  const mine = specs.filter(isPilot), rest = specs.filter(s => !isPilot(s));
-  if (!mine.length) return makeSwimSim(specs, field, seed);
-  const bh = makeBehaviorSim(mine, buildAffordance(world.S, world.T), seed), old = rest.length ? makeSwimSim(rest, field, seed) : null;
-  const ids = new Set(mine.map(s => s.id)), pick = (id: number) => (ids.has(id) ? bh : old);
+  const mine = specs.filter(s => bodyOf(s.kind) === 'tail'), eels = specs.filter(s => bodyOf(s.kind) === 'und'), rest = specs.filter(s => !isPilot(s));
+  if (!mine.length && !eels.length) return makeSwimSim(specs, field, seed);
+  const map = buildAffordance(world.S, world.T);
+  const bh = mine.length ? makeBehaviorSim(mine, map, seed) : null, und = eels.length ? makeUndulatorSim(eels, map, seed) : null, old = rest.length ? makeSwimSim(rest, field, seed) : null;
+  const ownB = new Set(mine.map(s => s.id)), ownU = new Set(eels.map(s => s.id)), pick = (id: number): SwimSim | null => (ownB.has(id) ? bh : ownU.has(id) ? und : old);
+  const all = [old, bh, und].filter((q): q is SwimSim => !!q);
   return {
     act: id => pick(id)?.act(id) ?? -1,
     actTarget: id => pick(id)?.actTarget(id) ?? -1,
     setForaging: on => old?.setForaging?.(on),
-    get events() { return old?.events ?? bh.events; },
-    startle: (x, y, z, r) => { old?.startle(x, y, z, r); bh.startle(x, y, z, r); },
-    setEvents: on => { old?.setEvents(on); bh.setEvents(on); },
-    step: dt => { old?.step(dt); bh.step(dt); },
+    get events() { return (old ?? bh ?? und)!.events; },
+    startle: (x, y, z, r) => { for (const q of all) q.startle(x, y, z, r); },
+    setEvents: on => { for (const q of all) q.setEvents(on); },
+    step: dt => { for (const q of all) q.step(dt); },
     pose: id => pick(id)?.pose(id) ?? null,
-    reset: ids2 => { old?.reset(ids2); bh.reset(ids2); },
-    gulp: id => (ids.has(id) ? false : old?.gulp?.(id) ?? false),
+    reset: ids2 => { for (const q of all) q.reset(ids2); },
+    gulp: id => (ownB.has(id) || ownU.has(id) ? false : old?.gulp?.(id) ?? false),
   };
 }

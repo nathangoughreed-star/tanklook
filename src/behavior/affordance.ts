@@ -61,6 +61,11 @@ export interface AffordanceMap {
   env: SwimField;
   /** Unit normal of the hard shapes at a point (pointing out of the material). */
   hardNormal(x: number, y: number, z: number): V3;
+  /** As hardDist / hardNormal but pieces of the `skip` items do not count (a fish that can pass through a root mass), and exact: pieces more than ~30 mm away read as far (1e9). */
+  hardDistEx(x: number, y: number, z: number, skip: Set<number>): number;
+  hardNormalEx(x: number, y: number, z: number, skip: Set<number>): V3;
+  /** The wood items that are root masses (permeable to eel-shaped fish). */
+  rootItems: Set<number>;
   counts(): Record<PlaceTag, number>;
   /** The nearest free place with one of the tags within `maxDist` (mm) of the point, or null. */
   find(tags: PlaceTag | PlaceTag[], x: number, y: number, z: number, maxDist: number, opts?: { minCover?: number; maxCover?: number; item?: number; ownedOk?: boolean }): Place | null;
@@ -230,6 +235,21 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
       best = Math.min(best, Math.min(Math.max(q, v), 0) + Math.hypot(Math.max(q, 0), Math.max(v, 0)));
     }
     return best;
+  };
+  const exactDistEx = (x: number, y: number, z: number, skip: Set<number>): number => {
+    let best = 1e9;
+    for (const s of xcells.get(xk(Math.floor(x / XC), Math.floor(y / XC), Math.floor(z / XC))) ?? []) {
+      if (skip.has(s.item)) continue;
+      const b = s.bound, d = Math.hypot(x - b[0], y - b[1], z - b[2]) - b[3];
+      if (d >= best) continue;
+      const v = sdSolid(s, x, y, z);
+      if (v < best) best = v;
+    }
+    return best;
+  };
+  const gradEx = (x: number, y: number, z: number, skip: Set<number>): V3 => {
+    const e = 1.5, f = (a: number, b: number, c: number) => Math.min(exactDistEx(a, b, c, skip), 60);
+    return norm([f(x + e, y, z) - f(x - e, y, z), f(x, y + e, z) - f(x, y - e, z), f(x, y, z + e) - f(x, y, z - e)]);
   };
   const grad = (x: number, y: number, z: number): V3 => {
     const e = 1.5;
@@ -454,7 +474,7 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
     return { grain, depth, buryable: (grain === 'sand' || grain === 'mud') && depth >= MIN_BURY };
   };
   return {
-    places, solids, hollows, perm, food, field, env, hardNormal: grad,
+    places, solids, hollows, perm, food, field, env, hardNormal: grad, hardDistEx: exactDistEx, hardNormalEx: gradEx, rootItems: new Set(perm.filter(q => q.kind === 'root').map(q => q.item)),
     counts: () => { const o = Object.fromEntries(PLACE_TAGS.map(t => [t, 0])) as Record<PlaceTag, number>; for (const p of places) o[p.tag]++; return o; },
     find, near, surfaceAt, hardDist, hollowAt, permeableAt, sandAt,
     claim: (p, fish, owned = false) => { if (owned) { if (p.owner != null && p.owner !== fish) return false; p.owner = fish; return true; } if (p.users >= p.capacity) return false; p.users++; return true; },

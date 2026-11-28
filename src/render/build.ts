@@ -1758,7 +1758,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     const q = m.quaternion, n = new THREE.Vector3(0, 1, 0).applyQuaternion(q), hd = new THREE.Vector3(1, 0, 0).applyQuaternion(q);
     const off = glass ? sp.rest * w + PANE_GAP : m.position.y - (groundHeight(S, T, m.position.x, -m.position.z) + rise(m.position.x, -m.position.z));
     if (glass && Math.abs(n.y) > 0.05) return; // a bowl or tilted glass: stays where it was placed
-    const spec = { id: f.id, len: w, off, creep: cp.creepBL * w, dart: cp.dartBL * w, dartEvery: cp.dartEveryS, still: cp.still, rect: shapeOf(T) === 'rect',
+    const spec = { id: f.id, kind: sp.id, len: w, off, creep: cp.creepBL * w, dart: cp.dartBL * w, dartEvery: cp.dartEveryS, still: cp.still, rect: shapeOf(T) === 'rect',
       home: { surf: glass ? 'pane' as const : 'floor' as const, x: m.position.x, y: m.position.y, z: m.position.z, n: [n.x, n.y, n.z] as [number, number, number], h: [hd.x, hd.y, hd.z] as [number, number, number] } };
     m.userData.cling = { spec, world: { S, T, rise } } as ClingData; m.userData.swimmer = true;
   };

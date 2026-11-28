@@ -3,16 +3,13 @@
 // surface (restPose.ts). Only what S2 needs: travel to a place, rest there, pick the next. Drives, personality, grouping, hiding and
 // displays come in S3-S5. Plain numbers, no three.js, runs in node. Used only for species in `PILOTS` and only when `?bh` is on.
 import { ACT, type SwimPose, type SwimSim, type SwimmerSpec } from '../scene/swimTypes';
-import { MoveClock, type ClockSpec } from './clock';
+import { MoveClock } from './clock';
 import { levelled, restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
-import data from './species.json';
+import { BH_SPECIES, type BhSpecies } from './species';
 
 type RestKind = 'belly' | 'perch' | 'hover';
-export interface BhSpecies { zone: 'bottom' | 'water'; speedBL: number; clock: ClockSpec; turn: [number, number]; rest: [number, number]; tilt: number; moveTilt: number; places: [string, number, RestKind][] }
-export const BH_SPECIES = Object.fromEntries(Object.entries(data).filter(([k]) => !k.startsWith('_'))) as unknown as Record<string, BhSpecies>;
-export const PILOTS = Object.keys(BH_SPECIES);
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 function mulberry(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const angDiff = (a: number, b: number) => ((b - a + 540) % 360) - 180;
@@ -46,7 +43,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     for (let tries = 0; tries < 6; tries++) {
       let r = a.rnd() * tot, ent = sp.places[0];
       for (const e of sp.places) { r -= e[1]; if (r <= 0) { ent = e; break; } }
-      const [tag, , kind] = ent;
+      const [tag, , kind0] = ent, kind = kind0 as RestKind;
       const far = (p: V3) => Math.hypot(p[0] - a.x, p[1] - a.y, p[2] - a.z) > 3 * a.rad;
       let cands: { p: V3; n: V3; place: Place | null }[];
       if (tag === 'perch') cands = perch.map(q => ({ ...q, place: null }));

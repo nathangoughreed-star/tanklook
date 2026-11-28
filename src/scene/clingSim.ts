@@ -9,6 +9,8 @@ import type { SwimField, V3 } from './swimTypes';
 
 export interface ClingSpec {
   id: number;
+  /** R208: the species id (the new behavior system picks its crawlers by it). */
+  kind?: string;
   /** body length (mm) */
   len: number;
   /** distance from the surface to the mesh origin (mm) */
