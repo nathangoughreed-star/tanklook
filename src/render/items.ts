@@ -269,7 +269,7 @@ function woodShape(variant: string, seed: number, size: number, hs?: HardStyle) 
   const r = rng(seed * 13 + 5), rs = rng(seed * 29 + 1), o = gritOffset(seed)[0], cols = woodCols(variant, hs), limbs = woodLimbs(variant, seed, size, hs);
   // the thick parts as one blended, eroded solid (lane HS, render/woodsdf.ts); what is too thin for its grid stays tubes
   const base = C(cols[0]), solid = woodSolid(limbs, tipRad, { flute: WOOD_FLUTE[variant] ?? 0.2, gnarl: (WOOD_GNARL[variant] ?? 0.2) * (0.5 + hsv(hs, 'gnarl')), holes: (WOOD_HOLES[variant] ?? 0.3) * 2 * hsv(hs, 'holes'), seed,
-    base, light: C(cols[1]), deep: base.clone().multiplyScalar(0.42).lerp(C('#3a1608'), 0.25), s0: o });
+    base, light: C(cols[1]).lerp(C('#ecc9a2'), 0.3), deep: base.clone().multiplyScalar(0.45).lerp(C('#3c180c'), 0.45), s0: o });
   const tubes = solid.rest.map((L, i) => limbGeo(r, rs, L, cols, variant, o + 50000 + i * 977));
   return mergeGeometries(solid.geo ? [solid.geo, ...tubes] : tubes)!;
 }

@@ -46,7 +46,7 @@ export const STONE_COLS: Record<string, { label: string; hex: string }[]> = {
 export const STONE_SEEDED: Record<string, number> = { river: 5, seiryu: 3, dragon: 3, holey: 3, lace: 3, lava: 3, slate: 3, shale: 3, ledge: 3 };
 export const WOOD_COLS: Record<string, { label: string; c: [string, string] }[]> = {
   spider: [{ label: 'Pale tan', c: ['#b48e64', '#c9a77c'] }, { label: 'Honey', c: ['#94683e', '#ae8050'] }, { label: 'Weathered grey', c: ['#8a8072', '#a19686'] }, { label: 'Aged brown', c: ['#6a4c32', '#80603f'] }],
-  malaysian: [{ label: 'Dark brown', c: ['#2e1e14', '#4e3420'] }, { label: 'Chestnut', c: ['#5a3920', '#73492a'] }, { label: 'Near black', c: ['#261a12', '#3a2819'] }],
+  malaysian: [{ label: 'Red-brown', c: ['#7c4a33', '#b98a68'] }, { label: 'Chestnut', c: ['#5a3920', '#73492a'] }, { label: 'Dark brown', c: ['#2e1e14', '#4e3420'] }, { label: 'Near black', c: ['#261a12', '#3a2819'] }],
   mopani: [{ label: 'Two-tone', c: ['#6a482e', '#c8ae84'] }, { label: 'Dark', c: ['#3e2a1c', '#8a6a44'] }, { label: 'Pale', c: ['#8c6a45', '#d6c29c'] }],
   manzanita: [{ label: 'Red-orange', c: ['#9c5634', '#b06a44'] }, { label: 'Deep red', c: ['#6a3224', '#7e4030'] }, { label: 'Pale tan', c: ['#b89870', '#c8aa84'] }, { label: 'Grey twig', c: ['#9a8c74', '#aa9e86'] }],
   redmoor: [{ label: 'Orange-brown', c: ['#99602f', '#b47a42'] }, { label: 'Red-brown', c: ['#7a4632', '#93583f'] }, { label: 'Dark', c: ['#54301f', '#6c412c'] }],

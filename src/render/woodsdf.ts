@@ -224,8 +224,11 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     // enclosure: how far the surface lets you out along the normal (forks, crevices and holes come out dark)
     const open = Math.min(1, Math.max(0, field(x + gx * AO, y + gy * AO, z + gz * AO, true) / AO));
     P[v * 3] = x; P[v * 3 + 1] = y; P[v * 3 + 2] = z; Nn[v * 3] = gx; Nn[v * 3 + 1] = gy; Nn[v * 3 + 2] = gz;
-    const patch = noise3(x * 0.03, y * 0.03, z * 0.03, look.seed + 5);
-    q.copy(look.base).lerp(look.light, Math.max(0, 0.5 - groove) * Math.max(0, patch - 0.35) * 1.6).lerp(look.deep, Math.min(0.85, groove * 0.85)).multiplyScalar(0.55 + 0.45 * open);
+    // colour (Nathan's photos 2026-11-28): warm mid body, pale worn ridges (where no channel was cut, patchy), dark red-brown
+    // channels / hollows. Three scales of patchiness so big faces do not read as one flat colour.
+    const patch = noise3(x * 0.03, y * 0.03, z * 0.03, look.seed + 5), fine = noise3(x * 0.2, y * 0.2, z * 0.2, look.seed + 6), mid = noise3(x * 0.08, y * 0.08, z * 0.08, look.seed + 7);
+    const ridge = Math.max(0, 1 - groove * 2.2) * Math.min(1, Math.max(0, (patch * 0.5 + fine * 0.3 + mid * 0.2) - 0.38) * 2.4);
+    q.copy(look.base).multiplyScalar(0.9 + 0.2 * mid).lerp(look.light, Math.min(1, ridge * 1.15)).lerp(look.deep, Math.min(0.9, groove * 0.95 + (1 - open) * 0.35)).multiplyScalar(0.8 + 0.2 * open);
     col[v * 3] = q.r; col[v * 3 + 1] = q.g; col[v * 3 + 2] = q.b;
     gr[v * 4] = look.s0 + s; gr[v * 4 + 1] = rl * Math.cos(ang); gr[v * 4 + 2] = rl * Math.sin(ang); gr[v * 4 + 3] = 15;  // kind 15: the shader takes the angle per pixel
   }
