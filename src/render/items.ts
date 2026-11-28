@@ -25,6 +25,7 @@ import { CELL_N, NOISE_N, gritUniforms } from './gritTex';
 import { stoneCap } from './stonecap';
 import { genRock, isGenRock, shadeK } from './rockgen';
 import { WOOD_COLS, hsKey, hsv } from '../scene/hardgen';
+import { woodSolid } from './woodsdf';
 import type { HardStyle } from '../scene/types';
 
 type R = () => number;
@@ -173,6 +174,9 @@ function woodCols(variant: string, hs?: HardStyle): [string, string] {
 }
 /** How deeply each wood is eroded into channels (lane HS): root woods and spider most, smooth manzanita least. */
 const WOOD_FLUTE: Record<string, number> = { spider: 0.26, redmoor: 0.3, malaysian: 0.34, mopani: 0.22, manzanita: 0.1, branch: 0.18 };
+/** Lumpiness (fraction of the radius) and holes (0..1) of the solid woods (render/woodsdf.ts). */
+const WOOD_GNARL: Record<string, number> = { spider: 0.22, redmoor: 0.25, malaysian: 0.4, mopani: 0.3, manzanita: 0.08, branch: 0.18 };
+const WOOD_HOLES: Record<string, number> = { spider: 0.45, redmoor: 0.35, malaysian: 0.75, mopani: 0.55, manzanita: 0, branch: 0.3 };
 /** Limb radius at t: linear taper, a flared root on thick limbs, and the last 14% rounding off into a worn tip (no flat cut). */
 function tipRad(L: Limb, t: number) {
   const flare = L.r0 > 6 ? 1 + 0.3 * Math.pow(1 - t, 4) : 1, e = L.blunt || L.lattice ? 0 : Math.max(0, (t - 0.86) / 0.14);
@@ -262,8 +266,12 @@ function limbGeo(r: R, rs: R, L: Limb, cols: [string, string], variant: string, 
 }
 function woodShape(variant: string, seed: number, size: number, hs?: HardStyle) {
   if (variant in SHELLS) return shellShape(variant, seed, size);
-  const r = rng(seed * 13 + 5), rs = rng(seed * 29 + 1), o = gritOffset(seed)[0], cols = woodCols(variant, hs);
-  return mergeGeometries(woodLimbs(variant, seed, size, hs).map((L, i) => limbGeo(r, rs, L, cols, variant, o + i * 977)))!;
+  const r = rng(seed * 13 + 5), rs = rng(seed * 29 + 1), o = gritOffset(seed)[0], cols = woodCols(variant, hs), limbs = woodLimbs(variant, seed, size, hs);
+  // the thick parts as one blended, eroded solid (lane HS, render/woodsdf.ts); what is too thin for its grid stays tubes
+  const base = C(cols[0]), solid = woodSolid(limbs, tipRad, { flute: WOOD_FLUTE[variant] ?? 0.2, gnarl: (WOOD_GNARL[variant] ?? 0.2) * (0.5 + hsv(hs, 'gnarl')), holes: (WOOD_HOLES[variant] ?? 0.3) * 2 * hsv(hs, 'holes'), seed,
+    base, light: C(cols[1]), deep: base.clone().multiplyScalar(0.42).lerp(C('#3a1608'), 0.25), s0: o });
+  const tubes = solid.rest.map((L, i) => limbGeo(r, rs, L, cols, variant, o + 50000 + i * 977));
+  return mergeGeometries(solid.geo ? [solid.geo, ...tubes] : tubes)!;
 }
 /** Cholla (HG1): a hollow tube, outer and inner wall, cut through by a staggered lattice of oval holes (the limb's knob
  *  carries the Holes setting), its ends open. */
@@ -573,6 +581,7 @@ float gWood(vec3 g) {
 float gritK() {
   int t = int(vGrit.w + 0.5); vec3 p = vGrit.xyz; float px = length(fwidth(p)), k = 1.0; vec3 q = gR * p; gHt = 0.0;
   float tx = vGrit.w - float(t);  // the piece's Texture setting (HG1): -0.4 smooth .. 0 its own .. 0.4 rough
+  if (t == 15) { p = vec3(p.x, atan(p.z, p.y), length(p.yz)); t = 6; }  // solid wood (woodsdf.ts): (along, u, v) round the limb
   // stones 1-5 share ONE gStone call (roughness and cracks picked first): the D3D compiler inlines each call site, and
   // five copies of its crack search made this program take 10-22 s to link on a first visit (lane E1 / EF1)
   if ((t >= 1 && t <= 5) || t == 13 || t == 14) {
