@@ -171,51 +171,69 @@ function woodCols(variant: string, hs?: HardStyle): [string, string] {
   const opts = WOOD_COLS[variant] ?? WOOD_COLS.branch, c = opts[hs?.col != null && hs.col < opts.length ? hs.col : 0].c, k = shadeK(hs);
   return k === 1 ? c : [C(c[0]).multiplyScalar(k).getStyle(), C(c[1]).multiplyScalar(k).getStyle()] as [string, string];
 }
+/** How deeply each wood is eroded into channels (lane HS): root woods and spider most, smooth manzanita least. */
+const WOOD_FLUTE: Record<string, number> = { spider: 0.26, redmoor: 0.3, malaysian: 0.34, mopani: 0.22, manzanita: 0.1, branch: 0.18 };
 /** Limb radius at t: linear taper, a flared root on thick limbs, and the last 14% rounding off into a worn tip (no flat cut). */
 function tipRad(L: Limb, t: number) {
   const flare = L.r0 > 6 ? 1 + 0.3 * Math.pow(1 - t, 4) : 1, e = L.blunt || L.lattice ? 0 : Math.max(0, (t - 0.86) / 0.14);
   return (L.r0 + (L.r1 - L.r0) * t) * flare * (1 - 0.3 * e * e);
 }
 function limbGeo(r: R, rs: R, L: Limb, cols: [string, string], variant: string, s0: number) {
-  const curve = new THREE.CatmullRomCurve3(L.pts.map(p => V(...p))), len = curve.getLength(), TS = Math.max(L.r0 < 2 ? 4 : 8, Math.min(L.r0 < 2 ? 12 : 48, Math.round(len / Math.max(4, L.r0)))), RS = L.r0 > 6 ? 10 : L.r0 < 1.5 ? 5 : 7; // fine twigs (HG1): few segments
+  const curve = new THREE.CatmullRomCurve3(L.pts.map(p => V(...p))), len = curve.getLength(), TS = Math.max(L.r0 < 2 ? 4 : L.r0 > 6 ? 18 : 8, Math.min(L.r0 < 2 ? 12 : L.r0 > 6 ? 90 : 60, Math.round(len / Math.max(3, L.r0 * 0.55)))), RS = L.r0 > 6 ? 26 : L.r0 > 3 ? 16 : L.r0 < 1.5 ? 5 : 8; // fine twigs (HG1): few segments
   if (L.lattice) return latticeGeo(r, L, cols, s0, curve, len);
   const g = new THREE.TubeGeometry(curve, TS, 1, RS, false), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3(), knot = r() * 10;
   // knobbly wood (HG1): the radius swells and pinches along the limb, and the section goes oval, by the limb's knob
   const kb = L.knob ?? 0, ph = [r() * 6.28, r() * 6.28, r() * 6.28], fq = [0.9 + r() * 0.6, 2.1 + r(), 0.35 + r() * 0.3];
+  // eroded driftwood (lane HS, Nathan's photos 2026-11-28): the section is fluted by deep channels that spiral along the
+  // limb (tw, radians per mm), flattened, and dug out by a few hollows; groove[] keeps how deep each vertex sits, for colour
+  const FL = L.r0 < 2 ? 0 : (WOOD_FLUTE[variant] ?? 0.2) * Math.min(1, (L.r0 - 2) / 4), nF = 3 + Math.floor(r() * 3), tw = (r() < 0.5 ? -1 : 1) * (0.25 + r() * 0.5) / Math.max(4, L.r0 * 3);
+  const fph = [r() * 6.28, r() * 6.28], holes = L.r0 < 4 ? [] : Array.from({ length: Math.floor(r() * 3.2) }, () => ({ t: 0.12 + r() * 0.7, a: r() * 6.283, ds: L.r0 * (1.2 + r() * 1.6), d: 0.35 + r() * 0.25 }));
+  const groove = new Float32Array(p.count);
   for (let i = 0; i <= TS; i++) {
     const t = i / TS; curve.getPointAt(t, c);
     const u = t * len / Math.max(2, L.r0 * 2.2), lump = kb ? 1 + kb * (0.55 * Math.sin(u * fq[0] + ph[0]) + 0.3 * Math.sin(u * fq[1] + ph[1]) + 0.25 * Math.max(0, Math.sin(u * fq[2] + ph[2])) ** 4) : 1;
-    const rad = tipRad(L, t) * (1 + 0.1 * Math.sin(t * 19 + knot)) * lump;
-    for (let j = 0; j <= RS; j++) { const k = i * (RS + 1) + j, a = j / RS * 6.283; v.fromBufferAttribute(p, k).sub(c).multiplyScalar(rad * (1 + 0.07 * Math.sin(j * 2.3 + i * 0.7) + 0.3 * kb * Math.sin(2 * a + ph[2] + u * 0.2))).add(c); p.setXYZ(k, v.x, v.y, v.z); }
+    const rad = tipRad(L, t) * (1 + 0.1 * Math.sin(t * 19 + knot)) * lump, sl = t * len, flt = FL * (0.6 + 0.4 * Math.sin(sl * 0.02 + fph[1]));
+    for (let j = 0; j <= RS; j++) {
+      const k = i * (RS + 1) + j, a = j / RS * 6.283, at = a + tw * sl;
+      // channels: narrow, sharp-bottomed grooves between broad rounded ridges (two sets, so they split and merge)
+      const ch = Math.max(Math.pow(0.5 + 0.5 * Math.cos(nF * at + fph[0]), 6), 0.6 * Math.pow(0.5 + 0.5 * Math.cos((nF + 2) * at + fph[1] + sl * 0.01), 10));
+      let hol = 0;
+      for (const h of holes) { const ds = (sl - h.t * len) / h.ds, da = Math.atan2(Math.sin(a - h.a), Math.cos(a - h.a)) / 0.55; hol = Math.max(hol, h.d * Math.exp(-(ds * ds + da * da) * 2)); }
+      const dep = flt * ch + hol;
+      groove[k] = Math.min(1, dep * 2.2);
+      v.fromBufferAttribute(p, k).sub(c).multiplyScalar(rad * (1 - dep) * (1 + 0.07 * Math.sin(j * 2.3 + i * 0.7) + (0.3 * kb + 0.5 * FL) * Math.sin(2 * a + ph[2] + u * 0.2))).add(c); p.setXYZ(k, v.x, v.y, v.z);
+    }
   }
   g.computeVertexNormals();
   const ga = new Float32Array(p.count * 4);
-  for (let i = 0; i <= TS; i++) for (let j = 0; j <= RS; j++) ga.set([s0 + i / TS * len, j / RS * Math.PI * 2, L.r0 + (L.r1 - L.r0) * i / TS, 6], (i * (RS + 1) + j) * 4);
+  for (let i = 0; i <= TS; i++) for (let j = 0; j <= RS; j++) ga.set([s0 + i / TS * len, j / RS * Math.PI * 2 + tw * i / TS * len, L.r0 + (L.r1 - L.r0) * i / TS, 6], (i * (RS + 1) + j) * 4);
   g.setAttribute('aGrit', new THREE.BufferAttribute(ga, 4));
   const base = C(cols[L.tone]), light = C(cols[1]), patch = waves(r, 4);
+  const deep = base.clone().multiplyScalar(0.42).lerp(C('#3a1608'), 0.25);
   paint(g, (q, i) => {
-    const j = i % (RS + 1), grain = 1 + 0.16 * Math.sin(j * 2.9 + knot) + 0.06 * Math.sin(i * 0.37);
-    if (variant === 'mopani' || variant === 'malaysian') return base.clone().lerp(light, Math.min(1, Math.max(0, patch(q.clone().multiplyScalar(0.025)) * 2.6 + (variant === 'malaysian' ? -0.5 : 0.1)))).multiplyScalar(grain); // two-tone
-    return shade(base, grain);
+    const j = i % (RS + 1), grain = 1 + 0.08 * Math.sin(j * 2.9 + knot) + 0.06 * Math.sin(i * 0.37), gv = groove[i] ?? 0;
+    const two = variant === 'mopani' || variant === 'malaysian' ? Math.min(1, Math.max(0, patch(q.clone().multiplyScalar(0.025)) * 2.6 + (variant === 'malaysian' ? -0.5 : 0.1))) : Math.max(0, 0.35 - gv) * 0.9 * Math.max(0, patch(q.clone().multiplyScalar(0.03)) + 0.3);
+    return base.clone().lerp(light, two).lerp(deep, Math.min(0.85, gv * 0.9)).multiplyScalar(grain);
   });
   const parts = [clean(g, true)];
   const up0 = V(0, 1, 0);
   // the two ends: a broken-off, splintered cut in end grain (a smooth sphere read as a bulb)
   for (const t of [0, 1] as const) {
-    const rad = tipRad(L, t), h = rad * 0.3, c0 = curve.getPointAt(t), tan = curve.getTangentAt(t).multiplyScalar(t ? 1 : -1);
-    const e = new THREE.CylinderGeometry(rad * 0.82, rad * 1.01, h, RS, 1).translate(0, h / 2, 0), ep = e.attributes.position, en = e.attributes.normal, ea = new Float32Array(ep.count * 4);
+    const torn = !(L.blunt && t === 0), rad = tipRad(L, t), h = rad * (torn ? 0.45 : 0.3), c0 = curve.getPointAt(t), tan = curve.getTangentAt(t).multiplyScalar(t ? 1 : -1);
+    const e = new THREE.CylinderGeometry(rad * 0.82, rad * 1.01, h, RS, 1).translate(0, h / 2, 0), ep = e.attributes.position, ea = new Float32Array(ep.count * 4);
     const ph = knot + t * 4;
     for (let i = 0; i < ep.count; i++) {
       const x = ep.getX(i), y = ep.getY(i), z = ep.getZ(i), top = y > h * 0.99, a = Math.atan2(z, x);
-      if (top) { // splintered rim: ragged height and radius by angle, the middle of the cut dished slightly
-        const k = 0.5 + 0.5 * Math.sin(a * 3 + ph) * Math.sin(a * 5 + ph * 2), dish = Math.hypot(x, z) < 1e-6 ? -0.25 * h : 0;
-        ep.setXYZ(i, x * (0.9 + 0.2 * Math.sin(a * 4 + ph)), y + h * (0.9 * k) + dish, z * (0.9 + 0.2 * Math.sin(a * 4 + ph)));
+      if (top) { // splintered rim: ragged height and radius by angle, the middle of the cut dished slightly; torn ends spike
+        const k = 0.5 + 0.5 * Math.sin(a * 3 + ph) * Math.sin(a * 5 + ph * 2), sp = torn ? Math.pow(Math.max(0, Math.sin(a * 9 + ph) * Math.sin(a * 4 + ph * 3)), 0.8) : 0;
+        const dish = Math.hypot(x, z) < 1e-6 ? (torn ? -0.6 : -0.25) * h : 0, rk = torn ? 0.75 + 0.25 * sp : 0.9 + 0.2 * Math.sin(a * 4 + ph);
+        ep.setXYZ(i, x * rk, y + h * (0.9 * k + 1.3 * sp) + dish, z * rk);
       }
-      ea.set(en.getY(i) > 0.9 ? [x, z, 0, 9] : [s0 + 300 + y, a + Math.PI, rad, 6], i * 4);
+      ea.set([s0 + 300 + y * 3, a + Math.PI, rad, 6], i * 4);  // end grain as plain grain: the sawn rings (kind 9) read as a cut log
     }
     e.setAttribute('aGrit', new THREE.BufferAttribute(ea, 4));
     e.computeVertexNormals();
-    paint(e, q => shade(base, q.y > h * 0.99 ? 0.85 : 1));
+    paint(e, q => q.y > h * 0.99 && torn ? base.clone().lerp(light, 0.35) : shade(base, q.y > h * 0.99 ? 0.85 : 1));
     e.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up0, tan)).translate(c0.x, c0.y, c0.z);
     parts.push(clean(e, true));
   }
@@ -225,14 +243,18 @@ function limbGeo(r: R, rs: R, L: Limb, cols: [string, string], variant: string, 
     const t = 0.15 + rs() * 0.6, c0 = curve.getPointAt(t), tan = curve.getTangentAt(t), rad = L.r0 + (L.r1 - L.r0) * t;
     const b1 = tan.clone().cross(Math.abs(tan.y) < 0.9 ? up : V(1, 0, 0)).normalize(), b2 = tan.clone().cross(b1), a = rs() * Math.PI * 2;
     const dir = b1.multiplyScalar(Math.cos(a)).add(b2.multiplyScalar(Math.sin(a))).addScaledVector(tan, rs() * 0.8).normalize();
-    const sr = rad * (0.35 + rs() * 0.2), sl = rad * (1.5 + rs() * 0.9), st = new THREE.CylinderGeometry(sr * 0.8, sr, sl, Math.max(6, RS - 2), 1).translate(0, sl / 2, 0);
-    const sp = st.attributes.position, sn = st.attributes.normal, sa = new Float32Array(sp.count * 4), off = s0 + 500 + k * 97;
+    const sr = rad * (0.35 + rs() * 0.2), sl = rad * (1.5 + rs() * 0.9), st = new THREE.CylinderGeometry(sr * 0.8, sr * 1.25, sl, Math.max(8, Math.min(16, RS)), 1).translate(0, sl / 2, 0);
+    const sp = st.attributes.position, sa = new Float32Array(sp.count * 4), off = s0 + 500 + k * 97, sph = rs() * 6.28;
     for (let i = 0; i < sp.count; i++) {
-      const x = sp.getX(i), y = sp.getY(i), z = sp.getZ(i);
-      sa.set(sn.getY(i) > 0.9 ? [x, z, 0, 9] : [off + y, Math.atan2(z, x) + Math.PI, sr, 6], i * 4);
+      const x = sp.getX(i), y = sp.getY(i), z = sp.getZ(i), a = Math.atan2(z, x);
+      if (y > sl - 0.01) { // torn off: spiky splinters, the middle sunk
+        const spk = Math.pow(Math.max(0, Math.sin(a * 7 + sph) * Math.sin(a * 3 + sph * 2)), 0.8), mid = Math.hypot(x, z) < 1e-6;
+        sp.setXYZ(i, x * (0.7 + 0.3 * spk), y + sr * (mid ? -0.4 : 0.9 * spk), z * (0.7 + 0.3 * spk));
+      }
+      sa.set([off + y * 3, a + Math.PI, sr, 6], i * 4);
     }
-    st.setAttribute('aGrit', new THREE.BufferAttribute(sa, 4));
-    paint(st, q => shade(base, q.y > sl - 0.01 ? 0.8 : 1));
+    st.setAttribute('aGrit', new THREE.BufferAttribute(sa, 4)); st.computeVertexNormals();
+    paint(st, q => q.y > sl * 0.95 ? base.clone().lerp(light, 0.35) : shade(base, 1));
     st.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, dir)).translate(c0.x, c0.y, c0.z);
     parts.push(clean(st, true));
   }
@@ -537,16 +559,16 @@ float gWood(vec3 g) {
   }
   float t2 = th + warp;
   vec3 c = vec3(s, r * cos(t2), r * sin(t2));
-  float st = (gN(vec3(s * 0.03, c.y * 0.45, c.z * 0.45)) - 0.5) * gFade(0.4, px), wx = gF(vec3(s * 0.006, c.y * 0.15, c.z * 0.15)) - 0.5;
+  float st = (gN(vec3(s * 0.02, c.y * 0.28, c.z * 0.28)) - 0.5) * gFade(0.3, px), wx = gF(vec3(s * 0.006, c.y * 0.15, c.z * 0.15)) - 0.5;
   float gr = gN(vec3(s * 0.012, c.y * 0.18, c.z * 0.18) + 23.0) - 0.5;  // relief only (lane HS): soft ridges along the grain
-  float k = 1.0 + st * 0.32   // fine grain streaks
+  float k = 1.0 + st * 0.2    // grain streaks
               + wx * 0.22;    // weathered patches
   float e = abs(gN(vec3(s * 0.009, c.y * 0.28, c.z * 0.28) + 5.0) * 2.0 - 1.0);             // splits along the grain
   float m = smoothstep(0.45, 0.65, gN(vec3(s * 0.011, c.y * 0.05, c.z * 0.05) + 9.0));
   k *= 1.0 - 0.6 * gLine(e, 0.045) * m;
-  float fib = abs(gN(vec3(s * 0.02, c.y * 0.6, c.z * 0.6) + 41.0) * 2.0 - 1.0);  // fibres: sharp-bottomed grooves between rounded ridges
+  float fib = abs(gN(vec3(s * 0.01, c.y * 0.32, c.z * 0.32) + 41.0) * 2.0 - 1.0) * (0.4 + 0.9 * gN(vec3(s * 0.004, c.y * 0.06, c.z * 0.06) + 7.0));  // fibres: sharp-bottomed grooves between rounded ridges
   gHt = 0.25 * st + 1.6 * wx + 2.4 * gr * gFade(0.15, px) + 0.9 * (fib - 0.5) * gFade(0.3, px) - 0.9 * gGroove(e, 0.07) * m + 0.9 * core - 0.25 * ring;
-  return k * (1.0 - 0.22 * ring - 0.5 * core);
+  return k * (1.0 - 0.22 * ring - 0.5 * core) * clamp(1.0 + 0.1 * gHt, 0.72, 1.2);  // grooves of the relief darker, ridges lighter (lane HS)
 }
 float gritK() {
   int t = int(vGrit.w + 0.5); vec3 p = vGrit.xyz; float px = length(fwidth(p)), k = 1.0; vec3 q = gR * p; gHt = 0.0;
