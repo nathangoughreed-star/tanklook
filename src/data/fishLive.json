@@ -468,6 +468,14 @@
     "arowana": {
       "look": "arowanab",
       "approved": "2026-11-28"
+    },
+    "domino": {
+      "look": "dominob",
+      "approved": "2026-11-27"
+    },
+    "flamehawk": {
+      "look": "flamehawkb",
+      "approved": "2026-11-27"
     }
   }
 }
