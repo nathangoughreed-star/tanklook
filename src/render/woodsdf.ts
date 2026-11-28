@@ -135,7 +135,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
         const u0 = 1 - t;
         ang = Math.atan2(px * (s.bn[0] * u0 + s.bn1[0] * t) + py * (s.bn[1] * u0 + s.bn1[1] * t) + pz * (s.bn[2] * u0 + s.bn1[2] * t), px * (s.n[0] * u0 + s.n1[0] * t) + py * (s.n[1] * u0 + s.n1[1] * t) + pz * (s.n[2] * u0 + s.n1[2] * t));
         const at = ang + s.tw * sl;
-        const aw = at + 0.45 * Math.sin(sl * 0.045 + s.ph2) + 0.25 * Math.sin(sl * 0.11 + s.ph), ch = Math.pow(0.5 + 0.5 * Math.cos(s.nF * aw + s.ph), 4 + 3 * (0.5 + 0.5 * Math.sin(sl * 0.03 + s.ph2)));  // one family of channels that wander along the limb (a second family crossed it into a brick pattern)
+        const aw = at + (0.6 * Math.sin(sl * 0.025 + s.ph2) + 0.3 * Math.sin(sl * 0.06 + s.ph)) / s.nF, ch = Math.pow(0.5 + 0.5 * Math.cos(s.nF * aw + s.ph), 3 + 3 * (0.5 + 0.5 * Math.sin(sl * 0.02 + s.ph2)));  // one family of channels that wander along the limb (a second family crossed it into a brick pattern)
         const fl = look.flute * (0.6 + 0.4 * Math.sin(sl * 0.02 + s.ph2));
         const dep = rl * fl / (1 + rl / 22);  // shallower on fat limbs: a channel is a few mm deep, not a third of a 60 mm radius
         di += dep * ch; groove = (dep / rl) * ch * 2.2 * (1 + rl / 22);
