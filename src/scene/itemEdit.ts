@@ -6,6 +6,7 @@ import { EPIPHYTES, LIBRARY, clampItem, itemDims, makeItem, perch } from './item
 import { setPlantGrowth } from './growtime';
 import { HS_KEYS, cleanHs } from './hardgen';
 import { groundHeight } from './terrain';
+import { reseatPile } from './rockPile';
 import type { Item, ItemKind, TankSetup } from './types';
 import type { PlaceAt } from '../interact/pointer';
 
@@ -86,7 +87,11 @@ export function nudge(it: Item, s: TankSetup, axis: string, dir: number, step: n
   clampItem(it, s.tank, s);
   it.lift = y - groundHeight(s, s.tank, it.x, it.depth);
 }
-export const removeItem = (s: TankSetup, id: number) => { s.items = s.items.filter(q => q.id !== id); };
+export const removeItem = (s: TankSetup, id: number) => {
+  const pile = s.items.find(q => q.id === id)?.pile;
+  s.items = s.items.filter(q => q.id !== id);
+  if (pile) reseatPile(s, pile); // R212: what rested on the removed rock settles
+};
 /** A copy beside the original, turned 25 degrees, under the fresh id. Returns it (null when the source is gone). */
 export function duplicateItem(s: TankSetup, src: number, id: number): Item | null {
   const it = s.items.find(q => q.id === src); if (!it) return null;

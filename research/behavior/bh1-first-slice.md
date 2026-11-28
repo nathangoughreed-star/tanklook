@@ -111,3 +111,6 @@ Numbers are judgement tuned on screen, not measurements (every ethogram says the
 2. **Rollout**: per species on `behaviorLive.json` after his approval (recommended), or one switch for the whole tank once all five pass?
 3. **Colour-up in displays**: one tint on the existing fish texture (male brightens while displaying, about 1 s in and out) in S5, or leave colour out of slice 1?
 4. **Leaf perching** (betta on a leaf, oto on top of a leaf, kuhli draped): needs each broad-leaved plant's leaves exported as perch quads. Slice 2 as proposed, or pull it into slice 1 (adds a step, touches the plant code another lane may own)?
+
+## R212: rock pile (2026-11-28, chat R212)
+A pile is ordinary stone items sharing `Item.pile` (src/scene/rockPile.ts): a ring of base rocks 30 mm apart, a slate lid over the middle, rocks laid across ring gaps. `addPile`, `addRockToPile`, delete one (reseats the rest, they only settle down). UI: Hardscape > "Rock pile" row (New pile, + stone). The map's new "pockets" pass (affordance.ts) tags fish-sized voids walled by hard pieces as cave-in / cave-mouth (`Place.pocket`), beside the existing 6-46 mm crevices. `restLift` in rockPile.ts is the single stand-in for R211 rock physics: swap it when R211 reaches main. Picture: research/behavior/r212-rock-pile-places.jpg (?scene=bh1&bh&places).

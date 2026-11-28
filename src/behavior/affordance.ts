@@ -39,6 +39,8 @@ export interface Place {
   users: number;
   /** crevice: gap width (mm). */
   width?: number;
+  /** R212: found by the rock-pile pocket pass (a void between loose rocks), not from a cave item. */
+  pocket?: boolean;
 }
 
 /** Something a fish can be INSIDE of: a root mass or a plant thicket. density 0..1; `speed` = the share of its speed a fish keeps in it. */
@@ -354,6 +356,31 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
   for (const c of thin(cr, 45).slice(0, 80)) add('crevice', c.p, c.n, c.cover, 1, c.item, { width: c.width });
 
   mark('crevice');
+  // R212 rock-pile pockets: a fish-sized void (wider than a crevice) walled in by hard pieces on most sides with a way in along the
+  // floor plan, e.g. under a rock laid across a gap or in the middle of a ring of rocks. Reported as cave-in at the heart and
+  // cave-mouth just outside each way in (the same tags a cave gets), so hiding works the same way.
+  const pk: { p: V3; cover: number; score: number; item: number | null; ways: V3[] }[] = [];
+  gridOver(12, 30, (x, y, z) => {
+    if (!clearOk(x, y, z, 11) || hardDist(x, y, z) < 11 || inCave(x, y, z)) return;
+    const t = ceiling(x, y, z);
+    if (t > 90) return;                                           // a roof close above (not open water)
+    const cov = coverAt(x, y, z, 100);
+    if (cov < 0.35) return;
+    const ways: V3[] = [];
+    for (const d of HDIRS) if (runFree(x, y, z, d, 70)) ways.push(d);
+    if (!ways.length || ways.length > 5) return;                  // sealed (nothing can get in) or just open ground
+    pk.push({ p: [x, y, z], cover: cov, score: cov + 0.02 * Math.min(t, 50), item: nearestItem(x, y + t, z), ways });
+  });
+  for (const k of thin(pk, 70).slice(0, 40)) {
+    const nx = k.ways.reduce((q, d) => q + d[0], 0), nz = k.ways.reduce((q, d) => q + d[2], 0), n = norm([nx, 0, nz]);
+    add('cave-in', k.p, n, Math.max(k.cover, 0.7), 1, k.item, { pocket: true });
+    for (const d of k.ways.slice(0, 2)) {
+      let tt = 6; while (tt < 70 && runFree(k.p[0], k.p[1], k.p[2], d, tt + 6)) tt += 6;
+      const mp: V3 = [k.p[0] + d[0] * (tt + 10), k.p[1], k.p[2] + d[2] * (tt + 10)];
+      add('cave-mouth', mp, d, coverAt(mp[0], mp[1], mp[2]), 1, k.item, { pocket: true });
+    }
+  }
+  mark('pockets');
   // root masses and thickets: one place in the middle of each permeable volume
   for (const pv of perm) {
     const c: V3 = pv.cyl ? [pv.cyl.x, pv.cyl.y0 + 0.4 * (pv.cyl.y1 - pv.cyl.y0), pv.cyl.z] : [(pv.min[0] + pv.max[0]) / 2, (pv.min[1] + pv.max[1]) / 2, (pv.min[2] + pv.max[2]) / 2];
