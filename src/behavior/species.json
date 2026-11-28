@@ -1,0 +1,6 @@
+{
+  "_about": "R208 BH species files for the tail-swimmer pilots (S2). Numbers are judgement tuned on screen, not measurements (the ethograms say the measurements do not exist). speedBL = peak speed in body lengths per second; turn = [burst, glide] deg/s; rest = seconds held at a place; tilt = degrees added to the rest pitch (negative = nose down); places = [tag, weight, rest pose]; tags are affordance place tags or 'perch' (the top of a rock or wood).",
+  "pandacory": { "zone": "bottom", "speedBL": 6, "clock": { "burst": [0.15, 0.4], "glide": [0.2, 0.6], "pause": [0.1, 0.6], "explosive": true }, "turn": [420, 90], "rest": [3, 14], "tilt": -6, "places": [["open-sand", 1, "belly"]] },
+  "peacockgudgeon": { "zone": "water", "speedBL": 5, "clock": { "burst": [0.2, 0.45], "glide": [0.3, 0.8], "pause": [0.2, 0.8] }, "turn": [320, 120], "rest": [3, 10], "tilt": 0, "places": [["perch", 4, "perch"], ["cave-mouth", 2, "perch"], ["overhang", 1, "hover"]] },
+  "kribensis": { "zone": "water", "speedBL": 3, "clock": { "burst": [0.3, 0.8], "glide": [0.6, 1.6], "pause": [0.3, 1.2] }, "turn": [220, 80], "rest": [4, 12], "tilt": 0, "places": [["overhang", 3, "hover"], ["cave-mouth", 2, "hover"], ["open-sand", 1, "hover"]] }
+}

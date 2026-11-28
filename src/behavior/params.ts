@@ -6,3 +6,9 @@ export function bhParams(search: string = typeof location === 'undefined' ? '' :
   const scene = q.get('scene') ?? '';
   return { on: q.has('bh') || scene === 'bh1', places: q.has('places'), scene };
 }
+
+/** The new behavior system for the pilot species (S2 onward): on with `?bh` or `?scene=bh1`; `__bhSet(false)` (dev console) flips it for an old-vs-new comparison. */
+let override: boolean | null = null;
+export const bhActive = (): boolean => override ?? bhParams().on;
+export const setBhActive = (on: boolean | null) => { override = on; };
+if (typeof window !== 'undefined') (window as unknown as { __bhSet?: (on: boolean | null) => void }).__bhSet = setBhActive;

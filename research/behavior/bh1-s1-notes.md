@@ -13,3 +13,10 @@ Decisions and deviations from the design doc
 - Food patches: graze on glass / wood / rock, sift on open sand, amount 0..1, regrows in 7 min. Nothing draws or eats them yet.
 - Review tank is 36 x 18 x 16 in (45 gal), not 30 gal: the app showed D = 18 in whatever the scene set for D = 13 in (not chased).
 - Nothing changes live: no fish code reads the map yet, `behaviorLive.json` comes in S6.
+
+# BH-S2 (2026-11-28): movement clock + tail swimmer + rest poses
+Code: `src/behavior/clock.ts` (burst / glide / pause), `restPose.ts` (belly on any surface normal), `tailSim.ts` (a SwimSim for cory, gudgeon, krib: travel to a place, rest there, pick the next), `mixSim.ts` (pilots on the new sim, every other animal on the old one), `species.json` (the three species files). Hook: `render/roam.ts` builds the mixed sim when `?bh` / `?scene=bh1` is on (`__bhSet(false)` in the dev console flips back for old-vs-new). Pictures: `bh1/s2-new.jpg`, `bh1/s2-old.jpg`.
+- Places chosen per species: cory = open sand (belly-down, nose 6 deg down); gudgeon = tops of rock and wood (perch, level-ish), cave mouths, overhangs; krib = overhangs, cave mouths, a bit of open sand (hover, facing out).
+- The tail beats only in a burst (a dart in the cory's case), the body is still in glide and pause, pectorals fan in pauses and at rest.
+- Not in S2: drives and personality, grouping and piles (S4), hiding inside caves and roots, pleco and kuhli (S3), displays (S5). Fish do not avoid each other yet; place capacity keeps rest spots apart.
+- Stuck guard: no progress for 5 s picks another spot; rocks are slid along, not pressed into. A fish's centre is inside rock or wood about 2 % of the time (rest stands at a place edge): accepted for now.

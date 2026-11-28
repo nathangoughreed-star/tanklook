@@ -56,6 +56,10 @@ export interface AffordanceMap {
   perm: Permeable[];
   food: FoodPatch[];
   field: SwimField;
+  /** The glass, floor and water line only (no items): what a fish must stay inside while the hard shapes answer for the scape. */
+  env: SwimField;
+  /** Unit normal of the hard shapes at a point (pointing out of the material). */
+  hardNormal(x: number, y: number, z: number): V3;
   counts(): Record<PlaceTag, number>;
   /** The nearest free place with one of the tags within `maxDist` (mm) of the point, or null. */
   find(tags: PlaceTag | PlaceTag[], x: number, y: number, z: number, maxDist: number, opts?: { minCover?: number; maxCover?: number; item?: number; ownedOk?: boolean }): Place | null;
@@ -448,7 +452,7 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
     return { grain, depth, buryable: (grain === 'sand' || grain === 'mud') && depth >= MIN_BURY };
   };
   return {
-    places, solids, hollows, perm, food, field,
+    places, solids, hollows, perm, food, field, env, hardNormal: grad,
     counts: () => { const o = Object.fromEntries(PLACE_TAGS.map(t => [t, 0])) as Record<PlaceTag, number>; for (const p of places) o[p.tag]++; return o; },
     find, near, surfaceAt, hardDist, hollowAt, permeableAt, sandAt,
     claim: (p, fish, owned = false) => { if (owned) { if (p.owner != null && p.owner !== fish) return false; p.owner = fish; return true; } if (p.users >= p.capacity) return false; p.users++; return true; },

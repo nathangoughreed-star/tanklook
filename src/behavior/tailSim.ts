@@ -1,0 +1,160 @@
+// R208 BH-S2: the new brain's body for tail swimmers (panda cory, peacock gudgeon, kribensis): a SwimSim (scene/swimTypes.ts) that moves a
+// fish on the movement clock (clock.ts) between places of the affordance map (affordance.ts) and settles it into a rest pose that fits the
+// surface (restPose.ts). Only what S2 needs: travel to a place, rest there, pick the next. Drives, personality, grouping, hiding and
+// displays come in S3-S5. Plain numbers, no three.js, runs in node. Used only for species in `PILOTS` and only when `?bh` is on.
+import { ACT, type SwimPose, type SwimSim, type SwimmerSpec } from '../scene/swimTypes';
+import { MoveClock, type ClockSpec } from './clock';
+import { levelled, restAngles } from './restPose';
+import type { AffordanceMap, Place, PlaceTag } from './affordance';
+import type { V3 } from './shapes';
+import data from './species.json';
+
+type RestKind = 'belly' | 'perch' | 'hover';
+export interface BhSpecies { zone: 'bottom' | 'water'; speedBL: number; clock: ClockSpec; turn: [number, number]; rest: [number, number]; tilt: number; places: [string, number, RestKind][] }
+export const BH_SPECIES = Object.fromEntries(Object.entries(data).filter(([k]) => !k.startsWith('_'))) as unknown as Record<string, BhSpecies>;
+export const PILOTS = Object.keys(BH_SPECIES);
+const D2R = Math.PI / 180, R2D = 180 / Math.PI;
+function mulberry(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const angDiff = (a: number, b: number) => ((b - a + 540) % 360) - 180;
+
+interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place | null }
+interface Agent {
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock;
+  x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
+  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number;
+}
+
+/** Spots to perch on: the upward-facing patches of rock and wood the map found. */
+function perches(map: AffordanceMap): { p: V3; n: V3 }[] {
+  return map.food.filter(f => (f.surf === 'rock' || f.surf === 'wood') && f.n[1] > 0.5).map(f => ({ p: f.p, n: f.n }));
+}
+
+export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number): SwimSim {
+  const env = map.env, perch = perches(map), poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>();
+  const g: V3 = [0, 0, 0];
+  const clear = (x: number, y: number, z: number, out: V3): number => {
+    const c = env.clearance(x, y, z, out, 60), h = map.hardDist(x, y, z);
+    if (h < c) { const n = map.hardNormal(x, y, z); out[0] = n[0]; out[1] = n[1]; out[2] = n[2]; return h; }
+    return c;
+  };
+  const floor = (x: number, z: number) => env.floorAt(x, z);
+
+  function pickGoal(a: Agent): Goal {
+    const sp = a.sp, tot = sp.places.reduce((s, p) => s + p[1], 0);
+    for (let tries = 0; tries < 6; tries++) {
+      let r = a.rnd() * tot, ent = sp.places[0];
+      for (const e of sp.places) { r -= e[1]; if (r <= 0) { ent = e; break; } }
+      const [tag, , kind] = ent;
+      const far = (p: V3) => Math.hypot(p[0] - a.x, p[1] - a.y, p[2] - a.z) > 3 * a.rad;
+      let cands: { p: V3; n: V3; place: Place | null }[];
+      if (tag === 'perch') cands = perch.map(q => ({ ...q, place: null }));
+      else cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && p.owner == null).map(p => ({ p: p.p, n: p.n, place: p }));
+      cands = cands.filter(c => far(c.p));
+      if (!cands.length) continue;
+      // nearer spots are likelier (a fish does not cross the tank for a rest)
+      const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 300)), sum = w.reduce((s, v) => s + v, 0);
+      let q = a.rnd() * sum, k = 0; while (k < w.length - 1 && (q -= w[k]) > 0) k++;
+      const c = cands[k];
+      if (c.place) map.claim(c.place, a.spec.id);
+      const horiz = Math.hypot(c.n[0], c.n[2]);
+      const face = (tag === 'overhang' || tag === 'cave-mouth') && horiz > 0.3 ? Math.atan2(-c.n[2], c.n[0]) * R2D : null;
+      return { p: c.p, n: c.n, kind, face, place: c.place };
+    }
+    // nothing to go to: a spot in open water in its band, or on the floor for a bottom fish
+    const x = 60 + a.rnd() * (env.max[0] - 120), z = env.min[2] + 60 + a.rnd() * (-env.min[2] - 120), fl = floor(x, z);
+    const y = a.sp.zone === 'bottom' ? fl : fl + (env.waterTop - fl) * (a.spec.band[0] + (a.spec.band[1] - a.spec.band[0]) * a.rnd());
+    return { p: [x, y, z], n: [0, 1, 0], kind: a.sp.zone === 'bottom' ? 'belly' : 'hover', face: null, place: null };
+  }
+  /** Where the body centre sits for a goal. */
+  const stand = (a: Agent, G: Goal): V3 => {
+    const off = G.kind === 'belly' ? a.rad * 1.15 : G.kind === 'perch' ? a.rad * 1.1 : (G.p[1] - floor(G.p[0], G.p[2]) < a.rad * 3 ? a.rad * 1.5 : 0);
+    const n: V3 = G.kind === 'hover' ? [0, 1, 0] : G.n;
+    return [G.p[0] + n[0] * off, G.p[1] + n[1] * off, G.p[2] + n[2] * off];
+  };
+
+  for (const spec of specs) {
+    const sp = BH_SPECIES[spec.kind ?? ''];
+    if (!sp) continue;
+    const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0 };
+    a.goal = pickGoal(a);
+    byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, fan: 0, calm: 1, dig: 0 });
+  }
+
+  function settle(a: Agent, dt: number) {
+    const G = a.goal, st = stand(a, G), k = Math.min(1, dt * 5);
+    a.x += (st[0] - a.x) * k; a.y += (st[1] - a.y) * k; a.z += (st[2] - a.z) * k;
+    const n: V3 = G.kind === 'belly' ? G.n : levelled(G.n, G.kind === 'perch' ? 0.55 : 1);
+    if (G.face != null) a.yaw += angDiff(a.yaw, G.face) * Math.min(1, dt * 3);
+    const ang = restAngles(n, a.yaw), tilt = G.kind === 'belly' ? a.sp.tilt : 0, kr = Math.min(1, dt * 4);
+    a.pitch += (ang.pitch + tilt - a.pitch) * kr; a.roll += (ang.roll - a.roll) * kr;
+    a.speed = 0;
+  }
+
+  function travel(a: Agent, dt: number) {
+    const G = a.goal, st = stand(a, G), c = a.clock.step(dt), bottom = a.sp.zone === 'bottom';
+    const dx = st[0] - a.x, dy = st[1] - a.y, dz = st[2] - a.z;
+    const dist = Math.hypot(dx, dy, dz), arrive = Math.max(a.rad * 1.5, 0.3 * a.spec.len);
+    if (dist < arrive) { a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.restT = a.sp.rest[0] + (a.sp.rest[1] - a.sp.rest[0]) * a.rnd(); a.clock.still(); a.act = G.kind === 'hover' ? ACT.hover : ACT.rest; return; }
+    // no progress for a while (a rock between it and the spot, a corner): choose another spot
+    if (dist < a.best - 10) { a.best = dist; a.stuckT = 0; } else if ((a.stuckT += dt) > 5) { if (G.place) map.release(G.place, a.spec.id); a.goal = pickGoal(a); a.best = 1e9; a.stuckT = 0; return; }
+    // slide along whatever is in the way instead of pressing into it
+    let sx = dx, sy = dy, sz = dz;
+    const cl0 = clear(a.x, a.y, a.z, g);
+    if (cl0 < a.rad * 4 && dist > 4 * a.rad) { const into = -(sx * g[0] + sy * g[1] + sz * g[2]); if (into > 0) { sx += g[0] * into * 1.1; sy += g[1] * into * 1.1; sz += g[2] * into * 1.1; } }
+    if (bottom) sy = 0;
+    // steer: turn mostly during a burst, hardly while gliding
+    const want = Math.atan2(-sz, sx) * R2D, rate = c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];
+    if (c.phase === 'pause' && dist > arrive * 3) a.clock.kick();
+    const diff = angDiff(a.yaw, want);
+    a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
+    const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
+    const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min(c.v * peak * facing, dist * 4 + 20);
+    a.speed = v;
+    const wantP = bottom ? 0 : Math.max(-35, Math.min(35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D));
+    a.pitch += (wantP - a.pitch) * Math.min(1, dt * 4); a.roll += (0 - a.roll) * Math.min(1, dt * 4);
+    const cp = Math.cos(a.pitch * D2R), step = a.speed * dt;
+    a.x += cp * Math.cos(a.yaw * D2R) * step; a.z += -cp * Math.sin(a.yaw * D2R) * step; a.y += Math.sin(a.pitch * D2R) * step;
+    if (bottom) a.y += (floor(a.x, a.z) + a.rad * 1.15 - a.y) * Math.min(1, dt * 10);
+    // stay clear of glass, water line, rock and wood (right at the goal only the centre may not be inside the material), and inside the tank
+    const cl = clear(a.x, a.y, a.z, g), keep = dist > 4 * a.rad ? a.rad * 1.6 : 1;
+    if (cl < keep) { const push = keep - cl; a.x += g[0] * push; a.y += g[1] * push; a.z += g[2] * push; if (bottom) a.y = Math.max(a.y, floor(a.x, a.z) + a.rad); }
+    a.x = Math.min(env.max[0] - a.rad, Math.max(a.rad, a.x)); a.z = Math.min(-a.rad, Math.max(env.min[2] + a.rad, a.z)); a.y = Math.min(env.waterTop - a.tall, Math.max(a.rad, a.y));
+    a.act = c.phase === 'pause' ? ACT.hover : ACT.swim;
+  }
+
+  function write(a: Agent, i: number) {
+    const P = poses[i], c = a.clock.out;
+    P.x = a.x; P.y = a.y; P.z = a.z; a.yaw = ((a.yaw + 540) % 360) - 180; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
+    P.calm = a.mode === 'rest' ? 0 : c.calm; P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? 0.7 : 0.3) : c.fan; P.dig = 0; P.breath = a.mode === 'rest' && a.sp.zone === 'bottom' ? 0.6 : 0;
+  }
+  agents.forEach(write);
+
+  return {
+    act: id => { const i = byId.get(id); return i == null ? -1 : agents[i].act; },
+    actTarget: () => -1,
+    events: { chases: 0, guards: 0, startles: 0 },
+    startle() { /* S4 (the startle override) */ },
+    setEvents() { /* no events in S2 */ },
+    step(dt) {
+      for (let i = 0; i < agents.length; i++) {
+        const a = agents[i];
+        if (a.mode === 'rest') {
+          settle(a, dt); a.restT -= dt;
+          if (a.restT <= 0) { if (a.goal.place) map.release(a.goal.place, a.spec.id); a.goal = pickGoal(a); a.mode = 'go'; a.clock.kick(); }
+        } else travel(a, dt);
+        write(a, i);
+      }
+    },
+    pose: id => { const i = byId.get(id); return i == null ? null : poses[i]; },
+    reset(ids) {
+      for (const [id, i] of byId) {
+        if (ids && !ids.includes(id)) continue;
+        const a = agents[i], h = a.spec.home;
+        a.x = h.x; a.y = h.y; a.z = h.z; a.yaw = h.yaw; a.pitch = 0; a.roll = 0; a.mode = 'go';
+        if (a.goal.place) map.release(a.goal.place, id);
+        a.goal = pickGoal(a); write(a, i);
+      }
+    },
+  };
+}
