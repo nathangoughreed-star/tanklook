@@ -33,7 +33,7 @@ interface Goal { p: V3; n: V3; kind: 'graze' | 'ceil' | 'glass'; place: Place | 
 interface Agent {
   spec: ClingSpec & { kind?: string }; sp: BhSpecies; rnd: () => number; clock: MoveClock;
   p: V3; n: V3; f: V3; off: number; len: number;
-  mode: Mode; goal: Goal; t: number; stuck: number; best: number; mouth: number;
+  mode: Mode; goal: Goal; t: number; stuck: number; best: number; mouth: number; swimT: number;
 }
 
 export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: AffordanceMap, seed: number): CrawlSim {
@@ -46,6 +46,19 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
   };
   const tmp: V3 = [0, 1, 0];
 
+  /** The nearest grazing patch with a clear straight line to it: where a fish that has been swimming too long settles. */
+  function nearestClear(a: Agent): Goal | null {
+    let best: Goal | null = null, bd = 1e9;
+    for (const f of map.food) {
+      if (f.kind !== 'graze' || f.amount < 0.2) continue;
+      const d = Math.hypot(f.p[0] - a.p[0], f.p[1] - a.p[1], f.p[2] - a.p[2]);
+      if (d >= bd || d < a.len * 0.5) continue;
+      let ok = true;
+      for (let u = 0.1; u < 0.95 && ok; u += 0.1) if (map.hardDist(a.p[0] + (f.p[0] - a.p[0]) * u, a.p[1] + (f.p[1] - a.p[1]) * u, a.p[2] + (f.p[2] - a.p[2]) * u) < a.off) ok = false;
+      if (ok) { bd = d; best = { p: f.p, n: f.n, kind: 'graze', place: null, food: f.id }; }
+    }
+    return best;
+  }
   function pickGoal(a: Agent): Goal {
     const grazes = map.food.filter(f => f.kind === 'graze' && f.amount > 0.25 && Math.hypot(f.p[0] - a.p[0], f.p[1] - a.p[1], f.p[2] - a.p[2]) > a.len * 0.6);
     const caves = map.places.filter(q => q.tag === 'cave-in' && q.users < q.capacity), glass = map.places.filter(q => q.tag === 'glass' && q.p[1] < 0.7 * waterTop && q.users < q.capacity);
@@ -74,7 +87,7 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 4099 + spec.id * 8191), h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1 }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1 }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0, swimT: 0 };
     a.goal = pickGoal(a); a.mode = 'crawl';
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, qx: 0, qy: 0, qz: 0, qw: 1, breath: 0 });
   }
@@ -129,10 +142,12 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
     if (a.mode === 'swim') {
       // let go: a straight run at the goal surface, kept clear of what is in between, then reattach
       a.mouth = lerp(a.mouth, 0, dt * 4);
+      // a swim is a short hop, never a cruise: after a few seconds it settles on the nearest surface it can reach in a straight line
+      if ((a.swimT += dt) > 5) { a.swimT = 0; a.goal = nearestClear(a) ?? pickGoal(a); }
       const to: V3 = [a.goal.p[0] + a.goal.n[0] * a.off * 2, a.goal.p[1] + a.goal.n[1] * a.off * 2, a.goal.p[2] + a.goal.n[2] * a.off * 2];
       const d: V3 = [to[0] - a.p[0], to[1] - a.p[1], to[2] - a.p[2]], dist = Math.hypot(d[0], d[1], d[2]);
-      if (dist < a.len * 0.4) { a.p = to; reattach(a); a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); return; }
-      const dir = norm(d), sp2 = (c.phase === 'pause' ? 0.15 : 0.35 + 0.65 * c.v) * a.len * 3.5;
+      if (dist < a.len * 0.4) { a.p = to; a.swimT = 0; reattach(a); a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); return; }
+      const dir = norm([d[0], Math.max(-0.5 * dist, Math.min(0.5 * dist, d[1])), d[2]]), sp2 = (c.phase === 'pause' ? 0.15 : 0.35 + 0.65 * c.v) * a.len * 3.5;
       a.f = nlerp(a.f, dir, dt * 6);
       a.p = [a.p[0] + a.f[0] * sp2 * dt, a.p[1] + a.f[1] * sp2 * dt, a.p[2] + a.f[2] * sp2 * dt];
       const cl = sd(a.p, tmp); if (cl < a.len * 0.35 && dist > a.len) { a.p = [a.p[0] + tmp[0] * (a.len * 0.35 - cl) * 0.5, a.p[1] + tmp[1] * (a.len * 0.35 - cl) * 0.5, a.p[2] + tmp[2] * (a.len * 0.35 - cl) * 0.5]; }
@@ -147,7 +162,7 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
       a.mode = a.goal.kind === 'ceil' || a.goal.kind === 'glass' ? (a.rnd() < 0.5 ? 'rest' : 'graze') : 'graze';
       a.t = a.mode === 'rest' ? 30 + 90 * a.rnd() : 8 + 14 * a.rnd(); a.clock.still(); return;
     }
-    if (left < a.best - 6) { a.best = left; a.stuck = 0; } else if ((a.stuck += dt) > 5) { a.mode = 'swim'; a.stuck = 0; a.best = 1e9; }
+    if (left < a.best - 6) { a.best = left; a.stuck = 0; } else if ((a.stuck += dt) > 5) { a.mode = 'swim'; a.swimT = 0; a.stuck = 0; a.best = 1e9; }
     if (left > a.len * 6 && c.phase === 'pause') a.clock.kick();
   }
 

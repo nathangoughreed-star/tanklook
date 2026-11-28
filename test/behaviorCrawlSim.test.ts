@@ -14,11 +14,13 @@ const rot = (q: { qx: number; qy: number; qz: number; qw: number }, v: [number, 
 
 describe('pleco crawler', () => {
   const sim = makeCrawlerSim([spec], map, 3), st = { n: 0, off: 0, upsideDown: 0, glass: 0, cave: 0, moved: 0, swim: 0, still: 0, maxGap: 0, out: 0 };
-  let last: [number, number, number] = [spec.home.x, spec.home.y, spec.home.z];
+  let last: [number, number, number] = [spec.home.x, spec.home.y, spec.home.z], streak = 0, maxStreak = 0, far = 0;
   for (let t = 0; t < 1200; t += 0.1) {
     sim.step(0.1); const p = sim.pose(f.id)!, mode = sim.act(f.id); st.n++;
     const m = Math.hypot(p.x - last[0], p.y - last[1], p.z - last[2]); st.moved += m; last = [p.x, p.y, p.z];
     if (p.x < 0 || p.x > S.tank.L || p.z > 0 || p.z < -S.tank.D || p.y > map.field.waterTop) st.out++;
+    streak = mode === 'swim' ? streak + 1 : 0; maxStreak = Math.max(maxStreak, streak);
+    if (Math.min(map.hardDist(p.x, p.y, p.z), map.env.clearance(p.x, p.y, p.z, undefined, 400)) > 125) far++;   // more than a body length from anything
     if (mode === 'swim') { st.swim++; continue; }
     const up = rot(p, [0, 1, 0]), d = Math.min(map.hardDist(p.x, p.y, p.z), map.env.clearance(p.x, p.y, p.z, undefined, 80));
     st.maxGap = Math.max(st.maxGap, Math.abs(d - spec.off)); if (Math.abs(d - spec.off) > 12) st.off++;
@@ -28,5 +30,6 @@ describe('pleco crawler', () => {
   }
   it('stays on the surface (belly to it), inside the tank', () => { expect(st.out).toBe(0); expect(st.off / st.n).toBeLessThan(0.06); });
   it('moves around, mostly still between steps', () => { expect(st.moved).toBeGreaterThan(1000); expect(st.still / st.n).toBeGreaterThan(0.3); });
+  it('swims only in short hops and is never far from a surface (not floating about in open water)', () => { expect(maxStreak * 0.1).toBeLessThan(9); expect(st.swim / st.n).toBeLessThan(0.1); expect(far / st.n).toBeLessThan(0.03); });
   it('uses the glass and goes into the cave, clinging to the ceiling', () => { expect(st.glass).toBeGreaterThan(20); expect(st.cave).toBeGreaterThan(20); expect(st.upsideDown).toBeGreaterThan(10); });
 });
