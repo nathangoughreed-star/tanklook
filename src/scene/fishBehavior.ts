@@ -38,6 +38,25 @@ export const HOVER: Record<string, HoverSpec> = {
   bichir: { w: 0.4, pec: 0.8, caudal: 0.15 }, // R150: props itself on its pectorals and fans them while still
   clownknife: { w: 0.5, pec: 0.4, caudal: 0.1 }, // R150: hangs in the water and creeps on its long anal fin
   bambooshark: { w: 0.5, pec: 0.3, caudal: 0.2 }, // R150: rests on the floor most of the day
+  arowana: { w: 0.2, pec: 0.5, caudal: 0.3 }, // SO3 (R204)
+  bicolorblenny: { w: 0.3, pec: 0.7, caudal: 0.35 }, // SO3 (R204)
+  elephantnose: { w: 0.2, pec: 0.7, caudal: 0.35 }, // SO3 (R204)
+  boxfish: { w: 0.3, pec: 0.9, caudal: 0.2 }, // SO3 (R204)
+  bluedamsel: { w: 0.3, pec: 0.7, caudal: 0.35 }, // SO3 (R204)
+  dwarfchainloach: { w: 0.2, pec: 0.7, caudal: 0.35 }, // SO3 (R204)
+  bleedingheart: { w: 0.2, pec: 0.6, caudal: 0.35 }, // SO3 (R204)
+  blackneon: { w: 0.15, pec: 0.6, caudal: 0.4 }, // SO3 (R204)
+  agassizii: { w: 0.55, pec: 0.9, caudal: 0.25 }, // SO3 (R204)
+  silverdollar: { w: 0.15, pec: 0.6, caudal: 0.4 }, // SO1 (R202)
+  serpae: { w: 0.15, pec: 0.6, caudal: 0.4 }, // SO1 (R202)
+  scarletbadis: { w: 0.35, pec: 0.8, caudal: 0.3 }, // SO1 (R202)
+  bumblebeegoby: { w: 0.35, pec: 0.5, caudal: 0.3 }, // SO1 (R202)
+  greenspotpuffer: { w: 0.5, pec: 1, caudal: 0.2 }, // SO1 (R202)
+  paradisefish: { w: 0.3, pec: 0.7, caudal: 0.3 }, // SO1 (R202)
+  jackdempsey: { w: 0.5, pec: 0.9, caudal: 0.25 }, // SO1 (R202)
+  frontosa: { w: 0.5, pec: 0.9, caudal: 0.25 }, // SO1 (R202)
+  denison: { w: 0.15, pec: 0.6, caudal: 0.4 }, // SO1 (R202)
+  congotetra: { w: 0.15, pec: 0.6, caudal: 0.4 }, // SO1 (R202)
   flameangel: { w: 0.35, pec: 0.7, caudal: 0.3 },
   lawnmowerblenny: { w: 0.4, pec: 1, caudal: 0.2 },
   orchiddottyback: { w: 0.3, pec: 0.7, caudal: 0.3 },
@@ -100,7 +119,7 @@ const SLOWER: StyleSpec = { rate: 1.1, tau: 0.45, turn: 14, mix: [0.45, 0.3, 0.2
 export const STYLE: Record<string, StyleSpec> = {
   danio: { rate: 2.0, tau: 0.3, turn: 22, mix: [0.65, 0.15, 0.2] }, cpd: QUICK, whitecloud: QUICK, neon: QUICK, cardinal: QUICK, greenneon: QUICK, ember: QUICK,
   merah: QUICK, exclamation: QUICK, dwarfrasbora: QUICK, chili: QUICK, harlequin: SLOWER,
-  dwarfpencil: { rate: 0.9, tau: 0.5, turn: 12, mix: [0.4, 0.3, 0.3] }, guppy: SLOWER, endler: SLOWER, glasscatfish: SLOWER, neonrainbow: QUICK, clownkilli: SLOWER, glowlight: QUICK, cherrybarb: SLOWER, peapuffer: { rate: 1.0, tau: 0.4, turn: 25, mix: [0.4, 0.2, 0.4] },
+  dwarfpencil: { rate: 0.9, tau: 0.5, turn: 12, mix: [0.4, 0.3, 0.3] }, guppy: SLOWER, endler: SLOWER, glasscatfish: SLOWER, neonrainbow: QUICK, clownkilli: SLOWER, glowlight: QUICK, serpae: QUICK, congotetra: QUICK, cherrybarb: SLOWER, peapuffer: { rate: 1.0, tau: 0.4, turn: 25, mix: [0.4, 0.2, 0.4] },
 };
 
 /**
@@ -113,6 +132,9 @@ export const BENTHIC: Record<string, number> = {
   watchman: 0.88, // FB3: sits on its sand patch, hops now and then
   bambooshark: 0.9, // R150: sedentary, nocturnal
   bichir: 0.85, // R150: nocturnal, rests on the floor most of the day
+  elephantnose: 0.6, // SO3 (R204): Aquarium Source calls it an active bottom-dweller that sometimes investigates higher in the tank, and it probes the floor for food (Fishkeeper); no page states the zone as a number, so this is an estimate
+  dwarfchainloach: 0.8, // SO3 (R204): a bottom-living loach (Seriously Fish: cover of rocks and wood on sand; the pages do not state the zone, so this is an estimate)
+  bumblebeegoby: 0.85, // SO1 (R202): a goby that sits on the floor or a hide and hops between spots
   kuhli: 0.8, clownloach: 0.75, yoyoloach: 0.75, syno: 0.75, sae: 0.72, rainbowshark: 0.75, redtailshark: 0.75,
 };
 
@@ -171,6 +193,7 @@ export const HABIT: Record<string, HabitSpec> = {
   domino: H('host',    'hoverLow', 6,   1.4, 0,    1.5, 0.55, 1,   2,   1.2, 1,   0.5, [3, 12]), // R202: guards its rock or coral head
   flamehawk: H('crevice', 'perch',    8,   1.3, 0,    0,   0.5,  0.5, 2,   0.8, 0,   0.3, [10, 60]), // R202: sits on a high rock perch, drops to snatch food
   yellowtailblue: H('host',    'hoverLow', 6,   1.4, 0,    1.5, 0.55, 1,   2,   1.2, 1,   0.5, [3, 12]),
+  bluedamsel:    H('host',    'hoverLow', 6,   1.4, 0,    1.5, 0.55, 1,   2,   1.2, 1,   0.5, [3, 12]),  // SO3 (R204): copied from the yellowtail blue damsel, the same reef-damsel habit
   tailspotblenny: H('crevice', 'perch',    5,   1.2, 0.2,  0,   0.2,  1.5, 3,   0.3, 2,   2,   [4, 25]),
   firefish:    H('bolt',    'hoverLow', 4,   1.2, 0,    3,   0.35, 0.5, 0,   0,   7,   2,   [4, 12]),  // hangs over its bolt-hole, flicks the dorsal, dives in when startled
   watchman:    H('burrow',  'perch',    2.5, 1.2, 0,    0,   0.15, 0.25, 0,  0,   1.5, 2,   [8, 40]),  // on the sand at its burrow mouth, still, short hops, no cruising

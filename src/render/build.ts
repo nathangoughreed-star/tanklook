@@ -34,7 +34,7 @@ import { backdropDepth, D2R, IN, ceilingH, clamp, floorY, glassThickness, HOOD_H
 import { triangulate, alongRun, archBulge, backgroundRuns, bowlDims, bowlRadius, chord, circleRing, clipToFootprint, facingRuns, footprint, frontAt, frontSlope, halfWidth, inside, levelRing, nearestGlass, offsetRing, offsetWalls, runLength, shapeOf, subRun, type P } from '../scene/shape';
 import { TABLE_TOP, cornerWalls, wallGap, tableCentre, tableOn, tableRing, wallPlane } from '../scene/table';
 import { groundHeight, pieSegs, poolHandles, poolWet, terrainDisc, terrainPoints, type PoolPart } from '../scene/terrain';
-import type { Background, Fish, Tank, TankSetup, Units } from '../scene/types';
+import type { Background, Fish, Item, Tank, TankSetup, Units } from '../scene/types';
 import { roughOf } from '../scene/types';
 import { getImage } from '../scene/images';
 import { LU, addBeams, addFixture, addHoodLamps, applyLighting, glassFx, setWaterVolumeMode, waterVolumeMaterial } from './lighting';
@@ -42,6 +42,7 @@ import { addAlgae } from './algae';
 import { surfaceMaterial } from './surface';
 import { buildGear, gearKey, solidBoxes } from './gear3d';
 import { itemDeps, itemMesh, leafProbe, solidProbe, underProbe } from './items';
+import { sessileSpec } from '../art/sessile';
 import './epiphytes'; // EP1: sets seatHook.epiphytes (tied plants onto the real surface)
 import { rootsKey, rootsMesh } from './roots';
 import { outlineKey, spaceOutline } from './spaceOutline';
@@ -532,9 +533,9 @@ function shadedSolid(geo: THREE.BufferGeometry, color: number, grain?: Grain) {
 function addStand(sc: THREE.Scene, S: TankSetup, T: Tank) {
   if (!S.stand.show) return;
   const t = glassThickness(T, S.render.glass), top = tankUnderside(T, S.render), h = S.stand.height, fin = STAND_FINISHES[S.stand.finish], wf = S.stand.finish;
-  { // R96: a catalogue stand is drawn from its own look (sampled colours, sheen, grain, door / leg layout), not the three generic finishes
+  { // R96: a catalogue stand is drawn from its own look (a rectangular one under a bowfront too: the bow sits inside the L x D box the stand covers; a bowfront stand keeps the bow-shaped generic cabinet) (sampled colours, sheen, grain, door / leg layout), not the three generic finishes
     const prod = S.stand.style === 'cabinet' || S.stand.style === 'frame' ? standOf(S) : undefined;
-    if (prod?.look && shapeOf(T) === 'rect' && !tankView.standOpen) { addProductStand(sc, prod.kind, prod.look, { L: T.L, D: T.D, top, h }, shadedBox); return; }
+    if (prod?.look && (shapeOf(T) === 'rect' || (shapeOf(T) === 'bow' && prod.shape !== 'bow')) && !tankView.standOpen) { addProductStand(sc, prod.kind, prod.look, { L: T.L, D: T.D, top, h }, shadedBox); return; }
   }
   if (S.stand.style === 'frame') { addFrameStand(sc, T, t, top, h, fin.color); return; }
   if (S.stand.style === 'table') { addTableStand(sc, S, T, top, h, fin.color, wf); return; }
@@ -1229,7 +1230,7 @@ function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   };
   // coarse grounds in 3D (render/grains.ts): the painted surface darkened to the shadowed gaps between the grains
   const gd = gl && !(sub.type === 'custom' && sub.custom.grains.length > 1); // a blend darkens only its stones' patches (blendGrains)
-  mk(top, gd ? 0x6e6e6e : 0xffffff, topCol, topNrm, topWet); mk(side, gd ? 0x6e6e6e : 0xffffff, sideCol, undefined, undefined, undefined, sideMk.length ? sideMk : undefined); // the skirt a touch darker so the layer reads through the glass
+  mk(top, gd ? 0x4d4d4d : 0xffffff, topCol, topNrm, topWet); mk(side, gd ? 0x4d4d4d : 0xffffff, sideCol, undefined, undefined, undefined, sideMk.length ? sideMk : undefined); // the skirt a touch darker so the layer reads through the glass
   mk(leca, 0xb4b4b4, lecaCol, undefined, undefined, lecaTexture()); mk(mesh, 0x3a3d38, meshCol, undefined, undefined, meshTexture());
   // the bottom of the ground, seen through the bottom pane from under a tank with no stand (Nathan 2026-10-20: a plain
   // sand-coloured sheet showed there); a layered ground's bottom is its clay balls
@@ -1289,7 +1290,7 @@ function blendUniforms(b: TankSetup['substrate']['custom'], u?: BlendUniforms): 
   return out;
 }
 /** The painted ground under 3D stones, darkened to the shadowed gaps between them (a single grain: the material colour). */
-const GAPS = 0.45;
+const GAPS = 0.3; // grain editor (2026-11-28): the painted pebbles between 3D grains read cartoony at 0.45
 function blendGrains(m: THREE.MeshBasicMaterial, b: TankSetup['substrate']['custom']) {
   const ng = b.grains.length; if (ng === 1) return;
   const uniforms = m.userData.blend = blendUniforms(b); // patchLook updates them in place
@@ -1783,6 +1784,12 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
       }
       return;
     }
+    if (sp.kind === 'sessile') { // anemone, later clams: drawn by the reef builder, resting where it sits, never swimming (art/sessile.ts)
+      if (!S.water.on) return;
+      const w = fishTL(f, sp), m = sessileMesh(S, T, f, sp, base(f)); register(m, w, w * sp.aspect);
+      if ((f.surface ?? 'floor') === 'floor') add(contactShadow(S, T, f.x, f.depth, base(f), w * 0.8, w * 0.5, f.yaw));
+      return;
+    }
     if (!S.water.on && needsWater(sp)) return; // dry tank: fish stay in the scene data, hidden until the water is back
     const w = fishTL(f, sp), h = w * sp.aspect;
     const herp = isHerp3D(sp.art), fin = f.fin ?? finRange(sp.art)?.def ?? 1; // fin posture, lane FE1
@@ -1863,6 +1870,15 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
   return built;
 }
 
+
+/** A sessile animal's 3D body: the reef builder's shape for its species, set on the ground or rock under it (a synthetic coral item gives the shape and its baked light). */
+function sessileMesh(S: TankSetup, T: Tank, f: Fish, sp: Species, ground: number): THREE.Mesh {
+  let h = 0; for (const c of f.uid ?? String(f.id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const it = { id: -1, kind: 'coral', variant: sessileSpec(sp.art).shape, seed: 1 + (h % 9000), x: f.x, depth: f.depth, lift: 0, yaw: f.yaw, pitch: 0, tilt: 0, size: fishTL(f, sp) } as Item;
+  const m = itemMesh(S, T, it)!;
+  m.position.y = ground - 1; delete m.userData.item;
+  return m;
+}
 /** Material of a picking card whose animal is drawn in 3D. */
 const HIDDEN = new THREE.MeshBasicMaterial({ visible: false });
 HIDDEN.userData.cached = true; HIDDEN.userData.keep = true;

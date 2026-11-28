@@ -324,6 +324,13 @@
    "unit": "each; LiveAquaria $4.69, Nua $2.99, AquaticsUnl $9.99",
    "url": "https://www.liveaquaria.com/products/marble-hatchet"
   },
+  "animal:bta": {
+   "lo": 60,
+   "mode": 80,
+   "hi": 100,
+   "unit": "each; green and rose bubble-tips about $60-100 online",
+   "url": "https://aquaticsunlimited.com/?p=18984"
+  },
   "animal:hermit": {
    "lo": 2,
    "mode": 3,
@@ -2223,6 +2230,139 @@
    "hi": 530,
    "unit": "each, 8-18 in juvenile; Pete's Aquariums 8-18 in $249.99-$529.99, SaltwaterFish 10-12 in $496.99 (R150 search 2026-11-25)",
    "url": "https://www.saltwaterfish.com/product-brown-banded-bamboo-shark"
+  },
+  "animal:congotetra": {
+   "lo": 12,
+   "mode": 15,
+   "hi": 33,
+   "unit": "each, juvenile; That Pet Place $12.99 (store only), LiveAquaria $32.99 for a longfin group (search snippet, sold out); the middle is an estimate (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://www.thatpetplace.com/Phenacogrammus-interruptus-congo-tetra-213568"
+  },
+  "animal:denison": {
+   "lo": 13,
+   "mode": 25,
+   "hi": 38,
+   "unit": "each, 1-3 in; AquaticArts tank-bred $33.99 (search snippet), LiveAquaria $8.99 sold out and from $37.76 (snippets), Aquatics Unlimited $12.99-$79.99 by size; the middle is an estimate (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://www.aquaticarts.com/"
+  },
+  "animal:frontosa": {
+   "lo": 25,
+   "mode": 30,
+   "hi": 39,
+   "unit": "each, 1-3 in juvenile; That Pet Place N. Burundi $24.99 (store only), AquariumFish.com $33.14 sale (reg. $38.99), LiveAquaria captive-bred $29.99 and Petco $29.99 (snippets) (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://www.thatpetplace.com/Cyphotilapia-frontosa-248205"
+  },
+  "animal:jackdempsey": {
+   "lo": 6,
+   "mode": 8,
+   "hi": 15,
+   "unit": "each, 1-2 in juvenile; That Pet Place small $6.99 (store only), Petco $6.49, AquaticArts $7.99 and iFISH $14.99 (snippets) (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://www.thatpetplace.com/Rocio-octofasciata-jack-dempsey-237530"
+  },
+  "animal:paradisefish": {
+   "lo": 9,
+   "mode": 10,
+   "hi": 33,
+   "unit": "each; Aquatics Unlimited $9.99-$19.99, AZ Gardens red $9.42, That Pet Place $9.99 (store only), LiveAquaria blue paradise $32.99 (snippets only) (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://www.thatpetplace.com/"
+  },
+  "animal:greenspotpuffer": {
+   "lo": 8,
+   "mode": 11,
+   "hi": 17,
+   "unit": "each, about 1 in; AquariumFish.com $8.49 sale (sold out), Petco $10.99, That Pet Place small $16.99 (snippets) (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://www.thatpetplace.com/Tetraodon-nigroviridis-green-spotted-puffer-213698"
+  },
+  "animal:bumblebeegoby": {
+   "lo": 5,
+   "mode": 6,
+   "hi": 6,
+   "unit": "each; Petco $5.49, AquariumFish.com $5.79 (3 for $15.29), Aquatic Arts $5.99 (snippets only) (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://aquariumfish.com/products/bumblebee-goby"
+  },
+  "animal:scarletbadis": {
+   "lo": 7,
+   "mode": 9,
+   "hi": 17,
+   "unit": "each, 0.5-0.8 in; That Pet Place $9.99 (store only), Aquatic Arts male-only $16.99, Imperial Tropicals $6.99 (sold out) (snippets only) (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://aquaticarts.com/products/scarlet-badis"
+  },
+  "animal:serpae": {
+   "lo": 3,
+   "mode": 4,
+   "hi": 6,
+   "unit": "each; Aquahuna $2.75 (packs of 8), Petco red minor serpae 12-pack $71.49 (about $6 each) (snippets only) (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://aquahuna.com/collections/tetra/products/serpae-tetra"
+  },
+  "animal:silverdollar": {
+   "lo": 8,
+   "mode": 10,
+   "hi": 30,
+   "unit": "each, 1-3 in; iFISH $8.39, Quinns Fins $7.99-$39.99 by size, Aquatics Unlimited $9.99-$29.99 (snippets only) (SO1 R202 search 2026-11-28; stock varies)",
+   "url": "https://aquaticsunlimited.com/product/tetra-silver-dollar-metynnis-argenteus/"
+  },
+  "animal:agassizii": {
+   "lo": 13,
+   "mode": 25,
+   "hi": 35,
+   "unit": "each; Aqua Huna fire red $24.00, Aquatics Unlimited double red $24.99 (range $12.99-$29.99), Wetspot Alenquer $34.99, wild-type listing $12.99 (search snippets, sizes not shown) (SO3 R204 search 2026-11-28; stock varies)",
+   "url": "https://aquahuna.com/products/apistogramma-agassizii-fire-red"
+  },
+  "animal:blackneon": {
+   "lo": 2,
+   "mode": 4,
+   "hi": 7,
+   "unit": "each; Petco 12-pack $18.99 (about $1.58 each), PetSmart $2.99 in store, Aquatic Arts $6.99, Live Fish Direct about $5 (search snippets, sizes not shown) (SO3 R204 search 2026-11-28; stock varies)",
+   "url": "https://www.aquaticarts.com/products/black-neon-tetra"
+  },
+  "animal:bleedingheart": {
+   "lo": 5,
+   "mode": 8,
+   "hi": 15,
+   "unit": "each; Nuaqua from $7.17, Imperial Tropicals $14.99 (search snippets; a $6.49 listing is the lookalike Socolof's tetra), sizes not shown (SO3 R204 search 2026-11-28; stock varies)",
+   "url": "https://nuaquashop.com/products/bleeding-heart-tetra"
+  },
+  "animal:dwarfchainloach": {
+   "lo": 7,
+   "mode": 12,
+   "hi": 25,
+   "unit": "each; Aquahuna $10.00 (packs of 4), Dan's Fish $14.99 aquarium-bred, That Pet Place $12.99 (out of stock), Aquarium Co-Op article $7-15, Aquatics Unlimited $24.99-$34.99 (search snippets, sizes not shown) (SO3 R204 search 2026-11-28; stock varies)",
+   "url": "https://aquahuna.com/collections/loach/products/dwarf-chain-loach-sidthimunki-botia"
+  },
+  "animal:bluedamsel": {
+   "lo": 10,
+   "mode": 15,
+   "hi": 35,
+   "unit": "each; Reef Chasers $9.99 (about 1.5 in), That Pet Place $14.99 (small), Saltwaterfish male $34.99 (2-3 in) (search snippets) (SO3 R204 search 2026-11-28; stock varies)",
+   "url": "https://www.reefchasers.com/products/blue-devil-damselfish"
+  },
+  "animal:boxfish": {
+   "lo": 39,
+   "mode": 80,
+   "hi": 140,
+   "unit": "each, juvenile; Saltwaterfish under 1 in $65.99 and 3.5-4.75 in $132.99, Aquatics Unlimited $139.99, Salty Underground $79.99, Top Shelf $38.99-$47.99 (search snippets; size and exact price unclear) (SO3 R204 search 2026-11-28; stock varies)",
+   "url": "https://www.saltwaterfish.com/product-cubicus-eastern-asia"
+  },
+  "animal:elephantnose": {
+   "lo": 14,
+   "mode": 35,
+   "hi": 60,
+   "unit": "each, 3-5 in; Predatory Fins $14-$45 (4 in), Chief's Treats $19.99 (3-4 in), Rockland Aquarium $27.99 (4-5.5 in), Mastahbetta $30, Coastgem $36 (4 in), That Pet Place $49.99, LiveAquaria $59.99 (3-6 in) (several sold out) (SO3 R204 search 2026-11-28; That Pet Place page opened, the rest search snippets)",
+   "url": "https://www.thatpetplace.com/Gnathonemus-petersii-elephantnose-fish-208490"
+  },
+  "animal:bicolorblenny": {
+   "lo": 20,
+   "mode": 32,
+   "hi": 80,
+   "unit": "each; AquariumFish.com $19.98, Whitlyn Aquatics $19.99, Live Aquaria from $25.19, Worldwide Corals $33.99 (1.25-2.25 in), Petco $36.99, Aquatics Unlimited $65.99-$79.99 (search snippets) (SO3 R204 search 2026-11-28; stock varies)",
+   "url": "https://worldwidecorals.com/products/ecsenius-bicolor"
+  },
+  "animal:arowana": {
+   "lo": 50,
+   "mode": 95,
+   "hi": 200,
+   "unit": "each, juvenile 4-6 in; Fish Tank Advisor about $50, Arowanaco $95 (4-6 in), Fishkeeping World $50-$200 (4-6 in; 8-10 in $280-$320), Azgardens $78-$288 (by size), LiveAquaria $59.99 (sold out) (SO3 R204 search 2026-11-28; Fishkeeping World and Fish Tank Advisor pages opened, the rest search snippets)",
+   "url": "https://reach.dog/shop/arowanaco/products/silver-arowana"
   }
  }
 }

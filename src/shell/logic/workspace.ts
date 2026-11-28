@@ -16,7 +16,7 @@ import { volume } from '../../scene/physics';
 import { categories, inUseItem, itemName } from './equipment';
 import { galText, sitsOnSummary, dims, bgSummary, lidDetail } from './tank';
 import { placementOf } from '../../scene/placement';
-import { productName } from '../../scene/integrated';
+import { productName, productOf } from '../../scene/integrated';
 import type { CameraSettings, ItemKind, TankSetup } from '../../scene/types';
 import type { Store } from '../../scene/store';
 import type { SectionId } from './sections';
@@ -148,8 +148,8 @@ export interface SubSwatch { id: string; label: string }
 export interface SubOpt { id: string; label: string; preset?: string; brand?: boolean }
 export interface SubTypeView { id: string; label: string; options: SubOpt[] }
 const GENERIC: Record<string, SubOpt[]> = {
-  gravel: [{ id: 'blue', label: 'Blue' }, { id: 'red', label: 'Red' }, { id: 'onyx', label: 'Black' }, { id: 'wgrav', label: 'White' }, { id: 'pink', label: 'Pink' }, { id: 'green', label: 'Green' }, { id: 'custom', label: 'Clown puke', preset: 'clownpuke' }],
-  natural: [{ id: 'gravel', label: 'Natural gravel' }],
+  gravel: [{ id: 'blue', label: 'Blue' }, { id: 'red', label: 'Red' }, { id: 'onyx', label: 'Black' }, { id: 'wgrav', label: 'White' }, { id: 'pink', label: 'Pink' }, { id: 'green', label: 'Green' }, { id: 'custom', label: 'Clown puke', preset: 'clownpuke' }, { id: 'custom', label: 'Glass marbles', preset: 'marbles' }],
+  natural: [{ id: 'gravel', label: 'Natural gravel' }, { id: 'custom', label: 'Crushed gravel', preset: 'crushed' }, { id: 'custom', label: 'River stone', preset: 'riverstone' }],
   pea: [{ id: 'pea', label: 'Pea gravel' }],
   sand: [{ id: 'white', label: 'White sand' }, { id: 'black', label: 'Black sand' }],
   soil: [],
@@ -169,7 +169,7 @@ export function substrateTypes(): SubTypeView[] {
 /** Which type the current substrate belongs to. */
 export function subTypeOf(sub: { show: boolean; type: string; custom: { preset?: string } }): string {
   if (!sub.show) return 'bare';
-  if (sub.type === 'custom') return sub.custom.preset ? 'gravel' : 'custom';
+  if (sub.type === 'custom') { const p = sub.custom.preset; return p ? Object.keys(GENERIC).find(id => GENERIC[id].some(o => o.preset === p)) ?? 'gravel' : 'custom'; }
   const b = brandOf(sub.type); if (b) return b.type;
   if (SUBSTRATES[sub.type as keyof typeof SUBSTRATES]?.terra) return 'terra';
   for (const id of Object.keys(GENERIC)) if (GENERIC[id].some(o => o.id === sub.type)) return id;
@@ -222,7 +222,9 @@ export function wsSide(S: TankSetup, id: SectionId): WsSide {
 export function tankLines(S: TankSetup): [string, string][] {
   const T = S.tank, p = placementOf(S), out: [string, string][] = [];
   const name = S.product || S.integrated ? (productName(S) || 'Commercial tank') : (S.customTank?.name ? (/^custom/i.test(S.customTank.name) ? S.customTank.name : `Custom: ${S.customTank.name}`) : 'Custom');
-  out.push(['Tank', name], ['Dimensions', dims(T, 'in')], ['Volume', galText(volume(T).gallons)], ['Water', S.water.on ? (isSalt(S) ? 'Saltwater' : 'Freshwater') : 'No water']);
+  // the maker's rating is a size name; the volume is what the glass holds filled to the brim. Name both so "36 gal" over "38 gal" reads as two things (Nathan 2026-11-28)
+  const gal = volume(T).gallons, rated = productOf(S)?.m.ratedGal, sold = rated && Math.round(gal) !== rated ? ` (sold as ${rated} gal)` : '';
+  out.push(['Tank', name], ['Dimensions', dims(T, 'in')], ['Volume', `${galText(gal)} inside the glass${sold}`],['Water', S.water.on ? (isSalt(S) ? 'Saltwater' : 'Freshwater') : 'No water']);
   if (!(p === 'floor' && S.stand.need === 'ask')) out.push([p === 'stand' ? 'Stand' : 'Sits on', sitsOnSummary(S, 'in')]);
   if (S.render.bg !== 'none' || S.backdrop.kind !== 'none') out.push(['Background', bgSummary(S)]);
   out.push(['Lid and top', lidDetail(S)]);

@@ -616,6 +616,11 @@ const solidLook = (k: number) => (sh: THREE.WebGLProgramParametersWithUniforms) 
     .replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb *= gritK();')
     .replace('#include <dithering_fragment>', `#include <dithering_fragment>\n  if (!gl_FrontFacing) gl_FragColor.rgb *= ${k.toFixed(2)};`);
 };
+/** The solid material's glass clip planes and pre-lighting patch, for a material of its own (the textured 3D backdrop, render/backdrop.ts). */
+export function solidParts(T: Tank) {
+  const { planes, patch } = glassClip(T), look = solidLook(0.55);
+  return { planes, pre: (sh: THREE.WebGLProgramParametersWithUniforms) => { patch(sh); look(sh); } };
+}
 export function solidMaterial(T: Tank) {
   const k = glassKey(T);
   let m = glassMats.get(k);
@@ -1511,3 +1516,34 @@ export function seatCorals(S: TankSetup) {
   }
 }
 seatHook.corals = seatCorals;
+
+/**
+ * HS-DROP (Nathan 2026-11-28): every raised piece of hardscape (not in `hold`) falls straight down until some point of
+ * its underside meets another piece or the ground. Its underside and what is under it are sampled on a 5 x 5 grid over
+ * its footprint; one touching point is enough to hold it (no tipping). Lowest pieces first, so a stack comes down together.
+ */
+export function seatHardscape(S: TankSetup, hold = new Set<number>()) {
+  const T = S.tank, solid = S.items.filter(it => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial');
+  const meshes = new Map<number, THREE.Mesh>();
+  for (const it of solid) { const m = itemMesh(S, T, it); if (m) { m.updateMatrixWorld(true); meshes.set(it.id, m); } }
+  const both = new Map<number, THREE.Mesh>();
+  for (const [id, o] of meshes) { const m = new THREE.Mesh(o.geometry, BOTH_SIDES); m.matrixWorld.copy(o.matrixWorld); both.set(id, m); }
+  const box = new Map<number, THREE.Box3>([...meshes].map(([id, m]) => [id, new THREE.Box3().setFromObject(m)]));
+  const up = new THREE.Raycaster(), N = 5;
+  for (const it of solid.filter(q => q.lift > 2 && !hold.has(q.id) && box.has(q.id)).sort((a, b) => box.get(a.id)!.min.y - box.get(b.id)!.min.y)) {
+    const b = box.get(it.id)!, self = both.get(it.id)!, others = [...both].filter(([id]) => id !== it.id).map(([, m]) => m);
+    let drop = Infinity, onGround = false;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const x = b.min.x + (b.max.x - b.min.x) * (0.1 + 0.8 * i / (N - 1)), z = b.min.z + (b.max.z - b.min.z) * (0.1 + 0.8 * j / (N - 1));
+      up.set(V(x, -1e5, z), V(0, 1, 0));
+      const under = up.intersectObject(self, false)[0]?.point.y; if (under == null) continue;
+      const g = groundHeight(S, T, x, -z), rock = restingTop(others, x, -z, under + 1) ?? -Infinity, top = Math.max(g, rock);
+      if (under - top < drop) { drop = under - top; onGround = g >= rock; }
+    }
+    if (!(drop > 2) || !Number.isFinite(drop)) continue;
+    const d = onGround ? it.lift : Math.min(drop, it.lift); // on the floor: lift 0, sunk into the bed like any floor piece
+    it.lift = Math.round(it.lift - d) <= 2 ? 0 : Math.round(it.lift - d);
+    self.matrixWorld.premultiply(new THREE.Matrix4().makeTranslation(0, -d, 0));
+  }
+}
+seatHook.hardscape = seatHardscape;

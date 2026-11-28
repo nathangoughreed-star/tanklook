@@ -16,7 +16,7 @@ import { tankView } from '../render/tankView';
 import { clingsTo, fishTL, getSpecies, leafUp, restsOnFloor, speciesOf } from '../data/species';
 import { restsOnGround } from '../scene/water';
 import { D2R, backdropDepth, clamp, clampFish } from '../scene/physics';
-import { EPIPHYTES, clampItem } from '../scene/items';
+import { EPIPHYTES, clampItem, heldItems, seatHook } from '../scene/items';
 import { isHost, tieTo, untie, type SurfaceHit } from '../render/epiphytes';
 import { glassFrame, nearestGlass } from '../scene/shape';
 import { coralSeat, leafProbe, underProbe } from '../render/items';
@@ -314,6 +314,7 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
       const at = new THREE.Raycaster(hit.ray.origin, hit.ray.direction).intersectObject(hit.mesh, false)[0]?.point ?? hit.mesh.position;
       const skip = new Set([it.id, ...riders.map(r => r.id)]);
       const coral = it.kind === 'coral', float = !coral && Math.abs(it.lift - supportLift(hit.vp, S, it.x, it.depth, skip)) > 2 ? new THREE.Plane(new THREE.Vector3(0, 1, 0), -at.y) : null;
+      heldItems.clear(); if (!coral && !epi) for (const id of skip) heldItems.add(id); // HS-DROP: they drop on release
       move = { vp: hit.vp, id: it.id, grab: at.clone().sub(hit.mesh.position), riders, fishRiders, skip, float, wall: wallPlane(hit.vp.cam, S.camera.el, at), coral, epi, moved: false };
       return;
     }
@@ -491,6 +492,7 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
       if (move && !move.moved) focus?.({ kind: 'item', id: move.id, item: store.scene.tanks[move.vp.i].items.find(q => q.id === move!.id)?.kind ?? 'stone' });
       else if (drag && !drag.moved && store.selId != null) focus?.({ kind: 'fish', id: store.selId });
     }
+    if (heldItems.size) { const m = move; heldItems.clear(); if (m?.moved) store.editTank(m.vp.i, t => { seatHook.hardscape?.(t); }, { coalesce: 'item-drag' }); } // HS-DROP: let go, it falls onto what is under it
     if (drag?.moved || orbit || lift?.moved || move?.moved || pool?.moved) store.seal();
     if (lift) { viewer.terrainEdit.hot = null; viewer.rebuild(); }
     if (pool) { viewer.terrainEdit.poolHot = null; viewer.rebuild(); }

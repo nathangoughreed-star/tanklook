@@ -1,5 +1,6 @@
 // Owns the WebGL renderer and the one or two viewports (one per tank setup; two after a split). Render-on-demand.
 import { FX, fxClock, onFx, tickFx } from './fx';
+import { backdropHooks } from './backdrop';
 import * as THREE from 'three';
 import { rayHitsDoorBox } from '../interact/doorBox';
 import { fishTL, speciesOf } from '../data/species';
@@ -401,7 +402,9 @@ export class Viewer {
    * the Eye distance (camera rule); only the image window follows. The fish, rock or plant under the pointer, else the
    * point under it at the orbit centre's depth. Cleared with unpinOrbit when the drag ends; the pan stays.
    */
-  private pin: { i: number; nx: number; ny: number; P: THREE.Vector3 } | null = null;
+  private pin: { i: number; nx: number; ny: number; P: THREE.Vector3; once?: boolean } | null = null;
+  /** Pan view i so the tank-space point P (mm) sits mid-view on the next draw, then leave it there (one-shot pin; Hardscape > Substrate centres the ground, Nathan 2026-11-28). */
+  centreOn(i: number, P: THREE.Vector3) { this.pin = { i, nx: 0, ny: 0, P, once: true }; this.dirty = true; }
   pinOrbit(clientX: number, clientY: number) {
     const hit = this.hitTest(clientX, clientY); if (!hit || !this.shown[hit.vp.i]) return; // not drawn yet: no camera to aim from
     const vp = hit.vp, r = this.host.getBoundingClientRect(), x = clientX - r.left - vp.x, y = clientY - r.top - vp.y;
@@ -453,6 +456,7 @@ export class Viewer {
     onPerf(() => { if (perf.level !== shownLevel) { shownLevel = perf.level; this.applyLevel(); this.causReset(); } });
     store.subscribe(kind => { if (kind !== 'view') this.needsBuild = true; if (kind === 'load') this.revealNext = true; this.dirty = true; });
     onGearSel(() => { this.syncGearSel(); this.dirty = true; });
+    backdropHooks.landed = () => { this.dirty = true; }; // the 3D backdrop's full textures land from the worker (BD1)
     setPieceSource(vi => this.vps[vi]?.scene?.children.flatMap(o => (o.userData.gearPieces ?? []) as GearPiece[]) ?? []);
     // visual-fidelity switches (render/fx.ts): shader ones are uniforms (a redraw), build-time ones (contact, variety) rebuild
     onShowView(() => { this.applyRatio(1); this.dirty = true; });
@@ -913,6 +917,7 @@ export class Viewer {
     if (q && qk >= 0) {
       const { hx, hy, c } = frame(qk), vp = active[qk], v = q.P.clone().applyMatrix4(vp.cam.matrixWorldInverse), d = -v.z;
       if (d > 1) this.setPan(q.i, (c.cx - v.x / d + q.nx * hx) * vp.w / (2 * hx), (v.y / d - q.ny * hy - c.cy) * vp.h / (2 * hy));
+      if (q.once) this.pin = null;
     }
     this.content = [];
     for (const [k, vp] of active.entries()) {

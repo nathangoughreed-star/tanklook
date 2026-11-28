@@ -28,6 +28,7 @@ import { parseLocks, rosterLocksFromBrief } from './locks';
 import { parseDiscoverOn } from './discoverScope';
 import { mirrorSpace } from './spaceStore';
 import { ensureUids } from './uid';
+import { migrateAnemoneItems } from './sessileMigrate';
 import { parseIntegrated, parseProduct } from './integrated';
 import { parseSpace } from './space'; // lane P3: layout.space
 
@@ -363,7 +364,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       })(),
     },
     backdrop: { // added 2026-10-15; older files: none
-      kind: pick(bd.kind, ['none', 'rock', 'river', 'reef', 'cork', 'moss', 'jungle'] as const, d.backdrop.kind),
+      kind: pick(bd.kind, ['none', 'rock', 'rockblock', 'river', 'reef', 'cork', 'corkplate', 'moss', 'jungle'] as const, d.backdrop.kind),
       depth: Math.round(num(bd.depth, d.backdrop.depth, ...LIMITS.backdrop)), seed: Math.round(num(bd.seed, 1, 1, 1e9)),
     },
     grow: { // added 2026-10-15 (lane GR3); older files: low-tech, Time 0
@@ -414,6 +415,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
   { const lk = parseLocks(raw.locks); if (lk) setup.locks = lk; } // DX0 2026-11-09: persistent locks, absent = none
   { const dv = parseDiscoverOn(raw.discoverOn); if (dv) setup.discoverOn = dv; } // DX7 2026-11-09: the Discovery switches, absent = all on
   mirrorSpace(setup); // DX7: the brief's space and layout.space are one value
+  migrateAnemoneItems(setup); // 2026-11-28: the bubble-tip anemone is a stocked animal now (scene/sessileMigrate.ts)
   ensureUids(setup, true); // DX0: a stable uid on every animal and item (an older file gets them here)
   keepInWater(setup); fitTable(setup);
   fitFixture(setup.light, setup.tank, false); // 2026-10-15: older lights clamped into their fixture's usual ranges

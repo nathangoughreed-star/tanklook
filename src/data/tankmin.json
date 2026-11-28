@@ -1574,6 +1574,7 @@
   "turbo": {
    "why": "aquatic invertebrate: clearance only (Decision 3)"
   },
+  "bta": {"red": {"L": 914, "W": 457, "mark": "derived (est)", "est": true, "site": "Coral Magazine", "url": "https://coralmagazine.com/2019/04/25/best-aquarium-invertebrates-bubbletip-anemone", "states": "30 gal -> 30 gal", "from": "volume", "ref": "g30b"}, "vol": {"gal": 30, "mark": "sourced (est)", "est": true, "site": "Coral Magazine", "url": "https://coralmagazine.com/2019/04/25/best-aquarium-invertebrates-bubbletip-anemone"}, "why": "sessile invertebrate: 30 gal minimum from the retailer and magazine pages; footprint derived from the 30 gal tank"},
   "hermit": {
    "vol": {
     "gal": 10,
@@ -2965,6 +2966,377 @@
     "url": "https://www.thatpetplace.com/articles/true-sharks-article"
    },
    "why": "That Pet Place's shark rule (floor width at least the adult length, length at least twice it) at the low end, 82 x 41 in; a forum keeper's 7 x 4 ft agrees; the gallon figure is the mean of the minimums found (Wikipedia 180 gal; That Pet Place 200 gal; SaltwaterFish 300 gal), 227 gal; LiveAquaria's 360 gal could not be opened (R150, 2026-11-25)"
+  },
+  "congotetra": {
+   "red": {
+    "L": 1200,
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/phenacogrammus-interruptus/",
+    "states": "120 x 30 x 30 cm, about 108 litres (29 US gal); young fish can be kept in smaller tanks",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 33.8,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/phenacogrammus-interruptus/"
+   },
+   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (5 figures: Seriously Fish 29 gal; Aquarium Source 30 gal; That Pet Place 30 gal; Live Fish Direct 40+ gal; Aquariadise 40 gal), 33.8 gal (SO1 R202, 2026-11-28)"
+  },
+  "denison": {
+   "red": {
+    "L": 1200,
+    "W": 450,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/sahyadria-denisonii/",
+    "states": "at least 120 x 45 cm, about 243 litres (64 US gal)",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 57.25,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/sahyadria-denisonii/"
+   },
+   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (4 figures: Seriously Fish 64 gal; Aquarium Source 55 gal; Fishkeeping World 55 gal; Aquariadise 55 gal, 75 gal better), 57.25 gal (SO1 R202, 2026-11-28)"
+  },
+  "frontosa": {
+   "red": {
+    "L": 2115,
+    "W": 605,
+    "mark": "sourced (est)",
+    "est": true,
+    "site": "Seriously Fish and a standard 150 gal tank, averaged",
+    "url": "https://www.seriouslyfish.com/species/cyphotilapia-frontosa/",
+    "states": "Seriously Fish 240 x 60 x 60 cm (about 864 litres, 228 US gal); the retail pages' 125-150 gal fit a standard 72 x 24 in tank (183 x 61 cm); the two bases averaged, 211.5 x 60.5 cm",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 157,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/cyphotilapia-frontosa/"
+   },
+   "why": "the mean of the group minimums found (4 figures: Seriously Fish 228 gal; Fishkeeping World 125 gal for 3+ adults; Aquariadise 125-150 gal for 4-6, 125 used; That Pet Place 150 gal), 157 gal; a single adult needs 70-75 gal (Fishkeeping World, Aquariadise) (SO1 R202, 2026-11-28)"
+  },
+  "jackdempsey": {
+   "red": {
+    "L": 1200,
+    "W": 450,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/rocio-octofasciata/",
+    "states": "120 x 45 cm, about 243 litres (64 US gal), for a single adult pair",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 63,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/rocio-octofasciata/"
+   },
+   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (6 figures: Seriously Fish 64 gal; Aquarium Source 55 gal; Aquariadise 50 gal; Fishkeeping World 80 gal; LiveAquaria 55 gal; That Pet Place 75 gal), 63 gal (SO1 R202, 2026-11-28)"
+  },
+  "paradisefish": {
+   "red": {
+    "L": 800,
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/macropodus-opercularis/",
+    "states": "80 x 30 cm, about 72 litres (19 US gal), the minimum for a single pair",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 19.7,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/macropodus-opercularis/"
+   },
+   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Source 20 gal; FishLab 20 gal), 19.7 gal (SO1 R202, 2026-11-28)"
+  },
+  "greenspotpuffer": {
+   "red": {
+    "L": 1200,
+    "W": 325,
+    "mark": "sourced (est)",
+    "est": true,
+    "site": "Seriously Fish and Pufferfish Enthusiasts Worldwide, averaged",
+    "url": "https://www.seriouslyfish.com/species/dichotomyctere-nigroviridis/",
+    "states": "Seriously Fish 120 x 30 cm (about 108 litres, 29 US gal); Pufferfish Enthusiasts Worldwide 120 x 35 x 50 cm for one adult (about 200 litres, 53 gal); the two widths averaged, 120 x 32.5 cm",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 41,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/dichotomyctere-nigroviridis/"
+   },
+   "why": "the length is the same on both pages; the gallon figure is the mean of the two minimums that state one (Seriously Fish 29 gal; Pufferfish Enthusiasts Worldwide 53 gal), 41 gal (SO1 R202, 2026-11-28)"
+  },
+  "bumblebeegoby": {
+   "red": {
+    "L": 450,
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/brachygobius-doriae/",
+    "states": "45 x 30 cm, about 41 litres (11 US gal)",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 10.5,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/brachygobius-doriae/"
+   },
+   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of the two minimums found (Seriously Fish 11 gal; Aquarium Source 10 gal), 10.5 gal (SO1 R202, 2026-11-28)"
+  },
+  "scarletbadis": {
+   "red": {
+    "L": 450,
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/dario-dario/",
+    "states": "45 x 30 cm, about 41 litres (11 US gal), for a pair or one male with several females",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 10.5,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/dario-dario/"
+   },
+   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of the two minimums found (Seriously Fish 11 gal; Aquarium Source 10 gal, 20 gal for more than 6 fish; Fishkeeping World 10 gal), 10.5 gal (SO1 R202, 2026-11-28)"
+  },
+  "serpae": {
+   "red": {
+    "L": 800,
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/hyphessobrycon-eques/",
+    "states": "80 x 30 cm, about 72 litres (19 US gal), the absolute minimum, for 12-15 fish",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 19.7,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/hyphessobrycon-eques/"
+   },
+   "why": "the footprint is Seriously Fish's stated base (FishBase: a tank of at least 60 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Source 20 gal; Fishkeeping World 20 gal), 19.7 gal (SO1 R202, 2026-11-28)"
+  },
+  "silverdollar": {
+   "red": {
+    "L": 1800,
+    "W": 380,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/metynnis-argenteus/",
+    "states": "180 x 38 cm, about 260 litres (69 US gal), for an adult group; juveniles can start smaller",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 73,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/metynnis-argenteus/"
+   },
+   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 69 gal; Aquarium Source 75 gal for 5; Fishkeeping World 75 gal for 5), 73 gal (SO1 R202, 2026-11-28)"
+  },
+  "agassizii": {
+   "red": {
+    "L": 600,
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/apistogramma-agassizii/",
+    "states": "a base of 60 x 30 cm, about 54 litres (14 US gal), suits a single pair",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 18,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/apistogramma-agassizii/"
+   },
+   "why": "the footprint is Seriously Fish's stated base for a pair (FishBase: a tank of at least 60 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 14 gal; Aquarium Co-Op 20 gal; aqua-fish 20 gal), 18 gal; a harem wants more (a retailer snippet says 100 L or more)"
+  },
+  "blackneon": {
+   "red": {
+    "L": 800,
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/hyphessobrycon-herbertaxelrodi/",
+    "states": "80 x 30 cm, about 72 litres (19 US gal), the smallest tank to consider",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 16.3,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/hyphessobrycon-herbertaxelrodi/"
+   },
+   "why": "the footprint is Seriously Fish's stated base (FishBase: a tank of at least 60 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Source 20 gal; Aquarium Co-Op 10 gal for six fish), 16.3 gal (SO3 R204, 2026-11-28)"
+  },
+  "bleedingheart": {
+   "red": {
+    "L": 900,
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/hyphessobrycon-erythrostigma/",
+    "states": "90 x 30 cm, about 81 litres (21 US gal), the smallest tank to consider",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 20.3,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/hyphessobrycon-erythrostigma/"
+   },
+   "why": "the footprint is Seriously Fish's stated base (FishBase: a tank of at least 80 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 21 gal; Aquarium Source 20 gal; Fishkeeping World 20 gal), 20.3 gal (SO3 R204, 2026-11-28)"
+  },
+  "dwarfchainloach": {
+   "red": {
+    "L": 800,
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/ambastaia-sidthimunki/",
+    "states": "80 x 30 cm, about 72 litres (19 US gal), long term; unsuitable for smaller aquaria",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 23,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care pages",
+    "url": "https://www.seriouslyfish.com/species/ambastaia-sidthimunki/"
+   },
+   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Co-Op 20 gal; Aquarium Source 30 gal for a small group), 23 gal (SO3 R204, 2026-11-28)"
+  },
+  "bluedamsel": {
+   "red": {
+    "L": 756,
+    "W": 306,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Quality Marine",
+    "url": "https://www.qualitymarine.com/quality-marine/fish/damsels/chrysiptera/blue-devil-cc-15006",
+    "states": "every figure found, averaged: Aquarium Source 20-30 gal (25); Quality Marine 30 gal; SaltwaterFish 30 gal; Reefapp 100 L (26 gal) = 27.9 gal",
+    "from": "volume",
+    "ref": "g29"
+   },
+   "vol": {
+    "gal": 27.9,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.aquariumsource.com/blue-devil-damselfish/"
+   },
+   "why": "the mean of every minimum found (4 figures: Aquarium Source 20-30 gal (25); Quality Marine 30 gal; SaltwaterFish 30 gal; Reefapp 100 L (26 gal)), 27.9 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base; Seriously Fish has no page for this species (SO3 R204, 2026-11-28)"
+  },
+  "boxfish": {
+   "red": {
+    "L": 1809,
+    "W": 590,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.saltwaterfish.com/education/yellow-boxfish-care-guide-ostracion-cubicus",
+    "states": "every adult minimum found, averaged: ReefBuilders 125 gal; SaltwaterFish 180 gal (240+ recommended); Reefapp 800 L (211 gal); Quality Marine 250 gal; Top Shelf 250 gal = 203.2 gal",
+    "from": "volume",
+    "ref": "g180"
+   },
+   "vol": {
+    "gal": 203.2,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.saltwaterfish.com/education/yellow-boxfish-care-guide-ostracion-cubicus"
+   },
+   "why": "the mean of every adult minimum found (5 figures: ReefBuilders 125 gal; SaltwaterFish 180 gal; Reefapp 800 L = 211 gal; Quality Marine 250 gal; Top Shelf 250 gal), 203.2 gal; no source gives a juvenile minimum (ReefBuilders: the small size it is sold at is no reason for a small tank), so the adult figure is used; the footprint is the standard g180 tank (1809 x 590 mm) nearest that volume, because the pages give no base; Seriously Fish has no page for this species (SO3 R204, 2026-11-28)"
+  },
+  "elephantnose": {
+   "red": {
+    "L": 1200,
+    "W": 450,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/gnathonemus-petersii/",
+    "states": "120 x 45 cm (48 x 18 in), about 243 litres (64 US gal), 'just about acceptable'; a larger tank for a group",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 70.7,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged care and retail pages",
+    "url": "https://www.seriouslyfish.com/species/gnathonemus-petersii/"
+   },
+   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (6 figures: Seriously Fish 64 gal; Aquarium Source 50 gal in the text and 75 gal in its FAQ, 62.5 gal; Fishkeeping World 50 gal; TankFlare 75 gal; Guidarium 200 L (52.8 gal); That Pet Place 120 gal) = 70.7 gal; Fishkeeper wants at least 5 x 2 ft (no gallons); TankFlare and Guidarium are search-result snippets (SO3 R204, 2026-11-28)"
+  },
+  "bicolorblenny": {
+   "red": {
+    "L": 756,
+    "W": 306,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Top Shelf Aquatics",
+    "url": "https://topshelfaquatics.com/pages/saltwater-fish/bicolor-blenny",
+    "states": "every figure found, averaged: Top Shelf 30 gal; Saltwater Aquarium Blog 30 gal; Quality Marine 30 gal; Microcosm 20 gal; CBA Aquatics 20+ gal = 26 gal",
+    "from": "volume",
+    "ref": "g29"
+   },
+   "vol": {
+    "gal": 26,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.saltwateraquariumblog.com/bicolor-blenny-care/"
+   },
+   "why": "the mean of every minimum found (5 figures: Top Shelf 30 gal; Saltwater Aquarium Blog 30 gal; Quality Marine 30 gal; Microcosm 20 gal; CBA Aquatics 20+ gal), 26 gal; Microcosm and CBA are search-result snippets, Fishkeeper gives no figure; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base; Seriously Fish has no page for this species (SO3 R204, 2026-11-28)"
+  },
+  "arowana": {
+   "red": {
+    "L": 2414,
+    "W": 586,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.fishkeepingworld.com/silver-arowana",
+    "states": "every adult minimum found, averaged: Petco 250 gal; Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal = 230 gal",
+    "from": "volume",
+    "ref": "g240"
+   },
+   "vol": {
+    "gal": 230,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.fishkeepingworld.com/silver-arowana"
+   },
+   "why": "the mean of every adult minimum found (5 figures: Petco 250 gal; Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal), 230 gal; Petco and Chewy are search-result snippets; Seriously Fish gives no gallons, only at least 2 m long, and says it suits only public installations or the very largest private tanks; the footprint is the standard g240 tank (2414 x 586 mm inside, 8 ft long) nearest that volume, because only Seriously Fish gives a length; the largest standard tank in the repo, g300, is 8 ft x 24 in x 30 in (SO3 R204, 2026-11-28)"
   }
  }
 }
