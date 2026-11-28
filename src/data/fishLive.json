@@ -476,6 +476,14 @@
     "flamehawk": {
       "look": "flamehawkb",
       "approved": "2026-11-27"
+    },
+    "nasotang": {
+      "look": "nasotangb",
+      "approved": "2026-11-28"
+    },
+    "powderbluetang": {
+      "look": "powderbluetangb",
+      "approved": "2026-11-28"
     }
   }
 }
