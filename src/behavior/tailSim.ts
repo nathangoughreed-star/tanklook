@@ -26,7 +26,7 @@ interface Agent {
 
 /** Spots to perch on: the upward-facing patches of rock and wood the map found. */
 function perches(map: AffordanceMap): { p: V3; n: V3 }[] {
-  return map.food.filter(f => (f.surf === 'rock' || f.surf === 'wood') && f.n[1] > 0.5).map(f => ({ p: f.p, n: f.n }));
+  return map.food.filter(f => (f.surf === 'rock' || f.surf === 'wood') && f.n[1] > 0.7).map(f => ({ p: f.p, n: f.n }));
 }
 
 export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number): SwimSim {
