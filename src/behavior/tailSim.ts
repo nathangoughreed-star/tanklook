@@ -21,7 +21,7 @@ interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
-  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number;
+  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number;
 }
 
 /** Spots to perch on: the upward-facing patches of rock and wood the map found. */
@@ -78,7 +78,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28 };
     a.goal = pickGoal(a);
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, fan: 0, calm: 1, dig: 0 });
   }
@@ -143,12 +143,17 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.act = c.phase === 'pause' ? ACT.hover : ACT.swim;
   }
 
-  function write(a: Agent, i: number) {
+  function write(a: Agent, i: number, dt = 0) {
     const P = poses[i], c = a.clock.out;
     P.x = a.x; P.y = a.y; P.z = a.z; a.yaw = ((a.yaw + 540) % 360) - 180; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
-    P.calm = a.mode === 'rest' ? 0 : c.calm; P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? 0.7 : 0) : c.fan; P.dig = 0; P.breath = 0;
+    // a hovering fish never holds dead still: small irregular tail wafts (calm 0.05-0.2, the dorsal and anal fins ripple with 1 - calm) and pectorals that
+    // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
+    a.t += dt;
+    const hov = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause'), mu = 0.5 + 0.5 * Math.sin(a.t * 2.3 + a.ph) * Math.sin(a.t * 0.8 + 2 * a.ph);
+    P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm;
+    P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = 0;
   }
-  agents.forEach(write);
+  agents.forEach((a, i) => write(a, i));
 
   return {
     act: id => { const i = byId.get(id); return i == null ? -1 : agents[i].act; },
@@ -163,7 +168,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
           settle(a, dt); a.restT -= dt;
           if (a.restT <= 0) { if (a.goal.place) map.release(a.goal.place, a.spec.id); a.goal = pickGoal(a); a.mode = 'go'; a.act = ACT.swim; a.clock.kick(); }
         } else travel(a, dt);
-        write(a, i);
+        write(a, i, dt);
       }
     },
     pose: id => { const i = byId.get(id); return i == null ? null : poses[i]; },
