@@ -47,6 +47,9 @@ const REQUIRED: Record<string, SpeciesLid> = {
   yoyoloach: req('yoyo loaches jump; Seriously Fish advises a tight-fitting lid'),
   bichir: req('bichirs are escape artists that push through any gap in the top; Seriously Fish and Practical Fishkeeping advise a tight lid'),
   flamehawk: req('flame hawkfish startle and jump; Salt Water Aquarium Blog and Top Shelf Aquatics advise a tight lid'),
+  snowflakemoray: req('morays escape through any gap and lift loose lids; Wikipedia, TFH and Build Your Aquarium advise a tight lid with cable gaps closed'),
+  nasotang: req('naso tangs are jumpers; SaltwaterFish advises a tight lid'),
+  powderbluetang: req('powder blue tangs jump; SaltwaterFish advises a tight lid and Reef Chasers a netted lid'),
   clownknife: req('clown knifefish jump; a heavy, tight lid is essential'),
 };
 for (const id of ['cpo', 'cajundwarf', 'rswcrayfish', 'redclaw', 'thaicrab']) {

@@ -212,6 +212,10 @@
   "boxfish": {"v":0,"hash":"","build":3101,"date":"2026-11-28"},
   "elephantnose": {"v":0,"hash":"","build":3101,"date":"2026-11-28"},
   "bicolorblenny": {"v":0,"hash":"","build":3101,"date":"2026-11-28"},
-  "arowana": {"v":0,"hash":"","build":3101,"date":"2026-11-28"}
+  "arowana": {"v":0,"hash":"","build":3101,"date":"2026-11-28"},
+  "copperband": {"v":1,"hash":"9728ef02","build":3281,"date":"2026-11-28"},
+  "snowflakemoray": {"v":1,"hash":"6964cf35","build":3281,"date":"2026-11-28"},
+  "nasotang": {"v":1,"hash":"5a4ccb01","build":3281,"date":"2026-11-28"},
+  "powderbluetang": {"v":1,"hash":"ef8cc289","build":3281,"date":"2026-11-28"}
  }
 }

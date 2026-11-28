@@ -63,6 +63,10 @@ export const HOVER: Record<string, HoverSpec> = {
   pajamacardinal: { w: 0.2, pec: 0.6, caudal: 0.3 },
   domino: { w: 0.3, pec: 0.7, caudal: 0.35 }, // R202: a damsel that hovers by its rock and fans its pectorals
   flamehawk: { w: 0.4, pec: 0.8, caudal: 0.15 }, // R202: no swim bladder, props itself on its pectorals and sits still
+  copperband: { w: 0.2, pec: 0.6, caudal: 0.4 }, // R202: picks along the rock, slow pectoral sculling
+  snowflakemoray: { w: 0.6, pec: 0.1, caudal: 0.2 }, // R202: an eel; it undulates and has no paired fins to fan
+  nasotang: { w: 0.1, pec: 0.5, caudal: 0.5 }, // R202: a constant cruiser, like the kole tang
+  powderbluetang: { w: 0.1, pec: 0.5, caudal: 0.5 }, // R202: a constant cruiser, like the kole tang
   yellowtailblue: { w: 0.3, pec: 0.7, caudal: 0.35 },
   tailspotblenny: { w: 0.5, pec: 1, caudal: 0.2 },
   ocellaris: { w: 0.45, pec: 0.9, caudal: 0.25 }, mandarin: { w: 0.5, pec: 1, caudal: 0.2 }, coralbeauty: { w: 0.35, pec: 0.7, caudal: 0.3 },
@@ -130,6 +134,7 @@ export const STYLE: Record<string, StyleSpec> = {
 export const BENTHIC: Record<string, number> = {
   bronzecory: 0.85, pepperedcory: 0.85, saltpepper: 0.85, falsejulii: 0.85, pandacory: 0.85, sterbai: 0.85, pygmycory: 0.8, // corys: mostly still, the shoal goes foraging now and then
   watchman: 0.88, // FB3: sits on its sand patch, hops now and then
+  snowflakemoray: 0.9, // R202: nocturnal, rests in its cave most of the day
   bambooshark: 0.9, // R150: sedentary, nocturnal
   bichir: 0.85, // R150: nocturnal, rests on the floor most of the day
   elephantnose: 0.6, // SO3 (R204): Aquarium Source calls it an active bottom-dweller that sometimes investigates higher in the tank, and it probes the floor for food (Fishkeeper); no page states the zone as a number, so this is an estimate
@@ -192,6 +197,10 @@ export const HABIT: Record<string, HabitSpec> = {
   pajamacardinal: H('host',    'mid',      8,   1.5, 0,    2,   0.3,  0.4, 0,   0.3, 0,   0.5, [4, 15]),
   domino: H('host',    'hoverLow', 6,   1.4, 0,    1.5, 0.55, 1,   2,   1.2, 1,   0.5, [3, 12]), // R202: guards its rock or coral head
   flamehawk: H('crevice', 'perch',    8,   1.3, 0,    0,   0.5,  0.5, 2,   0.8, 0,   0.3, [10, 60]), // R202: sits on a high rock perch, drops to snatch food
+  copperband: H('crevice', 'hug',      10,  1.5, 0.7,  0,   0.55, 1.2, 8,   0.4, 0,   0), // R202: works over the rock and its crevices for worms
+  snowflakemoray: H('crevice', 'perch',  6,   1.3, 0,    0,   0.4,  0.3, 1,   0.6, 0,   0.2, [20, 90]), // R202: sits in its cave with its head out, prowls at night
+  nasotang: H('crevice', 'hug',      35,  2,   0.3,  0,   0.85, 0,   8,   1.5, 0,   0.5), // R202: cruises the length of the tank, grazing
+  powderbluetang: H('crevice', 'hug',      35,  2,   0.3,  0,   0.85, 0,   8,   1.5, 0,   0.5), // R202: cruises the length of the tank, grazing
   yellowtailblue: H('host',    'hoverLow', 6,   1.4, 0,    1.5, 0.55, 1,   2,   1.2, 1,   0.5, [3, 12]),
   bluedamsel:    H('host',    'hoverLow', 6,   1.4, 0,    1.5, 0.55, 1,   2,   1.2, 1,   0.5, [3, 12]),  // SO3 (R204): copied from the yellowtail blue damsel, the same reef-damsel habit
   tailspotblenny: H('crevice', 'perch',    5,   1.2, 0.2,  0,   0.2,  1.5, 3,   0.3, 2,   2,   [4, 25]),

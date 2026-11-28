@@ -114,6 +114,10 @@ export const CARE: Record<string, AnimalCare> = {
   frontosa: A(2, 594, 1, [23, 27], { tol: [22, 28], tolEst: true, group: 5, prey: { mm: 105 }, guard: 1200, cover: 'cave' }), // SO1 R202 (2026-11-28): minL = the mean of 4 group minimums (228, 125, 125, 150 gal) = 157 gal; prey = an estimate, a third of its length (no source gives a size)
   denison: A(2, 217, 1, [18, 25], { tol: [15, 26], tolEst: true, group: 6 }), // SO1 R202 (2026-11-28): minL = the mean of 4 minimums (64, 55, 55, 55 gal) = 57.25 gal; temper 1 because it chases slow, delicate fish (Aquarium Source, Aquariadise); no prey figure found, so predation is not marked as researched
   congotetra: A(1, 128, 0, [23, 27], { tol: [22, 28], tolEst: true, group: 6, preyChecked: true }), // SO1 R202 (2026-11-28): minL = the mean of 5 minimums (29, 30, 30, 40, 40 gal) = 33.8 gal; no source says it eats tankmates
+  copperband: A(3, 328, 1, [24, 26], { solo: true, fam: 'butterflyfish', coral: 1, prey: { mm: 30, cats: ['sw-invert'] } }), // R202 (2026-11-28): minL = the mean of 6 minimums, 86.7 gal; prey = an estimate (tube worms, clams, small shrimp)
+  snowflakemoray: A(2, 235, 1, [24, 27], { solo: true, prey: { mm: 250, cats: ['sw-invert', 'sw-fish'] } }), // R202 (2026-11-28): minL = the mean of 6 minimums, 62.1 gal; prey = an estimate (crabs, shrimp, small fish)
+  nasotang: A(2, 772, 1, [24, 27], { solo: true, fam: 'tang', coral: 1, preyChecked: true }), // R202 (2026-11-28): minL = the mean of 6 minimums, 204 gal
+  powderbluetang: A(3, 516, 2, [24, 26], { solo: true, fam: 'tang', preyChecked: true }), // R202 (2026-11-28): minL = the mean of 7 minimums, 136.4 gal
   pajamacardinal: A(1, 98, 0, [22, 26], { preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
   yellowtailblue: A(1, 106, 1, [22, 26], { preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
   tailspotblenny: A(1, 45, 0, [24, 26], { solo: true, fam: 'blenny', preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)

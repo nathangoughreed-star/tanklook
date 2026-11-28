@@ -2786,6 +2786,86 @@
    },
    "why": "the mean of every minimum found (3 figures: SaltwaterFish 30 gal; Salt Water Aquarium Blog 40 gal; Top Shelf Aquatics 40 gal), 36.7 gal; the footprint is the standard g30b tank (902 x 445 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
   },
+  "copperband": {
+   "red": {
+    "L": 1216,
+    "W": 454,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.aquariumsource.com/copperband-butterflyfish/",
+    "states": "every figure found, averaged: Wikipedia 75 gal; SaltwaterFish guide 75 gal; Salt Water Aquarium Blog 75 gal; Aquarium Source 100 gal; SaltwaterFish product page 70 gal; LiveAquaria Diver's Den 125 gal = 86.7 gal",
+    "from": "volume",
+    "ref": "g90"
+   },
+   "vol": {
+    "gal": 87,
+    "mark": "derived (est)",
+    "site": "averaged retail and care pages",
+    "url": "https://www.aquariumsource.com/copperband-butterflyfish/"
+   },
+   "why": "the mean of every minimum found (6 figures: Wikipedia 75 gal; SaltwaterFish guide 75 gal; Salt Water Aquarium Blog 75 gal; Aquarium Source 100 gal; SaltwaterFish product page 70 gal; LiveAquaria Diver's Den 125 gal [search snippet]), 86.7 gal; the footprint is the standard g90 tank (1216 x 454 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
+  },
+  "snowflakemoray": {
+   "red": {
+    "L": 1220,
+    "W": 458,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.thatpetplace.com/Echidna-nebulosa-snowflake-moray-eel-216054",
+    "states": "every figure found, averaged: Wikipedia 45 gal; SaltwaterFish 62.5 gal; TFH 85 gal; That Pet Place 55 gal; Freshmarine 50 gal; Build Your Aquarium 75 gal = 62.1 gal",
+    "from": "volume",
+    "ref": "g60b"
+   },
+   "vol": {
+    "gal": 62,
+    "mark": "derived (est)",
+    "site": "averaged retail and care pages",
+    "url": "https://www.thatpetplace.com/Echidna-nebulosa-snowflake-moray-eel-216054"
+   },
+   "why": "the mean of every minimum found (6 figures, one per page: Wikipedia 45 gal; SaltwaterFish 62.5 gal; TFH 85 gal; That Pet Place 55 gal; Freshmarine 50 gal; Build Your Aquarium 75 gal), 62.1 gal; the footprint is the standard g60b tank (1220 x 458 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
+  },
+  "nasotang": {
+   "red": {
+    "L": 1829,
+    "W": 610,
+    "mark": "sourced (est)",
+    "est": true,
+    "site": "Top Shelf Aquatics (length); standard 6 ft tank (width)",
+    "url": "https://topshelfaquatics.com/pages/saltwater-fish/blonde-naso-tang",
+    "states": "Top Shelf Aquatics: 250 gal and 6 ft or more of length; gensou.sg: 8 ft strongly preferred and a 6 ft 500 L tank not suitable long term; no page gives a width, so the 24 in of a standard 6 ft tank is used",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 204,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://topshelfaquatics.com/pages/saltwater-fish/blonde-naso-tang"
+   },
+   "why": "the 6 ft length three pages give, with the 24 in width of a standard 6 ft tank; the gallon figure is the mean of every minimum found (6 figures: SaltwaterFish 180 gal; saltwateraquarium.com 180 gal; Top Shelf Aquatics 250 gal; reefapp.net 237 gal; gensou.sg 240 gal; TFH 137.5 gal), 204 gal (R202, 2026-11-28)"
+  },
+  "powderbluetang": {
+   "red": {
+    "L": 1829,
+    "W": 610,
+    "mark": "sourced (est)",
+    "est": true,
+    "site": "Top Shelf Aquatics (length); standard 6 ft tank (width)",
+    "url": "https://topshelfaquatics.com/pages/saltwater-fish/powder-blue-tang",
+    "states": "Top Shelf Aquatics: 180 gal and 6 ft or more of length; gensou.sg: 180 gal and 6 ft, 7-8 ft better; no page gives a width, so the 24 in of a standard 6 ft tank is used",
+    "from": "footprint"
+   },
+   "vol": {
+    "gal": 136,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "averaged retail and care pages",
+    "url": "https://www.saltwaterfish.com/product-powder-blue-tang"
+   },
+   "why": "the 6 ft length two pages give, with the 24 in width of a standard 6 ft tank; the gallon figure is the mean of every minimum found (7 figures: SaltwaterFish 120 gal; Top Shelf Aquatics 180 gal; reefbuilders.com 125 gal; Reef Chasers 125 gal; Quality Marine 125 gal; TFH 100 gal; gensou.sg 180 gal), 136 gal (R202, 2026-11-28)"
+  },
   "pajamacardinal": {
    "red": {
     "L": 756,

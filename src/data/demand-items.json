@@ -2168,6 +2168,34 @@
    "unit": "each, 2-3 in; SaltwaterFish $86 on its page (search snippets show $50-58 sale), Petco $69.99, Whitlyn $64.99, LiveAquaria $99.99 (sold out); snippets unverified (R202 search 2026-11-28)",
    "url": "https://www.saltwaterfish.com/product-flame-hawk-haw"
   },
+  "animal:copperband": {
+   "lo": 40,
+   "mode": 61,
+   "hi": 110,
+   "unit": "each, 2-3.5 in; SaltwaterFish $60.99 (regular $72.99), Reefs4Less from $39.99, medium sizes up to $109.99, LiveAquaria $89.99 (search snippet) (R202 search 2026-11-28)",
+   "url": "https://www.saltwaterfish.com/product-copperband-butterfly-small"
+  },
+  "animal:snowflakemoray": {
+   "lo": 52,
+   "mode": 85,
+   "hi": 124,
+   "unit": "each, 1-17 in; SaltwaterFish 12-17 in $105.99 (list $123.99), That Pet Place Large $84.99 (store pickup), Freshmarine 0.5-1 in $51.98 (R202 search 2026-11-28)",
+   "url": "https://www.saltwaterfish.com/product-snowflake-moray"
+  },
+  "animal:nasotang": {
+   "lo": 170,
+   "mode": 211,
+   "hi": 646,
+   "unit": "each; saltwateraquarium.com medium $169.99, Top Shelf Aquatics about $211 (listing garbled), SaltwaterFish 6.25 in $645.99 (R202 search 2026-11-28)",
+   "url": "https://www.saltwaterfish.com/product-blonde-naso-tang"
+  },
+  "animal:powderbluetang": {
+   "lo": 72,
+   "mode": 96,
+   "hi": 171,
+   "unit": "each; Top Shelf Aquatics $71.99, Quality Marine from $95.99 (larger sizes to $477 ignored), SaltwaterFish 3.75-4.5 in $170.99 (R202 search 2026-11-28)",
+   "url": "https://www.saltwaterfish.com/product-powder-blue-tang"
+  },
   "animal:pajamacardinal": {
    "lo": 29,
    "mode": 35,
