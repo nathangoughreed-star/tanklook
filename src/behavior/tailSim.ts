@@ -21,7 +21,7 @@ interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
-  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number;
+  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3;
 }
 
 /** Spots to perch on: the upward-facing patches of rock and wood the map found. */
@@ -78,7 +78,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0] };
     a.goal = pickGoal(a);
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, fan: 0, calm: 1, dig: 0 });
   }
@@ -96,7 +96,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     for (let pass = 0; pass < 2; pass++) {
       for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, a.rad * 0.9], [-1, a.rad * 0.9]] as [number, number][]) {
         const cl = clear(a.x + dx * k, a.y + dy * k, a.z + dz * k, g);
-        if (cl < keep) { const push = keep - cl; a.x += g[0] * push; a.y += g[1] * push; a.z += g[2] * push; }
+        if (cl < keep) { const push = Math.min(keep - cl, cl < 0 ? 12 : 3) * (pass === 0 ? 0.6 : 0.4); a.x += g[0] * push; a.y += g[1] * push * 0.6; a.z += g[2] * push; }
       }
     }
     if (a.sp.zone === 'bottom') a.y = Math.max(a.y, groundY(a));
@@ -124,7 +124,11 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // slide along whatever is in the way instead of pressing into it
     let sx = dx, sy = dy, sz = dz;
     const cl0 = clear(a.x, a.y, a.z, g);
-    if (cl0 < a.rad * 4 && dist > 4 * a.rad) { const into = -(sx * g[0] + sy * g[1] + sz * g[2]); if (into > 0) { sx += g[0] * into * 1.1; sy += g[1] * into * 1.1; sz += g[2] * into * 1.1; } }
+    // the normal is low-passed (the raw one flips at edges and corners, which made fish shudder and lurch near things) and fades in with closeness
+    const near = cl0 < a.rad * 4 && dist > 4 * a.rad ? 1 - Math.max(0, cl0 - a.rad) / (a.rad * 3) : 0, kn = Math.min(1, dt * 5);
+    for (let k = 0; k < 3; k++) a.av[k] += (g[k] * near - a.av[k]) * kn;
+    const aN = Math.hypot(a.av[0], a.av[1], a.av[2]);
+    if (aN > 0.02) { const into = -(sx * a.av[0] + sy * a.av[1] + sz * a.av[2]) / aN; if (into > 0) { sx += a.av[0] / aN * into * 1.1 * Math.min(1, aN * 1.5); sy += a.av[1] / aN * into * 1.1 * Math.min(1, aN * 1.5); sz += a.av[2] / aN * into * 1.1 * Math.min(1, aN * 1.5); } }
     if (bottom) sy = 0;
     // steer: turn mostly during a burst, hardly while gliding
     const want = Math.atan2(-sz, sx) * R2D, rate = c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];

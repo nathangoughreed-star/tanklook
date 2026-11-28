@@ -109,6 +109,22 @@ describe('tail swimmers in the review tank', () => {
     }
     expect(rests).toBeGreaterThan(100); expect(moves).toBeGreaterThan(10); expect(minMovePitch).toBeLessThan(-12);
   });
+  it('near objects they do not lurch: pitch rarely reverses frame to frame, no sudden jumps', () => {
+    let flips = 0, jumps = 0, n = 0;
+    for (const seed of [1, 2, 3]) {
+      const s5 = makeBehaviorSim(specs, map, seed), last = new Map<number, { y: number; p: number; dp: number }>();
+      for (let t = 0; t < 240; t += 0.05) {
+        s5.step(0.05);
+        for (const sp of specs) {
+          const p = s5.pose(sp.id)!, l = last.get(sp.id) ?? { y: p.y, p: p.pitch, dp: 0 }, dp = p.pitch - l.p;
+          if (map.hardDist(p.x, p.y, p.z) < 25) { n++; if (Math.abs(dp) > 1.5 && Math.abs(l.dp) > 1.5 && Math.sign(dp) !== Math.sign(l.dp)) flips++; }
+          if (Math.abs(p.y - l.y) > sp.len * 0.35) jumps++;
+          last.set(sp.id, { y: p.y, p: p.pitch, dp });
+        }
+      }
+    }
+    expect(flips / n).toBeLessThan(0.003); expect(jumps).toBe(0);
+  });
   it('mixed sim: non-pilots keep the old sim, pilots the new', () => {
     const other: SwimmerSpec = { ...specs[0], id: 999, kind: 'neon' };
     const mix = makeMixedSim([...specs, other], map.field, 2, { S, T: S.tank });
