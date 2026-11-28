@@ -42,7 +42,7 @@ export class MoveClock {
     }
     const o = this.out; o.phase = this.phase;
     if (this.phase === 'burst') { const k = this.spec.explosive ? 1 : Math.min(1, 0.35 + this.t / 0.15); o.v = k; o.calm = this.spec.explosive && this.t < 0.12 ? 1.35 : 1; o.fan = 0; }
-    else if (this.phase === 'glide') { o.v = Math.exp(-this.t / Math.max(0.1, this.dur / 2.2)); o.calm = 0.06; o.fan = 0; }
+    else if (this.phase === 'glide') { o.v = Math.exp(-this.t / Math.max(0.1, this.dur / 2.2)); o.calm = 0.06; o.fan = 0.3; }
     else { o.v = 0; o.calm = 0; o.fan = 1; }
     return o;
   }

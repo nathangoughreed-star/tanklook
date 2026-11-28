@@ -21,7 +21,7 @@ interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
-  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number;
+  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number;
 }
 
 /** Spots to perch on: the upward-facing patches of rock and wood the map found. */
@@ -78,7 +78,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0 };
     a.goal = pickGoal(a);
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, fan: 0, calm: 1, dig: 0 });
   }
@@ -145,12 +145,18 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
 
   function write(a: Agent, i: number, dt = 0) {
     const P = poses[i], c = a.clock.out;
-    P.x = a.x; P.y = a.y; P.z = a.z; a.yaw = ((a.yaw + 540) % 360) - 180; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
+    P.x = a.x; P.y = a.y; P.z = a.z; a.yaw = ((a.yaw + 540) % 360) - 180;
+    // a burst is the whole body swinging side to side (Nathan 2026-11-28: big powerful tail bursts when a large fish accelerates): the tail beats harder
+    // (calm above 1 = a wriggle) and the body yaws about its centre with each stroke, more for a bigger fish and most at the start of the burst
+    const big = Math.min(1.6, Math.max(0.5, a.spec.len / 80)), bursting = a.mode === 'go' && c.phase === 'burst';
+    a.burstT = bursting ? a.burstT + dt : 0;
+    const kick = bursting ? Math.max(0, 1 - a.burstT / 0.6) : 0, hz = 3.4 / Math.sqrt(big), sway = bursting ? (4 + 9 * kick) * big * Math.sin(6.2832 * hz * a.burstT) * Math.min(1, a.burstT * 12) : 0;
+    P.yaw = a.yaw + sway; P.pitch = a.pitch; P.roll = a.roll;
     // a hovering fish never holds dead still: small irregular tail wafts (calm 0.05-0.2, the dorsal and anal fins ripple with 1 - calm) and pectorals that
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
     a.t += dt;
     const hov = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause'), mu = 0.5 + 0.5 * Math.sin(a.t * 2.3 + a.ph) * Math.sin(a.t * 0.8 + 2 * a.ph);
-    P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm;
+    P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm * (bursting ? 1 + 0.9 * big * (0.4 + 0.6 * kick) : 1);
     P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = 0;
   }
   agents.forEach((a, i) => write(a, i));

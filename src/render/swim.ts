@@ -29,7 +29,11 @@ export const SWIM_VERT = `if (uSwim.y > 0.0 && aSwL > 0.0) {
   // hovering (Nathan 2026-11-25): the dorsal and anal fins ripple to hold the fish still and upright; aFinH = height above the
   // back / below the belly (cards only; 0 elsewhere), a wave running tailward along the fin, none while the tail beats
   float swFo = clamp(1.0 - uCalm, 0.0, 1.0);
-  transformed.z += uSwim.y * swFo * aFinH * aSwL * 0.08 * sin(6.2832 * 1.2 * uSwim.x + swPh * 2.3 + 14.0 * uv.x);
+  // R208 (Nathan 2026-11-28: "fins are pretty stiff"): the ripple is livelier, two waves of different speed with a slowly changing strength, and the median
+  // fins keep a small flutter even while the tail beats (they trim and steer), a bit less on a small fish
+  float swFm = 0.75 + 0.25 * sin(uSwim.x * 0.9 + swPh * 4.1);
+  transformed.z += uSwim.y * swFo * aFinH * aSwL * 0.11 * swFm * (sin(6.2832 * 1.2 * uSwim.x + swPh * 2.3 + 14.0 * uv.x) + 0.45 * sin(6.2832 * 2.9 * uSwim.x + swPh * 5.1 + 9.0 * uv.x));
+  transformed.z += uSwim.y * (1.0 - swFo) * aFinH * aSwL * 0.035 * sin(6.2832 * 1.7 * uSwim.x + swPh * 1.3 + 11.0 * uv.x);
 }`;
 
 
