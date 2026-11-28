@@ -87,6 +87,8 @@ export interface AffordanceMap {
   stepFood(dt: number): void;
 }
 
+/** mm added to every wood limb radius so the hit shape covers the drawn wood (mesh vertices lay 2-4 mm outside the skeleton capsules, up to 18 mm at knots; 2026-11-28). */
+const WOOD_FAT = 3.5;
 const ROOTY = new Set(['spider', 'redmoor', 'manzanita']);
 const SLOT_W = 60, SLOT_L = 35; // mm of floor one resting fish takes in a hollow
 const MIN_BURY = 15;            // mm of sand a body needs to go under
@@ -150,7 +152,7 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
         for (let i = 0; i < n; i++) {
           const ra = lb.r0 + (lb.r1 - lb.r0) * i / n, rb = lb.r0 + (lb.r1 - lb.r0) * (i + 1) / n;
           const pa = toWorld(f, lb.pts[i] as V3), pb = toWorld(f, lb.pts[i + 1] as V3);
-          solids.push(capSolid(it.id, 'wood', pa, pb, ra, rb));
+          solids.push(capSolid(it.id, 'wood', pa, pb, ra + WOOD_FAT, rb + WOOD_FAT)); // the drawn wood is thicker than its limb skeleton (bark, knots): measured against the mesh, +3.5 mm closes the median gap
           for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], pa[k] - ra, pb[k] - rb); mx[k] = Math.max(mx[k], pa[k] + ra, pb[k] + rb); }
         }
       }

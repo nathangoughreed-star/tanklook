@@ -18,7 +18,7 @@ interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
-  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number;
+  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number; side: number; sideT: number;
 }
 
 /** Spots to perch on: the upward-facing patches of rock and wood the map found. */
@@ -57,12 +57,28 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       if (c.place) map.claim(c.place, a.spec.id);
       const horiz = Math.hypot(c.n[0], c.n[2]);
       const face = (tag === 'overhang' || tag === 'cave-mouth') && horiz > 0.3 ? Math.atan2(-c.n[2], c.n[0]) * R2D : null;
-      return { p: c.p, n: c.n, kind, face, place: c.place };
+      const goal: Goal = { p: [c.p[0], c.p[1], c.p[2]], n: c.n, kind, face, place: c.place };
+      if (kind === 'hover') fitHover(a, goal);
+      return goal;
     }
     // nothing to go to: a spot in open water in its band, or on the floor for a bottom fish
     const x = 60 + a.rnd() * (env.max[0] - 120), z = env.min[2] + 60 + a.rnd() * (-env.min[2] - 120), fl = floor(x, z);
     const y = a.sp.zone === 'bottom' ? fl : fl + (env.waterTop - fl) * (a.spec.band[0] + (a.spec.band[1] - a.spec.band[0]) * a.rnd());
     return { p: [x, y, z], n: [0, 1, 0], kind: a.sp.zone === 'bottom' ? 'belly' : 'hover', face: null, place: null };
+  }
+  /** A hover spot must be one the whole body can actually hold: centre and both ends clear of rock and wood by the same margins the settling pass keeps, else the settle pull and the
+   *  collision push fought over the spot every frame (a fish under an overhang vibrated, Nathan 2026-11-28). Nudges the spot out along the clearance gradient until it fits. */
+  function fitHover(a: Agent, G: Goal) {
+    const yaw = (G.face ?? a.yaw) * D2R, half = a.spec.len * 0.42, dx = Math.cos(yaw) * half, dz = -Math.sin(yaw) * half;
+    for (let it = 0; it < 14; it++) {
+      const st = stand(a, G); let worst = 0, gx = 0, gy = 0, gz = 0;
+      for (const [k, keep] of [[0, a.rad * 1.2], [1, a.rad], [-1, a.rad]] as [number, number][]) {
+        const cl = clear(st[0] + dx * k, st[1], st[2] + dz * k, g);
+        if (cl < keep && keep - cl > worst) { worst = keep - cl; gx = g[0]; gy = g[1]; gz = g[2]; }
+      }
+      if (worst < 0.5) return;
+      G.p = [G.p[0] + gx * Math.min(worst, 4), G.p[1] + gy * Math.min(worst, 4), G.p[2] + gz * Math.min(worst, 4)];
+    }
   }
   /** Where the body centre sits for a goal. */
   const stand = (a: Agent, G: Goal): V3 => {
@@ -75,7 +91,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0 };
     a.goal = pickGoal(a);
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, fan: 0, calm: 1, dig: 0 });
   }
@@ -124,14 +140,27 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const dist = Math.hypot(dx, dy, dz), arrive = Math.max(a.rad * 1.5, 0.3 * a.spec.len);
     if (dist < arrive) { a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.restT = a.sp.rest[0] + (a.sp.rest[1] - a.sp.rest[0]) * a.rnd(); a.clock.still(); a.act = G.kind === 'hover' ? ACT.hover : ACT.rest; return; }
     // no progress for a while (a rock between it and the spot, a corner): choose another spot
-    if (dist < a.best - 10) { a.best = dist; a.stuckT = 0; } else if ((a.stuckT += dt) > 5) { if (G.place) map.release(G.place, a.spec.id); a.goal = pickGoal(a); a.best = 1e9; a.stuckT = 0; return; }
+    if (dist < a.best - 10) { a.best = dist; a.stuckT = 0; } else if ((a.stuckT += dt) > (Math.hypot(a.av[0], a.av[1], a.av[2]) > 0.3 ? 1.2 : 5)) { if (G.place) map.release(G.place, a.spec.id); a.goal = pickGoal(a); a.best = 1e9; a.stuckT = 0; return; }
     // slide along whatever is in the way instead of pressing into it
     let sx = dx, sy = dy, sz = dz;
-    const cl0 = clear(a.x, a.y, a.z, g);
+    let cl0 = clear(a.x, a.y, a.z, g);
+    // look ahead along the heading: a fast fish reaches the wall before a purely local push can turn it, so the avoidance is also fed by what is a little way in front
+    { const la = Math.max(a.rad * 3, a.speed * 0.3), cp0 = Math.cos(a.pitch * D2R), ga: V3 = [0, 0, 0];
+      const ax = a.x + Math.cos(a.yaw * D2R) * cp0 * la, ay = a.y + Math.sin(a.pitch * D2R) * la, az = a.z - Math.sin(a.yaw * D2R) * cp0 * la;
+      let cla: number;
+      if (bottom) { cla = map.hardDist(ax, ay, az); const hn = map.hardNormal(ax, ay, az); ga[0] = hn[0]; ga[1] = 0; ga[2] = hn[2]; } // a bottom fish ignores the floor ahead of it
+      else cla = clear(ax, ay, az, ga);
+      if (cla < cl0 + 0.5 * la) { g[0] = ga[0]; g[1] = ga[1]; g[2] = ga[2]; cl0 = Math.min(cl0, cla + 0.4 * la); } }
     // the normal is low-passed (the raw one flips at edges and corners, which made fish shudder and lurch near things) and fades in with closeness
     const near = cl0 < a.rad * 4 && dist > 4 * a.rad ? 1 - Math.max(0, cl0 - a.rad) / (a.rad * 3) : 0, kn = Math.min(1, dt * 5);
     for (let k = 0; k < 3; k++) a.av[k] += (g[k] * near - a.av[k]) * kn;
     const aN = Math.hypot(a.av[0], a.av[1], a.av[2]);
+    // head-on to a wall (nothing left to slide along): pick one side and keep it for a second or so, so it does not dither left-right against the obstacle
+    a.sideT -= dt;
+    if (aN > 0.3) {
+      const dl = Math.hypot(sx, sy, sz) || 1, head = -(sx * a.av[0] + sy * a.av[1] + sz * a.av[2]) / (aN * dl);
+      if (head > 0.75) { if (a.sideT <= 0) { a.side = a.rnd() < 0.5 ? -1 : 1; a.sideT = 1.2; } sx += -a.av[2] / aN * a.side * dl * 1.3; sz += a.av[0] / aN * a.side * dl * 1.3; }
+    }
     if (aN > 0.02) { const into = -(sx * a.av[0] + sy * a.av[1] + sz * a.av[2]) / aN; if (into > 0) { sx += a.av[0] / aN * into * 1.1 * Math.min(1, aN * 1.5); sy += a.av[1] / aN * into * 1.1 * Math.min(1, aN * 1.5); sz += a.av[2] / aN * into * 1.1 * Math.min(1, aN * 1.5); } }
     if (bottom) sy = 0;
     // steer: turn mostly during a burst, hardly while gliding
@@ -140,7 +169,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const diff = angDiff(a.yaw, want);
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
     const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
-    const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min(c.v * peak * facing, dist * 4 + 20);
+    const closing = aN > 0.05 ? Math.max(0, Math.min(1, (cl0 - a.rad * 0.7) / (a.rad * 2.5))) : 1; // ease off when pointing at something close
+    const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min(c.v * peak * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
     a.speed = v;
     const wantP = bottom ? (c.phase === 'pause' ? 0 : a.sp.moveTilt) : Math.max(-35, Math.min(35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D));
     a.pitch += (wantP - a.pitch) * Math.min(1, dt * 4); a.roll += (0 - a.roll) * Math.min(1, dt * 4);
