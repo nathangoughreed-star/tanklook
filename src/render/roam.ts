@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { swimFieldFor } from './swimWorld';
 import { makeSwimSim } from '../scene/swimSim';
-import { bhActive } from '../behavior/params';
+import { bhActive, hiddenLayers } from '../behavior/params';
 import { makeMixedSim } from '../behavior/mixSim';
 import type { SwimmerSpec, SwimSim } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
@@ -16,6 +16,7 @@ import { ACT } from '../scene/swimTypes';
 import { flowAt, jetsKey, type FlowJet } from '../scene/flow';
 
 /** What build.ts leaves on a fish's card mesh so the viewer can roam it. */
+const HIDE = hiddenLayers();
 export interface RoamData { spec: SwimmerSpec; world: { S: TankSetup; T: Tank; rise?: (x: number, depth: number) => number } }
 interface Home { p: THREE.Vector3; q: THREE.Quaternion; sp?: THREE.Vector3 }
 const D2R = Math.PI / 180, _e = new THREE.Euler();
@@ -98,6 +99,7 @@ export class Roam {
         fanPecs(m, fan * 0.42 * (sp.hover?.pec ?? 0), Math.min(4.2, Math.max(2.2, 3.4 * Math.pow(60 / Math.max(20, sp.len), 0.25))), this.t, sp.id);
         m.userData.fanned = fan > 0.01;
       }
+      if (HIDE.length) m.children[0]?.children.forEach((c, i) => { c.visible = !HIDE.includes(i); }); // debug: ?hide=2,3
       m.updateMatrix(); m.updateMatrixWorld(true);
       const sh = m.userData.shadow as THREE.Object3D | undefined; // the contact shadow follows along the floor
       if (sh && h.sp) { sh.position.set(h.sp.x + p.x - h.p.x, h.sp.y, h.sp.z + p.z - h.p.z); sh.rotation.y = p.yaw * D2R; sh.updateMatrixWorld(true); }

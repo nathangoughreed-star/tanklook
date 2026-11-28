@@ -12,3 +12,7 @@ let override: boolean | null = null;
 export const bhActive = (): boolean => override ?? bhParams().on;
 export const setBhActive = (on: boolean | null) => { override = on; };
 if (typeof window !== 'undefined') (window as unknown as { __bhSet?: (on: boolean | null) => void }).__bhSet = setBhActive;
+
+/** Debug: `?hide=2,3` hides those layers (children of each fish's body group, numbered as in the console listing) on every fish, so a ghost can be traced to its layer by changing the URL only. */
+export const hiddenLayers = (search: string = typeof location === 'undefined' ? '' : location.search): number[] =>
+  (new URLSearchParams(search).get('hide') ?? '').split(',').map(t => t.trim()).filter(t => /^\d+$/.test(t)).map(Number);
