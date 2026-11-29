@@ -169,9 +169,9 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     // lumps and gnarls
     d -= Math.min(rl, 14) * look.gnarl * (noise3(x / NS, y / NS, z / NS, look.seed) - 0.5);
     // scooped hollows and pits on the thick parts (eroded pockets, the dark spots of the photos): a smooth ramp, no step
-    if (rl > 6) {
-      const pq = noise3(x / 7, y / 7, z / 7, look.seed + 31), pr = Math.min(1, (rl - 6) / 8), ph = Math.min(1, Math.max(0, (pq - 0.6) * 4.5));
-      d += ph * pr * (2.5 + 0.12 * Math.min(rl, 30));
+    if (rl > 9) {
+      const pq = noise3(x / 16, y / 16, z / 16, look.seed + 31), pr = Math.min(1, (rl - 9) / 10), ph = Math.min(1, Math.max(0, (pq - 0.72) * 5));  // few, broad, deeper pockets in the thickest parts
+      d += ph * pr * (3 + 0.25 * Math.min(rl, 30));
       if (full && ph > 0) hit.groove = Math.max(hit.groove, ph * pr * 0.9);
     }  // one noise scale per piece: a scale that varied with the radius warped the noise into cliffs
     // holes dug through the thick parts (and hollows where they open to the surface)
