@@ -142,6 +142,12 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
         // channels come and go (HS2: regular grooves read as machined): their depth follows a slow noise, so they fade out, deepen, stop
         const cv = Math.min(1, Math.max(0, (noise3(x / 11, y / 11, z / 11, look.seed + 21) - 0.28) * 2.6));
         di += dep * ch * cv;
+        // grain-aligned creases (HS2): thin cracks and ridges that run ALONG the limb (long in the limb's direction, short round it),
+        // two scales, so the surface reads as worn fibres and splits and not as bumps. cos / sin keep it continuous round the limb.
+        { const cx = Math.cos(ang) * rl, cy = Math.sin(ang) * rl, k0 = 0.5 + 0.5 * Math.min(1, rl / 12);
+          const g1 = 1 - Math.abs(2 * noise3(sl / 46, cx / 3.4, cy / 3.4, look.seed + 41) - 1), g2 = 1 - Math.abs(2 * noise3(sl / 17 + 5, cx / 1.7, cy / 1.7, look.seed + 43) - 1);
+          di += k0 * (1.6 * Math.pow(g1, 4) + 0.7 * Math.pow(g2, 4));
+          groove = Math.max(groove, k0 * 0.5 * Math.pow(g1, 6)); }
         // the colour takes a wider, softer version of the channel (a thin line aliases into dashes on the mesh grid)
         groove = (dep / rl) * (1 + rl / 22) * 2.2 * Math.pow(0.5 + 0.5 * Math.cos(s.nF * aw + s.ph), 1.6) * cv;
       }
@@ -168,14 +174,6 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     const rl = wr / ws;  // the blended radius (smooth; hit.r jumps between limbs)
     // lumps and gnarls
     d -= Math.min(rl, 14) * look.gnarl * (noise3(x / NS, y / NS, z / NS, look.seed) - 0.5);
-    // creased erosion (HS2): sharp ridges and cracks across the whole surface, two scales, stronger on thick limbs (the photos' surface
-    // is ridges and torn wood, not a smooth skin); crease = 1 - |2n - 1| peaks as a thin line, so it cuts narrow valleys between ridges
-    {
-      const c1 = 1 - Math.abs(2 * noise3(x / 9, y / 9, z / 9, look.seed + 41) - 1), c2 = 1 - Math.abs(2 * noise3(x / 4.5 + 7, y / 4.5, z / 4.5, look.seed + 43) - 1);
-      const amp = 0.5 + 0.5 * Math.min(1, rl / 14);
-      d += amp * (1.9 * Math.pow(c1, 3) + 0.9 * Math.pow(c2, 3));
-      if (full) hit.groove = Math.max(hit.groove, amp * 0.55 * Math.pow(c1, 5));
-    }
     // scooped hollows and pits on the thick parts (eroded pockets, the dark spots of the photos): a smooth ramp, no step
     if (rl > 9) {
       const pq = noise3(x / 16, y / 16, z / 16, look.seed + 31), pr = Math.min(1, (rl - 9) / 10), ph = Math.min(1, Math.max(0, (pq - 0.72) * 5));  // few, broad, deeper pockets in the thickest parts
