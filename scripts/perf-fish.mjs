@@ -4,6 +4,7 @@
 // Headless Edge / Chrome on the hardware GPU over the DevTools protocol (as scripts/perf-baseline.mjs). Per condition it
 // times viewer.draw() (CPU ms, GPU ms by timer query, draw calls) and the pieces inside it (roam / crawl / cling update,
 // renderer.render). Conditions are measured ALTERNATING frame by frame (house rule: sequential runs lie on a shared machine).
+// --q '?fx=-caustics' loads the page with that query (fx switches).
 // A condition is a page expression (variable v = the viewer) run before its frame. Prints a table, writes JSON to --out.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -40,11 +41,11 @@ const ev = async (expression, timeout = 600_000) => {
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value;
 };
 try {
-  await s('Page.navigate', { url: base });
+  await s('Page.navigate', { url: base + opt('q', '') });
   const scene = readFileSync(VIEW.endsWith('.json') ? VIEW : `src/examples/${VIEW}.json`, 'utf8');
   await ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(scene)}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
   for (let attempt = 0; attempt < 5; attempt++) { // the page sometimes comes up not drawing (panel state): reload until it draws
-    await s('Page.navigate', { url: base });
+    await s('Page.navigate', { url: base + opt('q', '') });
     for (let i = 0; i < 300; i++) { if (await ev('!!window.__gb && __gb.viewer.renderer.info.render.calls > 0')) break; await sleep(200); }
     for (let i = 0; i < 300; i++) { if (await ev('!__gb.viewer.reveal && !__gb.viewer.needsBuild')) break; await sleep(200); }
     for (let i = 0; i < 40; i++) { await ev("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); 1"); await sleep(500); if (await ev('__gb.viewer.renderer.domElement.width > 900')) break; } await sleep(2500);

@@ -1,0 +1,61 @@
+{
+ "view": "iwagumi",
+ "pairs": 25,
+ "fish": 20,
+ "canvas": [
+  1216,
+  752
+ ],
+ "out": {
+  "full": {
+   "cpu": 13.6,
+   "gpu": 19.07,
+   "roam": 0.5,
+   "crawl": 0.2,
+   "cling": 0.1,
+   "render": 10.8,
+   "calls": 778,
+   "tris": 1718494
+  },
+  "swim off": {
+   "cpu": 11.4,
+   "gpu": 19.41,
+   "roam": 0.1,
+   "crawl": 0,
+   "cling": 0,
+   "render": 10,
+   "calls": 778,
+   "tris": 1718494
+  },
+  "sway off": {
+   "cpu": 12.2,
+   "gpu": 19.41,
+   "roam": 0.4,
+   "crawl": 0.2,
+   "cling": 0.1,
+   "render": 10.1,
+   "calls": 778,
+   "tris": 1718494
+  },
+  "both off": {
+   "cpu": 12.9,
+   "gpu": 19.21,
+   "roam": 0.1,
+   "crawl": 0.1,
+   "cling": 0,
+   "render": 10.9,
+   "calls": 778,
+   "tris": 1718494
+  },
+  "fish hidden": {
+   "cpu": 8.1,
+   "gpu": 17.95,
+   "roam": 0.5,
+   "crawl": 0.2,
+   "cling": 0.1,
+   "render": 5.9,
+   "calls": 538,
+   "tris": 1373694
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "view": "planted",
+ "pairs": 25,
+ "fish": 31,
+ "canvas": [
+  1216,
+  752
+ ],
+ "out": {
+  "full": {
+   "cpu": 9.4,
+   "gpu": 22.53,
+   "roam": 0.6,
+   "crawl": 0.1,
+   "cling": 0,
+   "render": 8.3,
+   "calls": 722,
+   "tris": 2864432
+  },
+  "swim off": {
+   "cpu": 9.4,
+   "gpu": 22.67,
+   "roam": 0.2,
+   "crawl": 0,
+   "cling": 0,
+   "render": 8.5,
+   "calls": 722,
+   "tris": 2864432
+  },
+  "sway off": {
+   "cpu": 9.8,
+   "gpu": 22.56,
+   "roam": 0.5,
+   "crawl": 0.1,
+   "cling": 0.1,
+   "render": 8.6,
+   "calls": 722,
+   "tris": 2864432
+  },
+  "both off": {
+   "cpu": 9.2,
+   "gpu": 22.63,
+   "roam": 0.2,
+   "crawl": 0,
+   "cling": 0,
+   "render": 8.2,
+   "calls": 722,
+   "tris": 2864432
+  },
+  "fish hidden": {
+   "cpu": 4.4,
+   "gpu": 19.52,
+   "roam": 0.7,
+   "crawl": 0.1,
+   "cling": 0,
+   "render": 3,
+   "calls": 348,
+   "tris": 2336176
+  }
+ }
+}
