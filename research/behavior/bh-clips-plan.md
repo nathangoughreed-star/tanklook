@@ -92,8 +92,8 @@ To add per new clip: one end-pose test, one surface-legality test, one interrupt
 Files: `src/behavior/clip.ts` (`BURY`, `UNBURY`, `sampleKeys`), `src/behavior/undSim.ts` (`clipStep`, `buryStep`, `unburyStep`). Stills: `research/behavior/bh-clips-bury.jpg` (u = 0, 0.12, 0.25, 0.4, 0.6, 1) and `bh-clips-unbury.jpg` (u = 0, 0.2, 0.4, 0.6, 0.8, 1), review tank, camera at the front.
 
 What changed from draft 1:
-- Bury lasts 4.2 s (was 3.6): a head-down dig first (u 0 to 0.12, nose to -30 degrees, still near the surface, mouth working), then the dive to -40 degrees with the tail wriggling above the bed until u about 0.55, fully under at 0.6-0.75, then a turn up so only the head (about a quarter of the body) is out at -0.12 body lengths, pitch +28.
-- The exit is its own clip, forward (it used to be the entry backwards, tail-first): head pushes up and on 0.9 body lengths in 2.6 s, wave returns, ends lying on the bed.
+- Bury lasts 1.4 s and the exit 0.85 s (Nathan 2026-11-29: real ones bury "super quick"; was 4.2 / 2.6): a head-down dig first (u 0 to 0.12, nose to -30 degrees, still near the surface, mouth working), then the dive to -40 degrees with the tail wriggling above the bed until u about 0.55, fully under at 0.6-0.75, then a turn up so only the head (about a quarter of the body) is out at -0.12 body lengths, pitch +28.
+- The exit is its own clip, forward (it used to be the entry backwards, tail-first): head pushes up and on 0.9 body lengths in 0.85 s, wave returns, ends lying on the bed.
 - Mouth channel (`breath`) works during the dive.
 - `keepIn` runs during clips (the exit travel could pass through glass).
 - Dev scrub hook as described above.
