@@ -80,6 +80,8 @@ export interface SwimPose { x: number; y: number; z: number; yaw: number; pitch:
   bend?: number;
   /** R208 S3, eel-shaped swimmers (swim.ts): whole-body undulation strength 0..1, U / C curl and S shape (fractions of body length) and head dip (fraction of body length, head down). Absent = 0. */
   und?: number; curl?: number; ss?: number; dip?: number;
+  /** R208: 1 = the paired fins stay folded against the body whatever the tail strength (a kuhli lying on the bed); absent = 0. */
+  fold?: number;
   /** FB2: for a burst-and-coast species, which style it is in now: 0 pulse-glide, 1 slow steady cruise, 2 hover. Absent for every other fish. */
   sub?: number;
   /** FB2: gill / mouth breathing 0..1 of a bottom dweller sitting still (the shader swells the head); absent = 0. */

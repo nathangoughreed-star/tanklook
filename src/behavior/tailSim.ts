@@ -142,7 +142,9 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       const [tag, , kind0] = ent, kind = kind0 as RestKind;
       const far = (p: V3) => Math.hypot(p[0] - a.x, p[1] - a.y, p[2] - a.z) > 3 * a.rad;
       let cands: { p: V3; n: V3; place: Place | null }[];
-      if (tag === 'perch') cands = perch.map(q => ({ ...q, place: null }));
+      // a perch needs headroom for the whole body, fins included: a spot under an overhanging rock put the gudgeon in the notch with its dorsal in the rock above (Nathan 2026-11-28)
+      const roof = (q: { p: V3; n: V3 }) => { const need = 2 * a.tall + 14; for (let dy = 6; dy <= need; dy += 6) if (map.hardDist(q.p[0] + q.n[0] * dy, q.p[1] + q.n[1] * dy, q.p[2] + q.n[2] * dy) <= 1) return false; return true; };
+      if (tag === 'perch') cands = perch.filter(roof).map(q => ({ ...q, place: null }));
       else cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && (p.owner == null || p.owner === a.spec.id)).map(p => ({ p: p.p, n: p.n, place: p }));
       cands = cands.filter(c => far(c.p) && inRange(a, c.p) && !taken(a, c.p));
       if (!cands.length) continue;
@@ -207,10 +209,10 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     return Math.max(floor(a.x, a.z) + off, floor(a.x + hx, a.z + hz) + off - sp * 0.6 + Math.max(0, -sp) * 0.4, floor(a.x - hx, a.z - hz) + off + sp * 0.6 * (sp > 0 ? 1 : 0) - Math.max(0, sp) * 0.4);
   }
   /** Keep the WHOLE body out of glass, water line, rock, wood and caves: centre, snout and tail are each pushed clear (a long fish used to poke its nose through). */
-  function collide(a: Agent, dist: number) {
+  function collide(a: Agent, dist: number, tipKeep = a.rad * 0.9) {
     const half = a.spec.len * 0.42, cp = Math.cos(a.pitch * D2R), dx = Math.cos(a.yaw * D2R) * cp * half, dz = -Math.sin(a.yaw * D2R) * cp * half, dy = Math.sin(a.pitch * D2R) * half;
     for (let pass = 0; pass < 2; pass++) {
-      for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, a.rad * 0.9], [-1, a.rad * 0.9]] as [number, number][]) {
+      for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, tipKeep], [-1, tipKeep]] as [number, number][]) {
         const cl = clear(a.x + dx * k, a.y + dy * k, a.z + dz * k, g);
         if (cl < keep) { const push = Math.min(keep - cl, cl < 0 ? 12 : 3) * (pass === 0 ? 0.6 : 0.4); a.x += g[0] * push; a.y += g[1] * push * 0.6; a.z += g[2] * push; }
       }
@@ -235,7 +237,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       else if (fd < 47) a.y += (want - fd) * kc;
     }
     if (G.fkind === 'pick' && G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
-    collide(a, 0);
+    // resting ON something: the ends of the body lie along the surface (belly depth away), so they must not push the fish up off it (they used to keep a radius clear and held it a millimetre or two up)
+    collide(a, 0, G.kind === 'hover' ? a.rad * 0.9 : bellyOff(a) * 0.6);
   }
   /** Foraging on the bottom (cory): short creeping steps with the snout down in the sand, a pause with the head dipped, a turn now and then, kept within a couple of body lengths of the patch it eats. */
   function sift(a: Agent, dt: number) {

@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { swimFieldFor } from './swimWorld';
 import { makeSwimSim } from '../scene/swimSim';
-import { bhActive } from '../behavior/params';
+import { bhActive, hiddenLayers } from '../behavior/params';
 import { makeMixedSim } from '../behavior/mixSim';
 import type { SwimmerSpec, SwimSim } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
@@ -16,6 +16,7 @@ import { ACT } from '../scene/swimTypes';
 import { flowAt, jetsKey, type FlowJet } from '../scene/flow';
 
 /** What build.ts leaves on a fish's card mesh so the viewer can roam it. */
+const HIDE = hiddenLayers();
 export interface RoamData { spec: SwimmerSpec; world: { S: TankSetup; T: Tank; rise?: (x: number, depth: number) => number } }
 interface Home { p: THREE.Vector3; q: THREE.Quaternion; sp?: THREE.Vector3 }
 const D2R = Math.PI / 180, _e = new THREE.Euler();
@@ -95,14 +96,16 @@ export class Roam {
       let h = this.homes.get(m); if (!h) { h = { p: m.position.clone(), q: m.quaternion.clone(), sp: (m.userData.shadow as THREE.Object3D | undefined)?.position.clone() }; this.homes.set(m, h); }
       m.position.set(p.x, p.y, p.z); m.quaternion.setFromEuler(_e.set(p.roll * D2R, p.yaw * D2R, p.pitch * D2R, 'YXZ'));
       const sp = (m.userData.roam as RoamData).spec, fan = p.fan ?? 0;
-      m.userData.breath = p.breath ?? 0; m.userData.bend = p.bend ?? 0; m.userData.und = p.und ?? 0; m.userData.curl = p.curl ?? 0; m.userData.ss = p.ss ?? 0; m.userData.dip = p.dip ?? 0; m.userData.dig = p.dig ?? 0; m.userData.sub = p.sub; m.userData.fanA = fan; m.userData.calm = p.calm ?? 1; // the tail beat of this fish (swim.ts hookCalm)
+      m.userData.breath = p.breath ?? 0; m.userData.bend = p.bend ?? 0; m.userData.und = p.und ?? 0; m.userData.curl = p.curl ?? 0; m.userData.ss = p.ss ?? 0; m.userData.dip = p.dip ?? 0; m.userData.fold = p.fold ?? 0; m.userData.dig = p.dig ?? 0; m.userData.sub = p.sub; m.userData.fanA = fan; m.userData.calm = p.calm ?? 1; // the tail beat of this fish (swim.ts hookCalm)
       m.userData.beatT = ((m.userData.beatT as number | undefined) ?? this.t) + Math.min(Math.max(dt, 0), 0.2) * (p.beat ?? 1); // its own beat clock: quicker against a current, never a jump in phase
       if (fan > 0.01 || m.userData.fanned) { // fanning pectorals: about 2.5-4 Hz, wider for a small fish's quick sculling
         fanPecs(m, fan * 0.42 * (sp.hover?.pec ?? 0), Math.min(4.2, Math.max(2.2, 3.4 * Math.pow(60 / Math.max(20, sp.len), 0.25))), this.t, sp.id);
         m.userData.fanned = fan > 0.01;
       }
+      if (HIDE.length) m.children[0]?.children.forEach((c, i) => { c.visible = !HIDE.includes(i); }); // debug: ?hide=2,3
       m.updateMatrix(); m.updateMatrixWorld(true);
       const sh = m.userData.shadow as THREE.Object3D | undefined; // the contact shadow follows along the floor
+      if (sh) sh.visible = (p.dig ?? 0) < 1.5; // no shadow from a fish that is under the sand
       if (sh && h.sp) { sh.position.set(h.sp.x + p.x - h.p.x, h.sp.y, h.sp.z + p.z - h.p.z); sh.rotation.y = p.yaw * D2R; sh.updateMatrixWorld(true); }
       this.moved.add(m);
     }
@@ -110,8 +113,8 @@ export class Roam {
   private home() {
     for (const m of this.moved) {
       const h = this.homes.get(m); if (!h) continue;
-      m.position.copy(h.p); m.quaternion.copy(h.q); m.userData.calm = 1; m.userData.breath = 0; m.userData.bend = 0; m.userData.und = 0; m.userData.curl = 0; m.userData.ss = 0; m.userData.dip = 0; if (m.userData.fanned) { fanPecs(m, 0, 1, 0, 0); m.userData.fanned = false; } m.updateMatrix(); m.updateMatrixWorld(true);
-      const sh = m.userData.shadow as THREE.Object3D | undefined; if (sh && h.sp) { sh.position.copy(h.sp); sh.updateMatrixWorld(true); }
+      m.position.copy(h.p); m.quaternion.copy(h.q); m.userData.calm = 1; m.userData.breath = 0; m.userData.bend = 0; m.userData.und = 0; m.userData.curl = 0; m.userData.ss = 0; m.userData.dip = 0; m.userData.fold = 0; if (m.userData.fanned) { fanPecs(m, 0, 1, 0, 0); m.userData.fanned = false; } m.updateMatrix(); m.updateMatrixWorld(true);
+      const sh = m.userData.shadow as THREE.Object3D | undefined; if (sh) sh.visible = true; if (sh && h.sp) { sh.position.copy(h.sp); sh.updateMatrixWorld(true); }
     }
     this.moved.clear();
   }
