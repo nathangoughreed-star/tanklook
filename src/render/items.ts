@@ -25,6 +25,7 @@ import { CELL_N, NOISE_N, gritUniforms } from './gritTex';
 import { stoneCap } from './stonecap';
 import { genRock, isGenRock, shadeK } from './rockgen';
 import { WOOD_COLS, hsKey, hsv } from '../scene/hardgen';
+import { woodSolid } from './woodsdf';
 import type { HardStyle } from '../scene/types';
 
 type R = () => number;
@@ -171,51 +172,72 @@ function woodCols(variant: string, hs?: HardStyle): [string, string] {
   const opts = WOOD_COLS[variant] ?? WOOD_COLS.branch, c = opts[hs?.col != null && hs.col < opts.length ? hs.col : 0].c, k = shadeK(hs);
   return k === 1 ? c : [C(c[0]).multiplyScalar(k).getStyle(), C(c[1]).multiplyScalar(k).getStyle()] as [string, string];
 }
+/** How deeply each wood is eroded into channels (lane HS): root woods and spider most, smooth manzanita least. */
+const WOOD_FLUTE: Record<string, number> = { spider: 0.18, redmoor: 0.2, malaysian: 0.22, mopani: 0.14, manzanita: 0.1, branch: 0.18 };
+/** Lumpiness (fraction of the radius) and holes (0..1) of the solid woods (render/woodsdf.ts). */
+const WOOD_GNARL: Record<string, number> = { spider: 0.22, redmoor: 0.25, malaysian: 0.4, mopani: 0.3, manzanita: 0.08, branch: 0.18 };
+const WOOD_HOLES: Record<string, number> = { spider: 0.45, redmoor: 0.35, malaysian: 0.75, mopani: 0.55, manzanita: 0, branch: 0.3 };
 /** Limb radius at t: linear taper, a flared root on thick limbs, and the last 14% rounding off into a worn tip (no flat cut). */
 function tipRad(L: Limb, t: number) {
   const flare = L.r0 > 6 ? 1 + 0.3 * Math.pow(1 - t, 4) : 1, e = L.blunt || L.lattice ? 0 : Math.max(0, (t - 0.86) / 0.14);
   return (L.r0 + (L.r1 - L.r0) * t) * flare * (1 - 0.3 * e * e);
 }
 function limbGeo(r: R, rs: R, L: Limb, cols: [string, string], variant: string, s0: number) {
-  const curve = new THREE.CatmullRomCurve3(L.pts.map(p => V(...p))), len = curve.getLength(), TS = Math.max(L.r0 < 2 ? 4 : 8, Math.min(L.r0 < 2 ? 12 : 48, Math.round(len / Math.max(4, L.r0)))), RS = L.r0 > 6 ? 10 : L.r0 < 1.5 ? 5 : 7; // fine twigs (HG1): few segments
+  const curve = new THREE.CatmullRomCurve3(L.pts.map(p => V(...p))), len = curve.getLength(), TS = Math.max(L.r0 < 2 ? 4 : L.r0 > 6 ? 18 : 8, Math.min(L.r0 < 2 ? 12 : L.r0 > 6 ? 90 : 60, Math.round(len / Math.max(3, L.r0 * 0.55)))), RS = L.r0 > 6 ? 26 : L.r0 > 3 ? 16 : L.r0 < 1.5 ? 5 : 8; // fine twigs (HG1): few segments
   if (L.lattice) return latticeGeo(r, L, cols, s0, curve, len);
   const g = new THREE.TubeGeometry(curve, TS, 1, RS, false), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3(), knot = r() * 10;
   // knobbly wood (HG1): the radius swells and pinches along the limb, and the section goes oval, by the limb's knob
   const kb = L.knob ?? 0, ph = [r() * 6.28, r() * 6.28, r() * 6.28], fq = [0.9 + r() * 0.6, 2.1 + r(), 0.35 + r() * 0.3];
+  // eroded driftwood (lane HS, Nathan's photos 2026-11-28): the section is fluted by deep channels that spiral along the
+  // limb (tw, radians per mm), flattened, and dug out by a few hollows; groove[] keeps how deep each vertex sits, for colour
+  const FL = L.r0 < 2 ? 0 : (WOOD_FLUTE[variant] ?? 0.2) * Math.min(1, (L.r0 - 2) / 4), nF = 3 + Math.floor(r() * 3), tw = (r() < 0.5 ? -1 : 1) * (0.25 + r() * 0.5) / Math.max(4, L.r0 * 3);
+  const fph = [r() * 6.28, r() * 6.28], holes = L.r0 < 4 ? [] : Array.from({ length: Math.floor(r() * 3.2) }, () => ({ t: 0.12 + r() * 0.7, a: r() * 6.283, ds: L.r0 * (1.2 + r() * 1.6), d: 0.35 + r() * 0.25 }));
+  const groove = new Float32Array(p.count);
   for (let i = 0; i <= TS; i++) {
     const t = i / TS; curve.getPointAt(t, c);
     const u = t * len / Math.max(2, L.r0 * 2.2), lump = kb ? 1 + kb * (0.55 * Math.sin(u * fq[0] + ph[0]) + 0.3 * Math.sin(u * fq[1] + ph[1]) + 0.25 * Math.max(0, Math.sin(u * fq[2] + ph[2])) ** 4) : 1;
-    const rad = tipRad(L, t) * (1 + 0.1 * Math.sin(t * 19 + knot)) * lump;
-    for (let j = 0; j <= RS; j++) { const k = i * (RS + 1) + j, a = j / RS * 6.283; v.fromBufferAttribute(p, k).sub(c).multiplyScalar(rad * (1 + 0.07 * Math.sin(j * 2.3 + i * 0.7) + 0.3 * kb * Math.sin(2 * a + ph[2] + u * 0.2))).add(c); p.setXYZ(k, v.x, v.y, v.z); }
+    const rad = tipRad(L, t) * (1 + 0.1 * Math.sin(t * 19 + knot)) * lump, sl = t * len, flt = FL * (0.6 + 0.4 * Math.sin(sl * 0.02 + fph[1]));
+    for (let j = 0; j <= RS; j++) {
+      const k = i * (RS + 1) + j, a = j / RS * 6.283, at = a + tw * sl;
+      // channels: narrow, sharp-bottomed grooves between broad rounded ridges (two sets, so they split and merge)
+      const ch = Math.max(Math.pow(0.5 + 0.5 * Math.cos(nF * at + fph[0]), 6), 0.6 * Math.pow(0.5 + 0.5 * Math.cos((nF + 2) * at + fph[1] + sl * 0.01), 10));
+      let hol = 0;
+      for (const h of holes) { const ds = (sl - h.t * len) / h.ds, da = Math.atan2(Math.sin(a - h.a), Math.cos(a - h.a)) / 0.55; hol = Math.max(hol, h.d * Math.exp(-(ds * ds + da * da) * 2)); }
+      const dep = flt * ch + hol;
+      groove[k] = Math.min(1, dep * 2.2);
+      v.fromBufferAttribute(p, k).sub(c).multiplyScalar(rad * (1 - dep) * (1 + 0.07 * Math.sin(j * 2.3 + i * 0.7) + (0.3 * kb + 0.5 * FL) * Math.sin(2 * a + ph[2] + u * 0.2))).add(c); p.setXYZ(k, v.x, v.y, v.z);
+    }
   }
   g.computeVertexNormals();
   const ga = new Float32Array(p.count * 4);
-  for (let i = 0; i <= TS; i++) for (let j = 0; j <= RS; j++) ga.set([s0 + i / TS * len, j / RS * Math.PI * 2, L.r0 + (L.r1 - L.r0) * i / TS, 6], (i * (RS + 1) + j) * 4);
+  for (let i = 0; i <= TS; i++) for (let j = 0; j <= RS; j++) ga.set([s0 + i / TS * len, j / RS * Math.PI * 2 + tw * i / TS * len, L.r0 + (L.r1 - L.r0) * i / TS, 6], (i * (RS + 1) + j) * 4);
   g.setAttribute('aGrit', new THREE.BufferAttribute(ga, 4));
   const base = C(cols[L.tone]), light = C(cols[1]), patch = waves(r, 4);
+  const deep = base.clone().multiplyScalar(0.42).lerp(C('#3a1608'), 0.25);
   paint(g, (q, i) => {
-    const j = i % (RS + 1), grain = 1 + 0.16 * Math.sin(j * 2.9 + knot) + 0.06 * Math.sin(i * 0.37);
-    if (variant === 'mopani' || variant === 'malaysian') return base.clone().lerp(light, Math.min(1, Math.max(0, patch(q.clone().multiplyScalar(0.025)) * 2.6 + (variant === 'malaysian' ? -0.5 : 0.1)))).multiplyScalar(grain); // two-tone
-    return shade(base, grain);
+    const j = i % (RS + 1), grain = 1 + 0.08 * Math.sin(j * 2.9 + knot) + 0.06 * Math.sin(i * 0.37), gv = groove[i] ?? 0;
+    const two = variant === 'mopani' || variant === 'malaysian' ? Math.min(1, Math.max(0, patch(q.clone().multiplyScalar(0.025)) * 2.6 + (variant === 'malaysian' ? -0.5 : 0.1))) : Math.max(0, 0.35 - gv) * 0.9 * Math.max(0, patch(q.clone().multiplyScalar(0.03)) + 0.3);
+    return base.clone().lerp(light, two).lerp(deep, Math.min(0.85, gv * 0.9)).multiplyScalar(grain);
   });
   const parts = [clean(g, true)];
   const up0 = V(0, 1, 0);
   // the two ends: a broken-off, splintered cut in end grain (a smooth sphere read as a bulb)
   for (const t of [0, 1] as const) {
-    const rad = tipRad(L, t), h = rad * 0.3, c0 = curve.getPointAt(t), tan = curve.getTangentAt(t).multiplyScalar(t ? 1 : -1);
-    const e = new THREE.CylinderGeometry(rad * 0.82, rad * 1.01, h, RS, 1).translate(0, h / 2, 0), ep = e.attributes.position, en = e.attributes.normal, ea = new Float32Array(ep.count * 4);
+    const torn = !(L.blunt && t === 0), rad = tipRad(L, t), h = rad * (torn ? 0.45 : 0.3), c0 = curve.getPointAt(t), tan = curve.getTangentAt(t).multiplyScalar(t ? 1 : -1);
+    const e = new THREE.CylinderGeometry(rad * 0.82, rad * 1.01, h, RS, 1).translate(0, h / 2, 0), ep = e.attributes.position, ea = new Float32Array(ep.count * 4);
     const ph = knot + t * 4;
     for (let i = 0; i < ep.count; i++) {
       const x = ep.getX(i), y = ep.getY(i), z = ep.getZ(i), top = y > h * 0.99, a = Math.atan2(z, x);
-      if (top) { // splintered rim: ragged height and radius by angle, the middle of the cut dished slightly
-        const k = 0.5 + 0.5 * Math.sin(a * 3 + ph) * Math.sin(a * 5 + ph * 2), dish = Math.hypot(x, z) < 1e-6 ? -0.25 * h : 0;
-        ep.setXYZ(i, x * (0.9 + 0.2 * Math.sin(a * 4 + ph)), y + h * (0.9 * k) + dish, z * (0.9 + 0.2 * Math.sin(a * 4 + ph)));
+      if (top) { // splintered rim: ragged height and radius by angle, the middle of the cut dished slightly; torn ends spike
+        const k = 0.5 + 0.5 * Math.sin(a * 3 + ph) * Math.sin(a * 5 + ph * 2), sp = torn ? Math.pow(Math.max(0, Math.sin(a * 9 + ph) * Math.sin(a * 4 + ph * 3)), 0.8) : 0;
+        const dish = Math.hypot(x, z) < 1e-6 ? (torn ? -0.6 : -0.25) * h : 0, rk = torn ? 0.75 + 0.25 * sp : 0.9 + 0.2 * Math.sin(a * 4 + ph);
+        ep.setXYZ(i, x * rk, y + h * (0.9 * k + 1.3 * sp) + dish, z * rk);
       }
-      ea.set(en.getY(i) > 0.9 ? [x, z, 0, 9] : [s0 + 300 + y, a + Math.PI, rad, 6], i * 4);
+      ea.set([s0 + 300 + y * 3, a + Math.PI, rad, 6], i * 4);  // end grain as plain grain: the sawn rings (kind 9) read as a cut log
     }
     e.setAttribute('aGrit', new THREE.BufferAttribute(ea, 4));
     e.computeVertexNormals();
-    paint(e, q => shade(base, q.y > h * 0.99 ? 0.85 : 1));
+    paint(e, q => q.y > h * 0.99 && torn ? base.clone().lerp(light, 0.35) : shade(base, q.y > h * 0.99 ? 0.85 : 1));
     e.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up0, tan)).translate(c0.x, c0.y, c0.z);
     parts.push(clean(e, true));
   }
@@ -225,14 +247,18 @@ function limbGeo(r: R, rs: R, L: Limb, cols: [string, string], variant: string, 
     const t = 0.15 + rs() * 0.6, c0 = curve.getPointAt(t), tan = curve.getTangentAt(t), rad = L.r0 + (L.r1 - L.r0) * t;
     const b1 = tan.clone().cross(Math.abs(tan.y) < 0.9 ? up : V(1, 0, 0)).normalize(), b2 = tan.clone().cross(b1), a = rs() * Math.PI * 2;
     const dir = b1.multiplyScalar(Math.cos(a)).add(b2.multiplyScalar(Math.sin(a))).addScaledVector(tan, rs() * 0.8).normalize();
-    const sr = rad * (0.35 + rs() * 0.2), sl = rad * (1.5 + rs() * 0.9), st = new THREE.CylinderGeometry(sr * 0.8, sr, sl, Math.max(6, RS - 2), 1).translate(0, sl / 2, 0);
-    const sp = st.attributes.position, sn = st.attributes.normal, sa = new Float32Array(sp.count * 4), off = s0 + 500 + k * 97;
+    const sr = rad * (0.35 + rs() * 0.2), sl = rad * (1.5 + rs() * 0.9), st = new THREE.CylinderGeometry(sr * 0.8, sr * 1.25, sl, Math.max(8, Math.min(16, RS)), 1).translate(0, sl / 2, 0);
+    const sp = st.attributes.position, sa = new Float32Array(sp.count * 4), off = s0 + 500 + k * 97, sph = rs() * 6.28;
     for (let i = 0; i < sp.count; i++) {
-      const x = sp.getX(i), y = sp.getY(i), z = sp.getZ(i);
-      sa.set(sn.getY(i) > 0.9 ? [x, z, 0, 9] : [off + y, Math.atan2(z, x) + Math.PI, sr, 6], i * 4);
+      const x = sp.getX(i), y = sp.getY(i), z = sp.getZ(i), a = Math.atan2(z, x);
+      if (y > sl - 0.01) { // torn off: spiky splinters, the middle sunk
+        const spk = Math.pow(Math.max(0, Math.sin(a * 7 + sph) * Math.sin(a * 3 + sph * 2)), 0.8), mid = Math.hypot(x, z) < 1e-6;
+        sp.setXYZ(i, x * (0.7 + 0.3 * spk), y + sr * (mid ? -0.4 : 0.9 * spk), z * (0.7 + 0.3 * spk));
+      }
+      sa.set([off + y * 3, a + Math.PI, sr, 6], i * 4);
     }
-    st.setAttribute('aGrit', new THREE.BufferAttribute(sa, 4));
-    paint(st, q => shade(base, q.y > sl - 0.01 ? 0.8 : 1));
+    st.setAttribute('aGrit', new THREE.BufferAttribute(sa, 4)); st.computeVertexNormals();
+    paint(st, q => q.y > sl * 0.95 ? base.clone().lerp(light, 0.35) : shade(base, 1));
     st.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, dir)).translate(c0.x, c0.y, c0.z);
     parts.push(clean(st, true));
   }
@@ -240,8 +266,12 @@ function limbGeo(r: R, rs: R, L: Limb, cols: [string, string], variant: string, 
 }
 function woodShape(variant: string, seed: number, size: number, hs?: HardStyle) {
   if (variant in SHELLS) return shellShape(variant, seed, size);
-  const r = rng(seed * 13 + 5), rs = rng(seed * 29 + 1), o = gritOffset(seed)[0], cols = woodCols(variant, hs);
-  return mergeGeometries(woodLimbs(variant, seed, size, hs).map((L, i) => limbGeo(r, rs, L, cols, variant, o + i * 977)))!;
+  const r = rng(seed * 13 + 5), rs = rng(seed * 29 + 1), o = gritOffset(seed)[0], cols = woodCols(variant, hs), limbs = woodLimbs(variant, seed, size, hs);
+  // the thick parts as one blended, eroded solid (lane HS, render/woodsdf.ts); what is too thin for its grid stays tubes
+  const base = C(cols[0]), solid = woodSolid(limbs, tipRad, { flute: WOOD_FLUTE[variant] ?? 0.2, gnarl: (WOOD_GNARL[variant] ?? 0.2) * (0.5 + hsv(hs, 'gnarl')), holes: (WOOD_HOLES[variant] ?? 0.3) * 2 * hsv(hs, 'holes'), seed,
+    base, light: C(cols[1]).lerp(C('#ecc9a2'), 0.3), deep: base.clone().multiplyScalar(0.45).lerp(C('#3c180c'), 0.45), s0: o });
+  const tubes = solid.rest.map((L, i) => limbGeo(r, rs, L, cols, variant, o + 50000 + i * 977));
+  return mergeGeometries(solid.geo ? [solid.geo, ...tubes] : tubes)!;
 }
 /** Cholla (HG1): a hollow tube, outer and inner wall, cut through by a staggered lattice of oval holes (the limb's knob
  *  carries the Holes setting), its ends open. */
@@ -478,6 +508,7 @@ function caveShape(variant: string, seed: number, size: number) {
 /** Fragment code: gritK() = how much darker or lighter this pixel of a solid is, from vGrit (see grit()). Detail finer than
  *  about a pixel fades out (px = mm per pixel), so distant pieces do not shimmer. */
 const GRIT = `varying vec4 vGrit;
+float gHt = 0.0;  // gritK's height field (mm), for gritN
 uniform mediump sampler3D gNoiseT;
 uniform mediump sampler3D gCellT;
 // random numbers from the baked tables (render/gritTex.ts), not hashed here: the D3D compiler inlines every hash, which
@@ -501,13 +532,22 @@ float gFade(float f, float px) { return 1.0 - smoothstep(0.4, 0.9, px * f); }
 const mat3 gR = mat3(0.0, 0.8, 0.6, -0.8, 0.36, -0.48, -0.6, -0.48, 0.64);
 // a line where e < w, antialiased, thinning out (instead of shimmering) once it is under a pixel wide
 float gLine(float e, float w) { float fw = fwidth(e) + 1e-4; return (1.0 - smoothstep(max(w - fw, 0.0), w + fw, e)) * min(1.0, 2.0 * w / fw); }
+// a groove's depth profile where e < w (relief): fades out once it is under ~3 pixels wide, where its slope would
+// only step along the line in 2 x 2 pixel blocks (a dotted line)
+float gGroove(float e, float w) { return (1.0 - smoothstep(0.0, w, e)) * clamp(w / (3.0 * fwidth(e) + 1e-4) - 0.5, 0.0, 1.0); }
 float gStone(vec3 p, float px, float rough, float cracks) {
-  float k = 1.0 + (gF(p * 0.4) - 0.5) * 0.24 * gFade(0.4, px) + (gF(p * 0.07 + 3.0) - 0.5) * 0.2;
-  k *= 1.0 - 0.45 * rough * smoothstep(0.66, 0.76, gN(p * 0.5 + 5.0)) * gFade(0.5, px);  // pits
-  k *= 1.0 - 0.3 * rough * smoothstep(0.7, 0.8, gN(p * 0.18 + 2.0));                         // bigger pocks
+  float fine = (gF(p * 0.4) - 0.5) * gFade(0.4, px), broad = gF(p * 0.07 + 3.0) - 0.5;
+  float nP = gN(p * 0.5 + 5.0), nK = gN(p * 0.18 + 2.0);
+  float pit = smoothstep(0.64, 0.8, nP) * gFade(0.5, px), pock = smoothstep(0.68, 0.84, nK);
+  float pockH = smoothstep(0.6, 0.9, nK);  // relief: the pit noises themselves, unthresholded (thresholded spots embossed into stamped rims)
+  float rd = 1.0 - abs(gN(p * 0.055 + 17.0) * 2.0 - 1.0);  // mid relief (lane HS): ridges and hollows ~1/2 in across
+  float k = 1.0 + fine * 0.24 + broad * 0.2 + (rd - 0.5) * 0.1;
+  k *= 1.0 - 0.45 * rough * pit;  // pits
+  k *= 1.0 - 0.3 * rough * pock;  // bigger pocks
   vec3 q = p * 0.026 + 0.7 * vec3(gN(p * 0.07), gN(p * 0.07 + 3.1), gN(p * 0.07 + 7.7));
   float e = gEdge(q), m = smoothstep(0.5, 0.68, gN(p * 0.02 + 13.0)) * smoothstep(0.3, 0.55, gN(p * 0.06 + 21.0)) * cracks, c = gLine(e, 0.03) * m;
   float lip = (1.0 - smoothstep(0.03, 0.1, e)) * m * gFade(0.12, px);
+  gHt = 0.12 * fine + 3.0 * broad + 2.4 * (rd - 0.5) * (0.6 + 0.4 * rough) - rough * (1.4 * (nK - 0.5) + 0.5 * (nP - 0.5) * gFade(0.5, px) + 0.5 * pockH * pockH) - 1.2 * gGroove(e, 0.05) * m;
   return k * (1.0 + 0.1 * lip * (1.0 - c)) * (1.0 - 0.62 * c);
 }
 float gWood(vec3 g) {
@@ -527,16 +567,21 @@ float gWood(vec3 g) {
   }
   float t2 = th + warp;
   vec3 c = vec3(s, r * cos(t2), r * sin(t2));
-  float k = 1.0 + (gN(vec3(s * 0.03, c.y * 0.45, c.z * 0.45)) - 0.5) * 0.32 * gFade(0.4, px)  // fine grain streaks
-              + (gF(vec3(s * 0.006, c.y * 0.15, c.z * 0.15)) - 0.5) * 0.22;                   // weathered patches
+  float st = (gN(vec3(s * 0.02, c.y * 0.28, c.z * 0.28)) - 0.5) * gFade(0.3, px), wx = gF(vec3(s * 0.006, c.y * 0.15, c.z * 0.15)) - 0.5;
+  float gr = gN(vec3(s * 0.012, c.y * 0.18, c.z * 0.18) + 23.0) - 0.5;  // relief only (lane HS): soft ridges along the grain
+  float k = 1.0 + st * 0.2    // grain streaks
+              + wx * 0.22;    // weathered patches
   float e = abs(gN(vec3(s * 0.009, c.y * 0.28, c.z * 0.28) + 5.0) * 2.0 - 1.0);             // splits along the grain
   float m = smoothstep(0.45, 0.65, gN(vec3(s * 0.011, c.y * 0.05, c.z * 0.05) + 9.0));
   k *= 1.0 - 0.6 * gLine(e, 0.045) * m;
-  return k * (1.0 - 0.22 * ring - 0.5 * core);
+  float fib = abs(gN(vec3(s * 0.01, c.y * 0.32, c.z * 0.32) + 41.0) * 2.0 - 1.0) * (0.4 + 0.9 * gN(vec3(s * 0.004, c.y * 0.06, c.z * 0.06) + 7.0));  // fibres: sharp-bottomed grooves between rounded ridges
+  gHt = 0.25 * st + 1.6 * wx + 2.4 * gr * gFade(0.15, px) + 0.9 * (fib - 0.5) * gFade(0.3, px) - 0.9 * gGroove(e, 0.07) * m + 0.9 * core - 0.25 * ring;
+  return k * (1.0 - 0.22 * ring - 0.5 * core) * clamp(1.0 + 0.1 * gHt, 0.72, 1.2);  // grooves of the relief darker, ridges lighter (lane HS)
 }
 float gritK() {
-  int t = int(vGrit.w + 0.5); vec3 p = vGrit.xyz; float px = length(fwidth(p)), k = 1.0; vec3 q = gR * p;
+  int t = int(vGrit.w + 0.5); vec3 p = vGrit.xyz; float px = length(fwidth(p)), k = 1.0; vec3 q = gR * p; gHt = 0.0;
   float tx = vGrit.w - float(t);  // the piece's Texture setting (HG1): -0.4 smooth .. 0 its own .. 0.4 rough
+  if (t == 15) { p = vec3(p.x, atan(p.z, p.y), length(p.yz)); t = 6; }  // solid wood (woodsdf.ts): (along, u, v) round the limb
   // stones 1-5 share ONE gStone call (roughness and cracks picked first): the D3D compiler inlines each call site, and
   // five copies of its crack search made this program take 10-22 s to link on a first visit (lane E1 / EF1)
   if ((t >= 1 && t <= 5) || t == 13 || t == 14) {
@@ -552,6 +597,7 @@ float gritK() {
     if (tx > 0.0) {  // bark: furrows along the grain, deeper the rougher
       float s = p.x, th = p.y, rr = max(p.z, 0.5), e = abs(gN(vec3(s * 0.025, rr * cos(th) * 0.5, rr * sin(th) * 0.5) + 31.0) * 2.0 - 1.0);
       k *= 1.0 - 1.6 * tx * gLine(e, 0.16) * gFade(0.5, px);
+      gHt -= 3.0 * tx * gGroove(e, 0.2) * gFade(0.5, px);
     }
   }
   else if (t == 7) k = (1.0 + (gF(q * 0.4) - 0.5) * 0.34 * gFade(0.4, px) + (gF(q * 0.05) - 0.5) * 0.3   // clay grain and firing blotches
@@ -563,7 +609,22 @@ float gritK() {
   else if (t == 11) k = (1.0 + (gF(q * 0.08) - 0.5) * 0.2 + (gN(q * 0.45) - 0.5) * 0.18 * gFade(0.45, px))   // hard coral: mottling, corallite cups
                    * (1.0 - 0.3 * smoothstep(0.6, 0.72, gN(q * 0.7 + 3.0)) * gFade(0.7, px));
   else if (t == 12) k = 1.0 + (gF(q * 0.06) - 0.5) * 0.18 + 0.22 * smoothstep(0.55, 0.7, gN(q * 0.6 + 5.0)) * gFade(0.6, px); // soft: pale polyp fuzz
+  // relief (lane HS): the same detail as a height field in mm, darker = deeper (pits, cracks, bark furrows, grain);
+  // gritN bends the lighting normal by its slope, so the key light picks the detail out instead of it being paint only
+  bool own = (t >= 1 && t <= 6) || t == 13 || t == 14;  // stones and wood set gHt themselves
+  if (!own) gHt = t == 9 ? 0.0 : (k - 1.0) * (t == 7 ? 0.6 : t >= 11 ? 0.8 : 1.0);
+  gHt *= 1.0 + 1.5 * tx;
   return k;
+}
+// the normal n bent by the slope of gHt across the screen (Mikkelsen's bump mapping from derivatives, no tangents
+// needed); P = the world position in mm. Slopes are capped so sub-pixel noise cannot flip a facet.
+vec3 gritN(vec3 n, vec3 P) {
+  vec3 dx = dFdx(P), dy = dFdy(P), r1 = cross(dy, n), r2 = cross(n, dx);
+  float det = dot(dx, r1), hx = dFdx(gHt), hy = dFdy(gHt);
+  vec3 g = sign(det) * (hx * r1 + hy * r2);
+  float ad = abs(det), gl = length(g);
+  if (gl > 1.4 * ad) g *= 1.4 * ad / gl;
+  return normalize(ad * n - g);
 }
 `;
 
