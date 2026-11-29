@@ -57,6 +57,7 @@
   "dartfrog": {"v":3,"hash":"004509cc","build":297,"date":"2026-10-14"},
   "demasoni": {"v":2,"hash":"8d4e4800","build":1362,"date":"2026-10-27"},
   "discus": {"v":6,"hash":"7d2906c9","build":1367,"date":"2026-10-27"},
+  "domino": {"v":1,"hash":"6d510d54","build":3102,"date":"2026-11-28"},
   "dwarfgourami": {"v":5,"hash":"240dff71","build":1367,"date":"2026-10-27"},
   "dwarfgourami~f": {"v":5,"hash":"af0a99aa","build":1367,"date":"2026-10-27"},
   "dwarfpencil": {"v":2,"hash":"ae6db8e4","build":1166,"date":"2026-10-22"},
@@ -79,6 +80,7 @@
   "firenewt": {"v":3,"hash":"d428da21","build":297,"date":"2026-10-14"},
   "firetoad": {"v":3,"hash":"18e5e059","build":297,"date":"2026-10-14"},
   "flameangel": {"v":3,"hash":"4a5192f8","build":2391,"date":"2026-11-19"},
+  "flamehawk": {"v":1,"hash":"c7741516","build":3102,"date":"2026-11-28"},
   "foxface": {"v":2,"hash":"4924527a","build":2390,"date":"2026-11-19"},
   "gbr": {"v":3,"hash":"ff711adb","build":1362,"date":"2026-10-27"},
   "gbr~f": {"v":3,"hash":"17112d28","build":1362,"date":"2026-10-27"},
@@ -210,6 +212,10 @@
   "boxfish": {"v":0,"hash":"","build":3101,"date":"2026-11-28"},
   "elephantnose": {"v":0,"hash":"","build":3101,"date":"2026-11-28"},
   "bicolorblenny": {"v":0,"hash":"","build":3101,"date":"2026-11-28"},
-  "arowana": {"v":0,"hash":"","build":3101,"date":"2026-11-28"}
+  "arowana": {"v":0,"hash":"","build":3101,"date":"2026-11-28"},
+  "copperband": {"v":1,"hash":"9728ef02","build":3281,"date":"2026-11-28"},
+  "snowflakemoray": {"v":1,"hash":"6964cf35","build":3281,"date":"2026-11-28"},
+  "nasotang": {"v":1,"hash":"5a4ccb01","build":3281,"date":"2026-11-28"},
+  "powderbluetang": {"v":1,"hash":"ef8cc289","build":3281,"date":"2026-11-28"}
  }
 }

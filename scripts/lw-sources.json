@@ -647,6 +647,42 @@
   "b": 3.0,
   "src": "fishbase-bayes"
  },
+ "domino": {
+  "a": 0.03467,
+  "b": 2.93,
+  "src": "fishbase-bayes",
+  "note": "FishBase Bayesian estimate (TL cm) for the species' body-shape group; no species length-weight rows were found (R202)"
+ },
+ "flamehawk": {
+  "a": 0.01585,
+  "b": 3.05,
+  "src": "fishbase-bayes",
+  "note": "FishBase Bayesian estimate (TL cm) from subfamily and body-shape data; no species length-weight rows exist (R202)"
+ },
+ "copperband": {
+  "a": 0.01148,
+  "b": 3.09,
+  "src": "fishbase-bayes",
+  "note": "FishBase Bayesian estimate (TL cm) from subfamily and body-shape data; no measured rows (R202)"
+ },
+ "snowflakemoray": {
+  "a": 0.00033,
+  "b": 3.32,
+  "src": "fishbase-bayes",
+  "note": "FishBase Bayesian estimate (TL cm); no measured length-weight rows were seen (R202)"
+ },
+ "nasotang": {
+  "a": 0.018,
+  "b": 2.981,
+  "src": "fishbase",
+  "note": "FishBase row 10 of 13 for Naso elegans (TL cm, n 79, unsexed); the eight TL rows average 1604 g at 46 cm against 1640 g here (R202)"
+ },
+ "powderbluetang": {
+  "a": 0.02042,
+  "b": 2.94,
+  "src": "fishbase-bayes",
+  "note": "FishBase Bayesian estimate (TL cm); the species has no length-weight rows (R202)"
+ },
  "pajamacardinal": {
   "a": 0.02188,
   "b": 3.09,

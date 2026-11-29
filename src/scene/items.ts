@@ -1489,7 +1489,25 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
  * Set by the renderer (it has the pieces' real shapes): drops each raised coral onto the actual top of the rock under
  * it. The layouts only guess a rock's top from its box, which left corals floating over a tipped or lumpy rock.
  */
-export const seatHook: { corals?: (S: TankSetup) => void; epiphytes?: (S: TankSetup) => number } = {};
+export const seatHook: { corals?: (S: TankSetup) => void; epiphytes?: (S: TankSetup) => number; hardscape?: (S: TankSetup, hold?: Set<number>) => void } = {};
+
+/** Pieces held by the pointer mid-drag (they float with the pointer; they drop on release). Set by interact/pointer.ts. */
+export const heldItems = new Set<number>();
+const lastRest = new WeakMap<TankSetup, string>();
+/**
+ * HS-DROP (Nathan 2026-11-28: "They have to lay on something"): after an edit that moved, resized or removed hardscape or
+ * reshaped the ground, every raised piece with nothing under it drops straight down onto the piece or ground below
+ * (render/items.ts seatHardscape). Runs before keepCoralsSeated so the corals follow.
+ */
+export function keepHardscapeSeated(t: TankSetup) {
+  if (!seatHook.hardscape || !t.items.some(it => isSolid(it) && it.lift > 2)) { lastRest.set(t, supportSig(t)); return; }
+  const sig = supportSig(t), prev = lastRest.get(t);
+  if (prev !== sig) seatHook.hardscape(t, heldItems); // a tank seen for the first time too: a floating piece is wrong in any scene
+  const now = supportSig(t);
+  if (now !== sig) seatHook.corals?.(t); // something fell: its corals come down with it (even where keepCoralsSeated has not seen the tank yet)
+  lastRest.set(t, now);
+}
+const isSolid = (it: Item) => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial';
 
 /** What a coral rests on: the hardscape pieces' poses and the ground's shape (a coral is not part of it). */
 const supportSig = (t: TankSetup) => t.items.filter(it => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial').map(it => [it.id, it.variant, it.seed, it.hs ? JSON.stringify(it.hs) : '', it.x, it.depth, it.size, it.lift, it.pitch ?? 0, it.tilt ?? 0, it.yaw].join()).join('|')

@@ -19,11 +19,13 @@ import { blendOrder } from '../scene/blend';
 import { litterMeshes, type GroundAt } from './scatter';
 import { patchHighlight, patchMeshes, patchSel } from './brushmesh';
 import { applyGrainUV, woodTexture, type Grain } from './woodGrain';
+import { floorTexture, setWorldUV, wallTexture } from './roomTex';
 import { addProductStand, sheenQuad } from './standModel';
 import { hoodOf } from '../data/hoods';
 import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
 import { FX } from './fx';
+import { roomContact } from './roomLight';
 import { glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
 import { snailAspect } from '../art/snails';
 import { fishTL, getSpecies, leafUp, needsWater, speciesOf, type Species } from '../data/species';
@@ -980,9 +982,23 @@ function addFloor(sc: THREE.Scene, S: TankSetup, T: Tank) {
   if (!S.stand.show && !S.wall.show && !S.person.show) return;
   // 120 m across so zoomed all the way out (eye stepped back, lane V) its edge never shows; scaled, not resized,
   // because render/ar.ts finds the floor by its 8000 geometry width
-  const f = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), basic(0xb3aca1));
+  const fg = new THREE.PlaneGeometry(8000, 8000), ft = FX.roomtex ? floorTexture() : null; // RR3 (fx roomtex): wood / carpet / tile, world-space UVs
+  if (ft) setWorldUV(fg, ft, ROOM_SPAN / 8000);
+  const f = new THREE.Mesh(fg, ft ? basic(0xffffff, { map: ft }) : basic(0xb3aca1));
   f.scale.setScalar(ROOM_SPAN / 8000); f.rotation.x = -Math.PI / 2; f.position.set(T.L / 2, floorY(T, S.render, S.stand) - 0.5, -T.D / 2);
   f.userData.room = true; sc.add(f);
+}
+
+/** RR2 (fx roomcontact, render/roomLight.ts): the room's contact shadows, fitted to the stand just built (scene children from `n0` tagged stand). */
+function addRoomContact(sc: THREE.Scene, S: TankSetup, T: Tank, n0: number) {
+  const box = new THREE.Box3();
+  for (const o of sc.children.slice(n0)) if (o.userData.stand) box.expandByObject(o);
+  const wp = wallPlane(S, T), m = roomContact({
+    stand: S.stand.show && !box.isEmpty() ? box : null, L: T.L, D: T.D, y0: tankUnderside(T, S.render), y1: T.H + (S.lid === 'hood' ? HOOD_H : RIM_H),
+    floorY: floorY(T, S.render, S.stand), floor: S.stand.show || S.wall.show || S.person.show,
+    wall: S.wall.show ? { side: S.wall.side as 'back' | 'left' | 'right' | 'corner', back: wp.back, left: wp.left, right: wp.right } : null,
+  });
+  if (m) sc.add(m);
 }
 
 /** Room wall behind the tank, against a short end (peninsula), or two walls in a corner. One-sided, so it vanishes when viewed from behind. */
@@ -992,7 +1008,8 @@ function addWall(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const ROOM_H = ceilingH(S.wall), SPAN = ROOM_SPAN, SKIRT_H = 90, SKIRT_D = Math.max(1, Math.min(14, wallGap(S))); // a skirting board thinner than the gap
   const g = new THREE.Group();
   const panel = (w: THREE.Group, off: number) => { // off: shift along the wall (a corner wall starts at the corner)
-    const wall = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, ROOM_H), basic(S.wall.color, { userData: { wallPaint: true } })); // normal +z, toward the tank; recoloured in place (patchLook)
+    const wg = new THREE.PlaneGeometry(SPAN, ROOM_H), wt = FX.roomtex ? wallTexture() : null; if (wt) setWorldUV(wg, wt); // RR3: faint paint noise
+    const wall = new THREE.Mesh(wg, basic(S.wall.color, wt ? { map: wt, userData: { wallPaint: true } } : { userData: { wallPaint: true } })); // normal +z, toward the tank; recoloured in place (patchLook)
     wall.position.set(off, ROOM_H / 2, 0); wall.userData.room = true; w.add(wall);
     const skirt = shadedBox(SPAN, SKIRT_H, SKIRT_D, 0xf1efe9); skirt.position.set(off, SKIRT_H / 2, SKIRT_D / 2); w.add(skirt);
   };
@@ -1067,7 +1084,8 @@ function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const archB = archBulge(T), onFront = (p: P) => archB > 0 && p[1] < archB + 1e-6;
   // an arch's front glass leans out above the floor: the ground's front edge reaches it at its own height
   const G = (p: P): V3 => { const y = Math.max(0.6, h(p[0], p[1]) + (ra ? bump(p[0], p[1]) : 0)); return onFront(p) ? [p[0], y, -(frontAt(T, y) + 0.4)] : flare(T, p[0], p[1], y, rb); };
-  const P3 = (i: number, j: number): V3 => G([L * i / N, D * j / N]);
+  // memoized (SP2, 2026-11-27): the grid, the vertex normals and the cells read each vertex up to six times; the noise and the terrain curve made that most of a rebuild, and pouring rebuilds every frame
+  const p3c: (V3 | undefined)[] = [], P3 = (i: number, j: number): V3 => (p3c[i * (N + 1) + j] ??= G([L * i / N, D * j / N]));
   // VF-C2: the height of the DRAWN top surface at (x, depth): the grid's own triangles (each cell a fan from its first corner), not
   // the exact ground G. Things draped on the ground (contact blobs, berms, leaf litter) follow this, or the 14 mm mesh over
   // ripples as fine as 22 mm stands through them (pale shards and dark polygons on the sand, Nathan 2026-11-13)
@@ -1563,6 +1581,7 @@ export function buildTank(S: TankSetup & { units: Units }, T: Tank, selId: Sel, 
   n0 = sc.children.length; addStand(sc, S, T);
   for (const o of sc.children.slice(n0)) o.userData.stand = true; // AR's stand toggle hides these
   addWall(sc, S, T); addPerson(sc, S, T); addFloor(sc, S, T);
+  if (FX.roomcontact && !ghost) addRoomContact(sc, S, T, n0); // RR2: contact shadows in the room (one mesh)
   const b: BuiltTank = { scene: sc, fishMeshes: [], meshById: new Map(), dotMeshes: [], itemMeshes: [], fishParts: [], itemParts: [], contentAt: sc.children.length };
   addContents(b, S, T, selId, selItem);
   n0 = sc.children.length; if (!ghost) { addLid(sc, S, T); addFrontDoors(sc, S, T); }

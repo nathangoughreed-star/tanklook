@@ -49,7 +49,7 @@ describe('review tank map', () => {
   it('sand is buryable and deep enough; surfaceAt gives an exact normal at any angle', () => {
     const s = M.sandAt(450, -150);
     expect(s.grain).toBe('sand'); expect(s.buryable).toBe(true); expect(s.depth).toBeGreaterThan(40);
-    const rock = M.solids.find(x => x.kind === 'rock')!;
+    const rock = M.solids.filter(x => x.kind === 'rock').sort((a, b) => b.bound[1] - a.bound[1])[0];   // the highest rock (R212: the pile's lid), so nothing sits above it; any shape type (rocks are 'star' shapes now)
     let y = rock.bound[1] + rock.bound[3] + 2;
     while (M.hardDist(rock.bound[0], y, rock.bound[2]) > 1) y -= 1;              // land on the top of the rock
     const top = M.surfaceAt(rock.bound[0], y, rock.bound[2]);
@@ -71,10 +71,10 @@ describe('review tank map', () => {
     const p = M.find('cave-in', cave.x, 50, -cave.depth, 300, { minCover: 0.6 })!;
     expect(p).toBeTruthy();
     expect(M.claim(p, 7, true)).toBe(true);
-    expect(M.find('cave-in', cave.x, 50, -cave.depth, 300, { minCover: 0.6 })).toBeNull();
+    expect(M.find('cave-in', cave.x, 50, -cave.depth, 300, { minCover: 0.6 })).not.toBe(p);   // the owned one is no longer offered (the rock pile adds other caves in range)
     expect(M.claim(p, 8, true)).toBe(false);
     M.release(p, 7);
-    expect(M.find('cave-in', cave.x, 50, -cave.depth, 300)).toBe(p);
+    expect(M.find('cave-in', cave.x, 50, -cave.depth, 300)).toBeTruthy();
     expect(M.find('cave-in', 2000, 50, -400, 100)).toBeNull();
   });
   it('food patches are eaten and grow back', () => {

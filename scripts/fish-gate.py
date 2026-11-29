@@ -6,6 +6,8 @@ Reads what a build already left behind and returns {pass, mode, flags:[...]}:
   src/data/fishart/<id>.anatomy.json    tlOverSl, thickness, eye, pectoral spread, thickx
 Usage: python -I scripts/fish-gate.py <work-folder> <id>      one fish (prints the flags as JSON)
        python -I scripts/fish-gate.py --scan [b5,b6,b7,b8]    every stored build (backtest table; writes nothing)
+       python -I scripts/fish-gate.py --live [--json]         every fish in src/data/fishLive.json against the build-time lesson registry
+                                                              (research/fish-sheets/lessons.json): which lessons each fish is missing. Needs no stored sheets.
 fish-batch.py imports gate() and writes the result into build.json; `ok` is changed by the gate only when MODE == 'block'."""
 import sys, os, re, json, glob
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -98,8 +100,71 @@ def scan(batches):
     return rows
 
 
+# ---- lesson ratchet (--live): every live build-B fish against research/fish-sheets/lessons.json ----
+def _git_time(path, root):
+    import subprocess, datetime
+    try:
+        o = subprocess.run(['git', 'log', '-1', '--format=%cI', '--', path], cwd=root, capture_output=True, text=True, timeout=30).stdout.strip()
+        return datetime.datetime.fromisoformat(o) if o else None
+    except Exception: return None
+
+
+def _applies(les, spec):
+    a = les.get('applies_if')
+    if not a: return True
+    if a == 'proxy': return bool((spec.get('fishshapes') or {}).get('proxy_for') or spec.get('width_range'))   # fish-new writes width_range only for proxy fish
+    if a == 'root_band': return bool(spec.get('root_band', 1))
+    if a.startswith('spec:'): return a[5:] in spec
+    return True
+
+
+def lessons_missing(look, root=ROOT):
+    """-> (missing [lesson id + how it was judged], checked n, skipped n). Never raises: no anatomy/spec = everything missing."""
+    import datetime
+    reg = _j(os.path.join(root, 'research', 'fish-sheets', 'lessons.json')) or {'lessons': []}
+    spec = _j(os.path.join(root, 'research', 'fish-specs', look + '.json')) or {}
+    ap = os.path.join('src', 'data', 'fishart', look + '.anatomy.json'); anat = _j(os.path.join(root, ap)) or {}
+    stamped = (((anat.get('anatomy') or {}).get('render') or {}).get('pipeline') or {}).get('lessons') or []
+    built = None; missing = []; n = skipped = 0
+    for les in reg['lessons']:
+        if les.get('kind') != 'build': continue
+        if not _applies(les, spec): skipped += 1; continue
+        n += 1; chk = les.get('check'); ok = False; how = ''
+        if chk == 'stamp_or_rebuild':
+            if les['id'] in stamped: ok = True
+            else:
+                if built is None: built = _git_time(ap, root) or False
+                ok = bool(built) and built >= datetime.datetime.fromisoformat(les['commit_time'])
+                how = ' (no stamp; anatomy last committed %s)' % (built.strftime('%m-%d %H:%M') if built else 'never')
+        elif chk == 'spec_any':
+            ok = any(spec.get(f) for f in les.get('fields', [])) or (les.get('or_false') and spec.get(les['or_false']) is False)
+        elif chk == 'anatomy_path':
+            d = anat
+            for k in les['path'].split('.'):
+                d = d.get(k) if isinstance(d, dict) else None
+            ok = d is not None
+        if not ok: missing.append(les['id'] + how)
+    return missing, n, skipped
+
+
+def live(root=ROOT):
+    """{species id: (look, [missing lessons])} for every fish in fishLive.json."""
+    fl = (_j(os.path.join(root, 'src', 'data', 'fishLive.json')) or {}).get('live', {})
+    return {sp: (v['look'], lessons_missing(v['look'], root)[0]) for sp, v in fl.items()}
+
+
 if __name__ == '__main__':
-    if len(sys.argv) > 1 and sys.argv[1] == '--scan':
+    if len(sys.argv) > 1 and sys.argv[1] == '--live':
+        res = live()
+        if '--json' in sys.argv: print(json.dumps({sp: m for sp, (_, m) in res.items()}, indent=1))
+        else:
+            for sp, (look, m) in res.items(): print('%-18s %-16s %s' % (sp, look, 'ok' if not m else 'MISSING: ' + '; '.join(m)))
+            print('%d live fish, %d complete, %d missing at least one lesson' % (len(res), sum(not m for _, m in res.values()), sum(bool(m) for _, m in res.values())))
+            tally = {}
+            for _, m in res.values():
+                for x in m: tally[x.split(' ')[0]] = tally.get(x.split(' ')[0], 0) + 1
+            print('missing by lesson:', tally or 'none')
+    elif len(sys.argv) > 1 and sys.argv[1] == '--scan':
         rows = scan((sys.argv[2] if len(sys.argv) > 2 else 'b5,b6,b7,b8').split(','))
         for b, fid, g in rows: print(b, fid, 'PASS' if g['pass'] else '; '.join(g['flags']), ('  [' + '; '.join(g['soft']) + ']') if g['soft'] else '')
         print(len(rows), 'builds,', sum(not g['pass'] for _, _, g in rows), 'hard-flagged')

@@ -23,7 +23,9 @@ export interface Clip {
 }
 /** A kuhli going into the sand: nose down and digging with a strong wave, sliding under, turning up so the head ends just out of the bed, tail under. */
 export const BURY: Clip = {
-  dur: 3.6, fwd: 0.2,
+  // Nathan 2026-11-29: "they bury themselves super quick". No timed source found (web search for kuhli burrowing speed turned up only that they burrow and emerge at night); the dive is about 1.4 s
+  // from first nose-down to head out, the exit 0.85 s (0.6 of it): a loach wriggles under in a second or two. Tune against Nathan's eye.
+  dur: 1.4, fwd: 0.2,
   y: [[0, 0.044], [0.3, -0.1], [0.7, -0.1], [1, -0.09]],
   pitch: [[0, 0], [0.3, -35], [0.55, -10], [0.7, 0], [1, 25]],
   und: [[0, 0.5], [0.3, 1], [0.7, 0.7], [1, 0]],

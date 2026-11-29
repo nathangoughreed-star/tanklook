@@ -28,7 +28,8 @@ export const modelVersions = () => ({
       req.on('end', () => {
         let models;
         try { models = JSON.parse(Buffer.concat(parts).toString('utf8')); } catch { res.statusCode = 400; res.end(); return; }
-        const ok = m => m && Number.isInteger(m.v) && /^[0-9a-f]{8}$/.test(m.hash) && Number.isInteger(m.build) && /^\d{4}-\d\d-\d\d$/.test(m.date);
+        // v 0 with an empty hash = an unrecorded placeholder (a species onboarded before its model could be recorded, R202); it passes through so Record does not fail for everyone
+        const ok = m => m && Number.isInteger(m.v) && (/^[0-9a-f]{8}$/.test(m.hash) || (m.v === 0 && m.hash === '')) && Number.isInteger(m.build) && /^\d{4}-\d\d-\d\d$/.test(m.date);
         if (!models || typeof models !== 'object' || !Object.values(models).every(ok)) { res.statusCode = 400; res.end(); return; }
         const lines = Object.keys(models).sort().map(k => `  ${JSON.stringify(k)}: ${JSON.stringify(models[k])}`);
         writeFileSync(FILE, `{\n "note": ${JSON.stringify(NOTE)},\n "models": {\n${lines.join(',\n')}\n }\n}\n`);
