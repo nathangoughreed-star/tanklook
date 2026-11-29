@@ -21,6 +21,7 @@ import { patchHighlight, patchMeshes, patchSel } from './brushmesh';
 import { applyGrainUV, woodTexture, type Grain } from './woodGrain';
 import { floorTexture, setWorldUV, wallTexture } from './roomTex';
 import { addProductStand, sheenQuad } from './standModel';
+import { GLOSS, glossOf } from './sheen';
 import { hoodOf } from '../data/hoods';
 import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
@@ -764,7 +765,7 @@ export function addHood(sc: THREE.Scene, S: TankSetup, T: Tank) {
       cols.push(shade.r * k, shade.g * k, shade.b * k);
     }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-    const hood = new THREE.Mesh(geo, basic(0xffffff, { vertexColors: true })); hood.userData.room = true; sc.add(hood);
+    const hood = new THREE.Mesh(geo, basic(0xffffff, { vertexColors: true })); hood.userData.room = true; hood.userData.gloss = glossOf(look?.sheen, GLOSS.hood); sc.add(hood);
   }
   // feeding hatch: a rectangle on the top, front-centre, following the dome
   const topY = (u: number) => {                             // height of the top curve at u (sampled Bezier)

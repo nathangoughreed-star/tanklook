@@ -483,7 +483,7 @@ export class Viewer {
     // visual-fidelity switches (render/fx.ts): shader ones are uniforms (a redraw), build-time ones (contact, variety) rebuild
     onFx((_, ch) => { if (ch.includes('roomtex')) this.rebuild(); }); // RR3: stand, wall and floor textures are built with the scene
     onShowView(() => { this.applyRatio(1); this.dirty = true; });
-    onFx((_, ch) => { if (ch.includes('caustics')) this.causReset(); if (ch.some(k => k === 'contact' || k === 'ground' || k === 'variety' || k === 'embed' || k === 'mix' || k === 'sand' || k === 'roomcontact')) this.rebuild(); else this.invalidate(); });
+    onFx((_, ch) => { if (ch.includes('caustics')) this.causReset(); if (ch.some(k => k === 'contact' || k === 'ground' || k === 'variety' || k === 'embed' || k === 'mix' || k === 'sand' || k === 'roomcontact' || k === 'sheen')) this.rebuild(); else this.invalidate(); });
     for (const ev of ['pointermove', 'pointerdown', 'wheel', 'keydown'] as const) window.addEventListener(ev, () => this.noteInput(), { passive: true });
     new ResizeObserver(() => { this.dirty = true; }).observe(host);
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { this.dirty = true; });
