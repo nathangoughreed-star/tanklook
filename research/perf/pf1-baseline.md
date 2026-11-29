@@ -65,3 +65,11 @@ planted 16.9 -> 10.4 (722 -> 622), blackwater 20.0 -> 9.1 (790 -> 643). GPU unch
 the next gain is the triangle count (plants, fish bodies).
 **Look:** deterministic A/B (clock frozen, `research/perf/abshot.js`; control A vs A = 0 pixels differ): planted 714 of 914 k pixels differ (0.08 %), 187 by more
 than 8/255, max 40; blackwater 864 (0.09 %), 120 over 8; they are tail / fin edge pixels of small fish. Pictures: `research/perf/pf1-fishcard/`.
+
+## After fix 1: where the rest goes, and why plant LOD is parked (2026-11-29)
+- CPU profile on the stress scene after fix 1: `getParameters` 11.2 -> 1.6 ms/frame. Remaining CPU is three's per-draw uniform upload (`upload` 4.7, `uniform1fv` 4.0, `uniform4fv` 3.2,
+  `uniformMatrix4fv` 2.1 ms) over 1931 calls, i.e. per-draw state, which only fewer / merged draws cut.
+- Plants carry 2.5 M triangles, but only 5 % are hidden by growth (2.37 M show), so a growth-aware index saves little. The geometry is double-sided leaf grids built in a worker,
+  bent and grounded afterwards (Sheets.grid -> bendPlant -> pack), so a coarser index per leaf grid has to be carried through that whole pipeline and changes leaf outlines at
+  distance. Upper bound from the plant bucket: about 5 ms of the stress scene's 30 ms GPU. Look risk plus a deep pipeline change for a modest gain: parked until Nathan's slow tank
+  or GPU tells us whether his limit is triangles at all.
