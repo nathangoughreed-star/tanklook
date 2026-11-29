@@ -1,0 +1,189 @@
+{
+ "commit": "9aa30980b18e6971f48ac7416c37e83a7e6fd8a0",
+ "build": 3309,
+ "dirty": false,
+ "when": "2026-11-29T00:21:58.115Z",
+ "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+ "load": {
+  "before": {
+   "at": "2026-11-29T00:21:57.071Z",
+   "cpuBusyPct": 22,
+   "node": 51,
+   "msedge": 14,
+   "chrome": 19,
+   "claude": 29,
+   "devPorts": [
+    5173,
+    5180,
+    5181,
+    5182,
+    5183,
+    5184,
+    5194,
+    5195,
+    5196,
+    5197,
+    5198,
+    5199,
+    5291,
+    5292,
+    5293,
+    5294,
+    5295,
+    5296
+   ],
+   "underLoad": true
+  },
+  "after": {
+   "at": "2026-11-29T00:23:04.051Z",
+   "cpuBusyPct": 19,
+   "node": 50,
+   "msedge": 15,
+   "chrome": 17,
+   "claude": 23,
+   "devPorts": [
+    5173,
+    5180,
+    5181,
+    5182,
+    5183,
+    5184,
+    5194,
+    5195,
+    5196,
+    5197,
+    5198,
+    5199,
+    5291,
+    5292,
+    5293,
+    5294,
+    5295,
+    5296
+   ],
+   "underLoad": true
+  }
+ },
+ "sizes": {
+  "desktop": {
+   "research/visual/vf0/scenes/photo-60t.json": {
+    "firstDrawMs": 8720,
+    "firstFrameMs": 8752,
+    "shaderMs": 334,
+    "programs": 43,
+    "domContentLoadedMs": 259,
+    "gpu": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "timerQuery": true,
+     "buffer": [
+      420,
+      442
+     ],
+     "pixelRatio": 1
+    },
+    "memory": {
+     "geometries": 139,
+     "textures": 27,
+     "programs": 69
+    },
+    "heapMB": 27.6,
+    "steady": {
+     "gpu": 14.51,
+     "gpuMin": 13.02,
+     "cpu": 5.7,
+     "calls": 261,
+     "triangles": 3881749,
+     "samples": 40
+    },
+    "rebuild": {
+     "cpu": 844.7,
+     "wall": 847.8,
+     "gpu": 390.45,
+     "build": "full"
+    },
+    "buckets": {
+     "MeshBasicMaterial": {
+      "meshes": 46,
+      "triangles": 959698
+     },
+     "MeshBasicMaterial (transparent)": {
+      "meshes": 9,
+      "triangles": 14466
+     },
+     "LineBasicMaterial (transparent)": {
+      "meshes": 10,
+      "triangles": 0
+     },
+     "ShaderMaterial (transparent)": {
+      "meshes": 3,
+      "triangles": 3474
+     },
+     "sub+post": {
+      "meshes": 3,
+      "triangles": 17182
+     },
+     "post": {
+      "meshes": 22,
+      "triangles": 2533600
+     },
+     "room": {
+      "meshes": 26,
+      "triangles": 10442
+     },
+     "LineBasicMaterial": {
+      "meshes": 17,
+      "triangles": 0
+     },
+     "ShaderMaterial": {
+      "meshes": 19,
+      "triangles": 5244
+     },
+     "solid": {
+      "meshes": 8,
+      "triangles": 138433
+     },
+     "plantClip+card+post": {
+      "meshes": 14,
+      "triangles": 156296
+     },
+     "sub": {
+      "meshes": 1,
+      "triangles": 10752
+     },
+     "fishCard+card (transparent)": {
+      "meshes": 6,
+      "triangles": 3200
+     },
+     "fish+plain": {
+      "meshes": 2,
+      "triangles": 5040
+     },
+     "fish": {
+      "meshes": 4,
+      "triangles": 7920
+     },
+     "fish (transparent)": {
+      "meshes": 4,
+      "triangles": 10080
+     },
+     "glow": {
+      "meshes": 4,
+      "triangles": 2816
+     }
+    }
+   }
+  }
+ },
+ "breakdown": {},
+ "prod": null,
+ "gpu": {
+  "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "timerQuery": true,
+  "buffer": [
+   420,
+   442
+  ],
+  "pixelRatio": 1
+ },
+ "seconds": 69
+}

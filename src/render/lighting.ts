@@ -79,6 +79,15 @@ export function lightRGB(K: number, salt: boolean): [number, number, number] {
 
 /** Most half-planes the water is clipped to (a round tank's ring has 64). */
 const AQ_CLIP = 72;
+/**
+ * RR1 (fx roomlight, plan RR): in a photo the tank is the light source, so the room reads dimmer than the tank and the
+ * fixture's light spills onto the wall, the stand top and the floor. The spill leaves from the top `from` share of the tank box
+ * (the fixture and the bright water), so it lights the wall above the tank more than beside the stand. Room / stand / hood / gear-outside-the-water
+ * surfaces (uRoomMat) get `room` x the room level; the spill gets `spill` x (1 - adapt x room level) (the old curve:
+ * 0.9 x (1 - 0.75 x level), which left almost no spill in a lit room) and carries `reach` x as far. Uniform values only.
+ */
+export const RR_LIGHT = { room: 0.5, spill: 1.4, adapt: 0.45, reach: 1.25, from: 0.6 };
+
 /** Shared uniforms; set per viewport before each render because Tank A and Tank B have different fixtures. */
 export const LU = {
   uEm: { value: new Float32Array(AQ_MAX * 4) }, uEmN: { value: 0 }, uMode: { value: 0 },
@@ -266,14 +275,15 @@ export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams 
   LU.uMapOn.value = on && beams ? 1 : 0;
   if (on) { LU.uMapGain.value = beamGain(l); LU.uMapW.value = l.type === 'led' ? 4 / Math.max(emitters(T, l).length, 1) : 1; }
   const hgt = lampHeight(l, lid), up = on ? hgt : 0;
-  LU.uRoomK.value = roomLevel(roomOf(l)); LU.uSpillR.value = spillReach(T) + up * 0.5;
+  const rr = on && FX.roomlight; // RR1: the tank is the light (no fixture: the room stays the only light)
+  LU.uRoomK.value = roomLevel(roomOf(l)) * (rr ? RR_LIGHT.room : 1); LU.uSpillR.value = (spillReach(T) + up * 0.5) * (rr ? RR_LIGHT.reach : 1);
   // spill leaves the tank box, extended up to the fixture: a raised light also lights the room over the rim
-  LU.uTankMin.value.set(0, 0, -T.D); LU.uTankMax.value.set(T.L, T.H + up, 0);
+  LU.uTankMin.value.set(0, rr ? T.H * RR_LIGHT.from : 0, -T.D); LU.uTankMax.value.set(T.L, T.H + up, 0); // RR1: the light leaves from the lit top of the tank, not its whole box (no even halo)
   // round, polygon and bowl tanks spill from an ellipse inscribed in that box, not the box itself (no square pool of light)
   LU.uTankRound.value = ['round', 'poly', 'bowl'].includes(shapeOf(T)) ? 1 : 0;
   // the spill shows most in a dark room (in a lit room the eye adapts and it barely registers); a raised fixture
   // throws more of its light past the tank (up to ~1.8x at 450 mm and above)
-  const spill = 0.9 * (1 - 0.75 * roomLevel(roomOf(l))) * (1 + 0.8 * clamp((up - LAMP_Y) / 400, 0, 1));
+  const spill = (rr ? RR_LIGHT.spill * (1 - RR_LIGHT.adapt * roomLevel(roomOf(l))) : 0.9 * (1 - 0.75 * roomLevel(roomOf(l)))) * (1 + 0.8 * clamp((up - LAMP_Y) / 400, 0, 1));
   if (on) LU.uSpill.value.setRGB(...lightRGB(l.kelvin, !!S?.water.salt)).multiplyScalar(spill * bright); else LU.uSpill.value.setRGB(0, 0, 0); // no fixture: no light leaves the tank
   if (!on) return;
   const E = emitters(T, l, hgt), m = beamExp(l), gain = beamGain(l), ref: LightSettings = { ...l, spacing: 0, cone: 52 };

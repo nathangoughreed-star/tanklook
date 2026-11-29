@@ -1,0 +1,43 @@
+{
+ "commit": "9b36488f",
+ "build": 3310,
+ "dirty": true,
+ "when": "2026-11-29T14:09:35.585Z",
+ "size": [
+  1050,
+  850
+ ],
+ "fx": [
+  "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed",
+  "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed,roomlight,roomcontact"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "photo-60t": {
+   "shots": [],
+   "ab": {
+    "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed,roomlight,roomcontact": {
+     "A": {
+      "gpuMs": 150.13,
+      "gpuP95": 195.83,
+      "cpuMs": 411.8,
+      "cpuP95": 548.9,
+      "calls": 296,
+      "triangles": 3881857
+     },
+     "B": {
+      "gpuMs": 156.1,
+      "gpuP95": 204.11,
+      "cpuMs": 413.2,
+      "cpuP95": 579.9,
+      "calls": 298,
+      "triangles": 3882257
+     },
+     "gpuDelta": 3.66,
+     "gpuDeltaP95": 32.56,
+     "timer": true
+    }
+   }
+  }
+ }
+}

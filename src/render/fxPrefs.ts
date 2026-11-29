@@ -21,6 +21,8 @@ export const FX_LABELS: Record<string, { label: string; help: string }> = {
   hue: { label: 'True colours', help: 'Bright red and orange fish and plants keep their real hue instead of drifting to pure red in strong light.' },
   mirror: { label: 'Water surface reflection', help: 'Seen from below the water line, the underside of the surface mirrors the tank, rippled (Full quality only).' },
   relief: { label: 'Rock and wood surface relief', help: 'Pits, cracks, ridges and wood grain catch the light and shade like a real surface, instead of being painted on.' },
+  roomlight: { label: 'Tank lights the room', help: 'The room is dimmer than the tank and the light spills from the tank onto the wall, stand and floor, as in a photo.' },
+  roomcontact: { label: 'Room contact shadows', help: 'Soft shadows where the stand meets the floor and wall, where the tank sits on the stand, and along the foot of the wall.' },
   sand: { label: 'Sand detail texture', help: 'A fine speckled layer on painted sand, so it reads as sand up close.' },
 };
 export const TONE_NAMES = ['None', 'AgX', 'ACES'];
