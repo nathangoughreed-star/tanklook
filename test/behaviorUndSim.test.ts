@@ -34,5 +34,18 @@ describe('kuhli undulator', () => {
     for (let t = 0; t < 600; t += 0.1) { s3.step(0.1); const ps = specs.map(q => s3.pose(q.id)!); for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { n++; if (Math.hypot(ps[i].x - ps[j].x, ps[i].z - ps[j].z) < 10) close++; } }
     expect(close / n).toBeLessThan(0.01);
   });
+  it('goes under the sand only through the burying clip, and ends with the head out', () => {
+    const s4 = makeUndulatorSim(specs, map, 31); let sunkFrames = 0, headOut = 0, hidden = 0, bad = 0;
+    for (let t = 0; t < 900; t += 0.1) {
+      s4.step(0.1);
+      for (const sp of specs) {
+        const p = s4.pose(sp.id)!, fl = map.env.floorAt(p.x, p.z), len = sp.len;
+        if (p.y < fl - 2 && (p.dig ?? 0) <= 0) bad++;                         // below the bed with no dig going on
+        if ((p.dig ?? 0) > 1.5) { sunkFrames++; const head = p.y + 0.5 * len * Math.sin((p.pitch ?? 0) * Math.PI / 180); if (head > fl + 5 && (p.und ?? 1) < 0.1) headOut++; }
+        if ((p.dig ?? 0) > 1.5) hidden++;
+      }
+    }
+    expect(bad).toBe(0); expect(sunkFrames).toBeGreaterThan(30); expect(headOut).toBeGreaterThan(10); expect(hidden).toBe(sunkFrames);
+  });
   it('is quick', () => { const s2 = makeUndulatorSim(specs, map, 9), t0 = performance.now(); for (let t = 0; t < 600; t += 0.05) s2.step(0.05); expect(performance.now() - t0).toBeLessThan(3000); });
 });
