@@ -24,10 +24,11 @@ interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
-  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; digU: number; outU: number; mouth: number; sunk: number; hold?: number; holdOut?: number;
+  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; sunk: number; hold?: number; holdOut?: number;
 }
 
 export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number): SwimSim {
+  let simT = 0;
   const env = map.env, poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>(), skip = map.rootItems, g: V3 = [0, 0, 0];
   const floor = (x: number, z: number) => env.floorAt(x, z);
   /** Distance to the nearest thing it may not pass: glass, water line, rock, wood (not roots), not caves (it may go in). */
@@ -38,16 +39,18 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
   };
 
   function pickGoal(a: Agent): Goal {
-    const sp = a.sp, tot = sp.places.reduce((s, p) => s + p[1], 0);
+    // burying is a rare quirk (Nathan 2026-11-29): about once every 2-3 minutes per fish. Never before its timer runs out, then the next pick is a bury.
+    const due = simT >= a.nextBury, wt = (e: [string, number, string]) => e[2] === 'bury' ? (due ? 1000 : 0) : e[1], sp = a.sp, tot = sp.places.reduce((s, p) => s + wt(p), 0);
     for (let tries = 0; tries < 8; tries++) {
       let r = a.rnd() * tot, ent = sp.places[0];
-      for (const e of sp.places) { r -= e[1]; if (r <= 0) { ent = e; break; } }
+      for (const e of sp.places) { r -= wt(e); if (r <= 0) { ent = e; break; } }
       const [tag, , kind] = ent;
       const cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && p.owner == null && (tag === 'root-mass' || p.p[1] - floor(p.p[0], p.p[2]) < 25) && Math.hypot(p.p[0] - a.x, p.p[2] - a.z) > 2 * a.rad * 4);
       if (!cands.length) continue;
       const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 250)), sum = w.reduce((s, v) => s + v, 0);
       let q = a.rnd() * sum, k = 0; while (k < w.length - 1 && (q -= w[k]) > 0) k++;
       const c = cands[k]; map.claim(c, a.spec.id);
+      if (kind === 'bury') a.nextBury = simT + 75 + 60 * a.rnd(); // the stay and the walk add the rest: one dive per ~2-3 min
       return { p: c.p, kind: kind as Kind, place: c };
     }
     const x = 60 + a.rnd() * (env.max[0] - 120), z = env.min[2] + 60 + a.rnd() * (-env.min[2] - 120);
@@ -66,7 +69,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], kind: 'lie', place: null }, restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, digU: 0, outU: 0, mouth: 0, sunk: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], kind: 'lie', place: null }, restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0 };
     a.goal = pickGoal(a);
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, calm: 0, fan: 0, dig: 0 });
   }
@@ -173,6 +176,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
     startle() { /* S4 */ },
     setEvents() { /* S4 */ },
     step(dt) {
+      simT += dt;
       for (let i = 0; i < agents.length; i++) {
         const a = agents[i];
         if (a.mode === 'rest') {

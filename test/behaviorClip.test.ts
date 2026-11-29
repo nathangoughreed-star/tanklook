@@ -34,4 +34,12 @@ describe('clips', () => {
     }
     expect(sunk).toBeGreaterThan(30); expect(back).toBe(0);
   });
+  it('burying is a rare quirk: about once every 2-3 minutes per fish', () => {
+    const S = bh1Scene().tanks[0], map = buildAffordance(S, S.tank);
+    const specs: SwimmerSpec[] = S.fish.filter(f => f.species === 'kuhli').map(f => ({ id: f.id, len: 100, zone: 'bottom', band: [0, 0.2], kind: 'kuhli', rad: 5, tall: 5, home: { x: f.x, y: f.y, z: -f.depth, yaw: 0, pitch: 0, roll: 0 } } as SwimmerSpec));
+    const sim = makeUndulatorSim(specs, map, 12), was = new Map<number, boolean>(); let dives = 0;
+    for (let t = 0; t < 1800; t += 0.1) { sim.step(0.1); for (const s of specs) { const d = (sim.pose(s.id)!.dig ?? 0) > 1.5; if (d && !was.get(s.id)) dives++; was.set(s.id, d); } }
+    const perFish = dives / specs.length; console.log('dives per fish in 30 min', perFish);
+    expect(perFish).toBeGreaterThan(5); expect(perFish).toBeLessThan(18);
+  });
 });
