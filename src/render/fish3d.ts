@@ -15,7 +15,10 @@ import { isShrimp3D, shrimpBody } from './shrimp3d';
 import { SWIM, SWIM_DECL, SWIM_VERT } from './swim';
 export const fish3d = { fade: true, wrap: true, merge: true };
 
-const STATIONS = 40, RING = 28, EXP = 2.4; // superellipse exponent: slightly boxy flanks
+const STATIONS = 40, RING = 28, EXP = 2.4, module_RING = RING;
+/** PF1 body level of detail: a fish whose body is shorter than `frac` of the view height draws a body with fewer stations and rings (same shape, same UVs). */
+export const FISH_LOD = { on: true, frac: 0.12, stations: 28, ring: 20 };
+if ((import.meta.env?.DEV || import.meta.env?.VITE_GB_HANDLE) && typeof window !== 'undefined') (window as unknown as { __fishLod: unknown }).__fishLod = FISH_LOD; // the A/B scripts // superellipse exponent: slightly boxy flanks
 /** Pull the solid this far inside the painted outline (widths), so its edge never samples the card's transparent rim. */
 const INSET = 0.006;
 const spE = (c: number, e: number) => Math.sign(c) * Math.abs(c) ** (2 / e);
@@ -28,9 +31,9 @@ type Section = { vc: number; hv: number; t: number; p: Plan };
 /** Length of the rounded nose dome: 0.4 x the outline's half-depth at the tip (width units). */
 const tipLen = (p: Plan) => { const [a, b] = profile(p)(1); return 0.4 * Math.max(0, b - a) / 2; };
 /** Body stations: STATIONS from the peduncle, denser at the nose, then 5 more inside the nose dome, densest at the tip. */
-function tipStations(p: Plan) {
-  const L = tipLen(p), out: number[] = [];
-  for (let i = 0; i < STATIONS; i++) { const k = i / (STATIONS - 1), u = p.pedU + (1 - p.pedU) * (1 - Math.cos(k * Math.PI / 2) ** 1.5); if (L <= 0 || u < 1 - L) out.push(u); }
+function tipStations(p: Plan, lod = false) {
+  const L = tipLen(p), out: number[] = [], NSt = lod ? FISH_LOD.stations : STATIONS;
+  for (let i = 0; i < NSt; i++) { const k = i / (NSt - 1), u = p.pedU + (1 - p.pedU) * (1 - Math.cos(k * Math.PI / 2) ** 1.5); if (L <= 0 || u < 1 - L) out.push(u); }
   if (L > 0) for (let m = 0; m <= 5; m++) out.push(1 - L * Math.cos(m / 5 * Math.PI / 2));
   return out;
 }
@@ -89,8 +92,9 @@ function thetaAt(sec: Section, v: number) {
  * Unit body (card width 1, centred like the card plane: x = u - 0.5, y = -v), bent like `cardGeometry`.
  * UVs are the side projection of the card texture: (u, 0.5 - v / aspect).
  */
-function bodyGeometry(p: Plan, aspect: number, bend: number, swim = false) {
-  const ring = sections(p), pos: number[] = [], uv: number[] = [], idx: number[] = [], us = tipStations(p), NS = us.length;
+function bodyGeometry(p: Plan, aspect: number, bend: number, swim = false, lod = false) {
+  const RING = lod ? FISH_LOD.ring : module_RING; // (the body's own ring count: the coarse level has fewer)
+  const ring = sections(p), pos: number[] = [], uv: number[] = [], idx: number[] = [], us = tipStations(p, lod), NS = us.length;
   for (const u of us) {
     const sec = ring(u), x = u - 0.5, z0 = bendZ(bend, x);
     for (let j = 0; j <= RING; j++) {
@@ -900,11 +904,31 @@ const fishMat = (key: string, make: () => THREE.MeshBasicMaterial) => {
  * texture (painted without eye, gill and mouth). Geometry is shared per species + bend. `cling` = on the glass: the
  * paired fins pressed out flat.
  */
+
+/** The fish's group: swaps the body layers (body, no-light copy, outline hull, projection layers: all one geometry) to the coarse body when the fish is small on screen.
+ *  A THREE.LOD with no levels, so three calls `update` on it before each render (as the tarantula's CoatLOD, tarantula3d.ts); the body is one unit long in its own frame. */
+class FishLOD extends THREE.LOD {
+  lod: { mesh: THREE.Mesh; fine: THREE.BufferGeometry; coarse: () => THREE.BufferGeometry }[] = [];
+  private far = false;
+  override update(camera: THREE.Camera) {
+    if (!this.lod.length) return;
+    const p = camera as THREE.PerspectiveCamera & THREE.OrthographicCamera, zoom = p.zoom || 1;
+    const view = p.isOrthographicCamera ? (p.top - p.bottom) / zoom : 2 * Math.tan(THREE.MathUtils.degToRad(p.fov / 2)) * FishLOD.v.setFromMatrixPosition(camera.matrixWorld).distanceTo(FishLOD.u.setFromMatrixPosition(this.matrixWorld));
+    const far = FISH_LOD.on && this.matrixWorld.getMaxScaleOnAxis() / view < FISH_LOD.frac;
+    if (far === this.far) return;
+    this.far = far;
+    for (const l of this.lod) l.mesh.geometry = far ? l.coarse() : l.fine;
+  }
+  private static v = new THREE.Vector3(); private static u = new THREE.Vector3();
+}
 export function fishBody(art: string, aspect: number, w: number, bend: number, map: THREE.Texture, edge: EdgeMode, cling = false, fin = 1, swim = false) {
   if (isShrimp3D(art)) return shrimpBody(art, w); // shrimp: their own body plan (shrimp3d.ts)
   const p = shaped(bodyPlan(art)!), b = Math.round(bend * 20) / 20, key = `${art}|${aspect}|${b}|${fish3d.fade}|${swim ? 's' : ''}`;
   let g = geoCache.get(key); if (!g) { g = bodyGeometry(p, aspect, b, swim); geoCache.set(key, g); }
-  const grp = new THREE.Group(), st = seeThrough(p); grp.scale.setScalar(w);
+  /** The coarse body (FISH_LOD), built once per body and shape; its meshes swap in below a size on screen. */
+  const coarseBody = () => { const ck = key + '|lod'; let c = geoCache.get(ck); if (!c) { c = bodyGeometry(p, aspect, b, swim, true); c.boundingSphere = (g.boundingSphere ?? (g.computeBoundingSphere(), g.boundingSphere))!.clone(); geoCache.set(ck, c); } return c; };
+  const coarseOf = new Map<THREE.BufferGeometry, () => THREE.BufferGeometry>([[g, coarseBody]]);
+  const grp = new FishLOD(), st = seeThrough(p); grp.scale.setScalar(w);
   const bodyKey = `body:${map.uuid}:${fish3d.fade}:${fish3d.wrap}:${st ? art + aspect : ''}`;
   const bodyMake = (side: THREE.Side) => () => {
     const t = bledTexture(map, !PROJ_ART[art]?.front), m = new THREE.MeshBasicMaterial({ map: t.map, vertexColors: true }); m.userData.swim = true; if (p.tailBlend) m.alphaToCoverage = true;
@@ -946,6 +970,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
   if (pa) for (const kind of ['top', 'front'] as const) {
     const L = pa[kind]; if (!L) continue;
     const gk = `${key}|proj|${kind}`; let pg = projGeoCache.get(gk); if (!pg) { pg = projGeometry(g, kind, L); projGeoCache.set(gk, pg); }
+    coarseOf.set(pg, () => { const ck = gk + '|lod'; let c = projGeoCache.get(ck); if (!c) { c = projGeometry(coarseBody(), kind, L); projGeoCache.set(ck, c); } return c; });
     const m = new THREE.Mesh(pg, fishMat(`proj:${kind}:${art}`, () => {
       const t = new THREE.CanvasTexture(L.img as HTMLCanvasElement); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.channel = 1; // projected coords (projGeometry uv1)
       const pm = new THREE.MeshBasicMaterial({ map: t, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
@@ -997,6 +1022,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
     for (const m of barbelTrailMeshes(art, p, b, swim, mat)) grp.add(m);
   }
   if (fish3d.merge) mergeShared(grp);
+  for (const o of grp.children) { const m = o as THREE.Mesh, c = m.isMesh ? coarseOf.get(m.geometry) : undefined; if (c) grp.lod.push({ mesh: m, fine: m.geometry, coarse: c }); }
   return grp;
 }
 
@@ -1068,7 +1094,7 @@ function innerMeshes(art: string, list: NonNullable<Plan['inner']>, bend: number
  * in the place of the first of them (so the material's first appearance, and its rank in the opaque sort, stay). Normals
  * are carried by mat3 of the transform, unnormalized, as the lit shader's `mat3(modelMatrix) * normal` takes them.
  */
-export function mergeShared(grp: THREE.Group) {
+export function mergeShared(grp: THREE.Object3D) {
   const by = new Map<THREE.Material, THREE.Mesh[]>();
   for (const o of grp.children) { const m = o as THREE.Mesh; if (m.isMesh && !Array.isArray(m.material)) by.set(m.material, [...by.get(m.material) ?? [], m]); }
   for (const [mat, parts] of by) {

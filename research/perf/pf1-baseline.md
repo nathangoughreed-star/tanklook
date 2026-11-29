@@ -73,3 +73,10 @@ than 8/255, max 40; blackwater 864 (0.09 %), 120 over 8; they are tail / fin edg
   bent and grounded afterwards (Sheets.grid -> bendPlant -> pack), so a coarser index per leaf grid has to be carried through that whole pipeline and changes leaf outlines at
   distance. Upper bound from the plant bucket: about 5 ms of the stress scene's 30 ms GPU. Look risk plus a deep pipeline change for a modest gain: parked until Nathan's slow tank
   or GPU tells us whether his limit is triangles at all.
+
+## Fix 2 (PF1-a): fish body level of detail (render/fish3d.ts, `FISH_LOD`)
+A fish whose body is under 12 % of the view height draws a coarser body (20 rings x 28 stations instead of 28 x 40; same shape and UVs) on all its body layers
+(body, no-light copy, outline hull, projection layers) through a `FishLOD` (THREE.LOD with no levels, as the tarantula's CoatLOD). `__fishLod.on` switches it (handle builds).
+Alternating frames, GPU ms: stress 34.8 -> 33.7 (-1.2, tris 6.45 M -> 5.72 M), planted 21.4 -> 20.5 (-0.9, tris 2.81 M -> 2.61 M). Small, as the fish bucket was ~4 ms of the stress GPU.
+Look (frozen clock, default camera, LOD off vs on; `research/perf/ablod.js`): planted 0.8 % pixels differ (480 by more than 8/255, max 84), blackwater 0.5 %, stress 0.5 %: edge pixels of small fish; crop at 8x
+in `research/perf/pf1-fishlod/`. Far zoom-out not separately measured (fish only get smaller, so the same class of difference).
