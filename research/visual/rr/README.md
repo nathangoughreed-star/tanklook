@@ -53,3 +53,5 @@ both. Single pictures in `rr12/`.
 - Cold link: no new shader text, no new program (roomContact is an unlit MeshBasicMaterial; one extra program at most).
 - vf-shots quirk: in one invocation only the first view shows the real scene (later views showed an empty tank or blank),
   so each view was run on its own; zoom 0.55 with the point at y -250 shows the stand and floor.
+
+**2026-11-29: Nathan said "Yes, both on" to sheet 1; `roomlight` and `roomcontact` are ON in `FX_DEFAULT`.** GPU cost still to re-measure on a quiet machine.

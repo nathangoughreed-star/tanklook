@@ -34,9 +34,10 @@ describe('roomContact', () => {
     expect(ys.has(-789)).toBe(true); // floor
     expect(ys.has(-28)).toBe(true); // seam on the stand top
   });
-  it('fx keys are off by default and parse', () => {
-    expect(FX_DEFAULT.roomlight).toBe(false);
-    expect(FX_DEFAULT.roomcontact).toBe(false);
+  it('fx keys ship on (Nathan 2026-11-29) and parse', () => {
+    expect(FX_DEFAULT.roomlight).toBe(true);
+    expect(FX_DEFAULT.roomcontact).toBe(true);
+    expect(parseFx('-roomlight').roomlight).toBe(false);
     expect(parseFx('roomlight,roomcontact').roomlight).toBe(true);
     expect(parseFx('none').roomcontact).toBe(false);
   });

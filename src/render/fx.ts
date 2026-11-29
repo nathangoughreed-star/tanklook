@@ -25,8 +25,8 @@
 export type FxKey = 'caustics' | 'depth' | 'contact' | 'ground' | 'tonemap' | 'variety' | 'waterline' | 'embed' | 'mix' | 'sand' | 'shadows' | 'hue' | 'mirror' | 'relief' | 'roomlight' | 'roomcontact';
 export interface Fx { caustics: boolean; depth: boolean; contact: boolean; ground: boolean; tonemap: 0 | 1 | 2; variety: boolean; waterline: boolean; embed: boolean; mix: boolean; sand: boolean; shadows: boolean; hue: boolean; mirror: boolean; relief: boolean; roomlight: boolean; roomcontact: boolean }
 
-/** What ships (each switches on once Nathan has seen it and said yes; mirror: Nathan 2026-11-27, lane VF2-B; hue: Nathan 2026-11-27, lane VF2-A; variety on: Nathan 2026-11-11, lane VF-B; tonemap ACES and caustics (animated), depth and waterline: Nathan 2026-11-12, lane VF-A; contact and ground: Nathan 2026-11-12, lane VF-C; embed: Nathan 2026-11-12 blind test, lane VF-C2). */
-export const FX_DEFAULT: Readonly<Fx> = { caustics: true, depth: true, contact: true, ground: true, tonemap: 2, variety: true, waterline: true, embed: true, mix: false, sand: false, shadows: true, hue: true, mirror: true, relief: false, roomlight: false, roomcontact: false };
+/** What ships (each switches on once Nathan has seen it and said yes; roomlight and roomcontact: Nathan 2026-11-29 ("Yes, both on", sheet research/visual/rr/rr12-sheet.png), lane RR; mirror: Nathan 2026-11-27, lane VF2-B; hue: Nathan 2026-11-27, lane VF2-A; variety on: Nathan 2026-11-11, lane VF-B; tonemap ACES and caustics (animated), depth and waterline: Nathan 2026-11-12, lane VF-A; contact and ground: Nathan 2026-11-12, lane VF-C; embed: Nathan 2026-11-12 blind test, lane VF-C2). */
+export const FX_DEFAULT: Readonly<Fx> = { caustics: true, depth: true, contact: true, ground: true, tonemap: 2, variety: true, waterline: true, embed: true, mix: false, sand: false, shadows: true, hue: true, mirror: true, relief: false, roomlight: true, roomcontact: true };
 
 const TONE: Record<string, 0 | 1 | 2> = { none: 0, off: 0, agx: 1, aces: 2 };
 

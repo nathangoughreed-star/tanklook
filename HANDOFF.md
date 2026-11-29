@@ -92,10 +92,10 @@ Gotcha: the dev server reads the build number at start-up; restart it after merg
 ## Lane sections (current)
 ## RR: room realism, RR1 + RR2 (2026-11-29; lane RR; request R215; branch claude/quirky-franklin-1ee972)
 - Plan `prompts/plan-RR-room-realism.md`; notes and numbers `research/visual/rr/README.md` (top: how room materials reach aqPatch).
-- RR1 fx `roomlight` (OFF): room 0.5x, stronger spill leaving from the tank's top, lighting.ts `setLightUniforms` uniform values only (RR_LIGHT).
-- RR2 fx `roomcontact` (OFF): render/roomLight.ts, one vertex-alpha mesh (stand on floor, tank seam, against wall, wall-floor
+- RR1 fx `roomlight` (ON): room 0.5x, stronger spill leaving from the tank's top, lighting.ts `setLightUniforms` uniform values only (RR_LIGHT).
+- RR2 fx `roomcontact` (ON): render/roomLight.ts, one vertex-alpha mesh (stand on floor, tank seam, against wall, wall-floor
   corner); build.ts `addRoomContact`; viewer.ts one-line rebuild hook; fxPrefs.ts labels; test/rr-roomcontact.test.ts.
-- Waiting on Nathan: sheet `research/visual/rr/rr12-sheet.png`. Not done: band under the hood, cabinet-corner darkening,
+- Nathan 2026-11-29 "Yes, both on" to sheet `research/visual/rr/rr12-sheet.png`: both ON in FX_DEFAULT. Next: RR3 (real surfaces). Not done: band under the hood, cabinet-corner darkening,
   vignette; GPU cost to re-measure on a quiet machine (every run so far under heavy load).
 
 ## BR2: tap label, why line, foraging, Watch mode (2026-11-27; lane BR unit 2; requests R164, R154, R158; branch claude/br2-tap-label-b126e8, base origin/main 93327fe7)
