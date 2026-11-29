@@ -55,3 +55,25 @@ both. Single pictures in `rr12/`.
   so each view was run on its own; zoom 0.55 with the point at y -250 shows the stand and floor.
 
 **2026-11-29: Nathan said "Yes, both on" to sheet 1; `roomlight` and `roomcontact` are ON in `FX_DEFAULT`.** GPU cost still to re-measure on a quiet machine.
+
+## Start here: RR4 (shine, fx `sheen`) for the next RR chat (2026-11-29)
+RR1 + RR2 merged to main as 5c13b666 (build 3325), both ON. RR3 (textures) is its own lane: don't touch woodGrain.ts, a
+new roomTex.ts, the material/texture lines of addWall / addFloor, or the map lines in standModel.ts.
+- Read the plan's RR4 paragraph and "Constraints". Shine = one small shared reflection texture read once per pixel in
+  aqPatch for materials flagged glossy, Fresnel lift at grazing angles, strength from a small per-material table. Start faint
+  (VF6: Nathan called the first pane reflection "washed out").
+- Where the glossy things are: glass panes `glassFx()` (lighting.ts ~215, its own onBeforeCompile; `PANE_REFL`,
+  `PANE_FRESNEL` already exist); room-lit surfaces go through `aqLight()` `uRoomMat` branch (lighting.ts ~352); stand pieces
+  are build.ts `shadedBox` (per-face colour factors, `userData.room`); gear outside the water is gear/common.ts `ROOM`
+  material (line 33, one merged mesh per gear, vertexColors); fake stand / hood highlights are standModel.ts `sheenQuad` /
+  `sheenPlane` (also used for PM1 hoods, build.ts ~786): RR4 may replace them if it looks at least as good.
+- Per-material flag: add a `userData` key and a uniform (not a #define); keep `progKey` (lighting.ts ~690) in step if it
+  changes the program. Every GLSL line lengthens every program's link: keep the shared path short, uniform-switched.
+- Shots: `node scripts/vf-shots.mjs` through scripts/lowprio.ps1, ONE view per invocation (only the first view of a run
+  shows the real scene). Good views: `at:616/-250/160/0.55/0/8` (straight on, stand and floor in shot) and
+  `at:616/-250/160/0.6/40/12` (corner). Sheet builder: copy the PIL snippet idea from this lane (photo left, 4 columns).
+- Measure on a QUIET machine (check `cpuBusyPct` / dev ports in the log; every RR1/RR2 run was too loaded to trust):
+  `--pairs 80 --no-shots` with `--abview` the straight-on view, plus `--perf` and `--cold <dist before>`. Report draw calls /
+  GPU / p95 / cold link with the sheet (lane PF1 is on frame rate).
+- Test file names: the disk is case-insensitive; test/roomlight.test.ts is UI4's. Mine is test/rr-roomcontact.test.ts.
+- Also open from RR2 (optional): dark band under the hood, darker inside cabinet corners (vertex colour in standModel.ts).
