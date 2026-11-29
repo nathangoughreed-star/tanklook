@@ -7,7 +7,7 @@
 // sifting for food". Plain numbers, no three.js, runs in node.
 import { ACT, type SwimPose, type SwimSim, type SwimmerSpec } from '../scene/swimTypes';
 import { MoveClock } from './clock';
-import { BURY, sampleKeys } from './clip';
+import { BURY, UNBURY, sampleKeys, type Clip } from './clip';
 import { restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
@@ -24,7 +24,7 @@ interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
-  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; digU: number; sunk: number;
+  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; digU: number; outU: number; mouth: number; sunk: number; hold?: number; holdOut?: number;
 }
 
 export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number): SwimSim {
@@ -66,7 +66,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], kind: 'lie', place: null }, restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, digU: 0, sunk: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], kind: 'lie', place: null }, restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, digU: 0, outU: 0, mouth: 0, sunk: 0 };
     a.goal = pickGoal(a);
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, calm: 0, fan: 0, dig: 0 });
   }
@@ -91,7 +91,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
     if (dist < a.spec.len * 0.35) {
       a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.clock.still(); a.act = ACT.rest;
       a.restT = a.sp.rest[0] + (a.sp.rest[1] - a.sp.rest[0]) * a.rnd(); if (G.kind === 'sift') a.restT = 6 + 10 * a.rnd();
-      if (G.kind === 'bury') a.restT += BURY.dur;
+      if (G.kind === 'bury') a.restT += BURY.dur; a.outU = 0; a.mouth = 0;
       a.side = a.rnd() < 0.5 ? -1 : 1; a.curlT = a.side * (0.22 + 0.25 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * (0.04 + 0.1 * a.rnd()); a.flipT = 2 + 3 * a.rnd();
       return;
     }
@@ -113,21 +113,24 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
     a.act = ACT.swim;
   }
 
-  /** The explicit dig: play the BURY clip forward (in) or backward (out). Only here does a kuhli leave the surface. */
-  function buryStep(a: Agent, dt: number, dir: 1 | -1) {
-    const before = a.digU;
-    a.digU = Math.max(0, Math.min(1, a.digU + dir * dt / (dir > 0 ? BURY.dur : BURY.dur * 0.6)));
-    const u = a.digU, fl = floor(a.x, a.z), len = a.spec.len;
-    if (dir > 0 && before < 0.7) { const c = BURY.fwd * len / (0.7 * BURY.dur); a.x += Math.cos(a.yaw * D2R) * c * dt; a.z += -Math.sin(a.yaw * D2R) * c * dt; }
-    if (dir < 0 && before < 0.7) { const c = 0.25 * len / (0.7 * BURY.dur * 0.6); a.x += Math.cos(a.yaw * D2R) * c * dt; a.z += -Math.sin(a.yaw * D2R) * c * dt; }
-    a.y = lerp(a.y, fl + sampleKeys(BURY.y, u) * len, dt * 14);
-    a.pitch = lerp(a.pitch, sampleKeys(BURY.pitch, u), dt * 8); a.roll = lerp(a.roll, 0, dt * 4);
-    a.und = lerp(a.und, sampleKeys(BURY.und, u), dt * 8); a.dip = lerp(a.dip, 0, dt * 4);
+  /** The explicit dig: play a clip (BURY going in, UNBURY coming out; both forward). Only here does a kuhli leave the surface. Returns the new clip time. */
+  function clipStep(a: Agent, dt: number, C: Clip, u0: number, held: boolean): number {
+    const u = held ? u0 : Math.min(1, u0 + dt / C.dur), fl = floor(a.x, a.z), len = a.spec.len;
+    if (!held && u0 >= C.fwdU[0] && u0 < C.fwdU[1]) { const c = C.fwd * len / ((C.fwdU[1] - C.fwdU[0]) * C.dur); a.x += Math.cos(a.yaw * D2R) * c * dt; a.z += -Math.sin(a.yaw * D2R) * c * dt; }
+    a.y = lerp(a.y, fl + sampleKeys(C.y, u) * len, dt * 14);
+    a.pitch = lerp(a.pitch, sampleKeys(C.pitch, u), dt * 8); a.roll = lerp(a.roll, 0, dt * 4);
+    a.und = lerp(a.und, sampleKeys(C.und, u), dt * 8); a.dip = lerp(a.dip, 0, dt * 4);
     a.curl = lerp(a.curl, 0.06, dt * 2); a.ss = lerp(a.ss, 0, dt * 2);
+    a.mouth = C.mouth ? sampleKeys(C.mouth, u) : 0;
+    if (!held) keepIn(a, false);
     a.sunk = Math.max(0, fl - a.y); a.act = ACT.rest;
+    return u;
   }
+  const holding = (a: Agent) => a.hold != null && a.hold >= 0;
+  function buryStep(a: Agent, dt: number) { a.digU = clipStep(a, holding(a) ? Math.max(dt, 0.05) : dt, BURY, holding(a) ? a.hold! : a.digU, holding(a)); }
+  function unburyStep(a: Agent, dt: number) { const h = a.holdOut != null && a.holdOut >= 0; if (h) { a.outU = clipStep(a, Math.max(dt, 0.05), UNBURY, a.holdOut!, true); return; } a.outU = clipStep(a, dt, UNBURY, a.outU, false); if (a.outU >= 1) { a.digU = 0; a.outU = 0; a.mouth = 0; } }
   function rest(a: Agent, dt: number) {
-    if (a.goal.kind === 'bury') { buryStep(a, dt, 1); return; }
+    if (a.goal.kind === 'bury') { buryStep(a, dt); return; }
     a.sunk = 0;
     const G = a.goal, st = stand(a, G), k = Math.min(1, dt * 3);
     a.t += dt; a.und = lerp(a.und, G.kind === 'root' ? 0.18 : G.kind === 'sift' ? 0.3 : 0, dt * 3);
@@ -156,9 +159,12 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
     a.yaw = ((a.yaw + 540) % 360) - 180;
     P.x = a.x; P.y = a.y; P.z = a.z; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
     P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = 0; P.und = a.und; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
-    P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : 0; // the mouth works while it sifts
+    P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : a.mouth; // the mouth works while it sifts
   }
   agents.forEach((a, i) => write(a, i));
+  // dev only: scrub the burying clip by hand (`__bhUnd.bury(i, u)` holds fish i at clip time u, `__bhUnd.bury(i, null)` lets it go on) to look at one phase
+  if (typeof window !== 'undefined') (window as unknown as { __bhUnd?: unknown }).__bhUnd = { agents, bury(i: number, u: number | null) { const a = agents[i]; if (u == null) { a.hold = -1; return; } if (a.goal.kind !== 'bury') { a.goal = { p: [a.x, floor(a.x, a.z), a.z], kind: 'bury', place: null }; a.mode = 'rest'; a.restT = 1e6; a.digU = 0; } a.hold = u; a.holdOut = -1; },
+    unbury(i: number, u: number | null) { const a = agents[i]; if (u == null) { a.holdOut = -1; return; } a.hold = -1; if (a.goal.kind !== 'bury') a.goal = { p: [a.x, floor(a.x, a.z), a.z], kind: 'bury', place: null }; a.mode = 'rest'; a.digU = 1; a.restT = 0; a.holdOut = u; } };
 
   return {
     act: id => { const i = byId.get(id); return i == null ? -1 : agents[i].act; },
@@ -170,7 +176,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
       for (let i = 0; i < agents.length; i++) {
         const a = agents[i];
         if (a.mode === 'rest') {
-          if (a.restT <= 0 && a.goal.kind === 'bury' && a.digU > 0) buryStep(a, dt, -1); else { rest(a, dt); a.restT -= dt; }
+          if (a.restT <= 0 && a.goal.kind === 'bury' && a.digU > 0) unburyStep(a, dt); else { rest(a, dt); a.restT -= dt; }
           if (a.restT <= 0 && !(a.goal.kind === 'bury' && a.digU > 0)) { if (a.goal.place) map.release(a.goal.place, a.spec.id); a.goal = pickGoal(a); a.mode = 'go'; a.act = ACT.swim; a.clock.kick(); }
         } else travel(a, dt);
       }
@@ -189,7 +195,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
       for (const [id, i] of byId) {
         if (ids && !ids.includes(id)) continue;
         const a = agents[i], h = a.spec.home;
-        a.x = h.x; a.y = h.y; a.z = h.z; a.yaw = h.yaw; a.pitch = 0; a.roll = 0; a.mode = 'go'; a.digU = 0; a.sunk = 0;
+        a.x = h.x; a.y = h.y; a.z = h.z; a.yaw = h.yaw; a.pitch = 0; a.roll = 0; a.mode = 'go'; a.digU = 0; a.outU = 0; a.mouth = 0; a.sunk = 0;
         if (a.goal.place) map.release(a.goal.place, id);
         a.goal = pickGoal(a); write(a, i);
       }

@@ -10,7 +10,7 @@ export function sampleKeys(k: Keys, u: number): number {
   return k[k.length - 1][1];
 }
 export interface Clip {
-  /** Seconds forward (exit: backward over 0.6 of it). */
+  /** Seconds, start to end. Always played forward (an exit is its own clip, never the entry backwards: a loach does not swim tail-first out of the sand). */
   dur: number;
   /** Body-centre height over the surface in body lengths. */
   y: Keys;
@@ -18,13 +18,23 @@ export interface Clip {
   pitch: Keys;
   /** Whole-body wave strength 0..1. */
   und: Keys;
-  /** Body lengths travelled forward over the whole clip (spent while u < 0.7). */
-  fwd: number;
+  /** Body lengths travelled forward, spread evenly over `fwdU` = [from u, to u]. */
+  fwd: number; fwdU: [number, number];
+  /** Mouth working 0..1 (the `breath` channel). Optional. */
+  mouth?: Keys;
 }
-/** A kuhli going into the sand: nose down and digging with a strong wave, sliding under, turning up so the head ends just out of the bed, tail under. */
+/** A kuhli going into the sand: pushes its nose down and in with a strong wave, the body following down the same hole (tail last, still wriggling above the bed), sliding under, then turning up so only the head ends out of the bed, tail under. */
 export const BURY: Clip = {
-  dur: 3.6, fwd: 0.2,
-  y: [[0, 0.044], [0.3, -0.1], [0.7, -0.1], [1, -0.09]],
-  pitch: [[0, 0], [0.3, -35], [0.55, -10], [0.7, 0], [1, 25]],
-  und: [[0, 0.5], [0.3, 1], [0.7, 0.7], [1, 0]],
+  dur: 4.2, fwd: 0.35, fwdU: [0.1, 0.6],
+  y: [[0, 0.044], [0.12, 0.03], [0.35, -0.1], [0.75, -0.11], [1, -0.12]],
+  pitch: [[0, 0], [0.12, -30], [0.35, -40], [0.55, -15], [0.75, 0], [1, 28]],
+  und: [[0, 0.4], [0.12, 0.9], [0.5, 1], [0.75, 0.7], [1, 0]],
+  mouth: [[0, 0], [0.1, 0.8], [0.6, 0.8], [0.75, 0]],
+};
+/** Coming out: from the buried pose (head out, tail under) the head pushes on forward and up, the wave comes back, the body slides out head first and settles on the bed. */
+export const UNBURY: Clip = {
+  dur: 2.6, fwd: 0.9, fwdU: [0.1, 0.9],
+  y: [[0, -0.12], [0.45, -0.04], [1, 0.044]],
+  pitch: [[0, 28], [0.4, 14], [1, 0]],
+  und: [[0, 0], [0.25, 0.8], [1, 0.6]],
 };
