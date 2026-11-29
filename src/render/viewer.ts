@@ -321,6 +321,7 @@ export class Viewer {
   readonly roam = new Roam();
   readonly crawl = new Crawl();
   private crawlers: THREE.Object3D[] = [];
+  private feeders: THREE.Object3D[] = [];
   readonly cling = new Cling();
   private clingers: THREE.Object3D[] = [];
   private roamT = 0;
@@ -329,14 +330,14 @@ export class Viewer {
   /** What can move: plants that sway, fish that swim (and the free swimmers among them that drift). Redone after every rebuild. */
   private scanMovers() {
     if (!this.swayScan) return;
-    this.swayScan = false; let pl = false, fi = false, bu = false; const dr: THREE.Object3D[] = [], cr: THREE.Object3D[] = [], cl: THREE.Object3D[] = [];
+    this.swayScan = false; let pl = false, fi = false, bu = false; const dr: THREE.Object3D[] = [], cr: THREE.Object3D[] = [], cl: THREE.Object3D[] = [], fe: THREE.Object3D[] = [];
     for (const vp of this.vps) {
       // the outlets' current in this tank (gear3d userData.jets, scene/flow.ts): the plants' sway and the roaming fish feel it
       const jets: FlowJet[] = []; vp.scene?.traverse(o => { if (o.userData.jets) jets.push(...(o.userData.jets as FlowJet[])); });
       this.jetsOf.set(vp, jets);
-      vp.scene?.traverse(o => { if (o.userData.sway) pl = true; if (o.userData.bubbles && o.visible) bu = true; if (o.userData.swimmer) fi = true; if (o.userData.roam) { dr.push(o); o.userData.flowJets = jets; } if (o.userData.crawl) cr.push(o); if (o.userData.cling) cl.push(o); });
+      vp.scene?.traverse(o => { if (o.userData.sway) pl = true; if (o.userData.bubbles && o.visible) bu = true; if (o.userData.swimmer) fi = true; if (o.userData.roam) { dr.push(o); o.userData.flowJets = jets; } if (o.userData.crawl) cr.push(o); if (o.userData.feeder) fe.push(o); if (o.userData.cling) cl.push(o); });
     }
-    this.swayAny = pl; this.bubAny = bu; this.swimAny = fi; this.drifters = dr; this.crawlers = cr; this.clingers = cl;
+    this.swayAny = pl; this.bubAny = bu; this.swimAny = fi; this.drifters = dr; this.crawlers = cr; this.feeders = fe; this.clingers = cl;
   }
   private swayDue() {
     if (!(this.sway || this.swim) || this.reveal || this.needsBuild || perf.level > 0 || fxClock.frozen != null) { this.swayAt = 0; return false; }
@@ -864,7 +865,7 @@ export class Viewer {
     if (this.needsBuild) this.build();
     this.scanMovers();
     const swimOn = this.swim && !this.swimAuto && !this.exporting;
-    SWIM.uSwim.value.set(this.swayT / 1000, swimOn ? 1 : 0); { const dt = (this.swayT - this.roamT) / 1000; this.roamT = this.swayT; this.roam.update(this.drifters, dt, swimOn, !!this.sel.fish); this.crawl.update(this.crawlers, dt, swimOn, !!this.sel.fish); this.cling.update(this.clingers, dt, swimOn, !!this.sel.fish); }
+    SWIM.uSwim.value.set(this.swayT / 1000, swimOn ? 1 : 0); { const dt = (this.swayT - this.roamT) / 1000; this.roamT = this.swayT; this.roam.update(this.drifters, dt, swimOn, !!this.sel.fish); this.crawl.update(this.crawlers, dt, swimOn, !!this.sel.fish); this.crawl.feed(this.feeders, dt, swimOn, !!this.sel.fish); this.cling.update(this.clingers, dt, swimOn, !!this.sel.fish); }
     BUB.uBubT.value = this.swayT / 1000; // the bubbles rise on the same clock (still when it stops)
     SWAY.uSway.value.set(this.swayT / 1000, this.sway && !this.exporting ? PLANT_SWAY_AMP : 0);
     const sc = this.store.scene, w = this.host.clientWidth, h = Math.max(60, this.host.clientHeight - this.reserve), r = this.renderer;

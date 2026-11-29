@@ -20,11 +20,30 @@ function poseLimbs(root: THREE.Object3D, hind: number, fore: number) {
 }
 
 const cheliOf = new WeakMap<THREE.Object3D, THREE.Object3D[]>();
-/** Work a shrimp's feeding arms (FB2): the two front pairs swing up and down about their root, a little out of step, ~3 Hz, `amt` 0..1. */
+// One pick stroke of a feeding arm (Nathan 2026-11-29: shrimp constantly pick at surfaces): phase, shoulder lift (+ up), shoulder
+// swing in toward the midline, elbow fold (+ folds the pincer up and back). At the mouth, out and down to the surface, a short
+// pinch and scrape there, then folded back up to the mouth where it works the bite while the other arms take their turn.
+const PICK: [number, number, number, number][] = [[0, 0.25, 0.4, 2.0], [0.12, 0.12, 0.1, 0.9], [0.3, -0.75, -0.12, -0.5], [0.38, -0.8, -0.04, -0.35], [0.46, -0.68, 0, -0.1], [0.68, 0.25, 0.4, 2.0], [1, 0.25, 0.4, 2.0]];
+const _pk = [0, 0, 0];
+function pickPose(ph: number) {
+  let k = 1; while (k < PICK.length - 1 && PICK[k][0] < ph) k++;
+  const a = PICK[k - 1], b = PICK[k], u = Math.min(1, Math.max(0, (ph - a[0]) / (b[0] - a[0]))), e = u * u * (3 - 2 * u);
+  for (let j = 0; j < 3; j++) _pk[j] = a[j + 1] + (b[j + 1] - a[j + 1]) * e;
+  return _pk;
+}
+/** Work a shrimp's feeding arms: each of the four small front arms picks on its own stroke (~1.7 a second, a little
+ *  irregular), left and right alternating and the two pairs a quarter stroke apart, so food is always on the way to the
+ *  mouth. `amt` 0..1 blends from the resting pose (walking) to full picking (sitting). */
 function workClaws(root: THREE.Object3D, amt: number, t: number, id: number) {
   let cs = cheliOf.get(root);
   if (!cs) { cs = []; root.traverse(o => { if (o.userData.cheli) cs!.push(o); }); cheliOf.set(root, cs); }
-  for (const c of cs) { const side = c.userData.cheli.side as number; c.rotation.z = amt * (0.12 + 0.34 * Math.sin(6.2832 * 3.1 * t + id * 1.3 + (side > 0 ? 0 : 1.6))); c.rotation.y = amt * 0.18 * Math.sin(6.2832 * 1.9 * t + id + (side > 0 ? 0.7 : 2.1)); }
+  for (const c of cs) {
+    const { side, i, elbow } = c.userData.cheli as { side: number; i: number; elbow: THREE.Object3D }, seed = id * 0.37 + i * 0.25 + (side > 0 ? 0 : 0.5);
+    const rate = 1.7 + 0.2 * Math.sin(id * 2.1 + i * 1.3 + side), ph = (t * rate + seed + 0.12 * Math.sin(t * 0.9 + seed * 7)) % 1;
+    const [lift, inw, fold] = pickPose(ph), chew = ph > 0.68 ? 0.18 * Math.sin(t * 31 + seed * 5) : 0; // working the bite at the mouth
+    c.rotation.set(0, side * inw * amt, lift * amt); elbow.rotation.z = (fold + chew) * amt;
+    c.updateMatrix(); elbow.updateMatrix();
+  }
 }
 
 /** Bounds of a flat vertical pane for a body of `size`, and which way is into the water; null if the pane is not flat (bowl, relief wall). */
@@ -48,6 +67,14 @@ export class Crawl {
   private seed = 4242;
   private t = 0;
   reset() { this.sim?.reset(); this.seed++; this.key = ''; }
+  private ft = 0;
+  private fed = new Set<THREE.Object3D>();
+  /** Shrimp perched where they do not crawl (on hardscape, under an overhang): they stay put but keep picking (userData.feeder from build.ts). */
+  feed(meshes: THREE.Object3D[], dt: number, on: boolean, paused: boolean) {
+    if (!on) { for (const m of this.fed) workClaws(m, 0, 0, 0); this.fed.clear(); return; }
+    if (!paused && dt > 0) this.ft += Math.min(dt, 0.2);
+    for (const m of meshes) { workClaws(m, 1, this.ft, (m.userData.feeder as { id: number }).id); m.updateMatrixWorld(true); this.fed.add(m); }
+  }
   update(meshes: THREE.Object3D[], dt: number, on: boolean, paused: boolean) {
     if (!on || !meshes.length) { this.home(); return; }
     const world = (meshes[0].userData.crawl as CrawlData).world, { field, key: wk } = swimFieldFor(world);
