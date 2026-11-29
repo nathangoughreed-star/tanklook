@@ -390,5 +390,13 @@
    "preset": "clear"
   }
  },
- "fin_opacity_source": "translucent, caudal pigmented, pectoral clear (photo check): planted tanks: dorsal and anal plants faintly through with an opaque red edge; caudal red throughout, barely through; pectorals clear. Commons: Diamant Regenbogenfisch (Melanotaenia praecox).jpg, MELANOTAENIA PRAECOX cropped.JPG, Melanotaenia praecox.jpg, Dwarf neon rainbows.jpg"
+ "fin_opacity_source": "translucent, caudal pigmented, pectoral clear (photo check): planted tanks: dorsal and anal plants faintly through with an opaque red edge; caudal red throughout, barely through; pectorals clear. Commons: Diamant Regenbogenfisch (Melanotaenia praecox).jpg, MELANOTAENIA PRAECOX cropped.JPG, Melanotaenia praecox.jpg, Dwarf neon rainbows.jpg",
+ "erase": [
+  [
+   566,
+   8,
+   642,
+   31
+  ]
+ ]
 }

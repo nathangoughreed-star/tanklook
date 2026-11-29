@@ -351,8 +351,9 @@
   12.5
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented"
  },
  "sat": 0.82,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "pigmented (photo check): 2026-11-26; r_planted, r_main, r_salem1 (Commons Epalzeorhynchos frenatum); red-orange caudal and dorsal show almost no background"
 }

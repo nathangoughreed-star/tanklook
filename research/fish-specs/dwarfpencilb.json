@@ -347,8 +347,15 @@
   12.3
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "clear",
+  "dorsal": {
+   "preset": "pigmented"
+  },
+  "anal": {
+   "preset": "pigmented"
+  }
  },
  "sat": 0.76,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "clear, dorsal pigmented, anal pigmented (photo check): 2026-11-26; Nannostomus_marginatus-adultes_Weibchen.jpg; plant visible through caudal, pectoral and pale dorsal tip (1 photo, low confidence)"
 }

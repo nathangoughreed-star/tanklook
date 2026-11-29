@@ -375,8 +375,12 @@
   18.2
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "clear"
+  }
  },
  "sat": 0.7,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "pigmented, pectoral clear (photo check): 2026-11-26; Cichlidae_Pelvicachromis_pulcher_4.jpg, Pelvicachromis_pulcher_(male).jpg, (female) + 1; coloured caudal, dorsal, anal show background faintly, pectoral glassy"
 }
