@@ -7,6 +7,7 @@
 // Everything species-specific is data (species.json `mind`), no species code here.
 import type { AffordanceMap, Place } from './affordance';
 import type { V3 } from './shapes';
+import { penetration, type Cap } from './hitbox';
 
 export type Behavior = 'rest' | 'forage' | 'explore' | 'follow' | 'hide' | 'home' | 'air';
 export type DriveKey = 'rest' | 'forage' | 'explore' | 'company' | 'security' | 'social' | 'air';
@@ -99,7 +100,9 @@ export class Mind {
 }
 
 /** Where everyone is and what they do: written by every sim each step, read to find neighbours and to spread a startle. */
-export interface ColonyEntry { id: number; kind: string; sex: string; x: number; y: number; z: number; yaw: number; beh: Behavior; resting: boolean; len: number }
+export interface ColonyEntry { id: number; kind: string; sex: string; x: number; y: number; z: number; yaw: number; beh: Behavior; resting: boolean; len: number;
+  /** hitbox: body radius (mm), where the fish is heading (its goal pose, same as the body when it rests), and whether its species piles / knots (bodies may overlap, not in an identical pose) */
+  rad?: number; goal?: { x: number; y: number; z: number; yaw: number }; pile?: boolean }
 export class Colony {
   readonly all = new Map<number, ColonyEntry>();
   private react = new Map<number, (x: number, y: number, z: number, spread: boolean) => void>();
@@ -115,6 +118,18 @@ export class Colony {
       if (Math.hypot(e.x - me.x, e.y - me.y, e.z - me.z) <= r) out.push(e);
     }
     return out;
+  }
+  /** Body capsule of an entry now, or where it is heading. */
+  cap(e: ColonyEntry, goal = false): Cap { const g = goal && e.goal ? e.goal : e; return { x: g.x, y: g.y, z: g.z, yaw: g.yaw, len: e.len, rad: e.rad ?? 0.12 * e.len }; }
+  /** Would a body `c` of fish `id` overlap another fish's capsule, where it is now or where it is heading? Returns the fish id in the way, or -1. */
+  blocker(id: number, c: Cap, pile: boolean): number {
+    const me = this.all.get(id);
+    for (const e of this.all.values()) {
+      if (e.id === id) continue;
+      const both = pile && !!e.pile && !!me && e.kind === me.kind;
+      if (penetration(c, this.cap(e), both) > 0 || (e.goal && penetration(c, this.cap(e, true), both) > 0)) return e.id;
+    }
+    return -1;
   }
   /** The nearest same-kind fish (any distance), optionally of the other sex only. */
   nearest(id: number, other = false): ColonyEntry | null {
@@ -151,13 +166,14 @@ export function pickIndex(w: number[], rnd: () => number): number {
 }
 
 /** The nearest free cover place of the species' escape kind within `maxD` mm of the fish, preferring ones away from the source of the fright. */
-export function findCover(map: AffordanceMap, tags: string[], at: V3, src: V3 | null, maxD: number, fish: number): Place | null {
+export function findCover(map: AffordanceMap, tags: string[], at: V3, src: V3 | null, maxD: number, fish: number, ok?: (p: Place) => boolean): Place | null {
   let best: Place | null = null, bs = 1e12;
   for (const p of map.places) {
     const ti = tags.indexOf(p.tag); if (ti < 0) continue;
     if (p.owner != null && p.owner !== fish) continue;
     if (p.users >= p.capacity && p.owner !== fish) continue;
     const d = Math.hypot(p.p[0] - at[0], p.p[1] - at[1], p.p[2] - at[2]); if (d > maxD) continue;
+    if (ok && !ok(p)) continue;
     let s = d + ti * 60;
     if (src) { // a spot on the far side of the fish from the source is better, one beyond the source is poor
       const ax = at[0] - src[0], az = at[2] - src[2], bx = p.p[0] - at[0], bz = p.p[2] - at[2], la = Math.hypot(ax, az) || 1, lb = Math.hypot(bx, bz) || 1;

@@ -11,6 +11,7 @@ import { BURY, sampleKeys } from './clip';
 import { restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
+import { penetration, type Cap } from './hitbox';
 import { BH_SPECIES, type BhSpecies } from './species';
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
 
@@ -40,6 +41,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     return c;
   };
 
+  const sepV: V3 = [0, 0, 0], capOf = (a: Agent): Cap => ({ x: a.x, y: a.y, z: a.z, yaw: a.yaw, len: a.spec.len, rad: a.rad });
   const dist3 = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
   const mkGoal = (p: V3, kind: Kind, place: Place | null, act: Behavior, extra: Partial<Goal> = {}): Goal => ({ p, kind, place, act, dig: false, food: -1, follow: null, rest: null, ...extra });
   const kindOfTag = (a: Agent, tag: string): Kind => (a.sp.places.find(e => e[0] === tag)?.[2] as Kind | undefined) ?? 'lie';
@@ -57,10 +59,17 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       const sc = f.amount / (1 + d / 400) * (0.7 + 0.6 * a.rnd()); if (sc > bs) { bs = sc; a.cand.patch = f.id; }
     }
     const t = colony.nearest(a.spec.id); if (t && Math.hypot(t.x - a.x, t.z - a.z) < 18 * len) a.cand.target = t;
-    a.cand.cover = findCover(map, mm.escape.tags, at, null, 600, a.spec.id);
-    const b = m.choose({ rest: 1, forage: a.cand.patch >= 0 ? 1 : 0, explore: 1, follow: a.cand.target ? 1 : 0, hide: 1 });
-    return goalFor(a, b) ?? restGoal(a);
+    a.cand.cover = findCover(map, mm.escape.tags, at, null, 600, a.spec.id, q => !blocked(a, q.p));
+    // a goal whose body would overlap another fish (where it is or is heading) is not taken: ask the mind again, then a rest spot that fits
+    for (let tries = 0; tries < 4; tries++) {
+      const b = m.choose({ rest: 1, forage: a.cand.patch >= 0 ? 1 : 0, explore: 1, follow: a.cand.target ? 1 : 0, hide: 1 }), G = goalFor(a, b);
+      if (G && (b === 'hide' || b === 'follow' || !blocked(a, G.p))) return G;
+      if (G?.place) rel(G.place, a.spec.id);
+    }
+    return restGoal(a);
   }
+  /** Another fish's body (kuhli of its own kind may lie crossed or beside, not in an identical pose) is where this one would lie. */
+  const blocked = (a: Agent, p: V3) => colony.blocker(a.spec.id, { x: p[0], y: floor(p[0], p[2]), z: p[2], yaw: Math.atan2(-(p[2] - a.z), p[0] - a.x) * R2D, len: a.spec.len, rad: a.rad }, true) >= 0;
   function goalFor(a: Agent, b: Behavior): Goal | null {
     const mm = a.sp.mind, len = a.spec.len;
     if (b === 'rest') return restGoal(a);
@@ -82,7 +91,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   }
   /** A fright or a low-security retreat: the nearest cover of the escape kind, else under the sand where it is, else flat on the bed. */
   function hideGoal(a: Agent, src: V3 | null): Goal {
-    const esc = a.sp.mind.escape, q = findCover(map, esc.tags, [a.x, a.y, a.z], src, 700, a.spec.id), fr: [number, number] = [esc.freeze[0] * (1.3 - 0.6 * a.mind.p.boldness), esc.freeze[1] * (1.3 - 0.6 * a.mind.p.boldness)];
+    const esc = a.sp.mind.escape, q = findCover(map, esc.tags, [a.x, a.y, a.z], src, 700, a.spec.id, p => !blocked(a, p.p)), fr: [number, number] = [esc.freeze[0] * (1.3 - 0.6 * a.mind.p.boldness), esc.freeze[1] * (1.3 - 0.6 * a.mind.p.boldness)];
     if (q) { clm(q, a.spec.id); return mkGoal([q.p[0], q.p[1], q.p[2]], kindOfTag(a, q.tag), q, 'hide', { rest: fr }); }
     const buryOk = map.sandAt(a.x, a.z).buryable;
     return mkGoal([a.x, floor(a.x, a.z), a.z], buryOk ? 'bury' : 'lie', null, 'hide', { rest: fr });
@@ -93,8 +102,8 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (mm.group.kind === 'knot' && a.rnd() < Math.min(0.75, mm.group.pull * soc * 0.5)) {
       const mates = [...colony.all.values()].filter(e => e.id !== a.spec.id && e.kind === a.ce.kind && e.resting && Math.hypot(e.x - a.x, e.z - a.z) < 14 * a.spec.len);
       if (mates.length) {
-        const t = mates[Math.floor(a.rnd() * mates.length)], ang = a.rnd() * 6.283, off = a.spec.len * (0.16 + 0.16 * a.rnd()), x = t.x + Math.cos(ang) * off, z = t.z + Math.sin(ang) * off;
-        if (clear(x, floor(x, z) + a.rad, z, g) > a.rad * 1.2) return mkGoal([x, floor(x, z), z], 'lie', null, 'rest');
+        const t = mates[Math.floor(a.rnd() * mates.length)], ang = a.rnd() * 6.283, off = a.spec.len * (0.2 + 0.14 * a.rnd()), x = t.x + Math.cos(ang) * off, z = t.z + Math.sin(ang) * off;
+        if (clear(x, floor(x, z) + a.rad, z, g) > a.rad * 1.2 && colony.blocker(a.spec.id, { x, y: floor(x, z), z, yaw: a.yaw, len: a.spec.len, rad: a.rad }, true) < 0) return mkGoal([x, floor(x, z), z], 'lie', null, 'rest');
       }
     }
     const ws = sp.places.map((e, i) => e[1] * (i === a.mind.p.fav ? 2.5 : 1)), tot = ws.reduce((s2, v) => s2 + v, 0);
@@ -102,7 +111,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       let r = a.rnd() * tot, ent = sp.places[0];
       for (let i = 0; i < sp.places.length; i++) { r -= ws[i]; if (r <= 0) { ent = sp.places[i]; break; } }
       const [tag, , kind] = ent;
-      const cands = map.places.filter(p => p.tag === (tag as PlaceTag) && usable(a, p) && Math.hypot(p.p[0] - a.x, p.p[2] - a.z) > 2 * a.rad * 4);
+      const cands = map.places.filter(p => p.tag === (tag as PlaceTag) && usable(a, p) && Math.hypot(p.p[0] - a.x, p.p[2] - a.z) > 2 * a.rad * 4 && !blocked(a, p.p));
       if (!cands.length) continue;
       const rn = (p: V3) => { let n = 0; for (const e of colony.all.values()) if (e.id !== a.spec.id && e.kind === a.ce.kind && e.resting && Math.hypot(e.x - p[0], e.z - p[2]) <= mm.group.radius * a.spec.len) n++; return n; };
       const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 250) * (1 + mm.group.pull * soc * Math.min(3, rn(c.p)))), c = cands[pickIndex(w, a.rnd)]; clm(c, a.spec.id);
@@ -124,7 +133,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
-    const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len };
+    const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: true };
     const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, digU: 0, sunk: 0 };
     colony.set(ce);
     a.goal = pickGoal(a);
@@ -244,7 +253,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     P.x = a.x; P.y = a.y; P.z = a.z; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
     P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = 0; P.und = a.und; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
     P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : 0; // the mouth works while it sifts
-    const e = a.ce; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.kind !== 'sift';
+    const e = a.ce; e.goal = undefined; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.kind !== 'sift';
   }
   agents.forEach((a, i) => write(a, i));
 
@@ -274,13 +283,23 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
           if (a.restT <= 0 && !(G.kind === 'bury' && a.digU > 0)) leaveRest(a);
         } else travel(a, dt);
       }
-      // two kuhlis never lie in the same spot: bodies that overlap in a near-identical pose read as one fish with a ghost (Nathan 2026-11-28). A soft push keeps their
-      // middles apart; side by side and parallel is fine (a knot, S4).
+      // two kuhlis never lie in the same spot: bodies in a near-identical pose read as one fish with a ghost (Nathan 2026-11-28). Side by side and parallel, or crossed, is
+      // fine in a knot (hitbox.ts `penetration` with pile = true). The mover is pushed out; two resting ones are both eased apart.
       for (let i = 0; i < agents.length; i++) for (let j = i + 1; j < agents.length; j++) {
-        const A = agents[i], B = agents[j], dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz), min = 0.16 * A.spec.len;
-        if (d >= min || Math.abs(A.y - B.y) > 4 * A.rad) continue;
-        const push = (min - d) * Math.min(1, dt * 6) * 0.5, nx = d > 1e-3 ? dx / d : Math.cos(A.ph), nz = d > 1e-3 ? dz / d : Math.sin(A.ph);
-        A.x -= nx * push; A.z -= nz * push; B.x += nx * push; B.z += nz * push;
+        const A = agents[i], B = agents[j], pen = penetration(capOf(A), capOf(B), true, sepV);
+        if (pen <= 0) continue;
+        const ma = A.mode === 'go' || A.goal.kind === 'sift', mb = B.mode === 'go' || B.goal.kind === 'sift', wa = ma === mb ? 0.5 : ma ? 1 : 0, wb = 1 - wa, push = (pen * 0.5 + 0.1) * Math.min(1, dt * 8) * 2;
+        A.x += sepV[0] * push * wa; A.z += sepV[2] * push * wa; B.x -= sepV[0] * push * wb; B.z -= sepV[2] * push * wb;
+      }
+      // a moving or sifting kuhli is eased out of other kinds' bodies (the cory, gudgeon and krib sims shove their own movers)
+      for (const A of agents) {
+        if (A.mode === 'rest' && A.goal.kind !== 'sift') continue;
+        const me = capOf(A);
+        for (const e of colony.all.values()) {
+          if (e.kind === A.ce.kind) continue;
+          const pen = penetration(me, colony.cap(e), false, sepV); if (pen <= 0) continue;
+          const k = pen * 0.5 + 0.1; A.x += sepV[0] * k; A.z += sepV[2] * k; me.x = A.x; me.z = A.z;
+        }
       }
       for (let i = 0; i < agents.length; i++) write(agents[i], i);
     },
