@@ -26,7 +26,7 @@ interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; dart: number; mt: number; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
-  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; digU: number; sunk: number;
+  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; digU: number; sunk: number; swing: number; swingRate: number;
 }
 
 export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhUndSim {
@@ -125,7 +125,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, digU: 0, sunk: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, digU: 0, sunk: 0, swing: 0, swingRate: 0 };
     colony.set(ce);
     a.goal = pickGoal(a);
     colony.onStartle(spec.id, (x, y, z, spread) => react(a, x, y, z, spread));
@@ -193,7 +193,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     // pose: lying along the bed (pitch and roll from the ground under it), the wave on at every speed
     const n: V3 = [-(floor(a.x + 8, a.z) - floor(a.x - 8, a.z)) / 16, 1, -(floor(a.x, a.z + 8) - floor(a.x, a.z - 8)) / 16], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
     a.pitch = lerp(a.pitch, ang.pitch, dt * 5); a.roll = lerp(a.roll, ang.roll, dt * 5);
-    a.und = lerp(a.und, 0.5 + 0.5 * c.v, dt * 6);
+    a.und = lerp(a.und, c.v > 0.03 ? 0.45 + 0.55 * c.v : 0, dt * 6); // only while it is moving along
     // a gentle curl into the turn
     a.curl = lerp(a.curl, -Math.max(-1, Math.min(1, diff / 60)) * 0.14, dt * 4); a.ss = lerp(a.ss, 0, dt * 3); a.dip = lerp(a.dip, 0, dt * 4);
     a.act = a.dart > 0 ? ACT.startled : ACT.swim;
@@ -216,11 +216,13 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (a.goal.kind === 'bury') { buryStep(a, dt, 1); return; }
     a.sunk = 0;
     const G = a.goal, st = stand(a, G), k = Math.min(1, dt * 3);
-    a.t += dt; a.und = lerp(a.und, G.kind === 'root' ? 0.18 : G.kind === 'sift' ? 0.3 : 0, dt * 3);
+    a.t += dt; a.und = lerp(a.und, 0, dt * 4); // the snake-like wave is for getting about only (Nathan 2026-11-29, R221): sifting and resting keep the body still apart from one slow bend to a new feeding spot
     if (G.kind === 'sift') {
-      // creep on along the sand with the head down and bobbing, the body curl swapping side now and then
-      a.flipT -= dt; if (a.flipT <= 0) { a.side = -a.side; a.curlT = a.side * (0.2 + 0.3 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * (0.05 + 0.1 * a.rnd()); a.flipT = 2 + 4 * a.rnd(); a.yaw += (a.rnd() - 0.5) * 50; }
-      const bob = 0.5 + 0.5 * Math.sin(a.t * 5.2 + a.ph), creep = a.spec.len * 0.08 * (0.4 + 0.6 * bob);
+      // head down at the sand and bobbing, the body still; every 6-14 s ONE slow bend swings the head to a new feeding spot (curl to the other side, a turn of up to 60 degrees over a second or two), then it settles
+      a.flipT -= dt;
+      if (a.flipT <= 0) { a.side = -a.side; a.curlT = a.side * (0.2 + 0.3 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * (0.04 + 0.08 * a.rnd()); a.flipT = 6 + 8 * a.rnd(); const turn = (a.rnd() - 0.5) * 120; a.swing = 1.8; a.swingRate = turn / 1.8; }
+      if (a.swing > 0) { a.swing -= dt; a.yaw += a.swingRate * dt * Math.sin(Math.PI * Math.max(0, a.swing) / 1.8); }
+      const bob = 0.5 + 0.5 * Math.sin(a.t * 5.2 + a.ph), creep = a.spec.len * 0.025 * (0.4 + 0.6 * bob) + (a.swing > 0 ? a.spec.len * 0.06 : 0);
       a.x += Math.cos(a.yaw * D2R) * creep * dt; a.z += -Math.sin(a.yaw * D2R) * creep * dt;
       a.dip = lerp(a.dip, (G.dig ? 0.2 : 0.1) + 0.07 * bob, dt * 6);
       if (G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
@@ -234,7 +236,8 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const n: V3 = [-(floor(a.x + 8, a.z) - floor(a.x - 8, a.z)) / 16, 1, -(floor(a.x, a.z + 8) - floor(a.x, a.z - 8)) / 16], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
     a.pitch = lerp(a.pitch, G.kind === 'bury' ? 24 : G.kind === 'root' ? ang.pitch + 10 * Math.sin(a.ph) : ang.pitch, dt * 3); a.roll = lerp(a.roll, G.kind === 'root' ? 25 * Math.sin(a.ph * 2) : ang.roll, dt * 3);
     const sc = G.kind === 'bury' ? 0.08 : G.kind === 'root' ? 0.38 : 1;
-    a.curl = lerp(a.curl, a.curlT * sc, dt * 2.5); a.ss = lerp(a.ss, a.ssT * (G.kind === 'bury' ? 0.3 : 1), dt * 2.5);
+    const kc = G.kind === 'sift' ? 1.1 : 2.5; // the bend of a sifting fish is slow
+    a.curl = lerp(a.curl, a.curlT * sc, dt * kc); a.ss = lerp(a.ss, a.ssT * (G.kind === 'bury' ? 0.3 : 1), dt * kc);
     a.act = actFor(G);
   }
 
