@@ -1,13 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
+import { FX, setFx } from '../src/render/fx';
 import { WOOD_LOOK, applyGrainUV, woodTexture } from '../src/render/woodGrain';
 
 describe('wood grain (lane WG1)', () => {
-  it('only wood finishes get a texture; laminate stays plain', () => {
-    expect(woodTexture('oak')).not.toBeNull();
-    expect(woodTexture('black')).toBeNull();
-    expect(woodTexture('white')).toBeNull();
-    expect(Object.keys(WOOD_LOOK)).toEqual(['oak']);
+  it('only wood finishes get a wood texture; with roomtex off, laminate stays plain', () => {
+    const was = FX.roomtex; setFx({ roomtex: false });
+    try {
+      expect(woodTexture('oak')).not.toBeNull();
+      expect(woodTexture('black')).toBeNull();
+      expect(woodTexture('white')).toBeNull();
+      expect(Object.keys(WOOD_LOOK)).toEqual(['oak']);
+    } finally { setFx({ roomtex: was }); }
+  });
+  it('RR3: with roomtex on, black / white / painted stands get a shared faint satin grain', () => {
+    const was = FX.roomtex; setFx({ roomtex: true });
+    try {
+      const b = woodTexture('black'); expect(b).not.toBeNull(); expect(woodTexture('white')).toBe(b); expect(woodTexture('oak', 'satin')).toBe(b);
+      expect(woodTexture('oak')).not.toBe(b);
+    } finally { setFx({ roomtex: was }); }
   });
   it('the texture is shared, varies, and has a usable mean', () => {
     const t = woodTexture('oak')!; expect(woodTexture('oak')).toBe(t);

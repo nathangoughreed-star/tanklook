@@ -22,6 +22,7 @@ import { lightProduct } from '../data/gearCatalog';
 import { addProductLight } from './light3d';
 import { CAST, CAST_GLSL } from './castShadow';
 import { roomOf } from '../scene/roomlight';
+import { SHEEN_U, SHEEN_GLSL } from './sheen';
 import { AQ_MAX, LAMP_Y, LUXW, barZ, beamExp, emitters, ledBarDepth, lampHeight, mountOf, lightEnvCached, lightOutCached, renderBright, fixtureOf, techOf, tubeLayout, tubeOf, type Emitter, type LightEnv, type LightScene } from '../scene/lightout';
 // the fixture geometry lives with the light-output model now (lane K); re-exported so importers stay as they were
 export { AQ_MAX, LAMP_Y, emitters, fitSpots, lampHeight, type Emitter } from '../scene/lightout';
@@ -212,12 +213,12 @@ void main() {
  * the front pane a faint diagonal reflection that drifts a little as the camera moves and grows toward grazing views.
  * Uniforms only (uFxLine, the shared water box): switching it never recompiles; one program for every pane.
  */
-export const LINE_MM = 0.9, MENISCUS_MM = 4, PANE_REFL = 0.018, PANE_FRESNEL = 0.025; // reflection halved (2026-11-12: a white veil)
+export const LINE_MM = 0.9, MENISCUS_MM = 4, PANE_REFL = 0.018, PANE_FRESNEL = 0.025, PANE_SHEEN = 5.0; // reflection halved (2026-11-12: a white veil)
 export function glassFx(m: THREE.MeshBasicMaterial) {
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uFxLine: FXU.uFxLine, uWater: LU.uWater, uCausK: LU.uCausK, uTankMax: LU.uTankMax });
+    Object.assign(sh.uniforms, SHEEN_U, { uFxSheen: FXU.uFxSheen, uFxLine: FXU.uFxLine, uWater: LU.uWater, uCausK: LU.uCausK, uTankMax: LU.uTankMax });
     sh.vertexShader = 'varying vec3 vGfP;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vGfP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    sh.fragmentShader = 'varying vec3 vGfP; uniform float uFxLine; uniform vec4 uWater, uCausK; uniform vec3 uTankMax;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>
+    sh.fragmentShader = 'varying vec3 vGfP; uniform sampler2D uSheenTex; uniform float uFxLine, uFxSheen; uniform vec4 uWater, uCausK; uniform vec3 uTankMax;\n' + SHEEN_GLSL + sh.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>
   if (uFxLine > 0.5) {
     vec3 n = normalize(cross(dFdx(vGfP), dFdy(vGfP))), v = normalize(cameraPosition - vGfP);
     float a = 0.0, rf = 0.0;
@@ -229,7 +230,8 @@ export function glassFx(m: THREE.MeshBasicMaterial) {
     if (front > 0.0) { // the room's reflection on the front pane: two soft diagonal streaks, plus Fresnel toward grazing
       float u = vGfP.x / max(uWater.x, 1.0) + 0.55 * vGfP.y / max(uTankMax.y, 1.0) - 0.15 * cameraPosition.x / max(uWater.x, 1.0);
       float r = 0.7 * exp(-pow((u - 0.55) / 0.16, 2.0)) + 0.5 * exp(-pow((u - 0.86) / 0.05, 2.0));
-      rf = front * (${PANE_REFL.toFixed(3)} * r + ${PANE_FRESNEL.toFixed(3)} * pow(1.0 - abs(dot(n, v)), 4.0));
+      if (uFxSheen > 0.5) r = aqSheen(n, v, vGfP / max(uTankMax, vec3(1.0))).r; // RR4: the shared room texture instead of the two fixed streaks
+      rf = front * (${PANE_REFL.toFixed(3)} * r * (uFxSheen > 0.5 ? ${PANE_SHEEN.toFixed(2)} : 1.0) + ${PANE_FRESNEL.toFixed(3)} * pow(1.0 - abs(dot(n, v)), 4.0));
     }
     float t = min(a + rf, 0.9); vec3 c = (vec3(0.9, 0.96, 1.0) * a + vec3(1.0, 0.985, 0.96) * rf) / max(a + rf, 1e-4);
     float A = t + gl_FragColor.a * (1.0 - t);
@@ -643,6 +645,12 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
       '#include <opaque_fragment>')
     .replace('#include <map_fragment>', AQ_MAP)
     .replace('#include <colorspace_fragment>', AQ_TONE + '#include <colorspace_fragment>');
+  // shine (plan RR4, fx sheen): only programs of glossy room materials carry this (progKey 'x'); one texture read, Fresnel lifted
+  if (this.userData.gloss) {
+    Object.assign(shader.uniforms, SHEEN_U, { uGloss: { value: this.userData.gloss } });
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uSheenTex; uniform float uGloss, uFxSheen;\n' + SHEEN_GLSL)
+      .replace('outgoingLight *= aqLt;', 'outgoingLight *= aqLt;\n  if (uFxSheen > 0.5) { vec3 aqSn = normalize(vAqN), aqSv = normalize(cameraPosition - vAqP); outgoingLight += aqSheen(aqSn, aqSv, vAqP / max(uTankMax, vec3(1.0))) * (uGloss * uRoomK * (0.35 + 0.65 * pow(1.0 - abs(dot(aqSn, aqSv)), 3.0))); }');
+  }
   this.userData.post?.(shader); // the material's patch of the lit shader (custom substrate: its grains blended by a mask)
   // frosted film (build `bgMaterial`): with no scene lights, outgoingLight is only the light let through (transmission);
   // keep it aside, light the film's own white share like any surface, then add the transmitted light back unlit
@@ -685,7 +693,7 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
   }
 }
 // one cache key per material kind keeps one compiled program per kind
-const progKey = function (this: THREE.Material) { return 'aq' + (this.userData.card ? 'c' : '') + (this.userData.sub ? 's' : '') + (this.userData.room ? 'r' : '') + (this.userData.fish ? 'f' : '') + (this.userData.plain ? 'p' : '') + (this.userData.clear ? 'C' : '') + (this.userData.soft ? 'S' : '') + (this.userData.frost ? 'F' : '') + (this.userData.solid ? 'h' : '') + (this.userData.post ? 'b' + (this.userData.ng ?? '') : '') + (this.userData.fishCard ? 'k' + (this.userData.noRing ? 'R' : '') : '') + (this.userData.plantClip ? 'g' : '') + (this.userData.pane ? 'w' : '') + (this.userData.swim ? 'm' : '') + (this.userData.fin ? 'n' : '') + (this.userData.fake ? 'z' + this.userData.fake : ''); };
+const progKey = function (this: THREE.Material) { return 'aq' + (this.userData.card ? 'c' : '') + (this.userData.sub ? 's' : '') + (this.userData.room ? 'r' : '') + (this.userData.gloss ? 'x' : '') + (this.userData.fish ? 'f' : '') + (this.userData.plain ? 'p' : '') + (this.userData.clear ? 'C' : '') + (this.userData.soft ? 'S' : '') + (this.userData.frost ? 'F' : '') + (this.userData.solid ? 'h' : '') + (this.userData.post ? 'b' + (this.userData.ng ?? '') : '') + (this.userData.fishCard ? 'k' + (this.userData.noRing ? 'R' : '') : '') + (this.userData.plantClip ? 'g' : '') + (this.userData.pane ? 'w' : '') + (this.userData.swim ? 'm' : '') + (this.userData.fin ? 'n' : '') + (this.userData.fake ? 'z' + this.userData.fake : ''); };
 
 /** Light every opaque surface inside the tank (substrate, background, fish, plant); glass, rim, lines and the fixture stay unlit. */
 export function applyLighting(sc: THREE.Scene) {
@@ -694,7 +702,7 @@ export function applyLighting(sc: THREE.Scene) {
     if (!mesh.isMesh || o.userData.nolight) return;
     for (const m of ([] as THREE.Material[]).concat(mesh.material)) {
       if (!((m as THREE.MeshBasicMaterial).isMeshBasicMaterial || m.userData.frost) || (m.transparent && !m.userData.cached) || m.userData.aq) continue;
-      if (o.userData.room) m.userData.room = true;
+      if (o.userData.room) { m.userData.room = true; const g = o.userData.gloss ?? m.userData.gloss; if (g) m.userData.gloss = g; }
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
       m.userData.aq = true; m.userData.card = !!m.userData.cached && !m.userData.fish;
       m.onBeforeCompile = aqPatch; m.customProgramCacheKey = progKey; m.needsUpdate = true;

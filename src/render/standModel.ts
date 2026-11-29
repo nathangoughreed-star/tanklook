@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import type { Grain } from './woodGrain';
 import { FX } from './fx';
 import type { StandLook } from '../data/stands';
+import { glossOf } from './sheen';
 
 type Mk = (w: number, h: number, d: number, color: number, grain?: Grain) => THREE.Mesh;
 const hex = (s: string | undefined, d = 0x222222) => (s && /^#[0-9a-f]{6}$/i.test(s) ? parseInt(s.slice(1), 16) : d);
@@ -29,7 +30,7 @@ const SHEEN_ALPHA = { matte: 0, satin: 0.04, gloss: 0.14 } as const; // a soft b
 
 /** A flat quad carrying the soft highlight band for `sheen` (undefined for matte): reused by the PM1 hoods; the caller rotates and places it. */
 export function sheenQuad(sheen: 'matte' | 'satin' | 'gloss' | undefined, w: number, h: number): THREE.Mesh | undefined {
-  const a = SHEEN_ALPHA[sheen ?? 'matte']; if (!a) return;
+  const a = SHEEN_ALPHA[sheen ?? 'matte']; if (!a || FX.sheen) return; // RR4: with fx sheen the hood's own material shines instead
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: sheenMap(), transparent: true, opacity: a, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   m.userData.room = true; return m;
 }
@@ -41,6 +42,7 @@ export interface StandSpace { L: number; D: number; top: number; h: number }
 export function addProductStand(sc: THREE.Scene, kind: 'cabinet' | 'frame', look: StandLook, sp: StandSpace, mk: Mk): void {
   const g = new THREE.Group(); g.name = 'standProduct';
   if (kind === 'frame') frame(g, look, sp, mk); else cabinet(g, look, sp, mk);
+  const gl = glossOf(look.sheen ?? 'satin'); if (gl) g.traverse(o => { if (o.userData.room && (o as THREE.Mesh).isMesh) o.userData.gloss = gl; }); // RR4 (fx sheen): shiny pieces
   g.position.set(sp.L / 2, 0, -sp.D / 2); // the tank's footprint runs x 0..L, front at z = 0, back at z = -D: the model is built about its own centre
   sc.add(g);
   for (const h of g.children.filter(o => o.userData.handle)) { g.remove(h); h.position.add(g.position); sc.add(h); } // door handles sit directly in the scene, where the click box looks for them
@@ -49,7 +51,7 @@ export function addProductStand(sc: THREE.Scene, kind: 'cabinet' | 'frame', look
 function put(g: THREE.Group, m: THREE.Mesh, x: number, y: number, z: number) { m.position.set(x, y, z); g.add(m); return m; }
 
 function sheenPlane(g: THREE.Group, look: StandLook, w: number, h: number, x: number, y: number, z: number) {
-  const a = SHEEN_ALPHA[look.sheen ?? 'satin']; if (!a) return;
+  const a = SHEEN_ALPHA[look.sheen ?? 'satin']; if (!a || FX.sheen) return; // RR4: the stand pieces shine themselves (addProductStand flags them)
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: sheenMap(), transparent: true, opacity: a, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   m.position.set(x, y, z); m.userData.room = true; g.add(m);
 }
