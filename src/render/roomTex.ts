@@ -24,7 +24,7 @@ function make(key: string, n: number, mm: number, px: (u: number, v: number, x: 
   }
   t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true;
-  t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; t.userData.mm = mm; t.needsUpdate = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.userData.mm = mm; t.needsUpdate = true;
   cache.set(key, t); return t;
 }
 const byte = (v: number) => Math.round(255 * Math.min(1, Math.max(0, v)));
