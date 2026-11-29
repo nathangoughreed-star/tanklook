@@ -108,10 +108,10 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     return Math.max(floor(a.x, a.z) + off, floor(a.x + hx, a.z + hz) + off - sp * 0.6 + Math.max(0, -sp) * 0.4, floor(a.x - hx, a.z - hz) + off + sp * 0.6 * (sp > 0 ? 1 : 0) - Math.max(0, sp) * 0.4);
   }
   /** Keep the WHOLE body out of glass, water line, rock, wood and caves: centre, snout and tail are each pushed clear (a long fish used to poke its nose through). */
-  function collide(a: Agent, dist: number) {
+  function collide(a: Agent, dist: number, tipKeep = a.rad * 0.9) {
     const half = a.spec.len * 0.42, cp = Math.cos(a.pitch * D2R), dx = Math.cos(a.yaw * D2R) * cp * half, dz = -Math.sin(a.yaw * D2R) * cp * half, dy = Math.sin(a.pitch * D2R) * half;
     for (let pass = 0; pass < 2; pass++) {
-      for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, a.rad * 0.9], [-1, a.rad * 0.9]] as [number, number][]) {
+      for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, tipKeep], [-1, tipKeep]] as [number, number][]) {
         const cl = clear(a.x + dx * k, a.y + dy * k, a.z + dz * k, g);
         if (cl < keep) { const push = Math.min(keep - cl, cl < 0 ? 12 : 3) * (pass === 0 ? 0.6 : 0.4); a.x += g[0] * push; a.y += g[1] * push * 0.6; a.z += g[2] * push; }
       }
@@ -135,7 +135,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       if (hd < fd && hd < 47) { const nn = map.hardNormal(a.x, a.y, a.z), e = (want - hd) * kc; a.x += nn[0] * e; a.y += nn[1] * e; a.z += nn[2] * e; }
       else if (fd < 47) a.y += (want - fd) * kc;
     }
-    collide(a, 0);
+    // resting ON something: the ends of the body lie along the surface (belly depth away), so they must not push the fish up off it (they used to keep a radius clear and held it a millimetre or two up)
+    collide(a, 0, G.kind === 'hover' ? a.rad * 0.9 : bellyOff(a) * 0.6);
   }
 
   function travel(a: Agent, dt: number) {

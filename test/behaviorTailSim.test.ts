@@ -172,6 +172,21 @@ describe('tail swimmers in the review tank', () => {
     }
     expect(n).toBeGreaterThan(20); expect(under / n).toBeLessThan(0.05);
   });
+  it('a perched or lying fish rests ON its surface: belly within 1.5 mm of it, centre over it', () => {
+    let n = 0, off = 0, worst = 0;
+    for (const seed of [1, 2, 3]) {
+      const s9 = makeBehaviorSim(specs, map, seed), streak = new Map<number, number>();
+      for (let t = 0; t < 240; t += 0.1) {
+        s9.step(0.1);
+        for (const sp of specs) {
+          const k = s9.act(sp.id) === 1 ? (streak.get(sp.id) ?? 0) + 1 : 0; streak.set(sp.id, k); if (k < 25) continue;
+          const p = s9.pose(sp.id)!, belly = ({ pandacory: 0.096, peacockgudgeon: 0.096, kribensis: 0.133 } as Record<string, number>)[sp.kind ?? ''] * sp.len;
+          const gap = Math.min(map.hardDist(p.x, p.y, p.z), p.y - map.env.floorAt(p.x, p.z)) - belly; n++; worst = Math.max(worst, gap); if (gap > 1.5) off++;
+        }
+      }
+    }
+    expect(n).toBeGreaterThan(50); expect(off / n).toBeLessThan(0.05);
+  });
   it('mixed sim: non-pilots keep the old sim, pilots the new', () => {
     const other: SwimmerSpec = { ...specs[0], id: 999, kind: 'neon' };
     const mix = makeMixedSim([...specs, other], map.field, 2, { S, T: S.tank });
