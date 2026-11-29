@@ -99,7 +99,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
   const NS = Math.max(6, rmax * 0.9), HS = Math.max(6, rmax * 0.7);
   const hit: Hit = { d: 0, groove: 0, s: 0, ang: 0, r: 0, limb: 0, gs: 0, gc: 0, gn: 0, gr: 0 };
   const per = new Float64Array(limbs.length).fill(1e9), perSeg = new Int32Array(limbs.length), perT = new Float64Array(limbs.length);
-  const touched: number[] = [];
+  const touched: number[] = []; let nearEnd = false;
   /** The field at (x, y, z); fills `hit` (nearest limb's grain coordinates, groove depth 0..1). */
   function field(x: number, y: number, z: number, full: boolean): number {
     const ci = Math.floor((x - lo[0]) / CS), cj = Math.floor((y - lo[1]) / CS), ck = Math.floor((z - lo[2]) / CS);
@@ -155,11 +155,11 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
       as += w * sl; ac += w * Math.cos(ang) * rl; an += w * Math.sin(ang) * rl; ar += w * rl;
       if (w > hw) { hw = w; hit.s = sl + li * 977; hit.ang = ang; hit.r = rl; hit.limb = li; }
     }
-    for (const li of touched) per[li] = 1e9;
+    nearEnd = false;
+    for (const li of touched) { per[li] = 1e9; const ce = ends[li]; if (ce && Math.hypot(x - ce.p[0], y - ce.p[1], z - ce.p[2]) < 3.2 * ce.r + 2 * h) nearEnd = true; }  // the torn cut only acts within ~2.5 r of the end
     let d = bd - k * Math.log(sum);
-    if (!full) return d;
-    hit.groove = gw > 0 ? gv / gw : 0;
-    if (sum > 0) { hit.gs = as / sum; hit.gc = ac / sum; hit.gn = an / sum; hit.gr = ar / sum; }  // smooth blends for the grain (the nearest limb's values jump between limbs, and the jump got interpolated across triangles as bands)
+    if (full) hit.groove = gw > 0 ? gv / gw : 0;
+    if (full && sum > 0) { hit.gs = as / sum; hit.gc = ac / sum; hit.gn = an / sum; hit.gr = ar / sum; }  // smooth blends for the grain (the nearest limb's values jump between limbs, and the jump got interpolated across triangles as bands)
     const rl = wr / ws;  // the blended radius (smooth; hit.r jumps between limbs)
     // lumps and gnarls
     d -= Math.min(rl, 14) * look.gnarl * (noise3(x / NS, y / NS, z / NS, look.seed) - 0.5);  // one noise scale per piece: a scale that varied with the radius warped the noise into cliffs
@@ -167,7 +167,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     if (look.holes > 0) {  // fewer and fewer on thinner limbs, none under ~4 mm (a smooth rise: an on / off step would tear the mesh)
       const sc = HS, n = noise3(x / sc, y / sc, z / sc, look.seed + 11), thr = 0.82 - 0.14 * look.holes + Math.max(0, 7 - rl) * 0.06;
       const cut = (n - thr) * sc * 3;  // subtract the hole region (n > thr): always applied, a gate on n made the field jump
-      if (n > thr - 0.08) hit.groove = Math.max(hit.groove, Math.min(1, (n - thr + 0.08) * 8));
+      if (full && n > thr - 0.08) hit.groove = Math.max(hit.groove, Math.min(1, (n - thr + 0.08) * 8));
       d = Math.max(d, cut);
     }
     return d;
@@ -175,11 +175,20 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
 
   // sample the grid (cheap pass: no erosion far from the surface)
   const G = new Float32Array(nx * ny * nz);
-  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-    const x = lo[0] + i * h, y = lo[1] + j * h, z = lo[2] + k * h;
-    let d = field(x, y, z, false);
-    if (Math.abs(d) < rmax * 0.6 + 2 * h) d = field(x, y, z, true);
-    G[(k * ny + j) * nx + i] = d;
+  // blocks of 2x2x2 voxels: one cheap sample at the block's corner; far from the surface (more than the block's diagonal
+  // plus the erosion the cheap pass leaves out) the whole block takes that value, only blocks near the surface sample each voxel
+  for (let kb = 0; kb < nz; kb += 2) for (let jb = 0; jb < ny; jb += 2) for (let ib = 0; ib < nx; ib += 2) {
+    const dc = field(lo[0] + ib * h, lo[1] + jb * h, lo[2] + kb * h, false), T = (nearEnd ? rmax * 0.6 : 12 * look.flute) + 4 * h;
+    const far = Math.abs(dc) > T;
+    for (let k = kb; k < Math.min(nz, kb + 2); k++) for (let j = jb; j < Math.min(ny, jb + 2); j++) for (let i = ib; i < Math.min(nx, ib + 2); i++) {
+      let d = dc;
+      if (!far) {
+        const x = lo[0] + i * h, y = lo[1] + j * h, z = lo[2] + k * h;
+        d = field(x, y, z, false);
+        if (Math.abs(d) < (nearEnd ? rmax * 0.6 : 12 * look.flute) + 2.5 * h) d = field(x, y, z, true);
+      }
+      G[(k * ny + j) * nx + i] = d;
+    }
   }
   // surface nets: a vertex per cell the surface crosses, at the mean of its edge crossings
   const cid = new Int32Array((nx - 1) * (ny - 1) * (nz - 1)).fill(-1), pos: number[] = [];
