@@ -53,3 +53,15 @@ Not measured yet: pour substrate (SP2), R211 physics, `?bh`, a real Bundle tank,
   (precedent: `CoatLOD` in render/tarantula3d.ts). Plants are procedural with several random streams, so a plant LOD must come from the built geometry (decimate / drop
   leaflets by screen size), not from rebuilding with other parameters, or the look changes.
 - `window.__fx` is now also exposed when built with `VITE_GB_HANDLE=1` (render/fx.ts).
+
+## Fix 1 shipped (PF1-a): fish cards draw once, not twice
+**Cause (profile `scripts/perf-profile.mjs`, stress scene):** three draws every `transparent` + `DoubleSide` material in two passes (back faces, then front faces),
+flipping `material.side` and `needsUpdate = true` around each. That makes it redo the program lookup (`getParameters` 11 ms/frame, `getProgram` 3, uniform
+`upload` 3) for every such draw and doubles its draw calls. 390 of the stress scene's meshes are fish cards (tails, fins): 780 of its 2300 calls.
+**Fix:** `forceSinglePass = true` on the fish card materials (`fish3d.ts` x4, `build.ts` 1808). A flat card shows only one face to the eye, so the two passes
+drew the same pixels.
+**Timing (alternating frames, 30 pairs, CPU ms of a frame / calls):** stress 40.8 -> 24.4 (2300 -> 1931 calls, render() 35.7 -> 19 ms),
+planted 16.9 -> 10.4 (722 -> 622), blackwater 20.0 -> 9.1 (790 -> 643). GPU unchanged (33.6 / 22.9 / 20.1 ms): these tanks are now GPU-bound, so
+the next gain is the triangle count (plants, fish bodies).
+**Look:** deterministic A/B (clock frozen, `research/perf/abshot.js`; control A vs A = 0 pixels differ): planted 714 of 914 k pixels differ (0.08 %), 187 by more
+than 8/255, max 40; blackwater 864 (0.09 %), 120 over 8; they are tail / fin edge pixels of small fish. Pictures: `research/perf/pf1-fishcard/`.

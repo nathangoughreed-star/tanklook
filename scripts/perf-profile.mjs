@@ -27,7 +27,7 @@ await s('Emulation.setDeviceMetricsOverride', { width: 1050, height: 850, device
 const ev = async (expression, timeout = 600_000) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, timeout }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value; };
 try {
   await s('Page.navigate', { url: base });
-  await ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(`src/examples/${VIEW}.json`, 'utf8'))}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
+  await ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(VIEW.endsWith(".json") ? VIEW : `src/examples/${VIEW}.json`, "utf8"))}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
   await s('Page.navigate', { url: base });
   for (let i = 0; i < 300; i++) { if (await ev('!!window.__gb && __gb.viewer.renderer.info.render.calls > 0')) break; await sleep(200); }
   for (let i = 0; i < 300; i++) { if (await ev('!__gb.viewer.reveal && !__gb.viewer.needsBuild')) break; await sleep(200); }

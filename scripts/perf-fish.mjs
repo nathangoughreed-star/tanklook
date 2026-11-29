@@ -52,7 +52,7 @@ try {
     if (await ev('(__gb.viewer.draw(), __gb.viewer.renderer.info.render.calls > 100)')) break;
   }
   if (opt('shot', '')) { const r = await s('Page.captureScreenshot', { format: 'png' }); writeFileSync(opt('shot', ''), Buffer.from(r.data, 'base64')); }
-  if (opt('eval', '')) { console.log(JSON.stringify(await ev(readFileSync(opt('eval', ''), 'utf8')), null, 1)); throw new Error('eval done'); }
+  if (opt('eval', '')) { { const R = await ev(readFileSync(opt('eval', ''), 'utf8')); if (opt('imgdir', '')) for (const k of ['A', 'B', 'D']) if (R[k]) { writeFileSync(opt('imgdir', '') + '/' + k + '.png', Buffer.from(R[k].split(',')[1], 'base64')); delete R[k]; } console.log(JSON.stringify(R, null, 1)); } throw new Error('eval done'); }
   const res = await ev(`(async () => {
     const v = __gb.viewer, gl = v.renderer.getContext(), ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'), raf = () => new Promise(r => requestAnimationFrame(() => r()));
     const med = a => { const x = a.filter(y => y != null && isFinite(y)).sort((p, q) => p - q); return x.length ? +x[x.length >> 1].toFixed(2) : null; };
