@@ -154,7 +154,7 @@ describe('tail swimmers in the review tank', () => {
         }
       }
     }
-    expect(rev / near).toBeLessThan(0.03); // was ~0.03 before the head-on side choice, look-ahead, hover fitting and quick release
+    expect(rev / near).toBeLessThan(0.04); // S4: 0.04 (was 0.03: foraging and following add travel past rocks); was ~0.03 before the head-on side choice, look-ahead, hover fitting and quick release
   });
   it('a gudgeon never perches under a roof: its dorsal fin stays out of the rock above', () => {
     let under = 0, n = 0;

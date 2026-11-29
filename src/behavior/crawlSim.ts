@@ -196,7 +196,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       return;
     }
     // a goal on another kind of surface (a cave ceiling from the pane) is not crawled to: after a few seconds of walking, let go and swim there
-    if (a.trip > 6 && dot(a.n, a.goal.n) < 0.5 && dist3(a.p, a.goal.p) > a.len * 3) { a.mode = 'swim'; a.swimT = 0; a.trip = 0; a.best = 1e9; a.stuck = 0; return; }
+    if (a.trip > 10 && dot(a.n, a.goal.n) < 0.5 && dist3(a.p, a.goal.p) > a.len * 3) { a.mode = 'swim'; a.swimT = 0; a.trip = 0; a.best = 1e9; a.stuck = 0; return; }
     // a trip that takes too long (a surface it cannot walk to, 6 inches away round a corner) is given up: pick another; twice in a row, cling to the nearest surface where it is
     if ((a.trip += dt) > 15) { a.trip = 0; if (++a.fails >= 2) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); a.best = 1e9; a.stuck = 0; }
     // crawl to the goal in steps: a burst slides, a pause grazes

@@ -71,7 +71,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const want = mm.forage.kind === 'sift' ? 'sift' : 'graze';
     let bs = 0;
     for (const f of map.food) {
-      if (f.kind !== want || f.amount < 0.3 || f.surf === 'glass' || !inRange(a, f.p) || taken(a, f.p)) continue;
+      if (f.kind !== want || f.amount < 0.3 || f.surf === 'glass' || !inRange(a, f.p) || taken(a, f.p) || (mm.forage.kind === 'sift' && map.hardDist(f.p[0], f.p[1] + a.rad, f.p[2]) < a.rad * 6)) continue; // a sift patch tight against a rock is skipped: the approach there made fish shuffle
       const d = dist3(f.p, at); if (d < 2.5 * len) continue;
       const sc = f.amount / (1 + d / 400) * (0.7 + 0.6 * a.rnd()); if (sc > bs) { bs = sc; a.cand.patch = f.id; }
     }
@@ -94,8 +94,10 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       const f = map.food[a.cand.patch];
       if (mm.forage.kind === 'sift') return mkGoal([f.p[0], f.p[1], f.p[2]], [0, 1, 0], 'belly', null, null, 'forage', { fkind: 'sift', food: f.id, rest: mm.forage.time });
       const up = f.n[1] > 0.7, perchy = a.sp.places.some(e => e[2] === 'perch'), stand = len * (up ? 0.42 : 0.55);
+      // the spot beside the patch must be open water for the whole body: stand a little further out until it is, else give the patch up
+      let sm = 1; if (!(up && perchy)) { for (; sm <= 2.6; sm += 0.55) { const x = f.p[0] + f.n[0] * stand * sm, y = f.p[1] + f.n[1] * stand * sm, z = f.p[2] + f.n[2] * stand * sm; if (map.hardDist(x, y, z) > a.rad * 1.6 && clear(x, y, z, g) > a.rad * 1.6) break; } if (sm > 2.6) return null; }
       const G = up && perchy ? mkGoal([f.p[0], f.p[1], f.p[2]], f.n, 'perch', null, null, 'forage', { fkind: 'pick', food: f.id, rest: mm.forage.time })
-        : mkGoal([f.p[0] + f.n[0] * stand, f.p[1] + f.n[1] * stand, f.p[2] + f.n[2] * stand], f.n, 'hover', Math.hypot(f.n[0], f.n[2]) > 0.3 ? Math.atan2(f.n[2], -f.n[0]) * R2D : null, null, 'forage', { fkind: 'pick', food: f.id, rest: mm.forage.time, look: up ? -22 : 0 });
+        : mkGoal([f.p[0] + f.n[0] * stand * sm, f.p[1] + f.n[1] * stand * sm, f.p[2] + f.n[2] * stand * sm], f.n, 'hover', Math.hypot(f.n[0], f.n[2]) > 0.3 ? Math.atan2(f.n[2], -f.n[0]) * R2D : null, null, 'forage', { fkind: 'pick', food: f.id, rest: mm.forage.time, look: up ? -22 : 0 });
       if (G.kind === 'hover') fitHover(a, G);
       return G;
     }
@@ -144,9 +146,9 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       let cands: { p: V3; n: V3; place: Place | null }[];
       // a perch needs headroom for the whole body, fins included: a spot under an overhanging rock put the gudgeon in the notch with its dorsal in the rock above (Nathan 2026-11-28)
       const roof = (q: { p: V3; n: V3 }) => { const need = 2 * a.tall + 14; for (let dy = 6; dy <= need; dy += 6) if (map.hardDist(q.p[0] + q.n[0] * dy, q.p[1] + q.n[1] * dy, q.p[2] + q.n[2] * dy) <= 1) return false; return true; };
-      if (tag === 'perch') cands = perch.filter(roof).map(q => ({ ...q, place: null }));
+      if (tag === 'perch') cands = perch.filter(q => q.n[1] > 0.88 && roof(q)).map(q => ({ ...q, place: null }));
       else cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && (p.owner == null || p.owner === a.spec.id)).map(p => ({ p: p.p, n: p.n, place: p }));
-      cands = cands.filter(c => far(c.p) && inRange(a, c.p) && !taken(a, c.p));
+      cands = cands.filter(c => far(c.p) && inRange(a, c.p) && !taken(a, c.p) && (kind !== 'perch' || roof(c)));
       if (!cands.length) continue;
       // nearer spots are likelier (a fish does not cross the tank for a rest); a group draws a rest spot near resting neighbours; an owner prefers its own home
       const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 300) * (1 + mm.group.pull * soc * Math.min(3, restingNear(a, c.p, mm.group.radius * a.spec.len))) * (c.place && c.place === a.home ? 4 : 1)), c = cands[pickIndex(w, a.rnd)];
@@ -347,7 +349,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
     const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
     const closing = aN > 0.05 ? Math.max(0, Math.min(1, (cl0 - a.rad * 0.7) / (a.rad * 2.5))) : 1; // ease off when pointing at something close
-    const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min((a.dart > 0 ? 1 : c.v) * peak * (a.dart > 0 ? a.sp.mind.escape.speed : 1) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
+    const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min((a.dart > 0 ? 1 : c.v) * peak * (a.dart > 0 ? (G.act === 'air' ? 0.8 : a.sp.mind.escape.speed) : 1) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
     a.speed = v;
     const wantP = bottom ? (c.phase === 'pause' ? 0 : a.sp.moveTilt) : Math.max(G.act === 'air' ? -70 : -35, Math.min(G.act === 'air' ? 70 : 35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D));
     a.pitch += (wantP - a.pitch) * Math.min(1, dt * 4); a.roll += (0 - a.roll) * Math.min(1, dt * 4);

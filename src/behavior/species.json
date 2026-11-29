@@ -63,7 +63,7 @@
           "cave-mouth"
         ],
         "how": "dart",
-        "speed": 2.4,
+        "speed": 1.6,
         "freeze": [
           3,
           9
@@ -76,7 +76,7 @@
       },
       "group": {
         "kind": "pile",
-        "pull": 2.2,
+        "pull": 3.4,
         "radius": 3,
         "leave": 0.25
       },
@@ -128,7 +128,7 @@
       [
         "cave-mouth",
         2,
-        "perch"
+        "hover"
       ],
       [
         "overhang",
@@ -178,7 +178,7 @@
           "overhang"
         ],
         "range": 9,
-        "pose": "perch"
+        "pose": "hover"
       },
       "group": {
         "kind": "loose",
@@ -331,7 +331,7 @@
     "places": [
       [
         "open-sand",
-        2,
+        3.5,
         "bury"
       ],
       [
