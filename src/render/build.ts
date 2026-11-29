@@ -1841,6 +1841,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);
     const cp = rests && (!herp || sp.id === 'adf') && f.surface !== 'hardscape' && f.surface !== 'under' ? crawlPace(sp.id) : undefined; // shrimp, crabs, crayfish: crawl the ground (render/crawl.ts)
     if (cp) markCrawler(m, f, sp.id, w, cp, false);
+    else if ((f.surface === 'hardscape' || f.surface === 'under') && crawlPace(sp.id)?.kind === 'shrimp') { m.userData.feeder = { id: f.id }; m.userData.swimmer = true; } // a shrimp perched on rock or wood stays put but keeps picking at it (render/crawl.ts feed)
     register(m, w, h);
     if (f.surface === 'hardscape' || f.surface === 'under') return;
     const shadow = contactShadow(S, T, p.x, p.depth, y - h / 2, w, h, f.yaw); add(shadow);
