@@ -42,6 +42,18 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     return c;
   };
   const floor = (x: number, z: number) => env.floorAt(x, z);
+  /** Fish do not lie through each other (two gudgeons crossed on one rock, Nathan 2026-11-28), except a pile, where bodies overlap on purpose. */
+  const mayOverlap = (a: Agent, o: Agent) => a.spec.kind === o.spec.kind && (a.sp.mind.group.kind === 'pile' || a.sp.mind.group.kind === 'knot');
+  /** A spot another fish is on or is heading for. */
+  const taken = (a: Agent, p: V3) => { for (const o of agents) { if (o === a || mayOverlap(a, o)) continue; const q: V3 = o.mode === 'rest' ? [o.x, o.y, o.z] : o.goal.p; if (Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < 0.5 * (a.spec.len + o.spec.len)) return true; } return false; };
+  /** A moving fish is eased out of any other body it is inside. */
+  function separate(a: Agent) {
+    for (const o of agents) {
+      if (o === a || mayOverlap(a, o)) continue;
+      const dx = a.x - o.x, dy = a.y - o.y, dz = a.z - o.z, d = Math.hypot(dx, dy, dz), min = 0.38 * (a.spec.len + o.spec.len) * 0.6 + a.rad + o.rad * 0.5;
+      if (d < min && d > 1e-3) { const k = (min - d) * 0.25 / d; a.x += dx * k; a.y += dy * k * 0.5; a.z += dz * k; }
+    }
+  }
   const dist3 = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
   const mkGoal = (p: V3, n: V3, kind: RestKind, face: number | null, place: Place | null, act: Behavior, extra: Partial<Goal> = {}): Goal => ({ p, n, kind, face, place, act, fkind: null, food: -1, follow: null, rest: null, look: 0, ...extra });
   const faceOf = (tag: string, n: V3) => { const horiz = Math.hypot(n[0], n[2]); return (tag === 'overhang' || tag === 'cave-mouth') && horiz > 0.3 ? Math.atan2(-n[2], n[0]) * R2D : null; };
@@ -59,7 +71,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const want = mm.forage.kind === 'sift' ? 'sift' : 'graze';
     let bs = 0;
     for (const f of map.food) {
-      if (f.kind !== want || f.amount < 0.3 || f.surf === 'glass' || !inRange(a, f.p)) continue;
+      if (f.kind !== want || f.amount < 0.3 || f.surf === 'glass' || !inRange(a, f.p) || taken(a, f.p)) continue;
       const d = dist3(f.p, at); if (d < 2.5 * len) continue;
       const sc = f.amount / (1 + d / 400) * (0.7 + 0.6 * a.rnd()); if (sc > bs) { bs = sc; a.cand.patch = f.id; }
     }
@@ -132,7 +144,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       let cands: { p: V3; n: V3; place: Place | null }[];
       if (tag === 'perch') cands = perch.map(q => ({ ...q, place: null }));
       else cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && (p.owner == null || p.owner === a.spec.id)).map(p => ({ p: p.p, n: p.n, place: p }));
-      cands = cands.filter(c => far(c.p) && inRange(a, c.p));
+      cands = cands.filter(c => far(c.p) && inRange(a, c.p) && !taken(a, c.p));
       if (!cands.length) continue;
       // nearer spots are likelier (a fish does not cross the tank for a rest); a group draws a rest spot near resting neighbours; an owner prefers its own home
       const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 300) * (1 + mm.group.pull * soc * Math.min(3, restingNear(a, c.p, mm.group.radius * a.spec.len))) * (c.place && c.place === a.home ? 4 : 1)), c = cands[pickIndex(w, a.rnd)];
@@ -401,7 +413,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
           if (G.follow != null) { const t = colony.all.get(G.follow); if (!t || Math.hypot(t.x - a.x, t.z - a.z) > 3 * a.spec.len || (a.followT -= dt) <= 0) a.restT = 0; }
           if (a.restT <= 0 && G.act === 'hide' && a.mind.d.security < 0.35 && a.mind.age < 40) a.restT = 1.5; // frozen until it feels safe again
           if (a.restT <= 0) leaveRest(a);
-        } else travel(a, dt);
+        } else { travel(a, dt); separate(a); }
         write(a, i, dt);
       }
     },

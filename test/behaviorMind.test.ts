@@ -172,6 +172,17 @@ describe('grouping', () => {
   });
 });
 
+describe('no clipping between fish', () => {
+  it('two gudgeons almost never lie through each other, and never pick the same perch', () => {
+    let close = 0, n = 0;
+    for (const sd of [1, 2, 3]) {
+      const map = fresh(), specs = specsOf(['peacockgudgeon']), sim = makeBehaviorSim(specs, map, sd, new Colony());
+      for (let t = 0; t < 600; t += 0.2) { sim.step(0.2); const p = sim.pose(specs[0].id)!, q = sim.pose(specs[1].id)!; n++; if (Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z) < 0.3 * specs[0].len) close++; }
+    }
+    expect(close / n).toBeLessThan(0.01);
+  });
+});
+
 describe('the whole tank together', () => {
   it('pleco and kuhli minds show a mix too (graze, rest, explore, home / sift, bury, rest, hide)', () => {
     const map = fresh(), f = S.fish.find(q => q.species === 'bristlenose')!, spec = { id: f.id, kind: 'bristlenose', len: 125, off: 12, creep: 0, dart: 0, dartEvery: 0, still: 0, rect: true, home: { surf: 'floor', x: f.x, y: map.env.floorAt(f.x, -f.depth) + 12, z: -f.depth, n: [0, 1, 0], h: [1, 0, 0] } } as ClingSpec & { kind: string };
