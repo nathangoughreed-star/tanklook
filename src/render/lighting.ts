@@ -79,6 +79,15 @@ export function lightRGB(K: number, salt: boolean): [number, number, number] {
 
 /** Most half-planes the water is clipped to (a round tank's ring has 64). */
 const AQ_CLIP = 72;
+/**
+ * RR1 (fx roomlight, plan RR): in a photo the tank is the light source, so the room reads dimmer than the tank and the
+ * fixture's light spills onto the wall, the stand top and the floor. The spill leaves from the top `from` share of the tank box
+ * (the fixture and the bright water), so it lights the wall above the tank more than beside the stand. Room / stand / hood / gear-outside-the-water
+ * surfaces (uRoomMat) get `room` x the room level; the spill gets `spill` x (1 - adapt x room level) (the old curve:
+ * 0.9 x (1 - 0.75 x level), which left almost no spill in a lit room) and carries `reach` x as far. Uniform values only.
+ */
+export const RR_LIGHT = { room: 0.5, spill: 1.4, adapt: 0.45, reach: 1.25, from: 0.6 };
+
 /** Shared uniforms; set per viewport before each render because Tank A and Tank B have different fixtures. */
 export const LU = {
   uEm: { value: new Float32Array(AQ_MAX * 4) }, uEmN: { value: 0 }, uMode: { value: 0 },
@@ -266,14 +275,15 @@ export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams 
   LU.uMapOn.value = on && beams ? 1 : 0;
   if (on) { LU.uMapGain.value = beamGain(l); LU.uMapW.value = l.type === 'led' ? 4 / Math.max(emitters(T, l).length, 1) : 1; }
   const hgt = lampHeight(l, lid), up = on ? hgt : 0;
-  LU.uRoomK.value = roomLevel(roomOf(l)); LU.uSpillR.value = spillReach(T) + up * 0.5;
+  const rr = on && FX.roomlight; // RR1: the tank is the light (no fixture: the room stays the only light)
+  LU.uRoomK.value = roomLevel(roomOf(l)) * (rr ? RR_LIGHT.room : 1); LU.uSpillR.value = (spillReach(T) + up * 0.5) * (rr ? RR_LIGHT.reach : 1);
   // spill leaves the tank box, extended up to the fixture: a raised light also lights the room over the rim
-  LU.uTankMin.value.set(0, 0, -T.D); LU.uTankMax.value.set(T.L, T.H + up, 0);
+  LU.uTankMin.value.set(0, rr ? T.H * RR_LIGHT.from : 0, -T.D); LU.uTankMax.value.set(T.L, T.H + up, 0); // RR1: the light leaves from the lit top of the tank, not its whole box (no even halo)
   // round, polygon and bowl tanks spill from an ellipse inscribed in that box, not the box itself (no square pool of light)
   LU.uTankRound.value = ['round', 'poly', 'bowl'].includes(shapeOf(T)) ? 1 : 0;
   // the spill shows most in a dark room (in a lit room the eye adapts and it barely registers); a raised fixture
   // throws more of its light past the tank (up to ~1.8x at 450 mm and above)
-  const spill = 0.9 * (1 - 0.75 * roomLevel(roomOf(l))) * (1 + 0.8 * clamp((up - LAMP_Y) / 400, 0, 1));
+  const spill = (rr ? RR_LIGHT.spill * (1 - RR_LIGHT.adapt * roomLevel(roomOf(l))) : 0.9 * (1 - 0.75 * roomLevel(roomOf(l)))) * (1 + 0.8 * clamp((up - LAMP_Y) / 400, 0, 1));
   if (on) LU.uSpill.value.setRGB(...lightRGB(l.kelvin, !!S?.water.salt)).multiplyScalar(spill * bright); else LU.uSpill.value.setRGB(0, 0, 0); // no fixture: no light leaves the tank
   if (!on) return;
   const E = emitters(T, l, hgt), m = beamExp(l), gain = beamGain(l), ref: LightSettings = { ...l, spacing: 0, cone: 52 };
@@ -308,7 +318,7 @@ const AQ_VERT = 'varying vec3 vAqP; varying vec3 vAqN;';
 const AQ_FRAG = `
 uniform vec4 uEm[${AQ_MAX}]; uniform int uEmN; uniform float uMode, uAmb, uBright, uNorm, uBeamM, uRef, uCard, uSub, uFish, uPane; uniform vec3 uLCol;
 float aqSpec = 0.0;
-uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
+uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue, uFxRelief; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
 uniform float uKeyDir, uKeyAtt, uKeyComp, uKeySat; uniform vec4 uKeyK;
 uniform float uFishCap; uniform float uRoomMat, uRoomK, uSpillR, uTankRound, uAlgH; uniform vec3 uSpill, uTankMin, uTankMax; uniform vec4 uWater, uWTint; uniform vec3 uWCol; uniform float uPop, uFishCard, uFishRing;
 varying vec3 vAqP; varying vec3 vAqN;
@@ -583,10 +593,14 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
     Object.assign(shader.uniforms, SWIM);
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\n' + SWIM_DECL).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + SWIM_VERT);
   }
-  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\n' + AQ_FRAG + AQ_TONE_GLSL)
+  // hardscape relief (lane HS): a solid's lighting reads aqNn, the normal bent by the grit height field (items.ts gritN)
+  const relief = this.userData.solid && shader.fragmentShader.includes('gritK()');
+  const aqFrag = relief ? 'vec3 aqNn = vec3(0.0, 1.0, 0.0);\n' + AQ_FRAG.replaceAll('normalize(vAqN)', 'aqNn') : AQ_FRAG;
+  if (relief) shader.fragmentShader = shader.fragmentShader.replace('diffuseColor.rgb *= gritK();', 'diffuseColor.rgb *= gritK();\n  aqNn = normalize(vAqN); if (uFxRelief > 0.5) aqNn = gritN(aqNn, vAqP);');
+  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\n' + aqFrag + AQ_TONE_GLSL)
     .replace('#include <opaque_fragment>', 'vec3 aqLt = aqLight();\n' +
       // caustics (plan VF5): the fixture's share of the light, redistributed into the focused net
-      'aqLt += max(aqLt - vec3(uAmb), 0.0) * aqCaus(normalize(vAqN));\n' +
+      'aqLt += max(aqLt - vec3(uAmb), 0.0) * aqCaus(' + (relief ? 'aqNn' : 'normalize(vAqN)') + ');\n' +
       // fish only (lane FA2): the light may dim a fish but never lift it past its painted colour (a gain above 1 plus the low shoulder flattened pale flanks toward white)
       'if (max(uFish, uFishCard) > 0.5 && uFishCap > 0.5) aqLt /= max(dot(aqLt, vec3(0.2126, 0.7152, 0.0722)), 1.0);\n' +
       '  outgoingLight *= aqLt;\n' + ALGAE_STEP +

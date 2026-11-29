@@ -240,5 +240,10 @@
   "preset": "solid"
  },
  "sat": 0.5,
- "sat_auto": true
+ "sat_auto": true,
+ "outline": "--level --thr 8 --open 4 --snout-open 4",
+ "plan_extra": {
+  "pectoral": false
+ },
+ "outline_why": "R214 (Nathan 2026-11-28, \"this be the fishes head\"): the default --open 9 thinned the tapering snout (under ~19 px deep) to a needle and the face and eye texture fell off the 3D body; --open 4 keeps the snout, --snout-open 4 trims the tube nostrils. Morays have no pectoral or pelvic fins: plan_extra pectoral false."
 }

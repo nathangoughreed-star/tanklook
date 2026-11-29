@@ -3,6 +3,7 @@
 import { bareSetup } from '../scene/defaults';
 import { defaultScene } from '../scene/defaults';
 import { makeItem } from '../scene/items';
+import { addPile } from '../scene/rockPile';
 import { ensureUids } from '../scene/uid';
 import type { Fish, Scene } from '../scene/types';
 
@@ -19,12 +20,10 @@ export function bh1Scene(): Scene {
   S.items = [
     it('coconut', 3, 150, 260, { size: 190, yaw: 20 }),
     it('branch', 5, 400, 230, { size: 430 }),
-    it('river', 2, 600, 170, { size: 150, yaw: 10 }),
-    it('river', 4, 690, 190, { size: 130, yaw: -20 }),
-    it('river', 6, 650, 175, { size: 110, lift: 85, yaw: 30 }),
     it('spider', 7, 810, 300, { size: 260 }),
     it('sword', 1, 470, 330, { size: 230 }),
   ];
+  addPile(S, id, 11, { x: 640, depth: 190, count: 7, size: 140 }); id += 7; // R212: a rock pile (ring, lid, bridges) with pockets and crevices
   let fid = 1;
   const fish = (species: string, x: number, y: number, depth: number, extra: Partial<Fish> = {}): Fish => ({ id: fid++, species, x, y, depth, yaw: 0, pitch: 0, roll: 0, bend: 0, ...extra });
   S.fish = [

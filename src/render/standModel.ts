@@ -6,6 +6,7 @@
 // Pure three.js; `mk` (build.ts shadedBox) makes each piece so the stand keeps the drawn style of the other furniture.
 import * as THREE from 'three';
 import type { Grain } from './woodGrain';
+import { FX } from './fx';
 import type { StandLook } from '../data/stands';
 
 type Mk = (w: number, h: number, d: number, color: number, grain?: Grain) => THREE.Mesh;
@@ -54,7 +55,7 @@ function sheenPlane(g: THREE.Group, look: StandLook, w: number, h: number, x: nu
 }
 
 function cabinet(g: THREE.Group, look: StandLook, sp: StandSpace, mk: Mk) {
-  const front = hex(look.front), topC = hex(look.top, front), over = look.overhangMm ?? 12, grain: Grain | undefined = look.grain && look.grain !== 'none' ? { finish: 'oak', seed: 3, soft: true } : undefined;
+  const front = hex(look.front), topC = hex(look.top, front), over = look.overhangMm ?? 12, grain: Grain | undefined = look.grain && look.grain !== 'none' ? { finish: 'oak', seed: 3, soft: true } : FX.roomtex ? { finish: 'oak', seed: 3, soft: 'satin' } : undefined; // RR3: painted / powder-coat stands get a faint satin grain
   const W = sp.L + 2 * over, D = sp.D + 2 * over, y1 = sp.top, y0 = sp.top - sp.h, topT = look.topMm ?? Math.min(28, sp.h * 0.06);
   const base = look.base ?? 'plinth', baseH = look.baseMm ?? (base === 'plinth' || base === 'recessed' ? Math.min(70, sp.h * 0.1) : base === 'feet' ? 32 : base === 'tapered' ? Math.min(150, sp.h * 0.22) : base === 'poles' ? 40 : base === 'block' ? 70 : 0);
   const bodyY0 = y0 + baseH, bodyY1 = y1 - topT, bodyH = bodyY1 - bodyY0, cz = 0, front_z = D / 2 - over * 0.3;

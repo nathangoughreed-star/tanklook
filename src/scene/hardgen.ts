@@ -46,7 +46,7 @@ export const STONE_COLS: Record<string, { label: string; hex: string }[]> = {
 export const STONE_SEEDED: Record<string, number> = { river: 5, seiryu: 3, dragon: 3, holey: 3, lace: 3, lava: 3, slate: 3, shale: 3, ledge: 3 };
 export const WOOD_COLS: Record<string, { label: string; c: [string, string] }[]> = {
   spider: [{ label: 'Pale tan', c: ['#b48e64', '#c9a77c'] }, { label: 'Honey', c: ['#94683e', '#ae8050'] }, { label: 'Weathered grey', c: ['#8a8072', '#a19686'] }, { label: 'Aged brown', c: ['#6a4c32', '#80603f'] }],
-  malaysian: [{ label: 'Dark brown', c: ['#2e1e14', '#4e3420'] }, { label: 'Chestnut', c: ['#5a3920', '#73492a'] }, { label: 'Near black', c: ['#261a12', '#3a2819'] }],
+  malaysian: [{ label: 'Red-brown', c: ['#7c4a33', '#b98a68'] }, { label: 'Chestnut', c: ['#5a3920', '#73492a'] }, { label: 'Dark brown', c: ['#2e1e14', '#4e3420'] }, { label: 'Near black', c: ['#261a12', '#3a2819'] }],
   mopani: [{ label: 'Two-tone', c: ['#6a482e', '#c8ae84'] }, { label: 'Dark', c: ['#3e2a1c', '#8a6a44'] }, { label: 'Pale', c: ['#8c6a45', '#d6c29c'] }],
   manzanita: [{ label: 'Red-orange', c: ['#9c5634', '#b06a44'] }, { label: 'Deep red', c: ['#6a3224', '#7e4030'] }, { label: 'Pale tan', c: ['#b89870', '#c8aa84'] }, { label: 'Grey twig', c: ['#9a8c74', '#aa9e86'] }],
   redmoor: [{ label: 'Orange-brown', c: ['#99602f', '#b47a42'] }, { label: 'Red-brown', c: ['#7a4632', '#93583f'] }, { label: 'Dark', c: ['#54301f', '#6c412c'] }],
@@ -118,7 +118,8 @@ const PLANS: Record<string, Plan> = {
   // a tree: one trunk rising and splitting in Y forks into ever finer limbs, smooth, sinuous
   manzanita: { n: [1, 1], base: 'trunk', len: [0.3, 0.36], rad: 0.035, taper: 0.7, el: [1.2, 1.45], fork: 1, depth: 4, fAng: [0.3, 0.6], kidT: [0.8, 1], kidLen: [0.6, 0.85], two: true, wander: 0.16, knob: 0.04, broken: 0.12, lift: 0.06, tall: true },
   // near-black gnarled root mass: thick knuckled limbs spiking out and up, snapped ends, grooves
-  malaysian: { n: [4, 7], base: 'knot', len: [0.24, 0.52], rad: 0.05, taper: 0.28, el: [0.35, 1.15], fork: 0.5, depth: 1, fAng: [0.4, 0.9], kidT: [0.3, 0.8], kidLen: [0.3, 0.6], wander: 0.3, knob: 0.16, broken: 0.6, lift: 0.04 },
+  // HS2 (Nathan's photos): longer, slimmer limbs that fork once or twice and reach out, a smaller crown
+  malaysian: { n: [5, 8], base: 'knot', len: [0.32, 0.66], rad: 0.04, taper: 0.16, el: [0.25, 1.1], fork: 0.65, depth: 2, fAng: [0.4, 0.9], kidT: [0.3, 0.8], kidLen: [0.3, 0.6], wander: 0.34, knob: 0.16, broken: 0.6, lift: 0.04 },
   // one low chunky slab-like piece, two-tone, knobbly, one or two short limbs
   mopani: { n: [1, 2], base: 'log', len: [0.16, 0.3], rad: 0.085, taper: 0.5, el: [0.2, 0.8], fork: 0.2, depth: 1, fAng: [0.4, 0.9], kidT: [0.3, 0.8], kidLen: [0.4, 0.7], wander: 0.28, knob: 0.2, broken: 0.5, lift: 0.02 },
   // a driftwood branch: a trunk rising from one end with side branches that fork again
@@ -165,7 +166,7 @@ export function genWood(variant: string, seed: number, size: number, hs?: HardSt
     // the crown: a few short fat lumps (knot) or a short leaning trunk (stump)
     const top: V3 = P.base === 'stump' ? [0, 0.18, 0] : [0, 0.05, 0];
     if (P.base === 'stump') out.push({ pts: [[-0.02, 0, 0.01], [0.0, 0.07, 0], add([0, 0.12, 0], [(r() - 0.5) * 0.04, 0, (r() - 0.5) * 0.04]), top], r0: 0.055, r1: 0.04, tone: 0, knob: knob * 1.5, blunt: true });
-    const kr = P.rad * (variant === 'malaysian' ? 1.8 : 2.6);
+    const kr = P.rad * (variant === 'malaysian' ? 1.7 : 2.6);
     for (let k = 0; k < 3; k++) { const a = r() * 6.28; out.push({ pts: [[0, kr * 0.8, 0], [Math.cos(a) * kr, kr * (1 + r() * 0.6), Math.sin(a) * kr], [Math.cos(a) * kr * 2, kr * 0.7, Math.sin(a) * kr * 2]], r0: kr, r1: kr * 0.7, tone: 0, knob: knob * 1.5, blunt: true }); }
     for (let i = 0; i < nMain; i++) {
       const az = (i / nMain) * Math.PI * 2 + (r() - 0.5) * 0.9, e = el(r());

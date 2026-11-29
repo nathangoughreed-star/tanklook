@@ -159,9 +159,14 @@ type LightU = Record<string, THREE.IUniform>;
 /** Light on the film and scum: the tank light's colour and brightness (they sit in it), or plain with a flat light. */
 const LIT = `uniform float uMode, uAmb, uBright; uniform vec3 uLCol;
 vec3 algLit() { return uMode > 1.5 ? vec3(uAmb) : uMode > 0.5 ? vec3(uAmb) + uLCol * min(uBright, 1.3) * 0.75 : vec3(1.0); }
-float aH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// hash without sin(): sin of a large argument loses precision on many GPUs and the noise turns into square blocks
+float aH(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float aN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(aH(i), aH(i + vec2(1, 0)), f.x), mix(aH(i + vec2(0, 1)), aH(i + vec2(1, 1)), f.x), f.y); }`;
+  return mix(mix(aH(i), aH(i + vec2(1, 0)), f.x), mix(aH(i + vec2(0, 1)), aH(i + vec2(1, 1)), f.x), f.y); }
+// five octaves, each turned ~37 deg from the last, so no octave's square cell grid lines up with another's (one
+// thresholded value-noise octave reads as a pixelated patchwork); 0..1, mean ~0.5
+float aF(vec2 p) { float s = 0.0, a = 0.5; mat2 r = mat2(0.8, -0.6, 0.6, 0.8);
+  for (int i = 0; i < 5; i++) { p = r * p; s += a * aN(p); p = p * 2.03 + 11.7; a *= 0.5; } return s / 0.96875; }`;
 
 /**
  * Algae on the glass: one translucent band per pane just inside it, substrate to water line. The pane nearest the eye
@@ -228,12 +233,17 @@ void main() {
   float e = uAlg.z; if (e <= 0.0) discard;
   float near = smoothstep(-0.08, 0.08, dot(vN, normalize(vP - cameraPosition)));  // the glass looked through (soft on a bowl's sphere)
   float hi = smoothstep(0.0, uWY, vU.y), wl = exp(-abs(uWY - vU.y) / 22.0);
-  float big = 0.55 * aN(vU * 0.022) + 0.45 * aN(vU * 0.07 + 7.0);
-  // the film: blotches with clear glass between (never an even veil, which reads as haze), growing in from the
-  // pane's edges and corners (where the scraper misses), plus a band at the waterline
+  // the film (Nathan 2026-11-28: organic, no on/off patchwork): a domain-warped fractal noise gives colonies with
+  // ragged, flowing outlines; growing in from the pane's edges and corners (where the scraper misses) and at the
+  // waterline. Density ramps softly from clear glass through a thin bloom to a thick crust, mottled inside, so a
+  // patch fades out at its rim instead of stopping at a hard line; still clear glass between (an even veil reads as haze)
+  vec2 w = vec2(aF(vU * 0.008), aF(vU * 0.008 + vec2(5.2, 1.3))) - 0.5;
+  float big = aF(vU * 0.016 + w * 2.2), fine = aF(vU * 0.09 + w * 0.6 + 3.0);
   float de = min(min(vPane.x, vPane.y - vPane.x), min(vU.y, uWY - vU.y)), edge = exp(-de / 70.0);
-  float tb = 0.8 - 0.3 * e + 0.26 * near, blot = smoothstep(tb, tb + 0.22, big + 0.4 * edge + 0.1 * hi);
-  float film = blot * (0.25 + 0.35 * e) * smoothstep(0.0, 0.3, e) + wl * smoothstep(0.1, 0.7, e) * 0.5 * (0.6 + 0.4 * big);
+  float cov = big + 0.3 * edge + 0.06 * hi, tb = 0.78 - 0.32 * e + 0.2 * near;
+  float dens = smoothstep(tb - 0.16, tb + 0.24, cov);
+  dens *= dens * (0.55 + 0.45 * smoothstep(0.25, 0.75, fine));
+  float film = dens * (0.3 + 0.4 * e) * smoothstep(0.0, 0.3, e) + wl * smoothstep(0.1, 0.7, e) * 0.45 * (0.5 + 0.5 * fine) * smoothstep(tb - 0.35, tb, cov);
   // spot algae (coralline in salt): hard round dots, more on the lit upper glass
   vec2 q = vU / 7.0, c = floor(q), o = vec2(aH(c + 1.3), aH(c + 5.9)) * 0.6 + 0.2;
   float r = 0.13 + 0.17 * aH(c + 3.7), d = length(q - c - o) / r;

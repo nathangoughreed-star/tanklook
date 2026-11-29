@@ -49,7 +49,7 @@ describe('review tank map', () => {
   it('sand is buryable and deep enough; surfaceAt gives an exact normal at any angle', () => {
     const s = M.sandAt(450, -150);
     expect(s.grain).toBe('sand'); expect(s.buryable).toBe(true); expect(s.depth).toBeGreaterThan(40);
-    const rock = M.solids.find(x => x.kind === 'rock')!;
+    const rock = M.solids.filter(x => x.kind === 'rock' && x.t === 'rbox').sort((a, b) => b.bound[1] - a.bound[1])[0];   // the highest rock (R212: the pile's lid), so nothing sits above it
     let y = rock.bound[1] + rock.bound[3] + 2;
     while (M.hardDist(rock.bound[0], y, rock.bound[2]) > 1) y -= 1;              // land on the top of the rock
     const top = M.surfaceAt(rock.bound[0], y, rock.bound[2]);
