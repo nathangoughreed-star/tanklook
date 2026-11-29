@@ -443,6 +443,7 @@ function parseItems(raw: unknown[], T: Tank, warn: (m: string) => void, g: Groun
       ...(typeof o.stems === 'number' && Number.isFinite(o.stems) ? { stems: o.stems } : {}),
       ...(typeof o.dens === 'number' && Number.isFinite(o.dens) ? { dens: o.dens } : {}),
       ...(typeof o.growth === 'number' && Number.isFinite(o.growth) ? { growth: o.growth } : {}),
+      ...(v.kind === 'stone' && typeof o.pile === 'number' && Number.isInteger(o.pile) && o.pile > 0 ? { pile: o.pile } : {}),
       ...((v.kind === 'stone' || v.kind === 'wood') && cleanHs(o.hs) ? { hs: cleanHs(o.hs) } : {}),
       ...(v.kind === 'plant' && typeof o.parent === 'number' && Number.isInteger(o.parent) && o.parent > 0 && o.parent !== id ? { parent: o.parent } : {}),
       ...(v.kind === 'plant' && typeof o.host === 'number' && Number.isInteger(o.host) && o.host > 0 && o.host !== id && Array.isArray(o.hostAt) && o.hostAt.length === 3 && o.hostAt.every(n => typeof n === 'number' && Number.isFinite(n)) ? { host: o.host, hostAt: (o.hostAt as number[]).map(n => Math.round(n * 10) / 10) as [number, number, number] } : {}),

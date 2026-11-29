@@ -38,6 +38,7 @@ import { FX_KEYS, TONE_NAMES, causticStatus, chooseFx, fxLabel, FX_LABELS, level
 import { lifeStages } from '../data/lifestages';
 import { rng } from '../art/paint';
 import * as IE from '../scene/itemEdit';
+import * as RP from '../scene/rockPile';
 import { scapeSec, type ScapeSec } from '../scene/itemEdit';
 import { gateView, gatedChips, setGate } from './logic/plantGate';
 import { GRAIN_LOOK, SUBSTRATES, drawFishCard } from '../art/placeholder';
@@ -1510,7 +1511,17 @@ export function attachPanels(store: Store, viewer: Viewer) {
   // live rock and corals (data-salt) show in a saltwater tank only: render() toggles them
   const libHtml = (sec: ScapeSec) => (Object.keys(KINDS) as ItemKind[]).filter(k => scapeSec(k) === sec).map(k => `<div class="libRow"${k === 'coral' ? ' data-salt' : ''}><span class="flabel">${KINDS[k]}</span><div class="chips">${
     Object.entries(LIBRARY).filter(([id, v]) => v.kind === k && variantInScope(id)).map(([id, v]) => `<button data-lib="${id}"${v.salt ? ' data-salt' : ''} title="Add: ${esc(v.hint)}">${esc(v.label)}</button>`).join('')}</div></div>`).join('');
-  $('libHard').innerHTML = libHtml('hardscape'); $('libPlant').innerHTML = libHtml('plants');
+  $('libHard').innerHTML = libHtml('hardscape') + `<div class="libRow"><span class="flabel">Rock pile</span><div class="chips"><button id="pileNew" title="Set down a heap of stacked stones with gaps fish can hide in">New pile</button><button id="pileAdd" title="Add one more stone to the selected stone's pile (or the last pile)">+ stone</button></div></div>`;
+  $('pileNew').onclick = () => {
+    const id0 = store.nextItemId(), seed = 1 + Math.floor(Math.random() * 1e9);
+    store.edit(s => { RP.addPile(s, id0, seed); }); store.selectItem(id0); openSec('hardscape');
+  };
+  $('pileAdd').onclick = () => {
+    const id = store.nextItemId(), seed = 1 + Math.floor(Math.random() * 1e9), sel = store.selectedItem?.pile;
+    if (!sel && !store.tank.items.some(q => q.pile)) return;
+    store.edit(s => { const pile = sel ?? Math.max(0, ...s.items.map(q => q.pile ?? 0)); if (pile) RP.addRockToPile(s, pile, id, seed); });
+    store.selectItem(id);
+  }; $('libPlant').innerHTML = libHtml('plants');
   /** "Show only tank-appropriate plants" (lane AD, 2026-10-16): the plants (corals in a reef) that do not suit the tank's light and
    *  care sink below their row, grayed, each with its reason. Needs a light level (Plants fit, or the fixture's Power set) and a
    *  care level (Care menu); until both are chosen the toggle only says so. Advice: grayed ones can still be added. */
