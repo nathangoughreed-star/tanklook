@@ -42,3 +42,14 @@ Stress scene: `stress-scene.json` (72x24x24 in tank, 290 items = 260 plants + 30
 6. Substrate (1.5 ms), post (1.7 ms): small.
 
 Not measured yet: pour substrate (SP2), R211 physics, `?bh`, a real Bundle tank, DPR 2.
+
+## Addendum (unit 2 start): the stress scene is geometry-bound, not pixel- or draw-bound
+- Resolution test (alternating frames, 1216x752 / 608x376 / 304x188): GPU 37.6 / 37.1 / 37.2 ms. **GPU time does not move with pixel count.**
+  So effects that cost per pixel (shadows, mirror, caustics) are not the limit on this scene; vertices / triangles are (6.6 M tris ~ 30-37 ms here).
+- One render pass only (2300 calls, no extra shadow/transmission scene passes): `research/perf/passes.js`.
+- Triangles by kind (`tris.js`, `tris2.js`): plants 2.50 M (260 meshes, 2-56 k each, avg 9.6 k), fish 2.16 M (122 fish x ~17.7 k; each fish's body
+  is drawn 4 times at ~2.5 k = 10 k), solid hardscape 0.35 M, pebble/cached 0.42 M, other 0.30 M.
+- So merging / instancing draws (my earlier fix 1 and 2) would mostly cut CPU, not GPU. The GPU lever is triangle count: screen-size LOD for plants and fish bodies
+  (precedent: `CoatLOD` in render/tarantula3d.ts). Plants are procedural with several random streams, so a plant LOD must come from the built geometry (decimate / drop
+  leaflets by screen size), not from rebuilding with other parameters, or the look changes.
+- `window.__fx` is now also exposed when built with `VITE_GB_HANDLE=1` (render/fx.ts).
