@@ -137,7 +137,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
         const at = ang + s.tw * sl;
         const aw = at + (0.6 * Math.sin(sl * 0.025 + s.ph2) + 0.3 * Math.sin(sl * 0.06 + s.ph)) / s.nF, ch = Math.pow(0.5 + 0.5 * Math.cos(s.nF * aw + s.ph), 3 + 3 * (0.5 + 0.5 * Math.sin(sl * 0.02 + s.ph2)));  // one family of channels that wander along the limb (a second family crossed it into a brick pattern)
         const fl = look.flute * (0.6 + 0.4 * Math.sin(sl * 0.02 + s.ph2));
-        const dep = rl * fl / (1 + rl / 22);  // shallower on fat limbs: a channel is a few mm deep, not a third of a 60 mm radius
+        const dep = rl * fl / (1 + rl / 12);  // shallower on fat limbs: a channel is a few mm deep, not a third of a 60 mm radius
         di += dep * ch; groove = (dep / rl) * ch * 2.2 * (1 + rl / 22);
       }
       // torn end: the whole limb is cut by a ragged plane across its far end (splinters standing up), whichever of its

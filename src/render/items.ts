@@ -173,7 +173,7 @@ function woodCols(variant: string, hs?: HardStyle): [string, string] {
   return k === 1 ? c : [C(c[0]).multiplyScalar(k).getStyle(), C(c[1]).multiplyScalar(k).getStyle()] as [string, string];
 }
 /** How deeply each wood is eroded into channels (lane HS): root woods and spider most, smooth manzanita least. */
-const WOOD_FLUTE: Record<string, number> = { spider: 0.26, redmoor: 0.3, malaysian: 0.34, mopani: 0.22, manzanita: 0.1, branch: 0.18 };
+const WOOD_FLUTE: Record<string, number> = { spider: 0.18, redmoor: 0.2, malaysian: 0.22, mopani: 0.14, manzanita: 0.1, branch: 0.18 };
 /** Lumpiness (fraction of the radius) and holes (0..1) of the solid woods (render/woodsdf.ts). */
 const WOOD_GNARL: Record<string, number> = { spider: 0.22, redmoor: 0.25, malaysian: 0.4, mopani: 0.3, manzanita: 0.08, branch: 0.18 };
 const WOOD_HOLES: Record<string, number> = { spider: 0.45, redmoor: 0.35, malaysian: 0.75, mopani: 0.55, manzanita: 0, branch: 0.3 };
