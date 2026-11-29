@@ -92,7 +92,7 @@ export interface Plan {
   // ext: the leading ray runs on past the membrane by this much (widths); w: membrane width x the default
   // flat (3D, pelvic and pec, off by default): the fins held out flat to the sides all the time, as on the glass (hillstream loach)
   // plan (3D, off by default): a paired fin held flat as part of a ventral disc (hillstream loach), drawn from its top-view outline (FinPlan, fish3d planFin)
-  pelvic?: { u: number; len: number; tint?: string; thread?: boolean; angle?: number; ext?: number; w?: number; flat?: boolean; spread?: number; edge?: string; spots?: string; plan?: FinPlan }; // angle: degrees below horizontal (thread)
+  pelvic?: { u: number; len: number; tint?: string; fill?: boolean; thread?: boolean; angle?: number; ext?: number; w?: number; flat?: boolean; spread?: number; edge?: string; spots?: string; plan?: FinPlan }; // angle: degrees below horizontal (thread)
   pec?: { s?: number; v?: number; u?: number; flat?: boolean; w?: number; tint?: string; spread?: number; sweep?: number; edge?: string; spots?: string; plan?: FinPlan }; // pectoral: size x the default, root height (0 top .. 1 belly, default 0.62), root u (default behind the gill), w: fan width x the default, tint: own colour (default: fin mixed with the flank)
   fin: string;        // default membrane tint
   ray?: string;
@@ -446,11 +446,11 @@ function paintMarks(c: Ctx, P: Proj, W: number, marks: Mark[] | undefined, seed:
 // its rear end this far behind it (the lobe pointing back); in between the shift eases, so the rays fan out from the root
 export type FinPlan = { uF: number; uR: number; z: number; peak?: number; dy?: number; th?: number; lead?: number; rake?: number };
 const mixHex = (a: string, b: string, k: number) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
-export interface PairedFin { kind: 'pelvic' | 'pectoral'; pts: Pt[]; root: [number, number]; tint: string; a?: number; rays: number; edge?: string; spots?: string; spread?: number; sweep?: number }
+export interface PairedFin { kind: 'pelvic' | 'pectoral'; pts: Pt[]; root: [number, number]; tint: string; a?: number; rays: number; edge?: string; spots?: string; spread?: number; sweep?: number; fill?: boolean }
 /** The paired fins (pelvic if the plan has one, then the pectoral), in card coordinates. */
 export function pairedFins(p: Plan): PairedFin[] {
   const g = geometry(p), out: PairedFin[] = [];
-  if (g.pelvic) out.push({ kind: 'pelvic', pts: g.pelvic, root: p.fins?.pelvicRoot ?? [p.pelvic!.u, g.prof(p.pelvic!.u)[1]], tint: p.pelvic!.tint ?? p.fin, a: p.pelvic!.thread || p.pelvic!.edge ? 0.85 : undefined, rays: p.pelvic!.thread ? 0 : 5, edge: p.pelvic!.edge, spots: p.pelvic!.spots, spread: p.pelvic!.spread });
+  if (g.pelvic) out.push({ kind: 'pelvic', pts: g.pelvic, root: p.fins?.pelvicRoot ?? [p.pelvic!.u, g.prof(p.pelvic!.u)[1]], tint: p.pelvic!.tint ?? p.fin, a: p.pelvic!.thread || p.pelvic!.edge ? 0.85 : undefined, rays: p.pelvic!.thread ? 0 : 5, edge: p.pelvic!.edge, spots: p.pelvic!.spots, spread: p.pelvic!.spread, fill: p.pelvic!.fill });
   if (p.pectoral === false) return out;
   const pu = p.pec?.u ?? 1 - (1 - p.pedU) * 0.24, [pt, pb] = g.prof(pu), pm = pt + (pb - pt) * (p.pec?.v ?? 0.62), pl = Math.min((1 - p.pedU) * 0.21, p.depth * 0.8) * (p.pec?.s ?? 1); // slender fish (loaches) keep small pectorals
   // w (off by default): a broad fan, the trailing edge this many times deeper (hillstream loach)

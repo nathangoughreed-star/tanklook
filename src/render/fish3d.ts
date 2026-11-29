@@ -547,7 +547,7 @@ function finMeshes(art: string, p: Plan, bend: number, edge: EdgeMode, cling = f
       const [rt, rb] = profile(p)(f.root[0]), rv = p.tailBlend ? Math.min(rb - 0.004, Math.max(rt + 0.004, f.root[1])) : f.root[1];
       const s = surfaceAt(p, f.root[0], rv, side, bend), z0 = bendZ(bend, s.x);
       mesh.position.set(s.x, s.y, z0 + (s.z - z0) * 0.85);
-      if (f.kind === 'pelvic') mesh.rotation.x = -side * a;
+      if (f.kind === 'pelvic') { mesh.rotation.x = -side * a; if (f.fill) mesh.rotation.z = 0.35; } // feeler (photofish.ts widened thread): hangs down and back instead of lying along the anal fin (method row 66)
       else if (flat) mesh.rotation.set(-side * a, side * (f.sweep ?? 0.35), 0, 'YXZ'); // flat fin: a = swing of its span out about the body axis (pitch/roll), sweep = swing back about the vertical
       else mesh.rotation.set(-side * 0.25, side * a, 0, 'YXZ');
       if (f.kind === 'pectoral' && !flat) mesh.userData.pec = { side, a, rx: -side * 0.25 }; // fanned by the swim sim (render/roam.ts)

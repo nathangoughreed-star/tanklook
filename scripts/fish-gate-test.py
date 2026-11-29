@@ -1,6 +1,6 @@
 """Test for fish-gate.py on five stored builds (needs C:/Users/nreed/fish-sheets; skips if absent).
 Known-good (unchanged since approval, no hard flag): dwarf gourami, guppy-class fish are not used; chosen: first two stored fish that pass.
-Later corrected by Nathan (hard flag expected): cherrybarbb (mass 0.55), neonb (mass 0.65), clownloachb (head/mid width).
+Later corrected by Nathan: cherrybarbb (mass 0.55), neonb (mass 0.65), clownloachb (head/mid width); now a soft mass-outlier / a drawn-width fact (see below).
 Usage: python -I scripts/fish-gate-test.py"""
 import sys, os, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -10,8 +10,10 @@ if not os.path.isdir(g.SHEETS): print('skip: no stored sheets')
 else:
     rows = {fid: gt for _, fid, gt in g.scan(['b5', 'b6', 'b7', 'b8'])}
     bad = []
-    for fid, key in (('cherrybarbb', 'mass'), ('neonb', 'mass'), ('clownloachb', 'head/mid')):
-        if not any(f.startswith(key) for f in rows[fid]['flags']): bad.append(f'{fid}: expected a {key} flag, got {rows[fid]["flags"]}')
+    # 2026-11-26: a lone FishBase max-weight outlier is soft (median rule) and head/mid is judged after the load-time widthScale (row 65), so these three no longer hard-flag; they keep a soft flag / fact
+    for fid in ('cherrybarbb', 'neonb'):
+        if not any(f.startswith('mass-outlier') for f in rows[fid]['soft']): bad.append(f'{fid}: expected a mass-outlier soft flag, got {rows[fid]["soft"]}')
+    if (rows['clownloachb']['facts'].get('headMidDrawn') or 1) >= g.HEAD_MID_MIN: bad.append('clownloachb: sheet head/mid should be under the threshold')
     good = [f for f, gt in rows.items() if gt['pass']][:2]
     if len(good) < 2: bad.append('fewer than 2 fish pass')
     n = sum(not gt['pass'] for gt in rows.values())
