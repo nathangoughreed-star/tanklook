@@ -91,7 +91,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   function restGoal(a: Agent): Goal {
     const sp = a.sp, mm = sp.mind, soc = 0.3 + a.mind.p.sociability;
     if (mm.group.kind === 'knot' && a.rnd() < Math.min(0.75, mm.group.pull * soc * 0.5)) {
-      const mates = [...colony.all.values()].filter(e => e.id !== a.spec.id && e.kind === a.ce.kind && e.resting && Math.hypot(e.x - a.x, e.z - a.z) < 14 * a.spec.len);
+      const mates = [...colony.all.values()].filter(e => e.id !== a.spec.id && e.kind === a.ce.kind && e.resting && Math.hypot(e.x - a.x, e.z - a.z) < (mm.group.kind === "knot" ? 5 : 14) * a.spec.len);
       if (mates.length) {
         const t = mates[Math.floor(a.rnd() * mates.length)], ang = a.rnd() * 6.283, off = a.spec.len * (0.16 + 0.16 * a.rnd()), x = t.x + Math.cos(ang) * off, z = t.z + Math.sin(ang) * off;
         if (clear(x, floor(x, z) + a.rad, z, g) > a.rad * 1.2) return mkGoal([x, floor(x, z), z], 'lie', null, 'rest');

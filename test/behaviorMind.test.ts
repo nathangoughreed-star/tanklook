@@ -156,7 +156,7 @@ describe('grouping', () => {
     expect(on).toBeGreaterThan(off * 1.15); expect(on / 3).toBeGreaterThan(0.2);
   });
   it('kuhlis rest in knots: resting bodies touching, and more than with no pull', () => {
-    let on = 0, off = 0; for (const sd of [1, 2, 3, 4, 5, 6, 7, 8]) { on += together('kuhli', 80, sd, true); off += withPull('kuhli', 0, 0, () => together('kuhli', 80, sd, true)); }
+    let on = 0, off = 0; for (const sd of [1, 2, 3, 4, 5, 6, 7, 8]) { on += together('kuhli', 80, sd, true); off += withPull('kuhli', 0, BH_SPECIES.kuhli.mind.w.follow ?? 0, () => together('kuhli', 80, sd, true)); }
     expect(on).toBeGreaterThan(off * 1.15); expect(on / 8).toBeGreaterThan(0.04);
   });
   it('the female krib keeps near the male (a pair)', () => {
