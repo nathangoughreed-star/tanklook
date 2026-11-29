@@ -23,6 +23,12 @@
     {"id": "eye-3d-smaller", "commit": "5fdc07d4", "commit_time": "2026-11-25T15:42:32-05:00", "kind": "render", "what": "photofish.ts / fish3d.ts: 3D eye covers the iris only, seated shallower"},
     {"id": "top-view-head-width", "commit": "1d87779d", "commit_time": "2026-11-25T17:59:58-05:00", "kind": "render", "what": "photofish.ts / projart.ts / fish3d.ts: top views keep the head's drawn width; spec width_fit 'uniform' is optional per fish; fish-mass.py now mirrors the soft cap (a check, not an output)"},
     {"id": "pectoral-beat", "commit": "f85ed5cc", "commit_time": "2026-11-25T13:10:36-05:00", "kind": "render", "what": "fish3d.ts: pectoral beat, body and size"},
-    {"id": "pelvic-uncupped", "commit": "0325490a", "commit_time": "2026-11-25T20:04:27-05:00", "kind": "render", "what": "fish3d.ts: pelvic fins no longer lifted into the belly"}
+    {"id": "pelvic-uncupped", "commit": "0325490a", "commit_time": "2026-11-25T20:04:27-05:00", "kind": "render", "what": "fish3d.ts: pelvic fins no longer lifted into the belly"},
+    {"id": "cutout-colour-bleed", "commit": "FP1", "commit_time": "2026-11-29T09:30:00-05:00", "kind": "build", "check": "stamp_or_rebuild", "stamp_by": "fish-build",
+     "what": "fish-cutout-card.py: no masked paste (it darkened every edge pixel), soft edge pixels take the colour of the nearest opaque pixel, colour and alpha resized apart; fish-build.py saves webp exact=True. Ported from claude/ocellaris-b7-fix (R218); fixes the grey halo on fin edges"},
+    {"id": "sheet-fix", "commit": "FP1", "commit_time": "2026-11-29T09:30:00-05:00", "kind": "build", "applies_if": "spec:sheet_fix", "check": "stamp_or_rebuild", "stamp_by": "fish-build",
+     "what": "spec sheet_fix boxes: scripts/fishfix.py removes painted barbels/hairs from every panel and the card sheet before the build (danio). Ported from fish-fixes-pre-b7 (R218)"},
+    {"id": "pale-fin-ring", "commit": "FP1", "commit_time": "2026-11-29T09:30:00-05:00", "kind": "render", "what": "lighting.ts AQ_MAP: the dark outline ring weakens where the card's edge colour is pale (needs the colour bleed above; older cards unchanged)"},
+    {"id": "feeler-widen", "commit": "FP1", "commit_time": "2026-11-29T09:30:00-05:00", "kind": "render", "what": "photofish.ts / textures.ts / fish3d.ts: a ribbon-thin pelvic (gourami feeler) is widened to 0.35 % SL each side, filled with its own colour and hung down and back (R146a)"}
   ]
 }
