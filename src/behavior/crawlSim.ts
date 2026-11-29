@@ -107,6 +107,13 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, qx: 0, qy: 0, qz: 0, qw: 1, breath: 0 });
   }
 
+  /** Never outside the glass: a swim leg could cross a wall (the new rock pile sits near the right glass) and the fish then grazed in mid-air outside the tank. */
+  const keepInside = (a: Agent) => {
+    const m = a.off * 0.8;
+    a.p[0] = Math.min(env.max[0] - m, Math.max(m, a.p[0]));
+    a.p[2] = Math.min(-m, Math.max(env.min[2] + m, a.p[2]));
+    if (a.p[1] > waterTop - a.off) a.p[1] = waterTop - a.off;
+  };
   /** Make the body lie in the tangent plane of the surface under it: project p onto the shell at `off`, keep the heading square to the normal. */
   function reattach(a: Agent, k = 1) {
     for (let it = 0; it < 3; it++) {
@@ -114,7 +121,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       if (d > 60) break;
       a.p = [a.p[0] + tmp[0] * (a.off - d) * 0.8 * k, a.p[1] + tmp[1] * (a.off - d) * 0.8 * k, a.p[2] + tmp[2] * (a.off - d) * 0.8 * k];
     }
-    if (a.p[1] > waterTop - a.off) a.p[1] = waterTop - a.off;
+    keepInside(a);
     const d = sd(a.p, tmp);
     if (d < 60) a.n = nlerp(a.n, [tmp[0], tmp[1], tmp[2]], 0.5 * k + 0.2);
     // heading square to the normal
@@ -192,7 +199,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       a.p = [a.p[0] + a.f[0] * sp2 * dt, a.p[1] + a.f[1] * sp2 * dt, a.p[2] + a.f[2] * sp2 * dt];
       const cl = sd(a.p, tmp); if (cl < a.len * 0.35 && dist > a.len) { a.p = [a.p[0] + tmp[0] * (a.len * 0.35 - cl) * 0.5, a.p[1] + tmp[1] * (a.len * 0.35 - cl) * 0.5, a.p[2] + tmp[2] * (a.len * 0.35 - cl) * 0.5]; }
       a.n = nlerp(a.n, [0, 1, 0], dt * 3); const hn = dot(a.f, a.n); a.f = norm([a.f[0] - a.n[0] * hn, a.f[1] - a.n[1] * hn, a.f[2] - a.n[2] * hn]);
-      if (a.p[1] > waterTop - a.off) a.p[1] = waterTop - a.off;
+      keepInside(a);
       return;
     }
     // a goal on another kind of surface (a cave ceiling from the pane) is not crawled to: after a few seconds of walking, let go and swim there

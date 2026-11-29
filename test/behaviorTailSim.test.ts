@@ -164,7 +164,9 @@ describe('tail swimmers in the review tank', () => {
         s8.step(0.1);
         for (const sp of specs.filter(q => q.kind === 'peacockgudgeon')) {
           const k = s8.act(sp.id) === 1 ? (streak.get(sp.id) ?? 0) + 1 : 0; streak.set(sp.id, k); if (k < 15) continue;
-          const p = s8.pose(sp.id)!; n++; let blocked = false;
+          const p = s8.pose(sp.id)!;
+          if (map.places.some(q => q.tag === 'cave-mouth' && Math.hypot(q.p[0] - p.x, q.p[2] - p.z) < 60)) continue;   // sitting in a cave mouth is under the lintel by design
+          n++; let blocked = false;
           for (let dy = 6; dy <= 2 * (sp.tall ?? 10) + 8 && !blocked; dy += 6) if (map.hardDist(p.x, p.y + dy, p.z) <= 0) blocked = true;
           if (blocked) under++;
         }

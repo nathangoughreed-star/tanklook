@@ -44,3 +44,7 @@ Code: `mind.ts` (drives, personality, behavior choice, `Colony` = who is where, 
 - Grouping: cory pile + loose follow, kuhli knot (neighbours wake one after another), krib female follows the male.
 - Foraging: cory sift (creep, snout down, eats the patch), gudgeon/krib pick (head pecks), kuhli sift and dig (deeper dip), pleco graze. Krib dig is not built.
 - Needs Nathan: a 5-minute run. `npm.cmd run dev -- --port 5180`, open `?scene=bh1&bh`, watch 5 minutes. Stills of the mix: `bh1/s4-mix-1.jpg`, `s4-mix-2.jpg`. The in-app browser pane was hidden so it could not animate a startle still.
+
+## 2026-11-29: bury speed and tests after main (S2/S3 branch)
+- Kuhli bury clip: `BURY.dur` 3.6 s -> 1.4 s (exit 0.85 s). Nathan: "they bury themselves super quick". No timed video source was found (a web search turned up only that kuhlis burrow and emerge at night); the number is judgement, to tune on screen. BH-A1 (`claude/bh-clips-031ac7`) has its own refined bury / unbury clips: when its branch merges, take its keys and set its durations to this speed.
+- Tests after merging origin/main (R212 rock pile): the 'find' test no longer assumes one cave; the highest-rock pick accepts any shape type (rocks are 'star' shapes); the gudgeon-under-a-roof test skips cave-mouth perches; and the pleco could leave the tank on a swim leg (crawlSim `keepInside`), which the out-of-bounds test caught.
