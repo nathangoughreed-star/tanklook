@@ -90,4 +90,4 @@ export function setFx(patch: Partial<Fx>) {
   for (const f of listeners) f(FX, changed);
 }
 
-if (import.meta.env?.DEV && typeof window !== 'undefined') (window as unknown as { __fx: unknown }).__fx = { get: () => ({ ...FX }), set: setFx, parse: parseFx, time: (t: number | null) => { fxClock.frozen = t; if (t != null) FXU.uFxTime.value = t; for (const f of listeners) f(FX, []); } };
+if ((import.meta.env?.DEV || import.meta.env?.VITE_GB_HANDLE) && typeof window !== 'undefined') (window as unknown as { __fx: unknown }).__fx = { get: () => ({ ...FX }), set: setFx, parse: parseFx, time: (t: number | null) => { fxClock.frozen = t; if (t != null) FXU.uFxTime.value = t; for (const f of listeners) f(FX, []); } };

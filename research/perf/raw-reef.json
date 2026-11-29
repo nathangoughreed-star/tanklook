@@ -1,0 +1,61 @@
+{
+ "view": "reef",
+ "pairs": 25,
+ "fish": 5,
+ "canvas": [
+  1216,
+  752
+ ],
+ "out": {
+  "full": {
+   "cpu": 3.6,
+   "gpu": 11.22,
+   "roam": 0.3,
+   "crawl": 0.1,
+   "cling": 0,
+   "render": 2.8,
+   "calls": 383,
+   "tris": 479018
+  },
+  "swim off": {
+   "cpu": 4.1,
+   "gpu": 10.59,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 3.5,
+   "calls": 383,
+   "tris": 479018
+  },
+  "sway off": {
+   "cpu": 4.4,
+   "gpu": 11.28,
+   "roam": 0.4,
+   "crawl": 0.1,
+   "cling": 0,
+   "render": 3.1,
+   "calls": 383,
+   "tris": 479018
+  },
+  "both off": {
+   "cpu": 4.1,
+   "gpu": 10.8,
+   "roam": 0.1,
+   "crawl": 0,
+   "cling": 0,
+   "render": 3.5,
+   "calls": 383,
+   "tris": 479018
+  },
+  "fish hidden": {
+   "cpu": 3.1,
+   "gpu": 9.87,
+   "roam": 0.3,
+   "crawl": 0.1,
+   "cling": 0,
+   "render": 2.1,
+   "calls": 323,
+   "tris": 393378
+  }
+ }
+}

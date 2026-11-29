@@ -1,0 +1,1 @@
+{"full":"v.renderer.setSize(1216,752,false); v.drifters.forEach(m=>m.visible=true)","half-res":"v.renderer.setSize(608,376,false); v.drifters.forEach(m=>m.visible=true)","quarter-res":"v.renderer.setSize(304,188,false); v.drifters.forEach(m=>m.visible=true)"}
