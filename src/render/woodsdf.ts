@@ -16,6 +16,7 @@ export interface WoodSdfLook {
   seed: number;
   base: THREE.Color; light: THREE.Color; deep: THREE.Color;
   s0: number;      // grain coordinate offset (gritOffset)
+  coarse?: number; // grid step multiplier (default 1): placement queries mesh the same solid on a coarser grid
 }
 type V = [number, number, number];
 interface Seg { a: V; b: V; ra: number; rb: number; limb: number; s: number; len: number; n: V; bn: V; n1: V; bn1: V; tw: number; nF: number; ph: number; ph2: number; end: number }
@@ -46,7 +47,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
   let lo: V = [1e9, 1e9, 1e9], hi: V = [-1e9, -1e9, -1e9];
   for (const L of limbs) for (const p of L.pts) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p[a]); hi[a] = Math.max(hi[a], p[a]); }
   const ext = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
-  let h = Math.min(2.4, Math.max(0.7, ext / 200));
+  let h = Math.min(2.4, Math.max(0.7, ext / 200)) * (look.coarse ?? 1);
   const RMIN = 1.5 * h;
   const segs: Seg[] = [], rest: Limb[] = [];
   const r = (i: number) => hash3(i, 7, 3, look.seed);
@@ -69,7 +70,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     }
     if (tc < 1) { // the thin rest, overlapping a little back into the solid
       const t1 = Math.max(0, tc - 0.04), pts: [number, number, number][] = [];
-      for (let k = 0; k <= 6; k++) { const q = curve.getPointAt(t1 + (1 - t1) * k / 6); pts.push([q.x, q.y, q.z]); }
+      for (let k = 0; k <= 6; k++) { const q = curve.getPointAt(Math.min(1, t1 + (1 - t1) * k / 6)); pts.push([q.x, q.y, q.z]); }
       rest.push({ pts, r0: radAt(L, t1), r1: L.r1, tone: L.tone, blunt: L.blunt });
     }
   });
