@@ -19,6 +19,7 @@ import { blendOrder } from '../scene/blend';
 import { litterMeshes, type GroundAt } from './scatter';
 import { patchHighlight, patchMeshes, patchSel } from './brushmesh';
 import { applyGrainUV, woodTexture, type Grain } from './woodGrain';
+import { floorTexture, setWorldUV, wallTexture } from './roomTex';
 import { addProductStand, sheenQuad } from './standModel';
 import { hoodOf } from '../data/hoods';
 import { standOf } from '../data/stands';
@@ -981,7 +982,9 @@ function addFloor(sc: THREE.Scene, S: TankSetup, T: Tank) {
   if (!S.stand.show && !S.wall.show && !S.person.show) return;
   // 120 m across so zoomed all the way out (eye stepped back, lane V) its edge never shows; scaled, not resized,
   // because render/ar.ts finds the floor by its 8000 geometry width
-  const f = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), basic(0xb3aca1));
+  const fg = new THREE.PlaneGeometry(8000, 8000), ft = FX.roomtex ? floorTexture() : null; // RR3 (fx roomtex): wood / carpet / tile, world-space UVs
+  if (ft) setWorldUV(fg, ft, ROOM_SPAN / 8000);
+  const f = new THREE.Mesh(fg, ft ? basic(0xffffff, { map: ft }) : basic(0xb3aca1));
   f.scale.setScalar(ROOM_SPAN / 8000); f.rotation.x = -Math.PI / 2; f.position.set(T.L / 2, floorY(T, S.render, S.stand) - 0.5, -T.D / 2);
   f.userData.room = true; sc.add(f);
 }
@@ -1005,7 +1008,8 @@ function addWall(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const ROOM_H = ceilingH(S.wall), SPAN = ROOM_SPAN, SKIRT_H = 90, SKIRT_D = Math.max(1, Math.min(14, wallGap(S))); // a skirting board thinner than the gap
   const g = new THREE.Group();
   const panel = (w: THREE.Group, off: number) => { // off: shift along the wall (a corner wall starts at the corner)
-    const wall = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, ROOM_H), basic(S.wall.color, { userData: { wallPaint: true } })); // normal +z, toward the tank; recoloured in place (patchLook)
+    const wg = new THREE.PlaneGeometry(SPAN, ROOM_H), wt = FX.roomtex ? wallTexture() : null; if (wt) setWorldUV(wg, wt); // RR3: faint paint noise
+    const wall = new THREE.Mesh(wg, basic(S.wall.color, wt ? { map: wt, userData: { wallPaint: true } } : { userData: { wallPaint: true } })); // normal +z, toward the tank; recoloured in place (patchLook)
     wall.position.set(off, ROOM_H / 2, 0); wall.userData.room = true; w.add(wall);
     const skirt = shadedBox(SPAN, SKIRT_H, SKIRT_D, 0xf1efe9); skirt.position.set(off, SKIRT_H / 2, SKIRT_D / 2); w.add(skirt);
   };
