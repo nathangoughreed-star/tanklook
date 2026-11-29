@@ -47,5 +47,17 @@ describe('kuhli undulator', () => {
     }
     expect(bad).toBe(0); expect(sunkFrames).toBeGreaterThan(30); expect(headOut).toBeGreaterThan(10); expect(hidden).toBe(sunkFrames);
   });
+  it('the snake-like wave is for locomotion only: no undulation while sifting or resting (R221)', () => {
+    const s5 = makeUndulatorSim(specs, map, 41); let still = 0, wavy = 0, moving = 0, movingWave = 0;
+    for (let t = 0; t < 900; t += 0.1) {
+      s5.step(0.1);
+      for (const sp of specs) {
+        const p = s5.pose(sp.id)!, act = s5.act(sp.id);
+        if (act === 1 && (p.dig ?? 0) <= 0 && p.y > map.env.floorAt(p.x, p.z) - 1) { still++; if ((p.und ?? 0) > 0.05) wavy++; }
+        else if (act === 0) { moving++; if ((p.und ?? 0) > 0.3) movingWave++; }
+      }
+    }
+    expect(still).toBeGreaterThan(300); expect(wavy / still).toBeLessThan(0.05); expect(movingWave / moving).toBeGreaterThan(0.5);
+  });
   it('is quick', () => { const s2 = makeUndulatorSim(specs, map, 9), t0 = performance.now(); for (let t = 0; t < 600; t += 0.05) s2.step(0.05); expect(performance.now() - t0).toBeLessThan(3000); });
 });
