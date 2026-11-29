@@ -46,7 +46,9 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       const [tag, , kind0] = ent, kind = kind0 as RestKind;
       const far = (p: V3) => Math.hypot(p[0] - a.x, p[1] - a.y, p[2] - a.z) > 3 * a.rad;
       let cands: { p: V3; n: V3; place: Place | null }[];
-      if (tag === 'perch') cands = perch.map(q => ({ ...q, place: null }));
+      // a perch needs headroom for the whole body, fins included: a spot under an overhanging rock put the gudgeon in the notch with its dorsal in the rock above (Nathan 2026-11-28)
+      const roof = (q: { p: V3; n: V3 }) => { const need = 2 * a.tall + 14; for (let dy = 6; dy <= need; dy += 6) if (map.hardDist(q.p[0] + q.n[0] * dy, q.p[1] + q.n[1] * dy, q.p[2] + q.n[2] * dy) <= 1) return false; return true; };
+      if (tag === 'perch') cands = perch.filter(roof).map(q => ({ ...q, place: null }));
       else cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && p.owner == null).map(p => ({ p: p.p, n: p.n, place: p }));
       cands = cands.filter(c => far(c.p));
       if (!cands.length) continue;
