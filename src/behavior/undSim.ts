@@ -50,7 +50,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
       const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 250)), sum = w.reduce((s, v) => s + v, 0);
       let q = a.rnd() * sum, k = 0; while (k < w.length - 1 && (q -= w[k]) > 0) k++;
       const c = cands[k]; map.claim(c, a.spec.id);
-      if (kind === 'bury') a.nextBury = simT + 75 + 60 * a.rnd(); // the stay and the walk add the rest: one dive per ~2-3 min
+      if (kind === 'bury') a.nextBury = simT + 100 + 60 * a.rnd(); // the stay and the walk add the rest: one dive per ~2-3 min
       return { p: c.p, kind: kind as Kind, place: c };
     }
     const x = 60 + a.rnd() * (env.max[0] - 120), z = env.min[2] + 60 + a.rnd() * (-env.min[2] - 120);
