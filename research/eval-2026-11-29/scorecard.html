@@ -1,0 +1,169 @@
+<title>TankLook Report Card</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column, a grade strip up top, ranked lists below; water-tinted neutrals */
+:root{
+  --bg:#f2f6f6; --panel:#ffffff; --fg:#10292d; --muted:#567074; --line:#d5e2e3;
+  --accent:#0d7480; --good:#2f7d3a; --warn:#a86400; --bad:#b3332b;
+  --good-bg:#e3f1e5; --warn-bg:#faefdc; --bad-bg:#f8e2e0;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1a1c; --panel:#12262a; --fg:#e3eeef; --muted:#93abae; --line:#24403f;
+  --accent:#4cc3cf; --good:#7ccf86; --warn:#e7b25a; --bad:#f08a80;
+  --good-bg:#17331c; --warn-bg:#3a2b12; --bad-bg:#3d1b18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1a1c; --panel:#12262a; --fg:#e3eeef; --muted:#93abae; --line:#24403f;
+  --accent:#4cc3cf; --good:#7ccf86; --warn:#e7b25a; --bad:#f08a80;
+  --good-bg:#17331c; --warn-bg:#3a2b12; --bad-bg:#3d1b18; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.1rem}
+h2{font-size:1.35rem;margin-bottom:12px}
+.eyebrow{font:500 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+p{margin:0;max-width:68ch}
+.lede{font-size:1.1rem}
+.grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.g{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.g b{font:700 1.5rem/1 var(--display);grid-row:span 2;min-width:2.2ch}
+.g span{font-weight:700;font-size:.95rem}
+.g small{color:var(--muted);font-size:.82rem;line-height:1.4}
+.A,.B{color:var(--good)} .C{color:var(--warn)} .D,.F{color:var(--bad)}
+ol,ul{margin:0;padding-left:1.3em;display:grid;gap:10px;max-width:72ch}
+li strong{font-weight:700}
+.src{font:500 .72rem var(--mono);color:var(--muted);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:grid;gap:10px;min-width:0}
+.box.stop{border-left:4px solid var(--bad)} .box.keep{border-left:4px solid var(--good)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chip{display:inline-block;font:600 .75rem var(--body);padding:1px 8px;border-radius:99px}
+.chip.good{background:var(--good-bg);color:var(--good)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.bad{background:var(--bad-bg);color:var(--bad)}
+.bars{display:grid;gap:6px;max-width:620px}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:.88rem}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--accent)}
+.bar i.hot{background:var(--warn)}
+.bar em{font:500 .8rem var(--mono);font-style:normal;color:var(--muted);text-align:right}
+.note{font-size:.88rem;color:var(--muted)}
+@media (max-width:480px){.bar{grid-template-columns:110px 1fr 40px}}
+</style>
+
+<div class="wrap">
+<header style="display:grid;gap:10px">
+  <div class="eyebrow">Fresh evaluation · 2026-11-29 · build 3366</div>
+  <h1>TankLook report card</h1>
+  <p class="lede">TankLook has the best verdict in its category and the only real reef and gear planner, but a newcomer doesn't see either in the first minute. Over the last two weeks the effort went mostly to fish models. The evidence says the first minute, honest totals and saltwater matter more now.</p>
+  <p class="note">Five independent Sonnet agents produced this evaluation: a cold first visit, an engine test of about 30 setups, hands-on use of three competitors, 30 days of git history, and a visual review. The grades are my synthesis of their reports, which are in <code>research/eval-2026-11-29/</code>.</p>
+</header>
+
+<section>
+  <h2>Grades</h2>
+  <div class="grades">
+    <div class="g"><b class="B">B-</b><span>Verdict is right</span><small>Never green on a dangerous tank. But 5 of 11 expert-approved lists read red.</small></div>
+    <div class="g"><b class="A">A-</b><span>Verdict explains itself</span><small>Best in the category: a rating per topic, sources, Fix buttons, a method page.</small></div>
+    <div class="g"><b class="D">D</b><span>First minute</span><small>Opens on a grey void with one angelfish. Every door lands on a settings form.</small></div>
+    <div class="g"><b class="C">C-</b><span>Your own build looks</span><small>An empty glass box. Only the examples look good.</small></div>
+    <div class="g"><b class="B">B+</b><span>Examples look</span><small>Iwagumi and Reef are convincing, and edits to them are live and priced.</small></div>
+    <div class="g"><b class="C">C-</b><span>Shopping list honesty</span><small>Missing heater, light and substrate. Marine counts the refractometer twice.</small></div>
+    <div class="g"><b class="D">D+</b><span>Saltwater depth</span><small>No corals to pick, and freshwater plants are offered in saltwater mode.</small></div>
+    <div class="g"><b class="C">C-</b><span>Weight</span><small>12.6 MB and 250 requests after settling, plus 162 console 404s.</small></div>
+    <div class="g"><b class="B">B</b><span>Fish art</span><small>The best asset already. Most fish show as 20-40 px specks.</small></div>
+    <div class="g"><b class="C">C</b><span>Looks like nobody else</span><small>Our layout and chrome are close to Aquascaper Studio's.</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>What it needs most, in order</h2>
+  <ol>
+    <li><strong>Open on a living tank.</strong> Boot into a finished, lit, stocked example that passes its own check, with "Start blank" one click away. The doors should land on the tank, not a settings form. Three of the five agents named this first. It needs almost no render work. <span class="src">evals 1 · 3 · 5</span></li>
+    <li><strong>Make the totals honest.</strong> A tank you build yourself should get the basics automatically: heater, light, substrate, lid, stand. For marine that also means salt, rock, RO water and the right test kit. Failing that, label the list "incomplete". A $201 list that can't keep fish alive undercuts the trust pitch more than any single verdict miss. <span class="src">eval 1</span></li>
+    <li><strong>Make saltwater credible.</strong> Put corals in Animals, take freshwater plants out of saltwater mode, and fix "Saltwater tank: Neon tetra". Reef is our only uncontested ground, since TankMates and Aquascaper Studio have none. <span class="src">evals 1 · 3 · 5</span></li>
+    <li><strong>Calibrate the verdict for experts.</strong> Stop false reds on published stocking lists, such as Co-Op's own 10 gal flagship, 6 angels in a 55, and the BRS 20 gal reef. Bring plants, light and CO2 into the verdict. Validate the nitrate rule. <span class="src">eval 2</span></li>
+    <li><strong>Cut the weight.</strong> Stop prefetching about 600 fish images. Fix the 404s on missing gallery thumbnails. Engine and performance got 1-2% of the effort. <span class="src">evals 1 · 4</span></li>
+    <li><strong>Look like ourselves.</strong> First, staging: light spilling from the tank and contact shadows (Plan RR stages 1-2 only). Second, chrome that can't be mistaken for Aquascaper Studio's in a screenshot. <span class="src">evals 3 · 5</span></li>
+  </ol>
+</section>
+
+<section class="cols">
+  <div class="box stop">
+    <h2>Stop or freeze</h2>
+    <ul>
+      <li><strong>New fish batches (b12+) and fish polish.</strong> Fish took 27% of commits since 10-30, and since 11-26 fish batches drew twice the commits of FD/HV/BR. Two agents independently called fish detail diminishing returns, and the first-visit agent never named fish as a problem. You chose "no pause" on 11-26. This is new evidence for that call, but the call is yours.</li>
+      <li><strong>Plan RR stages 3-6</strong> (textures, shine, bevels, camera), plus glass-film shaders, plant leaf geometry and gear models.</li>
+      <li><strong>Never-started lane prompts:</strong> AR, herps, GR1/3/4, AD, CG, GX, EF3. There are 45 untracked prompt files. Archive what you aren't doing.</li>
+      <li><strong>Leftover experiment flags</strong> <code>?glbfish</code>, <code>?glball</code>, <code>?gen</code>, and about 50 stale HANDOFF lane sections.</li>
+      <li><strong>Art changes that move engine numbers</strong>, like the anemone re-bless. Keep art and oracle locks apart.</li>
+    </ul>
+  </div>
+  <div class="box keep">
+    <h2>Keep and defend</h2>
+    <ul>
+      <li>The verdict that shows its working, with its Fix buttons and the AqAdvisor cross-check.</li>
+      <li>The real catalogue: 812 commercial tanks, branded gear, prices, a print list.</li>
+      <li>Reef as a first-class mode.</li>
+      <li>Plant depth: the growth slider, care labels, the PAR overlay.</li>
+      <li>No account, and a phone layout with no overflow.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Against the competition</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Tool</th><th>Freshwater stock</th><th>Reef</th><th>Planted scape</th><th>Beats us at</th></tr></thead>
+    <tbody>
+      <tr><td><strong>TankLook</strong></td><td><span class="chip good">verdict + price</span></td><td><span class="chip good">only real one</span></td><td><span class="chip good">deep</span></td><td>—</td></tr>
+      <tr><td>TankMates</td><td><span class="chip good">fastest</span></td><td><span class="chip bad">none</span></td><td><span class="chip warn">ok</span></td><td>Opens already stocked; every card badged for your tank; prices per country; AI helper; fish ID from a photo</td></tr>
+      <tr><td>Aquascaper Studio</td><td><span class="chip bad">no verdict</span></td><td><span class="chip bad">guides only</span></td><td><span class="chip good">sculpting</span></td><td>Staging (key light, shadows), a coherent low-poly look, brush-sculpted substrate, guide pages for search</td></tr>
+      <tr><td>AqAdvisor</td><td><span class="chip warn">numbers only</span></td><td><span class="chip warn">form</span></td><td><span class="chip bad">none</span></td><td>Speed for people who know what to type; a URL that bookmarks the whole setup; filtration as a headline number</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:10px">Worth copying: open stocked and badge every card (TankMates), a bookmarkable setup URL (AqAdvisor), "Next:" setup hints and guide pages that link into the builder (Aquascaper Studio).</p>
+</section>
+
+<section>
+  <h2>Where the commits went, since 10-30</h2>
+  <div class="bars">
+    <div class="bar">Fish pipeline<i class="hot" style="width:100%"></i><em>27%</em></div>
+    <div class="bar">UI shell / front door<i style="width:67%"></i><em>18%</em></div>
+    <div class="bar">Research / docs<i style="width:63%"></i><em>17%</em></div>
+    <div class="bar">Render / visual<i style="width:59%"></i><em>16%</em></div>
+    <div class="bar">Plants / hardscape<i style="width:22%"></i><em>6%</em></div>
+    <div class="bar">Tests<i style="width:19%"></i><em>5%</em></div>
+    <div class="bar">Gear / prices<i style="width:11%"></i><em>3%</em></div>
+    <div class="bar">Engine / verdict<i style="width:7%"></i><em>2%</em></div>
+    <div class="bar">Perf / load<i style="width:4%"></i><em>1%</em></div>
+  </div>
+  <p class="note" style="margin-top:10px">1,620 non-merge commits, sorted into areas by path and keyword (rough). Fish went from 0 commits in the week of 11-6 to 287 in the week of 11-20.</p>
+</section>
+
+<section>
+  <h2>Quick fixes the agents found</h2>
+  <ul>
+    <li>The marine list counts the refractometer twice: "To buy" is about $70 high.</li>
+    <li>"Compatible" shows "BRS recommends about 24 in long, this one is 24 in long" as a warning.</li>
+    <li>The freshwater chip says "73 F fits" while rows say "assumed 70 F".</li>
+    <li>Saltwater mode lists freshwater plants, and Discover offers "Saltwater tank: Neon tetra".</li>
+    <li>The house Reef example shows red "Problem" (no lid) and Iwagumi shows "Caution".</li>
+    <li>162 × 404 on <code>/gallery/&lt;species&gt;b.webp</code> for about 60 species.</li>
+    <li>"Read-only for now…" placeholder text is still in the Habitat drawer.</li>
+    <li>The tank swap to a 20 gal long didn't register for one agent, but worked for another. Unconfirmed.</li>
+    <li>requests.md says R163 isn't merged, but it's in the tree.</li>
+  </ul>
+</section>
+
+<section class="box">
+  <h2>What this evaluation could not see</h2>
+  <ul>
+    <li><strong>Real people.</strong> No outside user has been watched. Five 10-minute sessions with strangers would test every ranking above.</li>
+    <li><strong>Your own competitor notes (R166).</strong> Still missing.</li>
+    <li><strong>Cold-cache load time, frame rate and fish motion.</strong> The browser pane was shared and the cache was warm.</li>
+    <li><strong>Corals and reef lighting placement, and sculpting.</strong> Not exercised.</li>
+  </ul>
+  <p class="note">Cost: five Sonnet agents, about 730k tokens in total (108k–196k each), under the 3–6 M estimate.</p>
+</section>
+</div>

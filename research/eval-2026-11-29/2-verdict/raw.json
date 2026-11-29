@@ -1,0 +1,642 @@
+[
+ {
+  "name": "G1 10g betta+8chili+5panda cory+2nerite (Co-Op cookie cutter)",
+  "pct": 107,
+  "space": 107,
+  "filt": 13,
+  "floor": 54,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:problem behaviour:ok fullness:problem",
+  "items": [
+   "[minimums/problem] 5 Panda corydoras: estimated from a gallon figure (Seriously Fish: 10.8 gal, the smallest such tank is a 15 gal): wants about 292 sq in of floor, this tank has 200 sq in of floor",
+   "[social/caution] Panda corydoras: group of 5: A little under: 6 or more is the usual group",
+   "[environment/problem] Chili rasbora with Nerite snail (zebra): water chemistry: pH 5.0-7.0 against its 7.0-8.5 (Nerite snail (zebra))",
+   "[environment/problem] Betta, Nerite snail (zebra) need a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm; Nerite snail (zebra) nerite snails climb out of the water and dry out on the floor",
+   "[fullness/problem] 107% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 328,
+  "upkeep": 17,
+  "dwarn": [
+   "Betta: expertise: intermediate animal, you chose beginner",
+   "Chili rasbora: expertise: intermediate animal, you chose beginner",
+   "Panda corydoras: tank size: estimated from a gallon figure (Seriously Fish: 10.8 gal, the smallest such tank is a 15 gal): wants about 1885 cm2 of floor, this tank has 1290 cm2 of floor",
+   "Panda corydoras: group: wants 6 or more, you have 5",
+   "Nerite snail (zebra): compatibility: water chemistry: pH 7.0-8.5 against its 5.0-7.0 (Chili rasbora)"
+  ]
+ },
+ {
+  "name": "G2 20g 20 neon + 4 kuhli (Co-Op)",
+  "pct": 107,
+  "space": 107,
+  "filt": 25,
+  "floor": 30,
+  "worst": "Problem",
+  "cats": "minimums:ok social:caution environment:problem behaviour:ok fullness:problem",
+  "items": [
+   "[social/caution] Kuhli loach: group of 4: A little under: 5 or more is the usual group",
+   "[environment/problem] Kuhli loach needs a lid and the top is open: Kuhli loach kuhli loaches find and squeeze through any gap in the top",
+   "[fullness/problem] 107% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 407,
+  "upkeep": 27,
+  "dwarn": [
+   "Kuhli loach: group: wants 5 or more, you have 4"
+  ]
+ },
+ {
+  "name": "G3 40g 15 cardinal+8 bronze cory+1 honey gourami",
+  "pct": 56,
+  "space": 56,
+  "filt": 20,
+  "floor": 47,
+  "worst": "Compatible",
+  "cats": "minimums:ok social:ok environment:ok behaviour:ok fullness:ok",
+  "items": [],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 636,
+  "upkeep": 37,
+  "dwarn": []
+ },
+ {
+  "name": "G4 55g 15 harlequin+10 bronze cory+1 bristlenose",
+  "pct": 71,
+  "space": 71,
+  "filt": 30,
+  "floor": 71,
+  "worst": "Compatible",
+  "cats": "minimums:ok social:ok environment:ok behaviour:ok fullness:ok",
+  "items": [],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 657,
+  "upkeep": 41,
+  "dwarn": []
+ },
+ {
+  "name": "G5 55g 6 angelfish school (Co-Op)",
+  "pct": 78,
+  "space": 78,
+  "filt": 104,
+  "floor": 0,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:caution behaviour:ok fullness:ok",
+  "items": [
+   "[minimums/problem] 6 Angelfish: wants a tank at least 15.7\" front to back (Seriously Fish), this one is 13\" front to back",
+   "[environment/caution] High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 632,
+  "upkeep": 41,
+  "dwarn": [
+   "Angelfish: tank size: wants a tank at least 40 cm front to back (Seriously Fish), this one is 33 cm front to back"
+  ]
+ },
+ {
+  "name": "G6 20g reef starter 2 ocellaris+firefish+royal gramma+watchman (BRS)",
+  "pct": 75,
+  "space": 75,
+  "filt": 45,
+  "floor": 24,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:problem behaviour:ok fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Royal gramma: estimated from a gallon figure (LiveAquaria: 30 gal, the smallest such tank is a 30 gal breeder): wants about 622 sq in of floor, this tank has 288 sq in of floor",
+   "[minimums/problem] 1 Yellow watchman goby: estimated from a gallon figure (Bulk Reef Supply: 20 gal, the smallest such tank is a 20 gal long): wants about 384 sq in of floor, this tank has 288 sq in of floor",
+   "[minimums/problem] 1 Firefish goby: estimated from a gallon figure (LiveAquaria: 20 gal, the smallest such tank is a 20 gal long): wants about 30.1\" long, this one is 24\" long",
+   "[environment/problem] Firefish goby, Royal gramma, Yellow watchman goby need a lid and the top is open: Firefish goby firefish are famous jumpers; an open top loses them overnight; Royal gramma royal grammas jump out of open tanks; Yellow watchman goby gobies jump; many are lost from open tanks"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 822,
+  "upkeep": 72,
+  "dwarn": [
+   "Firefish goby: tank size: estimated from a gallon figure (LiveAquaria: 20 gal, the smallest such tank is a 20 gal long): wants about 77 cm long, this one is 61 cm long",
+   "Royal gramma: tank size: estimated from a gallon figure (LiveAquaria: 30 gal, the smallest such tank is a 30 gal breeder): wants about 4014 cm2 of floor, this tank has 1858 cm2 of floor",
+   "Yellow watchman goby: tank size: estimated from a gallon figure (Bulk Reef Supply: 20 gal, the smallest such tank is a 20 gal long): wants about 2479 cm2 of floor, this tank has 1858 cm2 of floor"
+  ]
+ },
+ {
+  "name": "G7 40g single oscar/flowerhorn (Co-Op)",
+  "pct": 59,
+  "space": 59,
+  "filt": 138,
+  "floor": 15,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:problem behaviour:ok fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Oscar: wants a tank at least 59\" long (Seriously Fish), this one is 36\" long",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 513,
+  "upkeep": 22,
+  "dwarn": [
+   "Oscar: expertise: intermediate animal, you chose beginner"
+  ]
+ },
+ {
+  "name": "G8 29g single fancy goldfish (Co-Op)",
+  "pct": 43,
+  "space": 43,
+  "filt": 40,
+  "floor": 13,
+  "worst": "Caution",
+  "cats": "minimums:ok social:caution environment:ok behaviour:ok fullness:ok",
+  "items": [
+   "[social/caution] Fancy goldfish: group of 1: Social; a single fancy is usually kept alone only by necessity"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 290,
+  "upkeep": 10,
+  "dwarn": []
+ },
+ {
+  "name": "B1 20g 10 cardinals, NO HEATER",
+  "pct": 63,
+  "space": 63,
+  "filt": 9,
+  "floor": 0,
+  "worst": "Caution",
+  "cats": "minimums:ok social:ok environment:caution behaviour:ok fullness:ok",
+  "items": [
+   "[environment/caution] Heater not chosen: Cardinal tetra wants 73–84 °F, and the water would follow the assumed 70 °F room"
+  ],
+  "missing": [
+   "a heater"
+  ],
+  "unchecked": 0,
+  "setupUsd": 357,
+  "upkeep": 13,
+  "dwarn": []
+ },
+ {
+  "name": "B2 oscar in 20g",
+  "pct": 132,
+  "space": 132,
+  "filt": 337,
+  "floor": 34,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:problem behaviour:ok fullness:problem",
+  "items": [
+   "[minimums/problem] 1 Oscar: wants a tank at least 59\" long (Seriously Fish), this one is 24\" long",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)",
+   "[fullness/problem] 132% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 329,
+  "upkeep": 14,
+  "dwarn": [
+   "Oscar: expertise: intermediate animal, you chose beginner"
+  ]
+ },
+ {
+  "name": "B3 40g 2 goldfish + 1 betta",
+  "pct": 58,
+  "space": 58,
+  "filt": 37,
+  "floor": 14,
+  "worst": "Problem",
+  "cats": "minimums:ok social:ok environment:problem behaviour:ok fullness:ok",
+  "items": [
+   "[environment/caution] Temperature: Only one shared temperature (75 °F); no operating margin. Fancy goldfish (68–75 °F) and Betta (75–84 °F) meet at that one value",
+   "[environment/problem] Betta needs a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 517,
+  "upkeep": 21,
+  "dwarn": [
+   "Betta: expertise: intermediate animal, you chose beginner"
+  ]
+ },
+ {
+  "name": "B4 10g overstocked nano: 8 guppy+6 platy+10 neon+3 betta+1 pleco",
+  "pct": 403,
+  "space": 403,
+  "filt": 345,
+  "floor": 91,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:problem behaviour:problem fullness:problem",
+  "items": [
+   "[minimums/problem] 1 Common pleco: estimated from a gallon figure (Aquarium Source: 75-80 gal for an adult (at least 150 gal to reach full size)): wants about 866 sq in of floor, this tank has 200 sq in of floor",
+   "[social/caution] Guppy: Kept 1 male to 2 females: 1 male to 2-3 females; males chase females nonstop. Mixed groups breed fast. Your mix is short on females",
+   "[social/caution] Platy: Kept 1 male to 3 females: 3 females per male; males harass females when outnumbered. Your mix is short on females",
+   "[environment/caution] Guppy with Neon tetra: water chemistry: prefers pH 7.0-8.3, it 5.0-7.0; both accept 7.0-7.5, a compromise",
+   "[environment/caution] Neon tetra with Platy: water chemistry: prefers pH 5.0-7.0, it 7.0-8.2; both accept 7.0-7.5, a compromise",
+   "[environment/caution] Neon tetra with Platy: water hardness: prefers GH 1-10, it 9-25; both accept 9-12, a compromise",
+   "[environment/problem] Betta needs a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm",
+   "[environment/unknown] Common pleco: Adult size: sold at 3-4 in but grows to about 15 in, needs a 75 gal or larger tank and heavy filtration; adults are territorial and very messy (the tool cannot check this)",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)",
+   "[behaviour/problem/keptRed] Betta with Guppy: would harass its long fins (our judgment: no source on file)",
+   "[behaviour/problem/keptRed] Common pleco with Guppy: would harass its long fins (our judgment: no source on file)",
+   "[behaviour/problem/keptRed] Common pleco with Betta: would harass its long fins (our judgment: no source on file)",
+   "[behaviour/caution] Betta is best kept one to a tank: expect fighting",
+   "[fullness/problem] 403% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 1,
+  "setupUsd": 406,
+  "upkeep": 32,
+  "dwarn": [
+   "Guppy: compatibility: it would harass this one's long fins (Betta)",
+   "Betta: expertise: intermediate animal, you chose beginner",
+   "Common pleco: tank size: estimated from a gallon figure (Aquarium Source: 75-80 gal for an adult (at least 150 gal to reach full size)): wants about 5588 cm2 of floor, this tank has 1290 cm2 of floor"
+  ]
+ },
+ {
+  "name": "B5 10g reef, 2 ocellaris + BTA, weak light (bright 0.15)",
+  "pct": 70,
+  "space": 70,
+  "filt": 101,
+  "floor": 14,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:problem behaviour:ok fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Bubble-tip anemone: estimated from a gallon figure (Coral Magazine: 30 gal, the smallest such tank is a 30 gal): wants about 647 sq in of floor, this tank has 200 sq in of floor",
+   "[minimums/problem] 2 Ocellaris clownfish: estimated from a gallon figure (Bulk Reef Supply: 15 gal, the smallest such tank is a 15 gal): wants about 24\" long, this one is 20\" long",
+   "[environment/unknown] Bubble-tip anemone: Tank maturity: best in a tank at least 6 months old, with stable water and steady light (the tool cannot check this)",
+   "[environment/unknown] Bubble-tip anemone: Stings and wanders: it can sting small fish and shrimp and drift into a pump or overflow; guard intakes (the tool cannot check this)",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)"
+  ],
+  "missing": [],
+  "unchecked": 2,
+  "setupUsd": 619,
+  "upkeep": 47,
+  "dwarn": [
+   "Ocellaris clownfish: tank size: estimated from a gallon figure (Bulk Reef Supply: 15 gal, the smallest such tank is a 15 gal): wants about 61 cm long, this one is 51 cm long",
+   "Bubble-tip anemone: expertise: intermediate animal, you chose beginner"
+  ]
+ },
+ {
+  "name": "B6 75g oscar + 12 neon tetra",
+  "pct": 52,
+  "space": 52,
+  "filt": 63,
+  "floor": 11,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:caution behaviour:problem fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Oscar: wants a tank at least 23.6\" front to back (Seriously Fish), this one is 18\" front to back",
+   "[environment/caution] High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)",
+   "[behaviour/problem/keptRed] Oscar with Neon tetra: would eat it (our judgment: no source on file)"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 993,
+  "upkeep": 36,
+  "dwarn": [
+   "Oscar: expertise: intermediate animal, you chose beginner",
+   "Neon tetra: compatibility: it would eat this one (Oscar)"
+  ]
+ },
+ {
+  "name": "B7 20g carpet + stemred plants, light nearly off",
+  "pct": 33,
+  "space": 33,
+  "filt": 1,
+  "floor": 0,
+  "worst": "Caution",
+  "cats": "minimums:ok social:caution environment:ok behaviour:ok fullness:ok",
+  "items": [
+   "[social/caution] Neon tetra: group of 6: Neons are usually kept in schools of 8 or more; fewer may stress and hide"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 342,
+  "upkeep": 11,
+  "dwarn": [
+   "Carpet patch: needs CO2",
+   "Red stem plant: needs CO2",
+   "Rotala: needs ferts",
+   "Neon tetra: group: wants 8 or more, you have 6"
+  ]
+ },
+ {
+  "name": "B8 20g carpet+stemred, default light (CO2 demand)",
+  "pct": 33,
+  "space": 33,
+  "filt": 1,
+  "floor": 0,
+  "worst": "Caution",
+  "cats": "minimums:ok social:caution environment:ok behaviour:ok fullness:ok",
+  "items": [
+   "[social/caution] Neon tetra: group of 6: Neons are usually kept in schools of 8 or more; fewer may stress and hide"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 342,
+  "upkeep": 11,
+  "dwarn": [
+   "Carpet patch: needs CO2",
+   "Red stem plant: needs CO2",
+   "Rotala: needs ferts",
+   "Neon tetra: group: wants 8 or more, you have 6"
+  ]
+ },
+ {
+  "name": "B9 20g tank: ocellaris + neon tetra in same (salt on)",
+  "pct": 73,
+  "space": 73,
+  "filt": 26,
+  "floor": 0,
+  "worst": "Problem",
+  "cats": "minimums:ok social:caution environment:problem behaviour:ok fullness:ok",
+  "items": [
+   "[social/caution] Neon tetra: group of 6: Neons are usually kept in schools of 8 or more; fewer may stress and hide",
+   "[environment/problem] Fresh water and salt water animals cannot share a tank: Neon tetra with Ocellaris clownfish",
+   "[environment/caution/capped] Neon tetra with Ocellaris clownfish: water chemistry: pH 4.0-7.5 against its 8.0-8.4"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 703,
+  "upkeep": 46,
+  "dwarn": [
+   "Ocellaris clownfish: compatibility: water chemistry: pH 8.0-8.4 against its 4.0-7.5 (Neon tetra)",
+   "Neon tetra: compatibility: water chemistry: pH 4.0-7.5 against its 8.0-8.4 (Ocellaris clownfish)",
+   "Neon tetra: group: wants 8 or more, you have 6"
+  ]
+ },
+ {
+  "name": "B10 55g arowana",
+  "pct": 112,
+  "space": 112,
+  "filt": 679,
+  "floor": 0,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:problem behaviour:ok fullness:problem",
+  "items": [
+   "[minimums/problem] 1 Silver arowana: estimated from a gallon figure (averaged retail and care pages: every adult minimum found, averaged: Petco 250 gal; Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal = 230 gal): wants about 95\" long, this one is 48\" long",
+   "[environment/unknown] Silver arowana: Tank: an adult needs a very large, long and wide tank (sources say 150-300 gal, mean 230; Seriously Fish at least 2 m long, only for the very largest private aquaria); plan for the adult, not the 4-6 in juvenile it is sold as (the tool cannot check this)",
+   "[environment/unknown] Silver arowana: Predator: eats any fish that fits in its mouth, and shrimp, snails and other crustaceans; tankmates must be too big to swallow and not compete at the surface (the tool cannot check this)",
+   "[environment/unknown] Silver arowana: Company: keep one; adults are aggressive toward their own kind, a school of about 6 juveniles only in a huge tank (the tool cannot check this)",
+   "[environment/unknown] Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)",
+   "[fullness/problem] 112% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 4,
+  "setupUsd": 628,
+  "upkeep": 35,
+  "dwarn": [
+   "Silver arowana: expertise: expert animal, you chose beginner"
+  ]
+ },
+ {
+  "name": "B11 10g three male-type bettas",
+  "pct": 51,
+  "space": 51,
+  "filt": 6,
+  "floor": 0,
+  "worst": "Problem",
+  "cats": "minimums:ok social:ok environment:problem behaviour:caution fullness:ok",
+  "items": [
+   "[environment/problem] Betta needs a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm",
+   "[behaviour/caution] Betta is best kept one to a tank: expect fighting"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 223,
+  "upkeep": 11,
+  "dwarn": [
+   "Betta: expertise: intermediate animal, you chose beginner"
+  ]
+ },
+ {
+  "name": "B12 30g reef blue tang + yellow tang",
+  "pct": 77,
+  "space": 77,
+  "filt": 390,
+  "floor": 0,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:caution behaviour:problem fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Blue tang: estimated from a gallon figure (LiveAquaria: 180 gal, the smallest such tank is a 180 gal): wants about 71.2\" long, this one is 36\" long",
+   "[minimums/problem] 1 Yellow tang: estimated from a gallon figure (Saltwater Aquarium Blog: 90 gal, the smallest such tank is a 90 gal): wants about 47.9\" long, this one is 36\" long",
+   "[environment/caution] High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)",
+   "[behaviour/problem] Blue tang with Yellow tang: rivals of its look-alike, keep one tang",
+   "[behaviour/problem] Yellow tang with Blue tang: rivals of its look-alike, keep one tang"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 1189,
+  "upkeep": 102,
+  "dwarn": [
+   "Blue tang: expertise: intermediate animal, you chose beginner",
+   "Yellow tang: tank size: estimated from a gallon figure (Saltwater Aquarium Blog: 90 gal, the smallest such tank is a 90 gal): wants about 122 cm long, this one is 91 cm long"
+  ]
+ },
+ {
+  "name": "B13 20g goldfish x2 + 6 neon (cold vs tropical)",
+  "pct": 153,
+  "space": 153,
+  "filt": 91,
+  "floor": 32,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:caution behaviour:ok fullness:problem",
+  "items": [
+   "[minimums/problem] 2 Fancy goldfish: estimated from a gallon figure (Fishkeeping World: 20 gal, the smallest such tank is a 20 gal long): wants about 30.1\" long, this one is 24\" long",
+   "[social/caution] Neon tetra: group of 6: Neons are usually kept in schools of 8 or more; fewer may stress and hide",
+   "[environment/caution] High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)",
+   "[fullness/problem] 153% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 360,
+  "upkeep": 16,
+  "dwarn": [
+   "Fancy goldfish: tank size: estimated from a gallon figure (Fishkeeping World: 20 gal, the smallest such tank is a 20 gal long): wants about 77 cm long, this one is 61 cm long",
+   "Neon tetra: group: wants 8 or more, you have 6"
+  ]
+ },
+ {
+  "name": "B14 20g common pleco + 6 cardinals",
+  "pct": 122,
+  "space": 122,
+  "filt": 287,
+  "floor": 63,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:problem behaviour:ok fullness:problem",
+  "items": [
+   "[minimums/problem] 1 Common pleco: estimated from a gallon figure (Aquarium Source: 75-80 gal for an adult (at least 150 gal to reach full size)): wants about 866 sq in of floor, this tank has 288 sq in of floor",
+   "[social/caution] Cardinal tetra: group of 6: Usually kept in shoals of 8 or more; fewer may get shy and stressed",
+   "[environment/unknown] Common pleco: Adult size: sold at 3-4 in but grows to about 15 in, needs a 75 gal or larger tank and heavy filtration; adults are territorial and very messy (the tool cannot check this)",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)",
+   "[fullness/problem] 122% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 1,
+  "setupUsd": 345,
+  "upkeep": 20,
+  "dwarn": [
+   "Common pleco: tank size: estimated from a gallon figure (Aquarium Source: 75-80 gal for an adult (at least 150 gal to reach full size)): wants about 5588 cm2 of floor, this tank has 1858 cm2 of floor",
+   "Cardinal tetra: group: wants 8 or more, you have 6"
+  ]
+ },
+ {
+  "name": "B15 55g oscar + 10 cherry shrimp",
+  "pct": 52,
+  "space": 52,
+  "filt": 131,
+  "floor": 19,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:caution behaviour:problem fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Oscar: wants a tank at least 23.6\" front to back (Seriously Fish), this one is 13\" front to back",
+   "[environment/caution] High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)",
+   "[behaviour/problem/keptRed] Oscar with Cherry shrimp: would eat it (our judgment: no source on file)"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 586,
+  "upkeep": 25,
+  "dwarn": [
+   "Oscar: expertise: intermediate animal, you chose beginner",
+   "Cherry shrimp: compatibility: it would eat this one (Oscar)"
+  ]
+ },
+ {
+  "name": "B16 29g discus x4 + 8 yellow lab mbuna",
+  "pct": 208,
+  "space": 208,
+  "filt": 209,
+  "floor": 53,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:problem behaviour:problem fullness:problem",
+  "items": [
+   "[minimums/problem] 4 Discus: estimated from a gallon figure (Fishkeeping World: 60 gal, the smallest such tank is a 60 gal breeder): wants about 48\" long, this one is 30\" long",
+   "[minimums/problem] 8 Yellow lab cichlids: wants a tank at least 35.4\" long (Seriously Fish), this one is 30\" long",
+   "[environment/problem] Discus with Yellow lab cichlid: water chemistry: pH 5.0-7.0 against its 7.6-8.6",
+   "[environment/caution/capped] Discus with Yellow lab cichlid: water hardness: GH 1-8 against its 10-20",
+   "[environment/caution] Temperature: Only one shared temperature (79 °F); no operating margin. Yellow lab cichlid (75–79 °F) and Discus (79–86 °F) meet at that one value",
+   "[environment/caution] High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)",
+   "[behaviour/problem/keptRed] Yellow lab cichlid with Discus: would harass its long fins (our judgment: no source on file)",
+   "[fullness/problem] 208% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 690,
+  "upkeep": 42,
+  "dwarn": [
+   "Discus: expertise: expert animal, you chose beginner",
+   "Yellow lab cichlid: tank size: wants a tank at least 90 cm long (Seriously Fish), this one is 76 cm long"
+  ]
+ },
+ {
+  "name": "B17 20g green spotted puffer + 6 guppies (fresh)",
+  "pct": 119,
+  "space": 119,
+  "filt": 48,
+  "floor": 0,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:unknown behaviour:problem fullness:problem",
+  "items": [
+   "[minimums/problem] 1 Green spotted puffer: wants a tank at least 47.2\" long (Seriously Fish and Pufferfish Enthusiasts Worldwide, averaged), this one is 24\" long",
+   "[social/caution] Guppy: Kept 1 male to 2 females: 1 male to 2-3 females; males chase females nonstop. Mixed groups breed fast. Your mix is short on females",
+   "[environment/unknown] Green spotted puffer: Water: needs brackish water as it grows (sources differ widely on how salty, from about 1.005 to over 1.018 specific gravity for adults); fresh water shortens its life (the tool cannot check this)",
+   "[environment/unknown] Green spotted puffer: Tankmates: territorial, nips fins and eats smaller fish; keep one per tank, alone or with robust fast brackish fish in a very large tank (the tool cannot check this)",
+   "[environment/unknown] Green spotted puffer: Feeding: snails, shellfish and shell-on foods several times a week to wear its continuously growing teeth; it rarely takes dry food (the tool cannot check this)",
+   "[environment/unknown] Green spotted puffer: Adult size: sold at about 1 in but reaches about 7 in and needs a tank at least 4 ft long (the tool cannot check this)",
+   "[environment/unknown] Green spotted puffer: Cover: wants dense planting, roots and wood to break sight lines; soft plants may be chewed (the tool cannot check this)",
+   "[behaviour/problem/keptRed] Green spotted puffer with Guppy: would eat it (our judgment: no source on file)",
+   "[behaviour/problem/keptRed] Green spotted puffer with Guppy: would harass its long fins (our judgment: no source on file)",
+   "[behaviour/problem/keptRed] Green spotted puffer with Guppy: too aggressive for it (our judgment: no source on file)",
+   "[fullness/problem] 119% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 5,
+  "setupUsd": 362,
+  "upkeep": 18,
+  "dwarn": [
+   "Green spotted puffer: expertise: expert animal, you chose beginner",
+   "Guppy: compatibility: it would eat this one (Green spotted puffer)"
+  ]
+ },
+ {
+  "name": "B18 40g redtail shark + rainbow shark + 6 danio",
+  "pct": 35,
+  "space": 35,
+  "filt": 16,
+  "floor": 20,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:problem behaviour:problem fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Red-tail shark: wants a tank at least 47.2\" long (Seriously Fish), this one is 36\" long",
+   "[minimums/problem] 1 Rainbow shark: wants a tank at least 47.2\" long (Seriously Fish), this one is 36\" long",
+   "[social/caution] Zebra danio: group of 6: Small groups of danios may nip fins and fight each other",
+   "[environment/caution] Red-tail shark: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it",
+   "[environment/caution] Rainbow shark: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it",
+   "[environment/problem] Zebra danio needs a lid and the top is open: Zebra danio danios jump at the smallest startle",
+   "[environment/unknown] Red-tail shark: Territory: becomes aggressive toward similar-looking fish and is largely unsuited to a general community; keep one, with caves and wood to break sight lines (the tool cannot check this)",
+   "[environment/unknown] Rainbow shark: Territory: grows aggressive toward other fish of similar shape, red-tail sharks above all, and wants its own cave or wood; keep one, with plenty of cover (the tool cannot check this)",
+   "[behaviour/caution/capped] Red-tail shark with Rainbow shark: rivals of its look-alike, keep one rainbow shark",
+   "[behaviour/problem/keptRed] Red-tail shark with Zebra danio: too aggressive for it (our judgment: no source on file)",
+   "[behaviour/caution/capped] Rainbow shark with Red-tail shark: rivals of its look-alike, keep one rainbow shark",
+   "[behaviour/problem/keptRed] Rainbow shark with Zebra danio: too aggressive for it (our judgment: no source on file)"
+  ],
+  "missing": [],
+  "unchecked": 2,
+  "setupUsd": 526,
+  "upkeep": 23,
+  "dwarn": [
+   "Red-tail shark: expertise: intermediate animal, you chose beginner",
+   "Rainbow shark: expertise: intermediate animal, you chose beginner",
+   "Zebra danio: compatibility: it is too aggressive for this one (Red-tail shark)",
+   "Zebra danio: group: wants 8 or more, you have 6"
+  ]
+ },
+ {
+  "name": "B19 10g 2 mandarin dragonet reef, no corals",
+  "pct": 32,
+  "space": 32,
+  "filt": 9,
+  "floor": 32,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:unknown behaviour:ok fullness:ok",
+  "items": [
+   "[minimums/problem] 2 Mandarin dragonets: estimated from a gallon figure (Bulk Reef Supply: 30 gal, the smallest such tank is a 30 gal breeder): wants about 622 sq in of floor, this tank has 200 sq in of floor",
+   "[environment/unknown] Mandarin dragonet: Feeding: eats live copepods (pods) and needs a pod-rich tank or a steady pod supply (the tool cannot check this)",
+   "[environment/unknown] Mandarin dragonet: Tank maturity: needs a mature reef with an established pod population, not a newly cycled tank (the tool cannot check this)"
+  ],
+  "missing": [],
+  "unchecked": 2,
+  "setupUsd": 612,
+  "upkeep": 28,
+  "dwarn": [
+   "Mandarin dragonet: expertise: expert animal, you chose beginner"
+  ]
+ },
+ {
+  "name": "B20 5g 1 betta + 1 goldfish",
+  "pct": 240,
+  "space": 240,
+  "filt": 57,
+  "floor": 36,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:problem behaviour:ok fullness:problem",
+  "items": [
+   "[minimums/problem] 1 Fancy goldfish: estimated from a gallon figure (Fishkeeping World: 20 gal, the smallest such tank is a 20 gal long): wants about 30.1\" long, this one is 16\" long",
+   "[social/caution] Fancy goldfish: group of 1: Social; a single fancy is usually kept alone only by necessity",
+   "[environment/caution] Temperature: Only one shared temperature (75 °F); no operating margin. Fancy goldfish (68–75 °F) and Betta (75–84 °F) meet at that one value",
+   "[environment/problem] Betta needs a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)",
+   "[fullness/problem] 240% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 241,
+  "upkeep": 8,
+  "dwarn": [
+   "Betta: expertise: intermediate animal, you chose beginner",
+   "Fancy goldfish: tank size: estimated from a gallon figure (Fishkeeping World: 20 gal, the smallest such tank is a 20 gal long): wants about 77 cm long, this one is 41 cm long"
+  ]
+ }
+]
