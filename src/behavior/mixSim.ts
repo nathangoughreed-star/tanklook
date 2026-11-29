@@ -5,15 +5,15 @@ import type { SwimField, SwimSim, SwimmerSpec } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
 import { buildAffordance } from './affordance';
 import { bodyOf } from './species';
-import { sharedColony, type Mind } from './mind';
+import { sharedColony, type Colony, type Mind } from './mind';
 import { makeBehaviorSim } from './tailSim';
 import { makeUndulatorSim } from './undSim';
 
 export const isPilot = (s: SwimmerSpec) => { const b = bodyOf(s.kind); return b === 'tail' || b === 'und'; };
-export type BhMixSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string; map: ReturnType<typeof buildAffordance> | null };
+export type BhMixSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string; map: ReturnType<typeof buildAffordance> | null; /** dev / tests: who is where and the encounter scripts */ colony: Colony | null };
 export function makeMixedSim(specs: SwimmerSpec[], field: SwimField, seed: number, world: { S: TankSetup; T: Tank }): BhMixSim {
   const mine = specs.filter(s => bodyOf(s.kind) === 'tail'), eels = specs.filter(s => bodyOf(s.kind) === 'und'), rest = specs.filter(s => !isPilot(s));
-  if (!mine.length && !eels.length) return Object.assign(makeSwimSim(specs, field, seed), { mind: () => null, behavior: () => '', map: null });
+  if (!mine.length && !eels.length) return Object.assign(makeSwimSim(specs, field, seed), { mind: () => null, behavior: () => '', map: null, colony: null });
   const map = buildAffordance(world.S, world.T);
   const colony = sharedColony(world.S); colony.reset(e => e.kind === 'bristlenose'); // the pleco (cling sim) stays; the bodies built here replace the rest
   const bh = mine.length ? makeBehaviorSim(mine, map, seed, colony) : null, und = eels.length ? makeUndulatorSim(eels, map, seed, colony) : null, old = rest.length ? makeSwimSim(rest, field, seed) : null;
@@ -26,7 +26,7 @@ export function makeMixedSim(specs: SwimmerSpec[], field: SwimField, seed: numbe
     get events() { return (old ?? bh ?? und)!.events; },
     mind: id => (ownB.has(id) ? bh?.mind(id) : ownU.has(id) ? und?.mind(id) : null) ?? null,
     behavior: id => (ownB.has(id) ? bh?.behavior(id) : ownU.has(id) ? und?.behavior(id) : '') ?? '',
-    map,
+    map, colony,
     startle: (x, y, z, r) => { for (const q of all) q.startle(x, y, z, r); },
     setEvents: on => { for (const q of all) q.setEvents(on); },
     step: dt => { map.stepFood(dt); for (const q of all) q.step(dt); },

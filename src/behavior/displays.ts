@@ -229,6 +229,7 @@ export class Encounters {
   /** Cory: males trail a female in a line, each behind the one in front, then the group breaks up. */
   private stepLine(e: Enc, F: ColonyEntry) {
     let prev = F; const gap = 0.9;
+    this.set(F.id, { go: this.pointFrom(F, F.yaw, 6 * F.len), speed: 0, fins: false, disp: 0, act: 'pair' }); // she carries on at her own pace, a few body lengths ahead, so the males trail
     for (const id of e.males) {
       const m = this.E(id); if (!m) continue;
       this.set(id, { go: this.pointFrom(prev, prev.yaw + 180, gap * m.len), speed: 0, fins: false, disp: 4, act: 'pair' });
