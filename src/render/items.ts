@@ -264,11 +264,11 @@ function limbGeo(r: R, rs: R, L: Limb, cols: [string, string], variant: string, 
   }
   return mergeGeometries(parts)!;
 }
-function woodShape(variant: string, seed: number, size: number, hs?: HardStyle) {
+function woodShape(variant: string, seed: number, size: number, hs?: HardStyle, coarse = 1) {
   if (variant in SHELLS) return shellShape(variant, seed, size);
   const r = rng(seed * 13 + 5), rs = rng(seed * 29 + 1), o = gritOffset(seed)[0], cols = woodCols(variant, hs), limbs = woodLimbs(variant, seed, size, hs);
   // the thick parts as one blended, eroded solid (lane HS, render/woodsdf.ts); what is too thin for its grid stays tubes
-  const base = C(cols[0]), solid = woodSolid(limbs, tipRad, { flute: WOOD_FLUTE[variant] ?? 0.2, gnarl: (WOOD_GNARL[variant] ?? 0.2) * (0.5 + hsv(hs, 'gnarl')), holes: (WOOD_HOLES[variant] ?? 0.3) * 2 * hsv(hs, 'holes'), seed,
+  const base = C(cols[0]), solid = woodSolid(limbs, tipRad, { flute: WOOD_FLUTE[variant] ?? 0.2, gnarl: (WOOD_GNARL[variant] ?? 0.2) * (0.5 + hsv(hs, 'gnarl')), holes: (WOOD_HOLES[variant] ?? 0.3) * 2 * hsv(hs, 'holes'), seed, coarse,
     base, light: C(cols[1]).lerp(C('#ecc9a2'), 0.3), deep: base.clone().multiplyScalar(0.45).lerp(C('#3c180c'), 0.45), s0: o });
   const tubes = solid.rest.map((L, i) => limbGeo(r, rs, L, cols, variant, o + 50000 + i * 977));
   return mergeGeometries(solid.geo ? [solid.geo, ...tubes] : tubes)!;
@@ -952,9 +952,20 @@ function remember<T>(m: Map<string, T>, k: string, v: T, max: number, drop?: (v:
 }
 const dispose = (g: THREE.BufferGeometry) => g.dispose();
 
+/**
+ * CI1 (2026-11-29): the driftwood solid (render/woodsdf.ts) takes 0.3-2 s a piece, and the seating passes (tied plants,
+ * raised corals, the drop of raised hardscape) build every piece of a scene only to measure where its surface is, which
+ * took the scene-generation tests from seconds to minutes. Inside `coarsePlacement` a wood piece is meshed on a grid
+ * WOOD_COARSE times coarser (about 1/25 of the samples): the same surface to within a grid step, kept apart in every
+ * cache. What is drawn (picking, export, the viewer) never runs inside it and keeps the fine mesh.
+ */
+const WOOD_COARSE = 3;
+let coarse = 0;
+const coarseKey = (it: Item) => coarse && it.kind === 'wood' && !(it.variant in SHELLS) ? '|coarse' : '';
+export function coarsePlacement<T>(fn: () => T): T { coarse++; try { return fn(); } finally { coarse--; } }
 function solidShape(it: Item) {
-  const k = `${it.variant}|${it.seed}|${it.size}${it.hs ? '|' + hsKey(it.hs) : ''}`;
-  const make = () => noAlgae(it, gritTexture(grit(it.kind === 'coral' || it.variant === 'liverock' ? reefShape(it.variant, it.seed, it.size) : it.kind === 'stone' ? stoneShape(it.variant, it.seed, it.size, it.hs) : it.kind === 'wood' ? woodShape(it.variant, it.seed, it.size, it.hs) : it.kind === 'ornament' ? ornamentShape(it.variant, it.seed, it.size) : caveShape(it.variant, it.seed, it.size), GRIT_KIND[it.variant] ?? 2, it.seed), it.hs));
+  const k = `${it.variant}|${it.seed}|${it.size}${it.hs ? '|' + hsKey(it.hs) : ''}${coarseKey(it)}`;
+  const make = () => noAlgae(it, gritTexture(grit(it.kind === 'coral' || it.variant === 'liverock' ? reefShape(it.variant, it.seed, it.size) : it.kind === 'stone' ? stoneShape(it.variant, it.seed, it.size, it.hs) : it.kind === 'wood' ? woodShape(it.variant, it.seed, it.size, it.hs, coarseKey(it) ? WOOD_COARSE : 1) : it.kind === 'ornament' ? ornamentShape(it.variant, it.seed, it.size) : caveShape(it.variant, it.seed, it.size), GRIT_KIND[it.variant] ?? 2, it.seed), it.hs));
   return shapes.get(k) ?? remember(shapes, k, make(), 150, dispose);
 }
 /** Corals stay clean in the condition view (lane AL, render/algae.ts): aNoAlg = 1 (absent = 0, algae allowed). */
@@ -971,7 +982,7 @@ const itemEuler = (it: Item) => new THREE.Euler(it.pitch * D2R, it.yaw * D2R, it
  * piece tipped on its side or rolled over rests on the ground instead of sinking into it).
  */
 function bakedShape(it: Item) {
-  const k = `${it.variant}|${it.seed}|${it.size}|${it.yaw}|${it.pitch}|${it.tilt}|${FX.contact}${it.hs ? '|' + hsKey(it.hs) : ''}`;
+  const k = `${it.variant}|${it.seed}|${it.size}|${it.yaw}|${it.pitch}|${it.tilt}|${FX.contact}${it.hs ? '|' + hsKey(it.hs) : ''}${coarseKey(it)}`;
   let g = baked.get(k);
   if (g) return g;
   const src = solidShape(it), q = new THREE.Quaternion().setFromEuler(itemEuler(it)).invert();
@@ -995,7 +1006,7 @@ function bakedShape(it: Item) {
 /** bakedShape's rise for `it`'s own turn (kept apart: a piece settled on a slope is turned further but not raised). */
 const rises = new Map<string, number>();
 function riseOf(it: Item) {
-  const k = `${it.variant}|${it.seed}|${it.size}|${it.yaw}|${it.pitch}|${it.tilt}${it.hs ? '|' + hsKey(it.hs) : ''}`, had = rises.get(k);
+  const k = `${it.variant}|${it.seed}|${it.size}|${it.yaw}|${it.pitch}|${it.tilt}${it.hs ? '|' + hsKey(it.hs) : ''}${coarseKey(it)}`, had = rises.get(k);
   if (had != null) return had;
   const pos = solidShape(it).attributes.position, qt = new THREE.Quaternion().setFromEuler(itemEuler(it)), pv = new THREE.Vector3();
   let low0 = Infinity, low = Infinity;
@@ -1568,7 +1579,8 @@ export function coralSeat(S: TankSetup, it: Item, solids: THREE.Object3D[], y: n
  * Seat each raised coral of a fresh layout on the rock it was meant for (coralSeat from its planned base, so not onto a
  * rock stacked higher up): the layouts only guess a rock's top from its box.
  */
-export function seatCorals(S: TankSetup) {
+export function seatCorals(S: TankSetup) { return coarsePlacement(() => seatCoralsOn(S)); }
+function seatCoralsOn(S: TankSetup) {
   const T = S.tank, rocks = S.items.filter(it => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial').map(it => itemMesh(S, T, it)).filter((m): m is THREE.Mesh => !!m);
   for (const m of rocks) m.updateMatrixWorld(true);
   for (const it of S.items) {
@@ -1583,7 +1595,8 @@ seatHook.corals = seatCorals;
  * its underside meets another piece or the ground. Its underside and what is under it are sampled on a 5 x 5 grid over
  * its footprint; one touching point is enough to hold it (no tipping). Lowest pieces first, so a stack comes down together.
  */
-export function seatHardscape(S: TankSetup, hold = new Set<number>()) {
+export function seatHardscape(S: TankSetup, hold = new Set<number>()) { return coarsePlacement(() => seatHardscapeOn(S, hold)); }
+function seatHardscapeOn(S: TankSetup, hold: Set<number>) {
   const T = S.tank, solid = S.items.filter(it => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial');
   const meshes = new Map<number, THREE.Mesh>();
   for (const it of solid) { const m = itemMesh(S, T, it); if (m) { m.updateMatrixWorld(true); meshes.set(it.id, m); } }
