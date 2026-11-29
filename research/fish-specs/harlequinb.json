@@ -342,8 +342,7 @@
   12.7,
   14.3
  ],
- "sat": 1.3,
- "sat_auto": true,
+ "sat": 0.98,
  "fin_opacity": {
   "preset": "translucent",
   "pectoral": {
@@ -370,5 +369,6 @@
   ],
   "pectoral": 0.25
  },
- "fin_opacity_source": "translucent, pectoral clear, pelvic clear, anal clear (photo check): 2026-11-26; 01.Rasbora_heteromorpha.jpg, Cyprinidae_Trigonostigma_heteromorpha_3.jpg + 1; plants through orange caudal, small fins glassy"
+ "fin_opacity_source": "translucent, pectoral clear, pelvic clear, anal clear (photo check): 2026-11-26; 01.Rasbora_heteromorpha.jpg, Cyprinidae_Trigonostigma_heteromorpha_3.jpg + 1; plants through orange caudal, small fins glassy",
+ "sat_note": "hand-set: autosat chases the sheet orange and fights body_recolour (R195 silver); FP1 2026-11-29 it drove sat to the 1.3 clamp and washed the body pink"
 }
