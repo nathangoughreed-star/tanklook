@@ -1512,11 +1512,11 @@ export function attachPanels(store: Store, viewer: Viewer) {
   const libHtml = (sec: ScapeSec) => (Object.keys(KINDS) as ItemKind[]).filter(k => scapeSec(k) === sec).map(k => `<div class="libRow"${k === 'coral' ? ' data-salt' : ''}><span class="flabel">${KINDS[k]}</span><div class="chips">${
     Object.entries(LIBRARY).filter(([id, v]) => v.kind === k && variantInScope(id)).map(([id, v]) => `<button data-lib="${id}"${v.salt ? ' data-salt' : ''} title="Add: ${esc(v.hint)}">${esc(v.label)}</button>`).join('')}</div></div>`).join('');
   $('libHard').innerHTML = libHtml('hardscape') + `<div class="libRow"><span class="flabel">Rock pile</span><div class="chips"><button id="pileNew" title="Set down a heap of stacked stones with gaps fish can hide in">New pile</button><button id="pileAdd" title="Add one more stone to the selected stone's pile (or the last pile)">+ stone</button></div></div>`;
-  $('pileNew').onclick = () => {
+  $('libHard').querySelector<HTMLButtonElement>('#pileNew')!.onclick = () => {
     const id0 = store.nextItemId(), seed = 1 + Math.floor(Math.random() * 1e9);
     store.edit(s => { RP.addPile(s, id0, seed); }); store.selectItem(id0); openSec('hardscape');
   };
-  $('pileAdd').onclick = () => {
+  $('libHard').querySelector<HTMLButtonElement>('#pileAdd')!.onclick = () => {
     const id = store.nextItemId(), seed = 1 + Math.floor(Math.random() * 1e9), sel = store.selectedItem?.pile;
     if (!sel && !store.tank.items.some(q => q.pile)) return;
     store.edit(s => { const pile = sel ?? Math.max(0, ...s.items.map(q => q.pile ?? 0)); if (pile) RP.addRockToPile(s, pile, id, seed); });
