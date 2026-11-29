@@ -1080,7 +1080,8 @@ function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const archB = archBulge(T), onFront = (p: P) => archB > 0 && p[1] < archB + 1e-6;
   // an arch's front glass leans out above the floor: the ground's front edge reaches it at its own height
   const G = (p: P): V3 => { const y = Math.max(0.6, h(p[0], p[1]) + (ra ? bump(p[0], p[1]) : 0)); return onFront(p) ? [p[0], y, -(frontAt(T, y) + 0.4)] : flare(T, p[0], p[1], y, rb); };
-  const P3 = (i: number, j: number): V3 => G([L * i / N, D * j / N]);
+  // memoized (SP2, 2026-11-27): the grid, the vertex normals and the cells read each vertex up to six times; the noise and the terrain curve made that most of a rebuild, and pouring rebuilds every frame
+  const p3c: (V3 | undefined)[] = [], P3 = (i: number, j: number): V3 => (p3c[i * (N + 1) + j] ??= G([L * i / N, D * j / N]));
   // VF-C2: the height of the DRAWN top surface at (x, depth): the grid's own triangles (each cell a fan from its first corner), not
   // the exact ground G. Things draped on the ground (contact blobs, berms, leaf litter) follow this, or the 14 mm mesh over
   // ripples as fine as 22 mm stands through them (pale shards and dark polygons on the sand, Nathan 2026-11-13)
