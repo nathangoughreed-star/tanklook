@@ -24,6 +24,7 @@ import { hoodOf } from '../data/hoods';
 import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
 import { FX } from './fx';
+import { roomContact } from './roomLight';
 import { glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
 import { snailAspect } from '../art/snails';
 import { fishTL, getSpecies, leafUp, needsWater, speciesOf, type Species } from '../data/species';
@@ -985,6 +986,18 @@ function addFloor(sc: THREE.Scene, S: TankSetup, T: Tank) {
   f.userData.room = true; sc.add(f);
 }
 
+/** RR2 (fx roomcontact, render/roomLight.ts): the room's contact shadows, fitted to the stand just built (scene children from `n0` tagged stand). */
+function addRoomContact(sc: THREE.Scene, S: TankSetup, T: Tank, n0: number) {
+  const box = new THREE.Box3();
+  for (const o of sc.children.slice(n0)) if (o.userData.stand) box.expandByObject(o);
+  const wp = wallPlane(S, T), m = roomContact({
+    stand: S.stand.show && !box.isEmpty() ? box : null, L: T.L, D: T.D, y0: tankUnderside(T, S.render), y1: T.H + (S.lid === 'hood' ? HOOD_H : RIM_H),
+    floorY: floorY(T, S.render, S.stand), floor: S.stand.show || S.wall.show || S.person.show,
+    wall: S.wall.show ? { side: S.wall.side as 'back' | 'left' | 'right' | 'corner', back: wp.back, left: wp.left, right: wp.right } : null,
+  });
+  if (m) sc.add(m);
+}
+
 /** Room wall behind the tank, against a short end (peninsula), or two walls in a corner. One-sided, so it vanishes when viewed from behind. */
 function addWall(sc: THREE.Scene, S: TankSetup, T: Tank) {
   if (!S.wall.show) return;
@@ -1563,6 +1576,7 @@ export function buildTank(S: TankSetup & { units: Units }, T: Tank, selId: Sel, 
   n0 = sc.children.length; addStand(sc, S, T);
   for (const o of sc.children.slice(n0)) o.userData.stand = true; // AR's stand toggle hides these
   addWall(sc, S, T); addPerson(sc, S, T); addFloor(sc, S, T);
+  if (FX.roomcontact && !ghost) addRoomContact(sc, S, T, n0); // RR2: contact shadows in the room (one mesh)
   const b: BuiltTank = { scene: sc, fishMeshes: [], meshById: new Map(), dotMeshes: [], itemMeshes: [], fishParts: [], itemParts: [], contentAt: sc.children.length };
   addContents(b, S, T, selId, selItem);
   n0 = sc.children.length; if (!ghost) { addLid(sc, S, T); addFrontDoors(sc, S, T); }
