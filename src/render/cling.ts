@@ -8,6 +8,7 @@ import { bhActive } from '../behavior/params';
 import { CRAWLERS } from '../behavior/species';
 import { buildAffordance } from '../behavior/affordance';
 import { makeCrawlerSim, type CrawlSim } from '../behavior/crawlSim';
+import { sharedColony } from '../behavior/mind';
 import { hookCalm } from './swim';
 
 /** What build.ts leaves on a clinger's mesh. */
@@ -34,7 +35,7 @@ export class Cling {
     const key = old.map(m => { const s = (m.userData.cling as ClingData).spec, h = s.home; return `${s.id}|${s.len}|${s.off}|${s.creep}|${h.surf}|${h.x},${h.y},${h.z}`; }).join(';') + '#' + wf.key;
     if (key !== this.key || (old.length && !this.sim)) { this.sim = old.length ? makeClingSim(old.map(m => (m.userData.cling as ClingData).spec), wf.field, this.seed) : null; this.key = key; }
     const ckey = mine.map(m => { const s = (m.userData.cling as ClingData).spec, h = s.home; return `${s.id}|${s.len}|${s.off}|${h.x},${h.y},${h.z}`; }).join(';') + '#' + wf.key;
-    if (ckey !== this.ckey || (mine.length && !this.crawl)) { this.crawl = mine.length ? makeCrawlerSim(mine.map(m => (m.userData.cling as ClingData).spec), buildAffordance(world.S, world.T), this.seed) : null; this.ckey = ckey; }
+    if (ckey !== this.ckey || (mine.length && !this.crawl)) { this.crawl = mine.length ? makeCrawlerSim(mine.map(m => (m.userData.cling as ClingData).spec), buildAffordance(world.S, world.T), this.seed, sharedColony(world.S)) : null; this.ckey = ckey; }
     if (!paused && dt > 0) { this.sim?.step(Math.min(dt, 0.2)); this.crawl?.step(Math.min(dt, 0.2)); }
     for (const m of meshes) {
       const d = m.userData.cling as ClingData, crawler = mine.includes(m), p = crawler ? this.crawl?.pose(d.spec.id) : this.sim?.pose(d.spec.id); if (!p) continue;

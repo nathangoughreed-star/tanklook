@@ -27,10 +27,10 @@ export function bh1Scene(): Scene {
   let fid = 1;
   const fish = (species: string, x: number, y: number, depth: number, extra: Partial<Fish> = {}): Fish => ({ id: fid++, species, x, y, depth, yaw: 0, pitch: 0, roll: 0, bend: 0, ...extra });
   S.fish = [
-    ...[[300, 120], [340, 90], [520, 100], [560, 140]].map(([x, d]) => fish('pandacory', x, 70, d)),
+    ...[[300, 120], [340, 90], [520, 100], [560, 140]].map(([x, d], i) => fish('pandacory', x, 70, d, i >= 2 ? { sex: 'f' } : {})), // two females: the males follow them (S5)
     fish('kribensis', 330, 90, 200), fish('kribensis', 300, 90, 215, { sex: 'f' }),
     ...[[780, 270], [840, 330], [880, 290]].map(([x, d]) => fish('kuhli', x, 70, d)),
-    fish('peacockgudgeon', 180, 100, 190), fish('peacockgudgeon', 215, 110, 170),
+    fish('peacockgudgeon', 180, 100, 190), fish('peacockgudgeon', 215, 110, 170), fish('peacockgudgeon', 250, 100, 210, { sex: 'f' }), // two males (dominance) and a female (courting, S5)
     fish('bristlenose', 120, 70, 300),
   ];
   ensureUids(S);

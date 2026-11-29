@@ -8,10 +8,11 @@
 import type { AffordanceMap, Place } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
+import { Encounters, type CourtSpec, type DispSpec } from './displays';
 
-export type Behavior = 'rest' | 'forage' | 'explore' | 'follow' | 'hide' | 'home' | 'air';
+export type Behavior = 'rest' | 'forage' | 'explore' | 'follow' | 'hide' | 'home' | 'air' | 'display';
 export type DriveKey = 'rest' | 'forage' | 'explore' | 'company' | 'security' | 'social' | 'air';
-export const BEHAVIORS: Behavior[] = ['rest', 'forage', 'explore', 'follow', 'hide', 'home', 'air'];
+export const BEHAVIORS: Behavior[] = ['rest', 'forage', 'explore', 'follow', 'hide', 'home', 'air'];  // 'display' is never chosen by the mind: the encounter scripts (displays.ts) put a fish in it
 
 export interface MindSpec {
   /** Species weight per behavior (0 = the species never does it). */
@@ -28,6 +29,8 @@ export interface MindSpec {
   forage: { kind: 'sift' | 'pick' | 'dig' | 'graze'; eat: number; time: [number, number] };
   /** Air need (cory): trips to the surface per hour. */
   airPerHour?: number;
+  /** S5: dominance display (who counts as a rival, how it shows, how far the charge goes) and courting; absent = the species has none (kuhli, cory dominance). */
+  display?: DispSpec; court?: CourtSpec;
 }
 export interface Personality { activity: number; boldness: number; curiosity: number; aggression: number; sociability: number; /** index into the species' rest places it prefers */ fav: number }
 
@@ -46,7 +49,7 @@ export class Mind {
   /** last startle, seconds ago */
   since = 1e9;
   /** how often each behavior was started (diagnostics, tests) */
-  count: Record<Behavior, number> = { rest: 0, forage: 0, explore: 0, follow: 0, hide: 0, home: 0, air: 0 };
+  count: Record<Behavior, number> = { rest: 0, forage: 0, explore: 0, follow: 0, hide: 0, home: 0, air: 0, display: 0 };
   constructor(readonly sp: MindSpec, private rnd: () => number, nFav: number) {
     this.p = rollPersonality(rnd, nFav);
     const r = (a: number, b: number) => a + (b - a) * rnd();
@@ -65,7 +68,7 @@ export class Mind {
     // security: drifts to a level built from nearby cover, companions and boldness (low = skittish); a fright knocks it down
     const target = Math.max(0.1, Math.min(1, 0.2 + 0.45 * cover + 0.08 * Math.min(mates, 4) + 0.5 * (p.boldness - 0.3)));
     d.security += (target - d.security) * Math.min(1, dt * (0.03 + 0.05 * p.boldness));
-    d.social = Math.max(0, Math.min(1, d.social + ((rival > 0 ? 0.04 : -0.02) * (0.5 + p.aggression)) * dt));
+    d.social = Math.max(0, Math.min(1, d.social + ((rival > 0 ? 0.012 : -0.02) * (0.5 + p.aggression)) * dt));
     if (s.airPerHour) d.air = Math.min(1, d.air + dt * (s.airPerHour / 3600) * (0.6 + 0.8 * p.activity));
   }
   /** A fright: security drops, harder for a shy fish. */
@@ -107,7 +110,11 @@ export class Colony {
   readonly all = new Map<number, ColonyEntry>();
   private react = new Map<number, (x: number, y: number, z: number, spread: boolean) => void>();
   private wake = new Map<number, number>();
+  /** S5: the encounter scripts (dominance, courting) of everyone in this colony. */
+  readonly enc: Encounters = new Encounters(this);
   set(e: ColonyEntry) { this.all.set(e.id, e); }
+  /** A sim is being rebuilt: forget every fish `keep` does not name (their bodies are replaced), with their encounters and reactions. */
+  reset(keep: (e: ColonyEntry) => boolean) { const gone = [...this.all.values()].filter(e => !keep(e)).map(e => e.id); for (const id of gone) { this.all.delete(id); this.react.delete(id); this.wake.delete(id); } this.enc.drop(gone); }
   onStartle(id: number, f: (x: number, y: number, z: number, spread: boolean) => void) { this.react.set(id, f); }
   /** Same-kind neighbours within `r` mm of fish `id` (resting ones only when `restingOnly`). */
   near(id: number, r: number, restingOnly = false, sameKind = true): ColonyEntry[] {
@@ -183,3 +190,7 @@ export function findCover(map: AffordanceMap, tags: string[], at: V3, src: V3 | 
   }
   return best;
 }
+
+/** One colony per tank (keyed by its setup object): the roam sim (tail swimmers, kuhli) and the cling sim (pleco) share it, so the pleco sees the fish around its cave and they see it. */
+const SHARED = new WeakMap<object, Colony>();
+export function sharedColony(world: object): Colony { let c = SHARED.get(world); if (!c) { c = new Colony(); SHARED.set(world, c); } return c; }

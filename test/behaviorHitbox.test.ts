@@ -41,7 +41,7 @@ describe('the review tank: fish do not fuse', () => {
         if (penetration(col.cap(A), col.cap(B), false) > 0.5) { bad++; const k = `${A.kind}-${B.kind}`; byPair[k] = (byPair[k] ?? 0) + 1; }
       }
     }
-    const pairs = 12 * 11 / 2;
+    const pairs = col.all.size * (col.all.size - 1) / 2;
     expect(bad / (frames * pairs)).toBeLessThan(0.01);
     expect(ident / (frames * pairs)).toBeLessThan(0.01);
     // per kind of pair (number of pairs: 2 gudgeons 1, 2 kribs 1, 4 cory x 3 kuhli 12): overlapping for under 1 % of the frames of an average pair

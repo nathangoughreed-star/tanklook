@@ -82,6 +82,8 @@ export interface SwimPose { x: number; y: number; z: number; yaw: number; pitch:
   und?: number; curl?: number; ss?: number; dip?: number;
   /** R208: 1 = the paired fins stay folded against the body whatever the tail strength (a kuhli lying on the bed); absent = 0. */
   fold?: number;
+  /** R208 S5: display state for the shader / art to pick up later: 0 none, 1 lateral display, 2 frontal, 3 cheek spines / shove, 4 courting colour-up, 5 quiver and arch. Absent = 0. A flag only: no colour states yet. */
+  disp?: number;
   /** FB2: for a burst-and-coast species, which style it is in now: 0 pulse-glide, 1 slow steady cruise, 2 hover. Absent for every other fish. */
   sub?: number;
   /** FB2: gill / mouth breathing 0..1 of a bottom dweller sitting still (the shader swells the head); absent = 0. */

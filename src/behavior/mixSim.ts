@@ -5,7 +5,7 @@ import type { SwimField, SwimSim, SwimmerSpec } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
 import { buildAffordance } from './affordance';
 import { bodyOf } from './species';
-import { Colony, type Mind } from './mind';
+import { sharedColony, type Mind } from './mind';
 import { makeBehaviorSim } from './tailSim';
 import { makeUndulatorSim } from './undSim';
 
@@ -15,7 +15,8 @@ export function makeMixedSim(specs: SwimmerSpec[], field: SwimField, seed: numbe
   const mine = specs.filter(s => bodyOf(s.kind) === 'tail'), eels = specs.filter(s => bodyOf(s.kind) === 'und'), rest = specs.filter(s => !isPilot(s));
   if (!mine.length && !eels.length) return Object.assign(makeSwimSim(specs, field, seed), { mind: () => null, behavior: () => '', map: null });
   const map = buildAffordance(world.S, world.T);
-  const colony = new Colony(), bh = mine.length ? makeBehaviorSim(mine, map, seed, colony) : null, und = eels.length ? makeUndulatorSim(eels, map, seed, colony) : null, old = rest.length ? makeSwimSim(rest, field, seed) : null;
+  const colony = sharedColony(world.S); colony.reset(e => e.kind === 'bristlenose'); // the pleco (cling sim) stays; the bodies built here replace the rest
+  const bh = mine.length ? makeBehaviorSim(mine, map, seed, colony) : null, und = eels.length ? makeUndulatorSim(eels, map, seed, colony) : null, old = rest.length ? makeSwimSim(rest, field, seed) : null;
   const ownB = new Set(mine.map(s => s.id)), ownU = new Set(eels.map(s => s.id)), pick = (id: number): SwimSim | null => (ownB.has(id) ? bh : ownU.has(id) ? und : old);
   const all = [old, bh, und].filter((q): q is SwimSim => !!q);
   return {
