@@ -1,4 +1,5 @@
 // Owns the WebGL renderer and the one or two viewports (one per tank setup; two after a split). Render-on-demand.
+import { settled } from './hardSurface';
 import { FX, fxClock, onFx, tickFx } from './fx';
 import { backdropHooks } from './backdrop';
 import * as THREE from 'three';
@@ -449,6 +450,7 @@ export class Viewer {
   }
 
   constructor(readonly canvas: HTMLCanvasElement, readonly host: HTMLElement, readonly store: Store) {
+    settled.redraw = () => { this.dirty = true; }; // GZ1: a clinger was settled onto its wood (render/settleHard.ts): draw it
     // a stencil buffer: hardscape cut open by the glass is capped (render/items.ts capPasses), the beam overlay drawn once
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: false, stencil: true });
     store.pairTanks = () => (this.pair ? (this.pair.only != null ? [this.pair.S[this.pair.only]] : [...this.pair.S]) : null);

@@ -2,7 +2,8 @@
 // field (render/swimField.ts) and puts each fish's pose on its mesh every frame. The placed spot is the truth: it is
 // remembered per mesh and put back whenever the motion is off (exports, picking, the setting off, Reset). Nothing here is saved.
 import * as THREE from 'three';
-import { swimFieldFor, worldKey, type SwimWorld } from './swimWorld';
+import { swimFieldFor, type SwimWorld } from './swimWorld';
+import { hardFor } from './hardSurface';
 import { makeSwimSim } from '../scene/swimSim';
 import type { SwimField, SwimmerSpec, SwimSim } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
@@ -27,23 +28,8 @@ function fanPecs(root: THREE.Object3D, amp: number, hz: number, t: number, id: n
   for (const p of ps) p.m.rotation.set(p.rx, p.side * (p.a + (amp > 0 ? amp * Math.sin(w + (p.side > 0 ? 0 : 0.5)) : 0)), 0, 'YXZ');
 }
 
-// GZ1: the exact rock / wood shapes for a habit fish's pecks (mouth on the real surface, not the field's bounding boxes). Built once per tank
-// layout on first use, in its own chunk (no per-frame cost: the sim asks once per peck); until it is ready a peck uses the field as before.
-type HardFn = (x: number, y: number, z: number, out: [number, number, number]) => number;
-let hardKey = '', hardFn: HardFn | null = null, hardPend = '', hardTarget: SwimField | null = null;
-function attachHard(field: SwimField, world: SwimWorld) {
-  const key = worldKey(world); hardTarget = field;
-  if (hardKey === key && hardFn) { field.hard = hardFn; return; }
-  if (hardPend === key) return;
-  hardPend = key;
-  void import('../behavior/affordance').then(({ buildHardSurface }) => {
-    if (hardPend !== key) return;
-    const hs = buildHardSurface(world.S, world.T);
-    hardFn = (x, y, z, out) => { const d = hs.hardDist(x, y, z); if (d < 47) { const g = hs.grad(x, y, z); out[0] = g[0]; out[1] = g[1]; out[2] = g[2]; } return d; };
-    hardKey = key; if (hardTarget) hardTarget.hard = hardFn;
-  }).catch(() => { hardPend = ''; });
-}
-
+// GZ1: a habit fish's pecks use the exact rock / wood shapes (render/hardSurface.ts), built once per layout; until ready a peck uses the field as before.
+function attachHard(field: SwimField, world: SwimWorld) { field.hard = hardFor(world, f => { field.hard = f; }) ?? undefined; }
 export class Roam {
   private sim: SwimSim | null = null;
   private key = '';

@@ -15,7 +15,7 @@ export function gz1Scene(): Scene {
   const T = S.tank;
   S.items = [makeItem(T, 'branch', 1, 5, 330, 230, { size: 430 }), makeItem(T, 'holey', 2, 3, 650, 230, { size: 200 })];
   let fid = 1; const fish = (species: string, x: number, y: number, depth: number): Fish => ({ id: fid++, species, x, y, depth, yaw: 0, pitch: 0, roll: 0, bend: 0 });
-  S.fish = [fish('syno', 330, 80, 200), fish('demasoni', 650, 120, 200)];
+  S.fish = [fish('syno', 330, 80, 200), fish('demasoni', 650, 120, 200), ...[[300, 230], [360, 235], [420, 232], [250, 228]].map(([x, d]) => ({ ...fish('bristlenose', x, 150, d), surface: 'hardscape' as const }))];
   ensureUids(S);
   return { ...defaultScene(), name: 'GZ1 peck test tank', tanks: [S] };
 }
