@@ -397,7 +397,7 @@
         "kind": "knot",
         "pull": 2.6,
         "radius": 1.2,
-        "leave": 0.55
+        "leave": 0.35
       },
       "forage": {
         "kind": "sift",
