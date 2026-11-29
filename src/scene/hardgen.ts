@@ -119,7 +119,7 @@ const PLANS: Record<string, Plan> = {
   manzanita: { n: [1, 1], base: 'trunk', len: [0.3, 0.36], rad: 0.035, taper: 0.7, el: [1.2, 1.45], fork: 1, depth: 4, fAng: [0.3, 0.6], kidT: [0.8, 1], kidLen: [0.6, 0.85], two: true, wander: 0.16, knob: 0.04, broken: 0.12, lift: 0.06, tall: true },
   // near-black gnarled root mass: thick knuckled limbs spiking out and up, snapped ends, grooves
   // HS2 (Nathan's photos): longer, slimmer limbs that fork once or twice and reach out, a smaller crown
-  malaysian: { n: [5, 8], base: 'knot', len: [0.32, 0.66], rad: 0.04, taper: 0.16, el: [0.25, 1.1], fork: 0.65, depth: 2, fAng: [0.4, 0.9], kidT: [0.3, 0.8], kidLen: [0.3, 0.6], wander: 0.34, knob: 0.16, broken: 0.6, lift: 0.04 },
+  malaysian: { n: [5, 7], base: 'knot', len: [0.26, 0.6], rad: 0.056, taper: 0.1, el: [0.25, 1.1], fork: 0.65, depth: 2, fAng: [0.4, 0.9], kidT: [0.3, 0.8], kidLen: [0.3, 0.6], wander: 0.34, knob: 0.2, broken: 0.6, lift: 0.04 },
   // one low chunky slab-like piece, two-tone, knobbly, one or two short limbs
   mopani: { n: [1, 2], base: 'log', len: [0.16, 0.3], rad: 0.085, taper: 0.5, el: [0.2, 0.8], fork: 0.2, depth: 1, fAng: [0.4, 0.9], kidT: [0.3, 0.8], kidLen: [0.4, 0.7], wander: 0.28, knob: 0.2, broken: 0.5, lift: 0.02 },
   // a driftwood branch: a trunk rising from one end with side branches that fork again
@@ -166,7 +166,7 @@ export function genWood(variant: string, seed: number, size: number, hs?: HardSt
     // the crown: a few short fat lumps (knot) or a short leaning trunk (stump)
     const top: V3 = P.base === 'stump' ? [0, 0.18, 0] : [0, 0.05, 0];
     if (P.base === 'stump') out.push({ pts: [[-0.02, 0, 0.01], [0.0, 0.07, 0], add([0, 0.12, 0], [(r() - 0.5) * 0.04, 0, (r() - 0.5) * 0.04]), top], r0: 0.055, r1: 0.04, tone: 0, knob: knob * 1.5, blunt: true });
-    const kr = P.rad * (variant === 'malaysian' ? 1.7 : 2.6);
+    const kr = P.rad * (variant === 'malaysian' ? 2.3 : 2.6);
     for (let k = 0; k < 3; k++) { const a = r() * 6.28; out.push({ pts: [[0, kr * 0.8, 0], [Math.cos(a) * kr, kr * (1 + r() * 0.6), Math.sin(a) * kr], [Math.cos(a) * kr * 2, kr * 0.7, Math.sin(a) * kr * 2]], r0: kr, r1: kr * 0.7, tone: 0, knob: knob * 1.5, blunt: true }); }
     for (let i = 0; i < nMain; i++) {
       const az = (i / nMain) * Math.PI * 2 + (r() - 0.5) * 0.9, e = el(r());

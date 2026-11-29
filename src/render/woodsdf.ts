@@ -16,6 +16,7 @@ export interface WoodSdfLook {
   seed: number;
   base: THREE.Color; light: THREE.Color; deep: THREE.Color;
   s0: number;      // grain coordinate offset (gritOffset)
+  ridgeK?: number; // how much of the surface is pale worn ridge (1 default; mopani keeps big two-tone zones, less speckle)
 }
 type V = [number, number, number];
 interface Seg { a: V; b: V; ra: number; rb: number; limb: number; s: number; len: number; n: V; bn: V; n1: V; bn1: V; tw: number; nF: number; ph: number; ph2: number; end: number }
@@ -138,7 +139,11 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
         const aw = at + (0.6 * Math.sin(sl * 0.025 + s.ph2) + 0.3 * Math.sin(sl * 0.06 + s.ph)) / s.nF, ch = Math.pow(0.5 + 0.5 * Math.cos(s.nF * aw + s.ph), 3 + 3 * (0.5 + 0.5 * Math.sin(sl * 0.02 + s.ph2)));  // one family of channels that wander along the limb (a second family crossed it into a brick pattern)
         const fl = look.flute * (0.6 + 0.4 * Math.sin(sl * 0.02 + s.ph2));
         const dep = rl * fl / (1 + rl / 12);  // shallower on fat limbs: a channel is a few mm deep, not a third of a 60 mm radius
-        di += dep * ch; groove = (dep / rl) * ch * 2.2 * (1 + rl / 22);
+        // channels come and go (HS2: regular grooves read as machined): their depth follows a slow noise, so they fade out, deepen, stop
+        const cv = Math.min(1, Math.max(0, (noise3(x / 11, y / 11, z / 11, look.seed + 21) - 0.28) * 2.6));
+        di += dep * ch * cv;
+        // the colour takes a wider, softer version of the channel (a thin line aliases into dashes on the mesh grid)
+        groove = (dep / rl) * (1 + rl / 22) * 2.2 * Math.pow(0.5 + 0.5 * Math.cos(s.nF * aw + s.ph), 1.6) * cv;
       }
       // torn end: the whole limb is cut by a ragged plane across its far end (splinters standing up), whichever of its
       // segments is nearest (applying it only when the end segment was nearest made the field jump)
@@ -162,7 +167,13 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     if (full && sum > 0) { hit.gs = as / sum; hit.gc = ac / sum; hit.gn = an / sum; hit.gr = ar / sum; }  // smooth blends for the grain (the nearest limb's values jump between limbs, and the jump got interpolated across triangles as bands)
     const rl = wr / ws;  // the blended radius (smooth; hit.r jumps between limbs)
     // lumps and gnarls
-    d -= Math.min(rl, 14) * look.gnarl * (noise3(x / NS, y / NS, z / NS, look.seed) - 0.5);  // one noise scale per piece: a scale that varied with the radius warped the noise into cliffs
+    d -= Math.min(rl, 14) * look.gnarl * (noise3(x / NS, y / NS, z / NS, look.seed) - 0.5);
+    // scooped hollows and pits on the thick parts (eroded pockets, the dark spots of the photos): a smooth ramp, no step
+    if (rl > 6) {
+      const pq = noise3(x / 7, y / 7, z / 7, look.seed + 31), pr = Math.min(1, (rl - 6) / 8), ph = Math.min(1, Math.max(0, (pq - 0.6) * 4.5));
+      d += ph * pr * (2.5 + 0.12 * Math.min(rl, 30));
+      if (full && ph > 0) hit.groove = Math.max(hit.groove, ph * pr * 0.9);
+    }  // one noise scale per piece: a scale that varied with the radius warped the noise into cliffs
     // holes dug through the thick parts (and hollows where they open to the surface)
     if (look.holes > 0) {  // fewer and fewer on thinner limbs, none under ~4 mm (a smooth rise: an on / off step would tear the mesh)
       const sc = HS, n = noise3(x / sc, y / sc, z / sc, look.seed + 11), thr = 0.82 - 0.14 * look.holes + Math.max(0, 7 - rl) * 0.06;
@@ -240,7 +251,7 @@ export function woodSolid(limbs: Limb[], radAt: (L: Limb, t: number) => number, 
     // colour (Nathan's photos 2026-11-28): warm mid body, pale worn ridges (where no channel was cut, patchy), dark red-brown
     // channels / hollows. Three scales of patchiness so big faces do not read as one flat colour.
     const patch = noise3(x * 0.03, y * 0.03, z * 0.03, look.seed + 5), fine = noise3(x * 0.2, y * 0.2, z * 0.2, look.seed + 6), mid = noise3(x * 0.08, y * 0.08, z * 0.08, look.seed + 7);
-    const ridge = Math.max(0, 1 - groove * 2.2) * Math.min(1, Math.max(0, (patch * 0.5 + fine * 0.3 + mid * 0.2) - 0.38) * 2.4);
+    const ridge = Math.max(0, 1 - groove * 2.2) * Math.min(1, Math.max(0, (patch * 0.5 + fine * 0.3 + mid * 0.2) - 0.38) * 2.4) * (look.ridgeK ?? 1);
     q.copy(look.base).multiplyScalar(0.9 + 0.2 * mid).lerp(look.light, Math.min(1, ridge * 1.15)).lerp(look.deep, Math.min(0.9, groove * 0.95 + (1 - open) * 0.35)).multiplyScalar(0.8 + 0.2 * open);
     col[v * 3] = q.r; col[v * 3 + 1] = q.g; col[v * 3 + 2] = q.b;
     gr[v * 4] = look.s0 + hit.gs; gr[v * 4 + 1] = hit.gc; gr[v * 4 + 2] = hit.gn; gr[v * 4 + 3] = 15;  // kind 15: the shader takes the angle per pixel
