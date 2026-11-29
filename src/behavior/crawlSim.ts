@@ -190,7 +190,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       // let go: a straight run at the goal surface, kept clear of what is in between, then reattach
       a.mouth = lerp(a.mouth, 0, dt * 4);
       // a swim is a short hop, never a cruise: after a few seconds it settles on the nearest surface it can reach in a straight line
-      if ((a.swimT += dt) > 5) { a.swimT = 0; if (++a.fails >= 2) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); }
+      if ((a.swimT += dt) > 5) { a.swimT = 0; if (++a.fails >= 1) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); }
       const to: V3 = [a.goal.p[0] + a.goal.n[0] * a.off * 2, a.goal.p[1] + a.goal.n[1] * a.off * 2, a.goal.p[2] + a.goal.n[2] * a.off * 2];
       const d: V3 = [to[0] - a.p[0], to[1] - a.p[1], to[2] - a.p[2]], dist = Math.hypot(d[0], d[1], d[2]);
       if (dist < a.len * 0.4) { a.p = to; a.swimT = 0; reattach(a); a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); return; }
@@ -208,8 +208,9 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if ((a.trip += dt) > 15) { a.trip = 0; if (++a.fails >= 2) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); a.best = 1e9; a.stuck = 0; }
     // crawl to the goal in steps: a burst slides, a pause grazes
     a.mouth = lerp(a.mouth, c.phase === 'pause' ? 0.8 : 0.2, dt * 6);
-    const to: V3 = a.goal.p, left = walk(a, to, (c.phase === 'burst' || a.fast > 0) ? sp.speedBL * a.len * a.clock.peak * (a.fast > 0 ? 3 : 1) : 0, dt, a.fast > 0 ? 4 : 2.2);
-    if (left < a.len * 0.35) {
+    // a grazing fish aims its MOUTH at the patch, not its body centre: the centre stops half a body length short, so the snout tip is on the surface point
+    const gz = a.goal.kind === 'graze', to: V3 = gz ? [a.goal.p[0] - a.f[0] * a.len * 0.45, a.goal.p[1] - a.f[1] * a.len * 0.45, a.goal.p[2] - a.f[2] * a.len * 0.45] : a.goal.p, left = walk(a, to, (c.phase === 'burst' || a.fast > 0) ? sp.speedBL * a.len * a.clock.peak * (a.fast > 0 ? 3 : 1) : 0, dt, a.fast > 0 ? 4 : 2.2);
+    if (left < a.len * (gz ? 0.2 : 0.35)) {
       a.trip = 0; a.fails = 0; const G = a.goal, resting = G.act === 'rest' || G.act === 'home' || G.act === 'hide';
       a.mode = (G.kind === 'ceil' || G.kind === 'glass') && resting ? 'rest' : 'graze'; a.fast = 0;
       const rr = G.rest ?? (a.mode === 'rest' ? [20, 70] as [number, number] : sp.mind.forage.time);
