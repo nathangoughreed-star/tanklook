@@ -187,7 +187,6 @@ const MBUNA = H('crevice', 'hug', 10, 1.3, 0.5, 0, 0.8, 2, 12, 1.2, 0, 0.5);
 export const HABIT: Record<string, HabitSpec> = {
   //                       home       post        leash gap  ori  hov  act   dart peck patr flick hop
   royalgramma: H('crevice', 'hug',      4.5,   1.3, 0.85, 0,   0.5,  2.5, 1.5, 0.4, 0,   0.5, [3, 25]),  // holds a cave or overhang, belly to the rock (upside down under ledges), darts out and back
-  syno:        H('crevice', 'perch',    12,  1.3, 0,    0,   0.5,  0.3, 6,   0.8, 0,   0.3, [10, 40]), // GZ1 (R220): works over its wood or rock, mouth on the surface it grazes
   koletang: H('crevice', 'hug',      35,  2,   0.3,  0,   0.85, 0,   8,   1.5, 0,   0.5),
   foxface: H('crevice', 'mid',      30,  2,   0,    1.2, 0.7,  0.3, 6,   1.5, 0,   0,   [3, 12]),
   bichir: H('crevice', 'perch',    8,   1.3, 0,    0,   0.5,  0.5, 2,   0.8, 0,   0.3, [10, 60]), // R150: sits on its fins near a cave, prowls the floor

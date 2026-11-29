@@ -52,11 +52,11 @@ describe('swimPeckExact', () => {
   });
 });
 
-describe('swimPeckExact: a bottom dweller (syno) grazes a piece standing on the bed', () => {
+describe('swimPeckExact: a bottom dweller grazes a piece standing on the bed', () => {
   it('pecks the real wood/rock with its snout tip on it', () => {
     const field = boxTank(L, D, TOP, GROUND, fatObs); field.hard = hard;
     field.anchors = [{ kind: 'wood', variant: 'branch', x: 390, z: -240, y0: GROUND, y1: 200, r: 130 }];
-    const habit = { ...HABIT.syno, hold: [...HABIT.syno.hold] as [number, number] };
+    const habit = { ...HABIT.bichir, peck: 6, hold: [...HABIT.bichir.hold] as [number, number] }; // a floor dweller with a peck habit (the catfish R220 turned out to be the bristlenose pleco, which is not a roam fish)
     const fish: SwimmerSpec[] = [{ id: 1, len: 110, zone: 'bottom', band: [0, 0.05], habit, home: { x: 390, y: GROUND + 14, z: -330, yaw: 0, pitch: 0, roll: 0 } }];
     const sim = makeSwimSim(fish, field, 3), dt = 1 / 30, out: number[] = [];
     let was = false, last = -1, held = false; const trail: V3[] = [];
