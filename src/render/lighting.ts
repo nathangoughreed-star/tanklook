@@ -213,7 +213,7 @@ void main() {
  * the front pane a faint diagonal reflection that drifts a little as the camera moves and grows toward grazing views.
  * Uniforms only (uFxLine, the shared water box): switching it never recompiles; one program for every pane.
  */
-export const LINE_MM = 0.9, MENISCUS_MM = 4, PANE_REFL = 0.018, PANE_FRESNEL = 0.025, PANE_SHEEN = 2.0; // reflection halved (2026-11-12: a white veil)
+export const LINE_MM = 0.9, MENISCUS_MM = 4, PANE_REFL = 0.018, PANE_FRESNEL = 0.025, PANE_SHEEN = 5.0; // reflection halved (2026-11-12: a white veil)
 export function glassFx(m: THREE.MeshBasicMaterial) {
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, SHEEN_U, { uFxSheen: FXU.uFxSheen, uFxLine: FXU.uFxLine, uWater: LU.uWater, uCausK: LU.uCausK, uTankMax: LU.uTankMax });
@@ -230,7 +230,7 @@ export function glassFx(m: THREE.MeshBasicMaterial) {
     if (front > 0.0) { // the room's reflection on the front pane: two soft diagonal streaks, plus Fresnel toward grazing
       float u = vGfP.x / max(uWater.x, 1.0) + 0.55 * vGfP.y / max(uTankMax.y, 1.0) - 0.15 * cameraPosition.x / max(uWater.x, 1.0);
       float r = 0.7 * exp(-pow((u - 0.55) / 0.16, 2.0)) + 0.5 * exp(-pow((u - 0.86) / 0.05, 2.0));
-      if (uFxSheen > 0.5) r = aqSheen(n, v).r; // RR4: the shared room texture instead of the two fixed streaks
+      if (uFxSheen > 0.5) r = aqSheen(n, v, vGfP / max(uTankMax, vec3(1.0))).r; // RR4: the shared room texture instead of the two fixed streaks
       rf = front * (${PANE_REFL.toFixed(3)} * r * (uFxSheen > 0.5 ? ${PANE_SHEEN.toFixed(2)} : 1.0) + ${PANE_FRESNEL.toFixed(3)} * pow(1.0 - abs(dot(n, v)), 4.0));
     }
     float t = min(a + rf, 0.9); vec3 c = (vec3(0.9, 0.96, 1.0) * a + vec3(1.0, 0.985, 0.96) * rf) / max(a + rf, 1e-4);
@@ -649,7 +649,7 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
   if (this.userData.gloss) {
     Object.assign(shader.uniforms, SHEEN_U, { uGloss: { value: this.userData.gloss } });
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uSheenTex; uniform float uGloss, uFxSheen;\n' + SHEEN_GLSL)
-      .replace('outgoingLight *= aqLt;', 'outgoingLight *= aqLt;\n  if (uFxSheen > 0.5) { vec3 aqSn = normalize(vAqN), aqSv = normalize(cameraPosition - vAqP); outgoingLight += aqSheen(aqSn, aqSv) * (uGloss * uRoomK * (0.2 + 0.8 * pow(1.0 - abs(dot(aqSn, aqSv)), 3.0))); }');
+      .replace('outgoingLight *= aqLt;', 'outgoingLight *= aqLt;\n  if (uFxSheen > 0.5) { vec3 aqSn = normalize(vAqN), aqSv = normalize(cameraPosition - vAqP); outgoingLight += aqSheen(aqSn, aqSv, vAqP / max(uTankMax, vec3(1.0))) * (uGloss * uRoomK * (0.35 + 0.65 * pow(1.0 - abs(dot(aqSn, aqSv)), 3.0))); }');
   }
   this.userData.post?.(shader); // the material's patch of the lit shader (custom substrate: its grains blended by a mask)
   // frosted film (build `bgMaterial`): with no scene lights, outgoingLight is only the light let through (transmission);
