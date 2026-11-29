@@ -98,7 +98,7 @@ export function substrateGrain(S: TankSetup): string {
 
 interface Plant { item: number; x: number; z: number; r: number; y0: number; y1: number }
 
-export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; timing?: [string, number][] } = {}): AffordanceMap {
+export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; timing?: [string, number][]; hardOnly?: boolean } = {}): AffordanceMap {
   let tm = performance.now();
   const mark = (n: string) => { const t = performance.now(); opts.timing?.push([n, Math.round(t - tm)]); tm = t; };
   const field = swimFieldFor({ S, T }).field;
@@ -231,6 +231,7 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
     const e = 1.5;
     return norm([hardDist(x + e, y, z) - hardDist(x - e, y, z), hardDist(x, y + e, z) - hardDist(x, y - e, z), hardDist(x, y, z + e) - hardDist(x, y, z - e)]);
   };
+  if (opts.hardOnly) return { hardDist, grad } as unknown as AffordanceMap; // GZ1: only the exact shapes and their distance (see buildHardSurface)
   const nearestItem = (x: number, y: number, z: number): number | null => {
     let best = 1e9, id: number | null = null;
     for (const s of solids) { const d = Math.hypot(x - s.bound[0], y - s.bound[1], z - s.bound[2]) - s.bound[3]; if (d >= best) continue; const v = sdSolid(s, x, y, z); if (v < best) { best = v; id = s.item; } }
@@ -483,4 +484,9 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
     graze: (id, dt, rate) => { const f = food[id]; if (!f) return 0; const take = Math.min(f.amount, rate * dt); f.amount -= take; return take; },
     stepFood: dt => { for (const f of food) f.amount = Math.min(1, f.amount + f.regrowPerS * dt); },
   };
+}
+
+/** GZ1: just the exact hard-piece distance and its normal (steps 1-2 of buildAffordance: no places, no food), for the swim sim's pecks on the default site. */
+export function buildHardSurface(S: TankSetup, T: Tank): { hardDist(x: number, y: number, z: number): number; grad(x: number, y: number, z: number): V3 } {
+  return buildAffordance(S, T, { hardOnly: true }) as unknown as { hardDist(x: number, y: number, z: number): number; grad(x: number, y: number, z: number): V3 };
 }

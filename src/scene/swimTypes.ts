@@ -23,6 +23,8 @@ export interface SwimField {
   anchors?: { kind: string; variant: string; x: number; z: number; y0: number; y1: number; r: number }[];
   /** The water's velocity (mm/s) at a point, written into out (scene/flow.ts flowAt over the outlets' jets); absent = still water. */
   flow?(x: number, y: number, z: number, out: V3): number;
+  /** GZ1: exact distance (mm) to the nearest placed rock / wood / cave (the real shapes, not the field's bounding boxes), the unit outward normal written into `out`; 48 or more = far (out untouched). Absent = unknown (a peck then uses the field). May appear after the sim was made (loaded lazily): read it at use. */
+  hard?(x: number, y: number, z: number, out: V3): number;
 }
 
 /** What the sim needs to know about one animal. */
