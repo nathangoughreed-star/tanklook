@@ -23,6 +23,7 @@ export const FX_LABELS: Record<string, { label: string; help: string }> = {
   relief: { label: 'Rock and wood surface relief', help: 'Pits, cracks, ridges and wood grain catch the light and shade like a real surface, instead of being painted on.' },
   roomlight: { label: 'Tank lights the room', help: 'The room is dimmer than the tank and the light spills from the tank onto the wall, stand and floor, as in a photo.' },
   roomcontact: { label: 'Room contact shadows', help: 'Soft shadows where the stand meets the floor and wall, where the tank sits on the stand, and along the foot of the wall.' },
+  sheen: { label: 'Shine on glass, trim and stand', help: 'A faint reflection of the room on the front glass, the hood, plastic gear and glossy stands, stronger at a slant.' },
   sand: { label: 'Sand detail texture', help: 'A fine speckled layer on painted sand, so it reads as sand up close.' },
 };
 export const TONE_NAMES = ['None', 'AgX', 'ACES'];
