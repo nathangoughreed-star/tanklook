@@ -51,3 +51,28 @@ describe('swimPeckExact', () => {
     if (b.length) expect(med(a)).toBeLessThan(med(b));
   });
 });
+
+describe('swimPeckExact: a bottom dweller (syno) grazes a piece standing on the bed', () => {
+  it('pecks the real wood/rock with its snout tip on it', () => {
+    const field = boxTank(L, D, TOP, GROUND, fatObs); field.hard = hard;
+    field.anchors = [{ kind: 'wood', variant: 'branch', x: 390, z: -240, y0: GROUND, y1: 200, r: 130 }];
+    const habit = { ...HABIT.syno, hold: [...HABIT.syno.hold] as [number, number] };
+    const fish: SwimmerSpec[] = [{ id: 1, len: 110, zone: 'bottom', band: [0, 0.05], habit, home: { x: 390, y: GROUND + 14, z: -330, yaw: 0, pitch: 0, roll: 0 } }];
+    const sim = makeSwimSim(fish, field, 3), dt = 1 / 30, out: number[] = [];
+    let was = false, last = -1, held = false; const trail: V3[] = [];
+    for (let s = 0; s < 3000 / dt; s++) {
+      sim.step(dt);
+      const p = sim.pose(1)!, pecking = sim.act(1) === ACT.peck;
+      if (was && !pecking && last >= 0) { if (held) out.push(last); last = -1; }
+      if (pecking) {
+        const yw = p.yaw * Math.PI / 180, pt = p.pitch * Math.PI / 180, h = 55;
+        const g = sd(p.x + Math.cos(pt) * Math.cos(yw) * h, p.y + Math.sin(pt) * h, p.z - Math.cos(pt) * Math.sin(yw) * h); last = last < 0 ? g : Math.min(last, g);
+      }
+      trail.push([p.x, p.y, p.z]); if (trail.length > 16) trail.shift(); held = trail.length === 16 && Math.hypot(p.x - trail[0][0], p.y - trail[0][1], p.z - trail[0][2]) < 4;
+      was = pecking;
+    }
+    console.log('syno pecks', out.length, out.map(v => v.toFixed(0)).join(','));
+    expect(out.length).toBeGreaterThan(3);
+    out.sort((a, b) => a - b); expect(out[Math.floor(out.length / 2)]).toBeLessThan(15);
+  });
+});

@@ -41,6 +41,7 @@ export async function bootShell() {
   const bh = bhParams();   // R208: ?bh&places (affordance overlay), ?scene=bh1 (review tank, never saved)
   const store = new Store(restored ?? freshScene());   // a first visit opens an empty tank behind the Start sheet (FD's example-behind-the-sheet reverted, Nathan 2026-11-27)
   if (bh.scene === 'bh1') store.replace((await import('../behavior/bh1Scene')).bh1Scene());
+  if (bh.scene === 'gz1') store.replace((await import('../behavior/gz1Scene')).gz1Scene());
   store.subscribe(kind => { if (kind === 'scene') landing.untouched = false; });   // the first edit makes the tank the visitor's: no result card, no silent swap
 
   // the existing viewer, unchanged: a host with its canvas, moved into the view area by App

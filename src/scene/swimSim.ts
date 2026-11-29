@@ -285,12 +285,20 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
     hT[i] = 0;
     if (k === 0) { hS[i] = 1; hDur[i] = hH0[i] + RH() * (hH1[i] - hH0[i]); return; }
     if (k === 1) { // peck: a point on a solid within the leash, a little way off it
-      for (let t = 0; t < 12; t++) {
-        const rr = hLeash[i] * L, a = RH() * 6.283, d = rr >= L * 30 ? RH() * L * 8 : rr * Math.sqrt(RH());
-        const x = clamp((rr >= L * 30 ? px[i] : hmx[i]) + Math.cos(a) * d, field.min[0] + r * 2, field.max[0] - r * 2), z = clamp((rr >= L * 30 ? pz[i] : hmz[i]) + Math.sin(a) * d, field.min[2] + r * 2, field.max[2] - r * 2);
+      const pieces = bottom[i] && field.hard && field.anchors ? field.anchors.filter(q => q.kind !== 'plant' && q.kind !== 'artificial' && Math.hypot(q.x - hmx[i], q.z - hmz[i]) < hLeash[i] * L + q.r) : [];
+      for (let t = 0; t < (pieces.length ? 30 : 12); t++) {
+        const rr = hLeash[i] * L, a = RH() * 6.283, d = rr >= L * 30 ? RH() * L * 8 : rr * Math.sqrt(RH()), q = pieces.length ? pieces[Math.floor(RH() * pieces.length)] : null; // GZ1: a bottom dweller looks for its spot round a placed piece (random floor points almost never lie beside one)
+        const x = clamp(q ? q.x + Math.cos(a) * q.r * 1.1 * Math.sqrt(RH()) : (rr >= L * 30 ? px[i] : hmx[i]) + Math.cos(a) * d, field.min[0] + r * 2, field.max[0] - r * 2), z = clamp(q ? q.z + Math.sin(a) * q.r * 1.1 * Math.sqrt(RH()) : (rr >= L * 30 ? pz[i] : hmz[i]) + Math.sin(a) * d, field.min[2] + r * 2, field.max[2] - r * 2);
         const fl = field.floorAt(x, z), y = clamp((bottom[i] ? fl + r * 1.3 : hmy[i] + (RH() - 0.5) * L * 4), fl + r * 1.3, field.waterTop - r * 2);
-        grad[0] = 0; grad[1] = 0; grad[2] = 0; const c = field.clearance(x, y, z, grad, L * 2);
-        if (c < r * 1.05 || c > r * 2.4 || (!bottom[i] && grad[1] > 0.8) || !isItem(x, y, z, c, r)) continue; // beside a rock face (or under a ledge), not floating, not the floor
+        grad[0] = 0; grad[1] = 0; grad[2] = 0; let c: number;
+        if (bottom[i] && field.hard) { // GZ1: on the floor the field's nearest solid is always the floor, so ask the real pieces: a point on the floor within reach of a rock or wood face
+          const hd = field.hard.call(field, x, y, z, hv);
+          if (hd >= 47 || hd < r * 0.5 || hv[1] > 0.8) continue;
+          c = hd; grad[0] = hv[0]; grad[1] = hv[1]; grad[2] = hv[2];
+        } else {
+          c = field.clearance(x, y, z, grad, L * 2);
+          if (c < r * 1.05 || c > r * 2.4 || (!bottom[i] && grad[1] > 0.8) || !isItem(x, y, z, c, r)) continue; // beside a rock face (or under a ledge), not floating, not the floor
+        }
         hEx[i] = 0; hPre[i] = 0; let tx = x, ty = y, tz = z;
         const hard = field.hard;
         if (hard) { // GZ1: the real surface, found once for this peck (a short march from the field's point, never per frame), and the spot the body must stand so the SNOUT TIP touches it
@@ -305,7 +313,8 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
           hard.call(field, ax + hv[0] * 0.8, ay + hv[1] * 0.8, az + hv[2] * 0.8, hv); // the normal a hair off the surface
           if (!bottom[i] && hv[1] > 0.8) continue;
           let fx = -hv[0], fy = -hv[1] * 0.6, fz = -hv[2]; const fm = Math.sqrt(fx * fx + fy * fy + fz * fz) || 1; fx /= fm; fy /= fm; fz /= fm; // the heading it will hold (state 5's ovFace)
-          const sx = ax + hv[0] * L * 0.02 - fx * L * 0.47, sy = ay + hv[1] * L * 0.02 - fy * L * 0.47, sz = az + hv[2] * L * 0.02 - fz * L * 0.47; // snout 0.5 L ahead of the centre (a bobbing pitch costs the 0.03); a 2 % L mouth gap
+          const sx = ax + hv[0] * L * 0.02 - fx * L * 0.47, sz = az + hv[2] * L * 0.02 - fz * L * 0.47; // snout 0.5 L ahead of the centre (a bobbing pitch costs the 0.03); a 2 % L mouth gap
+          const sy = bottom[i] ? field.floorAt(sx, sz) + r * 1.3 : ay + hv[1] * L * 0.02 - fy * L * 0.47; // a bottom dweller stays on the bed
           const cs = field.clearance(sx, sy, sz, undefined, r * 2);
           if (cs < r * 0.3 || sy < field.floorAt(sx, sz) + r || sy > field.waterTop - r) continue;
           tx = sx; ty = sy; tz = sz; hqx[i] = hv[0]; hqy[i] = hv[1]; hqz[i] = hv[2]; hRq[i] = Math.min(r, cs * 0.85); hEx[i] = 1;
