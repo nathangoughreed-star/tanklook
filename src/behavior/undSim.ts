@@ -7,7 +7,7 @@
 // sifting for food". S4: what it does next comes from the mind (mind.ts): rest (lie, bury, roots, crevice, a knot with the others), forage (sift, dig), explore, follow, hide, startle. Plain numbers, no three.js, runs in node.
 import { ACT, type SwimPose, type SwimSim, type SwimmerSpec } from '../scene/swimTypes';
 import { MoveClock } from './clock';
-import { BURY, sampleKeys } from './clip';
+import { BURY, UNBURY, playClip, type Clip } from './clip';
 import { restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
@@ -26,10 +26,11 @@ interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; dart: number; mt: number; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
-  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; digU: number; sunk: number; swing: number; swingRate: number;
+  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; hold?: number; holdOut?: number; sunk: number; swing: number; swingRate: number;
 }
 
 export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhUndSim {
+  let simT = 0;
   const env = map.env, poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>(), skip = map.rootItems, g: V3 = [0, 0, 0];
 const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, fish); }, clm = (p: Place, fish: number) => { if (p.owner !== fish) map.claim(p, fish); }; // an owned home is never released (held for good) nor counted as a user
   const floor = (x: number, z: number) => env.floorAt(x, z);
@@ -97,7 +98,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
         if (clear(x, floor(x, z) + a.rad, z, g) > a.rad * 1.2) return mkGoal([x, floor(x, z), z], 'lie', null, 'rest');
       }
     }
-    const ws = sp.places.map((e, i) => e[1] * (i === a.mind.p.fav ? 2.5 : 1)), tot = ws.reduce((s2, v) => s2 + v, 0);
+    const due = simT >= a.nextBury, ws = sp.places.map((e, i) => (e[2] === 'bury' ? (due ? 1000 : 0) : e[1]) * (i === a.mind.p.fav ? 2.5 : 1)), tot = ws.reduce((s2, v) => s2 + v, 0);
     for (let tries = 0; tries < 8; tries++) {
       let r = a.rnd() * tot, ent = sp.places[0];
       for (let i = 0; i < sp.places.length; i++) { r -= ws[i]; if (r <= 0) { ent = sp.places[i]; break; } }
@@ -106,6 +107,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       if (!cands.length) continue;
       const rn = (p: V3) => { let n = 0; for (const e of colony.all.values()) if (e.id !== a.spec.id && e.kind === a.ce.kind && e.resting && Math.hypot(e.x - p[0], e.z - p[2]) <= mm.group.radius * a.spec.len) n++; return n; };
       const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 250) * (1 + mm.group.pull * soc * Math.min(3, rn(c.p)))), c = cands[pickIndex(w, a.rnd)]; clm(c, a.spec.id);
+      if (kind === 'bury') a.nextBury = simT + 100 + 60 * a.rnd(); // burying is a rare quirk (Nathan 2026-11-29): about once every 2-3 minutes per fish
       return mkGoal(c.p, kind as Kind, c, 'rest');
     }
     const x = 60 + a.rnd() * (env.max[0] - 120), z = env.min[2] + 60 + a.rnd() * (-env.min[2] - 120);
@@ -125,7 +127,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, digU: 0, sunk: 0, swing: 0, swingRate: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0 };
     colony.set(ce);
     a.goal = pickGoal(a);
     colony.onStartle(spec.id, (x, y, z, spread) => react(a, x, y, z, spread));
@@ -177,7 +179,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (dist < a.spec.len * 0.35) {
       a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.dart = 0; a.clock.still(); a.act = actFor(G);
       const rr = G.rest ?? a.sp.rest; a.restT = rr[0] + (rr[1] - rr[0]) * a.rnd();
-      if (G.kind === 'bury') a.restT += BURY.dur;
+      if (G.kind === 'bury') a.restT += BURY.dur; a.outU = 0; a.mouth = 0;
       a.side = a.rnd() < 0.5 ? -1 : 1; a.curlT = a.side * (0.22 + 0.25 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * (0.04 + 0.1 * a.rnd()); a.flipT = 2 + 3 * a.rnd();
       return;
     }
@@ -199,21 +201,18 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     a.act = a.dart > 0 ? ACT.startled : ACT.swim;
   }
 
-  /** The explicit dig: play the BURY clip forward (in) or backward (out). Only here does a kuhli leave the surface. */
-  function buryStep(a: Agent, dt: number, dir: 1 | -1) {
-    const before = a.digU;
-    a.digU = Math.max(0, Math.min(1, a.digU + dir * dt / (dir > 0 ? BURY.dur : BURY.dur * 0.6)));
-    const u = a.digU, fl = floor(a.x, a.z), len = a.spec.len;
-    if (dir > 0 && before < 0.7) { const c = BURY.fwd * len / (0.7 * BURY.dur); a.x += Math.cos(a.yaw * D2R) * c * dt; a.z += -Math.sin(a.yaw * D2R) * c * dt; }
-    if (dir < 0 && before < 0.7) { const c = 0.25 * len / (0.7 * BURY.dur * 0.6); a.x += Math.cos(a.yaw * D2R) * c * dt; a.z += -Math.sin(a.yaw * D2R) * c * dt; }
-    a.y = lerp(a.y, fl + sampleKeys(BURY.y, u) * len, dt * 14);
-    a.pitch = lerp(a.pitch, sampleKeys(BURY.pitch, u), dt * 8); a.roll = lerp(a.roll, 0, dt * 4);
-    a.und = lerp(a.und, sampleKeys(BURY.und, u), dt * 8); a.dip = lerp(a.dip, 0, dt * 4);
-    a.curl = lerp(a.curl, 0.06, dt * 2); a.ss = lerp(a.ss, 0, dt * 2);
+  /** The explicit dig: play a clip (BURY going in, UNBURY coming out; both forward). Only here does a kuhli leave the surface. Returns the new clip time. */
+  function clipStep(a: Agent, dt: number, C: Clip, u0: number, held: boolean): number {
+    const fl = floor(a.x, a.z), u = playClip(a, dt, C, u0, fl, a.spec.len, held);
+    if (!held) keepIn(a, false);
     a.sunk = Math.max(0, fl - a.y); a.act = ACT.rest;
+    return u;
   }
+  const holding = (a: Agent) => a.hold != null && a.hold >= 0;
+  function buryStep(a: Agent, dt: number) { a.digU = clipStep(a, holding(a) ? Math.max(dt, 0.05) : dt, BURY, holding(a) ? a.hold! : a.digU, holding(a)); }
+  function unburyStep(a: Agent, dt: number) { const h = a.holdOut != null && a.holdOut >= 0; if (h) { a.outU = clipStep(a, Math.max(dt, 0.05), UNBURY, a.holdOut!, true); return; } a.outU = clipStep(a, dt, UNBURY, a.outU, false); if (a.outU >= 1) { a.digU = 0; a.outU = 0; a.mouth = 0; } }
   function rest(a: Agent, dt: number) {
-    if (a.goal.kind === 'bury') { buryStep(a, dt, 1); return; }
+    if (a.goal.kind === 'bury') { buryStep(a, dt); return; }
     a.sunk = 0;
     const G = a.goal, st = stand(a, G), k = Math.min(1, dt * 3);
     a.t += dt; a.und = lerp(a.und, 0, dt * 4); // the snake-like wave is for getting about only (Nathan 2026-11-29, R221): sifting and resting keep the body still apart from one slow bend to a new feeding spot
@@ -246,10 +245,12 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     a.yaw = ((a.yaw + 540) % 360) - 180;
     P.x = a.x; P.y = a.y; P.z = a.z; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
     P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = 0; P.und = a.und; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
-    P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : 0; // the mouth works while it sifts
+    P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : a.mouth; // the mouth works while it sifts
     const e = a.ce; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.kind !== 'sift';
   }
   agents.forEach((a, i) => write(a, i));
+  // dev only: scrub the burying clips by hand (`__bhUnd.bury(i, u)` / `unbury(i, u)` hold fish i at that clip time, `(i, null)` lets it go on)
+  if (typeof window !== 'undefined') (window as unknown as { __bhUnd?: unknown }).__bhUnd = { agents, bury(i: number, u: number | null) { const a = agents[i]; if (u == null) { a.hold = -1; return; } if (a.goal.kind !== 'bury') { a.goal = mkGoal([a.x, floor(a.x, a.z), a.z], 'bury', null, 'rest'); a.mode = 'rest'; a.restT = 1e6; a.digU = 0; } a.hold = u; a.holdOut = -1; }, unbury(i: number, u: number | null) { const a = agents[i]; if (u == null) { a.holdOut = -1; return; } a.hold = -1; if (a.goal.kind !== 'bury') a.goal = mkGoal([a.x, floor(a.x, a.z), a.z], 'bury', null, 'rest'); a.mode = 'rest'; a.digU = 1; a.restT = 0; a.holdOut = u; } };
 
   return {
     act: id => { const i = byId.get(id); return i == null ? -1 : agents[i].act; },
@@ -265,12 +266,13 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     },
     setEvents() { /* no random events: the mind decides */ },
     step(dt) {
+      simT += dt;
       for (let i = 0; i < agents.length; i++) {
         const a = agents[i];
         if ((a.mt += dt) >= 0.5) tickMind(a);
         if (a.mode === 'rest') {
           const G = a.goal, unburying = G.kind === 'bury' && a.digU > 0;
-          if (a.restT <= 0 && unburying) buryStep(a, dt, -1); else { rest(a, dt); a.restT -= dt; }
+          if (a.restT <= 0 && unburying) unburyStep(a, dt); else { rest(a, dt); a.restT -= dt; }
           const w = G.act === 'rest' ? colony.takeWake(a.spec.id) : null; if (w != null) a.restT = Math.min(a.restT, w);
           if (G.follow != null) { const t = colony.all.get(G.follow); if (!t || Math.hypot(t.x - a.x, t.z - a.z) > 3 * a.spec.len || (a.followT -= dt) <= 0) a.restT = 0; }
           if (a.restT <= 0 && G.act === 'hide' && a.mind.d.security < 0.35 && a.mind.age < 40) a.restT = 1.5;
@@ -292,7 +294,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       for (const [id, i] of byId) {
         if (ids && !ids.includes(id)) continue;
         const a = agents[i], h = a.spec.home;
-        a.x = h.x; a.y = h.y; a.z = h.z; a.yaw = h.yaw; a.pitch = 0; a.roll = 0; a.mode = 'go'; a.digU = 0; a.sunk = 0;
+        a.x = h.x; a.y = h.y; a.z = h.z; a.yaw = h.yaw; a.pitch = 0; a.roll = 0; a.mode = 'go'; a.digU = 0; a.outU = 0; a.mouth = 0; a.sunk = 0;
         if (a.goal.place) rel(a.goal.place, id);
         a.goal = pickGoal(a); a.dart = 0; write(a, i);
       }
