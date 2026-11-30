@@ -1,0 +1,50 @@
+2026-11-30	1	origin/claude/optimistic-varahamihira-65a307	BH-S5 clip swap: display poses as authored clips (flare snap
+2026-11-29	6	origin/claude/fp1-fish-fix-port-07235e	FP1: harlequin sat back to hand-set 0.98 (autosat fought the
+2026-11-29	3	origin/claude/pf1-frame-rate-bd6c54	HANDOFF.md: PF1 state (fix 1 merged, fish LOD and plant LOD 
+2026-11-29	1	origin/claude/rr3-refs	RR3: candidate room reference photos (unreviewed)
+2026-11-27	1	origin/sweep/bichir-gulp-2026-11-27	Port R145 air gulping from claude/r145-air-gulping-752836 (9
+2026-11-26	4	origin/claude/ocellaris-b7-fix	Fin-opacity photo check for 23 live fish: classes, per-fin o
+2026-11-26	1	origin/fish-fixes-pre-b7	Pre-b7 live fish fixes: platy hue (sat 0.55), gourami/dwarf/
+2026-11-18	1	origin/claude/suspicious-mirzakhani-33c593	TL1: R122 stand rating allows the sold-as vs true volume gap
+2026-11-18	1	origin/claude/r136-bundle-apply	R136: Apply on the bundle card: confirm lists each swapped p
+2026-11-15	8	origin/claude/admiring-visvesvaraya-9f3333	AT1 part 4 / R54: door dialog height (footer pinned at 1280 
+2026-11-15	1	origin/vf9c-outside-shadow	VF9c: clip contact blobs to the tank footprint (dark sheet s
+2026-11-15	1	origin/lane-hc1	HC1 (R59): HOB pushes the room wall out; with a 3D backgroun
+2026-11-15	1	origin/claude/ct1-brace-glass-material	CT1 part 4 (R66): brace strips carry a slight glass tint on 
+2026-11-14	7	origin/claude/sc-cleanup	SC: proof shots (link, Kind, edge labels, Owned pill, Animal
+2026-11-14	7	origin/claude/s11-phone-tablet	S11: shots for all six sizes, contact sheets, HANDOFF sectio
+2026-11-14	3	origin/claude/s6-equipment	S6: HANDOFF section, shot script fixes, proof shots
+2026-11-14	2	origin/claude/s9-compare-609455	S9: tabs below the cluster, shots, HANDOFF section
+2026-11-14	2	origin/claude/p8-gear-own-lock-52996a	P8: before/after shots, HANDOFF for the one gear lock
+2026-11-14	1	origin/claude/s7-scape-plants-6ddb6f	S7: shots, HANDOFF section, brush bar below the view cluster
+2026-11-14	1	origin/claude/s5-constraints-prefs	S5: proof shots (Constraints off/on/per-area/home, Suggest a
+2026-11-14	1	origin/claude/s10-discover-202ad6	S10: Discover modes, Ideas for ..., Get started checklist, a
+2026-11-14	1	origin/claude/p8-gear-own-lock-v2	P8: HANDOFF, one lock read through two PS1-safe stores
+2026-11-14	1	origin/claude/p5-one-home-limits-8e5def	P5: record decision A (room edit never changes price: $238/1
+2026-11-14	1	origin/claude/p4-tech-edit-units-76710b	P4: gear-choice edits to scene/techEdit.ts, one units module
+2026-11-14	1	origin/claude/nt1-new-tank-fresh-6ee4a6	NT1: frame the fresh tank and the whole person clear of the 
+2026-11-14	1	origin/claude/hb1-header-bars-0dae42	HB1 / R44: View cluster and check bar move into the header; 
+2026-11-14	1	origin/claude/cm2-click-open-b75f59	CM2 / R40: a click on a thing in the view opens it in the ?u
+2026-11-13	6	origin/claude/priceless-panini-9b009b	ds2 looks snapshot: round item size in the hash key so it is
+2026-11-13	2	origin/claude/great-wu-03cb5e	DS3: drop the coloured-gravel price premium (no real premium
+2026-11-13	1	origin/claude/s8-view-settings-print-1ef4e0	S8: View popover, Settings and Print section behind ?ui=2 (s
+2026-11-13	1	origin/claude/inspiring-williamson-25e720	GS1: silicone joint checks (cross tie, brace to wall, wall t
+2026-11-13	1	origin/claude/fa1-zebra-danio	FA1: zebra danio bold blue-black stripes, silver-gold bands 
+2026-11-13	1	origin/claude/cranky-babbage-73f122	S1: UI2 shell step 1 behind ?ui=2 (Preact, lazy chunk): head
+2026-11-12	2	sweep/vf-a-shader	VF1: room surfaces stay out of the tone curve (the tank's wa
+2026-11-12	2	lane/vfa	VF1: room surfaces stay out of the tone curve (the tank's wa
+2026-11-12	1	sweep/claude/youthful-williamson-3905de	DQ9: Guided / Sandbox rules switch: brief.project.rules, hea
+2026-11-12	1	sweep/claude/lp1-resizable-panel-b61679	LP1: resizable left panel: drag grip on the right edge (--si
+2026-11-12	1	sweep/claude/hm2-view-toolbar-3399c8	HM2: Re-centre first in the View menu; Map button toggles th
+2026-11-12	1	sweep/claude/gs1-graphics-settings-75a2b8	GS1: Graphics settings menu (quality level with reason, per-
+2026-11-12	1	lane/lp1	LP1: resizable left panel: drag grip on the right edge (--si
+2026-11-12	1	lane/hm2	HM2: Re-centre first in the View menu; Map button toggles th
+2026-11-12	1	lane/gs1	GS1: Graphics settings menu (quality level with reason, per-
+2026-11-12	1	lane/dq9	DQ9: Guided / Sandbox rules switch: brief.project.rules, hea
+2026-11-10	5	sweep/claude/ab5-combine-25f1f9	AB5: a size preference is explored across its range in the f
+2026-11-10	5	lane/ab5	AB5: a size preference is explored across its range in the f
+2026-11-10	3	sweep/claude/ab3-ab-screen-87cb17	AB3 pass 2: screenshots on the real engine, handoff
+2026-11-10	3	lane/ab3	AB3 pass 2: screenshots on the real engine, handoff
+2026-11-10	1	sweep/claude/quizzical-darwin-7285dc	QP2: archetype image cards (Interested / Avoid / Unselected)
+2026-11-10	1	sweep/claude/fervent-wescoff-85789a	FS1 follow-up: SAE 75 gal step provisional, swim-run length 
+2026-11-10	1	sweep/claude/elegant-y

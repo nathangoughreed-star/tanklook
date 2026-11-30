@@ -1,0 +1,159 @@
+path	branch	sha	date	subject	dirty	ahead_main	cherry_plus	onorigin	ahead_origin	dirtypaths
+C:/Users/nreed/AppData/Local/Temp/claude/063ad157200d7072/77dab194-9ed9-4f9a-9c16-d11b88ca31da/scratchpad/p5-before	HEAD	f6defc39	2026-11-14	P10: one optional experience constraint (demand/experience.ts), old UI	3440	2	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;CLAUDE.md;HANDOFF-archive.md;
+C:/Users/nreed/AppData/Local/Temp/claude/23c8bef9db50af59/b2609975-6958-4bbb-a81c-733a802bd48c/scratchpad/sz	size-slider	9bd2d28e	2026-11-10	AB6: size preference is a sliding scale over three marked bands (Small	2184	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/448736bdb9c04311/7594c8b7-5915-478b-9c79-1645fee8f704/scratchpad/gal	gallon-range	de340445	2026-11-11	GR-RANGE: aquarium size is a min-max gallon range on one graduated log	2276	1	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/6901f973c3fe917d/2c3a30d3-35be-4d61-9c1a-9b8813f3313f/scratchpad/wallglow	vf-a-wallglow	12493c50	2026-11-12	VF1: room surfaces stay out of the tone curve (the tank's warm glow on	2350	1	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/6901f973c3fe917d/34330926-74c2-4de7-b6fa-ba47d8a85540/scratchpad/hdr	header-cleanup	1c7aae88	2026-11-10	Header: toolbar regrouped into three aligned rows (get / keep / ideas)	2190	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box--claude-worktrees-vigilant-bouman-c9df78/92a0fed4-f53e-49f9-a5d6-e7e8c1a960b0/scratchpad/mainwt	HEAD	0a2361b9	2026-10-26	S244: stocking-engine invariant tests (seeded, 22 tests) and findings 	1200	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box-stocking/1f86da61-26a8-454e-803a-8dd625b5f167/scratchpad/tt	temp-single-fix	f125b6b7	2026-10-22	temperature: a pair meeting at one value is flagged even when the othe	905	1	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box-stocking/2e44bb36-5f9d-4912-81a3-019e01ad06b7/scratchpad/main1113	HEAD	d04cacc8	2026-10-21	S196: expert stocking validation; water space with diminishing returns	882	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box-stocking/509ea4e5-d16b-4332-96ee-fe58536ecdc4/scratchpad/pp	sex-carry	7d074c01	2026-10-22	buildPick: the snapshot belongs to one opening (cleared on close); doc	903	2	1	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/0227a5b3-f017-4e46-ab14-34adb109af07/scratchpad/base	HEAD	5163bbd1	2026-11-02	Lane prompts PS1 (price sweep moved numbers), VD6 (personalized archet	1731	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/0227a5b3-f017-4e46-ab14-34adb109af07/scratchpad/ps1	ps1-price-sweep	af6de3c5	2026-11-02	PS1: land the 2026-11-02 price sweep; tests pin now = 2026-11-02 (sale	1733	2	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/1ab7c881-0c18-4fbd-819d-2df1a51fcdad/scratchpad/wt2	shelve-filtration-bar	74bc7a87	2026-10-30	Shelve the Filtration bar: tile row, summary percent items and plan-sh	1698	1	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/2248d275-246f-42b4-8361-8dd944997159/scratchpad/fr	fish-realism-1	3b0e3e75	2026-10-27	Model sheets recorded: neon v4, cardinal v4, green neon v2 (the tetra 	1254	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/2248d275-246f-42b4-8361-8dd944997159/scratchpad/fr2	fish-realism-2	18297911	2026-10-27	Model sheets recorded: discus, dwarf gourami (both sexes), kribensis (	1270	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/2b022a0c-4cc6-4c9c-9042-939dcdb6c5f2/scratchpad/gv9	gv9-cleanup	a67dcadf	2026-10-30	Merge origin/main into gv9-cleanup	1713	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/33dcafec-00e1-45c8-9c35-093aa4718526/scratchpad/bowls-wt	bowls-ship	eef3447e	2026-10-28	Tank catalogue: 19 in bubble bowl, lowest single-piece prices for the 	1313	2	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/496fb343-ad76-4646-8d19-a02efe21cca1/scratchpad/gv4	gv4-step4	7f4bbee0	2026-10-30	GV4: owned gear from Guided is read from the scene (owned units / ligh	1682	2	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/693ea3f5-7d3e-49a5-8e8a-464faf30b490/scratchpad/vd1	vd1-archetype-registry	7b7f20c2	2026-10-30	VD1 milestone 2: every archetype (86: freshwater 25, saltwater 20, bra	1718	2	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/693ea3f5-7d3e-49a5-8e8a-464faf30b490/scratchpad/vd1-run	HEAD	7b7f20c2	2026-10-30	VD1 milestone 2: every archetype (86: freshwater 25, saltwater 20, bra	1718	2	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/e0809a1a-9b4f-4568-9b13-69b147fe607d/scratchpad/rk1	rk1-rock-budget	df9fe6ef	2026-11-03	RK1: rock weight budget per level (lb per gallon by family), test, mov	1830	1	1	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/C--Users-nreed-Glass-Box/f97abdd8-bc6f-47c3-80de-caed1eee6e45/scratchpad/gv7	gv7-compromise-compare	e266462b	2026-10-30	GV7: compromise and compare: a chosen look over a limit gets up to two	1698	1	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/AppData/Local/Temp/claude/b051674939c58fba/4a7a30ff-b0ec-42e0-9f00-4736a149c052/scratchpad/base	HEAD	21fa05d1	2026-11-13	R32 / lane HD1 brief: hood + light as real products	3234	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;CLAUDE.md;HANDOFF-archive.md;
+C:/Users/nreed/AppData/Local/Temp/su-base	HEAD	516482e2	2026-10-23	HANDOFF lane rules: regenerate calibration tables after engine changes	1081	0	0	no	-	.claude/launch.json;.claude/settings.json;.env.production;.gitattributes;.github/workflows/deploy.yml;.gitignore;HANDOFF-archive.md;HANDOFF.md;
+C:/Users/nreed/Glass Box	HEAD	206e889c	2026-11-30	Plant response matrix: fold in the useful points from ChatGPT's review	58	0	0	no	-	research/hv-pair-severity.md;research/source-baseline.json;research/source-coverage.md;agentC/l19.png;agentC/plant-audit-batch1.json;agentC/plant-audit-coral.json;agentC/plant-audit-land.json;aquascape/;
+C:/Users/nreed/Glass Box/.claude/worktrees/ab1-pairs-f2442a	claude/modest-hodgkin-5bcbbf	8c88d351	2026-11-29	RR4: sheen test and before/after sheet	10	0	0	yes	0	research/visual/rr/rr4/dbg.png;research/visual/rr/rr4/num/;research/visual/rr/rr4/photo-60t-at-616--250-160-0.55-0-8-caustics-depth-contact-ground-tonemap-aces-variety-waterline-embed-roomlight-roomcontact-sheen.png;research/visual/rr/rr4/photo-60t-at-616--250-160-0.55-0-8-caustics-depth-contact-ground-tonemap-aces-variety-waterline-embed-roomlight-roomcontact.png;research/visual/rr/rr4/photo-60t-at-616--250-160-0.6-40-12-caustics-depth-contact-ground-tonemap-aces-variety-waterline-embed-roomlight-roomcontact-sheen.png;research/visual/rr/rr4/photo-60t-at-616--250-160-0.6-40-12-caustics-depth-contact-ground-tonemap-aces-variety-waterline-embed-roomlight-roomcontact.png;research/visual/rr/rr4/photo-60t-front-caustics-depth-contact-ground-tonemap-aces-variety-waterline-embed-roomlight-roomcontact.png;research/visual/rr/rr4/sheet-straight.png;
+C:/Users/nreed/Glass Box/.claude/worktrees/ab3-ab-screen-87cb17	claude/awesome-poincare-38896c	f7fbe4d7	2026-11-30	CI1: deal tests no longer depend on the calendar. demand 'featured dea	0	0	0	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/ab5-combine-25f1f9	claude/lm1-light-model-6071d4	3bb70ab1	2026-11-30	LM1 (R229): apply the agreed light-model fixes: generic LED bar x1.1, 	0	0	0	yes	0	;
+C:/Users/nreed/Glass Box/.claude/worktrees/agitated-lalande-bf592a	claude/bh-s4-mind-ac0d6a	5fd27602	2026-11-30	R208: behavior system behind a dynamic import (behavior/lazy.ts): ~22 	0	0	0	yes	0	;
+C:/Users/nreed/Glass Box/.claude/worktrees/agitated-lumiere-a79eba	HEAD	d17d45c4	2026-10-16	Pools tool in Custom terrain: add / remove pools, sliders, in-tank han	1	0	0	no	-	test/fixtures/anchor-baseline.json;
+C:/Users/nreed/Glass Box/.claude/worktrees/amazing-tu-4acc6b	claude/peaceful-pare-59e16b	7cf520a6	2026-11-28	Merge remote-tracking branch 'origin/main' into claude/unruffled-pike-	0	0	0	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/awesome-volhard-f67d0f	claude/awesome-volhard-f67d0f	ad059e4d	2026-11-25	Shader sheen scales with paint brightness: dark markings keep their bl	1	10	6	no	-	src/render/fish3d.ts;
+C:/Users/nreed/Glass Box/.claude/worktrees/brave-bhaskara-af47f9	claude/fp1-fish-fix-port-07235e	cbb13dec	2026-11-29	FP1: harlequin sat back to hand-set 0.98 (autosat fought the R195 silv	0	6	6	yes	0	;
+C:/Users/nreed/Glass Box/.claude/worktrees/calib-v4-notes	calib-v4-notes	99b9c6cb	2026-10-26	Expert calibration v4: chatgpt high 2 answers, all 59 notes read, fit 	0	3	1	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/ci1-main	HEAD	e1dca49f	2026-11-29	CI1 slowdown fix merged (c882d62c: wood meshed on a 3x coarser grid in	0	0	0	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/clever-engelbart-3b63d7	claude/clever-engelbart-3b63d7	a3dc8899	2026-11-16	OR1 (R104): native range per species, info-card origin line, continent	1	1	1	no	-	research/screens/R88/speeds.txt;
+C:/Users/nreed/Glass Box/.claude/worktrees/compassionate-thompson-7288b7	claude/compassionate-thompson-7288b7	bf1f3b59	2026-11-13	UI2: decision 5 approved (shot 08, Nathan 11-13)	3	9	0	no	-	prompts/lane-UI2-screen-map.md;research/design/ui1-inventory.md;research/screens/UI1/;
+C:/Users/nreed/Glass Box/.claude/worktrees/confident-sutherland-a9c8ce	claude/confident-sutherland-a9c8ce	2a4ecf5f	2026-11-13	VF-C3: leaves in a pile lie flat: pitch onto neighbours <= 5 deg (was 	4	1	0	yes	21	research/screens/VF-C2-shadow/;research/visual/vfc2-halo-berm/;research/visual/vfc2-halo-spill/;research/visual/vfc2-halo/;
+C:/Users/nreed/Glass Box/.claude/worktrees/cranky-borg-04a29e	claude/cranky-borg-04a29e	bdc1d270	2026-11-24	CPD fins hue fix (fin_tone: card inverts the shader's boost plus ACES)	0	9	5	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/e5-landmarks-37dd7d	claude/e5-landmarks-37dd7d	b92fc6be	2026-11-20	E5b: pretrained fish segmenter vs clicks on 3 sheets: eye and median f	25	0	0	no	-	public/art/fish/oscar.webp;src/data/fishart/oscar.anatomy.json;src/data/species.json;public/art/fish/bluetangb-front.webp;public/art/fish/bluetangb-top.webp;public/art/fish/bluetangb.webp;public/art/fish/bluetangc-front.webp;public/art/fish/bluetangc-top.webp;
+C:/Users/nreed/Glass Box/.claude/worktrees/eager-sammet-0d5c10	claude/optimistic-varahamihira-65a307	e4dc3258	2026-11-30	Merge commit 'f7fbe4d7' into c27-clk	11	0	0	yes	2	research/screens/R88/speeds.txt;src/behavior/clip.ts;src/behavior/crawlSim.ts;src/behavior/tailSim.ts;src/render/cling.ts;src/render/roam.ts;src/render/swim.ts;src/scene/swimTypes.ts;
+C:/Users/nreed/Glass Box/.claude/worktrees/ecstatic-dirac-2c45e9	claude/pf1-frame-rate-bd6c54	950f9977	2026-11-29	HANDOFF.md: PF1 state (fix 1 merged, fish LOD and plant LOD parked, ra	0	3	3	yes	0	;
+C:/Users/nreed/Glass Box/.claude/worktrees/elastic-neumann-c3ac36	rr3-testfix	2b001c8a	2026-11-29	test: woodGrain expects satin texture with roomtex on (RR3), plain wit	0	0	0	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/exciting-engelbart-800558	claude/exciting-engelbart-800558	74a095f9	2026-11-24	Onboarding checklist: a species with a build-B photo model points at i	1	4	4	no	-	research/screens/R88/speeds.txt;
+C:/Users/nreed/Glass Box/.claude/worktrees/fervent-agnesi-dabc03	claude/fervent-agnesi-dabc03	3d2c79ca	2026-11-25	R147 f1 paused: species first, colour forms after (Nathan 2026-11-25);	82	8	8	no	-	src/data/formLooks.json;src/data/species.json;public/art/fish/angelalbino-fin.webp;public/art/fish/angelalbino-finop.webp;public/art/fish/angelalbino-front.webp;public/art/fish/angelalbino-op.webp;public/art/fish/angelalbino-top.webp;public/art/fish/angelalbino.webp;
+C:/Users/nreed/Glass Box/.claude/worktrees/friendly-goldwasser-c920d5	claude/sharp-hopper-977abe	6c178745	2026-11-28	R209: one-tap Show button beside View (Animals / Plants / Hardscape / 	0	0	0	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/friendly-murdock-a653b1	claude/friendly-murdock-a653b1	b0673b8e	2026-11-27	SP2 / R194: Pour substrate brush (Nathan 11-27: pour substrate as in A	0	0	0	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/frosty-shamir-a52ed6	claude/frosty-shamir-a52ed6	0bff89db	2026-11-28	R202 fix: the model-versions dev plugin accepts v0 placeholder records	0	0	0	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/glbfish-e5	claude/glbfish-e5	f2314585	2026-11-24	species.json: panda cory aspect after the fin-class rebuild	6	8	4	no	-	public/art/fish/oscar.webp;src/data/fishart/oscar.anatomy.json;src/data/species.json;public/art/fish/oscar-fin.webp;public/art/fish/oscar-front.webp;public/art/fish/oscar-top.webp;
+C:/Users/nreed/Glass Box/.claude/worktrees/heuristic-jang-922297	claude/heuristic-jang-922297	8703e872	2026-11-18	BG2 R126: tank tiles for the 4 painted backgrounds, re-shot photo tile	2	5	0	yes	0	scratch/bg2-tiles-sheet.jpg;scratch/vt1/;
+C:/Users/nreed/Glass Box/.claude/worktrees/infallible-cohen-9cd3d6	claude/infallible-robinson-2d7f7a	0ced4529	2026-11-29	R221 kuhli: undulation only while moving; sifting and resting keep the	0	0	0	yes	0	;
+C:/Users/nreed/Glass Box/.claude/worktrees/intelligent-dewdney-013d5e	claude/bh-clips-031ac7	bfc73009	2026-11-30	Merge origin/main into BH-A1: shared clip player and UNBURY on top of 	0	0	0	yes	0	;
+C:/Users/nreed/Glass Box/.claude/worktrees/intelligent-murdock-cb0166	claude/keen-borg-327024	d606e108	2026-11-28	R204 (SO3): soldSex record for bicolorblenny (unsexed; it is now a pai	0	0	0	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/intelligent-pike-038994	claude/intelligent-pike-038994	aa2d766f	2026-11-24	species.json: aspects for 16 b6 fish after the fin-class rebuild	0	13	9	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/jovial-shaw-5dbeca	claude/intelligent-fermi-87b26c	dc00aa41	2026-11-29	GZ1: a clinger (bristlenose, oto, hillstream) placed on hardscape is s	1	0	0	yes	0	research/screens/R88/speeds.txt;
+C:/Users/nreed/Glass Box/.claude/worktrees/keen-ishizaka-9c2763	claude/pm1-gear-photo-models	dff957b1	2026-11-17	PM1: taller full-length hood ridge (Aqueon 58 mm, Marineland 42 mm), l	1	2	1	no	-	scratch/pm1/;
+C:/Users/nreed/Glass Box/.claude/worktrees/kind-bhabha-8b2f38	claude/ocellaris-b7-fix	61fd03b7	2026-11-26	Fin-opacity photo check for 23 live fish: classes, per-fin overrides, 	38	4	4	yes	0	public/art/fish/balasharkb-finop.webp;public/art/fish/balasharkb-op.webp;public/art/fish/bristlenoseb-finop.webp;public/art/fish/bristlenoseb-op.webp;public/art/fish/chromisb-finop.webp;public/art/fish/chromisb-op.webp;public/art/fish/clownkillib-finop.webp;public/art/fish/clownkillib-op.webp;
+C:/Users/nreed/Glass Box/.claude/worktrees/musing-mestorf-e87571	claude/pg1-light-layout	8e0cb91e	2026-11-15	R87: light layout controls in the new Lighting group (fixture, lamp, c	1	1	0	no	-	scripts/pg1-shots.mjs;
+C:/Users/nreed/Glass Box/.claude/worktrees/nice-pasteur-6d85dc	claude/bd2	49dcadcf	2026-11-13	BD2: river-stone repro shots before/after, berm numbers	1	2	0	yes	0	test/bd2.test.ts;
+C:/Users/nreed/Glass Box/.claude/worktrees/objective-curran-465fe5	claude/objective-curran-465fe5	3b7e63c0	2026-11-14	SC: proof shots (link, Kind, edge labels, Owned pill, Animals, Copies,	4	16	7	no	-	research/screens/SC/08-dropped-in-the-tank.jpg;research/screens/SC/08a-dragging-a-species.jpg;research/screens/SC/12-equipment-submenu-without-catalogue.jpg;research/screens/SC/facts.json;
+C:/Users/nreed/Glass Box/.claude/worktrees/peaceful-lehmann-dcdd7e	claude/peaceful-lehmann-dcdd7e	9fa01c42	2026-11-17	VT1: Tank workspace 'Sits on' (Floor / Stand / My own furniture) and '	1	1	0	no	-	scratch/vt1/;
+C:/Users/nreed/Glass Box/.claude/worktrees/pg1-plant-fit-gate-ee3677	claude/pg1-plant-fit-gate-ee3677	9cedf95a	2026-11-30	PG1 unit 4: the starter-set generator reads the plants-menu fit gate (	0	0	0	yes	0	;
+C:/Users/nreed/Glass Box/.claude/worktrees/practical-poitras-32d8f5	claude/practical-poitras-32d8f5	f7607ec7	2026-11-17	TP1 (R109): tank picker filters, sort, phone sheet, baked per-look tan	1	27	1	no	-	scratch/tp1/;
+C:/Users/nreed/Glass Box/.claude/worktrees/price-sweep-2026-11-02	price-sweep-2026-11-02	b2c4fcb7	2026-11-02	Price sweep 2026-11-02: 61 price changes, 11 sales, 6 sales ended, 21 	3	1	0	no	-	research/price-sweep/2026-11-02/browser-queue.json;research/price-sweep/2026-11-02/browser-results.json;research/price-sweep/2026-11-02/results.json;
+C:/Users/nreed/Glass Box/.claude/worktrees/price-sweep-2026-11-23	price-sweep-2026-11-23	477d7083	2026-11-23	Price sweep 2026-11-23: 145 price changes, 3 sales, 0 sales ended, 19 	4	1	0	no	-	research/price-sweep/2026-11-23/browser-queue.json;research/price-sweep/2026-11-23/browser-results.json;research/price-sweep/2026-11-23/petco-products.json;research/price-sweep/2026-11-23/results.json;
+C:/Users/nreed/Glass Box/.claude/worktrees/price-sweep-2026-11-30	price-sweep-2026-11-30	364fdfff	2026-11-30	Price sweep 2026-11-30: 44 price changes, 0 sales, 3 sales ended, 21 d	0	0	0	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/priceless-gould-cdc715	claude/r96b-stand-looks	0b9a3665	2026-11-16	R96b: looks, models, tiles and compare images for the 9 PL1 round-2 st	35	19	0	no	-	scratch/base.json;scratch/c4_0.jpg;scratch/c4_1.jpg;scratch/c4_2.jpg;scratch/c4_3.jpg;scratch/c4_4.jpg;scratch/c4_5.jpg;scratch/c4_6.jpg;
+C:/Users/nreed/Glass Box/.claude/worktrees/px	px2	34ece2ff	2026-10-21	HANDOFF: chat PX section	1	0	0	no	-	side-session-notes/;
+C:/Users/nreed/Glass Box/.claude/worktrees/quirky-wing-ad3c87	fish-fixes-pre-b7	24c5d1d6	2026-11-26	Pre-b7 live fish fixes: platy hue (sat 0.55), gourami/dwarf/three-spot	0	1	1	yes	0	;
+C:/Users/nreed/Glass Box/.claude/worktrees/quizzical-gould-fcc4eb	claude/quizzical-gould-fcc4eb	9f177d26	2026-11-28	R202 (SO2): known-large sizes for snowflake moray and naso tang; merge	1	0	0	yes	0	research/hv-pair-severity.md;
+C:/Users/nreed/Glass Box/.claude/worktrees/rf	rf	27328ec8	2026-10-22	RF: benchmark after 3b	1	0	0	no	-	shots-rf/;
+C:/Users/nreed/Glass Box/.claude/worktrees/s165	s165	02cc7f52	2026-10-21	Merge remote-tracking branch 'origin/main' into s165	1	0	0	no	-	research/q2-shallow-tray.svg;
+C:/Users/nreed/Glass Box/.claude/worktrees/s228	s228	47ec78f3	2026-10-26	Outgrows (S228): S227's notes: maturity-driven social limits as an ope	0	4	1	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/sb2	sb2	9e9eb4cf	2026-10-21	Source combining: script, weights table, combined.md for review (nothi	0	1	1	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/sf	s222	dff3c6a5	2026-10-27	Preserve uncommitted launch.json change	0	2	1	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/strange-thompson-bb4e9b	claude/fish-lesson-ratchet	16c1123e	2026-11-26	Lesson ratchet: registry of build-time fish fixes (research/fish-sheet	0	0	0	yes	0	;
+C:/Users/nreed/Glass Box/.claude/worktrees/su	su	21b318d3	2026-10-27	Preserve untracked test probes	0	1	1	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/unruffled-pike-9ae74f	claude/unruffled-pike-9ae74f	ab70f491	2026-11-28	fishLive: snowflakemoray goes live with snowflakemorayb (Nathan approv	1	0	0	yes	245	research/fish-specs/lionfishb.json;
+C:/Users/nreed/Glass Box/.claude/worktrees/vf2b-base	HEAD	43bb30cc	2026-11-27	VF2-B S4: water surface mirror on by default (Nathan 2026-11-27: "Yes,	0	3	3	no	-	;
+C:/Users/nreed/Glass Box/.claude/worktrees/wizardly-euler-ffdafa	claude/r212-fix-ui	72eefbb2	2026-11-29	R212 fix: pileNew / pileAdd are looked up inside #libHard (they are bu	1	0	0	yes	0	src/render/items.ts;
+C:/Users/nreed/Glass Box/.claude/worktrees/wonderful-benz-07dd5e	gs4-fail-view	63297dba	2026-11-16	GS4 follow-up: paint Where it fails on the 3D glass in the custom tank	1	6	1	no	-	research/screens/R88/speeds.txt;
+C:/Users/nreed/Glass Box/.claude/worktrees/youthful-williamson-3905de	claude/youthful-williamson-3905de	975f63ff	2026-11-12	DQ9: Guided / Sandbox rules switch: brief.project.rules, header toggle	1	1	1	no	-	dq9-toggle.jpg;
+C:/Users/nreed/Glass-Box-alphafix	MISSING
+C:/Users/nreed/Glass-Box-android	android	6c58293a	2026-10-14	Lanes: W paused after step 3	1	0	0	no	-	android/app/src/main/res/xml/shortcuts.xml;
+C:/Users/nreed/Glass-Box-anoles	MISSING
+C:/Users/nreed/Glass-Box-approve5	MISSING
+C:/Users/nreed/Glass-Box-aqids	MISSING
+C:/Users/nreed/Glass-Box-audit3d	MISSING
+C:/Users/nreed/Glass-Box-b7	MISSING
+C:/Users/nreed/Glass-Box-b8merge	b8-merge	a72eb8d0	2026-11-26	Approve discus (c), swordtail, betta, black skirt tetra and royal gram	1	0	0	no	-	src/data/fishLive.json;
+C:/Users/nreed/Glass-Box-base	MISSING
+C:/Users/nreed/Glass-Box-bd1	bd1-backdrops	070b8f51	2026-11-28	BD1 (R199): 3D backgrounds drawn at ~1 mm and lit by the scene light (	6	0	0	no	-	research/screens/BD1/after/;research/screens/BD1/before/;research/screens/BD1/checks/;research/screens/BD1/strips-front.png;research/screens/BD1/v1/;research/screens/BD1/v2/;
+C:/Users/nreed/Glass-Box-bench	MISSING
+C:/Users/nreed/Glass-Box-bichir-pec	MISSING
+C:/Users/nreed/Glass-Box-bis	MISSING
+C:/Users/nreed/Glass-Box-bowl	MISSING
+C:/Users/nreed/Glass-Box-brmain	MISSING
+C:/Users/nreed/Glass-Box-bs	MISSING
+C:/Users/nreed/Glass-Box-c26	MISSING
+C:/Users/nreed/Glass-Box-c26b	HEAD	9b38df59	2026-11-19	Fish painter experiment D (foxface only): foxface from measured JSON; 	1	0	0	no	-	research/calib/tables/v4-notes.json;
+C:/Users/nreed/Glass-Box-capfix	MISSING
+C:/Users/nreed/Glass-Box-chk	MISSING
+C:/Users/nreed/Glass-Box-coord	HEAD	26dc89b1	2026-11-28	Review page: always load the build-B fish loaders, so Record no longer	129	0	0	no	-	prompts/lane-BG1-discover-orbit.md;prompts/lane-SD1-substrate-depth.md;prompts/lane-SV1-split-overlays.md;public/model-sheets/afrab.jpg;public/model-sheets/angelb.jpg;public/model-sheets/auratusb.jpg;public/model-sheets/balashark.jpg;public/model-sheets/balasharkb.jpg;
+C:/Users/nreed/Glass-Box-depthtest	MISSING
+C:/Users/nreed/Glass-Box-dragplace	MISSING
+C:/Users/nreed/Glass-Box-enclosure	enclosure	25edb208	2026-10-19	Merge remote-tracking branch 'origin/main' into enclosure	0	2	1	no	-	;
+C:/Users/nreed/Glass-Box-expectedcost	MISSING
+C:/Users/nreed/Glass-Box-fable	c27-vt	f84cff97	2026-11-29	Merge RR4 sheen (8c88d351, fx sheen OFF until Nathan's yes): fx/fxPref	1	0	0	no	-	research/screens/R88/speeds.txt;
+C:/Users/nreed/Glass-Box-fd	fd-front-door	96b8986e	2026-11-27	FD: anchor baseline re-recorded on main's new one; only the 10 planted	1	0	0	no	-	research/fd/shots2/;
+C:/Users/nreed/Glass-Box-fg1	MISSING
+C:/Users/nreed/Glass-Box-fishbefore	MISSING
+C:/Users/nreed/Glass-Box-fishmerge	fish-merge-45	16788f0a	2026-11-26	fish-gate-test: fix escaped newline from the merge	351	9	6	no	-	public/art/fish/angelb-fin.webp;public/art/fish/angelb-finop.webp;public/art/fish/angelb-front.webp;public/art/fish/angelb-op.webp;public/art/fish/angelb-top.webp;public/art/fish/angelb.webp;public/art/fish/banggaib-fin.webp;public/art/fish/banggaib-finop.webp;
+C:/Users/nreed/Glass-Box-hcbase	MISSING
+C:/Users/nreed/Glass-Box-heightcurve	MISSING
+C:/Users/nreed/Glass-Box-hs-relief	hs-relief	208772ca	2026-11-30	HS2 (R213): Malaysian crown gets 5-7 buttress roots (short, thick, tap	2	0	0	no	-	research/screens/HS2/HS2-before-after.jpg;research/screens/HS2/ba/;
+C:/Users/nreed/Glass-Box-hv-base	MISSING
+C:/Users/nreed/Glass-Box-hvchk	MISSING
+C:/Users/nreed/Glass-Box-kitlight	MISSING
+C:/Users/nreed/Glass-Box-leftovers	MISSING
+C:/Users/nreed/Glass-Box-mincomfort	min-comfort-reason	de413713	2026-10-22	Tank minimum: a yellow bar says why in a yellow line	0	1	1	no	-	;
+C:/Users/nreed/Glass-Box-p1groups	MISSING
+C:/Users/nreed/Glass-Box-p2btankfit	MISSING
+C:/Users/nreed/Glass-Box-p3fullness	MISSING
+C:/Users/nreed/Glass-Box-p4artplants	MISSING
+C:/Users/nreed/Glass-Box-p5stocking	MISSING
+C:/Users/nreed/Glass-Box-p6abuilds	MISSING
+C:/Users/nreed/Glass-Box-pencil	MISSING
+C:/Users/nreed/Glass-Box-python	python	d7fc45da	2026-10-16	Merge origin/main into python (tarantula hooks kept beside the snake's	1	0	0	no	-	snake-lab.html;
+C:/Users/nreed/Glass-Box-r194	MISSING
+C:/Users/nreed/Glass-Box-ramp	MISSING
+C:/Users/nreed/Glass-Box-size	MISSING
+C:/Users/nreed/Glass-Box-spider	spider	14afb3c1	2026-10-16	Merge remote-tracking branch 'origin/main' into spider	1	0	0	no	-	spider-lab.html;
+C:/Users/nreed/Glass-Box-stocking	MISSING
+C:/Users/nreed/Glass-Box-tailfold	MISSING
+C:/Users/nreed/Glass-Box-tank-sizes	MISSING
+C:/Users/nreed/Glass-Box-tarantula	tarantula	e381bd64	2026-10-16	Merge remote-tracking branch 'origin/main' into tarantula	1	0	0	no	-	tarantula-lab.html;
+C:/Users/nreed/Glass-Box-tb	MISSING
+C:/Users/nreed/Glass-Box-techgear	MISSING
+C:/Users/nreed/Glass-Box-techmenu	MISSING
+C:/Users/nreed/Glass-Box-testfix	MISSING
+C:/Users/nreed/Glass-Box-tprevfix	MISSING
+C:/Users/nreed/Glass-Box-units	MISSING
+C:/Users/nreed/Glass-Box-vf-a	vf-a-shader	5f650a4e	2026-11-12	VF1: room surfaces stay out of the tone curve (the tank's warm glow on	6	2	2	no	-	scripts/vf-shots.mjs;src/render/fx.ts;src/render/lighting.ts;src/render/viewer.ts;research/visual/vf5/;src/render/caustics.ts;
+C:/Users/nreed/Glass-Box-vf-a-dist-vf0	MISSING
+C:/Users/nreed/Glass-Box-vf-b	MISSING
+C:/Users/nreed/Glass-Box-vf-c	MISSING
+C:/Users/nreed/Glass-Box-vf5	MISSING
+C:/Users/nreed/Glass-Box-vf7	MISSING
+C:/Users/nreed/Glass-Box-wizard	MISSING
+C:/Users/nreed/gb-envtemp	MISSING
+C:/Users/nreed/gb-envtemp2	MISSING
+C:/Users/nreed/gb-envtemp3	MISSING
+C:/Users/nreed/gb-fullness90	MISSING
+C:/Users/nreed/gb-gv1	gv1-guided-shell	c2fa64ef	2026-10-30	Guided stepper steps 1-4: kind and start-from picture cards with art s	0	1	1	no	-	;
+C:/Users/nreed/gb-gv2	MISSING
+C:/Users/nreed/gb-gv5	gv5-look-after-stocking	44a10f00	2026-10-30	GV5: a look for this tank: scapes of the stocked tank with plant, ligh	0	1	1	no	-	;
+C:/Users/nreed/gb-head	MISSING
+C:/Users/nreed/gb-lenaudit	MISSING
+C:/Users/nreed/gb-lenbase	MISSING
