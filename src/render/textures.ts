@@ -86,10 +86,20 @@ export const pairedFinOpacity = (art: string, f: PairedFin, box: { u0: number; v
     const ctx = c.getContext('2d')!, k = R / op.fin.width, X = (u: number) => (u - box.u0) * R, Y = (v: number) => (v - box.v0) * R;
     ctx.fillStyle = 'rgb(191,191,191)'; ctx.fillRect(0, 0, c.width, c.height);
     ctx.save(); ctx.beginPath(); f.pts.forEach((q, i) => i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))); ctx.closePath(); ctx.clip();
-    ctx.drawImage(op.fin, -box.u0 * R, -box.v0 * R - op.fin.height * k / 2, R, op.fin.height * k); ctx.restore();
+    ctx.drawImage(op.fin, -box.u0 * R, -box.v0 * R - op.fin.height * k / 2, R, op.fin.height * k);
+    if (f.fill) { ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = 'rgb(200,200,200)'; ctx.fillRect(0, 0, c.width, c.height); }   // widened feeler: the strip added round the sheet's thread is opaque-ish
+    ctx.restore();
     return dataTexture(c);
   });
 };
+/** Paints the transparent pixels inside a widened thread fin's polygon with the mean colour of its opaque pixels. */
+function fillThread(c: HTMLCanvasElement, poly: [number, number][]) {
+  const ctx = c.getContext('2d')!, d = ctx.getImageData(0, 0, c.width, c.height).data; let r = 0, g = 0, b = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+  if (n < 8) return;
+  ctx.save(); ctx.beginPath(); poly.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.clip();
+  ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = `rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)})`; ctx.fillRect(0, 0, c.width, c.height); ctx.restore();
+}
 export const pairedFinTexture = (art: string, f: PairedFin, box: { u0: number; v0: number; w: number; h: number }, edge: EdgeMode) =>
   cached(`fin:${art}:${f.kind}:${edge}`, () => {
     const R = 1024, c = document.createElement('canvas'); c.width = Math.ceil(box.w * R); c.height = Math.ceil(box.h * R);
@@ -99,6 +109,7 @@ export const pairedFinTexture = (art: string, f: PairedFin, box: { u0: number; v
       const k = R / ph.img.width, X = (u: number) => (u - box.u0) * R, Y = (v: number) => (v - box.v0) * R;
       ctx.save(); ctx.beginPath(); f.pts.forEach((q, i) => i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))); ctx.closePath(); ctx.clip();
       ctx.drawImage(ph.img, -box.u0 * R, -box.v0 * R - ph.img.height * k / 2, R, ph.img.height * k); ctx.restore();
+      if (f.fill) fillThread(c, f.pts.map(q => [X(q[0]), Y(q[1])] as [number, number]));   // feelers widened by photofish.ts: the added strip takes the thread's colour
       if (!FIN_OPACITY[art]) membrane(c, f.pts.map(q => [X(q[0]), Y(q[1])] as [number, number])); // with an opacity map the alpha stays coverage
       return finish(c);
     }

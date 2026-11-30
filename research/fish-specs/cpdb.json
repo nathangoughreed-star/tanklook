@@ -342,5 +342,6 @@
    "preset": "clear"
   }
  },
- "fin_opacity_source": "family table: Cyprinidae (3 photo-checked, 67% agree); not photo-checked for this species"
+ "fin_opacity_source": "family table: Cyprinidae (3 photo-checked, 67% agree); not photo-checked for this species",
+ "fin_tone": true
 }

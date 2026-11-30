@@ -339,8 +339,18 @@
   20.7
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "dorsal": {
+   "preset": "pigmented"
+  },
+  "anal": {
+   "preset": "pigmented"
+  }
  },
  "sat": 0.76,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, pectoral clear, dorsal pigmented, anal pigmented (photo check): 2026-11-26; Epiplatys_annulatus.JPG, Ringelhechtling_-Epiplatys_annulatus.jpg, Epiplaty_annulatus.jpg; caudal faint background, pectoral clear, dorsal and anal dark-striped (soft photos)"
 }

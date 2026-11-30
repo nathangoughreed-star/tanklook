@@ -77,9 +77,9 @@
     18.666,
     18.378,
     17.657,
-    16.648,
-    15.64,
-    14.487,
+    17.96,
+    16.82,
+    15.26,
     12.53,
     11.25,
     9.77,
@@ -111,8 +111,8 @@
     13.04,
     13.33,
     13.33,
-    12.729,
-    12.729,
+    13.56,
+    13.33,
     12.18,
     11.6,
     10.97,
@@ -310,7 +310,8 @@
    },
    "pelvicOrPectoral": null,
    "caudal": {
-    "type": "round",
+    "type": "forked",
+    "notchFrac": 0.417,
     "tipUPctSL": -24.21,
     "outline": [
      [
@@ -701,7 +702,7 @@
     "pupilFrac": 0.436,
     "proj": {
      "fk": 862.0,
-     "y0": 0.0215
+     "y0": 0.0206
     },
     "thickx": 0.876,
     "noTail": false,
@@ -767,9 +768,19 @@
       261.0
      ]
     ],
-    "ver": "8e520d3a"
+    "ver": "04a8a693"
    },
-   "fit": "{'thick': 0.72, 'pedT': 0.3, 'rmsPctSL': 1.36, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.72, 'pedT': 0.3, 'rmsPctSL': 1.36, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-29",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass",
+     "cutout-colour-bleed",
+     "sheet-fix"
+    ]
+   }
   }
  },
  "reliability": {

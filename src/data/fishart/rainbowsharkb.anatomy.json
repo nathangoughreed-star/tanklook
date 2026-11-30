@@ -76,9 +76,9 @@
     11.94,
     12.64,
     13.069,
-    12.671,
-    11.875,
-    11.08,
+    12.94,
+    12.6,
+    12.04,
     10.284,
     8.42,
     7.42,
@@ -111,8 +111,8 @@
     11.41,
     11.41,
     11.41,
-    11.212,
-    11.212,
+    11.8,
+    11.54,
     9.81,
     9.02,
     8.4,
@@ -308,6 +308,7 @@
    },
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -22.81,
     "outline": [
      [
@@ -425,44 +426,44 @@
     100
    ],
    "halfWidthPctSL": [
-    1.04,
-    2.15,
-    2.96,
-    3.47,
-    3.81,
-    4.27,
-    4.64,
-    5.01,
-    5.33,
-    5.7,
-    6.35,
-    7.41,
-    7.77,
-    8.57,
-    8.71,
-    8.85,
-    9.0,
-    9.14,
-    9.28,
+    1.17,
+    2.23,
+    3.01,
+    3.5,
+    3.87,
+    4.31,
+    4.68,
+    5.05,
+    5.4,
+    5.77,
+    6.55,
+    7.47,
+    7.8,
+    8.62,
+    8.76,
+    8.9,
+    9.03,
+    9.17,
+    9.31,
     9.15,
     8.89,
-    8.44,
-    8.208,
-    7.547,
-    6.557,
-    5.39,
-    4.223,
-    3.233,
-    2.165,
-    1.595,
-    1.289,
-    1.17
+    8.49,
+    8.216,
+    7.434,
+    6.265,
+    4.885,
+    3.505,
+    2.336,
+    1.308,
+    0.908,
+    0.713,
+    0.64
    ],
    "source": "top panel of the generated sheet, blue-share mask (thr 0.60); the narrower side of the centre line",
    "fit": {
-    "thick": 0.92,
+    "thick": 0.93,
     "pedT": 0.3,
-    "rmsPctSL": 0.43,
+    "rmsPctSL": 0.44,
     "note": "least-squares fit of fish3d sections() half-thickness to the top-view half-width"
    }
   },
@@ -698,9 +699,9 @@
     "pupilFrac": 0.399,
     "proj": {
      "fk": 926.0,
-     "y0": 0.0068
+     "y0": 0.0052
     },
-    "thickx": 0.673,
+    "thickx": 0.671,
     "noTail": false,
     "measuredWidth": true,
     "aspect": 0.445,
@@ -760,9 +761,19 @@
       258.0
      ]
     ],
-    "ver": "8d71f9be"
+    "ver": "defafa25"
    },
-   "fit": "{'thick': 0.92, 'pedT': 0.3, 'rmsPctSL': 0.43, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.93, 'pedT': 0.3, 'rmsPctSL': 0.44, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-29",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass",
+     "cutout-colour-bleed",
+     "sheet-fix"
+    ]
+   }
   }
  },
  "reliability": {

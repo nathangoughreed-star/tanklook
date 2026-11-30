@@ -354,7 +354,7 @@
    ]
   ]
  },
- "sat": 0.83,
+ "sat": 0.93,
  "sat_auto": true,
  "fin_opacity": {
   "preset": "translucent",
@@ -373,5 +373,31 @@
   0.45
  ],
  "eye_bulge": 0.6,
- "top_note": "Nathan 2026-11-25 top view: the sheet shows the flank stripes and the eyes from above; the top image now paints from normal.y 0.1 (default 0.45) and the eye domes bulge 0.6 r (default 0.38)"
+ "top_note": "Nathan 2026-11-25 top view: the sheet shows the flank stripes and the eyes from above; the top image now paints from normal.y 0.1 (default 0.45) and the eye domes bulge 0.6 r (default 0.38)",
+ "sheet_fix": [
+  [
+   915,
+   188,
+   962,
+   225
+  ],
+  [
+   922,
+   692,
+   962,
+   716
+  ],
+  [
+   922,
+   742,
+   962,
+   764
+  ],
+  [
+   222,
+   1005,
+   330,
+   1062
+  ]
+ ]
 }

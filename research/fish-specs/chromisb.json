@@ -347,8 +347,18 @@
   19.3
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "clear"
+  },
+  "anal": {
+   "preset": "clear"
+  }
  },
  "sat": 0.74,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, pectoral clear, pelvic clear, anal clear (photo check): 2026-11-26; Blue-green_Chromis Kiribati iNaturalist 345755248, Chromis viridis and ternatensis 6133096674, Blue-green_puller.jpg; coral visible through fins, pectoral fully transparent"
 }

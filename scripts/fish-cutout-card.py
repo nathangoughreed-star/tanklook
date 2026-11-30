@@ -11,6 +11,18 @@ from PIL import Image
 def desat(a, f):   # --sat f: the app's lighting boosts fish saturation ~1.35x, so orange reads red; pre-desaturate the photo by f (0.72 for the flame angel)
     a = a.astype(float); l = (0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2])[..., None]
     return np.clip(l + (a - l) * f, 0, 255).astype(np.uint8)
+def tone_inv(a, pop=0.15, it=40):   # --tone-inv: the card that RENDERS as the sheet. Inverts the shader's whole colour chain (lighting.ts fish-card boost, then ACES blend of AQ_TONE) per pixel by damped fixed point,
+    # not just the boost: ACES pulls saturated orange toward red (CPD fins hue 16 -> 12 deg, b6 2026-11-24). Opt-in (spec fin_tone); light assumed neutral
+    M1 = np.array([[0.59719, 0.35458, 0.04823], [0.07600, 0.90834, 0.01566], [0.02840, 0.13383, 0.83777]]); M2 = np.array([[1.60475, -0.53108, -0.07367], [-0.10208, 1.10813, -0.00605], [-0.00327, -0.07276, 1.07602]])
+    W = np.array([0.2126, 0.7152, 0.0722]); lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    sr = lambda c: np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 0) ** (1 / 2.4) - 0.055)
+    def F(c):
+        L = lin(c); y = (L @ W)[..., None]; o = np.maximum(y + (L - y) * (1.35 + 0.35 * pop), 0) * (1 + 0.2 * pop)
+        t = (o / 0.6 * 0.877) @ M1.T; t = (t * (t + 0.0245786) - 0.000090537) / (t * (0.983729 * t + 0.4329510) + 0.238081); t = np.clip(t @ M2.T, 0, 1)
+        w = (0.35 + 0.65 * np.clip((o @ W)[..., None] / 0.18, 0, 1)); return sr(w * t + (1 - w) * np.minimum(o, 1))
+    t = a.astype(float) / 255; c = t.copy()
+    for _ in range(it): c = np.clip(c + 0.8 * (t - F(c)), 0, 1)
+    return np.clip(np.round(c * 255), 0, 255).astype(np.uint8)
 pos = [a for i, a in enumerate(sys.argv[1:]) if not a.startswith('--') and not (i > 0 and sys.argv[i].startswith('--'))]
 opt = {a: sys.argv[i + 2] for i, a in enumerate(sys.argv[1:-1]) if a.startswith('--')}
 src, js, out = pos
@@ -25,7 +37,8 @@ def desat_lin(a, f):   # --sat-lin: the same mix in LINEAR light, the exact inve
     c = a.astype(float) / 255; c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4); y = (c @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
     c = np.clip(y + (c - y) * f, 0, 1); c = np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
     return np.clip(np.round(c * 255), 0, 255).astype(np.uint8)
-if '--sat' in opt: a = (desat_lin if '--sat-lin' in sys.argv else desat)(a, float(opt['--sat']))
+if '--tone-inv' in opt: a = tone_inv(a)
+elif '--sat' in opt: a = (desat_lin if '--sat-lin' in sys.argv else desat)(a, float(opt['--sat']))
 k = im.width / J['source']['px'][0]
 sx, sy = [v * k for v in J['anatomy']['landmarks']['snoutPxOriginal']]
 TL = J['anatomy']['tlPx'] * k
@@ -49,11 +62,20 @@ if '--solid' in opt:   # --solid T (method row 45): the background is near-black
     else: fish = np.ones(a.shape[:2], bool)
     IN = int(opt.get('--solid-in', 3))   # keep the brightness ramp on a 3 px rim: at 1 px the near-black antialiased fin edges turned into black flecks (ram tail close-up)
     al = np.maximum(al, nd.binary_erosion(fish, iterations=IN).astype(float))
-rgba = Image.fromarray(np.dstack([a, (al * 255).astype(np.uint8)]), 'RGBA').rotate(J['method']['rotationDeg'], resample=Image.BICUBIC, center=(sx, sy))
+if True:   # colour bleed (ocellaris b7, Nathan 2026-11-26: every fin edge a ragged grey halo): the sheet's anti-aliased edge pixels are the fin
+    # colour mixed with the black background, and the brightness ramp keeps them at partial alpha, so a white fringe drew as a grey line. Every pixel
+    # that is not fully opaque takes the colour of its nearest opaque pixel (alpha untouched), so edges carry the fin's own colour.
+    from scipy import ndimage as nd_b
+    _soft = al < 0.98
+    if _soft.any() and (~_soft).any():
+        _ii = nd_b.distance_transform_edt(_soft, return_distances=False, return_indices=True)
+        a = np.where(_soft[..., None], a[_ii[0], _ii[1]], a)
+_rot = lambda i: i.rotate(J['method']['rotationDeg'], resample=Image.BICUBIC, center=(sx, sy))
+rgb_i, al_i = _rot(Image.fromarray(a, 'RGB')), _rot(Image.fromarray((al * 255).astype(np.uint8), 'L'))   # colour and coverage resized apart: an RGBA resize premultiplies and zeroes the colour under alpha 0, which the bleed (above) put there on purpose
 s = 1022 / TL; H = round(1024 * asp)
 card = Image.new('RGBA', (1024, H), (0, 0, 0, 0))
-big = rgba.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-card.paste(big, (round(1022 - sx * s), round(H / 2 - sy * s)), big)
+big = Image.merge('RGBA', (*rgb_i.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS).split(), al_i.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)))
+card.paste(big, (round(1022 - sx * s), round(H / 2 - sy * s)))   # no mask: a masked paste blended RGBA with the empty card, darkening every partly transparent edge pixel (rgb x alpha, alpha squared): the grey fin halo (ocellaris b7, 2026-11-26)
 if '--clip-head' in opt:   # --clip-head 30: head stations (0..30 % SL) have no free fins, so card pixels outside the measured body outline there are slivers the lofted body doesn't cover: remove them
     c = float(opt['--clip-head']); d = J['anatomy']['depthProfile']; SLc = 1022 / J['anatomy']['tlOverSl']
     c_a = np.asarray(card).copy()

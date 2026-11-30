@@ -72,12 +72,12 @@
     14.76,
     17.19,
     19.125,
-    19.676,
-    20.044,
-    20.228,
-    20.228,
-    19.86,
-    19.125,
+    20.69,
+    21.69,
+    22.24,
+    22.33,
+    21.98,
+    21.28,
     18.206,
     17.287,
     15.816,
@@ -107,11 +107,11 @@
     16.64,
     17.37,
     18.11,
-    17.985,
-    18.353,
-    18.721,
+    19.3,
+    19.8,
+    19.94,
     18.11,
-    18.169,
+    19.6,
     17.25,
     16.331,
     15.044,
@@ -358,127 +358,77 @@
     "note": "fin spines are dark/translucent: heights are lower bounds"
    },
    "anal": {
-    "baseStartPctSL": 56.07,
-    "baseEndPctSL": 103.68,
-    "maxHeightPctSL": 13.99,
+    "baseStartPctSL": 38.97,
+    "baseEndPctSL": 90.81,
+    "maxHeightPctSL": 7.72,
     "heightProfile": [
      [
-      103.68,
-      9.93
+      59.19,
+      7.35
      ],
      [
-      102.21,
-      12.67
+      57.72,
+      6.99
      ],
      [
-      100.74,
-      13.01
+      56.25,
+      7.72
      ],
      [
-      99.26,
-      13.36
+      54.78,
+      7.35
      ],
      [
-      97.79,
-      13.7
+      53.31,
+      6.99
      ],
      [
-      96.32,
-      13.65
+      51.84,
+      6.99
      ],
      [
-      94.85,
-      12.98
+      50.37,
+      4.04
      ],
      [
-      93.38,
-      11.95
+      48.9,
+      4.41
      ],
      [
-      91.91,
-      11.65
+      47.43,
+      4.04
      ],
      [
-      90.44,
-      10.91
+      45.96,
+      3.72
      ],
      [
-      88.97,
-      10.12
+      44.49,
+      3.51
      ],
      [
-      87.5,
-      9.71
+      43.01,
+      2.92
      ],
      [
-      86.03,
-      8.55
-     ],
-     [
-      84.56,
-      8.22
-     ],
-     [
-      83.09,
-      7.54
-     ],
-     [
-      81.62,
-      6.48
-     ],
-     [
-      80.15,
-      6.19
-     ],
-     [
-      78.68,
-      5.39
-     ],
-     [
-      77.21,
-      4.94
-     ],
-     [
-      75.74,
-      5.24
-     ],
-     [
-      74.26,
-      4.1
-     ],
-     [
-      72.79,
-      4.12
-     ],
-     [
-      71.32,
-      3.41
-     ],
-     [
-      69.85,
+      41.54,
       2.33
      ],
      [
-      68.38,
-      2.82
-     ],
-     [
-      66.91,
-      1.89
-     ],
-     [
-      65.44,
-      1.69
-     ],
-     [
-      63.97,
-      1.13
+      40.07,
+      1.74
      ]
     ]
    },
-   "pelvicOrPectoral": null,
+   "pelvicOrPectoral": {
+    "rootPctSL": 38.97,
+    "tipPctSL": 45.22,
+    "maxDropPctSL": 3.51,
+    "note": "any fin material under the belly in the head half; pelvic and pectoral are not separable in a side photo"
+   },
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -24.63,
     "outline": [
      [
@@ -616,9 +566,9 @@
    ],
    "source": "top panel of the generated sheet, blue-share mask (thr 0.60); the narrower side of the centre line",
    "fit": {
-    "thick": 0.72,
+    "thick": 0.74,
     "pedT": 0.3,
-    "rmsPctSL": 0.63,
+    "rmsPctSL": 0.65,
     "note": "least-squares fit of fish3d sections() half-thickness to the top-view half-width"
    }
   },
@@ -916,9 +866,19 @@
       211.0
      ]
     ],
-    "ver": "66922d06"
+    "ver": "dec3805c"
    },
-   "fit": "{'thick': 0.72, 'pedT': 0.3, 'rmsPctSL': 0.63, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.74, 'pedT': 0.3, 'rmsPctSL': 0.65, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-29",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass",
+     "cutout-colour-bleed",
+     "sheet-fix"
+    ]
+   }
   }
  },
  "reliability": {

@@ -119,35 +119,39 @@
    ],
    [
     662,
-    225
+    226
    ],
    [
-    650,
-    235
-   ],
-   [
-    640,
-    239
-   ],
-   [
-    628,
-    241
-   ],
-   [
-    612,
-    240
-   ],
-   [
-    602,
+    651,
     236
    ],
    [
-    593,
-    229
+    642,
+    242.5
+   ],
+   [
+    632,
+    245
+   ],
+   [
+    620,
+    245
+   ],
+   [
+    608,
+    241
+   ],
+   [
+    598,
+    235
+   ],
+   [
+    588,
+    225
    ],
    [
     581,
-    212
+    213
    ],
    [
     577,
@@ -162,32 +166,32 @@
     176
    ],
    [
-    581,
+    580,
     164
    ],
    [
-    589,
+    587,
     153
    ],
    [
-    596,
+    595,
     147
    ],
    [
-    603,
+    606,
+    144.5
+   ],
+   [
+    620,
     145
    ],
    [
-    616,
-    145
-   ],
-   [
-    630,
+    631,
     148
    ],
    [
-    640,
-    153
+    641,
+    154
    ],
    [
     656,
@@ -312,8 +316,8 @@
  "card_sheet": "C:/Users/nreed/fish-sheets/ocellaris-b7-gen/sheet3card.png",
  "dense": true,
  "eye_iris": [
-  "#6d4413",
-  "#58330d"
+  "#c4871c",
+  "#8c5c14"
  ],
  "eye_pupil": "#0b0a09",
  "eye_full": 23,
@@ -339,8 +343,31 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "solid",
+  "all": {
+   "membrane": [
+    1,
+    1
+   ],
+   "rays": [
+    1,
+    1
+   ]
+  }
  },
  "sat": 0.5,
- "sat_auto": true
+ "sat_auto": true,
+ "erase": [
+  [
+   471,
+   48,
+   509,
+   67
+  ]
+ ],
+ "front_ramp": [
+  0.2,
+  0.6
+ ],
+ "fin_opacity_source": "2026-11-26; Commons Amphiprion ocellaris and Stichodactylidae in aquarium 2020 16, 17, 23 .jpg (3 photos, subagent pilot); anemone and rock behind dorsal, pectoral and tail showed no through-view, fins opaque orange with black edging. Set all fins to opaque [1,1] (the solid preset's 0.75 edge turned the black rim grey)"
 }

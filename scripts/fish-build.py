@@ -27,6 +27,8 @@ def S(n):
 
 
 sheet = Image.open(spec['sheet']).convert('RGB')
+if spec.get('sheet_fix'):   # painted strokes to remove from every panel (danio barbels; scripts/fishfix.py, method row 66)
+    import fishfix; sheet, n_fix_ = fishfix.sheet_fix(sheet, spec['sheet_fix']); print('sheet_fix: %d px replaced' % n_fix_)
 sheet.save(os.path.join(work, 'sheet.png'))
 def find_bands(thr, gap):
     rows = np.nonzero((np.asarray(sheet).max(2) > thr).any(1))[0]
@@ -173,6 +175,7 @@ os.makedirs(shots, exist_ok=True)
 card = os.path.join(shots, ID + '-card.png')
 er = sum([['--erase', ','.join(map(str, e))] for e in spec.get('erase', [])], [])
 common = ['--aspect', asp, '--clip-head', spec.get('clip_head', 25), '--alo', alo, '--aw', aw, '--sat', sat]
+if spec.get('fin_tone'): common += ['--tone-inv', 1]
 if spec.get('sat_lin'): common += ['--sat-lin', 1]   # sat applied in linear light: keeps the hue (cutout-card desat_lin); opt-in, b6 2026-11-24
 if spec.get('solid', 5): common += ['--solid', spec.get('solid', 5)]   # opaque inside the fish silhouette (method row 45); 'solid': 0 = brightness alpha only
 if spec.get('solid', 5) and spec.get('solid_near'): common += ['--solid-near', spec['solid_near']]   # a black gap enclosed by fins deeper than 15 px from the background (goldfish: anal fin on the lower tail lobe, 18.4 px; method row 72) is background, not a dark mark
@@ -181,6 +184,7 @@ if spec.get('root_band', 1):   # pale band at the body / tail-fin join (scripts/
     import fishroot; print('root band: %d px darkened in side_full.png' % fishroot.smooth_root(side_card, LM['ped']))
 if spec.get('card_sheet'):   # the body card from a sheet whose panel 1 has the paired fins replaced by the finless flank (the 3D fins draw themselves); the fin card keeps them
     cs_ = Image.open(spec['card_sheet']).convert('RGB')
+    if spec.get('sheet_fix'): import fishfix; cs_, _ = fishfix.sheet_fix(cs_, spec['sheet_fix'])
     # flank holes (convict, 2026-11-24): where the finless flank replaced the pectoral, dark stripe pixels came out pure black, and the cutout
     # reads pure black as background: holes in the body texture. Pixels black on the card sheet but not on the fin sheet are filled from
     # their surroundings (harmonic fill: each pass, every hole pixel takes the mean of its filled neighbours)
@@ -223,9 +227,9 @@ run(S('fish-projcards.py'), proj_src, proj_src, at, os.path.join(shots, ID + '-p
 out = os.path.join(ROOT, 'public', 'art', 'fish')
 os.makedirs(out, exist_ok=True)
 for src, dst in ((card, ID), (os.path.join(shots, ID + '-proj-top.png'), ID + '-top'), (os.path.join(shots, ID + '-proj-front.png'), ID + '-front')):
-    Image.open(src).save(os.path.join(out, dst + '.webp'), quality=85)
+    Image.open(src).save(os.path.join(out, dst + '.webp'), quality=85, exact=True)   # exact: keep the colour under alpha 0 (the cutout's colour bleed)
 if er or spec.get('card_sheet'):
-    Image.open(fincard).save(os.path.join(out, ID + '-fin.webp'), quality=85)
+    Image.open(fincard).save(os.path.join(out, ID + '-fin.webp'), quality=85, exact=True)
 e = spec['eye']
 # front-layer registration (checklist row 29): fy0 = eye height above the axis minus the front eyes' offset above the front crop's centre row, in TL units.
 # The front eyes are found as the two darkest round blobs of similar height in the upper-middle of the front panel; fall back to the old default.

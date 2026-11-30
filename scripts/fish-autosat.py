@@ -12,39 +12,43 @@ Prints one summary line per pass and a final 'autosat:' line."""
 import sys, os, json, subprocess, colorsys, numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
+HUE_TOL = 8              # degrees: a mid-body hue further off than this is flagged (autosat moves saturation only)
 TOL = 0.06               # |render/sheet - 1| at or under this: leave sat alone
 LO, HI = 0.5, 1.3        # sat clamp
 
 
-def patch_sat(rgb, mask):
-    """Mean HSV saturation over the mid-body patch of a fish given its RGB array and boolean mask."""
+def patch_sat(rgb, mask, hue=False):
+    """Mean HSV saturation over the mid-body patch of a fish given its RGB array and boolean mask. hue=True: the saturation-weighted circular mean hue in degrees instead."""
     ys, xs = np.where(mask)
     x0, x1 = xs.min(), xs.max(); L = x1 - x0
     hsv = np.asarray(Image.fromarray(rgb).convert('HSV')).astype(float) / 255.0
-    vals = []
+    vals = []; hs_ = []; ws_ = []
     for x in range(int(x0 + 0.38 * L), int(x0 + 0.62 * L) + 1):
         col = np.where(mask[:, x])[0]
         if len(col) < 5: continue
         a, b = col.min(), col.max(); h = b - a
         sel = col[(col >= a + 0.3 * h) & (col <= b - 0.3 * h)]
         s, v = hsv[sel, x, 1], hsv[sel, x, 2]
-        vals.extend(s[v > 0.12])
+        vals.extend(s[v > 0.12]); hs_.extend(hsv[sel, x, 0][v > 0.12]); ws_.extend(s[v > 0.12])
+    if hue and vals:
+        ang = np.array(hs_) * 2 * np.pi; w = np.array(ws_) + 1e-6
+        return float(np.degrees(np.arctan2((w * np.sin(ang)).sum(), (w * np.cos(ang)).sum())) % 360)
     if not vals: raise SystemExit('autosat: empty mid-body patch')
     return float(np.mean(vals))
 
 
-def sheet_sat(sheet):
+def sheet_sat(sheet, hue=False):
     import fishsheet as fs
     a, M = fs.load(sheet); y0, y1 = fs.panel_bands(M)[0][:2]
     m = np.zeros_like(M, dtype=bool); m[y0:y1 + 1] = M[y0:y1 + 1]
-    return patch_sat(np.asarray(Image.open(sheet).convert('RGB')), m)
+    return patch_sat(np.asarray(Image.open(sheet).convert('RGB')), m, hue)
 
 
-def render_sat(png):
+def render_sat(png, hue=False):
     rgb = np.asarray(Image.open(png).convert('RGB')).astype(int)
     bg = np.median(np.concatenate([rgb[:8].reshape(-1, 3), rgb[-8:].reshape(-1, 3)]), 0)   # plain backdrop, top and bottom strips
     m = np.abs(rgb - bg).sum(2) > 40
-    return patch_sat(rgb.astype(np.uint8), m)
+    return patch_sat(rgb.astype(np.uint8), m, hue)
 
 
 def shoot(ID, tl, tag, url):
@@ -66,13 +70,14 @@ def main(argv):
     sp_rows = json.load(open(os.path.join(ROOT, 'src', 'data', 'species.json'), encoding='utf8'))['species']
     tl = next((s['tl'] for s in sp_rows if s['id'] == ID), None)
     if tl is None: raise SystemExit(f'autosat: {ID} is not in src/data/species.json')
-    target = sheet_sat(spec['sheet'])
+    target = sheet_sat(spec['sheet']); target_hue = sheet_sat(spec['sheet'], True)
     sat = float(spec.get('sat', 1.0)); ratio = None; prev = None
     if apply and 'sat' in spec and not spec.get('sat_auto') and '--force' not in argv:
         print(f'autosat: {ID} keeps its hand-set sat {sat:.2f} (pass --force to re-measure it)'); apply = False
     for p in range(passes + 1):
-        ratio = render_sat(shoot(ID, tl, f'autosat{p}', url)) / target
-        print(f'pass {p}: sat {sat:.2f}, mid-body saturation render/sheet {ratio:.2f}', flush=True)
+        png = shoot(ID, tl, f'autosat{p}', url); ratio = render_sat(png) / target
+        dh = (render_sat(png, True) - target_hue + 180) % 360 - 180   # hue is NOT touched by sat (platy 2026-11-26: render 9 deg redder than the orange sheet, sat 1.1 held)
+        print(f'pass {p}: sat {sat:.2f}, mid-body saturation render/sheet {ratio:.2f}, hue render - sheet {dh:+.0f} deg' + ('  HUE OFF: sat cannot fix it, set sat by hand or see PIPELINE step 8' if abs(dh) > HUE_TOL else ''), flush=True)
         if abs(ratio - 1) <= TOL or not apply or p == passes: break
         # sat does not scale the card's saturation one for one (tailspot: sat 0.78 lowered it only 15 %), so after the first pass
         # step along the measured line (secant) instead of dividing again

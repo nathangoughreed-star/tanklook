@@ -32,6 +32,23 @@ def last_mass(log):
     return (float(m[-1][0]), float(m[-1][1])) if m else None
 
 
+def mass_median(log):
+    """Median of the per-reference ratios in the last mass block (None when the log lists none)."""
+    ms = list(re.finditer(r'mass vs FishShapes: [\d.]+-[\d.]+x \(n (\d+)\)', log))
+    if not ms: return None
+    n = int(ms[-1].group(1)); head = log[:ms[-1].start()]
+    rs = [float(x) for x in re.findall(r'= ([\d.]+)x', head)][-n:]
+    if not rs: return None
+    rs.sort(); return rs[len(rs) // 2] if len(rs) % 2 else (rs[len(rs) // 2 - 1] + rs[len(rs) // 2]) / 2
+
+
+def widthscale(hw, thickx, fit=None):
+    """Mirror of widthScale() in src/art/photofish.ts (and fish-mass.py): per-station factor, drawn half-width -> 3D body half-width."""
+    if thickx >= 1 or fit == 'uniform': return [thickx] * len(hw)
+    c = thickx * max(hw); soft = [h / (1 + (h / c) ** 6) ** (1 / 6) for h in hw]; k = c / max(soft); im = hw.index(max(hw))
+    return [soft[i] * k / h if (h > 0 and i < im) else thickx for i, h in enumerate(hw)]
+
+
 def gate(folder, fid, legacy=False, root=ROOT):  # root: another checkout or scratch tree whose scripts built the fish
     """legacy=True (backtest of stored builds): the root-band step did not exist for 50 of the 81, so its absence is only soft.
     -> {'mode', 'pass', 'flags': [short strings], 'facts': {...}}. Never raises: a missing input is itself a flag."""
@@ -49,7 +66,12 @@ def gate(folder, fid, legacy=False, root=ROOT):  # root: another checkout or scr
     ms = last_mass(log)
     if ms:
         facts['mass'] = ms
-        if ms[0] < MASS_HARD_LO or ms[1] > MASS_HARD_HI: flags.append('mass %.2f-%.2fx' % ms)
+        med = mass_median(log); facts['massMedian'] = round(med, 2) if med else None
+        out = ms[0] < MASS_HARD_LO or ms[1] > MASS_HARD_HI
+        # one FishBase maximum-weight record against a typical-size model (cherry barb 1.80 g at 31.8 mm SL, neon 0.50 g) is a reference outlier, not a wrong model:
+        # hard only when the MEDIAN of the references is outside the band; an outlier with a median inside is a soft flag
+        if out and med is not None and MASS_HARD_LO <= med <= MASS_HARD_HI: soft.append('mass-outlier %.2f-%.2fx (median %.2f)' % (ms + (med,)))
+        elif out: flags.append('mass %.2f-%.2fx' % ms)
         elif ms[0] < MASS_LO or ms[1] > MASS_HI: soft.append('mass-soft %.2f-%.2fx' % ms)
     elif log: flags.append('no-mass-check')
     # 2 tail length
@@ -60,6 +82,10 @@ def gate(folder, fid, legacy=False, root=ROOT):  # root: another checkout or scr
     th = a.get('thickness') or {}; st, hw = th.get('stations'), th.get('halfWidthPctSL')
     if st and hw and len(st) == len(hw):
         i = min(range(len(st)), key=lambda k: abs(st[k] - 12)); ratio = hw[i] / max(hw)
+        facts['headMidDrawn'] = round(ratio, 2)
+        # the renderer applies photofish.ts widthScale() at load (1d87779d): when thickx < 1 the head is soft-capped at the real half-width, so judge the width that is DRAWN, not the sheet's
+        wf = widthscale(hw, r.get('thickx') or 1, spec.get('width_fit') or r.get('widthFit'))
+        ratio = hw[i] * wf[i] / max(h * f for h, f in zip(hw, wf))
         facts['headMid'] = round(ratio, 2)
         if ratio < HEAD_MID_MIN: flags.append('head/mid width %.2f' % ratio)
     # 4 pale tail-root band

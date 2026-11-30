@@ -358,5 +358,14 @@
  "body_clear": {
   "zones": {}
  },
- "body_clear_source": "solid (photo check): 2026-11-25; Commons: Paracheirodon axelrodi 2.jpg, Cardinal Paracheirodon axelrodi (1).jpg: red the full length, stripe and back opaque over gravel and plants; nothing shows through the body"
+ "body_clear_source": "solid (photo check): 2026-11-25; Commons: Paracheirodon axelrodi 2.jpg, Cardinal Paracheirodon axelrodi (1).jpg: red the full length, stripe and back opaque over gravel and plants; nothing shows through the body",
+ "fin_opacity": {
+  "preset": "clear",
+  "anal": {
+   "preset": "translucent"
+  }
+ },
+ "fin_opacity_source": "clear, anal translucent (photo check): 2026-11-26; Commons media search 'Paracheirodon axelrodi' (58 results, first 9 viewed): dorsal, caudal and pectoral hyaline, plants and gravel show straight through in planted-tank photos; anal fin faintly red-tinged at the base, otherwise clear",
+ "sat": 1.3,
+ "sat_auto": true
 }
