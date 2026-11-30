@@ -59,10 +59,12 @@ function Sheet({ p }: { p: Paper }) {
     <>
       <h1>{p.title}</h1><p class="pp-sub">{p.sub}</p>
       {p.notChosen ? <p class="pp-notchosen" data-notchosen><b>{p.notChosen}.</b> This page and its prices leave {p.notChosen.includes(' and ') ? 'them' : 'it'} out.</p> : null}
+      {p.incomplete ? <p class="pp-notchosen" data-incomplete><b>{p.incomplete}.</b> The total below counts only what is on the list.</p> : null}
       {p.empty ? <p class="pp-none">Nothing is ticked: tick a part on the left to put it on the page.</p> : null}
       {p.kind === 'shopping' ? <>
         {p.shot ? <figure class="pp-shot"><img src={p.shot} alt="The tank from the front" /></figure> : null}
         {p.groups.map(g => <Lines g={g} prices={p.prices} />)}
+        {p.basics.length ? <section class="pp-sec" data-basics><h2><span>Not chosen yet (not in the total)</span></h2>{p.basics.map(b => <div class="pp-row"><span class="q"></span><span class="n">{b.label}</span><span class="nt">{b.why}</span>{p.prices ? <span class="p">{b.usd ? `about ${usd(b.usd)}` : ''}</span> : null}</div>)}</section> : null}
         {p.owned ? (p.owned.lines.length ? <Lines g={p.owned} prices={p.prices} /> : <section class="pp-sec"><h2><span>Already owned</span></h2><p class="pp-none">None marked.</p></section>) : null}
         {p.where ? <section class="pp-sec"><h2><span>Where to buy</span></h2>{p.where.length ? p.where.map(w => <p class="pp-where">{w}</p>) : <p class="pp-none">No sales tracked for these items right now.</p>}</section> : null}
         {p.totals ? <div class="pp-tot"><div><span>To buy</span><b>{p.totals.toBuy}</b></div><div class="dim"><span>Already owned (not counted)</span><span>{p.totals.ownedCount}</span></div><div class="dim"><span>Monthly upkeep</span><span>{p.totals.monthly}</span></div>{p.totals.spread ? <p class="pp-note">{p.totals.spread}</p> : null}</div> : null}

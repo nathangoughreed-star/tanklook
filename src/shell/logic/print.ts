@@ -7,6 +7,7 @@ import { reportOf, reportHtml, REPORT_PARTS } from '../../ui/report';
 import { buildSheet, sheetCsv, sheetText, type Sheet } from '../../scene/setupsheet';
 import { planOf } from '../../scene/plan';
 import { lifeSupportOf, notChosenLine } from '../../scene/lifeSupport';
+import { basicsOf, incompleteLine, type Basic } from '../../scene/basics';
 import { KINDS } from '../../scene/items';
 import type { UserProfile } from '../../demand/types';
 
@@ -60,6 +61,8 @@ export interface PaperGroup { id: string; title: string; total: number | null; l
 export interface Paper {
   kind: PresetId; title: string; sub: string;
   /** HV: "Not chosen yet: a heater" when the animals need gear the list leaves out (scene/lifeSupport.ts); the page opens with it */ notChosen: string | null;
+  /** EV2: "Incomplete: N basics not chosen" when the list leaves out basics the tank needs (scene/basics.ts); not in the total */ incomplete: string | null;
+  /** EV2: those basics, each "Not chosen yet, about $X" (a guess, not counted in To buy) */ basics: Basic[];
   /** shopping list */ groups: PaperGroup[]; owned: PaperGroup | null; prices: boolean;
   totals: { toBuy: string; ownedCount: string; monthly: string; spread: string } | null;
   where: string[] | null; picture: boolean; /** the tank render as a data URL ('' = none) */ shot: string;
@@ -94,7 +97,7 @@ export interface PaperInput { scene: Scene; active: number; profile: UserProfile
 /** The page for a preset and its ticks. */
 export function paperOf(preset: PresetId, ticks: ReadonlySet<string>, inp: PaperInput): Paper {
   const { scene, active } = inp, S = scene.tanks[active] ?? scene.tanks[0], empty = ![...ticks].some(t => presetById(preset).parts.some(p => p.id === t));
-  const base: Paper = { kind: preset, title: scene.name || 'Your tank', sub: '', notChosen: notChosenLine(lifeSupportOf(S, true)) ?? null, groups: [], owned: null, prices: false, totals: null, where: null, picture: false, shot: '', sheet: null, html: null, empty };
+  const base: Paper = { kind: preset, title: scene.name || 'Your tank', sub: '', notChosen: notChosenLine(lifeSupportOf(S, true)) ?? null, incomplete: null, basics: [], groups: [], owned: null, prices: false, totals: null, where: null, picture: false, shot: '', sheet: null, html: null, empty };
   if (preset === 'report') {
     const r = reportOf(scene, active, inp.profile, inp.now);
     return { ...base, title: r.title, sub: `${r.kind} · ${r.gallons} gal · ${r.dims}`, html: filterReportHtml(reportHtml(r, ticks.has('picture') ? inp.shot ?? '' : ''), ticks) };
@@ -122,10 +125,10 @@ export function paperOf(preset: PresetId, ticks: ReadonlySet<string>, inp: Paper
   });
   const owned: PaperGroup | null = ticks.has('owned') ? { id: 'owned', title: 'Already owned', total: 0, lines: r.have.map(h => ({ qty: '1', name: h.label, note: h.note && h.note !== 'you have' ? h.note : '', usd: 0 })) } : null;
   const toBuy = groups.reduce((t, g) => t + (g.total ?? 0), 0);
-  const prices = ticks.has('prices');
+  const prices = ticks.has('prices'), basics = basicsOf(S, inp.profile, inp.now);
   const where = ticks.has('where') ? planOf(S, undefined, inp.now, 'in').deals.map(d => d.text) : null;
   return {
-    ...base, title: 'Shopping list', sub: `${r.title} · ${r.kind} · ${r.gallons} gal, ${r.dims}`, groups, owned, prices, where, picture: ticks.has('picture'), shot: ticks.has('picture') ? inp.shot ?? '' : '',
+    ...base, incomplete: incompleteLine(basics) ?? null, basics, title: 'Shopping list', sub: `${r.title} · ${r.kind} · ${r.gallons} gal, ${r.dims}`, groups, owned, prices, where, picture: ticks.has('picture'), shot: ticks.has('picture') ? inp.shot ?? '' : '',
     totals: prices ? { toBuy: usd(toBuy), ownedCount: `${r.have.length} item${r.have.length === 1 ? '' : 's'}`, monthly: `${usd(r.tiers.ideal.upkeepUsdMo)}/mo`, spread: r.spreadUsd ? `Prices vary between stores: the set-up cost in the Cost check adds about ${usd(r.spreadUsd)} to these listed prices.` : '' } : null,
   };
 }
@@ -137,13 +140,14 @@ const allGroups = (p: Paper) => [...p.groups, ...(p.owned ? [p.owned] : [])];
 export function paperText(p: Paper): string {
   if (p.kind === 'setup' && p.sheet) return sheetText(p.sheet);
   if (p.kind === 'report') return reportText(p);
-  const out = [p.title, '='.repeat(Math.max(8, p.title.length)), p.sub, ''];
+  const out = [p.title, '='.repeat(Math.max(8, p.title.length)), p.sub, ...(p.incomplete ? [p.incomplete.toUpperCase()] : []), ''];
   for (const g of allGroups(p)) {
     out.push(`${g.title.toUpperCase()}${p.prices && g.id !== 'owned' ? `  ${usd(g.total ?? 0)}` : ''}`);
     for (const l of g.lines) out.push(`  ${l.sub ? '  ' : ''}${l.qty ? l.qty + ' x ' : ''}${l.name}${l.note ? ` (${l.note})` : ''}${p.prices && l.usd !== null && !l.sub ? `  ${usd(l.usd)}` : ''}`);
     out.push('');
   }
-  if (p.totals) out.push(`To buy: ${p.totals.toBuy}`, `Already owned (not counted): ${p.totals.ownedCount}`, `Monthly upkeep: ${p.totals.monthly}`, ...(p.totals.spread ? ['', p.totals.spread] : []));
+  if (p.basics.length) out.push('NOT CHOSEN YET (not in the total)', ...p.basics.map(b => `  ${b.label} (${b.why})${p.prices ? `  about ${b.usd ? usd(b.usd) : 'priced with water changes'}` : ''}`), '');
+  if (p.totals) out.push(`To buy: ${p.totals.toBuy}${p.incomplete ? ' (incomplete)' : ''}`, `Already owned (not counted): ${p.totals.ownedCount}`, `Monthly upkeep: ${p.totals.monthly}`, ...(p.totals.spread ? ['', p.totals.spread] : []));
   if (p.where) out.push('', 'WHERE TO BUY', ...(p.where.length ? p.where.map(w => `  ${w}`) : ['  No sales tracked for these items right now.']));
   return out.join('\n') + '\n';
 }
@@ -151,7 +155,7 @@ export function paperCsv(p: Paper): string {
   if (p.kind === 'setup' && p.sheet) return sheetCsv(p.sheet);
   if (p.kind === 'report') return reportCsv(p);
   const head = ['Group', 'Qty', 'Item', 'Note', ...(p.prices ? ['Price'] : [])];
-  return [head.join(','), ...allGroups(p).flatMap(g => g.lines.map(l => [g.title, l.qty, l.name, l.note, ...(p.prices ? [l.usd === null ? '' : String(l.usd)] : [])].map(q).join(',')))].join('\r\n') + '\r\n';
+  return [head.join(','), ...allGroups(p).flatMap(g => g.lines.map(l => [g.title, l.qty, l.name, l.note, ...(p.prices ? [l.usd === null ? '' : String(l.usd)] : [])].map(q).join(','))), ...p.basics.map(b => ['Not chosen yet', '', b.label, b.why, ...(p.prices ? [''] : [])].map(q).join(','))].join('\r\n') + '\r\n';
 }
 /** The report as plain text: the page's visible text, section by section. */
 function reportText(p: Paper): string {
