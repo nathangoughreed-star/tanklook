@@ -12,8 +12,9 @@ import type { V3 } from './shapes';
 import { BH_SPECIES, type BhSpecies } from './species';
 import { Colony, Mind, pickIndex, type Behavior, type ColonyEntry } from './mind';
 import type { Directive } from './displays';
+import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips';
 
-export interface CrawlPose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; /** mouth working 0..1 (shader uBreath) */ breath: number; /** S5 display flag (SwimPose.disp): 3 = fins spread, cheek spines out */ disp: number }
+export interface CrawlPose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; /** mouth working 0..1 (shader uBreath) */ breath: number; /** S5: dorsal fin flare 0..1 (shader uFlare), played by the display clip */ flare: number; /** S5 display flag (SwimPose.disp): 3 = fins spread, cheek spines out */ disp: number }
 export interface CrawlSim { step(dt: number): void; pose(id: number): CrawlPose | null; reset(ids?: number[]): void; act(id: number): string; startle(x: number, y: number, z: number, r?: number): void; mind(id: number): Mind | null }
 
 function mulberry(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -38,7 +39,7 @@ interface Agent {
   p: V3; n: V3; f: V3; off: number; len: number;
   mode: Mode; goal: Goal; t: number; stuck: number; best: number; mouth: number; swimT: number;
   /** S5: the encounter script's directive this frame */
-  dir: Directive | null; dirOn: boolean;
+  dir: Directive | null; dirOn: boolean; dp: DispPlayer; flareOut: number;
 }
 
 export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): CrawlSim {
@@ -100,7 +101,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 4099 + spec.id * 8191), h = spec.home, ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: 0, beh: 'rest', resting: false, len: spec.len };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: null }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0, swimT: 0, mind: new Mind(sp.mind, rnd, 1), ce, home: null, mt: 0, fast: 0, trip: 0, fails: 0, dir: null, dirOn: false };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: null }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0, swimT: 0, mind: new Mind(sp.mind, rnd, 1), ce, home: null, mt: 0, fast: 0, trip: 0, fails: 0, dir: null, dirOn: false, dp: newPlayer(), flareOut: 0 };
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
       const c = map.places.filter(q => q.tag === 'cave-in' && (q.owner == null || q.owner === spec.id)).sort((p2, q2) => dist3(p2.p, [h.x, h.y, h.z]) - dist3(q2.p, [h.x, h.y, h.z]))[0];
       if (c && map.claim(c, spec.id, true)) a.home = c;
@@ -111,7 +112,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       done: o => { a.mind.d.social = 0.05; if (o < 0) a.mind.frighten(0.2); } });
     colony.onStartle(spec.id, (x, y, z) => react(a, x, y, z));
     a.goal = pickGoal(a); a.mode = 'crawl';
-    byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, qx: 0, qy: 0, qz: 0, qw: 1, breath: 0, disp: 0 });
+    byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, qx: 0, qy: 0, qz: 0, qw: 1, breath: 0, flare: 0, disp: 0 });
   }
 
   /** Never outside the glass: a swim leg could cross a wall (the new rock pile sits near the right glass) and the fish then grazed in mid-air outside the tank. */
@@ -149,7 +150,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
 
   function write(a: Agent, i: number) {
     const P = poses[i], x = a.f, y = a.n, z = cross(x, y);
-    P.x = a.p[0]; P.y = a.p[1]; P.z = a.p[2]; quat(P, x, y, norm(z)); P.breath = a.mouth; P.disp = a.dir ? a.dir.disp : 0;
+    P.x = a.p[0]; P.y = a.p[1]; P.z = a.p[2]; quat(P, x, y, norm(z)); P.breath = a.mouth; P.disp = a.dir ? a.dir.disp : 0; P.flare = a.flareOut;
   }
   agents.forEach((a, i) => write(a, i));
 
@@ -180,6 +181,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     a.ce.x = a.p[0]; a.ce.y = a.p[1]; a.ce.z = a.p[2]; a.ce.yaw = Math.atan2(-a.f[2], a.f[0]) * 180 / Math.PI; a.ce.beh = a.dir ? 'display' : a.goal.act; a.ce.resting = a.mode === 'rest' && !a.dir;
     // an encounter script (displays.ts): hold (fins spread, cheek spines out, mouth still) or walk fast to a point (the shove); when it ends, choose afresh
     a.dir = colony.enc.directive(a.spec.id);
+    a.flareOut = stepDisplay(a.dp, dt, a.dir ? clipFor(a.dir.disp, true) : null, a.len)?.flare ?? 0; // the spines / sail-fin flare is an authored clip (displayClips.ts)
     if (a.dir) {
       a.dirOn = true; a.mouth = lerp(a.mouth, 0, dt * 4);
       if (a.mode === 'swim') a.mode = 'crawl';

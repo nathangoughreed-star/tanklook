@@ -10,7 +10,7 @@ export function sampleKeys(k: Keys, u: number): number {
   return k[k.length - 1][1];
 }
 /** Channels a clip may key, and how fast the body eases to a key (per second): that easing is also the blend in. A channel a clip leaves out is left to the sim (policy: a clip overrides only what it lists). */
-export const CLIP_RATES = { pitch: 8, roll: 4, und: 8, curl: 2, ss: 2, dip: 4, bend: 8, calm: 8, fan: 8 } as const;
+export const CLIP_RATES = { pitch: 8, roll: 4, und: 8, curl: 2, ss: 2, dip: 4, bend: 8, calm: 8, fan: 8, flare: 14 } as const;
 export type ClipChannel = keyof typeof CLIP_RATES;
 export interface Clip {
   /** Seconds, start to end. Always played forward (an exit is its own clip, never the entry backwards: a loach does not swim tail-first out of the sand). */
@@ -23,13 +23,15 @@ export interface Clip {
   und?: Keys; curl?: Keys; ss?: Keys; dip?: Keys; bend?: Keys;
   /** Tail-beat strength (tail swimmers; 1 = the usual beat) and pectoral fan 0..1. */
   calm?: Keys; fan?: Keys;
+  /** R208 S5: dorsal / anal fin flare 0..1 (shader uFlare) */
+  flare?: Keys;
   /** Body lengths travelled forward, spread evenly over `fwdU` = [from u, to u]. */
   fwd: number; fwdU: [number, number];
   /** Mouth working 0..1 (the `breath` channel), set directly. */
   mouth?: Keys;
 }
 /** The part of a sim's agent a clip drives (any sim: kuhli, tail swimmers, crawler); optional channels the body does not have are skipped. */
-export interface ClipBody { x: number; y: number; z: number; yaw: number; pitch: number; roll: number; und?: number; curl?: number; ss?: number; dip?: number; bend?: number; calm?: number; fan?: number; mouth?: number }
+export interface ClipBody { x: number; y: number; z: number; yaw: number; pitch: number; roll: number; und?: number; curl?: number; ss?: number; dip?: number; bend?: number; calm?: number; fan?: number; flare?: number; mouth?: number }
 const D2R = Math.PI / 180;
 /** The shared clip player: advance clip C from time u0 by dt (or hold at u0 when `held`, for scrubbing), write its channels into the body, spend its forward travel, and return the new u (1 = done).
  *  `surfaceY` is the surface under the body (mm) and `len` its length (mm). The sim keeps position safety: call its collision push after this. */

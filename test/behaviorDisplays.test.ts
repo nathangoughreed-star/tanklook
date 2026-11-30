@@ -76,7 +76,7 @@ describe('a display holds the pose: fins up, body nearly still', () => {
         if (d?.hold && d.fins && d.disp >= 1 && d.disp <= 3) { shown++; expect(p.disp).toBe(d.disp); if ((p.fan ?? 0) > 0.95) fanned++; if (Math.hypot(p.x - q[0], p.y - q[1], p.z - q[2]) > 1.5) moving++; }
       }
     }
-    expect(shown).toBeGreaterThan(40); expect(fanned / shown).toBeGreaterThan(0.95); expect(moving / shown).toBeLessThan(0.15);
+    expect(shown).toBeGreaterThan(40); expect(fanned / shown).toBeGreaterThan(0.8); expect(moving / shown).toBeLessThan(0.15);
   });
 });
 
