@@ -168,6 +168,12 @@ export function genWood(variant: string, seed: number, size: number, hs?: HardSt
     if (P.base === 'stump') out.push({ pts: [[-0.02, 0, 0.01], [0.0, 0.07, 0], add([0, 0.12, 0], [(r() - 0.5) * 0.04, 0, (r() - 0.5) * 0.04]), top], r0: 0.055, r1: 0.04, tone: 0, knob: knob * 1.5, blunt: true });
     const kr = P.rad * (variant === 'malaysian' ? 2.0 : 2.6);
     for (let k = 0; k < 3; k++) { const a = r() * 6.28; out.push({ pts: [[0, kr * 0.8, 0], [Math.cos(a) * kr, kr * (1 + r() * 0.6), Math.sin(a) * kr], [Math.cos(a) * kr * 2, kr * 0.7, Math.sin(a) * kr * 2]], r0: kr, r1: kr * 0.7, tone: 0, knob: knob * 1.5, blunt: true }); }
+    // buttress roots (HS2, Nathan's photos): the crown of a root mass is a tangle of short thick roots splaying out low and
+    // tapering to torn ends, not a smooth dome
+    if (variant === 'malaysian') for (let k = 0, nbt = 5 + Math.floor(r() * 3); k < nbt; k++) {
+      const a = (k / nbt) * 6.283 + (r() - 0.5) * 0.8, rr = P.rad * (0.55 + r() * 0.4), reach = kr * (2.6 + r() * 1.8);
+      out.push({ pts: [[Math.cos(a) * kr * 0.3, kr * 0.9, Math.sin(a) * kr * 0.3], [Math.cos(a + 0.15) * reach * 0.45, kr * (0.9 + r() * 0.5), Math.sin(a + 0.15) * reach * 0.45], [Math.cos(a - 0.1) * reach * 0.8, kr * (0.6 + r() * 0.5), Math.sin(a - 0.1) * reach * 0.8], [Math.cos(a) * reach, kr * (0.25 + r() * 0.3), Math.sin(a) * reach]], r0: rr, r1: rr * 0.28, tone: 0, knob: knob * 1.4, blunt: true });
+    }
     for (let i = 0; i < nMain; i++) {
       const az = (i / nMain) * Math.PI * 2 + (r() - 0.5) * 0.9, e = el(r());
       const d = nrm([Math.cos(az) * Math.cos(e) * 1.25, Math.sin(e), Math.sin(az) * Math.cos(e) * 0.8]); // longer along the piece's length
