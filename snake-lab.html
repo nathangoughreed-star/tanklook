@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#1d2a33">
+<canvas id="c" width="900" height="600" style="display:block"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { snakeBody, snakeSpine } from '/src/render/snake3d.ts';
+const cv = document.getElementById('c');
+const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+r.outputColorSpace = THREE.SRGBColorSpace;
+window.go = async (o) => {
+  const { art = 'ballpython', surface = 'floor', R = 0, bend = 0, yaw = 0, pitch = 0.5, dist = 1.4, W = 900, H = 600, name, bg = 0x24333d, w = 600, fov = 28 } = o;
+  cv.width = W; cv.height = H; r.setSize(W, H, false);
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(bg);
+  const G = 0.08 * w, Rm = R * w;
+  const m = snakeBody(art, w, surface, Rm || undefined, bend);
+  sc.add(m);
+  if (surface !== 'perch') { const p = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshBasicMaterial({ color: 0x6b5a46 })); p.rotation.x = -Math.PI / 2; p.position.y = -G - 0.2; sc.add(p); }
+  else { const c = new THREE.Mesh(new THREE.CylinderGeometry(Rm, Rm, 4000, 40), new THREE.MeshBasicMaterial({ color: 0x7a6248 })); c.rotation.z = Math.PI / 2; c.position.y = -G - Rm; sc.add(c); }
+  if (o.at !== undefined) { const sp = snakeSpine(art, w, surface, Rm || undefined, bend), p = sp.pts[Math.round(o.at * 280)]; o.cx = p.x; o.cy = p.y; o.cz = p.z; if (o.rel !== undefined) { const q = sp.pts[Math.round(o.at * 280) - 2], h = Math.atan2(p.x - q.x, p.z - q.z); o.yaw = h + o.rel; } }
+  const cam = new THREE.PerspectiveCamera(fov, W / H, 1, 50000), d = dist * w;
+  const cx = o.cx ?? 0, cy = o.cy ?? 0, cz = o.cz ?? 0;
+  cam.position.set(cx + d * Math.sin(yaw) * Math.cos(pitch), cy + d * Math.sin(pitch), cz + d * Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(cx, cy, cz);
+  r.render(sc, cam);
+  if (name) { const b = await new Promise(res => cv.toBlob(res, 'image/png')); await fetch('/__shot?name=' + name, { method: 'POST', body: b }); }
+  return m.userData.snake;
+};
+document.title = 'ready';
+</script>
