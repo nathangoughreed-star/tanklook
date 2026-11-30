@@ -24,6 +24,7 @@ From https://store.steampowered.com/app/1611580/ :
 ## Complaints and weak spots
 Negative reviews (https://steamcommunity.com/app/1611580/negativereviews/?browsefilter=toprated&filterLanguage=english), many from Early Access:
 - Behavior: all species move alike; angelfish not aggressive, tetras not schooling or skittish; "screensaver or sandbox" rather than a simulator. Still repeated in a Nov 30, 2025 review (tetra motion unrealistic).
+  - Recheck 2026-11-30: no patch note since then mentions behavior (Nov 24 2025, Feb 16 2026 and Jul 13 2026 DLC are all new species and decor). Only about 10 English reviews since July 2026, all positive; none raise behavior, two praise "realistic animations" for use as wall art. 395 reviews all time, 95 % positive. So the complaint is unanswered but not repeated: the game gets little traffic now and its buyers want a relaxing display, not a sim. Unverified in play (R166).
 - Accuracy: no sexual dimorphism, some base colors wrong, tanks too small for large or saltwater species; fish die under a Walstad (heavy-planted) setup (May 2025 review).
 - Missing sim depth: no algae control (Nov 2025), limited plant selection, tank can't cycle naturally, too many variables with no beginner baseline mode (Jun 2025).
 - Game loop: no progression, tanks free in any size, fish don't grow, no store to sell bred fish (2022 review); one "Why don't the fish die?" thread (https://steamcommunity.com/app/1611580/discussions/).
