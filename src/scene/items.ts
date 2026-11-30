@@ -572,7 +572,7 @@ const REEF_MIX: Record<string, Record<string, number>> = {
   clownnano: { zoanthid: 1.5, mushroom: 1.5, hammer: 1, montipora: 1, macroalgae: 0.5 },
 };
 /** Corals that stand up high on the rock (the rest sit low and on the sand). */
-const HIGH_CORAL: ReadonlySet<string> = new Set(['acropora', 'montipora', 'acrofine', 'montiplate', 'seafan']);
+export const HIGH_CORAL: ReadonlySet<string> = new Set(['acropora', 'montipora', 'acrofine', 'montiplate', 'seafan']);
 /** Where a set's groups stand (fractions of L and D, weight k): what the substrate's hills follow (scene/scapeground.ts). */
 export function styleFoci(id: LayoutId, seed: number, comp?: CompId): readonly Focus[] {
   const st = starterStyle(seed, comp);

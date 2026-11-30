@@ -10,6 +10,7 @@ import { Placed, PieceEditor, Search, SliderRow, sealer } from './scape';
 import { plantPick, plantDetail, type PlantGroup } from './logic/plantcards';
 import { addPiece } from './logic/scape';
 import { Group } from './ui';
+import { isSalt } from '../scene/stockEdit';
 import { dragPiece } from './drag';
 
 /** The plant's picture: the baked still (public/gallery/plants/<id>.webp), else drawn live from the 3D model, else nothing. */
@@ -86,6 +87,7 @@ export function PlantsSection({ store, getViewer }: { store: Store; getViewer: (
         </div>
       ) : (<>
       <div class="cap">Add plants</div>
+      {isSalt(S) ? <div class="hint" data-salt-plants>Saltwater tank: freshwater plants do not live in the sea, so none are offered. Macroalgae is the plant of a reef; corals are under Animals.</div> : null}
       <Search q={q} onQ={setQ} placeholder="Search plants" />
       <button type="button" class="tglrow" role="switch" aria-checked={gate.on} onClick={() => setPlantsGate(store, !gate.on)}>
         <span class={`toggle${gate.on ? ' on' : ''}`} />Show only plants that suit the tank{lib.greyed ? <span class="hint"> · {lib.greyed} greyed</span> : null}
