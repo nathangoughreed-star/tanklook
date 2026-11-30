@@ -1,0 +1,696 @@
+{
+ "art": "angelzebra",
+ "source": {
+  "file": "side.png (input image; sheet and photos are not in the repo)",
+  "px": [
+   512,
+   512
+  ],
+  "view": "side, nose right, black background",
+  "sex": "unknown"
+ },
+ "method": {
+  "threshold": 8,
+  "openRadiusPx": 9,
+  "script": "scripts/fish-outline.py",
+  "rotationDeg": 0.0
+ },
+ "anatomy": {
+  "slPx": 123.0,
+  "tlPx": 167.0,
+  "tlOverSl": 1.358,
+  "caudalTipBeyondSlPctSL": 35.77,
+  "depthProfile": {
+   "stations": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    97,
+    98.5,
+    100
+   ],
+   "top": [
+    3.439,
+    3.439,
+    5.472,
+    6.285,
+    6.691,
+    7.098,
+    8.317,
+    8.724,
+    9.537,
+    10.35,
+    11.163,
+    13.195,
+    19.699,
+    27.016,
+    32.707,
+    37.179,
+    41.244,
+    43.276,
+    44.496,
+    44.089,
+    43.276,
+    42.87,
+    41.65,
+    40.024,
+    37.179,
+    31.894,
+    25.39,
+    14.008,
+    11.976,
+    12.789,
+    13.195,
+    -8.35
+   ],
+   "bottom": [
+    -0.626,
+    -0.22,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.37,
+    4.19,
+    5.5,
+    7.0,
+    8.68,
+    11.63,
+    19.88,
+    27.32,
+    33.13,
+    37.179,
+    39.07,
+    41.46,
+    43.09,
+    44.72,
+    46.528,
+    46.122,
+    44.902,
+    42.463,
+    38.398,
+    32.301,
+    24.984,
+    16.041,
+    12.382,
+    13.195,
+    13.319,
+    12.382
+   ],
+   "axis": "snout tip to peduncle centre, level; values are distance from the axis in % SL; BODY ONLY (opened mask)"
+  },
+  "landmarks": {
+   "snoutPx": [
+    335.0,
+    100.0
+   ],
+   "pedunclePx": [
+    212,
+    100.0
+   ],
+   "snoutPxOriginal": [
+    335.0,
+    100.0
+   ],
+   "pedunclePxOriginal": [
+    212.0,
+    100.0
+   ],
+   "eye": null
+  },
+  "fins": {
+   "dorsal": {
+    "baseStartPctSL": 40.65,
+    "baseEndPctSL": 108.13,
+    "maxHeightPctSL": 51.75,
+    "heightProfile": [
+     [
+      108.13,
+      51.59
+     ],
+     [
+      104.88,
+      51.1
+     ],
+     [
+      101.63,
+      46.14
+     ],
+     [
+      98.37,
+      40.95
+     ],
+     [
+      95.12,
+      32.51
+     ],
+     [
+      91.87,
+      24.88
+     ],
+     [
+      88.62,
+      21.13
+     ],
+     [
+      85.37,
+      17.58
+     ],
+     [
+      82.11,
+      14.86
+     ],
+     [
+      78.86,
+      10.5
+     ],
+     [
+      75.61,
+      8.33
+     ],
+     [
+      72.36,
+      6.36
+     ],
+     [
+      69.11,
+      3.57
+     ]
+    ],
+    "note": "fin spines are dark/translucent: heights are lower bounds"
+   },
+   "anal": {
+    "baseStartPctSL": 52.03,
+    "baseEndPctSL": 108.13,
+    "maxHeightPctSL": 31.3,
+    "heightProfile": [
+     [
+      108.13,
+      7.1
+     ],
+     [
+      104.88,
+      12.58
+     ],
+     [
+      101.63,
+      17.25
+     ],
+     [
+      98.37,
+      23.54
+     ],
+     [
+      95.12,
+      28.21
+     ],
+     [
+      91.87,
+      30.49
+     ],
+     [
+      88.62,
+      26.42
+     ],
+     [
+      85.37,
+      21.54
+     ],
+     [
+      82.11,
+      16.67
+     ],
+     [
+      78.86,
+      13.82
+     ],
+     [
+      75.61,
+      9.76
+     ],
+     [
+      72.36,
+      5.69
+     ]
+    ]
+   },
+   "pelvicOrPectoral": {
+    "rootPctSL": 26.83,
+    "tipPctSL": 45.53,
+    "maxDropPctSL": 25.2,
+    "note": "any fin material under the belly in the head half; pelvic and pectoral are not separable in a side photo"
+   },
+   "caudal": {
+    "type": "round",
+    "tipUPctSL": -35.77,
+    "outline": [
+     [
+      1.63,
+      65.04,
+      72.36
+     ],
+     [
+      6.5,
+      66.67,
+      74.8
+     ],
+     [
+      11.38,
+      67.48,
+      76.42
+     ],
+     [
+      16.26,
+      67.48,
+      76.42
+     ],
+     [
+      21.14,
+      67.48,
+      24.39
+     ],
+     [
+      26.02,
+      26.02,
+      26.02
+     ],
+     [
+      30.89,
+      26.83,
+      27.64
+     ],
+     [
+      35.77,
+      26.83,
+      -26.02
+     ]
+    ],
+    "outlineCols": "[u % SL from the peduncle (negative = behind), top, bottom] distance from the axis in % SL; full mask"
+   }
+  },
+  "thickness": {
+   "stations": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    97,
+    98.5,
+    100
+   ],
+   "halfWidthPctSL": [
+    1.42,
+    1.52,
+    1.67,
+    1.95,
+    2.15,
+    2.68,
+    3.05,
+    3.41,
+    3.82,
+    4.19,
+    4.84,
+    5.57,
+    7.32,
+    10.49,
+    11.21,
+    11.92,
+    12.64,
+    13.35,
+    14.07,
+    14.8,
+    8.37,
+    14.47,
+    14.39,
+    14.161,
+    13.819,
+    13.415,
+    13.011,
+    12.669,
+    10.472,
+    8.154,
+    6.754,
+    6.18
+   ],
+   "source": "top panel of the generated sheet, blue-share mask (thr 0.60); the narrower side of the centre line",
+   "fit": {
+    "thick": 0.37,
+    "pedT": 0.3,
+    "rmsPctSL": 2.84,
+    "note": "least-squares fit of fish3d sections() half-thickness to the top-view half-width"
+   }
+  },
+  "render": {
+   "note": "built by scripts/fish-build.py from angelzebra.json",
+   "photo": {
+    "art": "angelzebra",
+    "plan": "oscar",
+    "sx": 670.0,
+    "sl": 246.0,
+    "ax": 200.0,
+    "eye": [
+     629,
+     186,
+     11
+    ],
+    "pec": {
+     "root": [
+      597,
+      222
+     ],
+     "poly": [
+      [
+       597,
+       222
+      ],
+      [
+       597,
+       232
+      ],
+      [
+       596,
+       233
+      ],
+      [
+       590,
+       236
+      ],
+      [
+       583,
+       238
+      ],
+      [
+       579,
+       238
+      ],
+      [
+       574,
+       238
+      ],
+      [
+       570,
+       237
+      ],
+      [
+       566,
+       235
+      ],
+      [
+       562,
+       232
+      ],
+      [
+       559,
+       229
+      ],
+      [
+       557,
+       226
+      ],
+      [
+       553,
+       220
+      ],
+      [
+       550,
+       213
+      ],
+      [
+       548,
+       207
+      ],
+      [
+       551,
+       205
+      ],
+      [
+       561,
+       206
+      ],
+      [
+       567,
+       208
+      ],
+      [
+       572,
+       209
+      ],
+      [
+       575,
+       210
+      ],
+      [
+       580,
+       212
+      ],
+      [
+       583,
+       214
+      ],
+      [
+       587,
+       216
+      ],
+      [
+       592,
+       219
+      ]
+     ],
+     "spread": 0.33
+    },
+    "pelvic": {
+     "root": [
+      605,
+      289
+     ],
+     "len": 160,
+     "poly": [
+      [
+       605,
+       289
+      ],
+      [
+       595,
+       313
+      ],
+      [
+       576,
+       345
+      ],
+      [
+       572,
+       351
+      ],
+      [
+       571,
+       354
+      ],
+      [
+       568,
+       356
+      ],
+      [
+       568,
+       357
+      ],
+      [
+       567,
+       358
+      ],
+      [
+       566,
+       359
+      ],
+      [
+       564,
+       362
+      ],
+      [
+       562,
+       364
+      ],
+      [
+       556,
+       372
+      ],
+      [
+       519,
+       425
+      ],
+      [
+       526,
+       402
+      ],
+      [
+       553,
+       361
+      ],
+      [
+       556,
+       357
+      ],
+      [
+       559,
+       354
+      ],
+      [
+       559,
+       353
+      ],
+      [
+       560,
+       353
+      ],
+      [
+       560,
+       352
+      ],
+      [
+       561,
+       351
+      ],
+      [
+       562,
+       349
+      ],
+      [
+       563,
+       348
+      ],
+      [
+       569,
+       339
+      ]
+     ]
+    },
+    "eyeIris": [
+     "#805025",
+     "#302520"
+    ],
+    "eyePupil": "#020201",
+    "eyeFull": 15,
+    "pupilFrac": 0.471,
+    "proj": {
+     "fk": 334.0,
+     "y0": -0.0075
+    },
+    "thickx": 0.568,
+    "noTail": false,
+    "measuredWidth": true,
+    "aspect": 1.367,
+    "finImg": true,
+    "opacity": true,
+    "stalkEdge": [
+     [
+      425.8,
+      168.0
+     ],
+     [
+      425.9,
+      173.3
+     ],
+     [
+      425.0,
+      178.7
+     ],
+     [
+      425.0,
+      184.0
+     ],
+     [
+      425.0,
+      189.3
+     ],
+     [
+      425.7,
+      194.7
+     ],
+     [
+      426.0,
+      200.0
+     ],
+     [
+      425.1,
+      205.3
+     ],
+     [
+      425.5,
+      210.7
+     ],
+     [
+      425.6,
+      216.0
+     ],
+     [
+      424.7,
+      221.3
+     ],
+     [
+      424.1,
+      226.7
+     ],
+     [
+      425.0,
+      232.0
+     ]
+    ],
+    "ver": "72b2fb80"
+   },
+   "fit": "{'thick': 0.37, 'pedT': 0.3, 'rmsPctSL': 2.84, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+  }
+ },
+ "reliability": {
+  "note": "Per-species reliability is not assessed. Body edge = the opened mask at the stated threshold (about +-1-2 px); fin heights are lower bounds and fin base starts/ends are +-3 % SL unless set by --landmarks; see render.fit for the thickness fit."
+ }
+}
