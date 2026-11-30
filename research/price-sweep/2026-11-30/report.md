@@ -1,0 +1,516 @@
+# Price sweep 2026-11-30
+
+704 variants read: 239 unchanged, 44 price changes, 0 sales seen, 3 sales ended, 10 unpriced ones with a price shown, 21 dead links, 11 held for review, 342 unreadable.
+
+## Price changes (44)
+- bow36: Top Fin Bow Front Starter Kit 36 gal (PetSmart): $107.99 -> $89.99
+- g10: Top Fin LED Bubble Wall Aquarium Kit 10 gal (PetSmart): $71.99 -> $89.99
+- g10: Top Fin Cube Aquarium Essentials Starter Kit: $45.00 -> $44.99
+- g10: Top Fin LED Black Glass Aquarium Kit 10 gal (PetSmart): $71.99 -> $89.99
+- g120: Waterbox INFINIA 150.4 Aquarium System (106 Gallons) - Waterbox (Bulk Reef Supply): $2549.25 -> $3399.00
+- g120: Marineland Corner-Flo reef-ready 120 gal (1 overflow): $495.95 -> $549.95 [7 offers, nearest taken]
+- g125: Marineland High-Definition LED Aquarium & Stand Ensemble 125 gal: $699.99 -> $649.99
+- g180: Waterbox CLEAR 7225 Aquarium & Stand (167 Gallons) - Waterbox (Bulk Reef Supply): $3096.00 -> $4128.00
+- g180: Waterbox INFINIA 230.6 Aquarium System (167 Gallons) - Waterbox (Bulk Reef Supply): $3861.75 -> $5149.00
+- g180: Waterbox Peninsula 7225 Aquarium & Stand (167 Gallons) - Waterbox (Bulk Reef Supply): $4161.75 -> $5549.00
+- g2_5: Top Fin Custom Colorflow Aquarium with 7 Color-Changing LEDs 3 gal (PetSmart): $43.99 -> $54.99
+- g20h: Top Fin Essentials Aquarium Starter Kit 20 gal (PetSmart): $89.99 -> $74.99
+- g20h: Imagitarium (Petco) LED Aquarium Kit 20 gal (taller) (Petco): $110.99 -> $147.99 [CYBER25 code offered]
+- g37: Top Fin Essentials Aquarium Starter Kit 29 gal (PetSmart): $98.99 -> $82.49
+- g40b: Imagitarium (Petco) LED Aquarium Kit 40 gal (Petco): $134.99 -> $179.99 [CYBER25 code offered]
+- g5: Top Fin Custom Colorflow Aquarium with 7 Color-Changing LEDs 5 gal (PetSmart): $55.99 -> $69.99
+- g50b: Waterbox CLEAR 3620 Aquarium & Stand (49 Gallons) (Bulk Reef Supply): $1033.50 -> $1378.00
+- g50b: Waterbox AIO 50.3 Aquarium System (49 gallons) (Bulk Reef Supply): $1199.25 -> $1599.00
+- g55: Imagitarium (Petco) LED Aquarium Kit 55 gal (taller) (Petco): $187.49 -> $249.99 [CYBER25 code offered]
+- g60b: Waterbox Marine X 90.3 (59.3 gal display, rated 59): $1724.25 -> $2299.00
+- g65: Waterbox AIO 65.4 (65.8 gal display): $1536.75 -> $2049.00
+- g65: Waterbox MARINE EX 90.3 Aquarium System (59 Gallons) (Bulk Reef Supply): $2099.25 -> $2799.00
+- g75: Waterbox CLEAR 4820 Aquarium & Stand (72 Gallons) (Bulk Reef Supply): $1356.00 -> $1808.00
+- g75: Waterbox MARINE EX 110.4 Aquarium System (79 Gallons) (Bulk Reef Supply): $2406.75 -> $3209.00
+- g75: Waterbox MARINE X 110.4 Aquarium System (79 Gallons) (Bulk Reef Supply): $1986.75 -> $2649.00
+- g75: Waterbox Peninsula 4820 Aquarium & Stand (79 Gallons) - Waterbox (Bulk Reef Supply): $2324.25 -> $3099.00
+- g75: Marineland Open Glass 75 gal (PetSmart): $150.00 -> $149.99
+- n_20gal_long_terrarium: Reptizoo Glass Terrarium 20 gal (PetSmart): $169.99 -> $164.99
+- n_20gal_long_terrarium: Zoo Med ReptiHabitat 20 gal (PetSmart): $199.99 -> $111.00
+- n_ewonlife_3_betta_plastic_all: Top Fin LED Black Glass Aquarium 3 gal (PetSmart): $43.99 -> $54.99
+- n_fluval_shaker_and_cabinet_se: Top Fin Essentials Aquarium Starter Kit 37 gal (PetSmart): $107.99 -> $89.99
+- n_fluval_visi_white_60p_set_20: Waterbox Cube 25 Peninsula Nano AIO Aquarium (25 gal) (Bulk Reef Supply): $239.99 -> $319.99
+- n_imagitarium_cube_14: HelloReef Clownfish & Anemone Aquarium Kit (15 gal) (Bulk Reef Supply): $501.49 -> $454.29
+- n_imagitarium_cube_35: Waterbox AIO 35.2 Aquarium System (33 gallons) (Bulk Reef Supply): $899.25 -> $1199.00
+- n_imagitarium_cube_35: Waterbox MARINE EX 60.2 Aquarium System (36 Gallons) (Bulk Reef Supply): $1679.25 -> $2239.00
+- n_imagitarium_cube_35: Waterbox MARINE X 60.2 Aquarium System (36 Gallons) (Bulk Reef Supply): $1274.25 -> $1699.00
+- n_imagitarium_shallow_13_3: Imagitarium (Petco) Frameless Shallow 13.3 gal (Petco): $40.00 -> $60.00 [multi-size page, 13.3 GAL option; 50% OFF badge but Reg not shown for this size]
+- n_marineland_high_definition_l: Top Fin Essentials Aquarium Starter Kit 55 gal (PetSmart): $149.99 -> $124.99
+- n_sc_empire_usa_starfire_glass: Waterbox Peninsula 6025 Aquarium & Stand (136 Gallons) (Bulk Reef Supply): $3524.25 -> $4699.00
+- n_sc_empire_usa_starfire_glass: Waterbox CLEAR 6025 Aquarium & Stand (130 Gallons) - Waterbox (Bulk Reef Supply): $2421.00 -> $3228.00
+- n_sc_empire_usa_starfire_glass: Waterbox INFINIA 190.5 Aquarium System (137 Gallons) - Waterbox (Bulk Reef Supply): $3374.25 -> $4499.00
+- n_waterbox_infinia_frag_1254: Waterbox INFINIA Frag 125.4 Aquarium System (78 Gallons) - Waterbox (Bulk Reef Supply): $2339.25 -> $3119.00
+- n_waterbox_infinia_frag_1555: Waterbox INFINIA Frag 155.5 Aquarium System (98 Gallons) - Waterbox (Bulk Reef Supply): $3074.25 -> $4099.00
+- n_waterbox_infinia_frag_1756: Waterbox INFINIA Frag 175.6 Aquarium System (118 Gallons) - Waterbox (Bulk Reef Supply): $3411.75 -> $4549.00
+
+## Sales ended (3)
+- g20h: Imagitarium (Petco) LED Aquarium Kit 20 gal (taller) (Petco): sale gone, now $147.99 (was $110.99 off $147.99)
+- g40b: Imagitarium (Petco) LED Aquarium Kit 40 gal (Petco): sale gone, now $179.99 (was $134.99 off $179.99)
+- g55: Imagitarium (Petco) LED Aquarium Kit 55 gal (taller) (Petco): sale gone, now $249.99 (was $187.49 off $249.99)
+
+## Unpriced entries that now show a price (NOT applied) (10)
+- g120: Marineland 120 Gallon black standard: no price stored, page shows $19.99 (19 offers, nearest taken) - NOT applied - https://piscespets.com/products/marineland-aquarium-black
+- g150: Marineland Corner-Flo reef-ready 150 gal (2 overflows): no price stored, page shows $549.95 (7 offers, nearest taken) - NOT applied - https://natureaquariums.com/products/marineland-corner-flo-rectangular-aquarium-black-clear-1ea90-gal-48x18x24-in
+- g30b: Marineland 30 gal (36 x 13 x 16): no price stored, page shows $19.99 (19 offers, nearest taken) - NOT applied - https://piscespets.com/products/marineland-aquarium-black
+- g5: Aqueon MiniBow LED SmartClean kit: no price stored, page shows $72.99 - NOT applied - https://www.thatpetplace.com/aqueon-5g-mini-bow-led-smartclean-aquarium-kit
+- g50b: Custom Aquariums (glass) 50 Gallon 30H x 36L x 12D tank only: no price stored, page shows $880.00 - NOT applied - https://www.customaquariums.com/product/50-gallon-30h-x-36l-x-12d-glass-aquarium-tank-only/
+- g55: Marineland 55 Gallon black: no price stored, page shows $19.99 (19 offers, nearest taken) - NOT applied - https://piscespets.com/products/marineland-aquarium-black
+- g55: Tetra Glass 55 gal: no price stored, page shows $99.99 - NOT applied - https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/tetra-open-glass-aquarium-glass-fish-tank-5380173.html
+- g65: Marineland 65 Gallon black: no price stored, page shows $19.99 (19 offers, nearest taken) - NOT applied - https://piscespets.com/products/marineland-aquarium-black
+- g90: Marineland 90 Gallon black standard: no price stored, page shows $19.99 (19 offers, nearest taken) - NOT applied - https://piscespets.com/products/marineland-aquarium-black
+- t18x24x18: Dubia.com 18x18x24A PVC enclosure: no price stored, page shows $299.00 - NOT applied - https://dubiaroaches.com/products/24x24x48-pvc-panel-reptile-enclosure-hinged-doors
+
+## Dead links (21)
+- bow72: Clear-For-Life 80 gal bow front acrylic (rated 80) - HTTP 404 - https://fishtanksdirect.com/80-gallon-48-l-x-18-w-x-24-h-bow-front-aquarium
+- bow72: SeaClear 72 gal bow front acrylic - HTTP 404 - https://fishtanksdirect.com/sea-clear-72-gallon-48lx18wx20h-bow-front-acrylic-fish-tank/
+- bow72: Tsunami 72 gal bow front acrylic - HTTP 404 - https://fishtanksdirect.com/tsunami-72-gallon-48lx18wx20h-bow-front-acrylic-aquarium
+- c6: Glasscages 72 in Rimless (180 gal) - HTTP 404 - https://www.bulkreefsupply.com/72-rimless-low-iron-glass-aquarium-w-black-stand-157-gallons-glasscages.html
+- cor50: Clear-For-Life Quadra 60 gal quarter-cylinder acrylic (rated 60) - HTTP 404 - https://fishtanksdirect.com/clear-for-life-quadra-60-gallon-24lx24wx30h-quarter-cylinder-acrylic-fish-tank-60g-quadra/
+- cor50: SeaClear 50 gal pentagon acrylic - HTTP 404 - https://fishtanksdirect.com/seaclear-50-gallon-24lx24lwx24h-pentagon-acrylic-fish-tank
+- g10: Tetra 10 Gallon STEM Aquarium Kit - redirects to the home page - https://www.petsmart.com/5342454.html
+- g20l: Aqueon Standard Open-Glass Tank 20 gal long (Petco) - Petco 404 Sorry! We can't find that page - https://www.petco.com/product/aqueon-standard-glass-aquarium-tank-20-gallon
+- g240: SeaClear / FishTanksDirect 240 Gallon Trapezoid Overflow - HTTP 404 - https://fishtanksdirect.com/seaclear-240-gallon-96lx24wx24h-trapezoid-overflow-aquarium
+- g3c: Marineland Contour Aquarium Kit - redirects to the home page - https://www.petsmart.com/5362412.html
+- g40b: Aqueon Standard Open-Glass Tank 40 gal breeder (Petco) - Petco 404 Sorry! We can't find that page - https://www.petco.com/product/aqueon-standard-glass-aquarium-tank-40-gallon
+- g5: GloFish LED Aquarium Kit 5 gal (PetSmart) - redirects to the home page - https://www.petsmart.com/5369363.html
+- g50b: SeaClear 50 gal rectangle acrylic (not a breeder footprint) - HTTP 404 - https://fishtanksdirect.com/seaclear-50-gallon-36lx15wx20h-rectangular-acrylic-fish-tank-10-100-1250/
+- g65: SeaClear System II 65 gal acrylic - HTTP 404 - https://fishtanksdirect.com/seaclear-system-ii-65-gallon-48lx15wx20h-rectangular-acrylic-aquarium/
+- g75: SeaClear System II 75 gal acrylic - HTTP 404 - https://fishtanksdirect.com/seaclear-system-ii-75-gallon-48lx18wx20h-rectangular-acrylic-aquarium/
+- hex35: Clear-For-Life 35 Gallon Hexagon (acrylic) - redirects to the home page - https://www.petsmart.com/5187060.html
+- n_evieun_evieun_2_2_small_glas: EVIEUN 2.2 Gallon Small Glass Fish Tank Kit (Amazon) - HTTP 404 - https://www.amazon.com/dp/B0H4FMVF5W
+- n_flex_15gal: Fluval Flex 15 (curved front) - HTTP 404 - https://fishtanksdirect.com/flex-15-gallon-aquarium-kit-16-l-x-15-w-x-15-h-black
+- t12x18x12: Zoo Med Naturalistic Terrarium 12x12x18 - redirects to the home page - https://shop.reptifiles.com/products/zoo-med-naturalistic-terrarium-12x12x18
+- t18x18x18: Zoo Med Naturalistic Terrarium 18x18x18 - redirects to the home page - https://shop.reptifiles.com/products/zoo-med-naturalistic-terrarium-18x18x18
+- t48x24x24: Zen Habitats Zen Habitat 3.0 4x2x2 (wood) - HTTP 404 - https://www.zenhabitats.com/products/4x2x2-reptile-enclosure-the-zen-habitat-3-0
+
+## Held for review (price far from the stored one; NOT applied) (11)
+- g10: Marineland Open Glass Aquarium (PetSmart): stored $35.99, page $17.99 (x0.50) - https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-86933.html
+- g10: Clear-For-Life 10 Gallon Rectangle Acrylic Aquarium (PetSmart): stored $169.99, page $299.99 (x1.76) - https://www.petsmart.com/5187082.html
+- g10: Top Fin Angled Aquarium (PetSmart): stored $44.99, page $89.99 (x2.00) - https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-angled-aquarium--10-gallon-5342770.html
+- g120: SeaClear 120 gal rectangle acrylic: stored $1299.99, page $3079.99 (x2.37) - https://fishtanksdirect.com/clear-for-life-100-gallon-48lx24wx24h-half-cylinder-acrylic-fish-tank-100g-mezzo/
+- g2_5: Aqueon Standard Glass Rectangle (PetSmart): stored $23.99, page $11.99 (x0.50) - https://www.petsmart.com/5356062.html
+- g20h: Aqueon Standard Glass Rectangle (20 high) (PetSmart): stored $79.99, page $39.99 (x0.50) - https://www.petsmart.com/5345487.html
+- g20l: Aqueon Standard Glass Rectangle (20 long) (PetSmart): stored $79.99, page $39.99 (x0.50) - https://www.petsmart.com/5356064.html
+- g29: Aqueon Standard Glass Rectangle (PetSmart): stored $99.99, page $49.99 (x0.50) - https://www.petsmart.com/5371593.html
+- g40b: Marineland Open Glass 40 gal (breeder footprint): stored $74.99, page $149.99 (x2.00) - https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-5356187.html
+- g5_5: Aqueon Standard Glass Rectangle (PetSmart): stored $29.99, page $14.99 (x0.50) - https://www.petsmart.com/5345486.html
+- n_clear_for_life_uniquarium_40: Clear-For-Life UniQuarium 40 Gallon Rectangle Acrylic Aquarium Built-In Filter (PetSmart): stored $479.99, page $864.99 (x1.80) - https://www.petsmart.com/5188226.html
+
+## Listed unavailable (20)
+- g10: Innovative Marine Nuvo Fusion Nano 10 (Bulk Reef Supply) - page lists it unavailable - https://www.bulkreefsupply.com/10-nuvo-fusion-pro-aio-aquarium-bundle-innovative-marine.html
+- g20h: Tetra Open Glass Aquarium 20 (PetSmart) - page lists it unavailable - https://www.petsmart.com/5380617.html
+- g20h: North American Pet Aquatics 20 gal Glass Aquarium with Glass Lid (Petco) - page lists it unavailable - https://www.petco.com/product/north-american-pet-aquatics-20-gallon-glass-aquarium-with-glass-lid
+- g3c: Top Fin Shrimp & Plant Oasis Tank Aquarium 3 gal (PetSmart) - page lists it unavailable - https://www.petsmart.com/5321024.html
+- g5: Top Fin Shrimp & Plant Aquarium 5 gal (PetSmart) - page lists it unavailable - https://www.petsmart.com/5342771.html
+- g5: Imagitarium (Petco) Glass Shrimp & Aquatic Plants Aquarium 5 gal (Petco) - page lists it unavailable - https://www.petco.com/product/imagitarium-glass-shrimp-and-aquatic-plants-aquarium
+- g55: Tetra Glass 55 gal - page lists it unavailable - https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/tetra-open-glass-aquarium-glass-fish-tank-5380173.html
+- g6c: Imagitarium (Petco) Frameless Freshwater Aquarium Kit (6.8 gal) (Petco) - page lists it unavailable - https://www.petco.com/product/imagitarium-frameless-freshwater-aquarium-kit
+- n_20gal_long_terrarium: Zoo Med ReptiHabitat 20 gal (PetSmart) - page lists it unavailable - https://www.petsmart.com/reptile/habitats-and-decor/terrariums/zoo-med-20-gallon-leopard-gecko-reptihabitat-5351767.html
+- n_flex_9gal: Fluval Flex 9 (curved front) - page lists it unavailable - https://www.bulkreefsupply.com/9-gallon-fluval-flex-2-0-aquarium-fluval.html
+- n_fluval_visi_white_60p_set_20: Waterbox Cube 25 Peninsula Nano AIO Aquarium (25 gal) (Bulk Reef Supply) - page lists it unavailable - https://www.bulkreefsupply.com/cube-25-peninsula-nano-aio-aquarium-waterbox-aquariums.html
+- n_imagitarium_cube_14: JBJ 15 Gallon Nano Rimless AIO Aquarium (Bulk Reef Supply) - page lists it unavailable - https://www.bulkreefsupply.com/15-gallon-nano-rimless-aio-aquarium-jbj.html
+- n_imagitarium_cube_14: Fluval 15 Gallon Fluval Flex 2.0 Aquarium (Bulk Reef Supply) - page lists it unavailable - https://www.bulkreefsupply.com/15-gallon-fluval-flex-2-0-aquarium-fluval.html
+- n_jbj_aquazen_rimless_desktop_: JBJ 10 Gallon Nano Rimless AIO Aquarium (Bulk Reef Supply) - page lists it unavailable - https://www.bulkreefsupply.com/10-gallon-nano-rimless-aio-aquarium-jbj.html
+- n_marineland_exhibit_series_wi: Fiji Cube 32 Gallon Rimless AIO Nano Aquarium PRO Series (Bulk Reef Supply) - page lists it unavailable - https://www.bulkreefsupply.com/32-gallon-rimless-aio-nano-aquarium-pro-series-fiji-cube.html
+- n_marineland_standard_rectangu: Fluval Spec 16 Gallon Aquarium Kit (Bulk Reef Supply) - page lists it unavailable - https://www.bulkreefsupply.com/fluval-spec-16-gallon-aquarium-kit-fluval.html
+- n_top_fin_betta_bamboo_3: Top Fin Betta Bamboo Aquarium 3 gal (PetSmart) - page lists it unavailable - https://www.petsmart.com/5282472.html
+- n_waterbox_cube_20: JBJ 20 Gallon Nano Rimless AIO Aquarium (Bulk Reef Supply) - page lists it unavailable - https://www.bulkreefsupply.com/20-gallon-nano-rimless-aio-aquarium-jbj.html
+- t18x24x18: Exo Terra Glass Terrarium 18x18x24 (Pangea listing) - page lists it unavailable - https://www.pangeareptile.com/products/exo-terra-18x18x24-glass-terrarium-available-for-pick-up-at-our-warehouse-only
+- t48x18x24: Zen Habitats Zen Habitat 3.0 low-profile 4x2x16 in - page lists it unavailable - https://www.zenhabitats.com/products/48x24x16-reptile-enclosure-the-zen-habitat-3-0
+
+## Unreadable (left as they were) (342)
+- bowl14: Vase Market Glass Bubble Bowl H-11 in, body W-14 in (Vase Market) - HTTP 403
+- bowl16: Glass Vases Depot Glass Bubble Bowl H-12 in, W-16 in (Glass Vases Depot) - HTTP 403
+- bowl16: Vase Market Glass Bubble Bowl H-12 in, body W-16 in (Vase Market) - HTTP 403
+- bowl19: Clear Bubble Bowl Vase WVBW1916-F, 19 in x 16 in H (EventsWholesale) - no price in the page source
+- c6: Marineland Standard Rectangular 220 gal Extra-High (Marineland (maker)) - no price in the page source
+- g10: Aqueon LED SmartClean Starter Kit 10 gal (Aqueon (maker)) - no price in the page source
+- g10: Aqueon Rectangle LED Kit 10 gal (Aqueon (maker)) - no price in the page source
+- g10: Tetra STEM Aquarium Kit with Activity Guide 10 gal (Tetra (maker)) - no price in the page source
+- g10: Tetra PLAYMOBIL Explore Your Aquarium Kit 10 gal (Tetra (maker)) - no price in the page source
+- g10: Tetra Goldfish LED Aquarium Kit (Tetra (maker)) - no price in the page source
+- g10: Fluval Visi-White 45P Aquarium Set 10.7 gal (Fluval (maker)) - HTTP 403
+- g10: Marina LED Aquarium Kit 10 gallon (Amazon) - no price in the page source
+- g10: Carolina Aquarium Tank, Glass, 10 Gal (Amazon) - no price in the page source
+- g10: Allcolor Low Iron Rimless Aquarium Classic Silhouette 10 Gal (Amazon) - no price in the page source
+- g10: Allcolor Low Iron Rimless Aquarium Classic Silhouette 15 Gal (Amazon) - no price in the page source
+- g10: FZONE 10 Gal Rimless Aquarium (S45-W30) (Amazon) - no price in the page source
+- g10: LANDEN Aquarium 45P 10 Gallon Rimless (Amazon) - no price in the page source
+- g10: Wonderfactory 10 Gallon Fish Tank Set Glass Aquarium Starter Kit (Amazon) - no price in the page source
+- g10: minilake 10 Gallon Rimless Glass Fish Tank (Amazon) - no price in the page source
+- g10: AQUA DAREN 10 Gallon Rimless Aquarium Ultra-Clear (Amazon) - no price in the page source
+- g10: Hjarta 10 Gallons Ultra-Clear Rimless (Amazon) - no price in the page source
+- g10: BitMit 10 Gallon Hot-Bent Black-Back Fish Tank (Amazon) - no price in the page source
+- g10: BEGONDIS Rimless Low-Iron Glass Aquarium 9.5 Gal (Amazon) - no price in the page source
+- g10: GloFish 10 gal Glass Aquarium Kit (Petco) - needs Claude in Chrome
+- g10: GloFish Premium Seamless Kit 10 gal (Petco) - needs Claude in Chrome
+- g10: Vibrant Life Life 10 Gallon Aquarium Starter Kit (Walmart (sold and shipped by Walmart.com)) - no price in the page source
+- g10: Tetra Complete LED Aquarium Kit 10 gal (Chewy) - needs Claude in Chrome
+- g120: Red Sea REEFER Deluxe Peninsula 500 G3 Aquarium System (109 Gallons) (incl. 3 x ReefLED 115) (Bulk Reef Supply) - no price in the page source
+- g120: Red Sea REEFER Deluxe S-550 G3 Aquarium System (118 Gallons) (incl. 2 x ReefLED 170) (Bulk Reef Supply) - no price in the page source
+- g120: Red Sea REEFER MAX Peninsula 500 G3 Aquarium System (109 Gallons) (Bulk Reef Supply) - no price in the page source
+- g120: Red Sea REEFER MAX S-550 G3 Aquarium System (118 Gallons) (Bulk Reef Supply) - no price in the page source
+- g120: Red Sea REEFER Peninsula 500 G3 Aquarium System (109 Gallons) (Bulk Reef Supply) - no price in the page source
+- g120: Red Sea REEFER S-550 G3 Aquarium System (118 Gallons) (Bulk Reef Supply) - no price in the page source
+- g120: Fluval Siena Aquarium & Cabinet Set 88 gal (Fluval (maker)) - HTTP 403
+- g120: SC Aquariums Starfire Glass Aquarium 12mm Eurobraced w/ Built-in Overflow 120 Gallon (Amazon) - no price in the page source
+- g120: Waterbox Infinia Reef 1504 (Petco) - needs Claude in Chrome
+- g125: Aqueon LED Aquarium & Stand Ensemble 125 gal - no price in the page source
+- g135: Seapora Reef Ready 135 gal glass - no price in the page source
+- g15: Marineland Standard Rectangular 15 gal (Marineland (maker)) - no price in the page source
+- g15: LANDEN Aquarium 60P 16 Gallon Rimless (Amazon) - no price in the page source
+- g15: AquarCraft 16 Gallon Rimless Aquarium 6mm Low Iron (Amazon) - no price in the page source
+- g15: Waterbox Clear Mini 16 (15.8 gal) (Petco) - needs Claude in Chrome
+- g15: Lifegard Aquatics Ultra Low Iron Glass Aquarium 23.62 x 11.81 x 14.17 (Petco) - needs Claude in Chrome
+- g180: Red Sea REEFER 750 G3 Aquarium System (158 Gallons) (Bulk Reef Supply) - no price in the page source
+- g180: Red Sea REEFER Deluxe 750 G3 Aquarium System (158 Gallons) (incl. 4 x ReefLED 115) (Bulk Reef Supply) - no price in the page source
+- g180: Red Sea REEFER MAX 750 G3 Aquarium System (158 Gallons) (Bulk Reef Supply) - no price in the page source
+- g180: Red Sea REEFER MAX S-850 G3 Aquarium System (180 Gallons) (Bulk Reef Supply) - no price in the page source
+- g180: Red Sea REEFER S-850 G3 Aquarium System (180 Gallons) (Bulk Reef Supply) - no price in the page source
+- g180: Waterbox Infinia Reef 2306 (Petco) - needs Claude in Chrome
+- g180: Waterbox Clear 7225 (Petco) - needs Claude in Chrome
+- g180: Waterbox Peninsula 7225 (Petco) - needs Claude in Chrome
+- g2_5: Aqueon MiniBow LED kit - no price in the page source
+- g2_5: Marineland Standard Rectangular 2.5 gal (Marineland (maker)) - no price in the page source
+- g2_5: NICREW 2.5 Gallon Nano Nature Aquarium Kit Basic Black (Amazon) - no price in the page source
+- g2_5: minilake 2.5 Gallon Nano Aquarium Starter Kit Rimless Glass (Amazon) - no price in the page source
+- g2_5: AWXZOM Nano Tall Rimless 2.85 Gal (Amazon) - no price in the page source
+- g2_5: Imagitarium Open-Glass Aquarium Tank 2.5 gal (Petco) - needs Claude in Chrome
+- g2_5: Imagitarium Shallow Glass Aquarium Kit with lighting, filtration & accessories 2.5 gal (Petco) - needs Claude in Chrome
+- g20h: Marineland Standard Rectangular 20 gal High (Marineland (maker)) - no price in the page source
+- g20h: Tetra 20 Gallon Complete Tropical Fish Tank Kit (Amazon) - no price in the page source
+- g20h: Tetra ColorFusion 20 Gallon Complete Aquarium Kit (Amazon) - no price in the page source
+- g20h: GloFish 20 Gallon Complete Fish Tank Kit (Amazon) - no price in the page source
+- g20h: Rusepin Aquarium Tank, Glass, 20 Gal (Amazon) - no price in the page source
+- g20h: Lifegard Aquatics Crystal Rimless Aquarium 20 Gallon (Amazon) - no price in the page source
+- g20h: SubstrateSource 20 Gallon Glass Aquarium 24x12.5x17.25 (Amazon) - no price in the page source
+- g20h: XDPET Ultra Clear Glass Aquarium Large Rimmed (25 gal) (Amazon) - no price in the page source
+- g20h: Vimvins 20 Gallon Glass Fish Tank (Amazon) - no price in the page source
+- g20h: Fluval EVO XII Marine Kit 13.5 gal (Petco) - needs Claude in Chrome
+- g20h: Tetra Complete LED Aquarium Kit for Goldfish, 20 Gallon (Walmart (sold and shipped by Walmart.com)) - no price in the page source
+- g20h: Aqueon Aquarium Fish Tank Starter Kit with LED Lighting 20 High (20 gal) (Walmart (sold and shipped by Walmart.com)) - no price in the page source
+- g20h: Aqueon LED SmartClean Starter Kit 20 gal (Aqueon (maker)) - no price in the page source
+- g20h: Aqueon Rectangle LED Kit 20 High gal (20 gal) (Aqueon (maker)) - no price in the page source
+- g20h: Marineland BIO-Wheel LED Aquarium Kit (Marineland (maker)) - no price in the page source
+- g20l: Aqueon 20 Gallon Long (Tractor Supply listing) - no price in the page source
+- g20l: Marineland Standard Rectangular 20 long - HTTP 403
+- g20l: CLBA 20 Gallon Rectangular Rimless Ultra Clear Nano Aquarium (Amazon) - no price in the page source
+- g20l: Gingerbread Pet Supply Low Iron Ultra Clear Rimless Glass Aquarium 20 Gallon Long (Amazon) - no price in the page source
+- g210: Red Sea REEFER Deluxe Peninsula S-950 G3 Aquarium System (200 Gallons) (incl. 4 x ReefLED 170) (Bulk Reef Supply) - no price in the page source
+- g210: Red Sea REEFER MAX Peninsula S-950 G3 Aquarium System (200 Gallons) (Bulk Reef Supply) - no price in the page source
+- g210: Red Sea REEFER MAX S-1000 G3 Aquarium System (210 Gallons) (Bulk Reef Supply) - no price in the page source
+- g210: Red Sea REEFER S-1000 G3 Aquarium System (210 Gallons) (Bulk Reef Supply) - no price in the page source
+- g29: Marineland Standard Rectangular 29 - HTTP 403
+- g29: Tetra 29 Gallon Glass LED Aquarium Kit (Walmart (sold and shipped by Walmart.com)) - no price in the page source
+- g29: Aqueon Rectangle LED Kit 29 gal (Aqueon (maker)) - no price in the page source
+- g29: Tetra Complete LED Aquarium Kit 29 gal (Tetra (maker)) - no price in the page source
+- g29: Tetra 29 Gallon Complete Tropical Fish Tank Kit (Amazon) - no price in the page source
+- g29: Tetra 29 Gallon Glass Aquarium, Rectangular (bare tank) (Amazon) - no price in the page source
+- g29: Imagitarium LED Aquarium Kit 29 gal (Petco) - needs Claude in Chrome
+- g300: Marineland Standard Rectangular 265 gal (Marineland (maker)) - no price in the page source
+- g37: Marineland Standard Rectangular 37 gal (Marineland (maker)) - no price in the page source
+- g3c: Vibrant Life Life Betta View Aquarium Starter Kit, 3 Gallon (Walmart (sold and shipped by Walmart.com)) - no price in the page source
+- g3c: Aqueon Frameless Cube 3 gal (Aqueon (maker)) - no price in the page source
+- g3c: Tetra Cube 3 Gallon Starter Fish Tank Kit (Amazon) - no price in the page source
+- g3c: LANDEN Aquarium Cube 3.7 Gallon Rimless 25C (Amazon) - no price in the page source
+- g3c: AquarCraft 4.1 Gallon Rimless Low Iron Cube (Amazon) - no price in the page source
+- g3c: Imagitarium Betta Cube Kit 2.5 gal Blue (Petco) - needs Claude in Chrome
+- g3c: Lifegard Aquatics Ultra Low Iron Betta Filter Kit (alt) (Petco) - needs Claude in Chrome
+- g40b: Generic (That Pet Place listing) 40 Gallon Breeder Black - no price in the page source
+- g40b: Allcolor Low Iron Rimless Aquarium Classic Silhouette 34 Gal (Amazon) - no price in the page source
+- g40b: Zoo Med Aquatic Turtle Kit 40 gal (Petco) - needs Claude in Chrome
+- g5_5: Lifegard Aquatics Ultra Low Iron Glass Aquarium 14.17 x 8.66 x 10.24 (Petco) - needs Claude in Chrome
+- g5_5: Aqueon Standard Glass Rectangle 5.5 gal (Aqueon (maker)) - no price in the page source
+- g5_5: Aqueon Rimless Rectangle 5.5 gal (Aqueon (maker)) - no price in the page source
+- g5_5: Aqueon 5.5 LED Aquarium Starter Kit (5.5 gal) (Aqueon (maker)) - no price in the page source
+- g5_5: Wonderfactory 5 Gallon Smart Fish Tank App Controlled Glass Betta Kit (Amazon) - no price in the page source
+- g5_5: Wonderfactory 5 Gallon Small Glass Aquarium Kit Starter Set (Amazon) - no price in the page source
+- g5_5: Imagitarium Open-Glass Aquarium Tank 5.5 gal (Petco) - needs Claude in Chrome
+- g5_5: Imagitarium LED Aquarium Kit 5.5 gal (Petco) - needs Claude in Chrome
+- g5: GloFish 5 gal Kit with blue and white LEDs (Petco) - needs Claude in Chrome
+- g5: Vibrant Life Life 5-Gallon Bow-Front Glow/White Aquarium Starter Kit (5 gal) (Walmart (sold and shipped by Walmart.com)) - no price in the page source
+- g5: GloFish LED Aquarium Kit 5 gal (PetSmart) - no price in the page source
+- g5: Marineland Standard Rectangular 5.5 gal (Marineland (maker)) - no price in the page source
+- g5: Tetra ColorFusion Bubbling LED Aquarium Kit (Tetra (maker)) - no price in the page source
+- g5: LANDEN Aquarium 36N 5 Gallon Nano Rimless (Amazon) - no price in the page source
+- g5: minilake 5 Gallon Rimless Glass Fish Tank (Amazon) - no price in the page source
+- g5: minilake 5 Gallon Glass Aquarium Starter Kit Rimless (Amazon) - no price in the page source
+- g50b: Red Sea REEFER 250 G3 Aquarium System (54 Gallons) (Bulk Reef Supply) - no price in the page source
+- g50b: Red Sea REEFER Deluxe 250 G3 Aquarium System (54 Gallons) (incl. 2 x ReefLED 115) (Bulk Reef Supply) - no price in the page source
+- g50b: Red Sea REEFER MAX 250 G3 Aquarium System (54 Gallons) (Bulk Reef Supply) - no price in the page source
+- g50b: Fluval Premium LED Kit 45 gal Bow (Fluval (maker)) - HTTP 403
+- g50b: Fluval Visi-White 90P Aquarium Set 53.6 gal (Fluval (maker)) - HTTP 403
+- g50b: Fluval Premium Aquarium Kit 45 Bow with Cabinet 45 gal (Fluval (maker)) - HTTP 403
+- g50b: LANDEN Aquarium 90P Wide 55 Gallon Rimless (Amazon) - no price in the page source
+- g50b: Waterbox Clear 3620 (49.1 gal) (Petco) - needs Claude in Chrome
+- g50b: Waterbox AIO 503 (49.1 gal) (Petco) - needs Claude in Chrome
+- g55: Aqueon Rectangle LED Kit 55 gal (Aqueon (maker)) - no price in the page source
+- g55: Tetra LED 55 Gallon Complete Fish Tank Kit (Amazon) - no price in the page source
+- g55: Tetra LED 55 Gallon Complete Fish Tank Kit (second listing) (Amazon) - no price in the page source
+- g60b: Waterbox AIO 654 (65.8 gal) (Petco) - needs Claude in Chrome
+- g65: Fluval Shaker Aquarium & Cabinet Set 66.5 gal (Fluval (maker)) - HTTP 403
+- g65: Waterbox Eden X 60 w/ FLED 34 (59 gal) (Petco) - needs Claude in Chrome
+- g6c: BEGONDIS Rimless Low-Iron Glass Aquarium 7.1 Gal (Amazon) - no price in the page source
+- g6c: Aqueon Frameless Cube 6 gal (Aqueon (maker)) - no price in the page source
+- g6c: Allcolor Low Iron Rimless Aquarium Classic Silhouette 7 Gal (Amazon) - no price in the page source
+- g6c: Lifegard Aquatics 7 Gallon Cube Low Iron 5mm (Amazon) - no price in the page source
+- g6c: Lifegard Aquatics 5 Gallon Cube Low Iron 5mm (Amazon) - no price in the page source
+- g6c: minilake 7 Gallon Rimless Cube Fish Tank (Amazon) - no price in the page source
+- g6c: AquarCraft 6.5 Gallon Rimless Low Iron Cube (Amazon) - no price in the page source
+- g75: Aqueon Reef-Ready Rectangle 75 gal (Aqueon (maker)) - no price in the page source
+- g75: LANDEN Aquarium 120P 72 Gallon Rimless (Amazon) - no price in the page source
+- g75: Waterbox Marine X 1104 (Petco) - needs Claude in Chrome
+- g75: Waterbox Clear 4820 (72.2 gal) (Petco) - needs Claude in Chrome
+- g75: Waterbox Eden X 80 Peninsula w/ FLED 46 (80 gal) (Petco) - needs Claude in Chrome
+- g75: Red Sea REEFER 350 G3 Aquarium System (72 Gallons) (Bulk Reef Supply) - no price in the page source
+- g75: Red Sea REEFER Deluxe 350 G3 Aquarium System (72 Gallons) (incl. 2 x ReefLED 115) (Bulk Reef Supply) - no price in the page source
+- g75: Red Sea REEFER MAX 350 G3 Aquarium System (72 Gallons) (Bulk Reef Supply) - no price in the page source
+- g75: Aqueon Standard Glass Rectangle 75 gal (Aqueon (maker)) - no price in the page source
+- g75: Aqueon Standard Glass Rectangle 75 gal (second variant, SKU 100116075) (Aqueon (maker)) - no price in the page source
+- g8c: Fluval Plant Aquarium Starter Kit 9 gal (Fluval (maker)) - HTTP 403
+- g8c: IOAOI Coralland 8-Gallon Saltwater Aquarium Low Iron 45-degree (8 gal) (Amazon) - no price in the page source
+- n_36x18x24: Reptizoo 67 Gallon Front-Opening Glass (RHK11) - no price in the page source
+- n_allcolor_low_iron_rimless_6: Allcolor Low Iron Rimless Aquarium 6 Gal (Amazon) - no price in the page source
+- n_allcolor_low_iron_rimless_6: AQUA DAREN 6 Gallon Rimless Aquarium Ultra-Clear (Amazon) - no price in the page source
+- n_aqua_daren_15_rimless_ultra_: AQUA DAREN 15 Gallon Rimless Aquarium Ultra-Clear (Amazon) - no price in the page source
+- n_aqua_daren_15_rimless_ultra_: Waterbox AIO 15 Cube w/ FLED (15 gal) (Petco) - needs Claude in Chrome
+- n_aquarcraft_3_5_rimless_nano_: AquarCraft 3.5 Gallon Rimless Nano Betta Tank (Amazon) - no price in the page source
+- n_aqueon_frameless_cube_1: Aqueon Frameless Cube 1 gal (Aqueon (maker)) - no price in the page source
+- n_aqueon_frameless_cube_60: Aqueon Frameless Cube 60 gal (Aqueon (maker)) - no price in the page source
+- n_aqueon_frameless_cube_60: Aqueon Frameless Cube Aquarium (Petco) - needs Claude in Chrome
+- n_aqueon_standard_glass_rectan: Aqueon Standard Glass Rectangle 38 gal (Aqueon (maker)) - no price in the page source
+- n_aqueon_standard_glass_rectan: Marineland Standard Rectangular 40 gal High (Marineland (maker)) - no price in the page source
+- n_coralife_biocube_16: Coralife Smart BioCube Jr 14 gal (Coralife (maker)) - no price in the page source
+- n_coralife_biocube_16: Coralife LED Biocube Aquarium Starter Kit 14 Gallon (acrylic) (Amazon) - no price in the page source
+- n_ewonlife_3_betta_plastic_all: eWonLife 3 Gallon Betta Tank Plastic All-in-One Starter Kit (acrylic) (Amazon) - no price in the page source
+- n_ewonlife_3_betta_plastic_all: MCCKLE 5 Gallon Fish Tank Starter Kit (acrylic) (Amazon) - no price in the page source
+- n_ewonlife_3_betta_plastic_all: Maxdot 3.2 Gallon Cylindrical Glass Fish Tank (Amazon) - no price in the page source
+- n_ewonlife_3_betta_plastic_all: Lifegard Aquatics Low Iron Ultra Clear 3.8 gal (Petco) - needs Claude in Chrome
+- n_exo_terra_24x18x24: Reptizoo Double Hinge Glass Terrarium 24x18x24 - no price in the page source
+- n_fluval_evo_13_5: Fluval Evo 13.5 gal (Fluval (maker)) - HTTP 403
+- n_fluval_kuhl_microscaping_bla: Fluval Kuhl Microscaping Kit (black) (Petco) - needs Claude in Chrome
+- n_fluval_kuhl_microscaping_bla: JBJ AquaZen Rimless Desktop 4 gal (Petco) - needs Claude in Chrome
+- n_fluval_kuhl_microscaping_bla: JBJ AquaZen Rimless Desktop 4 gal kit (Petco) - needs Claude in Chrome
+- n_fluval_liv_microscaping_16_g: Fluval Liv Microscaping 16 gram kit (white/teak) (Petco) - needs Claude in Chrome
+- n_fluval_shaker_and_cabinet_se: Fluval Shaker Aquarium & Cabinet Set 44 gal (Fluval (maker)) - HTTP 403
+- n_fluval_shaker_and_cabinet_se: Waterbox Eden 40 w/ FLED 30 (39.5 gal) (Petco) - needs Claude in Chrome
+- n_fluval_siena_and_cabinet_set: Fluval Siena Aquarium & Cabinet Set 72 gal (Fluval (maker)) - HTTP 403
+- n_fluval_siena_and_cabinet_set: Empire USA 75 Gallon Starfire Aquarium w/ Center Overflow 36x24x20 (Amazon) - no price in the page source
+- n_fluval_siena_and_cabinet_set: Red Sea REEFER 300 G3 Aquarium System (65 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_fluval_siena_and_cabinet_set: Red Sea REEFER Deluxe 300 G3 Aquarium System (65 Gallons) (incl. 2 x ReefLED 115) (Bulk Reef Supply) - no price in the page source
+- n_fluval_siena_and_cabinet_set: Red Sea REEFER Deluxe Peninsula 350 G3 Aquarium System (73 Gallons) (incl. 2 x ReefLED 115) (Bulk Reef Supply) - no price in the page source
+- n_fluval_siena_and_cabinet_set: Red Sea REEFER MAX 300 G3 Aquarium System (65 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_fluval_siena_and_cabinet_set: Red Sea REEFER MAX Peninsula 350 G3 Aquarium System (73 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_fluval_siena_and_cabinet_set: Red Sea REEFER Peninsula 350 G3 Aquarium System (73 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_fluval_siena_and_cabinet_set: Waterbox Marine X 903 (Petco) - needs Claude in Chrome
+- n_fluval_siena_and_cabinet_set: JBJ All-in-One Rimless Flat Panel 65 gal (Petco) - needs Claude in Chrome
+- n_fluval_siena_and_cabinet_set: JBJ Rimless Flat Panel Kit 65 gal on cabinet (black/white) (Petco) - needs Claude in Chrome
+- n_fluval_spec_v_5: Fluval Spec V 5 gal (Fluval (maker)) - HTTP 403
+- n_fluval_visi_white_60p_set_20: Fluval Visi-White 60P Aquarium Set 20.6 gal (Fluval (maker)) - HTTP 403
+- n_fluval_visi_white_60p_set_20: Allcolor Low Iron Rimless Aquarium Classic Silhouette 21 Gal (Amazon) - no price in the page source
+- n_fluval_visi_white_60p_set_20: SC Aquariums Empire USA 24 Gallon All-in-One Aquarium Kit Rimless (Amazon) - no price in the page source
+- n_fluval_visi_white_60p_set_20: Waterbox AIO 25 Peninsula (25 gal) (Petco) - needs Claude in Chrome
+- n_fluval_visi_white_60p_set_20: Waterbox Clear Mini 25 (25 gal) (Petco) - needs Claude in Chrome
+- n_fluval_visi_white_60p_set_20: Lifegard Aquatics Low Iron Ultra Clear 24.09 gal (Petco) - needs Claude in Chrome
+- n_fzone_fzone_6_4_shallow_riml: FZONE 6.4 Gal Shallow Rimless Aquarium (L45-W30) (Amazon) - no price in the page source
+- n_fzone_fzone_6_4_shallow_riml: Ultum Nature Systems Dual AIO 45SA Rimless 6 Gallon (Amazon) - no price in the page source
+- n_fzone_fzone_9_shallow_rimles: FZONE 9 Gal Shallow Rimless Aquarium (L60-W36) (Amazon) - no price in the page source
+- n_hyuvcx_5_3_fish_betta_starte: HYUVCX 5.3 Gallon Fish Tank Betta Starter Kit (Amazon) - no price in the page source
+- n_imagitarium_cube_14: Aqueon Frameless Cube 14 gal (Aqueon (maker)) - no price in the page source
+- n_imagitarium_cube_14: Aquatop High Clarity Low Iron Glass Cube 11.3 Gallon (Amazon) - no price in the page source
+- n_imagitarium_cube_14: AquarCraft 16 Gallon Rimless Low Iron Cube (Amazon) - no price in the page source
+- n_imagitarium_cube_14: Fluval Flex 15 Kit (black) (15 gal) (Petco) - needs Claude in Chrome
+- n_imagitarium_cube_14: Fluval Flex 9 Kit (white) (9 gal) (Petco) - needs Claude in Chrome
+- n_imagitarium_cube_14: HELLOREEF GloFish 15 gal Kit (Petco) - needs Claude in Chrome
+- n_imagitarium_cube_14: Waterbox AIO 10 Cube (10 gal) (Petco) - needs Claude in Chrome
+- n_imagitarium_cube_14: Penn-Plax Planting kit (Petco) - needs Claude in Chrome
+- n_imagitarium_cube_14: Marineland 10 Gallon Glass Aquarium Kit (Marineland (maker)) - no price in the page source
+- n_imagitarium_cube_14: Fluval Flex 9 gal (Fluval (maker)) - HTTP 403
+- n_imagitarium_cube_14: Fluval Flex 2.0 9 gal (Fluval (maker)) - HTTP 403
+- n_imagitarium_cube_14: Fluval Flex 9 Gallon Glass Aquarium Kit, Black (Amazon) - no price in the page source
+- n_imagitarium_cube_14: LANDEN Aquarium Cube 15.6 Gallon Rimless 40C (Amazon) - no price in the page source
+- n_imagitarium_cube_14: LANDEN Aquarium Cube 11.5 Gallon Rimless 36C (Amazon) - no price in the page source
+- n_imagitarium_cube_14: Lifegard Aquatics 12 Gallon Cube Low Iron 5mm (Amazon) - no price in the page source
+- n_imagitarium_cube_14: Lifegard Aquatics 15 Gallon Cube Low Iron 6mm (Amazon) - no price in the page source
+- n_imagitarium_cube_35: Aqueon Frameless Cube 35 gal (Aqueon (maker)) - no price in the page source
+- n_imagitarium_cube_35: Red Sea REEFER 170 G3 Aquarium System (33 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_imagitarium_cube_35: Red Sea REEFER Deluxe 170 G3 Aquarium System (33 Gallons) (incl. 1 x ReefLED 115) (Bulk Reef Supply) - no price in the page source
+- n_imagitarium_cube_35: Red Sea REEFER MAX 170 G3 Aquarium System (33 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_imagitarium_cube_35: Marineland Frameless Cube Aquarium (Marineland (maker)) - no price in the page source
+- n_imagitarium_cube_35: LANDEN Aquarium 60H 30 Gallon Rimless (Amazon) - no price in the page source
+- n_imagitarium_cube_35: Imagitarium Cube Glass Aquarium Kit with lighting, filtration & accessories (Petco) - needs Claude in Chrome
+- n_imagitarium_cube_35: Waterbox AIO 352 (33 gal) (Petco) - needs Claude in Chrome
+- n_imagitarium_cube_35: Waterbox Clear 2420 (Petco) - needs Claude in Chrome
+- n_imagitarium_cube_35: Waterbox Marine X 602 (Petco) - needs Claude in Chrome
+- n_imagitarium_cube_35: JBJ Nano-Cube All-in-One 24 gal (Petco) - needs Claude in Chrome
+- n_imagitarium_glass_versa_6_6: Imagitarium Glass Versa Aquarium 6.6 gal (Petco) - needs Claude in Chrome
+- n_imagitarium_shallow_13_3: JBJ Rimless Desktop Flat Panel Peninsula 10 gal (Petco) - needs Claude in Chrome
+- n_imagitarium_shallow_13_3: JBJ Rimless Desktop Series Flat Panel 10 gal (Petco) - needs Claude in Chrome
+- n_imagitarium_shallow_13_3: Lifegard Aquatics Low Iron Ultra Clear 14.26 gal (Petco) - needs Claude in Chrome
+- n_imagitarium_shallow_28: Marineland Exhibit Series Wi-Fi LED Kit 25 gal (with stand) (Marineland (maker)) - no price in the page source
+- n_imagitarium_shallow_28: Fluval Flex 32.5 gal (Fluval (maker)) - HTTP 403
+- n_imagitarium_shallow_28: GloFish 20 Gallon Premium Fish Tank Kit (Amazon) - no price in the page source
+- n_imagitarium_shallow_28: Fluval Flex 32.5 gal Kit (black) (Petco) - needs Claude in Chrome
+- n_imagitarium_shallow_28: Waterbox Clear Mini 30 (31 gal) (Petco) - needs Claude in Chrome
+- n_innovative_marine_innovative: Innovative Marine Marine Starter Kit Aquarium 25 Gallon Lagoon (Amazon) - no price in the page source
+- n_innovative_marine_nuvo_ext_1: Red Sea REEFER 425 G3 Aquarium System (91 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_innovative_marine_nuvo_ext_1: Red Sea REEFER Deluxe 425 G3 Aquarium System (91 Gallons) (incl. 2 x ReefLED 115) (Bulk Reef Supply) - no price in the page source
+- n_innovative_marine_nuvo_ext_1: Red Sea REEFER MAX 425 G3 Aquarium System (91 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_jbj_all_in_one_rimless_flat_: JBJ All-in-One Rimless Flat Panel 45 gal (Petco) - needs Claude in Chrome
+- n_jbj_all_in_one_rimless_flat_: JBJ Rimless Flat Panel Kit 45 gal on cabinet (black/white) (Petco) - needs Claude in Chrome
+- n_jbj_aquazen_rimless_desktop_: JBJ AquaZen Rimless Desktop 10 gal (Petco) - needs Claude in Chrome
+- n_jbj_aquazen_rimless_desktop_: JBJ AquaZen Rimless Desktop 10 gal kit (Petco) - needs Claude in Chrome
+- n_jbj_aquazen_rimless_desktop_: JBJ Nano Rimless 10G AIO (10 gal) (Petco) - needs Claude in Chrome
+- n_jbj_aquazen_rimless_desktop_: Dennerle Shrimp King Kit 10 gal (Petco) - needs Claude in Chrome
+- n_jbj_aquazen_rimless_desktop_: Dennerle Scapers Tank Kit (Petco) - needs Claude in Chrome
+- n_jbj_nano_cube_wifi_40w_led: JBJ Nano-Cube WiFi 40W LED (28 gal) (Petco) - needs Claude in Chrome
+- n_jbj_rimless_desktop_flat_pan: JBJ Rimless Desktop Flat Panel 8 gal (Petco) - needs Claude in Chrome
+- n_jbj_rimless_desktop_flat_pan: Lifegard Aquatics Low Iron Ultra Clear 7.43 gal (Petco) - needs Claude in Chrome
+- n_jengu_jengu_t1_2_1_betta_nan_: Jengu T1 2.1 Gal Betta Nano Desktop Aquarium Kit (variant) (Amazon) - no price in the page source
+- n_jengu_jengu_t1_2_1_betta_nan: Jengu T1 2.1 Gal Betta Nano Desktop Aquarium Kit (Amazon) - no price in the page source
+- n_landen_landen_75h_37_rimless: LANDEN Aquarium 75H 37 Gallon Rimless (Amazon) - no price in the page source
+- n_landen_landen_long_10_8_riml: LANDEN Aquarium Long 10.8 Gallon Rimless 90LG (Amazon) - no price in the page source
+- n_landen_landen_long_10_8_riml: Lifegard Aquatics Ultra Low Iron Bookshelf Glass 31.89 in (Petco) - needs Claude in Chrome
+- n_landen_landen_long_3_5_rimle: LANDEN Aquarium Long 3.5 Gallon Rimless 45LG (Amazon) - no price in the page source
+- n_landen_landen_tall_10_rimles: LANDEN Aquarium Tall 10 Gallon Rimless 30T (Amazon) - no price in the page source
+- n_landen_landen_tall_10_rimles: LUXFIS Vertical Tall 10 Gallon 6mm Rimless (Amazon) - no price in the page source
+- n_landen_landen_tall_10_rimles: Fluval 20L Betta Kit (Petco) - needs Claude in Chrome
+- n_lifegard_lifegard_2_nano_cub: Lifegard 2 Gallon Nano Cube Low Iron (Amazon) - no price in the page source
+- n_lifegard_lifegard_2_nano_cub: Vibrant Life Life Betta View Aquarium Starter Kit, 1.5 Gallon (Walmart (sold and shipped by Walmart.com)) - no price in the page source
+- n_lifegard_lifegard_bookshelf__: Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (Amazon) - no price in the page source
+- n_lifegard_lifegard_bookshelf_: Lifegard Aquatics Bookshelf Aquarium 16 Gallon 6mm (Amazon) - no price in the page source
+- n_lifegard_lifegard_bookshelf_: Lifegard Aquatics Ultra Low Iron Bookshelf Glass 33.85 in (Petco) - needs Claude in Chrome
+- n_lifegard_low_iron_ultra_clea: Lifegard Aquatics Low Iron Ultra Clear 4.1 gal (Petco) - needs Claude in Chrome
+- n_lifegard_low_iron_ultra_clea: GloFish Crescent Aquarium Kit 3 Gallons (Walmart (sold and shipped by Walmart.com)) - no price in the page source
+- n_lifegard_ultra_low_iron_book_: Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in (Petco) - needs Claude in Chrome
+- n_lifegard_ultra_low_iron_book: Lifegard Aquatics Ultra Low Iron Bookshelf Glass 29.92 in (Petco) - needs Claude in Chrome
+- n_lifegard_ultra_low_iron_w_fi: Lifegard Aquatics Ultra Low Iron Aquarium w/ filter 11.81 x 11.81 x 13.77 (alt) (Petco) - needs Claude in Chrome
+- n_marineland_exhibit_series_wi: Marineland Exhibit Series Wi-Fi LED Kit 29 gal (with stand) (Marineland (maker)) - no price in the page source
+- n_marineland_half_moon_combo_2: Marineland Half-Moon Aquarium Combo 20 / 30 gal (Marineland (maker)) - no price in the page source
+- n_marineland_half_moon_combo_2: Marineland Standard Rectangular 30 gal Extra-High (Marineland (maker)) - no price in the page source
+- n_marineland_half_moon_combo_2: TARARIUM 20 Gallon Fish Tank Betta Starter Kit 100% Glass (Amazon) - no price in the page source
+- n_marineland_high_definition_l: Marineland High Definition LED Ensemble Aquarium and Stand 60 gal (Marineland (maker)) - no price in the page source
+- n_marineland_high_definition_l: Marineland Standard Rectangular 60 gal (Marineland (maker)) - no price in the page source
+- n_marineland_marineland_portra: MarineLand Portrait 5 Gallon Fish Tank Kit (Amazon) - no price in the page source
+- n_marineland_portrait_desktop_: Marineland Portrait Desktop Kit 5 gal (Marineland (maker)) - no price in the page source
+- n_marineland_portrait_desktop_: Fluval Chi Aquarium Kit (Fluval (maker)) - HTTP 403
+- n_marineland_standard_rectangu______: Marineland Standard Rectangular 150 gal Extra-High (Marineland (maker)) - no price in the page source
+- n_marineland_standard_rectangu_____: Marineland Standard Rectangular 110 gal (Marineland (maker)) - no price in the page source
+- n_marineland_standard_rectangu____: Marineland Standard Rectangular 40 gal (Marineland (maker)) - no price in the page source
+- n_marineland_standard_rectangu___: Marineland Standard Rectangular 30 gal Breeder (Marineland (maker)) - no price in the page source
+- n_marineland_standard_rectangu___: LANDEN Aquarium Shallow 22 Gallon Rimless 75S (Amazon) - no price in the page source
+- n_marineland_standard_rectangu__: Marineland Standard Rectangular 25 gal (Marineland (maker)) - no price in the page source
+- n_marineland_standard_rectangu_: Marineland Standard Rectangular 20 gal Extra-High (Marineland (maker)) - no price in the page source
+- n_marineland_standard_rectangu: Marineland Standard Rectangular 16 gal High (Marineland (maker)) - no price in the page source
+- n_marineland_standard_rectangu: Fluval Spec 16 gal (Fluval (maker)) - HTTP 403
+- n_minilake_5_vertical_rimless_: minilake 5 Gallon Vertical Rimless Fish Tank (Amazon) - no price in the page source
+- n_penn_plax_educational: Penn-Plax Educational Aquarium (Petco) - needs Claude in Chrome
+- n_penn_plax_penn_plax_spongebo: Penn-Plax SpongeBob SquarePants Plastic Starter Kit 1.5 gal (Walmart (sold and shipped by Walmart.com)) - no price in the page source
+- n_penn_plax_prism_nano_black: Penn-Plax Prism Nano Kit (black) (Petco) - needs Claude in Chrome
+- n_penn_plax_prism_nano_black: Dennerle Shrimp King Nano Shrimp Cube (Petco) - needs Claude in Chrome
+- n_pro_clear_systems_prostar_ri: Red Sea REEFER 200 G3 Aquarium System (42 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_pro_clear_systems_prostar_ri: Red Sea REEFER Deluxe 200 G3 Aquarium System (42 Gallons) (incl. 1 x ReefLED 115) (Bulk Reef Supply) - no price in the page source
+- n_pro_clear_systems_prostar_ri: Red Sea REEFER MAX 200 G3 Aquarium System (42 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: SC Aquariums Empire USA Starfire Glass Aquarium 150 Gallon 60x24x24 (Amazon) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Empire USA 150-3GO 150 Gallon Starfire Aquarium w/ Center Overflow (Amazon) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER 525 G3 Aquarium System (112 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER 625 G3 Aquarium System (132 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER Deluxe 625 G3 Aquarium System (132 Gallons) (incl. 2 x ReefLED 170) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER Deluxe Peninsula S-700 G3 Aquarium System (150 Gallons) (incl. 3 x ReefLED 170) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Waterbox Infinia Reef 1905 (Petco) - needs Claude in Chrome
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER Deluxe S-700 G3 Aquarium System (149 Gallons) (incl. 3 x ReefLED 170) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER MAX 525 G3 Aquarium System (112 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER MAX 625 G3 Aquarium System (132 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER MAX Peninsula S-700 G3 Aquarium System (150 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER MAX S-700 G3 Aquarium System (149 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER Peninsula S-700 G3 Aquarium System (150 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Red Sea REEFER S-700 G3 Aquarium System (149 Gallons) (Bulk Reef Supply) - no price in the page source
+- n_sc_empire_usa_starfire_glass: Waterbox Clear 6025 (Petco) - needs Claude in Chrome
+- n_sc_empire_usa_starfire_glass: Waterbox Peninsula 6025 (Petco) - needs Claude in Chrome
+- n_tailwag_fable_2_hydroponic_f: Tailwag Fable 2 Gallon Hydroponic Fish Tank Desktop Kit (Amazon) - no price in the page source
+- n_tailwag_fable_2_hydroponic_f: Ahua Walsong 2.8 Gallon Nano Aquarium Starter Kit with Light (Amazon) - no price in the page source
+- n_tailwag_fable_6_hydroponic_f: Tailwag Fable 6 Gallon Hydroponic Fish Tank Desktop Kit (Amazon) - no price in the page source
+- n_tailwag_fable_6_hydroponic_f: YHDSYN 6 Gallon Betta Fish Tank 7-in-1 Starter Kit (Amazon) - no price in the page source
+- n_tetra_tetra_connect_28_wi_fi: Tetra Connect 28 gal Aquarium Kit (Wi-Fi feeder) (Tetra (maker)) - no price in the page source
+- n_tetra_tetra_connect_28_wi_fi: Waterbox Eden 30 w/ FLED 21 (white) (29.4 gal) (Petco) - needs Claude in Chrome
+- n_tropical_marine_centre_kreis: Tropical Marine Centre Kreisel for Aquatics 10 L (Petco) - needs Claude in Chrome
+- n_vehipa_vehipa_betta_fish_1_a: Vehipa Betta Fish Tank 1 Gal Acrylic Nano Kit Black (Amazon) - no price in the page source
+- n_vehipa_vehipa_betta_fish_1_a: Vehipa 1 Gal Betta Acrylic Tank Kit White (Amazon) - no price in the page source
+- n_vehipa_vehipa_betta_fish_1_a: AWXZOM Nano Rimless 1.1 Gal (Amazon) - no price in the page source
+- n_vehipa_vehipa_betta_fish_2_4: Vehipa Betta Fish Tank 2.4 Gallon Glass Kit (Amazon) - no price in the page source
+- n_vehipa_vehipa_betta_fish_2_4: EVIEUN 2.9 Gallon Small Glass Fish Tank Kit (Amazon) - no price in the page source
+- n_vehipa_vehipa_betta_fish_2_4: EVIEUN 2.2 Gallon Betta Tank Black (Amazon) - no price in the page source
+- n_vehipa_vehipa_betta_fish_2_4: Hjarta 3 Gallons Ultra-Clear Rimless (Amazon) - no price in the page source
+- n_vivohome_vivohome_2_smart_fi: VIVOHOME 2 Gallon Smart Fish Tank with App and Auto Feeder (Amazon) - no price in the page source
+- n_waterbox_cube_20: Marineland Exhibit Series Wi-Fi LED Kit 20 gal (with stand) (Marineland (maker)) - no price in the page source
+- n_waterbox_cube_20: Waterbox AIO 20 Cube (20 gal) (Petco) - needs Claude in Chrome
+- n_waterbox_cube_20: Waterbox Eden 20 w/ FLED 17 (17 gal) (Petco) - needs Claude in Chrome
+- n_waterbox_cube_20: JBJ All-in-One Rimless Flat Panel 25 gal (Petco) - needs Claude in Chrome
+- n_waterbox_cube_20: JBJ Rimless Flat Panel Kit 25 gal on cabinet (black/white) (Petco) - needs Claude in Chrome
+- n_waterbox_cube_20: Penn-Plax Aquaterrium (Petco) - needs Claude in Chrome
+- n_waterbox_infinia_frag_1254: Waterbox Infinia Frag 1254 (Petco) - needs Claude in Chrome
+- n_waterbox_infinia_frag_1555: Waterbox Infinia Frag 1555 (Petco) - needs Claude in Chrome
+- n_waterbox_infinia_frag_1756: Waterbox Infinia Frag 1756 (Petco) - needs Claude in Chrome
+- n_zoo_med_axolotl: Zoo Med Axolotl Kit (Petco) - needs Claude in Chrome
+- t12x18x12: Exo Terra Pro Terrarium 12x12x18 (PT4401) - no price in the page source
+- t18x18x18: Exo Terra Pro Terrarium 18x18x18 (PT4404) - no price in the page source
+- t18x18x18: Reptizoo RK0105S Glass Terrarium - no price in the page source
+- t18x24x18: Exo Terra Pro Terrarium 18x18x24 (PT4405) - no price in the page source
+- t18x24x18: Reptizoo RK0110NS knock-down Glass Terrarium - no price in the page source
+- t18x24x18: Zoo Med Naturalistic Terrarium 18x18x24 (ZMNT4) - no price in the page source
+- t36x18x18: Reptizoo Glass Terrarium 36x18x18 - no price in the page source
+- t48x24x24: Carolina Custom Cages 4x2x2 PVC - no price in the page source
+- t8x8x8: Exo Terra Glass Terrarium Nano 8x8x12 - no price in the page source
+
+# Bundles (src/data/deals.json)
+
+37 bundles read: 17 unchanged, 13 price changes, 2 sales seen, 6 sales ended, 1 dead links, 1 held for review, 5 unreadable.
+
+## Bundle sales seen (2)
+- Petco Imagitarium Breeder Open-Glass Aquarium 40 gal (bare tank, no lid): $75.00, list $150.00 (50 % off)
+- Target Repti Zoo 40 gal glass terrarium (bare): $199.99, list $299.99 (33 % off)
+
+## Bundle price changes (13)
+- Petco Imagitarium LED Aquarium Kit 10 gal: $69.74 -> $92.99 [CYBER25 code offered (code only, not a sale price)]
+- Petco Imagitarium LED Aquarium Kit 20 gal: $110.99 -> $147.99 [CYBER25 code offered]
+- Petco Imagitarium LED Aquarium Kit 29 gal: $122.24 -> $162.99 [CYBER25 code offered]
+- Petco Imagitarium LED Aquarium Kit 40 gal: $134.99 -> $179.99 [CYBER25 code offered]
+- Petco Imagitarium LED Aquarium Kit 55 gal: $187.49 -> $249.99 [CYBER25 code offered]
+- PetSmart Marineland High Definition LED Ensemble 75 gal: $449.99 -> $499.99
+- PetSmart Marineland Modern LED Aquarium & Stand Ensemble 60 gal: $349.99 -> $399.99
+- PetSmart Top Fin Cube Essentials Starter Kit 10 gal: $45.00 -> $44.99
+- PetSmart Top Fin Essentials Aquarium Starter Kit 29 gal: $82.99 -> $82.49
+- PetSmart Top Fin LED Black Glass Aquarium Kit 10 gal: $71.99 -> $89.99
+- PetSmart Top Fin Aquarium & Stand Ensemble 36 gal: $199.99 -> $249.99
+- PetSmart Zoo Med Leopard Gecko ReptiHabitat 20 gal (30x12x12): $109.99 -> $111.00
+- Walmart Tetra Complete Tropical Aquarium Kit 20 gal with LED: $142.97 -> $119.14 [no price in the page source]
+
+## Bundle sales ended (6)
+- Petco Imagitarium LED Aquarium Kit 10 gal: sale gone, now $92.99 (was $69.74 off $92.99)
+- Petco Imagitarium LED Aquarium Kit 20 gal: sale gone, now $147.99 (was $110.99 off $147.99)
+- Petco Imagitarium LED Aquarium Kit 29 gal: sale gone, now $162.99 (was $122.24 off $162.99)
+- Petco Imagitarium LED Aquarium Kit 40 gal: sale gone, now $179.99 (was $134.99 off $179.99)
+- Petco Imagitarium LED Aquarium Kit 55 gal: sale gone, now $249.99 (was $187.49 off $249.99)
+- PetSmart Top Fin LED Black Glass Aquarium Kit 10 gal: sale gone, now $89.99 (was $71.99 off $89.99)
+
+## Bundle dead links (1)
+- Tractor Supply Zoo Med ReptiHabitat Bearded Dragon Kit 40 gal - product page now lands on the Reptile Habitats & Terrariums category - https://www.tractorsupply.com/tsc/product/zoo-med-40-gallon-reptihabitat-bearded-dragon-kit-1406699
+
+## Bundles held for review (price far from the stored one; NOT applied) (1)
+- Walmart Tetra Complete LED Aquarium Kit 10 gal: stored $53.71, page $173.01 (x3.22) - https://www.walmart.com/ip/Tetra-10-Gallon-Glass-LED-Aquarium-Kit/1070285979
+
+## Bundles listed unavailable (2)
+- PetSmart Zoo Med Leopard Gecko ReptiHabitat 20 gal (30x12x12) - page lists it unavailable - https://www.petsmart.com/reptile/habitats-and-decor/terrariums/zoo-med-20-gallon-leopard-gecko-reptihabitat-5351767.html
+- Target Repti Zoo 40 gal glass terrarium (bare) - page lists it unavailable - https://www.target.com/p/-/A-88867032
+
+## Bundles unreadable (left as they were) (5)
+- Amazon Tetra 20 gal Aquarium Kit with LED, Filter & Heater - Amazon: Currently unavailable, no price shown
+- Chewy Aqueon SmartClean LED Aquarium Starter Kit 10 gal - needs Claude in Chrome
+- Chewy Tetra Complete Aquarium Kit with LED 10 gal - needs Claude in Chrome
+- Chewy Tetra Complete Aquarium Kit with LED 29 gal - needs Claude in Chrome
+- Chewy Tetra Aquarium + LED Lighting & Decor 20 gal - needs Claude in Chrome
