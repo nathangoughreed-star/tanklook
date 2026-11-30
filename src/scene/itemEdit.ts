@@ -4,6 +4,7 @@ import { rng } from '../art/paint';
 import { isFloat, isPatch } from '../art/plants';
 import { EPIPHYTES, LIBRARY, clampItem, itemDims, makeItem, perch } from './items';
 import { setPlantGrowth } from './growtime';
+import { stemLimit, densLimit } from './patch';
 import { HS_KEYS, cleanHs } from './hardgen';
 import { groundHeight } from './terrain';
 import { reseatPile } from './rockPile';
@@ -53,9 +54,12 @@ export const fullFloat = (it: Item, s: TankSetup) => { if (isFloat(it.variant) &
 export const ITEM_FIELDS: Record<string, (it: Item, v: number, s: TankSetup) => void> = {
   iSize: (it, v) => { it.size = v; },
   iGrowth: (it, v, s) => setPlantGrowth(it, v / 100, s),
-  iSpread: (it, v, s) => { it.spread = v; fullFloat(it, s); },
-  iDens: (it, v, s) => { it.dens = v / 100; fullFloat(it, s); },
-  iStems: (it, v) => { it.stems = v; },
+  // PD1: stems and floater density stop at an established patch (scene/patch.ts); a narrower spread lowers the stems with it
+  iSpread: (it, v, s) => { it.spread = v; if (it.stems != null) { const m = stemLimit(it, s, v); if (m != null) it.stems = Math.min(it.stems, m); } fullFloat(it, s); },
+  iDens: (it, v, s) => { const m = densLimit(it, s); it.dens = (m != null ? Math.min(v, m) : v) / 100; fullFloat(it, s); },
+  iStems: (it, v, s) => { const m = stemLimit(it, s); it.stems = m != null ? Math.min(v, m) : v; },
+  iStemsMax: (it, v, s) => { it.stemsMax = v; if (it.stems != null) it.stems = Math.min(it.stems, v); void s; },
+  iDensMax: (it, v) => { it.densMax = v; if (it.dens != null) it.dens = Math.min(it.dens, v / 100); },
   iYaw: (it, v) => { it.yaw = v; },
   iPitch: (it, v) => { it.pitch = v; },
   iTilt: (it, v) => { it.tilt = v; },

@@ -10,6 +10,7 @@ import { clumpAuto } from '../../render/plant3d';
 import { itemLights } from '../../scene/lightcheck';
 import { KINDS, LIBRARY, LIFT_SINK, clampItem, hasSpread, itemDims, spreadMax, variantInScope } from '../../scene/items';
 import * as IE from '../../scene/itemEdit';
+import { stemLimit, densLimit } from '../../scene/patch';
 import { HS_LABEL, ROCK_GEN, WOOD_GEN, colours, hsFields, hsv, seedName } from '../../scene/hardgen';
 import { type ScapeSec, scapeSec } from '../../scene/itemEdit';
 import { isLocked, lockObject, unlockObject } from '../../scene/locks';
@@ -269,8 +270,16 @@ export function pieceView(s: TankSetup, it: Item, units: Units): PieceView {
     const auto = clump ? clumpAuto(it.variant as PlantType, it.seed, it.size).spread : Math.round(itemDims({ ...it, spread: undefined, growth: 1 })[0]), sp = it.spread ?? auto;
     fields.push(f('iSpread', 'Spread', 'Across the circle its stems start in. What would land past the glass grows inside it.', 10, Math.max(sp, spreadMax(A, it.x, it.depth)), sp, fmt(sp) + (it.spread == null ? ' auto' : '')));
   }
-  if (clump) { const n = it.stems ?? clumpAuto(it.variant as PlantType, it.seed, it.size).stems; fields.push(f('iStems', 'Stems', 'How many stems (or crowns) this one plant has.', 1, 40, n, n + (it.stems == null ? ' auto' : ''))); }
-  if (float) { const d = it.dens ?? 1; fields.push(f('iDens', 'Density', 'How thickly it covers the water, against the species\' own.', 10, 300, Math.round(d * 100), Math.round(d * 100) + '%' + (it.dens == null ? ' auto' : ''), 5)); }
+  if (clump) {
+    const n = it.stems ?? clumpAuto(it.variant as PlantType, it.seed, it.size).stems, lim = stemLimit(it, s);
+    fields.push(f('iStems', 'Stems', lim != null ? `How many stems (or crowns) this one plant has, up to ${lim}: what a fully established patch this wide holds in this tank (a guess, see the limit below).` : 'How many stems (or crowns) this one plant has.', 1, Math.max(lim ?? 40, n), n, n + (it.stems == null ? ' auto' : '') + (lim != null ? ` of ${lim} max` : '')));
+    if (lim != null) fields.push(f('iStemsMax', 'Patch limit', 'The most stems a fully established patch of this holds (a guess from how it spreads, scaled down for a tank with less light, CO2 and ferts). Move it to set your own.', 1, 40, lim, lim + (it.stemsMax == null ? ' auto' : ' yours')));
+  }
+  if (float) {
+    const d = it.dens ?? 1, lim = densLimit(it, s);
+    fields.push(f('iDens', 'Density', 'How thickly it covers the water, against the species\' own' + (lim != null ? `, up to ${lim}%: the thickest an established mat gets in this tank (a guess).` : '.'), 10, Math.max(lim ?? 300, Math.round(d * 100)), Math.round(d * 100), Math.round(d * 100) + '%' + (it.dens == null ? ' auto' : '') + (lim != null ? ` of ${lim}% max` : ''), 5));
+    if (lim != null) fields.push(f('iDensMax', 'Mat limit', 'The thickest an established mat of this gets (a guess, less in a tank with less light, CO2 and ferts). Move it to set your own.', 100, 300, lim, lim + '%' + (it.densMax == null ? ' auto' : ' yours'), 5));
+  }
   fields.push(f('iYaw', 'Turn', 'Turn about the vertical', -180, 180, it.yaw, `${it.yaw}°`), f('iPitch', 'Tip', 'Tip forward or back', -90, 90, it.pitch, `${it.pitch}°`), f('iTilt', 'Roll', 'Lean sideways, all the way over', -180, 180, it.tilt, `${it.tilt}°`));
   fields.push(f('iLift', 'Raise', 'Raise it above the ground (0 = sitting on it)', -Math.round(A.H * LIFT_SINK), Math.round(A.H), Math.round(it.lift),
     Math.abs(it.lift) < 1 ? 'On the ground' : it.lift < 0 ? fmt(-it.lift) + ' in' : fmt(it.lift)));
