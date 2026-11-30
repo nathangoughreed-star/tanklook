@@ -18,6 +18,11 @@ import { MIN_SLACK_PCT } from '../scene/animalfit';
 import { groupMinimum, stockingGroupMinimum } from '../scene/groupMin';
 import { plural } from '../scene/stocking';
 import { AIR } from '../data/climate';
+import { itemLights } from '../scene/lightcheck';
+import { outcomeOf } from '../scene/plantfit';
+import { NEEDS, isLand, parRange } from '../scene/lightneeds';
+import { isFloat } from '../art/plants';
+import { LIBRARY } from '../scene/items';
 import { rangeLine, sharedRange } from '../scene/temprange';
 import { coverAdvice, crowdWarnings } from '../scene/territory';
 import { isJudgment } from '../data/ruleStatus';
@@ -29,7 +34,7 @@ import { notesOf } from './stockPlanLogic';
 export interface MinWarn { level: 'over' | 'near'; text: string; rec?: true; /** the species whose minimum it is (ruleStatus: a minimum that rests on judgment is capped at Caution) */ ids?: string[]; /** EV4: an estimated line (not a page's stated minimum) the tank misses by less than EST_RED_PCT: said as a Caution, never red */ soft?: true }
 export type CatId = 'minimums' | 'social' | 'environment' | 'behaviour' | 'fullness';
 export type CatLevel = 'ok' | 'caution' | 'problem' | 'unknown';
-export interface CatItem { /** HV: a judgment-only predation / aggression Problem kept red and tagged "our judgment" */ keptRed?: true; /** HV: was a Problem, capped to Caution because it rests on judgment */ capped?: true; level: 'caution' | 'problem' | 'unknown'; text: string; /** a cross-link: the item is counted here, also relevant there */ also?: string; /** a load percent: the line is tinted along the gauge's green-amber-red scale */ pct?: number; /** R117: where the shell sends the user to fix it (a "Fix it" button): 'lid' = Tank > Lid and top, 'filter' = Equipment > Filter */ go?: 'lid' | 'filter' | 'heater'; /** HV: this line is a missing heater or filter (scene/lifeSupport.ts); a generated design supplies its own gear, so the suggester ignores it */ support?: SupportKind; /** HV: the species and rule fields behind a line (data/ruleStatus.ts); a Problem whose fields rest on judgment alone is capped at Caution and marked `judgment` */ basis?: { ids: string[]; fields: string[] }; judgment?: true }
+export interface CatItem { /** EV4: a plant's light / CO2 / fertiliser shortfall. It reads in the verdict, but it is not an animal welfare line: generators and the picker's welfare gate leave it out (a plant is fixed by gear or by a swap) */ plant?: true; /** HV: a judgment-only predation / aggression Problem kept red and tagged "our judgment" */ keptRed?: true; /** HV: was a Problem, capped to Caution because it rests on judgment */ capped?: true; level: 'caution' | 'problem' | 'unknown'; text: string; /** a cross-link: the item is counted here, also relevant there */ also?: string; /** a load percent: the line is tinted along the gauge's green-amber-red scale */ pct?: number; /** R117: where the shell sends the user to fix it (a "Fix it" button): 'lid' = Tank > Lid and top, 'filter' = Equipment > Filter */ go?: 'lid' | 'filter' | 'heater'; /** HV: this line is a missing heater or filter (scene/lifeSupport.ts); a generated design supplies its own gear, so the suggester ignores it */ support?: SupportKind; /** HV: the species and rule fields behind a line (data/ruleStatus.ts); a Problem whose fields rest on judgment alone is capped at Caution and marked `judgment` */ basis?: { ids: string[]; fields: string[] }; judgment?: true }
 export interface Category { id: CatId; label: string; what: string; level: CatLevel; word: string; items: CatItem[]; /** the category's one-line answer (Tank minimums: the smallest tank holding every species' minimum group) */ answer?: string }
 export interface StockSummary {
   cats: Category[];
@@ -157,6 +162,11 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
       if (w.edge) by[env ? 'environment' : 'behaviour'][by[env ? 'environment' : 'behaviour'].length - 1].capped = true;
     }
   }
+  // EV4 (R225): a one-per-tank species (betta: CARE solo, cited) counted with itself. The pair loop above skips a species against itself, so three bettas were only "expect fighting".
+  for (const s of sp) { const males = count.get(s.id)! - (fem.get(s.id) ?? 0);
+    if (CARE[s.id]?.solo && males > 1) add('behaviour', 'problem', `${males} male ${s.name} together: they fight, often to injury; keep one male per tank (set the sex of the ones that are female)`, undefined, undefined, undefined, undefined, { ids: [s.id], fields: ['solo', 'temper'] }); }
+  // Goldfish beside a betta: the engine named only the shared 75 F. The waste load and the harassment are judgment (no source on file), so Caution.
+  if (count.has('goldfish') && count.has('betta')) add('behaviour', 'caution', `Fancy goldfish with Betta: goldfish make several times the waste of a betta-sized fish and eat fast enough to starve it at feeding, and the betta's long fins draw nipping: expect harassment (our judgment: no source on file)`);
   for (const s of sp) { const c = CARE[s.id]; if (c && !c.gh) none(s, 'hardness range'); }
   for (const t of crowdWarnings(S)) {
     if (/unpaired|not set|established/i.test(t)) add('social', 'caution', t.replace(/\.$/, ''));
@@ -183,13 +193,22 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
     if (g) add('environment', grazerLevel(s.id, count.get(s.id)!, litres) === 'severe' ? 'problem' : 'caution', `${s.name}: ${g.replace(/^algae: /, 'food: ')}`);
   }
 
+  // EV4 (R225): plants are part of the verdict. A plant whose light or CO2 / fertiliser need the tank does not meet is a Caution (scene/plantfit outcomeOf, the same
+  // verdict the item panel and the Plants card read; sources are the needs in scene/lightneeds). Never red: a poor plant is not a welfare problem.
+  { const lights = itemLights(S), feed = S.grow?.feed ?? 'low', bad = new Map<string, { n: number; why: string }>();
+    for (const it of S.items) { if (it.kind !== 'plant') continue; const n = NEEDS[it.variant]; if (!n || isLand(n) || isFloat(it.variant)) continue;
+      // no light power set (the default flat light): the PAR is unknown, so only the CO2 / fertiliser need is judged, at the middle of the plant's own light range
+      const l = lights?.get(it.id), par = l ? l.par : (([a, b]) => (a + b) / 2)(parRange(n)), oc = l ? l.outcome : outcomeOf(it.variant, par, feed);
+      if (oc.state === 'struggle') { const g = bad.get(it.variant); if (g) g.n++; else bad.set(it.variant, { n: 1, why: oc.short || oc.text }); } }
+    for (const [v, g] of bad) { add('environment', 'caution', `${g.n > 1 ? `${g.n} ` : ''}${LIBRARY[v]?.label ?? v}: ${g.why}`, 'plants: see the Plants card'); by.environment[by.environment.length - 1].plant = true; } }
   // HV (Fable 2026-11-25): a heater or filter the animals need and the tank lacks is a Caution with a Fix it button, never green (scene/lifeSupport.ts, one function for every screen)
   const missing = lifeSupportOf(S, us);
   for (const m of missing) add('environment', 'caution', m.text, undefined, undefined, m.go, m.kind);
   // Filtration bar shelved (Nathan 2026-10-30): no filtration percent is shown. The missing choice is still "Not enough information" (never green, B1 audit), the nitrate lines stay
   if (r.contributors.length) {
     const wc = r.nitrogen.waterChange.state;
-    if (wc === 'failure') add('environment', 'problem', 'Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)');
+    // EV4 (R225): the 40 ppm target is a hobby rule of thumb with no cited source for any species here, and it fired Problem on most heavily stocked tanks, so it is a Caution (capped: generators still avoid it)
+    if (wc === 'failure') { add('environment', 'caution', 'Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)'); by.environment[by.environment.length - 1].capped = true; }
     else if (wc === 'high') add('environment', 'caution', 'High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)');
   }
 
@@ -222,7 +241,7 @@ export const fmtOf = (units: Units) => ({ len: (mm: number) => fmtMinLen(mm, uni
 function softMin(x: MinRow, litres: number): boolean {
   if (x.measure.mark !== 'derived (est)' && x.measure.mark !== 'sourced (est)') return false;
   const gal = x.measure.mark === 'derived (est)' ? minDataOf(x.id)?.vol?.gal : undefined;
-  const pct = gal && litres > 0 ? Math.min(x.pct, 100 * gal * 3.785 / litres) : x.pct;
+  const pct = gal && litres > 0 ? 100 * gal * 3.785 / litres : x.pct; // the gallon figure alone: the floor it names is the next catalogue tank up
   return pct < EST_RED_PCT;
 }
 

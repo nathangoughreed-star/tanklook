@@ -43,7 +43,8 @@
     "bright": 1,
     "kelvin": 6500,
     "room": 0.15,
-    "height": 250
+    "height": 250,
+    "watts": 8
    },
    "substrate": {
     "show": true,
@@ -182,7 +183,7 @@
     {
      "id": 5,
      "kind": "plant",
-     "variant": "carpet",
+     "variant": "moss",
      "seed": 222,
      "x": 110,
      "depth": 120,
@@ -192,7 +193,12 @@
      "tilt": 0,
      "size": 90
     }
-   ]
+   ],
+   "grow": {
+    "time": 0,
+    "mode": "rel",
+    "feed": "low"
+   }
   }
  ],
  "active": 0,

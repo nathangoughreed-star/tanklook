@@ -41,7 +41,8 @@
     "bright": 1,
     "kelvin": 6500,
     "room": 0.15,
-    "height": 50
+    "height": 50,
+    "watts": 14
    },
    "substrate": {
     "show": true,
@@ -568,7 +569,7 @@
     {
      "id": 29,
      "kind": "plant",
-     "variant": "stem",
+     "variant": "sword",
      "seed": 936150436,
      "x": 214.1708491883521,
      "depth": 102.5156534735718,
@@ -659,7 +660,7 @@
     {
      "id": 36,
      "kind": "plant",
-     "variant": "stem",
+     "variant": "sword",
      "seed": 302271756,
      "x": 301.44942008713156,
      "depth": 127.84336773462286,
@@ -750,7 +751,7 @@
     {
      "id": 43,
      "kind": "plant",
-     "variant": "stem",
+     "variant": "sword",
      "seed": 250691068,
      "x": 405.612752763449,
      "depth": 84.41364724534546,
@@ -763,7 +764,7 @@
     {
      "id": 44,
      "kind": "plant",
-     "variant": "stem",
+     "variant": "sword",
      "seed": 479891039,
      "x": 422.75740600112306,
      "depth": 168.5438870259139,
@@ -1020,7 +1021,12 @@
      "tilt": -2,
      "size": 40
     }
-   ]
+   ],
+   "grow": {
+    "time": 0,
+    "mode": "rel",
+    "feed": "low"
+   }
   }
  ],
  "active": 0,

@@ -41,7 +41,8 @@
     "bright": 1,
     "kelvin": 6500,
     "room": 0.15,
-    "height": 50
+    "height": 50,
+    "watts": 16
    },
    "substrate": {
     "show": true,

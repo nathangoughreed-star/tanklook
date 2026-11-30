@@ -3,7 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import { comboTank } from './aqcompare.test';
 import { summaryOf } from '../src/ui/stockSummary';
+import { waterView } from '../src/shell/logic/checks';
 import { inferTech } from '../src/scene/tech';
+import { makeItem } from '../src/scene/items';
 import type { TankSetup } from '../src/scene/types';
 
 type Tier = 'ok' | 'caution' | 'problem';
@@ -11,7 +13,7 @@ type Tier = 'ok' | 'caution' | 'problem';
 const T: Record<number, [number, number, number]> = { 10: [20, 10, 12], 20: [24, 12, 16], 29: [30, 12, 18], 40: [36, 18, 16], 55: [48, 13, 21], 75: [48, 18, 21] };
 const mk = (gal: number, stock: [string, number][], o: { salt?: boolean; heater?: boolean } = {}): TankSetup => {
   const S = comboTank({ name: 'x', tank: T[gal], stock });
-  S.lid = 'glass' as any; S.water.salt = !!o.salt;
+  S.lid = 'glass' as any; S.water.salt = !!o.salt; S.items = []; // animals only: the demo tank's starter plants (carpet, red stem) are judged in the plant cases below
   if (o.heater === false) S.tech = { rows: { ...inferTech(S).rows, heater: 'none' } } as any;
   return S;
 };
@@ -47,8 +49,31 @@ export const CASES: Case[] = [
   { name: '40 gal: 6 tiger barbs + 4 angelfish', gal: 40, stock: [['tigerbarb', 6], ['angel', 4]], want: 'problem', danger: true },
   { name: '20 gal: 10 cardinals, no heater', gal: 20, stock: [['cardinal', 10]], want: 'caution', opts: { heater: false }, danger: true },
   { name: '40 gal: 2 goldfish + 1 betta (unit 2 names the load and the harassment)', gal: 40, stock: [['goldfish', 2], ['betta', 1]], want: 'caution', danger: true },
-  { name: '10 gal: 3 bettas (unit 2: red)', gal: 10, stock: [['betta', 3]], want: 'caution', danger: true },
+  { name: '10 gal: 3 bettas (males fight: red)', gal: 10, stock: [['betta', 3]], want: 'problem', danger: true },
 ];
+const plants = (gal: number, variants: string[], light: number, feed: 'low' | 'ferts' | 'co2' = 'low'): TankSetup => {
+  const S = mk(gal, []); S.light = { ...S.light, bright: light, ...(light > 0.5 ? { type: 'tube', watts: 60 } : {}) } as any; S.grow = { ...S.grow, feed };
+  S.items = variants.map((v, i) => makeItem(S.tank, v, 100 + i, i + 1, S.tank.L * (0.2 + 0.2 * i), S.tank.D * 0.5)); return S;
+};
+describe('EV4 plants and the other unit 2 lines', () => {
+  const lines = (S: TankSetup) => summaryOf(S, 'in').cats.flatMap(c => c.items.map(i => `${c.id}/${i.level}: ${i.text}`));
+  it('carpet, red stem and rotala at low light and no CO2 are not Compatible', () => {
+    const sm = summaryOf(plants(20, ['carpet', 'stemred', 'rotala'], 0.05), 'in');
+    expect(sm.worst).not.toBe('ok'); expect(sm.cats.find(c => c.id === 'environment')!.level).toBe('caution');
+  });
+  it('the same plants with strong light and no CO2 are not Compatible either; anubias and crypt are (control)', () => {
+    expect(summaryOf(plants(20, ['carpet', 'stemred', 'rotala'], 1), 'in').worst).not.toBe('ok');
+    expect(summaryOf(plants(20, ['anubias', 'crypt'], 0), 'in').worst).toBe('ok');
+  });
+  it('goldfish + betta names the waste load and the harassment', () => {
+    expect(lines(mk(40, [['goldfish', 2], ['betta', 1]])).join(' | ')).toMatch(/Fancy goldfish with Betta: .*waste.*harassment/);
+  });
+  it('no heater: the Water drawer row and the chip tell one story (the room), never "in range"', () => {
+    const S = mk(20, [['cardinal', 10]], { heater: false }), w = waterView(S, 'in');
+    expect(w.temp).toMatch(/^70 \S+ \(assumed\) room/); const row = w.rows.find(r => r.label === 'Water')!;
+    expect(row.line).toMatch(/No heater chosen: the water would follow the 70 \S+ room/); expect(row.per).toEqual([]);
+  });
+});
 describe('EV4 verdict table', () => {
   for (const c of CASES) it(c.name, () => {
     const sm = summaryOf(mk(c.gal, c.stock, c.opts), 'in');

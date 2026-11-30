@@ -13,7 +13,7 @@ const stock = (rows: [string, number, ('m' | 'f')?][], tank?: Partial<TankSetup[
   const S = base(); let id = 1;
   return { ...S, tank: { ...S.tank, ...tank }, fish: rows.flatMap(([sp, n, sex]) => Array.from({ length: n }, () => ({ ...S.fish[0], id: id++, species: sp, ...(sex === 'f' && getSpecies(sp)?.female ? { sex: 'f' as const } : {}) }))) };
 };
-const bad = (S: TankSetup) => summaryOf(S, 'in').cats.flatMap(c => c.items.filter(i => i.level !== 'unknown').map(i => `${c.id}|${i.text}`));
+const bad = (S: TankSetup) => summaryOf(S, 'in').cats.flatMap(c => c.items.filter(i => i.level !== 'unknown' && !i.plant).map(i => `${c.id}|${i.text}`));
 const reader = (S: TankSetup) => strictReader(S, 'in', () => OK_FIT);
 const offered = (S: TankSetup) => SPECIES.filter(s => offeredIn(s, tankKind(S)) && !S.fish.some(f => f.species === s.id));
 

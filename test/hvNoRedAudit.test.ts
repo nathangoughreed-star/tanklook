@@ -100,7 +100,7 @@ describe('every red emitter in stockSummary.ts is classified', () => {
     "tol ? 'caution' : 'problem'": 'terrarium humidity: capped by ruleStatus (air) when the ranges rest on judgment',
     "if (openTop) add('environment', 'problem'": 'NOT YET AUDITED: lid rule is husbandry consensus except the crayfish / crab lines (data/lidNeed.ts); unit-2 follow-up',
     "=== 'severe' ? 'problem'": 'grazer food check: the severe band is the sourced algae-need data',
-    "if (wc === 'failure') add('environment', 'problem'": 'NOT YET AUDITED: nitrogen budget rests on MET_CLASS assumptions as well as fitted constants; unit-2 follow-up',
+    "if (CARE[s.id]?.solo && males > 1) add('behaviour', 'problem'": 'EV4: a one-per-tank species (CARE solo, cited) with itself: males fight',
     "if (isOver(p)) add('fullness', 'problem'": 'room used: fitted to AqAdvisor; EV4: 100-125 % is a Caution (published lists run +-40 % about the fit), red from FULLNESS_RED',
   };
   it('lists every site and nothing else', () => {

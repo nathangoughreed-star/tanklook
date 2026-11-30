@@ -27,7 +27,7 @@ export function startGroup(sp: Species): Pk & { total: number } {
 }
 
 /** The Caution / Problem lines of a summary, keyed so the same line in two summaries matches. */
-const lines = (sm: StockSummary) => sm.cats.flatMap(c => c.items.filter(i => i.level !== 'unknown').map(i => ({ key: `${c.id}|${i.text}`, level: i.level as 'caution' | 'problem', text: i.text })));
+const lines = (sm: StockSummary) => sm.cats.flatMap(c => c.items.filter(i => i.level !== 'unknown' && !i.plant).map(i => ({ key: `${c.id}|${i.text}`, level: i.level as 'caution' | 'problem', text: i.text })));
 
 /** The stock with the candidate added the way Add does (its start count, as males for a dimorphic species), without positions: the summary does not read them. */
 export function withCandidate(S: TankSetup, sp: Species): TankSetup {

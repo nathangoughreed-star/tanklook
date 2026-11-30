@@ -69,6 +69,7 @@ function compute(S: TankSetup, b: Brief, o: VerdictOpts): Verdict {
     for (const c of summaryOf(S, o.units ?? 'cm').cats) {
       if (c.id === 'fullness') continue;
       for (const it of c.items) {
+        if (it.plant && o.avoid) continue; // EV4: a plant shortfall is not a welfare line the generators avoid
         if (o.avoid ? avoidedLine(it) : it.level === 'problem') put(gates, { id: `cat:${c.id}`, tab: 'animals', uids: fishUids(S), text: it.text });
         else if (it.level === 'caution') put(advisories, { id: `cat:${c.id}:caution`, tab: 'animals', uids: fishUids(S), text: it.text });
       }
