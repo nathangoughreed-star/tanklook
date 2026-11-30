@@ -127,5 +127,5 @@ Who owns the visual effects: not this chat. Sand puff, furrow and settling are a
 
 1. Judge the bury and unbury stills; tune keys.
 2. Startle dart clip for the pilots with S4 (needs the cut-point interruption machinery, section 2).
-3. Move `clipStep` out of `undSim.ts` into `clip.ts` as a shared player once a second sim uses it (tail swimmers for the dart and the landing).
+3. DONE (2026-11-30): the shared player is `playClip(body, dt, clip, u, surfaceY, len, held)` in `clip.ts`. Every channel in `Clip` is optional (y, pitch, roll, und, curl, ss, dip, bend, calm, fan, mouth, plus `fwd`); a clip overrides only what it lists, per-channel easing rates are in `CLIP_RATES`. Any sim's agent that has the fields (`ClipBody`) can play a clip; the sim keeps the collision push (`keepIn`) and the surface. `undSim.ts` uses it for BURY and UNBURY; tail swimmers (S5 display poses, dart, landing) call the same function with `calm`, `fan`, `bend`.
 4. Effects events (lane to be named).

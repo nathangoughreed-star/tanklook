@@ -7,7 +7,7 @@
 // sifting for food". Plain numbers, no three.js, runs in node.
 import { ACT, type SwimPose, type SwimSim, type SwimmerSpec } from '../scene/swimTypes';
 import { MoveClock } from './clock';
-import { BURY, UNBURY, sampleKeys, type Clip } from './clip';
+import { BURY, UNBURY, playClip, type Clip } from './clip';
 import { restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
@@ -118,13 +118,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
 
   /** The explicit dig: play a clip (BURY going in, UNBURY coming out; both forward). Only here does a kuhli leave the surface. Returns the new clip time. */
   function clipStep(a: Agent, dt: number, C: Clip, u0: number, held: boolean): number {
-    const u = held ? u0 : Math.min(1, u0 + dt / C.dur), fl = floor(a.x, a.z), len = a.spec.len;
-    if (!held && u0 >= C.fwdU[0] && u0 < C.fwdU[1]) { const c = C.fwd * len / ((C.fwdU[1] - C.fwdU[0]) * C.dur); a.x += Math.cos(a.yaw * D2R) * c * dt; a.z += -Math.sin(a.yaw * D2R) * c * dt; }
-    a.y = lerp(a.y, fl + sampleKeys(C.y, u) * len, dt * 14);
-    a.pitch = lerp(a.pitch, sampleKeys(C.pitch, u), dt * 8); a.roll = lerp(a.roll, 0, dt * 4);
-    a.und = lerp(a.und, sampleKeys(C.und, u), dt * 8); a.dip = lerp(a.dip, 0, dt * 4);
-    a.curl = lerp(a.curl, 0.06, dt * 2); a.ss = lerp(a.ss, 0, dt * 2);
-    a.mouth = C.mouth ? sampleKeys(C.mouth, u) : 0;
+    const fl = floor(a.x, a.z), u = playClip(a, dt, C, u0, fl, a.spec.len, held);
     if (!held) keepIn(a, false);
     a.sunk = Math.max(0, fl - a.y); a.act = ACT.rest;
     return u;

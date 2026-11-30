@@ -2,11 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import { buildAffordance } from '../src/behavior/affordance';
 import { bh1Scene } from '../src/behavior/bh1Scene';
-import { BURY, UNBURY, sampleKeys, type Clip } from '../src/behavior/clip';
+import { BURY, UNBURY, sampleKeys, playClip, type Clip, type Keys } from '../src/behavior/clip';
 import { makeUndulatorSim } from '../src/behavior/undSim';
 import type { SwimmerSpec } from '../src/scene/swimTypes';
 
-const chans = (c: Clip) => [c.y, c.pitch, c.und, ...(c.mouth ? [c.mouth] : [])];
+const chans = (c: Clip) => [c.y, c.pitch, c.und, c.mouth].filter((k): k is Keys => !!k);
 describe('clips', () => {
   it('have keys that run 0 to 1 in order, smooth between them', () => {
     for (const c of [BURY, UNBURY]) for (const k of chans(c)) {
@@ -16,8 +16,15 @@ describe('clips', () => {
     expect(sampleKeys([[0, 0], [1, 10]], 0.5)).toBeCloseTo(5, 5); expect(sampleKeys([[0, 3], [0.5, 4]], 2)).toBe(4);
   });
   it('exit starts in the pose the entry ended in (no pop), and ends on the bed', () => {
-    expect(sampleKeys(UNBURY.y, 0)).toBeCloseTo(sampleKeys(BURY.y, 1), 3); expect(sampleKeys(UNBURY.pitch, 0)).toBeCloseTo(sampleKeys(BURY.pitch, 1), 3);
-    expect(sampleKeys(UNBURY.und, 0)).toBeCloseTo(sampleKeys(BURY.und, 1), 3); expect(sampleKeys(UNBURY.pitch, 1)).toBe(0); expect(sampleKeys(UNBURY.y, 1)).toBeGreaterThan(0);
+    expect(sampleKeys(UNBURY.y!, 0)).toBeCloseTo(sampleKeys(BURY.y!, 1), 3); expect(sampleKeys(UNBURY.pitch!, 0)).toBeCloseTo(sampleKeys(BURY.pitch!, 1), 3);
+    expect(sampleKeys(UNBURY.und!, 0)).toBeCloseTo(sampleKeys(BURY.und!, 1), 3); expect(sampleKeys(UNBURY.pitch!, 1)).toBe(0); expect(sampleKeys(UNBURY.y!, 1)).toBeGreaterThan(0);
+  });
+  it('the shared player drives only the channels a clip lists, for any body', () => {
+    const body = { x: 0, y: 50, z: 0, yaw: 0, pitch: 7, roll: 3, und: 0.2, fan: 0.4 }, C: Clip = { dur: 1, pitch: [[0, -30]], fan: [[0, 1]], fwd: 0.5, fwdU: [0, 1] };
+    let u = 0; for (let i = 0; i < 40; i++) u = playClip(body, 0.05, C, u, 0, 100);
+    expect(u).toBe(1); expect(body.pitch).toBeCloseTo(-30, 0); expect(body.fan).toBeGreaterThan(0.95);
+    expect(body.roll).toBe(3); expect(body.und).toBe(0.2); expect(body.y).toBe(50);             // not listed: left to the sim
+    expect(body.x).toBeCloseTo(50, 0);                                                          // 0.5 body lengths of 100 mm, forward along +x
   });
   it('the sunk fish only ever moves head first', () => {
     const S = bh1Scene().tanks[0], map = buildAffordance(S, S.tank);
