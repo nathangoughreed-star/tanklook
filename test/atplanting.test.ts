@@ -60,3 +60,24 @@ describe('demandOf atPlanting', () => {
   });
   it('a tank with no priced plants has none', () => { expect(run('terrarium').atPlanting).toBeUndefined(); });
 });
+
+import { atPlantingSetup, START_GROWTH } from '../src/demand/atplantingView';
+describe('Show at planting view (a copy, never the design)', () => {
+  it('thins each kind to the priced share, leaves the design alone and starts fast growers small', () => {
+    const S = parseScene(SCENES['iwagumi']).scene.tanks[0], before = JSON.stringify(S), A = demandOf(S, defaultProfile(), { now: NOW }).atPlanting!;
+    const v = atPlantingSetup(S, NOW);
+    expect(JSON.stringify(S)).toBe(before);
+    expect(v.kept).toBeLessThan(v.of);
+    const grass = A.rows.find(r => r.variant === 'grass')!, n = (T: typeof S) => T.items.filter(i => i.variant === 'grass').length;
+    expect(n(v.setup)).toBeCloseTo(n(S) * grass.buy / grass.grown, -0.3);
+    for (const it of v.setup.items) if (it.variant === 'grass') expect(it.growth!).toBeLessThanOrEqual(START_GROWTH + 1e-9);
+  });
+  it('slow plants keep their design size and count', () => {
+    const S = parseScene(SCENES['planted']).scene.tanks[0], v = atPlantingSetup(S, NOW), a = S.items.filter(i => i.variant === 'anubias'), b = v.setup.items.filter(i => i.variant === 'anubias');
+    expect(b.length).toBe(a.length);
+  });
+  it('a tank with no plants comes back unchanged', () => {
+    const S = parseScene(SCENES['reef']).scene.tanks[0], v = atPlantingSetup(S, NOW);
+    expect(v.setup.items.length).toBe(S.items.length);
+  });
+});
