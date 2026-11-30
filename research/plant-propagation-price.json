@@ -30,22 +30,37 @@
      "site": "Aquarium Co-Op (Anubias Nana product page)",
      "url": "https://www.aquariumcoop.com/products/anubias-nana",
      "says": "Propagation: cut rhizome and split into two plants. Rather slow growing; can take several weeks to settle and sprout new leaves. Sold potted or bare root, attach with gel glue, never bury rhizome."
+    },
+    {
+     "site": "Search summaries of aquifarm / Wikipedia (not fetched)",
+     "url": "https://aquifarm.com/how-fast-does-anubias-nana-grow",
+     "says": "Healthy nana: about 1 new leaf per 3-5 weeks; with CO2 1 leaf per 2-4 weeks; without CO2 1 leaf per 6-8 weeks in one version. Wikipedia lists 4-8 leaves/year for nana. Outlier claim of 1 leaf per 10-14 days."
+    },
+    {
+     "site": "Search summary of Gensou coffeefolia guide (not fetched)",
+     "url": "https://gensou.sg/anubias-coffeefolia-propagation-guide/",
+     "says": "Commercial grow-out to saleable size: 4-6 months submerged, 2-3 months emersed. Divisions need 3-4 leaves; 1-2 leaf pieces survive but establish much slower."
+    },
+    {
+     "site": "Aquarium Co-Op forum (Chrome)",
+     "url": "https://forum.aquariumcoop.com/topic/13134-trimming-back-anubias/",
+     "says": "Staff: cut a chunk of rhizome with shoots and roots; trimming long leaves prompts more. No rate given."
     }
    ],
    "method": "rhizome_split",
    "effort": "work",
    "work": "Keeper cuts the rhizome into pieces with 3+ leaves and re-attaches to rock/wood or plants with rhizome exposed; first division is 6-12 months out.",
    "fill_weeks": {
-    "lowtech": "52+ (estimate; sources give 6-12 months just to reach a dividable size)",
-    "co2": "26-52 (estimate; CO2 reportedly faster but no figure)"
+    "lowtech": "52+ (unchanged)",
+    "co2": "26-52"
    },
-   "start_density": "buy the plant count you want to see; splitting yields roughly 1 extra plant per 6-12 months",
+   "start_density": "unchanged",
    "buy_fraction": {
     "lowtech": 1.0,
     "co2": 0.95
    },
    "confidence": "medium",
-   "notes": "reduction_ok about 0.0-0.05. Sources do not discuss buying a fraction of the final count; the plant adds about 6-12 leaves per year so a sparse planting does not fill in within a normal tank-setup horizon. | Chrome pass: Two more sources agree anubias is slow and split by rhizome; effectively nothing fills in, so buy_fraction should stay near 1.0 (buy nearly everything at planting). CO2 helps but not enough to change that. Earlier Gensou figures (dividable after 6-12 months) stand."
+   "notes": "reduction_ok about 0.0-0.05. Sources do not discuss buying a fraction of the final count; the plant adds about 6-12 leaves per year so a sparse planting does not fill in within a normal tank-setup horizon. | Chrome pass: Two more sources agree anubias is slow and split by rhizome; effectively nothing fills in, so buy_fraction should stay near 1.0 (buy nearly everything at planting). CO2 helps but not enough to change that. Earlier Gensou figures (dividable after 6-12 months) stand. | Pass 3: Rate of 4-12 leaves/year agrees with prior notes; a 3-leaf piece reaches roughly 7-14 leaves in a year (derived), i.e. about 1 extra divisible plant per year at best. Confirms buy full count."
   },
   {
    "id": "fern",
@@ -74,22 +89,37 @@
      "site": "2Hr Aquarist",
      "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-java-fern-microsorum-pteropus",
      "says": "Daughter plants on mature leaves detach and replant at about 1 inch; long rhizomes can be cut and divided; grows slowly low-tech, much faster and denser with CO2. No timeline or counts."
+    },
+    {
+     "site": "UKAPS forum (Chrome)",
+     "url": "https://www.ukaps.org/forum/threads/java-fern-plantlet-question-when-do-they-drop-off.40367/",
+     "says": "Leaf-tip plantlets on a healthy plant took 2 months or more to reach about 12 small leaves and a thin rhizome while still on the mother leaf (March 2016 post)."
+    },
+    {
+     "site": "Aquarium Co-Op forum (Chrome)",
+     "url": "https://forum.aquariumcoop.com/topic/20058-propagation-of-java-fern",
+     "says": "Hobbyist cuts leaf-growth plantlets when about 3 leaves with roots and glues to rocks; has 'a dozen or so' from one big fern after unstated time. Second staff post: start with a HUGE leafy plant; plantlets form on leaf tips when plant is stressed (high nitrate)."
+    },
+    {
+     "site": "Search summary (aquifarm / RHS, not fetched)",
+     "url": "https://aquifarm.com/java-fern-growth-rate",
+     "says": "Rate quoted as 1 new frond per 1-2 weeks per growth point, or more conservatively 1-2 leaves per month in stable low tech. Divide rhizome in 3-4 in sections with 3-4 leaves each."
     }
    ],
    "method": "plantlets (also rhizome_split)",
    "effort": "work",
    "work": "Keeper detaches plantlets or cuts the rhizome and ties the pieces to hardscape; fern does not self-plant. Fern left alone slowly widens its rhizome.",
    "fill_weeks": {
-    "lowtech": "52+ (estimate; sources say slow)",
-    "co2": "26-52 (estimate)"
+    "lowtech": "52+ (plantlets take 2+ months to form, then months to reach size)",
+    "co2": "26-52"
    },
-   "start_density": "No sourced density. Buy the finished count; each plant is already near full size, and hobbyists tie several to wood.",
+   "start_density": "unchanged",
    "buy_fraction": {
     "lowtech": 1.0,
     "co2": 0.95
    },
-   "confidence": "medium",
-   "notes": "reduction_ok about 0.0-0.05. Sources do not say how long plantlets take to mature."
+   "confidence": "low",
+   "notes": "reduction_ok about 0.0-0.05. Sources do not say how long plantlets take to mature. | Pass 3: No doubling time found anywhere; plantlets 2+ months each. Trick: stress and old leaves produce plantlets. Buy the final count."
   },
   {
    "id": "buce",
@@ -118,22 +148,27 @@
      "site": "Aquarium Co-Op forum (how much to buy)",
      "url": "https://forum.aquariumcoop.com/topic/29151-plants-how-much-to-buy/",
      "says": "Buce listed among hardscape plants; no quantity guidance."
+    },
+    {
+     "site": "UKAPS forum (Chrome)",
+     "url": "https://ukaps.org/forum/threads/bucephalandra-propagation-in-50l-shallow-storage-box.66574",
+     "says": "Dated grow-out Nov 2020 to Sep 2021 (about 10 months, low light, tap water, no CO2): some varieties grew 1.5x in leaf size and number, others up to 2x, and four varieties 'barely grown'. Overall about 1.0-2.0x per 10 months, so doubling takes 40+ weeks at best. Larger-leaved varieties did better."
     }
    ],
    "method": "rhizome_split",
    "effort": "work",
    "work": "Cut rhizome into pieces (4 cm+) and glue or tie to hardscape; opportunities come only every few months.",
    "fill_weeks": {
-    "lowtech": "52+ (estimate)",
+    "lowtech": "52+ (measured doubling >= 40 weeks)",
     "co2": "39-52 (estimate)"
    },
-   "start_density": "No source gives plants per area. Buce is sold in small pieces at premium prices and kept as accents; buy the final count.",
+   "start_density": "unchanged",
    "buy_fraction": {
     "lowtech": 1.0,
     "co2": 0.95
    },
    "confidence": "medium",
-   "notes": "reduction_ok about 0.0-0.05. Sources only say slow; leaf-rate claims conflict. | Chrome pass: Adds a numeric leaf rate (1 leaf/3 weeks to 2/week depending on conditions and substrate); still too slow to fill a space, so buy nearly everything at planting (buy fraction near 1.0 for both low tech and CO2). Warns not to plant into a brand new tank."
+   "notes": "reduction_ok about 0.0-0.05. Sources only say slow; leaf-rate claims conflict. | Chrome pass: Adds a numeric leaf rate (1 leaf/3 weeks to 2/week depending on conditions and substrate); still too slow to fill a space, so buy nearly everything at planting (buy fraction near 1.0 for both low tech and CO2). Warns not to plant into a brand new tank. | Pass 3: First dated grow-out: 1x to 2x in about 10 months in the best varieties, none in the worst. Reinforces buying the full count."
   },
   {
    "id": "moss",
@@ -157,6 +192,26 @@
      "site": "Aquarium Co-Op forum (how much to buy)",
      "url": "https://forum.aquariumcoop.com/topic/29151-plants-how-much-to-buy/",
      "says": "Mod advice for hardscape plants: Anubias, ferns, buce, and start with moss if the scape suits; no moss quantity given."
+    },
+    {
+     "site": "Aquifarm Java moss growth rate (retailer)",
+     "url": "https://aquifarm.com/java-moss-growth-rate",
+     "says": "Up to 3-4 cm/month (1.2-1.6 in) under medium light, stable parameters, about 7-9 mm/week; low light roughly 1-2 cm/month (2-5 mm/week)."
+    },
+    {
+     "site": "Fish Laboratory Java moss care guide",
+     "url": "https://www.fishlaboratory.com/?p=1324",
+     "says": "1-1.5 in/month (6-9 mm/week) under basic conditions."
+    },
+    {
+     "site": "Tropica Vesicularia montagnei 'Christmas'",
+     "url": "https://tropica.com/en/plants/plantdetails/4397/4397",
+     "says": "Qualitative: more demanding and slower growing than ordinary Java moss; no numeric rate."
+    },
+    {
+     "site": "Biologyinsights how fast does Christmas moss grow",
+     "url": "https://biologyinsights.com/how-fast-does-christmas-moss-grow/",
+     "says": "Slow to moderate; several months to cover a large area in a basic setup; CO2 and medium light speed it. No measured cm/month."
     }
    ],
    "method": "carpet_spread",
@@ -172,7 +227,7 @@
     "co2": 0.35
    },
    "confidence": "low",
-   "notes": "reduction_ok about 0.5-0.65 for Java moss, lower (about 0.4) for Christmas moss. Fetched pages explicitly say they give no quantity or area guidance, so the buy fractions are estimates."
+   "notes": "reduction_ok about 0.5-0.65 for Java moss, lower (about 0.4) for Christmas moss. Fetched pages explicitly say they give no quantity or area guidance, so the buy fractions are estimates. | Pass 3: Growth rate only: about 0.25-0.35 in/week medium light (3-4 cm/month), 0.1-0.2 in/week low light. All retailer figures; no measured study. | Pass 3: No numeric growth rate found; only that it is slower than Java moss (so under about 3-4 cm/month). Keep estimate from Java moss scaled down."
   },
   {
    "id": "marimo",
@@ -230,22 +285,37 @@
      "site": "2Hr Aquarist",
      "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants",
      "says": "Cryptocoryne parva is rated easy for low-tech but does not spread and must be manually propagated; shows crypts differ widely by species."
+    },
+    {
+     "site": "Aquarium Co-Op forum (Chrome)",
+     "url": "https://forum.aquariumcoop.com/topic/36731-will-crypts-shoot-runners-in-gravel/",
+     "says": "Hobbyist: most wendtii varieties runner but 'like to get a little bigger and more crowded before they do'; C. parva stand so slow it is only noticed by comparing photos taken 3-12 months apart; C. spiralis never runnered. Species vary widely."
+    },
+    {
+     "site": "Gensou (fetched, wendtii guide)",
+     "url": "https://gensou.sg/cryptocoryne-wendtii-care-guide/",
+     "says": "Mother should establish 2-3 months before runners; one pot takes 3-6 months to form a noticeable cluster; multiple pots speed filling; CO2 gives 'noticeably faster growth' but no number."
+    },
+    {
+     "site": "Aquarium Co-Op forum (Chrome)",
+     "url": "https://forum.aquariumcoop.com/topic/23528-tiger-lotus-growing-too-well/",
+     "says": "Aside in thread: 4 C. lucens planted, two small ones sent out a baby within roughly 4-5 months of an August setup (April-May post)."
     }
    ],
    "method": "runners",
    "effort": "natural",
    "work": "Spreads by runners on its own once established; keeper may thin or replant runners to control it. Disturbing it causes melt.",
    "fill_weeks": {
-    "lowtech": "26-52 (estimate; 3-6 months for a pot to cluster)",
-    "co2": "13-26 (estimate)"
+    "lowtech": "26-52 (unchanged; balansae guide gives 6-12 months from individual plants, same genus)",
+    "co2": "13-26"
    },
-   "start_density": "No sourced density. Gensou says multiple pots fill faster. Crypts are cheap and hobbyists buy a group; estimate buying 0.8-1.0 of the designed count.",
+   "start_density": "unchanged",
    "buy_fraction": {
-    "lowtech": 0.95,
+    "lowtech": 0.9,
     "co2": 0.8
    },
    "confidence": "medium",
-   "notes": "reduction_ok about 0.05-0.2. Runners begin only after 2-3 months."
+   "notes": "reduction_ok about 0.05-0.2. Runners begin only after 2-3 months. | Pass 3: Firms up existing estimate: lag 2-3 months before runners, 3-6 months per pot to cluster. No measured count-doubling for wendtii found; hobbyists say runners appear when plants get crowded."
   },
   {
    "id": "balansae",
@@ -264,22 +334,27 @@
      "site": "Search summaries (not fetched)",
      "url": "https://tfhmagazine.com/articles/aquatic-plants/cryptocoryne-crispatula-var-balansae",
      "says": "Search summary: growth ranges from slow to medium."
+    },
+    {
+     "site": "Gensou (fetched, C. balansae care guide, Apr 2026)",
+     "url": "https://gensou.sg/cryptocoryne-balansae-care-guide/",
+     "says": "Runners start after 3-6 months in a new tank; a well-established mother in nutrient-rich substrate makes 2-4 new plantlets per YEAR; separate plantlet at 4-5 leaves. 'An initial planting of 3-5 individual plants can colonise a significant area.' Background curtain: plant a row of 5-10 plants and runners fill gaps over 6-12 months (26-52 weeks). FAQ: starting from individual plants, 6-12 months to a dense stand. CO2 not required; with CO2 'somewhat faster', less dramatic than stems. Low light growth 'measured in months rather than weeks'."
     }
    ],
    "method": "runners",
    "effort": "natural",
    "work": "Spreads by runners on its own; keeper may thin or separate plantlets with 4-5 leaves.",
    "fill_weeks": {
-    "lowtech": "26-52 (Gensou: 6-12 months from single plants)",
-    "co2": "20-40 (estimate)"
+    "lowtech": "26-52 (sourced: 6-12 months from individual plants)",
+    "co2": "20-40 (estimate; Gensou says only somewhat faster)"
    },
-   "start_density": "Gensou: 3-5 plants to start, or a row of 5-10 for a background curtain; that is already the designed planting count, not a reduced one. No area-based figure.",
+   "start_density": "Row of 5-10 plants for a background curtain (Gensou); 3-5 initial plants can colonise a large area. 2-4 daughters per mother per year implies doubling in roughly 17-26 weeks once established, after a 3-6 month delay.",
    "buy_fraction": {
-    "lowtech": 0.95,
-    "co2": 0.8
+    "lowtech": 0.7,
+    "co2": 0.6
    },
    "confidence": "medium",
-   "notes": "reduction_ok about 0.05-0.2. The 6-12 month fill is from a single retailer-type guide."
+   "notes": "reduction_ok about 0.05-0.2. The 6-12 month fill is from a single retailer-type guide. | Pass 3: First sourced fill time for balansae. Plant count only doubles about once per 4-6 months after a 3-6 month lag, so a half-density start takes about a year to fill; buy_fraction 0.6-0.7 is a design choice (accepting a gappy first year), not a sourced figure. Melt after planting recovers in 2-4 weeks."
   },
   {
    "id": "sword",
@@ -308,6 +383,21 @@
      "site": "Reddit r/Aquariums via Google snippet (not opened)",
      "url": "https://www.google.com/search?q=amazon+sword+progression+baby+to+absolute+unit",
      "says": "Snippet: after 1 month little visible change, by month two a bit bigger for a store-bought baby sword."
+    },
+    {
+     "site": "Search summary (aquifarm sword propagation, not fetched)",
+     "url": "https://aquifarm.com/amazon-sword-flowering",
+     "says": "Flower stalk with plantlets: in high-tech setup within a few months of maturity; in low-tech 'a year or more, or may never'. Plantlets stay on stalk to root; runner pieces without roots take 6-12 months to establish, with roots 1-2 weeks."
+    },
+    {
+     "site": "Aquarium Co-Op forum (Chrome)",
+     "url": "https://forum.aquariumcoop.com/topic/6564-babies-on-amazon-sword-how-long-before-cuttingplanting/",
+     "says": "Low-tech 75 gal, sword about 1 month planted, stalk with 5 babies appeared; asked how long before cutting. Confirms plantlet count of about 5 per stalk but no timing answer in the OP."
+    },
+    {
+     "site": "Search summary (Aquarium Co-Op forum how-many-plants threads)",
+     "url": "https://forum.aquariumcoop.com/topic/5926-how-many-plants-for-40g",
+     "says": "Typical advice: 1-2 swords for a 40 gal; they get 18 in or more, so count is set by mature size, not filled in."
     }
    ],
    "method": "runners (also plantlets on flower stalks)",
@@ -376,22 +466,37 @@
      "site": "Gensou",
      "url": "https://gensou.sg/vallisneria-care-guide/",
      "says": "Spreads almost entirely by runners; one plant can make dozens of daughters in a few months; plant about 1.2-2 in (3-5 cm) apart; needs no CO2, low-moderate light; no exact fill timeline given."
+    },
+    {
+     "site": "Gensou (Singapore) Vallisneria runner propagation guide (hobby)",
+     "url": "https://gensou.sg/?p=25838",
+     "says": "Healthy V. spiralis can produce a new plantlet every 1-2 weeks under good conditions (about 2-4 daughters per plant per month); one pot colonises the back panel of a 90 cm (3 ft) tank in 2-3 months; runners extend 5-15 cm per daughter."
+    },
+    {
+     "site": "Gensou Vallisneria nana care guide (hobby)",
+     "url": "https://gensou.sg/?p=24791",
+     "says": "V. nana: 5-10 runners per plant per month under good conditions (dwarf species; upper end)."
+    },
+    {
+     "site": "Aquarium Co-Op forum, Vallisneria threads",
+     "url": "https://forum.aquariumcoop.com/topic/28384-big-vallisneria",
+     "says": "Anecdotal: once established, plants become too thick and need removing monthly; runners depend on substrate and root tabs (none in coarse gravel). No counts."
     }
    ],
    "method": "runners",
    "effort": "natural",
    "work": "Optional: pinch off or replant runners to control or move spread; plant individually, not as a clump.",
    "fill_weeks": {
-    "lowtech": "12-20 (estimate; sources say only 'a few months' for dozens of offspring)",
-    "co2": "8-12 (estimate; CO2 reported to speed runner production)"
+    "lowtech": "8-12 from a single pot to a 3 ft back panel (hobby)",
+    "co2": "6-10 (estimate)"
    },
    "start_density": "Individual plants about 1.2-2 in apart (Gensou); Co-Op says separate pot plantlets. No source gives fraction of final count; plant count at full look not stated. Wait of a few months is implied, not stated.",
    "buy_fraction": {
     "lowtech": 0.3,
     "co2": 0.25
    },
-   "confidence": "medium",
-   "notes": "Fractions are my estimate from spacing vs runner spread; no page states a buy fraction. Fill weeks are estimates."
+   "confidence": "low",
+   "notes": "Fractions are my estimate from spacing vs runner spread; no page states a buy fraction. Fill weeks are estimates. | Pass 3: New: runners per plant per month about 2-4 (spiralis) to 5-10 (nana), hobby sources only. No peer-reviewed rate found; V. americana literature is qualitative."
   },
   {
    "id": "sagittaria",
@@ -410,14 +515,24 @@
      "site": "Search snippets (Cuboid plant guide, retailer FAQs)",
      "url": "https://cdn.shopify.com/s/files/1/0804/8748/1655/files/Cuboid_Easy_Plant_Guide_Rev_20251110.pdf",
      "says": "Search-result summary only (page not fetched): spacing of 1-3 in, groups of 3-5 for carpet plants. Aquarium Co-Op page returned 429 and was not read."
+    },
+    {
+     "site": "Aquarium Co-Op Dwarf Sagittaria blog and shop pages",
+     "url": "https://www.aquariumcoop.com/blogs/aquarium/dwarf-sagittaria",
+     "says": "Runners appear about 2-4 weeks after planting; well-established carpet typically in 2-3 months (retailer guide). Space 1-2 in apart."
+    },
+    {
+     "site": "Gensou dwarf sagittaria care guide",
+     "url": "https://gensou.sg/?p=20438",
+     "says": "Four to five healthy-rooted specimens can form dense carpets in the mid sections; trimming encourages lower, denser spread."
     }
    ],
    "method": "runners",
    "effort": "natural",
    "work": "Little needed to spread; trim or pinch off overgrown runners and replant to keep it in bounds.",
    "fill_weeks": {
-    "lowtech": "6-8 (vendor estimate for 5-10 plants per 12x12 in)",
-    "co2": "3-4 (same vendor estimate); allow up to 6 for slower real tanks (estimate)"
+    "lowtech": "8-12 (runners from week 2-4; carpet in 2-3 months, retailer)",
+    "co2": "6-10 (estimate)"
    },
    "start_density": "5-10 plants per 12x12 in patch, 1.2-2 in apart (about 0.04-0.07 plants/sq in), per a vendor guide; other pages say 1-3 in spacing. Expect a few weeks before runners show. Final plant count not stated.",
    "buy_fraction": {
@@ -425,7 +540,7 @@
     "co2": 0.25
    },
    "confidence": "medium",
-   "notes": "Timelines are retailer estimates. Fractions are my estimate (buy a starter patch, runners fill the rest)."
+   "notes": "Timelines are retailer estimates. Fractions are my estimate (buy a starter patch, runners fill the rest). | Pass 3: Slightly slower than prior 6-8 week low-tech vendor estimate; two retailers agree runners start week 2-4 and carpet takes 2-3 months. Still no measured runners/plant/month."
   },
   {
    "id": "lotus",
@@ -439,22 +554,27 @@
      "site": "Gensou",
      "url": "https://gensou.sg/?p=20280",
      "says": "Mainly spreads by daughter plantlets on runners from the bulb; cut once the daughter has 3-4 leaves and roots; growth moderate-fast, a new leaf every 3-5 days with CO2/strong light, every 1-2 weeks low-tech; one bulb is usually enough as a focal point."
+    },
+    {
+     "site": "Aquarium Co-Op forum (Chrome, dated log)",
+     "url": "https://forum.aquariumcoop.com/topic/23528-tiger-lotus-growing-too-well/",
+     "says": "29 gal, low tech, no CO2 stated: bulb bought about 9 months before (Aug to May 2022). 3 weeks to first growth, about 2 months to first pad, then 1 pad per 2-3 weeks, speeding to 1 pad per week; by month 9 there were 4 bulbs in the system, and by weeks later 9+ bulbs (second bulb sent out four more in a few weeks, parent bulb 'sent out a big baby'). So 1 bulb became 4 in about 9 months, then roughly doubled again in a month or two."
     }
    ],
    "method": "bulb_offsets (plantlets on runners; several described)",
    "effort": "work",
    "work": "Detach and replant daughters if more plants wanted; otherwise it is a single focal plant that just grows leaves and needs trimming of old leaves.",
    "fill_weeks": {
-    "lowtech": "12-24 (estimate; one leaf per 1-2 weeks, daughters later)",
-    "co2": "6-12 (estimate; a leaf per 3-5 days)"
+    "lowtech": "12-24 (unchanged); daughter bulbs appear around month 4-9 then accelerate",
+    "co2": "6-12"
    },
-   "start_density": "One bulb as a focal point (Gensou); more bulbs only in tanks 47 in or wider. Daughters are optional, not needed for the designed look.",
+   "start_density": "unchanged: one bulb per focal point",
    "buy_fraction": {
     "lowtech": 1.0,
     "co2": 1.0
    },
    "confidence": "medium",
-   "notes": "Planting is by count of bulbs; it is not a fill-in plant, so no buy-less saving. Timings are estimates."
+   "notes": "Planting is by count of bulbs; it is not a fill-in plant, so no buy-less saving. Timings are estimates. | Pass 3: Dated log shows count 1 to about 4 bulbs in 9 months then exponential. Still bought by bulb count; offsets are a bonus not a replacement."
   },
   {
    "id": "hornwort",
@@ -473,14 +593,24 @@
      "site": "Aquarium Co-Op",
      "url": "https://www.aquariumcoop.com/blogs/aquarium/hornwort-care",
      "says": "Confirmed: 1-4 in per week with enough light and nutrients; any segment becomes a new plant floated or planted; best floating, no real roots; needs trimming; Co-Op does not sell it because it ships poorly."
+    },
+    {
+     "site": "Craig 1978 MSU thesis (Ceratophyllum demersum, wastewater pond)",
+     "url": "https://d.lib.msu.edu/etd/24780/FULL_TEXT/view",
+     "says": "Maximum specific growth rate 0.067 per day (ash-free dry weight) = doubling about 10 days (ln2/0.067); net rate limited by free CO2."
+    },
+    {
+     "site": "Aquifarm how fast does hornwort grow (hobby)",
+     "url": "https://aquifarm.com/how-fast-does-hornwort-grow",
+     "says": "Low-light/low-tech roughly 0.5-1 in/week; high-tech single stem can exceed 6 in/week; trim every 1-2 weeks."
     }
    ],
    "method": "floater_doubling (fragmentation / stem_cuttings)",
    "effort": "work",
    "work": "Trim and thin regularly so it does not shade or take over; float or replant cuttings.",
    "fill_weeks": {
-    "lowtech": "3-6 (estimate from 1-4 in/week)",
-    "co2": "2-4 (estimate; faster with bright light)"
+    "lowtech": "3-6 (doubling about 10 days at max RGR; 0.5-1 in/week low-tech per hobby guide)",
+    "co2": "2-4 (up to 6 in/week claimed with CO2 and strong light)"
    },
    "start_density": "A bunch or two (6-12 stems) per tank; no source gives per sq in. It doubles in weeks.",
    "buy_fraction": {
@@ -488,7 +618,7 @@
     "co2": 0.15
    },
    "confidence": "medium",
-   "notes": "Growth figures from sources; fill weeks and fractions are my estimates. Sources imply wait of 2-6 weeks."
+   "notes": "Growth figures from sources; fill weeks and fractions are my estimates. Sources imply wait of 2-6 weeks. | Pass 3: Firms up: 0.067/d max RGR (about 10 d doubling) is a peer-reviewed-style ceiling; low-tech elongation 0.5-1 in/week is lower than the earlier 1-4 in/week assumption, so keep low-tech fill at the slow end. CO2 is the limiting factor in the thesis."
   },
   {
    "id": "anacharis",
@@ -502,13 +632,28 @@
      "site": "FishkeepingWorld",
      "url": "https://www.fishkeepingworld.com/anacharis",
      "says": "Cut a stem 8+ in, strip bottom leaves, bury 1-2 in; store bunch is about 6-15 stems; leave at least 1 in between stems; pick quantity by tank size; trimming eventually needed."
+    },
+    {
+     "site": "Pistori, Camargo & Henry-Silva 2004, Acta Limnologica Brasiliensia 16(1)",
+     "url": "https://app.periodikos.com.br/article/627b1132782aad05cd1891c2/pdf/alb-16-1-77.pdf",
+     "says": "Egeria densa RGR 0.063 per day during days 8-12 of an experiment, doubling time 12 days (dry mass); peak, other periods slower."
+    },
+    {
+     "site": "Scale and Stem anacharis page (hobby)",
+     "url": "https://scaleandstem.pages.dev/plants/aquarium/anacharis/",
+     "says": "5-10 cm/week (2-4 in/week) with hard water and good light; slower in low-tech. Hobby claim, unverified."
+    },
+    {
+     "site": "Cal-IPC plant report",
+     "url": "https://www.cal-ipc.org/?p=71909",
+     "says": "No published rate for individual plant growth; affected by nutrients, light, day length, temperature, flow. Flushes in spring and fall (Lake Marion SC)."
     }
    ],
    "method": "stem_cuttings",
    "effort": "work",
    "work": "Trim long stems and replant or float the cuttings; stems need thinning.",
    "fill_weeks": {
-    "lowtech": "4-8 (estimate)",
+    "lowtech": "3-8 (biomass doubling about 12 days at peak RGR 0.063/d; stem length 1-4 in/week; estimate)",
     "co2": "2-5 (estimate)"
    },
    "start_density": "Stems about 1 in apart, buried 1-2 in; one 6-15 stem bunch per roughly 1 ft of tank width (estimate). Sources give no fill timeline.",
@@ -516,8 +661,8 @@
     "lowtech": 0.5,
     "co2": 0.4
    },
-   "confidence": "low",
-   "notes": "Sources say 'very fast' only; all numbers beyond spacing are my estimates. Likes cooler water."
+   "confidence": "medium",
+   "notes": "Sources say 'very fast' only; all numbers beyond spacing are my estimates. Likes cooler water. | Pass 3: Firms up: peer-reviewed peak doubling 12 days supports 'very fast'. Fill-week values remain estimates. Prefers cooler water, grows best 61-82 F."
   },
   {
    "id": "stem",
@@ -551,22 +696,42 @@
      "site": "2Hr Aquarist (Rotala rotundifolia)",
      "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/plant-guide-rotala_rotundifolia",
      "says": "Even for a dense bush plant stems at least 0.5 in apart so side shoots have room; trimmed stubs resprout from nodes."
+    },
+    {
+     "site": "Buce Plant (stem plant pack page, fetched)",
+     "url": "https://buceplant.com/a/amp-1/products/stem-plant-pack",
+     "says": "Retailer pack sizing by tank: 5 bunches for 5-10 gal, 10 bunches for 10-20 gal, 15 bunches for 20-30 gal; packs are 5 plant types with 1/2/3 lead bunches each; stems per bunch not listed. Implies about 0.5 bunch per gallon as a starting purchase, grown out by trimming and replanting."
+    },
+    {
+     "site": "Gensou growth-rate comparison, Apr 11 2026 (fetched in Chrome)",
+     "url": "https://gensou.sg/aquarium-plant-growth-rate-comparison/",
+     "says": "Fast stems (Hygrophila polysperma, Egeria) add 5-10 cm (2-4 in) per week with moderate light and no CO2; medium growers fill in over 4-6 weeks and need trimming about every 2 weeks."
+    },
+    {
+     "site": "2Hr Aquarist stem plant guide (fetched in Chrome)",
+     "url": "https://www.2hraquarist.com/blogs/hot-topics/stem-plants-the-2hr-way",
+     "says": "Qualitative only: replant tops, plant single healthy stems evenly with space around each; some species (Ludwigia Pantanal, Proserpinaca, Persicaria) branch sparsely and need stems planted close together to look dense; bare lower stems are common without CO2. No counts or weeks given."
+    },
+    {
+     "site": "Aquarium Co-Op forum, Mar 19 2021 (first post only loaded)",
+     "url": "https://forum.aquariumcoop.com/topic/9136-stem-education-in-general-rotala-and-ludwigia-in-particular",
+     "says": "Low-tech 15-in cube (about 15 gal), freshly planted Ludwigia deep red and Rotala nanjenshan in a back corner; poster worried they were planted too densely. Anecdote of dense start in low tech; no fill timeline in the visible post."
     }
    ],
    "method": "stem_cuttings",
    "effort": "work",
    "work": "Trim tops, replant them among the stand; remove old woody bottoms every few months.",
    "fill_weeks": {
-    "lowtech": "6-10 (estimate)",
-    "co2": "3-6 (estimate)"
+    "lowtech": 6,
+    "co2": 4
    },
-   "start_density": "Not sourced. Estimate 1 stem per 0.5-1 sq in at planting for an instant look, or about 1 per 2 sq in and wait. Stems rooted in 5-10 days; trims every 2-3 weeks.",
+   "start_density": "about 0.5 bunch per gallon of tank (retailer packs), planted in groups of 3-5 stems about 1 in apart",
    "buy_fraction": {
-    "lowtech": 0.6,
+    "lowtech": 0.5,
     "co2": 0.4
    },
    "confidence": "low",
-   "notes": "Generic stem plants (Hygrophila/Bacopa not specifically covered by any fetched page). No source gives a number per area; all figures are estimates. Triple per trim implies a CO2 tank can multiply stems quickly, but a trim and replant is the keeper's work."
+   "notes": "Generic stem plants (Hygrophila/Bacopa not specifically covered by any fetched page). No source gives a number per area; all figures are estimates. Triple per trim implies a CO2 tank can multiply stems quickly, but a trim and replant is the keeper's work. | Pass 3: Still no dated week-by-week journal found; Reddit is blocked in the browser tool and UKAPS journal pages load only the first post. Gensou: medium stems fill in 4-6 weeks; fast stems 2-4 in/week. Buce pack sizes give a real purchase-per-gallon anchor. Buy fractions are judgment from replant-to-multiply advice."
   },
   {
    "id": "ludwigia",
@@ -585,6 +750,16 @@
      "site": "Search-result snippet (Aquatic Plant Central / retailer)",
      "url": "https://aqua-fish.net/plants/ludwigia-repens",
      "says": "Search summary only (not fetched): plant 5-6 cuttings together as a bunch; replant tops every 2-3 months."
+    },
+    {
+     "site": "Aquarium Co-Op forum, Mar 19 2021 (first post only)",
+     "url": "https://forum.aquariumcoop.com/topic/9136-stem-education-in-general-rotala-and-ludwigia-in-particular",
+     "says": "Low-tech 15 gal cube with Ludwigia deep red in back corner, 8-10 in water depth, Nicrew Reef 30 light; planted dense. No growth numbers visible."
+    },
+    {
+     "site": "2Hr Aquarist stem guide",
+     "url": "https://www.2hraquarist.com/blogs/hot-topics/stem-plants-the-2hr-way",
+     "says": "Ludwigia arcuata and 'Super red' branch well and make dense bushes with straight trims (top 2 in cut, base re-sprouts in days); Ludwigia Pantanal/glandulosa branch sparsely and need close planting."
     }
    ],
    "method": "stem_cuttings",
@@ -649,22 +824,37 @@
      "site": "UKAPS forum tag page",
      "url": "https://www.ukaps.org/forum/tags/rotala/",
      "says": "Thread list only (stunted rotala threads, a thread on cutting tops and replanting after a week of submersed adaptation); no growth figures or fill times in snippets."
+    },
+    {
+     "site": "Tropica plant page via search summary",
+     "url": "https://tropica.com/en/plants/plantdetails/Rotala'Bonsai'(033E)/4447",
+     "says": "Search summary only: growth rate medium, height 15-30+ cm (6-12 in) after two months."
+    },
+    {
+     "site": "Gensou growth-rate comparison, Apr 11 2026",
+     "url": "https://gensou.sg/aquarium-plant-growth-rate-comparison/",
+     "says": "Rotala rotundifolia without CO2 is a medium grower: a new leaf or two per week, fills in over 4-6 weeks, trim about every 2 weeks."
+    },
+    {
+     "site": "2Hr Aquarist (search summary)",
+     "url": "https://www.2hraquarist.com/blogs/rotala-co2",
+     "says": "Rotala rotundifolia tolerates low CO2 but CO2 greatly increases branching and is needed for dense bushes; high-tech growth 5-10x low-tech."
     }
    ],
    "method": "stem_cuttings",
    "effort": "work",
    "work": "Trim and replant tops, replace aging stems every few months; needs strong light for good form.",
    "fill_weeks": {
-    "lowtech": "10-16 (estimate; leggy and slow in low light)",
-    "co2": "4-8 (estimate)"
+    "lowtech": 6,
+    "co2": 4
    },
    "start_density": "stems ~0.5-1 in apart (2Hr minimum 0.5 in); about 1 stem per 0.5-1 sq in; ~8 stem clusters per pot",
    "buy_fraction": {
-    "lowtech": 0.6,
+    "lowtech": 0.5,
     "co2": 0.4
    },
-   "confidence": "medium",
-   "notes": "Gensou Rotala page returned 404; no sourced density or fill weeks. Low-tech grows poorly, so lower saving. All numbers estimates. | Chrome pass: Firms up the CO2 vs low-tech split qualitatively: low tech gives thin single stems that never become a dense bush even with trimming, so low tech should need more stems bought at planting (higher buy fraction) or accept a sparse look. Tops reach 12 in in about 2 months. No explicit weeks-to-fill number found."
+   "confidence": "low",
+   "notes": "Gensou Rotala page returned 404; no sourced density or fill weeks. Low-tech grows poorly, so lower saving. All numbers estimates. | Chrome pass: Firms up the CO2 vs low-tech split qualitatively: low tech gives thin single stems that never become a dense bush even with trimming, so low tech should need more stems bought at planting (higher buy fraction) or accept a sparse look. Tops reach 12 in in about 2 months. No explicit weeks-to-fill number found. | Pass 3: Gensou 4-6 weeks low-tech is a vendor estimate; CO2 gives denser branching rather than just faster height. Tropica 15-30 cm in 2 months."
   },
   {
    "id": "stemred",
@@ -713,6 +903,16 @@
      "site": "Flowgrow",
      "url": "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-rosaefolia",
      "says": "Growth rated medium, height 8-16 in; leave a certain distance between stems when first planting; cuttings of shoot tips replanted, side shoots then bush out; 3-5 strong shoots make a background colour accent; works low light/no CO2 but never reaches full potential; wants nutrient-rich water. No weeks-to-fill figure."
+    },
+    {
+     "site": "Aquarium Co-Op forum (Mar 2021 post)",
+     "url": "https://forum.aquariumcoop.com/topic/9136-stem-education-in-general-rotala-and-ludwigia-in-particular",
+     "says": "Low-tech Rotala nanjenshan and Ludwigia deep red planted tightly; no weeks data in the visible post."
+    },
+    {
+     "site": "2Hr Aquarist stem guide",
+     "url": "https://www.2hraquarist.com/blogs/hot-topics/stem-plants-the-2hr-way",
+     "says": "Rotala macrandra and R. 'Florida' branch loosely: gaps in the bush, so a larger clump is needed to look full."
     }
    ],
    "method": "stem_cuttings",
@@ -767,22 +967,42 @@
      "site": "UKAPS forum tag page (listing only)",
      "url": "https://www.ukaps.org/forum/tags/monte-carlo/",
      "says": "Tag page lists threads such as 'Will Monte Carlo grow in shade?'; no thread opened, no fill times collected."
+    },
+    {
+     "site": "RateMyFishTank (dated 06/14/2017, UK 10 gal low-tech)",
+     "url": "https://www.ratemyfishtank.com/user/G9Q5L5M4L7/10-gallons-fish-tank/planted-tank-photo/44153",
+     "says": "Low-tech 10 gal, soil + sand, no CO2, Flourish Excel: Monte Carlo carpet at 7 weeks owner hoped to fill in 'after a few months'; photo after 6 months captioned 'Monte Carlo has taken well'. Real low-tech data point: about 6 months."
+    },
+    {
+     "site": "2Hr Aquarist, carpets without CO2 (fetched in Chrome)",
+     "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants",
+     "says": "Dwarf hairgrass in a 3 gal low-tech tank grown from scratch took around 3 months to fill; microsword takes months without CO2; HC Cuba difficult without CO2; plant carpets in thin small clumps, not big clumps; soil base, PAR above 50 umol at substrate."
+    },
+    {
+     "site": "Gensou growth-rate comparison, Apr 11 2026",
+     "url": "https://gensou.sg/aquarium-plant-growth-rate-comparison/",
+     "says": "HC Cuba with pressurised CO2 and high light fills a 60 cm (about 24 in) tank floor in 6-8 weeks; without CO2 barely survives; Marsilea 3-4 months without CO2; dry start 4-6 weeks emersed."
+    },
+    {
+     "site": "Search summary of vendor pages (Gensou, mydeal)",
+     "url": "https://gensou.sg/?p=24201",
+     "says": "1 tissue-culture cup carpets about 1 sq ft in under 3 months (one shop); 3-4 TC portions for a 60 cm tank (Gensou); plant portions 2-3 cm (about 1 in) apart."
     }
    ],
    "method": "carpet_spread (runners)",
    "effort": "work",
    "work": "Plant many small clumps 1 in apart, then trim runners/tops periodically and replant trimmings into bare spots; wait for runners to close gaps.",
    "fill_weeks": {
-    "lowtech": "12-20 for Monte Carlo (earlier 3-6 months stands); HC Cuba not viable",
-    "co2": "8-12 for HC Cuba from 1 cup per sq ft; Monte Carlo 4-8"
+    "lowtech": 24,
+    "co2": 8
    },
-   "start_density": "HC Cuba: about 1 tissue-culture cup per sq ft (2Hr Aquarist); Monte Carlo 2-3 cups per 60 cm run (Gensou)",
+   "start_density": "portions about 1 in apart; about 1 TC cup per sq ft (vendor claim: cup carpets 1 sq ft in under 3 months)",
    "buy_fraction": {
-    "lowtech": "0.5-1.0 (nearly all bought; fill is slow and unreliable)",
-    "co2": "0.3-0.6 if 1 cup per sq ft is the plan"
+    "lowtech": 0.5,
+    "co2": 0.4
    },
    "confidence": "medium",
-   "notes": "Pot-count advice conflicts (2-3 cups vs 8 pots for 60x30 cm) so a range is the honest answer. Low-tech buy_fraction is high because fill takes months and 3-6 month waits mean most people plant densely or accept a patchy look; if the model assumes HC Cuba in low-tech, set 1.0 (will not carpet). No Tropica/Flowgrow/Co-Op fetched page for this plant. | Chrome pass: 2Hr gives a firm per-area figure (1 cup per sq ft, under 3 months with CO2) that agrees with the Gensou Monte Carlo numbers, and states low-tech HC Cuba is about 95% failure."
+   "notes": "Pot-count advice conflicts (2-3 cups vs 8 pots for 60x30 cm) so a range is the honest answer. Low-tech buy_fraction is high because fill takes months and 3-6 month waits mean most people plant densely or accept a patchy look; if the model assumes HC Cuba in low-tech, set 1.0 (will not carpet). No Tropica/Flowgrow/Co-Op fetched page for this plant. | Chrome pass: 2Hr gives a firm per-area figure (1 cup per sq ft, under 3 months with CO2) that agrees with the Gensou Monte Carlo numbers, and states low-tech HC Cuba is about 95% failure. | Pass 3: Adds a dated low-tech Monte Carlo log: about 6 months (2017). CO2 range 6-8 weeks (Gensou, HC Cuba 60 cm). HC Cuba without CO2 should not be offered as a fill estimate. Fraction bought stays a judgment: carpets are usually bought thin and spread by runners."
   },
   {
    "id": "hairgrass",
@@ -811,22 +1031,37 @@
      "site": "UKAPS forum tag page (listing only)",
      "url": "https://www.ukaps.org/forum/tags/hairgrass/",
      "says": "Tag page lists only an Amano-shrimp-nibbling thread and a shrimp-tank journal; no growth or fill data."
+    },
+    {
+     "site": "Aquarium Co-Op forum, The Great Hairgrass Race (Lowells Fish Lab, June 28 2021, fetched in Chrome)",
+     "url": "https://forum.aquariumcoop.com/topic/10943-the-great-hairgrass-race/",
+     "says": "Dated side-by-side grow-out about 7 weeks: with high light, ample nutrients and CO2, small plugs of dwarf hairgrass spaced about 1 in apart grew into a dense carpet in 6-8 weeks; root tabs substantially improved growth; UNS Controsoil best, Eco-Complete slower but still dense."
+    },
+    {
+     "site": "Aquarium Co-Op forum (Brandy, Aug 23 2020, first post)",
+     "url": "https://forum.aquariumcoop.com/topic/791-dwarf-hairgrass-frustrations-and-sucesses/",
+     "says": "Low-tech dirted tank with sand cap, hairgrass planted in larger clumps from one cheap pot: 'going crazy' at barely 2 months old; in 3-4 month old Eco-Complete/Amazonia tanks without root tabs it struggled with melt and algae."
+    },
+    {
+     "site": "2Hr Aquarist, carpets without CO2",
+     "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants",
+     "says": "Dwarf hairgrass in a 3 gal low-tech tank grown from scratch took around 3 months to fill."
     }
    ],
    "method": "runners (carpet_spread)",
    "effort": "work",
    "work": "Split pots into small tufts and plant them in a 1-2 in grid, then trim (mow) occasionally to push runners; replant tufts into gaps.",
    "fill_weeks": {
-    "lowtech": "12 (one documented 3 gal tank), range 12-24",
-    "co2": "4-8 (unchanged)"
+    "lowtech": 12,
+    "co2": 7
    },
-   "start_density": "Clusters under 10 blades, 2-4 cm apart (about 2-3 per sq in is not needed; roughly 1 cluster per 3-4 sq cm gap grid)",
+   "start_density": "small plugs about 1 in apart (high-tech grow-out)",
    "buy_fraction": {
-    "lowtech": "0.6-0.9",
-    "co2": "0.5-0.8"
+    "lowtech": 0.5,
+    "co2": 0.4
    },
    "confidence": "medium",
-   "notes": "No source stated portions per square foot. Sources disagree on low-tech time (2-3 vs 3-6 months). Tropica, Flowgrow, Co-Op pages not fetched. Low-tech result sparser, so buy more up front. | Chrome pass: Confirms spacing (2-4 cm) and gives one real low-tech data point of about 3 months; the 12 week low-tech figure is firmer than the earlier open-ended estimate."
+   "notes": "No source stated portions per square foot. Sources disagree on low-tech time (2-3 vs 3-6 months). Tropica, Flowgrow, Co-Op pages not fetched. Low-tech result sparser, so buy more up front. | Chrome pass: Confirms spacing (2-4 cm) and gives one real low-tech data point of about 3 months; the 12 week low-tech figure is firmer than the earlier open-ended estimate. | Pass 3: Firms up CO2 6-8 weeks with a dated experiment (June 2021) and low-tech about 3 months (2Hr, 3 gal) up to 2 months in rich soil. Substrate and root tabs dominate the outcome."
   },
   {
    "id": "redroot",
@@ -850,6 +1085,16 @@
      "site": "2Hr Aquarist",
      "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-make-red-root-floaters-phyllanthus-fluitansredder",
      "says": "Page only covers coloration (light and nitrogen), no propagation, doubling or quantity data."
+    },
+    {
+     "site": "aqua-fish.net Phyllanthus fluitans",
+     "url": "https://aqua-fish.net/plants/phyllanthus-fluitans",
+     "says": "Spreads by runners bearing plantlets that detach and root; bright light turns it red and starts quick propagation; page calls growth slow. No number."
+    },
+    {
+     "site": "Jin et al. 2026 (Scipedia), P. fluitans physiology",
+     "url": "https://www.scipedia.com/public/Jin_et_al_2026b",
+     "says": "States no peer-reviewed physiological growth data exist for P. fluitans (cites Lemna minor doubling 1.65 d only as comparison)."
     }
    ],
    "method": "floater_doubling (side shoots/division, runners)",
@@ -889,14 +1134,34 @@
      "site": "DuckDuckGo snippet of Reddit r/PlantedTank (page blocked, snippet only)",
      "url": "https://www.reddit.com/r/PlantedTank/comments/uavjcf/can_i_have_other_planted_live_plants_with_salvinia/",
      "says": "Keeper of both Salvinia and Limnobium says Salvinia doubles its numbers every week and frogbit is a bit slower; tanks are half to fully covered. Snippet only, not opened."
+    },
+    {
+     "site": "Texas Water Resources Institute / Texas A&M Extension EM-109",
+     "url": "https://twri.tamu.edu/publications/educational-materials/2012-educational-materials/em-109",
+     "says": "Salvinia (common and giant) can double in size within a week or less in good summer conditions (upper bound; invasive-weed context)."
+    },
+    {
+     "site": "American Fern Journal 113(2) Salvinia growth study (via search summary; full text not read)",
+     "url": "https://complete.bioone.org/journals/american-fern-journal/volume-113/issue-2/0002-8444-113.2.61/Growth-Photosynthesis-and-Respiration-of-the-Aquatic-Floating-Fern-Salvinia/10.1640/0002-8444-113.2.61.full",
+     "says": "Salvinia minima lab RGR about 0.03 per day (about 4% weight gain/day) = doubling roughly 17-23 days under controlled lab conditions. Conditions not verified."
+    },
+    {
+     "site": "Springer Aquatic Botany/Hydrobiologia S. minima N-P study (abstract via search)",
+     "url": "https://link.springer.com/doi/10.1007/BF00014737",
+     "says": "S. minima frond production and fresh-weight doubling time improved as nitrogen rose 1 to 100 mg/L; independent of phosphorus. Doubling-time numbers not retrievable (paywalled)."
+    },
+    {
+     "site": "Wisconsin DNR Salvinia species literature review",
+     "url": "https://dnr.wisconsin.gov/sites/default/files/topic/Invasives/LR_Salvinia_species.pdf",
+     "says": "Doubling 4-10 days for S. molesta under favourable conditions; 2.9 days is S. herzogii, not minima."
     }
    ],
    "method": "floater_doubling (fragmentation)",
    "effort": "natural",
    "work": "Net out excess weekly; no planting.",
    "fill_weeks": {
-    "lowtech": "doubling 1-2 weeks (estimate); cover from a handful 4-8 weeks",
-    "co2": "doubling 1 week or less (estimate); cover 3-6 weeks"
+    "lowtech": "doubling 1-3 weeks (lab RGR 0.03/d = ~3 wk; weed lit 1 wk in ideal summer); cover from a handful 5-10 weeks",
+    "co2": "same as lowtech; CO2 not a driver. 3-6 weeks only in warm, nutrient-rich, bright water"
    },
    "start_density": "A handful (about 10-15 small rosettes, estimate) per tank; buy 10% of final count.",
    "buy_fraction": {
@@ -904,7 +1169,7 @@
     "co2": 0.1
    },
    "confidence": "medium",
-   "notes": "No S. minima aquarium doubling time found; 1-2 weeks is an unsourced hobby figure, the 2.9 days figure is another species. Nutrient-rich water and strong light matter, CO2 does not."
+   "notes": "No S. minima aquarium doubling time found; 1-2 weeks is an unsourced hobby figure, the 2.9 days figure is another species. Nutrient-rich water and strong light matter, CO2 does not. | Pass 3: Contradicts earlier 1-2 wk doubling as being the fast end: the only S. minima-specific number found is RGR 0.03/d (~3 wk doubling) in lab; extension weed figures (<=1 wk) are for S. molesta/ideal summer. Nitrogen, not CO2, is the main lever (low N slows growth)."
   },
   {
    "id": "frogbit",
@@ -938,22 +1203,32 @@
      "site": "Aquariumforum.de (fetched)",
      "url": "https://www.aquariumforum.de/t/froschbiss-verbreitung.1546358/",
      "says": "Under ideal conditions frogbit can run rampant; in tanks where it is not thriving roots stay short, plants small and spreading clearly slower. Advice before a 3-week absence: thin to 20-30 percent surface cover."
+    },
+    {
+     "site": "Journal of Aquatic Plant Management 59:28-32 (Madsen & Morgan 2021), via search abstract",
+     "url": "https://vufind-test.katalog.k.utb.cz/SummonRecord/FETCH-proquest_journals_30373930423",
+     "says": "Limnobium laevigatum (South American spongeplant) relative growth rate 0.12 per day at 25 C = doubling time 5.7 days (6-wk tank trials at 15, 20, 25, 30 C; waterhyacinth was 0.099/day = 7.0 d). Biomass RGR in controlled tanks, upper bound for an aquarium."
+    },
+    {
+     "site": "Aquifarm frogbit care guide",
+     "url": "https://aquifarm.com/frogbit-care",
+     "says": "Single plant can cover a small tank surface in 2-3 weeks under moderate-strong light (vendor claim, no test data; treat as optimistic)."
     }
    ],
    "method": "runners (floater doubling)",
    "effort": "natural",
    "work": "Pinch off and remove surplus; keep leaves dry (no spray or surface agitation).",
    "fill_weeks": {
-    "lowtech": "doubling about 2-3 weeks (estimate); cover 8-12 weeks",
-    "co2": "doubling about 1-2 weeks (estimate); cover 5-8 weeks"
+    "lowtech": "doubling about 1-2 weeks in tanks (science RGR gives 5.7 d at 25 C optimal); cover from a handful 5-10 weeks",
+    "co2": "same as lowtech (CO2 does not matter for floaters); 4-8 weeks with strong light and fertilizer"
    },
    "start_density": "A handful (about 5-8 plants); buy 10-15% of final count.",
    "buy_fraction": {
     "lowtech": 0.15,
     "co2": 0.15
    },
-   "confidence": "low",
-   "notes": "No source gave a doubling time or weeks to cover; all weeks are estimates from 'fast/very fast'. Aquasabi fetch was very short."
+   "confidence": "medium",
+   "notes": "No source gave a doubling time or weeks to cover; all weeks are estimates from 'fast/very fast'. Aquasabi fetch was very short. | Pass 3: Firms up: peer-reviewed doubling time 5.7 d at 25 C (RGR 0.12/day) is the ceiling; real tanks slower, so doubling 1-2 weeks is reasonable. Cooler water (15-20 C) slows it considerably per the same study."
   },
   {
    "id": "lettuce",
@@ -977,22 +1252,37 @@
      "site": "Flowgrow forum (fetched)",
      "url": "https://www.flowgrow.de/threads/schwimmpflanze-froschbiss-wird-braun.18299/",
      "says": "Pistia grown alongside frogbit in a 60 L CO2 tank formed daughters and had to be thinned regularly to keep light reaching the bottom; no numbers."
+    },
+    {
+     "site": "Milicevic et al. 2023, Archives of Biological Sciences (70-day wastewater trial)",
+     "url": "https://doaj.org/article/1d5df98c1ab34d4a9931b3fe5c799717",
+     "says": "Pistia stratiotes: RGR 0.0359 g/g/day, daily increase 16.16 %/day (as reported), reported doubling time 32.94 days over 70 days; ln2/RGR would give about 19 days."
+    },
+    {
+     "site": "Perdomo et al. 2008, Growth dynamics of Pistia stratiotes in temperate climate (Springer)",
+     "url": "https://link.springer.com/chapter/10.1007/978-1-4020-8235-1_24",
+     "says": "Maximum growth rate 0.0395 per day over the year = doubling about 17.5 days (ln2/rate), temperate outdoor."
+    },
+    {
+     "site": "Mississippi State Extension, Water lettuce",
+     "url": "https://extension.msstate.edu/publications/water-lettuce-pistia-stratiotes",
+     "says": "Reproduces by stolons (to about 8 in) with daughter rosettes; rapid mats. No numeric doubling time."
     }
    ],
    "method": "offsets (stolon daughters)",
    "effort": "natural",
    "work": "Pinch off daughters weekly; no replanting.",
    "fill_weeks": {
-    "lowtech": "doubling about 3 weeks (estimate); cover 10-16 weeks",
-    "co2": "doubling 2-3 weeks (estimate); cover 8-12 weeks"
+    "lowtech": "doubling about 2-3 weeks (RGR 0.036-0.04/d = 17-19 d; 33 d in wastewater trial); cover from a handful 8-14 weeks",
+    "co2": "same as lowtech (floater); 6-10 weeks with strong light, warm water"
    },
    "start_density": "3-5 rosettes (a handful) per tank; buy about 10-15% of final count.",
    "buy_fraction": {
     "lowtech": 0.15,
     "co2": 0.15
    },
-   "confidence": "low",
-   "notes": "Numbers come from invasive-species and greenhouse sources, not aquarium tests. Weeks to cover are arithmetic estimates. Illegal to possess in some US states (FL, CA, TX per guides): flag in the app. Flowgrow and Aquasabi pages for Pistia were not obtained."
+   "confidence": "medium",
+   "notes": "Numbers come from invasive-species and greenhouse sources, not aquarium tests. Weeks to cover are arithmetic estimates. Illegal to possess in some US states (FL, CA, TX per guides): flag in the app. Flowgrow and Aquasabi pages for Pistia were not obtained. | Pass 3: New: two peer-reviewed RGRs, 0.036-0.040/day, doubling 17-19 d (one paper states 33 d). Slower than frogbit and salvinia; winter growth much lower."
   }
  ]
 }
