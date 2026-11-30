@@ -48,7 +48,7 @@ fi
 # Merge queue (Nathan 2026-11-30): never push main directly. ready/<name> is merged, tested and landed by
 # .github/workflows/queue.yml only if the tests pass; docs-only changes land in seconds without tests.
 name="ship-$(date +%m%d-%H%M%S)-$(git rev-parse --short "$mine")"
-git -C "$tmp" push -q origin "HEAD:refs/heads/ready/$name"
+out=$(git -C "$tmp" push -q origin "HEAD:refs/heads/ready/$name" 2>&1) || { echo "$out" >&2; exit 1; }   # hide GitHub's "create a PR" banner
 echo "ship: queued ready/$name. It lands on main in ~15 min if the tests pass (seconds for docs-only)."
 echo "      Result: bash scripts/queue-wait.sh $name   (run it in the background and end your turn)"
 

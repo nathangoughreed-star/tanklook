@@ -9,7 +9,7 @@ cd "$(git rev-parse --show-toplevel)"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || echo "queue: note: uncommitted edits are not included (commit them first)" >&2
 b=$(git rev-parse --abbrev-ref HEAD); [ "$b" = HEAD ] && b=detached
 name="${b#claude/}"; name="${name//\//-}-$(git rev-parse --short HEAD)"
-git push -q origin "HEAD:refs/heads/ready/$name"
+out=$(git push -q origin "HEAD:refs/heads/ready/$name" 2>&1) || { echo "$out" >&2; exit 1; }   # hide GitHub's "create a PR" banner
 echo "queue: queued ready/$name. It lands on main in ~15 min if the tests pass (a few seconds for docs-only changes)."
 echo "       Result: bash scripts/queue-wait.sh $name   (run in the background; prints LANDED or FAILED)"
 [ "${1:-}" = "--wait" ] && exec bash scripts/queue-wait.sh "$name"
