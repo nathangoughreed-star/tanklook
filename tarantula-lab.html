@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#1d2a33">
+<canvas id="c" width="900" height="600" style="display:block"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { tarantulaBody } from '/src/render/tarantula3d.ts';
+const cv = document.getElementById('c');
+const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+r.outputColorSpace = THREE.SRGBColorSpace;
+window.go = async (o) => {
+  const { art = 'gpulchripes_f', pose = 'floor', R = 0, bend = 0, yaw = 0, pitch = 0, zoom = 1, cx = 0, cy = -1, W = 900, H = 600, name, bg = 0x24333d, plane = true } = o;
+  cv.width = W; cv.height = H; r.setSize(W, H, false);
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(bg);
+  const w = o.w ?? 15, G = 0.295 * w;
+  const m = tarantulaBody(art, w, pose === 'perch' ? 'perch' : pose === 'glass' ? 'glass' : 'floor', R || undefined, bend);
+  sc.add(m);
+  if (!plane && pose !== 'perch') {} else if (pose === 'floor') { const p = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshBasicMaterial({ color: 0x5e4d3b })); p.rotation.x = -Math.PI / 2; p.position.y = -G - 0.02; sc.add(p); }
+  else if (pose === 'glass') { const p = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshBasicMaterial({ color: 0x3f5a6a })); p.rotation.x = -Math.PI / 2; p.position.y = -G - 0.02; sc.add(p); }
+  else { const c = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 400, 40), new THREE.MeshBasicMaterial({ color: 0x7a6248 })); c.rotation.z = Math.PI / 2; c.position.y = -G - R; sc.add(c); }
+  const cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 5000), d = 110 / zoom;
+  cam.position.set(cx + d * Math.sin(yaw) * Math.cos(pitch), cy + d * Math.sin(pitch), d * Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(cx, cy, 0);
+  r.render(sc, cam);
+  if (name) { const b = await new Promise(res => cv.toBlob(res, 'image/png')); await fetch('/__shot?name=' + name, { method: 'POST', body: b }); }
+  return 'ok';
+};
+document.title = 'ready';
+</script>
