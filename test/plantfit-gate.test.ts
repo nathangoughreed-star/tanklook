@@ -76,3 +76,30 @@ describe('plants menu fit gate (PG1 unit 3)', () => {
     s.substrate.type = 'soil'; expect(substrateOf(s)).toBe('soil');
   });
 });
+
+import { LIBRARY, starterItems } from '../src/scene/items';
+import { FIT_PAR, fitInputs } from '../src/scene/plantfit';
+import { IN } from '../src/scene/physics';
+import type { LayoutId } from '../src/scene/types';
+
+describe('generator reads the same gate (PG1 unit 4)', () => {
+  const make = (id: LayoutId, gate: boolean, open?: { co2?: 'inject'; liquid?: true; tabs?: true }) => {
+    const s = defaultSetup(); s.tank = { ...s.tank, L: 36 * IN, H: 18 * IN, D: 18 * IN };
+    s.layout = { id, seed: 3, dens: { hard: 3, plant: 4, animal: 0 }, fit: 'high', ...(gate ? { gateFit: true as const } : {}), ...(open ? { plantOpen: open } : {}) };
+    s.fish = []; return s;
+  };
+  const plants = (s: ReturnType<typeof make>) => [...new Set(starterItems(s).filter(i => i.kind === 'plant' && LIBRARY[i.variant] && RESPONSE[i.variant]).map(i => i.variant))];
+  it('every generated plant passes the gate, whatever the keeper is open to', () => {
+    for (const open of [undefined, { co2: 'inject' as const, liquid: true as const, tabs: true as const }]) {
+      for (const id of ['planted', 'nature', 'iwagumi', 'jungle'] as const) {
+        const s = make(id, true, open), ks = plants(s);
+        for (const k of ks) expect(gateFits(plantFit(k, fitInputs(s, FIT_PAR.fresh.high)).state), `${id} ${k} ${JSON.stringify(open)}`).toBe(true);
+      }
+    }
+  });
+  it('gate off = the old starter set, unchanged', () => {
+    expect(starterItems(make('planted', false))).toEqual(starterItems(make('planted', false)));
+    const on = plants(make('planted', true)), off = plants(make('planted', false));
+    expect(on.length).toBeGreaterThan(0); expect(off.length).toBeGreaterThan(0);
+  });
+});

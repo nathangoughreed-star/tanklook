@@ -3,7 +3,7 @@
 // only says so. `chosen` (the care level) stays ONE parameter: P10 swaps it for experienceOf(area).
 import { isSalt } from '../../scene/stockEdit';
 import { lightOutCached, wattsOf } from '../../scene/lightout';
-import { CARE_NAME, FIT_PAR, gateFits, plantFit, whyNot, type FitInputs, type SubstrateInput } from '../../scene/plantfit';
+import { CARE_NAME, FIT_PAR, fitInputs, gateFits, plantFit, substrateOf, whyNot } from '../../scene/plantfit';
 import { careGate, plantGated } from '../../demand/experience';
 import type { TankSetup } from '../../scene/types';
 
@@ -51,18 +51,7 @@ export function setGate(s: TankSetup, on: boolean): void { if (on) s.layout.gate
 // ---- PG1 (R228, 2026-11-30): "Show plants that fit" by light, CO2, liquid ferts and root tabs. Separate from the care-level gate
 // above and off by default until the plant-light model check (LM1) is settled. Freshwater plants only (RESPONSE has no corals).
 export interface FitView { on: boolean; active: boolean; par: number | null; open: string; hint: string }
-/** The substrate the plants root in, read off the scene (soil / layered = aqua soil, which feeds the roots itself). */
-export function substrateOf(s: TankSetup): SubstrateInput {
-  const t = s.substrate.type;
-  if (t === 'soil' || t === 'layered') return 'soil';
-  if (t === 'aragonite' || t === 'coral' || t === 'tsand') return 'sand';
-  if (t === 'custom') { const g = s.substrate.custom.grains?.[0]?.grain; return g === 'sand' || g === 'mud' ? 'sand' : 'gravel'; }
-  return 'gravel';
-}
-export function fitInputs(s: TankSetup, par: number): FitInputs {
-  const o = s.layout.plantOpen ?? {};
-  return { par, co2: o.co2 ?? 'none', liquid: !!o.liquid, rootTabs: !!o.tabs, substrate: substrateOf(s) };
-}
+export { substrateOf, fitInputs };
 export function fitView(s: TankSetup): FitView {
   const on = !!s.layout.gateFit, lo = lightOutCached(s), salt = isSalt(s);
   const par = salt ? null : s.layout.fit ? FIT_PAR.fresh[s.layout.fit] : lo && wattsOf(s) > 0 ? lo.mean : null;

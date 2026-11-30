@@ -5,7 +5,7 @@ import { aquariumOnly } from '../scope';
 import { drawnUids, itemKey } from './uid';
 import { rng } from '../art/paint';
 import { PLANT3D, PLANT_ASPECT, grownSize, growthLen, growthOf, isCarpet, isClump, isFloat, isPatch, type PlantType } from '../art/plants';
-import { fitItems } from './plantfit';
+import { fitItems, fitInputs, gateFits, plantFit } from './plantfit';
 import { backdropDepth, clamp, clearOfWall, D2R } from './physics';
 import { bowlDims, bowlRadius, clampIn, footprint, shapeOf } from './shape';
 import { clampGround, groundHeight, radialTerrain, type Ground } from './terrain';
@@ -1480,7 +1480,7 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
     });
   }
   let items = out.slice(0, MAX_ITEMS);
-  if (S.layout.fit) items = fitItems(items, S.layout.fit, S.grow.feed, !!S.water.salt, LIBRARY); // lane PG step 4: only plants that fit the light and care
+  if (S.layout.fit) items = fitItems(items, S.layout.fit, S.grow.feed, !!S.water.salt, LIBRARY, S.layout.gateFit ? (v, par) => gateFits(plantFit(v, fitInputs(S, par)).state) : undefined); // lane PG step 4: only plants that fit the light and care
   seatHook.corals?.({ ...S, items });
   return items;
 }
