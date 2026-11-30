@@ -1,0 +1,143 @@
+{
+  "note": "Fetched 2026-11-30. None of these pages gives PAR except aquaticmotiv HC Cuba (40-60 PAR at substrate). All others give low/medium/high or watts; mapped conservatively (medium ~ 30-60 PAR, high ~ 60-120 PAR at the plant). 'Algae over' PAR is not stated by any fetched page; only qualitative ('high light without enough CO2/ferts drives algae'), so draft algae-over values stay unsourced.",
+  "items": [
+    {
+      "id": "rotala",
+      "sources": [
+        {"site": "Guidarium", "url": "https://guidarium.com/plants/dwarf-rotala", "says": "Light 'Moderate' (no PAR). CO2: 'added CO2 helps', grows without, fuller and faster recovery with it. Mixed feeder (root + water column); inert substrate workable if ferts consistent. Pink-red tops depend on light intensity and nutrient limitation. Warns of fast growth overtaking space."},
+        {"site": "Bantam (seller/blog)", "url": "https://bantam.earth/dwarf-rotala-rotala-rotundifolia/", "says": "Medium to high light, 'bright light for optimal growth' but 'can grow in low light'; survives low-medium. CO2 not needed. Red only under high light with low/no CO2. High-nitrogen fertilizer for bushy growth. Nutrient-rich soil preferred, sand/gravel/clay ok. Algae on leaves a common issue."}
+      ],
+      "draft_ok": false,
+      "corrections": {
+        "liquid ferts": "'recommended' is fine (mixed feeder, water-column feeding works); do not mark 'needed'.",
+        "CO2 inj.": "Draft 'helps (pink tops, bushy)': OK, but add that both sources say it grows fine without CO2; pink/red tops come from light + nutrient limitation, and Bantam says red appears with high light and LOW/NO CO2. So 'pink tops need CO2' is wrong; tops go pink from high light plus lean nutrients.",
+        "root tabs": "'helps' OK; Guidarium says mixed feeder, inert substrate works with a consistent water-column plan, so tabs are optional.",
+        "thrives PAR": "Sources say 'moderate' (Guidarium) to 'medium-high' (Bantam). Draft 35-150 is wide; conservative mapping 35-100. Low confidence on upper bound.",
+        "survives from": "Bantam says survives low-medium light; draft 20 is plausible, unsourced numerically."
+      },
+      "disagreements": "Guidarium 'moderate' vs Bantam 'medium-high / bright for optimal'. Draft wrong-tank look (green, thin, leggy in low light) is not described by either page directly; it is the standard stem behavior but unsourced here.",
+      "confidence": "medium"
+    },
+    {
+      "id": "stemred",
+      "sources": [
+        {"site": "aqua-fish.net", "url": "https://en.aqua-fish.net/plants/alternanthera-reineckii", "says": "Alternanthera reineckii: 'High light is essential' (0.5-1 W/L fluorescent, i.e. 2-4 W/gal, 8-10 h). CO2 'optional but significantly boosts growth and vibrancy'. Supplement iron and potassium via root tabs OR liquid. Fine gravel/sand with nutrient-rich substrate. Yellow/brown leaves from insufficient light or iron deficiency; lower leaf drop from inadequate light. Bright light needed for red/magenta colour. No mention of nitrate."},
+        {"site": "Flowgrow", "url": "https://www.flowgrow.de/db/aquaticplants/rotala-macrandra", "says": "Rotala macrandra: difficult, fast. Light medium-high, 'intense light' needed, colour olive green to deep brown-red by light. CO2 20-40 mg/l, 'essential'. Iron 0.01-0.5 mg/l important, balanced macros (NO3 10-50). Low-lime substrate, soft acidic water (pH 4.5-7, 0-12 dKH). Needs good water movement; plant singly so lower leaves get light; sensitive to cold shock."}
+      ],
+      "draft_ok": false,
+      "corrections": {
+        "CO2 inj.": "Species differ. R. macrandra: needed (Flowgrow calls it essential, 20-40 mg/l). Alternanthera reineckii: optional but strongly helps (aqua-fish). Draft marks all 'needed'. Suggest 'needed' for macrandra only; for the generic stemred id use 'strongly helps; needed to keep macrandra'. Without CO2 mark as high decline risk for macrandra.",
+        "liquid ferts": "Iron is confirmed as key (both pages). aqua-fish says root tabs OR liquid, so 'needed' for ferts overall is right but not liquid-specific.",
+        "(nitrate claim)": "Neither page says lean nitrate deepens red; Flowgrow says balanced macros (NO3 10-50 mg/l) and light drive colour. Remove or soften 'lean nitrate deepens red' (it is a hobby-consensus claim, unsourced here). Note: the Aquasabi page for Phyllanthus and Buce page for redroot DO say limited nitrogen deepens red on floaters, not stems.",
+        "root tabs": "Draft 'helps' OK (aqua-fish names root tabs for iron/potassium).",
+        "substrate": "Draft 'soil best': sources say nutrient-rich fine gravel/sand (aqua-fish) or low-lime substrate (Flowgrow); soil not required. Soften to 'nutrient-rich fine substrate; soft acidic water for macrandra'.",
+        "thrives PAR": "Both say HIGH light. 2-4 W/gal fluorescent maps to roughly 60-120 PAR. Draft 50-150 acceptable; raise 'survives from' risk: draft 35 looks optimistic for macrandra, suggest 40-50, keep 35 for reineckii.",
+        "wrong-tank look": "Draft OK for reineckii (lower leaf drop, yellow/brown). For macrandra add: dull green/olive, loses lower leaves, no red; melts in cold or low-CO2 tanks."
+      },
+      "disagreements": "Draft lumps Alternanthera (CO2 optional) with Rotala macrandra (CO2 essential, per Flowgrow). Ludwigia Super Red not sourced here.",
+      "confidence": "medium"
+    },
+    {
+      "id": "carpet",
+      "sources": [
+        {"site": "Flowgrow", "url": "https://www.flowgrow.de/db/aquaticplants/hemianthus-callitrichoides-cuba", "says": "HC Cuba: light 'high', more compact with stronger light, looser in weak light. CO2 20-40 mg/l, 'not strictly required but much healthier with it'. NO3 10-50, PO4 0.1-3, K 5-30, Fe 0.01-0.5. Roots in gravelly substrate in the wild. Iron deficiency (yellow tips) is the main issue."},
+        {"site": "aqua-fish.net", "url": "https://en.aqua-fish.net/plants/hemianthus-callitrichoides", "says": "Bright light needed to stay compact and spread; lower light = taller, sparser. Without CO2 grows slowly and leggy; injection recommended for compact carpet. Fine gravel recommended, nutrient-rich/iron-bearing preferred; clumps float if substrate too coarse (bury with tweezers in fine gravel or aquasoil). Problems: floating, yellowing (light/nutrients/unstable CO2), melting on emersed-to-submerged switch."},
+        {"site": "Scale and Stem (blog)", "url": "https://scaleandstem.pages.dev/plants/aquarium/hc-cuba/", "says": "'Aim for 40-60 micromoles PAR at substrate level.' CO2 20-30 ppm preferred (2-5 ppm without). Root tabs every 8-10 cm; active aquasoil 'essential', 3-4 cm; inert gravel/sand can't support HC long-term without CO2. Slow growth without CO2 and algae wins; green spot and hair algae main invaders; high light without carbon drives algae. Lower layers die, mat lifts; trim to 1-1.5 cm every 3-4 weeks. Does not mention Monte Carlo."},
+        {"site": "Gensou (blog)", "url": "https://gensou.sg/how-to-grow-dwarf-baby-tears-without-co2/", "says": "Fetch returned content labelled for Monte Carlo/dwarf carpet-type: light 'Medium to High', 8-10 h; CO2 'beneficial, not strictly required' but strongly recommended for serious carpeting; comprehensive liquid fertilizer regularly; aquasoil strongly preferred (2-3 in bed); sand/fine gravel with root tabs possible; tall growth in low light; melting after planting normal; algae from high light with insufficient CO2/ferts. (Page is about dwarf baby tears; summary did not state Monte Carlo explicitly, treat Monte Carlo inference as weak.)"}
+      ],
+      "draft_ok": false,
+      "corrections": {
+        "CO2 inj.": "Draft 'needed (HC)' is too strong versus Flowgrow and aqua-fish ('not strictly required' / slow, leggy without) but Scale and Stem says inert substrate cannot hold HC long term without CO2. Recommend 'needed for a carpet in practice; without it slow, leggy, algae wins'. Keep 'strongly helps' for Monte Carlo (no direct source; soften to low confidence).",
+        "thrives PAR": "Only numeric source: 40-60 PAR at substrate for HC (Scale and Stem). Others say 'high'. Draft 50-150 is generous; suggest 50-100 at the plant (carpet sits on the substrate, deepest PAR loss).",
+        "survives from": "Draft 40: consistent with Scale and Stem's 40-60 floor. OK.",
+        "root tabs": "Draft 'needed' OK: Scale and Stem names root tabs; Gensou allows sand/gravel with tabs; Flowgrow stresses iron/nutrient supply.",
+        "substrate": "Draft 'fine soil needed; can't root in coarse gravel' mostly OK. Sources: fine gravel acceptable (aqua-fish) but aquasoil strongly preferred (Scale and Stem, Gensou); coarse substrate makes it float. Soften 'soil needed' to 'fine substrate; aquasoil best; coarse gravel floats it up'.",
+        "algae over": "Qualitative only: all sources say high light without CO2 drives algae; no PAR figure. Draft 50 for no-CO2 conflicts mildly with 'thrives from 50'; consider algae-over 50 only when CO2 is absent (consistent with Scale and Stem 40-60 at substrate)."
+      },
+      "disagreements": "Flowgrow/aqua-fish: CO2 not strictly required. Scale and Stem: inert substrate without CO2 fails long term. No fetched page separates Monte Carlo from HC with numbers.",
+      "confidence": "medium"
+    },
+    {
+      "id": "hairgrass",
+      "sources": [
+        {"site": "Aquatic Motiv (seller)", "url": "https://aquaticmotiv.com/pages/dwarf-hairgrass-eleocharis-parvula", "says": "Light medium to high, 8-10 h; too little light = tall thin blades, no spreading. CO2 'beneficial not strictly required': without it slower, less dense, more algae. Heavy root feeder; aquasoil strongly preferred, 2-3 in bed; fine gravel or sand with root tabs mentioned. Regular comprehensive liquid fertilizer; yellow/brown blades = nutrient deficiency. Algae on blades from high light with too little CO2/ferts."},
+        {"site": "Fishkeeping World", "url": "https://www.fishkeepingworld.com/dwarf-hairgrass", "says": "Light 'moderate'. Needs light, nutrients and CO2; hair algae when CO2 low or light/nutrients too high. Soft fine-grain substrate, sand ideal, max 1.5 in deep; reader says spreads faster in sand than gravel; snails/fish uproot in gravel. Brown blades/patches = unhealthy. No root tab info. Low-light look not described."}
+      ],
+      "draft_ok": false,
+      "corrections": {
+        "CO2 inj.": "Draft 'helps (needed for a dense lawn)' is consistent with Aquatic Motiv ('strongly recommended for serious carpeting'); Fishkeeping World calls it easy and lists CO2 as a basic need. Keep 'helps', and soften 'low light/no CO2: never closes into a lawn' to 'slower, less dense, more algae'.",
+        "root tabs": "Draft 'needed in plain gravel' not directly supported: Aquatic Motiv says fine gravel or sand WITH root tabs is workable; Fishkeeping World says sand ideal. 'needed' is defensible only for gravel; keep but conf medium. Substrate depth caution: Fishkeeping World caps bed at 1.5 in.",
+        "substrate": "Draft 'fine sand or soil' OK. Coarse gravel is a bad choice (uproots, poor spread).",
+        "thrives PAR": "Both sources give words only (moderate / medium-high). Draft 30-150 with algae-over 70 is unsourced; conservative 30-100.",
+        "wrong-tank look": "Aquatic Motiv: tall, thin blades that fail to spread when light is low; yellow/brown blades = ferts; draft 'few blades, no runners, brown tips' roughly matches. Add 'lots of algae on blades when light high and CO2 low'."
+      },
+      "disagreements": "Light word differs (moderate vs medium-high). No source gives PAR. Species E. parvula vs acicularis share the id.",
+      "confidence": "medium"
+    },
+    {
+      "id": "redroot",
+      "sources": [
+        {"site": "Buce Plant (seller)", "url": "https://buceplant.com/blogs/news/plant-profile-red-root-floaters", "says": "Low to high light, 6-8 h; high light = fully red, low-medium = bright green with red tinting. CO2 not necessary. Likes nutrient-rich water; Excel supplement, liquid iron for deeper red under high light; limited nitrogen also deepens red. Will not do well with surface agitation/strong movement. Spreads quickly. 70-82 F."},
+        {"site": "Aquasabi", "url": "https://www.aquasabi.de/Phyllanthus-fluitans_1", "says": "Leaf colour depends very strongly on light; limited nitrogen intensifies red. Needs plenty of macro and micronutrients. Light 'medium', CO2 listed 'recommended' (shop table). Thin fragile stems; floating plants react badly to condensation dripping from covers, 'unsuitable for covered tanks'. Shop notes many complaints, may stop selling it. Iron not mentioned."},
+        {"site": "Practical Fishkeeping", "url": "https://www.practicalfishkeeping.co.uk/features/floating-plants-benefits-care-tips-and-our-top-species/", "says": "Generic floating-plant guide: leaves above water have 'limitless' CO2; deficiency shows before submerged plants; wet leaves yellow then rot; high turbulent flow unsuitable; red root floater leaves may turn red under high light or low nitrogen."}
+      ],
+      "draft_ok": false,
+      "corrections": {
+        "liquid ferts": "Draft 'needed' OK in spirit (feeds from water; Aquasabi says plenty of macro+micro) but 'red leaves come from strong light + lean nitrate, not from extra iron alone' is only half right: Buce Plant says iron supplementation intensifies red under high light, and all three say limited nitrogen deepens red. So lean nitrate AND high light AND iron all contribute. Remove 'not from extra iron alone' or rephrase to 'light and low nitrogen drive red; iron deepens it'.",
+        "CO2 inj.": "Draft '— (air)' OK for Buce and PFK; Aquasabi's shop table says CO2 'recommended' (likely generic). Note the disagreement.",
+        "wrong-tank look": "Add condensation dripping from a lid (Aquasabi: unsuitable for covered tanks) as a rot cause, not just 'wet leaves'; strong surface agitation pushes plants under (Buce, PFK). Lean = small and green (Buce says low-medium light = green with red tint).",
+        "thrives PAR": "Surface plant: Buce says low to high light works, so wide tolerance; draft 'surface, 0' fine."
+      },
+      "disagreements": "Buce Plant: CO2 not necessary; Aquasabi table: CO2 recommended. Buce: iron deepens red; draft says not from iron alone.",
+      "confidence": "medium"
+    },
+    {
+      "id": "salvinia",
+      "sources": [
+        {"site": "Practical Fishkeeping", "url": "https://www.practicalfishkeeping.co.uk/features/floating-plants-benefits-care-tips-and-our-top-species/", "says": "Salvinia minima: small leaves, short roots, tolerates lower light best, easy, suits nano tanks. Standard aquarium LED suffices. Condensation/dripping from cover slides makes floaters struggle: leaves yellow then rot. High turbulent flow/splashing unsuitable. Well-stocked tank usually supplies enough nutrients; liquid fertiliser if deficient. Limitless CO2 from air."},
+        {"site": "Aquasabi wiki (floating plants)", "url": "https://www.aquasabi.de/aquascaping-wiki-en_aquatic-plants_floating-plants", "says": "Covers Salvinia auriculata (not minima) and Limnobium. Floaters take up nitrate/phosphate heavily, deficiency = yellowing, stalled growth; need NPK plus iron/trace elements via compound fertiliser. Emersed leaves take carbon from air, so no CO2 system needed. Shades submerged plants; thin if necessary. No lid/condensation info."},
+        {"site": "Guidarium (Giant Salvinia page)", "url": "https://guidarium.com/plants/giant-salvinia", "says": "Moderate light; water-column feeder, moderate nutrient demand, steady liquid fertilization matters more than root feeding; needs no substrate; grows well without added CO2; excess surface agitation or water resting on leaves causes rot; table lists low flow, text says gentle movement. Giant salvinia, not S. minima (so use with care; some summary lines look generic)."}
+      ],
+      "draft_ok": true,
+      "corrections": {
+        "wrong-tank look": "Draft 'wet leaves / strong flow: rots' confirmed by PFK and Guidarium. Add: condensation dripping from a lid (PFK).",
+        "liquid ferts": "Draft 'helps' consistent: well-stocked tank usually enough, liquid fert when yellowing (PFK); Guidarium says steady liquid fertilization matters.",
+        "thrives PAR": "None give PAR; PFK says tolerates lower light best of the floaters. Surface/0 acceptable."
+      },
+      "disagreements": "None substantive. Only one source is specifically about S. minima.",
+      "confidence": "medium"
+    },
+    {
+      "id": "frogbit",
+      "sources": [
+        {"site": "Flowgrow", "url": "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum", "says": "Light medium to high; CO2 0-40 mg/l, injection speeds growth; NO3 10-50, PO4 0.1-3, K 5-30, Fe 0.01-0.5. Very fast, easy. Strong light plus fertilisation plus high humidity gives emersed growth. Dense mats shade substrate. No leaf-wetting/rot info."},
+        {"site": "Guidarium", "url": "https://guidarium.com/plants/amazon-frogbit", "says": "Moderate light; no added CO2 needed. Water-column feeder, moderate demand, liquid ferts matter more than root feeding. 'Excessive surface agitation or water resting on the tops of its leaves can cause rotting.' Fast, up to 30 cm tall, 10 cm spread. Table says low flow vs care text gentle movement."},
+        {"site": "Practical Fishkeeping", "url": "https://www.practicalfishkeeping.co.uk/features/floating-plants-benefits-care-tips-and-our-top-species/", "says": "Frogbit spreads to ~6 in, long roots, Duckweed Index; floaters struggle with condensation drip (yellow then rot); no strong turbulence; liquid fertiliser if deficient."},
+        {"site": "Aquasabi wiki", "url": "https://www.aquasabi.de/aquascaping-wiki-en_aquatic-plants_floating-plants", "says": "Limnobium laevigatum easy, very fast, 4-35 C, emersed ok; air carbon so no CO2 system; yellowing/stalled growth = nutrient deficiency; long roots trimmable."}
+      ],
+      "draft_ok": true,
+      "corrections": {
+        "CO2 inj.": "Draft '— (air)' OK (Guidarium, Aquasabi). Flowgrow lists CO2 'speeds up growth' for submersed/emersed; negligible for a floater, keep '—'.",
+        "wrong-tank look": "Draft OK ('wet leaves under a lid: rots; lean: small leaves, long roots'). Add condensation drip from lid and strong surface agitation as rot causes."
+      },
+      "disagreements": "Flowgrow 'medium to high' light vs Guidarium 'moderate'; irrelevant for a surface plant. Flowgrow says CO2 speeds it up; Guidarium says not needed.",
+      "confidence": "high"
+    },
+    {
+      "id": "lettuce",
+      "sources": [
+        {"site": "Flowgrow", "url": "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes", "says": "Pistia: light medium-high; 'warmth and strong light produce sturdier plants, yet low to moderate lighting is sufficient'. CO2 range 0-40 mg/l. NO3 10-50, PO4 0.1-3, K 5-30, Fe 0.01-0.5. Fast; runners form dense floating cover, needs thinning. Not winter-hardy; optimum 22-30 C, tolerates 15-35 C. No condensation/lamp info."},
+        {"site": "Fishkeeping World", "url": "https://fishkeepingworld.com/water-lettuce", "says": "Medium-to-bright light ~12 h; needs no fertiliser, potassium nitrate monthly in a separate tub when yellowing; adding ferts in the main tank can harm inhabitants. Cover keeps humidity high and reduces light burning; yellow/brown leaves = too much direct light; slow flow (floating dam if strong). Overgrowth cuts gas exchange. 72-86 F."},
+        {"site": "Practical Fishkeeping", "url": "https://www.practicalfishkeeping.co.uk/features/floating-plants-benefits-care-tips-and-our-top-species/", "says": "Pistia is larger with long roots, best for bigger tanks. Condensation drip makes floaters struggle: yellow then rot; no strong turbulence; limitless CO2 from air; liquid fertiliser if deficient."}
+      ],
+      "draft_ok": false,
+      "corrections": {
+        "wrong-tank look": "Draft 'close lamp / condensation: burnt, melting leaves; dwindles in closed tanks' is partly CONTRADICTED. Fishkeeping World says a cover keeps humidity up and PREVENTS drying/light burn; Pistia likes humid air. The real lid problem is condensation DRIPPING back (PFK, search summaries) or a hot lamp too close, not a closed tank per se. Rewrite: 'lamp too close or direct hot light: yellow/brown, burnt leaves; dripping lid condensation: rots; very dry open tank: leaf edges dry out'. Drop 'dwindles in closed tanks' as unsourced.",
+        "liquid ferts": "Draft 'helps' fine, but Fishkeeping World warns dosing directly in the tank can harm tank inhabitants and recommends a separate tub; Flowgrow lists nutrient ranges, so it does use water-column nutrients.",
+        "thrives PAR": "Medium-high but low-moderate sufficient (Flowgrow); conflicts with draft only in that burn comes from heat/proximity, not intensity alone."
+      },
+      "disagreements": "Fishkeeping World: cover is protective. Draft: closed tank causes dwindling. Flowgrow: light medium-high yet low-moderate enough. A web-search summary (not fetched pages) also reported lid condensation acting as lenses burning leaves; treated as low confidence.",
+      "confidence": "medium"
+    }
+  ]
+}
