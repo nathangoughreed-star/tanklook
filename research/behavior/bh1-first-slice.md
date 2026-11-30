@@ -101,7 +101,7 @@ One JSON per species, read by the system, written by hand for the five pilots an
 Numbers are judgement tuned on screen, not measurements (every ethogram says the measurements don't exist).
 
 ## Nathan's answers (2026-11-28): design settled, S1 can start
-1. Pilots: the five as recommended (cory, pleco, kuhli, gudgeon, krib pair).
+1. Pilots: the five as recommended (cory, pleco, kuhli, gudgeon, krib pair). Confirmed again 2026-11-30 ("yes", via Coordinator 27).
 2. Rollout: per species, as each is approved ("as we go").
 3. Colour-up: not in slice 1 ("wait til later"). S5 displays use pose and fins only.
 4. Leaf perching: slice 2 ("we can add it later").
