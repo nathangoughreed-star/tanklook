@@ -11,6 +11,6 @@ b=$(git rev-parse --abbrev-ref HEAD); [ "$b" = HEAD ] && b=detached
 name="${b#claude/}"; name="${name//\//-}-$(git rev-parse --short HEAD)"
 out=$(git push -q origin "HEAD:refs/heads/ready/$name" 2>&1) || { echo "$out" >&2; exit 1; }   # hide GitHub's "create a PR" banner
 echo "queue: queued ready/$name. It lands on main in ~15 min if the tests pass (a few seconds for docs-only changes)."
-echo "       Result: bash scripts/queue-wait.sh $name   (run in the background; prints LANDED or FAILED)"
+echo "       No need to wait: say \"queued\" and end your turn; check lists anything that fails (optional: bash scripts/queue-wait.sh $name in the background)."
 [ "${1:-}" = "--wait" ] && exec bash scripts/queue-wait.sh "$name"
 exit 0

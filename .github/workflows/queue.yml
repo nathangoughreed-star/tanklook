@@ -1,27 +1,42 @@
 name: Merge queue
 
-# The only way work reaches main (Nathan 2026-11-30: "merge the queue"). A chat pushes its commit to ready/<name>
-# (scripts/ship.sh in the shared folder, scripts/queue.sh in a worktree). This workflow:
-#   prep   merges origin/main into it (a conflict fails here) and stores that merge on ready/<name>;
-#   test   runs the 6 vitest shards on the merged tree (skipped when only docs / research / tooling changed);
-#   land   pushes it to main (re-merging if main moved meanwhile) and deletes ready/<name>;
-#   deploy builds main and publishes tanklook.com (not for docs-only landings: the site did not change);
-#   failed on red or conflict, renames ready/<name> to failed/<name> so `check` and scripts/queue-wait.sh see it.
-# Main therefore only ever receives tested merges. Pushes made with GITHUB_TOKEN do not start other workflows, so
-# deploy.yml (which still covers direct pushes, e.g. a freeze-exempt fix lane) does not run twice.
+# The only way work reaches main (Nathan 2026-11-30: "merge the queue"; hardened the same day from a Fable review).
+# A chat pushes its commit to ready/<name> (scripts/queue.sh in a worktree; scripts/ship.sh in the shared folder,
+# docs and tooling only). This workflow:
+#   prep    merges origin/main into it (a conflict fails here), stores that merge on ready/<name>, and classifies the
+#           change: docs (only .md outside public/, images under research/ handoff/ prompts/), tooling (.claude/,
+#           scripts/*.py|sh|ps1) or code (anything else; the tests read research/ data, so research JSON is code).
+#   smoke   tooling and code: shell syntax, Python compile, settings JSON, and the git guard still refuses a main push.
+#   test    code only: the 6 vitest shards on the merged tree.
+#   land    pushes to main. If main gained CODE commits since prep, it re-merges and re-queues itself for a fresh
+#           test run instead (at most 2 extra runs); after that it lands and asks for verify.
+#   verify  only after such a late landing: the 6 shards on what landed. Red -> the landing is reverted on main.
+#   deploy  code only, after land (and verify when it ran): builds main and publishes tanklook.com.
+#   failed  on red, conflict or revert: renames ready/<name> to failed/<name>; `check` lists those with their chat.
+# Pushes with GITHUB_TOKEN start no other workflow (deploy.yml stays for pushes Nathan makes by hand); a
+# workflow_dispatch does, which is how land re-queues.
 
 on:
   push:
     branches: ['ready/**']
+  workflow_dispatch:
+    inputs:
+      attempt:
+        description: 'Test run number for this entry (land re-queues with 2, 3)'
+        default: '1'
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: queue-${{ github.ref }} # a newer push to the same ready branch replaces the older run
   cancel-in-progress: true
+
+env:
+  ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
 
 jobs:
   prep:
@@ -29,7 +44,8 @@ jobs:
     timeout-minutes: 10
     outputs:
       sha: ${{ steps.m.outputs.sha }}
-      skip_tests: ${{ steps.m.outputs.skip_tests }}
+      base: ${{ steps.m.outputs.base }}
+      mode: ${{ steps.m.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +54,7 @@ jobs:
         run: |
           git config user.name "merge-queue"; git config user.email "merge-queue@users.noreply.github.com"
           git fetch -q origin main
+          base=$(git rev-parse origin/main)
           if ! git merge -q --no-edit origin/main; then
             git merge --abort
             echo "::error::Conflict with main. Merge origin/main into your branch, resolve, and queue again."
@@ -45,25 +62,28 @@ jobs:
           fi
           sha=$(git rev-parse HEAD)
           [ "$sha" = "$GITHUB_SHA" ] || git push -q origin "HEAD:$GITHUB_REF"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          # Docs, research, prompts, Claude config and Python / shell tooling cannot change the site or the tests.
-          skip=true
-          while IFS= read -r f; do
-            case "$f" in
-              *.md|research/*|prompts/*|handoff/*|.claude/*|scripts/*.py|scripts/*.sh|scripts/*.ps1) ;;
-              *) skip=false ;;
-            esac
-          done < <(git diff --name-only origin/main HEAD)
-          echo "skip_tests=$skip" >> "$GITHUB_OUTPUT"
-          echo "Changed vs main: $(git diff --name-only origin/main HEAD | wc -l) file(s); skip tests: $skip"
+          mode=$(git diff --name-only "$base" HEAD | bash scripts/queue-classify.sh)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"; echo "base=$base" >> "$GITHUB_OUTPUT"; echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Attempt $ATTEMPT; $(git diff --name-only "$base" HEAD | wc -l) file(s) vs main; class: $mode"
+
+  smoke:
+    needs: prep
+    if: needs.prep.outputs.mode != 'docs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prep.outputs.sha }}
+      - run: bash scripts/queue-smoke.sh
 
   test:
     needs: prep
-    if: needs.prep.outputs.skip_tests != 'true'
+    if: needs.prep.outputs.mode == 'code'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
-      fail-fast: true # one red shard is enough to refuse the merge; stop the rest to free runners
+      fail-fast: true # one red shard is enough to refuse the merge
       matrix:
         shard: [1, 2, 3, 4, 5, 6]
     steps:
@@ -78,36 +98,114 @@ jobs:
       - run: npx vitest run --shard=${{ matrix.shard }}/6
 
   land:
-    needs: [prep, test]
-    if: always() && needs.prep.result == 'success' && (needs.test.result == 'success' || needs.test.result == 'skipped')
+    needs: [prep, smoke, test]
+    if: >-
+      always() && needs.prep.result == 'success' &&
+      (needs.smoke.result == 'success' || needs.smoke.result == 'skipped') &&
+      (needs.test.result == 'success' || needs.test.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      landed: ${{ steps.l.outputs.landed }}
+      verify: ${{ steps.l.outputs.verify }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.prep.outputs.sha }}
           fetch-depth: 0
-      - run: |
+      - id: l
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ needs.prep.outputs.mode }}
+          BASE: ${{ needs.prep.outputs.base }}
+        run: |
           git config user.name "merge-queue"; git config user.email "merge-queue@users.noreply.github.com"
+          ref="${GITHUB_REF#refs/heads/}"
+          git fetch -q origin main
+          verify=false
+          # Main gained code since this entry was tested: test again on the new main (up to 2 extra runs).
+          moved=$(git diff --name-only "$BASE" origin/main | bash scripts/queue-classify.sh)
+          if [ "$MODE" = code ] && [ "$moved" = code ] && ! git merge-base --is-ancestor origin/main HEAD; then
+            if [ "$ATTEMPT" -lt 3 ]; then
+              git merge -q --no-edit origin/main || { git merge --abort; echo "::error::Main moved and now conflicts. Queue again."; exit 1; }
+              git push -q origin "HEAD:refs/heads/$ref"
+              echo "Main gained code commits during the tests; re-testing (run $((ATTEMPT + 1)) of 3)."
+              gh workflow run queue.yml --ref "$ref" -f attempt=$((ATTEMPT + 1))
+              echo "landed=" >> "$GITHUB_OUTPUT"; echo "verify=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            verify=true
+          fi
           # No concurrency group here (a waiting job would be replaced and its landing lost); git's atomic push decides
-          # races instead: a rejected push re-fetches, re-merges and tries again.
+          # races: a rejected push re-fetches, re-merges and tries again (and then asks for verify if code moved).
           for try in 1 2 3 4 5 6; do
             git fetch -q origin main
             if ! git merge-base --is-ancestor origin/main HEAD; then
+              before=$(git rev-parse HEAD)
               git merge -q --no-edit origin/main || { git merge --abort; echo "::error::Main moved and now conflicts. Queue again."; exit 1; }
+              [ "$MODE" = code ] && [ "$(git diff --name-only "$before" HEAD | bash scripts/queue-classify.sh)" = code ] && verify=true
             fi
             if git push -q origin HEAD:main; then
-              echo "Landed $(git rev-parse --short HEAD) as build $(git rev-list --count HEAD)"
-              git push -q origin --delete "${GITHUB_REF#refs/heads/}" || true
+              echo "Landed $(git rev-parse --short HEAD) as build $(git rev-list --count HEAD); verify: $verify"
+              echo "landed=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; echo "verify=$verify" >> "$GITHUB_OUTPUT"
+              [ "$verify" = true ] || git push -q origin --delete "$ref" || true
               exit 0
             fi
             sleep $((try * 5))
           done
           echo "::error::Push to main rejected 6 times."; exit 1
 
+  verify:
+    needs: land
+    if: needs.land.outputs.verify == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.land.outputs.landed }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --shard=${{ matrix.shard }}/6
+
+  revert:
+    needs: [land, verify]
+    if: always() && needs.verify.result == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          LANDED: ${{ needs.land.outputs.landed }}
+        run: |
+          git config user.name "merge-queue"; git config user.email "merge-queue@users.noreply.github.com"
+          ref="${GITHUB_REF#refs/heads/}"
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main; git checkout -q -B main origin/main
+            parents=$(git rev-list --parents -n 1 "$LANDED" | wc -w)
+            if [ "$parents" -gt 2 ]; then git revert --no-edit -m 1 "$LANDED"; else git revert --no-edit "$LANDED"; fi
+            if git push -q origin HEAD:main; then break; fi
+            sleep $((try * 5))
+          done
+          git push -q origin "$LANDED:refs/heads/failed/${ref#ready/}"
+          git push -q origin --delete "$ref" || true
+          echo "::error::Landed late without a pre-merge test, then failed verify: reverted on main. Kept on failed/${ref#ready/}."
+          exit 1
+
   deploy:
-    needs: [prep, land]
-    if: needs.land.result == 'success' && needs.prep.outputs.skip_tests != 'true'
+    needs: [prep, land, verify]
+    if: >-
+      always() && needs.prep.outputs.mode == 'code' && needs.land.outputs.landed != '' &&
+      (needs.verify.result == 'success' || needs.verify.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -121,6 +219,8 @@ jobs:
         with:
           ref: main
           fetch-depth: 0 # full history: the build number is the commit count
+      - if: needs.verify.result == 'success' # a late landing kept its ready branch until verify passed
+        run: git push -q origin --delete "${GITHUB_REF#refs/heads/}" || true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -134,8 +234,8 @@ jobs:
         uses: actions/deploy-pages@v4
 
   failed:
-    needs: [prep, test, land]
-    if: always() && (needs.prep.result == 'failure' || needs.test.result == 'failure' || needs.land.result == 'failure')
+    needs: [prep, smoke, test, land]
+    if: always() && (needs.prep.result == 'failure' || needs.smoke.result == 'failure' || needs.test.result == 'failure' || needs.land.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
