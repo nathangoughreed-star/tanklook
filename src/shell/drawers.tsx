@@ -1,6 +1,7 @@
 // UI2 shell step 1: the four check drawers, READ-ONLY (screen map §2a "Drawers"). They draw the view-models of logic/checks.ts;
 // editing (Set my space, feeding, limits) comes with the sections that own those settings (§3: one home per setting).
 import { useState } from 'preact/hooks';
+import { atPlantingOn, onAtPlanting } from './logic/planting';
 import { openLimit } from './constraints';
 import { openSection } from './open';
 import { DEAL_NOTE, type ApplyPlan } from './logic/deals';
@@ -102,10 +103,14 @@ function ApplyConfirm({ plan, onYes, onNo }: { plan: ApplyPlan; onYes: () => voi
 }
 
 /** PP1 (R232): the at-planting plant price and a count the keeper can overwrite per kind (blank = our guess). */
-function Planting({ v, onBuy }: { v: NonNullable<CostView['planting']>; onBuy?: (variant: string, n: number | undefined) => void }) {
+function Planting({ v, onBuy, onShow }: { v: NonNullable<CostView['planting']>; onBuy?: (variant: string, n: number | undefined) => void; onShow?: (on: boolean) => void }) {
+  const [, bump] = useState(0);
+  useEffect(() => onAtPlanting(() => bump(n => n + 1)), []);
+  const showing = atPlantingOn();
   return (
     <div class="plantbuy" data-plantbuy>
       <div class="hint" data-plantbuy-line>{v.line}</div>
+      {onShow ? <button type="button" class="btn sm" data-show-planting aria-pressed={showing} onClick={() => onShow(!showing)}>{showing ? 'Back to grown in' : 'Show at planting'}</button> : null}
       <details>
         <summary>Plants to buy at planting</summary>
         <div class="hint">Our guess of how many you need on day one. Type your own count; blank puts the guess back. Counts are retail pots, bunches or portions.</div>
@@ -123,7 +128,7 @@ function Planting({ v, onBuy }: { v: NonNullable<CostView['planting']>; onBuy?: 
   );
 }
 
-function Cost({ v, bundle, onBuy }: { v: CostView | null; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void }) {
+function Cost({ v, bundle, onBuy, onShow }: { v: CostView | null; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void; onShow?: (on: boolean) => void }) {
   const [sel, setSel] = useState<Fig>('setup');
   const [ask, setAsk] = useState<ApplyPlan | null>(null);
   if (!v) return <div class="hint">No price yet: choose a tank first.</div>;
@@ -151,7 +156,7 @@ function Cost({ v, bundle, onBuy }: { v: CostView | null; bundle?: BundleApply; 
           {bundle ? <button type="button" class="btn sm applybundle" data-applybundle-open onClick={() => setAsk(bundle.plan(v.deal!.id) ?? null)}>Apply</button> : null}
         </div>
       ) : null}
-      {v.planting ? <Planting v={v.planting} onBuy={onBuy} /> : null}
+      {v.planting ? <Planting v={v.planting} onBuy={onBuy} onShow={onShow} /> : null}
       {ask && bundle ? <ApplyConfirm plan={ask} onNo={() => setAsk(null)} onYes={() => { bundle.apply(ask); setAsk(null); }} /> : null}
       {v.gearSales ? <div class="hint">{v.gearSales.n === 1 ? '1 gear sale fits' : `${v.gearSales.n} gear sales fit`} this tank{v.gearSales.first ? `, such as ${v.gearSales.first.title} (${v.gearSales.first.off}% off)` : ''}: see On sale now in Equipment.</div> : null}
       {v.notChosen ? <div class="hint warn" data-notchosen>{v.notChosen}. The price above leaves {v.notChosen.includes(' and ') ? 'them' : 'it'} out.</div> : null}
@@ -229,13 +234,13 @@ export function DrawerBody({ id, model }: { id: CheckId; model: ChecksModel }) {
   return id === 'habitat' ? <Habitat v={model.habitat} /> : id === 'cost' ? <Cost v={model.cost} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} />;
 }
 
-export function Drawer({ id, model, onClose, onFix, bundle, onBuy }: { id: CheckId; model: ChecksModel; onClose: () => void; onFix?: (p: FixPlan) => void; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void }) {
+export function Drawer({ id, model, onClose, onFix, bundle, onBuy, onShowPlanting }: { id: CheckId; model: ChecksModel; onClose: () => void; onFix?: (p: FixPlan) => void; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void; onShowPlanting?: (on: boolean) => void }) {
   const title = CHECKS.find(c => c.id === id)!.title;
   return (
     <aside class="drawer" aria-label={title}>
       <div class="sec-head"><h2>{title}</h2><button type="button" class="btn icon ghost" title="Close (Esc)" aria-label="Close" onClick={onClose}><Icon name="x" /></button></div>
       <div class="sec-body">
-        {id === 'habitat' ? <Habitat v={model.habitat} aq onFix={onFix} /> : id === 'cost' ? <Cost v={model.cost} bundle={bundle} onBuy={onBuy} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} onFix={onFix} />}
+        {id === 'habitat' ? <Habitat v={model.habitat} aq onFix={onFix} /> : id === 'cost' ? <Cost v={model.cost} bundle={bundle} onBuy={onBuy} onShow={onShowPlanting} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} onFix={onFix} />}
         <div class="hint dro">{id === 'notes' ? (model.notes.fixes.length && onFix ? 'Each button makes one change and is one undo step. A note with no button has no exact fix: change it in its own section.' : 'These notes have no exact one-click fix: change each in its own section.') : 'Read-only for now: each setting is changed in its own section.'}</div>
         {id === 'habitat' ? <div class="hint dro"><a href="./how-we-calculate.html" target="_blank" rel="noopener" data-method>How we calculate</a>: the rules, the numbers and how sure we are of each.</div> : null}
       </div>

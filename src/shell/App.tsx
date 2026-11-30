@@ -1,6 +1,8 @@
 // UI2 shell step 1 (lane S1, 2026-11-13): header, rail, panel host, the existing viewer, the view cluster, the check bar and
 // the right drawer (screen map §2a, §5, §6). Every later shell step adds a section body or a drawer to this frame.
 import type { ComponentChildren } from 'preact';
+import { PlantingBar } from './planting';
+import { setAtPlanting } from './logic/planting';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Store } from '../scene/store';
 import type { TankSetup } from '../scene/types';
@@ -306,12 +308,13 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
         {plumb && inEquipment ? <PlumbingView store={store} phone={phone} /> : null}
         {split || !inEquipment ? null : <PlumbSwitch on={plumb} onChange={setPlumb} />}
         <BuildingBar />
+        <PlantingBar store={store} getViewer={viewer} />
         {result ? <ResultCard store={store} model={model} result={result} onMine={() => { landing.untouched = false; setResult(null); pick('tank'); }} onAnother={r => r.kind === 'example' ? void files.peekExample(r.i) : r.kind === 'animal' ? setDoor(true) : files.openStart()} /> : null}
         <ChecklistDock tank={store.tank} open={section} onOpen={pick} onAnimal={() => setDoor(true)} phone={phone} on={!result && !!section && !more} />
         <ScapeBars store={store} getViewer={viewer} />
       </main>
       {phone && !ws ? <div class="checkstrip">{split ? <CompareStrip store={store} models={models} side={cmpSide} setSide={setCmpSide} drawer={cmpDrawer} onPick={check} /> : <CheckBar m={model} on={drawer === 'selection' ? null : drawer} onPick={check} />}</div> : null}
-      {drawer === 'selection' ? <SelectionDrawer store={store} getViewer={viewer} onClose={() => setDrawer(d => (d === 'selection' ? null : d))} /> : drawer && split ? <CompareDrawer id={drawer} models={models} onClose={() => setDrawer(null)} /> : drawer ? <Drawer id={drawer} model={model} onClose={() => setDrawer(null)} onFix={p => store.editTank(store.scene.active, t => p.apply(t))} bundle={{ plan: id => applyPlan(store.tank, profile(), id), apply: p => applyBundle(store, p) }} onBuy={(v, n) => store.editTank(store.scene.active, t => { if (n === undefined) { if (t.plantBuy) { delete t.plantBuy[v]; if (!Object.keys(t.plantBuy).length) delete t.plantBuy; } } else (t.plantBuy ??= {})[v] = n; })} /> : null}
+      {drawer === 'selection' ? <SelectionDrawer store={store} getViewer={viewer} onClose={() => setDrawer(d => (d === 'selection' ? null : d))} /> : drawer && split ? <CompareDrawer id={drawer} models={models} onClose={() => setDrawer(null)} /> : drawer ? <Drawer id={drawer} model={model} onClose={() => setDrawer(null)} onFix={p => store.editTank(store.scene.active, t => p.apply(t))} bundle={{ plan: id => applyPlan(store.tank, profile(), id), apply: p => applyBundle(store, p) }} onShowPlanting={on => setAtPlanting(store, viewer(), on)} onBuy={(v, n) => store.editTank(store.scene.active, t => { if (n === undefined) { if (t.plantBuy) { delete t.plantBuy[v]; if (!Object.keys(t.plantBuy).length) delete t.plantBuy; } } else (t.plantBuy ??= {})[v] = n; })} /> : null}
       {phone && !ws ? <TabBar open={more ? 'more' : section} onPick={tab} /> : null}
       <FileLayer store={store} files={files} />
       {door ? <AnimalDoor store={store} say={files.say} onClose={() => setDoor(false)} /> : null}
