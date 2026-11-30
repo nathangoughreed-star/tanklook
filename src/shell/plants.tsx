@@ -5,7 +5,7 @@ import type { Store } from '../scene/store';
 import type { Viewer } from '../render/viewer';
 import { canPrebuild, plantWarm, prebuildHooks, prebuildPlants } from '../render/items';
 import { placedView } from './logic/scape';
-import { plantLibrary, setPlantsGate, growthView, createGrowth, type Growth } from './logic/plants';
+import { plantLibrary, setPlantsGate, setPlantsFit, setPlantsOpen, growthView, createGrowth, type Growth } from './logic/plants';
 import { Placed, PieceEditor, Search, SliderRow, sealer } from './scape';
 import { plantPick, plantDetail, type PlantGroup } from './logic/plantcards';
 import { addPiece } from './logic/scape';
@@ -91,6 +91,17 @@ export function PlantsSection({ store, getViewer }: { store: Store; getViewer: (
         <span class={`toggle${gate.on ? ' on' : ''}`} />Show only plants that suit the tank{lib.greyed ? <span class="hint"> · {lib.greyed} greyed</span> : null}
       </button>
       {gate.on ? <div class="hint">{gate.hint} <span class="dim">{gate.careLine}.</span></div> : <div class="hint">Greyed plants do not suit the tank's light and care, each with its reason. They can still be added.</div>}
+      <button type="button" class="tglrow" role="switch" aria-checked={lib.fit.on} title="Greys the plants that will not do well with this light and what you are open to adding. Off by default." onClick={() => setPlantsFit(store, !lib.fit.on)}>
+        <span class={`toggle${lib.fit.on ? ' on' : ''}`} />Show plants that fit (light, CO2, ferts)
+      </button>
+      {lib.fit.on ? (
+        <div class="fitopen">
+          <div class="hint">{lib.fit.hint}</div>
+          <label class="drow"><span>Open to CO2</span><select aria-label="Open to CO2" value={lib.fit.co2} onChange={e => setPlantsOpen(store, 'co2', ((e.target as HTMLSelectElement).value || null) as 'liquid' | 'inject' | null)}><option value="">No CO2</option><option value="liquid">Liquid carbon</option><option value="inject">CO2 injection</option></select></label>
+          <button type="button" class="tglrow" role="switch" aria-checked={lib.fit.liquid} onClick={() => setPlantsOpen(store, 'liquid', !lib.fit.liquid)}><span class={`toggle${lib.fit.liquid ? ' on' : ''}`} />Open to liquid ferts</button>
+          <button type="button" class="tglrow" role="switch" aria-checked={lib.fit.tabs} title="Root tabs feed the roots (swords, crypts, vallisneria). Aqua soil counts as root tabs." onClick={() => setPlantsOpen(store, 'tabs', !lib.fit.tabs)}><span class={`toggle${lib.fit.tabs ? ' on' : ''}`} />Open to root tabs</button>
+        </div>
+      ) : null}
       <div class="chips">{pick.chips.map(c => <button type="button" class={`chip${role === c.id ? ' on' : ''}`} aria-pressed={role === c.id} onClick={() => setRole(c.id)}>{c.label} <span class="n">{c.n}</span></button>)}</div>
       {pick.none ? <div class="hint">{pick.none}</div> : null}
       {pick.groups.map(g => (
