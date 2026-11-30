@@ -18,6 +18,9 @@ export const VIEWS = {
   tail: { yaw: 0, az: 0, el: 0, z: 2.6, dx: 0.3 }, // tail base centred: the fish moves forward by 0.3 TL
   head: { yaw: 0, az: 0, el: 0, z: 2.6, dx: -0.3 }, // head close-up (snout / lips / mouth, b6 2026-11-24): the fish moves back by 0.3 TL
   face: { yaw: 0, az: 90, el: 0, z: 2.6 }, // front close-up (face, b6 2026-11-24)
+  topz: { yaw: 0, az: 0, el: 89, z: 2.0 },          // top view, 2.3x closer: head and mid bar registration (ocellaris b7 fix, 2026-11-26)
+  tophead: { yaw: 0, az: 0, el: 89, z: 4.2, dx: -0.25 }, // top view of the head: bar and forehead
+  pec: { yaw: 0, az: 0, el: 0, z: 4.5, dx: -0.08 },  // pectoral fin and eye close-up
   face34: { yaw: -55, az: 0, el: 0, z: 2.2 }, // head from front-left, 45 deg: front-layer mouth against the 3D snout tip (2026-11-25)
 };
 

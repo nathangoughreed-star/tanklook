@@ -16,11 +16,11 @@ import type { UserProfile } from '../demand';
 export function SectionWorkspace({ id, store, profile, phone, onDone, onIdeas, children }: { id: SectionId; store: Store; profile?: () => UserProfile; phone: boolean; onDone: () => void; onIdeas?: () => void; children: ComponentChildren }) {
   const visit = useRef<Visit>();
   if (!visit.current) visit.current = enterVisit(store);
-  const S = store.tank, meta = WS_META[id]!;
+  const S = store.tank, reef = id === 'plants' && S.water.on && !!S.water.salt, meta = reef ? { ...WS_META[id]!, title: 'Corals', sub: 'Pick corals and macroalgae, check their light' } : WS_META[id]!;
   const dirty = useMemo(() => visitDirty(store, visit.current!), [store.rev, store.mark]);
   // open framed on the tank (the camera is not part of the visit: it is a view setting, never undone)
   useEffect(() => { const f = tankFraming(store.tank.camera); if (f) store.cam(c => { Object.assign(c, f); }); }, []);
-  const side = wsSide(S, id), ideas = ideasLabel(id);
+  const side = wsSide(S, id), ideas = reef ? 'Ideas for Corals' : ideasLabel(id);
   const sidebody = (
     <div class="wsside-in">
       {id === 'plants' && profile ? <PlantNeedsCard store={store} profile={profile} /> : side.lines.length ? <div class="wsfacts card" aria-label="In this tank">{side.lines.map(([k, v]) => <div class="drow"><span>{k}</span><b>{v}</b></div>)}</div>

@@ -341,5 +341,14 @@
    ]
   ]
  },
- "card_sheet": "C:/Users/nreed/fish-sheets/bluetang2-gen/sheet3card.png"
+ "card_sheet": "C:/Users/nreed/fish-sheets/bluetang2-gen/sheet3card.png",
+ "fin_opacity": {
+  "preset": "solid",
+  "pectoral": {
+   "preset": "pigmented"
+  }
+ },
+ "fin_opacity_source": "solid, pectoral pigmented (photo check): 2026-11-26; Commons media search 'Paracanthurus hepatus' (179 results, first 9 viewed): blue dorsal and anal with dark edge and yellow caudal fully opaque in every photo against reef and rock; pectoral blue/yellow, barely see-through",
+ "sat": 1.3,
+ "sat_auto": true
 }

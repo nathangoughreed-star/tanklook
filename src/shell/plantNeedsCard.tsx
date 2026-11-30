@@ -28,23 +28,25 @@ function Row({ r, onPick }: { r: PlantRow; onPick: () => void }) {
 }
 
 export function PlantNeedsCard({ store, profile }: { store: Store; profile: () => UserProfile }) {
-  const S = store.tank, [done, setDone] = useState('');
+  const S = store.tank, [done, setDone] = useState(''), reef = S.water.on && !!S.water.salt;
+  /** R236: in saltwater this section is Corals, so its words say corals */
+  const w = (t: string) => reef ? t.replace(/plants/g, 'corals').replace(/plant/g, 'coral').replace(/Plants/g, 'Corals') : t;
   const v = plantNeedsView(S, T => demandFor(T, store.scene.active, profile()).totals.setupUsd);
   const run = (label: string, apply: (t: typeof S) => void) => { store.edit(t => { apply(t); }); setDone(label); };
-  if (!v.rows.length) return <div class="wstray"><div class="wstrayh"><b>In this tank</b></div><div class="hint">No plants yet. Pick one on the right to add it.</div></div>;
+  if (!v.rows.length) return <div class="wstray"><div class="wstrayh"><b>In this tank</b></div><div class="hint">{w('No plants yet. Pick one on the right to add it.')}</div></div>;
   return (
-    <div class="pncard" aria-label="Plants in this tank">
-      <div class="wstrayh"><b>In this tank</b><span class="hint">{v.total} plant{v.total === 1 ? '' : 's'}</span></div>
-      <div class={`pnsum ${v.ok ? 'ok' : 'warn'}`} role="status"><span><b aria-hidden="true">{v.ok ? '✓' : '!'}</b> {v.summary}</span>
+    <div class="pncard" aria-label={w('Plants in this tank')}>
+      <div class="wstrayh"><b>In this tank</b><span class="hint">{v.total} {w('plant')}{v.total === 1 ? '' : 's'}</span></div>
+      <div class={`pnsum ${v.ok ? 'ok' : 'warn'}`} role="status"><span><b aria-hidden="true">{v.ok ? '✓' : '!'}</b> {w(v.summary)}</span>
         <span class="pntank">Tank: light {v.tank.light}; CO2 {v.tank.co2}; ferts {v.tank.ferts}</span></div>
       {v.fixes.length || v.replace || v.remove ? (
-        <div class="pnacts" role="group" aria-label="Fix these plants">
-          {v.fixes.map(f => <button type="button" class="btn sm primary" title={f.describe} onClick={() => run(f.label, f.apply)}>{f.label}</button>)}
-          {v.replace ? <button type="button" class="btn sm" title={v.replace.describe} disabled={!v.replace.count} onClick={() => run(v.replace!.label, v.replace!.apply)}>{v.replace.label}{v.replace.count ? ` (${v.replace.count})` : ''}</button> : null}
-          {v.remove ? <button type="button" class="btn sm ghost" title={v.remove.describe} onClick={() => run(v.remove!.label, v.remove!.apply)}>{v.remove.label}</button> : null}
+        <div class="pnacts" role="group" aria-label={w('Fix these plants')}>
+          {v.fixes.map(f => <button type="button" class="btn sm primary" title={f.describe} onClick={() => run(f.label, f.apply)}>{w(f.label)}</button>)}
+          {v.replace ? <button type="button" class="btn sm" title={v.replace.describe} disabled={!v.replace.count} onClick={() => run(v.replace!.label, v.replace!.apply)}>{w(v.replace.label)}{v.replace.count ? ` (${v.replace.count})` : ''}</button> : null}
+          {v.remove ? <button type="button" class="btn sm ghost" title={v.remove.describe} onClick={() => run(v.remove!.label, v.remove!.apply)}>{w(v.remove.label)}</button> : null}
         </div>
       ) : null}
-      {v.replace ? <div class="hint pnswaps">{v.replace.swaps.map(s => <div>{s.to ? <>{s.fromLabel} ×{s.n} → <b>{s.toLabel}</b></> : <>{s.fromLabel} ×{s.n}: no comparable plant suits this tank, so it stays</>}</div>)}</div> : null}
+      {v.replace ? <div class="hint pnswaps">{v.replace.swaps.map(s => <div>{s.to ? <>{s.fromLabel} ×{s.n} → <b>{s.toLabel}</b></> : <>{s.fromLabel} ×{s.n}: {w('no comparable plant suits this tank')}, so it stays</>}</div>)}</div> : null}
       {done ? <div class="hint" role="status">Done: {done}. Ctrl+Z undoes it.</div> : null}
       {v.co2Sys ? <div class="pnrowx"><span>CO2 system added: {v.co2Sys.label}.</span> <button type="button" class="linkbtn" onClick={() => openSection('equipment', 'co2')}>Edit it further in Equipment</button></div> : null}
       {v.fert ? (

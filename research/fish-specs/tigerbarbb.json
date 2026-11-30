@@ -331,6 +331,24 @@
   15.9
  ],
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "translucent",
+  "caudal": {
+   "preset": "clear"
+  },
+  "pectoral": {
+   "preset": "clear"
+  },
+  "dorsal": {
+   "preset": "pigmented"
+  },
+  "pelvic": {
+   "preset": "pigmented"
+  },
+  "anal": {
+   "preset": "pigmented"
+  }
+ },
+ "fin_opacity_source": "translucent, caudal clear, pectoral clear, dorsal pigmented, pelvic pigmented, anal pigmented (photo check): 2026-11-26; Tiger barb fish.jpg, Puntius tetrazona 02, Tiger Barb Fish.JPG; caudal and pectorals see-through, dorsal black+red and pelvics opaque",
+ "sat": 0.83,
+ "sat_auto": true
 }

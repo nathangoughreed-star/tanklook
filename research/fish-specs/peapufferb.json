@@ -202,8 +202,12 @@
   37.4
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
  },
- "sat": 0.73,
- "sat_auto": true
+ "sat": 0.58,
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, pectoral clear (photo check): 2026-11-26; Carinotetraodon travancoricus 1, 3, shoal; wood and plants through caudal and pectorals (tiny fins, medium)"
 }

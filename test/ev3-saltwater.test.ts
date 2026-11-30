@@ -69,11 +69,11 @@ describe('EV3 item 4: the size line never contradicts itself', () => {
   });
 });
 
-describe('EV3 item 1: corals under Animals', () => {
+describe('EV3 item 1: corals in the saltwater Corals tab (not Animals)', () => {
   it('a saltwater tank offers corals with care, light and height; a freshwater tank offers none', () => {
     const cards = coralCards(salt(true), '', 'in');
-    expect(cards.length).toBeGreaterThanOrEqual(8);
-    expect(cards.map(c => c.id)).not.toContain('macroalgae'); expect(cards.map(c => c.id)).not.toContain('anemone');
+    expect(cards.length).toBeGreaterThanOrEqual(9);
+    expect(cards.map(c => c.id)).not.toContain('anemone'); expect(cards.at(-1)!.id).toBe('macroalgae');
     for (const c of cards) { expect(c.care, c.id).toMatch(/Beginner|Intermediate|Expert/); expect(c.light, c.id).toMatch(/PAR/); expect(c.place, c.id).not.toBe(''); }
     expect(cards.find(c => c.id === 'acropora')!.high).toBe(true);
     expect(cards.find(c => c.id === 'mushroom')!.care).toBe('Beginner');

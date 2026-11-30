@@ -2,7 +2,7 @@
  "version": 2,
  "note": "Card width == typical adult total length (tl, mm) in aquaria; snails: crawling length. aspect = card height / width (computed from the art when omitted). art = a drawing key in src/art (placeholder.ts hand-drawn, fishgen.ts generated, snails.ts). zone 'bottom' rests on the substrate; kind 'snail' clings to the floor or a glass pane. habitat 'land' rests on ground above the water, 'both' on land or in water deep enough (default 'water'). group 'school' swims in a tight, aligned school, 'shoal' in a loose group (when 3+ are kept); level 'top' / 'low' is the part of the water column a swimmer favours (default mid). Both only steer Shuffle. Lengths are total length, nose to tail tip (Nathan 2026-10-08). cat = the Animals menu it is listed under: 'fw-fish' (default), 'fw-invert', 'sw-fish', 'sw-invert', 'amphibian', 'reptile', 'land-invert'. female = the female's drawing and adult length for a sexually dimorphic species (the species itself is the male).",
  "species": [
-  {"id": "bluetangc", "name": "Blue tang", "sci": "Paracanthurus hepatus", "tl": 310, "art": "bluetangc", "aspect": 0.498},
+  {"id": "bluetangc", "name": "Blue tang", "sci": "Paracanthurus hepatus", "tl": 310, "art": "bluetangc", "aspect": 0.497},
   {"id": "bluetangb", "name": "Blue tang", "sci": "Paracanthurus hepatus", "tl": 310, "art": "bluetangb", "aspect": 0.499},
   {"id": "neon", "name": "Neon tetra", "sci": "Paracheirodon innesi", "tl": 38, "group": "school", "art": "tetra"},
   {"id": "cardinal", "name": "Cardinal tetra", "sci": "Paracheirodon axelrodi", "tl": 45, "group": "school", "art": "cardinal"},
@@ -69,7 +69,7 @@
   {"id": "yellowtangb", "name": "Yellow tang", "sci": "Zebrasoma flavescens", "tl": 200, "art": "yellowtangb", "aspect": 0.748},
   {"id": "discusc", "name": "Discus", "sci": "Symphysodon aequifasciatus", "tl": 150, "art": "discusc", "aspect": 0.975},
   {"id": "cardinalb", "name": "Cardinal tetra", "sci": "Paracheirodon axelrodi", "tl": 45, "art": "cardinalb", "aspect": 0.416},
-  {"id": "cardinalc", "name": "Cardinal tetra", "sci": "Paracheirodon axelrodi", "tl": 45, "art": "cardinalc", "aspect": 0.434},
+  {"id": "cardinalc", "name": "Cardinal tetra", "sci": "Paracheirodon axelrodi", "tl": 45, "art": "cardinalc", "aspect": 0.445},
   {"id": "gbrb", "name": "German blue ram", "sci": "Mikrogeophagus ramirezi", "tl": 50, "art": "gbrb", "aspect": 0.689},
   {"id": "tailspotb", "name": "Tailspot blenny", "sci": "Ecsenius stigmatura", "tl": 60, "art": "tailspotb", "aspect": 0.35},
   {"id": "royalgrammab", "name": "Royal gramma", "sci": "Gramma loreto", "tl": 80, "art": "royalgrammab", "aspect": 0.404},

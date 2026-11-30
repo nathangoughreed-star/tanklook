@@ -73,8 +73,8 @@
     18.93,
     20.4,
     21.74,
-    22.408,
-    22.761,
+    22.45,
+    22.8,
     22.45,
     21.74,
     20.69,
@@ -251,6 +251,7 @@
    "pelvicOrPectoral": null,
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -19.72,
     "outline": [
      [
@@ -574,9 +575,19 @@
       198.0
      ]
     ],
-    "ver": "0343c303"
+    "ver": "4101def5"
    },
-   "fit": "{'thick': 1.12, 'pedT': 0.3, 'rmsPctSL': 1.32, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 1.12, 'pedT': 0.3, 'rmsPctSL': 1.32, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-29",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass",
+     "cutout-colour-bleed",
+     "sheet-fix"
+    ]
+   }
   }
  },
  "reliability": {
