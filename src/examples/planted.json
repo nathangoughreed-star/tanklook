@@ -43,7 +43,8 @@
     "bright": 1,
     "kelvin": 6500,
     "room": 0.15,
-    "height": 50
+    "height": 50,
+    "watts": 28
    },
    "substrate": {
     "show": true,
@@ -1341,7 +1342,12 @@
      "tilt": 0,
      "size": 141
     }
-   ]
+   ],
+   "grow": {
+    "time": 0,
+    "mode": "rel",
+    "feed": "co2"
+   }
   }
  ],
  "active": 0,

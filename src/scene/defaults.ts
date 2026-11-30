@@ -1,5 +1,6 @@
 import { ensureUids } from './uid';
-import { starterItems } from './items';
+import { LIBRARY, starterItems } from './items';
+import { fitItems } from './plantfit';
 import { IN } from './physics';
 import { SCENE_VERSION, type Fish, type Scene, type TankSetup } from './types';
 
@@ -42,7 +43,8 @@ export function defaultSetup(): TankSetup {
     ],
     items: [],
   };
-  s.items = starterItems(s);
+  // EV4 (R225): the demo's plants are the ones a low-tech tank grows (carpet and red stem need injected CO2 and would read as a plant Caution). fitItems swaps them for look-alikes; layout.fit stays off, so the picker is not filtered.
+  s.items = fitItems(starterItems(s), 'low', s.grow.feed, false, LIBRARY);
   return ensureUids(s);
 }
 
