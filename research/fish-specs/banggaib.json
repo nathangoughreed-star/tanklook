@@ -332,8 +332,15 @@
   21.2
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "pigmented"
+  }
  },
  "sat": 1.11,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, pectoral clear, pelvic pigmented (photo check): 2026-11-26; Banggai-Kardinalbarsch Pterapogon kauderni.jpg, Pterapogon kauderni NEA.jpg, Pterapogon kauderni in Ouwehands Dierenpark.jpg; second dorsal, caudal and anal membranes between the dotted rays show coral and rock through, the tiny pectoral is clear, the dark spotted pelvics barely see-through."
 }

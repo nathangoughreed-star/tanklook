@@ -76,7 +76,7 @@
     12.39,
     12.69,
     12.94,
-    12.194,
+    12.71,
     11.299,
     10.701,
     9.08,
@@ -109,8 +109,8 @@
     12.09,
     12.39,
     12.39,
-    13.09,
-    13.09,
+    12.69,
+    12.09,
     11.49,
     11.49,
     10.84,
@@ -360,7 +360,8 @@
    },
    "pelvicOrPectoral": null,
    "caudal": {
-    "type": "round",
+    "type": "forked",
+    "notchFrac": 0.368,
     "tipUPctSL": -22.69,
     "outline": [
      [
@@ -503,9 +504,9 @@
    ],
    "source": "top panel of the generated sheet, blue-share mask (thr 0.60); the narrower side of the centre line",
    "fit": {
-    "thick": 0.91,
+    "thick": 0.92,
     "pedT": 0.3,
-    "rmsPctSL": 0.66,
+    "rmsPctSL": 0.68,
     "note": "least-squares fit of fish3d sections() half-thickness to the top-view half-width"
    }
   },
@@ -814,9 +815,17 @@
       "sac": "#a9ac9e"
      }
     },
-    "ver": "0e699752"
+    "ver": "bed841cf"
    },
-   "fit": "{'thick': 0.91, 'pedT': 0.3, 'rmsPctSL': 0.66, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.92, 'pedT': 0.3, 'rmsPctSL': 0.68, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

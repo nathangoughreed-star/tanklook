@@ -320,8 +320,21 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "caudal": {
+   "preset": "clear"
+  },
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "pigmented"
+  },
+  "dorsal": {
+   "preset": "pigmented"
+  }
  },
  "sat": 0.75,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, caudal clear, pectoral clear, pelvic pigmented, dorsal pigmented (photo check): 2026-11-26; Apogonidae_Sphaeramia_nematoptera_3.jpg, Pajama_cardinalfish_(36218724121).jpg, (40701335192).jpg, (44065265714).jpg; Tail, anal and pectoral show reef through fine rays, first dorsal and pelvics are dark or yellow-orange and pigmented."
 }

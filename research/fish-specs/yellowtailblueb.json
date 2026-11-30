@@ -351,6 +351,18 @@
   18.8
  ],
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "translucent",
+  "caudal": {
+   "preset": "pigmented"
+  },
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "translucent"
+  }
+ },
+ "fin_opacity_source": "translucent, caudal pigmented, pectoral clear, pelvic translucent (photo check): 2026-11-26; Chrysiptera_parasema.JPG, Chrysiptera_parasema_01.jpg, _02.jpg, _03.jpg; Dorsal, anal and pelvics are blue-tinted but ray-visible, pectoral is nearly glass, yellow tail is solid colour.",
+ "sat": 1.0,
+ "sat_auto": true
 }

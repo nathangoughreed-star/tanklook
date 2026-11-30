@@ -375,8 +375,12 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "translucent"
+  }
  },
  "sat": 0.8,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "pigmented, pectoral translucent (photo check): 2026-11-26; Nimbochromis livingstonii by MKOliver.jpg (head-only plain-background shot, weak evidence; Commons had few others); spiny dorsal and pelvic are dusky and opaque, pectoral shows light through its rays."
 }

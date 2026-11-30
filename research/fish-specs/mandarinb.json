@@ -352,6 +352,15 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "translucent"
+  },
+  "caudal": {
+   "preset": "translucent"
+  }
+ },
+ "fin_opacity_source": "pigmented, pectoral translucent, caudal translucent (photo check): 2026-11-26; Synchiropus_splendidus_1_Luc_Viatour.jpg, Synchiropus_splendidus_2_Luc_Viatour.jpg, Pez_mandarin DD_227.jpg, DD_234.jpg; Orange-blue patterned dorsal, anal and pelvics are solid colour, pectorals and tail edges show a little background through the rays but stay mostly colored.",
+ "sat": 1.0,
+ "sat_auto": true
 }

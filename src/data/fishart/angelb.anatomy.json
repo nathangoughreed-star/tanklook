@@ -72,14 +72,14 @@
     25.45,
     30.45,
     34.55,
-    37.364,
-    40.091,
-    41.455,
-    42.818,
-    42.818,
-    42.364,
-    40.545,
-    37.818,
+    39.55,
+    42.73,
+    45.45,
+    47.12,
+    48.05,
+    48.55,
+    48.82,
+    46.06,
     34.182,
     29.182,
     23.273,
@@ -105,15 +105,15 @@
     22.27,
     29.09,
     33.64,
-    36.455,
-    40.545,
+    39.09,
+    42.73,
     43.64,
     46.36,
-    48.273,
-    49.182,
-    49.182,
-    47.818,
-    44.636,
+    50.0,
+    50.58,
+    50.76,
+    49.64,
+    47.3,
     40.545,
     33.727,
     26.455,
@@ -320,6 +320,7 @@
    },
    "caudal": {
     "type": "round",
+    "notchFrac": 0.024,
     "tipUPctSL": -38.18,
     "outline": [
      [
@@ -675,7 +676,7 @@
     "pupilFrac": 0.444,
     "proj": {
      "fk": 304.0,
-     "y0": -0.023
+     "y0": -0.007
     },
     "thickx": 0.626,
     "noTail": false,
@@ -737,9 +738,17 @@
       224.0
      ]
     ],
-    "ver": "03a2b5e3"
+    "ver": "98024317"
    },
-   "fit": "{'thick': 0.35, 'pedT': 0.3, 'rmsPctSL': 1.71, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.35, 'pedT': 0.3, 'rmsPctSL': 1.71, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

@@ -391,8 +391,15 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented",
+  "dorsal": {
+   "preset": "translucent"
+  },
+  "pectoral": {
+   "preset": "clear"
+  }
  },
  "sat": 0.67,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "pigmented, dorsal translucent, pectoral clear (photo check): 2026-11-26; Nemateleotris magnifica Fire Dartfish by Nick Hobgood.jpg, Fire dartfish (Nemateleotris magnifica) (43372442502).jpg; red-orange caudal, anal and second dorsal are saturated and opaque, the long first-dorsal spike is pale and slightly see-through, pelvic/pectoral are clear."
 }

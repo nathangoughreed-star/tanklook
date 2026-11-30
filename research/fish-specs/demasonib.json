@@ -377,6 +377,13 @@
  "sat": 0.86,
  "sat_auto": true,
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "caudal": {
+   "preset": "translucent"
+  }
+ },
+ "fin_opacity_source": "pigmented, pectoral clear, caudal translucent (photo check): 2026-11-26; Hal - Pseudotropheus demasoni - 1.jpg, Hal - Pseudotropheus demasoni - 2.jpg; yellow/blue dorsal and dark pelvics block the background, caudal rays show leaf behind in photo 2, pectoral is a faint clear film."
 }

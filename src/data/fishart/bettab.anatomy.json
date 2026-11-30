@@ -76,9 +76,9 @@
     10.41,
     10.82,
     11.22,
-    12.02,
-    11.612,
-    11.408,
+    12.45,
+    12.04,
+    12.04,
     10.796,
     10.184,
     9.367,
@@ -106,13 +106,13 @@
     17.76,
     18.57,
     18.98,
-    18.755,
-    19.98,
+    20.2,
+    21.61,
     20.61,
-    20.796,
-    19.98,
-    19.776,
-    19.163,
+    21.22,
+    21.77,
+    21.56,
+    21.23,
     18.551,
     17.327,
     16.102,
@@ -284,7 +284,7 @@
     ]
    },
    "anal": {
-    "baseStartPctSL": 41.22,
+    "baseStartPctSL": 39.18,
     "baseEndPctSL": 104.08,
     "maxHeightPctSL": 23.58,
     "heightProfile": [
@@ -442,18 +442,23 @@
      ],
      [
       42.04,
-      1.63
+      3.23
+     ],
+     [
+      40.41,
+      2.36
      ]
     ]
    },
    "pelvicOrPectoral": {
-    "rootPctSL": 41.22,
+    "rootPctSL": 39.18,
     "tipPctSL": 45.31,
     "maxDropPctSL": 6.12,
     "note": "any fin material under the belly in the head half; pelvic and pectoral are not separable in a side photo"
    },
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -56.33,
     "outline": [
      [
@@ -652,7 +657,7 @@
    "source": "top panel of the generated sheet, blue-share mask (thr 0.60); the narrower side of the centre line",
    "fit": {
     "thick": 0.9,
-    "pedT": 0.024,
+    "pedT": 0.021,
     "rmsPctSL": 0.59,
     "note": "least-squares fit of fish3d sections() half-thickness to the top-view half-width"
    }
@@ -889,7 +894,7 @@
     "pupilFrac": 0.494,
     "proj": {
      "fk": 766.0,
-     "y0": -0.0281
+     "y0": -0.0298
     },
     "thickx": 0.789,
     "noTail": false,
@@ -951,9 +956,17 @@
       200.0
      ]
     ],
-    "ver": "292cc52f"
+    "ver": "811c1614"
    },
-   "fit": "{'thick': 0.9, 'pedT': 0.024, 'rmsPctSL': 0.59, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.9, 'pedT': 0.021, 'rmsPctSL': 0.59, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

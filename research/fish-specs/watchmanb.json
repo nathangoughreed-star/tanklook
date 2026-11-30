@@ -372,8 +372,21 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "dorsal": {
+   "preset": "translucent"
+  },
+  "caudal": {
+   "preset": "translucent"
+  },
+  "pelvic": {
+   "preset": "pigmented"
+  }
  },
  "sat": 1.3,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, pectoral clear, dorsal translucent, caudal translucent, pelvic pigmented (photo check): 2026-11-26; Cryptocentrus_cinctus.JPG, Cryptocentrus_cinctus_140122407.jpg, Cryptocentrus_cinctus_140122462.jpg, Cryptocentrus_cinctus_by_OpenCage.jpg; Yellow-tinted fins are soft and faintly see-through (the pale morph shows sand through tail and dorsal), pectorals are thin and clear, pelvic disc is yellow and denser."
 }

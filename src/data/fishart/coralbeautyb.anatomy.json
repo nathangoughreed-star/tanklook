@@ -106,9 +106,9 @@
     23.25,
     25.87,
     27.49,
-    30.74,
-    31.74,
-    31.74,
+    30.68,
+    31.68,
+    31.68,
     29.37,
     29.37,
     29.472,
@@ -424,6 +424,7 @@
    },
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -21.4,
     "outline": [
      [
@@ -846,9 +847,17 @@
       248.0
      ]
     ],
-    "ver": "edc9c376"
+    "ver": "4aac31c6"
    },
-   "fit": "{'thick': 0.56, 'pedT': 0.24, 'rmsPctSL': 0.94, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.56, 'pedT': 0.24, 'rmsPctSL': 0.94, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

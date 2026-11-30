@@ -352,8 +352,12 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "dorsal": {
+   "preset": "pigmented"
+  }
  },
  "sat": 0.82,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, dorsal pigmented (photo check): 2026-11-26; Synodontis njassae 01 ssj 20050321.jpg (only Commons photo); spotted caudal, pectoral and pelvics show the sand and gravel faintly through, dorsal is banded and darker."
 }

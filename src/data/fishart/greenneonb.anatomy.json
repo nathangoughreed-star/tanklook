@@ -76,8 +76,8 @@
     14.64,
     14.95,
     14.67,
-    14.084,
-    13.305,
+    14.34,
+    13.79,
     11.9,
     10.37,
     9.15,
@@ -109,9 +109,9 @@
     13.71,
     14.02,
     13.71,
-    13.928,
-    13.305,
-    12.682,
+    14.25,
+    14.19,
+    13.87,
     11.53,
     10.969,
     9.567,
@@ -717,9 +717,17 @@
       250.0
      ]
     ],
-    "ver": "ebeb2137"
+    "ver": "2f57e4dd"
    },
-   "fit": "{'thick': 0.73, 'pedT': 0.3, 'rmsPctSL': 0.45, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.73, 'pedT': 0.3, 'rmsPctSL': 0.45, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

@@ -415,8 +415,12 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  }
  },
  "sat": 0.73,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "translucent, pectoral clear (photo check): 2026-11-26; Cricket (Salarias fasciatus).jpg, Salarias fasciatus 2.jpg, Salarias fasciatus Marinepia.jpg; long dorsal and caudal faintly see-through with fine rays and mottling, large fan-like pectorals clear."
 }

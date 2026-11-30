@@ -360,5 +360,7 @@
    "preset": "clear"
   }
  },
- "fin_opacity_source": "translucent, pectoral clear (photo check): 2026-11-26; Green_neon_tetra.jpg, Paracheirodon_simulans.jpg + 1; rock and grass through caudal and dorsal, pectoral/pelvic near-invisible"
+ "fin_opacity_source": "translucent, pectoral clear (photo check): 2026-11-26; Green_neon_tetra.jpg, Paracheirodon_simulans.jpg + 1; rock and grass through caudal and dorsal, pectoral/pelvic near-invisible",
+ "sat": 1.0,
+ "sat_auto": true
 }

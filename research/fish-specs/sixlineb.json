@@ -383,8 +383,15 @@
   16.4
  ],
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented",
+  "caudal": {
+   "preset": "translucent"
+  },
+  "pectoral": {
+   "preset": "clear"
+  }
  },
  "sat": 0.73,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "pigmented, caudal translucent, pectoral clear (photo check): 2026-11-26; Pseudocheilinus hexataenia in Ouwehands Dierenpark 01.jpg, Pseudocheilinus hexataenia.jpg (painted plate, weak evidence); dorsal and anal carry body-stripe colour and show little background, green caudal faintly translucent, pectoral clear. Only one good reef photo."
 }

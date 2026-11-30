@@ -349,6 +349,13 @@
  "sat": 0.71,
  "sat_auto": true,
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear, pelvic clear (photo check): 2026-11-26; Boraras_merah1.png, Boraras_merah3.png (Commons; dark-background only, no plants/gravel); caudal, dorsal and anal membranes are thin and see-through with red patches on the rays, pectorals and pelvics nearly invisible."
 }

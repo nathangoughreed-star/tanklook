@@ -109,8 +109,8 @@
     15.96,
     16.39,
     16.72,
-    16.563,
-    16.728,
+    17.52,
+    17.05,
     15.4,
     14.74,
     13.417,
@@ -339,6 +339,7 @@
    "pelvicOrPectoral": null,
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -59.27,
     "outline": [
      [
@@ -804,7 +805,7 @@
     "pupilFrac": 0.395,
     "proj": {
      "fk": 962.0,
-     "y0": -0.0028
+     "y0": -0.0053
     },
     "thickx": 0.876,
     "noTail": false,
@@ -866,9 +867,17 @@
       251.0
      ]
     ],
-    "ver": "46d51e45"
+    "ver": "d14873b0"
    },
-   "fit": "{'thick': 0.64, 'pedT': 0.3, 'rmsPctSL': 0.47, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.64, 'pedT': 0.3, 'rmsPctSL': 0.47, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

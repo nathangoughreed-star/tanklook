@@ -111,8 +111,8 @@
     13.54,
     13.54,
     12.97,
-    14.43,
-    13.43,
+    13.33,
+    12.92,
     11.53,
     10.66,
     9.71,
@@ -401,7 +401,8 @@
     "note": "any fin material under the belly in the head half; pelvic and pectoral are not separable in a side photo"
    },
    "caudal": {
-    "type": "round",
+    "type": "forked",
+    "notchFrac": 0.45,
     "tipUPctSL": -23.05,
     "outline": [
      [
@@ -550,7 +551,7 @@
    "source": "top panel of the generated sheet, blue-share mask (thr 0.60); the narrower side of the centre line",
    "fit": {
     "thick": 1.19,
-    "pedT": 0.051,
+    "pedT": 0.057,
     "rmsPctSL": 2.83,
     "note": "least-squares fit of fish3d sections() half-thickness to the top-view half-width"
    }
@@ -849,9 +850,17 @@
       242.0
      ]
     ],
-    "ver": "59905f6c"
+    "ver": "61eb16a7"
    },
-   "fit": "{'thick': 1.19, 'pedT': 0.051, 'rmsPctSL': 2.83, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 1.19, 'pedT': 0.057, 'rmsPctSL': 2.83, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

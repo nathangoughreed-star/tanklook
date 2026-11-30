@@ -370,6 +370,10 @@
  "sat": 0.8,
  "sat_auto": true,
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "pigmented",
+  "dorsal": {
+   "preset": "translucent"
+  }
+ },
+ "fin_opacity_source": "pigmented, dorsal translucent (photo check): 2026-11-26; Common_pleco_Hypostomus_plecostomus_.jpg, Common_pleco_Hypostomus_plecostomus___62381_.jpg (out-of-water, backlit); caudal, pectoral, pelvic and anal fins are densely striped/spotted and opaque, the large dorsal sail membrane between rays is faintly translucent when backlit."
 }

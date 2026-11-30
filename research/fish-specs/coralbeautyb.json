@@ -343,8 +343,15 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "pigmented"
+  }
  },
  "sat": 0.63,
- "sat_auto": true
+ "sat_auto": true,
+ "fin_opacity_source": "pigmented, pectoral clear, pelvic pigmented (photo check): 2026-11-26; Centropyge_bispinosa_1.jpg, Centropyge_bispinosa_tank.jpg, Twospined_Angelfish_(8482559164).jpg, Centropyge_bispinosa_Reunion.jpg; Dorsal, anal and tail are deep-blue pigmented with pale edges, pectoral is clear or faint yellow, pelvics are solid yellow."
 }

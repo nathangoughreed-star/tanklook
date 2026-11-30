@@ -347,6 +347,12 @@
   ]
  },
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "pigmented",
+  "pectoral": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "pigmented, pectoral clear (photo check): 2026-11-26; Acanthuridae Ctenochaetus strigosus 1.jpg, Hal - Ctenochaetus strigosus - 1.jpg; dorsal, anal and caudal striped or dark and block the background almost fully, pectoral a clear pale panel.",
+ "sat": 1.0,
+ "sat_auto": true
 }

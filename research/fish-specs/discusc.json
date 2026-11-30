@@ -325,5 +325,26 @@
     153.76
    ]
   ]
- }
+ },
+ "sat": 0.64,
+ "sat_auto": true,
+ "fin_opacity": {
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "pigmented"
+  },
+  "dorsal": {
+   "preset": "pigmented"
+  },
+  "anal": {
+   "preset": "pigmented"
+  },
+  "caudal": {
+   "preset": "translucent"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear, pelvic pigmented, dorsal pigmented, anal pigmented, caudal translucent (photo check): 2026-11-26; Symphysodon_aequifasciatus_-_Karlsruhe_Zoo_01.jpg, _02.jpg, Labroidei_-_Symphysodon_aequifasciatus_-_3.jpg, Symphysodon_Acare_disco_A74260220241123.jpg; Tail shows plants through grey tinted membrane, pectorals are nearly glass, tall dorsal and anal are body-patterned and mostly solid, pelvics are thin dark filaments."
 }

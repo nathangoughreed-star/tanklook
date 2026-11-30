@@ -105,9 +105,9 @@
     9.94,
     11.1,
     11.96,
-    13.14,
-    14.4,
-    14.69,
+    13.18,
+    13.58,
+    13.49,
     13.4,
     13.69,
     13.69,
@@ -534,13 +534,14 @@
     ]
    },
    "pelvicOrPectoral": {
-    "rootPctSL": 38.9,
+    "rootPctSL": 31.41,
     "tipPctSL": 42.65,
     "maxDropPctSL": 7.2,
     "note": "any fin material under the belly in the head half; pelvic and pectoral are not separable in a side photo"
    },
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -16.43,
     "outline": [
      [
@@ -668,9 +669,9 @@
    ],
    "source": "top panel of the generated sheet, blue-share mask (thr 0.60); the narrower side of the centre line",
    "fit": {
-    "thick": 0.76,
+    "thick": 0.77,
     "pedT": 0.3,
-    "rmsPctSL": 0.66,
+    "rmsPctSL": 0.69,
     "note": "least-squares fit of fish3d sections() half-thickness to the top-view half-width"
    }
   },
@@ -968,9 +969,17 @@
       227.0
      ]
     ],
-    "ver": "7f0459b6"
+    "ver": "2c5d92b1"
    },
-   "fit": "{'thick': 0.76, 'pedT': 0.3, 'rmsPctSL': 0.66, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.77, 'pedT': 0.3, 'rmsPctSL': 0.69, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

@@ -339,6 +339,15 @@
   17.1
  ],
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "dorsal": {
+   "preset": "pigmented"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear, dorsal pigmented (photo check): 2026-11-26; Boraras-brigittae-3191524164.jpg, Boraras_brigittae.jpg; caudal, anal and paired fins are translucent with red tips, dorsal is darker and heavily marked red/black, so more opaque.",
+ "sat": 1.0,
+ "sat_auto": true
 }

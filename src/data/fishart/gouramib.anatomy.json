@@ -71,12 +71,12 @@
     11.0,
     13.809,
     16.056,
-    18.116,
-    19.801,
-    20.925,
+    18.45,
+    19.94,
+    20.99,
     21.44,
-    21.861,
-    21.861,
+    22.75,
+    23.06,
     21.3,
     20.363,
     19.427,
@@ -105,12 +105,12 @@
     11.91,
     15.64,
     18.26,
-    20.401,
+    20.88,
     21.25,
     23.05,
-    23.584,
-    23.584,
-    23.21,
+    24.75,
+    25.09,
+    25.05,
     22.648,
     21.899,
     20.588,
@@ -492,6 +492,7 @@
    },
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -24.34,
     "outline": [
      [
@@ -892,9 +893,17 @@
       216.0
      ]
     ],
-    "ver": "387ac3cc"
+    "ver": "f25c8225"
    },
-   "fit": "{'thick': 0.67, 'pedT': 0.3, 'rmsPctSL': 0.61, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.67, 'pedT': 0.3, 'rmsPctSL': 0.61, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

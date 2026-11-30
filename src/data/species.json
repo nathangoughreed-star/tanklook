@@ -67,7 +67,7 @@
   {"id": "bambooshark", "name": "Brownbanded bamboo shark", "sci": "Chiloscyllium punctatum", "tl": 900, "art": "bambooshark", "aspect": 0.164},
   {"id": "bluetangd", "name": "Blue tang", "sci": "Paracanthurus hepatus", "tl": 310, "art": "bluetangd", "aspect": 0.526},
   {"id": "yellowtangb", "name": "Yellow tang", "sci": "Zebrasoma flavescens", "tl": 200, "art": "yellowtangb", "aspect": 0.748},
-  {"id": "discusc", "name": "Discus", "sci": "Symphysodon aequifasciatus", "tl": 150, "art": "discusc", "aspect": 0.975},
+  {"id": "discusc", "name": "Discus", "sci": "Symphysodon aequifasciatus", "tl": 150, "art": "discusc", "aspect": 1.02},
   {"id": "cardinalb", "name": "Cardinal tetra", "sci": "Paracheirodon axelrodi", "tl": 45, "art": "cardinalb", "aspect": 0.416},
   {"id": "cardinalc", "name": "Cardinal tetra", "sci": "Paracheirodon axelrodi", "tl": 45, "art": "cardinalc", "aspect": 0.445},
   {"id": "gbrb", "name": "German blue ram", "sci": "Mikrogeophagus ramirezi", "tl": 50, "art": "gbrb", "aspect": 0.689},

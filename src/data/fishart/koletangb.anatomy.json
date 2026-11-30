@@ -436,6 +436,7 @@
    },
    "caudal": {
     "type": "round",
+    "notchFrac": 0.0,
     "tipUPctSL": -27.09,
     "outline": [
      [
@@ -873,9 +874,17 @@
       224.0
      ]
     ],
-    "ver": "95d8655d"
+    "ver": "041b9b8c"
    },
-   "fit": "{'thick': 0.59, 'pedT': 0.3, 'rmsPctSL': 1.42, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.59, 'pedT': 0.3, 'rmsPctSL': 1.42, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-11-26",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass"
+    ]
+   }
   }
  },
  "reliability": {

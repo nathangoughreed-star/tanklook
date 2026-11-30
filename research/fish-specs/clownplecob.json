@@ -355,9 +355,10 @@
   33.4,
   36.9
  ],
- "sat": 1.16,
+ "sat": 0.99,
  "sat_auto": true,
  "fin_opacity": {
   "preset": "solid"
- }
+ },
+ "fin_opacity_source": "solid (photo check): 2026-11-26; Clown_Pleco_in_home_aquaria.jpg, Panaqolus_maccus.jpg; only two poor, murky photos (low confidence): fins are banded orange/black like the body and none showed background through them."
 }

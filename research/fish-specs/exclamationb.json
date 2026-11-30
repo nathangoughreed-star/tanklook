@@ -341,6 +341,13 @@
  "sat": 0.7,
  "sat_auto": true,
  "fin_opacity": {
-  "preset": "solid"
- }
+  "preset": "translucent",
+  "pectoral": {
+   "preset": "clear"
+  },
+  "pelvic": {
+   "preset": "clear"
+  }
+ },
+ "fin_opacity_source": "translucent, pectoral clear, pelvic clear (photo check): 2026-11-26; Boraras_uraphthalmoides_Thai.jpg, Boraras_uraphthalmoides.jpg; plant blades and green water show through the caudal and anal membranes, the dorsal carries a dark/orange patch, pectorals and pelvics are clear."
 }
