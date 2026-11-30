@@ -18,7 +18,7 @@ handoff point, repeat the "start a new chat" reminder at the end of every reply 
    Keep `HANDOFF.md` under about 80 KB; never read either file whole, grep by heading.
 3. **Briefs.** A new lane gets `prompts/lane-<ID>.md`; a new coordinator gets `prompts/coordinator-<n>.md`. A brief holds:
    goal, files it owns, what done looks like, what was ruled out, the coordinator's session id to report to ONCE
-   (ready result or a question), "commit with the gb-ship skill", and "when done, preview_stop your dev servers".
+   (ready result or a question), "commit and queue with the gb-ship skill (never push main)", and "when done, preview_stop your dev servers".
 4. Project state goes in HANDOFF.md; working preferences go in memory; procedures go in skills.
 5. Commit with the `gb-ship` skill.
 

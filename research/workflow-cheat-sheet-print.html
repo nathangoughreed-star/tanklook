@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glass Box Workflow Card (print)</title>
+<style>
+/* Black-and-white, low-ink print version of research/workflow-cheat-sheet.md (v2). No fills, no colour, thin rules,
+   one US Letter page. Same content as the screen card. */
+@page { size: letter; margin: 0.45in 0.5in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #000; }
+body { font: 9.6pt/1.32 Arial, Helvetica, sans-serif; }
+h1 { font-size: 15pt; margin: 0; letter-spacing: -0.01em; }
+.sub { font-size: 8.5pt; margin: 2pt 0 0; }
+h2 { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 4pt; font-weight: 700; }
+.box { border: 0.6pt solid #000; padding: 6pt 8pt; margin-top: 7pt; break-inside: avoid; }
+.row { display: grid; gap: 7pt; margin-top: 7pt; }
+.row > .box { margin-top: 0; }
+.two { grid-template-columns: 1.35fr 1fr; }
+.tables { grid-template-columns: 1fr 1.35fr; }
+.flow { margin: 0; }
+.flow b { white-space: nowrap; }
+p { margin: 3pt 0 0; }
+ol, ul { margin: 0; padding-left: 14pt; }
+li { margin: 0 0 3pt; }
+li:last-child { margin-bottom: 0; }
+.cap { display: block; margin-top: 2pt; border-left: 2pt solid #000; padding-left: 5pt; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; }
+td { padding: 2.5pt 6pt 2.5pt 0; border-top: 0.4pt solid #000; vertical-align: top; }
+tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 700; width: 42%; }
+.metric { display: flex; gap: 14pt; align-items: baseline; flex-wrap: wrap; }
+.metric .n { font-size: 12pt; font-weight: 700; }
+code { font: 8.6pt Consolas, "Courier New", monospace; }
+.foot { margin-top: 6pt; font-size: 7.5pt; }
+</style>
+</head>
+<body>
+  <h1>Glass Box workflow: your part</h1>
+  <p class="sub">TankLook &middot; v2, 2026-11-30, after the Fable review &middot; model choice, worktree vs shared folder, lane count, file overlap, turn counting and usage arithmetic are handled by the coordinator, the hooks and "check".</p>
+
+  <div class="box">
+    <h2>How work reaches tanklook.com</h2>
+    <p class="flow"><b>You ask the coordinator</b> &rarr; it logs the ask and starts a <b>lane chat</b> &rarr; <b>commit + queue</b> &rarr; <b>GitHub tests the merge</b> &rarr; <b>lands on main only if green</b> &rarr; <b>deploy</b> &rarr; <b>you review live</b>.</p>
+    <p>"Merged" is not "live". The build number in the app header, or "Build N" at the end of a reply, tells you what is live.</p>
+  </div>
+
+  <div class="row two">
+    <div class="box">
+      <h2>Your four jobs</h2>
+      <ol>
+        <li><b>Send every ask to the coordinator</b>: bugs, features, fixes, even one you spot inside a lane chat.</li>
+        <li><b>Answer what's waiting on you.</b> Say "check"; it lists questions and reviews, with pictures.
+          <span class="cap">More than 8 reviews waiting: no new lanes. Review first.</span></li>
+        <li><b>Review on the live site</b>: approve or list fixes. Fish: approve, fix or hold, per fish.</li>
+        <li><b>Stop when the day's share is spent.</b> The first chat each day tells you the share; after that, no new chats.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h2>Don't</h2>
+      <ul>
+        <li>Ask a chat to <b>push to main</b> or skip the tests. It will refuse.</li>
+        <li>Keep chatting in a chat that tells you to <b>hand off</b>. Start the fresh chat with its one-line prompt.</li>
+        <li>Ask for <b>fish colour variants</b> before every base model is approved, or a new look without reference photos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Something looks wrong?</h2>
+    <p style="margin:0">A change isn't live an hour after it was "queued": <b>say "check"</b>. It names the failed entry and who is fixing it.</p>
+  </div>
+
+  <div class="row tables">
+    <div class="box">
+      <h2>Say this</h2>
+      <table>
+        <tr><td>"check"</td><td>Landed, waiting on you, failed or unshipped work, what can start</td></tr>
+        <tr><td>"paul revere"</td><td>Wakes every chat stuck after a reboot or network drop</td></tr>
+        <tr><td>"hand off"</td><td>Writes the handoff and gives you the paste prompts</td></tr>
+        <tr><td>"show me the fish"</td><td>4-view sheet per fish plus a tank shot, for your verdict</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2>Guardrails: what pushes back</h2>
+      <table>
+        <tr><td>A chat runs on Opus or Fable</td><td>One-line warning at the top of its reply</td></tr>
+        <tr><td>A chat passes ~120 prompts</td><td>Handoff reminder, repeated every 20 prompts</td></tr>
+        <tr><td>You ask for a push to main or skipped tests</td><td>Refused; the change goes through the queue</td></tr>
+        <tr><td>A shared-folder chat tries to ship code</td><td>Refused; code goes in a worktree chat</td></tr>
+        <tr><td>Waiting reviews pass 8</td><td>"check" proposes no new lanes until you review</td></tr>
+        <tr><td>A change breaks main after landing</td><td>The queue reverts it automatically</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box metric">
+    <h2 style="margin:0">The one number to watch</h2>
+    <span>Hours per week the live site is behind main (<code>node scripts/red-hours.mjs</code>)</span>
+    <span>Last week: <span class="n">98.9 h</span></span>
+    <span>Target: <span class="n">under 2 h</span></span>
+  </div>
+
+  <p class="foot">Source: research/workflow-cheat-sheet.md (screen version: research/workflow-cheat-sheet.html).</p>
+</body>
+</html>
