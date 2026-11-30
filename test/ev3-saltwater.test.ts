@@ -98,3 +98,13 @@ describe('EV3 item 1: corals under Animals', () => {
     expect(JSON.stringify(verdictOf(mk(8), emptyBrief()).advisories)).not.toBe(JSON.stringify(verdictOf(mk(400), emptyBrief()).advisories));
   });
 });
+
+describe('EV3: the Reef example passes its own lid check', () => {
+  it('no gate about an open top for the lid-needing animals', async () => {
+    const { parseScene } = await import('../src/scene/validate'), { default: raw } = await import('../src/examples/reef.json');
+    const t = parseScene(JSON.stringify(raw)).scene.tanks[0];
+    expect(t.lid).not.toBe('open');
+    const v = verdictOf(ensureUids(structuredClone(t)), emptyBrief());
+    expect([...v.gates, ...v.hard].filter(g => /lid|top is open/i.test(g.text))).toEqual([]);
+  }, 60000);
+});

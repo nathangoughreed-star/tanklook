@@ -15,6 +15,6 @@ Only inverts today: hermit crab, cleaner shrimp, turbo snail, bubble-tip anemone
 - Hosts and anemone partners: no second anemone (rock flower, condy), no porcelain crab, no maroon / pink skunk clownfish pair variants beyond ocellaris.
 - Corals have no species rows: they are placed pieces, so no stocking load, no sting reach, no coral-vs-coral spacing check, and no price per frag (they cost like a generic coral class).
 - Clams (maxima, derasa) and feather dusters / tube worms: planned in `research/design/sessile-livestock.md`, not built.
-- Gear still missing in the list (from the evaluation, not this lane): salt mix, live rock / sand, powerheads, RO water, marine test kit, refractometer double count.
+- Gear: EV2 (build 3463) already added the salt kit, rock and RO/DI and fixed the refractometer double count; dropped from this list.
 - The "Soft coral" / "LPS" / "SPS" kit chips on Equipment apply a generic light with no power set, so the coral-light check stays "not set" until a real reef light is chosen.
-- Reef example (72 gal bowfront) still fails its own lid check (royal gramma etc.).
+- Reef example lid: fixed in the follow-up (open top -> mesh lid; the royal gramma, firefish, watchman goby and turbo snails need a lid).
