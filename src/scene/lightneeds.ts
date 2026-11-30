@@ -153,3 +153,55 @@ export function lightVerdict(variant: string, par: number): LightVerdict {
   const [lo, hi] = parRange(n);
   return par < lo ? 'dim' : par > hi ? 'bright' : 'fine';
 }
+
+// ---- Plant response data (lane PG1, R228, 2026-11-30): the fields the "fits this tank" gate reads. Sourced per row in
+// research/plant-response-matrix.md section 7 (evidence: research/sourcing/pg1). PAR numbers and `algaeOver` are
+// conservative estimates (almost no page gives PAR). Separate from NEEDS on purpose: NEEDS drives the live advice and
+// starter set today; this drives the gate, which stays off until the PAR model check (LM1) reports.
+export type Need3 = 'none' | 'helps' | 'needed';
+/** where the plant gets its carbon: dissolved CO2, carbonate (KH) as well, or the air (floaters: injection does nothing) */
+export type Carbon = 'co2' | 'carbonate' | 'air';
+/** `any` roots anywhere; `fine` needs sand / fine gravel / soil (carpets, hairgrass); `tied` is an epiphyte or floater */
+export type Substrate = 'any' | 'fine' | 'tied';
+export interface PlantResponse {
+  /** PAR at the plant: below `floor` it declines; `thrive` is where it looks its best; above `algaeOver` without CO2 it collects algae */
+  floor: number; thrive: [number, number]; algaeOver?: number;
+  carbon: Carbon;
+  /** dissolved CO2 injection: needed / helps; `gain` large = clearly plainer without it (reds, carpets) */
+  co2: Need3; gain?: 'small' | 'large';
+  liquid: Need3;
+  /** root tabs or soil: `needed` means in plain gravel or sand (aqua soil counts as root feeding) */
+  root: Need3;
+  substrate: Substrate;
+  /** liquid carbon harms it; warmF = it suffers above this water temperature (deg F); brightPar = harmed above this PAR */
+  harm?: { liquidCarbon?: boolean; warmF?: number; brightPar?: number };
+}
+const R = (floor: number, thrive: [number, number], algaeOver: number | undefined, carbon: Carbon, co2: Need3, liquid: Need3, root: Need3, substrate: Substrate, extra: Partial<PlantResponse> = {}): PlantResponse =>
+  ({ floor, thrive, ...(algaeOver !== undefined ? { algaeOver } : {}), carbon, co2, liquid, root, substrate, ...extra });
+
+export const RESPONSE: Record<string, PlantResponse> = {
+  anubias: R(0, [10, 40], 40, 'co2', 'helps', 'helps', 'none', 'tied', { gain: 'small' }),
+  fern: R(0, [10, 40], 40, 'co2', 'helps', 'helps', 'none', 'tied', { gain: 'small' }),
+  buce: R(5, [10, 40], 40, 'co2', 'helps', 'helps', 'none', 'tied', { gain: 'small' }),
+  moss: R(5, [10, 50], 50, 'co2', 'helps', 'helps', 'none', 'tied', { gain: 'small' }),
+  marimo: R(5, [5, 30], 30, 'co2', 'none', 'none', 'none', 'tied', { harm: { warmF: 77, brightPar: 50 } }),
+  crypt: R(5, [20, 50], 50, 'co2', 'helps', 'helps', 'needed', 'any', { gain: 'small' }),
+  balansae: R(8, [15, 60], 60, 'co2', 'helps', 'helps', 'needed', 'any', { gain: 'small' }),
+  sword: R(8, [15, 60], 60, 'co2', 'helps', 'helps', 'needed', 'any', { gain: 'small' }),
+  ozelot: R(10, [20, 60], 60, 'co2', 'helps', 'helps', 'needed', 'any', { gain: 'small' }),
+  grass: R(10, [15, 80], 80, 'carbonate', 'helps', 'helps', 'needed', 'any', { gain: 'small', harm: { liquidCarbon: true } }),
+  sagittaria: R(10, [15, 50], 50, 'co2', 'helps', 'helps', 'needed', 'any', { gain: 'small' }),
+  lotus: R(12, [20, 90], 80, 'co2', 'helps', 'helps', 'needed', 'any', { gain: 'small' }),
+  hornwort: R(0, [10, 80], undefined, 'carbonate', 'none', 'helps', 'none', 'tied', { harm: { liquidCarbon: true, warmF: 82 } }),
+  anacharis: R(10, [20, 80], 80, 'carbonate', 'helps', 'helps', 'none', 'any', { gain: 'small', harm: { warmF: 78 } }),
+  stem: R(15, [30, 100], 60, 'co2', 'helps', 'helps', 'helps', 'any', { gain: 'large' }),
+  ludwigia: R(15, [30, 120], 70, 'co2', 'helps', 'helps', 'helps', 'any', { gain: 'small' }),
+  rotala: R(20, [35, 150], 60, 'co2', 'helps', 'helps', 'helps', 'any', { gain: 'small' }),
+  stemred: R(40, [50, 150], 50, 'co2', 'needed', 'needed', 'helps', 'any'),
+  carpet: R(40, [50, 150], 50, 'co2', 'helps', 'needed', 'helps', 'fine', { gain: 'large' }),
+  hairgrass: R(20, [30, 150], 70, 'co2', 'helps', 'helps', 'needed', 'fine', { gain: 'large' }),
+  redroot: R(0, [0, 400], undefined, 'air', 'none', 'needed', 'none', 'tied'),
+  salvinia: R(0, [0, 400], undefined, 'air', 'none', 'helps', 'none', 'tied'),
+  frogbit: R(0, [0, 400], undefined, 'air', 'none', 'helps', 'none', 'tied'),
+  lettuce: R(0, [0, 400], undefined, 'air', 'none', 'helps', 'none', 'tied'),
+};
