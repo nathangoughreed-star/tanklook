@@ -1,0 +1,1169 @@
+{
+ "commit": "45637220e6921a71c90ab5cd81f10eef767f1739",
+ "build": 3316,
+ "dirty": false,
+ "when": "2026-11-29T19:01:44.923Z",
+ "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+ "load": {
+  "before": {
+   "at": "2026-11-29T19:01:43.770Z",
+   "cpuBusyPct": 13,
+   "node": 43,
+   "msedge": 14,
+   "chrome": 19,
+   "claude": 27,
+   "devPorts": [
+    5181,
+    5184,
+    5194,
+    5195,
+    5196,
+    5197,
+    5198,
+    5199,
+    5291,
+    5292,
+    5293,
+    5294,
+    5295,
+    5296
+   ],
+   "underLoad": true
+  },
+  "after": {
+   "at": "2026-11-29T19:03:42.661Z",
+   "cpuBusyPct": 30,
+   "node": 48,
+   "msedge": 14,
+   "chrome": 17,
+   "claude": 27,
+   "devPorts": [
+    5181,
+    5184,
+    5194,
+    5195,
+    5196,
+    5197,
+    5198,
+    5199,
+    5291,
+    5292,
+    5293,
+    5294,
+    5295,
+    5296
+   ],
+   "underLoad": true
+  }
+ },
+ "sizes": {
+  "desktop": {
+   "research/perf/stress-scene.json": {
+    "firstDrawMs": 8784,
+    "firstFrameMs": 8830,
+    "shaderMs": 243,
+    "programs": 56,
+    "domContentLoadedMs": 137,
+    "gpu": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "timerQuery": true,
+     "buffer": [
+      420,
+      442
+     ],
+     "pixelRatio": 1
+    },
+    "memory": {
+     "geometries": 394,
+     "textures": 14,
+     "programs": 56
+    },
+    "heapMB": 37.7,
+    "steady": {
+     "gpu": 28.36,
+     "gpuMin": 19.37,
+     "cpu": 21.5,
+     "calls": 2300,
+     "triangles": 6646836,
+     "samples": 40
+    },
+    "rebuild": {
+     "cpu": 1383.8,
+     "wall": 1416.3,
+     "gpu": 178.8,
+     "build": "full"
+    },
+    "buckets": {
+     "MeshBasicMaterial": {
+      "meshes": 45,
+      "triangles": 197458
+     },
+     "MeshBasicMaterial (transparent)": {
+      "meshes": 40,
+      "triangles": 225728
+     },
+     "LineBasicMaterial (transparent)": {
+      "meshes": 10,
+      "triangles": 0
+     },
+     "ShaderMaterial (transparent)": {
+      "meshes": 4,
+      "triangles": 3458
+     },
+     "sub+post": {
+      "meshes": 3,
+      "triangles": 11526
+     },
+     "post": {
+      "meshes": 14,
+      "triangles": 498980
+     },
+     "room": {
+      "meshes": 14,
+      "triangles": 9418
+     },
+     "LineBasicMaterial": {
+      "meshes": 8,
+      "triangles": 0
+     },
+     "ShaderMaterial": {
+      "meshes": 144,
+      "triangles": 423144
+     },
+     "solid": {
+      "meshes": 30,
+      "triangles": 352298
+     },
+     "plantClip+card+post": {
+      "meshes": 260,
+      "triangles": 2500872
+     },
+     "sub": {
+      "meshes": 1,
+      "triangles": 46080
+     },
+     "fishCard+card (transparent)": {
+      "meshes": 369,
+      "triangles": 195904
+     },
+     "fish+plain": {
+      "meshes": 124,
+      "triangles": 309960
+     },
+     "fish": {
+      "meshes": 441,
+      "triangles": 770224
+     },
+     "fish (transparent)": {
+      "meshes": 361,
+      "triangles": 882648
+     },
+     "fishCard+card": {
+      "meshes": 21,
+      "triangles": 672
+     },
+     "card": {
+      "meshes": 5,
+      "triangles": 10
+     },
+     "glow": {
+      "meshes": 1,
+      "triangles": 12480
+     }
+    }
+   }
+  }
+ },
+ "breakdown": {
+  "research/perf/stress-scene.json": {
+   "buckets": {
+    "MeshBasicMaterial": {
+     "meshes": 45,
+     "saves": 3.02,
+     "gpuShown": 24.13,
+     "cpuSaves": -0.1
+    },
+    "MeshBasicMaterial (transparent)": {
+     "meshes": 40,
+     "saves": -0.06,
+     "gpuShown": 21.27,
+     "cpuSaves": 0.45
+    },
+    "LineBasicMaterial (transparent)": {
+     "meshes": 10,
+     "saves": 1.31,
+     "gpuShown": 29.75,
+     "cpuSaves": 0.45
+    },
+    "ShaderMaterial (transparent)": {
+     "meshes": 4,
+     "saves": 0.35,
+     "gpuShown": 23.64,
+     "cpuSaves": 1.55
+    },
+    "sub+post": {
+     "meshes": 3,
+     "saves": 1.5,
+     "gpuShown": 25.09,
+     "cpuSaves": 1.05
+    },
+    "post": {
+     "meshes": 14,
+     "saves": 1.68,
+     "gpuShown": 23.15,
+     "cpuSaves": 0.5
+    },
+    "room": {
+     "meshes": 14,
+     "saves": 1.1,
+     "gpuShown": 23.74,
+     "cpuSaves": -0.35
+    },
+    "LineBasicMaterial": {
+     "meshes": 8,
+     "saves": -0.26,
+     "gpuShown": 22.21,
+     "cpuSaves": -0.05
+    },
+    "ShaderMaterial": {
+     "meshes": 144,
+     "saves": 0.05,
+     "gpuShown": 18.22,
+     "cpuSaves": 0.1
+    },
+    "solid": {
+     "meshes": 30,
+     "saves": 2.12,
+     "gpuShown": 19.51,
+     "cpuSaves": -0.15
+    },
+    "plantClip+card+post": {
+     "meshes": 260,
+     "saves": 10.79,
+     "gpuShown": 24.65,
+     "cpuSaves": 0.55
+    },
+    "sub": {
+     "meshes": 1,
+     "saves": 0.02,
+     "gpuShown": 21.12,
+     "cpuSaves": -0.15
+    },
+    "fishCard+card (transparent)": {
+     "meshes": 369,
+     "saves": 1.83,
+     "gpuShown": 17.72,
+     "cpuSaves": 14.85
+    },
+    "fish+plain": {
+     "meshes": 124,
+     "saves": 0.31,
+     "gpuShown": 20.44,
+     "cpuSaves": 0.2
+    },
+    "fish": {
+     "meshes": 441,
+     "saves": 1.28,
+     "gpuShown": 20.88,
+     "cpuSaves": 0.85
+    },
+    "fish (transparent)": {
+     "meshes": 361,
+     "saves": 1.02,
+     "gpuShown": 19.68,
+     "cpuSaves": 2.8
+    },
+    "fishCard+card": {
+     "meshes": 21,
+     "saves": 1.4,
+     "gpuShown": 20.94,
+     "cpuSaves": 1.6
+    },
+    "card": {
+     "meshes": 5,
+     "saves": -0.2,
+     "gpuShown": 19.7,
+     "cpuSaves": -0.15
+    },
+    "glow": {
+     "meshes": 1,
+     "saves": -0.11,
+     "gpuShown": 19.38,
+     "cpuSaves": 0.1
+    }
+   },
+   "programs": [
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "0,1,onBeforeCompile() {}"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "2,3,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "4,5,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "2,6,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "7,8,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 23,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "9,10,highp,srgb,false,,false,false,false,false,false,false,f"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 7,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 7,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 7,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 7,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "11,12,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 14,
+     "key": "basic,highp,srgb,false,,uv1,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 8,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 7,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 7,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 33,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "13,12,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "depth,highp,srgb-linear,false,,uv,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "depth,highp,srgb-linear,false,,false,false,false,false,false"
+    }
+   ],
+   "extra": {},
+   "cpuProfile": {
+    "draws": 60,
+    "self": [
+     {
+      "f": "getParameters deps/three.js:11500",
+      "msPerDraw": 4.933
+     },
+     {
+      "f": "uniform3fv",
+      "msPerDraw": 3.531
+     },
+     {
+      "f": "uniform4fv",
+      "msPerDraw": 1.78
+     },
+     {
+      "f": "getProgram deps/three.js:16372",
+      "msPerDraw": 1.318
+     },
+     {
+      "f": "upload deps/three.js:10814",
+      "msPerDraw": 1.277
+     },
+     {
+      "f": "uniform1fv",
+      "msPerDraw": 1.154
+     },
+     {
+      "f": "WebGLRenderer.renderBufferDirect deps/three.js:15996",
+      "msPerDraw": 0.945
+     },
+     {
+      "f": "setValueV1fArray deps/three.js:10607",
+      "msPerDraw": 0.903
+     },
+     {
+      "f": "setProgram deps/three.js:16459",
+      "msPerDraw": 0.768
+     },
+     {
+      "f": "seqWithValue deps/three.js:10820",
+      "msPerDraw": 0.743
+     },
+     {
+      "f": "needsUpdate deps/three.js:8671",
+      "msPerDraw": 0.714
+     },
+     {
+      "f": "projectObject deps/three.js:16227",
+      "msPerDraw": 0.656
+     },
+     {
+      "f": "bindVertexArray",
+      "msPerDraw": 0.633
+     },
+     {
+      "f": "renderObject deps/three.js:16356",
+      "msPerDraw": 0.59
+     },
+     {
+      "f": "update deps/three.js:10171",
+      "msPerDraw": 0.588
+     },
+     {
+      "f": "updateMatrixWorld deps/three.js:4562",
+      "msPerDraw": 0.579
+     },
+     {
+      "f": "Viewer.renderer.renderBufferDirect src/render/viewer.ts:655",
+      "msPerDraw": 0.555
+     },
+     {
+      "f": "multiplyMatrices deps/three.js:3741",
+      "msPerDraw": 0.464
+     },
+     {
+      "f": "traverse deps/three.js:4540",
+      "msPerDraw": 0.437
+     },
+     {
+      "f": "refreshUniformsCommon deps/three.js:15233",
+      "msPerDraw": 0.428
+     },
+     {
+      "f": "setValueM4 deps/three.js:10411",
+      "msPerDraw": 0.39
+     },
+     {
+      "f": "uniformMatrix4fv",
+      "msPerDraw": 0.36
+     },
+     {
+      "f": "update src/render/roam.ts:99",
+      "msPerDraw": 0.319
+     },
+     {
+      "f": "getObjectByProperty deps/three.js:4507",
+      "msPerDraw": 0.312
+     },
+     {
+      "f": "setValueV1f deps/three.js:10325",
+      "msPerDraw": 0.298
+     },
+     {
+      "f": "getBindingState deps/three.js:8631",
+      "msPerDraw": 0.293
+     },
+     {
+      "f": "drawElements",
+      "msPerDraw": 0.284
+     },
+     {
+      "f": "setValue deps/three.js:10806",
+      "msPerDraw": 0.28
+     },
+     {
+      "f": "setMaterial deps/three.js:13113",
+      "msPerDraw": 0.247
+     },
+     {
+      "f": "sort deps/three.js:11972",
+      "msPerDraw": 0.228
+     }
+    ],
+    "inclusive": [
+     {
+      "f": "draw src/render/viewer.ts:1343",
+      "msPerDraw": 30.245
+     },
+     {
+      "f": "WebGLRenderer.render deps/three.js:16153",
+      "msPerDraw": 27.933
+     },
+     {
+      "f": "renderScene deps/three.js:16271",
+      "msPerDraw": 25.497
+     },
+     {
+      "f": "renderObject deps/three.js:16356",
+      "msPerDraw": 25.272
+     },
+     {
+      "f": "renderObjects deps/three.js:16345",
+      "msPerDraw": 25.272
+     },
+     {
+      "f": "Viewer.renderer.renderBufferDirect src/render/viewer.ts:655",
+      "msPerDraw": 24.169
+     },
+     {
+      "f": "WebGLRenderer.renderBufferDirect deps/three.js:15996",
+      "msPerDraw": 23.614
+     },
+     {
+      "f": "drawLoop",
+      "msPerDraw": 20.624
+     },
+     {
+      "f": "setProgram deps/three.js:16459",
+      "msPerDraw": 19.865
+     },
+     {
+      "f": "upload deps/three.js:10814",
+      "msPerDraw": 9.966
+     },
+     {
+      "f": "onAnimationFrame deps/three.js:7707",
+      "msPerDraw": 9.681
+     },
+     {
+      "f": "(anon) src/render/viewer.ts:726",
+      "msPerDraw": 9.672
+     },
+     {
+      "f": "getProgram deps/three.js:16372",
+      "msPerDraw": 6.629
+     },
+     {
+      "f": "getParameters deps/three.js:11500",
+      "msPerDraw": 5.072
+     },
+     {
+      "f": "setValueV3fArray deps/three.js:10614",
+      "msPerDraw": 3.568
+     },
+     {
+      "f": "uniform3fv",
+      "msPerDraw": 3.531
+     },
+     {
+      "f": "setValueV1fArray deps/three.js:10607",
+      "msPerDraw": 2.057
+     },
+     {
+      "f": "setValueV4fArray deps/three.js:10618",
+      "msPerDraw": 1.957
+     },
+     {
+      "f": "setup deps/three.js:8606",
+      "msPerDraw": 1.916
+     },
+     {
+      "f": "uniform4fv",
+      "msPerDraw": 1.78
+     },
+     {
+      "f": "projectObject deps/three.js:16227",
+      "msPerDraw": 1.595
+     },
+     {
+      "f": "drawSway src/render/viewer.ts:455",
+      "msPerDraw": 1.469
+     },
+     {
+      "f": "uniform1fv",
+      "msPerDraw": 1.154
+     },
+     {
+      "f": "setValue deps/three.js:10806",
+      "msPerDraw": 1.003
+     },
+     {
+      "f": "update src/render/roam.ts:99",
+      "msPerDraw": 0.768
+     },
+     {
+      "f": "update deps/three.js:10171",
+      "msPerDraw": 0.759
+     },
+     {
+      "f": "setValueM4 deps/three.js:10411",
+      "msPerDraw": 0.75
+     },
+     {
+      "f": "seqWithValue deps/three.js:10820",
+      "msPerDraw": 0.743
+     },
+     {
+      "f": "getUniformList deps/three.js:16433",
+      "msPerDraw": 0.743
+     },
+     {
+      "f": "updateMatrixWorld deps/three.js:4562",
+      "msPerDraw": 0.737
+     },
+     {
+      "f": "needsUpdate deps/three.js:8671",
+      "msPerDraw": 0.724
+     },
+     {
+      "f": "bindVertexArrayObject deps/three.js:8625",
+      "msPerDraw": 0.65
+     },
+     {
+      "f": "bindVertexArray",
+      "msPerDraw": 0.633
+     },
+     {
+      "f": "refreshMaterialUniforms deps/three.js:15202",
+      "msPerDraw": 0.591
+     },
+     {
+      "f": "refreshUniformsCommon deps/three.js:15233",
+      "msPerDraw": 0.481
+     },
+     {
+      "f": "multiplyMatrices deps/three.js:3741",
+      "msPerDraw": 0.464
+     },
+     {
+      "f": "traverse deps/three.js:4540",
+      "msPerDraw": 0.437
+     },
+     {
+      "f": "setValueV1f deps/three.js:10325",
+      "msPerDraw": 0.417
+     },
+     {
+      "f": "C.<computed>",
+      "msPerDraw": 0.41
+     },
+     {
+      "f": "sort deps/three.js:11972",
+      "msPerDraw": 0.407
+     }
+    ],
+    "gcMsPerDraw": 0.126
+   },
+   "editProfiles": {
+    "water colour": {
+     "draws": 1,
+     "self": [
+      {
+       "f": "addSrc src/scene/lightout.ts:895",
+       "msPerDraw": 39.916
+      },
+      {
+       "f": "getParameters deps/three.js:11500",
+       "msPerDraw": 32.742
+      },
+      {
+       "f": "bandsAt src/scene/lightout.ts:928",
+       "msPerDraw": 12.427
+      },
+      {
+       "f": "upload deps/three.js:10814",
+       "msPerDraw": 10.951
+      },
+      {
+       "f": "WebGLRenderer.renderBufferDirect deps/three.js:15996",
+       "msPerDraw": 10.025
+      },
+      {
+       "f": "setValueV1fArray deps/three.js:10607",
+       "msPerDraw": 9.783
+      },
+      {
+       "f": "renderObject deps/three.js:16356",
+       "msPerDraw": 8.149
+      },
+      {
+       "f": "seqWithValue deps/three.js:10820",
+       "msPerDraw": 7.382
+      },
+      {
+       "f": "setValueV1f deps/three.js:10325",
+       "msPerDraw": 6.956
+      },
+      {
+       "f": "setProgram deps/three.js:16459",
+       "msPerDraw": 6.828
+      },
+      {
+       "f": "needsUpdate deps/three.js:8671",
+       "msPerDraw": 6.574
+      },
+      {
+       "f": "bindVertexArray",
+       "msPerDraw": 5.817
+      },
+      {
+       "f": "getProgramCacheKey deps/three.js:11709",
+       "msPerDraw": 5.768
+      },
+      {
+       "f": "getObjectByProperty deps/three.js:4507",
+       "msPerDraw": 5.517
+      },
+      {
+       "f": "getProgram deps/three.js:16372",
+       "msPerDraw": 5.304
+      },
+      {
+       "f": "fromBufferAttribute deps/three.js:2872",
+       "msPerDraw": 5.192
+      },
+      {
+       "f": "traverse deps/three.js:4540",
+       "msPerDraw": 4.798
+      },
+      {
+       "f": "multiplyMatrices deps/three.js:3741",
+       "msPerDraw": 4.73
+      },
+      {
+       "f": "projectObject deps/three.js:16227",
+       "msPerDraw": 4.7
+      },
+      {
+       "f": "drawElements",
+       "msPerDraw": 4.657
+      },
+      {
+       "f": "refreshUniformsCommon deps/three.js:15233",
+       "msPerDraw": 4.455
+      },
+      {
+       "f": "uniform1fv",
+       "msPerDraw": 4.423
+      },
+      {
+       "f": "updateMatrixWorld deps/three.js:4562",
+       "msPerDraw": 4.122
+      },
+      {
+       "f": "uniformMatrix4fv",
+       "msPerDraw": 4.007
+      },
+      {
+       "f": "smooth src/scene/lightout.ts:842",
+       "msPerDraw": 3.906
+      },
+      {
+       "f": "draw src/render/viewer.ts:1343",
+       "msPerDraw": 3.487
+      },
+      {
+       "f": "mesh.onBeforeRender src/render/swim.ts:42",
+       "msPerDraw": 3.473
+      },
+      {
+       "f": "uniform4fv",
+       "msPerDraw": 3.334
+      },
+      {
+       "f": "closestPointToPoint deps/three.js:4909",
+       "msPerDraw": 3.044
+      },
+      {
+       "f": "sort deps/three.js:11972",
+       "msPerDraw": 2.959
+      }
+     ],
+     "inclusive": [
+      {
+       "f": "draw src/render/viewer.ts:1343",
+       "msPerDraw": 296.598
+      },
+      {
+       "f": "WebGLRenderer.render deps/three.js:16153",
+       "msPerDraw": 202.761
+      },
+      {
+       "f": "renderScene deps/three.js:16271",
+       "msPerDraw": 184.422
+      },
+      {
+       "f": "renderObject deps/three.js:16356",
+       "msPerDraw": 181.512
+      },
+      {
+       "f": "renderObjects deps/three.js:16345",
+       "msPerDraw": 181.512
+      },
+      {
+       "f": "(anon) src/render/viewer.ts:726",
+       "msPerDraw": 172.286
+      },
+      {
+       "f": "onAnimationFrame deps/three.js:7707",
+       "msPerDraw": 172.286
+      },
+      {
+       "f": "Viewer.renderer.renderBufferDirect src/render/viewer.ts:655",
+       "msPerDraw": 164.57
+      },
+      {
+       "f": "WebGLRenderer.renderBufferDirect deps/three.js:15996",
+       "msPerDraw": 163.45
+      },
+      {
+       "f": "(anon)",
+       "msPerDraw": 153.528
+      },
+      {
+       "f": "setProgram deps/three.js:16459",
+       "msPerDraw": 126.221
+      },
+      {
+       "f": "drawGoverned src/render/viewer.ts:275",
+       "msPerDraw": 68.155
+      },
+      {
+       "f": "setLightUniforms src/render/lighting.ts:383",
+       "msPerDraw": 61.379
+      },
+      {
+       "f": "lightOut src/scene/lightout.ts:1078",
+       "msPerDraw": 58.096
+      },
+      {
+       "f": "(anon) src/scene/lightout.ts:1165",
+       "msPerDraw": 58.096
+      },
+      {
+       "f": "lightOutCached src/scene/lightout.ts:1162",
+       "msPerDraw": 58.096
+      },
+      {
+       "f": "bandsAt src/scene/lightout.ts:928",
+       "msPerDraw": 56.789
+      },
+      {
+       "f": "getProgram deps/three.js:16372",
+       "msPerDraw": 50.531
+      },
+      {
+       "f": "upload deps/three.js:10814",
+       "msPerDraw": 45.374
+      },
+      {
+       "f": "addSrc src/scene/lightout.ts:895",
+       "msPerDraw": 39.916
+      },
+      {
+       "f": "getParameters deps/three.js:11500",
+       "msPerDraw": 35.109
+      },
+      {
+       "f": "drawSway src/render/viewer.ts:455",
+       "msPerDraw": 32.493
+      },
+      {
+       "f": "update src/scene/store.ts:282",
+       "msPerDraw": 24.475
+      },
+      {
+       "f": "editTank src/scene/store.ts:148",
+       "msPerDraw": 24.475
+      },
+      {
+       "f": "ed src/render/incrementalCheck.ts:8",
+       "msPerDraw": 24.475
+      },
+      {
+       "f": "(anon) src/render/incrementalCheck.ts:62",
+       "msPerDraw": 24.475
+      },
+      {
+       "f": "keepEpiphytesSeated src/scene/items.ts:4122",
+       "msPerDraw": 19.816
+      },
+      {
+       "f": "seatEpiphytes src/render/epiphytes.ts:129",
+       "msPerDraw": 19.179
+      },
+      {
+       "f": "setup deps/three.js:8606",
+       "msPerDraw": 15.904
+      },
+      {
+       "f": "setValueV1fArray deps/three.js:10607",
+       "msPerDraw": 14.206
+      },
+      {
+       "f": "nearestSurface src/render/epiphytes.ts:27",
+       "msPerDraw": 10.101
+      },
+      {
+       "f": "projectObject deps/three.js:16227",
+       "msPerDraw": 9.814
+      },
+      {
+       "f": "lightEnv src/scene/lightout.ts:984",
+       "msPerDraw": 8.416
+      },
+      {
+       "f": "getProgramCacheKey deps/three.js:11709",
+       "msPerDraw": 8.083
+      },
+      {
+       "f": "I deps/preact.js:67",
+       "msPerDraw": 7.966
+      },
+      {
+       "f": "H deps/preact.js:81",
+       "msPerDraw": 7.966
+      },
+      {
+       "f": "capPasses src/render/items.ts:1186",
+       "msPerDraw": 7.954
+      },
+      {
+       "f": "itemMesh src/render/items.ts:2018",
+       "msPerDraw": 7.954
+      },
+      {
+       "f": "hostMeshes src/render/epiphytes.ts:106",
+       "msPerDraw": 7.954
+      },
+      {
+       "f": "update src/render/roam.ts:99",
+       "msPerDraw": 7.932
+      }
+     ],
+     "gcMsPerDraw": 3.433
+    }
+   }
+  }
+ },
+ "prod": null,
+ "gpu": {
+  "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "timerQuery": true,
+  "buffer": [
+   420,
+   442
+  ],
+  "pixelRatio": 1
+ },
+ "seconds": 121
+}

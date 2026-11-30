@@ -72,7 +72,7 @@ TL = typical adult total length in the aquarium. Photos = Wikimedia Commons cate
 | serpae | 7cd2abef | approved 2026-11-28 | |
 | silverdollar | 7cd2abef | approved 2026-11-28 | proxy depth (M. hypsauchen) |
 | pictus | 7cd2abef | fix | barbels lost in the model; head end cut flat in top view. Try plan_extra barbels (cory recipe, PIPELINE step 7) |
-| snowflakemoray | 7cd2abef | fix | reads as a flat strip; stray fin flaps by the head (eel body plan needs its own path) |
+| snowflakemoray | 7cd2abef; R214 fix (method row 82) | approved 2026-11-28 ("Approve and push") after the R214 head fix | reads as a flat strip; stray fin flaps by the head (eel body plan needs its own path) |
 | picasso | - | sheet redo | rows 4/5 touch (panel_gap 2-3 still finds 4 panels): `sheet-queue.py <folder> --redo` |
 
 ## Next chat: start here (2026-11-28)

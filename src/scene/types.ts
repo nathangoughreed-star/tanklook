@@ -335,6 +335,8 @@ export interface Item {
   pitch: number;
   /** Lean sideways about its own length (roll), degrees, -180..180 (was -45..45 before 2026-10-12). */
   tilt: number;
+  /** R212: stones laid as one rock pile share this id (scene/rockPile.ts). Absent = a lone piece. */
+  pile?: number;
   /** mm: the length of a stone, wood or cave, the height of a plant, the width of a carpet patch. */
   size: number;
   /** Plants that grow as several stems or crowns (isClump): the circle they start in, mm, and how many. Absent = the

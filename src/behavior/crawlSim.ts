@@ -3,15 +3,17 @@
 // reattach, pause), turns by swinging round on the spot, no tail wag while attached, mouth working while it grazes. A longer trip, or a surface it
 // cannot walk to, lets go: it swims a few strokes in a straight line (kept clear of things) and reattaches on the target surface.
 // Output is a ClingPose (position + quaternion), as scene/clingSim.ts, so render/cling.ts drives it unchanged; extra fields carry the mouth.
+// S4: what it does next comes from the mind (mind.ts): graze, rest on the glass or a cave ceiling, explore, go home (an owned cave), clamp down when startled.
 // Plain numbers, no three.js, runs in node.
 import type { ClingSpec } from '../scene/clingSim';
 import { MoveClock } from './clock';
 import type { AffordanceMap, Place } from './affordance';
 import type { V3 } from './shapes';
 import { BH_SPECIES, type BhSpecies } from './species';
+import { Colony, Mind, pickIndex, type Behavior, type ColonyEntry } from './mind';
 
 export interface CrawlPose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; /** mouth working 0..1 (shader uBreath) */ breath: number }
-export interface CrawlSim { step(dt: number): void; pose(id: number): CrawlPose | null; reset(ids?: number[]): void; act(id: number): string }
+export interface CrawlSim { step(dt: number): void; pose(id: number): CrawlPose | null; reset(ids?: number[]): void; act(id: number): string; startle(x: number, y: number, z: number, r?: number): void; mind(id: number): Mind | null }
 
 function mulberry(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -29,15 +31,16 @@ function quat(o: CrawlPose, a: V3, b: V3, c: V3) {
 }
 
 type Mode = 'crawl' | 'graze' | 'rest' | 'swim';
-interface Goal { p: V3; n: V3; kind: 'graze' | 'ceil' | 'glass'; place: Place | null; food: number }
+interface Goal { p: V3; n: V3; kind: 'graze' | 'ceil' | 'glass'; place: Place | null; food: number; act: Behavior; rest: [number, number] | null }
 interface Agent {
-  spec: ClingSpec & { kind?: string }; sp: BhSpecies; rnd: () => number; clock: MoveClock;
+  spec: ClingSpec & { kind?: string }; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; mt: number; fast: number; trip: number; fails: number;
   p: V3; n: V3; f: V3; off: number; len: number;
   mode: Mode; goal: Goal; t: number; stuck: number; best: number; mouth: number; swimT: number;
 }
 
-export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: AffordanceMap, seed: number): CrawlSim {
+export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): CrawlSim {
   const env = map.env, poses: CrawlPose[] = [], agents: Agent[] = [], byId = new Map<number, number>(), g: V3 = [0, 0, 0], waterTop = env.waterTop;
+const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, fish); }, clm = (p: Place, fish: number) => { if (p.owner !== fish) map.claim(p, fish); }; // an owned home is never released (held for good) nor counted as a user
   /** Distance to the nearest surface it can stand on (glass, floor, rock, wood, cave shell), its normal into the water, and whether that is the water line. */
   const sd = (p: V3, out: V3): number => {
     const c = env.clearance(p[0], p[1], p[2], g, 80), h = map.hardDist(p[0], p[1], p[2]);
@@ -55,43 +58,62 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
       if (d >= bd || d < a.len * 0.5) continue;
       let ok = true;
       for (let u = 0.1; u < 0.95 && ok; u += 0.1) if (map.hardDist(a.p[0] + (f.p[0] - a.p[0]) * u, a.p[1] + (f.p[1] - a.p[1]) * u, a.p[2] + (f.p[2] - a.p[2]) * u) < a.off) ok = false;
-      if (ok) { bd = d; best = { p: f.p, n: f.n, kind: 'graze', place: null, food: f.id }; }
+      if (ok) { bd = d; best = { p: f.p, n: f.n, kind: 'graze', place: null, food: f.id, act: 'forage', rest: null }; }
     }
     return best;
   }
+  const dist3 = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const inRange = (a: Agent, p: V3) => !a.home || dist3(p, a.home.p) <= (a.sp.mind.home.range ?? 99) * a.len;
+  /** The ceiling of a cave: from the place point up to the first hard surface. */
+  function ceilingOf(q: Place, act: Behavior, rest: [number, number] | null): Goal {
+    for (let y = q.p[1]; y < q.p[1] + 140; y += 2) if (map.hardDist(q.p[0], y, q.p[2]) <= 0.5) return { p: [q.p[0], y, q.p[2]], n: [0, -1, 0], kind: 'ceil', place: q, food: -1, act, rest };
+    return { p: q.p, n: [0, 1, 0], kind: 'ceil', place: q, food: -1, act, rest };
+  }
+  /** The mind picks WHAT; this turns it into a surface to go to. */
   function pickGoal(a: Agent): Goal {
-    const grazes = map.food.filter(f => f.kind === 'graze' && f.amount > 0.25 && Math.hypot(f.p[0] - a.p[0], f.p[1] - a.p[1], f.p[2] - a.p[2]) > a.len * 0.6);
-    const caves = map.places.filter(q => q.tag === 'cave-in' && q.users < q.capacity), glass = map.places.filter(q => q.tag === 'glass' && q.p[1] < 0.7 * waterTop && q.users < q.capacity);
-    const w = [grazes.length ? 6 : 0, caves.length ? 1.2 : 0, glass.length ? 1.5 : 0], tot = w[0] + w[1] + w[2];
-    if (tot <= 0) return { p: [a.p[0], a.p[1], a.p[2]], n: a.n, kind: 'graze', place: null, food: -1 };
-    let r = a.rnd() * tot;
-    const near = <T extends { p: V3 }>(list: T[]): T => {
-      const ws = list.map(q => 1 / (1 + Math.hypot(q.p[0] - a.p[0], q.p[1] - a.p[1], q.p[2] - a.p[2]) / 300)), sum = ws.reduce((s, v) => s + v, 0);
-      let x = a.rnd() * sum, k = 0; while (k < ws.length - 1 && (x -= ws[k]) > 0) k++; return list[k];
-    };
-    if ((r -= w[0]) <= 0) { // what to graze: wood and rock a little more than glass, then the nearest patch of that kind (glass has far more patches, so a plain pick would live on the pane)
+    const mm = a.sp.mind, here = (q: { p: V3 }) => dist3(q.p, a.p);
+    const grazes = map.food.filter(f => f.kind === 'graze' && f.amount > 0.25 && Math.hypot(f.p[0] - a.p[0], f.p[1] - a.p[1], f.p[2] - a.p[2]) > a.len * 0.6 && inRange(a, f.p));
+    const caves = map.places.filter(q => q.tag === 'cave-in' && q.users < q.capacity && (q.owner == null || q.owner === a.spec.id)), glass = map.places.filter(q => q.tag === 'glass' && q.p[1] < 0.7 * waterTop && q.users < q.capacity && inRange(a, q.p));
+    const b = a.mind.choose({ rest: caves.length || glass.length ? 1 : 0, forage: grazes.length ? 1 : 0, explore: grazes.length ? 1 : 0, hide: caves.length ? 1 : 0, home: a.home ? 1 : 0 });
+    const near = <T extends { p: V3 }>(list: T[]): T => list[pickIndex(list.map(q => 1 / (1 + here(q) / 300)), a.rnd)];
+    // what to graze: wood and rock a little more than glass, then the nearest patch of that kind (glass has far more patches, so a plain pick would live on the pane)
+    const grazeGoal = (rest: [number, number] | null, act: Behavior): Goal => {
       const kinds = (['wood', 'rock', 'glass'] as const).map(k => ({ k, list: grazes.filter(f => f.surf === k), w: k === 'wood' ? 3 : k === 'rock' ? 2.5 : 1.5 })).filter(q => q.list.length);
       let x = a.rnd() * kinds.reduce((s2, q) => s2 + q.w, 0), pick = kinds[kinds.length - 1]; for (const q of kinds) { if ((x -= q.w) <= 0) { pick = q; break; } }
-      const f = near(pick.list); return { p: f.p, n: f.n, kind: 'graze', place: null, food: f.id };
+      const f = near(pick.list); return { p: f.p, n: f.n, kind: 'graze', place: null, food: f.id, act, rest };
+    };
+    if ((b === 'forage' || b === 'explore') && grazes.length) return b === 'forage' ? grazeGoal(mm.forage.time, 'forage') : grazeGoal([3, 8], 'explore');
+    if ((b === 'home' || b === 'hide') && (a.home || caves.length)) { const q = a.home && (b === 'home' || a.rnd() < 0.7) ? a.home : near(caves); clm(q, a.spec.id); return ceilingOf(q, b, b === 'hide' ? mm.escape.freeze : null); }
+    if (b === 'rest' && (caves.length || glass.length)) {
+      const wc = a.home ? 0 : caves.length ? 1.2 : 0, wg = glass.length ? 1.5 : 0;
+      if (a.rnd() * (wc + wg) < wc) { const q = near(caves); clm(q, a.spec.id); return ceilingOf(q, 'rest', null); }
+      const q = near(glass); clm(q, a.spec.id); return { p: q.p, n: q.n, kind: 'glass', place: q, food: -1, act: 'rest', rest: null };
     }
-    if ((r -= w[1]) <= 0) { // a cave: cling to its ceiling
-      const q = near(caves); map.claim(q, a.spec.id);
-      for (let y = q.p[1]; y < q.p[1] + 140; y += 2) if (map.hardDist(q.p[0], y, q.p[2]) <= 0.5) return { p: [q.p[0], y, q.p[2]], n: [0, -1, 0], kind: 'ceil', place: q, food: -1 };
-      return { p: q.p, n: [0, 1, 0], kind: 'ceil', place: q, food: -1 };
-    }
-    const q = near(glass); map.claim(q, a.spec.id);
-    return { p: q.p, n: q.n, kind: 'glass', place: q, food: -1 };
+    if (grazes.length) return grazeGoal(mm.forage.time, 'forage');
+    return { p: [a.p[0], a.p[1], a.p[2]], n: a.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: [4, 8] };
   }
 
   for (const spec of specs) {
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
-    const rnd = mulberry(seed * 4099 + spec.id * 8191), h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1 }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0, swimT: 0 };
+    const rnd = mulberry(seed * 4099 + spec.id * 8191), h = spec.home, ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: 0, beh: 'rest', resting: false, len: spec.len };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: null }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0, swimT: 0, mind: new Mind(sp.mind, rnd, 1), ce, home: null, mt: 0, fast: 0, trip: 0, fails: 0 };
+    if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
+      const c = map.places.filter(q => q.tag === 'cave-in' && (q.owner == null || q.owner === spec.id)).sort((p2, q2) => dist3(p2.p, [h.x, h.y, h.z]) - dist3(q2.p, [h.x, h.y, h.z]))[0];
+      if (c && map.claim(c, spec.id, true)) a.home = c;
+    }
+    colony.set(ce); colony.onStartle(spec.id, (x, y, z) => react(a, x, y, z));
     a.goal = pickGoal(a); a.mode = 'crawl';
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, qx: 0, qy: 0, qz: 0, qw: 1, breath: 0 });
   }
 
+  /** Never outside the glass: a swim leg could cross a wall (the new rock pile sits near the right glass) and the fish then grazed in mid-air outside the tank. */
+  const keepInside = (a: Agent) => {
+    const m = a.off * 0.8;
+    a.p[0] = Math.min(env.max[0] - m, Math.max(m, a.p[0]));
+    a.p[2] = Math.min(-m, Math.max(env.min[2] + m, a.p[2]));
+    if (a.p[1] > waterTop - a.off) a.p[1] = waterTop - a.off;
+  };
   /** Make the body lie in the tangent plane of the surface under it: project p onto the shell at `off`, keep the heading square to the normal. */
   function reattach(a: Agent, k = 1) {
     for (let it = 0; it < 3; it++) {
@@ -99,7 +121,7 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
       if (d > 60) break;
       a.p = [a.p[0] + tmp[0] * (a.off - d) * 0.8 * k, a.p[1] + tmp[1] * (a.off - d) * 0.8 * k, a.p[2] + tmp[2] * (a.off - d) * 0.8 * k];
     }
-    if (a.p[1] > waterTop - a.off) a.p[1] = waterTop - a.off;
+    keepInside(a);
     const d = sd(a.p, tmp);
     if (d < 60) a.n = nlerp(a.n, [tmp[0], tmp[1], tmp[2]], 0.5 * k + 0.2);
     // heading square to the normal
@@ -124,11 +146,36 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
   }
   agents.forEach((a, i) => write(a, i));
 
+  /** A fright: it clamps down where it is (stops, flat to the surface, mouth still); a pleco near its cave may bolt home in quick steps instead. */
+  function react(a: Agent, sx: number, sy: number, sz: number) {
+    const esc = a.sp.mind.escape, m = a.mind;
+    if (m.since < 1.5) return;
+    m.frighten(0.7); m.cur = 'hide'; m.count.hide++; m.age = 0;
+    const fr: [number, number] = [esc.freeze[0] * (1.3 - 0.6 * m.p.boldness), esc.freeze[1] * (1.3 - 0.6 * m.p.boldness)];
+    if (a.goal.place) rel(a.goal.place, a.spec.id);
+    const home = a.home && dist3(a.home.p, a.p) < 9 * a.len && m.p.boldness < 0.7 && a.rnd() < 0.6 ? a.home : null;
+    if (home) { clm(home, a.spec.id); a.goal = ceilingOf(home, 'hide', fr); a.mode = 'crawl'; a.fast = 6; a.best = 1e9; a.stuck = 0; }
+    else { a.goal = { p: [a.p[0], a.p[1], a.p[2]], n: a.n, kind: 'graze', place: null, food: -1, act: 'hide', rest: fr }; a.mode = 'rest'; a.t = fr[0] + (fr[1] - fr[0]) * a.rnd(); }
+    a.clock.still(); void sx; void sy; void sz;
+  }
+
+  /** Cannot reach where it wanted: stick to the nearest surface right here and graze a while, then choose afresh. */
+  function giveUp(a: Agent) {
+    a.trip = 0; a.fails = 0; a.swimT = 0; a.best = 1e9; a.stuck = 0;
+    for (let it = 0; it < 6; it++) { const d = sd(a.p, tmp); if (d > a.off * 1.2 || d < a.off * 0.8) { a.p = [a.p[0] + tmp[0] * (a.off - d) * 0.8, a.p[1] + tmp[1] * (a.off - d) * 0.8, a.p[2] + tmp[2] * (a.off - d) * 0.8]; } }
+    sd(a.p, tmp); a.n = norm([tmp[0], tmp[1], tmp[2]]); reattach(a);
+    a.goal = { p: [a.p[0], a.p[1], a.p[2]], n: a.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: [4, 8] }; a.mode = 'graze'; a.t = 4 + 4 * a.rnd(); a.clock.still();
+  }
+
   function stepAgent(a: Agent, dt: number) {
     const sp = a.sp, c = a.clock.step(dt);
+    if ((a.mt += dt) >= 0.5) { a.mind.tick(a.mt, a.goal.act, 0, a.mode === 'rest' && a.goal.kind === 'ceil' ? 0.9 : 0.2); a.mt = 0; }
+    a.ce.x = a.p[0]; a.ce.y = a.p[1]; a.ce.z = a.p[2]; a.ce.beh = a.goal.act; a.ce.resting = a.mode === 'rest';
+    if (a.fast > 0) a.fast -= dt;
     if (a.mode === 'rest') {
       a.mouth = lerp(a.mouth, 0, dt * 3); a.t -= dt;
-      if (a.t <= 0) { if (a.goal.place) map.release(a.goal.place, a.spec.id); a.goal = pickGoal(a); a.mode = 'crawl'; a.best = 1e9; a.stuck = 0; }
+      if (a.t <= 0 && a.goal.act === 'hide' && a.mind.d.security < 0.35 && a.mind.age < 40) a.t = 1.5; // clamped down until it feels safe again
+      if (a.t <= 0) { if (a.goal.place) rel(a.goal.place, a.spec.id); a.goal = pickGoal(a); a.mode = 'crawl'; a.best = 1e9; a.stuck = 0; }
       return;
     }
     if (a.mode === 'graze') {
@@ -143,7 +190,7 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
       // let go: a straight run at the goal surface, kept clear of what is in between, then reattach
       a.mouth = lerp(a.mouth, 0, dt * 4);
       // a swim is a short hop, never a cruise: after a few seconds it settles on the nearest surface it can reach in a straight line
-      if ((a.swimT += dt) > 5) { a.swimT = 0; a.goal = nearestClear(a) ?? pickGoal(a); }
+      if ((a.swimT += dt) > 5) { a.swimT = 0; if (++a.fails >= 1) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); }
       const to: V3 = [a.goal.p[0] + a.goal.n[0] * a.off * 2, a.goal.p[1] + a.goal.n[1] * a.off * 2, a.goal.p[2] + a.goal.n[2] * a.off * 2];
       const d: V3 = [to[0] - a.p[0], to[1] - a.p[1], to[2] - a.p[2]], dist = Math.hypot(d[0], d[1], d[2]);
       if (dist < a.len * 0.4) { a.p = to; a.swimT = 0; reattach(a); a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); return; }
@@ -152,15 +199,22 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
       a.p = [a.p[0] + a.f[0] * sp2 * dt, a.p[1] + a.f[1] * sp2 * dt, a.p[2] + a.f[2] * sp2 * dt];
       const cl = sd(a.p, tmp); if (cl < a.len * 0.35 && dist > a.len) { a.p = [a.p[0] + tmp[0] * (a.len * 0.35 - cl) * 0.5, a.p[1] + tmp[1] * (a.len * 0.35 - cl) * 0.5, a.p[2] + tmp[2] * (a.len * 0.35 - cl) * 0.5]; }
       a.n = nlerp(a.n, [0, 1, 0], dt * 3); const hn = dot(a.f, a.n); a.f = norm([a.f[0] - a.n[0] * hn, a.f[1] - a.n[1] * hn, a.f[2] - a.n[2] * hn]);
-      if (a.p[1] > waterTop - a.off) a.p[1] = waterTop - a.off;
+      keepInside(a);
       return;
     }
+    // a goal on another kind of surface (a cave ceiling from the pane) is not crawled to: after a few seconds of walking, let go and swim there
+    if (a.trip > 10 && dot(a.n, a.goal.n) < 0.5 && dist3(a.p, a.goal.p) > a.len * 3) { a.mode = 'swim'; a.swimT = 0; a.trip = 0; a.best = 1e9; a.stuck = 0; return; }
+    // a trip that takes too long (a surface it cannot walk to, 6 inches away round a corner) is given up: pick another; twice in a row, cling to the nearest surface where it is
+    if ((a.trip += dt) > 15) { a.trip = 0; if (++a.fails >= 2) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); a.best = 1e9; a.stuck = 0; }
     // crawl to the goal in steps: a burst slides, a pause grazes
     a.mouth = lerp(a.mouth, c.phase === 'pause' ? 0.8 : 0.2, dt * 6);
-    const to: V3 = a.goal.p, left = walk(a, to, c.phase === 'burst' ? sp.speedBL * a.len * a.clock.peak : 0, dt, 2.2);
-    if (left < a.len * 0.35) {
-      a.mode = a.goal.kind === 'ceil' || a.goal.kind === 'glass' ? (a.rnd() < 0.5 ? 'rest' : 'graze') : 'graze';
-      a.t = a.mode === 'rest' ? 30 + 90 * a.rnd() : 8 + 14 * a.rnd(); a.clock.still(); return;
+    // a grazing fish aims its MOUTH at the patch, not its body centre: the centre stops half a body length short, so the snout tip is on the surface point
+    const gz = a.goal.kind === 'graze', to: V3 = gz ? [a.goal.p[0] - a.f[0] * a.len * 0.45, a.goal.p[1] - a.f[1] * a.len * 0.45, a.goal.p[2] - a.f[2] * a.len * 0.45] : a.goal.p, left = walk(a, to, (c.phase === 'burst' || a.fast > 0) ? sp.speedBL * a.len * a.clock.peak * (a.fast > 0 ? 3 : 1) : 0, dt, a.fast > 0 ? 4 : 2.2);
+    if (left < a.len * (gz ? 0.2 : 0.35)) {
+      a.trip = 0; a.fails = 0; const G = a.goal, resting = G.act === 'rest' || G.act === 'home' || G.act === 'hide';
+      a.mode = (G.kind === 'ceil' || G.kind === 'glass') && resting ? 'rest' : 'graze'; a.fast = 0;
+      const rr = G.rest ?? (a.mode === 'rest' ? [20, 70] as [number, number] : sp.mind.forage.time);
+      a.t = rr[0] + (rr[1] - rr[0]) * a.rnd(); a.clock.still(); return;
     }
     if (left < a.best - 6) { a.best = left; a.stuck = 0; } else if ((a.stuck += dt) > 5) { a.mode = 'swim'; a.swimT = 0; a.stuck = 0; a.best = 1e9; }
     if (left > a.len * 6 && c.phase === 'pause') a.clock.kick();
@@ -168,13 +222,15 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
 
   return {
     step(dt) { for (let i = 0; i < agents.length; i++) { stepAgent(agents[i], dt); write(agents[i], i); } },
+    mind: id => { const i = byId.get(id); return i == null ? null : agents[i].mind; },
+    startle(x, y, z, r = 380) { for (const a of agents) { const d = dist3(a.p, [x, y, z]); if (d <= r && a.rnd() < 1 - 0.6 * a.mind.p.boldness * (d / r)) react(a, x, y, z); } },
     pose: id => { const i = byId.get(id); return i == null ? null : poses[i]; },
-    act: id => { const i = byId.get(id); return i == null ? '' : agents[i].mode; },
+    act: id => { const i = byId.get(id); return i == null ? '' : agents[i].mode === 'rest' || agents[i].mode === 'graze' ? `${agents[i].mode}:${agents[i].goal.act}` : agents[i].mode; },
     reset(ids) {
       for (const [id, i] of byId) {
         if (ids && !ids.includes(id)) continue;
         const a = agents[i], h = a.spec.home; a.p = [h.x, h.y, h.z]; a.n = norm(h.n); a.f = norm(h.h); a.mode = 'crawl';
-        if (a.goal.place) map.release(a.goal.place, id);
+        if (a.goal.place) rel(a.goal.place, id);
         a.goal = pickGoal(a); write(a, i);
       }
     },

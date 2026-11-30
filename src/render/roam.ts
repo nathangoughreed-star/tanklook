@@ -2,11 +2,12 @@
 // field (render/swimField.ts) and puts each fish's pose on its mesh every frame. The placed spot is the truth: it is
 // remembered per mesh and put back whenever the motion is off (exports, picking, the setting off, Reset). Nothing here is saved.
 import * as THREE from 'three';
-import { swimFieldFor } from './swimWorld';
+import { swimFieldFor, type SwimWorld } from './swimWorld';
+import { hardFor } from './hardSurface';
 import { makeSwimSim } from '../scene/swimSim';
 import { bhActive, hiddenLayers } from '../behavior/params';
 import { makeMixedSim } from '../behavior/mixSim';
-import type { SwimmerSpec, SwimSim } from '../scene/swimTypes';
+import type { SwimField, SwimmerSpec, SwimSim } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
 import { getSpecies } from '../data/species';
 import { youngLengths } from '../data/growth';
@@ -30,6 +31,8 @@ function fanPecs(root: THREE.Object3D, amp: number, hz: number, t: number, id: n
   for (const p of ps) p.m.rotation.set(p.rx, p.side * (p.a + (amp > 0 ? amp * Math.sin(w + (p.side > 0 ? 0 : 0.5)) : 0)), 0, 'YXZ');
 }
 
+// GZ1: a habit fish's pecks use the exact rock / wood shapes (render/hardSurface.ts), built once per layout; until ready a peck uses the field as before.
+function attachHard(field: SwimField, world: SwimWorld) { field.hard = hardFor(world, f => { field.hard = f; }) ?? undefined; }
 export class Roam {
   private sim: SwimSim | null = null;
   private key = '';
@@ -41,7 +44,9 @@ export class Roam {
   /** Put every fish back at its placed spot at the next update, and start the roam afresh. */
   reset() { this.sim?.reset(); this.seed++; this.key = ''; }
   /** BR: an alarm at a point in the tank (mm): a click on open water. No-op until the sim exists. */
-  startle(x: number, y: number, z: number, radius?: number) { this.sim?.startle(x, y, z, radius); }
+  startle(x: number, y: number, z: number, radius?: number) { this.sim?.startle(x, y, z, radius); this.onStartle?.(x, y, z, radius); }
+  /** R208 S4: an alarm also goes to the surface crawler (render/cling.ts), which runs its own sim. */
+  onStartle: ((x: number, y: number, z: number, radius?: number) => void) | null = null;
   private zMid = 0; private xr: [number, number] = [0, 0]; private yr: [number, number] = [0, 0];
   /** BR: a click ray into the tank: the alarm goes off where the ray crosses the tank's middle depth (false when it misses the water). */
   startleRay(ray: THREE.Ray): boolean {
@@ -49,7 +54,7 @@ export class Roam {
     const t = (this.zMid - ray.origin.z) / ray.direction.z; if (t < 0) return false;
     const x = ray.origin.x + ray.direction.x * t, y = ray.origin.y + ray.direction.y * t;
     if (x < this.xr[0] || x > this.xr[1] || y < this.yr[0] || y > this.yr[1]) return false;
-    this.sim.startle(x, y, this.zMid); return true;
+    this.sim.startle(x, y, this.zMid); this.onStartle?.(x, y, this.zMid); return true;
   }
   /** BR2: what fish `id` is doing, for the tap label: the words, the sim's act code and, for a rush between a flagged pair, the verdict's sentence (`why`). Null before the sim runs or for an unknown fish. Computed on demand only. */
   actOf(id: number, meshes: THREE.Object3D[]): { act: number; text: string; why?: string; kind: string } | null {
@@ -82,7 +87,9 @@ export class Roam {
       const t0 = performance.now();
       // the outlets' current (scene/flow.ts): the field answers flow() too; still water without outlets
       const field = jets.length ? Object.assign(Object.create(wf.field) as typeof wf.field, { flow: (x: number, y: number, z: number, out: [number, number, number]) => flowAt(jets, x, y, z, out) }) : wf.field;
+      if (specs.some(sp => sp.habit && sp.habit.peck > 0)) attachHard(field, world);
       this.sim = bhActive() ? makeMixedSim(specs, field, this.seed, world) : makeSwimSim(specs, field, this.seed); this.key = key;
+      if (bhActive()) (window as unknown as { __bhSim?: unknown }).__bhSim = this.sim; // dev: the mixed sim, for minds and startle tests in the console
       if (!this.eventsOn) this.sim.setEvents(false);
       this.zMid = (wf.field.min[2] + wf.field.max[2]) / 2; this.xr = [wf.field.min[0], wf.field.max[0]]; this.yr = [wf.field.min[1], wf.field.waterTop];
       this.ms = performance.now() - t0;

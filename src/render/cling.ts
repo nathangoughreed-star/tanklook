@@ -23,6 +23,8 @@ export class Cling {
   private moved = new Set<THREE.Object3D>();
   private seed = 777;
   reset() { this.sim?.reset(); this.seed++; this.key = ''; }
+  /** R208 S4: an alarm at a point (mm) clamps the crawler down. */
+  startle(x: number, y: number, z: number, r?: number) { this.crawl?.startle(x, y, z, r); }
   update(meshes: THREE.Object3D[], dt: number, on: boolean, paused: boolean) {
     if (!on || !meshes.length) { this.home(); return; }
     const world = (meshes[0].userData.cling as ClingData).world, wf = swimFieldFor(world);

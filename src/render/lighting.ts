@@ -22,6 +22,7 @@ import { lightProduct } from '../data/gearCatalog';
 import { addProductLight } from './light3d';
 import { CAST, CAST_GLSL } from './castShadow';
 import { roomOf } from '../scene/roomlight';
+import { SHEEN_U, SHEEN_GLSL } from './sheen';
 import { AQ_MAX, LAMP_Y, LUXW, barZ, beamExp, emitters, ledBarDepth, lampHeight, mountOf, lightEnvCached, lightOutCached, renderBright, fixtureOf, techOf, tubeLayout, tubeOf, type Emitter, type LightEnv, type LightScene } from '../scene/lightout';
 // the fixture geometry lives with the light-output model now (lane K); re-exported so importers stay as they were
 export { AQ_MAX, LAMP_Y, emitters, fitSpots, lampHeight, type Emitter } from '../scene/lightout';
@@ -79,6 +80,15 @@ export function lightRGB(K: number, salt: boolean): [number, number, number] {
 
 /** Most half-planes the water is clipped to (a round tank's ring has 64). */
 const AQ_CLIP = 72;
+/**
+ * RR1 (fx roomlight, plan RR): in a photo the tank is the light source, so the room reads dimmer than the tank and the
+ * fixture's light spills onto the wall, the stand top and the floor. The spill leaves from the top `from` share of the tank box
+ * (the fixture and the bright water), so it lights the wall above the tank more than beside the stand. Room / stand / hood / gear-outside-the-water
+ * surfaces (uRoomMat) get `room` x the room level; the spill gets `spill` x (1 - adapt x room level) (the old curve:
+ * 0.9 x (1 - 0.75 x level), which left almost no spill in a lit room) and carries `reach` x as far. Uniform values only.
+ */
+export const RR_LIGHT = { room: 0.5, spill: 1.4, adapt: 0.45, reach: 1.25, from: 0.6 };
+
 /** Shared uniforms; set per viewport before each render because Tank A and Tank B have different fixtures. */
 export const LU = {
   uEm: { value: new Float32Array(AQ_MAX * 4) }, uEmN: { value: 0 }, uMode: { value: 0 },
@@ -203,12 +213,12 @@ void main() {
  * the front pane a faint diagonal reflection that drifts a little as the camera moves and grows toward grazing views.
  * Uniforms only (uFxLine, the shared water box): switching it never recompiles; one program for every pane.
  */
-export const LINE_MM = 0.9, MENISCUS_MM = 4, PANE_REFL = 0.018, PANE_FRESNEL = 0.025; // reflection halved (2026-11-12: a white veil)
+export const LINE_MM = 0.9, MENISCUS_MM = 4, PANE_REFL = 0.018, PANE_FRESNEL = 0.025, PANE_SHEEN = 5.0; // reflection halved (2026-11-12: a white veil)
 export function glassFx(m: THREE.MeshBasicMaterial) {
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uFxLine: FXU.uFxLine, uWater: LU.uWater, uCausK: LU.uCausK, uTankMax: LU.uTankMax });
+    Object.assign(sh.uniforms, SHEEN_U, { uFxSheen: FXU.uFxSheen, uFxLine: FXU.uFxLine, uWater: LU.uWater, uCausK: LU.uCausK, uTankMax: LU.uTankMax });
     sh.vertexShader = 'varying vec3 vGfP;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vGfP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    sh.fragmentShader = 'varying vec3 vGfP; uniform float uFxLine; uniform vec4 uWater, uCausK; uniform vec3 uTankMax;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>
+    sh.fragmentShader = 'varying vec3 vGfP; uniform sampler2D uSheenTex; uniform float uFxLine, uFxSheen; uniform vec4 uWater, uCausK; uniform vec3 uTankMax;\n' + SHEEN_GLSL + sh.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>
   if (uFxLine > 0.5) {
     vec3 n = normalize(cross(dFdx(vGfP), dFdy(vGfP))), v = normalize(cameraPosition - vGfP);
     float a = 0.0, rf = 0.0;
@@ -220,7 +230,8 @@ export function glassFx(m: THREE.MeshBasicMaterial) {
     if (front > 0.0) { // the room's reflection on the front pane: two soft diagonal streaks, plus Fresnel toward grazing
       float u = vGfP.x / max(uWater.x, 1.0) + 0.55 * vGfP.y / max(uTankMax.y, 1.0) - 0.15 * cameraPosition.x / max(uWater.x, 1.0);
       float r = 0.7 * exp(-pow((u - 0.55) / 0.16, 2.0)) + 0.5 * exp(-pow((u - 0.86) / 0.05, 2.0));
-      rf = front * (${PANE_REFL.toFixed(3)} * r + ${PANE_FRESNEL.toFixed(3)} * pow(1.0 - abs(dot(n, v)), 4.0));
+      if (uFxSheen > 0.5) r = aqSheen(n, v, vGfP / max(uTankMax, vec3(1.0))).r; // RR4: the shared room texture instead of the two fixed streaks
+      rf = front * (${PANE_REFL.toFixed(3)} * r * (uFxSheen > 0.5 ? ${PANE_SHEEN.toFixed(2)} : 1.0) + ${PANE_FRESNEL.toFixed(3)} * pow(1.0 - abs(dot(n, v)), 4.0));
     }
     float t = min(a + rf, 0.9); vec3 c = (vec3(0.9, 0.96, 1.0) * a + vec3(1.0, 0.985, 0.96) * rf) / max(a + rf, 1e-4);
     float A = t + gl_FragColor.a * (1.0 - t);
@@ -266,14 +277,15 @@ export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams 
   LU.uMapOn.value = on && beams ? 1 : 0;
   if (on) { LU.uMapGain.value = beamGain(l); LU.uMapW.value = l.type === 'led' ? 4 / Math.max(emitters(T, l).length, 1) : 1; }
   const hgt = lampHeight(l, lid), up = on ? hgt : 0;
-  LU.uRoomK.value = roomLevel(roomOf(l)); LU.uSpillR.value = spillReach(T) + up * 0.5;
+  const rr = on && FX.roomlight; // RR1: the tank is the light (no fixture: the room stays the only light)
+  LU.uRoomK.value = roomLevel(roomOf(l)) * (rr ? RR_LIGHT.room : 1); LU.uSpillR.value = (spillReach(T) + up * 0.5) * (rr ? RR_LIGHT.reach : 1);
   // spill leaves the tank box, extended up to the fixture: a raised light also lights the room over the rim
-  LU.uTankMin.value.set(0, 0, -T.D); LU.uTankMax.value.set(T.L, T.H + up, 0);
+  LU.uTankMin.value.set(0, rr ? T.H * RR_LIGHT.from : 0, -T.D); LU.uTankMax.value.set(T.L, T.H + up, 0); // RR1: the light leaves from the lit top of the tank, not its whole box (no even halo)
   // round, polygon and bowl tanks spill from an ellipse inscribed in that box, not the box itself (no square pool of light)
   LU.uTankRound.value = ['round', 'poly', 'bowl'].includes(shapeOf(T)) ? 1 : 0;
   // the spill shows most in a dark room (in a lit room the eye adapts and it barely registers); a raised fixture
   // throws more of its light past the tank (up to ~1.8x at 450 mm and above)
-  const spill = 0.9 * (1 - 0.75 * roomLevel(roomOf(l))) * (1 + 0.8 * clamp((up - LAMP_Y) / 400, 0, 1));
+  const spill = (rr ? RR_LIGHT.spill * (1 - RR_LIGHT.adapt * roomLevel(roomOf(l))) : 0.9 * (1 - 0.75 * roomLevel(roomOf(l)))) * (1 + 0.8 * clamp((up - LAMP_Y) / 400, 0, 1));
   if (on) LU.uSpill.value.setRGB(...lightRGB(l.kelvin, !!S?.water.salt)).multiplyScalar(spill * bright); else LU.uSpill.value.setRGB(0, 0, 0); // no fixture: no light leaves the tank
   if (!on) return;
   const E = emitters(T, l, hgt), m = beamExp(l), gain = beamGain(l), ref: LightSettings = { ...l, spacing: 0, cone: 52 };
@@ -308,7 +320,7 @@ const AQ_VERT = 'varying vec3 vAqP; varying vec3 vAqN;';
 const AQ_FRAG = `
 uniform vec4 uEm[${AQ_MAX}]; uniform int uEmN; uniform float uMode, uAmb, uBright, uNorm, uBeamM, uRef, uCard, uSub, uFish, uPane; uniform vec3 uLCol;
 float aqSpec = 0.0;
-uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
+uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue, uFxRelief; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
 uniform float uKeyDir, uKeyAtt, uKeyComp, uKeySat; uniform vec4 uKeyK;
 uniform float uFishCap; uniform float uRoomMat, uRoomK, uSpillR, uTankRound, uAlgH; uniform vec3 uSpill, uTankMin, uTankMax; uniform vec4 uWater, uWTint; uniform vec3 uWCol; uniform float uPop, uFishCard, uFishRing;
 varying vec3 vAqP; varying vec3 vAqN;
@@ -583,10 +595,14 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
     Object.assign(shader.uniforms, SWIM);
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\n' + SWIM_DECL).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + SWIM_VERT);
   }
-  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\n' + AQ_FRAG + AQ_TONE_GLSL)
+  // hardscape relief (lane HS): a solid's lighting reads aqNn, the normal bent by the grit height field (items.ts gritN)
+  const relief = this.userData.solid && shader.fragmentShader.includes('gritK()');
+  const aqFrag = relief ? 'vec3 aqNn = vec3(0.0, 1.0, 0.0);\n' + AQ_FRAG.replaceAll('normalize(vAqN)', 'aqNn') : AQ_FRAG;
+  if (relief) shader.fragmentShader = shader.fragmentShader.replace('diffuseColor.rgb *= gritK();', 'diffuseColor.rgb *= gritK();\n  aqNn = normalize(vAqN); if (uFxRelief > 0.5) aqNn = gritN(aqNn, vAqP);');
+  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\n' + aqFrag + AQ_TONE_GLSL)
     .replace('#include <opaque_fragment>', 'vec3 aqLt = aqLight();\n' +
       // caustics (plan VF5): the fixture's share of the light, redistributed into the focused net
-      'aqLt += max(aqLt - vec3(uAmb), 0.0) * aqCaus(normalize(vAqN));\n' +
+      'aqLt += max(aqLt - vec3(uAmb), 0.0) * aqCaus(' + (relief ? 'aqNn' : 'normalize(vAqN)') + ');\n' +
       // fish only (lane FA2): the light may dim a fish but never lift it past its painted colour (a gain above 1 plus the low shoulder flattened pale flanks toward white)
       'if (max(uFish, uFishCard) > 0.5 && uFishCap > 0.5) aqLt /= max(dot(aqLt, vec3(0.2126, 0.7152, 0.0722)), 1.0);\n' +
       '  outgoingLight *= aqLt;\n' + ALGAE_STEP +
@@ -629,6 +645,12 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
       '#include <opaque_fragment>')
     .replace('#include <map_fragment>', AQ_MAP)
     .replace('#include <colorspace_fragment>', AQ_TONE + '#include <colorspace_fragment>');
+  // shine (plan RR4, fx sheen): only programs of glossy room materials carry this (progKey 'x'); one texture read, Fresnel lifted
+  if (this.userData.gloss) {
+    Object.assign(shader.uniforms, SHEEN_U, { uGloss: { value: this.userData.gloss } });
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uSheenTex; uniform float uGloss, uFxSheen;\n' + SHEEN_GLSL)
+      .replace('outgoingLight *= aqLt;', 'outgoingLight *= aqLt;\n  if (uFxSheen > 0.5) { vec3 aqSn = normalize(vAqN), aqSv = normalize(cameraPosition - vAqP); outgoingLight += aqSheen(aqSn, aqSv, vAqP / max(uTankMax, vec3(1.0))) * (uGloss * uRoomK * (0.35 + 0.65 * pow(1.0 - abs(dot(aqSn, aqSv)), 3.0))); }');
+  }
   this.userData.post?.(shader); // the material's patch of the lit shader (custom substrate: its grains blended by a mask)
   // frosted film (build `bgMaterial`): with no scene lights, outgoingLight is only the light let through (transmission);
   // keep it aside, light the film's own white share like any surface, then add the transmitted light back unlit
@@ -671,7 +693,7 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
   }
 }
 // one cache key per material kind keeps one compiled program per kind
-const progKey = function (this: THREE.Material) { return 'aq' + (this.userData.card ? 'c' : '') + (this.userData.sub ? 's' : '') + (this.userData.room ? 'r' : '') + (this.userData.fish ? 'f' : '') + (this.userData.plain ? 'p' : '') + (this.userData.clear ? 'C' : '') + (this.userData.soft ? 'S' : '') + (this.userData.frost ? 'F' : '') + (this.userData.solid ? 'h' : '') + (this.userData.post ? 'b' + (this.userData.ng ?? '') : '') + (this.userData.fishCard ? 'k' + (this.userData.noRing ? 'R' : '') : '') + (this.userData.plantClip ? 'g' : '') + (this.userData.pane ? 'w' : '') + (this.userData.swim ? 'm' : '') + (this.userData.fin ? 'n' : '') + (this.userData.fake ? 'z' + this.userData.fake : ''); };
+const progKey = function (this: THREE.Material) { return 'aq' + (this.userData.card ? 'c' : '') + (this.userData.sub ? 's' : '') + (this.userData.room ? 'r' : '') + (this.userData.gloss ? 'x' : '') + (this.userData.fish ? 'f' : '') + (this.userData.plain ? 'p' : '') + (this.userData.clear ? 'C' : '') + (this.userData.soft ? 'S' : '') + (this.userData.frost ? 'F' : '') + (this.userData.solid ? 'h' : '') + (this.userData.post ? 'b' + (this.userData.ng ?? '') : '') + (this.userData.fishCard ? 'k' + (this.userData.noRing ? 'R' : '') : '') + (this.userData.plantClip ? 'g' : '') + (this.userData.pane ? 'w' : '') + (this.userData.swim ? 'm' : '') + (this.userData.fin ? 'n' : '') + (this.userData.fake ? 'z' + this.userData.fake : ''); };
 
 /** Light every opaque surface inside the tank (substrate, background, fish, plant); glass, rim, lines and the fixture stay unlit. */
 export function applyLighting(sc: THREE.Scene) {
@@ -680,7 +702,7 @@ export function applyLighting(sc: THREE.Scene) {
     if (!mesh.isMesh || o.userData.nolight) return;
     for (const m of ([] as THREE.Material[]).concat(mesh.material)) {
       if (!((m as THREE.MeshBasicMaterial).isMeshBasicMaterial || m.userData.frost) || (m.transparent && !m.userData.cached) || m.userData.aq) continue;
-      if (o.userData.room) m.userData.room = true;
+      if (o.userData.room) { m.userData.room = true; const g = o.userData.gloss ?? m.userData.gloss; if (g) m.userData.gloss = g; }
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
       m.userData.aq = true; m.userData.card = !!m.userData.cached && !m.userData.fish;
       m.onBeforeCompile = aqPatch; m.customProgramCacheKey = progKey; m.needsUpdate = true;

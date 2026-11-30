@@ -5,6 +5,7 @@
 // stay plain. A DataTexture (not a canvas) so it also builds under node and the USDZ exporter can copy it.
 import * as THREE from 'three';
 import type { TankSetup } from '../scene/types';
+import { FX } from './fx';
 
 type Finish = TankSetup['stand']['finish'];
 /** How a wood finish's grain looks: growth rings across the board, ring contrast, open pores (0-1), warmth of the dark lines. */
@@ -17,22 +18,24 @@ export const WOOD_LOOK: Partial<Record<Finish, WoodLook>> = { oak: { rings: 5, c
 const W = 1024, H = 256;
 export const GRAIN_U_MM = 960, GRAIN_V_MM = 240;
 
-const hash = (x: number, y: number, s: number) => { let h = (x * 374761393 + y * 668265263 + s * 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+export const hash = (x: number, y: number, s: number) => { let h = (x * 374761393 + y * 668265263 + s * 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 /** Value noise, periodic with period (px, py) cells over the unit square. */
-function noise(u: number, v: number, px: number, py: number, s: number) {
+export function noise(u: number, v: number, px: number, py: number, s: number) {
   const x = u * px, y = v * py, x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
   const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy), w = (i: number, j: number) => hash(((i % px) + px) % px, ((j % py) + py) % py, s);
   return (w(x0, y0) * (1 - sx) + w(x0 + 1, y0) * sx) * (1 - sy) + (w(x0, y0 + 1) * (1 - sx) + w(x0 + 1, y0 + 1) * sx) * sy;
 }
-const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const cache = new Map<string, THREE.DataTexture>();
 /** R96: a fine, low-contrast grain for laminates and stained veneers (most box-store stands), next to the open oak above. */
 const SOFT_LOOK: WoodLook = { rings: 7, contrast: 0.12, pores: 0.22, warm: 0.6 };
+/** RR3 (fx roomtex): the faint satin grain of black / white / painted stands (a barely-there brushed streak, no warm browning). */
+const SATIN_LOOK: WoodLook = { rings: 9, contrast: 0.07, pores: 0.12, warm: 0 };
 /** The finish's grain texture (shared), or null for a finish that is not wood. `userData.mean` = its mean linear brightness. */
-export function woodTexture(f: Finish, soft = false): THREE.DataTexture | null {
-  const look = soft ? SOFT_LOOK : WOOD_LOOK[f]; if (!look || (import.meta.env?.DEV && (globalThis as { __gbNoGrain?: boolean }).__gbNoGrain)) return null; // __gbNoGrain: dev-only A/B switch (scripts/wg1-shots.js)
-  const ck = soft ? f + '-soft' : f; let t = cache.get(ck); if (t) return t;
+export function woodTexture(f: Finish, soft: boolean | 'satin' = false): THREE.DataTexture | null {
+  const look = soft === 'satin' ? (FX.roomtex ? SATIN_LOOK : undefined) : soft ? SOFT_LOOK : WOOD_LOOK[f] ?? (FX.roomtex ? SATIN_LOOK : undefined); if (!look || (import.meta.env?.DEV && (globalThis as { __gbNoGrain?: boolean }).__gbNoGrain)) return null; // __gbNoGrain: dev-only A/B switch (scripts/wg1-shots.js)
+  const ck = soft === 'satin' || look === SATIN_LOOK ? 'satin' : soft ? f + '-soft' : f; let t = cache.get(ck); if (t) return t;
   const data = new Uint8Array(W * H * 4), tones = new Float32Array(W * H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const u = (x + 0.5) / W, v = (y + 0.5) / H;
@@ -58,7 +61,7 @@ export function woodTexture(f: Finish, soft = false): THREE.DataTexture | null {
 }
 
 /** What a stand piece's grain looks like: its direction, and a per-piece offset (own grain, a visible seam to its neighbour). */
-export interface Grain { finish: Finish; vertical?: boolean; seed: number; /** R96: the fine low-contrast grain of laminates and stained veneers */ soft?: boolean }
+export interface Grain { finish: Finish; vertical?: boolean; seed: number; /** R96: the fine low-contrast grain of laminates and stained veneers */ soft?: boolean | 'satin' }
 
 /** Per-vertex UVs for a solid, projected along the dominant normal axis (mm over the texture's size): the grain runs along
  *  the horizontal for a carcass, up the panel for a vertical piece; a top face runs along x. Non-indexed or box geometry. */

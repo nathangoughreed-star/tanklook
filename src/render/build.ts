@@ -1,5 +1,6 @@
 // Builds a three.js scene for one tank from scene data. Rebuilt on every content change (cheap at this scale);
 // textures and card materials are cached across rebuilds.
+import { settleOnHard } from './settleHard';
 import { swimPace } from '../scene/swimPace';
 import { BENTHIC, DIG, HABIT, HOVER, REST_PITCH, STYLE, digGrainK, gulpFor } from '../scene/fishBehavior';
 import { bedOf } from '../scene/substrateCheck';
@@ -19,11 +20,14 @@ import { blendOrder } from '../scene/blend';
 import { litterMeshes, type GroundAt } from './scatter';
 import { patchHighlight, patchMeshes, patchSel } from './brushmesh';
 import { applyGrainUV, woodTexture, type Grain } from './woodGrain';
+import { floorTexture, setWorldUV, wallTexture } from './roomTex';
 import { addProductStand, sheenQuad } from './standModel';
+import { GLOSS, glossOf } from './sheen';
 import { hoodOf } from '../data/hoods';
 import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
 import { FX } from './fx';
+import { roomContact } from './roomLight';
 import { glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
 import { snailAspect } from '../art/snails';
 import { fishTL, getSpecies, leafUp, needsWater, speciesOf, type Species } from '../data/species';
@@ -762,7 +766,7 @@ export function addHood(sc: THREE.Scene, S: TankSetup, T: Tank) {
       cols.push(shade.r * k, shade.g * k, shade.b * k);
     }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-    const hood = new THREE.Mesh(geo, basic(0xffffff, { vertexColors: true })); hood.userData.room = true; sc.add(hood);
+    const hood = new THREE.Mesh(geo, basic(0xffffff, { vertexColors: true })); hood.userData.room = true; hood.userData.gloss = glossOf(look?.sheen, GLOSS.hood); sc.add(hood);
   }
   // feeding hatch: a rectangle on the top, front-centre, following the dome
   const topY = (u: number) => {                             // height of the top curve at u (sampled Bezier)
@@ -980,9 +984,23 @@ function addFloor(sc: THREE.Scene, S: TankSetup, T: Tank) {
   if (!S.stand.show && !S.wall.show && !S.person.show) return;
   // 120 m across so zoomed all the way out (eye stepped back, lane V) its edge never shows; scaled, not resized,
   // because render/ar.ts finds the floor by its 8000 geometry width
-  const f = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), basic(0xb3aca1));
+  const fg = new THREE.PlaneGeometry(8000, 8000), ft = FX.roomtex ? floorTexture() : null; // RR3 (fx roomtex): wood / carpet / tile, world-space UVs
+  if (ft) setWorldUV(fg, ft, ROOM_SPAN / 8000);
+  const f = new THREE.Mesh(fg, ft ? basic(0xffffff, { map: ft }) : basic(0xb3aca1));
   f.scale.setScalar(ROOM_SPAN / 8000); f.rotation.x = -Math.PI / 2; f.position.set(T.L / 2, floorY(T, S.render, S.stand) - 0.5, -T.D / 2);
   f.userData.room = true; sc.add(f);
+}
+
+/** RR2 (fx roomcontact, render/roomLight.ts): the room's contact shadows, fitted to the stand just built (scene children from `n0` tagged stand). */
+function addRoomContact(sc: THREE.Scene, S: TankSetup, T: Tank, n0: number) {
+  const box = new THREE.Box3();
+  for (const o of sc.children.slice(n0)) if (o.userData.stand) box.expandByObject(o);
+  const wp = wallPlane(S, T), m = roomContact({
+    stand: S.stand.show && !box.isEmpty() ? box : null, L: T.L, D: T.D, y0: tankUnderside(T, S.render), y1: T.H + (S.lid === 'hood' ? HOOD_H : RIM_H),
+    floorY: floorY(T, S.render, S.stand), floor: S.stand.show || S.wall.show || S.person.show,
+    wall: S.wall.show ? { side: S.wall.side as 'back' | 'left' | 'right' | 'corner', back: wp.back, left: wp.left, right: wp.right } : null,
+  });
+  if (m) sc.add(m);
 }
 
 /** Room wall behind the tank, against a short end (peninsula), or two walls in a corner. One-sided, so it vanishes when viewed from behind. */
@@ -992,7 +1010,8 @@ function addWall(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const ROOM_H = ceilingH(S.wall), SPAN = ROOM_SPAN, SKIRT_H = 90, SKIRT_D = Math.max(1, Math.min(14, wallGap(S))); // a skirting board thinner than the gap
   const g = new THREE.Group();
   const panel = (w: THREE.Group, off: number) => { // off: shift along the wall (a corner wall starts at the corner)
-    const wall = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, ROOM_H), basic(S.wall.color, { userData: { wallPaint: true } })); // normal +z, toward the tank; recoloured in place (patchLook)
+    const wg = new THREE.PlaneGeometry(SPAN, ROOM_H), wt = FX.roomtex ? wallTexture() : null; if (wt) setWorldUV(wg, wt); // RR3: faint paint noise
+    const wall = new THREE.Mesh(wg, basic(S.wall.color, wt ? { map: wt, userData: { wallPaint: true } } : { userData: { wallPaint: true } })); // normal +z, toward the tank; recoloured in place (patchLook)
     wall.position.set(off, ROOM_H / 2, 0); wall.userData.room = true; w.add(wall);
     const skirt = shadedBox(SPAN, SKIRT_H, SKIRT_D, 0xf1efe9); skirt.position.set(off, SKIRT_H / 2, SKIRT_D / 2); w.add(skirt);
   };
@@ -1067,7 +1086,8 @@ function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const archB = archBulge(T), onFront = (p: P) => archB > 0 && p[1] < archB + 1e-6;
   // an arch's front glass leans out above the floor: the ground's front edge reaches it at its own height
   const G = (p: P): V3 => { const y = Math.max(0.6, h(p[0], p[1]) + (ra ? bump(p[0], p[1]) : 0)); return onFront(p) ? [p[0], y, -(frontAt(T, y) + 0.4)] : flare(T, p[0], p[1], y, rb); };
-  const P3 = (i: number, j: number): V3 => G([L * i / N, D * j / N]);
+  // memoized (SP2, 2026-11-27): the grid, the vertex normals and the cells read each vertex up to six times; the noise and the terrain curve made that most of a rebuild, and pouring rebuilds every frame
+  const p3c: (V3 | undefined)[] = [], P3 = (i: number, j: number): V3 => (p3c[i * (N + 1) + j] ??= G([L * i / N, D * j / N]));
   // VF-C2: the height of the DRAWN top surface at (x, depth): the grid's own triangles (each cell a fan from its first corner), not
   // the exact ground G. Things draped on the ground (contact blobs, berms, leaf litter) follow this, or the 14 mm mesh over
   // ripples as fine as 22 mm stands through them (pale shards and dark polygons on the sand, Nathan 2026-11-13)
@@ -1563,6 +1583,7 @@ export function buildTank(S: TankSetup & { units: Units }, T: Tank, selId: Sel, 
   n0 = sc.children.length; addStand(sc, S, T);
   for (const o of sc.children.slice(n0)) o.userData.stand = true; // AR's stand toggle hides these
   addWall(sc, S, T); addPerson(sc, S, T); addFloor(sc, S, T);
+  if (FX.roomcontact && !ghost) addRoomContact(sc, S, T, n0); // RR2: contact shadows in the room (one mesh)
   const b: BuiltTank = { scene: sc, fishMeshes: [], meshById: new Map(), dotMeshes: [], itemMeshes: [], fishParts: [], itemParts: [], contentAt: sc.children.length };
   addContents(b, S, T, selId, selItem);
   n0 = sc.children.length; if (!ghost) { addLid(sc, S, T); addFrontDoors(sc, S, T); }
@@ -1758,7 +1779,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     const q = m.quaternion, n = new THREE.Vector3(0, 1, 0).applyQuaternion(q), hd = new THREE.Vector3(1, 0, 0).applyQuaternion(q);
     const off = glass ? sp.rest * w + PANE_GAP : m.position.y - (groundHeight(S, T, m.position.x, -m.position.z) + rise(m.position.x, -m.position.z));
     if (glass && Math.abs(n.y) > 0.05) return; // a bowl or tilted glass: stays where it was placed
-    const spec = { id: f.id, kind: sp.id, len: w, off, creep: cp.creepBL * w, dart: cp.dartBL * w, dartEvery: cp.dartEveryS, still: cp.still, rect: shapeOf(T) === 'rect',
+    const spec = { id: f.id, kind: sp.id, sex: f.sex, len: w, off, creep: cp.creepBL * w, dart: cp.dartBL * w, dartEvery: cp.dartEveryS, still: cp.still, rect: shapeOf(T) === 'rect',
       home: { surf: glass ? 'pane' as const : 'floor' as const, x: m.position.x, y: m.position.y, z: m.position.z, n: [n.x, n.y, n.z] as [number, number, number], h: [hd.x, hd.y, hd.z] as [number, number, number] } };
     m.userData.cling = { spec, world: { S, T, rise } } as ClingData; m.userData.swimmer = true;
   };
@@ -1804,7 +1825,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     if (swim) cardFinHeights(sp.art, cardGeo, w);
     if (!herp) cardGeo.setAttribute('aSwL', new THREE.Float32BufferAttribute(new Array(cardGeo.attributes.position.count).fill(swim ? w : 0), 1));
     const m = new THREE.Mesh(cardGeo, herp ? HIDDEN : cardMaterial(`fish:${sp.look}:${fish3d.fade}`, fishTexture(sp, S.render.edge, true, fish3d.fade), S.render.edge, THREE.DoubleSide, finOpacityTexture(sp.art)));
-    if (!herp) { (m.material as THREE.Material).userData.fishCard = true; (m.material as THREE.Material).userData.swim = true; }
+    if (!herp) { (m.material as THREE.Material).userData.fishCard = true; (m.material as THREE.Material).forceSinglePass = true; (m.material as THREE.Material).userData.swim = true; }
     if (swim) m.userData.swimmer = true; // the viewer redraws on its own while a fish swims (viewer swayDue) // fish stand out (render.pop) lifts the card too
     const snakeLimb = herp && isSnake(sp.art) && !!perch?.limb; // a snake on a limb follows its curve: built once the card is placed on it (below)
     if (snakeLimb) { /* added below */ } else if (herp) m.add(herpBody(sp.art, w, perch?.limb ? 'perch' : f.surface, perch?.limb?.r, isArachnid(sp.art) ? f.bend : isLizard(sp.art) && f.sex !== 'f' && f.id % 4 === 0 ? 1 : 0)); // a quarter of the male anoles display the dewlap (by id, so it survives save / load and Shuffle) // the card stays as the invisible picking target
@@ -1834,13 +1855,15 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     } else if (rests) restOn(p, m, w, sp.rest * w - (isArachnid(sp.art) ? 0 : 1));
     if (swim) { // free roam (render/roam.ts): the sim moves this mesh from the spot it was placed at, which is its Reset pose
       const e = new THREE.Euler().setFromQuaternion(m.quaternion, 'YXZ'), R2D = 180 / Math.PI;
-      m.userData.roam = { spec: { id: f.id, len: w, zone: sp.zone === 'bottom' ? 'bottom' : 'water', pace: swimPace(sp.id), hover: HOVER[sp.id], habit: HABIT[sp.id], gulp: gulpFor(sp.id, sp.zone === 'bottom', !hasTankLight(S.light)), rest: sp.zone === 'bottom' ? BENTHIC[sp.id] : undefined, restPitch: sp.zone === 'bottom' ? REST_PITCH[sp.id] : undefined, rad: sp.zone === 'bottom' && REST_PITCH[sp.id] !== undefined ? sp.rest * w / 1.3 : undefined, style: STYLE[sp.id], dig: sp.zone === 'bottom' && DIG[sp.id] ? { ...DIG[sp.id], k: digGrainK(DIG[sp.id], bedOf(S)?.grain), dark: hasTankLight(S.light) ? 0 : 1, rest: sp.rest * w } : undefined, band: [...BANDS[sp.level ?? 'mid']] as [number, number], tall: h / 2, kind: sp.id, foes: behave.foes.get(sp.id), guard: (CARE[sp.id]?.temper ?? 0) >= 1 || !!CARE[sp.id]?.guard || undefined, pair: pairRule(sp.id) && behave.n.get(sp.id) === 2 ? sp.id : undefined, group: sp.group ? { key: sp.id, tight: sp.group === 'school' } : undefined,
+      m.userData.roam = { spec: { id: f.id, len: w, zone: sp.zone === 'bottom' ? 'bottom' : 'water', pace: swimPace(sp.id), hover: HOVER[sp.id], habit: HABIT[sp.id], gulp: gulpFor(sp.id, sp.zone === 'bottom', !hasTankLight(S.light)), rest: sp.zone === 'bottom' ? BENTHIC[sp.id] : undefined, restPitch: sp.zone === 'bottom' ? REST_PITCH[sp.id] : undefined, rad: sp.zone === 'bottom' && REST_PITCH[sp.id] !== undefined ? sp.rest * w / 1.3 : undefined, style: STYLE[sp.id], dig: sp.zone === 'bottom' && DIG[sp.id] ? { ...DIG[sp.id], k: digGrainK(DIG[sp.id], bedOf(S)?.grain), dark: hasTankLight(S.light) ? 0 : 1, rest: sp.rest * w } : undefined, band: [...BANDS[sp.level ?? 'mid']] as [number, number], tall: h / 2, kind: sp.id, sex: f.sex, foes: behave.foes.get(sp.id), guard: (CARE[sp.id]?.temper ?? 0) >= 1 || !!CARE[sp.id]?.guard || undefined, pair: pairRule(sp.id) && behave.n.get(sp.id) === 2 ? sp.id : undefined, group: sp.group ? { key: sp.id, tight: sp.group === 'school' } : undefined,
         home: { x: m.position.x, y: m.position.y, z: m.position.z, yaw: e.y * R2D, pitch: e.z * R2D, roll: e.x * R2D } }, world: { S, T, rise } };
       hookCalm(m); // the tail beat is set per fish while it hovers or digs (render/swim.ts)
     }
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);
+    else if (clinger && rests) settleOnHard(m, { S, T, rise }, w, sp.rest * w - 1); // GZ1: a clinger placed on hardscape: snout belly point onto the exact surface (once the exact shapes have loaded)
     const cp = rests && (!herp || sp.id === 'adf') && f.surface !== 'hardscape' && f.surface !== 'under' ? crawlPace(sp.id) : undefined; // shrimp, crabs, crayfish: crawl the ground (render/crawl.ts)
     if (cp) markCrawler(m, f, sp.id, w, cp, false);
+    else if ((f.surface === 'hardscape' || f.surface === 'under') && crawlPace(sp.id)?.kind === 'shrimp') { m.userData.feeder = { id: f.id }; m.userData.swimmer = true; } // a shrimp perched on rock or wood stays put but keeps picking at it (render/crawl.ts feed)
     register(m, w, h);
     if (f.surface === 'hardscape' || f.surface === 'under') return;
     const shadow = contactShadow(S, T, p.x, p.depth, y - h / 2, w, h, f.yaw); add(shadow);

@@ -1,22 +1,25 @@
 // R208 BH-S2: the new brain's body for tail swimmers (panda cory, peacock gudgeon, kribensis): a SwimSim (scene/swimTypes.ts) that moves a
 // fish on the movement clock (clock.ts) between places of the affordance map (affordance.ts) and settles it into a rest pose that fits the
-// surface (restPose.ts). Only what S2 needs: travel to a place, rest there, pick the next. Drives, personality, grouping, hiding and
-// displays come in S3-S5. Plain numbers, no three.js, runs in node. Used only for species in `PILOTS` and only when `?bh` is on.
+// surface (restPose.ts). S4: WHAT it does next comes from the mind (mind.ts: drives, personality, homes, grouping, startle, foraging); this file
+// carries each choice out: rest at a place, forage (sift / pick), explore, follow a neighbour, hide, go home, dash up for air.
+// Plain numbers, no three.js, runs in node. Used only for species in `PILOTS` and only when `?bh` is on.
 import { ACT, type SwimPose, type SwimSim, type SwimmerSpec } from '../scene/swimTypes';
 import { MoveClock } from './clock';
 import { levelled, restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
 import { BH_SPECIES, type BhSpecies } from './species';
+import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
 
 type RestKind = 'belly' | 'perch' | 'hover';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 function mulberry(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const angDiff = (a: number, b: number) => ((b - a + 540) % 360) - 180;
 
-interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place | null }
+interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place | null; act: Behavior; /** forage action at the spot */ fkind: 'sift' | 'pick' | null; food: number; follow: number | null; rest: [number, number] | null; look: number }
+export type BhSwimSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
-  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock;
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; dart: number; mt: number; cover: number; peckT: number; peckP: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number; side: number; sideT: number;
 }
@@ -26,47 +29,138 @@ function perches(map: AffordanceMap): { p: V3; n: V3 }[] {
   return map.food.filter(f => (f.surf === 'rock' || f.surf === 'wood') && f.n[1] > 0.7).map(f => ({ p: f.p, n: f.n }));
 }
 
-export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number): SwimSim {
+export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhSwimSim {
   const env = map.env, perch = perches(map), poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>();
   const g: V3 = [0, 0, 0];
+  /** release / claim a shared spot; an owned home is never released (it is held for good) nor counted as a user. */
+  const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, fish); }, clm = (p: Place, fish: number) => { if (p.owner !== fish) map.claim(p, fish); };
   const clear = (x: number, y: number, z: number, out: V3): number => {
     const hol = map.hollowAt(x, y, z);
-    if (hol && hol.hollow.kind === 'cave') { const m = hol.hollow.mouths[0].dir; out[0] = m[0]; out[1] = m[1]; out[2] = m[2]; return -25; } // inside a cave: out through the mouth (S3 lets fish hide in there)
+    if (hol && hol.hollow.kind === 'cave') { const m = hol.hollow.mouths[0].dir; out[0] = m[0]; out[1] = m[1]; out[2] = m[2]; return -25; } // inside a cave: out through the mouth (the tail swimmers do not go in)
     const c = env.clearance(x, y, z, out, 60), h = map.hardDist(x, y, z);
     if (h < c) { const n = map.hardNormal(x, y, z); out[0] = n[0]; out[1] = n[1]; out[2] = n[2]; return h; }
     return c;
   };
   const floor = (x: number, z: number) => env.floorAt(x, z);
+  /** Fish do not lie through each other (two gudgeons crossed on one rock, Nathan 2026-11-28), except a pile, where bodies overlap on purpose. */
+  const mayOverlap = (a: Agent, o: Agent) => a.spec.kind === o.spec.kind && (a.sp.mind.group.kind === 'pile' || a.sp.mind.group.kind === 'knot');
+  /** A spot another fish is on or is heading for. */
+  const taken = (a: Agent, p: V3) => { for (const o of agents) { if (o === a || mayOverlap(a, o)) continue; const q: V3 = o.mode === 'rest' ? [o.x, o.y, o.z] : o.goal.p; if (Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < 0.5 * (a.spec.len + o.spec.len)) return true; } return false; };
+  /** A moving fish is eased out of any other body it is inside. */
+  function separate(a: Agent) {
+    for (const o of agents) {
+      if (o === a || mayOverlap(a, o)) continue;
+      const dx = a.x - o.x, dy = a.y - o.y, dz = a.z - o.z, d = Math.hypot(dx, dy, dz), min = 0.38 * (a.spec.len + o.spec.len) * 0.6 + a.rad + o.rad * 0.5;
+      if (d < min && d > 1e-3) { const k = (min - d) * 0.25 / d; a.x += dx * k; a.y += dy * k * 0.5; a.z += dz * k; }
+    }
+  }
+  const dist3 = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const mkGoal = (p: V3, n: V3, kind: RestKind, face: number | null, place: Place | null, act: Behavior, extra: Partial<Goal> = {}): Goal => ({ p, n, kind, face, place, act, fkind: null, food: -1, follow: null, rest: null, look: 0, ...extra });
+  const faceOf = (tag: string, n: V3) => { const horiz = Math.hypot(n[0], n[2]); return (tag === 'overhang' || tag === 'cave-mouth') && horiz > 0.3 ? Math.atan2(-n[2], n[0]) * R2D : null; };
+  /** An owner stays within its home range; a fish with no home may go anywhere. */
+  const inRange = (a: Agent, p: V3) => !a.home || dist3(p, a.home.p) <= (a.sp.mind.home.range ?? 99) * a.spec.len;
+  const restKindOf = (a: Agent, tag: string) => (a.sp.places.find(e => e[0] === tag)?.[2] as RestKind | undefined) ?? (a.sp.zone === 'bottom' ? 'belly' : 'hover');
+  /** How many resting same-kind fish lie within r mm of a point (a pile or knot draws more). */
+  const restingNear = (a: Agent, p: V3, r: number) => { let n = 0; for (const e of colony.all.values()) if (e.id !== a.spec.id && e.kind === a.ce.kind && e.resting && Math.hypot(e.x - p[0], e.y - p[1], e.z - p[2]) <= r) n++; return n; };
 
+  /** The mind picks WHAT; this turns it into somewhere to go. */
   function pickGoal(a: Agent): Goal {
-    const sp = a.sp, tot = sp.places.reduce((s, p) => s + p[1], 0);
+    const m = a.mind, mm = a.sp.mind, len = a.spec.len, at: V3 = [a.x, a.y, a.z];
+    // what is available right now
+    a.cand = { patch: -1, target: null, cover: null };
+    const want = mm.forage.kind === 'sift' ? 'sift' : 'graze';
+    let bs = 0;
+    for (const f of map.food) {
+      if (f.kind !== want || f.amount < 0.3 || f.surf === 'glass' || !inRange(a, f.p) || taken(a, f.p) || (mm.forage.kind === 'sift' && map.hardDist(f.p[0], f.p[1] + a.rad, f.p[2]) < a.rad * 6)) continue; // a sift patch tight against a rock is skipped: the approach there made fish shuffle
+      const d = dist3(f.p, at); if (d < 2.5 * len) continue;
+      const sc = f.amount / (1 + d / 400) * (0.7 + 0.6 * a.rnd()); if (sc > bs) { bs = sc; a.cand.patch = f.id; }
+    }
+    if (mm.group.kind === 'pair') a.cand.target = colony.nearest(a.spec.id, true);
+    else if (mm.w.follow) { const t = colony.nearest(a.spec.id); if (t && Math.hypot(t.x - a.x, t.y - a.y, t.z - a.z) < 18 * len) a.cand.target = t; }
+    a.cand.cover = findCover(map, mm.escape.tags, at, null, 700, a.spec.id);
+    const b = m.choose({ rest: 1, forage: a.cand.patch >= 0 ? 1 : 0, explore: 1, follow: a.cand.target ? 1 : 0, hide: a.cand.cover ? 1 : 0, home: a.home ? 1 : 0, air: mm.airPerHour ? 1 : 0 });
+    const goal = goalFor(a, b);
+    if (goal) return goal;
+    m.cur = 'rest';
+    return restGoal(a);
+  }
+  function goalFor(a: Agent, b: Behavior): Goal | null {
+    const len = a.spec.len, bottom = a.sp.zone === 'bottom', mm = a.sp.mind;
+    if (b === 'rest') return restGoal(a);
+    if (b === 'air') { const y = env.waterTop - a.tall - 6; a.dart = 3; return mkGoal([a.x, y, a.z], [0, 1, 0], 'hover', null, null, 'air', { rest: [0.3, 0.9] }); }
+    if (b === 'home' && a.home) { const q = a.home, kind = (mm.home.pose as RestKind) ?? restKindOf(a, q.tag), G = mkGoal([q.p[0], q.p[1], q.p[2]], q.n, kind, faceOf(q.tag, q.n), q, 'home'); if (kind === 'hover') fitHover(a, G); return G; }
+    if (b === 'hide' && a.cand.cover) { const q = a.cand.cover; clm(q, a.spec.id); const kind = restKindOf(a, q.tag), G = mkGoal([q.p[0], q.p[1], q.p[2]], q.n, kind, faceOf(q.tag, q.n), q, 'hide', { rest: mm.escape.freeze }); if (kind === 'hover') fitHover(a, G); return G; }
+    if (b === 'forage' && a.cand.patch >= 0) {
+      const f = map.food[a.cand.patch];
+      if (mm.forage.kind === 'sift') return mkGoal([f.p[0], f.p[1], f.p[2]], [0, 1, 0], 'belly', null, null, 'forage', { fkind: 'sift', food: f.id, rest: mm.forage.time });
+      const up = f.n[1] > 0.7, perchy = a.sp.places.some(e => e[2] === 'perch'), stand = len * (up ? 0.42 : 0.55);
+      // the spot beside the patch must be open water for the whole body: stand a little further out until it is, else give the patch up
+      let sm = 1; if (!(up && perchy)) { for (; sm <= 2.6; sm += 0.55) { const x = f.p[0] + f.n[0] * stand * sm, y = f.p[1] + f.n[1] * stand * sm, z = f.p[2] + f.n[2] * stand * sm; if (map.hardDist(x, y, z) > a.rad * 1.6 && clear(x, y, z, g) > a.rad * 1.6) break; } if (sm > 2.6) return null; }
+      const G = up && perchy ? mkGoal([f.p[0], f.p[1], f.p[2]], f.n, 'perch', null, null, 'forage', { fkind: 'pick', food: f.id, rest: mm.forage.time })
+        : mkGoal([f.p[0] + f.n[0] * stand * sm, f.p[1] + f.n[1] * stand * sm, f.p[2] + f.n[2] * stand * sm], f.n, 'hover', Math.hypot(f.n[0], f.n[2]) > 0.3 ? Math.atan2(f.n[2], -f.n[0]) * R2D : null, null, 'forage', { fkind: 'pick', food: f.id, rest: mm.forage.time, look: up ? -22 : 0 });
+      if (G.kind === 'hover') fitHover(a, G);
+      return G;
+    }
+    if (b === 'follow' && a.cand.target) { const t = a.cand.target, G = mkGoal([0, 0, 0], [0, 1, 0], bottom ? 'belly' : 'hover', null, null, 'follow', { follow: t.id, rest: [1.5, 4] }); a.followT = 8 + 14 * a.rnd(); followPoint(a, G); return G; }
+    if (b === 'explore') {
+      const tags = ['cave-mouth', 'overhang', 'crevice', 'root-mass', 'stem-thicket', 'cave-in'], cands = map.places.filter(q => tags.includes(q.tag) && inRange(a, q.p) && dist3(q.p, [a.x, a.y, a.z]) > 3 * a.rad);
+      if (!cands.length) return null;
+      const q = cands[pickIndex(cands.map(c => 1 / (1 + dist3(c.p, [a.x, a.y, a.z]) / 400)), a.rnd)];
+      // a spot about a body length from it on our side, looking at it
+      let dx = a.x - q.p[0], dz = a.z - q.p[2]; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+      const x = q.p[0] + dx * len * 0.9, z = q.p[2] + dz * len * 0.9, y = bottom ? floor(x, z) : Math.max(q.p[1], floor(x, z) + a.rad * 2);
+      const G = mkGoal([x, y, z], [0, 1, 0], bottom ? 'belly' : 'hover', Math.atan2(-(q.p[2] - z), q.p[0] - x) * R2D, null, 'explore', { rest: [2.5, 8] });
+      if (G.kind === 'hover') fitHover(a, G);
+      return G;
+    }
+    return null;
+  }
+  /** A frightened fish that cannot reach its cover freezes where it is (flat on the sand, or hanging in the water). */
+  const freezeHere = (a: Agent, G: Goal) => mkGoal([a.x, a.sp.zone === 'bottom' ? floor(a.x, a.z) : a.y, a.z], [0, 1, 0], a.sp.zone === 'bottom' ? 'belly' : 'hover', null, null, 'hide', { rest: G.rest });
+  /** A spot just behind a neighbour (the one being followed). */
+  function followPoint(a: Agent, G: Goal) {
+    const t = colony.all.get(G.follow ?? -1); if (!t) return;
+    const back = a.spec.len * (1.1 + 0.5 * a.mind.p.boldness), side = (a.spec.id % 2 ? 1 : -1) * a.spec.len * 0.35;
+    const cy = Math.cos(t.yaw * D2R), sy = -Math.sin(t.yaw * D2R); // heading (x, z)
+    const x = t.x - cy * back - sy * side, z = t.z - sy * back + cy * side, fl = floor(x, z);
+    G.p = [x, a.sp.zone === 'bottom' ? fl : Math.max(t.y, fl + a.rad * 2), z];
+  }
+  /** Where to rest: the old weighted pick of a place, now with the species' weight tilted by the fish's favourite, a pile or knot drawing it to resting neighbours, and an owner's home preferred. */
+  function restGoal(a: Agent): Goal {
+    const sp = a.sp, mm = sp.mind, soc = 0.3 + a.mind.p.sociability;
+    // join a pile or knot: lie against a resting neighbour
+    if ((mm.group.kind === 'pile' || mm.group.kind === 'knot') && a.rnd() < Math.min(0.9, mm.group.pull * soc * 0.55)) {
+      const mates = [...colony.all.values()].filter(e => e.id !== a.spec.id && e.kind === a.ce.kind && e.resting && Math.hypot(e.x - a.x, e.z - a.z) < 14 * a.spec.len);
+      if (mates.length) {
+        const t = mates[Math.floor(a.rnd() * mates.length)], ang = a.rnd() * 6.283, off = a.spec.len * (0.32 + 0.2 * a.rnd());
+        const x = t.x + Math.cos(ang) * off, z = t.z + Math.sin(ang) * off;
+        if (clear(x, floor(x, z) + a.rad * 1.2, z, g) > a.rad * 1.4 && map.hardDist(x, floor(x, z) + a.rad, z) > a.rad) return mkGoal([x, floor(x, z), z], [0, 1, 0], 'belly', null, null, 'rest');
+      }
+    }
+    const ws = sp.places.map((e, i) => e[1] * (i === a.mind.p.fav ? 2.5 : 1)), tot = ws.reduce((s, v) => s + v, 0);
     for (let tries = 0; tries < 6; tries++) {
       let r = a.rnd() * tot, ent = sp.places[0];
-      for (const e of sp.places) { r -= e[1]; if (r <= 0) { ent = e; break; } }
+      for (let i = 0; i < sp.places.length; i++) { r -= ws[i]; if (r <= 0) { ent = sp.places[i]; break; } }
       const [tag, , kind0] = ent, kind = kind0 as RestKind;
       const far = (p: V3) => Math.hypot(p[0] - a.x, p[1] - a.y, p[2] - a.z) > 3 * a.rad;
       let cands: { p: V3; n: V3; place: Place | null }[];
       // a perch needs headroom for the whole body, fins included: a spot under an overhanging rock put the gudgeon in the notch with its dorsal in the rock above (Nathan 2026-11-28)
       const roof = (q: { p: V3; n: V3 }) => { const need = 2 * a.tall + 14; for (let dy = 6; dy <= need; dy += 6) if (map.hardDist(q.p[0] + q.n[0] * dy, q.p[1] + q.n[1] * dy, q.p[2] + q.n[2] * dy) <= 1) return false; return true; };
-      if (tag === 'perch') cands = perch.filter(roof).map(q => ({ ...q, place: null }));
-      else cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && p.owner == null).map(p => ({ p: p.p, n: p.n, place: p }));
-      cands = cands.filter(c => far(c.p));
+      if (tag === 'perch') cands = perch.filter(q => q.n[1] > 0.88 && roof(q)).map(q => ({ ...q, place: null }));
+      else cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && (p.owner == null || p.owner === a.spec.id)).map(p => ({ p: p.p, n: p.n, place: p }));
+      cands = cands.filter(c => far(c.p) && inRange(a, c.p) && !taken(a, c.p) && (kind !== 'perch' || roof(c)));
       if (!cands.length) continue;
-      // nearer spots are likelier (a fish does not cross the tank for a rest)
-      const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 300)), sum = w.reduce((s, v) => s + v, 0);
-      let q = a.rnd() * sum, k = 0; while (k < w.length - 1 && (q -= w[k]) > 0) k++;
-      const c = cands[k];
-      if (c.place) map.claim(c.place, a.spec.id);
-      const horiz = Math.hypot(c.n[0], c.n[2]);
-      const face = (tag === 'overhang' || tag === 'cave-mouth') && horiz > 0.3 ? Math.atan2(-c.n[2], c.n[0]) * R2D : null;
-      const goal: Goal = { p: [c.p[0], c.p[1], c.p[2]], n: c.n, kind, face, place: c.place };
+      // nearer spots are likelier (a fish does not cross the tank for a rest); a group draws a rest spot near resting neighbours; an owner prefers its own home
+      const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 300) * (1 + mm.group.pull * soc * Math.min(3, restingNear(a, c.p, mm.group.radius * a.spec.len))) * (c.place && c.place === a.home ? 4 : 1)), c = cands[pickIndex(w, a.rnd)];
+      if (c.place) clm(c.place, a.spec.id);
+      const goal = mkGoal([c.p[0], c.p[1], c.p[2]], c.n, kind, faceOf(tag, c.n), c.place, 'rest');
       if (kind === 'hover') fitHover(a, goal);
       return goal;
     }
     // nothing to go to: a spot in open water in its band, or on the floor for a bottom fish
     const x = 60 + a.rnd() * (env.max[0] - 120), z = env.min[2] + 60 + a.rnd() * (-env.min[2] - 120), fl = floor(x, z);
     const y = a.sp.zone === 'bottom' ? fl : fl + (env.waterTop - fl) * (a.spec.band[0] + (a.spec.band[1] - a.spec.band[0]) * a.rnd());
-    return { p: [x, y, z], n: [0, 1, 0], kind: a.sp.zone === 'bottom' ? 'belly' : 'hover', face: null, place: null };
+    return mkGoal([x, y, z], [0, 1, 0], a.sp.zone === 'bottom' ? 'belly' : 'hover', null, null, 'rest');
   }
   /** A hover spot must be one the whole body can actually hold: centre and both ends clear of rock and wood by the same margins the settling pass keeps, else the settle pull and the
    *  collision push fought over the spot every frame (a fish under an overhang vibrated, Nathan 2026-11-28). Nudges the spot out along the clearance gradient until it fits. */
@@ -95,9 +189,18 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: { p: [h.x, h.y, h.z], n: [0, 1, 0], kind: 'hover', face: null, place: null }, restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0 };
+    const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null },
+      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0 };
+    // an owned home: a male claims the nearest free cave mouth or overhang for good
+    if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
+      const tags = sp.mind.home.tags ?? [], c = map.places.filter(q => tags.includes(q.tag) && (q.owner == null || q.owner === spec.id)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0];
+      if (c && map.claim(c, spec.id, true)) a.home = c;
+    }
+    colony.set(ce);
     a.goal = pickGoal(a);
     byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, fan: 0, calm: 1, dig: 0 });
+    colony.onStartle(spec.id, (x, y, z, spread) => react(a, x, y, z, spread));
   }
 
 
@@ -125,7 +228,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.x += (st[0] - a.x) * k; a.y += (st[1] - a.y) * k; a.z += (st[2] - a.z) * k;
     const n: V3 = G.kind === 'belly' ? G.n : levelled(G.n, G.kind === 'perch' ? 0.55 : 1);
     if (G.face != null) a.yaw += angDiff(a.yaw, G.face) * Math.min(1, dt * 3);
-    const ang = restAngles(n, a.yaw), tilt = 0, kr = Math.min(1, dt * 4);
+    const ang = restAngles(n, a.yaw), tilt = G.look, kr = Math.min(1, dt * 4);
     a.pitch += (ang.pitch + tilt - a.pitch) * kr; a.roll += (ang.roll - a.roll) * kr;
     a.speed = 0;
     // contact: a perched or lying fish must actually touch what it rests on (the spot was found on the surface, but the body can end up an inch off it):
@@ -135,17 +238,88 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       if (hd < fd && hd < 47) { const nn = map.hardNormal(a.x, a.y, a.z), e = (want - hd) * kc; a.x += nn[0] * e; a.y += nn[1] * e; a.z += nn[2] * e; }
       else if (fd < 47) a.y += (want - fd) * kc;
     }
+    if (G.fkind === 'pick' && G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
     // resting ON something: the ends of the body lie along the surface (belly depth away), so they must not push the fish up off it (they used to keep a radius clear and held it a millimetre or two up)
     collide(a, 0, G.kind === 'hover' ? a.rad * 0.9 : bellyOff(a) * 0.6);
   }
+  /** Foraging on the bottom (cory): short creeping steps with the snout down in the sand, a pause with the head dipped, a turn now and then, kept within a couple of body lengths of the patch it eats. */
+  function sift(a: Agent, dt: number) {
+    const G = a.goal, len = a.spec.len, dx = G.p[0] - a.x, dz = G.p[2] - a.z, away = Math.hypot(dx, dz);
+    a.siftT -= dt;
+    if (a.siftT <= 0) {
+      a.siftOn = !a.siftOn; a.siftT = a.siftOn ? 0.3 + 0.5 * a.rnd() : 0.5 + 1.3 * a.rnd();
+      if (a.siftOn) a.yaw += (a.rnd() - 0.5) * 80;
+      if (away > 2.2 * len) a.yaw += angDiff(a.yaw, Math.atan2(-dz, dx) * R2D) * 0.8;
+    }
+    const v = a.siftOn ? len * 0.45 : 0, cp = Math.cos(a.pitch * D2R);
+    a.speed = v; a.x += cp * Math.cos(a.yaw * D2R) * v * dt; a.z += -cp * Math.sin(a.yaw * D2R) * v * dt;
+    const wantP = a.siftOn ? a.sp.moveTilt : -30, kr = Math.min(1, dt * 6);
+    a.pitch += (wantP - a.pitch) * kr; a.roll += (0 - a.roll) * kr;
+    if (a.sp.zone === 'bottom') a.y += (groundY(a) - a.y) * Math.min(1, dt * 12);
+    if (G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
+    collide(a, 0);
+  }
+  /** The act code a goal shows (the tap label): foraging, hiding, home, exploring, following, going up for air. */
+  const actFor = (G: Goal, moving: boolean): number => {
+    if (G.act === 'forage') return G.fkind === 'pick' ? ACT.peck : ACT.forage;
+    if (G.act === 'hide') return moving ? ACT.startled : ACT.hidden;
+    if (G.act === 'home') return moving ? ACT.swim : ACT.home;
+    if (G.act === 'explore') return moving ? ACT.swim : ACT.patrol;
+    if (G.act === 'follow') return ACT.shoal;
+    if (G.act === 'air') return ACT.gulp;
+    return moving ? ACT.swim : G.kind === 'hover' ? ACT.hover : ACT.rest;
+  };
+  /** A fright: the fish bolts to the nearest cover of its species' escape kind (or away from the source), then freezes there until it feels safe; its neighbours react too. */
+  function react(a: Agent, sx: number, sy: number, sz: number, spread: boolean) {
+    const mm = a.sp.mind, esc = mm.escape, m = a.mind;
+    if (m.since < 1.5) return;
+    m.frighten(0.7); m.cur = 'hide'; m.count.hide++; m.age = 0;
+    if (a.goal.place) rel(a.goal.place, a.spec.id);
+    const at: V3 = [a.x, a.y, a.z], q = findCover(map, esc.tags, at, [sx, sy, sz], 800, a.spec.id);
+    const freeze: [number, number] = [esc.freeze[0] * (1.3 - 0.6 * m.p.boldness), esc.freeze[1] * (1.3 - 0.6 * m.p.boldness)];
+    let G: Goal;
+    if (q) { clm(q, a.spec.id); const kind = restKindOf(a, q.tag); G = mkGoal([q.p[0], q.p[1], q.p[2]], q.n, kind, faceOf(q.tag, q.n), q, 'hide', { rest: freeze }); if (kind === 'hover') fitHover(a, G); }
+    else {
+      // no cover near: run away from the source and freeze there (flat on the sand for a bottom fish)
+      let dx = a.x - sx, dz = a.z - sz; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+      const x = Math.min(env.max[0] - 60, Math.max(60, a.x + dx * esc.run * a.spec.len)), z = Math.min(-60, Math.max(env.min[2] + 60, a.z + dz * esc.run * a.spec.len)), fl = floor(x, z);
+      G = mkGoal([x, a.sp.zone === 'bottom' ? fl : Math.max(fl + a.rad * 2, Math.min(env.waterTop - a.tall, a.y)), z], [0, 1, 0], a.sp.zone === 'bottom' ? 'belly' : 'hover', null, null, 'hide', { rest: freeze });
+    }
+    a.goal = G; a.mode = 'go'; a.dart = 5; a.best = 1e9; a.stuckT = 0; a.clock.kick(); a.act = ACT.startled;
+    // the run starts at once: a fish that bolts does not wait out a pause
+    a.yaw += angDiff(a.yaw, Math.atan2(-(G.p[2] - a.z), G.p[0] - a.x) * R2D) * 0.6;
+    if (spread) colony.spread(a.spec.id, a.x, a.y, a.z, 6 * a.spec.len, esc.spread, a.rnd);
+  }
+  const COVER_TAGS = ['cave-mouth', 'cave-in', 'overhang', 'crevice', 'root-mass', 'stem-thicket'];
+  const coverPlaces = map.places.filter(q => COVER_TAGS.includes(q.tag));
+  /** Drives follow what the fish does; every half second. Also fires the air override. */
+  function tickMind(a: Agent) {
+    const dt = a.mt; a.mt = 0;
+    let cover = 0; for (const q of coverPlaces) { const d = Math.hypot(q.p[0] - a.x, q.p[1] - a.y, q.p[2] - a.z); if (d < 300) cover = Math.max(cover, q.cover * (1 - d / 300)); }
+    a.mind.tick(dt, a.goal.act, colony.near(a.spec.id, 4 * a.spec.len).length, cover);
+    if (a.mind.needsAir && a.goal.act !== 'air' && a.goal.act !== 'hide' && a.mind.since > 8) {
+      if (a.goal.place) rel(a.goal.place, a.spec.id);
+      a.mind.cur = 'air'; a.mind.count.air++; a.mind.d.air = 0;
+      a.goal = goalFor(a, 'air')!; a.mode = 'go'; a.best = 1e9; a.stuckT = 0; a.clock.kick();
+    }
+  }
+  function leaveRest(a: Agent) {
+    const mm = a.sp.mind, G = a.goal;
+    if (G.place) rel(G.place, a.spec.id);
+    if (G.act === 'rest' && mm.group.leave) colony.leave(a.spec.id, mm.group.radius * a.spec.len, mm.group.leave, a.rnd);
+    a.goal = pickGoal(a); a.mode = 'go'; a.act = ACT.swim; a.clock.kick();
+  }
 
   function travel(a: Agent, dt: number) {
-    const G = a.goal, st = stand(a, G), c = a.clock.step(dt), bottom = a.sp.zone === 'bottom';
+    const G = a.goal;
+    if (G.follow != null) { followPoint(a, G); if ((a.followT -= dt) <= 0) { a.goal = pickGoal(a); a.best = 1e9; a.stuckT = 0; return; } }
+    if (a.dart > 0) a.dart -= dt;
+    const st = stand(a, G), c = a.clock.step(dt), bottom = a.sp.zone === 'bottom' && G.act !== 'air'; // an air dash leaves the floor
     const dx = st[0] - a.x, dy = st[1] - a.y, dz = st[2] - a.z;
     const dist = Math.hypot(dx, dy, dz), arrive = Math.max(a.rad * 1.5, 0.3 * a.spec.len);
-    if (dist < arrive) { a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.restT = a.sp.rest[0] + (a.sp.rest[1] - a.sp.rest[0]) * a.rnd(); a.clock.still(); a.act = G.kind === 'hover' ? ACT.hover : ACT.rest; return; }
+    if (dist < arrive) { a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.dart = 0; const rr = G.rest ?? a.sp.rest; a.restT = rr[0] + (rr[1] - rr[0]) * a.rnd(); a.clock.still(); a.act = actFor(G, false); a.siftT = 0; a.siftOn = false; return; }
     // no progress for a while (a rock between it and the spot, a corner): choose another spot
-    if (dist < a.best - 10) { a.best = dist; a.stuckT = 0; } else if ((a.stuckT += dt) > (Math.hypot(a.av[0], a.av[1], a.av[2]) > 0.3 ? 1.2 : 5)) { if (G.place) map.release(G.place, a.spec.id); a.goal = pickGoal(a); a.best = 1e9; a.stuckT = 0; return; }
+    if (dist < a.best - 10) { a.best = dist; a.stuckT = 0; } else if ((a.stuckT += dt) > (Math.hypot(a.av[0], a.av[1], a.av[2]) > 0.3 ? 1.2 : 5)) { if (G.place) rel(G.place, a.spec.id); a.goal = G.act === 'hide' ? freezeHere(a, G) : pickGoal(a); a.best = 1e9; a.stuckT = 0; return; }
     // slide along whatever is in the way instead of pressing into it
     let sx = dx, sy = dy, sz = dz;
     let cl0 = clear(a.x, a.y, a.z, g);
@@ -169,21 +343,21 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (aN > 0.02) { const into = -(sx * a.av[0] + sy * a.av[1] + sz * a.av[2]) / aN; if (into > 0) { sx += a.av[0] / aN * into * 1.1 * Math.min(1, aN * 1.5); sy += a.av[1] / aN * into * 1.1 * Math.min(1, aN * 1.5); sz += a.av[2] / aN * into * 1.1 * Math.min(1, aN * 1.5); } }
     if (bottom) sy = 0;
     // steer: turn mostly during a burst, hardly while gliding
-    const want = Math.atan2(-sz, sx) * R2D, rate = c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];
+    const want = Math.atan2(-sz, sx) * R2D, rate = a.dart > 0 ? a.sp.turn[0] * 1.5 : c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];
     if (c.phase === 'pause' && dist > arrive * 3) a.clock.kick();
     const diff = angDiff(a.yaw, want);
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
     const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
     const closing = aN > 0.05 ? Math.max(0, Math.min(1, (cl0 - a.rad * 0.7) / (a.rad * 2.5))) : 1; // ease off when pointing at something close
-    const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min(c.v * peak * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
+    const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min((a.dart > 0 ? 1 : c.v) * peak * (a.dart > 0 ? (G.act === 'air' ? 0.8 : a.sp.mind.escape.speed) : 1) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
     a.speed = v;
-    const wantP = bottom ? (c.phase === 'pause' ? 0 : a.sp.moveTilt) : Math.max(-35, Math.min(35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D));
+    const wantP = bottom ? (c.phase === 'pause' ? 0 : a.sp.moveTilt) : Math.max(G.act === 'air' ? -70 : -35, Math.min(G.act === 'air' ? 70 : 35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D));
     a.pitch += (wantP - a.pitch) * Math.min(1, dt * 4); a.roll += (0 - a.roll) * Math.min(1, dt * 4);
     const cp = Math.cos(a.pitch * D2R), step = a.speed * dt;
     a.x += cp * Math.cos(a.yaw * D2R) * step; a.z += -cp * Math.sin(a.yaw * D2R) * step; a.y += Math.sin(a.pitch * D2R) * step;
-    if (bottom) a.y += (groundY(a) - a.y) * Math.min(1, dt * 12);
+    if (bottom) { const dy = (groundY(a) - a.y) * Math.min(1, dt * 12); a.y += dy < 0 ? Math.max(dy, -a.spec.len * 5 * dt) : dy; } // back down from the surface at a fish's pace, not a drop
     collide(a, dist);
-    a.act = c.phase === 'pause' ? ACT.hover : ACT.swim;
+    a.act = a.dart > 0 ? ACT.startled : G.act !== 'rest' ? actFor(G, true) : c.phase === 'pause' ? ACT.hover : ACT.swim;
   }
 
   function write(a: Agent, i: number, dt = 0) {
@@ -191,7 +365,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     P.x = a.x; P.y = a.y; P.z = a.z; a.yaw = ((a.yaw + 540) % 360) - 180;
     // a burst is the whole body swinging side to side (Nathan 2026-11-28: big powerful tail bursts when a large fish accelerates): the tail beats harder
     // (calm above 1 = a wriggle) and the body yaws about its centre with each stroke, more for a bigger fish and most at the start of the burst
-    const big = Math.min(1.6, Math.max(0.5, a.spec.len / 80)), bursting = a.mode === 'go' && c.phase === 'burst';
+    const big = Math.min(1.6, Math.max(0.5, a.spec.len / 80)), bursting = a.mode === 'go' && (c.phase === 'burst' || a.dart > 0);
     a.burstT = bursting ? a.burstT + dt : 0;
     const kick = bursting ? Math.max(0, 1 - a.burstT / 0.6) : 0, hz = 3.4 / Math.sqrt(big), sway = bursting ? (4 + 9 * kick) * big * Math.sin(6.2832 * hz * a.burstT) * Math.min(1, a.burstT * 12) : 0;
     P.yaw = a.yaw + sway;
@@ -204,13 +378,18 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       a.bend += (turn + stroke + idle - a.bend) * Math.min(1, dt * 9);
       a.bank += ((a.sp.zone === 'water' && a.mode === 'go' ? -Math.max(-1, Math.min(1, yr / 260)) * 14 : 0) - a.bank) * Math.min(1, dt * 6); // the top leans into the turn
     }
-    P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; P.pitch = a.pitch; P.roll = a.roll + a.bank;
+    // a pecking fish dips the head quickly now and then at its patch
+    let pk = 0;
+    if (dt > 0 && a.mode === 'rest' && a.goal.fkind === 'pick') { a.peckT -= dt; if (a.peckT <= 0 && a.peckP <= 0) a.peckP = 1e-4; if (a.peckP > 0) { a.peckP += dt / 0.32; if (a.peckP >= 1) { a.peckP = 0; a.peckT = 0.8 + 2.4 * a.rnd(); } else pk = -26 * Math.sin(Math.PI * a.peckP); } } else a.peckP = 0;
+    P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; P.pitch = a.pitch + pk; P.roll = a.roll + a.bank;
     // a hovering fish never holds dead still: small irregular tail wafts (calm 0.05-0.2, the dorsal and anal fins ripple with 1 - calm) and pectorals that
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
     a.t += dt;
     const hov = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause'), mu = 0.5 + 0.5 * Math.sin(a.t * 2.3 + a.ph) * Math.sin(a.t * 0.8 + 2 * a.ph);
     P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm * (bursting ? 1 + 0.9 * big * (0.4 + 0.6 * kick) : 1);
     P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = 0;
+    if (a.dart > 0) P.fan = 0;
+    const e = a.ce; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.act !== 'forage';
   }
   agents.forEach((a, i) => write(a, i));
 
@@ -218,15 +397,28 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     act: id => { const i = byId.get(id); return i == null ? -1 : agents[i].act; },
     actTarget: () => -1,
     events: { chases: 0, guards: 0, startles: 0 },
-    startle() { /* S4 (the startle override) */ },
-    setEvents() { /* no events in S2 */ },
+    mind: id => { const i = byId.get(id); return i == null ? null : agents[i].mind; },
+    behavior: id => { const i = byId.get(id); return i == null ? '' : agents[i].goal.act + (agents[i].mode === 'go' ? '>' : ''); },
+    startle(x, y, z, r = 380) {
+      for (const a of agents) {
+        const d = Math.hypot(a.x - x, a.y - y, a.z - z);
+        if (d <= r && a.rnd() < 1 - 0.6 * a.mind.p.boldness * (d / r)) { react(a, x, y, z, true); this.events.startles++; }
+      }
+    },
+    setEvents() { /* no random events: the mind decides */ },
     step(dt) {
       for (let i = 0; i < agents.length; i++) {
         const a = agents[i];
+        if ((a.mt += dt) >= 0.5) tickMind(a);
         if (a.mode === 'rest') {
-          settle(a, dt); a.restT -= dt;
-          if (a.restT <= 0) { if (a.goal.place) map.release(a.goal.place, a.spec.id); a.goal = pickGoal(a); a.mode = 'go'; a.act = ACT.swim; a.clock.kick(); }
-        } else travel(a, dt);
+          const G = a.goal;
+          if (G.fkind === 'sift') sift(a, dt); else settle(a, dt);
+          a.restT -= dt;
+          const w = G.act === 'rest' ? colony.takeWake(a.spec.id) : null; if (w != null) a.restT = Math.min(a.restT, w);
+          if (G.follow != null) { const t = colony.all.get(G.follow); if (!t || Math.hypot(t.x - a.x, t.z - a.z) > 3 * a.spec.len || (a.followT -= dt) <= 0) a.restT = 0; }
+          if (a.restT <= 0 && G.act === 'hide' && a.mind.d.security < 0.35 && a.mind.age < 40) a.restT = 1.5; // frozen until it feels safe again
+          if (a.restT <= 0) leaveRest(a);
+        } else { travel(a, dt); separate(a); }
         write(a, i, dt);
       }
     },
@@ -236,8 +428,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
         if (ids && !ids.includes(id)) continue;
         const a = agents[i], h = a.spec.home;
         a.x = h.x; a.y = h.y; a.z = h.z; a.yaw = h.yaw; a.pitch = 0; a.roll = 0; a.mode = 'go';
-        if (a.goal.place) map.release(a.goal.place, id);
-        a.goal = pickGoal(a); write(a, i);
+        if (a.goal.place) rel(a.goal.place, id);
+        a.goal = pickGoal(a); a.dart = 0; write(a, i);
       }
     },
   };

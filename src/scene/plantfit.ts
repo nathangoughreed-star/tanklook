@@ -2,7 +2,7 @@
 // (corals in a reef) whose light band and care demand fit the tank: the style draws its usual scape, then any plant that
 // does not fit is swapped for the most similar one that does (same spot, same relative size), so the layout quality is
 // the same either way. Care is the tank's growth feed (low-tech / ferts / CO2 + ferts). Absent `fit` = nothing changes.
-import { NEEDS, isCoralNeed, isLand, minPar, parRange, type CoralNeed, type Dosing, type PlantNeed } from './lightneeds';
+import { NEEDS, RESPONSE, isCoralNeed, isLand, minPar, parRange, type CoralNeed, type Dosing, type PlantNeed } from './lightneeds';
 import type { GrowFeed, Item } from './types';
 
 export type FitLight = 'low' | 'medium' | 'high';
@@ -98,6 +98,56 @@ export function fitItems(items: Item[], fit: FitLight, care: GrowFeed, salt: boo
     return { ...rest, variant: to, size };
   });
 }
+
+// ---- The "fits this tank" gate (lane PG1, R228, 2026-11-30). Reads RESPONSE + the plants-menu toggles. Pure and not wired
+// to any default yet: filtering stays off until the PAR model check (LM1) reports.
+export type FitState = 'thrives' | 'plainer' | 'struggles' | 'algae' | 'harmed';
+export type CarbonInput = 'none' | 'liquid' | 'inject';
+export type SubstrateInput = 'gravel' | 'sand' | 'soil';
+export interface FitInputs {
+  /** PAR at the plants */ par: number;
+  /** "Open to CO2": none / liquid carbon / injected */ co2: CarbonInput;
+  /** "Open to liquid ferts" */ liquid: boolean;
+  /** "Open to root tabs" */ rootTabs: boolean;
+  substrate: SubstrateInput;
+  tempF?: number;
+}
+export interface FitResult { state: FitState; reasons: string[]; /** what would bring it back to thriving */ fixes: string[] }
+
+export function plantFit(variant: string, i: FitInputs): FitResult {
+  const r = RESPONSE[variant];
+  const res = (state: FitState, reasons: string[], fixes: string[] = []): FitResult => ({ state, reasons, fixes });
+  if (!r) return res('thrives', []);
+  const harmed: string[] = [], harmFix: string[] = [];
+  if (r.harm?.liquidCarbon && i.co2 === 'liquid') { harmed.push('liquid carbon harms it'); harmFix.push('turn liquid carbon off (injected CO2 is fine)'); }
+  if (r.harm?.warmF !== undefined && i.tempF !== undefined && i.tempF > r.harm.warmF) { harmed.push(`water over ${r.harm.warmF} °F stresses it`); harmFix.push('cooler water'); }
+  if (r.harm?.brightPar !== undefined && i.par > r.harm.brightPar) { harmed.push(`over ${r.harm.brightPar} PAR browns it`); harmFix.push('dim the light'); }
+  if (harmed.length) return res('harmed', harmed, harmFix);
+
+  const bad: string[] = [], fix: string[] = [];
+  // aqua soil feeds the roots itself, so it counts as root tabs
+  const rooted = i.rootTabs || i.substrate === 'soil';
+  if (i.par < r.floor) { bad.push(`needs at least ${rnd(r.floor)} PAR, this tank gives about ${rnd(i.par)}`); fix.push('brighter light'); }
+  if (r.co2 === 'needed' && i.co2 !== 'inject') { bad.push('needs injected CO2'); fix.push('open to CO2'); }
+  if (r.liquid === 'needed' && !i.liquid) { bad.push('needs liquid ferts'); fix.push('open to liquid ferts'); }
+  if (r.root === 'needed' && !rooted) { bad.push('needs root tabs in plain gravel or sand'); fix.push('open to root tabs (or aqua soil)'); }
+  if (r.substrate === 'fine' && i.substrate === 'gravel') { bad.push('needs sand, fine gravel or soil to root in'); fix.push('fine substrate'); }
+  if (bad.length) return res('struggles', bad, fix);
+
+  // CO2 users collect algae when the light outruns the carbon: over `algaeOver` PAR with no CO2 at all
+  if (r.algaeOver !== undefined && r.carbon === 'co2' && i.co2 === 'none' && i.par > r.algaeOver) {
+    return res('algae', [`over ${rnd(r.algaeOver)} PAR without CO2 its leaves collect algae`], ['dim the light', 'open to CO2']);
+  }
+
+  const plain: string[] = [], pf: string[] = [];
+  if (i.par < r.thrive[0]) { plain.push(`thrives from ${rnd(r.thrive[0])} PAR, grows slower and plainer at ${rnd(i.par)}`); pf.push('brighter light'); }
+  else if (i.par > r.thrive[1]) { plain.push(`best at ${rnd(r.thrive[0])}-${rnd(r.thrive[1])} PAR, a lot of light for it`); }
+  if (r.carbon === 'co2' && r.co2 === 'helps' && r.gain === 'large' && i.co2 === 'none') { plain.push('stays sparse and leggy without CO2'); pf.push('open to CO2'); }
+  if (plain.length) return res('plainer', plain, pf);
+  return res('thrives', []);
+}
+/** The gate: thrives and grows-plainer fit; the rest are hidden by "show plants that fit". */
+export const gateFits = (s: FitState): boolean => s === 'thrives' || s === 'plainer';
 
 /** One line for the starter-set panel: what was chosen and why. */
 export function fitCaption(items: Item[], fit: FitLight, care: GrowFeed, salt: boolean, label: (v: string) => string): string {

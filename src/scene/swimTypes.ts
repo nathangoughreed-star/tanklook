@@ -23,6 +23,8 @@ export interface SwimField {
   anchors?: { kind: string; variant: string; x: number; z: number; y0: number; y1: number; r: number }[];
   /** The water's velocity (mm/s) at a point, written into out (scene/flow.ts flowAt over the outlets' jets); absent = still water. */
   flow?(x: number, y: number, z: number, out: V3): number;
+  /** GZ1: exact distance (mm) to the nearest placed rock / wood / cave (the real shapes, not the field's bounding boxes), the unit outward normal written into `out`; 48 or more = far (out untouched). Absent = unknown (a peck then uses the field). May appear after the sim was made (loaded lazily): read it at use. */
+  hard?(x: number, y: number, z: number, out: V3): number;
 }
 
 /** What the sim needs to know about one animal. */
@@ -56,6 +58,8 @@ export interface SwimmerSpec {
   tall?: number;
   /** BR: species key (opaque: the sim only compares keys). With `foes` it says who this fish may rush. */
   kind?: string;
+  /** R208 S4: 'f' = female (the scene's Fish.sex); absent = male. Owned homes (gudgeon, krib male) go to males. */
+  sex?: 'f';
   /** BR: kinds this fish rushes now and then: built by foes.ts from the same pair rule the compatibility chips use, so a tank shows only the trouble its verdict flags. Absent / empty = peaceful. */
   foes?: string[];
   /** BR: a home keeper that rushes an intruder (a different kind, not much bigger) within about half its leash of home (care.temper >= 1 or care.guard). Needs `habit` with a short leash. */

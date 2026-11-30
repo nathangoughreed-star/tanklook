@@ -1,0 +1,61 @@
+{
+ "view": "ss2-rainforest",
+ "pairs": 25,
+ "fish": 0,
+ "canvas": [
+  1216,
+  752
+ ],
+ "out": {
+  "full": {
+   "cpu": 2.1,
+   "gpu": 19.46,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.1,
+   "calls": 139,
+   "tris": 1328988
+  },
+  "swim off": {
+   "cpu": 1.9,
+   "gpu": 19.18,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.1,
+   "calls": 139,
+   "tris": 1328988
+  },
+  "sway off": {
+   "cpu": 2,
+   "gpu": 19.26,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.1,
+   "calls": 139,
+   "tris": 1328988
+  },
+  "both off": {
+   "cpu": 2.4,
+   "gpu": 19.24,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.3,
+   "calls": 139,
+   "tris": 1328988
+  },
+  "fish hidden": {
+   "cpu": 1.8,
+   "gpu": 19.43,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.1,
+   "calls": 139,
+   "tris": 1328988
+  }
+ }
+}

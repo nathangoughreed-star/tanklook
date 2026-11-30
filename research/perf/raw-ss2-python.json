@@ -1,0 +1,61 @@
+{
+ "view": "ss2-python",
+ "pairs": 25,
+ "fish": 0,
+ "canvas": [
+  1216,
+  752
+ ],
+ "out": {
+  "full": {
+   "cpu": 2.5,
+   "gpu": 21.23,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.4,
+   "calls": 142,
+   "tris": 1038434
+  },
+  "swim off": {
+   "cpu": 2.2,
+   "gpu": 20.95,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.3,
+   "calls": 142,
+   "tris": 1038434
+  },
+  "sway off": {
+   "cpu": 2.2,
+   "gpu": 20.95,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.3,
+   "calls": 142,
+   "tris": 1038434
+  },
+  "both off": {
+   "cpu": 2.5,
+   "gpu": 21.27,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.3,
+   "calls": 142,
+   "tris": 1038434
+  },
+  "fish hidden": {
+   "cpu": 2.4,
+   "gpu": 21.04,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 1.4,
+   "calls": 142,
+   "tris": 1038434
+  }
+ }
+}

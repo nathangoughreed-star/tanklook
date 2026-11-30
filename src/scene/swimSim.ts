@@ -41,6 +41,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
   const RH = rng(seed ^ 0x3c6ef372); // its own stream: a tank with habit fish does not move the others' randomness
   const hb = new Uint8Array(n), hS = new Uint8Array(n), hPost = new Uint8Array(n); // hPost: 0 mid, 1 perch, 2 hoverLow, 3 hug
   const hLeash = F(), hGap = F(), hOri = F(), hHov = F(), hAct = F(), hRt = new Float64Array(n * 5), hH0 = F(), hH1 = F(), hmx = F(), hmy = F(), hmz = F(), hnx = F(), hny = F(), hnz = F();
+  const hEx = new Uint8Array(n), hPre = new Uint8Array(n), hRq = F(), hv: V3 = [0, 0, 0]; // GZ1: hEx 1 = the peck target is the exact stand point (snout tip on the real surface); hRq = the clearance the projection asks of it
   const hT = F(), hCd = F(), htx = F(), hty = F(), htz = F(), hqx = F(), hqy = F(), hqz = F(), hDur = F(), hLap = F(), flickS = F();
   let ovOn = 0, ovx = 0, ovy = 0, ovz = 0, ovSpd = -1, ovFace = 0, ofx = 0, ofy = 0, ofz = 0; // this fish's override this step: where to go, how fast, which way to face
   const restFlag = new Uint8Array(n), digSt = new Uint8Array(n), hasDig = new Uint8Array(n);
@@ -271,10 +272,10 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
 
   // ---- FB3: habit actions. Each is a short script over the normal steering: it sets an override (where to go, how fast, which way to face) for this step.
   // speed toward a target: slows as it arrives, and while the head is not yet pointing at it (a fast fish that cannot turn only orbits)
-  const slow = (i: number, v: number, tx: number, ty: number, tz: number) => {
+  const slow = (i: number, v: number, tx: number, ty: number, tz: number, fl = 0.2) => {
     const dx = tx - px[i], dy = bottom[i] ? 0 : ty - py[i], dz = tz - pz[i], d = Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-6;
     const al = (hx[i] * dx + hy[i] * dy + hz[i] * dz) / d;
-    return Math.min(v * clamp(0.2 + 1.2 * al, 0.2, 1), 6 + 2.5 * d);
+    return Math.min(v * clamp(fl + (1.4 - fl) * al, fl, 1), 6 + 2.5 * d);
   };
   function startAct(i: number) {
     const o = i * 5, tot = hRt[o] + hRt[o + 1] + hRt[o + 2] + hRt[o + 3] + hRt[o + 4], L = len[i], r = rad[i];
@@ -284,13 +285,41 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
     hT[i] = 0;
     if (k === 0) { hS[i] = 1; hDur[i] = hH0[i] + RH() * (hH1[i] - hH0[i]); return; }
     if (k === 1) { // peck: a point on a solid within the leash, a little way off it
-      for (let t = 0; t < 12; t++) {
-        const rr = hLeash[i] * L, a = RH() * 6.283, d = rr >= L * 30 ? RH() * L * 8 : rr * Math.sqrt(RH());
-        const x = clamp((rr >= L * 30 ? px[i] : hmx[i]) + Math.cos(a) * d, field.min[0] + r * 2, field.max[0] - r * 2), z = clamp((rr >= L * 30 ? pz[i] : hmz[i]) + Math.sin(a) * d, field.min[2] + r * 2, field.max[2] - r * 2);
+      const pieces = bottom[i] && field.hard && field.anchors ? field.anchors.filter(q => q.kind !== 'plant' && q.kind !== 'artificial' && Math.hypot(q.x - hmx[i], q.z - hmz[i]) < hLeash[i] * L + q.r) : [];
+      for (let t = 0; t < (pieces.length ? 30 : 12); t++) {
+        const rr = hLeash[i] * L, a = RH() * 6.283, d = rr >= L * 30 ? RH() * L * 8 : rr * Math.sqrt(RH()), q = pieces.length ? pieces[Math.floor(RH() * pieces.length)] : null; // GZ1: a bottom dweller looks for its spot round a placed piece (random floor points almost never lie beside one)
+        const x = clamp(q ? q.x + Math.cos(a) * q.r * 1.1 * Math.sqrt(RH()) : (rr >= L * 30 ? px[i] : hmx[i]) + Math.cos(a) * d, field.min[0] + r * 2, field.max[0] - r * 2), z = clamp(q ? q.z + Math.sin(a) * q.r * 1.1 * Math.sqrt(RH()) : (rr >= L * 30 ? pz[i] : hmz[i]) + Math.sin(a) * d, field.min[2] + r * 2, field.max[2] - r * 2);
         const fl = field.floorAt(x, z), y = clamp((bottom[i] ? fl + r * 1.3 : hmy[i] + (RH() - 0.5) * L * 4), fl + r * 1.3, field.waterTop - r * 2);
-        grad[0] = 0; grad[1] = 0; grad[2] = 0; const c = field.clearance(x, y, z, grad, L * 2);
-        if (c < r * 1.05 || c > r * 2.4 || (!bottom[i] && grad[1] > 0.8) || !isItem(x, y, z, c, r)) continue; // beside a rock face (or under a ledge), not floating, not the floor
-        htx[i] = x; hty[i] = y; htz[i] = z; hqx[i] = grad[0]; hqy[i] = grad[1]; hqz[i] = grad[2]; hS[i] = 4; hDur[i] = (2 + Math.floor(RH() * 4)) * 0.45; return;
+        grad[0] = 0; grad[1] = 0; grad[2] = 0; let c: number;
+        if (bottom[i] && field.hard) { // GZ1: on the floor the field's nearest solid is always the floor, so ask the real pieces: a point on the floor within reach of a rock or wood face
+          const hd = field.hard.call(field, x, y, z, hv);
+          if (hd >= 47 || hd < r * 0.5 || hv[1] > 0.8) continue;
+          c = hd; grad[0] = hv[0]; grad[1] = hv[1]; grad[2] = hv[2];
+        } else {
+          c = field.clearance(x, y, z, grad, L * 2);
+          if (c < r * 1.05 || c > r * 2.4 || (!bottom[i] && grad[1] > 0.8) || !isItem(x, y, z, c, r)) continue; // beside a rock face (or under a ledge), not floating, not the floor
+        }
+        hEx[i] = 0; hPre[i] = 0; let tx = x, ty = y, tz = z;
+        const hard = field.hard;
+        if (hard) { // GZ1: the real surface, found once for this peck (a short march from the field's point, never per frame), and the spot the body must stand so the SNOUT TIP touches it
+          let ax = x, ay = y, az = z, ux = -grad[0], uy = -grad[1], uz = -grad[2], hit = false;
+          for (let m = 0, trav = 0; m < 40 && trav < c + L * 0.6; m++) {
+            const hd = hard.call(field, ax, ay, az, hv);
+            if (hd <= 0.4) { hit = true; break; }
+            let st: number; if (hd < 47) { ux = -hv[0]; uy = -hv[1]; uz = -hv[2]; st = Math.max(hd * 0.85, 0.5); } else st = Math.min(20, c * 0.5 + 2);
+            ax += ux * st; ay += uy * st; az += uz * st; trav += st;
+          }
+          if (!hit) continue; // no real surface within reach of the field's point: not a place to peck
+          hard.call(field, ax + hv[0] * 0.8, ay + hv[1] * 0.8, az + hv[2] * 0.8, hv); // the normal a hair off the surface
+          if (!bottom[i] && hv[1] > 0.8) continue;
+          let fx = -hv[0], fy = -hv[1] * 0.6, fz = -hv[2]; const fm = Math.sqrt(fx * fx + fy * fy + fz * fz) || 1; fx /= fm; fy /= fm; fz /= fm; // the heading it will hold (state 5's ovFace)
+          const sx = ax + hv[0] * L * 0.02 - fx * L * 0.47, sz = az + hv[2] * L * 0.02 - fz * L * 0.47; // snout 0.5 L ahead of the centre (a bobbing pitch costs the 0.03); a 2 % L mouth gap
+          const sy = bottom[i] ? field.floorAt(sx, sz) + r * 1.3 : ay + hv[1] * L * 0.02 - fy * L * 0.47; // a bottom dweller stays on the bed
+          const cs = field.clearance(sx, sy, sz, undefined, r * 2);
+          if (cs < r * 0.3 || sy < field.floorAt(sx, sz) + r || sy > field.waterTop - r) continue;
+          tx = sx; ty = sy; tz = sz; hqx[i] = hv[0]; hqy[i] = hv[1]; hqz[i] = hv[2]; hRq[i] = Math.min(r, cs * 0.85); hEx[i] = 1;
+        }
+        htx[i] = tx; hty[i] = ty; htz[i] = tz; if (!hEx[i]) { hqx[i] = grad[0]; hqy[i] = grad[1]; hqz[i] = grad[2]; } hS[i] = 4; hDur[i] = (2 + Math.floor(RH() * 4)) * 0.45; return;
       }
       hS[i] = 0; return;
     }
@@ -307,6 +336,15 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       if (rr < L * 30) { const dx = x - hmx[i], dz = z - hmz[i], dd = Math.hypot(dx, dz); if (dd > rr) { x = hmx[i] + dx / dd * rr; z = hmz[i] + dz / dd * rr; } }
       x = clamp(x, field.min[0] + r * 2, field.max[0] - r * 2); z = clamp(z, field.min[2] + r * 2, field.max[2] - r * 2);
       htx[i] = x; hty[i] = bottom[i] ? field.floorAt(x, z) + r * 1.3 : py[i] + (RH() - 0.5) * L; htz[i] = z; hS[i] = 8; hDur[i] = 3 + RH() * 7; }
+  }
+  /** GZ1: the last body length of a peck is a dock, not steering: ease the centre onto the stand point (the snout tip then touches the real surface) and the head round to face it. A real fish this close to a standstill sculls in on its fins; a steered one overshoots and cannot turn in place. */
+  function dock(i: number, dt: number, v: number): number {
+    const dx = htx[i] - px[i], dy = bottom[i] ? 0 : hty[i] - py[i], dz = htz[i] - pz[i], d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (d > 1e-6) { const st = Math.min(d, v * dt) / d; px[i] += dx * st; if (!bottom[i]) py[i] += dy * st; pz[i] += dz * st; }
+    const fx = -hqx[i], fy = bottom[i] ? 0 : -hqy[i] * 0.6, fz = -hqz[i], fm = Math.sqrt(fx * fx + fy * fy + fz * fz) || 1, k = Math.min(1, dt * 4);
+    hx[i] += (fx / fm - hx[i]) * k; hy[i] += (fy / fm - hy[i]) * k; hz[i] += (fz / fm - hz[i]) * k;
+    const hm = Math.sqrt(hx[i] * hx[i] + hy[i] * hy[i] + hz[i] * hz[i]) || 1; hx[i] /= hm; hy[i] /= hm; hz[i] /= hm;
+    return d;
   }
   function habitStep(i: number, dt: number) {
     ovOn = 0; ovSpd = -1; ovFace = 0;
@@ -330,10 +368,20 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       ovOn = 1; ovx = hmx[i] + hnx[i] * L * 1.8; ovy = hmy[i] + hny[i] * L * 1.8; ovz = hmz[i] + hnz[i] * L * 1.8; ovSpd = slow(i, L * 0.9, ovx, ovy, ovz);
       if (Math.hypot(ovx - px[i], ovz - pz[i]) < L * 0.5 || hT[i] > 4) { hS[i] = 0; hT[i] = 0; hCd[i] = Math.max(hCd[i], 2 + RH() * 4); }
     } else if (s === 4) {
+      if (hEx[i]) {
+        if (!hPre[i] && hT[i] < 14) { // first a point out along the normal, so the dock below starts head-on
+          ovOn = 1; ovx = htx[i] + hqx[i] * L * 1.0; ovy = hty[i] + hqy[i] * L * 1.0; ovz = htz[i] + hqz[i] * L * 1.0; ovSpd = slow(i, cr * 0.9 + L * 0.3, ovx, ovy, ovz, 0.5);
+          if (Math.hypot(ovx - px[i], ovz - pz[i], bottom[i] ? 0 : ovy - py[i]) < L * 0.3) hPre[i] = 1;
+        } else if (hT[i] > 18 || (!hPre[i] && hT[i] >= 14)) { hS[i] = 0; hT[i] = 0; } // never got there: no peck from a distance
+        else { ovOn = 1; ovx = htx[i]; ovy = hty[i]; ovz = htz[i]; ovSpd = 0; if (dock(i, dt, Math.max(L * 0.7, 25)) < 1.5) { hS[i] = 5; hT[i] = 0; } }
+        return;
+      }
       ovOn = 1; ovx = htx[i] + hqx[i] * rad[i] * 1.4; ovy = hty[i] + hqy[i] * rad[i] * 1.4; ovz = htz[i] + hqz[i] * rad[i] * 1.4; ovSpd = slow(i, cr * 0.9 + L * 0.3, ovx, ovy, ovz);
       if (Math.hypot(ovx - px[i], ovz - pz[i], bottom[i] ? 0 : ovy - py[i]) < L * 0.5 || hT[i] > 9) { hS[i] = 5; hT[i] = 0; }
     } else if (s === 5) { // pecking: snout to the surface, a few quick bites
-      ovOn = 1; ovx = htx[i] + hqx[i] * rad[i] * 1.4; ovy = hty[i] + hqy[i] * rad[i] * 1.4; ovz = htz[i] + hqz[i] * rad[i] * 1.4; ovSpd = 0; ovFace = 1; ofx = -hqx[i]; ofy = -hqy[i] * 0.6; ofz = -hqz[i];
+      ovOn = 1; ovSpd = 0; ovFace = 1; ofx = -hqx[i]; ofy = -hqy[i] * 0.6; ofz = -hqz[i];
+      if (hEx[i]) { ovx = htx[i]; ovy = hty[i]; ovz = htz[i]; dock(i, dt, L * 0.5); } // held on the stand point, the snout tip on the surface
+      else { ovx = htx[i] + hqx[i] * rad[i] * 1.4; ovy = hty[i] + hqy[i] * rad[i] * 1.4; ovz = htz[i] + hqz[i] * rad[i] * 1.4; }
       if (hT[i] > hDur[i]) { hS[i] = 0; hT[i] = 0; }
     } else if (s === 6) {
       const toB = hLap[i] % 2 === 0; ovOn = 1; ovx = toB ? htx[i] : hqx[i]; ovy = toB ? hty[i] : hqy[i]; ovz = toB ? htz[i] : hqz[i]; ovSpd = slow(i, cr * 1.2, ovx, ovy, ovz);
@@ -797,12 +845,13 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
         grad[0] = 0; grad[1] = 0; grad[2] = 0;
         const c = field.clearance(px[i], py[i], pz[i], grad, m);
         c0[i] = c; g0x[i] = grad[0]; g0y[i] = grad[1]; g0z[i] = grad[2];
-        if (c >= r) break;
+        const rq = hb[i] && hEx[i] && (hS[i] === 4 || hS[i] === 5) ? hRq[i] : r;
+        if (c >= rq) break; // GZ1: at an exact peck the field's fat shape must not hold the mouth off the real surface
         let gl = Math.sqrt(grad[0] * grad[0] + grad[1] * grad[1] + grad[2] * grad[2]);
         if (gl < 1e-6) { // no direction known: head for the middle of the tank
           grad[0] = midX - px[i]; grad[1] = midY - py[i]; grad[2] = midZ - pz[i]; gl = Math.sqrt(grad[0] * grad[0] + grad[1] * grad[1] + grad[2] * grad[2]) || 1;
         }
-        const ux = grad[0] / gl, uy = grad[1] / gl, uz = grad[2] / gl, push = r - c + 0.01;
+        const ux = grad[0] / gl, uy = grad[1] / gl, uz = grad[2] / gl, push = rq - c + 0.01;
         px[i] += ux * push; py[i] += uy * push; pz[i] += uz * push;
         const dg = hx[i] * ux + hy[i] * uy + hz[i] * uz; // stop heading into it
         if (dg < 0) { hx[i] -= dg * ux; hy[i] -= dg * uy; hz[i] -= dg * uz; if (isB) hy[i] = 0; const hm = Math.sqrt(hx[i] * hx[i] + hy[i] * hy[i] + hz[i] * hz[i]); if (hm > 1e-6) { hx[i] /= hm; hy[i] /= hm; hz[i] /= hm; } else { hx[i] = ux; hy[i] = 0; hz[i] = uz; } }

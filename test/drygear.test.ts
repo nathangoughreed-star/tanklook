@@ -31,7 +31,7 @@ describe('one gear model for a dry tank', () => {
   });
   it('a path-1 terrarium (ball python 48 x 24 x 24, leopard gecko 36 x 18 x 18) carries the rows, prices them, and draws each', () => {
     for (const [sp, tank] of [['ballpython', 't48x24x24'], ['leopardgecko', 't36x18x18']] as const) {
-      for (const b of buildsFor([{ species: sp, n: 1 }], getTankModel(tank)!)) {
+      for (const b of buildsFor([{ species: sp, n: 1 }], getTankModel(tank)!, NOW)) {
         const S = b.setup;
         expect(S.tech?.rows, `${sp} ${b.id}`).toBeDefined();
         expect(S.tech!.rows.heatlamp).toBe('dome');

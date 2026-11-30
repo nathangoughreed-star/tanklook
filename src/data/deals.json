@@ -20,11 +20,11 @@
     "light"
    ],
    "price": {
-    "usd": 199.99,
+    "usd": 249.99,
     "regularUsd": 399.99
    },
    "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-aquarium-and-stand-ensemble---36-gallon-fish-tank-78697.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser: save $150 thru 11/25 ($249.99, was $399.99). Bow-front tank, hood with LED, stand. Re-read 2026-11-26 (item 5342773): $199.99 (was $399.99) thru 11/29; stand 30.7 x 15.7 x 30.7 in. Parts sweep 2026-11-26: tank, stand and hood not sold alone; nearest stand sold alone: Top Fin bowfront 36 stand $157.24 on sale (PetSmart 5309122), not modelled (bow shape).",
    "look": {
     "style": "cabinet",
@@ -62,7 +62,7 @@
     "usd": 549.99
    },
    "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-high-definition-led-aquarium-and-stand-ensemble---45-gallon-led-fish-tank-kit-94286.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Extra-tall tank, glass canopy, LED, black stand. Page read 2026-11-16: $549.99, no sale (was $349.99 on 2026-10-19). Catalog tank n_g45_tall is this tank. Parts sweep 2026-11-26: tank, stand, canopy and light are not sold alone; the stand is priced as an Aqueon 36 x 12 cabinet ($269.99), the light as a basic LED bar; a Marineland Perfecto 36 x 13 canopy is $51.99 alone.",
    "look": {
     "style": "cabinet",
@@ -95,11 +95,11 @@
     "light"
    ],
    "price": {
-    "usd": 349.99,
+    "usd": 399.99,
     "regularUsd": 649.99
    },
    "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-modern-led-aquarium-and-stand-ensemble---60-gallon-led-fish-tank-kit-34998.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "saleEnds": "2026-11-29",
    "note": "Glass canopy, hidden LED, modern stand; no sale end date shown. Tank 48.5x12.75x25 in (maker spec): a tall 60, not a breeder.",
    "look": {
@@ -133,11 +133,11 @@
     "light"
    ],
    "price": {
-    "usd": 449.99,
+    "usd": 499.99,
     "regularUsd": 799.99
    },
    "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-high-definition-led-ensemble---75-gallon-fish-tank-kit-with-led-62017.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "look": {
     "style": "cabinet",
     "finish": "black",
@@ -183,7 +183,7 @@
     "regularUsd": 149.99
    },
    "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-aquarium-starter-kit-5262265.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "saleEnds": "2026-11-29",
    "note": "Item 5262265, page read live. Tank 24x12.7x16 in; hood with feeding door, white LED, power filter, heater, thermometer, net. Page says 20% off 20+ gal Essentials kits, thru 11/19 (page read 2026-11-16). Re-read 2026-11-18: now $108.00 (was $149.99), same 20% off 20+ gal Essentials kits thru 11/19. Re-read 2026-11-26: $74.99 (was $149.99), 50% off thru 11/29.",
    "look": {
@@ -218,7 +218,7 @@
     "regularUsd": 149.99
    },
    "url": "https://www.petsmart.com/fish/starter-kits/top-fin-captivate-aquarium-starter-kit-49928.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Item 5277168, page read live. Hexagon tank (no catalog hex this size, so it prices in the demand panel but is not a one-click start); Silenstream PF20, 100 W heater. Re-read 2026-11-26 (parts sweep, page fetched): $74.99, was $149.99, thru 11/29 (item 5277168). Hex hood with feeding door and white LED: kit-only (no hex hood sold alone). Silenstream PF20, 100 W heater: sold alone (library).",
    "look": {
     "lid": "hood",
@@ -260,13 +260,13 @@
     "regularUsd": 179.99
    },
    "url": "https://www.petsmart.com/fish/starter-kits/top-fin-bow-front-aquarium-starter-kit----36-gallon-51163.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read live. Tank 30.7x15.7x22.2 in (PetSmart.ca listing; the .com page redirects); hood, white LED, Silenstream 40 filter, 200 W heater, thermometer, net. No stand. Re-read 2026-11-26 (parts sweep, page fetched): $89.99, was $179.99, thru 11/29 (item 5282370). Bow hood with white LED: kit-only. Silenstream PF40, 200 W heater: sold alone (library).",
    "look": {
     "lid": "hood",
-     "guessed": [
-      "tank height: PetSmart's 30.7 x 15.7 x 22.2 in includes the hood (Nathan 2026-11-28: it read 40 gal); the glass is drawn at the catalog 36 gal bowfront's 20.9 in (Aqueon), ~38 gal inside the glass"
-     ],
+    "guessed": [
+     "tank height: PetSmart's 30.7 x 15.7 x 22.2 in includes the hood (Nathan 2026-11-28: it read 40 gal); the glass is drawn at the catalog 36 gal bowfront's 20.9 in (Aqueon), ~38 gal inside the glass"
+    ],
     "light": {
      "says": "LED in the hood (no watts, Kelvin or PAR published)"
     }
@@ -302,11 +302,11 @@
     "watts": 50
    },
    "price": {
-    "usd": 45,
+    "usd": 44.99,
     "regularUsd": 89.99
    },
    "url": "https://www.petsmart.com/fish/starter-kits/top-fin-cube-aquarium-essentials-starter-kit---10-gallon-100213.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read live, half price. Sold as 10 gallon, but the glass is a 14.09 in cube (about 11.4 gal measured inside, catalogue g8c cube). Tank 14.09 in cube; hood, white LED, Silenstream PF10, 50 W heater, thermometer, 4 in net, test vial. Lane U5 re-read 2026-10-28: $44.99 / $89.99; no end date on the page (Nathan: sale through 2026-11-01), so treat the price as sale-limited. Re-read 2026-11-26 (parts sweep, page fetched): $45.00, was $89.99, thru 11/29 (item 100213). Cube hood with white LED: kit-only. Silenstream PF10, 50 W heater: sold alone (library).",
    "look": {
     "lid": "hood",
@@ -342,7 +342,7 @@
     "usd": 149.99
    },
    "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-led-bubble-wall-aquarium-kit---fish-tank-starter-kit---10-20-gallon-64706.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Item 5308097, page read live. Tank 24.2x13.1x16.6 in; internal filter, air pump and LED bubble wand. No heater. Re-read 2026-11-26 (parts sweep, page fetched): $149.99, no sale (item 5308097). Hood with white LED, LED bubble wand, Top Fin air-1000 pump, internal filter (model not named): hood and wand kit-only. No heater.",
    "look": {
     "lid": "hood",
@@ -375,11 +375,10 @@
     "_nameSrc": "PetSmart gallery image 5300979_alt2 (Included Inside: item 4, PF-S cartridge), read 2026-10-20; the listing text says only Integrated Filter System"
    },
    "price": {
-    "usd": 71.99,
-    "regularUsd": 89.99
+    "usd": 89.99
    },
    "url": "https://www.petsmart.com/fish/starter-kits/top-fin-led-black-glass-aquarium-58620.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Item 5300979, page read live. Tank 20.1x10.1x12.8 in, blue and white LED hood, integrated filter. No heater. Re-read 2026-11-26 (parts sweep, page fetched): $71.99, was $89.99, thru 11/29 (item 5300979). Hood with blue and white LED: kit-only. Filter not named on the page. No heater.",
    "look": {
     "lid": "hood",
@@ -387,8 +386,7 @@
      "says": "LED in the hood (no watts, Kelvin or PAR published)"
     }
    },
-   "img": "https://s7d2.scene7.com/is/image/PetSmart/5300979",
-   "saleEnds": "2026-11-29"
+   "img": "https://s7d2.scene7.com/is/image/PetSmart/5300979"
   },
   {
    "id": "petsmart-fluval-plant-9",
@@ -417,7 +415,7 @@
    },
    "url": "https://www.petsmart.com/fish/starter-kits/fluval-plant-fish-tank-aquarium-starter-kit---9-gallons--34-liters-100587.html",
    "img": "https://s7d2.scene7.com/is/image/PetSmart/5386296",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read live. Tank 14x13x12 in, 7000K plant LED, clear glass cover, AquaClear 20 filter. No heater. Re-read 2026-11-26 (parts sweep, page fetched): $139.99, no sale (item 5386296). Clear glass cover and 7000K plant LED: kit-only (nearest sold alone: Fluval Plant 3.0 15-24 in $149.99, a bigger light). AquaClear 20: sold alone (library).",
    "look": {
     "lid": "glass",
@@ -446,7 +444,7 @@
     "usd": 36.56
    },
    "url": "https://www.walmart.com/ip/Aqua-Culture-5-Gallon-Aquarium-Starter-Kit-With-LED-Lighting/20693704",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Out of stock when the page was read 2026-11-16 ($36.56). LED hood, Tetra internal filter, no heater. 2026-11-18: page shows $36.56 but OUT OF STOCK. Re-read 2026-11-26 in a browser (parts sweep): still OUT OF STOCK, no price shown.",
    "look": {
     "lid": "hood",
@@ -481,7 +479,7 @@
     "usd": 52.97
    },
    "url": "https://www.walmart.com/ip/Vibrant-Life-10-Gallon-Aquarium-Starter-Kit-with-Blue-and-White-LED-Lights/15316464908",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-10-19 in a browser. In stock. 75 gph power filter, blue and white LED hood, no heater. Re-read 2026-11-26 in a browser (parts sweep): $52.97, in stock. LED hood with feeding hole, 75 GPH filter, no heater.",
    "look": {
     "lid": "hood",
@@ -515,10 +513,10 @@
     "name": "Tetra Whisper PF20"
    },
    "price": {
-    "usd": 142.97
+    "usd": 119.14
    },
    "url": "https://www.walmart.com/ip/Tetra-Aquarium-20-Gallon-Complete-Tropical-Fish-Tank-Kit-with-LED-Lighting-and-Decor-for-Freshwater-Fish/51494060",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-10-19 in a browser. In stock. Tank 24x12x16 in; hinged LED hood, Whisper PF20, heater, thermometer. Re-read 2026-11-26 in a browser (parts sweep): $142.97 (was $119.14), in stock. Hinged LED hood, filter, heater (watts not stated), thermometer, decor.",
    "look": {
     "lid": "hood",
@@ -557,7 +555,7 @@
     "usd": 158.42
    },
    "url": "https://www.walmart.com/ip/Aqueon-Aquarium-Starter-Kit-with-LED-Lighting-20-High/424027537",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-10-19 in a browser. In stock. Low-profile LED hood, QuietFlow 10 filter, 100 W preset heater. Re-read 2026-11-26 in a browser (parts sweep): $158.42, in stock. LED hood, QuietFlow 10, 100 W preset heater, thermometer, net.",
    "look": {
     "lid": "hood",
@@ -623,11 +621,10 @@
     "name": "Imagitarium power filter"
    },
    "price": {
-    "usd": 69.74,
-    "regularUsd": 92.99
+    "usd": 92.99
    },
    "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-2015-w-x-126-h-10-gallon-3946395",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser. Store pickup only (not shipped); stock depends on the store. LED hood, power filter, heater. Re-read 2026-11-26 in a browser (parts sweep): $69.74, reg $92.99 (25% off, no end date shown). Hood with LED and feeding door, adjustable heater (watts not stated), HOB filter, strip thermometer, net: hood kit-only.",
    "look": {
     "lid": "hood",
@@ -661,11 +658,10 @@
     "name": "Imagitarium power filter"
    },
    "price": {
-    "usd": 110.99,
-    "regularUsd": 147.99
+    "usd": 147.99
    },
    "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-2417-w-x-1735-h-20-gallon-3946408",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser. Store pickup only (not shipped); stock depends on the store. 24.17 in wide, 17.35 in high; LED hood with feeding door, power filter, heater. Re-read 2026-11-26 in a browser (parts sweep): $110.99, reg $147.99 (no end date shown); only 1 left.",
    "look": {
     "lid": "hood",
@@ -699,11 +695,10 @@
     "name": "Imagitarium power filter"
    },
    "price": {
-    "usd": 134.99,
-    "regularUsd": 179.99
+    "usd": 179.99
    },
    "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-3633-w-x-159-h-40-gallons-3946424",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser. Store pickup only (not shipped); stock depends on the store. 36.33 in wide, 15.9 in high; LED hood, filter, heater. Re-read 2026-11-26 in a browser (parts sweep): $134.99, reg $179.99 (no end date shown); only 1 left.",
    "look": {
     "lid": "hood",
@@ -733,11 +728,10 @@
     "heater"
    ],
    "price": {
-    "usd": 122.24,
-    "regularUsd": 162.99
+    "usd": 162.99
    },
    "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-3012-w-x-2082-h-29-gallon-3946416",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser. Store pickup only (not shipped); stock depends on the store. Contents as the 10 and 20 gal sizes. Re-read 2026-11-26 in a browser (parts sweep): $122.24, reg $162.99 (no end date shown); pickup only (ship not available).",
    "look": {
     "lid": "hood",
@@ -771,11 +765,10 @@
     "heater"
    ],
    "price": {
-    "usd": 187.49,
-    "regularUsd": 249.99
+    "usd": 249.99
    },
    "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-4775-w-x-2389-h-55-gallons-3946432",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser; contents re-read 2026-11-18 (TL1): aquarium hood with LED and feeding door, heater, hang-on-back power filter, thermometer strip, net. Store pickup only (not shipped); stock depends on the store. Re-read 2026-11-26 in a browser (parts sweep): $187.49, reg $249.99 (no end date shown); only 1 left.",
    "look": {
     "lid": "hood",
@@ -964,7 +957,7 @@
     "regularUsd": 129.99
    },
    "url": "https://www.amazon.com/dp/B0DT1VKK9S",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-10-19 in a browser. In stock, sold by Amazon.com. LED hood, SmartClean filter, preset heater. Re-read 2026-11-18: $121.02, in stock. Re-read 2026-11-26 in a browser (parts sweep): $103.99 new, list $129.99, in stock.",
    "look": {
     "lid": "hood",
@@ -1002,7 +995,7 @@
     "regularUsd": 189.99
    },
    "url": "https://www.amazon.com/dp/B0DT1NMX61",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-10-19 in a browser. In stock, sold by Amazon.com. LED hood, SmartClean filter, preset heater. Re-read 2026-11-18: $181.51, in stock. Re-read 2026-11-26 in a browser (parts sweep): $151.99 new, list $189.99, in stock.",
    "look": {
     "lid": "hood",
@@ -1077,7 +1070,7 @@
    },
    "url": "https://www.petsmart.com/reptile/habitats-and-decor/terrariums/thrive-andtrade-desert-essentials-kit---40g-87137.html",
    "img": "https://s7d2.scene7.com/is/image/PetSmart/5360732",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-10-27 (fetched through a page summarizer, not a browser): $129.99, struck-through $259.99, banner 'Save 50% on select Thrive reptile terrariums, price displayed', no end date shown (a report that this sale ended 2026-09-27 is contradicted by the page, but other PetSmart listings of the kit showed $124.99-$249.99, so re-check). Contents: 40 gal glass terrarium 36x18x18 in with front doors, screen lid with feeding door, 100 W Arcadia basking spot, 23 W desert UVB bulb, two 8.5 in dome lamps, two thermometer/hygrometers, one food/water dish. NOT included: thermostat, hides, substrate, supplements. The build's own thermostat, UVB (a 23 W compact is not a linear T5; the kit's is left unused and not credited) and hides stay priced. Credited against the kit: tank, lid, dome lamp, basking bulb, gauge. Re-read 2026-11-26 (parts sweep, page fetched): $129.99, was $259.99, thru 11/29. Kit: 36x18x18 glass, front doors, screen lid; 100 W basking bulb, 23 W desert UVB, two 8.5 in domes, two thermo-hygrometers. Sold alone: Thrive Open Glass 40 gal $114.99 (not front-opening), Zoo Med Deep Dome 8.5 in $29.98.",
    "saleEnds": "2026-11-29"
   },
@@ -1100,12 +1093,12 @@
     "bulb"
    ],
    "price": {
-    "usd": 109.99,
+    "usd": 111,
     "regularUsd": 219.99
    },
    "url": "https://www.petsmart.com/reptile/habitats-and-decor/terrariums/zoo-med-20-gallon-leopard-gecko-reptihabitat-5351767.html",
    "img": "https://s7d2.scene7.com/is/image/PetSmart/5351767",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "saleEnds": "2026-11-29",
    "note": "Page read 2026-10-27 (page summarizer): $199.99, struck-through $219.99, no end date; other PetSmart listings of the same kit showed $99.99 and $125.99 (both out of stock or an ended promotion). Contents: 20 gal glass terrarium with sliding screen top, 20 lb ReptiSand, Mini Combo Deep Dome fixture, 75 W basking spot, 75 W red infrared heat lamp, medium dish, Habba hut, digital thermometer (no hygrometer), calcium and vitamin samples. NOT included: thermostat, UVB, hygrometer. Credited: tank, lid, dome, basking bulb; the sand, hut and dish are worth under $30 and are not credited. Out of stock online when read 2026-11-16. Re-read 2026-11-26 (parts sweep, page fetched): $109.99, was $219.99, thru 11/29. Kit: 30x12x12 glass with sliding screen top, Mini Combo Deep Dome, Basking Spot 75 W, red IR 75 W, digital thermometer. Sold alone: Mini Deep Dome $21.99, Basking Spot 75 W $10.98; the 30x12x12 terrarium is not sold alone.",
    "est": true
@@ -1154,7 +1147,7 @@
     "regularUsd": 150
    },
    "url": "https://www.petco.com/shop/en/petcostore/product/imagitarium-40-gallon-breeder-open-glass-aquarium-tank",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser: $75.00 (was $150.00 on 2026-10-27), store pickup / same-day only. Open-top aquarium glass, not a front-opening terrarium: needs a screen lid (sold separately). No sale end shown. Re-read 2026-11-26 in a browser (parts sweep): $75.00, reg $150.00, tank only."
   },
   {
@@ -1179,7 +1172,7 @@
    },
    "url": "https://www.target.com/p/-/A-88867032",
    "img": "https://target.scene7.com/is/image/Target/GUEST_e6b62798-4b3d-4a5f-bea3-78a68203451e",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Search snippet only: $205.99 against $249.99 (a second Target listing $249.99, was $299.99). Bare terrarium with screen top; dearer than the Thrive kit. 2026-11-18: page opens (Repti Zoo 40 gal terrarium) but shows no price in the browser; last price (10-27) NOT re-confirmed; asOf left at 10-27 and confidence stays low. Re-read 2026-11-26 (parts sweep, page fetched): $199.99, was $299.99. 36x18x18 glass, double hinged front doors, mesh top, no accessories."
   },
   {
@@ -1206,7 +1199,7 @@
    },
    "url": "https://joshsfrogs.com/kp/bearded-dragon-complete-kit-24x18x18-kit0016",
    "img": "https://joshsfrogs.com/media/image/bearded_dragon_complete_kit-91c8abd3.png",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-10-28 by the deals sweep (agentC/sweep-terrarium.json): Exo Terra Pro glass terrarium 24x18x18 in, two 5.5 in reflector dome fixtures, 75 W basking bulb, 13 W desert UVB bulb, digital thermometer, liner, dish, manzanita wood. In stock. No regular price shown. NOT listed: thermostat, substrate. Rated gallons not stated (about 33 from the size). Shipping on dry goods is quoted in the cart, so none is added here. Re-read 2026-11-26 (parts sweep): $341.06; every part sold alone at Josh's Frogs (Exo Terra Pro 24x18x18 $169.99, 2 Zilla 5.5 in domes $17.95 each, Zilla 75 W spot $8.95, Fluker's 13 W 10.0 UVB $22.49, Exo Terra digital thermometer $16.25, liner, dish, wood): parts sum $286.01, so the kit costs $55 more than its parts."
   },
   {
@@ -1228,11 +1221,11 @@
     "_nameSrc": "PetSmart kit contents graphic (item 9), seen by Nathan 2026-10-20"
    },
    "price": {
-    "usd": 82.99,
+    "usd": 82.49,
     "regularUsd": 164.99
    },
    "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-all-in-one-aquarium-starter-kit---29-gallon-fish-tank-104184.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser: save 20% on 20+ gal Essentials kits thru 11/19. Contents re-read 2026-11-18 (TL1): hood with feeding door, white LED, heater, filter, thermometer, 6 in net, test vial (no separate lid). Re-read 2026-11-26 (parts sweep, page fetched): $82.99, was $164.99, thru 11/29 (item 5262164). Hood with white LED: kit-only. Filter and heater not named on the page.",
    "look": {
     "lid": "hood",
@@ -1269,7 +1262,7 @@
     "regularUsd": 249.99
    },
    "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-all-in-one-aquarium-starter-kit---55-gallon-fish-tank-104186.html",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser: save 20% on 20+ gal Essentials kits thru 11/19. Contents re-read 2026-11-18 (TL1): hood with feeding door, white LED, heater, filter, thermometer, 6 in net, test vial (no separate lid). Re-read 2026-11-26 (parts sweep, page fetched): $124.99, was $249.99, thru 11/29 (item 5262267). Hood with white LED: kit-only. Filter and heater not named on the page.",
    "look": {
     "lid": "hood",
@@ -1304,7 +1297,7 @@
     "usd": 108
    },
    "url": "https://www.walmart.com/ip/Vibrant-Life-20-Gallon-Aquarium-Starter-Kit-with-Blue-and-White-LED-Lights/15303758976",
-   "asOf": "2026-11-26",
+   "asOf": "2026-11-30",
    "note": "Page read 2026-11-16 in a browser. In stock, sold by Walmart. 125 gph power filter, blue and white LED clip light, hood with feeding door, no heater. Re-read 2026-11-26 in a browser (parts sweep): $108.00, in stock. LED hood, 125 GPH filter, no heater.",
    "look": {
     "lid": "hood",

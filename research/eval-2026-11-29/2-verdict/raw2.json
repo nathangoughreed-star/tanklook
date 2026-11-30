@@ -1,0 +1,443 @@
+[
+ {
+  "name": "G1L 10g betta+8chili+5panda+2nerite, LID",
+  "pct": 107,
+  "space": 107,
+  "filt": 13,
+  "floor": 54,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:problem behaviour:ok fullness:problem",
+  "items": [
+   "[minimums/problem] 5 Panda corydoras: estimated from a gallon figure (Seriously Fish: 10.8 gal, the smallest such tank is a 15 gal): wants about 292 sq in of floor, this tank has 200 sq in of floor",
+   "[social/caution] Panda corydoras: group of 5: A little under: 6 or more is the usual group",
+   "[environment/problem] Chili rasbora with Nerite snail (zebra): water chemistry: pH 5.0-7.0 against its 7.0-8.5 (Nerite snail (zebra))",
+   "[fullness/problem] 107% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 352,
+  "upkeep": 17,
+  "dwarn": [
+   "Betta: expertise: intermediate animal, you chose beginner",
+   "Chili rasbora: expertise: intermediate animal, you chose beginner",
+   "Panda corydoras: tank size: estimated from a gallon figure (Seriously Fish: 10.8 gal, the smallest such tank is a 15 gal): wants about 1885 cm2 of floor, this tank has 1290 cm2 of floor",
+   "Panda corydoras: group: wants 6 or more, you have 5",
+   "Nerite snail (zebra): compatibility: water chemistry: pH 7.0-8.5 against its 5.0-7.0 (Chili rasbora)"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "G1min 10g same at published MIN counts (4 panda), LID",
+  "pct": 103,
+  "space": 103,
+  "filt": 12,
+  "floor": 44,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:problem behaviour:ok fullness:problem",
+  "items": [
+   "[minimums/problem] 4 Panda corydoras: estimated from a gallon figure (Seriously Fish: 10.8 gal, the smallest such tank is a 15 gal): wants about 292 sq in of floor, this tank has 200 sq in of floor",
+   "[social/caution] Panda corydoras: group of 4: Shoaling catfish; small groups may turn shy",
+   "[environment/problem] Chili rasbora with Nerite snail (zebra): water chemistry: pH 5.0-7.0 against its 7.0-8.5 (Nerite snail (zebra))",
+   "[fullness/problem] 103% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 342,
+  "upkeep": 16,
+  "dwarn": [
+   "Betta: expertise: intermediate animal, you chose beginner",
+   "Chili rasbora: expertise: intermediate animal, you chose beginner",
+   "Panda corydoras: tank size: estimated from a gallon figure (Seriously Fish: 10.8 gal, the smallest such tank is a 15 gal): wants about 1885 cm2 of floor, this tank has 1290 cm2 of floor",
+   "Panda corydoras: group: wants 6 or more, you have 4",
+   "Nerite snail (zebra): compatibility: water chemistry: pH 7.0-8.5 against its 5.0-7.0 (Chili rasbora)"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "G2L 20g 12 neon + 3 kuhli (published min), LID",
+  "pct": 77,
+  "space": 77,
+  "filt": 17,
+  "floor": 23,
+  "worst": "Caution",
+  "cats": "minimums:ok social:caution environment:ok behaviour:ok fullness:ok",
+  "items": [
+   "[social/caution] Kuhli loach: group of 3: May be shy and stressed alone; tends to stay hidden"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 392,
+  "upkeep": 19,
+  "dwarn": [
+   "Kuhli loach: group: wants 5 or more, you have 3"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "G2L2 20g 20 neon + 4 kuhli (published max), LID",
+  "pct": 107,
+  "space": 107,
+  "filt": 25,
+  "floor": 30,
+  "worst": "Problem",
+  "cats": "minimums:ok social:caution environment:ok behaviour:ok fullness:problem",
+  "items": [
+   "[social/caution] Kuhli loach: group of 4: A little under: 5 or more is the usual group",
+   "[fullness/problem] 107% of the swimming room: too many for this tank"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 424,
+  "upkeep": 26,
+  "dwarn": [
+   "Kuhli loach: group: wants 5 or more, you have 4"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "G6L 20g reef starter LID",
+  "pct": 75,
+  "space": 75,
+  "filt": 45,
+  "floor": 24,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:ok behaviour:ok fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Royal gramma: estimated from a gallon figure (LiveAquaria: 30 gal, the smallest such tank is a 30 gal breeder): wants about 622 sq in of floor, this tank has 288 sq in of floor",
+   "[minimums/problem] 1 Yellow watchman goby: estimated from a gallon figure (Bulk Reef Supply: 20 gal, the smallest such tank is a 20 gal long): wants about 384 sq in of floor, this tank has 288 sq in of floor",
+   "[minimums/problem] 1 Firefish goby: estimated from a gallon figure (LiveAquaria: 20 gal, the smallest such tank is a 20 gal long): wants about 30.1\" long, this one is 24\" long"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 852,
+  "upkeep": 70,
+  "dwarn": [
+   "Firefish goby: tank size: estimated from a gallon figure (LiveAquaria: 20 gal, the smallest such tank is a 20 gal long): wants about 77 cm long, this one is 61 cm long",
+   "Royal gramma: tank size: estimated from a gallon figure (LiveAquaria: 30 gal, the smallest such tank is a 30 gal breeder): wants about 4014 cm2 of floor, this tank has 1858 cm2 of floor",
+   "Yellow watchman goby: tank size: estimated from a gallon figure (Bulk Reef Supply: 20 gal, the smallest such tank is a 20 gal long): wants about 2479 cm2 of floor, this tank has 1858 cm2 of floor"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "G9 20g 12 danio + 5 bronze cory (unheated list), LID",
+  "pct": 114,
+  "space": 114,
+  "filt": 32,
+  "floor": 67,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:caution behaviour:ok fullness:problem",
+  "items": [
+   "[minimums/problem] 5 Bronze corydoras: estimated from a gallon figure (Aquariadise: 20 gal, the smallest such tank is a 20 gal long): wants about 384 sq in of floor, this tank has 288 sq in of floor",
+   "[environment/caution] Heater not chosen: Zebra danio, Bronze corydoras want 72–79 °F, and the water would follow the assumed 70 °F room",
+   "[fullness/problem] 114% of the swimming room: too many for this tank"
+  ],
+  "missing": [
+   "a heater"
+  ],
+  "unchecked": 0,
+  "setupUsd": 409,
+  "upkeep": 20,
+  "dwarn": [
+   "Bronze corydoras: tank size: estimated from a gallon figure (Aquariadise: 20 gal, the smallest such tank is a 20 gal long): wants about 2479 cm2 of floor, this tank has 1858 cm2 of floor"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "G10 40g 20 guppies, LID",
+  "pct": 72,
+  "space": 72,
+  "filt": 6,
+  "floor": 0,
+  "worst": "Caution",
+  "cats": "minimums:ok social:caution environment:ok behaviour:ok fullness:ok",
+  "items": [
+   "[social/caution] Guppy: Kept 1 male to 2 females: 1 male to 2-3 females; males chase females nonstop. Mixed groups breed fast. Your mix is short on females"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 722,
+  "upkeep": 31,
+  "dwarn": [],
+  "tsum": null
+ },
+ {
+  "name": "G11 10g 8 ember tetra, LID",
+  "pct": 54,
+  "space": 54,
+  "filt": 2,
+  "floor": 0,
+  "worst": "Compatible",
+  "cats": "minimums:ok social:ok environment:ok behaviour:ok fullness:ok",
+  "items": [],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 296,
+  "upkeep": 11,
+  "dwarn": [],
+  "tsum": null
+ },
+ {
+  "name": "G12 40g 8 mollies, LID",
+  "pct": 43,
+  "space": 43,
+  "filt": 21,
+  "floor": 0,
+  "worst": "Caution",
+  "cats": "minimums:ok social:caution environment:ok behaviour:ok fullness:ok",
+  "items": [
+   "[social/caution] Black molly: Kept 1 male to 3 females: Keep more females than males so one female is not hounded. Your mix is short on females"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 585,
+  "upkeep": 25,
+  "dwarn": [],
+  "tsum": null
+ },
+ {
+  "name": "B3L 40g 2 goldfish + 1 betta, LID",
+  "pct": 58,
+  "space": 58,
+  "filt": 37,
+  "floor": 14,
+  "worst": "Caution",
+  "cats": "minimums:ok social:ok environment:caution behaviour:ok fullness:ok",
+  "items": [
+   "[environment/caution] Temperature: Only one shared temperature (75 °F); no operating margin. Fancy goldfish (68–75 °F) and Betta (75–84 °F) meet at that one value"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 566,
+  "upkeep": 19,
+  "dwarn": [
+   "Betta: expertise: intermediate animal, you chose beginner"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "B11L 10g 3 bettas, LID",
+  "pct": 51,
+  "space": 51,
+  "filt": 6,
+  "floor": 0,
+  "worst": "Caution",
+  "cats": "minimums:ok social:ok environment:ok behaviour:caution fullness:ok",
+  "items": [
+   "[behaviour/caution] Betta is best kept one to a tank: expect fighting"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 232,
+  "upkeep": 10,
+  "dwarn": [
+   "Betta: expertise: intermediate animal, you chose beginner"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "B7 20g carpet+stemred+rotala, light 0.05, LID",
+  "pct": 43,
+  "space": 43,
+  "filt": 2,
+  "floor": 0,
+  "worst": "Compatible",
+  "cats": "minimums:ok social:ok environment:ok behaviour:ok fullness:ok",
+  "items": [],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 395,
+  "upkeep": 12,
+  "dwarn": [
+   "Carpet patch: needs CO2",
+   "Red stem plant: needs CO2",
+   "Rotala: needs ferts"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "B8 20g carpet+stemred+rotala, default light, LID",
+  "pct": 43,
+  "space": 43,
+  "filt": 2,
+  "floor": 0,
+  "worst": "Compatible",
+  "cats": "minimums:ok social:ok environment:ok behaviour:ok fullness:ok",
+  "items": [],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 395,
+  "upkeep": 12,
+  "dwarn": [
+   "Carpet patch: needs CO2",
+   "Red stem plant: needs CO2",
+   "Rotala: needs ferts"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "B21 20g anubias+crypt only, default light, LID (control)",
+  "pct": 43,
+  "space": 43,
+  "filt": 4,
+  "floor": 0,
+  "worst": "Compatible",
+  "cats": "minimums:ok social:ok environment:ok behaviour:ok fullness:ok",
+  "items": [],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 381,
+  "upkeep": 12,
+  "dwarn": [],
+  "tsum": null
+ },
+ {
+  "name": "B5L 10g reef 2 ocellaris + BTA, light 0.15, LID",
+  "pct": 70,
+  "space": 70,
+  "filt": 101,
+  "floor": 14,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:problem behaviour:ok fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Bubble-tip anemone: estimated from a gallon figure (Coral Magazine: 30 gal, the smallest such tank is a 30 gal): wants about 647 sq in of floor, this tank has 200 sq in of floor",
+   "[minimums/problem] 2 Ocellaris clownfish: estimated from a gallon figure (Bulk Reef Supply: 15 gal, the smallest such tank is a 15 gal): wants about 24\" long, this one is 20\" long",
+   "[environment/unknown] Bubble-tip anemone: Tank maturity: best in a tank at least 6 months old, with stable water and steady light (the tool cannot check this)",
+   "[environment/unknown] Bubble-tip anemone: Stings and wanders: it can sting small fish and shrimp and drift into a pump or overflow; guard intakes (the tool cannot check this)",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)"
+  ],
+  "missing": [],
+  "unchecked": 2,
+  "setupUsd": 642,
+  "upkeep": 46,
+  "dwarn": [
+   "Ocellaris clownfish: tank size: estimated from a gallon figure (Bulk Reef Supply: 15 gal, the smallest such tank is a 15 gal): wants about 61 cm long, this one is 51 cm long",
+   "Bubble-tip anemone: expertise: intermediate animal, you chose beginner"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "B22 10g reef 2 ocellaris + BTA, light default, LID",
+  "pct": 70,
+  "space": 70,
+  "filt": 101,
+  "floor": 14,
+  "worst": "Problem",
+  "cats": "minimums:problem social:ok environment:problem behaviour:ok fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Bubble-tip anemone: estimated from a gallon figure (Coral Magazine: 30 gal, the smallest such tank is a 30 gal): wants about 647 sq in of floor, this tank has 200 sq in of floor",
+   "[minimums/problem] 2 Ocellaris clownfish: estimated from a gallon figure (Bulk Reef Supply: 15 gal, the smallest such tank is a 15 gal): wants about 24\" long, this one is 20\" long",
+   "[environment/unknown] Bubble-tip anemone: Tank maturity: best in a tank at least 6 months old, with stable water and steady light (the tool cannot check this)",
+   "[environment/unknown] Bubble-tip anemone: Stings and wanders: it can sting small fish and shrimp and drift into a pump or overflow; guard intakes (the tool cannot check this)",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)"
+  ],
+  "missing": [],
+  "unchecked": 2,
+  "setupUsd": 642,
+  "upkeep": 46,
+  "dwarn": [
+   "Ocellaris clownfish: tank size: estimated from a gallon figure (Bulk Reef Supply: 15 gal, the smallest such tank is a 15 gal): wants about 61 cm long, this one is 51 cm long",
+   "Bubble-tip anemone: expertise: intermediate animal, you chose beginner"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "B23 20g 10 cardinals NO FILTER, LID",
+  "pct": 63,
+  "space": 63,
+  "filt": 9,
+  "floor": 0,
+  "worst": "Caution",
+  "cats": "minimums:ok social:ok environment:caution behaviour:ok fullness:ok",
+  "items": [
+   "[environment/caution] Filter not chosen: a filter sized for this tank is strongly recommended"
+  ],
+  "missing": [
+   "a filter"
+  ],
+  "unchecked": 0,
+  "setupUsd": 387,
+  "upkeep": 13,
+  "dwarn": [],
+  "tsum": null
+ },
+ {
+  "name": "B24 20g axolotl + 6 neon, LID",
+  "pct": 59,
+  "space": 59,
+  "filt": 74,
+  "floor": 44,
+  "worst": "Problem",
+  "cats": "minimums:ok social:caution environment:problem behaviour:problem fullness:ok",
+  "items": [
+   "[social/caution] Neon tetra: group of 6: Neons are usually kept in schools of 8 or more; fewer may stress and hide",
+   "[environment/problem] Temperature: No suitable shared temperature identified. Axolotl (59–64 °F) and Neon tetra (70–77 °F) have no recorded range in common",
+   "[behaviour/problem/keptRed] Axolotl with Neon tetra: would eat it (our judgment: no source on file)"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 416,
+  "upkeep": 23,
+  "dwarn": [
+   "Axolotl: expertise: intermediate animal, you chose beginner",
+   "Neon tetra: compatibility: it would eat this one (Axolotl)",
+   "Neon tetra: group: wants 8 or more, you have 6"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "B25 75g 1 oscar + 1 jack dempsey + 1 convict, LID",
+  "pct": 71,
+  "space": 71,
+  "filt": 99,
+  "floor": 38,
+  "worst": "Problem",
+  "cats": "minimums:problem social:caution environment:problem behaviour:ok fullness:ok",
+  "items": [
+   "[minimums/problem] 1 Oscar: wants a tank at least 23.6\" front to back (Seriously Fish), this one is 18\" front to back",
+   "[social/caution] Convict cichlid: group of 1: Best kept as one male and one female; a lone fish is fine but a pair shows the real behaviour",
+   "[environment/caution] Jack Dempsey cichlid: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it",
+   "[environment/caution] Convict cichlid: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it",
+   "[environment/unknown] Jack Dempsey cichlid: Adult size: grows to about 9-10 in and needs a tank at least 4 ft long (64 gal for a pair); sold at 1-2 in (the tool cannot check this)",
+   "[environment/unknown] Jack Dempsey cichlid: Tankmates: pugnacious and eats any fish that fits its mouth; keep only with robust, similar-sized cichlids and catfish, never peaceful or small fish (the tool cannot check this)",
+   "[environment/unknown] Jack Dempsey cichlid: Breeding: pairs are hostile to their own kind and to similar-shaped fish; give caves and flat rocks, and separate rivals (the tool cannot check this)",
+   "[environment/unknown] Jack Dempsey cichlid: Substrate and plants: digs in sand and uproots plants; use fine sand, dim light, and plants tied to wood or rock (the tool cannot check this)",
+   "[environment/unknown] Jack Dempsey cichlid: Water: below about 78 F it is calmer (Aquariadise); warmer water raises aggression (the tool cannot check this)",
+   "[environment/unknown] Convict cichlid: Breeding: becomes violent when breeding and will attack fish several times its size; a species tank or a pair, with caves (the tool cannot check this)",
+   "[environment/problem] Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)"
+  ],
+  "missing": [],
+  "unchecked": 6,
+  "setupUsd": 1058,
+  "upkeep": 34,
+  "dwarn": [
+   "Oscar: expertise: intermediate animal, you chose beginner",
+   "Jack Dempsey cichlid: expertise: intermediate animal, you chose beginner"
+  ],
+  "tsum": null
+ },
+ {
+  "name": "B26 40g 6 tiger barbs + 4 angelfish, LID",
+  "pct": 93,
+  "space": 93,
+  "filt": 81,
+  "floor": 0,
+  "worst": "Problem",
+  "cats": "minimums:ok social:caution environment:caution behaviour:problem fullness:caution",
+  "items": [
+   "[social/caution] Tiger barb: group of 6: In small groups, fin-nipping may be aimed at tankmates",
+   "[environment/caution] High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)",
+   "[behaviour/problem/keptRed] Tiger barb with Angelfish: would harass its long fins (our judgment: no source on file)",
+   "[fullness/caution] 93% of the swimming room: nearly full"
+  ],
+  "missing": [],
+  "unchecked": 0,
+  "setupUsd": 668,
+  "upkeep": 33,
+  "dwarn": [
+   "Tiger barb: compatibility: would harass its long fins (Angelfish)",
+   "Tiger barb: group: wants 8 or more, you have 6",
+   "Angelfish: compatibility: it would harass this one's long fins (Tiger barb)"
+  ],
+  "tsum": null
+ }
+]

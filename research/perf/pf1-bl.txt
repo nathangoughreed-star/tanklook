@@ -1,0 +1,17 @@
+[   0 s] measuring 45637220 (build 3316)
+[   2 s] machine load: {"at":"2026-11-29T19:01:43.770Z","cpuBusyPct":13,"node":43,"msedge":14,"chrome":19,"claude":27,"devPorts":[5181,5184,5194,5195,5196,5197,5198,5199,5291,5292,5293,5294,5295,5296],"underLoad":true}
+[   2 s] dev server http://localhost:5623/
+[  14 s] desktop research/perf/stress-scene.json
+[  40 s]   gpu 28.36 ms, cpu 21.5 ms, 2300 calls, 6646836 tris; rebuild 1416.3 ms; first frame 8830 ms
+[  40 s] breakdown research/perf/stress-scene.json
+
+TankLook perf baseline: 4563722 (build 3316), ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11), timer queries on
+Load: before cpu 13 % (dev ports 5181 5184 5194 5195 5196 5197 5198 5199 5291 5292 5293 5294 5295 5296), after cpu 30 %  -> numbers taken UNDER LOAD
+
+desktop 1050x850: view | GPU ms | CPU ms | calls | tris k | geo/tex/prog | heap MB | first frame ms (dev) | rebuild ms | edit median ms (worst)
+research/perf/stress-scene.json|  28.36 |   21.5 |  2300 |  6647 | 394/14/56   |   37.7 |    8830 |  1416.3 |    - (-)
+
+breakdown research/perf/stress-scene.json (GPU ms saved by hiding, alternating frames): plantClip+card+post 10.79 (260), MeshBasicMaterial 3.02 (45), solid 2.12 (30), fishCard+card (transparent) 1.83 (369), post 1.68 (14), sub+post 1.5 (3)
+  CPU self ms per draw: getParameters deps/three.js:11500 4.933, uniform3fv 3.531, uniform4fv 1.78, getProgram deps/three.js:16372 1.318, upload deps/three.js:10814 1.277, uniform1fv 1.154, WebGLRenderer.renderBufferDirect deps/three.js:15996 0.945, setValueV1fArray deps/three.js:10607 0.903
+
+Written research/perf/pf1-baseline.json in 121 s.

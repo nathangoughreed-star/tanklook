@@ -1,0 +1,8 @@
+Start-Process : Cannot validate argument on parameter 'ArgumentList'. The argument is null or empty. Provide an 
+argument that is not null or empty, and then try the command again.
+At C:\Users\nreed\Glass Box\.claude\worktrees\ecstatic-dirac-2c45e9\scripts\lowprio.ps1:13 char:54
++ ... FilePath $Cmd[0] -ArgumentList ($Cmd | Select-Object -Skip 1) -NoNewW ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Start-Process], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Microsoft.PowerShell.Commands.StartProcessCommand
+ 

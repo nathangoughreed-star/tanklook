@@ -31,6 +31,7 @@ export type GearSide = 'left' | 'right';
 export const keep = <M extends THREE.Material>(m: M) => { m.userData.keep = true; return m; };
 export const WET = keep(new THREE.MeshBasicMaterial({ vertexColors: true }));
 export const ROOM = keep(new THREE.MeshBasicMaterial({ vertexColors: true }));
+ROOM.userData.gloss = 0.1; // RR4 (fx sheen): plastic gear bodies outside the water shine faintly (render/sheen.ts GLOSS.plastic)
 export const GLOW = keep(new THREE.MeshBasicMaterial({ vertexColors: true }));
 /** Clear parts (glass, acrylic, tubing, bubbles, falling water): nearly clear face-on, brighter and more opaque edge-on, like real glass. */
 export const CLEAR = keep(new THREE.ShaderMaterial({

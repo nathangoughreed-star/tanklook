@@ -1,0 +1,61 @@
+{
+ "view": "research/perf/stress-scene.json",
+ "pairs": 20,
+ "fish": 122,
+ "canvas": [
+  1216,
+  752
+ ],
+ "out": {
+  "full": {
+   "cpu": 39,
+   "gpu": 33.42,
+   "roam": 2,
+   "crawl": 0.5,
+   "cling": 0.2,
+   "render": 34,
+   "calls": 2300,
+   "tris": 6646836
+  },
+  "swim off": {
+   "cpu": 35.7,
+   "gpu": 33.33,
+   "roam": 0.4,
+   "crawl": 0.1,
+   "cling": 0,
+   "render": 33.6,
+   "calls": 2300,
+   "tris": 6646836
+  },
+  "sway off": {
+   "cpu": 41.5,
+   "gpu": 33.4,
+   "roam": 2.2,
+   "crawl": 0.6,
+   "cling": 0.2,
+   "render": 35.5,
+   "calls": 2300,
+   "tris": 6646836
+  },
+  "both off": {
+   "cpu": 36.4,
+   "gpu": 33.58,
+   "roam": 0.4,
+   "crawl": 0.1,
+   "cling": 0,
+   "render": 34.2,
+   "calls": 2300,
+   "tris": 6646836
+  },
+  "fish hidden": {
+   "cpu": 12.7,
+   "gpu": 29.44,
+   "roam": 2.1,
+   "crawl": 0.5,
+   "cling": 0.2,
+   "render": 7.8,
+   "calls": 834,
+   "tris": 4559228
+  }
+ }
+}
