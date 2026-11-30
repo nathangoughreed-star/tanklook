@@ -12,7 +12,7 @@ while IFS= read -r f; do
     public/*|src/*|test/*) class=code ;;
     research/groups-sources.md) class=code ;;   # read by test/da3Warnings + nanocrays (other research .md are only written by tests)
     *.md) ;;
-    research/*.png|research/*.jpg|research/*.jpeg|research/*.webp|research/*.gif|research/*.svg|research/*.html) ;;
+    research/*.png|research/*.jpg|research/*.jpeg|research/*.webp|research/*.gif|research/*.svg|research/*.html|research/*.pdf) ;;
     handoff/*.png|handoff/*.jpg|handoff/*.webp|prompts/*) ;;
     .claude/*|scripts/*.py|scripts/*.sh|scripts/*.ps1|.gitignore|.github/workflows/queue.yml) [ "$class" = docs ] && class=tooling ;;
     scripts/live-status.mjs|scripts/request-status.mjs|scripts/red-hours.mjs) [ "$class" = docs ] && class=tooling ;;   # standalone, imported by nothing
