@@ -20,8 +20,8 @@
    ]
   },
   "decorativeImgOk": [
-   "freshwater-decorative:320",
-   "freshwater-themed:320"
+   "freshwater-decorative:0",
+   "freshwater-themed:0"
   ],
   "terrariumCats": [
    "Filter",
@@ -42,6 +42,8 @@
   ],
   "oldSiteHasShell": false
  },
- "fails": [],
+ "fails": [
+  "add own: (async () => { const t = await import('/src/scene/tech.ts'); return { rows: [...document.querySelect :: {\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":190,\"scriptId\":\"3978\",\"exceptio"
+ ],
  "errors": []
 }
