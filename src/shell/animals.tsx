@@ -21,6 +21,10 @@ import {
 import { wantsAlbino } from '../data/species';
 import { setForm } from './logic/animals';
 import { Icon } from './ui';
+import { PlantArt } from './plants';
+import { addPiece, removePiece } from './logic/scape';
+import { coralCards, coralsInTank } from './logic/corals';
+import { isSalt } from '../scene/stockEdit';
 import { SpeciesListDialog, speciesCount } from './speciesList';
 import { useFishSwimming } from './view';
 import { dragOut } from './drag';
@@ -219,10 +223,38 @@ export function AnimalsSection({ store, getViewer, pending }: { store: Store; ge
           </div>
         </div>
       ))}
+      {!pending && isSalt(S) ? <CoralsPicker store={store} q={query.q} /> : null}
       <div class="endnote hint"><button type="button" class="linkbtn" onClick={() => setListOpen(true)}>See all {speciesCount()} species</button> with sizes, levels and where they are from.</div>
       {pv.shown ? <div class="endnote hint">{pv.shown} {pv.shown === 1 ? 'animal' : 'animals'} shown{pv.hidden ? `, ${pv.hidden} held back by "Fits this tank"` : ''}.</div> : null}
       </>)}
       {listOpen ? <SpeciesListDialog store={store} onClose={() => setListOpen(false)} onOpen={id => { setListOpen(false); setPvId(id); }} /> : null}
+    </div>
+  );
+}
+
+/** EV3 (R224): corals under Animals in a saltwater tank. A coral is a reef piece, so Add places it on the open spot (select it to move it); each card says its care level, light and height. */
+function CoralsPicker({ store, q }: { store: Store; q: string }) {
+  const S = store.tank, cards = coralCards(S, q, store.scene.units), have = coralsInTank(S);
+  if (!cards.length && !have.length) return null;
+  return (
+    <div class="pgroup corals" data-corals>
+      <div class="cap">Corals <span class="n">{cards.length}</span></div>
+      <div class="hint">Corals are placed pieces, not swimmers. Each wants its own light: the verdict checks it against the light you set.</div>
+      {have.length ? <div class="stock" aria-label="Corals in the tank">{have.map(h => (
+        <div class="srow"><button type="button" class="nm" onClick={() => store.selectItem(h.id)}><span class="t">{h.label}</span></button>
+          <button type="button" class="btn icon sm ghost" aria-label={`Remove ${h.label}`} title="Take it out" onClick={() => removePiece(store, h.id)}><Icon name="x" /></button></div>))}</div> : null}
+      <div class="pgrid">
+        {cards.map(c => (
+          <div class="ptile coral" data-coral={c.id} title={c.hint}>
+            <div class="tart"><PlantArt id={c.id} /></div>
+            <div class="tname">{c.label}</div>
+            <div class="tmeta"><span>{c.size}</span>{c.care ? <span class="care">{c.care}</span> : null}</div>
+            <div class="tmeta"><span>{c.light}</span></div>
+            <small class="why">{c.place}</small>
+            <button type="button" class="btn sm" onClick={() => addPiece(store, c.id)}>Add</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

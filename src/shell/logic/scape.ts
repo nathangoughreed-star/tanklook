@@ -173,14 +173,15 @@ export function libraryView(s: TankSetup, sec: ScapeSec, q: string, why: Map<str
   const rows: LibRow[] = [];
   for (const k of kindsOf(sec)) {
     if (k === 'coral' && !salt) continue; // live rock and corals show in a saltwater tank only
-    const chips = Object.entries(LIBRARY).filter(([id, v]) => v.kind === k && variantInScope(id) && (!v.salt || salt) && (!needle || `${v.label} ${v.hint} ${KINDS[k]}`.toLowerCase().includes(needle)))
+    if (sec === 'plants' && salt && (k === 'plant' || k === 'artificial')) continue; // EV3 (R224): no freshwater plants in the sea; macroalgae is the plant of a reef (corals are under Animals)
+    const chips = Object.entries(LIBRARY).filter(([id, v]) => v.kind === k && variantInScope(id) && (!v.salt || salt) && !(sec === 'plants' && salt && k === 'coral' && id !== 'macroalgae') && (!needle || `${v.label} ${v.hint} ${KINDS[k]}`.toLowerCase().includes(needle)))
       .map(([id, v]) => ({ id, label: v.label, hint: v.hint, salt: !!v.salt, why: why.get(id) ?? '' }))
       // greyed ones sink below the rest of their row, as in the old gate
       .sort((a, b) => (a.why ? 1 : 0) - (b.why ? 1 : 0));
     if (chips.length) rows.push({ kind: k, label: KINDS[k], chips });
   }
   const shown = rows.reduce((n, r) => n + r.chips.length, 0);
-  return { rows, shown, none: shown ? '' : needle ? `Nothing in ${sec === 'plants' ? 'Plants' : 'Hardscape and Decor'} matches "${q.trim()}".` : 'Nothing to offer for this kind of setup.' };
+  return { rows, shown, none: shown ? '' : needle ? `Nothing in ${sec === 'plants' ? 'Plants' : 'Hardscape and Decor'} matches "${q.trim()}".` : sec === 'plants' && salt ? 'Freshwater plants do not live in saltwater, and no marine plant is on offer here. Corals are under Animals.' : 'Nothing to offer for this kind of setup.' };
 }
 
 // ---------------------------------------------------------------------------------------------------------------- placed pieces

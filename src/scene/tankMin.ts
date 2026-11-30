@@ -130,6 +130,13 @@ export function recommendedOf(m: Measured, f: Fmt = CM): string {
   if (m.limiting === 'water') return `below the recommended size: ${m.site} gives ${m.states} of water, ${haveOf(m, f)}; a small volume swings fast`;
   return `below the recommended size: ${m.site} recommends ${m.mark === 'derived (est)' ? 'about ' : ''}${what(m, f, m.need)}, ${haveOf(m, f)}`;
 }
+/** EV3 (R224): a shortfall the reader cannot see is not "below the recommended size". A tank sold as 24 in long measures 23.9 in inside: "recommends about 24 in long, this one is 23.9 in long" read as a contradiction, and "24 in, this one is 24 in" too.
+ *  A length, width or height within 0.75 % (at least 3 mm: rounding) of the Recommended mark counts as meeting it; areas use the same share, and a volume is never rounded away. */
+export const sameInPrint = (m: Measured, f: Fmt = CM): boolean => {
+  if (m.limiting === 'water') return false;
+  const near = Math.abs(m.need - m.have) <= (m.limiting === 'floor area' ? m.need * 0.015 : Math.max(3, m.need * 0.0075));
+  return near || (m.limiting === 'floor area' ? f.area(m.need) === f.area(m.have) : what(m, f, m.need) === what(m, f, m.have));
+};
 /** The red sentence of a row in these units: the unmet measure, or why it is not assessed. */
 export const reasonIn = (x: MinRow, f: Fmt = CM) => x.assessed ? reasonOf(x.measure, f) : `not assessed: the tank holds no water (${f.len(x.depthMm)}), and no source states a minimum water depth`;
 /** Advisories that never fail, in these units. */
