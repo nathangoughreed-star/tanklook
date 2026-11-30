@@ -24,13 +24,13 @@ describe('encounter scripts in the review tank (20 minutes, two seeds)', () => {
   const runs = [1, 2].map(sd => run(sd, 1200));
   const logs = runs.flatMap(r => r.col.enc.log.map(l => ({ ...l, kind: r.col.all.get(l.a)?.kind ?? '' }))), done = logs.filter(l => l.type !== 'dom' || l.winner >= 0); // an approach that is broken off (a fright) has no result
   it('dominance happens for gudgeons and kribs, as approach -> show -> charge -> break', () => {
-    for (const k of ['peacockgudgeon', 'kribensis']) { const d = done.filter(l => l.type === 'dom' && l.kind === k); expect(d.length, k).toBeGreaterThanOrEqual(2); for (const l of d) expect(l.phases.slice(0, 2)).toEqual(['approach', 'show']); }
+    for (const k of ['peacockgudgeon', 'kribensis']) { const d = done.filter(l => l.type === 'dom' && l.kind === k); expect(d.length, k).toBeGreaterThanOrEqual(2); for (const l of d) { expect(l.phases[0]).toBe('approach'); expect(['show', 'sizeup']).toContain(l.phases[1]); } }
     expect(logs.filter(l => l.type === 'dom' && l.phases.includes('break')).length).toBeGreaterThan(4);
   });
   it('a display lasts the species time, a charge is capped, and encounters are not constant', () => {
     for (const l of done.filter(l => l.type === 'dom' && l.phases.includes('charge'))) {
       const sp = BH_SPECIES[l.kind].mind.display!;
-      expect(l.show).toBeGreaterThanOrEqual(sp.show[0] - 0.1); expect(l.show).toBeLessThanOrEqual(sp.show[1] + 0.1);
+      expect(l.show).toBeGreaterThanOrEqual(sp.show[0] - 0.1); expect(l.show).toBeLessThanOrEqual(sp.show[1] * (l.phases.includes('sizeup') ? 2 : 1) + 0.1);
       expect(l.charge).toBeLessThanOrEqual(sp.chase + 0.1);
     }
     for (const k of ['peacockgudgeon', 'kribensis']) expect(logs.filter(l => l.type === 'dom' && l.kind === k).length / 2, k).toBeLessThan(40); // per 20 minutes
@@ -42,6 +42,11 @@ describe('encounter scripts in the review tank (20 minutes, two seeds)', () => {
     expect(court('kribensis').some(l => l.phases.includes('quiver'))).toBe(true);
     expect(logs.filter(l => l.type === 'court' && l.phases.includes('mouth') && l.phases.includes('drift')).length).toBeGreaterThanOrEqual(2);
     expect(logs.filter(l => l.type === 'line').length).toBeGreaterThanOrEqual(4);
+  });
+  it('R208b: same-sex rivals size each other up (sizeup phase, parallel and circling), and a krib male drives a female hard', () => {
+    expect(done.filter(l => l.type === 'dom' && l.phases.includes('sizeup') && l.phases.includes('charge')).length).toBeGreaterThanOrEqual(2);
+    expect(done.filter(l => l.type === 'dom' && l.kind === 'kribensis' && l.phases.includes('show') && !l.phases.includes('sizeup')).length + done.filter(l => l.type === 'dom' && l.phases.includes('show')).length).toBeGreaterThanOrEqual(1); // intruders still get the one-sided show
+    expect(logs.filter(l => l.type === 'drive' && l.kind === 'kribensis').length).toBeGreaterThanOrEqual(1);
   });
   it('no cave occupation: only males own places, courting leaves it that way', () => {
     for (const r of runs) { const females = new Set([...r.col.all.values()].filter(e => e.sex === 'f').map(e => e.id)); for (const p of r.map.places) if (p.owner != null) expect(females.has(p.owner)).toBe(false); }

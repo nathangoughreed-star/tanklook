@@ -24,6 +24,8 @@ export interface DispSpec {
 }
 export interface CourtSpec {
   kind: 'lead' | 'line';
+  /** R208b: driving, a persistent fast chase of a female by a male (danios, livebearers, cichlids): starts per minute, seconds [min, max], chaser speed multiple; distinct from follow / lead / line */
+  drive?: { rate: number; time: [number, number]; speed: number };
   /** starts per minute at full interest, range in body lengths, display seconds; the female quivers and arches (krib); `line` = most males in the line (cory) */
   rate: number; range: number; show: [number, number]; quiver?: boolean; line?: number;
 }
@@ -36,7 +38,7 @@ export interface RegInfo {
   /** an encounter ended: 1 won, 0 neither (courting), -1 lost */
   done(outcome: number): void;
 }
-interface Enc { type: 'dom' | 'court' | 'line'; a: number; b: number; males: number[]; phase: string; t: number; t0: number; dur: number; answered: boolean; decided?: boolean; winner: number; side: number; start: V3; chargeT?: number; showT?: number }
+interface Enc { type: 'dom' | 'court' | 'line' | 'drive'; a: number; b: number; males: number[]; phase: string; t: number; t0: number; dur: number; answered: boolean; decided?: boolean; winner: number; side: number; start: V3; mid?: V3; chargeT?: number; showT?: number }
 export interface EncLog { t: number; type: string; a: number; b: number; winner: number; phases: string[]; /** seconds of the charge and of the display */ charge: number; show: number }
 
 export class Encounters {
@@ -105,6 +107,7 @@ export class Encounters {
         const ro = this.regs.get(o.id); if (o.id === id || o.kind !== me.kind || o.sex !== 'f' || !ro?.obeys || this.by.has(o.id) || ro.busy() || (this.pairCool.get(`${id}:${o.id}`) ?? 0) > this.now) continue;
         const d = this.dist(me, o); if (d < c.range * me.len && d < bd) { bd = d; best = o; }
       }
+      if (best && c.drive && this.rnd() < c.drive.rate / 120 * (0.5 + r.soc)) { this.startDrive(me, best, c.drive.time); return; }
       if (best && this.rnd() < c.rate / 120 * (0.5 + r.soc)) this.startCourt(me, best);
     }
   }
@@ -114,6 +117,9 @@ export class Encounters {
     const side = this.rnd() < 0.5 ? -1 : 1;
     this.begin({ type: 'dom', a: a.id, b: b.id, males: [], phase: 'approach', t: 0, t0: this.now, dur: 0, answered: false, winner: -1, side, start: [a.x, a.y, a.z] }, [a.id, b.id]);
   }
+  private startDrive(m: ColonyEntry, f: ColonyEntry, time: [number, number]) {
+    this.begin({ type: 'drive', a: m.id, b: f.id, males: [], phase: 'drive', t: 0, t0: this.now, dur: time[0] + (time[1] - time[0]) * this.rnd(), answered: false, winner: -1, side: 1, start: [m.x, m.y, m.z] }, [m.id, f.id]);
+  }
   private startCourt(m: ColonyEntry, f: ColonyEntry) {
     const c = this.regs.get(m.id)!.court!;
     if (c.kind === 'line') {
@@ -121,7 +127,7 @@ export class Encounters {
       this.begin({ type: 'line', a: f.id, b: f.id, males, phase: 'line', t: 0, t0: this.now, dur: 9 + 6 * this.rnd(), answered: false, winner: -1, side: 1, start: [f.x, f.y, f.z] }, [f.id, ...males]);
     } else this.begin({ type: 'court', a: m.id, b: f.id, males: [], phase: 'follow', t: 0, t0: this.now, dur: c.show[0] + (c.show[1] - c.show[0]) * this.rnd(), answered: false, winner: -1, side: 1, start: [m.x, m.y, m.z] }, [m.id, f.id]);
   }
-  private go(e: Enc, phase: string, dur = 0) { if (e.phase === 'charge') e.chargeT = e.t; if (e.phase === 'show') e.showT = e.t; e.phase = phase; e.t = 0; e.dur = dur; this.cur.get(e)?.push(phase); }
+  private go(e: Enc, phase: string, dur = 0) { if (e.phase === 'charge') e.chargeT = e.t; if (e.phase === 'show' || e.phase === 'sizeup') e.showT = e.t; e.phase = phase; e.t = 0; e.dur = dur; this.cur.get(e)?.push(phase); }
   private finish(e: Enc, outcomeA: number) {
     this.encs.splice(this.encs.indexOf(e), 1);
     const ids = e.type === 'line' ? [e.a, ...e.males] : [e.a, e.b];
@@ -148,6 +154,7 @@ export class Encounters {
     const abort = e.type === 'line' ? this.regs.get(e.a)!.busy() : ra.busy() || rb.busy();
     if (abort || this.now - e.t0 > 70) { e.winner = -1; this.finish(e, 0); return; } // interrupted (a fright, too long): no result, no rank change
     if (e.type === 'dom') this.stepDom(e, A, B, ra.disp!);
+    else if (e.type === 'drive') this.stepDrive(e, A, B, ra.court!);
     else if (e.type === 'court') this.stepCourt(e, A, B, ra.court!);
     else this.stepLine(e, B);
   }
@@ -159,8 +166,21 @@ export class Encounters {
       const stand = this.pointFrom(B, toA, 1.0 * len); stand[1] = Math.max(stand[1], B.y - 0.2 * len);
       this.set(A.id, { go: stand, speed: 0, fins: true, disp: 0, face: null });
       this.set(B.id, { hold: true, face: toA, fins: false, disp: 0 });
-      if (Math.hypot(A.x - stand[0], A.z - stand[2]) < 0.5 * len || (e.t > 3 && this.dist(A, B) < 1.4 * len)) this.go(e, 'show', sp.show[0] + (sp.show[1] - sp.show[0]) * this.rnd());
+      if (Math.hypot(A.x - stand[0], A.z - stand[2]) < 0.5 * len || (e.t > 3 && this.dist(A, B) < 1.4 * len)) {
+        if (A.kind === B.kind && A.sex === B.sex) { // R208b: two males size each other up: parallel, circling, until one gives way
+          const sa = this.score(A.id, false), sb = this.score(B.id, false); e.winner = sa >= sb ? A.id : B.id; e.mid = [(A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2];
+          this.go(e, 'sizeup', 2 * (sp.show[0] + (sp.show[1] - sp.show[0]) * this.rnd()));
+        } else this.go(e, 'show', sp.show[0] + (sp.show[1] - sp.show[0]) * this.rnd());
+      }
       else if (e.t > 8) { e.winner = -1; this.finish(e, 0); }
+      return;
+    }
+    if (e.phase === 'sizeup' && e.mid) { // both display side by side, anti-parallel, circling the middle (natural speed = tail-beating bursts)
+      const th = e.t * 0.9, r = 0.7 * len, m = e.mid;
+      const pt = (ph: number): V3 => [m[0] + Math.cos(th + ph) * r, m[1], m[2] - Math.sin(th + ph) * r];
+      this.set(A.id, { go: pt(0), speed: 0, fins: true, disp: code, act: 'show' });
+      this.set(B.id, { go: pt(Math.PI), speed: 0, fins: true, disp: code, act: 'show' });
+      if (e.t >= e.dur) this.go(e, 'charge');
       return;
     }
     if (e.phase === 'show') {
@@ -189,6 +209,15 @@ export class Encounters {
     this.set(W.id, { go: back, speed: 0, fins: false, disp: 0, act: 'show' });
     this.set(L.id, { go: this.pointFrom(L, this.yawTo(W, L), 5 * len), speed: 1.2, fins: false, disp: 0, act: 'flee' });
     if (e.t >= e.dur) this.finish(e, 1);
+  }
+
+  /** Driving: the male chases the female hard and keeps at it (fins up, colour-up flag), she runs; it ends when his time is up, then he turns away. */
+  private stepDrive(e: Enc, M: ColonyEntry, F: ColonyEntry, c: CourtSpec) {
+    const sp = c.drive!, len = M.len;
+    if (e.t < e.dur) {
+      this.set(M.id, { go: [F.x, F.y, F.z], speed: sp.speed, fins: true, disp: 4, act: 'chase' });
+      this.set(F.id, { go: this.pointFrom(F, this.yawTo(M, F) + (Math.sin(e.t * 0.7) * 50), 6 * len), speed: sp.speed * 0.85, fins: false, disp: 0, act: 'flee' });
+    } else { this.set(M.id, { go: this.pointFrom(M, this.yawTo(F, M), 3 * len), speed: 0, fins: false, disp: 0, act: 'show' }); if (e.t >= e.dur + 1.5) this.finish(e, 0); }
   }
 
   private stepCourt(e: Enc, M: ColonyEntry, F: ColonyEntry, c: CourtSpec) {
