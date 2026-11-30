@@ -702,5 +702,149 @@
   ],
   "errPct": -18,
   "inRange": false
+ },
+ {
+  "id": "apogee-fluval59-gravel",
+  "group": "apogee-water",
+  "fixture": "Fluval Plant 3.0 (59 W, 48-60 in) over a 90 gal, 23 in to gravel, glass top, centre brace, 100%",
+  "watts": 59,
+  "tech": "led-planted",
+  "depthIn": 21,
+  "ours": 67,
+  "substrateMean": 56.9,
+  "expected": [
+   51,
+   52
+  ],
+  "errPct": 30,
+  "inRange": false
+ },
+ {
+  "id": "apogee-fluval59-15in",
+  "group": "apogee-water",
+  "fixture": "same, 15 in below the lights (mid-water)",
+  "watts": 59,
+  "tech": "led-planted",
+  "depthIn": 13,
+  "ours": 89.2,
+  "substrateMean": 56.9,
+  "expected": [
+   87,
+   91
+  ],
+  "errPct": 0,
+  "inRange": true
+ },
+ {
+  "id": "aco-fluval59-75gal",
+  "group": "apogee-water",
+  "fixture": "Fluval Plant 3.0 (59 W) over a 75 gal through a Versa-Top, at the substrate",
+  "watts": 59,
+  "tech": "led-planted",
+  "depthIn": 20,
+  "ours": 69.3,
+  "substrateMean": 58.5,
+  "expected": [
+   63,
+   63
+  ],
+  "errPct": 10,
+  "inRange": false
+ },
+ {
+  "id": "asg-hygger36-12",
+  "group": "apogee-air",
+  "fixture": "Hygger 24/7 Planted (36 W, 36 in), 12 in below",
+  "watts": 36,
+  "tech": "led-white",
+  "depthIn": 12,
+  "ours": 60.2,
+  "substrateMean": 21.9,
+  "expected": [
+   132,
+   132
+  ],
+  "errPct": -54,
+  "inRange": false
+ },
+ {
+  "id": "asg-hygger36-18",
+  "group": "apogee-air",
+  "fixture": "Hygger 24/7 Planted (36 W, 36 in), 18 in below",
+  "watts": 36,
+  "tech": "led-white",
+  "depthIn": 18,
+  "ours": 38.6,
+  "substrateMean": 21.9,
+  "expected": [
+   113,
+   113
+  ],
+  "errPct": -66,
+  "inRange": false
+ },
+ {
+  "id": "asg-vivio-12",
+  "group": "apogee-air",
+  "fixture": "Beamswork Vivio 36-40 in, 12 in below (watts unknown, 36 W assumed)",
+  "watts": 36,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 57.7,
+  "substrateMean": 21.2,
+  "expected": [
+   65,
+   65
+  ],
+  "errPct": -11,
+  "inRange": false
+ },
+ {
+  "id": "asg-chi90pro-12",
+  "group": "phone-app",
+  "fixture": "Chihiros WRGB II 90 Pro (100 W, 36 in), 12 in below",
+  "watts": 100,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 167.3,
+  "substrateMean": 60.7,
+  "expected": [
+   204,
+   306
+  ],
+  "errPct": -34,
+  "inRange": false
+ },
+ {
+  "id": "asg-chi90pro-18",
+  "group": "phone-app",
+  "fixture": "Chihiros WRGB II 90 Pro (100 W, 36 in), 18 in below",
+  "watts": 100,
+  "tech": "led-planted",
+  "depthIn": 18,
+  "ours": 107.3,
+  "substrateMean": 60.7,
+  "expected": [
+   124,
+   186
+  ],
+  "errPct": -31,
+  "inRange": false
+ },
+ {
+  "id": "asg-fluval59-12",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (59 W, 48-60 in), 12 in below",
+  "watts": 59,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 69.9,
+  "substrateMean": 27.5,
+  "expected": [
+   130,
+   142
+  ],
+  "errPct": -49,
+  "inRange": false
  }
 ]

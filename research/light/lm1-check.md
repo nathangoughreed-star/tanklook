@@ -48,9 +48,18 @@ Validation only: nothing in the model was tuned. Sim = `lightEnv` (generic fixtu
 | t5-1x54-24 | 1 x 54 W T5HO at the top of a 24 in tank | 54 | t5-refl | 22 | 40 (35-45) | 41 | +3% | B |
 | t5-2x55-20 | 2 x 55 W T5HO, 20 in from the substrate (45 gal 36 x 18 x 12) | 110 | t5-refl | 12 | 45 (35-50) | 80.8 | +80% | B/C |
 | t5-2x35-25 | 2 x 35 W T5HO (29 in), 32 x 18 x 25 in, 3 in above water | 70 | t5-refl | 25 | 80 (80-80) | 65.4 | -18% | C |
+| apogee-fluval59-gravel | Fluval Plant 3.0 (59 W, 48-60 in) over a 90 gal, 23 in to gravel, glass top, centre brace, 100% | 59 | led-planted | 21 | 51.5 (51-52) | 67 | +30% | A |
+| apogee-fluval59-15in | same, 15 in below the lights (mid-water) | 59 | led-planted | 13 | 89 (87-91) | 89.2 | 0% | A |
+| aco-fluval59-75gal | Fluval Plant 3.0 (59 W) over a 75 gal through a Versa-Top, at the substrate | 59 | led-planted | 20 | 63 (63-63) | 69.3 | +10% | B |
+| asg-hygger36-12 | Hygger 24/7 Planted (36 W, 36 in), 12 in below | 36 | led-white | 12 | 132 (132-132) | 60.2 | -54% | B |
+| asg-hygger36-18 | Hygger 24/7 Planted (36 W, 36 in), 18 in below | 36 | led-white | 18 | 113 (113-113) | 38.6 | -66% | B |
+| asg-vivio-12 | Beamswork Vivio 36-40 in, 12 in below (watts unknown, 36 W assumed) | 36 | led-planted | 12 | 65 (65-65) | 57.7 | -11% | C |
+| asg-chi90pro-12 | Chihiros WRGB II 90 Pro (100 W, 36 in), 12 in below | 100 | led-planted | 12 | 255 (204-306) | 167.3 | -34% | C |
+| asg-chi90pro-18 | Chihiros WRGB II 90 Pro (100 W, 36 in), 18 in below | 100 | led-planted | 18 | 155 (124-186) | 107.3 | -31% | C |
+| asg-fluval59-12 | Fluval Plant 3.0 (59 W, 48-60 in), 12 in below | 59 | led-planted | 12 | 136 (130-142) | 69.9 | -49% | B |
 
 ## Bias
-All: n=44, median -38%, in the source range 5/44.
+All: n=53, median -37%, in the source range 6/53.
 
 ### By source group
 | bucket | n | median error | range |
@@ -58,45 +67,52 @@ All: n=44, median -38%, in the source range 5/44.
 | aquariumpardata | 18 | -37% | -57% to 34% |
 | portland-in-air | 3 | -45% | -48% to -45% |
 | jbl | 4 | -42% | -62% to -35% |
-| fluval | 11 | -64% | -83% to 36% |
+| fluval | 12 | -56% | -83% to 36% |
 | gensou | 2 | +48% | 25% to 70% |
 | fishtanksetups | 2 | -22% | -29% to -16% |
 | t5 | 4 | -7% | -20% to 80% |
+| apogee-water | 3 | +10% | 0% to 30% |
+| apogee-air | 3 | -54% | -66% to -11% |
+| phone-app | 2 | -32% | -34% to -31% |
 
 ### By lamp
 | bucket | n | median error | range |
 |---|---|---|---|
-| led-planted | 27 | -40% | -83% to 70% |
-| led-white | 13 | -44% | -62% to 14% |
+| led-planted | 34 | -33% | -83% to 70% |
+| led-white | 15 | -47% | -66% to 14% |
 | t5-refl | 4 | -7% | -20% to 80% |
 
 ### By depth (in)
 | bucket | n | median error | range |
 |---|---|---|---|
-| 7-13 | 22 | -38% | -57% to 80% |
-| 14-19 | 7 | -35% | -57% to 70% |
-| 20+ | 7 | -18% | -41% to 36% |
+| 7-13 | 27 | -38% | -57% to 80% |
+| 14-19 | 9 | -35% | -66% to 70% |
+| 20+ | 9 | +3% | -41% to 36% |
 | <=6 | 8 | -65% | -83% to -16% |
 
 ### By watts
 | bucket | n | median error | range |
 |---|---|---|---|
-| >40 W | 22 | -35% | -83% to 80% |
-| 21-40 W | 14 | -46% | -83% to 25% |
+| >40 W | 28 | -32% | -83% to 80% |
+| 21-40 W | 17 | -47% | -83% to 25% |
 | <=20 W | 8 | -28% | -57% to 14% |
 
-## Reading the table
-- Beyond 6 in (36 scenarios): median -36%, only 12 within +-30%. LED alone: median -38%, 9 of 32 within +-30%.
-- The in-WATER / substrate scenarios the plant gate actually uses (JBL, Hagen 18 and 24 in, Gensou, Finnex, T5; n=12): median -9%, so the model is roughly right where plants live, and low mainly on the air-gap, near-field and Seneye (aquariumpardata) rows. Those rows are one source with unstated water/air and a different meter; treat the -37% there as probable meter/geometry mismatch as much as model error.
-- Within 6 in of a bar (Fluval chart 3 and 6 in, JBL 4 in): -62% to -83%. Real bars are a dense strip of lenses; ours is two rows of up to 24 points. Nobody grows plants at 3-6 in, so this affects only the PAR-at-surface readout.
-- Spread between similar fixtures is large (Chihiros RGB 60 +34%, Twinstar 900E -36%, same model of lamp): the watts-only estimate carries about +-40% per fixture whatever the tuning. Rated watts are often not wall watts either (Chihiros "50 W" for a 22 in bar is doubtful).
-- T5 HO: median -7%, but one +80% (2 x 55 W with 18-month-old bulbs, 36 x 18 x 12 in tank: old bulbs).
-- No scenario of ours has a depth-trend problem: error does not grow with depth in water (JBL -62/-47/-35/-37% shrinks with depth, i.e. the shortfall is near the lamp).
+## Chrome pass (2026-11-30)
+Claude in Chrome read pages the automated fetch could not (plantedtank.net, Aquarium Co-Op forum, AquascapeGuide; 2Hr Aquarist's PAR post and the ACO Easy Plant 48 OP readings did not turn up, UKAPS gave only a mid-thread page). It added 9 scenarios: Apogee MQ-510 readings in water (Fluval Plant 3.0 59 W over a 90 gal and a 75 gal), the Hygger 24/7 Apogee readings and a few AquascapeGuide aggregate rows. AquascapeGuide's "Online Data" rows are the same Seneye/aquariumpardata numbers, so they are not independent evidence.
+
+## Reading the table (53 scenarios)
+- All: median -37%, 6 in the source range. Beyond 6 in (45): median -34%, 16 within +-30%.
+- **In water at the substrate or at depth, with a meter (Apogee, JBL, Gensou, Hagen chart, Finnex; 15 scenarios): median +1%, 9 within +-30%.** The three Apogee in-water Fluval 59 W readings fit at +30 / 0 / +10% (gravel 51.5 vs 67, 15 in down 89 vs 89, 75 gal 63 vs 69). This is the case the plant gate uses, and the model holds there.
+- It reads low on the in-AIR and distance-below-the-fixture rows: Seneye (aquariumpardata) -37%, Portland -45%, Hygger Apogee in air -54 / -66%, phone app -32%, Fluval chart -56%. Those are small-sample, water-or-air-unstated, different-meter data. The Apogee in-water Fluval 59 W reads +0..+30% on the model while the AquascapeGuide row for the same lamp in air (136 at 12 in) reads -49%: the same lamp differs by 2x between the in-air chart and the in-water Apogee readings in the model's frame. So the gap is mostly the air/water and meter basis of the reference, not a missing efficacy.
+- Within 6 in of a bar: -62 to -83% (our strip is two rows of points; real bars are denser). The surface readout only.
+- Spread between similar fixtures is large (Chihiros RGB 60 +34%, Twinstar 900E -36%): about +-40% per fixture from watts alone.
+- T5 HO: median -7% (one +80%: 18-month-old bulbs).
 
 ## Proposed fixes, ranked by error removed (NOT applied; Nathan decides)
-1. Raise the generic LED wall efficacy (TECHS led-planted / led-white ppe x eta, now 1.15) by about 1.4x (to ~1.6). Removes the -35 to -38% median on 32 LED scenarios beyond 6 in; raises the in-water group from -9% to about +30%, so it overshoots there. A compromise of about 1.2x (1.4) leaves the in-air rows at -25% and the in-water rows near +8%. This reverses part of the 2026-10-27 audit (which lowered it against Fluval 46 W / Gensou): the evidence conflicts, since Gensou reads +25 to +70% here while Seneye rows read -37%. Decide which evidence the gate should follow.
-2. Model the LED bar as a denser, narrower-source strip (more rows / points, or an area source) so near-field (under 6 in) stops reading -60 to -83%. Only matters for the surface readout, not the plant gate.
-3. Give rated vs wall watts a note in the light product notes: error per fixture is +-40% whatever the global factor; the UI's PAR override field (every-price-guess-plus-override rule applies to PAR too) is the real remedy for a known fixture.
-4. T5: leave alone (median -7%); add an age/bulb note instead.
+1. **Do not raise the global LED efficacy.** An earlier draft of this note proposed x1.4. With the Apogee in-water data it would push the in-water cases (the ones that matter) to about +40%. Keep 1.15, or at most a small nudge (x1.1) to centre the in-water scenarios; both leave the in-air rows low.
+2. Label PAR readouts as water-at-substrate estimates with about +-40% per fixture (TECHS `unc` is 0.3 for LED, the data say 0.4): widen it.
+3. Model the LED bar as an area source so the near-field (under 6 in) stops reading -60 to -83%. Surface readout only, not the gate.
+4. Rated vs wall watts: the PAR override field is the per-fixture remedy.
+5. T5: leave alone; an age note for old bulbs.
 
-Gaps: no 2Hr Aquarist, UKAPS, Reef2Reef or Apogee planted-tank tables reachable (blocked); no bare T5 / T8 / CFL / MH planted data; two or more sources per scenario only for a few (Chihiros RGB 60, FugeRay, JBL, Fluval).
+Gaps: no UKAPS / Reef2Reef / 2Hr Aquarist tables found; no bare T5, T8, CFL or metal halide planted data; the ACO Easy Plant 48 Apogee thread's first page did not load.
