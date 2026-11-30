@@ -348,6 +348,8 @@ export interface Item {
   spread?: number;
   stems?: number;
   dens?: number;
+  /** The user's own limit on `stems` / `dens` (%) in place of the established-patch one (scene/patch.ts, PD1, 2026-11-30). */
+  stemsMax?: number; densMax?: number;
   /** Plants: 0 = just planted, ~0.5 = established, 1 = fully grown / overgrown (lane GR1, 2026-10-15). Absent = the
    *  growth at which the species reaches `size` (growthOf in art/plants.ts), so older files draw as they did. With it,
    *  `size` stays the plant's own scale and growth sets how big and how dense it is. */

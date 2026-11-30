@@ -38,6 +38,7 @@ import { FX_KEYS, TONE_NAMES, causticStatus, chooseFx, fxLabel, FX_LABELS, level
 import { lifeStages } from '../data/lifestages';
 import { rng } from '../art/paint';
 import * as IE from '../scene/itemEdit';
+import { stemLimit, densLimit } from '../scene/patch';
 import * as RP from '../scene/rockPile';
 import { scapeSec, type ScapeSec } from '../scene/itemEdit';
 import { gateView, gatedChips, setGate } from './logic/plantGate';
@@ -2298,8 +2299,8 @@ export function attachPanels(store: Store, viewer: Viewer) {
         $('iSpread').min = '10'; $('iSpread').max = String(Math.max(sp, spreadMax(A, it.x, it.depth)));
         setVal('iSpread', sp); setOut('oISpread', fmt(sp) + (it.spread == null ? ' auto' : ''));
       }
-      if (clump) { const n = it.stems ?? clumpAuto(it.variant as PlantType, it.seed, it.size).stems; setVal('iStems', n); setOut('oIStems', n + (it.stems == null ? ' auto' : '')); }
-      if (float) { const d = it.dens ?? 1; setVal('iDens', Math.round(d * 100)); setOut('oIDens', Math.round(d * 100) + '%' + (it.dens == null ? ' auto' : '')); }
+      if (clump) { const n = it.stems ?? clumpAuto(it.variant as PlantType, it.seed, it.size).stems; $('iStems').max = String(Math.max(n, stemLimit(it, s) ?? 40)); setVal('iStems', n); setOut('oIStems', n + (it.stems == null ? ' auto' : '')); }
+      if (float) { const d = it.dens ?? 1; $('iDens').max = String(Math.max(Math.round(d * 100), densLimit(it, s) ?? 300)); setVal('iDens', Math.round(d * 100)); setOut('oIDens', Math.round(d * 100) + '%' + (it.dens == null ? ' auto' : '')); }
       setVal('iYaw', it.yaw); setOut('oIYaw', it.yaw + '°'); setVal('iPitch', it.pitch); setOut('oIPitch', it.pitch + '°'); setVal('iTilt', it.tilt); setOut('oITilt', it.tilt + '°');
       show('#itemBox .orn', it.kind === 'ornament');
       $('iX').min = '0'; $('iX').max = String(Math.round(A.L)); setVal('iX', Math.round(it.x)); setOut('oIX', fmt(it.x));
