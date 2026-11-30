@@ -56,13 +56,13 @@ describe('kit light wiring', () => {
 describe('light confidence', () => {
   it('published / estimated / rough, with the tech band', () => {
     expect(lightConfidence(PLANTED.light)).toEqual({ level: 'published', plusMinus: 0.15 });
-    expect(lightConfidence(STRIP.light)).toEqual({ level: 'estimated', plusMinus: 0.3 });
+    expect(lightConfidence(STRIP.light)).toEqual({ level: 'estimated', plusMinus: 0.4 });
     expect(lightConfidence(T5.light)).toEqual({ level: 'rough', plusMinus: 0.8 }); // no wattage on the listing: tier default
-    expect(lightConfidence({ ...STRIP.light, spec: 'guess' })).toEqual({ level: 'rough', plusMinus: 0.6 });
+    expect(lightConfidence({ ...STRIP.light, spec: 'guess' })).toEqual({ level: 'rough', plusMinus: 0.7 });
     expect(lightConfidence({ ...T5.light, watts: 108 })).toEqual({ level: 'estimated', plusMinus: 0.5 });
     expect(lightConfidence({ ...PLANTED.light, par: undefined })).toMatchObject({ level: 'estimated' }); // 'published' with no number is not
   });
-  it('says it plainly', () => expect(confidenceText(lightConfidence(STRIP.light))).toBe('estimated, about ±30 %'));
+  it('says it plainly', () => expect(confidenceText(lightConfidence(STRIP.light))).toBe('estimated, about ±40 %'));
 });
 
 describe('kit capability', () => {

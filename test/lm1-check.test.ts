@@ -20,7 +20,7 @@ describe('LM1 sim vs reference', () => {
       const m = s.sim, [L, D] = [m.tankIn[0] * IN, m.tankIn[1] * IN];
       const H = m.waterDepthIn * IN + WATERLINE_GAP;
       const S: TankSetup = structuredClone(base);
-      S.tank = { L, D, H, shape: 'rect' } as TankSetup['tank']; S.lid = 'open'; S.water = { ...S.water, on: m.measure !== 'center-in-air', level: 1, opacity: 0 };
+      S.tank = { L, D, H, shape: 'rect' } as TankSetup['tank']; S.lid = m.lid ?? 'open'; S.water = { ...S.water, on: m.measure !== 'center-in-air', level: 1, opacity: 0 };
       S.substrate = { ...S.substrate, show: false }; S.items = []; delete (S as { terrain?: unknown }).terrain;
       Object.assign(S.light, { type: m.type, tech: m.tech, watts: m.watts, count: m.count ?? 1, rows: 1, pattern: 'grid', spacing: 0, height: m.heightAboveWaterIn * IN - WATERLINE_GAP, mount: 'legs' });
       delete S.light.product; delete S.light.par; if (m.cone) S.light.cone = m.cone;

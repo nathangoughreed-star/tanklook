@@ -1194,6 +1194,250 @@
     "heightAboveWaterIn": 3,
     "measure": "center"
    }
+  },
+  {
+   "id": "apogee-fluval59-gravel",
+   "fixture": "Fluval Plant 3.0 (59 W, 48-60 in) over a 90 gal, 23 in to gravel, glass top, centre brace, 100%",
+   "group": "apogee-water",
+   "parLow": 51,
+   "parHigh": 52,
+   "compare": 51.5,
+   "confidence": "A",
+   "sources": [
+    "https://www.plantedtank.net/threads/apogee-mq-510-par-readings-for-fluval-led-3-0-48-60.1278863/"
+   ],
+   "notes": "Apogee MQ-510 in water, hobbyist; 90 gal 48 x 18 x 24 in assumed, 21 in of water, glass top with water staining, a 2.25 in strip of LEDs blocked by the brace (not modelled)",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 59,
+    "tankIn": [
+     53,
+     18,
+     22
+    ],
+    "waterDepthIn": 21,
+    "heightAboveWaterIn": 2,
+    "measure": "center",
+    "lid": "glass"
+   }
+  },
+  {
+   "id": "apogee-fluval59-15in",
+   "fixture": "same, 15 in below the lights (mid-water)",
+   "group": "apogee-water",
+   "parLow": 87,
+   "parHigh": 91,
+   "compare": 89,
+   "confidence": "A",
+   "sources": [
+    "https://www.plantedtank.net/threads/apogee-mq-510-par-readings-for-fluval-led-3-0-48-60.1278863/"
+   ],
+   "notes": "as above, all LEDs 100%; 15 in below the lamp = 13 in below the surface",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 59,
+    "tankIn": [
+     53,
+     18,
+     22
+    ],
+    "waterDepthIn": 21,
+    "heightAboveWaterIn": 2,
+    "measure": "center-at-depth",
+    "atDepthIn": 13,
+    "lid": "glass"
+   }
+  },
+  {
+   "id": "aco-fluval59-75gal",
+   "fixture": "Fluval Plant 3.0 (59 W) over a 75 gal through a Versa-Top, at the substrate",
+   "group": "apogee-water",
+   "parLow": 63,
+   "parHigh": 63,
+   "compare": 63,
+   "confidence": "B",
+   "sources": [
+    "https://forum.aquariumcoop.com/topic/40500-fluval-30-enough-for-75g/"
+   ],
+   "notes": "Apogee MQ-510, one poster (Seattle_Aquarist), full output, substrate 2-3 in deep; 48 x 18 x 21 in tank assumed, 20 in of water, glass lid",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 59,
+    "tankIn": [
+     53,
+     18,
+     21
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 2,
+    "measure": "center",
+    "lid": "glass"
+   }
+  },
+  {
+   "id": "asg-hygger36-12",
+   "fixture": "Hygger 24/7 Planted (36 W, 36 in), 12 in below",
+   "group": "apogee-air",
+   "parLow": 132,
+   "parHigh": 132,
+   "compare": 132,
+   "confidence": "B",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Apogee meter per AquascapeGuide aggregate, 100%, straight under the light, water/air not stated: modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 36,
+    "tankIn": [
+     40,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   }
+  },
+  {
+   "id": "asg-hygger36-18",
+   "fixture": "Hygger 24/7 Planted (36 W, 36 in), 18 in below",
+   "group": "apogee-air",
+   "parLow": 113,
+   "parHigh": 113,
+   "compare": 113,
+   "confidence": "B",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Apogee meter per AquascapeGuide aggregate, 100%, straight under the light, water/air not stated: modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 36,
+    "tankIn": [
+     40,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 18
+   }
+  },
+  {
+   "id": "asg-vivio-12",
+   "fixture": "Beamswork Vivio 36-40 in, 12 in below (watts unknown, 36 W assumed)",
+   "group": "apogee-air",
+   "parLow": 65,
+   "parHigh": 65,
+   "compare": 65,
+   "confidence": "C",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Apogee per AquascapeGuide; wattage assumed",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 36,
+    "tankIn": [
+     42.22222222222222,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   }
+  },
+  {
+   "id": "asg-chi90pro-12",
+   "fixture": "Chihiros WRGB II 90 Pro (100 W, 36 in), 12 in below",
+   "group": "phone-app",
+   "parLow": 204,
+   "parHigh": 306,
+   "compare": 255,
+   "confidence": "C",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Samsung S22 Ultra with the Photone app (not a PAR meter), 100%, modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 100,
+    "tankIn": [
+     40,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   }
+  },
+  {
+   "id": "asg-chi90pro-18",
+   "fixture": "Chihiros WRGB II 90 Pro (100 W, 36 in), 18 in below",
+   "group": "phone-app",
+   "parLow": 124,
+   "parHigh": 186,
+   "compare": 155,
+   "confidence": "C",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Samsung S22 Ultra with the Photone app (not a PAR meter), 100%, modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 100,
+    "tankIn": [
+     40,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 18
+   }
+  },
+  {
+   "id": "asg-fluval59-12",
+   "fixture": "Fluval Plant 3.0 (59 W, 48-60 in), 12 in below",
+   "group": "fluval",
+   "parLow": 130,
+   "parHigh": 142,
+   "compare": 136,
+   "confidence": "B",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "online data, conditions unstated, modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 59,
+    "tankIn": [
+     60,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   }
   }
  ]
 }
