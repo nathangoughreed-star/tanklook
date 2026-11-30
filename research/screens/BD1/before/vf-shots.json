@@ -1,0 +1,58 @@
+{
+ "commit": "d70998b0",
+ "build": 3053,
+ "dirty": false,
+ "when": "2026-11-28T00:18:58.868Z",
+ "size": [
+  1050,
+  850
+ ],
+ "fx": [
+  "none"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "cork": {
+   "shots": [
+    "cork-front-none.png",
+    "cork-at-300-230-400-3-0-3-none.png"
+   ],
+   "ab": {}
+  },
+  "jungle": {
+   "shots": [
+    "jungle-front-none.png",
+    "jungle-at-300-230-400-3-0-3-none.png"
+   ],
+   "ab": {}
+  },
+  "moss": {
+   "shots": [
+    "moss-front-none.png",
+    "moss-at-300-230-400-3-0-3-none.png"
+   ],
+   "ab": {}
+  },
+  "reef": {
+   "shots": [
+    "reef-front-none.png",
+    "reef-at-300-230-400-3-0-3-none.png"
+   ],
+   "ab": {}
+  },
+  "river": {
+   "shots": [
+    "river-front-none.png",
+    "river-at-300-230-400-3-0-3-none.png"
+   ],
+   "ab": {}
+  },
+  "rock": {
+   "shots": [
+    "rock-front-none.png",
+    "rock-at-300-230-400-3-0-3-none.png"
+   ],
+   "ab": {}
+  }
+ }
+}

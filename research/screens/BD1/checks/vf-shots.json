@@ -1,0 +1,40 @@
+{
+ "commit": "918bab60",
+ "build": 3055,
+ "dirty": true,
+ "when": "2026-11-28T15:00:01.302Z",
+ "size": [
+  1050,
+  850
+ ],
+ "fx": [
+  "none"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "nathan-cork": {
+   "shots": [
+    "nathan-cork-front-none.png"
+   ],
+   "ab": {}
+  },
+  "corner-rock": {
+   "shots": [
+    "corner-rock-front-none.png"
+   ],
+   "ab": {}
+  },
+  "hob-corkplate": {
+   "shots": [
+    "hob-corkplate-front-none.png"
+   ],
+   "ab": {}
+  },
+  "bow-reef": {
+   "shots": [
+    "bow-reef-front-none.png"
+   ],
+   "ab": {}
+  }
+ }
+}
