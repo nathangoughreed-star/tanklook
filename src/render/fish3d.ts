@@ -12,7 +12,7 @@ import { PROJ_ART, type ProjLayer } from '../art/projart';
 import { isShrimp3D, shrimpBody } from './shrimp3d';
 
 /** Switches for before/after pictures (every species is drawn in 3D; the flat whole-fish card was removed 2026-10-15). `fade` = the session-10 fixes (turned-away paint fades, card body cut out, body-shape fields, barbels); off = session 9, for pictures. `wrap` = the turned-away paint is smeared lengthwise (bars and spots don't close into hoops over the back and throat); off = session 11's round blur. `merge` = a fish's parts that share a material are one mesh (lane FM: fewer draw calls, same picture); off = one mesh per part, for A/B timing. */
-import { SWIM, SWIM_DECL, SWIM_VERT } from './swim';
+import { SWIM, SWIM_DECL, SWIM_RIG_FN, SWIM_RIG_UNI, SWIM_VERT } from './swim';
 export const fish3d = { fade: true, wrap: true, merge: true };
 
 const STATIONS = 40, RING = 28, EXP = 2.4; // superellipse exponent: slightly boxy flanks
@@ -472,16 +472,17 @@ function splitAnal(art: string, p: Plan, bend: number, edge: EdgeMode) {
  * `aFin` = (distance from the root, card widths, 0 = held still; side +1 / -1). The phase is offset per fish by where it sits.
  */
 const FLEX_VERT = `if (uSwim.y > 0.0 && aFin.x > 0.0) {
-  float flO = clamp(1.0 - uCalm, 0.0, 1.0); // 0 swimming (fins in) .. 1 hovering (fins out, sculling)
+  float flO = clamp(1.0 - uCalm, 0.0, 1.0) * (1.0 - uFold); // 0 swimming (fins in) .. 1 hovering (fins out, sculling); uFold = 1: kept folded (a kuhli lying on the bed)
   float flP = dot(modelMatrix[3].xz, vec2(0.013, 0.019)) * 6.2832 + aFin.y * 0.6;
   float flRest = mix(-0.08, 0.3, flO);
   float flBeat = (0.03 + 0.17 * flO) * (0.85 + 0.15 * sin(uSwim.x * 0.5 + flP)) * sin(uSwim.x * 7.5 + flP - aFin.x * 6.0);
   transformed += normal * (aFin.y * aFin.x * (flRest + flBeat));
 }`;
 function flexPatch(sh: THREE.WebGLProgramParametersWithUniforms) {
-  Object.assign(sh.uniforms, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm });
-  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin;' + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;'))
-    .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + FLEX_VERT);
+  Object.assign(sh.uniforms, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold });
+  // the fins follow the body's shape too (swim.ts swimRig; R208): their vertices are in the body frame (rigParts), aRig marks them
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT;' + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN)
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (uSwim.y > 0.0 && aRig > 0.5) { vec3 flRg = swimRig(0.5 - transformed.x); transformed.z += flRg.x; transformed.y += flRg.y; transformed.x += flRg.z; }\n' + FLEX_VERT);
 }
 
 /**
@@ -997,6 +998,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
     for (const m of barbelTrailMeshes(art, p, b, swim, mat)) grp.add(m);
   }
   if (fish3d.merge) mergeShared(grp);
+  rigParts(grp, key);
   return grp;
 }
 
@@ -1081,6 +1083,34 @@ export function mergeShared(grp: THREE.Group) {
     grp.children[grp.children.indexOf(parts[0])] = one; one.parent = grp;
     for (const m of parts) { if (m !== parts[0]) grp.remove(m); m.parent = null; }
   }
+}
+
+const IDENT = new THREE.Matrix4();
+/**
+ * R208 S3: every part that does not carry the swim attributes (eyes, paired fins, barbels, gape and gill lines...) gets its vertices into the body frame and an `aRig` flag, so the swim
+ * shader moves it with the body's shape (swimRig): a kuhli that curls or dips its head no longer leaves its eyes and fins behind. Parts already merged are in that frame (identity matrix);
+ * a lone part carrying its own position is baked (once per key). Fins keep their flex shader; other parts get the swim patch.
+ */
+export function rigParts(grp: THREE.Group, key: string) {
+  grp.children.forEach((o, i) => {
+    const m = o as THREE.Mesh; if (!m.isMesh || Array.isArray(m.material)) return;
+    const g0 = m.geometry; if (g0.attributes.aSwL) return;
+    m.updateMatrix();
+    const ident = m.matrix.equals(IDENT), rk = `${key}|rig|${i}|${g0.uuid}|${ident ? '' : m.matrix.elements.join(',')}`;
+    let g = geoCache.get(rk);
+    if (!g) {
+      if (ident) { g = g0; if (!g0.attributes.aRig) g0.setAttribute('aRig', new THREE.Float32BufferAttribute(new Float32Array(g0.attributes.position.count).fill(1), 1)); }
+      else {
+        if (m.matrix.determinant() <= 0 && !g0.index) return;   // mirrored and unindexed: left as it is
+        g = g0.clone(); g.applyMatrix4(m.matrix);
+        if (m.matrix.determinant() <= 0 && g.index) { const ix = g.index; for (let k = 0; k + 2 < ix.count; k += 3) { const b = ix.getX(k + 1); ix.setX(k + 1, ix.getX(k + 2)); ix.setX(k + 2, b); } }
+        g.setAttribute('aRig', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); g.userData.keep = true;
+      }
+      geoCache.set(rk, g);
+    }
+    if (g !== g0) { m.geometry = g; m.position.set(0, 0, 0); m.quaternion.identity(); m.scale.set(1, 1, 1); m.updateMatrix(); }
+    if (!(m.material as THREE.Material).userData.fin) (m.material as THREE.Material).userData.swim = true;
+  });
 }
 
 /** The parts' geometries in the group's frame, one after the other (null if their attributes differ or one is mirrored). */

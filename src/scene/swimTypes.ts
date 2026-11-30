@@ -58,6 +58,8 @@ export interface SwimmerSpec {
   tall?: number;
   /** BR: species key (opaque: the sim only compares keys). With `foes` it says who this fish may rush. */
   kind?: string;
+  /** R208 S4: 'f' = female (the scene's Fish.sex); absent = male. Owned homes (gudgeon, krib male) go to males. */
+  sex?: 'f';
   /** BR: kinds this fish rushes now and then: built by foes.ts from the same pair rule the compatibility chips use, so a tank shows only the trouble its verdict flags. Absent / empty = peaceful. */
   foes?: string[];
   /** BR: a home keeper that rushes an intruder (a different kind, not much bigger) within about half its leash of home (care.temper >= 1 or care.guard). Needs `habit` with a short leash. */
@@ -76,6 +78,12 @@ export interface SwimmerSpec {
 export interface SwimPose { x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   /** FB1: pectoral fanning 0..1 (0 = folded, for swimming), tail-beat strength (1 = the usual beat, near 0 = still, above 1 = a wriggle) and how deep the body is sunk into the bed (mm, already taken off `y`). Absent = 0, 1, 0. */
   fan?: number; calm?: number; dig?: number;
+  /** R208: body bend into a turn, fraction of body length at the tail tip (+ = tail toward the fish's +z, i.e. the outside of a left turn). Absent = 0 (straight). */
+  bend?: number;
+  /** R208 S3, eel-shaped swimmers (swim.ts): whole-body undulation strength 0..1, U / C curl and S shape (fractions of body length) and head dip (fraction of body length, head down). Absent = 0. */
+  und?: number; curl?: number; ss?: number; dip?: number;
+  /** R208: 1 = the paired fins stay folded against the body whatever the tail strength (a kuhli lying on the bed); absent = 0. */
+  fold?: number;
   /** FB2: for a burst-and-coast species, which style it is in now: 0 pulse-glide, 1 slow steady cruise, 2 hover. Absent for every other fish. */
   sub?: number;
   /** FB2: gill / mouth breathing 0..1 of a bottom dweller sitting still (the shader swells the head); absent = 0. */

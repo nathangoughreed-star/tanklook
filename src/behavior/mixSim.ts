@@ -1,0 +1,36 @@
+// R208 BH-S2: one SwimSim over a tank where the pilot species run on the new brain (tailSim.ts) and every other animal keeps today's
+// sim (scene/swimSim.ts) untouched. Only built when the behavior switch is on.
+import { makeSwimSim } from '../scene/swimSim';
+import type { SwimField, SwimSim, SwimmerSpec } from '../scene/swimTypes';
+import type { Tank, TankSetup } from '../scene/types';
+import { buildAffordance } from './affordance';
+import { bodyOf } from './species';
+import { Colony, type Mind } from './mind';
+import { makeBehaviorSim } from './tailSim';
+import { makeUndulatorSim } from './undSim';
+
+export const isPilot = (s: SwimmerSpec) => { const b = bodyOf(s.kind); return b === 'tail' || b === 'und'; };
+export type BhMixSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string; map: ReturnType<typeof buildAffordance> | null };
+export function makeMixedSim(specs: SwimmerSpec[], field: SwimField, seed: number, world: { S: TankSetup; T: Tank }): BhMixSim {
+  const mine = specs.filter(s => bodyOf(s.kind) === 'tail'), eels = specs.filter(s => bodyOf(s.kind) === 'und'), rest = specs.filter(s => !isPilot(s));
+  if (!mine.length && !eels.length) return Object.assign(makeSwimSim(specs, field, seed), { mind: () => null, behavior: () => '', map: null });
+  const map = buildAffordance(world.S, world.T);
+  const colony = new Colony(), bh = mine.length ? makeBehaviorSim(mine, map, seed, colony) : null, und = eels.length ? makeUndulatorSim(eels, map, seed, colony) : null, old = rest.length ? makeSwimSim(rest, field, seed) : null;
+  const ownB = new Set(mine.map(s => s.id)), ownU = new Set(eels.map(s => s.id)), pick = (id: number): SwimSim | null => (ownB.has(id) ? bh : ownU.has(id) ? und : old);
+  const all = [old, bh, und].filter((q): q is SwimSim => !!q);
+  return {
+    act: id => pick(id)?.act(id) ?? -1,
+    actTarget: id => pick(id)?.actTarget(id) ?? -1,
+    setForaging: on => old?.setForaging?.(on),
+    get events() { return (old ?? bh ?? und)!.events; },
+    mind: id => (ownB.has(id) ? bh?.mind(id) : ownU.has(id) ? und?.mind(id) : null) ?? null,
+    behavior: id => (ownB.has(id) ? bh?.behavior(id) : ownU.has(id) ? und?.behavior(id) : '') ?? '',
+    map,
+    startle: (x, y, z, r) => { for (const q of all) q.startle(x, y, z, r); },
+    setEvents: on => { for (const q of all) q.setEvents(on); },
+    step: dt => { map.stepFood(dt); for (const q of all) q.step(dt); },
+    pose: id => pick(id)?.pose(id) ?? null,
+    reset: ids2 => { for (const q of all) q.reset(ids2); },
+    gulp: id => (ownB.has(id) || ownU.has(id) ? false : old?.gulp?.(id) ?? false),
+  };
+}
