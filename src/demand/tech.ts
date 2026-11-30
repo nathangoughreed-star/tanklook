@@ -13,7 +13,7 @@ import type { TankSetup } from '../scene/types';
 import type { Contribution, Domain, Group, Range3 } from './types';
 
 /** Engine rows the tech replaces. */
-const REPLACED = new Set(['filter', 'heater', 'skimmer', 'co2', 'ferts', 'filterclean', 'rounit', 'filter+', 'heater+']);
+const REPLACED = new Set(['filter', 'heater', 'skimmer', 'co2', 'ferts', 'filterclean', 'rounit', 'refractometer', 'filter+', 'heater+']);
 const CONSUMABLE = new Set(['ferts', 'co2', 'conditioner', 'dosing']);
 const pos = (r: Range3) => r.hi > 0 || r.lo < 0;
 

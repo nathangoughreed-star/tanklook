@@ -13,7 +13,7 @@ import { whysAnimal } from '../scene/animalfit';
 import { volume } from '../scene/physics';
 import { pairingIn } from '../scene/pairs';
 import { IDEAL_MAX, isOver, countsAgainstWater, stockingMemo, type Stocking } from '../scene/stocking';
-import { notesIn, reasonIn, recommendedOf, tankMinimum, type MinRow, type TankMinimum } from '../scene/tankMin';
+import { minDataOf, notesIn, reasonIn, recommendedOf, sameInPrint, tankMinimum, type MinRow, type TankMinimum } from '../scene/tankMin';
 import { MIN_SLACK_PCT } from '../scene/animalfit';
 import { groupMinimum, stockingGroupMinimum } from '../scene/groupMin';
 import { plural } from '../scene/stocking';
@@ -26,7 +26,7 @@ import type { TankSetup, Units } from '../scene/types';
 import { notesOf } from './stockPlanLogic';
 
 /** `rec`: the "below recommended size" line, said under the bar only; the category summary (and so the suggester's welfare gate) leaves it out. */
-export interface MinWarn { level: 'over' | 'near'; text: string; rec?: true; /** the species whose minimum it is (ruleStatus: a minimum that rests on judgment is capped at Caution) */ ids?: string[] }
+export interface MinWarn { level: 'over' | 'near'; text: string; rec?: true; /** the species whose minimum it is (ruleStatus: a minimum that rests on judgment is capped at Caution) */ ids?: string[]; /** EV4: an estimated line (not a page's stated minimum) the tank misses by less than EST_RED_PCT: said as a Caution, never red */ soft?: true }
 export type CatId = 'minimums' | 'social' | 'environment' | 'behaviour' | 'fullness';
 export type CatLevel = 'ok' | 'caution' | 'problem' | 'unknown';
 export interface CatItem { /** HV: a judgment-only predation / aggression Problem kept red and tagged "our judgment" */ keptRed?: true; /** HV: was a Problem, capped to Caution because it rests on judgment */ capped?: true; level: 'caution' | 'problem' | 'unknown'; text: string; /** a cross-link: the item is counted here, also relevant there */ also?: string; /** a load percent: the line is tinted along the gauge's green-amber-red scale */ pct?: number; /** R117: where the shell sends the user to fix it (a "Fix it" button): 'lid' = Tank > Lid and top, 'filter' = Equipment > Filter */ go?: 'lid' | 'filter' | 'heater'; /** HV: this line is a missing heater or filter (scene/lifeSupport.ts); a generated design supplies its own gear, so the suggester ignores it */ support?: SupportKind; /** HV: the species and rule fields behind a line (data/ruleStatus.ts); a Problem whose fields rest on judgment alone is capped at Caution and marked `judgment` */ basis?: { ids: string[]; fields: string[] }; judgment?: true }
@@ -126,7 +126,10 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
   const none = (s: Species, check: string) => { if (!noData.has(s.name)) noData.set(s.name, new Set()); noData.get(s.name)!.add(check); };
 
   // (a) tank minimums: the species' own red line; a species with none on record simply has no check
-  for (const w of mins) if (!w.rec) add('minimums', w.level === 'over' ? 'problem' : 'caution', w.text, undefined, undefined, undefined, undefined, w.ids ? { ids: w.ids, fields: ['tankmin'] } : undefined);
+  for (const w of mins) if (!w.rec) {
+    add('minimums', w.level === 'over' && !w.soft ? 'problem' : 'caution', w.text + (w.soft ? SOFT_MIN_NOTE : ''), undefined, undefined, undefined, undefined, w.ids ? { ids: w.ids, fields: ['tankmin'] } : undefined);
+    if (w.soft) by.minimums[by.minimums.length - 1].capped = true; // shown amber; a generator still avoids it (avoidedLine)
+  }
   for (const s of sp) if (!groupMinimum(s)) none(s, 'tank minimum');
 
   // (b) social: group band, sex ratio, pairs
@@ -151,6 +154,7 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
       seen.add(key);
       const env = /^water (chemistry|hardness)|dry enclosure/.test(t);
       add(env ? 'environment' : 'behaviour', w.concern ? 'caution' : 'problem', `${s.name} with ${o.name}: ${t.replace(/ \([^)]*\)$/, '')}`, undefined, undefined, undefined, undefined, pairBasis(t, s.id, o.id));
+      if (w.edge) by[env ? 'environment' : 'behaviour'][by[env ? 'environment' : 'behaviour'].length - 1].capped = true;
     }
   }
   for (const s of sp) { const c = CARE[s.id]; if (c && !c.gh) none(s, 'hardness range'); }
@@ -192,7 +196,11 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
   // (e) spatial fullness: room only (water column or floor), never filtration (Nathan 2026-10-27)
   if (r.contributors.length) {
     const p = r.spacePercent, where = r.spaceBy === 'floor' ? 'floor' : 'swimming room';
-    if (isOver(p)) add('fullness', 'problem', `${Number.isFinite(p) ? Math.round(p) : 'Over 999'}% of the ${where}: too many for this tank`, undefined, Number.isFinite(p) ? p : 999);
+    if (isOver(p) && p < FULLNESS_RED) {
+      // EV4 (R225): our room percent is a fitted estimate, and published stockings run +-40 % about it (research/expert-stockings.md: 10 of 37 lists read over 100 % at their own maximum). A quarter over is a Caution; red is kept for a gross overstock.
+      add('fullness', 'caution', `${Math.round(p)}% of the ${where}: over full. Published stockings run this full, but there is no room to spare`, undefined, p);
+      by.fullness[by.fullness.length - 1].capped = true;
+    } else if (isOver(p)) add('fullness', 'problem', `${Number.isFinite(p) ? Math.round(p) : 'Over 999'}% of the ${where}: too many for this tank`, undefined, Number.isFinite(p) ? p : 999);
     else if (Math.round(p) >= FULLNESS_WARN) add('fullness', 'caution', `${Math.round(p)}% of the ${where}: nearly full`, undefined, p); // the bar beside it says the rest: 75-90 % is just past ideal, not worth a flag (Nathan 2026-10-27)
   }
 
@@ -210,6 +218,14 @@ export { toUnits };
 const fmtMinLen = (mm: number, units: Units) => units === 'in' && mm >= 508 && Math.abs(mm / 25.4 - Math.round(mm / 25.4)) < 0.1 ? `${Math.round(mm / 25.4)}"` : fmtLenShort(mm, units);
 export const fmtOf = (units: Units) => ({ len: (mm: number) => fmtMinLen(mm, units), area: (cm2: number) => fmtArea(cm2, units), vol: (l: number) => fmtVol(l, units) });
 
+/** EV4: is this red line an estimate the tank misses by less than EST_RED_PCT? A derived line is judged by the gallon figure it came from (the floor it names is the next catalogue tank up). */
+function softMin(x: MinRow, litres: number): boolean {
+  if (x.measure.mark !== 'derived (est)' && x.measure.mark !== 'sourced (est)') return false;
+  const gal = x.measure.mark === 'derived (est)' ? minDataOf(x.id)?.vol?.gal : undefined;
+  const pct = gal && litres > 0 ? Math.min(x.pct, 100 * gal * 3.785 / litres) : x.pct;
+  return pct < EST_RED_PCT;
+}
+
 /**
  * The tank-minimum lines under the bar (Nathan 2026-10-21): a red line per species below its minimum (or that cannot be assessed),
  * naming the unmet measure, sourced or "estimated from a gallon figure"; a yellow line for advisories (deeper water than advised).
@@ -219,9 +235,9 @@ export const fmtOf = (units: Units) => ({ len: (mm: number) => fmtMinLen(mm, uni
  */
 export function minWarnings(m: TankMinimum, units: Units): MinWarn[] {
   const f = fmtOf(units), name = (x: MinRow) => plural(x.n, x.name), out: MinWarn[] = [];
-  for (const x of [...m.rows].sort((a, b) => b.pct - a.pct)) if (x.pct > MIN_SLACK_PCT) out.push({ level: 'over', text: `${name(x)}: ${reasonIn(x, f)}`, ids: [x.id] });
+  for (const x of [...m.rows].sort((a, b) => b.pct - a.pct)) if (x.pct > MIN_SLACK_PCT) out.push({ level: 'over', text: `${name(x)}: ${reasonIn(x, f)}`, ids: [x.id], ...(softMin(x, m.litres) ? { soft: true as const } : {}) });
   for (const x of [...m.rows].sort((a, b) => b.comfortPct - a.comfortPct)) if (x.pct <= MIN_SLACK_PCT) {
-    const rec = x.comfortPct > 100, near = [...(rec ? [recommendedOf(x.comfort, f)] : []), ...notesIn(x, f)];
+    const rec = x.comfortPct > 100 && !sameInPrint(x.comfort, f), near = [...(rec ? [recommendedOf(x.comfort, f)] : []), ...notesIn(x, f)];
     if (near.length) out.push({ level: 'near', text: `${name(x)}: ${near.join('; ')}`, ...(rec && !notesIn(x, f).length ? { rec: true as const } : {}) });
   }
   return out;
@@ -229,6 +245,12 @@ export function minWarnings(m: TankMinimum, units: Units): MinWarn[] {
 
 /** The fullness line shows only from here up (the bar already shows the number; Nathan 2026-10-27). */
 export const FULLNESS_WARN = 90;
+/** EV4: the room percent at which "too many" turns red. From 100 to here it is a Caution (see the fullness check). */
+export const FULLNESS_RED = 125;
+/** EV4: an ESTIMATED tank minimum (derived from a gallon figure, or a page's footprint stated without conditions) is a red line only when the tank
+ *  has less than half of what it asks (the figure's own rounding is a third: 10.8 gal reads as a 15 gal tank). Nearer than that it is a Caution. */
+export const EST_RED_PCT = 200;
+const SOFT_MIN_NOTE = ' (an estimate, not a published hard minimum: a caution)';
 /** The text colour of a load percent on the gauge's own scale (style.css .gauge: amber at the midpoint of ideal..100, red at 100). */
 export function gaugeText(pct: number): string {
   const t = Math.max(0, Math.min(1, (pct - (IDEAL_MAX + 100) / 2) / (100 - (IDEAL_MAX + 100) / 2))), a = [240, 178, 74], b = [255, 138, 122];

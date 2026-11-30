@@ -14,6 +14,8 @@ export interface AnimalWhy {
   kind: 'expertise' | 'size' | 'compat'; text: string;
   /** a material concern that does not block (a narrow shared temperature range); absent = blocking */
   concern?: true;
+  /** EV4: two published ranges that only touch at one pH value (a concern here, but a generator still avoids the pair like a blocking one; ui/stockSummary marks the line `capped`) */
+  edge?: true;
   /** the reason is about water temperature (the plan sheet reports the whole stocking's range itself) */
   temp?: true;
 }
@@ -57,7 +59,7 @@ export function whysAnimal(sp: Species, litres: number, expertise: Expertise, pr
   for (const o of present) {
     const oc = CARE[o.id];
     if (!oc) continue;
-    const bad = (t: string, concern?: true) => { out.push({ kind: 'compat', text: `compatibility: ${t} (${o.name})`, ...(concern ? { concern } : {}) }); };
+    const bad = (t: string, concern?: true, edge?: true) => { out.push({ kind: 'compat', text: `compatibility: ${t} (${o.name})`, ...(concern ? { concern } : {}), ...(edge ? { edge } : {}) }); };
     if (o.id === sp.id) { if (c.solo) bad('keeps one per tank, you already have one'); continue; }
     if (c.fam && c.fam === oc.fam) bad(`rivals of its look-alike, keep one ${c.fam}`);
     if (!meet(sp, o)) {
@@ -90,7 +92,9 @@ export function whysAnimal(sp: Species, litres: number, expertise: Expertise, pr
       const shell = sp.kind === 'snail' || o.kind === 'snail' ? '; snail shells need calcium and buffering (KH): crushed coral or a mineral supplement helps' : '';
       if (c.ph && oc.ph) {
         const a = c.phOk ?? c.ph, b = oc.phOk ?? oc.ph;
-        if (shared(a, b) < 0.2) bad(`water chemistry: pH ${band(a, 1)} against its ${band(b, 1)}`);
+        // EV4 (R225): published pH ranges that touch at one value (chili 5.0-7.0, nerite 7.0-8.5: Aquarium Co-Op keeps them together) are not a source saying the animal suffers: a caution, said so. A real gap stays blocking.
+        if (shared(a, b) < 0) bad(`water chemistry: pH ${band(a, 1)} against its ${band(b, 1)}`);
+        else if (shared(a, b) < 0.2) bad(`water chemistry: pH ${band(a, 1)} against its ${band(b, 1)}; the ranges only just meet (${both(a, b, 1)}), a compromise at the edge of both${shell}`, true, true);
         else if (shared(c.ph, oc.ph) < 0.2) bad(`water chemistry: prefers pH ${band(c.ph, 1)}, it ${band(oc.ph, 1)}; both accept ${both(a, b, 1)}, a compromise${shell}`, true);
       }
       if (c.gh && oc.gh) {

@@ -17,7 +17,7 @@ import { summaryOf, avoidedLine } from '../ui/stockSummary';
 import { herpCheck, type StockIssue } from './herpcheck';
 import { growthCheck } from './growcheck';
 import { ownedFit } from './ownedFit';
-import { lightFitNote } from './lightcheck';
+import { coralLightIssues, lightFitNote } from './lightcheck';
 import { substrateCheck } from './substrateCheck';
 import { getSpecies } from '../data/species';
 import { volume } from './physics';
@@ -106,6 +106,14 @@ function compute(S: TankSetup, b: Brief, o: VerdictOpts): Verdict {
   // lane DX3: a Must-use item that is too small while the project allows no new equipment (or a Must-use tank too small): the project's own rules, so a hard failure with the reason
   try { const why = withSupplements(S, b).infeasible; if (why) put(hard, { id: 'equip:infeasible', tab: 'equipment', uids: [], text: why, relax: 'allow new equipment, or stop requiring that item' }); } catch { /* nothing to judge yet */ }
   if (!lightSaid) { const ln = lightFitNote(S); if (ln) put(advisories, { id: 'light:fit', tab: 'plants', uids: [], text: ln }); }
+  // ---- EV3 (R224): coral light. A reef animal that needs strong light on a weak or unset light is said once, with the numbers (it never blocks)
+  try {
+    const cl = coralLightIssues(S);
+    if (cl.issues.length) {
+      const names = [...new Set(cl.issues.map(i => i.label))], worst = cl.issues[0];
+      put(advisories, { id: 'light:coral', tab: 'equipment', uids: [], text: `${names.length > 2 ? `${names.slice(0, 2).join(', ')} and ${names.length - 2} more` : names.join(' and ')} ${worst.short === 'too dim' ? 'need' : 'get'} ${worst.short === 'too dim' ? 'more light' : 'less light'}: ${worst.label} ${worst.text.replace(/^This /, '')}`, relax: worst.short === 'too dim' ? 'a stronger reef light, or corals that want less light' : 'a dimmer light, or corals that suit strong light' });
+    } else if (cl.unset.length) put(advisories, { id: 'light:coral:unset', tab: 'equipment', uids: [], text: `Corals need a reef light (${cl.unset.slice(0, 2).join(', ')}${cl.unset.length > 2 ? ` and ${cl.unset.length - 2} more` : ''}), and no light is set yet, so their light cannot be checked. Choose the light in Equipment.`, relax: 'a reef light, set in Equipment' });
+  } catch { /* an unfinished scene has nothing to judge */ }
   // ---- gear that does not fit inside the cabinet stands beside it (lane CB1)
   try { for (const n of cabinetGear(S)?.notes ?? []) put(advisories, { id: `stand:gear:${n.includes('CO2') ? 'co2' : n.includes('UV') ? 'uv' : n.includes('air pump') ? 'pump' : 'canister'}`, tab: 'tank', uids: [], text: n, relax: 'a taller or wider stand, or a smaller filter' }); } catch { /* nothing to judge yet */ }
   // ---- the person's limits: a hard limit that is over blocks, a flexible one only ranks

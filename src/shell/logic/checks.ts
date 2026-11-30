@@ -29,6 +29,7 @@ import { lidIssues, tempIssues } from './lidTemp';
 import { tempEvidence } from '../../scene/tech';
 import { lifeFixPlans } from './lifeFix';
 import { lifeSupportOf, notChosenLine, type Missing } from '../../scene/lifeSupport';
+import { basicsOf, incompleteLine, type Basic } from '../../scene/basics';
 import { verdictOf, type Issue, type Verdict } from '../../scene/verdict';
 
 /** One look for every status pill in the shell (tokens.css .pill). */
@@ -100,6 +101,7 @@ export interface CostView {
   /** DL1: the one bundle worth a line (same tank, saves money, read within 14 days) and how many gear sales fit */
   /** HV: "Not chosen yet: a heater" when the animals need gear the price leaves out (scene/lifeSupport.ts) */
   notChosen?: string;
+  /** EV2: the same basics the print list names (scene/basics.ts), each a guess that is not in the total */ incomplete?: string; basics?: Basic[];
   deal?: BundleLine; gearSales?: { n: number; first?: GearSale };
   setup: string; monthly: string; minutes: string;
   /** 0-10, the old panel's "Relative difficulty" */
@@ -142,6 +144,7 @@ export function costView(D: Demand, k = 8, ctx?: { S: TankSetup; P: UserProfile 
   const t = D.totals, deal = ctx ? bundleLine(ctx.S, ctx.P) : undefined, gs = ctx ? gearSaleCount(ctx.S) : undefined;
   return {
     ...(ctx && notChosenLine(lifeSupportOf(ctx.S)) ? { notChosen: notChosenLine(lifeSupportOf(ctx.S)) } : {}),
+    ...(ctx && basicsOf(ctx.S, ctx.P).length ? (b => ({ incomplete: incompleteLine(b), basics: b }))(basicsOf(ctx.S, ctx.P)) : {}),
     ...(deal ? { deal } : {}), ...(gs?.n ? { gearSales: gs } : {}),
     setup: usd(t.setupUsd), monthly: `${usd(t.upkeepUsdMo)}/mo`, minutes: `${fmtMin(t.minPerWeek)}/wk`,
     risk: Math.round(t.risk * 10) / 10, riskWord: ctx && lifeSupportOf(ctx.S).length ? `Incomplete: ${lifeSupportOf(ctx.S).map(m => m.label.replace(/^a /, '')).join(' and ')} not chosen` : riskWord(t.risk), // HV: a tank missing life support is never "Easy"
