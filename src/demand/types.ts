@@ -70,4 +70,6 @@ export interface Demand {
   domain: Domain;
   gallons: number;
   warnings: string[];
+  /** lane PP1: what the plants cost to buy at planting (the totals stay at the grown-in count); absent when the tank has no priced plants */
+  atPlanting?: import('./atplanting').AtPlanting;
 }

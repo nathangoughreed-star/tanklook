@@ -56,7 +56,7 @@ export function attachDemandPanel(store: Store, mount: HTMLElement, opts: Demand
   const OPEN_KEY = 'tanklook.demandOpen';
   let shown = (() => { if (opts.side) return false; try { const v = localStorage.getItem(OPEN_KEY); if (v !== null) return v === '1'; } catch { /* ignore */ } return false; })(); /* minimized until opened (UI3) */
   mount.innerHTML = `<div class="dm"><button type="button" class="dmtog" aria-expanded="true" title="Show or hide what this tank costs and asks of you; it updates as you edit"><span class="dmhead">What this tank asks of you</span><span class="dmsum"></span><span class="dmflag" hidden></span><span class="dmcaret" aria-hidden="true">▾</span></button>
-    <div class="dmbody"><div class="dmmode"></div><div class="dmbars"></div><div class="dmlid" hidden></div><div class="dmdeals" style="font-size:11px;opacity:.85"></div><div class="dmdrill" hidden></div>
+    <div class="dmbody"><div class="dmmode"></div><div class="dmplant" hidden></div><div class="dmbars"></div><div class="dmlid" hidden></div><div class="dmdeals" style="font-size:11px;opacity:.85"></div><div class="dmdrill" hidden></div>
     <details class="dmset dmguard"><summary>Guardrails</summary><div class="dmlimits"></div></details>
     <div class="dmcomp" role="status"></div><div class="dmsol" hidden></div>
     <details class="dmset"><summary>Your situation</summary><div class="dmsit"></div></details></div></div>`;
@@ -116,6 +116,16 @@ export function attachDemandPanel(store: Store, mount: HTMLElement, opts: Demand
     if (kind === 'scene' || kind === 'load') soon();
   });
 
+  /** Lane PP1 (R232): what the plants cost to buy at planting (they multiply), beside the grown-in price the total above uses. */
+  function renderPlanting() {
+    const el = q('.dmplant') as HTMLElement, A = D?.atPlanting;
+    if (!A || A.savedUsd < 1) { el.hidden = true; return; }
+    const cut = A.rows.filter(r => r.buy < r.grown).slice(0, 3).map(r => `${r.label} ${r.buy} of ${r.grown}`), full = A.rows.filter(r => r.buy >= r.grown).slice(0, 3).map(r => r.label);
+    const wk = A.weeksToFill >= 52 ? 'a year or more' : `about ${Math.round(A.weeksToFill)} weeks`;
+    el.hidden = false;
+    el.innerHTML = `Plants at planting: <b>${esc(usd(A.setupUsd))}</b> instead of ${esc(usd(A.grownUsd))} grown in (${esc(usd(A.savedUsd))} less). Buy ${esc(cut.join(', '))}; the rest fills in over ${esc(wk)}${full.length ? `. Slow, buy all: ${esc(full.join(', '))}` : ''}. A guess from how each plant spreads; some need trimming and replanting.`;
+  }
+
   function render() {
     if (!D || !gate()) return;
     const L = limitState(D, Pe());
@@ -125,6 +135,7 @@ export function attachDemandPanel(store: Store, mount: HTMLElement, opts: Demand
     q('.dmmode').textContent = nA ? `With ${nA} animal${nA > 1 ? 's' : ''}${B ? `; without them: ${usd(B.totals.setupUsd)} to set up, ${usd(B.totals.upkeepUsdMo)} a month` : ''}`
       : nP ? 'Plants only: what it costs to keep this planted tank running. Add animals and watch it climb.' : 'Empty tank: the gear and upkeep before anything lives in it.';
     q('.dmsum').innerHTML = `${esc(usd(D.totals.setupUsd))}<span class="dmrest"> · ${esc(usd(D.totals.upkeepUsdMo))}/mo · ${fmtMin(D.totals.minPerWeek)}/wk · difficulty ${D.totals.risk.toFixed(1)}</span>`;
+    renderPlanting();
     renderCompliance();
     renderLid();
     renderDeals();
