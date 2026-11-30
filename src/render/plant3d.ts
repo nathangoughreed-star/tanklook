@@ -340,6 +340,8 @@ export interface Clump {
   spread?: number; stems?: number;
   /** R235: what a placed patch grows into by growth 1: its stem / crown count and the circle (mm) it spreads over (scene/patch.ts patchTarget). */
   fill?: number; reach?: number;
+  /** R235: growth at which the extra stems / crowns start, and the exponent of the width's progress (scene/patch.ts, data/plant-patch.json timeline). */
+  start?: number; wexp?: number;
   /** A floater's density: times the species' own rosettes per area (absent = 1). */
   dens?: number;
   /** Vines (lane T2): how high its base sits over the ground, mm (trailers hang down to it). */
@@ -451,7 +453,9 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
   const extras = (n0: number, cap: number) => !more ? 0 : Math.max(0, Math.min(cap, Math.round(n0 * Gr.more ** (1 - g0))) - n0);
   const extraAt = (j: number, n0: number) => Math.min(0.97, Math.max(g0 + 0.04, g0 + Math.log((n0 + j + 1) / n0) / lg));
   /** R235: a placed patch growing into its limit (clump.fill): the j-th of m extras comes in steadily over the growth range from g0 to ~0.95 (Nathan: gradual, not all near 1). */
-  const steady = (j: number, m: number) => Math.min(0.95, g0 + 0.04 + (0.95 - g0 - 0.04) * (j + 0.5) / Math.max(1, m));
+  const steady = (j: number, m: number) => { const s0 = Math.min(0.9, Math.max(g0 + 0.04, clump.start ?? 0)); return Math.min(0.95, s0 + (0.95 - s0) * (j + 0.5) / Math.max(1, m)); };
+  /** How far the width has come by growth a0: progress to the power of the species' exponent. */
+  const wu = (a0: number) => Math.max(0, (a0 - g0) / Math.max(0.05, 1 - g0)) ** (clump.wexp ?? 1);
   /** How much longer than the plant's own part something that grows in at growth a is. */
   const longer = (a: number) => Math.min(P.cap ?? Infinity, growthLen(type, Math.min(1, a)) / size0 * size / h); // (cap: lane PP, fittonia stays compact)
   // this plant's own build: leaf width, length, rise, droop, stalk thickness, leaf pairs and tint drawn round the
@@ -616,7 +620,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
     const em = Gr.overflow === 'emerge', thin = em ? 0.6 : 1, wider = em ? 2 : 0.4;
     for (let j = 0, m = clump.fill && more ? Math.max(0, Math.min(60, Math.round(clump.fill)) - n) : Math.min(Math.round(extras(n, 60) * thin), 60 - n); j < m; j++) {
       const a0 = clump.fill && more ? steady(j, m) : extraAt(Math.round(j / thin), n), up = Math.min(0.25, 0.99 - a0), k = longer(a0 + up);
-      const b = inside(re, base * (clump.spread ? (clump.reach ? 1 + (clump.reach / clump.spread - 1) * (a0 - g0) / Math.max(0.05, 1 - g0) : 1) : 1 + wider * (a0 - g0) / Math.max(0.05, 1 - g0)), () => Math.sqrt(re())), top = h * (0.75 + 0.25 * re()) * k, lean = V((re() - 0.5) * Wc * 0.4 * (P.lean ?? 1), 0, (re() - 0.5) * Wc * 0.4 * (P.lean ?? 1));
+      const b = inside(re, base * (clump.spread ? (clump.reach ? 1 + (clump.reach / clump.spread - 1) * wu(a0) : 1) : 1 + wider * (a0 - g0) / Math.max(0.05, 1 - g0)), () => Math.sqrt(re())), top = h * (0.75 + 0.25 * re()) * k, lean = V((re() - 0.5) * Wc * 0.4 * (P.lean ?? 1), 0, (re() - 0.5) * Wc * 0.4 * (P.lean ?? 1));
       // a new stem grows to its full length within a quarter of the growth scale (stem plants grow fast)
       const at = path(b, top, lean, bend()), T = (t: number) => a0 + t * up;
       all.push({ at, top, T, pc: stem(at, Math.round(nodes * Math.min(2, k)), T, 1, re, X, ex, exTubes, rad, Math.round(12 * Math.min(3, k))) }); // more rings: smooth where it lies over
@@ -1254,7 +1258,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
           (s, cc) => ({ ...fullBy(Math.max(g0 + 1e-3, a0 - 0.05 + 0.04 * s), 0.01, 1), anc: cc, pc: -1, par: 0, apar: 0 })));
         continue;
       }
-      if (clump.spread) { newCrowns.push({ c: inside(re, clump.reach ? half * (1 + (clump.reach / clump.spread - 1) * (a0 - g0) / Math.max(0.05, 1 - g0)) : half, () => Math.sqrt(re()), t => (t ? re() * 6.28 : ang)), a: a0 }); continue; }
+      if (clump.spread) { newCrowns.push({ c: inside(re, clump.reach ? half * (1 + (clump.reach / clump.spread - 1) * wu(a0)) : half, () => Math.sqrt(re()), t => (t ? re() * 6.28 : ang)), a: a0 }); continue; }
       const d = half * (1 + 0.8 * (a0 - g0) / Math.max(0.05, 1 - g0) * (0.6 + 0.4 * re()));
       newCrowns.push({ c: V(Math.cos(ang) * d, 0, Math.sin(ang) * d), a: a0 });
     }

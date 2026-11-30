@@ -1197,7 +1197,7 @@ function plantPlan(S: TankSetup, T: Tank, it: Item, more = it.growth != null) {
   // a carpet hugs the ground under each leaflet: its key carries the spot (rebuilt only while it moves); the rest key on
   // the exact height they are built with (a rounded one let two near-equal plants share the first one's mesh)
   // (a carpet's ground: everything groundHeight reads, lane E2 #2: a terrain or substrate edit left it on the old ground)
-  const k = carpet ? `${type}|${it.seed}|${it.size}|${h}|${it.x}|${it.depth}|${it.yaw}|${it.lift}|${T.shape}|${T.L}|${T.D}|${T.H}|${T.sides}|${T.sideLens}|${T.bowMin}|${T.bowlFloor}|${T.bowlTop}|${groundKey(S)}` : `${type}|${it.seed}|${it.size}|${h}|${it.spread ?? ''}|${it.stems ?? ''}|${it.dens ?? ''}|${tgt ? `${tgt.fill}/${tgt.reach}` : ''}|${clip.join(',')}${vine ? `|d${drop}|L${limbs.length ? hashNums(limbs) : ''}` : ''}${host.length ? `|H${hashNums(host.map(v => (Number.isFinite(v) ? v : -9999)))}` : ''}`;
+  const k = carpet ? `${type}|${it.seed}|${it.size}|${h}|${it.x}|${it.depth}|${it.yaw}|${it.lift}|${T.shape}|${T.L}|${T.D}|${T.H}|${T.sides}|${T.sideLens}|${T.bowMin}|${T.bowlFloor}|${T.bowlTop}|${groundKey(S)}` : `${type}|${it.seed}|${it.size}|${h}|${it.spread ?? ''}|${it.stems ?? ''}|${it.dens ?? ''}|${tgt ? `${tgt.fill}/${tgt.reach}/${tgt.start}/${tgt.wexp}` : ''}|${clip.join(',')}${vine ? `|d${drop}|L${limbs.length ? hashNums(limbs) : ''}` : ''}${host.length ? `|H${hashNums(host.map(v => (Number.isFinite(v) ? v : -9999)))}` : ''}`;
   // near the glass a leaflet is cut down to the width it has room for, so the carpet runs right up to the glass without
   // poking through; a leaflet past the edge line is mirrored back in by as much (keeping the edge thick), and one more
   // than half a leaflet past it is left out
@@ -1212,7 +1212,7 @@ function plantPlan(S: TankSetup, T: Tank, it: Item, more = it.growth != null) {
   };
   // (what grows past g0 is only built once the plant has a growth of its own: a starter set costs what it did)
   const sw = `3d${plant3d.sway ? 's' : ''}${more ? '+' : ''}${plant3d.emerse ? '' : 'n'}${plant3d.variety ? 'v' : ''}${plant3d.tex === 'paint' ? '' : plant3d.tex}|`, kf = sw + (carpet ? `${type}|${it.seed}|${it.size}` : k);
-  const args = [type, it.seed, h, { spread: it.spread, stems: it.stems, dens: it.dens, fill: tgt?.fill, reach: tgt?.reach, clip: clip.length ? clip : undefined, drop: drop || undefined, limbs: limbs.length ? limbs : undefined, host: host.length ? host : undefined }, g0, more, it.size] as const;
+  const args = [type, it.seed, h, { spread: it.spread, stems: it.stems, dens: it.dens, fill: tgt?.fill, reach: tgt?.reach, start: tgt?.start, wexp: tgt?.wexp, clip: clip.length ? clip : undefined, drop: drop || undefined, limbs: limbs.length ? limbs : undefined, host: host.length ? host : undefined }, g0, more, it.size] as const;
   let bend: { F: number; C?: number; water: boolean; walls: number[]; ks: string } | undefined;
   const aboveWater = S.water.on && y >= waterY(T, S.water.level) - 2 && PLANT3D[type]?.land; // (a land plant standing above the water, on a rock or wood: nothing to lie over at, lane OG3)
   if (!carpet && !float && !free && !aboveWater) {

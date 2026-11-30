@@ -80,4 +80,11 @@ describe('PD1 established-patch limit', () => {
     const before = span({ spread: it.spread, stems: it.stems }), after = span({ spread: it.spread, stems: it.stems, fill: t.fill, reach: t.reach });
     expect(after.w).toBeGreaterThan(before.w); expect(after.n).toBeGreaterThan(before.n);
   });
+  it('R235 timeline: every capped clump species has a flagged start and width exponent; runners lag, stems lead', async () => {
+    const { PATCH_TIME } = await import('../src/scene/patch');
+    for (const v of Object.keys(PATCH_STEMS)) { const t = PATCH_TIME[v]; expect(t, v).toBeTruthy(); expect(t.conf).toBe('guess'); expect(t.start).toBeGreaterThanOrEqual(0); expect(t.start).toBeLessThan(0.9); expect(t.wexp).toBeGreaterThanOrEqual(1); expect(t.src.length).toBeGreaterThan(10); }
+    expect(PATCH_TIME.crypt.start).toBeGreaterThan(PATCH_TIME.grass.start); expect(PATCH_TIME.grass.start).toBeGreaterThan(PATCH_TIME.stem.start);
+    const { s, it } = mk('crypt'); it.spread = 3 * IN; it.stems = 1;
+    const t = patchTarget(it, s)!; expect(t.start).toBe(PATCH_TIME.crypt.start); expect(t.wexp).toBe(2);
+  });
 });

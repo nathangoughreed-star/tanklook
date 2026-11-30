@@ -12,6 +12,7 @@ import type { GrowFeed, Item, TankSetup } from './types';
 
 interface Row { conf: string; src: string; url: string }
 export const PATCH_STEMS = data.stems as unknown as Record<string, Row & { perSqIn: number }>;
+export const PATCH_TIME = data.timeline as unknown as Record<string, { start: number; wexp: number; conf: string; src: string }>;
 export const PATCH_FLOAT = data.floaters as unknown as Record<string, Row & { mat: number }>;
 
 /** How much the tank's feeding changes the END density of an established patch (0 = none, 1 = the full guess below).
@@ -47,12 +48,13 @@ export function densLimit(it: Item, s: TankSetup): number | undefined {
  *  widens as it reproduces. `fill` = stems or crowns by growth 1, `reach` = the circle (mm) they spread over. The patch
  *  widens by the square root of how far under its limit it is planted (at most 2.5x), then holds the established density
  *  over that wider circle. undefined = nothing to grow into (no limit for the species, or the look is the species' own). */
-export function patchTarget(it: Item, s: TankSetup): { fill: number; reach: number } | undefined {
+export function patchTarget(it: Item, s: TankSetup): { fill: number; reach: number; start: number; wexp: number } | undefined {
   if (it.spread == null && it.stems == null) return undefined;
   if (!PATCH_STEMS[it.variant]) return undefined;
   const auto = clumpAuto(it.variant as PlantType, it.seed, it.size), n0 = it.stems ?? auto.stems, sp = it.spread ?? auto.spread;
   const lim0 = stemLimit(it, s, sp); if (lim0 == null) return undefined;
   const R = Math.max(1, lim0 / Math.max(1, n0)), reach = Math.round(sp * Math.min(2.5, Math.sqrt(R)));
   const fill = Math.max(n0, stemLimit(it, s, reach) ?? n0);
-  return { fill, reach };
+  const tl = PATCH_TIME[it.variant];
+  return { fill, reach, start: tl?.start ?? 0, wexp: tl?.wexp ?? 1 };
 }
