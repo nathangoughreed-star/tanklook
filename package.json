@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/size-budget.mjs",
+    "build": "node scripts/gallery-manifest.mjs && tsc --noEmit && vite build && node scripts/size-budget.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "check:anchors": "node scripts/vf-shots.mjs --scenes planted4,reef,nano,glass-edge --views front --no-shots --no-numbers --anchors --plant glow=1 --dir %TEMP%/anchors",

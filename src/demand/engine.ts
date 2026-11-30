@@ -253,7 +253,8 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
     if (P.waterSource === 'own-ro' && rowPrice('gear:ro-unit')) add('rounit', 'RO unit', 'gear', { setup: price(rowPrice('gear:ro-unit')!) });
     // a test kit is recommended, not required: only the setups where water chemistry can go wrong unseen carry it in the set-up cost (a simple betta or small community tank does not); the build plan's cycling section recommends one whenever this row is absent
     const needsKit = salt || hasCorals(S.items) || gal >= 30 || animals.length >= 8 || S.items.filter(i => i.kind === 'plant').length >= 10;
-    if (needsKit && rowPrice('gear:test-kit')) add('testkit', 'Water test kit (ammonia, nitrite, nitrate, pH)', 'gear', { setup: price(rowPrice('gear:test-kit')!) });
+    if (needsKit && salt && rowPrice('gear:test-kit-salt')) add('testkit', 'Marine test kit (ammonia, nitrite, nitrate, pH)', 'gear', { setup: price(rowPrice('gear:test-kit-salt')!) }); // lane EV2: the test kit follows the water type
+    else if (needsKit && rowPrice('gear:test-kit')) add('testkit', 'Water test kit (ammonia, nitrite, nitrate, pH)', 'gear', { setup: price(rowPrice('gear:test-kit')!) });
     // lane U5: the rest of a COMPLETE set-up: the maintenance tools and first consumables every wet tank needs on day one (a salt tank mixes with RO water and needs a refractometer, not dechlorinator)
     if (salt) { if (rowPrice('gear:refractometer')) add('refractometer', 'Refractometer (salinity)', 'gear', { setup: price(rowPrice('gear:refractometer')!) }); }
     else if (rowPrice('gear:start-conditioner') && !(bareRows && S.tech!.rows.conditioner === 'none')) add('startconditioner', 'Dechlorinator (first bottle)', 'gear', { setup: price(rowPrice('gear:start-conditioner')!) });
