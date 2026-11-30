@@ -983,3 +983,13 @@ body.watching, body.watching canvas { cursor: none; }
 .blend2 .bcols { display: inline-flex; align-items: center; gap: var(--s2); }
 .blend2 .bsize { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
 .blend2 .bshape > .btn { margin-top: 4px; }
+
+/* EV1 (R222, 2026-11-30): phone clipping. (1) The check strip fits at 390 and 360 wide: Habitat, price, water and Notes all show without scrolling (the strip scrolls only as a last resort).
+   (2) The workspace tab rows (Substrate / Objects, Stones / Wood) were squeezed to 2 px by the sheet's flex column; they keep their height. */
+@media (max-width: 430px) {
+  .ui2app.phone .checkstrip .checkbar { gap: 3px; padding: 6px 4px; }
+  .ui2app.phone .checkstrip .check { padding: 0 6px; font-size: 12px; gap: 3px; flex: 1 1 auto; min-width: 0; }
+  .ui2app.phone .checkstrip .check .pill { padding: 0 6px; }
+}
+.ui2app.phone .wstabs { flex: none; min-height: min-content; }
+.ui2app.phone .wscat.sheet > * { flex-shrink: 0; }

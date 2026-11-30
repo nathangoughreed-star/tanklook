@@ -33,7 +33,7 @@ import { ProjectName, FileMenu, FileLayer, type Files } from './files';
 import { DiscoverSection, IdeasButton, AnimalDoor } from './discover';
 import { ChecklistDock } from './checklist';
 import { ANIMAL_DOOR_EVENT, PICKER_EVENT } from './start';
-import { landing } from './logic/start';
+import { landing, LANDED_EVENT } from './logic/start';
 import { getResult, setResult, subscribeResult } from './logic/result';
 import { ResultCard } from './result';
 import { BuildingBar } from './loading';
@@ -221,7 +221,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
   useEffect(() => onWatchChange(() => setWatching(watchOn())), []);
   useEffect(() => { if (!fs.tankOnly) exitWatch(); }, [fs.tankOnly]); // the bare tank ended some other way: so does Watch
   useEffect(() => { const f = () => { setSection(null); setMore(false); setDrawer('habitat'); }; addEventListener(OPEN_CHECK, f); return () => removeEventListener(OPEN_CHECK, f); }, []); // BR2: the tap label's "See the stocking check"
-  const [section, setSection] = useState<SectionId | null>(phone || landing.untouched ? null : 'tank');
+  const [section, setSection] = useState<SectionId | null>(phone || landing.untouched || landing.welcome ? null : 'tank');
   const [more, setMore] = useState(false);
   const [drawer, setDrawer] = useState<CheckId | 'selection' | null>(null);
   const [saved, setSaved] = useState(true);
@@ -235,6 +235,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
   useEffect(() => subscribeResult(() => bumpResult(n => n + 1)), []);
   const result = landing.untouched ? getResult() : null;   // FD: the result card shows until the first edit
   useEffect(() => { if (result) { setSection(null); setPicker(false); setMore(false); setDrawer(null); } }, [result]);   // full-width: no panel open behind it
+  useEffect(() => { const f = () => { setSection(null); setPicker(false); setMore(false); setDrawer(null); }; addEventListener(LANDED_EVENT, f); return () => removeEventListener(LANDED_EVENT, f); }, []);   // EV1: a door landed the visitor in a tank: fold the panel
   const [door, setDoor] = useState(false);   // S10: the start door "From an animal I want"
   useEffect(() => { const f = () => setDoor(true); addEventListener(ANIMAL_DOOR_EVENT, f); return () => removeEventListener(ANIMAL_DOOR_EVENT, f); }, []);   // SS1: the Start sheet's animal door
   useEffect(() => { const f = () => { setMore(false); setSection('tank'); setPicker(true); if (phone) setDrawer(null); }; addEventListener(PICKER_EVENT, f); return () => removeEventListener(PICKER_EVENT, f); }, [phone]);   // FD: the landing's Build my own and I already have a tank doors open the tank picker
@@ -278,7 +279,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
   // SC: the one "open a section (at a group)" event, sent by openSection (limit lines, Cost drawer, Equipment)
   useEffect(() => { const f = (e: Event) => { const d = (e as CustomEvent<{ section?: SectionId }>).detail; if (d?.section) { setMore(false); setPicker(false); setSection(d.section); if (phone) setDrawer(null); } }; addEventListener(OPEN_EVENT, f); return () => removeEventListener(OPEN_EVENT, f); }, [phone]);
 
-  const pick = (id: SectionId) => { setMore(false); setPicker(false); if (id === 'discover' && section !== 'discover') setScope(undefined); setSection(railClick(section, id)); if (phone) setDrawer(null); };
+  const pick = (id: SectionId) => { setResult(null); setMore(false); setPicker(false); if (id === 'discover' && section !== 'discover') setScope(undefined); setSection(railClick(section, id)); if (phone) setDrawer(null); };
   const ideas = (id: SectionId) => { setScope(scopeOf(id)); setMore(false); setPicker(false); setSection('discover'); if (phone) setDrawer(null); };
   const tab = (id: SectionId | 'more') => { if (id === 'more') { setSection(null); setMore(!more); setDrawer(null); } else pick(id); };
   const check = (id: CheckId) => { if (drawer === 'selection') store.select(null); setDrawer(drawer === id ? null : id); if (phone) { setSection(null); setMore(false); } };

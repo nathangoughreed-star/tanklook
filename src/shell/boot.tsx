@@ -39,6 +39,7 @@ export async function bootShell() {
   const start = startMode(restored, saveError);
   applySavedFx();
   const bh = bhParams();   // R208: ?bh&places (affordance overlay), ?scene=bh1 (review tank, never saved)
+  landing.welcome = !bh.scene && !isShareHash(location.hash) && !start.message && shouldWelcome(restored, saveError);   // EV1: the doors show, tank view behind them with no panel
   const store = new Store(restored ?? freshScene());   // a first visit opens an empty tank behind the Start sheet (FD's example-behind-the-sheet reverted, Nathan 2026-11-27)
   if (bh.scene === 'bh1') store.replace((await import('../behavior/bh1Scene')).bh1Scene());
   if (bh.scene === 'gz1') store.replace((await import('../behavior/gz1Scene')).gz1Scene());
