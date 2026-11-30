@@ -49,3 +49,30 @@ describe('plant fit gate (PG1)', () => {
     expect(plantFit('pothos', w({})).state).toBe('thrives');
   });
 });
+
+import { defaultSetup } from '../src/scene/defaults';
+import { fitView, gatedFitChips, setFitGate, setOpen, substrateOf } from '../src/ui/logic/plantGate';
+import { emptyScene } from '../src/scene/defaults';
+import { parseScene } from '../src/scene/validate';
+
+describe('plants menu fit gate (PG1 unit 3)', () => {
+  const chips = ['anubias', 'carpet', 'redroot', 'stemred'].map(variant => ({ variant, salt: false }));
+  it('is off by default and filters nothing', () => {
+    const s = defaultSetup(); s.layout.fit = 'high';
+    expect(fitView(s).active).toBe(false); expect(gatedFitChips(fitView(s), s, chips)).toEqual([]);
+  });
+  it('toggles change what is grayed, with the fix named', () => {
+    const s = defaultSetup(); s.layout.fit = 'high'; setFitGate(s, true);
+    const grayed = () => new Map(gatedFitChips(fitView(s), s, chips).map(x => [x.variant, x.why]));
+    expect([...grayed().keys()].sort()).toEqual(['anubias', 'carpet', 'redroot', 'stemred']); // 65 PAR, nothing added
+    expect(grayed().get('stemred')).toContain('open to CO2');
+    setOpen(s, 'co2', 'inject'); setOpen(s, 'liquid', true);
+    expect(grayed().has('stemred')).toBe(false); expect(grayed().has('redroot')).toBe(false);
+  });
+  it('open settings survive a save and load; aqua soil is read as soil', () => {
+    const S = emptyScene(), s = S.tanks[0]; setFitGate(s, true); setOpen(s, 'co2', 'liquid'); setOpen(s, 'tabs', true);
+    const back = parseScene(JSON.parse(JSON.stringify(S))).scene.tanks[0];
+    expect(back.layout.gateFit).toBe(true); expect(back.layout.plantOpen).toEqual({ co2: 'liquid', tabs: true });
+    s.substrate.type = 'soil'; expect(substrateOf(s)).toBe('soil');
+  });
+});

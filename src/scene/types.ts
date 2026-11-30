@@ -301,6 +301,8 @@ export interface LayoutSettings { id: LayoutId; seed: number; plantSeed?: number
   careSet?: true;
   /** "Show only tank-appropriate" toggles in the Plants and Animals lists: unfit ones sink to the bottom, grayed, each with its reason. Advice only. */
   gatePlants?: true; gateAnimals?: true; gateStock?: true;
+  /** PG1 (R228, 2026-11-30, no version bump): "Show plants that fit" by light, CO2, liquid ferts and root tabs (scene/plantfit.ts plantFit), and what the keeper is open to. Off / absent = no filtering. */
+  gateFit?: true; plantOpen?: { co2?: 'liquid' | 'inject'; liquid?: true; tabs?: true };
   /** The keeper's expertise (1 beginner .. 3 expert), chosen in Animals; gating waits for it. */
   expertise?: 1 | 2 | 3;
   /** The kind of setup the owner chose (lane S252, 2026-10-27): steers the species picker. Used only while it agrees with the water (scene/pickerKind.ts); absent = read from the water and the style. */
