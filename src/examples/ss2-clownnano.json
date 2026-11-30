@@ -112,7 +112,7 @@
     ],
     "pools": []
    },
-   "lid": "open",
+   "lid": "glass",
    "stand": {
     "show": true,
     "height": 762,
@@ -175,45 +175,6 @@
      "tl": 64
     },
     {
-     "id": 1002,
-     "species": "hermit",
-     "x": 234.71577151391708,
-     "y": 110.64011777299855,
-     "depth": 150.72670617349024,
-     "yaw": 105,
-     "pitch": 0,
-     "roll": 0,
-     "bend": 0.13,
-     "tl": 28,
-     "surface": "hardscape"
-    },
-    {
-     "id": 1003,
-     "species": "hermit",
-     "x": 56.205869027227166,
-     "y": 19.030225100666694,
-     "depth": 16.478225343301894,
-     "yaw": 26,
-     "pitch": 0,
-     "roll": 0,
-     "bend": -0.21,
-     "tl": 27,
-     "surface": "floor"
-    },
-    {
-     "id": 1004,
-     "species": "hermit",
-     "x": 303.7239545818057,
-     "y": 231.83862827739839,
-     "depth": 147.5013466761392,
-     "yaw": -173,
-     "pitch": 0,
-     "roll": 0,
-     "bend": 0.06,
-     "tl": 27,
-     "surface": "hardscape"
-    },
-    {
      "id": 1005,
      "species": "cleanershrimp",
      "x": 537.7899789065123,
@@ -238,18 +199,6 @@
      "bend": -0.24,
      "tl": 48,
      "surface": "floor"
-    },
-    {
-     "id": 1007,
-     "species": "royalgramma",
-     "x": 69.29155739173294,
-     "y": 69.23805602167639,
-     "depth": 139.23710070122033,
-     "yaw": 180,
-     "pitch": 5,
-     "roll": 1,
-     "bend": 0.06,
-     "tl": 70
     }
    ],
    "items": [

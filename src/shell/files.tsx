@@ -11,7 +11,7 @@ import { parseScene } from '../scene/validate';
 import { EXAMPLES, examplesInScope, exampleScenes } from '../examples';
 import { setResult } from './logic/result';
 import { freshScene } from '../scene/freshScene';
-import { landing } from './logic/start';
+import { landing, LANDED_EVENT } from './logic/start';
 import { restoreChecklist } from './logic/checklist';
 import { setProjectAsker, confirmStart, startProject } from '../ui/projectStart';
 import * as P7 from '../ui/logic/files';
@@ -67,6 +67,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
     return v === 'replace';
   });
   const replaced = () => { set({ dlg: null }); afterReplace(); };
+  const landed = () => dispatchEvent(new Event(LANDED_EVENT));   // EV1
   const download = (scene: Scene) => {
     const f = P7.sceneFile(scene), a = document.createElement('a'), url = URL.createObjectURL(new Blob([f.text], { type: 'application/json' }));
     a.href = url; a.download = f.filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
@@ -111,7 +112,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
     freshIfLanding() { if (!landing.untouched) return; landing.untouched = false; store.replace(freshScene()); P7.setLibId(null); afterReplace(); },
     newTank(kind) {
       set({ dlg: null });
-      void (async () => { if (await startProject(store, newProject(store.scene.units, kind, store.tank.camera), P7.savedText())) { P7.setLibId(null); say('New project. Undo brings the previous one back.'); afterReplace(); openSection('tank'); } })();
+      void (async () => { if (await startProject(store, newProject(store.scene.units, kind, store.tank.camera), P7.savedText())) { P7.setLibId(null); say('New project. Undo brings the previous one back.'); afterReplace(); landed(); } })();   // EV1: lands on the tank, panel closed; Tank settings open when asked for
     },
     openAt(tab) { set({ dlg: 'open', openTab: tab }); },
     save: () => { void doSave(); },
@@ -121,14 +122,15 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
       const o = P7.openSaved(id);
       if (!o.scene) { say(o.message, true); return; }
       try { store.replace(o.scene); } catch { say('Could not open that tank.', true); return; }
-      P7.setLibId(id); say(o.message, o.bad); replaced();
+      P7.setLibId(id); say(o.message, o.bad); replaced(); landed();
     },
     deleteSaved(id) { P7.deleteSaved(id); set({}); },
     async openExample(id) {
       const x = EXAMPLES.find(q => q.id === id); if (!x) return;
+      const at = examplesInScope().findIndex(q => q.id === id); if (at >= 0) { void f.peekExample(at); return; }   // EV1: an example lands full-width on the tank with its result card, not on a settings form
       let text: string; try { text = (await exampleScenes())[id]; } catch { say('Could not load the examples (no connection?). Try again in a moment.', true); return; }
       if (!await confirmStart(store.scene, P7.savedText())) return;
-      try { const { scene } = parseScene(text); store.replace(scene); P7.setLibId(null); say(P7.exampleMessage(scene.name)); replaced(); } catch { say('Could not open that example.', true); }
+      try { const { scene } = parseScene(text); store.replace(scene); P7.setLibId(null); say(P7.exampleMessage(scene.name)); replaced(); landed(); } catch { say('Could not open that example.', true); }
     },
     async openFile(file) {
       if (P7.tooLarge(file.size)) { say(P7.TOO_LARGE_MESSAGE, true); return; }
