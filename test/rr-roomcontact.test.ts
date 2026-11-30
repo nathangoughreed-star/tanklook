@@ -41,4 +41,15 @@ describe('roomContact', () => {
     expect(parseFx('roomlight,roomcontact').roomlight).toBe(true);
     expect(parseFx('none').roomcontact).toBe(false);
   });
+  it('SH1: a round stand and tank get round shadows; a rectangular ring keeps the box path exactly', () => {
+    const circ = (cx: number, cz: number, r: number) => Array.from({ length: 48 }, (_, i) => [cx + r * Math.cos(i * Math.PI / 24), cz + r * Math.sin(i * Math.PI / 24)] as [number, number]);
+    const rectRing = (x0: number, z0: number, x1: number, z1: number) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]] as [number, number][];
+    const bowl = { ...base, stand: new THREE.Box3(new THREE.Vector3(-77, -400, -420), new THREE.Vector3(420, -7, 77)), L: 345, D: 345, y0: 0, floorY: -400, wall: null };
+    const sq = roomContact(bowl)!, rd = roomContact({ ...bowl, standRing: circ(172, -172, 250), tankRing: circ(172, -172, 100) })!;
+    const far = (m: THREE.Mesh, cx: number, cz: number) => { const p = m.geometry.getAttribute('position'), c = m.geometry.getAttribute('color'); let r = 0; for (let i = 0; i < p.count; i++) if (c.getW(i) > 0) r = Math.max(r, Math.hypot(p.getX(i) - cx, p.getZ(i) - cz)); return r; };
+    expect(far(sq, 172, -172)).toBeGreaterThan(300);   // the box corners reach out past the round table
+    expect(far(rd, 172, -172)).toBeLessThan(250 + RR_CONTACT.floorFeather + 1);
+    const a = roomContact({ ...bowl, standRing: rectRing(-77, -420, 420, 77), tankRing: rectRing(0, -345, 345, 0) })!;
+    expect(Array.from(a.geometry.getAttribute('position').array)).toEqual(Array.from(sq.geometry.getAttribute('position').array));
+  });
 });
