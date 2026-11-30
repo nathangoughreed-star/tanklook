@@ -37,7 +37,7 @@ const FIRST_MS = 4000;   // how long the first build waits for in-scene art befo
 
 /**
  * Wires the loader to a store and its viewer: holds the viewer's build for the species of the scene being opened (the first one, and each
- * opened file / example / share link), then loads the other live fish when the browser is idle, and a fish added later as it is added.
+ * opened file / example / share link), and a fish added later as it is added (the other live fish stay unloaded).
  * Call before the viewer's first frame.
  */
 export function watchLiveArt(store: Store, viewer: Viewer) {
@@ -48,7 +48,6 @@ export function watchLiveArt(store: Store, viewer: Viewer) {
     const p = ensureLive(need).catch(e => console.warn(e));
     viewer.holdBuild(p, ms);
   };
-  const redraw = (changed: string[]) => { const now = new Set(speciesIn(store)); if (changed.some(id => now.has(id))) viewer.rebuild(); };   // only when a fish on screen changed
   if (dog) viewer.holdBuild(dogfood().catch(e => console.warn(e)), 20000); else hold(FIRST_MS);
   store.subscribe(kind => {
     if (kind === 'load') hold(FIRST_MS);
@@ -57,11 +56,6 @@ export function watchLiveArt(store: Store, viewer: Viewer) {
       if (need.length) { const p = ensureLive(need).catch(e => console.warn(e)); viewer.holdBuild(p, ADD_MS); }   // no old-model flash: the edit shows once the art is in (or after ADD_MS, with the old model)
     }
   });
-  if (!dog) {
-    // the other looks load once the first reveal is over ('tank complete' / 'tank at once', viewer.ts), so their image decode never overlaps it
-    const idle = () => void ensureLive().then(redraw).catch(e => console.warn(e));
-    let tries = 0;
-    const wait = () => { if (performance.getEntriesByType('mark').some(m => /^tank (complete|at once)/.test(m.name)) || ++tries > 120) setTimeout(idle, 500); else setTimeout(wait, 500); };
-    wait();
-  }
+  // EV5 (R226): no idle load of the other live looks any more (it pulled ~600 fish images a visit). Only the species a scene holds
+  // load (above), and a fish added later as it is added; the picker draws the rest from its baked stills.
 }

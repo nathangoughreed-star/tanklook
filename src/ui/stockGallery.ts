@@ -10,6 +10,7 @@ import { HERP, herpGroup } from '../data/herpstock';
 import { TANK_MODELS } from '../data/tanks';
 import type { Units } from '../scene/types';
 import { categoriesInScope, SPECIES, searchSpecies, speciesTag, type Category, type Species } from '../data/species';
+import galleryLooks from '../data/galleryLooks.json';
 import { drawFishCard } from '../art/placeholder';
 import { SpeciesPreview } from '../render/preview3d';
 
@@ -21,7 +22,8 @@ const HERO = ['betta', 'regaljumper', 'ocellaris', 'axolotl', 'crestedgecko', 'd
 const TILE = [320, 200] as const, BIG = [480, 300] as const;
 const stills = new Map<string, string>(); // `${look}@${width}` -> data URL; the same still is reused for the life of the page
 const stillDims = new Map<string, [number, number]>(); // the same keys -> the still's pixel size, for the scale bar
-const noBake = new Set<string>(); // looks with no baked file in public/gallery (a new animal not yet baked): drawn live instead
+const baked = new Set<string>(galleryLooks as string[]); // the files in public/gallery (src/data/galleryLooks.json, scripts/gallery-manifest.mjs)
+const noBake = { has: (look: string) => !baked.has(look), add: (look: string) => void baked.delete(look) }; // a look with no baked file (a new animal, or a build-B look like neonb): drawn live instead, with no request that would 404
 /** A tile's scale bar is always one unit long (Nathan 2026-10-21): 1 in, or 1 cm in metric, scaled to the animal. */
 const RULER: Record<Units, [number, string]> = { in: [25.4, '1 in'], cm: [10, '1 cm'] };
 /** "1.6 in" / "14 in" / "3.5 ft" for a length in mm. */
