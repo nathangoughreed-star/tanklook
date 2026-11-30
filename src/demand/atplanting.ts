@@ -25,7 +25,7 @@ export function fillWeeks(variant: string, feed: GrowFeed): [number, number] | u
 /** How many retail units to buy at planting of `paidUnits` grown-in units: at least one when any are needed. */
 export const unitsAtPlanting = (paidUnits: number, f: number) => paidUnits <= 0 ? 0 : Math.min(paidUnits, Math.max(1, Math.ceil(paidUnits * f - 1e-9)));
 
-export interface AtPlantingRow { variant: string; label: string; grown: number; buy: number; saveUsd: number; weeks: [number, number]; work: PlantProp['work']; conf: string }
+export interface AtPlantingRow { /** the user typed their own count */ own?: boolean; variant: string; label: string; grown: number; buy: number; saveUsd: number; weeks: [number, number]; work: PlantProp['work']; conf: string }
 export interface AtPlanting {
   /** USD, mean, with the price level applied like the totals */
   setupUsd: number; grownUsd: number; savedUsd: number;

@@ -42,11 +42,21 @@ describe('demandOf atPlanting', () => {
     expect(A.savedUsd).toBeCloseTo(A.grownUsd - A.setupUsd);
     expect(A.grownUsd).toBeLessThanOrEqual(D.totals.setupUsd);
     expect(A.rows.every(r => r.buy >= 1 && r.buy <= r.grown)).toBe(true);
-    console.log('planted at planting', A.setupUsd.toFixed(0), 'of', A.grownUsd.toFixed(0), 'weeks', A.weeksToFill, A.rows.map(r => `${r.variant} ${r.buy}/${r.grown}`).join(', '));
   });
-  it('an override of 1 buys the full design', () => {
-    const D = run('planted'), v = D.atPlanting!.rows.map(r => r.variant), full = run('planted', { plantBuy: Object.fromEntries(v.map(x => [x, 1])) });
-    expect(full.atPlanting!.savedUsd).toBeCloseTo(0);
+  it('the user own count (S.plantBuy) beats the guess', () => {
+    const S = parseScene(SCENES['planted']).scene.tanks[0], base = demandOf(S, defaultProfile(), { now: NOW }).atPlanting!;
+    const all = Object.fromEntries(base.rows.map(r => [r.variant, r.grown]));
+    const full = demandOf({ ...S, plantBuy: all }, defaultProfile(), { now: NOW }).atPlanting!;
+    expect(full.savedUsd).toBeCloseTo(0);
+    expect(full.rows.every(r => r.own)).toBe(true);
+    const none = demandOf({ ...S, plantBuy: { ...all, stem: 99 } }, defaultProfile(), { now: NOW }).atPlanting!;
+    expect(none.rows.find(r => r.variant === 'stem')!.buy).toBe(base.rows.find(r => r.variant === 'stem')!.grown);
+  });
+  it('plantBuy survives a save round trip and bad values are dropped', () => {
+    const raw = JSON.parse(SCENES['planted']);
+    const t = raw.scene?.tanks?.[0] ?? raw.tanks?.[0] ?? raw;
+    t.plantBuy = { stem: 3, bad: -2, 'x y': 4, anubias: 'a' };
+    expect(parseScene(JSON.stringify(raw)).scene.tanks[0].plantBuy).toEqual({ stem: 3 });
   });
   it('a tank with no priced plants has none', () => { expect(run('terrarium').atPlanting).toBeUndefined(); });
 });

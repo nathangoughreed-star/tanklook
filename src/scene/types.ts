@@ -489,6 +489,8 @@ export interface TankSetup {
   /** P9 (2026-11-13, no version bump): this setup's tank is a custom tank. The tank, glass and rim in this setup ARE its own copy; this holds the
    *  name, the library entry it came from (`id`, `version`; absent = never in the library, e.g. a migrated old save), the user's own price and the owned flag. scene/customTanks.ts. */
   customTank?: CustomTankRef;
+  /** Lane PP1 (2026-11-30, no version bump): the user's own count of retail units to buy at planting, per plant kind (variant id); overrides the sourced guess in data/plant-propagation.json. Absent = the guess. */
+  plantBuy?: Record<string, number>;
   /** Guardrails (lane C1, 2026-10-27, no version bump): this tank's limits on startup $, monthly $, minutes a week and space; scene/constraints.ts. Absent = none set, the browser profile's limits apply. */
   constraints?: import('./constraints').Constraints;
   /** The setup brief (lane U1, 2026-10-28, no version bump): hard constraints, preferences and locked choices every entry point pre-fills; scene/brief.ts. Absent = none yet. */

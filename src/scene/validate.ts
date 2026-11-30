@@ -401,6 +401,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
   { const ig = parseIntegrated(raw.integrated); if (ig) setup.integrated = ig; } // 2026-10-20: an integrated kit (an all-in-one run on its own gear)
   { const pd = parseProduct(raw.product); if (pd) setup.product = pd; } // 2026-10-26: the library product the tank is (absent = a custom size)
   { const ct = parseCustomRef(raw.customTank) ?? migrateCustomRef(setup); if (ct) setup.customTank = ct; } // P9 2026-11-13: a custom tank's name / library id / own price; an old hand-edited or product-less tank becomes a named custom copy
+  if (raw.plantBuy && typeof raw.plantBuy === 'object' && !Array.isArray(raw.plantBuy)) { const pb: Record<string, number> = {}; for (const [k, v] of Object.entries(raw.plantBuy as Record<string, unknown>)) if (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 999 && /^[a-z0-9_-]{1,24}$/i.test(k)) pb[k] = Math.round(v); if (Object.keys(pb).length) setup.plantBuy = pb; } // lane PP1 2026-11-30: own at-planting counts
   { const tc = parseTech(raw.tech); if (tc) setup.tech = tc; } // lane TM 2026-10-19: tech level, absent = inferred gear
   if (raw.feeding === 'light' || raw.feeding === 'heavy') setup.feeding = raw.feeding; // lane SE2 2026-10-20, absent = normal
   if (raw.stockFirst === true) setup.stockFirst = true; // 2026-10-21: path 1 tank, no filter drawn until one is added

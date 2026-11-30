@@ -52,8 +52,6 @@ export interface DemandOpts {
   parts?: Record<string, { usd: number; asOf: string; label: string }>;
   /** A plant pack the user bought (lane BS, demand/plantBundles.ts): the first `covers[variant]` plants of each variant it contains carry no set-up price of their own; one `bundle:<id>` row (price + shipping) stands in. Covers nothing in this tank = no row. */
   plantBundle?: { id: string; priceUsd: number; asOf: string; label: string; covers: Record<string, number> };
-  /** Lane PP1: the user's own share of each plant kind to buy at planting (0..1), overriding the sourced guess in data/plant-propagation.json. */
-  plantBuy?: Record<string, number>;
   /** For the price-age widening; default now. */
   now?: number;
 }
@@ -308,12 +306,12 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
   const pRows: AtPlantingRow[] = [];
   let grownUsd = 0, buyUsd = 0, weeksToFill = 0, slowest: { label: string; weeks: number } | undefined;
   for (const [variant, q] of Object.entries(paid)) {
-    const f = buyFraction(variant, S.grow.feed, opts.plantBuy?.[variant]), wk = fillWeeks(variant, S.grow.feed);
+    const f = buyFraction(variant, S.grow.feed), wk = fillWeeks(variant, S.grow.feed), own = S.plantBuy?.[variant]; // own: the user's count (S.plantBuy) beats the sourced guess
     if (f === undefined || !wk || !q.unit) continue;
-    const buy = unitsAtPlanting(q.units, f), u = mean3(q.unit) * pl;
+    const buy = own !== undefined ? Math.min(q.units, Math.max(0, own)) : unitsAtPlanting(q.units, f), u = mean3(q.unit) * pl;
     grownUsd += q.units * u; buyUsd += buy * u;
-    pRows.push({ variant, label: q.label, grown: q.units, buy, saveUsd: (q.units - buy) * u, weeks: wk, work: PROP[variant].work, conf: PROP[variant].conf });
-    if (buy < q.units) weeksToFill = Math.max(weeksToFill, wk[1]);
+    pRows.push({ variant, label: q.label, grown: q.units, buy, saveUsd: (q.units - buy) * u, ...(own !== undefined ? { own: true } : {}), weeks: wk, work: PROP[variant].work, conf: PROP[variant].conf });
+    if (buy < q.units && buy > 0) weeksToFill = Math.max(weeksToFill, wk[1]);
     if (!slowest || wk[1] > slowest.weeks) slowest = { label: q.label, weeks: wk[1] };
   }
   if (pRows.length) atPlanting = { setupUsd: buyUsd, grownUsd, savedUsd: grownUsd - buyUsd, weeksToFill, slowest, rows: pRows.sort((a, b) => b.saveUsd - a.saveUsd) };
