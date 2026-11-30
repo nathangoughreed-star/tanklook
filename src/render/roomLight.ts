@@ -40,6 +40,26 @@ class SoftRects {
       this.idx.push(q, q + 1, q + 7, q, q + 7, q + 6);
     }
   }
+  /**
+   * SH1: a soft polygon (a ring of world xz points, convex or nearly so): full strength A inside the ring shrunk by `inset`,
+   * feathering to zero f past the shrunk edge (same profile as `add`), each vertex moved straight out from the centroid.
+   */
+  addRing(y: number, ring: [number, number][], inset: number, f: number, A: number) {
+    const n = ring.length;
+    if (A <= 0.005 || n < 3) return;
+    let cx = 0, cz = 0; for (const [x, z] of ring) { cx += x / n; cz += z / n; }
+    const base = this.pos.length / 3, off = [-inset, 0.4 * f - inset, f - inset], w = [1, 0.4, 0];
+    this.pos.push(cx, y, cz); this.col.push(0, 0, 0, A);
+    for (let k = 0; k < 3; k++) for (const [x, z] of ring) {
+      const dx = x - cx, dz = z - cz, l = Math.hypot(dx, dz) || 1, o = Math.max(off[k], -l * 0.9);
+      this.pos.push(x + dx / l * o, y, z + dz / l * o); this.col.push(0, 0, 0, A * w[k]);
+    }
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, a = base + 1 + i, b = base + 1 + j;
+      this.idx.push(base, a, b);
+      for (let k = 0; k < 3; k++) { const o = k * n; if (k < 2) this.idx.push(a + o, b + o, b + o + n, a + o, b + o + n, a + o + n); }
+    }
+  }
   mesh() {
     if (!this.idx.length) return null;
     const g = new THREE.BufferGeometry();
@@ -62,6 +82,16 @@ export interface RoomContactIn {
   wall: { side: 'back' | 'left' | 'right' | 'corner'; back: number; left: number; right: number } | null;
   /** The floor is drawn. */
   floor: boolean;
+  /** SH1: the real outlines in world xz when not a rectangle (a round table, a bowl, a hexagon...): the stand's footprint and the tank's. Absent or rectangular = the box path. */
+  standRing?: [number, number][] | null; tankRing?: [number, number][] | null;
+}
+
+/** True when a ring is (to within a hair) its own axis-aligned bounding box. */
+function isRect(r: [number, number][]) {
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, A = 0;
+  r.forEach(([x, z], i) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); const [u, v] = r[(i + 1) % r.length]; A += x * v - u * z; });
+  const box = (x1 - x0) * (z1 - z0);
+  return box > 0 && Math.abs(Math.abs(A) / 2 - box) < box * 0.003;
 }
 
 /** One mesh with every room contact shadow, or null when there is nothing to shade. */
@@ -71,10 +101,12 @@ export function roomContact(r: RoomContactIn): THREE.Mesh | null {
   // the stand on the floor: its footprint, a little inside the edge so the shadow peeks out softly all round
   if (st && r.floor) {
     const cx = (st.min.x + st.max.x) / 2, cz = (st.min.z + st.max.z) / 2, a = (st.max.x - st.min.x) / 2, b = (st.max.z - st.min.z) / 2;
-    s.add(V(cx, r.floorY + 0.6, cz), X, Z, a - 10, b - 10, K.floorFeather, K.floor);
+    if (r.standRing && !isRect(r.standRing)) s.addRing(r.floorY + 0.6, r.standRing, 10, K.floorFeather, K.floor);
+    else s.add(V(cx, r.floorY + 0.6, cz), X, Z, a - 10, b - 10, K.floorFeather, K.floor);
   }
   // the tank on the stand top: a dark seam round its base (shows on the overhang and reads as weight)
-  if (st && Math.abs(st.max.y - r.y0) < 40) s.add(V(r.L / 2, st.max.y + 0.4, -r.D / 2), X, Z, r.L / 2 - 4, r.D / 2 - 4, K.seamFeather, K.seam);
+  if (st && Math.abs(st.max.y - r.y0) < 40 && r.tankRing && !isRect(r.tankRing)) s.addRing(st.max.y + 0.4, r.tankRing, 4, K.seamFeather, K.seam);
+  else if (st && Math.abs(st.max.y - r.y0) < 40) s.add(V(r.L / 2, st.max.y + 0.4, -r.D / 2), X, Z, r.L / 2 - 4, r.D / 2 - 4, K.seamFeather, K.seam);
   if (r.wall && r.wall.side !== 'corner') {
     // what stands against the wall: the stand and the tank, floor to top
     const x0 = Math.min(0, st?.min.x ?? 0), x1 = Math.max(r.L, st?.max.x ?? r.L), z0 = Math.min(-r.D, st?.min.z ?? -r.D), z1 = Math.max(0, st?.max.z ?? 0);

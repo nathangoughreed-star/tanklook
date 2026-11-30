@@ -995,7 +995,11 @@ function addFloor(sc: THREE.Scene, S: TankSetup, T: Tank) {
 function addRoomContact(sc: THREE.Scene, S: TankSetup, T: Tank, n0: number) {
   const box = new THREE.Box3();
   for (const o of sc.children.slice(n0)) if (o.userData.stand) box.expandByObject(o);
+  // SH1: the real outlines (x, d) -> world (x, -d): the stand's per style, the tank's footprint. Frame and catalogue stands keep the box.
+  const w2 = (r: P[]) => r.map(([x, d]) => [x, -d] as [number, number]);
+  const st = S.stand, standRing = !st.show ? null : st.style === 'table' || st.style === 'custom' ? w2(tableRing(T, st.table)) : st.style === 'cabinet' && shapeOf(T) !== 'rect' ? w2(offsetRing(T, glassThickness(T, S.render.glass))) : null;
   const wp = wallPlane(S, T), m = roomContact({
+    standRing, tankRing: shapeOf(T) === 'rect' ? null : w2(footprint(T).ring),
     stand: S.stand.show && !box.isEmpty() ? box : null, L: T.L, D: T.D, y0: tankUnderside(T, S.render), y1: T.H + (S.lid === 'hood' ? HOOD_H : RIM_H),
     floorY: floorY(T, S.render, S.stand), floor: S.stand.show || S.wall.show || S.person.show,
     wall: S.wall.show ? { side: S.wall.side as 'back' | 'left' | 'right' | 'corner', back: wp.back, left: wp.left, right: wp.right } : null,
