@@ -44,8 +44,9 @@ describe('a bundle turned salt (R184)', () => {
 import { demandOf, defaultProfile } from '../src/demand';
 import { BASIC_LED_USD_PER_IN } from '../src/demand/engine';
 import { dealOffers } from '../src/demand/deals';
+const NOW = Date.parse('2026-11-26T12:00:00'); // fixed clock: bundle sales and price ages move with the calendar
 describe('a bundle light is priced as a basic LED', () => {
-  const lightOf = (S: Parameters<typeof demandOf>[0]) => demandOf(S, defaultProfile()).items.find(i => i.key === 'light')!;
+  const lightOf = (S: Parameters<typeof demandOf>[0]) => demandOf(S, defaultProfile(), { now: NOW }).items.find(i => i.key === 'light')!;
   it('the Marineland 60 kit light is about $0.70 an inch, about $34', () => {
     const S = sceneFromDeal(deal('petsmart-marineland-modern-60'))!.tanks[0];
     const l = lightOf(S);
@@ -60,7 +61,7 @@ describe('a bundle light is priced as a basic LED', () => {
   });
   it('the saving vs the parts', () => {
     const d = deal('petsmart-marineland-modern-60'), S = sceneFromDeal(d)!.tanks[0];
-    const o = dealOffers(S, defaultProfile(), {}, [d])[0];
+    const o = dealOffers(S, defaultProfile(), { now: NOW }, [d])[0];
     expect(o.savingUsd).toBeGreaterThan(0);
   });
 });
@@ -72,7 +73,7 @@ describe('a bundle-only stand', () => {
   it('the Marineland HD 45 gets its own stand, priced as the Aqueon 36 x 12 ($269.99), never offered in the picker', () => {
     const d = deal('petsmart-marineland-hd-45'), S = sceneFromDeal(d)!.tanks[0];
     expect(standOf(S)?.id).toBe('marineland-hd-45-stand');
-    const row = demandOf(S, defaultProfile()).items.find(i => i.key === 'stand')!;
+    const row = demandOf(S, defaultProfile(), { now: NOW }).items.find(i => i.key === 'stand')!;
     expect(row.setup!.mode).toBeCloseTo(269.99, 0);
     expect(row.label).toContain('bundle only; priced as Aqueon');
     expect(standsFor(S.tank).map(p => p.id)).not.toContain('marineland-hd-45-stand');
@@ -81,7 +82,7 @@ describe('a bundle-only stand', () => {
     const S = sceneFromDeal(deal('petsmart-marineland-hd-led-ensemble-75'))!.tanks[0];
     expect(standOf(S)?.id).toBe('marineland-hd-75-stand');
     expect(standProduct('marineland-hd-75-stand')!.look).toMatchObject({ open: 'center', doorStyle: 'barn' });
-    expect(demandOf(S, defaultProfile()).items.find(i => i.key === 'stand')!.setup!.mode).toBeCloseTo(254.99, 0);
+    expect(demandOf(S, defaultProfile(), { now: NOW }).items.find(i => i.key === 'stand')!.setup!.mode).toBeCloseTo(254.99, 0);
   });
   it('no deal has a field twice (JSON keeps the last one silently)', () => {
     const raw = dealsRaw.replace(/\r\n/g, '\n');

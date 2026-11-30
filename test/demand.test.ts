@@ -171,7 +171,7 @@ describe('featured deals (lane KD)', () => {
   it('builds a scene from a catalog deal, features it, and hides stale or expired ones', async () => {
     const { featuredDeals, sceneFromDeal } = await import('../src/demand/dealscene');
     const { DEALS } = await import('../src/data/deals');
-    const d = DEALS.find(x => x.tank && x.price.regularUsd)!;
+    const d = { ...DEALS.find(x => x.tank && x.includes.includes('stand') && x.price.regularUsd)!, saleEnds: undefined }; // the catalog's own sales end (every stand bundle's did on 2026-11-29), so the test takes a real bundle and makes its sale open-ended: it cannot go red when a sale expires
     const sc = sceneFromDeal(d)!;
     expect(sc.tanks[0].stand.show).toBe(true);
     const now = Date.parse(d.asOf) + 864e5;
