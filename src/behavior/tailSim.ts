@@ -23,7 +23,7 @@ export type BhSwimSim = SwimSim & { mind(id: number): Mind | null; behavior(id: 
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; dart: number; mt: number; cover: number; peckT: number; peckP: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
-  dir: Directive | null; push: number; boost: number; dirOn?: boolean;
+  dir: Directive | null; push: number; boost: number; dirOn?: boolean; ovT?: number;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number; side: number; sideT: number;
 }
@@ -63,7 +63,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       if (e.id === a.spec.id) continue;
       const pen = penetration(me, colony.cap(e), piles(a) && !!e.pile && e.kind === a.ce.kind, sepV);
       if (pen <= 0) continue;
-      const k = Math.min(pen, 0.3 * a.spec.len) * 0.9 + 0.05;
+      const k = Math.min(pen, 0.3 * a.spec.len) * 1.0 + 0.15;
       a.x += sepV[0] * k; a.z += sepV[2] * k; if (a.sp.zone === 'water') a.y += sepV[1] * k * 0.6;
       me.x = a.x; me.z = a.z; me.y = a.y;
     }
@@ -483,6 +483,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
           const G = a.goal;
           if (G.fkind === 'sift') sift(a, dt); else { settle(a, dt); if (G.act !== 'rest' && G.act !== 'hide') separate(a); }
           a.restT -= dt;
+          // two fish found resting in each other (spots that fit when chosen, a neighbour that settled later): the higher id moves on after a moment
+          { const me = capOf(a); let hit = false; for (const e of colony.all.values()) if (e.id < a.spec.id && penetration(me, colony.cap(e), piles(a) && !!e.pile && e.kind === a.ce.kind) > 1) { hit = true; break; } a.ovT = hit ? (a.ovT ?? 0) + dt : 0; if ((a.ovT ?? 0) > 1.2 && G.act !== 'hide') a.restT = 0; }
           const w = G.act === 'rest' ? colony.takeWake(a.spec.id) : null; if (w != null) a.restT = Math.min(a.restT, w);
           if (G.follow != null) { const t = colony.all.get(G.follow); if (!t || Math.hypot(t.x - a.x, t.z - a.z) > 3 * a.spec.len || (a.followT -= dt) <= 0) a.restT = 0; }
           if (a.restT <= 0 && G.act === 'hide' && a.mind.d.security < 0.35 && a.mind.age < 40) a.restT = 1.5; // frozen until it feels safe again

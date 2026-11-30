@@ -1,0 +1,61 @@
+{
+ "view": "ss2-blackwater",
+ "pairs": 25,
+ "fish": 49,
+ "canvas": [
+  1216,
+  752
+ ],
+ "out": {
+  "full": {
+   "cpu": 17,
+   "gpu": 20.61,
+   "roam": 0.9,
+   "crawl": 0,
+   "cling": 0,
+   "render": 14.9,
+   "calls": 790,
+   "tris": 2183288
+  },
+  "swim off": {
+   "cpu": 14.9,
+   "gpu": 20.96,
+   "roam": 0.2,
+   "crawl": 0,
+   "cling": 0,
+   "render": 13.7,
+   "calls": 790,
+   "tris": 2183288
+  },
+  "sway off": {
+   "cpu": 16.1,
+   "gpu": 20.56,
+   "roam": 0.8,
+   "crawl": 0,
+   "cling": 0,
+   "render": 14.1,
+   "calls": 790,
+   "tris": 2183288
+  },
+  "both off": {
+   "cpu": 15.6,
+   "gpu": 20.66,
+   "roam": 0.2,
+   "crawl": 0,
+   "cling": 0,
+   "render": 14.6,
+   "calls": 790,
+   "tris": 2183288
+  },
+  "fish hidden": {
+   "cpu": 4.4,
+   "gpu": 17.88,
+   "roam": 0.9,
+   "crawl": 0,
+   "cling": 0,
+   "render": 2.4,
+   "calls": 202,
+   "tris": 1344128
+  }
+ }
+}

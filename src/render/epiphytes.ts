@@ -10,7 +10,7 @@ import { D2R } from '../scene/physics';
 import { isLocked } from '../scene/locks';
 import { groundHeight } from '../scene/terrain';
 import type { Item, TankSetup } from '../scene/types';
-import { itemMesh } from './items';
+import { coarsePlacement, itemMesh } from './items';
 
 /** Pieces an epiphyte can be tied onto: stone, wood, caves, ornaments (not a rim planter, which hangs on the glass). */
 export const isHost = (it: Pick<Item, 'kind' | 'variant'>) => (it.kind === 'stone' || it.kind === 'wood' || it.kind === 'cave' || it.kind === 'ornament') && it.variant !== 'planter';
@@ -86,7 +86,8 @@ export function tieTo(S: TankSetup, it: Item, h: SurfaceHit) {
 export function untie(it: Item) { delete it.host; delete it.hostAt; it.lift = 0; it.pitch = 0; it.tilt = 0; }
 
 /** The host meshes of a tank (matrices up to date). */
-export function hostMeshes(S: TankSetup, skip?: Set<number>): THREE.Mesh[] {
+export function hostMeshes(S: TankSetup, skip?: Set<number>): THREE.Mesh[] { return coarsePlacement(() => hostMeshesOn(S, skip)); }
+function hostMeshesOn(S: TankSetup, skip?: Set<number>): THREE.Mesh[] {
   const out: THREE.Mesh[] = [];
   for (const it of S.items) {
     if (!isHost(it) || skip?.has(it.id)) continue;

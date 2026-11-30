@@ -1,5 +1,6 @@
 // Builds a three.js scene for one tank from scene data. Rebuilt on every content change (cheap at this scale);
 // textures and card materials are cached across rebuilds.
+import { settleOnHard } from './settleHard';
 import { swimPace } from '../scene/swimPace';
 import { BENTHIC, DIG, HABIT, HOVER, REST_PITCH, STYLE, digGrainK, gulpFor } from '../scene/fishBehavior';
 import { bedOf } from '../scene/substrateCheck';
@@ -21,6 +22,7 @@ import { patchHighlight, patchMeshes, patchSel } from './brushmesh';
 import { applyGrainUV, woodTexture, type Grain } from './woodGrain';
 import { floorTexture, setWorldUV, wallTexture } from './roomTex';
 import { addProductStand, sheenQuad } from './standModel';
+import { GLOSS, glossOf } from './sheen';
 import { hoodOf } from '../data/hoods';
 import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
@@ -764,7 +766,7 @@ export function addHood(sc: THREE.Scene, S: TankSetup, T: Tank) {
       cols.push(shade.r * k, shade.g * k, shade.b * k);
     }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-    const hood = new THREE.Mesh(geo, basic(0xffffff, { vertexColors: true })); hood.userData.room = true; sc.add(hood);
+    const hood = new THREE.Mesh(geo, basic(0xffffff, { vertexColors: true })); hood.userData.room = true; hood.userData.gloss = glossOf(look?.sheen, GLOSS.hood); sc.add(hood);
   }
   // feeding hatch: a rectangle on the top, front-centre, following the dome
   const topY = (u: number) => {                             // height of the top curve at u (sampled Bezier)
@@ -1823,7 +1825,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     if (swim) cardFinHeights(sp.art, cardGeo, w);
     if (!herp) cardGeo.setAttribute('aSwL', new THREE.Float32BufferAttribute(new Array(cardGeo.attributes.position.count).fill(swim ? w : 0), 1));
     const m = new THREE.Mesh(cardGeo, herp ? HIDDEN : cardMaterial(`fish:${sp.look}:${fish3d.fade}`, fishTexture(sp, S.render.edge, true, fish3d.fade), S.render.edge, THREE.DoubleSide, finOpacityTexture(sp.art)));
-    if (!herp) { (m.material as THREE.Material).userData.fishCard = true; (m.material as THREE.Material).userData.swim = true; }
+    if (!herp) { (m.material as THREE.Material).userData.fishCard = true; (m.material as THREE.Material).forceSinglePass = true; (m.material as THREE.Material).userData.swim = true; }
     if (swim) m.userData.swimmer = true; // the viewer redraws on its own while a fish swims (viewer swayDue) // fish stand out (render.pop) lifts the card too
     const snakeLimb = herp && isSnake(sp.art) && !!perch?.limb; // a snake on a limb follows its curve: built once the card is placed on it (below)
     if (snakeLimb) { /* added below */ } else if (herp) m.add(herpBody(sp.art, w, perch?.limb ? 'perch' : f.surface, perch?.limb?.r, isArachnid(sp.art) ? f.bend : isLizard(sp.art) && f.sex !== 'f' && f.id % 4 === 0 ? 1 : 0)); // a quarter of the male anoles display the dewlap (by id, so it survives save / load and Shuffle) // the card stays as the invisible picking target
@@ -1858,8 +1860,10 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
       hookCalm(m); // the tail beat is set per fish while it hovers or digs (render/swim.ts)
     }
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);
+    else if (clinger && rests) settleOnHard(m, { S, T, rise }, w, sp.rest * w - 1); // GZ1: a clinger placed on hardscape: snout belly point onto the exact surface (once the exact shapes have loaded)
     const cp = rests && (!herp || sp.id === 'adf') && f.surface !== 'hardscape' && f.surface !== 'under' ? crawlPace(sp.id) : undefined; // shrimp, crabs, crayfish: crawl the ground (render/crawl.ts)
     if (cp) markCrawler(m, f, sp.id, w, cp, false);
+    else if ((f.surface === 'hardscape' || f.surface === 'under') && crawlPace(sp.id)?.kind === 'shrimp') { m.userData.feeder = { id: f.id }; m.userData.swimmer = true; } // a shrimp perched on rock or wood stays put but keeps picking at it (render/crawl.ts feed)
     register(m, w, h);
     if (f.surface === 'hardscape' || f.surface === 'under') return;
     const shadow = contactShadow(S, T, p.x, p.depth, y - h / 2, w, h, f.yaw); add(shadow);

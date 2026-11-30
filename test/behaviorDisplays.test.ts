@@ -46,7 +46,10 @@ describe('encounter scripts in the review tank (20 minutes, two seeds)', () => {
   it('R208b: same-sex rivals size each other up (sizeup phase, parallel and circling), and a krib male drives a female hard', () => {
     expect(done.filter(l => l.type === 'dom' && l.phases.includes('sizeup') && l.phases.includes('charge')).length).toBeGreaterThanOrEqual(2);
     expect(done.filter(l => l.type === 'dom' && l.kind === 'kribensis' && l.phases.includes('show') && !l.phases.includes('sizeup')).length + done.filter(l => l.type === 'dom' && l.phases.includes('show')).length).toBeGreaterThanOrEqual(1); // intruders still get the one-sided show
-    expect(logs.filter(l => l.type === 'drive' && l.kind === 'kribensis').length).toBeGreaterThanOrEqual(1);
+    // a krib pair alone in the tank (20 minutes): the male drives the female now and then, hard and persistently
+    const map = buildAffordance(S, S.tank), col = new Colony(), ks = specsOf(['kribensis']), kt = makeBehaviorSim(ks, map, 1, col);
+    for (let t = 0; t < 1200; t += 0.05) kt.step(0.05);
+    expect(col.enc.log.filter(l => l.type === 'drive').length).toBeGreaterThanOrEqual(1);
   });
   it('no cave occupation: only males own places, courting leaves it that way', () => {
     for (const r of runs) { const females = new Set([...r.col.all.values()].filter(e => e.sex === 'f').map(e => e.id)); for (const p of r.map.places) if (p.owner != null) expect(females.has(p.owner)).toBe(false); }

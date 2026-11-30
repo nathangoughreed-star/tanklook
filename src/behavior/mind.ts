@@ -160,7 +160,7 @@ export class Colony {
   }
   /** Fish `id` is leaving a group: resting neighbours within `r` mm may wake soon after (they leave one after another). */
   leave(id: number, r: number, p: number, rnd: () => number) {
-    for (const e of this.near(id, r, true)) if (rnd() < p) this.wake.set(e.id, 0.3 + 2.5 * rnd());
+    for (const e of this.near(id, r, true)) if (rnd() < p) this.wake.set(e.id, 2 + 8 * rnd());
   }
   /** Seconds until this fish should wake (consumed), or null. */
   takeWake(id: number): number | null { const v = this.wake.get(id); if (v == null) return null; this.wake.delete(id); return v; }

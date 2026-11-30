@@ -359,7 +359,7 @@
         ],
         "quiver": true,
         "drive": {
-          "rate": 0.5,
+          "rate": 1.0,
           "time": [
             6,
             14
@@ -465,9 +465,9 @@
       },
       "group": {
         "kind": "knot",
-        "pull": 2.6,
+        "pull": 5,
         "radius": 1.2,
-        "leave": 0.55
+        "leave": 0.12
       },
       "forage": {
         "kind": "sift",

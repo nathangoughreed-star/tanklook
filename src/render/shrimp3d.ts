@@ -198,6 +198,19 @@ function legGeometry(s: Shrimp3D, part: 'all' | 'front' | 'rest' = 'all') {
   return shade(mergeGeometries(parts)!);
 }
 
+/** The joints of front feeding arm `i` (+ side): root, knee, elbow, pincer tip (same points legGeometry draws). */
+function armPoints(s: Shrimp3D, i: number) {
+  const f = spine(s).at([0.06, 0.11][i]), y0 = f.c.y - HV * s.deep * 0.75, x0 = f.c.x;
+  return [V(x0, y0, 0.02), V(x0 + 0.012, y0 - 0.026, 0.032), V(x0 + 0.04, y0 - 0.042 + i * 0.006, 0.032), V(x0 + 0.062, y0 - 0.046 + i * 0.008, 0.024)];
+}
+/** Feeding arm `i` in two pieces so it can fold (R-shrimp-feed): seg 0 the upper arm root to elbow, seg 1 the forearm and pincer. */
+function armGeometry(s: Shrimp3D, i: number, seg: 0 | 1) {
+  const P = armPoints(s, i), r = 0.0034;
+  if (seg === 0) return shade(jointed([P[0], P[1], P[2]], [r, r * 0.9, r * 0.75]));
+  const tip = new THREE.SphereGeometry(0.005, 8, 6).scale(1.5, 0.8, 0.8).translate(P[3].x + 0.004, P[3].y, P[3].z).deleteAttribute('uv').toNonIndexed();
+  return shade(mergeGeometries([jointed([P[2], P[3]], [r * 0.75, r * 0.6]), tip])!);
+}
+
 /** A crayfish's chelae (+ side): arm forward and out, a broad palm, two fingers closing at their tips; `patch` = only the colour patch on the palm's outer side. */
 function clawGeometry(s: Shrimp3D, patch: boolean) {
   const c = s.claw!, k = c.size, sp = spine(s), f = sp.at(0.06), y0 = f.c.y - HV * s.deep * 0.75, x0 = f.c.x, parts: THREE.BufferGeometry[] = [];
@@ -304,12 +317,20 @@ export function shrimpBody(art: string, w: number) {
       if (pm) { const q = new THREE.Mesh(geo(art + ':patch', () => clawGeometry(s, true)), pm); q.scale.z = side; grp.add(q); }
     }
   }
-  // the two small front pairs (the feeding arms) hang from their own pivot so the swim code can work them while the shrimp sits (userData.cheli, render/crawl.ts)
-  const fsp = spine(s), ff = fsp.at(0.08), fpx = ff.c.x, fpy = ff.c.y - HV * s.deep * 0.75;
-  const frontLegs = s.claw ? null : geo(art + ':legsF', () => band(s, legGeometry(s, 'front')).translate(-fpx, -fpy, 0));
+  // the two small front pairs (the feeding arms): each arm hangs from a shoulder pivot at its root with the forearm on an
+  // elbow pivot, so render/crawl.ts can reach it down to the surface, pinch, and fold the pincer back up to the mouth (userData.cheli)
+  const arms = s.claw ? [] : [0, 1].map(i => {
+    const P = armPoints(s, i);
+    return { P, a: geo(`${art}:arm${i}a`, () => band(s, armGeometry(s, i, 0)).translate(-P[0].x, -P[0].y, -P[0].z)), b: geo(`${art}:arm${i}b`, () => band(s, armGeometry(s, i, 1)).translate(-P[2].x, -P[2].y, -P[2].z)) };
+  });
   for (const side of [1, -1]) {
     const o = new THREE.Mesh(s.claw ? legs : geo(art + ':legsR', () => band(s, legGeometry(s, 'rest'))), lm); o.scale.z = side; grp.add(o);
-    if (frontLegs) { const pv = new THREE.Group(); pv.position.set(fpx, fpy, 0); pv.scale.z = side; pv.userData.cheli = { side }; pv.add(new THREE.Mesh(frontLegs, lm)); grp.add(pv); }
+    arms.forEach(({ P, a, b }, i) => {
+      const sh = new THREE.Group(), el = new THREE.Group();
+      sh.position.set(P[0].x, P[0].y, side * P[0].z); sh.scale.z = side; sh.add(new THREE.Mesh(a, lm));
+      el.position.copy(P[2]).sub(P[0]); el.add(new THREE.Mesh(b, lm)); sh.add(el);
+      sh.userData.cheli = { side, i, elbow: el }; grp.add(sh);
+    });
     const q = new THREE.Mesh(ants, am); q.scale.z = side; grp.add(q);
   }
   // stalked eyes: a short stalk out of the carapace front, a dark ball on its end, looking out and a little forward

@@ -1,0 +1,61 @@
+{
+ "view": "paludarium",
+ "pairs": 25,
+ "fish": 6,
+ "canvas": [
+  1216,
+  752
+ ],
+ "out": {
+  "full": {
+   "cpu": 3.9,
+   "gpu": 16.09,
+   "roam": 0.3,
+   "crawl": 0,
+   "cling": 0,
+   "render": 3,
+   "calls": 407,
+   "tris": 2162923
+  },
+  "swim off": {
+   "cpu": 3.3,
+   "gpu": 16.23,
+   "roam": 0,
+   "crawl": 0,
+   "cling": 0,
+   "render": 2.9,
+   "calls": 407,
+   "tris": 2162923
+  },
+  "sway off": {
+   "cpu": 3.8,
+   "gpu": 16.38,
+   "roam": 0.3,
+   "crawl": 0,
+   "cling": 0,
+   "render": 2.8,
+   "calls": 407,
+   "tris": 2162923
+  },
+  "both off": {
+   "cpu": 3.9,
+   "gpu": 16.18,
+   "roam": 0.1,
+   "crawl": 0,
+   "cling": 0,
+   "render": 3.3,
+   "calls": 407,
+   "tris": 2162923
+  },
+  "fish hidden": {
+   "cpu": 2.9,
+   "gpu": 15.84,
+   "roam": 0.4,
+   "crawl": 0,
+   "cling": 0,
+   "render": 2.1,
+   "calls": 335,
+   "tris": 2059483
+  }
+ }
+}

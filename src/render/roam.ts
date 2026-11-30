@@ -2,11 +2,12 @@
 // field (render/swimField.ts) and puts each fish's pose on its mesh every frame. The placed spot is the truth: it is
 // remembered per mesh and put back whenever the motion is off (exports, picking, the setting off, Reset). Nothing here is saved.
 import * as THREE from 'three';
-import { swimFieldFor } from './swimWorld';
+import { swimFieldFor, type SwimWorld } from './swimWorld';
+import { hardFor } from './hardSurface';
 import { makeSwimSim } from '../scene/swimSim';
 import { bhActive, hiddenLayers } from '../behavior/params';
 import { makeMixedSim } from '../behavior/mixSim';
-import type { SwimmerSpec, SwimSim } from '../scene/swimTypes';
+import type { SwimField, SwimmerSpec, SwimSim } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
 import { getSpecies } from '../data/species';
 import { youngLengths } from '../data/growth';
@@ -30,6 +31,8 @@ function fanPecs(root: THREE.Object3D, amp: number, hz: number, t: number, id: n
   for (const p of ps) p.m.rotation.set(p.rx, p.side * (p.a + (amp > 0 ? amp * Math.sin(w + (p.side > 0 ? 0 : 0.5)) : 0)), 0, 'YXZ');
 }
 
+// GZ1: a habit fish's pecks use the exact rock / wood shapes (render/hardSurface.ts), built once per layout; until ready a peck uses the field as before.
+function attachHard(field: SwimField, world: SwimWorld) { field.hard = hardFor(world, f => { field.hard = f; }) ?? undefined; }
 export class Roam {
   private sim: SwimSim | null = null;
   private key = '';
@@ -84,6 +87,7 @@ export class Roam {
       const t0 = performance.now();
       // the outlets' current (scene/flow.ts): the field answers flow() too; still water without outlets
       const field = jets.length ? Object.assign(Object.create(wf.field) as typeof wf.field, { flow: (x: number, y: number, z: number, out: [number, number, number]) => flowAt(jets, x, y, z, out) }) : wf.field;
+      if (specs.some(sp => sp.habit && sp.habit.peck > 0)) attachHard(field, world);
       this.sim = bhActive() ? makeMixedSim(specs, field, this.seed, world) : makeSwimSim(specs, field, this.seed); this.key = key;
       if (bhActive()) (window as unknown as { __bhSim?: unknown }).__bhSim = this.sim; // dev: the mixed sim, for minds and startle tests in the console
       if (!this.eventsOn) this.sim.setEvents(false);

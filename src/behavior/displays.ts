@@ -215,7 +215,7 @@ export class Encounters {
   private stepDrive(e: Enc, M: ColonyEntry, F: ColonyEntry, c: CourtSpec) {
     const sp = c.drive!, len = M.len;
     if (e.t < e.dur) {
-      this.set(M.id, { go: [F.x, F.y, F.z], speed: sp.speed, fins: true, disp: 4, act: 'chase' });
+      this.set(M.id, { go: this.pointFrom(F, this.yawTo(M, F) + 180, 1.0 * len), speed: sp.speed, fins: true, disp: 4, act: 'chase' });
       this.set(F.id, { go: this.pointFrom(F, this.yawTo(M, F) + (Math.sin(e.t * 0.7) * 50), 6 * len), speed: sp.speed * 0.85, fins: false, disp: 0, act: 'flee' });
     } else { this.set(M.id, { go: this.pointFrom(M, this.yawTo(F, M), 3 * len), speed: 0, fins: false, disp: 0, act: 'show' }); if (e.t >= e.dur + 1.5) this.finish(e, 0); }
   }

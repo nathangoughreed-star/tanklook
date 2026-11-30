@@ -409,7 +409,7 @@ function splitTail(art: string, p: Plan, bend: number, edge: EdgeMode) {
     style.finA = FIN_A; style.features = true; style.paired = true;
     tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; texCache.set(key + edge, tex);
   }
-  const mat = cardMaterial(key, tex, edge); mat.userData.fishCard = true; // outlined by fish stand out
+  const mat = cardMaterial(key, tex, edge); mat.userData.fishCard = true; mat.forceSinglePass = true; // PF1: one draw, not three's back-then-front pair (each flipped material.side + needsUpdate: a program lookup per draw, 2x the calls); a card shows one face at a time // outlined by fish stand out
   return [1, -1].map(side => {
     const gk = `${key}:${bend}:${side}`;
     let g = geoCache.get(gk);
@@ -444,7 +444,7 @@ function splitAnal(art: string, p: Plan, bend: number, edge: EdgeMode) {
     style.finA = FIN_A; style.features = true; style.paired = true;
     tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; texCache.set(key + edge, tex);
   }
-  const mat = cardMaterial(key, tex, edge); mat.userData.fishCard = true;
+  const mat = cardMaterial(key, tex, edge); mat.userData.fishCard = true; mat.forceSinglePass = true; // PF1: one draw, not three's back-then-front pair (each flipped material.side + needsUpdate: a program lookup per draw, 2x the calls); a card shows one face at a time
   return [1, -1].map(side => {
     const gk = `${key}:${bend}:${side}`;
     let g = geoCache.get(gk);
@@ -533,7 +533,7 @@ function finMeshes(art: string, p: Plan, bend: number, edge: EdgeMode, cling = f
     const key = `fin:${art}:${f.kind}`;
     // fin length from the root (card widths): the farthest outline point
     const len = Math.max(...f.pts.map(q => Math.hypot(q[0] - f.root[0], q[1] - f.root[1])));
-    const mat = cardMaterial(key, pairedFinTexture(art, f, box, edge), edge, THREE.DoubleSide, pairedFinOpacity(art, f, box)); mat.userData.fishCard = true; // outlined by fish stand out
+    const mat = cardMaterial(key, pairedFinTexture(art, f, box, edge), edge, THREE.DoubleSide, pairedFinOpacity(art, f, box)); mat.userData.fishCard = true; mat.forceSinglePass = true; // PF1: one draw, not three's back-then-front pair (each flipped material.side + needsUpdate: a program lookup per draw, 2x the calls); a card shows one face at a time // outlined by fish stand out
     if (f.kind === 'pectoral') mat.userData.noRing = true; // except the pectorals: over the body the dark ring read as an inked outline (Nathan 2026-11-26)
     if (!mat.userData.fin) { mat.userData.fin = true; mat.userData.pre = flexPatch; } // lighting runs `pre` (lighting.ts aqPatch)
     for (const side of [1, -1]) {
@@ -595,7 +595,7 @@ function planFinGeometry(p: Plan, q: FinPlan, side: number, bend: number) {
   return g;
 }
 function planFinMeshes(art: string, p: Plan, f: PairedFin, q: FinPlan, bend: number, edge: EdgeMode) {
-  const mat = cardMaterial(`planfin:${art}:${f.kind}`, planFinTexture(art, f, q, pairedFins(p).filter(g => (g.kind === 'pelvic' ? p.pelvic?.plan : p.pec?.plan)).map(g => g.pts)), edge, THREE.DoubleSide); mat.userData.fishCard = true; mat.userData.noRing = true;
+  const mat = cardMaterial(`planfin:${art}:${f.kind}`, planFinTexture(art, f, q, pairedFins(p).filter(g => (g.kind === 'pelvic' ? p.pelvic?.plan : p.pec?.plan)).map(g => g.pts)), edge, THREE.DoubleSide); mat.userData.fishCard = true; mat.forceSinglePass = true; // PF1: one draw, not three's back-then-front pair (each flipped material.side + needsUpdate: a program lookup per draw, 2x the calls); a card shows one face at a time mat.userData.noRing = true;
   if (!mat.userData.fin) { mat.userData.fin = true; mat.userData.pre = flexPatch; }
   return [1, -1].map(side => {
     const gk = `planfin:${art}:${f.kind}:${side}:${bend}`;
