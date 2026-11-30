@@ -13,6 +13,18 @@
         ]
       }
     ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": ["-3.12", "-c", "import os,runpy; p='C:/Users/nreed/Glass Box/scripts/workflow_guard.py'; os.path.exists(p) and runpy.run_path(p, run_name='__main__')"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [

@@ -1,0 +1,114 @@
+<title>Glass Box Workflow Card</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one printed-card column, a flow strip, then Do / Don't side by side, then two reference tables. */
+:root {
+  --bg: #f3f6f6; --card: #ffffff; --fg: #15282b; --muted: #557075; --line: #d3e0e1;
+  --accent: #127a7f; --accent-soft: #e0f0f0; --do: #1f7a4a; --dont: #b4432c;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1a1c; --card: #152427; --fg: #e3eeef; --muted: #8fa9ad; --line: #26393c;
+  --accent: #4fc1c6; --accent-soft: #19363a; --do: #5fcf8e; --dont: #ef8a72; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1a1c; --card: #152427; --fg: #e3eeef; --muted: #8fa9ad; --line: #26393c;
+  --accent: #4fc1c6; --accent-soft: #19363a; --do: #5fcf8e; --dont: #ef8a72; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+h1 { font: 700 26px/1.15 var(--display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; }
+h2 { font: 600 13px/1 var(--display); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 10px; color: var(--muted); }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.flow span { background: var(--accent-soft); color: var(--fg); border-radius: 999px; padding: 4px 10px; font-weight: 500; white-space: nowrap; }
+.flow span.gate { background: var(--accent); color: var(--card); }
+.flow i { color: var(--muted); font-style: normal; }
+.note { margin: 10px 0 0; color: var(--muted); }
+.cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+ol, ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+li::marker { color: var(--muted); font-weight: 600; }
+.do h2 { color: var(--do); } .dont h2 { color: var(--dont); }
+b { font-weight: 600; }
+.tables { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; }
+@media (max-width: 760px) { .tables { grid-template-columns: 1fr; } }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; padding-right: 14px; }
+code { font: 12.5px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Glass Box workflow: your part</h1>
+    <p class="sub">TankLook · decided 2026-11-30 · chats handle everything else</p>
+  </header>
+
+  <section>
+    <h2>How work reaches tanklook.com</h2>
+    <div class="flow">
+      <span>You ask the coordinator</span><i>→</i><span>row in requests.md</span><i>→</i><span>lane chat (worktree)</span><i>→</i>
+      <span>commit + queue</span><i>→</i><span class="gate">GitHub tests the merge</span><i>→</i><span>lands on main only if green</span><i>→</i>
+      <span>deploy</span><i>→</i><span>you review live</span>
+    </div>
+    <p class="note">"Merged" is not "live". The build number in the app header, or "Build N" at the end of a reply, tells you what is live.</p>
+  </section>
+
+  <div class="cols">
+    <section class="do">
+      <h2>Do</h2>
+      <ol>
+        <li><b>Check usage once each morning.</b> Daily share = weekly limit ÷ workdays left. Once it's spent, start no new chats.</li>
+        <li><b>Start chats on Sonnet.</b> Opus only for design or judgment you start on purpose. Fable only in a fresh chat with one question and a brief file.</li>
+        <li><b>Code work goes in a worktree chat.</b> The shared folder is for docs, questions and the coordinator.</li>
+        <li><b>Send every new ask to the coordinator</b>, even a bug you spot inside a lane chat.</li>
+        <li><b>Say "check"</b> to see what landed, what's waiting on you and what can start. Answer waiting questions promptly: they block lanes.</li>
+        <li><b>Hand off long chats</b> at a work-unit boundary, around 120 turns, with the one-line paste prompt.</li>
+        <li><b>Keep about 3 to 6 lanes active</b> and archive finished chats when offered.</li>
+        <li><b>Review on the live site</b>: approve or list fixes. Fish: approve, fix or hold, per fish.</li>
+      </ol>
+    </section>
+    <section class="dont">
+      <h2>Don't</h2>
+      <ul>
+        <li>Ask a chat to <b>push to main</b>, skip the queue or skip the tests.</li>
+        <li>Leave <b>Opus or Fable</b> on routine work.</li>
+        <li>Keep a chat going <b>long past its handoff point</b>: every turn re-reads the whole chat.</li>
+        <li>Put two chats on <b>the same files</b> at once.</li>
+        <li>Ask for <b>fish colour variants</b> before every base model is approved, or a new look without reference photos.</li>
+        <li>Paste <b>long prompts</b> into new chats: use the coordinator's one-liners.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="tables">
+    <section>
+      <h2>Say this</h2>
+      <div class="scroll"><table>
+        <tr><td>"check"</td><td>Coordinator sweep: landed, waiting on you, unshipped work, chats to start</td></tr>
+        <tr><td>"paul revere"</td><td>Wakes every chat stuck after a reboot or network drop</td></tr>
+        <tr><td>"hand off"</td><td>Writes the handoff and gives you the paste prompts</td></tr>
+        <tr><td>"show me the fish"</td><td>4-view sheet per fish plus a tank shot, for your verdict</td></tr>
+      </table></div>
+    </section>
+    <section>
+      <h2>Guardrails: what pushes back</h2>
+      <div class="scroll"><table>
+        <tr><td>Opus / Fable on routine work</td><td>One-line warning at the top of the reply, once per chat</td></tr>
+        <tr><td>Chat past ~120 prompts</td><td>Handoff reminder, repeated every 20 prompts</td></tr>
+        <tr><td>New chat while 6+ are busy</td><td>"Can this wait?" note</td></tr>
+        <tr><td>Code chat in the shared folder</td><td>Note to use a worktree chat</td></tr>
+        <tr><td>"Push to main" / "skip tests"</td><td>Warning, and the push is refused (<code>git_guard</code>)</td></tr>
+        <tr><td>Chat ends with uncommitted edits</td><td>Stopped once and told to commit</td></tr>
+        <tr><td>Main red and frozen</td><td>Queue closed except the fix lane</td></tr>
+      </table></div>
+    </section>
+  </div>
+</div>
