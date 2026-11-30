@@ -175,6 +175,7 @@ os.makedirs(shots, exist_ok=True)
 card = os.path.join(shots, ID + '-card.png')
 er = sum([['--erase', ','.join(map(str, e))] for e in spec.get('erase', [])], [])
 common = ['--aspect', asp, '--clip-head', spec.get('clip_head', 25), '--alo', alo, '--aw', aw, '--sat', sat]
+if spec.get('fin_tone'): common += ['--tone-inv', 1]
 if spec.get('sat_lin'): common += ['--sat-lin', 1]   # sat applied in linear light: keeps the hue (cutout-card desat_lin); opt-in, b6 2026-11-24
 if spec.get('solid', 5): common += ['--solid', spec.get('solid', 5)]   # opaque inside the fish silhouette (method row 45); 'solid': 0 = brightness alpha only
 if spec.get('solid', 5) and spec.get('solid_near'): common += ['--solid-near', spec['solid_near']]   # a black gap enclosed by fins deeper than 15 px from the background (goldfish: anal fin on the lower tail lobe, 18.4 px; method row 72) is background, not a dark mark
