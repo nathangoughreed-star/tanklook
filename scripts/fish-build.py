@@ -228,6 +228,16 @@ out = os.path.join(ROOT, 'public', 'art', 'fish')
 os.makedirs(out, exist_ok=True)
 for src, dst in ((card, ID), (os.path.join(shots, ID + '-proj-top.png'), ID + '-top'), (os.path.join(shots, ID + '-proj-front.png'), ID + '-front')):
     Image.open(src).save(os.path.join(out, dst + '.webp'), quality=85, exact=True)   # exact: keep the colour under alpha 0 (the cutout's colour bleed)
+if spec.get('front_inpaint'):   # suckerfish (R237, method row 85): the front panel's lip line is not a front mouth; fill the band with the colour just above it
+    import numpy as _np
+    _p = os.path.join(out, ID + '-front.webp'); _im = _np.asarray(Image.open(_p).convert('RGBA')).copy(); _h, _w = _im.shape[:2]; _c = spec['front_inpaint']
+    _y0, _y1, _x0, _x1 = int(_c['y0'] * _h), int(_c['y1'] * _h), int(_c['x0'] * _w), int(_c['x1'] * _w)
+    _src = _np.median(_im[_y0 - 10:_y0 - 1, _x0:_x1, :3].reshape(-1, 3).astype(float), 0)[None, :].repeat(_x1 - _x0, 0)   # one body-colour median: column copies streaked over the baked tentacle stalks
+    _f = _np.minimum(1, _np.minimum(_np.arange(_x0, _x1) - _x0, _x1 - 1 - _np.arange(_x0, _x1)) / 10.0)[None, :, None]   # feather at the band's ends
+    _t = _np.linspace(0, 1, _y1 - _y0)[:, None, None]; _fy = _np.minimum(1, _t * 5) * 1.0   # feather the top edge; the chin shades darker toward the bottom
+    _fill = _src[None] * (1 - 0.35 * _t) + 0 * _t
+    _im[_y0:_y1, _x0:_x1, :3] = (_im[_y0:_y1, _x0:_x1, :3] * (1 - _f * _fy) + _fill * _f * _fy).astype('uint8')
+    Image.fromarray(_im).save(_p, quality=85, exact=True)
 if er or spec.get('card_sheet'):
     Image.open(fincard).save(os.path.join(out, ID + '-fin.webp'), quality=85, exact=True)
 e = spec['eye']

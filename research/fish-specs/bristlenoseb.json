@@ -378,5 +378,11 @@
   "bristles": true,
   "barbelC": "#a89870"
  },
- "belly_img": true
+ "belly_img": true,
+ "front_inpaint": {
+  "y0": 0.855,
+  "y1": 0.97,
+  "x0": 0.2,
+  "x1": 0.8
+ }
 }
