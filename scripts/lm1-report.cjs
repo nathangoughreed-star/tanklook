@@ -6,5 +6,5 @@ for(const o of O){const s=by[o.id];md+=`| ${o.id} | ${o.fixture} | ${o.watts} | 
 const grp=(f)=>{const m={};for(const o of O){const k=f(o);(m[k]=m[k]||[]).push(o.errPct)}return Object.entries(m).map(([k,v])=>`| ${k} | ${v.length} | ${med(v)>0?'+':''}${Math.round(med(v))}% | ${Math.min(...v)}% to ${Math.max(...v)}% |`).join('\n')};
 const head='| bucket | n | median error | range |\n|---|---|---|---|\n';
 md+=`\n## Bias\nAll: n=${O.length}, median ${Math.round(med(O.map(o=>o.errPct)))}%, in the source range ${O.filter(o=>o.inRange).length}/${O.length}.\n\n### By source group\n${head}${grp(o=>o.group)}\n\n### By lamp\n${head}${grp(o=>o.tech)}\n\n### By depth (in)\n${head}${grp(o=>o.depthIn<=6?'<=6':o.depthIn<=13?'7-13':o.depthIn<=19?'14-19':'20+')}\n\n### By watts\n${head}${grp(o=>o.watts<=20?'<=20 W':o.watts<=40?'21-40 W':'>40 W')}\n`;
-fs.writeFileSync('research/light/lm1-check.md',md);console.log(md.split('## Bias')[1]);
+md+='\n'+fs.readFileSync('research/light/lm1-notes.md','utf8');fs.writeFileSync('research/light/lm1-check.md',md);console.log(md.split('## Bias')[1]);
 for(const o of O)if(Math.abs(o.errPct)>60)console.log(o.id,o.errPct)
