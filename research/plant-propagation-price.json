@@ -639,6 +639,16 @@
      "site": "Aquarium Co-Op forum (how much to buy)",
      "url": "https://forum.aquariumcoop.com/topic/29151-plants-how-much-to-buy/",
      "says": "One pot ~ a hand-sized area of cover; another rule: split pot into 8 pieces, 1 in apart, ~12.5 pots per 100 sq in."
+    },
+    {
+     "site": "Flowgrow",
+     "url": "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia",
+     "says": "Growth rated fast, difficulty easy, medium to high light; cut-back plants throw many lateral shoots and bush; older stems replaced by replanted cuttings; no fill time or density given."
+    },
+    {
+     "site": "UKAPS forum tag page",
+     "url": "https://www.ukaps.org/forum/tags/rotala/",
+     "says": "Thread list only (stunted rotala threads, a thread on cutting tops and replanting after a week of submersed adaptation); no growth figures or fill times in snippets."
     }
    ],
    "method": "stem_cuttings",
@@ -698,6 +708,11 @@
      "site": "Aquarium Co-Op forum (how much to buy)",
      "url": "https://forum.aquariumcoop.com/topic/29151-plants-how-much-to-buy/",
      "says": "Mod rule of thumb: one pot covers roughly a hand-sized area (carpet plants); linked search snippet gives another poster's rule: split a pot into 8 pieces, plant each 1 in apart = about 12.5 pots per 100 sq in."
+    },
+    {
+     "site": "Flowgrow",
+     "url": "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-rosaefolia",
+     "says": "Growth rated medium, height 8-16 in; leave a certain distance between stems when first planting; cuttings of shoot tips replanted, side shoots then bush out; 3-5 strong shoots make a background colour accent; works low light/no CO2 but never reaches full potential; wants nutrient-rich water. No weeks-to-fill figure."
     }
    ],
    "method": "stem_cuttings",
@@ -747,6 +762,11 @@
      "site": "2Hr Aquarist",
      "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants",
      "says": "Low-tech carpets (Monte Carlo, hairgrass, microsword, marsilea) workable with strong light (50-100 umol at substrate), soil base, 2-3 week pre-cycle; spread thinly in small clumps, not big clumps. HC Cuba not advised without CO2. A 3 gal low-tech dwarf hairgrass carpet took about 3 months from scratch; microsword takes months without CO2."
+    },
+    {
+     "site": "UKAPS forum tag page (listing only)",
+     "url": "https://www.ukaps.org/forum/tags/monte-carlo/",
+     "says": "Tag page lists threads such as 'Will Monte Carlo grow in shade?'; no thread opened, no fill times collected."
     }
    ],
    "method": "carpet_spread (runners)",
@@ -786,6 +806,11 @@
      "site": "2Hr Aquarist",
      "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants",
      "says": "Example: a 3 gallon low-tech dwarf hairgrass carpet grown from scratch took around 3 months to fill in."
+    },
+    {
+     "site": "UKAPS forum tag page (listing only)",
+     "url": "https://www.ukaps.org/forum/tags/hairgrass/",
+     "says": "Tag page lists only an Amano-shrimp-nibbling thread and a shrimp-tank journal; no growth or fill data."
     }
    ],
    "method": "runners (carpet_spread)",
@@ -859,6 +884,11 @@
      "site": "Wisconsin DNR (related species)",
      "url": "https://dnr.wisconsin.gov/sites/default/files/topic/Invasives/LR_Salvinia_species.pdf",
      "says": "Doubling time 2.9 days is for S. herzogii, not S. minima; a lab study of S. minima reported about 4% growth per day."
+    },
+    {
+     "site": "DuckDuckGo snippet of Reddit r/PlantedTank (page blocked, snippet only)",
+     "url": "https://www.reddit.com/r/PlantedTank/comments/uavjcf/can_i_have_other_planted_live_plants_with_salvinia/",
+     "says": "Keeper of both Salvinia and Limnobium says Salvinia doubles its numbers every week and frogbit is a bit slower; tanks are half to fully covered. Snippet only, not opened."
     }
    ],
    "method": "floater_doubling (fragmentation)",
@@ -893,6 +923,21 @@
      "site": "Queensland govt risk assessment (search)",
      "url": "https://era.dpi.qld.gov.au/id/eprint/15803/1/amazon-frogbit-risk-assessment.pdf",
      "says": "Dense mats from runners form quickly; invasive; do not release."
+    },
+    {
+     "site": "UKAPS forum (fetched)",
+     "url": "https://www.ukaps.org/forum/threads/frogbit-leaves-turning-brown-and-mushy.64540/",
+     "says": "Grower with a Tropica pot of Amazon frogbit (Fluval LED, ferts in weekly water changes, 26 C, restricted to a corner by a feeding ring) reports it was 'growing loads' and had nearly doubled the original pot in just under 2 weeks before it melted. So doubling time of about 2 weeks or less in good conditions, with melt as the risk. No CO2 mentioned."
+    },
+    {
+     "site": "Flowgrow forum (fetched)",
+     "url": "https://www.flowgrow.de/threads/schwimmpflanze-froschbiss-wird-braun.18299/",
+     "says": "60 L CO2 tank with frogbit and Pistia: both formed daughters and lush roots, and the owner had to remove plants regularly so light still reached the bottom. Browning began after a lighting change. Qualitative only, no numbers."
+    },
+    {
+     "site": "Aquariumforum.de (fetched)",
+     "url": "https://www.aquariumforum.de/t/froschbiss-verbreitung.1546358/",
+     "says": "Under ideal conditions frogbit can run rampant; in tanks where it is not thriving roots stay short, plants small and spreading clearly slower. Advice before a 3-week absence: thin to 20-30 percent surface cover."
     }
    ],
    "method": "runners (floater doubling)",
@@ -927,6 +972,11 @@
      "site": "Aquarium care guides (search roundup: fishkeepingworld, aquariumtidings)",
      "url": "https://fishkeepingworld.com/water-lettuce",
      "says": "Daughters form beside the mother on short stolons and can be pinched off; grows fast, remove a few weekly; needs humid air above water."
+    },
+    {
+     "site": "Flowgrow forum (fetched)",
+     "url": "https://www.flowgrow.de/threads/schwimmpflanze-froschbiss-wird-braun.18299/",
+     "says": "Pistia grown alongside frogbit in a 60 L CO2 tank formed daughters and had to be thinned regularly to keep light reaching the bottom; no numbers."
     }
    ],
    "method": "offsets (stolon daughters)",

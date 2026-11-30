@@ -33,6 +33,8 @@ Data: `research/plant-propagation-price.json` (full rows with source URLs and no
 | frogbit | runners (floater doubling) | natural | doubling about 2-3 weeks (estimate); cover 8-12 weeks | doubling about 1-2 weeks (estimate); cover 5-8 weeks | 0.15 | 0.15 | low |
 | lettuce | offsets (stolon daughters) | natural | doubling about 3 weeks (estimate); cover 10-16 weeks | doubling 2-3 weeks (estimate); cover 8-12 weeks | 0.15 | 0.15 | low |
 
+Second Chrome pass (UKAPS, Flowgrow): found real pages but only qualitative notes; no estimate changed. Best new datum: a UKAPS report of frogbit nearly doubling a Tropica pot in under 2 weeks (fits the estimate). UKAPS/Flowgrow are poorly indexed by search engines, so further sourcing would need on-site search.
+
 ## Per-plant detail: work, start density, sources
 
 ### anubias
@@ -185,6 +187,8 @@ Data: `research/plant-propagation-price.json` (full rows with source URLs and no
 - [Aquarium Co-Op (Scarlet Temple page, generic stem planting steps)](https://www.aquariumcoop.com/products/scarlet-temple): Stem plants: plant individually with a little space between, 2-3 in deep; propagate by topping and replanting.
 - [Petco via Google snippet (not opened)](https://www.petco.com/): Snippet: Rotala rotundifolia may reach up to 12 in about two months after planting. Tropica snippet: growth rate medium-fast, 15-30+ cm after two months in the tank.
 - [Aquarium Co-Op forum (how much to buy)](https://forum.aquariumcoop.com/topic/29151-plants-how-much-to-buy/): One pot ~ a hand-sized area of cover; another rule: split pot into 8 pieces, 1 in apart, ~12.5 pots per 100 sq in.
+- [Flowgrow](https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia): Growth rated fast, difficulty easy, medium to high light; cut-back plants throw many lateral shoots and bush; older stems replaced by replanted cuttings; no fill time or density given.
+- [UKAPS forum tag page](https://www.ukaps.org/forum/tags/rotala/): Thread list only (stunted rotala threads, a thread on cutting tops and replanting after a week of submersed adaptation); no growth figures or fill times in snippets.
 
 ### stemred
 - Work: Top and replant: cut stems above a node, strip lower leaves, push cuttings into substrate every few weeks; replanting is how the bush thickens.
@@ -198,6 +202,7 @@ Data: `research/plant-propagation-price.json` (full rows with source URLs and no
 - [Aquarium Co-Op (product page, Scarlet Temple)](https://www.aquariumcoop.com/products/scarlet-temple): Propagation: trim stems and replant. Plant each stem 2-3 in deep, individually with a little space between, not in one bunch. Medium-high light (20-50+ PAR), CO2 recommended, skill medium, advanced care. Cut tops and replant; original keeps growing and may branch.
 - [2Hr Aquarist (Rotala macrandra)](https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-rotala-macrandra): Fast-growing but hard to grow well; grows best with CO2, stable CO2 and nutrients (tip stunting if they swing). Propagate by cutting top 3-4 in and replanting; after a few trim cycles uproot and replant only the best tops. Higher CO2 gives more branching. No fill weeks or density given.
 - [Aquarium Co-Op forum (how much to buy)](https://forum.aquariumcoop.com/topic/29151-plants-how-much-to-buy/): Mod rule of thumb: one pot covers roughly a hand-sized area (carpet plants); linked search snippet gives another poster's rule: split a pot into 8 pieces, plant each 1 in apart = about 12.5 pots per 100 sq in.
+- [Flowgrow](https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-rosaefolia): Growth rated medium, height 8-16 in; leave a certain distance between stems when first planting; cuttings of shoot tips replanted, side shoots then bush out; 3-5 strong shoots make a background colour accent; works low light/no CO2 but never reaches full potential; wants nutrient-rich water. No weeks-to-fill figure.
 
 ### carpet
 - Work: Plant many small clumps 1 in apart, then trim runners/tops periodically and replant trimmings into bare spots; wait for runners to close gaps.
@@ -209,6 +214,7 @@ Data: `research/plant-propagation-price.json` (full rows with source URLs and no
 - [Buce Plant carpet guide (search snippet)](https://buceplant.com/blogs/aquascaping-guides-and-tips/how-to-grow-carpeting-plants-in-low-high-tech-setups): One retailer snippet: 1 pot per 225 cm2 (about 35 sq in), i.e. 8 pots for 60x30 cm; Singapore shop 5-8 pots for 60 cm, 10-14 for 90 cm.
 - [2Hr Aquarist](https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-hc-cuba): HC Cuba: one tissue-culture cup fully carpets a 1 sq ft area in under 3 months when grown well (with CO2). Without CO2 about 95% fail. Plant separate small strands, not bunches. Monte Carlo is far easier and needs much less CO2.
 - [2Hr Aquarist](https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants): Low-tech carpets (Monte Carlo, hairgrass, microsword, marsilea) workable with strong light (50-100 umol at substrate), soil base, 2-3 week pre-cycle; spread thinly in small clumps, not big clumps. HC Cuba not advised without CO2. A 3 gal low-tech dwarf hairgrass carpet took about 3 months from scratch; microsword takes months without CO2.
+- [UKAPS forum tag page (listing only)](https://www.ukaps.org/forum/tags/monte-carlo/): Tag page lists threads such as 'Will Monte Carlo grow in shade?'; no thread opened, no fill times collected.
 
 ### hairgrass
 - Work: Split pots into small tufts and plant them in a 1-2 in grid, then trim (mow) occasionally to push runners; replant tufts into gaps.
@@ -218,6 +224,7 @@ Data: `research/plant-propagation-price.json` (full rows with source URLs and no
 - [Web search roundup of vendor guides (aquaticmotiv, 2Hr Aquarist, lizplants; pages not fetched; 2Hr 403)](https://www.2hraquarist.com/en-au/blogs/freshwater-aquarium-plants-guide/how-to-grow-dwarf-hairgrass): Snippets: split mats into small portions about 1 in apart (up to 2 in grid); high light + CO2 spread in 4-8 weeks; low-tech maybe 2-3 months; dense planting fills in 4-6 weeks; wide clumps leave bare patches for months.
 - [2Hr Aquarist](https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-dwarf-hairgrass): Plant in clusters of under 10 blades, 2-4 cm apart; big bunches do poorly. Low-tech needs about 100 umol PAR; CO2 spreads well at 40-50 umol and improves density. Describes a creeping rhizome forming mats. Trim tops; old root buildup means periodic patch removal and replant.
 - [2Hr Aquarist](https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants): Example: a 3 gallon low-tech dwarf hairgrass carpet grown from scratch took around 3 months to fill in.
+- [UKAPS forum tag page (listing only)](https://www.ukaps.org/forum/tags/hairgrass/): Tag page lists only an Amano-shrimp-nibbling thread and a shrimp-tank journal; no growth or fill data.
 
 ### redroot
 - Work: Thin periodically; no replanting. Needs strong light to turn red.
@@ -235,6 +242,7 @@ Data: `research/plant-propagation-price.json` (full rows with source URLs and no
 - [Flowgrow (fetched)](https://www.flowgrow.de/db/aquaticplants/salvinia-minima): Spreads by fragmentation, splitting, cutting off daughters; very fast in nutrient-rich calm water; needs regular removal to avoid covering the surface.
 - [Aquasabi (search snippet) and web summary](https://www.aquasabi.com/Salvinia-minima): Care pages call it a fast floater needing regular thinning; one hobby site says cover about doubles every 1-2 weeks (unsourced).
 - [Wisconsin DNR (related species)](https://dnr.wisconsin.gov/sites/default/files/topic/Invasives/LR_Salvinia_species.pdf): Doubling time 2.9 days is for S. herzogii, not S. minima; a lab study of S. minima reported about 4% growth per day.
+- [DuckDuckGo snippet of Reddit r/PlantedTank (page blocked, snippet only)](https://www.reddit.com/r/PlantedTank/comments/uavjcf/can_i_have_other_planted_live_plants_with_salvinia/): Keeper of both Salvinia and Limnobium says Salvinia doubles its numbers every week and frogbit is a bit slower; tanks are half to fully covered. Snippet only, not opened.
 
 ### frogbit
 - Work: Pinch off and remove surplus; keep leaves dry (no spray or surface agitation).
@@ -243,6 +251,9 @@ Data: `research/plant-propagation-price.json` (full rows with source URLs and no
 - [Flowgrow (fetched)](https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum): Propagates by fragmentation and runners, automatically; growth very fast; forms a carpet in calm water in a fairly short time.
 - [Aquasabi (fetched)](https://aquasabi.de/Limnobium-laevigatum_1): Spreads by runners with young plants; fast; needs regular thinning.
 - [Queensland govt risk assessment (search)](https://era.dpi.qld.gov.au/id/eprint/15803/1/amazon-frogbit-risk-assessment.pdf): Dense mats from runners form quickly; invasive; do not release.
+- [UKAPS forum (fetched)](https://www.ukaps.org/forum/threads/frogbit-leaves-turning-brown-and-mushy.64540/): Grower with a Tropica pot of Amazon frogbit (Fluval LED, ferts in weekly water changes, 26 C, restricted to a corner by a feeding ring) reports it was 'growing loads' and had nearly doubled the original pot in just under 2 weeks before it melted. So doubling time of about 2 weeks or less in good conditions, with melt as the risk. No CO2 mentioned.
+- [Flowgrow forum (fetched)](https://www.flowgrow.de/threads/schwimmpflanze-froschbiss-wird-braun.18299/): 60 L CO2 tank with frogbit and Pistia: both formed daughters and lush roots, and the owner had to remove plants regularly so light still reached the bottom. Browning began after a lighting change. Qualitative only, no numbers.
+- [Aquariumforum.de (fetched)](https://www.aquariumforum.de/t/froschbiss-verbreitung.1546358/): Under ideal conditions frogbit can run rampant; in tanks where it is not thriving roots stay short, plants small and spreading clearly slower. Advice before a 3-week absence: thin to 20-30 percent surface cover.
 
 ### lettuce
 - Work: Pinch off daughters weekly; no replanting.
@@ -251,3 +262,4 @@ Data: `research/plant-propagation-price.json` (full rows with source URLs and no
 - [UF IFAS / FWC (search results)](https://plants.ifas.ufl.edu/why-manage-plants/floridas-invasive-aquatic-plants/water-lettuce/): Spreads by stolons ending in new rosettes; in the wild can double in a few weeks (under 3 weeks) in good conditions; also by seed.
 - [Frontiers in Plant Science 2022 (search result)](https://www.frontiersin.org/articles/10.3389/fpls.2022.890309): Greenhouse study: daughter ramets on stolons within about 3 weeks; high nutrients increase ramet number.
 - [Aquarium care guides (search roundup: fishkeepingworld, aquariumtidings)](https://fishkeepingworld.com/water-lettuce): Daughters form beside the mother on short stolons and can be pinched off; grows fast, remove a few weekly; needs humid air above water.
+- [Flowgrow forum (fetched)](https://www.flowgrow.de/threads/schwimmpflanze-froschbiss-wird-braun.18299/): Pistia grown alongside frogbit in a 60 L CO2 tank formed daughters and had to be thinned regularly to keep light reaching the bottom; no numbers.
