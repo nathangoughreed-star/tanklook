@@ -19,7 +19,7 @@ const scene = g => { const j = JSON.parse(JSON.stringify(base)), t = j.tanks[0];
 mkdirSync('research/screens/PD1', { recursive: true });
 await send('Runtime.enable'); await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
-for (const [phase, port] of [['before', 6412], ['after', 6411]]) for (const g of [0, 0.5, 1]) {
+for (const [phase, port] of [['before', 6412], ['after', 6411]]) for (const g of [0, 0.25, 0.5, 0.75, 1]) {
   if (process.env.ONLY && process.env.ONLY !== phase + '-' + g) continue;
   const base = `http://localhost:${port}/`;
   await send('Page.navigate', { url: base }); await sleep(2500);

@@ -450,6 +450,8 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
   /** Extra ones past n0: how many by growth 1, and when the j-th comes in. */
   const extras = (n0: number, cap: number) => !more ? 0 : Math.max(0, Math.min(cap, Math.round(n0 * Gr.more ** (1 - g0))) - n0);
   const extraAt = (j: number, n0: number) => Math.min(0.97, Math.max(g0 + 0.04, g0 + Math.log((n0 + j + 1) / n0) / lg));
+  /** R235: a placed patch growing into its limit (clump.fill): the j-th of m extras comes in steadily over the growth range from g0 to ~0.95 (Nathan: gradual, not all near 1). */
+  const steady = (j: number, m: number) => Math.min(0.95, g0 + 0.04 + (0.95 - g0 - 0.04) * (j + 0.5) / Math.max(1, m));
   /** How much longer than the plant's own part something that grows in at growth a is. */
   const longer = (a: number) => Math.min(P.cap ?? Infinity, growthLen(type, Math.min(1, a)) / size0 * size / h); // (cap: lane PP, fittonia stays compact)
   // this plant's own build: leaf width, length, rise, droop, stalk thickness, leaf pairs and tint drawn round the
@@ -613,7 +615,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
     // (an emerging clump, lane GR2, Nathan 2026-10-15: thinner and wider, so its stems out of the water read one by one)
     const em = Gr.overflow === 'emerge', thin = em ? 0.6 : 1, wider = em ? 2 : 0.4;
     for (let j = 0, m = clump.fill && more ? Math.max(0, Math.min(60, Math.round(clump.fill)) - n) : Math.min(Math.round(extras(n, 60) * thin), 60 - n); j < m; j++) {
-      const a0 = extraAt(Math.round(j / thin), n), up = Math.min(0.25, 0.99 - a0), k = longer(a0 + up);
+      const a0 = clump.fill && more ? steady(j, m) : extraAt(Math.round(j / thin), n), up = Math.min(0.25, 0.99 - a0), k = longer(a0 + up);
       const b = inside(re, base * (clump.spread ? (clump.reach ? 1 + (clump.reach / clump.spread - 1) * (a0 - g0) / Math.max(0.05, 1 - g0) : 1) : 1 + wider * (a0 - g0) / Math.max(0.05, 1 - g0)), () => Math.sqrt(re())), top = h * (0.75 + 0.25 * re()) * k, lean = V((re() - 0.5) * Wc * 0.4 * (P.lean ?? 1), 0, (re() - 0.5) * Wc * 0.4 * (P.lean ?? 1));
       // a new stem grows to its full length within a quarter of the growth scale (stem plants grow fast)
       const at = path(b, top, lean, bend()), T = (t: number) => a0 + t * up;
@@ -1240,7 +1242,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
     // crowns it has, the patch reaching out to about 4x its width by growth 1, its leaves lengthening less
     const more = P.lawn && g0 < 0.97 ? Math.max(0, P.lawn - n) : clump.fill && P.crowns && g0 < 0.97 ? Math.max(0, Math.min(600, Math.round(n0 * Math.min(MAX_STEMS, clump.fill) / c0)) - n) : extras(n, 600 - n), newCrowns: { c: THREE.Vector3; a: number }[] = [], spreads = Gr.overflow === 'spread';
     if (more && P.crowns && g0 < 0.97) for (let k = 0, m = P.lawn ? Math.round(P.lawn / 30) - crowns : clump.fill ? Math.max(0, Math.min(MAX_STEMS, Math.round(clump.fill)) - crowns) : Math.round(crowns * (spreads ? Gr.more : Math.sqrt(Gr.more)) ** (1 - g0)) - crowns; k < m; k++) {
-      const a0 = g0 + (1 - g0) * (k + 0.5) / m * 0.85, ang = re() * 6.28;
+      const a0 = clump.fill ? steady(k, m) : g0 + (1 - g0) * (k + 0.5) / m * 0.85, ang = re() * 6.28;
       if (spreads && !clump.spread) {
         // the new crown somewhere out toward the lawn's edge by now, on a runner from the nearest crown it has
         const lim = half * (1 + (P.lawn ? 2.6 : 3.5) * (a0 - g0) / Math.max(0.05, 1 - g0)), d = lim * Math.sqrt(0.35 + 0.65 * re()), c = V(Math.cos(ang) * d, 0, Math.sin(ang) * d);
@@ -1257,7 +1259,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
       newCrowns.push({ c: V(Math.cos(ang) * d, 0, Math.sin(ang) * d), a: a0 });
     }
     for (let j = 0; j < more; j++) {
-      const a0 = extraAt(j, n), k0 = longer(a0 + 0.1), k = P.lawn ? Math.min(1.1, Math.sqrt(k0)) : spreads ? Math.sqrt(k0) : k0, outer = re();
+      const a0 = clump.fill && P.crowns ? steady(j, more) : extraAt(j, n), k0 = longer(a0 + 0.1), k = P.lawn ? Math.min(1.1, Math.sqrt(k0)) : spreads ? Math.sqrt(k0) : k0, outer = re();
       // (a lawn, lane PP: the new blades go round the crowns in turn, so each new crown fills out instead of a few getting all)
       const here = [...centres, ...newCrowns.filter(c => c.a <= a0).map(c => c.c)], u = re(), ci = P.lawn ? j % here.length : Math.floor(u * here.length), c = here[ci];
       const base = rz ? onRhizome(re) : c.clone().add(V((re() - 0.5) * h * 0.02, 0, (re() - 0.5) * h * 0.02));
