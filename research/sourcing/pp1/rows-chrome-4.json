@@ -1,0 +1,28 @@
+{"items":[
+{"id":"frogbit","new_sources":[
+{"site":"UKAPS forum (fetched)","url":"https://www.ukaps.org/forum/threads/frogbit-leaves-turning-brown-and-mushy.64540/","says":"Grower with a Tropica pot of Amazon frogbit (Fluval LED, ferts in weekly water changes, 26 C, restricted to a corner by a feeding ring) reports it was 'growing loads' and had nearly doubled the original pot in just under 2 weeks before it melted. So doubling time of about 2 weeks or less in good conditions, with melt as the risk. No CO2 mentioned."},
+{"site":"Flowgrow forum (fetched)","url":"https://www.flowgrow.de/threads/schwimmpflanze-froschbiss-wird-braun.18299/","says":"60 L CO2 tank with frogbit and Pistia: both formed daughters and lush roots, and the owner had to remove plants regularly so light still reached the bottom. Browning began after a lighting change. Qualitative only, no numbers."},
+{"site":"Aquariumforum.de (fetched)","url":"https://www.aquariumforum.de/t/froschbiss-verbreitung.1546358/","says":"Under ideal conditions frogbit can run rampant; in tanks where it is not thriving roots stay short, plants small and spreading clearly slower. Advice before a 3-week absence: thin to 20-30 percent surface cover."}
+],"updates":null},
+{"id":"salvinia","new_sources":[
+{"site":"DuckDuckGo snippet of Reddit r/PlantedTank (page blocked, snippet only)","url":"https://www.reddit.com/r/PlantedTank/comments/uavjcf/can_i_have_other_planted_live_plants_with_salvinia/","says":"Keeper of both Salvinia and Limnobium says Salvinia doubles its numbers every week and frogbit is a bit slower; tanks are half to fully covered. Snippet only, not opened."}
+],"updates":null},
+{"id":"lettuce","new_sources":[
+{"site":"Flowgrow forum (fetched)","url":"https://www.flowgrow.de/threads/schwimmpflanze-froschbiss-wird-braun.18299/","says":"Pistia grown alongside frogbit in a 60 L CO2 tank formed daughters and had to be thinned regularly to keep light reaching the bottom; no numbers."}
+],"updates":null},
+{"id":"carpet","new_sources":[
+{"site":"UKAPS forum tag page (listing only)","url":"https://www.ukaps.org/forum/tags/monte-carlo/","says":"Tag page lists threads such as 'Will Monte Carlo grow in shade?'; no thread opened, no fill times collected."}
+],"updates":null},
+{"id":"hairgrass","new_sources":[
+{"site":"UKAPS forum tag page (listing only)","url":"https://www.ukaps.org/forum/tags/hairgrass/","says":"Tag page lists only an Amano-shrimp-nibbling thread and a shrimp-tank journal; no growth or fill data."}
+],"updates":null},
+{"id":"moss","new_sources":[],"updates":null},
+{"id":"redroot","new_sources":[],"updates":null},
+{"id":"crypt","new_sources":[],"updates":null},
+{"id":"balansae","new_sources":[],"updates":null},
+{"id":"fern","new_sources":[],"updates":null},
+{"id":"buce","new_sources":[],"updates":null},
+{"id":"anubias","new_sources":[],"updates":null},
+{"id":"grass","new_sources":[],"updates":null},
+{"id":"sagittaria","new_sources":[],"updates":null}
+]}
