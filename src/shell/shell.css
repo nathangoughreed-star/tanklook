@@ -989,7 +989,8 @@ body.watching, body.watching canvas { cursor: none; }
 @media (max-width: 430px) {
   .ui2app.phone .checkstrip .checkbar { gap: 3px; padding: 6px 4px; }
   .ui2app.phone .checkstrip .check { padding: 0 6px; font-size: 12px; gap: 3px; flex: 1 1 auto; min-width: 0; }
-  .ui2app.phone .checkstrip .check .pill { padding: 0 6px; }
+  .ui2app.phone .checkstrip .check { overflow: hidden; justify-content: flex-start; }   /* a long pill ("Compatible · 1 not checked") is cut at its right end, never the Habitat label at its left */
+  .ui2app.phone .checkstrip .check .pill { padding: 0 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 .ui2app.phone .wstabs { flex: none; min-height: min-content; }
 .ui2app.phone .wscat.sheet > * { flex-shrink: 0; }
