@@ -133,11 +133,11 @@ interface TankHost { store: Store; picker: boolean; setPicker: (on: boolean) => 
 interface S8Host { store: Store; profile: () => UserProfile; getViewer: () => Viewer | undefined; phone: boolean }
 interface S5Host { onSurprise: () => void }
 interface DiscHost { scope: Tab[] | undefined; onScope: (t: Tab[] | undefined) => void; say: (t: string, bad?: boolean) => void }
-function Panel({ id, more, onPick, onClose, tank, s8, disc, s5 }: { id: SectionId | null; more: boolean; onPick: (id: SectionId) => void; onClose: () => void; tank: TankHost; s8: S8Host; disc: DiscHost; s5: S5Host }) {
+function Panel({ id, more, salt, onPick, onClose, tank, s8, disc, s5 }: { id: SectionId | null; more: boolean; salt: boolean; onPick: (id: SectionId) => void; onClose: () => void; tank: TankHost; s8: S8Host; disc: DiscHost; s5: S5Host }) {
   if (more) return (
     <section class="panel" aria-label="More sections">
       <div class="sec-head"><h2>More</h2><button type="button" class="btn icon ghost" aria-label="Close" onClick={onClose}><Icon name="x" /></button></div>
-      <div class="sec-body">{MORE.map(m => { const s = sectionOf(m); return <button type="button" class="card media morerow" onClick={() => onPick(m)}><span class="ic"><Icon name={s.icon} /></span><span class="t">{s.title}</span><Icon name="chev" /></button>; })}</div>
+      <div class="sec-body">{MORE.map(m => { const s = sectionOf(m); return <button type="button" class="card media morerow" onClick={() => onPick(m)}><span class="ic"><Icon name={s.icon} /></span><span class="t">{titleOf(m, salt)}</span><Icon name="chev" /></button>; })}</div>
     </section>
   );
   if (!id || isWorkspace(id)) return null;   // WS2 / WS3: a workspace section draws itself next to the viewer (see WsBody in App), not as a side panel
@@ -298,7 +298,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
         checks={phone || split ? null : <CheckBar head m={model} on={drawer === 'selection' ? null : drawer} onPick={check} />}
         view={<ViewCluster store={store} getViewer={viewer} phone={phone} compare={<CompareButtons store={store} phone={phone} say={files.say} />} />} />
       {phone ? null : <Rail open={section} onPick={pick} salt={isSalt(store.tank)} />}
-      <Panel id={section} more={more} onPick={pick} onClose={() => { setSection(null); setMore(false); setPicker(false); }} tank={{ store, picker, setPicker, leave: () => { setSection(null); setPicker(false); }, maker: openMaker, preview, libN }} s8={{ store, profile, getViewer: viewer, phone }} disc={{ scope, onScope: setScope, say: files.say }} s5={{ onSurprise: () => { setScope(undefined); setSection('discover'); } }} />
+      <Panel id={section} more={more} salt={isSalt(store.tank)} onPick={pick} onClose={() => { setSection(null); setMore(false); setPicker(false); }} tank={{ store, picker, setPicker, leave: () => { setSection(null); setPicker(false); }, maker: openMaker, preview, libN }} s8={{ store, profile, getViewer: viewer, phone }} disc={{ scope, onScope: setScope, say: files.say }} s5={{ onSurprise: () => { setScope(undefined); setSection('discover'); } }} />
       {ws && section && section !== 'scape' ? <SectionWorkspace key={section} id={section} store={store} profile={profile} phone={phone} onDone={() => { pickerPending.choose?.(); setSection(null); setPicker(false); }} onIdeas={() => ideas(section)}><WsBody id={section} tank={{ store, picker, setPicker, leave: () => { setSection(null); setPicker(false); }, maker: openMaker, preview, libN }} s8={{ store, profile, getViewer: viewer, phone }} /></SectionWorkspace> : null}
       {ws && section === 'scape' ? <ScapeWorkspace store={store} getViewer={viewer} phone={phone} onDone={() => setSection(null)} onIdeas={() => ideas('scape')} /> : null}
       <IdeasButton section={more || ws ? null : section} onIdeas={ideas} />
