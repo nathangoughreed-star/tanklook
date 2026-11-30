@@ -59,6 +59,24 @@ export function struggleOf(S: LightScene & { grow?: { feed: GrowFeed } }, it: It
   return env ? lightOfItem(S, env, it)?.outcome.severity ?? 0 : 0;
 }
 
+/** EV3 (R224): the corals (and sessile animals, judged as corals) that will struggle in this light, worst first, for the verdict. A reef animal that needs strong light is a welfare matter, not decoration.
+ *  `unset`: corals are in the tank but no light power is set yet, so nothing can be judged (the verdict then says that, once). */
+export interface CoralLightIssue { label: string; par: number; short: string; text: string; severity: number; fishIds: number[] }
+export function coralLightIssues(S: LightScene & { items: Item[]; fish?: SessileScene['fish'] }): { issues: CoralLightIssue[]; unset: string[] } {
+  const items = S.items.filter(i => i.kind === 'coral' && NEEDS[i.variant] && i.variant !== 'macroalgae'), sess = S.fish ? sessileAsCorals(S as SessileScene) : [];
+  if (!items.length && !sess.length) return { issues: [], unset: [] };
+  const nameOf = (i: Item) => i.id < 0 ? '' : LIBRARY[i.variant]?.label ?? i.variant;
+  if (!(wattsOf(S) > 0)) return { issues: [], unset: [...new Set([...items.map(nameOf), ...sess.map(i => getSpecies(S.fish!.find(f => f.id === i.id)?.species ?? '')?.name ?? nameOf(i))])] };
+  const env = lightEnvCached(S); if (!env) return { issues: [], unset: [] };
+  const out: CoralLightIssue[] = [];
+  for (const it of items) { const l = lightOfItem(S, env, it); if (l && l.outcome.state === 'struggle' && l.outcome.why !== 'care') out.push({ label: nameOf(it), par: l.par, short: l.outcome.short, text: l.outcome.text, severity: l.outcome.severity, fishIds: [] }); }
+  for (const it of sess) {
+    const l = lightOfItem(S, env, it), sp = getSpecies(S.fish!.find(f => f.id === it.id)?.species ?? '');
+    if (l && l.outcome.state === 'struggle' && l.outcome.why !== 'care') out.push({ label: sp?.name ?? 'Anemone', par: l.par, short: l.outcome.short, text: l.outcome.text, severity: l.outcome.severity, fishIds: [it.id] });
+  }
+  return { issues: out.sort((a, b) => b.severity - a.severity), unset: [] };
+}
+
 /** A catalogued bar or slab that no longer fits the tank's length (a light picked, then the tank resized): named in the tank's line.
  *  Hanging and clip-on fixtures have no length to outgrow: for them the PAR at each plant / coral says whether the light carries. */
 export function lightFitNote(S: LightScene): string | null {

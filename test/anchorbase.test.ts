@@ -1,6 +1,7 @@
 // Lane T3 (2026-10-16): the surface anchors (scene/anchors.ts) took over where animals rest and cling. This holds every
 // animal of the examples (and Shuffled stockings of them, with and without a 3D wall) to the place and turn it had
 // before that move, within 1 mm. Animals perching on a thin branch or a ledge (new) are left out.
+// EV1 2026-11-30 (R222): re-recorded for the five house examples whose animals changed so they pass their own check: betta (15% larger bowl, glass lid), planted (+3 oto, +2 amano), iwagumi (+3 oto), blackwater (ram dropped), clownnano (royal gramma, hermit crabs dropped). Only those five examples' keys moved (50 of 110); rainforest/terrarium/reef/paludarium/arid/python stayed.
 // Re-record (only on purpose): RECORD=1 npx vitest run test/anchorbase.test.ts
 import './pinfx';
 import { describe, expect, it } from 'vitest';

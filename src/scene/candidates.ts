@@ -21,6 +21,7 @@ import { meaningfulDryTiers, stockTier } from './sizeTiers';
 import { leanOf } from './learning';
 import { defaultProfile, type UserProfile } from '../demand/types';
 import type { Archetype } from './archetypes';
+import { worldOf } from './pairFacts';
 import type { TankSetup, Units } from './types';
 import type { CandidateRecord } from './discoveryTypes';
 import {
@@ -94,6 +95,8 @@ export type CandidateResult =
       /** objective 'complete' only: the gaps cannot be filled without changing something that is not kept; `relaxations` offers Show alternatives */ needsChange?: boolean;
       /** objective 'complete' only: nothing is missing in scope */ nothingMissing?: boolean };
 
+/** EV3 (R224): a look drawn for a tank that stays must suit that tank's water. A freshwater look over a saltwater tank put neon tetra and sagittaria in the sea ("Saltwater tank: Neon tetra"). */
+export const sameWorld = (a: Archetype, S: TankSetup): boolean => { const w = worldOf(S), id = identityOf(a); return id.world === w.env && id.water === w.water; };
 const LOOKS_MAX = 8;
 /** Look source for a scene whose tank stays: the look is drawn in a catalogue tank, ADAPTED to the tank that is there (adaptToTank), and for 'complete' handed over as a FILL (only the gaps). */
 function lookOnTank(fill: boolean) {
@@ -133,7 +136,7 @@ export function nextCandidates(project: PairProject, brief: Brief, req: Candidat
     orig: base, brief, w, P, units, now, scope, baseRev: project.rev, sessionId: opts.sessionId ?? 'candidates', purpose: 'first', cache };
   const free = habitatFree(base, scope), looksOn = objective === 'explore' || objective === 'complete' || (objective === 'refine' && !req.focus);
   // a whole new habitat only when the Tank tab is open; otherwise (the tank stays) the look is drawn for the tank that is there
-  const looks = looksOn && breadth > 0 && (free || tankFixed || scope.some(t => t !== 'tank')) ? lookOrder(ctx, 'unsure', 'first').slice(0, Math.max(1, Math.round(1 + breadth * (LOOKS_MAX - 1)))) : [];
+  const looks = looksOn && breadth > 0 && (free || tankFixed || scope.some(t => t !== 'tank')) ? lookOrder(ctx, 'unsure', 'first').filter(a => !(tankFixed || !free) || sameWorld(a, base)).slice(0, Math.max(1, Math.round(1 + breadth * (LOOKS_MAX - 1)))) : [];
   const known = new Set<string>(opts.shownKeys ?? []);
   const scoreW = weightsOf(aspectsOf(brief)), feedback = projectExtras(brief).feedback;
   const breakdownOf = (p: Pending): ScoreBreakdown => scoreBreakdown({ pf, S: p.rec.snapshot, facts: p.rec.facts, features: p.entry.features, archetypeId: p.entry.fp.archetypeId, familyId: p.entry.fp.familyId, totals: p.sc.totals, weights: scoreW, feedback, lean: leanOf(brief) });

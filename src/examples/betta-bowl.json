@@ -5,12 +5,12 @@
  "tanks": [
   {
    "tank": {
-    "L": 300,
-    "H": 213.8,
-    "D": 300,
+    "L": 345.0,
+    "H": 245.9,
+    "D": 345.0,
     "shape": "bowl",
-    "bowlFloor": 200,
-    "bowlTop": 220
+    "bowlFloor": 230.0,
+    "bowlTop": 253.0
    },
    "camera": {
     "dist": 3000,
@@ -77,7 +77,7 @@
     "rows": 0,
     "h": []
    },
-   "lid": "open",
+   "lid": "glass",
    "stand": {
     "show": true,
     "height": 762,

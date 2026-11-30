@@ -8,7 +8,10 @@
     "L": 902.4,
     "H": 400.4,
     "D": 445.2
-   },"product":{"model":"g40b"},
+   },
+   "product": {
+    "model": "g40b"
+   },
    "camera": {
     "dist": 3000,
     "az": 12,
@@ -547,6 +550,66 @@
      "roll": 0,
      "bend": 0,
      "surface": "glass"
+    },
+    {
+     "id": 41,
+     "species": "oto",
+     "x": 726.6391746422277,
+     "y": 296.28414672650393,
+     "depth": 443.2,
+     "yaw": 140,
+     "pitch": 0,
+     "roll": 0,
+     "bend": 0.01,
+     "surface": "glass"
+    },
+    {
+     "id": 42,
+     "species": "oto",
+     "x": 744.6391746422277,
+     "y": 308.28414672650393,
+     "depth": 485.2,
+     "yaw": 165,
+     "pitch": 0,
+     "roll": 0,
+     "bend": 0.01,
+     "surface": "glass"
+    },
+    {
+     "id": 43,
+     "species": "oto",
+     "x": 762.6391746422277,
+     "y": 296.28414672650393,
+     "depth": 415.2,
+     "yaw": 190,
+     "pitch": 0,
+     "roll": 0,
+     "bend": 0.01,
+     "surface": "glass"
+    },
+    {
+     "id": 44,
+     "species": "amano",
+     "x": 79.6292970176786,
+     "y": 37.55038035982987,
+     "depth": 51.40456431795843,
+     "yaw": 203,
+     "pitch": 0,
+     "roll": 0,
+     "bend": 0.31,
+     "surface": "floor"
+    },
+    {
+     "id": 45,
+     "species": "amano",
+     "x": 97.6292970176786,
+     "y": 49.55038035982987,
+     "depth": 93.40456431795843,
+     "yaw": 228,
+     "pitch": 0,
+     "roll": 0,
+     "bend": 0.31,
+     "surface": "floor"
     }
    ],
    "items": [
