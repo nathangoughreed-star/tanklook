@@ -1,0 +1,14 @@
+You are lane AD (plant and coral light-and-feeding advice, auto-populate, scape shading) in the Glass Box / TankLook repo.
+
+Start: read HANDOFF.md, the section "Feature to add: plant / coral light-and-feeding advice" (it holds the whole plan, Step 0 and steps 1-3), then `src/ui/parGuide.ts`, `src/scene/lightout.ts` (`bandsAt`), `src/render/lighting.ts` (the light-map shader, a port of `bandsAt`), `src/scene/growtime.ts` (`GrowFeed`), and `starterItems` / `LIBRARY` in `src/scene/items.ts`. Title the session by what it does, work on your own branch and port, and stage commits by path (many chats share the checkout: never `commit -a` or `add -A`). Tested work goes to main and is pushed; read origin/main first.
+
+Nothing in the plan is built yet. Do it in this order, one landed unit at a time, and add dated decisions to your HANDOFF section as you go:
+
+1. Data: give every plant and coral variant a light band (low / medium / high, from the PAR guide tiers) and a demand (CO2 none / recommended / required; reef dosing level). Keep the tier numbers in ONE place that the PAR guide and the checks both read.
+2. Shading (Step 0): a toggle in Light map mode, "Account for the aquascape" (off = today's open-water numbers). Floaters first (per-species transmission at full cover x cover from the patch's spread and density, soft edges), then canopy (stems at the surface, broad leaves, overhanging wood). Hardscape shadows come last and are the biggest piece. The JS and the shader must stay in step, and the hover readout must honour the toggle. Check the transmission numbers against published figures where you can, and say which are guesses.
+3. Advice: a badge per plant/coral (too dim / too bright / fine, from PAR at its position, shaded PAR when the toggle is on) and a tank summary line ("medium light with stems and carpets: CO2 recommended, full ferts"). Advice only, never a hard gate.
+4. Auto-populate: light level (picked, or read from the fixture's PAR at the substrate) and care level (`GrowFeed`: low-tech / ferts / CO2 + ferts) drive `starterItems`, so it scapes only plants that fit, equally well at low care (anubias, java fern, crypts, mosses, swords, floaters) and at high care (stems, reds, carpets). Reef: PAR band picks soft / LPS / SPS. Two controls in the starter-set UI and a one-line caption saying what was chosen and why.
+
+Open questions for Nathan (ask with pictures, per his rule): does care level also set the dosing advice shown, and do we offer a "stretch" slider (one tier above the tank's means, with a warning)?
+
+Verify in the preview (screenshots of the light map with the toggle on and off, a floater-covered tank, and the auto-populated low-care and high-care scapes), run the tests (`test/lightout.test.ts` must still pass with the toggle off), then report to the coordinator chat.
