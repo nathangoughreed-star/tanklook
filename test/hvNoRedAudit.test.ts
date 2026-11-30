@@ -92,7 +92,7 @@ describe('no unsourced rule renders red', () => {
 describe('every red emitter in stockSummary.ts is classified', () => {
   // each add(..., 'problem', ...) site, by a stable fragment of its source line, with the reason a Problem there is allowed
   const SITES: Record<string, string> = {
-    "add('minimums', w.level === 'over' ? 'problem'": 'tank minimum: capped by ruleStatus (tankmin) when the minimum rests on judgment',
+    "add('minimums', w.level === 'over' && !w.soft ? 'problem'": 'tank minimum: capped by ruleStatus (tankmin) when the minimum rests on judgment; EV4: an estimated line the tank misses by under EST_RED_PCT (soft) is a Caution',
     "add('environment', 'problem', `Fresh water and salt water": 'physical fact: fresh and salt water cannot share a tank',
     "w.concern ? 'caution' : 'problem'": 'pair rules: capped by ruleStatus for the fields the reason reads (prey, temper, nip, solo, fam, chemistry)',
     "else if (sh.state === 'none') add('environment', 'problem'": 'no shared temperature: the species ranges (CARE.temp) are researched, not judgment',
@@ -101,7 +101,7 @@ describe('every red emitter in stockSummary.ts is classified', () => {
     "if (openTop) add('environment', 'problem'": 'NOT YET AUDITED: lid rule is husbandry consensus except the crayfish / crab lines (data/lidNeed.ts); unit-2 follow-up',
     "=== 'severe' ? 'problem'": 'grazer food check: the severe band is the sourced algae-need data',
     "if (wc === 'failure') add('environment', 'problem'": 'NOT YET AUDITED: nitrogen budget rests on MET_CLASS assumptions as well as fitted constants; unit-2 follow-up',
-    "if (isOver(p)) add('fullness', 'problem'": 'room used past 100%: fitted to AqAdvisor, red only past the limit',
+    "if (isOver(p)) add('fullness', 'problem'": 'room used: fitted to AqAdvisor; EV4: 100-125 % is a Caution (published lists run +-40 % about the fit), red from FULLNESS_RED',
   };
   it('lists every site and nothing else', () => {
     const src: string = readFileSync('src/ui/stockSummary.ts', 'utf8');

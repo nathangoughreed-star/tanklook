@@ -1,19 +1,19 @@
 # Expert calibration, fit of round 1+2+3a+3
 
-4 experts (chatgpt, chatgpt-high, ngr, ngr-ai), 182 answers, 10 on held-out anchors. Noise 0.200 (log) from 0 repeat pairs. Engine readings: round 1: current engine, 2026-10-29; round 2: current engine, 2026-10-29; round 3a: current engine, 2026-10-29; round 3: current engine, 2026-10-29.
+4 experts (chatgpt, chatgpt-high, ngr, ngr-ai), 182 answers, 10 on held-out anchors. Noise 0.200 (log) from 0 repeat pairs. Engine readings: round 1: current engine, 2026-11-15; round 2: current engine, 2026-11-15; round 3a: current engine, 2026-11-15; round 3: current engine, 2026-11-15.
 
 ## Error (rms of log reading at the experts' counts)
 
 | | before | after |
 |---|---|---|
-| held-out anchors | 0.219 | 0.217 |
+| held-out anchors | 0.219 | 0.215 |
 | fitted tanks | 0.356 | 0.322 |
 
 Inter-expert disagreement n/a (no tank answered by two experts yet). Stop rule not met.
 
 ## Multipliers on today's factors
 
-Water (SPACE_PER_L) x0.941, floor x1.0079. Classes: big +6 %, invert -11 %, mid +16 %, tiny -10 %. Capped at x1.25: d:guppy.
+Water (SPACE_PER_L) x0.9426, floor x1.0074. Classes: big +6 %, invert -11 %, mid +16 %, tiny -10 %. Capped at x1.25: d:guppy.
 
 | species | class | answers | total move | own move |
 |---|---|---|---|---|
@@ -23,20 +23,20 @@ Water (SPACE_PER_L) x0.941, floor x1.0079. Classes: big +6 %, invert -11 %, mid 
 | dwarfpencil | tiny | 7 | -21 % | -6 % |
 | cardinal | tiny | 5 | -20 % | -5 % |
 | cherryshrimp | invert | 2 | -20 % | -5 % |
-| oto | tiny | 16 | -20 % | -5 % |
+| oto | tiny | 16 | -19 % | -5 % |
 | honeygourami | tiny | 3 | -18 % | -3 % |
 | peapuffer | tiny | 13 | -18 % | -3 % |
 | rummynose | tiny | 11 | -17 % | -2 % |
 | amano | invert | 0 | -16 % | +0 % |
-| hillstream | tiny | 8 | -16 % | +0 % |
-| pandacory | tiny | 55 | -15 % | +0 % |
 | kuhli | mid | 4 | +18 % | +8 % |
+| hillstream | tiny | 8 | -15 % | +0 % |
+| pandacory | tiny | 55 | -15 % | +0 % |
 | platy | tiny | 4 | -14 % | +2 % |
 | hatchet | tiny | 7 | -14 % | +2 % |
-| molly | mid | 8 | +13 % | +4 % |
+| molly | mid | 8 | +14 % | +4 % |
 | ember | tiny | 11 | -11 % | +6 % |
 | bronzecory | mid | 27 | +12 % | +2 % |
-| bristlenose | mid | 12 | +11 % | +2 % |
+| bristlenose | mid | 12 | +12 % | +2 % |
 | gourami | mid | 0 | +9 % | +0 % |
 | harlequin | mid | 0 | +9 % | +0 % |
 | peacock | mid | 0 | +9 % | +0 % |
