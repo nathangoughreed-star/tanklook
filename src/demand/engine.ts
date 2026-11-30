@@ -25,6 +25,7 @@ import { groundVolume, pieceKg } from '../scene/setupsheet';
 import type { TankSetup } from '../scene/types';
 import { brandUsdPerL } from '../data/substrateBrands';
 import { add3, mean3, r3, scale3, widen3 } from './range';
+import { buyFraction, fillWeeks, PROP, unitsAtPlanting, type AtPlantingRow } from './atplanting';
 import { interp, price as rowPrice, priceRow, tankRowPrice } from './prices';
 import { filterModelPrice } from './pricecurves';
 import { defaultFilter, defaultHeater, filterName, matchFilter, matchHeater, type FilterSpec } from './gear';
@@ -192,7 +193,8 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
   const lights = watts > 0 ? itemLights(S) : null;
   const pdom = domOf('plant'), left = { ...(opts.plantBundle?.covers ?? {}) };
   let packed = 0;
-  const bought: Record<string, number> = {}; // placements paid for so far, per kind: one retail unit covers several (portionsPerUnit)
+  const bought: Record<string, number> = {};
+  const paid: Record<string, { units: number; unit?: Range3; label: string }> = {}; // PP1: paid retail units per kind and what one costs // placements paid for so far, per kind: one retail unit covers several (portionsPerUnit)
   for (const it of plants) {
     const n = NEEDS[it.variant], label = LIBRARY[it.variant]?.label ?? it.variant, diff = plantDifficulty(it.variant);
     const cls = !wet || (n && isLand(n)) ? 'land' : n && isCoralNeed(n) ? `coral-${n.band}` : (n as PlantNeed | undefined)?.note === 'succulent' ? 'succulent' : (['easy', 'medium', 'hard'] as const)[diff];
@@ -205,8 +207,10 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
     const inPack = (left[it.variant] ?? 0) > 0 && !!n && !isLand(n);
     if (inPack) { left[it.variant]--; packed++; }
     const ppu = (DEFAULTS.plants.portionsPerUnit as Record<string, number>)[it.variant] ?? 1, newUnit = !inPack && (bought[it.variant] = (bought[it.variant] ?? 0) + 1) % ppu === 1 % ppu;
+    const setupR = inPack || !newUnit ? undefined : rowPrice(`plant:${it.variant}`) ? price(rowPrice(`plant:${it.variant}`)!) : unit ? price(pick(unit.setup)) : undefined;
+    if (setupR && wet && !salt && n && !isLand(n) && !isCoralNeed(n)) { const q = paid[it.variant] ??= { units: 0, label }; q.units++; q.unit = setupR; }
     add(`plant:${it.variant}`, label, 'plant', {
-      setup: inPack || !newUnit ? undefined : rowPrice(`plant:${it.variant}`) ? price(rowPrice(`plant:${it.variant}`)!) : unit ? price(pick(unit.setup)) : undefined, livestock: true, domain: pdom,
+      setup: setupR, livestock: true, domain: pdom,
       minutes: r3(DEFAULTS.plants.minPerWeekEach * Math.pow(plants.filter(q => q.variant === it.variant).length, -DEFAULTS.plants.bunchExp) * (isFloat(it.variant) ? DEFAULTS.plants.floaterMinK : 1) * growRate(it.variant, S.grow.feed) * (it.size / DEFAULTS.plants.refSizeMm)), risk: raw * skillMul(P, pdom),
     });
   }
@@ -297,8 +301,22 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
   const pl = mean3(pick(FACTORS.priceLevel));
   for (const c of items) if (c.livestock && c.domain && c.setup) c.lossMo = mean3(c.setup) * pl * mean3(pick((FACTORS.annualLoss as Record<Domain, Range3[]>)[c.domain][P.skill[c.domain]])) / 12;
   const kwh = kwhRate(P), riskRaw = sum(c => c.risk);
+  // lane PP1 (R232): the same plants priced as bought at planting (the grown-in design stays the total)
+  let atPlanting: Demand['atPlanting'];
+  const pRows: AtPlantingRow[] = [];
+  let grownUsd = 0, buyUsd = 0, weeksToFill = 0, slowest: { label: string; weeks: number } | undefined;
+  for (const [variant, q] of Object.entries(paid)) {
+    const f = buyFraction(variant, S.grow.feed), wk = fillWeeks(variant, S.grow.feed), own = S.plantBuy?.[variant]; // own: the user's count (S.plantBuy) beats the sourced guess
+    if (f === undefined || !wk || !q.unit) continue;
+    const buy = own !== undefined ? Math.min(q.units, Math.max(0, own)) : unitsAtPlanting(q.units, f), u = mean3(q.unit) * pl;
+    grownUsd += q.units * u; buyUsd += buy * u;
+    pRows.push({ variant, label: q.label, grown: q.units, buy, saveUsd: (q.units - buy) * u, ...(own !== undefined ? { own: true } : {}), weeks: wk, work: PROP[variant].work, conf: PROP[variant].conf });
+    if (buy < q.units && buy > 0) weeksToFill = Math.max(weeksToFill, wk[1]);
+    if (!slowest || wk[1] > slowest.weeks) slowest = { label: q.label, weeks: wk[1] };
+  }
+  if (pRows.length) atPlanting = { setupUsd: buyUsd, grownUsd, savedUsd: grownUsd - buyUsd, weeksToFill, slowest, rows: pRows.sort((a, b) => b.saveUsd - a.saveUsd) };
   return {
-    items, domain, gallons: gal, warnings,
+    items, domain, gallons: gal, warnings, ...(atPlanting ? { atPlanting } : {}),
     totals: {
       setupUsd: sum(c => (c.setup ? mean3(c.setup) : 0)) * mean3(pick(FACTORS.priceLevel)),
       upkeepUsdMo: sum(c => (c.upkeep ? mean3(c.upkeep) : 0) + (c.kwhMo ?? 0) * kwh + (c.lossMo ?? 0)),

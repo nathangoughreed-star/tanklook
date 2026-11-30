@@ -101,7 +101,29 @@ function ApplyConfirm({ plan, onYes, onNo }: { plan: ApplyPlan; onYes: () => voi
   );
 }
 
-function Cost({ v, bundle }: { v: CostView | null; bundle?: BundleApply }) {
+/** PP1 (R232): the at-planting plant price and a count the keeper can overwrite per kind (blank = our guess). */
+function Planting({ v, onBuy }: { v: NonNullable<CostView['planting']>; onBuy?: (variant: string, n: number | undefined) => void }) {
+  return (
+    <div class="plantbuy" data-plantbuy>
+      <div class="hint" data-plantbuy-line>{v.line}</div>
+      <details>
+        <summary>Plants to buy at planting</summary>
+        <div class="hint">Our guess of how many you need on day one. Type your own count; blank puts the guess back. Counts are retail pots, bunches or portions.</div>
+        {v.rows.map(r => (
+          <label class="plantrow" style="display:flex;gap:6px;align-items:center;margin:2px 0">
+            <span style="flex:1">{r.label}{r.own ? ' (yours)' : ''}</span>
+            <input type="number" min="0" max={r.grown} step="1" value={r.own ? String(r.buy) : ''} placeholder={String(r.buy)} data-plantbuy-input={r.variant} aria-label={`${r.label} to buy at planting`} style="width:56px"
+              onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+              onChange={e => { const t = (e.target as HTMLInputElement).value.trim(); onBuy?.(r.variant, t === '' || !Number.isFinite(Number(t)) ? undefined : Math.max(0, Math.round(Number(t)))); }} />
+            <span class="hint">of {r.grown}</span>
+          </label>
+        ))}
+      </details>
+    </div>
+  );
+}
+
+function Cost({ v, bundle, onBuy }: { v: CostView | null; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void }) {
   const [sel, setSel] = useState<Fig>('setup');
   const [ask, setAsk] = useState<ApplyPlan | null>(null);
   if (!v) return <div class="hint">No price yet: choose a tank first.</div>;
@@ -129,6 +151,7 @@ function Cost({ v, bundle }: { v: CostView | null; bundle?: BundleApply }) {
           {bundle ? <button type="button" class="btn sm applybundle" data-applybundle-open onClick={() => setAsk(bundle.plan(v.deal!.id) ?? null)}>Apply</button> : null}
         </div>
       ) : null}
+      {v.planting ? <Planting v={v.planting} onBuy={onBuy} /> : null}
       {ask && bundle ? <ApplyConfirm plan={ask} onNo={() => setAsk(null)} onYes={() => { bundle.apply(ask); setAsk(null); }} /> : null}
       {v.gearSales ? <div class="hint">{v.gearSales.n === 1 ? '1 gear sale fits' : `${v.gearSales.n} gear sales fit`} this tank{v.gearSales.first ? `, such as ${v.gearSales.first.title} (${v.gearSales.first.off}% off)` : ''}: see On sale now in Equipment.</div> : null}
       {v.notChosen ? <div class="hint warn" data-notchosen>{v.notChosen}. The price above leaves {v.notChosen.includes(' and ') ? 'them' : 'it'} out.</div> : null}
@@ -206,13 +229,13 @@ export function DrawerBody({ id, model }: { id: CheckId; model: ChecksModel }) {
   return id === 'habitat' ? <Habitat v={model.habitat} /> : id === 'cost' ? <Cost v={model.cost} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} />;
 }
 
-export function Drawer({ id, model, onClose, onFix, bundle }: { id: CheckId; model: ChecksModel; onClose: () => void; onFix?: (p: FixPlan) => void; bundle?: BundleApply }) {
+export function Drawer({ id, model, onClose, onFix, bundle, onBuy }: { id: CheckId; model: ChecksModel; onClose: () => void; onFix?: (p: FixPlan) => void; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void }) {
   const title = CHECKS.find(c => c.id === id)!.title;
   return (
     <aside class="drawer" aria-label={title}>
       <div class="sec-head"><h2>{title}</h2><button type="button" class="btn icon ghost" title="Close (Esc)" aria-label="Close" onClick={onClose}><Icon name="x" /></button></div>
       <div class="sec-body">
-        {id === 'habitat' ? <Habitat v={model.habitat} aq onFix={onFix} /> : id === 'cost' ? <Cost v={model.cost} bundle={bundle} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} onFix={onFix} />}
+        {id === 'habitat' ? <Habitat v={model.habitat} aq onFix={onFix} /> : id === 'cost' ? <Cost v={model.cost} bundle={bundle} onBuy={onBuy} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} onFix={onFix} />}
         <div class="hint dro">{id === 'notes' ? (model.notes.fixes.length && onFix ? 'Each button makes one change and is one undo step. A note with no button has no exact fix: change it in its own section.' : 'These notes have no exact one-click fix: change each in its own section.') : 'Read-only for now: each setting is changed in its own section.'}</div>
         {id === 'habitat' ? <div class="hint dro"><a href="./how-we-calculate.html" target="_blank" rel="noopener" data-method>How we calculate</a>: the rules, the numbers and how sure we are of each.</div> : null}
       </div>

@@ -103,6 +103,8 @@ export interface CostView {
   notChosen?: string;
   /** EV2: the same basics the print list names (scene/basics.ts), each a guess that is not in the total */ incomplete?: string; basics?: Basic[];
   deal?: BundleLine; gearSales?: { n: number; first?: GearSale };
+  /** PP1 (R232): what the plants cost to buy at planting (they multiply), beside the grown-in price in the total, with the user's own count per kind */
+  planting?: { line: string; rows: { variant: string; label: string; buy: number; grown: number; own: boolean }[] };
   setup: string; monthly: string; minutes: string;
   /** 0-10, the old panel's "Relative difficulty" */
   risk: number; riskWord: string;
@@ -140,12 +142,20 @@ export function breakdownOf(D: Demand, S: TankSetup, P: UserProfile, bar: DBar):
   return out;
 }
 export const riskWord = (r: number) => r < 3 ? 'Easy' : r < 6 ? 'Moderate' : 'Demanding';
+/** PP1: the at-planting plant line and the per-kind rows the keeper can overwrite with their own count. */
+export function plantingView(A: NonNullable<Demand['atPlanting']>): NonNullable<CostView['planting']> {
+  const cut = A.rows.filter(r => r.buy < r.grown).slice(0, 3).map(r => `${r.label} ${r.buy} of ${r.grown}`), full = A.rows.filter(r => r.buy >= r.grown && !r.own).slice(0, 3).map(r => r.label);
+  const wk = A.weeksToFill >= 52 ? 'a year or more' : `about ${Math.round(A.weeksToFill)} weeks`;
+  const line = A.savedUsd < 1 ? `Plants at planting: ${usd(A.setupUsd)}, the same as grown in: nothing here spreads fast enough to buy less.`
+    : `Plants at planting: ${usd(A.setupUsd)} instead of ${usd(A.grownUsd)} grown in (${usd(A.savedUsd)} less). Buy ${cut.join(', ')}; the rest fills in over ${wk}${full.length ? `. Slow, so buy all: ${full.join(', ')}` : ''}. A guess from how each plant spreads; some need trimming and replanting. The total above stays the grown-in design.`;
+  return { line, rows: [...A.rows].sort((a, b) => a.label.localeCompare(b.label)).map(r => ({ variant: r.variant, label: r.label, buy: r.buy, grown: r.grown, own: !!r.own })) };
+}
 export function costView(D: Demand, k = 8, ctx?: { S: TankSetup; P: UserProfile }): CostView {
   const t = D.totals, deal = ctx ? bundleLine(ctx.S, ctx.P) : undefined, gs = ctx ? gearSaleCount(ctx.S) : undefined;
   return {
     ...(ctx && notChosenLine(lifeSupportOf(ctx.S)) ? { notChosen: notChosenLine(lifeSupportOf(ctx.S)) } : {}),
     ...(ctx && basicsOf(ctx.S, ctx.P).length ? (b => ({ incomplete: incompleteLine(b), basics: b }))(basicsOf(ctx.S, ctx.P)) : {}),
-    ...(deal ? { deal } : {}), ...(gs?.n ? { gearSales: gs } : {}),
+    ...(deal ? { deal } : {}), ...(gs?.n ? { gearSales: gs } : {}), ...(D.atPlanting ? { planting: plantingView(D.atPlanting) } : {}),
     setup: usd(t.setupUsd), monthly: `${usd(t.upkeepUsdMo)}/mo`, minutes: `${fmtMin(t.minPerWeek)}/wk`,
     risk: Math.round(t.risk * 10) / 10, riskWord: ctx && lifeSupportOf(ctx.S).length ? `Incomplete: ${lifeSupportOf(ctx.S).map(m => m.label.replace(/^a /, '')).join(' and ')} not chosen` : riskWord(t.risk), // HV: a tank missing life support is never "Easy"
     rows: D.items.filter(i => (i.setup?.mode ?? 0) >= 0.5).sort((a, b) => b.setup!.mode - a.setup!.mode).slice(0, k)

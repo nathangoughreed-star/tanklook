@@ -1,0 +1,438 @@
+{
+ "_note": "At-planting buy fraction (share of the grown-in count bought at planting) and weeks to fill, by plant and tank tier. 'ferts' tier = the midpoint of low and co2. Source table and URLs: research/plant-propagation-price.md (PP1 unit 1). Many entries are educated guesses (conf low/medium); users can override per plant.",
+ "asOf": "2026-11-30",
+ "plants": {
+  "anubias": {
+   "buy": {
+    "low": 1.0,
+    "co2": 0.95
+   },
+   "weeks": {
+    "low": [
+     52,
+     78
+    ],
+    "co2": [
+     26,
+     52
+    ]
+   },
+   "work": "divide",
+   "conf": "medium"
+  },
+  "fern": {
+   "buy": {
+    "low": 1.0,
+    "co2": 0.95
+   },
+   "weeks": {
+    "low": [
+     52,
+     78
+    ],
+    "co2": [
+     26,
+     52
+    ]
+   },
+   "work": "divide",
+   "conf": "low"
+  },
+  "buce": {
+   "buy": {
+    "low": 1.0,
+    "co2": 0.95
+   },
+   "weeks": {
+    "low": [
+     52,
+     78
+    ],
+    "co2": [
+     39,
+     52
+    ]
+   },
+   "work": "divide",
+   "conf": "medium"
+  },
+  "moss": {
+   "buy": {
+    "low": 0.5,
+    "co2": 0.35
+   },
+   "weeks": {
+    "low": [
+     8,
+     16
+    ],
+    "co2": [
+     6,
+     10
+    ]
+   },
+   "work": "divide",
+   "conf": "low"
+  },
+  "marimo": {
+   "buy": {
+    "low": 1.0,
+    "co2": 1.0
+   },
+   "weeks": {
+    "low": [
+     0,
+     0
+    ],
+    "co2": [
+     0,
+     0
+    ]
+   },
+   "work": "divide",
+   "conf": "high"
+  },
+  "crypt": {
+   "buy": {
+    "low": 0.9,
+    "co2": 0.8
+   },
+   "weeks": {
+    "low": [
+     26,
+     52
+    ],
+    "co2": [
+     13,
+     26
+    ]
+   },
+   "work": "none",
+   "conf": "medium"
+  },
+  "balansae": {
+   "buy": {
+    "low": 0.7,
+    "co2": 0.6
+   },
+   "weeks": {
+    "low": [
+     26,
+     52
+    ],
+    "co2": [
+     20,
+     40
+    ]
+   },
+   "work": "none",
+   "conf": "medium"
+  },
+  "sword": {
+   "buy": {
+    "low": 1.0,
+    "co2": 0.9
+   },
+   "weeks": {
+    "low": [
+     26,
+     52
+    ],
+    "co2": [
+     13,
+     26
+    ]
+   },
+   "work": "none",
+   "conf": "low"
+  },
+  "ozelot": {
+   "buy": {
+    "low": 1.0,
+    "co2": 0.9
+   },
+   "weeks": {
+    "low": [
+     26,
+     52
+    ],
+    "co2": [
+     10,
+     20
+    ]
+   },
+   "work": "none",
+   "conf": "low"
+  },
+  "grass": {
+   "buy": {
+    "low": 0.3,
+    "co2": 0.25
+   },
+   "weeks": {
+    "low": [
+     8,
+     12
+    ],
+    "co2": [
+     6,
+     10
+    ]
+   },
+   "work": "none",
+   "conf": "low"
+  },
+  "sagittaria": {
+   "buy": {
+    "low": 0.3,
+    "co2": 0.25
+   },
+   "weeks": {
+    "low": [
+     8,
+     12
+    ],
+    "co2": [
+     6,
+     10
+    ]
+   },
+   "work": "none",
+   "conf": "medium"
+  },
+  "lotus": {
+   "buy": {
+    "low": 1.0,
+    "co2": 1.0
+   },
+   "weeks": {
+    "low": [
+     12,
+     24
+    ],
+    "co2": [
+     6,
+     12
+    ]
+   },
+   "work": "divide",
+   "conf": "medium"
+  },
+  "hornwort": {
+   "buy": {
+    "low": 0.2,
+    "co2": 0.15
+   },
+   "weeks": {
+    "low": [
+     3,
+     6
+    ],
+    "co2": [
+     2,
+     4
+    ]
+   },
+   "work": "trim",
+   "conf": "medium"
+  },
+  "anacharis": {
+   "buy": {
+    "low": 0.5,
+    "co2": 0.4
+   },
+   "weeks": {
+    "low": [
+     3,
+     8
+    ],
+    "co2": [
+     2,
+     5
+    ]
+   },
+   "work": "trim",
+   "conf": "medium"
+  },
+  "stem": {
+   "buy": {
+    "low": 0.5,
+    "co2": 0.4
+   },
+   "weeks": {
+    "low": [
+     6,
+     10
+    ],
+    "co2": [
+     4,
+     6
+    ]
+   },
+   "work": "trim",
+   "conf": "low"
+  },
+  "ludwigia": {
+   "buy": {
+    "low": 0.5,
+    "co2": 0.35
+   },
+   "weeks": {
+    "low": [
+     8,
+     12
+    ],
+    "co2": [
+     4,
+     6
+    ]
+   },
+   "work": "trim",
+   "conf": "medium"
+  },
+  "rotala": {
+   "buy": {
+    "low": 0.5,
+    "co2": 0.4
+   },
+   "weeks": {
+    "low": [
+     6,
+     10
+    ],
+    "co2": [
+     4,
+     8
+    ]
+   },
+   "work": "trim",
+   "conf": "low"
+  },
+  "stemred": {
+   "buy": {
+    "low": 0.7,
+    "co2": 0.4
+   },
+   "weeks": {
+    "low": [
+     12,
+     20
+    ],
+    "co2": [
+     4,
+     8
+    ]
+   },
+   "work": "trim",
+   "conf": "low"
+  },
+  "carpet": {
+   "buy": {
+    "low": 0.5,
+    "co2": 0.4
+   },
+   "weeks": {
+    "low": [
+     24,
+     26
+    ],
+    "co2": [
+     8,
+     12
+    ]
+   },
+   "work": "divide",
+   "conf": "medium"
+  },
+  "hairgrass": {
+   "buy": {
+    "low": 0.5,
+    "co2": 0.4
+   },
+   "weeks": {
+    "low": [
+     12,
+     26
+    ],
+    "co2": [
+     7,
+     8
+    ]
+   },
+   "work": "divide",
+   "conf": "medium"
+  },
+  "redroot": {
+   "buy": {
+    "low": 0.15,
+    "co2": 0.15
+   },
+   "weeks": {
+    "low": [
+     8,
+     14
+    ],
+    "co2": [
+     8,
+     14
+    ]
+   },
+   "work": "none",
+   "conf": "medium"
+  },
+  "salvinia": {
+   "buy": {
+    "low": 0.1,
+    "co2": 0.1
+   },
+   "weeks": {
+    "low": [
+     4,
+     8
+    ],
+    "co2": [
+     4,
+     8
+    ]
+   },
+   "work": "none",
+   "conf": "medium"
+  },
+  "frogbit": {
+   "buy": {
+    "low": 0.15,
+    "co2": 0.15
+   },
+   "weeks": {
+    "low": [
+     5,
+     10
+    ],
+    "co2": [
+     5,
+     10
+    ]
+   },
+   "work": "none",
+   "conf": "medium"
+  },
+  "lettuce": {
+   "buy": {
+    "low": 0.15,
+    "co2": 0.15
+   },
+   "weeks": {
+    "low": [
+     6,
+     12
+    ],
+    "co2": [
+     6,
+     12
+    ]
+   },
+   "work": "none",
+   "conf": "medium"
+  }
+ }
+}
