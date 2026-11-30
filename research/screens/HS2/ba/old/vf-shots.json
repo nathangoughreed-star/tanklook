@@ -1,0 +1,48 @@
+{
+ "commit": "09e42ec0",
+ "build": 3279,
+ "dirty": true,
+ "when": "2026-11-29T14:47:32.441Z",
+ "size": [
+  1050,
+  850
+ ],
+ "fx": [
+  "none"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "holey": {
+   "shots": [
+    "holey-front-none.png",
+    "holey-at-244-75-160-5-none.png",
+    "holey-at-100-60-160-5-none.png"
+   ],
+   "ab": {}
+  },
+  "lava": {
+   "shots": [
+    "lava-front-none.png",
+    "lava-at-244-75-160-5-none.png",
+    "lava-at-100-60-160-5-none.png"
+   ],
+   "ab": {}
+  },
+  "malaysian": {
+   "shots": [
+    "malaysian-front-none.png",
+    "malaysian-at-244-75-160-5-none.png",
+    "malaysian-at-100-60-160-5-none.png"
+   ],
+   "ab": {}
+  },
+  "mopani": {
+   "shots": [
+    "mopani-front-none.png",
+    "mopani-at-244-75-160-5-none.png",
+    "mopani-at-100-60-160-5-none.png"
+   ],
+   "ab": {}
+  }
+ }
+}
