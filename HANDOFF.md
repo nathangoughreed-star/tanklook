@@ -3,6 +3,7 @@
 Living file. Project state and dated decisions go here; update in place.
 
 ## Start here (trimmed 2026-10-16)
+**2026-11-30 MERGE QUEUE:** nothing is pushed to main directly any more. Worktree: commit, then `bash scripts/queue.sh`; shared folder: `scripts/ship.sh` (now queues). GitHub tests the merge and lands + deploys only if green; red becomes `failed/<name>`. `bash scripts/queue-wait.sh <name>` (background) prints LANDED / FAILED. Details: gb-ship skill, .github/workflows/queue.yml.
 **2026-11-30:** every section dated before 2026-11-20 was moved verbatim to HANDOFF-archive.md (top block "Moved from HANDOFF.md on 2026-11-30"). Grep the archive by lane ID; never read either file whole.
 **Token rules (Nathan 2026-10-27, after 2026-10-26 spent a third of the weekly budget in one day):** default model Sonnet (Opus only for design / judgment, started on purpose; Fable only in fresh one-question chats, never a lane). A chat's cost is turns x context, so: no waiting turns (run tests in the background and end the turn; no watchers, Monitor loops, polling or "still waiting" / "nothing new" replies); a lane messages the coordinator once per ready sha or question; hand off at ~12 % context or ~120 turns; at most 3 lanes at once; the coordinator replies once per batch and checks usage at the start of each day (about 20 % of the weekly budget per workday; start no new lanes once the day's share is spent). Lanes read only "Start here" plus their own section; history is in HANDOFF-archive.md (grep it, don't read it whole).
 
