@@ -772,6 +772,7 @@
     "measuredWidth": true,
     "aspect": 0.439,
     "finImg": true,
+    "bellyImg": true,
     "planExtra": {
      "barbels": 0,
      "bristles": true,
@@ -832,7 +833,7 @@
       252.0
      ]
     ],
-    "ver": "7f1a8ac6"
+    "ver": "359fb251"
    },
    "fit": "{'thick': 1.61, 'pedT': 0.069, 'rmsPctSL': 1.05, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
    "pipeline": {

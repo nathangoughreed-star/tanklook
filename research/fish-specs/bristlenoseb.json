@@ -377,5 +377,6 @@
   "barbels": 0,
   "bristles": true,
   "barbelC": "#a89870"
- }
+ },
+ "belly_img": true
 }
