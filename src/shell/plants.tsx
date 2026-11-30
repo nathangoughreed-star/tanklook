@@ -11,6 +11,8 @@ import { plantPick, plantDetail, type PlantGroup } from './logic/plantcards';
 import { addPiece } from './logic/scape';
 import { Group } from './ui';
 import { isSalt } from '../scene/stockEdit';
+import { addPiece as addCoral } from './logic/scape';
+import { coralCards } from './logic/corals';
 import { dragPiece } from './drag';
 
 /** The plant's picture: the baked still (public/gallery/plants/<id>.webp), else drawn live from the 3D model, else nothing. */
@@ -24,6 +26,30 @@ export function PlantArt({ id, big }: { id: string; big?: boolean }) {
     void import('../render/plantStill').then(m => { let u = ''; try { u = m.plantStill(id) ?? ''; } catch { /* no WebGL */ } live.set(id, u); if (u) setSrc(u); });
   };
   return <img class={`fishart plantart${big ? ' big' : ''}`} src={src} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={fallback} />;
+}
+
+/** R236 (Nathan 2026-11-30): in a saltwater tank this section is Corals, and corals are not listed under Animals. A coral is a reef piece, so Add places it on the open spot (select it to move it); each card says its care level, light and height. */
+function CoralsPicker({ store, q, setQ }: { store: Store; q: string; setQ: (q: string) => void }) {
+  const S = store.tank, cards = coralCards(S, q, store.scene.units);
+  return (
+    <div class="pgroup corals" data-corals>
+      <Search q={q} onQ={setQ} placeholder="Search corals" />
+      <div class="cap">Add corals <span class="n">{cards.length}</span></div>
+      <div class="hint">Corals are placed pieces. Each wants its own light: the verdict checks it against the light you set. Macroalgae is listed last.</div>
+      <div class="pgrid">
+        {cards.map(c => (
+          <div class="ptile coral" data-coral={c.id} title={c.hint}>
+            <div class="tart"><PlantArt id={c.id} /></div>
+            <div class="tname">{c.label}</div>
+            <div class="tmeta"><span>{c.size}</span>{c.care ? <span class="care">{c.care}</span> : null}</div>
+            <div class="tmeta"><span>{c.light}</span></div>
+            <small class="why">{c.place}</small>
+            <button type="button" class="btn sm" onClick={() => addCoral(store, c.id)}>Add</button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function PlantsSection({ store, getViewer }: { store: Store; getViewer: () => Viewer | undefined }) {
@@ -48,6 +74,7 @@ export function PlantsSection({ store, getViewer }: { store: Store; getViewer: (
 
   const units = store.scene.units, lib = plantLibrary(S, q), pick = plantPick(S, q, units, role), gv = growthView(S, g.state);
   const placed = placedView(S, 'plants', null, new Set());
+  if (isSalt(S)) return (<div class="plants reef"><PieceEditor store={store} sec="plants" /><Placed store={store} sec="plants" pv={placed} onPick={id => store.selectItem(id)} /><CoralsPicker store={store} q={q} setQ={setQ} /></div>);
   const gate = lib.gate;
   const detail = pvId ? plantDetail(S, pvId, units, lib.rows.flatMap(r => r.chips).find(c => c.id === pvId)?.why ?? '') : null;
 

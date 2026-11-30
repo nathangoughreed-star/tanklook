@@ -14,7 +14,8 @@ import type { UserProfile } from '../demand';
 import { checksModel, CHECKS, type CheckId, type ChecksModel } from './logic/checks';
 import { closeLightMap } from './logic/lighting';
 import { applyPlan, applyBundle } from './logic/deals';
-import { SECTIONS, PHONE_TABS, MORE, COMES_IN, sectionOf, railClick, escape, type SectionId } from './logic/sections';
+import { isSalt } from '../scene/stockEdit';
+import { SECTIONS, PHONE_TABS, MORE, COMES_IN, sectionOf, titleOf, railClick, escape, type SectionId } from './logic/sections';
 import type { Viewer } from '../render/viewer';
 import { Drawer } from './drawers';
 import { ViewCluster } from './view';
@@ -104,8 +105,8 @@ function Header({ store, files, saved, phone, checks, view }: { store: Store; fi
   );
 }
 
-function Rail({ open, onPick }: { open: SectionId | null; onPick: (id: SectionId) => void }) {
-  const btn = (id: SectionId) => { const s = sectionOf(id); return (
+function Rail({ open, onPick, salt }: { open: SectionId | null; onPick: (id: SectionId) => void; salt: boolean }) {
+  const btn = (id: SectionId) => { const s = { ...sectionOf(id), title: titleOf(id, salt) }; return (
     <button type="button" class={`ritem${open === id ? ' on' : ''}`} aria-pressed={open === id} title={open === id ? `Fold the ${s.title} panel` : s.title} onClick={() => onPick(id)}>
       <span class="ic"><Icon name={s.icon} /></span>{s.title}
     </button>
@@ -119,10 +120,10 @@ function Rail({ open, onPick }: { open: SectionId | null; onPick: (id: SectionId
   );
 }
 
-function TabBar({ open, onPick }: { open: SectionId | 'more' | null; onPick: (id: SectionId | 'more') => void }) {
+function TabBar({ open, onPick, salt }: { open: SectionId | 'more' | null; onPick: (id: SectionId | 'more') => void; salt: boolean }) {
   return (
     <nav class="tabbar" aria-label="Sections">
-      {PHONE_TABS.map(id => { const s = sectionOf(id); return <button type="button" class={open === id ? 'on' : ''} onClick={() => onPick(id)}><Icon name={s.icon} />{s.title}</button>; })}
+      {PHONE_TABS.map(id => { const s = sectionOf(id); return <button type="button" class={open === id ? 'on' : ''} onClick={() => onPick(id)}><Icon name={s.icon} />{titleOf(id, salt)}</button>; })}
       <button type="button" class={open === 'more' || (open && MORE.includes(open as SectionId)) ? 'on' : ''} onClick={() => onPick('more')}><Icon name="more" />More</button>
     </nav>
   );
@@ -296,7 +297,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
       <Header store={store} files={files} saved={saved} phone={phone}
         checks={phone || split ? null : <CheckBar head m={model} on={drawer === 'selection' ? null : drawer} onPick={check} />}
         view={<ViewCluster store={store} getViewer={viewer} phone={phone} compare={<CompareButtons store={store} phone={phone} say={files.say} />} />} />
-      {phone ? null : <Rail open={section} onPick={pick} />}
+      {phone ? null : <Rail open={section} onPick={pick} salt={isSalt(store.tank)} />}
       <Panel id={section} more={more} onPick={pick} onClose={() => { setSection(null); setMore(false); setPicker(false); }} tank={{ store, picker, setPicker, leave: () => { setSection(null); setPicker(false); }, maker: openMaker, preview, libN }} s8={{ store, profile, getViewer: viewer, phone }} disc={{ scope, onScope: setScope, say: files.say }} s5={{ onSurprise: () => { setScope(undefined); setSection('discover'); } }} />
       {ws && section && section !== 'scape' ? <SectionWorkspace key={section} id={section} store={store} profile={profile} phone={phone} onDone={() => { pickerPending.choose?.(); setSection(null); setPicker(false); }} onIdeas={() => ideas(section)}><WsBody id={section} tank={{ store, picker, setPicker, leave: () => { setSection(null); setPicker(false); }, maker: openMaker, preview, libN }} s8={{ store, profile, getViewer: viewer, phone }} /></SectionWorkspace> : null}
       {ws && section === 'scape' ? <ScapeWorkspace store={store} getViewer={viewer} phone={phone} onDone={() => setSection(null)} onIdeas={() => ideas('scape')} /> : null}
@@ -315,7 +316,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
       </main>
       {phone && !ws ? <div class="checkstrip">{split ? <CompareStrip store={store} models={models} side={cmpSide} setSide={setCmpSide} drawer={cmpDrawer} onPick={check} /> : <CheckBar m={model} on={drawer === 'selection' ? null : drawer} onPick={check} />}</div> : null}
       {drawer === 'selection' ? <SelectionDrawer store={store} getViewer={viewer} onClose={() => setDrawer(d => (d === 'selection' ? null : d))} /> : drawer && split ? <CompareDrawer id={drawer} models={models} onClose={() => setDrawer(null)} /> : drawer ? <Drawer id={drawer} model={model} onClose={() => setDrawer(null)} onFix={p => store.editTank(store.scene.active, t => p.apply(t))} bundle={{ plan: id => applyPlan(store.tank, profile(), id), apply: p => applyBundle(store, p) }} onShowPlanting={on => setAtPlanting(store, viewer(), on)} onBuy={(v, n) => store.editTank(store.scene.active, t => { if (n === undefined) { if (t.plantBuy) { delete t.plantBuy[v]; if (!Object.keys(t.plantBuy).length) delete t.plantBuy; } } else (t.plantBuy ??= {})[v] = n; })} /> : null}
-      {phone && !ws ? <TabBar open={more ? 'more' : section} onPick={tab} /> : null}
+      {phone && !ws ? <TabBar open={more ? 'more' : section} onPick={tab} salt={isSalt(store.tank)} /> : null}
       <FileLayer store={store} files={files} />
       {door ? <AnimalDoor store={store} say={files.say} onClose={() => setDoor(false)} /> : null}
       {fs.tankOnly ? <FsExit full={fs.viaApi} /> : null}

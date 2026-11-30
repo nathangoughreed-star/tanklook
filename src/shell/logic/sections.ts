@@ -18,6 +18,8 @@ export const SECTIONS: Section[] = [
   { id: 'settings', title: 'Settings', icon: 'settings', bottom: true },
 ];
 export const sectionOf = (id: SectionId) => SECTIONS.find(s => s.id === id)!;
+/** R236 (Nathan 2026-11-30): in a saltwater tank the Plants section is Corals. */
+export const titleOf = (id: SectionId, salt: boolean): string => id === 'plants' && salt ? 'Corals' : sectionOf(id).title;
 
 /** Phone tab bar: the first four sections, then More (§6). */
 export const PHONE_TABS: SectionId[] = ['tank', 'scape', 'plants', 'animals'];
