@@ -1,6 +1,6 @@
 {
  "id": "bristlenoseb",
- "sheet": "C:/Users/nreed/fish-sheets/bristlenose-b7-gen-s0.901/sheet3.png",
+ "sheet": "C:/Users/nreed/fish-sheets/bristlenose-r220-gen/sheet3.png",
  "species": {
   "name": "Bristlenose pleco",
   "sci": "Ancistrus sp.",
@@ -10,315 +10,335 @@
  "plan": "pepperedcory",
  "landmarks": {
   "ped": [
-   237,
-   217
+   155,
+   210
   ],
   "dorsalBase": [
    [
-    249,
-    192
+    167,
+    180
    ],
    [
-    279,
-    193
+    197,
+    180
    ],
    [
-    322,
-    184
-   ],
-   [
-    352,
+    227,
     178
    ],
    [
-    382,
-    173
+    257,
+    172
    ],
    [
-    408,
-    170
+    275,
+    166
    ],
    [
-    442,
-    162
+    305,
+    159
    ],
    [
-    472,
-    156
+    335,
+    153
    ],
    [
-    502,
-    147
+    365,
+    149
    ],
    [
-    532,
-    146
+    395,
+    141
    ],
    [
-    562,
-    142
+    425,
+    132
    ],
    [
-    592,
-    140
+    454,
+    117
    ],
    [
-    622,
-    140
+    485,
+    121
    ],
    [
-    648,
-    139
+    515,
+    116
+   ],
+   [
+    545,
+    113
+   ],
+   [
+    575,
+    108
+   ],
+   [
+    605,
+    109
+   ],
+   [
+    623,
+    109
    ]
   ],
   "analBase": [
    [
-    249,
-    248
+    167,
+    265
    ],
    [
-    279,
-    247
+    197,
+    261
    ],
    [
-    319,
+    227,
     255
    ],
    [
-    349,
-    259
+    257,
+    256
    ],
    [
-    376,
-    263
+    301,
+    272
+   ],
+   [
+    331,
+    277
+   ],
+   [
+    355,
+    280
    ]
   ]
  },
  "eye": [
-  818,
-  188,
-  8
+  804,
+  176,
+  12
  ],
  "pectoral": {
   "root": [
-   744,
-   252
+   721,
+   249
   ],
   "poly": [
    [
-    744,
-    252
+    721,
+    249
    ],
    [
-    723,
-    264
-   ],
-   [
-    694,
-    274
-   ],
-   [
-    677,
-    278
-   ],
-   [
-    666,
-    281
-   ],
-   [
-    657,
-    283
-   ],
-   [
-    641,
-    286
-   ],
-   [
-    631,
-    287
-   ],
-   [
-    618,
-    288
-   ],
-   [
-    599,
-    288
-   ],
-   [
-    569,
-    285
-   ],
-   [
-    563,
-    279
-   ],
-   [
-    563,
+    708,
     263
    ],
    [
-    577,
-    243
+    677,
+    276
    ],
    [
-    591,
-    230
+    658,
+    282
    ],
    [
-    605,
-    222
+    644,
+    286
    ],
    [
-    618,
-    217
+    632,
+    289
    ],
    [
-    629,
-    214
+    611,
+    293
    ],
    [
-    640,
-    214
+    599,
+    294
    ],
    [
-    659,
-    216
+    583,
+    295
    ],
    [
-    671,
-    218
+    560,
+    294
    ],
    [
-    685,
-    221
+    533,
+    285
    ],
    [
-    706,
-    227
+    533,
+    284
    ],
    [
-    731,
-    241
+    535,
+    260
+   ],
+   [
+    543,
+    240
+   ],
+   [
+    554,
+    223
+   ],
+   [
+    567,
+    211
+   ],
+   [
+    581,
+    203
+   ],
+   [
+    597,
+    201
+   ],
+   [
+    611,
+    201
+   ],
+   [
+    635,
+    205
+   ],
+   [
+    647,
+    210
+   ],
+   [
+    662,
+    215
+   ],
+   [
+    681,
+    223
+   ],
+   [
+    710,
+    232
    ]
   ],
   "spread": 0.35
  },
  "pelvic": {
   "root": [
-   573,
-   281
+   536,
+   292
   ],
-  "len": 143,
+  "len": 131,
   "poly": [
    [
-    573,
-    281
+    536,
+    292
    ],
    [
-    548,
-    299
-   ],
-   [
-    530,
-    307
-   ],
-   [
-    517,
-    311
-   ],
-   [
-    507,
-    314
-   ],
-   [
-    501,
-    315
+    505,
+    310
    ],
    [
     489,
     316
    ],
    [
-    482,
-    316
+    478,
+    319
    ],
    [
-    474,
-    316
+    471,
+    321
    ],
    [
-    462,
-    315
+    466,
+    321
    ],
    [
-    443,
+    461,
+    322
+   ],
+   [
+    451,
+    322
+   ],
+   [
+    444,
+    323
+   ],
+   [
+    433,
+    323
+   ],
+   [
+    417,
+    321
+   ],
+   [
+    406,
     312
    ],
    [
-    432,
-    301
+    406,
+    297
    ],
    [
-    431,
-    298
+    407,
+    295
    ],
    [
-    432,
-    274
+    416,
+    285
    ],
    [
-    439,
-    269
+    437,
+    286
+   ],
+   [
+    446,
+    286
+   ],
+   [
+    452,
+    287
+   ],
+   [
+    457,
+    287
    ],
    [
     465,
-    270
+    287
    ],
    [
-    477,
-    271
+    469,
+    287
    ],
    [
-    484,
-    271
+    478,
+    288
    ],
    [
-    490,
-    272
+    492,
+    289
    ],
    [
-    500,
-    272
-   ],
-   [
-    506,
-    272
-   ],
-   [
-    515,
-    273
-   ],
-   [
-    533,
-    274
-   ],
-   [
-    572,
-    279
+    528,
+    293
    ]
   ]
  },
- "card_sheet": "C:/Users/nreed/fish-sheets/bristlenose-b7-gen-s0.901/sheet3card.png",
+ "card_sheet": "C:/Users/nreed/fish-sheets/bristlenose-r220-gen/sheet3card.png",
  "dorsals": 2,
  "dense": true,
  "eye_iris": [
-  "#422815",
-  "#2f1f0e"
+  "#a8802f",
+  "#654010"
  ],
- "eye_pupil": "#12110b",
- "eye_full": 15,
- "eye_pupil_frac": 0.463,
+ "eye_pupil": "#0e0d0b",
+ "eye_full": 20,
+ "eye_pupil_frac": 0.42,
  "width_pct_sl": 35.1,
  "fishshapes": {
   "n": 3,
@@ -343,26 +363,19 @@
   33.4,
   36.9
  ],
+ "outline": "--level --thr 8 --open 9 --snout-open 15",
  "fin_opacity": {
   "preset": "pigmented",
   "pectoral": {
    "preset": "translucent"
   }
  },
- "sat": 0.91,
+ "fin_opacity_source": "pigmented, pectoral translucent (photo check): 2026-11-26; Ancistrus.jpg, Ancistrus_sp._in_aquarium.jpg, Ancistrus_cirrhosus.jpg, Ancistrus_sp_L144.jpg; spotted fins mostly opaque, gravel faint through pectoral; no clean side view (low confidence)",
+ "sat": 1.13,
  "sat_auto": true,
- "outline": "--level --thr 8 --open 9 --snout-open 15",
  "plan_extra": {
-  "barbels": 0.045,
-  "barbelR": 0.006
- },
- "erase": [
-  [
-   425,
-   292,
-   585,
-   325
-  ]
- ],
- "fin_opacity_source": "pigmented, pectoral translucent (photo check): 2026-11-26; Ancistrus.jpg, Ancistrus_sp._in_aquarium.jpg, Ancistrus_cirrhosus.jpg, Ancistrus_sp_L144.jpg; spotted fins mostly opaque, gravel faint through pectoral; no clean side view (low confidence)"
+  "barbels": 0,
+  "bristles": true,
+  "barbelC": "#a89870"
+ }
 }

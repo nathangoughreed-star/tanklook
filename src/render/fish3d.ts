@@ -982,7 +982,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
     for (const m of gillMeshes(art, p, b, mat)) grp.add(m);
   }
   if (p.bristles) {
-    const mat = fishMat('tent:' + art, () => new THREE.MeshBasicMaterial({ color: new THREE.Color(p.shade[1]).lerp(new THREE.Color(p.shade[2]), 0.3).multiplyScalar(0.95) }));
+    const mat = fishMat('tent:' + art, () => new THREE.MeshBasicMaterial({ color: p.barbelC ? new THREE.Color(p.barbelC) : new THREE.Color(p.shade[1]).lerp(new THREE.Color(p.shade[2]), 0.3).multiplyScalar(0.95) }));
     for (const m of tentacleMeshes(art, p, b, mat)) grp.add(m);
   }
   if (p.keel) {
