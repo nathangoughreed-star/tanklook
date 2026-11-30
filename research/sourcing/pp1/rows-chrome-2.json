@@ -1,0 +1,29 @@
+{"items":[
+{"id":"carpet","new_sources":[
+{"site":"2Hr Aquarist","url":"https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-hc-cuba","says":"HC Cuba: one tissue-culture cup fully carpets a 1 sq ft area in under 3 months when grown well (with CO2). Without CO2 about 95% fail. Plant separate small strands, not bunches. Monte Carlo is far easier and needs much less CO2."},
+{"site":"2Hr Aquarist","url":"https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants","says":"Low-tech carpets (Monte Carlo, hairgrass, microsword, marsilea) workable with strong light (50-100 umol at substrate), soil base, 2-3 week pre-cycle; spread thinly in small clumps, not big clumps. HC Cuba not advised without CO2. A 3 gal low-tech dwarf hairgrass carpet took about 3 months from scratch; microsword takes months without CO2."}],
+"updates":{"fill_weeks":{"lowtech":"12-20 for Monte Carlo (earlier 3-6 months stands); HC Cuba not viable","co2":"8-12 for HC Cuba from 1 cup per sq ft; Monte Carlo 4-8"},"start_density":"HC Cuba: about 1 tissue-culture cup per sq ft (2Hr Aquarist); Monte Carlo 2-3 cups per 60 cm run (Gensou)","buy_fraction":{"lowtech":"0.5-1.0 (nearly all bought; fill is slow and unreliable)","co2":"0.3-0.6 if 1 cup per sq ft is the plan"},"confidence":"medium","notes":"2Hr gives a firm per-area figure (1 cup per sq ft, under 3 months with CO2) that agrees with the Gensou Monte Carlo numbers, and states low-tech HC Cuba is about 95% failure."}},
+{"id":"hairgrass","new_sources":[
+{"site":"2Hr Aquarist","url":"https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-dwarf-hairgrass","says":"Plant in clusters of under 10 blades, 2-4 cm apart; big bunches do poorly. Low-tech needs about 100 umol PAR; CO2 spreads well at 40-50 umol and improves density. Describes a creeping rhizome forming mats. Trim tops; old root buildup means periodic patch removal and replant."},
+{"site":"2Hr Aquarist","url":"https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants","says":"Example: a 3 gallon low-tech dwarf hairgrass carpet grown from scratch took around 3 months to fill in."}],
+"updates":{"fill_weeks":{"lowtech":"12 (one documented 3 gal tank), range 12-24","co2":"4-8 (unchanged)"},"start_density":"Clusters under 10 blades, 2-4 cm apart (about 2-3 per sq in is not needed; roughly 1 cluster per 3-4 sq cm gap grid)","buy_fraction":{"lowtech":"0.6-0.9","co2":"0.5-0.8"},"confidence":"medium","notes":"Confirms spacing (2-4 cm) and gives one real low-tech data point of about 3 months; the 12 week low-tech figure is firmer than the earlier open-ended estimate."}},
+{"id":"fern","new_sources":[
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/java-fern-microsorum-pteropus-an-easy-aquatic-plant","says":"Slow grower; many keepers do only one big trim per year. Plantlets form on leaf edges and drop off to root themselves; a stressed leaf can make up to about 20 plantlets; leaves can be floated to start plantlets. Do not bury rhizome."},
+{"site":"2Hr Aquarist","url":"https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-java-fern-microsorum-pteropus","says":"Daughter plants on mature leaves detach and replant at about 1 inch; long rhizomes can be cut and divided; grows slowly low-tech, much faster and denser with CO2. No timeline or counts."}],
+"updates":null},
+{"id":"hornwort","new_sources":[
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/hornwort-care","says":"Confirmed: 1-4 in per week with enough light and nutrients; any segment becomes a new plant floated or planted; best floating, no real roots; needs trimming; Co-Op does not sell it because it ships poorly."}],
+"updates":null},
+{"id":"redroot","new_sources":[
+{"site":"2Hr Aquarist","url":"https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-make-red-root-floaters-phyllanthus-fluitansredder","says":"Page only covers coloration (light and nitrogen), no propagation, doubling or quantity data."}],
+"updates":null},
+{"id":"crypt","new_sources":[
+{"site":"2Hr Aquarist","url":"https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/carpeting-plants","says":"Cryptocoryne parva is rated easy for low-tech but does not spread and must be manually propagated; shows crypts differ widely by species."}],
+"updates":null},
+{"id":"ludwigia","new_sources":[],"updates":null},
+{"id":"anacharis","new_sources":[],"updates":null},
+{"id":"salvinia","new_sources":[],"updates":null},
+{"id":"frogbit","new_sources":[],"updates":null},
+{"id":"lettuce","new_sources":[],"updates":null},
+{"id":"lotus","new_sources":[],"updates":null}
+]}
