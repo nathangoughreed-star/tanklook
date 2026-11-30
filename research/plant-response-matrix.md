@@ -76,12 +76,12 @@ plant's leaves collect algae.
 | hornwort | Hornwort | 10-80 | 0 | — (fast, outcompetes algae) | — (uses carbonate) | helps | — (no real roots) | none: floats or weighted | sheds needles after changes or over ~82 °F; reported to melt with liquid carbon | high |
 | anacharis | Egeria densa | 10-80 | 0 | — (fast) | helps (a little) | helps | — | anchored or floating | sheds and goes leggy in warm water (over ~80 °F); reported liquid-carbon sensitive | medium |
 | stem | plain green stems (Hygrophila, Bacopa) | 30-100 | 15 | 60 | helps (compact, bushy) | recommended (feeds from the water) | helps (small) | any | low light: leggy, wide gaps between leaves, lower leaves drop; lean: pale tips | high |
-| ludwigia | Ludwigia repens | 30-120 | 25 | 70 | helps | helps (iron = redder) | helps | any | low light: green, leggy; red only from ~40 PAR | medium |
+| ludwigia | Ludwigia repens | 30-120 | 25 | 70 | helps | helps (red comes mostly from light; lean nitrate deepens it) | helps | any | low light: green, leggy; red only from ~40 PAR | medium |
 | rotala | Rotala rotundifolia | 35-150 | 20 | 60 | helps (pink tops, bushy) | recommended | helps | any | low light: green, thin, leggy; no pink tops without strong light | medium |
 | stemred | red stems (Alternanthera reineckii, Rotala macrandra, Ludwigia 'Super Red') | 50-150 | 35 | 50 | **needed** | **needed** (iron; lean nitrate deepens red) | helps | soil best | low light: green/brown, leggy, melts; high light without CO2: stunted tips, hair algae | medium |
 | carpet | HC Cuba (Monte Carlo: easier) | 50-150 | 40 | 50 | **needed** (HC); strongly helps (Monte Carlo) | **needed** | helps | **fine soil needed**: can't root in coarse gravel | lifts off the bottom and floats away; yellows; hair algae through the mat | medium |
 | hairgrass | Eleocharis acicularis / parvula | 30-150 | 20 | 70 | helps (needed for a dense lawn) | helps | **needed in plain gravel** | **fine sand or soil** | low light / no CO2: few blades, no runners, brown tips; never closes into a lawn | high |
-| redroot | Red root floater | surface | 0 | — | **— (CO2 from the air)** | **needed** (feeds only from the water; iron + lean nitrate = red roots and leaves) | — | n/a | lean: small, green, shrinking; condensation/lid: rots; strong surface flow: pushed under | medium |
+| redroot | Red root floater | surface | 0 | — | **— (CO2 from the air)** | **needed** (feeds only from the water; red leaves come from strong light + lean nitrate, not from extra iron alone) | — | n/a | lean: small, green, shrinking; condensation/lid: rots; strong surface flow: pushed under | medium |
 | salvinia | Salvinia minima | surface | 0 | — | — (air) | helps | — | n/a | lean tank: small leaves, yellows; wet leaves / strong flow: rots | high |
 | frogbit | Amazon frogbit | surface | 0 | — | — (air) | helps | — | n/a | wet leaves under a lid: rots; lean: small leaves, long roots | high |
 | lettuce | Water lettuce | surface | 0 | — | — (air) | helps | — | n/a | close lamp / condensation: burnt, melting leaves; dwindles in closed tanks | medium |
@@ -119,3 +119,49 @@ To apply once the rows are sourced; nothing changed yet.
   gives floaters `co2: 'none'`; make it explicit that injection does nothing for them (`carbon: 'air'`).
 - `plantfit.ts` `whyNot` only lets low-band plants run over their range (to 80). The tank-wide
   "over 50 PAR without CO2" algae rule is new.
+
+## 6. Points taken from a ChatGPT review of the same question (Nathan pasted it, 2026-11-30)
+
+Kept because they add something; each is a proposal until Nathan agrees.
+
+1. **Four outputs per plant, not one health score.** Survival (does it persist), health (does it replace old leaves),
+   growth rate, and looks (color + growth form). They move independently. A slow anubias in a basic tank is fully
+   healthy at a low growth rate; a red stem can be healthy and green. Section 4's states become a summary of these four;
+   the art reads them separately (section 6.6).
+2. **Requirement and responsiveness are separate fields.** "Needs CO2" and "gains a lot from CO2" are different (anubias:
+   needs none, gains a little; Monte Carlo: not strictly needed, gains a lot). The table's needed / helps columns are
+   the start; add a response size (small / large) per input.
+3. **No ferts doesn't mean no nutrients.** Fish food and waste, tap water and an established tank's mulm feed plants.
+   Add **tank maturity** (new / established) and **bioload** (stocking) as inputs: an established, well-stocked tank
+   moves "root tabs needed" toward "helps" and covers a low-tech tank's water-column needs.
+4. **Presets over independent inputs.** The inputs in section 2 stay independent; presets fill them in one click:
+   Basic aquarium (low light, nothing added) / Low-tech planted (low-moderate, ferts optional) / **Enriched low-tech**
+   (moderate light, regular liquid ferts + root tabs, no CO2: the middle step our model lacks) / High-tech (moderate-high,
+   CO2, full ferts). Add **photoperiod** (hours) and **circulation** as inputs too. Poor flow is the usual reason a CO2 tank
+   underperforms. Add **KH** for the carbonate users (vals, hornwort, anacharis do poorly in very soft water) and
+   temperature (marimo, anacharis, hornwort).
+5. **Growth = limiting-resource model.** G = Gmax × min(f_light, f_carbon, f_nutrients) × f_other, each f a per-species
+   saturation curve built from the table's floor / thrive / saturation numbers. Light past saturation with carbon short
+   adds to a **tank-level algae risk** (also fed by bioload, maintenance and plant mass), shown as a likelihood, never a
+   predicted outbreak.
+6. **Wrong-tank look as parameters on the existing procedural plants**, not new models: internode spacing, leaf size and
+   count, branching, density, runner / carpet spread, pigment, leaf damage and loss. Start with generic "nutrient stress"
+   (fewer new leaves, some yellow, slow loss) rather than per-nutrient symptoms, since the tank doesn't track N / K / Fe.
+   Carbon shortage mostly shows as slow, thin growth, not a sick-looking plant.
+7. **Light at the plant, not the fixture.** The generator should place shade plants under wood, overhangs and floaters,
+   and light-hungry plants in open spots, rather than drop every high-light plant from a medium-light tank. (`lightneeds.ts`
+   already notes floater shading; this widens it to hardscape and canopy.)
+8. **Maintenance is part of fit.** A fast stem jungle can suit the gear and still not suit a keeper who wants 15 minutes a
+   week (trimming load). This ties into the existing care-time numbers.
+9. **The generator works both ways.** Gear decides plants ("I own this light, no CO2": pick plants that thrive there) and
+   plants decide gear ("I want a red-and-carpet look": add the light, CO2 and ferts, as LN1 already does).
+10. **Design principle:** aim for a healthy, good-looking tank within the keeper's gear and time, not maximum growth.
+    "Dim the light and change plants" is as valid an answer as "add CO2".
+11. **Sources for the re-sourcing pass:** Tropica's plant database (note: a seller, may over-specify gear), The 2Hr
+    Aquarist (color and growth form), Flowgrow (per-species grower data), Aquarium Co-Op (low-tech practice), UKAPS
+    forum. Record three profiles per plant (minimum / recommended / optimal) and where growers disagree.
+
+**Not adopted as is:** their PAR categories (moderate 30-60, high 60-100, very high 100+) differ from our tiers
+(30-50 / 50-80 / 80+, `FRESH_TIERS`). Keep ours unless the sourcing pass says otherwise. Their example matrix used
+species we don't all have; candidates worth adding to the library later: Staurogyne repens, Marsilea, water wisteria,
+Limnophila sessiliflora, and Monte Carlo separate from HC.
