@@ -14,7 +14,8 @@ export default defineConfig(({ mode }) => {
   const input: Record<string, string> = single ? { main: 'index.html' } : { main: 'index.html', review: 'review.html' };
   return {
     base: './',
-    plugins: [shots(), modelVersions()],
+    // version.json: the deployed build, so scripts/live-status.mjs can tell "merged" from "live" without anyone checking by hand.
+    plugins: [shots(), modelVersions(), { name: 'version-json', apply: 'build', generateBundle() { if (!single) this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify(BUILD) }); } }],
     define: { __BUILD__: JSON.stringify(BUILD) },
     // Dev server: scan only the two pages for dependencies and watch only this checkout. Left to its default, Vite walks every
     // .html under the root, including the hundreds of .claude/worktrees/* checkouts, and hung in "scanning dependencies" (2026-11-26).
