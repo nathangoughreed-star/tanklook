@@ -1,5 +1,5 @@
 import { ensureUids } from './uid';
-import { LIBRARY, starterItems } from './items';
+import { LIBRARY, clampItem, starterItems } from './items';
 import { fitItems } from './plantfit';
 import { IN } from './physics';
 import { SCENE_VERSION, type Fish, type Scene, type TankSetup } from './types';
@@ -45,6 +45,7 @@ export function defaultSetup(): TankSetup {
   };
   // EV4 (R225): the demo's plants are the ones a low-tech tank grows (carpet and red stem need injected CO2 and would read as a plant Caution). fitItems swaps them for look-alikes; layout.fit stays off, so the picker is not filtered.
   s.items = fitItems(starterItems(s), 'low', s.grow.feed, false, LIBRARY);
+  for (const it of s.items) clampItem(it, s.tank); // a swapped plant has a new size: seat it the way a load does, so the stored default round-trips unchanged
   return ensureUids(s);
 }
 
