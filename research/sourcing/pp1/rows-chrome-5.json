@@ -1,0 +1,56 @@
+{"items":[
+{"id":"frogbit","new_sources":[
+{"site":"Journal of Aquatic Plant Management 59:28-32 (Madsen & Morgan 2021), via search abstract","url":"https://vufind-test.katalog.k.utb.cz/SummonRecord/FETCH-proquest_journals_30373930423","says":"Limnobium laevigatum (South American spongeplant) relative growth rate 0.12 per day at 25 C = doubling time 5.7 days (6-wk tank trials at 15, 20, 25, 30 C; waterhyacinth was 0.099/day = 7.0 d). Biomass RGR in controlled tanks, upper bound for an aquarium."},
+{"site":"Aquifarm frogbit care guide","url":"https://aquifarm.com/frogbit-care","says":"Single plant can cover a small tank surface in 2-3 weeks under moderate-strong light (vendor claim, no test data; treat as optimistic)."}],
+"updates":{"fill_weeks":{"lowtech":"doubling about 1-2 weeks in tanks (science RGR gives 5.7 d at 25 C optimal); cover from a handful 5-10 weeks","co2":"same as lowtech (CO2 does not matter for floaters); 4-8 weeks with strong light and fertilizer"},"start_density":null,"buy_fraction":null,"confidence":"medium","notes":"Firms up: peer-reviewed doubling time 5.7 d at 25 C (RGR 0.12/day) is the ceiling; real tanks slower, so doubling 1-2 weeks is reasonable. Cooler water (15-20 C) slows it considerably per the same study."}},
+
+{"id":"salvinia","new_sources":[
+{"site":"Texas Water Resources Institute / Texas A&M Extension EM-109","url":"https://twri.tamu.edu/publications/educational-materials/2012-educational-materials/em-109","says":"Salvinia (common and giant) can double in size within a week or less in good summer conditions (upper bound; invasive-weed context)."},
+{"site":"American Fern Journal 113(2) Salvinia growth study (via search summary; full text not read)","url":"https://complete.bioone.org/journals/american-fern-journal/volume-113/issue-2/0002-8444-113.2.61/Growth-Photosynthesis-and-Respiration-of-the-Aquatic-Floating-Fern-Salvinia/10.1640/0002-8444-113.2.61.full","says":"Salvinia minima lab RGR about 0.03 per day (about 4% weight gain/day) = doubling roughly 17-23 days under controlled lab conditions. Conditions not verified."},
+{"site":"Springer Aquatic Botany/Hydrobiologia S. minima N-P study (abstract via search)","url":"https://link.springer.com/doi/10.1007/BF00014737","says":"S. minima frond production and fresh-weight doubling time improved as nitrogen rose 1 to 100 mg/L; independent of phosphorus. Doubling-time numbers not retrievable (paywalled)."},
+{"site":"Wisconsin DNR Salvinia species literature review","url":"https://dnr.wisconsin.gov/sites/default/files/topic/Invasives/LR_Salvinia_species.pdf","says":"Doubling 4-10 days for S. molesta under favourable conditions; 2.9 days is S. herzogii, not minima."}],
+"updates":{"fill_weeks":{"lowtech":"doubling 1-3 weeks (lab RGR 0.03/d = ~3 wk; weed lit 1 wk in ideal summer); cover from a handful 5-10 weeks","co2":"same as lowtech; CO2 not a driver. 3-6 weeks only in warm, nutrient-rich, bright water"},"start_density":null,"buy_fraction":null,"confidence":"medium","notes":"Contradicts earlier 1-2 wk doubling as being the fast end: the only S. minima-specific number found is RGR 0.03/d (~3 wk doubling) in lab; extension weed figures (<=1 wk) are for S. molesta/ideal summer. Nitrogen, not CO2, is the main lever (low N slows growth)."}},
+
+{"id":"lettuce","new_sources":[
+{"site":"Milicevic et al. 2023, Archives of Biological Sciences (70-day wastewater trial)","url":"https://doaj.org/article/1d5df98c1ab34d4a9931b3fe5c799717","says":"Pistia stratiotes: RGR 0.0359 g/g/day, daily increase 16.16 %/day (as reported), reported doubling time 32.94 days over 70 days; ln2/RGR would give about 19 days."},
+{"site":"Perdomo et al. 2008, Growth dynamics of Pistia stratiotes in temperate climate (Springer)","url":"https://link.springer.com/chapter/10.1007/978-1-4020-8235-1_24","says":"Maximum growth rate 0.0395 per day over the year = doubling about 17.5 days (ln2/rate), temperate outdoor."},
+{"site":"Mississippi State Extension, Water lettuce","url":"https://extension.msstate.edu/publications/water-lettuce-pistia-stratiotes","says":"Reproduces by stolons (to about 8 in) with daughter rosettes; rapid mats. No numeric doubling time."}],
+"updates":{"fill_weeks":{"lowtech":"doubling about 2-3 weeks (RGR 0.036-0.04/d = 17-19 d; 33 d in wastewater trial); cover from a handful 8-14 weeks","co2":"same as lowtech (floater); 6-10 weeks with strong light, warm water"},"start_density":null,"buy_fraction":null,"confidence":"medium","notes":"New: two peer-reviewed RGRs, 0.036-0.040/day, doubling 17-19 d (one paper states 33 d). Slower than frogbit and salvinia; winter growth much lower."}},
+
+{"id":"anacharis","new_sources":[
+{"site":"Pistori, Camargo & Henry-Silva 2004, Acta Limnologica Brasiliensia 16(1)","url":"https://app.periodikos.com.br/article/627b1132782aad05cd1891c2/pdf/alb-16-1-77.pdf","says":"Egeria densa RGR 0.063 per day during days 8-12 of an experiment, doubling time 12 days (dry mass); peak, other periods slower."},
+{"site":"Scale and Stem anacharis page (hobby)","url":"https://scaleandstem.pages.dev/plants/aquarium/anacharis/","says":"5-10 cm/week (2-4 in/week) with hard water and good light; slower in low-tech. Hobby claim, unverified."},
+{"site":"Cal-IPC plant report","url":"https://www.cal-ipc.org/?p=71909","says":"No published rate for individual plant growth; affected by nutrients, light, day length, temperature, flow. Flushes in spring and fall (Lake Marion SC)."}],
+"updates":{"fill_weeks":{"lowtech":"3-8 (biomass doubling about 12 days at peak RGR 0.063/d; stem length 1-4 in/week; estimate)","co2":"2-5 (estimate)"},"start_density":null,"buy_fraction":null,"confidence":"medium","notes":"Firms up: peer-reviewed peak doubling 12 days supports 'very fast'. Fill-week values remain estimates. Prefers cooler water, grows best 61-82 F."}},
+
+{"id":"hornwort","new_sources":[
+{"site":"Craig 1978 MSU thesis (Ceratophyllum demersum, wastewater pond)","url":"https://d.lib.msu.edu/etd/24780/FULL_TEXT/view","says":"Maximum specific growth rate 0.067 per day (ash-free dry weight) = doubling about 10 days (ln2/0.067); net rate limited by free CO2."},
+{"site":"Aquifarm how fast does hornwort grow (hobby)","url":"https://aquifarm.com/how-fast-does-hornwort-grow","says":"Low-light/low-tech roughly 0.5-1 in/week; high-tech single stem can exceed 6 in/week; trim every 1-2 weeks."}],
+"updates":{"fill_weeks":{"lowtech":"3-6 (doubling about 10 days at max RGR; 0.5-1 in/week low-tech per hobby guide)","co2":"2-4 (up to 6 in/week claimed with CO2 and strong light)"},"start_density":null,"buy_fraction":null,"confidence":"medium","notes":"Firms up: 0.067/d max RGR (about 10 d doubling) is a peer-reviewed-style ceiling; low-tech elongation 0.5-1 in/week is lower than the earlier 1-4 in/week assumption, so keep low-tech fill at the slow end. CO2 is the limiting factor in the thesis."}},
+
+{"id":"vallisneria","new_sources":[
+{"site":"Gensou (Singapore) Vallisneria runner propagation guide (hobby)","url":"https://gensou.sg/?p=25838","says":"Healthy V. spiralis can produce a new plantlet every 1-2 weeks under good conditions (about 2-4 daughters per plant per month); one pot colonises the back panel of a 90 cm (3 ft) tank in 2-3 months; runners extend 5-15 cm per daughter."},
+{"site":"Gensou Vallisneria nana care guide (hobby)","url":"https://gensou.sg/?p=24791","says":"V. nana: 5-10 runners per plant per month under good conditions (dwarf species; upper end)."},
+{"site":"Aquarium Co-Op forum, Vallisneria threads","url":"https://forum.aquariumcoop.com/topic/28384-big-vallisneria","says":"Anecdotal: once established, plants become too thick and need removing monthly; runners depend on substrate and root tabs (none in coarse gravel). No counts."}],
+"updates":{"fill_weeks":{"lowtech":"8-12 from a single pot to a 3 ft back panel (hobby)","co2":"6-10 (estimate)"},"start_density":null,"buy_fraction":null,"confidence":"low","notes":"New: runners per plant per month about 2-4 (spiralis) to 5-10 (nana), hobby sources only. No peer-reviewed rate found; V. americana literature is qualitative."}},
+
+{"id":"sagittaria","new_sources":[
+{"site":"Aquarium Co-Op Dwarf Sagittaria blog and shop pages","url":"https://www.aquariumcoop.com/blogs/aquarium/dwarf-sagittaria","says":"Runners appear about 2-4 weeks after planting; well-established carpet typically in 2-3 months (retailer guide). Space 1-2 in apart."},
+{"site":"Gensou dwarf sagittaria care guide","url":"https://gensou.sg/?p=20438","says":"Four to five healthy-rooted specimens can form dense carpets in the mid sections; trimming encourages lower, denser spread."}],
+"updates":{"fill_weeks":{"lowtech":"8-12 (runners from week 2-4; carpet in 2-3 months, retailer)","co2":"6-10 (estimate)"},"start_density":null,"buy_fraction":null,"confidence":"medium","notes":"Slightly slower than prior 6-8 week low-tech vendor estimate; two retailers agree runners start week 2-4 and carpet takes 2-3 months. Still no measured runners/plant/month."}},
+
+{"id":"moss","new_sources":[
+{"site":"Aquifarm Java moss growth rate (retailer)","url":"https://aquifarm.com/java-moss-growth-rate","says":"Up to 3-4 cm/month (1.2-1.6 in) under medium light, stable parameters, about 7-9 mm/week; low light roughly 1-2 cm/month (2-5 mm/week)."},
+{"site":"Fish Laboratory Java moss care guide","url":"https://www.fishlaboratory.com/?p=1324","says":"1-1.5 in/month (6-9 mm/week) under basic conditions."}],
+"updates":{"fill_weeks":null,"start_density":null,"buy_fraction":null,"confidence":"medium","notes":"Growth rate only: about 0.25-0.35 in/week medium light (3-4 cm/month), 0.1-0.2 in/week low light. All retailer figures; no measured study."}},
+
+{"id":"moss","new_sources":[
+{"site":"Tropica Vesicularia montagnei 'Christmas'","url":"https://tropica.com/en/plants/plantdetails/4397/4397","says":"Qualitative: more demanding and slower growing than ordinary Java moss; no numeric rate."},
+{"site":"Biologyinsights how fast does Christmas moss grow","url":"https://biologyinsights.com/how-fast-does-christmas-moss-grow/","says":"Slow to moderate; several months to cover a large area in a basic setup; CO2 and medium light speed it. No measured cm/month."}],
+"updates":{"fill_weeks":null,"start_density":null,"buy_fraction":null,"confidence":"low","notes":"No numeric growth rate found; only that it is slower than Java moss (so under about 3-4 cm/month). Keep estimate from Java moss scaled down."}},
+
+{"id":"redroot","new_sources":[
+{"site":"aqua-fish.net Phyllanthus fluitans","url":"https://aqua-fish.net/plants/phyllanthus-fluitans","says":"Spreads by runners bearing plantlets that detach and root; bright light turns it red and starts quick propagation; page calls growth slow. No number."},
+{"site":"Jin et al. 2026 (Scipedia), P. fluitans physiology","url":"https://www.scipedia.com/public/Jin_et_al_2026b","says":"States no peer-reviewed physiological growth data exist for P. fluitans (cites Lemna minor doubling 1.65 d only as comparison)."}],
+"updates":null}
+]}
