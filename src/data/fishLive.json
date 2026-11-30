@@ -280,6 +280,82 @@
     "royalgramma": {
       "look": "royalgrammab",
       "approved": "2026-11-26"
+    },
+    "auratus": {
+      "look": "auratusb",
+      "approved": "REVIEW-ONLY"
+    },
+    "boesemani": {
+      "look": "boesemanib",
+      "approved": "REVIEW-ONLY"
+    },
+    "bolivianram": {
+      "look": "bolivianramb",
+      "approved": "REVIEW-ONLY"
+    },
+    "cpd": {
+      "look": "cpdb",
+      "approved": "REVIEW-ONLY"
+    },
+    "croakinggourami": {
+      "look": "croakinggouramib",
+      "approved": "REVIEW-ONLY"
+    },
+    "dwarfrasbora": {
+      "look": "dwarfrasborab",
+      "approved": "REVIEW-ONLY"
+    },
+    "ember": {
+      "look": "emberb",
+      "approved": "REVIEW-ONLY"
+    },
+    "falsejulii": {
+      "look": "falsejuliib",
+      "approved": "REVIEW-ONLY"
+    },
+    "hatchet": {
+      "look": "hatchetb",
+      "approved": "REVIEW-ONLY"
+    },
+    "molly": {
+      "look": "mollyb",
+      "approved": "REVIEW-ONLY"
+    },
+    "pandacory": {
+      "look": "pandacoryb",
+      "approved": "REVIEW-ONLY"
+    },
+    "peacockgudgeon": {
+      "look": "peacockgudgeonb",
+      "approved": "REVIEW-ONLY"
+    },
+    "pygmycory": {
+      "look": "pygmycoryb",
+      "approved": "REVIEW-ONLY"
+    },
+    "redtailshark": {
+      "look": "redtailsharkb",
+      "approved": "REVIEW-ONLY"
+    },
+    "rummynose": {
+      "look": "rummynoseb",
+      "approved": "REVIEW-ONLY"
+    },
+    "sae": {
+      "look": "saeb",
+      "approved": "REVIEW-ONLY"
+    },
+    "saltpepper": {
+      "look": "saltpepperb",
+      "approved": "REVIEW-ONLY"
+    },
+    "sparklinggourami": {
+      "look": "sparklinggouramib",
+      "approved": "REVIEW-ONLY"
+    },
+    "sterbai": {
+      "look": "sterbaib",
+      "approved": "REVIEW-ONLY"
     }
   }
 }
