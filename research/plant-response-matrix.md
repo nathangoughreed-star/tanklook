@@ -165,3 +165,32 @@ Kept because they add something; each is a proposal until Nathan agrees.
 (30-50 / 50-80 / 80+, `FRESH_TIERS`). Keep ours unless the sourcing pass says otherwise. Their example matrix used
 species we don't all have; candidates worth adding to the library later: Staurogyne repens, Marsilea, water wisteria,
 Limnophila sessiliflora, and Monte Carlo separate from HC.
+
+## 7. Sourcing pass (PG1, 2026-11-30)
+
+Every section 3 row was checked against two or more fetched pages (three Sonnet agents; per-plant URLs, quotes and
+disagreements in `research/sourcing/pg1/rows-A.json`, `rows-B.json`, `rows-C.json`). Honest limits: almost no page
+gives PAR (watts or low/medium/high words only, one Gensou and one HC blog excepted), so every PAR number and **every
+"algae over" value stays a conservative estimate**, not a sourced figure. Bacopa had no page of its own (Hygrophila and
+water wisteria stood in); Ludwigia 'Super Red' and Monte Carlo CO2 are weak. The code (`RESPONSE` in `lightneeds.ts`)
+uses the corrected values below; section 3 is left as the original draft for comparison.
+
+Changes from the section 3 draft:
+- **fern**: lean look is pinholes / brown-black holes (potassium); bright light burns black spots; buried rhizome rots.
+- **moss**: "browns in warm water" weak (sources tolerate to ~86 F, best ~75 F); brown comes mostly from debris and weak flow.
+- **crypt**: thrives 20-50 (was 10-50). **sword**: sources say low-moderate light, floor 8, thrives from 15 (was 20).
+- **buce**: liquid ferts "helps" (not recommended). **marimo**: ~77 F limit confirmed.
+- **grass (vallisneria)**: root tabs **needed** in plain gravel / sand; CO2 helps a little; liquid-carbon melt confirmed (Gensou).
+- **sagittaria**: thrives 15-50 (was 20-80, bright light discolors it), algae over ~50; root tabs **needed** in gravel / sand.
+- **anacharis**: needs at least medium light (floor 10, was 0); warm stress from ~78 F; algae over ~80. Liquid-carbon
+  sensitivity unverified. **hornwort**: liquid-carbon shedding rests on one page (Aquarium Co-Op); liquid ferts recommended.
+- **ludwigia**: survives from ~15 (was 25); lean nitrate deepens red confirmed (Flowgrow); "red only from 40 PAR" unsourced.
+- **stem**: root tabs "helps (small)" unsupported. **lotus**: CO2 helps a little; goes dormant / bare bulb.
+- **rotala**: red/pink tops come from strong light plus lean nutrients, not from CO2; grows fine without CO2.
+- **stemred**: species differ. R. macrandra needs CO2 (Flowgrow); Alternanthera reineckii: optional. Soil not required
+  (fine gravel or sand with tabs). Survives from 40 (was 35).
+- **carpet**: HC Cuba CO2 not strictly required but slow and leggy without it (large gain); fine gravel works, aqua soil preferred.
+- **hairgrass**: no CO2 = slower, thinner, more algae (not "never a lawn"); sand ideal; tabs needed only in gravel.
+- **redroot**: iron DOES deepen the red (the section 3 wording was wrong); lid condensation dripping rots it.
+- **lettuce**: a lid is not the problem (it protects from burn); condensation drip or a lamp too close is.
+- **salvinia, frogbit**: OK; add lid-condensation drip as a rot cause. **anubias, buce, balansae**: draft OK.
