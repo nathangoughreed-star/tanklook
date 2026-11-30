@@ -82,6 +82,24 @@ Priority: 1 = do next, 2 = after the mind (S4) lands, 3 = when its species is po
 
 Rationale for the order: bury and unbury are done and prove the player; the startle dart is the one every pilot needs and the first thing S4 will trigger, so it must exist when S4 is merged; landings and air dash are the next most visible "fish leaves the surface" moments.
 
+## 4a. Brain versus clips: the split (Nathan approved 2026-11-30, "sounds good")
+
+Why: the rig is shader channels, so a clip is just keys on the same numbers the brain drives, and mixing the two is free. The deciding test is whether the motion is a continuous loop or a timed event, not whether a clip would look too generic. Loops show their seams when keyframed; procedural fakes of discrete events read as lerps.
+
+The four tests from section 4 stay (clear start and end, changes contact, same every time, short). Add a fifth: **frequency**. A move played more than about every 20 s per fish needs procedural variation, or several clip variants with randomized timing and depth. (The kuhli bury is about every 2.5 min, so a single clip is fine.)
+
+**Brain only (procedural, never keyed):** the burst / glide / pause clock, steering, turns, banking; cohesion, piles and knots; crawl steps; undulation; hovering in place; the repeating part of sift, graze and pick; rest poses fitted to the surface; breathing and pectoral fan; secondary motion (fin trailing, barbels, antennae) as springs that follow the body; encounter sequencing (approach, show, charge, return, rank).
+
+**Clips:** bury, unbury, startle C-start, air dash, perch land and take-off, pleco let-go and reattach (all in the table above). Added: comfort moves (yawn gape, fin flick, body shake, flashing against sand or rock, cory eye-wink); feeding-strike snap; krib sand spit; the display poses themselves (gill flare, fins snapping up, quiver burst, cheek-spine flare: S5 has these as flags eased in, so the timing is missing); slice 2 (Amano backward tail-flip, nerite pulling into its shell, betta flare, angelfish lip-lock).
+
+**Hybrid (the clip supplies the shape, the world supplies the endpoints):** feeding lunge, perch landing on any surface, cave nose-in.
+
+**Changed from the table:** the turn round inside a cave is procedural with a tight turning limit, not a clip, because cave sizes vary and a fixed turn clips the walls. The "Cave entry, exit" row therefore keeps only the nose-in as a (hybrid) clip.
+
+**Policy:**
+1. Clips play on top of the brain's layers. Breathing, fan and fin springs keep running; a clip overrides only the channels it lists (this is how `Clip` already works: an absent channel leaves the sim's value alone).
+2. Keys are in body lengths, relative to the surface, scaled per species in `species.json`. Species-only clips are for signature moves only.
+
 ## 5. Tests
 
 Own file `test/behaviorClip.test.ts` (passes): keys run 0..1 in order; the exit's first pose equals the entry's last (no pop) and the exit ends on the bed; a sunk fish only ever moves head first (frame displacement along the heading), 900 simulated seconds, 3 kuhlis. `test/behaviorUndSim.test.ts` (S3's) already covers: never below the bed outside a dig, buried fish end with the head out, hidden whenever sunk, stays in the tank (this one caught the exit walking through the glass).
