@@ -3,7 +3,7 @@
 // only says so. `chosen` (the care level) stays ONE parameter: P10 swaps it for experienceOf(area).
 import { isSalt } from '../../scene/stockEdit';
 import { lightOutCached, wattsOf } from '../../scene/lightout';
-import { CARE_NAME, FIT_PAR, whyNot } from '../../scene/plantfit';
+import { CARE_NAME, FIT_PAR, fitInputs, gateFits, plantFit, substrateOf, whyNot } from '../../scene/plantfit';
 import { careGate, plantGated } from '../../demand/experience';
 import type { TankSetup } from '../../scene/types';
 
@@ -47,3 +47,35 @@ export function gatedChips(v: GateView, s: TankSetup, chips: { variant: string; 
 }
 /** The toggle's edit. */
 export function setGate(s: TankSetup, on: boolean): void { if (on) s.layout.gatePlants = true; else delete s.layout.gatePlants; }
+
+// ---- PG1 (R228, 2026-11-30): "Show plants that fit" by light, CO2, liquid ferts and root tabs. Separate from the care-level gate
+// above and off by default until the plant-light model check (LM1) is settled. Freshwater plants only (RESPONSE has no corals).
+export interface FitView { on: boolean; active: boolean; par: number | null; open: string; hint: string }
+export { substrateOf, fitInputs };
+export function fitView(s: TankSetup): FitView {
+  const on = !!s.layout.gateFit, lo = lightOutCached(s), salt = isSalt(s);
+  const par = salt ? null : s.layout.fit ? FIT_PAR.fresh[s.layout.fit] : lo && wattsOf(s) > 0 ? lo.mean : null;
+  const o = s.layout.plantOpen ?? {};
+  const open = [o.co2 === 'inject' ? 'CO2 injection' : o.co2 === 'liquid' ? 'liquid carbon' : '', o.liquid ? 'liquid ferts' : '', o.tabs ? 'root tabs' : ''].filter(Boolean).join(', ') || 'nothing added';
+  const active = on && par != null;
+  const hint = !on ? '' : salt ? 'Plant fit covers freshwater plants only.' : par == null ? 'Choose a light level (Plants fit above, or set the fixture Power in Lighting) first.'
+    : `Grayed: does not do well at ${Math.round(par)} PAR with ${open}. Each says what would bring it back.`;
+  return { on, active, par, open, hint };
+}
+/** Of these freshwater chips, which the fit gate grays, each with its reason and what would help. */
+export function gatedFitChips(v: FitView, s: TankSetup, chips: { variant: string; salt: boolean }[]): { variant: string; why: string }[] {
+  if (!v.active) return [];
+  const out: { variant: string; why: string }[] = [];
+  for (const c of chips) {
+    if (c.salt) continue;
+    const r = plantFit(c.variant, fitInputs(s, v.par!));
+    if (!gateFits(r.state)) out.push({ variant: c.variant, why: `${r.reasons.join('; ')}${r.fixes.length ? ` (would help: ${r.fixes.join(', ')})` : ''}` });
+  }
+  return out;
+}
+export function setFitGate(s: TankSetup, on: boolean): void { if (on) s.layout.gateFit = true; else delete s.layout.gateFit; }
+export function setOpen(s: TankSetup, k: 'co2' | 'liquid' | 'tabs', v: 'liquid' | 'inject' | boolean | null): void {
+  const o = { ...(s.layout.plantOpen ?? {}) } as NonNullable<typeof s.layout.plantOpen>;
+  if (k === 'co2') { if (v === 'liquid' || v === 'inject') o.co2 = v; else delete o.co2; } else if (v) o[k] = true; else delete o[k];
+  if (Object.keys(o).length) s.layout.plantOpen = o; else delete s.layout.plantOpen;
+}

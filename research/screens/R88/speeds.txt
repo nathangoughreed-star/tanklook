@@ -1,4 +1,4 @@
 R88 gourami swim speed, 100 mm fish, 6 loners, open 36x18 in tank, 250 s sim (in/s)
-before (pace 1):  mean 1.76  p90 3.05
+before (pace 1):  mean 1.76  p90 3.07
 after  (pace 0.4): mean 0.82  p90 1.51
-40 mm danio (ref):  mean 1.51  p90 2.25
+40 mm danio (ref):  mean 1.50  p90 2.22

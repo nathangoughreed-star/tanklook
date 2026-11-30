@@ -1,7 +1,7 @@
 // UI2 shell step 7 (lane S7, 2026-11-14): the Plants section's view-models and edits (screen map §2a row "Section Plants"): the
 // library greyed by light with P3's one-line reasons, placed plants, and growth over time. No DOM. The gate is P3's
 // ui/logic/plantGate.ts; Experience is ONE input to it (`careChosen`, which lane P10 replaces): the shell passes it through.
-import { gateView, gatedChips, setGate, careChosen, type GateView } from '../../ui/logic/plantGate';
+import { gateView, gatedChips, setGate, careChosen, fitView, gatedFitChips, setFitGate, setOpen, type GateView, type FitView } from '../../ui/logic/plantGate';
 import { CARE_NAME } from '../../scene/plantfit';
 import { FEED_NAMES, beginGrow, endGrow, setGrowTime, timeChanges } from '../../scene/growtime';
 import { syncBroods } from '../../scene/propagate';
@@ -27,15 +27,21 @@ export function plantsGate(s: TankSetup, chosen: boolean = careChosen(s)): Plant
   return { on: v.on, active: v.active, hint: v.hint, missing: v.missing, par: v.par, careLine: chosen ? `Care: ${CARE_NAME[s.grow.feed]}` : 'Care level not chosen yet' };
 }
 export const setPlantsGate = (store: Store, on: boolean) => store.edit(s => setGate(s, on));
+/** PG1 (R228): "Show plants that fit" and what the keeper is open to (CO2, liquid ferts, root tabs). Off by default. */
+export interface PlantsFit extends FitView { co2: '' | 'liquid' | 'inject'; liquid: boolean; tabs: boolean }
+export function plantsFit(s: TankSetup): PlantsFit { const o = s.layout.plantOpen ?? {}; return { ...fitView(s), co2: o.co2 ?? '', liquid: !!o.liquid, tabs: !!o.tabs }; }
+export const setPlantsFit = (store: Store, on: boolean) => store.edit(s => setFitGate(s, on));
+export const setPlantsOpen = (store: Store, k: 'co2' | 'liquid' | 'tabs', v: 'liquid' | 'inject' | boolean | null) => store.edit(s => setOpen(s, k, v));
 
 /** The Plants library: every chip, greyed by the gate with its reason (a coral chip in a reef too). `chosen` = the experience input (P10). */
-export function plantLibrary(s: TankSetup, q: string, chosen: boolean = careChosen(s)): LibraryView & { gate: PlantsGate; greyed: number } {
+export function plantLibrary(s: TankSetup, q: string, chosen: boolean = careChosen(s)): LibraryView & { gate: PlantsGate; fit: PlantsFit; greyed: number } {
   const gate = plantsGate(s, chosen), v = gateView(s, chosen);
   const all = libraryView(s, 'plants', q);
   const chips = all.rows.flatMap(r => r.chips.map(c => ({ variant: c.id, salt: c.salt })));
   const why = new Map(gatedChips(v, s, chips).map(x => [x.variant, x.why]));
+  for (const x of gatedFitChips(fitView(s), s, chips)) why.set(x.variant, [why.get(x.variant), x.why].filter(Boolean).join('; '));
   const lib = libraryView(s, 'plants', q, why);
-  return { ...lib, gate, greyed: lib.rows.reduce((n, r) => n + r.chips.filter(c => c.why).length, 0) };
+  return { ...lib, gate, fit: plantsFit(s), greyed: lib.rows.reduce((n, r) => n + r.chips.filter(c => c.why).length, 0) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------- growth over time

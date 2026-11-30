@@ -3,7 +3,7 @@
 // does not fit is swapped for the most similar one that does (same spot, same relative size), so the layout quality is
 // the same either way. Care is the tank's growth feed (low-tech / ferts / CO2 + ferts). Absent `fit` = nothing changes.
 import { NEEDS, RESPONSE, isCoralNeed, isLand, minPar, parRange, type CoralNeed, type Dosing, type PlantNeed } from './lightneeds';
-import type { GrowFeed, Item } from './types';
+import type { GrowFeed, Item, TankSetup } from './types';
 
 export type FitLight = 'low' | 'medium' | 'high';
 export const FIT_LIGHTS: FitLight[] = ['low', 'medium', 'high'];
@@ -81,12 +81,16 @@ export const SWAP: Record<string, string[]> = {
   leather: ['zoanthid', 'seafan', 'mushroom', 'macroalgae', 'hammer'], zoanthid: ['leather', 'mushroom', 'macroalgae', 'hammer'], mushroom: ['zoanthid', 'leather', 'macroalgae'], seafan: ['leather', 'zoanthid', 'macroalgae'], macroalgae: ['mushroom', 'zoanthid', 'leather'],
 };
 
+/** The undemanding plants the fit gate falls back on when none of a plant's usual swap-ins fits (tied-on shade plants and floaters). */
+const GATE_SAFE = ['anubias', 'fern', 'buce', 'moss', 'frogbit', 'salvinia'];
 export interface Lib { [variant: string]: { size: number; min: number; max: number } }
 /** The starter items with every plant / coral that does not fit swapped for one that does (none fits: it stays). */
-export function fitItems(items: Item[], fit: FitLight, care: GrowFeed, salt: boolean, lib: Lib): Item[] {
+export function fitItems(items: Item[], fit: FitLight, care: GrowFeed, salt: boolean, lib: Lib, gate?: (variant: string, par: number) => boolean): Item[] {
   const par = FIT_PAR[salt ? 'reef' : 'fresh'][fit], swap = new Map<string, string | null>();
+  // PG1 (R228): with the plants-menu fit gate on, `gate` (plantFit) decides instead of the care-level rule, so a generated scape only uses plants that fit
+  const ok = (v: string) => gate && !salt && RESPONSE[v] ? gate(v, par) : fits(v, par, care);
   const pickFor = (v: string) => {
-    if (!swap.has(v)) swap.set(v, fits(v, par, care) ? null : (SWAP[v] ?? []).find(c => fits(c, par, care)) ?? null);
+    if (!swap.has(v)) swap.set(v, ok(v) ? null : [...(SWAP[v] ?? []), ...(gate && !salt ? GATE_SAFE : [])].find(c => ok(c)) ?? null);
     return swap.get(v)!;
   };
   return items.map(it => {
@@ -145,6 +149,18 @@ export function plantFit(variant: string, i: FitInputs): FitResult {
   if (r.carbon === 'co2' && r.co2 === 'helps' && r.gain === 'large' && i.co2 === 'none') { plain.push('stays sparse and leggy without CO2'); pf.push('open to CO2'); }
   if (plain.length) return res('plainer', plain, pf);
   return res('thrives', []);
+}
+/** The substrate the plants root in, read off the scene (soil / layered = aqua soil, which feeds the roots itself). */
+export function substrateOf(s: TankSetup): SubstrateInput {
+  const t = s.substrate.type;
+  if (t === 'soil' || t === 'layered') return 'soil';
+  if (t === 'aragonite' || t === 'coral' || t === 'tsand') return 'sand';
+  if (t === 'custom') { const g = s.substrate.custom.grains?.[0]?.grain; return g === 'sand' || g === 'mud' ? 'sand' : 'gravel'; }
+  return 'gravel';
+}
+export function fitInputs(s: TankSetup, par: number): FitInputs {
+  const o = s.layout.plantOpen ?? {};
+  return { par, co2: o.co2 ?? 'none', liquid: !!o.liquid, rootTabs: !!o.tabs, substrate: substrateOf(s) };
 }
 /** The gate: thrives and grows-plainer fit; the rest are hidden by "show plants that fit". */
 export const gateFits = (s: FitState): boolean => s === 'thrives' || s === 'plainer';
