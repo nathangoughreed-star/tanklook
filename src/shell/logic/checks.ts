@@ -175,7 +175,9 @@ export function waterView(S: TankSetup, units: Units, rows: Climate[] = climateO
   const noHeater = main && lifeSupportOf(S, units === 'in').some(m => m.kind === 'heater'), ev = noHeater ? tempEvidence(S, undefined, units === 'in') : undefined;
   return {
     temp: ev ? `${fmtTemp(ev.room, units)}${ev.roomSet ? '' : ' (assumed)'} room` : main ? fmtTemp(main.at, units) : '-', pill: ev ? { tone: 'warn' as Tone, word: 'no heater' } : pill,
-    rows: rows.map(r => ({ label: r.label, line: climateText(r, units === 'in'), chart: climateChart(r, units === 'in'), ...(r.note ? { note: r.note } : {}), per: per(r) })),
+    // EV4 (R225): one temperature story. With no heater the Water row tells what the chip tells (the room, assumed unless entered), not the setpoint the species want, and its per-species words are not "in range" of a setpoint nobody holds.
+    rows: rows.map(r => r === main && ev ? { label: r.label, line: `No heater chosen: the water would follow the ${fmtTemp(ev.room, units)} room${ev.roomSet ? '' : ' (assumed: enter your room to check)'}${/pH [^·]*/.exec(climateText(r, units === 'in'))?.[0] ? `. ${/pH [^·]*/.exec(climateText(r, units === 'in'))![0].trim()}` : ''}`, chart: climateChart(r, units === 'in'), ...(r.note ? { note: r.note } : {}), per: [] }
+      : { label: r.label, line: climateText(r, units === 'in'), chart: climateChart(r, units === 'in'), ...(r.note ? { note: r.note } : {}), per: per(r) }),
   };
 }
 

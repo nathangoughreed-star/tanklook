@@ -19,7 +19,7 @@ import type { TankSetup } from '../src/scene/types';
 const base = (): TankSetup => { const sc = parseScene(JSON.parse(SCENES[Object.keys(SCENES).find(k => { const t = parseScene(JSON.parse(SCENES[k])).scene; return t.tanks[t.active].water.on; })!])).scene; return sc.tanks[sc.active]; };
 const mk = (mix: [string, number][], rows?: Record<string, string>, extra: Partial<TankSetup> = {}): TankSetup => {
   const S = base(), f0 = S.fish[0];
-  return { ...S, ...extra, tech: rows ? { rows: { ...inferTech(S).rows, ...rows } } : undefined, fish: mix.flatMap(([id, n]) => Array.from({ length: n }, () => ({ ...f0, species: id }))) } as TankSetup;
+  return { ...S, ...extra, tech: rows ? { rows: { ...inferTech(S).rows, ...rows } } : undefined, items: [], fish: mix.flatMap(([id, n]) => Array.from({ length: n }, () => ({ ...f0, species: id }))) } as TankSetup;
 };
 const env = (S: TankSetup) => summaryOf(S, 'in').cats.find(c => c.id === 'environment')!;
 

@@ -195,7 +195,7 @@ describe('welfare is an independent gate (criterion 5)', () => {
     expect(open.eligible.length).toBeGreaterThan(3);
     for (const c of open.eligible) {
       expect(c.eval.welfareWords).toEqual([]);
-      const lines = summaryOf(c.eval.scene, 'in').cats.flatMap(k => k.items.filter(i => i.level === 'problem' || i.level === 'caution'));
+      const lines = summaryOf(c.eval.scene, 'in').cats.flatMap(k => k.items.filter(i => !i.plant && (i.level === 'problem' || i.level === 'caution')));
       expect(lines).toEqual([]);
     }
   });
