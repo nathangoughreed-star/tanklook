@@ -1,0 +1,24 @@
+{
+ "commit": "9a5392c3",
+ "build": 3329,
+ "dirty": false,
+ "when": "2026-11-29T17:25:48.646Z",
+ "size": [
+  1050,
+  850
+ ],
+ "fx": [
+  "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed,roomlight,roomcontact",
+  "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed,roomlight,roomcontact,sheen"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "photo-60t": {
+   "shots": [
+    "photo-60t-at-616--250-160-0.6-40-12-caustics-depth-contact-ground-tonemap-aces-variety-waterline-embed-roomlight-roomcontact.png",
+    "photo-60t-at-616--250-160-0.6-40-12-caustics-depth-contact-ground-tonemap-aces-variety-waterline-embed-roomlight-roomcontact-sheen.png"
+   ],
+   "ab": {}
+  }
+ }
+}
