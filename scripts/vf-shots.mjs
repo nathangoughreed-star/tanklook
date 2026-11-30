@@ -88,6 +88,7 @@ const KIT = () => {
     return { cpu, qq, calls: calls - c0, tris: info.render.triangles };
   };
   const fxOf = spec => __fx.parse(spec, __fx.parse('none'));
+  __fx.time?.(7.3); // caustics (VF5) frozen at one moment: every picture and A/B frame shows the same pattern
   return {
     async settle(ms = 1500) {
       for (let i = 0; i < 600 && (v().reveal || v().needsBuild); i++) await raf();

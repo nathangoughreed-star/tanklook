@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { ALGAE_GLSL, ALGAE_STEP, AU, setAlgaeUniforms } from './algae';
 import { WATER_FILTER_GLSL, waterHue } from './waterTint';
 import { FXU } from './fx';
-import { CAUS_MEAN, causticTexture } from './caustics';
+import { CAUS_DARK, CAUS_MEAN, CAUS_OFF, causticTexture } from './caustics';
 import { clamp } from '../scene/physics';
 import type { ConditionSettings, LightSettings, Tank, WaterSettings } from '../scene/types';
 import { waterK, waterY } from '../scene/physics';
@@ -85,7 +85,7 @@ export const LU = {
   uLoK: { value: new THREE.Vector3() }, uLoSplit: { value: new THREE.Vector3() }, uLoOut: { value: new THREE.Vector3(1, 1, 1) },
   uMapDiv: { value: 1 / 16 }, uMapStep: { value: 0 }, uLoM: { value: 1 }, uLoInd: { value: new THREE.Vector3() },
   // caustics (plan VF5, render/caustics.ts): strength and mip blur by fixture type (setLightUniforms), water on (setWaterUniforms), the pattern's mean
-  uCausK: { value: new THREE.Vector4(0, 0, 0, 0.2) },
+  uCausK: { value: new THREE.Vector4(0, 0, 0, 0.2) }, uCausOff: { value: 0 },
 };
 /**
  * Caustics per fixture type (plan VF5): a spot is a near point source, so the focused net is sharp and strong; an LED bar
@@ -233,7 +233,7 @@ const AQ_VERT = 'varying vec3 vAqP; varying vec3 vAqN;';
 const AQ_FRAG = `
 uniform vec4 uEm[${AQ_MAX}]; uniform int uEmN; uniform float uMode, uAmb, uBright, uNorm, uBeamM, uRef, uCard, uSub, uFish, uPane; uniform vec3 uLCol;
 float aqSpec = 0.0;
-uniform float uFxTone, uFxCaus, uFxTime; uniform sampler2D uCausTex; uniform vec4 uCausK;
+uniform float uFxTone, uFxCaus, uFxTime; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
 uniform float uRoomMat, uRoomK, uSpillR, uTankRound, uAlgH; uniform vec3 uSpill, uTankMin, uTankMax; uniform vec4 uWater, uWTint; uniform vec3 uWCol; uniform float uPop, uFishCard;
 varying vec3 vAqP; varying vec3 vAqN;
 ${BOW_GLSL}
@@ -383,8 +383,8 @@ vec3 aqRamp(float t) {  // t = log2(level) + 4, 0..7 -> navy, blue, cyan, green,
   return mix(c[k], c[k + 1], t - float(k));
 }
 // caustics (plan VF5): the light focused by the rippled surface, on what faces up under the water. Returns the change to
-// the fixture's light here, a fraction: positive on the net's lines, negative in its cells, 0 on average (the pattern's
-// mean, uCausK.w), so the tank's brightness does not change. Two samples of the tileable net at different scales,
+// the fixture's light here, a fraction: positive on the net's lines, a little negative in its cells (CAUS_DARK: full-depth
+// dark cells read as dirt on pale sand), 0 on average (uCausK.w, uCausOff), so the tank's brightness does not change. Two samples of the tileable net at different scales,
 // drifting apart, combined by min(): the net changes shape as it moves. Deeper down the net is a little larger, softer
 // (mip bias) and weaker; it has not formed yet in the top few cm. Cards take a weak share (they face no way in
 // particular); room surfaces, the grains seen through the glass, and anything outside the water box take none.
@@ -395,10 +395,11 @@ float aqCaus(vec3 n) {
   float up = uCard > 0.5 ? 0.25 : max(n.y, 0.0);
   if (up <= 0.0) return 0.0;
   vec2 p = vAqP.xz / (1.0 + dep / 900.0); float bias = uCausK.y + dep / 400.0;
-  float a = texture2D(uCausTex, p / 170.0 + uFxTime * vec2(0.031, 0.019), bias).r;
-  float b = texture2D(uCausTex, mat2(0.8, 0.6, -0.6, 0.8) * p / 215.0 + uFxTime * vec2(-0.022, 0.027), bias).r;
+  float a = texture2D(uCausTex, p / 125.0 + uFxTime * vec2(0.040, 0.025), bias).r;
+  float b = texture2D(uCausTex, mat2(0.8, 0.6, -0.6, 0.8) * p / 155.0 + uFxTime * vec2(-0.030, 0.036), bias).r;
   float k = uCausK.x * up * smoothstep(5.0, 60.0, dep) * (1.0 - 0.5 * smoothstep(100.0, 700.0, dep));
-  return k * clamp(min(a, b) / uCausK.w - 1.0, -1.0, 3.0);
+  float r = min(a, b) / uCausK.w - 1.0;
+  return k * (min(r > 0.0 ? r : ${CAUS_DARK.toFixed(3)} * r, 3.0) - uCausOff);
 }
 ${ALGAE_GLSL}`;
 // substrate anti-tiling: two copies of the texture (rotated + rescaled) blended by low-frequency noise, plus soft light/dark patches
@@ -458,7 +459,7 @@ vec3 aqAces(vec3 c) {
 /** The caustic pattern's uniform (made on first use; the pattern's mean goes to uCausK.w). */
 let causU: { uCausTex: { value: THREE.Texture } } | null = null;
 function CAUS() {
-  if (!causU) { causU = { uCausTex: { value: causticTexture() } }; LU.uCausK.value.w = CAUS_MEAN; }
+  if (!causU) { causU = { uCausTex: { value: causticTexture() } }; LU.uCausK.value.w = CAUS_MEAN; LU.uCausOff.value = CAUS_OFF; }
   return causU;
 }
 
