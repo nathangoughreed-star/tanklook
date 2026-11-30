@@ -10,6 +10,9 @@ Denied there, each with the safe way in the message:
   - git reset --hard, git checkout -- / ., git restore (without --staged), git clean -f  -> discards edits
   - git commit -a / --all, git add -A / --all / .     -> commits other chats' work
   - git push, git pull                                -> use scripts/ship.sh, which never touches the folder's edits
+In EVERY Glass Box checkout (shared folder and worktrees), merge queue (Nathan 2026-11-30):
+  - git push to main  -> scripts/queue.sh (worktree) or scripts/ship.sh (shared folder); main only receives merges the
+                         queue has tested. A folder listed in the freeze file's "allow" (the lane fixing main) is exempt.
 """
 import json, os, re, sys
 
@@ -31,6 +34,27 @@ RULES = [
 HOW = ("To commit and push: scripts/ship.sh -m \"message\" <your files>  (bash). It commits only the named files, "
        "merges and pushes from a throwaway worktree, and never stashes, rebases or resets this folder. "
        "To unstage use git restore --staged <file>. Anything else: ask Nathan.")
+
+
+MAIN_PUSH = GIT + r"push\b" + ARGS + r"[\s:+](?:refs/heads/)?main(?=\s|$)"   # origin main, HEAD:main, :refs/heads/main
+GLASSBOX = [os.path.normcase(os.path.normpath(p)) for p in (r"C:\Users\nreed\Glass Box", r"C:\Users\nreed\Glass-Box-")]
+
+
+def glassbox(p):
+    """Any Glass Box checkout: the shared folder, its .claude/worktrees, ../Glass-Box-*, or a scratchpad worktree of a Glass Box chat."""
+    n = norm(p)
+    return any(n.startswith(g) for g in GLASSBOX) or "glass-box" in n.replace(" ", "-")
+
+
+def exempt(where):
+    """True when the push freeze file lists this folder in "allow" (the lane fixing main may push it directly)."""
+    try:
+        with open(FREEZE, encoding="utf-8-sig") as f:
+            allow = [norm(a) for a in json.load(f).get("allow") or []]
+    except Exception:
+        return False
+    w = norm(where)
+    return any(w == a or w.startswith(a + os.sep) for a in allow)
 
 
 def deny(reason):
@@ -82,7 +106,7 @@ def frozen(cwd, cmd):
         return None
     allow = [norm(a) for a in fz.get("allow") or []]
     for where, seg in segments(cwd, cmd):
-        if not (re.search(GIT + r"push\b", seg) or re.search(r"\bship\.sh\b", seg)):
+        if not (re.search(GIT + r"push\b", seg) or re.search(r"\b(ship|queue)\.sh\b", seg)):
             continue
         w = norm(where)
         if not any(w == a or w.startswith(a + os.sep) for a in allow):
@@ -108,6 +132,13 @@ def main():
               "Do not look for another way to push."}}))
         sys.exit(0)
     for where, seg in segments(data.get("cwd") or "", cmd):
+        if glassbox(where) and re.search(MAIN_PUSH, seg) and not exempt(where):
+            print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                  "permissionDecisionReason": "Merge queue: nothing is pushed to main directly (Nathan 2026-11-30). "
+                  "In a worktree run `bash scripts/queue.sh` (pushes HEAD to ready/<name>; the Merge queue workflow "
+                  "tests it and lands it only if green). In the shared folder use scripts/ship.sh. Pushing your own "
+                  "branch (HEAD:refs/heads/<branch>) as a backup is fine. Do not look for another way onto main."}}))
+            sys.exit(0)
         if not shared(where):
             continue
         for pat, why in RULES:

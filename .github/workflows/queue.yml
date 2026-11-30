@@ -1,0 +1,149 @@
+name: Merge queue
+
+# The only way work reaches main (Nathan 2026-11-30: "merge the queue"). A chat pushes its commit to ready/<name>
+# (scripts/ship.sh in the shared folder, scripts/queue.sh in a worktree). This workflow:
+#   prep   merges origin/main into it (a conflict fails here) and stores that merge on ready/<name>;
+#   test   runs the 6 vitest shards on the merged tree (skipped when only docs / research / tooling changed);
+#   land   pushes it to main (re-merging if main moved meanwhile) and deletes ready/<name>;
+#   deploy builds main and publishes tanklook.com (not for docs-only landings: the site did not change);
+#   failed on red or conflict, renames ready/<name> to failed/<name> so `check` and scripts/queue-wait.sh see it.
+# Main therefore only ever receives tested merges. Pushes made with GITHUB_TOKEN do not start other workflows, so
+# deploy.yml (which still covers direct pushes, e.g. a freeze-exempt fix lane) does not run twice.
+
+on:
+  push:
+    branches: ['ready/**']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: queue-${{ github.ref }} # a newer push to the same ready branch replaces the older run
+  cancel-in-progress: true
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.m.outputs.sha }}
+      skip_tests: ${{ steps.m.outputs.skip_tests }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: m
+        run: |
+          git config user.name "merge-queue"; git config user.email "merge-queue@users.noreply.github.com"
+          git fetch -q origin main
+          if ! git merge -q --no-edit origin/main; then
+            git merge --abort
+            echo "::error::Conflict with main. Merge origin/main into your branch, resolve, and queue again."
+            exit 1
+          fi
+          sha=$(git rev-parse HEAD)
+          [ "$sha" = "$GITHUB_SHA" ] || git push -q origin "HEAD:$GITHUB_REF"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          # Docs, research, prompts, Claude config and Python / shell tooling cannot change the site or the tests.
+          skip=true
+          while IFS= read -r f; do
+            case "$f" in
+              *.md|research/*|prompts/*|handoff/*|.claude/*|scripts/*.py|scripts/*.sh|scripts/*.ps1) ;;
+              *) skip=false ;;
+            esac
+          done < <(git diff --name-only origin/main HEAD)
+          echo "skip_tests=$skip" >> "$GITHUB_OUTPUT"
+          echo "Changed vs main: $(git diff --name-only origin/main HEAD | wc -l) file(s); skip tests: $skip"
+
+  test:
+    needs: prep
+    if: needs.prep.outputs.skip_tests != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: true # one red shard is enough to refuse the merge; stop the rest to free runners
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prep.outputs.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --shard=${{ matrix.shard }}/6
+
+  land:
+    needs: [prep, test]
+    if: always() && needs.prep.result == 'success' && (needs.test.result == 'success' || needs.test.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prep.outputs.sha }}
+          fetch-depth: 0
+      - run: |
+          git config user.name "merge-queue"; git config user.email "merge-queue@users.noreply.github.com"
+          # No concurrency group here (a waiting job would be replaced and its landing lost); git's atomic push decides
+          # races instead: a rejected push re-fetches, re-merges and tries again.
+          for try in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if ! git merge-base --is-ancestor origin/main HEAD; then
+              git merge -q --no-edit origin/main || { git merge --abort; echo "::error::Main moved and now conflicts. Queue again."; exit 1; }
+            fi
+            if git push -q origin HEAD:main; then
+              echo "Landed $(git rev-parse --short HEAD) as build $(git rev-list --count HEAD)"
+              git push -q origin --delete "${GITHUB_REF#refs/heads/}" || true
+              exit 0
+            fi
+            sleep $((try * 5))
+          done
+          echo "::error::Push to main rejected 6 times."; exit 1
+
+  deploy:
+    needs: [prep, land]
+    if: needs.land.result == 'success' && needs.prep.outputs.skip_tests != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pages # shared with deploy.yml; a newer waiting deploy replaces an older one, and it builds main's tip anyway
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0 # full history: the build number is the commit count
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  failed:
+    needs: [prep, test, land]
+    if: always() && (needs.prep.result == 'failure' || needs.test.result == 'failure' || needs.land.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - run: |
+          name="${GITHUB_REF#refs/heads/ready/}"
+          git push -q origin "HEAD:refs/heads/failed/$name"
+          git push -q origin --delete "ready/$name" || true
+          echo "::error::Not merged. See this run's log; the commit is kept on failed/$name."

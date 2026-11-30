@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Commit named files and push them to origin/main WITHOUT touching anyone else's uncommitted work.
+# Commit named files and queue them for main (merge queue) WITHOUT touching anyone else's uncommitted work.
 # This is the only way to push from the shared folder (C:/Users/nreed/Glass Box), which many chats edit at once
 # (Nathan 2026-10-19, after a `pull --rebase --autostash` failed to restore other chats' edits and had to be checked
 # by hand). scripts/git_guard.py blocks direct push / pull / stash there and points here.
@@ -7,10 +7,13 @@
 #   scripts/ship.sh -m "message" path [path...]      (or -F msgfile)
 #
 # 1. Commits only the named paths (new files included); other chats' edits, staged or not, stay out.
-# 2. Merges that commit with origin/main in a throwaway worktree and pushes from there. The shared folder is never
+# 2. Merges that commit with origin/main in a throwaway worktree (conflict check) and pushes it to ready/<name>; the
+#    Merge queue workflow tests it and lands it on main only if green. The shared folder is never
 #    stashed, rebased or reset. A real content conflict stops here with nothing pushed and nothing touched.
-# 3. Fast-forwards the shared folder to the pushed commit. If that would overwrite a file another chat has dirty,
+# 3. Fast-forwards the shared folder to origin/main. If that would overwrite a file another chat has dirty,
 #    git refuses without touching anything; the folder just stays behind until a later ship. Harmless.
+# A FAILED ship's commit stays in the shared folder's local history (later ships carry it), so fix it forward with
+# another ship at once; scripts/queue-wait.sh says LANDED or FAILED.
 set -euo pipefail
 msg=() paths=()
 while (($#)); do
@@ -35,23 +38,24 @@ tmp=$(mktemp -d "${TMPDIR:-/tmp}/ship.XXXXXX"); rmdir "$tmp"
 git worktree add -q --detach "$tmp" origin/main
 cleanup() { git worktree remove "$tmp" 2>/dev/null || git worktree remove --force "$tmp"; }
 trap cleanup EXIT
-for try in 1 2 3; do
-  if ! git -C "$tmp" merge -q --no-edit "$mine"; then
-    git -C "$tmp" merge --abort
-    echo "ship: CONFLICT merging with origin/main. Nothing pushed; the shared folder is untouched." >&2
-    echo "      Your commit $mine is on local main. Resolve in your own worktree, or ask the coordinator." >&2
-    exit 1
-  fi
-  if git -C "$tmp" push -q origin HEAD:main; then break; fi
-  ((try < 3)) || { echo "ship: push rejected 3 times (others pushing); try again" >&2; exit 1; }
-  git fetch -q origin main; git -C "$tmp" reset -q --hard origin/main   # throwaway worktree only
-done
-pushed=$(git -C "$tmp" rev-parse HEAD)
-
-if git merge -q --ff-only "$pushed" 2>/dev/null; then
-  echo "ship: pushed; shared folder now at $(git log -1 --format=%h)"
-else
-  echo "ship: pushed $(git rev-parse --short "$pushed"). Shared folder left at $(git rev-parse --short HEAD): another chat has"
-  echo "      uncommitted edits to a file this update changes, so git refused to overwrite them. Nothing lost; it catches up on a later ship."
+# Fail fast on a conflict here, before queueing (the queue would refuse it too, 15 min later).
+if ! git -C "$tmp" merge -q --no-edit "$mine"; then
+  git -C "$tmp" merge --abort
+  echo "ship: CONFLICT merging with origin/main. Nothing queued; the shared folder is untouched." >&2
+  echo "      Your commit $mine is on local main. Resolve in your own worktree, or ask the coordinator." >&2
+  exit 1
 fi
-echo "ship: build $(git rev-list --count origin/main)"
+# Merge queue (Nathan 2026-11-30): never push main directly. ready/<name> is merged, tested and landed by
+# .github/workflows/queue.yml only if the tests pass; docs-only changes land in seconds without tests.
+name="ship-$(date +%m%d-%H%M%S)-$(git rev-parse --short "$mine")"
+git -C "$tmp" push -q origin "HEAD:refs/heads/ready/$name"
+echo "ship: queued ready/$name. It lands on main in ~15 min if the tests pass (seconds for docs-only)."
+echo "      Result: bash scripts/queue-wait.sh $name   (run it in the background and end your turn)"
+
+# Catch the shared folder up to whatever main already has (never over another chat's dirty file).
+if git merge -q --ff-only origin/main 2>/dev/null; then
+  echo "ship: shared folder at $(git log -1 --format=%h)"
+else
+  echo "ship: shared folder left at $(git rev-parse --short HEAD) (another chat's uncommitted edits block a fast-forward; harmless)."
+fi
+echo "ship: main is at build $(git rev-list --count origin/main) (your change is not in it until it lands)"
