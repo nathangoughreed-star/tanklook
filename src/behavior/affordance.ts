@@ -5,7 +5,8 @@
 // "nearest cave-mouth within 300 mm with cover > 0.6, not owned" and gets an answer from a spatial hash.
 // No fish behaviour changes here and nothing reads this yet (S2 onward do). Plain numbers, no three.js, no DOM: runs in node.
 import { isLimbWood, itemDims, itemSink, woodLimbs } from '../scene/items';
-import { isCarpet, isFloat } from '../art/plants';
+import { growthOf, isCarpet, isFloat, type PlantType } from '../art/plants';
+import { plantGeometry } from '../render/plant3d';
 import { D2R } from '../scene/physics';
 import { groundHeight } from '../scene/terrain';
 import { SUBSTRATE_TRAITS } from '../data/substrateTraits';
@@ -19,8 +20,8 @@ import {
   type Frame, type Hollow, type Solid, type V3,
 } from './shapes';
 
-export type PlaceTag = 'cave-in' | 'cave-mouth' | 'overhang' | 'crevice' | 'root-mass' | 'stem-thicket' | 'open-sand' | 'open-gravel' | 'glass' | 'surface';
-export const PLACE_TAGS: PlaceTag[] = ['cave-in', 'cave-mouth', 'overhang', 'crevice', 'root-mass', 'stem-thicket', 'open-sand', 'open-gravel', 'glass', 'surface'];
+export type PlaceTag = 'cave-in' | 'cave-mouth' | 'overhang' | 'crevice' | 'root-mass' | 'stem-thicket' | 'open-sand' | 'open-gravel' | 'glass' | 'surface' | 'perch';
+export const PLACE_TAGS: PlaceTag[] = ['cave-in', 'cave-mouth', 'overhang', 'crevice', 'root-mass', 'stem-thicket', 'open-sand', 'open-gravel', 'glass', 'surface', 'perch'];
 
 export interface Place {
   id: number;
@@ -108,6 +109,36 @@ export function substrateGrain(S: TankSetup): string {
   return SUBSTRATE_TRAITS[sub.type]?.grain ?? 'gravel';
 }
 
+/** Broad-leaved plants whose leaves can hold a resting fish (S2 leaf perch). */
+const LEAFY = new Set(['anubias', 'buce', 'crypt', 'sword', 'ozelot']);
+const LEAF_FLAT = 0.82, LEAF_CELL = 22, LEAF_MIN_AREA = 700, LEAF_MAX = 4;
+/** The flat patches of a plant's own leaves, in the plant's frame (mm): the art's leaf sheets are built (plantGeometry, the same call the renderer makes, without the lying-over at the
+ *  water), every near-level triangle is binned into 22 mm cells, and the cells with a fish's worth of leaf (700 mm2 and up) are the perches, biggest first. Memoised per plant build. */
+const LEAF_MEMO = new Map<string, { p: V3; area: number }[]>();
+function leafPatches(it: Item, h: number): { p: V3; area: number }[] {
+  const key = `${it.variant}|${it.seed}|${h}|${it.size}|${it.spread ?? ''}|${it.stems ?? ''}|${it.dens ?? ''}|${it.growth ?? ''}`, hit = LEAF_MEMO.get(key);
+  if (hit) return hit;
+  let out: { p: V3; area: number }[] = [];
+  try {
+    const type = it.variant as PlantType, g0 = growthOf(type, it.size), geo = plantGeometry(type, it.seed, h, { spread: it.spread, stems: it.stems, dens: it.dens }, it.growth ?? g0, it.growth != null, it.size);
+    const pos = geo.attributes.position, idx = geo.index, n = idx ? idx.count : pos.count, cells = new Map<string, { a: number; x: number; y: number; z: number }>();
+    const v = (i: number): V3 => [pos.getX(i), pos.getY(i), pos.getZ(i)];
+    for (let t = 0; t < n; t += 3) {
+      const A = v(idx ? idx.getX(t) : t), B = v(idx ? idx.getX(t + 1) : t + 1), C = v(idx ? idx.getX(t + 2) : t + 2);
+      const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], wx = C[0] - A[0], wy = C[1] - A[1], wz = C[2] - A[2];
+      const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, len = Math.hypot(nx, ny, nz);
+      if (len < 1e-6 || Math.abs(ny) / len < LEAF_FLAT) continue;
+      const area = len / 2, cx = (A[0] + B[0] + C[0]) / 3, cy = (A[1] + B[1] + C[1]) / 3, cz = (A[2] + B[2] + C[2]) / 3;
+      if (cy < 18) continue; // (the stalks and the sand)
+      const k = `${Math.floor(cx / LEAF_CELL)},${Math.floor(cy / LEAF_CELL)},${Math.floor(cz / LEAF_CELL)}`, c = cells.get(k) ?? cells.set(k, { a: 0, x: 0, y: 0, z: 0 }).get(k)!;
+      c.a += area; c.x += cx * area; c.y += cy * area; c.z += cz * area;
+    }
+    out = [...cells.values()].filter(c => c.a >= LEAF_MIN_AREA).sort((a, b) => b.a - a.a).map(c => ({ p: [c.x / c.a, c.y / c.a, c.z / c.a] as V3, area: c.a }));
+  } catch { out = []; }
+  LEAF_MEMO.set(key, out);
+  return out;
+}
+
 interface Plant { item: number; x: number; z: number; r: number; y0: number; y1: number }
 
 export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; timing?: [string, number][]; hardOnly?: boolean } = {}): AffordanceMap {
@@ -117,7 +148,7 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
   // the swim field treats caves as solid boxes and rocks as bounding boxes, which would hide every gap: the places are found against the
   // hard shapes below, and only the glass, floor and water line are read from a field built without any items
   const env = buildSwimField({ ...S, items: [] }, T);
-  const solids: Solid[] = [], hollows: Hollow[] = [], plants: Plant[] = [], perm: Permeable[] = [];
+  const solids: Solid[] = [], hollows: Hollow[] = [], plants: Plant[] = [], perm: Permeable[] = [], leafy: { it: Item; base: number; h: number; c: number; s: number }[] = [];
   const itemById = new Map<number, Item>();
 
   // ---- 1. exact local shapes of every hard piece, hollows, plants --------------------------------------------------------
@@ -129,6 +160,7 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
     const [l, h, w] = itemDims(it);
     if (it.kind === 'plant' || it.kind === 'artificial') {
       if (isFloat(it.variant) || (it.kind === 'plant' && isCarpet(it.variant))) continue;
+      if (it.kind === 'plant' && LEAFY.has(it.variant) && h >= 60 && !it.pitch && !it.tilt) leafy.push({ it, base, h: Math.min(it.size, Math.floor(T.H - base - 15)), c: f.c, s: f.s });
       if (h >= 40) plants.push({ item: it.id, x: it.x, z: -it.depth, r: Math.max(3, Math.max(l, w) / 2 * 0.5), y0: base, y1: base + h });
       continue;
     }
@@ -415,6 +447,20 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
     const c: V3 = pv.cyl ? [pv.cyl.x, pv.cyl.y0 + 0.4 * (pv.cyl.y1 - pv.cyl.y0), pv.cyl.z] : [(pv.min[0] + pv.max[0]) / 2, (pv.min[1] + pv.max[1]) / 2, (pv.min[2] + pv.max[2]) / 2];
     const vol = pv.cyl ? Math.PI * pv.cyl.r ** 2 * (pv.cyl.y1 - pv.cyl.y0) : (pv.max[0] - pv.min[0]) * (pv.max[1] - pv.min[1]) * (pv.max[2] - pv.min[2]);
     add(pv.kind === 'root' ? 'root-mass' : 'stem-thicket', c, [0, 1, 0], Math.min(1, pv.density + 0.1), Math.max(1, Math.min(8, Math.round(vol / 60000))), pv.item);
+  }
+
+  // leaf perches (S2): the flat patches of the real leaf sheets of anubias / sword / crypt (leafPatches), each a spot a fish can lie on. The leaf is not a hard piece (a fish
+  // rests on it by its own height), so a patch needs open water above it and no rock or wood within 20 mm.
+  const leafTaken: V3[] = [];
+  for (const lf of leafy) {
+    let kept = 0;
+    for (const q of leafPatches(lf.it, lf.h)) {
+      if (kept >= LEAF_MAX) break;
+      const p: V3 = [lf.it.x + q.p[0] * lf.c + q.p[2] * lf.s, lf.base + q.p[1], -(lf.it.depth + q.p[0] * lf.s - q.p[2] * lf.c)];
+      if (p[1] > field.waterTop - 40 || hardDist(p[0], p[1], p[2]) < 20 || leafTaken.some(o => Math.hypot(o[0] - p[0], o[1] - p[1], o[2] - p[2]) < 45)) continue;
+      leafTaken.push(p); kept++;
+      add('perch', p, [0, 1, 0], 0.3, 1, lf.it.id);
+    }
   }
 
   mark('roots');
