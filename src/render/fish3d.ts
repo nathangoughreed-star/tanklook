@@ -479,14 +479,14 @@ const FLEX_VERT = `if (uSwim.y > 0.0 && aFin.x > 0.0) {
   transformed += normal * (aFin.y * aFin.x * (flRest + flBeat));
 }
 // R239: pelvic fins (aFin.x < 0 = minus the distance from the root): a small constant out-of-plane flutter, looser hovering; their rest pose is unchanged
-if (uSwim.y > 0.0 && aFin.x < 0.0) {
+if (uSwim.y > 0.0 && aFin.x < 0.0 && uFnMo > 0.5) {
   float pdD = -aFin.x, pdP = dot(uSwO, vec2(0.0173, 0.0291)) + aFin.y * 0.9;
   transformed += normal * (pdD * pdD * 0.9 * mix(1.0, 0.5, clamp(uCalm, 0.0, 1.0)) * (sin(uSwim.x * 5.2 + pdP - pdD * 9.0) + 0.5 * sin(uSwim.x * 2.1 + pdP * 1.7)));
 }`;
 function flexPatch(sh: THREE.WebGLProgramParametersWithUniforms) {
-  Object.assign(sh.uniforms, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold });
+  Object.assign(sh.uniforms, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold, uFnMo: SWIM.uFnMo });
   // the fins follow the body's shape too (swim.ts swimRig; R208): their vertices are in the body frame (rigParts), aRig marks them
-  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT;' + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN)
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT, uFnMo;' + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN)
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (uSwim.y > 0.0 && aRig > 0.5) { vec3 flRg = swimRig(0.5 - transformed.x); transformed.z += flRg.x; transformed.y += flRg.y; transformed.x += flRg.z; }\n' + FLEX_VERT);
 }
 

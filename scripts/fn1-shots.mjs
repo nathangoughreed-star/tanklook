@@ -24,10 +24,11 @@ const logs=[]; const s = (m, p) => send(m, p, sessionId); await s('Page.enable')
 await s('Emulation.setDeviceMetricsOverride', { width: 1100, height: 760, deviceScaleFactor: 1, mobile: false });
 const ev = async (expression) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, timeout: 120000 }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value; };
 try {
-  await s('Page.navigate', { url: `http://localhost:${PORT}/?photoart` });
+  await s('Page.navigate', { url: `http://localhost:${PORT}/${opt('q', '?photoart')}` });
   for (let i = 0; i < 300; i++) { if (await ev('!!window.__gb && __gb.viewer.renderer.info.render.calls > 0').catch(() => false)) break; await sleep(300); }
   await sleep(2000);
   for (let i = 0; i < 6; i++) { await ev("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); 1"); await sleep(400); }
+  if (opt('q', '')) { await sleep(6000); const url = await ev(`(async () => { const v = __gb.viewer, c = v.renderer.domElement; for (let i = 0; i < 4; i++) { v.dirty = true; v.draw(); await new Promise(r => setTimeout(r, 200)); } v.dirty = true; v.draw(); return c.toDataURL('image/png'); })()`); writeFileSync(join(OUT, TAG + '.png'), Buffer.from(url.split(',')[1], 'base64')); console.log('scene shot'); throw new Error('done'); }
   for (const sp of SP) {
     const tl = TL[sp] ?? 100;
     await ev(`(() => { const gb = __gb, v = gb.viewer; v.swim = true; v.sway = false; if (v.__scan) v.scanMovers = v.__scan; 

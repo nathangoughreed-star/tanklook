@@ -590,7 +590,7 @@ export const FISH_CAP = { value: 1 };
 if (import.meta.env?.DEV && typeof window !== 'undefined') (window as unknown as { __fishCap: unknown }).__fishCap = FISH_CAP;
 /** R239 step 3 (Nathan 2026-12-01: "model them as actual spines with webbing"): thin dark ray lines with a lighter, thinner-looking web between them on a median fin (no geometry, no new texture; faded out where the rays are finer than a pixel). */
 const FIN_RAYS = `#ifdef USE_MAP
-if (vFinR > 0.02) { float frPh = vMapUv.x * 280.0, frA = smoothstep(0.02, 0.06, vFinR) * (1.0 - smoothstep(1.0, 2.2, fwidth(frPh))), frR = pow(0.5 + 0.5 * cos(frPh), 3.0);
+if (vFinR > 0.02 && uFnRay > 0.5) { float frPh = vMapUv.x * 280.0, frA = smoothstep(0.02, 0.06, vFinR) * (1.0 - smoothstep(1.0, 2.2, fwidth(frPh))), frR = pow(0.5 + 0.5 * cos(frPh), 3.0);
   outgoingLight *= 1.0 - 0.17 * frA * frR; outgoingLight *= 1.0 + 0.07 * frA * (1.0 - frR) * smoothstep(0.03, 0.2, vFinR); }
 #endif
 `;
@@ -603,7 +603,7 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
   if (this.userData.swim) { // swim in place (lane FX1, swim.ts): the card and the solid body of a fish that swims move as one; before vAqP reads the position
     Object.assign(shader.uniforms, SWIM);
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying float vFinR;\n' + SWIM_DECL).replace('#include <begin_vertex>', '#include <begin_vertex>\nvFinR = aFinH;\n' + SWIM_VERT);
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFinR;\n'); // R239 step 3: FIN_RAYS reads it
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFinR; uniform float uFnRay;\n'); // R239 step 3: FIN_RAYS reads it
   }
   // hardscape relief (lane HS): a solid's lighting reads aqNn, the normal bent by the grit height field (items.ts gritN)
   const relief = this.userData.solid && shader.fragmentShader.includes('gritK()');
