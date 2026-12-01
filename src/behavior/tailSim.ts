@@ -519,6 +519,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // R254: pose.thrust (shader uThrust) 0..1, smoothed: gliding ~0 (tail only), fast swimming 0.5-0.7, burst / dart 1
     if (dt > 0) { const tt = a.mode !== 'go' ? 0 : a.dart > 0 ? 1 : Math.max(0.7 * strong, 0.9 * kick); a.thr += (tt - a.thr) * Math.min(1, dt * 8); }
     P.thrust = a.thr;
+    if (a.sp.finAmp != null || a.sp.pelvicAmp != null) { const Q = P as unknown as { finAmp?: number; pelvicAmp?: number }; if (a.sp.finAmp != null) Q.finAmp = a.sp.finAmp; if (a.sp.pelvicAmp != null) Q.pelvicAmp = a.sp.pelvicAmp; } // R257: per-species fin scales (angel 0.75 / 0.5)
     // R254 (FN2: pose.dorsalFold is an ABSOLUTE override, 0 erect .. 1 folded; ABSENT = the renderer's per-species rest default, so a calm cichlid stays folded and a calm angel / betta erect).
     // Set only when the activity overrides it: erect (0) in a display / threat and in a startle freeze with no cover; folded (1) in a dart, hiding at a cover place, and squeezing into / through a cave, stems or roots
     // (ramped with the squeeze); half (0.5) when swimming fast for a fin-up species (hoverer). An angelfish (glider) folds only in a startle dart or hiding. The renderer eases it (fold 0.25 s, erect 0.4 s).

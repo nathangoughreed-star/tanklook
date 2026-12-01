@@ -709,6 +709,8 @@
   "angel": {
     "zone": "water",
     "gait": "glider",
+    "finAmp": 0.75,
+    "pelvicAmp": 0.5,
     "belly": 0.2,
     "rest": [
       12,
