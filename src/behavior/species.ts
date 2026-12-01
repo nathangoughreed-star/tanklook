@@ -11,6 +11,7 @@ export interface BhSpecies {
   places: [string, number, string][];
   mind: MindSpec;
   /** R244 */ gait: GaitName;
+  /** R257: fin flutter scale (median fins, caudal, pectoral) and pelvic streamer scale, default 1; the renderer multiplies them in (pose.finAmp / pose.pelvicAmp) */ finAmp?: number; pelvicAmp?: number;
   /** R244: startle sensitivity (the gait's, with the species file's overrides): radius share, chance multiplier, dart seconds, dart turn multiplier */
   startle: Gait['startle'];
 }

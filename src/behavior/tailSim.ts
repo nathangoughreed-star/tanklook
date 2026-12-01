@@ -27,7 +27,7 @@ export const frightLog = { tap: {} as Record<string, number>, spread: {} as Reco
 export const jitterLog = { nearT: 0, flips: 0 };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
-  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
   dir: Directive | null; push: number; boost: number; dirOn?: boolean; ovT?: number; dp: DispPlayer;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
@@ -244,7 +244,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: sp.mind.group.kind === 'pile' || sp.mind.group.kind === 'knot' };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, bite: newBite(rnd, spec.len), settle: 0, thrust: 0, pkOff: [0, 0, 0], siftYaw: h.yaw, dipL: 0, lastPitch: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, bite: newBite(rnd, spec.len), settle: 0, thrust: 0, thr: 0, pkOff: [0, 0, 0], siftYaw: h.yaw, dipL: 0, lastPitch: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
       x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
     // an owned home: a male claims the nearest free cave mouth or overhang for good
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
@@ -489,6 +489,15 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.act = a.dart > 0 ? ACT.startled : G.act !== 'rest' ? actFor(G, true) : c.phase === 'pause' ? ACT.hover : ACT.swim;
   }
 
+  /** R254: 0..1 how far the fish is squeezing into or through cover right now: inside a cave, in stems / roots (by density), or heading in to a cover place the last body length or so. */
+  function squeezeOf(a: Agent): number {
+    let s = 0;
+    if (map.hollowAt(a.x, a.y, a.z)) s = 1;
+    const pm = map.permeableAt(a.x, a.y, a.z); if (pm) s = Math.max(s, 0.6 + 0.4 * Math.min(1, pm.density));
+    if (a.mode === 'go' && a.goal.place && COVER_TAGS.includes(a.goal.place.tag)) { const q = a.goal.place, d = Math.hypot(q.p[0] - a.x, q.p[1] - a.y, q.p[2] - a.z); s = Math.max(s, 1 - Math.min(1, d / (1.2 * a.spec.len))); }
+    return s;
+  }
+
   function write(a: Agent, i: number, dt = 0) {
     const P = poses[i], c = a.clock.out, dr = a.dir;
     P.x = a.x; P.y = a.y; P.z = a.z;
@@ -507,6 +516,24 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // `und` is the shader's whole-body travelling wave (swim.ts swimRig, head to tail); its strength is the thrust here.
     if (dt > 0) { const tgt = a.mode === 'go' ? Math.max(strong * strong, a.dart > 0 ? 0.55 + 0.45 * kick : 0) : 0; a.thrust += (tgt - a.thrust) * Math.min(1, dt * 8); }
     P.und = a.thrust * 0.95;
+    // R254: pose.thrust (shader uThrust) 0..1, smoothed: gliding ~0 (tail only), fast swimming 0.5-0.7, burst / dart 1
+    if (dt > 0) { const tt = a.mode !== 'go' ? 0 : a.dart > 0 ? 1 : Math.max(0.7 * strong, 0.9 * kick); a.thr += (tt - a.thr) * Math.min(1, dt * 8); }
+    P.thrust = a.thr;
+    if (a.sp.finAmp != null || a.sp.pelvicAmp != null) { const Q = P as unknown as { finAmp?: number; pelvicAmp?: number }; if (a.sp.finAmp != null) Q.finAmp = a.sp.finAmp; if (a.sp.pelvicAmp != null) Q.pelvicAmp = a.sp.pelvicAmp; } // R257: per-species fin scales (angel 0.75 / 0.5)
+    // R254 (FN2: pose.dorsalFold is an ABSOLUTE override, 0 erect .. 1 folded; ABSENT = the renderer's per-species rest default, so a calm cichlid stays folded and a calm angel / betta erect).
+    // Set only when the activity overrides it: erect (0) in a display / threat and in a startle freeze with no cover; folded (1) in a dart, hiding at a cover place, and squeezing into / through a cave, stems or roots
+    // (ramped with the squeeze); half (0.5) when swimming fast for a fin-up species (hoverer). An angelfish (glider) folds only in a startle dart or hiding. The renderer eases it (fold 0.25 s, erect 0.4 s).
+    {
+      const G = a.goal, hid = G.act === 'hide', glider = a.sp.gait === 'glider', sq = glider ? 0 : squeezeOf(a);
+      let df: number | undefined;
+      if (dr && dr.disp > 0) df = 0;
+      else if (a.dart > 0) df = 1;
+      else if (hid && a.mode === 'rest') df = G.place ? 1 : 0;
+      else if (sq > 0.05) df = sq;
+      else if (hid) df = 0.5;
+      else if (!glider && a.sp.gait === 'hoverer' && a.thr > 0.5) df = 0.5;
+      P.dorsalFold = df;
+    }
     // body bend: into a turn (head leads, tail follows on the inside of the arc, from the yaw rate), a stroke-by-stroke S during a burst, and a lazy
     // sway while hovering; smoothed so it flows. Larger fish bend less in proportion.
     if (dt > 0) {
