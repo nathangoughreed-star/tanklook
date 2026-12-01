@@ -1,14 +1,16 @@
 """Gear sale prices from five specialist stores (lane GD, 2026-10-20). No model calls: plain HTTP reads, run by hand.
 
-    python scripts/gear-deals.py            # writes src/data/gear-deals.json, prints a summary
+    python scripts/gear-deals.py            # writes src/data/gear-deals.json (sales only) AND research/price-sweep/<today>/gear.json
+                                            # (every in-stock gear variant, on sale or not: the price history's source), prints a summary
     python scripts/gear-deals.py --dry      # summary only
+    python scripts/gear-deals.py --out DIR  # put gear.json in DIR instead of research/price-sweep/<today>
 
 Sources (research/gear-deal-sources.md):
   Shopify `/products.json` (price vs compare_at_price): Buce Plant, Aqua Forest Aquarium, Aquarium Co-Op, CO2Art US.
   Bulk Reef Supply (Magento; Marine Depot redirects there): product pages picked from its sitemap by slug, sale = the
   page's embedded `special_price` below `regular_price`.
-Only gear the demand engine prices is kept (slots light, filter, heater, skimmer, co2), only variants in stock and at least
-5 % off. Sizes are read from the names (light length or the tank length it is for, heater watts, rated gallons); a row
+Only gear the demand engine prices is kept (slots light, filter, heater, skimmer, co2), only variants in stock. gear-deals.json
+keeps those at least 5 % off; gear.json (R230 price history, saved by date, never overwritten by a later week) keeps them all. Sizes are read from the names (light length or the tank length it is for, heater watts, rated gallons); a row
 without a size still lands in the file, but the app only offers sized rows (co2 needs none). Polite: 2 s between Shopify
 pages, 1 s between BRS pages; a refusal (403/429/503) stops that store, never retried around.
 """
@@ -17,7 +19,8 @@ from datetime import date
 from pathlib import Path
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'
-OUT = Path(__file__).resolve().parent.parent / 'src' / 'data' / 'gear-deals.json'
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'src' / 'data' / 'gear-deals.json'
 SHOPIFY = [('Buce Plant', 'buceplant.com'), ('Aqua Forest Aquarium', 'aquaforestaquarium.com'),
            ('Aquarium Co-Op', 'aquariumcoop.com'), ('CO2Art', 'co2art.us')]
 MIN_OFF = 0.05
@@ -82,6 +85,10 @@ def sizes(text: str, slot: str) -> dict:
     return out
 
 
+def on_sale(r: dict) -> bool:
+    return r['price']['regularUsd'] > 0 and r['price']['usd'] <= r['price']['regularUsd'] * (1 - MIN_OFF)
+
+
 def get(url: str) -> bytes:
     return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=30).read()
 
@@ -102,17 +109,17 @@ def shopify(store: str, host: str, today: str, log: list) -> list:
                 continue
             for v in p['variants']:
                 was, now = float(v.get('compare_at_price') or 0), float(v['price'])
-                if not v.get('available') or was <= 0 or now > was * (1 - MIN_OFF):
+                if not v.get('available'):
                     continue
                 name = p['title'] + ('' if v['title'] == 'Default Title' else f" ({v['title']})")
                 salt = bool(re.search(REEF, name.lower()))
                 rows.append({'id': f"{host.split('.')[0]}-{p['handle']}-{v['id']}"[:120], 'store': store, 'slot': s,
                              'salt': salt, 'title': html.unescape(name), **sizes(name, s),
-                             'price': {'usd': now, 'regularUsd': was},
+                             'price': {'usd': now, 'regularUsd': max(was, now)},
                              'url': f"https://{host}/products/{p['handle']}?variant={v['id']}", 'asOf': today})
         page += 1
         time.sleep(2)
-    log.append(f'{store}: {n} products read, {len(rows)} gear variants on sale')
+    log.append(f'{store}: {n} products read, {len(rows)} gear variants in stock, {sum(on_sale(r) for r in rows)} on sale')
     return rows
 
 
@@ -140,10 +147,11 @@ def brs(today: str, log: list) -> list:
         sp = re.search(r'"special_price":"?([0-9.]+)', h)
         rg = re.search(r'"regular_price":"?<span class=\\"price\\">\$([0-9,.]+)', h)
         stock = 'InStock' in h or '"is_salable":true' in h or 'Add to Cart' in h
-        if not (sp and rg and stock):
+        if not (rg and stock):
             continue
-        now, was = float(sp.group(1)), float(rg.group(1).replace(',', ''))
-        if was <= 0 or now > was * (1 - MIN_OFF):
+        was = float(rg.group(1).replace(',', ''))
+        now = float(sp.group(1)) if sp else was
+        if was <= 0:
             continue
         t = re.search(r'<meta property="og:title" content="([^"]*)"', h)
         d = re.search(r'<meta name="description" content="([^"]*)"', h)
@@ -151,8 +159,8 @@ def brs(today: str, log: list) -> list:
         fresh = re.search(r'freshwater|planted', name.lower())
         rows.append({'id': 'brs-' + u.rsplit('/', 1)[-1][:-5][:100], 'store': 'Bulk Reef Supply', 'slot': s, 'salt': not fresh,
                      'title': name, **sizes(name + ' ' + html.unescape(d.group(1) if d else ''), s),
-                     'price': {'usd': now, 'regularUsd': was}, 'url': u, 'asOf': today})
-    log.append(f'Bulk Reef Supply: {len(picks)} gear pages read, {len(rows)} on sale')
+                     'price': {'usd': now, 'regularUsd': max(was, now)}, 'url': u, 'asOf': today})
+    log.append(f'Bulk Reef Supply: {len(picks)} gear pages read, {len(rows)} in stock, {sum(on_sale(r) for r in rows)} on sale')
     return rows
 
 
@@ -163,12 +171,19 @@ def main():
     rows += brs(today, log)
     for line in log:
         print(line)
+    every, rows = rows, [r for r in rows if on_sale(r)]  # gear.json takes every row, gear-deals.json only the sales
     by = {}
     for r in rows:
         k = r['slot'] + (' sized' if any(x in r for x in ('fitMm', 'watts', 'galMax')) or r['slot'] == 'co2' else ' unsized')
         by[k] = by.get(k, 0) + 1
     print('rows', len(rows), dict(sorted(by.items())))
     if '--dry' not in sys.argv:
+        out = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else ROOT / 'research' / 'price-sweep' / today
+        out.mkdir(parents=True, exist_ok=True)
+        (out / 'gear.json').write_text(json.dumps({'date': today, 'rows': [
+            {'id': r['id'], 'store': r['store'], 'slot': r['slot'], 'title': r['title'], 'usd': r['price']['usd'],
+             'regularUsd': r['price']['regularUsd'], 'url': r['url']} for r in every]}, separators=(',', ':'), ensure_ascii=False) + chr(10), encoding='utf-8')
+        print('wrote', out / 'gear.json', len(every), 'rows')
         OUT.write_text(json.dumps({'asOf': today, 'note': 'Gear on sale at five specialist stores, read by scripts/gear-deals.py '
                                    '(lane GD). price.usd = sale price, regularUsd = the store\'s own was-price. Rerun before a release.',
                                    'rows': rows}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
