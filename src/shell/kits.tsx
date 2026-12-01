@@ -5,6 +5,7 @@
 import { useState } from 'preact/hooks';
 import type { Files } from './files';
 import { examplesInScope } from '../examples';
+import { PriceHistory } from './priceHistory';
 import { pic, picUrl } from '../ui/featuredDeals';
 import { KIT_TAB_LABEL, photoSrc, SORTS, SORT_LABEL, cardOf, defaultSort, entriesFor, itemCardOf, itemsFor, kitsModel, type ItemEntry, type KitTab, type KitsModel } from './logic/kits';
 import type { DealSort, DealEntry } from '../ui/startEntries';
@@ -44,6 +45,7 @@ function DealCardView({ e, files }: { e: DealEntry; files: Files }) {
       <span class="m dealstore">{c.store} · {c.gal} gal · checked {c.checked}{c.ends ? ` · sale ends ${c.ends}` : ''}</span>
       <span class="dealprice"><b>{c.price}</b>{c.was ? <> <s>{c.was}</s></> : null}{c.off ? <> <b class="off">{c.off}% off</b></> : null}</span>
       {c.saved ? <span class="dealsave">Saves {c.saved}{c.savedPct ? ` (${c.savedPct})` : ''} vs the parts</span> : <span class="m">{c.savingLine}</span>}
+      <PriceHistory url={c.url} />
       <BoxList comes={c.comes} no={c.notIncluded} />
       {c.guessed.length ? <span class="m"><i>Guessed: {c.guessed.join('; ')}</i></span> : null}
       <span class="acts"><button type="button" class="btn primary sm" onClick={() => void files.startDeal(e.deal, e.scene)}>Start from this</button>
@@ -65,6 +67,7 @@ function ItemCardView({ e }: { e: ItemEntry }) {
       <span class="m dealstore">{c.store} · {c.kind}{c.size ? ` · ${c.size}` : ''} · checked {c.checked}{c.ends ? ` · sale ends ${c.ends}` : ''}</span>
       <span class="dealprice"><b>{c.price}</b> <s>{c.was}</s> <b class="off">{c.off}% off</b></span>
       <span class="dealsave">Saves {c.saved}</span>
+      <PriceHistory url={c.url} />
       <span class="acts"><a class="btn ghost sm" href={c.url} target="_blank" rel="noopener" title="Opens the retailer's page in a new tab (not a sponsored link)">See it at {c.store} ↗</a></span>
     </div>
   );
