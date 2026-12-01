@@ -82,7 +82,7 @@ export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMe
   }
   const warnings = [
     ...(st.compat ? [{ tone: st.compat.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: st.compat.text }] : []),
-    ...st.mins.map(w => ({ tone: w.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: w.text })),
+    ...st.mins.map(w => ({ tone: w.level === 'over' && !w.soft ? 'bad' as Tone : 'warn' as Tone, text: w.text })),
   ];
   const sc = (() => { try { const sp = standOf(S); return sp ? standCheck(sp, filledLb(S), volume(S.tank).gallons) : undefined; } catch { return undefined; } })();
   if (sc) warnings.push({ tone: sc.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: sc.text });
