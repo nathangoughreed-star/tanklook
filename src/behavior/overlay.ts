@@ -9,7 +9,7 @@ import { PLACE_TAGS, buildAffordance, type AffordanceMap, type PlaceTag } from '
 
 export const TAG_COLOUR: Record<PlaceTag, string> = {
   'cave-in': '#e0283c', 'cave-mouth': '#ff8c00', overhang: '#a030d8', crevice: '#0a64d2', 'root-mass': '#7a4a1e',
-  'open-sand': '#d4a820', 'open-gravel': '#9a8a50', glass: '#20b0b0', 'stem-thicket': '#2a9a2a', surface: '#7ab4f0',
+  'open-sand': '#d4a820', 'open-gravel': '#9a8a50', glass: '#20b0b0', 'stem-thicket': '#2a9a2a', surface: '#7ab4f0', perch: '#f2e600',
 };
 const NAME = 'bh-places';
 
