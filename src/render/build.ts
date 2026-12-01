@@ -1775,7 +1775,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
       const q0 = new THREE.Quaternion().setFromEuler(new THREE.Euler(e.x, e.y, 0, 'YXZ')), u = new THREE.Vector3(1, 0, 0).applyQuaternion(q0), v = new THREE.Vector3(0, 1, 0).applyQuaternion(q0);
       spec.plane = { u: [u.x, u.y, u.z], v: [v.x, v.y, v.z] }; spec.home.yaw = e.z * R2D; spec.home.pitch = 0; spec.home.roll = 0;
     }
-    m.userData.crawl = { spec, world: { S, T, rise } } as CrawlData; m.userData.swimmer = true; void speciesId;
+    m.userData.crawl = { spec, world: { S, T, rise }, sid: speciesId, sex: f.sex } as CrawlData; m.userData.swimmer = true;
   };
   // a clinger (otocinclus, bristlenose, hillstream): the sim keeps it stuck belly-down to the ground or a flat pane, from the spot it was placed at
   const markCling = (m: THREE.Mesh, f: Fish, w: number, sp: Species, glass: boolean) => {
