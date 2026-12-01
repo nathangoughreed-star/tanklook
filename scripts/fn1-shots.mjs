@@ -16,11 +16,11 @@ const portFile = join(profile, 'DevToolsActivePort'); for (let i = 0; i < 200 &&
 const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
 const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`); await new Promise((a, b) => { ws.onopen = a; ws.onerror = b; });
 let id = 0; const pend = new Map();
-ws.onmessage = e => { const m = JSON.parse(e.data); const p = m.id && pend.get(m.id); if (p) { pend.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); } };
+ws.onmessage = e => { const m = JSON.parse(e.data); if (m.method === 'Runtime.consoleAPICalled' && opt('logs','')) console.log('console:', m.params.args.map(a => a.value ?? a.description).join(' ')); const p = m.id && pend.get(m.id); if (p) { pend.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); } };
 const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const i = ++id; pend.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
 const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
 const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
-const s = (m, p) => send(m, p, sessionId); await s('Page.enable'); await s('Runtime.enable');
+const logs=[]; const s = (m, p) => send(m, p, sessionId); await s('Page.enable'); await s('Runtime.enable');
 await s('Emulation.setDeviceMetricsOverride', { width: 1100, height: 760, deviceScaleFactor: 1, mobile: false });
 const ev = async (expression) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, timeout: 120000 }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value; };
 try {
@@ -42,6 +42,7 @@ try {
         v.swayAt = 0; v.swayT = ${T} * 1000; v.roamT = v.swayT; v.dirty = true; v.draw(); return c.toDataURL('image/png'); })()`);
       writeFileSync(join(OUT, `${sp}-${TAG}-t${T}.png`), Buffer.from(url.split(',')[1], 'base64'));
     }
+    if (opt('probe', '')) console.log(await ev(`(() => { let n = 0, mx = 0, tri = 0, fh = 0, ft = 0; window.__d = []; __gb.viewer.vps.forEach(vp => vp.scene && vp.scene.traverse(o => { if (o.geometry && o.geometry.attributes.aFinH) { fh++; let hm = 0; const q = o.geometry.attributes.aFinH; for (let i = 0; i < q.count; i++) hm = Math.max(hm, q.getX(i)); window.__d.push([q.count, hm, !!o.geometry.index]); } if (o.geometry && o.geometry.attributes.aFinZ) { n++; const a = o.geometry.attributes.aFinZ; for (let i = 0; i < a.count; i++) mx = Math.max(mx, a.getX(i)); tri += o.geometry.index.count / 3; } })); return JSON.stringify({ fh, d: window.__d, layers: n, maxZ: mx, tri }); })()`));
     console.log('shot', sp);
   }
 } catch (e) { console.log("ERR", e.message); } finally { proc.kill(); process.exit(0); }

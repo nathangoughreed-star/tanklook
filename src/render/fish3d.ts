@@ -1179,6 +1179,32 @@ export function cardFinHeights(art: string, g: THREE.BufferGeometry, w: number) 
 }
 
 /**
+ * R239 step 2 (Nathan 2026-12-01: "general thickness / fleshiness to the fins"): the dorsal and anal fins of a swimming fish get a second layer, like the pectorals. A
+ * copy of the card's fin triangles (those with a vertex above the back / below the belly, `aFinH`) shares the card's vertex data and is pushed to one side by `aFinZ`
+ * (card widths): thickest at the root, tapering to a thin edge, and thicker along the front, spiny part of the fin (the leading edge). The body is not copied: no solid fins.
+ */
+export function cardFinLayer(g: THREE.BufferGeometry): THREE.BufferGeometry | null {
+  const pos = g.attributes.position, hh = g.attributes.aFinH, ix = g.index;
+  if (!hh || !ix) return null;
+  const hmax = [0, 0], umin = [1e9, 1e9], umax = [-1e9, -1e9];
+  for (let i = 0; i < pos.count; i++) if (hh.getX(i) > 0) { const k = pos.getY(i) >= 0 ? 0 : 1; hmax[k] = Math.max(hmax[k], hh.getX(i)); umin[k] = Math.min(umin[k], pos.getX(i)); umax[k] = Math.max(umax[k], pos.getX(i)); }
+  const z = new Float32Array(pos.count), keep: number[] = [];
+  for (let i = 0; i < pos.count; i++) {
+    const k = pos.getY(i) >= 0 ? 0 : 1, h = hh.getX(i); if (h <= 0 || hmax[k] <= 0) continue;
+    const taper = (1 - Math.min(1, h / hmax[k])) ** 1.5, front = smooth(umin[k] + 0.45 * (umax[k] - umin[k]), umin[k] + 0.9 * (umax[k] - umin[k]), pos.getX(i));
+    z[i] = 0.012 * (taper * (0.7 + 0.8 * front) + 0.3 * front * smooth(0.6, 1, h / hmax[k])) * (k ? 1 : 1);
+  }
+  const a = ix.array;
+  for (let t = 0; t < a.length; t += 3) if (hh.getX(a[t]) > 0 || hh.getX(a[t + 1]) > 0 || hh.getX(a[t + 2]) > 0) keep.push(a[t], a[t + 1], a[t + 2]);
+  if (!keep.length) return null;
+  const l = new THREE.BufferGeometry();
+  for (const n of Object.keys(g.attributes)) l.setAttribute(n, g.attributes[n]);
+  l.setAttribute('aFinZ', new THREE.BufferAttribute(z, 1)); l.setIndex(keep);
+  l.boundingSphere = g.boundingSphere; l.boundingBox = g.boundingBox;
+  return l;
+}
+
+/**
  * How far (card widths) a card point behind the peduncle lies outside the caudal fin (photo fish); negative inside. Per side
  * (above / below the axis at v 0) the fin is the larger of: the measured outline `tailOutline` (stations rear first, [u, top,
  * bottom]; the larger of the two stations around u, so a forked lobe's tip between stations stays inside; -1 where a dorsal /

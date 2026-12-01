@@ -23,13 +23,14 @@ export const SWIM_RIG_FN = `vec3 swimRig(float t) {
   dz += uBend * pow(max(t, 0.0), 1.7) * smoothstep(0.0, 0.25, t);
   return vec3(dz, -uDip * pow(max(1.0 - t, 0.0), 2.2), dx);
 }`;
-export const SWIM_DECL = 'attribute float aSwL; attribute float aFinH; attribute float aRig; uniform vec2 uSwim; uniform float uCalm, uBreath, uBeatT, uFlare; ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN; // uBreath (FB2): gill-cover / mouth pulse of a fish resting on the bottom, 0..1
+export const SWIM_DECL = 'attribute float aSwL; attribute float aFinH; attribute float aFinZ; attribute float aRig; uniform vec2 uSwim; uniform float uCalm, uBreath, uBeatT, uFlare; ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN; // uBreath (FB2): gill-cover / mouth pulse of a fish resting on the bottom, 0..1
 
 /** Tail-beat peak (fraction of body length) at the tail tip; a head at rest, growing toward the tail. */
 export const SWIM_AMP = 0.055;
 
 /** Moves `transformed` (the vertex in local space); put it right after begin_vertex, before anything reads the position. */
-export const SWIM_VERT = `if (uSwim.y > 0.0 && aSwL > 0.0) {
+export const SWIM_VERT = `transformed.z += aFinZ * aSwL; // R239 step 2: the second layer of the dorsal / anal fin (fish3d cardFinLayer; 0 elsewhere)
+if (uSwim.y > 0.0 && aSwL > 0.0) {
   float swLen = max(aSwL, length(modelMatrix[0].xyz));
   float swS = 1.0 - uv.x;
   float swHz = clamp(2.6 * pow(60.0 / swLen, 0.35), 1.1, 3.4);
@@ -55,7 +56,7 @@ export const SWIM_VERT = `if (uSwim.y > 0.0 && aSwL > 0.0) {
   // R239 (Nathan 2026-12-01: "fins are constantly moving like a jet fighter's rudder and ailerons, even if slightly"): dorsal and anal fins never lie in plane. A slow cupping curve
   // (the free tip leads, the root holds), a ray-wise travelling ripple and a quicker small flutter, all out of plane, always on; looser hovering (uCalm 0), stiffer cruising (1)
   float fnW = smoothstep(0.0, 0.12, aFinH), fnH = aFinH * aSwL, fnL = mix(1.0, 0.55, clamp(uCalm, 0.0, 1.0)), fnT = uSwim.x;
-  transformed.z += uSwim.y * fnW * fnL * fnH * (0.34 * sin(6.2832 * 0.23 * fnT + swPh * 3.7) + 0.14 * sin(6.2832 * 0.9 * fnT + swPh * 1.9 + 17.0 * uv.x) + 0.07 * sin(6.2832 * 2.3 * fnT + swPh * 6.3 + 33.0 * uv.x));
+  transformed.z += uSwim.y * fnW * fnL * fnH * (0.12 + 0.34 * sin(6.2832 * 0.23 * fnT + swPh * 3.7) + 0.14 * sin(6.2832 * 0.9 * fnT + swPh * 1.9 + 17.0 * uv.x) + 0.07 * sin(6.2832 * 2.3 * fnT + swPh * 6.3 + 33.0 * uv.x));
   // the caudal fin's rays ripple up and down the fin (v), strongest at the rear edge
   float fcW = 1.0 - smoothstep(0.02, 0.2, uv.x), fcV = transformed.y / aSwL;
   transformed.z += uSwim.y * fcW * (1.0 - smoothstep(0.0, 0.12, aFinH)) * fnL * aSwL * 0.03 * (sin(6.2832 * 1.3 * fnT + swPh * 2.1 + 24.0 * fcV) + 0.5 * sin(6.2832 * 0.5 * fnT + swPh * 4.7 - 9.0 * fcV));
