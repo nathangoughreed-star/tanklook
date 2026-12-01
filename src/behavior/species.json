@@ -134,12 +134,12 @@
     "places": [
       [
         "perch",
-        4,
+        5,
         "perch"
       ],
       [
         "cave-mouth",
-        2,
+        2.5,
         "hover"
       ],
       [
@@ -150,12 +150,12 @@
     ],
     "mind": {
       "w": {
-        "rest": 1.2,
-        "forage": 0.9,
-        "explore": 1,
-        "follow": 0.5,
-        "hide": 0.8,
-        "home": 1.2
+        "rest": 1.6,
+        "forage": 0.45,
+        "explore": 0.5,
+        "follow": 0.2,
+        "hide": 0.5,
+        "home": 1.6
       },
       "rise": {
         "rest": 0.015,
@@ -189,8 +189,9 @@
           "cave-mouth",
           "overhang"
         ],
-        "range": 9,
-        "pose": "hover"
+        "range": 10,
+        "pose": "hover",
+        "roam": 0.03
       },
       "group": {
         "kind": "loose",
@@ -201,9 +202,11 @@
         "kind": "pick",
         "eat": 0.04,
         "time": [
-          8,
-          20
-        ]
+          5,
+          10
+        ],
+        "other": false,
+        "sand": true
       },
       "display": {
         "rivals": [],
@@ -218,7 +221,7 @@
         "charge": 2.5,
         "speed": 2.2,
         "chase": 3,
-        "cool": 120
+        "cool": 300
       },
       "court": {
         "kind": "lead",
@@ -228,7 +231,26 @@
           3,
           5
         ]
-      }
+      },
+      "hold": {
+        "rest": [
+          35,
+          110
+        ],
+        "home": [
+          6,
+          20
+        ],
+        "explore": [
+          4,
+          10
+        ],
+        "follow": [
+          3,
+          8
+        ]
+      },
+      "spookPerMin": 0.1
     }
   },
   "kribensis": {
@@ -260,12 +282,12 @@
     ],
     "mind": {
       "w": {
-        "rest": 1,
-        "forage": 0.8,
-        "explore": 1,
-        "follow": 1.2,
-        "hide": 0.7,
-        "home": 1.4
+        "rest": 1.2,
+        "forage": 0.5,
+        "explore": 0.45,
+        "follow": 0.5,
+        "hide": 0.5,
+        "home": 1.6
       },
       "rise": {
         "rest": 0.015,
@@ -299,8 +321,9 @@
           "cave-mouth",
           "overhang"
         ],
-        "range": 8,
-        "pose": "hover"
+        "range": 5,
+        "pose": "hover",
+        "roam": 0.08
       },
       "group": {
         "kind": "pair",
@@ -311,9 +334,11 @@
         "kind": "pick",
         "eat": 0.04,
         "time": [
-          8,
-          20
-        ]
+          5,
+          10
+        ],
+        "other": false,
+        "sand": true
       },
       "display": {
         "rivals": [
@@ -350,7 +375,26 @@
           ],
           "speed": 1.6
         }
-      }
+      },
+      "hold": {
+        "rest": [
+          15,
+          45
+        ],
+        "home": [
+          20,
+          60
+        ],
+        "explore": [
+          4,
+          10
+        ],
+        "follow": [
+          3,
+          8
+        ]
+      },
+      "spookPerMin": 0.3
     }
   },
   "kuhli": {
@@ -601,9 +645,9 @@
     "mind": {
       "w": {
         "rest": 1.1,
-        "forage": 0.8,
-        "explore": 1.5,
-        "hide": 0.6,
+        "forage": 0.3,
+        "explore": 0.9,
+        "hide": 0.3,
         "air": 1
       },
       "rise": {
@@ -643,11 +687,23 @@
         "kind": "pick",
         "eat": 0.04,
         "time": [
-          6,
-          16
-        ]
+          4,
+          8
+        ],
+        "other": false,
+        "sand": true
       },
-      "airPerHour": 8
+      "airPerHour": 8,
+      "hold": {
+        "rest": [
+          15,
+          45
+        ],
+        "explore": [
+          4,
+          12
+        ]
+      }
     }
   },
   "angel": {
@@ -679,11 +735,11 @@
     ],
     "mind": {
       "w": {
-        "rest": 1,
-        "forage": 0.6,
-        "explore": 1.1,
-        "follow": 1.2,
-        "hide": 0.7
+        "rest": 0.35,
+        "forage": 0.02,
+        "explore": 1.4,
+        "follow": 0.3,
+        "hide": 0.25
       },
       "rise": {
         "rest": 0.012,
@@ -722,10 +778,22 @@
         "kind": "pick",
         "eat": 0.03,
         "time": [
+          3,
+          6
+        ],
+        "other": false
+      },
+      "hold": {
+        "rest": [
           6,
           16
+        ],
+        "explore": [
+          2,
+          6
         ]
-      }
+      },
+      "spookPerMin": 0.05
     }
   },
   "oto": {
