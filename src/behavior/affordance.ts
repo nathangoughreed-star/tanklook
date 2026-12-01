@@ -43,12 +43,14 @@ export interface Place {
   width?: number;
   /** R212: found by the rock-pile pocket pass (a void between loose rocks), not from a cave item. */
   pocket?: boolean;
+  /** S2c: a leaf perch's own leaf, sampled: world x, y, z and the up-side normal of the sheet's triangles round the patch (6 numbers each), so a body can follow the leaf's curve. */
+  surf?: number[];
 }
 
 /** Something a fish can be INSIDE of: a root mass or a plant thicket. density 0..1; `speed` = the share of its speed a fish keeps in it. */
 export interface Permeable { item: number; kind: 'root' | 'stem'; min: V3; max: V3; cyl?: { x: number; z: number; r: number; y0: number; y1: number }; density: number; speed: number; hidden: boolean }
 
-export interface FoodPatch { id: number; kind: 'graze' | 'sift'; surf: 'glass' | 'wood' | 'rock' | 'sand'; p: V3; n: V3; amount: number; regrowPerS: number }
+export interface FoodPatch { id: number; kind: 'graze' | 'sift' | 'leaf'; surf: 'glass' | 'wood' | 'rock' | 'sand' | 'leaf'; p: V3; n: V3; amount: number; regrowPerS: number }
 
 export interface SandInfo { grain: string; depth: number; buryable: boolean }
 export interface SurfaceHit { dist: number; n: V3; item: number | null; exact: boolean }
@@ -84,6 +86,8 @@ export interface AffordanceMap {
   permeableAt(x: number, y: number, z: number): Permeable | null;
   /** The sand layer under (x, z): its grain, depth and whether a fish can bury in it (sand or mud grain, deep enough). */
   sandAt(x: number, z: number): SandInfo;
+  /** S2c: the height and up normal of a perch leaf under (x, z), the sheet within `win` mm of height y (null off the leaf). */
+  leafAt(x: number, y: number, z: number, win?: number): { y: number; n: V3 } | null;
   claim(p: Place, fish: number, owned?: boolean): boolean;
   release(p: Place, fish: number): void;
   graze(id: number, dt: number, rate: number): number;
@@ -114,11 +118,12 @@ const LEAFY = new Set(['anubias', 'buce', 'crypt', 'sword', 'ozelot']);
 const LEAF_FLAT = 0.82, LEAF_CELL = 22, LEAF_MIN_AREA = 700, LEAF_MAX = 4;
 /** The flat patches of a plant's own leaves, in the plant's frame (mm): the art's leaf sheets are built (plantGeometry, the same call the renderer makes, without the lying-over at the
  *  water), every near-level triangle is binned into 22 mm cells, and the cells with a fish's worth of leaf (700 mm2 and up) are the perches, biggest first. Memoised per plant build. */
-const LEAF_MEMO = new Map<string, { p: V3; area: number; n: V3 }[]>();
-function leafPatches(it: Item, h: number): { p: V3; area: number; n: V3 }[] {
+type LeafPatch = { p: V3; area: number; n: V3; pts: number[] };
+const LEAF_MEMO = new Map<string, LeafPatch[]>();
+function leafPatches(it: Item, h: number): LeafPatch[] {
   const key = `${it.variant}|${it.seed}|${h}|${it.size}|${it.spread ?? ''}|${it.stems ?? ''}|${it.dens ?? ''}|${it.growth ?? ''}`, hit = LEAF_MEMO.get(key);
   if (hit) return hit;
-  let out: { p: V3; area: number; n: V3 }[] = [];
+  let out: LeafPatch[] = [];
   try {
     const type = it.variant as PlantType, g0 = growthOf(type, it.size), geo = plantGeometry(type, it.seed, h, { spread: it.spread, stems: it.stems, dens: it.dens }, it.growth ?? g0, it.growth != null, it.size);
     const pos = geo.attributes.position, idx = geo.index, n = idx ? idx.count : pos.count, tris: number[][] = [], cells = new Map<string, { a: number; x: number; y: number; z: number; nx: number; ny: number; nz: number }>();
@@ -135,12 +140,17 @@ function leafPatches(it: Item, h: number): { p: V3; area: number; n: V3 }[] {
       c.nx += sg * nx / len * area; c.ny += sg * ny / len * area; c.nz += sg * nz / len * area;
       c.a += area; c.x += cx * area; c.y += cy * area; c.z += cz * area;
     }
-    out = [...cells.values()].filter(c => c.a >= LEAF_MIN_AREA).sort((a, b) => b.a - a.a).map(c => { const l = Math.hypot(c.nx, c.ny, c.nz) || 1; return { p: [c.x / c.a, c.y / c.a, c.z / c.a] as V3, area: c.a, n: [c.nx / l, c.ny / l, c.nz / l] as V3 }; });
+    out = [...cells.values()].filter(c => c.a >= LEAF_MIN_AREA).sort((a, b) => b.a - a.a).map(c => { const l = Math.hypot(c.nx, c.ny, c.nz) || 1; return { p: [c.x / c.a, c.y / c.a, c.z / c.a] as V3, area: c.a, n: [c.nx / l, c.ny / l, c.nz / l] as V3, pts: [] as number[] }; });
     // R240: the tilt a fish's whole body meets: the sheet's triangles within 32 mm of the patch and within 9 mm of its plane (the same leaf, not the one above or below), area weighted
     for (const q of out.slice(0, 40)) {
       let wx = 0, wy = 0, wz = 0;
       for (const t of tris) { const dx = t[0] - q.p[0], dy = t[1] - q.p[1], dz = t[2] - q.p[2]; if (dx * dx + dy * dy + dz * dz > 1024 || Math.abs(dx * q.n[0] + dy * q.n[1] + dz * q.n[2]) > 9) continue; wx += t[3] * t[6]; wy += t[4] * t[6]; wz += t[5] * t[6]; }
       const l = Math.hypot(wx, wy, wz); if (l > 1e-6 && wy / l > 0.7) q.n = [wx / l, wy / l, wz / l];
+      // S2c: the leaf round the patch (a body 90 mm long must follow its curve, not one plane): the sheet's near-level triangles within 85 mm across and 34 mm of the plane, nearest 120
+      const near: [number, number[]][] = [];
+      for (const t of tris) { const dx = t[0] - q.p[0], dy = t[1] - q.p[1], dz = t[2] - q.p[2], h2 = dx * dx + dz * dz; if (h2 > 7225 || Math.abs(dx * q.n[0] + dy * q.n[1] + dz * q.n[2]) > 34) continue; near.push([h2, t]); }
+      near.sort((a, b) => a[0] - b[0]);
+      for (const [, t] of near.slice(0, 120)) q.pts.push(t[0], t[1], t[2], t[3], t[4], t[5]);
     }
   } catch { out = []; }
   LEAF_MEMO.set(key, out);
@@ -467,7 +477,9 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
       const p: V3 = [lf.it.x + q.p[0] * lf.c + q.p[2] * lf.s, lf.base + q.p[1], -(lf.it.depth + q.p[0] * lf.s - q.p[2] * lf.c)];
       if (p[1] > field.waterTop - 40 || hardDist(p[0], p[1], p[2]) < 20 || leafTaken.some(o => Math.hypot(o[0] - p[0], o[1] - p[1], o[2] - p[2]) < 45)) continue;
       leafTaken.push(p); kept++;
-      add('perch', p, [q.n[0] * lf.c + q.n[2] * lf.s, q.n[1], -(q.n[0] * lf.s - q.n[2] * lf.c)], 0.3, 1, lf.it.id); // (the leaf's own tilt, in world axes)
+      const surf: number[] = [], P = q.pts; // (the sampled leaf, in world axes too)
+      for (let i = 0; i < P.length; i += 6) surf.push(lf.it.x + P[i] * lf.c + P[i + 2] * lf.s, lf.base + P[i + 1], -(lf.it.depth + P[i] * lf.s - P[i + 2] * lf.c), P[i + 3] * lf.c + P[i + 5] * lf.s, P[i + 4], -(P[i + 3] * lf.s - P[i + 5] * lf.c));
+      add('perch', p, [q.n[0] * lf.c + q.n[2] * lf.s, q.n[1], -(q.n[0] * lf.s - q.n[2] * lf.c)], 0.3, 1, lf.it.id, { surf }); // (the leaf's own tilt, in world axes)
     }
   }
 
@@ -550,8 +562,26 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
     }
   }
   places.filter(p => p.tag === 'open-sand').forEach((p, i) => { if (i % 2 === 0) addFood('sift', 'sand', p.p, p.n); });
+  // S2c: biofilm and algae on the broad leaves (a patch at each leaf perch): the grazers that work leaves (species.json `leaf`) rasp them, slowly (a leaf regrows its film over about 12 min)
+  for (const p of places) if (p.tag === 'perch' && p.surf) { addFood('leaf', 'leaf', p.p, p.n); food[food.length - 1].regrowPerS = 1 / 720; }
 
   mark('food');
+  // S2c: the leaf under (x, z): of the sheet samples within 14 mm across and from `win` mm below y to 4 mm above it, the horizontally nearest picks the leaf (a stack of leaves must not be
+  // averaged), and the samples within 9 mm of its height, distance weighted, give the leaf's height and up normal there; null where there is no leaf
+  const leafAt = (x: number, y: number, z: number, win = 26): { y: number; n: V3 } | null => {
+    let best = 1e9, ny = 0;
+    const hit = (cb: (P: number[], i: number, h2: number) => void) => {
+      for (const pl of places) {
+        const P = pl.surf; if (!P || Math.abs(pl.p[0] - x) > 110 || Math.abs(pl.p[2] - z) > 110) continue;
+        for (let i = 0; i < P.length; i += 6) { const dx = P[i] - x, dz = P[i + 2] - z, h2 = dx * dx + dz * dz, dy = P[i + 1] - y; if (h2 <= 196 && dy <= 4 && dy >= -win) cb(P, i, h2); }
+      }
+    };
+    hit((P, i, h2) => { if (h2 < best) { best = h2; ny = P[i + 1]; } });
+    if (best > 1e8) return null;
+    let sw = 0, sy = 0, sx = 0, sz = 0, sn = 0;
+    hit((P, i, h2) => { if (Math.abs(P[i + 1] - ny) > 9) return; const w = 1 / (h2 + 9); sw += w; sy += P[i + 1] * w; sx += P[i + 3] * w; sn += P[i + 4] * w; sz += P[i + 5] * w; });
+    const l = Math.hypot(sx, sn, sz) || 1; return { y: sy / sw, n: [sx / l, sn / l, sz / l] };
+  };
   // ---- 6. the map ----------------------------------------------------------------------------------------------------------
   const sandAt = (x: number, z: number): SandInfo => {
     const depth = groundHeight(S, T, x, -z);
@@ -560,7 +590,7 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
   return {
     places, solids, hollows, perm, food, field, env, hardNormal: grad, hardDistEx: exactDistEx, hardNormalEx: gradEx, rootItems: new Set(perm.filter(q => q.kind === 'root').map(q => q.item)),
     counts: () => { const o = Object.fromEntries(PLACE_TAGS.map(t => [t, 0])) as Record<PlaceTag, number>; for (const p of places) o[p.tag]++; return o; },
-    find, near, surfaceAt, hardDist, hollowAt, permeableAt, sandAt,
+    find, near, surfaceAt, hardDist, hollowAt, permeableAt, sandAt, leafAt,
     claim: (p, fish, owned = false) => { if (owned) { if (p.owner != null && p.owner !== fish) return false; p.owner = fish; return true; } if (p.users >= p.capacity) return false; p.users++; return true; },
     release: (p, fish) => { if (p.owner === fish) p.owner = null; else if (p.users > 0) p.users--; },
     graze: (id, dt, rate) => { const f = food[id]; if (!f) return 0; const take = Math.min(f.amount, rate * dt); f.amount -= take; return take; },
