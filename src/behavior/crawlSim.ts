@@ -87,7 +87,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   /** S2c: lay the body on the leaf under it (the sampled sheet: the centre at its belly depth over the leaf, normal = the leaf's). False off the leaf. */
   function leafStick(a: Agent, k = 1): boolean {
     const s = map.leafAt(a.p[0], a.p[1], a.p[2], a.off * 2.5 + 12); if (!s) return false;
-    a.p[1] = lerp(a.p[1], s.y + a.off / Math.max(0.5, s.n[1]), 0.6 * k + 0.35); a.n = nlerp(a.n, s.n, 0.5 * k + 0.2);
+    a.p[1] = lerp(a.p[1], s.y + a.off / Math.max(0.5, s.n[1]), 0.15 * k); a.n = nlerp(a.n, s.n, 0.1 * k); // (gentle: the sampled sheet is a little noisy, and this runs every frame)
     const hn = dot(a.f, a.n); a.f = norm([a.f[0] - a.n[0] * hn, a.f[1] - a.n[1] * hn, a.f[2] - a.n[2] * hn]);
     return true;
   }
@@ -141,7 +141,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   };
   /** Make the body lie in the tangent plane of the surface under it: project p onto the shell at `off`, keep the heading square to the normal. */
   function reattach(a: Agent, k = 1) {
-    if (a.leafOn) { if (leafStick(a, k)) return; a.leafOn = false; } // (off the edge of the leaf: back to the hard surfaces; walk() turns it round before it gets here)
+    if (a.leafOn) { if (!leafStick(a, k)) a.t = Math.min(a.t, 0); return; } // (no sheet under it: stay put and choose afresh, which lets go; the hard surfaces must not drag it about)
     for (let it = 0; it < 3; it++) {
       const d = sd(a.p, tmp);
       if (d > 60) break;
@@ -266,7 +266,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       if ((a.swimT += dt) > (a.goal.leaf ? 14 : 5)) { a.swimT = 0; if (++a.fails >= 1) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); }
       const to: V3 = [a.goal.p[0] + a.goal.n[0] * a.off * 2, a.goal.p[1] + a.goal.n[1] * a.off * 2, a.goal.p[2] + a.goal.n[2] * a.off * 2];
       const d: V3 = [to[0] - a.p[0], to[1] - a.p[1], to[2] - a.p[2]], dist = Math.hypot(d[0], d[1], d[2]);
-      if (dist < a.len * 0.4) { a.p = to; a.swimT = 0; if (a.goal.leaf) { a.leafOn = true; for (let i = 0; i < 4; i++) if (!leafStick(a)) { a.leafOn = false; break; } if (!a.leafOn) { giveUp(a); return; } } else reattach(a); a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); return; }
+      if (dist < a.len * 0.4) { a.p = to; a.swimT = 0; if (a.goal.leaf) { a.leafOn = true; for (let i = 0; i < 30; i++) if (!leafStick(a)) { a.leafOn = false; break; } if (!a.leafOn) { giveUp(a); return; } } else reattach(a); a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); return; }
       let dir = norm([d[0], Math.max(-0.5 * dist, Math.min(0.5 * dist, d[1])), d[2]]);
       // R251: close to something, slide along it instead of pressing in (the push-out below undid the step every frame: a 3-frame, 6 mm limit cycle for the whole swim leg)
       { const c0 = sd(a.p, tmp), into = dir[0] * tmp[0] + dir[1] * tmp[1] + dir[2] * tmp[2]; if (c0 < a.len * 0.5 && dist > a.len && into < 0) dir = norm([dir[0] - tmp[0] * into, dir[1] - tmp[1] * into, dir[2] - tmp[2] * into]); }
@@ -292,7 +292,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
         a.mouth = lerp(a.mouth, 0.3, dt * 4);
         if (dist < Math.max(step, a.len * 0.15)) {
           a.p = [a.climb[0], a.climb[1], a.climb[2]]; a.climb = null;
-          if (a.goal.leaf) { a.leafOn = true; for (let i = 0; i < 4; i++) if (!leafStick(a)) { a.leafOn = false; break; } if (!a.leafOn) { giveUp(a); return; } a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); }
+          if (a.goal.leaf) { a.leafOn = true; for (let i = 0; i < 30; i++) if (!leafStick(a)) { a.leafOn = false; break; } if (!a.leafOn) { giveUp(a); return; } a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); }
           else { for (let i = 0; i < 4; i++) reattach(a); a.best = 1e9; a.stuck = 0; }
           return;
         }
