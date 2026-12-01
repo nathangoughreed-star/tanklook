@@ -35,7 +35,7 @@ if (aSwL > 0.0 && aRig < 0.5 && dot(uMoK, vec4(1.0)) > 0.0005) {
   float ma = uMoK.x * uMoJ.z, mc = cos(ma), ms = sin(ma); vec2 mr = vec2(mx - uMoJ.x, my - uMoJ.y);
   vec2 mj = vec2(mr.x * mc + mr.y * ms, -mr.x * ms + mr.y * mc) + uMoJ.xy;
   transformed.xy = mix(transformed.xy, mj, mw);
-  { float mlw = exp(-pow(mdd / 0.016, 2.0)) * mwx * smoothstep(0.03, 0.2, uMoK.x); transformed += normalize(normal) * 0.0075 * mlw; } // fleshy lips: the skin bulges out along its normal round the opening
+  { float mlw = exp(-pow(mdd / 0.03, 2.0)) * mwx * smoothstep(0.03, 0.2, uMoK.x) * (1.0 - smoothstep(uMoA.x - 0.05, uMoA.x - 0.008, mx)); transformed += normalize(normal) * 0.009 * mlw; } // fleshy lips: the skin bulges out along its normal round the opening
   transformed.x += uMoK.z * 0.02 * (1.0 - mwd) * mwx;
   transformed.z *= 1.0 + uMoK.w * 0.12 * mwd * (1.0 - smoothstep(uMoJ.x - 0.03, uMoJ.x + 0.02, mx));
   float mf = (uMoY.x - my) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mxh = moSm(uMoH, mf);
@@ -47,22 +47,23 @@ if (aSwL > 0.0 && aRig < 0.5 && dot(uMoK, vec4(1.0)) > 0.0005) {
 /** Fragment, A (start of main): cut the mouth slit and the gill slit out of the skin. The slit is the strip of rest-pose skin on the mouth line whose half-width b grows with the gape
  *  (so the lips part from a hairline), and the strip along the gill cover's rear edge. Rest position comes from the vertex stage (vMoR), so the cut follows the moving lips. */
 export const MOUTH_FRAG_CUT = DBG === -1 ? '' : DBG === 0 ? 'float moB = 0.0, moE = 9.0, moOr = 9.0, moBell = 0.0;' : `float moB = 0.0, moE = 9.0, moOr = 9.0, moBell = 0.0;
-if (vMoG > 0.55 && vMoG < 0.65 && vMoV > 0.85 && abs(vMoL.z) > 0.026) discard; // seen from the side the mouth lining has no cheek walls: you look through the open mouth to the water behind it
+if (vMoG > 0.55 && vMoG < 0.65 && vMoV > 0.85 && (abs(vMoL.z) > 0.026 || vMoL.x > 0.5 * (uMoA.x + uMoJ.x) + 0.004)) discard; // side-on: the lining keeps only its back wall, roof and floor (no cheek walls, no front end standing across the opening as a pink bar) // seen from the side the mouth lining has no cheek walls: you look through the open mouth to the water behind it
 if (uMoY.w > 0.0) { // a species with anatomy: closed it keeps a faint lip line and gill edge (no pop when the mouth shuts); the cuts below are zero-width then
   float mdd = uMoA.y + (uMoA.z + uMoA.w * (vMoR.x - uMoA.x)) * (vMoR.x - uMoA.x) - vMoR.y, mwx = smoothstep(uMoJ.x, uMoJ.x + 0.035, vMoR.x);
-  float mfx = (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x), msx = (mfx - 0.5) / 0.62, mzz = vMoR.z / 0.07, msx2 = msx * msx, mzz2 = mzz * mzz; // the sides narrow the hole only at the front (the O seen head-on), not along the flank
-  moB = uMoJ.w * (0.25 + 0.8 * smoothstep(0.05, 0.6, uMoK.x)) * min(1.0, uMoK.x * 6.0) * sqrt(max(1.0 - msx2 * msx2, 0.0)) * sqrt(max(1.0 - mzz2 * mzz2, 0.0)); // an oval hole: round at the front and the sides (seen head-on it is the O of the photos), pointed at the corner
+  float mfx = (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x), msx = min(mfx - 0.5, 0.0) / 0.62, mzz = vMoR.z / 0.07, msx2 = msx * msx, mzz2 = mzz * mzz; // the sides narrow the hole only at the front (the O seen head-on), not along the flank
+  moB = uMoJ.w * (0.25 + 0.8 * smoothstep(0.05, 0.6, uMoK.x)) * min(1.0, uMoK.x * 6.0) * sqrt(max(1.0 - msx2 * msx2, 0.0)) * sqrt(max(1.0 - mzz2 * mzz2, 0.0)) * (1.0 + 3.0 * smoothstep(0.88, 1.02, mfx)); // taller at the very front: no nose-cap arc left standing across the open mouth // an oval hole: round at the front and the sides (seen head-on it is the O of the photos), pointed at the corner
   moE = abs(mdd);
   if (mwx > 0.5 && moE < moB) discard;
-  float mf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mb = 0.8 * uMoY.w * min(1.0, uMoK.y * 1.5) * smoothstep(0.3, 0.85, mf) * (1.0 - smoothstep(0.95, 1.05, mf));
-  moBell = smoothstep(0.2, 0.5, mf) * (1.0 - smoothstep(0.95, 1.05, mf)); moOr = vMoR.x - mxe; if (mb > 0.0004 && abs(moOr) < mb) discard; // a crescent opening on the drawn rear edge of the cover: widest low, pointed at both ends
+  float mf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mb = 0.8 * uMoY.w * min(1.0, uMoK.y * 1.5) * smoothstep(0.12, 0.6, mf) * (1.0 - smoothstep(0.95, 1.05, mf));
+  moBell = smoothstep(0.08, 0.3, mf) * (1.0 - smoothstep(0.95, 1.05, mf)); moOr = vMoR.x - mxe; if (mb > 0.0004 && abs(moOr) < mb) discard; // a crescent opening on the drawn rear edge of the cover: widest low, pointed at both ends
   if (mwx > 0.5 && moE < moB + 0.007) moE = moE - moB; else moE = 9.0;
   moOr = moBell > 0.01 ? abs(moOr) - mb : 9.0;
 }
 `;
 /** Fragment, B (after the paint is read): the lips and the gill rim take the lining colour (dark pink), so the opening has an edge, not a cut. */
-export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `{ float mrw = 0.0022 + 0.0105 * min(1.0, uMoK.x * 4.0), mgw = 0.002 + 0.003 * min(1.0, uMoK.y * 3.0);
-  if (moE < mrw || (moOr < mgw && moBell > 0.01)) { float mq = 1.0 - min(min(moE / mrw, moOr / mgw), 1.0); float mst = (0.38 + 0.27 * min(1.0, dot(uMoK.xy, vec2(1.0)) * 3.0)) * mq * mq * (3.0 - 2.0 * mq); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5, 0.24, 0.22), mst); } } // a soft wet rim; shut, it stays as a faint line
+export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `{ float mrw = 0.0022 + 0.0125 * min(1.0, uMoK.x * 4.0), mgw = 0.002 + 0.003 * min(1.0, uMoK.y * 3.0);
+  if (moE < mrw || (moOr < mgw && moBell > 0.01)) { float mq = 1.0 - min(min(moE / mrw, moOr / mgw), 1.0), mt = clamp(moE / mrw, 0.0, 1.0), roll = 0.7 + 0.5 * sin(3.14159 * mt); // roll: a rounded lip, shaded dark at the cut edge, bright on the crown, easing into the skin
+    float mst = (0.38 + 0.4 * min(1.0, dot(uMoK.xy, vec2(1.0)) * 3.0)) * mq * (2.0 - mq); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5, 0.24, 0.22) * roll, clamp(mst, 0.0, 0.92)); } } // a soft wet rolled rim; shut, it stays as a faint line
 `;
 
 /** Sets the six uniforms for this fish just before it draws (swim.ts hookCalm): the channels from userData, the packed anatomy (Float32Array(20): A, J, R, H, Y) or all zero. */
