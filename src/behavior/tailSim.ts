@@ -147,15 +147,17 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
         const Lx = env.max[0], toRight = a.x < Lx / 2 || a.rnd() < 0.1, x = Lx * (toRight ? 0.72 + 0.2 * a.rnd() : 0.08 + 0.2 * a.rnd()), z = Math.min(-a.rad * 2, Math.max(env.min[2] + a.rad * 2, a.z + (a.rnd() - 0.5) * 160));
         for (let t = 0; t < 4; t++) {
           const y = env.waterTop * (dp.pref[0] + (dp.pref[1] - dp.pref[0]) * a.rnd());
-          if (y > env.waterTop - a.tall - 6 || map.hardDist(x, y, z) < a.spec.len * 0.8 || clear(x, y, z, g) < a.rad * 2.5) continue;
+          if (y > env.waterTop - a.tall - 6 || clear(x, y, z, g) < a.rad * 2.5) continue;
+          let open = true; for (let k = 0; k <= 8 && open; k++) { const u = k / 8; if (map.hardDist(a.x + (x - a.x) * u, a.y + (y - a.y) * u, a.z + (z - a.z) * u) < a.spec.len * 0.8 * (a.sp.mind.avoid ?? 1) / 2) open = false; } // the whole lane must be clear of rock and wood
+          if (!open) continue;
           return mkGoal([x, y, z], [0, 1, 0], 'hover', null, null, 'explore', { rest: [0.2, 1.2], sweep: true });
         }
       }
       if (!cands.length) return null;
-      const q = cands[pickIndex(cands.map(c => 1 / (1 + dist3(c.p, [a.x, a.y, a.z]) / 400) * depthFit(a, c.p[1])), a.rnd)];
+      const q = cands[pickIndex(cands.map(c => 1 / (1 + dist3(c.p, [a.x, a.y, a.z]) / 400) * depthFit(a, c.p[1]) ** 2), a.rnd)];
       // a spot about a body length from it on our side, looking at it
       let dx = a.x - q.p[0], dz = a.z - q.p[2]; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
-      const x = q.p[0] + dx * len * 0.9, z = q.p[2] + dz * len * 0.9, y = bottom ? floor(x, z) : Math.max(q.p[1], floor(x, z) + a.rad * 2);
+      const off = len * 0.9 * ((mm.avoid ?? 1) > 1 ? 1.9 : 1), x = q.p[0] + dx * off, z = q.p[2] + dz * off, y = bottom ? floor(x, z) : Math.max(q.p[1], floor(x, z) + a.rad * 2);
       const G = mkGoal([x, y, z], [0, 1, 0], bottom ? 'belly' : 'hover', Math.atan2(-(q.p[2] - z), q.p[0] - x) * R2D, null, 'explore', { rest: [2.5, 8] });
       if (G.kind === 'hover') fitHover(a, G);
       return G;
@@ -170,7 +172,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const back = a.spec.len * (1.1 + 0.5 * a.mind.p.boldness), side = (a.spec.id % 2 ? 1 : -1) * a.spec.len * 0.35;
     const cy = Math.cos(t.yaw * D2R), sy = -Math.sin(t.yaw * D2R); // heading (x, z)
     const x = t.x - cy * back - sy * side, z = t.z - sy * back + cy * side, fl = floor(x, z);
-    G.p = [x, a.sp.zone === 'bottom' ? fl : Math.max(t.y, fl + a.rad * 2), z];
+    G.p = [x, a.sp.zone === 'bottom' ? fl : Math.max(t.y, fl + a.rad * 2, a.sp.mind.depth ? env.waterTop * a.sp.mind.depth.pref[0] * a.sp.mind.depth.pull : 0), z];
   }
   /** Where to rest: the old weighted pick of a place, now with the species' weight tilted by the fish's favourite, a pile or knot drawing it to resting neighbours, and an owner's home preferred. */
   function restGoal(a: Agent): Goal {
@@ -198,6 +200,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       if (tag === 'perch') cands = [...perch.filter(q => q.n[1] > 0.88 && roof(q)).map(q => ({ ...q, place: null as Place | null })), ...map.places.filter(p => p.tag === 'perch' && p.users < p.capacity && roof(p)).map(p => ({ p: p.p, n: p.n, place: p as Place | null }))]; // rock and wood tops, and the leaves of broad-leaved plants
       else cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && (p.owner == null || p.owner === a.spec.id)).map(p => ({ p: p.p, n: p.n, place: p }));
       cands = cands.filter(c => far(c.p) && inRange(a, c.p) && !taken(a, c.p, faceOf(tag, c.n), kind !== 'hover') && (kind !== 'perch' || roof(c)));
+      if ((a.sp.mind.avoid ?? 1) > 1) { const ck = a.spec.len * 0.8; const roomy = cands.filter(c => map.hardDist(c.p[0], c.p[1], c.p[2]) >= ck); if (roomy.length) cands = roomy; } // R250: a cautious species rests where its whole body has room
+      { const dpm = a.sp.mind.depth; if (dpm && cands.length) { const good = cands.filter(c => depthFit(a, c.p[1]) > 0.6); if (good.length) cands = good; else if (a.rnd() < dpm.pull) break; } } // R250: only spots in the preferred height band, else hang in open water there
       if (!cands.length) continue;
       // nearer spots are likelier (a fish does not cross the tank for a rest); a group draws a rest spot near resting neighbours; an owner prefers its own home
       const w = cands.map(c => 1 / (1 + Math.hypot(c.p[0] - a.x, c.p[1] - a.y, c.p[2] - a.z) / 300) * (1 + mm.group.pull * soc * Math.min(3, restingNear(a, c.p, mm.group.radius * a.spec.len))) * (c.place && c.place === a.home ? 4 : 1) * depthFit(a, c.p[1])), c = cands[pickIndex(w, a.rnd)];
@@ -209,7 +213,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // nothing to go to: a spot in open water in its band, or on the floor for a bottom fish
     const x = 60 + a.rnd() * (env.max[0] - 120), z = env.min[2] + 60 + a.rnd() * (-env.min[2] - 120), fl = floor(x, z);
     const bd = a.sp.mind.depth ? a.sp.mind.depth.pref : null, y = a.sp.zone === 'bottom' ? fl : bd ? Math.max(fl + a.rad * 2, env.waterTop * (bd[0] + (bd[1] - bd[0]) * a.rnd())) : fl + (env.waterTop - fl) * (a.spec.band[0] + (a.spec.band[1] - a.spec.band[0]) * a.rnd());
-    return mkGoal([x, y, z], [0, 1, 0], a.sp.zone === 'bottom' ? 'belly' : 'hover', null, null, 'rest');
+    const og = mkGoal([x, y, z], [0, 1, 0], a.sp.zone === 'bottom' ? 'belly' : 'hover', null, null, 'rest'); if (og.kind === 'hover') fitHover(a, og);
+    return og;
   }
   /** A hover spot must be one the whole body can actually hold: centre and both ends clear of rock and wood by the same margins the settling pass keeps, else the settle pull and the
    *  collision push fought over the spot every frame (a fish under an overhang vibrated, Nathan 2026-11-28). Nudges the spot out along the clearance gradient until it fits. */
@@ -426,7 +431,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     let cl0 = clear(a.x, bottom ? Math.max(a.y, floor(a.x, a.z) + a.rad * 4.5) : a.y, a.z, g);
     if (bottom) g[1] = 0;
     // look ahead along the heading: a fast fish reaches the wall before a purely local push can turn it, so the avoidance is also fed by what is a little way in front
-    const av = a.sp.mind.avoid ?? 1, ra = av > 1 ? Math.max(a.rad, a.tall * 0.6) * av : a.rad; // R250: a cautious species (angel) looks further ahead, keeps a wider margin and eases off earlier; `tall` = body height with fins
+    const av = dist < 3 * a.spec.len ? 1 : (a.sp.mind.avoid ?? 1), ra = av > 1 ? Math.max(a.rad, a.tall * 0.6) * av : a.rad; // R250: a cautious species (angel) looks further ahead, keeps a wider margin and eases off earlier; `tall` = body height with fins
     { const la = Math.max(ra * 3, a.speed * 0.3 * av), cp0 = Math.cos(a.pitch * D2R), ga: V3 = [0, 0, 0];
       const ax = a.x + Math.cos(a.yaw * D2R) * cp0 * la, ay = a.y + Math.sin(a.pitch * D2R) * la, az = a.z - Math.sin(a.yaw * D2R) * cp0 * la;
       let cla: number;
@@ -447,6 +452,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     }
     else a.headOn = false;
     if (aN > 0.02) { const into = -(sx * a.av[0] + sy * a.av[1] + sz * a.av[2]) / aN; if (into > 0) { sx += a.av[0] / aN * into * 1.1 * Math.min(1, aN * 1.5); sy += a.av[1] / aN * into * 1.1 * Math.min(1, aN * 1.5); sz += a.av[2] / aN * into * 1.1 * Math.min(1, aN * 1.5); } }
+    // R250: a cautious species also bears away from a surface it runs alongside, in proportion to how close it is inside its wider margin
+    if (av > 1 && aN > 0.05) { const push = Math.min(1, (ra * 2.5 - cl0) / (ra * 2.5)); if (push > 0) { const dl2 = Math.hypot(sx, sy, sz) || 1, k2 = push * 0.9 * dl2 / aN; sx += a.av[0] * k2; sy += a.av[1] * k2 * 0.5; sz += a.av[2] * k2; } }
     if (bottom) sy = 0;
     // steer: turn mostly during a burst, hardly while gliding
     // R251: the steering vector is low-passed (about 0.12 s) so a frame of noise in the avoidance terms cannot swing the wanted heading by tens of degrees and flip the turn direction
