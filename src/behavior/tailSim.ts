@@ -171,7 +171,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       let cands: { p: V3; n: V3; place: Place | null }[];
       // a perch needs headroom for the whole body, fins included: a spot under an overhanging rock put the gudgeon in the notch with its dorsal in the rock above (Nathan 2026-11-28)
       const roof = (q: { p: V3; n: V3 }) => { const need = 2 * a.tall + 14; for (let dy = 6; dy <= need; dy += 6) if (map.hardDist(q.p[0] + q.n[0] * dy, q.p[1] + q.n[1] * dy, q.p[2] + q.n[2] * dy) <= 1) return false; return true; };
-      if (tag === 'perch') cands = perch.filter(q => q.n[1] > 0.88 && roof(q)).map(q => ({ ...q, place: null }));
+      if (tag === 'perch') cands = [...perch.filter(q => q.n[1] > 0.88 && roof(q)).map(q => ({ ...q, place: null as Place | null })), ...map.places.filter(p => p.tag === 'perch' && p.users < p.capacity && roof(p)).map(p => ({ p: p.p, n: p.n, place: p as Place | null }))]; // rock and wood tops, and the leaves of broad-leaved plants
       else cands = map.places.filter(p => p.tag === (tag as PlaceTag) && p.users < p.capacity && (p.owner == null || p.owner === a.spec.id)).map(p => ({ p: p.p, n: p.n, place: p }));
       cands = cands.filter(c => far(c.p) && inRange(a, c.p) && !taken(a, c.p, faceOf(tag, c.n), kind !== 'hover') && (kind !== 'perch' || roof(c)));
       if (!cands.length) continue;
@@ -261,7 +261,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.speed = 0;
     // contact: a perched or lying fish must actually touch what it rests on (the spot was found on the surface, but the body can end up an inch off it):
     // measure the real distance to rock, wood or sand and close the gap
-    if (G.kind !== 'hover') {
+    if (G.kind !== 'hover' && G.place?.tag !== 'perch') { // (a leaf perch is not hard: it holds the fish by its own height)
       const hd = map.hardDist(a.x, a.y, a.z), fd = a.y - floor(a.x, a.z), want = bellyOff(a), kc = Math.min(1, dt * 8);
       if (hd < fd && hd < 47) { const nn = map.hardNormal(a.x, a.y, a.z), e = (want - hd) * kc; a.x += nn[0] * e; a.y += nn[1] * e; a.z += nn[2] * e; }
       else if (fd < 47) a.y += (want - fd) * kc;

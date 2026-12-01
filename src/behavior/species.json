@@ -579,5 +579,212 @@
         "cool": 150
       }
     }
+  },
+  "betta": {
+    "zone": "water",
+    "belly": 0.13,
+    "speedBL": 3.2,
+    "clock": {
+      "burst": [
+        0.3,
+        0.7
+      ],
+      "glide": [
+        0.6,
+        1.6
+      ],
+      "pause": [
+        0.5,
+        2.2
+      ]
+    },
+    "turn": [
+      200,
+      80
+    ],
+    "rest": [
+      10,
+      40
+    ],
+    "tilt": 0,
+    "moveTilt": 0,
+    "places": [
+      [
+        "perch",
+        4,
+        "perch"
+      ],
+      [
+        "open-sand",
+        1.5,
+        "belly"
+      ],
+      [
+        "stem-thicket",
+        1.5,
+        "hover"
+      ],
+      [
+        "overhang",
+        1,
+        "hover"
+      ],
+      [
+        "root-mass",
+        0.8,
+        "hover"
+      ]
+    ],
+    "mind": {
+      "w": {
+        "rest": 1.1,
+        "forage": 0.8,
+        "explore": 1.5,
+        "hide": 0.6,
+        "air": 1
+      },
+      "rise": {
+        "rest": 0.012,
+        "forage": 0.02,
+        "explore": 0.03,
+        "company": 0.0
+      },
+      "fall": {
+        "rest": 0.05,
+        "forage": 0.05,
+        "explore": 0.1,
+        "company": 0.05
+      },
+      "escape": {
+        "tags": [
+          "stem-thicket",
+          "root-mass",
+          "overhang"
+        ],
+        "how": "dart",
+        "speed": 2.6,
+        "freeze": [
+          4,
+          12
+        ],
+        "spread": 0.5,
+        "run": 4
+      },
+      "home": {
+        "kind": "none"
+      },
+      "group": {
+        "kind": "none",
+        "pull": 0,
+        "radius": 3
+      },
+      "forage": {
+        "kind": "pick",
+        "eat": 0.04,
+        "time": [
+          6,
+          16
+        ]
+      },
+      "airPerHour": 8
+    }
+  },
+  "angel": {
+    "zone": "water",
+    "belly": 0.2,
+    "speedBL": 2.6,
+    "clock": {
+      "burst": [
+        0.4,
+        0.9
+      ],
+      "glide": [
+        0.8,
+        2.2
+      ],
+      "pause": [
+        0.6,
+        2.5
+      ]
+    },
+    "turn": [
+      170,
+      70
+    ],
+    "rest": [
+      12,
+      40
+    ],
+    "tilt": 0,
+    "moveTilt": 0,
+    "places": [
+      [
+        "stem-thicket",
+        3,
+        "hover"
+      ],
+      [
+        "root-mass",
+        1,
+        "hover"
+      ],
+      [
+        "overhang",
+        1.5,
+        "hover"
+      ]
+    ],
+    "mind": {
+      "w": {
+        "rest": 1,
+        "forage": 0.6,
+        "explore": 1.1,
+        "follow": 1.2,
+        "hide": 0.7
+      },
+      "rise": {
+        "rest": 0.012,
+        "forage": 0.02,
+        "explore": 0.025,
+        "company": 0.03
+      },
+      "fall": {
+        "rest": 0.05,
+        "forage": 0.05,
+        "explore": 0.1,
+        "company": 0.06
+      },
+      "escape": {
+        "tags": [
+          "stem-thicket",
+          "root-mass",
+          "overhang"
+        ],
+        "how": "dart",
+        "speed": 3.0,
+        "freeze": [
+          4,
+          10
+        ],
+        "spread": 0.8,
+        "run": 5
+      },
+      "home": {
+        "kind": "none"
+      },
+      "group": {
+        "kind": "loose",
+        "pull": 0.5,
+        "radius": 5
+      },
+      "forage": {
+        "kind": "pick",
+        "eat": 0.03,
+        "time": [
+          6,
+          16
+        ]
+      }
+    }
   }
 }
