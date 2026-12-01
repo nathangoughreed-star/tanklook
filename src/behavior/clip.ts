@@ -45,7 +45,7 @@ export function playClip(a: ClipBody, dt: number, C: Clip, u0: number, surfaceY:
 }
 /** A kuhli going into the sand: pushes its nose down and in with a strong wave, the body following down the same hole (tail last, still wriggling above the bed), sliding under, then turning up so only the head ends out of the bed, tail under. */
 export const BURY: Clip = {
-  dur: 1.4, fwd: 0.35, fwdU: [0.1, 0.6],
+  dur: 0.7, fwd: 0.35, fwdU: [0.1, 0.6], // R246: an escape, full speed (was 1.4 s)
   y: [[0, 0.044], [0.12, 0.03], [0.35, -0.1], [0.75, -0.11], [1, -0.12]],
   pitch: [[0, 0], [0.12, -30], [0.35, -40], [0.55, -15], [0.75, 0], [1, 28]],
   roll: [[0, 0]], dip: [[0, 0]], curl: [[0, 0.06]], ss: [[0, 0]],
