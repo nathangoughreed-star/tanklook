@@ -1,6 +1,7 @@
 // Invert gate (IV1, research/invert-model-method.md "Gates"): every snail spec in src/art/snails.ts is backed by photos
 // and sane. Plain-text checks only (no WebGL): a Commons photo reference in the spec's comment, shell colours dark->light,
 // numbers inside the generator's working range. Run by `npm test`; not a look check (Nathan judges that).
+// @ts-expect-error node only (no node types in this project)
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SHELL3D, SNAILS } from '../src/art/snails';
