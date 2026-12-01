@@ -22,7 +22,11 @@ export interface MindSpec {
   /** Startle: cover tags in order of preference, how it reacts (dart = run to cover or away, then freeze; clamp = stop where it is and press down), speed multiplier of the run, freeze seconds [min, max] before it carries on, reaction radius as a share of the click radius. */
   escape: { tags: string[]; how: 'dart' | 'clamp'; speed: number; freeze: [number, number]; spread: number; run: number };
   /** none / shared (places with capacity) / owned: a male claims one of `tags` for good and stays within `range` body lengths of it. `pose` = how it sits there. */
-  home: { kind: 'none' | 'shared' | 'owned'; tags?: string[]; range?: number; pose?: string };
+  home: { kind: 'none' | 'shared' | 'owned'; tags?: string[]; range?: number; pose?: string; /** R248: chance per pick that the range is lifted (a move to a new spot) */ roam?: number };
+  /** R248: seconds held at a spot per behavior ([min, max]); replaces the species `rest` for that behavior (rest, home, explore, follow). */
+  hold?: Partial<Record<Behavior, [number, number]>>;
+  /** R248: spontaneous startles per fish per minute (something small spooks it; no tap needed); absent = none. */
+  spookPerMin?: number;
   /** Grouping: loose (follow a neighbour), pair (a male and a female stay near each other), pile / knot (rest touching), none. `pull` = how much a resting neighbour attracts a rest spot, `radius` in body lengths, `leave` = chance a resting neighbour wakes when one leaves (knot: they leave one after another). */
   group: { kind: 'none' | 'loose' | 'pair' | 'pile' | 'knot'; pull: number; radius: number; leave?: number };
   /** Foraging: what it does at a patch (sift / pick / dig / graze) and how fast it eats it. */

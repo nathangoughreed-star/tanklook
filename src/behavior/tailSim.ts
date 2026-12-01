@@ -24,7 +24,7 @@ interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place
 export const frightLog = { tap: {} as Record<string, number>, spread: {} as Record<string, number> };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
-  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; dart: number; mt: number; cover: number; peckT: number; peckP: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
   dir: Directive | null; push: number; boost: number; dirOn?: boolean; ovT?: number; dp: DispPlayer;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
@@ -77,7 +77,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   const mkGoal = (p: V3, n: V3, kind: RestKind, face: number | null, place: Place | null, act: Behavior, extra: Partial<Goal> = {}): Goal => ({ p, n, kind, face, place, act, fkind: null, food: -1, follow: null, rest: null, look: 0, ...extra });
   const faceOf = (tag: string, n: V3) => { const horiz = Math.hypot(n[0], n[2]); return (tag === 'overhang' || tag === 'cave-mouth') && horiz > 0.3 ? Math.atan2(-n[2], n[0]) * R2D : null; };
   /** An owner stays within its home range; a fish with no home may go anywhere. */
-  const inRange = (a: Agent, p: V3) => !a.home || dist3(p, a.home.p) <= (a.sp.mind.home.range ?? 99) * a.spec.len;
+  const inRange = (a: Agent, p: V3) => { const h = a.home ?? a.anchor; return !h || a.free || dist3(p, h.p) <= (a.sp.mind.home.range ?? 99) * a.spec.len; };
   const restKindOf = (a: Agent, tag: string) => (a.sp.places.find(e => e[0] === tag)?.[2] as RestKind | undefined) ?? (a.sp.zone === 'bottom' ? 'belly' : 'hover');
   /** How many resting same-kind fish lie within r mm of a point (a pile or knot draws more). */
   const restingNear = (a: Agent, p: V3, r: number) => { let n = 0; for (const e of colony.all.values()) if (e.id !== a.spec.id && e.kind === a.ce.kind && e.resting && Math.hypot(e.x - p[0], e.y - p[1], e.z - p[2]) <= r) n++; return n; };
@@ -87,6 +87,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const m = a.mind, mm = a.sp.mind, len = a.spec.len, at: V3 = [a.x, a.y, a.z];
     // what is available right now
     a.cand = { patch: -1, target: null, cover: null };
+    a.free = (mm.home.roam ?? 0) > 0 && a.rnd() < mm.home.roam!; // R248: now and then a pick may go outside the home range (a move to a new spot)
     const want = mm.forage.kind === 'sift' ? 'sift' : 'graze';
     let bs = 0;
     for (const f of map.food) {
@@ -101,11 +102,12 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     for (let tries = 0; tries < 4; tries++) {
       const b = m.choose({ rest: 1, forage: a.cand.patch >= 0 ? 1 : 0, explore: 1, follow: a.cand.target ? 1 : 0, hide: a.cand.cover ? 1 : 0, home: a.home ? 1 : 0, air: mm.airPerHour ? 1 : 0 });
       const goal = goalFor(a, b);
-      if (goal && (b === 'hide' || b === 'air' || b === 'follow' || !goalBlocked(a, goal))) return goal;
+      if (goal && (b === 'hide' || b === 'air' || b === 'follow' || !goalBlocked(a, goal))) { const h = mm.hold?.[goal.act as 'rest']; if (h) goal.rest = h; return goal; } // R248: per-behavior hold times from species.json
       if (goal?.place && goal.place.owner !== a.spec.id) map.release(goal.place, a.spec.id);
     }
     m.cur = 'rest';
-    return restGoal(a);
+    const rg = restGoal(a), rh = mm.hold?.rest; if (rh) rg.rest = rh;
+    return rg;
   }
   /** A cover place no other fish's body is in or heading for. */
   const coverFits = (a: Agent) => (q: Place) => !taken(a, q.p, faceOf(q.tag, q.n), restKindOf(a, q.tag) !== 'hover');
@@ -226,6 +228,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       const tags = sp.mind.home.tags ?? [], c = map.places.filter(q => tags.includes(q.tag) && (q.owner == null || q.owner === spec.id)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0];
       if (c && map.claim(c, spec.id, true)) a.home = c;
     }
+    if (sp.mind.home.kind === 'owned' && spec.sex === 'f') a.anchor = map.places.filter(q => (sp.mind.home.tags ?? []).includes(q.tag)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0] ?? null; // R248: she stays near the cave too
     colony.set(ce);
     colony.enc.reg(spec.id, { kind: spec.kind ?? '', obeys: true, disp: sp.mind.display, court: sp.mind.court, aggr: a.mind.p.aggression, soc: a.mind.p.sociability,
       busy: () => a.goal.act === 'hide' || a.goal.act === 'air' || a.dart > 0 || a.mind.since < 8, home: () => (a.home ? { p: a.home.p, n: a.home.n } : null), social: () => a.mind.d.social,
@@ -346,6 +349,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     let cover = 0; for (const q of coverPlaces) { const d = Math.hypot(q.p[0] - a.x, q.p[1] - a.y, q.p[2] - a.z); if (d < 300) cover = Math.max(cover, q.cover * (1 - d / 300)); }
     a.mind.tick(dt, a.goal.act, colony.near(a.spec.id, 4 * a.spec.len).length, cover, colony.enc.rivalsNear(a.spec.id));
     colony.enc.consider(a.spec.id);
+    // R248: now and then something small spooks a fish (a shadow, a vibration): a short dart to cover and a freeze, not a tank-wide event
+    if (a.sp.mind.spookPerMin && a.dart <= 0 && a.mind.since > 40 && a.goal.act !== 'hide' && a.goal.act !== 'display' && a.rnd() < a.sp.mind.spookPerMin * dt / 60) { const th = a.rnd() * 6.283; react(a, a.x + Math.cos(th) * 150, a.y, a.z + Math.sin(th) * 150, false); }
     if (a.mind.needsAir && a.goal.act !== 'air' && a.goal.act !== 'hide' && a.mind.since > 8) {
       if (a.goal.place) rel(a.goal.place, a.spec.id);
       a.mind.cur = 'air'; a.mind.count.air++; a.mind.d.air = 0;
