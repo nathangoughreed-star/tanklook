@@ -312,8 +312,11 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       // two kuhlis never lie in the same spot: bodies in a near-identical pose read as one fish with a ghost (Nathan 2026-11-28). Side by side and parallel, or crossed, is
       // fine in a knot (hitbox.ts `penetration` with pile = true). The mover is pushed out; two resting ones are both eased apart.
       for (let i = 0; i < agents.length; i++) for (let j = i + 1; j < agents.length; j++) {
-        const A = agents[i], B = agents[j], pen = penetration(capOf(A), capOf(B), true, sepV);
-        if (pen <= 0) continue;
+        const A = agents[i], B = agents[j]; let pen = penetration(capOf(A), capOf(B), true, sepV);
+        if (pen <= 0) { // crossed at any angle is fine in a knot, but never with the middles on one spot (an X through one point still reads as one fish with a ghost)
+          const dx = A.x - B.x, dz = A.z - B.z, d = Math.hypot(dx, dz), min = 0.13 * Math.min(A.spec.len, B.spec.len); if (d >= min) continue;
+          sepV[0] = d > 1e-6 ? dx / d : 1; sepV[1] = 0; sepV[2] = d > 1e-6 ? dz / d : 0; pen = min - d;
+        }
         const ma = A.mode === 'go' || A.goal.kind === 'sift', mb = B.mode === 'go' || B.goal.kind === 'sift', wa = ma === mb ? 0.5 : ma ? 1 : 0, wb = 1 - wa, push = (pen * 0.5 + 0.1) * Math.min(1, dt * 8) * 2;
         A.x += sepV[0] * push * wa; A.z += sepV[2] * push * wa; B.x -= sepV[0] * push * wb; B.z -= sepV[2] * push * wb;
       }

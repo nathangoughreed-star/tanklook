@@ -612,20 +612,20 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // R244b: a hoverer (betta) HOLDS STATION: tail and body still, only the pectoral pulses (above), and every 8-25 s one short stereotyped flick (0.3-0.6 s): a caudal swish, a dorsal or anal
     // snap, or a small body shimmy. pose.finCalm 1 = the fins held relaxed (FN1 reads it), eased to 0 while swimming and during a flick. No flicks in a display, a dart or while travelling.
     if (a.sp.gait === 'hoverer') {
-      const L = a.fl ??= { t: 8 + 17 * a.rnd(), p: -1, k: 0, fc: 0 }, still = hov && a.dart <= 0 && !dr && a.speed < 0.25 * a.spec.len;
+      const L = a.fl ??= { t: 8 + 17 * a.rnd(), p: -1, k: 0, fc: 0 }, still = hov && a.dart <= 0 && !dr && a.speed < 0.25 * a.spec.len, quiet = still || (a.dart <= 0 && !dr && a.speed < 0.15 * a.spec.len); // (a clock glide that has slowed to a drift is as still as a pause: the flick timer keeps to `still`)
       if (dt > 0) {
         if (!still) L.p = -1;
         else if (L.p >= 0) { L.p += dt / (0.3 + 0.1 * L.k); if (L.p >= 1) { L.p = -1; L.t = 8 + 17 * a.rnd(); } }
         else if ((L.t -= dt) <= 0) { L.p = 0; L.k = Math.floor(a.rnd() * 4); flickLog.n++; }
       }
       const env = L.p >= 0 ? Math.sin(Math.PI * L.p) ** 2 : 0;
-      if (hov && !dr) { P.calm = 0; a.bend *= 0; P.bend = 0; } // tail and body still: no idle wafting
+      if ((hov || quiet) && !dr) { P.calm = 0; a.bend *= 0; P.bend = 0; } // tail and body still: no idle wafting
       if (env > 0) {
         if (L.k === 0) P.calm = 1.1 * env;                          // caudal swish
         else if (L.k === 1 || L.k === 2) P.flare = Math.max(P.flare ?? 0, 0.8 * env); // dorsal / anal snap up and out
         else P.bend = 0.05 * env * Math.sin(6.2832 * 9 * L.p * (0.3 + 0.1 * L.k));    // body shimmy
       }
-      if (dt > 0) L.fc += ((still && env === 0 ? 1 : 0) - L.fc) * Math.min(1, dt * (still && env === 0 ? 2 : 10));
+      if (dt > 0) L.fc += ((quiet && env === 0 ? 1 : 0) - L.fc) * Math.min(1, dt * (quiet && env === 0 ? 2 : 10));
       P.finCalm = L.fc;
     }
     if (dr) a.act = dr.act === 'chase' ? ACT.chase : dr.act === 'flee' ? ACT.flee : dr.act === 'pair' ? ACT.pair : ACT.home;
