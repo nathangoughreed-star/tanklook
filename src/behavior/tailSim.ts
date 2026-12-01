@@ -13,6 +13,7 @@ import type { Directive } from './displays';
 import { POSTURE, GRAB_DIP, GRAB_PITCH, newBite, sampleBite, biteDur, type Bite } from './peckClip';
 import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips';
 import { BH_SPECIES, type BhSpecies } from './species';
+import { easeSpeed, speedPeak } from './speed';
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
 
 type RestKind = 'belly' | 'perch' | 'hover';
@@ -471,7 +472,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.yaw += Math.max(-yr0 * dt, Math.min(yr0 * dt, diff));
     const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
     const closing = aN > 0.05 ? Math.max(0, Math.min(1, (cl0 - ra * 0.7) / (ra * 2.5))) : 1; // ease off when pointing at something close
-    const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min((a.dart > 0 || a.push > 0 ? 1 : c.v) * peak * (a.dart > 0 ? (G.act === 'air' ? 0.8 : a.sp.mind.escape.speed) : a.push > 0 ? a.boost : 1) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
+    // R255 (speed.ts): the peak depends on the activity, distance, size and a per-burst draw; the presented speed is eased; the dart alone reaches the species max
+    const v = Math.min(easeSpeed(a, (a.dart > 0 || a.push > 0 ? 1 : c.v) * speedPeak(a, G.act, dist, G.act === 'air'), dt) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
     a.speed = v;
     // R251: when avoidance cancels most of the horizontal steer, the pitch target is atan2(vertical, ~0) and swung through +-90: scale it by how much horizontal steer is left
     const hor0 = Math.hypot(dx, dz), horK = hor0 > 1 ? Math.min(1, Math.hypot(sx, sz) / (0.7 * hor0)) : 1;
@@ -559,7 +561,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
     a.t += dt;
     const hov = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause'), mu = 0.5 + 0.5 * Math.sin(a.t * 2.3 + a.ph) * Math.sin(a.t * 0.8 + 2 * a.ph);
-    P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm * (0.3 + 0.7 * Math.min(1, spBL / 3)) * (bursting ? 1 + 0.9 * big * (0.4 + 0.6 * kick) * strong : 1);
+    P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm * (0.45 + 0.55 * Math.min(1, spBL / 3)) * (bursting ? 1 + 0.9 * big * (0.4 + 0.6 * kick) * strong : 1);
     P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? a.sp.clock.pulse ? pulseFan(a.t, a.ph, a.sp.clock.pulse) : 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = bMouth;
     // R247: pectoral fanning amplitude by gait (the timing stays): a glider (angelfish) was too busy, a hoverer a little; the others unchanged. A display's fan (below) is not scaled.
     P.fan = (P.fan ?? 0) * (a.sp.gait === 'glider' ? 0.35 : a.sp.gait === 'hoverer' ? 0.6 : 1);

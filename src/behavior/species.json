@@ -3,6 +3,7 @@
   "pandacory": {
     "zone": "bottom",
     "gait": "darter",
+    "speed": { "legacy": true },
     "belly": 0.096,
     "speedBL": 4,
     "clock": {
@@ -400,6 +401,7 @@
   "kuhli": {
     "zone": "bottom",
     "gait": "cruiser",
+    "speed": { "hover": 0.15, "cruise": 1.0, "travel": 1.8 },
     "belly": 0.044,
     "body": "und",
     "speedBL": 1.3,

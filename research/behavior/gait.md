@@ -68,3 +68,6 @@ Frights per fish-minute with no taps: 0 for every species (log is empty). Betta 
 - Peak pandacory 16 BL/s and betta 6.2 BL/s single-frame spikes come from the separation/collision push (tailSim `separate`/`collide`, up to 12 mm per frame), not from the clock; not touched.
 - und (kuhli) dart length stays 5 s (undSim not wired to `startle.dartT`).
 - Gait numbers for darters/cruisers/crawlers are mostly the old species numbers; only five species were actually retuned.
+
+## Speed by activity (R255)
+Speed is now hover / cruise / travel / max by activity (research/behavior/speed.md): rest 0.7, forage and explore 1, home 1.1, follow 1.6, hide 1.8 on the hover-cruise-travel scale; per-burst lognormal draw, personality and length^-0.3 scaling; the max only in a startle dart. The gait table speedBL values are now the dart scale (max = speedBL x dart multiple), not the cruise speed.
