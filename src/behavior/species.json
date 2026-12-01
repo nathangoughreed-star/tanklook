@@ -891,19 +891,20 @@
     "gait": "glider",
     "body": "crawl",
     "clip": "pull",
-    "speedBL": 0.3,
+    "speedBL": 0.05,
+    "inPerMin": 1.5,
     "clock": {
       "burst": [
-        1.2,
-        3
+        20,
+        60
       ],
       "glide": [
         0.01,
         0.02
       ],
       "pause": [
-        2,
-        7
+        20,
+        80
       ]
     },
     "turn": [
@@ -922,7 +923,7 @@
         "rest": 1.6,
         "forage": 1.6,
         "explore": 0.6,
-        "hide": 0.2
+        "hide": 0
       },
       "rise": {
         "rest": 0.01,
@@ -957,8 +958,8 @@
         "kind": "graze",
         "eat": 0.05,
         "time": [
-          25,
-          70
+          45,
+          200
         ]
       }
     }
