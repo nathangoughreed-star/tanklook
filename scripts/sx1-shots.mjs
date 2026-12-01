@@ -20,14 +20,12 @@ const setup = async (label, fishJs, tankJs, rows) => {
   await ev(`window.__gb.store.edit(S=>{ const f0=S.fish[0]; const mk=(sp,n,b)=>[...Array(n)].map((_,i)=>({...f0,species:sp,id:b+i,uid:undefined})); S.fish=${fishJs}; S.tank={...S.tank,...${tankJs}}; S.tech={rows:{...(S.tech?.rows||{}), ...${JSON.stringify(rows)}}}; })`);
   await sleep(2000); console.log(label);
 };
-const COMM = ["[...mk('harlequin',6,1000),...mk('neon',6,2000),...mk('bristlenose',1,3000)]", '{L:762,D:305,H:305}', { heater: 'none', filter: 'hob' }];
-const OSC = ["[...mk('oscar',1,1000).map(f=>({...f,tl:100})),...mk('oscar',1,1100)]", '{L:1219,D:330,H:533}', { heater: 'none', filter: 'hob' }];
-const openWho = () => ev(`(()=>{document.querySelectorAll('details.who').forEach(d=>{d.open=true;d.dispatchEvent(new Event('toggle'))}); return document.querySelectorAll('details.who').length})()`);
+const TAG2 = TAG;
+const NT = ["[...mk('chili',8,1000),...mk('pandacory',5,2000),...mk('betta',1,3000),...mk('nerite',2,4000)].map(f=>({...f,tl:undefined}))", '{L:508,D:254,H:305}', { heater: 'none', filter: 'hob' }];
+const openWho = () => ev(`(()=>{document.querySelectorAll('details.who, details.pie').forEach(d=>{d.open=true;d.dispatchEvent(new Event('toggle'))}); return document.querySelectorAll('details.who, details.pie').length})()`);
 try {
-  await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1100, deviceScaleFactor: 1, mobile: false });
-  for (const [nm, sc] of [['comm20', COMM], ['oscar55', OSC]]) {
-    await setup(nm, ...sc); console.log(await openHab()); await sleep(1000); console.log('who', await openWho()); await sleep(800);
-    await shotSel(nm, '.drawer');
-    console.log(await ev(`[...document.querySelectorAll('[data-why-row]')].map(e=>e.textContent).join(' || ').slice(0,900)`));
-  }
+  await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1500, deviceScaleFactor: 1, mobile: false });
+  await setup('nathan', ...NT); console.log(await openHab()); await sleep(1000); console.log('who', await openWho()); await sleep(800);
+  await shotSel('nathan', '.drawer');
+  if (process.env.TAP) { await ev(`document.querySelector('[data-legend]')?.click()`); console.log(await ev(`(()=>{const d=document.querySelectorAll('details.concern'); d.forEach((x,i)=>{ if(i<2) x.open=true }); return d.length})()`)); await sleep(500); await shotSel('nathan-tap', '.drawer'); }
 } catch (e) { console.log("ERR", String(e).slice(0, 400)); } finally { ch.kill(); ws.close(); process.exit(0); }

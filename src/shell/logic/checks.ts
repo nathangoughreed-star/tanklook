@@ -10,6 +10,7 @@ import { checksNote } from '../../scene/rules';
 import { stockingMemo, plural, type Stocking } from '../../scene/stocking';
 import { roomWorking, type RoomWorking } from '../../ui/logic/room';
 import { bar as barOf } from '../../ui/logic/habitat';
+import { briefOf } from './brief';
 import { whyOf, type WhyData, type WhyKey } from './why';
 import { tileState, topBy, tankSizeLine, type Bar, type TileState, type TopRow } from '../../ui/logic/habitat';
 import { stockSummary, type StockSummary, type CatLevel } from '../../ui/stockSummary';
@@ -50,9 +51,9 @@ export interface HabitatView {
   empty: boolean;
   pill: { tone: Tone; word: string };
   sizeLine: string;
-  cats: { label: string; word: string; tone: Tone; items: { text: string; /** HV: the one-click fix that states its effect (shell/logic/lifeFix.ts), for a missing heater or filter */ fix?: FixPlan; /** R117: the "Fix it" button's destination, when the row has an obvious section */ go?: GoTarget }[] }[];
+  cats: { label: string; word: string; tone: Tone; items: { text: string; /** R242: the one plain line (the full text is behind the tap) and the changes that would clear it */ short: string; how: string[]; /** HV: the one-click fix that states its effect (shell/logic/lifeFix.ts), for a missing heater or filter */ fix?: FixPlan; /** R117: the "Fix it" button's destination, when the row has an obvious section */ go?: GoTarget }[] }[];
   bars: { key: string; label: string; bar: Bar; tone: Tone; top: TopRow[]; topLines: string[]; /** HV: the Room bar's working: ticks at 75 and 100, the count-as line, the headroom */ room?: RoomWorking; /** SX1 (R152): the per-species working, computed when opened */ why?: () => WhyData }[];
-  warnings: { tone: Tone; text: string }[];
+  warnings: { tone: Tone; text: string; short: string; how: string[] }[];
   reason: string;
   /** HV: the heater / filter the animals need and the tank lacks (scene/lifeSupport.ts), the same list the checklist, cost drawer and plan sheet read */
   support: Missing[];
@@ -84,14 +85,14 @@ export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMe
     bars.push({ key: 'filter', label: 'Filtration', bar: fb, tone: fb.level === 'ok' ? 'ok' : 'warn', top: [], topLines: lines, why: () => whyOf(S, r, 'filter', units, flagOf) });
   }
   const warnings = [
-    ...(st.compat ? [{ tone: st.compat.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: st.compat.text }] : []),
-    ...st.mins.map(w => ({ tone: w.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: w.text })),
+    ...(st.compat ? [{ tone: st.compat.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: st.compat.text, ...briefOf(st.compat.text) }] : []),
+    ...st.mins.map(w => ({ tone: w.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: w.text, ...briefOf(w.text) })),
   ];
   const sc = (() => { try { const sp = standOf(S); return sp ? standCheck(sp, filledLb(S), volume(S.tank).gallons) : undefined; } catch { return undefined; } })();
-  if (sc) warnings.push({ tone: sc.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: sc.text });
+  if (sc) warnings.push({ tone: sc.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: sc.text, ...briefOf(sc.text) });
   return {
     empty, tank: S, support: empty ? [] : support, pill, sizeLine: tankSizeLine(S, r, units), reason: st.reason, warnings, bars,
-    cats: empty ? [] : sm.cats.map(c => ({ label: c.label, word: c.word, tone: TONE[c.level], items: c.items.map(i => ({ text: i.text, ...(i.support && fixes[i.support] ? { fix: fixes[i.support] } : {}), ...(i.go ? { go: i.go === 'lid' ? GO_LID : i.go === 'heater' ? GO_HEATER : GO_FILTER } : {}) })) })),
+    cats: empty ? [] : sm.cats.map(c => ({ label: c.label, word: c.word, tone: TONE[c.level], items: c.items.map(i => ({ text: i.text, ...briefOf(i.text), ...(i.support && fixes[i.support] ? { fix: fixes[i.support] } : {}), ...(i.go ? { go: i.go === 'lid' ? GO_LID : i.go === 'heater' ? GO_HEATER : GO_FILTER } : {}) })) })),
   };
 }
 

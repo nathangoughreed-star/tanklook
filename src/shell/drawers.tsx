@@ -12,7 +12,7 @@ import { Icon, Meter, Pill } from './ui';
 import { useEffect, useState as useS } from 'preact/hooks';
 import { aqView, aqCheck, onAq } from './logic/aq';
 import type { TankSetup } from '../scene/types';
-import { plural } from '../scene/stocking';
+import { WhyPie } from './whyPie';
 
 /** R117: "Fix it" takes the user to the section where the problem is fixed by hand. It navigates only: nothing is applied. */
 function GoButton({ to, label = 'Fix it' }: { to: GoTarget; label?: string }) {
@@ -40,16 +40,9 @@ function Who({ b }: { b: HabitatView['bars'][number] }) {
   if (!b.why) return null;
   const w = open ? b.why() : undefined;
   return (
-    <details class="who" data-who={b.key} onToggle={e => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
+    <details class="who pie" data-who={b.key} onToggle={e => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
       <summary>Who fills it?</summary>
-      {w ? <>
-        <div class="hint">{w.how}</div>
-        <ul class="dlist whylist">{w.rows.map(r => (
-          <li data-why-row><b>{plural(r.n, r.name)}: {Math.round(r.pts)} of the {b.bar.text}</b>{r.grownPts !== undefined ? <> (about {Math.round(r.grownPts)} when grown)</> : null}
-            {r.notes.length ? <div class="hint">{r.notes.join('. ')}.</div> : null}</li>
-        ))}</ul>
-        {w.grown ? <div class="hint" data-why-grown>{w.grown}.</div> : null}
-      </> : null}
+      {w ? <WhyPie w={w} barText={b.bar.text} /> : null}
     </details>
   );
 }
@@ -60,7 +53,7 @@ function Habitat({ v, aq, onFix }: { v: HabitatView; aq?: boolean; onFix?: (p: F
       <div class="drow"><span class="cap">Verdict</span><Pill tone={v.pill.tone}>{v.pill.word}</Pill></div>
       <div class="hint">{v.sizeLine}</div>
       {v.empty ? <div class="hint">No animals in the water yet: the check fills in as you add them.</div> : null}
-      {v.warnings.map(w => <div class={`dwarn ${w.tone}`}>{w.text}</div>)}
+      {v.warnings.map(w => <details class={`dwarn concern ${w.tone}`} data-concern><summary>{w.short}</summary><div class="hint">{w.text}</div>{w.how.length ? <ul class="dlist" data-how>{w.how.map(h => <li>{h}</li>)}</ul> : null}</details>)}
       {v.bars.map(b => (
         <div class="dbar">
           <div class="drow"><span>{b.label}</span><b>{b.bar.text}</b></div>
@@ -76,7 +69,7 @@ function Habitat({ v, aq, onFix }: { v: HabitatView; aq?: boolean; onFix?: (p: F
       {v.cats.map(c => (
         <div class="dcat">
           <div class="drow"><span>{c.label}</span><Pill tone={c.tone}>{c.word}</Pill></div>
-          {c.items.length ? <ul class="dlist">{c.items.map(t => <li>{t.text}{t.fix && onFix ? <> <button type="button" class="btn sm primary fixit" data-lifefix={t.fix.ids[0]} title={t.fix.describe} onClick={() => onFix(t.fix!)}>{t.fix.what}</button>{t.go ? <> <GoButton to={t.go} label="Choose yourself" /></> : null}</> : t.go ? <> <GoButton to={t.go} /></> : null}</li>)}</ul> : null}
+          {c.items.length ? <ul class="dlist">{c.items.map(t => <li><details class="concern" data-concern><summary>{t.short}</summary><div class="hint">{t.text}</div>{t.how.length ? <><div class="cap">What would change it</div><ul class="dlist" data-how>{t.how.map(h => <li>{h}</li>)}</ul></> : null}{' '}{t.fix && onFix ? <> <button type="button" class="btn sm primary fixit" data-lifefix={t.fix.ids[0]} title={t.fix.describe} onClick={() => onFix(t.fix!)}>{t.fix.what}</button>{t.go ? <> <GoButton to={t.go} label="Choose yourself" /></> : null}</> : t.go ? <> <GoButton to={t.go} /></> : null}</details></li>)}</ul> : null}
         </div>
       ))}
       {v.reason ? <div class="hint">{v.reason}</div> : null}

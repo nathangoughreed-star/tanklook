@@ -8,7 +8,7 @@ import { fmtLenShort } from '../../units';
 import type { TankSetup, Units } from '../../scene/types';
 
 export type WhyKey = 'water' | 'floor' | 'filter';
-export interface WhyRow { name: string; n: number; /** percentage points of the bar this species fills */ pts: number; /** the same at full grown size, when it differs by 2 points or more */ grownPts?: number; /** plain-words facts about this species' part */ notes: string[] }
+export interface WhyRow { id: string; name: string; n: number; /** percentage points of the bar this species fills */ pts: number; /** the same at full grown size, when it differs by 2 points or more */ grownPts?: number; /** plain-words facts about this species' part */ notes: string[] }
 export interface WhyData { rows: WhyRow[]; /** "In 14 months, when everything is grown, this reads 112%" */ grown?: string; /** what the percent is made of */ how: string }
 
 const WASTE: Record<MetClass, string> = { messy: 'a messy eater (makes the most waste for its weight)', active: 'an active swimmer (above average waste)', normal: '', sedentary: 'sedentary (below average waste)', grazer: 'a grazer (low waste)', shrimp: 'tiny waste per animal', shell: 'a snail (very little waste)', applesnail: 'a big snail (low waste)', herp: 'a land animal (little reaches the water)', sessile: 'fixed in place (very little waste)' };
@@ -32,7 +32,7 @@ export function whyOf(S: TankSetup, r: Stocking, key: WhyKey, units: Units, flag
     if (key === 'filter' && WASTE[c.cls]) notes.push(WASTE[c.cls] + (c.cls === 'normal' ? '' : `: waste counted ${MET_CLASS[c.cls]}x (our judgment)`));
     const f = flags(c.name); if (f) notes.push(f);
     const p = now.get(c.id) ?? 0, gp = grownPts?.get(c.id);
-    return { name: c.name, n: c.n, pts: p, ...(gp !== undefined && Math.abs(gp - p) >= 2 ? { grownPts: gp } : {}), notes };
+    return { id: c.id, name: c.name, n: c.n, pts: p, ...(gp !== undefined && Math.abs(gp - p) >= 2 ? { grownPts: gp } : {}), notes };
   }).sort((a, b) => b.pts - a.pts);
   const tot = total(g ?? r, key), cur = total(r, key);
   const grown = g && Number.isFinite(tot) && Math.abs(tot - cur) >= 2 ? `When everything is full grown (about ${months} month${months === 1 ? '' : 's'}) this reads ${Math.round(tot)}%` : undefined;
