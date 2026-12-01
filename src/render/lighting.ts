@@ -588,6 +588,12 @@ export const DEPTH_MAX = 0.08, DEPTH_HUE = 0.5, DEPTH_FROM = 0.5, DEPTH_SAT = 0.
 /** Fish-only light cap (lane FA2): 1 = a fish's light gain never exceeds 1 and its highlight shoulder starts at 0.82; 0 = the old lift (A/B in the dev page: window.__fishCap). */
 export const FISH_CAP = { value: 1 };
 if (import.meta.env?.DEV && typeof window !== 'undefined') (window as unknown as { __fishCap: unknown }).__fishCap = FISH_CAP;
+/** R239 step 3 (Nathan 2026-12-01: "model them as actual spines with webbing"): thin dark ray lines with a lighter, thinner-looking web between them on a median fin (no geometry, no new texture; faded out where the rays are finer than a pixel). */
+const FIN_RAYS = `#ifdef USE_MAP
+if (vFinR > 0.02) { float frPh = vMapUv.x * 280.0, frA = smoothstep(0.02, 0.06, vFinR) * (1.0 - smoothstep(1.0, 2.2, fwidth(frPh))), frR = pow(0.5 + 0.5 * cos(frPh), 3.0);
+  outgoingLight *= 1.0 - 0.17 * frA * frR; outgoingLight *= 1.0 + 0.07 * frA * (1.0 - frR) * smoothstep(0.03, 0.2, vFinR); }
+#endif
+`;
 function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithUniforms) {
   this.userData.pre?.(shader); // the material's own patch (hardscape: glass clip and grit) still applies under the lighting
   Object.assign(shader.uniforms, LU, CAST, AU, FXU, CAUS(), { uAlgH: { value: this.userData.solid ? 1 : 0 }, uCard: { value: this.userData.card ? 1 : 0 }, uSub: { value: this.userData.sub ? 1 : 0 }, uFish: { value: this.userData.fish ? 1 : 0 }, uPane: { value: this.userData.pane ? 1 : 0 }, uRoomMat: { value: this.userData.room ? 1 : 0 }, uFishCard: { value: this.userData.fishCard ? 1 : 0 }, uFishRing: { value: this.userData.noRing ? 0 : 1 }, uFishCap: FISH_CAP });
@@ -596,14 +602,15 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
     .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvAqP = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz; vAqN = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * normal);\n#else\nvAqP = (modelMatrix * vec4(transformed, 1.0)).xyz; vAqN = normalize(mat3(modelMatrix) * normal);\n#endif');
   if (this.userData.swim) { // swim in place (lane FX1, swim.ts): the card and the solid body of a fish that swims move as one; before vAqP reads the position
     Object.assign(shader.uniforms, SWIM);
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\n' + SWIM_DECL).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + SWIM_VERT);
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying float vFinR;\n' + SWIM_DECL).replace('#include <begin_vertex>', '#include <begin_vertex>\nvFinR = aFinH;\n' + SWIM_VERT);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFinR;\n'); // R239 step 3: FIN_RAYS reads it
   }
   // hardscape relief (lane HS): a solid's lighting reads aqNn, the normal bent by the grit height field (items.ts gritN)
   const relief = this.userData.solid && shader.fragmentShader.includes('gritK()');
   const aqFrag = relief ? 'vec3 aqNn = vec3(0.0, 1.0, 0.0);\n' + AQ_FRAG.replaceAll('normalize(vAqN)', 'aqNn') : AQ_FRAG;
   if (relief) shader.fragmentShader = shader.fragmentShader.replace('diffuseColor.rgb *= gritK();', 'diffuseColor.rgb *= gritK();\n  aqNn = normalize(vAqN); if (uFxRelief > 0.5) aqNn = gritN(aqNn, vAqP);');
   shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\n' + aqFrag + AQ_TONE_GLSL)
-    .replace('#include <opaque_fragment>', 'vec3 aqLt = aqLight();\n' +
+    .replace('#include <opaque_fragment>', (this.userData.swim ? FIN_RAYS : '') + 'vec3 aqLt = aqLight();\n' +
       // caustics (plan VF5): the fixture's share of the light, redistributed into the focused net
       'aqLt += max(aqLt - vec3(uAmb), 0.0) * aqCaus(' + (relief ? 'aqNn' : 'normalize(vAqN)') + ');\n' +
       // fish only (lane FA2): the light may dim a fish but never lift it past its painted colour (a gain above 1 plus the low shoulder flattened pale flanks toward white)
