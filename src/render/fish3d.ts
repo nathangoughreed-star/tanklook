@@ -1192,11 +1192,14 @@ export function cardFinLayer(g: THREE.BufferGeometry): THREE.BufferGeometry | nu
   if (!hh || !ix) return null;
   const hmax = [0, 0], umin = [1e9, 1e9], umax = [-1e9, -1e9];
   for (let i = 0; i < pos.count; i++) if (hh.getX(i) > 0) { const k = pos.getY(i) >= 0 ? 0 : 1; hmax[k] = Math.max(hmax[k], hh.getX(i)); umin[k] = Math.min(umin[k], pos.getX(i)); umax[k] = Math.max(umax[k], pos.getX(i)); }
+  // thickness is taken against the fin's own top in that column of the card (not the tallest point of the fin), so it closes to nothing along the whole free edge: no gap between the layers at the outline (Nathan 2026-12-01)
+  const colMax = new Map<string, number>(), ck = (i: number) => (pos.getY(i) >= 0 ? 0 : 1) + ':' + pos.getX(i).toFixed(4);
+  for (let i = 0; i < pos.count; i++) if (hh.getX(i) > 0) colMax.set(ck(i), Math.max(colMax.get(ck(i)) ?? 0, hh.getX(i)));
   const z = new Float32Array(pos.count), keep: number[] = [];
   for (let i = 0; i < pos.count; i++) {
-    const k = pos.getY(i) >= 0 ? 0 : 1, h = hh.getX(i); if (h <= 0 || hmax[k] <= 0) continue;
-    const taper = (1 - Math.min(1, h / hmax[k])) ** 1.5, front = smooth(umin[k] + 0.45 * (umax[k] - umin[k]), umin[k] + 0.9 * (umax[k] - umin[k]), pos.getX(i));
-    z[i] = 0.012 * (taper * (0.7 + 0.8 * front) + 0.3 * front * smooth(0.6, 1, h / hmax[k])) * (k ? 1 : 1);
+    const k = pos.getY(i) >= 0 ? 0 : 1, h = hh.getX(i), cm = colMax.get(ck(i)) ?? 0; if (h <= 0 || cm <= 0) continue;
+    const taper = (1 - Math.min(1, h / cm)) ** 1.2, front = smooth(umin[k] + 0.45 * (umax[k] - umin[k]), umin[k] + 0.9 * (umax[k] - umin[k]), pos.getX(i));
+    z[i] = 0.012 * taper * (0.7 + 0.8 * front);
   }
   const a = ix.array;
   for (let t = 0; t < a.length; t += 3) if (hh.getX(a[t]) > 0 || hh.getX(a[t + 1]) > 0 || hh.getX(a[t + 2]) > 0) keep.push(a[t], a[t + 1], a[t + 2]);
