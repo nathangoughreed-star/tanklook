@@ -1,36 +1,153 @@
 {
-  "_about": "Registry of build-time fixes for build-B fish (the lesson ratchet). `python -I scripts/fish-gate.py --live` checks every fish in src/data/fishLive.json against it. RULE: a commit that lands a new BUILD-time fix (fish-build.py, fish-new.py, fishroot.py, fish-autosat.py, fish-outline.py, a spec field) adds an entry here in the same commit, and the chat that lands it either rebuilds the affected live fish or lists them as owed. Render-time fixes (photofish.ts, fish3d.ts, projart.ts) reach every fish on their own: list them with kind 'render' so the history is in one place; they are never checked.",
-  "_checks": {
-    "stamp_or_rebuild": "pass if build stamp (anatomy render.pipeline.lessons) holds this id; else, for builds that predate stamps, if the fish's anatomy file was last committed after `commit_time` (a rebuild rewrites it). Weaker: a hand edit of the anatomy also counts.",
-    "spec_any": "pass if any of spec `fields` is truthy, or spec[`or_false`] is false (opaque fins).",
-    "anatomy_path": "pass if the dotted `path` exists in the anatomy json."
+ "_about": "Registry of build-time fixes for build-B fish (the lesson ratchet). `python -I scripts/fish-gate.py --live` checks every fish in src/data/fishLive.json against it. RULE: a commit that lands a new BUILD-time fix (fish-build.py, fish-new.py, fishroot.py, fish-autosat.py, fish-outline.py, a spec field) adds an entry here in the same commit, and the chat that lands it either rebuilds the affected live fish or lists them as owed. Render-time fixes (photofish.ts, fish3d.ts, projart.ts) reach every fish on their own: list them with kind 'render' so the history is in one place; they are never checked.",
+ "_checks": {
+  "stamp_or_rebuild": "pass if build stamp (anatomy render.pipeline.lessons) holds this id; else, for builds that predate stamps, if the fish's anatomy file was last committed after `commit_time` (a rebuild rewrites it). Weaker: a hand edit of the anatomy also counts.",
+  "spec_any": "pass if any of spec `fields` is truthy, or spec[`or_false`] is false (opaque fins).",
+  "anatomy_path": "pass if the dotted `path` exists in the anatomy json."
+ },
+ "_applies_if": "optional: 'proxy' = spec.fishshapes.proxy_for or spec.width_range set; 'spec:<key>' = that spec key present; 'root_band' = spec.root_band not 0. A lesson that does not apply to a fish is skipped.",
+ "rev": 1,
+ "lessons": [
+  {
+   "id": "root-band-soft",
+   "commit": "37247951",
+   "commit_time": "2026-11-25T16:56:00-05:00",
+   "kind": "build",
+   "applies_if": "root_band",
+   "check": "stamp_or_rebuild",
+   "stamp_by": "fish-build",
+   "stamp_if": "root_band",
+   "what": "fishroot.py smoothed factor map (the hard mask blotched the angelfish); rebuilt for the 25 pre-b7 fish only"
   },
-  "_applies_if": "optional: 'proxy' = spec.fishshapes.proxy_for or spec.width_range set; 'spec:<key>' = that spec key present; 'root_band' = spec.root_band not 0. A lesson that does not apply to a fish is skipped.",
-  "rev": 1,
-  "lessons": [
-    {"id": "root-band-soft", "commit": "37247951", "commit_time": "2026-11-25T16:56:00-05:00", "kind": "build", "applies_if": "root_band", "check": "stamp_or_rebuild", "stamp_by": "fish-build", "stamp_if": "root_band",
-     "what": "fishroot.py smoothed factor map (the hard mask blotched the angelfish); rebuilt for the 25 pre-b7 fish only"},
-    {"id": "proxy-depth-band", "commit": "cde23b2f", "commit_time": "2026-11-25T18:04:04-05:00", "kind": "build", "applies_if": "proxy", "check": "stamp_or_rebuild",
-     "what": "fish-new.py: a proxy fish keeps the sheet's drawn depth inside 0.75 x low .. 1.3 x high of the proxy range (row 64). fish-new is not fish-build, so only the rebuild time can show it"},
-    {"id": "fin-opacity-check", "commit": "b72b9882", "commit_time": "2026-11-24T13:35:11-05:00", "kind": "build", "check": "spec_any", "fields": ["fin_opacity_source"], "or_false": "fin_opacity",
-     "what": "fin transparency class checked against reference photos (fish-fin-class.py); spec records fin_opacity_source, or fin_opacity false for opaque fins"},
-    {"id": "autosat", "commit": "b7500c34", "commit_time": "2026-11-24T08:24:06-05:00", "kind": "build", "check": "spec_any", "fields": ["sat", "sat_auto"],
-     "what": "fish-autosat.py sets sat so mid-body saturation matches the sheet (method row 58); a hand-set sat also counts"},
-    {"id": "front-mouth-wide-pass", "commit": "8d623ccd", "commit_time": "2026-11-25T13:15:26-05:00", "kind": "build", "applies_if": "spec:fy0", "check": "stamp_or_rebuild", "stamp_by": "fish-build",
-     "what": "front layer registered on the mouth with a third, wide eye-detection pass; matters only for narrow faces whose spec sets fy0 (three-spot)"},
-    {"id": "fg1-caudal-notch", "commit": "7b253093", "commit_time": "2026-11-26T10:53:49-05:00", "kind": "build", "check": "anatomy_path", "path": "anatomy.fins.caudal.notchFrac",
-     "what": "FG1 unit 3: fish-outline.py measures the caudal notch (forked vs round) and records fins.caudal.notchFrac; the gate's tail checks read it. The other FG1 units (proxy-depth photo check, fin-class family table) write only to the work folder / spec and are covered by fin-opacity-check"},
-    {"id": "eye-3d-smaller", "commit": "5fdc07d4", "commit_time": "2026-11-25T15:42:32-05:00", "kind": "render", "what": "photofish.ts / fish3d.ts: 3D eye covers the iris only, seated shallower"},
-    {"id": "top-view-head-width", "commit": "1d87779d", "commit_time": "2026-11-25T17:59:58-05:00", "kind": "render", "what": "photofish.ts / projart.ts / fish3d.ts: top views keep the head's drawn width; spec width_fit 'uniform' is optional per fish; fish-mass.py now mirrors the soft cap (a check, not an output)"},
-    {"id": "pectoral-beat", "commit": "f85ed5cc", "commit_time": "2026-11-25T13:10:36-05:00", "kind": "render", "what": "fish3d.ts: pectoral beat, body and size"},
-    {"id": "pelvic-uncupped", "commit": "0325490a", "commit_time": "2026-11-25T20:04:27-05:00", "kind": "render", "what": "fish3d.ts: pelvic fins no longer lifted into the belly"},
-    {"id": "cutout-colour-bleed", "commit": "FP1", "commit_time": "2026-11-29T09:30:00-05:00", "kind": "build", "check": "stamp_or_rebuild", "stamp_by": "fish-build",
-     "what": "fish-cutout-card.py: no masked paste (it darkened every edge pixel), soft edge pixels take the colour of the nearest opaque pixel, colour and alpha resized apart; fish-build.py saves webp exact=True. Ported from claude/ocellaris-b7-fix (R218); fixes the grey halo on fin edges"},
-    {"id": "sheet-fix", "commit": "FP1", "commit_time": "2026-11-29T09:30:00-05:00", "kind": "build", "applies_if": "spec:sheet_fix", "check": "stamp_or_rebuild", "stamp_by": "fish-build",
-     "what": "spec sheet_fix boxes: scripts/fishfix.py removes painted barbels/hairs from every panel and the card sheet before the build (danio). Ported from fish-fixes-pre-b7 (R218)"},
-    {"id": "fin-tone", "commit": "FP1", "commit_time": "2026-11-30T09:00:00-05:00", "kind": "build", "applies_if": "spec:fin_tone", "check": "stamp_or_rebuild", "stamp_by": "fish-build",
-     "what": "spec fin_tone: fish-cutout-card.py --tone-inv makes the card the per-pixel inverse of the shader boost plus ACES, so saturated orange fins keep their hue (CPD fins 16 -> 12 deg without it). Ported from cranky-borg bdc1d270 (R218)"},
-    {"id": "pale-fin-ring", "commit": "FP1", "commit_time": "2026-11-29T09:30:00-05:00", "kind": "render", "what": "lighting.ts AQ_MAP: the dark outline ring weakens where the card's edge colour is pale (needs the colour bleed above; older cards unchanged)"},
-    {"id": "feeler-widen", "commit": "FP1", "commit_time": "2026-11-29T09:30:00-05:00", "kind": "render", "what": "photofish.ts / textures.ts / fish3d.ts: a ribbon-thin pelvic (gourami feeler) is widened to 0.35 % SL each side, filled with its own colour and hung down and back (R146a)"}
-  ]
+  {
+   "id": "proxy-depth-band",
+   "commit": "cde23b2f",
+   "commit_time": "2026-11-25T18:04:04-05:00",
+   "kind": "build",
+   "applies_if": "proxy",
+   "check": "stamp_or_rebuild",
+   "what": "fish-new.py: a proxy fish keeps the sheet's drawn depth inside 0.75 x low .. 1.3 x high of the proxy range (row 64). fish-new is not fish-build, so only the rebuild time can show it"
+  },
+  {
+   "id": "fin-opacity-check",
+   "commit": "b72b9882",
+   "commit_time": "2026-11-24T13:35:11-05:00",
+   "kind": "build",
+   "check": "spec_any",
+   "fields": [
+    "fin_opacity_source"
+   ],
+   "or_false": "fin_opacity",
+   "what": "fin transparency class checked against reference photos (fish-fin-class.py); spec records fin_opacity_source, or fin_opacity false for opaque fins"
+  },
+  {
+   "id": "autosat",
+   "commit": "b7500c34",
+   "commit_time": "2026-11-24T08:24:06-05:00",
+   "kind": "build",
+   "check": "spec_any",
+   "fields": [
+    "sat",
+    "sat_auto"
+   ],
+   "what": "fish-autosat.py sets sat so mid-body saturation matches the sheet (method row 58); a hand-set sat also counts"
+  },
+  {
+   "id": "front-mouth-wide-pass",
+   "commit": "8d623ccd",
+   "commit_time": "2026-11-25T13:15:26-05:00",
+   "kind": "build",
+   "applies_if": "spec:fy0",
+   "check": "stamp_or_rebuild",
+   "stamp_by": "fish-build",
+   "what": "front layer registered on the mouth with a third, wide eye-detection pass; matters only for narrow faces whose spec sets fy0 (three-spot)"
+  },
+  {
+   "id": "fg1-caudal-notch",
+   "commit": "7b253093",
+   "commit_time": "2026-11-26T10:53:49-05:00",
+   "kind": "build",
+   "check": "anatomy_path",
+   "path": "anatomy.fins.caudal.notchFrac",
+   "what": "FG1 unit 3: fish-outline.py measures the caudal notch (forked vs round) and records fins.caudal.notchFrac; the gate's tail checks read it. The other FG1 units (proxy-depth photo check, fin-class family table) write only to the work folder / spec and are covered by fin-opacity-check"
+  },
+  {
+   "id": "eye-3d-smaller",
+   "commit": "5fdc07d4",
+   "commit_time": "2026-11-25T15:42:32-05:00",
+   "kind": "render",
+   "what": "photofish.ts / fish3d.ts: 3D eye covers the iris only, seated shallower"
+  },
+  {
+   "id": "top-view-head-width",
+   "commit": "1d87779d",
+   "commit_time": "2026-11-25T17:59:58-05:00",
+   "kind": "render",
+   "what": "photofish.ts / projart.ts / fish3d.ts: top views keep the head's drawn width; spec width_fit 'uniform' is optional per fish; fish-mass.py now mirrors the soft cap (a check, not an output)"
+  },
+  {
+   "id": "pectoral-beat",
+   "commit": "f85ed5cc",
+   "commit_time": "2026-11-25T13:10:36-05:00",
+   "kind": "render",
+   "what": "fish3d.ts: pectoral beat, body and size"
+  },
+  {
+   "id": "pelvic-uncupped",
+   "commit": "0325490a",
+   "commit_time": "2026-11-25T20:04:27-05:00",
+   "kind": "render",
+   "what": "fish3d.ts: pelvic fins no longer lifted into the belly"
+  },
+  {
+   "id": "cutout-colour-bleed",
+   "commit": "FP1",
+   "commit_time": "2026-11-29T09:30:00-05:00",
+   "kind": "build",
+   "check": "stamp_or_rebuild",
+   "stamp_by": "fish-build",
+   "what": "fish-cutout-card.py: no masked paste (it darkened every edge pixel), soft edge pixels take the colour of the nearest opaque pixel, colour and alpha resized apart; fish-build.py saves webp exact=True. Ported from claude/ocellaris-b7-fix (R218); fixes the grey halo on fin edges"
+  },
+  {
+   "id": "sheet-fix",
+   "commit": "FP1",
+   "commit_time": "2026-11-29T09:30:00-05:00",
+   "kind": "build",
+   "applies_if": "spec:sheet_fix",
+   "check": "stamp_or_rebuild",
+   "stamp_by": "fish-build",
+   "what": "spec sheet_fix boxes: scripts/fishfix.py removes painted barbels/hairs from every panel and the card sheet before the build (danio). Ported from fish-fixes-pre-b7 (R218)"
+  },
+  {
+   "id": "fin-tone",
+   "commit": "FP1",
+   "commit_time": "2026-11-30T09:00:00-05:00",
+   "kind": "build",
+   "applies_if": "spec:fin_tone",
+   "check": "stamp_or_rebuild",
+   "stamp_by": "fish-build",
+   "what": "spec fin_tone: fish-cutout-card.py --tone-inv makes the card the per-pixel inverse of the shader boost plus ACES, so saturated orange fins keep their hue (CPD fins 16 -> 12 deg without it). Ported from cranky-borg bdc1d270 (R218)"
+  },
+  {
+   "id": "pale-fin-ring",
+   "commit": "FP1",
+   "commit_time": "2026-11-29T09:30:00-05:00",
+   "kind": "render",
+   "what": "lighting.ts AQ_MAP: the dark outline ring weakens where the card's edge colour is pale (needs the colour bleed above; older cards unchanged)"
+  },
+  {
+   "id": "feeler-widen",
+   "commit": "FP1",
+   "commit_time": "2026-11-29T09:30:00-05:00",
+   "kind": "render",
+   "what": "photofish.ts / textures.ts / fish3d.ts: a ribbon-thin pelvic (gourami feeler) is widened to 0.35 % SL each side, filled with its own colour and hung down and back (R146a)"
+  },
+  {
+   "id": "belly-sheet",
+   "commit": "FB1",
+   "commit_time": "2026-11-30T20:00:00-05:00",
+   "kind": "render",
+   "what": "fish-belly.py + photofish.ts + fish3d.ts bellyPlate: suckerfish (bristlenose, oto, plecos) take their underside, sucker mouth and belly from a generated ventral sheet (spec belly_img, public/art/fish/<id>-belly.webp) instead of the procedural BELLIES painter (R237)"
+  }
+ ]
 }

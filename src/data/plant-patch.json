@@ -2,22 +2,181 @@
  "_note": "Established-patch density per plant (lane PD1, R234, 2026-11-30): the most stems / crowns per square inch a fully established, well-fed (CO2 + ferts) patch of the plant carries; the Stems slider cannot go past it for the spread chosen. Floaters: the densest mat as a multiple of the species' own density (Density slider). Every number is a GUESS from the sources named, flagged in `conf`; the user can override the limit per plant (Item.stemsMax / Item.densMax). A plant not listed has no limit. The tank-tier scale is in src/scene/patch.ts.",
  "asOf": "2026-11-30",
  "stems": {
-  "grass": { "perSqIn": 3, "conf": "guess", "src": "Gensou plants vallisneria 1.2-2 in apart (0.25-0.7 per sq in) at the start; Aquarium Co-Op forum: established it gets too thick and is thinned monthly. About 4-6x the planting density.", "url": "https://gensou.sg/vallisneria-care-guide/ ; https://forum.aquariumcoop.com/topic/28384-big-vallisneria" },
-  "hairgrass": { "perSqIn": 3, "conf": "guess", "src": "Same spacing as vallisneria (1.2-2 in apart); hairgrass fills to a lawn. See research/plant-propagation-price.md, hairgrass.", "url": "research/plant-propagation-price.md" },
-  "sagittaria": { "perSqIn": 2, "conf": "guess", "src": "Vendor guide: 5-10 plants per 12x12 in (0.04-0.07 per sq in) at planting, well-established carpet in 2-3 months; each plant then throws runners. Count not stated.", "url": "https://www.aquariumcoop.com/blogs/aquarium/dwarf-sagittaria" },
-  "balansae": { "perSqIn": 1, "conf": "guess", "src": "Slow: 2-4 daughters per mother per year after a 3-6 month lag; broad leaves need room. Row of 5-10 plants for a curtain.", "url": "https://gensou.sg/" },
-  "crypt": { "perSqIn": 0.5, "conf": "guess", "src": "Spreads by runners into a stand of plants a few inches apart; no source gives a count.", "url": "research/plant-propagation-price.md" },
-  "stem": { "perSqIn": 2, "conf": "guess", "src": "Stems planted about 1 in apart (1 per sq in) and branch after trimming; 2Hr Aquarist minimum 0.5 in apart (4 per sq in) is the hard floor.", "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-rotala-macrandra" },
-  "stemred": { "perSqIn": 2, "conf": "guess", "src": "As stem: about 1 in apart, at least 0.5 in.", "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-rotala-macrandra" },
-  "rotala": { "perSqIn": 3, "conf": "guess", "src": "Stems 0.5-1 in apart (1-4 per sq in); bushes into a dense clump after several trims.", "url": "https://www.tfhmagazine.com/articles/aquatic-plants/rotala-rotundifolia" },
-  "ludwigia": { "perSqIn": 1.5, "conf": "guess", "src": "5-7 stems per tight group, about 1 group per 2-3 sq in (estimate); thicker stems than rotala.", "url": "https://gensou.sg/?p=20937" },
-  "hornwort": { "perSqIn": 2, "conf": "guess", "src": "A 6-12 stem bunch per tank; doubles in weeks, no density given.", "url": "research/plant-propagation-price.md" },
-  "anacharis": { "perSqIn": 2, "conf": "guess", "src": "Stems about 1 in apart; a bunch is 6-15 stems; no density given.", "url": "research/plant-propagation-price.md" }
+  "grass": {
+   "perSqIn": 3,
+   "conf": "guess",
+   "src": "Gensou plants vallisneria 1.2-2 in apart (0.25-0.7 per sq in) at the start; Aquarium Co-Op forum: established it gets too thick and is thinned monthly. About 4-6x the planting density.",
+   "url": "https://gensou.sg/vallisneria-care-guide/ ; https://forum.aquariumcoop.com/topic/28384-big-vallisneria"
+  },
+  "hairgrass": {
+   "perSqIn": 3,
+   "conf": "guess",
+   "src": "Same spacing as vallisneria (1.2-2 in apart); hairgrass fills to a lawn. See research/plant-propagation-price.md, hairgrass.",
+   "url": "research/plant-propagation-price.md"
+  },
+  "sagittaria": {
+   "perSqIn": 2,
+   "conf": "guess",
+   "src": "Vendor guide: 5-10 plants per 12x12 in (0.04-0.07 per sq in) at planting, well-established carpet in 2-3 months; each plant then throws runners. Count not stated.",
+   "url": "https://www.aquariumcoop.com/blogs/aquarium/dwarf-sagittaria"
+  },
+  "balansae": {
+   "perSqIn": 1,
+   "conf": "guess",
+   "src": "Slow: 2-4 daughters per mother per year after a 3-6 month lag; broad leaves need room. Row of 5-10 plants for a curtain.",
+   "url": "https://gensou.sg/"
+  },
+  "crypt": {
+   "perSqIn": 0.5,
+   "conf": "guess",
+   "src": "Spreads by runners into a stand of plants a few inches apart; no source gives a count.",
+   "url": "research/plant-propagation-price.md"
+  },
+  "stem": {
+   "perSqIn": 2,
+   "conf": "guess",
+   "src": "Stems planted about 1 in apart (1 per sq in) and branch after trimming; 2Hr Aquarist minimum 0.5 in apart (4 per sq in) is the hard floor.",
+   "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-rotala-macrandra"
+  },
+  "stemred": {
+   "perSqIn": 2,
+   "conf": "guess",
+   "src": "As stem: about 1 in apart, at least 0.5 in.",
+   "url": "https://www.2hraquarist.com/blogs/freshwater-aquarium-plants-guide/how-to-grow-rotala-macrandra"
+  },
+  "rotala": {
+   "perSqIn": 3,
+   "conf": "guess",
+   "src": "Stems 0.5-1 in apart (1-4 per sq in); bushes into a dense clump after several trims.",
+   "url": "https://www.tfhmagazine.com/articles/aquatic-plants/rotala-rotundifolia"
+  },
+  "ludwigia": {
+   "perSqIn": 1.5,
+   "conf": "guess",
+   "src": "5-7 stems per tight group, about 1 group per 2-3 sq in (estimate); thicker stems than rotala.",
+   "url": "https://gensou.sg/?p=20937"
+  },
+  "hornwort": {
+   "perSqIn": 2,
+   "conf": "guess",
+   "src": "A 6-12 stem bunch per tank; doubles in weeks, no density given.",
+   "url": "research/plant-propagation-price.md"
+  },
+  "anacharis": {
+   "perSqIn": 2,
+   "conf": "guess",
+   "src": "Stems about 1 in apart; a bunch is 6-15 stems; no density given.",
+   "url": "research/plant-propagation-price.md"
+  }
  },
  "floaters": {
-  "salvinia": { "mat": 2, "conf": "guess", "src": "Doubling times from peer-reviewed floater growth studies (research/plant-propagation-price.md): a mat piles up past one layer of leaves.", "url": "research/plant-propagation-price.md" },
-  "redroot": { "mat": 1.5, "conf": "guess", "src": "As salvinia; larger rosettes pile up less.", "url": "research/plant-propagation-price.md" },
-  "frogbit": { "mat": 1.5, "conf": "guess", "src": "As salvinia; leaves overlap into a double layer.", "url": "research/plant-propagation-price.md" },
-  "lettuce": { "mat": 1.5, "conf": "guess", "src": "As salvinia; big rosettes.", "url": "research/plant-propagation-price.md" }
+  "salvinia": {
+   "mat": 2,
+   "conf": "guess",
+   "src": "Doubling times from peer-reviewed floater growth studies (research/plant-propagation-price.md): a mat piles up past one layer of leaves.",
+   "url": "research/plant-propagation-price.md"
+  },
+  "redroot": {
+   "mat": 1.5,
+   "conf": "guess",
+   "src": "As salvinia; larger rosettes pile up less.",
+   "url": "research/plant-propagation-price.md"
+  },
+  "frogbit": {
+   "mat": 1.5,
+   "conf": "guess",
+   "src": "As salvinia; leaves overlap into a double layer.",
+   "url": "research/plant-propagation-price.md"
+  },
+  "lettuce": {
+   "mat": 1.5,
+   "conf": "guess",
+   "src": "As salvinia; big rosettes.",
+   "url": "research/plant-propagation-price.md"
+  }
+ },
+ "timeline": {
+  "_note": "R235: when a placed patch's extra stems / crowns start (growth, 0..1) and how its width follows growth (width = progress^wexp). CURVES ARE GUESSES shaped by the sourced rates in research/plant-growth-vs-spread.md; CO2 and feeding only change the speed (Time -> growth, GROW_RATE), not these curves. End state at growth 1 is unchanged. Floaters: their patch radius already grows exponentially with growth (render/plant3d.ts, radius x len ratio about 10, area doubles about 6 times), close to the sourced 4-6 doublings, so no entry. `daughters` (crypts, balansae): a patch cannot grow past (1 + daughters) x the stems it was planted with by growth 1 (R235, Nathan 'build it'); the end state at 100% changes for these. A user's own Patch limit overrides it.",
+  "grass": {
+   "start": 0.2,
+   "wexp": 1.3,
+   "conf": "guess",
+   "src": "runner plant: leaf growth first, runners 1-2 in/wk (spread:growth 0.7-1.0); new crowns from growth 0.2, width g^1.3 (GUESS curve from sourced runner rates; Gensou vallisneria guide)",
+   "doc": "research/plant-growth-vs-spread.md"
+  },
+  "sagittaria": {
+   "start": 0.3,
+   "wexp": 1.4,
+   "conf": "guess",
+   "src": "runners appear 2-4 wk after planting, carpet in 2-3 months (SOURCED retailer guides, Co-Op/Gensou); spread:growth 0.4-0.5; crowns from 0.3, width g^1.4 (GUESS curve)",
+   "doc": "research/plant-growth-vs-spread.md"
+  },
+  "hairgrass": {
+   "start": 0,
+   "wexp": 1.0,
+   "conf": "guess",
+   "src": "runners 1-2 cm/wk with CO2, half or less without (SOURCED Gensou, Co-Op); spread:growth 0.5-0.8, so in step (curve = GUESS)",
+   "doc": "research/plant-growth-vs-spread.md"
+  },
+  "crypt": {
+   "start": 0.5,
+   "wexp": 2.0,
+   "conf": "guess",
+   "src": "first runner after 2-3 months, then about 0.5-1 plant per month (GUESS from Gensou wendtii, TFH); crowns from 0.5, width g^2 (GUESS)",
+   "doc": "research/plant-growth-vs-spread.md",
+   "daughters": 3,
+   "daughtersSrc": "GUESS: first runner after 2-3 months, then about 0.5-1 new plant per month (Gensou wendtii, TFH; plant-growth-vs-spread.md), so about 3 daughters per mother over the growth range; an unsourced estimate"
+  },
+  "balansae": {
+   "start": 0.5,
+   "wexp": 2.0,
+   "conf": "guess",
+   "src": "2-4 daughters per mother per year after a 3-6 month lag (SOURCED retailer; see plant-propagation-price.md); treated as crypt (GUESS)",
+   "doc": "research/plant-growth-vs-spread.md",
+   "daughters": 3,
+   "daughtersSrc": "SOURCED (retailer): 2-4 daughters per mother per year after a 3-6 month lag (research/plant-propagation-price.md, balansae); 3 = the middle of 2-4"
+  },
+  "stem": {
+   "start": 0.05,
+   "wexp": 1.5,
+   "conf": "guess",
+   "src": "extra tops early (2-3 per stem per trim, SOURCED Aquatic Motiv), width lags (spread:growth about 0.2, GUESS); tops from 0.05, width g^1.5",
+   "doc": "research/plant-growth-vs-spread.md"
+  },
+  "stemred": {
+   "start": 0.05,
+   "wexp": 1.5,
+   "conf": "guess",
+   "src": "as stem (same growth habit and trim response; see stem)",
+   "doc": "research/plant-growth-vs-spread.md"
+  },
+  "rotala": {
+   "start": 0.05,
+   "wexp": 1.5,
+   "conf": "guess",
+   "src": "2-3 branches per trim, many more with CO2 (SOURCED 2Hr, TFH); width g^1.5 (GUESS)",
+   "doc": "research/plant-growth-vs-spread.md"
+  },
+  "ludwigia": {
+   "start": 0.05,
+   "wexp": 1.5,
+   "conf": "guess",
+   "src": "2-3 tops per stem per trim (SOURCED Aquatic Motiv); width g^1.5 (GUESS)",
+   "doc": "research/plant-growth-vs-spread.md"
+  },
+  "hornwort": {
+   "start": 0.05,
+   "wexp": 1.0,
+   "conf": "guess",
+   "src": "fragments root anywhere, doubles in about 10 days at peak (SOURCED Aquifarm, Co-Op): width in step",
+   "doc": "research/plant-growth-vs-spread.md"
+  },
+  "anacharis": {
+   "start": 0.05,
+   "wexp": 1.0,
+   "conf": "guess",
+   "src": "doubles in about 12 days at peak (SOURCED); width in step (GUESS curve)",
+   "doc": "research/plant-growth-vs-spread.md"
+  }
  }
 }
