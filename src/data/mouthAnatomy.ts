@@ -23,7 +23,7 @@ export function pack(a: MouthAnatomy): Float32Array {
   const f = FAMILY[a.family], X = (px: number) => px / a.W - 0.5, Y = (py: number) => (a.H / 2 - py) / a.W;
   const [fx, fy] = [X(a.lipFront[0]), Y(a.lipFront[1])], [cx, cy] = [X(a.corner[0]), Y(a.corner[1])], slope = (cy - fy) / (cx - fx);
   const slit = a.slit ?? f.slit, o = new Float32Array(20);
-  o.set([fx, fy, slope, 0], 0);
+  o.set([fx, fy, 0.5 * slope, 0.5 * slope / (cx - fx)], 0); // a curved lip line: flat at the lip front, steepening to the corner (the end points are unchanged)
   o.set([X(a.hinge[0]), Y(a.hinge[1]), (a.gapeMaxDeg ?? f.gapeMaxDeg) * Math.PI / 180, slit], 4);
   o.set(a.gillRear.map(X), 8); o.set(a.gillHinge.map(X), 12);
   o.set([Y(a.gillY[0]), Y(a.gillY[1]), a.lift ?? f.lift, slit], 16);

@@ -1,21 +1,43 @@
 // MG2: the dark linings behind the mouth slit and the gill slit (what you see THROUGH the hole in the skin), built from the same landmarks. Two ellipsoids inside the head, rigged
 // (aRig = 1: they follow the body's turn and bend), carrying the swim patch so the jaw's swing moves the mouth lining with it. Lazy: only a fish with anatomy loads this.
 import * as THREE from 'three';
+import { applyLighting } from './lighting';
 import type { MouthAnatomy } from '../data/mouthAnatomy';
 
 const shared = new Map<string, THREE.BufferGeometry>();
-/** Adds the mouth lining and the gill chamber to `grp` (the fish's unit-frame group), once; `src` = a body mesh of that group, whose per-draw hook (channels -> uniforms) they reuse. */
+/** Vertex colours for the mouth lining: pink at the rim (front, where the lips are), dark red-brown inside (the throat), a paler pink roof. */
+function liningColours(g: THREE.BufferGeometry, cx: number, rx: number, ry: number) {
+  const p = g.attributes.position, c: number[] = [];
+  for (let i = 0; i < p.count; i++) {
+    const f = Math.min(1, Math.max(0, ((p.getX(i) - cx) / rx + 1) / 2)), roof = Math.max(0, (p.getY(i) / ry)) * 0.4, k = Math.pow(f, 1.6); // f 1 = front (rim)
+    c.push(0.045 + 0.13 * k + 0.03 * roof, 0.01 + 0.04 * k + 0.015 * roof, 0.012 + 0.045 * k + 0.015 * roof);   // dark red-brown inside .. pink at the rim (the lighting pass lifts it)
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+}
+let gillTex: THREE.CanvasTexture | undefined;
+/** Gill filaments: bright red combs on dark red, thin gaps between (a 64 x 16 canvas wrapped round the chamber, so the lines run like the filaments of the arch). */
+function filaments() {
+  if (gillTex) return gillTex;
+  const c = document.createElement('canvas'); c.width = 64; c.height = 16; const x = c.getContext('2d')!;
+  x.fillStyle = '#5a0c10'; x.fillRect(0, 0, 64, 16);
+  for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#d02a2c' : '#a01a1e'; x.fillRect(i * 4 + 0.5, 0, 2.6, 16); }
+  gillTex = new THREE.CanvasTexture(c); gillTex.wrapS = THREE.RepeatWrapping; gillTex.colorSpace = THREE.SRGBColorSpace; return gillTex;
+}
+/** Adds the mouth lining and the gill chamber to `grp` (the fish's unit-frame group), once; `src` = a body mesh of that group, whose per-draw hook (channels -> uniforms) they reuse.
+ *  aRig 0.6 / 0.7 tell the vertex stage (mouth.ts) to collapse the part while the mouth / the cover is shut, so the closed fish is exactly today's. */
 export function addMouthParts(grp: THREE.Group, a: MouthAnatomy, src: THREE.Mesh) {
   if (grp.userData.moParts) return; grp.userData.moParts = true;
   const X = (px: number) => px / a.W - 0.5, Y = (py: number) => (a.H / 2 - py) / a.W;
-  const one = (key: string, cx: number, cy: number, rx: number, ry: number, rz: number, col: number) => {
-    let g = shared.get(key); if (!g) { g = new THREE.SphereGeometry(1, 14, 10); g.scale(rx, ry, rz); g.translate(cx, cy, 0); g.setAttribute('aRig', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); g.userData.keep = true; shared.set(key, g); }
-    const m = new THREE.MeshBasicMaterial({ color: col }); m.userData.swim = true; m.userData.fish = true;
-    const mesh = new THREE.Mesh(g, m); mesh.onBeforeRender = src.onBeforeRender; mesh.frustumCulled = false; grp.add(mesh); return mesh;
+  const one = (key: string, cx: number, cy: number, rx: number, ry: number, rz: number, rig: number, mat: THREE.MeshBasicMaterial, colours: boolean) => {
+    let g = shared.get(key); if (!g) { g = new THREE.SphereGeometry(1, 20, 12); g.scale(rx, ry, rz); g.translate(cx, cy, 0); g.setAttribute('aRig', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(rig), 1)); if (colours) liningColours(g, cx, rx, ry); g.userData.keep = true; shared.set(key, g); }
+    mat.userData.swim = true; mat.userData.fish = true; mat.userData.moLining = true;
+    const mesh = new THREE.Mesh(g, mat);
+    mesh.onBeforeRender = src.onBeforeRender; mesh.frustumCulled = false; grp.add(mesh); return mesh;
   };
   const [lx, ly] = a.lipFront, [cx, cy] = a.corner;
   // the mouth lining sits behind the lips, between the corner and the front of the head; the gill chamber under the cover, red (gill filaments)
-  one(a.art + ':mouth', X((lx + cx) / 2 - 12), Y((ly + cy) / 2 + 14), 0.05, 0.045, 0.032, 0x3a1612);
+  one(a.art + ':mouth', X((lx + cx) / 2 - 14), Y((ly + cy) / 2 + 2), 0.066, 0.07, 0.04, 0.6, new THREE.MeshBasicMaterial({ vertexColors: true }), true);
   const gx = (a.gillRear[1] + a.gillHinge[1]) / 2, gy = (a.gillY[0] + a.gillY[1]) / 2;
-  one(a.art + ':gill', X(gx - 8), Y(gy), 0.05, 0.1, 0.034, 0x4a0f10);
+  one(a.art + ':gill', X(gx - 8), Y(gy), 0.035, 0.085, 0.03, 0.7, new THREE.MeshBasicMaterial({ map: filaments() }), false);
+  applyLighting(grp as unknown as THREE.Scene); // lazily added parts miss the viewer's scene-wide lighting + swim patch: the collapse and the lit look come from it
 }

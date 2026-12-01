@@ -44,7 +44,7 @@ export function mouth1Controls(v: Viewer, mode0: string, hold: number[]) {
     for (const vp of (v as unknown as { vps: { scene?: { traverse(f: (o: { userData?: Record<string, unknown> }) => void): void } }[] }).vps) vp.scene?.traverse(o => {
       if (!o.userData?.roam) return;
       if (!o.userData.moA && !location.search.includes('nocav')) { const g = (o as unknown as { children: { type: string; userData: Record<string, unknown>; children: unknown[] }[] }).children.find(c => c.type === 'Group'); if (g) void import('../render/mouthParts').then(m => m.addMouthParts(g as never, MOUTH.oscar, g.children[0] as never)); }
-      o.userData.moA = pack1; o.userData.gape = Math.max(c.g, 0.001);   // floor: see research/mg2-gate1.md (open anomaly: at exactly 0 the oscar renders pink-washed, with or without this layer)
+      o.userData.moA = pack1; o.userData.gape = c.g;
        o.userData.oper = c.o; o.userData.protr = c.p; o.userData.throat = c.t;
     });
     (v as unknown as { dirty: boolean }).dirty = true; requestAnimationFrame(loop);
