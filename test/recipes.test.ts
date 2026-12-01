@@ -10,7 +10,9 @@ const NOW = Date.UTC(2026, 10, 2);
 const byName = (n: string) => TANK_MODELS.find(m => m.name === n && !m.terrarium)!;
 const LONG20 = byName('20 gal long'), BREEDER40 = byName('40 gal breeder');
 const roster = (S: TankSetup) => S.fish.map(f => f.species).sort().join(',');
-const welfare = (S: TankSetup) => summaryOf(S).cats.map(c => `${c.id}:${c.level}`).join(' ');
+// EV4 (R225): a plant's light / CO2 shortfall (item.plant) is in the verdict but is not animal welfare, and the plants differ with the density, so it is left out here
+const RANKW = { ok: 0, unknown: 1, caution: 2, problem: 3 } as const;
+const welfare = (S: TankSetup) => summaryOf(S).cats.map(c => `${c.id}:${c.items.filter(i => !i.plant).reduce<keyof typeof RANKW>((w, i) => RANKW[i.level] > RANKW[w] ? i.level : w, 'ok')}`).join(' ');
 const hidesAndClimbs = shelterCount;
 const withLooks = ARCHETYPES.filter(a => a.recipe.looks.length);
 
