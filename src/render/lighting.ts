@@ -621,7 +621,9 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
       '  aqM = max(max(outgoingLight.r, outgoingLight.g), outgoingLight.b);\n' +
       '  float aqKn = uFishCap > 0.5 ? 0.82 : 0.6; if (aqM > aqKn) outgoingLight *= (aqKn + (1.0 - aqKn) * (1.0 - exp(-(aqM - aqKn) / (1.0 - aqKn)))) / aqM;\n' +
       '  vec3 aqV = normalize(cameraPosition - vAqP); float aqRim = pow(1.0 - abs(dot(normalize(vAqN), aqV)), 3.0);\n' +
-      '  outgoingLight += uLCol * (uBright * uNorm * aqSpec * 0.16) + vec3(0.03, 0.04, 0.045) * aqRim * min(dot(aqLt, vec3(0.333)), 1.5);\n' +
+      // the sheen is a gloss on the paint, so a near-black marking keeps most of its black (a lamp highlight added flat lifted a panda cory's black saddle from ~28 to ~86 of 255); pale paint gets all of it
+      '  float aqSh = mix(0.1, 1.0, smoothstep(0.04, 0.4, dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722))));\n' +
+      '  outgoingLight += (uLCol * (uBright * uNorm * aqSpec * 0.16) + vec3(0.03, 0.04, 0.045) * aqRim * min(dot(aqLt, vec3(0.333)), 1.5)) * aqSh;\n' +
       // fish stand out (render.pop): the outline darkens where the body turns edge-on, so it reads against sand or leaves
       '  outgoingLight *= 1.0 - 0.55 * uPop * smoothstep(0.55, 0.95, 1.0 - abs(dot(normalize(vAqN), aqV)));\n' +
       '  outgoingLight = min(outgoingLight, vec3(1.0));\n' +
