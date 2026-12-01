@@ -24,7 +24,7 @@ float moSm(vec4 a, float f) { f = clamp(f, 0.0, 1.0) * 3.0; int i = int(min(floo
  *  forward (protrusion), the throat swells, the gill cover lifts off the flank about its front hinge and its REAR EDGE steps away from the body behind it (that step is the slit). */
 export const MOUTH_VERT = DBG === -1 ? '' : `vMoR = aRig > 0.5 ? vec3(9.0) : transformed; // rigged parts (eyes, the lining meshes) are never cut
 if ((aRig > 0.55 && aRig < 0.65 && uMoK.x < 0.04) || (aRig > 0.65 && aRig < 0.75 && uMoK.y < 0.04)) transformed = vec3(0.0); // MG3: the linings exist only while the opening does (closed = today's fish, nothing under the skin shows)
-if (aRig > 0.55 && aRig < 0.65) { float mls = 0.4 + 0.45 * smoothstep(0.04, 0.9, uMoK.x), mly = uMoA.y + 0.35 * (uMoJ.y - uMoA.y); transformed.y = mly + (transformed.y - mly) * mls; transformed.z *= mls; } // the mouth lining grows with the gape
+if (aRig > 0.55 && aRig < 0.65) { float mls = smoothstep(0.04, 0.22, uMoK.x) * (0.4 + 0.5 * smoothstep(0.04, 0.9, uMoK.x)), mly = uMoA.y + 0.35 * (uMoJ.y - uMoA.y); transformed.y = mly + (transformed.y - mly) * mls; transformed.z *= 0.55 + 0.45 * mls; transformed.x -= 0.02 * (1.0 - smoothstep(0.04, 0.3, uMoK.x)); } // the mouth lining grows with the gape
 if (uMoK.x < 0.04 && aRig > 0.75 && aRig < 0.95) transformed = vec3(0.0); // teeth: only while the mouth is open
 else if (aRig > 0.75 && aRig < 0.85) { float mta = uMoK.x * uMoJ.z, mtc = cos(mta), mts = sin(mta); vec2 mtr = transformed.xy - uMoJ.xy; transformed.xy = vec2(mtr.x * mtc + mtr.y * mts, -mtr.x * mts + mtr.y * mtc) + uMoJ.xy; } // the lower row swings with the jaw
 else if (aRig > 0.85 && aRig < 0.95) transformed.x += uMoK.z * 0.02; // the upper row slides with the protrusion
@@ -47,18 +47,18 @@ if (aSwL > 0.0 && aRig < 0.5 && dot(uMoK, vec4(1.0)) > 0.0005) {
 export const MOUTH_FRAG_CUT = DBG === -1 ? '' : DBG === 0 ? 'float moB = 0.0, moE = 9.0, moOr = 9.0;' : `float moB = 0.0, moE = 9.0, moOr = 9.0;
 if (dot(uMoK.xy, vec2(1.0)) > 0.0005) {
   float mdd = uMoA.y + (uMoA.z + uMoA.w * (vMoR.x - uMoA.x)) * (vMoR.x - uMoA.x) - vMoR.y, mwx = smoothstep(uMoJ.x, uMoJ.x + 0.035, vMoR.x);
-  float mfx = (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x), msx = (mfx - 0.5) / 0.62, mzz = vMoR.z / 0.058, msx2 = msx * msx, mzz2 = mzz * mzz * smoothstep(0.62, 0.9, mfx); // the sides narrow the hole only at the front (the O seen head-on), not along the flank
+  float mfx = (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x), msx = (mfx - 0.5) / 0.62, mzz = vMoR.z / 0.07, msx2 = msx * msx, mzz2 = mzz * mzz; // the sides narrow the hole only at the front (the O seen head-on), not along the flank
   moB = uMoJ.w * (0.25 + 0.8 * smoothstep(0.05, 0.6, uMoK.x)) * min(1.0, uMoK.x * 6.0) * sqrt(max(1.0 - msx2 * msx2, 0.0)) * sqrt(max(1.0 - mzz2 * mzz2, 0.0)); // an oval hole: round at the front and the sides (seen head-on it is the O of the photos), pointed at the corner
   moE = abs(mdd);
   if (mwx > 0.5 && moE < moB) discard;
   float mf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mb = 0.8 * uMoY.w * min(1.0, uMoK.y * 1.5) * smoothstep(0.3, 0.85, mf) * (1.0 - smoothstep(0.95, 1.05, mf));
   moOr = vMoR.x - mxe + 0.35 * mb; if (mb > 0.0004 && abs(moOr) < mb) discard; // a crescent: widest low on the cover, pointed at both ends, a little behind the rest edge
-  if (mwx > 0.5 && moE < moB + 0.0045) moE = moE - moB; else moE = 9.0;
+  if (mwx > 0.5 && moE < moB + 0.007) moE = moE - moB; else moE = 9.0;
   moOr = mb > 0.0004 ? abs(moOr) - mb : 9.0;
 }
 `;
 /** Fragment, B (after the paint is read): the lips and the gill rim take the lining colour (dark pink), so the opening has an edge, not a cut. */
-export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `if (moE < 0.0045 || moOr < 0.0035) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.11, 0.1), 0.65 * (1.0 - min(min(moE, moOr) / 0.0045, 1.0)));
+export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `if (moE < 0.007 || moOr < 0.005) { float mq = 1.0 - min(min(moE / 0.007, moOr / 0.005), 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.36, 0.17, 0.16), 0.65 * mq * mq * (3.0 - 2.0 * mq)); } // a soft wet rim: skin eases into flesh over about a loft cell, no hard edge
 `;
 
 /** Sets the six uniforms for this fish just before it draws (swim.ts hookCalm): the channels from userData, the packed anatomy (Float32Array(20): A, J, R, H, Y) or all zero. */

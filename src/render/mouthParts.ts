@@ -11,8 +11,9 @@ function liningColours(g: THREE.BufferGeometry, cx: number, rx: number, ry: numb
   const p = g.attributes.position, c: number[] = [];
   for (let i = 0; i < p.count; i++) {
     const f = Math.min(1, Math.max(0, ((p.getX(i) - cx) / rx + 1) / 2)), roof = Math.max(0, (p.getY(i) / ry)) * 0.4, k = Math.pow(f, 1.6); // f 1 = front (rim)
-    const fl = Math.max(0, -p.getY(i) / ry), t = Math.min(1, k + 0.45 * fl); // the floor (tongue) is pale like the rim; only the throat behind is dark
-    c.push(0.05 + 0.17 * t * t + 0.03 * roof, 0.028 + 0.1 * t * t + 0.02 * roof, 0.03 + 0.1 * t * t + 0.02 * roof);   // pinkish-grey flesh, paler to the front and on the floor, darker in the throat (Nathan's open-mouth photo search, research/screens/MG3/ref)
+    const fl = Math.max(0, -p.getY(i) / ry), t = Math.min(1, k + 0.3 * fl);
+    const zz = Math.abs(p.getZ(i)) / (ry * 0.55), ao = 0.25 + 0.75 * Math.pow(t, 1.3) * (1 - 0.55 * Math.min(1, zz * zz)) * (1 - 0.35 * Math.max(0, 1 - Math.abs(p.getY(i)) / ry) * 0); // depth occlusion: dark deep in the cavity and toward its sides, lit near the rim and on the floor
+    c.push((0.06 + 0.2 * t * t + 0.03 * roof) * ao * 1.0, (0.03 + 0.1 * t * t + 0.02 * roof) * ao * 1.0, (0.034 + 0.1 * t * t + 0.02 * roof) * ao * 1.0);
   }
   g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
 }
@@ -31,8 +32,8 @@ let gillTex: THREE.CanvasTexture | undefined;
 function filaments() {
   if (gillTex) return gillTex;
   const c = document.createElement('canvas'); c.width = 64; c.height = 16; const x = c.getContext('2d')!;
-  x.fillStyle = '#5a0c10'; x.fillRect(0, 0, 64, 16);
-  for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#d02a2c' : '#a01a1e'; x.fillRect(i * 4 + 0.5, 0, 2.6, 16); }
+  x.fillStyle = '#2c0509'; x.fillRect(0, 0, 64, 16);
+  for (let i = 0; i < 32; i++) { x.fillStyle = i % 3 ? '#5a0e15' : '#40080e'; x.fillRect(i * 2 + 0.3, 0, 1.2, 16); }
   gillTex = new THREE.CanvasTexture(c); gillTex.wrapS = THREE.RepeatWrapping; gillTex.colorSpace = THREE.SRGBColorSpace; return gillTex;
 }
 /** Adds the mouth lining and the gill chamber to `grp` (the fish's unit-frame group), once; `src` = a body mesh of that group, whose per-draw hook (channels -> uniforms) they reuse.
@@ -49,10 +50,10 @@ export function addMouthParts(grp: THREE.Group, a: MouthAnatomy, src: THREE.Mesh
   };
   const [lx, ly] = a.lipFront, [cx, cy] = a.corner;
   // the mouth lining sits behind the lips, between the corner and the front of the head; the gill chamber under the cover, red (gill filaments)
-  one(a.art + ':mouth', X((lx + cx) / 2 - 14), Y((ly + cy) / 2 + 2), 0.066, 0.07, 0.04, 0.6, new THREE.MeshBasicMaterial({ vertexColors: true }), true);
+  one(a.art + ':mouth', X((lx + cx) / 2 - 14), Y((ly + cy) / 2 + 2), 0.066, 0.07, 0.06, 0.6, new THREE.MeshBasicMaterial({ vertexColors: true }), true);
   const gx = (a.gillRear[1] + a.gillHinge[1]) / 2, gy = (a.gillY[0] + a.gillY[1]) / 2;
   one(a.art + ':gill', X(gx - 22), Y(gy), 0.03, 0.085, 0.026, 0.7, new THREE.MeshBasicMaterial({ map: filaments() }), false);
-  { // teeth: rows along the mouth line (lower row 0.8, upper 0.9)
+  if (typeof location !== 'undefined' && location.search.includes('teeth=1')) { // teeth (OFF by default for now, review 2026-12-01: details distract from the lips, jaw and cavity): rows along the mouth line (lower row 0.8, upper 0.9)
     const lineY = (x: number) => { const fx = X(lx), fy = Y(ly), sl = (Y(cy) - fy) / (X(cx) - fx), d = x - fx; return fy + 0.5 * sl * d + 0.5 * sl / (X(cx) - fx) * d * d; };
     for (const [up, rig] of [[false, 0.8], [true, 0.9]] as const) {
       const m = new THREE.MeshBasicMaterial({ color: 0xe8dccb }); m.userData.swim = true; m.userData.fish = true; m.userData.moLining = true;

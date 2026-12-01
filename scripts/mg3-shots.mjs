@@ -44,7 +44,7 @@ if (DO_ST) {
     await setup(az, el, zoom);
     for (const [sn, g, o, p, t] of STATES) {
       await ev(`__mouthSet(${g >= 0}); __mouthHold(${Math.max(g, 0)}, ${o}, ${p}, ${t}); 1`); await sleep(sn === 'closed' ? 4000 : 600);
-      const [x, y] = await headAt(); const w = 420, h = 320;
+      let [x, y] = await headAt(), w = +(process.env.MG3_W ?? 420), h = +(process.env.MG3_H ?? 320); if (process.env.MG3_FULL) { x = 0; y = 0; w = 1280; h = 800; } // MG3_FULL=1: the whole view (normal viewing distance)
       await grab(`oscar-${vn}-${sn}.png`, x, y, w, h);
     }
     console.log('stills', vn);
