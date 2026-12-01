@@ -259,11 +259,8 @@ export const gulpFor = (id: string, bottom: boolean, dark: boolean): { perHour: 
   return { perHour: g.perHour * (dark ? g.night ?? 1 : 1), dart: g.dart ?? bottom };
 };
 
-/** R254 (FN2, Nathan 2026-12-01): spiny-finned fish carry the dorsal (and anal) fin folded flat along the body at rest and raise it to display, threaten, startle; a species not listed
- *  keeps it erect (betta, angels, discus, tetras, livebearers, gouramis: soft or sail-like fins). Share folded at rest, 0..1 (shader uDFold; pose.dorsalFold overrides it).
- *  Evidence and the general ethogram: research/behavior/dorsal-fin-posture.md (oscar photos seen; the other groups still to be checked against photos) */
-export const DORSAL_REST: Record<string, number> = Object.fromEntries([
-  'kribensis', 'convict', 'firemouth', 'electricblueacara', 'jackdempsey', 'frontosa', 'demasoni', 'kadango', 'livingstonii', 'peacock', 'afra', 'cockatoo', 'agassizii', 'bolivianram', 'yellowlab', 'oscar', 'threespot',
-  'peacockgudgeon', 'bumblebeegoby', 'greenspotpuffer', 'peapuffer', 'banggai', 'pajamacardinal', 'cardinal', 'foxface', 'bluetang', 'yellowtang', 'koletang', 'nasotang', 'powderbluetang', 'royalgramma', 'ocellaris', 'domino', 'bluedamsel', 'chromis',
-  'coralbeauty', 'flameangel', 'copperband', 'orchiddottyback', 'sixline', 'flamehawk', 'mandarin', 'yellowtailblue', 'watchman',
-].map(id => [id, 0.85]));
+/** R254 (FN2, Nathan 2026-12-01): share of the dorsal / anal fin folded at REST, 0..1 (shader uDFold; pose.dorsalFold overrides it). A relaxed cichlid, puffer or marine perch holds
+ *  the dorsal at least partly raised: Commons photos of kribensis hovering and resting (Cichlidae_Pelvicachromis_pulcher_4.jpg, Barwniak_i_narybek.JPG) show it up, and the hobby reads a
+ *  tight clamp as stress, submission or illness. So nothing is folded by default except where a photo shows it (oscar, cruising: Commons "2013. Крым 928 / 931"). Behavior folds it for
+ *  darting, fast cruising, hiding and squeezing through cover (pose.dorsalFold = 1) and raises it to display. Evidence: research/behavior/dorsal-fin-posture.md. */
+export const DORSAL_REST: Record<string, number> = { oscar: 0.5 };
