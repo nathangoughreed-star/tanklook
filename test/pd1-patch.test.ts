@@ -87,4 +87,11 @@ describe('PD1 established-patch limit', () => {
     const { s, it } = mk('crypt'); it.spread = 3 * IN; it.stems = 1;
     const t = patchTarget(it, s)!; expect(t.start).toBe(PATCH_TIME.crypt.start); expect(t.wexp).toBe(2);
   });
+  it('R235: a crypt cannot grow past (1 + daughters) x its planted stems; a user limit overrides', () => {
+    const { s, it } = mk('crypt'); it.spread = 6 * IN; it.stems = 2;
+    expect(stemLimit(it, s)!).toBeGreaterThan(8);
+    const t = patchTarget(it, s)!; expect(t.fill).toBe(2 * (1 + 3));
+    it.stemsMax = 20; expect(patchTarget(it, s)!.fill).toBeGreaterThan(8);
+    const g = mk('grass'); g.it.spread = 6 * IN; g.it.stems = 2; expect(patchTarget(g.it, g.s)!.fill).toBeGreaterThan(8);
+  });
 });
