@@ -1,0 +1,67 @@
+// R240 mouth contact: the crawlers' (bristlenose, oto) snout-to-surface gap, measured on the PRESENTED pose (position + quaternion, as the renderer draws it).
+// The mouth point is the snout tip on the belly plane: 0.46 body lengths ahead of the body centre and `off` below it (checked against the drawn pleco in a side-on
+// close-up, 2026-12-01: tip at 0.45 BL, belly line on the sand). Gap = distance from that point to the nearest surface (hit shapes, glass, floor); negative = inside it.
+// Runs the sim long from several start surfaces (floor, all four panes, cave, rock, wood are reached by walking) and reports mean and 95th percentile per surface
+// type and per state. Set MOUTH_REPORT=1 to print the table.
+import { describe, expect, it } from 'vitest';
+import { buildAffordance } from '../src/behavior/affordance';
+import { bh1Scene } from '../src/behavior/bh1Scene';
+import { makeCrawlerSim } from '../src/behavior/crawlSim';
+import type { ClingSpec } from '../src/scene/clingSim';
+
+const S = bh1Scene().tanks[0], map = buildAffordance(S, S.tank);
+const rot = (q: { qx: number; qy: number; qz: number; qw: number }, v: [number, number, number]): [number, number, number] => {
+  const { qx: x, qy: y, qz: z, qw: w } = q, ix = w * v[0] + y * v[2] - z * v[1], iy = w * v[1] + z * v[0] - x * v[2], iz = w * v[2] + x * v[1] - y * v[0], iw = -x * v[0] - y * v[1] - z * v[2];
+  return [ix * w + iw * -x + iy * -z - iz * -y, iy * w + iw * -y + iz * -x - ix * -z, iz * w + iw * -z + ix * -y - iy * -x];
+};
+const kindOf = (item: number | null) => { const it = S.items.find(i => i.id === item); return !it ? '?' : it.kind === 'cave' ? 'cave' : it.kind === 'stone' ? 'rock' : it.variant === 'planter' ? 'other' : 'wood'; };
+const g: [number, number, number] = [0, 0, 0];
+/** Surface type under a point: floor / glass / water line (from the pane normal) or the hard piece's kind. */
+function surfaceOf(x: number, y: number, z: number): { type: string; gap: number } {
+  const h = map.hardDist(x, y, z), c = map.env.clearance(x, y, z, g, 80), vertical = Math.abs(g[1]) > 0.7, up = g[1] > 0;
+  const pane = Math.min(x, L - x, -z, z + D); // exact glass planes
+  const best = Math.min(h, pane, vertical ? c : 1e9);
+  if (best === h) return { type: kindOf(map.surfaceAt(x, y, z).item), gap: h };
+  if (best === pane) return { type: 'glass', gap: pane };
+  return { type: up ? 'floor' : 'waterline', gap: c };
+}
+const pct = (a: number[], p: number) => { const s = a.slice().sort((u, v) => u - v); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
+
+const L = S.tank.L, D = S.tank.D, fl = (x: number, z: number) => map.env.floorAt(x, z);
+type Start = { surf: string; x: number; y: number; z: number; n: [number, number, number]; h: [number, number, number] };
+const starts = (off: number): Start[] => [
+  { surf: 'floor', x: 450, y: fl(450, -150) + off, z: -150, n: [0, 1, 0], h: [1, 0, 0] },
+  { surf: 'front', x: 500, y: 150, z: -off, n: [0, 0, -1], h: [1, 0, 0] },
+  { surf: 'back', x: 300, y: 150, z: -D + off, n: [0, 0, 1], h: [1, 0, 0] },
+  { surf: 'left', x: off, y: 150, z: -200, n: [1, 0, 0], h: [0, 1, 0] },
+  { surf: 'right', x: L - off, y: 150, z: -200, n: [-1, 0, 0], h: [0, 1, 0] },
+];
+const KINDS: [string, number, number][] = [['bristlenose', 125, 12], ['oto', 40, 6]];
+
+let dbg = 0;
+export function measure(secs = 400, seeds = [3, 4, 5]) {
+  const rows: Record<string, number[]> = {};
+  for (const [kind, len, off] of KINDS) for (const st of starts(off)) for (const seed of seeds) {
+    const spec = { id: 900 + seed, kind, len, off, creep: 0, dart: 0, dartEvery: 0, still: 0, rect: true, home: { surf: st.surf, x: st.x, y: st.y, z: st.z, n: st.n, h: st.h } } as ClingSpec & { kind: string };
+    const sim = makeCrawlerSim([spec], map, seed);
+    for (let t = 0; t < secs; t += 0.1) {
+      sim.step(0.1);
+      const act = sim.act(spec.id), p = sim.pose(spec.id)!;
+      if (act === 'swim' || p.curl || p.retract) continue;
+      const state = act.startsWith('graze') ? 'suck' : act.startsWith('rest') ? 'rest' : 'crawl';
+      const m = rot(p, [0.46 * len, -off, 0]), sf = surfaceOf(p.x + m[0], p.y + m[1], p.z + m[2]);
+      if ((globalThis as { process?: { env: Record<string, string> } }).process?.env.MOUTH_DBG && sf.gap > 4 && dbg++ < 15) console.log('DBG', kind, sf.type, act, sf.gap.toFixed(1), 'internal', sim.mouthGap?.(spec.id)?.toFixed(1), 'pitch', sim.mouthPitch?.(spec.id)?.toFixed(0), 'shift', sim.mouthShift?.(spec.id)?.toFixed(1), 'len', len, [p.x, p.y, p.z].map(Math.round).join());
+      if (sf.gap > 40) continue; // not near any surface (a transition)
+      for (const key of [`${kind} ${sf.type} ${state}`, `${kind} ${sf.type} all`, `${kind} all ${state}`]) (rows[key] ??= []).push(Math.abs(sf.gap));
+    }
+  }
+  return rows;
+}
+
+describe('crawler mouth contact (presented pose)', () => {
+  const rows = measure();
+  if ((globalThis as { process?: { env: Record<string, string> } }).process?.env.MOUTH_REPORT) for (const k of Object.keys(rows).sort()) console.log(k.padEnd(34), String(rows[k].length).padStart(6), 'mean', (rows[k].reduce((a, b) => a + b, 0) / rows[k].length).toFixed(1), 'p95', pct(rows[k], 0.95).toFixed(1));
+  it('a grazing or resting snout is within 3 mm of its surface, on every surface type met (95th percentile)', () => {
+    for (const k of Object.keys(rows)) { const [, type, state] = k.split(' '); if (state === 'crawl' || type === 'all' || rows[k].length < 40) continue; expect(pct(rows[k], 0.95), k).toBeLessThan(3); }
+  });
+});
