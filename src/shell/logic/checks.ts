@@ -10,6 +10,7 @@ import { checksNote } from '../../scene/rules';
 import { stockingMemo, plural, type Stocking } from '../../scene/stocking';
 import { roomWorking, type RoomWorking } from '../../ui/logic/room';
 import { bar as barOf } from '../../ui/logic/habitat';
+import { whyOf, type WhyData, type WhyKey } from './why';
 import { tileState, topBy, tankSizeLine, type Bar, type TileState, type TopRow } from '../../ui/logic/habitat';
 import { stockSummary, type StockSummary, type CatLevel } from '../../ui/stockSummary';
 import { demandOf, drivers, type Demand, type UserProfile } from '../../demand';
@@ -50,7 +51,7 @@ export interface HabitatView {
   pill: { tone: Tone; word: string };
   sizeLine: string;
   cats: { label: string; word: string; tone: Tone; items: { text: string; /** HV: the one-click fix that states its effect (shell/logic/lifeFix.ts), for a missing heater or filter */ fix?: FixPlan; /** R117: the "Fix it" button's destination, when the row has an obvious section */ go?: GoTarget }[] }[];
-  bars: { key: string; label: string; bar: Bar; tone: Tone; top: TopRow[]; topLines: string[]; /** HV: the Room bar's working: ticks at 75 and 100, the count-as line, the headroom */ room?: RoomWorking }[];
+  bars: { key: string; label: string; bar: Bar; tone: Tone; top: TopRow[]; topLines: string[]; /** HV: the Room bar's working: ticks at 75 and 100, the count-as line, the headroom */ room?: RoomWorking; /** SX1 (R152): the per-species working, computed when opened */ why?: () => WhyData }[];
   warnings: { tone: Tone; text: string }[];
   reason: string;
   /** HV: the heater / filter the animals need and the tank lacks (scene/lifeSupport.ts), the same list the checklist, cost drawer and plan sheet read */
@@ -65,6 +66,8 @@ export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMe
   const tooBig = st.fit?.fits === false;
   const pill = empty ? { tone: 'neutral' as Tone, word: S.water.on ? 'No animals' : 'No water' }
     : { tone: tooBig && sm.worst === 'ok' ? 'bad' as Tone : TONE[sm.worst], word: `${sm.worstWord}${tooBig ? ' · too big' : ''}${sm.unchecked ? ` · ${sm.unchecked} not checked` : ''}` };
+  // SX1: a species named in a check line below (compatibility, size, needs) says so in its row: the first such line
+  const flagOf = (name: string) => { for (const c of sm.cats) for (const i of c.items) if (i.text.replace(/^\d+ /, '').startsWith(name)) return `In the checks: ${i.text.length > 110 ? i.text.slice(0, 107) + '...' : i.text}`; return undefined; };
   // HV: a share of the bar's fill, not of the tank: one species fills all of what is used ("all of the room used"), several say their part of it
   const lines = (top: TopRow[], what = 'the load') => top.length === 1 && top[0].share > 0.995 && !top[0].note ? [`All of ${what} is ${plural(top[0].n, top[0].name)}`]
     : top.map(t => `${plural(t.n, t.name)}: ${t.note ?? `${Math.round(t.share * 100)}% of ${what}`}`);
@@ -72,13 +75,13 @@ export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMe
     { key: 'water', label: 'Room used', bar: st.water, top: topBy(r, 'space') },
     { key: 'floor', label: 'Floor', bar: st.floor, top: st.topFloor },
     ...(st.topMin.length ? [{ key: 'min', label: 'Tank minimum', bar: st.min, top: st.topMin }] : []),
-  ].map(b => ({ ...b, tone: toneOfBar(b.bar), topLines: lines(b.top, b.key === 'water' ? 'the room used' : b.key === 'floor' ? 'the floor used' : 'the load'), ...(b.key === 'water' ? { room: roomWorking(S, r) } : {}) }));
+  ].map(b => ({ ...b, tone: toneOfBar(b.bar), topLines: lines(b.top, b.key === 'water' ? 'the room used' : b.key === 'floor' ? 'the floor used' : 'the load'), ...(b.key === 'water' ? { room: roomWorking(S, r) } : {}), ...(b.key === 'water' || b.key === 'floor' ? { why: () => whyOf(S, r, b.key as WhyKey, units, flagOf) } : {}) }));
   // R153: the filtration meter back in the drawer, with the live-plant credit visible and tagged as our judgment (stocking.ts PLANT_MAX: up to +25 % filter capacity, a documented guess).
   // It is a meter of how hard the filter works, never the verdict; its colour stops at amber because the waste classes behind it are our judgment (no red from an unsourced rule).
   if (!empty && st.filter === 'chosen' && Number.isFinite(r.filtrationPercent)) {
     const fb = barOf(r.filtrationPercent), credit = Math.round((r.capacity.plants - 1) * 100), n = r.capacity.plantCount;
     const lines = [credit > 0 ? `Live plants (${n}) add about ${credit}% to the filter's capacity here: our judgment, a documented guess, up to 25%` : 'No live plants are counted toward the filter (up to 25% extra capacity with about 15 plants per 26 gal: our judgment)'];
-    bars.push({ key: 'filter', label: 'Filtration', bar: fb, tone: fb.level === 'ok' ? 'ok' : 'warn', top: [], topLines: lines });
+    bars.push({ key: 'filter', label: 'Filtration', bar: fb, tone: fb.level === 'ok' ? 'ok' : 'warn', top: [], topLines: lines, why: () => whyOf(S, r, 'filter', units, flagOf) });
   }
   const warnings = [
     ...(st.compat ? [{ tone: st.compat.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: st.compat.text }] : []),

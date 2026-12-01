@@ -12,6 +12,7 @@ import { Icon, Meter, Pill } from './ui';
 import { useEffect, useState as useS } from 'preact/hooks';
 import { aqView, aqCheck, onAq } from './logic/aq';
 import type { TankSetup } from '../scene/types';
+import { plural } from '../scene/stocking';
 
 /** R117: "Fix it" takes the user to the section where the problem is fixed by hand. It navigates only: nothing is applied. */
 function GoButton({ to, label = 'Fix it' }: { to: GoTarget; label?: string }) {
@@ -33,6 +34,26 @@ function AqRow({ S }: { S: TankSetup }) {
   );
 }
 
+/** SX1 (R152): "Who fills it?" under a bar: each species' points of the bar, biggest first, with the plain-words reasons. Built only when opened. */
+function Who({ b }: { b: HabitatView['bars'][number] }) {
+  const [open, setOpen] = useState(false);
+  if (!b.why) return null;
+  const w = open ? b.why() : undefined;
+  return (
+    <details class="who" data-who={b.key} onToggle={e => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
+      <summary>Who fills it?</summary>
+      {w ? <>
+        <div class="hint">{w.how}</div>
+        <ul class="dlist whylist">{w.rows.map(r => (
+          <li data-why-row><b>{plural(r.n, r.name)}: {Math.round(r.pts)} of the {b.bar.text}</b>{r.grownPts !== undefined ? <> (about {Math.round(r.grownPts)} when grown)</> : null}
+            {r.notes.length ? <div class="hint">{r.notes.join('. ')}.</div> : null}</li>
+        ))}</ul>
+        {w.grown ? <div class="hint" data-why-grown>{w.grown}.</div> : null}
+      </> : null}
+    </details>
+  );
+}
+
 function Habitat({ v, aq, onFix }: { v: HabitatView; aq?: boolean; onFix?: (p: FixPlan) => void }) {
   return (
     <>
@@ -48,6 +69,7 @@ function Habitat({ v, aq, onFix }: { v: HabitatView; aq?: boolean; onFix?: (p: F
           {b.topLines.length ? <ul class="dlist">{b.topLines.map(t => <li>{t}</li>)}</ul> : null}
           {b.room?.countAs.length ? <ul class="dlist" data-countas>{b.room.countAs.map(t => <li>{t}</li>)}</ul> : null}
           {b.room?.headroom ? <div class="hint" data-headroom>{b.room.headroom}</div> : null}
+          <Who b={b} />
         </div>
       ))}
       {v.cats.length ? <div class="cap">By topic</div> : null}
