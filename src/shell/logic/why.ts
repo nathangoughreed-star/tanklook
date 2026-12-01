@@ -9,7 +9,7 @@ import type { TankSetup, Units } from '../../scene/types';
 
 export type WhyKey = 'water' | 'floor' | 'filter';
 export interface WhyRow { id: string; name: string; n: number; /** percentage points of the bar this species fills */ pts: number; /** the same at full grown size, when it differs by 2 points or more */ grownPts?: number; /** plain-words facts about this species' part */ notes: string[] }
-export interface WhyData { rows: WhyRow[]; /** "In 14 months, when everything is grown, this reads 112%" */ grown?: string; /** what the percent is made of */ how: string }
+export interface WhyData { rows: WhyRow[]; /** every species in the tank, so a species keeps one colour in every pie */ all: string[]; /** "In 14 months, when everything is grown, this reads 112%" */ grown?: string; /** what the percent is made of */ how: string }
 
 const WASTE: Record<MetClass, string> = { messy: 'a messy eater (makes the most waste for its weight)', active: 'an active swimmer (above average waste)', normal: '', sedentary: 'sedentary (below average waste)', grazer: 'a grazer (low waste)', shrimp: 'tiny waste per animal', shell: 'a snail (very little waste)', applesnail: 'a big snail (low waste)', herp: 'a land animal (little reaches the water)', sessile: 'fixed in place (very little waste)' };
 
@@ -39,5 +39,5 @@ export function whyOf(S: TankSetup, r: Stocking, key: WhyKey, units: Units, flag
   const how = key === 'water' ? 'Each animal takes room by its length and how much it swims; school members share. The bar is the sum over the room the water holds. Our fit, not AqAdvisor\'s.'
     : key === 'floor' ? 'Bottom dwellers take floor by their length; the bar is their floor over the tank\'s floor.'
     : 'Each animal makes waste by its weight and habits; the bar is that waste over what the filter and plants clear.';
-  return { rows, how, ...(grown ? { grown } : {}) };
+  return { rows, all: r.contributors.map(c => c.id), how, ...(grown ? { grown } : {}) };
 }
