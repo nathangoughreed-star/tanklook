@@ -143,7 +143,7 @@
    "start": 0.05,
    "wexp": 1.5,
    "conf": "guess",
-   "src": "as stem",
+   "src": "as stem (same growth habit and trim response; see stem)",
    "doc": "research/plant-growth-vs-spread.md"
   },
   "rotala": {
