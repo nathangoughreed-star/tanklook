@@ -52,6 +52,13 @@ export const SWIM_VERT = `if (uSwim.y > 0.0 && aSwL > 0.0) {
   // R208 S5: a display flare: the dorsal and anal fins snap up and out (aFinH = their height off the back / belly; the cards' y is up for the dorsal, down for the anal); 0 = every normal fish unchanged
   transformed.y += uFlare * aFinH * aSwL * 0.32 * sign(transformed.y);
   transformed.z += uSwim.y * (1.0 - swFo) * aFinH * aSwL * 0.035 * sin(6.2832 * 1.7 * uSwim.x + swPh * 1.3 + 11.0 * uv.x);
+  // R239 (Nathan 2026-12-01: "fins are constantly moving like a jet fighter's rudder and ailerons, even if slightly"): dorsal and anal fins never lie in plane. A slow cupping curve
+  // (the free tip leads, the root holds), a ray-wise travelling ripple and a quicker small flutter, all out of plane, always on; looser hovering (uCalm 0), stiffer cruising (1)
+  float fnW = smoothstep(0.0, 0.12, aFinH), fnH = aFinH * aSwL, fnL = mix(1.0, 0.55, clamp(uCalm, 0.0, 1.0)), fnT = uSwim.x;
+  transformed.z += uSwim.y * fnW * fnL * fnH * (0.34 * sin(6.2832 * 0.23 * fnT + swPh * 3.7) + 0.14 * sin(6.2832 * 0.9 * fnT + swPh * 1.9 + 17.0 * uv.x) + 0.07 * sin(6.2832 * 2.3 * fnT + swPh * 6.3 + 33.0 * uv.x));
+  // the caudal fin's rays ripple up and down the fin (v), strongest at the rear edge
+  float fcW = 1.0 - smoothstep(0.02, 0.2, uv.x), fcV = transformed.y / aSwL;
+  transformed.z += uSwim.y * fcW * (1.0 - smoothstep(0.0, 0.12, aFinH)) * fnL * aSwL * 0.03 * (sin(6.2832 * 1.3 * fnT + swPh * 2.1 + 24.0 * fcV) + 0.5 * sin(6.2832 * 0.5 * fnT + swPh * 4.7 - 9.0 * fcV));
 }
 if (uSwim.y > 0.0 && aRig > 0.5) { vec3 swRg = swimRig(0.5 - transformed.x); transformed.z += swRg.x; transformed.y += swRg.y; transformed.x += swRg.z; } // eyes, fins, barbels...: their vertices are in the body frame (fish3d rigParts)
 `;

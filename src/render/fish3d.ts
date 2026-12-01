@@ -477,6 +477,11 @@ const FLEX_VERT = `if (uSwim.y > 0.0 && aFin.x > 0.0) {
   float flRest = mix(-0.08, 0.3, flO);
   float flBeat = (0.03 + 0.17 * flO) * (0.85 + 0.15 * sin(uSwim.x * 0.5 + flP)) * sin(uSwim.x * 7.5 + flP - aFin.x * 6.0);
   transformed += normal * (aFin.y * aFin.x * (flRest + flBeat));
+}
+// R239: pelvic fins (aFin.x < 0 = minus the distance from the root): a small constant out-of-plane flutter, looser hovering; their rest pose is unchanged
+if (uSwim.y > 0.0 && aFin.x < 0.0) {
+  float pdD = -aFin.x, pdP = dot(uSwO, vec2(0.0173, 0.0291)) + aFin.y * 0.9;
+  transformed += normal * (pdD * pdD * 0.9 * mix(1.0, 0.5, clamp(uCalm, 0.0, 1.0)) * (sin(uSwim.x * 5.2 + pdP - pdD * 9.0) + 0.5 * sin(uSwim.x * 2.1 + pdP * 1.7)));
 }`;
 function flexPatch(sh: THREE.WebGLProgramParametersWithUniforms) {
   Object.assign(sh.uniforms, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold });
@@ -492,14 +497,14 @@ function flexPatch(sh: THREE.WebGLProgramParametersWithUniforms) {
  * so both flanks curl outward; `flex` = bends on the swim clock (aFin.x > 0).
  */
 
-function finSheet(box: { u0: number; v0: number; w: number; h: number }, root: [number, number], len: number, side: number, flex: boolean, thick: number, cupK = 0.22) {
+function finSheet(box: { u0: number; v0: number; w: number; h: number }, root: [number, number], len: number, side: number, flex: boolean, thick: number, cupK = 0.22, pelvicFlutter = false) {
   const NX = 10, NY = 8, pos: number[] = [], nrm: number[] = [], uv: number[] = [], fin: number[] = [], idx: number[] = [];
   for (const layer of [1, -1]) {
     const base = pos.length / 3;
     for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) {
       const s = i / NX, t = j / NY, x = box.u0 + s * box.w - root[0], y = -(box.v0 + t * box.h - root[1]), d = Math.hypot(x, y), k = Math.min(1, d / len);
       const cup = cupK * d * k, half = 0.5 * thick * (1 - k) ** 1.5;
-      pos.push(x, y, side * (cup + layer * half)); nrm.push(0, 0, 1); uv.push(s, 1 - t); fin.push(flex ? d : 0, side);
+      pos.push(x, y, side * (cup + layer * half)); nrm.push(0, 0, 1); uv.push(s, 1 - t); fin.push(flex ? d : pelvicFlutter ? -d : 0, side);
     }
     for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
       const a = base + j * (NX + 1) + i, b = a + 1, c = a + NX + 1, e = c + 1;
@@ -538,9 +543,9 @@ function finMeshes(art: string, p: Plan, bend: number, edge: EdgeMode, cling = f
     if (!mat.userData.fin) { mat.userData.fin = true; mat.userData.pre = flexPatch; } // lighting runs `pre` (lighting.ts aqPatch)
     for (const side of [1, -1]) {
       // flat (plan option, off by default): held out flat like a fish on the glass all the time (hillstream loach)
-      const flat = cling || !!(f.kind === 'pelvic' ? p.pelvic?.flat : p.pec?.flat), flex = f.kind === 'pectoral' && !flat, gk = `${key}:${side}:${flex ? 1 : 0}`;
+      const flat = cling || !!(f.kind === 'pelvic' ? p.pelvic?.flat : p.pec?.flat), flex = f.kind === 'pectoral' && !flat, pv = f.kind === 'pelvic' && !flat, gk = `${key}:${side}:${flex ? 1 : pv ? 2 : 0}`;
       let g = geoCache.get(gk);
-      if (!g) { g = finSheet(box, f.root, len, side, flex, len * 0.12, f.kind === 'pectoral' ? 0.22 : 0); g.userData.keep = true; geoCache.set(gk, g); } // pelvics uncupped: swung out about the body axis, a cup lifts their tips into the belly (b8 report 2026-11-25)
+      if (!g) { g = finSheet(box, f.root, len, side, flex, len * 0.12, f.kind === 'pectoral' ? 0.22 : 0, pv); g.userData.keep = true; geoCache.set(gk, g); } // pelvics uncupped: swung out about the body axis, a cup lifts their tips into the belly (b8 report 2026-11-25)
       const mesh = new THREE.Mesh(g, mat), a = (f.spread ?? (flat ? SPLAY : SPREAD)[f.kind]) * (finRange(art) && !cling ? 0.3 + 0.7 * Math.min(1, Math.max(0, fin)) : 1); // a folded fish holds its paired fins close too
       // root slightly inside the surface so the base never shows a gap
       // fin-map fish (tailBlend, method row 61): the belly can sit above the sheet's root (the depth profile is clamped to the fin map), so the
