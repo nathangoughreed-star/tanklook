@@ -3,6 +3,7 @@
   "pandacory": {
     "zone": "bottom",
     "gait": "darter",
+    "speed": { "legacy": true },
     "belly": 0.096,
     "speedBL": 4,
     "clock": {
@@ -400,6 +401,7 @@
   "kuhli": {
     "zone": "bottom",
     "gait": "cruiser",
+    "speed": { "hover": 0.15, "cruise": 1.0, "travel": 1.8 },
     "belly": 0.044,
     "body": "und",
     "speedBL": 1.3,
@@ -709,6 +711,8 @@
   "angel": {
     "zone": "water",
     "gait": "glider",
+    "finAmp": 0.75,
+    "pelvicAmp": 0.5,
     "belly": 0.2,
     "rest": [
       12,
@@ -735,11 +739,11 @@
     ],
     "mind": {
       "w": {
-        "rest": 0.35,
-        "forage": 0.02,
-        "explore": 1.4,
-        "follow": 0.3,
-        "hide": 0.25
+        "rest": 0.25,
+        "forage": 0,
+        "explore": 1.6,
+        "follow": 0.1,
+        "hide": 0.15
       },
       "rise": {
         "rest": 0.012,
@@ -785,16 +789,46 @@
       },
       "hold": {
         "rest": [
-          6,
-          16
+          12,
+          30
         ],
         "explore": [
           2,
           6
         ]
       },
-      "spookPerMin": 0.05
-    }
+      "spookPerMin": 0.05,
+      "depth": {
+        "pref": [
+          0.6,
+          0.9
+        ],
+        "pull": 0.9,
+        "sweep": 0.75
+      },
+      "avoid": 3.5
+    },
+    "clock": {
+      "burst": [
+        3,
+        6
+      ],
+      "glide": [
+        3,
+        7
+      ],
+      "pause": [
+        0.1,
+        0.4
+      ],
+      "ramp": 1.0,
+      "decay": 1.2,
+      "pulse": 0.4
+    },
+    "turn": [
+      32,
+      20
+    ]
   },
   "oto": {
     "zone": "bottom",
@@ -878,18 +912,19 @@
     "body": "crawl",
     "clip": "flip",
     "speedBL": 0.7,
+    "inPerMin": 8,
     "clock": {
       "burst": [
-        0.4,
-        1
+        3,
+        8
       ],
       "glide": [
         0.01,
         0.02
       ],
       "pause": [
-        0.3,
-        1.4
+        15,
+        45
       ]
     },
     "turn": [
@@ -943,8 +978,8 @@
         "kind": "pick",
         "eat": 0.08,
         "time": [
-          12,
-          35
+          20,
+          60
         ]
       }
     }

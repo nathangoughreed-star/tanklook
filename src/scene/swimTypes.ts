@@ -94,6 +94,8 @@ export interface SwimPose { x: number; y: number; z: number; yaw: number; pitch:
   /** R257 (FN1): scale of the fin flutter (median fins, pectorals; default 1) and of the pelvic streamers' flutter (default 1). */
   finAmp?: number; pelvicAmp?: number;
   thrust?: number; headWhip?: number; headWhipHz?: number;
+  /** R244b (behavior, for FN1): fin calm 0..1: 1 = the fins are held still and relaxed (a hovering betta: only the pectoral pulses move), 0 = the normal flutter; eased by the sim to 1 in a hover and back to 0 while swimming and during a fin flick. Absent = 0. */
+  finCalm?: number;
   /** R240: body contact with a perch / bed surface: 0..1 (ramps to 1 over ~0.3 s once the belly is down, 0 in flight), the unit world normal of the surface (out of it) and the gap in mm between the belly and the surface (~0 resting). Absent = in flight. */
   contact?: number; contactN?: [number, number, number]; contactBelow?: number;
   /** FB2: for a burst-and-coast species, which style it is in now: 0 pulse-glide, 1 slow steady cruise, 2 hover. Absent for every other fish. */
