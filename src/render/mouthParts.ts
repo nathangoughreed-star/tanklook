@@ -50,7 +50,7 @@ export function addMouthParts(grp: THREE.Group, a: MouthAnatomy, src: THREE.Mesh
   };
   const [lx, ly] = a.lipFront, [cx, cy] = a.corner;
   // the mouth lining sits behind the lips, between the corner and the front of the head; the gill chamber under the cover, red (gill filaments)
-  one(a.art + ':mouth', X((lx + cx) / 2 - 14), Y((ly + cy) / 2 + 2), 0.066, 0.07, 0.06, 0.6, new THREE.MeshBasicMaterial({ vertexColors: true }), true);
+  one(a.art + ':mouth', X((lx + cx) / 2 - 14), Y((ly + cy) / 2 + 2), 0.066, 0.07, 0.06, 0.6, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }), true); // BackSide: we look at the far inner wall of the cavity (concave), not at a pink ball
   const gx = (a.gillRear[1] + a.gillHinge[1]) / 2, gy = (a.gillY[0] + a.gillY[1]) / 2;
   one(a.art + ':gill', X(gx - 22), Y(gy), 0.03, 0.085, 0.026, 0.7, new THREE.MeshBasicMaterial({ map: filaments() }), false);
   if (typeof location !== 'undefined' && location.search.includes('teeth=1')) { // teeth (OFF by default for now, review 2026-12-01: details distract from the lips, jaw and cavity): rows along the mouth line (lower row 0.8, upper 0.9)
