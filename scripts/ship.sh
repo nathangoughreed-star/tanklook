@@ -28,6 +28,13 @@ done
 ((${#paths[@]})) || { echo "ship: name the files to commit (never everything: other chats share this folder)" >&2; exit 2; }
 
 top=$(git rev-parse --show-toplevel); cd "$top"
+# Shared folder: docs and tooling only (Fable review 2026-11-30). Code needs the full tests, and a failed code ship
+# would stay in this folder's local history and ride along with everyone's later ships. Code goes in a worktree chat.
+if [ "$(printf '%s\n' "${paths[@]}" | sed "s|^$top/||; s|^\./||" | bash scripts/queue-classify.sh)" = code ]; then
+  echo "ship: refused: these files need the full test suite (code). The shared folder ships docs and tooling only." >&2
+  echo "      Do code work in a worktree chat: commit there, then bash scripts/queue.sh. Nothing was committed." >&2
+  exit 3
+fi
 git add -- "${paths[@]}"
 git commit -q "${msg[@]}" --only -- "${paths[@]}"
 mine=$(git rev-parse HEAD)
@@ -50,7 +57,7 @@ fi
 name="ship-$(date +%m%d-%H%M%S)-$(git rev-parse --short "$mine")"
 out=$(git -C "$tmp" push -q origin "HEAD:refs/heads/ready/$name" 2>&1) || { echo "$out" >&2; exit 1; }   # hide GitHub's "create a PR" banner
 echo "ship: queued ready/$name. It lands on main in ~15 min if the tests pass (seconds for docs-only)."
-echo "      Result: bash scripts/queue-wait.sh $name   (run it in the background and end your turn)"
+echo "      No need to wait: say \"queued\" and end your turn; check lists anything that fails (optional: bash scripts/queue-wait.sh $name in the background)."
 
 # Catch the shared folder up to whatever main already has (never over another chat's dirty file).
 if git merge -q --ff-only origin/main 2>/dev/null; then

@@ -51,7 +51,7 @@ import './epiphytes'; // EP1: sets seatHook.epiphytes (tied plants onto the real
 import { rootsKey, rootsMesh } from './roots';
 import { outlineKey, spaceOutline } from './spaceOutline';
 import { addBackdrop, backdropGeometry } from './backdrop';
-import { cardFinHeights, drapedCard, fish3d, fishBody, hullMaterial, seeThroughCard, swims } from './fish3d';
+import { cardFinHeights, cardFinLayer, drapedCard, fish3d, fishBody, hullMaterial, seeThroughCard, swims } from './fish3d';
 import { foesOf } from '../scene/foes';
 import { youngLengths } from '../data/growth';
 import { CARE } from '../data/care';
@@ -1775,7 +1775,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
       const q0 = new THREE.Quaternion().setFromEuler(new THREE.Euler(e.x, e.y, 0, 'YXZ')), u = new THREE.Vector3(1, 0, 0).applyQuaternion(q0), v = new THREE.Vector3(0, 1, 0).applyQuaternion(q0);
       spec.plane = { u: [u.x, u.y, u.z], v: [v.x, v.y, v.z] }; spec.home.yaw = e.z * R2D; spec.home.pitch = 0; spec.home.roll = 0;
     }
-    m.userData.crawl = { spec, world: { S, T, rise } } as CrawlData; m.userData.swimmer = true; void speciesId;
+    m.userData.crawl = { spec, world: { S, T, rise }, sid: speciesId, sex: f.sex } as CrawlData; m.userData.swimmer = true;
   };
   // a clinger (otocinclus, bristlenose, hillstream): the sim keeps it stuck belly-down to the ground or a flat pane, from the spot it was placed at
   const markCling = (m: THREE.Mesh, f: Fish, w: number, sp: Species, glass: boolean) => {
@@ -1825,11 +1825,12 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     const p: Fish = snapped ? { ...f, x: on.p[0], depth: on.p[2] } : f; // where it stands: the spot, or the limb found beside it
     const clinger = !herp && !hang && !!clingPace(sp.id); // sucker-mouth grazers stick to a surface (render/cling.ts) instead of swimming
     const swim = !herp && !hang && !clinger && f.surface !== 'glass' && swims(sp.art); // swims in place (swim.ts): not a bottom dweller, not clinging to glass or hanging under a leaf
-    const cardGeo = drapedCard(sp.art, w, h, f.bend, fin) || cardGeometry(w, h, isArachnid(sp.art) ? 0 : f.bend, swim ? 10 : 1);
+    const cardGeo = drapedCard(sp.art, w, h, f.bend, fin) || cardGeometry(w, h, isArachnid(sp.art) ? 0 : f.bend, swim ? 20 : 1);
     if (swim) cardFinHeights(sp.art, cardGeo, w);
     if (!herp) cardGeo.setAttribute('aSwL', new THREE.Float32BufferAttribute(new Array(cardGeo.attributes.position.count).fill(swim ? w : 0), 1));
     const m = new THREE.Mesh(cardGeo, herp ? HIDDEN : cardMaterial(`fish:${sp.look}:${fish3d.fade}`, fishTexture(sp, S.render.edge, true, fish3d.fade), S.render.edge, THREE.DoubleSide, finOpacityTexture(sp.art)));
     if (!herp) { (m.material as THREE.Material).userData.fishCard = true; (m.material as THREE.Material).forceSinglePass = true; (m.material as THREE.Material).userData.swim = true; }
+    if (swim) { const fl = cardFinLayer(cardGeo); if (fl) { const lm = new THREE.Mesh(fl, m.material); lm.raycast = () => {}; lm.userData.finLayer = true; m.add(lm); } } // R239: the dorsal / anal fins' second layer
     if (swim) m.userData.swimmer = true; // the viewer redraws on its own while a fish swims (viewer swayDue) // fish stand out (render.pop) lifts the card too
     const snakeLimb = herp && isSnake(sp.art) && !!perch?.limb; // a snake on a limb follows its curve: built once the card is placed on it (below)
     if (snakeLimb) { /* added below */ } else if (herp) m.add(herpBody(sp.art, w, perch?.limb ? 'perch' : f.surface, perch?.limb?.r, isArachnid(sp.art) ? f.bend : isLizard(sp.art) && f.sex !== 'f' && f.id % 4 === 0 ? 1 : 0)); // a quarter of the male anoles display the dewlap (by id, so it survives save / load and Shuffle) // the card stays as the invisible picking target
@@ -1861,6 +1862,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
       const e = new THREE.Euler().setFromQuaternion(m.quaternion, 'YXZ'), R2D = 180 / Math.PI;
       m.userData.roam = { spec: { id: f.id, len: w, zone: sp.zone === 'bottom' ? 'bottom' : 'water', pace: swimPace(sp.id), hover: HOVER[sp.id], habit: HABIT[sp.id], gulp: gulpFor(sp.id, sp.zone === 'bottom', !hasTankLight(S.light)), rest: sp.zone === 'bottom' ? BENTHIC[sp.id] : undefined, restPitch: sp.zone === 'bottom' ? REST_PITCH[sp.id] : undefined, rad: sp.zone === 'bottom' && REST_PITCH[sp.id] !== undefined ? sp.rest * w / 1.3 : undefined, style: STYLE[sp.id], dig: sp.zone === 'bottom' && DIG[sp.id] ? { ...DIG[sp.id], k: digGrainK(DIG[sp.id], bedOf(S)?.grain), dark: hasTankLight(S.light) ? 0 : 1, rest: sp.rest * w } : undefined, band: [...BANDS[sp.level ?? 'mid']] as [number, number], tall: h / 2, kind: sp.id, sex: f.sex, foes: behave.foes.get(sp.id), guard: (CARE[sp.id]?.temper ?? 0) >= 1 || !!CARE[sp.id]?.guard || undefined, pair: pairRule(sp.id) && behave.n.get(sp.id) === 2 ? sp.id : undefined, group: sp.group ? { key: sp.id, tight: sp.group === 'school' } : undefined,
         home: { x: m.position.x, y: m.position.y, z: m.position.z, yaw: e.y * R2D, pitch: e.z * R2D, roll: e.x * R2D } }, world: { S, T, rise } };
+      m.userData.restY = sp.rest; // R240: the belly's depth below the body centre, body lengths (swim.ts swimContact)
       hookCalm(m); // the tail beat is set per fish while it hovers or digs (render/swim.ts)
     }
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);

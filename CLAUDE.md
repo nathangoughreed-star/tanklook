@@ -6,13 +6,11 @@ Procedures live in project skills (`.claude/skills/`), loaded only when needed: 
 
 ## Commit your own work immediately; main only through the merge queue (Nathan 2026-11-12, 2026-11-30)
 Every chat commits its own finished work itself, right away, and queues it with the **gb-ship** skill. Never end with "left uncommitted" or "left for the coordinator".
-- **Nothing is pushed to main directly** (`scripts/git_guard.py` refuses it everywhere). Work goes to `ready/<name>`; the Merge queue workflow tests the merge on GitHub and lands + deploys it only if green; red becomes `failed/<name>`.
-- Worktree (preferred): commit on your branch, then `bash scripts/queue.sh`. Shared folder: `scripts/ship.sh -m "<what and why>" <your files>` (commits only those files, then queues).
-- Then `bash scripts/queue-wait.sh <name>` in the background and end your turn; it prints LANDED or FAILED.
+- **Nothing is pushed to main directly**, no exceptions (`scripts/git_guard.py` refuses it everywhere). Work goes to `ready/<name>`; the Merge queue workflow tests the merge on GitHub and lands + deploys it only if green (re-testing if main moved, reverting a late landing that fails); red becomes `failed/<name>`.
+- **Code work happens in a worktree**: commit on your branch, then `bash scripts/queue.sh`. The shared folder ships docs and tooling only: `scripts/ship.sh -m "<what and why>" <your files>` (refuses code files).
+- Say "queued" and end your turn; don't wait. `check` lists failed entries with their owner.
 - Not finished, or Nathan said not to commit? Say that plainly in your last reply. A Stop hook (`scripts/commit_check.py`) enforces this once per stop.
-
-## Push freeze (Nathan, 2026-11-27)
-When `C:/Users/nreed/.claude/glassbox-push-freeze.json` exists, the queue is closed except for the folders it lists (the lane fixing main, which may push main directly): commit on your branch, say "committed, not queued", queue when the file is gone. Don't look for another way onto main.
+- The push-freeze file is retired (2026-11-30): while main is red, code entries simply fail until the fix lands through the queue.
 
 ## Fish
 - Every new species and look change is drawn from real photos (two or more per look, one per sex), with a written look and the photo URLs recorded (`research/species-art-method.md`).

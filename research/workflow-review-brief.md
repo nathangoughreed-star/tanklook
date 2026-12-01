@@ -36,3 +36,17 @@ Keep the whole answer under 600 words. US units if any.
 **Say this:** "check" (sweep) · "paul revere" (wake stuck chats) · "hand off" (handoff + paste prompts) · "show me the fish" (review sheets).
 
 **Guardrails:** Opus/Fable on routine work → one-line warning · chat past ~120 prompts → reminder every 20 · new chat while 6+ busy → "can this wait?" · code chat in shared folder → use a worktree · "push to main"/"skip tests" → warning + push refused · chat ends with uncommitted edits → stopped once, told to commit · main red and frozen → queue closed except the fix lane.
+
+## Fable's answer (2026-11-30, chat "Workflow review brief question") and what was done
+| Fable point | Done |
+|---|---|
+| 1. Unserialized landing recreates red main | `land` re-queues the entry for a fresh test run when main gained code (up to 2 extra runs); after that it lands and `verify` runs the shards on what landed; red -> `revert` job reverts it on main and files `failed/<name>`. |
+| 2. Green code path never run end to end | Open: main is red; the first code entry should be CI1's main-green fix. Coordinator told. |
+| 3. Shared folder broken where the coordinator lives | `ship.sh` refuses code paths there (docs + tooling only). Fast-forward blocked by `research/hv-pair-severity.md`, which turned out to be a test-written report (tests write several tracked research .md files); waiting on Nathan's OK to discard. |
+| 4. Skip-tests by folder too broad | `scripts/queue-classify.sh`: docs = .md (except `research/groups-sources.md`, which tests read) + research/handoff images; tooling = .claude, scripts py/sh/ps1, queue.yml, 3 standalone status scripts -> `scripts/queue-smoke.sh` (guard still refuses main, classifier, syntax, JSON/YAML); everything else = code (full shards). |
+| 5. Failures orphaned; hand-kept Merged/Live | `check` lists `failed/*` and stale `ready/*` with owner; `scripts/request-status.mjs` computes merged/live from git + version.json. |
+| Over-engineered: 5 guardrails | Kept model + over-length; added a once-a-day usage line; dropped crowd / shared-folder / push warnings. |
+| Over-engineered: freeze file + queue | Freeze retired; git_guard has no exceptions (Nathan can still push by hand). |
+| Over-engineered: queue-wait per chat | Optional now; chats say "queued" and end the turn. |
+| Cheat sheet: take items off Nathan; add review cap + recovery line | v2: four jobs; >8 reviews waiting -> no new lanes (enforced by `check`); "not live an hour after queued? say check". |
+| Metric: hours/week site behind main | `scripts/red-hours.mjs`; baseline 98.9 h for the week to 2026-11-30; target < 2 h; `check` reports it Mondays. |

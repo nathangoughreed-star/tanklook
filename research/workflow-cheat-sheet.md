@@ -1,46 +1,45 @@
-# Glass Box workflow: Nathan's cheat sheet (2026-11-30)
+# Glass Box workflow: Nathan's cheat sheet (v2, 2026-11-30, after the Fable review)
 
-One page: only what YOU are responsible for. Chats handle the rest (skills, hooks, merge queue).
+One page: only what YOU own. Model choice, worktree vs shared folder, lane count, file overlap, turn counting and
+usage arithmetic are handled by the coordinator, the hooks and `check`.
 
-## How work flows
-You ask the **coordinator** -> it logs the ask (requests.md) and starts a **lane** -> the lane commits and queues ->
-GitHub tests it -> **lands on main only if green** -> deploys -> you review on **tanklook.com**.
+## How work reaches tanklook.com
+You ask the **coordinator** -> it logs the ask and starts a **lane** -> the lane commits and queues -> GitHub tests it ->
+**lands on main only if green** -> deploys -> you review on **tanklook.com**.
 "Merged" is not "live": the build number in the app header (or "Build N" at the end of a reply) tells you what is live.
 
-## Do
-1. **Check usage once at the start of the day.** Daily share = weekly limit / workdays left. When it's spent, start no new chats.
-2. **Start chats right.** Sonnet by default. Opus only for design / judgment you start on purpose. Fable only in a fresh
-   chat with one question and a brief file. Code work goes in a **worktree** chat; the shared folder is for docs,
-   questions and the coordinator.
-3. **Send every new ask to the coordinator** (bug, feature, fix), even one you notice in a lane chat.
-4. **Say "check"** to the coordinator to see what landed, what's waiting on you (with pictures) and what can start.
-   **Answer waiting questions promptly**: they block lanes.
-5. **Hand off long chats.** At a work-unit boundary, around 120 turns: open a fresh chat with the one-line paste prompt.
-6. **Keep the crowd small.** About 3 to 6 active lanes. Archive finished chats when offered.
-7. **Review on the live site** and approve or list fixes. For fish: approve, fix (list) or hold, per fish.
+## Your four jobs
+1. **Send every ask to the coordinator**: bugs, features, fixes, even one you spot inside a lane chat.
+2. **Answer what's waiting on you.** Say "check"; it lists questions and reviews, with pictures.
+   **More than 8 items waiting on your review: no new lanes. Review first.**
+3. **Review on the live site**: approve or list fixes. Fish: approve, fix or hold, per fish.
+4. **Stop when the day's share is spent.** The first chat of each day tells you the share; after that, no new chats.
 
 ## Don't
-- Ask a chat to **push to main**, skip the queue or skip tests. Everything goes through the queue.
-- Leave **Opus or Fable** doing routine work, or keep a chat going long past its handoff point.
-- Start several chats on the **same files** at once.
-- Ask for **fish colour variants** before every base model is approved, or a new look without reference photos.
-- Paste long prompts into new chats: the coordinator gives you one-liners.
+- Ask a chat to push to main or skip the tests. (It will refuse.)
+- Keep chatting in a chat that tells you to hand off. Start the fresh chat with its one-line prompt.
+- Ask for fish colour variants before every base model is approved, or a new look without reference photos.
 
-## Words that start a procedure
+## When something looks wrong
+**A change isn't live an hour after it was "queued"?** Say "check". It names the failed entry and who is fixing it.
+
+## Say this
 | You say | What happens |
 |---|---|
-| "check" | Coordinator sweep: landed, waiting on you, unshipped work, chats to start, dev servers |
-| "paul revere" | Wakes every chat stuck after a reboot or network drop, then reports |
+| "check" | Landed, waiting on you, failed or unshipped work, what can start |
+| "paul revere" | Wakes every chat stuck after a reboot or network drop |
 | "hand off" | Writes the handoff and gives you the paste prompts |
-| "show me the fish" / "review" | Per-fish 4-view sheets plus a tank shot, for your verdict |
+| "show me the fish" | 4-view sheet per fish plus a tank shot, for your verdict |
 
-## Guardrails (what pushes back when the workflow is skipped)
-| If you... | You get |
+## Guardrails (what pushes back)
+| If... | You get |
 |---|---|
-| Run routine work on Opus or Fable | A one-line warning at the top of the chat's reply (once per chat) |
-| Keep a chat going past ~120 prompts | A handoff reminder, repeated every 20 prompts |
-| Start a chat while 6+ others are busy | A one-line "can this wait?" note |
-| Start a code chat in the shared folder | A note to use a worktree chat instead |
-| Ask for a direct push / skipping tests | A warning, and the push itself is refused (git_guard) |
-| Finish with uncommitted edits | The chat is stopped once and told to commit (commit_check) |
-| Push while main is red and frozen | Refused; only the fix lane can push (freeze file, set by the coordinator) |
+| A chat runs on Opus or Fable | A one-line warning at the top of its reply |
+| A chat passes ~120 prompts | A handoff reminder, repeated every 20 prompts |
+| You ask for a push to main or skipped tests | Refused; the change goes through the queue |
+| A shared-folder chat tries to ship code | Refused; code goes in a worktree chat |
+| Waiting reviews pass 8 | "check" proposes no new lanes until you review |
+| A change breaks main after landing | The queue reverts it automatically |
+
+**The one number to watch:** hours per week the live site is behind main (`node scripts/red-hours.mjs`).
+Last week: 98.9 h. Target: under 2 h.

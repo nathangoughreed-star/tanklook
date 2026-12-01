@@ -1,0 +1,6 @@
+BH nerite x2: mean 0.16 in/min, stationary 88 %, peak(0.1s) 1.8 in/min
+old nerite: mean 0.19 in/min, stationary 82 %, peak 1.6 in/min
+old mystery: mean 0.31 in/min, stationary 77 %, peak 2.0 in/min
+old ramshorn: mean 0.14 in/min, stationary 77 %, peak 0.9 in/min
+old trumpet: mean 0.13 in/min, stationary 83 %, peak 1.1 in/min
+old turbo: mean 0.19 in/min, stationary 82 %, peak 1.6 in/min
