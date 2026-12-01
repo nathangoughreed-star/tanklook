@@ -15,6 +15,9 @@ import { isShrimp3D, shrimpBody } from './shrimp3d';
 import { SWIM, SWIM_DECL, SWIM_CONTACT_FN, SWIM_RIG_FN, SWIM_RIG_UNI, SWIM_VERT } from './swim';
 export const fish3d = { fade: true, wrap: true, merge: true };
 
+import { MOUTH as MOUTH_ANAT } from '../data/mouthAnatomy';
+import { MOUTH_DECL, MOUTH_FRAG_CUT } from './mouth';
+const hasMouth = (art: string) => Object.values(MOUTH_ANAT).some(m => m.art === art);
 const STATIONS = 40, RING = 28, EXP = 2.4; // superellipse exponent: slightly boxy flanks
 /** Pull the solid this far inside the painted outline (widths), so its edge never samples the card's transparent rim. */
 const INSET = 0.006;
@@ -89,43 +92,45 @@ function thetaAt(sec: Section, v: number) {
  * Unit body (card width 1, centred like the card plane: x = u - 0.5, y = -v), bent like `cardGeometry`.
  * UVs are the side projection of the card texture: (u, 0.5 - v / aspect).
  */
-function bodyGeometry(p: Plan, aspect: number, bend: number, swim = false) {
-  const ring = sections(p), pos: number[] = [], uv: number[] = [], idx: number[] = [], us = tipStations(p), NS = us.length;
+function bodyGeometry(p: Plan, aspect: number, bend: number, swim = false, art = '') {
+  const ring = sections(p), pos: number[] = [], uv: number[] = [], idx: number[] = [], us0 = tipStations(p);
+  // MG3: a species with a mouth anatomy gets a finer head loft (double rings around, double stations ahead of u 0.7) so the jaw's slit edge is smooth, not one jagged loft cell
+  const fine = hasMouth(art), RG = fine ? 2 * RING : RING, us = fine ? us0.flatMap((u, i) => (i + 1 < us0.length && u > 0.7) ? [u, (u + us0[i + 1]) / 2] : [u]) : us0, NS = us.length;
   for (const u of us) {
     const sec = ring(u), x = u - 0.5, z0 = bendZ(bend, x);
-    for (let j = 0; j <= RING; j++) {
-      const [v, z] = ringPt(sec, j / RING * Math.PI * 2);
+    for (let j = 0; j <= RG; j++) {
+      const [v, z] = ringPt(sec, j / RG * Math.PI * 2);
       pos.push(x, -v, z0 + z);
       uv.push(u, 0.5 - v / aspect);
     }
   }
-  const R = RING + 1;
-  for (let i = 0; i < NS - 1; i++) for (let j = 0; j < RING; j++) {
+  const R = RG + 1;
+  for (let i = 0; i < NS - 1; i++) for (let j = 0; j < RG; j++) {
     const a = i * R + j, b = a + R;
     idx.push(a, a + 1, b, a + 1, b + 1, b); // outward-facing (FrontSide)
   }
   // close the nose: the last ring (u = 1) is a section 1-5 % SL deep, and left open it showed as a black hole in the middle of every
   // front view (Nathan 2026-11-24, b6). A flat fan at x = 0.5 (TL unchanged); its normals average into the last ring, rounding the
   // tip, and it faces forward, so the front projection layer paints it.
-  { const last = (NS - 1) * (RING + 1), { vc: vn } = ring(1), cn = pos.length / 3;
+  { const last = (NS - 1) * (RG + 1), { vc: vn } = ring(1), cn = pos.length / 3;
     pos.push(0.5, -vn, bendZ(bend, 0.5)); uv.push(1, 0.5 - vn / aspect);
-    for (let j = 0; j < RING; j++) idx.push(cn, last + j, last + j + 1); }
+    for (let j = 0; j < RG; j++) idx.push(cn, last + j, last + j + 1); }
   // cap the cut at the peduncle (the tail fin on the card covers the joint)
   // its own copy of the first ring: shared vertices averaged the cap's backward normal into the body's last ring, which then
   // shaded differently and showed as a line where the tail fin starts (E-GEN tang)
   const { vc } = ring(p.pedU), r0 = pos.length / 3, x0 = p.pedU - 0.5;
-  for (let j = 0; j <= RING; j++) { pos.push(pos[j * 3], pos[j * 3 + 1], pos[j * 3 + 2]); uv.push(uv[j * 2], uv[j * 2 + 1]); }
+  for (let j = 0; j <= RG; j++) { pos.push(pos[j * 3], pos[j * 3 + 1], pos[j * 3 + 2]); uv.push(uv[j * 2], uv[j * 2 + 1]); }
   const c = pos.length / 3;
   pos.push(x0, -vc, bendZ(bend, x0)); uv.push(p.pedU, 0.5 - vc / aspect);
-  for (let j = 0; j < RING; j++) idx.push(c, r0 + j + 1, r0 + j);
+  for (let j = 0; j < RG; j++) idx.push(c, r0 + j + 1, r0 + j);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx); g.computeVertexNormals();
   { // the cap takes the stalk ring's normals (its own face backward was read as turned away and faded dark: a dark sliver at the tail-fin joint seen at an angle)
     const nn = g.attributes.normal as THREE.BufferAttribute;
-    for (let j = 0; j <= RING; j++) nn.setXYZ(r0 + j, nn.getX(j), nn.getY(j), nn.getZ(j));
-    nn.setXYZ(r0 + RING + 1, 0, 0, 1);
+    for (let j = 0; j <= RG; j++) nn.setXYZ(r0 + j, nn.getX(j), nn.getY(j), nn.getZ(j));
+    nn.setXYZ(r0 + RG + 1, 0, 0, 1);
   }
   // aCap 1 = the stalk cap: the outline hull skips it (edge-on from the side its rim drew a dark vertical line where the tail fin starts)
   g.setAttribute('aCap', new THREE.Float32BufferAttribute(Array.from({ length: pos.length / 3 }, (_, i) => (i >= r0 ? 1 : 0)), 1));
@@ -853,7 +858,7 @@ void main() {
   p.xyz += n * (${px}) * 2.0 * d / (projectionMatrix[1][1] * uVpH);
   gl_Position = projectionMatrix * viewMatrix * p;
 }`,
-    fragmentShader: `uniform float uPop; uniform vec3 uCol; varying float vCap; void main() { ${gated ? 'if (uPop < 0.01) discard; ' : ''}if (vCap > 0.5) discard; gl_FragColor = vec4(uCol, 1.0); }`,
+    fragmentShader: `${swim ? MOUTH_DECL : ''}uniform float uPop; uniform vec3 uCol; varying float vCap; void main() { ${swim ? MOUTH_FRAG_CUT : ''}${gated ? 'if (uPop < 0.01) discard; ' : ''}if (vCap > 0.5) discard; gl_FragColor = vec4(uCol, 1.0); }`,
   });
   m.userData.cached = true;
   return m;
@@ -910,7 +915,7 @@ const fishMat = (key: string, make: () => THREE.MeshBasicMaterial) => {
 export function fishBody(art: string, aspect: number, w: number, bend: number, map: THREE.Texture, edge: EdgeMode, cling = false, fin = 1, swim = false) {
   if (isShrimp3D(art)) return shrimpBody(art, w); // shrimp: their own body plan (shrimp3d.ts)
   const p = shaped(bodyPlan(art)!), b = Math.round(bend * 20) / 20, key = `${art}|${aspect}|${b}|${fish3d.fade}|${swim ? 's' : ''}`;
-  let g = geoCache.get(key); if (!g) { g = bodyGeometry(p, aspect, b, swim); geoCache.set(key, g); }
+  let g = geoCache.get(key); if (!g) { g = bodyGeometry(p, aspect, b, swim, art); geoCache.set(key, g); }
   const grp = new THREE.Group(), st = seeThrough(p); grp.scale.setScalar(w);
   const bodyKey = `body:${map.uuid}:${fish3d.fade}:${fish3d.wrap}:${st ? art + aspect : ''}`;
   const bodyMake = (side: THREE.Side) => () => {
