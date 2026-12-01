@@ -49,9 +49,10 @@ Pandacory numbers are untouched; kuhli, snails, oto and amano untouched.
 ## Stills (research/behavior/s2/)
 `h-calm-before.jpg`, `h-calm-after.jpg`: top-view tracks of every fish, seconds 600-780 of the sim, dot per second, filled dot = still, hollow = moving. These are sim tracks, not rendered frames.
 
-## Revision (Nathan, same day): no casual pecking
-Nathan: "pecking is way too common right now. In a real tank that is not a super common thing, I mainly only see it when there's algae and its a fish that can chomp on it." The ethograms agree only loosely (they list substrate picking as "often" for the krib, "sometimes" for angel and betta), so this is Nathan's observation overriding my reading; the krib "peck/forage ~35%" target above is **withdrawn**.
-- Krib, gudgeon, angel, betta: forage weight 0.02 (was 0.4-1.6) and bout length 3-6 s (was 6-60 s): at most a rare single inspect-nibble. The mind only picks forage when a patch exists and then at 2% of the weight of rest or explore.
-- Revised krib budget: hover/rest/guard at the territory (cave mouth, overhang) ~85%, short moves ~12%, display ~2%, a new spot now and then, a startle now and then. Gudgeon: rest + cave-mouth hover ~83%, moving ~17%. Angel: glide ~60%, hover ~37%. Betta: hover + rest ~60%, drift ~40%.
-- Grazers (oto, bristlenose, Amano, nerite) and the cory's substrate sifting are untouched; there is still no food-added feeding bout in the bh sim (not built; a later step could add it).
-- Measured peck/forage share, 20 min, seed 1 [seed 2]: krib 31 -> 0 [0], gudgeon 8.5 -> 0 [0], angel 5 -> 0 [0], betta 0-12 -> 0 [0], cory 49 -> 50 (unchanged), kuhli 31 (unchanged).
+## Revision 2 (Nathan, same day): where fish may peck
+Nathan: pecking was too common; but "dont just do it where algae is, thats too much for now. Also, allow more common pecking on the bottom for many fish, there may actually be bits of food on the substrate". (This replaces my first no-peck revision. The ethograms list substrate picking as often for the krib and gudgeon, sometimes for angel and betta; the rates below are targets, not measurements.)
+- No algae model: algae grazers (oto, bristlenose, Amano, nerite) graze rock / wood / glass patches exactly as before.
+- New species fields `mind.forage.sand` (a picker also pecks the sand: a hover with the head down, a few bites, then on) and `mind.forage.other = false` (does not graze rock / wood patches). tailSim: patch selection and one goal branch only; no peck motion (R247 owns that); picker-on-sand patches may be 1.2 body lengths away and 2 radii from a rock.
+- Bouts: 5-10 s (krib, gudgeon), 4-8 s (betta); weights krib 0.5, gudgeon 0.45, betta 0.3. Angel: no sand, no rock / wood pecking: none (a mid-water fish).
+- Cory (sifts the sand) and kuhli are unchanged. Krib 26% was too much at weight 1.5, 13-18% at 0.5.
+- Measured peck share (20 min, seed 1 [seed 2]): first R248 tune -> now. Krib 31% -> 13% [18%] (all on sand), gudgeon 8.5% -> 9% [7%], betta 0-12% -> 4.5% [15%], angel 5% -> 0% [0%], cory 49% (unchanged), kuhli 31% (unchanged). Krib budget now: hover/guard ~74%, sand peck ~13%, moving ~19%.

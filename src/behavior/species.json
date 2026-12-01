@@ -151,7 +151,7 @@
     "mind": {
       "w": {
         "rest": 1.6,
-        "forage": 0.02,
+        "forage": 0.45,
         "explore": 0.5,
         "follow": 0.2,
         "hide": 0.5,
@@ -202,9 +202,11 @@
         "kind": "pick",
         "eat": 0.04,
         "time": [
-          3,
-          6
-        ]
+          5,
+          10
+        ],
+        "other": false,
+        "sand": true
       },
       "display": {
         "rivals": [],
@@ -281,7 +283,7 @@
     "mind": {
       "w": {
         "rest": 1.2,
-        "forage": 0.02,
+        "forage": 0.5,
         "explore": 0.45,
         "follow": 0.5,
         "hide": 0.5,
@@ -319,7 +321,7 @@
           "cave-mouth",
           "overhang"
         ],
-        "range": 4,
+        "range": 5,
         "pose": "hover",
         "roam": 0.08
       },
@@ -332,9 +334,11 @@
         "kind": "pick",
         "eat": 0.04,
         "time": [
-          3,
-          6
-        ]
+          5,
+          10
+        ],
+        "other": false,
+        "sand": true
       },
       "display": {
         "rivals": [
@@ -641,7 +645,7 @@
     "mind": {
       "w": {
         "rest": 1.1,
-        "forage": 0.02,
+        "forage": 0.3,
         "explore": 0.9,
         "hide": 0.3,
         "air": 1
@@ -683,9 +687,11 @@
         "kind": "pick",
         "eat": 0.04,
         "time": [
-          3,
-          6
-        ]
+          4,
+          8
+        ],
+        "other": false,
+        "sand": true
       },
       "airPerHour": 8,
       "hold": {
@@ -774,7 +780,8 @@
         "time": [
           3,
           6
-        ]
+        ],
+        "other": false
       },
       "hold": {
         "rest": [

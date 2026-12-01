@@ -88,11 +88,12 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // what is available right now
     a.cand = { patch: -1, target: null, cover: null };
     a.free = (mm.home.roam ?? 0) > 0 && a.rnd() < mm.home.roam!; // R248: now and then a pick may go outside the home range (a move to a new spot)
-    const want = mm.forage.kind === 'sift' ? 'sift' : 'graze';
     let bs = 0;
     for (const f of map.food) {
-      if (f.kind !== want || f.amount < 0.3 || f.surf === 'glass' || !inRange(a, f.p) || taken(a, f.p, null) || (mm.forage.kind === 'sift' && map.hardDist(f.p[0], f.p[1] + a.rad, f.p[2]) < a.rad * 6)) continue; // a sift patch tight against a rock is skipped: the approach there made fish shuffle
-      const d = dist3(f.p, at); if (d < 2.5 * len) continue;
+      // R249: a picker takes sand patches too when `forage.sand` (loose food bits on the bottom) and skips rock / wood patches when `forage.other` is false
+      const surfOk = f.kind === 'sift' ? (mm.forage.kind === 'sift' || !!mm.forage.sand) : (mm.forage.kind !== 'sift' && mm.forage.other !== false);
+      if (!surfOk || f.amount < 0.3 || f.surf === 'glass' || !inRange(a, f.p) || taken(a, f.p, null) || (f.kind === 'sift' && map.hardDist(f.p[0], f.p[1] + a.rad, f.p[2]) < a.rad * (mm.forage.kind === 'sift' ? 6 : 2))) continue; // a sift patch tight against a rock is skipped: the approach there made fish shuffle
+      const d = dist3(f.p, at); if (d < (f.kind === 'sift' && mm.forage.kind !== 'sift' ? 1.2 : 2.5) * len) continue;
       const sc = f.amount / (1 + d / 400) * (0.7 + 0.6 * a.rnd()); if (sc > bs) { bs = sc; a.cand.patch = f.id; }
     }
     if (mm.group.kind === 'pair') a.cand.target = colony.nearest(a.spec.id, true);
@@ -122,6 +123,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (b === 'forage' && a.cand.patch >= 0) {
       const f = map.food[a.cand.patch];
       if (mm.forage.kind === 'sift') return mkGoal([f.p[0], f.p[1], f.p[2]], [0, 1, 0], 'belly', null, null, 'forage', { fkind: 'sift', food: f.id, rest: mm.forage.time });
+      if (f.kind === 'sift') { const G = mkGoal([f.p[0], f.p[1] + len * 0.42, f.p[2]], [0, 1, 0], 'hover', null, null, 'forage', { fkind: 'pick', food: f.id, rest: mm.forage.time, look: -30 }); fitHover(a, G); return G; } // R249: a few bites at the sand, hovering over it
       const up = f.n[1] > 0.7, perchy = a.sp.places.some(e => e[2] === 'perch'), stand = len * (up ? 0.42 : 0.55);
       // the spot beside the patch must be open water for the whole body: stand a little further out until it is, else give the patch up
       let sm = 1; if (!(up && perchy)) { for (; sm <= 2.6; sm += 0.55) { const x = f.p[0] + f.n[0] * stand * sm, y = f.p[1] + f.n[1] * stand * sm, z = f.p[2] + f.n[2] * stand * sm; if (map.hardDist(x, y, z) > a.rad * 1.6 && clear(x, y, z, g) > a.rad * 1.6) break; } if (sm > 2.6) return null; }

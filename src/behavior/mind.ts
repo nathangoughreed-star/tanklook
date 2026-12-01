@@ -30,7 +30,7 @@ export interface MindSpec {
   /** Grouping: loose (follow a neighbour), pair (a male and a female stay near each other), pile / knot (rest touching), none. `pull` = how much a resting neighbour attracts a rest spot, `radius` in body lengths, `leave` = chance a resting neighbour wakes when one leaves (knot: they leave one after another). */
   group: { kind: 'none' | 'loose' | 'pair' | 'pile' | 'knot'; pull: number; radius: number; leave?: number };
   /** Foraging: what it does at a patch (sift / pick / dig / graze) and how fast it eats it. */
-  forage: { kind: 'sift' | 'pick' | 'dig' | 'graze'; eat: number; time: [number, number] };
+  forage: { kind: 'sift' | 'pick' | 'dig' | 'graze'; eat: number; time: [number, number]; /** R249: a picker also pecks the sand (loose food bits) */ sand?: boolean; /** R249: false = does not graze rock / wood patches */ other?: boolean };
   /** Air need (cory): trips to the surface per hour. */
   airPerHour?: number;
   /** S5: dominance display (who counts as a rival, how it shows, how far the charge goes) and courting; absent = the species has none (kuhli, cory dominance). */
