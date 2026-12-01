@@ -28,7 +28,7 @@ interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; dart: number; mt: number; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   speed: number; x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
-  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; hold?: number; holdOut?: number; sunk: number; swing: number; swingRate: number;
+  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; hold?: number; holdOut?: number; sunk: number; swing: number; swingRate: number; /** R257: this fish's resting-curve personality (curl magnitude 0.18 loose .. 0.55 tight, S magnitude) and the seconds to the next slow drift of its curve */ cb: number; sb: number; driftT: number;
   /** R246: head whip (sifting) - the bend channel and the world offset of the whole body that keeps the tail where it is - and the tail-beat clock rate (the quick wiggle of a bury) */
   bend: number; wx: number; wz: number; beat: number; whip: number; wph: number;
 }
@@ -141,7 +141,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: true };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, speed: 0, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, speed: 0, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, cb: 0.18 + 0.37 * rnd(), sb: 0.04 + 0.08 * rnd(), driftT: 20 + 40 * rnd(), bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
     colony.set(ce);
     a.goal = pickGoal(a);
     colony.onStartle(spec.id, (x, y, z, spread) => react(a, x, y, z, spread));
@@ -195,7 +195,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.dart = 0; a.clock.still(); a.act = actFor(G);
       const rr = G.rest ?? a.sp.rest; a.restT = rr[0] + (rr[1] - rr[0]) * a.rnd();
       if (G.kind === 'bury') a.restT += BURY.dur; a.outU = 0; a.mouth = 0;
-      a.side = a.rnd() < 0.5 ? -1 : 1; a.curlT = a.side * (0.22 + 0.25 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * (0.04 + 0.1 * a.rnd()); a.flipT = 2 + 3 * a.rnd();
+      a.side = a.rnd() < 0.5 ? -1 : 1; a.curlT = a.side * a.cb * (0.8 + 0.4 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * a.sb * (0.7 + 0.6 * a.rnd()); a.flipT = 2 + 3 * a.rnd(); a.driftT = 20 + 40 * a.rnd(); // R257: a resting kuhli is a random C / S curve of its own tightness, never a straight line
       return;
     }
     if (dist < a.best - 8) { a.best = dist; a.stuckT = 0; } else if ((a.stuckT += dt) > 6) { if (G.place) rel(G.place, a.spec.id); a.goal = G.act === 'hide' ? mkGoal([a.x, floor(a.x, a.z), a.z], G.kind === 'bury' ? 'bury' : 'lie', null, 'hide', { rest: G.rest }) : pickGoal(a); a.best = 1e9; a.stuckT = 0; return; }
@@ -236,7 +236,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       // through the sand like a chainsaw". So: the body lies where it is (no creeping, only a rare slow bend to a new spot), only the last bit of the snout is in the sand (dip), and the HEAD whips
       // side to side at ~9 Hz: the bend channel (tail-weighted, the head is its fixed end) plus an opposite offset of the whole fish keeps the tail still while the head swings.
       a.flipT -= dt;
-      if (a.flipT <= 0) { a.side = -a.side; a.curlT = a.side * (0.06 + 0.14 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * (0.03 + 0.05 * a.rnd()); a.flipT = 10 + 12 * a.rnd(); const turn = (a.rnd() - 0.5) * 80; a.swing = 1.8; a.swingRate = turn / 1.8; }
+      if (a.flipT <= 0) { a.flipT = 10 + 12 * a.rnd(); const turn = (a.rnd() - 0.5) * 80; a.swing = 1.8; a.swingRate = turn / 1.8; }
       if (a.swing > 0) { a.swing -= dt; a.yaw += a.swingRate * dt * Math.sin(Math.PI * Math.max(0, a.swing) / 1.8); }
       const creep = a.spec.len * 0.006 + (a.swing > 0 ? a.spec.len * 0.03 : 0);
       a.x += Math.cos(a.yaw * D2R) * creep * dt; a.z += -Math.sin(a.yaw * D2R) * creep * dt;
@@ -255,13 +255,16 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     }
     const n: V3 = [-(floor(a.x + 8, a.z) - floor(a.x - 8, a.z)) / 16, 1, -(floor(a.x, a.z + 8) - floor(a.x, a.z - 8)) / 16], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
     a.pitch = lerp(a.pitch, G.kind === 'bury' ? 24 : G.kind === 'root' ? ang.pitch + 10 * Math.sin(a.ph) : ang.pitch, dt * 3); a.roll = lerp(a.roll, G.kind === 'root' ? 25 * Math.sin(a.ph * 2) : ang.roll, dt * 3);
-    const sc = G.kind === 'bury' ? 0.08 : G.kind === 'root' ? 0.38 : 1;
-    const kc = G.kind === 'sift' ? 1.1 : 2.5; // the bend of a sifting fish is slow
+    const sc = G.kind === 'bury' ? 0.08 : G.kind === 'root' ? 0.38 : G.kind === 'sift' ? 0.55 : 1; // a sifting fish keeps a gentler curve (R257), never straight
+    // R257: the curve drifts slowly over 20-60 s to a new random one of the same side (the sign never flips at rest: that would pass through a straight body), in step with the fish's own tightness
+    if ((a.driftT -= dt) <= 0) { a.driftT = 20 + 40 * a.rnd(); a.curlT = a.side * a.cb * (0.7 + 0.6 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * a.sb * (0.7 + 0.6 * a.rnd()); }
+    const kc = G.kind === 'sift' ? 0.5 : 0.7; // slow: the body eases into its rest curve over a couple of seconds and then drifts
     a.curl = lerp(a.curl, a.curlT * sc, dt * kc); a.ss = lerp(a.ss, a.ssT * (G.kind === 'bury' ? 0.3 : 1), dt * kc);
     a.act = actFor(G);
   }
 
-  const HEAD_WHIP = 0.7, HEAD_WHIP_HZ = 7; // R254: rad (the shader's nose swing scales it) and Hz: the whip is time-based in the shader, so frame rate cannot alias it
+  const UND_GAIN = 1.45; // R256: the shader's wave is 0.085 BL at the tail at und 1 (an eel-like fish carries 0.1-0.15 BL over the whole body), so und runs above 1
+  const HEAD_WHIP = 0.7, HEAD_WHIP_HZ = 3.5; // R254: rad (the shader's nose swing scales it) and Hz: the whip is time-based in the shader, so frame rate cannot alias it
   function write(a: Agent, i: number) {
     const P = poses[i];
     a.yaw = ((a.yaw + 540) % 360) - 180;
@@ -271,7 +274,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury') P.thrust = Math.min(1, a.und);
     P.headWhip = sifting ? HEAD_WHIP * a.whip : 0; P.headWhipHz = HEAD_WHIP_HZ;
     P.dorsalFold = a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury' ? undefined : 1; // R254: absolute override: folded while sifting, buried, escaping; absent (the species default) while it gets about
-    P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = a.bend; P.beat = a.beat; P.und = a.und; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
+    P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = a.bend; P.beat = a.beat; P.und = a.und * UND_GAIN; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
     P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : a.mouth; // the mouth works while it sifts
     const e = a.ce; e.goal = undefined; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.kind !== 'sift';
   }

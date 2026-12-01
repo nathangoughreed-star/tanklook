@@ -520,12 +520,17 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     P.yaw = a.yaw + sway; // R247: head recoil only, 3 degrees at most and out of phase with the tail (it was 4-13 degrees x size: the whole body yawing to swim, Nathan 2026-12-01)
     // R247: how much of the body drives the swim is continuous in speed: gliding / cruising = tail only (the existing tail beat), fast = the aft half to most of the body, burst or dart = the whole body wriggles like a snake.
     // `und` is the shader's whole-body travelling wave (swim.ts swimRig, head to tail); its strength is the thrust here.
-    if (dt > 0) { const tgt = a.mode === 'go' ? Math.max(strong * strong, a.dart > 0 ? 0.55 + 0.45 * kick : 0) : 0; a.thrust += (tgt - a.thrust) * Math.min(1, dt * 8); }
-    P.und = a.thrust * 0.95;
-    // R254: pose.thrust (shader uThrust) 0..1, smoothed: gliding ~0 (tail only), fast swimming 0.5-0.7, burst / dart 1
-    if (dt > 0) { const tt = a.mode !== 'go' ? 0 : a.dart > 0 ? 1 : Math.max(0.7 * strong, 0.9 * kick); a.thr += (tt - a.thr) * Math.min(1, dt * 8); }
+    // R256 (Nathan 2026-12-01: "bodies are still way too stiff"): the drawn wave was 0.01-0.03 BL at the tail tip (real fish: ~0.1 BL cruising, 0.2-0.25 in a burst), because calm (the shader's tail-beat gain)
+    // was 0.06 in a clock glide and 0.3-1 otherwise on a base amplitude of 0.055 BL. One continuous effort from speed now drives all four handles (measure: src/behavior/bodyFlex.ts): flex = 0..1 over 0..3.5 BL/s
+    // (1 for a dart); sm = ramps in over the first 0.3 BL/s so a fish standing still keeps its body still.
+    const flexX = a.dart > 0 ? 1 : Math.min(1, spBL / 3.5), sm = a.mode === 'go' ? Math.min(1, Math.max(0, (spBL - 0.05) / 0.25)) : 0;
+    if (dt > 0) { const tgt = sm * (0.25 + 0.55 * flexX + (a.dart > 0 ? 0.2 * (0.5 + 0.5 * kick) : 0.2 * kick)); a.thrust += (tgt - a.thrust) * Math.min(1, dt * 8); }
+    P.und = a.thrust;
+    // R254: pose.thrust (shader uThrust) 0..1, smoothed: slow swimming 0.15 (the aft body beats), fast 0.7, burst / dart 1
+    if (dt > 0) { const tt = a.mode !== 'go' ? 0 : a.dart > 0 ? 1 : Math.max(0.15 * sm + 0.85 * flexX * flexX, 0.9 * kick); a.thr += (tt - a.thr) * Math.min(1, dt * 8); }
     P.thrust = a.thr;
     if (a.sp.finAmp != null || a.sp.pelvicAmp != null) { const Q = P as unknown as { finAmp?: number; pelvicAmp?: number }; if (a.sp.finAmp != null) Q.finAmp = a.sp.finAmp; if (a.sp.pelvicAmp != null) Q.pelvicAmp = a.sp.pelvicAmp; } // R257: per-species fin scales (angel 0.75 / 0.5)
+    P.beat = a.mode === 'go' ? 0.7 + 0.8 * flexX : 1; // tail-beat rate rises with speed (Strouhal ~0.3: beat rate proportional to speed at a fixed amplitude)
     // R254 (FN2: pose.dorsalFold is an ABSOLUTE override, 0 erect .. 1 folded; ABSENT = the renderer's per-species rest default, so a calm cichlid stays folded and a calm angel / betta erect).
     // Set only when the activity overrides it: erect (0) in a display / threat and in a startle freeze with no cover; folded (1) in a dart, hiding at a cover place, and squeezing into / through a cave, stems or roots
     // (ramped with the squeeze); half (0.5) when swimming fast for a fin-up species (hoverer). An angelfish (glider) folds only in a startle dart or hiding. The renderer eases it (fold 0.25 s, erect 0.4 s).
@@ -592,10 +597,11 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
     a.t += dt;
     const hov = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause'), mu = 0.5 + 0.5 * Math.sin(a.t * 2.3 + a.ph) * Math.sin(a.t * 0.8 + 2 * a.ph);
-    P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm * (0.45 + 0.55 * Math.min(1, spBL / 3)) * (bursting ? 1 + 0.9 * big * (0.4 + 0.6 * kick) * strong : 1);
+    P.calm = hov ? 0.05 + 0.15 * mu + (a.sp.gait === 'glider' ? 0.2 : 0) : // R257: a glider's dorsal / anal ripple (1 - calm) is about a quarter smaller
+      a.mode === 'rest' ? 0 : sm * (1.6 + 0.9 * flexX + 0.6 * flexX * flexX * flexX + 0.4 * big * kick * strong) * (c.phase === 'glide' ? 0.8 : 1); // R256: tail-beat gain (see above)
     P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? a.sp.clock.pulse ? pulseFan(a.t, a.ph, a.sp.clock.pulse) : 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = bMouth;
     // R247: pectoral fanning amplitude by gait (the timing stays): a glider (angelfish) was too busy, a hoverer a little; the others unchanged. A display's fan (below) is not scaled.
-    P.fan = (P.fan ?? 0) * (a.sp.gait === 'glider' ? 0.35 : a.sp.gait === 'hoverer' ? 0.6 : 1);
+    P.fan = (P.fan ?? 0) * (a.sp.gait === 'glider' ? 0.35 * 0.75 : a.sp.gait === 'hoverer' ? 0.6 : 1);
     if (a.dart > 0) P.fan = 0;
     // a displaying fish: fins up and out (paired fins fanned, hovering fish sculling), a quivering one shakes and arches, and the display flag is set for the art
     P.disp = dr ? dr.disp : 0;
