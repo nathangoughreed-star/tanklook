@@ -801,6 +801,7 @@
     "gait": "darter",
     "body": "crawl",
     "speedBL": 1.4,
+    "leaf": 4,
     "clock": {
       "burst": [
         0.25,
@@ -878,6 +879,7 @@
     "body": "crawl",
     "clip": "flip",
     "speedBL": 0.7,
+    "leaf": 1.5,
     "clock": {
       "burst": [
         0.4,
@@ -955,6 +957,7 @@
     "body": "crawl",
     "clip": "pull",
     "speedBL": 0.05,
+    "leaf": 0.8,
     "inPerMin": 1.5,
     "clock": {
       "burst": [

@@ -508,7 +508,6 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       a.bend += (turn + stroke + idle - a.bend) * Math.min(1, dt * 9);
       a.bank += ((a.sp.zone === 'water' && a.mode === 'go' ? -Math.max(-1, Math.min(1, yr / 260)) * 14 : 0) - a.bank) * Math.min(1, dt * 6); // the top leans into the turn
     }
-<<<<<<< HEAD
     // R247: a feeding bout (peckClip.ts): the fish SETTLES head-down on the patch (front body flexed down, a few degrees nose-down) and holds that posture; then repeated bites: lunge in, grab, back off an inch or so,
     // pause, again, facing the target throughout (a few degrees of approach wander) and biting a slightly different spot each time. No tilt up and down between bites, no rigid rotation about the centre.
     const feeding = a.mode === 'rest' && a.goal.fkind === 'pick';
@@ -548,12 +547,6 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // pitch changes are led by the head (rotation.md): the body's own pitch is eased, and the head flexes ahead of it in proportion to the pitch rate
     if (dt > 0) { const pr = (a.pitch - a.lastPitch) / dt; a.lastPitch = a.pitch; a.dipL += (Math.max(-0.07, Math.min(0.07, -pr * 0.0016)) - a.dipL) * Math.min(1, dt * 5); }
     P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; P.pitch = pitchTot; P.dip = dipTot; P.roll = a.roll + a.bank;
-=======
-    // a pecking fish dips the head quickly now and then at its patch
-    let pk = 0;
-    if (dt > 0 && ((a.mode === 'rest' && a.goal.fkind === 'pick') || a.peckP > 0)) { a.peckT -= dt; if (a.peckT <= 0 && a.peckP <= 0 && a.mode === 'rest') a.peckP = 1e-4; if (a.peckP > 0) { a.peckP += dt / 0.32; if (a.peckP >= 1) { a.peckP = 0; a.peckT = 0.8 + 2.4 * a.rnd(); } else pk = -26 * Math.sin(Math.PI * a.peckP); } } else a.peckP = 0;
-    P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; P.pitch = a.pitch + pk; P.roll = a.roll + a.bank;
->>>>>>> 003c61a1 (BH S2c: leaf perch follows the leaf's curve (sheet samples under snout/middle/tail), a started peck finishes on take-off; tests)
     // a hovering fish never holds dead still: small irregular tail wafts (calm 0.05-0.2, the dorsal and anal fins ripple with 1 - calm) and pectorals that
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
     a.t += dt;

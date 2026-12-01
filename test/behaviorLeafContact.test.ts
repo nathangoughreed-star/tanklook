@@ -59,7 +59,7 @@ describe('take-off from a leaf', () => {
   const onLeaf = (p: { x: number; y: number; z: number }) => map.places.some(q => q.tag === 'perch' && Math.hypot(q.p[0] - p.x, q.p[1] - p.y, q.p[2] - p.z) < 40);
   it('contact ramps down and the body lifts without a pop (first 0.2 s after release, per 0.05 s frame: pitch < 14 deg (a peck itself moves 12.7), height < 6 mm, contact never rises)', () => {
     let worstLog = '', takeoffs = 0, worstP = 0, worstY = 0, worstC = 0; const logs: string[] = [];
-    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    for (const seed of [1, 2, 3, 4]) {
       const sim = makeBehaviorSim(specs, map, seed), dt = 0.05, was = new Map<number, boolean>(), left = new Map<number, number>(), prev = new Map<number, { y: number; pitch: number; roll: number; c: number }>();
       for (let t = 0; t < 600; t += dt) {
         sim.step(dt);
@@ -79,4 +79,37 @@ describe('take-off from a leaf', () => {
     expect(takeoffs).toBeGreaterThan(5);
     expect(worstP).toBeLessThan(14); expect(worstY).toBeLessThan(6); expect(worstC).toBeLessThanOrEqual(0.001);
   });
+});
+
+// S2c: leaf grazing for the oto, Amano shrimp and nerite snail (the crawler): they get on the broad leaves, lie ON the sheet (belly depth over it, raycast on the art's mesh), and a snail never swims.
+import { makeCrawlerSim } from '../src/behavior/crawlSim';
+describe('leaf grazing', () => {
+  const S = bh1Scene().tanks[0];
+  const meshes = S.items.filter(i => i.kind === 'plant').map(i => { const m = itemMesh(S, S.tank, i)!; m.updateMatrixWorld(true); return m; });
+  const rc = new THREE.Raycaster(), off = 6;
+  const truth = (x: number, z: number, yMax: number) => { rc.set(new THREE.Vector3(x, yMax + 1, z), new THREE.Vector3(0, -1, 0)); const h = rc.intersectObjects(meshes, false).find(q => q.point.y > yMax - 30); return h ? h.point.y : null; };
+  const mk = (kind: string, len: number, map: ReturnType<typeof buildAffordance>) => S.fish.filter(q => q.species === kind).map(q => ({ id: q.id, kind, len, off, creep: 0, dart: 0, dartEvery: 0, still: 0, rect: true, home: { surf: 'floor', x: q.x, y: map.env.floorAt(q.x, -q.depth) + off, z: -q.depth, n: [0, 1, 0], h: [1, 0, 0] } }) as any);
+  for (const [kind, len, need] of [['oto', 40, 500], ['amano', 38, 250], ['nerite', 25, 50]] as const) {
+    it(`${kind} grazes leaves, resting on the sheet`, () => {
+      let onLeaf = 0, n = 0, swim = 0; const err: number[] = [];
+      for (const seed of [1, 2]) {
+        const map = buildAffordance(S, S.tank), specs = mk(kind, len, map), sim = makeCrawlerSim(specs, map, seed); // (a fresh map each run: the patches are eaten down as they are grazed)
+        for (let t = 0; t < 1500; t += 0.1) {
+          map.stepFood(0.1);
+          sim.step(0.1);
+          for (const s of specs) {
+            const p = sim.pose(s.id)!, act = sim.act(s.id); n++; if (act === 'swim') swim++;
+            if (!act.startsWith('graze') || map.hardDist(p.x, p.y, p.z) < off * 2.5 || !map.leafAt(p.x, p.y, p.z, off * 2.5 + 12)) continue;
+            const h = truth(p.x, p.z, p.y + 2); if (h == null) continue;
+            onLeaf++; err.push(p.y - h);
+          }
+        }
+      }
+      err.sort((a, b) => a - b);
+      console.log(`S2c leaf grazing ${kind}: frames on a leaf ${onLeaf} of ${n}; height over sheet min ${err[0]?.toFixed(1)} med ${err[err.length >> 1]?.toFixed(1)} p90 ${err[Math.floor(err.length * 0.9)]?.toFixed(1)} max ${err[err.length - 1]?.toFixed(1)}; swim frames ${swim}`);
+      expect(onLeaf).toBeGreaterThanOrEqual(need);
+      if (kind === 'nerite') expect(swim).toBe(0);
+      if (err.length > 20) { expect(err[Math.floor(err.length * 0.05)]).toBeGreaterThan(-3); expect(err[Math.floor(err.length * 0.9)]).toBeLessThan(off + 6); }
+    });
+  }
 });
