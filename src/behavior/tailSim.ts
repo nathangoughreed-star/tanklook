@@ -10,6 +10,7 @@ import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
 import type { Directive } from './displays';
+import { POSTURE, GRAB_DIP, GRAB_PITCH, newBite, sampleBite, biteDur, type Bite } from './peckClip';
 import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips';
 import { BH_SPECIES, type BhSpecies } from './species';
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
@@ -26,7 +27,11 @@ export const frightLog = { tap: {} as Record<string, number>, spread: {} as Reco
 export const jitterLog = { nearT: 0, flips: 0 };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
+<<<<<<< HEAD
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
+=======
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
+>>>>>>> origin/ready/worktree-agent-a61b129ed1623a609-183d2358
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
   dir: Directive | null; push: number; boost: number; dirOn?: boolean; ovT?: number; dp: DispPlayer;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
@@ -226,8 +231,13 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: sp.mind.group.kind === 'pile' || sp.mind.group.kind === 'knot' };
+<<<<<<< HEAD
     const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
       x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
+=======
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, bite: newBite(rnd, spec.len), settle: 0, thrust: 0, pkOff: [0, 0, 0], siftYaw: h.yaw, dipL: 0, lastPitch: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
+      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
+>>>>>>> origin/ready/worktree-agent-a61b129ed1623a609-183d2358
     // an owned home: a male claims the nearest free cave mouth or overhang for good
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
       const tags = sp.mind.home.tags ?? [], c = map.places.filter(q => tags.includes(q.tag) && (q.owner == null || q.owner === spec.id)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0];
@@ -267,7 +277,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const G = a.goal, st = stand(a, G), k = Math.min(1, dt * 5);
     a.x += (st[0] - a.x) * k; a.y += (st[1] - a.y) * k; a.z += (st[2] - a.z) * k;
     const n: V3 = G.kind === 'belly' ? G.n : levelled(G.n, G.kind === 'perch' ? 0.15 : 1);
-    if (G.face != null) a.yaw += angDiff(a.yaw, G.face) * Math.min(1, dt * 3);
+    if (G.face != null) { const d = angDiff(a.yaw, G.face) * Math.min(1, dt * 3), m = 70 * dt; a.yaw += Math.max(-m, Math.min(m, d)); } // R247: a pivot at rest is pectoral sculling, at most ~70 deg/s (it was up to 270 deg/s: a spin about the centre)
     const ang = restAngles(n, a.yaw), tilt = G.look, kr = Math.min(1, dt * 4);
     a.pitch += (ang.pitch + tilt - a.pitch) * kr; a.roll += (ang.roll - a.roll) * kr;
     a.speed = 0;
@@ -302,9 +312,11 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.siftT -= dt;
     if (a.siftT <= 0) {
       a.siftOn = !a.siftOn; a.siftT = a.siftOn ? 0.3 + 0.5 * a.rnd() : 0.5 + 1.3 * a.rnd();
-      if (a.siftOn) a.yaw += (a.rnd() - 0.5) * 80;
-      if (away > 2.2 * len) a.yaw += angDiff(a.yaw, Math.atan2(-dz, dx) * R2D) * 0.8;
+      if (a.siftOn) a.siftYaw = a.yaw + (a.rnd() - 0.5) * 80;
+      if (away > 2.2 * len) a.siftYaw = a.yaw + angDiff(a.yaw, Math.atan2(-dz, dx) * R2D) * 0.8;
     }
+    // R247: the new heading is steered toward at a fish's pace while it creeps (it used to snap by up to 40 degrees in one frame, a spin about its centre)
+    { const r = a.siftOn ? 110 : 40; a.yaw += Math.max(-r * dt, Math.min(r * dt, angDiff(a.yaw, a.siftYaw))); }
     const v = a.siftOn ? len * 0.45 : 0, cp = Math.cos(a.pitch * D2R);
     a.speed = v; a.x += cp * Math.cos(a.yaw * D2R) * v * dt; a.z += -cp * Math.sin(a.yaw * D2R) * v * dt;
     const wantP = a.siftOn ? a.sp.moveTilt : -30, kr = Math.min(1, dt * 6);
@@ -441,9 +453,15 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const rate = a.dart > 0 ? a.sp.turn[0] * a.sp.startle.dartTurn : a.push > 0 ? a.sp.turn[0] * 1.5 : c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];
     if (c.phase === 'pause' && dist > arrive * 3) a.clock.kick();
     const diff = angDiff(a.yaw, want);
+<<<<<<< HEAD
     if (near > 0.2) { jitterLog.nearT += dt; if (Math.abs(diff) > 25 && Math.abs(a.lastDiff) > 25 && Math.sign(diff) !== Math.sign(a.lastDiff)) jitterLog.flips++; }
     a.lastDiff = diff;
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
+=======
+    // R247 (rotation.md): a fish turns on an arc, not on the spot: the yaw rate is capped by a pivot rate (pectoral sculling, ~50 deg/s) plus what its speed allows at a minimum turn radius of ~0.4 body lengths
+    const yr0 = Math.min(rate, 50 + a.speed / (0.4 * a.spec.len) * R2D);
+    a.yaw += Math.max(-yr0 * dt, Math.min(yr0 * dt, diff));
+>>>>>>> origin/ready/worktree-agent-a61b129ed1623a609-183d2358
     const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
     const closing = aN > 0.05 ? Math.max(0, Math.min(1, (cl0 - a.rad * 0.7) / (a.rad * 2.5))) : 1; // ease off when pointing at something close
     const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min((a.dart > 0 || a.push > 0 ? 1 : c.v) * peak * (a.dart > 0 ? (G.act === 'air' ? 0.8 : a.sp.mind.escape.speed) : a.push > 0 ? a.boost : 1) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
@@ -474,27 +492,70 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // (calm above 1 = a wriggle) and the body yaws about its centre with each stroke, more for a bigger fish and most at the start of the burst
     const big = Math.min(1.6, Math.max(0.5, a.spec.len / 80)), bursting = a.mode === 'go' && (c.phase === 'burst' || a.dart > 0);
     a.burstT = bursting ? a.burstT + dt : 0;
-    const kick = bursting ? Math.max(0, 1 - a.burstT / 0.6) : 0, hz = 3.4 / Math.sqrt(big), sway = bursting ? (4 + 9 * kick) * big * Math.sin(6.2832 * hz * a.burstT) * Math.min(1, a.burstT * 12) : 0;
-    P.yaw = a.yaw + sway;
+    // R247: how hard it is really swimming, from its speed (continuous): 0 at 1.2 body lengths/s or less (an angelfish's gentle glide), 1 at about 4.7 and for a dart
+    const spBL = a.speed / a.spec.len, strong = a.dart > 0 ? 1 : Math.max(0, Math.min(1, (spBL - 1.2) / 3.5));
+    const kick = bursting ? Math.max(0, 1 - a.burstT / 0.6) * strong : 0, hz = 3.4 / Math.sqrt(big), sway = bursting ? (0.8 + 2.2 * kick) * strong * Math.min(big, 1.2) * Math.sin(6.2832 * hz * a.burstT + 3.14) * Math.min(1, a.burstT * 12) : 0;
+    P.yaw = a.yaw + sway; // R247: head recoil only, 3 degrees at most and out of phase with the tail (it was 4-13 degrees x size: the whole body yawing to swim, Nathan 2026-12-01)
+    // R247: how much of the body drives the swim is continuous in speed: gliding / cruising = tail only (the existing tail beat), fast = the aft half to most of the body, burst or dart = the whole body wriggles like a snake.
+    // `und` is the shader's whole-body travelling wave (swim.ts swimRig, head to tail); its strength is the thrust here.
+    if (dt > 0) { const tgt = a.mode === 'go' ? Math.max(strong * strong, a.dart > 0 ? 0.55 + 0.45 * kick : 0) : 0; a.thrust += (tgt - a.thrust) * Math.min(1, dt * 8); }
+    P.und = a.thrust * 0.95;
     // body bend: into a turn (head leads, tail follows on the inside of the arc, from the yaw rate), a stroke-by-stroke S during a burst, and a lazy
     // sway while hovering; smoothed so it flows. Larger fish bend less in proportion.
     if (dt > 0) {
       const yr = angDiff(a.lastYaw, a.yaw) / dt; a.lastYaw = a.yaw;
-      const turn = -Math.max(-1, Math.min(1, yr / 260)) * (a.mode === 'go' ? 0.32 : 0.1), stroke = bursting ? 0.07 * big * Math.sin(6.2832 * hz * a.burstT + 1.2) : 0;
+      const turn = -Math.max(-1, Math.min(1, yr / 260)) * (a.mode === 'go' ? 0.32 : 0.1), stroke = bursting ? 0.07 * big * strong * Math.sin(6.2832 * hz * a.burstT + 1.2) : 0;
       const idle = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause') ? 0.025 * Math.sin(a.t * 1.3 + a.ph) : 0;
       a.bend += (turn + stroke + idle - a.bend) * Math.min(1, dt * 9);
       a.bank += ((a.sp.zone === 'water' && a.mode === 'go' ? -Math.max(-1, Math.min(1, yr / 260)) * 14 : 0) - a.bank) * Math.min(1, dt * 6); // the top leans into the turn
     }
-    // a pecking fish dips the head quickly now and then at its patch
-    let pk = 0;
-    if (dt > 0 && a.mode === 'rest' && a.goal.fkind === 'pick') { a.peckT -= dt; if (a.peckT <= 0 && a.peckP <= 0) a.peckP = 1e-4; if (a.peckP > 0) { a.peckP += dt / 0.32; if (a.peckP >= 1) { a.peckP = 0; a.peckT = 0.8 + 2.4 * a.rnd(); } else pk = -26 * Math.sin(Math.PI * a.peckP); } } else a.peckP = 0;
-    P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; P.pitch = a.pitch + pk; P.roll = a.roll + a.bank;
+    // R247: a feeding bout (peckClip.ts): the fish SETTLES head-down on the patch (front body flexed down, a few degrees nose-down) and holds that posture; then repeated bites: lunge in, grab, back off an inch or so,
+    // pause, again, facing the target throughout (a few degrees of approach wander) and biting a slightly different spot each time. No tilt up and down between bites, no rigid rotation about the centre.
+    const feeding = a.mode === 'rest' && a.goal.fkind === 'pick';
+    if (dt > 0) a.settle += ((feeding ? 1 : 0) - a.settle) * Math.min(1, dt * 2.5);
+    let bLunge = 0, bGrab = 0, bMouth = 0;
+    if (dt > 0 && feeding) {
+      a.peckT -= dt;
+      if (a.peckT <= 0 && a.peckP <= 0 && a.settle > 0.8) { a.peckP = 1e-4; a.bite = newBite(a.rnd, a.spec.len); }
+      if (a.peckP > 0) { a.peckP += dt; if (a.peckP >= biteDur(a.bite)) { a.peckP = 0; a.peckT = a.bite.pause; } }
+    } else if (!feeding) a.peckP = 0;
+    if (a.peckP > 0) { const o = sampleBite(a.peckP, a.bite); bLunge = o.lunge; bGrab = o.grab; bMouth = o.mouth; }
+    const pitchTot = a.pitch + a.settle * (POSTURE.pitch + GRAB_PITCH * bGrab), dipTot = a.settle * (POSTURE.dip + GRAB_DIP * bGrab) + a.dipL, yawB = a.settle > 0.001 ? a.yaw + a.bite.yaw * (0.4 + 0.6 * bLunge) * a.settle : a.yaw;
+    if (a.settle > 0.001) {
+      // where the body must be for the SNOUT TIP to be on the surface point (zero gap): the snout is half a body length ahead, lowered by the nose-down pitch and the head dip (the shader dips the head by dip x length)
+      const L = a.spec.len, th = pitchTot * D2R, cy = Math.cos(yawB * D2R), sy = Math.sin(yawB * D2R), h = 0.5 * L * Math.cos(th), v = 0.5 * L * Math.sin(th) - dipTot * L, G = a.goal;
+      let cx = a.x, cyy = a.y, cz = a.z; // the body centre at the grab
+      if (G.kind !== 'perch') {
+        const n = G.n, lx = sy, lz = cy, lt = a.bite.side * L, dn = lx * n[0] + lz * n[2]; // bite point drifts along the surface
+        const tx = G.p[0] + n[0] * 0.5 + (lx - n[0] * dn) * lt, ty = G.p[1] + n[1] * 0.5 + (-n[1] * dn) * lt, tz = G.p[2] + n[2] * 0.5 + (lz - n[2] * dn) * lt;
+        cx = tx - cy * h; cyy = ty - v; cz = tz + sy * h;
+        const dx = cx - a.x, dy = cyy - a.y, dz = cz - a.z, dl = Math.hypot(dx, dy, dz), mx = 0.9 * L; if (dl > mx) { cx = a.x + dx / dl * mx; cyy = a.y + dy / dl * mx; cz = a.z + dz / dl * mx; }
+      }
+      let px = cx - a.bite.back * (1 - bLunge) * cy, py = cyy, pz = cz + a.bite.back * (1 - bLunge) * sy;
+      // the dipped front body and the fins must not enter rock, wood or the sand: test points along the body (not the snout, which is meant to touch) and push the pose out
+      let ox = 0, oy = 0, oz = 0;
+      for (const fr of [0.3, 0, -0.3]) {
+        const drop = dipTot * L * Math.pow(Math.max(1 - (0.5 - fr), 0), 2.2), qx = px + cy * fr * L * Math.cos(th), qy = py + fr * L * Math.sin(th) - drop, qz = pz - sy * fr * L * Math.cos(th), r = a.rad * 0.9;
+        const hd = map.hardDist(qx, qy, qz), fd = qy - floor(qx, qz);
+        if (hd < r && hd <= fd) { const nn = map.hardNormal(qx, qy, qz); ox += nn[0] * (r - hd); oy += nn[1] * (r - hd); oz += nn[2] * (r - hd); }
+        else if (fd < r) oy += r - fd;
+      }
+      const kk = Math.min(1, dt * 14); a.pkOff[0] += (ox - a.pkOff[0]) * kk; a.pkOff[1] += (oy - a.pkOff[1]) * kk; a.pkOff[2] += (oz - a.pkOff[2]) * kk;
+      px += a.pkOff[0]; py += a.pkOff[1]; pz += a.pkOff[2];
+      P.x += (px - a.x) * a.settle; P.y += (py - a.y) * a.settle; P.z += (pz - a.z) * a.settle;
+      P.yaw += (yawB - a.yaw);
+    } else { a.pkOff[0] = a.pkOff[1] = a.pkOff[2] = 0; }
+    // pitch changes are led by the head (rotation.md): the body's own pitch is eased, and the head flexes ahead of it in proportion to the pitch rate
+    if (dt > 0) { const pr = (a.pitch - a.lastPitch) / dt; a.lastPitch = a.pitch; a.dipL += (Math.max(-0.07, Math.min(0.07, -pr * 0.0016)) - a.dipL) * Math.min(1, dt * 5); }
+    P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; P.pitch = pitchTot; P.dip = dipTot; P.roll = a.roll + a.bank;
     // a hovering fish never holds dead still: small irregular tail wafts (calm 0.05-0.2, the dorsal and anal fins ripple with 1 - calm) and pectorals that
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
     a.t += dt;
     const hov = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause'), mu = 0.5 + 0.5 * Math.sin(a.t * 2.3 + a.ph) * Math.sin(a.t * 0.8 + 2 * a.ph);
-    P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm * (bursting ? 1 + 0.9 * big * (0.4 + 0.6 * kick) : 1);
-    P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? a.sp.clock.pulse ? pulseFan(a.t, a.ph, a.sp.clock.pulse) : 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = 0;
+    P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm * (0.15 + 0.85 * Math.min(1, spBL / 3)) * (bursting ? 1 + 0.9 * big * (0.4 + 0.6 * kick) * strong : 1);
+    P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? a.sp.clock.pulse ? pulseFan(a.t, a.ph, a.sp.clock.pulse) : 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = bMouth;
+    // R247: pectoral fanning amplitude by gait (the timing stays): a glider (angelfish) was too busy, a hoverer a little; the others unchanged. A display's fan (below) is not scaled.
+    P.fan = (P.fan ?? 0) * (a.sp.gait === 'glider' ? 0.35 : a.sp.gait === 'hoverer' ? 0.6 : 1);
     if (a.dart > 0) P.fan = 0;
     // a displaying fish: fins up and out (paired fins fanned, hovering fish sculling), a quivering one shakes and arches, and the display flag is set for the art
     P.disp = dr ? dr.disp : 0;
@@ -507,6 +568,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (a.mode === 'go' && a.goal.follow == null) { const st = stand(a, a.goal); e.goal = { x: st[0], y: st[1], z: st[2], yaw: yawTo(a, a.goal.p, a.goal.face) }; } else e.goal = undefined;
   }
   agents.forEach((a, i) => write(a, i));
+  // dev only (scripts/g-krib-shots.mjs): end a fish's current rest now, so a review shot can catch it in a chosen behavior (`__bhTail.wake(id)`)
+  if (typeof window !== 'undefined') (window as unknown as { __bhTail?: unknown }).__bhTail = { wake(id: number) { const i = byId.get(id); if (i != null) { agents[i].restT = 0; agents[i].dart = 0; } } };
 
   return {
     act: id => { const i = byId.get(id); return i == null ? -1 : agents[i].act; },
