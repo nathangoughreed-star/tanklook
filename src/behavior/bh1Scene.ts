@@ -33,6 +33,9 @@ export function bh1Scene(): Scene {
     fish('peacockgudgeon', 180, 100, 190), fish('peacockgudgeon', 215, 110, 170), fish('peacockgudgeon', 250, 100, 210, { sex: 'f' }), // two males (dominance) and a female (courting, S5)
     fish('bristlenose', 120, 70, 300),
   ];
+  // R208 BH-S2 lane B: the surface grazers (otocinclus, Amano shrimp, nerite snails): all on the floor, they walk onto glass, rock and wood themselves
+  S.fish.push(...[[300, 110], [340, 130], [390, 100]].map(([x, d], i) => fish('oto', x, 60, d, i === 2 ? { sex: 'f' } : {})), ...[[330, 70], [380, 85], [430, 75]].map(([x, d]) => fish('amano', x, 60, d)),
+    ...[[470, 60], [520, 75]].map(([x, d]) => fish('nerite', x, 60, d)));
   ensureUids(S);
   return { ...defaultScene(), name: 'BH1 review tank', tanks: [S] };
 }
