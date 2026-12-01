@@ -162,9 +162,9 @@ function shellTexture(s: Shell3D, sp: Pick<SnailSpec, 'shell' | 'mark'>) {
   if (s.mark === 'axial') { // zebra: wavy stripes across the whorl, fourteen per turn
     // one whole sine wave round the whorl, so a stripe meets itself where the paint wraps (an S-curve chevroned there);
     // drawn on past both edges so the slanted stroke's flat ends do not notch the rows the wrap lands on
-    const n = Math.round(s.turns * 8); // broad dark bands, as the live zebra nerite
+    const n = s.stripes ?? Math.round(s.turns * 8), sw = s.stripeW ?? 0.45; // `stripes` in all (a zebra nerite: many thin black stripes on gold, IV1)
     for (let i = 0; i < n; i++) {
-      const u = (i + 0.5) / n * W; x.globalAlpha = 0.85; x.lineWidth = W / n * 0.45;
+      const u = (i + 0.5) / n * W; x.globalAlpha = 0.85; x.lineWidth = W / n * sw;
       x.beginPath(); for (let k = -4; k <= 36; k++) x.lineTo(u + W / n * 0.3 * Math.sin(k / 32 * Math.PI * 2), H * k / 32); x.stroke();
     }
   } else if (s.mark === 'spiral') { // faint bands along the coil
@@ -198,8 +198,8 @@ function shellTexture(s: Shell3D, sp: Pick<SnailSpec, 'shell' | 'mark'>) {
     for (let i = 0; i < s.turns * 30; i++) { const u = r() * W, y0 = row(Math.PI * 1.15) * H, y1 = row(Math.PI * 1.85) * H; x.beginPath(); x.moveTo(u, y0); x.lineTo(u + 8, y1); x.stroke(); }
   } else { // spots, and flame lines across the whorl
     x.fillStyle = sp.mark;
-    for (let i = 0; i < 260; i++) { x.globalAlpha = 0.5; x.beginPath(); x.ellipse(r() * W, r() * H, 3 + 3 * r(), 2 + 2 * r(), 0, 0, 7); x.fill(); }
-    const n = Math.round(s.turns * 6);
+    for (let i = 0; i < 260 * (s.stripes === 0 ? 3 : 1); i++) { x.globalAlpha = 0.5; x.beginPath(); x.ellipse(r() * W, r() * H, 3 + 3 * r(), 2 + 2 * r(), 0, 0, 7); x.fill(); }
+    const n = s.stripes ?? Math.round(s.turns * 6); // trumpet: fine red-brown dashes on each whorl, a few faint axial flames
     for (let i = 0; i < n; i++) { const u = (i + 0.5) / n * W; x.globalAlpha = 0.45; x.lineWidth = W / n * 0.18; x.beginPath(); x.moveTo(u, 0); x.lineTo(u - 6, H); x.stroke(); }
   }
   // the suture: where each whorl runs in under the one before it, a dark seam and a little shade just below it
