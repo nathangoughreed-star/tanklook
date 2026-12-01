@@ -258,3 +258,12 @@ export const gulpFor = (id: string, bottom: boolean, dark: boolean): { perHour: 
   const g = GULP[id]; if (!g || !(g.perHour > 0)) return undefined;
   return { perHour: g.perHour * (dark ? g.night ?? 1 : 1), dart: g.dart ?? bottom };
 };
+
+/** R254 (FN2, Nathan 2026-12-01): spiny-finned fish carry the dorsal (and anal) fin folded flat along the body at rest and raise it to display, threaten, startle; a species not listed
+ *  keeps it erect (betta, angels, discus, tetras, livebearers, gouramis: soft or sail-like fins). Share folded at rest, 0..1 (shader uDFold; pose.dorsalFold overrides it).
+ *  Evidence and the general ethogram: research/behavior/dorsal-fin-posture.md (oscar photos seen; the other groups still to be checked against photos) */
+export const DORSAL_REST: Record<string, number> = Object.fromEntries([
+  'kribensis', 'convict', 'firemouth', 'electricblueacara', 'jackdempsey', 'frontosa', 'demasoni', 'kadango', 'livingstonii', 'peacock', 'afra', 'cockatoo', 'agassizii', 'bolivianram', 'yellowlab', 'oscar', 'threespot',
+  'peacockgudgeon', 'bumblebeegoby', 'greenspotpuffer', 'peapuffer', 'banggai', 'pajamacardinal', 'cardinal', 'foxface', 'bluetang', 'yellowtang', 'koletang', 'nasotang', 'powderbluetang', 'royalgramma', 'ocellaris', 'domino', 'bluedamsel', 'chromis',
+  'coralbeauty', 'flameangel', 'copperband', 'orchiddottyback', 'sixline', 'flamehawk', 'mandarin', 'yellowtailblue', 'watchman',
+].map(id => [id, 0.85]));

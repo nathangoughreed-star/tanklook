@@ -8,8 +8,10 @@
 import * as THREE from 'three';
 
 /** The shared swim uniform: x time in seconds, y strength (0 = still). The viewer sets it per frame. */
-export const SWIM = { uSwim: { value: new THREE.Vector2(0, 0) }, uCalm: { value: 1 }, uBreath: { value: 0 }, uBeatT: { value: -1 }, uBend: { value: 0 }, uUnd: { value: 0 }, uCurl: { value: 0 }, uSS: { value: 0 }, uDip: { value: 0 }, uFold: { value: 0 }, uFlare: { value: 0 }, uFnMo: { value: 1 }, uFnRay: { value: 1 }, uSwL: { value: 0 }, uSwO: { value: new THREE.Vector2(0, 0) } }; // uBeatT: this fish's own beat clock, s (roam.ts; quicker in a current), -1 = use the shared time // uCalm (FB1): this fish's tail-beat strength, set per draw by `hookCalm` (1 = the usual beat, near 0 = hovering, above 1 = a wriggle)
+export const SWIM = { uSwim: { value: new THREE.Vector2(0, 0) }, uCalm: { value: 1 }, uBreath: { value: 0 }, uBeatT: { value: -1 }, uBend: { value: 0 }, uUnd: { value: 0 }, uCurl: { value: 0 }, uSS: { value: 0 }, uDip: { value: 0 }, uFold: { value: 0 }, uFlare: { value: 0 }, uDFold: { value: 0 }, uFnMo: { value: 1 }, uFnRay: { value: 1 }, uSwL: { value: 0 }, uSwO: { value: new THREE.Vector2(0, 0) } }; // uBeatT: this fish's own beat clock, s (roam.ts; quicker in a current), -1 = use the shared time // uCalm (FB1): this fish's tail-beat strength, set per draw by `hookCalm` (1 = the usual beat, near 0 = hovering, above 1 = a wriggle)
 /** The uniforms of the body shape (turn bend, whole-body wave, curl, S, head dip; this fish's length and world position for the wave's phase). */
+/** R254 review hook (fins1 key 4): a number forces every fish's dorsal fold, undefined = species default / pose */
+export const FIN_FORCE: { dfold?: number } = {};
 export const SWIM_RIG_UNI = 'uniform float uBend, uUnd, uCurl, uSS, uDip, uSwL, uFold; uniform vec2 uSwO;';
 /** R208 S3: the body shape as a lateral (z) and vertical (y) offset, in body lengths, at body position t (0 = nose .. 1 = tail). The body, the face layers, the hull AND the eyes, fins
  *  and barbels (rigged: aRig, positions in the body frame) all call it, so every layer of a fish bends as one (before, the eyes and paired fins stayed put when a kuhli curled). */
@@ -23,7 +25,7 @@ export const SWIM_RIG_FN = `vec3 swimRig(float t) {
   dz += uBend * pow(max(t, 0.0), 1.7) * smoothstep(0.0, 0.25, t);
   return vec3(dz, -uDip * pow(max(1.0 - t, 0.0), 2.2), dx);
 }`;
-export const SWIM_DECL = 'attribute float aSwL; attribute float aFinH; attribute float aFinZ; attribute float aRig; uniform vec2 uSwim; uniform float uCalm, uBreath, uBeatT, uFlare, uFnMo; ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN; // uBreath (FB2): gill-cover / mouth pulse of a fish resting on the bottom, 0..1
+export const SWIM_DECL = 'attribute float aSwL; attribute float aFinH; attribute float aFinZ; attribute float aRig; uniform vec2 uSwim; uniform float uCalm, uBreath, uBeatT, uFlare, uDFold, uFnMo; ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN; // uBreath (FB2): gill-cover / mouth pulse of a fish resting on the bottom, 0..1
 
 /** Tail-beat peak (fraction of body length) at the tail tip; a head at rest, growing toward the tail. */
 export const SWIM_AMP = 0.055;
@@ -51,7 +53,10 @@ if (uSwim.y > 0.0 && aSwL > 0.0) {
   float swFm = 0.75 + 0.25 * sin(uSwim.x * 0.9 + swPh * 4.1);
   transformed.z += uSwim.y * swFo * aFinH * aSwL * 0.11 * swFm * (sin(6.2832 * 1.2 * uSwim.x + swPh * 2.3 + 14.0 * uv.x) + 0.45 * sin(6.2832 * 2.9 * uSwim.x + swPh * 5.1 + 9.0 * uv.x));
   // R208 S5: a display flare: the dorsal and anal fins snap up and out (aFinH = their height off the back / belly; the cards' y is up for the dorsal, down for the anal); 0 = every normal fish unchanged
-  transformed.y += uFlare * aFinH * aSwL * 0.32 * sign(transformed.y);
+  // R254 (Nathan 2026-12-01): a spiny dorsal / anal fin folds flat along the body (uDFold 1: the spiny front shrinks to 12 % of its height, the soft rear lobe to 50 % (photos: an oscar's folded dorsal is a low ridge rising to a rounded soft lobe at the rear); the rays crumple a little; a flare overrides it), 0 = as before
+  transformed.y += (uFlare * 0.32 - uDFold * (1.0 - uFlare) * mix(0.3, 0.92, smoothstep(0.2, 0.65, uv.x))) * aFinH * aSwL * sign(transformed.y);
+  transformed.x -= uDFold * (1.0 - uFlare) * aFinH * aSwL * 0.25; // the folded fin lies back along the body
+  transformed.z += uDFold * (1.0 - uFlare) * aFinH * aSwL * 0.07 * sin(60.0 * uv.x + swPh * 9.0);
   transformed.z += uSwim.y * (1.0 - swFo) * aFinH * aSwL * 0.035 * sin(6.2832 * 1.7 * uSwim.x + swPh * 1.3 + 11.0 * uv.x);
   // R239 (Nathan 2026-12-01: "fins are constantly moving like a jet fighter's rudder and ailerons, even if slightly"): dorsal and anal fins never lie in plane. A slow cupping curve
   // (the free tip leads, the root holds), a ray-wise travelling ripple and a quicker small flutter, all out of plane, always on; looser hovering (uCalm 0), stiffer cruising (1)
@@ -86,5 +91,6 @@ export function hookCalm(root: THREE.Object3D) {
       mesh.material = c; mat = c;
     }
     mesh.onBeforeRender = () => { SWIM.uCalm.value = (root.userData.calm as number | undefined) ?? 1; SWIM.uBreath.value = (root.userData.breath as number | undefined) ?? 0; SWIM.uBeatT.value = (root.userData.beatT as number | undefined) ?? -1; SWIM.uBend.value = (root.userData.bend as number | undefined) ?? 0; SWIM.uUnd.value = (root.userData.und as number | undefined) ?? 0; SWIM.uCurl.value = (root.userData.curl as number | undefined) ?? 0; SWIM.uSS.value = (root.userData.ss as number | undefined) ?? 0; SWIM.uDip.value = (root.userData.dip as number | undefined) ?? 0; SWIM.uFold.value = (root.userData.fold as number | undefined) ?? 0; SWIM.uFlare.value = (root.userData.flare as number | undefined) ?? 0; SWIM.uSwL.value = ((root.userData.roam ?? root.userData.cling) as { spec: { len: number } } | undefined)?.spec.len ?? 0; { const id = (((root.userData.roam ?? root.userData.cling) as { spec: { id: number } } | undefined)?.spec.id ?? 0); SWIM.uSwO.value.set(root.position.x + id * 137.3, root.position.z + id * 71.1); } (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
+    { const ob = mesh.onBeforeRender; mesh.onBeforeRender = (...a) => { SWIM.uDFold.value = (root.userData.dfold as number | undefined) ?? 0; (ob as (...x: unknown[]) => void)(...a); }; } // R254: the folded share of the median fins (roam.ts)
   });
 }

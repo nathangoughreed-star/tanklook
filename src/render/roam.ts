@@ -14,6 +14,8 @@ import { youngLengths } from '../data/growth';
 import { foeReason } from '../scene/foes';
 import { actLabel } from '../scene/actWords';
 import { ACT } from '../scene/swimTypes';
+import { DORSAL_REST } from '../scene/fishBehavior';
+import { FIN_FORCE } from './swim';
 import { flowAt, jetsKey, type FlowJet } from '../scene/flow';
 
 /** What build.ts leaves on a fish's card mesh so the viewer can roam it. */
@@ -103,6 +105,8 @@ export class Roam {
       m.position.set(p.x, p.y, p.z); m.quaternion.setFromEuler(_e.set(p.roll * D2R, p.yaw * D2R, p.pitch * D2R, 'YXZ'));
       const sp = (m.userData.roam as RoamData).spec, fan = p.fan ?? 0;
       m.userData.breath = p.breath ?? 0; m.userData.bend = p.bend ?? 0; m.userData.und = p.und ?? 0; m.userData.curl = p.curl ?? 0; m.userData.ss = p.ss ?? 0; m.userData.dip = p.dip ?? 0; m.userData.fold = p.fold ?? 0; m.userData.flare = p.flare ?? 0; m.userData.dig = p.dig ?? 0; m.userData.sub = p.sub; m.userData.fanA = fan; m.userData.calm = p.calm ?? 1; // the tail beat of this fish (swim.ts hookCalm)
+      { const dpf = FIN_FORCE.dfold ?? p.dorsalFold, tgt = p.flare && p.flare > 0.02 ? 0 : dpf ?? DORSAL_REST[sp.kind ?? ''] ?? 0, cur = (m.userData.dfold as number | undefined) ?? (dpf === undefined ? DORSAL_REST[sp.kind ?? ''] ?? 0 : tgt); // R254: eased, fold 0.25 s, erect 0.4 s; a display flare unfolds it
+        m.userData.dfold = cur + Math.max(-Math.min(Math.max(dt, 0), 0.2) / 0.4, Math.min(Math.min(Math.max(dt, 0), 0.2) / 0.25, tgt - cur)); }
       m.userData.beatT = ((m.userData.beatT as number | undefined) ?? this.t) + Math.min(Math.max(dt, 0), 0.2) * (p.beat ?? 1); // its own beat clock: quicker against a current, never a jump in phase
       if (fan > 0.01 || m.userData.fanned) { // fanning pectorals: about 2.5-4 Hz, wider for a small fish's quick sculling
         fanPecs(m, fan * 0.42 * (sp.hover?.pec ?? 0), Math.min(4.2, Math.max(2.2, 3.4 * Math.pow(60 / Math.max(20, sp.len), 0.25))), this.t, sp.id);
