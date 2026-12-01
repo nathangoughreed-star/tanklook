@@ -1001,6 +1001,6 @@ body.watching, body.watching canvas { cursor: none; }
 .plantingbar { flex-wrap: wrap; justify-content: center; position: absolute; top: var(--s3); left: 50%; transform: translateX(-50%); z-index: var(--z-toast); display: flex; align-items: center; gap: var(--s2); max-width: calc(100% - 2 * var(--s3)); padding: var(--s2) var(--s3); border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--line); font-size: var(--fs-sm, 13px); box-shadow: var(--shadow); }
 
 /* R230 price history chart (lazy) */
-.pricehist { margin-top: var(--s1); } .pricehist-btn { padding-left: 0; }
+.pricehist { margin-top: var(--s1); } .pricehist-btn { padding-left: 0; display: inline-flex; cursor: pointer; }
 .pricechart { margin-top: var(--s2); padding: var(--s2); background: var(--bg-sunken); border: 1px solid var(--line); border-radius: var(--r-ctl); max-width: 300px; }
 .pricechart svg { display: block; } .pricechart-cap { margin-top: var(--s1); } .pricechart-note { margin-top: 2px; color: var(--text-3); }

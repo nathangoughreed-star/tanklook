@@ -1,5 +1,6 @@
 // R230 price history: the small chart (lazy chunk: this file AND src/data/price-history.json load only when someone opens one).
 // Readings are what the store's page showed on each weekly sweep; they are history, not a quote. A price the user typed over still wins everywhere else.
+import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 
 type Pt = [number, number, number?];
@@ -54,3 +55,6 @@ export default function PriceChart({ url }: { url: string }) {
   if (err) return <div class="pricechart m">Price history would not load.</div>;
   return h ? <Chart h={h} url={url} /> : <div class="pricechart m">Loading price history…</div>;
 }
+
+/** Draws the chart into a box (the toggle in priceHistory.tsx calls this once, on first open). */
+export const mountChart = (box: HTMLElement, url: string) => { box.textContent = ''; render(<PriceChart url={url} />, box); };

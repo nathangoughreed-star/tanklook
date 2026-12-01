@@ -1,23 +1,17 @@
-// R230: the "Price history" toggle placed under a tank / bundle / gear price. Tiny and static; the chart and its data are a lazy chunk (priceChart.tsx),
-// so nothing here loads before the first tank (scripts/size-budget.mjs).
-import { useState } from 'preact/hooks';
-import type { ComponentType } from 'preact';
-
-type ChartC = ComponentType<{ url: string }>;
-let chart: Promise<ChartC> | undefined;
-const loadChart = () => (chart ??= import('./priceChart').then(m => m.default, e => { chart = undefined; throw e; }));
-
+// R230: the "Price history" toggle placed under a tank / bundle / gear price. Tiny, static and hook-free (the Bundles tests call components as plain functions);
+// the chart and its data are a lazy chunk (priceChart.tsx) mounted into the <details> when it is first opened, so nothing loads before the first tank (scripts/size-budget.mjs).
 export function PriceHistory({ url }: { url?: string }) {
-  const [C, setC] = useState<ChartC | undefined>();
-  const [open, setOpen] = useState(false);
   if (!url) return null;
   const toggle = (e: Event) => {
     e.stopPropagation();
-    if (!open && !C) void loadChart().then(c => setC(() => c), () => setOpen(false));
-    setOpen(!open);
+    const d = e.currentTarget as HTMLDetailsElement, box = d.querySelector('.pricehist-box') as HTMLElement | null;
+    if (d.open && box && !box.dataset.on) {
+      box.dataset.on = '1'; box.textContent = 'Loading price history…';
+      void import('./priceChart').then(m => m.mountChart(box, url), () => { box.textContent = 'Price history would not load.'; delete box.dataset.on; });
+    }
   };
-  return <div class="pricehist" onClick={e => e.stopPropagation()}>
-    <button type="button" class="btn ghost sm pricehist-btn" aria-expanded={open} onClick={toggle} title="What this page showed on each weekly price check">{open ? 'Hide price history' : 'Price history'}</button>
-    {open ? (C ? <C url={url} /> : <div class="m">Loading price history…</div>) : null}
-  </div>;
+  return <details class="pricehist" onToggle={toggle} onClick={e => e.stopPropagation()}>
+    <summary class="btn ghost sm pricehist-btn" title="What this page showed on each weekly price check">Price history</summary>
+    <div class="pricehist-box m" />
+  </details>;
 }
