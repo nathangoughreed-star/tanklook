@@ -258,7 +258,8 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   return {
     step(dt) { clockT += dt; colony.enc.advance(clockT); for (let i = 0; i < agents.length; i++) { stepAgent(agents[i], dt); write(agents[i], i); } },
     mind: id => { const i = byId.get(id); return i == null ? null : agents[i].mind; },
-    startle(x, y, z, r = 380) { for (const a of agents) { const d = dist3(a.p, [x, y, z]); if (d <= r && a.rnd() < 1 - 0.6 * a.mind.p.boldness * (d / r)) react(a, x, y, z); } },
+    /* R244: the gait sets how much of the radius reaches an animal and how likely it is to react */
+    startle(x, y, z, r = 380) { for (const a of agents) { const d = dist3(a.p, [x, y, z]), st = a.sp.startle, rr = r * st.radius; if (d <= rr && a.rnd() < st.chance * (1 - 0.6 * a.mind.p.boldness * (d / rr))) react(a, x, y, z); } },
     pose: id => { const i = byId.get(id); return i == null ? null : poses[i]; },
     act: id => { const i = byId.get(id); return i == null ? '' : agents[i].mode === 'rest' || agents[i].mode === 'graze' ? `${agents[i].mode}:${agents[i].goal.act}` : agents[i].mode; },
     reset(ids) {

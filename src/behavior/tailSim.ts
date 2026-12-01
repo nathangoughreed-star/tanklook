@@ -4,7 +4,7 @@
 // carries each choice out: rest at a place, forage (sift / pick), explore, follow a neighbour, hide, go home, dash up for air.
 // Plain numbers, no three.js, runs in node. Used only for species in `PILOTS` and only when `?bh` is on.
 import { ACT, type SwimPose, type SwimSim, type SwimmerSpec } from '../scene/swimTypes';
-import { MoveClock } from './clock';
+import { MoveClock, pulseFan } from './clock';
 import { levelled, restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
@@ -20,7 +20,9 @@ function mulberry(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x
 const angDiff = (a: number, b: number) => ((b - a + 540) % 360) - 180;
 
 interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place | null; act: Behavior; /** forage action at the spot */ fkind: 'sift' | 'pick' | null; food: number; follow: number | null; rest: [number, number] | null; look: number }
-export type BhSwimSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
+/** R244 debug: every fright (a react that got past the 1.5 s guard) by species and cause, so the sim can say how often a species startles and why. Tests reset it. */
+export const frightLog = { tap: {} as Record<string, number>, spread: {} as Record<string, number> };
+export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; dart: number; mt: number; cover: number; peckT: number; peckP: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
@@ -318,6 +320,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   function react(a: Agent, sx: number, sy: number, sz: number, spread: boolean) {
     const mm = a.sp.mind, esc = mm.escape, m = a.mind;
     if (m.since < 1.5) return;
+    { const k = a.spec.kind ?? '', L = spread ? frightLog.tap : frightLog.spread; L[k] = (L[k] ?? 0) + 1; } // spread = true: a tap started it; false: a bolting neighbour passed it on
     m.frighten(0.7); m.cur = 'hide'; m.count.hide++; m.age = 0;
     if (a.goal.place) rel(a.goal.place, a.spec.id);
     const at: V3 = [a.x, a.y, a.z], q = findCover(map, esc.tags, at, [sx, sy, sz], 800, a.spec.id, coverFits(a));
@@ -330,7 +333,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       const x = Math.min(env.max[0] - 60, Math.max(60, a.x + dx * esc.run * a.spec.len)), z = Math.min(-60, Math.max(env.min[2] + 60, a.z + dz * esc.run * a.spec.len)), fl = floor(x, z);
       G = mkGoal([x, a.sp.zone === 'bottom' ? fl : Math.max(fl + a.rad * 2, Math.min(env.waterTop - a.tall, a.y)), z], [0, 1, 0], a.sp.zone === 'bottom' ? 'belly' : 'hover', null, null, 'hide', { rest: freeze });
     }
-    a.goal = G; a.mode = 'go'; a.dart = 5; a.best = 1e9; a.stuckT = 0; a.clock.kick(); a.act = ACT.startled;
+    a.goal = G; a.mode = 'go'; a.dart = a.sp.startle.dartT; a.best = 1e9; a.stuckT = 0; a.clock.kick(); a.act = ACT.startled;
     // the run starts at once: a fish that bolts does not wait out a pause
     a.yaw += angDiff(a.yaw, Math.atan2(-(G.p[2] - a.z), G.p[0] - a.x) * R2D) * 0.6;
     if (spread) colony.spread(a.spec.id, a.x, a.y, a.z, 6 * a.spec.len, esc.spread, a.rnd);
@@ -414,7 +417,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (aN > 0.02) { const into = -(sx * a.av[0] + sy * a.av[1] + sz * a.av[2]) / aN; if (into > 0) { sx += a.av[0] / aN * into * 1.1 * Math.min(1, aN * 1.5); sy += a.av[1] / aN * into * 1.1 * Math.min(1, aN * 1.5); sz += a.av[2] / aN * into * 1.1 * Math.min(1, aN * 1.5); } }
     if (bottom) sy = 0;
     // steer: turn mostly during a burst, hardly while gliding
-    const want = Math.atan2(-sz, sx) * R2D, rate = a.dart > 0 || a.push > 0 ? a.sp.turn[0] * 1.5 : c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];
+    const want = Math.atan2(-sz, sx) * R2D, rate = a.dart > 0 ? a.sp.turn[0] * a.sp.startle.dartTurn : a.push > 0 ? a.sp.turn[0] * 1.5 : c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];
     if (c.phase === 'pause' && dist > arrive * 3) a.clock.kick();
     const diff = angDiff(a.yaw, want);
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
@@ -433,7 +436,10 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
 
   function write(a: Agent, i: number, dt = 0) {
     const P = poses[i], c = a.clock.out, dr = a.dir;
-    P.x = a.x; P.y = a.y; P.z = a.z; a.yaw = ((a.yaw + 540) % 360) - 180;
+    P.x = a.x; P.y = a.y; P.z = a.z;
+    // R244: a hovering glider / hoverer trims against drift: tiny slow position corrections in the drawn pose only (under 2 % of its length), not in its state
+    if (a.sp.clock.pulse && a.mode === 'rest' && a.goal.kind === 'hover' && a.sp.zone === 'water') { const m = 0.02 * a.spec.len; P.x += m * Math.sin(a.t * 0.9 + a.ph); P.y += m * 0.6 * Math.sin(a.t * 0.7 + 2 * a.ph); P.z += m * Math.sin(a.t * 0.6 + 3 * a.ph); }
+    a.yaw = ((a.yaw + 540) % 360) - 180;
     // a burst is the whole body swinging side to side (Nathan 2026-11-28: big powerful tail bursts when a large fish accelerates): the tail beats harder
     // (calm above 1 = a wriggle) and the body yaws about its centre with each stroke, more for a bigger fish and most at the start of the burst
     const big = Math.min(1.6, Math.max(0.5, a.spec.len / 80)), bursting = a.mode === 'go' && (c.phase === 'burst' || a.dart > 0);
@@ -458,7 +464,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.t += dt;
     const hov = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause'), mu = 0.5 + 0.5 * Math.sin(a.t * 2.3 + a.ph) * Math.sin(a.t * 0.8 + 2 * a.ph);
     P.calm = hov ? 0.05 + 0.15 * mu : a.mode === 'rest' ? 0 : c.calm * (bursting ? 1 + 0.9 * big * (0.4 + 0.6 * kick) : 1);
-    P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = 0;
+    P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? a.sp.clock.pulse ? pulseFan(a.t, a.ph, a.sp.clock.pulse) : 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = 0;
     if (a.dart > 0) P.fan = 0;
     // a displaying fish: fins up and out (paired fins fanned, hovering fish sculling), a quivering one shakes and arches, and the display flag is set for the art
     P.disp = dr ? dr.disp : 0;
@@ -480,8 +486,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     behavior: id => { const i = byId.get(id); return i == null ? '' : agents[i].goal.act + (agents[i].mode === 'go' ? '>' : ''); },
     startle(x, y, z, r = 380) {
       for (const a of agents) {
-        const d = Math.hypot(a.x - x, a.y - y, a.z - z);
-        if (d <= r && a.rnd() < 1 - 0.6 * a.mind.p.boldness * (d / r)) { react(a, x, y, z, true); this.events.startles++; }
+        const d = Math.hypot(a.x - x, a.y - y, a.z - z), st = a.sp.startle, rr = r * st.radius; // R244: the gait sets how much of the tap radius reaches this animal
+        if (d <= rr && a.rnd() < st.chance * (1 - 0.6 * a.mind.p.boldness * (d / rr))) { react(a, x, y, z, true); this.events.startles++; }
       }
     },
     setEvents() { /* no random events: the mind decides */ },
