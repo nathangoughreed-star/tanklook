@@ -27,11 +27,11 @@ export interface Gait {
 }
 export const GAITS: Record<GaitName, Gait> = {
   // slow continuous glide: long soft bursts, long coasts that barely decay, slow turns, a startle that is a short hurry rather than a bolt
-  glider: { speedBL: 1.2, clock: { burst: [1.5, 3], glide: [2, 4.5], pause: [0.5, 2], ramp: 0.7, decay: 1.2, pulse: 0.4 }, turn: [65, 35], startle: { radius: 0.55, chance: 0.5, dartT: 2.5, dartTurn: 1, dartSpeed: 2.5, spread: 0.4 } },
+  glider: { speedBL: 1.2, clock: { burst: [1.5, 3], glide: [2, 4.5], pause: [0.5, 2], ramp: 0.7, decay: 1.2, pulse: 0.4 }, turn: [65, 35], startle: { radius: 0.55, chance: 0.5, dartT: 1, dartTurn: 1, dartSpeed: 2.5, spread: 0.4 } },
   // steady swimmer with short coasts and ordinary turns
   cruiser: { speedBL: 2.2, clock: { burst: [0.4, 1], glide: [0.7, 1.8], pause: [0.4, 1.4], ramp: 0.25 }, turn: [200, 80], startle: { radius: 0.8, chance: 0.8, dartT: 4, dartTurn: 1.5, dartSpeed: 2, spread: 0.5 } },
   // stop-and-go: short sharp bursts between stillnesses, quick turns, easily startled
   darter: { speedBL: 3.5, clock: { burst: [0.2, 0.45], glide: [0.3, 0.8], pause: [0.2, 0.8], ramp: 0.1 }, turn: [320, 120], startle: { radius: 1, chance: 1.2, dartT: 5, dartTurn: 1.5, dartSpeed: 2.2, spread: 0.7 } },
   // mostly holds station with pulses of the pectoral fins, drifts slowly toward where it is going, a fast dart only when really startled
-  hoverer: { speedBL: 0.9, clock: { burst: [1.2, 2.6], glide: [1.8, 4], pause: [1, 3], ramp: 0.6, decay: 1.2, pulse: 0.45 }, turn: [80, 40], startle: { radius: 0.5, chance: 0.5, dartT: 2.5, dartTurn: 1.5, dartSpeed: 8, spread: 0.4 } },
+  hoverer: { speedBL: 0.9, clock: { burst: [1.2, 2.6], glide: [1.8, 4], pause: [1, 3], ramp: 0.6, decay: 1.2, pulse: 0.45 }, turn: [80, 40], startle: { radius: 0.5, chance: 0.5, dartT: 1, dartTurn: 1.5, dartSpeed: 8, spread: 0.4 } },
 };
