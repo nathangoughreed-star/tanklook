@@ -22,13 +22,15 @@ const angDiff = (a: number, b: number) => ((b - a + 540) % 360) - 180;
 interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place | null; act: Behavior; /** forage action at the spot */ fkind: 'sift' | 'pick' | null; food: number; follow: number | null; rest: [number, number] | null; look: number }
 /** R244 debug: every fright (a react that got past the 1.5 s guard) by species and cause, so the sim can say how often a species startles and why. Tests reset it. */
 export const frightLog = { tap: {} as Record<string, number>, spread: {} as Record<string, number> };
+/** R251 debug: how often a fish near an obstacle reverses its wanted turn (sign flip of the heading error, both sides over 25 degrees) per near-obstacle second. Tests reset it. */
+export const jitterLog = { nearT: 0, flips: 0 };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
   dir: Directive | null; push: number; boost: number; dirOn?: boolean; ovT?: number; dp: DispPlayer;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
-  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number; side: number; sideT: number;
+  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number; side: number; sideT: number; /** R251: low-passed steering direction (x, z) and the head-on sidestep latch */ wv: [number, number] | null; headOn: boolean; fightT: number; lastDiff: number;
   /** R240: body contact 0..1, the surface normal and belly gap (mm) it rests on, published on the pose */
   contact: number; cN: V3; cGap: number;
 }
@@ -62,13 +64,14 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   const taken = (a: Agent, p: V3, face: number | null = null, onSurface = true) => colony.blocker(a.spec.id, { x: p[0], y: p[1] + (onSurface ? bellyOff(a) : 0), z: p[2], yaw: yawTo(a, p, face), len: a.spec.len, rad: a.rad }, piles(a)) >= 0;
   /** A moving fish is eased out of any other body it is inside (capsule against capsule, along the line between their nearest points). */
   const sepV: V3 = [0, 0, 0];
-  function separate(a: Agent) {
+  function separate(a: Agent, dt: number) {
     const me = capOf(a);
     for (const e of colony.all.values()) {
       if (e.id === a.spec.id) continue;
       const pen = penetration(me, colony.cap(e), piles(a) && !!e.pile && e.kind === a.ce.kind, sepV);
       if (pen <= 0) continue;
-      const k = Math.min(pen, 0.3 * a.spec.len) * 1.0 + 0.15;
+      // R251: eased out at a rate (about a twentieth of a second to clear), not the whole depth in one frame: two fish that follow each other into a near-identical pose were thrown apart and pulled together again every frame (a 10-15 Hz shudder)
+      const k = Math.min(pen, 0.3 * a.spec.len) * Math.min(1, dt * 18) + 0.1;
       a.x += sepV[0] * k; a.z += sepV[2] * k; if (a.sp.zone === 'water') a.y += sepV[1] * k * 0.6;
       me.x = a.x; me.z = a.z; me.y = a.y;
     }
@@ -224,7 +227,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: sp.mind.group.kind === 'pile' || sp.mind.group.kind === 'knot' };
     const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
-      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
+      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
     // an owned home: a male claims the nearest free cave mouth or overhang for good
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
       const tags = sp.mind.home.tags ?? [], c = map.places.filter(q => tags.includes(q.tag) && (q.owner == null || q.owner === spec.id)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0];
@@ -308,7 +311,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.pitch += (wantP - a.pitch) * kr; a.roll += (0 - a.roll) * kr;
     if (a.sp.zone === 'bottom') a.y += (groundY(a) - a.y) * Math.min(1, dt * 12);
     if (G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
-    separate(a);
+    separate(a, dt);
     collide(a, 0);
   }
   /** The act code a goal shows (the tap label): foraging, hiding, home, exploring, following, going up for air. */
@@ -338,7 +341,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       const x = Math.min(env.max[0] - 60, Math.max(60, a.x + dx * esc.run * a.spec.len)), z = Math.min(-60, Math.max(env.min[2] + 60, a.z + dz * esc.run * a.spec.len)), fl = floor(x, z);
       G = mkGoal([x, a.sp.zone === 'bottom' ? fl : Math.max(fl + a.rad * 2, Math.min(env.waterTop - a.tall, a.y)), z], [0, 1, 0], a.sp.zone === 'bottom' ? 'belly' : 'hover', null, null, 'hide', { rest: freeze });
     }
-    a.goal = G; a.mode = 'go'; a.dart = a.sp.startle.dartT; a.best = 1e9; a.stuckT = 0; a.clock.kick(); a.act = ACT.startled;
+    a.goal = G; a.wv = null; a.mode = 'go'; a.dart = a.sp.startle.dartT; a.best = 1e9; a.stuckT = 0; a.clock.kick(); a.act = ACT.startled;
     // the run starts at once: a fish that bolts does not wait out a pause
     a.yaw += angDiff(a.yaw, Math.atan2(-(G.p[2] - a.z), G.p[0] - a.x) * R2D) * 0.6;
     if (spread) colony.spread(a.spec.id, a.x, a.y, a.z, 6 * a.spec.len, esc.spread, a.rnd);
@@ -398,12 +401,15 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const st = stand(a, G), c = a.clock.step(dt), bottom = a.sp.zone === 'bottom' && G.act !== 'air'; // an air dash leaves the floor
     const dx = st[0] - a.x, dy = st[1] - a.y, dz = st[2] - a.z;
     const dist = Math.hypot(dx, dy, dz), arrive = Math.max(a.rad * 1.5, 0.3 * a.spec.len);
-    if (dist < arrive) { a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.dart = 0; const rr = G.rest ?? a.sp.rest; a.restT = rr[0] + (rr[1] - rr[0]) * a.rnd(); a.clock.still(); a.act = actFor(G, false); a.siftT = 0; a.siftOn = false; return; }
+    // R251: also arrived when it has stalled within two arrival radii (a spot the collision keeps pushing the nose out of: the fish pressed forward, was pushed back, every frame); settle() eases it the rest of the way
+    if (dist < arrive || (dist < arrive * 2.2 && a.stuckT > 0.45)) { a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.dart = 0; a.wv = null; const rr = G.rest ?? a.sp.rest; a.restT = rr[0] + (rr[1] - rr[0]) * a.rnd(); a.clock.still(); a.act = actFor(G, false); a.siftT = 0; a.siftOn = false; return; }
     // no progress for a while (a rock between it and the spot, a corner): choose another spot
     if (dist < a.best - 10) { a.best = dist; a.stuckT = 0; } else if ((a.stuckT += dt) > (Math.hypot(a.av[0], a.av[1], a.av[2]) > 0.3 ? 1.2 : 5)) { if (G.act === 'display') { a.stuckT = 0; a.best = 1e9; return; } if (G.place) rel(G.place, a.spec.id); a.goal = G.act === 'hide' ? freezeHere(a, G) : pickGoal(a); a.best = 1e9; a.stuckT = 0; return; }
     // slide along whatever is in the way instead of pressing into it
     let sx = dx, sy = dy, sz = dz;
-    let cl0 = clear(a.x, a.y, a.z, g);
+    // R251: a bottom fish does not steer off the floor it lives on (its floor clearance is its belly height, always 'near', which fed a constant sideways push)
+    let cl0 = clear(a.x, bottom ? Math.max(a.y, floor(a.x, a.z) + a.rad * 4.5) : a.y, a.z, g);
+    if (bottom) g[1] = 0;
     // look ahead along the heading: a fast fish reaches the wall before a purely local push can turn it, so the avoidance is also fed by what is a little way in front
     { const la = Math.max(a.rad * 3, a.speed * 0.3), cp0 = Math.cos(a.pitch * D2R), ga: V3 = [0, 0, 0];
       const ax = a.x + Math.cos(a.yaw * D2R) * cp0 * la, ay = a.y + Math.sin(a.pitch * D2R) * la, az = a.z - Math.sin(a.yaw * D2R) * cp0 * la;
@@ -417,27 +423,44 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const aN = Math.hypot(a.av[0], a.av[1], a.av[2]);
     // head-on to a wall (nothing left to slide along): pick one side and keep it for a second or so, so it does not dither left-right against the obstacle
     a.sideT -= dt;
-    if (aN > 0.3) {
+    // R251: engage at 0.3, release at 0.15 (a single threshold toggled the +-50 degree sidestep on and off as the low-passed normal hovered at 0.3)
+    if (aN > (a.headOn ? 0.15 : 0.3)) {
       const dl = Math.hypot(sx, sy, sz) || 1, head = -(sx * a.av[0] + sy * a.av[1] + sz * a.av[2]) / (aN * dl);
-      if (head > 0.75) { if (a.sideT <= 0) { a.side = a.rnd() < 0.5 ? -1 : 1; a.sideT = 1.2; } sx += -a.av[2] / aN * a.side * dl * 1.3; sz += a.av[0] / aN * a.side * dl * 1.3; }
+      a.headOn = head > (a.headOn ? 0.55 : 0.75);
+      if (a.headOn) { if (a.sideT <= 0) { a.side = a.rnd() < 0.5 ? -1 : 1; a.sideT = 1.2; } sx += -a.av[2] / aN * a.side * dl * 1.3; sz += a.av[0] / aN * a.side * dl * 1.3; }
     }
+    else a.headOn = false;
     if (aN > 0.02) { const into = -(sx * a.av[0] + sy * a.av[1] + sz * a.av[2]) / aN; if (into > 0) { sx += a.av[0] / aN * into * 1.1 * Math.min(1, aN * 1.5); sy += a.av[1] / aN * into * 1.1 * Math.min(1, aN * 1.5); sz += a.av[2] / aN * into * 1.1 * Math.min(1, aN * 1.5); } }
     if (bottom) sy = 0;
     // steer: turn mostly during a burst, hardly while gliding
-    const want = Math.atan2(-sz, sx) * R2D, rate = a.dart > 0 ? a.sp.turn[0] * a.sp.startle.dartTurn : a.push > 0 ? a.sp.turn[0] * 1.5 : c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];
+    // R251: the steering vector is low-passed (about 0.12 s) so a frame of noise in the avoidance terms cannot swing the wanted heading by tens of degrees and flip the turn direction
+    let want = Math.atan2(-sz, sx) * R2D;
+    { const l = Math.hypot(sx, sz) || 1, ux = sx / l, uz = sz / l;
+      if (!a.wv) a.wv = [ux, uz]; else { const k = Math.min(1, dt * 8); a.wv[0] += (ux - a.wv[0]) * k; a.wv[1] += (uz - a.wv[1]) * k; }
+      if (Math.hypot(a.wv[0], a.wv[1]) < 0.3) a.wv = [ux, uz]; else want = Math.atan2(-a.wv[1], a.wv[0]) * R2D; }
+    const rate = a.dart > 0 ? a.sp.turn[0] * a.sp.startle.dartTurn : a.push > 0 ? a.sp.turn[0] * 1.5 : c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];
     if (c.phase === 'pause' && dist > arrive * 3) a.clock.kick();
     const diff = angDiff(a.yaw, want);
+    if (near > 0.2) { jitterLog.nearT += dt; if (Math.abs(diff) > 25 && Math.abs(a.lastDiff) > 25 && Math.sign(diff) !== Math.sign(a.lastDiff)) jitterLog.flips++; }
+    a.lastDiff = diff;
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
     const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
     const closing = aN > 0.05 ? Math.max(0, Math.min(1, (cl0 - a.rad * 0.7) / (a.rad * 2.5))) : 1; // ease off when pointing at something close
     const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min((a.dart > 0 || a.push > 0 ? 1 : c.v) * peak * (a.dart > 0 ? (G.act === 'air' ? 0.8 : a.sp.mind.escape.speed) : a.push > 0 ? a.boost : 1) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
     a.speed = v;
-    const wantP = bottom ? (c.phase === 'pause' ? 0 : a.sp.moveTilt) : Math.max(G.act === 'air' ? -70 : -35, Math.min(G.act === 'air' ? 70 : 35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D));
+    // R251: when avoidance cancels most of the horizontal steer, the pitch target is atan2(vertical, ~0) and swung through +-90: scale it by how much horizontal steer is left
+    const hor0 = Math.hypot(dx, dz), horK = hor0 > 1 ? Math.min(1, Math.hypot(sx, sz) / (0.7 * hor0)) : 1;
+    const wantP = bottom ? (c.phase === 'pause' ? 0 : a.sp.moveTilt) : Math.max(G.act === 'air' ? -70 : -35, Math.min(G.act === 'air' ? 70 : 35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D * (G.act === 'air' ? 1 : horK)));
     a.pitch += (wantP - a.pitch) * Math.min(1, dt * 4); a.roll += (0 - a.roll) * Math.min(1, dt * 4);
     const cp = Math.cos(a.pitch * D2R), step = a.speed * dt;
     a.x += cp * Math.cos(a.yaw * D2R) * step; a.z += -cp * Math.sin(a.yaw * D2R) * step; a.y += Math.sin(a.pitch * D2R) * step;
     if (bottom) { const dy = (groundY(a) - a.y) * Math.min(1, dt * 12); a.y += dy < 0 ? Math.max(dy, -a.spec.len * 5 * dt) : dy; } // back down from the surface at a fish's pace, not a drop
-    collide(a, dist);
+    const bx = a.x, bz = a.z;
+    collide(a, dist, dist < 0.6 * a.spec.len && !(a.dart > 0) ? (G.kind === 'hover' ? a.rad * 0.9 : bellyOff(a) * 0.6) : undefined); // R251: close to its spot, keep the same end clearance settle() keeps, or travel and pushout fight over it
+    // R251: pressing into something: the step forward is undone by the pushout, frame after frame (a cory shuddered 5 mm back and forth against the rock for seconds). After half a second of it, give the spot up
+    { const pushed = Math.hypot(a.x - bx, a.z - bz), fight = step > 0.3 && pushed > 0.5 * step;
+      a.fightT = fight ? a.fightT + dt : Math.max(0, a.fightT - 2 * dt);
+      if (a.fightT > 0.5) { a.fightT = 0; if (G.place) rel(G.place, a.spec.id); a.goal = G.act === 'hide' || G.act === 'display' ? G : pickGoal(a); a.best = 1e9; a.stuckT = 0; a.wv = null; a.speed = 0; return; } }
     a.act = a.dart > 0 ? ACT.startled : G.act !== 'rest' ? actFor(G, true) : c.phase === 'pause' ? ACT.hover : ACT.swim;
   }
 
@@ -506,13 +529,13 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
         a.dir = colony.enc.directive(a.spec.id);
         if (a.dir) {
           applyDir(a, a.dir);
-          if (a.mode === 'rest') { settle(a, dt); separate(a); } else { travel(a, dt); separate(a); }
+          if (a.mode === 'rest') { settle(a, dt); separate(a, dt); } else { travel(a, dt); separate(a, dt); }
           write(a, i, dt); continue;
         }
         if (a.dirOn) endDir(a);
         if (a.mode === 'rest') {
           const G = a.goal;
-          if (G.fkind === 'sift') sift(a, dt); else { settle(a, dt); if (G.act !== 'rest' && G.act !== 'hide') separate(a); }
+          if (G.fkind === 'sift') sift(a, dt); else { settle(a, dt); if (G.act !== 'rest' && G.act !== 'hide') separate(a, dt); }
           a.restT -= dt;
           // two fish found resting in each other (spots that fit when chosen, a neighbour that settled later): the higher id moves on after a moment
           { const me = capOf(a); let hit = false; for (const e of colony.all.values()) if (e.id < a.spec.id && penetration(me, colony.cap(e), piles(a) && !!e.pile && e.kind === a.ce.kind) > 1) { hit = true; break; } a.ovT = hit ? (a.ovT ?? 0) + dt : 0; if ((a.ovT ?? 0) > 1.2 && G.act !== 'hide') a.restT = 0; }
@@ -520,7 +543,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
           if (G.follow != null) { const t = colony.all.get(G.follow); if (!t || Math.hypot(t.x - a.x, t.z - a.z) > 3 * a.spec.len || (a.followT -= dt) <= 0) a.restT = 0; }
           if (a.restT <= 0 && G.act === 'hide' && a.mind.d.security < 0.35 && a.mind.age < 40) a.restT = 1.5; // frozen until it feels safe again
           if (a.restT <= 0) leaveRest(a);
-        } else { travel(a, dt); separate(a); }
+        } else { travel(a, dt); separate(a, dt); }
         write(a, i, dt);
       }
     },

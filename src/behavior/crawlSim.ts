@@ -43,7 +43,7 @@ interface Agent {
   /** S5: the encounter script's directive this frame */
   dir: Directive | null; dirOn: boolean; dp: DispPlayer; flareOut: number;
   /** S2: the startle clip being played (Amano tail-flip, nerite shell-pull): proxy body for the shared player, time u, the last lift applied (mm), retraction 0..1, tilt (deg) */
-  cl: { C: Clip; u: number; b: ClipBody; lift: number } | null; ret: number; tilt: number; /** R240: the pitch (deg, nose toward the surface) that puts the mouth ON the surface, and the mouth's gap (mm, + = off it) after it */ mp: number; mgap: number; mv: V3; /** R245: seconds a snail stays pulled in after a real startle */ fr: number;
+  cl: { C: Clip; u: number; b: ClipBody; lift: number } | null; ret: number; tilt: number; /** R240: the pitch (deg, nose toward the surface) that puts the mouth ON the surface, and the mouth's gap (mm, + = off it) after it */ mp: number; mgap: number; mv: V3; /** R251: seconds a swim leg has been pushed off an obstacle */ sf: number; /** R245: seconds a snail stays pulled in after a real startle */ fr: number;
 }
 
 export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): CrawlSim {
@@ -108,7 +108,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 4099 + spec.id * 8191), h = spec.home, ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: 0, beh: 'rest', resting: false, len: spec.len };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: null }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0, swimT: 0, mind: new Mind(sp.mind, rnd, 1), ce, home: null, mt: 0, fast: 0, trip: 0, fails: 0, dir: null, dirOn: false, dp: newPlayer(), flareOut: 0, cl: null, ret: 0, tilt: 0, fr: 0, mp: 0, mgap: 0, mv: [0, 0, 0] };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: null }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0, swimT: 0, mind: new Mind(sp.mind, rnd, 1), ce, home: null, mt: 0, fast: 0, trip: 0, fails: 0, dir: null, dirOn: false, dp: newPlayer(), flareOut: 0, cl: null, ret: 0, tilt: 0, fr: 0, mp: 0, mgap: 0, mv: [0, 0, 0], sf: 0 };
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
       const c = map.places.filter(q => q.tag === 'cave-in' && (q.owner == null || q.owner === spec.id)).sort((p2, q2) => dist3(p2.p, [h.x, h.y, h.z]) - dist3(q2.p, [h.x, h.y, h.z]))[0];
       if (c && map.claim(c, spec.id, true)) a.home = c;
@@ -165,7 +165,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
         const t = th * Math.PI / 180, c = Math.cos(t), s2 = Math.sin(t), x: V3 = [a.f[0] * c - a.n[0] * s2, a.f[1] * c - a.n[1] * s2, a.f[2] * c - a.n[2] * s2], y: V3 = [a.n[0] * c + a.f[0] * s2, a.n[1] * c + a.f[1] * s2, a.n[2] * c + a.f[2] * s2];
         const m: V3 = [a.p[0] + x[0] * L - y[0] * a.off, a.p[1] + x[1] * L - y[1] * a.off, a.p[2] + x[2] * L - y[2] * a.off];
         if (sd(m, tmp) > a.len) break; // nothing near the snout
-        const gap = sd(m, tmp); th = Math.max(-35, Math.min(45, th + (gap / (L * Math.max(0.5, c))) * 57.3));
+        const gap = sd(m, tmp); th = Math.max(-35, Math.min(45, th + Math.max(-12, Math.min(12, (gap / (L * Math.max(0.5, c))) * 57.3 * 0.7)))); // R251: damped and capped (full Newton steps overshot on a curved wall and the pitch rang frame to frame)
       }
     } else th = 0;
     a.mp += (th - a.mp) * Math.min(1, dt * 8);
@@ -255,10 +255,14 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       const to: V3 = [a.goal.p[0] + a.goal.n[0] * a.off * 2, a.goal.p[1] + a.goal.n[1] * a.off * 2, a.goal.p[2] + a.goal.n[2] * a.off * 2];
       const d: V3 = [to[0] - a.p[0], to[1] - a.p[1], to[2] - a.p[2]], dist = Math.hypot(d[0], d[1], d[2]);
       if (dist < a.len * 0.4) { a.p = to; a.swimT = 0; reattach(a); a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); return; }
-      const dir = norm([d[0], Math.max(-0.5 * dist, Math.min(0.5 * dist, d[1])), d[2]]), sp2 = (c.phase === 'pause' ? 0.15 : 0.35 + 0.65 * c.v) * a.len * 3.5;
+      let dir = norm([d[0], Math.max(-0.5 * dist, Math.min(0.5 * dist, d[1])), d[2]]);
+      // R251: close to something, slide along it instead of pressing in (the push-out below undid the step every frame: a 3-frame, 6 mm limit cycle for the whole swim leg)
+      { const c0 = sd(a.p, tmp), into = dir[0] * tmp[0] + dir[1] * tmp[1] + dir[2] * tmp[2]; if (c0 < a.len * 0.5 && dist > a.len && into < 0) dir = norm([dir[0] - tmp[0] * into, dir[1] - tmp[1] * into, dir[2] - tmp[2] * into]); }
+      const sp2 = (c.phase === 'pause' ? 0.15 : 0.35 + 0.65 * c.v) * a.len * 3.5;
       a.f = nlerp(a.f, dir, dt * 6);
       a.p = [a.p[0] + a.f[0] * sp2 * dt, a.p[1] + a.f[1] * sp2 * dt, a.p[2] + a.f[2] * sp2 * dt];
-      const cl = sd(a.p, tmp); if (cl < a.len * 0.35 && dist > a.len) { a.p = [a.p[0] + tmp[0] * (a.len * 0.35 - cl) * 0.5, a.p[1] + tmp[1] * (a.len * 0.35 - cl) * 0.5, a.p[2] + tmp[2] * (a.len * 0.35 - cl) * 0.5]; }
+      const cl = sd(a.p, tmp); a.sf = cl < a.len * 0.35 && dist > a.len ? a.sf + dt : Math.max(0, a.sf - 2 * dt); if (a.sf > 0.6) { a.sf = 0; giveUp(a); return; } // R251: pressed into something for over half a second: settle on it
+      if (cl < a.len * 0.35 && dist > a.len) { const kp = Math.min(0.5, dt * 6); a.p = [a.p[0] + tmp[0] * (a.len * 0.35 - cl) * kp, a.p[1] + tmp[1] * (a.len * 0.35 - cl) * kp, a.p[2] + tmp[2] * (a.len * 0.35 - cl) * kp]; } // R251: eased (a rate, not half the depth per frame)
       a.n = nlerp(a.n, [0, 1, 0], dt * 3); const hn = dot(a.f, a.n); a.f = norm([a.f[0] - a.n[0] * hn, a.f[1] - a.n[1] * hn, a.f[2] - a.n[2] * hn]);
       keepInside(a);
       return;
