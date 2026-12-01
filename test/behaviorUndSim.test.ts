@@ -25,7 +25,7 @@ describe('kuhli undulator', () => {
   }
   it('stays planted on the bed, never hovering, and inside the tank', () => { expect(st.hover / st.n).toBeLessThan(0.02); expect(st.out).toBe(0); });
   it('is curled when it rests, not straight', () => { expect(st.rest).toBeGreaterThan(500); expect(st.restCurved / st.rest).toBeGreaterThan(0.7); });
-  it('puts its head down to sift, buries itself, and threads the root mass', () => { expect(st.dipFrames).toBeGreaterThan(50); expect(st.maxDip).toBeGreaterThan(0.1); expect(st.buried).toBeGreaterThan(20); expect(st.inRoot).toBeGreaterThan(20); });
+  it('puts its head down to sift and threads the root mass; undisturbed it never buries (R246: burying is the escape only)', () => { expect(st.dipFrames).toBeGreaterThan(50); expect(st.maxDip).toBeGreaterThan(0.1); expect(st.buried).toBe(0); expect(st.inRoot).toBeGreaterThan(20); });
   it('undulates along the whole body whenever it moves, and is still when lying', () => {
     expect(st.move).toBeGreaterThan(300); expect(st.moveUnd / st.move).toBeGreaterThan(0.45);
   });
@@ -37,6 +37,7 @@ describe('kuhli undulator', () => {
   it('goes under the sand only through the burying clip, and ends with the head out', () => {
     const s4 = makeUndulatorSim(specs, map, 31); let sunkFrames = 0, headOut = 0, hidden = 0, bad = 0;
     for (let t = 0; t < 900; t += 0.1) {
+      if (Math.abs(t % 60 - 20) < 0.05) { const q = s4.pose(specs[0].id)!; s4.startle(q.x + 50, q.y + 30, q.z + 60, 3000); } // a fright every minute: the only reason to dive
       s4.step(0.1);
       for (const sp of specs) {
         const p = s4.pose(sp.id)!, fl = map.env.floorAt(p.x, p.z), len = sp.len;
@@ -60,4 +61,21 @@ describe('kuhli undulator', () => {
     expect(still).toBeGreaterThan(300); expect(wavy / still).toBeLessThan(0.05); expect(movingWave / moving).toBeGreaterThan(0.5);
   });
   it('is quick', () => { const s2 = makeUndulatorSim(specs, map, 9), t0 = performance.now(); for (let t = 0; t < 600; t += 0.05) s2.step(0.05); expect(performance.now() - t0).toBeLessThan(3000); });
+  it('R246: burying is the escape only: a startle sends it under the sand fast, and it stays down a while', () => {
+    const s6 = makeUndulatorSim(specs, map, 51); let dives = 0, firstDive = -1, maxDown = 0, down = 0, was = false, fastBeat = 0;
+    for (let t = 0; t < 600; t += 0.1) {
+      if (Math.abs(t - 100) < 0.05 || Math.abs(t - 300) < 0.05) for (const q of specs) { const p = s6.pose(q.id)!; s6.startle(p.x + 40, p.y + 30, p.z + 40, 3000); }
+      s6.step(0.1);
+      for (const q of specs) { const p = s6.pose(q.id)!, d = (p.dig ?? 0) > 1.5; if (d && !was) { dives++; if (firstDive < 0) firstDive = t; } if (q === specs[0]) { was = d; down = d ? down + 0.1 : 0; maxDown = Math.max(maxDown, down); if ((p.beat ?? 1) > 2) fastBeat++; } }
+    }
+    expect(firstDive).toBeGreaterThan(99); expect(dives).toBeGreaterThan(0); expect(maxDown).toBeGreaterThan(5); expect(fastBeat).toBeGreaterThan(3); // buried for seconds, wiggling at a quick beat on the way in
+  });
+  it('R246: a sifting kuhli lies nearly still and whips only its head: bend swings fast, the body does not travel, the snout is dug in', () => {
+    const s7 = makeUndulatorSim(specs, buildAffordance(S, S.tank), 5); let sift = 0, swings = 0, lastSign = 0, maxBend = 0, dug = 0;
+    for (let t = 0; t < 1800; t += 0.05) {
+      s7.step(0.05);
+      for (const q of specs) { const p = s7.pose(q.id)!; if (s7.behavior(q.id) === 'forage' && (p.dip ?? 0) > 0.12) { sift++; const b = p.bend ?? 0; maxBend = Math.max(maxBend, Math.abs(b)); const sg = Math.sign(b); if (q === specs[0]) { if (sg !== 0 && sg !== lastSign) swings++; lastSign = sg || lastSign; } if ((p.dip ?? 0) > 0.14) dug++; } }
+    }
+    expect(sift).toBeGreaterThan(200); expect(maxBend).toBeGreaterThan(0.05); expect(maxBend).toBeLessThan(0.2); expect(dug / sift).toBeGreaterThan(0.5); expect(swings).toBeGreaterThan(20);
+  });
 });
