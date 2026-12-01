@@ -16,7 +16,7 @@ import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips
 import { playClip, type Clip, type ClipBody } from './clip';
 import { CRAWL_CLIPS } from './crawlClips';
 
-export interface CrawlPose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; /** mouth working 0..1 (shader uBreath) */ breath: number; /** S5: dorsal fin flare 0..1 (shader uFlare), played by the display clip */ flare: number; /** S5 display flag (SwimPose.disp): 3 = fins spread, cheek spines out */ disp: number /** S2 clips: nerite retraction / Amano abdomen curl 0..1, and the lift off the surface already in the position */; retract: number; curl: number; /** R254: crawlers never swim hard / have no dorsal fold: 0 */ thrust?: number; dorsalFold?: number }
+export interface CrawlPose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; /** mouth working 0..1 (shader uBreath) */ breath: number; /** S5: dorsal fin flare 0..1 (shader uFlare), played by the display clip */ flare: number; /** S5 display flag (SwimPose.disp): 3 = fins spread, cheek spines out */ disp: number /** S2 clips: nerite retraction / Amano abdomen curl 0..1, and the lift off the surface already in the position */; retract: number; curl: number; /** R254: crawlers never swim hard: 0; dorsalFold stays absent (no override) */ thrust?: number; dorsalFold?: number }
 export interface CrawlSim { step(dt: number): void; pose(id: number): CrawlPose | null; reset(ids?: number[]): void; act(id: number): string; /** R240: mm between the snout and the surface it grazes (~0 = touching) */ mouthGap?(id: number): number; mouthPitch?(id: number): number; /** dev: switch the R240 mouth pitch off to compare */ setMouthFix?(on: boolean): void; startle(x: number, y: number, z: number, r?: number): void; mind(id: number): Mind | null }
 
 function mulberry(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -119,7 +119,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       done: o => { a.mind.d.social = 0.05; if (o < 0) a.mind.frighten(0.2); } });
     colony.onStartle(spec.id, (x, y, z) => { if (!snail(a)) react(a, x, y, z); }); // R245: a snail is not spooked by a tank-mate bolting past, only by a direct tap / sudden approach (startle())
     a.goal = pickGoal(a); a.mode = 'crawl';
-    byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, qx: 0, qy: 0, qz: 0, qw: 1, breath: 0, flare: 0, disp: 0, retract: 0, curl: 0, thrust: 0, dorsalFold: 0 });
+    byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, qx: 0, qy: 0, qz: 0, qw: 1, breath: 0, flare: 0, disp: 0, retract: 0, curl: 0, thrust: 0 });
   }
 
   /** Never outside the glass: a swim leg could cross a wall (the new rock pile sits near the right glass) and the fish then grazed in mid-air outside the tank. */

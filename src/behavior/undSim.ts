@@ -29,7 +29,7 @@ interface Agent {
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
   und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; hold?: number; holdOut?: number; sunk: number; swing: number; swingRate: number;
   /** R246: head whip (sifting) - the bend channel and the world offset of the whole body that keeps the tail where it is - and the tail-beat clock rate (the quick wiggle of a bury) */
-  bend: number; wx: number; wz: number; beat: number; whip: number; wph: number; dfold: number;
+  bend: number; wx: number; wz: number; beat: number; whip: number; wph: number;
 }
 
 export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhUndSim {
@@ -140,7 +140,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: true };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, bend: 0, wx: 0, wz: 0, beat: 1, dfold: 1, whip: 0, wph: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
     colony.set(ce);
     a.goal = pickGoal(a);
     colony.onStartle(spec.id, (x, y, z, spread) => react(a, x, y, z, spread));
@@ -269,8 +269,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     P.thrust = a.goal.kind === 'bury' || a.dart > 0 ? 1 : 0; // R254: sift 0, the escape bury 1, getting about: the wave is und's
     if (a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury') P.thrust = Math.min(1, a.und);
     P.headWhip = sifting ? HEAD_WHIP * a.whip : 0; P.headWhipHz = HEAD_WHIP_HZ;
-    a.dfold += ((a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury' ? 0.5 : 1) - a.dfold) * 0.1; // ~0.3 s at 30 fps
-    P.dorsalFold = Math.max(0, Math.min(1, (a.sp.dorsalFold?.base ?? 0) + (a.sp.dorsalFold?.scale ?? 1) * a.dfold)); // R254: a kuhli has no erect dorsal to speak of: folded (sifting, buried, escaping) and low-slung wherever it goes
+    P.dorsalFold = a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury' ? undefined : 1; // R254: absolute override: folded while sifting, buried, escaping; absent (the species default) while it gets about
     P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = a.bend; P.beat = a.beat; P.und = a.und; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
     P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : a.mouth; // the mouth works while it sifts
     const e = a.ce; e.goal = undefined; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.kind !== 'sift';
