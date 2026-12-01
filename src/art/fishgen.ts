@@ -104,6 +104,7 @@ export interface Plan {
   barbels?: number;   // barbel length (widths); bottom fish
   barbelR?: number;   // 3D: barbel root radius (widths, default 0.004); fine cylindrical barbels on slim fish (kuhli)
   barbelTrail?: number;  // 3D: one long maxillary pair from the jaw corners trailing back just under and outside the belly, this long (u); pictus catfish (b11, 2026-11-28)
+  bellyImage?: HTMLCanvasElement;   // 3D: belly texture from a generated ventral sheet (unit frame, tail left, snout right, centred on the axis); replaces the procedural BELLIES painter
   barbelFwd?: boolean;   // 3D: one pair from the chin tip pointing forward (arowana) instead of the two forward-down pairs
   barbelC?: string;     // 3D: barbel colour (default the belly shade x 0.85); pale barbels on a dark-bellied card (pictus)
   barbelTrailR?: number; // 3D: its root radius (u, default 0.0035), tapering to a third at the tip

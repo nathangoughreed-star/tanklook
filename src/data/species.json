@@ -119,7 +119,7 @@
   {"id": "yellowlabb", "name": "Yellow lab cichlid", "sci": "Labidochromis caeruleus", "tl": 100, "art": "yellowlabb", "aspect": 0.47},
   {"id": "guppyb", "name": "Guppy", "sci": "Poecilia reticulata", "tl": 38, "art": "guppyb", "aspect": 0.368},
   {"id": "balasharkb", "name": "Bala shark", "sci": "Balantiocheilos melanopterus", "tl": 330, "art": "balasharkb", "aspect": 0.43},
-  {"id": "bristlenoseb", "name": "Bristlenose pleco", "sci": "Ancistrus sp.", "tl": 125, "art": "bristlenoseb", "aspect": 0.444},
+  {"id": "bristlenoseb", "name": "Bristlenose pleco", "sci": "Ancistrus sp.", "tl": 125, "art": "bristlenoseb", "aspect": 0.439},
   {"id": "chromisb", "name": "Blue-green chromis", "sci": "Chromis viridis", "tl": 100, "art": "chromisb", "aspect": 0.524},
   {"id": "clownkillib", "name": "Clown killifish", "sci": "Epiplatys annulatus", "tl": 42, "art": "clownkillib", "aspect": 0.336},
   {"id": "cockatoob", "name": "Cockatoo dwarf cichlid", "sci": "Apistogramma cacatuoides", "tl": 85, "art": "cockatoob", "aspect": 0.529},
