@@ -16,6 +16,7 @@ import { SWIM, SWIM_DECL, SWIM_CONTACT_FN, SWIM_RIG_FN, SWIM_RIG_UNI, SWIM_VERT 
 export const fish3d = { fade: true, wrap: true, merge: true };
 
 import { MOUTH as MOUTH_ANAT } from '../data/mouthAnatomy';
+import { MOUTH_DECL, MOUTH_FRAG_CUT } from './mouth';
 const hasMouth = (art: string) => Object.values(MOUTH_ANAT).some(m => m.art === art);
 const STATIONS = 40, RING = 28, EXP = 2.4; // superellipse exponent: slightly boxy flanks
 /** Pull the solid this far inside the painted outline (widths), so its edge never samples the card's transparent rim. */
@@ -857,7 +858,7 @@ void main() {
   p.xyz += n * (${px}) * 2.0 * d / (projectionMatrix[1][1] * uVpH);
   gl_Position = projectionMatrix * viewMatrix * p;
 }`,
-    fragmentShader: `uniform float uPop; uniform vec3 uCol; varying float vCap; void main() { ${gated ? 'if (uPop < 0.01) discard; ' : ''}if (vCap > 0.5) discard; gl_FragColor = vec4(uCol, 1.0); }`,
+    fragmentShader: `${swim ? MOUTH_DECL : ''}uniform float uPop; uniform vec3 uCol; varying float vCap; void main() { ${swim ? MOUTH_FRAG_CUT : ''}${gated ? 'if (uPop < 0.01) discard; ' : ''}if (vCap > 0.5) discard; gl_FragColor = vec4(uCol, 1.0); }`,
   });
   m.userData.cached = true;
   return m;
