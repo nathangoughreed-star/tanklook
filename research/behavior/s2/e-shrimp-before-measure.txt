@@ -1,0 +1,7 @@
+BH amano x3: mean 8.47 in/min, stationary 77 %, swim 3 % of time, peak(0.1s) 297 in/min (crawling only; swim legs excluded)
+old cherryshrimp (1.0 in): mean 1.48 in/min, stationary 29 %, peak 13.2 in/min
+old cajundwarf (0.8 in): mean 1.48 in/min, stationary 29 %, peak 13.2 in/min
+old amano (1.5 in): mean 1.85 in/min, stationary 26 %, peak 16.5 in/min
+old cpo (0.8 in): mean 1.33 in/min, stationary 31 %, peak 11.9 in/min
+old cleanershrimp (1.6 in): mean 1.63 in/min, stationary 28 %, peak 14.5 in/min
+old redclaw (3.1 in): mean 22.45 in/min, stationary 49 %, peak 66.0 in/min
