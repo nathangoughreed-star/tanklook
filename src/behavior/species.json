@@ -151,7 +151,7 @@
     "mind": {
       "w": {
         "rest": 1.6,
-        "forage": 0.4,
+        "forage": 0.02,
         "explore": 0.5,
         "follow": 0.2,
         "hide": 0.5,
@@ -202,8 +202,8 @@
         "kind": "pick",
         "eat": 0.04,
         "time": [
-          6,
-          14
+          3,
+          6
         ]
       },
       "display": {
@@ -280,12 +280,12 @@
     ],
     "mind": {
       "w": {
-        "rest": 1,
-        "forage": 1.6,
-        "explore": 0.35,
+        "rest": 1.2,
+        "forage": 0.02,
+        "explore": 0.45,
         "follow": 0.5,
         "hide": 0.5,
-        "home": 1.4
+        "home": 1.6
       },
       "rise": {
         "rest": 0.015,
@@ -332,8 +332,8 @@
         "kind": "pick",
         "eat": 0.04,
         "time": [
-          25,
-          60
+          3,
+          6
         ]
       },
       "display": {
@@ -641,7 +641,7 @@
     "mind": {
       "w": {
         "rest": 1.1,
-        "forage": 0.22,
+        "forage": 0.02,
         "explore": 0.9,
         "hide": 0.3,
         "air": 1
@@ -683,8 +683,8 @@
         "kind": "pick",
         "eat": 0.04,
         "time": [
-          6,
-          16
+          3,
+          6
         ]
       },
       "airPerHour": 8,
@@ -730,7 +730,7 @@
     "mind": {
       "w": {
         "rest": 0.35,
-        "forage": 0.06,
+        "forage": 0.02,
         "explore": 1.4,
         "follow": 0.3,
         "hide": 0.25
@@ -772,8 +772,8 @@
         "kind": "pick",
         "eat": 0.03,
         "time": [
-          6,
-          16
+          3,
+          6
         ]
       },
       "hold": {
