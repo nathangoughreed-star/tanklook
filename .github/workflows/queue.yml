@@ -202,36 +202,27 @@ jobs:
           exit 1
 
   deploy:
+    # 2026-12-01: the github-pages environment only lets main deploy ("Branch ready/... is not allowed to deploy to
+    # github-pages"), so a deploy from a ready/ ref never worked (live sat at 3293). This job now dispatches
+    # deploy.yml on main (a workflow_dispatch from GITHUB_TOKEN is allowed), which tests and publishes main's tip.
     needs: [prep, land, verify]
     if: >-
       always() && needs.prep.outputs.mode == 'code' && needs.land.outputs.landed != '' &&
       (needs.verify.result == 'success' || needs.verify.result == 'skipped')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency:
-      group: pages # shared with deploy.yml; a newer waiting deploy replaces an older one, and it builds main's tip anyway
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0 # full history: the build number is the commit count
       - if: needs.verify.result == 'success' # a late landing kept its ready branch until verify passed
         run: git push -q origin --delete "${GITHUB_REF#refs/heads/}" || true
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Dispatch deploy.yml on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsS -X POST             -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json"             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/dispatches"             -d '{"ref":"main"}'
+          echo "Dispatched deploy.yml on main (landed ${{ needs.land.outputs.landed }})."
 
   failed:
     needs: [prep, smoke, test, land]
