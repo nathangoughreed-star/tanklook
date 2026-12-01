@@ -94,7 +94,7 @@ export function makeCrawlSim(specs: CrawlSpec[], field: SwimField, seed: number)
   const snail = (i: number) => specs[i].kind === 'snail';
   function setMode(i: number, m: number) {
     const s = specs[i]; mode[i] = m;
-    const walk = snail(i) ? 15 + R() * 30 : specs[i].kind === 'frog' ? 2 + R() * 3 : 2 + R() * 5;
+    const walk = snail(i) ? 15 + R() * 30 : specs[i].kind === 'frog' ? 2 + R() * 3 : specs[i].kind === 'shrimp' ? 4 + R() * 8 : 2 + R() * 5;
     if (m === WALK) modeT[i] = walk;
     else modeT[i] = Math.max(1, walk * s.graze / Math.max(0.05, 1 - s.graze) * (0.6 + R() * 0.8));
   }

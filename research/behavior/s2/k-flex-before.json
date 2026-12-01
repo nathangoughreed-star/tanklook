@@ -1,0 +1,158 @@
+{
+ "pandacory": {
+  "glide": {
+   "n": 19729,
+   "head": 0.001,
+   "mid": 0.001,
+   "tail": 0.005,
+   "bendDeg": 1.7,
+   "headHz": 3
+  },
+  "burst": {
+   "n": 4804,
+   "head": 0.02,
+   "mid": 0.032,
+   "tail": 0.066,
+   "bendDeg": 23.7,
+   "headHz": 3
+  },
+  "cruise": {
+   "n": 5267,
+   "head": 0.006,
+   "mid": 0.009,
+   "tail": 0.031,
+   "bendDeg": 10.9,
+   "headHz": 3
+  }
+ },
+ "kuhli": {
+  "glide": {
+   "n": 5198,
+   "head": 0.035,
+   "mid": 0.05,
+   "tail": 0.069,
+   "bendDeg": 35,
+   "headHz": 2.5
+  },
+  "cruise": {
+   "n": 1994,
+   "head": 0.042,
+   "mid": 0.061,
+   "tail": 0.084,
+   "bendDeg": 42,
+   "headHz": 2.5
+  },
+  "sift": {
+   "n": 12418,
+   "head": 0.066,
+   "mid": 0.001,
+   "tail": 0.001,
+   "bendDeg": 40.3,
+   "headHz": 6.99
+  }
+ },
+ "peacockgudgeon": {
+  "glide": {
+   "n": 3208,
+   "head": 0,
+   "mid": 0.001,
+   "tail": 0.004,
+   "bendDeg": 1.4,
+   "headHz": 3.44
+  },
+  "burst": {
+   "n": 1117,
+   "head": 0.012,
+   "mid": 0.019,
+   "tail": 0.041,
+   "bendDeg": 15.1,
+   "headHz": 3.5
+  },
+  "cruise": {
+   "n": 2634,
+   "head": 0.003,
+   "mid": 0.005,
+   "tail": 0.018,
+   "bendDeg": 6.5,
+   "headHz": 3.5
+  }
+ },
+ "angel": {
+  "glide": {
+   "n": 10158,
+   "head": 0,
+   "mid": 0,
+   "tail": 0.011,
+   "bendDeg": 3.2,
+   "headHz": 1.74
+  },
+  "cruise": {
+   "n": 480,
+   "head": 0,
+   "mid": 0,
+   "tail": 0.019,
+   "bendDeg": 5.4,
+   "headHz": 2.36
+  },
+  "burst": {
+   "n": 6,
+   "head": 0,
+   "mid": 0,
+   "tail": 0.005,
+   "bendDeg": 1.5,
+   "headHz": 2.08
+  }
+ },
+ "betta": {
+  "glide": {
+   "n": 5638,
+   "head": 0,
+   "mid": 0.001,
+   "tail": 0.009,
+   "bendDeg": 2.8,
+   "headHz": 0.33
+  },
+  "cruise": {
+   "n": 186,
+   "head": 0.001,
+   "mid": 0.002,
+   "tail": 0.007,
+   "bendDeg": 2.8,
+   "headHz": 0.56
+  },
+  "burst": {
+   "n": 43,
+   "head": 0,
+   "mid": 0,
+   "tail": 0.005,
+   "bendDeg": 1.6,
+   "headHz": 0.35
+  }
+ },
+ "kribensis": {
+  "glide": {
+   "n": 4757,
+   "head": 0,
+   "mid": 0,
+   "tail": 0.006,
+   "bendDeg": 1.7,
+   "headHz": 2.5
+  },
+  "cruise": {
+   "n": 2042,
+   "head": 0.001,
+   "mid": 0.002,
+   "tail": 0.02,
+   "bendDeg": 6,
+   "headHz": 2.5
+  },
+  "burst": {
+   "n": 134,
+   "head": 0.003,
+   "mid": 0.007,
+   "tail": 0.017,
+   "bendDeg": 5.8,
+   "headHz": 2.5
+  }
+ }
+}

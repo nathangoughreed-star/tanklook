@@ -13,6 +13,7 @@ import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
 import { BH_SPECIES, type BhSpecies } from './species';
+import { easeSpeed, speedPeak } from './speed';
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -25,9 +26,9 @@ interface Goal { p: V3; kind: Kind; place: Place | null; act: Behavior; dig: boo
 export type BhUndSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; dart: number; mt: number; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
-  x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
+  speed: number; x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
-  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; hold?: number; holdOut?: number; sunk: number; swing: number; swingRate: number;
+  und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; hold?: number; holdOut?: number; sunk: number; swing: number; swingRate: number; /** R257: this fish's resting-curve personality (curl magnitude 0.18 loose .. 0.55 tight, S magnitude) and the seconds to the next slow drift of its curve */ cb: number; sb: number; driftT: number;
   /** R246: head whip (sifting) - the bend channel and the world offset of the whole body that keeps the tail where it is - and the tail-beat clock rate (the quick wiggle of a bury) */
   bend: number; wx: number; wz: number; beat: number; whip: number; wph: number;
 }
@@ -140,7 +141,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: true };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, speed: 0, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, cb: 0.18 + 0.37 * rnd(), sb: 0.04 + 0.08 * rnd(), driftT: 20 + 40 * rnd(), bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
     colony.set(ce);
     a.goal = pickGoal(a);
     colony.onStartle(spec.id, (x, y, z, spread) => react(a, x, y, z, spread));
@@ -194,14 +195,14 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       a.mode = 'rest'; a.best = 1e9; a.stuckT = 0; a.dart = 0; a.clock.still(); a.act = actFor(G);
       const rr = G.rest ?? a.sp.rest; a.restT = rr[0] + (rr[1] - rr[0]) * a.rnd();
       if (G.kind === 'bury') a.restT += BURY.dur; a.outU = 0; a.mouth = 0;
-      a.side = a.rnd() < 0.5 ? -1 : 1; a.curlT = a.side * (0.22 + 0.25 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * (0.04 + 0.1 * a.rnd()); a.flipT = 2 + 3 * a.rnd();
+      a.side = a.rnd() < 0.5 ? -1 : 1; a.curlT = a.side * a.cb * (0.8 + 0.4 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * a.sb * (0.7 + 0.6 * a.rnd()); a.flipT = 2 + 3 * a.rnd(); a.driftT = 20 + 40 * a.rnd(); // R257: a resting kuhli is a random C / S curve of its own tightness, never a straight line
       return;
     }
     if (dist < a.best - 8) { a.best = dist; a.stuckT = 0; } else if ((a.stuckT += dt) > 6) { if (G.place) rel(G.place, a.spec.id); a.goal = G.act === 'hide' ? mkGoal([a.x, floor(a.x, a.z), a.z], G.kind === 'bury' ? 'bury' : 'lie', null, 'hide', { rest: G.rest }) : pickGoal(a); a.best = 1e9; a.stuckT = 0; return; }
     const want = Math.atan2(-dz, dx) * R2D, diff = angDiff(a.yaw, want), rate = a.sp.turn[0] * (a.dart > 0 ? 1.8 : 1);
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
     const pv = inRoot(a.x, a.y, a.z), slow = pv ? pv.speed : 1, facing = Math.abs(diff) > 90 ? 0.35 : 1;
-    const v = Math.min((a.dart > 0 ? 1 : c.v) * (a.dart > 0 ? a.sp.mind.escape.speed : 1) * a.sp.speedBL * a.spec.len * a.clock.peak * slow * facing, dist * 3 + 10), step = v * dt;
+    const v = Math.min(easeSpeed(a, (a.dart > 0 ? 1 : c.v) * speedPeak(a, G.act, dist), dt) * slow * facing, dist * 3 + 10), step = v * dt; a.speed = v; // R255
     a.x += Math.cos(a.yaw * D2R) * step; a.z += -Math.sin(a.yaw * D2R) * step;
     if (threaded && dist < a.spec.len * 2) a.y = lerp(a.y, st[1], dt * 3);
     else a.y = lerp(a.y, groundY(a, bellyOff(a)), dt * 10);
@@ -235,16 +236,14 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       // through the sand like a chainsaw". So: the body lies where it is (no creeping, only a rare slow bend to a new spot), only the last bit of the snout is in the sand (dip), and the HEAD whips
       // side to side at ~9 Hz: the bend channel (tail-weighted, the head is its fixed end) plus an opposite offset of the whole fish keeps the tail still while the head swings.
       a.flipT -= dt;
-      if (a.flipT <= 0) { a.side = -a.side; a.curlT = a.side * (0.06 + 0.14 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * (0.03 + 0.05 * a.rnd()); a.flipT = 10 + 12 * a.rnd(); const turn = (a.rnd() - 0.5) * 80; a.swing = 1.8; a.swingRate = turn / 1.8; }
+      if (a.flipT <= 0) { a.flipT = 10 + 12 * a.rnd(); const turn = (a.rnd() - 0.5) * 80; a.swing = 1.8; a.swingRate = turn / 1.8; }
       if (a.swing > 0) { a.swing -= dt; a.yaw += a.swingRate * dt * Math.sin(Math.PI * Math.max(0, a.swing) / 1.8); }
       const creep = a.spec.len * 0.006 + (a.swing > 0 ? a.spec.len * 0.03 : 0);
       a.x += Math.cos(a.yaw * D2R) * creep * dt; a.z += -Math.sin(a.yaw * D2R) * creep * dt;
       a.dip = lerp(a.dip, G.dig ? 0.19 : 0.16, dt * 6) // constant: no slow up-down bob (Nathan 2026-12-01);
-      a.whip = lerp(a.whip, 1, dt * 5);
-      // frame-rate proof: the phase advances at 7 Hz but at most 1.6 rad a frame, so a slow frame still swings the head to the other side instead of aliasing into a slow wobble
-      a.wph += Math.min(6.2832 * 7 * dt, 1.6); // R251: 7 Hz (was 9): at most 1.6 rad a frame, so 30 fps still draws a clean side-to-side, not a flicker
-      const amp = (G.dig ? 0.17 : 0.14) * a.whip * (0.85 + 0.15 * Math.sin(a.t * 1.3 + a.ph * 2)), saw = Math.sin(a.wph);
-      a.bend = amp * saw; a.wx = -0.8 * a.bend * a.spec.len * Math.sin(a.yaw * D2R); a.wz = -0.8 * a.bend * a.spec.len * Math.cos(a.yaw * D2R); // R251: 0.8, not 1: the whole body shifts 20 % less per stroke (the tail then moves a little instead of the body shaking; a head-weighted bend channel (FN1) would do it properly)
+      a.whip = lerp(a.whip, (G.dig ? 1.2 : 1) * (0.85 + 0.15 * Math.sin(a.t * 1.3 + a.ph * 2)), dt * 5); // R254: the amplitude gain, ramped in
+      // R254: the head whip is the renderer's (pose.headWhip rad, headWhipHz): the nose swings, the rest of the body stays still, so no bend channel and no whole-fish offset here
+      a.bend = 0; a.wx = 0; a.wz = 0; a.wph = 0;
       if (G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
       a.y = lerp(a.y, groundY(a, bellyOff(a) + Math.min(a.dip, 0.2) * a.spec.len * 0.32), dt * 8);
       keepIn(a, false);
@@ -256,17 +255,26 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     }
     const n: V3 = [-(floor(a.x + 8, a.z) - floor(a.x - 8, a.z)) / 16, 1, -(floor(a.x, a.z + 8) - floor(a.x, a.z - 8)) / 16], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
     a.pitch = lerp(a.pitch, G.kind === 'bury' ? 24 : G.kind === 'root' ? ang.pitch + 10 * Math.sin(a.ph) : ang.pitch, dt * 3); a.roll = lerp(a.roll, G.kind === 'root' ? 25 * Math.sin(a.ph * 2) : ang.roll, dt * 3);
-    const sc = G.kind === 'bury' ? 0.08 : G.kind === 'root' ? 0.38 : 1;
-    const kc = G.kind === 'sift' ? 1.1 : 2.5; // the bend of a sifting fish is slow
+    const sc = G.kind === 'bury' ? 0.08 : G.kind === 'root' ? 0.38 : G.kind === 'sift' ? 0.55 : 1; // a sifting fish keeps a gentler curve (R257), never straight
+    // R257: the curve drifts slowly over 20-60 s to a new random one of the same side (the sign never flips at rest: that would pass through a straight body), in step with the fish's own tightness
+    if ((a.driftT -= dt) <= 0) { a.driftT = 20 + 40 * a.rnd(); a.curlT = a.side * a.cb * (0.7 + 0.6 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * a.sb * (0.7 + 0.6 * a.rnd()); }
+    const kc = G.kind === 'sift' ? 0.5 : 0.7; // slow: the body eases into its rest curve over a couple of seconds and then drifts
     a.curl = lerp(a.curl, a.curlT * sc, dt * kc); a.ss = lerp(a.ss, a.ssT * (G.kind === 'bury' ? 0.3 : 1), dt * kc);
     a.act = actFor(G);
   }
 
+  const UND_GAIN = 1.45; // R256: the shader's wave is 0.085 BL at the tail at und 1 (an eel-like fish carries 0.1-0.15 BL over the whole body), so und runs above 1
+  const HEAD_WHIP = 0.7, HEAD_WHIP_HZ = 3.5; // R254: rad (the shader's nose swing scales it) and Hz: the whip is time-based in the shader, so frame rate cannot alias it
   function write(a: Agent, i: number) {
     const P = poses[i];
     a.yaw = ((a.yaw + 540) % 360) - 180;
     P.x = a.x + a.wx; P.y = a.y; P.z = a.z + a.wz; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
-    P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = a.bend; P.beat = a.beat; P.und = a.und; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
+    const sifting = a.mode === 'rest' && a.goal.kind === 'sift';
+    P.thrust = a.goal.kind === 'bury' || a.dart > 0 ? 1 : 0; // R254: sift 0, the escape bury 1, getting about: the wave is und's
+    if (a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury') P.thrust = Math.min(1, a.und);
+    P.headWhip = sifting ? HEAD_WHIP * a.whip : 0; P.headWhipHz = HEAD_WHIP_HZ;
+    P.dorsalFold = a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury' ? undefined : 1; // R254: absolute override: folded while sifting, buried, escaping; absent (the species default) while it gets about
+    P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = a.bend; P.beat = a.beat; P.und = a.und * UND_GAIN; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
     P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : a.mouth; // the mouth works while it sifts
     const e = a.ce; e.goal = undefined; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.kind !== 'sift';
   }
@@ -304,8 +312,11 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       // two kuhlis never lie in the same spot: bodies in a near-identical pose read as one fish with a ghost (Nathan 2026-11-28). Side by side and parallel, or crossed, is
       // fine in a knot (hitbox.ts `penetration` with pile = true). The mover is pushed out; two resting ones are both eased apart.
       for (let i = 0; i < agents.length; i++) for (let j = i + 1; j < agents.length; j++) {
-        const A = agents[i], B = agents[j], pen = penetration(capOf(A), capOf(B), true, sepV);
-        if (pen <= 0) continue;
+        const A = agents[i], B = agents[j]; let pen = penetration(capOf(A), capOf(B), true, sepV);
+        if (pen <= 0) { // crossed at any angle is fine in a knot, but never with the middles on one spot (an X through one point still reads as one fish with a ghost)
+          const dx = A.x - B.x, dz = A.z - B.z, d = Math.hypot(dx, dz), min = 0.13 * Math.min(A.spec.len, B.spec.len); if (d >= min) continue;
+          sepV[0] = d > 1e-6 ? dx / d : 1; sepV[1] = 0; sepV[2] = d > 1e-6 ? dz / d : 0; pen = min - d;
+        }
         const ma = A.mode === 'go' || A.goal.kind === 'sift', mb = B.mode === 'go' || B.goal.kind === 'sift', wa = ma === mb ? 0.5 : ma ? 1 : 0, wb = 1 - wa, push = (pen * 0.5 + 0.1) * Math.min(1, dt * 8) * 2;
         A.x += sepV[0] * push * wa; A.z += sepV[2] * push * wa; B.x -= sepV[0] * push * wb; B.z -= sepV[2] * push * wb;
       }
