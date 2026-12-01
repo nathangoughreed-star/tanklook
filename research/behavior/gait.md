@@ -15,8 +15,8 @@ Nathan, after watching ?scene=bh1&bh: the angels are way too fast, not graceful,
 ## Gaits and species
 | species | gait | speedBL | clock (burst / glide / pause, s) | turn deg/s | startle radius x chance | dart |
 |---|---|---|---|---|---|---|
-| angel | glider | 1.2 | 1.5-3 / 2-4.5 / 0.5-2, ramp 0.7, decay 1.2 | 65 / 35 | 0.55 x 0.5 | 2.5x for 2.5 s |
-| betta | hoverer | 0.9 | 1.2-2.6 / 1.8-4 / 1-3, ramp 0.6, decay 1.2, pulses 0.45 Hz | 80 / 40 | 0.5 x 0.5 | 8x for 2.5 s |
+| angel | glider | 1.2 | 1.5-3 / 2-4.5 / 0.5-2, ramp 0.7, decay 1.2 | 65 / 35 | 0.55 x 0.5 | 2.5x for 1 s |
+| betta | hoverer | 0.9 | 1.2-2.6 / 1.8-4 / 1-3, ramp 0.6, decay 1.2, pulses 0.45 Hz | 80 / 40 | 0.5 x 0.5 | 8x for 1 s |
 | kribensis | cruiser | 2.2 | 0.4-1 / 0.7-1.8 / 0.4-1.4, ramp 0.25 | 200 / 80 | 0.8 x 0.8 | 2x (file) |
 | pandacory | darter | 4 (file) | file (explosive) | file (420/90) | 1 x 1.2 | 1.6x (file) |
 | peacockgudgeon | darter | 3.5 | file | file | 1 x 1.2 | 2.2x (file) |
