@@ -1,0 +1,176 @@
+{
+ "pandacory": {
+  "glide": {
+   "n": 15782,
+   "head": 0.006,
+   "mid": 0.012,
+   "tail": 0.025,
+   "bendDeg": 8.2,
+   "headHz": 2.87,
+   "maxTail": 0.248
+  },
+  "burst": {
+   "n": 5788,
+   "head": 0.023,
+   "mid": 0.108,
+   "tail": 0.207,
+   "bendDeg": 52.4,
+   "headHz": 4.49,
+   "maxTail": 0.25
+  },
+  "cruise": {
+   "n": 4134,
+   "head": 0.022,
+   "mid": 0.063,
+   "tail": 0.13,
+   "bendDeg": 36.6,
+   "headHz": 3.78,
+   "maxTail": 0.244
+  }
+ },
+ "kuhli": {
+  "cruise": {
+   "n": 2490,
+   "head": 0.057,
+   "mid": 0.081,
+   "tail": 0.112,
+   "bendDeg": 53.9,
+   "headHz": 3.33,
+   "maxTail": 0.123
+  },
+  "glide": {
+   "n": 3260,
+   "head": 0.05,
+   "mid": 0.071,
+   "tail": 0.098,
+   "bendDeg": 47.7,
+   "headHz": 3.29,
+   "maxTail": 0.123
+  },
+  "sift": {
+   "n": 8316,
+   "head": 0.066,
+   "mid": 0.002,
+   "tail": 0.003,
+   "bendDeg": 40.7,
+   "headHz": 3.49,
+   "maxTail": 0.099
+  }
+ },
+ "peacockgudgeon": {
+  "glide": {
+   "n": 4584,
+   "head": 0.009,
+   "mid": 0.014,
+   "tail": 0.032,
+   "bendDeg": 10.3,
+   "headHz": 3.2,
+   "maxTail": 0.233
+  },
+  "burst": {
+   "n": 1808,
+   "head": 0.02,
+   "mid": 0.075,
+   "tail": 0.16,
+   "bendDeg": 41.5,
+   "headHz": 4.62,
+   "maxTail": 0.235
+  },
+  "cruise": {
+   "n": 3258,
+   "head": 0.016,
+   "mid": 0.036,
+   "tail": 0.077,
+   "bendDeg": 23.6,
+   "headHz": 3.86,
+   "maxTail": 0.233
+  }
+ },
+ "angel": {
+  "glide": {
+   "n": 9822,
+   "head": 0.012,
+   "mid": 0.02,
+   "tail": 0.055,
+   "bendDeg": 16.7,
+   "headHz": 2.1,
+   "maxTail": 0.247
+  },
+  "cruise": {
+   "n": 1163,
+   "head": 0.018,
+   "mid": 0.05,
+   "tail": 0.113,
+   "bendDeg": 30.7,
+   "headHz": 2.79,
+   "maxTail": 0.246
+  },
+  "burst": {
+   "n": 119,
+   "head": 0.022,
+   "mid": 0.102,
+   "tail": 0.199,
+   "bendDeg": 49.6,
+   "headHz": 3.41,
+   "maxTail": 0.246
+  }
+ },
+ "betta": {
+  "glide": {
+   "n": 6006,
+   "head": 0.012,
+   "mid": 0.018,
+   "tail": 0.051,
+   "bendDeg": 15.5,
+   "headHz": 2.4,
+   "maxTail": 0.232
+  },
+  "cruise": {
+   "n": 400,
+   "head": 0.012,
+   "mid": 0.05,
+   "tail": 0.092,
+   "bendDeg": 24.8,
+   "headHz": 3.31,
+   "maxTail": 0.244
+  },
+  "burst": {
+   "n": 148,
+   "head": 0.016,
+   "mid": 0.065,
+   "tail": 0.126,
+   "bendDeg": 33.1,
+   "headHz": 3.61,
+   "maxTail": 0.237
+  }
+ },
+ "kribensis": {
+  "burst": {
+   "n": 193,
+   "head": 0.011,
+   "mid": 0.04,
+   "tail": 0.096,
+   "bendDeg": 24.4,
+   "headHz": 2.91,
+   "maxTail": 0.241
+  },
+  "cruise": {
+   "n": 2044,
+   "head": 0.017,
+   "mid": 0.035,
+   "tail": 0.082,
+   "bendDeg": 24.2,
+   "headHz": 2.77,
+   "maxTail": 0.241
+  },
+  "glide": {
+   "n": 3964,
+   "head": 0.008,
+   "mid": 0.012,
+   "tail": 0.033,
+   "bendDeg": 10.2,
+   "headHz": 2.32,
+   "maxTail": 0.241
+  }
+ }
+}
