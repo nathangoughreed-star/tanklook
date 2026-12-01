@@ -10,7 +10,8 @@ function liningColours(g: THREE.BufferGeometry, cx: number, rx: number, ry: numb
   const p = g.attributes.position, c: number[] = [];
   for (let i = 0; i < p.count; i++) {
     const f = Math.min(1, Math.max(0, ((p.getX(i) - cx) / rx + 1) / 2)), roof = Math.max(0, (p.getY(i) / ry)) * 0.4, k = Math.pow(f, 1.6); // f 1 = front (rim)
-    c.push(0.045 + 0.13 * k + 0.03 * roof, 0.01 + 0.04 * k + 0.015 * roof, 0.012 + 0.045 * k + 0.015 * roof);   // dark red-brown inside .. pink at the rim (the lighting pass lifts it)
+    const fl = Math.max(0, -p.getY(i) / ry), t = Math.min(1, k + 0.45 * fl); // the floor (tongue) is pale like the rim; only the throat behind is dark
+    c.push(0.05 + 0.17 * t * t + 0.03 * roof, 0.028 + 0.1 * t * t + 0.02 * roof, 0.03 + 0.1 * t * t + 0.02 * roof);   // pinkish-grey flesh, paler to the front and on the floor, darker in the throat (Nathan's open-mouth photo search, research/screens/MG3/ref)
   }
   g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
 }
