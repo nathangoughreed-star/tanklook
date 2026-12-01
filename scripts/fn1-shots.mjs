@@ -38,7 +38,7 @@ try {
     for (const T of TIMES) {
       const url = await ev(`(async () => { const v = __gb.viewer, c = v.renderer.domElement; v.swim = true; v.lastInput = performance.now();
         
-        const roots = []; v.vps.forEach(vp => vp.scene && vp.scene.traverse(o => { if (o.userData && ("calm" in o.userData || o.userData.roam)) roots.push(o); })); roots.forEach(o => { o.userData.calm = ${CALM}; });
+        const roots = []; v.vps.forEach(vp => vp.scene && vp.scene.traverse(o => { if (o.userData && ("calm" in o.userData || o.userData.roam)) roots.push(o); })); roots.forEach(o => { o.userData.calm = ${CALM}; Object.assign(o.userData, ${opt('ud', '{}')}); });
         for (let i = 0; i < 3; i++) { v.swayAt = 0; v.swayT = ${T} * 1000; v.roamT = v.swayT; v.dirty = true; v.draw(); await new Promise(r => setTimeout(r, 120)); }
         v.swayAt = 0; v.swayT = ${T} * 1000; v.roamT = v.swayT; v.dirty = true; v.draw(); return c.toDataURL('image/png'); })()`);
       writeFileSync(join(OUT, `${sp}-${TAG}-t${T}.png`), Buffer.from(url.split(',')[1], 'base64'));
