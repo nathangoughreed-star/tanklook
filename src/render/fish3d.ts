@@ -542,6 +542,8 @@ function finMeshes(art: string, p: Plan, bend: number, edge: EdgeMode, cling = f
     const us = f.pts.map(q => q[0]), vs = f.pts.map(q => q[1]), m = 0.01;
     const box = { u0: Math.min(...us) - m, v0: Math.min(...vs) - m, w: Math.max(...us) - Math.min(...us) + 2 * m, h: Math.max(...vs) - Math.min(...vs) + 2 * m };
     const key = `fin:${art}:${f.kind}`;
+    // a long thin streamer (angelfish pelvic) must not part its two layers by a share of its LENGTH (R261: doubled strands): thickness follows the fin's slenderness
+    const area = Math.abs(f.pts.reduce((a, q, i) => { const r = f.pts[(i + 1) % f.pts.length]; return a + q[0] * r[1] - r[0] * q[1]; }, 0)) / 2, slender = Math.min(1, Math.max(0.12, 3 * area / (Math.max(...f.pts.map(q => Math.hypot(q[0] - f.root[0], q[1] - f.root[1]))) ** 2)));
     // fin length from the root (card widths): the farthest outline point
     const len = Math.max(...f.pts.map(q => Math.hypot(q[0] - f.root[0], q[1] - f.root[1])));
     const mat = cardMaterial(key, pairedFinTexture(art, f, box, edge), edge, THREE.DoubleSide, pairedFinOpacity(art, f, box)); mat.userData.fishCard = true; mat.forceSinglePass = true; // PF1: one draw, not three's back-then-front pair (each flipped material.side + needsUpdate: a program lookup per draw, 2x the calls); a card shows one face at a time // outlined by fish stand out
@@ -551,7 +553,7 @@ function finMeshes(art: string, p: Plan, bend: number, edge: EdgeMode, cling = f
       // flat (plan option, off by default): held out flat like a fish on the glass all the time (hillstream loach)
       const flat = cling || !!(f.kind === 'pelvic' ? p.pelvic?.flat : p.pec?.flat), flex = f.kind === 'pectoral' && !flat, pv = f.kind === 'pelvic' && !flat, gk = `${key}:${side}:${flex ? 1 : pv ? 2 : 0}`;
       let g = geoCache.get(gk);
-      if (!g) { g = finSheet(box, f.root, len, side, flex, len * 0.12, f.kind === 'pectoral' ? 0.22 : 0, pv); g.userData.keep = true; geoCache.set(gk, g); } // pelvics uncupped: swung out about the body axis, a cup lifts their tips into the belly (b8 report 2026-11-25)
+      if (!g) { g = finSheet(box, f.root, len, side, flex, len * 0.12 * slender, f.kind === 'pectoral' ? 0.22 : 0, pv); g.userData.keep = true; geoCache.set(gk, g); } // pelvics uncupped: swung out about the body axis, a cup lifts their tips into the belly (b8 report 2026-11-25)
       const mesh = new THREE.Mesh(g, mat), a = (f.spread ?? (flat ? SPLAY : SPREAD)[f.kind]) * (finRange(art) && !cling ? 0.3 + 0.7 * Math.min(1, Math.max(0, fin)) : 1); // a folded fish holds its paired fins close too
       // root slightly inside the surface so the base never shows a gap
       // fin-map fish (tailBlend, method row 61): the belly can sit above the sheet's root (the depth profile is clamped to the fin map), so the
@@ -1178,7 +1180,7 @@ export function cardFinHeights(art: string, g: THREE.BufferGeometry, w: number) 
     for (let i = 0; i < pos.count; i++) {
       const u = pos.getX(i) / w + 0.5, v = -pos.getY(i) / w;
       if (u <= p.pedU + 0.02) continue;
-      const [t, b] = prof(u); h[i] = Math.max(0, t - v, v - b);
+      const [t, b] = prof(u); h[i] = Math.max(0, t - v, v - b) * smooth(p.pedU + 0.02, p.pedU + 0.18, u); // eased in behind the peduncle (R260: a hard start made a vertical seam where the fins begin)
     }
   }
   g.setAttribute('aFinH', new THREE.Float32BufferAttribute(h, 1));
@@ -1197,11 +1199,11 @@ export function cardFinLayer(g: THREE.BufferGeometry): THREE.BufferGeometry | nu
   // thickness is taken against the fin's own top in that column of the card (not the tallest point of the fin), so it closes to nothing along the whole free edge: no gap between the layers at the outline (Nathan 2026-12-01)
   const colMax = new Map<string, number>(), ck = (i: number) => (pos.getY(i) >= 0 ? 0 : 1) + ':' + pos.getX(i).toFixed(4);
   for (let i = 0; i < pos.count; i++) if (hh.getX(i) > 0) colMax.set(ck(i), Math.max(colMax.get(ck(i)) ?? 0, hh.getX(i)));
-  const z = new Float32Array(pos.count), keep: number[] = [];
+  const z = new Float32Array(pos.count).fill(0.0006), keep: number[] = []; // 0.0006 = the layer's marker (lighting.ts: its alpha fades in with the offset; the card itself has none)
   for (let i = 0; i < pos.count; i++) {
     const k = pos.getY(i) >= 0 ? 0 : 1, h = hh.getX(i), cm = colMax.get(ck(i)) ?? 0; if (h <= 0 || cm <= 0) continue;
     const taper = (1 - Math.min(1, h / cm)) ** 1.2, front = smooth(umin[k] + 0.45 * (umax[k] - umin[k]), umin[k] + 0.9 * (umax[k] - umin[k]), pos.getX(i));
-    z[i] = 0.012 * taper * (0.7 + 0.8 * front);
+    z[i] = 0.0006 + 0.012 * taper * (0.7 + 0.8 * front);
   }
   const a = ix.array;
   for (let t = 0; t < a.length; t += 3) if (hh.getX(a[t]) > 0 || hh.getX(a[t + 1]) > 0 || hh.getX(a[t + 2]) > 0) keep.push(a[t], a[t + 1], a[t + 2]);
