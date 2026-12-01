@@ -27,11 +27,7 @@ export const frightLog = { tap: {} as Record<string, number>, spread: {} as Reco
 export const jitterLog = { nearT: 0, flips: 0 };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
-<<<<<<< HEAD
-  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
-=======
-  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
->>>>>>> origin/ready/worktree-agent-a61b129ed1623a609-183d2358
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
   dir: Directive | null; push: number; boost: number; dirOn?: boolean; ovT?: number; dp: DispPlayer;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
@@ -231,13 +227,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: sp.mind.group.kind === 'pile' || sp.mind.group.kind === 'knot' };
-<<<<<<< HEAD
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
-      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
-=======
     const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, bite: newBite(rnd, spec.len), settle: 0, thrust: 0, pkOff: [0, 0, 0], siftYaw: h.yaw, dipL: 0, lastPitch: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
-      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
->>>>>>> origin/ready/worktree-agent-a61b129ed1623a609-183d2358
+      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
     // an owned home: a male claims the nearest free cave mouth or overhang for good
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
       const tags = sp.mind.home.tags ?? [], c = map.places.filter(q => tags.includes(q.tag) && (q.owner == null || q.owner === spec.id)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0];
@@ -453,15 +444,11 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const rate = a.dart > 0 ? a.sp.turn[0] * a.sp.startle.dartTurn : a.push > 0 ? a.sp.turn[0] * 1.5 : c.phase === 'burst' ? a.sp.turn[0] : a.sp.turn[1];
     if (c.phase === 'pause' && dist > arrive * 3) a.clock.kick();
     const diff = angDiff(a.yaw, want);
-<<<<<<< HEAD
     if (near > 0.2) { jitterLog.nearT += dt; if (Math.abs(diff) > 25 && Math.abs(a.lastDiff) > 25 && Math.sign(diff) !== Math.sign(a.lastDiff)) jitterLog.flips++; }
     a.lastDiff = diff;
-    a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
-=======
     // R247 (rotation.md): a fish turns on an arc, not on the spot: the yaw rate is capped by a pivot rate (pectoral sculling, ~50 deg/s) plus what its speed allows at a minimum turn radius of ~0.4 body lengths
     const yr0 = Math.min(rate, 50 + a.speed / (0.4 * a.spec.len) * R2D);
     a.yaw += Math.max(-yr0 * dt, Math.min(yr0 * dt, diff));
->>>>>>> origin/ready/worktree-agent-a61b129ed1623a609-183d2358
     const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
     const closing = aN > 0.05 ? Math.max(0, Math.min(1, (cl0 - a.rad * 0.7) / (a.rad * 2.5))) : 1; // ease off when pointing at something close
     const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min((a.dart > 0 || a.push > 0 ? 1 : c.v) * peak * (a.dart > 0 ? (G.act === 'air' ? 0.8 : a.sp.mind.escape.speed) : a.push > 0 ? a.boost : 1) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
