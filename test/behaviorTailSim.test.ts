@@ -47,6 +47,7 @@ describe('rest poses', () => {
 
 describe('tail swimmers in the review tank', () => {
   const S = bh1Scene().tanks[0], map = buildAffordance(S, S.tank);
+  const onLeaf = (p: { x: number; y: number; z: number }) => map.places.some(q => q.tag === 'perch' && Math.hypot(q.p[0] - p.x, q.p[1] - p.y, q.p[2] - p.z) < 40);
   const specs: SwimmerSpec[] = S.fish.filter(f => ['pandacory', 'peacockgudgeon', 'kribensis'].includes(f.species)).map(f => {
     const len = f.species === 'pandacory' ? 50 : f.species === 'peacockgudgeon' ? 40 : 90;
     return { id: f.id, len, zone: f.species === 'pandacory' ? 'bottom' : 'water', band: [0.1, 0.5], kind: f.species, tall: len * 0.12, home: { x: f.x, y: f.y, z: -f.depth, yaw: 0, pitch: 0, roll: 0 } } as SwimmerSpec;
@@ -134,6 +135,7 @@ describe('tail swimmers in the review tank', () => {
         for (const sp of specs) {
           const k = s6.act(sp.id) === 1 ? (streak.get(sp.id) ?? 0) + 1 : 0; streak.set(sp.id, k);
           if (k < 20) continue;
+          if (onLeaf(s6.pose(sp.id)!)) continue; // (a leaf perch is not hard: the fish rests on a plant leaf, not on rock)
           const p = s6.pose(sp.id)!, rad = 0.12 * sp.len, gap = Math.min(map.hardDist(p.x, p.y, p.z), p.y - map.env.floorAt(p.x, p.z)) - rad * 1.3; n++; worst = Math.max(worst, gap);
           if (gap > 7) gaps++;
         }
@@ -182,7 +184,8 @@ describe('tail swimmers in the review tank', () => {
         s9.step(0.1);
         for (const sp of specs) {
           const k = s9.act(sp.id) === 1 ? (streak.get(sp.id) ?? 0) + 1 : 0; streak.set(sp.id, k); if (k < 25) continue;
-          const p = s9.pose(sp.id)!, belly = ({ pandacory: 0.096, peacockgudgeon: 0.096, kribensis: 0.133 } as Record<string, number>)[sp.kind ?? ''] * sp.len;
+          if (onLeaf(s9.pose(sp.id)!)) continue;
+          const p = s9.pose(sp.id)!, belly =({ pandacory: 0.096, peacockgudgeon: 0.096, kribensis: 0.133 } as Record<string, number>)[sp.kind ?? ''] * sp.len;
           const gap = Math.min(map.hardDist(p.x, p.y, p.z), p.y - map.env.floorAt(p.x, p.z)) - belly; n++; worst = Math.max(worst, gap); if (gap > 1.5) off++;
         }
       }

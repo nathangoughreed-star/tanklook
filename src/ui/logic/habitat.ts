@@ -11,7 +11,7 @@ import { NO3_TO_N, PLANT_SHARE_FILTERLESS, PLANT_SHARE_MAX, type Nitrogen } from
 import { filterState, type FilterState } from '../../scene/tech';
 import dd from '../../data/demand-defaults.json';
 import type { SpaceLimit, TankSetup, Units } from '../../scene/types';
-import { minWarnings, fmtOf, type MinWarn } from '../stockSummary';
+import { minWarnings, fmtOf, FULLNESS_RED, type MinWarn } from '../stockSummary';
 import { toUnits, fromUnits, fmtLenShort } from '../../units';
 const ROUTINE_FLOOR = dd.time.waterChangeFraction.floor;
 
@@ -84,13 +84,16 @@ export function spaceReason(r: Stocking): string {
   return Math.round(p) >= NEAR_FULL ? (r.spaceBy === 'floor' ? 'Past ideal by floor: fewer bottom dwellers or a tank with a bigger base would help.' : 'Past ideal by space: tread carefully, room for a few small animals at most.') : `${Math.round(p)}% · limited by ${r.spaceBy === 'floor' ? 'floor' : 'swimming room'}. Ideal.`;
 }
 export function tileState(S: TankSetup, r: Stocking, units: Units = 'cm'): TileState {
-  const m = tankMinimum(S), mins = minWarnings(m, units), tooSmall = mins.some(w => w.level === 'over'), limit = S.layout.space, fit = limit ? spaceFit(S.tank, limit) : undefined;
+  const m = tankMinimum(S), mins = minWarnings(m, units), limit = S.layout.space, fit = limit ? spaceFit(S.tank, limit) : undefined;
   // Filtration bar shelved (Nathan 2026-10-30): the engine still runs (scene/nitrogen.ts, builds, plan sheet sizing), only the bar is gone; the headline is room only
-  const filter = filterState(S), head = bar(r.spacePercent), cr = compatRisks(S);
+  // EV4 (R225): the bars say what the five-category verdict says. Room 100-125 % and an estimated minimum the tank misses by under EST_RED_PCT are yellow, not red.
+  const calm = (b: Bar): Bar => b.level === 'over' && b.pct < FULLNESS_RED ? { ...b, level: 'near' } : b;
+  const hard = mins.some(w => w.level === 'over' && !w.soft), mb = minBar(m);
+  const filter = filterState(S), head = calm(bar(r.spacePercent)), cr = compatRisks(S);
   return {
     show: S.water.on && (r.contributors.length > 0 || !!limit),
-    space: bar(r.spacePercent), min: minBar(m), mins, head: tooSmall && head.level !== 'over' ? { ...head, level: 'over', text: 'Too small' } : head,
-    water: bar(r.waterPercent), floor: bar(r.floorPercent), spaceBy: r.spaceBy, topFloor: topBy(r, 'floor'),
+    space: calm(bar(r.spacePercent)), min: mb.level === 'over' && !hard && mb.text !== 'Not assessed' ? { ...mb, level: 'near', text: 'Below an estimate' } : mb, mins, head: hard && head.level !== 'over' ? { ...head, level: 'over', text: 'Too small' } : !hard && mins.some(w => w.level === 'over') && head.level === 'ok' ? { ...head, level: 'near' } : head,
+    water: calm(bar(r.waterPercent)), floor: calm(bar(r.floorPercent)), spaceBy: r.spaceBy, topFloor: topBy(r, 'floor'),
     topSpace: topBy(r, r.spaceBy === 'floor' ? 'floor' : 'space'), topMin: topMin(m, units), reason: r.reasons.join(' '), filter, // every reason, the fix that would bring it under 100 % too (the sidebar line moved here, Nathan 2026-10-22)
     ...(limit ? { limit, fit } : {}), ...(cr ? { compat: { level: cr.level === 'high' ? 'over' as const : 'near' as const, text: compatLine(cr, m => { const b = pairBasis(m.t, m.s, m.o); return !!b && isJudgment(b.ids, b.fields); }) } } : {}),
   };
