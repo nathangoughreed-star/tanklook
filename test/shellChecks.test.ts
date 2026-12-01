@@ -48,7 +48,8 @@ describe('cost and time', () => {
     expect(D.totals.setupUsd).toBeGreaterThan(0);
     expect(v.setup).toBe(usd(D.totals.setupUsd));
     expect(v.monthly).toMatch(/^\$[\d,]+\/mo$/);
-    expect(v.minutes).toMatch(/^\d+ min\/wk$/);
+    // EV4 (R225): the first freshwater example (planted) now runs CO2 + ferts, 81 min/wk, which prints as "1 h 20 min/wk"
+    expect(v.minutes).toMatch(/^(\d+ h )?\d+ min\/wk$/);
     expect(v.rows.length).toBeGreaterThan(0);
     for (let i = 1; i < v.rows.length; i++) expect(Number(v.rows[i - 1].setup.replace(/\D/g, ''))).toBeGreaterThanOrEqual(Number(v.rows[i].setup.replace(/\D/g, '')));
     // with no pinned kit and no deals the plain engine agrees
