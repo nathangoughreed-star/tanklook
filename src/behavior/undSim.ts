@@ -12,6 +12,7 @@ import { restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
+import { bestYaw, makeGuard } from './collide';
 import { BH_SPECIES, type BhSpecies } from './species';
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
 
@@ -37,6 +38,8 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
   const env = map.env, poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>(), skip = map.rootItems, g: V3 = [0, 0, 0];
 const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, fish); }, clm = (p: Place, fish: number) => { if (p.owner !== fish) map.claim(p, fish); }; // an owned home is never released (held for good) nor counted as a user
   const floor = (x: number, z: number) => env.floorAt(x, z);
+  /** R253: the body's silhouette (collide.ts) against hardscape other than the roots it threads */
+  const gd: V3 = [0, 0, 0], guard = makeGuard({ hardDist: (x, y, z) => map.hardDistEx(x, y, z, skip), hardNormal: (x, y, z) => map.hardNormalEx(x, y, z, skip), solids: map.solids.filter(s => !skip.has(s.item)), env });
   /** Distance to the nearest thing it may not pass: glass, water line, rock, wood (not roots), not caves (it may go in). */
   const clear = (x: number, y: number, z: number, out: V3): number => {
     const c = env.clearance(x, y, z, out, 60), h = map.hardDistEx(x, y, z, skip);
@@ -72,7 +75,9 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     return restGoal(a);
   }
   /** Another fish's body (kuhli of its own kind may lie crossed or beside, not in an identical pose) is where this one would lie. */
-  const blocked = (a: Agent, p: V3) => colony.blocker(a.spec.id, { x: p[0], y: floor(p[0], p[2]), z: p[2], yaw: Math.atan2(-(p[2] - a.z), p[0] - a.x) * R2D, len: a.spec.len, rad: a.rad }, true) >= 0;
+  /** R253: a spot where the whole body fits in some heading (it turns to it at rest): else it would lie with its length in the rock beside a crevice */
+  const fitsAt = (a: Agent, p: V3) => bestYaw(guard, a.spec.kind, a.spec.len, p[0], floor(p[0], p[2]) + bellyOff(a), p[2], a.yaw, 0, 0, 0, false).w >= -4;
+  const blocked = (a: Agent, p: V3) => colony.blocker(a.spec.id, { x: p[0], y: floor(p[0], p[2]), z: p[2], yaw: Math.atan2(-(p[2] - a.z), p[0] - a.x) * R2D, len: a.spec.len, rad: a.rad }, true) >= 0 || !fitsAt(a, p);
   function goalFor(a: Agent, b: Behavior): Goal | null {
     const mm = a.sp.mind, len = a.spec.len;
     if (b === 'rest') return restGoal(a);
@@ -158,6 +163,15 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       const cl = clear(a.x + hx * k, a.y, a.z + hz * k, g), keep = a.rad * 1.2;
       if (cl < keep) { const push = Math.min(keep - cl, 6) * 0.5; a.x += g[0] * push; a.z += g[2] * push; if (free) a.y += g[1] * push; }
     }
+    // R253: and the whole body (its real width and height along its length, roots excepted: it threads them on purpose) against rock, wood and glass
+    let moved = 0;
+    for (let pass = 0; pass < 5 && moved < 6; pass++) { // (no more than 6 mm a frame: a deep overlap eases out)
+      const w = guard.probe(a.spec.kind, a.spec.len, a.x, a.y, a.z, a.yaw, a.pitch, a.roll, a.bend, false, gd, false, a.spec.id * 8 + 3); if (w >= 3.5) break;
+      const push = Math.min(Math.min(3.5 - w, w < 0 ? 12 : 3) * (pass === 0 ? 0.8 : 0.6), 6 - moved), hl = Math.hypot(gd[0], gd[2]); moved += push;
+      // a fish on the bed is moved along the bed: the way out of a rock that stands on the sand is mostly up, so use the horizontal part of it, else back the way it came
+      if (free) { a.x += gd[0] * push; a.y += gd[1] * push; a.z += gd[2] * push; } else if (hl > 0.35) { a.x += gd[0] / hl * push; a.z += gd[2] / hl * push; } else { a.x -= Math.cos(a.yaw * D2R) * push; a.z += Math.sin(a.yaw * D2R) * push; }
+    }
+    if (a.mode === 'rest') { const w0 = guard.probe(a.spec.kind, a.spec.len, a.x, a.y, a.z, a.yaw, a.pitch, a.roll, a.bend, false, gd); if (w0 < -6) { const b = bestYaw(guard, a.spec.kind, a.spec.len, a.x, a.y, a.z, a.yaw, a.pitch, a.roll, a.bend, false); if (b.w > w0 + 2) a.yaw += angDiff(a.yaw, b.yaw) * 0.12; } } // resting where it does not fit: turn to the heading that does
     a.x = Math.min(env.max[0] - a.rad, Math.max(a.rad, a.x)); a.z = Math.min(-a.rad, Math.max(env.min[2] + a.rad, a.z));
   }
 
@@ -198,7 +212,11 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       return;
     }
     if (dist < a.best - 8) { a.best = dist; a.stuckT = 0; } else if ((a.stuckT += dt) > 6) { if (G.place) rel(G.place, a.spec.id); a.goal = G.act === 'hide' ? mkGoal([a.x, floor(a.x, a.z), a.z], G.kind === 'bury' ? 'bury' : 'lie', null, 'hide', { rest: G.rest }) : pickGoal(a); a.best = 1e9; a.stuckT = 0; return; }
-    const want = Math.atan2(-dz, dx) * R2D, diff = angDiff(a.yaw, want), rate = a.sp.turn[0] * (a.dart > 0 ? 1.8 : 1);
+    let want = Math.atan2(-dz, dx) * R2D;
+    // R253: steer round rock and wood that the whole body (not only its nose point) would meet a third of a body length ahead: the heading nearest the goal's that has room
+    { const len = a.spec.len, ahead = (yy: number, key = -1) => guard.probe(a.spec.kind, len, a.x + Math.cos(yy * D2R) * 0.3 * len, a.y, a.z - Math.sin(yy * D2R) * 0.3 * len, yy, a.pitch, a.roll, 0, false, gd, false, key);
+      if (ahead(a.yaw, a.spec.id * 8 + 4) < 4 || ahead(want, a.spec.id * 8 + 5) < 4) { let bw = ahead(want), by = want; if (bw < 4) for (const o of [30, -30, 60, -60, 90, -90, 130, -130]) { const w = ahead(want + o); if (w > bw + 1) { bw = w; by = want + o; if (bw >= 4) break; } } want = by; } }
+    const diff = angDiff(a.yaw, want), rate = a.sp.turn[0] * (a.dart > 0 ? 1.8 : 1);
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
     const pv = inRoot(a.x, a.y, a.z), slow = pv ? pv.speed : 1, facing = Math.abs(diff) > 90 ? 0.35 : 1;
     const v = Math.min((a.dart > 0 ? 1 : c.v) * (a.dart > 0 ? a.sp.mind.escape.speed : 1) * a.sp.speedBL * a.spec.len * a.clock.peak * slow * facing, dist * 3 + 10), step = v * dt;
@@ -253,6 +271,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       a.x = lerp(a.x, st[0], k); a.z = lerp(a.z, st[2], k);
       a.dip = lerp(a.dip, 0, dt * 4);
       a.y = lerp(a.y, G.kind === 'root' ? st[1] : G.kind === 'bury' ? groundY(a, -a.rad * 1.2) : groundY(a, bellyOff(a)), dt * 4);
+      keepIn(a, false); // R253: lying at a crevice with the body in the rock beside it: pushed clear, and turned to the heading that fits
     }
     const n: V3 = [-(floor(a.x + 8, a.z) - floor(a.x - 8, a.z)) / 16, 1, -(floor(a.x, a.z + 8) - floor(a.x, a.z - 8)) / 16], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
     a.pitch = lerp(a.pitch, G.kind === 'bury' ? 24 : G.kind === 'root' ? ang.pitch + 10 * Math.sin(a.ph) : ang.pitch, dt * 3); a.roll = lerp(a.roll, G.kind === 'root' ? 25 * Math.sin(a.ph * 2) : ang.roll, dt * 3);
