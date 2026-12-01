@@ -28,7 +28,7 @@ describe('review tank map', () => {
     const lp = M.places.filter(p => p.tag === 'perch'), sword = S.items.find(i => i.variant === 'sword')!;
     expect(lp.length).toBeGreaterThanOrEqual(1);
     for (const q of lp) {
-      expect(q.item).toBe(sword.id); expect(q.capacity).toBe(1); expect(q.n[1]).toBeGreaterThan(0.99);
+      expect(q.item).toBe(sword.id); expect(q.capacity).toBe(1); expect(q.n[1]).toBeGreaterThan(0.7); expect(Math.hypot(...q.n)).toBeCloseTo(1, 3); // the leaf's own tilt (R240)
       expect(Math.hypot(q.p[0] - sword.x, q.p[2] + sword.depth)).toBeLessThan(sword.size * 0.6); // over the plant, not somewhere else
       expect(M.hardDist(q.p[0], q.p[1], q.p[2])).toBeGreaterThanOrEqual(20);
     }

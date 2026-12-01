@@ -27,6 +27,8 @@ interface Agent {
   dir: Directive | null; push: number; boost: number; dirOn?: boolean; ovT?: number; dp: DispPlayer;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number; side: number; sideT: number;
+  /** R240: body contact 0..1, the surface normal and belly gap (mm) it rests on, published on the pose */
+  contact: number; cN: V3; cGap: number;
 }
 
 /** Spots to perch on: the upward-facing patches of rock and wood the map found. */
@@ -206,7 +208,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** Where the body centre sits for a goal. */
   const stand = (a: Agent, G: Goal): V3 => {
     const off = G.kind === 'belly' || G.kind === 'perch' ? bellyOff(a) : (G.p[1] - floor(G.p[0], G.p[2]) < a.rad * 3 ? a.rad * 1.5 : 0);
-    const n: V3 = G.kind === 'hover' || G.place ? [0, 1, 0] : G.n; // a place's own facing is where it looks (a cave mouth: outward), the body rests on what is below it
+    const n: V3 = G.kind === 'hover' || (G.place && G.place.tag !== 'perch') ? [0, 1, 0] : G.n; // a place's own facing is where it looks (a cave mouth: outward), the body rests on what is below it
     return [G.p[0] + n[0] * off, G.p[1] + n[1] * off, G.p[2] + n[2] * off];
   };
 
@@ -216,7 +218,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: sp.mind.group.kind === 'pile' || sp.mind.group.kind === 'knot' };
     const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
-      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0 };
+      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
     // an owned home: a male claims the nearest free cave mouth or overhang for good
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
       const tags = sp.mind.home.tags ?? [], c = map.places.filter(q => tags.includes(q.tag) && (q.owner == null || q.owner === spec.id)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0];
@@ -254,7 +256,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   function settle(a: Agent, dt: number) {
     const G = a.goal, st = stand(a, G), k = Math.min(1, dt * 5);
     a.x += (st[0] - a.x) * k; a.y += (st[1] - a.y) * k; a.z += (st[2] - a.z) * k;
-    const n: V3 = G.kind === 'belly' ? G.n : levelled(G.n, G.kind === 'perch' ? 0.55 : 1);
+    const n: V3 = G.kind === 'belly' ? G.n : levelled(G.n, G.kind === 'perch' ? 0.15 : 1);
     if (G.face != null) a.yaw += angDiff(a.yaw, G.face) * Math.min(1, dt * 3);
     const ang = restAngles(n, a.yaw), tilt = G.look, kr = Math.min(1, dt * 4);
     a.pitch += (ang.pitch + tilt - a.pitch) * kr; a.roll += (ang.roll - a.roll) * kr;
@@ -265,6 +267,20 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       const hd = map.hardDist(a.x, a.y, a.z), fd = a.y - floor(a.x, a.z), want = bellyOff(a), kc = Math.min(1, dt * 8);
       if (hd < fd && hd < 47) { const nn = map.hardNormal(a.x, a.y, a.z), e = (want - hd) * kc; a.x += nn[0] * e; a.y += nn[1] * e; a.z += nn[2] * e; }
       else if (fd < 47) a.y += (want - fd) * kc;
+    }
+    // R240: what the belly rests on: the leaf plane of the patch, the nearest rock / wood piece or the sand; gap = distance of the body centre along the normal minus the belly depth
+    if (G.kind === 'hover') a.contact = 0;
+    else {
+      const want = bellyOff(a); let cn: V3 = [0, 1, 0], gap: number;
+      if (G.place?.tag === 'perch') { cn = G.n; gap = (a.x - G.p[0]) * cn[0] + (a.y - G.p[1]) * cn[1] + (a.z - G.p[2]) * cn[2] - want; if (gap < 0) { a.x -= cn[0] * gap * Math.min(1, dt * 10); a.y -= cn[1] * gap * Math.min(1, dt * 10); a.z -= cn[2] * gap * Math.min(1, dt * 10); } }
+      else {
+        const hd = map.hardDist(a.x, a.y, a.z), fd = a.y - floor(a.x, a.z);
+        if (hd < fd && hd < 47) { cn = map.hardNormal(a.x, a.y, a.z); gap = hd - want; }
+        else { const fx = (floor(a.x + 10, a.z) - floor(a.x - 10, a.z)) / 20, fz = (floor(a.x, a.z + 10) - floor(a.x, a.z - 10)) / 20, l = Math.hypot(fx, 1, fz); cn = [-fx / l, 1 / l, -fz / l]; gap = fd / l - want; }
+      }
+      a.cN = cn; a.cGap = gap;
+      const near = Math.abs(gap) < 3 && Math.hypot(st[0] - a.x, st[1] - a.y, st[2] - a.z) < 6;
+      a.contact = near ? Math.min(1, a.contact + dt / 0.3) : Math.max(0, a.contact - dt * 2);
     }
     if (G.fkind === 'pick' && G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
     // resting ON something: the ends of the body lie along the surface (belly depth away), so they must not push the fish up off it (they used to keep a radius clear and held it a millimetre or two up)
@@ -448,6 +464,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     P.disp = dr ? dr.disp : 0;
     // the display poses are authored clips (displayClips.ts, on the shared clip player): fins snap up, hold, release slowly; the quiver is bursts of shakes on an arch
     const dc = stepDisplay(a.dp, dt, dr ? clipFor(dr.disp) : null, a.spec.len);
+    P.contact = a.mode === 'rest' ? a.contact : Math.max(0, a.contact - dt * 6); if (a.mode !== 'rest') a.contact = P.contact; P.contactN = a.cN; P.contactBelow = a.cGap;
     if (dc) { P.flare = dc.flare; P.fan = Math.max(P.fan ?? 0, dc.fan); if (a.mode === 'rest' && dc.flare > 0.05) P.calm = 0.08 + 0.1 * mu; if (dc.bend != null) P.bend = dc.bend; } else P.flare = 0;
     if (dr) a.act = dr.act === 'chase' ? ACT.chase : dr.act === 'flee' ? ACT.flee : dr.act === 'pair' ? ACT.pair : ACT.home;
     const e = a.ce; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.act !== 'forage' && !a.dir;
