@@ -1,9 +1,10 @@
 {
-  "_about": "R208 BH species files for the tail-swimmer pilots (S2). Numbers are judgement tuned on screen, not measurements (the ethograms say the measurements do not exist). belly = how far the body centre sits above the belly as a share of body length, measured from the drawn mesh 2026-11-28 (a resting or perched fish puts its belly on the surface with it); speedBL = peak speed in body lengths per second; turn = [burst, glide] deg/s; rest = seconds held at a place; tilt = degrees added to the rest pitch (always 0: a resting fish lies flat); moveTilt = pitch while moving along the bottom (negative = nose down, the foraging posture); places = [tag, weight, rest pose]; tags are affordance place tags or 'perch' (the top of a rock or wood). S4: mind = drives, personality weights, startle escape, home, grouping, foraging (see mind.ts MindSpec). w = species weight per behavior; rise/fall = drive change per second while unmet / met; escape.run = body lengths of the run when no cover is near; home.range in body lengths; group.pull = how much resting neighbours attract a rest spot; forage.eat = patch share per second. S5: mind.display = dominance (rivals = other kinds that count near its home, sameSex, guard / meet in body lengths, style lateral / frontal / spines, show seconds, charge body lengths and speed multiplier, chase cap seconds, cool = seconds before it starts another); mind.court = courting (kind lead = male leads her to his cave mouth, line = cory males trail a female; rate per minute, range in body lengths, quiver = the female quivers and arches). court.drive = driving (a male chases a female hard for time seconds at speed x; krib only for now). Two same-sex rivals size each other up (phase sizeup: parallel, circling) before the charge.",
+  "_about": "R208 BH species files for the tail-swimmer pilots (S2). Numbers are judgement tuned on screen, not measurements (the ethograms say the measurements do not exist). belly = how far the body centre sits above the belly as a share of body length, measured from the drawn mesh 2026-11-28 (a resting or perched fish puts its belly on the surface with it); speedBL = peak speed in body lengths per second; turn = [burst, glide] deg/s; rest = seconds held at a place; tilt = degrees added to the rest pitch (always 0: a resting fish lies flat); moveTilt = pitch while moving along the bottom (negative = nose down, the foraging posture); places = [tag, weight, rest pose]; tags are affordance place tags or 'perch' (the top of a rock or wood). S4: mind = drives, personality weights, startle escape, home, grouping, foraging (see mind.ts MindSpec). w = species weight per behavior; rise/fall = drive change per second while unmet / met; escape.run = body lengths of the run when no cover is near; home.range in body lengths; group.pull = how much resting neighbours attract a rest spot; forage.eat = patch share per second. S5: mind.display = dominance (rivals = other kinds that count near its home, sameSex, guard / meet in body lengths, style lateral / frontal / spines, show seconds, charge body lengths and speed multiplier, chase cap seconds, cool = seconds before it starts another); mind.court = courting (kind lead = male leads her to his cave mouth, line = cory males trail a female; rate per minute, range in body lengths, quiver = the female quivers and arches). court.drive = driving (a male chases a female hard for time seconds at speed x; krib only for now). Two same-sex rivals size each other up (phase sizeup: parallel, circling) before the charge. R244: gait = glider / cruiser / darter / hoverer (gait.ts) gives speedBL, clock, turn and the startle numbers (radius, chance, dartT, dartTurn, dartSpeed, spread) as defaults; a field written here overrides the gait. A species may also carry a startle block. See research/behavior/gait.md.",
   "pandacory": {
     "zone": "bottom",
+    "gait": "darter",
     "belly": 0.096,
-    "speedBL": 6,
+    "speedBL": 4,
     "clock": {
       "burst": [
         0.15,
@@ -103,8 +104,9 @@
   },
   "peacockgudgeon": {
     "zone": "water",
+    "gait": "darter",
     "belly": 0.096,
-    "speedBL": 5,
+    "speedBL": 3.5,
     "clock": {
       "burst": [
         0.2,
@@ -231,26 +233,8 @@
   },
   "kribensis": {
     "zone": "water",
+    "gait": "cruiser",
     "belly": 0.133,
-    "speedBL": 3,
-    "clock": {
-      "burst": [
-        0.3,
-        0.8
-      ],
-      "glide": [
-        0.6,
-        1.6
-      ],
-      "pause": [
-        0.3,
-        1.2
-      ]
-    },
-    "turn": [
-      220,
-      80
-    ],
     "rest": [
       4,
       12
@@ -371,6 +355,7 @@
   },
   "kuhli": {
     "zone": "bottom",
+    "gait": "cruiser",
     "belly": 0.044,
     "body": "und",
     "speedBL": 1.3,
@@ -481,6 +466,7 @@
   },
   "bristlenose": {
     "zone": "bottom",
+    "gait": "cruiser",
     "body": "crawl",
     "speedBL": 0.6,
     "clock": {
@@ -582,26 +568,8 @@
   },
   "betta": {
     "zone": "water",
+    "gait": "hoverer",
     "belly": 0.13,
-    "speedBL": 3.2,
-    "clock": {
-      "burst": [
-        0.3,
-        0.7
-      ],
-      "glide": [
-        0.6,
-        1.6
-      ],
-      "pause": [
-        0.5,
-        2.2
-      ]
-    },
-    "turn": [
-      200,
-      80
-    ],
     "rest": [
       10,
       40
@@ -662,12 +630,10 @@
           "overhang"
         ],
         "how": "dart",
-        "speed": 2.6,
         "freeze": [
           4,
           12
         ],
-        "spread": 0.5,
         "run": 4
       },
       "home": {
@@ -691,26 +657,8 @@
   },
   "angel": {
     "zone": "water",
+    "gait": "glider",
     "belly": 0.2,
-    "speedBL": 2.6,
-    "clock": {
-      "burst": [
-        0.4,
-        0.9
-      ],
-      "glide": [
-        0.8,
-        2.2
-      ],
-      "pause": [
-        0.6,
-        2.5
-      ]
-    },
-    "turn": [
-      170,
-      70
-    ],
     "rest": [
       12,
       40
@@ -761,12 +709,10 @@
           "overhang"
         ],
         "how": "dart",
-        "speed": 3,
         "freeze": [
           4,
           10
         ],
-        "spread": 0.8,
         "run": 5
       },
       "home": {
@@ -789,6 +735,7 @@
   },
   "oto": {
     "zone": "bottom",
+    "gait": "darter",
     "body": "crawl",
     "speedBL": 1.4,
     "clock": {
@@ -864,6 +811,7 @@
   },
   "amano": {
     "zone": "bottom",
+    "gait": "cruiser",
     "body": "crawl",
     "clip": "flip",
     "speedBL": 0.7,
@@ -940,6 +888,7 @@
   },
   "nerite": {
     "zone": "bottom",
+    "gait": "glider",
     "body": "crawl",
     "clip": "pull",
     "speedBL": 0.3,

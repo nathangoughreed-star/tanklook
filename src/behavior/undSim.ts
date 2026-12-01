@@ -269,8 +269,8 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     behavior: id => { const i = byId.get(id); return i == null ? '' : agents[i].goal.act + (agents[i].mode === 'go' ? '>' : ''); },
     startle(x, y, z, r = 380) {
       for (const a of agents) {
-        const d = Math.hypot(a.x - x, a.y - y, a.z - z);
-        if (d <= r && a.rnd() < 1 - 0.6 * a.mind.p.boldness * (d / r)) { react(a, x, y, z, true); this.events.startles++; }
+        const d = Math.hypot(a.x - x, a.y - y, a.z - z), st = a.sp.startle, rr = r * st.radius; // R244: gait startle sensitivity
+        if (d <= rr && a.rnd() < st.chance * (1 - 0.6 * a.mind.p.boldness * (d / rr))) { react(a, x, y, z, true); this.events.startles++; }
       }
     },
     setEvents() { /* no random events: the mind decides */ },

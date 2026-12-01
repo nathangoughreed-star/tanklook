@@ -1,0 +1,61 @@
+{
+ "_frights": {
+  "tap": {},
+  "spread": {},
+  "note": "react() calls past the 1.5 s guard over 3 seeds x 300 s with no taps: tap = direct, spread = passed on by a bolting neighbour"
+ },
+ "pandacory": {
+  "meanBLs": 0.57,
+  "peakBLs": 7.1,
+  "hover": 0.459,
+  "cruise": 0.44,
+  "burst": 0.101,
+  "hoverFanShare": 0.03,
+  "startledPerFishMin": 0.02
+ },
+ "kribensis": {
+  "meanBLs": 0.38,
+  "peakBLs": 4.8,
+  "hover": 0.572,
+  "cruise": 0.402,
+  "burst": 0.026,
+  "hoverFanShare": 0.93,
+  "startledPerFishMin": 0
+ },
+ "kuhli": {
+  "meanBLs": 0.14,
+  "peakBLs": 2.5,
+  "hover": 0.846,
+  "cruise": 0.153,
+  "burst": 0.001,
+  "hoverFanShare": 0,
+  "startledPerFishMin": 0
+ },
+ "peacockgudgeon": {
+  "meanBLs": 0.42,
+  "peakBLs": 6.2,
+  "hover": 0.714,
+  "cruise": 0.205,
+  "burst": 0.081,
+  "hoverFanShare": 0.99,
+  "startledPerFishMin": 0.13
+ },
+ "betta": {
+  "meanBLs": 0.31,
+  "peakBLs": 5.7,
+  "hover": 0.724,
+  "cruise": 0.231,
+  "burst": 0.045,
+  "hoverFanShare": 0.98,
+  "startledPerFishMin": 0.13
+ },
+ "angel": {
+  "meanBLs": 0.3,
+  "peakBLs": 3.5,
+  "hover": 0.642,
+  "cruise": 0.334,
+  "burst": 0.024,
+  "hoverFanShare": 0.96,
+  "startledPerFishMin": 0
+ }
+}
