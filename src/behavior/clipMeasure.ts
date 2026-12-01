@@ -14,7 +14,7 @@ import type { V3 } from './shapes';
 
 export const CLIP_KINDS = ['pandacory', 'peacockgudgeon', 'kribensis', 'kuhli', 'betta', 'angel'];
 export interface ClipStat { frames: number; over3: number; over10: number; max: number; sum: number; sumSq: number; hist: number[] }
-export interface ClipReport { kind: string; fish: number; frames: number; any3: number; any10: number; max: number; p99: number; byKind: Record<string, { share3: number; share10: number; max: number }> }
+export interface ClipReport { kind: string; /** fin tips alone: share of frames over 10 mm and the max (fins may brush, so these are not in the bound) */ finOver10: number; finMax: number; fish: number; frames: number; any3: number; any10: number; max: number; p99: number; byKind: Record<string, { share3: number; share10: number; max: number }> }
 const newStat = (): ClipStat => ({ frames: 0, over3: 0, over10: 0, max: 0, sum: 0, sumSq: 0, hist: new Array(61).fill(0) });
 const SURF = ['rock', 'wood', 'cave', 'ornament', 'glass', 'sand', 'water'] as const;
 
@@ -38,7 +38,7 @@ export function measureClip(o: ClipOpts = {}): ClipReport[] {
       for (const f of fish) {
         const P = sim.pose(f.id)!, spec = specs.find(s => s.id === f.id)!, len = spec.len, parts = shapeOf(f.species), R = boundOf(parts, len);
         const xf = makeXf(P.x, P.y, P.z, P.yaw, P.pitch, P.roll, P.bend ?? 0, len);
-        const pen: Record<string, number> = { rock: 0, wood: 0, cave: 0, ornament: 0, glass: 0, sand: 0, water: 0 };
+        let finPen = 0; const pen: Record<string, number> = { rock: 0, wood: 0, cave: 0, ornament: 0, glass: 0, sand: 0, water: 0 };
         near.length = 0;
         for (const s of solids) { const b = s.bound; if (Math.hypot(P.x - b[0], P.y - b[1], P.z - b[2]) - b[3] < R && !(f.species === "kuhli" && map.rootItems.has(s.item))) near.push(s); } // a kuhli threads root masses on purpose
         const pts = volumePoints(f.species, len, step);
@@ -54,12 +54,12 @@ export function measureClip(o: ClipOpts = {}): ClipReport[] {
           for (const s of near) {
             const b = s.bound; if (Math.hypot(x - b[0], y - b[1], z - b[2]) - b[3] > 0) continue;
             const d = sdSolid(s, x, y, z); if (d >= 0) continue;
-            const v = Math.max(-d, bp.skin); if (v > pen[s.kind]) pen[s.kind] = v;
+            const v = Math.max(-d, bp.skin); if (bp.fin) { if (v > finPen) finPen = v; } else if (v > pen[s.kind]) pen[s.kind] = v;
           }
         }
-        for (const s of near) if (s.t === 'cap') { const d = capVsBody(parts, xf, s.a, s.b, s.r0, s.r1, dir); if (d < 0 && -d > pen[s.kind]) pen[s.kind] = -d; }
+        for (const s of near) if (s.t === 'cap') { const d = capVsBody(parts.slice(0, 1), xf, s.a, s.b, s.r0, s.r1, dir); if (d < 0 && -d > pen[s.kind]) pen[s.kind] = -d; }
         const st = (stats[f.species] ??= { all: newStat(), by: {}, ids: new Set() });
-        st.ids.add(f.id);
+        st.ids.add(f.id); { const fa = ((st as any).fin ??= { over: 0, max: 0, n: 0 }); fa.n++; if (finPen > 10) fa.over++; if (finPen > fa.max) fa.max = finPen; }
         let worst = 0;
         for (const k of SURF) { const v = pen[k], b = (st.by[k] ??= newStat()); b.frames++; if (v > th) b.over3++; if (v > 10) b.over10++; if (v > b.max) b.max = v; if (v > worst) worst = v }
         if (worst > 10 && o.onHit) { let sk = "", sv = 0; for (const k of SURF) if (pen[k] > sv) { sv = pen[k]; sk = k; } o.onHit({ kind: f.species, id: f.id, t, worst, surf: sk, pose: P, beh: sim.behavior(f.id) }); }
@@ -69,7 +69,8 @@ export function measureClip(o: ClipOpts = {}): ClipReport[] {
   }
   return Object.entries(stats).map(([kind, st]) => {
     const a = st.all; let c = 0, p99 = 60; for (let i = 0; i <= 60; i++) { c += a.hist[i]; if (c >= 0.99 * a.frames) { p99 = i; break; } }
-    return { kind, fish: st.ids.size, frames: a.frames, any3: a.over3 / a.frames, any10: a.over10 / a.frames, max: +a.max.toFixed(1), p99,
+    const fa = (st as any).fin ?? { over: 0, max: 0, n: 1 };
+    return { kind, finOver10: fa.over / fa.n, finMax: +fa.max.toFixed(1), fish: st.ids.size, frames: a.frames, any3: a.over3 / a.frames, any10: a.over10 / a.frames, max: +a.max.toFixed(1), p99,
       byKind: Object.fromEntries(Object.entries(st.by).map(([k, b]) => [k, { share3: +(b.over3 / b.frames).toFixed(4), share10: +(b.over10 / b.frames).toFixed(4), max: +b.max.toFixed(1) }])) };
   });
 }

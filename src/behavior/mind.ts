@@ -27,6 +27,10 @@ export interface MindSpec {
   hold?: Partial<Record<Behavior, [number, number]>>;
   /** R248: spontaneous startles per fish per minute (something small spooks it; no tap needed); absent = none. */
   spookPerMin?: number;
+  /** R250: preferred height band as shares of the water height; pull 0..1 = how strongly places and open-water spots outside it are avoided; sweep = chance that an explore is a long traverse of the tank length at that height. */
+  depth?: { pref: [number, number]; pull: number; sweep?: number };
+  /** R250: caution near obstacles (1 = normal): scales look-ahead, clearance margin and the slow-down distance. */
+  avoid?: number;
   /** Grouping: loose (follow a neighbour), pair (a male and a female stay near each other), pile / knot (rest touching), none. `pull` = how much a resting neighbour attracts a rest spot, `radius` in body lengths, `leave` = chance a resting neighbour wakes when one leaves (knot: they leave one after another). */
   group: { kind: 'none' | 'loose' | 'pair' | 'pile' | 'knot'; pull: number; radius: number; leave?: number };
   /** Foraging: what it does at a patch (sift / pick / dig / graze) and how fast it eats it. */

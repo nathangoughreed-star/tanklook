@@ -62,7 +62,7 @@ export const sdBody = (parts: Part[], len: number, lx: number, ly: number, lz: n
 /** Radius of a sphere about the pose point that holds the whole body. */
 export const boundOf = (parts: Part[], len: number): number => { let r = 0; for (const p of parts) r = Math.max(r, Math.hypot(Math.abs(p.cx) + p.a, Math.abs(p.cy) + p.b, p.c)); return r * len; };
 
-export interface BodyPoint { l: V3; skin: number }
+export interface BodyPoint { l: V3; skin: number; /** true for a point of a fin (dorsal, anal, tail): its tips may brush hardscape, the body may not */ fin: boolean }
 const cache = new Map<string, BodyPoint[]>();
 /** Points through the whole volume (every part, each at depth layers across its width), on a grid of `step` mm; each with its depth under the skin. The measurement's truth set. */
 export function volumePoints(kind: string | undefined, len: number, step: number, coarse = false): BodyPoint[] {
@@ -74,7 +74,7 @@ export function volumePoints(kind: string | undefined, len: number, step: number
     for (let i = -nx; i <= nx; i++) for (let j = -ny; j <= ny; j++) for (const z of zs) {
       const l: V3 = [p.cx * len + (i / nx) * sx, p.cy * len + (j / ny) * sy, z];
       const d = sdBody(parts, len, l[0], l[1], l[2]);
-      if (d <= 0.01) out.push({ l, skin: skinDepth(parts, len, l[0], l[1], l[2]) });
+      if (d <= 0.01) out.push({ l, skin: skinDepth(parts, len, l[0], l[1], l[2]), fin: parts.indexOf(p) > 0 && sdPart(parts[0], len, l[0], l[1], l[2]) > 0 });
     }
   }
   cache.set(key, out); return out;
@@ -91,7 +91,7 @@ export function hullPoints(kind: string | undefined, len: number): V3[] {
   }
   const st = Math.max(10, Math.min(22, len * 0.16)), near2 = (0.5 * st) ** 2;
   for (const bp of volumePoints(kind, len, st, true)) { let dup = false; for (const q of out) { const dx = q[0] - bp.l[0], dy = q[1] - bp.l[1], dz = q[2] - bp.l[2]; if (dx * dx + dy * dy + dz * dz < near2) { dup = true; break; } } if (!dup) out.push(bp.l); } // the inside too (a rock that pokes into a fin plane between two rim points is still in the fish), skipping what the rim already covers
-  cache.set(key, out.map(l => ({ l, skin: 0 }))); return out;
+  cache.set(key, out.map(l => ({ l, skin: 0, fin: false }))); return out;
 }
 
 /** Closest approach of a straight segment (a limb of wood, radius r0..r1) to the body: the segment is taken into the body frame and each ellipsoid grown by the limb radius. Returns the

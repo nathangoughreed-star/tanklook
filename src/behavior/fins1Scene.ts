@@ -1,9 +1,9 @@
 // R239 FN1: review tank for the fin work, `?scene=fins1` (never saved; lazy, so nothing here is in the first-tank budget). A kribensis, an oscar, an angelfish, a neon school and a
-// betta near the front glass. Fin steps flip live: keys 1 = motion (step 1), 2 = thickness (step 2), 3 = ray lines (step 3), 0 = all old / all new; `&fins=NNN` sets the start (e.g.
+// betta near the front glass. Fin steps flip live: keys 4 = dorsal fold: auto (species default) / forced erect / forced folded (R254); 1 = motion (step 1), 2 = thickness (step 2), 3 = ray lines (step 3), 0 = all old / all new; `&fins=NNN` sets the start (e.g.
 // `&fins=000` = the old fins, `&fins=101` = motion + rays). A small label shows which are on.
 import { bareSetup, defaultScene } from '../scene/defaults';
 import { ensureUids } from '../scene/uid';
-import { SWIM } from '../render/swim';
+import { SWIM, FIN_FORCE } from '../render/swim';
 import type { Fish, Scene } from '../scene/types';
 import type { Viewer } from '../render/viewer';
 
@@ -31,15 +31,18 @@ export function fins1Controls(v: Viewer, flags: string) {
   const label = document.createElement('div');
   label.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:50;font:13px system-ui;background:rgba(0,0,0,.65);color:#fff;padding:6px 10px;border-radius:6px;pointer-events:none';
   document.body.append(label);
+  let df = 0; // 0 auto, 1 erect, 2 folded
   const apply = () => {
+    FIN_FORCE.dfold = df === 1 ? 0 : df === 2 ? 1 : undefined;
     SWIM.uFnMo.value = on[0] ? 1 : 0; SWIM.uFnRay.value = on[2] ? 1 : 0;
     for (const vp of (v as unknown as { vps: { scene?: { traverse(f: (o: { userData?: Record<string, unknown>; visible: boolean }) => void): void } }[] }).vps) vp.scene?.traverse(o => { if (o.userData?.finLayer) o.visible = on[1]; });
-    label.textContent = `fins:  1 motion ${on[0] ? 'ON' : 'off'}   2 thickness ${on[1] ? 'ON' : 'off'}   3 rays ${on[2] ? 'ON' : 'off'}   (0 = all old / all new)`;
+    label.textContent = `fins:  1 motion ${on[0] ? 'ON' : 'off'}   2 thickness ${on[1] ? 'ON' : 'off'}   3 rays ${on[2] ? 'ON' : 'off'}   (0 = all old / all new)   4 dorsal ${['auto', 'ERECT', 'FOLDED'][df]}`;
     (v as unknown as { dirty: boolean }).dirty = true;
   };
   addEventListener('keydown', e => {
     if (e.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.key === '1' || e.key === '2' || e.key === '3') on[+e.key - 1] = !on[+e.key - 1];
+    else if (e.key === '4') df = (df + 1) % 3;
     else if (e.key === '0') { const all = on.every(Boolean); on.fill(!all); } else return;
     apply();
   });

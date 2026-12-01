@@ -258,11 +258,9 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       const creep = a.spec.len * 0.006 + (a.swing > 0 ? a.spec.len * 0.03 : 0);
       a.x += Math.cos(a.yaw * D2R) * creep * dt; a.z += -Math.sin(a.yaw * D2R) * creep * dt;
       a.dip = lerp(a.dip, G.dig ? 0.19 : 0.16, dt * 6) // constant: no slow up-down bob (Nathan 2026-12-01);
-      a.whip = lerp(a.whip, 1, dt * 5);
-      // frame-rate proof: the phase advances at 9 Hz but at most 2.4 rad a frame, so a slow frame still swings the head to the other side instead of aliasing into a slow wobble
-      a.wph += Math.min(6.2832 * 9 * dt, 2.4);
-      const amp = (G.dig ? 0.17 : 0.14) * a.whip * (0.85 + 0.15 * Math.sin(a.t * 1.3 + a.ph * 2)), saw = Math.sin(a.wph);
-      a.bend = amp * saw; a.wx = -a.bend * a.spec.len * Math.sin(a.yaw * D2R); a.wz = -a.bend * a.spec.len * Math.cos(a.yaw * D2R);
+      a.whip = lerp(a.whip, (G.dig ? 1.2 : 1) * (0.85 + 0.15 * Math.sin(a.t * 1.3 + a.ph * 2)), dt * 5); // R254: the amplitude gain, ramped in
+      // R254: the head whip is the renderer's (pose.headWhip rad, headWhipHz): the nose swings, the rest of the body stays still, so no bend channel and no whole-fish offset here
+      a.bend = 0; a.wx = 0; a.wz = 0; a.wph = 0;
       if (G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
       a.y = lerp(a.y, groundY(a, bellyOff(a) + Math.min(a.dip, 0.2) * a.spec.len * 0.32), dt * 8);
       keepIn(a, false);
@@ -281,10 +279,16 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     a.act = actFor(G);
   }
 
+  const HEAD_WHIP = 0.7, HEAD_WHIP_HZ = 7; // R254: rad (the shader's nose swing scales it) and Hz: the whip is time-based in the shader, so frame rate cannot alias it
   function write(a: Agent, i: number) {
     const P = poses[i];
     a.yaw = ((a.yaw + 540) % 360) - 180;
     P.x = a.x + a.wx; P.y = a.y; P.z = a.z + a.wz; P.yaw = a.yaw; P.pitch = a.pitch; P.roll = a.roll;
+    const sifting = a.mode === 'rest' && a.goal.kind === 'sift';
+    P.thrust = a.goal.kind === 'bury' || a.dart > 0 ? 1 : 0; // R254: sift 0, the escape bury 1, getting about: the wave is und's
+    if (a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury') P.thrust = Math.min(1, a.und);
+    P.headWhip = sifting ? HEAD_WHIP * a.whip : 0; P.headWhipHz = HEAD_WHIP_HZ;
+    P.dorsalFold = a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury' ? undefined : 1; // R254: absolute override: folded while sifting, buried, escaping; absent (the species default) while it gets about
     P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = a.bend; P.beat = a.beat; P.und = a.und; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
     P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : a.mouth; // the mouth works while it sifts
     const e = a.ce; e.goal = undefined; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.kind !== 'sift';
