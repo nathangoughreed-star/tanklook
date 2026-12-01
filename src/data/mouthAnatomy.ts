@@ -15,7 +15,7 @@ export const FAMILY: Record<MouthAnatomy['family'], MouthFamily> = { terminal: {
 /** Oscar (Astronotus ocellatus), marked on oscarb.webp 2026-12-01 (see research/mg2-oscar-landmarks.png): a large terminal, slightly oblique mouth, thick lips, wide opercle. */
 export const MOUTH: Record<string, MouthAnatomy> = {
   oscar: { art: 'oscarb', W: 1024, H: 578, family: 'terminal', lipFront: [1020, 299], corner: [941, 348], hinge: [925, 372],
-    gillY: [225, 430], gillRear: [800, 752, 774, 834], gillHinge: [840, 862, 866, 868], gapeMaxDeg: 34 },
+    gillY: [225, 430], gillRear: [800, 760, 786, 838], gillHinge: [840, 862, 866, 868], gapeMaxDeg: 34 },
 };
 
 /** Packs one anatomy for the shader (render/mouth.ts uniforms uMoA, uMoJ, uMoR, uMoH, uMoY): 20 floats. */
