@@ -53,7 +53,7 @@ export function attachPlaces(viewer: Viewer, store: Store) {
       const vp = viewer.vps[store.scene.active] ?? viewer.vps[0];
       if (!vp?.scene || !vp.S || !vp.T) return;
       const k = worldKey({ S: vp.S, T: vp.T });
-      if (k !== key || !map) { key = k; const t0 = performance.now(); map = buildAffordance(vp.S, vp.T); legend(map); (window as unknown as { __bh?: unknown }).__bh = { map, ms: performance.now() - t0 }; vp.scene.getObjectByName(NAME)?.removeFromParent(); }
+      if (k !== key || !map) { key = k; const t0 = performance.now(); map = buildAffordance(vp.S, vp.T); legend(map); (window as unknown as { __bh?: unknown }).__bh = { map, ms: performance.now() - t0, vp }; vp.scene.getObjectByName(NAME)?.removeFromParent(); }
       if (!vp.scene.getObjectByName(NAME)) { vp.scene.add(placesGroup(map)); viewer.invalidate(); }
     } catch (e) { console.warn('bh places', e); }
   };
