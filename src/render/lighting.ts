@@ -10,6 +10,7 @@ import { ALGAE_GLSL, ALGAE_STEP, AU, setAlgaeUniforms } from './algae';
 import { WATER_FILTER_GLSL, waterHue } from './waterTint';
 import { FXU } from './fx';
 import { SWIM, SWIM_DECL, SWIM_VERT } from './swim';
+import { MOUTH_DECL, MOUTH_FRAG_CUT, MOUTH_FRAG_TINT } from './mouth'; // MG2
 import { CAUS_DARK, CAUS_MEAN, CAUS_PEAK, CAUS_OFF, causticTexture } from './caustics';
 import { clamp } from '../scene/physics';
 import type { ConditionSettings, LightSettings, Tank, WaterSettings } from '../scene/types';
@@ -603,7 +604,7 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
   if (this.userData.swim) { // swim in place (lane FX1, swim.ts): the card and the solid body of a fish that swims move as one; before vAqP reads the position
     Object.assign(shader.uniforms, SWIM);
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying float vFinR;\n' + SWIM_DECL).replace('#include <begin_vertex>', '#include <begin_vertex>\nvFinR = aFinH;\n' + SWIM_VERT);
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFinR; uniform float uFnRay;\n'); // R239 step 3: FIN_RAYS reads it
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFinR; uniform float uFnRay;\n' + MOUTH_DECL).replace('#include <logdepthbuf_fragment>', '#include <logdepthbuf_fragment>\n' + MOUTH_FRAG_CUT).replace('#include <color_fragment>', '#include <color_fragment>\n' + MOUTH_FRAG_TINT); // R239 step 3: FIN_RAYS reads it; MG2: the mouth and gill slits
   }
   // hardscape relief (lane HS): a solid's lighting reads aqNn, the normal bent by the grit height field (items.ts gritN)
   const relief = this.userData.solid && shader.fragmentShader.includes('gritK()');

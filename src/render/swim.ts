@@ -6,9 +6,10 @@
 // strength: 0 = the still pose, which is what picking, the selection box and exports see). Every fish part that must
 // move with the body shares this code: the card, the body, and the outline shell.
 import * as THREE from 'three';
+import { MOUTH_U, MOUTH_DECL, MOUTH_VERT, mouthDraw } from './mouth'; // MG2: articulated mouth, jaw and gill cover (mouth.ts)
 
 /** The shared swim uniform: x time in seconds, y strength (0 = still). The viewer sets it per frame. */
-export const SWIM = { uSwim: { value: new THREE.Vector2(0, 0) }, uCalm: { value: 1 }, uBreath: { value: 0 }, uBeatT: { value: -1 }, uBend: { value: 0 }, uUnd: { value: 0 }, uCurl: { value: 0 }, uSS: { value: 0 }, uDip: { value: 0 }, uFold: { value: 0 }, uFlare: { value: 0 }, uFnMo: { value: 1 }, uFnRay: { value: 1 }, uSwL: { value: 0 }, uSwO: { value: new THREE.Vector2(0, 0) } }; // uBeatT: this fish's own beat clock, s (roam.ts; quicker in a current), -1 = use the shared time // uCalm (FB1): this fish's tail-beat strength, set per draw by `hookCalm` (1 = the usual beat, near 0 = hovering, above 1 = a wriggle)
+export const SWIM = { ...MOUTH_U, uSwim: { value: new THREE.Vector2(0, 0) }, uCalm: { value: 1 }, uBreath: { value: 0 }, uBeatT: { value: -1 }, uBend: { value: 0 }, uUnd: { value: 0 }, uCurl: { value: 0 }, uSS: { value: 0 }, uDip: { value: 0 }, uFold: { value: 0 }, uFlare: { value: 0 }, uFnMo: { value: 1 }, uFnRay: { value: 1 }, uSwL: { value: 0 }, uSwO: { value: new THREE.Vector2(0, 0) } }; // uBeatT: this fish's own beat clock, s (roam.ts; quicker in a current), -1 = use the shared time // uCalm (FB1): this fish's tail-beat strength, set per draw by `hookCalm` (1 = the usual beat, near 0 = hovering, above 1 = a wriggle)
 /** The uniforms of the body shape (turn bend, whole-body wave, curl, S, head dip; this fish's length and world position for the wave's phase). */
 export const SWIM_RIG_UNI = 'uniform float uBend, uUnd, uCurl, uSS, uDip, uSwL, uFold; uniform vec2 uSwO;';
 /** R208 S3: the body shape as a lateral (z) and vertical (y) offset, in body lengths, at body position t (0 = nose .. 1 = tail). The body, the face layers, the hull AND the eyes, fins
@@ -23,13 +24,13 @@ export const SWIM_RIG_FN = `vec3 swimRig(float t) {
   dz += uBend * pow(max(t, 0.0), 1.7) * smoothstep(0.0, 0.25, t);
   return vec3(dz, -uDip * pow(max(1.0 - t, 0.0), 2.2), dx);
 }`;
-export const SWIM_DECL = 'attribute float aSwL; attribute float aFinH; attribute float aFinZ; attribute float aRig; uniform vec2 uSwim; uniform float uCalm, uBreath, uBeatT, uFlare, uFnMo; ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN; // uBreath (FB2): gill-cover / mouth pulse of a fish resting on the bottom, 0..1
+export const SWIM_DECL = 'attribute float aSwL; attribute float aFinH; attribute float aFinZ; attribute float aRig; uniform vec2 uSwim; uniform float uCalm, uBreath, uBeatT, uFlare, uFnMo; ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN + ' ' + MOUTH_DECL; // uBreath (FB2): gill-cover / mouth pulse of a fish resting on the bottom, 0..1
 
 /** Tail-beat peak (fraction of body length) at the tail tip; a head at rest, growing toward the tail. */
 export const SWIM_AMP = 0.055;
 
 /** Moves `transformed` (the vertex in local space); put it right after begin_vertex, before anything reads the position. */
-export const SWIM_VERT = `transformed.z += aFinZ * aSwL; // R239 step 2: the second layer of the dorsal / anal fin (fish3d cardFinLayer; 0 elsewhere)
+export const SWIM_VERT = `${MOUTH_VERT}transformed.z += aFinZ * aSwL; // R239 step 2: the second layer of the dorsal / anal fin (fish3d cardFinLayer; 0 elsewhere)
 if (uSwim.y > 0.0 && aSwL > 0.0) {
   float swLen = max(aSwL, length(modelMatrix[0].xyz));
   float swS = 1.0 - uv.x;
@@ -85,6 +86,6 @@ export function hookCalm(root: THREE.Object3D) {
       if (!c) { c = mat.clone(); c.onBeforeCompile = mat.onBeforeCompile; c.customProgramCacheKey = mat.customProgramCacheKey; c.userData = { ...mat.userData, perFish: true }; own.set(mat, c); } // a shallow copy: clone() JSON-copies userData and drops its functions (the fins' flex patch `pre`)
       mesh.material = c; mat = c;
     }
-    mesh.onBeforeRender = () => { SWIM.uCalm.value = (root.userData.calm as number | undefined) ?? 1; SWIM.uBreath.value = (root.userData.breath as number | undefined) ?? 0; SWIM.uBeatT.value = (root.userData.beatT as number | undefined) ?? -1; SWIM.uBend.value = (root.userData.bend as number | undefined) ?? 0; SWIM.uUnd.value = (root.userData.und as number | undefined) ?? 0; SWIM.uCurl.value = (root.userData.curl as number | undefined) ?? 0; SWIM.uSS.value = (root.userData.ss as number | undefined) ?? 0; SWIM.uDip.value = (root.userData.dip as number | undefined) ?? 0; SWIM.uFold.value = (root.userData.fold as number | undefined) ?? 0; SWIM.uFlare.value = (root.userData.flare as number | undefined) ?? 0; SWIM.uSwL.value = ((root.userData.roam ?? root.userData.cling) as { spec: { len: number } } | undefined)?.spec.len ?? 0; { const id = (((root.userData.roam ?? root.userData.cling) as { spec: { id: number } } | undefined)?.spec.id ?? 0); SWIM.uSwO.value.set(root.position.x + id * 137.3, root.position.z + id * 71.1); } (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
+    mesh.onBeforeRender = () => { mouthDraw(root.userData); SWIM.uCalm.value = (root.userData.calm as number | undefined) ?? 1; SWIM.uBreath.value = (root.userData.breath as number | undefined) ?? 0; SWIM.uBeatT.value = (root.userData.beatT as number | undefined) ?? -1; SWIM.uBend.value = (root.userData.bend as number | undefined) ?? 0; SWIM.uUnd.value = (root.userData.und as number | undefined) ?? 0; SWIM.uCurl.value = (root.userData.curl as number | undefined) ?? 0; SWIM.uSS.value = (root.userData.ss as number | undefined) ?? 0; SWIM.uDip.value = (root.userData.dip as number | undefined) ?? 0; SWIM.uFold.value = (root.userData.fold as number | undefined) ?? 0; SWIM.uFlare.value = (root.userData.flare as number | undefined) ?? 0; SWIM.uSwL.value = ((root.userData.roam ?? root.userData.cling) as { spec: { len: number } } | undefined)?.spec.len ?? 0; { const id = (((root.userData.roam ?? root.userData.cling) as { spec: { id: number } } | undefined)?.spec.id ?? 0); SWIM.uSwO.value.set(root.position.x + id * 137.3, root.position.z + id * 71.1); } (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
   });
 }

@@ -1,0 +1,64 @@
+// MG2 gate 1 (2026-12-01): articulated mouth, jaw and gill cover, ONE generic construction for every fish (brief: research/mg2-articulated-anatomy-brief.md).
+// Anatomy is DATA (src/data/mouthAnatomy.ts: landmarks marked on the sheet, family defaults, per-species numbers); this file is the generic function: a vertex part (jaw hinge, protrusion,
+// throat, opercular flap, all in the unit body frame) and a fragment part (the mouth slit and the gill slit are DISCARDED out of the skin and the lining is tinted), plus the five per-draw channels.
+// Channels (pose inputs, same style as `flare` / `headWhip`): userData.gape 0..1, .oper 0..1, .protr 0..1, .throat 0..1 (branchio, the betta beard, joins at gate 2). Species without
+// userData.moA (the packed anatomy) skip everything: the vertex branch is one uniform compare, the fragment test is one varying read.
+// Reversible on purpose: flag `?mouth=off` (or __mouthSet(false)) turns the whole layer off; closed mouth (all channels 0) takes no branch, so the fish is bit-identical to before.
+import * as THREE from 'three';
+
+export const MOUTH = { on: true };
+if (typeof location !== 'undefined') MOUTH.on = new URLSearchParams(location.search).get('mouth') !== 'off';
+if (typeof window !== 'undefined') (window as unknown as { __mouthSet?: (on: boolean) => void }).__mouthSet = on => { MOUTH.on = on; };
+
+const DBG = typeof location !== 'undefined' ? +(new URLSearchParams(location.search).get('mf') ?? 9) : 9;
+const v4 = () => ({ value: new THREE.Vector4() });
+/** uMoK = channels (gape, oper, protr, throat); uMoA = mouth line (x of the lip front, y there, slope); uMoJ = jaw hinge (x, y), max gape angle (rad), slit softness;
+ *  uMoR / uMoH = x of the gill cover's rear edge / front hinge at 4 heights; uMoY = (top y, bottom y, flare lift, slit softness). All in the unit body frame (nose x = +0.5, y up, z across). */
+export const MOUTH_U = { uMoK: v4(), uMoA: v4(), uMoJ: v4(), uMoR: v4(), uMoH: v4(), uMoY: v4() };
+
+export const MOUTH_DECL = DBG === -1 ? '' : `uniform vec4 uMoK, uMoA, uMoJ, uMoR, uMoH, uMoY; varying vec3 vMoR;
+float moSm(vec4 a, float f) { f = clamp(f, 0.0, 1.0) * 3.0; int i = int(min(floor(f), 2.0)); float t = f - float(i), p0 = a[max(i - 1, 0)], p1 = a[i], p2 = a[i + 1], p3 = a[min(i + 2, 3)]; // Catmull-Rom through the 4 samples: a curved edge, not a chevron
+  return 0.5 * (2.0 * p1 + (p2 - p0) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t * t + (3.0 * p1 - p0 - 3.0 * p2 + p3) * t * t * t); }`;
+
+/** Vertex: the lower jaw swings about its hinge (weight 1 below the mouth line, ahead of the hinge; softness uMoJ.w = about one ring of the loft, so no skin tears), the upper jaw slides
+ *  forward (protrusion), the throat swells, the gill cover lifts off the flank about its front hinge and its REAR EDGE steps away from the body behind it (that step is the slit). */
+export const MOUTH_VERT = DBG === -1 ? '' : `vMoR = aRig > 0.5 ? vec3(9.0) : transformed; // rigged parts (eyes, the lining meshes) are never cut
+if (aSwL > 0.0 && aRig < 0.5 && dot(uMoK, vec4(1.0)) > 0.0005) {
+  float mx = transformed.x, my = transformed.y, mz = transformed.z, mdd = uMoA.y + uMoA.z * (mx - uMoA.x) - my;
+  float mwd = smoothstep(-uMoJ.w, uMoJ.w, mdd), mwx = smoothstep(uMoJ.x, uMoJ.x + 0.035, mx), mw = mwd * mwx;
+  float ma = uMoK.x * uMoJ.z, mc = cos(ma), ms = sin(ma); vec2 mr = vec2(mx - uMoJ.x, my - uMoJ.y);
+  vec2 mj = vec2(mr.x * mc + mr.y * ms, -mr.x * ms + mr.y * mc) + uMoJ.xy;
+  transformed.xy = mix(transformed.xy, mj, mw);
+  transformed.x += uMoK.z * 0.02 * (1.0 - mwd) * mwx;
+  transformed.z *= 1.0 + uMoK.w * 0.12 * mwd * (1.0 - smoothstep(uMoJ.x - 0.03, uMoJ.x + 0.02, mx));
+  float mf = (uMoY.x - my) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mxh = moSm(uMoH, mf);
+  float mfl = smoothstep(-0.12, 0.0, mf) * (1.0 - smoothstep(1.0, 1.12, mf)) * smoothstep(mxe - uMoY.w, mxe + uMoY.w, mx);
+  transformed.z += clamp(mz * 120.0, -1.0, 1.0) * uMoK.y * uMoY.z * clamp((mxh - mx) / max(mxh - mxe, 0.01), 0.0, 1.0) * mfl;
+}
+`;
+
+/** Fragment, A (start of main): cut the mouth slit and the gill slit out of the skin. The slit is the strip of rest-pose skin on the mouth line whose half-width b grows with the gape
+ *  (so the lips part from a hairline), and the strip along the gill cover's rear edge. Rest position comes from the vertex stage (vMoR), so the cut follows the moving lips. */
+export const MOUTH_FRAG_CUT = DBG === -1 ? '' : DBG === 0 ? 'float moB = 0.0, moE = 9.0, moOr = 9.0;' : `float moB = 0.0, moE = 9.0, moOr = 9.0;
+if (dot(uMoK.xy, vec2(1.0)) > 0.0005) {
+  float mdd = uMoA.y + uMoA.z * (vMoR.x - uMoA.x) - vMoR.y, mwx = smoothstep(uMoJ.x, uMoJ.x + 0.035, vMoR.x);
+  moB = 0.75 * uMoJ.w * min(1.0, uMoK.x * 2.0); moE = abs(mdd);
+  if (mwx > 0.5 && moE < moB) discard;
+  float mf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mb = 0.5 * uMoY.w * min(1.0, uMoK.y * 1.5) * (0.1 + 0.9 * smoothstep(0.15, 0.75, mf));
+  moOr = vMoR.x - mxe; if (mf > -0.1 && mf < 1.1 && abs(moOr) < mb) discard;
+  if (mwx > 0.5 && moE < moB + 0.0045) moE = moE - moB; else moE = 9.0;
+  moOr = (mf > -0.1 && mf < 1.1) ? abs(moOr) - mb : 9.0;
+}
+`;
+/** Fragment, B (after the paint is read): the lips and the gill rim take the lining colour (dark pink), so the opening has an edge, not a cut. */
+export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `if (moE < 0.0045 || moOr < 0.0035) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.11, 0.1), 0.65 * (1.0 - min(min(moE, moOr) / 0.0045, 1.0)));
+`;
+
+/** Sets the six uniforms for this fish just before it draws (swim.ts hookCalm): the channels from userData, the packed anatomy (Float32Array(20): A, J, R, H, Y) or all zero. */
+const Z = new THREE.Vector4();
+export function mouthDraw(ud: Record<string, unknown>) {
+  const a = ud.moA as Float32Array | undefined, K = MOUTH_U.uMoK.value;
+  if (!a || !MOUTH.on) { K.copy(Z); return; }
+  K.set((ud.gape as number | undefined) ?? 0, (ud.oper as number | undefined) ?? 0, (ud.protr as number | undefined) ?? 0, (ud.throat as number | undefined) ?? 0);
+  MOUTH_U.uMoA.value.fromArray(a, 0); MOUTH_U.uMoJ.value.fromArray(a, 4); MOUTH_U.uMoR.value.fromArray(a, 8); MOUTH_U.uMoH.value.fromArray(a, 12); MOUTH_U.uMoY.value.fromArray(a, 16);
+}
