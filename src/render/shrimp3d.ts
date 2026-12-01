@@ -207,8 +207,12 @@ function armPoints(s: Shrimp3D, i: number) {
 function armGeometry(s: Shrimp3D, i: number, seg: 0 | 1) {
   const P = armPoints(s, i), r = 0.0034;
   if (seg === 0) return shade(jointed([P[0], P[1], P[2]], [r, r * 0.9, r * 0.75]));
-  const tip = new THREE.SphereGeometry(0.005, 8, 6).scale(1.5, 0.8, 0.8).translate(P[3].x + 0.004, P[3].y, P[3].z).deleteAttribute('uv').toNonIndexed();
-  return shade(mergeGeometries([jointed([P[2], P[3]], [r * 0.75, r * 0.6]), tip])!);
+  return shade(jointed([P[2], P[3]], [r * 0.75, r * 0.6]));
+}
+/** The pincer of feeding arm `i`: the tuft of pale bristles a Neocaridina / Caridina sweeps food with (drawn pale so each pick shows, 2026-11-30). */
+function pincerGeometry(s: Shrimp3D, i: number) {
+  const P = armPoints(s, i);
+  return new THREE.SphereGeometry(0.0062, 8, 6).scale(1.5, 0.85, 0.85).translate(P[3].x + 0.004, P[3].y, P[3].z).deleteAttribute('uv').toNonIndexed();
 }
 
 /** A crayfish's chelae (+ side): arm forward and out, a broad palm, two fingers closing at their tips; `patch` = only the colour patch on the palm's outer side. */
@@ -321,14 +325,16 @@ export function shrimpBody(art: string, w: number) {
   // elbow pivot, so render/crawl.ts can reach it down to the surface, pinch, and fold the pincer back up to the mouth (userData.cheli)
   const arms = s.claw ? [] : [0, 1].map(i => {
     const P = armPoints(s, i);
-    return { P, a: geo(`${art}:arm${i}a`, () => band(s, armGeometry(s, i, 0)).translate(-P[0].x, -P[0].y, -P[0].z)), b: geo(`${art}:arm${i}b`, () => band(s, armGeometry(s, i, 1)).translate(-P[2].x, -P[2].y, -P[2].z)) };
+    return { P, a: geo(`${art}:arm${i}a`, () => band(s, armGeometry(s, i, 0)).translate(-P[0].x, -P[0].y, -P[0].z)), b: geo(`${art}:arm${i}b`, () => band(s, armGeometry(s, i, 1)).translate(-P[2].x, -P[2].y, -P[2].z)), c: geo(`${art}:pincer${i}`, () => pincerGeometry(s, i).translate(-P[2].x, -P[2].y, -P[2].z)) };
   });
+  // the pincers' bristle tufts: pale and a little clear, so the picking reads even on a red cherry (its arms are body-red)
+  const tm = mat('pincer:' + art, () => new THREE.MeshBasicMaterial({ color: new THREE.Color(s.leg).lerp(new THREE.Color('#f6eee8'), 0.7), transparent: true, opacity: 0.9 }));
   for (const side of [1, -1]) {
     const o = new THREE.Mesh(s.claw ? legs : geo(art + ':legsR', () => band(s, legGeometry(s, 'rest'))), lm); o.scale.z = side; grp.add(o);
-    arms.forEach(({ P, a, b }, i) => {
+    arms.forEach(({ P, a, b, c }, i) => {
       const sh = new THREE.Group(), el = new THREE.Group();
       sh.position.set(P[0].x, P[0].y, side * P[0].z); sh.scale.z = side; sh.add(new THREE.Mesh(a, lm));
-      el.position.copy(P[2]).sub(P[0]); el.add(new THREE.Mesh(b, lm)); sh.add(el);
+      el.position.copy(P[2]).sub(P[0]); el.add(new THREE.Mesh(b, lm), new THREE.Mesh(c, tm)); sh.add(el);
       sh.userData.cheli = { side, i, elbow: el }; grp.add(sh);
     });
     const q = new THREE.Mesh(ants, am); q.scale.z = side; grp.add(q);
