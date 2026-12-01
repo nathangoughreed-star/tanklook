@@ -5,7 +5,7 @@ import data from './species.json';
 import type { MindSpec } from './mind';
 
 export interface BhSpecies {
-  zone: 'bottom' | 'water'; belly?: number; body?: 'tail' | 'und' | 'crawl'; speedBL: number; clock: ClockSpec; turn: [number, number]; rest: [number, number]; tilt: number; moveTilt: number;
+  zone: 'bottom' | 'water'; belly?: number; body?: 'tail' | 'und' | 'crawl'; /** S2: a startle clip (crawlClips.ts): Amano 'flip' (backward tail-flip), nerite 'pull' (into its shell) */ clip?: 'flip' | 'pull'; speedBL: number; clock: ClockSpec; turn: [number, number]; rest: [number, number]; tilt: number; moveTilt: number;
   places: [string, number, string][];
   mind: MindSpec;
 }
