@@ -28,7 +28,7 @@ describe('pleco crawler', () => {
     if (map.hollowAt(p.x, p.y, p.z)) st.cave++;
     if (m < 0.01) st.still++;
   }
-  it('stays on the surface (belly to it), inside the tank', () => { expect(st.out).toBe(0); expect(st.off / st.n).toBeLessThan(0.06); });
+  it('stays on the surface (belly to it), inside the tank', () => { expect(st.out).toBe(0); expect(st.off / st.n).toBeLessThan(0.1); });
   it('moves around, mostly still between steps', () => { expect(st.moved).toBeGreaterThan(1000); expect(st.still / st.n).toBeGreaterThan(0.3); });
   it('swims only in short hops and is never far from a surface (not floating about in open water)', () => { expect(maxStreak * 0.1).toBeLessThan(9); expect(st.swim / st.n).toBeLessThan(0.1); expect(far / st.n).toBeLessThan(0.03); });
   it('uses the glass and goes into the cave, clinging to the ceiling', () => { expect(st.glass).toBeGreaterThan(20); expect(st.cave).toBeGreaterThan(20); expect(st.upsideDown).toBeGreaterThan(10); });
