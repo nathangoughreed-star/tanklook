@@ -35,10 +35,12 @@ function quat(o: CrawlPose, a: V3, b: V3, c: V3) {
 }
 
 type Mode = 'crawl' | 'graze' | 'rest' | 'swim';
-interface Goal { p: V3; n: V3; kind: 'graze' | 'ceil' | 'glass'; place: Place | null; food: number; act: Behavior; rest: [number, number] | null }
+interface Goal { p: V3; n: V3; kind: 'graze' | 'ceil' | 'glass'; place: Place | null; food: number; act: Behavior; rest: [number, number] | null; /** S2c: a patch of biofilm on a broad leaf */ leaf?: boolean }
 interface Agent {
   spec: ClingSpec & { kind?: string }; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; mt: number; fast: number; trip: number; fails: number;
   p: V3; n: V3; f: V3; off: number; len: number;
+  /** S2c: it is on a plant leaf (held to the sampled leaf, not the hard surfaces) */ leafOn: boolean;
+  /** S2c: a snail's straight climb between the floor and a leaf (it never swims): where to */ climb: V3 | null;
   mode: Mode; goal: Goal; t: number; stuck: number; best: number; mouth: number; swimT: number;
   /** S5: the encounter script's directive this frame */
   dir: Directive | null; dirOn: boolean; dp: DispPlayer; flareOut: number;
@@ -77,18 +79,27 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     for (let y = q.p[1]; y < q.p[1] + 140; y += 2) if (map.hardDist(q.p[0], y, q.p[2]) <= 0.5) return { p: [q.p[0], y, q.p[2]], n: [0, -1, 0], kind: 'ceil', place: q, food: -1, act, rest };
     return { p: q.p, n: [0, 1, 0], kind: 'ceil', place: q, food: -1, act, rest };
   }
+  /** S2c: a snail only works a leaf it can climb to: low over the floor and within 15 body lengths. */
+  const leafOk = (a: Agent, f: { p: V3 }) => a.sp.clip !== 'pull' || (f.p[1] - env.floorAt(f.p[0], f.p[2]) < 130 && dist3(f.p, a.p) < a.len * 15);
+  /** S2c: lay the body on the leaf under it (the sampled sheet: the centre at its belly depth over the leaf, normal = the leaf's). False off the leaf. */
+  function leafStick(a: Agent, k = 1): boolean {
+    const s = map.leafAt(a.p[0], a.p[1], a.p[2], a.off * 2.5 + 12); if (!s) return false;
+    a.p[1] = lerp(a.p[1], s.y + a.off / Math.max(0.5, s.n[1]), 0.6 * k + 0.35); a.n = nlerp(a.n, s.n, 0.5 * k + 0.2);
+    const hn = dot(a.f, a.n); a.f = norm([a.f[0] - a.n[0] * hn, a.f[1] - a.n[1] * hn, a.f[2] - a.n[2] * hn]);
+    return true;
+  }
   /** The mind picks WHAT; this turns it into a surface to go to. */
   function pickGoal(a: Agent): Goal {
     const mm = a.sp.mind, here = (q: { p: V3 }) => dist3(q.p, a.p);
-    const grazes = map.food.filter(f => f.kind === 'graze' && f.amount > 0.25 && Math.hypot(f.p[0] - a.p[0], f.p[1] - a.p[1], f.p[2] - a.p[2]) > a.len * 0.6 && inRange(a, f.p));
+    const leafy = a.sp.leaf ?? 0, grazes = map.food.filter(f => (f.kind === 'graze' || (leafy > 0 && f.kind === 'leaf' && leafOk(a, f))) && f.amount > 0.25 && Math.hypot(f.p[0] - a.p[0], f.p[1] - a.p[1], f.p[2] - a.p[2]) > a.len * 0.6 && inRange(a, f.p));
     const caves = map.places.filter(q => q.tag === 'cave-in' && q.users < q.capacity && (q.owner == null || q.owner === a.spec.id)), glass = map.places.filter(q => q.tag === 'glass' && q.p[1] < 0.7 * waterTop && q.users < q.capacity && inRange(a, q.p));
     const b = a.mind.choose({ rest: caves.length || glass.length ? 1 : 0, forage: grazes.length ? 1 : 0, explore: grazes.length ? 1 : 0, hide: caves.length ? 1 : 0, home: a.home ? 1 : 0 });
     const near = <T extends { p: V3 }>(list: T[]): T => list[pickIndex(list.map(q => 1 / (1 + here(q) / 300)), a.rnd)];
     // what to graze: wood and rock a little more than glass, then the nearest patch of that kind (glass has far more patches, so a plain pick would live on the pane)
     const grazeGoal = (rest: [number, number] | null, act: Behavior): Goal => {
-      const kinds = (['wood', 'rock', 'glass'] as const).map(k => ({ k, list: grazes.filter(f => f.surf === k), w: k === 'wood' ? 3 : k === 'rock' ? 2.5 : 1.5 })).filter(q => q.list.length);
+      const kinds = (['wood', 'rock', 'glass', 'leaf'] as const).map(k => ({ k, list: grazes.filter(f => f.surf === k), w: k === 'wood' ? 3 : k === 'rock' ? 2.5 : k === 'leaf' ? leafy : 1.5 })).filter(q => q.list.length);
       let x = a.rnd() * kinds.reduce((s2, q) => s2 + q.w, 0), pick = kinds[kinds.length - 1]; for (const q of kinds) { if ((x -= q.w) <= 0) { pick = q; break; } }
-      const f = near(pick.list); return { p: f.p, n: f.n, kind: 'graze', place: null, food: f.id, act, rest };
+      const f = near(pick.list); return { p: f.p, n: f.n, kind: 'graze', place: null, food: f.id, act, rest, leaf: f.kind === 'leaf' };
     };
     if ((b === 'forage' || b === 'explore') && grazes.length) return b === 'forage' ? grazeGoal(mm.forage.time, 'forage') : grazeGoal([3, 8], 'explore');
     if ((b === 'home' || b === 'hide') && (a.home || caves.length)) { const q = a.home && (b === 'home' || a.rnd() < 0.7) ? a.home : near(caves); clm(q, a.spec.id); return ceilingOf(q, b, b === 'hide' ? mm.escape.freeze : null); }
@@ -105,7 +116,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
     const rnd = mulberry(seed * 4099 + spec.id * 8191), h = spec.home, ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: 0, beh: 'rest', resting: false, len: spec.len };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: null }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0, swimT: 0, mind: new Mind(sp.mind, rnd, 1), ce, home: null, mt: 0, fast: 0, trip: 0, fails: 0, dir: null, dirOn: false, dp: newPlayer(), flareOut: 0, cl: null, ret: 0, tilt: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), p: [h.x, h.y, h.z], n: norm(h.n), f: norm(h.h), off: spec.off, len: spec.len, mode: 'graze', goal: { p: [h.x, h.y, h.z], n: h.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: null }, t: 2 + 4 * rnd(), stuck: 0, best: 1e9, mouth: 0, swimT: 0, mind: new Mind(sp.mind, rnd, 1), ce, home: null, mt: 0, fast: 0, trip: 0, fails: 0, leafOn: false, climb: null, dir: null, dirOn: false, dp: newPlayer(), flareOut: 0, cl: null, ret: 0, tilt: 0 };
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
       const c = map.places.filter(q => q.tag === 'cave-in' && (q.owner == null || q.owner === spec.id)).sort((p2, q2) => dist3(p2.p, [h.x, h.y, h.z]) - dist3(q2.p, [h.x, h.y, h.z]))[0];
       if (c && map.claim(c, spec.id, true)) a.home = c;
@@ -128,6 +139,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   };
   /** Make the body lie in the tangent plane of the surface under it: project p onto the shell at `off`, keep the heading square to the normal. */
   function reattach(a: Agent, k = 1) {
+    if (a.leafOn) { if (leafStick(a, k)) return; a.leafOn = false; } // (off the edge of the leaf: back to the hard surfaces; walk() turns it round before it gets here)
     for (let it = 0; it < 3; it++) {
       const d = sd(a.p, tmp);
       if (d > 60) break;
@@ -146,8 +158,9 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const want = norm(t), cosA = dot(want, a.f);
     a.f = nlerp(a.f, want, Math.min(1, turn * dt));
     const hn = dot(a.f, a.n); a.f = norm([a.f[0] - a.n[0] * hn, a.f[1] - a.n[1] * hn, a.f[2] - a.n[2] * hn]);
-    const go = speed * Math.max(0, cosA) * dt;
+    const go = speed * Math.max(0, cosA) * dt, p0 = a.p;
     a.p = [a.p[0] + a.f[0] * Math.min(go, tl), a.p[1] + a.f[1] * Math.min(go, tl), a.p[2] + a.f[2] * Math.min(go, tl)];
+    if (a.leafOn && !map.leafAt(a.p[0], a.p[1], a.p[2], a.off * 2.5 + 12)) { a.p = p0; a.f = norm([-a.f[0], -a.f[1], -a.f[2]]); } // the leaf's edge: turn round
     reattach(a);
     return tl;
   }
@@ -175,7 +188,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
 
   /** Cannot reach where it wanted: stick to the nearest surface right here and graze a while, then choose afresh. */
   function giveUp(a: Agent) {
-    a.trip = 0; a.fails = 0; a.swimT = 0; a.best = 1e9; a.stuck = 0;
+    a.trip = 0; a.fails = 0; a.swimT = 0; a.best = 1e9; a.stuck = 0; a.climb = null; a.leafOn = false;
     for (let it = 0; it < 6; it++) { const d = sd(a.p, tmp); if (d > a.off * 1.2 || d < a.off * 0.8) { a.p = [a.p[0] + tmp[0] * (a.off - d) * 0.8, a.p[1] + tmp[1] * (a.off - d) * 0.8, a.p[2] + tmp[2] * (a.off - d) * 0.8]; } }
     sd(a.p, tmp); a.n = norm([tmp[0], tmp[1], tmp[2]]); reattach(a);
     a.goal = { p: [a.p[0], a.p[1], a.p[2]], n: a.n, kind: 'graze', place: null, food: -1, act: 'rest', rest: [4, 8] }; a.mode = 'graze'; a.t = 4 + 4 * a.rnd(); a.clock.still();
@@ -189,9 +202,9 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       const k = a.cl, x0 = k.b.x; k.u = playClip(k.b, dt, k.C, k.u, 0, a.len);
       const dx = k.b.x - x0, lift = (k.b.dip ?? 0) * a.len, dl = lift - k.lift; k.lift = lift;
       a.p = [a.p[0] + a.f[0] * dx + a.n[0] * dl, a.p[1] + a.f[1] * dx + a.n[1] * dl, a.p[2] + a.f[2] * dx + a.n[2] * dl];
-      const d = sd(a.p, tmp); if (d < a.off * 0.8 && k.lift < a.off) a.p = [a.p[0] + tmp[0] * (a.off * 0.8 - d), a.p[1] + tmp[1] * (a.off * 0.8 - d), a.p[2] + tmp[2] * (a.off * 0.8 - d)];
+      const d = a.leafOn ? 1e9 : sd(a.p, tmp); if (d < a.off * 0.8 && k.lift < a.off) a.p = [a.p[0] + tmp[0] * (a.off * 0.8 - d), a.p[1] + tmp[1] * (a.off * 0.8 - d), a.p[2] + tmp[2] * (a.off * 0.8 - d)];
       keepInside(a); a.tilt = k.b.pitch; if (a.sp.clip === 'pull') a.ret = k.b.curl ?? 0;
-      if (k.u >= 1) { a.cl = null; a.tilt = 0; for (let i = 0; i < 4; i++) reattach(a); if (sd(a.p, tmp) > a.off * 3) giveUp(a); }
+      if (k.u >= 1) { a.cl = null; a.tilt = 0; for (let i = 0; i < 4; i++) reattach(a); if (!a.leafOn && sd(a.p, tmp) > a.off * 3) giveUp(a); }
       return;
     }
     { const tg = a.sp.clip === 'pull' && a.mode === 'rest' && a.goal.act === 'hide' ? 1 : 0; a.ret = lerp(a.ret, tg, dt * (tg ? 6 : 1.2)); } // a closed nerite stays closed until the freeze is over, then opens slowly
@@ -216,7 +229,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (a.mode === 'graze') {
       // rasping at the surface: small steps, pausing with the mouth working, until the patch is eaten down or the time is up
       a.t -= dt; a.mouth = lerp(a.mouth, c.phase === 'pause' ? 1 : 0.5, dt * 6);
-      if (a.goal.food >= 0) map.graze(a.goal.food, dt, 0.06);
+      if (a.goal.food >= 0) map.graze(a.goal.food, dt, a.goal.leaf ? 0.02 : 0.06);
       if (c.phase === 'burst') { const ahead: V3 = [a.p[0] + a.f[0] * a.len * 0.3, a.p[1] + a.f[1] * a.len * 0.3, a.p[2] + a.f[2] * a.len * 0.3]; walk(a, ahead, a.len * 0.18, dt, 2); }
       if (a.t <= 0 || (a.goal.food >= 0 && map.food[a.goal.food].amount < 0.05)) { a.goal = pickGoal(a); a.mode = 'crawl'; a.best = 1e9; a.stuck = 0; }
       return;
@@ -225,10 +238,10 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       // let go: a straight run at the goal surface, kept clear of what is in between, then reattach
       a.mouth = lerp(a.mouth, 0, dt * 4);
       // a swim is a short hop, never a cruise: after a few seconds it settles on the nearest surface it can reach in a straight line
-      if ((a.swimT += dt) > 5) { a.swimT = 0; if (++a.fails >= 1) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); }
+      if ((a.swimT += dt) > (a.goal.leaf ? 14 : 5)) { a.swimT = 0; if (++a.fails >= 1) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); }
       const to: V3 = [a.goal.p[0] + a.goal.n[0] * a.off * 2, a.goal.p[1] + a.goal.n[1] * a.off * 2, a.goal.p[2] + a.goal.n[2] * a.off * 2];
       const d: V3 = [to[0] - a.p[0], to[1] - a.p[1], to[2] - a.p[2]], dist = Math.hypot(d[0], d[1], d[2]);
-      if (dist < a.len * 0.4) { a.p = to; a.swimT = 0; reattach(a); a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); return; }
+      if (dist < a.len * 0.4) { a.p = to; a.swimT = 0; if (a.goal.leaf) { a.leafOn = true; for (let i = 0; i < 4; i++) if (!leafStick(a)) { a.leafOn = false; break; } if (!a.leafOn) { giveUp(a); return; } } else reattach(a); a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); return; }
       const dir = norm([d[0], Math.max(-0.5 * dist, Math.min(0.5 * dist, d[1])), d[2]]), sp2 = (c.phase === 'pause' ? 0.15 : 0.35 + 0.65 * c.v) * a.len * 3.5;
       a.f = nlerp(a.f, dir, dt * 6);
       a.p = [a.p[0] + a.f[0] * sp2 * dt, a.p[1] + a.f[1] * sp2 * dt, a.p[2] + a.f[2] * sp2 * dt];
@@ -237,6 +250,28 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       keepInside(a);
       return;
     }
+    // S2c: leaves are not crawled to or from (they hang in the water): off a leaf, or on to one, it lets go and swims (a snail climbs, slowly, in the same straight line)
+    const onThat = a.leafOn && a.goal.leaf && dist3(a.p, a.goal.p) < a.len * 1.2;
+    if (sp.clip === 'pull') {
+      // a snail climbs the plant: down to the floor under its leaf, or up to the leaf patch, in a straight slow line (act stays 'crawl')
+      if (!a.climb) {
+        if (a.leafOn && !onThat) { a.climb = [a.p[0], env.floorAt(a.p[0], a.p[2]) + a.off, a.p[2]]; a.leafOn = false; }
+        else if (a.goal.leaf && !a.leafOn) a.climb = [a.goal.p[0] + a.goal.n[0] * a.off, a.goal.p[1] + a.goal.n[1] * a.off, a.goal.p[2] + a.goal.n[2] * a.off];
+      }
+      if (a.climb) {
+        const d: V3 = [a.climb[0] - a.p[0], a.climb[1] - a.p[1], a.climb[2] - a.p[2]], dist = Math.hypot(d[0], d[1], d[2]), step = sp.speedBL * a.len * a.clock.peak * (c.phase === 'pause' ? 0.2 : 0.6 + 0.4 * c.v) * dt;
+        a.mouth = lerp(a.mouth, 0.3, dt * 4);
+        if (dist < Math.max(step, a.len * 0.15)) {
+          a.p = [a.climb[0], a.climb[1], a.climb[2]]; a.climb = null;
+          if (a.goal.leaf) { a.leafOn = true; for (let i = 0; i < 4; i++) if (!leafStick(a)) { a.leafOn = false; break; } if (!a.leafOn) { giveUp(a); return; } a.n = nlerp(a.n, a.goal.n, 0.8); a.mode = 'graze'; a.t = 8 + 14 * a.rnd(); a.clock.still(); }
+          else { for (let i = 0; i < 4; i++) reattach(a); a.best = 1e9; a.stuck = 0; }
+          return;
+        }
+        a.p = [a.p[0] + d[0] / dist * step, a.p[1] + d[1] / dist * step, a.p[2] + d[2] / dist * step]; a.n = nlerp(a.n, [0, 1, 0], dt * 2);
+        const hn = dot(a.f, a.n); a.f = norm([a.f[0] - a.n[0] * hn, a.f[1] - a.n[1] * hn, a.f[2] - a.n[2] * hn]);
+        keepInside(a); return;
+      }
+    } else if ((a.leafOn && !a.goal.leaf) || (a.goal.leaf && !onThat)) { a.leafOn = false; a.mode = 'swim'; a.swimT = 0; a.trip = 0; a.best = 1e9; a.stuck = 0; return; }
     // a goal on another kind of surface (a cave ceiling from the pane) is not crawled to: after a few seconds of walking, let go and swim there
     if (a.trip > 10 && dot(a.n, a.goal.n) < 0.5 && dist3(a.p, a.goal.p) > a.len * 3) { if (a.sp.clip === 'pull') { giveUp(a); return; } a.mode = 'swim'; a.swimT = 0; a.trip = 0; a.best = 1e9; a.stuck = 0; return; } // a snail never lets go: it settles where it is
     // a trip that takes too long (a surface it cannot walk to, 6 inches away round a corner) is given up: pick another; twice in a row, cling to the nearest surface where it is

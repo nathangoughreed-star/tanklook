@@ -791,6 +791,7 @@
     "zone": "bottom",
     "body": "crawl",
     "speedBL": 1.4,
+    "leaf": 4,
     "clock": {
       "burst": [
         0.25,
@@ -867,6 +868,7 @@
     "body": "crawl",
     "clip": "flip",
     "speedBL": 0.7,
+    "leaf": 1.5,
     "clock": {
       "burst": [
         0.4,
@@ -943,6 +945,7 @@
     "body": "crawl",
     "clip": "pull",
     "speedBL": 0.3,
+    "leaf": 0.8,
     "clock": {
       "burst": [
         1.2,
