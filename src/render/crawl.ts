@@ -5,9 +5,12 @@ import * as THREE from 'three';
 import { swimFieldFor, type SwimWorld } from './swimWorld';
 import { makeCrawlSim, type CrawlPlane, type CrawlSim, type CrawlSpec } from '../scene/crawlSim';
 import type { SwimField, V3 } from '../scene/swimTypes';
+import { bhActive } from '../behavior/params';
+import { bhLib } from '../behavior/lazy';
+import type { CrawlSim as BhCrawlSim } from '../behavior/crawlSim';
 
 /** What build.ts leaves on a crawler's mesh. `plane` (glass): the card's own axes at spin 0; bounds and the water side are worked out here. */
-export interface CrawlData { spec: Omit<CrawlSpec, 'plane'> & { plane?: { u: V3; v: V3 } }; world: SwimWorld }
+export interface CrawlData { spec: Omit<CrawlSpec, 'plane'> & { plane?: { u: V3; v: V3 } }; world: SwimWorld; /** species id and sex (R208 S2: the behavior system picks Amano and nerite by it) */ sid?: string; sex?: 'f' }
 interface Home { p: THREE.Vector3; q: THREE.Quaternion; sp?: THREE.Vector3; ex: number; ey: number }
 const D2R = Math.PI / 180, _e = new THREE.Euler();
 interface Limb { m: THREE.Object3D; i: number; rx: number; ry: number }
@@ -17,6 +20,16 @@ function poseLimbs(root: THREE.Object3D, hind: number, fore: number) {
   let ls = limbsOf.get(root);
   if (!ls) { ls = []; root.traverse(o => { const l = o.userData.limb; if (l) ls!.push({ m: o, i: l.i, rx: l.rx, ry: l.ry }); }); limbsOf.set(root, ls); }
   for (const l of ls) { const a = l.i === 0 ? hind : fore, c = Math.cos(a), sn = Math.sin(a); l.m.rotation.z = a; l.m.position.set(l.rx - (l.rx * c - l.ry * sn), l.ry - (l.rx * sn + l.ry * c), 0); }
+}
+
+const snailOf = new WeakMap<THREE.Object3D, THREE.Group | null>();
+/** R208 S2: a nerite drawing foot, head and tentacles into its shell (0 out .. 1 in): the soft parts shrink toward the shell's seat. The shell (child 0) stays. */
+function retractSnail(root: THREE.Object3D, r: number) {
+  let b = snailOf.get(root);
+  if (b === undefined) { b = null; root.traverse(o => { if (!b && o.userData.pivot && o.children.length >= 5) b = o as THREE.Group; }); snailOf.set(root, b); }
+  if (!b) return;
+  const piv = b.userData.pivot as THREE.Vector3, sx = 1 - 0.78 * r, sy = 1 - 0.55 * r;
+  for (let i = 1; i < b.children.length; i++) { const c = b.children[i]; c.scale.set(sx, sy, sx); c.position.set(piv.x * (1 - sx), piv.y * (1 - sy) * 0.4, 0); c.updateMatrix(); }
 }
 
 const cheliOf = new WeakMap<THREE.Object3D, THREE.Object3D[]>();
@@ -61,12 +74,17 @@ function paneOf(field: SwimField, home: { x: number; y: number; z: number }, u: 
 
 export class Crawl {
   private sim: CrawlSim | null = null;
+  private bh: BhCrawlSim | null = null; // R208 S2: Amano and nerite on the behavior crawler (behind ?bh)
+  private bkey = '';
+  private bhIds = new Set<number>();
   private key = '';
   private homes = new WeakMap<THREE.Object3D, Home>();
   private moved = new Set<THREE.Object3D>();
   private seed = 4242;
   private t = 0;
-  reset() { this.sim?.reset(); this.seed++; this.key = ''; }
+  reset() { this.sim?.reset(); this.bh?.reset(); this.seed++; this.key = ''; this.bkey = ''; }
+  /** R208 S2: an alarm at a point (mm) startles the behavior crawlers. */
+  startle(x: number, y: number, z: number, r?: number) { this.bh?.startle(x, y, z, r); }
   private ft = 0;
   private fed = new Set<THREE.Object3D>();
   /** Shrimp perched where they do not crawl (on hardscape, under an overhang): they stay put but keep picking (userData.feeder from build.ts). */
@@ -78,6 +96,36 @@ export class Crawl {
   update(meshes: THREE.Object3D[], dt: number, on: boolean, paused: boolean) {
     if (!on || !meshes.length) { this.home(); return; }
     const world = (meshes[0].userData.crawl as CrawlData).world, { field, key: wk } = swimFieldFor(world);
+    const L = bhActive() ? bhLib() : null; // null while the behavior chunk loads: they keep the old sim for those frames
+    const isBh = (m: THREE.Object3D) => { const d = m.userData.crawl as CrawlData; return !!L && !d.spec.plane && !!d.sid && L.CRAWLERS.includes(d.sid) && d.spec.kind !== 'crab'; };
+    const mine = L ? meshes.filter(isBh) : [], old = L ? meshes.filter(m => !isBh(m)) : meshes;
+    if (!mine.length) { if (this.bh) { this.bh = null; this.bkey = ''; this.bhIds.clear(); } } else {
+      for (const m of mine) this.homeOf(m);
+      const bk = mine.map(m => { const s = (m.userData.crawl as CrawlData).spec; return `${s.id}|${s.len}|${s.rest}|${s.home.x},${s.home.y},${s.home.z},${s.home.yaw}`; }).join(';') + '#' + wk;
+      if (bk !== this.bkey || !this.bh) {
+        const U = new THREE.Vector3(0, 1, 0), X = new THREE.Vector3(1, 0, 0);
+        const specs = mine.map(m => {
+          const d = m.userData.crawl as CrawlData, h = this.homes.get(m)!, n = U.clone().applyQuaternion(h.q), hd = X.clone().applyQuaternion(h.q);
+          return { id: d.spec.id, kind: d.sid, sex: d.sex, len: d.spec.len, off: Math.max(3, d.spec.rest), creep: 0, dart: 0, dartEvery: 0, still: 0, rect: true,
+            home: { surf: 'floor' as const, x: h.p.x, y: h.p.y, z: h.p.z, n: [n.x, n.y, n.z] as V3, h: [hd.x, hd.y, hd.z] as V3 } };
+        });
+        this.bh = L!.makeCrawlerSim(specs, L!.buildAffordance(world.S, world.T), this.seed, L!.sharedColony(world.S)); this.bkey = bk; this.bhIds = new Set(specs.map(q => q.id));
+      }
+      if (!paused && dt > 0) this.bh!.step(Math.min(dt, 0.2));
+      for (const m of mine) {
+        const d = m.userData.crawl as CrawlData, p = this.bh!.pose(d.spec.id); if (!p) continue;
+        m.position.set(p.x, p.y, p.z); m.quaternion.set(p.qx, p.qy, p.qz, p.qw);
+        if (d.spec.kind === 'shrimp') { const a = this.bh!.act(d.spec.id); workClaws(m, a.startsWith('graze') || a.startsWith('rest') ? 1 : 0.15, this.t, d.spec.id); }
+        else if (d.spec.kind === 'snail') retractSnail(m, p.retract);
+        m.updateMatrix(); m.updateMatrixWorld(true);
+        const sh = m.userData.shadow as THREE.Object3D | undefined, h = this.homes.get(m)!;
+        if (sh && h.sp) { sh.position.set(h.sp.x + p.x - h.p.x, h.sp.y, h.sp.z + p.z - h.p.z); sh.updateMatrixWorld(true); }
+        this.moved.add(m);
+      }
+      this.t += !paused && dt > 0 ? Math.min(dt, 0.2) : 0;
+    }
+    if (!old.length) return;
+    meshes = old;
     const key = meshes.map(m => { const s = (m.userData.crawl as CrawlData).spec; return `${s.id}|${s.len}|${s.kind}|${s.speed}|${s.rest}|${s.plane ? 'p' : ''}|${s.home.x},${s.home.y},${s.home.z},${s.home.yaw}`; }).join(';') + '#' + wk;
     if (key !== this.key || !this.sim) {
       const specs: CrawlSpec[] = [];
@@ -91,8 +139,7 @@ export class Crawl {
     if (!paused && dt > 0) { this.sim.step(Math.min(dt, 0.2)); this.t += Math.min(dt, 0.2); }
     for (const m of meshes) {
       const d = m.userData.crawl as CrawlData, p = this.sim.pose(d.spec.id); if (!p) continue;
-      let h = this.homes.get(m);
-      if (!h) { _e.setFromQuaternion(m.quaternion, 'YXZ'); h = { p: m.position.clone(), q: m.quaternion.clone(), sp: (m.userData.shadow as THREE.Object3D | undefined)?.position.clone(), ex: _e.x, ey: _e.y }; this.homes.set(m, h); }
+      const h = this.homeOf(m);
       m.position.set(p.x, p.y, p.z);
       if (d.spec.plane) m.quaternion.setFromEuler(_e.set(h.ex, h.ey, p.yaw * D2R, 'YXZ')); // spin about the pane normal
       else m.quaternion.setFromEuler(_e.set(p.roll * D2R, p.yaw * D2R, p.pitch * D2R, 'YXZ'));
@@ -104,9 +151,15 @@ export class Crawl {
       this.moved.add(m);
     }
   }
+  private homeOf(m: THREE.Object3D): Home {
+    let h = this.homes.get(m);
+    if (!h) { _e.setFromQuaternion(m.quaternion, 'YXZ'); h = { p: m.position.clone(), q: m.quaternion.clone(), sp: (m.userData.shadow as THREE.Object3D | undefined)?.position.clone(), ex: _e.x, ey: _e.y }; this.homes.set(m, h); }
+    return h;
+  }
   private home() {
     for (const m of this.moved) {
       const h = this.homes.get(m); if (!h) continue;
+      if ((m.userData.crawl as CrawlData).spec.kind === 'snail') retractSnail(m, 0);
       if ((m.userData.crawl as CrawlData).spec.kind === 'frog') poseLimbs(m, 0, 0); else if ((m.userData.crawl as CrawlData).spec.kind === 'shrimp') workClaws(m, 0, 0, 0);
       m.position.copy(h.p); m.quaternion.copy(h.q); m.updateMatrix(); m.updateMatrixWorld(true);
       const sh = m.userData.shadow as THREE.Object3D | undefined; if (sh && h.sp) { sh.position.copy(h.sp); sh.updateMatrixWorld(true); }
