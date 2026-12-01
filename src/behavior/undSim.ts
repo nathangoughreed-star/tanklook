@@ -241,10 +241,10 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       a.x += Math.cos(a.yaw * D2R) * creep * dt; a.z += -Math.sin(a.yaw * D2R) * creep * dt;
       a.dip = lerp(a.dip, G.dig ? 0.19 : 0.16, dt * 6) // constant: no slow up-down bob (Nathan 2026-12-01);
       a.whip = lerp(a.whip, 1, dt * 5);
-      // frame-rate proof: the phase advances at 9 Hz but at most 2.4 rad a frame, so a slow frame still swings the head to the other side instead of aliasing into a slow wobble
-      a.wph += Math.min(6.2832 * 9 * dt, 2.4);
+      // frame-rate proof: the phase advances at 7 Hz but at most 1.6 rad a frame, so a slow frame still swings the head to the other side instead of aliasing into a slow wobble
+      a.wph += Math.min(6.2832 * 7 * dt, 1.6); // R251: 7 Hz (was 9): at most 1.6 rad a frame, so 30 fps still draws a clean side-to-side, not a flicker
       const amp = (G.dig ? 0.17 : 0.14) * a.whip * (0.85 + 0.15 * Math.sin(a.t * 1.3 + a.ph * 2)), saw = Math.sin(a.wph);
-      a.bend = amp * saw; a.wx = -a.bend * a.spec.len * Math.sin(a.yaw * D2R); a.wz = -a.bend * a.spec.len * Math.cos(a.yaw * D2R);
+      a.bend = amp * saw; a.wx = -0.8 * a.bend * a.spec.len * Math.sin(a.yaw * D2R); a.wz = -0.8 * a.bend * a.spec.len * Math.cos(a.yaw * D2R); // R251: 0.8, not 1: the whole body shifts 20 % less per stroke (the tail then moves a little instead of the body shaking; a head-weighted bend channel (FN1) would do it properly)
       if (G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
       a.y = lerp(a.y, groundY(a, bellyOff(a) + Math.min(a.dip, 0.2) * a.spec.len * 0.32), dt * 8);
       keepIn(a, false);
@@ -282,8 +282,8 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     behavior: id => { const i = byId.get(id); return i == null ? '' : agents[i].goal.act + (agents[i].mode === 'go' ? '>' : ''); },
     startle(x, y, z, r = 380) {
       for (const a of agents) {
-        const d = Math.hypot(a.x - x, a.y - y, a.z - z);
-        if (d <= r && a.rnd() < 1 - 0.6 * a.mind.p.boldness * (d / r)) { react(a, x, y, z, true); this.events.startles++; }
+        const d = Math.hypot(a.x - x, a.y - y, a.z - z), st = a.sp.startle, rr = r * st.radius; // R244: gait startle sensitivity
+        if (d <= rr && a.rnd() < st.chance * (1 - 0.6 * a.mind.p.boldness * (d / rr))) { react(a, x, y, z, true); this.events.startles++; }
       }
     },
     setEvents() { /* no random events: the mind decides */ },
