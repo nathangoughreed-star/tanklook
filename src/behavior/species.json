@@ -736,7 +736,7 @@
     "mind": {
       "w": {
         "rest": 0.25,
-        "forage": 0.02,
+        "forage": 0,
         "explore": 1.6,
         "follow": 0.1,
         "hide": 0.15
