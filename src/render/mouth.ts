@@ -25,6 +25,9 @@ float moSm(vec4 a, float f) { f = clamp(f, 0.0, 1.0) * 3.0; int i = int(min(floo
 export const MOUTH_VERT = DBG === -1 ? '' : `vMoR = aRig > 0.5 ? vec3(9.0) : transformed; // rigged parts (eyes, the lining meshes) are never cut
 if ((aRig > 0.55 && aRig < 0.65 && uMoK.x < 0.04) || (aRig > 0.65 && aRig < 0.75 && uMoK.y < 0.04)) transformed = vec3(0.0); // MG3: the linings exist only while the opening does (closed = today's fish, nothing under the skin shows)
 if (aRig > 0.55 && aRig < 0.65) { float mls = 0.4 + 0.45 * smoothstep(0.04, 0.9, uMoK.x), mly = uMoA.y + 0.35 * (uMoJ.y - uMoA.y); transformed.y = mly + (transformed.y - mly) * mls; transformed.z *= mls; } // the mouth lining grows with the gape
+if (uMoK.x < 0.04 && aRig > 0.75 && aRig < 0.95) transformed = vec3(0.0); // teeth: only while the mouth is open
+else if (aRig > 0.75 && aRig < 0.85) { float mta = uMoK.x * uMoJ.z, mtc = cos(mta), mts = sin(mta); vec2 mtr = transformed.xy - uMoJ.xy; transformed.xy = vec2(mtr.x * mtc + mtr.y * mts, -mtr.x * mts + mtr.y * mtc) + uMoJ.xy; } // the lower row swings with the jaw
+else if (aRig > 0.85 && aRig < 0.95) transformed.x += uMoK.z * 0.02; // the upper row slides with the protrusion
 if (aSwL > 0.0 && aRig < 0.5 && dot(uMoK, vec4(1.0)) > 0.0005) {
   float mx = transformed.x, my = transformed.y, mz = transformed.z, mdd = uMoA.y + (uMoA.z + uMoA.w * (mx - uMoA.x)) * (mx - uMoA.x) - my;
   float mwd = smoothstep(-uMoJ.w, uMoJ.w, mdd), mwx = smoothstep(uMoJ.x, uMoJ.x + 0.035, mx), mw = mwd * mwx;
@@ -44,7 +47,9 @@ if (aSwL > 0.0 && aRig < 0.5 && dot(uMoK, vec4(1.0)) > 0.0005) {
 export const MOUTH_FRAG_CUT = DBG === -1 ? '' : DBG === 0 ? 'float moB = 0.0, moE = 9.0, moOr = 9.0;' : `float moB = 0.0, moE = 9.0, moOr = 9.0;
 if (dot(uMoK.xy, vec2(1.0)) > 0.0005) {
   float mdd = uMoA.y + (uMoA.z + uMoA.w * (vMoR.x - uMoA.x)) * (vMoR.x - uMoA.x) - vMoR.y, mwx = smoothstep(uMoJ.x, uMoJ.x + 0.035, vMoR.x);
-  moB = uMoJ.w * (0.25 + 0.8 * smoothstep(0.05, 0.6, uMoK.x)) * min(1.0, uMoK.x * 6.0); moE = abs(mdd);
+  float mfx = (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x), msx = (mfx - 0.5) / 0.62, mzz = vMoR.z / 0.058, msx2 = msx * msx, mzz2 = mzz * mzz * smoothstep(0.62, 0.9, mfx); // the sides narrow the hole only at the front (the O seen head-on), not along the flank
+  moB = uMoJ.w * (0.25 + 0.8 * smoothstep(0.05, 0.6, uMoK.x)) * min(1.0, uMoK.x * 6.0) * sqrt(max(1.0 - msx2 * msx2, 0.0)) * sqrt(max(1.0 - mzz2 * mzz2, 0.0)); // an oval hole: round at the front and the sides (seen head-on it is the O of the photos), pointed at the corner
+  moE = abs(mdd);
   if (mwx > 0.5 && moE < moB) discard;
   float mf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mb = 0.8 * uMoY.w * min(1.0, uMoK.y * 1.5) * smoothstep(0.3, 0.85, mf) * (1.0 - smoothstep(0.95, 1.05, mf));
   moOr = vMoR.x - mxe + 0.35 * mb; if (mb > 0.0004 && abs(moOr) < mb) discard; // a crescent: widest low on the cover, pointed at both ends, a little behind the rest edge
