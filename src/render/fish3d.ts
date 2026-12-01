@@ -717,7 +717,7 @@ const BELLIES: Record<string, BellyPaint> = {
 
 function bellyPlate(art: string, p: Plan, bend: number) {
   // a build-B look (`otob`, `bristlenoseb`) keeps its species' belly: clingers show it on the glass (Nathan 2026-11-27)
-  const paint = BELLIES[art] ?? BELLIES[art.replace(/[bc]$/, '')]; if (!paint) return null;
+  const img = p.bellyImage, paint: BellyPaint | undefined = img ? (ctx, _px, _t, s) => { const hh = img.height * s / img.width; ctx.drawImage(img, 0, ctx.canvas.height / 2 - hh / 2, s, hh); } : (BELLIES[art] ?? BELLIES[art.replace(/[bc]$/, '')]); if (!paint) return null;
   const key = `belly|${art}|${bend}|${fish3d.fade}`;
   let g = geoCache.get(key);
   const ring = sections(p), Z = Math.max(...Array.from({ length: 41 }, (_, i) => ring(p.pedU + (1 - p.pedU) * i / 40).t)) * 1.02;
@@ -987,7 +987,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
     for (const m of gillMeshes(art, p, b, mat)) grp.add(m);
   }
   if (p.bristles) {
-    const mat = fishMat('tent:' + art, () => new THREE.MeshBasicMaterial({ color: new THREE.Color(p.shade[1]).lerp(new THREE.Color(p.shade[2]), 0.3).multiplyScalar(0.95) }));
+    const mat = fishMat('tent:' + art, () => new THREE.MeshBasicMaterial({ color: p.barbelC ? new THREE.Color(p.barbelC) : new THREE.Color(p.shade[1]).lerp(new THREE.Color(p.shade[2]), 0.3).multiplyScalar(0.95) }));
     for (const m of tentacleMeshes(art, p, b, mat)) grp.add(m);
   }
   if (p.keel) {
