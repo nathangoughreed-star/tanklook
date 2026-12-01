@@ -12,13 +12,20 @@ import type { GrowFeed, Item, TankSetup } from './types';
 
 interface Row { conf: string; src: string; url: string }
 export const PATCH_STEMS = data.stems as unknown as Record<string, Row & { perSqIn: number }>;
+export const PATCH_TIME = data.timeline as unknown as Record<string, { start: number; wexp: number; conf: string; src: string; daughters?: number; daughtersSrc?: string }>;
 export const PATCH_FLOAT = data.floaters as unknown as Record<string, Row & { mat: number }>;
 
-/** Tank-tier scale on the established density, against a CO2 + ferts tank (1.0). GUESS: the square root of the species'
- *  growth-rate ratio at that feeding (GROW_RATE), so a fast grower in a low-tech tank (rate 2 against 5) tops out at
- *  0.63 of the CO2 patch and a slow one (1 against 1.5) at 0.82. Light and CO2 limit the standing biomass, not just the
- *  speed, but no source gives the ratio; the fit state (PG1) is not wired in. */
-export const tierScale = (variant: string, feed: GrowFeed) => { const sp = speedOf(variant); return Math.sqrt(GROW_RATE[feed][sp] / GROW_RATE.co2[sp]); };
+/** How much the tank's feeding changes the END density of an established patch (0 = none, 1 = the full guess below).
+ *  PD1 research (2026-11-30, Nathan: "whatever is more realistic based on our research"): no source separates a low-tech
+ *  patch's final density from its speed (McFarland, Barko & Smart 1991: vallisneria shoot density FELL as biomass rose; the
+ *  CO2 effect is on growth and allocation; hobbyist accounts say low-tech fills slowly, not thinner), so the end density is
+ *  the same in every tank and feeding only sets the speed (GROW_RATE, already in the growth timeline). The knob stays so a
+ *  sourced factor can be dropped in. Notes: research/plant-patch-density.md. */
+export const DENSITY_TIER_EFFECT = 0;
+/** Tank-tier scale on the established density, against a CO2 + ferts tank (1.0): at full effect the square root of the
+ *  species' growth-rate ratio at that feeding (a fast grower in low-tech 0.63, a slow one 0.82), a GUESS; now scaled by
+ *  DENSITY_TIER_EFFECT, so 1.0 until a source says otherwise. The fit state (PG1) is not wired in. */
+export const tierScale = (variant: string, feed: GrowFeed) => { const sp = speedOf(variant), full = Math.sqrt(GROW_RATE[feed][sp] / GROW_RATE.co2[sp]); return 1 - DENSITY_TIER_EFFECT * (1 - full); };
 
 const areaSqIn = (spreadMm: number) => Math.PI * (spreadMm / 25.4 / 2) ** 2;
 
@@ -35,4 +42,22 @@ export function densLimit(it: Item, s: TankSetup): number | undefined {
   const row = PATCH_FLOAT[it.variant]; if (!row) return undefined;
   if (it.densMax != null) return Math.min(300, Math.max(100, Math.round(it.densMax)));
   return Math.max(100, Math.round(row.mat * tierScale(it.variant, s.grow.feed) * 100 / 5) * 5);
+}
+
+/** R235 (Nathan 2026-11-30, "B"): a patch the user placed (own spread or count) below its limit fills in toward it AND
+ *  widens as it reproduces. `fill` = stems or crowns by growth 1, `reach` = the circle (mm) they spread over. The patch
+ *  widens by the square root of how far under its limit it is planted (at most 2.5x), then holds the established density
+ *  over that wider circle. undefined = nothing to grow into (no limit for the species, or the look is the species' own). */
+export function patchTarget(it: Item, s: TankSetup): { fill: number; reach: number; start: number; wexp: number } | undefined {
+  if (it.spread == null && it.stems == null) return undefined;
+  if (!PATCH_STEMS[it.variant]) return undefined;
+  const auto = clumpAuto(it.variant as PlantType, it.seed, it.size), n0 = it.stems ?? auto.stems, sp = it.spread ?? auto.spread;
+  const lim0 = stemLimit(it, s, sp); if (lim0 == null) return undefined;
+  const R = Math.max(1, lim0 / Math.max(1, n0)), reach = Math.round(sp * Math.min(2.5, Math.sqrt(R)));
+  let fill = Math.max(n0, stemLimit(it, s, reach) ?? n0), wide = reach;
+  // crypts / balansae spread by few daughters per mother: at most (1 + daughters) x the planted count (a user's own limit wins)
+  const dau = PATCH_TIME[it.variant]?.daughters;
+  if (dau != null && it.stemsMax == null && fill > n0 * (1 + dau)) { fill = n0 * (1 + dau); wide = Math.min(reach, Math.round(sp * Math.sqrt(1 + dau))); }
+  const tl = PATCH_TIME[it.variant];
+  return { fill, reach: wide, start: tl?.start ?? 0, wexp: tl?.wexp ?? 1 };
 }
