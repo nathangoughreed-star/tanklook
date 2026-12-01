@@ -11,6 +11,7 @@ export interface BhSpecies {
   places: [string, number, string][];
   mind: MindSpec;
   /** R244 */ gait: GaitName;
+  /** R254: dorsal fold pose.dorsalFold = clamp(base + scale * what the fish is doing); default {base 0, scale 1} (a species the renderer folds by default keeps its own default under this) */ dorsalFold?: { base?: number; scale?: number };
   /** R244: startle sensitivity (the gait's, with the species file's overrides): radius share, chance multiplier, dart seconds, dart turn multiplier */
   startle: Gait['startle'];
 }
