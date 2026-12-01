@@ -114,14 +114,14 @@ const LEAFY = new Set(['anubias', 'buce', 'crypt', 'sword', 'ozelot']);
 const LEAF_FLAT = 0.82, LEAF_CELL = 22, LEAF_MIN_AREA = 700, LEAF_MAX = 4;
 /** The flat patches of a plant's own leaves, in the plant's frame (mm): the art's leaf sheets are built (plantGeometry, the same call the renderer makes, without the lying-over at the
  *  water), every near-level triangle is binned into 22 mm cells, and the cells with a fish's worth of leaf (700 mm2 and up) are the perches, biggest first. Memoised per plant build. */
-const LEAF_MEMO = new Map<string, { p: V3; area: number }[]>();
-function leafPatches(it: Item, h: number): { p: V3; area: number }[] {
+const LEAF_MEMO = new Map<string, { p: V3; area: number; n: V3 }[]>();
+function leafPatches(it: Item, h: number): { p: V3; area: number; n: V3 }[] {
   const key = `${it.variant}|${it.seed}|${h}|${it.size}|${it.spread ?? ''}|${it.stems ?? ''}|${it.dens ?? ''}|${it.growth ?? ''}`, hit = LEAF_MEMO.get(key);
   if (hit) return hit;
-  let out: { p: V3; area: number }[] = [];
+  let out: { p: V3; area: number; n: V3 }[] = [];
   try {
     const type = it.variant as PlantType, g0 = growthOf(type, it.size), geo = plantGeometry(type, it.seed, h, { spread: it.spread, stems: it.stems, dens: it.dens }, it.growth ?? g0, it.growth != null, it.size);
-    const pos = geo.attributes.position, idx = geo.index, n = idx ? idx.count : pos.count, cells = new Map<string, { a: number; x: number; y: number; z: number }>();
+    const pos = geo.attributes.position, idx = geo.index, n = idx ? idx.count : pos.count, tris: number[][] = [], cells = new Map<string, { a: number; x: number; y: number; z: number; nx: number; ny: number; nz: number }>();
     const v = (i: number): V3 => [pos.getX(i), pos.getY(i), pos.getZ(i)];
     for (let t = 0; t < n; t += 3) {
       const A = v(idx ? idx.getX(t) : t), B = v(idx ? idx.getX(t + 1) : t + 1), C = v(idx ? idx.getX(t + 2) : t + 2);
@@ -130,10 +130,18 @@ function leafPatches(it: Item, h: number): { p: V3; area: number }[] {
       if (len < 1e-6 || Math.abs(ny) / len < LEAF_FLAT) continue;
       const area = len / 2, cx = (A[0] + B[0] + C[0]) / 3, cy = (A[1] + B[1] + C[1]) / 3, cz = (A[2] + B[2] + C[2]) / 3;
       if (cy < 18) continue; // (the stalks and the sand)
-      const k = `${Math.floor(cx / LEAF_CELL)},${Math.floor(cy / LEAF_CELL)},${Math.floor(cz / LEAF_CELL)}`, c = cells.get(k) ?? cells.set(k, { a: 0, x: 0, y: 0, z: 0 }).get(k)!;
+      const k = `${Math.floor(cx / LEAF_CELL)},${Math.floor(cy / LEAF_CELL)},${Math.floor(cz / LEAF_CELL)}`, c = cells.get(k) ?? cells.set(k, { a: 0, x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0 }).get(k)!, sg = ny < 0 ? -1 : 1; // (R240: the sheet's own tilt, area weighted, up side out)
+      tris.push([cx, cy, cz, sg * nx / len, sg * ny / len, sg * nz / len, area]);
+      c.nx += sg * nx / len * area; c.ny += sg * ny / len * area; c.nz += sg * nz / len * area;
       c.a += area; c.x += cx * area; c.y += cy * area; c.z += cz * area;
     }
-    out = [...cells.values()].filter(c => c.a >= LEAF_MIN_AREA).sort((a, b) => b.a - a.a).map(c => ({ p: [c.x / c.a, c.y / c.a, c.z / c.a] as V3, area: c.a }));
+    out = [...cells.values()].filter(c => c.a >= LEAF_MIN_AREA).sort((a, b) => b.a - a.a).map(c => { const l = Math.hypot(c.nx, c.ny, c.nz) || 1; return { p: [c.x / c.a, c.y / c.a, c.z / c.a] as V3, area: c.a, n: [c.nx / l, c.ny / l, c.nz / l] as V3 }; });
+    // R240: the tilt a fish's whole body meets: the sheet's triangles within 32 mm of the patch and within 9 mm of its plane (the same leaf, not the one above or below), area weighted
+    for (const q of out.slice(0, 40)) {
+      let wx = 0, wy = 0, wz = 0;
+      for (const t of tris) { const dx = t[0] - q.p[0], dy = t[1] - q.p[1], dz = t[2] - q.p[2]; if (dx * dx + dy * dy + dz * dz > 1024 || Math.abs(dx * q.n[0] + dy * q.n[1] + dz * q.n[2]) > 9) continue; wx += t[3] * t[6]; wy += t[4] * t[6]; wz += t[5] * t[6]; }
+      const l = Math.hypot(wx, wy, wz); if (l > 1e-6 && wy / l > 0.7) q.n = [wx / l, wy / l, wz / l];
+    }
   } catch { out = []; }
   LEAF_MEMO.set(key, out);
   return out;
@@ -459,7 +467,7 @@ export function buildAffordance(S: TankSetup, T: Tank, opts: { seed?: number; ti
       const p: V3 = [lf.it.x + q.p[0] * lf.c + q.p[2] * lf.s, lf.base + q.p[1], -(lf.it.depth + q.p[0] * lf.s - q.p[2] * lf.c)];
       if (p[1] > field.waterTop - 40 || hardDist(p[0], p[1], p[2]) < 20 || leafTaken.some(o => Math.hypot(o[0] - p[0], o[1] - p[1], o[2] - p[2]) < 45)) continue;
       leafTaken.push(p); kept++;
-      add('perch', p, [0, 1, 0], 0.3, 1, lf.it.id);
+      add('perch', p, [q.n[0] * lf.c + q.n[2] * lf.s, q.n[1], -(q.n[0] * lf.s - q.n[2] * lf.c)], 0.3, 1, lf.it.id); // (the leaf's own tilt, in world axes)
     }
   }
 
