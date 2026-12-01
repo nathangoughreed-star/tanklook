@@ -29,7 +29,8 @@ export function addMouthParts(grp: THREE.Group, a: MouthAnatomy, src: THREE.Mesh
   if (grp.userData.moParts) return; grp.userData.moParts = true;
   const X = (px: number) => px / a.W - 0.5, Y = (py: number) => (a.H / 2 - py) / a.W;
   const one = (key: string, cx: number, cy: number, rx: number, ry: number, rz: number, rig: number, mat: THREE.MeshBasicMaterial, colours: boolean) => {
-    let g = shared.get(key); if (!g) { g = new THREE.SphereGeometry(1, 20, 12); g.scale(rx, ry, rz); g.translate(cx, cy, 0); g.setAttribute('aRig', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(rig), 1)); if (colours) liningColours(g, cx, rx, ry); g.userData.keep = true; shared.set(key, g); }
+    let g = shared.get(key); if (!g) { g = new THREE.SphereGeometry(1, 20, 12); if (colours) { const q = g.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i), m = 1 / Math.max(Math.abs(x), Math.abs(y), Math.abs(z), 1e-6), k = 1 + 0.3 * (m - 1); q.setXYZ(i, x * k, y * k, z * k); } } g.scale(rx, ry, rz); // the mouth lining is a rounded box, not a ball: it fills the corners of the hole (no black slivers)
+    g.translate(cx, cy, 0); g.setAttribute('aRig', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(rig), 1)); if (colours) liningColours(g, cx, rx, ry); g.userData.keep = true; shared.set(key, g); }
     mat.userData.swim = true; mat.userData.fish = true; mat.userData.moLining = true;
     const mesh = new THREE.Mesh(g, mat);
     mesh.onBeforeRender = src.onBeforeRender; mesh.frustumCulled = false; grp.add(mesh); return mesh;

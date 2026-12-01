@@ -46,7 +46,7 @@ if (dot(uMoK.xy, vec2(1.0)) > 0.0005) {
   float mdd = uMoA.y + (uMoA.z + uMoA.w * (vMoR.x - uMoA.x)) * (vMoR.x - uMoA.x) - vMoR.y, mwx = smoothstep(uMoJ.x, uMoJ.x + 0.035, vMoR.x);
   moB = uMoJ.w * (0.25 + 0.8 * smoothstep(0.05, 0.6, uMoK.x)) * min(1.0, uMoK.x * 6.0); moE = abs(mdd);
   if (mwx > 0.5 && moE < moB) discard;
-  float mf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mb = 0.5 * uMoY.w * min(1.0, uMoK.y * 1.5) * smoothstep(0.3, 0.85, mf) * (1.0 - smoothstep(0.95, 1.05, mf));
+  float mf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mb = 0.8 * uMoY.w * min(1.0, uMoK.y * 1.5) * smoothstep(0.3, 0.85, mf) * (1.0 - smoothstep(0.95, 1.05, mf));
   moOr = vMoR.x - mxe + 0.35 * mb; if (mb > 0.0004 && abs(moOr) < mb) discard; // a crescent: widest low on the cover, pointed at both ends, a little behind the rest edge
   if (mwx > 0.5 && moE < moB + 0.0045) moE = moE - moB; else moE = 9.0;
   moOr = mb > 0.0004 ? abs(moOr) - mb : 9.0;
