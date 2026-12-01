@@ -163,7 +163,54 @@ outright. Body plans like these don't loft from silhouettes (see "Why not build 
 - **Lesson:** match the *median* spacing, not the minimum gap. Dart throwing leaves the median about 15% above its
   minimum, so the gap is set to 2.27 to land at 2.37 (the lab prints the spacing in the side label).
 
+## Per body plan: what is data, what is sheet-built (IV1, 2026-12-01)
+Nathan 2026-12-01: "when we add new ones we dont have a reliable way to model things like hermit crabs and such."
+Rule of thumb: **if one equation draws the animal at every angle, it is data (a generator + a spec). If the animal is an
+irregular jointed or colonial thing, a generator draws the skeleton and the sheet supplies the measurements and patterns.**
+Photos are never optional: two or more per look, URLs in the spec comment (the gate test checks for them).
+| Body plan | Examples | Geometry | From the sheet / photos | Status |
+|---|---|---|---|---|
+| Coiled shell on a foot | nerite, mystery, ramshorn, trumpet, trochus, turbo, nassarius, cerith, astrea | **Data**: `SHELL3D[kind]` log spiral (turns, grow, drop, ap, sq, shear, cords), `SNAILS[art]` 3 shell colours + foot + mark | H/W, apical angle, whorl count, stripe count, colours from photos | live (4 FW rebuilt 12-01), marine on the to-do list |
+| Hermit crab + shell swap | blue-leg, scarlet reef, Halloween, land hermits | **Same shell generator** (`shellMesh(key, s, look, lift=0)` already exists, aperture opens forward, shell stands on the ground) + a **crab body builder** (soft curled abdomen inside the shell, 2 claws, 2 walking legs each side visible, 2 hidden, eyestalks, antennae). The swap = the same crab body, a different `Shell3D` | crab: sheet (scarlet hermit t1 exists: legs red, eyestalks yellow, smooth glossy). Shell: pick from the snail kinds (turbo, trochus, nassarius) | **not built**: needs the crab body builder (next lane) |
+| True crab | emerald, Sally Lightfoot, fiddler, pom-pom | **Sheet-built skeleton**: carapace outline (dorsal sheet) lofted flat, 10 appendages as tapered tube chains (as `shrimp3d.ts` legs), claws red in the segmentation map | R207 crab template: dorsal, dorsal without legs, side, front + map, ventral. Carapace H/W, leg segment lengths, colours | sheet exists (emerald); builder not built |
+| Caridean shrimp | cherry, Amano, peppermint, skunk, ghost, bamboo | **Data + generator**: `SHRIMP3D[art]` in `shrimp3d.ts` (carapace share, segment bend, leg reach, antennae, `band`, marks on the segment rims) | measured ratios, line pattern | live (cherry/Amano), peppermint lab only |
+| Urchin | tuxedo, pincushion, pencil | **Data**: ellipsoid test (H/W near 0.8-1.0, NOT flat) + spines scattered on its surface (count, length, colour by zone, dart-thrown as the zoanthid polyps) | zone map colours (needs the t2 sheet; t1 colours were wrong) | not built |
+| Starfish / brittle star | chocolate chip, linckia, brittle | **Data**: N arms (5), arm profile curve (radius vs distance), disc radius, tube-foot underside; colour map from the top sheet row | arm length / disc ratio, spot pattern | not built |
+| Anemone / corals / polyps | BTA, zoanthids, mushrooms, GSP | **Data**: column + disc + tentacle fringe (`zoaPolyp` in coral3d.ts); colony packing by dart throwing | ring map, spacing, tentacle count | zoanthid hybrid built (lab) |
+| Tube worms | feather duster, Christmas tree | **Data**: tube (cylinder, colour) + N radioles in two spiral crowns (length, banding) | crown radius vs tube, band colours | not built |
+Shared rule: a generator gets a new optional field only when no existing species changes (the snail rebuild added
+`stripes` / `stripeW`, defaulting to the old behaviour).
+
+## Per-animal checklist (copy into the lane's reply; every box needs evidence)
+1. Two or more real photos (Commons first), one side-on, plus one top or front if it exists; URLs in the spec comment.
+2. Written look: shape, 3 colours with hex sampled from the photos (lift to the bright side), diagnostic mark, sculpture, how it sits (on glass / sand / rock).
+3. Pick the body plan row above. Numbers by script or sheet: ratios, counts, spacing.
+4. Spec entered (optional fields only). `npx vitest run test/invert-gate.test.ts` passes (cites photos, colours dark-to-light, numbers in range).
+5. Lab strips: `node scripts/invert-lab/shot.mjs <outDir> <art>`. Put them beside the photos: BEFORE | AFTER | photos (`research/screens/invert-c/snails-before-after.jpg` is the template).
+6. Orientation check (the usual failure): spire/head direction, the aperture or body exit at the shell's lower front, nothing floating off the foot, shell not buried.
+7. Tank-distance check: the diagnostic mark reads at tank size (stripes count, bands, flames).
+8. Size budget: `node scripts/size-budget.mjs` (specs are a few hundred bytes; new builders go in lazy chunks).
+9. Nathan's verdict; every correction becomes a row in the log.
+
+## Snail rebuild (IV1, 2026-12-01): what was wrong and what changed
+Method followed: Commons photos (2-3 per species, listed in `src/art/snails.ts`), written look, spec retuned, lab strips beside
+the photos (`research/screens/invert-c/snails-before-after.jpg`). Before/after lab strips were rendered with
+`scripts/invert-lab/shot.mjs`; the live app uses the same generator.
+| Snail | What was wrong (vs the photos) | Change |
+|---|---|---|
+| Zebra nerite | olive/khaki, not gold and black; 14 fat wedge stripes pinwheeling from a visible apex swirl (photos: ~25-30 thin even stripes on a smooth glossy dome, spire a tiny rear nub); foot a wide thin saucer wider than the shell | gold #c0902a / black #120e08; `stripes: 64` of width 0.4 (new field); `grow` 12 and the apex tipped to the rear-left so the coil reads as a dome; foot narrowed (0.5) and lowered |
+| Mystery (golden) | brown-gold with no growth lines, grey foot, shell too flat, tentacles tiny | bright butter-gold #dcae34 with growth lines, cream-tan foot, rounder body whorl (grow 3.6, ap 0.82/1.0), long tentacles (0.17), plumper foot |
+| Red ramshorn | dull maroon, heavy radial ribs, aperture flap at the REAR (the coil sense was backwards for a head to the right), narrow shell | glossy orange-brown over a red body; coil mirrored (`axis` +z) and `open` set to the lower rear tangent so the body leaves the shell at its lower front; whorl section 0.5 x 0.72 (a thick disc, as photos 1-3) |
+| Trumpet | grey-brown with zigzag lines, 12 whorls too thin, a slab at the aperture | cream-tan #c0a070 with red-brown dashes (`stripes: 0` skips the lines, 3x the dots), 7.5 whorls, aperture plane 35 deg. A small cavity artefact at the lip remains (generator cap): invisible at tank size, open item |
+Lessons: (1) in this generator the aperture sits where the coil's tangent equals `open`; a planispiral shell's aperture side follows
+from `axis`, so mirror `axis` before changing `open`; (2) stripes are painted along the coil, so a fast-growing nerite puts
+most of its stripes on the last turn: count stripes for the whole coil, not for the visible face; (3) colours from photos lifted to the
+bright side, never olive-drab.
+Open: marine snails (turbo, nassarius, cerith, astrea, fighting conch) still the old eyeballed specs; hermit crab body builder;
+sole texture per species.
+
 ## Correction log (Nathan's corrections, newest last)
 | Date | Model | Correction | Fix |
 |---|---|---|---|
 | 2026-11-28 | method | "Yes, hybrid": sheet + generator, not generator alone | steps 3-4 now take numbers from the sheet; colours checked against the photos |
+| 2026-12-01 | snails (IV1) | Nathan: snails look wrong; need a reliable method for hermit crabs and others | body-plan table, per-animal checklist, gate test `test/invert-gate.test.ts`, four FW snails rebuilt from photos |
