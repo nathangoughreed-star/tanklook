@@ -62,6 +62,8 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   };
   const tmp: V3 = [0, 1, 0]; let clockT = 0, fixOn = true;
   const snail = (a: Agent) => a.sp.clip === 'pull';
+  /** R258: a species with a real walking speed in inches per minute (snails, Amano): slow steps, long pauses; a startle bolt (a.fast) still runs at body-length speed */
+  const slow = (a: Agent) => !!(a.sp as BhSpecies & { inPerMin?: number }).inPerMin;
   /** R245: crawl speed in mm/s. Snails use real speeds stored in inches per minute (species.json inPerMin, research/behavior/nerite.md); the rest scale with body length. */
   const crawlV = (a: Agent) => { const ipm = (a.sp as BhSpecies & { inPerMin?: number }).inPerMin; return ipm ? ipm * 25.4 / 60 : a.sp.speedBL * a.len; };
 
@@ -185,11 +187,16 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     { const lo = [0, -1e9, env.min[2]], hi = [env.max[0], 1e9, 0]; for (let ax = 0; ax < 3; ax += 2) { const sx = m[ax] + a.mv[ax], cx = a.p[ax] + a.mv[ax]; if (sx < lo[ax]) a.mv[ax] += lo[ax] - sx; else if (sx > hi[ax]) a.mv[ax] += hi[ax] - sx; const c2 = a.p[ax] + a.mv[ax]; if (c2 < lo[ax] + a.off * 0.5) a.mv[ax] += lo[ax] + a.off * 0.5 - c2; else if (c2 > hi[ax] - a.off * 0.5) a.mv[ax] += hi[ax] - a.off * 0.5 - c2; void cx; } }
     a.mgap = sd([m[0] + a.mv[0], m[1] + a.mv[1], m[2] + a.mv[2]], tmp);
   }
+  const shown = new WeakMap<Agent, V3>();
   function write(a: Agent, i: number, dt = 0.03) {
     mouthPitch(a, dt);
     const P = poses[i], z = cross(a.f, a.n), th = (a.tilt - a.mp) * Math.PI / 180, ct = Math.cos(th), st = Math.sin(th); // S2: nose-up tilt of a flipping shrimp, about the body's side axis
     const x: V3 = a.tilt || a.mp ? [a.f[0] * ct + a.n[0] * st, a.f[1] * ct + a.n[1] * st, a.f[2] * ct + a.n[2] * st] : a.f, y: V3 = a.tilt || a.mp ? [a.n[0] * ct - a.f[0] * st, a.n[1] * ct - a.f[1] * st, a.n[2] * ct - a.f[2] * st] : a.n;
-    P.x = a.p[0] + a.mv[0]; P.y = a.p[1] + a.mv[1]; P.z = a.p[2] + a.mv[2]; quat(P, x, y, norm(z)); P.retract = a.ret; P.curl = a.cl ? (a.cl.b.curl ?? 0) : 0; P.breath = a.mouth; P.disp = a.dir ? a.dir.disp : 0; P.flare = a.flareOut;
+    // the shown position is low-passed (about 50 ms, a 2 mm lag at a crawl): the mouth closed loop, the glass clamp and the surface re-attach otherwise trade millimetre steps
+    // frame to frame on a curved surface (a 1-8 mm 30 Hz buzz; R251 zigzag test with R240 together)
+    const tx = a.p[0] + a.mv[0], ty = a.p[1] + a.mv[1], tz = a.p[2] + a.mv[2], sh = shown.get(a) ?? (shown.set(a, [tx, ty, tz]), shown.get(a)!), ks = Math.min(1, dt * 20);
+    if (Math.hypot(tx - sh[0], ty - sh[1], tz - sh[2]) > 0.3 * a.len) { sh[0] = tx; sh[1] = ty; sh[2] = tz; } else { sh[0] += (tx - sh[0]) * ks; sh[1] += (ty - sh[1]) * ks; sh[2] += (tz - sh[2]) * ks; }
+    P.x = sh[0]; P.y = sh[1]; P.z = sh[2]; quat(P, x, y, norm(z)); P.retract = a.ret; P.curl = a.cl ? (a.cl.b.curl ?? 0) : 0; P.breath = a.mouth; P.disp = a.dir ? a.dir.disp : 0; P.flare = a.flareOut;
   }
   agents.forEach((a, i) => write(a, i));
 
@@ -253,7 +260,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       // rasping at the surface: small steps, pausing with the mouth working, until the patch is eaten down or the time is up
       a.t -= dt; a.mouth = lerp(a.mouth, c.phase === 'pause' ? 1 : 0.5, dt * 6);
       if (a.goal.food >= 0) map.graze(a.goal.food, dt, 0.06);
-      if (c.phase === 'burst') { const ahead: V3 = [a.p[0] + a.f[0] * a.len * 0.3, a.p[1] + a.f[1] * a.len * 0.3, a.p[2] + a.f[2] * a.len * 0.3]; walk(a, ahead, snail(a) ? crawlV(a) * 0.6 : a.len * 0.18, dt, 2); }
+      if (c.phase === 'burst') { const ahead: V3 = [a.p[0] + a.f[0] * a.len * 0.3, a.p[1] + a.f[1] * a.len * 0.3, a.p[2] + a.f[2] * a.len * 0.3]; walk(a, ahead, slow(a) ? crawlV(a) * 0.6 : a.len * 0.18, dt, 2); }
       if (a.t <= 0 || (a.goal.food >= 0 && map.food[a.goal.food].amount < 0.05)) { a.goal = pickGoal(a); a.mode = 'crawl'; a.best = 1e9; a.stuck = 0; }
       return;
     }
@@ -280,19 +287,19 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     // a goal on another kind of surface (a cave ceiling from the pane) is not crawled to: after a few seconds of walking, let go and swim there
     if (a.trip > 10 && dot(a.n, a.goal.n) < 0.5 && dist3(a.p, a.goal.p) > a.len * 3) { if (a.sp.clip === 'pull') { giveUp(a); return; } a.mode = 'swim'; a.swimT = 0; a.trip = 0; a.best = 1e9; a.stuck = 0; return; } // a snail never lets go: it settles where it is
     // a trip that takes too long (a surface it cannot walk to, 6 inches away round a corner) is given up: pick another; twice in a row, cling to the nearest surface where it is
-    if ((a.trip += dt) > (a.sp.clip === 'pull' ? 70 : 15)) { a.trip = 0; if (++a.fails >= 2) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); a.best = 1e9; a.stuck = 0; }
+    if ((a.trip += dt) > (a.sp.clip === 'pull' ? 70 : slow(a) ? 240 : 15)) { a.trip = 0; if (++a.fails >= 2) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); a.best = 1e9; a.stuck = 0; }
     // crawl to the goal in steps: a burst slides, a pause grazes
     a.mouth = lerp(a.mouth, c.phase === 'pause' ? 0.8 : 0.2, dt * 6);
     // a grazing fish aims its MOUTH at the patch, not its body centre: the centre stops half a body length short, so the snout tip is on the surface point
-    const gz = a.goal.kind === 'graze', to: V3 = gz ? [a.goal.p[0] - a.f[0] * a.len * 0.45, a.goal.p[1] - a.f[1] * a.len * 0.45, a.goal.p[2] - a.f[2] * a.len * 0.45] : a.goal.p, left = walk(a, to, (c.phase === 'burst' || a.fast > 0) ? crawlV(a) * a.clock.peak * (a.fast > 0 ? 3 : 1) : 0, dt, a.fast > 0 ? 4 : 2.2);
+    const gz = a.goal.kind === 'graze', to: V3 = gz ? [a.goal.p[0] - a.f[0] * a.len * 0.45, a.goal.p[1] - a.f[1] * a.len * 0.45, a.goal.p[2] - a.f[2] * a.len * 0.45] : a.goal.p, left = walk(a, to, (c.phase === 'burst' || a.fast > 0) ? (a.fast > 0 && !snail(a) && slow(a) ? sp.speedBL * a.len : crawlV(a) * (a.fast > 0 ? 3 : 1)) * a.clock.peak : 0, dt, a.fast > 0 ? 4 : 2.2);
     if (left < a.len * (gz ? 0.2 : 0.35)) {
       a.trip = 0; a.fails = 0; const G = a.goal, resting = G.act === 'rest' || G.act === 'home' || G.act === 'hide';
       a.mode = (G.kind === 'ceil' || G.kind === 'glass') && resting ? 'rest' : 'graze'; a.fast = 0;
       const rr = G.rest ?? (a.mode === 'rest' ? (snail(a) ? [60, 240] : [20, 70]) as [number, number] : sp.mind.forage.time);
       a.t = rr[0] + (rr[1] - rr[0]) * a.rnd(); a.clock.still(); return;
     }
-    if (left < a.best - 6) { a.best = left; a.stuck = 0; } else if ((a.stuck += dt) > 5) { if (a.sp.clip === 'pull') { giveUp(a); return; } a.mode = 'swim'; a.swimT = 0; a.stuck = 0; a.best = 1e9; }
-    if (left > a.len * 6 && c.phase === 'pause' && !snail(a)) a.clock.kick(); // a snail does not hurry: it waits out its pause
+    if (left < a.best - 6) { a.best = left; a.stuck = 0; } else if ((a.stuck += slow(a) && c.phase === 'pause' ? 0 : dt) > (slow(a) ? 12 : 5)) { if (a.sp.clip === 'pull') { giveUp(a); return; } a.mode = 'swim'; a.swimT = 0; a.stuck = 0; a.best = 1e9; }
+    if (left > a.len * 6 && c.phase === 'pause' && !slow(a)) a.clock.kick(); // a snail does not hurry: it waits out its pause
   }
 
   return {

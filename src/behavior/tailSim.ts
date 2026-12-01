@@ -13,6 +13,7 @@ import type { Directive } from './displays';
 import { POSTURE, GRAB_DIP, GRAB_PITCH, newBite, sampleBite, biteDur, type Bite } from './peckClip';
 import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips';
 import { BH_SPECIES, type BhSpecies } from './species';
+import { easeSpeed, speedPeak } from './speed';
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
 
 type RestKind = 'belly' | 'perch' | 'hover';
@@ -22,12 +23,16 @@ const angDiff = (a: number, b: number) => ((b - a + 540) % 360) - 180;
 
 interface Goal { p: V3; n: V3; kind: RestKind; face: number | null; place: Place | null; act: Behavior; /** forage action at the spot */ fkind: 'sift' | 'pick' | null; food: number; follow: number | null; rest: [number, number] | null; look: number; /** R250: a traversal waypoint (no hold, no settle) */ sweep?: boolean }
 /** R244 debug: every fright (a react that got past the 1.5 s guard) by species and cause, so the sim can say how often a species startles and why. Tests reset it. */
+/** R244b debug: fin flicks started by hovering hoverers (all fish together). */
+export const flickLog = { n: 0 };
 export const frightLog = { tap: {} as Record<string, number>, spread: {} as Record<string, number> };
 /** R251 debug: how often a fish near an obstacle reverses its wanted turn (sign flip of the heading error, both sides over 25 degrees) per near-obstacle second. Tests reset it. */
 export const jitterLog = { nearT: 0, flips: 0 };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
+  /** R244b: a hoverer's fin flicks: seconds to the next, progress 0..1 of the current one (-1 = none), kind (0 caudal swish, 1 dorsal, 2 anal, 3 body shimmy), finCalm eased 0..1 */
+  fl?: { t: number; p: number; k: number; fc: number };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
   dir: Directive | null; push: number; boost: number; dirOn?: boolean; ovT?: number; dp: DispPlayer;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
@@ -471,7 +476,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     a.yaw += Math.max(-yr0 * dt, Math.min(yr0 * dt, diff));
     const facing = Math.abs(diff) > 100 ? 0.3 : 1; // facing away: little way on until it has turned
     const closing = aN > 0.05 ? Math.max(0, Math.min(1, (cl0 - ra * 0.7) / (ra * 2.5))) : 1; // ease off when pointing at something close
-    const peak = a.sp.speedBL * a.spec.len * a.clock.peak, v = Math.min((a.dart > 0 || a.push > 0 ? 1 : c.v) * peak * (a.dart > 0 ? (G.act === 'air' ? 0.8 : a.sp.mind.escape.speed) : a.push > 0 ? a.boost : 1) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
+    // R255 (speed.ts): the peak depends on the activity, distance, size and a per-burst draw; the presented speed is eased; the dart alone reaches the species max
+    const v = Math.min(easeSpeed(a, (a.dart > 0 || a.push > 0 ? 1 : c.v) * speedPeak(a, G.act, dist, G.act === 'air'), dt) * facing * (0.2 + 0.8 * closing), dist * 4 + 20);
     a.speed = v;
     // R251: when avoidance cancels most of the horizontal steer, the pitch target is atan2(vertical, ~0) and swung through +-90: scale it by how much horizontal steer is left
     const hor0 = Math.hypot(dx, dz), horK = hor0 > 1 ? Math.min(1, Math.hypot(sx, sz) / (0.7 * hor0)) : 1;
@@ -523,6 +529,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // R254: pose.thrust (shader uThrust) 0..1, smoothed: slow swimming 0.15 (the aft body beats), fast 0.7, burst / dart 1
     if (dt > 0) { const tt = a.mode !== 'go' ? 0 : a.dart > 0 ? 1 : Math.max(0.15 * sm + 0.85 * flexX * flexX, 0.9 * kick); a.thr += (tt - a.thr) * Math.min(1, dt * 8); }
     P.thrust = a.thr;
+    if (a.sp.finAmp != null || a.sp.pelvicAmp != null) { const Q = P as unknown as { finAmp?: number; pelvicAmp?: number }; if (a.sp.finAmp != null) Q.finAmp = a.sp.finAmp; if (a.sp.pelvicAmp != null) Q.pelvicAmp = a.sp.pelvicAmp; } // R257: per-species fin scales (angel 0.75 / 0.5)
     P.beat = a.mode === 'go' ? 0.7 + 0.8 * flexX : 1; // tail-beat rate rises with speed (Strouhal ~0.3: beat rate proportional to speed at a fixed amplitude)
     // R254 (FN2: pose.dorsalFold is an ABSOLUTE override, 0 erect .. 1 folded; ABSENT = the renderer's per-species rest default, so a calm cichlid stays folded and a calm angel / betta erect).
     // Set only when the activity overrides it: erect (0) in a display / threat and in a startle freeze with no cover; folded (1) in a dart, hiding at a cover place, and squeezing into / through a cave, stems or roots
@@ -602,6 +609,25 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const dc = stepDisplay(a.dp, dt, dr ? clipFor(dr.disp) : null, a.spec.len);
     P.contact = a.mode === 'rest' ? a.contact : Math.max(0, a.contact - dt * 6); if (a.mode !== 'rest') a.contact = P.contact; P.contactN = a.cN; P.contactBelow = a.cGap;
     if (dc) { P.flare = dc.flare; P.fan = Math.max(P.fan ?? 0, dc.fan); if (a.mode === 'rest' && dc.flare > 0.05) P.calm = 0.08 + 0.1 * mu; if (dc.bend != null) P.bend = dc.bend; } else P.flare = 0;
+    // R244b: a hoverer (betta) HOLDS STATION: tail and body still, only the pectoral pulses (above), and every 8-25 s one short stereotyped flick (0.3-0.6 s): a caudal swish, a dorsal or anal
+    // snap, or a small body shimmy. pose.finCalm 1 = the fins held relaxed (FN1 reads it), eased to 0 while swimming and during a flick. No flicks in a display, a dart or while travelling.
+    if (a.sp.gait === 'hoverer') {
+      const L = a.fl ??= { t: 8 + 17 * a.rnd(), p: -1, k: 0, fc: 0 }, still = hov && a.dart <= 0 && !dr && a.speed < 0.25 * a.spec.len, quiet = still || (a.dart <= 0 && !dr && a.speed < 0.15 * a.spec.len); // (a clock glide that has slowed to a drift is as still as a pause: the flick timer keeps to `still`)
+      if (dt > 0) {
+        if (!still) L.p = -1;
+        else if (L.p >= 0) { L.p += dt / (0.3 + 0.1 * L.k); if (L.p >= 1) { L.p = -1; L.t = 8 + 17 * a.rnd(); } }
+        else if ((L.t -= dt) <= 0) { L.p = 0; L.k = Math.floor(a.rnd() * 4); flickLog.n++; }
+      }
+      const env = L.p >= 0 ? Math.sin(Math.PI * L.p) ** 2 : 0;
+      if ((hov || quiet) && !dr) { P.calm = 0; a.bend *= 0; P.bend = 0; } // tail and body still: no idle wafting
+      if (env > 0) {
+        if (L.k === 0) P.calm = 1.1 * env;                          // caudal swish
+        else if (L.k === 1 || L.k === 2) P.flare = Math.max(P.flare ?? 0, 0.8 * env); // dorsal / anal snap up and out
+        else P.bend = 0.05 * env * Math.sin(6.2832 * 9 * L.p * (0.3 + 0.1 * L.k));    // body shimmy
+      }
+      if (dt > 0) L.fc += ((quiet && env === 0 ? 1 : 0) - L.fc) * Math.min(1, dt * (quiet && env === 0 ? 2 : 10));
+      P.finCalm = L.fc;
+    }
     if (dr) a.act = dr.act === 'chase' ? ACT.chase : dr.act === 'flee' ? ACT.flee : dr.act === 'pair' ? ACT.pair : ACT.home;
     const e = a.ce; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.act !== 'forage' && !a.dir;
     if (a.mode === 'go' && a.goal.follow == null) { const st = stand(a, a.goal); e.goal = { x: st[0], y: st[1], z: st[2], yaw: yawTo(a, a.goal.p, a.goal.face) }; } else e.goal = undefined;

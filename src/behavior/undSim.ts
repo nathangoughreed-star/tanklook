@@ -13,6 +13,7 @@ import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
 import { BH_SPECIES, type BhSpecies } from './species';
+import { easeSpeed, speedPeak } from './speed';
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -25,7 +26,7 @@ interface Goal { p: V3; kind: Kind; place: Place | null; act: Behavior; dig: boo
 export type BhUndSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; dart: number; mt: number; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
-  x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
+  speed: number; x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
   und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; hold?: number; holdOut?: number; sunk: number; swing: number; swingRate: number; /** R257: this fish's resting-curve personality (curl magnitude 0.18 loose .. 0.55 tight, S magnitude) and the seconds to the next slow drift of its curve */ cb: number; sb: number; driftT: number;
   /** R246: head whip (sifting) - the bend channel and the world offset of the whole body that keeps the tail where it is - and the tail-beat clock rate (the quick wiggle of a bury) */
@@ -140,7 +141,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: true };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, cb: 0.18 + 0.37 * rnd(), sb: 0.04 + 0.08 * rnd(), driftT: 20 + 40 * rnd(), bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, speed: 0, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, cb: 0.18 + 0.37 * rnd(), sb: 0.04 + 0.08 * rnd(), driftT: 20 + 40 * rnd(), bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
     colony.set(ce);
     a.goal = pickGoal(a);
     colony.onStartle(spec.id, (x, y, z, spread) => react(a, x, y, z, spread));
@@ -201,7 +202,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const want = Math.atan2(-dz, dx) * R2D, diff = angDiff(a.yaw, want), rate = a.sp.turn[0] * (a.dart > 0 ? 1.8 : 1);
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
     const pv = inRoot(a.x, a.y, a.z), slow = pv ? pv.speed : 1, facing = Math.abs(diff) > 90 ? 0.35 : 1;
-    const v = Math.min((a.dart > 0 ? 1 : c.v) * (a.dart > 0 ? a.sp.mind.escape.speed : 1) * a.sp.speedBL * a.spec.len * a.clock.peak * slow * facing, dist * 3 + 10), step = v * dt;
+    const v = Math.min(easeSpeed(a, (a.dart > 0 ? 1 : c.v) * speedPeak(a, G.act, dist), dt) * slow * facing, dist * 3 + 10), step = v * dt; a.speed = v; // R255
     a.x += Math.cos(a.yaw * D2R) * step; a.z += -Math.sin(a.yaw * D2R) * step;
     if (threaded && dist < a.spec.len * 2) a.y = lerp(a.y, st[1], dt * 3);
     else a.y = lerp(a.y, groundY(a, bellyOff(a)), dt * 10);
@@ -311,8 +312,11 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       // two kuhlis never lie in the same spot: bodies in a near-identical pose read as one fish with a ghost (Nathan 2026-11-28). Side by side and parallel, or crossed, is
       // fine in a knot (hitbox.ts `penetration` with pile = true). The mover is pushed out; two resting ones are both eased apart.
       for (let i = 0; i < agents.length; i++) for (let j = i + 1; j < agents.length; j++) {
-        const A = agents[i], B = agents[j], pen = penetration(capOf(A), capOf(B), true, sepV);
-        if (pen <= 0) continue;
+        const A = agents[i], B = agents[j]; let pen = penetration(capOf(A), capOf(B), true, sepV);
+        if (pen <= 0) { // crossed at any angle is fine in a knot, but never with the middles on one spot (an X through one point still reads as one fish with a ghost)
+          const dx = A.x - B.x, dz = A.z - B.z, d = Math.hypot(dx, dz), min = 0.13 * Math.min(A.spec.len, B.spec.len); if (d >= min) continue;
+          sepV[0] = d > 1e-6 ? dx / d : 1; sepV[1] = 0; sepV[2] = d > 1e-6 ? dz / d : 0; pen = min - d;
+        }
         const ma = A.mode === 'go' || A.goal.kind === 'sift', mb = B.mode === 'go' || B.goal.kind === 'sift', wa = ma === mb ? 0.5 : ma ? 1 : 0, wb = 1 - wa, push = (pen * 0.5 + 0.1) * Math.min(1, dt * 8) * 2;
         A.x += sepV[0] * push * wa; A.z += sepV[2] * push * wa; B.x -= sepV[0] * push * wb; B.z -= sepV[2] * push * wb;
       }

@@ -50,7 +50,7 @@ describe('crawlSim', () => {
     const mean = dist.map(d => d / T / IN);
     const by = (id: number) => mean[specs.findIndex(s => s.id === id)];
     expect(by(4)).toBeLessThan(0.03); expect(by(4)).toBeGreaterThan(0.001);   // nerite: 1.5 in/min while moving, stopped ~85 % of the time
-    expect(by(1)).toBeLessThan(0.2); expect(by(1)).toBeGreaterThan(0.005);   // cherry shrimp (FB2): mostly still, a slow walk now and then
+    expect(by(1)).toBeLessThan(0.03); expect(by(1)).toBeGreaterThan(0.002);   // cherry shrimp (FB2, R258): 5 in/min while walking, mostly still picking
     expect(by(5)).toBeLessThan(0.04);                                        // mystery snail
     for (let i = 0; i < specs.length; i++) if (specs[i].kind !== 'shrimp') expect(peak[i]).toBeLessThan(CRAWL[['', '', '', 'nerite', 'mystery', 'redclaw', 'thaicrab', 'ramshorn'][i]]?.inPerSec * 1.6 + 0.05);
   });
