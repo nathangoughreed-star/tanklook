@@ -220,7 +220,7 @@
       },
       "court": {
         "kind": "lead",
-        "rate": 1.0,
+        "rate": 1,
         "range": 8,
         "show": [
           3,
@@ -301,7 +301,7 @@
           "overhang"
         ],
         "how": "dart",
-        "speed": 2.0,
+        "speed": 2,
         "freeze": [
           5,
           12
@@ -359,7 +359,7 @@
         ],
         "quiver": true,
         "drive": {
-          "rate": 1.0,
+          "rate": 1,
           "time": [
             6,
             14
@@ -452,7 +452,7 @@
           "cave-in"
         ],
         "how": "dart",
-        "speed": 2.0,
+        "speed": 2,
         "freeze": [
           8,
           24
@@ -580,7 +580,6 @@
       }
     }
   },
-<<<<<<< HEAD
   "betta": {
     "zone": "water",
     "belly": 0.13,
@@ -648,7 +647,7 @@
         "rest": 0.012,
         "forage": 0.02,
         "explore": 0.03,
-        "company": 0.0
+        "company": 0
       },
       "fall": {
         "rest": 0.05,
@@ -702,20 +701,6 @@
       "glide": [
         0.8,
         2.2
-=======
-  "oto": {
-    "zone": "bottom",
-    "body": "crawl",
-    "speedBL": 1.4,
-    "clock": {
-      "burst": [
-        0.25,
-        0.6
-      ],
-      "glide": [
-        0.01,
-        0.02
->>>>>>> origin/ready/worktree-agent-a1095ecaa442733d3-df27fa55
       ],
       "pause": [
         0.6,
@@ -723,7 +708,6 @@
       ]
     },
     "turn": [
-<<<<<<< HEAD
       170,
       70
     ],
@@ -777,14 +761,51 @@
           "overhang"
         ],
         "how": "dart",
-        "speed": 3.0,
+        "speed": 3,
         "freeze": [
           4,
           10
         ],
         "spread": 0.8,
         "run": 5
-=======
+      },
+      "home": {
+        "kind": "none"
+      },
+      "group": {
+        "kind": "loose",
+        "pull": 0.5,
+        "radius": 5
+      },
+      "forage": {
+        "kind": "pick",
+        "eat": 0.03,
+        "time": [
+          6,
+          16
+        ]
+      }
+    }
+  },
+  "oto": {
+    "zone": "bottom",
+    "body": "crawl",
+    "speedBL": 1.4,
+    "clock": {
+      "burst": [
+        0.25,
+        0.6
+      ],
+      "glide": [
+        0.01,
+        0.02
+      ],
+      "pause": [
+        0.6,
+        2.5
+      ]
+    },
+    "turn": [
       0,
       0
     ],
@@ -822,24 +843,11 @@
         ],
         "spread": 0.4,
         "run": 0
->>>>>>> origin/ready/worktree-agent-a1095ecaa442733d3-df27fa55
       },
       "home": {
         "kind": "none"
       },
       "group": {
-<<<<<<< HEAD
-        "kind": "loose",
-        "pull": 0.5,
-        "radius": 5
-      },
-      "forage": {
-        "kind": "pick",
-        "eat": 0.03,
-        "time": [
-          6,
-          16
-=======
         "kind": "none",
         "pull": 0,
         "radius": 0
@@ -862,7 +870,7 @@
     "clock": {
       "burst": [
         0.4,
-        1.0
+        1
       ],
       "glide": [
         0.01,
@@ -1002,7 +1010,6 @@
         "time": [
           25,
           70
->>>>>>> origin/ready/worktree-agent-a1095ecaa442733d3-df27fa55
         ]
       }
     }
