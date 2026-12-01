@@ -29,7 +29,7 @@ interface Agent {
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
   und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; hold?: number; holdOut?: number; sunk: number; swing: number; swingRate: number;
   /** R246: head whip (sifting) - the bend channel and the world offset of the whole body that keeps the tail where it is - and the tail-beat clock rate (the quick wiggle of a bury) */
-  bend: number; wx: number; wz: number; beat: number; whip: number;
+  bend: number; wx: number; wz: number; beat: number; whip: number; wph: number;
 }
 
 export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhUndSim {
@@ -140,7 +140,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: true };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, bend: 0, wx: 0, wz: 0, beat: 1, whip: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
     colony.set(ce);
     a.goal = pickGoal(a);
     colony.onStartle(spec.id, (x, y, z, spread) => react(a, x, y, z, spread));
@@ -237,11 +237,13 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       a.flipT -= dt;
       if (a.flipT <= 0) { a.side = -a.side; a.curlT = a.side * (0.06 + 0.14 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * (0.03 + 0.05 * a.rnd()); a.flipT = 10 + 12 * a.rnd(); const turn = (a.rnd() - 0.5) * 80; a.swing = 1.8; a.swingRate = turn / 1.8; }
       if (a.swing > 0) { a.swing -= dt; a.yaw += a.swingRate * dt * Math.sin(Math.PI * Math.max(0, a.swing) / 1.8); }
-      const bob = 0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph), creep = a.spec.len * 0.006 + (a.swing > 0 ? a.spec.len * 0.03 : 0);
+      const creep = a.spec.len * 0.006 + (a.swing > 0 ? a.spec.len * 0.03 : 0);
       a.x += Math.cos(a.yaw * D2R) * creep * dt; a.z += -Math.sin(a.yaw * D2R) * creep * dt;
-      a.dip = lerp(a.dip, (G.dig ? 0.19 : 0.16) + 0.02 * bob, dt * 6);
+      a.dip = lerp(a.dip, G.dig ? 0.19 : 0.16, dt * 6) // constant: no slow up-down bob (Nathan 2026-12-01);
       a.whip = lerp(a.whip, 1, dt * 5);
-      const amp = (G.dig ? 0.125 : 0.095) * a.whip * (0.75 + 0.25 * Math.sin(a.t * 1.3 + a.ph * 2)), saw = Math.sin(a.t * 6.2832 * 9 + a.ph * 3) * 0.8 + Math.sin(a.t * 6.2832 * 13.7 + a.ph) * 0.2;
+      // frame-rate proof: the phase advances at 9 Hz but at most 2.4 rad a frame, so a slow frame still swings the head to the other side instead of aliasing into a slow wobble
+      a.wph += Math.min(6.2832 * 9 * dt, 2.4);
+      const amp = (G.dig ? 0.17 : 0.14) * a.whip * (0.85 + 0.15 * Math.sin(a.t * 1.3 + a.ph * 2)), saw = Math.sin(a.wph);
       a.bend = amp * saw; a.wx = -a.bend * a.spec.len * Math.sin(a.yaw * D2R); a.wz = -a.bend * a.spec.len * Math.cos(a.yaw * D2R);
       if (G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
       a.y = lerp(a.y, groundY(a, bellyOff(a) + Math.min(a.dip, 0.2) * a.spec.len * 0.32), dt * 8);
