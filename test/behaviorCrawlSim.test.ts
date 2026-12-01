@@ -50,7 +50,7 @@ describe('S2 grazers', () => {
     for (const [kind, len] of [['amano', 38], ['nerite', 25]] as const) {
       const specs = mk(kind, len), sim = makeCrawlerSim(specs, map, 9); let maxCurl = 0, maxRet = 0;
       for (let t = 0; t < 20; t += 0.1) sim.step(0.1);
-      sim.startle(0, 0, 0, 1e7);
+      for (let k = 0; k < 12; k++) sim.startle(0, 0, 0, 1e7); // the gait scales startle chance below 1 (R244): tap until it takes
       for (let t = 0; t < 4; t += 0.05) { sim.step(0.05); for (const s of specs) { const p = sim.pose(s.id)!; maxCurl = Math.max(maxCurl, p.curl); maxRet = Math.max(maxRet, p.retract); } }
       if (kind === 'amano') { expect(maxCurl).toBeGreaterThan(0.3); expect(maxRet).toBe(0); } else expect(maxRet).toBeGreaterThan(0.9);
     }
