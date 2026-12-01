@@ -54,8 +54,8 @@ if (uSwim.y > 0.0 && aSwL > 0.0) {
   transformed.z += uSwim.y * swFo * aFinH * aSwL * 0.11 * swFm * (sin(6.2832 * 1.2 * uSwim.x + swPh * 2.3 + 14.0 * uv.x) + 0.45 * sin(6.2832 * 2.9 * uSwim.x + swPh * 5.1 + 9.0 * uv.x));
   // R208 S5: a display flare: the dorsal and anal fins snap up and out (aFinH = their height off the back / belly; the cards' y is up for the dorsal, down for the anal); 0 = every normal fish unchanged
   // R254 (Nathan 2026-12-01): a spiny dorsal / anal fin folds flat along the body (uDFold 1: the spiny front shrinks to 12 % of its height, the soft rear lobe to 50 % (photos: an oscar's folded dorsal is a low ridge rising to a rounded soft lobe at the rear); the rays crumple a little; a flare overrides it), 0 = as before
-  transformed.y += (uFlare * 0.32 - uDFold * (1.0 - uFlare) * mix(0.3, 0.92, smoothstep(0.2, 0.65, uv.x))) * aFinH * aSwL * sign(transformed.y);
-  transformed.x -= uDFold * (1.0 - uFlare) * aFinH * aSwL * 0.25; // the folded fin lies back along the body
+  transformed.y += (uFlare * 0.32 - uDFold * (1.0 - uFlare) * mix(0.0, 0.9, smoothstep(0.24, 0.5, uv.x))) * aFinH * aSwL * sign(transformed.y);
+  transformed.x -= uDFold * (1.0 - uFlare) * aFinH * aSwL * 0.0; // the folded fin lies back along the body
   transformed.z += uDFold * (1.0 - uFlare) * aFinH * aSwL * 0.07 * sin(60.0 * uv.x + swPh * 9.0);
   transformed.z += uSwim.y * (1.0 - swFo) * aFinH * aSwL * 0.035 * sin(6.2832 * 1.7 * uSwim.x + swPh * 1.3 + 11.0 * uv.x);
   // R239 (Nathan 2026-12-01: "fins are constantly moving like a jet fighter's rudder and ailerons, even if slightly"): dorsal and anal fins never lie in plane. A slow cupping curve
