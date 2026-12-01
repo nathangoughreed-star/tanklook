@@ -68,3 +68,9 @@ Frights per fish-minute with no taps: 0 for every species (log is empty). Betta 
 - Peak pandacory 16 BL/s and betta 6.2 BL/s single-frame spikes come from the separation/collision push (tailSim `separate`/`collide`, up to 12 mm per frame), not from the clock; not touched.
 - und (kuhli) dart length stays 5 s (undSim not wired to `startle.dartT`).
 - Gait numbers for darters/cruisers/crawlers are mostly the old species numbers; only five species were actually retuned.
+
+## R244b: betta hover with fin flicks
+- Hoverer in a hover (rest, or a pause while still): tail beat 0, no idle body wafting, pectoral fan pulses as in R244, tiny position drift. Every 8-25 s (random, only while still) one stereotyped flick of 0.3-0.6 s: caudal swish (`calm` pulse), dorsal snap or anal snap (`flare` pulse), or a small body shimmy (`bend` +-0.05 at about 3-4 Hz). No flicks in a display, a dart or while travelling.
+- New pose input for FN1: **`pose.finCalm` 0..1** (src/scene/swimTypes.ts, type only): 1 = fins held relaxed and still (hover), eased to 1 over about 0.5 s when it settles, and to 0 within 0.1 s on a flick or when it moves. Set for gait `hoverer` only (the betta); absent elsewhere.
+- Measured, 2 x 10 min sim, bh1 tank (`s2/betta-hover.json`): hovering (under 0.15 BL/s) 62%, drifting (0.15-1 BL/s) 35%, swimming (over 1 BL/s) 2.7%; mean 0.22 BL/s; 2.2 flicks per minute (about 1.5% of the time in a flick); in non-flick hover frames the tail beat is 0 in 94% (the rest are the first frames of a start or arrival) and finCalm is above 0.9 in 84% (the rest is the ease-in); pectoral fan above 0.3 in 8.5% of hover frames (the pulses).
+- Strip `s2/f-betta-hover-strip.jpg`: 5 rendered frames, about 1.5 s apart, of the betta holding station on the rock top; gudgeons swim in front of it, so its fins are partly hidden and no flick was caught in these frames. Flick and finCalm values are verified in the sim test only; the fin look is FN1's.
