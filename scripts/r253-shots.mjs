@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', BASE = process.env.BASE ?? 'http://localhost:5196/', TAG = process.env.TAG ?? 'after', KIND = process.env.KIND ?? 'angel', GUARD = process.env.GUARD !== '0';
 const N = +(process.env.N ?? 4), GAP = +(process.env.GAP ?? 500), WANT = +(process.env.WANT ?? 2), PORT = 9300 + Math.floor(Math.random() * 400), OUT = 'research/behavior/s2';
-const IDS = KIND === 'angel' ? [15, 16] : [10, 11, 12], LEN = KIND === 'angel' ? 150 : 90, SPEC = KIND === 'angel' ? 'angel' : 'peacockgudgeon';
+const IDS = KIND === 'angel' ? [15, 16] : KIND === 'cory' ? [1, 2, 3, 4] : [10, 11, 12], LEN = KIND === 'angel' ? 150 : KIND === 'cory' ? 46 : 90, SPEC = KIND === 'angel' ? 'angel' : KIND === 'cory' ? 'pandacory' : 'peacockgudgeon';
 mkdirSync(OUT, { recursive: true });
 const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1280,720', '--user-data-dir=' + (process.env.TEMP + '/r253-chrome-' + TAG + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -33,17 +33,15 @@ while (got < WANT && Date.now() < deadline) {
   await sleep(120);
   const found = JSON.parse(await ev(`JSON.stringify(window.__shot.look())`) || '[]').filter(f => (GUARD ? f.w < 25 && f.w > -3 : f.w < -4));
   if (!found.length) continue;
-  const f = found[0], meta = [];
+  const f = found[0], meta = [], crops = [];
   for (let n = 0; n < N; n++) {
     const pose = JSON.parse(await ev(`(() => { const p = window.__bhSim.pose(${f.id}); const S = window.__shot, a = S.proj(p.x, p.y, p.z), b = S.proj(p.x + 100, p.y, p.z); return JSON.stringify({ x: p.x, y: p.y, z: p.z, yaw: p.yaw, w: S.clr(p), sc: a, px100: Math.hypot(b[0] - a[0], b[1] - a[1]) }); })()`));
     const half = Math.max(90, pose.px100 * LEN / 100 * 0.9);
-    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 3, mobile: false });
-    const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 88, clip: { x: Math.max(0, pose.sc[0] - half), y: Math.max(0, pose.sc[1] - half * 0.8), width: half * 2, height: half * 1.6, scale: 1 } });
-    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
+    const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 92 }); crops.push([Math.round(pose.sc[0] - half), Math.round(pose.sc[1] - half * 0.8), Math.round(half * 2), Math.round(half * 1.6)]);
     writeFileSync(`${OUT}/r253-${TAG}-${KIND}-${got}-${n}.jpg`, Buffer.from(r.result.data, 'base64'));
     meta.push([+pose.w.toFixed(1), Math.round(pose.x), Math.round(pose.y), Math.round(pose.z)]); await sleep(GAP);
   }
-  writeFileSync(`${OUT}/r253-${TAG}-${KIND}-${got}.json`, JSON.stringify({ fish: f.id, frames: meta }));
+  writeFileSync(`${OUT}/r253-${TAG}-${KIND}-${got}.json`, JSON.stringify({ fish: f.id, frames: meta, crops }));
   console.log('captured', got, 'fish', f.id, JSON.stringify(meta));
   got++; await sleep(3000);
 }

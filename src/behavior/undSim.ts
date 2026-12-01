@@ -37,7 +37,7 @@ export function makeUndulatorSim(specs: SwimmerSpec[], map: AffordanceMap, seed:
   let simT = 0;
   const env = map.env, poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>(), skip = map.rootItems, g: V3 = [0, 0, 0];
 const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, fish); }, clm = (p: Place, fish: number) => { if (p.owner !== fish) map.claim(p, fish); }; // an owned home is never released (held for good) nor counted as a user
-  const floor = (x: number, z: number) => env.floorAt(x, z);
+  const floor = (x: number, z: number) => (env.floorSkin ?? env.floorAt)(x, z); // (R259: the drawn sand, not the smooth ground)
   /** R253: the body's silhouette (collide.ts) against hardscape other than the roots it threads */
   const gd: V3 = [0, 0, 0], guard = makeGuard({ hardDist: (x, y, z) => map.hardDistEx(x, y, z, skip), hardNormal: (x, y, z) => map.hardNormalEx(x, y, z, skip), solids: map.solids.filter(s => !skip.has(s.item)), env });
   /** Distance to the nearest thing it may not pass: glass, water line, rock, wood (not roots), not caves (it may go in). */
@@ -155,7 +155,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   /** Centre height that keeps the body on the sand along its whole length (snout and tail sampled). */
   function groundY(a: Agent, off: number): number {
     const half = a.spec.len * 0.4, hx = Math.cos(a.yaw * D2R) * half, hz = -Math.sin(a.yaw * D2R) * half;
-    return Math.max(floor(a.x, a.z), floor(a.x + hx, a.z + hz), floor(a.x - hx, a.z - hz)) + off;
+    return Math.min(Math.max(floor(a.x, a.z), floor(a.x + hx, a.z + hz), floor(a.x - hx, a.z - hz)), floor(a.x, a.z) + 5) + off; // (R259: a thin eel drapes over a ripple of the sand skin rather than bridging it: at most 5 mm up at the centre)
   }
   function keepIn(a: Agent, free: boolean) {
     const half = a.spec.len * 0.4, hx = Math.cos(a.yaw * D2R) * half, hz = -Math.sin(a.yaw * D2R) * half;
@@ -225,7 +225,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     else a.y = lerp(a.y, groundY(a, bellyOff(a)), dt * 10);
     keepIn(a, false);
     // pose: lying along the bed (pitch and roll from the ground under it), the wave on at every speed
-    const n: V3 = [-(floor(a.x + 8, a.z) - floor(a.x - 8, a.z)) / 16, 1, -(floor(a.x, a.z + 8) - floor(a.x, a.z - 8)) / 16], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
+    const e8 = Math.max(8, a.spec.len * 0.3), n: V3 = [-(floor(a.x + e8, a.z) - floor(a.x - e8, a.z)) / (2 * e8), 1, -(floor(a.x, a.z + e8) - floor(a.x, a.z - e8)) / (2 * e8)], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
     a.pitch = lerp(a.pitch, ang.pitch, dt * 5); a.roll = lerp(a.roll, ang.roll, dt * 5);
     a.und = lerp(a.und, c.v > 0.03 ? 0.45 + 0.55 * c.v : 0, dt * 6); // only while it is moving along
     // a gentle curl into the turn
@@ -271,7 +271,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       a.y = lerp(a.y, G.kind === 'root' ? st[1] : G.kind === 'bury' ? groundY(a, -a.rad * 1.2) : groundY(a, bellyOff(a)), dt * 4);
       keepIn(a, false); // R253: lying at a crevice with the body in the rock beside it: pushed clear, and turned to the heading that fits
     }
-    const n: V3 = [-(floor(a.x + 8, a.z) - floor(a.x - 8, a.z)) / 16, 1, -(floor(a.x, a.z + 8) - floor(a.x, a.z - 8)) / 16], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
+    const e8 = Math.max(8, a.spec.len * 0.3), n: V3 = [-(floor(a.x + e8, a.z) - floor(a.x - e8, a.z)) / (2 * e8), 1, -(floor(a.x, a.z + e8) - floor(a.x, a.z - e8)) / (2 * e8)], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
     a.pitch = lerp(a.pitch, G.kind === 'bury' ? 24 : G.kind === 'root' ? ang.pitch + 10 * Math.sin(a.ph) : ang.pitch, dt * 3); a.roll = lerp(a.roll, G.kind === 'root' ? 25 * Math.sin(a.ph * 2) : ang.roll, dt * 3);
     const sc = G.kind === 'bury' ? 0.08 : G.kind === 'root' ? 0.38 : 1;
     const kc = G.kind === 'sift' ? 1.1 : 2.5; // the bend of a sifting fish is slow

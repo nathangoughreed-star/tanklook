@@ -8,25 +8,30 @@
  "rep": [
   {
    "kind": "pandacory",
+   "sinkP95": 0.77,
+   "sinkMax": 2,
+   "sinkN": 24853,
+   "finOver10": 0.00004180602006688963,
+   "finMax": 17.4,
    "fish": 4,
    "frames": 47840,
-   "any3": 0.0006479933110367893,
-   "any10": 0.000020903010033444815,
-   "max": 12.2,
-   "p99": 0,
+   "any3": 0.001463210702341137,
+   "any10": 0.00006270903010033444,
+   "max": 15.4,
+   "p99": 1,
    "byKind": {
     "rock": {
      "share3": 0,
      "share10": 0,
-     "max": 3.4
+     "max": 2.9
     },
     "wood": {
-     "share3": 0.0004,
-     "share10": 0,
-     "max": 12.2
+     "share3": 0.0011,
+     "share10": 0.0001,
+     "max": 15.4
     },
     "cave": {
-     "share3": 0.0002,
+     "share3": 0.0004,
      "share10": 0,
      "max": 4.4
     },
@@ -35,15 +40,30 @@
      "share10": 0,
      "max": 0
     },
-    "glass": {
+    "glassL": {
      "share3": 0,
      "share10": 0,
-     "max": 1.5
+     "max": 0
+    },
+    "glassR": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassB": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassF": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
     },
     "sand": {
      "share3": 0,
      "share10": 0,
-     "max": 1.5
+     "max": 4
     },
     "water": {
      "share3": 0,
@@ -54,25 +74,30 @@
   },
   {
    "kind": "kribensis",
+   "sinkP95": 0,
+   "sinkMax": 0,
+   "sinkN": 0,
+   "finOver10": 0.00016722408026755852,
+   "finMax": 10.6,
    "fish": 2,
    "frames": 23920,
-   "any3": 0.010869565217391304,
-   "any10": 0.00008361204013377926,
-   "max": 21.9,
-   "p99": 3,
+   "any3": 0.01471571906354515,
+   "any10": 0.0005016722408026755,
+   "max": 33.2,
+   "p99": 4,
    "byKind": {
     "rock": {
-     "share3": 0.0001,
+     "share3": 0,
      "share10": 0,
-     "max": 3.5
+     "max": 0.5
     },
     "wood": {
-     "share3": 0.001,
-     "share10": 0.0001,
-     "max": 21.9
+     "share3": 0.0011,
+     "share10": 0.0005,
+     "max": 33.2
     },
     "cave": {
-     "share3": 0.0088,
+     "share3": 0.0132,
      "share10": 0,
      "max": 6.6
     },
@@ -81,15 +106,30 @@
      "share10": 0,
      "max": 0
     },
-    "glass": {
+    "glassL": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassR": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassB": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassF": {
      "share3": 0,
      "share10": 0,
      "max": 0
     },
     "sand": {
-     "share3": 0.0012,
+     "share3": 0.0004,
      "share10": 0,
-     "max": 9.6
+     "max": 5
     },
     "water": {
      "share3": 0,
@@ -100,25 +140,30 @@
   },
   {
    "kind": "kuhli",
+   "sinkP95": 0.42,
+   "sinkMax": 5.9,
+   "sinkN": 20134,
+   "finOver10": 0,
+   "finMax": 0,
    "fish": 3,
    "frames": 35880,
-   "any3": 0.023606465997770346,
-   "any10": 0.00011148272017837236,
-   "max": 13.9,
+   "any3": 0.014548494983277592,
+   "any10": 0.0013377926421404682,
+   "max": 18.2,
    "p99": 3,
    "byKind": {
     "rock": {
-     "share3": 0.0055,
-     "share10": 0.0001,
-     "max": 13.9
+     "share3": 0.0032,
+     "share10": 0.0013,
+     "max": 18.2
     },
     "wood": {
-     "share3": 0.0006,
+     "share3": 0.0001,
      "share10": 0,
-     "max": 5.8
+     "max": 3.2
     },
     "cave": {
-     "share3": 0.0163,
+     "share3": 0.0091,
      "share10": 0,
      "max": 3.6
     },
@@ -127,15 +172,30 @@
      "share10": 0,
      "max": 0
     },
-    "glass": {
-     "share3": 0.0013,
+    "glassL": {
+     "share3": 0.0001,
      "share10": 0,
-     "max": 8.8
+     "max": 5.8
     },
-    "sand": {
+    "glassR": {
      "share3": 0,
      "share10": 0,
-     "max": 0.4
+     "max": 0
+    },
+    "glassB": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassF": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "sand": {
+     "share3": 0.0022,
+     "share10": 0,
+     "max": 6.1
     },
     "water": {
      "share3": 0,
@@ -146,42 +206,62 @@
   },
   {
    "kind": "peacockgudgeon",
+   "sinkP95": 0,
+   "sinkMax": 0,
+   "sinkN": 0,
+   "finOver10": 0.00002787068004459309,
+   "finMax": 12.6,
    "fish": 3,
    "frames": 35880,
-   "any3": 0.005379041248606466,
-   "any10": 0.0006967670011148272,
-   "max": 21.2,
-   "p99": 0,
+   "any3": 0.0007803790412486065,
+   "any10": 0.00002787068004459309,
+   "max": 16.6,
+   "p99": 2,
    "byKind": {
     "rock": {
-     "share3": 0.0051,
-     "share10": 0.0007,
-     "max": 21.2
-    },
-    "wood": {
-     "share3": 0.0001,
-     "share10": 0,
-     "max": 7
-    },
-    "cave": {
      "share3": 0.0002,
      "share10": 0,
-     "max": 3.3
+     "max": 8.2
+    },
+    "wood": {
+     "share3": 0.0005,
+     "share10": 0,
+     "max": 16.6
+    },
+    "cave": {
+     "share3": 0.0001,
+     "share10": 0,
+     "max": 4.3
     },
     "ornament": {
      "share3": 0,
      "share10": 0,
      "max": 0
     },
-    "glass": {
+    "glassL": {
      "share3": 0,
      "share10": 0,
-     "max": 0.7
+     "max": 0
+    },
+    "glassR": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassB": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassF": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
     },
     "sand": {
      "share3": 0,
      "share10": 0,
-     "max": 2.3
+     "max": 1.7
     },
     "water": {
      "share3": 0,
@@ -192,22 +272,27 @@
   },
   {
    "kind": "betta",
+   "sinkP95": 1,
+   "sinkMax": 1,
+   "sinkN": 462,
+   "finOver10": 0.00016722408026755852,
+   "finMax": 11,
    "fish": 1,
    "frames": 11960,
-   "any3": 0.007525083612040134,
-   "any10": 0.0008361204013377926,
-   "max": 15.7,
-   "p99": 2,
+   "any3": 0.029180602006688962,
+   "any10": 0.00033444816053511704,
+   "max": 15.6,
+   "p99": 9,
    "byKind": {
     "rock": {
-     "share3": 0.0011,
-     "share10": 0.0003,
-     "max": 12.1
+     "share3": 0,
+     "share10": 0,
+     "max": 0
     },
     "wood": {
-     "share3": 0.0047,
-     "share10": 0.0002,
-     "max": 10.3
+     "share3": 0.001,
+     "share10": 0,
+     "max": 8.6
     },
     "cave": {
      "share3": 0,
@@ -219,15 +304,30 @@
      "share10": 0,
      "max": 0
     },
-    "glass": {
+    "glassL": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassR": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassB": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassF": {
      "share3": 0,
      "share10": 0,
      "max": 0
     },
     "sand": {
-     "share3": 0.0021,
-     "share10": 0.0004,
-     "max": 15.7
+     "share3": 0.0282,
+     "share10": 0.0003,
+     "max": 15.6
     },
     "water": {
      "share3": 0,
@@ -238,42 +338,62 @@
   },
   {
    "kind": "angel",
+   "sinkP95": 0,
+   "sinkMax": 0,
+   "sinkN": 0,
+   "finOver10": 0.00008361204013377926,
+   "finMax": 12.4,
    "fish": 2,
    "frames": 23920,
-   "any3": 0.02040133779264214,
-   "any10": 0.0043060200668896325,
-   "max": 26.3,
-   "p99": 6,
+   "any3": 0.002382943143812709,
+   "any10": 0.00020903010033444816,
+   "max": 25.6,
+   "p99": 1,
    "byKind": {
     "rock": {
-     "share3": 0.0093,
-     "share10": 0.0017,
-     "max": 16
+     "share3": 0,
+     "share10": 0,
+     "max": 1.1
     },
     "wood": {
-     "share3": 0.0085,
-     "share10": 0.0026,
-     "max": 26.3
+     "share3": 0.0023,
+     "share10": 0.0002,
+     "max": 25.6
     },
     "cave": {
-     "share3": 0.0015,
+     "share3": 0,
      "share10": 0,
-     "max": 3.3
+     "max": 3.2
     },
     "ornament": {
      "share3": 0,
      "share10": 0,
      "max": 0
     },
-    "glass": {
-     "share3": 0.0015,
+    "glassL": {
+     "share3": 0,
      "share10": 0,
-     "max": 10.2
+     "max": 0
+    },
+    "glassR": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassB": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0
+    },
+    "glassF": {
+     "share3": 0,
+     "share10": 0,
+     "max": 0.8
     },
     "sand": {
-     "share3": 0.0005,
-     "share10": 0.0002,
-     "max": 20.5
+     "share3": 0,
+     "share10": 0,
+     "max": 0.9
     },
     "water": {
      "share3": 0,

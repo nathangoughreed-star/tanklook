@@ -14,6 +14,8 @@ export interface SwimField {
   waterTop: number;
   /** Ground height at (x, z): the substrate or terrain surface (mm). */
   floorAt(x: number, z: number): number;
+  /** R259: floorAt plus the sand's drawn skin (scene/sandSkin.ts): what lying animals rest on. Absent = floorAt. */
+  floorSkin?(x: number, z: number): number;
   /**
    * Distance (mm) from p to the nearest thing solid: glass, water surface, ground, hardscape, plants. Negative inside a solid.
    * `grad` (optional, written in place) = the unit direction pointing away from it. Capped: anything beyond `cap` mm returns `cap`.

@@ -32,7 +32,7 @@ interface Agent {
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
   dir: Directive | null; push: number; boost: number; dirOn?: boolean; ovT?: number; dp: DispPlayer;
   x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number;
-  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number; side: number; sideT: number; /** R251: low-passed steering direction (x, z) and the head-on sidestep latch */ wv: [number, number] | null; headOn: boolean; fightT: number; lastDiff: number; /** R253: the presented offsets (burst sway, peck dip) the body guard adds to yaw and pitch */ dYaw: number; dPitch: number; bw: number; bd: V3; gt: number; lw: number;
+  mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; tall: number; act: number; best: number; stuckT: number; t: number; ph: number; burstT: number; av: V3; bend: number; lastYaw: number; bank: number; side: number; sideT: number; /** R251: low-passed steering direction (x, z) and the head-on sidestep latch */ wv: [number, number] | null; headOn: boolean; fightT: number; lastDiff: number; /** R253: the presented offsets (burst sway, peck dip) the body guard adds to yaw and pitch */ dYaw: number; dPitch: number; bw: number; bd: V3; gt: number; lw: number; sdt: number;
   /** R240: body contact 0..1, the surface normal and belly gap (mm) it rests on, published on the pose */
   contact: number; cN: V3; cGap: number;
 }
@@ -55,7 +55,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (h < c) { const n = map.hardNormal(x, y, z); out[0] = n[0]; out[1] = n[1]; out[2] = n[2]; return h; }
     return c;
   };
-  const floor = (x: number, z: number) => env.floorAt(x, z);
+  const floor = (x: number, z: number) => (env.floorSkin ?? env.floorAt)(x, z); // (R259: the drawn sand, not the smooth ground)
   /** R253: the body's real silhouette (collide.ts) against hardscape, glass and the water line: used by the avoidance look-ahead and the pushout. gd = the direction out. */
   const guard = makeGuard(map as unknown as GuardMap), gd: V3 = [0, 0, 0];
   const bodyClear = (a: Agent, ahead: number, out: V3, slot = -1, thr = 14, tol = 0): number => {
@@ -128,7 +128,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** Would the body standing at this goal overlap another fish? */
   function goalBlocked(a: Agent, G: Goal): boolean { const st = stand(a, G); return taken(a, st, G.face ?? yawTo(a, G.p, null), false) || !fitsGoal(a, G); }
   /** R253: the whole body (fins, height, width) at a goal's spot, facing the way it will, has no rock, wood or glass inside it (a lie or perch may touch): else the settle pull and the pushout fight over it (an angelfish resting with a branch through it) */
-  function fitsGoal(a: Agent, G: Goal): boolean { const st = stand(a, G); return guard.probe(a.spec.kind, a.spec.len, st[0], st[1], st[2], G.face ?? yawTo(a, G.p, null), 0, 0, 0, a.sp.zone !== 'bottom', gd, G.kind !== 'hover') >= (G.kind === 'hover' ? -1 : -2); }
+  function fitsGoal(a: Agent, G: Goal): boolean { const st = stand(a, G); return guard.probe(a.spec.kind, a.spec.len, st[0], st[1], st[2], G.face ?? yawTo(a, G.p, null), 0, 0, 0, a.sp.zone !== 'bottom', gd, G.kind !== 'hover') >= (G.kind === 'hover' ? -1 : -(0.06 * a.spec.len + 2)); }
   function goalFor(a: Agent, b: Behavior): Goal | null {
     const len = a.spec.len, bottom = a.sp.zone === 'bottom', mm = a.sp.mind;
     if (b === 'rest') return restGoal(a);
@@ -263,7 +263,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: sp.mind.group.kind === 'pile' || sp.mind.group.kind === 'knot' };
     const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, bite: newBite(rnd, spec.len), settle: 0, thrust: 0, thr: 0, pkOff: [0, 0, 0], siftYaw: h.yaw, dipL: 0, lastPitch: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
-      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, dYaw: 0, dPitch: 0, bw: 99, bd: [0, 1, 0], gt: 0, lw: 99, contact: 0, cN: [0, 1, 0], cGap: 0 };
+      x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, dYaw: 0, dPitch: 0, bw: 99, bd: [0, 1, 0], gt: 0, lw: 99, sdt: 0.05, contact: 0, cN: [0, 1, 0], cGap: 0 };
     // an owned home: a male claims the nearest free cave mouth or overhang for good
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
       const tags = sp.mind.home.tags ?? [], c = map.places.filter(q => tags.includes(q.tag) && (q.owner == null || q.owner === spec.id)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0];
@@ -281,10 +281,12 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
 
 
   /** Body-centre height that keeps a bottom fish on the sand: the lowest of centre, snout and tail (pitched nose-down it must not bury the snout). */
+  /** R259: the slope of the sand under a lying fish over about a third of its length (the skin has ripples 22 mm across): it tilts to lie along it, centre on the surface, ends not in it */
+  const sandNormal = (a: Agent): V3 => { const e = Math.max(6, a.spec.len * 0.3), fx = (floor(a.x + e, a.z) - floor(a.x - e, a.z)) / (2 * e), fz = (floor(a.x, a.z + e) - floor(a.x, a.z - e)) / (2 * e), l = Math.hypot(fx, 1, fz); return [-fx / l, 1 / l, -fz / l]; };
   function groundY(a: Agent): number {
     const half = a.spec.len * 0.45, cp = Math.cos(a.pitch * D2R), hx = Math.cos(a.yaw * D2R) * cp * half, hz = -Math.sin(a.yaw * D2R) * cp * half, sp = Math.sin(a.pitch * D2R) * half;
     const off = bellyOff(a);
-    return Math.max(floor(a.x, a.z) + off, floor(a.x + hx, a.z + hz) + off - sp * 0.6 + Math.max(0, -sp) * 0.4, floor(a.x - hx, a.z - hz) + off + sp * 0.6 * (sp > 0 ? 1 : 0) - Math.max(0, sp) * 0.4);
+    return Math.max(floor(a.x, a.z) + off, floor(a.x + hx, a.z + hz) + off * 0.7 - sp, floor(a.x - hx, a.z - hz) + off * 0.7 + sp); // (R259: the ends are where a body tilted along the sand would be: nose up = +sp)
   }
   /** Keep the WHOLE body out of glass, water line, rock, wood and caves: centre, snout and tail are each pushed clear (a long fish used to poke its nose through). */
   function collide(a: Agent, dist: number, tipKeep = a.rad * 0.9) {
@@ -296,8 +298,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       }
     }
     // R253: then the whole silhouette (fins, a tall or pitched body, a bend): a few passes, each moves it by a share of the worst overlap (distance-proportional, so it eases out, never snaps)
-    { const keep = a.mode === 'rest' && a.goal.kind !== 'hover' ? -1 : 3; // lying on its surface: up to a millimetre of contact is fine
-      const skipB = (a.gt & 1) === 1 && a.bw >= keep + 2; a.gt++; // a fish that was clear last frame is measured every other frame (the answer cannot change by much in 50 ms)
+    { const glassD = Math.min(a.x, env.max[0] - a.x, -a.z, a.z - env.min[2]), keep = a.mode === 'rest' && a.goal.kind !== 'hover' && glassD > 0.5 * a.spec.len + 12 ? -(0.06 * a.spec.len + 1) : 3; /* (near glass the strict margin stays) */ // lying on its surface: a few mm of overlap with the curve under it is contact, not a clip
+      const every = Math.max(1, Math.round(0.1 / a.sdt)), skipB = a.gt % every !== 0 && a.bw >= keep + 2; a.gt++; // a fish that was clear last frame is measured every other frame (the answer cannot change by much in 50 ms)
       let moved = skipB ? 99 : 0; const cap = 0.1 * a.spec.len; // no more than a tenth of its length a frame: a deep overlap eases out over a few frames, no lurch
       for (let pass = 0; pass < 6 && moved < cap; pass++) {
         const w = bodyClear(a, 0, gd, 0, keep + 1, 0.6); a.bw = w; a.bd[0] = gd[0]; a.bd[1] = gd[1]; a.bd[2] = gd[2]; if (w >= keep) break;
@@ -313,7 +315,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   function settle(a: Agent, dt: number) {
     const G = a.goal, st = stand(a, G), k = Math.min(1, dt * 5);
     a.x += (st[0] - a.x) * k; a.y += (st[1] - a.y) * k; a.z += (st[2] - a.z) * k;
-    const n: V3 = G.kind === 'belly' ? G.n : levelled(G.n, G.kind === 'perch' ? 0.15 : 1);
+    const n: V3 = G.kind === 'belly' ? (G.n[1] > 0.999 && G.p[1] - floor(G.p[0], G.p[2]) < 3 ? sandNormal(a) : G.n) : levelled(G.n, G.kind === 'perch' ? 0.15 : 1);
     if (G.face != null) { const d = angDiff(a.yaw, G.face) * Math.min(1, dt * 3), m = 70 * dt; a.yaw += Math.max(-m, Math.min(m, d)); } // R247: a pivot at rest is pectoral sculling, at most ~70 deg/s (it was up to 270 deg/s: a spin about the centre)
     const ang = restAngles(n, a.yaw), tilt = G.look, kr = Math.min(1, dt * 4);
     a.pitch += (ang.pitch + tilt - a.pitch) * kr; a.roll += (ang.roll - a.roll) * kr;
@@ -467,7 +469,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       if (bottom) { cla = map.hardDist(ax, ay, az); const hn = map.hardNormal(ax, ay, az); ga[0] = hn[0]; ga[1] = 0; ga[2] = hn[2]; } // a bottom fish ignores the floor ahead of it
       else cla = clear(ax, ay, az, ga);
       // R253: and what the whole body (fins, height, width) would meet there and here, not only the centre point: the worse of the two answers steers
-      { const bw = ((a.gt & 1) === 1 && a.lw > 30 ? a.lw : (a.lw = bodyClear(a, la, gd, 1, 14, 2.5))) + a.rad; if (bw < cla) { cla = bw; ga[0] = gd[0]; ga[1] = bottom ? 0 : gd[1]; ga[2] = gd[2]; }
+      { const bw = (a.gt % Math.max(1, Math.round(0.1 / a.sdt)) !== 0 && a.lw > 30 ? a.lw : (a.lw = bodyClear(a, la, gd, 1, 14, 2.5))) + a.rad; if (bw < cla) { cla = bw; ga[0] = gd[0]; ga[1] = bottom ? 0 : gd[1]; ga[2] = gd[2]; }
         const b0 = a.bw + a.rad; if (b0 < cl0) { cl0 = b0; g[0] = a.bd[0]; g[1] = bottom ? 0 : a.bd[1]; g[2] = a.bd[2]; } } // (the last pushout measured it this pose, one frame ago)
       if (cla < cl0 + 0.5 * la) { g[0] = ga[0]; g[1] = ga[1]; g[2] = ga[2]; cl0 = Math.min(cl0, cla + 0.4 * la); } }
     // the normal is low-passed (the raw one flips at edges and corners, which made fish shudder and lurch near things) and fades in with closeness
@@ -612,7 +614,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     } else { a.pkOff[0] = a.pkOff[1] = a.pkOff[2] = 0; }
     // pitch changes are led by the head (rotation.md): the body's own pitch is eased, and the head flexes ahead of it in proportion to the pitch rate
     if (dt > 0) { const pr = (a.pitch - a.lastPitch) / dt; a.lastPitch = a.pitch; a.dipL += (Math.max(-0.07, Math.min(0.07, -pr * 0.0016)) - a.dipL) * Math.min(1, dt * 5); }
-    P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; a.dPitch = pitchTot - a.pitch; P.pitch = pitchTot; P.dip = dipTot; P.roll = a.roll + a.bank;
+    P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; a.dPitch = pitchTot - a.pitch; P.x = Math.min(env.max[0] - a.rad, Math.max(a.rad, P.x)); P.z = Math.min(-a.rad, Math.max(env.min[2] + a.rad, P.z)); /* the drawn pose (feeding offsets included) stays inside the glass */ P.pitch = pitchTot; P.dip = dipTot; P.roll = a.roll + a.bank;
     // a hovering fish never holds dead still: small irregular tail wafts (calm 0.05-0.2, the dorsal and anal fins ripple with 1 - calm) and pectorals that
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
     a.t += dt;
@@ -653,6 +655,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       clockT += dt; colony.enc.advance(clockT);
       for (let i = 0; i < agents.length; i++) {
         const a = agents[i];
+        a.sdt = dt;
         if ((a.mt += dt) >= 0.5) tickMind(a);
         a.dir = colony.enc.directive(a.spec.id);
         if (a.dir) {

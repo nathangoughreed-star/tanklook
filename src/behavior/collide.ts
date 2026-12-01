@@ -120,7 +120,7 @@ export function capVsBody(parts: Part[], f: Xf, a: V3, b: V3, r0: number, r1: nu
 }
 
 /** What the guard reads of the world: the affordance map's exact hard distance and normal, its solids (for the limbs) and the tank's own planes. */
-export interface GuardMap { hardDist(x: number, y: number, z: number): number; hardNormal(x: number, y: number, z: number): V3; solids: Solid[]; env: { floorAt(x: number, z: number): number; max: number[]; min: number[]; waterTop: number } }
+export interface GuardMap { hardDist(x: number, y: number, z: number): number; hardNormal(x: number, y: number, z: number): V3; solids: Solid[]; env: { floorAt(x: number, z: number): number; floorSkin?(x: number, z: number): number; max: number[]; min: number[]; waterTop: number } }
 export interface Guard {
   /** The worst clearance (mm; negative = inside) of the body, its fins included, at a presented pose, to hardscape, glass, the water line (and the sand when `floor`), and the world direction to move the body to clear it (written to `out`). */
   probe(kind: string | undefined, len: number, x: number, y: number, z: number, yaw: number, pitch: number, roll: number, bend: number, floor: boolean, out: V3, rest?: boolean, key?: number, thr?: number, tol?: number): number;
@@ -158,7 +158,7 @@ export function makeGuard(map: GuardMap): Guard {
         d = pz - env.min[2]; if (d < worst) { worst = d; plane = 2; }
         d = -pz; if (d < worst) { worst = d; plane = 3; }
         d = env.waterTop - py; if (d < worst) { worst = d; plane = 4; }
-        if (floor) { d = py - env.floorAt(px, pz); if (d < worst) { worst = d; plane = 5; } }
+        if (floor) { d = py - (env.floorSkin ?? env.floorAt)(px, pz); if (d < worst) { worst = d; plane = 5; } }
       }
       if (plane >= 0) { out[0] = plane === 0 ? 1 : plane === 1 ? -1 : 0; out[1] = plane === 4 ? -1 : plane === 5 ? 1 : 0; out[2] = plane === 2 ? 1 : plane === 3 ? -1 : 0; }
       else if (worst < 1e8) { const n = map.hardNormal(wx, wy, wz); out[0] = n[0]; out[1] = n[1]; out[2] = n[2]; }
