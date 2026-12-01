@@ -12,7 +12,7 @@ import { PROJ_ART, type ProjLayer } from '../art/projart';
 import { isShrimp3D, shrimpBody } from './shrimp3d';
 
 /** Switches for before/after pictures (every species is drawn in 3D; the flat whole-fish card was removed 2026-10-15). `fade` = the session-10 fixes (turned-away paint fades, card body cut out, body-shape fields, barbels); off = session 9, for pictures. `wrap` = the turned-away paint is smeared lengthwise (bars and spots don't close into hoops over the back and throat); off = session 11's round blur. `merge` = a fish's parts that share a material are one mesh (lane FM: fewer draw calls, same picture); off = one mesh per part, for A/B timing. */
-import { SWIM, SWIM_DECL, SWIM_RIG_FN, SWIM_RIG_UNI, SWIM_VERT } from './swim';
+import { SWIM, SWIM_DECL, SWIM_CONTACT_FN, SWIM_RIG_FN, SWIM_RIG_UNI, SWIM_VERT } from './swim';
 export const fish3d = { fade: true, wrap: true, merge: true };
 
 import { MOUTH as MOUTH_ANAT } from '../data/mouthAnatomy';
@@ -486,11 +486,12 @@ const FLEX_VERT = `if (uSwim.y > 0.0 && aFin.x > 0.0) {
 if (uSwim.y > 0.0 && aFin.x < 0.0 && uFnMo > 0.5) {
   float pdD = -aFin.x, pdP = dot(uSwO, vec2(0.0173, 0.0291)) + aFin.y * 0.9;
   transformed += normal * (pdD * pdD * 0.9 * mix(1.0, 0.5, clamp(uCalm, 0.0, 1.0)) * (sin(uSwim.x * 5.2 + pdP - pdD * 9.0) + 0.5 * sin(uSwim.x * 2.1 + pdP * 1.7)));
-}`;
+}
+if (uSwim.y > 0.0 && aRig > 0.5) transformed = swimContact(transformed, 1.0); // R240: folds under a perched body (frame: the body's, once merged)`;
 function flexPatch(sh: THREE.WebGLProgramParametersWithUniforms) {
-  Object.assign(sh.uniforms, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold, uFnMo: SWIM.uFnMo });
+  Object.assign(sh.uniforms, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold, uFnMo: SWIM.uFnMo, uThrust: SWIM.uThrust, uHeadWhip: SWIM.uHeadWhip, uContact: SWIM.uContact, uContactN: SWIM.uContactN, uRest: SWIM.uRest });
   // the fins follow the body's shape too (swim.ts swimRig; R208): their vertices are in the body frame (rigParts), aRig marks them
-  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT, uFnMo;' + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN)
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT, uFnMo;' + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN + ' ' + SWIM_CONTACT_FN)
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (uSwim.y > 0.0 && aRig > 0.5) { vec3 flRg = swimRig(0.5 - transformed.x); transformed.z += flRg.x; transformed.y += flRg.y; transformed.x += flRg.z; }\n' + FLEX_VERT);
 }
 
