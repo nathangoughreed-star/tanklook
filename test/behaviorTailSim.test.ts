@@ -159,7 +159,7 @@ describe('tail swimmers in the review tank', () => {
     expect(rev / near).toBeLessThan(0.04); // S4: 0.04 (was 0.03: foraging and following add travel past rocks); was ~0.03 before the head-on side choice, look-ahead, hover fitting and quick release
   });
   it('a gudgeon never perches under a roof: its dorsal fin stays out of the rock above', () => {
-    let under = 0, n = 0;
+    let under = 0, n = 0; const map = buildAffordance(S, S.tank); // its own map: the shared one carries the places earlier sims in this file claimed, which left no free rest spots (R247 merge)
     for (const seed of [1, 2, 3]) {
       const s8 = makeBehaviorSim(specs, map, seed), streak = new Map<number, number>();
       for (let t = 0; t < 240; t += 0.1) {
