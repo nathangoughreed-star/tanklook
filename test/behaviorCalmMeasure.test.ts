@@ -32,6 +32,15 @@ describe('calm measure', () => {
         if (a === ACT.startled) g.startled++; else if (a === ACT.forage || a === ACT.peck || a === ACT.dig) g.forage++; else if (a === ACT.shoal || a === ACT.chase || a === ACT.flee || a === ACT.pair) g.social++;
         else if (mv) g.cruise++; else if (a === ACT.rest) g.rest++; else g.hover++;
         if (mv) g.moving++;
+        { // R250 angel: depth and presented-pose twitch metrics
+          const top = sim.map ? sim.map.env.waterTop : 400, yawd = ((p.yaw - (s.yaw ?? p.yaw) + 540) % 360) - 180, rate = yawd / dt, bendv = ((p.bend ?? 0) - (s.bend ?? 0)) / dt, fan = p.fan ?? 0;
+          g.up = (g.up ?? 0) + (p.y / top > 0.5 ? 1 : 0); g.flo = (g.flo ?? 0) + (p.y / top < 0.15 ? 1 : 0);
+          s.er = (s.er ?? 0) + (rate - (s.er ?? 0)) * 0.1; const sg = s.er > 8 ? 1 : s.er < -8 ? -1 : 0; if (sg && s.sg && sg !== s.sg) g.rev = (g.rev ?? 0) + 1; if (sg) s.sg = sg;
+          g.rate2 = (g.rate2 ?? 0) + s.er * s.er; g.bend2 = (g.bend2 ?? 0) + bendv * bendv; g.v2 = (g.v2 ?? 0) + v * v;
+          const fb = fan > 0.5 ? 1 : 0; if (s.fb != null && fb !== s.fb) g.fanT = (g.fanT ?? 0) + 1; s.fb = fb;
+          const hd = sim.map ? sim.map.hardDist(p.x, p.y, p.z) : 1e9, nearO = hd < 0.3 * len && p.y > 60 + len; if (nearO && !s.nearO) g.nearC = (g.nearC ?? 0) + 1; s.nearO = nearO;
+          s.yaw = p.yaw; s.bend = p.bend ?? 0;
+        }
         if (!mv && cover.some(c => Math.hypot(c.p[0] - p.x, c.p[1] - p.y, c.p[2] - p.z) < LEN[f.species] * 1.0)) g.cover++;
         if (a === ACT.startled && s.a !== ACT.startled) g.startles++;
         // relocation: a still spell (>=2 s) that ends more than 1.5 body lengths from the previous still spell
@@ -45,7 +54,7 @@ describe('calm measure', () => {
     for (const [k, g] of Object.entries(agg)) {
       const nf = g.fish.size, mins = T / 60, picks = fish.filter(f => f.species === k).reduce((s, f) => { const m = sim.mind(f.id); return s + (m ? Object.entries(m.count).filter(([b]) => b !== 'display').reduce((q, [, c]) => q + c, 0) : 0); }, 0);
       const sh = (x: number) => +(x / g.n).toFixed(3);
-      out[k] = { rest: sh(g.rest), hover: sh(g.hover), cruise: sh(g.cruise), forage: sh(g.forage), social: sh(g.social), startled: sh(g.startled), movingShare: sh(g.moving), stillInCover: sh(g.cover), meanBLs: +(g.sp / g.n).toFixed(2), relocPerMin: +(g.reloc / nf / mins).toFixed(2), picksPerMin: +(picks / nf / mins).toFixed(2), startlesPerMin: +(((frightLog.tap[k] ?? 0) + (frightLog.spread[k] ?? 0)) / nf / mins).toFixed(2), hideStartsPerMin: +(g.startles / nf / mins).toFixed(2), byBehavior: Object.fromEntries(Object.entries(g.beh).map(([b, c]) => [b, sh(c as number)])) };
+      out[k] = { rest: sh(g.rest), hover: sh(g.hover), cruise: sh(g.cruise), forage: sh(g.forage), social: sh(g.social), startled: sh(g.startled), movingShare: sh(g.moving), stillInCover: sh(g.cover), meanBLs: +(g.sp / g.n).toFixed(2), relocPerMin: +(g.reloc / nf / mins).toFixed(2), picksPerMin: +(picks / nf / mins).toFixed(2), startlesPerMin: +(((frightLog.tap[k] ?? 0) + (frightLog.spread[k] ?? 0)) / nf / mins).toFixed(2), hideStartsPerMin: +(g.startles / nf / mins).toFixed(2), upperShare: sh(g.up ?? 0), floorShare: sh(g.flo ?? 0), nearObstaclePerMin: +((g.nearC ?? 0) / nf / mins).toFixed(2), turnReversalsPerMin: +((g.rev ?? 0) / nf / mins).toFixed(2), yawRateRMS: +Math.sqrt((g.rate2 ?? 0) / g.n).toFixed(1), bendRateRMS: +Math.sqrt((g.bend2 ?? 0) / g.n).toFixed(2), speedRMS: +Math.sqrt((g.v2 ?? 0) / g.n).toFixed(3), fanToggles: +((g.fanT ?? 0) / nf / mins).toFixed(2), byBehavior: Object.fromEntries(Object.entries(g.beh).map(([b, c]) => [b, sh(c as number)])) };
     }
     writeFileSync(`research/behavior/s2/calm-measure-${label}.json`, JSON.stringify(out, null, 1));
     writeFileSync(`research/behavior/s2/calm-trails-${label}.json`, JSON.stringify(trails));
