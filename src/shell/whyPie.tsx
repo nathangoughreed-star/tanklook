@@ -4,9 +4,10 @@ import { useState } from 'preact/hooks';
 import { plural } from '../scene/stocking';
 import type { WhyData, WhyRow } from './logic/why';
 
-const PALETTE = ['#4f9dde', '#e0a030', '#5bbf8a', '#d6617a', '#9b7fd6', '#d9824a', '#49b5b5', '#b5c04a', '#c46fb0', '#7a8fa6'];
+const PALETTE = ['#2f7fd1', '#f08c1a', '#2fb36b', '#d6336c', '#8e5fd6', '#f2d20f', '#17b7c9', '#c0392b', '#8d6e4a', '#9aa5b1'];
 /** A species' colour: its hash into the palette, stepped on to the next free colour when another species in the same pie already holds it (stable for a given set of species). */
-export const coloursOf = (ids: string[]) => { const used = new Set<number>(), out = new Map<string, string>(); for (const id of [...ids].sort()) { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; let k = h % PALETTE.length; for (let t = 0; t < PALETTE.length && used.has(k); t++) k = (k + 1) % PALETTE.length; used.add(k); out.set(id, PALETTE[k]); } return out; };
+/** A species' colour in one pie: the palette is ordered so neighbours differ strongly, and species take it in name order, so no two in a pie match (stable for a given set of species). */
+export const coloursOf = (ids: string[]) => new Map([...ids].sort().map((id, i) => [id, PALETTE[i % PALETTE.length]] as const));
 
 const R = 62, C = 70;
 const at = (deg: number, r = R) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)] as const;
