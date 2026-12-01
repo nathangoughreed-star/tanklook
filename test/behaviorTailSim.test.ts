@@ -55,11 +55,12 @@ describe('tail swimmers in the review tank', () => {
   const sim = makeBehaviorSim(specs, map, 4);
   const stat = new Map<number, { rest: number; move: number; inSolid: number; out: number; dist: number; beatMove: number; beatRest: number; n: number; last: [number, number, number] }>();
   for (const s of specs) stat.set(s.id, { rest: 0, move: 0, inSolid: 0, out: 0, dist: 0, beatMove: 0, beatRest: 0, n: 0, last: [s.home.x, s.home.y, s.home.z] });
-  const dt = 0.05; let worstPitch = 0;
+  const dt = 0.05; let worstPitch = 0; const prevP = new Map<number, [number, number, number]>();
   for (let t = 0; t < 240; t += dt) {
     sim.step(dt);
     for (const s of specs) {
-      const p = sim.pose(s.id)!, st = stat.get(s.id)!, moving = (sim.act(s.id) === 0);
+      const p = sim.pose(s.id)!, st = stat.get(s.id)!, pv = prevP.get(s.id), moving = sim.act(s.id) === 0 || (!!pv && Math.hypot(p.x - pv[0], p.y - pv[1], p.z - pv[2]) / dt > 25); // R255: moving = swimming OR displacing (a forager on its way is moving too)
+      prevP.set(s.id, [p.x, p.y, p.z]);
       st.n++; if (moving) st.move++; else st.rest++;
       if (moving) st.beatMove += p.calm ?? 0; else st.beatRest += p.calm ?? 0;
       if (map.hardDist(p.x, p.y, p.z) < 0) st.inSolid++;

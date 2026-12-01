@@ -13,6 +13,7 @@ import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
 import { BH_SPECIES, type BhSpecies } from './species';
+import { easeSpeed, speedPeak } from './speed';
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -25,7 +26,7 @@ interface Goal { p: V3; kind: Kind; place: Place | null; act: Behavior; dig: boo
 export type BhUndSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
   spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; dart: number; mt: number; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
-  x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
+  speed: number; x: number; y: number; z: number; yaw: number; pitch: number; roll: number;
   mode: 'go' | 'rest'; goal: Goal; restT: number; rad: number; act: number; best: number; stuckT: number; t: number; ph: number;
   und: number; curl: number; ss: number; dip: number; curlT: number; ssT: number; flipT: number; side: number; nextBury: number; digU: number; outU: number; mouth: number; hold?: number; holdOut?: number; sunk: number; swing: number; swingRate: number;
   /** R246: head whip (sifting) - the bend channel and the world offset of the whole body that keeps the tail where it is - and the tail-beat clock rate (the quick wiggle of a bury) */
@@ -140,7 +141,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (!sp) continue;
     const rnd = mulberry(seed * 6007 + spec.id * 7919), rad = spec.rad ?? 0.06 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: true };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, speed: 0, dart: 0, mt: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], 'lie', null, 'rest'), restT: 0, rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, und: 0.5, curl: 0.2, ss: 0, dip: 0, curlT: 0.3, ssT: 0.08, flipT: 0, side: rnd() < 0.5 ? -1 : 1, nextBury: 30 + 90 * rnd(), digU: 0, outU: 0, mouth: 0, sunk: 0, swing: 0, swingRate: 0, bend: 0, wx: 0, wz: 0, beat: 1, whip: 0, wph: 0 };
     colony.set(ce);
     a.goal = pickGoal(a);
     colony.onStartle(spec.id, (x, y, z, spread) => react(a, x, y, z, spread));
@@ -201,7 +202,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const want = Math.atan2(-dz, dx) * R2D, diff = angDiff(a.yaw, want), rate = a.sp.turn[0] * (a.dart > 0 ? 1.8 : 1);
     a.yaw += Math.max(-rate * dt, Math.min(rate * dt, diff));
     const pv = inRoot(a.x, a.y, a.z), slow = pv ? pv.speed : 1, facing = Math.abs(diff) > 90 ? 0.35 : 1;
-    const v = Math.min((a.dart > 0 ? 1 : c.v) * (a.dart > 0 ? a.sp.mind.escape.speed : 1) * a.sp.speedBL * a.spec.len * a.clock.peak * slow * facing, dist * 3 + 10), step = v * dt;
+    const v = Math.min(easeSpeed(a, (a.dart > 0 ? 1 : c.v) * speedPeak(a, G.act, dist), dt) * slow * facing, dist * 3 + 10), step = v * dt; a.speed = v; // R255
     a.x += Math.cos(a.yaw * D2R) * step; a.z += -Math.sin(a.yaw * D2R) * step;
     if (threaded && dist < a.spec.len * 2) a.y = lerp(a.y, st[1], dt * 3);
     else a.y = lerp(a.y, groundY(a, bellyOff(a)), dt * 10);

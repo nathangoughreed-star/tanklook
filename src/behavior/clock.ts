@@ -28,13 +28,15 @@ export class MoveClock {
   private ph = 0;
   /** Peak speed multiplier of the current burst (a little random each time). */
   peak = 1;
+  /** R255: bursts started so far (speed.ts draws one peak per burst) */
+  bursts = 0;
   readonly out: ClockOut = { phase: 'pause', v: 0, calm: 0, fan: 1 };
   constructor(private spec: ClockSpec, private rnd: () => number) { this.dur = this.draw(spec.pause); this.ph = rnd() * 6.28; }
   private draw(r: [number, number]) { return r[0] + (r[1] - r[0]) * this.rnd(); }
   private go(p: Phase) {
     this.phase = p; this.t = 0;
     this.dur = this.draw(p === 'burst' ? this.spec.burst : p === 'glide' ? this.spec.glide : this.spec.pause);
-    if (p === 'burst') this.peak = 0.8 + 0.4 * this.rnd();
+    if (p === 'burst') { this.peak = 0.8 + 0.4 * this.rnd(); this.bursts++; }
   }
   /** Force a pause now (arrival, rest). */
   still() { if (this.phase !== 'pause') this.go('pause'); }
