@@ -38,3 +38,9 @@ POSTURE: dip 0.09 BL, pitch -7 deg held; each grab adds dip 0.05 BL and pitch -3
 - Startle: the dart still snaps the yaw 60 % in one step at the start (a real C-start does turn that fast, but it should show a C-bend: needs `bend` driven by the dart, no renderer change; not done).
 - The eel-like sims (undSim, crawlSim) were read; their yaw is already rate-limited and the bodies undulate, so no change.
 - Global body-flex amplitude is R241.
+
+## Measured, and what is weak (2026-12-01)
+Evidence: research/behavior/s2/g-krib-{before,after}-{peck,turn}-strip.jpg (hand-stepped sim, 0.1 s per frame, kribensis id 6 in ?scene=bh1&bh) and the pose tracks `g-krib-*-track.json` (t, x, y, z, yaw, pitch, dip, und, act, snout-to-solid mm). Script: scripts/g-krib-shots.mjs.
+- Peck: before = pitch swings to -26 deg with no dip; after = held dip 0.09-0.14 BL, pitch -7 to -10 deg, yaw range 1.2 deg over 6 s.
+- Swim yaw (high-pass, steering turns removed as far as a 0.36 s window can): kribensis 5.75 -> 3.36 deg RMS, angelfish 4.53 -> 2.34 deg RMS; the remainder is steering and avoidance, not sway. `und` reaches 0.14 for the kribensis; the angelfish stays at 0 (never above 1.2 BL/s hard).
+- Weak: the frame strips are low value (headless software GL, the fish small and sometimes off centre, the camera is the tank's own). The snout-on-surface contact is by construction (body centre solved so the snout tip sits 0.5 mm off the patch point); the logged snout-to-solid distance is 19-22 mm for this bout because the patch was a plant leaf, which `hardDist` does not measure, so contact is NOT verified numerically for leaves; rock / wood / sand patches were not caught in a bout.

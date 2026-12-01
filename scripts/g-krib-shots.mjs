@@ -3,7 +3,7 @@
 // Headless Chrome over CDP (software WebGL), real time: the strip is a burst of side-on screenshots with the camera held on the fish.
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
-const BASE = process.argv[2] ?? 'http://localhost:5185/', LABEL = process.argv[3] ?? 'after', PORT = 9470 + Math.floor(Math.random() * 20), OUT = 'research/behavior/s2', ID = Number(process.env.FISH ?? 5);
+const BASE = process.argv[2] ?? 'http://localhost:5185/', LABEL = process.argv[3] ?? 'after', PORT = 9400 + (process.pid % 500), OUT = 'research/behavior/s2', ID = Number(process.env.FISH ?? 5);
 mkdirSync(OUT, { recursive: true });
 const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (process.env.TEMP + '/gk-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -12,7 +12,7 @@ const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl)
 let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async expr => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(expr.slice(0, 80) + ' :: ' + JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
-await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 800, deviceScaleFactor: 3, mobile: false });
+await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 800, deviceScaleFactor: 2, mobile: false });
 await send('Page.navigate', { url: BASE + '?scene=bh1&bh' });
 for (let i = 0; i < 120; i++) { if (await ev('!!window.__bhSim && !!window.__gb?.viewer?.vps?.[0]?.meshById?.get(' + ID + ')').catch(() => false)) break; await sleep(1000); }
 await sleep(6000);
@@ -35,14 +35,14 @@ if (MODE === 'dbg') { for (let i = 0; i < 40; i++) { await force('explore'); awa
 const frames = async (name, n, dt) => { for (let i = 0; i < n; i++) { await ev(`window.__run(${Math.round(dt / 0.05)}, 0.05)`); await sleep(350); await shotTo(`${name}-${i}`); } };
 if (MODE === 'peck') {
   let run = 0, got = false;
-  for (let i = 0; i < 600 && !got; i++) { const r = await force('forage'); await ev('window.__run(5, 0.05)'); run = String(r).endsWith('|8') ? run + 1 : 0; if (process.env.LOG && i % 20 === 0) console.log(i, r); if (run >= 6) got = true; }
+  for (let i = 0; i < 600 && !got; i++) { const r = await force('forage'); await ev('window.__run(5, 0.05)'); run = String(r) === 'forage|8' ? run + 1 : 0; if (process.env.LOG && i % 20 === 0) console.log(i, r); if (run >= 6) got = true; }
   console.log('feeding bout found:', got);
-  if (got) { await ev('window.__run(10, 0.05)'); await frames(`g-krib-${LABEL}-peck`, 20, 0.1); }
+  if (got) { await ev('window.__run(10, 0.05)'); await frames(`g-krib-${LABEL}-peck`, 12, 0.1); }
 } else if (MODE === 'turn') {
   let found = false;
   for (let i = 0; i < 2500 && !found; i++) { await force('explore'); const r = await ev('window.__run(2, 0.05); window.__rec.slice(-8)'); const dy = ((r.at(-1)[4] - r[0][4] + 540) % 360) - 180; if (Math.abs(dy) > 25 && Math.hypot(r.at(-1)[1] - r[0][1], r.at(-1)[3] - r[0][3]) > 15) found = true; }
   console.log('turn found:', found);
-  if (found) await frames(`g-krib-${LABEL}-turn`, 14, 0.1);
+  if (found) await frames(`g-krib-${LABEL}-turn`, 10, 0.12);
 } else if (MODE === 'sway') {
   for (let i = 0; i < 90; i++) { await force('explore'); await ev('window.__run(25, 0.04)'); }
 }
