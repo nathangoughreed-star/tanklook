@@ -205,6 +205,14 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   }
   /** Height of the body centre over what it lies or perches on: the measured belly depth of the drawn fish (not a guess from its radius, which left fish an inch up). */
   const bellyOff = (a: Agent) => (a.sp.belly ? a.sp.belly * a.spec.len - 0.5 : a.rad * 1.2);
+  /** S2c: the leaf under a body resting on a leaf perch: the pitch (deg, nose up) along the heading from the leaf under snout and tail, the body-centre height that keeps all of snout, middle and tail out of it (belly depth over the leaf, along the vertical), the normal under the middle. null off the leaf. */
+  const leafFit = (a: Agent): { pitch: number; y: number; n: V3 } | null => {
+    const half = a.spec.len * 0.4, cy = Math.cos(a.yaw * D2R), sy = -Math.sin(a.yaw * D2R), off = bellyOff(a), win = 26 + half * 0.4;
+    const c = map.leafAt(a.x, a.y, a.z, win); if (!c) return null;
+    const h = map.leafAt(a.x + cy * half, a.y, a.z + sy * half, win) ?? c, t = map.leafAt(a.x - cy * half, a.y, a.z - sy * half, win) ?? c;
+    const slope = Math.max(-0.7, Math.min(0.7, (h.y - t.y) / (2 * half))), v = off * Math.sqrt(1 + slope * slope);
+    return { pitch: Math.atan(slope) / D2R, y: Math.max((h.y + t.y) / 2, c.y) + v, n: c.n };
+  };
   /** Where the body centre sits for a goal. */
   const stand = (a: Agent, G: Goal): V3 => {
     const off = G.kind === 'belly' || G.kind === 'perch' ? bellyOff(a) : (G.p[1] - floor(G.p[0], G.p[2]) < a.rad * 3 ? a.rad * 1.5 : 0);
@@ -255,11 +263,14 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
 
   function settle(a: Agent, dt: number) {
     const G = a.goal, st = stand(a, G), k = Math.min(1, dt * 5);
-    a.x += (st[0] - a.x) * k; a.y += (st[1] - a.y) * k; a.z += (st[2] - a.z) * k;
+    const y0 = a.y; a.x += (st[0] - a.x) * k; a.y += (st[1] - a.y) * k; a.z += (st[2] - a.z) * k;
     const n: V3 = G.kind === 'belly' ? G.n : levelled(G.n, G.kind === 'perch' ? 0.15 : 1);
     if (G.face != null) a.yaw += angDiff(a.yaw, G.face) * Math.min(1, dt * 3);
-    const ang = restAngles(n, a.yaw), tilt = G.look, kr = Math.min(1, dt * 4);
-    a.pitch += (ang.pitch + tilt - a.pitch) * kr; a.roll += (ang.roll - a.roll) * kr;
+    // S2c: a leaf perch follows its leaf's CURVE: the leaf is sampled under the snout, the middle and the tail (leafFit), the pitch is the slope between snout and tail, and the centre
+    // rides at the height where none of the three sinks into the leaf (a body is rigid: on an arched leaf the ends hover a few mm, on a sagging one the middle does)
+    const lf = G.place?.tag === 'perch' && G.place.surf ? leafFit(a) : null;
+    const ang = restAngles(lf ? lf.n : n, a.yaw), tilt = G.look, kr = Math.min(1, dt * 4);
+    a.pitch += ((lf ? lf.pitch : ang.pitch) + tilt - a.pitch) * kr; a.roll += (ang.roll - a.roll) * kr;
     a.speed = 0;
     // contact: a perched or lying fish must actually touch what it rests on (the spot was found on the surface, but the body can end up an inch off it):
     // measure the real distance to rock, wood or sand and close the gap
@@ -272,7 +283,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (G.kind === 'hover') a.contact = 0;
     else {
       const want = bellyOff(a); let cn: V3 = [0, 1, 0], gap: number;
-      if (G.place?.tag === 'perch') { cn = G.n; gap = (a.x - G.p[0]) * cn[0] + (a.y - G.p[1]) * cn[1] + (a.z - G.p[2]) * cn[2] - want; if (gap < 0) { a.x -= cn[0] * gap * Math.min(1, dt * 10); a.y -= cn[1] * gap * Math.min(1, dt * 10); a.z -= cn[2] * gap * Math.min(1, dt * 10); } }
+      if (G.place?.tag === 'perch' && lf) { cn = lf.n; gap = y0 - lf.y; a.y = y0 + (lf.y - y0) * Math.min(1, dt * 8); } // (settled onto the fitted height: sunk in or hovering, it closes the gap; the same leaf the fit is on)
+      else if (G.place?.tag === 'perch') { cn = G.n; gap = (a.x - G.p[0]) * cn[0] + (a.y - G.p[1]) * cn[1] + (a.z - G.p[2]) * cn[2] - want; if (gap < 0) { a.x -= cn[0] * gap * Math.min(1, dt * 10); a.y -= cn[1] * gap * Math.min(1, dt * 10); a.z -= cn[2] * gap * Math.min(1, dt * 10); } }
       else {
         const hd = map.hardDist(a.x, a.y, a.z), fd = a.y - floor(a.x, a.z);
         if (hd < fd && hd < 47) { cn = map.hardNormal(a.x, a.y, a.z); gap = hd - want; }
@@ -451,7 +463,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     }
     // a pecking fish dips the head quickly now and then at its patch
     let pk = 0;
-    if (dt > 0 && a.mode === 'rest' && a.goal.fkind === 'pick') { a.peckT -= dt; if (a.peckT <= 0 && a.peckP <= 0) a.peckP = 1e-4; if (a.peckP > 0) { a.peckP += dt / 0.32; if (a.peckP >= 1) { a.peckP = 0; a.peckT = 0.8 + 2.4 * a.rnd(); } else pk = -26 * Math.sin(Math.PI * a.peckP); } } else a.peckP = 0;
+    if (dt > 0 && ((a.mode === 'rest' && a.goal.fkind === 'pick') || a.peckP > 0)) { a.peckT -= dt; if (a.peckT <= 0 && a.peckP <= 0 && a.mode === 'rest') a.peckP = 1e-4; if (a.peckP > 0) { a.peckP += dt / 0.32; if (a.peckP >= 1) { a.peckP = 0; a.peckT = 0.8 + 2.4 * a.rnd(); } else pk = -26 * Math.sin(Math.PI * a.peckP); } } else a.peckP = 0;
     P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; P.pitch = a.pitch + pk; P.roll = a.roll + a.bank;
     // a hovering fish never holds dead still: small irregular tail wafts (calm 0.05-0.2, the dorsal and anal fins ripple with 1 - calm) and pectorals that
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
