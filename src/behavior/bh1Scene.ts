@@ -22,6 +22,7 @@ export function bh1Scene(): Scene {
     it('branch', 5, 400, 230, { size: 430 }),
     it('spider', 7, 810, 300, { size: 260 }),
     it('sword', 1, 470, 330, { size: 230 }),
+    it('anubias', 2, 700, 110, { size: 150 }), it('anubias', 4, 90, 120, { size: 130 }), it('stem', 6, 900, 160, { size: 330 }), // S2 lane A: broad leaves to perch on, stems for the angels
   ];
   addPile(S, id, 11, { x: 640, depth: 190, count: 7, size: 140 }); id += 7; // R212: a rock pile (ring, lid, bridges) with pockets and crevices
   let fid = 1;
@@ -32,7 +33,11 @@ export function bh1Scene(): Scene {
     ...[[780, 270], [840, 330], [880, 290]].map(([x, d]) => fish('kuhli', x, 70, d)),
     fish('peacockgudgeon', 180, 100, 190), fish('peacockgudgeon', 215, 110, 170), fish('peacockgudgeon', 250, 100, 210, { sex: 'f' }), // two males (dominance) and a female (courting, S5)
     fish('bristlenose', 120, 70, 300),
+    fish('betta', 600, 200, 120), fish('angel', 850, 300, 200), fish('angel', 900, 320, 230), // S2 lane A
   ];
+  // R208 BH-S2 lane B: the surface grazers (otocinclus, Amano shrimp, nerite snails): all on the floor, they walk onto glass, rock and wood themselves
+  S.fish.push(...[[300, 110], [340, 130], [390, 100]].map(([x, d], i) => fish('oto', x, 60, d, i === 2 ? { sex: 'f' } : {})), ...[[330, 70], [380, 85], [430, 75]].map(([x, d]) => fish('amano', x, 60, d)),
+    ...[[470, 60], [520, 75]].map(([x, d]) => fish('nerite', x, 60, d)));
   ensureUids(S);
   return { ...defaultScene(), name: 'BH1 review tank', tanks: [S] };
 }
