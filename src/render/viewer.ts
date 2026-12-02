@@ -13,7 +13,7 @@ import { tableOn, tableRing } from '../scene/table';
 import { footprint } from '../scene/shape';
 import type { Store } from '../scene/store';
 import type { CameraSettings, Fish, Tank, TankSetup } from '../scene/types';
-import { HOOD_H, PART, buildTank, disposeScene, envKey, lookKey, patchLook, patchTank, personSpot, type BuiltTank, type PoolGrab, type TerrainEdit } from './build';
+import { HOOD_H, PART, buildTank, disposeScene, envKey, lookKey, patchLook, patchTank, personSpot, swapGround, type BuiltTank, type PoolGrab, type TerrainEdit } from './build';
 import { drawViewMap } from './viewmap';
 import { applyFraming, fovFor, frameBox, frameStraightOn, pairCentre, pairEnvelope, placeCamera, windowCentre } from './camera';
 import { castShadows, off as castOff } from './castPass';
@@ -730,6 +730,9 @@ export class Viewer {
     let once = false; const free = () => { if (once) return; once = true; this.buildHold--; this.dirty = true; };
     void p.then(free, free); setTimeout(free, ms);
   }
+  /** A pour stroke is held (interact/pointer.ts): a scene change redraws only the ground (build.ts swapGround); turning it off rebuilds the tank once (R265 "render after"). */
+  private live = false;
+  setLiveGround(on: boolean) { if (this.live === on) return; this.live = on; if (!on) this.rebuild(); }
   rebuild() { this.needsBuild = this.dirty = true; this.built = []; } // always a full build (textures loaded, terrain dots)
   /** Apply pending store edits to the scenes now, without drawing (an AR session draws itself: render/ar.ts). */
   buildNow() { if (this.needsBuild) this.build(); }
@@ -812,6 +815,10 @@ export class Viewer {
       const on = this.store.isEditing(vp.i); // selection outline and terrain dots only in the tanks being edited
       const env = this.viewKey(vp.i), look = lookKey(S), units = { ...S, units: sc.units };
       vp.S = S; vp.T = S.tank;
+      if (this.live && vp.scene && old?.env) {
+        swapGround(vp as BuiltTank, S, S.tank); this.lastBuild[vp.i] = 'ground'; // the env key is left as the last full build's: the release rebuilds
+        this.built[vp.i] = { env: old.env, look: old.look }; continue;
+      }
       if (this.incremental && vp.scene && old?.env === env) {
         if (old.look !== look) patchLook(vp.scene, S);
         const n = patchTank(vp as BuiltTank, units, S.tank, on ? this.sel.fish : null, on ? this.sel.items : null);

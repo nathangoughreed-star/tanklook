@@ -6,13 +6,12 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Store } from '../scene/store';
 import type { SubstrateBlend, TankSetup } from '../scene/types';
 import { TestDish, dishSize } from '../render/testDish';
-import type { ComponentType } from 'preact';
+import { BlendEditor, type BlendApi } from './blendEditor';
 import './testDish.css';
 
 const copy = (b: SubstrateBlend): SubstrateBlend => JSON.parse(JSON.stringify(b));
 
-/** `Editor`: the blend editor (shell/scape.tsx BlendEditor), passed in rather than imported, so this chunk does not split scape.tsx out of the shell chunk. */
-export function TestDishDialog({ store, onClose, Editor }: { store: Store; onClose: () => void; Editor: ComponentType<{ store: Store }> }) {
+export function TestDishDialog({ store, onClose, onPour, api }: { store: Store; onClose: () => void; onPour: () => void; api: BlendApi }) {
   const [draft, setDraft] = useState<SubstrateBlend>(() => copy(store.tank.substrate.custom));
   const draftRef = useRef(draft); draftRef.current = draft;
   const box = useRef<HTMLDivElement>(null), dish = useRef<TestDish | null>(null);
@@ -43,11 +42,14 @@ export function TestDishDialog({ store, onClose, Editor }: { store: Store; onClo
   }, [draft]);
 
   const changed = JSON.stringify(draft) !== JSON.stringify(store.tank.substrate.custom);
-  const apply = () => {
+  const put = () => {
     const b = copy(draftRef.current);
     store.edit(s => { s.substrate.show = true; s.substrate.type = 'custom'; s.substrate.custom = b; });
-    store.seal(); onClose();
+    store.seal();
   };
+  const apply = () => { put(); onClose(); };
+  /** Put the blend on the tank (if it changed), then hand over to the pour brush (its Brush and Flow sliders), which pours the substrate now on the tank. */
+  const pour = () => { if (changed) put(); onClose(); onPour(); };
   const inches = Math.round(dishSize(draft) / 25.4);
   return (
     <div class="scrim" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
@@ -58,13 +60,14 @@ export function TestDishDialog({ store, onClose, Editor }: { store: Store; onClo
             {noGl ? <div class="hint dishnote">This browser cannot draw 3D here. Apply still puts the blend on the tank.</div> : null}
             <div class="dishnote" data-dishms>{ms == null ? 'Drawing…' : `Redrawn in ${Math.round(ms)} ms`} · drag to turn, scroll to zoom · ruler in inches</div>
           </div>
-          <div class="dishside"><Editor store={host} /></div>
+          <div class="dishside"><BlendEditor store={host} api={api} /></div>
         </div>
         <div class="dlgfoot sticky">
           <div class="acts">
-            <span class="hint dishstate">{changed ? 'Not on the tank yet. Apply redraws the whole tank, which can take a few seconds.' : 'Same as the tank.'}</span>
+            <span class="hint dishstate">{changed ? 'Not on the tank yet. Either choice redraws the tank once, which can take a few seconds.' : 'Same as the tank.'}</span>
             <button type="button" class="btn" data-dishcancel onClick={onClose}>Cancel</button>
-            <button type="button" class="btn primary" data-dishapply disabled={!changed} onClick={apply}>Apply to tank</button>
+            <button type="button" class="btn" data-dishpour title="Put this blend on the tank, then pour it where you want it with the pour brush (you pick the brush size)" onClick={pour}>Pour it with the brush</button>
+            <button type="button" class="btn primary" data-dishapply disabled={!changed} title="Cover the whole floor with this blend" onClick={apply}>Apply to whole tank</button>
           </div>
         </div>
       </div>
