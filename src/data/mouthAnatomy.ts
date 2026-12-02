@@ -18,6 +18,9 @@ export const MOUTH: Record<string, MouthAnatomy> = {
     gillY: [239, 437], gillRear: [782, 763, 783, 838], gillHinge: [840, 862, 866, 895],
     // Nathan's own 19 clicks along the rear edge of the cover (public/gill-picker.html, 2026-12-02); `pack` resamples it at 16 heights, overriding gillRear
     gillCurve: [[782,239],[772,250],[762,258],[759,267],[757,280],[758,290],[758,299],[764,307],[768,321],[773,330],[775,345],[777,355],[783,373],[795,395],[800,404],[808,415],[816,421],[826,430],[838,437]], gapeMaxDeg: 34 },
+  // MG5 gate 2 (2026-12-02), marked by eye on a 20 px grid over bettab.webp / neonb.webp (research/screens/MG5/g2/): betta = upturned superior mouth, big rounded cover; neon = tiny terminal mouth, narrow cover
+  betta: { art: 'bettab', W: 1024, H: 528, family: 'superior', lipFront: [1022, 296], corner: [991, 312], hinge: [981, 321], gillY: [270, 370], gillRear: [852, 846, 861, 907], gillHinge: [914, 908, 923, 969], gapeMaxDeg: 30 },
+  neon: { art: 'neonb', W: 1024, H: 438, family: 'terminal', lipFront: [1021, 232], corner: [997, 252], hinge: [988, 261], gillY: [213, 293], gillRear: [881, 852, 844, 861], gillHinge: [936, 907, 899, 916], gapeMaxDeg: 28 },
 };
 
 export const MO_N = 16; // gill edge samples in the shader (mat4)
@@ -29,7 +32,7 @@ export function pack(a: MouthAnatomy): Float32Array {
   const f = FAMILY[a.family], X = (px: number) => px / a.W - 0.5, Y = (py: number) => (a.H / 2 - py) / a.W;
   const [fx, fy] = [X(a.lipFront[0]), Y(a.lipFront[1])], [cx, cy] = [X(a.corner[0]), Y(a.corner[1])], slope = (cy - fy) / (cx - fx);
   const slit = a.slit ?? f.slit, o = new Float32Array(12 + 2 * MO_N);
-  o.set([fx, fy, 0.5 * slope, 0.5 * slope / (cx - fx)], 0); // a curved lip line: flat at the lip front, steepening to the corner (the end points are unchanged)
+  o.set([fx, fy, 0.2 * slope, 0.8 * slope / (cx - fx)], 0); // a curved lip line: flat at the lip front, steepening to the corner (the end points are unchanged). MG5: 0.2/0.8 (was 0.5/0.5) lifts the middle ~4 sheet px onto the painted mouth line
   o.set([X(a.hinge[0]), Y(a.hinge[1]), (a.gapeMaxDeg ?? f.gapeMaxDeg) * Math.PI / 180, slit], 4);
   const [y0, y1] = a.gillY;
   o.set([Y(y0), Y(y1), a.lift ?? f.lift, slit], 8);

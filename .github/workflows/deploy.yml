@@ -4,9 +4,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Set by the merge train: the commit to deploy. Tests are skipped only if train/state landed.log says this sha passed the full gate'
+        default: ''
+      build_run:
+        description: 'Set by the merge train when sha is exactly the tested candidate: the run whose dist-<sha> artifact to publish instead of rebuilding'
+        default: ''
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -16,11 +24,34 @@ permissions:
 # - test: the running test finishes (pushes come every 1-4 min and a test took ~3 in Oct and ~15-20 by 2026-11-13, so cancelling
 #   running tests would starve deploys); the newest push waits next, intermediate ones are dropped.
 # - deploy: a running deploy always finishes; the newest tested commit waits next.
-# Runs pass test in push order, so an older commit can never deploy after a newer one, and the
-# latest commit on main always ends up deployed once it passes tests.
+# QU1 2026-12-02 (merge train):
+# - `verify` decides whether the tests may be skipped: only when the merge train recorded this exact sha as having passed its
+#   full gate (landed.log on branch train/state). Any other run (a manual push, an unknown sha) tests as before.
+# - the deploy job runs scripts/deploy-guard.sh: if a newer APPLICATION-CODE commit is on main it stands down (that commit has its
+#   own deploy; an older run can never overwrite a newer one); if main only gained docs/tooling it publishes the tip, so a docs
+#   commit from the light lane can never strand a verified code revision.
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      verified: ${{ steps.v.outputs.verified }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - id: v
+        env:
+          SHA: ${{ inputs.sha }}
+        run: |
+          verified=false
+          if [ -n "$SHA" ] && git fetch -q origin train/state:refs/remotes/origin/train/state 2>/dev/null \
+             && git show origin/train/state:landed.log 2>/dev/null | grep -q "^$SHA "; then verified=true; fi
+          echo "verified=$verified" >> "$GITHUB_OUTPUT"; echo "sha '${SHA:-<push>}' passed the merge train gate: $verified"
   test:
+    needs: verify
+    if: needs.verify.outputs.verified != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45 # per shard. A hung test must not hold the run. The unsharded suite hit 42 min on 2026-11-29 (limit 45), so it runs as 6 parallel shards (~8 min each).
     strategy:
@@ -32,6 +63,8 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -39,7 +72,8 @@ jobs:
       - run: npm ci
       - run: npx vitest run --shard=${{ matrix.shard }}/6
   deploy:
-    needs: test
+    needs: [verify, test]
+    if: always() && needs.verify.result == 'success' && (needs.test.result == 'success' || needs.test.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -51,15 +85,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.sha || github.sha }}
           fetch-depth: 0 # full history: the build number is the commit count
-      - uses: actions/setup-node@v4
+      - id: guard
+        name: What to publish (scripts/deploy-guard.sh from main)
+        run: bash <(git show origin/main:scripts/deploy-guard.sh 2>/dev/null || { git fetch -q origin main; git show origin/main:scripts/deploy-guard.sh; })
+      - id: reuse
+        name: Reuse the build the train verified (same commit, same dist)
+        if: steps.guard.outputs.go == 'true' && steps.guard.outputs.same == 'true' && inputs.build_run != ''
+        continue-on-error: true # a missing artifact falls back to a normal build below
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "${{ inputs.build_run }}" -n "dist-${{ inputs.sha }}" -D dist
+      - if: steps.guard.outputs.go == 'true' && steps.reuse.outcome != 'success'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.guard.outputs.go == 'true' && steps.reuse.outcome != 'success'
+        run: npm ci
+      - if: steps.guard.outputs.go == 'true' && steps.reuse.outcome != 'success'
+        run: npm run build
+      - if: steps.guard.outputs.go == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
       - id: deployment
+        if: steps.guard.outputs.go == 'true'
         uses: actions/deploy-pages@v4

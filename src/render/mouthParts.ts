@@ -49,10 +49,12 @@ export function addMouthParts(grp: THREE.Group, a: MouthAnatomy, src: THREE.Mesh
     mesh.onBeforeRender = src.onBeforeRender; mesh.frustumCulled = false; grp.add(mesh); return mesh;
   };
   const [lx, ly] = a.lipFront, [cx, cy] = a.corner;
+  const km = Math.hypot(lx - cx, ly - cy) / 93; // MG5: every size below was measured on the oscar (lip-to-corner 93 px of its 1024 sheet); other species scale with their own mouth
   // the mouth lining sits behind the lips, between the corner and the front of the head; the gill chamber under the cover, red (gill filaments)
-  one(a.art + ':mouth', X((lx + cx) / 2 - 14), Y((ly + cy) / 2 + 2), 0.066, 0.07, 0.06, 0.6, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }), true); // BackSide: we look at the far inner wall of the cavity (concave), not at a pink ball
+  one(a.art + ':mouth', X((lx + cx) / 2 - 10 * km), Y((ly + cy) / 2 + 2 * km), 0.071 * km * 1024 / a.W, 0.07 * km * 1024 / a.W, 0.06 * km * 1024 / a.W, 0.6, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }), true); // BackSide: we look at the far inner wall of the cavity (concave), not at a pink ball
+  const kg = Math.sqrt((a.gillY[1] - a.gillY[0]) / 198); // oscar: the cover is 198 px tall on its sheet
   const gx = (a.gillRear[1] + a.gillHinge[1]) / 2, gy = (a.gillY[0] + a.gillY[1]) / 2;
-  one(a.art + ':gill', X(gx - 22), Y(gy), 0.03, 0.085, 0.026, 0.7, new THREE.MeshBasicMaterial({ map: filaments() }), false);
+  one(a.art + ':gill', X(gx - 22 * kg), Y(gy), 0.03 * kg * 1024 / a.W, 0.085 * kg * 1024 / a.W, 0.026 * kg * 1024 / a.W, 0.7, new THREE.MeshBasicMaterial({ map: filaments() }), false);
   if (typeof location !== 'undefined' && location.search.includes('teeth=1')) { // teeth (OFF by default for now, review 2026-12-01: details distract from the lips, jaw and cavity): rows along the mouth line (lower row 0.8, upper 0.9)
     const lineY = (x: number) => { const fx = X(lx), fy = Y(ly), sl = (Y(cy) - fy) / (X(cx) - fx), d = x - fx; return fy + 0.5 * sl * d + 0.5 * sl / (X(cx) - fx) * d * d; };
     for (const [up, rig] of [[false, 0.8], [true, 0.9]] as const) {

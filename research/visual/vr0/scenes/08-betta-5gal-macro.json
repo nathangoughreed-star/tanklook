@@ -1,0 +1,550 @@
+{
+ "version": 10,
+ "name": "Betta jewel",
+ "units": "in",
+ "tanks": [
+  {
+   "tank": {
+    "L": 406.4,
+    "H": 254,
+    "D": 203.2
+   },
+   "camera": {
+    "dist": 1400,
+    "az": 12,
+    "el": 2,
+    "zoom": 1.5
+   },
+   "render": {
+    "edge": "a2c",
+    "grid": false,
+    "rim": true,
+    "edges": true,
+    "beams": false,
+    "pop": 0.15,
+    "bg": "black",
+    "glass": "auto",
+    "bgSides": [
+     "back"
+    ],
+    "bgArc": 145,
+    "bgImages": [],
+    "glassType": "standard"
+   },
+   "light": {
+    "type": "led",
+    "count": 1,
+    "rows": 1,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 52,
+    "bright": 0.9,
+    "kelvin": 2700,
+    "room": 0.15,
+    "height": 20,
+    "watts": 28,
+    "tech": "led-white"
+   },
+   "substrate": {
+    "show": true,
+    "type": "black",
+    "custom": {
+     "grains": [
+      {
+       "grain": "sand",
+       "color": "#cbb894",
+       "share": 100
+      }
+     ],
+     "mix": 0.5
+    },
+    "fl": 38.099999999999994,
+    "fr": 38.099999999999994,
+    "bl": 76.19999999999999,
+    "br": 76.19999999999999
+   },
+   "layout": {
+    "id": "jungle",
+    "seed": 21,
+    "dens": {
+     "hard": 1,
+     "plant": 2,
+     "animal": 0
+    },
+    "ground": true
+   },
+   "water": {
+    "on": true,
+    "level": 1,
+    "opacity": 0,
+    "color": "#7fb8a8",
+    "salt": false
+   },
+   "terrain": {
+    "on": false,
+    "cols": 7,
+    "rows": 4,
+    "h": [],
+    "pools": []
+   },
+   "lid": "open",
+   "stand": {
+    "show": true,
+    "height": 762,
+    "finish": "black",
+    "style": "cabinet",
+    "table": {
+     "shape": "rect",
+     "L": 943,
+     "D": 486,
+     "x": 0,
+     "z": 0
+    }
+   },
+   "backdrop": {
+    "kind": "none",
+    "depth": 50,
+    "seed": 1
+   },
+   "grow": {
+    "feed": "co2",
+    "time": 0,
+    "mode": "rel"
+   },
+   "condition": {
+    "level": 0
+   },
+   "person": {
+    "show": false,
+    "height": 1750,
+    "side": "left"
+   },
+   "wall": {
+    "show": true,
+    "side": "back",
+    "color": "#d8d2c6"
+   },
+   "fish": [
+    {
+     "id": 5000,
+     "species": "betta",
+     "x": 186.14312690719962,
+     "y": 164.1645807444085,
+     "depth": 42.57177133783698,
+     "yaw": -5,
+     "pitch": 2,
+     "roll": -1,
+     "bend": -0.09,
+     "tl": 68,
+     "fin": 0.81,
+     "uid": "f7g4ulc6noi"
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "kind": "wood",
+     "variant": "branch",
+     "seed": 253757685,
+     "x": 207.18005657881497,
+     "depth": 94.66574580390005,
+     "lift": 0,
+     "yaw": -13,
+     "pitch": -5,
+     "tilt": -1,
+     "size": 308,
+     "uid": "i1g04lvq"
+    },
+    {
+     "id": 2,
+     "kind": "wood",
+     "variant": "spider",
+     "seed": 630895014,
+     "x": 221.11770210459824,
+     "depth": 124.0232896620035,
+     "lift": 0,
+     "yaw": -19,
+     "pitch": 5,
+     "tilt": -4,
+     "size": 158,
+     "uid": "i1ycsn0h"
+    },
+    {
+     "id": 3,
+     "kind": "stone",
+     "variant": "lava",
+     "seed": 728873873,
+     "x": 175.6469764778018,
+     "depth": 72.79467971358447,
+     "lift": 0,
+     "yaw": -149,
+     "pitch": 4,
+     "tilt": -6,
+     "size": 34,
+     "uid": "iunvuy4"
+    },
+    {
+     "id": 4,
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 958993828,
+     "x": 243.71812275295662,
+     "depth": 91.17406547831328,
+     "lift": 137.22058199709483,
+     "yaw": 13,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 47,
+     "uid": "i9sw8ph"
+    },
+    {
+     "id": 5,
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 241141874,
+     "x": 301.75751367598144,
+     "depth": 13.919261403572179,
+     "lift": 158.08339133946845,
+     "yaw": 1,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 40,
+     "uid": "i840hgv"
+    },
+    {
+     "id": 6,
+     "kind": "plant",
+     "variant": "anubias",
+     "seed": 982888981,
+     "x": 245.60506764060477,
+     "depth": 72.27668969225181,
+     "lift": 90.2887681524901,
+     "yaw": -11,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 55,
+     "uid": "ikte0fn"
+    },
+    {
+     "id": 7,
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 845128589,
+     "x": 256.6100380345712,
+     "depth": 73.50687011112856,
+     "lift": 35.3412827257943,
+     "yaw": 0,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 80,
+     "uid": "i5k5hyc"
+    },
+    {
+     "id": 8,
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 892720359,
+     "x": 167.10126847293571,
+     "depth": 100.50846093827398,
+     "lift": 69.49917003691391,
+     "yaw": 7,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 78,
+     "uid": "i19cg5ij"
+    },
+    {
+     "id": 9,
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 725125341,
+     "x": 149.6686144593823,
+     "depth": 109.00348247879575,
+     "lift": 28.301400416053298,
+     "yaw": -9,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 65,
+     "uid": "ij00kxi"
+    },
+    {
+     "id": 10,
+     "kind": "plant",
+     "variant": "stem",
+     "seed": 364518677,
+     "x": 15,
+     "depth": 188.2,
+     "lift": 0,
+     "yaw": -9,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 115,
+     "uid": "i1k6r73a"
+    },
+    {
+     "id": 11,
+     "kind": "plant",
+     "variant": "stem",
+     "seed": 503657998,
+     "x": 24.035277238392144,
+     "depth": 154.62822278309477,
+     "lift": 0,
+     "yaw": 10,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 116,
+     "uid": "i14gyhlk"
+    },
+    {
+     "id": 12,
+     "kind": "plant",
+     "variant": "stem",
+     "seed": 683745577,
+     "x": 15,
+     "depth": 188.2,
+     "lift": 0,
+     "yaw": 4,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 131,
+     "uid": "iv8cjy9"
+    },
+    {
+     "id": 13,
+     "kind": "plant",
+     "variant": "ozelot",
+     "seed": 182774501,
+     "x": 389.640647211343,
+     "depth": 15,
+     "lift": 0,
+     "yaw": 15,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 51,
+     "uid": "i1si2z5q"
+    },
+    {
+     "id": 14,
+     "kind": "plant",
+     "variant": "ozelot",
+     "seed": 734836036,
+     "x": 391.4,
+     "depth": 24.908275961125433,
+     "lift": 0,
+     "yaw": -3,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 54,
+     "uid": "ioz1d4o"
+    },
+    {
+     "id": 15,
+     "kind": "plant",
+     "variant": "lotus",
+     "seed": 56172356,
+     "x": 324.9304702880978,
+     "depth": 28.297156367819756,
+     "lift": 0,
+     "yaw": -8,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 62,
+     "uid": "i7z9i3i"
+    },
+    {
+     "id": 16,
+     "kind": "plant",
+     "variant": "lotus",
+     "seed": 407058368,
+     "x": 339.4111940561838,
+     "depth": 39.50601918422356,
+     "lift": 0,
+     "yaw": -7,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 62,
+     "uid": "i1rsqadn"
+    },
+    {
+     "id": 17,
+     "kind": "plant",
+     "variant": "ozelot",
+     "seed": 984680936,
+     "x": 44.36286933770775,
+     "depth": 128.9271038299948,
+     "lift": 0,
+     "yaw": -8,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 112,
+     "uid": "ip4uiqo"
+    },
+    {
+     "id": 18,
+     "kind": "plant",
+     "variant": "ozelot",
+     "seed": 133591116,
+     "x": 54.92080002088324,
+     "depth": 116.99836327341967,
+     "lift": 0,
+     "yaw": -4,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 89,
+     "uid": "i1gornx1"
+    },
+    {
+     "id": 19,
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 735433649,
+     "x": 170.03912485665933,
+     "depth": 69.04245520899016,
+     "lift": 23,
+     "yaw": -7,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 76,
+     "uid": "i1ocnvd9"
+    },
+    {
+     "id": 20,
+     "kind": "plant",
+     "variant": "grass",
+     "seed": 457887958,
+     "x": 386.09854298380014,
+     "depth": 22.400425274875012,
+     "lift": 0,
+     "yaw": -9,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 43,
+     "uid": "icwdkct"
+    },
+    {
+     "id": 21,
+     "kind": "plant",
+     "variant": "grass",
+     "seed": 925182970,
+     "x": 391.4,
+     "depth": 41.906817183535765,
+     "lift": 0,
+     "yaw": 9,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 50,
+     "uid": "iscipv7"
+    },
+    {
+     "id": 22,
+     "kind": "plant",
+     "variant": "crypt",
+     "seed": 347381514,
+     "x": 319.75231169095633,
+     "depth": 27.664761137723918,
+     "lift": 0,
+     "yaw": -15,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 39,
+     "uid": "i156dbgp"
+    },
+    {
+     "id": 23,
+     "kind": "plant",
+     "variant": "crypt",
+     "seed": 125058791,
+     "x": 366.30226620194316,
+     "depth": 73.68488466516882,
+     "lift": 0,
+     "yaw": -3,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 58,
+     "uid": "i10xgbh3"
+    },
+    {
+     "id": 24,
+     "kind": "plant",
+     "variant": "salvinia",
+     "seed": 251618039,
+     "x": 212.03121696695686,
+     "depth": 57.74213109709322,
+     "lift": 0,
+     "yaw": 104,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 200,
+     "spread": 92,
+     "uid": "i15vb38k"
+    },
+    {
+     "id": 25,
+     "kind": "plant",
+     "variant": "salvinia",
+     "seed": 108903242,
+     "x": 148.327408048138,
+     "depth": 159.87977348402143,
+     "lift": 0,
+     "yaw": 18,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 200,
+     "spread": 96,
+     "uid": "ipzs1k8"
+    },
+    {
+     "id": 26,
+     "kind": "plant",
+     "variant": "salvinia",
+     "seed": 685696119,
+     "x": 179.75461301796136,
+     "depth": 61.29129411585628,
+     "lift": 0,
+     "yaw": 13,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 200,
+     "spread": 95,
+     "uid": "ibphigc"
+    },
+    {
+     "id": 27,
+     "kind": "plant",
+     "variant": "salvinia",
+     "seed": 736234643,
+     "x": 240.28502696879207,
+     "depth": 105.98443989254534,
+     "lift": 0,
+     "yaw": -49,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 200,
+     "spread": 173,
+     "uid": "i1ck8mjk"
+    }
+   ],
+   "patches": [],
+   "tech": {
+    "rows": {
+     "filter": "none",
+     "heater": "none",
+     "chiller": "none",
+     "co2": "none",
+     "ferts": "none",
+     "air": "none",
+     "uv": "none",
+     "skimmer": "none",
+     "flow": "none",
+     "ato": "none",
+     "surfskim": "none"
+    },
+    "heaters": [],
+    "filters": []
+   },
+   "stockFirst": true
+  }
+ ],
+ "active": 0,
+ "camLock": true
+}
