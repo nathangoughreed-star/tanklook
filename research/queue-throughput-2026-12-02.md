@@ -166,3 +166,27 @@ Owner = branch prefix (every commit is authored 'Nathan Reed' or 'merge-queue').
 | worktree-tv1-test-vessel-5cca750f | worktree-tv1-test-vessel | 12-02 08:00 | docs | not read (no annotation fetched) | YES: branch is an ancestor of main | TV1 (R265): the test dish also offers 'Pour it with the brus |
 | worktree-tv1-test-vessel-cbc559b5 | worktree-tv1-test-vessel | 12-02 13:27 | code | land step | 7/9 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into HEAD |
 | xenodochial-fermi-6bb603-a6f99dde | xenodochial-fermi-6bb603 | 12-02 13:27 | code | npm run build (log not read) | 1/2 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into HEAD |
+
+## 8. Merge train (Nathan approved the architecture 2026-12-02; full vitest stays a gate, run once per batch)
+
+Design: `.github/workflows/queue.yml` (train) + `queue-light.yml` (docs and tooling lane), scripts `queue-plan.sh`, `queue-decide.sh`,
+`queue-light.sh`, `queue-lib.sh`, `shard-files.mjs`, `vitest-report.mjs`, toy test `queue-train-test.sh` (runs in the smoke check).
+Batch of up to 6 code entries (repo variable `TRAIN_BATCH_MAX`) merged on a pinned main into one candidate; smoke + `npm run build` +
+6 time-balanced vitest shards on the candidate; green lands exactly that candidate; red splits in halves (left first, each half on the
+current main) until one entry is left, which goes to `failed/<name>` with the failure lines. Bisect queue, shard times and the retry log
+live on branch `train/state`. Tests that pass only on retry are warnings + job summary + `train/state:retries.log`.
+
+Migration: phase A (landed first) adds everything inert (dormant `queue-train.yml`, dispatch-only `queue-light.yml`, deploy.yml inputs).
+Phase B swaps `queue.yml` for the train and gives the light lane its triggers. Every train run first cancels queued or running runs of
+`queue.yml` that are not train runs (display title does not start with `train`). A cancelled old run never deletes its `ready/` ref (only
+a landing or a move to `failed/` does), so the entry stays and the train takes it in a batch.
+
+### Revert to the old queue (one command)
+From a worktree on current main, with `<B>` = the sha of the phase B commit (printed in the phase B report and in `git log --oneline -3 -- .github/workflows/queue.yml`):
+
+    git revert --no-edit <B> && bash scripts/queue.sh
+
+The reverted branch carries the old `queue.yml`, so the old per-entry pipeline processes that entry itself (a ready/ branch runs the workflow
+file it carries). It restores the old `queue.yml` triggers and turns off the light lane (its push/schedule triggers go with phase B).
+Emergency, if the train is misbehaving and nothing can land: Nathan can disable "Merge queue" and "Merge queue (light lane)" under
+GitHub Actions, then push the reverted queue.yml to a `ready/` branch. `train/state` and `train/cand-*` branches can be left alone.
