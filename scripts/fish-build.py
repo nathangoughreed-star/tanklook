@@ -218,6 +218,8 @@ fincommon = [v for i, v in enumerate(common) if not (v == '--clip-head' or (i an
 fin_src = os.path.join(work, 'side_full.png')
 if (spec.get('body_recolour') or {}).get('pectoral') is not None and (spec.get('pectoral') or {}).get('poly'):   # clear pectorals the sheet painted coloured (harlequin)
     import fishrecolour; fishrecolour.recolour_poly(fin_src, os.path.join(work, 'side_full_fin.png'), spec['pectoral']['poly'], spec['body_recolour']['pectoral'], spec['body_recolour']); fin_src = os.path.join(work, 'side_full_fin.png')
+if spec.get('pectoral_tint') and (spec.get('pectoral') or {}).get('poly'):   # warm a sheet-grey pectoral (bumblebee goby, R270)
+    import fishrecolour; fishrecolour.tint_poly(fin_src, os.path.join(work, 'side_full_pectint.png'), spec['pectoral']['poly'], spec['pectoral_tint']['rgb'], spec['pectoral_tint']['amt']); fin_src = os.path.join(work, 'side_full_pectint.png')
 run(S('fish-cutout-card.py'), fin_src, anat, fincard, *fincommon)
 proj_src = os.path.join(work, 'sheet.png')
 if spec.get('body_recolour'):   # the top and front panels show no fins: the whole fish there gets the body colour
