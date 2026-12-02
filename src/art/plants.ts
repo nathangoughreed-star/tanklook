@@ -269,18 +269,18 @@ export const PLANT3D: Partial<Record<PlantType, Plant3D>> = {
     cols: [['#4a7e30', '#86b858'], ['#548836', '#92c262'], ['#46782c', '#7eb052']], under: '#6a8a4a', seg: [3, 5] } },
   // Amazon frogbit (Limnobium laevigatum): rosettes of round-to-kidney, glossy, slightly cupped leaves on short stalks, spongy
   // and pale underneath, veins faint; long fine pale roots. FP1 (R276, 2026-12-02): finer outline (no hexagons), rim turned up,
-  // faint arching veins, a wider spread of greens per leaf. Look written from the Queensland / NT weed ID sheets (orbicular to
-  // reniform, glossy above, sponge beneath, palmate veins inconspicuous): research/screens/FP1/README.md
-  frogbit: { grow: { speed: 'fast', overflow: 'spread', len: [70, 700], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#b8b898', float: { per: [0.45, 0.6], leaves: [4, 6], roots: [3, 6], rootLen: [40, 140] }, leaf: {
-    len: [16, 28], wid: 0.95, prof: [1, 0.42], rise: [1.3, 1.48], arch: 0.05, twist: 0.1, fold: 0.34, wave: [0.025, 5], pet: 0.3,
-    cols: [['#3a7a2a', '#6cb04a'], ['#42842e', '#78bc54'], ['#367226', '#64a844'], ['#4e8a2e', '#86c254'], ['#2e6a26', '#58a040'], ['#5a8e30', '#92c458']], under: '#8a9a6a', rib: '#9acc7a', veins: { col: '#2e6c22', n: 3, w: 0.05 }, seg: [7, 9] } },
+  // smooth round discs, no veins, a spread of greens per leaf. Photos viewed: Wikimedia Commons Limnobium_laevigatum.JPG and Amazon_Frogbit.jpg (round, flat,
+  // saturated mid green, veinless): research/screens/FP1/README.md
+  frogbit: { grow: { speed: 'fast', overflow: 'spread', len: [70, 700], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#8aa868', float: { per: [0.45, 0.6], leaves: [4, 6], roots: [3, 6], rootLen: [40, 140] }, leaf: {
+    len: [16, 28], wid: 0.95, prof: [1, 0.42], rise: [1.3, 1.48], arch: 0.05, twist: 0.1, fold: 0.12, wave: [0, 0], pet: 0.3,
+    cols: [['#3e8e30', '#5cb046'], ['#4a9a36', '#68bc4c'], ['#38822c', '#52a43e'], ['#58a63a', '#78c654'], ['#46963a', '#62b84e']], under: '#8a9a6a', seg: [6, 9] } },
   // Water lettuce (Pistia stratiotes): open rosettes of thick, velvety, pale grey-green leaves, widest at the blunt, wavy-edged
   // tip (obovate / spatulate), 6-15 parallel ridged veins fanning from the spongy base, rim turned up; feathery dark roots.
   // FP1 (R276): fine mesh (no flat triangles), cupped rim, ridges, vein colour, six greens (deep to yellow-green to grey-green)
   // so no two leaves match. Look from UF/IFAS pisstra.pdf, UMN Extension, Penn State Sea Grant, NCSU (research/screens/FP1/README.md)
   lettuce: { grow: { speed: 'medium', overflow: 'spread', len: [90, 700], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#4a4636', float: { per: [0.13, 0.18], leaves: [7, 11], roots: [6, 10], rootLen: [40, 110] }, leaf: {
-    len: [28, 55], wid: 0.74, prof: [1.6, 0.34], rise: [0.55, 1.25], arch: 0.45, twist: 0.12, fold: 0.6, wave: [0.05, 9], pet: 0,
-    cols: [['#3e7a30', '#76ac56'], ['#5a8c40', '#92ba6c'], ['#6e905a', '#a2be86'], ['#8ca852', '#c2d27c'], ['#52906a', '#8cc296'], ['#96b45c', '#cadc86']], under: '#b4c0a0', rib: '#d6e4b8', veins: { col: '#3c6a30', n: 8, w: 0.2 }, seg: [14, 17] } },
+    len: [28, 55], wid: 0.74, prof: [1.6, 0.34], rise: [0.55, 1.25], arch: 0.45, twist: 0.12, fold: 0.95, wave: [0.06, 9], pet: 0,
+    cols: [['#3c7a24', '#6aa83c'], ['#468a2c', '#76b444'], ['#54902e', '#84bc4c'], ['#3c7048', '#66a070'], ['#6a9a2c', '#98c840'], ['#2e6624', '#58903a']], under: '#7a9a58', rib: '#d2e6a8', veins: { col: '#b4d484', n: 8, w: 0.2 }, seg: [9, 9] } },
   // Tiger lotus (Nymphaea zenkeri): a bulb with broad, rounded, red leaves blotched dark maroon; grown on, it sends lily
   // pads up on long stalks to lie on the water (lane GR2). Size = the submersed leaves' height
   lotus: { grow: { speed: 'fast', overflow: 'spread', len: [40, 250], more: 3 }, sway: 0.15, form: 'rosette', n: [7, 11], spread: 0.08, stalk: '#5a2a26', leaf: {
