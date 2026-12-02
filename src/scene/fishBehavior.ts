@@ -258,3 +258,9 @@ export const gulpFor = (id: string, bottom: boolean, dark: boolean): { perHour: 
   const g = GULP[id]; if (!g || !(g.perHour > 0)) return undefined;
   return { perHour: g.perHour * (dark ? g.night ?? 1 : 1), dart: g.dart ?? bottom };
 };
+
+/** R254 (FN2, Nathan 2026-12-01): share of the dorsal / anal fin folded at REST, 0..1 (shader uDFold; pose.dorsalFold overrides it). A relaxed cichlid, puffer or marine perch holds
+ *  the dorsal at least partly raised: Commons photos of kribensis hovering and resting (Cichlidae_Pelvicachromis_pulcher_4.jpg, Barwniak_i_narybek.JPG) show it up, and the hobby reads a
+ *  tight clamp as stress, submission or illness. So nothing is folded by default (FA1: the card pose is the default look). Behavior folds it for
+ *  darting, hiding in cover and squeezing through cover (pose.dorsalFold = 1) and raises it to display. Evidence: research/behavior/dorsal-fin-posture.md. */
+export const DORSAL_REST: Record<string, number> = {}; // FA1 (R266, Nathan 2026-12-02): empty: every fish rests with its fins as on its approved card (the oscar's 0.5 folded its dorsal to a low ridge); add a species only where Nathan asks, with a photo

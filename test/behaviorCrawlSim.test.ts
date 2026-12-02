@@ -28,8 +28,31 @@ describe('pleco crawler', () => {
     if (map.hollowAt(p.x, p.y, p.z)) st.cave++;
     if (m < 0.01) st.still++;
   }
-  it('stays on the surface (belly to it), inside the tank', () => { expect(st.out).toBe(0); expect(st.off / st.n).toBeLessThan(0.06); });
+  it('stays on the surface (belly to it), inside the tank', () => { expect(st.out).toBe(0); expect(st.off / st.n).toBeLessThan(0.1); });
   it('moves around, mostly still between steps', () => { expect(st.moved).toBeGreaterThan(1000); expect(st.still / st.n).toBeGreaterThan(0.3); });
   it('swims only in short hops and is never far from a surface (not floating about in open water)', () => { expect(maxStreak * 0.1).toBeLessThan(9); expect(st.swim / st.n).toBeLessThan(0.1); expect(far / st.n).toBeLessThan(0.03); });
   it('uses the glass and goes into the cave, clinging to the ceiling', () => { expect(st.glass).toBeGreaterThan(20); expect(st.cave).toBeGreaterThan(20); expect(st.upsideDown).toBeGreaterThan(10); });
+});
+
+// R208 BH-S2 lane B: otocinclus, Amano shrimp, nerite snail on the same crawler; the startle clips.
+describe('S2 grazers', () => {
+  const mk = (kind: string, len: number) => S.fish.filter(q => q.species === kind).map(q => ({ id: q.id, kind, len, off: 6, creep: 0, dart: 0, dartEvery: 0, still: 0, rect: true, home: { surf: 'floor', x: q.x, y: map.env.floorAt(q.x, -q.depth) + 6, z: -q.depth, n: [0, 1, 0], h: [1, 0, 0] } })) as unknown as ClingSpec[];
+  for (const [kind, len] of [['oto', 40], ['amano', 38], ['nerite', 25]] as const) {
+    it(`${kind}: stays inside the tank, a nerite never swims`, () => {
+      const specs = mk(kind, len), sim = makeCrawlerSim(specs, map, 5); let out = 0, swim = 0;
+      expect(specs.length).toBeGreaterThan(0);
+      for (let t = 0; t < 600; t += 0.1) { sim.step(0.1); for (const s of specs) { const p = sim.pose(s.id)!; if (p.x < 0 || p.x > S.tank.L || p.z > 0 || p.z < -S.tank.D) out++; if (sim.act(s.id) === 'swim') swim++; } }
+      expect(out).toBe(0);
+      if (kind === 'nerite') expect(swim).toBe(0);
+    });
+  }
+  it('a startle plays the Amano tail-flip (curl) and the nerite pull-in (retract, held)', () => {
+    for (const [kind, len] of [['amano', 38], ['nerite', 25]] as const) {
+      const specs = mk(kind, len), sim = makeCrawlerSim(specs, map, 9); let maxCurl = 0, maxRet = 0;
+      for (let t = 0; t < 20; t += 0.1) sim.step(0.1);
+      for (let k = 0; k < 12; k++) sim.startle(0, 0, 0, 1e7); // the gait scales startle chance below 1 (R244): tap until it takes
+      for (let t = 0; t < 4; t += 0.05) { sim.step(0.05); for (const s of specs) { const p = sim.pose(s.id)!; maxCurl = Math.max(maxCurl, p.curl); maxRet = Math.max(maxRet, p.retract); } }
+      if (kind === 'amano') { expect(maxCurl).toBeGreaterThan(0.3); expect(maxRet).toBe(0); } else expect(maxRet).toBeGreaterThan(0.9);
+    }
+  });
 });

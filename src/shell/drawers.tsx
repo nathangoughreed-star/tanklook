@@ -2,7 +2,8 @@
 // editing (Set my space, feeding, limits) comes with the sections that own those settings (§3: one home per setting).
 import { useState } from 'preact/hooks';
 import { atPlantingOn, onAtPlanting } from './logic/planting';
-import { openLimit } from './constraints';
+import type { LimitGroup } from './logic/constraints';
+const openLimit = (group: LimitGroup) => openSection('constraints', group);   // was imported from ./constraints, which pulled the whole Constraints screen into the cold chunk (lane SZ1)
 import { openSection } from './open';
 import { DEAL_NOTE, type ApplyPlan } from './logic/deals';
 import { goTargetOf, type FixPlan, type GoTarget } from './logic/noteFixes';
@@ -12,6 +13,7 @@ import { Icon, Meter, Pill } from './ui';
 import { useEffect, useState as useS } from 'preact/hooks';
 import { aqView, aqCheck, onAq } from './logic/aq';
 import type { TankSetup } from '../scene/types';
+import { WhyPie } from './whyPie';
 
 /** R117: "Fix it" takes the user to the section where the problem is fixed by hand. It navigates only: nothing is applied. */
 function GoButton({ to, label = 'Fix it' }: { to: GoTarget; label?: string }) {
@@ -33,13 +35,26 @@ function AqRow({ S }: { S: TankSetup }) {
   );
 }
 
+/** SX1 (R152): "Who fills it?" under a bar: each species' points of the bar, biggest first, with the plain-words reasons. Built only when opened. */
+function Who({ b }: { b: HabitatView['bars'][number] }) {
+  const [open, setOpen] = useState(false);
+  if (!b.why) return null;
+  const w = open ? b.why() : undefined;
+  return (
+    <details class="who pie" data-who={b.key} onToggle={e => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
+      <summary>Who fills it?</summary>
+      {w ? <WhyPie w={w} barText={b.bar.text} /> : null}
+    </details>
+  );
+}
+
 function Habitat({ v, aq, onFix }: { v: HabitatView; aq?: boolean; onFix?: (p: FixPlan) => void }) {
   return (
     <>
       <div class="drow"><span class="cap">Verdict</span><Pill tone={v.pill.tone}>{v.pill.word}</Pill></div>
       <div class="hint">{v.sizeLine}</div>
       {v.empty ? <div class="hint">No animals in the water yet: the check fills in as you add them.</div> : null}
-      {v.warnings.map(w => <div class={`dwarn ${w.tone}`}>{w.text}</div>)}
+      {v.warnings.map(w => <details class={`dwarn concern ${w.tone}`} data-concern><summary>{w.short}</summary><div class="hint">{w.text}</div>{w.how.length ? <ul class="dlist" data-how>{w.how.map(h => <li>{h}</li>)}</ul> : null}</details>)}
       {v.bars.map(b => (
         <div class="dbar">
           <div class="drow"><span>{b.label}</span><b>{b.bar.text}</b></div>
@@ -48,13 +63,14 @@ function Habitat({ v, aq, onFix }: { v: HabitatView; aq?: boolean; onFix?: (p: F
           {b.topLines.length ? <ul class="dlist">{b.topLines.map(t => <li>{t}</li>)}</ul> : null}
           {b.room?.countAs.length ? <ul class="dlist" data-countas>{b.room.countAs.map(t => <li>{t}</li>)}</ul> : null}
           {b.room?.headroom ? <div class="hint" data-headroom>{b.room.headroom}</div> : null}
+          <Who b={b} />
         </div>
       ))}
       {v.cats.length ? <div class="cap">By topic</div> : null}
       {v.cats.map(c => (
         <div class="dcat">
           <div class="drow"><span>{c.label}</span><Pill tone={c.tone}>{c.word}</Pill></div>
-          {c.items.length ? <ul class="dlist">{c.items.map(t => <li>{t.text}{t.fix && onFix ? <> <button type="button" class="btn sm primary fixit" data-lifefix={t.fix.ids[0]} title={t.fix.describe} onClick={() => onFix(t.fix!)}>{t.fix.what}</button>{t.go ? <> <GoButton to={t.go} label="Choose yourself" /></> : null}</> : t.go ? <> <GoButton to={t.go} /></> : null}</li>)}</ul> : null}
+          {c.items.length ? <ul class="dlist">{c.items.map(t => <li><details class="concern" data-concern><summary>{t.short}</summary><div class="hint">{t.text}</div>{t.how.length ? <><div class="cap">What would change it</div><ul class="dlist" data-how>{t.how.map(h => <li>{h}</li>)}</ul></> : null}{' '}{t.fix && onFix ? <> <button type="button" class="btn sm primary fixit" data-lifefix={t.fix.ids[0]} title={t.fix.describe} onClick={() => onFix(t.fix!)}>{t.fix.what}</button>{t.go ? <> <GoButton to={t.go} label="Choose yourself" /></> : null}</> : t.go ? <> <GoButton to={t.go} /></> : null}</details></li>)}</ul> : null}
         </div>
       ))}
       {v.reason ? <div class="hint">{v.reason}</div> : null}

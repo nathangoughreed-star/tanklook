@@ -982,6 +982,9 @@ body.watching, body.watching canvas { cursor: none; }
 .blend2 .bsrow .bend:last-child { text-align: right; }
 .blend2 .bcols { display: inline-flex; align-items: center; gap: var(--s2); }
 .blend2 .bsize { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.blend2 .bsum { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); color: var(--text-2); font-size: var(--fs-sm); }
+.blend2 .bsumg { display: inline-flex; align-items: center; gap: 6px; }
+.blend2 .bsumg i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); }
 .blend2 .bshape > .btn { margin-top: 4px; }
 
 /* EV1 (R222, 2026-11-30): phone clipping. (1) The check strip fits at 390 and 360 wide: Habitat, price, water and Notes all show without scrolling (the strip scrolls only as a last resort).
@@ -999,6 +1002,25 @@ body.watching, body.watching canvas { cursor: none; }
 .ui2app > .viewer { position: relative; }
 .plantingbar button { flex: none; white-space: nowrap; }
 .plantingbar { flex-wrap: wrap; justify-content: center; position: absolute; top: var(--s3); left: 50%; transform: translateX(-50%); z-index: var(--z-toast); display: flex; align-items: center; gap: var(--s2); max-width: calc(100% - 2 * var(--s3)); padding: var(--s2) var(--s3); border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--line); font-size: var(--fs-sm, 13px); box-shadow: var(--shadow); }
+/* SX1 (R152): "Who fills it?" per-species working under a Habitat bar */
+.who summary { cursor: pointer; color: var(--accent); font-size: var(--fs-sm); }
+.whylist { list-style: none; padding: 0; margin-top: var(--s1); }
+.whylist li b { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 600; }
+/* R242: a concern is one short line; the tap opens the full text and the fixes */
+details.concern > summary { cursor: pointer; list-style: none; }
+details.concern > summary::before { content: '\25B8'; display: inline-block; width: 1em; color: var(--text-3); }
+details.concern[open] > summary::before { content: '\25BE'; }
+details.concern > .hint, details.concern > .cap, details.concern > .dlist { margin: var(--s1) 0 var(--s1) 1em; }
+/* R242: the pie */
+.whypie { display: grid; gap: var(--s1); }
+.whypie svg { justify-self: center; }
+.pieempty { fill: var(--surface-2, #2a2f36); } .pieedge { fill: none; stroke: var(--border, #3a4048); stroke-width: 1; }
+.pieanimal { stroke: #fff; stroke-width: 1; stroke-dasharray: 3 2.5; opacity: .75; }
+.whypie g.sel path { stroke: var(--text); stroke-width: 2; }
+.pielegend { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: var(--fs-sm); }
+.pielegend .legend { display: flex; gap: var(--s1); align-items: center; width: 100%; justify-content: flex-start; } .pielegend .legend b { margin-left: auto; }
+.pielegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; } .pielegend i.empty { background: var(--surface-2, #2a2f36); border: 1px solid var(--border, #3a4048); }
+.piedetail { font-size: var(--fs-sm); display: grid; gap: 2px; }
 
 /* R230 price history chart (lazy) */
 .pricehist { margin-top: var(--s1); } .pricehist-btn { padding-left: 0; display: inline-flex; cursor: pointer; }

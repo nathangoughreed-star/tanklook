@@ -26,6 +26,8 @@ export interface ScatterSpec {
   /** Grains (3D substrate): lift and pile also in units of each copy's size (sunk in: negative lift), the pile grid's
    *  cell (mm, default 10), and a palette each copy's colour is drawn from (default: a warm jitter round white). */
   liftK?: [number, number]; pileK?: number; cell?: number; palette?: THREE.Color[];
+  /** R264: widens the per-copy brightness / warmth spread of the default (no palette) colour jitter; 1 = as before (litter sets more). */
+  spread?: number;
   /** Brush patches (lane SB): the floor-plan points to use, in order, instead of random ones over the whole floor (count / clump ignored). */
   at?: [number, number][];
   /** VF-C2 (fx mix): size sorting, 0 = fine .. 1 = coarse at a floor-plan point: a copy's size is drawn from the lower 60 % of its range where 0, the upper 60 % where 1. */
@@ -129,7 +131,7 @@ export function scatter(T: Tank, ground: GroundAt, spec: ScatterSpec): THREE.Ins
       const lum = (c0.r + c0.g + c0.b) / 3, gl = q > 0.95 ? 0.4 : grey;
       col.setRGB((c0.r + (lum - c0.r) * gl) * m * (1 + warm), (c0.g + (lum - c0.g) * gl) * m, (c0.b + (lum - c0.b) * gl) * m * (1 - warm));
     } else if (spec.palette) col.copy(spec.palette[Math.floor(pal * spec.palette.length)]).multiplyScalar(0.85 + shade * 0.3);
-    else col.setRGB(0.82 + shade * 0.3, 0.82 + shade * 0.3 - (hue - 0.5) * 0.06, 0.82 + shade * 0.3 - (hue - 0.5) * 0.12);
+    else { const sp = spec.spread ?? 1, m = Math.max(0.12, 0.97 + (shade - 0.5) * 0.3 * sp); col.setRGB(m, m - (hue - 0.5) * 0.06 * sp, m - (hue - 0.5) * 0.12 * sp); }
     tint[ki].push(col.r * k, col.g * k, col.b * k);
     placed++;
   }
@@ -289,5 +291,5 @@ export function litterMeshes(S: TankSetup, T: Tank, ground: GroundAt, area = foo
   const l = S.substrate.litter; if (!l?.density) return [];
   const wy = S.water.on ? waterY(T, S.water.level) : -Infinity;
   return scatter(T, ground, { seed: l.seed, count: litterCount(l, area), kinds: leafKinds(l.leaf), lift: [0.3, 0.9], pile: 1.2, tilt: 0.03, slope: 0.55, clump: 0.7, drape: true, flat: 0.09, maxLift: 3, maxPitch: 0.09, maxPile: 5, // 5 deg each, 3 mm, a 5 mm pile: litter lies on the bed
-    shade: y => (y < wy ? 0.55 : 1) });
+    spread: 6.5, shade: y => (y < wy ? 0.55 : 1) });
 }

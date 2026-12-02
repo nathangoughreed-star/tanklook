@@ -10,6 +10,7 @@ import { ALGAE_GLSL, ALGAE_STEP, AU, setAlgaeUniforms } from './algae';
 import { WATER_FILTER_GLSL, waterHue } from './waterTint';
 import { FXU } from './fx';
 import { SWIM, SWIM_DECL, SWIM_VERT } from './swim';
+import { MOUTH_DECL, MOUTH_FRAG_CUT, MOUTH_FRAG_TINT } from './mouth'; // MG2
 import { CAUS_DARK, CAUS_MEAN, CAUS_PEAK, CAUS_OFF, causticTexture } from './caustics';
 import { clamp } from '../scene/physics';
 import type { ConditionSettings, LightSettings, Tank, WaterSettings } from '../scene/types';
@@ -98,7 +99,7 @@ export const LU = {
   uTankMin: { value: new THREE.Vector3() }, uTankMax: { value: new THREE.Vector3() }, uTankRound: { value: 0 },
   uWater: { value: new THREE.Vector4() }, uClip: { value: new Float32Array(AQ_CLIP * 3) }, uClipN: { value: 0 }, uWCol: { value: new THREE.Color() }, uWTint: { value: new THREE.Vector4(1, 1, 1, 0) }, uPop: { value: 0 },
   // light map (beam overlay): on, weight per emitter, the beam's concentration (see aqIrr)
-  uMapOn: { value: 0 }, uMapW: { value: 1 }, uMapGain: { value: 1 },
+  uEdgeK: { value: 1 }, uMapOn: { value: 0 }, uMapW: { value: 1 }, uMapGain: { value: 1 },
   // light output (lane K; watts set): the map in real units, a port of scene/lightout.ts bandsAt. uLoA: phi x 1e6 /
   // norm (per emitter), water surface y, losses x the PAR-override scale, wall-image weight (0 = no images);
   // uLoM: beam exponent (cos^m); uLoInd: bounced light per band (x the override scale); uLoWall: tank L, D; uLoK: absorption per mm per band; uLoSplit: photon share per band; uLoOut: per-band weight of
@@ -214,6 +215,17 @@ void main() {
  * Uniforms only (uFxLine, the shared water box): switching it never recompiles; one program for every pane.
  */
 export const LINE_MM = 0.9, MENISCUS_MM = 4, PANE_REFL = 0.018, PANE_FRESNEL = 0.025, PANE_SHEEN = 5.0; // reflection halved (2026-11-12: a white veil)
+/** V19: the glass's thin edge faces are unlit basic materials; this scales their colour with the scene light (LU.uEdgeK: a floor of EDGE_MIN so the boundary stays readable at night). */
+export const EDGE_MIN = 0.35;
+export function glassEdge(m: THREE.MeshBasicMaterial) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uEdgeK = LU.uEdgeK;
+    sh.fragmentShader = 'uniform float uEdgeK;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor.rgb *= uEdgeK;');
+  };
+  m.customProgramCacheKey = () => 'glass-edge';
+  return m;
+}
+
 export function glassFx(m: THREE.MeshBasicMaterial) {
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, SHEEN_U, { uFxSheen: FXU.uFxSheen, uFxLine: FXU.uFxLine, uWater: LU.uWater, uCausK: LU.uCausK, uTankMax: LU.uTankMax });
@@ -272,6 +284,7 @@ export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams 
   const on = l.type !== 'flat'; LU.uMode.value = on ? 1 : 2; if (!on) LU.uAmb.value = roomLevel(roomOf(l));
   const ck = (on && CAUS_BY_TYPE[l.type]) || [0, 0]; LU.uCausK.value.x = ck[0]; LU.uCausK.value.y = ck[1];
   const lo = on && S ? lightOutCached({ ...S, tank: T }) : null, bright = lo ? renderBright(lo, l.bright) : clamp(l.bright, 0.2, 2.5);
+  LU.uEdgeK.value = EDGE_MIN + (1 - EDGE_MIN) * clamp(on ? bright : roomLevel(roomOf(l)), 0, 1); // V19
   if (on && S && !lo) warmSoon({ ...S, tank: T });
   // light map: a spot bulb or a tube counts as one light; an LED bar's emitters share the output of four bulbs
   LU.uMapOn.value = on && beams ? 1 : 0;
@@ -588,6 +601,12 @@ export const DEPTH_MAX = 0.08, DEPTH_HUE = 0.5, DEPTH_FROM = 0.5, DEPTH_SAT = 0.
 /** Fish-only light cap (lane FA2): 1 = a fish's light gain never exceeds 1 and its highlight shoulder starts at 0.82; 0 = the old lift (A/B in the dev page: window.__fishCap). */
 export const FISH_CAP = { value: 1 };
 if (import.meta.env?.DEV && typeof window !== 'undefined') (window as unknown as { __fishCap: unknown }).__fishCap = FISH_CAP;
+/** R239 step 3 (Nathan 2026-12-01: "model them as actual spines with webbing"): thin dark ray lines with a lighter, thinner-looking web between them on a median fin (no geometry, no new texture; faded out where the rays are finer than a pixel). */
+const FIN_RAYS = `#ifdef USE_MAP
+if (vFinR > 0.02 && uFnRay > 0.5) { float frPh = vMapUv.x * 280.0, frA = smoothstep(0.02, 0.06, vFinR) * (1.0 - smoothstep(1.0, 2.2, fwidth(frPh))), frR = pow(0.5 + 0.5 * cos(frPh), 3.0);
+  outgoingLight *= 1.0 - 0.17 * frA * frR; outgoingLight *= 1.0 + 0.07 * frA * (1.0 - frR) * smoothstep(0.03, 0.2, vFinR); }
+#endif
+`;
 function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithUniforms) {
   this.userData.pre?.(shader); // the material's own patch (hardscape: glass clip and grit) still applies under the lighting
   Object.assign(shader.uniforms, LU, CAST, AU, FXU, CAUS(), { uAlgH: { value: this.userData.solid ? 1 : 0 }, uCard: { value: this.userData.card ? 1 : 0 }, uSub: { value: this.userData.sub ? 1 : 0 }, uFish: { value: this.userData.fish ? 1 : 0 }, uPane: { value: this.userData.pane ? 1 : 0 }, uRoomMat: { value: this.userData.room ? 1 : 0 }, uFishCard: { value: this.userData.fishCard ? 1 : 0 }, uFishRing: { value: this.userData.noRing ? 0 : 1 }, uFishCap: FISH_CAP });
@@ -596,14 +615,15 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
     .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvAqP = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz; vAqN = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * normal);\n#else\nvAqP = (modelMatrix * vec4(transformed, 1.0)).xyz; vAqN = normalize(mat3(modelMatrix) * normal);\n#endif');
   if (this.userData.swim) { // swim in place (lane FX1, swim.ts): the card and the solid body of a fish that swims move as one; before vAqP reads the position
     Object.assign(shader.uniforms, SWIM);
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\n' + SWIM_DECL).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + SWIM_VERT);
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying float vFinR, vFinZ;\n' + SWIM_DECL).replace('#include <begin_vertex>', '#include <begin_vertex>\nvFinR = aFinH; vFinZ = aFinZ;\n' + SWIM_VERT);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFinR, vFinZ; uniform float uFnRay;\n' + MOUTH_DECL).replace('#include <alphamap_fragment>', '#include <alphamap_fragment>\nif (vFinZ > 0.0002) diffuseColor.a *= 0.55 * smoothstep(0.0005, 0.004, vFinZ); // the fin second layer fades in with its thickness: no doubled opacity, no seam\n').replace('#include <logdepthbuf_fragment>', '#include <logdepthbuf_fragment>\n' + MOUTH_FRAG_CUT).replace('#include <color_fragment>', '#include <color_fragment>\n' + MOUTH_FRAG_TINT); // R239 step 3: FIN_RAYS reads it; MG2: the mouth and gill slits
   }
   // hardscape relief (lane HS): a solid's lighting reads aqNn, the normal bent by the grit height field (items.ts gritN)
   const relief = this.userData.solid && shader.fragmentShader.includes('gritK()');
   const aqFrag = relief ? 'vec3 aqNn = vec3(0.0, 1.0, 0.0);\n' + AQ_FRAG.replaceAll('normalize(vAqN)', 'aqNn') : AQ_FRAG;
   if (relief) shader.fragmentShader = shader.fragmentShader.replace('diffuseColor.rgb *= gritK();', 'diffuseColor.rgb *= gritK();\n  aqNn = normalize(vAqN); if (uFxRelief > 0.5) aqNn = gritN(aqNn, vAqP);');
   shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\n' + aqFrag + AQ_TONE_GLSL)
-    .replace('#include <opaque_fragment>', 'vec3 aqLt = aqLight();\n' +
+    .replace('#include <opaque_fragment>', (this.userData.swim ? FIN_RAYS : '') + 'vec3 aqLt = aqLight();\n' +
       // caustics (plan VF5): the fixture's share of the light, redistributed into the focused net
       'aqLt += max(aqLt - vec3(uAmb), 0.0) * aqCaus(' + (relief ? 'aqNn' : 'normalize(vAqN)') + ');\n' +
       // fish only (lane FA2): the light may dim a fish but never lift it past its painted colour (a gain above 1 plus the low shoulder flattened pale flanks toward white)
@@ -698,7 +718,7 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
   }
 }
 // one cache key per material kind keeps one compiled program per kind
-const progKey = function (this: THREE.Material) { return 'aq' + (this.userData.card ? 'c' : '') + (this.userData.sub ? 's' : '') + (this.userData.room ? 'r' : '') + (this.userData.gloss ? 'x' : '') + (this.userData.fish ? 'f' : '') + (this.userData.plain ? 'p' : '') + (this.userData.clear ? 'C' : '') + (this.userData.soft ? 'S' : '') + (this.userData.frost ? 'F' : '') + (this.userData.solid ? 'h' : '') + (this.userData.post ? 'b' + (this.userData.ng ?? '') : '') + (this.userData.fishCard ? 'k' + (this.userData.noRing ? 'R' : '') : '') + (this.userData.plantClip ? 'g' : '') + (this.userData.pane ? 'w' : '') + (this.userData.swim ? 'm' : '') + (this.userData.fin ? 'n' : '') + (this.userData.fake ? 'z' + this.userData.fake : ''); };
+const progKey = function (this: THREE.Material) { return 'aq' + (this.userData.moLining ? 'M' : '') + (this.userData.card ? 'c' : '') + (this.userData.sub ? 's' : '') + (this.userData.room ? 'r' : '') + (this.userData.gloss ? 'x' : '') + (this.userData.fish ? 'f' : '') + (this.userData.plain ? 'p' : '') + (this.userData.clear ? 'C' : '') + (this.userData.soft ? 'S' : '') + (this.userData.frost ? 'F' : '') + (this.userData.solid ? 'h' : '') + (this.userData.post ? 'b' + (this.userData.ng ?? '') : '') + (this.userData.fishCard ? 'k' + (this.userData.noRing ? 'R' : '') : '') + (this.userData.plantClip ? 'g' : '') + (this.userData.pane ? 'w' : '') + (this.userData.swim ? 'm' : '') + (this.userData.fin ? 'n' : '') + (this.userData.fake ? 'z' + this.userData.fake : ''); };
 
 /** Light every opaque surface inside the tank (substrate, background, fish, plant); glass, rim, lines and the fixture stay unlit. */
 export function applyLighting(sc: THREE.Scene) {
