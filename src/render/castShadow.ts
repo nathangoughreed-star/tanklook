@@ -51,13 +51,13 @@ float aqCast(vec3 n) {
   float ang = 6.2831 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), ca = cos(ang), sa = sin(ang), zb = 0.0, nb = 0.0;
   mat2 rot = mat2(ca, sa, -sa, ca);
   for (int i = 0; i < 6; i++) {
-    float r = sqrt((float(i) + 0.5) / 6.0) * 14.0, a = float(i) * 2.39996;
+    float r = sqrt((float(i) + 0.5) / 6.0) * 16.0, a = float(i) * 2.39996;
     float d = texture2D(uCastMap, uv + rot * vec2(cos(a), sin(a)) * r * st).r;
     if (d < ref) { zb += f * nr / (f - d * (f - nr)); nb += 1.0; }
   }
   if (nb < 0.5) return 1.0;
   zb /= nb;
-  float rad = clamp(1.5 + 70.0 * (z - zb) / zb, 1.5, 14.0), lit = 0.0;
+  float rad = clamp(4.0 + 70.0 * (z - zb) / zb, 4.0, 16.0), lit = 0.0;
   for (int i = 0; i < 16; i++) {
     float r = sqrt((float(i) + 0.5) / 16.0) * rad, a = float(i) * 2.39996;
     lit += step(ref, texture2D(uCastMap, uv + rot * vec2(cos(a), sin(a)) * r * st).r);
