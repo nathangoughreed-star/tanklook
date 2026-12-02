@@ -50,5 +50,7 @@ vec3 aqWaterFilter() {
   float o = 1.0 - exp(-${WATER_SPAN.toFixed(1)} * uWater.w);
   return pow(uWTint.rgb, vec3(${TINT_EXP.toFixed(2)} * o * (0.4 + 0.6 * uWTint.w))) * (1.0 - ${TINT_DIM.toFixed(2)} * o * uWTint.w);
 }
+// V18 (fx absorb): the per-mm absorption of the same water, so exp(-sigma * path) equals the flat filter at WATER_SPAN of path
+vec3 aqWaterSigma() { return -log(max(aqWaterFilter(), vec3(1e-3))) / ${WATER_SPAN.toFixed(1)}; }
 vec3 aqWaterVeil() { return uWTint.rgb * (${TINT_VEIL.toFixed(2)} * (1.0 - exp(-${WATER_SPAN.toFixed(1)} * uWater.w))); }`;
 

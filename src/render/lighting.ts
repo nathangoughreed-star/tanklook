@@ -333,7 +333,7 @@ const AQ_VERT = 'varying vec3 vAqP; varying vec3 vAqN;';
 const AQ_FRAG = `
 uniform vec4 uEm[${AQ_MAX}]; uniform int uEmN; uniform float uMode, uAmb, uBright, uNorm, uBeamM, uRef, uCard, uSub, uFish, uPane; uniform vec3 uLCol;
 float aqSpec = 0.0;
-uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue, uFxRelief; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
+uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue, uFxRelief, uFxAbs; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
 uniform float uKeyDir, uKeyAtt, uKeyComp, uKeySat; uniform vec4 uKeyK;
 uniform float uFishCap; uniform float uRoomMat, uRoomK, uSpillR, uTankRound, uAlgH; uniform vec3 uSpill, uTankMin, uTankMax; uniform vec4 uWater, uWTint; uniform vec3 uWCol; uniform float uPop, uFishCard, uFishRing;
 varying vec3 vAqP; varying vec3 vAqN;
@@ -654,11 +654,11 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
       'float aqWP = uWater.w > 0.0 || (uFxDepth > 0.5 && uCausK.z > 0.5) ? aqWaterPath() : 0.0, aqPk = 1.0 - 0.6 * uPop * max(uFish, uFishCard);\n' +
       // depth (plan VF6, fx depth): the farther the sightline runs through water, the less saturated and the nearer the
       // water's hue, up to DEPTH_MAX at the tank's depth; luminance kept (no haze, no brightness loss: Nathan rejected a fog)
-      'if (aqWP > 0.0 && uFxDepth > 0.5 && uCausK.z > 0.5) { float aqY = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));\n' +
+      'if (aqWP > 0.0 && uFxDepth > 0.5 && uCausK.z > 0.5 && uFxAbs < 0.5) { float aqY = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));\n' +
       // and everything seen through the water a little richer first (Nathan 2026-11-12: keep the depth, boost saturation)
       `  outgoingLight = max(mix(vec3(aqY), outgoingLight, ${(1+DEPTH_SAT).toFixed(2)}), 0.0);\n` +
       `  outgoingLight = mix(outgoingLight, aqY * mix(vec3(1.0), uWTint.rgb / max(dot(uWTint.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.05), ${DEPTH_HUE.toFixed(2)}), ${DEPTH_MAX.toFixed(3)} * aqPk * smoothstep(${DEPTH_FROM.toFixed(2)}, 1.0, aqWP / max(uWater.z, 1.0))); }\n` +
-      'if (uWater.w > 0.0) { float aqF = smoothstep(0.0, 0.5, aqWP) * aqPk; outgoingLight = outgoingLight * mix(vec3(1.0), aqWaterFilter(), aqF) + aqWaterVeil() * (aqF * min(dot(aqLt, vec3(0.2126, 0.7152, 0.0722)), 1.0)); }\n' +
+      'if (uFxAbs > 0.5) { if (uWater.w > 0.0) outgoingLight *= exp(-aqWaterSigma() * (aqWP * aqPk)); }\n  else if (uWater.w > 0.0) { float aqF = smoothstep(0.0, 0.5, aqWP) * aqPk; outgoingLight = outgoingLight * mix(vec3(1.0), aqWaterFilter(), aqF) + aqWaterVeil() * (aqF * min(dot(aqLt, vec3(0.2126, 0.7152, 0.0722)), 1.0)); }\n' +
       // light map on the substrate (beam overlay on): false colour by level, a dark contour line at each doubling (valued by ui/lightContours), the
       // grain kept faintly so the relief still reads; replaces the lit colour and the water haze
       'if (uMapOn > 0.5 && uSub > 0.5) { float aqI = max(aqIrr(), 1e-6), aqT = log2(aqI / uMapDiv);\n' +
