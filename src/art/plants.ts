@@ -261,22 +261,26 @@ export const PLANT3D: Partial<Record<PlantType, Plant3D>> = {
   // Red root floaters (Phyllanthus fluitans): small rosettes of round, cupped leaves, green to bronze-red, red roots.
   // Leaf length in mm (like the carpet)
   redroot: { grow: { speed: 'fast', overflow: 'spread', len: [60, 600], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#7a3e34', float: { per: [2.5, 3.2], leaves: [5, 7], roots: [1, 3], rootLen: [12, 45] }, leaf: {
-    len: [6, 10], wid: 0.95, prof: [1, 0.55], rise: [1.35, 1.5], arch: 0.05, twist: 0.2, fold: 0.35, wave: [0, 0], pet: 0.05,
-    cols: [['#3e7a2e', '#7ab04e'], ['#4a7e30', '#86b858'], ['#447a2c', '#7eae4c'], ['#5e6a2c', '#94984a'], ['#7a3a28', '#a85a3e']], under: '#7a4a3a', seg: [2, 4] } },
+    len: [6, 10], wid: 0.95, prof: [1, 0.55], rise: [1.35, 1.5], arch: 0.05, twist: 0.2, fold: 0.4, wave: [0, 0], pet: 0.05,
+    cols: [['#3e7a2e', '#7ab04e'], ['#4a7e30', '#86b858'], ['#447a2c', '#7eae4c'], ['#5e6a2c', '#94984a'], ['#7a3a28', '#a85a3e']], under: '#7a4a3a', seg: [3, 6] } },
   // Salvinia: floating chains of paired oval leaves, cupped and velvety pale green, short brown roots
   salvinia: { grow: { speed: 'fast', overflow: 'spread', len: [60, 600], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#4e3e2a', float: { per: [2.5, 3.5], leaves: [4, 8], roots: [1, 2], rootLen: [8, 25] }, leaf: {
     len: [8, 13], wid: 0.75, prof: [0.9, 0.55], rise: [1.3, 1.5], arch: 0.05, twist: 0.1, fold: 0.5, wave: [0, 0], pet: 0,
-    cols: [['#4a7e30', '#86b858'], ['#548836', '#92c262'], ['#46782c', '#7eb052']], under: '#6a8a4a', seg: [2, 4] } },
-  // Amazon frogbit (Limnobium laevigatum): rosettes of round, glossy, slightly cupped leaves on short stalks, spongy
-  // and pale underneath; long fine pale roots (lane GR2)
+    cols: [['#4a7e30', '#86b858'], ['#548836', '#92c262'], ['#46782c', '#7eb052']], under: '#6a8a4a', seg: [3, 5] } },
+  // Amazon frogbit (Limnobium laevigatum): rosettes of round-to-kidney, glossy, slightly cupped leaves on short stalks, spongy
+  // and pale underneath, veins faint; long fine pale roots. FP1 (R276, 2026-12-02): finer outline (no hexagons), rim turned up,
+  // faint arching veins, a wider spread of greens per leaf. Look written from the Queensland / NT weed ID sheets (orbicular to
+  // reniform, glossy above, sponge beneath, palmate veins inconspicuous): research/screens/FP1/README.md
   frogbit: { grow: { speed: 'fast', overflow: 'spread', len: [70, 700], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#b8b898', float: { per: [0.45, 0.6], leaves: [4, 6], roots: [3, 6], rootLen: [40, 140] }, leaf: {
-    len: [16, 28], wid: 0.95, prof: [1, 0.45], rise: [1.3, 1.48], arch: 0.05, twist: 0.1, fold: 0.18, wave: [0, 0], pet: 0.3,
-    cols: [['#3a7a2a', '#6cb04a'], ['#42842e', '#78bc54'], ['#367226', '#64a844']], under: '#8a9a6a', rib: '#8cc070', seg: [4, 7] } },
-  // Water lettuce (Pistia stratiotes): open rosettes of thick, velvety, ridged, pale grey-green leaves, broadest at the
-  // tip; feathery dark roots (lane GR2)
+    len: [16, 28], wid: 0.95, prof: [1, 0.42], rise: [1.3, 1.48], arch: 0.05, twist: 0.1, fold: 0.34, wave: [0.025, 5], pet: 0.3,
+    cols: [['#3a7a2a', '#6cb04a'], ['#42842e', '#78bc54'], ['#367226', '#64a844'], ['#4e8a2e', '#86c254'], ['#2e6a26', '#58a040'], ['#5a8e30', '#92c458']], under: '#8a9a6a', rib: '#9acc7a', veins: { col: '#2e6c22', n: 3, w: 0.05 }, seg: [7, 9] } },
+  // Water lettuce (Pistia stratiotes): open rosettes of thick, velvety, pale grey-green leaves, widest at the blunt, wavy-edged
+  // tip (obovate / spatulate), 6-15 parallel ridged veins fanning from the spongy base, rim turned up; feathery dark roots.
+  // FP1 (R276): fine mesh (no flat triangles), cupped rim, ridges, vein colour, six greens (deep to yellow-green to grey-green)
+  // so no two leaves match. Look from UF/IFAS pisstra.pdf, UMN Extension, Penn State Sea Grant, NCSU (research/screens/FP1/README.md)
   lettuce: { grow: { speed: 'medium', overflow: 'spread', len: [90, 700], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#4a4636', float: { per: [0.13, 0.18], leaves: [7, 11], roots: [6, 10], rootLen: [40, 110] }, leaf: {
-    len: [28, 55], wid: 0.62, prof: [1.7, 0.6], rise: [0.55, 1.25], arch: 0.45, twist: 0.1, fold: 0.3, wave: [0.04, 7], pet: 0,
-    cols: [['#6e905a', '#a2be86'], ['#7a9a64', '#aac48c'], ['#729a5e', '#a6c48a']], under: '#b4c0a0', seg: [8, 7] } },
+    len: [28, 55], wid: 0.74, prof: [1.6, 0.34], rise: [0.55, 1.25], arch: 0.45, twist: 0.12, fold: 0.6, wave: [0.05, 9], pet: 0,
+    cols: [['#3e7a30', '#76ac56'], ['#5a8c40', '#92ba6c'], ['#6e905a', '#a2be86'], ['#8ca852', '#c2d27c'], ['#52906a', '#8cc296'], ['#96b45c', '#cadc86']], under: '#b4c0a0', rib: '#d6e4b8', veins: { col: '#3c6a30', n: 8, w: 0.2 }, seg: [14, 17] } },
   // Tiger lotus (Nymphaea zenkeri): a bulb with broad, rounded, red leaves blotched dark maroon; grown on, it sends lily
   // pads up on long stalks to lie on the water (lane GR2). Size = the submersed leaves' height
   lotus: { grow: { speed: 'fast', overflow: 'spread', len: [40, 250], more: 3 }, sway: 0.15, form: 'rosette', n: [7, 11], spread: 0.08, stalk: '#5a2a26', leaf: {
