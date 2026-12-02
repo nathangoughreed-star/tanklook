@@ -3,7 +3,8 @@
 // Live: `__mouthMode('strike')`, `__mouthHold(g, o, protr, throat)`.
 import { bareSetup, defaultScene } from '../scene/defaults';
 import { ensureUids } from '../scene/uid';
-import { MOUTH, pack } from '../data/mouthAnatomy';
+import { MOUTH, pack, mouthOnFor } from '../data/mouthAnatomy';
+import speciesJson from '../data/species.json';
 import type { Fish, Scene } from '../scene/types';
 import type { Viewer } from '../render/viewer';
 
@@ -15,7 +16,7 @@ export function mouth1Scene(): Scene {
   S.render.bg = 'blue'; S.render.bgSides = ['back'];
   S.camera = { dist: 330, az: 0, el: 4, zoom: 1 };
   const fish = (species: string, x: number, y: number, depth: number): Fish => ({ id: 1, species, x, y, depth, yaw: 0, pitch: 0, roll: 0, bend: 0 });
-  S.fish = [fish('oscar', 457, 200, 300)];
+  S.fish = [fish(new URLSearchParams(location.search).get('sp') ?? 'oscar', 457, 200, 300)]; // MG5: &sp=betta|neon reviews gate 2
   ensureUids(S);
   return { ...defaultScene(), name: 'MG2 mouth review tank', tanks: [S] };
 }
@@ -38,14 +39,14 @@ export function mouth1Controls(v: Viewer, mode0: string, hold: number[]) {
   W.__mouthMode = (m: string) => { mode = m; };
   W.__mouthHold = (g = 0, o = 0, p = 0, t = 0) => { mode = 'hold'; held = { g, o, p, t }; };
   W.__mouthPhase = (s: number) => { ph = s; };   // freeze the mix at second s (stills and clips)
-  const pack1 = pack(MOUTH.oscar), t0 = performance.now();
+  const SP = new URLSearchParams(location.search).get('sp') ?? 'oscar', wm = mouthOnFor((speciesJson as unknown as { species: { id: string; tl?: number }[] }).species.find(x => x.id === SP)?.tl, MOUTH[SP]), pack1 = pack(MOUTH[SP], wm), t0 = performance.now();
   const loop = () => {
     const t = ph >= 0 ? ph : (performance.now() - t0) / 1000, c = mode === 'hold' ? held : (MIXES[mode] ?? MIXES.mix)(t);
     for (const vp of (v as unknown as { vps: { scene?: { traverse(f: (o: { userData?: Record<string, unknown> }) => void): void } }[] }).vps) vp.scene?.traverse(o => {
       if (!o.userData?.roam) return;
-      if (!o.userData.moA && !location.search.includes('nocav')) { const g = (o as unknown as { children: { type: string; userData: Record<string, unknown>; children: unknown[] }[] }).children.find(c => c.type === 'Group'); if (g) void import('../render/mouthParts').then(m => m.addMouthParts(g as never, MOUTH.oscar, g.children[0] as never)); }
+      if (!o.userData.moA && !location.search.includes('nocav')) { const g = (o as unknown as { children: { type: string; userData: Record<string, unknown>; children: unknown[] }[] }).children.find(c => c.type === 'Group'); if (g) void import('../render/mouthParts').then(m => m.addMouthParts(g as never, MOUTH[SP], g.children[0] as never, wm)); }
       o.userData.moA = pack1; o.userData.gape = c.g;
-       o.userData.oper = c.o; o.userData.protr = c.p; o.userData.throat = c.t;
+       o.userData.oper = c.o; o.userData.branchio = SP === 'betta' ? c.t : 0; // the betta's beard follows the threat / throat channel o.userData.protr = c.p; o.userData.throat = c.t;
     });
     (v as unknown as { dirty: boolean }).dirty = true; requestAnimationFrame(loop);
   };

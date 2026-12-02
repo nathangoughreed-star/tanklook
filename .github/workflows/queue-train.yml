@@ -1,0 +1,194 @@
+name: Merge queue
+
+# MERGE TRAIN (Nathan 2026-12-02: serialized, batched; the full tests stay a gate, run once per batch instead of once per entry).
+# A chat pushes its commit to ready/<name> (scripts/queue.sh in a worktree; scripts/ship.sh in the shared folder).
+#   queue-light.yml   docs and tooling entries: land in about a minute, never wait for this train.
+#   this file         code entries, one batch at a time (group `merge-train`):
+#     plan    pins main, takes the bisect queue's next group or the oldest <= 6 code/ci entries (repo variable TRAIN_BATCH_MAX),
+#             merges them into ONE candidate, pushes it as train/cand-<run>            (scripts/queue-plan.sh)
+#     build   smoke + `npm run build` (typecheck, bundle, 1350 KB first-tank budget) on the candidate; uploads dist
+#     test    the full vitest suite in 6 time-balanced shards on the candidate (scripts/shard-files.mjs); a test that only
+#             passes on retry is reported as a warning + summary + train/state retries.log, never silent
+#     decide  green: land exactly the tested candidate, delete the ready refs, deploy with the verified dist (no re-test).
+#             red: split the group in halves (left first; each half is tested on the then-current main, so a clash between
+#             two individually green entries lands on the second); one entry left = failed/<name> with the failure lines.
+#             (scripts/queue-decide.sh)
+# State lives on branch train/state (bisect queue, shard times, retries), so a cancelled or replaced run loses nothing.
+# MIGRATION: every train run first cancels queued/in-progress runs of this workflow that are not train runs (the retired
+# per-entry pipeline, still pinned in older ready/ branches). Cancelling loses no work: ready/ refs are only deleted after
+# the work is on main or moved to failed/, and the train picks those entries up.
+# To go back to the per-entry pipeline: git revert the commit that introduced this file.
+
+run-name: train (${{ github.event_name }})
+
+# PHASE A (inert): this file is the merge train, shipped dormant (manual dispatch only) while the per-entry pipeline in queue.yml
+# is still the live queue. PHASE B replaces queue.yml's contents with this file, with the live triggers:
+#   on: { push: { branches: ['ready/**'] }, workflow_dispatch: {}, schedule: [{ cron: '*/10 * * * *' }] }
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: merge-train # one batch at a time; a waiting run is replaced by a newer one (state, not the run, holds the plan)
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      has_work: ${{ steps.p.outputs.has_work }}
+      has_code: ${{ steps.p.outputs.has_code }}
+      sha: ${{ steps.p.outputs.sha }}
+      base: ${{ steps.p.outputs.base }}
+      group: ${{ steps.p.outputs.group }}
+      manifest: ${{ steps.p.outputs.manifest }}
+      class: ${{ steps.p.outputs.class }}
+      plan_start: ${{ steps.p.outputs.plan_start }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # the scripts come from main, whatever branch triggered this run
+          fetch-depth: 0
+      - name: Migration, cancel runs of the retired per-entry pipeline
+        run: |
+          for st in queued in_progress; do
+            gh run list --workflow queue.yml --status "$st" --limit 100 --json databaseId,displayTitle \
+              --jq '.[] | select(.displayTitle | startswith("train") | not) | .databaseId' 2>/dev/null | while read -r id; do
+              [ "$id" = "$GITHUB_RUN_ID" ] || { gh run cancel "$id" 2>/dev/null && echo "cancelled old-style run $id"; }
+            done
+          done
+      - id: p
+        env:
+          BATCH_MAX: ${{ vars.TRAIN_BATCH_MAX || '6' }}
+        run: bash scripts/queue-plan.sh
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          fetch-depth: 0 # the build number is the commit count
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: bash scripts/queue-smoke.sh
+      - run: npm ci
+      - run: node scripts/vitest-report-selftest.mjs # the JSON report must still show failed-then-passed (retried) tests
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ needs.plan.outputs.sha }}
+          path: dist
+          retention-days: 2
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: true # one red shard refuses the candidate; the rest need not finish
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Test shard ${{ matrix.shard }} of 6 (from the plan's single manifest)
+        env:
+          MANIFEST_B64: ${{ needs.plan.outputs.manifest }}
+        run: |
+          mkdir -p out
+          printf '%s' "$MANIFEST_B64" | base64 -d > out/manifest.json
+          files=$(node scripts/shard-files.mjs pick ${{ matrix.shard }} out/manifest.json)   # no fallback: a bad manifest fails the shard loudly
+          # --retry=1 absorbs a load-induced flake once; the report step below makes every retry visible.
+          npx vitest run --retry=1 --reporter=default --reporter=json --outputFile=out/vitest-${{ matrix.shard }}.json $files
+      - if: always()
+        run: node scripts/vitest-report.mjs out/vitest-${{ matrix.shard }}.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-${{ matrix.shard }}
+          path: out/vitest-${{ matrix.shard }}.json
+          retention-days: 2
+          if-no-files-found: ignore
+
+  decide:
+    needs: [plan, build, test]
+    if: always() && needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: vitest-*
+          path: out
+          merge-multiple: true
+      - name: Result (fails closed), failure lines, shard times and retries
+        id: r
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          CLASS: ${{ needs.plan.outputs.class }}
+          OUT: out
+          MANIFEST_B64: ${{ needs.plan.outputs.manifest }}
+        run: |
+          mkdir -p out
+          if [ "$CLASS" = code ]; then
+            printf '%s' "$MANIFEST_B64" | base64 -d > out/manifest.json 2>/dev/null || true
+            git fetch -q origin train/state:refs/remotes/origin/train/state 2>/dev/null && git show origin/train/state:times.json > out/times.json 2>/dev/null || true
+          fi
+          res=$(bash scripts/queue-result.sh)
+          echo "result=$res" >> "$GITHUB_OUTPUT"; echo "build=$BUILD_RESULT tests=$TEST_RESULT class=$CLASS -> $res"
+          # failure lines (annotations of the failed jobs in this run), for the failed/ note
+          : > out/fail.txt
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=50" --jq '.jobs[]|select(.conclusion=="failure")|.id' 2>/dev/null); do
+            gh api "repos/$GITHUB_REPOSITORY/check-runs/$id/annotations" --jq '.[]|select(.annotation_level=="failure" and .path!=".github")|"  \(.path): \(.message[0:240]|gsub("\n";" "))"' 2>/dev/null | head -6 >> out/fail.txt
+          done
+          [ "$res" = infra ] && echo "The gate did not complete (build=$BUILD_RESULT tests=$TEST_RESULT class=$CLASS, reports or manifest incomplete)." >> out/fail.txt || true
+      - env:
+          RESULT: ${{ steps.r.outputs.result }}
+          SHA: ${{ needs.plan.outputs.sha }}
+          BASE: ${{ needs.plan.outputs.base }}
+          GROUP: ${{ needs.plan.outputs.group }}
+          FAIL_LINES: out/fail.txt
+          TIMES_FILE: out/times.json
+          RETRIES_FILE: out/retries.txt
+          GATE: ${{ needs.plan.outputs.class == 'code' && 'full' || 'ci' }}
+          PLAN_START: ${{ needs.plan.outputs.plan_start }}
+        run: bash scripts/queue-decide.sh
+      - name: Keep the train going while entries or bisect groups wait
+        run: |
+          git fetch -q origin "+refs/heads/ready/*:refs/remotes/origin/ready/*" train/state:refs/remotes/origin/train/state 2>/dev/null || true
+          q=$(git show origin/train/state:queue.txt 2>/dev/null | sed '/^$/d' | wc -l)
+          r=$(git for-each-ref refs/remotes/origin/ready | wc -l)
+          if [ "$q" -gt 0 ] || [ "$r" -gt 0 ]; then gh workflow run queue.yml --ref main && echo "more waiting (queue $q, ready $r): another train queued"; fi
