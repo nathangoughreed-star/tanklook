@@ -1,0 +1,30 @@
+name: Merge queue (light lane)
+
+# Docs and tooling entries (QU1 2026-12-02): they never wait for the merge train. scripts/queue-light.sh takes every ready/ entry
+# whose own changes classify as docs or tooling (scripts/queue-classify.sh), merges them on main, runs the smoke check for
+# tooling, and lands them. Code entries are left alone; queue.yml's train handles them (full tests once per batch).
+# Own concurrency group, so a long train never delays a docs entry. If main moved under it, the lane re-merges and pushes again.
+
+# PHASE A (inert): manual dispatch only until phase B adds the push and schedule triggers (see queue-train.yml).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: merge-light
+  cancel-in-progress: false
+
+jobs:
+  light:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: bash scripts/queue-light.sh

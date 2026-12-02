@@ -120,10 +120,10 @@ describe('startle', () => {
     for (let t = 0; t < 30; t += 0.1) sim.step(0.1);
     const p0 = sim.pose(ks[0].id)!; sim.startle(p0.x, p0.y, p0.z, 10000);
     for (let t = 0; t < 6; t += 0.1) sim.step(0.1);
-    let covered = 0; for (const s of ks) { const p = sim.pose(s.id)!, fl = map.env.floorAt(p.x, p.z); if (sim.behavior(s.id).startsWith('hide') && (p.y < fl || map.permeableAt(p.x, p.y, p.z) || map.hollowAt(p.x, p.y, p.z) || sim.act(s.id) === 6 || sim.act(s.id) === 1)) covered++; }
+    let covered = 0; for (const s of ks) { const p = sim.pose(s.id)!, fl = (map.env.floorSkin ?? map.env.floorAt)(p.x, p.z); if (sim.behavior(s.id).startsWith('hide') && (p.y < fl || map.permeableAt(p.x, p.y, p.z) || map.hollowAt(p.x, p.y, p.z) || sim.act(s.id) === 6 || sim.act(s.id) === 1)) covered++; }
     expect(covered).toBeGreaterThanOrEqual(2);
     // the pleco
-    const f = S.fish.find(q => q.species === 'bristlenose')!, spec = { id: f.id, kind: 'bristlenose', len: 125, off: 12, creep: 0, dart: 0, dartEvery: 0, still: 0, rect: true, home: { surf: 'floor', x: f.x, y: map.env.floorAt(f.x, -f.depth) + 12, z: -f.depth, n: [0, 1, 0], h: [1, 0, 0] } } as ClingSpec & { kind: string };
+    const f = S.fish.find(q => q.species === 'bristlenose')!, spec = { id: f.id, kind: 'bristlenose', len: 125, off: 12, creep: 0, dart: 0, dartEvery: 0, still: 0, rect: true, home: { surf: 'floor', x: f.x, y: (map.env.floorSkin ?? map.env.floorAt)(f.x, -f.depth) + 12, z: -f.depth, n: [0, 1, 0], h: [1, 0, 0] } } as ClingSpec & { kind: string };
     let clamped = 0;
     for (let seed = 1; seed <= 6; seed++) {
       const cs = makeCrawlerSim([spec], fresh(), seed); for (let t = 0; t < 60; t += 0.1) cs.step(0.1);
@@ -185,7 +185,7 @@ describe('no clipping between fish', () => {
 
 describe('the whole tank together', () => {
   it('pleco and kuhli minds show a mix too (graze, rest, explore, home / sift, bury, rest, hide)', () => {
-    const map = fresh(), f = S.fish.find(q => q.species === 'bristlenose')!, spec = { id: f.id, kind: 'bristlenose', len: 125, off: 12, creep: 0, dart: 0, dartEvery: 0, still: 0, rect: true, home: { surf: 'floor', x: f.x, y: map.env.floorAt(f.x, -f.depth) + 12, z: -f.depth, n: [0, 1, 0], h: [1, 0, 0] } } as ClingSpec & { kind: string };
+    const map = fresh(), f = S.fish.find(q => q.species === 'bristlenose')!, spec = { id: f.id, kind: 'bristlenose', len: 125, off: 12, creep: 0, dart: 0, dartEvery: 0, still: 0, rect: true, home: { surf: 'floor', x: f.x, y: (map.env.floorSkin ?? map.env.floorAt)(f.x, -f.depth) + 12, z: -f.depth, n: [0, 1, 0], h: [1, 0, 0] } } as ClingSpec & { kind: string };
     const cs = makeCrawlerSim([spec], map, 2), seen = new Set<string>(); for (let t = 0; t < 1500; t += 0.2) { cs.step(0.2); seen.add(cs.act(f.id)); }
     const ac = [...seen].filter(a => a.includes(':')); expect(ac.length, [...seen].join()).toBeGreaterThanOrEqual(3);
     expect(map.places.some(p => p.tag === 'cave-in' && p.owner === f.id)).toBe(true);

@@ -604,10 +604,20 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
         .addScaledVector(side, sb.wob * top * 0.15 * Math.sin(t * Math.PI * 1.3 + sb.ph) * t).setY(b.y + top * t);
     };
     // the plant's own stems: a cutting (the lower third) shows from when the stem comes in, the rest grows up by g0
+    // variety (VP2, V06): neighbouring stems differ in height (never above the plant's own top), lean and spacing (pulled
+    // toward a few loose groups); placement only, its own random stream (null = off, so every plant is built as before)
+    const Vs = Vy ? rng(seed * 5153 + 67) : null, groups = Vs ? [0, 1, 2].map(() => inside(Vs, base, () => Math.sqrt(Vs()))) : [];
+    const spread = (b: THREE.Vector3, top: number, lean: THREE.Vector3) => {
+      if (!Vs) return top;
+      b.lerp(groups[Math.floor(Vs() * 3)], 0.25 + 0.25 * Vs());
+      lean.multiplyScalar(1 + 1.3 * Vs());
+      return top * (0.72 + 0.28 * Vs() ** 0.6);
+    };
     const CUT = 0.35, own0: { at: (t: number) => THREE.Vector3; top: number; T: (t: number) => number; pc: number }[] = [];
     for (let s = 0; s < n; s++) {
       const b = inside(r, base, () => Math.sqrt(r()));
-      const top = h * (0.75 + 0.25 * r()), lean = V((r() - 0.5) * Wc * 0.4 * (P.lean ?? 1), 0, (r() - 0.5) * Wc * 0.4 * (P.lean ?? 1));
+      let top = h * (0.75 + 0.25 * r()); const lean = V((r() - 0.5) * Wc * 0.4 * (P.lean ?? 1), 0, (r() - 0.5) * Wc * 0.4 * (P.lean ?? 1));
+      top = spread(b, top, lean);
       // (a stem comes in as a cutting no earlier than growth 0: just planted = a few short cuttings)
       const at = path(b, top, lean, bend()), a0 = Math.min(Math.max(-0.02, own(s, n)), g0 - 0.06);
       const T = (t: number) => t <= CUT ? a0 : a0 + (t - CUT) / (1 - CUT) * (g0 - 0.02 - a0);
@@ -620,7 +630,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
     const em = Gr.overflow === 'emerge', thin = em ? 0.6 : 1, wider = em ? 2 : 0.4;
     for (let j = 0, m = clump.fill && more ? Math.max(0, Math.min(60, Math.round(clump.fill)) - n) : Math.min(Math.round(extras(n, 60) * thin), 60 - n); j < m; j++) {
       const a0 = clump.fill && more ? steady(j, m) : extraAt(Math.round(j / thin), n), up = Math.min(0.25, 0.99 - a0), k = longer(a0 + up);
-      const b = inside(re, base * (clump.spread ? (clump.reach ? 1 + (clump.reach / clump.spread - 1) * wu(a0) : 1) : 1 + wider * (a0 - g0) / Math.max(0.05, 1 - g0)), () => Math.sqrt(re())), top = h * (0.75 + 0.25 * re()) * k, lean = V((re() - 0.5) * Wc * 0.4 * (P.lean ?? 1), 0, (re() - 0.5) * Wc * 0.4 * (P.lean ?? 1));
+      const b = inside(re, base * (clump.spread ? (clump.reach ? 1 + (clump.reach / clump.spread - 1) * wu(a0) : 1) : 1 + wider * (a0 - g0) / Math.max(0.05, 1 - g0)), () => Math.sqrt(re())), top0 = h * (0.75 + 0.25 * re()) * k, lean = V((re() - 0.5) * Wc * 0.4 * (P.lean ?? 1), 0, (re() - 0.5) * Wc * 0.4 * (P.lean ?? 1)), top = spread(b, top0, lean);
       // a new stem grows to its full length within a quarter of the growth scale (stem plants grow fast)
       const at = path(b, top, lean, bend()), T = (t: number) => a0 + t * up;
       all.push({ at, top, T, pc: stem(at, Math.round(nodes * Math.min(2, k)), T, 1, re, X, ex, exTubes, rad, Math.round(12 * Math.min(3, k))) }); // more rings: smooth where it lies over
