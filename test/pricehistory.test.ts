@@ -24,9 +24,12 @@ describe('price history builder', () => {
   });
   it('a reading far from the rest (another size) is dropped', () => { expect((h.s['x.com/d'] as number[][]).map(p => p[1])).toEqual([10, 11]); });
   it('summarize gives the chart its low / high / latest', () => {
-    const m = summarize(h as never, 'https://x.com/a')!;
+    const m = summarize(h as never, 'https://x.com/a') as { low: { usd: number }; high: { usd: number }; last: { date: string } };
     expect(m.low.usd).toBe(90); expect(m.high.usd).toBe(100); expect(m.last.date).toBe('2026-11-09');
     expect(summarize(h as never, 'https://nope.com/')).toBeUndefined();
+    const now = new Date('2026-11-12T12:00:00').getTime();
+    expect((summarize(h as never, 'https://x.com/a', 7, now) as { rows: unknown[] }).rows).toHaveLength(1);
+    expect(summarize(h as never, 'https://x.com/a', 7, new Date('2027-06-01').getTime())).toMatchObject({ empty: true });
   });
 });
 
