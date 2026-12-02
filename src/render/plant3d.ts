@@ -1235,6 +1235,11 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
       for (const v of cv) v.hk /= top;
       return cv;
     })() : null;
+    // community level (VP2 unit 2): a lopsided habit, one side of the plant shorter and its leaves bunched into groups with
+    // gaps between (never longer than before, so the plant keeps its size); its own random stream, scaled by stemVar
+    const rl = Vy && plant3d.stemVar > 0 ? rng(seed * 5153 + 68) : null, lopTh = rl ? rl() * 6.28 : 0, lopA = rl ? Math.min(0.6, 0.2 * plant3d.stemVar * (0.4 + 0.6 * rl())) : 0, lopPh = rl ? rl() * 6.28 : 0, lopG = rl ? 0.22 * plant3d.stemVar * rl() : 0;
+    const lopsided = (yaw: number) => (rl ? 1 - lopA * 0.5 * (1 + Math.cos(yaw - lopTh)) : 1);
+    const bunched = (yaw: number) => (rl ? yaw + lopG * Math.sin(2 * yaw + lopPh) : yaw);
     /** A leaf's variety: its length times `k`, heading turned by `dy`, and its bend with its crown's lean added. */
     const leafV = (q: R, ci: number) => {
       const C = crownV?.[ci];
@@ -1250,7 +1255,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
       // below g0 the leaves thin out (the outer, older ones last) and every one is smaller, all full by g0
       const a0 = own(i, n), tag = emTag({ ...fullBy(a0, Infinity, g0), ext }), pc = pieces.length;
       const lv = Vy ? leafV(Vy.rv, i % crowns) : null;
-      if (lv) { L *= lv.k; yaw += lv.dy; }
+      if (lv) { yaw = bunched(yaw + lv.dy); L *= lv.k * lopsided(yaw); }
       const b0 = bend(L / h);
       leaf(out, f, P.stalk, base, yaw, L, rise, twist(), pick(), bright(), r, lv ? lv.lean(b0, L / h) : b0, tag);
       if (E) later.push(() => twin(base, yaw, L, outer, tag, pc, fe));
@@ -1283,7 +1288,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
       const base = rz ? onRhizome(re) : c.clone().add(V((re() - 0.5) * h * 0.02, 0, (re() - 0.5) * h * 0.02));
       let yaw = re() * 6.28, L = h * between(re, f.len) * (rz ? 1 : 0.75 + 0.25 * outer) * k;
       const rise = lerp(f.rise[0], f.rise[1], outer) * (0.85 + re() * 0.3), lv = Vy ? leafV(rvx, ci) : null;
-      if (lv) { L *= lv.k; yaw += lv.dy; }
+      if (lv) { yaw = bunched(yaw + lv.dy); L *= lv.k * lopsided(yaw); }
       // a longer leaf gets more rows (smooth where it lies over) and its ripples keep their spacing
       // (and a broad leaf widens less than it lengthens: width with the square root of the length; a strap keeps its width;
       // a land rosette that keeps its proportions, lane T2, widens as much)
