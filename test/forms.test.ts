@@ -49,7 +49,7 @@ describe('CM3 colour / fin forms', () => {
     expect(speciesOf({ species: 'betta', form: 'koi' })!.art).toBe(formArt('betta', 'koi'));
     expect(speciesOf({ species: 'betta', form: 'koi', sex: 'f' })!.art).toBe(formArt('betta_f', 'koi'));
     expect(speciesOf({ species: 'betta', form: 'nope' })!.art).toBe('betta');
-    expect(speciesOf({ species: 'neon', form: 'koi' })!.art).toBe('tetra');
+    expect(speciesOf({ species: 'neon', form: 'koi' })!.art).toBe(getSpecies('neon')!.art);
     expect(speciesOf({ species: 'betta', form: 'koi' })!.tl).toBe(getSpecies('betta')!.tl);
     expect(hasForm('betta', 'colour', 'koi')).toBe(true); expect(hasForm('betta', 'fin', 'koi')).toBe(false);
   });

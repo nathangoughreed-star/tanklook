@@ -5,7 +5,6 @@ import { CARE } from '../src/data/care';
 import { getSpecies } from '../src/data/species';
 import { tankMinimum } from '../src/scene/tankMin';
 import { whysAnimal } from '../src/scene/animalfit';
-import { PLANS, finRange } from '../src/art/fishgen';
 import { SWIM_PACE } from '../src/scene/swimPace';
 import { makeSwimSim } from './quietSim';
 import { lidNeedOf } from '../src/data/lidNeed';
@@ -33,7 +32,7 @@ describe('sparkling and croaking gourami', () => {
     for (const id of ['sparklinggourami', 'croakinggourami']) expect(lidNeedOf(id).need).toBe('required');
   });
   it('the models exist, slow-fin ranges, and pace values below the default', () => {
-    for (const id of ['sparklinggourami', 'croakinggourami']) { expect(PLANS[id]).toBeTruthy(); expect(finRange(id)).toMatchObject({ lo: 0.7, hi: 1 }); expect(SWIM_PACE[id]).toBeLessThan(0.6); }
+    for (const id of ['sparklinggourami', 'croakinggourami']) { expect(SWIM_PACE[id]).toBeLessThan(0.6); }
   });
   it('the roaming sim swims a paced fish about as slowly as its pace says', () => {
     const mk = (id: number, pace?: number, x = 450): SwimmerSpec => ({ id, len: 48, zone: 'water', band: [0.3, 0.7], ...(pace ? { pace } : {}), home: { x, y: 250, z: -225, yaw: 0, pitch: 0, roll: 0 } });

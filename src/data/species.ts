@@ -6,6 +6,7 @@ import { snailAspect, snailRest } from '../art/snails';
 import { sessileMeta } from '../art/sessile';
 import type { Surface } from '../scene/types';
 import data from './species.json';
+import fishLive from './fishLive.json';
 
 export type Habitat = 'water' | 'land' | 'both';
 /** The Animals panel's sub menus, in menu order (Nathan 2026-10-13). */
@@ -107,10 +108,14 @@ const isReviewLook = (r: RawSpecies) => Object.keys(r).every(k => BARE.has(k));
 const dogfood = typeof location !== 'undefined' && new URLSearchParams(location.search).has('photoart');
 const ALL: Species[] = RAW.map(resolve);
 /** The species offered anywhere in the app (build-B review looks only with ?photoart). */
-export const SPECIES: Species[] = ALL.filter((_s, i) => dogfood || !isReviewLook(RAW[i]));
+// R267: built but unapproved build-B fish (fishLive.json `hold`) stay out of the app until Nathan approves them: delete the id from `hold` (and add it to `live`).
+const HELD = new Set<string>(dogfood ? [] : fishLive.hold);
+export const SPECIES: Species[] = ALL.filter((s, i) => (dogfood || !isReviewLook(RAW[i])) && !HELD.has(s.id));
 /** The model-only rows left out of SPECIES (the review page lists them). */
 export const REVIEW_LOOKS: Species[] = ALL.filter((_s, i) => isReviewLook(RAW[i]));
 const byId = new Map(ALL.map(s => [s.id, s]));
+// R267: a live fish is sized with its build-B look from the first frame (its old art has no plan any more); goLive swaps the art and look once the images are in.
+for (const [id, e] of Object.entries(fishLive.live)) { const s = byId.get(id), l = byId.get(e.look); if (s && l && s !== l) { s.aspect = l.aspect; s.rest = l.rest; } }
 
 export const getSpecies = (id: string) => byId.get(id);
 export const hasSpecies = (id: string) => byId.has(id);

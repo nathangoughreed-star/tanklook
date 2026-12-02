@@ -1,5 +1,6 @@
 {
-  "_about": "Build-B fish Nathan approved to replace a species' look for every visitor (main.ts). Key: the species id (species.json). look: the build-B row whose art replaces it (e.g. angelb). approved: the date Nathan approved it, after its cleanup edits. ?photoart still shows every build-B fish, approved or not. A species whose own row is its build-B model (clownknife, bambooshark: R194) names itself as the look, so its images load; goLive leaves it as it is.",
+  "_about": "There are no old fish models (R267, 2026-12-02): a fish is its build-B row, drawn through this file. hold: built build-B fish Nathan has not approved; they are left out of the catalogue and every tank (species.ts SPECIES) until approved, then move to live and leave hold (?photoart still shows them). Build-B fish Nathan approved to replace a species' look for every visitor (main.ts). Key: the species id (species.json). look: the build-B row whose art replaces it (e.g. angelb). approved: the date Nathan approved it, after its cleanup edits. ?photoart still shows every build-B fish, approved or not. A species whose own row is its build-B model (clownknife, bambooshark: R194) names itself as the look, so its images load; goLive leaves it as it is.",
+  "hold": ["bumblebeegoby", "copperband"],
   "live": {
     "angel": {
       "look": "angelb",

@@ -9,8 +9,8 @@ description: Build, fix or take live a build-B fish model (species pick, referen
 Each step there has a gate; do not skip one or invent a substitute for a step marked pending.
 
 Fast facts, so you don't have to search:
-- "The model" means build B unless Nathan says otherwise. `src/data/fishLive.json` lists approved fish (species id to
-  look id, usually `<id>b`). A fish not in it still draws its old model on the live site.
+- There is only build B (R267): no pre-build-B fish models remain. `src/data/fishLive.json` `live` maps an approved species id to
+  its look id (usually `<id>b`); `hold` lists built-but-unapproved fish, which stay out of the app until moved to `live`.
 - Fix a model through its spec `research/fish-specs/<look>.json` and a rebuild. Never hand-edit `public/art/fish/*`
   or `src/data/fishart/*.anatomy.json`.
 - Every look starts from two or more real reference photos (one per sex), a written look, and the photo URLs recorded

@@ -28,10 +28,10 @@ describe('fishLive.json (approved build-B fish)', () => {
 });
 
 describe('build-B review looks stay out of the app lists', () => {
-  it('model-only rows (angelb, cardinalc, bluetangd, oscarb) are findable but not listed; real species stay listed', async () => {
+  it('model-only rows (angelb, cardinalc, bluetangc, oscarb) are findable but not listed; real species stay listed', async () => {
     const { SPECIES, REVIEW_LOOKS } = await import('../src/data/species');
     const listed = new Set(SPECIES.map(s => s.id)), review = new Set(REVIEW_LOOKS.map(s => s.id));
-    for (const id of ['angelb', 'cardinalc', 'bluetangd', 'oscarb', 'royalgrammab']) { expect(listed.has(id), id).toBe(false); expect(review.has(id), id).toBe(true); expect(getSpecies(id), id).toBeTruthy(); }
+    for (const id of ['angelb', 'cardinalc', 'bluetangc', 'oscarb', 'royalgrammab']) { expect(listed.has(id), id).toBe(false); expect(review.has(id), id).toBe(true); expect(getSpecies(id), id).toBeTruthy(); }
     for (const id of ['angel', 'cardinal', 'bluetang', 'oscar', 'royalgramma', 'betta', 'goldfish', 'comet', 'flameangel', 'peapuffer', 'bichir', 'clownknife', 'bambooshark']) expect(listed.has(id), id).toBe(true);
   });
 });
@@ -46,5 +46,24 @@ describe('colour forms of a species gone live', () => {
     expect(f.art.startsWith(old + '~f:')).toBe(true);
     expect(artMeta(f.art), f.art).toBeTruthy();
     expect(getSpecies('platy')!.art).toBe(getSpecies('platyb')!.art);
+  });
+});
+
+describe('there are no pre-build-B fish models (R267)', () => {
+  it('every live species row names its build-B art, or a kept legacy base for its colour / fin forms, female or albino form', async () => {
+    const raw = (await import('../src/data/species.json')).default.species as { id: string; art: string; female?: { art: string }; albino?: string }[];
+    const { PLANS } = await import('../src/art/fishgen');
+    const { FORMS } = await import('../src/art/forms');
+    for (const r of raw) {
+      const e = live[r.id]; if (!e) continue;
+      const lookArt = raw.find(x => x.id === e.look)!.art;
+      const base = r.art === lookArt ? '' : r.female || r.albino || FORMS[r.id] ? 'legacy' : 'none';
+      expect(base, `${r.id}: art "${r.art}" is an old model key (build-B art is "${lookArt}")`).not.toBe('none');
+      if (base === 'legacy') expect(PLANS[r.art], `${r.id}: legacy base plan`).toBeTruthy();
+    }
+  });
+  it('the two unapproved build-B fish are held out of the app, and are not live', async () => {
+    const { SPECIES } = await import('../src/data/species');
+    for (const id of fishLive.hold) { expect(live[id], id).toBeUndefined(); expect(SPECIES.some(s => s.id === id), id).toBe(false); }
   });
 });

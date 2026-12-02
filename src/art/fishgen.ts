@@ -5,8 +5,8 @@
 import { albinoPlan } from './albino';
 import { FORMS, formArt, formPlan } from './forms';
 import { NEO_BODY, registerNeo } from './shrimps';
-import { JSON_PLANS } from './fishartjson';
 import albinoSpecies from '../data/species.json';
+import liveFish from '../data/fishLive.json';
 import { type Ctx, type Proj, type Pt, blob, body, eye, fin, gill, hexA, rng, scales, shimmer, shape, soft, style, wavyBand } from './paint';
 
 type Tail = 'fork' | 'notch' | 'round' | 'veil' | 'lyre' | 'double' | 'sword' | 'half' | 'delta' | 'spade' | 'crown' | 'pin';
@@ -146,9 +146,9 @@ export interface Plan {
   outline?: [number, number][];
   pectoral?: boolean; // default true
   limbs?: Limb[];
-  // measured fin outlines from species art JSON (fishartjson.ts); each replaces the generated outline of that fin. Roots: where the paired fins' rays fan from
+  // measured fin outlines from species art JSON (photofish.ts); each replaces the generated outline of that fin. Roots: where the paired fins' rays fan from
   fins?: { dorsal?: Pt[]; dorsal2?: Pt[]; anal?: Pt[]; tail?: Pt[]; pelvic?: Pt[]; pectoral?: Pt[]; pelvicRoot?: [number, number]; pectoralRoot?: [number, number] };
-  // measured colour of the median fins (fishartjson.ts): a grid of mean colours, rows top to bottom from (u0, v0), cells du x dv card widths, null = outside the fin
+  // measured colour of the median fins (photofish.ts): a grid of mean colours, rows top to bottom from (u0, v0), cells du x dv card widths, null = outside the fin
   finGrid?: Partial<Record<'dorsal' | 'dorsal2' | 'anal' | 'tail', { u0: number; v0: number; du: number; dv: number; rows: (string | null)[][] }>>;
   drape?: number;     // 3D: the card's median fins ripple out of the card plane by this much (widths), so edge-on they read as fin, not board
   sharp?: boolean;    // 3D: keep the painted markings crisp where the surface turns away (large clean patches, not bars or spots)
@@ -631,81 +631,6 @@ const zigzag = (u0: number, u1: number, n: number, amp: number, t: number): [num
 };
 
 export const PLANS: Record<string, Plan> = {
-  cardinal: { shimmer: 0.8, shimmerRgb: '190,225,255', gillLine: 0.28, noseCap: 0.03, gape: 0.022, gapeDrop: 0.005, thick: 0.42, depth: 0.23, pedU: 0.18, ped: 0.03, peak: 0.64, snout: 0.55, shade: ['#4d5443', '#9aa39a', '#c7c4bc'], tail: { type: 'lyre', h: 0.14, cut: 0.5 }, fin: '#b7c0bd',
-    // characin fins: dorsal mid-back, tall in front; anal on a long base, tallest in front
-    dorsal: { at: 0.62, len: 0.06, h: 0.09, rake: 0.12, taper: 0.4, lead: 0.6, tip: 'point', trail: 0.05, drop: 0.2 }, anal: { at: 0.48, len: 0.21, h: 0.05, rake: 0.05, lead: 0.9, drop: 0.5, trail: 0.01 }, adipose: true, pelvic: { u: 0.62, len: 0.06 },
-    // Cardinal: the red band runs the whole length of the lower flank (thicker than the neon's), the blue line is the same length; silvery sheen at the belly edge
-    marks: [
-      { k: 'band', u0: 0.17, u1: 0.95, v0: -0.005, v1: 0.2, c: '#c02f38', a: 0.95, f: 0.012 },
-      { k: 'band', u0: 0.2, u1: 0.93, v0: 0.12, v1: 0.2, c: '#e8a0a0', a: 0.28, f: 0.03 },  // paler, translucent red toward the belly
-      { k: 'band', u0: 0.2, u1: 0.8, v0: -0.115, v1: -0.07, c: '#33402f', a: 0.35, f: 0.016 },
-      { k: 'band', u0: 0.2, u1: 0.94, v0: -0.082, v1: 0.004, c: '#5ac8ff', a: 0.2, f: 0.02 },
-      { k: 'band', u0: 0.22, u1: 0.93, v0: -0.062, v1: -0.014, c: '#2f7ff0', a: 1, f: 0.008 },
-      { k: 'band', u0: 0.28, u1: 0.9, v0: -0.052, v1: -0.03, c: '#78d6ff', a: 0.85, f: 0.006 }],
-    eye: { r: 0.026, iris: ['#b9ccd2', '#4c5c63'] } },
-  // neon: was hand-drawn (drawTetra); outline, fins and colours taken from that drawing
-  tetra: { shimmer: 0.8, shimmerRgb: '190,225,255', gillLine: 0.28, noseCap: 0.03, gape: 0.022, gapeDrop: 0.005, thick: 0.42, depth: 0.22, pedU: 0.18, ped: 0.03, peak: 0.66, snout: 0.6, shade: ['#56604a', '#a4ada2', '#dcdad2'], tail: { type: 'lyre', h: 0.15, cut: 0.5 }, fin: '#aebbb8',
-    dorsal: { at: 0.62, len: 0.06, h: 0.085, rake: 0.12, taper: 0.4, lead: 0.6, tip: 'point', trail: 0.05, drop: 0.2 }, anal: { at: 0.48, len: 0.2, h: 0.045, rake: 0.05, lead: 0.9, drop: 0.5, trail: 0.01 }, adipose: true, pelvic: { u: 0.6, len: 0.05 },
-    // Reference (Wikimedia Commons, Neonsalmler 19/Portraet 3): a thin, glowing blue line from the eye to the adipose fin; the red band only on the
-    // rear half of the lower flank; a silvery, translucent belly under and ahead of it; a dark olive back.
-    marks: [
-      { k: 'band', u0: 0.22, u1: 0.93, v0: 0.05, v1: 0.17, c: '#f1f4f1', a: 0.5, f: 0.03 },    // silver translucent belly
-      { k: 'band', u0: 0.16, u1: 0.5, v0: 0.012, v1: 0.105, c: '#d2323c', a: 0.95, f: 0.012 }, // red band, rear half, rounded at its front
-      { k: 'blob', u: 0.5, v: 0.0585, ru: 0.095, rv: 0.0465, c: '#d2323c', a: 0.95 },
-      { k: 'band', u0: 0.2, u1: 0.8, v0: -0.115, v1: -0.07, c: '#33402f', a: 0.35, f: 0.016 }, // darker back
-      { k: 'band', u0: 0.2, u1: 0.94, v0: -0.075, v1: 0.004, c: '#5ac8ff', a: 0.2, f: 0.02 },  // glow around the stripe
-      { k: 'band', u0: 0.2, u1: 0.94, v0: -0.054, v1: -0.014, c: '#2f7ff0', a: 1, f: 0.008 }, // blue stripe
-      { k: 'band', u0: 0.26, u1: 0.9, v0: -0.045, v1: -0.027, c: '#78d6ff', a: 0.85, f: 0.006 }], // bright core
-    eye: { r: 0.024, iris: ['#b9ccd2', '#4c5c63'] } },
-  // Ember tetra (Hyphessobrycon amandae): luminous copper/orange, rounded snout, clear warm fins.
-  // The shape and coloration describe a well-colored adult; adult total length is kept in species.json.
-  ember: { noseCap: 0.022, gape: 0.018, gapeDrop: 0.004, thick: 0.42, sectionExp: 2.05, gillLine: 0.34, shimmer: 0.7, drape: 0.014,
-    depth: 0.245, pedU: 0.2, ped: 0.034, peak: 0.61, snout: 0.6,
-    shade: ['#9e3b22', '#ed722f', '#f2b57b'], tail: { type: 'fork', h: 0.15, tint: '#df7b45', a: 0.72 }, fin: '#dd925f', ray: '#994d30',
-    dorsal: { at: 0.61, len: 0.068, h: 0.11, rake: 0.12, taper: 0.4, lead: 0.6, tip: 'point', trail: 0.05, drop: 0.2, tint: '#e78240', a: 0.82 },
-    anal: { at: 0.5, len: 0.24, h: 0.057, rake: 0.05, lead: 0.9, drop: 0.5, trail: 0.01, tint: '#d4774d', a: 0.7 },
-    adipose: true, pelvic: { u: 0.6, len: 0.06, tint: '#dda06d' }, pec: { s: 0.85, tint: '#e6b184' },
-    marks: [
-      { k: 'blob', u: 0.67, v: 0.006, ru: 0.25, rv: 0.085, c: '#ffc765', a: 0.5 }, // luminous gold through the flank
-      { k: 'band', u0: 0.42, u1: 0.95, v0: 0.068, v1: 0.165, c: '#fce2ae', a: 0.4, f: 0.035 }, // translucent lower body
-      { k: 'blob', u: 0.855, v: 0.047, ru: 0.065, rv: 0.073, c: '#b74824', a: 0.25 }, // flush around gill plate
-      { k: 'band', u0: 0.22, u1: 0.74, v0: -0.105, v1: -0.076, c: '#a34524', a: 0.25, f: 0.014 }, // darkened back line
-    ],
-    eye: { r: 0.031, u: 0.905, dv: -0.02, iris: ['#f2c889', '#60301c'] } },
-  rummynose: { gape: 0.022, gapeDrop: 0.005, thick: 0.42, depth: 0.21, pedU: 0.2, ped: 0.028, peak: 0.66, snout: 0.45, shade: ['#8b927f', '#b6bbae', '#e2e1da'], tail: { type: 'fork', h: 0.14 }, fin: '#c8ccc5',
-    dorsal: { at: 0.61, len: 0.06, h: 0.09, rake: 0.12, taper: 0.4, lead: 0.6, tip: 'point', trail: 0.05, drop: 0.2 }, anal: { at: 0.47, len: 0.21, h: 0.045, rake: 0.05, lead: 0.9, drop: 0.5, trail: 0.01 }, adipose: true, pelvic: { u: 0.62, len: 0.05 },
-    marks: [{ k: 'blob', u: 0.93, v: -0.01, ru: 0.09, rv: 0.08, c: '#c4303a', a: 0.95 }],
-    finMarks: [{ k: 'bars', us: [0.04, 0.12], w: 0.035, c: '#1e1e20', a: 0.85 }, { k: 'band', u0: 0, u1: 0.2, v0: -0.012, v1: 0.012, c: '#1e1e20', a: 0.85, f: 0.005 }],
-    eye: { r: 0.024, iris: ['#d26a54', '#5a1e18'] } },
-  // dwarf pencilfish (Nannostomus marginatus): slim cigar, pointed head and tiny mouth, no adipose; a broad black stripe snout to
-  // tail with a gold line above and below it, red along the top of the stripe mid-body, a lower black belly stripe; red in the dorsal,
-  // anal and pelvic fins (reference photos 2026-10-22)
-  dwarfpencil: { noseCap: 0.02, gape: 0.014, gapeDrop: 0.002, thick: 0.42, depth: 0.19, pedU: 0.19, ped: 0.034, peak: 0.56, back: 0.5, snout: 0.58, mouth: -0.012,
-    shade: ['#5e4e32', '#b89a62', '#f5f2ea'], tail: { type: 'fork', h: 0.135, tint: '#d6cbb6', a: 0.8 }, fin: '#e2d9c8',
-    dorsal: { at: 0.6, len: 0.07, h: 0.085, rake: 0.15, taper: 0.45, lead: 0.6, tip: 'point', trail: 0.04, drop: 0.25, tint: '#d63a2a', a: 0.7 },
-    anal: { at: 0.4, len: 0.08, h: 0.06, rake: 0.1, lead: 0.85, drop: 0.45, trail: 0.02, tint: '#d63a2a', a: 0.8, edge: '#1a1614' },
-    pelvic: { u: 0.55, len: 0.05, tint: '#d8442e' }, pec: { s: 0.7, tint: '#efe8da' },
-    marks: [
-      { k: 'band', u0: 0.18, u1: 0.95, v0: -1, v1: -0.05, c: '#4a3c24', a: 0.5, f: 0.02 },
-      { k: 'band', u0: 0.2, u1: 0.95, v0: -0.054, v1: -0.04, c: '#2a2016', a: 0.7, f: 0.006 },
-      { k: 'band', u0: 0.19, u1: 0.97, v0: -0.04, v1: -0.016, c: '#e8c454', a: 0.95, f: 0.005 },
-      { k: 'band', u0: 0.3, u1: 0.84, v0: -0.036, v1: -0.012, c: '#c8302a', a: 0.8, f: 0.016 },
-      { k: 'band', u0: 0.15, u1: 1, v0: -0.016, v1: 0.02, c: '#15110e', a: 1, f: 0.004 },
-      { k: 'band', u0: 0.2, u1: 0.93, v0: 0.02, v1: 0.032, c: '#f1dc98', a: 0.9, f: 0.004 },
-      { k: 'band', u0: 0.15, u1: 1, v0: 0.032, v1: 1, c: '#f6f3ec', a: 0.85, f: 0.01 },
-      { k: 'band', u0: 0.34, u1: 0.78, v0: 0.046, v1: 0.056, c: '#221a14', a: 0.75, f: 0.008 }],
-    finMarks: [{ k: 'blob', u: 0.17, v: 0.012, ru: 0.02, rv: 0.02, c: '#c8302a', a: 0.55 }],
-    eye: { r: 0.026, iris: ['#d9c27a', '#4a3018'] }, scale: 0.014 },
-  // rhomboid: deep at the shoulder, straight back and belly lines to a slender peduncle; the black patch a triangular rear-body wedge
-  harlequin: { shimmer: 0.7, shimmerRgb: '255,215,175', gillLine: 0.28, finFade: 0.3, sharp: true, thick: 0.38, depth: 0.33, pedU: 0.2, ped: 0.03, peak: 0.58, angular: 0.7, snout: 0.3, shade: ['#9a5e48', '#e0937a', '#f0c9a8'], tail: { type: 'fork', h: 0.16, tint: '#e06a4a', a: 0.75 }, fin: '#e0866a',
-    dorsal: { u0: 0.47, u1: 0.6, h: 0.09, tint: '#e0704f' }, anal: { u0: 0.33, u1: 0.47, h: 0.06, tint: '#e0704f' }, pelvic: { u: 0.6, len: 0.06 },
-    marks: [{ k: 'blob', u: 0.3, v: -0.01, ru: 0.2, rv: 0.08, c: '#b08ac0', a: 0.22 },            // purple sheen aft of the wedge
-      { k: 'poly', pts: [[0.635, -0.125, 'c'], [0.615, -0.02], [0.625, 0.085, 'c'], [0.175, 0.006, 'c']], c: '#e8a85a', a: 0.75 }, // golden rim
-      { k: 'poly', pts: [[0.62, -0.115, 'c'], [0.6, -0.02], [0.61, 0.075, 'c'], [0.19, 0.004, 'c']], c: '#1f1d22', a: 0.92 }], eye: { r: 0.03, iris: ['#e8a050', '#5a3018'] } },
-  chili: { shimmer: 0.5, shimmerRgb: '255,195,155', gillLine: 0.22, finFade: 0.3, noseCap: 0.03, gape: 0.02, gapeDrop: 0.005, thick: 0.42, depth: 0.21, pedU: 0.2, ped: 0.03, peak: 0.58, snout: 0.6, shade: ['#a5402e', '#d4563c', '#e07a5c'], tail: { type: 'fork', h: 0.13, tint: '#c95a44' }, fin: '#cf7056',
-    dorsal: { at: 0.53, len: 0.06, h: 0.08, rake: 0.3, lead: 0.6, tip: 'point', trail: 0.045, drop: 0.2 }, anal: { at: 0.45, len: 0.1, h: 0.055, rake: 0.05, lead: 0.85, tip: 'point', trail: 0.03, drop: 0.35 }, pelvic: { u: 0.56, len: 0.05 },
-    marks: [{ k: 'band', u0: 0.22, u1: 0.85, v0: -0.012, v1: 0.012, c: '#2a1a18', a: 0.7, f: 0.01 }, { k: 'blob', u: 0.24, v: 0, ru: 0.03, rv: 0.025, c: '#1a1212', a: 0.8 }],
-    eye: { r: 0.03, iris: ['#d07050', '#4a1a12'] } },
   danio: { shimmer: 0.5, shimmerRgb: '255,235,170', gillLine: 0.25, finFade: 0.3, gape: 0.032, gapeDrop: 0.012, barbels: 0.018, thick: 0.5, depth: 0.19, pedU: 0.18, ped: 0.032, peak: 0.55, snout: 0.4, mouth: -0.025, shade: ['#5a5e3c', '#c2b57c', '#e4dfc4'], tail: { type: 'fork', h: 0.12, a: 0.7 }, fin: N,
     dorsal: { at: 0.5, len: 0.11, h: 0.07, rake: 0.3, lead: 0.7, drop: 0.5, trail: 0.02 }, anal: { at: 0.49, len: 0.2, h: 0.065, rake: 0.2, lead: 0.75, drop: 0.45, trail: 0.02 }, pelvic: { u: 0.58, len: 0.05 },
     marks: [...[-0.038, 0.002, 0.042].map(v => ({ k: 'band' as const, u0: 0.2, u1: 0.9, v0: v - 0.012, v1: v + 0.012, c: '#cdbb80', a: 0.75, f: 0.006 })), // silver-gold between the stripes
@@ -782,12 +707,6 @@ export const PLANS: Record<string, Plan> = {
       { k: 'blob', u: 0.62, v: -0.04, ru: 0.05, rv: 0.06, c: '#1a1a1e', a: 0.75 }, { k: 'spots', n: 70, u0: 0.25, u1: 0.8, v0: -0.15, v1: 0.15, r: 0.012, c: '#5aa0d8', a: 0.75 }],
     finMarks: [{ k: 'spots', n: 50, u0: 0, u1: 0.65, v0: -0.4, v1: 0.4, r: 0.01, c: '#5aa0d8', a: 0.55 }, { k: 'band', u0: 0.66, u1: 0.8, v0: -0.6, v1: -0.2, c: '#1a1a1e', a: 0.85, f: 0.02 }],
     eye: { r: 0.032, iris: ['#c8443a', '#4a1210'] } },
-  bolivianram: { shimmer: 0.5, shimmerRgb: '200,225,255', gillLine: 0.25, finFade: 0.3, thick: 0.36, depth: 0.38, pedU: 0.22, ped: 0.055, peak: 0.5, snout: 0.5, shade: ['#625b45', '#b0a270', '#d3c080'], tail: { type: 'lyre', h: 0.17, tint: '#c2a890', cut: 0.42 }, fin: '#c2ac94',
-    // raised front spines, soft rear to a point; a shallow tail fork with the outer rays drawn out; long pelvics
-    dorsal: { at: 0.8, len: 0.54, h: 0.11, spines: 0.55, nSp: 9, spineH: [0.15, 0.075], tip: 'point', trail: 0.06, edge: '#c8443a' },
-    anal: { at: 0.5, len: 0.26, h: 0.1, spines: 0.25, nSp: 3, spineH: [0.04, 0.07], tip: 'point', trail: 0.05 }, pelvic: { u: 0.67, len: 0.11, ext: 0.08, tint: '#d26a52' },
-    marks: [{ k: 'blob', u: 0.58, v: -0.01, ru: 0.04, rv: 0.04, c: '#1a1a1e', a: 0.8 }, { k: 'bars', us: [0.87], w: 0.03, c: '#2a2a2c', a: 0.7 }, { k: 'blob', u: 0.8, v: 0.1, ru: 0.12, rv: 0.06, c: '#e8a868', a: 0.5 }],
-    eye: { r: 0.03, iris: ['#c8443a', '#4a1210'] } },
   kribensis: { shimmer: 0.5, shimmerRgb: '235,205,255', gillLine: 0.25, finFade: 0.3, thick: 0.45, belly: 0.2, depth: 0.27, pedU: 0.2, ped: 0.05, peak: 0.55, snout: 0.45, shade: ['#58503b', '#a99471', '#d0aa9d'], tail: { type: 'notch', h: 0.15, tint: '#c8ac6a' }, fin: '#c0a674',
     // dorsal over the gill cover to the peduncle, low spiny front; the male's soft dorsal and anal drawn out to points
     dorsal: { at: 0.8, len: 0.56, h: 0.09, spines: 0.6, nSp: 9, spineH: [0.05, 0.065], notch: 0.25, tip: 'point', trail: 0.09, rake: 0.6, edge: '#c8443a' },
@@ -832,13 +751,6 @@ export const PLANS: Record<string, Plan> = {
   goldfish: { analSplit: 45, thick: 0.68, depth: 0.52, pedU: 0.32, ped: 0.06, peak: 0.45, snout: 0.75, shade: ['#c8642a', '#e88a3a', '#f0b87a'], tail: { type: 'notch', h: 0.3, split: 45, tint: '#e8964e', a: 0.75 }, fin: '#ec9e5e',
     dorsal: { u0: 0.42, u1: 0.68, h: 0.14, shape: 'round', a: 0.75 }, anal: { u0: 0.37, u1: 0.48, h: 0.13, shape: 'round', a: 0.75 }, pelvic: { u: 0.7, len: 0.15, w: 1.4 }, pec: { s: 2 },
     marks: [{ k: 'blob', u: 0.65, v: -0.08, ru: 0.2, rv: 0.14, c: '#ffffff', a: 0.12 }], eye: { r: 0.035, iris: ['#2a2420', '#0a0806'] } },
-  // marbled hatchetfish: straight back, deep keel of a belly (most of the depth under the centre line), upturned mouth,
-  // big high eye, small dorsal set far back over a long anal fin; silvery with dark marbled bands slanting across the keel
-  hatchet: { pec: { s: 2.3, v: 0.3 }, thick: 0.3, depth: 0.42, pedU: 0.2, ped: 0.035, peak: 0.6, back: 0.2, snout: 0.3, mouth: -0.05, shade: ['#6e7258', '#adad97', '#e6e2d4'], tail: { type: 'fork', h: 0.13 }, fin: N,
-    dorsal: { at: 0.38, len: 0.08, h: 0.07, rake: 0.4 }, anal: { at: 0.52, len: 0.3, h: 0.05, rake: 0.2, trail: 0.02, drop: 0.7 }, adipose: true, pelvic: { u: 0.5, len: 0.03 },
-    marks: [{ k: 'band', u0: 0.2, u1: 0.84, v0: -0.035, v1: -0.018, c: '#2a2a22', a: 0.8, f: 0.006 },
-      ...[0.26, 0.38, 0.5, 0.62].map(u => ({ k: 'poly' as const, pts: [[u, -0.01], [u + 0.03, -0.01], [u + 0.2, 0.34], [u + 0.165, 0.34]] as [number, number][], c: '#3a3426', a: 0.7 }))],
-    eye: { r: 0.045, iris: ['#c8c4a8', '#3a3828'], dv: -0.02 } },
   // celestial pearl danio (male): blue-grey with pearly spots, orange belly, fins barred black and red-orange
   cpd: { shimmer: 0.5, shimmerRgb: '225,238,255', gillLine: 0.25, finFade: 0.3, noseCap: 0.03, gape: 0.02, gapeDrop: 0.006, thick: 0.45, depth: 0.22, pedU: 0.2, ped: 0.038, peak: 0.55, snout: 0.75, shade: ['#26323e', '#40505e', '#d8743e'], tail: { type: 'lyre', h: 0.14, cut: 0.38, tint: '#e0502a', a: 0.7 }, fin: '#e0502a',
     dorsal: { u0: 0.38, u1: 0.5, h: 0.08, shape: 'round', a: 0.75 }, anal: { u0: 0.3, u1: 0.46, h: 0.07, shape: 'round', a: 0.75 }, pelvic: { u: 0.58, len: 0.06, tint: '#e0502a' },
@@ -853,128 +765,6 @@ export const PLANS: Record<string, Plan> = {
       { k: 'spots', n: 14, u0: 0.25, u1: 0.85, v0: -0.12, v1: 0.06, r: 0.016, c: '#3e3c1e', a: 0.6 }, { k: 'band', u0: 0.4, u1: 0.8, v0: 0.125, v1: 0.15, c: '#34321e', a: 0.6, f: 0.025 },
       ...[0.8, 0.818, 0.836].map(u => ({ k: 'poly' as const, pts: [[u, 0.02], [u + 0.007, 0.02], [u - 0.004, 0.075], [u - 0.011, 0.075]] as [number, number][], c: '#5a3a1e', a: 0.55 })), { k: 'spots', n: 120, u0: 0.22, u1: 0.92, v0: -0.17, v1: 0.15, r: 0.006, c: '#5a5428', a: 0.3 }],
     eye: { r: 0.05, iris: ['#9ad0b8', '#1e2a24'], up: 0.3, bulge: 0.65 } },
-  // white cloud mountain minnow: slim cool-water schooler; bronze back, a gold line over a dark band, red tail root,
-  // red fins edged white
-  whitecloud: { shimmer: 0.6, shimmerRgb: '255,235,170', gillLine: 0.25, finFade: 0.3, gape: 0.025, gapeDrop: 0.006, thick: 0.45, depth: 0.2, pedU: 0.2, ped: 0.035, peak: 0.55, snout: 0.45, mouth: -0.015, shade: ['#5a4a32', '#9a8458', '#dcd0b4'], tail: { type: 'fork', h: 0.13, tint: '#c8483a', a: 0.75 }, fin: '#d87850',
-    dorsal: { at: 0.52, len: 0.1, h: 0.085, rake: 0.3, lead: 0.7, drop: 0.5, trail: 0.02, tint: '#c8483a', edge: '#f0ece0' }, anal: { at: 0.46, len: 0.12, h: 0.07, rake: 0.3, lead: 0.7, drop: 0.5, trail: 0.02, tint: '#c8483a', edge: '#f0ece0' }, pelvic: { u: 0.58, len: 0.05, tint: '#d87850' },
-    marks: [{ k: 'band', u0: 0.2, u1: 0.9, v0: -0.012, v1: 0.01, c: '#3a3428', a: 0.6, f: 0.008 }, { k: 'band', u0: 0.22, u1: 0.9, v0: -0.026, v1: -0.012, c: '#e8d880', a: 0.85, f: 0.005 }, { k: 'band', u0: 0.24, u1: 0.88, v0: -0.044, v1: -0.027, c: '#4aa8c0', a: 0.4, f: 0.008 },
-      { k: 'blob', u: 0.23, v: 0, ru: 0.05, rv: 0.025, c: '#c83a28', a: 0.75 }],
-    finMarks: [{ k: 'band', u0: 0, u1: 0.18, v0: -0.03, v1: 0.03, c: '#a82a20', a: 0.6, f: 0.01 }], eye: { r: 0.03, iris: ['#c8b080', '#3a2a10'] } },
-  // comet goldfish: the single-tailed, long-bodied goldfish; long deeply forked tail, big scales, orange-red
-  comet: { gape: 0.02, gapeDrop: 0.004, scale: 0.032, thick: 0.5, depth: 0.29, pedU: 0.3, ped: 0.045, peak: 0.5, snout: 0.6, shade: ['#c84a1e', '#e8742e', '#f0a868'], tail: { type: 'fork', h: 0.24, tint: '#ec8a4a', a: 0.8 }, fin: '#ec8a4a',
-    dorsal: { at: 0.66, len: 0.25, h: 0.12, spines: 0.08, nSp: 1, spineH: 0.13, rake: 0.2, drop: 0.45, trail: 0.03, a: 0.85 }, anal: { at: 0.4, len: 0.07, h: 0.08, rake: 0.3, drop: 0.5, trail: 0.02, a: 0.85 }, pelvic: { u: 0.58, len: 0.09 }, pec: { s: 1.3 },
-    marks: [{ k: 'blob', u: 0.62, v: -0.07, ru: 0.22, rv: 0.08, c: '#ffffff', a: 0.12 }], eye: { r: 0.028, iris: ['#2a2420', '#0a0806'] } },
-  // ---------- marine (lane C, 2026-10-13) ----------
-  // ocellaris clownfish: orange, three white bars edged black (head, mid-body bulging forward, peduncle), fins edged black
-  ocellaris: { pec: { s: 1.6 }, gape: 0.03, gapeDrop: 0.003, thick: 0.45, depth: 0.36, pedU: 0.2, ped: 0.065, peak: 0.55, snout: 0.6, shade: ['#c8561a', '#ec7a24', '#f09440'], tail: { type: 'round', h: 0.15, tint: '#e8762a', edge: '#1a1614' }, fin: '#e8762a',
-    // one long dorsal from the nape: low spiny front, taller rounded soft rear; anal from behind the vent
-    dorsal: { at: 0.74, len: 0.5, h: 0.11, spines: 0.45, nSp: 10, spineH: [0.05, 0.065], notch: 0.3, rake: 0.5, trail: 0.03, drop: 0.7, edge: '#1a1614' },
-    anal: { at: 0.48, len: 0.23, h: 0.1, spines: 0.2, nSp: 2, spineH: [0.04, 0.07], notch: 0.3, rake: 0.5, trail: 0.03, drop: 0.7, edge: '#1a1614' }, pelvic: { u: 0.66, len: 0.09, tint: '#e8762a' },
-    marks: [{ k: 'bars', us: [0.81, 0.54, 0.26], w: 0.085, c: '#1a1614', a: 0.85 }, { k: 'bars', us: [0.81, 0.54, 0.26], w: 0.062, c: '#f6f4ee', a: 1 },
-      { k: 'blob', u: 0.57, v: -0.06, ru: 0.03, rv: 0.08, c: '#f6f4ee', a: 1 }],
-    finMarks: [{ k: 'bars', us: [0.54], w: 0.062, c: '#f6f4ee', a: 0.9 }], eye: { r: 0.032, iris: ['#d0702a', '#2a1206'] } },
-  // royal gramma: violet front half, yellow rear half, a black spot at the front of the dorsal, a dark line through the eye
-  royalgramma: { gape: 0.045, gapeDrop: 0.003, mouth: -0.01, thick: 0.4, depth: 0.29, pedU: 0.18, ped: 0.05, peak: 0.55, snout: 0.45, shade: ['#6a2a8a', '#9a44b8', '#a85ac0'], tail: { type: 'notch', h: 0.14, tint: '#f0c020' }, fin: '#9a44b8',
-    // long dorsal from the nape to the peduncle, the soft rear raised; anal from behind the vent
-    dorsal: { at: 0.76, len: 0.6, h: 0.085, spines: 0.4, nSp: 12, spineH: [0.04, 0.06], notch: 0.2, rake: 0.7, trail: 0.05, drop: 0.85 },
-    anal: { at: 0.5, len: 0.32, h: 0.08, spines: 0.15, nSp: 3, spineH: [0.035, 0.06], notch: 0.2, rake: 0.7, trail: 0.04, drop: 0.85 }, pelvic: { u: 0.7, len: 0.16, thread: true, tint: '#9a44b8', angle: 45 },
-    marks: [{ k: 'band', u0: 0.1, u1: 0.5, v0: -1, v1: 1, c: '#f2c21e', a: 1, f: 0.06 }, { k: 'band', u0: 0.84, u1: 1, v0: -0.03, v1: -0.017, c: '#2a1430', a: 0.7, f: 0.005 }],
-    finMarks: [{ k: 'band', u0: 0, u1: 0.46, v0: -1, v1: 1, c: '#f2c21e', a: 0.95, f: 0.05 }, { k: 'blob', u: 0.72, v: -0.17, ru: 0.025, rv: 0.025, c: '#18121a', a: 0.9 }],
-    eye: { r: 0.03, iris: ['#7a3a8a', '#1a0a1e'] } },
-  // yellow tang: tall disc, long low-set snout, tall rounded dorsal and anal fins, a white scalpel on the peduncle
-  yellowtang: { rostrum: { len: 0.08, h: 0.05 }, gape: 0.02, scale: 0.012, thick: 0.22, angular: 0.5, depth: 0.56, pedU: 0.17, ped: 0.045, peak: 0.45, snout: 0.3, mouth: 0.02, shade: ['#d8b018', '#f2d02a', '#f6dc5a'], tail: { type: 'notch', h: 0.18, tint: '#f0cc2a' }, fin: '#f0cc2a',
-    // dorsal from behind the head and anal from behind the pelvics both run to the peduncle: the tang's tall disc
-    dorsal: { at: 0.74, len: 0.54, h: 0.16, spines: 0.35, nSp: 5, spineH: [0.08, 0.14], notch: 0.2, rake: 0.45, trail: 0.04, drop: 0.7 },
-    anal: { at: 0.6, len: 0.4, h: 0.15, spines: 0.12, nSp: 3, spineH: [0.07, 0.12], notch: 0.2, rake: 0.4, trail: 0.04, drop: 0.7 }, pelvic: { u: 0.66, len: 0.08 },
-    marks: [{ k: 'blob', u: 0.2, v: 0, ru: 0.022, rv: 0.009, c: '#fbfaf2', a: 1 }, { k: 'blob', u: 0.62, v: -0.1, ru: 0.25, rv: 0.18, c: '#ffffff', a: 0.12 }],
-    eye: { r: 0.03, iris: ['#3a3020', '#0a0806'], dv: -0.06, u: 0.8 } },
-  // RX2 (R139 phase 2) from reference photos, https://en.wikipedia.org/wiki/Ecsenius_stigmatura (Wikimedia Commons photo, aquarium): tailspot blenny, a slim tapering body,
-  // olive-green back and head grading to a tan-orange flank and peach belly, a bright orange line from the mouth under the eye, an orange-ringed yellow eye,
-  // short head cirri above the eye, one long low dorsal and a long anal, a translucent tan tail, and a black spot ringed with white at the tail base
-  orchiddottyback: { gape: 0.04, gapeDrop: 0.004, scale: 0, thick: 0.5, depth: 0.21, pedU: 0.2, ped: 0.05, peak: 0.72, snout: 0.7, mouth: -0.01, shade: ['#8a1ed0', '#9a2cdc', '#a844e0'], tail: { type: 'round', h: 0.14, tint: '#9a2cdc' }, fin: '#9a2cdc',
-    dorsal: { at: 0.82, len: 0.62, h: 0.06, spines: 0.3, nSp: 3, spineH: [0.03, 0.05], rake: 0.7, tip: 'point', trail: 0.03, drop: 0.5, tint: '#9020d4' },
-    anal: { at: 0.5, len: 0.34, h: 0.055, rake: 0.7, tip: 'point', trail: 0.03, tint: '#9020d4' }, pelvic: { u: 0.74, len: 0.1, tint: '#9a2cdc' }, pec: { s: 0.9, v: 0.58 },
-    marks: [{ k: 'band', u0: 0.86, u1: 0.97, v0: -0.085, v1: -0.07, c: '#10061a', a: 0.9, f: 0.004 }], finMarks: [], eye: { r: 0.03, iris: ['#a85ae0', '#10061a'], u: 0.89, dv: -0.075 } },
-  lawnmowerblenny: { gape: 0.045, gapeDrop: 0.008, scale: 0, thick: 0.62, depth: 0.2, pedU: 0.16, ped: 0.06, peak: 0.84, back: 0.55, snout: 0.9, mouth: 0.03, shade: ['#6a5a34', '#8c7c58', '#c4b898'], tail: { type: 'round', h: 0.15, tint: '#8c7c58', a: 0.85 }, fin: '#8c7c58',
-    dorsal: { at: 0.86, len: 0.66, h: 0.09, spines: 0.4, nSp: 8, spineH: [0.05, 0.075], notch: 0.1, rake: 0.4, trail: 0.02, drop: 0.85, tint: '#7a6a44', a: 0.9 },
-    anal: { at: 0.5, len: 0.34, h: 0.06, rake: 0.5, trail: 0.02, tint: '#a09068', a: 0.85 }, pelvic: { u: 0.82, len: 0.07 }, pec: { s: 1.4, v: 0.6 },
-    marks: [{ k: 'bars', us: [0.7, 0.55, 0.4, 0.27], w: 0.05, c: '#2e2616', a: 0.55 }, { k: 'spots', n: 30, u0: 0.78, u1: 0.98, v0: -0.07, v1: 0.07, r: 0.008, c: '#a8d8e8', a: 0.9 }, { k: 'spots', n: 26, u0: 0.2, u1: 0.76, v0: -0.08, v1: 0.07, r: 0.01, c: '#e8e2cc', a: 0.7 }],
-    finMarks: [{ k: 'spots', n: 12, u0: 0.1, u1: 0.8, v0: -0.4, v1: 0.1, r: 0.012, c: '#d88a3a', a: 0.8 }], eye: { r: 0.04, iris: ['#c88a3a', '#14100c'], u: 0.9, dv: -0.06 } },
-  yellowtailblue: { gape: 0.03, gapeDrop: 0.004, scale: 0.018, thick: 0.30, depth: 0.44, pedU: 0.22, ped: 0.065, peak: 0.55, snout: 0.5, mouth: 0.0, shade: ['#1670e4', '#1fa0f4', '#58d0fa'], tail: { type: 'notch', h: 0.2, tint: '#f4a812', edge: '#d8e8f0' }, fin: '#2a7ae0',
-    dorsal: { at: 0.8, len: 0.62, h: 0.15, spines: 0.55, nSp: 12, spineH: [0.07, 0.1], notch: 0.15, rake: 0.5, tip: 'point', trail: 0.06, drop: 0.7 },
-    anal: { at: 0.5, len: 0.3, h: 0.14, spines: 0.2, nSp: 2, spineH: [0.06, 0.1], notch: 0.15, rake: 0.5, tip: 'point', trail: 0.05, drop: 0.7 }, pelvic: { u: 0.66, len: 0.12, tint: '#2a7ae0' }, pec: { s: 1.1, v: 0.55 },
-    marks: [{ k: 'band', u0: 0.78, u1: 0.97, v0: -0.12, v1: -0.07, c: '#1a2a50', a: 0.6, f: 0.01 }, { k: 'blob', u: 0.7, v: 0.06, ru: 0.014, rv: 0.03, c: '#101828', a: 0.95 }],
-    finMarks: [], eye: { r: 0.045, iris: ['#7ac8f0', '#0a1220'], u: 0.84, dv: -0.1 } },
-  tailspotblenny: { gape: 0.04, gapeDrop: 0.004, mouth: 0.02, scale: 0, thick: 0.6, depth: 0.2, pedU: 0.17, ped: 0.05, peak: 0.82, back: 0.56, snout: 0.8, shade: ['#8a8a3a', '#c8844a', '#e8b890'], tail: { type: 'round', h: 0.14, tint: '#d8a070', a: 0.85 }, fin: '#c07a5a',
-    dorsal: { at: 0.86, len: 0.68, h: 0.07, spines: 0.3, nSp: 6, spineH: [0.04, 0.06], notch: 0.12, rake: 0.4, trail: 0.02, drop: 0.8, tint: '#b06a4a', a: 0.8 },
-    anal: { at: 0.5, len: 0.34, h: 0.06, rake: 0.5, trail: 0.02, tint: '#c07a5a', a: 0.8 }, pelvic: { u: 0.84, len: 0.05 }, pec: { s: 1.3, v: 0.6 },
-    marks: [{ k: 'band', u0: 0.78, u1: 1, v0: -1, v1: -0.1, c: '#8a9a3a', a: 0.55, f: 0.05 }, { k: 'band', u0: 0.8, u1: 0.97, v0: 0.02, v1: 0.05, c: '#ee7a1c', a: 0.95, f: 0.004 }, { k: 'blob', u: 0.215, v: 0, ru: 0.05, rv: 0.06, c: '#f6f2e8', a: 1 }, { k: 'blob', u: 0.215, v: 0, ru: 0.032, rv: 0.04, c: '#14100c', a: 1 }],
-    finMarks: [{ k: 'band', u0: 0, u1: 1, v0: -1, v1: 1, c: '#b8643a', a: 0.15, f: 0.1 }], eye: { r: 0.042, iris: ['#f08a18', '#14100c'], u: 0.88, dv: -0.03 } },
-  // yellowtail blue damselfish, https://en.wikipedia.org/wiki/Chrysiptera_parasema (Wikimedia Commons aquarium photo): a deep oval electric blue body with dark scale edges,
-  // a dark streak and pale blue rings round the eye, a dark spot at the pectoral base, blue fins, and only the tail yellow-orange with a clear pale edge
-  // pajama cardinalfish, https://en.wikipedia.org/wiki/Sphaeramia_nematoptera (Wikimedia Commons aquarium photo): silvery-yellow head and front, a wide band of black-edged scales behind the head,
-  // red-brown spots on a pale rear body, a red-orange eye, a yellowish first dorsal and pelvics, a long trailing second dorsal and a translucent lilac tail
-  // orchid dottyback, Commons photo of Pseudochromis fridmani (Yeda, 2025-05-19, "Perca enana de Fridman", via https://en.wikipedia.org/wiki/Pseudochromis_fridmani): slender, the whole fish a flat vivid magenta-violet,
-  // a thin dark line through the eye, one long dorsal and a long anal reaching the tail, a rounded tail with a pointed lower lobe, small pelvics
-  // lawnmower blenny, Commons photos of Salarias fasciatus (https://en.wikipedia.org/wiki/Salarias_fasciatus: "Algae blenny.jpg", "Salarias fasciatus Aquarium DG.jpg"): a blunt, high-browed head with a few branched cirri over the eye and a thick-lipped
-  // mouth, olive-brown body mottled with dark bars and many pale blue-white spots (densest on the head), one tall dorsal with orange blotches, a ringed eye
-  // flame angelfish, Commons photo "Flame angelfish (Centropyge loricula).jpg" (https://en.wikipedia.org/wiki/Flame_angelfish): an oval, bright orange-red body that is yellower mid-flank, four or five broad black bars running down from the back
-  // (slightly curved, the first through the pectoral base), a red head and belly, a deep blue rear dorsal and anal fin crossed by black bars, a translucent yellow-orange tail, a small gill spine
-  // foxface rabbitfish, Commons photo "Siganus vulpinus 2.jpg" (https://en.wikipedia.org/wiki/Foxface_rabbitfish): an oval, side-flattened bright yellow body, a tapering tubular snout, a dark brown-black head mask with a white stripe along the forehead
-  // and cheek, a white patch behind the head and a brown chest, small rear-set dorsal and anal fins, a slightly lunate yellow tail with a darker edge
-  // kole tang (yelloweye), Commons photo "Ctenochaetus strigosus 1.jpg" (https://en.wikipedia.org/wiki/Ctenochaetus_strigosus): an oval brown-olive body drawn over with fine, wavy pale blue-green lines along the flank, pale dots on the head, a bright yellow ring round the eye,
-  // a small blue-edged snout, dark brown dorsal and anal fins edged blue below, a slightly lunate dark tail, an orange-red pectoral and pelvic
-  // firefish: slender, white with a yellow head, the rear turning orange-red to a dark red tail; tall front dorsal spike
-  firefish: { thick: 0.45, depth: 0.17, pedU: 0.18, ped: 0.035, peak: 0.6, snout: 0.5, mouth: -0.02, shade: ['#d8d2c4', '#f0ece2', '#f6f3ec'], tail: { type: 'round', h: 0.09, tint: '#a8241c' }, fin: '#d8c8b0',
-    // first dorsal a tall slender pennant raked back; second dorsal long and low; anal long, matching it
-    dorsal: { at: 0.78, len: 0.06, h: 0.08, lead: 0.5, rake: 1, tip: 'point', trail: 0.11, drop: 3.9, a: 0.85 }, dorsal2: { at: 0.64, len: 0.42, h: 0.07, rake: 0.5, trail: 0.03, a: 0.85 },
-    anal: { at: 0.56, len: 0.35, h: 0.065, rake: 0.5, trail: 0.03, tint: '#d84a28' }, pelvic: { u: 0.74, len: 0.06 },
-    marks: [{ k: 'band', u0: 0.1, u1: 0.42, v0: -1, v1: 1, c: '#e0522a', a: 0.95, f: 0.08 }, { k: 'band', u0: 0.1, u1: 0.25, v0: -1, v1: 1, c: '#8a1a14', a: 0.6, f: 0.04 }, { k: 'blob', u: 0.94, v: -0.02, ru: 0.08, rv: 0.08, c: '#f2c83a', a: 0.85 }],
-    finMarks: [{ k: 'band', u0: 0, u1: 0.4, v0: -1, v1: 1, c: '#d84a28', a: 0.8, f: 0.05 }], eye: { r: 0.034, iris: ['#c8b890', '#2a2010'] } },
-  // banggai cardinal: silver with three black bars, white dots, tall dorsals, long pelvics, a deeply forked streamer tail
-  banggai: { thick: 0.38, depth: 0.42, pedU: 0.24, ped: 0.05, peak: 0.5, snout: 0.45, shade: ['#8a8a84', '#b5b5ae', '#e2e0dc'], tail: { type: 'fork', h: 0.22, tint: '#b8b8b0', edge: '#1a1a1a' }, fin: '#9a9a94',
-    // spiny first dorsal; second dorsal and anal with long front rays sweeping back to trailing tips; big pelvics
-    dorsal: { at: 0.72, len: 0.1, h: 0.18, spines: 1, nSp: 6, spineH: [0.32, 0.16], notch: 0.35 }, dorsal2: { at: 0.57, len: 0.2, h: 0.27, rake: 0.05, tip: 'point', trail: 0.14, drop: 0.55 },
-    anal: { at: 0.55, len: 0.2, h: 0.27, spines: 0.12, nSp: 2, spineH: [0.06, 0.1], rake: 0.08, tip: 'point', trail: 0.13, drop: 0.55 }, pelvic: { u: 0.68, len: 0.2, ext: 0.07, w: 1.3, tint: '#1e1e1e' },
-    marks: [{ k: 'bars', us: [0.885, 0.66, 0.42], w: 0.06, c: '#1a1a1a', a: 0.92 }, { k: 'spots', n: 34, u0: 0.24, u1: 0.4, v0: -0.12, v1: 0.14, r: 0.009, c: '#f6f6f0', a: 0.95 }],
-    finMarks: [{ k: 'spots', n: 30, u0: 0.2, u1: 0.55, v0: -0.4, v1: 0.4, r: 0.009, c: '#f6f6f0', a: 0.9 }, { k: 'bars', us: [0.42], w: 0.06, c: '#1a1a1a', a: 0.85 }],
-    eye: { r: 0.034, iris: ['#c8c0a0', '#1a1810'] } },
-  // six-line wrasse: orange-brown with six thin blue lines nose to tail, a dark spot on the peduncle, a greenish tail
-  sixline: { gape: 0.018, gapeDrop: 0.002, thick: 0.42, depth: 0.25, pedU: 0.18, ped: 0.05, peak: 0.55, snout: 0.55, shade: ['#4a4a7a', '#c8683a', '#7a7aa8'], tail: { type: 'round', h: 0.12, tint: '#6a9a7a' }, fin: '#8a8ab0',
-    // one continuous low dorsal from the nape to the peduncle
-    dorsal: { at: 0.77, len: 0.58, h: 0.06, spines: 0.55, nSp: 9, spineH: [0.04, 0.05], notch: 0.15, rake: 0.6, trail: 0.03, drop: 0.8, edge: '#c8443a' },
-    anal: { at: 0.5, len: 0.31, h: 0.055, spines: 0.2, nSp: 3, spineH: [0.03, 0.045], notch: 0.15, rake: 0.6, trail: 0.03, drop: 0.8 }, pelvic: { u: 0.7, len: 0.06 },
-    marks: [...[-0.085, -0.055, -0.025, 0.005, 0.035, 0.065].map(v => ({ k: 'band' as const, u0: 0.2, u1: 0.97, v0: v - 0.007, v1: v + 0.007, c: '#3a58c8', a: 0.85, f: 0.006 })),
-      { k: 'blob', u: 0.21, v: -0.035, ru: 0.016, rv: 0.016, c: '#141418', a: 0.9 }],
-    eye: { r: 0.028, iris: ['#c8a040', '#2a1a08'] } },
-  // blue-green chromis: iridescent pale blue-green, deeply forked tail, long spiny dorsal
-  chromis: { pec: { s: 1.3 }, gape: 0.02, gapeDrop: 0.002, thick: 0.38, depth: 0.33, pedU: 0.22, ped: 0.042, peak: 0.55, snout: 0.45, shade: ['#2f8888', '#5cb8b0', '#a8d8d0'], tail: { type: 'lyre', h: 0.19, tint: '#a8dcd4', a: 0.7, cut: 0.75 }, fin: '#a8dcd4',
-    // dorsal from over the gill cover, spiny front then a soft rear to a point; anal from behind the vent
-    dorsal: { at: 0.77, len: 0.54, h: 0.1, spines: 0.6, nSp: 12, spineH: [0.06, 0.085], notch: 0.1, rake: 0.5, tip: 'point', trail: 0.04, drop: 0.7, a: 0.7 },
-    anal: { at: 0.5, len: 0.28, h: 0.09, spines: 0.15, nSp: 2, spineH: [0.04, 0.07], notch: 0.1, rake: 0.4, tip: 'point', trail: 0.04, drop: 0.7, a: 0.7 }, pelvic: { u: 0.68, len: 0.1 },
-    marks: [{ k: 'blob', u: 0.6, v: -0.08, ru: 0.25, rv: 0.1, c: '#d8fff6', a: 0.2 }], eye: { r: 0.036, iris: ['#7aa0a0', '#1a2a2a'] } },
-  // coral beauty: dwarf angel; deep blue-violet back and belly round an orange flank crossed by thin dark bars
-  coralbeauty: { gape: 0.035, scale: 0.016, thick: 0.35, depth: 0.45, pedU: 0.2, ped: 0.06, peak: 0.5, snout: 0.42, mouth: 0.01, shade: ['#28287a', '#e0702a', '#32328a'], tail: { type: 'round', h: 0.17, tint: '#2a2a80' }, fin: '#2a2a80',
-    // long spiny dorsal from the nape, soft rear rounded off to a short point; anal the same from behind the vent
-    dorsal: { at: 0.76, len: 0.55, h: 0.11, spines: 0.6, nSp: 10, spineH: [0.06, 0.085], notch: 0.3, rake: 0.6, trail: 0.06, drop: 0.7, edge: '#5a8ad8' },
-    anal: { at: 0.52, len: 0.31, h: 0.11, spines: 0.3, nSp: 3, spineH: [0.05, 0.08], notch: 0.3, rake: 0.5, trail: 0.06, drop: 0.7, edge: '#5a8ad8' }, pelvic: { u: 0.68, len: 0.11, ext: 0.03, tint: '#d8682a' },
-    marks: [{ k: 'bars', us: [0.32, 0.38, 0.44, 0.5, 0.56, 0.62, 0.68, 0.74], w: 0.012, c: '#3a2a6a', a: 0.45 }, { k: 'blob', u: 0.9, v: 0.02, ru: 0.08, rv: 0.12, c: '#3a3aa0', a: 0.5 }],
-    eye: { r: 0.03, iris: ['#3a3aa0', '#0e0e2a'] } },
-  // yellow watchman goby: rests on the sand; yellow with faint bars and blue head spots, eyes high, rounded tail
-  watchman: { thick: 0.68, belly: 0.5, wide: 0.3, depth: 0.19, pedU: 0.18, ped: 0.045, peak: 0.65, back: 0.6, snout: 0.7, mouth: 0.02, shade: ['#c8a020', '#e8c838', '#f0d870'], tail: { type: 'round', h: 0.1, tint: '#e0c040' }, fin: '#e0c040',
-    // two separate dorsals (spiny, then soft), anal under the second; the pelvics are a fused disc under the chest
-    dorsal: { at: 0.68, len: 0.15, h: 0.1, spines: 1, nSp: 6, spineH: [0.11, 0.08], notch: 0.3 }, dorsal2: { at: 0.5, len: 0.3, h: 0.09, rake: 0.5, trail: 0.035 },
-    anal: { at: 0.48, len: 0.27, h: 0.075, rake: 0.5, trail: 0.03 }, pelvic: { u: 0.7, len: 0.08, w: 1.3 }, gape: 0.07, pec: { s: 1.6 },
-    marks: [{ k: 'bars', us: [0.3, 0.44, 0.58, 0.72], w: 0.05, c: '#a07a20', a: 0.3 }, { k: 'spots', n: 12, u0: 0.78, u1: 0.98, v0: -0.06, v1: 0.05, r: 0.008, c: '#5ab0e0', a: 0.85 }],
-    finMarks: [{ k: 'spots', n: 10, u0: 0.25, u1: 0.6, v0: -0.2, v1: -0.1, r: 0.008, c: '#5ab0e0', a: 0.7 }],
-    eye: { r: 0.03, iris: ['#c8a040', '#2a1a08'], dv: -0.16, up: 0.55 } },
-  // blue tang: royal blue oval with the black "palette" from eye to tail, a yellow tail and peduncle wedge
-  bluetang: { gape: 0.02, gapeDrop: 0.004, scale: 0.012, thick: 0.25, angular: 0.3, depth: 0.5, pedU: 0.2, ped: 0.045, peak: 0.5, snout: 0.4, mouth: 0.01, shade: ['#1a3a9a', '#2a5ac8', '#3a6ad0'], tail: { type: 'notch', h: 0.2, tint: '#f0c820', edge: '#141420' }, fin: '#2a4ab8',
-    dorsal: { at: 0.8, len: 0.62, h: 0.1, spines: 0.3, nSp: 9, spineH: [0.05, 0.08], notch: 0.2, rake: 0.5, trail: 0.03, drop: 0.8, edge: '#141420' },
-    anal: { at: 0.62, len: 0.42, h: 0.09, spines: 0.1, nSp: 3, spineH: [0.05, 0.07], notch: 0.2, rake: 0.5, trail: 0.03, drop: 0.8, edge: '#141420' }, pelvic: { u: 0.7, len: 0.08 }, pec: { s: 1.4 },
-    marks: [{ k: 'poly', pts: [[0.88, -0.07], [0.72, -0.19], [0.42, -0.19], [0.22, -0.05], [0.2, 0.03], [0.4, -0.04], [0.56, -0.02], [0.74, 0.03], [0.86, 0.01]], c: '#141420', a: 0.95 },
-      { k: 'blob', u: 0.56, v: -0.11, ru: 0.13, rv: 0.04, c: '#2a5ac8', a: 1 }, { k: 'band', u0: 0.16, u1: 0.24, v0: -0.04, v1: 0.05, c: '#f0c820', a: 0.95, f: 0.015 }],
-    eye: { r: 0.034, u: 0.82, iris: ['#2a2420', '#0a0806'] } },
   // mandarin dragonet (male): bottom-oriented, scaleless, broad head with high domed eyes, big fan pectorals, a tall
   // first dorsal; blue-green covered in wavy orange lines
   mandarin: { gape: 0.03, gapeDrop: 0.006, scale: 0, thick: 0.9, belly: 0.6, wide: 0.4, noseW: 0.5, depth: 0.2, pedU: 0.2, ped: 0.045, peak: 0.7, back: 0.62, snout: 0.7, mouth: 0.02, shade: ['#2a6a8a', '#2a8aa8', '#3a6ab8'], tail: { type: 'round', h: 0.12, tint: '#d0602a' }, fin: '#d0602a',
@@ -1003,106 +793,16 @@ export const PLANS: Record<string, Plan> = {
       { k: 'band', u0: 0.3, u1: 0.9, v0: 0.075, v1: 0.19, c: '#f1e6c4', a: 0.5, f: 0.03 }],
     finMarks: [{ k: 'spots', n: 26, u0: 0, u1: 0.7, v0: -0.4, v1: 0.2, r: 0.007, c: '#3a392a', a: 0.7 }],
     barbels: 0.03, eye: { r: 0.032, iris: ['#cdbd8f', '#2a2418'], dv: -0.05 } },
-  pandacory: { shimmer: 0.4, shimmerRgb: '255,225,205', gillLine: 0.25, pec: { s: 1.9, v: 0.85 }, plates: true, thick: 0.72, belly: 0.9, wide: 0.5, pedT: 0.28, step: 0.18, noseW: 0.4, depth: 0.35, pedU: 0.18, ped: 0.06, peak: 0.6, back: 0.68, snout: 0.6, mouth: 0.06, shade: ['#c8c0b0', '#e8e0d0', '#f0ebe0'], tail: { type: 'fork', h: 0.15 }, fin: '#d8d2c4',
-    dorsal: { at: 0.68, len: 0.13, h: 0.17, spines: 0.12, nSp: 1, spineH: 0.2, rake: 0.1, drop: 0.3, tint: '#2a2a2a', a: 0.85 }, anal: { u0: 0.32, u1: 0.4, h: 0.06 }, adipose: true, pelvic: { u: 0.55, len: 0.09, w: 1.3 },
-    marks: [{ k: 'blob', u: 0.62, v: 0.02, ru: 0.3, rv: 0.1, c: '#f0b890', a: 0.35 }, { k: 'bars', us: [0.885], w: 0.06, c: '#1c1c1c', a: 0.95 }, { k: 'blob', u: 0.24, v: -0.02, ru: 0.06, rv: 0.06, c: '#1c1c1c', a: 0.9 }], barbels: 0.03,
-    eye: { r: 0.032, iris: ['#4a4040', '#0c0a0a'], dv: -0.05 } },
   bristlenose: { pec: { s: 2.7, v: 0.86, w: 1.5, flat: true, spread: 1.3, edge: '#d4cdae', spots: '#cfc7a4', tint: '#3a3426' }, plates: true, thick: 1.15, belly: 1, wide: 0.6, headW: 0.7, pedT: 0.3, noseW: 0.9, depth: 0.2, pedU: 0.16, ped: 0.04, peak: 0.6, back: 0.74, snout: 0.45, mouth: 0.06, keel: '#3a3424', shade: ['#16140e', '#2e2a1e', '#74694e'], tail: { type: 'fork', h: 0.115, tint: '#322d20', a: 0.9, edge: '#d4cdae' }, fin: '#322d20',
     dorsal: { at: 0.66, len: 0.27, h: 0.25, spines: 0.1, nSp: 1, spineH: 0.22, rake: 0.3, drop: 0.55, tint: '#2e2a1e', a: 0.9, edge: '#d4cdae' }, anal: { u0: 0.3, u1: 0.36, h: 0.04 }, adipose: true, pelvic: { u: 0.58, len: 0.16, w: 1.5, spread: 0.95, edge: '#d4cdae', spots: '#cfc7a4', tint: '#322d20' },
     marks: [{ k: 'spots', n: 520, u0: 0.12, u1: 0.99, v0: -0.2, v1: 0.07, r: 0.0058, c: '#dcd49a', a: 0.9 }],
     finMarks: [{ k: 'spots', n: 90, u0: 0, u1: 0.7, v0: -0.4, v1: 0.2, r: 0.0075, c: '#d9d09a', a: 0.8 }], bristles: true, eye: { r: 0.02, iris: ['#9a7a3a', '#1a1208'], dv: -0.12, up: 1, bulge: 0.5 } },
-  oto: { pec: { s: 1.7, v: 0.85 }, plates: true, thick: 0.95, belly: 0.8, wide: 0.4, noseW: 0.5, depth: 0.19, pedU: 0.17, ped: 0.035, peak: 0.65, back: 0.62, snout: 0.6, mouth: 0.03, shade: ['#54533f', '#9b9576', '#cdc7ad'], tail: { type: 'fork', h: 0.11 }, fin: '#c0bba4',
-    dorsal: { at: 0.63, len: 0.12, h: 0.1, spines: 0.12, nSp: 1, spineH: 0.12, rake: 0.12, drop: 0.35 }, anal: { u0: 0.33, u1: 0.4, h: 0.04 }, pelvic: { u: 0.58, len: 0.07, w: 1.2 },
-    marks: [{ k: 'band', u0: 0.18, u1: 0.98, v0: -0.015, v1: 0.012, c: '#2a2820', a: 0.85, f: 0.008 }], finMarks: [{ k: 'blob', u: 0.08, v: 0, ru: 0.04, rv: 0.025, c: '#2a2820', a: 0.7 }],
-    eye: { r: 0.024, iris: ['#b0a070', '#2a2418'], dv: -0.08, up: 0.3 } },
-  // blunt loach head, fine cylindrical barbels, the trunk fullest behind mid-body and the tail laterally compressed
-  kuhli: { thick: 0.85, pedT: 0.35, depth: 0.085, pedU: 0.05, ped: 0.02, peak: 0.78, back: 0.55, snout: 0.95, noseCap: 0.04, mouth: 0.01, barbelR: 0.0013, shade: ['#4a3a2a', '#d88a5a', '#ecc0a0'], tail: { type: 'round', h: 0.035, tint: '#c88a62' }, fin: '#d09a72',
-    dorsal: { u0: 0.22, u1: 0.28, h: 0.025, shape: 'round' }, anal: { u0: 0.12, u1: 0.18, h: 0.02, shape: 'round' },
-    marks: [{ k: 'bars', us: [0.93, 0.85, 0.77, 0.69, 0.61, 0.53, 0.45, 0.37, 0.29, 0.21, 0.13, 0.07], w: 0.035, c: '#2a2018', a: 0.85 }], barbels: 0.016,
-    eye: { r: 0.008, iris: ['#6a5040', '#1a1008'] }, rim: 0.012 },
-  // RX-BICHIR (2026-11-23) Senegal bichir, drawn from reference photos (research/screens/RX-BICHIR/README.md: Seriously Fish adult and juvenile, Wikimedia
-  // Commons "Senegal bichir.jpg"): a long body, round in section, its depth about a ninth of the length (FishBase: 7.1-10.6 times in body length); a flat,
-  // broad head about a sixth of the length with small golden-brown eyes set high; plain grey to grey-olive back, the diagonal rows of diamond scales showing
-  // as a fine darker net, a paler cream-grey belly; a row of 9 separate dorsal finlets (FishBase 8-11), each a spine with a small flag, along the rear two
-  // thirds of the back; a small rounded anal fin just in front of the rounded tail; big pale pectorals on fleshy lobes. Sexes alike (the male's anal fin is
-  // thicker and broader, not visible at tank scale), so one look.
-  bichir: { thick: 0.95, pedT: 0.7, depth: 0.105, pedU: 0.09, ped: 0.035, peak: 0.6, back: 0.5, snout: 0.85, noseCap: 0.03, mouth: 0.01, gape: 0.05, gapeDrop: 0.004, scale: 0.03,
-    shade: ['#565846', '#7c7d68', '#cfcab0'], tail: { type: 'round', h: 0.07, tint: '#55554a', a: 0.95 }, fin: '#55554a',
-    dorsal: { at: 0.66, len: 0.56, h: 0.05, spines: 1, nSp: 9, spineH: [0.05, 0.055], notch: 0.95, tint: '#4c4c42', a: 0.95 },
-    anal: { u0: 0.09, u1: 0.16, h: 0.04, shape: 'round', tint: '#55554a', a: 0.95 }, pelvic: { u: 0.36, len: 0.04, tint: '#6a6a5a' }, pec: { s: 1.5, v: 0.62, tint: '#b4b098' },
-    eye: { r: 0.012, iris: ['#b08a40', '#1a1408'], u: 0.94, dv: -0.03, up: 0.5 } },
-  clownloach: { pec: { s: 1.6, v: 0.75 }, gape: 0.025, thick: 0.6, belly: 0.4, depth: 0.29, pedU: 0.18, ped: 0.045, peak: 0.52, back: 0.62, snout: 0.38, mouth: 0.05, shade: ['#c8742a', '#e8a040', '#f0c070'], tail: { type: 'fork', h: 0.15, tint: '#c8443a' }, fin: '#c8443a',
-    dorsal: { at: 0.64, len: 0.16, h: 0.13, rake: 0.25, drop: 0.55 }, anal: { at: 0.4, len: 0.1, h: 0.085, rake: 0.4, drop: 0.6 }, pelvic: { u: 0.56, len: 0.1, w: 1.3 },
-    marks: [{ k: 'bars', us: [0.86, 0.6, 0.3], w: 0.08, c: '#1c1a18', a: 0.92 }], finMarks: [{ k: 'bars', us: [0.57], w: 0.04, c: '#1c1a18', a: 0.9 }], barbels: 0.02,
-    eye: { r: 0.022, iris: ['#c8a050', '#3a2a10'] } },
-  sae: { pec: { s: 1.2 }, gape: 0.02, gapeDrop: 0.006, thick: 0.55, belly: 0.3, depth: 0.2, pedU: 0.2, ped: 0.04, peak: 0.58, back: 0.58, snout: 0.5, mouth: 0.03, shade: ['#6d6549', '#b0a67f', '#d6d0b2'], tail: { type: 'fork', h: 0.13 }, fin: '#c8c2ae',
-    dorsal: { at: 0.63, len: 0.13, h: 0.11, rake: 0.12, tip: 'point', drop: 0.35 }, anal: { at: 0.37, len: 0.08, h: 0.055, rake: 0.3, drop: 0.5 }, pelvic: { u: 0.55, len: 0.07, w: 1.1 },
-    marks: [{ k: 'band', u0: 0.18, u1: 0.99, v0: -0.02, v1: 0.02, c: '#1c1a18', a: 0.92, f: 0.008 }], finMarks: [{ k: 'band', u0: 0.08, u1: 0.22, v0: -0.02, v1: 0.02, c: '#1c1a18', a: 0.85, f: 0.006 }], barbels: 0.012,
-    eye: { r: 0.022, iris: ['#c8b890', '#3a3020'] } },
-  // ---------- lane FS1 (2026-11-15): the two "sharks" (really minnows), from Commons photos ----------
-  // bala shark: silver, large scales, big dark eye; tall swept dorsal and a deeply forked tail, every fin edged in black with a cream inner stripe
-  balashark: { shimmer: 0.55, shimmerRgb: '235,225,190', gillLine: 0.3, gape: 0.026, gapeDrop: 0.01, thick: 0.4, depth: 0.225, pedU: 0.25, ped: 0.032, peak: 0.58, snout: 0.55, mouth: 0.012, scale: 0.036, shade: ['#7d8280', '#bdc0b8', '#e8e6da'], tail: { type: 'fork', h: 0.19, tint: '#17160f', a: 0.97, edge: '#0e0d0a' }, fin: '#17160f',
-    dorsal: { at: 0.67, len: 0.14, h: 0.15, rake: 0.7, lead: 0.05, tip: 'point', trail: 0.11, drop: 0.0, tint: '#17160f', a: 0.97, edge: '#0e0d0a' }, anal: { at: 0.4, len: 0.1, h: 0.075, rake: 0.2, lead: 0.5, tip: 'point', trail: 0.05, drop: 0.2, tint: '#17160f', a: 0.97 },
-    pelvic: { u: 0.6, len: 0.11, w: 1.3, tint: '#16150f' }, pec: { s: 1.1, tint: '#9a9a86' },
-    finMarks: [{ k: 'poly', pts: [[0.235, -0.01, 'c'], [0.055, -0.15, 'c'], [0.075, -0.11], [0.2, 0.0, 'c']], c: '#d9d3b0', a: 0.95 }, { k: 'poly', pts: [[0.235, 0.01, 'c'], [0.055, 0.15, 'c'], [0.075, 0.11], [0.2, 0.0, 'c']], c: '#d9d3b0', a: 0.95 }],
-    eye: { r: 0.036, u: 0.9, iris: ['#9a8650', '#2a2418'], pupil: '#050505' } },
-  // ---------- lane FS1 part 3 (2026-11-15): the two Trichopsis gouramis, from Commons photos ----------
-  // sparkling gourami: slim with a pointed snout and a deeper belly, thin tail root; tan-olive, a red-brown lateral stripe broken into dashes, bright blue ring round the eye, fluorescent blue-green speckling over body and fins, small swept dorsal set far back over the anal, round fan tail, thread pelvics
-  sparklinggourami: { shimmer: 0.6, shimmerRgb: '110,235,255', gillLine: 0.25, finFade: 0.05, gape: 0.016, gapeDrop: 0.004, thick: 0.46, depth: 0.215, pedU: 0.21, ped: 0.026, peak: 0.7, back: 0.44, snout: 0.25, mouth: -0.012, scale: 0.022, shade: ['#5a5240', '#a29a86', '#dcd2bc'], tail: { type: 'round', h: 0.145, tint: '#3c5a4c', a: 0.95, edge: '#c0503a' }, fin: '#3c5a4c',
-    dorsal: { at: 0.52, len: 0.15, h: 0.095, rake: 0.8, lead: 0.1, tip: 'point', trail: 0.08, drop: 0.0, tint: '#3c5a4c', a: 0.95, edge: '#c0503a' }, anal: { at: 0.62, len: 0.4, h: 0.085, rake: 0.2, lead: 0.5, tip: 'point', trail: 0.03, drop: 0.2, taper: 0.35, tint: '#3c5a4c', a: 0.95, edge: '#c0503a' },
-    pelvic: { u: 0.68, len: 0.2, thread: true, tint: '#c8d0b0' }, pec: { s: 0.9 },
-    marks: [{ k: 'band', u0: 0.2, u1: 0.94, v0: -0.01, v1: 0.016, c: '#7a3a30', a: 0.4, f: 0.012 }, { k: 'spots', n: 34, u0: 0.26, u1: 0.9, v0: -0.03, v1: 0.03, r: 0.008, c: '#6a2a24', a: 0.8 },
-      { k: 'spots', n: 170, u0: 0.24, u1: 0.9, v0: -0.075, v1: 0.07, r: 0.003, c: '#38f0ff', a: 1 }, { k: 'spots', n: 90, u0: 0.3, u1: 0.88, v0: -0.07, v1: 0.07, r: 0.002, c: '#d8ffff', a: 0.95 }],
-    finMarks: [{ k: 'spots', n: 520, u0: 0.0, u1: 0.72, v0: -0.2, v1: 0.14, r: 0.0036, c: '#2ef0ff', a: 1 }, { k: 'spots', n: 110, u0: 0.0, u1: 0.72, v0: -0.2, v1: 0.14, r: 0.003, c: '#d04a3a', a: 0.85 }],
-    eye: { r: 0.03, iris: ['#58c6f0', '#1c6ea4'], pupil: '#06141c' } },
-  // croaking gourami: slender, pointed snout, deeper belly, thin tail root; tan-bronze with two faint dark stripes, pale belly, silver-blue sheen speckle, olive translucent fins with a small swept dorsal far back and a long anal, silver-blue ringed eye
-  croakinggourami: { shimmer: 0.5, shimmerRgb: '150,225,245', gillLine: 0.25, finFade: 0.1, gape: 0.018, gapeDrop: 0.004, thick: 0.56, depth: 0.19, pedU: 0.21, ped: 0.026, peak: 0.7, back: 0.44, snout: 0.25, mouth: -0.012, scale: 0.024, shade: ['#6a644a', '#a89e76', '#d8ccae'], tail: { type: 'round', h: 0.135, tint: '#7d8468', a: 0.9, edge: '#7a8a8c' }, fin: '#7d8468',
-    dorsal: { at: 0.52, len: 0.14, h: 0.085, rake: 0.8, lead: 0.1, tip: 'point', trail: 0.08, drop: 0.0, tint: '#7d8468', a: 0.9 }, anal: { at: 0.64, len: 0.42, h: 0.095, rake: 0.2, lead: 0.5, tip: 'point', trail: 0.1, drop: 0.2, taper: 0.35, tint: '#7d8468', a: 0.9, edge: '#7a8a8c' },
-    pelvic: { u: 0.7, len: 0.2, thread: true, tint: '#c8c4a4' }, pec: { s: 0.9 },
-    marks: [{ k: 'band', u0: 0.24, u1: 0.92, v0: -0.008, v1: 0.014, c: '#5a4630', a: 0.32, f: 0.014 }, { k: 'band', u0: 0.3, u1: 0.9, v0: 0.04, v1: 0.054, c: '#6a5238', a: 0.25, f: 0.014 },
-      { k: 'spots', n: 120, u0: 0.26, u1: 0.9, v0: -0.07, v1: 0.07, r: 0.0028, c: '#46e8ff', a: 1 }],
-    finMarks: [{ k: 'spots', n: 160, u0: 0.0, u1: 0.74, v0: -0.2, v1: 0.14, r: 0.0034, c: '#5ae8ff', a: 0.95 }],
-    eye: { r: 0.03, iris: ['#b8d4e0', '#2a3a48'], pupil: '#06101a' } },
   // rainbow shark: slate grey-blue body, red-orange fins all round (dorsal, tail, paired and anal), a dark blotch at the tail root, small barbels
   rainbowshark: { gape: 0.02, gapeDrop: 0.012, thick: 0.52, belly: 0.3, depth: 0.2, pedU: 0.22, ped: 0.04, peak: 0.6, back: 0.54, snout: 0.5, mouth: 0.02, barbels: 0.014, scale: 0.02, shimmer: 0.25, shimmerRgb: '190,205,225', shade: ['#3f4a53', '#5a666f', '#7d868b'], tail: { type: 'fork', h: 0.15, tint: '#d8461c', a: 0.97, edge: '#a82810' }, fin: '#d9501f',
     dorsal: { at: 0.7, len: 0.18, h: 0.115, rake: 0.7, lead: 0.05, tip: 'point', trail: 0.11, drop: 0.0, tint: '#d8461c', a: 0.97 }, anal: { at: 0.4, len: 0.09, h: 0.08, rake: 0.2, tip: 'point', trail: 0.03, drop: 0.3, tint: '#dc4a1e', a: 0.97 },
     pelvic: { u: 0.58, len: 0.11, w: 1.3, tint: '#d9501f' }, pec: { s: 1.0, tint: '#d9501f' },
     marks: [{ k: 'blob', u: 0.235, v: 0.0, ru: 0.03, rv: 0.04, c: '#1a1d22', a: 0.95 }],
     eye: { r: 0.022, iris: ['#b08a40', '#2a1c0c'], pupil: '#050505' } },
-  // red-tail shark: velvet black, a bright red forked tail, tall swept dorsal, black paired fins, small barbels
-  redtailshark: { gape: 0.02, gapeDrop: 0.012, thick: 0.52, belly: 0.3, depth: 0.215, pedU: 0.22, ped: 0.042, peak: 0.62, back: 0.54, snout: 0.5, mouth: 0.02, barbels: 0.014, scale: 0.02, shade: ['#141619', '#23262a', '#34373c'], tail: { type: 'fork', h: 0.15, tint: '#dc4218', a: 0.97, edge: '#a82810' }, fin: '#1c1e22',
-    dorsal: { at: 0.7, len: 0.2, h: 0.19, rake: 0.7, lead: 0.05, tip: 'point', trail: 0.11, drop: 0.0, tint: '#181a1d', a: 0.97 }, anal: { at: 0.42, len: 0.09, h: 0.08, rake: 0.2, tip: 'point', trail: 0.03, drop: 0.3, tint: '#181a1d', a: 0.97 },
-    pelvic: { u: 0.6, len: 0.12, w: 1.4, tint: '#1a1c1f' }, pec: { s: 1.1, tint: '#33363a' },
-    eye: { r: 0.02, iris: ['#6a4a2a', '#1a1008'], pupil: '#050505' } },
-  // ---------- aquatic roster (lane T4, 2026-10-16): new silhouettes, scales and habitats ----------
-  // pygmy corydoras: a miniature, slimmer cory; silver-grey with a black stripe snout to tail root, a pale line above it
-  // Sterba's corydoras (Corydoras sterbai): dark grey-black, the head and front of the body covered in cream dots that run together
-  // into broken lengthwise lines behind the dorsal; cream-orange belly; bright orange pectoral spines and pelvic fins; the tail and
-  // dorsal clear, barred and spotted dark (reference photos 2026-10-22)
-  sterbai: { gillLine: 0.25, pec: { s: 1.6, v: 0.85, tint: '#c44400' }, plates: true, thick: 0.72, belly: 0.9, wide: 0.5, pedT: 0.3, step: 0.18, noseW: 0.4, depth: 0.31, pedU: 0.19, ped: 0.06, peak: 0.6, back: 0.66, snout: 0.6, mouth: 0.06,
-    shade: ['#1f2326', '#353a3a', '#e8b878'], tail: { type: 'fork', h: 0.17, tint: '#cfcabd', a: 0.85 }, fin: '#d2ccbc',
-    dorsal: { at: 0.7, len: 0.13, h: 0.17, spines: 0.12, nSp: 1, spineH: 0.2, rake: 0.1, drop: 0.3, tint: '#7d7a70', a: 0.65 },
-    anal: { u0: 0.31, u1: 0.4, h: 0.06, tint: '#cfc6b0', a: 0.7 }, adipose: true, pelvic: { u: 0.55, len: 0.09, w: 1.3, tint: '#c44400' },
-    marks: [
-      { k: 'band', u0: 0.55, u1: 0.98, v0: 0.07, v1: 1, c: '#eaa860', a: 0.85, f: 0.035 },
-      ...[-0.1, -0.084, -0.068, -0.052, -0.036, -0.02, -0.004, 0.012, 0.028, 0.044, 0.06].map((v): Mark => ({ k: 'band', u0: 0.18, u1: 0.58, v0: v, v1: v + 0.0055, c: '#d6cbac', a: 0.6, f: 0.006, wave: 0.006 })),
-      { k: 'spots', n: 330, u0: 0.48, u1: 0.98, v0: -0.19, v1: 0.07, r: 0.006, c: '#efe6cf', a: 0.95 },
-      { k: 'spots', n: 120, u0: 0.8, u1: 0.99, v0: -0.15, v1: 0.05, r: 0.0045, c: '#f2ead6', a: 0.95 }],
-    finMarks: [{ k: 'bars', us: [0.025, 0.055, 0.085, 0.115, 0.145, 0.175], w: 0.008, c: '#262828', a: 0.75 },
-      { k: 'spots', n: 40, u0: 0.58, u1: 0.72, v0: -0.4, v1: -0.15, r: 0.007, c: '#262828', a: 0.7 }],
-    barbels: 0.035, eye: { r: 0.032, iris: ['#cdbd95', '#2a2418'], dv: -0.05 } },
-  pygmycory: { shimmer: 0.6, shimmerRgb: '215,232,245', gillLine: 0.25, pec: { s: 1.7, v: 0.85 }, plates: true, thick: 0.7, belly: 0.8, wide: 0.45, pedT: 0.3, step: 0.15, noseW: 0.35, depth: 0.27, pedU: 0.18, ped: 0.05, peak: 0.6, back: 0.64, snout: 0.62, mouth: 0.05, shade: ['#545445', '#a49f87', '#d1ccb5'], tail: { type: 'fork', h: 0.14, a: 0.6 }, fin: '#d0cec4',
-    dorsal: { at: 0.66, len: 0.12, h: 0.14, spines: 0.12, nSp: 1, spineH: 0.16, rake: 0.1, drop: 0.3, a: 0.65 }, anal: { u0: 0.32, u1: 0.4, h: 0.05, a: 0.6 }, adipose: true, pelvic: { u: 0.55, len: 0.08, w: 1.2 },
-    marks: [{ k: 'band', u0: 0.15, u1: 0.97, v0: -0.006, v1: 0.02, c: '#1c1c1a', a: 0.9, f: 0.008 }, { k: 'band', u0: 0.22, u1: 0.9, v0: -0.03, v1: -0.017, c: '#f2f0e6', a: 0.45, f: 0.006 },
-      { k: 'band', u0: 0.18, u1: 0.95, v0: -1, v1: -0.06, c: '#4e504a', a: 0.35, f: 0.03 }], barbels: 0.028, eye: { r: 0.034, iris: ['#c8c0a8', '#2a2a24'], dv: -0.05 } },
-  // reticulated hillstream loach (Sewellia): flat as a sucker disc, round head, eyes on top, broad low paired fins;
-  // golden with dark vermiculations, fins banded
-  hillstream: { pec: { s: 2.4, v: 0.92, flat: true, w: 2.4 }, thick: 1.9, belly: 1, wide: 0.6, noseW: 1, pedT: 0.35, depth: 0.15, pedU: 0.16, ped: 0.032, peak: 0.72, back: 0.78, snout: 0.95, mouth: 0.05, scale: 0, shade: ['#4a3e22', '#c8a442', '#e8dcb0'], tail: { type: 'notch', h: 0.09, tint: '#d0ac50' }, fin: '#d8b858',
-    dorsal: { at: 0.6, len: 0.17, h: 0.07, rake: 0.3, drop: 0.6 }, anal: { at: 0.34, len: 0.07, h: 0.04, rake: 0.3 }, pelvic: { u: 0.52, len: 0.28, w: 1.6, flat: true },
-    marks: [...[-0.1, -0.07, -0.04, -0.012].map(v => ({ k: 'band' as const, u0: 0.18, u1: 0.95, v0: v - 0.008, v1: v + 0.008, c: '#20190e', a: 0.8, wave: 0.012 })),
-      { k: 'spots', n: 90, u0: 0.18, u1: 0.96, v0: -0.12, v1: 0.02, r: 0.011, c: '#20190e', a: 0.75 }],
-    finMarks: [{ k: 'bars', us: [0.04, 0.1], w: 0.022, c: '#20190e', a: 0.8 }, { k: 'spots', n: 30, u0: 0.3, u1: 0.7, v0: -0.2, v1: -0.06, r: 0.01, c: '#20190e', a: 0.7 }],
-    eye: { r: 0.022, iris: ['#b0a070', '#1a160e'], dv: -0.15, up: 0.75 } },
   // yellow lab (male): the first mbuna; lemon yellow, the long spiny dorsal with a black band under a white edge,
   // black pelvics and a dark anal fin
   yellowlab: { shimmer: 0.5, shimmerRgb: '255,245,190', gillLine: 0.25, finFade: 0.3, gape: 0.035, gapeDrop: 0.008, thick: 0.42, belly: 0.1, depth: 0.29, pedU: 0.2, ped: 0.055, peak: 0.55, snout: 0.42, mouth: 0.01, shade: ['#d4a812', '#f2d02a', '#f6e070'], tail: { type: 'round', h: 0.15, tint: '#f0cc2a' }, fin: '#f0cc2a',
@@ -1135,53 +835,23 @@ export const PLANS: Record<string, Plan> = {
     anal: { at: 0.5, len: 0.26, h: 0.1, spines: 0.3, nSp: 3, spineH: [0.04, 0.07], tip: 'point', trail: 0.08, tint: '#4a88d8' }, pelvic: { u: 0.67, len: 0.13, ext: 0.05, tint: '#3070c8' },
     marks: [{ k: 'band', u0: 0.45, u1: 0.98, v0: -1, v1: 0.2, c: '#f0b830', a: 0.6, f: 0.22 }, { k: 'band', u0: 0.2, u1: 0.8, v0: -0.04, v1: -0.01, c: '#2a50a0', a: 0.3, f: 0.01 },
       { k: 'blob', u: 0.6, v: -0.06, ru: 0.22, rv: 0.07, c: '#a8d8ff', a: 0.25 }], eye: { r: 0.033, iris: ['#c8d8e8', '#0a1830'] } },
-  // Demasoni (Pseudotropheus demasoni): a small slim mbuna, blue-grey with a ladder of black vertical bars
-  demasoni: { shimmer: 0.5, shimmerRgb: '175,205,255', gillLine: 0.25, finFade: 0.3, gape: 0.04, gapeDrop: 0.008, thick: 0.4, belly: 0.1, depth: 0.25, pedU: 0.2, ped: 0.055, peak: 0.55, snout: 0.4, mouth: 0.01, shade: ['#5a8cc0', '#8cb8e0', '#d8e8f4'], tail: { type: 'round', h: 0.14, tint: '#7aa8d4' }, fin: '#8ab4dc',
-    dorsal: { at: 0.78, len: 0.62, h: 0.09, spines: 0.65, nSp: 17, spineH: [0.055, 0.075], notch: 0.15, rake: 0.5, tip: 'point', trail: 0.04, drop: 0.7 },
-    anal: { at: 0.48, len: 0.24, h: 0.09, spines: 0.3, nSp: 3, spineH: [0.04, 0.06], tip: 'point', trail: 0.03 }, pelvic: { u: 0.68, len: 0.11, ext: 0.03, tint: '#6a98c8' },
-    marks: [{ k: 'bars', us: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], w: 0.034, c: '#141c2c', a: 0.88 }], finMarks: [{ k: 'band', u0: 0.18, u1: 0.8, v0: -0.4, v1: -0.2, c: '#18202c', a: 0.5, f: 0.008 }], eye: { r: 0.032, iris: ['#6a8ab0', '#0a0c14'] } },
   // kadango (Copadichromis borleyi, male): a slim open-water haplochromine; blue-grey body flushing red over the back and
   // the whole of the dorsal, anal and tail fins, a long jawed head
   kadango: { shimmer: 0.5, shimmerRgb: '255,205,175', gillLine: 0.25, finFade: 0.3, gape: 0.05, gapeDrop: 0.01, thick: 0.36, belly: 0.08, depth: 0.25, pedU: 0.2, ped: 0.05, peak: 0.55, snout: 0.5, mouth: 0.012, shade: ['#3a5a88', '#7a9ac0', '#d0d8e0'], tail: { type: 'fork', h: 0.17, tint: '#d8402e', edge: '#f08a50' }, fin: '#d84a34',
     dorsal: { at: 0.78, len: 0.58, h: 0.1, spines: 0.55, nSp: 15, spineH: [0.055, 0.08], notch: 0.15, rake: 0.6, tip: 'point', trail: 0.1, drop: 0.7, tint: '#d8402e', edge: '#f08a50' },
     anal: { at: 0.5, len: 0.24, h: 0.1, spines: 0.3, nSp: 3, spineH: [0.04, 0.07], tip: 'point', trail: 0.06, tint: '#d8402e' }, pelvic: { u: 0.67, len: 0.12, ext: 0.04, tint: '#c83a2a' },
     marks: [{ k: 'band', u0: 0.4, u1: 0.98, v0: -1, v1: -0.12, c: '#d03a2a', a: 0.55, f: 0.08 }, { k: 'bars', us: [0.3, 0.42, 0.54, 0.66], w: 0.03, c: '#2a3a58', a: 0.3 }], eye: { r: 0.033, iris: ['#d0d8e0', '#101820'] } },
-  // Malawi squeaker (Synodontis njassae): a humped, forward-heavy catfish; mottled brown with dark spots, long
-  // barbels, a tall stout dorsal spine, a big adipose fin and a deeply forked tail
-  syno: { pec: { s: 2, v: 0.85 }, thick: 0.9, belly: 0.9, wide: 0.5, pedT: 0.3, noseW: 0.5, depth: 0.28, pedU: 0.18, ped: 0.05, peak: 0.42, back: 0.5, snout: 0.7, mouth: 0.04, shade: ['#3a2c20', '#7a6448', '#c8b490'], tail: { type: 'fork', h: 0.2, tint: '#6a5a44', a: 0.9 }, fin: '#6a5a44',
-    dorsal: { at: 0.5, len: 0.16, h: 0.2, spines: 0.12, nSp: 1, spineH: 0.24, rake: 0.2, drop: 0.3, a: 0.9 }, anal: { u0: 0.34, u1: 0.4, h: 0.06 }, adipose: true, pelvic: { u: 0.58, len: 0.1, w: 1.3 },
-    marks: [{ k: 'spots', n: 60, u0: 0.2, u1: 0.95, v0: -0.2, v1: 0.1, r: 0.012, c: '#1c1610', a: 0.6 }, { k: 'blob', u: 0.45, v: -0.1, ru: 0.3, rv: 0.1, c: '#2a2018', a: 0.3 }],
-    finMarks: [{ k: 'spots', n: 18, u0: 0.1, u1: 0.8, v0: -0.4, v1: 0.1, r: 0.012, c: '#1c1610', a: 0.55 }], barbels: 0.075, eye: { r: 0.03, iris: ['#c8b890', '#20180e'], dv: -0.03 } },
-  // blunt-nosed mbuna (Labeotropheus trewavasae, male): the fleshy overhanging snout, a deep blue body with a long
-  // orange-edged dorsal
-  labeo: { shimmer: 0.5, shimmerRgb: '175,215,255', gillLine: 0.25, finFade: 0.3, gape: 0.03, gapeDrop: 0.016, thick: 0.46, belly: 0.1, depth: 0.31, pedU: 0.2, ped: 0.06, peak: 0.55, snout: 0.15, mouth: 0.03, shade: ['#2a4a8a', '#4a76b8', '#a0c0e0'], tail: { type: 'round', h: 0.15, tint: '#5a82c0' }, fin: '#4a78b8',
-    dorsal: { at: 0.8, len: 0.68, h: 0.1, spines: 0.7, nSp: 17, spineH: [0.06, 0.085], notch: 0.15, rake: 0.55, tip: 'point', trail: 0.04, drop: 0.75, edge: '#f09a3a' },
-    anal: { at: 0.48, len: 0.25, h: 0.1, spines: 0.3, nSp: 3, spineH: [0.04, 0.07], tip: 'point', trail: 0.03, tint: '#3a5a98' }, pelvic: { u: 0.68, len: 0.12, ext: 0.03, tint: '#2a3a68' },
-    marks: [{ k: 'bars', us: [0.28, 0.4, 0.52, 0.64, 0.76], w: 0.03, c: '#1a2a52', a: 0.35 }, { k: 'blob', u: 0.6, v: -0.05, ru: 0.22, rv: 0.07, c: '#9cc4f0', a: 0.2 }], eye: { r: 0.03, iris: ['#c8b080', '#1a1408'] } },
   // golden mbuna (Melanochromis auratus, male): near black with a pale yellow-white stripe along the back and flank
   auratus: { shimmer: 0.5, shimmerRgb: '255,236,165', gillLine: 0.25, finFade: 0.3, gape: 0.035, gapeDrop: 0.008, thick: 0.4, belly: 0.1, depth: 0.26, pedU: 0.2, ped: 0.055, peak: 0.55, snout: 0.42, mouth: 0.01, shade: ['#1a1814', '#2a2822', '#5a5444'], tail: { type: 'round', h: 0.15, tint: '#242018' }, fin: '#2a2620',
     dorsal: { at: 0.78, len: 0.64, h: 0.1, spines: 0.65, nSp: 18, spineH: [0.055, 0.08], notch: 0.15, rake: 0.55, tip: 'point', trail: 0.04, drop: 0.75, edge: '#e8d070' },
     anal: { at: 0.48, len: 0.25, h: 0.09, spines: 0.3, nSp: 3, spineH: [0.04, 0.065], tip: 'point', trail: 0.03, tint: '#1e1c18' }, pelvic: { u: 0.68, len: 0.11, ext: 0.03, tint: '#181612' },
     marks: [{ k: 'band', u0: 0.12, u1: 0.96, v0: -0.075, v1: -0.045, c: '#f0e090', a: 0.9, f: 0.012 }, { k: 'band', u0: 0.2, u1: 0.94, v0: 0.04, v1: 0.07, c: '#f0e090', a: 0.8, f: 0.012 }],
     eye: { r: 0.03, iris: ['#d8c060', '#0a0806'] } },
-  // Livingstone's cichlid (Nimbochromis livingstonii): a big, deep-headed predator; mottled yellow-grey with irregular blue-black blotches
-  livingstonii: { shimmer: 0.5, shimmerRgb: '205,222,255', gillLine: 0.25, finFade: 0.3, gape: 0.06, gapeDrop: 0.012, thick: 0.4, belly: 0.14, depth: 0.32, pedU: 0.22, ped: 0.06, peak: 0.5, snout: 0.5, mouth: 0.012, shade: ['#625638', '#8e7e4c', '#bcb088'], tail: { type: 'round', h: 0.16, tint: '#b8a060', edge: '#4a6a9a' }, fin: '#b0a068',
-    dorsal: { at: 0.8, len: 0.6, h: 0.11, spines: 0.55, nSp: 15, spineH: [0.06, 0.09], notch: 0.15, rake: 0.6, tip: 'point', trail: 0.1, drop: 0.8, edge: '#4a78b0' },
-    anal: { at: 0.5, len: 0.26, h: 0.11, spines: 0.3, nSp: 3, spineH: [0.04, 0.07], tip: 'point', trail: 0.06 }, pelvic: { u: 0.67, len: 0.13, ext: 0.04, tint: '#a09060' },
-    marks: [{ k: 'spots', n: 16, u0: 0.18, u1: 0.94, v0: -0.14, v1: 0.1, r: 0.045, c: '#2a3a6a', a: 0.65 }, { k: 'spots', n: 36, u0: 0.1, u1: 0.96, v0: -0.16, v1: 0.12, r: 0.016, c: '#2a2a40', a: 0.5 }],
-    finMarks: [{ k: 'spots', n: 22, u0: 0.1, u1: 0.8, v0: -0.4, v1: 0.1, r: 0.012, c: '#2a3a6a', a: 0.5 }], eye: { r: 0.032, iris: ['#d0b060', '#1a1408'] } },
-  // dogtooth cichlid (Cynotilapia afra, male): slim and blue-grey with seven black bars, a bright yellow dorsal
-  afra: { gape: 0.042, gapeDrop: 0.008, thick: 0.38, belly: 0.08, depth: 0.25, pedU: 0.2, ped: 0.052, peak: 0.55, snout: 0.42, mouth: 0.01, shade: ['#3a6aa8', '#6a9cd0', '#c8dcf0'], tail: { type: 'round', h: 0.14, tint: '#6a98cc' }, fin: '#7aa4d4',
-    dorsal: { at: 0.78, len: 0.64, h: 0.1, spines: 0.65, nSp: 17, spineH: [0.055, 0.08], notch: 0.15, rake: 0.55, tip: 'point', trail: 0.05, drop: 0.7, tint: '#f0d030', edge: '#fff0a0' },
-    anal: { at: 0.48, len: 0.24, h: 0.09, spines: 0.3, nSp: 3, spineH: [0.04, 0.065], tip: 'point', trail: 0.03 }, pelvic: { u: 0.68, len: 0.11, ext: 0.03, tint: '#5a88bc' },
-    marks: [{ k: 'bars', us: [0.24, 0.33, 0.42, 0.51, 0.6, 0.69, 0.78], w: 0.03, c: '#141c2c', a: 0.8 }], eye: { r: 0.031, iris: ['#9ab4d0', '#0a0c14'] } },
 };
 
 // ---------- females of the dimorphic species (species.json `female`): the male's plan with the female's shape, fins and
 // colours. Females of these are shorter-finned and duller; livebearer females are larger, deeper bodied and carry a dark
 // gravid spot above the anal fin; dwarf cichlid females are smaller with a coloured belly.
-// species migrated to JSON art data: the JSON plan is the sole authority (no TS entry may exist for them)
-for (const [k, v] of Object.entries(JSON_PLANS)) { if (PLANS[k]) throw new Error('fishart: ' + k + ' is migrated to JSON but PLANS still defines it'); PLANS[k] = v; }
 const her = (male: string, o: Partial<Plan>): Plan => ({ ...PLANS[male], ...o });
 Object.assign(PLANS, {
   // short round tail and fins, deeper body, duller red with faint stress stripes, white egg spot behind the ventrals
@@ -1289,17 +959,6 @@ Object.assign(PLANS, {
     marks: [{ k: 'bars', us: [0.3, 0.4, 0.5, 0.6, 0.7], w: 0.05, c: '#1c3144', a: 0.14 }, { k: 'blob', u: 0.5, v: -0.005, ru: 0.03, rv: 0.04, c: '#0a0e14', a: 0.95 }, { k: 'blob', u: 0.9, v: 0, ru: 0.028, rv: 0.034, c: '#0a0e14', a: 0.95 }, { k: 'blob', u: 0.4, v: 0.06, ru: 0.3, rv: 0.04, c: '#e6edf0', a: 0.3 }],
     finMarks: [{ k: 'spots', n: 40, u0: 0, u1: 0.4, v0: -0.25, v1: 0.25, r: 0.01, c: '#e8cf6a', a: 0.7 }],
     eye: { r: 0.03, iris: ['#e0c070', '#3a3020'] } }),
-  // Common pleco (reference: Aquarium Source photo, 2026-11-18): brown body netted with dark blotches, armoured, a tall sail dorsal, paddle pectorals; no bristles
-  pleco: her('bristlenose', { bristles: false, shade: ['#3a2c1c', '#6b573d', '#a08c68'], keel: '#2a2014', tail: { type: 'fork', h: 0.13, tint: '#2e2418', a: 0.9 }, fin: '#2e2418',
-    pec: { s: 2.7, v: 0.86, w: 1.5, flat: true, spread: 1.3, edge: '#6b573d', spots: '#14100a', tint: '#2e2418' },
-    dorsal: { at: 0.66, len: 0.26, h: 0.2, spines: 0.1, nSp: 1, spineH: 0.18, rake: 0.3, drop: 0.55, tint: '#2e2418', a: 0.9 }, pelvic: { u: 0.58, len: 0.16, w: 1.5, spread: 0.95, edge: '#6b573d', spots: '#14100a', tint: '#2e2418' },
-    marks: [{ k: 'spots', n: 800, u0: 0.12, u1: 0.99, v0: -0.2, v1: 0.07, r: 0.0095, c: '#120d08', a: 0.85 }],
-    finMarks: [{ k: 'spots', n: 70, u0: 0, u1: 0.7, v0: -0.4, v1: 0.2, r: 0.0075, c: '#120d08', a: 0.7 }], eye: { r: 0.02, iris: ['#a08a4a', '#14100a'], dv: -0.12, up: 1, bulge: 0.5 } }),
-  // Glowlight tetra (reference: Seriously Fish photo, JJPhoto, 2026-11-18): translucent olive-silver body, one red-orange stripe from the eye to the tail base with gold above its front, a red-topped dorsal, a red ring above the eye, yellow-gold gill patch
-  glowlight: her('tetra', { thick: 0.4, shade: ['#6b7458', '#b4baa6', '#e6e5d6'], shimmer: 0.7, shimmerRgb: '240,230,170', fin: '#d4d8d0', tail: { type: 'fork', h: 0.15, tint: '#d8dcd6', a: 0.45 },
-    dorsal: { at: 0.62, len: 0.06, h: 0.085, rake: 0.12, taper: 0.4, lead: 0.6, tip: 'point', trail: 0.05, drop: 0.2, tint: '#d8402a' },
-    marks: [{ k: 'band', u0: 0.22, u1: 0.93, v0: 0.05, v1: 0.15, c: '#f1f4f1', a: 0.45, f: 0.03 }, { k: 'band', u0: 0.1, u1: 0.96, v0: -0.03, v1: -0.008, c: '#e0402a', a: 0.92, f: 0.008 }, { k: 'band', u0: 0.14, u1: 0.6, v0: -0.065, v1: -0.04, c: '#e8c860', a: 0.55, f: 0.012 }, { k: 'blob', u: 0.2, v: 0.04, ru: 0.06, rv: 0.04, c: '#e8d070', a: 0.6 }],
-    finMarks: [], eye: { r: 0.03, iris: ['#e84a2a', '#1a1a1a'] } }),
   // Convict cichlid (reference: Seriously Fish photo by Nora Brede, 2026-11-18): grey-lavender body with eight black vertical bars (one through the eye), a dark head, a green-edged dorsal, clear greyish fins with a pink tail base
   convict: her('kribensis', { shade: ['#5e6470', '#a1a6b0', '#d6d8d6'], shimmer: 0.45, shimmerRgb: '210,235,220', thick: 0.42, depth: 0.28, tail: { type: 'round', h: 0.2, tint: '#a8929a', a: 0.7 }, fin: '#8c9098',
     dorsal: { at: 0.8, len: 0.56, h: 0.09, spines: 0.6, nSp: 9, spineH: [0.05, 0.065], notch: 0.25, tip: 'point', trail: 0.09, rake: 0.6, tint: '#6e7a78', edge: '#7fb08a' },
@@ -1313,12 +972,6 @@ Object.assign(PLANS, {
     marks: [{ k: 'bars', us: [0.17, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.82], w: 0.04, c: '#14161a', a: 0.9 }, { k: 'blob', u: 0.1, v: -0.03, ru: 0.1, rv: 0.06, c: '#3c414a', a: 0.5 }, { k: 'blob', u: 0.55, v: 0.1, ru: 0.2, rv: 0.06, c: '#e87a3a', a: 0.8 }] }),
 });
 Object.assign(PLANS, {
-  // Electric blue acara (reference: Aquarium Source photo, 2026-11-18): pale blue body with a green-cream flank and a visible scale net, a bright blue head and lips, a dark grey patch from the nape to the upper lip, blue-striped fins, a yellow edge on the dorsal
-  electricblueacara: her('convict', { shade: ['#4f79b0', '#98b6da', '#d8e4d6'], shimmer: 0.6, shimmerRgb: '170,210,255', depth: 0.3, thick: 0.4, tail: { type: 'round', h: 0.22, tint: '#86a4dc', a: 0.85 }, fin: '#7a9ad8',
-    dorsal: { at: 0.8, len: 0.56, h: 0.11, spines: 0.6, nSp: 9, spineH: [0.06, 0.08], notch: 0.15, tip: 'point', trail: 0.08, rake: 0.6, tint: '#7ea0d8', edge: '#e8d030' },
-    anal: { at: 0.5, len: 0.27, h: 0.1, spines: 0.25, nSp: 3, spineH: [0.035, 0.06], tip: 'point', trail: 0.08, tint: '#7a9ad8' }, pelvic: { u: 0.66, len: 0.1, ext: 0.03, tint: '#8aa8e0' },
-    marks: [{ k: 'blob', u: 0.42, v: 0.0, ru: 0.28, rv: 0.07, c: '#c8d890', a: 0.5 }, { k: 'spots', n: 90, u0: 0.2, u1: 0.8, v0: -0.08, v1: 0.1, r: 0.012, c: '#e8f2fb', a: 0.22 }, { k: 'blob', u: 0.1, v: 0.03, ru: 0.13, rv: 0.08, c: '#2f6ae0', a: 0.9 }, { k: 'blob', u: 0.07, v: -0.07, ru: 0.08, rv: 0.04, c: '#4a4e58', a: 0.7 }],
-    finMarks: [{ k: 'band', u0: 0, u1: 0.5, v0: -0.3, v1: -0.15, c: '#4a6ac0', a: 0.4, f: 0.05 }, { k: 'band', u0: 0, u1: 0.5, v0: 0.05, v1: 0.2, c: '#4a6ac0', a: 0.4, f: 0.05 }], eye: { r: 0.03, iris: ['#2a2a2a', '#0a0a0a'] } }),
   // Clown killifish (reference: Seriously Fish photos by Hristo Hristov and others, 2026-11-18): slim cream-yellow body with three broad black bars (through the eye and gill, mid-body and at the tail base) in a net of dark scale edges, a long rounded tail with orange-red streaks in the male, steel-blue eye
   clownkilli: her('danio', { barbels: undefined, finFade: 0.25, thick: 0.45, depth: 0.17, shade: ['#6a5a38', '#d8c68c', '#f0e8c8'], shimmer: 0.4, shimmerRgb: '255,240,190', mouth: -0.01, gape: 0.03,
     tail: { type: 'round', h: 0.13, tint: '#e0803a', edge: '#c8302a', a: 0.8 }, fin: '#b8c0a8',
@@ -1341,11 +994,6 @@ Object.assign(PLANS, {
   // the female: a yellow belly, a plainer pearly body, a dark bar on the outer edge of the anal fin
   peacockgudgeon_f: her('peacockgudgeon', { depth: 0.2, shade: ['#6a7078', '#a8b4bc', '#f0d878'], shimmer: 0.4, tail: { type: 'round', h: 0.14, tint: '#c8b898', edge: '#d8b050', a: 0.65 },
     marks: [{ k: 'blob', u: 0.5, v: 0.07, ru: 0.28, rv: 0.05, c: '#f2cc48', a: 0.7 }, { k: 'spots', n: 40, u0: 0.28, u1: 0.9, v0: -0.05, v1: 0.03, r: 0.005, c: '#e8602a', a: 0.4 }, { k: 'blob', u: 0.93, v: 0, ru: 0.02, rv: 0.03, c: '#101010', a: 0.9 }] }),
-  // False julii corydoras (reference: Seriously Fish photos, Hippocampus, 2026-11-18): silvery olive-cream body covered in small black spots, a dark broken lateral line from the gill to the tail, a black dorsal fin with a clear base, a barred tail, a pink-cream face
-  falsejulii: her('pepperedcory', { shade: ['#5a5a44', '#a8a68a', '#e8e4d0'], shimmer: 0.4, shimmerRgb: '215,225,200',
-    marks: [{ k: 'spots', n: 170, u0: 0.18, u1: 0.9, v0: -0.11, v1: 0.1, r: 0.0075, c: '#16160e', a: 0.85 }, { k: 'band', u0: 0.28, u1: 0.95, v0: 0.005, v1: 0.022, c: '#16160e', a: 0.75, f: 0.01 }, { k: 'blob', u: 0.12, v: 0.03, ru: 0.08, rv: 0.06, c: '#d8a898', a: 0.5 },
-    ],
-    finMarks: [{ k: 'spots', n: 18, u0: 0.1, u1: 0.9, v0: -0.25, v1: 0.25, r: 0.014, c: '#16160e', a: 0.7 }] }),
   // Neon dwarf rainbowfish, male (reference: Seriously Fish photo by Kris Bolam, 2026-11-18): a deep body, purple-violet with a blue-silver sheen and a fine scale net, a bright red dorsal, anal and tail edge, a red-orange tail base, a dark eye
   neonrainbow: her('cherrybarb', { barbels: undefined, thick: 0.4, depth: 0.31, peak: 0.5, shade: ['#4a3a68', '#8c7ab0', '#d4cce0'], shimmer: 0.6, shimmerRgb: '190,170,255', gape: 0.03,
     tail: { type: 'fork', h: 0.18, tint: '#d8302a', edge: '#e0402e', a: 0.85 }, fin: '#c8403a',
@@ -1358,58 +1006,9 @@ Object.assign(PLANS, {
   neonrainbow_f: her('neonrainbow', { depth: 0.22, shade: ['#6a6a58', '#b4b4a0', '#e8e4d8'], shimmer: 0.4, shimmerRgb: '220,210,255', tail: { type: 'fork', h: 0.16, tint: '#d8a070', a: 0.6 }, fin: '#d8b080',
     dorsal: { at: 0.6, len: 0.2, h: 0.1, rake: 0.4, lead: 0.7, tip: 'point', trail: 0.04, drop: 0.3, tint: '#d8a070' }, anal: { at: 0.5, len: 0.3, h: 0.08, rake: 0.3, lead: 0.7, tip: 'point', trail: 0.03, drop: 0.3, tint: '#d8a070' }, pelvic: { u: 0.56, len: 0.07, tint: '#d8a878' },
     marks: [{ k: 'band', u0: 0.25, u1: 0.9, v0: -0.01, v1: 0.015, c: '#4a4a3a', a: 0.35, f: 0.02 }] }),
-  // Firemouth cichlid (reference: Seriously Fish photo, Unimati.dk, 2026-11-18): olive-grey body, a red-orange throat and belly, a black gill spot ringed white, a long dorsal and a rounded tail with rows of blue-green spots, pelvics striped blue, a blue-green ring in the eye
-  firemouth: her('convict', { shade: ['#4a5236', '#7e8662', '#d8643a'], shimmer: 0.55, shimmerRgb: '120,220,230', depth: 0.29, thick: 0.4, tail: { type: 'round', h: 0.2, tint: '#4a6a90', a: 0.85 }, fin: '#4a6a90',
-    dorsal: { at: 0.8, len: 0.6, h: 0.11, spines: 0.6, nSp: 9, spineH: [0.05, 0.075], notch: 0.2, tip: 'point', trail: 0.1, rake: 0.6, tint: '#4a6a90', edge: '#d84a2a' },
-    anal: { at: 0.5, len: 0.27, h: 0.1, spines: 0.25, nSp: 3, spineH: [0.035, 0.06], tip: 'point', trail: 0.08, tint: '#4a6a90' }, pelvic: { u: 0.66, len: 0.1, ext: 0.03, tint: '#3a7ac8' },
-    marks: [{ k: 'blob', u: 0.4, v: 0.09, ru: 0.32, rv: 0.06, c: '#e8503a', a: 0.85 }, { k: 'blob', u: 0.2, v: 0.04, ru: 0.07, rv: 0.075, c: '#f0f0e8', a: 0.9 }, { k: 'blob', u: 0.2, v: 0.04, ru: 0.052, rv: 0.058, c: '#0c0c0c', a: 1 }, { k: 'spots', n: 70, u0: 0.28, u1: 0.9, v0: -0.08, v1: 0.07, r: 0.008, c: '#5ac8d8', a: 0.5 }, { k: 'blob', u: 0.08, v: 0.07, ru: 0.1, rv: 0.04, c: '#e8603a', a: 0.7 }],
-    finMarks: [{ k: 'spots', n: 60, u0: 0, u1: 0.6, v0: -0.25, v1: 0.25, r: 0.012, c: '#6ad8e8', a: 0.65 }], eye: { r: 0.034, iris: ['#7adac8', '#10202a'] } }),
-  // Salt and pepper cory (reference: Seriously Fish photo by Peter Macguire, 2026-11-18): golden-orange body mottled with brown, a thick black band along the rear half of the flank, a cream-yellow belly, a barred tail and a spotted dorsal, a black eye band
-  saltpepper: her('pepperedcory', { shade: ['#6a5a30', '#c8a558', '#ecdcae'], shimmer: 0.35, shimmerRgb: '235,210,150',
-    marks: [{ k: 'blob', u: 0.45, v: -0.06, ru: 0.28, rv: 0.07, c: '#d89a3a', a: 0.6 }, { k: 'spots', n: 70, u0: 0.18, u1: 0.5, v0: -0.12, v1: 0.0, r: 0.012, c: '#3a2c14', a: 0.7 }, { k: 'band', u0: 0.42, u1: 0.93, v0: -0.005, v1: 0.04, c: '#14100a', a: 0.88, f: 0.035 }, { k: 'blob', u: 0.5, v: 0.01, ru: 0.12, rv: 0.04, c: '#14100a', a: 0.8 }, { k: 'band', u0: 0.12, u1: 0.3, v0: -0.03, v1: 0.0, c: '#14100a', a: 0.8, f: 0.02 }, { k: 'blob', u: 0.4, v: 0.06, ru: 0.28, rv: 0.05, c: '#f2e4b0', a: 0.5 }],
-    finMarks: [{ k: 'bars', us: [0.15, 0.3, 0.45, 0.6, 0.75, 0.9], w: 0.045, c: '#16160e', a: 0.8 }] }),
-  // Clown pleco (reference: the Aquarium Source page text, 2026-11-18, black base with whitish-yellow or orange bands, tall dorsal, large eyes; its one photo is a dim shot under wood showing only a mottled tan-on-brown head, so the bands follow the text): near-black brown body with broad orange-cream vertical bands, a tall banded dorsal, banded tail
-  clownpleco: her('bristlenose', { bristles: false, shade: ['#14100c', '#2a2016', '#7a5a30'], keel: '#14100c', tail: { type: 'fork', h: 0.13, tint: '#2a2016', a: 0.9, edge: '#c8b888' }, fin: '#2a2016',
-    pec: { s: 2.5, v: 0.86, w: 1.4, flat: true, spread: 1.3, edge: '#c8b888', spots: '#c8b888', tint: '#2a2016' },
-    dorsal: { at: 0.66, len: 0.27, h: 0.22, spines: 0.1, nSp: 1, spineH: 0.2, rake: 0.3, drop: 0.55, tint: '#2a2016', a: 0.9, edge: '#c8b888' }, pelvic: { u: 0.58, len: 0.16, w: 1.5, spread: 0.95, edge: '#c8b888', spots: '#c8b888', tint: '#2a2016' },
-    marks: [{ k: 'band', u0: 0.085, u1: 0.115, v0: -0.2, v1: -0.03, c: '#e8dca8', a: 0.88, f: 0.008 }, { k: 'band', u0: 0.095, u1: 0.124, v0: -0.03, v1: 0.08, c: '#e8dca8', a: 0.85, f: 0.008 }, { k: 'band', u0: 0.154, u1: 0.186, v0: -0.2, v1: -0.03, c: '#e8dca8', a: 0.88, f: 0.008 }, { k: 'band', u0: 0.172, u1: 0.204, v0: -0.03, v1: 0.08, c: '#e8dca8', a: 0.85, f: 0.008 }, { k: 'band', u0: 0.234, u1: 0.266, v0: -0.2, v1: -0.03, c: '#e8dca8', a: 0.88, f: 0.008 }, { k: 'band', u0: 0.251, u1: 0.282, v0: -0.03, v1: 0.08, c: '#e8dca8', a: 0.85, f: 0.008 }, { k: 'band', u0: 0.320, u1: 0.340, v0: -0.2, v1: -0.03, c: '#e8dca8', a: 0.88, f: 0.008 }, { k: 'band', u0: 0.318, u1: 0.339, v0: -0.03, v1: 0.08, c: '#e8dca8', a: 0.85, f: 0.008 }, { k: 'band', u0: 0.406, u1: 0.454, v0: -0.2, v1: -0.03, c: '#e8dca8', a: 0.88, f: 0.008 }, { k: 'band', u0: 0.412, u1: 0.460, v0: -0.03, v1: 0.08, c: '#e8dca8', a: 0.85, f: 0.008 }, { k: 'band', u0: 0.516, u1: 0.564, v0: -0.2, v1: -0.03, c: '#e8dca8', a: 0.88, f: 0.008 }, { k: 'band', u0: 0.501, u1: 0.548, v0: -0.03, v1: 0.08, c: '#e8dca8', a: 0.85, f: 0.008 }, { k: 'band', u0: 0.641, u1: 0.679, v0: -0.2, v1: -0.03, c: '#e8dca8', a: 0.88, f: 0.008 }, { k: 'band', u0: 0.631, u1: 0.668, v0: -0.03, v1: 0.08, c: '#e8dca8', a: 0.85, f: 0.008 }, { k: 'band', u0: 0.760, u1: 0.800, v0: -0.2, v1: -0.03, c: '#e8dca8', a: 0.88, f: 0.008 }, { k: 'band', u0: 0.763, u1: 0.802, v0: -0.03, v1: 0.08, c: '#e8dca8', a: 0.85, f: 0.008 }, { k: 'band', u0: 0.887, u1: 0.913, v0: -0.2, v1: -0.03, c: '#e8dca8', a: 0.88, f: 0.008 }, { k: 'band', u0: 0.876, u1: 0.902, v0: -0.03, v1: 0.08, c: '#e8dca8', a: 0.85, f: 0.008 }, { k: 'band', u0: 0.1, u1: 0.98, v0: 0.05, v1: 0.09, c: '#b8844a', a: 0.5, f: 0.02 }],
-    finMarks: [{ k: 'bars', us: [0.12, 0.3, 0.48, 0.66, 0.84], w: 0.035, c: '#e8dca8', a: 0.85 }], eye: { r: 0.03, iris: ['#b08a4a', '#14100a'], dv: -0.12, up: 1, bulge: 0.5 } }),
-  // Yoyo loach (reference: Seriously Fish photo by Mick Wright, 2026-11-18; the page notes the photo is of a close relative, the yo-yo pattern is the same): slim cream-tan body with dark brown irregular vertical bands joined by thin lines (the yo-yo marks), a barred tail and dorsal, a dark line through the eye, four barbels
-  yoyoloach: her('clownloach', { shade: ['#8a7048', '#e8dcb8', '#f6f0dc'], depth: 0.22, thick: 0.5, tail: { type: 'fork', h: 0.14, tint: '#d8c8a0', a: 0.85 }, fin: '#d8c8a8', barbels: 0.045,
-    dorsal: { at: 0.62, len: 0.16, h: 0.11, rake: 0.25, drop: 0.55, tint: '#d8c8a8' }, anal: { at: 0.4, len: 0.1, h: 0.07, rake: 0.4, drop: 0.6, tint: '#d8c8a8' },
-    marks: [{ k: 'blob', u: 0.109, v: -0.120, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.110, v: -0.105, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.093, v: -0.091, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.073, v: -0.076, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.068, v: -0.061, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.083, v: -0.046, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.103, v: -0.032, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.101, v: -0.002, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.081, v: 0.012, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.075, v: 0.042, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.095, v: 0.056, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.111, v: 0.071, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.108, v: 0.086, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.089, v: 0.101, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.071, v: 0.115, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.090, v: -0.010, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.102, v: -0.011, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.115, v: -0.003, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.128, v: -0.009, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.140, v: -0.004, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.152, v: -0.010, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.148, v: -0.120, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.171, v: -0.105, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.176, v: -0.091, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.157, v: -0.076, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.134, v: -0.061, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.129, v: -0.046, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.148, v: -0.032, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.172, v: -0.017, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.176, v: -0.002, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.156, v: 0.012, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.133, v: 0.027, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.130, v: 0.042, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.149, v: 0.056, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.172, v: 0.071, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.175, v: 0.086, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.155, v: 0.101, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.133, v: 0.115, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.152, v: -0.039, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.141, v: -0.026, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.131, v: -0.013, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.119, v: 0.000, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.108, v: 0.013, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.225, v: -0.120, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.239, v: -0.105, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.228, v: -0.091, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.204, v: -0.076, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.191, v: -0.061, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.203, v: -0.046, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.227, v: -0.032, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.239, v: -0.017, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.226, v: -0.002, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.202, v: 0.012, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.205, v: 0.042, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.229, v: 0.056, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.239, v: 0.071, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.224, v: 0.086, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.200, v: 0.101, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.192, v: 0.115, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.215, v: 0.000, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.227, v: -0.007, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.240, v: -0.005, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.253, v: 0.001, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.265, v: 0.001, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.277, v: 0.002, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.266, v: -0.120, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.258, v: -0.105, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.267, v: -0.091, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.284, v: -0.076, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.293, v: -0.046, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.277, v: -0.032, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.261, v: -0.017, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.260, v: -0.002, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.273, v: 0.012, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.290, v: 0.027, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.297, v: 0.042, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.287, v: 0.056, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.270, v: 0.071, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.259, v: 0.086, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.263, v: 0.101, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.280, v: 0.115, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.320, v: -0.120, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.321, v: -0.105, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.341, v: -0.076, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.353, v: -0.061, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.360, v: -0.046, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.359, v: -0.032, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.339, v: -0.002, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.327, v: 0.012, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.320, v: 0.027, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.321, v: 0.042, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.329, v: 0.056, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.341, v: 0.071, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.353, v: 0.086, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.360, v: 0.101, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.359, v: 0.115, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.340, v: 0.046, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.352, v: 0.046, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.365, v: 0.052, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.377, v: 0.044, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.390, v: 0.043, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.402, v: 0.043, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.340, v: 0.040, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.329, v: 0.053, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.318, v: 0.066, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.307, v: 0.079, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.296, v: 0.092, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.393, v: -0.105, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.411, v: -0.091, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.422, v: -0.076, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.398, v: -0.046, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.385, v: -0.032, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.386, v: -0.017, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.402, v: -0.002, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.418, v: 0.012, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.421, v: 0.027, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.407, v: 0.042, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.389, v: 0.056, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.383, v: 0.071, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.394, v: 0.086, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.412, v: 0.101, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.422, v: 0.115, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.456, v: -0.120, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.473, v: -0.105, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.483, v: -0.091, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.478, v: -0.076, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.461, v: -0.061, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.448, v: -0.046, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.449, v: -0.032, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.464, v: -0.017, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.480, v: -0.002, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.483, v: 0.012, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.470, v: 0.027, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.453, v: 0.042, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.446, v: 0.056, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.456, v: 0.071, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.473, v: 0.086, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.483, v: 0.101, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.477, v: 0.115, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.465, v: -0.011, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.477, v: -0.014, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.490, v: -0.015, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.502, v: -0.013, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.515, v: -0.014, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.527, v: -0.015, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.524, v: -0.120, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.541, v: -0.091, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.529, v: -0.076, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.516, v: -0.061, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.515, v: -0.046, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.527, v: -0.032, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.540, v: -0.017, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.540, v: -0.002, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.526, v: 0.012, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.517, v: 0.042, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.531, v: 0.056, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.541, v: 0.071, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.537, v: 0.086, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.513, v: 0.115, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.527, v: 0.049, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.516, v: 0.062, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.505, v: 0.075, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.494, v: 0.088, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.483, v: 0.101, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.572, v: -0.105, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.586, v: -0.091, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.602, v: -0.076, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.612, v: -0.061, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.611, v: -0.046, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.600, v: -0.032, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.584, v: -0.017, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.571, v: -0.002, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.567, v: 0.012, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.589, v: 0.042, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.605, v: 0.056, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.613, v: 0.071, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.610, v: 0.086, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.597, v: 0.101, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.581, v: 0.115, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.590, v: 0.028, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.602, v: 0.026, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.615, v: 0.030, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.627, v: 0.031, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.640, v: 0.032, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.652, v: 0.028, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.633, v: -0.120, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.634, v: -0.105, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.644, v: -0.091, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.658, v: -0.076, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.669, v: -0.061, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.672, v: -0.046, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.667, v: -0.032, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.641, v: -0.002, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.633, v: 0.012, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.634, v: 0.027, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.644, v: 0.042, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.658, v: 0.056, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.669, v: 0.071, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.672, v: 0.086, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.667, v: 0.101, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.654, v: 0.115, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.733, v: -0.120, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.712, v: -0.091, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.700, v: -0.061, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.721, v: -0.046, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.735, v: -0.032, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.728, v: -0.017, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.707, v: -0.002, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.695, v: 0.012, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.704, v: 0.027, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.725, v: 0.042, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.735, v: 0.056, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.724, v: 0.071, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.702, v: 0.086, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.695, v: 0.101, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.709, v: 0.115, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.715, v: 0.025, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.727, v: 0.019, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.740, v: 0.019, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.752, v: 0.015, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.765, v: 0.022, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.777, v: 0.021, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.715, v: 0.013, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.704, v: 0.026, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.693, v: 0.039, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.682, v: 0.052, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.671, v: 0.065, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.777, v: -0.120, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.788, v: -0.105, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.794, v: -0.091, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.791, v: -0.076, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.781, v: -0.061, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.769, v: -0.046, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.762, v: -0.032, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.763, v: -0.017, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.771, v: -0.002, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.783, v: 0.012, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.792, v: 0.027, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.793, v: 0.042, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.787, v: 0.056, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.775, v: 0.071, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.765, v: 0.086, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.761, v: 0.101, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.766, v: 0.115, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.862, v: -0.120, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.858, v: -0.105, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.827, v: -0.076, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.818, v: -0.061, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.822, v: -0.046, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.838, v: -0.032, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.854, v: -0.017, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.862, v: -0.002, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.857, v: 0.012, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.841, v: 0.027, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.825, v: 0.042, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.818, v: 0.056, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.824, v: 0.071, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.856, v: 0.101, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.862, v: 0.115, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.840, v: 0.000, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.852, v: 0.004, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.865, v: 0.001, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.877, v: 0.007, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.890, v: 0.002, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.902, v: 0.002, ru: 0.017, rv: 0.016, c: '#3a2412', a: 0.92 }, { k: 'blob', u: 0.917, v: -0.120, ru: 0.020, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.915, v: -0.105, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.908, v: -0.091, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.898, v: -0.076, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.890, v: -0.061, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.888, v: -0.046, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.894, v: -0.032, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.903, v: -0.017, ru: 0.017, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.913, v: -0.002, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.917, v: 0.012, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.914, v: 0.027, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.906, v: 0.042, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.896, v: 0.056, ru: 0.018, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.889, v: 0.071, ru: 0.016, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.889, v: 0.086, ru: 0.021, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.895, v: 0.101, ru: 0.019, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.905, v: 0.115, ru: 0.022, rv: 0.02, c: '#3a2412', a: 0.95 }, { k: 'blob', u: 0.902, v: -0.041, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.891, v: -0.028, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.880, v: -0.015, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.869, v: -0.002, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'blob', u: 0.858, v: 0.011, ru: 0.015, rv: 0.015, c: '#3a2412', a: 0.9 }, { k: 'band', u0: 0.04, u1: 0.2, v0: -0.02, v1: 0.0, c: '#2a1c0a', a: 0.9, f: 0.008 }],
-    finMarks: [{ k: 'bars', us: [0.15, 0.4, 0.65, 0.88], w: 0.05, c: '#3a2812', a: 0.85 }], eye: { r: 0.024, iris: ['#c8a050', '#2a1a0a'] } }),
-  // Glass catfish (reference: Seriously Fish photo by Nonn Panitvong, 2026-11-18): a transparent, flattened, leaf-shaped body, the spine and ribs as a thin dark line, a dark patch behind the head (the organs), two long barbels, a long anal fin along the belly, no dorsal, a tiny forked tail
-  glasscatfish: her('danio', { finFade: 0.5, thick: 0.28, depth: 0.2, pedU: 0.14, peak: 0.3, shade: ['#8a9a82', '#b8c6ae', '#dee4d6'], shimmer: 0.3, shimmerRgb: '210,235,220', barbels: 0.22, mouth: 0, gape: 0.02,
-    bodyA: 0.3, tail: { type: 'fork', h: 0.06, tint: '#c8d4c4', a: 0.3 }, fin: '#c4d0c0', dorsal: { at: 0.4, len: 0.02, h: 0.015, tint: '#c4d0c0', a: 0.4 },
-    anal: { u0: 0.28, u1: 0.92, h: 0.09, tint: '#c4d0c0', a: 0.5 }, pelvic: { u: 0.3, len: 0.03, tint: '#c4d0c0' },
-    marks: [{ k: 'band', u0: 0.15, u1: 0.55, v0: 0.03, v1: 0.07, c: '#a8b8a2', a: 0.5, f: 0.03 }],
-    solid: [{ k: 'band', u0: 0.12, u1: 0.9, v0: -0.012, v1: 0.004, c: '#3e4e3a', a: 0.9, f: 0.005 }, { k: 'band', u0: 0.14, u1: 0.88, v0: -0.03, v1: -0.024, c: '#7a8a76', a: 0.4, f: 0.004 }, { k: 'blob', u: 0.22, v: 0.0, ru: 0.09, rv: 0.055, c: '#2a3228', a: 0.85 }, { k: 'blob', u: 0.2, v: 0.0, ru: 0.05, rv: 0.04, c: '#c8d0c4', a: 0.35 }],
-    finMarks: [], eye: { r: 0.034, iris: ['#c0b890', '#1a1a18'] } }),
   //@@RX1END
 });
 Object.assign(PLANS, {
-  // green neon tetra (Paracheirodon simulans): a blue-green stripe from the eye to the tail base, a silvery-white belly, clear forked tail, no red band
-  greenneon: her('tetra', { depth: 0.2, shade: ['#3e5238', '#8a9c80', '#d6dccc'], tail: { type: 'fork', h: 0.14, tint: '#c4ccc8', a: 0.7 }, fin: '#c4ccc8',
-    marks: [
-      { k: 'band', u0: 0.22, u1: 0.93, v0: 0.04, v1: 0.17, c: '#f4f6f2', a: 0.5, f: 0.03 },    // silver translucent belly
-      { k: 'band', u0: 0.2, u1: 0.8, v0: -0.115, v1: -0.07, c: '#2f3f2b', a: 0.35, f: 0.016 },
-      { k: 'band', u0: 0.2, u1: 0.95, v0: -0.076, v1: 0.004, c: '#5af0c8', a: 0.2, f: 0.02 },
-      { k: 'band', u0: 0.2, u1: 0.95, v0: -0.056, v1: -0.014, c: '#1fb58c', a: 1, f: 0.008 },
-      { k: 'band', u0: 0.26, u1: 0.9, v0: -0.047, v1: -0.027, c: '#8ef2d4', a: 0.85, f: 0.006 }],
-    eye: { r: 0.026, iris: ['#bcd2cc', '#3c5a52'] } }),
-  // strawberry rasbora (Boraras merah): a red-orange body, a large dark blotch behind the gill cover and a smaller one at the tail base
-  merah: her('chili', { shade: ['#b6402a', '#dc623a', '#eca882'], tail: { type: 'fork', h: 0.13, tint: '#d4684a', a: 0.8 }, fin: '#d8785a',
-    marks: [{ k: 'band', u0: 0.24, u1: 0.7, v0: -0.008, v1: 0.008, c: '#3a1c16', a: 0.45, f: 0.008 }, { k: 'blob', u: 0.62, v: -0.002, ru: 0.06, rv: 0.04, c: '#201210', a: 0.85 }, { k: 'blob', u: 0.24, v: 0, ru: 0.025, rv: 0.022, c: '#201210', a: 0.85 }],
-    eye: { r: 0.03, iris: ['#d88a58', '#4a1a12'] } }),
-  // exclamation point rasbora (Boraras urophthalmoides): orange-red; a black stripe along the rear body and a round black spot on the tail base, the "!"
-  exclamation: her('chili', { depth: 0.2, shade: ['#c0602c', '#e88c44', '#f4cc9c'], tail: { type: 'fork', h: 0.13, tint: '#e0905a', a: 0.8 }, fin: '#e4a070',
-    marks: [{ k: 'band', u0: 0.34, u1: 0.74, v0: -0.01, v1: 0.01, c: '#1e1210', a: 0.9, f: 0.008 }, { k: 'blob', u: 0.23, v: 0, ru: 0.03, rv: 0.026, c: '#1e1210', a: 0.9 }],
-    eye: { r: 0.03, iris: ['#dc9a5c', '#4a2a12'] } }),
-  // dwarf spotted rasbora (Boraras maculatus): red-orange with a dark shoulder spot, a dark spot on the tail base and a thin dark line between
-  dwarfrasbora: her('chili', { depth: 0.22, shade: ['#b23c2c', '#d85c3c', '#e8a282'], tail: { type: 'fork', h: 0.13, tint: '#cc6048', a: 0.8 }, fin: '#d0725a',
-    marks: [{ k: 'band', u0: 0.26, u1: 0.62, v0: -0.006, v1: 0.006, c: '#2a1814', a: 0.6, f: 0.006 }, { k: 'blob', u: 0.66, v: -0.004, ru: 0.034, rv: 0.036, c: '#1c100e', a: 0.9 }, { k: 'blob', u: 0.23, v: 0, ru: 0.03, rv: 0.026, c: '#1c100e', a: 0.9 }],
-    eye: { r: 0.03, iris: ['#d07a50', '#4a1a12'] } }),
 });
 
 const SHRIMP: Record<string, ShrimpSpec> = {
@@ -1463,7 +1062,10 @@ for (const r of albinoSpecies.species as { id: string; art: string; female?: { a
   }
 }
 
-export const bodyPlan = (art: string): Plan | undefined => PLANS[art] ?? SHRIMP_PLANS[art];
+// A live fish's build-B art (src/data/fishLive.json) has no plan until src/art/photofish.ts loads its images; until then (a build that did not wait
+// for them, a failed load) it is drawn as the oscar template, never as an old model: there are no old fish models (R267).
+const PENDING_B = new Set(Object.values(liveFish.live).map(e => e.look));
+export const bodyPlan = (art: string): Plan | undefined => PLANS[art] ?? SHRIMP_PLANS[art] ?? (PENDING_B.has(art) ? PLANS.oscar : undefined);
 /** The body photo check's result (research/fish-specs/<id>.json body_clear): see-through class per anatomical zone, and what shows inside. */
 export interface BodyClear { zones: Partial<Record<BodyZone, BodyClass>>; inner?: Partial<Record<'spine' | 'sac' | 'bladder', string | null>> }
 export type BodyZone = 'head' | 'back' | 'trunk' | 'belly' | 'lowerrear' | 'stalk';

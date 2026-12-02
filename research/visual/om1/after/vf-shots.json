@@ -1,0 +1,22 @@
+{
+ "commit": "84eb6542",
+ "build": 3868,
+ "dirty": true,
+ "when": "2026-12-02T13:27:30.148Z",
+ "size": [
+  1400,
+  800
+ ],
+ "fx": [
+  "none"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "mixed": {
+   "shots": [
+    "mixed-front-none.png"
+   ],
+   "ab": {}
+  }
+ }
+}

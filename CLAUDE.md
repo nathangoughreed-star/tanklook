@@ -14,7 +14,7 @@ Every chat commits its own finished work itself, right away, and queues it with 
 
 ## Fish
 - Every new species and look change is drawn from real photos (two or more per look, one per sex), with a written look and the photo URLs recorded (`research/species-art-method.md`).
-- "The model" means the **build-B** model unless Nathan says otherwise. `src/data/fishLive.json` lists the approved ones; a fish not in it still draws its old model live, so ask if unsure which he is looking at.
+- **There is only build B (R267, 2026-12-02).** Every fish is drawn from its build-B row (`<id>b`, art + anatomy in `src/data/fishart/`); the pre-build-B fish models are deleted, so there is no "old model" to confuse it with. `src/data/fishLive.json` `live` maps a species to its approved build-B look; `hold` lists built fish Nathan has not approved (left out of the app until he does: move the id from `hold` to `live`). Only the colour / fin forms, female looks and albino forms of some species (`research/pre-b-models-inventory.md`) still repaint a legacy procedural plan in `src/art/fishgen.ts`; never use those as a fish model. Non-fish animals (shrimp, snails, herps, arthropods) keep their own art files.
 - Building or fixing a model: the **fish-build** skill (runbook `research/fish-sheets/PIPELINE.md`). Showing models to Nathan: the **fish-review** skill.
 
 ## Other house rules

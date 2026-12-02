@@ -8,7 +8,7 @@ import { blendOrder } from '../scene/blend';
 import { BRANDS, type BrandProduct } from '../data/substrateBrands';
 import type { Grain, SubstrateBlend, SubstrateType } from '../scene/types';
 
-import { FIN_A, type Ctx, type Proj, type Pt, blob, body, eye, fin, gill, rng, soft, style } from './paint';
+import { FIN_A, type Ctx, type Proj, rng, style } from './paint';
 export { rng } from './paint';
 import { GEN_ART, bodyPlan, finRooted, profile } from './fishgen';
 /** A 3D fish's card body cut-out (widths): this far inside the outline at fin roots (the solid is inset 0.006), this far outside elsewhere. */
@@ -16,34 +16,9 @@ const HOLLOW = 0.012, HOLLOW_OUT = 0.02;
 import { HERP_ART } from './herps';
 
 
-function drawAngel(ctx: Ctx, P: Proj, W: number) {
-  const tint = '#c3c4bc', ray = '#86857c', bar = '#26262a';
-  const bars = (c: Ctx, a: number) => {
-    for (const [u, w] of [[0.865, 0.04], [0.645, 0.065], [0.43, 0.05]] as const) soft(c, P, u - w / 2, u + w / 2, -0.7, 0.7, bar, a, [0.012, 0.012], [0, 0]);
-    soft(c, P, 0.20, 0.27, -0.7, 0.7, bar, a * 0.55, [0.02, 0.02], [0, 0]);
-  };
-  fin(ctx, P, W, [[0.66, -0.27], [0.56, -0.40], [0.40, -0.64, 'c'], [0.36, -0.48], [0.29, -0.26], [0.23, -0.07]], [0.42, -0.16], tint, ray,
-    { rays: 18, extra: c => bars(c, 0.8) });
-  fin(ctx, P, W, [[0.64, 0.25], [0.54, 0.40], [0.40, 0.64, 'c'], [0.36, 0.48], [0.29, 0.25], [0.23, 0.07]], [0.42, 0.15], tint, ray,
-    { rays: 18, extra: c => bars(c, 0.8) });
-  fin(ctx, P, W, [[0.25, -0.05], [0.12, -0.18], [0.0, -0.25, 'c'], [0.04, -0.08], [0.03, 0.0], [0.04, 0.08], [0.0, 0.25, 'c'], [0.12, 0.18], [0.25, 0.05]],
-    [0.23, 0.0], tint, ray, { rays: 22, extra: c => soft(c, P, 0.0, 0.25, -0.3, 0.3, '#c9c6b8', 0.4, [0.08, 0], [0, 0]) });
-  // Tall diamond body reaching up into the fin bases, so body and fins read as one shape, not a disc with fins.
-  const pts: Pt[] = [[0.99, 0.0, 'c'], [0.93, -0.07], [0.76, -0.21], [0.60, -0.33], [0.50, -0.40], [0.42, -0.34], [0.33, -0.19], [0.25, -0.08], [0.20, -0.05],
-    [0.20, 0.05], [0.25, 0.08], [0.33, 0.18], [0.42, 0.32], [0.50, 0.38], [0.60, 0.31], [0.76, 0.19], [0.93, 0.06]];
-  body(ctx, P, W, pts, -0.38, 0.36, [[0, '#9a998e'], [0.3, '#c8c6ba'], [0.6, '#dad8cd'], [1, '#e4e1d7']], 0.035, l => {
-    blob(l, P, W, 0.86, -0.15, 0.09, 0.07, '#c4a46a', 0.45);   // gold forehead
-    blob(l, P, W, 0.60, -0.06, 0.22, 0.2, '#ffffff', 0.14);   // silver sheen
-    bars(l, 0.9);
-    gill(l, P, W, 0.83, -0.13, 0.12, 0.035);
-  });
-  fin(ctx, P, W, [[0.74, 0.20], [0.66, 0.40], [0.58, 0.63, 'c'], [0.70, 0.26], [0.72, 0.22]], [0.73, 0.21], '#e2ddcc', ray, { a: 0.8, rays: 2 });
-  fin(ctx, P, W, [[0.78, 0.04], [0.68, 0.08, 'c'], [0.70, 0.11], [0.78, 0.075]], [0.78, 0.06], tint, ray, { a: 0.3, rays: 6 });
-  eye(ctx, P, W, 0.875, -0.065, 0.026, ['#c8673f', '#5b2a1c']);
-}
 
 export const FISH_ART: Record<string, (ctx: Ctx, P: Proj, W: number) => void> = {
-  angel: drawAngel, ...GEN_ART, ...HERP_ART,
+  ...GEN_ART, ...HERP_ART,
 };
 
 /** Render a fish card (width W px, height from aspect) into a canvas. Nose points to +x (right). */
@@ -52,7 +27,7 @@ export function drawFishCard(art: string, aspect: number, W = 1024, finA = FIN_A
   const c = document.createElement('canvas'), H = Math.round(W * aspect);
   c.width = W; c.height = H;
   const ctx = c.getContext('2d')!; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  ctx.save(); (FISH_ART[art] ?? FISH_ART.tetra)(ctx, (u, v) => [u * W, H / 2 + v * W], W); ctx.restore(); // art may leave a clip set
+  ctx.save(); (FISH_ART[art] ?? FISH_ART.oscar)(ctx, (u, v) => [u * W, H / 2 + v * W], W); ctx.restore(); // art may leave a clip set
   style.finA = FIN_A; style.features = true; style.paired = true;
   // a 3D fish's card keeps only the fins: cut the body out. Past the outline where no fin is rooted (the card's
   // painted rim and outline otherwise show as a dark hoop at the edge of the solid seen at an angle), a little inside

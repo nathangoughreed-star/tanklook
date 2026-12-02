@@ -168,7 +168,7 @@ first). Send with SendUserFile, ask approve / fix per fish. Images of a question
 - After any squash/rebase: `git diff --name-status` vs origin/main; any D outside your files = stale base.
 
 ## 14. Go live (after approval only)
-- Add `<id>: {look: "<id>b" (or c), approved: "<date>"}` to `src/data/fishLive.json`. Check `species.ts` `goLive`; albino and female forms keep old art.
+- Add `<id>: {look: "<id>b" (or c), approved: "<date>"}` to `src/data/fishLive.json` `live` (and remove the id from `hold` if it was held). Set the species row's `art` in `species.json` to the look's art so it never has an old-model key; check `species.ts` `goLive`. Only colour / fin forms, female looks and albino forms still use a legacy plan (`research/pre-b-models-inventory.md`).
 - `npm run build` (includes tsc), then the fish tests (`test/fishLive.test.ts`, plus the ones for what you touched). No full local vitest.
 - Ship (step 13). "Merged" and "live" are different: say which.
 
