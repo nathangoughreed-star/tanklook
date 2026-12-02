@@ -123,6 +123,13 @@ if EDGE:   # the whole depth profile against panel 5's grey body (method row 61)
             if bh_['from'] < s_ < bh_['to']:
                 t_ = (s_ - bh_['from']) / (bh_['to'] - bh_['from']); lim_ = b0_ + (b1_ - b0_) * t_ + (bh_['peak'] - (b0_ + (b1_ - b0_) * 0.5)) * m_.sin(m_.pi * t_)
                 if dp_['bottom'][k_] > lim_: print('belly_hump: %s bottom %.1f -> %.1f' % (s_, dp_['bottom'][k_], lim_)); dp_['bottom'][k_] = round(lim_, 3)
+    if spec.get('belly_floor'):   # R270 round 3 (bumblebee goby: "tummy between the pectoral and anal fins looks sunken in"): the belly is raised to at least this depth (% SL below the axis) at each listed station, linear between them; only ever deepens. Values measured off the reference photo's finless side row
+        import numpy as np_
+        bf_ = sorted((float(k), v) for k, v in spec['belly_floor'].items()); dp_ = A['depthProfile']
+        for k_, s_ in enumerate(dp_['stations']):
+            if bf_[0][0] <= s_ <= bf_[-1][0]:
+                fl_ = float(np_.interp(s_, [q[0] for q in bf_], [q[1] for q in bf_]))
+                if dp_['bottom'][k_] < fl_: print('belly_floor: %s bottom %.1f -> %.1f' % (s_, dp_['bottom'][k_], fl_)); dp_['bottom'][k_] = round(fl_, 3)
     for fk_, runs_ in se_.fin_bases(SW_, A).items():   # fin bases from the fin map: only ever widened (a short base cut the fin's front off)
         cand_ = [(n_, r_) for n_ in (fk_, fk_ + '2') if A['fins'].get(n_) and A['fins'][n_].get('baseStartPctSL') is not None for r_ in runs_]
         if not cand_: continue
