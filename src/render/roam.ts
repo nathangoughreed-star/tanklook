@@ -116,7 +116,7 @@ export class Roam {
       m.updateMatrix(); m.updateMatrixWorld(true);
       const sh = m.userData.shadow as THREE.Object3D | undefined; // the contact shadow follows along the floor
       if (sh) sh.visible = (p.dig ?? 0) < 1.5; // no shadow from a fish that is under the sand
-      if (sh && h.sp) { sh.position.set(h.sp.x + p.x - h.p.x, h.sp.y, h.sp.z + p.z - h.p.z); sh.rotation.y = p.yaw * D2R; sh.updateMatrixWorld(true); }
+      if (sh && h.sp) { (sh.userData.fit as ((x: number, y: number, z: number, yaw: number) => void) | undefined)?.(p.x, p.y, p.z, p.yaw); sh.updateMatrixWorld(true); }
       this.moved.add(m);
     }
   }
@@ -124,7 +124,7 @@ export class Roam {
     for (const m of this.moved) {
       const h = this.homes.get(m); if (!h) continue;
       m.position.copy(h.p); m.quaternion.copy(h.q); m.userData.calm = 1; m.userData.breath = 0; m.userData.bend = 0; m.userData.und = 0; m.userData.curl = 0; m.userData.ss = 0; m.userData.dip = 0; m.userData.fold = 0; if (m.userData.fanned) { fanPecs(m, 0, 1, 0, 0); m.userData.fanned = false; } m.updateMatrix(); m.updateMatrixWorld(true);
-      const sh = m.userData.shadow as THREE.Object3D | undefined; if (sh) sh.visible = true; if (sh && h.sp) { sh.position.copy(h.sp); sh.updateMatrixWorld(true); }
+      const sh = m.userData.shadow as THREE.Object3D | undefined; if (sh) sh.visible = true; if (sh && h.sp) { const ft = sh.userData.fit as ((x: number, y: number, z: number, yaw: number) => void) | undefined; if (ft) ft(h.p.x, h.p.y, h.p.z, sh.rotation.y / D2R); else sh.position.copy(h.sp); sh.updateMatrixWorld(true); }
     }
     this.moved.clear();
   }
