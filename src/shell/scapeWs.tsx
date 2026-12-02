@@ -7,7 +7,7 @@ import type { Store } from '../scene/store';
 import type { Viewer } from '../render/viewer';
 import { drawSubstrate, drawBlendTile, type PresetSubstrate } from '../art/placeholder';
 import { groundVolume } from '../scene/setupsheet';
-import { ideasLabel } from './logic/discover';
+import { ideasLabel } from './logic/discoverLite';
 import { BLEND_PRESETS } from '../scene/blend';
 import type { SubOpt, SubTypeView } from './logic/workspace';
 import { substrateView, terrainView, brushView, placedView, setSubstrateType, setBlendPreset, setPriceLb, setRough, slopePreset, setLitterLeaf, setLitterDensity, shuffleLitter, setCorner, addPiece, LEAVES } from './logic/scape';
