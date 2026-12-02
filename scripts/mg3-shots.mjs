@@ -40,8 +40,9 @@ if (DO_ST) {
   await s('Page.navigate', { url: URL_ + (process.env.MG2_SCENE ?? '?scene=mouth1&mouthmode=hold') + (process.env.MG2_Q ?? '') }); await ready();
   const VIEWS = (process.env.MG2_VIEWS ? JSON.parse(process.env.MG2_VIEWS) : [['side', 0, 3, 7], ['three-quarter', 38, 3, 7], ['front', 80, 3, 7], ['below', 25, -12, 6]]);
   const STATES = process.env.MG3_STATES ? JSON.parse(process.env.MG3_STATES) : process.env.MG2_Q ? [['closed', 0.001, 0, 0, 0]] : [['closed', 0.001, 0, 0, 0], ['breathing', 0.14, 0.3, 0, 0.25], ['strike', 0.9, 0.35, 0.8, 0.9], ['threat', 0.45, 0.95, 0.1, 0.4]];
+  await setup(38, 3, 7); await sleep(2500); // MG5: a throwaway warm-up view; the first view drawn after a load came out empty (side blank, 3/4 fine) before the fish was drawn at its new pose
   for (const [vn, az, el, zoom] of VIEWS) {
-    await setup(az, el, zoom);
+    await setup(az, el, zoom); await sleep(1500);
     for (const [sn, g, o, p, t] of STATES) {
       await ev(`__mouthSet(${g >= 0}); __mouthHold(${Math.max(g, 0)}, ${o}, ${p}, ${t}); 1`); await sleep(sn === 'closed' ? 4000 : 600);
       let [x, y] = await headAt(), w = +(process.env.MG3_W ?? 420), h = +(process.env.MG3_H ?? 320); if (process.env.MG3_FULL) { x = 0; y = 0; w = 1280; h = 800; } // MG3_FULL=1: the whole view (normal viewing distance)

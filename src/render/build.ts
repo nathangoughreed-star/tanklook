@@ -65,6 +65,7 @@ import { isShrimp3D } from './shrimp3d';
 import { isSpider } from './spider3d';
 import { isSnake, settleSnake, snakeBody, snakeContacts, type LimbPath } from './snake3d';
 import { isTarantula } from './tarantula3d';
+import { MOUTH as MOUTH_ANAT, pack as packMouth } from '../data/mouthAnatomy';
 import { sagShell, snailBody } from './snail3d';
 import type { BgScene } from '../art/bgscenes';
 import { type BgGradient, sceneTexture, blendTexture, lecaTexture, meshTexture, cardMaterial, pictureTexture, fishBodyTexture, fishTexture, finOpacityTexture, gradientTexture, personTexture, substrateFieldTexture, substrateFineTexture, substrateTexture } from './textures';
@@ -1889,6 +1890,8 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
         home: { x: m.position.x, y: m.position.y, z: m.position.z, yaw: e.y * R2D, pitch: e.z * R2D, roll: e.x * R2D } }, world: { S, T, rise } };
       m.userData.restY = sp.rest; // R240: the belly's depth below the body centre, body lengths (swim.ts swimContact)
       hookCalm(m); // the tail beat is set per fish while it hovers or digs (render/swim.ts)
+      { const mo = Object.values(MOUTH_ANAT).find(x => x.art === sp.art); if (mo) { // MG5: a fish with mouth anatomy gets its packed anatomy (userData.moA) and, lazily, the lining meshes; the pose fields are userData.gape / oper / protr / throat (render/mouth.ts)
+        m.userData.moA = packMouth(mo); void import('./mouthParts').then(r => { const g = m.children.find(c => (c as THREE.Group).isGroup) as THREE.Group | undefined; if (g && g.children[0]) r.addMouthParts(g, mo, g.children[0] as THREE.Mesh); }); } }
     }
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);
     else if (clinger && rests) settleOnHard(m, { S, T, rise }, w, sp.rest * w - 1); // GZ1: a clinger placed on hardscape: snout belly point onto the exact surface (once the exact shapes have loaded)
