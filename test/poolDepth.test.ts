@@ -13,7 +13,7 @@ const poolOf = (tank: string) => poolDepthMm(catalogueSizes(false).find(c => c.m
 describe('pool depth for fully aquatic fish (R200, approved)', () => {
   it('the need is 1.5 x body height (tl x aspect); land and semi-aquatic animals have none', () => {
     expect(POOL_BODY_HEIGHTS).toBe(1.5);
-    expect(minPoolDepthMm(getSpecies('neon')!)).toBeCloseTo(1.5 * 38 * 0.407, 1);
+    expect(minPoolDepthMm(getSpecies('neon')!)).toBeCloseTo(1.5 * 38 * getSpecies('neon')!.aspect, 1); // R267: a live species is sized with its build-B look from the first frame (was the old plan's 0.407);
     expect(minPoolDepthMm(getSpecies('firenewt')!)).toBe(0);
     expect(minPoolDepthMm(getSpecies('dartfrog')!)).toBe(0);
   });

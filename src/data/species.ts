@@ -108,9 +108,9 @@ const isReviewLook = (r: RawSpecies) => Object.keys(r).every(k => BARE.has(k));
 const dogfood = typeof location !== 'undefined' && new URLSearchParams(location.search).has('photoart');
 const ALL: Species[] = RAW.map(resolve);
 /** The species offered anywhere in the app (build-B review looks only with ?photoart). */
-// R267: built but unapproved build-B fish (fishLive.json `hold`) stay out of the app until Nathan approves them: delete the id from `hold` (and add it to `live`).
-const HELD = new Set<string>(dogfood ? [] : fishLive.hold);
-export const SPECIES: Species[] = ALL.filter((s, i) => (dogfood || !isReviewLook(RAW[i])) && !HELD.has(s.id));
+// R267: built but unapproved build-B fish (fishLive.json `hold`) stay in SPECIES (every data table and engine keeps a row for them) but are left out of every
+// picker / list through src/scope.ts speciesInScope until Nathan approves them: delete the id from `hold` (and add it to `live`).
+export const SPECIES: Species[] = ALL.filter((_s, i) => dogfood || !isReviewLook(RAW[i]));
 /** The model-only rows left out of SPECIES (the review page lists them). */
 export const REVIEW_LOOKS: Species[] = ALL.filter((_s, i) => isReviewLook(RAW[i]));
 const byId = new Map(ALL.map(s => [s.id, s]));

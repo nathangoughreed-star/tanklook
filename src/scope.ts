@@ -3,7 +3,10 @@
 // file (world choice, species / plant / style / gear / tank lists, Discover's pool, the Animal checks card, headline wording).
 // Flip DEFAULT_SCOPE to 'all' (or open the page with ?scope=all) to restore every option. Vitest runs with 'all' so the engine tests are unchanged;
 // test/aq1scope.test.ts switches to 'aquarium' with setScope(). Keep this file free of imports so any layer can use it.
+import fishLive from './data/fishLive.json';
 export type Scope = 'aquarium' | 'all';
+/** R267: built, unapproved build-B fish (fishLive.json `hold`): left out of every list through speciesInScope (?photoart shows them). */
+const HELD = new Set<string>(typeof location !== 'undefined' && new URLSearchParams(location.search).has('photoart') ? [] : fishLive.hold);
 export const DEFAULT_SCOPE: Scope = 'aquarium';
 
 function initial(): Scope {
@@ -26,9 +29,9 @@ export const PAUSED_NOTE = 'Terrariums are paused for now; this tank is shown as
 /** Animal categories (data/species.ts) that belong to an aquarium. */
 const AQUARIUM_CATS: ReadonlySet<string> = new Set(['fw-fish', 'fw-invert', 'sw-fish', 'sw-invert']);
 /** Fully aquatic amphibians (African dwarf frog, axolotl: habitat 'water') are aquarium animals and stay; every other amphibian, reptile and land invertebrate is hidden. */
-export const speciesInScope = (sp: { cat: string; habitat?: string }): boolean => !aquariumOnly() || AQUARIUM_CATS.has(sp.cat) || (sp.cat === 'amphibian' && sp.habitat === 'water');
+export const speciesInScope = (sp: { cat: string; habitat?: string; id?: string }): boolean => !aquariumOnly() || (!(sp.id && HELD.has(sp.id)) && (AQUARIUM_CATS.has(sp.cat) || (sp.cat === 'amphibian' && sp.habitat === 'water')));
 /** Filter a species list to the scope (a no-op in 'all'). */
-export const scopeSpecies = <T extends { cat: string; habitat?: string }>(l: readonly T[]): T[] => aquariumOnly() ? l.filter(speciesInScope) : [...l];
+export const scopeSpecies = <T extends { cat: string; habitat?: string; id?: string }>(l: readonly T[]): T[] => l.filter(speciesInScope);
 
 /** World ids (brief.ts World) offered in this scope. */
 export const worldInScope = (w: string): boolean => !aquariumOnly() || w === 'aquarium';

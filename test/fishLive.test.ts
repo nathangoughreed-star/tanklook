@@ -62,8 +62,11 @@ describe('there are no pre-build-B fish models (R267)', () => {
       if (base === 'legacy') expect(PLANS[r.art], `${r.id}: legacy base plan`).toBeTruthy();
     }
   });
-  it('the two unapproved build-B fish are held out of the app, and are not live', async () => {
+  it('held (unapproved) build-B fish are not live and are left out of every list (scopeSpecies), though SPECIES keeps their rows', async () => {
     const { SPECIES } = await import('../src/data/species');
-    for (const id of fishLive.hold) { expect(live[id], id).toBeUndefined(); expect(SPECIES.some(s => s.id === id), id).toBe(false); }
+    const { scopeSpecies, setScope } = await import('../src/scope');
+    setScope('aquarium');
+    for (const id of fishLive.hold) { expect(live[id], id).toBeUndefined(); expect(SPECIES.some(s => s.id === id), id).toBe(true); expect(scopeSpecies(SPECIES).some(s => s.id === id), id).toBe(false); }
+    setScope('all');
   });
 });
