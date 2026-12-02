@@ -1,0 +1,29 @@
+[
+ {
+  "gpuOff": 10.508,
+  "gpuOn": 10.191,
+  "gpuDelta": -0.026,
+  "cpuOff": 2.5,
+  "cpuOn": 2.6,
+  "cpuDelta": 0.1,
+  "timer": true
+ },
+ {
+  "gpuOff": 9.158,
+  "gpuOn": 9.463,
+  "gpuDelta": 0.246,
+  "cpuOff": 3.15,
+  "cpuOn": 3.35,
+  "cpuDelta": 0.2,
+  "timer": true
+ },
+ {
+  "gpuOff": 9.703,
+  "gpuOn": 9.856,
+  "gpuDelta": 0.113,
+  "cpuOff": 2.7,
+  "cpuOn": 2.7,
+  "cpuDelta": 0,
+  "timer": true
+ }
+]

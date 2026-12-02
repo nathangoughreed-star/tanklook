@@ -10,11 +10,18 @@ type Kind = 'nerite' | 'mystery' | 'ramshorn' | 'trumpet' | 'turbo' | 'trochus';
 export interface SnailSpec { kind: Kind; shell: [string, string, string]; foot: [string, string]; mark: string }
 
 export const SNAILS: Record<string, SnailSpec> = {
-  nerite: { kind: 'nerite', shell: ['#4a4a22', '#8a8a3a', '#a8a050'], foot: ['#8a8070', '#c8bfae'], mark: '#1e1c14' },
-  mystery: { kind: 'mystery', shell: ['#8a6420', '#c89a3a', '#e0bc68'], foot: ['#5a5650', '#9a948a'], mark: '#6a4818' },
+  // IV1 2026-12-01, snails rebuilt from photos (research/invert-model-method.md, 'Snail rebuild'). Zebra nerite: glossy egg-dome,
+  // many thin black stripes on bright gold, pale grey-cream foot. Commons: 'Zebra Nerite Snail (Neritina natalensis sp. zebra).jpg',
+  // 'Zebra Nerite Snail 1.jpg', 'Neritina natalensis.jpg' (gold ~#c89a2c, black ~#16120a)
+  nerite: { kind: 'nerite', shell: ['#3a2c10', '#c0902a', '#e0b845'], foot: ['#8a8478', '#cfc8b8'], mark: '#120e08' },
+  // golden mystery: bright butter-gold shell with fine growth lines, cream-tan body. Commons: 'Pomacea bridgesii MdE 1.jpg',
+  // 'Caracol de aquário tropical.jpg', 'GoldeneAS.jpg' (shell ~#e2b83a, body ~#e8d5a0)
+  mystery: { kind: 'mystery', shell: ['#a8781c', '#dcae34', '#f0d060'], foot: ['#b8a47a', '#ebdcb0'], mark: '#9a6c18' },
   // red ramshorn: a translucent red-brown shell over a brighter red body
-  ramshorn: { kind: 'ramshorn', shell: ['#4a1a14', '#7a2e22', '#985040'], foot: ['#b02e2a', '#e0605a'], mark: '#3a120e' },
-  trumpet: { kind: 'trumpet', shell: ['#5a4a38', '#8a7a62', '#b0a080'], foot: ['#6a6258', '#a09888'], mark: '#4a2a1a' },
+  // glossy orange-brown shell over a bright red body. Commons: 'Planorbella duryi 01.jpg', '... 04.jpg', '... - Posthornschnecke.jpg'
+  ramshorn: { kind: 'ramshorn', shell: ['#6a2a10', '#b8581c', '#e08a3c'], foot: ['#c0382a', '#ec6a50'], mark: '#7a3010' },
+  // Commons: 'Melanoides tuberculata (I2021) 0315 (40797377851).jpg' (cream-orange, red-brown dashes), 'Melanoides tuberculata ... upper view - iNaturalist.org.jpg' (tan-grey, dark flecks)
+  trumpet: { kind: 'trumpet', shell: ['#8a6a44', '#c0a070', '#e2cc98'], foot: ['#7a7468', '#b4ac9c'], mark: '#7a3a1c' },
   // Mexican turbo (marine): a turban shell, olive-brown mottled with paler spiral ridges
   turbo: { kind: 'turbo', shell: ['#4a4a32', '#76704c', '#9a9068'], foot: ['#5a5048', '#8a8070'], mark: '#c8c0a0' },
   // banded trochus (Trochus histrio / maculatus), build C pilot 2026-11-28 (research/invert-model-method.md): colours
@@ -50,14 +57,14 @@ export const SNAIL_META: Record<Kind, { side: number; glass: number }> = {
 // aperture plane misses the whorl take their cut from the rows either side instead of a clamp (see rawShell)
 export interface Shell3D { turns: number; grow: number; drop: number; ap: [number, number]; axis: [number, number, number]; size: number; tall: number; at: number; foot: number; tent: number; mark: 'axial' | 'spiral' | 'growth' | 'spots' | 'flames'; open?: [number, number, number]; tilt?: number; incl?: number; lip?: number; footEnd?: number; footW?: number; footH?: number; head?: number; ph?: number; seam?: boolean; fillCut?: boolean;
   /** build C: section squareness, outer-face lean, beaded cords, coil samples, texture width, flames per turn (research/invert-model-method.md) */
-  sq?: number; shear?: number; cords?: { n: number; beads: number; h: number }; nth?: number; texW?: number; flames?: number }
+  stripes?: number; stripeW?: number; sq?: number; shear?: number; cords?: { n: number; beads: number; h: number }; nth?: number; texW?: number; flames?: number }
 export const SHELL3D: Record<Kind, Shell3D> = {
-  nerite: { turns: 1.8, grow: 10, drop: 0.2, ap: [0.95, 0.95], incl: 15, open: [0.05, -1, 0], lip: 0.03, axis: [-0.3, 0.35, 0.9], size: 0.8, tall: 0.42, at: 0.46, foot: 0.2, footEnd: 0.95, footW: 0.76, footH: 0.13, head: 0.085, ph: 48, seam: false, fillCut: true, tent: 0.085, mark: 'axial' },
-  mystery: { turns: 4, grow: 3, drop: 1.5, ap: [0.7, 1.05], incl: 30, axis: [-0.55, 0.8, 0.25], size: 0.66, tall: 0.78, at: 0.42, foot: 0.02, footW: 0.3, footH: 0.15, tent: 0.1, mark: 'spiral' },
+  nerite: { turns: 1.7, grow: 12, drop: 0.2, ap: [1.0, 0.8], incl: 15, open: [0.05, -1, 0], lip: 0.03, axis: [-0.6, 0.3, 0.6], size: 0.78, tall: 0.5, at: 0.46, foot: 0.3, footEnd: 0.96, footW: 0.5, footH: 0.11, head: 0.075, ph: 48, seam: false, fillCut: true, tent: 0.07, mark: 'axial', stripes: 64, stripeW: 0.4 },
+  mystery: { turns: 3.6, grow: 3.6, drop: 1.25, ap: [0.82, 1.0], incl: 30, open: [0.5, -1, 0], axis: [-0.7, 0.8, 0.15], size: 0.64, tall: 0.78, at: 0.4, foot: 0.04, footEnd: 0.97, footW: 0.42, footH: 0.2, head: 0.09, tent: 0.17, mark: 'growth' },
   // a planorbid: a flat disc of slowly widening round whorls carried upright over the back of a short, plump foot (the
   // shell overhangs behind it), aperture down and forward onto the foot, long thin tentacles
-  ramshorn: { turns: 4, grow: 1.9, drop: 0, ap: [0.52, 0.52], incl: 0, open: [0.55, -0.85, 0], lip: 0.04, axis: [0, 0, -1], size: 0.64, tall: 0.7, at: 0.36, foot: 0.24, footEnd: 0.9, footW: 0.36, footH: 0.2, tent: 0.09, mark: 'growth' },
-  trumpet: { turns: 9, grow: 1.32, drop: 7, ap: [0.45, 1.5], incl: 65, open: [0.75, -0.65, 0], axis: [-0.95, 0.2, 0], size: 0.72, tall: 0.3, at: 0.5, foot: 0.45, footEnd: 0.93, footW: 0.2, footH: 0.1, tent: 0.07, mark: 'spots' },
+  ramshorn: { turns: 3.6, grow: 1.85, drop: 0, ap: [0.5, 0.72], incl: 0, open: [-0.45, -0.9, 0], lip: 0.04, axis: [0, 0, 1], size: 0.62, tall: 0.7, at: 0.36, foot: 0.26, footEnd: 0.92, footW: 0.3, footH: 0.15, head: 0.07, tent: 0.15, mark: 'growth' },
+  trumpet: { turns: 7.5, grow: 1.4, drop: 4.6, ap: [0.5, 1.1], incl: 35, open: [0.75, -0.65, 0], axis: [-0.95, 0.25, 0], size: 0.72, tall: 0.3, at: 0.5, foot: 0.45, footEnd: 0.93, footW: 0.2, footH: 0.1, tent: 0.07, mark: 'spots', stripes: 0 },
   // banded trochus, measured (Commons photos, scripts/invert-lab): height / width 0.84-0.98, apical angle 58-65 deg, a
   // flat base, about 8 flat-sided whorls with 4-5 beaded spiral cords each, aperture low and oblique onto the foot
   trochus: { turns: 7, grow: 1.42, drop: 2.4, ap: [0.34, 0.36], sq: 4, shear: 0.6, cords: { n: 14, beads: 22, h: 0.12 }, nth: 640, ph: 64, texW: 4096, flames: 6, incl: 70, open: [0.2, -1, 0], lip: 0.04, axis: [-0.15, 1, 0.1], size: 0.62, tall: 0.62, at: 0.44, foot: 0.04, footW: 0.32, footH: 0.14, seam: false, tent: 0.11, mark: 'flames' },

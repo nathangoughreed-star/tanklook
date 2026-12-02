@@ -16,6 +16,10 @@ Nathan prefers in-chat reviews over review.html (2026-11-26).
    - Plus the swim / fin-beat GIF and the translucency shot when PIPELINE steps 10-11 apply.
 2. Send all images in ONE message with SendUserFile, grouped per fish, with the question in the same message:
    approve / fix (list) / hold, per fish. Label each image with the species and look id.
-3. Record each verdict: `python -I scripts/fish-review-log.py ...` and PIPELINE step 15's sheet log. Every correction
+3. **A "fix" or "hold" verdict never ends in a report (2026-12-02: the bumblebee goby fix sat unstarted after FR1 reported it).**
+   The same turn Nathan answers: write the verdict to `research/requests.md` as a row (fish, look id, his exact words, source
+   sheet path), SendMessage the coordinator with it, and the coordinator starts the fix lane in that same turn. A review lane
+   that cannot do this says "NOT STARTED, needs an owner" as the first line of its report. Approvals go to the coordinator too.
+   Record each verdict: `python -I scripts/fish-review-log.py ...` and PIPELINE step 15's sheet log. Every correction
    becomes a method row in `research/fish-model-sheet-method.md` (same commit as the fix).
 4. Approved fish go live through PIPELINE step 14 and the `gb-ship` skill. Say merged vs live separately.

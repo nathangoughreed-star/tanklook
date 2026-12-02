@@ -1,0 +1,56 @@
+{
+ "pandacory": {
+  "meanBLs": 0.61,
+  "peakBLs": 17.2,
+  "hover": 0.532,
+  "cruise": 0.333,
+  "burst": 0.134,
+  "hoverFanShare": 0.03,
+  "startledPerFishMin": 0.1
+ },
+ "kribensis": {
+  "meanBLs": 0.48,
+  "peakBLs": 4.6,
+  "hover": 0.57,
+  "cruise": 0.363,
+  "burst": 0.067,
+  "hoverFanShare": 0.96,
+  "startledPerFishMin": 0
+ },
+ "kuhli": {
+  "meanBLs": 0.15,
+  "peakBLs": 2.4,
+  "hover": 0.835,
+  "cruise": 0.164,
+  "burst": 0.001,
+  "hoverFanShare": 0,
+  "startledPerFishMin": 0
+ },
+ "peacockgudgeon": {
+  "meanBLs": 0.5,
+  "peakBLs": 9.4,
+  "hover": 0.741,
+  "cruise": 0.16,
+  "burst": 0.098,
+  "hoverFanShare": 0.99,
+  "startledPerFishMin": 0
+ },
+ "betta": {
+  "meanBLs": 0.3,
+  "peakBLs": 4.7,
+  "hover": 0.736,
+  "cruise": 0.225,
+  "burst": 0.039,
+  "hoverFanShare": 0.98,
+  "startledPerFishMin": 0
+ },
+ "angel": {
+  "meanBLs": 0.31,
+  "peakBLs": 3.4,
+  "hover": 0.64,
+  "cruise": 0.332,
+  "burst": 0.028,
+  "hoverFanShare": 0.97,
+  "startledPerFishMin": 0
+ }
+}
