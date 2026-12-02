@@ -696,7 +696,9 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
   const layer = (k: 'hard' | 'plant', draw: () => void) => {
     if (k === 'hard' && keepHard) return;
     const stop = DS[k], n0 = out.length; const sd = k === 'plant' ? S.layout.plantSeed ?? S.layout.seed : S.layout.seed; r = stream(k === 'hard' ? 1 : 2, sd); q = stream(k === 'hard' ? 11 : 12, sd);
-    dens = stopDens(stop, spec[k]); classic = designed && stop === 2; draw();
+    dens = stopDens(stop, spec[k]); classic = designed && stop === 2;
+    if (k === 'plant' && id === 'malawi' && stop <= 0) return; // V34: a Malawi rock tank at plant density 0 or below is plant-free; Sparse (above 0) keeps its few anubias and ferns
+    draw();
     if (k === 'hard' && dens > 1 && !classic && id !== 'iwagumi' && id !== 'dutch' && shapeOf(T) === 'rect') fillFloor(n0);
     if (stop < 0) { // below Sparse: keep the first pieces the layer placed (the main ones come first), one at the least
       const mine = out.slice(n0).filter(it => layerOf(it) === k), keep = new Set(mine.slice(0, Math.max(1, Math.round(mine.length * keepShare(stop)))));
