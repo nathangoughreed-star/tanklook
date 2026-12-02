@@ -87,7 +87,7 @@ export function stoneGeos(round: number, speckle: boolean, detail: number, spher
     const g0 = new THREE.IcosahedronGeometry(0.5, dt); g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
     const g = mergeVertices(g0), p = g.attributes.position, lump = irr * (0.5 * (1 - round) + 0.22) + 0.015 * (1 - an);
     const bumps = Array.from({ length: 3 }, () => new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize()), ph = r() * 9;
-    const sy = 1 - irr * (0.3 + r() * 0.4), sz = 1 - irr * (0.1 + r() * 0.35); // flat (y) and narrow (z) against its length
+    const sy = 1 - irr * (0.12 + 0.7 * r() ** 1.6), sz = 1 - irr * (0.05 + 0.5 * r() ** 1.6); // SB2: mostly fairly round, the odd flat or long one // flat (y) and narrow (z) against its length
     const planes = Array.from({ length: 6 + Math.floor(r() * 4) }, () => ({ n: new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), d: 0.2 + r() * 0.17 })); // deep cuts: big flat faces
     const v = new THREE.Vector3(), col: number[] = [];
     for (let i = 0; i < p.count; i++) {
@@ -102,9 +102,12 @@ export function stoneGeos(round: number, speckle: boolean, detail: number, spher
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
     const smooth = g.toNonIndexed(), flat = smooth.clone(); flat.computeVertexNormals();
     const ns = smooth.attributes.normal, nf = flat.attributes.normal, pp = smooth.attributes.position, uv = new Float32Array(pp.count * 2), w = Math.min(1, Math.max(0, (an - 0.25) / 0.45)); // facets shade flat only once really angular (a 20-face grain shaded flat reads as a die)
-    const a = new THREE.Vector3(), b = new THREE.Vector3(), ofs = [r(), r(), r(), r()];
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), rv = new THREE.Vector3(), ofs = [r(), r(), r(), r()];
     for (let i = 0; i < pp.count; i++) {
-      a.fromBufferAttribute(ns, i); b.fromBufferAttribute(nf, i); a.lerp(b, w).normalize(); ns.setXYZ(i, a.x, a.y, a.z);
+      a.fromBufferAttribute(ns, i); b.fromBufferAttribute(nf, i); a.lerp(b, w).normalize();
+      // SB2: a round grain shades like a rounded one: its normals lean toward the ellipsoid's (position over radii squared), not the 20 flat-ish faces'
+      if (w < 1) { rv.set(pp.getX(i), pp.getY(i) / (sy * sy), pp.getZ(i) / (sz * sz)).normalize(); a.lerp(rv, 0.7 * (1 - w)).normalize(); }
+      ns.setXYZ(i, a.x, a.y, a.z);
       // box projection by the face's own normal (its three corners share it)
       const f = i - (i % 3); b.fromBufferAttribute(nf, f);
       const ax = Math.abs(b.x), ay = Math.abs(b.y), az = Math.abs(b.z), x = pp.getX(i), y = pp.getY(i), z = pp.getZ(i);
@@ -186,20 +189,20 @@ function glassGeo(g: THREE.BufferGeometry) {
   let b = glassGeos.get(g); if (b) return b;
   b = g.clone(); const n = b.attributes.normal, c = b.attributes.color;
   for (let i = 0; i < n.count; i++) {
-    const k = 0.42 + 0.45 * Math.max(0, n.getY(i)) + 0.28 * Math.abs(n.getZ(i)) - 0.12 * Math.max(0, -n.getY(i));
+    const k = 0.55 + 0.38 * Math.max(0, n.getY(i)) + 0.28 * Math.abs(n.getZ(i)) - 0.12 * Math.max(0, -n.getY(i));
     c.setXYZ(i, c.getX(i) * k, c.getY(i) * k, c.getZ(i) * k);
   }
   b.userData.keep = true; glassGeos.set(g, b); return b;
 }
 const glassMat = (m: THREE.MeshBasicMaterial) => { let g = glassMats.get(m); if (!g) { g = m.clone(); g.userData.keep = true; g.userData.pane = true; delete g.userData.aq; /* clone() copies userData but not onBeforeCompile: a copied aq flag leaves it unlit */ glassMats.set(m, g); } return g; };
-export function grainKinds(g: GrainLook): ScatterKind[] {
+export function grainKinds(g: GrainLook, close = false): ScatterKind[] {
   if (g.shape === 'chip') {
     let mat = grainMat.get('chip');
     if (!mat) { mat = new THREE.MeshBasicMaterial({ vertexColors: true, map: barkFibre() }); mat.userData.keep = true; grainMat.set('chip', mat); }
     return chipGeos().map(geo => ({ geo, mat: mat!, weight: 1, size: g.size, reach: 0.5 }));
   }
   // small grains (gravel, under 8 mm): 20 triangles each, not 80 (18k stones in a 20-gal made it 2-3 ms)
-  const sh = shapeOf(g), geos = stoneGeos(g.round, g.speckle, (g.size[0] + g.size[1]) / 2 < 8 ? 0 : 1, sh.sphere, sh.angular), mat = stoneMat(sh.rough, sh.opacity);
+  const sh = shapeOf(g), geos = stoneGeos(g.round, g.speckle, (g.size[0] + g.size[1]) / 2 < 8 && !close ? 0 : 1, sh.sphere, sh.angular), mat = stoneMat(sh.rough, sh.opacity);
   return geos.map(geo => ({ geo, mat, weight: 1, size: g.size, reach: 0.5 }));
 }
 /**
@@ -242,7 +245,7 @@ export const grainMeshes = (S: TankSetup, T: Tank, ground: GroundAt) => cachedGr
  */
 function packedGrains(S: TankSetup, T: Tank, ground: GroundAt, looks: GrainLook[]): THREE.InstancedMesh[] {
   const r = rng(29 + blendSeed(S)), inBy = insideIn(T), area = footprint(T).area, { L, D } = T;
-  const kinds = looks.map(grainKinds), pals = looks.map(g => g.colors.map(c => new THREE.Color(c).multiplyScalar(0.8)));
+  const kinds = looks.map(g => grainKinds(g)), pals = looks.map(g => g.colors.map(c => new THREE.Color(c).multiplyScalar(0.8)));
   const wy = S.water.on ? waterY(T, S.water.level) : -Infinity;
   const big = Math.max(...looks.map(g => g.size[1])), mean = looks.reduce((a, g) => a + (g.size[0] + g.size[1]) / 2, 0) / looks.length;
   // per placed grain: plan position, centre height, contact radius
@@ -331,7 +334,7 @@ function topGrains(S: TankSetup, T: Tank, ground: GroundAt, g: GrainLook, layer:
  *  the glass (stones long side along it, chips on edge at a slant). Not in a bowl (its glass curves away from the floor). */
 export const glassGrains = (S: TankSetup, T: Tank, groundY: (x: number, d: number) => number) => cachedGrains('glass', S, T, () => grainLooks(S.substrate).flatMap((g, i) => paneGrains(S, T, groundY, g, i)));
 function paneGrains(S: TankSetup, T: Tank, groundY: (x: number, d: number) => number, g: GrainLook, layer: number): THREE.InstancedMesh[] {
-  const kinds = grainKinds(g), r = rng(17 + layer + blendSeed(S)), mean = (g.size[0] + g.size[1]) / 2, chip = g.shape === 'chip';
+  const kinds = grainKinds(g, true), r = rng(17 + layer + blendSeed(S)), mean = (g.size[0] + g.size[1]) / 2, chip = g.shape === 'chip';
   const per: THREE.Matrix4[][] = kinds.map(() => []), tint: THREE.Color[][] = kinds.map(() => []);
   const pal = g.colors.map(c => new THREE.Color(c)), wy = g.wet && S.water.on ? waterY(T, S.water.level) : -Infinity;
   const q = new THREE.Quaternion(), qa = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), ax = new THREE.Vector3();
@@ -371,23 +374,25 @@ function paneGrains(S: TankSetup, T: Tank, groundY: (x: number, d: number) => nu
     const yaw = Math.atan2(-(e.b[1] - e.a[1]), e.b[0] - e.a[0]); // world angle of the pane (z = -depth)
     const avg = (groundY(e.a[0], e.a[1]) + groundY(e.b[0], e.b[1]) + groundY((e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2)) / 3;
     if (solid) { packPane(e, avg); continue; }
-    const n = Math.min(20000, Math.round((FX.ground ? 1.5 : 1.3) * e.len * avg / (mean * mean * (chip ? 0.35 : 0.6))));
-    for (let i = 0; i < n; i++) {
+    const n0 = Math.min(20000, Math.round((FX.ground ? 1.5 : 1.3) * e.len * avg / (mean * mean * (chip ? 0.35 : 0.6))));
+    // SB2: two rows. The first row's gaps showed the dark ground behind the glass (black voids, stones hung in nothing); a second,
+    // thinner row sits one grain deeper and a shade darker, so a gap shows more stones in shadow, as in a real packed bed.
+    for (const back of [true, false]) for (let i = 0, n = Math.round(n0 * (back ? 0.5 : 1)); i < n; i++) {
       const t = r(), size = g.size[0] + r() * (g.size[1] - g.size[0]), ki = Math.floor(r() * kinds.length), c = pal[Math.floor(r() * pal.length)];
       const yy = r(), a = (r() - 0.5) * 0.6, tl = r() - 0.5, k = 0.85 + r() * 0.3;
       const px = e.a[0] + (e.b[0] - e.a[0]) * t, pd = e.a[1] + (e.b[1] - e.a[1]) * t, top = groundY(px, pd);
       // up to the surface, meeting the top layer (the painted surface stops short of the glass: render/build.ts `clipIn`)
       const under = size * (chip ? 0.25 : 0.35);
       if (top < under + size * 0.15) continue;
-      const inset = size * (chip ? 0.2 : 0.36) + 0.4, x = px - e.n[0] * inset, d = pd - e.n[1] * inset;
+      const inset = size * (chip ? 0.2 : 0.36) + 0.4 + (back ? size * 0.8 : 0), x = px - e.n[0] * inset, d = pd - e.n[1] * inset;
       if (inBy(x, d) < inset - 0.5) continue; // a corner: the other pane is too near
       if (g.at && r() >= g.at(px, pd)) continue; // a blend: only on this grain's patches
       // VF3 (fx ground): packed tighter toward the floor and darker there, as gravel pressed against glass looks
-      const y = Math.min(top - under, size * 0.15 + (FX.ground ? yy ** 1.6 : yy) * top);
+      const y = Math.min(top - under * 0.45, size * 0.15 + (FX.ground ? yy ** 1.6 : yy) * top); // SB2: up into the top layer's sunk stones, so no line where the two meet
       qa.setFromAxisAngle(up, yaw + a); ax.set(1, 0, 0).applyQuaternion(qa);
       q.setFromAxisAngle(ax, chip ? Math.PI / 2 * (0.6 + 0.8 * Math.abs(tl)) * Math.sign(tl || 1) : tl * 0.6).multiply(qa);
       per[ki].push(new THREE.Matrix4().compose(new THREE.Vector3(x, y, -d), q, new THREE.Vector3(size, size, size)));
-      tint[ki].push(c.clone().multiplyScalar(k * 1.3 * (y < wy ? 0.55 : 1) * (FX.ground ? 0.7 + 0.3 * Math.min(1, y / (top || 1)) : 1)));
+      tint[ki].push(c.clone().multiplyScalar(k * 1.3 * (back ? 0.78 : 1) * (y < wy ? 0.55 : 1) * (FX.ground ? 0.8 + 0.2 * Math.min(1, y / (top || 1)) : 1)));
     }
   }
   return kinds.flatMap((K, i) => {
