@@ -1,0 +1,12 @@
+/* TV1 (R265): the substrate test dish. Loaded with its lazy chunk (shell/testDish.tsx), not with the shell: the first-tank bundle is at its budget. */
+.dlg.dish { width: min(1060px, 100%); height: min(720px, calc(100dvh - 2 * var(--s3))); grid-template-rows: auto minmax(0, 1fr) auto; }
+.dlg.dish .sec-head { display: flex; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
+.dishbody { display: grid; grid-template-columns: minmax(0, 1fr) 390px; min-height: 0; }
+.dishview { position: relative; min-height: 260px; background: #1d2328; overflow: hidden; }
+.dishview canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.dishview canvas:active { cursor: grabbing; }
+.dishview .dishnote { position: absolute; left: var(--s2); bottom: var(--s2); right: var(--s2); color: #cfd8dc; font-size: var(--fs-sm); text-shadow: 0 1px 2px #000; pointer-events: none; }
+.dishside { overflow: auto; padding: var(--s3); border-left: 1px solid var(--line); }
+.dlg.dish .acts { align-items: center; }
+.dlg.dish .dishstate { margin-right: auto; }
+@media (max-width: 760px) { .dishbody { grid-template-columns: 1fr; grid-template-rows: minmax(240px, 1fr) minmax(0, 1fr); } .dishside { border-left: 0; border-top: 1px solid var(--line); } }

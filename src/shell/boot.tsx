@@ -12,7 +12,7 @@ import { attachLightHover } from '../ui/lightHover';
 import { attachLightContours } from '../ui/lightContours';
 import { attachPointer } from '../interact/pointer';
 import { gearSel } from '../render/gearSel';
-import { loadProfile } from '../ui/demandPanel';
+import { loadProfile } from '../ui/profileNow';
 import { App } from './App';
 import { createFiles } from './files';
 import { startMode } from './logic/files';
@@ -42,6 +42,8 @@ export async function bootShell() {
   landing.welcome = !bh.scene && !isShareHash(location.hash) && !start.message && shouldWelcome(restored, saveError);   // EV1: the doors show, tank view behind them with no panel
   const store = new Store(restored ?? freshScene());   // a first visit opens an empty tank behind the Start sheet (FD's example-behind-the-sheet reverted, Nathan 2026-11-27)
   if (bh.scene === 'bh1') store.replace((await import('../behavior/bh1Scene')).bh1Scene());
+  if (bh.scene === 'fins1') store.replace((await import('../behavior/fins1Scene')).fins1Scene());
+  if (bh.scene === 'mouth1') store.replace((await import('../behavior/mouth1Scene')).mouth1Scene());   // MG2 gate 1
   if (bh.scene === 'gz1') store.replace((await import('../behavior/gz1Scene')).gz1Scene());
   store.subscribe(kind => { if (kind === 'scene') landing.untouched = false; });   // the first edit makes the tank the visitor's: no result card, no silent swap
 
@@ -64,6 +66,8 @@ export async function bootShell() {
   render(<App store={store} viewHost={viewHost} profile={loadProfile} save={save} preview={preview} files={files} viewer={() => viewer} />, root);
 
   viewer = new Viewer(canvas, viewHost, store);
+  if (bh.scene === 'fins1') void import('../behavior/fins1Scene').then(m => m.fins1Controls(viewer!, new URLSearchParams(location.search).get('fins') ?? '111')); // R239: live A/B keys for the fin review tank
+  if (bh.scene === 'mouth1') void import('../behavior/mouth1Scene').then(m => { const q = new URLSearchParams(location.search); m.mouth1Controls(viewer!, q.get('mouthmode') ?? 'mix', [+(q.get('g') ?? 0), +(q.get('o') ?? 0), +(q.get('p') ?? 0), +(q.get('t') ?? 0)]); });   // MG2: scripted channels
   watchLiveArt(store, viewer); // FD: the build-B fish art of this scene loads now, the first build waits for it (src/art/liveFish.ts)
   applyViewPrefs(viewer, viewHost);
   attachPointer(viewer, store, (what, kind, id) => (what === 'gear' && gearSel()?.row === id) || (what === 'fish' && pickable.fish && store.selId === id) || (what === 'items' && pickItems.sec != null && scapeSec(kind ?? 'stone') === pickItems.sec && store.selItem === id), // R116: a press drags only what a click already selected

@@ -23,7 +23,7 @@ describe('gourami pace (R88)', () => {
   });
   it('a gourami cruises well below what it did, and below a tetra/danio of the same size', () => {
     const before = meanSpeed(100, 1), after = meanSpeed(100, swimPace('gourami')), danio = meanSpeed(40, 1);
-    writeFileSync('research/screens/R88/speeds.txt', `R88 gourami swim speed, 100 mm fish, 6 loners, open 36x18 in tank, 250 s sim (in/s)\nbefore (pace 1):  mean ${before.mean.toFixed(2)}  p90 ${before.p90.toFixed(2)}\nafter  (pace ${swimPace('gourami')}): mean ${after.mean.toFixed(2)}  p90 ${after.p90.toFixed(2)}\n40 mm danio (ref):  mean ${danio.mean.toFixed(2)}  p90 ${danio.p90.toFixed(2)}\n`);
+    if (process.env.GEN_SWIMPACE) writeFileSync('research/screens/R88/speeds.txt', `R88 gourami swim speed, 100 mm fish, 6 loners, open 36x18 in tank, 250 s sim (in/s)\nbefore (pace 1):  mean ${before.mean.toFixed(2)}  p90 ${before.p90.toFixed(2)}\nafter  (pace ${swimPace('gourami')}): mean ${after.mean.toFixed(2)}  p90 ${after.p90.toFixed(2)}\n40 mm danio (ref):  mean ${danio.mean.toFixed(2)}  p90 ${danio.p90.toFixed(2)}\n`);
     expect(after.mean).toBeLessThan(before.mean * 0.5);
     expect(after.mean).toBeLessThan(1.6);
     expect(after.p90).toBeLessThan(before.p90 * 0.6);

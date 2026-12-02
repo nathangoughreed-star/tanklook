@@ -69,10 +69,11 @@ export async function loadPhotoFish(only?: ReadonlySet<string>): Promise<Set<str
   if (!job) { job = (async () => {
   try {
     const v = R.ver as string | undefined;
-    const [card, top, front, fin, op, finop] = await Promise.all([load(id, v), load(id + '-top', v), load(id + '-front', v), R.finImg ? load(id + '-fin', v) : Promise.resolve(null),
-      R.opacity ? load(id + '-op', v) : Promise.resolve(null), R.opacity ? load(id + '-finop', v) : Promise.resolve(null)]);   // fin opacity maps (method row 61)
+    const [card, top, front, fin, op, finop, belly] = await Promise.all([load(id, v), load(id + '-top', v), load(id + '-front', v), R.finImg ? load(id + '-fin', v) : Promise.resolve(null),
+      R.opacity ? load(id + '-op', v) : Promise.resolve(null), R.opacity ? load(id + '-finop', v) : Promise.resolve(null), R.bellyImg ? load(id + '-belly', v) : Promise.resolve(null)]);   // fin opacity maps (method row 61)
     const P: any = (PLANS[id] ??= { ...PLANS[R.plan ?? 'oscar'] }), A = J.anatomy, d = A.depthProfile, F: any = A.fins;
     delete P.fins; delete P.finGrid;
+    if (belly) P.bellyImage = belly; else delete P.bellyImage; // belly texture from a generated ventral sheet (scripts/fish-belly.py, method row 85)
     if (R.bodyClear) P.bodyClear = R.bodyClear; else delete P.bodyClear; // see-through body zones from the photo check (scripts/fish-body-class.py; fishgen seeThrough)
     const pedU = 1 - 1 / A.tlOverSl, SLc = 1 - pedU, U = (s: number) => pedU + SLc * (1 - s / 100), Wd = (x: number) => x / 100 * SLc;
     const topPts = d.stations.map((s: number, i: number) => [U(s), -Wd(d.top[i])] as [number, number]), botPts = d.stations.map((s: number, i: number) => [U(s), Wd(d.bottom[i])] as [number, number]);

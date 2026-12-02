@@ -31,6 +31,7 @@ describe('clips', () => {
     const specs: SwimmerSpec[] = S.fish.filter(f => f.species === 'kuhli').map(f => ({ id: f.id, len: 100, zone: 'bottom', band: [0, 0.2], kind: 'kuhli', rad: 5, tall: 5, home: { x: f.x, y: f.y, z: -f.depth, yaw: 0, pitch: 0, roll: 0 } } as SwimmerSpec));
     const sim = makeUndulatorSim(specs, map, 31), prev = new Map<number, { x: number; z: number }>(); let sunk = 0, back = 0;
     for (let t = 0; t < 900; t += 0.1) {
+      if (Math.abs(t % 60 - 20) < 0.05) { const q0 = sim.pose(specs[0].id)!; sim.startle(q0.x + 50, q0.y + 30, q0.z + 60, 3000); } // R246: only a fright buries
       sim.step(0.1);
       for (const s of specs) {
         const p = sim.pose(s.id)!, q = prev.get(s.id); prev.set(s.id, { x: p.x, z: p.z });
@@ -41,12 +42,11 @@ describe('clips', () => {
     }
     expect(sunk).toBeGreaterThan(30); expect(back).toBe(0);
   });
-  it('burying is a rare quirk: about once every 2-3 minutes per fish', () => {
+  it('R246: burying is the escape only: 30 minutes undisturbed, no kuhli goes under the sand', () => {
     const S = bh1Scene().tanks[0], map = buildAffordance(S, S.tank);
     const specs: SwimmerSpec[] = S.fish.filter(f => f.species === 'kuhli').map(f => ({ id: f.id, len: 100, zone: 'bottom', band: [0, 0.2], kind: 'kuhli', rad: 5, tall: 5, home: { x: f.x, y: f.y, z: -f.depth, yaw: 0, pitch: 0, roll: 0 } } as SwimmerSpec));
-    const sim = makeUndulatorSim(specs, map, 12), was = new Map<number, boolean>(); let dives = 0;
-    for (let t = 0; t < 1800; t += 0.1) { sim.step(0.1); for (const s of specs) { const d = (sim.pose(s.id)!.dig ?? 0) > 1.5; if (d && !was.get(s.id)) dives++; was.set(s.id, d); } }
-    const perFish = dives / specs.length; console.log('dives per fish in 30 min', perFish);
-    expect(perFish).toBeGreaterThan(5); expect(perFish).toBeLessThan(18);
+    const sim = makeUndulatorSim(specs, map, 12); let dives = 0;
+    for (let t = 0; t < 1800; t += 0.1) { sim.step(0.1); for (const s of specs) if ((sim.pose(s.id)!.dig ?? 0) > 1.5) dives++; }
+    expect(dives).toBe(0);
   });
 });
