@@ -51,7 +51,7 @@ const pieceU = (it: Item) => { const t = Math.sin((it.seed || 1) * 12.9898 + it.
 export function embedSink(it: Item): number {
   if (!FX.embed || it.lift > 2 || !(it.kind === 'stone' || it.kind === 'wood' || it.kind === 'cave')) return 0;
   const h = itemDims(it)[1], u = pieceU(it);
-  return it.kind === 'stone' ? Math.min(35, Math.max(3, h * (0.05 + 0.1 * u))) : it.kind === 'cave' ? Math.min(25, Math.max(2, h * (0.03 + 0.05 * u))) : Math.min(12, Math.max(2, h * (0.04 + 0.08 * u)));
+  return it.kind === 'stone' ? Math.min(6, Math.max(3, h * (0.05 + 0.1 * u))) /* V16: 35 mm sunk stones showed as black hatch streaks on the sand at the front (scene 09); capped at 6 mm (lane VW, R272) */ : it.kind === 'cave' ? Math.min(25, Math.max(2, h * (0.03 + 0.05 * u))) : Math.min(12, Math.max(2, h * (0.04 + 0.08 * u)));
 }
 
 const hardKind = (it: Item) => it.kind === 'stone' || it.kind === 'wood' || it.kind === 'cave';
