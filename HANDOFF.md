@@ -91,6 +91,59 @@ Gotcha: the dev server reads the build number at start-up; restart it after merg
 - **Audit items NOT started (only on his request):** 1 Habitat load table + nitrogen budget, 2 Cost drawer three builds / Show as Tank B, 5 Constraints fields, 6 Light map shade / dark spots, 7 Preferences size slider / Avoid / exclusions, 11-14 lower (growth line, AR view, filterless gear, delete-all-animals).
 - **Idle lanes (offer to archive only on Nathan's yes):** every lane in the sidebar group TankLook; reuse them for follow-ups (FB1 = fish behaviour, PB1 = plumbing, FS1 = full screen, PL2 = plants card, TK2 = tank screen, SK3 = start/bundles).
 
+## Visual review triage (2026-12-02; Fable answer to prompts/fable-visual-review.md for Coordinator 30; R269)
+Source: research/visual-review-digest-2026-12-02.md (V01-V38). A PROPOSAL: the review authorizes nothing, so each lane still needs Nathan's yes and a requests.md row. Principle: attachment and support first, then shared light and water, then growth; no new asset detail until those read right. Phase Now costs Nathan two looks: one verification sheet (3 claims, real or not) and one V01 before / after sheet.
+
+| # | id | Phase | Why (benefit vs effort, dependency, existing request) |
+|---|---|---|---|
+| 1 | V35 | Now | Saved seed / camera / frame for the 10 scenes makes every later before / after like for like; scenes + JSON exist (R269), so cheap. Widen R269 to include the harness. |
+| 2 | V34 | Now | Verify claim 1 in the Malawi scene JSON; a plant in a plant-free tank is a trust bug for every user; S. Fix in the same lane if real. |
+| 3 | V03 | Now | Verify claim 3 first: re-shoot 09 and 07 from the side and above. R211 is enough if the rocks are seated; widen it (min contact area, no suspended branches) only if the float is real. |
+| 4 | V19 | Now (verify), Next (fix) | Verify claim 2: is the green edge an unlit tint or an emissive strip at night. Edge fix is S and goes to lane VW; meniscus / refraction / reflectivity are Later with V22. |
+| 5 | V01 | Now | Reviewer's top theme, 4 scenes, S-M, visible to a beginner at a glance (plants on shelves in midwater). Not covered by R197 / R198 / R9: new row. |
+| 6 | V02 | Next | After V01, same files. R197 / R198 only snap; widen to conformance to the surface, crown depth, stems leaving the substrate. |
+| 7 | V18 | Next | Depth attenuation is the cheapest "one world" gain (4 scenes, M). R190 names it but is unconfirmed: widen to per-water strength (strong blackwater, barely there in clear) and non-uniform blackwater tint. |
+| 8 | V06 | Next | Largest unrequested gap (5 scenes) but L: ship unit 1 only (lean / height / spacing jitter, broadleaves up whatever the mount angle); hue jitter stays inside vivid. After V02. |
+| 9 | V04 | Next | Coral bases seated on rock; same support theme for marine users; M. New row beside R170; builds on the R211 seat code, so after V03. |
+| 10 | V17 | Next | Rocks settled / part buried and gravel at bases finishes "support"; front cross-section and sand sheet second. New row (R9 / R33 do not cover it). After V03. |
+| 11 | V20 | Next | Night colour coherence; needs ONE answer from Nathan first: is the tang keeping its hue under blue light intended (R196 `aqHueKeep` after the tone map)? No work before that. |
+| 12 | V16 | Next | Black cave mouths and streaks under caves are render artifacts, i.e. bugs; S-M; new row. |
+| 13 | V12 | Next | Already in flight (R213, lane HS): no new lane. Widen R213 by one line: cracks and veins tied to geometry, not drawn on. |
+| 14 | V05 | Next | Kuhlis flat on the surface is R33 / R221 (enough); add pleco contact to R221. S-M, existing fish-behaviour lane. |
+| 15 | V31 | Next | 6 scenes, but partly an artifact of posed stock frames: first check a live sim frame. R154 is enough (BR unit 1 merged); no widening until V38 says so. |
+| 16 | V37 | Next | Make frame time per change a column of the V35 harness (alternate A / B frames, per the perf memory); a rule, not a lane. |
+| 17 | V36 | Next | Minimal only: attachment-point and support / collision overlays plus per-feature toggles, dev-only, no Nathan review. Normals / wireframe / light views Later with V22. |
+| 18 | V21 | Next | Re-shoot the 125 gal in the harness; R193 is enough; act only if the room still outshines the water. |
+| 19 | V08 | Later | One maturity parameter is the spine for V07, V24, V26, V27, V30; check what the GR1-GR3 growth timeline already provides before designing it. Strong "evaluate / learn" fit. |
+| 20 | V07 | Later | Growth states shown, not simulated: hard for a chatbot to match, on-vision if it shows consequences and gives no care advice. L; needs V02, V06, V08. |
+| 21 | V09 | Later | Carpet edges: hero look but one scene; reuses V06's variation code, so after it. |
+| 22 | V23 | Later | Contact shadows under plants: only after bases are gone (V01) and with a frame-time number (V37). Widen R233. |
+| 23 | V14 | Later | Rock families: after R213 lands (same generator); design-heavy, needs photo references per family. |
+| 24 | V13 | Later | Coherent rock habitat: fold into R212 (rock pile, not started) and widen it; after V03 / V17. |
+| 25 | V15 | Later | Porous wood reads as rock: with V14 in the generator; leave the thin blackwater branches alone. |
+| 26 | V22 | Later | One material model is L and risky for the fish-art rule: start with a read-only audit (baked highlights) after V18 / V20 settle the light path. |
+| 27 | V10 | Later | Clipping and fluorescence ONLY (vivid colour stands; muting rejected). R169 is enough at that scope. After V18 / V20, since they change how colours land; show strips with the original. |
+| 28 | V32 | Later | Grazer alignment and resting postures: R92 / R221 / R118 enough; reuses V05's surface contact. |
+| 29 | V29 | Later | Procedural coral families: L, marine only; after V04. New row beside R170 / R236 when scheduled. |
+| 30 | V30 | Later | Coralline as patches: R170 covers value only, widen to patch shape; with V29. |
+| 31 | V24 | Later | Litter: R3 (flat) enough for conformance; aged variety rides on V08. |
+| 32 | V26 | Later | Surface-specific algae: extend the AL / LA algae work under V08; never on by default in a planning view. |
+| 33 | V38 | Later | Commission a video review once V05 / V31 are live; stills cannot judge motion. |
+| 34 | V25 | Park | Fine epiphyte roots: detail on top of attachment; one scene. |
+| 35 | V27 | Park | Glass residue: dirt nobody planning a tank asks for; revisit only as part of V08 "overgrown". |
+| 36 | V11 | Park | Moss: R182 stays parked; the reviewer rates moss a strength overall. |
+| 37 | V28 | Park | Particles: reviewer rates it low; frame-time cost. |
+| 38 | V33 | Reject | Photographic-grade scale reflectivity conflicts with "neither cartoony nor photographic" and the reviewer deprioritises it; any sheen question belongs to V22. |
+
+**Lanes (Now + Next).** Files are named by area; each lane lists exact paths in its brief.
+- **VR0 verify + harness (first, alone, short):** owns scripts/ shot harness, the 10 R269 scene JSONs, research/screens. Order: V35 -> the three claims (V34 Malawi plant, V19 green edges at night, V03 floating rocks: one sheet to Nathan, each marked real / not real) -> V34 fix if real -> V37 frame-time column -> V21 re-shoot -> V36 overlays.
+- **VP plants:** owns plant builders and the mount / seat code from EP1. Order: V01 (Now; starts as soon as VR0 has saved cameras) -> V02 -> V06 unit 1.
+- **VW water / light:** owns water and glass shaders, tone map / post. Order: V18 -> V19 edge fix (only if verified) -> V16 -> V20 (after Nathan's answer on R196).
+- **VH support:** owns hardscape placement / seating, coral seat, substrate mesh; NOT rock surface or material, which stays with lane HS (V12, R213). Order: V03 fix (only if real) -> V04 -> V17. Starts after HS lands its current unit if they share the generator file.
+- **FB fish behaviour (existing lane):** V05 -> V31 check.
+- **Parallel:** VR0 runs with HS only. Then VP + VW + one of VH / FB (VP, VW, VH, FB share no files; three at once).
+- **Build first:** V35 before everything; V01 -> V02 -> V06 -> V09 / V07; V03 verified -> V04, V17, V13; V08 before V07, V24, V26, V27; V18 + V20 before V22 and V10; R213 before V14 / V15; V05 before V32; V31 before V38; V04 before V29 / V30.
+
 ## Lane sections (current)
 
 ## MG3: mouth/jaw/gill system, oscar polish (2026-12-02; lane MG3; request R-mouth; branch mg3-polish, base 789cd986)
@@ -158,6 +211,7 @@ Open items (briefs in prompts/lane-BH3.md): (1) pleco hover watchdog + R262 rest
 - **Unit 2 done on branch hv-honest-verdict (2026-11-26, not merged):** method page public/how-we-calculate.html (generated by scripts/gen-method-page.mjs, test/hvMethodPage.test.ts); per-rule audit src/data/ruleStatus.json + test/hvNoRedAudit.test.ts (judgment-only rules capped at Caution, EXCEPT predation/aggression which stay red and read "(our judgment: no source on file)", KEEP_RED in ui/stockSummary.ts; every affected pair listed in research/hv-pair-severity.md for Nathan to decide); Fix it buttons state their effect (shell/logic/lifeFix.ts); adult vs young size line (R156); Filtration meter with the plant credit tagged our judgment (R153). Not yet audited: the open-top lid rule and the nitrate water-change line (ENGINE.noRedAudited stays false until they are).
 - **Unit 2 item 1 (2026-11-26): `public/how-we-calculate.html`** (URL `./how-we-calculate.html`, linked from the Habitat drawer footer), generated by `node scripts/gen-method-page.mjs` from `research/source-baseline.json` + engine constants; `test/hvMethodPage.test.ts` fails when the file is out of step, the constants drift, or the worked example (10 cardinals 27%, 40 cardinals 73%, AqAdvisor 29%) changes. No "less conservative" claim.
 - Pictures: `research/screens/HV/` (before = origin/main, after = branch); script `scripts/hv-shots.mjs`. Tests: `test/hvLifeSupport.test.ts`.
+- **SX1 (R152, 2026-12-01): "Who fills it?"** under the Room, Floor and Filtration bars in the Habitat drawer (`src/shell/logic/why.ts` `whyOf`, drawn by `Who` in `shell/drawers.tsx`): each species' points of the bar (sum = the bar, from `stockingOf`), size now vs grown, fitted space factor, waste class, the first check line naming it, and the bar at full grown size. Built only when opened (no size cost: first-tank 1321 KB). Not yet: the "where we differ from AqAdvisor" per-species column. Pictures `research/screens/SX1/`; `scripts/sx1-shots.mjs`; `test/sx1Why.test.ts`.
 
 
 ## Older sections
