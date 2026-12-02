@@ -198,6 +198,7 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
   const pourEnd = () => {
     const st = pourS; if (!st) return; pourS = null; cancelAnimationFrame(st.raf);
     store.update(sc => { roundHeights(sc.tanks[st.vi].terrain); }, { coalesce: 'pour-stroke' }); store.seal(); // one undo step per stroke
+    viewer.setLiveGround(false);
   };
   let patchPick: number | null = null; // a plain click on painted ground selects that patch (on release, unless it turned the view)
   const brushAt = (clientX: number, clientY: number) => {
@@ -279,6 +280,7 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
     if (editable && store.pour.on && !e.altKey && hit.dot == null && !hit.pool) {
       const g = groundAt(viewer, store, e.clientX, e.clientY);
       if (g && g.vi === vi) {
+        viewer.setLiveGround(true); // R265 "render after": only the ground is redrawn while the stroke is held; the tank is rebuilt once on release
         store.update(sc => { const S = sc.tanks[vi]; if (!S.terrain.on || S.terrain.cols < POUR_COLS || !S.terrain.h.length) S.terrain = { ...pourGrid(S, S.tank), on: true }; S.substrate.show = true; }, { coalesce: 'pour-stroke' });
         pourS = { vi, x: e.clientX, y: e.clientY, t: performance.now(), raf: 0, shift: e.shiftKey };
         canvas.classList.add('dragging'); pourS.raf = requestAnimationFrame(pourTick); return;
