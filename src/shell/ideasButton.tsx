@@ -1,7 +1,7 @@
 // The shared "Ideas for ..." header button, split out of discover.tsx (lane SZ1, 2026-12-02) so the shell draws it without loading the Discover screen.
 import { render } from 'preact';
 import { useLayoutEffect, useState } from 'preact/hooks';
-import { ideasLabel } from './logic/discover';
+import { ideasLabel } from './logic/discoverLite';
 import type { SectionId } from './logic/sections';
 import { Icon } from './ui';
 

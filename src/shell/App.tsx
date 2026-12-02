@@ -51,7 +51,7 @@ const Maker = lazyC(() => import('./maker'), m => m.Maker);
 import { EquipmentSection } from './equipment';
 import { OPEN_EVENT } from './open';
 import { keepingSelection } from './clickOpen';
-import { scopeOf } from './logic/discover';
+import { scopeOf } from './logic/discoverLite';
 import type { Tab } from '../scene/scope';
 import { CompareButtons, CompareLayer, CompareStrip, CompareDrawer, EditingBar } from './compare';
 
