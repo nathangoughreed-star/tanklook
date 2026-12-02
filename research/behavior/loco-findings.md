@@ -22,3 +22,28 @@ Slip up to 180 deg (tail-first back-off, legitimate peck back-off), head tangent
 1. Get the Howe and Astley 2020 supplement (Nathan's browser); fit turn duration / curvature pulse / head lead for routine giant danio turns.
 2. Re-run the same telemetry on danio with the sim's own pivot allowance (swimSim.ts ~line 758 area) logged: which branch produced the zero-travel spins.
 3. Only then pick what to change (candidates, unproven: travel-coupled turn rate for non-hover fish, a head-led pulse from mid-body, small transient slip).
+
+# Part 2: reference data obtained, pivot branch traced, pulse prototype (2026-12-02, later)
+## Reference files (research/behavior/loco/ref/)
+Downloaded from the OhioLINK dissertation repository (Nathan supplied the URLs): `CH1_GiantDanioData.csv` (150 turns, 55 columns of PER-TURN summary stats, not raw midlines), `CH1SuppVid1_1.mp4` (35 s, 500 fps capture played at 30; a giant danio routine turn with midline and curvature colour map), and the full paper `howe2020.pdf` (kept local, NOT committed: copyright; `howe2020.txt` is its extracted text). Video stills: `ref/frames/vid-sheet.png`. The dissertation code zip / README were not fetched (not needed yet). The CSV labels "sec" on columns that are in ms (pulse duration 124 = 124 ms).
+Voluntary routine turns only (n = 96, six fish, mean 48.6 mm): pulse duration 113 / 150 / 218 ms (p10 / median / p90); heading change 15 / 39 / 80 deg; peak heading rate 292 / 598 / 1080 deg/s; max local curvature 2.0 / 2.9 / 4.6 per BL; max mean curvature 0.73 / 1.18 / 1.85 per BL; pulse origin 0.49 BL (0.36-0.65); width 0.54 BL; wave speed 0.73-6.6 BL/s, median 2.5; speed at turn start median 2.05 BL/s (min 0.35); peak speed 2.9; total centroid direction change / heading change median 0.98, peak centroid rate / peak head rate median 0.61 (the path lags the head). Turns happen at swimming speed, mid-stride; none of these are spins from rest. Table 2 of the paper uses its own subset (N = 31 primary pulses; this CSV has 96 routine rows incl. secondary pulses), so means differ slightly.
+
+## The sim next to the data (danio, same definition: episodes with |yaw rate| > 30 deg/s lasting >= 0.1 s)
+| | sim zebra danio (42 episodes / 120 s) | real giant danio (96 turns) |
+|---|---|---|
+| duration ms p10 / med / p90 | 142 / 390 / 2348 | 113 / 150 / 218 (pulse) |
+| heading change deg | 7 / 20 / 166 | 15 / 39 / 80 |
+| peak yaw rate deg/s | 49 / 92 / 171 (capped near 175) | 292 / 598 / 1080 |
+| mean rate during the episode deg/s | 38 / 62 / 77 | n/a (turn is one short pulse) |
+So the sim rotates about 6 x too slowly at the median and for 2-15 x too long, and its big turns are a constant-rate spin of 60-80 deg/s for 2-3 s, which no real routine turn resembles. Slowing it down further would only make that clearer.
+
+## The pivot branch (src/scene/swimSim.ts about lines 757-770, old sim)
+Heading is slewed toward the wish direction with `maxStep = turn[i] x (1 + 0.5 K) x dt x way` (and x 0.5 while gliding / 1.6 inside a burst for burst-and-coast fish); `turn[i]` = 75 x (40 / len mm)^0.4 deg/s clamped 22-100 (about 69 for a 50 mm danio, +-15 %). `way` (the speed scaling) is 1 for any burst-and-coast fish in MOVE mode (`free`), so a danio turns at the full rate while gliding at 0.01-0.03 BL/s: that is the zero-travel spin (t = 46.9 s in the run). The body is a rigid rod swung about a point PIV ahead of its centre. Nothing in this branch deforms the body; my schoolFlex adds a static turn bend after the fact.
+
+## Prototype (scripts/bh4-pulse-proto.py, not in the app): `research/behavior/loco/proto/pulse-report.md`, `pulse-strip.png`
+Travelling Gaussian curvature bump (origin 0.49 BL, width 0.54 BL, 2.5 BL/s toward the tail, rise to peak at 0.38 of the pulse, 2 ms sampling), amplitude and duration from fits to the CSV, head heading a smoothstep timed to the CSV's peak head rate, centroid path a lagged copy of it (tau 45 ms, gives a peak rate ratio of 0.67 vs the data's 0.61). For a 40 deg turn: pulse about 104 ms above 0.48/BL (data median 150, which includes the slow ends), peak head rate 610 deg/s (598), head-vs-centroid direction gap peaks at 18 deg (the transient slip), tail tangent 64 deg from the head (the video frame at 0:31 shows about 60). Weak: a Gaussian is not the right pulse shape (max local curvature 2.1 vs the data's 2.9); no tail beat before or after; one primary pulse only (the paper separates secondary pulses and composite maneuvers).
+
+## Not done
+- Telemetry of the production sim at 2-5 ms: no sub-frame structure to resolve (its turns are rate-limited slews); the prototype is the thing sampled at 2 ms. The CSV has no raw midlines, so curvature propagation inside a turn is compared only via origin / width / wave speed.
+- There is no giant danio species in `species.json`; the zebra danio stands in (its sim is the same code).
+- Kribensis 992 deg/s and 0.69 BL step jump still untraced.
