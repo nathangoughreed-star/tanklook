@@ -30,3 +30,12 @@ Old: 16 taps per lit pixel. New: 6 blocker taps (early exit to "lit" if none, so
 - Planted tank photos with LED bars and the effect of a broad source on shadow hardness: https://www.tfhmagazine.com/articles/aquarium-basics/replicating-nature-with-aquarium-lighting and https://www.2hraquarist.com/blogs/light-3pillars/light_fixture_spread (spread sources give softer, less aggressive shadows)
 - Aquatic Gardeners Association showcase photos (sand, wood and stones, soft diffuse shadows): https://showcase.aquatic-gardeners.org/2020/show450.html and https://showcase.aquatic-gardeners.org/2023/show439.html
 - Bulk Reef Supply shadow test of 50 lights (point vs bar sources): https://www.bulkreefsupply.com/content/post/brstv-investigates-lighting-shadows-50-reef-tank-lights-tested
+
+## Pass 2 (2026-12-02, live 3844 reproduced with ?scene=bh1&bh via scripts/sd1-live.mjs; pictures in research/screens/SD1/pass2/)
+| Shape | Pass 1 fixed it? | Cause found | Pass 2 |
+|---|---|---|---|
+| (b) detached smear under a gudgeon | NO, still on live (strip-b) | the fish blob was sized and placed ONCE at the fish's home pose; roam.ts then only slid it along x/z at the home's height, so a fish that rose kept a dark blob and a fish over a hump left it buried or floating | fitted every frame to the fish's current height and the ground under it (build.ts `contactShadow` .fit, called from roam.ts): gone past 1.6 body lengths |
+| (c) tiny ellipses under shrimp | n/a | ellipse was 0.95 body length with a falloff that hid half of it | 1.1 body length, width at least 0.22 length: matches the body footprint (strip-c) |
+| (a) big jagged pale polygons on the sand | NOT fixed | not an angelfish shadow. They stay with `?fx=none` (every shadow, caustic, contact, berm and ground pass off), so they are in the sand mesh itself (ground slope shading and its rippled geometry, build.ts ~1105-1150). The berm skin (`fx embed`) adds a second pale hard-edged polygon (strip-a-berm-cause). | cast-shadow minimum penumbra raised from 1.5 to 4 texels so low-poly rock silhouettes stop reading as hard polygons. The sand-mesh polygons need their own lane. Also found: two hard vertical tone steps on the sand at fixed positions (anti-tiling / tile seams), independent of every fx flag. |
+
+Size: first-tank total 1349 KB of 1350 (pass 2 adds nothing measurable). Perf: alternating runs on/off of `fx shadows`, headless, 6 s each, 2 rounds: 16.66/16.65/16.64/16.67 ms per frame, i.e. vsync-capped, so the shadow pass cost is below what this machine shows; not a per-frame A/B.

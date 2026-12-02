@@ -1387,13 +1387,17 @@ const shadowGeo = (() => { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math
  * A soft shadow on the ground under an animal: under the light above, strongest when it rests on the ground and
  * fading as it rises (gone by about two body lengths). Ellipse = body length x a share of its height, turned with it.
  */
-function contactShadow(S: TankSetup, T: Tank, x: number, depth: number, bottom: number, w: number, h: number, yaw: number) {
-  const g = groundHeight(S, T, x, depth), lift = Math.max(0, bottom - g), k = 0.5 * Math.exp(-lift / (0.5 * w));
-  if (k < 0.05 || lift > 1.6 * w) return null;
-  const m = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, opacity: k, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-  const s = 1 + lift / w * 0.9; // a higher fish casts a wider, softer shadow
-  m.scale.set(w * 0.95 * s, 1, Math.max(h * 0.5, w * 0.2) * s); m.rotation.y = yaw * D2R;
-  m.position.set(x, g + 0.5, -depth); m.userData.nolight = true; m.renderOrder = 1;
+function contactShadow(S: TankSetup, T: Tank, x: number, depth: number, bottom: number, w: number, h: number, yaw: number, roams = false) {
+  const m = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  // SD1 pass 2: fitted to where the animal is NOW (roam.ts calls it each frame): on the ground under it (not at its home's height), darker and tighter near the floor, wider and fainter as it rises, gone past 1.6 lengths
+  const fit = (fx: number, fy: number, fz: number, fyaw: number) => {
+    const g = groundHeight(S, T, fx, -fz), lift = Math.max(0, fy - h / 2 - g), k = 0.5 * Math.exp(-lift / (0.5 * w)), s = 1 + lift / w * 0.9;
+    m.visible = k >= 0.05 && lift <= 1.6 * w; (m.material as THREE.MeshBasicMaterial).opacity = k;
+    m.scale.set(w * 1.1 * s, 1, Math.max(h * 0.6, w * 0.22) * s); m.rotation.y = fyaw * D2R; m.position.set(fx, g + 0.5, fz);
+  };
+  fit(x, bottom + h / 2, -depth, yaw);
+  if (!m.visible && !roams) return null;
+  m.userData.nolight = true; m.renderOrder = 1; m.userData.fit = fit;
   return m;
 }
 
@@ -1872,7 +1876,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     else if ((f.surface === 'hardscape' || f.surface === 'under') && crawlPace(sp.id)?.kind === 'shrimp') { m.userData.feeder = { id: f.id }; m.userData.swimmer = true; } // a shrimp perched on rock or wood stays put but keeps picking at it (render/crawl.ts feed)
     register(m, w, h);
     if (f.surface === 'hardscape' || f.surface === 'under') return;
-    const shadow = contactShadow(S, T, p.x, p.depth, y - h / 2, w, h, f.yaw); add(shadow);
+    const shadow = contactShadow(S, T, p.x, p.depth, y - h / 2, w, h, f.yaw, !!swim); add(shadow);
     if (shadow && (swim || cp)) m.userData.shadow = shadow; // follows the animal as it roams
   };
   const fishPart = (f: Fish, key: string) => {
