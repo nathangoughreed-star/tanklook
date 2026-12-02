@@ -157,3 +157,27 @@ describe('continuous, widened density (2026-10-15)', () => {
     expect(parseScene(JSON.parse(JSON.stringify(sc))).scene.tanks[0].layout.dens).toEqual({ hard: -0.37, plant: 5.5, animal: 6 });
   });
 });
+
+describe('plant-free Malawi (lane VP, V34)', () => {
+  it('plant density 0 or below places no plants; above 0 keeps a few', () => {
+    for (const seed of [1, 2, 8, 31]) {
+      for (const p of [-1, 0]) expect(plants(starterItems(setup('malawi', seed, { hard: 4, plant: p, animal: 0 }))).length).toBe(0);
+      expect(plants(starterItems(setup('malawi', seed, { hard: 2, plant: 2, animal: 0 }))).length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('support signature invalidation (lane VP)', () => {
+  it('a substrate or terrain change re-seats tied plants, a no-op does not', async () => {
+    const { keepEpiphytesSeated, seatHook } = await import('../src/scene/items');
+    const old = seatHook.epiphytes; let calls = 0; seatHook.epiphytes = () => { calls++; return 0; };
+    try {
+      const s = setup('driftwood', 1); const t = s as any;
+      t.items = starterItems(s);
+      keepEpiphytesSeated(t); const first = calls;
+      keepEpiphytesSeated(t); expect(calls).toBe(first); // unchanged: not seated again
+      t.substrate.fl += 20; keepEpiphytesSeated(t); expect(calls).toBe(first + 1); // the ground moved under them
+      t.terrain.on = true; t.terrain.h = [1, 2, 3, 4]; keepEpiphytesSeated(t); expect(calls).toBe(first + 2); // terrain too
+    } finally { seatHook.epiphytes = old; }
+  });
+});
