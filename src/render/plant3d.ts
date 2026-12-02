@@ -1192,8 +1192,10 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
     const ext = !rz && P.leaf.wid < 0.1 && !P.leaf.pinnae; // (a fern's frond unrolls whole)
     if (rz) {
       const yaw = (r() - 0.5) * 0.6, dz = Math.sin(yaw) * half;
-      for (let i = 0; i <= 4; i++) { const t = i / 4 * 2 - 1; roots.push(V(t * half * Math.cos(yaw), h * 0.012 + (r() - 0.5) * h * 0.01, t * dz + (r() - 0.5) * half * 0.15)); }
-      extra.push(tube(roots, Math.max(1.5, h * 0.02 * kStalk), P.stalk));
+      // V01 (lane VP): the rhizome is a round stem sunk right into what it grows on, not a 4-sided bar lying on top of it (it read as a rectangular base, worst on wood and in midwater)
+      const rr = Math.max(1.5, h * 0.02 * kStalk);
+      for (let i = 0; i <= 4; i++) { const t = i / 4 * 2 - 1; roots.push(V(t * half * Math.cos(yaw), h * 0.012 + (r() - 0.5) * h * 0.01 - rr * 1.25, t * dz + (r() - 0.5) * half * 0.15)); }
+      extra.push(tube(roots.map(q => V(q.x * 0.3, q.y, q.z * 0.3)), rr, P.stalk, 10, 8)); // (the leaves still fan along the full line; only a short stub of rhizome shows, it was a 40 mm plank on a 4 mm twig)
     }
     // crowns: along a short row (the species' own look), or spread evenly over the clump's circle when it has its own
     // spread (a sunflower spiral, nudged so it does not read as a pattern)
