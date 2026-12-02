@@ -1513,7 +1513,8 @@ const isSolid = (it: Item) => it.kind !== 'plant' && it.kind !== 'coral' && it.k
 
 /** What a coral rests on: the hardscape pieces' poses and the ground's shape (a coral is not part of it). */
 const supportSig = (t: TankSetup) => t.items.filter(it => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial').map(it => [it.id, it.variant, it.seed, it.hs ? JSON.stringify(it.hs) : '', it.x, it.depth, it.size, it.lift, it.pitch ?? 0, it.tilt ?? 0, it.yaw].join()).join('|')
-  + '#' + t.terrain.on + t.terrain.h.reduce((a, v, i) => a + v * (1 + (i % 7)), 0);
+  + '#' + t.terrain.on + t.terrain.h.reduce((a, v, i) => a + v * (1 + (i % 7)), 0)
+  + '#' + [t.substrate.show, t.substrate.fl, t.substrate.fr, t.substrate.bl, t.substrate.br].join(); // VP: the substrate's corners are the ground wherever there is no terrain
 const lastSupport = new WeakMap<TankSetup, string>();
 /**
  * CF1 (2026-11-03): corals rest on rock or ground, never in open water. After an edit that moved, resized or removed a piece
