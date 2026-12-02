@@ -15,10 +15,11 @@ const DBG = typeof location !== 'undefined' ? +(new URLSearchParams(location.sea
 const v4 = () => ({ value: new THREE.Vector4() });
 /** uMoK = channels (gape, oper, protr, throat); uMoA = mouth line (x of the lip front, y there, slope); uMoJ = jaw hinge (x, y), max gape angle (rad), slit softness;
  *  uMoR / uMoH = x of the gill cover's rear edge / front hinge at 4 heights; uMoY = (top y, bottom y, flare lift, slit softness). All in the unit body frame (nose x = +0.5, y up, z across). */
-export const MOUTH_U = { uMoK: v4(), uMoA: v4(), uMoJ: v4(), uMoR: v4(), uMoH: v4(), uMoY: v4() };
+export const MOUTH_U = { uMoK: v4(), uMoA: v4(), uMoJ: v4(), uMoR: { value: new THREE.Matrix4() }, uMoH: { value: new THREE.Matrix4() }, uMoY: v4() };
 
-export const MOUTH_DECL = DBG === -1 ? '' : `uniform vec4 uMoK, uMoA, uMoJ, uMoR, uMoH, uMoY; varying vec3 vMoR, vMoL; varying float vMoV, vMoG;
-float moSm(vec4 a, float f) { f = clamp(f, 0.0, 1.0) * 3.0; int i = int(min(floor(f), 2.0)); float t = f - float(i), p0 = a[max(i - 1, 0)], p1 = a[i], p2 = a[i + 1], p3 = a[min(i + 2, 3)]; // Catmull-Rom through the 4 samples: a curved edge, not a chevron
+export const MOUTH_DECL = DBG === -1 ? '' : `uniform vec4 uMoK, uMoA, uMoJ, uMoY; uniform mat4 uMoR, uMoH; varying vec3 vMoR, vMoL; varying float vMoV, vMoG;
+float moAt(mat4 a, int i) { return a[i / 4][i - 4 * (i / 4)]; }
+float moSm(mat4 a, float f) { f = clamp(f, 0.0, 1.0) * 15.0; int i = int(min(floor(f), 14.0)); float t = f - float(i), p0 = moAt(a, max(i - 1, 0)), p1 = moAt(a, i), p2 = moAt(a, i + 1), p3 = moAt(a, min(i + 2, 15)); // Catmull-Rom through the 16 samples
   return 0.5 * (2.0 * p1 + (p2 - p0) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t * t + (3.0 * p1 - p0 - 3.0 * p2 + p3) * t * t * t); }`;
 
 /** Vertex: the lower jaw swings about its hinge (weight 1 below the mouth line, ahead of the hinge; softness uMoJ.w = about one ring of the loft, so no skin tears), the upper jaw slides
@@ -72,5 +73,5 @@ export function mouthDraw(ud: Record<string, unknown>) {
   const a = ud.moA as Float32Array | undefined, K = MOUTH_U.uMoK.value;
   if (!a || !MOUTH.on) { K.copy(Z); return; }
   K.set((ud.gape as number | undefined) ?? 0, (ud.oper as number | undefined) ?? 0, (ud.protr as number | undefined) ?? 0, (ud.throat as number | undefined) ?? 0);
-  MOUTH_U.uMoA.value.fromArray(a, 0); MOUTH_U.uMoJ.value.fromArray(a, 4); MOUTH_U.uMoR.value.fromArray(a, 8); MOUTH_U.uMoH.value.fromArray(a, 12); MOUTH_U.uMoY.value.fromArray(a, 16);
+  MOUTH_U.uMoA.value.fromArray(a, 0); MOUTH_U.uMoJ.value.fromArray(a, 4); MOUTH_U.uMoY.value.fromArray(a, 8); MOUTH_U.uMoR.value.elements.splice(0, 16, ...a.subarray(12, 28)); MOUTH_U.uMoH.value.elements.splice(0, 16, ...a.subarray(28, 44));
 }
