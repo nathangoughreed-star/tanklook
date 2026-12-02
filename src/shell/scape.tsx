@@ -256,8 +256,38 @@ function GrainShape({ store, i, g, seal }: { store: Store; i: number; g: BlendGr
   );
 }
 
-/** Custom blend (GB1): a bar of the mix in its colours, one compact line per grain (colour dot, kind, share, remove), how mixed, and Shuffle. */
+/** The test dish (TV1, R265), its own lazy chunk: loaded the first time it is opened. */
+type DishMod = typeof import('./testDish');
+let dishMod: Promise<DishMod> | null = null;
+const loadDish = () => (dishMod ??= import('./testDish').catch(e => { dishMod = null; throw e; }));
+
+/**
+ * Custom blend in the Hardscape workspace (TV1, R265; Nathan 2026-12-02: dragging the sliders redrew the whole tank, about 1 s a
+ * tick with 3D gravel). The blend as a bar and one line per grain; the editing happens in the test dish, a small dish of the
+ * blend that redraws as the sliders move, and Apply puts it on the tank.
+ */
 export function Blend({ store }: { store: Store }) {
+  const c = store.tank.substrate.custom, mix = Math.round(c.mix * 100);
+  const [Dish, setDish] = useState<DishMod['TestDishDialog'] | null>(null), [why, setWhy] = useState('');
+  const open = () => { setWhy(''); loadDish().then(m => setDish(() => m.TestDishDialog), () => setWhy('The test dish did not load. Check the connection and try again.')); };
+  return (
+    <div class="blend2">
+      <div class="bhead">
+        <b>Your blend</b>
+        <button type="button" class="btn sm" title="Lay the same blend out afresh: same grains, colors, shares and mix" onClick={() => shuffleBlend(store)}><Icon name="shuffle" />Shuffle</button>
+      </div>
+      <div class="bbar" aria-hidden="true">{c.grains.map(g => <span style={{ flexGrow: Math.max(g.share, 0.001), background: g.color }} />)}</div>
+      <div class="bsum">{c.grains.map(g => <span class="bsumg"><i style={{ background: g.color }} />{GRAINS.find(o => o.id === g.grain)?.label ?? g.grain} {g.share}%</span>)}
+        {c.grains.length > 1 ? <span class="bsumg">{mix}% mixed</span> : null}</div>
+      <button type="button" class="btn primary" data-testdish onClick={open} title="Tweak the blend in a small dish that redraws as you drag, then apply it to the tank">Edit in test dish</button>
+      {why ? <div class="hint">{why}</div> : null}
+      {Dish ? <Dish store={store} onClose={() => setDish(null)} Editor={BlendEditor} /> : null}
+    </div>
+  );
+}
+
+/** Custom blend editor (GB1), shown in the test dish on a draft: a bar of the mix in its colours, one compact line per grain (colour dot, kind, share, remove), how mixed, and Shuffle. */
+export function BlendEditor({ store }: { store: Store }) {
   const c = store.tank.substrate.custom, n = c.grains.length, mix = Math.round(c.mix * 100);
   const seal = () => sealer.store?.seal();
   return (

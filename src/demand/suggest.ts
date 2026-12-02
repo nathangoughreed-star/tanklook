@@ -71,11 +71,9 @@ export const ARCHETYPES = data.archetypes as unknown as Archetype[];
  *  not credited); "I don't care" (credited $0, the setup's own spec assumed adequate); or "I don't know" (not credited: priced as bought, with a
  *  note to check). Credit = the item's set-up price comes off the proposal's set-up cost and so off the budget guardrail. Upkeep and minutes are
  *  unchanged. */
-export type OwnedKey = 'filter' | 'heater' | 'light' | 'skimmer' | 'flow' | 'lid' | 'stand' | 'testkit' | 'dryheat' | 'siphon' | 'net' | 'conditioner' | 'thermometer' | 'bucket';
-/** 'care' = I don't care, 'unknown' = I don't know, anything else = a catalogue product id. */
-export type OwnedPick = string;
-export type OwnedMap = Partial<Record<OwnedKey, OwnedPick>>;
-export const PICK_CARE = 'care', PICK_UNKNOWN = 'unknown';
+export type { OwnedKey, OwnedPick, OwnedMap } from './ownedLabels';
+export { PICK_CARE, PICK_UNKNOWN } from './ownedLabels';
+import { OWNED_LABEL, PICK_CARE, PICK_UNKNOWN, type OwnedKey, type OwnedMap } from './ownedLabels';
 export interface OwnedNote { kind: 'credit' | 'flag' | 'ask'; text: string }
 interface OwnedDef {
   id: OwnedKey; label: string; rows: string[];
@@ -87,31 +85,31 @@ interface OwnedDef {
 const galOf = (S: TankSetup) => volume(S.tank).litres / 3.785;
 const nm = (p: { brand: string; model: string }) => productName(p);
 export const OWNED: readonly OwnedDef[] = [
-  { id: 'filter', label: 'Filter', rows: ['filter'],
+  { id: 'filter', label: OWNED_LABEL.filter, rows: ['filter'],
     products: () => FILTER_PRODUCTS.map(f => ({ id: f.id, label: `${nm(f)} (${f.kind}${f.gph ? `, ${f.gph} gph` : ''})` })),
     check: (b, id) => { const f = filterProduct(id); if (!f || !b.setup.water.on) return {};
       const tech = withUnits(techOf(b.setup), 'filter', [{ kind: f.kind, product: f.id }]), pct = Math.round(stockingOf({ ...b.setup, tech }).filtrationPercent), lim = FILTRATION_LIMIT[b.id];
       return pct > lim ? { flag: `Your ${nm(f)} is too small for this setup (filtration ${pct}%, over ${lim}%): the setup's own filter is priced instead.`, tech } : { tech }; } },
-  { id: 'heater', label: 'Heater', rows: ['heater'],
+  { id: 'heater', label: OWNED_LABEL.heater, rows: ['heater'],
     products: () => HEATER_PRODUCTS.map(h => ({ id: h.id, label: `${nm(h)} (${h.watts} W)` })),
     check: (b, id) => { const h = heaterProduct(id); if (!h || !b.setup.water.on) return {}; const need = heatLoss(b.setup).needW;
       return h.watts < need * 0.95 ? { flag: `Your ${nm(h)} (${h.watts} W) is under the ${Math.round(need)} W this tank needs: the setup's own heater is priced instead.` } : {}; } },
-  { id: 'light', label: 'Light', rows: ['light'],
+  { id: 'light', label: OWNED_LABEL.light, rows: ['light'],
     products: () => LIGHT_PRODUCTS.map(l => ({ id: l.id, label: `${nm(l)} (${l.watts} W)` })),
     check: (b, id) => { const l = lightProduct(id); if (!l) return {};
       if (!lightsFor(b.setup.tank.L).some(x => x.id === l.id)) return { flag: `Your ${nm(l)} fits tanks ${Math.round(l.fitMinMm / 25.4)}-${Math.round(l.fitMaxMm / 25.4)} in long, not this ${Math.round(b.setup.tank.L / 25.4)} in one: the setup's own light is priced instead.` };
       return b.setup.water.salt && l.water === 'fresh' ? { flag: `Your ${nm(l)} is a freshwater light: the setup's own light is priced instead.` } : {}; } },
-  { id: 'skimmer', label: 'Protein skimmer (saltwater)', rows: ['skimmer'],
+  { id: 'skimmer', label: OWNED_LABEL.skimmer, rows: ['skimmer'],
     products: () => SKIMMER_PRODUCTS.map(k => ({ id: k.id, label: `${nm(k)} (rated ${k.ratedGal ?? '?'} gal)` })),
     check: (b, id) => { const k = SKIMMER_PRODUCTS.find(x => x.id === id), suits = k ? skimmerSuitsGal(k) : undefined;
       return k && suits !== undefined && galOf(b.setup) > suits ? { flag: `Your ${nm(k)} suits about ${Math.round(suits)} gal, under this ${Math.round(galOf(b.setup))} gal tank: the setup's own skimmer is priced instead.` } : {}; } },
-  { id: 'flow', label: 'Powerhead / wavemaker', rows: ['flow'],
+  { id: 'flow', label: OWNED_LABEL.flow, rows: ['flow'],
     products: () => PUMP_PRODUCTS.filter(p => p.kind !== 'air').map(p => ({ id: p.id, label: `${nm(p)} (${p.gph ?? '?'} gph)` })),
     check: (b, id) => { const p = pumpProduct(id); return p && pumpRatedFor(p, galOf(b.setup)) === false ? { flag: `Your ${nm(p)} is not rated for this ${Math.round(galOf(b.setup))} gal tank: the setup's own pump is priced instead.` } : {}; } },
-  { id: 'lid', label: 'Lid / hood', rows: ['lid'] }, { id: 'stand', label: 'Stand', rows: ['stand'] }, { id: 'testkit', label: 'Water test kit', rows: ['testkit'] },
-  { id: 'siphon', label: 'Siphon / gravel vacuum', rows: ['siphon'] }, { id: 'net', label: 'Fish net', rows: ['net'] }, { id: 'conditioner', label: 'Dechlorinator', rows: ['startconditioner'] },
-  { id: 'thermometer', label: 'Thermometer', rows: ['thermometer'] }, { id: 'bucket', label: 'Bucket', rows: ['bucket'] },
-  { id: 'dryheat', label: 'Terrarium heat lamp, UVB, thermostat, gauge', rows: ['heatlamp', 'thermostat', 'uvb', 'gauge'] },
+  { id: 'lid', label: OWNED_LABEL.lid, rows: ['lid'] }, { id: 'stand', label: OWNED_LABEL.stand, rows: ['stand'] }, { id: 'testkit', label: OWNED_LABEL.testkit, rows: ['testkit'] },
+  { id: 'siphon', label: OWNED_LABEL.siphon, rows: ['siphon'] }, { id: 'net', label: OWNED_LABEL.net, rows: ['net'] }, { id: 'conditioner', label: OWNED_LABEL.conditioner, rows: ['startconditioner'] },
+  { id: 'thermometer', label: OWNED_LABEL.thermometer, rows: ['thermometer'] }, { id: 'bucket', label: OWNED_LABEL.bucket, rows: ['bucket'] },
+  { id: 'dryheat', label: OWNED_LABEL.dryheat, rows: ['heatlamp', 'thermostat', 'uvb', 'gauge'] },
 ];
 /** What owning each item does to a build: set-up dollars off, the tank's tech when an owned filter goes in, and a note per item. The build's price
  *  carries its deals, so each row's list price is scaled by the build's own price / list-price ratio. Never below zero. */
