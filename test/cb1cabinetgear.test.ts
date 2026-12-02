@@ -10,7 +10,7 @@ import type { TankSetup } from '../src/scene/types';
 
 const setup = (L?: number): TankSetup => {
   const sc = parseScene(JSON.parse(SCENES['planted'])).scene, S = sc.tanks[sc.active];
-  S.stand.show = true; S.stand.style = 'cabinet'; S.water.on = true;
+  S.stand.show = true; S.stand.style = 'cabinet'; S.stand.product = 'af-40b-cabinet'; S.water.on = true; // a closed-door stand: no open shelf (R268 has its own test)
   S.tech = { ...(S.tech ?? {}), rows: { ...(S.tech?.rows ?? {}), filter: 'canister', co2: 'pressurized' } } as TankSetup['tech'];
   if (L) S.tank.L = L;
   return S;

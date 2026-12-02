@@ -26,7 +26,7 @@ export function airPump(f: Frame, u: number, to: THREE.Vector3, bIn: number) {
 
 /** The pump on the floor of the cabinet at x, its airline down the back of the tank and in through a small cut-out in the back panel. */
 function cabinetPump(f: Frame, u: number, to: THREE.Vector3, bIn: number, x: number) {
-  const { kit, t } = f, kick = Math.min(70, f.S.stand.height * 0.12), z = -f.T.D * 0.5, pc = V(x, f.floor + kick + 2 + PUMP_H / 2, z);
+  const { kit, t } = f, kick = Math.min(70, f.S.stand.height * 0.12), z = -f.T.D * 0.5, cg = cabinetGear(f.S), pc = V(x, f.floor + (cg?.up?.pump ? cg.shelfTop! : kick) + 2 + PUMP_H / 2, z); // R268: or on the open shelf
   kit.box('room', pc, 80, PUMP_H, 130, C.charcoal, 14);
   for (const k of [-1, 1]) for (const j of [-1, 1]) kit.box('room', pc.clone().add(V(j * 26, -PUMP_H / 2 - 1, k * 50)), 14, 4, 14, C.black, 4);
   const nip = pc.clone().add(V(0, PUMP_H / 2, -50));

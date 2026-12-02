@@ -3,6 +3,8 @@
 import { glassThickness } from './physics';
 import { TABLE_TOP } from './table';
 import { sumpOf } from './tech';
+import { standOf } from '../data/stands';
+import { shapeOf } from './shape';
 import type { TankSetup } from './types';
 
 /** A cabinet's panel thickness, mm (sides, back, top; the doors stand proud of the carcass, build.ts DOOR_T). */
@@ -12,6 +14,28 @@ const TUBE = 38;
 
 export interface Room { L: number; D: number; H: number }
 type Box = { L: number; D: number; H: number };
+
+/** The open bay of a catalogue cabinet with an open shelf (R268; the same arithmetic as render/standModel.ts cabinet()): its inside faces in tank x (mm), the room
+ *  under the shelf (`lowerH`, above the gear's floor line), the shelf's top above the floor (`shelfTop`) and the room over it (`upperH`). The closed half or the doors' side are not
+ *  bays. Undefined for a stand with no open shelf, or one not drawn from its look (not a rectangle's, or the doors open and the generic cabinet drawn). */
+export interface Bay { x0: number; x1: number; lowerH: number; shelfTop: number; upperH: number; kick: number; frame?: boolean }
+export function standBay(S: TankSetup): Bay | undefined {
+  if (!S.stand.show || (S.stand.style !== 'cabinet' && S.stand.style !== 'frame')) return undefined;
+  const p = standOf(S), look = p?.look;
+  if (p?.kind === 'frame' && look && shapeOf(S.tank) === 'rect') { // a frame's bottom shelf (solid or mesh): the room under it is the bay; the pieces that stand taller go beside (no second level: the frame's hoses have no back panel to run through)
+    const lv = look.shelfAt?.[0] ?? (look.shelf && look.shelf !== 'none' ? 0.3 : 0), s = look.tubeMm ?? 22, h = S.stand.height; if (!lv || !look.shelf || look.shelf === 'none') return undefined;
+    const W = S.tank.L + 10, low = 10 + h * lv - (look.shelf === 'solid' ? 4 : 2.5); return { x0: S.tank.L / 2 - W / 2 + s, x1: S.tank.L / 2 + W / 2 - s, lowerH: low, shelfTop: low + 8, upperH: 0, kick: 12, frame: true };
+  }
+  if (!p || p.kind !== 'cabinet' || !look || (look.open !== 'half' && look.open !== 'center' && look.open !== 'arch') || shapeOf(S.tank) !== 'rect') return undefined;
+  const h = S.stand.height, L = S.tank.L, W = L + 2 * (look.overhangMm ?? 12), inset = 6;
+  const baseH = look.baseMm ?? ({ feet: 32, poles: 40, block: 70 } as Record<string, number>)[look.base ?? ''] ?? Math.min(70, h * 0.1)
+  const topT = look.topMm ?? Math.min(28, h * 0.06), bodyH = h - baseH - topT, kick = Math.min(70, h * 0.12) + 2;
+  let a: number, b: number;
+  if (look.open === 'half') { const sw = W * (look.halfW ?? 0.4), m = look.halfClosed === 'left' ? -1 : 1; [a, b] = m > 0 ? [-(W / 2 - inset - 18), W / 2 - sw - inset] : [-(W / 2 - sw - inset), W / 2 - inset - 18]; }
+  else { const sideW = look.open === 'arch' ? Math.max(45, W * 0.1) : Math.max(60, W * 0.36), openW = W - 2 * (sideW + inset); [a, b] = [-openW / 2, openW / 2]; }
+  const thick = look.open === 'half' ? 14 : 18, mid = baseH + bodyH * (look.openShelf ?? (look.open === 'arch' ? 0.12 : 0.5));
+  return { x0: L / 2 + a, x1: L / 2 + b, lowerH: mid - thick / 2, shelfTop: mid + thick / 2, upperH: h - topT - (mid + thick / 2), kick };
+}
 
 /** Inside the stand (mm): a cabinet less its panels and kick plate, a frame less its tubes, under a table top and apron between
  *  its legs. Undefined when no stand is shown: the tank sits on the floor and a sump stands beside it. */
@@ -25,6 +49,7 @@ export function standInside(S: TankSetup): Room | undefined {
     const topT = Math.min(TABLE_TOP, h / 4), apronH = Math.min(90, h / 6), leg = Math.min(60, h / 8), inset = Math.min(50, tb.L / 8, tb.D / 8);
     return { L: L - 2 * (inset + leg), D: D - 2 * (inset + leg), H: h - topT - apronH };
   }
+  const bay = standBay(S); if (bay) return { L: bay.x1 - bay.x0, D: D - 2 * STAND_PANEL, H: bay.lowerH - bay.kick }; // R268: only the open bay, under its shelf
   return { L: L - 2 * STAND_PANEL, D: D - 2 * STAND_PANEL, H: h - STAND_PANEL - Math.min(70, h * 0.12) };
 }
 

@@ -193,7 +193,7 @@ export function canister(f: Frame, m: FilterModel, sp: Spot, prod?: FilterProduc
   const r = prod ? prod.bodyMm.w / 2 : 95 * s, ch = prod?.bodyMm.h ?? 380 * s, room = standInside(f.S);
   const cg = cabinetGear(f.S), beside = cg ? cg.canisterBeside : st.show && !!room && (ch + 60 > room.H || 2 * r + 20 > room.L); // does not fit (with the rest of the gear): on the floor next to the stand (the Checks strip says so)
   const cu = f.T.L >= 2 * r + 40 ? clamp(f.T.L * 0.25, r + 20, f.T.L - r - 20) : f.T.L / 2, cb = f.T.D * 0.45;
-  const c0 = beside ? V(f.side === 'left' ? -f.t - r - 90 : f.T.L + f.t + r + 90, f.floor, -f.T.D * 0.3) : cg?.canisterX != null ? V(cg.canisterX, f.floor, f.P(cu, f.floor, cb).z) : f.P(cu, f.floor, cb); // cabinet: the gear row's place (scene/cabinetGear.ts)
+  const c0 = beside ? V(f.side === 'left' ? -f.t - r - 90 : f.T.L + f.t + r + 90, f.floor, -f.T.D * 0.3) : cg?.canisterX != null ? V(cg.canisterX, f.floor + (cg.up?.can ? cg.shelfTop! : 0), f.P(cu, f.floor, cb).z) : f.P(cu, f.floor, cb); // cabinet: the gear row's place (scene/cabinetGear.ts)
   const valve = (k: number) => c0.clone().add(V(k * 12, ch + 40, 0));
   const hy = cutoutY(f); // the cut-outs' centre height in the cabinet's back panel, just under its top (lane CB2) (its outer face = the glass's, behind any backdrop: behind())
   for (const [uu, p, k] of [[uI, intake[0], -1], [uO, out0, 1]] as [number, THREE.Vector3, number][]) {

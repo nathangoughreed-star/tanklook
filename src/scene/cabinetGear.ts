@@ -6,7 +6,7 @@ import { FILTER_MODELS } from '../demand/gear';
 import { filterProduct } from '../data/gearCatalog';
 import { glassThickness } from './physics';
 import { sumpOf, techParts, filterState } from './tech';
-import { standInside, STAND_PANEL } from './standspace';
+import { standInside, standBay, STAND_PANEL, type Bay } from './standspace';
 import type { TankSetup } from './types';
 
 export const CO2_CYL_R = 68, CO2_CYL_H = 430, CAN_GAP = 30, PUMP_W = 80, PUMP_H = 60, UV_W = 70, UV_H = 330; // mm: the cylinder's radius and its tallest body; clear space between pieces
@@ -14,6 +14,8 @@ export const CO2_CYL_R = 68, CO2_CYL_H = 430, CAN_GAP = 30, PUMP_W = 80, PUMP_H 
 export interface CabinetGear {
   /** Centre x (world mm, tank x 0..L) of each piece inside the cabinet; undefined = not in the cabinet (the sump: none; the others: beside it). */
   canisterX?: number; co2X?: number; sumpX?: number; pumpX?: number; uvX?: number;
+  /** R268: in a stand with an open shelf, the pieces standing on the shelf (not the floor) and its top above the floor (mm) */
+  up?: { can?: boolean; co2?: boolean; pump?: boolean; uv?: boolean }; shelfTop?: number;
   canisterBeside: boolean; co2Beside: boolean; pumpBeside: boolean; uvBeside: boolean;
   /** Plain-language flags for the Checks strip. */
   notes: string[];
@@ -40,9 +42,10 @@ const hasCo2 = (S: TankSetup) => techParts(S).some(p => p.gear === 'co2kit' || p
 
 /** The gear's places in a cabinet stand (style 'cabinet'); undefined for no stand or another style, which keep their own layout. */
 export function cabinetGear(S: TankSetup): CabinetGear | undefined {
-  const room = standInside(S); if (!room || S.stand.style !== 'cabinet') return undefined;
+  const room = standInside(S), bay0 = standBay(S); if (!room || (S.stand.style !== 'cabinet' && !bay0?.frame)) return undefined;
   const T = S.tank, t = glassThickness(T, S.render.glass), x0 = -t + STAND_PANEL, notes: string[] = [];
-  const can = canisterBody(S), sump = S.water.on ? sumpOf(S) : undefined, co2 = hasCo2(S);
+  const can = canisterBody(S), sump = S.water.on ? sumpOf(S) : undefined, co2 = hasCo2(S), bay = bay0;
+  if (bay) return bayGear(S, bay, can, sump, co2);
   const canFits = !can || (can.h + 60 <= room.H && 2 * can.r + 20 <= room.L);
   const items: { k: 'can' | 'sump' | 'co2' | 'uv' | 'pump'; w: number }[] = [];
   if (can && canFits) items.push({ k: 'can', w: 2 * can.r });
@@ -66,5 +69,30 @@ export function cabinetGear(S: TankSetup): CabinetGear | undefined {
   if (co2Beside) notes.push('The CO2 cylinder does not fit in the stand with the rest of the gear, so it stands beside the stand.');
   if (uvBeside) notes.push('The UV steriliser does not fit in the stand with the rest of the gear, so it stands beside the stand.');
   if (pumpBeside) notes.push('The air pump does not fit in the stand with the rest of the gear, so it stands beside the stand.');
+  return out;
+}
+
+/** R268: a cabinet with an open shelf (half / center / arch): the gear stands only in the open bay (never the closed half or behind a door), on the floor under the shelf when it
+ *  fits there, else on top of the shelf, else beside the stand (and the Checks strip says so). Each level is its own row, spread over the bay. */
+function bayGear(S: TankSetup, bay: Bay, can: ReturnType<typeof canisterBody>, sump: ReturnType<typeof sumpOf>, co2: boolean): CabinetGear {
+  const notes: string[] = [], bw = bay.x1 - bay.x0, ceil = { lo: bay.lowerH, up: bay.shelfTop + bay.upperH };
+  type K = 'can' | 'sump' | 'co2' | 'uv' | 'pump';
+  const want: { k: K; w: number; h: number; base0: boolean }[] = [];
+  if (can) want.push({ k: 'can', w: 2 * can.r, h: can.h + 60, base0: true });
+  if (hasInlineUv(S, !!sump)) want.push({ k: 'uv', w: UV_W, h: UV_H + 20, base0: false });
+  if (hasPump(S) && !bay.frame) want.push({ k: 'pump', w: PUMP_W, h: PUMP_H + 10, base0: false });
+  if (co2) want.push({ k: 'co2', w: 2 * CO2_CYL_R, h: CO2_CYL_H + 20, base0: true });
+  const rows: Record<'lo' | 'up', { k: K; w: number }[]> = { lo: sump && !bay.frame ? [{ k: 'sump', w: sump.L }] : [], up: [] }, out: CabinetGear = { canisterBeside: false, co2Beside: false, pumpBeside: false, uvBeside: false, notes, up: {}, shelfTop: bay.shelfTop };
+  const FLAG = { can: 'canisterBeside', co2: 'co2Beside', uv: 'uvBeside', pump: 'pumpBeside' } as const, NAME = { can: 'canister filter', co2: 'CO2 cylinder', uv: 'UV steriliser', pump: 'air pump' };
+  const beside = (k: Exclude<K, 'sump'>) => { out[FLAG[k]] = true; notes.push(`The ${NAME[k]} does not fit in the stand's open bay, so it stands beside the stand.`); };
+  const len = (l: { w: number }[]) => l.reduce((a, i) => a + i.w, 0) + CAN_GAP * Math.max(0, l.length - 1);
+  for (const p of want) {
+    const lvl = (['lo', 'up'] as const).find(v => (v === 'up' ? bay.shelfTop + 2 : p.base0 ? 0 : bay.kick) + p.h <= ceil[v] && p.w + 20 <= bw && len([...rows[v], p]) <= bw);
+    if (lvl) { rows[lvl].push(p); if (lvl === 'up') (out.up as Record<string, boolean>)[p.k] = true; } else beside(p.k as Exclude<K, 'sump'>);
+  }
+  for (const lvl of ['lo', 'up'] as const) {
+    const list = rows[lvl], gap = Math.max(0, bw - list.reduce((a, i) => a + i.w, 0)) / (list.length + 1); let x = bay.x0 + gap;
+    for (const i of list) { const c = x + i.w / 2; if (i.k === 'can') out.canisterX = c; else if (i.k === 'sump') out.sumpX = c; else if (i.k === 'co2') out.co2X = c; else if (i.k === 'pump') out.pumpX = c; else out.uvX = c; x += i.w + gap; }
+  }
   return out;
 }

@@ -32,7 +32,7 @@ export function co2(f: Frame, sp: Spot, level: GearPick['co2'], fr: (w: GearWall
   skipBox('clear', 2); // the bubble counter, outside the rim
   kit.rod('room', bc, bc.clone().add(V(0, 6, 0)), 10.5, C.black, { seg: 18 });
   const cg = cabinetGear(f.S), inStand = f.S.stand.show && !cg?.co2Beside; // a cabinet's gear row decides the place (scene/cabinetGear.ts)
-  const cyl = inStand ? V(cg?.co2X ?? bk.P(clamp(bk.T.L * 0.7, 80, bk.T.L - 80), 0, 0).x, f.floor, -f.T.D * 0.5) : V(f.side === 'left' ? -f.t - 110 : f.T.L + f.t + 110, f.floor, -f.T.D + 100);
+  const cyl = inStand ? V(cg?.co2X ?? bk.P(clamp(bk.T.L * 0.7, 80, bk.T.L - 80), 0, 0).x, f.floor + (cg?.up?.co2 ? cg.shelfTop! : 0), -f.T.D * 0.5) : V(f.side === 'left' ? -f.t - 110 : f.T.L + f.t + 110, f.floor, -f.T.D + 100);
   const ch = Math.min(430, (inStand ? f.top - f.floor : 600) - 140);
   kit.rod('room', cyl, cyl.clone().add(V(0, ch - 60, 0)), 68, C.black, { seg: 28 });
   kit.rod('room', cyl.clone().add(V(0, ch - 60, 0)), cyl.clone().add(V(0, ch, 0)), 68, C.black, { seg: 28, r2: 20 });
