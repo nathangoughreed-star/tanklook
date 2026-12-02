@@ -6,7 +6,7 @@ import type { ComponentChildren } from 'preact';
 import type { Store } from '../scene/store';
 import type { Viewer } from '../render/viewer';
 import type { SectionId } from './logic/sections';
-import { ideasLabel } from './logic/discover';
+import { ideasLabel } from './logic/discoverLite';
 import { WS_META, wsSide, enterVisit, revertVisit, visitDirty, tankFraming, type Visit } from './logic/workspace';
 import { Icon } from './ui';
 import { WorkspaceFrame, Tray } from './workspace';
