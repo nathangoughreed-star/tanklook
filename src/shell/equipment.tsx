@@ -7,7 +7,7 @@ import type { ComponentChildren } from 'preact';
 import type { Store } from '../scene/store';
 import { GENERIC } from '../scene/gearOwn';
 import {
-  categoryGroups, groupOfKind, buyTree, returnView, addInline, removeInline, setOutlet, airView, setValve, categoryView, presetLadder, applyPresetEdit, useItem, setOwned, setLock, ownSum, addOwnAny, specOf, isCat, type CatId, type GearRow,
+  categoryGroups, groupOfKind, buyTree, returnView, addInline, removeInline, setOutlet, airView, setValve, bubblerView, setBubblerEnd, categoryView, presetLadder, applyPresetEdit, useItem, setOwned, setLock, ownSum, addOwnAny, specOf, isCat, type CatId, type GearRow,
 } from './logic/equipment';
 import { LightingGroup, LightLayoutGroup } from './lighting';
 import { artOf } from './logic/gearArt';
@@ -216,6 +216,22 @@ function AirValveGroup({ store, cat }: { store: Store; cat: CatId }) {
   );
 }
 
+/** BU1 (R275): the end of the airline: a real stone, disc, wand, curtain or ceramic diffuser, each with its own bubbles. The price is a guess for the type until the owner types the real one. */
+function BubblerGroup({ store }: { store: Store }) {
+  const [open, setOpen] = useState(true), v = bubblerView(store.tank);
+  if (!v) return null;
+  const cur = v.options.find(o => o.id === v.id);
+  return (
+    <Group title="Bubbler end" sum={cur ? cur.label : 'Plain stone'} open={open} onToggle={() => setOpen(!open)}>
+      <div class="row"><span class="lbl">End</span><span class="val"><select aria-label="Bubbler end" data-bubbler value={v.id} onChange={e => store.edit(s => setBubblerEnd(s, (e.target as HTMLSelectElement).value, v.usd))}>
+        <option value="">Plain airstone</option>{v.options.map(o => <option value={o.id}>{o.label}</option>)}</select></span></div>
+      {cur ? <div class="row"><span class="lbl">Price</span><span class="val"><input type="number" min={0} step={0.5} data-bubbler-price placeholder={String(cur.guess)} value={v.usd ?? ''} aria-label="Your price for the bubbler end, dollars"
+        onChange={e => { const t = (e.target as HTMLInputElement).value; store.edit(s => setBubblerEnd(s, cur.id, t === '' ? undefined : Math.max(0, +t))); }} /></span><span class="unit">{v.usd === undefined ? `guess $${cur.guess}` : 'yours'}</span></div> : null}
+      <div class="hint">{cur ? cur.note : 'Pick an end to change how the air bubbles: one column, a ball, a disc of six streams, a sheet along the glass, or a fine mist.'}</div>
+    </Group>
+  );
+}
+
 function KindBody({ store, units, cat }: { store: Store; units: 'in' | 'cm'; cat: CatId }) {
   const [own, setOwn] = useState(true), [bands, setBands] = useState<Record<string, boolean>>({});
   const S = store.tank, v = categoryView(S, cat, units, { showAll: true }), tree = buyTree(S, cat, units), multiType = tree.length > 1;
@@ -231,6 +247,7 @@ function KindBody({ store, units, cat }: { store: Store; units: 'in' | 'cm'; cat
       <Sales store={store} cat={cat} />
       {cat === 'filter' ? <ReturnGroup store={store} /> : null}
       {cat === 'air' || cat === 'filter' ? <AirValveGroup store={store} cat={cat} /> : null}
+      {cat === 'air' ? <BubblerGroup store={store} /> : null}
       <div class="buyhead"><span>Buy</span><span class="sum">{v.buyTotal} · fits this tank, price</span></div>
       {tree.map(t => (
         <div class="type" data-type={t.label}>
