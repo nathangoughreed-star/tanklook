@@ -44,6 +44,7 @@ export async function bootShell() {
   if (bh.scene === 'bh1') store.replace((await import('../behavior/bh1Scene')).bh1Scene());
   if (bh.scene === 'fins1') store.replace((await import('../behavior/fins1Scene')).fins1Scene());
   if (bh.scene === 'mouth1') store.replace((await import('../behavior/mouth1Scene')).mouth1Scene());   // MG2 gate 1
+  if (bh.scene === 'loco1') store.replace((await import('../behavior/loco1Scene')).loco1Scene(new URLSearchParams(location.search).get('fish') ?? 'danio'));   // BH4 locomotion test tank
   if (bh.scene === 'gz1') store.replace((await import('../behavior/gz1Scene')).gz1Scene());
   store.subscribe(kind => { if (kind === 'scene') landing.untouched = false; });   // the first edit makes the tank the visitor's: no result card, no silent swap
 
