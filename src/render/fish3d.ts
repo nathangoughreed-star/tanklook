@@ -860,7 +860,7 @@ void main() {
   p.xyz += n * (${px}) * 2.0 * d / (projectionMatrix[1][1] * uVpH);
   gl_Position = projectionMatrix * viewMatrix * p;
 }`,
-    fragmentShader: `${swim ? MOUTH_DECL : ''}uniform float uPop; uniform vec3 uCol; varying float vCap; void main() { ${swim ? MOUTH_FRAG_CUT : ''}${gated ? 'if (uPop < 0.01) discard; ' : ''}if (vCap > 0.5) discard; gl_FragColor = vec4(uCol, 1.0); }`,
+    fragmentShader: `${swim ? MOUTH_DECL : ''}uniform float uPop; uniform vec3 uCol; varying float vCap; void main() { ${swim ? MOUTH_FRAG_CUT + (MOUTH_FRAG_CUT ? 'if (moE < 0.012) discard; ' : '') : ''}${gated ? 'if (uPop < 0.01) discard; ' : ''}if (vCap > 0.5) discard; gl_FragColor = vec4(uCol, 1.0); }`,
   });
   m.userData.cached = true;
   return m;
