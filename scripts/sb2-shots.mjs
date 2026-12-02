@@ -91,7 +91,8 @@ try {
   await s('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: Number(opt('dsf', '1')), mobile: false });
   await s('Page.navigate', { url: URL0 }); await sleep(7000);
   await ev(`(() => { const b = [...document.querySelectorAll('button,a,[role=button]')].find(e => e.textContent.trim() === 'Just look around'); if (b) b.click(); })()`); await sleep(1500);
-  const SUBS = opt('subs', 'gravel,onyx,clown').split(','), TAG = opt('tag', 'before');
+  const INIT = opt('init', ''), PERF = opt('perf', '0') === '1';
+const SUBS = opt('subs', 'gravel,onyx,clown').split(','), TAG = opt('tag', 'before');
 const CAMS = { cross: { az: 0, el: 1, dist: 420, zoom: 1 }, top: { az: 0, el: 55, dist: 420, zoom: 1 }, tq: { az: 22, el: 22, dist: 420, zoom: 1 }, ...JSON.parse(opt('cams', '{}')) };
 const json0 = JSON.parse(readFileSync(join(SCENES, files[0]), 'utf8'));
 const LOAD2 = `async (json, sub, cam, t) => {
@@ -100,9 +101,30 @@ const LOAD2 = `async (json, sub, cam, t) => {
   viewer.setSway(false); viewer.setSwim(false); store.replace(scene); window.__fx.time(t);
   await new Promise(r => setTimeout(r, 400)); return T.camera;
 }`;
+const PERF_JS = `(async () => {
+  const v = window.__gb.viewer, gl = v.renderer.getContext(), ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+  const raf = () => new Promise(r => requestAnimationFrame(() => r()));
+  const SETS = { P0: ['00'], P1: ['00', '10'], P2: ['01', '10'], P3: ['01', '11'] }, ms = [];
+  v.current.scene.traverse(o => { if (o.userData?.sb2 !== undefined) ms.push(o); });
+  const show = k => { for (const m of ms) m.visible = SETS[k].includes(m.userData.sb2); };
+  const tri = {}, g = {}, c = {}; for (const k in SETS) { g[k] = []; c[k] = []; }
+  const resolve = async qq => { for (let i = 0; i < 300; i++) { if (gl.getQueryParameter(qq, gl.QUERY_RESULT_AVAILABLE)) { const bad = gl.getParameter(ext.GPU_DISJOINT_EXT), ns = gl.getQueryParameter(qq, gl.QUERY_RESULT); gl.deleteQuery(qq); return bad ? null : ns / 1e6; } await raf(); } return null; };
+  for (let i = 0; i < 6; i++) { show('P' + (i % 4)); v.draw(); await raf(); }
+  for (let n = 0; n < 40; n++) for (const k in SETS) {
+    show(k); const info = v.renderer.info; info.autoReset = false; info.reset(); const qq = gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, qq);
+    const t = performance.now(); v.draw(); c[k].push(performance.now() - t); gl.endQuery(ext.TIME_ELAPSED_EXT); info.autoReset = true; tri[k] = info.render.triangles;
+    await raf(); const r = await resolve(qq); if (r != null) g[k].push(r);
+  }
+  const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? +s[s.length >> 1].toFixed(3) : null; };
+  const out = {}; for (const k in SETS) out[k] = { gpuMs: med(g[k]), cpuMs: med(c[k]), tris: tri[k], n: g[k].length };
+  const cnt = {}; for (const m of ms) cnt[m.userData.sb2] = (cnt[m.userData.sb2] || 0) + m.count; out.instances = cnt; return out;
+})()`;
+if (INIT) await ev(INIT);
 await ev(`(${LOAD2})(${JSON.stringify(json0)}, 'gravel', ${JSON.stringify(CAMS.cross)}, ${FRAME_T})`); await ev(FULLSCREEN); await sleep(10000);
 manifest.fx = await ev(`window.__fx.get()`);
+if (PERF) { for (const sub of SUBS) { await ev(`(${LOAD2})(${JSON.stringify(json0)}, ${JSON.stringify(sub)}, ${JSON.stringify(CAMS.cross)}, ${FRAME_T})`); await ev(FULLSCREEN); await sleep(9000); log('PERF', sub, JSON.stringify(await ev(PERF_JS))); } } else
 for (const sub of SUBS) for (const [v, cam] of Object.entries(CAMS)) {
+  if (INIT) await ev(INIT);
   await ev(`(${LOAD2})(${JSON.stringify(json0)}, ${JSON.stringify(sub)}, ${JSON.stringify(cam)}, ${FRAME_T})`); await ev(FULLSCREEN); await sleep(9000); if (PRE) { log("pre", JSON.stringify(await ev(PRE))); await sleep(3000); }
   const { data } = await s('Page.captureScreenshot', { format: 'png' }); const name = `${TAG}-${sub}-${v}.png`;
   writeFileSync(join(OUT, name), Buffer.from(data, 'base64')); manifest.saved.push(name); log('saved', name);
