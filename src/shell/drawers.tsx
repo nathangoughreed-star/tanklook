@@ -2,7 +2,8 @@
 // editing (Set my space, feeding, limits) comes with the sections that own those settings (§3: one home per setting).
 import { useState } from 'preact/hooks';
 import { atPlantingOn, onAtPlanting } from './logic/planting';
-import { openLimit } from './constraints';
+import type { LimitGroup } from './logic/constraints';
+const openLimit = (group: LimitGroup) => openSection('constraints', group);   // was imported from ./constraints, which pulled the whole Constraints screen into the cold chunk (lane SZ1)
 import { openSection } from './open';
 import { DEAL_NOTE, type ApplyPlan } from './logic/deals';
 import { goTargetOf, type FixPlan, type GoTarget } from './logic/noteFixes';

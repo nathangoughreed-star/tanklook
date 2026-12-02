@@ -860,7 +860,7 @@ void main() {
   p.xyz += n * (${px}) * 2.0 * d / (projectionMatrix[1][1] * uVpH);
   gl_Position = projectionMatrix * viewMatrix * p;
 }`,
-    fragmentShader: `${swim ? MOUTH_DECL : ''}uniform float uPop; uniform vec3 uCol; varying float vCap; void main() { ${swim ? MOUTH_FRAG_CUT : ''}${gated ? 'if (uPop < 0.01) discard; ' : ''}if (vCap > 0.5) discard; gl_FragColor = vec4(uCol, 1.0); }`,
+    fragmentShader: `${swim ? MOUTH_DECL : ''}uniform float uPop; uniform vec3 uCol; varying float vCap; void main() { ${swim ? MOUTH_FRAG_CUT + (MOUTH_FRAG_CUT ? 'if (moE < 0.012) discard; ' : '') : ''}${gated ? 'if (uPop < 0.01) discard; ' : ''}if (vCap > 0.5) discard; gl_FragColor = vec4(uCol, 1.0); }`,
   });
   m.userData.cached = true;
   return m;
@@ -921,7 +921,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
   const grp = new THREE.Group(), st = seeThrough(p); grp.scale.setScalar(w);
   const bodyKey = `body:${map.uuid}:${fish3d.fade}:${fish3d.wrap}:${st ? art + aspect : ''}`;
   const bodyMake = (side: THREE.Side) => () => {
-    const t = bledTexture(map, !PROJ_ART[art]?.front), m = new THREE.MeshBasicMaterial({ map: t.map, vertexColors: true }); m.userData.swim = true; if (p.tailBlend) m.alphaToCoverage = true;
+    const t = bledTexture(map, !PROJ_ART[art]?.front), m = new THREE.MeshBasicMaterial({ map: t.map, vertexColors: true }); m.userData.swim = true; if (p.tailBlend || hasMouth(art)) m.alphaToCoverage = true; // MG4: the mouth cut's edge is antialiased by coverage
     const cl = st && clarityMap(art, aspect);
     if (cl) { // see-through by region (lighting.ts aqPatch, userData.clear): both sides drawn, far flank first, so the body reads as a volume
       // true blending, not alpha to coverage (tailBlend fish): coverage has only a few levels, and the mask's gradients came out as hard-edged boxes
