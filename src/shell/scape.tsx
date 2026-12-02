@@ -269,6 +269,8 @@ const loadDish = () => (dishMod ??= import('./testDish').catch(e => { dishMod = 
 export function Blend({ store }: { store: Store }) {
   const c = store.tank.substrate.custom, mix = Math.round(c.mix * 100);
   const [Dish, setDish] = useState<DishMod['TestDishDialog'] | null>(null), [why, setWhy] = useState('');
+  // from the dish: the pour brush on (it pours the substrate now on the tank; Brush and Flow are in its card), brought into view
+  const startPour = () => { pourOn(store, true); window.setTimeout(() => document.querySelector('.pourblock')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60); };
   const open = () => { setWhy(''); loadDish().then(m => setDish(() => m.TestDishDialog), () => setWhy('The test dish did not load. Check the connection and try again.')); };
   return (
     <div class="blend2">
@@ -281,7 +283,7 @@ export function Blend({ store }: { store: Store }) {
         {c.grains.length > 1 ? <span class="bsumg">{mix}% mixed</span> : null}</div>
       <button type="button" class="btn primary" data-testdish onClick={open} title="Tweak the blend in a small dish that redraws as you drag, then apply it to the tank">Edit in test dish</button>
       {why ? <div class="hint">{why}</div> : null}
-      {Dish ? <Dish store={store} onClose={() => setDish(null)} Editor={BlendEditor} /> : null}
+      {Dish ? <Dish store={store} onClose={() => setDish(null)} onPour={startPour} Editor={BlendEditor} /> : null}
     </div>
   );
 }
