@@ -1,6 +1,14 @@
 # HANDOFF archive
 Finished lane and feature sections moved out of HANDOFF.md on 2026-10-16, verbatim, newest first.
 
+## SB2: substrate grain realism (2026-12-02; lane SB2; request R275; DONE, 3 entries queued: ready/gifted-albattani-40f967-5c9ff6f9, -6142c139, -193ec97f)
+Owns `src/render/grains.ts` grain library, colour/material, glass-row cross-section. NOT the substrate mesh or rock seating (VH, V17, R273).
+- Shipped: round grains shade with ellipsoid-leaning normals; shape spread (mostly round, odd flat/long); glass row gets a second thinner back row (one grain deeper, 0.88 tint) plus a one-instance backing strip of the mean grain colour; glass row reaches up into the sunk surface stones (no seam); baked shade floor 0.55; mineral texture (veins, inclusions, mottling; `mineral` 0-1, default 0.4).
+- Measured (20-gal, alternating frames, timer query; harness `scripts/sb2-shots.mjs perf=1 init=window.__SB2={all:1}`): front row 20 faces 12.06 ms; +back row +0.5 ms; front row 80 faces +3.1 ms (+1.03M tris); both 80 +4.6 ms. 80 faces looked identical at normal distance: dropped (default f=0; `window.__SB2.f=1` brings it back). Texture round not timed (same size and shader).
+- Test knob `window.__SB2` {o old shade, f/b detail, r back row, k backing, m mineral, all}; keyed into the grain cache. Strips: research/visual/sb2/ (SB2-strip, SB2-variants-keep, SB2-mineral-keep).
+- Trap: Vite did not serve edits made by Edit/sed/python in this worktree (stale module gave a false A/B twice); restart the dev server after every edit and grep the served module.
+- Open, not pursued: black interstitial gaps still show close up; contact shading (do not darken overall); top-down view unchanged; sand out of scope; top layer still 20 faces and capped at 30,000 grains.
+
 ## Moved from HANDOFF.md on 2026-11-30 (verbatim; every section dated before 2026-11-20)
 
 ## PB2: overflow boxes and sumps as real products (2026-11-17, R100 part b; branch claude/festive-burnell-4953a6)

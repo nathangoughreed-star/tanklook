@@ -22,8 +22,12 @@ export const SNAILS: Record<string, SnailSpec> = {
   ramshorn: { kind: 'ramshorn', shell: ['#6a2a10', '#b8581c', '#e08a3c'], foot: ['#c0382a', '#ec6a50'], mark: '#7a3010' },
   // Commons: 'Melanoides tuberculata (I2021) 0315 (40797377851).jpg' (cream-orange, red-brown dashes), 'Melanoides tuberculata ... upper view - iNaturalist.org.jpg' (tan-grey, dark flecks)
   trumpet: { kind: 'trumpet', shell: ['#8a6a44', '#c0a070', '#e2cc98'], foot: ['#7a7468', '#b4ac9c'], mark: '#7a3a1c' },
-  // Mexican turbo (marine): a turban shell, olive-brown mottled with paler spiral ridges
-  turbo: { kind: 'turbo', shell: ['#4a4a32', '#76704c', '#9a9068'], foot: ['#5a5048', '#8a8070'], mark: '#c8c0a0' },
+  // Mexican turbo snail, Turbo (Marmarostoma) fluctuosus; IV2 2026-12-02, from photos. Written look: heavy shell about 1.2 x as tall
+  // as wide, big rounded body whorl under a short stepped spire (about a third of the height), fine beaded spiral cords all over,
+  // grey-brown to olive-green ground broken by cream-white zigzag flames running down each whorl, cream-white aperture; foot
+  // dark grey-green, mottled. Commons: 'Turbo fluctuosus 01.JPG' (ground ~#7a6a50 with olive ~#7c7c58, flames ~#ece8dc),
+  // 'Wavy Turban Snail - Megastraea undosa (29525889878).jpg' (the sibling hobby species: brown ~#4a2c18, cream ~#f0e8dc).
+  turbo: { kind: 'turbo', shell: ['#2e2418', '#5a4c36', '#7c7254'], foot: ['#3c4038', '#6e7266'], mark: '#e4e0d0' },
   // banded trochus (Trochus histrio / maculatus), build C pilot 2026-11-28 (research/invert-model-method.md): colours
   // sampled from Commons photos Trochus_histrio_01/02 and Trochus_maculatus_01 (cream ground ~#baa089, flames ~#9c685c)
   trochus: { kind: 'trochus', shell: ['#a8987c', '#c4b294', '#dccdb0'], foot: ['#5e5a50', '#9a9484'], mark: '#94524a' },
@@ -68,7 +72,7 @@ export const SHELL3D: Record<Kind, Shell3D> = {
   // banded trochus, measured (Commons photos, scripts/invert-lab): height / width 0.84-0.98, apical angle 58-65 deg, a
   // flat base, about 8 flat-sided whorls with 4-5 beaded spiral cords each, aperture low and oblique onto the foot
   trochus: { turns: 7, grow: 1.42, drop: 2.4, ap: [0.34, 0.36], sq: 4, shear: 0.6, cords: { n: 14, beads: 22, h: 0.12 }, nth: 640, ph: 64, texW: 4096, flames: 6, incl: 70, open: [0.2, -1, 0], lip: 0.04, axis: [-0.15, 1, 0.1], size: 0.62, tall: 0.62, at: 0.44, foot: 0.04, footW: 0.32, footH: 0.14, seam: false, tent: 0.11, mark: 'flames' },
-  turbo: { turns: 5, grow: 2.2, drop: 2.2, ap: [0.66, 1.1], incl: 25, axis: [-0.25, 0.95, 0.15], size: 0.64, tall: 0.8, at: 0.42, foot: 0.02, footW: 0.3, footH: 0.15, tent: 0.08, mark: 'spiral' },
+  turbo: { turns: 4.5, grow: 1.95, drop: 3.0, ap: [0.62, 0.9], incl: 25, axis: [-0.15, 1, 0.1], size: 0.58, tall: 0.82, at: 0.43, foot: 0.02, footW: 0.3, footH: 0.15, tent: 0.08, cords: { n: 12, beads: 26, h: 0.07 }, nth: 640, ph: 64, texW: 4096, flames: 15, mark: 'flames' },
 };
 export const shell3D = (art: string) => ({ ...SHELL3D[SNAILS[art].kind], spec: SNAILS[art] });
 
