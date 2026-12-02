@@ -23,7 +23,7 @@ land() {
   cur=$(git rev-parse "$R/main")
   if [ "$cur" != "$BASE" ] && ! git merge-base --is-ancestor "$cur" "$SHA"; then
     cls=$(git diff --name-only "$BASE" "$cur" | bash scripts/queue-classify.sh)
-    if [ "$cls" = code ]; then echo "STALE: main gained code since the candidate was cut; the group is tested again."; return 2; fi
+    if [ "$cls" = code ] || [ "$cls" = ci ]; then echo "STALE: main gained code since the candidate was cut; the group is tested again."; return 2; fi
     git merge -q --no-edit "$cur" || { git merge --abort; echo "STALE: docs/tooling merge conflicted"; return 2; }
     target=$(git rev-parse HEAD); echo "main moved by $cls only; merged it into the tested candidate"
   fi
@@ -33,20 +33,28 @@ land() {
   echo "LANDED ${group[*]} as $(git rev-parse --short "$target"), build $(git rev-list --count "$target")"
 }
 
+metric() { { state_get metrics.log; echo "$(date -u +%FT%TZ) run=${GITHUB_RUN_ID:-local} result=$1 entries=${#group[@]} wall_s=$(( $(date +%s) - ${PLAN_START:-$(date +%s)} ))"; } > "$TMPD/metrics.log"; state_put metrics.log "$TMPD/metrics.log" || true; }
+
 case "$RESULT" in
   green)
     land; rc=$?
     if [ $rc -eq 0 ]; then
       newq true
-      # shard timings and retried tests go to the state branch (retries are an exception log, not silent)
+      # state: which commits passed the full gate (deploy.yml refuses to skip its tests for any other sha), run metrics,
+      # shard timings, and retried tests (retries are an exception log, not silent)
+      { state_get landed.log; echo "$LANDED $SHA $(date +%s) ${GITHUB_RUN_ID:-local}"; } > "$TMPD/landed.log"
+      now=$(date +%s); oldest=$now
+      for e in "${group[@]}"; do t=$(git log -1 --format=%ct "$R/$e" 2>/dev/null || echo "$now"); [ "$t" -lt "$oldest" ] && oldest=$t; done
+      { state_get metrics.log; echo "$(date -u +%FT%TZ) run=${GITHUB_RUN_ID:-local} result=green entries=${#group[@]} landed=$(git rev-parse --short "$LANDED") wall_s=$(( now - ${PLAN_START:-$now} )) oldest_entry_age_s=$(( now - oldest )) attempts=${ATTEMPTS:-0}"; } > "$TMPD/metrics.log"
+      extra=("landed.log" "$TMPD/landed.log" "metrics.log" "$TMPD/metrics.log")
       if [ -f "${TIMES_FILE:-/nonexistent}" ]; then
-        extra=("times.json" "$TIMES_FILE")
+        extra+=("times.json" "$TIMES_FILE")
         if [ -s "${RETRIES_FILE:-/nonexistent}" ]; then
           { state_get retries.log; sed "s|^|$(date -u +%F) ${SHA:0:8} |" "$RETRIES_FILE"; } > "$TMPD/retries.log"; extra+=("retries.log" "$TMPD/retries.log")
           echo "WARNING: $(wc -l < "$RETRIES_FILE") test(s) passed only on retry (see the job summary and train/state retries.log)"
         fi
-        state_put "${extra[@]}" || true
       fi
+      state_put "${extra[@]}" || echo "WARNING: could not record landed.log; deploy will run its own tests"
       if [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
         curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
           "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" \
@@ -54,10 +62,12 @@ case "$RESULT" in
       fi
     else newq echo "0 ${group[*]}"; fi ;;
   infra)
+    metric infra
     read -r a _ < <(queue_read | head -1); a=$(( ${a:-0} + 1 ))
     if [ "$a" -lt 3 ]; then newq echo "$a ${group[*]}"; echo "gate did not run; will retry (attempt $a)"; exit 0; fi
     RESULT=red; reason="The gate did not complete 3 times (cancelled or runner lost); treated as red." ;&
   red)
+    metric "red-${#group[@]}"
     if [ ${#group[@]} -eq 1 ]; then
       fail_entry "${group[0]}" "Gate red on its own candidate (typecheck, build, size budget or tests):
 $reason

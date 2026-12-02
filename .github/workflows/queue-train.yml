@@ -4,7 +4,7 @@ name: Merge queue
 # A chat pushes its commit to ready/<name> (scripts/queue.sh in a worktree; scripts/ship.sh in the shared folder).
 #   queue-light.yml   docs and tooling entries: land in about a minute, never wait for this train.
 #   this file         code entries, one batch at a time (group `merge-train`):
-#     plan    pins main, takes the bisect queue's next group or the oldest <= 6 code entries (repo variable TRAIN_BATCH_MAX),
+#     plan    pins main, takes the bisect queue's next group or the oldest <= 6 code/ci entries (repo variable TRAIN_BATCH_MAX),
 #             merges them into ONE candidate, pushes it as train/cand-<run>            (scripts/queue-plan.sh)
 #     build   smoke + `npm run build` (typecheck, bundle, 1350 KB first-tank budget) on the candidate; uploads dist
 #     test    the full vitest suite in 6 time-balanced shards on the candidate (scripts/shard-files.mjs); a test that only
@@ -47,7 +47,9 @@ jobs:
       sha: ${{ steps.p.outputs.sha }}
       base: ${{ steps.p.outputs.base }}
       group: ${{ steps.p.outputs.group }}
-      times: ${{ steps.p.outputs.times }}
+      manifest: ${{ steps.p.outputs.manifest }}
+      class: ${{ steps.p.outputs.class }}
+      plan_start: ${{ steps.p.outputs.plan_start }}
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -86,6 +88,7 @@ jobs:
           cache: npm
       - run: bash scripts/queue-smoke.sh
       - run: npm ci
+      - run: node scripts/vitest-report-selftest.mjs # the JSON report must still show failed-then-passed (retried) tests
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:
@@ -111,20 +114,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Test shard ${{ matrix.shard }} of 6 (time-balanced)
+      - name: Test shard ${{ matrix.shard }} of 6 (from the plan's single manifest)
         env:
-          TIMES_B64: ${{ needs.plan.outputs.times }}
+          MANIFEST_B64: ${{ needs.plan.outputs.manifest }}
         run: |
           mkdir -p out
-          printf '%s' "$TIMES_B64" | base64 -d > out/times.json 2>/dev/null || echo '{}' > out/times.json
-          files=$(node scripts/shard-files.mjs ${{ matrix.shard }} 6 out/times.json) || files=""
-          if [ -n "$files" ]; then
-            # --retry=1 absorbs a load-induced flake once; the report step below makes every retry visible.
-            npx vitest run --retry=1 --reporter=default --reporter=json --outputFile=out/vitest-${{ matrix.shard }}.json $files
-          else
-            echo "::warning::shard-files.mjs failed; using vitest's own --shard"
-            npx vitest run --retry=1 --shard=${{ matrix.shard }}/6 --reporter=default --reporter=json --outputFile=out/vitest-${{ matrix.shard }}.json
-          fi
+          printf '%s' "$MANIFEST_B64" | base64 -d > out/manifest.json
+          files=$(node scripts/shard-files.mjs pick ${{ matrix.shard }} out/manifest.json)   # no fallback: a bad manifest fails the shard loudly
+          # --retry=1 absorbs a load-induced flake once; the report step below makes every retry visible.
+          npx vitest run --retry=1 --reporter=default --reporter=json --outputFile=out/vitest-${{ matrix.shard }}.json $files
       - if: always()
         run: node scripts/vitest-report.mjs out/vitest-${{ matrix.shard }}.json
       - if: always()
@@ -171,7 +169,10 @@ jobs:
           # shard times + retried tests for the state branch (green runs only: a red run's times are partial)
           if [ "$res" = green ] && ls out/vitest-*.json >/dev/null 2>&1; then
             git fetch -q origin train/state:refs/remotes/origin/train/state 2>/dev/null && git show origin/train/state:times.json > out/times.json 2>/dev/null || true
-            node scripts/vitest-report.mjs out/vitest-*.json --retries out/retries.txt --times out/times.json
+            printf '%s' "${{ needs.plan.outputs.manifest }}" | base64 -d > out/manifest.json
+            # completeness: every file of the plan's manifest ran exactly once, else the gate did not really pass
+            node scripts/vitest-report.mjs out/vitest-*.json --retries out/retries.txt --times out/times.json --manifest out/manifest.json || res=infra
+            echo "result=$res" >> "$GITHUB_OUTPUT"
           fi
       - env:
           RESULT: ${{ steps.r.outputs.result }}
@@ -181,6 +182,7 @@ jobs:
           FAIL_LINES: out/fail.txt
           TIMES_FILE: out/times.json
           RETRIES_FILE: out/retries.txt
+          PLAN_START: ${{ needs.plan.outputs.plan_start }}
         run: bash scripts/queue-decide.sh
       - name: Keep the train going while entries or bisect groups wait
         run: |

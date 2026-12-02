@@ -12,7 +12,7 @@ $py -m py_compile scripts/*.py 2>/dev/null && ok "python compiles" || bad "pytho
 $py -c "import json; json.load(open('.claude/settings.json'))" 2>/dev/null && ok "settings.json" || bad "settings.json is not valid JSON"
 [ -f .claude/launch.json ] && { $py -c "import json; json.load(open('.claude/launch.json'))" 2>/dev/null && ok "launch.json" || bad "launch.json is not valid JSON"; }
 
-for f in scripts/live-status.mjs scripts/request-status.mjs scripts/red-hours.mjs scripts/shard-files.mjs scripts/vitest-report.mjs; do
+for f in scripts/live-status.mjs scripts/request-status.mjs scripts/red-hours.mjs scripts/shard-files.mjs scripts/vitest-report.mjs scripts/vitest-report-selftest.mjs; do
   [ -f "$f" ] && { node --check "$f" 2>/dev/null || bad "node syntax: $f"; }
 done; ok "standalone node scripts"
 $py -c "import yaml; yaml.safe_load(open('.github/workflows/queue.yml')); yaml.safe_load(open('.github/workflows/queue-light.yml')); yaml.safe_load(open('.github/workflows/deploy.yml'))" 2>/dev/null && ok "queue.yml parses" \
@@ -23,7 +23,9 @@ W="C:/Users/nreed/Glass Box/.claude/worktrees/smoke"
 guard "$W" "git push origin HEAD:main" | grep -q '"deny"' && ok "guard refuses a push to main" || bad "guard no longer refuses git push origin HEAD:main"
 [ -z "$(guard "$W" "git push -q origin HEAD:refs/heads/ready/smoke")" ] && ok "guard allows ready/ pushes" || bad "guard refuses ready/ pushes"
 [ "$(printf 'src/a.ts\nREADME.md\n' | bash scripts/queue-classify.sh)" = code ] && [ "$(printf 'HANDOFF.md\n' | bash scripts/queue-classify.sh)" = docs ] \
-  && ok "queue-classify" || bad "queue-classify gives wrong classes"
+  && [ "$(printf 'scripts/queue-plan.sh
+' | bash scripts/queue-classify.sh)" = ci ] && [ "$(printf 'scripts/foo.sh
+' | bash scripts/queue-classify.sh)" = tooling ] && ok "queue-classify" || bad "queue-classify gives wrong classes"
 printf '{"session_id":"smoke","transcript_path":"","cwd":"x","prompt":"hi"}' | $py scripts/workflow_guard.py >/dev/null && ok "workflow_guard runs" || bad "workflow_guard crashes"
 
 bash scripts/queue-train-test.sh 2>&1 | grep -q "^PASS" && ok "merge train toy test" || bad "merge train toy test (bash scripts/queue-train-test.sh shows why)"

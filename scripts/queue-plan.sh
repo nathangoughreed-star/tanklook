@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Merge train, step 1 (QU1 2026-12-02): pick the batch and assemble ONE integration candidate on a pinned main.
 #   - Continues the bisect queue on train/state first; otherwise takes the oldest code entries, at most BATCH_MAX (default 6).
-#     Docs and tooling entries belong to the light lane (queue-light.sh) and are never taken here.
+#     Docs and tooling entries belong to the light lane (queue-light.sh); this takes code AND ci entries (the queue's own files).
 #   - Merges them on top of main (pinned as BASE). An entry that conflicts with main fails to failed/<name>; one that only
 #     conflicts with another entry in the batch is left in ready/ for a later batch.
 #   - Pushes the candidate to refs/heads/train/cand-<run> and prints sha, base, group for the workflow jobs
@@ -31,7 +31,7 @@ done < <(queue_read)
 if [ ${#group[@]} -eq 0 ]; then
   while read -r e; do
     [ ${#group[@]} -ge "$BATCH_MAX" ] && break
-    [ "$(entry_class "$e")" = code ] && group+=("$e")
+    c=$(entry_class "$e"); { [ "$c" = code ] || [ "$c" = ci ]; } && group+=("$e")
   done < <(git for-each-ref --sort=committerdate --format='%(refname:strip=3)' "refs/remotes/$R/ready/")
 fi
 [ ${#group[@]} -eq 0 ] && { echo "plan: no code entries waiting"; exit 0; }
@@ -57,8 +57,15 @@ fi
 sha=$(git rev-parse HEAD)
 git push -q -f "$R" "$sha:refs/heads/train/cand-$RUN_ID" || { echo "plan: could not publish the candidate"; exit 1; }
 echo "plan: ${#merged[@]} entries on $(git rev-parse --short "$BASE"): ${merged[*]}  (candidate $(git rev-parse --short "$sha"))"
-out times "$(state_get times.json | base64 | tr -d '
-')"   # every shard job gets the same timings, so shards partition the suite exactly
-out has_work true; out sha "$sha"; out base "$BASE"; out group "${merged[*]}"
-out has_code "$([ "$(git diff --name-only "$BASE" HEAD | bash scripts/queue-classify.sh)" = code ] && echo true || echo false)"
+cls=$(git diff --name-only "$BASE" HEAD | bash scripts/queue-classify.sh)
+# ONE partition of the suite, made here from the candidate's own test files and passed to every shard job. No shard ever
+# derives its own list (and none falls back to vitest's --shard), so the shards cannot overlap or leave a file out.
+if [ "$cls" = code ]; then
+  state_get times.json > "$TMPD/times.json" 2>/dev/null || echo '{}' > "$TMPD/times.json"
+  node scripts/shard-files.mjs manifest 6 "$TMPD/times.json" > "$TMPD/manifest.json" || { echo "plan: manifest failed"; exit 1; }
+  out manifest "$(base64 < "$TMPD/manifest.json" | tr -d '\n')"
+fi
+out has_work true; out sha "$sha"; out base "$BASE"; out group "${merged[*]}"; out class "$cls"
+out has_code "$([ "$cls" = code ] && echo true || echo false)"
+out plan_start "$(date +%s)"
 exit 0
