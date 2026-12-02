@@ -1388,10 +1388,10 @@ const shadowGeo = (() => { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math
  * fading as it rises (gone by about two body lengths). Ellipse = body length x a share of its height, turned with it.
  */
 function contactShadow(S: TankSetup, T: Tank, x: number, depth: number, bottom: number, w: number, h: number, yaw: number) {
-  const g = groundHeight(S, T, x, depth), lift = Math.max(0, bottom - g), k = 0.5 * Math.exp(-lift / (0.8 * w));
-  if (k < 0.03) return null;
+  const g = groundHeight(S, T, x, depth), lift = Math.max(0, bottom - g), k = 0.5 * Math.exp(-lift / (0.5 * w));
+  if (k < 0.05 || lift > 1.6 * w) return null;
   const m = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, opacity: k, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-  const s = 1 + lift / w * 0.6; // a higher fish casts a wider, softer shadow
+  const s = 1 + lift / w * 0.9; // a higher fish casts a wider, softer shadow
   m.scale.set(w * 0.95 * s, 1, Math.max(h * 0.5, w * 0.2) * s); m.rotation.y = yaw * D2R;
   m.position.set(x, g + 0.5, -depth); m.userData.nolight = true; m.renderOrder = 1;
   return m;

@@ -5,11 +5,11 @@
 export type CrawlKind = 'shrimp' | 'snail' | 'crab' | 'frog';
 export interface CrawlPace { kind: CrawlKind; inPerSec: number; /** R245: snails are stored in inches per MINUTE (inPerSec is derived), research/behavior/nerite.md */ inPerMin?: number; graze: number; hopPerMin: number; /** frog: mean seconds between breathing trips */ tripS?: number }
 const RAW: Record<string, Omit<CrawlPace, 'inPerSec'> & { inPerSec?: number }> = {
-  cherryshrimp: { kind: 'shrimp', inPerSec: 0.2, graze: 0.88, hopPerMin: 0 },
-  cajundwarf: { kind: 'shrimp', inPerSec: 0.2, graze: 0.88, hopPerMin: 0 },
-  amano: { kind: 'shrimp', inPerSec: 0.25, graze: 0.88, hopPerMin: 0 },
-  cpo: { kind: 'shrimp', inPerSec: 0.18, graze: 0.88, hopPerMin: 0 },
-  cleanershrimp: { kind: 'shrimp', inPerSec: 0.22, graze: 0.88, hopPerMin: 0 },
+  cherryshrimp: { kind: 'shrimp', inPerMin: 5, graze: 0.9, hopPerMin: 0 },
+  cajundwarf: { kind: 'shrimp', inPerMin: 5, graze: 0.9, hopPerMin: 0 },
+  amano: { kind: 'shrimp', inPerMin: 8, graze: 0.9, hopPerMin: 0 },
+  cpo: { kind: 'shrimp', inPerMin: 4, graze: 0.9, hopPerMin: 0 },
+  cleanershrimp: { kind: 'shrimp', inPerMin: 6, graze: 0.9, hopPerMin: 0 },
   rswcrayfish: { kind: 'crab', inPerSec: 0.8, graze: 0.5, hopPerMin: 0 },
   redclaw: { kind: 'crab', inPerSec: 1, graze: 0.5, hopPerMin: 0 },
   thaicrab: { kind: 'crab', inPerSec: 0.9, graze: 0.55, hopPerMin: 0 },

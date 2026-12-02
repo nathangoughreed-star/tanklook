@@ -480,19 +480,19 @@ const FLEX_VERT = `if (uSwim.y > 0.0 && aFin.x > 0.0) {
   float flO = clamp(1.0 - uCalm, 0.0, 1.0) * (1.0 - uFold); // 0 swimming (fins in) .. 1 hovering (fins out, sculling); uFold = 1: kept folded (a kuhli lying on the bed)
   float flP = dot(modelMatrix[3].xz, vec2(0.013, 0.019)) * 6.2832 + aFin.y * 0.6;
   float flRest = mix(-0.08, 0.3, flO);
-  float flBeat = (0.03 + 0.17 * flO) * (0.85 + 0.15 * sin(uSwim.x * 0.5 + flP)) * sin(uSwim.x * 7.5 + flP - aFin.x * 6.0);
+  float flBeat = uFinAmp * (0.03 + 0.17 * flO) * (0.85 + 0.15 * sin(uSwim.x * 0.5 + flP)) * sin(uSwim.x * 7.5 + flP - aFin.x * 6.0);
   transformed += normal * (aFin.y * aFin.x * (flRest + flBeat));
 }
 // R239: pelvic fins (aFin.x < 0 = minus the distance from the root): a small constant out-of-plane flutter, looser hovering; their rest pose is unchanged
 if (uSwim.y > 0.0 && aFin.x < 0.0 && uFnMo > 0.5) {
   float pdD = -aFin.x, pdP = dot(uSwO, vec2(0.0173, 0.0291)) + aFin.y * 0.9;
-  transformed += normal * (pdD * pdD * 0.9 * mix(1.0, 0.5, clamp(uCalm, 0.0, 1.0)) * (sin(uSwim.x * 5.2 + pdP - pdD * 9.0) + 0.5 * sin(uSwim.x * 2.1 + pdP * 1.7)));
+  transformed += normal * (uPelvAmp * mix(0.1, 1.0, smoothstep(0.15, 0.85, uCalm)) * (1.0 - 0.9 * uFinCalm) * pdD * pdD * 0.9 * mix(1.0, 0.5, clamp(uCalm, 0.0, 1.0)) * (sin(uSwim.x * 5.2 + pdP - pdD * 9.0) + 0.5 * sin(uSwim.x * 2.1 + pdP * 1.7)));
 }
 if (uSwim.y > 0.0 && aRig > 0.5) transformed = swimContact(transformed, 1.0); // R240: folds under a perched body (frame: the body's, once merged)`;
 function flexPatch(sh: THREE.WebGLProgramParametersWithUniforms) {
-  Object.assign(sh.uniforms, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold, uFnMo: SWIM.uFnMo, uThrust: SWIM.uThrust, uHeadWhip: SWIM.uHeadWhip, uContact: SWIM.uContact, uContactN: SWIM.uContactN, uRest: SWIM.uRest });
+  Object.assign(sh.uniforms, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold, uFnMo: SWIM.uFnMo, uThrust: SWIM.uThrust, uFinAmp: SWIM.uFinAmp, uFinCalm: SWIM.uFinCalm, uPelvAmp: SWIM.uPelvAmp, uHeadWhip: SWIM.uHeadWhip, uContact: SWIM.uContact, uContactN: SWIM.uContactN, uRest: SWIM.uRest });
   // the fins follow the body's shape too (swim.ts swimRig; R208): their vertices are in the body frame (rigParts), aRig marks them
-  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT, uFnMo;' + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN + ' ' + SWIM_CONTACT_FN)
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT, uFnMo, uFinAmp, uPelvAmp, uFinCalm;' + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN + ' ' + SWIM_CONTACT_FN)
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (uSwim.y > 0.0 && aRig > 0.5) { vec3 flRg = swimRig(0.5 - transformed.x); transformed.z += flRg.x; transformed.y += flRg.y; transformed.x += flRg.z; }\n' + FLEX_VERT);
 }
 
@@ -542,6 +542,8 @@ function finMeshes(art: string, p: Plan, bend: number, edge: EdgeMode, cling = f
     const us = f.pts.map(q => q[0]), vs = f.pts.map(q => q[1]), m = 0.01;
     const box = { u0: Math.min(...us) - m, v0: Math.min(...vs) - m, w: Math.max(...us) - Math.min(...us) + 2 * m, h: Math.max(...vs) - Math.min(...vs) + 2 * m };
     const key = `fin:${art}:${f.kind}`;
+    // a long thin streamer (angelfish pelvic) must not part its two layers by a share of its LENGTH (R261: doubled strands): thickness follows the fin's slenderness
+    const area = Math.abs(f.pts.reduce((a, q, i) => { const r = f.pts[(i + 1) % f.pts.length]; return a + q[0] * r[1] - r[0] * q[1]; }, 0)) / 2, slender = Math.min(1, Math.max(0.12, 3 * area / (Math.max(...f.pts.map(q => Math.hypot(q[0] - f.root[0], q[1] - f.root[1]))) ** 2)));
     // fin length from the root (card widths): the farthest outline point
     const len = Math.max(...f.pts.map(q => Math.hypot(q[0] - f.root[0], q[1] - f.root[1])));
     const mat = cardMaterial(key, pairedFinTexture(art, f, box, edge), edge, THREE.DoubleSide, pairedFinOpacity(art, f, box)); mat.userData.fishCard = true; mat.forceSinglePass = true; // PF1: one draw, not three's back-then-front pair (each flipped material.side + needsUpdate: a program lookup per draw, 2x the calls); a card shows one face at a time // outlined by fish stand out
@@ -551,7 +553,7 @@ function finMeshes(art: string, p: Plan, bend: number, edge: EdgeMode, cling = f
       // flat (plan option, off by default): held out flat like a fish on the glass all the time (hillstream loach)
       const flat = cling || !!(f.kind === 'pelvic' ? p.pelvic?.flat : p.pec?.flat), flex = f.kind === 'pectoral' && !flat, pv = f.kind === 'pelvic' && !flat, gk = `${key}:${side}:${flex ? 1 : pv ? 2 : 0}`;
       let g = geoCache.get(gk);
-      if (!g) { g = finSheet(box, f.root, len, side, flex, len * 0.12, f.kind === 'pectoral' ? 0.22 : 0, pv); g.userData.keep = true; geoCache.set(gk, g); } // pelvics uncupped: swung out about the body axis, a cup lifts their tips into the belly (b8 report 2026-11-25)
+      if (!g) { g = finSheet(box, f.root, len, side, flex, len * 0.12 * slender, f.kind === 'pectoral' ? 0.22 : 0, pv); g.userData.keep = true; geoCache.set(gk, g); } // pelvics uncupped: swung out about the body axis, a cup lifts their tips into the belly (b8 report 2026-11-25)
       const mesh = new THREE.Mesh(g, mat), a = (f.spread ?? (flat ? SPLAY : SPREAD)[f.kind]) * (finRange(art) && !cling ? 0.3 + 0.7 * Math.min(1, Math.max(0, fin)) : 1); // a folded fish holds its paired fins close too
       // root slightly inside the surface so the base never shows a gap
       // fin-map fish (tailBlend, method row 61): the belly can sit above the sheet's root (the depth profile is clamped to the fin map), so the
@@ -1178,7 +1180,7 @@ export function cardFinHeights(art: string, g: THREE.BufferGeometry, w: number) 
     for (let i = 0; i < pos.count; i++) {
       const u = pos.getX(i) / w + 0.5, v = -pos.getY(i) / w;
       if (u <= p.pedU + 0.02) continue;
-      const [t, b] = prof(u); h[i] = Math.max(0, t - v, v - b);
+      const [t, b] = prof(u); h[i] = Math.max(0, t - v, v - b) * smooth(p.pedU + 0.02, p.pedU + 0.18, u); // eased in behind the peduncle (R260: a hard start made a vertical seam where the fins begin)
     }
   }
   g.setAttribute('aFinH', new THREE.Float32BufferAttribute(h, 1));
@@ -1197,11 +1199,11 @@ export function cardFinLayer(g: THREE.BufferGeometry): THREE.BufferGeometry | nu
   // thickness is taken against the fin's own top in that column of the card (not the tallest point of the fin), so it closes to nothing along the whole free edge: no gap between the layers at the outline (Nathan 2026-12-01)
   const colMax = new Map<string, number>(), ck = (i: number) => (pos.getY(i) >= 0 ? 0 : 1) + ':' + pos.getX(i).toFixed(4);
   for (let i = 0; i < pos.count; i++) if (hh.getX(i) > 0) colMax.set(ck(i), Math.max(colMax.get(ck(i)) ?? 0, hh.getX(i)));
-  const z = new Float32Array(pos.count), keep: number[] = [];
+  const z = new Float32Array(pos.count).fill(0.0006), keep: number[] = []; // 0.0006 = the layer's marker (lighting.ts: its alpha fades in with the offset; the card itself has none)
   for (let i = 0; i < pos.count; i++) {
     const k = pos.getY(i) >= 0 ? 0 : 1, h = hh.getX(i), cm = colMax.get(ck(i)) ?? 0; if (h <= 0 || cm <= 0) continue;
     const taper = (1 - Math.min(1, h / cm)) ** 1.2, front = smooth(umin[k] + 0.45 * (umax[k] - umin[k]), umin[k] + 0.9 * (umax[k] - umin[k]), pos.getX(i));
-    z[i] = 0.012 * taper * (0.7 + 0.8 * front);
+    z[i] = 0.0006 + 0.012 * taper * (0.7 + 0.8 * front);
   }
   const a = ix.array;
   for (let t = 0; t < a.length; t += 3) if (hh.getX(a[t]) > 0 || hh.getX(a[t + 1]) > 0 || hh.getX(a[t + 2]) > 0) keep.push(a[t], a[t + 1], a[t + 2]);
