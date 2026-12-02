@@ -29,12 +29,12 @@ guard "$W" "git push origin HEAD:main" | grep -q '"deny"' && ok "guard refuses a
 printf '{"session_id":"smoke","transcript_path":"","cwd":"x","prompt":"hi"}' | $py scripts/workflow_guard.py >/dev/null && ok "workflow_guard runs" || bad "workflow_guard crashes"
 
 # The toy-repo train test. Its output is captured and every non-ok line is surfaced as an annotation (job logs are not readable
-# without admin rights, annotations are). Non-blocking until it has run green on the Linux runner (TRAIN_TOY_BLOCKING=1 makes it blocking).
+# without admin rights, annotations are). Blocking (the runner's GITHUB_* variables were the cause of its first Linux failure; TRAIN_TOY_BLOCKING=0 makes it a warning).
 toy=$(bash scripts/queue-train-test.sh 2>&1); echo "$toy" | grep -v warning | tail -n 40
 if echo "$toy" | grep -q "^PASS"; then ok "merge train toy test"
 else
   echo "$toy" | grep -v "^ok " | grep -v "^warning" | head -12 | while IFS= read -r l; do echo "::warning title=toy test::${l:0:230}"; done
-  if [ "${TRAIN_TOY_BLOCKING:-0}" = 0 ]; then echo "::warning::toy test failed (not blocking yet)"; else bad "merge train toy test"; fi
+  if [ "${TRAIN_TOY_BLOCKING:-1}" = 0 ]; then echo "::warning::toy test failed (not blocking yet)"; else bad "merge train toy test"; fi
 fi
 
 exit $fail

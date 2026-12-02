@@ -15,6 +15,8 @@ entry good1 src/g1.ts=1; entry good2 src/g2.ts=2; entry ixa src/ix.ts=A; entry b
 entry iyb src/iy.ts=B; entry conf1 src/shared.ts=one; entry conf2 src/shared.ts=two; entry good4 src/g4.ts=4
 entry docs README.md=new; entry tool scripts/new.sh=hi; entry ta scripts/ta.sh=1; entry tb scripts/tb.sh=1; entry cie scripts/queue-x.sh=1
 git checkout -q main
+# CI sets GITHUB_* variables the scripts read (run id names the candidate branch, repository + token would dispatch a deploy): pin or clear them
+export GITHUB_RUN_ID=local; unset GITHUB_REPOSITORY GH_TOKEN GITHUB_OUTPUT
 export REMOTE=origin TMPDIR="$T" BATCH_MAX=4
 printf '%s
 ' '[ -e scripts/ta.sh ] && [ -e scripts/tb.sh ] && exit 1; exit 0' > "$T/fake-smoke.sh"   # fake smoke: ta and tb are green alone, red together
