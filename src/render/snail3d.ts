@@ -198,7 +198,7 @@ function shellTexture(s: Shell3D, sp: Pick<SnailSpec, 'shell' | 'mark'>) {
     for (let i = 0; i < s.turns * 30; i++) { const u = r() * W, y0 = row(Math.PI * 1.15) * H, y1 = row(Math.PI * 1.85) * H; x.beginPath(); x.moveTo(u, y0); x.lineTo(u + 8, y1); x.stroke(); }
   } else { // spots, and flame lines across the whorl
     x.fillStyle = sp.mark;
-    for (let i = 0; i < 260 * (s.stripes === 0 ? 3 : 1); i++) { x.globalAlpha = 0.5; x.beginPath(); x.ellipse(r() * W, r() * H, 3 + 3 * r(), 2 + 2 * r(), 0, 0, 7); x.fill(); }
+    for (let i = 0; i < 260 * (s.stripes === 0 ? 3 : 1) * (s.texW ? (s.texW / 1024) ** 1.7 : 1); i++) { x.globalAlpha = 0.5; x.beginPath(); x.ellipse(r() * W, r() * H, 3 + 3 * r(), 2 + 2 * r(), 0, 0, 7); x.fill(); }
     const n = s.stripes ?? Math.round(s.turns * 6); // trumpet: fine red-brown dashes on each whorl, a few faint axial flames
     for (let i = 0; i < n; i++) { const u = (i + 0.5) / n * W; x.globalAlpha = 0.45; x.lineWidth = W / n * 0.18; x.beginPath(); x.moveTo(u, 0); x.lineTo(u - 6, H); x.stroke(); }
   }
@@ -314,6 +314,31 @@ export function shellMesh(key: string, s: Shell3D, look: Pick<SnailSpec, 'shell'
 
 const FOOT_H = 0.22; // a muscular foot, not a wafer: it reads as a body from the side and edge-on on the glass
 
+/** IV2: fine skin on the foot, head and tentacles (greyscale, multiplies the species' foot colour): dark mottling, small pale granules
+ *  (a snail's skin is tubercled, never smooth), and faint wrinkles running along the body. Tiles; uv comes from skinUV. */
+function skinTexture(sp: SnailSpec) {
+  const S = 512, c = document.createElement('canvas'); c.width = c.height = S;
+  const x = c.getContext('2d')!, r = (() => { let a = 11 + sp.foot[0].charCodeAt(2); return () => ((a = (a * 16807) % 2147483647) / 2147483647); })();
+  x.fillStyle = '#d8d8d8'; x.fillRect(0, 0, S, S);
+  const blot = (n: number, rmin: number, rmax: number, v: number, a: number, sx = 1) => {
+    for (let i = 0; i < n; i++) { const px = r() * S, py = r() * S, rr = rmin + r() * (rmax - rmin);
+      for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) { x.fillStyle = `rgba(${v},${v},${v},${a})`; x.beginPath(); x.ellipse(px + ox, py + oy, rr * sx, rr, 0, 0, 7); x.fill(); } }
+  };
+  blot(60, 14, 38, 150, 0.35, 1.6);   // broad dark mottling
+  blot(900, 1.2, 3.4, 255, 0.55);     // pale granules
+  blot(700, 1.0, 2.6, 110, 0.5);      // dark pits between them
+  x.strokeStyle = 'rgba(90,90,90,0.28)'; x.lineWidth = 1.4;
+  for (let i = 0; i < 70; i++) { const y0 = r() * S, x0 = r() * S, L = 30 + r() * 90; x.beginPath(); x.moveTo(x0, y0); x.bezierCurveTo(x0 + L * 0.3, y0 + (r() - 0.5) * 8, x0 + L * 0.7, y0 + (r() - 0.5) * 8, x0 + L, y0 + (r() - 0.5) * 6); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+  return t;
+}
+/** Planar-ish uv for the body parts (position-based, so sphere, tube and plug pieces share one grain). */
+function skinUV(g: THREE.BufferGeometry) {
+  const p = g.attributes.position, uv = new Float32Array(p.count * 2), k = 7;
+  for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i); uv[i * 2] = (X + Z * 0.43) * k; uv[i * 2 + 1] = (Y * 1.3 + Z * 0.9 + X * 0.12) * k; }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return g;
+}
 /** The 3D snail for a card of width w: shell, foot, tentacles; origin at the sole under the card centre. */
 export function snailBody(art: string, w: number) {
   const s = shell3D(art), sp = s.spec, grp = new THREE.Group();
@@ -322,15 +347,15 @@ export function snailBody(art: string, w: number) {
     return g;
   };
   const skin = mat('foot:' + art, () => {
-    const m = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(sp.foot[1]).lerp(new THREE.Color(sp.foot[0]), 0.4) });
+    const m = new THREE.MeshBasicMaterial({ vertexColors: true, map: skinTexture(sp), color: new THREE.Color(sp.foot[1]).lerp(new THREE.Color(sp.foot[0]), 0.4).multiplyScalar(1.12) });
     return m;
   });
   const fh = s.footH ?? FOOT_H, shell = shellMesh(art, s, sp, fh), sg = shell.geometry;
-  shell.add(new THREE.Mesh(geo(':plug', () => plugGeometry(s, sg.userData.lip, sg.userData.open, fh)), skin)); // turns with the shell (sagShell)
+  shell.add(new THREE.Mesh(geo(':plug', () => skinUV(plugGeometry(s, sg.userData.lip, sg.userData.open, fh))), skin)); // turns with the shell (sagShell)
   grp.add(shell); // first child: sagShell turns children[0]
-  grp.add(new THREE.Mesh(geo(':foot', () => footGeometry(s, fh)), skin));
-  grp.add(new THREE.Mesh(geo(':head', () => headGeometry(s, fh)), skin));
-  for (const side of [1, -1]) grp.add(new THREE.Mesh(geo(':tent' + side, () => tentacleGeometry(s, fh, side)), skin));
+  grp.add(new THREE.Mesh(geo(':foot', () => skinUV(footGeometry(s, fh))), skin));
+  grp.add(new THREE.Mesh(geo(':head', () => skinUV(headGeometry(s, fh))), skin));
+  for (const side of [1, -1]) grp.add(new THREE.Mesh(geo(':tent' + side, () => skinUV(tentacleGeometry(s, fh, side))), skin));
   grp.add(new THREE.Mesh(geo(':sole', () => soleGeometry(s)), mat('sole:' + art, () => new THREE.MeshBasicMaterial({ map: soleTexture(sp) }))));
   grp.scale.setScalar(w);
   grp.userData.pivot = new THREE.Vector3(s.at - 0.5, fh * 0.55, 0); // where the shell sits on the foot

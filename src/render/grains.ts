@@ -87,7 +87,7 @@ export function stoneGeos(round: number, speckle: boolean, detail: number, spher
     const g0 = new THREE.IcosahedronGeometry(0.5, dt); g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
     const g = mergeVertices(g0), p = g.attributes.position, lump = irr * (0.5 * (1 - round) + 0.22) + 0.015 * (1 - an);
     const bumps = Array.from({ length: 3 }, () => new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize()), ph = r() * 9;
-    const sy = 1 - irr * (0.3 + r() * 0.4), sz = 1 - irr * (0.1 + r() * 0.35); // flat (y) and narrow (z) against its length
+    const sy = 1 - irr * (0.12 + 0.7 * r() ** 1.6), sz = 1 - irr * (0.05 + 0.5 * r() ** 1.6); // SB2: mostly fairly round, the odd flat or long one // flat (y) and narrow (z) against its length
     const planes = Array.from({ length: 6 + Math.floor(r() * 4) }, () => ({ n: new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), d: 0.2 + r() * 0.17 })); // deep cuts: big flat faces
     const v = new THREE.Vector3(), col: number[] = [];
     for (let i = 0; i < p.count; i++) {
@@ -102,9 +102,12 @@ export function stoneGeos(round: number, speckle: boolean, detail: number, spher
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
     const smooth = g.toNonIndexed(), flat = smooth.clone(); flat.computeVertexNormals();
     const ns = smooth.attributes.normal, nf = flat.attributes.normal, pp = smooth.attributes.position, uv = new Float32Array(pp.count * 2), w = Math.min(1, Math.max(0, (an - 0.25) / 0.45)); // facets shade flat only once really angular (a 20-face grain shaded flat reads as a die)
-    const a = new THREE.Vector3(), b = new THREE.Vector3(), ofs = [r(), r(), r(), r()];
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), rv = new THREE.Vector3(), ofs = [r(), r(), r(), r()];
     for (let i = 0; i < pp.count; i++) {
-      a.fromBufferAttribute(ns, i); b.fromBufferAttribute(nf, i); a.lerp(b, w).normalize(); ns.setXYZ(i, a.x, a.y, a.z);
+      a.fromBufferAttribute(ns, i); b.fromBufferAttribute(nf, i); a.lerp(b, w).normalize();
+      // SB2: a round grain shades like a rounded one: its normals lean toward the ellipsoid's (position over radii squared), not the 20 flat-ish faces'
+      if (w < 1) { rv.set(pp.getX(i), pp.getY(i) / (sy * sy), pp.getZ(i) / (sz * sz)).normalize(); a.lerp(rv, 0.7 * (1 - w)).normalize(); }
+      ns.setXYZ(i, a.x, a.y, a.z);
       // box projection by the face's own normal (its three corners share it)
       const f = i - (i % 3); b.fromBufferAttribute(nf, f);
       const ax = Math.abs(b.x), ay = Math.abs(b.y), az = Math.abs(b.z), x = pp.getX(i), y = pp.getY(i), z = pp.getZ(i);
@@ -124,13 +127,21 @@ const grainTexs = new Map<string, THREE.CanvasTexture>();
  * few mineral flecks; `rough` adds fine light and dark speckle and small pits (a granular, unpolished face). Glass
  * (`clear`): a plain face with faint swirls only. Quantized to fifths, so at most 12 textures.
  */
-function grainTex(rough: number, clear: boolean) {
-  const rq = Math.round(rough * 5) / 5, key = `${rq}${clear}`; let t = grainTexs.get(key); if (t) return t;
+function grainTex(rough: number, clear: boolean, mineral = sb2().m ?? 0.4) {
+  const rq = Math.round(rough * 5) / 5, mq = clear ? 0 : Math.round(mineral * 4) / 4, key = `${rq}${clear}${mq}`; let t = grainTexs.get(key); if (t) return t;
   const N = 128, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d')!, r = rng(131 + rq * 10);
   x.fillStyle = clear ? '#f4f4f4' : '#e6e6e6'; x.fillRect(0, 0, N, N);
   const dot = (px: number, py: number, rad: number, fill: string) => { x.fillStyle = fill; for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { x.beginPath(); x.arc(px + ox, py + oy, rad, 0, Math.PI * 2); x.fill(); } };
   // soft mottle: big faint blotches
-  for (let i = 0; i < (clear ? 6 : 26); i++) dot(r() * N, r() * N, 8 + r() * 22, r() < 0.5 ? `rgba(0,0,0,${0.03 + r() * 0.04})` : `rgba(255,255,255,${0.03 + r() * 0.05})`);
+  for (let i = 0; i < (clear ? 6 : 26); i++) dot(r() * N, r() * N, 8 + r() * 22, r() < 0.5 ? `rgba(0,0,0,${(0.03 + r() * 0.04) * (1 + 4 * mq)})` : `rgba(255,255,255,${(0.03 + r() * 0.05) * (1 + 3 * mq)})`);
+  // SB2 mineral look (mq 0 = as before): a grain's own mottling, a few quartz veins and dark / pale inclusions, so one stone is not one flat colour
+  if (!clear && mq > 0) {
+    for (let i = 0; i < Math.round(mq * 8); i++) { // veins: thin lines across the tile, wrapped so it tiles
+      const y0 = r() * N, x0 = r() * N, l = 30 + r() * 70, dy = (r() - 0.5) * 50; x.strokeStyle = r() < 0.7 ? `rgba(255,252,240,${0.25 + 0.4 * mq})` : `rgba(30,22,16,${0.25 + 0.35 * mq})`; x.lineWidth = 0.7 + r() * 1.8 * mq;
+      for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { x.beginPath(); x.moveTo(x0 + ox, y0 + oy); x.lineTo(x0 + l + ox, y0 + dy + oy); x.stroke(); }
+    }
+    for (let i = 0; i < Math.round(mq * 30); i++) dot(r() * N, r() * N, 2 + r() * 5, r() < 0.5 ? `rgba(25,20,15,${0.2 + 0.3 * mq})` : `rgba(255,250,235,${0.2 + 0.3 * mq})`);
+  }
   if (!clear) {
     for (let i = 0; i < 10; i++) dot(r() * N, r() * N, 1 + r() * 2.2, r() < 0.5 ? `rgba(20,16,12,${0.25 + r() * 0.3})` : `rgba(255,252,245,${0.3 + r() * 0.3})`); // mineral flecks
     const n = Math.round(rq * 1600);
@@ -181,25 +192,28 @@ const grainMat = new Map<string, THREE.MeshBasicMaterial>();
 const glassMats = new Map<THREE.Material, THREE.MeshBasicMaterial>();
 /** A grain's shape for the glass row: its colours times a fixed soft light baked in (lit from above, the faces toward
  *  either pane a little, darker toward the rim), so an unlit stone still reads round, not as a flat coin. */
-const glassGeos = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();
+/** SB2 experiment knob (window.__SB2, tests only): o = old shading, f / b = glass-row detail of the front / back row (0 = 20 faces, 1 = 80), r = back row on (0 / 1), all = emit every row x detail tagged for visibility A/B. */
+const sb2 = (): { o?: number; f?: number; b?: number; r?: number; k?: number; m?: number; all?: number } => (globalThis as { __SB2?: object }).__SB2 ?? {};
+const glassGeos = new Map<THREE.BufferGeometry, THREE.BufferGeometry>(), glassGeosOld = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();
 function glassGeo(g: THREE.BufferGeometry) {
-  let b = glassGeos.get(g); if (b) return b;
+  const old = !!sb2().o, cache = old ? glassGeosOld : glassGeos;
+  let b = cache.get(g); if (b) return b;
   b = g.clone(); const n = b.attributes.normal, c = b.attributes.color;
   for (let i = 0; i < n.count; i++) {
-    const k = 0.42 + 0.45 * Math.max(0, n.getY(i)) + 0.28 * Math.abs(n.getZ(i)) - 0.12 * Math.max(0, -n.getY(i));
+    const k = (old ? 0.42 : 0.55) + (old ? 0.45 : 0.38) * Math.max(0, n.getY(i)) + 0.28 * Math.abs(n.getZ(i)) - 0.12 * Math.max(0, -n.getY(i));
     c.setXYZ(i, c.getX(i) * k, c.getY(i) * k, c.getZ(i) * k);
   }
-  b.userData.keep = true; glassGeos.set(g, b); return b;
+  b.userData.keep = true; cache.set(g, b); return b;
 }
 const glassMat = (m: THREE.MeshBasicMaterial) => { let g = glassMats.get(m); if (!g) { g = m.clone(); g.userData.keep = true; g.userData.pane = true; delete g.userData.aq; /* clone() copies userData but not onBeforeCompile: a copied aq flag leaves it unlit */ glassMats.set(m, g); } return g; };
-export function grainKinds(g: GrainLook): ScatterKind[] {
+export function grainKinds(g: GrainLook, close = false): ScatterKind[] {
   if (g.shape === 'chip') {
     let mat = grainMat.get('chip');
     if (!mat) { mat = new THREE.MeshBasicMaterial({ vertexColors: true, map: barkFibre() }); mat.userData.keep = true; grainMat.set('chip', mat); }
     return chipGeos().map(geo => ({ geo, mat: mat!, weight: 1, size: g.size, reach: 0.5 }));
   }
   // small grains (gravel, under 8 mm): 20 triangles each, not 80 (18k stones in a 20-gal made it 2-3 ms)
-  const sh = shapeOf(g), geos = stoneGeos(g.round, g.speckle, (g.size[0] + g.size[1]) / 2 < 8 ? 0 : 1, sh.sphere, sh.angular), mat = stoneMat(sh.rough, sh.opacity);
+  const sh = shapeOf(g), geos = stoneGeos(g.round, g.speckle, (g.size[0] + g.size[1]) / 2 < 8 && !close ? 0 : 1, sh.sphere, sh.angular), mat = stoneMat(sh.rough, sh.opacity);
   return geos.map(geo => ({ geo, mat, weight: 1, size: g.size, reach: 0.5 }));
 }
 /**
@@ -210,7 +224,7 @@ export function grainKinds(g: GrainLook): ScatterKind[] {
  * Added to the lit shader (render/lighting.ts aqPatch) through its `post` hook.
  */
 function stoneMat(rough: number, opacity: number) {
-  const rq = Math.round(rough * 10) / 10, oq = Math.round(opacity * 20) / 20, clear = oq < 0.95, key = `stone${rq}|${oq}`;
+  const rq = Math.round(rough * 10) / 10, oq = Math.round(opacity * 20) / 20, clear = oq < 0.95, key = `stone${rq}|${oq}|${sb2().m ?? 0.4}`;
   let m = grainMat.get(key); if (m) return m;
   m = new THREE.MeshBasicMaterial({ vertexColors: true, map: grainTex(rq, clear) });
   const gloss = (1 - rq) ** 2 * (clear ? 1.1 : 0.45), shin = (8 + (1 - rq) * 70).toFixed(1), gc = clear ? Math.min(1, (1 - oq) / 0.7) : 0;
@@ -242,7 +256,7 @@ export const grainMeshes = (S: TankSetup, T: Tank, ground: GroundAt) => cachedGr
  */
 function packedGrains(S: TankSetup, T: Tank, ground: GroundAt, looks: GrainLook[]): THREE.InstancedMesh[] {
   const r = rng(29 + blendSeed(S)), inBy = insideIn(T), area = footprint(T).area, { L, D } = T;
-  const kinds = looks.map(grainKinds), pals = looks.map(g => g.colors.map(c => new THREE.Color(c).multiplyScalar(0.8)));
+  const kinds = looks.map(g => grainKinds(g)), pals = looks.map(g => g.colors.map(c => new THREE.Color(c).multiplyScalar(0.8)));
   const wy = S.water.on ? waterY(T, S.water.level) : -Infinity;
   const big = Math.max(...looks.map(g => g.size[1])), mean = looks.reduce((a, g) => a + (g.size[0] + g.size[1]) / 2, 0) / looks.length;
   // per placed grain: plan position, centre height, contact radius
@@ -331,8 +345,8 @@ function topGrains(S: TankSetup, T: Tank, ground: GroundAt, g: GrainLook, layer:
  *  the glass (stones long side along it, chips on edge at a slant). Not in a bowl (its glass curves away from the floor). */
 export const glassGrains = (S: TankSetup, T: Tank, groundY: (x: number, d: number) => number) => cachedGrains('glass', S, T, () => grainLooks(S.substrate).flatMap((g, i) => paneGrains(S, T, groundY, g, i)));
 function paneGrains(S: TankSetup, T: Tank, groundY: (x: number, d: number) => number, g: GrainLook, layer: number): THREE.InstancedMesh[] {
-  const kinds = grainKinds(g), r = rng(17 + layer + blendSeed(S)), mean = (g.size[0] + g.size[1]) / 2, chip = g.shape === 'chip';
-  const per: THREE.Matrix4[][] = kinds.map(() => []), tint: THREE.Color[][] = kinds.map(() => []);
+  const kinds = grainKinds(g, true), kinds0 = grainKinds(g, false), r = rng(17 + layer + blendSeed(S)), mean = (g.size[0] + g.size[1]) / 2, chip = g.shape === 'chip';
+  const per: THREE.Matrix4[][] = kinds.map(() => []), tint: THREE.Color[][] = kinds.map(() => []), rowOf: number[][] = kinds.map(() => []), SB = sb2();
   const pal = g.colors.map(c => new THREE.Color(c)), wy = g.wet && S.water.on ? waterY(T, S.water.level) : -Infinity;
   const q = new THREE.Quaternion(), qa = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), ax = new THREE.Vector3();
   const inBy = insideIn(T), solid = solidGrain(g);
@@ -364,43 +378,62 @@ function paneGrains(S: TankSetup, T: Tank, groundY: (x: number, d: number) => nu
       Sx.push(bs); Yc.push(by); Rr.push(rc); B[Math.floor(bs / W) + 1].push(Sx.length - 1);
       qa.setFromAxisAngle(up, yaw + a);
       per[ki].push(new THREE.Matrix4().compose(new THREE.Vector3(x, by - sy * 0.25 * size, -d), qa, new THREE.Vector3(size, size, size)));
-      tint[ki].push(c.clone().multiplyScalar(k * 1.3 * (by < wy ? 0.55 : 1) * (FX.ground ? 0.7 + 0.3 * Math.min(1, by / (top || 1)) : 1)));
+      tint[ki].push(c.clone().multiplyScalar(k * 1.3 * (by < wy ? 0.55 : 1) * (FX.ground ? 0.7 + 0.3 * Math.min(1, by / (top || 1)) : 1))); rowOf[ki].push(0);
     }
   };
+  /** SB2: a backing behind the back row (a strip of the grains' mean colour, darkened), so the gaps show stone-coloured shade, not the near-black ground. One instance, so the cache hands it out like the grains. */
+  const backs: THREE.InstancedMesh[] = [];
+  const backing = (e: ReturnType<typeof footprint>['edges'][number]) => {
+    const N = Math.max(2, Math.ceil(e.len / 40)), off = mean * 1.9 + 0.4, pos: number[] = [], ix: number[] = [], mean3 = new THREE.Color(0, 0, 0);
+    for (const c of pal) mean3.add(c); mean3.multiplyScalar(0.5 / pal.length);
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, px = e.a[0] + (e.b[0] - e.a[0]) * t, pd = e.a[1] + (e.b[1] - e.a[1]) * t, x = px - e.n[0] * off, d = pd - e.n[1] * off;
+      pos.push(x, 0, -d, x, Math.max(1, groundY(px, pd) - mean * 0.3), -d); if (i) ix.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i);
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(ix); geo.userData.keep = true;
+    const mat = new THREE.MeshBasicMaterial({ color: mean3, side: THREE.DoubleSide }); mat.userData.keep = true;
+    const m = new THREE.InstancedMesh(geo, glassMat(mat), 1); m.setMatrixAt(0, new THREE.Matrix4()); m.computeBoundingSphere(); m.userData.scatter = true; m.userData.grains = true; m.renderOrder = -2; backs.push(m);
+  };
   for (const e of footprint(T).edges) {
+    if (!solid && SB.k !== 0 && !chip) backing(e);
     const yaw = Math.atan2(-(e.b[1] - e.a[1]), e.b[0] - e.a[0]); // world angle of the pane (z = -depth)
     const avg = (groundY(e.a[0], e.a[1]) + groundY(e.b[0], e.b[1]) + groundY((e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2)) / 3;
     if (solid) { packPane(e, avg); continue; }
-    const n = Math.min(20000, Math.round((FX.ground ? 1.5 : 1.3) * e.len * avg / (mean * mean * (chip ? 0.35 : 0.6))));
-    for (let i = 0; i < n; i++) {
+    const n0 = Math.min(20000, Math.round((FX.ground ? 1.5 : 1.3) * e.len * avg / (mean * mean * (chip ? 0.35 : 0.6))));
+    // SB2: two rows. The first row's gaps showed the dark ground behind the glass (black voids, stones hung in nothing); a second,
+    // thinner row sits one grain deeper and a shade darker, so a gap shows more stones in shadow, as in a real packed bed.
+    for (const back of SB.r === 0 ? [false] : [true, false]) for (let i = 0, n = Math.round(n0 * (back ? 0.5 : 1)); i < n; i++) {
       const t = r(), size = g.size[0] + r() * (g.size[1] - g.size[0]), ki = Math.floor(r() * kinds.length), c = pal[Math.floor(r() * pal.length)];
       const yy = r(), a = (r() - 0.5) * 0.6, tl = r() - 0.5, k = 0.85 + r() * 0.3;
       const px = e.a[0] + (e.b[0] - e.a[0]) * t, pd = e.a[1] + (e.b[1] - e.a[1]) * t, top = groundY(px, pd);
       // up to the surface, meeting the top layer (the painted surface stops short of the glass: render/build.ts `clipIn`)
       const under = size * (chip ? 0.25 : 0.35);
       if (top < under + size * 0.15) continue;
-      const inset = size * (chip ? 0.2 : 0.36) + 0.4, x = px - e.n[0] * inset, d = pd - e.n[1] * inset;
+      const inset = size * (chip ? 0.2 : 0.36) + 0.4 + (back ? size * 0.8 : 0), x = px - e.n[0] * inset, d = pd - e.n[1] * inset;
       if (inBy(x, d) < inset - 0.5) continue; // a corner: the other pane is too near
       if (g.at && r() >= g.at(px, pd)) continue; // a blend: only on this grain's patches
       // VF3 (fx ground): packed tighter toward the floor and darker there, as gravel pressed against glass looks
-      const y = Math.min(top - under, size * 0.15 + (FX.ground ? yy ** 1.6 : yy) * top);
+      const y = Math.min(top - under * 0.45, size * 0.15 + (FX.ground ? yy ** 1.6 : yy) * top); // SB2: up into the top layer's sunk stones, so no line where the two meet
       qa.setFromAxisAngle(up, yaw + a); ax.set(1, 0, 0).applyQuaternion(qa);
       q.setFromAxisAngle(ax, chip ? Math.PI / 2 * (0.6 + 0.8 * Math.abs(tl)) * Math.sign(tl || 1) : tl * 0.6).multiply(qa);
       per[ki].push(new THREE.Matrix4().compose(new THREE.Vector3(x, y, -d), q, new THREE.Vector3(size, size, size)));
-      tint[ki].push(c.clone().multiplyScalar(k * 1.3 * (y < wy ? 0.55 : 1) * (FX.ground ? 0.7 + 0.3 * Math.min(1, y / (top || 1)) : 1)));
+      tint[ki].push(c.clone().multiplyScalar(k * 1.3 * (back ? (SB.o ? 0.78 : 0.88) : 1) * (y < wy ? 0.55 : 1) * (FX.ground ? (SB.o ? 0.7 : 0.8) + (SB.o ? 0.3 : 0.2) * Math.min(1, y / (top || 1)) : 1))); rowOf[ki].push(back ? 1 : 0);
     }
   }
-  return kinds.flatMap((K, i) => {
-    if (!per[i].length) return [];
-    const m = new THREE.InstancedMesh(K.geo, K.mat, per[i].length);
-    per[i].forEach((mx, j) => { m.setMatrixAt(j, mx); m.setColorAt(j, tint[i][j]); });
-    m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere(); m.userData.scatter = true; m.userData.grains = true; m.renderOrder = -1;
+  // rows x detail: production = the front row at SB.f (default 1), the back row at SB.b (default 0); `all` emits every pair, tagged, for visibility A/B
+  const combos: [number, number][] = SB.all ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [[0, SB.f ?? 0], [1, SB.b ?? 0]]; // measured (SB2, GPU ms on the 20-gal): the 80-face front row costs +3.1 ms, the back row at 20 faces +0.5
+  return [...backs, ...combos.flatMap(([row, det]) => kinds.flatMap((K0, i) => {
+    const K = det ? K0 : kinds0[i], idx = per[i].map((_, j) => j).filter(j => rowOf[i][j] === row);
+    if (!idx.length) return [];
+    const m = new THREE.InstancedMesh(K.geo, K.mat, idx.length);
+    idx.forEach((j, n) => { m.setMatrixAt(n, per[i][j]); m.setColorAt(n, tint[i][j]); });
+    m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere(); m.userData.scatter = true; m.userData.grains = true; m.renderOrder = -1; m.userData.sb2 = `${row}${det}`;
     // lit like the top grains (Nathan 2026-10-16: with the room dark the cross-section must be darker than the top, and
     // follow the exposure, not sit at a fixed shade); the baked soft shade keeps the stones round side-on, and the
     // material is its own, as the lit shader is set up per material
     m.material = glassMat(K.mat as THREE.MeshBasicMaterial); m.geometry = glassGeo(K.geo);
     return [m];
-  });
+  }))];
 }
 
 /** Grains made for a ground are kept (6 grounds) and handed out again as new meshes over the same arrays: the tank
@@ -409,7 +442,7 @@ function paneGrains(S: TankSetup, T: Tank, groundY: (x: number, d: number) => nu
 interface GrainSnap { geo: THREE.BufferGeometry; mat: THREE.Material | THREE.Material[]; m: Float32Array; c: Float32Array | null; nolight: boolean; order: number }
 const grainCache = new Map<string, GrainSnap[]>();
 function cachedGrains(tag: string, S: TankSetup, T: Tank, make: () => THREE.InstancedMesh[]): THREE.InstancedMesh[] {
-  const key = tag + (FX.mix ? 'm' : '') + (FX.ground ? 'g' : '') + JSON.stringify([{ ...S.substrate, litter: null }, S.terrain, S.layout.id, S.layout.seed, S.backdrop, S.render?.bgSides, T, S.water.on, S.water.level]);
+  const key = tag + JSON.stringify(sb2()) + (FX.mix ? 'm' : '') + (FX.ground ? 'g' : '') + JSON.stringify([{ ...S.substrate, litter: null }, S.terrain, S.layout.id, S.layout.seed, S.backdrop, S.render?.bgSides, T, S.water.on, S.water.level]);
   let snap = grainCache.get(key);
   if (snap) { grainCache.delete(key); grainCache.set(key, snap); } // most recent last
   else {
@@ -484,3 +517,5 @@ function sortField(S: TankSetup, ground: GroundAt, layer: number, loose = 1) {
     return Math.max(0, Math.min(1, 0.3 + loose * (1.1 * (n(x / 110, d / 110) - 0.5) + 0.45 * hollow))); // GB2: sorting fades out with the blend's Mixed
   };
 }
+
+(globalThis as { __SB2tex?: unknown }).__SB2tex = grainTex; // SB2 test hook (GPU A/B swaps the texture)

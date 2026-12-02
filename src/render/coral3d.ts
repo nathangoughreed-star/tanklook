@@ -420,25 +420,33 @@ function acroFine(r: R, s: number) {
   return g.scale(s / wide, s / wide, s / wide);
 }
 
-// [column / disc, tentacle, bubble tip]: rose, green, red, tan
-const BTA: [string, string, string][] = [['#8a3a3a', '#c85a6a', '#f27a98'], ['#6a5a3a', '#7aa060', '#c8f080'], ['#5a1a1a', '#a82a2a', '#e8504a'], ['#7a6a4a', '#b8a070', '#e8d0a0']];
-/** Bubble-tip anemone: a short flared column under an oral disc crowded with tentacles, each swelling into a bulb
- *  just below its tip (the "bubble"); not a coral, a soft focal point (roadmap). */
+// [column / disc, tentacle stalk, bulb]: rose, green, red, tan. IV2 2026-12-02, rebuilt from photos (research/screens/IV2/README.md):
+// Commons 'Entacmaea quadricolor (Bubble tip anemone).jpg' (bulbs round, finely ribbed, about twice the stalk width, a small
+// nipple on top with a pink tip) and 'Anemona burbuja (Entacmaea quadricolor), Anilao ... DD 61.jpg' (long sinuous tentacles
+// fanning out of a wide disc over a smooth flared column). Stalks are translucent tan, rose or green and the bulb is paler.
+const BTA: [string, string, string][] = [['#8a4a4a', '#d0707a', '#f2a0a8'], ['#6a6a3a', '#8ab060', '#d4f0a0'], ['#6a2a22', '#c0453a', '#f09080'], ['#7a6a4a', '#b8a070', '#ecdcb0']];
+const BTA_TIP = '#f0609a';
+/** Bubble-tip anemone: a smooth flared column under a wide oral disc, crowded with long sinuous tentacles that each
+ *  swell into a round bulb near the tip (the "bubble") topped by a small pink-tipped nipple; not a coral. */
 function anemone(r: R, s: number) {
-  const [c0, c1, c2] = BTA[Math.floor(r() * BTA.length)].map(C), parts: G[] = [], R0 = s * 0.2, ch = s * 0.08;
+  const [c0, c1, c2] = BTA[Math.floor(r() * BTA.length)].map(C), tip = C(BTA_TIP), parts: G[] = [], R0 = s * 0.2, ch = s * 0.13;
   const prof: THREE.Vector2[] = [];
-  for (let i = 0; i <= 6; i++) { const t = i / 6; prof.push(new THREE.Vector2(R0 * (0.75 + 0.35 * t * t), t * ch)); }
-  prof.push(new THREE.Vector2(0, ch * 1.05));
-  parts.push(paint(new THREE.LatheGeometry(prof, 20), q => c0.clone().multiplyScalar(0.75 + 0.25 * q.y / ch)));
-  const n = 70 + Math.floor(r() * 30);
+  for (let i = 0; i <= 8; i++) { const t = i / 8; prof.push(new THREE.Vector2(R0 * (0.55 + 0.5 * Math.sqrt(t) + 0.12 * t * t), t * ch)); }
+  prof.push(new THREE.Vector2(0, ch * 1.02));
+  parts.push(paint(new THREE.LatheGeometry(prof, 24), q => c0.clone().multiplyScalar(0.95 + 0.2 * q.y / ch)));
+  const n = 80 + Math.floor(r() * 24), rad0 = s * 0.0165;
   for (let t = 0; t < n; t++) {
-    const b = t * 2.39996, k = Math.sqrt((t + 0.5) / n), root = V(Math.cos(b) * R0 * 1.05 * k, ch, Math.sin(b) * R0 * 1.05 * k);
-    const out = V(Math.cos(b) * (0.25 + 0.9 * k), 1.1 - 0.5 * k, Math.sin(b) * (0.25 + 0.9 * k)).normalize(), len = s * (0.17 + 0.07 * (1 - k) + r() * 0.05), rad = s * 0.014;
-    const bend = out.clone().add(V((r() - 0.5) * 0.4, -0.15 * k, (r() - 0.5) * 0.4)).normalize();
-    const p1 = root.clone().addScaledVector(out, len * 0.5), bulb = p1.clone().addScaledVector(bend, len * 0.32), tip = bulb.clone().addScaledVector(bend, len * 0.18);
-    parts.push(...tube([root, p1, bulb], rad, rad * 1.1, () => c1.clone()));
-    parts.push(blob3(rad * 1.55, rad * 2, rad * 1.55, 9, u => c1.clone().lerp(c2, 0.5 + 0.5 * u.y), along(bend), bulb)); // the bubble
-    parts.push(...tube([bulb, bulb.clone().lerp(tip, 0.5), tip], rad * 0.9, rad * 0.55, () => c2.clone(), true));
+    const b = t * 2.39996 + r() * 0.2, k = Math.sqrt((t + 0.5) / n), root = V(Math.cos(b) * R0 * 1.08 * k, ch * 1.01, Math.sin(b) * R0 * 1.08 * k);
+    const ox = Math.cos(b), oz = Math.sin(b), up = 1.5 - 1.15 * k, out = V(ox * (0.2 + 0.85 * k), up, oz * (0.2 + 0.85 * k)).normalize();
+    const len = s * (0.24 + 0.1 * k + r() * 0.06), rad = rad0 * (0.9 + r() * 0.25), side = V(-oz, 0, ox), sw = (r() - 0.5) * len * 0.5;
+    // a sinuous path: out, a sideways swing, then the tip bending over (outer tentacles droop, inner ones stand)
+    const p1 = root.clone().addScaledVector(out, len * 0.38).addScaledVector(side, sw * 0.6);
+    const p2 = p1.clone().addScaledVector(out, len * 0.34).addScaledVector(side, -sw * 0.5).add(V(0, len * (0.04 - 0.1 * k), 0));
+    const dir = p2.clone().sub(p1).normalize(), bulb = p2.clone().addScaledVector(dir, len * 0.1), nub = bulb.clone().addScaledVector(dir, len * 0.17);
+    const col1 = () => c1.clone();
+    parts.push(...tube([root, p1, p2], rad, rad * 0.85, col1));
+    parts.push(blob3(rad * 2.05, rad * 1.9, rad * 2.05, 10, u => c1.clone().lerp(c2, 0.55 + 0.45 * u.y), along(dir), bulb.clone().addScaledVector(dir, rad * 0.6))); // the bubble
+    parts.push(...tube([bulb, bulb.clone().lerp(nub, 0.5), nub], rad * 0.75, rad * 0.55, tt => c2.clone().lerp(tip, Math.max(0, tt * 1.4 - 0.4)), true));
   }
   return stand(parts.map(g => soft(g, s, true)));
 }

@@ -3,8 +3,10 @@ import { FX_DEFAULT, parseFx } from '../src/render/fx';
 import { GLOSS, glossOf, SHEEN_GLSL } from '../src/render/sheen';
 
 describe('RR4 sheen', () => {
-  it('is off by default and switched by ?fx=sheen', () => {
-    expect(FX_DEFAULT.sheen).toBe(false);
+  it('is on by default (2026-12-02, R274) and switched off by ?fx=-sheen', () => {
+    expect(FX_DEFAULT.sheen).toBe(true);
+    expect(parseFx('-sheen').sheen).toBe(false);
+    expect(parseFx(null).sheen).toBe(true);
     expect(parseFx('sheen').sheen).toBe(true);
     expect(parseFx('none').sheen).toBe(false);
   });
