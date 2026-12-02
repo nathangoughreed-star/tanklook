@@ -240,7 +240,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       if (a.swing > 0) { a.swing -= dt; a.yaw += a.swingRate * dt * Math.sin(Math.PI * Math.max(0, a.swing) / 1.8); }
       const creep = a.spec.len * 0.006 + (a.swing > 0 ? a.spec.len * 0.03 : 0);
       a.x += Math.cos(a.yaw * D2R) * creep * dt; a.z += -Math.sin(a.yaw * D2R) * creep * dt;
-      a.dip = lerp(a.dip, G.dig ? 0.19 : 0.16, dt * 6) // constant: no slow up-down bob (Nathan 2026-12-01);
+      a.dip = lerp(a.dip, G.dig ? 0.11 : 0.09, dt * 6) // R258: head centre about 2 mm under the sand, half the head showing; deeper (0.16-0.19) left only a thin sliver of the snout out of the sand, which read as a flat horn (Nathan 2026-12-01) // constant: no slow up-down bob (Nathan 2026-12-01);
       a.whip = lerp(a.whip, (G.dig ? 1.2 : 1) * (0.85 + 0.15 * Math.sin(a.t * 1.3 + a.ph * 2)), dt * 5); // R254: the amplitude gain, ramped in
       // R254: the head whip is the renderer's (pose.headWhip rad, headWhipHz): the nose swings, the rest of the body stays still, so no bend channel and no whole-fish offset here
       a.bend = 0; a.wx = 0; a.wz = 0; a.wph = 0;

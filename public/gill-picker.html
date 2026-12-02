@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gill slit picker</title>
+<style>body{margin:0;background:#111;color:#eee;font:14px system-ui}#bar{padding:8px 12px;position:sticky;top:0;background:#222;z-index:2}
+button{font:inherit;padding:4px 10px;margin-right:6px}canvas{display:block;cursor:crosshair}#out{width:96%;height:70px;margin-top:6px;font:12px monospace}</style>
+<div id="bar">Click along the <b>rear edge of the gill cover</b>, top to bottom (4 to 8 points; more on the curve). Right-click or Z = undo.
+<button id="undo">Undo</button><button id="clr">Clear</button><button id="cur">Show current (cyan)</button><button id="cp">Copy result</button>
+<textarea id="out" readonly></textarea></div>
+<canvas id="c"></canvas>
+<script>
+const X0=640,Y0=150,X1=1024,Y1=520,S=3,cv=document.getElementById('c'),g=cv.getContext('2d');cv.width=(X1-X0)*S;cv.height=(Y1-Y0)*S;
+const img=new Image();img.src='/art/fish/oscarb.webp';let pts=[],showCur=false,cur=[800,760,786,838],gY=[225,430];
+function cr(p,n){const o=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(i-1,0)],b=p[i],c=p[i+1],d=p[Math.min(i+2,p.length-1)];for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*((2*b[j])+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3)))}}o.push(p[p.length-1]);return o}
+function xAt(curve,y){for(let i=0;i<curve.length-1;i++){const a=curve[i],b=curve[i+1];if((a[1]-y)*(b[1]-y)<=0&&a[1]!==b[1])return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])}return null}
+function px(p){return[(p[0]-X0)*S,(p[1]-Y0)*S]}
+function draw(){g.drawImage(img,X0,Y0,X1-X0,Y1-Y0,0,0,cv.width,cv.height);
+ if(showCur){g.strokeStyle='cyan';g.lineWidth=2;g.beginPath();cur.forEach((x,i)=>{const[a,b]=px([x,gY[0]+(gY[1]-gY[0])*i/3]);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()}
+ if(pts.length>1){const c=cr(pts,12);g.strokeStyle='#f0f';g.lineWidth=2;g.beginPath();c.forEach((p,i)=>{const[a,b]=px(p);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()}
+ pts.forEach((p,i)=>{const[a,b]=px(p);g.fillStyle='#ff0';g.beginPath();g.arc(a,b,4,0,7);g.fill();g.fillStyle='#fff';g.fillText(i+1,a+7,b-5)});
+ let t='points='+JSON.stringify(pts.map(p=>p.map(v=>Math.round(v))));
+ if(pts.length>2){const c=cr(pts,40),ys=[0,1,2,3].map(i=>gY[0]+(gY[1]-gY[0])*i/3),xs=ys.map(y=>xAt(c,y));t+='\ngillRear='+JSON.stringify(xs.map(v=>v==null?null:Math.round(v)))+' (sampled at y='+ys.join(',')+')'}
+ document.getElementById('out').value=t}
+function ev(e){const r=cv.getBoundingClientRect();return[X0+(e.clientX-r.left)*cv.width/r.width/S,Y0+(e.clientY-r.top)*cv.height/r.height/S]}
+cv.onclick=e=>{pts.push(ev(e));draw()};cv.oncontextmenu=e=>{e.preventDefault();pts.pop();draw()};
+document.onkeydown=e=>{if(e.key==='z'){pts.pop();draw()}};
+undo.onclick=()=>{pts.pop();draw()};clr.onclick=()=>{pts=[];draw()};cur_=document.getElementById('cur');cur_.onclick=()=>{showCur=!showCur;draw()};
+cp.onclick=()=>{out.select();document.execCommand('copy')};img.onload=draw;
+</script>
