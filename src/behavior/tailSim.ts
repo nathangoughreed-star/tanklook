@@ -603,8 +603,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     P.calm = hov ? 0.05 + 0.15 * mu + (a.sp.gait === 'glider' ? 0.2 : 0) : // R257: a glider's dorsal / anal ripple (1 - calm) is about a quarter smaller
       a.mode === 'rest' ? 0 : sm * (1.3 + 0.8 * flexX + 0.5 * flexX * flexX * flexX + 0.4 * big * kick * strong) * (c.phase === 'glide' ? 0.8 : 1); // R256: tail-beat gain (see above)
     P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? a.sp.clock.pulse ? pulseFan(a.t, a.ph, a.sp.clock.pulse) : 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = bMouth;
-    // R247: pectoral fanning amplitude by gait (the timing stays): a glider (angelfish) was too busy, a hoverer a little; the others unchanged. A display's fan (below) is not scaled.
-    P.fan = (P.fan ?? 0) * (a.sp.gait === 'glider' ? 0.35 * 0.75 : a.sp.gait === 'hoverer' ? 0.6 : 1);
+    // R247: pectoral fanning amplitude by gait (the timing stays): a glider (angelfish) was too busy, a hoverer a little; the others unchanged. A display's fan (below) is not scaled. The angel's further -25% (R257) is NOT applied here: it is species.json finAmp 0.75, applied once by the renderer (BH3 2026-12-02, was double counted).
+    P.fan = (P.fan ?? 0) * (a.sp.gait === 'glider' ? 0.35 : a.sp.gait === 'hoverer' ? 0.6 : 1);
     if (a.dart > 0) P.fan = 0;
     // a displaying fish: fins up and out (paired fins fanned, hovering fish sculling), a quivering one shakes and arches, and the display flag is set for the art
     P.disp = dr ? dr.disp : 0;

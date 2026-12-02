@@ -5,7 +5,8 @@
 // totals and `compliance`. Welfare is not a brief item: it is a gate the generator always applies.
 import { getSpecies } from '../data/species';
 import { TANK_MODELS } from '../data/tanks';
-import { PICK_CARE, OWNED, type OwnedMap, type Tag } from '../demand/suggest';
+import type { Tag } from '../demand/suggest';
+import { PICK_CARE, OWNED_CHOICES as OWNED_CHOICES_LITE, type OwnedMap } from '../demand/ownedLabels';
 import {
   ADAPTS, DESIRES, GROUPS, clearItem, dialogOf, emptyBrief, getItem, hasState, isEmpty, lock, setDialog, setFlex, setItem, setRange, setBound, rangeOf, rangeText, targetOf, unlock, valueOf,
   type Adapt, type Brief, type Desire, type Stocked, type GroupId, type ItemId, type LimitId, type NumLimitId, type Range, type Status, type TapWater, type WaterSrc,
@@ -228,7 +229,7 @@ export function setOwnedKey(b: Brief, key: string, on: boolean): Brief {
   return Object.keys(map).length ? setItem(b, 'constraints.owned', map, 'hard') : clearItem(b, 'constraints.owned');
 }
 export const ownedKeys = (b: Brief): string[] => Object.keys(valueOf(b, 'constraints.owned') ?? {});
-export const OWNED_CHOICES = OWNED.map(o => ({ id: o.id as string, label: o.label }));
+export const OWNED_CHOICES = OWNED_CHOICES_LITE;
 const setTag = (b: Brief, t: Tag, on: boolean): Brief => {
   const cur = (valueOf(b, 'preferences.tags') ?? []).filter(x => x !== t), next = on ? [...cur, t] : cur;
   return next.length ? setItem(b, 'preferences.tags', next, 'preference') : clearItem(b, 'preferences.tags');
