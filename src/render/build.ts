@@ -37,11 +37,12 @@ import { glassBand, restsOnGround } from '../scene/water';
 import { backdropDepth, D2R, IN, ceilingH, clamp, floorY, glassThickness, HOOD_H, RIM_DROP, RIM_H, tankUnderside, waterY } from '../scene/physics';
 import { triangulate, alongRun, archBulge, backgroundRuns, bowlDims, bowlRadius, chord, circleRing, clipToFootprint, facingRuns, footprint, frontAt, frontSlope, halfWidth, inside, levelRing, nearestGlass, offsetRing, offsetWalls, runLength, shapeOf, subRun, type P } from '../scene/shape';
 import { TABLE_TOP, cornerWalls, wallGap, tableCentre, tableOn, tableRing, wallPlane } from '../scene/table';
+import { sandBump } from '../scene/sandSkin';
 import { groundHeight, pieSegs, poolHandles, poolWet, terrainDisc, terrainPoints, type PoolPart } from '../scene/terrain';
 import type { Background, Fish, Item, Tank, TankSetup, Units } from '../scene/types';
 import { roughOf } from '../scene/types';
 import { getImage } from '../scene/images';
-import { LU, addBeams, addFixture, addHoodLamps, applyLighting, glassFx, setWaterVolumeMode, waterVolumeMaterial } from './lighting';
+import { LU, glassEdge, addBeams, addFixture, addHoodLamps, applyLighting, glassFx, setWaterVolumeMode, waterVolumeMaterial } from './lighting';
 import { addAlgae } from './algae';
 import { surfaceMaterial } from './surface';
 import { buildGear, gearKey, solidBoxes } from './gear3d';
@@ -64,6 +65,7 @@ import { isShrimp3D } from './shrimp3d';
 import { isSpider } from './spider3d';
 import { isSnake, settleSnake, snakeBody, snakeContacts, type LimbPath } from './snake3d';
 import { isTarantula } from './tarantula3d';
+import { MOUTH as MOUTH_ANAT, pack as packMouth, mouthOnFor } from '../data/mouthAnatomy';
 import { sagShell, snailBody } from './snail3d';
 import type { BgScene } from '../art/bgscenes';
 import { type BgGradient, sceneTexture, blendTexture, lecaTexture, meshTexture, cardMaterial, pictureTexture, fishBodyTexture, fishTexture, finOpacityTexture, gradientTexture, personTexture, substrateFieldTexture, substrateFineTexture, substrateTexture } from './textures';
@@ -364,8 +366,8 @@ function addTank(sc: THREE.Scene, S: TankSetup & { units: Units }, T: Tank) {
   const faceM = glassFx(basic(0xbfe0ee, { transparent: true, opacity: 0.06, depthWrite: false })); // water line + front reflection (VF6, fx waterline)
   const lowIron = R.glassType === 'lowiron';
   const edgeM = lowIron
-    ? basic(0xa9d3da, { transparent: true, opacity: 0.75, depthWrite: false })
-    : basic(0x3f8f72, { transparent: true, opacity: 0.85, depthWrite: false });
+    ? glassEdge(basic(0xa9d3da, { transparent: true, opacity: 0.75, depthWrite: false }))
+    : glassEdge(basic(0x3f8f72, { transparent: true, opacity: 0.85, depthWrite: false }));
   // pane outlines (Glass edges on): thin glass is often under a pixel thick, so its edge faces vanish; a line is always
   // >= 1 px. Thin black lines on every glass edge, inside and out (Nathan 2026-10-12)
   const edgeLine = glassLine();
@@ -864,7 +866,7 @@ function addLid(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const lowIron = S.render.glassType === 'lowiron';
   const mesh = S.lid === 'mesh';
   const faceM = mesh ? meshMaterial() : basic(0xbfe0ee, { transparent: true, opacity: 0.1, depthWrite: false });
-  const edgeM = mesh ? basic(0x2b2e33) : basic(lowIron ? 0xa9d3da : 0x3f8f72, { transparent: true, opacity: 0.8, depthWrite: false });
+  const edgeM = mesh ? basic(0x2b2e33) : glassEdge(basic(lowIron ? 0xa9d3da : 0x3f8f72, { transparent: true, opacity: 0.8, depthWrite: false }));
   const lineM = glassLine(), edges = S.render.edges;
   if (shapeOf(T) !== 'rect') { addShapedCanopy(sc, T, y, pt, inset, faceM, edgeM, edges ? lineM : null); return; }
   const w = (L - 2 * inset - gap) / 2, dp = D - 2 * inset;
@@ -1061,6 +1063,9 @@ function flare(T: Tank, x: number, d: number, y: number, rb: number): [number, n
 }
 
 const SKIRT_DARK = 0.4; // how much darker the ground's skirt gets at the floor than at its top rim
+/** TV1 (R265, Nathan 2026-12-02: "render after"): while a pour stroke is held only the ground's shape is redrawn (the painted surface; no 3D grains, no litter),
+ *  the full tank is rebuilt once on release (render/viewer.ts `liveGround`). */
+export const GROUND_LIVE = { on: false };
 export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const pools = S.terrain.on && !!S.terrain.pools?.length, swamp = S.terrain.on; // shaped ground (custom terrain, a swamp's pools): finer mesh
   if (!S.substrate.show && !swamp) return;
@@ -1074,15 +1079,7 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const ra = (S.render.beams && S.light.type !== 'flat' ? 0 : roughOf(S.substrate)) / 100;
   // irregular, not a repeating wave: seeded value noise, domain-warped, three scales (about 130, 50 and 20 mm), a ridged octave for
   // sharper crests, and a slow noise that swells and calms the amplitude so some stretches are flat and others heaped
-  const sd = (S.layout.seed ?? 1) * 17.31, hs = (a: number, b: number) => { const t = Math.sin(a * 127.1 + b * 311.7 + sd) * 43758.5453; return t - Math.floor(t); };
-  const vn = (x: number, z: number) => { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, u = fx * fx * (3 - 2 * fx), w = fz * fz * (3 - 2 * fz);
-    return (hs(ix, iz) * (1 - u) + hs(ix + 1, iz) * u) * (1 - w) + (hs(ix, iz + 1) * (1 - u) + hs(ix + 1, iz + 1) * u) * w; };
-  const bump = (x: number, z: number) => {
-    const wx = x + 40 * (vn(x / 90 + 5, z / 90) - 0.5), wz = z + 40 * (vn(x / 90, z / 90 + 9) - 0.5); // warp: no straight rows
-    const lump = vn(wx / 130, wz / 130) - 0.5, mid = vn(wx / 50 + 3, wz / 50 + 7) - 0.5, ridge = 0.5 - Math.abs(vn(wx / 22 + 11, wz / 22 + 2) - 0.5) * 2;
-    const swell = 0.25 + 1.5 * vn(x / 260 + 20, z / 260 + 4);
-    return 48 * ra * swell * (0.5 * lump + 0.4 * mid + 0.25 * (ridge - 0.25));
-  };
+  const bump = sandBump(S.layout.seed, ra); // (scene/sandSkin.ts: the same lumps the swimmers' floor rests on)
   const top: number[][] = [], side: number[][] = [], N = swamp ? 72 : ra > 0 ? clamp(Math.round(Math.max(T.L, T.D) / 14), 16, 120) : 16, wy = waterY(T, S.water.level);
   // a bowl flares above its floor: the ground spreads out from the centre to meet the glass at its own height
   const bowl = shapeOf(T) === 'bowl', rb = bowl ? bowlDims(T).rb : 0;
@@ -1147,7 +1144,7 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   // of grains pressed against it (both cut it: a seam where the surface sliced the stones, a bare strip where it did not)
   // a blend with sand or mud patches: barely, or the sand there stops short of the glass (its stones then show partly,
   // pressed into the sand at the glass)
-  const gl = sub.show ? grainLook(sub) : null, gsh = gl && !bowl ? Math.min((gl.size[0] + gl.size[1]) / 2 * 0.55, grainPatchy(sub) ? 2.5 : Infinity) : 0;
+  const gl = sub.show && !GROUND_LIVE.on ? grainLook(sub) : null, gsh = gl && !bowl ? Math.min((gl.size[0] + gl.size[1]) / 2 * 0.55, grainPatchy(sub) ? 2.5 : Infinity) : 0;
   const clipIn = (poly: P[]) => { // keep the part at least gsh from every pane (the outlines are convex)
     if (!gsh) return poly;
     for (const e of footprint(T).edges) {
@@ -1262,12 +1259,13 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   for (let i = 1; i < fr.length - 1; i++) for (const p of [fr[0], fr[i], fr[i + 1]]) under.push([p[0], 0.3, -p[1]], [p[0] / ut, p[1] / ut]);
   mk(under, lay ? 0x8c8c8c : 0x9a9a9a, undefined, undefined, undefined, lay ? lecaTexture() : undefined);
   sc.userData.groundAt = (x: number, d: number) => G([x, d]); // the drawn ground, for the contact shadows (render/contact.ts)
+  sc.userData.groundSurfY = surfY; // height only, no noise lookup (the animals' blobs, every frame)
   sc.userData.groundSurface = SURF; // the same on the mesh's own triangles (draped things: render/contact.ts)
   // VF-C2 (fx embed): what the berm round a piece needs to look like the ground (render/contact.ts bermMesh)
   if (FX.embed && sub.show) sc.userData.groundSkin = { map: sub.type === 'custom' ? blendTexture(sub.custom, sub.custom.grains.length > 1 ? 'm' : 'a') : substrateTexture(sub.type), color: gd ? 0x6e6e6e : 0xffffff, tile, colAt: (x: number, d: number) => colAt([x, d]).slice(0, 6), terra }; // VF9: the ground's own bilinear colour (exactAt shaded each point by its ripple-scale slope: pale hard-edged slivers over the smoother ground, Nathan 2026-11-15)
   if (gl) for (const o of [...grainMeshes(S, T, (x, d) => G([x, d])), ...(bowl ? [] : glassGrains(S, T, (x, d) => G([x, d])[1]))]) sc.add(o);
   const gt = grainTop(gl); // litter lies on the grains
-  if (sub.litter?.density) for (const o of litterMeshes(S, T, (x, d) => { const p = SURF(x, d); p[1] += gt; return p; })) sc.add(o);
+  if (sub.litter?.density && !GROUND_LIVE.on) for (const o of litterMeshes(S, T, (x, d) => { const p = SURF(x, d); p[1] += gt; return p; })) sc.add(o);
 }
 
 /**
@@ -1387,13 +1385,23 @@ const shadowGeo = (() => { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math
  * A soft shadow on the ground under an animal: under the light above, strongest when it rests on the ground and
  * fading as it rises (gone by about two body lengths). Ellipse = body length x a share of its height, turned with it.
  */
-function contactShadow(S: TankSetup, T: Tank, x: number, depth: number, bottom: number, w: number, h: number, yaw: number) {
-  const g = groundHeight(S, T, x, depth), lift = Math.max(0, bottom - g), k = 0.5 * Math.exp(-lift / (0.5 * w));
-  if (k < 0.05 || lift > 1.6 * w) return null;
-  const m = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, opacity: k, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-  const s = 1 + lift / w * 0.9; // a higher fish casts a wider, softer shadow
-  m.scale.set(w * 0.95 * s, 1, Math.max(h * 0.5, w * 0.2) * s); m.rotation.y = yaw * D2R;
-  m.position.set(x, g + 0.5, -depth); m.userData.nolight = true; m.renderOrder = 1;
+function contactShadow(S: TankSetup, T: Tank, x: number, depth: number, bottom: number, w: number, h: number, yaw: number, roams = false, surf?: (x: number, d: number) => number) {
+  const m = new THREE.Mesh(surf ? new THREE.PlaneGeometry(1, 1, 6, 6).rotateX(-Math.PI / 2) : shadowGeo, new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  // SD1 pass 2: fitted to where the animal is NOW (roam.ts calls it each frame): on the ground under it (not at its home's height), darker and tighter near the floor, wider and fainter as it rises, gone past 1.6 lengths
+  const fit = (fx: number, fy: number, fz: number, fyaw: number) => {
+    const g = groundHeight(S, T, fx, -fz), lift = Math.max(0, fy - h / 2 - g), k = 0.5 * Math.exp(-lift / (0.5 * w)), s = 1 + lift / w * 0.9;
+    m.visible = k >= 0.05 && lift <= 1.6 * w; (m.material as THREE.MeshBasicMaterial).opacity = k;
+    m.scale.set(w * 1.1 * s, 1, Math.max(h * 0.6, w * 0.22) * s); m.rotation.y = fyaw * D2R; m.position.set(fx, g + 0.5, fz);
+    // SD2 (R263): the flat quad was cut through by the rippled sand mesh (up to ~15 mm), leaving jagged pale polygons in the blob (the big angelfish ones): drape its grid on the drawn surface
+    if (surf && m.visible) {
+      const p = m.geometry.attributes.position, sx = m.scale.x, sz = m.scale.z, c = Math.cos(m.rotation.y), si = Math.sin(m.rotation.y);
+      for (let i = 0; i < p.count; i++) { const a = p.getX(i) * sx, b = p.getZ(i) * sz; p.setY(i, surf(fx + a * c + b * si, a * si - b * c - fz) - g); }
+      p.needsUpdate = true; m.frustumCulled = false;
+    }
+  };
+  fit(x, bottom + h / 2, -depth, yaw);
+  if (!m.visible && !roams) return null;
+  m.userData.nolight = true; m.renderOrder = 1; m.userData.fit = fit;
   return m;
 }
 
@@ -1583,6 +1591,7 @@ export function buildTank(S: TankSetup & { units: Units }, T: Tank, selId: Sel, 
   const ghost = tankView.ghost || tankView.empty; // path 1 before a tank is chosen: the animals only, in an invisible box
   if (!ghost) { addTank(sc, S, T); addWater(sc, S, T); if (S.water.on) addAlgae(sc, T, waterY(T, S.water.level), LU); tagFrom(sc, 0, () => PART.glass); }
   let n0 = sc.children.length; if (!ghost) addSubstrate(sc, S, T); tagFrom(sc, n0, () => PART.ground);
+  for (const o of sc.children.slice(n0)) o.userData.ground = true; // swapGround replaces exactly these
   n0 = sc.children.length; if (!ghost) addBackdrop(sc, S.backdrop, T, S.render.rim, S.render.bgSides); tagFrom(sc, n0, o => solidIn(o) ? PART.hardscape : PART.glass);
   n0 = sc.children.length; addStand(sc, S, T);
   for (const o of sc.children.slice(n0)) o.userData.stand = true; // AR's stand toggle hides these
@@ -1607,6 +1616,22 @@ export function buildTank(S: TankSetup & { units: Units }, T: Tank, selId: Sel, 
  * disposed (audit #52-53: moving one fish rebuilt all 40 fish and 56 items, ~65 ms per drag step). Returns how many
  * parts were built.
  */
+/**
+ * Swap only the ground of a built tank for one drawn from S's current terrain, without its 3D grains and litter (a pour stroke in progress, `GROUND_LIVE`).
+ * Pieces, plants and animals stay where the last full build put them; the next full build puts them right.
+ */
+export function swapGround(b: BuiltTank, S: TankSetup, T: Tank) {
+  const sc = b.scene, tmp = new THREE.Scene();
+  GROUND_LIVE.on = true;
+  try { addSubstrate(tmp, S, T); } finally { GROUND_LIVE.on = false; }
+  const kids = [...tmp.children]; tagFrom(tmp, 0, () => PART.ground); for (const o of kids) o.userData.ground = true;
+  for (const o of sc.children.filter(o => o.userData.ground)) { sc.remove(o); disposeScene(o); }
+  applyLighting(tmp);
+  for (const o of kids) sc.add(o);
+  for (const k of ['groundAt', 'groundSurface', 'groundSkin'] as const) sc.userData[k] = tmp.userData[k];
+  sc.updateMatrixWorld(true);
+}
+
 export function patchTank(b: BuiltTank, S: TankSetup & { units: Units }, T: Tank, selId: Sel, selItem: Sel = null) {
   const n = addContents(b, S, T, selId, selItem, true);
   if (n) { applyLighting(b.scene); b.scene.updateMatrixWorld(true); }
@@ -1663,6 +1688,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
   // where animals rest and cling (scene/anchors.ts): the top of the solid piece (stone, wood, cave) under (x, depth) for
   // animals on the hardscape, else the ground; the glass, or the 3D wall where it covers the pane
   const rests = solids.filter(m => !m.userData.coral); // animals rest on rock, wood and caves, never on coral
+  const gSurf = sc.userData.groundSurfY as ((x: number, d: number) => number) | undefined; // the drawn sand surface: the animals' blobs lie on it (contactShadow)
   const A = anchors(S, T, { rise, down: solidProbe(T, rests), leaf: leafProbe(T, leaves, (x, d) => groundHeight(S, T, x, d)), under: underProbe(leaves, rests, (x, d) => groundHeight(S, T, x, d)), wall: (at, out, head, w) => onWall(S, T, at, out, head, w) });
   const top = (x: number, depth: number, hard: boolean, lv = 0) => A.rest(x, depth, hard, lv).p[1];
   // painted scatter patches (lane SB, render/brushmesh.ts): lying on the ground or the piece under each point; rebuilt only when
@@ -1804,7 +1830,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
         register(m, w, h);
       }
       if ((f.surface ?? 'floor') === 'floor') {
-        const w = fishTL(f, sp), sh = contactShadow(S, T, f.x, f.depth, groundHeight(S, T, f.x, f.depth) + rise(f.x, f.depth), w, w * 0.45, f.yaw); add(sh);
+        const w = fishTL(f, sp), sh = contactShadow(S, T, f.x, f.depth, groundHeight(S, T, f.x, f.depth) + rise(f.x, f.depth), w, w * 0.45, f.yaw, false, gSurf); add(sh);
         if (sh && cp) for (const [m] of snails) m.userData.shadow = sh; // follows the snail as it crawls
       }
       return;
@@ -1812,7 +1838,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     if (sp.kind === 'sessile') { // anemone, later clams: drawn by the reef builder, resting where it sits, never swimming (art/sessile.ts)
       if (!S.water.on) return;
       const w = fishTL(f, sp), m = sessileMesh(S, T, f, sp, base(f)); register(m, w, w * sp.aspect);
-      if ((f.surface ?? 'floor') === 'floor') add(contactShadow(S, T, f.x, f.depth, base(f), w * 0.8, w * 0.5, f.yaw));
+      if ((f.surface ?? 'floor') === 'floor') add(contactShadow(S, T, f.x, f.depth, base(f), w * 0.8, w * 0.5, f.yaw, false, gSurf));
       return;
     }
     if (!S.water.on && needsWater(sp)) return; // dry tank: fish stay in the scene data, hidden until the water is back
@@ -1864,6 +1890,8 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
         home: { x: m.position.x, y: m.position.y, z: m.position.z, yaw: e.y * R2D, pitch: e.z * R2D, roll: e.x * R2D } }, world: { S, T, rise } };
       m.userData.restY = sp.rest; // R240: the belly's depth below the body centre, body lengths (swim.ts swimContact)
       hookCalm(m); // the tail beat is set per fish while it hovers or digs (render/swim.ts)
+      { const mo = Object.values(MOUTH_ANAT).find(x => x.art === sp.art); if (mo) { // MG5: a fish with mouth anatomy gets its packed anatomy (userData.moA) and, lazily, the lining meshes; the pose fields are userData.gape / oper / protr / throat (render/mouth.ts)
+        const wm = mouthOnFor(sp.tl, mo); /* MG6: mouth only on fish of 64 mm and up; the rest are gills-only */ m.userData.moA = packMouth(mo, wm); void import('./mouthParts').then(r => { const g = m.children.find(c => (c as THREE.Group).isGroup) as THREE.Group | undefined; if (g && g.children[0]) r.addMouthParts(g, mo, g.children[0] as THREE.Mesh, wm); }); } }
     }
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);
     else if (clinger && rests) settleOnHard(m, { S, T, rise }, w, sp.rest * w - 1); // GZ1: a clinger placed on hardscape: snout belly point onto the exact surface (once the exact shapes have loaded)
@@ -1872,7 +1900,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     else if ((f.surface === 'hardscape' || f.surface === 'under') && crawlPace(sp.id)?.kind === 'shrimp') { m.userData.feeder = { id: f.id }; m.userData.swimmer = true; } // a shrimp perched on rock or wood stays put but keeps picking at it (render/crawl.ts feed)
     register(m, w, h);
     if (f.surface === 'hardscape' || f.surface === 'under') return;
-    const shadow = contactShadow(S, T, p.x, p.depth, y - h / 2, w, h, f.yaw); add(shadow);
+    const shadow = contactShadow(S, T, p.x, p.depth, y - h / 2, w, h, f.yaw, !!swim, gSurf); add(shadow);
     if (shadow && (swim || cp)) m.userData.shadow = shadow; // follows the animal as it roams
   };
   const fishPart = (f: Fish, key: string) => {
