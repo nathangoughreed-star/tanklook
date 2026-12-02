@@ -1,0 +1,586 @@
+{
+ "version": 10,
+ "name": "FOWLR 90 at night",
+ "units": "in",
+ "tanks": [
+  {
+   "tank": {
+    "L": 1219.1999999999998,
+    "H": 635,
+    "D": 457.2
+   },
+   "camera": {
+    "dist": 5000,
+    "az": -15,
+    "el": 5,
+    "zoom": 0.75
+   },
+   "render": {
+    "edge": "a2c",
+    "grid": false,
+    "rim": true,
+    "edges": true,
+    "beams": false,
+    "pop": 0.15,
+    "bg": "black",
+    "glass": "auto",
+    "bgSides": [
+     "back"
+    ],
+    "bgArc": 145,
+    "bgImages": [],
+    "glassType": "standard"
+   },
+   "light": {
+    "type": "led",
+    "count": 1,
+    "rows": 2,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 52,
+    "bright": 0.22,
+    "kelvin": 20000,
+    "room": 0,
+    "height": 50,
+    "tech": "led-reef"
+   },
+   "substrate": {
+    "show": true,
+    "type": "aragonite",
+    "custom": {
+     "grains": [
+      {
+       "grain": "sand",
+       "color": "#cbb894",
+       "share": 100
+      }
+     ],
+     "mix": 0.5
+    },
+    "fl": 25.4,
+    "fr": 25.4,
+    "bl": 50.8,
+    "br": 50.8
+   },
+   "layout": {
+    "id": "reef",
+    "seed": 9,
+    "dens": {
+     "hard": 3,
+     "plant": 0,
+     "animal": 0
+    },
+    "ground": true
+   },
+   "water": {
+    "on": true,
+    "level": 1,
+    "opacity": 0.22,
+    "color": "#2f86d0",
+    "salt": true
+   },
+   "terrain": {
+    "on": false,
+    "cols": 7,
+    "rows": 4,
+    "h": [],
+    "pools": []
+   },
+   "lid": "mesh",
+   "stand": {
+    "show": true,
+    "height": 760,
+    "finish": "black",
+    "style": "cabinet",
+    "table": {
+     "shape": "rect",
+     "L": 1256,
+     "D": 494,
+     "x": 0,
+     "z": 0
+    }
+   },
+   "backdrop": {
+    "kind": "none",
+    "depth": 50,
+    "seed": 1
+   },
+   "grow": {
+    "feed": "low",
+    "time": 0,
+    "mode": "rel"
+   },
+   "condition": {
+    "level": 0.05
+   },
+   "person": {
+    "show": false,
+    "height": 1750,
+    "side": "left"
+   },
+   "wall": {
+    "show": true,
+    "side": "back",
+    "color": "#3a3f4a"
+   },
+   "fish": [
+    {
+     "id": 5000,
+     "species": "yellowtang",
+     "x": 111.18911072686313,
+     "y": 308.37680265701204,
+     "depth": 193.08180691106244,
+     "yaw": 170,
+     "pitch": -2,
+     "roll": 3,
+     "bend": -0.09,
+     "tl": 209,
+     "fin": 0.69,
+     "uid": "f6rob6s74o4n"
+    },
+    {
+     "id": 5200,
+     "species": "ocellaris",
+     "x": 1127.0773149602114,
+     "y": 263.50661610020313,
+     "depth": 180.40675405254586,
+     "yaw": -16,
+     "pitch": 6,
+     "roll": 4,
+     "bend": -0.01,
+     "tl": 98,
+     "fin": 0.98,
+     "uid": "f6rob6hwg24o"
+    },
+    {
+     "id": 5201,
+     "species": "ocellaris",
+     "x": 778.3401246987282,
+     "y": 253.35491341375314,
+     "depth": 80.55634679133072,
+     "yaw": 5,
+     "pitch": 2,
+     "roll": 4,
+     "bend": -0.03,
+     "tl": 97,
+     "fin": 0.5,
+     "uid": "f6rob6oqst4p"
+    },
+    {
+     "id": 5400,
+     "species": "tailspotblenny",
+     "x": 538.5330042175948,
+     "y": 84.4854967035199,
+     "depth": 339.9869094430469,
+     "yaw": -162,
+     "pitch": -5,
+     "roll": 2,
+     "bend": -0.12,
+     "fin": 0.52,
+     "uid": "f6rob63iso4q"
+    },
+    {
+     "id": 5600,
+     "species": "firefish",
+     "x": 731.2677370548247,
+     "y": 255.4483034567022,
+     "depth": 326.7560096690431,
+     "yaw": 178,
+     "pitch": -5,
+     "roll": 1,
+     "bend": 0.02,
+     "tl": 89,
+     "fin": 0.71,
+     "uid": "f6rob6mhaj4r"
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 995353698,
+     "x": 646.7752426783247,
+     "depth": 231.4692911261972,
+     "lift": 0,
+     "yaw": -117,
+     "pitch": 1,
+     "tilt": -1,
+     "size": 321,
+     "uid": "i1jfm6c3"
+    },
+    {
+     "id": 2,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 598191475,
+     "x": 839.2579029985832,
+     "depth": 271.25997014945096,
+     "lift": 0,
+     "yaw": -174,
+     "pitch": -2,
+     "tilt": -1,
+     "size": 188,
+     "uid": "ig4dk8n"
+    },
+    {
+     "id": 3,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 319535290,
+     "x": 781.4304088274386,
+     "depth": 326.0460537134685,
+     "lift": 0,
+     "yaw": -106,
+     "pitch": -3,
+     "tilt": 3,
+     "size": 152,
+     "uid": "iroclq1"
+    },
+    {
+     "id": 4,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 183425748,
+     "x": 646.8094770201698,
+     "depth": 336.57428554961956,
+     "lift": 0,
+     "yaw": 124,
+     "pitch": 3,
+     "tilt": 3,
+     "size": 225,
+     "uid": "i1u6s2r6"
+    },
+    {
+     "id": 5,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 865709628,
+     "x": 520.3141092317844,
+     "depth": 322.5318500567423,
+     "lift": 0,
+     "yaw": 55,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 211,
+     "uid": "i1xssuj"
+    },
+    {
+     "id": 6,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 814807181,
+     "x": 390.10002928917055,
+     "depth": 227.61891933181005,
+     "lift": 0,
+     "yaw": -40,
+     "pitch": -2,
+     "tilt": 0,
+     "size": 164,
+     "uid": "i18o211a"
+    },
+    {
+     "id": 7,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 972535472,
+     "x": 479.3059345913763,
+     "depth": 189.28705372617978,
+     "lift": 0,
+     "yaw": -165,
+     "pitch": 2,
+     "tilt": -1,
+     "size": 206,
+     "uid": "i17a9el9"
+    },
+    {
+     "id": 8,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 259137573,
+     "x": 551.034633388189,
+     "depth": 150.28666758388792,
+     "lift": 0,
+     "yaw": -95,
+     "pitch": -3,
+     "tilt": -1,
+     "size": 212,
+     "uid": "i1kk04mb"
+    },
+    {
+     "id": 9,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 369721621,
+     "x": 691.3882151983556,
+     "depth": 136.08980596729648,
+     "lift": 0,
+     "yaw": 34,
+     "pitch": -2,
+     "tilt": 2,
+     "size": 226,
+     "uid": "i7bx8xq"
+    },
+    {
+     "id": 10,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 647784127,
+     "x": 868.4477015040751,
+     "depth": 206.92471605452428,
+     "lift": 0,
+     "yaw": 138,
+     "pitch": -3,
+     "tilt": 0,
+     "size": 179,
+     "uid": "i1j7vvip"
+    },
+    {
+     "id": 11,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 277031933,
+     "x": 677.7097070243384,
+     "depth": 224.0227469815706,
+     "lift": 178,
+     "yaw": 114,
+     "pitch": 1,
+     "tilt": -1,
+     "size": 185,
+     "uid": "ib6ipyf"
+    },
+    {
+     "id": 12,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 273249741,
+     "x": 636.6786052062026,
+     "depth": 233.23012357965123,
+     "lift": 253,
+     "yaw": -134,
+     "pitch": -1,
+     "tilt": -1,
+     "size": 160,
+     "uid": "i1ge9vr"
+    },
+    {
+     "id": 13,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 416859719,
+     "x": 936.5222991845011,
+     "depth": 68.96282300032675,
+     "lift": 0,
+     "yaw": -178,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 45,
+     "uid": "i1jdcxe6"
+    },
+    {
+     "id": 14,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 913442503,
+     "x": 1046.2967067919672,
+     "depth": 361.99994034513827,
+     "lift": 0,
+     "yaw": -21,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 52,
+     "uid": "i1mm5pz1"
+    },
+    {
+     "id": 15,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 130953750,
+     "x": 946.7373008709401,
+     "depth": 108.83929302088917,
+     "lift": 0,
+     "yaw": -22,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 37,
+     "uid": "i1wpvns8"
+    },
+    {
+     "id": 16,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 74156921,
+     "x": 686.1747287564725,
+     "depth": 375.8731037512421,
+     "lift": 0,
+     "yaw": -102,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 44,
+     "uid": "i1pb02q6"
+    },
+    {
+     "id": 17,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 638657352,
+     "x": 975.6471095645427,
+     "depth": 365.4525000330806,
+     "lift": 0,
+     "yaw": -158,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 46,
+     "uid": "ia1zsaw"
+    },
+    {
+     "id": 18,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 727804516,
+     "x": 810.9046697726101,
+     "depth": 94.14107215605677,
+     "lift": 0,
+     "yaw": 55,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 44,
+     "uid": "i1itzo52"
+    },
+    {
+     "id": 19,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 420301443,
+     "x": 869.5900162480026,
+     "depth": 96.72195040293037,
+     "lift": 0,
+     "yaw": -63,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 47,
+     "uid": "io0hse2"
+    },
+    {
+     "id": 20,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 350071654,
+     "x": 140.0919954886788,
+     "depth": 140.0919954886788,
+     "lift": 0,
+     "yaw": 86,
+     "pitch": 1,
+     "tilt": -1,
+     "size": 412,
+     "uid": "i1o2cnhb"
+    },
+    {
+     "id": 21,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 823724280,
+     "x": 1109.9596565641473,
+     "depth": 183.19722486981075,
+     "lift": 0,
+     "yaw": -104,
+     "pitch": 1,
+     "tilt": -1,
+     "size": 391,
+     "uid": "ipn80zv"
+    },
+    {
+     "id": 22,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 752500680,
+     "x": 269.4076836320746,
+     "depth": 355.6181423943385,
+     "lift": 0,
+     "yaw": 175,
+     "pitch": 0,
+     "tilt": -1,
+     "size": 399,
+     "uid": "i13cz4em"
+    },
+    {
+     "id": 23,
+     "kind": "stone",
+     "variant": "liverock",
+     "seed": 16609707,
+     "x": 355.6181423943385,
+     "depth": 75.6,
+     "lift": 0,
+     "yaw": -101,
+     "pitch": 1,
+     "tilt": -1,
+     "size": 360,
+     "uid": "iv663s3"
+    },
+    {
+     "id": 24,
+     "kind": "coral",
+     "variant": "montipora",
+     "seed": 740497583,
+     "x": 609.72447432008,
+     "depth": 240.41497540760218,
+     "lift": 343,
+     "yaw": -38,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 164,
+     "uid": "i1gyucp4"
+    },
+    {
+     "id": 25,
+     "kind": "coral",
+     "variant": "acropora",
+     "seed": 251610351,
+     "x": 700.8278516517661,
+     "depth": 220.20367507967885,
+     "lift": 264,
+     "yaw": -70,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 201,
+     "uid": "i1hz774"
+    },
+    {
+     "id": 26,
+     "kind": "coral",
+     "variant": "mushroom",
+     "seed": 854608551,
+     "x": 586.5388812398796,
+     "depth": 58.64784472148173,
+     "lift": 0,
+     "yaw": 98,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 132,
+     "uid": "ihg8qgk"
+    }
+   ],
+   "patches": [],
+   "tech": {
+    "rows": {
+     "filter": "none",
+     "heater": "none",
+     "chiller": "none",
+     "co2": "none",
+     "ferts": "none",
+     "air": "none",
+     "uv": "none",
+     "skimmer": "none",
+     "flow": "none",
+     "ato": "none",
+     "surfskim": "none"
+    },
+    "heaters": [],
+    "filters": []
+   },
+   "stockFirst": true
+  }
+ ],
+ "active": 0,
+ "camLock": true
+}
