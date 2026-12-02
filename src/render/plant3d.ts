@@ -43,7 +43,9 @@ const JMOSS = JMOSS_TEX as unknown as { mat: Rect4; mats: Rect4[]; matCover: num
  *  vertex colour is white, carrying only the form shading, tint and jitter), 'lum' = the texture's light and dark over
  *  the species' own vertex colours (the default since 2026-11-26: Nathan, 'too pale': the sheets' own greens are pale lime;
  *  lum keeps the approved species palette and the painted detail), 'off' = vertex colours alone, as before the textures. */
-export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off' };
+export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 1 };
+// (VP2: how strongly neighbouring stems differ, 1 = shipped, 0 = off; the dev server takes ?vp2=N for the A/B strips)
+if (import.meta.env?.DEV && typeof location !== 'undefined') { const q = Number(new URLSearchParams(location.search).get('vp2')); if (Number.isFinite(q) && new URLSearchParams(location.search).has('vp2')) plant3d.stemVar = q; }
 /** 'lum' mode: no channel of the texture's mean counts as darker than this share of its luminance (see the leaf colours). */
 const LUM_FLOOR = 0.6;
 /** Leaf sheets that keep their own painted colour under 'lum' (Nathan 2026-11-26, picked from strips: the crypts' painted
@@ -606,12 +608,12 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
     // the plant's own stems: a cutting (the lower third) shows from when the stem comes in, the rest grows up by g0
     // variety (VP2, V06): neighbouring stems differ in height (never above the plant's own top), lean and spacing (pulled
     // toward a few loose groups); placement only, its own random stream (null = off, so every plant is built as before)
-    const Vs = Vy ? rng(seed * 5153 + 67) : null, groups = Vs ? [0, 1, 2].map(() => inside(Vs, base, () => Math.sqrt(Vs()))) : [];
+    const sv = plant3d.stemVar, Vs = Vy && sv > 0 ? rng(seed * 5153 + 67) : null, groups = Vs ? [0, 1, 2].map(() => inside(Vs, base, () => Math.sqrt(Vs()))) : [];
     const spread = (b: THREE.Vector3, top: number, lean: THREE.Vector3) => {
       if (!Vs) return top;
-      b.lerp(groups[Math.floor(Vs() * 3)], 0.25 + 0.25 * Vs());
-      lean.multiplyScalar(1 + 1.3 * Vs());
-      return top * (0.72 + 0.28 * Vs() ** 0.6);
+      b.lerp(groups[Math.floor(Vs() * 3)], Math.min(0.9, (0.25 + 0.25 * Vs()) * sv));
+      lean.multiplyScalar(1 + 1.3 * sv * Vs());
+      return top * (1 - Math.min(0.7, 0.28 * sv) * (1 - Vs() ** 0.6));
     };
     const CUT = 0.35, own0: { at: (t: number) => THREE.Vector3; top: number; T: (t: number) => number; pc: number }[] = [];
     for (let s = 0; s < n; s++) {
