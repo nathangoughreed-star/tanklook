@@ -98,7 +98,11 @@ describe('SF: no fixed minimum sump (Nathan 2026-10-26: "drop"); the limit is th
 });
 
 describe('SF: the sump must fit inside the stand (Nathan 2026-10-26: "just say it wont fit in the stand and dont allow both the sump and stand")', () => {
-  const sumped = (id: string, sump?: string) => tankOf(id, true, { ...withUnits({ rows: {} }, 'filter', [{ kind: 'sump' }]), ...(sump ? { sump: sumpFromModel(getTankModel(sump)!) } : {}) });
+  const sumped = (id: string, sump?: string) => {
+    const S = tankOf(id, true, { ...withUnits({ rows: {} }, 'filter', [{ kind: 'sump' }]), ...(sump ? { sump: sumpFromModel(getTankModel(sump)!) } : {}) });
+    S.stand = { ...S.stand, product: undefined, generic: true }; // the generic closed cabinet: the open-bay stands have their own rule (sq1baygear.test.ts)
+    return S;
+  };
   it('the room inside a cabinet: its outline less the panels, its height less the top and the kick plate', () => {
     const S = sumped('g75'), t = glassThickness(S.tank, S.render.glass), h = S.stand.height, r = standInside(S)!;
     expect(S.stand.style).toBe('cabinet');
@@ -127,6 +131,7 @@ describe('SF: the sump must fit inside the stand (Nathan 2026-10-26: "just say i
 describe('SF: what does not fit, said', () => {
   it('a 55 gal under a 40 breeder: too long and too tall, with the room inside', () => {
     const S = tankOf('g40b', true, { ...withUnits({ rows: {} }, 'filter', [{ kind: 'sump' }]), sump: sumpFromModel(getTankModel('g55')!) });
+    S.stand = { ...S.stand, product: undefined, generic: true }; // the generic closed cabinet (open-bay stands: sq1baygear.test.ts)
     const m = standMisfit(S, sumpOf(S)!), r = standInside(S)!;
     expect(m.map(x => x.side)).toContain('long');
     expect(m.find(x => x.side === 'long')!.room).toBeCloseTo(r.L, 6);
