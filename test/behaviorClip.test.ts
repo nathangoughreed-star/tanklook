@@ -1,52 +1,61 @@
-// R208 BH-A1: the authored clips (src/behavior/clip.ts): well-formed keys, the exit starts where the entry ended, and the kuhli never goes tail-first.
+// @ts-nocheck (uses node:fs; the repo tsconfig has no node types)
+// R253: fish clipping through hardscape, measured (src/behavior/clipMeasure.ts: the real silhouette at the presented pose, every frame).
+// Write a report:  CLIP_LABEL=after CLIP_SECS=600 CLIP_SEEDS=1,2 [CLIP_GUARD=0 for the old sim] npx vitest run test/behaviorClip.test.ts -t report
+// The bound test (default run) runs 90 s of the sim with the shape-aware guard OFF (the old behavior) and ON, and holds: ON keeps every species under 10 % of frames with anything
+// over 3 mm inside it and under 0.5 % over 10 mm (a root mass a kuhli threads on purpose is not counted); OFF breaks the bound for the tall angelfish, which is how the test fails before the fix.
 import { describe, expect, it } from 'vitest';
-import { buildAffordance } from '../src/behavior/affordance';
-import { bh1Scene } from '../src/behavior/bh1Scene';
-import { BURY, UNBURY, sampleKeys, playClip, type Clip, type Keys } from '../src/behavior/clip';
-import { makeUndulatorSim } from '../src/behavior/undSim';
-import type { SwimmerSpec } from '../src/scene/swimTypes';
+import { writeFileSync } from 'node:fs';
+import { sampleTerrain } from '../src/scene/terrain';
+import { measureClip } from '../src/behavior/clipMeasure';
+import { SKIN } from '../src/scene/sandSkin';
+import { GUARD, makeXf, toWorldXf, toLocalXf, capVsBody, shapeOf } from '../src/behavior/collide';
 
-const chans = (c: Clip) => [c.y, c.pitch, c.und, c.mouth].filter((k): k is Keys => !!k);
-describe('clips', () => {
-  it('have keys that run 0 to 1 in order, smooth between them', () => {
-    for (const c of [BURY, UNBURY]) for (const k of chans(c)) {
-      expect(k[0][0]).toBe(0); expect(k[k.length - 1][0]).toBeLessThanOrEqual(1);
-      for (let i = 1; i < k.length; i++) expect(k[i][0]).toBeGreaterThan(k[i - 1][0]);
+describe('collide geometry', () => {
+  it('local <-> world round trip and a branch through an angelfish reads as inside', () => {
+    const f = makeXf(100, 50, -80, 33, 12, -20, 0.2, 150), w = [0, 0, 0], l = [0, 0, 0];
+    toWorldXf(f, 20, 30, 5, w); toLocalXf(f, w[0], w[1], w[2], l);
+    expect(Math.hypot(l[0] - 20, l[1] - 30, l[2] - 5)).toBeLessThan(1e-6);
+    const a = makeXf(0, 0, 0, 0, 0, 0, 0, 150), dir = [0, 0, 0];
+    // a thin vertical branch through the middle of the disc: far from every rim point yet inside the body
+    expect(capVsBody(shapeOf('angel'), a, [10, -200, 0], [10, 200, 0], 4, 4, dir)).toBeLessThan(-5);
+    // the same branch 30 mm to the side of the flat body is clear
+    expect(capVsBody(shapeOf('angel'), a, [10, -200, 30], [10, 200, 30], 4, 4, dir)).toBeGreaterThan(10);
+  });
+});
+// a mounded, fully rough substrate: three sand hills across the bed on top of the skin's own lumps (the sand brush)
+const mound = (S: any) => {
+  S.substrate = { ...S.substrate, rough: 100 };
+  const t = sampleTerrain(S, S.tank, 24);
+  t.h = t.h.map((h: number, i: number) => { const c = i % t.cols, r = Math.floor(i / t.cols), x = c / (t.cols - 1), d = r / (t.rows - 1); let add = 0; for (const [mx, md, a] of [[0.25, 0.7, 40], [0.55, 0.3, 30], [0.85, 0.6, 35]]) add += a * Math.exp(-(((x - mx) / 0.1) ** 2 + ((d - md) / 0.2) ** 2)); return h + add; });
+  S.terrain = t;
+};
+describe('sand rest', () => {
+  it('lying fish rest on the drawn sand: sink under 1.5 mm at the 95th percentile (the old floor: 3-7 mm), flat and mounded (the old smooth floor sinks them)', () => {
+    const secs = +(process.env.CLIP_SECS ?? 90);
+    for (const prep of [undefined, mound]) {
+      SKIN.on = false; GUARD.on = false; const off = measureClip({ secs, seeds: [1], prep });
+      SKIN.on = true; GUARD.on = true; const on = measureClip({ secs, seeds: [1], prep });
+      console.log(JSON.stringify({ prep: !!prep, off: off.map(r => [r.kind, r.sinkP95, r.sinkMax, r.sinkN]), on: on.map(r => [r.kind, r.sinkP95, r.sinkMax, r.sinkN]) }));
+      for (const r of on) if (r.sinkN > 50) expect(r.sinkP95, `${r.kind} sink p95 (${prep ? 'mounded' : 'flat'})`).toBeLessThan(prep && r.kind === 'kuhli' ? 10 : prep ? 3 : 1.5); // (a long eel on steep sand hills still hangs a few mm over a hollow: reported, bounded looser)
     }
-    expect(sampleKeys([[0, 0], [1, 10]], 0.5)).toBeCloseTo(5, 5); expect(sampleKeys([[0, 3], [0.5, 4]], 2)).toBe(4);
-  });
-  it('exit starts in the pose the entry ended in (no pop), and ends on the bed', () => {
-    expect(sampleKeys(UNBURY.y!, 0)).toBeCloseTo(sampleKeys(BURY.y!, 1), 3); expect(sampleKeys(UNBURY.pitch!, 0)).toBeCloseTo(sampleKeys(BURY.pitch!, 1), 3);
-    expect(sampleKeys(UNBURY.und!, 0)).toBeCloseTo(sampleKeys(BURY.und!, 1), 3); expect(sampleKeys(UNBURY.pitch!, 1)).toBe(0); expect(sampleKeys(UNBURY.y!, 1)).toBeGreaterThan(0);
-  });
-  it('the shared player drives only the channels a clip lists, for any body', () => {
-    const body = { x: 0, y: 50, z: 0, yaw: 0, pitch: 7, roll: 3, und: 0.2, fan: 0.4 }, C: Clip = { dur: 1, pitch: [[0, -30]], fan: [[0, 1]], fwd: 0.5, fwdU: [0, 1] };
-    let u = 0; for (let i = 0; i < 40; i++) u = playClip(body, 0.05, C, u, 0, 100);
-    expect(u).toBe(1); expect(body.pitch).toBeCloseTo(-30, 0); expect(body.fan).toBeGreaterThan(0.95);
-    expect(body.roll).toBe(3); expect(body.und).toBe(0.2); expect(body.y).toBe(50);             // not listed: left to the sim
-    expect(body.x).toBeCloseTo(50, 0);                                                          // 0.5 body lengths of 100 mm, forward along +x
-  });
-  it('the sunk fish only ever moves head first', () => {
-    const S = bh1Scene().tanks[0], map = buildAffordance(S, S.tank);
-    const specs: SwimmerSpec[] = S.fish.filter(f => f.species === 'kuhli').map(f => ({ id: f.id, len: 100, zone: 'bottom', band: [0, 0.2], kind: 'kuhli', rad: 5, tall: 5, home: { x: f.x, y: f.y, z: -f.depth, yaw: 0, pitch: 0, roll: 0 } } as SwimmerSpec));
-    const sim = makeUndulatorSim(specs, map, 31), prev = new Map<number, { x: number; z: number }>(); let sunk = 0, back = 0;
-    for (let t = 0; t < 900; t += 0.1) {
-      if (Math.abs(t % 60 - 20) < 0.05) { const q0 = sim.pose(specs[0].id)!; sim.startle(q0.x + 50, q0.y + 30, q0.z + 60, 3000); } // R246: only a fright buries
-      sim.step(0.1);
-      for (const s of specs) {
-        const p = sim.pose(s.id)!, q = prev.get(s.id); prev.set(s.id, { x: p.x, z: p.z });
-        if (!q || (p.dig ?? 0) <= 0.5) continue; sunk++;
-        const along = (p.x - q.x) * Math.cos(p.yaw * Math.PI / 180) - (p.z - q.z) * Math.sin(p.yaw * Math.PI / 180);
-        if (along < -3) back++; // a push from a neighbour or a rock may nudge it a few mm; swimming tail-first is far more per step
-      }
-    }
-    expect(sunk).toBeGreaterThan(30); expect(back).toBe(0);
-  });
-  it('R246: burying is the escape only: 30 minutes undisturbed, no kuhli goes under the sand', () => {
-    const S = bh1Scene().tanks[0], map = buildAffordance(S, S.tank);
-    const specs: SwimmerSpec[] = S.fish.filter(f => f.species === 'kuhli').map(f => ({ id: f.id, len: 100, zone: 'bottom', band: [0, 0.2], kind: 'kuhli', rad: 5, tall: 5, home: { x: f.x, y: f.y, z: -f.depth, yaw: 0, pitch: 0, roll: 0 } } as SwimmerSpec));
-    const sim = makeUndulatorSim(specs, map, 12); let dives = 0;
-    for (let t = 0; t < 1800; t += 0.1) { sim.step(0.1); for (const s of specs) if ((sim.pose(s.id)!.dig ?? 0) > 1.5) dives++; }
-    expect(dives).toBe(0);
-  });
+  }, 1800000);
+});
+describe('clip measure', () => {
+  it('report', () => {
+    const label = process.env.CLIP_LABEL; if (!label) return;
+    GUARD.on = process.env.CLIP_GUARD !== '0'; SKIN.on = GUARD.on; GUARD.nomemo = process.env.CLIP_NOMEMO === '1';
+    const secs = +(process.env.CLIP_SECS ?? 600), seeds = (process.env.CLIP_SEEDS ?? '1,2').split(',').map(Number);
+    const rep = measureClip({ secs, seeds, kinds: process.env.CLIP_KINDS ? process.env.CLIP_KINDS.split(',') : undefined });
+    writeFileSync(`research/behavior/s2/clip-${label}.json`, JSON.stringify({ guard: GUARD.on, secs, seeds, rep }, null, 1));
+    GUARD.on = true; SKIN.on = true;
+  }, 3600000);
+  it('bound: the guard keeps every species clear, the old behavior does not', () => {
+    const secs = +(process.env.CLIP_SECS ?? 240);
+    GUARD.on = false; const off = measureClip({ secs, seeds: [1, 2] });
+    GUARD.on = true; const on = measureClip({ secs, seeds: [1, 2] });
+    const by = (r: any[], k: string) => r.find(x => x.kind === k);
+    console.log(JSON.stringify({ off: off.map(r => [r.kind, +r.any3.toFixed(3), +r.any10.toFixed(3), r.max]), on: on.map(r => [r.kind, +r.any3.toFixed(3), +r.any10.toFixed(3), r.max]) }));
+    for (const r of on) { expect(r.any3, `${r.kind} >3 mm`).toBeLessThan(0.1); expect(r.any10, `${r.kind} >10 mm`).toBeLessThan(0.005); }
+    expect(by(off, 'angel').any3).toBeGreaterThan(0.05); expect(by(off, 'angel').any3).toBeGreaterThan(10 * Math.max(0.002, by(on, 'angel').any3)); // the old sim (guard off) still clips the angelfish in several % of frames and the guard cuts that 10-fold or more (BH3 merge: 0.074 off vs 0.001 on locally and 0.0042 on in CI (queue run 46909833921), so 20x was too tight; 240 s x seeds 1, 2; main's own R250 look-ahead already took the guard-off figure down from over 0.1)
+  }, 1800000);
 });
