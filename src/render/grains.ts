@@ -127,13 +127,21 @@ const grainTexs = new Map<string, THREE.CanvasTexture>();
  * few mineral flecks; `rough` adds fine light and dark speckle and small pits (a granular, unpolished face). Glass
  * (`clear`): a plain face with faint swirls only. Quantized to fifths, so at most 12 textures.
  */
-function grainTex(rough: number, clear: boolean) {
-  const rq = Math.round(rough * 5) / 5, key = `${rq}${clear}`; let t = grainTexs.get(key); if (t) return t;
+function grainTex(rough: number, clear: boolean, mineral = sb2().m ?? 0.4) {
+  const rq = Math.round(rough * 5) / 5, mq = clear ? 0 : Math.round(mineral * 4) / 4, key = `${rq}${clear}${mq}`; let t = grainTexs.get(key); if (t) return t;
   const N = 128, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d')!, r = rng(131 + rq * 10);
   x.fillStyle = clear ? '#f4f4f4' : '#e6e6e6'; x.fillRect(0, 0, N, N);
   const dot = (px: number, py: number, rad: number, fill: string) => { x.fillStyle = fill; for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { x.beginPath(); x.arc(px + ox, py + oy, rad, 0, Math.PI * 2); x.fill(); } };
   // soft mottle: big faint blotches
-  for (let i = 0; i < (clear ? 6 : 26); i++) dot(r() * N, r() * N, 8 + r() * 22, r() < 0.5 ? `rgba(0,0,0,${0.03 + r() * 0.04})` : `rgba(255,255,255,${0.03 + r() * 0.05})`);
+  for (let i = 0; i < (clear ? 6 : 26); i++) dot(r() * N, r() * N, 8 + r() * 22, r() < 0.5 ? `rgba(0,0,0,${(0.03 + r() * 0.04) * (1 + 4 * mq)})` : `rgba(255,255,255,${(0.03 + r() * 0.05) * (1 + 3 * mq)})`);
+  // SB2 mineral look (mq 0 = as before): a grain's own mottling, a few quartz veins and dark / pale inclusions, so one stone is not one flat colour
+  if (!clear && mq > 0) {
+    for (let i = 0; i < Math.round(mq * 8); i++) { // veins: thin lines across the tile, wrapped so it tiles
+      const y0 = r() * N, x0 = r() * N, l = 30 + r() * 70, dy = (r() - 0.5) * 50; x.strokeStyle = r() < 0.7 ? `rgba(255,252,240,${0.25 + 0.4 * mq})` : `rgba(30,22,16,${0.25 + 0.35 * mq})`; x.lineWidth = 0.7 + r() * 1.8 * mq;
+      for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { x.beginPath(); x.moveTo(x0 + ox, y0 + oy); x.lineTo(x0 + l + ox, y0 + dy + oy); x.stroke(); }
+    }
+    for (let i = 0; i < Math.round(mq * 30); i++) dot(r() * N, r() * N, 2 + r() * 5, r() < 0.5 ? `rgba(25,20,15,${0.2 + 0.3 * mq})` : `rgba(255,250,235,${0.2 + 0.3 * mq})`);
+  }
   if (!clear) {
     for (let i = 0; i < 10; i++) dot(r() * N, r() * N, 1 + r() * 2.2, r() < 0.5 ? `rgba(20,16,12,${0.25 + r() * 0.3})` : `rgba(255,252,245,${0.3 + r() * 0.3})`); // mineral flecks
     const n = Math.round(rq * 1600);
@@ -185,7 +193,7 @@ const glassMats = new Map<THREE.Material, THREE.MeshBasicMaterial>();
 /** A grain's shape for the glass row: its colours times a fixed soft light baked in (lit from above, the faces toward
  *  either pane a little, darker toward the rim), so an unlit stone still reads round, not as a flat coin. */
 /** SB2 experiment knob (window.__SB2, tests only): o = old shading, f / b = glass-row detail of the front / back row (0 = 20 faces, 1 = 80), r = back row on (0 / 1), all = emit every row x detail tagged for visibility A/B. */
-const sb2 = (): { o?: number; f?: number; b?: number; r?: number; k?: number; all?: number } => (globalThis as { __SB2?: object }).__SB2 ?? {};
+const sb2 = (): { o?: number; f?: number; b?: number; r?: number; k?: number; m?: number; all?: number } => (globalThis as { __SB2?: object }).__SB2 ?? {};
 const glassGeos = new Map<THREE.BufferGeometry, THREE.BufferGeometry>(), glassGeosOld = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();
 function glassGeo(g: THREE.BufferGeometry) {
   const old = !!sb2().o, cache = old ? glassGeosOld : glassGeos;
@@ -216,7 +224,7 @@ export function grainKinds(g: GrainLook, close = false): ScatterKind[] {
  * Added to the lit shader (render/lighting.ts aqPatch) through its `post` hook.
  */
 function stoneMat(rough: number, opacity: number) {
-  const rq = Math.round(rough * 10) / 10, oq = Math.round(opacity * 20) / 20, clear = oq < 0.95, key = `stone${rq}|${oq}`;
+  const rq = Math.round(rough * 10) / 10, oq = Math.round(opacity * 20) / 20, clear = oq < 0.95, key = `stone${rq}|${oq}|${sb2().m ?? 0.4}`;
   let m = grainMat.get(key); if (m) return m;
   m = new THREE.MeshBasicMaterial({ vertexColors: true, map: grainTex(rq, clear) });
   const gloss = (1 - rq) ** 2 * (clear ? 1.1 : 0.45), shin = (8 + (1 - rq) * 70).toFixed(1), gc = clear ? Math.min(1, (1 - oq) / 0.7) : 0;
@@ -509,3 +517,5 @@ function sortField(S: TankSetup, ground: GroundAt, layer: number, loose = 1) {
     return Math.max(0, Math.min(1, 0.3 + loose * (1.1 * (n(x / 110, d / 110) - 0.5) + 0.45 * hollow))); // GB2: sorting fades out with the blend's Mixed
   };
 }
+
+(globalThis as { __SB2tex?: unknown }).__SB2tex = grainTex; // SB2 test hook (GPU A/B swaps the texture)
