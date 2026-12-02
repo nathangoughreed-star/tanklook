@@ -15,9 +15,9 @@ const DBG = typeof location !== 'undefined' ? +(new URLSearchParams(location.sea
 const v4 = () => ({ value: new THREE.Vector4() });
 /** uMoK = channels (gape, oper, protr, throat); uMoA = mouth line (x of the lip front, y there, slope); uMoJ = jaw hinge (x, y), max gape angle (rad), slit softness;
  *  uMoR / uMoH = x of the gill cover's rear edge / front hinge at 4 heights; uMoY = (top y, bottom y, flare lift, slit softness). All in the unit body frame (nose x = +0.5, y up, z across). */
-export const MOUTH_U = { uMoB: { value: 0 }, uMoK: v4(), uMoA: v4(), uMoJ: v4(), uMoR: { value: new THREE.Matrix4() }, uMoH: { value: new THREE.Matrix4() }, uMoY: v4() };
+export const MOUTH_U = { uMoB: { value: 0 }, uMoM: { value: 1 }, uMoK: v4(), uMoA: v4(), uMoJ: v4(), uMoR: { value: new THREE.Matrix4() }, uMoH: { value: new THREE.Matrix4() }, uMoY: v4() };
 
-export const MOUTH_DECL = DBG === -1 ? '' : `uniform vec4 uMoK, uMoA, uMoJ, uMoY; uniform float uMoB; uniform mat4 uMoR, uMoH; varying vec3 vMoR, vMoL; varying float vMoV, vMoG;
+export const MOUTH_DECL = DBG === -1 ? '' : `uniform vec4 uMoK, uMoA, uMoJ, uMoY; uniform float uMoB, uMoM; uniform mat4 uMoR, uMoH; varying vec3 vMoR, vMoL; varying float vMoV, vMoG;
 float moAt(mat4 a, int i) { return a[i / 4][i - 4 * (i / 4)]; }
 float moSm(mat4 a, float f) { f = clamp(f, 0.0, 1.0) * 15.0; int i = int(min(floor(f), 14.0)); float t = f - float(i), p0 = moAt(a, max(i - 1, 0)), p1 = moAt(a, i), p2 = moAt(a, i + 1), p3 = moAt(a, min(i + 2, 15)); // Catmull-Rom through the 16 samples
   return 0.5 * (2.0 * p1 + (p2 - p0) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t * t + (3.0 * p1 - p0 - 3.0 * p2 + p3) * t * t * t); }`;
@@ -64,7 +64,7 @@ if (uMoY.w > 0.0) { // a species with anatomy: closed it keeps a faint lip line 
 }
 `;
 /** Fragment, B (after the paint is read): the lips and the gill rim take the lining colour (dark pink), so the opening has an edge, not a cut. */
-export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { float dmf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y); if (dmf > 0.0 && dmf < 1.0 && abs(vMoR.x - moSm(uMoR, dmf)) < 0.0012) diffuseColor.rgb = vec3(1.0, 0.0, 1.0); }' : ''}diffuseColor.a *= moCov; { float mrw = (0.0022 + 0.0105 * min(1.0, uMoK.x * 4.0)) * (0.0 + 1.0 * smoothstep(0.1, 0.5, (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x))), /* MG4: the rim thins to nothing toward the mouth corner (no pink patch there) */ mgw = 0.002 + 0.003 * min(1.0, uMoK.y * 3.0);
+export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { float dmf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y); if (dmf > 0.0 && dmf < 1.0 && abs(vMoR.x - moSm(uMoR, dmf)) < 0.0012) diffuseColor.rgb = vec3(1.0, 0.0, 1.0); }' : ''}diffuseColor.a *= moCov; { float mrw = (0.0022 + 0.0105 * min(1.0, uMoK.x * 4.0)) * uMoM * (0.0 + 1.0 * smoothstep(0.1, 0.5, (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x))), /* MG4: the rim thins to nothing toward the mouth corner (no pink patch there) */ mgw = 0.002 + 0.003 * min(1.0, uMoK.y * 3.0);
   if (moE < mrw) { float mq = 1.0 - min(moE / mrw, 1.0); float mst = (0.38 + 0.27 * min(1.0, dot(uMoK.xy, vec2(1.0)) * 3.0)) * mq * mq * (3.0 - 2.0 * mq); vec3 mpk = vec3(0.56, 0.27, 0.25), mdk = vec3(0.34, 0.13, 0.13); float mr = moE / mrw; /* MG4: a rounded fleshy rim: pale at the crown, deeper pink toward the opening, a soft sheen on the crown */ vec3 mcol = mix(mdk, mpk, smoothstep(0.0, 0.55, mr)); mcol += vec3(0.16, 0.09, 0.07) * exp(-pow((mr - 0.6) / 0.22, 2.0)) * min(1.0, uMoK.x * 4.0); diffuseColor.rgb = mix(diffuseColor.rgb, mcol, mst); }
   if (moOr < 0.016 && moBell > 0.01) { /* MG5: the gill cover edge is SHADING on the skin, not a pink stripe: the flap's own rim catches the light (brighter skin, a thin dark line on the very edge), the flank behind it falls into shadow */
     float mo = 0.3 + 0.7 * min(1.0, uMoK.y * 3.0);
@@ -77,8 +77,9 @@ export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { 
 const Z = new THREE.Vector4();
 export function mouthDraw(ud: Record<string, unknown>) {
   const a = ud.moA as Float32Array | undefined, K = MOUTH_U.uMoK.value;
-  if (!a || !MOUTH.on) { K.copy(Z); MOUTH_U.uMoB.value = 0; return; }
+  if (!a || !MOUTH.on) { K.copy(Z); MOUTH_U.uMoB.value = 0; MOUTH_U.uMoM.value = 1; return; }
   MOUTH_U.uMoB.value = (ud.branchio as number | undefined) ?? 0;
-  K.set((ud.gape as number | undefined) ?? 0, (ud.oper as number | undefined) ?? 0, (ud.protr as number | undefined) ?? 0, (ud.throat as number | undefined) ?? 0);
+  const mo = a.length > 44 ? a[44] : 1; MOUTH_U.uMoM.value = mo; // MG6: gills-only fish (mo 0) never open the mouth or protrude
+  K.set(((ud.gape as number | undefined) ?? 0) * mo, (ud.oper as number | undefined) ?? 0, ((ud.protr as number | undefined) ?? 0) * mo, (ud.throat as number | undefined) ?? 0);
   MOUTH_U.uMoA.value.fromArray(a, 0); MOUTH_U.uMoJ.value.fromArray(a, 4); MOUTH_U.uMoY.value.fromArray(a, 8); MOUTH_U.uMoR.value.elements.splice(0, 16, ...a.subarray(12, 28)); MOUTH_U.uMoH.value.elements.splice(0, 16, ...a.subarray(28, 44));
 }
