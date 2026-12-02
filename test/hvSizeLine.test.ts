@@ -11,11 +11,11 @@ describe('R156 size line', () => {
   const sp = getSpecies('oscar')!;
   it('adult size only when no length is recorded', () => {
     const S = base(); S.fish = [{ ...S.fish[0], species: 'oscar', tl: undefined }];
-    expect(sizeLine(S, sp, undefined, 'in')).toMatch(/^Adult about \d+(\.\d)?"$/);
+    expect(sizeLine(S, sp, undefined, 'in')).toMatch(/^Juvenile about \d+(\.\d)?" \(estimate\), adult about \d+(\.\d)?"$/);
   });
   it('a young oscar shows its own size and months to grow, in cm when asked', () => {
     const S = base(); S.fish = [{ ...S.fish[0], species: 'oscar', tl: 50 }];
-    expect(sizeLine(S, sp, undefined, 'in')).toMatch(/^Adult about .*"; yours are 2" now, about \d+ months? to grow$/);
+    expect(sizeLine(S, sp, undefined, 'in')).toMatch(/^Juvenile about .*\(estimate\), adult about .*"; yours are 2" now, about \d+ months? to grow$/);
     expect(sizeLine(S, sp, undefined, 'cm')).toMatch(/yours are 5 cm now/);
   });
   it('a grown animal is just adult', () => {

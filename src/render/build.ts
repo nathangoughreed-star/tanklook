@@ -37,6 +37,7 @@ import { glassBand, restsOnGround } from '../scene/water';
 import { backdropDepth, D2R, IN, ceilingH, clamp, floorY, glassThickness, HOOD_H, RIM_DROP, RIM_H, tankUnderside, waterY } from '../scene/physics';
 import { triangulate, alongRun, archBulge, backgroundRuns, bowlDims, bowlRadius, chord, circleRing, clipToFootprint, facingRuns, footprint, frontAt, frontSlope, halfWidth, inside, levelRing, nearestGlass, offsetRing, offsetWalls, runLength, shapeOf, subRun, type P } from '../scene/shape';
 import { TABLE_TOP, cornerWalls, wallGap, tableCentre, tableOn, tableRing, wallPlane } from '../scene/table';
+import { sandBump } from '../scene/sandSkin';
 import { groundHeight, pieSegs, poolHandles, poolWet, terrainDisc, terrainPoints, type PoolPart } from '../scene/terrain';
 import type { Background, Fish, Item, Tank, TankSetup, Units } from '../scene/types';
 import { roughOf } from '../scene/types';
@@ -64,7 +65,7 @@ import { isShrimp3D } from './shrimp3d';
 import { isSpider } from './spider3d';
 import { isSnake, settleSnake, snakeBody, snakeContacts, type LimbPath } from './snake3d';
 import { isTarantula } from './tarantula3d';
-import { MOUTH as MOUTH_ANAT, pack as packMouth } from '../data/mouthAnatomy';
+import { MOUTH as MOUTH_ANAT, pack as packMouth, mouthOnFor } from '../data/mouthAnatomy';
 import { sagShell, snailBody } from './snail3d';
 import type { BgScene } from '../art/bgscenes';
 import { type BgGradient, sceneTexture, blendTexture, lecaTexture, meshTexture, cardMaterial, pictureTexture, fishBodyTexture, fishTexture, finOpacityTexture, gradientTexture, personTexture, substrateFieldTexture, substrateFineTexture, substrateTexture } from './textures';
@@ -1078,15 +1079,7 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const ra = (S.render.beams && S.light.type !== 'flat' ? 0 : roughOf(S.substrate)) / 100;
   // irregular, not a repeating wave: seeded value noise, domain-warped, three scales (about 130, 50 and 20 mm), a ridged octave for
   // sharper crests, and a slow noise that swells and calms the amplitude so some stretches are flat and others heaped
-  const sd = (S.layout.seed ?? 1) * 17.31, hs = (a: number, b: number) => { const t = Math.sin(a * 127.1 + b * 311.7 + sd) * 43758.5453; return t - Math.floor(t); };
-  const vn = (x: number, z: number) => { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, u = fx * fx * (3 - 2 * fx), w = fz * fz * (3 - 2 * fz);
-    return (hs(ix, iz) * (1 - u) + hs(ix + 1, iz) * u) * (1 - w) + (hs(ix, iz + 1) * (1 - u) + hs(ix + 1, iz + 1) * u) * w; };
-  const bump = (x: number, z: number) => {
-    const wx = x + 40 * (vn(x / 90 + 5, z / 90) - 0.5), wz = z + 40 * (vn(x / 90, z / 90 + 9) - 0.5); // warp: no straight rows
-    const lump = vn(wx / 130, wz / 130) - 0.5, mid = vn(wx / 50 + 3, wz / 50 + 7) - 0.5, ridge = 0.5 - Math.abs(vn(wx / 22 + 11, wz / 22 + 2) - 0.5) * 2;
-    const swell = 0.25 + 1.5 * vn(x / 260 + 20, z / 260 + 4);
-    return 48 * ra * swell * (0.5 * lump + 0.4 * mid + 0.25 * (ridge - 0.25));
-  };
+  const bump = sandBump(S.layout.seed, ra); // (scene/sandSkin.ts: the same lumps the swimmers' floor rests on)
   const top: number[][] = [], side: number[][] = [], N = swamp ? 72 : ra > 0 ? clamp(Math.round(Math.max(T.L, T.D) / 14), 16, 120) : 16, wy = waterY(T, S.water.level);
   // a bowl flares above its floor: the ground spreads out from the centre to meet the glass at its own height
   const bowl = shapeOf(T) === 'bowl', rb = bowl ? bowlDims(T).rb : 0;
@@ -1898,7 +1891,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
       m.userData.restY = sp.rest; // R240: the belly's depth below the body centre, body lengths (swim.ts swimContact)
       hookCalm(m); // the tail beat is set per fish while it hovers or digs (render/swim.ts)
       { const mo = Object.values(MOUTH_ANAT).find(x => x.art === sp.art); if (mo) { // MG5: a fish with mouth anatomy gets its packed anatomy (userData.moA) and, lazily, the lining meshes; the pose fields are userData.gape / oper / protr / throat (render/mouth.ts)
-        m.userData.moA = packMouth(mo); void import('./mouthParts').then(r => { const g = m.children.find(c => (c as THREE.Group).isGroup) as THREE.Group | undefined; if (g && g.children[0]) r.addMouthParts(g, mo, g.children[0] as THREE.Mesh); }); } }
+        const wm = mouthOnFor(sp.tl, mo); /* MG6: mouth only on fish of 64 mm and up; the rest are gills-only */ m.userData.moA = packMouth(mo, wm); void import('./mouthParts').then(r => { const g = m.children.find(c => (c as THREE.Group).isGroup) as THREE.Group | undefined; if (g && g.children[0]) r.addMouthParts(g, mo, g.children[0] as THREE.Mesh, wm); }); } }
     }
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);
     else if (clinger && rests) settleOnHard(m, { S, T, rise }, w, sp.rest * w - 1); // GZ1: a clinger placed on hardscape: snout belly point onto the exact surface (once the exact shapes have loaded)
