@@ -246,7 +246,8 @@
     208
    ]
   ],
-  "spread": 0.35
+  "spread": 0.45,
+  "tint": "#cdbf86"
  },
  "pelvic": {
   "root": [
@@ -385,5 +386,13 @@
  },
  "fin_opacity": {
   "preset": "solid"
+ },
+ "pectoral_tint": {
+  "rgb": [
+   214,
+   196,
+   110
+  ],
+  "amt": 0.6
  }
 }
