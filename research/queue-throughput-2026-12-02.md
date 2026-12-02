@@ -129,3 +129,40 @@ landing costs build + deploy only (~7 runner-min instead of ~54). Risk: manual p
 unchanged). Files: `deploy.yml`, `queue.yml` deploy job.
 
 Suggested order: P1 (one edit, biggest drop in load), P3 (shard 4 + retry), P5, then P2 or P6, P4 last.
+
+## 7. The failed/ entries (as of 2026-12-02 ~18:00 UTC, 30 entries)
+
+Owner = branch prefix (every commit is authored 'Nathan Reed' or 'merge-queue'). 'On main' compares file contents of the entry's own changes (vs its merge base) with origin/main; 'ancestor of main' means the commit itself is already in main's history, so nothing to re-queue. Causes marked 'not read' were not fetched (API rate limit).
+
+| failed/ entry | owner chat | last commit | class | cause | work on main? | subject |
+|---|---|---|---|---|---|---|
+| awesome-tu-52d161-00acca98 | awesome-tu-52d161 | 12-02 07:29 | docs | test: rockBudget 120 s timeout (shard 4) | YES: branch is an ancestor of main | SD1 pass 2: fish contact shadow fitted to the animal's curre |
+| bh3-clip-0f4eba41 | bh3-clip | 12-02 10:51 | code | not read (no annotation fetched) | 0/38 files identical on main; rest differs or is not on main | BH3: behaviorClip angel ratio 10x (CI measured 0.0042 guard- |
+| bh3-clip-ab66c827 | bh3-clip | 12-02 10:02 | code | test: behaviorClip.test.ts:59 (ratio 0.0739 vs >0.0840) | 0/38 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into bh3-clip |
+| c29-r267-53125a15 | c29-r267 | 12-02 08:03 | docs | not read (no annotation fetched) | 0/1 files identical on main; rest differs or is not on main | requests: R267 delete pre-build-B fish models (Nathan 12-02) |
+| c29-r269-63839d85 | c29-r269 | 12-02 08:33 | docs | prep: merge conflict with main | 0/1 files identical on main; rest differs or is not on main | requests: R269 stock photos of 10 diverse tank setups (Natha |
+| elated-haibt-453c86-c5b5c300 | elated-haibt-453c86 | 12-01 09:49 | docs | not read (no annotation fetched) | YES: branch is an ancestor of main | R242: verdict concerns are one short tappable line (full tex |
+| elated-haibt-453c86-d78b7d57 | elated-haibt-453c86 | 12-01 09:50 | docs | test: finishedRange + compatgates | YES: branch is an ancestor of main | R242: pie colours strongly distinct (name-ordered palette),  |
+| elated-haibt-453c86-e9f73f80 | elated-haibt-453c86 | 12-01 10:03 | docs | not read (no annotation fetched) | YES: branch is an ancestor of main | R242: a species keeps one colour in every pie of the tank |
+| elated-haibt-453c86-f2b7014e | elated-haibt-453c86 | 12-01 09:34 | docs | not read (no annotation fetched) | YES: branch is an ancestor of main | SX1 (R152): Who fills it? per-species working under the Habi |
+| gallant-lehmann-4d9bbf-9266de9f | gallant-lehmann-4d9bbf | 12-02 13:22 | code | npm run build (type or size budget; log not read) | 17/18 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into HEAD |
+| heuristic-lamport-ef9054-0013c9ca | heuristic-lamport-ef9054 | 12-01 09:32 | code | test: ab1.test.ts:48 (10368 vs <10000) | 0/3 files identical on main; rest differs or is not on main | R156: size line shows juvenile size (estimate) beside adult; |
+| intelligent-chandrasekhar-ad2c74-3746acea | intelligent-chandrasekhar-ad2c74 | 12-01 17:06 | code | land step (main moved + conflict, or push rejected) | 19/32 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into HEAD |
+| nice-murdock-b6f719-1320a2af | nice-murdock-b6f719 | 12-01 16:47 | code | test: rockBudget 120 s timeout (shard 4) | 0/3 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into HEAD |
+| om1-delete-pre-b-09b1de26 | om1-delete-pre-b | 12-02 09:56 | code | not read (no annotation fetched) | 1/117 files identical on main; rest differs or is not on main | R267 queue fix 2: hold moves from SPECIES to scope.ts specie |
+| om1-delete-pre-b-23bc6936 | om1-delete-pre-b | 12-02 08:30 | code | not read (no annotation fetched) | 1/108 files identical on main; rest differs or is not on main | R267: delete the pre-build-B fish models; hold the two unapp |
+| om1-delete-pre-b-25a44f4a | om1-delete-pre-b | 12-02 10:58 | code | not read (no annotation fetched) | 1/118 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into om1-delete-p |
+| om1-delete-pre-b-d245c9f5 | om1-delete-pre-b | 12-02 09:10 | code | test: origin.test.ts:16 (copperband) | 1/110 files identical on main; rest differs or is not on main | R267 queue fix: held fish stay valid rows in fishBehavior te |
+| s2c-on-combined-780d8b7c | s2c-on-combined | 12-01 17:12 | code | land step | 20/33 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into HEAD |
+| s2c-r2-b9c26615 | s2c-r2 | 12-02 09:07 | code | test: behaviorMouthGap.test.ts:65 (oto wood suck 12.2 vs <3) | 0/6 files identical on main; rest differs or is not on main | Merge origin/main into S2c |
+| sq1-stand-bay-74d52873 | sq1-stand-bay | 12-02 08:46 | code | test: sf.test.ts:116 (stand fit) | 0/25 files identical on main; rest differs or is not on main | R268: gear in an open-shelf cabinet or shelved frame stand f |
+| sq1-stand-bay-b0cddc37 | sq1-stand-bay | 12-02 08:59 | code | not read (no annotation fetched) | 0/24 files identical on main; rest differs or is not on main | R268: drop the budget bump (OM1's deletions freed room; firs |
+| sq1-stand-bay-f0c6cc8c | sq1-stand-bay | 12-02 09:00 | code | test: sf.test.ts:116 (stand fit) | 0/25 files identical on main; rest differs or is not on main | R268: keep the 1352 KB first-tank budget (Nathan 12-02: 'kee |
+| tv1-5cca | tv1 | 12-02 08:00 | docs | not read (no annotation fetched) | YES: branch is an ancestor of main | TV1 (R265): the test dish also offers 'Pour it with the brus |
+| worktree-agent-a394d4ac7629e6ef3-e8d28ce7 | worktree-agent-a394d4ac7629e6ef3 | 12-01 16:31 | code | test: behaviorJitter.test.ts (0.06007 vs <0.06; 0.643 vs <0.5) | 0/37 files identical on main; rest differs or is not on main | R253/R259: shape-aware collision vs hardscape, glass, water  |
+| worktree-agent-afb850f6e7b9c96f5-5c2b5391 | worktree-agent-afb850f6e7b9c96f5 | 12-01 16:39 | docs | not read (no annotation fetched) | YES: branch is an ancestor of main | swim.ts: keep uPelvAmp in SWIM after merging main |
+| worktree-elegant-cooking-bubble-96a07e2c | worktree-elegant-cooking-bubble | 12-02 10:49 | code | not read (no annotation fetched) | 29/36 files identical on main; rest differs or is not on main | HANDOFF: visual review cross-review outcome (ChatGPT Phase 2 |
+| worktree-tv1-test-vessel-41ba2a9e | worktree-tv1-test-vessel | 12-02 07:53 | code | test: rockBudget 120 s timeout (shard 4) | 4/9 files identical on main; rest differs or is not on main | requests: R265 TV1 test dish queued (99206175), per-tick num |
+| worktree-tv1-test-vessel-5cca750f | worktree-tv1-test-vessel | 12-02 08:00 | docs | not read (no annotation fetched) | YES: branch is an ancestor of main | TV1 (R265): the test dish also offers 'Pour it with the brus |
+| worktree-tv1-test-vessel-cbc559b5 | worktree-tv1-test-vessel | 12-02 13:27 | code | land step | 7/9 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into HEAD |
+| xenodochial-fermi-6bb603-a6f99dde | xenodochial-fermi-6bb603 | 12-02 13:27 | code | npm run build (log not read) | 1/2 files identical on main; rest differs or is not on main | Merge remote-tracking branch 'origin/main' into HEAD |
