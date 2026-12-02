@@ -30,7 +30,7 @@ export const frightLog = { tap: {} as Record<string, number>, spread: {} as Reco
 export const jitterLog = { nearT: 0, flips: 0 };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
-  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; /** R258: the slow random whole-body C-curve (non-propagating flex): current, target, seconds to the next target, this fish's size of it */ cv: number; cvTgt: number; cvT: number; cvM: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** R244b: a hoverer's fin flicks: seconds to the next, progress 0..1 of the current one (-1 = none), kind (0 caudal swish, 1 dorsal, 2 anal, 3 body shimmy), finCalm eased 0..1 */
   fl?: { t: number; p: number; k: number; fc: number };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
@@ -46,6 +46,7 @@ function perches(map: AffordanceMap): { p: V3; n: V3 }[] {
   return map.food.filter(f => (f.surf === 'rock' || f.surf === 'wood') && f.n[1] > 0.7).map(f => ({ p: f.p, n: f.n }));
 }
 
+const smoothS = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhSwimSim {
   let clockT = 0;
   const env = map.env, perch = perches(map), poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>();
@@ -249,7 +250,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: sp.mind.group.kind === 'pile' || sp.mind.group.kind === 'knot' };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, bite: newBite(rnd, spec.len), settle: 0, thrust: 0, thr: 0, pkOff: [0, 0, 0], siftYaw: h.yaw, dipL: 0, lastPitch: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, bite: newBite(rnd, spec.len), settle: 0, thrust: 0, thr: 0, cv: 0, cvTgt: 0, cvT: 0, cvM: 0.03 + 0.05 * rnd(), pkOff: [0, 0, 0], siftYaw: h.yaw, dipL: 0, lastPitch: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
       x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
     // an owned home: a male claims the nearest free cave mouth or overhang for good
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
@@ -524,10 +525,10 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // was 0.06 in a clock glide and 0.3-1 otherwise on a base amplitude of 0.055 BL. One continuous effort from speed now drives all four handles (measure: src/behavior/bodyFlex.ts): flex = 0..1 over 0..3.5 BL/s
     // (1 for a dart); sm = ramps in over the first 0.3 BL/s so a fish standing still keeps its body still.
     const flexX = a.dart > 0 ? 1 : Math.min(1, spBL / 3.5), sm = a.mode === 'go' ? Math.min(1, Math.max(0, (spBL - 0.05) / 0.25)) : 0;
-    if (dt > 0) { const tgt = sm * (0.25 + 0.55 * flexX + (a.dart > 0 ? 0.2 * (0.5 + 0.5 * kick) : 0.2 * kick)); a.thrust += (tgt - a.thrust) * Math.min(1, dt * 8); }
-    P.und = a.thrust;
+    if (dt > 0) { const tgt = a.dart > 0 ? (0.55 + 0.35 * kick) * smoothS(2.4, 3.4, spBL) : sm * 0.55 * smoothS(3, 4.6, spBL); a.thrust += (tgt - a.thrust) * Math.min(1, dt * 8); }
+    P.und = a.thrust; // R258 (Nathan: "too snakelike"): the whole-body travelling wave is for bursts and darts only (above ~3 BL/s); gliding and cruising are tail-led with the body kept straight along the heading
     // R254: pose.thrust (shader uThrust) 0..1, smoothed: slow swimming 0.15 (the aft body beats), fast 0.7, burst / dart 1
-    if (dt > 0) { const tt = a.mode !== 'go' ? 0 : a.dart > 0 ? 1 : Math.max(0.15 * sm + 0.85 * flexX * flexX, 0.9 * kick); a.thr += (tt - a.thr) * Math.min(1, dt * 8); }
+    if (dt > 0) { const tt = a.mode !== 'go' ? 0 : a.dart > 0 ? 1 : Math.max(0.1 * sm + 0.6 * flexX * flexX, 0.9 * kick); a.thr += (tt - a.thr) * Math.min(1, dt * 8); }
     P.thrust = a.thr;
     if (a.sp.finAmp != null || a.sp.pelvicAmp != null) { const Q = P as unknown as { finAmp?: number; pelvicAmp?: number }; if (a.sp.finAmp != null) Q.finAmp = a.sp.finAmp; if (a.sp.pelvicAmp != null) Q.pelvicAmp = a.sp.pelvicAmp; } // R257: per-species fin scales (angel 0.75 / 0.5)
     P.beat = a.mode === 'go' ? 0.7 + 0.8 * flexX : 1; // tail-beat rate rises with speed (Strouhal ~0.3: beat rate proportional to speed at a fixed amplitude)
@@ -549,7 +550,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // sway while hovering; smoothed so it flows. Larger fish bend less in proportion.
     if (dt > 0) {
       const yr = angDiff(a.lastYaw, a.yaw) / dt; a.lastYaw = a.yaw;
-      const turn = -Math.max(-1, Math.min(1, yr / 260)) * (a.mode === 'go' ? 0.32 : 0.1), stroke = bursting ? 0.07 * big * strong * Math.sin(6.2832 * hz * a.burstT + 1.2) : 0;
+      const turn = -Math.sign(yr) * Math.min(1, Math.abs(yr) / 90) * (a.mode === 'go' ? 0.32 : 0.1), stroke = bursting ? 0.07 * big * strong * Math.sin(6.2832 * hz * a.burstT + 1.2) : 0;
       const idle = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause') ? 0.025 * Math.sin(a.t * 1.3 + a.ph) : 0;
       a.bend += (turn + stroke + idle - a.bend) * Math.min(1, dt * 9);
       a.bank += ((a.sp.zone === 'water' && a.mode === 'go' ? -Math.max(-1, Math.min(1, yr / 260)) * 14 : 0) - a.bank) * Math.min(1, dt * 6); // the top leans into the turn
@@ -592,16 +593,19 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     } else { a.pkOff[0] = a.pkOff[1] = a.pkOff[2] = 0; }
     // pitch changes are led by the head (rotation.md): the body's own pitch is eased, and the head flexes ahead of it in proportion to the pitch rate
     if (dt > 0) { const pr = (a.pitch - a.lastPitch) / dt; a.lastPitch = a.pitch; a.dipL += (Math.max(-0.07, Math.min(0.07, -pr * 0.0016)) - a.dipL) * Math.min(1, dt * 5); }
+    // R258: non-propagating flex: a slow, small, random whole-body C-curve per fish that eases in and out every 3-8 s (it does not travel along the body, the path stays straight)
+    if (dt > 0) { if ((a.cvT -= dt) <= 0) { a.cvT = 3 + 5 * a.rnd(); a.cvTgt = (a.rnd() < 0.5 ? -1 : 1) * a.cvM * (0.4 + 0.6 * a.rnd()); } a.cv += (a.cvTgt * (1 - 0.8 * flexX) - a.cv) * Math.min(1, dt * 0.7); }
+    P.curl = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.cv;
     P.bend = a.sp.zone === 'bottom' && a.mode === 'rest' ? 0 : a.bend; P.pitch = pitchTot; P.dip = dipTot; P.roll = a.roll + a.bank;
     // a hovering fish never holds dead still: small irregular tail wafts (calm 0.05-0.2, the dorsal and anal fins ripple with 1 - calm) and pectorals that
     // pulse unevenly, as it trims itself against drift; a fish lying on the bottom stays fully still
     a.t += dt;
     const hov = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause'), mu = 0.5 + 0.5 * Math.sin(a.t * 2.3 + a.ph) * Math.sin(a.t * 0.8 + 2 * a.ph);
     P.calm = hov ? 0.05 + 0.15 * mu + (a.sp.gait === 'glider' ? 0.2 : 0) : // R257: a glider's dorsal / anal ripple (1 - calm) is about a quarter smaller
-      a.mode === 'rest' ? 0 : sm * (1.6 + 0.9 * flexX + 0.6 * flexX * flexX * flexX + 0.4 * big * kick * strong) * (c.phase === 'glide' ? 0.8 : 1); // R256: tail-beat gain (see above)
+      a.mode === 'rest' ? 0 : sm * (1.3 + 0.8 * flexX + 0.5 * flexX * flexX * flexX + 0.4 * big * kick * strong) * (c.phase === 'glide' ? 0.8 : 1); // R256: tail-beat gain (see above)
     P.fan = a.mode === 'rest' ? (a.sp.zone === 'water' ? a.sp.clock.pulse ? pulseFan(a.t, a.ph, a.sp.clock.pulse) : 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(a.t * 3.1 + a.ph * 1.7)) * (0.6 + 0.4 * mu) : 0) : c.fan; P.dig = 0; P.breath = bMouth;
-    // R247: pectoral fanning amplitude by gait (the timing stays): a glider (angelfish) was too busy, a hoverer a little; the others unchanged. A display's fan (below) is not scaled.
-    P.fan = (P.fan ?? 0) * (a.sp.gait === 'glider' ? 0.35 * 0.75 : a.sp.gait === 'hoverer' ? 0.6 : 1);
+    // R247: pectoral fanning amplitude by gait (the timing stays): a glider (angelfish) was too busy, a hoverer a little; the others unchanged. A display's fan (below) is not scaled. The angel's further -25% (R257) is NOT applied here: it is species.json finAmp 0.75, applied once by the renderer (BH3 2026-12-02, was double counted).
+    P.fan = (P.fan ?? 0) * (a.sp.gait === 'glider' ? 0.35 : a.sp.gait === 'hoverer' ? 0.6 : 1);
     if (a.dart > 0) P.fan = 0;
     // a displaying fish: fins up and out (paired fins fanned, hovering fish sculling), a quivering one shakes and arches, and the display flag is set for the art
     P.disp = dr ? dr.disp : 0;
