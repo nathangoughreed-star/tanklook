@@ -42,7 +42,7 @@ import { groundHeight, pieSegs, poolHandles, poolWet, terrainDisc, terrainPoints
 import type { Background, Fish, Item, Tank, TankSetup, Units } from '../scene/types';
 import { roughOf } from '../scene/types';
 import { getImage } from '../scene/images';
-import { LU, addBeams, addFixture, addHoodLamps, applyLighting, glassFx, setWaterVolumeMode, waterVolumeMaterial } from './lighting';
+import { LU, glassEdge, addBeams, addFixture, addHoodLamps, applyLighting, glassFx, setWaterVolumeMode, waterVolumeMaterial } from './lighting';
 import { addAlgae } from './algae';
 import { surfaceMaterial } from './surface';
 import { buildGear, gearKey, solidBoxes } from './gear3d';
@@ -65,7 +65,7 @@ import { isShrimp3D } from './shrimp3d';
 import { isSpider } from './spider3d';
 import { isSnake, settleSnake, snakeBody, snakeContacts, type LimbPath } from './snake3d';
 import { isTarantula } from './tarantula3d';
-import { MOUTH as MOUTH_ANAT, pack as packMouth } from '../data/mouthAnatomy';
+import { MOUTH as MOUTH_ANAT, pack as packMouth, mouthOnFor } from '../data/mouthAnatomy';
 import { sagShell, snailBody } from './snail3d';
 import type { BgScene } from '../art/bgscenes';
 import { type BgGradient, sceneTexture, blendTexture, lecaTexture, meshTexture, cardMaterial, pictureTexture, fishBodyTexture, fishTexture, finOpacityTexture, gradientTexture, personTexture, substrateFieldTexture, substrateFineTexture, substrateTexture } from './textures';
@@ -366,8 +366,8 @@ function addTank(sc: THREE.Scene, S: TankSetup & { units: Units }, T: Tank) {
   const faceM = glassFx(basic(0xbfe0ee, { transparent: true, opacity: 0.06, depthWrite: false })); // water line + front reflection (VF6, fx waterline)
   const lowIron = R.glassType === 'lowiron';
   const edgeM = lowIron
-    ? basic(0xa9d3da, { transparent: true, opacity: 0.75, depthWrite: false })
-    : basic(0x3f8f72, { transparent: true, opacity: 0.85, depthWrite: false });
+    ? glassEdge(basic(0xa9d3da, { transparent: true, opacity: 0.75, depthWrite: false }))
+    : glassEdge(basic(0x3f8f72, { transparent: true, opacity: 0.85, depthWrite: false }));
   // pane outlines (Glass edges on): thin glass is often under a pixel thick, so its edge faces vanish; a line is always
   // >= 1 px. Thin black lines on every glass edge, inside and out (Nathan 2026-10-12)
   const edgeLine = glassLine();
@@ -866,7 +866,7 @@ function addLid(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const lowIron = S.render.glassType === 'lowiron';
   const mesh = S.lid === 'mesh';
   const faceM = mesh ? meshMaterial() : basic(0xbfe0ee, { transparent: true, opacity: 0.1, depthWrite: false });
-  const edgeM = mesh ? basic(0x2b2e33) : basic(lowIron ? 0xa9d3da : 0x3f8f72, { transparent: true, opacity: 0.8, depthWrite: false });
+  const edgeM = mesh ? basic(0x2b2e33) : glassEdge(basic(lowIron ? 0xa9d3da : 0x3f8f72, { transparent: true, opacity: 0.8, depthWrite: false }));
   const lineM = glassLine(), edges = S.render.edges;
   if (shapeOf(T) !== 'rect') { addShapedCanopy(sc, T, y, pt, inset, faceM, edgeM, edges ? lineM : null); return; }
   const w = (L - 2 * inset - gap) / 2, dp = D - 2 * inset;
@@ -1891,7 +1891,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
       m.userData.restY = sp.rest; // R240: the belly's depth below the body centre, body lengths (swim.ts swimContact)
       hookCalm(m); // the tail beat is set per fish while it hovers or digs (render/swim.ts)
       { const mo = Object.values(MOUTH_ANAT).find(x => x.art === sp.art); if (mo) { // MG5: a fish with mouth anatomy gets its packed anatomy (userData.moA) and, lazily, the lining meshes; the pose fields are userData.gape / oper / protr / throat (render/mouth.ts)
-        m.userData.moA = packMouth(mo); void import('./mouthParts').then(r => { const g = m.children.find(c => (c as THREE.Group).isGroup) as THREE.Group | undefined; if (g && g.children[0]) r.addMouthParts(g, mo, g.children[0] as THREE.Mesh); }); } }
+        const wm = mouthOnFor(sp.tl, mo); /* MG6: mouth only on fish of 64 mm and up; the rest are gills-only */ m.userData.moA = packMouth(mo, wm); void import('./mouthParts').then(r => { const g = m.children.find(c => (c as THREE.Group).isGroup) as THREE.Group | undefined; if (g && g.children[0]) r.addMouthParts(g, mo, g.children[0] as THREE.Mesh, wm); }); } }
     }
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);
     else if (clinger && rests) settleOnHard(m, { S, T, rise }, w, sp.rest * w - 1); // GZ1: a clinger placed on hardscape: snout belly point onto the exact surface (once the exact shapes have loaded)
