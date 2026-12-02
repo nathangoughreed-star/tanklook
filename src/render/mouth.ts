@@ -15,10 +15,11 @@ const DBG = typeof location !== 'undefined' ? +(new URLSearchParams(location.sea
 const v4 = () => ({ value: new THREE.Vector4() });
 /** uMoK = channels (gape, oper, protr, throat); uMoA = mouth line (x of the lip front, y there, slope); uMoJ = jaw hinge (x, y), max gape angle (rad), slit softness;
  *  uMoR / uMoH = x of the gill cover's rear edge / front hinge at 4 heights; uMoY = (top y, bottom y, flare lift, slit softness). All in the unit body frame (nose x = +0.5, y up, z across). */
-export const MOUTH_U = { uMoK: v4(), uMoA: v4(), uMoJ: v4(), uMoR: v4(), uMoH: v4(), uMoY: v4() };
+export const MOUTH_U = { uMoK: v4(), uMoA: v4(), uMoJ: v4(), uMoR: { value: new THREE.Matrix4() }, uMoH: { value: new THREE.Matrix4() }, uMoY: v4() };
 
-export const MOUTH_DECL = DBG === -1 ? '' : `uniform vec4 uMoK, uMoA, uMoJ, uMoR, uMoH, uMoY; varying vec3 vMoR, vMoL; varying float vMoV, vMoG;
-float moSm(vec4 a, float f) { f = clamp(f, 0.0, 1.0) * 3.0; int i = int(min(floor(f), 2.0)); float t = f - float(i), p0 = a[max(i - 1, 0)], p1 = a[i], p2 = a[i + 1], p3 = a[min(i + 2, 3)]; // Catmull-Rom through the 4 samples: a curved edge, not a chevron
+export const MOUTH_DECL = DBG === -1 ? '' : `uniform vec4 uMoK, uMoA, uMoJ, uMoY; uniform mat4 uMoR, uMoH; varying vec3 vMoR, vMoL; varying float vMoV, vMoG;
+float moAt(mat4 a, int i) { return a[i / 4][i - 4 * (i / 4)]; }
+float moSm(mat4 a, float f) { f = clamp(f, 0.0, 1.0) * 15.0; int i = int(min(floor(f), 14.0)); float t = f - float(i), p0 = moAt(a, max(i - 1, 0)), p1 = moAt(a, i), p2 = moAt(a, i + 1), p3 = moAt(a, min(i + 2, 15)); // Catmull-Rom through the 16 samples
   return 0.5 * (2.0 * p1 + (p2 - p0) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t * t + (3.0 * p1 - p0 - 3.0 * p2 + p3) * t * t * t); }`;
 
 /** Vertex: the lower jaw swings about its hinge (weight 1 below the mouth line, ahead of the hinge; softness uMoJ.w = about one ring of the loft, so no skin tears), the upper jaw slides
@@ -54,7 +55,8 @@ if (uMoY.w > 0.0) { // a species with anatomy: closed it keeps a faint lip line 
   float mfx = (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x), msx = (mfx - 0.5) / 0.62, mzz = vMoR.z / 0.07, msx2 = msx * msx, mzz2 = mzz * mzz; // the sides narrow the hole only at the front (the O seen head-on), not along the flank
   moB = uMoJ.w * (0.25 + 0.8 * smoothstep(0.05, 0.6, uMoK.x)) * min(1.0, uMoK.x * 6.0) * sqrt(max(1.0 - msx2 * msx2, 0.0)) * sqrt(max(1.0 - mzz2 * mzz2, 0.0)) ;  // an oval hole: round at the front and the sides (seen head-on it is the O of the photos), pointed at the corner
   moE = abs(mdd);
-  if (mwx > 0.5 && moE < moB) discard;
+  { float moN = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); // MG4: a dithered, not hard, edge: the cut is stippled over about 1.5 % of the head so the staircase of the loft cells and the pixel jag disappear
+    if (mwx > 0.5 && moB > 0.0006 && moE - moB < (moN - 0.5) * 0.0012 * min(1.0, uMoK.x * 5.0)) discard; else if (mwx > 0.5 && moE < moB * 0.999) discard; }
   float mf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mb = 0.8 * uMoY.w * min(1.0, uMoK.y * 1.5) * smoothstep(0.12, 0.6, mf) * (1.0 - smoothstep(0.95, 1.05, mf));
   moBell = smoothstep(0.08, 0.3, mf) * (1.0 - smoothstep(0.95, 1.05, mf)); moOr = vMoR.x - mxe; if (mb > 0.0004 && abs(moOr) < mb) discard; // a crescent opening on the drawn rear edge of the cover: widest low, pointed at both ends
   if (mwx > 0.5 && moE < moB + 0.007) moE = moE - moB; else moE = 9.0;
@@ -63,7 +65,7 @@ if (uMoY.w > 0.0) { // a species with anatomy: closed it keeps a faint lip line 
 `;
 /** Fragment, B (after the paint is read): the lips and the gill rim take the lining colour (dark pink), so the opening has an edge, not a cut. */
 export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { float dmf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y); if (dmf > 0.0 && dmf < 1.0 && abs(vMoR.x - moSm(uMoR, dmf)) < 0.0012) diffuseColor.rgb = vec3(1.0, 0.0, 1.0); }' : ''}{ float mrw = 0.0022 + 0.0105 * min(1.0, uMoK.x * 4.0), mgw = 0.002 + 0.003 * min(1.0, uMoK.y * 3.0);
-  if (moE < mrw || (moOr < mgw && moBell > 0.01)) { float mq = 1.0 - min(min(moE / mrw, moOr / mgw), 1.0); float mst = (0.38 + 0.27 * min(1.0, dot(uMoK.xy, vec2(1.0)) * 3.0)) * mq * mq * (3.0 - 2.0 * mq); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5, 0.24, 0.22), mst); } } // a soft wet rim; shut, it stays as a faint line
+  if (moE < mrw || (moOr < mgw && moBell > 0.01)) { float mq = 1.0 - min(min(moE / mrw, moOr / mgw), 1.0); float mst = (0.38 + 0.27 * min(1.0, dot(uMoK.xy, vec2(1.0)) * 3.0)) * mq * mq * (3.0 - 2.0 * mq); vec3 mpk = vec3(0.56, 0.27, 0.25), mdk = vec3(0.34, 0.13, 0.13); float mr = moE < mrw ? moE / mrw : 1.0; /* MG4: a rounded fleshy rim: pale at the crown, deeper pink toward the opening, a soft sheen on the crown */ vec3 mcol = mix(mdk, mpk, smoothstep(0.0, 0.55, mr)); mcol += vec3(0.16, 0.09, 0.07) * exp(-pow((mr - 0.6) / 0.22, 2.0)) * min(1.0, uMoK.x * 4.0); diffuseColor.rgb = mix(diffuseColor.rgb, mcol, mst); } } // a soft wet rim; shut, it stays as a faint line
 `;
 
 /** Sets the six uniforms for this fish just before it draws (swim.ts hookCalm): the channels from userData, the packed anatomy (Float32Array(20): A, J, R, H, Y) or all zero. */
@@ -72,5 +74,5 @@ export function mouthDraw(ud: Record<string, unknown>) {
   const a = ud.moA as Float32Array | undefined, K = MOUTH_U.uMoK.value;
   if (!a || !MOUTH.on) { K.copy(Z); return; }
   K.set((ud.gape as number | undefined) ?? 0, (ud.oper as number | undefined) ?? 0, (ud.protr as number | undefined) ?? 0, (ud.throat as number | undefined) ?? 0);
-  MOUTH_U.uMoA.value.fromArray(a, 0); MOUTH_U.uMoJ.value.fromArray(a, 4); MOUTH_U.uMoR.value.fromArray(a, 8); MOUTH_U.uMoH.value.fromArray(a, 12); MOUTH_U.uMoY.value.fromArray(a, 16);
+  MOUTH_U.uMoA.value.fromArray(a, 0); MOUTH_U.uMoJ.value.fromArray(a, 4); MOUTH_U.uMoY.value.fromArray(a, 8); MOUTH_U.uMoR.value.elements.splice(0, 16, ...a.subarray(12, 28)); MOUTH_U.uMoH.value.elements.splice(0, 16, ...a.subarray(28, 44));
 }

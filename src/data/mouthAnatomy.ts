@@ -7,7 +7,7 @@ export interface MouthAnatomy {
   art: string; W: number; H: number; family: 'terminal' | 'superior' | 'inferior';
   /** measured: the mouth line, from the lip front to the corner of the mouth (maxilla end) */ lipFront: [number, number]; corner: [number, number];
   /** inferred (below and behind the corner, under the front of the eye): the lower jaw's hinge */ hinge: [number, number];
-  /** measured: the gill cover's rear edge and its front hinge, x at 4 heights from `gillY[0]` (top) to `gillY[1]` (bottom) */ gillY: [number, number]; gillRear: number[]; gillHinge: number[];
+  /** measured: the gill cover's rear edge and its front hinge, x at 4 heights from `gillY[0]` (top) to `gillY[1]` (bottom) */ gillY: [number, number]; gillRear: number[]; gillCurve?: [number, number][]; gillHinge: number[];
   /** configurable */ gapeMaxDeg?: number; slit?: number; lift?: number;
 }
 export const FAMILY: Record<MouthAnatomy['family'], MouthFamily> = { terminal: { gapeMaxDeg: 34, slit: 0.012, lift: 0.03 }, superior: { gapeMaxDeg: 40, slit: 0.01, lift: 0.025 }, inferior: { gapeMaxDeg: 26, slit: 0.01, lift: 0.025 } };
@@ -15,17 +15,28 @@ export const FAMILY: Record<MouthAnatomy['family'], MouthFamily> = { terminal: {
 /** Oscar (Astronotus ocellatus), marked on oscarb.webp 2026-12-01 (see research/mg2-oscar-landmarks.png): a large terminal, slightly oblique mouth, thick lips, wide opercle. */
 export const MOUTH: Record<string, MouthAnatomy> = {
   oscar: { art: 'oscarb', W: 1024, H: 578, family: 'terminal', lipFront: [1020, 299], corner: [941, 348], hinge: [925, 372],
-    gillY: [225, 430], gillRear: [800, 760, 786, 838], gillHinge: [840, 862, 866, 868], gapeMaxDeg: 34 },
+    gillY: [239, 437], gillRear: [782, 763, 783, 838], gillHinge: [840, 862, 866, 895],
+    // Nathan's own 19 clicks along the rear edge of the cover (public/gill-picker.html, 2026-12-02); `pack` resamples it at 16 heights, overriding gillRear
+    gillCurve: [[782,239],[772,250],[762,258],[759,267],[757,280],[758,290],[758,299],[764,307],[768,321],[773,330],[775,345],[777,355],[783,373],[795,395],[800,404],[808,415],[816,421],[826,430],[838,437]], gapeMaxDeg: 34 },
 };
 
-/** Packs one anatomy for the shader (render/mouth.ts uniforms uMoA, uMoJ, uMoR, uMoH, uMoY): 20 floats. */
+export const MO_N = 16; // gill edge samples in the shader (mat4)
+const lerpAt = (v: number[], t: number) => { const f = t * (v.length - 1), i = Math.min(Math.floor(f), v.length - 2); return v[i] + (v[i + 1] - v[i]) * (f - i); };
+const curveX = (c: [number, number][], y: number) => { for (let i = 0; i < c.length - 1; i++) if ((c[i][1] - y) * (c[i + 1][1] - y) <= 0 && c[i][1] !== c[i + 1][1]) return c[i][0] + (c[i + 1][0] - c[i][0]) * (y - c[i][1]) / (c[i + 1][1] - c[i][1]); return y < c[0][1] ? c[0][0] : c[c.length - 1][0]; };
+
+/** Packs one anatomy for the shader (render/mouth.ts): [0..3] uMoA, [4..7] uMoJ, [8..11] uMoY, [12..27] uMoR (16 rear-edge x), [28..43] uMoH (16 hinge x). */
 export function pack(a: MouthAnatomy): Float32Array {
   const f = FAMILY[a.family], X = (px: number) => px / a.W - 0.5, Y = (py: number) => (a.H / 2 - py) / a.W;
   const [fx, fy] = [X(a.lipFront[0]), Y(a.lipFront[1])], [cx, cy] = [X(a.corner[0]), Y(a.corner[1])], slope = (cy - fy) / (cx - fx);
-  const slit = a.slit ?? f.slit, o = new Float32Array(20);
+  const slit = a.slit ?? f.slit, o = new Float32Array(12 + 2 * MO_N);
   o.set([fx, fy, 0.5 * slope, 0.5 * slope / (cx - fx)], 0); // a curved lip line: flat at the lip front, steepening to the corner (the end points are unchanged)
   o.set([X(a.hinge[0]), Y(a.hinge[1]), (a.gapeMaxDeg ?? f.gapeMaxDeg) * Math.PI / 180, slit], 4);
-  o.set(a.gillRear.map(X), 8); o.set(a.gillHinge.map(X), 12);
-  o.set([Y(a.gillY[0]), Y(a.gillY[1]), a.lift ?? f.lift, slit], 16);
+  const [y0, y1] = a.gillY;
+  o.set([Y(y0), Y(y1), a.lift ?? f.lift, slit], 8);
+  for (let i = 0; i < MO_N; i++) {
+    const t = i / (MO_N - 1);
+    o[12 + i] = X(a.gillCurve ? curveX(a.gillCurve, y0 + (y1 - y0) * t) : lerpAt(a.gillRear, t));
+    o[12 + MO_N + i] = X(lerpAt(a.gillHinge, t));
+  }
   return o;
 }
