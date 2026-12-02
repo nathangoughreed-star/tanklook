@@ -10,11 +10,10 @@ import { rng } from '../../art/paint';
 import { getSpecies } from '../../data/species';
 import { tankFromModel } from '../../data/tanks';
 import { allLand, isMixed, setPool } from '../../scene/tankfit';
-import { planFor, animalsOf, startPick, bump, totalOf, type Pk, type Plan } from '../../ui/stockPlanLogic';
+import { planFor, animalsOf, totalOf, type Pk, type Plan } from '../../ui/stockPlanLogic';
 import { withNeedGear } from '../../demand/needs';
 import type { Store } from '../../scene/store';
 import type { Scene, TankSetup, Units } from '../../scene/types';
-import type { SectionId } from './sections';
 
 // ---------------------------------------------------------------------------------------------------------------- the modes
 export type ModeId = 'explore' | 'remix' | 'refine' | 'gaps' | 'whole' | 'thisthat';
@@ -32,15 +31,8 @@ export const modeOf = (id: ModeId) => MODES.find(m => m.id === id)!;
 export const presetOfMode = (m: ModeId): Preset | null => m === 'explore' || m === 'remix' || m === 'refine' ? m : m === 'whole' ? 'explore' : null;
 
 // ---------------------------------------------------------------------------------------------------------------- "Ideas for ..." scope
-/** The section whose header carries an "Ideas for ..." button, and the engine tabs that button scopes Discover to. Equipment has no tab in the engine (plan decision 2): no button. */
-const SCOPE: Partial<Record<SectionId, { label: string; tabs: Tab[] }>> = {
-  tank: { label: 'Tank', tabs: ['tank'] },
-  scape: { label: 'Hardscape', tabs: ['hardscape', 'substrate'] },
-  plants: { label: 'Plants', tabs: ['plants'] },
-  animals: { label: 'Animals', tabs: ['animals'] },
-};
-export const ideasLabel = (s: SectionId | null): string | undefined => s && SCOPE[s] ? `Ideas for ${SCOPE[s]!.label}` : undefined;
-export const scopeOf = (s: SectionId | null): Tab[] | undefined => s ? SCOPE[s]?.tabs : undefined;
+import { ideasLabel, scopeOf } from './discoverLite';
+export { ideasLabel, scopeOf };
 export const scopeName = (tabs: readonly Tab[] | undefined): string => !tabs || tabs.length === TABS.length ? 'Everything' : tabs.includes('hardscape') ? 'Hardscape' : tabs[0] === 'tank' ? 'Tank' : tabs[0] === 'plants' ? 'Plants' : 'Animals';
 /** The empty categories of the tank within the scope (what Fill only the gaps can fill). */
 export const gapsIn = (tank: TankSetup, scope: readonly Tab[] = TABS): Category[] => gapsOf(tank, scope);
@@ -58,10 +50,8 @@ export function scopedStore(store: Store, tabs: readonly Tab[] | undefined): Sto
 }
 
 // ---------------------------------------------------------------------------------------------------------------- "From an animal I want"
-/** The pick list of the door: one row per species, the species' own starting count (sexed groups in their ratio). */
-export function addPick(picks: Pk[], id: string, albino = false): Pk[] { return picks.some(p => p.id === id) || !getSpecies(id) ? picks : [...picks, { ...startPick(id), ...(albino && getSpecies(id)?.albino ? { albino: true as const } : {}) }]; }
-export const removePick = (picks: Pk[], id: string): Pk[] => picks.filter(p => p.id !== id);
-export const bumpPick = (picks: Pk[], id: string, d: number): Pk[] => picks.map(p => p.id === id ? bump(p, 'n', d) : p);
+import { addPick, removePick, bumpPick } from './discoverLite';
+export { addPick, removePick, bumpPick };
 export interface DoorPlan { plan: Plan; tankName?: string; gallons?: number; problem?: string; ok: boolean }
 export function doorPlan(picks: Pk[]): DoorPlan {
   const plan = planFor(picks.filter(p => totalOf(p) > 0));
