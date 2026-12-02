@@ -105,9 +105,9 @@
     8.19,
     8.48,
     9.29,
-    12.87,
-    13.87,
-    13.87,
+    10.814,
+    11.5,
+    10.999,
     9.66,
     9.37,
     9.07,
@@ -855,7 +855,7 @@
     "pupilFrac": 0.617,
     "proj": {
      "fk": 810.0,
-     "y0": -0.0037
+     "y0": 0.0062
     },
     "thickx": 0.979,
     "noTail": false,
@@ -917,7 +917,7 @@
       237.0
      ]
     ],
-    "ver": "cf2ea2bb"
+    "ver": "dd432e27"
    },
    "fit": "{'thick': 1.19, 'pedT': 0.3, 'rmsPctSL': 0.71, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
    "pipeline": {

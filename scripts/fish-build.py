@@ -115,6 +115,14 @@ if EDGE:   # the whole depth profile against panel 5's grey body (method row 61)
     SW_ = os.path.join(os.path.dirname(spec['sheet']), 'sheet.webp')
     skip_ = [(min(q[0] for q in spec[k_]['poly']) - 8, max(q[0] for q in spec[k_]['poly']) + 8) for k_ in spec.get('clamp_skip', ['pectoral', 'pelvic']) if spec.get(k_, {}).get('poly')]   # spec 'clamp_skip': ['pectoral'] when the pelvic fin lies along the belly and its stations read as body (afrab, method row 67)
     ch_ = se_.clamp_profile(SW_, A, skip_x=skip_, top=spec.get('clamp_top', True))   # paired-fin stations are not clamped to the fin map (the waist at the pectoral, method row 65)
+    if spec.get('belly_hump'):   # R270 (bumblebee goby): the sheet's belly under the pectoral carries the pelvic disc, 4 % SL deeper than both neighbours in 5 % SL; cap the stations between from and to at a smooth bump of height peak
+        import math as m_
+        bh_ = spec['belly_hump']; dp_ = A['depthProfile']; st_ = dp_['stations']
+        b0_ = dp_['bottom'][min(range(len(st_)), key=lambda k: abs(st_[k] - bh_['from']))]; b1_ = dp_['bottom'][min(range(len(st_)), key=lambda k: abs(st_[k] - bh_['to']))]
+        for k_, s_ in enumerate(st_):
+            if bh_['from'] < s_ < bh_['to']:
+                t_ = (s_ - bh_['from']) / (bh_['to'] - bh_['from']); lim_ = b0_ + (b1_ - b0_) * t_ + (bh_['peak'] - (b0_ + (b1_ - b0_) * 0.5)) * m_.sin(m_.pi * t_)
+                if dp_['bottom'][k_] > lim_: print('belly_hump: %s bottom %.1f -> %.1f' % (s_, dp_['bottom'][k_], lim_)); dp_['bottom'][k_] = round(lim_, 3)
     for fk_, runs_ in se_.fin_bases(SW_, A).items():   # fin bases from the fin map: only ever widened (a short base cut the fin's front off)
         cand_ = [(n_, r_) for n_ in (fk_, fk_ + '2') if A['fins'].get(n_) and A['fins'][n_].get('baseStartPctSL') is not None for r_ in runs_]
         if not cand_: continue
