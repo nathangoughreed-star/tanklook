@@ -22,6 +22,7 @@ import { isCarpet, isFloat } from '../art/plants';
 import { D2R, clamp, waterY } from '../scene/physics';
 import { bowlRadius, frontAt, archBulge, insideBy, shapeOf } from '../scene/shape';
 import { groundHeight } from '../scene/terrain';
+import { SKIN, sandBump, skinAmount } from '../scene/sandSkin';
 import type { Item, Tank, TankSetup } from '../scene/types';
 import { fishTL, getSpecies } from '../data/species';
 import { sessileSpec } from '../art/sessile';
@@ -123,6 +124,16 @@ export function buildSwimField(S: TankSetup, T: Tank, opts: SwimFieldOpts = {}):
   const shape = shapeOf(T), bowl = shape === 'bowl', arch = shape === 'arch', bulge = arch ? archBulge(T) : 0;
   const floorCol = new Float32Array(nx * nz), scaleCol = new Float32Array(nx * nz), glass2 = new Float32Array(nx * nz);
   const flo = (x: number, d: number) => groundHeight(S, T, x, d) + rise(x, d);
+  // the sand's drawn skin, read from a 5 mm grid (the noise itself is far too slow to call per animal per step)
+  const skinA = skinAmount(S), skin = (() => {
+    if (!(skinA > 0 && S.substrate.show)) return () => 0;
+    const fn = sandBump(S.layout.seed, skinA), st = 5, gw = Math.ceil(L / st) + 1, gd = Math.ceil(D / st) + 1, g = new Float32Array(gw * gd);
+    for (let j = 0; j < gd; j++) for (let i = 0; i < gw; i++) g[j * gw + i] = fn(i * st, j * st);
+    return (x: number, d: number) => {
+      const fx = Math.min(gw - 1.001, Math.max(0, x / st)), fz = Math.min(gd - 1.001, Math.max(0, d / st)), i = Math.floor(fx), j = Math.floor(fz), u = fx - i, w = fz - j, o = j * gw + i;
+      return (g[o] * (1 - u) + g[o + 1] * u) * (1 - w) + (g[o + gw] * (1 - u) + g[o + gw + 1] * u) * w;
+    };
+  })();
   for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) {
     const x = (i + 0.5) * hx, d = (k + 0.5) * hz, c = k * nx + i;
     const f = flo(x, d), gx = (flo(x + hx, d) - flo(x - hx, d)) / (2 * hx), gd = (flo(x, d + hz) - flo(x, d - hz)) / (2 * hz);
@@ -178,6 +189,8 @@ export function buildSwimField(S: TankSetup, T: Tank, opts: SwimFieldOpts = {}):
   const field: SwimFieldEx = {
     min: [0, 0, -D], max: [L, waterTop, 0], waterTop, cell: h, dims: [nx, ny, nz], data, store, anchors,
     floorAt: (x, z) => flo(x, -z),
+    /** R259: the ground plus the sand's drawn lumps and ripples: what a lying animal rests on (floorAt stays the smooth ground the places and swim field are built on) */
+    floorSkin: (x, z) => flo(x, -z) + (SKIN.on ? skin(x, -z) : 0),
     clearance(x, y, z, grad, cap = store) {
       const d = -z, fx = (x - x0) * ix, fy = (y - y0) * iy, fz = (d - d0) * iz;
       let v = sample(fx, fy, fz);
