@@ -12,17 +12,23 @@ const usd = (n: number) => '$' + (n >= 100 ? Math.round(n).toLocaleString('en-US
 const short = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
 /** Pure: the chart's numbers for one series (tested without a DOM). */
-export function summarize(h: History, url: string) {
+export const RANGES: [string, string, number][] = [['1m', '1 month', 31], ['3m', '3 months', 92], ['1y', 'Year', 366], ['all', 'All', 0]];
+/** days = 0: every reading; otherwise only readings within that many days before `now`. */
+export function summarize(h: History, url: string, days = 0, now = Date.now()) {
   const pts = h.s[keyOf(url)];
   if (!pts?.length) return undefined;
-  const rows = pts.map(p => ({ date: h.dates[p[0]], usd: p[1], list: p[2] }));
+  const rows = pts.map(p => ({ date: h.dates[p[0]], usd: p[1], list: p[2] })).filter(r => !days || now - new Date(r.date + 'T12:00:00').getTime() <= days * 864e5);
+  if (!rows.length) return { rows, empty: true as const };
   const low = rows.reduce((a, r) => (r.usd < a.usd ? r : a)), high = rows.reduce((a, r) => (r.usd > a.usd ? r : a)), last = rows[rows.length - 1];
   return { rows, low, high, last };
 }
 
 function Chart({ h, url }: { h: History; url: string }) {
-  const m = summarize(h, url);
+  const [range, setRange] = useState('all');
+  const m = summarize(h, url, RANGES.find(r => r[0] === range)![2]);
   if (!m) return <div class="pricechart m">No history for this page: a script cannot read it, so it is not tracked.</div>;
+  const chips = <div class="pricerange" role="group" aria-label="Time frame">{RANGES.map(([k, label]) => <button type="button" class={`chip${range === k ? ' on' : ''}`} aria-pressed={range === k} onClick={() => setRange(k)}>{label}</button>)}</div>;
+  if ('empty' in m) return <div class="pricechart" data-testid="price-chart">{chips}<div class="m">No readings in this period.</div></div>;
   const { rows, low, high, last } = m, W = 260, H = 70, P = 6;
   const vals = rows.flatMap(r => [r.usd, r.list ?? r.usd]), lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
   const di = rows.map(r => h.dates.indexOf(r.date)), d0 = di[0], dN = di[di.length - 1] || 1;
@@ -32,6 +38,7 @@ function Chart({ h, url }: { h: History; url: string }) {
   const listLine = rows.some(r => r.list) ? rows.map((r, i) => `${i ? 'L' : 'M'}${x(di[i]).toFixed(1)} ${y(r.list ?? r.usd).toFixed(1)}`).join(' ') : '';
   return (
     <div class="pricechart" data-testid="price-chart">
+      {chips}
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`Price history, ${rows.length} readings, from ${usd(low.usd)} to ${usd(high.usd)}`}>
         {listLine ? <path d={listLine} fill="none" stroke="var(--text-3)" stroke-width="1" stroke-dasharray="3 3" /> : null}
         <path d={line} fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" />
