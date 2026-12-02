@@ -1061,7 +1061,7 @@ function flare(T: Tank, x: number, d: number, y: number, rb: number): [number, n
 }
 
 const SKIRT_DARK = 0.4; // how much darker the ground's skirt gets at the floor than at its top rim
-function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
+export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const pools = S.terrain.on && !!S.terrain.pools?.length, swamp = S.terrain.on; // shaped ground (custom terrain, a swamp's pools): finer mesh
   if (!S.substrate.show && !swamp) return;
   // Light map on: the ground is plain flat-looking sand (3D stones and a busy texture hid the contour lines and labels)
