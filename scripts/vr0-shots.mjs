@@ -12,7 +12,7 @@ import { join } from 'node:path';
 
 const opt = (k, d) => process.argv.slice(2).find(a => a.startsWith(k + '='))?.slice(k.length + 1) ?? d;
 const URL0 = opt('url', 'http://localhost:5193/'), OUT = opt('out', 'research/visual/vr0/render'), SCENES = opt('scenes', 'research/visual/vr0/scenes');
-const IDS = opt('ids', '').split(',').filter(Boolean), PROBE = opt('probe', '1') === '1';
+const PRE = opt('pre', ''), IDS = opt('ids', '').split(',').filter(Boolean), PROBE = opt('probe', '1') === '1';
 const VIEWS = Object.fromEntries(opt('views', '').split(';').filter(Boolean).map(s => { const [id, v] = s.split(':'); return [id, v.split(',')]; }));
 const VIEW_CAM = { front: {}, side: { az: 90, el: 2 }, top: { el: 80 }, low: { el: 0 }, left: { az: -90, el: 2 } };
 const FRAME_T = 12; // seconds on the frozen water / caustics clock
@@ -101,6 +101,7 @@ try {
     for (const v of views) {
       const r = await ev(`(${LOAD})(${JSON.stringify(json)}, ${JSON.stringify(v === 'front' ? null : VIEW_CAM[v])}, ${FRAME_T})`);
       await ev(FULLSCREEN); await sleep(9000); // the canvas takes ~9 s to redraw after a store.replace on this machine
+      if (PRE) { const pr = await ev(PRE); if (pr !== undefined) log('pre', JSON.stringify(pr)); await sleep(3000); } // pre=<js>: debug hook run on the loaded scene (hide meshes, recolour) before the shot
       const { data } = await s('Page.captureScreenshot', { format: 'png' });
       const name = v === 'front' ? `${sid}.png` : `${sid}-${v}.png`;
       writeFileSync(join(OUT, name), Buffer.from(data, 'base64')); manifest.saved.push({ file: name, scene: r.name, camera: r.camera, items: r.items, fish: r.fish });
