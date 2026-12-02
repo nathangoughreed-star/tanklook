@@ -296,7 +296,7 @@ interface HermitSpec {
 const HERMIT_A = 0.7, HG = HERMIT_A / 2 - 0.015;
 const HERMITS: Record<string, HermitSpec> = {
   // blue-leg (Clibanarius tricolor): blue legs, orange-red antennae, olive-brown body, a dull brown shell
-  hermit: { shell: ['#4a4234', '#7a6c54', '#a49478'], mark: '#3a2e22', body: ['#4a4030', '#6a5c46', '#8a7a62'], leg: ['#1c2c5c', '#2c4c9c', '#4a66b0'], eye: ['#2a2a2a', '#0a0a0a'] },
+  hermit: { shell: ['#0e0d0b', '#2a2724', '#46423b'], mark: '#c8d0c0', body: ['#4a4030', '#6a5c46', '#8a7a62'], leg: ['#1c2c5c', '#2c4c9c', '#4a66b0'], eye: ['#2a2a2a', '#0a0a0a'] },
   // land hermit crab (purple pincher, lane arthropods 2026-10-28): placeholder colours
   purplepincher: { nFar: 5, eyeAt: 5, shell: ['#6a5238', '#a08058', '#d0b488'], mark: '#4a3622', body: ['#7a4a34', '#9a664a', '#bc9272'], leg: ['#8e5a3a', '#b8805a', '#d8aa82'], eye: ['#2a2a2a', '#0a0a0a'] },
 };
@@ -314,7 +314,9 @@ const HERMIT_LIMBS: Limb3D[] = [
   { js: [[0.87, 0.15, 0.015, 0.0045], [0.95, 0.02, 0.05, 0.0035], [0.995, -0.14, 0.09, 0.0025]], toes: [], toe: 0, c: ['#d0582a', '#a8401c'] },
 ];
 /** The borrowed shell: a globose (turbo-like) shell, the spire on top, its aperture forward and just behind the legs, the crab's body in it. */
-const HERMIT_SHELL: Shell3D = { turns: 4, grow: 2.6, drop: 1.2, ap: [0.6, 0.7], axis: [-1, 0.5, 0], size: 0.56, tall: 0.5, at: 0.43, foot: 0, tent: 0, mark: 'spiral', open: [1, -0.4, 0], tilt: 40 };
+// blue-leg hermit's carried shell, from photos: a TALL turreted cone (height about twice its width, 6-7 flat-sided whorls, spire carried
+// back and up), not a globose turban. IV2 2026-12-02, photos in research/screens/IV2/README.md
+const HERMIT_SHELL: Shell3D = { turns: 5.5, grow: 1.75, drop: 2.0, ap: [0.62, 0.72], axis: [-1, 0.5, 0], size: 0.72, tall: 0.6, at: 0.43, foot: 0, tent: 0, mark: 'spots', open: [1, -0.4, 0], tilt: 40, ph: 40 };
 
 // land hermit crab (purple pincher, Coenobita clypeatus; photos: a tan-orange to red-brown body, short stout walking legs, a big purple left
 // claw, a small right one, a big globose turbo shell). Two walking legs a side, each in two limbs (tan, then a purple tip), a big claw on the
