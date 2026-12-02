@@ -12,7 +12,8 @@
     "check:anchors": "node scripts/vf-shots.mjs --scenes planted4,reef,nano,glass-edge --views front --no-shots --no-numbers --anchors --plant glow=1 --dir %TEMP%/anchors",
     "typecheck": "tsc --noEmit",
     "build:single": "npm run build && vite build --mode single && node scripts/build-single.mjs",
-    "sheets": "node scripts/export-sheets.mjs"
+    "sheets": "node scripts/export-sheets.mjs",
+    "reports": "node scripts/gen-reports.mjs"
   },
   "dependencies": {
     "meshoptimizer": "1.2.0",
