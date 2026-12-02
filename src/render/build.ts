@@ -41,7 +41,7 @@ import { groundHeight, pieSegs, poolHandles, poolWet, terrainDisc, terrainPoints
 import type { Background, Fish, Item, Tank, TankSetup, Units } from '../scene/types';
 import { roughOf } from '../scene/types';
 import { getImage } from '../scene/images';
-import { LU, addBeams, addFixture, addHoodLamps, applyLighting, glassFx, setWaterVolumeMode, waterVolumeMaterial } from './lighting';
+import { LU, glassEdge, addBeams, addFixture, addHoodLamps, applyLighting, glassFx, setWaterVolumeMode, waterVolumeMaterial } from './lighting';
 import { addAlgae } from './algae';
 import { surfaceMaterial } from './surface';
 import { buildGear, gearKey, solidBoxes } from './gear3d';
@@ -364,8 +364,8 @@ function addTank(sc: THREE.Scene, S: TankSetup & { units: Units }, T: Tank) {
   const faceM = glassFx(basic(0xbfe0ee, { transparent: true, opacity: 0.06, depthWrite: false })); // water line + front reflection (VF6, fx waterline)
   const lowIron = R.glassType === 'lowiron';
   const edgeM = lowIron
-    ? basic(0xa9d3da, { transparent: true, opacity: 0.75, depthWrite: false })
-    : basic(0x3f8f72, { transparent: true, opacity: 0.85, depthWrite: false });
+    ? glassEdge(basic(0xa9d3da, { transparent: true, opacity: 0.75, depthWrite: false }))
+    : glassEdge(basic(0x3f8f72, { transparent: true, opacity: 0.85, depthWrite: false }));
   // pane outlines (Glass edges on): thin glass is often under a pixel thick, so its edge faces vanish; a line is always
   // >= 1 px. Thin black lines on every glass edge, inside and out (Nathan 2026-10-12)
   const edgeLine = glassLine();
@@ -864,7 +864,7 @@ function addLid(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const lowIron = S.render.glassType === 'lowiron';
   const mesh = S.lid === 'mesh';
   const faceM = mesh ? meshMaterial() : basic(0xbfe0ee, { transparent: true, opacity: 0.1, depthWrite: false });
-  const edgeM = mesh ? basic(0x2b2e33) : basic(lowIron ? 0xa9d3da : 0x3f8f72, { transparent: true, opacity: 0.8, depthWrite: false });
+  const edgeM = mesh ? basic(0x2b2e33) : glassEdge(basic(lowIron ? 0xa9d3da : 0x3f8f72, { transparent: true, opacity: 0.8, depthWrite: false }));
   const lineM = glassLine(), edges = S.render.edges;
   if (shapeOf(T) !== 'rect') { addShapedCanopy(sc, T, y, pt, inset, faceM, edgeM, edges ? lineM : null); return; }
   const w = (L - 2 * inset - gap) / 2, dp = D - 2 * inset;

@@ -99,7 +99,7 @@ export const LU = {
   uTankMin: { value: new THREE.Vector3() }, uTankMax: { value: new THREE.Vector3() }, uTankRound: { value: 0 },
   uWater: { value: new THREE.Vector4() }, uClip: { value: new Float32Array(AQ_CLIP * 3) }, uClipN: { value: 0 }, uWCol: { value: new THREE.Color() }, uWTint: { value: new THREE.Vector4(1, 1, 1, 0) }, uPop: { value: 0 },
   // light map (beam overlay): on, weight per emitter, the beam's concentration (see aqIrr)
-  uMapOn: { value: 0 }, uMapW: { value: 1 }, uMapGain: { value: 1 },
+  uEdgeK: { value: 1 }, uMapOn: { value: 0 }, uMapW: { value: 1 }, uMapGain: { value: 1 },
   // light output (lane K; watts set): the map in real units, a port of scene/lightout.ts bandsAt. uLoA: phi x 1e6 /
   // norm (per emitter), water surface y, losses x the PAR-override scale, wall-image weight (0 = no images);
   // uLoM: beam exponent (cos^m); uLoInd: bounced light per band (x the override scale); uLoWall: tank L, D; uLoK: absorption per mm per band; uLoSplit: photon share per band; uLoOut: per-band weight of
@@ -215,6 +215,17 @@ void main() {
  * Uniforms only (uFxLine, the shared water box): switching it never recompiles; one program for every pane.
  */
 export const LINE_MM = 0.9, MENISCUS_MM = 4, PANE_REFL = 0.018, PANE_FRESNEL = 0.025, PANE_SHEEN = 5.0; // reflection halved (2026-11-12: a white veil)
+/** V19: the glass's thin edge faces are unlit basic materials; this scales their colour with the scene light (LU.uEdgeK: a floor of EDGE_MIN so the boundary stays readable at night). */
+export const EDGE_MIN = 0.35;
+export function glassEdge(m: THREE.MeshBasicMaterial) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uEdgeK = LU.uEdgeK;
+    sh.fragmentShader = 'uniform float uEdgeK;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor.rgb *= uEdgeK;');
+  };
+  m.customProgramCacheKey = () => 'glass-edge';
+  return m;
+}
+
 export function glassFx(m: THREE.MeshBasicMaterial) {
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, SHEEN_U, { uFxSheen: FXU.uFxSheen, uFxLine: FXU.uFxLine, uWater: LU.uWater, uCausK: LU.uCausK, uTankMax: LU.uTankMax });
@@ -273,6 +284,7 @@ export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams 
   const on = l.type !== 'flat'; LU.uMode.value = on ? 1 : 2; if (!on) LU.uAmb.value = roomLevel(roomOf(l));
   const ck = (on && CAUS_BY_TYPE[l.type]) || [0, 0]; LU.uCausK.value.x = ck[0]; LU.uCausK.value.y = ck[1];
   const lo = on && S ? lightOutCached({ ...S, tank: T }) : null, bright = lo ? renderBright(lo, l.bright) : clamp(l.bright, 0.2, 2.5);
+  LU.uEdgeK.value = EDGE_MIN + (1 - EDGE_MIN) * clamp(on ? bright : roomLevel(roomOf(l)), 0, 1); // V19
   if (on && S && !lo) warmSoon({ ...S, tank: T });
   // light map: a spot bulb or a tube counts as one light; an LED bar's emitters share the output of four bulbs
   LU.uMapOn.value = on && beams ? 1 : 0;
