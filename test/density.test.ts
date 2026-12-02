@@ -166,3 +166,18 @@ describe('plant-free Malawi (lane VP, V34)', () => {
     }
   });
 });
+
+describe('support signature invalidation (lane VP)', () => {
+  it('a substrate or terrain change re-seats tied plants, a no-op does not', async () => {
+    const { keepEpiphytesSeated, seatHook } = await import('../src/scene/items');
+    const old = seatHook.epiphytes; let calls = 0; seatHook.epiphytes = () => { calls++; return 0; };
+    try {
+      const s = setup('driftwood', 1); const t = s as any;
+      t.items = starterItems(s);
+      keepEpiphytesSeated(t); const first = calls;
+      keepEpiphytesSeated(t); expect(calls).toBe(first); // unchanged: not seated again
+      t.substrate.fl += 20; keepEpiphytesSeated(t); expect(calls).toBe(first + 1); // the ground moved under them
+      t.terrain.on = true; t.terrain.h = [1, 2, 3, 4]; keepEpiphytesSeated(t); expect(calls).toBe(first + 2); // terrain too
+    } finally { seatHook.epiphytes = old; }
+  });
+});
