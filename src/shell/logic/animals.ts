@@ -132,7 +132,7 @@ export interface StockView { rows: StockRow[]; total: number; misfits: number; m
 /** R156: adult length, and where the animals are now. A fish with no recorded length is an adult for the engine, so only an entered young size shows a growing line. */
 export function sizeLine(S: TankSetup, sp: Species, sex: Sex | undefined, units: Units): string {
   const adult = sex === 'f' && sp.female ? sp.female.tl : sp.tl, mine = S.fish.filter(f => f.species === sp.id && (sex === 'f') === (f.sex === 'f') && f.tl !== undefined).map(f => f.tl!);
-  const base = `Adult about ${fmtLenShort(adult, units)}`;
+  const jv = lifeStages(sp)?.[1], base = `${jv && jv[1] < adult * 0.9 ? `Juvenile about ${fmtLenShort(jv[1], units)} (estimate), a` : 'A'}dult about ${fmtLenShort(adult, units)}`; // juvenile = the life-stage share (data/lifestages.ts), tagged estimate
   if (!mine.length) return base;
   const now = Math.min(...mine);
   if (now >= adult * ADULT_SHARE) return base;
