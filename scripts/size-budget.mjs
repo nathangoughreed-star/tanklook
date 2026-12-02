@@ -8,7 +8,7 @@ import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2), dist = args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--max') ?? 'dist';
-const BUDGET_KB = +(args[args.indexOf('--max') + 1] || 0) || 1352; // 1350 -> 1352 (R268 SQ1, 2026-12-02: the open-shelf bay layout is +1.2 KB gzip, the sync gear layout cannot be lazy; main sat at 1349.98. Lower it again once OM1's deletions land)
+const BUDGET_KB = +(args[args.indexOf('--max') + 1] || 0) || 1350;
 const html = readFileSync(join(dist, 'index.html'), 'utf8');
 const files = new Map();
 for (const m of html.matchAll(/(?:src|href)="\.?\/?(assets\/[^"]+\.(?:js|css))"/g)) files.set(m[1], 'index.html');
