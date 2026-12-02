@@ -1,11 +1,12 @@
 // FB1 (R105): kuhli digging / hiding and hovering with fanned pectorals, in the swim sim (scene/swimSim.ts) and the data tables (scene/fishBehavior.ts).
+import fishLive from '../src/data/fishLive.json';
 import { describe, expect, it } from 'vitest';
 import { makeSwimSim } from './quietSim';
 import type { SwimPose, SwimmerSpec } from '../src/scene/swimTypes';
 import { BENTHIC, DIG, HOVER, STYLE, digGrainK } from '../src/scene/fishBehavior';
 import { makeCrawlSim, type CrawlSpec } from '../src/scene/crawlSim';
 import { CRAWL, type CrawlPace } from '../src/scene/crawlPace';
-import { SPECIES } from '../src/data/species';
+import { SPECIES, getSpecies } from '../src/data/species';
 import { boxTank } from './swimFieldDouble';
 import { OBS } from './swimCast';
 
@@ -23,12 +24,12 @@ const lowest = (p: SwimPose, s: SwimmerSpec) => p.y - 0.45 * s.len * Math.sin(Ma
 
 describe('FB1 data', () => {
   it('every hover / dig entry names a real species and sane numbers', () => {
-    const ids = new Set(SPECIES.map(s => s.id));
+    const ids = new Set(SPECIES.map(s => s.id).concat(fishLive.hold));  // held build-B fish (R267) keep their rows
     const sessile = new Set(SPECIES.filter(s => s.kind === 'sessile').map(s => s.id)); // anemones keep an all-zero hover row on purpose (never swim)
     for (const [id, h] of Object.entries(HOVER)) { expect(ids.has(id), id).toBe(true); if (sessile.has(id)) continue; expect(h.w).toBeGreaterThan(0); expect(h.w).toBeLessThanOrEqual(1); expect(h.pec).toBeGreaterThan(0); expect(h.pec).toBeLessThanOrEqual(1); expect(h.caudal).toBeGreaterThanOrEqual(0); expect(h.caudal).toBeLessThanOrEqual(1); }
     for (const [id, d] of Object.entries(DIG)) {
       expect(ids.has(id), id).toBe(true);
-      expect(SPECIES.find(s => s.id === id)!.zone, id).toBe('bottom'); // digging is a bottom dweller's habit
+      expect(getSpecies(id)!.zone, id).toBe('bottom'); // digging is a bottom dweller's habit
       expect(d.hold[0]).toBeLessThanOrEqual(d.hold[1]); expect(d.hideT[0]).toBeLessThanOrEqual(d.hideT[1]); expect(d.pitch).toBeLessThan(60);
       for (const g of d.grain) { expect(g).toBeGreaterThanOrEqual(0); expect(g).toBeLessThanOrEqual(1); }
     }
@@ -160,7 +161,7 @@ describe('FB1 part 2: burst and coast', () => {
   };
   const cv = (a: number[]) => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length) / m; };
   it('the table names real small fish with sane numbers', () => {
-    const ids = new Set(SPECIES.map(s => s.id));
+    const ids = new Set(SPECIES.map(s => s.id).concat(fishLive.hold));  // held build-B fish (R267) keep their rows
     for (const [id, st] of Object.entries(STYLE)) { expect(ids.has(id), id).toBe(true); expect(st.rate).toBeGreaterThan(0.5); expect(st.rate).toBeLessThan(4); expect(st.tau).toBeGreaterThan(0.1); expect(st.turn).toBeLessThanOrEqual(30); expect(SPECIES.find(s => s.id === id)!.tl, id).toBeLessThan(120); }
     for (const id of ['danio', 'neon', 'cardinal', 'whitecloud', 'guppy']) expect(STYLE[id], id).toBeTruthy();
     for (const id of ['gourami', 'angel', 'discus', 'oscar', 'betta']) expect(STYLE[id], id).toBeUndefined();
@@ -296,7 +297,7 @@ describe('FB2: shrimp, frogs and bottom dwellers rest', () => {
     expect(old.breath).toBe(0);                              // no spec, no breathing term (the old fish are untouched)
   });
   it('the table lists real bottom dwellers only', () => {
-    const ids = new Map(SPECIES.map(s => [s.id, s]));
+    const ids = new Map([...SPECIES, ...fishLive.hold.map(id => getSpecies(id)!)].map(s => [s.id, s]));
     for (const id of Object.keys(BENTHIC)) { expect(ids.get(id)?.zone, id).toBe('bottom'); expect(BENTHIC[id]).toBeGreaterThan(0.5); expect(BENTHIC[id]).toBeLessThan(0.95); }
   });
 });
