@@ -38,7 +38,7 @@ function filaments() {
 }
 /** Adds the mouth lining and the gill chamber to `grp` (the fish's unit-frame group), once; `src` = a body mesh of that group, whose per-draw hook (channels -> uniforms) they reuse.
  *  aRig 0.6 / 0.7 tell the vertex stage (mouth.ts) to collapse the part while the mouth / the cover is shut, so the closed fish is exactly today's. */
-export function addMouthParts(grp: THREE.Group, a: MouthAnatomy, src: THREE.Mesh) {
+export function addMouthParts(grp: THREE.Group, a: MouthAnatomy, src: THREE.Mesh, withMouth = true) {
   if (grp.userData.moParts) return; grp.userData.moParts = true;
   const X = (px: number) => px / a.W - 0.5, Y = (py: number) => (a.H / 2 - py) / a.W;
   const one = (key: string, cx: number, cy: number, rx: number, ry: number, rz: number, rig: number, mat: THREE.MeshBasicMaterial, colours: boolean) => {
@@ -51,11 +51,16 @@ export function addMouthParts(grp: THREE.Group, a: MouthAnatomy, src: THREE.Mesh
   const [lx, ly] = a.lipFront, [cx, cy] = a.corner;
   const km = Math.hypot(lx - cx, ly - cy) / 93; // MG5: every size below was measured on the oscar (lip-to-corner 93 px of its 1024 sheet); other species scale with their own mouth
   // the mouth lining sits behind the lips, between the corner and the front of the head; the gill chamber under the cover, red (gill filaments)
-  one(a.art + ':mouth', X((lx + cx) / 2 - 10 * km), Y((ly + cy) / 2 + 2 * km), 0.071 * km * 1024 / a.W, 0.07 * km * 1024 / a.W, 0.06 * km * 1024 / a.W, 0.6, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }), true); // BackSide: we look at the far inner wall of the cavity (concave), not at a pink ball
+  if (withMouth) one(a.art + ':mouth', X((lx + cx) / 2 - 10 * km), Y((ly + cy) / 2 + 2 * km), 0.071 * km * 1024 / a.W, 0.07 * km * 1024 / a.W, 0.06 * km * 1024 / a.W, 0.6, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }), true); // BackSide: we look at the far inner wall of the cavity (concave), not at a pink ball
   const kg = Math.sqrt((a.gillY[1] - a.gillY[0]) / 198); // oscar: the cover is 198 px tall on its sheet
   const gx = (a.gillRear[1] + a.gillHinge[1]) / 2, gy = (a.gillY[0] + a.gillY[1]) / 2;
-  one(a.art + ':gill', X(gx - 22 * kg), Y(gy), 0.03 * kg * 1024 / a.W, 0.085 * kg * 1024 / a.W, 0.026 * kg * 1024 / a.W, 0.7, new THREE.MeshBasicMaterial({ map: filaments() }), false);
-  if (typeof location !== 'undefined' && location.search.includes('teeth=1')) { // teeth (OFF by default for now, review 2026-12-01: details distract from the lips, jaw and cavity): rows along the mouth line (lower row 0.8, upper 0.9)
+  const kr = kg; // MG6: kept as kg (a bigger chamber poked out under the belly)
+  one(a.art + ':gill', X(gx - 22 * kg), Y(gy), 0.03 * kr * 1024 / a.W, 0.085 * kr * 1024 / a.W, 0.026 * kr * 1024 / a.W, 0.7, new THREE.MeshBasicMaterial({ map: filaments() }), false);
+  if (kg < 0.9) { // MG6: on a small fish the slit's low end runs out to the silhouette; a second small chamber there backs it (nothing but water showed through at 25-50 %); the oscar is unchanged
+    const bx = a.gillRear[a.gillRear.length - 1], by = a.gillY[0] + 0.8 * (a.gillY[1] - a.gillY[0]);
+    one(a.art + ':gill2', X(bx - 6 * kg), Y(by), 0.022 * kr * 1024 / a.W, 0.03 * kr * 1024 / a.W, 0.024 * kr * 1024 / a.W, 0.7, new THREE.MeshBasicMaterial({ map: filaments() }), false);
+  }
+  if (withMouth && typeof location !== 'undefined' && location.search.includes('teeth=1')) { // teeth (OFF by default for now, review 2026-12-01: details distract from the lips, jaw and cavity): rows along the mouth line (lower row 0.8, upper 0.9)
     const lineY = (x: number) => { const fx = X(lx), fy = Y(ly), sl = (Y(cy) - fy) / (X(cx) - fx), d = x - fx; return fy + 0.5 * sl * d + 0.5 * sl / (X(cx) - fx) * d * d; };
     for (const [up, rig] of [[false, 0.8], [true, 0.9]] as const) {
       const m = new THREE.MeshBasicMaterial({ color: 0xe8dccb }); m.userData.swim = true; m.userData.fish = true; m.userData.moLining = true;
