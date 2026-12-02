@@ -156,7 +156,7 @@ function bodyGeometry(b: Body, warts?: Herp3D['warts'], arth = false) {
 // ---------- paint ----------
 
 /** Body paint, x = u (0..1), y = a (0 back midline .. 1 belly midline): tone round the section, the species' marks, then light mottling. */
-function bodyTexture(h: Herp3D, b: Body) {
+function bodyTexture(h: Herp3D, b: Body, fine = false) {
   const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d')!, gr = x.createLinearGradient(0, 0, 0, H);
   for (const [a, col] of h.tone) gr.addColorStop(a, col);
@@ -172,6 +172,13 @@ function bodyTexture(h: Herp3D, b: Body) {
   for (let i = 0; i < 140; i++) {
     const u = r(), k = Math.round(215 + r() * 40), rr = 0.01 + r() * 0.03;
     tc.fillStyle = `rgba(${k},${k},${k},0.5)`; tc.beginPath(); tc.ellipse(u * W, r() * H, rr * W, ry(Math.min(0.98, Math.max(0.02, u)), rr), 0, 0, 7); tc.fill();
+  }
+  if (fine) { // IV2: an arthropod's shell is granular and ridged, not smooth: tiny pits and pale tubercles, transverse growth ridges, a few hairs
+    for (let i = 0; i < 5200; i++) { const u = r(), k = r() < 0.5 ? 150 + r() * 40 : 250, rr = 0.0026 + r() * 0.005; tc.fillStyle = `rgba(${k},${k},${k},0.55)`; tc.beginPath(); tc.ellipse(u * W, r() * H, rr * W, ry(Math.min(0.98, Math.max(0.02, u)), rr), 0, 0, 7); tc.fill(); }
+    tc.strokeStyle = 'rgba(120,120,120,0.35)'; tc.lineWidth = 2;
+    for (let u = 0.02; u < 1; u += 0.018 + r() * 0.012) { tc.beginPath(); tc.moveTo(u * W, 0); tc.bezierCurveTo(u * W + 6, H * 0.3, u * W - 6, H * 0.7, u * W + 2, H); tc.stroke(); }
+    tc.strokeStyle = 'rgba(110,110,110,0.3)'; tc.lineWidth = 1;
+    for (let i = 0; i < 260; i++) { const u = r() * W, y = r() * H; tc.beginPath(); tc.moveTo(u, y); tc.lineTo(u + 10 + r() * 14, y + (r() - 0.5) * 6); tc.stroke(); }
   }
   x.globalCompositeOperation = 'multiply'; x.drawImage(t, 0, 0); x.globalCompositeOperation = 'source-over';
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
@@ -387,7 +394,17 @@ export function boxUV(g: THREE.BufferGeometry) {
 function limbMaterial(art: string, h: Herp3D) {
   return mat('limb:' + art, () => {
     const m = new THREE.MeshBasicMaterial({ vertexColors: true });
-    const sp = h.legSpots; if (!sp) return m;
+    const sp = h.legSpots;
+    if (!sp && h.shell) { // IV2: a crab's leg is granular and ringed, with fine bristles: tiny pits and pale tubercles, rings across the leg, short hairs (greyscale, multiplies the leg colour)
+      const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d')!, r = rng(23);
+      x.fillStyle = '#e4e4e4'; x.fillRect(0, 0, S, S);
+      for (let i = 0; i < 2600; i++) { const v = r() < 0.5 ? 150 + r() * 40 : 255; x.fillStyle = `rgba(${v},${v},${v},0.6)`; x.beginPath(); x.ellipse(r() * S, r() * S, 1 + r() * 2.2, 1 + r() * 2.2, 0, 0, 7); x.fill(); }
+      x.strokeStyle = 'rgba(110,110,110,0.35)'; x.lineWidth = 1.5; for (let y = 6; y < S; y += 9 + r() * 7) { x.beginPath(); x.moveTo(0, y); x.lineTo(S, y + (r() - 0.5) * 4); x.stroke(); }
+      x.strokeStyle = 'rgba(70,70,70,0.4)'; x.lineWidth = 1; for (let i = 0; i < 160; i++) { const px = r() * S, py = r() * S; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (r() - 0.5) * 6, py + 8 + r() * 10); x.stroke(); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; m.map = t; m.color.setScalar(1.1);
+      return m;
+    }
+    if (!sp) return m;
     const S = 512, c = document.createElement('canvas'); c.width = c.height = S;
     const x = c.getContext('2d')!, r = rng(17); x.fillStyle = '#fff'; x.fillRect(0, 0, S, S); x.fillStyle = sp.c;
     for (let i = 0; i < sp.n * 4; i++) { const rad = sp.r * S * (0.7 + 0.6 * r()), px = r() * S, py = r() * S; for (const [ox, oy] of [[0, 0], [S, 0], [-S, 0], [0, S], [0, -S]]) { x.beginPath(); x.ellipse(px + ox, py + oy, rad, rad * (0.7 + 0.3 * r()), r() * 3, 0, 7); x.fill(); } }
@@ -481,7 +498,7 @@ export function herpBody(art: string, w: number, surface?: Surface | 'perch', li
   const pose = surface === 'glass' ? HERP3D_GLASS[art] : surface === 'top' ? HERP3D_FLOAT[art] : surface === 'perch' ? HERP3D_PERCH[art] : undefined;
   const h = pose || HERP3D[art], b = bodyShape(h), grp = new THREE.Group(), key = pose ? art + '~' + surface : art, arth = art in ARTH3D;
   const K = (k: string, make: () => THREE.BufferGeometry) => geo(key + k, make);
-  grp.add(new THREE.Mesh(K(':body', () => bodyGeometry(b, h.warts, arth)), mat('body:' + key, () => new THREE.MeshBasicMaterial({ map: bodyTexture(h, b), vertexColors: true }))));
+  grp.add(new THREE.Mesh(K(':body', () => bodyGeometry(b, h.warts, arth)), mat('body:' + key, () => new THREE.MeshBasicMaterial({ map: bodyTexture(h, b, arth || !!h.shell), vertexColors: true }))));
   // an arthropod's limbs (both sides), solids and eyes are baked into one mesh per material, once per model (a draw call each instead of 20 or more; lane A4, 2026-10-28)
   const hit = arth ? arthCache.get(key) : undefined, parts: THREE.Mesh[] = [], put = (o: THREE.Mesh) => { if (arth) parts.push(o); else grp.add(o); };
   if (!hit) {

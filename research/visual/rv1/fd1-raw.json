@@ -1,0 +1,2011 @@
+{
+ "commit": "3088ab965a9b678a6ccfe5b56e3693ac3dc70c0e",
+ "build": 3935,
+ "dirty": true,
+ "when": "2026-12-02T16:31:07.972Z",
+ "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+ "load": {
+  "before": {
+   "at": "2026-12-02T16:31:06.148Z",
+   "cpuBusyPct": 45,
+   "node": 12,
+   "msedge": 49,
+   "chrome": 20,
+   "claude": 22,
+   "devPorts": [
+    5291,
+    5347,
+    5392,
+    5393
+   ],
+   "underLoad": true
+  },
+  "after": {
+   "at": "2026-12-02T16:34:51.473Z",
+   "cpuBusyPct": 35,
+   "node": 12,
+   "msedge": 38,
+   "chrome": 20,
+   "claude": 23,
+   "devPorts": [
+    5291,
+    5347,
+    5392,
+    5393
+   ],
+   "underLoad": true
+  }
+ },
+ "sizes": {
+  "desktop": {
+   "planted": {
+    "firstDrawMs": 4194,
+    "firstFrameMs": 4721,
+    "shaderMs": 603,
+    "programs": 57,
+    "domContentLoadedMs": 218,
+    "gpu": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "timerQuery": true,
+     "buffer": [
+      420,
+      442
+     ],
+     "pixelRatio": 1
+    },
+    "memory": {
+     "geometries": 413,
+     "textures": 76,
+     "programs": 57
+    },
+    "heapMB": 31.8,
+    "steady": {
+     "gpu": 15.92,
+     "gpuMin": 12.79,
+     "cpu": 14,
+     "calls": 792,
+     "triangles": 2951061,
+     "samples": 40
+    },
+    "rebuild": {
+     "cpu": 1188.9,
+     "wall": 1191,
+     "gpu": 298.23,
+     "build": "full"
+    },
+    "buckets": {
+     "MeshBasicMaterial": {
+      "meshes": 41,
+      "triangles": 282700
+     },
+     "MeshBasicMaterial (transparent)": {
+      "meshes": 20,
+      "triangles": 45926
+     },
+     "LineBasicMaterial (transparent)": {
+      "meshes": 9,
+      "triangles": 0
+     },
+     "ShaderMaterial (transparent)": {
+      "meshes": 3,
+      "triangles": 5466
+     },
+     "sub": {
+      "meshes": 3,
+      "triangles": 8970
+     },
+     "post": {
+      "meshes": 12,
+      "triangles": 602560
+     },
+     "room": {
+      "meshes": 18,
+      "triangles": 4302
+     },
+     "LineBasicMaterial": {
+      "meshes": 12,
+      "triangles": 0
+     },
+     "ShaderMaterial": {
+      "meshes": 49,
+      "triangles": 92544
+     },
+     "solid": {
+      "meshes": 2,
+      "triangles": 38440
+     },
+     "plantClip+card+post": {
+      "meshes": 54,
+      "triangles": 1158788
+     },
+     "fishCard+card (transparent)": {
+      "meshes": 142,
+      "triangles": 78019
+     },
+     "fish+plain": {
+      "meshes": 37,
+      "triangles": 92400
+     },
+     "fish": {
+      "meshes": 106,
+      "triangles": 168928
+     },
+     "fish (transparent)": {
+      "meshes": 206,
+      "triangles": 362664
+     },
+     "fishCard+card": {
+      "meshes": 6,
+      "triangles": 192
+     },
+     "card": {
+      "meshes": 2,
+      "triangles": 4
+     },
+     "glow": {
+      "meshes": 1,
+      "triangles": 6080
+     }
+    }
+   },
+   "research/visual/vr0/scenes/04-oscar-125-room.json": {
+    "firstDrawMs": 10566,
+    "firstFrameMs": 10591,
+    "shaderMs": 144,
+    "programs": 38,
+    "domContentLoadedMs": 89,
+    "gpu": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "timerQuery": true,
+     "buffer": [
+      420,
+      442
+     ],
+     "pixelRatio": 1
+    },
+    "memory": {
+     "geometries": 195,
+     "textures": 36,
+     "programs": 38
+    },
+    "heapMB": 31.5,
+    "steady": {
+     "gpu": 12.17,
+     "gpuMin": 10.62,
+     "cpu": 12,
+     "calls": 375,
+     "triangles": 1249196,
+     "samples": 40
+    },
+    "rebuild": {
+     "cpu": 1433.1,
+     "wall": 1435.8,
+     "gpu": 267.79,
+     "build": "full"
+    },
+    "buckets": {
+     "MeshBasicMaterial": {
+      "meshes": 29,
+      "triangles": 1788
+     },
+     "MeshBasicMaterial (transparent)": {
+      "meshes": 10,
+      "triangles": 34006
+     },
+     "LineBasicMaterial (transparent)": {
+      "meshes": 9,
+      "triangles": 0
+     },
+     "ShaderMaterial (transparent)": {
+      "meshes": 2,
+      "triangles": 10
+     },
+     "sub": {
+      "meshes": 4,
+      "triangles": 66530
+     },
+     "room": {
+      "meshes": 34,
+      "triangles": 358
+     },
+     "LineBasicMaterial": {
+      "meshes": 29,
+      "triangles": 0
+     },
+     "ShaderMaterial": {
+      "meshes": 32,
+      "triangles": 16980
+     },
+     "solid": {
+      "meshes": 25,
+      "triangles": 557270
+     },
+     "plantClip+card+post": {
+      "meshes": 26,
+      "triangles": 409496
+     },
+     "post": {
+      "meshes": 4,
+      "triangles": 17400
+     },
+     "fishCard+card (transparent)": {
+      "meshes": 11,
+      "triangles": 60448
+     },
+     "fish+plain": {
+      "meshes": 3,
+      "triangles": 16632
+     },
+     "fish": {
+      "meshes": 6,
+      "triangles": 20952
+     },
+     "fish (transparent)": {
+      "meshes": 7,
+      "triangles": 34668
+     },
+     "glow": {
+      "meshes": 1,
+      "triangles": 12480
+     }
+    }
+   },
+   "research/visual/vr0/scenes/07-fowlr-90-moonlight-room.json": {
+    "firstDrawMs": 3563,
+    "firstFrameMs": 3568,
+    "shaderMs": 35,
+    "programs": 36,
+    "domContentLoadedMs": 108,
+    "gpu": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "timerQuery": true,
+     "buffer": [
+      420,
+      442
+     ],
+     "pixelRatio": 1
+    },
+    "memory": {
+     "geometries": 162,
+     "textures": 58,
+     "programs": 36
+    },
+    "heapMB": 30,
+    "steady": {
+     "gpu": 11.99,
+     "gpuMin": 8.19,
+     "cpu": 3.65,
+     "calls": 272,
+     "triangles": 363812,
+     "samples": 40
+    },
+    "rebuild": {
+     "cpu": 980.8,
+     "wall": 986.4,
+     "gpu": 340.69,
+     "build": "full"
+    },
+    "buckets": {
+     "MeshBasicMaterial": {
+      "meshes": 30,
+      "triangles": 750
+     },
+     "MeshBasicMaterial (transparent)": {
+      "meshes": 9,
+      "triangles": 17134
+     },
+     "LineBasicMaterial (transparent)": {
+      "meshes": 11,
+      "triangles": 0
+     },
+     "ShaderMaterial (transparent)": {
+      "meshes": 3,
+      "triangles": 22
+     },
+     "sub": {
+      "meshes": 4,
+      "triangles": 48672
+     },
+     "room": {
+      "meshes": 23,
+      "triangles": 226
+     },
+     "LineBasicMaterial": {
+      "meshes": 18,
+      "triangles": 0
+     },
+     "ShaderMaterial": {
+      "meshes": 23,
+      "triangles": 12424
+     },
+     "solid": {
+      "meshes": 30,
+      "triangles": 81259
+     },
+     "post": {
+      "meshes": 2,
+      "triangles": 20140
+     },
+     "fishCard+card (transparent)": {
+      "meshes": 20,
+      "triangles": 118887
+     },
+     "fish+plain": {
+      "meshes": 5,
+      "triangles": 12208
+     },
+     "fish": {
+      "meshes": 10,
+      "triangles": 19408
+     },
+     "fish (transparent)": {
+      "meshes": 10,
+      "triangles": 24416
+     },
+     "glow": {
+      "meshes": 1,
+      "triangles": 8160
+     }
+    }
+   }
+  }
+ },
+ "breakdown": {
+  "planted": {
+   "buckets": null,
+   "programs": [
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "0,1,onBeforeCompile() {}"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "2,3,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "4,5,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "2,6,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "7,8,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 48,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 4,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 19,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "9,10,highp,srgb,false,,false,false,false,false,false,false,f"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 32,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 32,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 32,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "11,12,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 64,
+     "key": "basic,highp,srgb,false,,uv1,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 32,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 32,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 32,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 37,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "depth,highp,srgb-linear,false,,uv,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "depth,highp,srgb-linear,false,,false,false,false,false,false"
+    }
+   ],
+   "extra": {
+    "preload": {
+     "gpuA": 16.17,
+     "gpuB": 16.12,
+     "delta": -0.11,
+     "cpuA": 13.25,
+     "cpuB": 12.7,
+     "cpuDelta": -0.55
+    },
+    "relief": {
+     "gpuA": 16,
+     "gpuB": 15.99,
+     "delta": 0.09,
+     "cpuA": 12.9,
+     "cpuB": 12.95,
+     "cpuDelta": 0.05
+    },
+    "sheen": {
+     "gpuA": 14.5,
+     "gpuB": 13.81,
+     "delta": -0.16,
+     "cpuA": 13,
+     "cpuB": 11.45,
+     "cpuDelta": -1.55
+    },
+    "both": {
+     "gpuA": 17.42,
+     "gpuB": 17.22,
+     "delta": -0.12,
+     "cpuA": 16.35,
+     "cpuB": 16.05,
+     "cpuDelta": -0.3
+    }
+   },
+   "editProfiles": {
+    "water colour": {
+     "draws": 1,
+     "self": [
+      {
+       "f": "toDataURL",
+       "msPerDraw": 462.954
+      },
+      {
+       "f": "getProgramInfoLog",
+       "msPerDraw": 153.989
+      },
+      {
+       "f": "addSrc src/scene/lightout.ts:896",
+       "msPerDraw": 95.624
+      },
+      {
+       "f": "hs src/render/build.ts:2018",
+       "msPerDraw": 35.163
+      },
+      {
+       "f": "bandsAt src/scene/lightout.ts:929",
+       "msPerDraw": 26.283
+      },
+      {
+       "f": "at src/art/fishgen.ts:24",
+       "msPerDraw": 13.673
+      },
+      {
+       "f": "vn src/render/build.ts:2022",
+       "msPerDraw": 9.745
+      },
+      {
+       "f": "aqPatch src/render/lighting.ts:783",
+       "msPerDraw": 9.581
+      },
+      {
+       "f": "footprint src/scene/shape.ts:382",
+       "msPerDraw": 9.094
+      },
+      {
+       "f": "buildTank src/render/build.ts:2960",
+       "msPerDraw": 7.422
+      },
+      {
+       "f": "addSubstrate src/render/build.ts:2004",
+       "msPerDraw": 6.01
+      },
+      {
+       "f": "upload deps/three.js:10814",
+       "msPerDraw": 5.843
+      },
+      {
+       "f": "smooth src/scene/lightout.ts:843",
+       "msPerDraw": 5.732
+      },
+      {
+       "f": "getShaderInfoLog",
+       "msPerDraw": 5.654
+      },
+      {
+       "f": "getProgram deps/three.js:16372",
+       "msPerDraw": 5.611
+      },
+      {
+       "f": "getProgramParameter",
+       "msPerDraw": 5.175
+      },
+      {
+       "f": "setValueV1f deps/three.js:10325",
+       "msPerDraw": 5.096
+      },
+      {
+       "f": "insideBy src/scene/shape.ts:430",
+       "msPerDraw": 4.86
+      },
+      {
+       "f": "ck src/render/fish3d.ts:1771",
+       "msPerDraw": 4.794
+      },
+      {
+       "f": "draw src/render/viewer.ts:1369",
+       "msPerDraw": 4.744
+      },
+      {
+       "f": "shaderSource",
+       "msPerDraw": 4.645
+      },
+      {
+       "f": "bump src/render/build.ts:2026",
+       "msPerDraw": 4.49
+      },
+      {
+       "f": "WebGLRenderer.renderBufferDirect deps/three.js:15996",
+       "msPerDraw": 4.134
+      },
+      {
+       "f": "Float32BufferAttribute deps/three.js:6166",
+       "msPerDraw": 4.037
+      },
+      {
+       "f": "cardFinLayer src/render/fish3d.ts:1760",
+       "msPerDraw": 3.982
+      },
+      {
+       "f": "setProgram deps/three.js:16459",
+       "msPerDraw": 3.844
+      },
+      {
+       "f": "renderObject deps/three.js:16356",
+       "msPerDraw": 3.648
+      },
+      {
+       "f": "toJSON deps/three.js:1488",
+       "msPerDraw": 3.642
+      },
+      {
+       "f": "BufferAttribute deps/three.js:5852",
+       "msPerDraw": 3.571
+      },
+      {
+       "f": "(anon) src/scene/lightout.ts:1166",
+       "msPerDraw": 3.457
+      }
+     ],
+     "inclusive": [
+      {
+       "f": "draw src/render/viewer.ts:1369",
+       "msPerDraw": 996.548
+      },
+      {
+       "f": "(anon)",
+       "msPerDraw": 948.981
+      },
+      {
+       "f": "build src/render/viewer.ts:1260",
+       "msPerDraw": 681.313
+      },
+      {
+       "f": "buildTank src/render/build.ts:2960",
+       "msPerDraw": 676.27
+      },
+      {
+       "f": "addContents src/render/build.ts:3052",
+       "msPerDraw": 595.201
+      },
+      {
+       "f": "fishPart src/render/build.ts:3574",
+       "msPerDraw": 518.229
+      },
+      {
+       "f": "(anon) src/render/build.ts:3586",
+       "msPerDraw": 518.229
+      },
+      {
+       "f": "animal src/render/build.ts:3400",
+       "msPerDraw": 517.078
+      },
+      {
+       "f": "traverse deps/three.js:4540",
+       "msPerDraw": 477.05
+      },
+      {
+       "f": "(anon) src/render/swim.ts:123",
+       "msPerDraw": 469.456
+      },
+      {
+       "f": "hookCalm src/render/swim.ts:117",
+       "msPerDraw": 469.456
+      },
+      {
+       "f": "clone deps/three.js:5649",
+       "msPerDraw": 468.32
+      },
+      {
+       "f": "copy deps/three.js:5652",
+       "msPerDraw": 467.158
+      },
+      {
+       "f": "copy deps/three.js:5742",
+       "msPerDraw": 467.158
+      },
+      {
+       "f": "toJSON deps/three.js:1488",
+       "msPerDraw": 466.596
+      },
+      {
+       "f": "toDataURL",
+       "msPerDraw": 462.954
+      },
+      {
+       "f": "getDataURL deps/three.js:1317",
+       "msPerDraw": 462.954
+      },
+      {
+       "f": "serializeImage deps/three.js:1397",
+       "msPerDraw": 462.954
+      },
+      {
+       "f": "toJSON deps/three.js:1376",
+       "msPerDraw": 462.954
+      },
+      {
+       "f": "WebGLRenderer.render deps/three.js:16153",
+       "msPerDraw": 270.578
+      },
+      {
+       "f": "renderScene deps/three.js:16271",
+       "msPerDraw": 258.19
+      },
+      {
+       "f": "renderObject deps/three.js:16356",
+       "msPerDraw": 257.64
+      },
+      {
+       "f": "renderObjects deps/three.js:16345",
+       "msPerDraw": 257.603
+      },
+      {
+       "f": "Viewer.renderer.renderBufferDirect src/render/viewer.ts:662",
+       "msPerDraw": 249.563
+      },
+      {
+       "f": "WebGLRenderer.renderBufferDirect deps/three.js:15996",
+       "msPerDraw": 249.039
+      },
+      {
+       "f": "setProgram deps/three.js:16459",
+       "msPerDraw": 230.38
+      },
+      {
+       "f": "WebGLProgram.getUniforms deps/three.js:11374",
+       "msPerDraw": 167.867
+      },
+      {
+       "f": "onFirstUse deps/three.js:11338",
+       "msPerDraw": 167.748
+      },
+      {
+       "f": "I deps/preact.js:67",
+       "msPerDraw": 155.185
+      },
+      {
+       "f": "H deps/preact.js:81",
+       "msPerDraw": 155.185
+      },
+      {
+       "f": "q deps/preact.js:154",
+       "msPerDraw": 154.571
+      },
+      {
+       "f": "getProgramInfoLog",
+       "msPerDraw": 153.989
+      },
+      {
+       "f": "Q deps/preact.js:254",
+       "msPerDraw": 151.625
+      },
+      {
+       "f": "checksModel src/shell/logic/checks.ts:378",
+       "msPerDraw": 143.765
+      },
+      {
+       "f": "(anon) src/shell/App.tsx:1111",
+       "msPerDraw": 143.765
+      },
+      {
+       "f": "T deps/preact_hooks.js:86",
+       "msPerDraw": 143.765
+      },
+      {
+       "f": "App src/shell/App.tsx:1017",
+       "msPerDraw": 143.765
+      },
+      {
+       "f": "bandsAt src/scene/lightout.ts:929",
+       "msPerDraw": 129.363
+      },
+      {
+       "f": "cached src/scene/lightout.ts:1154",
+       "msPerDraw": 126.977
+      },
+      {
+       "f": "lightOutCached src/scene/lightout.ts:1163",
+       "msPerDraw": 116.871
+      }
+     ],
+     "gcMsPerDraw": 11.387
+    }
+   },
+   "extraApplied": null
+  },
+  "research/visual/vr0/scenes/04-oscar-125-room.json": {
+   "buckets": null,
+   "programs": [
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "0,1,onBeforeCompile() {}"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "2,3,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "4,5,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "2,6,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 175,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "7,8,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 4,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "9,10,highp,srgb,false,,false,false,false,false,false,false,f"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "basic,highp,srgb,false,,uv1,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "depth,highp,srgb-linear,false,,uv,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "depth,highp,srgb-linear,false,,false,false,false,false,false"
+    }
+   ],
+   "extra": {
+    "preload": {
+     "gpuA": 13.63,
+     "gpuB": 13.58,
+     "delta": 0.09,
+     "cpuA": 3.9,
+     "cpuB": 3.6,
+     "cpuDelta": -0.3
+    },
+    "relief": {
+     "gpuA": 13.84,
+     "gpuB": 14.25,
+     "delta": 0.07,
+     "cpuA": 3.75,
+     "cpuB": 3.75,
+     "cpuDelta": 0
+    },
+    "sheen": {
+     "gpuA": 14.66,
+     "gpuB": 14.91,
+     "delta": -0.12,
+     "cpuA": 7.2,
+     "cpuB": 7.4,
+     "cpuDelta": 0.2
+    },
+    "both": {
+     "gpuA": 13.92,
+     "gpuB": 13.83,
+     "delta": 0.01,
+     "cpuA": 7.85,
+     "cpuB": 7.95,
+     "cpuDelta": 0.1
+    }
+   },
+   "editProfiles": {
+    "water colour": {
+     "draws": 1,
+     "self": [
+      {
+       "f": "addSrc src/scene/lightout.ts:896",
+       "msPerDraw": 41.004
+      },
+      {
+       "f": "bandsAt src/scene/lightout.ts:929",
+       "msPerDraw": 15.287
+      },
+      {
+       "f": "readPixels",
+       "msPerDraw": 11.094
+      },
+      {
+       "f": "stoneCap src/render/stonecap.ts:14",
+       "msPerDraw": 9.093
+      },
+      {
+       "f": "capPasses src/render/items.ts:1189",
+       "msPerDraw": 6.767
+      },
+      {
+       "f": "fromBufferAttribute deps/three.js:2872",
+       "msPerDraw": 5.238
+      },
+      {
+       "f": "nearestSurface src/render/epiphytes.ts:27",
+       "msPerDraw": 3.974
+      },
+      {
+       "f": "smooth src/scene/lightout.ts:843",
+       "msPerDraw": 2.924
+      },
+      {
+       "f": "WebGLRenderer.renderBufferDirect deps/three.js:15996",
+       "msPerDraw": 2.744
+      },
+      {
+       "f": "upload deps/three.js:10814",
+       "msPerDraw": 2.549
+      },
+      {
+       "f": "setFromRotationMatrix deps/three.js:4133",
+       "msPerDraw": 2.537
+      },
+      {
+       "f": "uniform1fv",
+       "msPerDraw": 1.811
+      },
+      {
+       "f": "vi src/render/stonecap.ts:17",
+       "msPerDraw": 1.739
+      },
+      {
+       "f": "closestPointToPoint deps/three.js:4909",
+       "msPerDraw": 1.704
+      },
+      {
+       "f": "set deps/three.js:4853",
+       "msPerDraw": 1.427
+      },
+      {
+       "f": "multiplyMatrices deps/three.js:3741",
+       "msPerDraw": 1.403
+      },
+      {
+       "f": "draw src/render/viewer.ts:1369",
+       "msPerDraw": 1.234
+      },
+      {
+       "f": "setValue deps/three.js:10806",
+       "msPerDraw": 1.227
+      },
+      {
+       "f": "drawElements",
+       "msPerDraw": 1.22
+      },
+      {
+       "f": "refreshUniformsCommon deps/three.js:15233",
+       "msPerDraw": 1.219
+      },
+      {
+       "f": "setValueV1f deps/three.js:10325",
+       "msPerDraw": 1.202
+      },
+      {
+       "f": "dot deps/three.js:2734",
+       "msPerDraw": 1.19
+      },
+      {
+       "f": "uniformMatrix4fv",
+       "msPerDraw": 1.178
+      },
+      {
+       "f": "groundHeight src/scene/terrain.ts:321",
+       "msPerDraw": 1.171
+      },
+      {
+       "f": "seatEpiphytes src/render/epiphytes.ts:132",
+       "msPerDraw": 0.975
+      },
+      {
+       "f": "tankWeight src/scene/weight.ts:16",
+       "msPerDraw": 0.912
+      },
+      {
+       "f": "G deps/preact.js:208",
+       "msPerDraw": 0.842
+      },
+      {
+       "f": "castShadows src/render/castPass.ts:91",
+       "msPerDraw": 0.806
+      },
+      {
+       "f": "emitters src/scene/lightout.ts:18",
+       "msPerDraw": 0.715
+      },
+      {
+       "f": "projectPlanes deps/three.js:9026",
+       "msPerDraw": 0.697
+      }
+     ],
+     "inclusive": [
+      {
+       "f": "(anon)",
+       "msPerDraw": 121.094
+      },
+      {
+       "f": "draw src/render/viewer.ts:1369",
+       "msPerDraw": 95.062
+      },
+      {
+       "f": "setLightUniforms src/render/lighting.ts:401",
+       "msPerDraw": 61.669
+      },
+      {
+       "f": "cached src/scene/lightout.ts:1154",
+       "msPerDraw": 61.093
+      },
+      {
+       "f": "bandsAt src/scene/lightout.ts:929",
+       "msPerDraw": 59.794
+      },
+      {
+       "f": "lightOut src/scene/lightout.ts:1079",
+       "msPerDraw": 56.477
+      },
+      {
+       "f": "(anon) src/scene/lightout.ts:1166",
+       "msPerDraw": 56.477
+      },
+      {
+       "f": "lightOutCached src/scene/lightout.ts:1163",
+       "msPerDraw": 56.477
+      },
+      {
+       "f": "addSrc src/scene/lightout.ts:896",
+       "msPerDraw": 41.004
+      },
+      {
+       "f": "seatEpiphytes src/render/epiphytes.ts:132",
+       "msPerDraw": 35.841
+      },
+      {
+       "f": "keepEpiphytesSeated src/scene/items.ts:4122",
+       "msPerDraw": 35.841
+      },
+      {
+       "f": "update src/scene/store.ts:282",
+       "msPerDraw": 35.841
+      },
+      {
+       "f": "editTank src/scene/store.ts:148",
+       "msPerDraw": 35.841
+      },
+      {
+       "f": "ed src/render/incrementalCheck.ts:8",
+       "msPerDraw": 35.841
+      },
+      {
+       "f": "(anon) src/render/incrementalCheck.ts:62",
+       "msPerDraw": 35.841
+      },
+      {
+       "f": "WebGLRenderer.render deps/three.js:16153",
+       "msPerDraw": 23.599
+      },
+      {
+       "f": "itemMesh src/render/items.ts:2043",
+       "msPerDraw": 22.418
+      },
+      {
+       "f": "hostMeshesOn src/render/epiphytes.ts:109",
+       "msPerDraw": 22.418
+      },
+      {
+       "f": "(anon) src/render/epiphytes.ts:107",
+       "msPerDraw": 22.418
+      },
+      {
+       "f": "coarsePlacement src/render/items.ts:1415",
+       "msPerDraw": 22.418
+      },
+      {
+       "f": "hostMeshes src/render/epiphytes.ts:106",
+       "msPerDraw": 22.418
+      },
+      {
+       "f": "capPasses src/render/items.ts:1189",
+       "msPerDraw": 21.783
+      },
+      {
+       "f": "renderObject deps/three.js:16356",
+       "msPerDraw": 21.779
+      },
+      {
+       "f": "renderObjects deps/three.js:16345",
+       "msPerDraw": 21.779
+      },
+      {
+       "f": "renderScene deps/three.js:16271",
+       "msPerDraw": 21.779
+      },
+      {
+       "f": "(anon) src/render/viewer.ts:736",
+       "msPerDraw": 21.483
+      },
+      {
+       "f": "onAnimationFrame deps/three.js:16134",
+       "msPerDraw": 21.483
+      },
+      {
+       "f": "onAnimationFrame deps/three.js:7707",
+       "msPerDraw": 21.483
+      },
+      {
+       "f": "WebGLRenderer.renderBufferDirect deps/three.js:15996",
+       "msPerDraw": 21.003
+      },
+      {
+       "f": "Viewer.renderer.renderBufferDirect src/render/viewer.ts:662",
+       "msPerDraw": 21.003
+      },
+      {
+       "f": "stoneCap src/render/stonecap.ts:14",
+       "msPerDraw": 14.448
+      },
+      {
+       "f": "setProgram deps/three.js:16459",
+       "msPerDraw": 13.618
+      },
+      {
+       "f": "lightEnv src/scene/lightout.ts:985",
+       "msPerDraw": 11.89
+      },
+      {
+       "f": "nearestSurface src/render/epiphytes.ts:27",
+       "msPerDraw": 11.879
+      },
+      {
+       "f": "bounce src/scene/lightout.ts:1025",
+       "msPerDraw": 11.751
+      },
+      {
+       "f": "readPixels",
+       "msPerDraw": 11.094
+      },
+      {
+       "f": "upload deps/three.js:10814",
+       "msPerDraw": 7.369
+      },
+      {
+       "f": "drawSway src/render/viewer.ts:459",
+       "msPerDraw": 6.215
+      },
+      {
+       "f": "drawGoverned src/render/viewer.ts:276",
+       "msPerDraw": 5.364
+      },
+      {
+       "f": "fromBufferAttribute deps/three.js:2872",
+       "msPerDraw": 5.238
+      }
+     ],
+     "gcMsPerDraw": 1.745
+    }
+   },
+   "extraApplied": null
+  },
+  "research/visual/vr0/scenes/07-fowlr-90-moonlight-room.json": {
+   "buckets": null,
+   "programs": [
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "0,1,onBeforeCompile() {}"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 6,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 2,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "2,3,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "4,5,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "2,6,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 3,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 36,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 7,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 7,
+     "key": "7,8,highp,srgb,false,,false,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 48,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 4,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 25,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "9,10,highp,srgb,false,,false,false,false,false,false,false,f"
+    },
+    {
+     "name": "",
+     "usedTimes": 10,
+     "key": "basic,highp,srgb,false,,uv1,false,false,false,false,false,fa"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,uv,uv,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 7,
+     "key": "basic,highp,srgb,false,,uv,false,false,false,false,false,fal"
+    },
+    {
+     "name": "",
+     "usedTimes": 5,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "basic,highp,srgb,false,,false,false,false,false,false,false,"
+    },
+    {
+     "name": "",
+     "usedTimes": 1,
+     "key": "depth,highp,srgb-linear,false,,false,false,false,false,false"
+    }
+   ],
+   "extra": {
+    "preload": {
+     "gpuA": 9.35,
+     "gpuB": 9.04,
+     "delta": -0.06,
+     "cpuA": 2.4,
+     "cpuB": 2.5,
+     "cpuDelta": 0.1
+    },
+    "relief": {
+     "gpuA": 7.29,
+     "gpuB": 7.49,
+     "delta": 0.02,
+     "cpuA": 3.7,
+     "cpuB": 4.1,
+     "cpuDelta": 0.4
+    },
+    "sheen": {
+     "gpuA": 13.48,
+     "gpuB": 13.56,
+     "delta": -0.07,
+     "cpuA": 2.35,
+     "cpuB": 2.75,
+     "cpuDelta": 0.4
+    },
+    "both": {
+     "gpuA": 13.91,
+     "gpuB": 13.56,
+     "delta": 0.3,
+     "cpuA": 2.75,
+     "cpuB": 2.6,
+     "cpuDelta": -0.15
+    }
+   },
+   "editProfiles": {
+    "water colour": {
+     "draws": 1,
+     "self": [
+      {
+       "f": "addSrc src/scene/lightout.ts:896",
+       "msPerDraw": 30.58
+      },
+      {
+       "f": "readPixels",
+       "msPerDraw": 26.229
+      },
+      {
+       "f": "bandsAt src/scene/lightout.ts:929",
+       "msPerDraw": 6.896
+      },
+      {
+       "f": "stoneCap src/render/stonecap.ts:14",
+       "msPerDraw": 4.98
+      },
+      {
+       "f": "fromBufferAttribute deps/three.js:2872",
+       "msPerDraw": 2.478
+      },
+      {
+       "f": "subVectors deps/three.js:2592",
+       "msPerDraw": 2.312
+      },
+      {
+       "f": "checkGeometryIntersection deps/three.js:6848",
+       "msPerDraw": 2.065
+      },
+      {
+       "f": "upload deps/three.js:10814",
+       "msPerDraw": 1.768
+      },
+      {
+       "f": "smooth src/scene/lightout.ts:843",
+       "msPerDraw": 1.678
+      },
+      {
+       "f": "intersectTriangle deps/three.js:3473",
+       "msPerDraw": 1.414
+      },
+      {
+       "f": "capPasses src/render/items.ts:1189",
+       "msPerDraw": 1.262
+      },
+      {
+       "f": "footprint src/scene/shape.ts:382",
+       "msPerDraw": 1.213
+      },
+      {
+       "f": "setValueV1fArray deps/three.js:10607",
+       "msPerDraw": 1.19
+      },
+      {
+       "f": "getVertexPosition deps/three.js:6714",
+       "msPerDraw": 1.187
+      },
+      {
+       "f": "getX deps/three.js:5953",
+       "msPerDraw": 1.178
+      },
+      {
+       "f": "sort deps/three.js:11972",
+       "msPerDraw": 1.153
+      },
+      {
+       "f": "draw src/render/viewer.ts:1369",
+       "msPerDraw": 1.139
+      },
+      {
+       "f": "L deps/preact.js:88",
+       "msPerDraw": 0.707
+      },
+      {
+       "f": "setMaterial deps/three.js:13113",
+       "msPerDraw": 0.665
+      },
+      {
+       "f": "setValueV3f deps/three.js:10345",
+       "msPerDraw": 0.631
+      },
+      {
+       "f": "tankWeight src/scene/weight.ts:16",
+       "msPerDraw": 0.628
+      },
+      {
+       "f": "multiplyMatrices deps/three.js:3741",
+       "msPerDraw": 0.615
+      },
+      {
+       "f": "bounce src/scene/lightout.ts:1025",
+       "msPerDraw": 0.614
+      },
+      {
+       "f": "getBindingState deps/three.js:8631",
+       "msPerDraw": 0.607
+      },
+      {
+       "f": "recast deps/three.js:3327",
+       "msPerDraw": 0.592
+      },
+      {
+       "f": "waterLook src/shell/logic/animals.ts:295",
+       "msPerDraw": 0.587
+      },
+      {
+       "f": "(anon) src/render/items.ts:2353",
+       "msPerDraw": 0.586
+      },
+      {
+       "f": "clearTimeout",
+       "msPerDraw": 0.585
+      },
+      {
+       "f": "uniform3fv",
+       "msPerDraw": 0.583
+      },
+      {
+       "f": "frameBox src/render/camera.ts:22",
+       "msPerDraw": 0.58
+      }
+     ],
+     "inclusive": [
+      {
+       "f": "(anon)",
+       "msPerDraw": 94.575
+      },
+      {
+       "f": "draw src/render/viewer.ts:1369",
+       "msPerDraw": 53.735
+      },
+      {
+       "f": "cached src/scene/lightout.ts:1154",
+       "msPerDraw": 40.89
+      },
+      {
+       "f": "setLightUniforms src/render/lighting.ts:401",
+       "msPerDraw": 40.89
+      },
+      {
+       "f": "bandsAt src/scene/lightout.ts:929",
+       "msPerDraw": 39.127
+      },
+      {
+       "f": "lightOut src/scene/lightout.ts:1079",
+       "msPerDraw": 37.868
+      },
+      {
+       "f": "(anon) src/scene/lightout.ts:1166",
+       "msPerDraw": 37.868
+      },
+      {
+       "f": "lightOutCached src/scene/lightout.ts:1163",
+       "msPerDraw": 37.868
+      },
+      {
+       "f": "addSrc src/scene/lightout.ts:896",
+       "msPerDraw": 30.58
+      },
+      {
+       "f": "readPixels",
+       "msPerDraw": 26.229
+      },
+      {
+       "f": "seatHardscapeOn src/render/items.ts:2337",
+       "msPerDraw": 22.224
+      },
+      {
+       "f": "(anon) src/render/items.ts:2335",
+       "msPerDraw": 22.224
+      },
+      {
+       "f": "coarsePlacement src/render/items.ts:1415",
+       "msPerDraw": 22.224
+      },
+      {
+       "f": "seatHardscape src/render/items.ts:2334",
+       "msPerDraw": 22.224
+      },
+      {
+       "f": "keepHardscapeSeated src/scene/items.ts:4075",
+       "msPerDraw": 22.224
+      },
+      {
+       "f": "update src/scene/store.ts:282",
+       "msPerDraw": 22.224
+      },
+      {
+       "f": "editTank src/scene/store.ts:148",
+       "msPerDraw": 22.224
+      },
+      {
+       "f": "ed src/render/incrementalCheck.ts:8",
+       "msPerDraw": 22.224
+      },
+      {
+       "f": "(anon) src/render/incrementalCheck.ts:62",
+       "msPerDraw": 22.224
+      },
+      {
+       "f": "raycast deps/three.js:6735",
+       "msPerDraw": 11.34
+      },
+      {
+       "f": "intersect deps/three.js:27256",
+       "msPerDraw": 11.34
+      },
+      {
+       "f": "_computeIntersections deps/three.js:6755",
+       "msPerDraw": 10.221
+      },
+      {
+       "f": "itemMesh src/render/items.ts:2043",
+       "msPerDraw": 10.063
+      },
+      {
+       "f": "WebGLRenderer.render deps/three.js:16153",
+       "msPerDraw": 9.984
+      },
+      {
+       "f": "checkGeometryIntersection deps/three.js:6848",
+       "msPerDraw": 9.763
+      },
+      {
+       "f": "capPasses src/render/items.ts:1189",
+       "msPerDraw": 9.443
+      },
+      {
+       "f": "WebGLRenderer.renderBufferDirect deps/three.js:15996",
+       "msPerDraw": 8.216
+      },
+      {
+       "f": "renderObject deps/three.js:16356",
+       "msPerDraw": 8.216
+      },
+      {
+       "f": "renderObjects deps/three.js:16345",
+       "msPerDraw": 8.216
+      },
+      {
+       "f": "renderScene deps/three.js:16271",
+       "msPerDraw": 8.216
+      },
+      {
+       "f": "(anon) src/render/viewer.ts:736",
+       "msPerDraw": 8.169
+      },
+      {
+       "f": "onAnimationFrame deps/three.js:16134",
+       "msPerDraw": 8.169
+      },
+      {
+       "f": "onAnimationFrame deps/three.js:7707",
+       "msPerDraw": 8.169
+      },
+      {
+       "f": "stoneCap src/render/stonecap.ts:14",
+       "msPerDraw": 8.086
+      },
+      {
+       "f": "intersectObjects deps/three.js:27247",
+       "msPerDraw": 6.576
+      },
+      {
+       "f": "restingTop src/render/items.ts:2271",
+       "msPerDraw": 6.576
+      },
+      {
+       "f": "setProgram deps/three.js:16459",
+       "msPerDraw": 5.941
+      },
+      {
+       "f": "bounce src/scene/lightout.ts:1025",
+       "msPerDraw": 5.93
+      },
+      {
+       "f": "lightEnv src/scene/lightout.ts:985",
+       "msPerDraw": 5.93
+      },
+      {
+       "f": "intersectObject deps/three.js:27242",
+       "msPerDraw": 4.764
+      }
+     ],
+     "gcMsPerDraw": 3.252
+    }
+   },
+   "extraApplied": null
+  }
+ },
+ "prod": null,
+ "gpu": {
+  "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "timerQuery": true,
+  "buffer": [
+   420,
+   442
+  ],
+  "pixelRatio": 1
+ },
+ "seconds": 228
+}
