@@ -5,7 +5,6 @@ import { fmtMinDelta, fmtMin } from '../units';
 import { onExperience, getExperience, experienceOn, profileSkill, setAllLevels, setAreaLevel, setExperienceOn, type Area, type Level } from '../demand/experience';
 import { aquariumOnly } from '../scope';
 import { profileOf } from '../demand/limitsHome';
-import { getBrief } from './setupBrief';
 import { setHome, withCaps, capsOf, type Brief, type Home } from '../scene/brief';
 import { demandOf, drivers, limitState, type LimitState, type UserProfile } from '../demand';
 import { swapsFor, type Bar } from '../demand/swaps';
@@ -39,7 +38,7 @@ const usd = (v: number) => '$' + Math.round(v).toLocaleString();
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** P5: the profile is the brief's (demand/limitsHome.ts); `loadProfile()` = the setup on screen, `load(brief)` = one tank's. */
-export const loadProfile = (): UserProfile => load(getBrief());
+export { loadProfile } from './profileNow';   // moved to profileNow.ts (lane SZ1), re-exported here
 function load(b: Brief | undefined): UserProfile { return profileOf(b, profileSkill()); } // P10: experience lives in demand/experience.ts (off = an average keeper, 'Some')
 
 /** SV1: `side` = a copy for one side of a split view (its `store` is a sideStore): its open / closed state is its own and is not remembered, it re-reads the shared profile before each calculation, and `gate` says whether it is in use now (nothing is calculated while it is not). */

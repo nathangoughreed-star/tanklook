@@ -2,7 +2,7 @@
 // "From an animal I want" door. Discover has MODES (Explore / Remix / Refine, Fill only the gaps, Whole tank, This or that) on the existing engines:
 // ui/discover/logic createInline (breadth presets, finishSetup), ui/ab (A/B pairs). A preview is drawn in the viewer; NOTHING is written to the
 // design until Apply / Keep (applyCard: one undo step; PS1). Locks are honoured by the engines.
-import { render } from 'preact';
+
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Store } from '../scene/store';
 import type { Tab } from '../scene/scope';
@@ -19,8 +19,7 @@ import { totalOf, type Pk } from '../ui/stockPlanLogic';
 import { startProject } from '../ui/projectStart';
 import * as P7 from '../ui/logic/files';
 import type { Outcome, PairResult } from '../scene/discoveryTypes';
-import { MODES, modeOf, presetOfMode, scopedStore, scopeName, gapsIn, ideasLabel, addPick, doorPlan, animalScene, type ModeId } from './logic/discover';
-import type { SectionId } from './logic/sections';
+import { MODES, modeOf, presetOfMode, scopedStore, scopeName, gapsIn, addPick, doorPlan, animalScene, type ModeId } from './logic/discover';
 import { Icon, Pill } from './ui';
 import { AnimalsSection } from './animals';
 
@@ -200,22 +199,7 @@ function ThisOrThat({ store, getViewer, profile, scope, say, phone, onBack }: { 
 const roleText = (engine: ReturnType<typeof createRealEngine>, id: string) => ROLE_LABEL[roleOf(engine.session(), id)];
 
 // ---------------------------------------------------------------------------------------------------------------- the shared "Ideas for ..." header button
-/** ONE component for every section header (inventory row 34): it finds the open panel's header and puts the button in it, so no section file carries its own. */
-export function IdeasButton({ section, onIdeas }: { section: SectionId | null; onIdeas: (s: SectionId) => void }) {
-  const label = ideasLabel(section);
-  const [, setN] = useState(0);
-  useLayoutEffect(() => {
-    document.querySelectorAll('.ideasslot').forEach(n => { render(null, n); n.remove(); });
-    if (!label || !section) return;
-    const head = document.querySelector<HTMLElement>('.panel .sec-head'); if (!head) return;
-    const slot = document.createElement('span'); slot.className = 'ideasslot';
-    head.insertBefore(slot, head.querySelector('.btn.icon') ?? null);
-    render(<button type="button" class="btn sm ideas" title={`${label}: ideas that change only this section`} onClick={() => onIdeas(section)}><Icon name="ideas" /> {label}</button>, slot);
-    const mo = new MutationObserver(() => { if (!head.contains(slot)) setN(n => n + 1); }); mo.observe(head, { childList: true });
-    return () => { mo.disconnect(); render(null, slot); slot.remove(); };
-  });
-  return null;
-}
+export { IdeasButton } from './ideasButton';
 
 // ---------------------------------------------------------------------------------------------------------------- the start door "From an animal I want"
 import { landing } from './logic/start';

@@ -1062,7 +1062,10 @@ function flare(T: Tank, x: number, d: number, y: number, rb: number): [number, n
 }
 
 const SKIRT_DARK = 0.4; // how much darker the ground's skirt gets at the floor than at its top rim
-function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
+/** TV1 (R265, Nathan 2026-12-02: "render after"): while a pour stroke is held only the ground's shape is redrawn (the painted surface; no 3D grains, no litter),
+ *  the full tank is rebuilt once on release (render/viewer.ts `liveGround`). */
+export const GROUND_LIVE = { on: false };
+export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const pools = S.terrain.on && !!S.terrain.pools?.length, swamp = S.terrain.on; // shaped ground (custom terrain, a swamp's pools): finer mesh
   if (!S.substrate.show && !swamp) return;
   // Light map on: the ground is plain flat-looking sand (3D stones and a busy texture hid the contour lines and labels)
@@ -1140,7 +1143,7 @@ function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   // of grains pressed against it (both cut it: a seam where the surface sliced the stones, a bare strip where it did not)
   // a blend with sand or mud patches: barely, or the sand there stops short of the glass (its stones then show partly,
   // pressed into the sand at the glass)
-  const gl = sub.show ? grainLook(sub) : null, gsh = gl && !bowl ? Math.min((gl.size[0] + gl.size[1]) / 2 * 0.55, grainPatchy(sub) ? 2.5 : Infinity) : 0;
+  const gl = sub.show && !GROUND_LIVE.on ? grainLook(sub) : null, gsh = gl && !bowl ? Math.min((gl.size[0] + gl.size[1]) / 2 * 0.55, grainPatchy(sub) ? 2.5 : Infinity) : 0;
   const clipIn = (poly: P[]) => { // keep the part at least gsh from every pane (the outlines are convex)
     if (!gsh) return poly;
     for (const e of footprint(T).edges) {
@@ -1260,7 +1263,7 @@ function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   if (FX.embed && sub.show) sc.userData.groundSkin = { map: sub.type === 'custom' ? blendTexture(sub.custom, sub.custom.grains.length > 1 ? 'm' : 'a') : substrateTexture(sub.type), color: gd ? 0x6e6e6e : 0xffffff, tile, colAt: (x: number, d: number) => colAt([x, d]).slice(0, 6), terra }; // VF9: the ground's own bilinear colour (exactAt shaded each point by its ripple-scale slope: pale hard-edged slivers over the smoother ground, Nathan 2026-11-15)
   if (gl) for (const o of [...grainMeshes(S, T, (x, d) => G([x, d])), ...(bowl ? [] : glassGrains(S, T, (x, d) => G([x, d])[1]))]) sc.add(o);
   const gt = grainTop(gl); // litter lies on the grains
-  if (sub.litter?.density) for (const o of litterMeshes(S, T, (x, d) => { const p = SURF(x, d); p[1] += gt; return p; })) sc.add(o);
+  if (sub.litter?.density && !GROUND_LIVE.on) for (const o of litterMeshes(S, T, (x, d) => { const p = SURF(x, d); p[1] += gt; return p; })) sc.add(o);
 }
 
 /**
@@ -1576,6 +1579,7 @@ export function buildTank(S: TankSetup & { units: Units }, T: Tank, selId: Sel, 
   const ghost = tankView.ghost || tankView.empty; // path 1 before a tank is chosen: the animals only, in an invisible box
   if (!ghost) { addTank(sc, S, T); addWater(sc, S, T); if (S.water.on) addAlgae(sc, T, waterY(T, S.water.level), LU); tagFrom(sc, 0, () => PART.glass); }
   let n0 = sc.children.length; if (!ghost) addSubstrate(sc, S, T); tagFrom(sc, n0, () => PART.ground);
+  for (const o of sc.children.slice(n0)) o.userData.ground = true; // swapGround replaces exactly these
   n0 = sc.children.length; if (!ghost) addBackdrop(sc, S.backdrop, T, S.render.rim, S.render.bgSides); tagFrom(sc, n0, o => solidIn(o) ? PART.hardscape : PART.glass);
   n0 = sc.children.length; addStand(sc, S, T);
   for (const o of sc.children.slice(n0)) o.userData.stand = true; // AR's stand toggle hides these
@@ -1600,6 +1604,22 @@ export function buildTank(S: TankSetup & { units: Units }, T: Tank, selId: Sel, 
  * disposed (audit #52-53: moving one fish rebuilt all 40 fish and 56 items, ~65 ms per drag step). Returns how many
  * parts were built.
  */
+/**
+ * Swap only the ground of a built tank for one drawn from S's current terrain, without its 3D grains and litter (a pour stroke in progress, `GROUND_LIVE`).
+ * Pieces, plants and animals stay where the last full build put them; the next full build puts them right.
+ */
+export function swapGround(b: BuiltTank, S: TankSetup, T: Tank) {
+  const sc = b.scene, tmp = new THREE.Scene();
+  GROUND_LIVE.on = true;
+  try { addSubstrate(tmp, S, T); } finally { GROUND_LIVE.on = false; }
+  const kids = [...tmp.children]; tagFrom(tmp, 0, () => PART.ground); for (const o of kids) o.userData.ground = true;
+  for (const o of sc.children.filter(o => o.userData.ground)) { sc.remove(o); disposeScene(o); }
+  applyLighting(tmp);
+  for (const o of kids) sc.add(o);
+  for (const k of ['groundAt', 'groundSurface', 'groundSkin'] as const) sc.userData[k] = tmp.userData[k];
+  sc.updateMatrixWorld(true);
+}
+
 export function patchTank(b: BuiltTank, S: TankSetup & { units: Units }, T: Tank, selId: Sel, selItem: Sel = null) {
   const n = addContents(b, S, T, selId, selItem, true);
   if (n) { applyLighting(b.scene); b.scene.updateMatrixWorld(true); }

@@ -27,7 +27,7 @@ import { dragOut } from './drag';
 import { emptyScene } from '../scene/defaults';
 import { applyKind } from '../scene/pickerKind';
 import { totalOf, type Pk } from '../ui/stockPlanLogic';
-import { addPick, bumpPick, removePick } from './logic/discover';
+import { addPick, bumpPick, removePick } from './logic/discoverLite';
 
 const FITS_KEY = 'tanklook.ui2.fits';
 const loadFits = () => { try { return localStorage.getItem(FITS_KEY) !== '0'; } catch { return true; } };
