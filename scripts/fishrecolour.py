@@ -85,3 +85,15 @@ def recolour_poly(src, dst, poly, sat, cfg, feather=3):
     m = nd.gaussian_filter(np.asarray(mk).astype(float) / 255, feather)
     new = _op(im, sat, cfg.get('hue', 0), cfg.get('lift', 1.0))
     Image.fromarray((im + (new - im) * m[..., None]).astype(np.uint8)).save(dst)
+
+
+def tint_poly(src, dst, poly, rgb, amt, feather=3):
+    """Warm a pectoral the sheet painted grey (bumblebee goby, R270): inside the polygon each pixel moves `amt` of the way to `rgb` scaled by its own
+    brightness (rays stay lighter than membrane, black gaps stay dark). Spec "pectoral_tint": {"rgb": [r,g,b], "amt": 0..1}."""
+    from scipy import ndimage as nd
+    im = np.asarray(Image.open(src).convert('RGB')).astype(float)
+    mk = Image.new('L', (im.shape[1], im.shape[0]), 0); ImageDraw.Draw(mk).polygon([tuple(p) for p in poly], fill=255)
+    m = nd.gaussian_filter(np.asarray(mk).astype(float) / 255, feather)
+    lum = (im @ np.array([0.299, 0.587, 0.114]) / 255.0)[..., None]
+    tgt = np.array(rgb, float)[None, None, :] * np.clip(lum * 1.7, 0, 1.15)
+    Image.fromarray(np.clip(im + (tgt - im) * (amt * m[..., None]), 0, 255).astype(np.uint8)).save(dst)
