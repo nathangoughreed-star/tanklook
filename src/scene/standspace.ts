@@ -49,7 +49,6 @@ export function standInside(S: TankSetup): Room | undefined {
     const topT = Math.min(TABLE_TOP, h / 4), apronH = Math.min(90, h / 6), leg = Math.min(60, h / 8), inset = Math.min(50, tb.L / 8, tb.D / 8);
     return { L: L - 2 * (inset + leg), D: D - 2 * (inset + leg), H: h - topT - apronH };
   }
-  const bay = standBay(S); if (bay) return { L: bay.x1 - bay.x0, D: D - 2 * STAND_PANEL, H: bay.lowerH - bay.kick }; // R268: only the open bay, under its shelf
   return { L: L - 2 * STAND_PANEL, D: D - 2 * STAND_PANEL, H: h - STAND_PANEL - Math.min(70, h * 0.12) };
 }
 

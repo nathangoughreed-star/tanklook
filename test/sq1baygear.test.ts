@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { SCENES } from '../src/examples/scenes';
 import { parseScene } from '../src/scene/validate';
 import { cabinetGear, CO2_CYL_H, PUMP_H, UV_H } from '../src/scene/cabinetGear';
-import { standBay, standInside } from '../src/scene/standspace';
+import { standBay } from '../src/scene/standspace';
 import type { TankSetup } from '../src/scene/types';
 
 const IN = 25.4;
@@ -20,7 +20,6 @@ describe('open-shelf cabinet bay (R268)', () => {
     expect(b).toBeTruthy();
     expect(b.x0).toBeGreaterThanOrEqual(0 - 1); expect(b.x1).toBeLessThan(S.tank.L * 0.7); // not the closed right 40 %
     expect(b.lowerH).toBeGreaterThan(150); expect(b.shelfTop).toBeGreaterThan(b.lowerH);
-    expect(standInside(S)!.L).toBeCloseTo(b.x1 - b.x0, 3);
   });
   it('a small pump stands in the bay on the floor; no stand look, no bay', () => {
     const S = setup('seapora-roman-36', {}), g = cabinetGear(S)!, b = standBay(S)!;
