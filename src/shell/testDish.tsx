@@ -6,13 +6,12 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Store } from '../scene/store';
 import type { SubstrateBlend, TankSetup } from '../scene/types';
 import { TestDish, dishSize } from '../render/testDish';
-import type { ComponentType } from 'preact';
+import { BlendEditor, type BlendApi } from './blendEditor';
 import './testDish.css';
 
 const copy = (b: SubstrateBlend): SubstrateBlend => JSON.parse(JSON.stringify(b));
 
-/** `Editor`: the blend editor (shell/scape.tsx BlendEditor), passed in rather than imported, so this chunk does not split scape.tsx out of the shell chunk. */
-export function TestDishDialog({ store, onClose, onPour, Editor }: { store: Store; onClose: () => void; onPour: () => void; Editor: ComponentType<{ store: Store }> }) {
+export function TestDishDialog({ store, onClose, onPour, api }: { store: Store; onClose: () => void; onPour: () => void; api: BlendApi }) {
   const [draft, setDraft] = useState<SubstrateBlend>(() => copy(store.tank.substrate.custom));
   const draftRef = useRef(draft); draftRef.current = draft;
   const box = useRef<HTMLDivElement>(null), dish = useRef<TestDish | null>(null);
@@ -61,7 +60,7 @@ export function TestDishDialog({ store, onClose, onPour, Editor }: { store: Stor
             {noGl ? <div class="hint dishnote">This browser cannot draw 3D here. Apply still puts the blend on the tank.</div> : null}
             <div class="dishnote" data-dishms>{ms == null ? 'Drawing…' : `Redrawn in ${Math.round(ms)} ms`} · drag to turn, scroll to zoom · ruler in inches</div>
           </div>
-          <div class="dishside"><Editor store={host} /></div>
+          <div class="dishside"><BlendEditor store={host} api={api} /></div>
         </div>
         <div class="dlgfoot sticky">
           <div class="acts">
