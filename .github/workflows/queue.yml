@@ -7,7 +7,7 @@ name: Merge queue
 #           change: docs (only .md outside public/, images under research/ handoff/ prompts/), tooling (.claude/,
 #           scripts/*.py|sh|ps1) or code (anything else; the tests read research/ data, so research JSON is code).
 #   smoke   tooling and code: shell syntax, Python compile, settings JSON, and the git guard still refuses a main push.
-#   test    code only: the 6 vitest shards on the merged tree.
+#   test    code only: tsc --noEmit (once) + the 6 vitest shards on the merged tree.
 #   land    pushes to main. If main gained CODE commits since prep, it re-merges and re-queues itself for a fresh
 #           test run instead (at most 2 extra runs); after that it lands and asks for verify.
 #   verify  only after such a late landing: the 6 shards on what landed. Red -> the landing is reverted on main.
@@ -95,6 +95,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Type check once (shard 1), not per shard: deploy runs `npm run build` = tsc --noEmit first, so a type error
+      # that reaches main blocks every deploy (2026-12-01: invert-gate.test.ts, live stuck for hours).
+      - if: matrix.shard == 1
+        run: npx tsc --noEmit
       - run: npx vitest run --shard=${{ matrix.shard }}/6
 
   land:
@@ -173,6 +177,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Type check once (shard 1), not per shard: deploy runs `npm run build` = tsc --noEmit first, so a type error
+      # that reaches main blocks every deploy (2026-12-01: invert-gate.test.ts, live stuck for hours).
+      - if: matrix.shard == 1
+        run: npx tsc --noEmit
       - run: npx vitest run --shard=${{ matrix.shard }}/6
 
   revert:

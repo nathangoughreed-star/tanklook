@@ -16,8 +16,8 @@ import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips
 import { playClip, type Clip, type ClipBody } from './clip';
 import { CRAWL_CLIPS } from './crawlClips';
 
-export interface CrawlPose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; /** mouth working 0..1 (shader uBreath) */ breath: number; /** S5: dorsal fin flare 0..1 (shader uFlare), played by the display clip */ flare: number; /** S5 display flag (SwimPose.disp): 3 = fins spread, cheek spines out */ disp: number /** S2 clips: nerite retraction / Amano abdomen curl 0..1, and the lift off the surface already in the position */; retract: number; curl: number }
-export interface CrawlSim { step(dt: number): void; pose(id: number): CrawlPose | null; reset(ids?: number[]): void; act(id: number): string; /** R240: mm between the snout and the surface it grazes (~0 = touching) */ mouthGap?(id: number): number; mouthPitch?(id: number): number; /** dev: switch the R240 mouth pitch off to compare */ setMouthFix?(on: boolean): void; startle(x: number, y: number, z: number, r?: number): void; mind(id: number): Mind | null }
+export interface CrawlPose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; /** mouth working 0..1 (shader uBreath) */ breath: number; /** S5: dorsal fin flare 0..1 (shader uFlare), played by the display clip */ flare: number; /** S5 display flag (SwimPose.disp): 3 = fins spread, cheek spines out */ disp: number /** S2 clips: nerite retraction / Amano abdomen curl 0..1, and the lift off the surface already in the position */; retract: number; curl: number; /** R254: crawlers never swim hard: 0; dorsalFold stays absent (no override) */ thrust?: number; dorsalFold?: number }
+export interface CrawlSim { step(dt: number): void; pose(id: number): CrawlPose | null; reset(ids?: number[]): void; act(id: number): string; /** R240: mm between the snout and the surface it grazes (~0 = touching) */ mouthGap?(id: number): number; mouthPitch?(id: number): number; mouthShift?(id: number): number; /** dev: switch the R240 mouth pitch off to compare */ setMouthFix?(on: boolean): void; startle(x: number, y: number, z: number, r?: number): void; mind(id: number): Mind | null }
 
 function mulberry(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -51,12 +51,19 @@ export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: Af
 const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, fish); }, clm = (p: Place, fish: number) => { if (p.owner !== fish) map.claim(p, fish); }; // an owned home is never released (held for good) nor counted as a user
   /** Distance to the nearest surface it can stand on (glass, floor, rock, wood, cave shell), its normal into the water, and whether that is the water line. */
   const sd = (p: V3, out: V3): number => {
+    // R240: exact planes for the glass (the swim field's clearance never reads below ~6 mm at a pane, so a snout touching glass read 6 mm off); floor and water line from the field, rock / wood / cave from the hit shapes
     const c = env.clearance(p[0], p[1], p[2], g, 80), h = map.hardDist(p[0], p[1], p[2]);
-    if (h < c) { const n = map.hardNormal(p[0], p[1], p[2]); out[0] = n[0]; out[1] = n[1]; out[2] = n[2]; return h; }
-    out[0] = g[0]; out[1] = g[1]; out[2] = g[2]; return c;
+    let d = c, nx = g[0], ny = g[1], nz = g[2];
+    if (Math.abs(ny) < 0.7) { d = 1e9; } // the field's own pane distance is not used
+    const dl = p[0], dr = env.max[0] - p[0], df = -p[2], db = p[2] - env.min[2];
+    if (dl < d) { d = dl; nx = 1; ny = 0; nz = 0; } if (dr < d) { d = dr; nx = -1; ny = 0; nz = 0; } if (df < d) { d = df; nx = 0; ny = 0; nz = -1; } if (db < d) { d = db; nx = 0; ny = 0; nz = 1; }
+    if (h < d) { const n = map.hardNormal(p[0], p[1], p[2]); out[0] = n[0]; out[1] = n[1]; out[2] = n[2]; return h; }
+    out[0] = nx; out[1] = ny; out[2] = nz; return d;
   };
   const tmp: V3 = [0, 1, 0]; let clockT = 0, fixOn = true;
   const snail = (a: Agent) => a.sp.clip === 'pull';
+  /** R258: a species with a real walking speed in inches per minute (snails, Amano): slow steps, long pauses; a startle bolt (a.fast) still runs at body-length speed */
+  const slow = (a: Agent) => !!(a.sp as BhSpecies & { inPerMin?: number }).inPerMin;
   /** R245: crawl speed in mm/s. Snails use real speeds stored in inches per minute (species.json inPerMin, research/behavior/nerite.md); the rest scale with body length. */
   const crawlV = (a: Agent) => { const ipm = (a.sp as BhSpecies & { inPerMin?: number }).inPerMin; return ipm ? ipm * 25.4 / 60 : a.sp.speedBL * a.len; };
 
@@ -119,7 +126,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       done: o => { a.mind.d.social = 0.05; if (o < 0) a.mind.frighten(0.2); } });
     colony.onStartle(spec.id, (x, y, z) => { if (!snail(a)) react(a, x, y, z); }); // R245: a snail is not spooked by a tank-mate bolting past, only by a direct tap / sudden approach (startle())
     a.goal = pickGoal(a); a.mode = 'crawl';
-    byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, qx: 0, qy: 0, qz: 0, qw: 1, breath: 0, flare: 0, disp: 0, retract: 0, curl: 0 });
+    byId.set(spec.id, agents.length); agents.push(a); poses.push({ x: h.x, y: h.y, z: h.z, qx: 0, qy: 0, qz: 0, qw: 1, breath: 0, flare: 0, disp: 0, retract: 0, curl: 0, thrust: 0 });
   }
 
   /** Never outside the glass: a swim leg could cross a wall (the new rock pile sits near the right glass) and the fish then grazed in mid-air outside the tank. */
@@ -163,23 +170,33 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (want) {
       for (let it = 0; it < 3; it++) {
         const t = th * Math.PI / 180, c = Math.cos(t), s2 = Math.sin(t), x: V3 = [a.f[0] * c - a.n[0] * s2, a.f[1] * c - a.n[1] * s2, a.f[2] * c - a.n[2] * s2], y: V3 = [a.n[0] * c + a.f[0] * s2, a.n[1] * c + a.f[1] * s2, a.n[2] * c + a.f[2] * s2];
-        const m: V3 = [a.p[0] + x[0] * L - y[0] * a.off, a.p[1] + x[1] * L - y[1] * a.off, a.p[2] + x[2] * L - y[2] * a.off];
+        const m: V3 = [a.p[0] + a.mv[0] + x[0] * L - y[0] * a.off, a.p[1] + a.mv[1] + x[1] * L - y[1] * a.off, a.p[2] + a.mv[2] + x[2] * L - y[2] * a.off]; // (the snout as drawn, shift included, so the pitch and the shift pull the same way)
         if (sd(m, tmp) > a.len) break; // nothing near the snout
-        const gap = sd(m, tmp); th = Math.max(-35, Math.min(45, th + Math.max(-12, Math.min(12, (gap / (L * Math.max(0.5, c))) * 57.3 * 0.7)))); // R251: damped and capped (full Newton steps overshot on a curved wall and the pitch rang frame to frame)
+        const gap = sd(m, tmp); th = Math.max(-35, Math.min(75, th + Math.max(-12, Math.min(12, (gap / (L * Math.max(0.5, c))) * 57.3 * 0.7)))); // R251: damped and capped (full Newton steps overshot on a curved wall and the pitch rang frame to frame)
       }
     } else th = 0;
     a.mp += (th - a.mp) * Math.min(1, dt * 8);
     const t = a.mp * Math.PI / 180, c = Math.cos(t), s2 = Math.sin(t), m: V3 = [a.p[0] + (a.f[0] * c - a.n[0] * s2) * L - (a.n[0] * c + a.f[0] * s2) * a.off, a.p[1] + (a.f[1] * c - a.n[1] * s2) * L - (a.n[1] * c + a.f[1] * s2) * a.off, a.p[2] + (a.f[2] * c - a.n[2] * s2) * L - (a.n[2] * c + a.f[2] * s2) * a.off];
     // what the pitch cannot close (a snout over a drop, in a concave corner) is closed by moving the whole body along the surface normal AT THE MOUTH: onto it (up to a third of the body length: braced on its belly / side, the body arches) or off it (no penetration)
-    const g0 = sd(m, tmp), k = want && Math.abs(g0) > 0.4 ? Math.max(-0.35 * a.len, Math.min(-g0, 0.2 * a.len)) : 0, nx = tmp[0], ny = tmp[1], nz = tmp[2];
-    a.mv[0] += (nx * k - a.mv[0]) * Math.min(1, dt * 8); a.mv[1] += (ny * k - a.mv[1]) * Math.min(1, dt * 8); a.mv[2] += (nz * k - a.mv[2]) * Math.min(1, dt * 8);
-    a.mgap = g0 + (a.mv[0] * nx + a.mv[1] * ny + a.mv[2] * nz);
+    // closed loop on the snout as DRAWN (centre + shift): the gap there is read each frame and the shift walked along the surface normal until it is zero (a one-shot shift measured at the unshifted snout fell short on curved rock and wood)
+    const ms: V3 = [m[0] + a.mv[0], m[1] + a.mv[1], m[2] + a.mv[2]], g0 = sd(ms, tmp), kk = Math.min(1, dt * 12);
+    if (want && Math.abs(g0) > 0.3) { a.mv[0] -= tmp[0] * g0 * kk; a.mv[1] -= tmp[1] * g0 * kk; a.mv[2] -= tmp[2] * g0 * kk; } else if (!want) { a.mv[0] *= 1 - kk; a.mv[1] *= 1 - kk; a.mv[2] *= 1 - kk; }
+    const lk = want ? 1 - Math.min(1, dt * 0.3) : 1; a.mv[0] *= lk; a.mv[1] *= lk; a.mv[2] *= lk; // a slow leak: the pitch, not the shift, carries a steady gap
+    const ml = Math.hypot(a.mv[0], a.mv[1], a.mv[2]), lim = 0.45 * a.len; if (ml > lim) { a.mv[0] *= lim / ml; a.mv[1] *= lim / ml; a.mv[2] *= lim / ml; }
+    // never through the glass: the snout and the body centre stay inside the panes whatever the shift (a rock that overlaps a pane pushed the mouth out through it)
+    { const lo = [0, -1e9, env.min[2]], hi = [env.max[0], 1e9, 0]; for (let ax = 0; ax < 3; ax += 2) { const sx = m[ax] + a.mv[ax], cx = a.p[ax] + a.mv[ax]; if (sx < lo[ax]) a.mv[ax] += lo[ax] - sx; else if (sx > hi[ax]) a.mv[ax] += hi[ax] - sx; const c2 = a.p[ax] + a.mv[ax]; if (c2 < lo[ax] + a.off * 0.5) a.mv[ax] += lo[ax] + a.off * 0.5 - c2; else if (c2 > hi[ax] - a.off * 0.5) a.mv[ax] += hi[ax] - a.off * 0.5 - c2; void cx; } }
+    a.mgap = sd([m[0] + a.mv[0], m[1] + a.mv[1], m[2] + a.mv[2]], tmp);
   }
+  const shown = new WeakMap<Agent, V3>();
   function write(a: Agent, i: number, dt = 0.03) {
     mouthPitch(a, dt);
     const P = poses[i], z = cross(a.f, a.n), th = (a.tilt - a.mp) * Math.PI / 180, ct = Math.cos(th), st = Math.sin(th); // S2: nose-up tilt of a flipping shrimp, about the body's side axis
-    const x: V3 = a.tilt ? [a.f[0] * ct + a.n[0] * st, a.f[1] * ct + a.n[1] * st, a.f[2] * ct + a.n[2] * st] : a.f, y: V3 = a.tilt ? [a.n[0] * ct - a.f[0] * st, a.n[1] * ct - a.f[1] * st, a.n[2] * ct - a.f[2] * st] : a.n;
-    P.x = a.p[0] + a.mv[0]; P.y = a.p[1] + a.mv[1]; P.z = a.p[2] + a.mv[2]; quat(P, x, y, norm(z)); P.retract = a.ret; P.curl = a.cl ? (a.cl.b.curl ?? 0) : 0; P.breath = a.mouth; P.disp = a.dir ? a.dir.disp : 0; P.flare = a.flareOut;
+    const x: V3 = a.tilt || a.mp ? [a.f[0] * ct + a.n[0] * st, a.f[1] * ct + a.n[1] * st, a.f[2] * ct + a.n[2] * st] : a.f, y: V3 = a.tilt || a.mp ? [a.n[0] * ct - a.f[0] * st, a.n[1] * ct - a.f[1] * st, a.n[2] * ct - a.f[2] * st] : a.n;
+    // the shown position is low-passed (about 50 ms, a 2 mm lag at a crawl): the mouth closed loop, the glass clamp and the surface re-attach otherwise trade millimetre steps
+    // frame to frame on a curved surface (a 1-8 mm 30 Hz buzz; R251 zigzag test with R240 together)
+    const tx = a.p[0] + a.mv[0], ty = a.p[1] + a.mv[1], tz = a.p[2] + a.mv[2], sh = shown.get(a) ?? (shown.set(a, [tx, ty, tz]), shown.get(a)!), ks = Math.min(1, dt * 20);
+    if (Math.hypot(tx - sh[0], ty - sh[1], tz - sh[2]) > 0.3 * a.len) { sh[0] = tx; sh[1] = ty; sh[2] = tz; } else { sh[0] += (tx - sh[0]) * ks; sh[1] += (ty - sh[1]) * ks; sh[2] += (tz - sh[2]) * ks; }
+    P.x = sh[0]; P.y = sh[1]; P.z = sh[2]; quat(P, x, y, norm(z)); P.retract = a.ret; P.curl = a.cl ? (a.cl.b.curl ?? 0) : 0; P.breath = a.mouth; P.disp = a.dir ? a.dir.disp : 0; P.flare = a.flareOut;
   }
   agents.forEach((a, i) => write(a, i));
 
@@ -243,7 +260,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       // rasping at the surface: small steps, pausing with the mouth working, until the patch is eaten down or the time is up
       a.t -= dt; a.mouth = lerp(a.mouth, c.phase === 'pause' ? 1 : 0.5, dt * 6);
       if (a.goal.food >= 0) map.graze(a.goal.food, dt, 0.06);
-      if (c.phase === 'burst') { const ahead: V3 = [a.p[0] + a.f[0] * a.len * 0.3, a.p[1] + a.f[1] * a.len * 0.3, a.p[2] + a.f[2] * a.len * 0.3]; walk(a, ahead, snail(a) ? crawlV(a) * 0.6 : a.len * 0.18, dt, 2); }
+      if (c.phase === 'burst') { const ahead: V3 = [a.p[0] + a.f[0] * a.len * 0.3, a.p[1] + a.f[1] * a.len * 0.3, a.p[2] + a.f[2] * a.len * 0.3]; walk(a, ahead, slow(a) ? crawlV(a) * 0.6 : a.len * 0.18, dt, 2); }
       if (a.t <= 0 || (a.goal.food >= 0 && map.food[a.goal.food].amount < 0.05)) { a.goal = pickGoal(a); a.mode = 'crawl'; a.best = 1e9; a.stuck = 0; }
       return;
     }
@@ -270,19 +287,19 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     // a goal on another kind of surface (a cave ceiling from the pane) is not crawled to: after a few seconds of walking, let go and swim there
     if (a.trip > 10 && dot(a.n, a.goal.n) < 0.5 && dist3(a.p, a.goal.p) > a.len * 3) { if (a.sp.clip === 'pull') { giveUp(a); return; } a.mode = 'swim'; a.swimT = 0; a.trip = 0; a.best = 1e9; a.stuck = 0; return; } // a snail never lets go: it settles where it is
     // a trip that takes too long (a surface it cannot walk to, 6 inches away round a corner) is given up: pick another; twice in a row, cling to the nearest surface where it is
-    if ((a.trip += dt) > (a.sp.clip === 'pull' ? 70 : 15)) { a.trip = 0; if (++a.fails >= 2) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); a.best = 1e9; a.stuck = 0; }
+    if ((a.trip += dt) > (a.sp.clip === 'pull' ? 70 : slow(a) ? 240 : 15)) { a.trip = 0; if (++a.fails >= 2) { giveUp(a); return; } a.goal = nearestClear(a) ?? pickGoal(a); a.best = 1e9; a.stuck = 0; }
     // crawl to the goal in steps: a burst slides, a pause grazes
     a.mouth = lerp(a.mouth, c.phase === 'pause' ? 0.8 : 0.2, dt * 6);
     // a grazing fish aims its MOUTH at the patch, not its body centre: the centre stops half a body length short, so the snout tip is on the surface point
-    const gz = a.goal.kind === 'graze', to: V3 = gz ? [a.goal.p[0] - a.f[0] * a.len * 0.45, a.goal.p[1] - a.f[1] * a.len * 0.45, a.goal.p[2] - a.f[2] * a.len * 0.45] : a.goal.p, left = walk(a, to, (c.phase === 'burst' || a.fast > 0) ? crawlV(a) * a.clock.peak * (a.fast > 0 ? 3 : 1) : 0, dt, a.fast > 0 ? 4 : 2.2);
+    const gz = a.goal.kind === 'graze', to: V3 = gz ? [a.goal.p[0] - a.f[0] * a.len * 0.45, a.goal.p[1] - a.f[1] * a.len * 0.45, a.goal.p[2] - a.f[2] * a.len * 0.45] : a.goal.p, left = walk(a, to, (c.phase === 'burst' || a.fast > 0) ? (a.fast > 0 && !snail(a) && slow(a) ? sp.speedBL * a.len : crawlV(a) * (a.fast > 0 ? 3 : 1)) * a.clock.peak : 0, dt, a.fast > 0 ? 4 : 2.2);
     if (left < a.len * (gz ? 0.2 : 0.35)) {
       a.trip = 0; a.fails = 0; const G = a.goal, resting = G.act === 'rest' || G.act === 'home' || G.act === 'hide';
       a.mode = (G.kind === 'ceil' || G.kind === 'glass') && resting ? 'rest' : 'graze'; a.fast = 0;
       const rr = G.rest ?? (a.mode === 'rest' ? (snail(a) ? [60, 240] : [20, 70]) as [number, number] : sp.mind.forage.time);
       a.t = rr[0] + (rr[1] - rr[0]) * a.rnd(); a.clock.still(); return;
     }
-    if (left < a.best - 6) { a.best = left; a.stuck = 0; } else if ((a.stuck += dt) > 5) { if (a.sp.clip === 'pull') { giveUp(a); return; } a.mode = 'swim'; a.swimT = 0; a.stuck = 0; a.best = 1e9; }
-    if (left > a.len * 6 && c.phase === 'pause' && !snail(a)) a.clock.kick(); // a snail does not hurry: it waits out its pause
+    if (left < a.best - 6) { a.best = left; a.stuck = 0; } else if ((a.stuck += slow(a) && c.phase === 'pause' ? 0 : dt) > (slow(a) ? 12 : 5)) { if (a.sp.clip === 'pull') { giveUp(a); return; } a.mode = 'swim'; a.swimT = 0; a.stuck = 0; a.best = 1e9; }
+    if (left > a.len * 6 && c.phase === 'pause' && !slow(a)) a.clock.kick(); // a snail does not hurry: it waits out its pause
   }
 
   return {
@@ -293,6 +310,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     pose: id => { const i = byId.get(id); return i == null ? null : poses[i]; },
     mouthGap: (id: number) => { const i = byId.get(id); return i == null ? 0 : agents[i].mgap; },
     mouthPitch: (id: number) => { const i = byId.get(id); return i == null ? 0 : agents[i].mp; },
+    mouthShift: (id: number) => { const i = byId.get(id); return i == null ? 0 : Math.hypot(...agents[i].mv); },
     setMouthFix(on: boolean) { fixOn = on; },
     act: id => { const i = byId.get(id); return i == null ? '' : agents[i].mode === 'rest' || agents[i].mode === 'graze' ? `${agents[i].mode}:${agents[i].goal.act}` : agents[i].mode; },
     reset(ids) {

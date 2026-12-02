@@ -1,0 +1,149 @@
+{
+ "_bins": [
+  "<0.1",
+  "0.1-0.3",
+  "0.3-0.7",
+  "0.7-1.5",
+  "1.5-3",
+  ">3"
+ ],
+ "_T": 1200,
+ "pandacory": {
+  "frames": 96000,
+  "histPct": [
+   43.3,
+   10.3,
+   21.4,
+   8.7,
+   7,
+   9.4
+  ],
+  "nonStartleHistPct": [
+   44,
+   10.4,
+   21.7,
+   8.5,
+   6.8,
+   8.5
+  ],
+  "hoverPct": 43.3,
+  "startleFramesPct": 1.7,
+  "startleMaxBLs": 7.36,
+  "nonStartleMaxBLs": 17.77
+ },
+ "kribensis": {
+  "frames": 48000,
+  "histPct": [
+   73,
+   14.6,
+   7.8,
+   3,
+   1.1,
+   0.4
+  ],
+  "nonStartleHistPct": [
+   73.5,
+   14.6,
+   7.8,
+   2.9,
+   0.9,
+   0.3
+  ],
+  "hoverPct": 73,
+  "startleFramesPct": 0.7,
+  "startleMaxBLs": 13.85,
+  "nonStartleMaxBLs": 19.23
+ },
+ "kuhli": {
+  "frames": 72000,
+  "histPct": [
+   45.5,
+   16.1,
+   11.3,
+   9.9,
+   14.4,
+   2.8
+  ],
+  "nonStartleHistPct": [
+   45.5,
+   16.1,
+   11.3,
+   9.9,
+   14.4,
+   2.8
+  ],
+  "hoverPct": 45.5,
+  "startleFramesPct": 0.1,
+  "startleMaxBLs": 2.58,
+  "nonStartleMaxBLs": 3.92
+ },
+ "peacockgudgeon": {
+  "frames": 72000,
+  "histPct": [
+   60.3,
+   13.2,
+   15.2,
+   8.2,
+   2.2,
+   0.9
+  ],
+  "nonStartleHistPct": [
+   60.6,
+   13.2,
+   15.3,
+   8.2,
+   2,
+   0.7
+  ],
+  "hoverPct": 60.3,
+  "startleFramesPct": 0.4,
+  "startleMaxBLs": 8.71,
+  "nonStartleMaxBLs": 23.38
+ },
+ "betta": {
+  "frames": 24000,
+  "histPct": [
+   64.2,
+   29.5,
+   4.9,
+   0.8,
+   0.4,
+   0.2
+  ],
+  "nonStartleHistPct": [
+   65.3,
+   29.1,
+   4.7,
+   0.5,
+   0.3,
+   0.1
+  ],
+  "hoverPct": 64.2,
+  "startleFramesPct": 2,
+  "startleMaxBLs": 7.53,
+  "nonStartleMaxBLs": 9.09
+ },
+ "angel": {
+  "frames": 48000,
+  "histPct": [
+   69,
+   21.2,
+   7.6,
+   1.3,
+   0.7,
+   0.2
+  ],
+  "nonStartleHistPct": [
+   70.9,
+   20.1,
+   7.3,
+   1.1,
+   0.5,
+   0.1
+  ],
+  "hoverPct": 69,
+  "startleFramesPct": 3.6,
+  "startleMaxBLs": 3.48,
+  "nonStartleMaxBLs": 4.09
+ }
+}
