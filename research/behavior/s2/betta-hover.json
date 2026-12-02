@@ -1,0 +1,13 @@
+{
+ "minutes": 20,
+ "hoverShare": 0.619,
+ "driftShare": 0.353,
+ "swimShare": 0.027,
+ "meanBLs": 0.224,
+ "flicksPerMin": 2.2,
+ "flickTimeShareApprox": 0.015,
+ "stillHoverTailQuiet": 0.936,
+ "finCalmInStillHover": 0.836,
+ "finCalmLowWhileSwimming": 0.662,
+ "hoverFramesWithPectoralPulse": 0.085
+}

@@ -1,5 +1,6 @@
 // UI2 shell step 3 (lane S3, 2026-11-13): the Tank section (screen map §2a, mockup 01) and its docked tank picker (mockups 06 / 06b).
 // Components only draw logic/tank.ts and call its edits; the custom tank maker is its own workspace (maker.tsx).
+import { PriceHistory } from './priceHistory';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { OPEN_EVENT } from './open';
@@ -422,6 +423,7 @@ export function TankPicker({ store, preview, onClose, onChosen, onMaker, libN }:
       <span class="pbody"><div class="t">{r.name}</div><div class="m">{r.meta}{r.price ? ` · ${r.price}` : ''}</div>
         {r.sale ? <div class="m sale" data-sale>{r.sale.text}</div> : null}
         {r.comes ? <div class="m">comes with: {r.comes}</div> : null}
+        {r.opt?.v?.url && r.opt.v.price_usd != null ? <PriceHistory url={r.opt.v.url} /> : null}
         {r.range ? <div class="m range" title="A rough finished tank at this size: lightly stocked with cheap decor at the low end, semi-professional at the high end">finished {r.range}</div> : null}
         {r.inUse || r.owned ? <div class="pills">{r.inUse ? <Pill tone="accent">In use</Pill> : null}{r.owned ? <Pill tone="ok">Owned</Pill> : null}</div> : null}</span>
       <span class="acts">

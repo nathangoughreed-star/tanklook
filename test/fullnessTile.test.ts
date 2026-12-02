@@ -189,7 +189,8 @@ describe('tank minimum warnings (binary, AqAdvisor style)', () => {
   it('names the species and the unmet measure in red when the tank is under its minimum', () => {
     const S = one('swordtail', 700, 520), w = tileState(S, stockingOf(S)).mins;
     expect(w).toHaveLength(1); expect(w[0].level).toBe('over'); expect(w[0].text).toMatch(/^1 Swordtail: wants a tank at least 80 cm long \(FishBase \+ Seriously Fish\), this one is 70 cm/);
-    expect(tileState(S, stockingOf(S)).head.level).toBe('over');
+    // EV4 (R225): swordtail's minimum is "sourced (est)" and the tank is 114 % short of it: an estimate under EST_RED_PCT, so the tile is yellow like the summary (was red)
+    expect(tileState(S, stockingOf(S)).head.level).toBe('near');
   });
   it('prints lengths in inches when the scene is in inches', () => {
     const S = one('swordtail', 700, 520), w = tileState(S, stockingOf(S), 'in').mins;

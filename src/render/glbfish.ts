@@ -10,7 +10,6 @@
  * The meshes are length 1 along +x (head), centred.
  */
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { outlineMat } from './fish3d';
 
 const q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);   // node tests import this module (no location there)
@@ -33,7 +32,7 @@ const GEN: Record<string, string> = { boesemani: 'boesemani-gen', bluetangc: 'bl
 const genParts = new Map<string, { name: string; geo: THREE.BufferGeometry; mat: THREE.Material }[]>();
 let gn = 0;
 if (GLB_ON && q.has('gen')) {
-  const loader = new GLTFLoader();
+  const loader = new (await import('three/examples/jsm/loaders/GLTFLoader.js')).GLTFLoader();   // dogfood flag only: out of the cold-load chunk (lane SZ1)
   await Promise.all(Object.entries(GEN).map(async ([art, file]) => {
     const g = await loader.loadAsync(`${import.meta.env.BASE_URL}art/fish/lod/${file}.glb`).catch(e => { console.warn('glbfish', file, e); return null; });
     if (!g) return;
@@ -53,7 +52,7 @@ if (GLB_ON && q.has('gen')) {
   }));
 }
 if (GLB_ON) {
-  const loader = new GLTFLoader();
+  const loader = new (await import('three/examples/jsm/loaders/GLTFLoader.js')).GLTFLoader();   // dogfood flag only: out of the cold-load chunk (lane SZ1)
   await Promise.all([...new Set(order.filter((x): x is number => x != null))].map(async t => {
     const g = await loader.loadAsync(`${import.meta.env.BASE_URL}art/fish/lod/oscar-hy2mv-${t}.glb`).catch(e => { console.warn('glbfish', t, e); return null; });
     let mesh: THREE.Mesh | null = null; g?.scene.traverse(o => { if ((o as THREE.Mesh).isMesh && !mesh) mesh = o as THREE.Mesh; });

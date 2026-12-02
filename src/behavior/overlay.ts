@@ -9,7 +9,7 @@ import { PLACE_TAGS, buildAffordance, type AffordanceMap, type PlaceTag } from '
 
 export const TAG_COLOUR: Record<PlaceTag, string> = {
   'cave-in': '#e0283c', 'cave-mouth': '#ff8c00', overhang: '#a030d8', crevice: '#0a64d2', 'root-mass': '#7a4a1e',
-  'open-sand': '#d4a820', 'open-gravel': '#9a8a50', glass: '#20b0b0', 'stem-thicket': '#2a9a2a', surface: '#7ab4f0',
+  'open-sand': '#d4a820', 'open-gravel': '#9a8a50', glass: '#20b0b0', 'stem-thicket': '#2a9a2a', surface: '#7ab4f0', perch: '#f2e600',
 };
 const NAME = 'bh-places';
 
@@ -53,7 +53,7 @@ export function attachPlaces(viewer: Viewer, store: Store) {
       const vp = viewer.vps[store.scene.active] ?? viewer.vps[0];
       if (!vp?.scene || !vp.S || !vp.T) return;
       const k = worldKey({ S: vp.S, T: vp.T });
-      if (k !== key || !map) { key = k; const t0 = performance.now(); map = buildAffordance(vp.S, vp.T); legend(map); (window as unknown as { __bh?: unknown }).__bh = { map, ms: performance.now() - t0 }; vp.scene.getObjectByName(NAME)?.removeFromParent(); }
+      if (k !== key || !map) { key = k; const t0 = performance.now(); map = buildAffordance(vp.S, vp.T); legend(map); (window as unknown as { __bh?: unknown }).__bh = { map, ms: performance.now() - t0, vp }; vp.scene.getObjectByName(NAME)?.removeFromParent(); }
       if (!vp.scene.getObjectByName(NAME)) { vp.scene.add(placesGroup(map)); viewer.invalidate(); }
     } catch (e) { console.warn('bh places', e); }
   };

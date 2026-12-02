@@ -1,0 +1,35 @@
+# MG2 gate 1: oscar articulated mouth, jaw, gill cover (2026-12-01)
+
+Review: `?scene=mouth1` (`&mouth=off` = layer off, `&mouthmode=breathe|strike|threat|mix|hold&g=&o=&p=&t=`; console `__mouthHold(g,o,protr,throat)`, `__mouthPhase(s)`). Stills/clip: `research/screens/MG2/` (oscar-sheet-*.png, oscar-mouth-clip.gif). Script `scripts/mg2-shots.mjs`.
+
+## What exists
+- `src/render/mouth.ts`: ONE generic shader function (jaw hinge rotation, protrusion, throat, gill-cover lift; mouth slit and gill slit discarded from the skin, lips tinted) + channels `gape, oper, protr, throat` read from `root.userData` in `hookCalm` (same style as flare/headWhip). 3 small hooks in swim.ts / lighting.ts.
+- `src/data/mouthAnatomy.ts`: landmarks in sheet pixels (measured: lip line, gill edges; inferred: jaw hinge; configurable: max gape 34 deg, slit softness, lift), family defaults, `pack()`. Oscar marked on oscarb.webp. Separate from generated anatomy json.
+- `src/render/mouthParts.ts`: two dark lining ellipsoids behind slit/gill (lazy). Review scene + controller lazy (`mouth1Scene.ts`).
+- Breathing, strike, threat are channel mixes of the same anatomy.
+
+## Verdict on the look (honest)
+Works from side, 3/4, front: jaw drops, real aperture with dark interior, gill slit opens. Not shippable yet: slit edges are jagged (loft ring spacing), interior is flat black, gill slit is a straight-ish dark band, normals do not follow the jaw, below view framing not captured properly, no shadow-pass check. Closed (gape 0.001) shows hairline pink lips (not bit-identical to today).
+
+## Open anomaly (needs an owner)
+With all channels exactly 0 the oscar renders pink-washed in `mouth1` AND in `fins1` (identical with or without this layer; any gape/oper > 0.0005 renders normal grey/orange). Looks like a pre-existing art/material state difference; I could not find the cause. The controller floors gape at 0.001. Worth a look by whoever owns oscar art.
+
+## Cost
+- Size: first-tank TOTAL 1344 of 1350 KB (was 1339 per MG1; +5 KB, mostly GLSL; can be trimmed by lazy-loading the shader only for fish with anatomy, but swim shader is shared).
+- Frame (16 oscars, alternating off/on, 3x60 pairs): GPU delta -0.03, +0.25, +0.11 ms on 9-10 ms frames (noise level); CPU +0.0 to 0.2 ms.
+
+## Gate 2 go/no-go: GO, conditional
+Shader approach holds on one fish; the generic function took only landmark changes. Before betta/neon: (1) smooth slit edges (finer head loft or mouth-region mesh, brief's fallback), (2) lining colour/shape, (3) resolve the K=0 pink anomaly, (4) agree channel names with FN1/BH2 (gape, oper, protr, throat, branchio).
+
+## MG3 polish pass (2026-12-01, lane MG3 under C28)
+Review: same `?scene=mouth1`; stills/clip `research/screens/MG3/`, script `scripts/mg3-shots.mjs` (copy of mg2-shots; `MG3_STATES` env overrides the states).
+- **Jagged edges: fixed in the shader, no mesh fallback.** Cause: the lip cut sat inside the jaw-weight blend zone, so its edge was drawn through half-moved loft cells. The cut now grows with the gape to cover the whole blend zone (cut where the skin is rigid). Also a finer head loft for species with a mouth anatomy (`hasMouth` in fish3d: 56 rings, doubled stations ahead of u 0.7; oscar body 3650 verts) and a curved lip line (flat at the front, steeper to the corner; `pack` computes it from the same two measured points).
+- **Lining**: mouth = dark red-brown inside, pink rim (vertex colours), grows with the gape (vertex stage) so it never pokes through the chin; gill chamber = red filament stripes (64x16 canvas). Both are collapsed to a point while their channel is under 0.04, so a closed fish draws exactly today's.
+- **Gill slit**: narrow crescent (widest low on the cover, pointed at both ends), a little behind the rest edge.
+- **Bug found (also the real cause of "closed is not today's")**: the lazily added lining meshes never got the viewer's `applyLighting` patch (no swim chunk, no uMoK), so they were drawn as plain dark blobs poking out under the chin at gape 0 (and the old fix, a gape floor of 0.001, kept the layer on). `addMouthParts` now calls `applyLighting`, and `progKey` has an `M` for them. The controller floor is gone.
+- **Pink wash: could not reproduce at gape 0 any more** (side view at 0 vs layer off: pixel-identical; 3/4: 341 of ~270k pixels differ, edge pixels, max 69). The earlier wash was likely the same unpatched-lining state; keep an eye on fins1.
+- **Reference photos: NOT met.** Two web searches returned no usable open-mouth / gill-cavity photo URLs for an oscar (only species pages). Colours are from general cichlid oral anatomy (pink-red mucosa, dark throat, bright red filaments), not from oscar photos. Needs Nathan's photos or a manual image search before gate 2 reuses them.
+- **Cost**: first-tank TOTAL 1346 of 1350 KB (MG2 1344; +2 KB). Frame A/B (16 oscars, alternating, 3 x 60 pairs): GPU delta -0.16, +0.17, +0.18 ms on 4-9 ms frames, CPU +0.0 to 0.05 ms (noise). `research/screens/MG3/perf.json`.
+- Still rough: a thin black sliver at the very front of the hole and dark corners (the outline hull shows through where the lining does not fill); gill slit reads as a thin red line from the side; lining shaded as a plain ellipsoid.
+- Channels agreed by message with FN1 and BH2 (no objection received yet): gape, oper, protr, throat, branchio.
+- **Reference photos (2026-12-01, Nathan)**: a Google Images search screenshot of oscars with open mouths, saved at `research/screens/MG3/ref/nathan-google-images-oscar-open-mouth.webp` (sources shown: Monster Fish Keepers "Oscar with Jaw Issues", British Columbia Aquarium Forums "mouth stuck open", Pinterest "Oscar fish have tiny teeth" and Akvaryum Gunlugu, Reddit "why my oscar swims", Facebook "keep his mouth open", iStock tiger oscar head; exact URLs were not captured). Read from it: the mouth opens as a wide round O seen from the front, the lining is pale pinkish-grey flesh with a pale floor/tongue and thick pale lips, dark only deep in the throat, tiny teeth. Lining colours retuned to that (was too dark red-brown).

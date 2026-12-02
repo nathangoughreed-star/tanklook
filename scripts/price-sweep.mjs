@@ -12,6 +12,7 @@
 //
 // New library entries are picked up on their own: the sweep walks tanks.json, so any variant with a url is swept. Hosts with no
 // rule below get the generic JSON-LD / meta-tag read; if that finds no price the variant goes to the browser queue.
+import { writeHistory, HISTORY_FILE } from './price-history.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
@@ -32,6 +33,7 @@ const SKIP_PATH = /\/(c|category|collections|collection)\/[^/]*$|\/aquariums\/?$
 
 const arg = (n) => { const i = process.argv.indexOf(n); return i < 0 ? undefined : process.argv[i + 1]; };
 const loadLib = () => JSON.parse(readFileSync(FILE, 'utf8'));
+const GEAR_FILE = join(ROOT, 'src', 'data', 'gear-deals.json'); // refreshed by the gear step (scripts/gear-deals.py), committed with the sweep
 const saveLib = (d) => writeFileSync(FILE, JSON.stringify(d, null, 1).replace(/\n/g, '\r\n') + '\r\n');
 const loadDeals = () => JSON.parse(readFileSync(DEALS_FILE, 'utf8'));
 const saveDeals = (d) => writeFileSync(DEALS_FILE, JSON.stringify(d, null, 1).replace(/\n/g, '\r\n')); // deals.json has no final newline
@@ -196,6 +198,7 @@ function cmdApply() {
   }
   writeFileSync(join(dir, 'report.md'), lines.join('\n'));
   saveLib(lib); saveDeals(deals);
+  writeHistory(); // R230: the price-history store takes this sweep's readings (and gear.json, if the gear step ran)
   console.log(lines.slice(0, 3).join('\n'));
   return { lines, rep, dealRep, day, dir };
 }
@@ -231,7 +234,7 @@ function cmdCommit() {
   const { lines, rep, dealRep, day, dir } = cmdApply();
   const rel = (p) => p.replace(/\\/g, '/');
   const report = join(dir, 'report.md');
-  execFileSync('git', ['add', FILE, DEALS_FILE, report], { cwd: ROOT });
+  execFileSync('git', ['add', FILE, DEALS_FILE, HISTORY_FILE, GEAR_FILE, report, dir], { cwd: ROOT });
   const body = [`Price sweep ${day}: ${rep.changed.length} price changes, ${rep.sales.length} sales, ${rep.saleEnded.length} sales ended, ${rep.dead.length} dead links; bundles: ${dealRep.changed.length} price changes, ${dealRep.sales.length} sales, ${dealRep.saleEnded.length} ended`, '', ...lines.slice(2)].join('\n');
   // -F, not -m: the whole report as one argument overflows the Windows command line (spawnSync ENAMETOOLONG, 2026-11-16)
   const msg = join(tmpdir(), `price-sweep-${day}-msg.txt`);

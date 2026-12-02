@@ -982,6 +982,9 @@ body.watching, body.watching canvas { cursor: none; }
 .blend2 .bsrow .bend:last-child { text-align: right; }
 .blend2 .bcols { display: inline-flex; align-items: center; gap: var(--s2); }
 .blend2 .bsize { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.blend2 .bsum { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); color: var(--text-2); font-size: var(--fs-sm); }
+.blend2 .bsumg { display: inline-flex; align-items: center; gap: 6px; }
+.blend2 .bsumg i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); }
 .blend2 .bshape > .btn { margin-top: 4px; }
 
 /* EV1 (R222, 2026-11-30): phone clipping. (1) The check strip fits at 390 and 360 wide: Habitat, price, water and Notes all show without scrolling (the strip scrolls only as a last resort).
@@ -999,3 +1002,8 @@ body.watching, body.watching canvas { cursor: none; }
 .ui2app > .viewer { position: relative; }
 .plantingbar button { flex: none; white-space: nowrap; }
 .plantingbar { flex-wrap: wrap; justify-content: center; position: absolute; top: var(--s3); left: 50%; transform: translateX(-50%); z-index: var(--z-toast); display: flex; align-items: center; gap: var(--s2); max-width: calc(100% - 2 * var(--s3)); padding: var(--s2) var(--s3); border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--line); font-size: var(--fs-sm, 13px); box-shadow: var(--shadow); }
+
+/* R230 price history chart (lazy) */
+.pricehist { margin-top: var(--s1); } .pricehist-btn { padding-left: 0; display: inline-flex; cursor: pointer; }
+.pricechart { margin-top: var(--s2); padding: var(--s2); background: var(--bg-sunken); border: 1px solid var(--line); border-radius: var(--r-ctl); max-width: 300px; }
+.pricechart svg { display: block; } .pricechart-cap { margin-top: var(--s1); } .pricechart-note { margin-top: 2px; color: var(--text-3); }
