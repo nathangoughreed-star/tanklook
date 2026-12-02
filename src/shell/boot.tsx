@@ -12,7 +12,7 @@ import { attachLightHover } from '../ui/lightHover';
 import { attachLightContours } from '../ui/lightContours';
 import { attachPointer } from '../interact/pointer';
 import { gearSel } from '../render/gearSel';
-import { loadProfile } from '../ui/demandPanel';
+import { loadProfile } from '../ui/profileNow';
 import { App } from './App';
 import { createFiles } from './files';
 import { startMode } from './logic/files';
