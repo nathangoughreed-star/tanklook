@@ -12,6 +12,7 @@ while IFS= read -r f; do
     public/*|src/*|test/*) class=code ;;
     research/groups-sources.md) class=code ;;   # read by test/da3Warnings + nanocrays (other research .md are only written by tests)
     *.md) ;;
+    research/stock-photos/*|research/visual/vr*|research/perf/*|research/competitors/*|research/screens/MG*) ;;   # QU1 2026-12-02: captures and notes no test or src reads (checked by grep), so they are docs, not code
     research/*.png|research/*.jpg|research/*.jpeg|research/*.webp|research/*.gif|research/*.svg|research/*.html|research/*.pdf) ;;
     handoff/*.png|handoff/*.jpg|handoff/*.webp|prompts/*) ;;
     .claude/*|scripts/*.py|scripts/*.sh|scripts/*.ps1|.gitignore|.github/workflows/queue.yml) [ "$class" = docs ] && class=tooling ;;
