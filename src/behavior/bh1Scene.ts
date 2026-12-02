@@ -34,6 +34,7 @@ export function bh1Scene(): Scene {
     fish('peacockgudgeon', 180, 100, 190), fish('peacockgudgeon', 215, 110, 170), fish('peacockgudgeon', 250, 100, 210, { sex: 'f' }), // two males (dominance) and a female (courting, S5)
     fish('bristlenose', 120, 70, 300),
     fish('betta', 600, 200, 120), fish('angel', 850, 300, 200), fish('angel', 900, 320, 230), // S2 lane A
+    ...Array.from({ length: 8 }, (_, i) => fish('neon', 420 + (i % 4) * 30, 250 + (i >> 2) * 40, 150 + (i * 23) % 90)), ...Array.from({ length: 6 }, (_, i) => fish('harlequin', 700 + (i % 3) * 35, 330 + (i >> 1) * 25, 120 + (i * 31) % 100)), // V31 (BH4): two old-sim schools to judge their bend, roll and fins
   ];
   // R208 BH-S2 lane B: the surface grazers (otocinclus, Amano shrimp, nerite snails): all on the floor, they walk onto glass, rock and wood themselves
   S.fish.push(...[[300, 110], [340, 130], [390, 100]].map(([x, d], i) => fish('oto', x, 60, d, i === 2 ? { sex: 'f' } : {})), ...[[330, 70], [380, 85], [430, 75]].map(([x, d]) => fish('amano', x, 60, d)),

@@ -8,15 +8,16 @@ import { bodyOf } from './species';
 import { sharedColony, type Colony, type Mind } from './mind';
 import { makeBehaviorSim } from './tailSim';
 import { makeUndulatorSim } from './undSim';
+import { flexOld } from './schoolFlex';
 
 export const isPilot = (s: SwimmerSpec) => { const b = bodyOf(s.kind); return b === 'tail' || b === 'und'; };
 export type BhMixSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string; map: ReturnType<typeof buildAffordance> | null; /** dev / tests: who is where and the encounter scripts */ colony: Colony | null };
 export function makeMixedSim(specs: SwimmerSpec[], field: SwimField, seed: number, world: { S: TankSetup; T: Tank }): BhMixSim {
   const mine = specs.filter(s => bodyOf(s.kind) === 'tail'), eels = specs.filter(s => bodyOf(s.kind) === 'und'), rest = specs.filter(s => !isPilot(s));
-  if (!mine.length && !eels.length) return Object.assign(makeSwimSim(specs, field, seed), { mind: () => null, behavior: () => '', map: null, colony: null });
+  if (!mine.length && !eels.length) return Object.assign(flexOld(makeSwimSim(specs, field, seed), specs), { mind: () => null, behavior: () => '', map: null, colony: null });
   const map = buildAffordance(world.S, world.T);
   const colony = sharedColony(world.S); colony.reset(e => e.kind === 'bristlenose'); // the pleco (cling sim) stays; the bodies built here replace the rest
-  const bh = mine.length ? makeBehaviorSim(mine, map, seed, colony) : null, und = eels.length ? makeUndulatorSim(eels, map, seed, colony) : null, old = rest.length ? makeSwimSim(rest, field, seed) : null;
+  const bh = mine.length ? makeBehaviorSim(mine, map, seed, colony) : null, und = eels.length ? makeUndulatorSim(eels, map, seed, colony) : null, old = rest.length ? flexOld(makeSwimSim(rest, field, seed), rest) : null;
   const ownB = new Set(mine.map(s => s.id)), ownU = new Set(eels.map(s => s.id)), pick = (id: number): SwimSim | null => (ownB.has(id) ? bh : ownU.has(id) ? und : old);
   const all = [old, bh, und].filter((q): q is SwimSim => !!q);
   return {
