@@ -64,7 +64,7 @@ if (uMoY.w > 0.0) { // a species with anatomy: closed it keeps a faint lip line 
 }
 `;
 /** Fragment, B (after the paint is read): the lips and the gill rim take the lining colour (dark pink), so the opening has an edge, not a cut. */
-export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { float dmf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y); if (dmf > 0.0 && dmf < 1.0 && abs(vMoR.x - moSm(uMoR, dmf)) < 0.0012) diffuseColor.rgb = vec3(1.0, 0.0, 1.0); }' : ''}{ float mrw = 0.0022 + 0.0105 * min(1.0, uMoK.x * 4.0), mgw = 0.002 + 0.003 * min(1.0, uMoK.y * 3.0);
+export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { float dmf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y); if (dmf > 0.0 && dmf < 1.0 && abs(vMoR.x - moSm(uMoR, dmf)) < 0.0012) diffuseColor.rgb = vec3(1.0, 0.0, 1.0); }' : ''}{ float mrw = (0.0022 + 0.0105 * min(1.0, uMoK.x * 4.0)) * (0.0 + 1.0 * smoothstep(0.1, 0.5, (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x))), /* MG4: the rim thins to nothing toward the mouth corner (no pink patch there) */ mgw = 0.002 + 0.003 * min(1.0, uMoK.y * 3.0);
   if (moE < mrw || (moOr < mgw && moBell > 0.01)) { float mq = 1.0 - min(min(moE / mrw, moOr / mgw), 1.0); float mst = (0.38 + 0.27 * min(1.0, dot(uMoK.xy, vec2(1.0)) * 3.0)) * mq * mq * (3.0 - 2.0 * mq); vec3 mpk = vec3(0.56, 0.27, 0.25), mdk = vec3(0.34, 0.13, 0.13); float mr = moE < mrw ? moE / mrw : 1.0; /* MG4: a rounded fleshy rim: pale at the crown, deeper pink toward the opening, a soft sheen on the crown */ vec3 mcol = mix(mdk, mpk, smoothstep(0.0, 0.55, mr)); mcol += vec3(0.16, 0.09, 0.07) * exp(-pow((mr - 0.6) / 0.22, 2.0)) * min(1.0, uMoK.x * 4.0); diffuseColor.rgb = mix(diffuseColor.rgb, mcol, mst); } } // a soft wet rim; shut, it stays as a faint line
 `;
 
