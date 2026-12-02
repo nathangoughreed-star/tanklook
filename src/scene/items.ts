@@ -696,7 +696,9 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
   const layer = (k: 'hard' | 'plant', draw: () => void) => {
     if (k === 'hard' && keepHard) return;
     const stop = DS[k], n0 = out.length; const sd = k === 'plant' ? S.layout.plantSeed ?? S.layout.seed : S.layout.seed; r = stream(k === 'hard' ? 1 : 2, sd); q = stream(k === 'hard' ? 11 : 12, sd);
-    dens = stopDens(stop, spec[k]); classic = designed && stop === 2; draw();
+    dens = stopDens(stop, spec[k]); classic = designed && stop === 2;
+    if (k === 'plant' && id === 'malawi' && stop <= 0) return; // V34: a Malawi rock tank at plant density 0 or below is plant-free; Sparse (above 0) keeps its few anubias and ferns
+    draw();
     if (k === 'hard' && dens > 1 && !classic && id !== 'iwagumi' && id !== 'dutch' && shapeOf(T) === 'rect') fillFloor(n0);
     if (stop < 0) { // below Sparse: keep the first pieces the layer placed (the main ones come first), one at the least
       const mine = out.slice(n0).filter(it => layerOf(it) === k), keep = new Set(mine.slice(0, Math.max(1, Math.round(mine.length * keepShare(stop)))));
@@ -1514,7 +1516,8 @@ const isSolid = (it: Item) => it.kind !== 'plant' && it.kind !== 'coral' && it.k
 
 /** What a coral rests on: the hardscape pieces' poses and the ground's shape (a coral is not part of it). */
 const supportSig = (t: TankSetup) => t.items.filter(it => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial').map(it => [it.id, it.variant, it.seed, it.hs ? JSON.stringify(it.hs) : '', it.x, it.depth, it.size, it.lift, it.pitch ?? 0, it.tilt ?? 0, it.yaw].join()).join('|')
-  + '#' + t.terrain.on + t.terrain.h.reduce((a, v, i) => a + v * (1 + (i % 7)), 0);
+  + '#' + t.terrain.on + t.terrain.h.reduce((a, v, i) => a + v * (1 + (i % 7)), 0)
+  + '#' + [t.substrate.show, t.substrate.fl, t.substrate.fr, t.substrate.bl, t.substrate.br].join(); // VP: the substrate's corners are the ground wherever there is no terrain
 const lastSupport = new WeakMap<TankSetup, string>();
 /**
  * CF1 (2026-11-03): corals rest on rock or ground, never in open water. After an edit that moved, resized or removed a piece
