@@ -53,11 +53,19 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   const sd = (p: V3, out: V3): number => {
     // R240: exact planes for the glass (the swim field's clearance never reads below ~6 mm at a pane, so a snout touching glass read 6 mm off); floor and water line from the field, rock / wood / cave from the hit shapes
     const c = env.clearance(p[0], p[1], p[2], g, 80), h = map.hardDist(p[0], p[1], p[2]);
-    let d = c, nx = g[0], ny = g[1], nz = g[2];
-    if (Math.abs(ny) < 0.7) { d = 1e9; } // the field's own pane distance is not used
+    const gl = Math.hypot(g[0], g[1], g[2]); let d = c, nx = g[0], ny = g[1], nz = g[2]; if (gl > 1e-6) { nx /= gl; ny /= gl; nz /= gl; } if (gl < 0.05) { d = 1e9; nx = 0; ny = 1; nz = 0; } // (the field's gradient is zero beyond its 80 mm reach and not a unit vector near edges: a zero surface normal sent a pleco to 'rest' on nothing, normal (0,0,0), pitched 75 degrees in open water) // (the field's gradient is not a unit vector near its edges and in corners: an unnormalised surface normal skewed the body axes and the drawn pose)
+    if (Math.abs(ny) < 0.7 || (ny < -0.7 && p[1] > waterTop - 90 && h >= 47)) { d = 1e9; } // (the water's underside is not a surface a crawler lies on: it crept along the water line belly up, then hung above it; a cave roof there still counts through the hit shapes) // the field's own pane distance is not used
+    // R253 (R259): the sand's DRAWN skin (lumps and ripples, up to ~12 mm off the smooth ground): when the field's nearest surface is the floor, the crawlers stand on the skin the swimmers stand on
+    if (d < 1e8 && ny > 0.7 && env.floorSkin && c < 40 && Math.abs(c - (p[1] - env.floorAt(p[0], p[2])) * ny) < 3) {
+      const fs = env.floorSkin(p[0], p[2]), e = 4, sx = (env.floorSkin(p[0] + e, p[2]) - env.floorSkin(p[0] - e, p[2])) / (2 * e), sz = (env.floorSkin(p[0], p[2] + e) - env.floorSkin(p[0], p[2] - e)) / (2 * e), sl = Math.hypot(sx, 1, sz);
+      d = (p[1] - fs) / sl; nx = -sx / sl; ny = 1 / sl; nz = -sz / sl;
+    }
     const dl = p[0], dr = env.max[0] - p[0], df = -p[2], db = p[2] - env.min[2];
     if (dl < d) { d = dl; nx = 1; ny = 0; nz = 0; } if (dr < d) { d = dr; nx = -1; ny = 0; nz = 0; } if (df < d) { d = df; nx = 0; ny = 0; nz = -1; } if (db < d) { d = db; nx = 0; ny = 0; nz = 1; }
-    if (h < d) { const n = map.hardNormal(p[0], p[1], p[2]); out[0] = n[0]; out[1] = n[1]; out[2] = n[2]; return h; }
+    if (h < d) {
+      const n = map.hardNormal(p[0], p[1], p[2]), nl = Math.hypot(n[0], n[1], n[2]); // (zero beyond its reach: a piece that far has no normal to lie on, so it is not a surface here)
+      if (nl > 0.3) { out[0] = n[0] / nl; out[1] = n[1] / nl; out[2] = n[2] / nl; return h; }
+    }
     out[0] = nx; out[1] = ny; out[2] = nz; return d;
   };
   const tmp: V3 = [0, 1, 0]; let clockT = 0, fixOn = true;
@@ -162,25 +170,31 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     return tl;
   }
 
+  /** Does the surface at `p` (just read into tmp, at distance `gap`) belong to what the fish is on? At rest and on the move the normal must face the same way (a limb beside the nose is not what it lies on);
+   *  while it sucks, a rock / wood / cave surface is always reached (a head leans over an edge onto the patch) but a pane or the water line only when its normal agrees; a snout INSIDE anything is always backed out (an oto in the top corner pitched 75 degrees at the glass
+   *  it was not on and slid along the water line, 20-40 mm off everything). */
+  const agrees = (a: Agent, p: V3, gap: number): boolean => { const d = dot(tmp as V3, a.n); return ((a.mode === 'graze' || a.mode === 'rest') && gap < -0.3) || d > (a.mode === 'graze' ? 0.1 : 0.0) || (a.mode === 'graze' && map.hardDist(p[0], p[1], p[2]) <= gap + 0.05); };
   /** R240 mouth contact (Nathan 2026-12-01: the pleco's mouth did not reach the cave wall it rasps): the body lies flat on the surface under its CENTRE, so on a curved
    *  wall, a ceiling, a dome or a corner the snout ends up off it or in it. The mouth point (snout tip, belly plane) is measured against the real surface (hit shapes, glass
    *  planes, via sd) and the body pitched about its side axis, nose toward -normal, until the gap is zero; no penetration (a negative gap pitches the nose back out). */
   function mouthPitch(a: Agent, dt: number) {
     const L = 0.46 * a.len, want = !fixOn || a.mode === 'swim' || a.cl || a.tilt || a.sp.clip ? 0 : 1; let th = a.mp;
     if (want) {
+      let reached = false; // (nothing the fish lies on near the snout: the pitch goes back to flat; it stayed at 75 degrees, with a 56 mm shift, with no surface within 48 mm)
       for (let it = 0; it < 3; it++) {
         const t = th * Math.PI / 180, c = Math.cos(t), s2 = Math.sin(t), x: V3 = [a.f[0] * c - a.n[0] * s2, a.f[1] * c - a.n[1] * s2, a.f[2] * c - a.n[2] * s2], y: V3 = [a.n[0] * c + a.f[0] * s2, a.n[1] * c + a.f[1] * s2, a.n[2] * c + a.f[2] * s2];
         const m: V3 = [a.p[0] + a.mv[0] + x[0] * L - y[0] * a.off, a.p[1] + a.mv[1] + x[1] * L - y[1] * a.off, a.p[2] + a.mv[2] + x[2] * L - y[2] * a.off]; // (the snout as drawn, shift included, so the pitch and the shift pull the same way)
-        const gap = sd(m, tmp); if (gap > a.len || (a.mode !== 'graze' && dot(tmp as V3, a.n) < 0.0)) break; // nothing near the snout, or the nearest thing is ANOTHER surface than the one it lies on (a limb beside the nose): not the surface it is sucking, never reach for it
+        const gap = sd(m, tmp); if (gap > a.len || !agrees(a, m, gap)) break; reached = true; // nothing near the snout, or the nearest thing is ANOTHER surface than the one it lies on (a limb beside the nose): not the surface it is sucking, never reach for it
         th = Math.max(-35, Math.min(a.mode === 'graze' ? 75 : 35, th + Math.max(-12, Math.min(12, (gap / (L * Math.max(0.5, c))) * 57.3 * 0.7)))); // R251: damped and capped (full Newton steps overshot on a curved wall and the pitch rang frame to frame)
       }
+      if (!reached) th = a.mp * (1 - Math.min(1, dt * 1.5)); // (relaxed, not snapped: a surface that flickers in and out of reach must not buzz the pitch)
     } else th = 0;
     a.mp += (th - a.mp) * Math.min(1, dt * 8);
     const t = a.mp * Math.PI / 180, c = Math.cos(t), s2 = Math.sin(t), m: V3 = [a.p[0] + (a.f[0] * c - a.n[0] * s2) * L - (a.n[0] * c + a.f[0] * s2) * a.off, a.p[1] + (a.f[1] * c - a.n[1] * s2) * L - (a.n[1] * c + a.f[1] * s2) * a.off, a.p[2] + (a.f[2] * c - a.n[2] * s2) * L - (a.n[2] * c + a.f[2] * s2) * a.off];
     // what the pitch cannot close (a snout over a drop, in a concave corner) is closed by moving the whole body along the surface normal AT THE MOUTH: onto it (up to a third of the body length: braced on its belly / side, the body arches) or off it (no penetration)
     // closed loop on the snout as DRAWN (centre + shift): the gap there is read each frame and the shift walked along the surface normal until it is zero (a one-shot shift measured at the unshifted snout fell short on curved rock and wood)
     const ms: V3 = [m[0] + a.mv[0], m[1] + a.mv[1], m[2] + a.mv[2]], g0 = sd(ms, tmp), kk = Math.min(1, dt * 12);
-    if (want && Math.abs(g0) > 0.3 && (a.mode === 'graze' || dot(tmp as V3, a.n) > 0.0)) { a.mv[0] -= tmp[0] * g0 * kk; a.mv[1] -= tmp[1] * g0 * kk; a.mv[2] -= tmp[2] * g0 * kk; } else if (!want) { a.mv[0] *= 1 - kk; a.mv[1] *= 1 - kk; a.mv[2] *= 1 - kk; }
+    if (want && Math.abs(g0) > 0.3 && agrees(a, ms, g0)) { a.mv[0] -= tmp[0] * g0 * kk; a.mv[1] -= tmp[1] * g0 * kk; a.mv[2] -= tmp[2] * g0 * kk; } else if (!want) { a.mv[0] *= 1 - kk; a.mv[1] *= 1 - kk; a.mv[2] *= 1 - kk; } else if (g0 > a.len || !agrees(a, ms, g0)) { const k3 = Math.min(1, dt * 2); a.mv[0] *= 1 - k3; a.mv[1] *= 1 - k3; a.mv[2] *= 1 - k3; }
     const lk = want ? 1 - Math.min(1, dt * 0.3) : 1; a.mv[0] *= lk; a.mv[1] *= lk; a.mv[2] *= lk; // a slow leak: the pitch, not the shift, carries a steady gap
     const ml = Math.hypot(a.mv[0], a.mv[1], a.mv[2]), lim = a.mode === 'graze' ? 0.45 * a.len : 0.2 * a.len; if (ml > lim) { a.mv[0] *= lim / ml; a.mv[1] *= lim / ml; a.mv[2] *= lim / ml; }
     // never through the glass: the snout and the body centre stay inside the panes whatever the shift (a rock that overlaps a pane pushed the mouth out through it)
@@ -193,6 +207,9 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   }
   const shown = new WeakMap<Agent, V3>();
   function write(a: Agent, i: number, dt = 0.03) {
+    // the heading must lie IN the surface (f . n = 0): a re-attach onto a curved piece rotated n under f, and the skewed axes made the drawn quaternion (and the mouth model) disagree with each other by up to 40 mm at the snout
+    { const nl = Math.hypot(a.n[0], a.n[1], a.n[2]); if (Math.abs(nl - 1) > 1e-4 && nl > 1e-6) a.n = [a.n[0] / nl, a.n[1] / nl, a.n[2] / nl]; }
+    { const d = dot(a.f, a.n), f2: V3 = [a.f[0] - a.n[0] * d, a.f[1] - a.n[1] * d, a.f[2] - a.n[2] * d], fl = Math.hypot(f2[0], f2[1], f2[2]); if (fl > 1e-3) { if (Math.abs(d) > 1e-4 || Math.abs(fl - 1) > 1e-4) a.f = [f2[0] / fl, f2[1] / fl, f2[2] / fl]; } else { const ax: V3 = Math.abs(a.n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]; a.f = norm(cross(a.n, ax)); } }
     mouthPitch(a, dt);
     const P = poses[i], z = cross(a.f, a.n), th = (a.tilt - a.mp) * Math.PI / 180, ct = Math.cos(th), st = Math.sin(th); // S2: nose-up tilt of a flipping shrimp, about the body's side axis
     const x: V3 = a.tilt || a.mp ? [a.f[0] * ct + a.n[0] * st, a.f[1] * ct + a.n[1] * st, a.f[2] * ct + a.n[2] * st] : a.f, y: V3 = a.tilt || a.mp ? [a.n[0] * ct - a.f[0] * st, a.n[1] * ct - a.f[1] * st, a.n[2] * ct - a.f[2] * st] : a.n;
@@ -208,11 +225,12 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     }
     // R240 belly contact, last word (Nathan 2026-12-01: a pleco never hovers): the underside under the drawn centre is put ON the surface it lies on (down to it when more than 1.5 mm off,
     // out of it when inside), whatever the mouth loop, the clamps or the low-pass did; a flipping / swimming body is left alone
-    if (a.mode !== 'swim' && a.mode !== 'graze' && !a.cl && !a.tilt && !a.sp.clip) {
+    if (a.mode !== 'swim' && !(a.mode === 'graze' && (Math.abs(a.mgap) < 3 || Math.abs(a.mp) > 20)) && !a.cl && !a.tilt && !a.sp.clip) { // (a sucking head leaned onto its patch may stand off: its mouth is the contact; a grazer whose mouth is NOT on anything lies on its belly like the rest)
+      const lim = Math.max(6, 0.75 * a.off);
       for (let it = 0; it < 2; it++) {
-        const bg = sd([tx - a.n[0] * a.off, ty - a.n[1] * a.off, tz - a.n[2] * a.off], tmp);
-        if (bg > 40 || (bg > -1.5 && bg < 1.5)) break; // (a grazing fish may arch up to 6 mm to put its mouth on the patch)
-        tx -= tmp[0] * bg; ty -= tmp[1] * bg; tz -= tmp[2] * bg;
+        const bg = sd([tx - y[0] * a.off, ty - y[1] * a.off, tz - y[2] * a.off], tmp); // (the belly as DRAWN: under the pitched body, not under the surface normal)
+        if (bg > 2.5 * a.off + 10 || (bg > -1.5 && bg < 1.5)) break; // (a grazing fish may arch up to 6 mm to put its mouth on the patch)
+        const cb = Math.max(-lim, Math.min(lim, bg)) * Math.min(1, dt * 20 + 0.3); tx -= tmp[0] * cb; ty -= tmp[1] * cb; tz -= tmp[2] * cb; a.mv[0] -= tmp[0] * cb; a.mv[1] -= tmp[1] * cb; a.mv[2] -= tmp[2] * cb; // (a bounded step, kept in the shift so the mouth loop sees the body where it really is: applied on the drawn position only, the two loops undid each other frame to frame, a 5-10 mm two-position buzz with the snout in a limb)
       }
     }
     const sh = shown.get(a) ?? (shown.set(a, [tx, ty, tz]), shown.get(a)!), ks = Math.min(1, dt * 20);
