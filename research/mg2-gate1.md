@@ -43,3 +43,10 @@ Review: same `?scene=mouth1`; stills/clip `research/screens/MG3/`, script `scrip
 - **Capture flake**: mg3-shots.mjs draws a throwaway warm-up view first; scripts/mg3-retry.sh now checks every still (mg3-checkframes.py). 0 retries in the final run.
 - **Cost**: first-tank 1236 of 1350 KB; frame A/B (16 oscars, 3 x 60 pairs): GPU delta +0.15 / -0.16 / 0.00 ms (noise), CPU +0.15 to 0.2 ms. `research/screens/MG5/perf.json`.
 - **Reference photos (honest)**: still no confirmed open-mouth oscar photo URL. Head and lip references to use: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/oscar/ (USGS, Howard Jelks), https://www.usgs.gov/media/images/oscar-astronotus-ocellatusmayan-cichlids-mayaheros-urophthalmus, https://eol.org/media/29688238 (Astronotus ocellatus05), https://www.animaldiversity.org/collections/contributors/christopher_jameson/astronotus_ocellatus_1/ , https://www.fishbase.se/summary/SpeciesSummary.php?id=3612 (thick lips, orange opercle margin). Open-mouth look still rests on Nathan's screenshot (MG3 section).
+
+## MG5 gate 2 (2026-12-02): betta and neon
+- Landmarks marked by eye on a 20 px grid (research/screens/MG5/g2/*-grid.png) into `mouthAnatomy.ts` (`betta` on bettab.webp, superior mouth; `neon` on neonb.webp, terminal). Lining sizes now scale with each species' own mouth and cover (mouthParts.ts `km`, `kg`).
+- New channel `branchio` (uniform `uMoB`): the throat membranes flare sideways and drop under the head (the betta's beard); review `?scene=mouth1&sp=betta` drives it from the throat channel.
+- Review: `?scene=mouth1&mouthmode=hold&g=0.5&o=0.4&sp=betta|neon`. Stills `research/screens/MG5/g2/{betta,neon}-side.png` (gape 0/25/50/100 %, 2x2).
+- Rough (first pass, not approved): neon lower lip shows a thin dark whisker at 50-100 % gape; the betta slit shows water through it at 25-50 % (lining small); betta and neon 3/4 views not framed (script framing is oscar-specific, use MG5_X and MG3_FULL=1).
+- MG1 (breathing prototype, branch mg1-prototype-reference): verdict, see the MG5 report.
