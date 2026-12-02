@@ -16,7 +16,7 @@ import { price as rowPrice, tankRowPrice } from '../demand/prices';
 import { filterModelPrice } from '../demand/pricecurves';
 import type { Range3 } from '../demand/types';
 import { volume } from './physics';
-import { filterProduct, genericCanisterHoseIn, genericHeaterW, heaterProduct, inlineProduct, listedPrice, pumpProduct, PUMP_GEAR_KINDS, reefOptionProducts, reefProduct, skimmerSuitsGal, type AtoProduct, type ChillerProduct, type FilterProduct, type HeaterProduct, type InlineProduct, type PumpProduct, type SkimmerProduct, type UvProduct } from '../data/gearCatalog';
+import { bubblerProduct, filterProduct, genericCanisterHoseIn, genericHeaterW, heaterProduct, inlineProduct, listedPrice, pumpProduct, PUMP_GEAR_KINDS, reefOptionProducts, reefProduct, skimmerSuitsGal, type AtoProduct, type ChillerProduct, type FilterProduct, type HeaterProduct, type InlineProduct, type PumpProduct, type SkimmerProduct, type UvProduct } from '../data/gearCatalog';
 import { footprint } from './shape';
 import { NEEDS, isCoralNeed, isLand, type PlantNeed } from './lightneeds';
 import { isFloat } from '../art/plants';
@@ -73,6 +73,8 @@ export interface TechSetup {
    *  replaces that part's generic price and watts, the flow rows count its gal/h, and it is drawn at its own size and colours;
    *  absent = the generic pump, priced and powered as before */
   pumps?: Record<string, string>;
+  /** BU1: the end of the airline, a catalogue bubbler (data/gear/bubblers.json) kept under `pumps.bubbler`; its price is a sourced guess, and this is the owner's own price for it, USD (absent = the guess) */
+  bubblerUsd?: number;
   /** real products picked from the reef / planted gear catalogue (lane GX), tech.json row id -> gear-catalog id: skimmer, surfskim,
    *  uv, co2, ato, chiller. Each must belong to the row's chosen option (reefOptionProducts); absent = the generic part */
   products?: Record<string, string>;
@@ -715,6 +717,8 @@ export function optionCost(S: TankSetup, row: string, opt: string, o: { kwhUsd?:
       if ((gp as { kind?: string }).kind === 'regulator') est = true; // the cylinder is bought on top: the listed price is a floor
     }
     if (!setup) { const u = unitPrice(g.price); if (u) { setup = s3(u.r, sizeK(g, gal, 'price')); est = u.est; } }
+    // BU1: a catalogue bubbler end is bought on top of the pump (the generic pump's price includes a plain stone, so this is a small overcount for a picked pump); the owner's own price overrides the guess
+    if (id === 'airpump' && row === 'air') { const bp = bubblerProduct(t.pumps?.bubbler); if (bp) { setup = a3(setup ?? Z, pricePoint(t.bubblerUsd ?? bp.priceUsd)); if (t.bubblerUsd === undefined) est = true; } }
     // PB2: a catalogue sump tank is the sump part's price; a catalogue overflow box is bought on top of the generic drain / return plumbing
     if (row === 'filter' && opt === 'sump' && (id === 'sump' || id === 'plumbing')) {
       const pp = rowProduct(t, id === 'sump' ? 'sump' : 'overflow', opt), lp = pp && listedPrice(pp);

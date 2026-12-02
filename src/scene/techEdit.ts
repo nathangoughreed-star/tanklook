@@ -128,3 +128,6 @@ export const removeReturnInline = (S: TankSetup, id: string): TechSetup => {
   if (left.length) next.returnInline = left; else delete next.returnInline;
   return next;
 };
+
+/** BU1: pick the end of the airline (a data/gear/bubblers.json id; '' = the plain stone) and, optionally, the owner's own price for it (USD; undefined = the sourced guess). */
+export const setBubbler = (S: TankSetup, id: string, usd?: number): TechSetup => { const t = setPump(S, 'bubbler', id); if (id && usd !== undefined && usd >= 0) t.bubblerUsd = usd; else delete t.bubblerUsd; return t; };

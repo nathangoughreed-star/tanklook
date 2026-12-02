@@ -16,6 +16,9 @@ export interface BubbleStream {
   /** the biggest bubble's radius, mm */ rmax: number;
   /** how far the column spreads by the time it reaches the top, mm, wide open */ spread: number;
   /** the pump's strength for this column (1 = a generic pump sized to the tank; a picked pump's air output, shared over its outlets) */ k: number;
+  /** BU1 (2026-12-02): how fast these bubbles rise against a 1/8 in one (1 = 9 in/s; a fine mist rises at about 0.45) */ rise?: number;
+  /** a steady strength that ignores the air valve and the pump (a CO2 diffuser's mist is metered by its regulator, not the air valve); absent = the valve */ fixed?: number;
+  /** false = no pop ring at the surface (a fine mist just thins out); absent = rings */ rings?: boolean;
 }
 
 /** Shared clock (s) and the live valve while the slider is held (-1 = each tank's own saved valve). viewer.ts sets uBubT. */
@@ -33,19 +36,20 @@ const FORM = 0.12, SIT = 0.1, RING = 0.35;
 
 const VERT = /* glsl */`
 uniform float uBubT; uniform float uLive; uniform float uValve;
-attribute vec3 aOrg; attribute vec4 aA; attribute vec4 aB;
+attribute vec3 aOrg; attribute vec4 aA; attribute vec4 aB; attribute vec2 aC;
 varying float vKind; varying float vA; varying vec3 vN; varying vec3 vV;
 float h11(float n) { return fract(sin(n * 127.1 + 311.7) * 43758.5453); }
 void main() {
   float phase = aA.x, seed = aA.y, H = aA.z, kind = aA.w, L = aB.x, rmax = aB.y, spread = aB.z, k = aB.w;
-  float flow = (uLive >= 0.0 ? uLive : uValve) * k;
+  float rise = ${RISE.toFixed(1)} * aC.x;
+  float flow = aC.y >= 0.0 ? aC.y : (uLive >= 0.0 ? uLive : uValve) * k;
   float cyc = uBubT / L + phase, n = floor(cyc), s = fract(cyc) * L;
   // this bubble, this time round: does the valve let it out (a soft edge so the slider fades bubbles in and out), how big
   float hr = h11(n * 1.7 + seed * 91.0), on = clamp((flow - hr * 1.05) / 0.08, 0.0, 1.0);
   float r = rmax * (0.45 + 0.55 * h11(n * 3.1 + seed * 53.0)) * (0.7 + 0.35 * min(flow, 1.3));
   float tRise = max(0.0, s - ${FORM}), hTop = H - 0.4 * r;
-  float y = min(${RISE.toFixed(1)} * tRise, hTop), hh = y / H;
-  float tTop = ${FORM} + hTop / ${RISE.toFixed(1)}, tPop = tTop + ${SIT};
+  float y = min(rise * tRise, hTop), hh = y / H;
+  float tTop = ${FORM} + hTop / rise, tPop = tTop + ${SIT};
   // wander: a drift off the column that grows with height (wider with more air), plus a quick zig-zag
   vec2 dir = vec2(h11(n * 5.3 + seed * 17.0) - 0.5, h11(n * 7.7 + seed * 29.0) - 0.5) * 2.0;
   vec2 off = dir * spread * (0.35 + 0.65 * clamp(flow, 0.0, 1.3)) * pow(hh, 0.7)
@@ -105,21 +109,21 @@ const ring = (() => { const pos: number[] = [], idx: number[] = []; for (let i =
 /** The columns' mesh (null when there are none). `valve` 0..1: the tank's saved valve. */
 export function bubbleMesh(streams: BubbleStream[], valve: number): THREE.Mesh | null {
   if (!streams.length) return null;
-  const pos: number[] = [], idx: number[] = [], org: number[] = [], aa: number[] = [], bb: number[] = [];
+  const pos: number[] = [], idx: number[] = [], org: number[] = [], aa: number[] = [], bb: number[] = [], cc: number[] = [];
   const box = new THREE.Box3();
   let si = 0;
   for (const st of streams) {
     const H = st.top - st.p.y; if (H < 8) continue;
-    const L = FORM + H / RISE + SIT + RING;
+    const rise = st.rise ?? 1, L = FORM + H / (RISE * rise) + SIT + RING, rings = st.rings !== false;
     // enough slots for the most bubbles this column can show (valve wide open on this pump), capped
-    const n = Math.min(320, Math.max(4, Math.ceil(st.rate * Math.min(1.4, st.k) * L)));
+    const n = Math.min(rings ? 320 : 200, Math.max(4, Math.ceil(st.rate * (st.fixed !== undefined ? Math.max(st.fixed, 0.2) : Math.min(1.4, st.k)) * L)));
     const B = [L, st.rmax, st.spread, st.k];
     for (let i = 0; i < n; i++) {
       const seed = ((si * 0.618034 + i * 0.137) % 1) + si * 0.01, phase = (i + 0.6 * frac(Math.sin(i * 12.9898 + si * 78.233) * 43758.5)) / n;
-      for (const [g, kind] of [[ball, 0], [ring, 1]] as const) {
+      for (const [g, kind] of (rings ? [[ball, 0], [ring, 1]] : [[ball, 0]]) as readonly (readonly [typeof ball, number])[]) {
         const v0 = pos.length / 3;
         pos.push(...g.pos); for (const j of g.idx) idx.push(v0 + j);
-        for (let j = 0; j < g.pos.length / 3; j++) { org.push(st.p.x, st.p.y, st.p.z); aa.push(phase, seed, H, kind); bb.push(...B); }
+        for (let j = 0; j < g.pos.length / 3; j++) { org.push(st.p.x, st.p.y, st.p.z); aa.push(phase, seed, H, kind); bb.push(...B); cc.push(rise, st.fixed ?? -1); }
       }
     }
     const pad = st.spread * 1.4 + st.rmax * 6;
@@ -132,6 +136,7 @@ export function bubbleMesh(streams: BubbleStream[], valve: number): THREE.Mesh |
   g.setAttribute('aOrg', new THREE.Float32BufferAttribute(org, 3));
   g.setAttribute('aA', new THREE.Float32BufferAttribute(aa, 4));
   g.setAttribute('aB', new THREE.Float32BufferAttribute(bb, 4));
+  g.setAttribute('aC', new THREE.Float32BufferAttribute(cc, 2));
   g.setIndex(idx);
   g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
   const m = new THREE.Mesh(g, material(Math.round(valve * 100) / 100));

@@ -1,6 +1,6 @@
 // Air pump, airstone and powerhead / wavemaker. (render/gear3d.ts split per type, lane GM1, 2026-10-29: moved as is, no behaviour change).
 import * as THREE from 'three';
-import { type PumpProduct } from '../../data/gearCatalog';
+import { type PumpProduct, bubblerProduct, type BubblerProduct } from '../../data/gearCatalog';
 import { pumpFor, techOf, filterUnits } from '../../scene/tech';
 import type { TankSetup } from '../../scene/types';
 import { clamp } from '../../scene/physics';
@@ -39,20 +39,54 @@ function cabinetPump(f: Frame, u: number, to: THREE.Vector3, bIn: number, x: num
 }
 
 export function airstone(f: Frame, sp: Spot) {
+  const bp = bubblerProduct(techOf(f.S).pumps?.bubbler);
+  if (bp) { bubbler(f, sp, bp); return; }
   const { kit } = f, b = Math.max(26, sp.b ?? 0), u = f.slot(sp.fixed ? sp.u : sp.u + 20, 44, 0, 40, 0, 52, sp.fixed), g = f.ground(u, b);
   kit.put('wet', new THREE.CylinderGeometry(12, 12, 38, 18, 4), C.stone, along(f.P(u, g + 10, b), f.along.clone().add(V(0, 0, 0.3)).normalize(), 0), 0, 0.3);
   bubbles(f, f.P(u, g + 22, b), f.wy, 26, 3);
   airPump(f, u, f.P(u, g + 14, b), b);
 }
 
+/** BU1: a real end for the airline (data/gear/bubblers.json), drawn in its own colour, bubbling in its own pattern. */
+function bubbler(f: Frame, sp: Spot, bp: BubblerProduct) {
+  const { kit } = f, { len, dia } = bp.dimsMm, line_ = bp.layout === 'line', b = Math.max(26, sp.b ?? 0), wide = line_ ? len + 12 : bp.kind === 'disc' ? dia + 8 : 44;
+  const u = f.slot(sp.fixed ? sp.u : sp.u + wide / 2, wide, 0, 40, 0, line_ ? 30 : 52, sp.fixed), g = f.ground(u, b), c = hexOr(bp.colors.body, C.stone), r = dia / 2, pt = bp.pattern;
+  const at = (du: number, dy: number) => f.P(u + du, g + dy, b);
+  const bpos: THREE.Vector3[] = [];
+  let feed = at(0, r);
+  switch (bp.kind) {
+    case 'cylinder': case 'ceramic':
+      kit.put('wet', new THREE.CylinderGeometry(r, r, len, 20, 4), c, along(at(0, r), f.along.clone().add(V(0, 0, 0.3)).normalize(), 0), 0, 0.3);
+      kit.rod('wet', at(len / 2, r), at(len / 2 + 5, r), 2.2, C.grey, { seg: 8 }); bpos.push(at(0, r * 1.8)); feed = at(len / 2 + 5, r); break;
+    case 'ball':
+      kit.put('wet', new THREE.SphereGeometry(r, 18, 12), c, new THREE.Matrix4().makeTranslation(...at(0, r).toArray()), 0, 0.3);
+      kit.rod('wet', at(r * 0.8, r * 1.1), at(r + 6, r * 1.1), 2.2, C.grey, { seg: 8 }); bpos.push(at(0, r * 2)); feed = at(r + 6, r * 1.1); break;
+    case 'disc':
+      kit.rod('wet', at(0, 0), at(0, 14), r, c, { seg: 32 }); kit.rod('wet', at(0, 14), at(0, 16), r * 0.8, C.lightGrey, { seg: 32 });
+      for (let i = 0; i < (pt.sources ?? 6); i++) { const a = (i / (pt.sources ?? 6)) * Math.PI * 2, x = Math.cos(a) * r * 0.55, z = Math.sin(a) * r * 0.55; bpos.push(at(x, 16).add(f.inward.clone().multiplyScalar(z))); }
+      feed = at(r, 6); break;
+    default: { // wand / curtain bar: a tube lying along the glass, holes along its top
+      const tr = bp.kind === 'wand' ? r : r * 0.5;
+      kit.rod('wet', at(-len / 2, tr), at(len / 2, tr), tr, c, { seg: 14 }); kit.rod('wet', at(-len / 2 - 3, tr), at(-len / 2, tr), tr * 1.05, C.black, { seg: 14 }); kit.rod('wet', at(len / 2, tr), at(len / 2 + 3, tr), tr * 1.05, C.black, { seg: 14 });
+      const n = pt.sources ?? 12; for (let i = 0; i < n; i++) bpos.push(at(-len / 2 + len * (i + 0.5) / n, tr * 2));
+      feed = at(len / 2 + 3, tr);
+    }
+  }
+  // each source is its own stream, so the pattern of the end (one column, a ring, a sheet, a mist) is the sum of them
+  const share = 1 / bpos.length, fine = !pt.rings;
+  for (const p of bpos) f.kit.streams.push({ p: p.clone(), top: f.wy, rate: Math.max(0.6, pt.per100 * 2.3 * (bpos.length > 1 ? Math.max(share * 2.4, 0.18) : 1)), rmax: pt.rmax, spread: pt.spread, k: airShare(f.S), rise: pt.rise, rings: !fine });
+  airPump(f, u, feed, b);
+}
+const airShare = (S: TankSetup) => { const air = pumpFor(techOf(S), 'airpump'), cols = Math.max(1, airColumns(S)); return air?.airGph ? clamp(air.airGph / (40 * cols), 0.45, 1.4) : 1; };
+
 /** A rising column of bubbles from p to the surface (animated: gear/bubbles.ts). `n` = bubbles per 100 mm of column wide open on a
  *  generic pump (the old still column's density), up to radius rmax; `spread` = how far it wanders by the top, mm. The pump's
  *  strength: a picked air pump's output (gal/h of air) against a generic one's ~40 gal/h, shared by the columns it feeds. */
-export function bubbles(f: Frame, p: THREE.Vector3, top: number, n: number, rmax: number, spread = 22) {
+export function bubbles(f: Frame, p: THREE.Vector3, top: number, n: number, rmax: number, spread = 22, rings = true) {
   const air = pumpFor(techOf(f.S), 'airpump'), cols = Math.max(1, airColumns(f.S));
   const k = air?.airGph ? clamp(air.airGph / (40 * cols), 0.45, 1.4) : 1;
   // the still column showed n per 100 mm; at 230 mm/s that is n * 2.3 bubbles a second
-  f.kit.streams.push({ p: p.clone(), top, rate: n * 2.3, rmax, spread, k });
+  f.kit.streams.push({ p: p.clone(), top, rate: n * 2.3, rmax, spread, k, rings });
 }
 
 /** A powerhead / wavemaker on the frame's glass at u, aimed into the tank and a little along it. A catalogue pump (lane GP) is drawn

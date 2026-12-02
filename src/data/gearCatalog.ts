@@ -229,6 +229,12 @@ export interface PumpProduct {
   names?: string[]; note?: string; popularity?: Popularity;
 }
 export const PUMP_PRODUCTS = ((data as unknown as { pumps?: PumpProduct[] }).pumps ?? []);
+/** BU1 (2026-12-02): the end of the airline, a real air stone / disc / ball / wand / curtain / ceramic diffuser (data/gear/bubblers.json), drawn in its true colour with its own bubble pattern.
+ *  `priceUsd` is a sourced GUESS (est); the owner's own price (TechSetup.bubblerUsd) overrides it. `pattern`: bubbles per 100 mm of column wide open (`per100`), biggest bubble radius mm, spread mm,
+ *  rise speed against a 1/8 in bubble, pop rings; `layout`: one source, a ring of `sources` on a disc, or `sources` along a line. */
+export interface BubblerProduct { id: string; brand: string; model: string; kind: 'cylinder' | 'ball' | 'disc' | 'wand' | 'curtain' | 'ceramic'; priceUsd: number; est: boolean; asOf: string; colors: { body: string }; dimsMm: { len: number; dia: number }; layout: 'point' | 'ring' | 'line'; pattern: { per100: number; rmax: number; spread: number; rise: number; sources?: number; rings: boolean }; note: string }
+export const BUBBLER_PRODUCTS = (data as unknown as { bubblers: BubblerProduct[] }).bubblers;
+export const bubblerProduct = (id?: string) => (id ? BUBBLER_PRODUCTS.find(p => p.id === id) : undefined);
 export const pumpProduct = (id?: string) => (id ? PUMP_PRODUCTS.find(p => p.id === id) : undefined);
 /** The gear parts (tech.json gear) a pump product stands in for, and the product kinds each accepts (a wavemaker also runs as a powerhead). */
 export const PUMP_GEAR_KINDS: Record<string, PumpKind[]> = { airpump: ['air'], powerhead: ['powerhead', 'wavemaker'], wavemaker: ['wavemaker'] };

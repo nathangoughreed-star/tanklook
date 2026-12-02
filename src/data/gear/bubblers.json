@@ -1,0 +1,155 @@
+[
+ {
+  "id": "bub-cylinder",
+  "brand": "Penn-Plax",
+  "model": "Cylinder air stone 1.5 in",
+  "kind": "cylinder",
+  "priceUsd": 3.5,
+  "est": true,
+  "asOf": "2026-12-02",
+  "colors": {
+   "body": "#c9c3b3"
+  },
+  "dimsMm": {
+   "len": 38,
+   "dia": 22
+  },
+  "layout": "point",
+  "pattern": {
+   "per100": 26,
+   "rmax": 3,
+   "spread": 22,
+   "rise": 1,
+   "rings": true
+  },
+  "note": "The classic grey-white silica stone: a plain column of medium bubbles. Price is a guess for the type (typical US retail range, no live listing checked 2026-12-02): override it with the real price you paid."
+ },
+ {
+  "id": "bub-ball",
+  "brand": "Penn-Plax",
+  "model": "Ball air stone 1.5 in",
+  "kind": "ball",
+  "priceUsd": 4.0,
+  "est": true,
+  "asOf": "2026-12-02",
+  "colors": {
+   "body": "#c9c3b3"
+  },
+  "dimsMm": {
+   "len": 38,
+   "dia": 38
+  },
+  "layout": "point",
+  "pattern": {
+   "per100": 30,
+   "rmax": 2.2,
+   "spread": 34,
+   "rise": 0.85,
+   "rings": true
+  },
+  "note": "A sphere: bubbles leave all round, so the column is wider and softer than a cylinder's. Price is a guess for the type (typical US retail range, no live listing checked 2026-12-02): override it with the real price you paid."
+ },
+ {
+  "id": "bub-disc",
+  "brand": "Hygger",
+  "model": "Air stone disc 4 in",
+  "kind": "disc",
+  "priceUsd": 7.0,
+  "est": true,
+  "asOf": "2026-12-02",
+  "colors": {
+   "body": "#cfd2cf"
+  },
+  "dimsMm": {
+   "len": 100,
+   "dia": 100
+  },
+  "layout": "ring",
+  "pattern": {
+   "per100": 14,
+   "rmax": 2.4,
+   "spread": 26,
+   "rise": 0.9,
+   "sources": 6,
+   "rings": true
+  },
+  "note": "A flat disc: six small streams rising from its face, a gentle sparkle. Price is a guess for the type (typical US retail range, no live listing checked 2026-12-02): override it with the real price you paid."
+ },
+ {
+  "id": "bub-wand",
+  "brand": "Generic",
+  "model": "Bubble wand 12 in",
+  "kind": "wand",
+  "priceUsd": 8.5,
+  "est": true,
+  "asOf": "2026-12-02",
+  "colors": {
+   "body": "#2b2d30"
+  },
+  "dimsMm": {
+   "len": 300,
+   "dia": 10
+  },
+  "layout": "line",
+  "pattern": {
+   "per100": 16,
+   "rmax": 2.2,
+   "spread": 10,
+   "rise": 0.95,
+   "sources": 12,
+   "rings": true
+  },
+  "note": "A rigid tube with a row of fine holes: a thin sheet of bubbles along the glass. Price is a guess for the type (typical US retail range, no live listing checked 2026-12-02): override it with the real price you paid."
+ },
+ {
+  "id": "bub-curtain",
+  "brand": "Hygger",
+  "model": "Bubble curtain bar 12 in",
+  "kind": "curtain",
+  "priceUsd": 8.0,
+  "est": true,
+  "asOf": "2026-12-02",
+  "colors": {
+   "body": "#8e949c"
+  },
+  "dimsMm": {
+   "len": 300,
+   "dia": 14
+  },
+  "layout": "line",
+  "pattern": {
+   "per100": 30,
+   "rmax": 1.7,
+   "spread": 8,
+   "rise": 0.8,
+   "sources": 16,
+   "rings": false
+  },
+  "note": "A flat bar of tiny pores: a dense, even curtain of small bubbles. Price is a guess for the type (typical US retail range, no live listing checked 2026-12-02): override it with the real price you paid."
+ },
+ {
+  "id": "bub-ceramic",
+  "brand": "Generic",
+  "model": "Ceramic nano-bubble diffuser 1 in",
+  "kind": "ceramic",
+  "priceUsd": 6.5,
+  "est": true,
+  "asOf": "2026-12-02",
+  "colors": {
+   "body": "#f1efe9"
+  },
+  "dimsMm": {
+   "len": 28,
+   "dia": 22
+  },
+  "layout": "point",
+  "pattern": {
+   "per100": 200,
+   "rmax": 1.1,
+   "spread": 34,
+   "rise": 0.45,
+   "rings": false
+  },
+  "note": "Fine ceramic: a milky mist of tiny bubbles that rises slowly and drifts. Price is a guess for the type (typical US retail range, no live listing checked 2026-12-02): override it with the real price you paid."
+ }
+]
