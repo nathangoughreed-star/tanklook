@@ -50,3 +50,6 @@ Review: same `?scene=mouth1`; stills/clip `research/screens/MG3/`, script `scrip
 - Review: `?scene=mouth1&mouthmode=hold&g=0.5&o=0.4&sp=betta|neon`. Stills `research/screens/MG5/g2/{betta,neon}-side.png` (gape 0/25/50/100 %, 2x2).
 - Rough (first pass, not approved): neon lower lip shows a thin dark whisker at 50-100 % gape; the betta slit shows water through it at 25-50 % (lining small); betta and neon 3/4 views not framed (script framing is oscar-specific, use MG5_X and MG3_FULL=1).
 - MG1 (breathing prototype, branch mg1-prototype-reference): verdict, see the MG5 report.
+
+## Scope decision (Nathan, 2026-12-02)
+Likely rollout: GILL work (cover lift, slit, branchio) for all fish; MOUTH work (jaw, lips, lining) only for larger fish, about 2.5 in and up. Consequences: the neon (1.5 in) keeps gill-only, so its mouth landmarks stay in the data but the jaw/lip cut should be gated off (e.g. a `mouth: false` flag or a length threshold in `build.ts` registration); betta (2.6 in) is borderline and stays mouth-on for now; the 2.5 in threshold needs a per-species length check against species.json `tl`. Not built yet: gate on `tl`, and a gills-only path (oper/throat/branchio without the mouth cut). Next gill-only target needs a sheet landmark pass per species (gillY, gillRear, gillHinge), no mouth landmarks.
