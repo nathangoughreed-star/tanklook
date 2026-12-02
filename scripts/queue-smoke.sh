@@ -12,10 +12,10 @@ $py -m py_compile scripts/*.py 2>/dev/null && ok "python compiles" || bad "pytho
 $py -c "import json; json.load(open('.claude/settings.json'))" 2>/dev/null && ok "settings.json" || bad "settings.json is not valid JSON"
 [ -f .claude/launch.json ] && { $py -c "import json; json.load(open('.claude/launch.json'))" 2>/dev/null && ok "launch.json" || bad "launch.json is not valid JSON"; }
 
-for f in scripts/live-status.mjs scripts/request-status.mjs scripts/red-hours.mjs; do
+for f in scripts/live-status.mjs scripts/request-status.mjs scripts/red-hours.mjs scripts/shard-files.mjs scripts/vitest-report.mjs; do
   [ -f "$f" ] && { node --check "$f" 2>/dev/null || bad "node syntax: $f"; }
 done; ok "standalone node scripts"
-$py -c "import yaml; yaml.safe_load(open('.github/workflows/queue.yml'))" 2>/dev/null && ok "queue.yml parses" \
+$py -c "import yaml; yaml.safe_load(open('.github/workflows/queue.yml')); yaml.safe_load(open('.github/workflows/queue-light.yml')); yaml.safe_load(open('.github/workflows/deploy.yml'))" 2>/dev/null && ok "queue.yml parses" \
   || { $py -c "import yaml" 2>/dev/null && bad "queue.yml is not valid YAML" || ok "queue.yml (no PyYAML here; skipped)"; }
 
 guard() { printf '{"cwd": "%s", "tool_input": {"command": "%s"}}' "$1" "$2" | $py scripts/git_guard.py; }
@@ -25,5 +25,7 @@ guard "$W" "git push origin HEAD:main" | grep -q '"deny"' && ok "guard refuses a
 [ "$(printf 'src/a.ts\nREADME.md\n' | bash scripts/queue-classify.sh)" = code ] && [ "$(printf 'HANDOFF.md\n' | bash scripts/queue-classify.sh)" = docs ] \
   && ok "queue-classify" || bad "queue-classify gives wrong classes"
 printf '{"session_id":"smoke","transcript_path":"","cwd":"x","prompt":"hi"}' | $py scripts/workflow_guard.py >/dev/null && ok "workflow_guard runs" || bad "workflow_guard crashes"
+
+bash scripts/queue-train-test.sh 2>&1 | grep -q "^PASS" && ok "merge train toy test" || bad "merge train toy test (bash scripts/queue-train-test.sh shows why)"
 
 exit $fail

@@ -4,9 +4,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Set by the merge train: this commit already passed smoke + build + the full tests, so no tests run here'
+        default: ''
+      build_run:
+        description: 'Set by the merge train when sha is exactly the tested candidate: the run whose dist-<sha> artifact to publish instead of rebuilding'
+        default: ''
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -21,6 +29,7 @@ permissions:
 
 jobs:
   test:
+    if: inputs.sha == '' # the merge train already ran the full gate on what it lands (QU1 2026-12-02); manual pushes still test
     runs-on: ubuntu-latest
     timeout-minutes: 45 # per shard. A hung test must not hold the run. The unsharded suite hit 42 min on 2026-11-29 (limit 45), so it runs as 6 parallel shards (~8 min each).
     strategy:
@@ -40,6 +49,7 @@ jobs:
       - run: npx vitest run --shard=${{ matrix.shard }}/6
   deploy:
     needs: test
+    if: always() && (needs.test.result == 'success' || needs.test.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -51,13 +61,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.sha || github.sha }}
           fetch-depth: 0 # full history: the build number is the commit count
-      - uses: actions/setup-node@v4
+      - name: Reuse the build the train verified (same commit, same dist)
+        if: inputs.build_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "${{ inputs.build_run }}" -n "dist-${{ inputs.sha }}" -D dist
+      - if: inputs.build_run == ''
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run build
+      - if: inputs.build_run == ''
+        run: npm ci
+      - if: inputs.build_run == ''
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
