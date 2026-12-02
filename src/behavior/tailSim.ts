@@ -30,7 +30,7 @@ export const frightLog = { tap: {} as Record<string, number>, spread: {} as Reco
 export const jitterLog = { nearT: 0, flips: 0 };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
-  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; /** R258: the slow random whole-body C-curve (non-propagating flex): current, target, seconds to the next target, this fish's size of it */ cv: number; cvTgt: number; cvT: number; cvM: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; /** R258: the slow random whole-body C-curve (non-propagating flex): current, target, seconds to the next target, this fish's size of it */ cv: number; cvTgt: number; cvT: number; cvM: number; pkOff: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; /** BT1: eased creep speed (mm/s) and seconds the pushout has been undoing the creep */ siftV: number; siftP: number; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** R244b: a hoverer's fin flicks: seconds to the next, progress 0..1 of the current one (-1 = none), kind (0 caudal swish, 1 dorsal, 2 anal, 3 body shimmy), finCalm eased 0..1 */
   fl?: { t: number; p: number; k: number; fc: number };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
@@ -250,7 +250,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (!sp) continue;
     const rnd = mulberry(seed * 7919 + spec.id * 104729), rad = spec.rad ?? 0.12 * spec.len, h = spec.home;
     const ce: ColonyEntry = { id: spec.id, kind: spec.kind ?? '', sex: spec.sex ?? 'm', x: h.x, y: h.y, z: h.z, yaw: h.yaw, beh: 'rest', resting: false, len: spec.len, rad, pile: sp.mind.group.kind === 'pile' || sp.mind.group.kind === 'knot' };
-    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, bite: newBite(rnd, spec.len), settle: 0, thrust: 0, thr: 0, cv: 0, cvTgt: 0, cvT: 0, cvM: 0.03 + 0.05 * rnd(), pkOff: [0, 0, 0], siftYaw: h.yaw, dipL: 0, lastPitch: 0, siftT: 0, siftOn: false, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
+    const a: Agent = { spec, sp, rnd, clock: new MoveClock(sp.clock, rnd), mind: new Mind(sp.mind, rnd, sp.places.length), ce, home: null, dart: 0, mt: 0, cover: 0, peckT: 1 + 2 * rnd(), peckP: 0, bite: newBite(rnd, spec.len), settle: 0, thrust: 0, thr: 0, cv: 0, cvTgt: 0, cvT: 0, cvM: 0.03 + 0.05 * rnd(), pkOff: [0, 0, 0], siftYaw: h.yaw, dipL: 0, lastPitch: 0, siftT: 0, siftOn: false, siftV: 0, siftP: 0, followT: 0, cand: { patch: -1, target: null, cover: null }, dir: null, push: 0, boost: 1, dp: newPlayer(),
       x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, contact: 0, cN: [0, 1, 0], cGap: 0 };
     // an owned home: a male claims the nearest free cave mouth or overhang for good
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
@@ -331,14 +331,20 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     }
     // R247: the new heading is steered toward at a fish's pace while it creeps (it used to snap by up to 40 degrees in one frame, a spin about its centre)
     { const r = a.siftOn ? 110 : 40; a.yaw += Math.max(-r * dt, Math.min(r * dt, angDiff(a.yaw, a.siftYaw))); }
-    const v = a.siftOn ? len * 0.45 : 0, cp = Math.cos(a.pitch * D2R);
-    a.speed = v; a.x += cp * Math.cos(a.yaw * D2R) * v * dt; a.z += -cp * Math.sin(a.yaw * D2R) * v * dt;
+    // BT1: the creep speed is eased in and out (it was a 0 <-> 0.45 BL/s step: a stop-start jerk each foraging step), and a creep that the pushout keeps undoing (rock, wood, another fish in the way)
+    // is ended after a quarter second with a turn to a new heading, instead of shuffling back and forth against it
+    a.siftV += ((a.siftOn ? len * 0.45 : 0) - a.siftV) * Math.min(1, dt / 0.15);
+    const v = a.siftV < 0.02 * len ? 0 : a.siftV, cp = Math.cos(a.pitch * D2R), hx = Math.cos(a.yaw * D2R), hz = -Math.sin(a.yaw * D2R), bx = a.x, bz = a.z;
+    a.speed = v; a.x += cp * hx * v * dt; a.z += cp * hz * v * dt;
     const wantP = a.siftOn ? a.sp.moveTilt : -30, kr = Math.min(1, dt * 6);
     a.pitch += (wantP - a.pitch) * kr; a.roll += (0 - a.roll) * kr;
     if (a.sp.zone === 'bottom') a.y += (groundY(a) - a.y) * Math.min(1, dt * 12);
     if (G.food >= 0) map.graze(G.food, dt, a.sp.mind.forage.eat);
     separate(a, dt);
     collide(a, 0);
+    { const got = ((a.x - bx) * hx + (a.z - bz) * hz) / Math.max(1e-6, v * dt); // 1 = moved as far as it crept, <= 0.3 = pushed back
+      a.siftP = v > 0 && got < 0.3 ? a.siftP + dt : Math.max(0, a.siftP - 2 * dt);
+      if (a.siftP > 0.25) { a.siftP = 0; a.siftOn = false; a.siftT = 0.8 + 1.2 * a.rnd(); a.siftYaw = a.yaw + (a.rnd() < 0.5 ? -1 : 1) * (80 + 70 * a.rnd()); } }
   }
   /** The act code a goal shows (the tap label): foraging, hiding, home, exploring, following, going up for air. */
   const actFor = (G: Goal, moving: boolean): number => {
@@ -549,7 +555,9 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // sway while hovering; smoothed so it flows. Larger fish bend less in proportion.
     if (dt > 0) {
       const yr = angDiff(a.lastYaw, a.yaw) / dt; a.lastYaw = a.yaw;
-      const turn = -Math.sign(yr) * Math.min(1, Math.abs(yr) / 90) * (a.mode === 'go' ? 0.32 : 0.1), stroke = bursting ? 0.07 * big * strong * Math.sin(6.2832 * hz * a.burstT + 1.2) : 0;
+      // BT1: the turn bend follows real turning under way: a dead zone on the yaw rate (steering noise and the sift / settle pivots are not turns) and a gate on speed, so a fish gliding to a stop or creeping keeps its body straight
+      const ayr = Math.max(0, Math.abs(yr) - 20), swimG = a.mode === 'go' ? smoothS(0.5, 1.8, a.speed / a.spec.len) : 0;
+      const turn = -Math.sign(yr) * Math.min(1, ayr / 70) * 0.32 * swimG, stroke = bursting ? 0.07 * big * strong * Math.sin(6.2832 * hz * a.burstT + 1.2) : 0;
       const idle = a.sp.zone === 'water' && (a.mode === 'rest' || c.phase === 'pause') ? 0.025 * Math.sin(a.t * 1.3 + a.ph) : 0;
       a.bend += (turn + stroke + idle - a.bend) * Math.min(1, dt * 9);
       a.bank += ((a.sp.zone === 'water' && a.mode === 'go' ? -Math.max(-1, Math.min(1, yr / 260)) * 14 : 0) - a.bank) * Math.min(1, dt * 6); // the top leans into the turn
