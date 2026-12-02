@@ -316,7 +316,7 @@ const HERMIT_LIMBS: Limb3D[] = [
 /** The borrowed shell: a globose (turbo-like) shell, the spire on top, its aperture forward and just behind the legs, the crab's body in it. */
 // blue-leg hermit's carried shell, from photos: a TALL turreted cone (height about twice its width, 6-7 flat-sided whorls, spire carried
 // back and up), not a globose turban. IV2 2026-12-02, photos in research/screens/IV2/README.md
-const HERMIT_SHELL: Shell3D = { turns: 5.5, grow: 1.75, drop: 2.0, ap: [0.62, 0.72], axis: [-1, 0.5, 0], size: 0.72, tall: 0.6, at: 0.43, foot: 0, tent: 0, mark: 'spots', open: [1, -0.4, 0], tilt: 40, ph: 40 };
+const HERMIT_SHELL: Shell3D = { turns: 5.5, grow: 1.75, drop: 2.0, ap: [0.62, 0.72], axis: [-1, 0.5, 0], size: 0.72, tall: 0.6, at: 0.43, foot: 0, tent: 0, mark: 'spots', open: [1, -0.4, 0], tilt: 40, ph: 56, nth: 520, texW: 2048, stripes: 0, cords: { n: 9, beads: 34, h: 0.06 } };
 
 // land hermit crab (purple pincher, Coenobita clypeatus; photos: a tan-orange to red-brown body, short stout walking legs, a big purple left
 // claw, a small right one, a big globose turbo shell). Two walking legs a side, each in two limbs (tan, then a purple tip), a big claw on the
