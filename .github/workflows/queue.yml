@@ -128,10 +128,10 @@ jobs:
           ref="${GITHUB_REF#refs/heads/}"
           git fetch -q origin main
           verify=false
-          # Main gained code since this entry was tested: test again on the new main (up to 2 extra runs).
+          # QU1 2026-12-02: no re-test when main moved (it fed a re-queue loop under backlog: 31% of runs). Land, then verify (below) and revert if red. To restore re-testing set the limit below back to 3.
           moved=$(git diff --name-only "$BASE" origin/main | bash scripts/queue-classify.sh)
           if [ "$MODE" = code ] && [ "$moved" = code ] && ! git merge-base --is-ancestor origin/main HEAD; then
-            if [ "$ATTEMPT" -lt 3 ]; then
+            if [ "$ATTEMPT" -lt 1 ]; then
               git merge -q --no-edit origin/main || { git merge --abort; echo "::error::Main moved and now conflicts. Queue again."; exit 1; }
               git push -q origin "HEAD:refs/heads/$ref"
               echo "Main gained code commits during the tests; re-testing (run $((ATTEMPT + 1)) of 3)."
