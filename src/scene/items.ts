@@ -769,6 +769,9 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
   /** The hardscape pieces placed so far (or kept), e.g. the wood to tie ferns on. */
   const solids = () => out.filter(it => layerOf(it) === 'hard');
   /** Lean and tip for a solid piece in this style (none for a designed set or a round river stone). */
+  /** VH (R273): a rock stacked on another stays over it. Pulls (x, d) to within 0.2 of the lower rock's length of its centre, so the upper rock's
+   *  middle is over what holds it (VR0 scoring: the stacked rocks were the only ones whose centre fell outside their support). Same rng draws. */
+  const over = (u: Item, x: number, d: number): [number, number] => { const m = 0.2 * u.size, dx = x - u.x, dd = d - u.depth, h = Math.hypot(dx, dd); return h > m ? [u.x + dx * m / h, u.depth + dd * m / h] : [x, d]; };
   const tip = (variant: string, k = 1): Partial<Item> => designed || variant === 'river' ? {} : { pitch: Math.round((r() - 0.5) * 50 * st.wild * k), tilt: Math.round((r() - 0.5) * 40 * st.wild * k) };
   const room = (x: number, d: number, lift = 0) => H - sub(x, d) - lift - 15; // headroom to the water line
   /** A plant (facing the glass give or take 15°); too little headroom = left out. In a bowl it is cut
@@ -891,10 +894,10 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
           put(v, cx + Math.cos(a) * dist, clamp(cz + Math.sin(a) * dist * 0.7, s * 0.5, D - s * 0.5), s * (1 + r() * 0.4), tip(v));
         }
         // stones resting on the main one; slate stacks into a ledge of shrinking slabs
-        let top = itemDims(main)[1] * (v0 === 'slate' ? 0.95 : 0.8);
+        let top = itemDims(main)[1] * (v0 === 'slate' ? 0.95 : 0.8), under = main;
         for (let i = 0, n = v0 === 'slate' ? 2 + Math.floor(r() * 3) : dens < 0.5 ? 0 : 2; i < n; i++) {
           const s = v0 === 'slate' ? s0 * 1.4 * (0.85 - 0.12 * i) : s0 * (0.35 + r() * 0.15) * 1.1;
-          const it = put(v0, cx + (r() - 0.5) * s0 * 0.5, cz + (r() - 0.5) * s0 * 0.3, s, { lift: top, ...(v0 === 'slate' ? { pitch: Math.round((r() - 0.5) * 8) } : tip(v0, 0.4)) });
+          const [ox, od] = over(under, cx + (r() - 0.5) * s0 * 0.5, cz + (r() - 0.5) * s0 * 0.3), it = put(v0, ox, od, s, { lift: top, ...(v0 === 'slate' ? { pitch: Math.round((r() - 0.5) * 8) } : tip(v0, 0.4)) }); under = it;
           if (v0 === 'slate') top += itemDims(it)[1] * 0.95;
         }
         for (let i = 0, n = many(16, f.k); i < n; i++) {
@@ -1084,10 +1087,10 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
         // stacked: one or two rocks up on the base, smaller as they go, and more until the main island stands about half
         // the water deep (a smaller island a little less), so a big tank's reef is not a low strip (Nathan 2026-10-14)
         const want = ((S.water.on ? H * S.water.level : H) - sub(cx, cz)) * ({ spsreef: 0.68, softreef: 0.34, clownnano: 0.45 }[id as string] ?? 0.5) * (f.k < 1 ? 0.85 : 1);
-        let top = itemDims(rocks[0])[1] * 0.75;
+        let top = itemDims(rocks[0])[1] * 0.75, under = rocks[0];
         for (let i = 0, n = dens < 0.5 ? 1 : 1 + Math.floor(r() * 2); i < 6 && (i < n || top < want) && room(cx, cz, top) > 60; i++) {
-          const it = put('liverock', rocks[0].x + (r() - 0.5) * s0 * 0.4, rocks[0].depth + (r() - 0.5) * s0 * 0.2, s0 * Math.max(0.45, 0.75 - 0.1 * i), { lift: Math.round(top), ...tip('liverock', 0.5) }, true);
-          top += itemDims(it)[1] * 0.7;
+          const [ox, od] = over(under, rocks[0].x + (r() - 0.5) * s0 * 0.4, rocks[0].depth + (r() - 0.5) * s0 * 0.2), it = put('liverock', ox, od, s0 * Math.max(0.45, 0.75 - 0.1 * i), { lift: Math.round(top), ...tip('liverock', 0.5) }, true);
+          under = it; top += itemDims(it)[1] * 0.7;
         }
       }
       // rubble: small live rock pieces scattered on the sand
@@ -1431,8 +1434,8 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
       const base = clamp(Math.min(L * 0.2, H * 0.85, D * 1.2), 90, 300) * (designed ? 1 : 0.85 + 0.25 * st.scale);
       for (const f of F) {
         const s0 = base * Math.sqrt(f.k), cx = L * f.x, cz = D * clamp(f.d, 0.5, 0.85), main = put(mat, cx, cz, s0 * 1.4, tip(mat, 0.5));
-        let top = itemDims(main)[1] * 0.75;
-        for (let i = 0, n = Math.max(1, many(2, f.k)); i < n && room(cx, cz, top) > 60; i++) { const it = put(mat, cx + (r() - 0.5) * s0 * 0.5, cz + (r() - 0.5) * s0 * 0.3, s0 * (0.95 - 0.2 * i), { lift: Math.round(top), ...tip(mat, 0.5) }, true); top += itemDims(it)[1] * 0.7; }
+        let top = itemDims(main)[1] * 0.75, under = main;
+        for (let i = 0, n = Math.max(1, many(2, f.k)); i < n && room(cx, cz, top) > 60; i++) { const [ox, od] = over(under, cx + (r() - 0.5) * s0 * 0.5, cz + (r() - 0.5) * s0 * 0.3), it = put(mat, ox, od, s0 * (0.95 - 0.2 * i), { lift: Math.round(top), ...tip(mat, 0.5) }, true); under = it; top += itemDims(it)[1] * 0.7; }
         for (let i = 0, n = many(4, f.k); i < n; i++) { const a = r() * 6.28, dist = s0 * (0.8 + r() * 0.5); put(mat, clamp(cx + Math.cos(a) * dist, 30, L - 30), clamp(cz + Math.sin(a) * dist * 0.6, 30, D - 30), s0 * (0.5 + r() * 0.4), tip(mat)); }
         if (dens > 0.5) put('arch', cx + (r() < 0.5 ? -1 : 1) * s0 * 1.1, clamp(cz - s0 * 0.4, 40, D - 40), s0 * 1.2, { yaw: Math.round((r() - 0.5) * 50) });
       }
@@ -1468,8 +1471,8 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
       for (const f of F) {
         const s0 = clamp(Math.min(L * 0.14, H * 0.5), 55, 190) * Math.sqrt(f.k) * (designed ? 1 : 0.8 + 0.3 * st.scale), cx = L * f.x, cz = D * clamp(f.d, 0.45, 0.85);
         const main = put('river', cx, cz, s0 * 1.5, tip('river'));
-        let top = itemDims(main)[1] * 0.7;
-        for (let i = 0, n = Math.max(1, many(3, f.k)); i < n && room(cx, cz, top) > 60; i++) { const it = put(i % 2 ? 'river' : 'slate', cx + (r() - 0.5) * s0 * 0.7, cz + (r() - 0.5) * s0 * 0.3, s0 * (1.1 - 0.15 * i), { lift: Math.round(top), pitch: Math.round((r() - 0.5) * 14) }, true); top += itemDims(it)[1] * 0.75; }
+        let top = itemDims(main)[1] * 0.7, under = main;
+        for (let i = 0, n = Math.max(1, many(3, f.k)); i < n && room(cx, cz, top) > 60; i++) { const [ox, od] = over(under, cx + (r() - 0.5) * s0 * 0.7, cz + (r() - 0.5) * s0 * 0.3), it = put(i % 2 ? 'river' : 'slate', ox, od, s0 * (1.1 - 0.15 * i), { lift: Math.round(top), pitch: Math.round((r() - 0.5) * 14) }, true); under = it; top += itemDims(it)[1] * 0.75; }
         for (let i = 0, n = many(9, f.k); i < n; i++) { const a = r() * 6.28, dist = s0 * (0.7 + r() * 1.1); put(r() < 0.25 ? 'slate' : 'river', clamp(cx + Math.cos(a) * dist * 1.4, 30, L - 30), clamp(cz + Math.sin(a) * dist * 0.6, 30, D - 30), s0 * (0.35 + r() * 0.6), tip('river')); }
       }
       for (let i = 0, n = many(10); i < n; i++) put('river', L * (0.04 + r() * 0.92), D * (0.08 + r() * 0.5), 12 + r() * 14, tip('river'));
