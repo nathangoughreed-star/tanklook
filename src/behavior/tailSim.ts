@@ -534,7 +534,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     P.beat = a.mode === 'go' ? 0.7 + 0.8 * flexX : 1; // tail-beat rate rises with speed (Strouhal ~0.3: beat rate proportional to speed at a fixed amplitude)
     // R254 (FN2: pose.dorsalFold is an ABSOLUTE override, 0 erect .. 1 folded; ABSENT = the renderer's per-species rest default, so a calm cichlid stays folded and a calm angel / betta erect).
     // Set only when the activity overrides it: erect (0) in a display / threat and in a startle freeze with no cover; folded (1) in a dart, hiding at a cover place, and squeezing into / through a cave, stems or roots
-    // (ramped with the squeeze); half (0.5) when swimming fast for a fin-up species (hoverer). An angelfish (glider) folds only in a startle dart or hiding. The renderer eases it (fold 0.25 s, erect 0.4 s).
+    // (ramped with the squeeze); never partly folded for ordinary swimming (FA1). An angelfish (glider) folds only in a startle dart or hiding. The renderer eases it (fold 0.25 s, erect 0.4 s).
     {
       const G = a.goal, hid = G.act === 'hide', glider = a.sp.gait === 'glider', sq = glider ? 0 : squeezeOf(a);
       let df: number | undefined;
@@ -542,8 +542,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       else if (a.dart > 0) df = 1;
       else if (hid && a.mode === 'rest') df = G.place ? 1 : 0;
       else if (sq > 0.05) df = sq;
-      else if (hid) df = 0.5;
-      else if (!glider && a.sp.gait === 'hoverer' && a.thr > 0.5) df = 0.5;
+      // FA1 (R266, Nathan 2026-12-02: fins look folded down versus the approved cards): getting about, hovering, swimming fast and hiding in the open keep the fins as drawn (absent = the card pose); only the explicit cases above fold
       P.dorsalFold = df;
     }
     // body bend: into a turn (head leads, tail follows on the inside of the arc, from the yaw rate), a stroke-by-stroke S during a burst, and a lazy
