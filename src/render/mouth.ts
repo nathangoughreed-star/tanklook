@@ -27,7 +27,7 @@ float moSm(mat4 a, float f) { f = clamp(f, 0.0, 1.0) * 15.0; int i = int(min(flo
 export const MOUTH_VERT = DBG === -1 ? '' : `vMoR = aRig > 0.5 ? vec3(9.0) : transformed; // rigged parts (eyes, the lining meshes) are never cut
 vMoL = transformed; vMoG = aRig; { vec3 mwp = (modelMatrix * vec4(transformed, 1.0)).xyz; vMoV = abs(dot(normalize(cameraPosition - mwp), normalize(modelMatrix[2].xyz))); } // for the lining: how side-on the view is
 if ((aRig > 0.55 && aRig < 0.65 && uMoK.x < 0.04) || (aRig > 0.65 && aRig < 0.75 && uMoK.y < 0.04)) transformed = vec3(0.0); // MG3: the linings exist only while the opening does (closed = today's fish, nothing under the skin shows)
-if (aRig > 0.55 && aRig < 0.65) { float mls = smoothstep(0.04, 0.22, uMoK.x) * (0.4 + 0.5 * smoothstep(0.04, 0.9, uMoK.x)), mly = uMoA.y + 0.35 * (uMoJ.y - uMoA.y); transformed.y = mly + (transformed.y - mly) * mls; transformed.z *= 0.55 + 0.45 * mls; transformed.x -= 0.02 * (1.0 - smoothstep(0.04, 0.3, uMoK.x)); } // the mouth lining grows with the gape
+if (aRig > 0.55 && aRig < 0.65) { float mls = smoothstep(0.04, 0.22, uMoK.x) * (0.4 + 0.5 * smoothstep(0.04, 0.9, uMoK.x)), mly = uMoA.y + 0.35 * (uMoJ.y - uMoA.y); transformed.y = mly + (transformed.y - mly) * mls * (transformed.y > mly ? 1.15 : 1.2); transformed.z *= 0.55 + 0.45 * mls; transformed.x -= 0.02 * (1.0 - smoothstep(0.04, 0.3, uMoK.x)); } // the mouth lining grows with the gape
 if (uMoK.x < 0.04 && aRig > 0.75 && aRig < 0.95) transformed = vec3(0.0); // teeth: only while the mouth is open
 else if (aRig > 0.75 && aRig < 0.85) { float mta = uMoK.x * uMoJ.z, mtc = cos(mta), mts = sin(mta); vec2 mtr = transformed.xy - uMoJ.xy; transformed.xy = vec2(mtr.x * mtc + mtr.y * mts, -mtr.x * mts + mtr.y * mtc) + uMoJ.xy; } // the lower row swings with the jaw
 else if (aRig > 0.85 && aRig < 0.95) transformed.x += uMoK.z * 0.02; // the upper row slides with the protrusion
@@ -48,23 +48,28 @@ if (aSwL > 0.0 && aRig < 0.5 && dot(uMoK, vec4(1.0)) > 0.0005) {
 
 /** Fragment, A (start of main): cut the mouth slit and the gill slit out of the skin. The slit is the strip of rest-pose skin on the mouth line whose half-width b grows with the gape
  *  (so the lips part from a hairline), and the strip along the gill cover's rear edge. Rest position comes from the vertex stage (vMoR), so the cut follows the moving lips. */
-export const MOUTH_FRAG_CUT = DBG === -1 ? '' : DBG === 0 ? 'float moB = 0.0, moE = 9.0, moOr = 9.0, moBell = 0.0, moCov = 1.0;' : `float moB = 0.0, moE = 9.0, moOr = 9.0, moBell = 0.0, moCov = 1.0;
+export const MOUTH_FRAG_CUT = DBG === -1 ? '' : DBG === 0 ? 'float moB = 0.0, moE = 9.0, moOr = 9.0, moBell = 0.0, moCov = 1.0, moSg = 0.0;' : `float moB = 0.0, moE = 9.0, moOr = 9.0, moBell = 0.0, moCov = 1.0, moSg = 0.0;
 if (vMoG > 0.55 && vMoG < 0.65 && vMoV > 0.85 && (abs(vMoL.z) > 0.026 || vMoL.x > 0.5 * (uMoA.x + uMoJ.x) + 0.004)) discard; // side-on: the lining keeps only its back wall, roof and floor (no cheek walls, no front end standing across the opening as a pink bar) // seen from the side the mouth lining has no cheek walls: you look through the open mouth to the water behind it
 if (uMoY.w > 0.0) { // a species with anatomy: closed it keeps a faint lip line and gill edge (no pop when the mouth shuts); the cuts below are zero-width then
   float mdd = uMoA.y + (uMoA.z + uMoA.w * (vMoR.x - uMoA.x)) * (vMoR.x - uMoA.x) - vMoR.y, mwx = smoothstep(uMoJ.x, uMoJ.x + 0.035, vMoR.x);
   float mfx = (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x), msx = (mfx - 0.5) / 0.62, mzz = vMoR.z / 0.07, msx2 = msx * msx, mzz2 = mzz * mzz; // the sides narrow the hole only at the front (the O seen head-on), not along the flank
   moB = uMoJ.w * (0.25 + 0.8 * smoothstep(0.05, 0.6, uMoK.x)) * min(1.0, uMoK.x * 6.0) * sqrt(max(1.0 - msx2 * msx2, 0.0)) * sqrt(max(1.0 - mzz2 * mzz2, 0.0)) ;  // an oval hole: round at the front and the sides (seen head-on it is the O of the photos), pointed at the corner
   moE = abs(mdd);
-  if (mwx > 0.5 && moB > 0.0006) { moCov = smoothstep(0.0, 0.0022, moE - moB); if (moCov <= 0.0) discard; } else if (mwx > 0.5 && moE < moB) discard; // MG4: the cut edge is ANTIALIASED (alpha-to-coverage: coverage ramps over 0.2 % of the head), not a pixel staircase
+  if (mwx > 0.5 && moB > 0.0006) { moCov = smoothstep(0.0, 0.0022, moE - moB); if (moCov <= 0.0) discard; }; // MG5: shut (hole under 0.0006) nothing is discarded: the old else-branch cut one-pixel holes along the closed lip line (the dotted line, hull showing through) // MG4: the cut edge is ANTIALIASED (alpha-to-coverage: coverage ramps over 0.2 % of the head), not a pixel staircase
   float mf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y), mxe = moSm(uMoR, mf), mb = 0.8 * uMoY.w * min(1.0, uMoK.y * 1.5) * smoothstep(0.12, 0.6, mf) * (1.0 - smoothstep(0.95, 1.05, mf));
-  moBell = smoothstep(0.08, 0.3, mf) * (1.0 - smoothstep(0.95, 1.05, mf)); moOr = vMoR.x - mxe; if (mb > 0.0004 && abs(moOr) < mb) discard; // a crescent opening on the drawn rear edge of the cover: widest low, pointed at both ends
+  moBell = smoothstep(0.08, 0.3, mf) * (1.0 - smoothstep(0.95, 1.05, mf)); moOr = vMoR.x - mxe; moSg = moOr; if (mb > 0.0004 && abs(moOr) < mb) discard; // a crescent opening on the drawn rear edge of the cover: widest low, pointed at both ends
   if (mwx > 0.5 && moE < moB + 0.007) moE = moE - moB; else moE = 9.0;
   moOr = moBell > 0.01 ? abs(moOr) - mb : 9.0;
 }
 `;
 /** Fragment, B (after the paint is read): the lips and the gill rim take the lining colour (dark pink), so the opening has an edge, not a cut. */
 export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { float dmf = (uMoY.x - vMoR.y) / (uMoY.x - uMoY.y); if (dmf > 0.0 && dmf < 1.0 && abs(vMoR.x - moSm(uMoR, dmf)) < 0.0012) diffuseColor.rgb = vec3(1.0, 0.0, 1.0); }' : ''}diffuseColor.a *= moCov; { float mrw = (0.0022 + 0.0105 * min(1.0, uMoK.x * 4.0)) * (0.0 + 1.0 * smoothstep(0.1, 0.5, (vMoR.x - uMoJ.x) / (uMoA.x - uMoJ.x))), /* MG4: the rim thins to nothing toward the mouth corner (no pink patch there) */ mgw = 0.002 + 0.003 * min(1.0, uMoK.y * 3.0);
-  if (moE < mrw || (moOr < mgw && moBell > 0.01)) { float mq = 1.0 - min(min(moE / mrw, moOr / mgw), 1.0); float mst = (0.38 + 0.27 * min(1.0, dot(uMoK.xy, vec2(1.0)) * 3.0)) * mq * mq * (3.0 - 2.0 * mq); vec3 mpk = vec3(0.56, 0.27, 0.25), mdk = vec3(0.34, 0.13, 0.13); float mr = moE < mrw ? moE / mrw : 1.0; /* MG4: a rounded fleshy rim: pale at the crown, deeper pink toward the opening, a soft sheen on the crown */ vec3 mcol = mix(mdk, mpk, smoothstep(0.0, 0.55, mr)); mcol += vec3(0.16, 0.09, 0.07) * exp(-pow((mr - 0.6) / 0.22, 2.0)) * min(1.0, uMoK.x * 4.0); diffuseColor.rgb = mix(diffuseColor.rgb, mcol, mst); } } // a soft wet rim; shut, it stays as a faint line
+  if (moE < mrw) { float mq = 1.0 - min(moE / mrw, 1.0); float mst = (0.38 + 0.27 * min(1.0, dot(uMoK.xy, vec2(1.0)) * 3.0)) * mq * mq * (3.0 - 2.0 * mq); vec3 mpk = vec3(0.56, 0.27, 0.25), mdk = vec3(0.34, 0.13, 0.13); float mr = moE / mrw; /* MG4: a rounded fleshy rim: pale at the crown, deeper pink toward the opening, a soft sheen on the crown */ vec3 mcol = mix(mdk, mpk, smoothstep(0.0, 0.55, mr)); mcol += vec3(0.16, 0.09, 0.07) * exp(-pow((mr - 0.6) / 0.22, 2.0)) * min(1.0, uMoK.x * 4.0); diffuseColor.rgb = mix(diffuseColor.rgb, mcol, mst); }
+  if (moOr < 0.016 && moBell > 0.01) { /* MG5: the gill cover edge is SHADING on the skin, not a pink stripe: the flap's own rim catches the light (brighter skin, a thin dark line on the very edge), the flank behind it falls into shadow */
+    float mo = 0.3 + 0.7 * min(1.0, uMoK.y * 3.0);
+    if (moSg > 0.0) { float hl = smoothstep(0.006, 0.0008, moOr), ed = smoothstep(0.0018, 0.0, moOr); diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 + 0.5 * hl * mo), diffuseColor.rgb * 0.35, ed * mo * 0.8); }
+    else diffuseColor.rgb *= 1.0 - 0.45 * mo * smoothstep(0.016, 0.0015, moOr); }
+} // a soft wet rim; shut, it stays as a faint line
 `;
 
 /** Sets the six uniforms for this fish just before it draws (swim.ts hookCalm): the channels from userData, the packed anatomy (Float32Array(20): A, J, R, H, Y) or all zero. */
