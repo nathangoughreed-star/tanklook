@@ -27,8 +27,9 @@ permissions:
 # QU1 2026-12-02 (merge train):
 # - `verify` decides whether the tests may be skipped: only when the merge train recorded this exact sha as having passed its
 #   full gate (landed.log on branch train/state). Any other run (a manual push, an unknown sha) tests as before.
-# - the deploy job first checks that its commit is still the tip of main; if main moved on, it stands down (the newer commit has
-#   its own deploy), so an older deployment, e.g. a slow manual-push run, can never overwrite a newer one.
+# - the deploy job runs scripts/deploy-guard.sh: if a newer APPLICATION-CODE commit is on main it stands down (that commit has its
+#   own deploy; an older run can never overwrite a newer one); if main only gained docs/tooling it publishes the tip, so a docs
+#   commit from the light lane can never strand a verified code revision.
 
 jobs:
   verify:
@@ -87,16 +88,11 @@ jobs:
           ref: ${{ inputs.sha || github.sha }}
           fetch-depth: 0 # full history: the build number is the commit count
       - id: guard
-        name: Still the newest commit on main?
-        run: |
-          target=$(git rev-parse HEAD); git fetch -q origin main; tip=$(git rev-parse origin/main)
-          if [ "$target" = "$tip" ]; then go=true
-          elif git merge-base --is-ancestor "$target" "$tip"; then go=false; echo "main moved on to ${tip:0:8}; its own deploy publishes it. Standing down for ${target:0:8}."
-          else go=false; echo "::warning::${target:0:8} is not on main; not deploying it."; fi
-          echo "go=$go" >> "$GITHUB_OUTPUT"
+        name: What to publish (scripts/deploy-guard.sh from main)
+        run: bash <(git show origin/main:scripts/deploy-guard.sh 2>/dev/null || { git fetch -q origin main; git show origin/main:scripts/deploy-guard.sh; })
       - id: reuse
         name: Reuse the build the train verified (same commit, same dist)
-        if: steps.guard.outputs.go == 'true' && inputs.build_run != ''
+        if: steps.guard.outputs.go == 'true' && steps.guard.outputs.same == 'true' && inputs.build_run != ''
         continue-on-error: true # a missing artifact falls back to a normal build below
         env:
           GH_TOKEN: ${{ github.token }}

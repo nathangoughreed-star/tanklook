@@ -153,27 +153,28 @@ jobs:
           pattern: vitest-*
           path: out
           merge-multiple: true
-      - name: Result, shard times and retries
+      - name: Result (fails closed), failure lines, shard times and retries
         id: r
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          CLASS: ${{ needs.plan.outputs.class }}
+          OUT: out
+          MANIFEST_B64: ${{ needs.plan.outputs.manifest }}
         run: |
-          b="${{ needs.build.result }}"; t="${{ needs.test.result }}"
-          if [ "$b" = success ] && { [ "$t" = success ] || [ "$t" = skipped ]; }; then res=green
-          elif [ "$b" = failure ] || [ "$t" = failure ]; then res=red
-          else res=infra; fi
-          echo "result=$res" >> "$GITHUB_OUTPUT"; echo "build=$b tests=$t -> $res"
+          mkdir -p out
+          if [ "$CLASS" = code ]; then
+            printf '%s' "$MANIFEST_B64" | base64 -d > out/manifest.json 2>/dev/null || true
+            git fetch -q origin train/state:refs/remotes/origin/train/state 2>/dev/null && git show origin/train/state:times.json > out/times.json 2>/dev/null || true
+          fi
+          res=$(bash scripts/queue-result.sh)
+          echo "result=$res" >> "$GITHUB_OUTPUT"; echo "build=$BUILD_RESULT tests=$TEST_RESULT class=$CLASS -> $res"
           # failure lines (annotations of the failed jobs in this run), for the failed/ note
           : > out/fail.txt
           for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=50" --jq '.jobs[]|select(.conclusion=="failure")|.id' 2>/dev/null); do
             gh api "repos/$GITHUB_REPOSITORY/check-runs/$id/annotations" --jq '.[]|select(.annotation_level=="failure" and .path!=".github")|"  \(.path): \(.message[0:240]|gsub("\n";" "))"' 2>/dev/null | head -6 >> out/fail.txt
           done
-          # shard times + retried tests for the state branch (green runs only: a red run's times are partial)
-          if [ "$res" = green ] && ls out/vitest-*.json >/dev/null 2>&1; then
-            git fetch -q origin train/state:refs/remotes/origin/train/state 2>/dev/null && git show origin/train/state:times.json > out/times.json 2>/dev/null || true
-            printf '%s' "${{ needs.plan.outputs.manifest }}" | base64 -d > out/manifest.json
-            # completeness: every file of the plan's manifest ran exactly once, else the gate did not really pass
-            node scripts/vitest-report.mjs out/vitest-*.json --retries out/retries.txt --times out/times.json --manifest out/manifest.json || res=infra
-            echo "result=$res" >> "$GITHUB_OUTPUT"
-          fi
+          [ "$res" = infra ] && echo "The gate did not complete (build=$BUILD_RESULT tests=$TEST_RESULT class=$CLASS, reports or manifest incomplete)." >> out/fail.txt || true
       - env:
           RESULT: ${{ steps.r.outputs.result }}
           SHA: ${{ needs.plan.outputs.sha }}
@@ -182,6 +183,7 @@ jobs:
           FAIL_LINES: out/fail.txt
           TIMES_FILE: out/times.json
           RETRIES_FILE: out/retries.txt
+          GATE: ${{ needs.plan.outputs.class == 'code' && 'full' || 'ci' }}
           PLAN_START: ${{ needs.plan.outputs.plan_start }}
         run: bash scripts/queue-decide.sh
       - name: Keep the train going while entries or bisect groups wait

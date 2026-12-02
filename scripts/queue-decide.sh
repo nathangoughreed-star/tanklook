@@ -6,7 +6,7 @@
 #                 tested on the then-current main, so an interaction between two individually green entries ends up on the
 #                 second one, with the reason saying it failed on top of what had landed.
 #   RESULT=infra  gate did not run (cancelled, runner lost): same group again; after 3 attempts it is treated as red.
-# Env: RESULT SHA BASE GROUP FAIL_LINES(file, optional) RUN_ID  (GH_TOKEN + GITHUB_REPOSITORY to dispatch the deploy).
+# Env: RESULT SHA BASE GROUP GATE(full = full vitest ran; ci = build + smoke only, recorded in landed.log and no deploy) FAIL_LINES RUN_ID  (GH_TOKEN + GITHUB_REPOSITORY to dispatch the deploy).
 set -uo pipefail
 . "$(dirname "$0")/queue-lib.sh"
 : "${RESULT:?}" "${SHA:?}" "${BASE:?}" "${GROUP:?}"
@@ -42,7 +42,7 @@ case "$RESULT" in
       newq true
       # state: which commits passed the full gate (deploy.yml refuses to skip its tests for any other sha), run metrics,
       # shard timings, and retried tests (retries are an exception log, not silent)
-      { state_get landed.log; echo "$LANDED $SHA $(date +%s) ${GITHUB_RUN_ID:-local}"; } > "$TMPD/landed.log"
+      { state_get landed.log; echo "$LANDED $SHA $(date +%s) ${GITHUB_RUN_ID:-local} gate=${GATE:-full}"; } > "$TMPD/landed.log"
       now=$(date +%s); oldest=$now
       for e in "${group[@]}"; do t=$(git log -1 --format=%ct "$R/$e" 2>/dev/null || echo "$now"); [ "$t" -lt "$oldest" ] && oldest=$t; done
       { state_get metrics.log; echo "$(date -u +%FT%TZ) run=${GITHUB_RUN_ID:-local} result=green entries=${#group[@]} landed=$(git rev-parse --short "$LANDED") wall_s=$(( now - ${PLAN_START:-$now} )) oldest_entry_age_s=$(( now - oldest )) attempts=${ATTEMPTS:-0}"; } > "$TMPD/metrics.log"
@@ -55,7 +55,8 @@ case "$RESULT" in
         fi
       fi
       state_put "${extra[@]}" || echo "WARNING: could not record landed.log; deploy will run its own tests"
-      if [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
+      # deploy only when application code is in the batch (gate=full); a ci-only landing changes nothing that is published
+      if [ "${GATE:-full}" = full ] && [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
         curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
           "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" \
           -d "{\"ref\":\"main\",\"inputs\":{\"sha\":\"$LANDED\",\"build_run\":\"$([ "$LANDED" = "$SHA" ] && echo "${GITHUB_RUN_ID:-}")\"}}" && echo "dispatched deploy.yml for $LANDED"
