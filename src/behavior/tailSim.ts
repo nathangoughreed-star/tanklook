@@ -475,12 +475,11 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       if (bottom) { cla = map.hardDist(ax, ay, az); const hn = map.hardNormal(ax, ay, az); ga[0] = hn[0]; ga[1] = 0; ga[2] = hn[2]; } // a bottom fish ignores the floor ahead of it
       else cla = clear(ax, ay, az, ga);
       // R253: and what the whole body (fins, height, width) would meet there and here, not only the centre point: the worse of the two answers steers
-      { const bw = (a.gt % Math.max(1, Math.round(0.1 / a.sdt)) !== 0 && a.lw > 30 ? a.lw : (a.lw = bodyClear(a, la, gd, 1, 14, 2.5))) + a.rad; if (bw < cla) { cla = bw; ga[0] = gd[0]; ga[1] = bottom ? 0 : gd[1]; ga[2] = gd[2]; }
-        const b0 = a.bw + a.rad; if (b0 < cl0) { cl0 = b0; g[0] = a.bd[0]; g[1] = bottom ? 0 : a.bd[1]; g[2] = a.bd[2]; } } // (the last pushout measured it this pose, one frame ago)
+      { const bw = (a.gt % Math.max(1, Math.round(0.1 / a.sdt)) !== 0 && a.lw > 30 ? a.lw : (a.lw = bodyClear(a, la, gd, 1, 14, 2.5))) + a.rad; if (bw < cla) { cla = bw; ga[0] = gd[0]; ga[1] = bottom ? 0 : gd[1]; ga[2] = gd[2]; } } // (the current pose's overlap is the pushout's job (collide): feeding it to the steering too made a gudgeon in the rockwork so timid it never reached a perch: 0 of 8 seeds perched, 3-4 of 8 without)
       if (cla < cl0 + 0.5 * la) { g[0] = ga[0]; g[1] = ga[1]; g[2] = ga[2]; cl0 = Math.min(cl0, cla + 0.4 * la); } }
     // the normal is low-passed (the raw one flips at edges and corners, which made fish shudder and lurch near things) and fades in with closeness
     const near = cl0 < ra * 4 && dist > 4 * a.rad ? 1 - Math.max(0, cl0 - ra) / (ra * 3) : 0, kn = Math.min(1, dt * 5);
-    for (let k = 0; k < 3; k++) a.av[k] += (g[k] * near - a.av[k]) * kn;
+    for (let k = 0; k < 3; k++) a.av[k] += (g[k] * near - a.av[k]) * (k === 1 ? kn * 0.3 : kn); // (R253: the vertical part is slower: a tall body's fin points swap between 'up' and 'down' as it brushes a branch, which flicked the pitch)
     const aN = Math.hypot(a.av[0], a.av[1], a.av[2]);
     // head-on to a wall (nothing left to slide along): pick one side and keep it for a second or so, so it does not dither left-right against the obstacle
     a.sideT -= dt;

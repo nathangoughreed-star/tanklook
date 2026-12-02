@@ -158,6 +158,11 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const half = a.spec.len * 0.4, hx = Math.cos(a.yaw * D2R) * half, hz = -Math.sin(a.yaw * D2R) * half;
     return Math.min(Math.max(floor(a.x, a.z), floor(a.x + hx, a.z + hz), floor(a.x - hx, a.z - hz)), floor(a.x, a.z) + 5) + off; // (R259: a thin eel drapes over a ripple of the sand skin rather than bridging it: at most 5 mm up at the centre)
   }
+  /** The pitch (deg, nose up +) of a body lying along the sand from its snout to its tail: the ends' own heights, not the ripple under the middle (a 22 mm ripple gave a 100 mm eel a 15 deg tilt the sand did not have, and the snout went 15 mm under). */
+  function bedPitch(a: Agent): number {
+    const half = a.spec.len * 0.4, hx = Math.cos(a.yaw * D2R) * half, hz = -Math.sin(a.yaw * D2R) * half;
+    return Math.atan2(floor(a.x + hx, a.z + hz) - floor(a.x - hx, a.z - hz), 2 * half) * R2D;
+  }
   function keepIn(a: Agent, free: boolean) {
     const half = a.spec.len * 0.4, hx = Math.cos(a.yaw * D2R) * half, hz = -Math.sin(a.yaw * D2R) * half;
     for (const k of [0, 1, -1]) {
@@ -227,7 +232,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     keepIn(a, false);
     // pose: lying along the bed (pitch and roll from the ground under it), the wave on at every speed
     const e8 = Math.max(8, a.spec.len * 0.3), n: V3 = [-(floor(a.x + e8, a.z) - floor(a.x - e8, a.z)) / (2 * e8), 1, -(floor(a.x, a.z + e8) - floor(a.x, a.z - e8)) / (2 * e8)], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
-    a.pitch = lerp(a.pitch, ang.pitch, dt * 5); a.roll = lerp(a.roll, ang.roll, dt * 5);
+    a.pitch = lerp(a.pitch, bedPitch(a), dt * 5); a.roll = lerp(a.roll, ang.roll, dt * 5);
     a.und = lerp(a.und, c.v > 0.03 ? 0.45 + 0.55 * c.v : 0, dt * 6); // only while it is moving along
     // a gentle curl into the turn
     a.curl = lerp(a.curl, -Math.max(-1, Math.min(1, diff / 60)) * 0.14, dt * 4); a.ss = lerp(a.ss, 0, dt * 3); a.dip = lerp(a.dip, 0, dt * 4);
@@ -238,7 +243,10 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
   function clipStep(a: Agent, dt: number, C: Clip, u0: number, held: boolean): number {
     const fl = floor(a.x, a.z), u = playClip(a, dt, C, u0, fl, a.spec.len, held);
     if (!held) keepIn(a, false);
-    a.sunk = Math.max(0, fl - a.y); a.act = ACT.rest;
+    // the clip's depth is relative to the sand under the body: the clip's forward travel and the pushout move it over a ripple of the skin (up to ~9 mm in a frame), so carry the height with it
+    // (else the last frame of an unbury lands the body a few mm under the skin with dig 0)
+    const fl2 = floor(a.x, a.z); a.y += fl2 - fl;
+    a.sunk = Math.max(0, fl2 - a.y); a.act = ACT.rest;
     return u;
   }
   const holding = (a: Agent) => a.hold != null && a.hold >= 0;
@@ -273,7 +281,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
       keepIn(a, false); // R253: lying at a crevice with the body in the rock beside it: pushed clear, and turned to the heading that fits
     }
     const e8 = Math.max(8, a.spec.len * 0.3), n: V3 = [-(floor(a.x + e8, a.z) - floor(a.x - e8, a.z)) / (2 * e8), 1, -(floor(a.x, a.z + e8) - floor(a.x, a.z - e8)) / (2 * e8)], l = Math.hypot(...n), ang = restAngles([n[0] / l, n[1] / l, n[2] / l], a.yaw);
-    a.pitch = lerp(a.pitch, G.kind === 'bury' ? 24 : G.kind === 'root' ? ang.pitch + 10 * Math.sin(a.ph) : ang.pitch, dt * 3); a.roll = lerp(a.roll, G.kind === 'root' ? 25 * Math.sin(a.ph * 2) : ang.roll, dt * 3);
+    a.pitch = lerp(a.pitch, G.kind === 'bury' ? 24 : G.kind === 'root' ? ang.pitch + 10 * Math.sin(a.ph) : bedPitch(a), dt * 3); a.roll = lerp(a.roll, G.kind === 'root' ? 25 * Math.sin(a.ph * 2) : ang.roll, dt * 3);
     const sc = G.kind === 'bury' ? 0.08 : G.kind === 'root' ? 0.38 : G.kind === 'sift' ? 0.55 : 1; // a sifting fish keeps a gentler curve (R257), never straight
     // R257: the curve drifts slowly over 20-60 s to a new random one of the same side (the sign never flips at rest: that would pass through a straight body), in step with the fish's own tightness
     if ((a.driftT -= dt) <= 0) { a.driftT = 20 + 40 * a.rnd(); a.curlT = a.side * a.cb * (0.7 + 0.6 * a.rnd()); a.ssT = (a.rnd() < 0.5 ? -1 : 1) * a.sb * (0.7 + 0.6 * a.rnd()); }

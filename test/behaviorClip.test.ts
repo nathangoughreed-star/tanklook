@@ -56,6 +56,6 @@ describe('clip measure', () => {
     const by = (r: any[], k: string) => r.find(x => x.kind === k);
     console.log(JSON.stringify({ off: off.map(r => [r.kind, +r.any3.toFixed(3), +r.any10.toFixed(3), r.max]), on: on.map(r => [r.kind, +r.any3.toFixed(3), +r.any10.toFixed(3), r.max]) }));
     for (const r of on) { expect(r.any3, `${r.kind} >3 mm`).toBeLessThan(0.1); expect(r.any10, `${r.kind} >10 mm`).toBeLessThan(0.005); }
-    expect(by(off, 'angel').any3).toBeGreaterThan(0.1); // the old sim clips the angelfish in a large share of frames
+    expect(by(off, 'angel').any3).toBeGreaterThan(0.05); expect(by(off, 'angel').any3).toBeGreaterThan(20 * Math.max(0.001, by(on, 'angel').any3)); // the old sim (guard off) still clips the angelfish in several % of frames and the guard cuts that 20-fold or more (BH3 merge: 0.074 off vs 0.001 on, 240 s x seeds 1, 2; main's own R250 look-ahead already took the guard-off figure down from over 0.1)
   }, 1800000);
 });
