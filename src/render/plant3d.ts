@@ -43,8 +43,8 @@ const JMOSS = JMOSS_TEX as unknown as { mat: Rect4; mats: Rect4[]; matCover: num
  *  vertex colour is white, carrying only the form shading, tint and jitter), 'lum' = the texture's light and dark over
  *  the species' own vertex colours (the default since 2026-11-26: Nathan, 'too pale': the sheets' own greens are pale lime;
  *  lum keeps the approved species palette and the painted detail), 'off' = vertex colours alone, as before the textures. */
-export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 1 };
-// (VP2: how strongly neighbouring stems differ, 1 = shipped, 0 = off; the dev server takes ?vp2=N for the A/B strips)
+export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 1.5 };
+// (VP2: how strongly neighbouring stems differ, 1.5 = shipped, 1 = the first cut, 0 = off; the dev server takes ?vp2=N for the A/B strips)
 if (import.meta.env?.DEV && typeof location !== 'undefined') { const q = Number(new URLSearchParams(location.search).get('vp2')); if (Number.isFinite(q) && new URLSearchParams(location.search).has('vp2')) plant3d.stemVar = q; }
 /** 'lum' mode: no channel of the texture's mean counts as darker than this share of its luminance (see the leaf colours). */
 const LUM_FLOOR = 0.6;
