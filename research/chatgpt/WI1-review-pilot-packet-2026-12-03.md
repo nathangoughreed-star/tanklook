@@ -15,3 +15,5 @@ Approve, merge, change source, or authorize work. Findings only. Nathan authoriz
 
 ## Pilot bookkeeping (Claude fills in; see WI1 writeup when published)
 `research/chatgpt/WI1-loop-pilot-writeup-2026-12-03.md`
+
+<!-- no-op duplicate-event test commit 2026-12-03 -->
