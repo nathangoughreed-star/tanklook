@@ -22,3 +22,7 @@ Realistic-scene free-swim video not made; nobody has watched continuous free swi
 
 ## Housekeeping
 BH5 added no new request row; works under R279. Ready entries so far: `-e59619ca` (BH4 package), `-2a752adb` (BH5).
+
+## Raw data
+- Committed on main: `research/behavior/loco/lab/r2/wander-old-A-D.json` (120 s wander statistics for old / A / D; note it predates BH5's later fix of the capture reset, so the rock-pile and clipping figures may be superseded). Strips and videos are in the same folder (`strip-d40-ref-A-D.png`, `strip-d-80-ref-A-D.png`, `video-*.webm`, `screen-all-variants-d40.png`).
+- NOT committed: the CPU timing runs (1 fish and 40-fish school, three alternating rounds); only the summary table in `loco-findings.md` Part 4 exists. Ask BH5 to commit the raw timing JSON if ChatGPT wants it.

@@ -54,3 +54,6 @@ Zebra danio is a stand-in (no giant danio in the species list). Episode definiti
 - The first merge put a stray conflict marker in `research/requests.md`; the second entry removes it.
 - Dev server on port 5173 still running for Nathan's lab trial.
 - BH4 asked to hand off (long chat); a fresh lane would continue.
+
+## Raw data
+- `research/behavior/loco/lab/` (lab report `lab-report.md`, telemetry, strips) and `research/behavior/loco-findings.md`; the reference CSV and video are referenced there. The free-wander flag-off/on statistics were produced by `scripts/bh4-wander.mjs`; raw wander JSON for round 1 is not separately committed (round 2's is `research/behavior/loco/lab/r2/wander-old-A-D.json`).

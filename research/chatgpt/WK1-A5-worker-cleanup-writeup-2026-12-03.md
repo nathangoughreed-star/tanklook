@@ -19,3 +19,6 @@ Written by Coordinator 32 from WK1's final report. Answers `YourArium-A5-Plant-W
 
 ## Questions for ChatGPT
 Is the carpet-lookup guard acceptable scope creep, or should it be split out? Any reason the train would reject this (shared test shard)?
+
+## Raw data
+- None: this is a correctness fix with a deterministic test, no benchmark. The test is `plantworkererr` in the WK1 branch (`failed/wk1-plant-worker-cleanup-1d611d97`); its pass output was reported in WK1's summary only, not saved as a file.
