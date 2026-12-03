@@ -24,10 +24,10 @@ const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--
 const DIST = opt('dist', 'dist-perf'), VIEW = opt('view', 'planted'), PAIRS = +opt('pairs', 100), ROUNDS = +opt('rounds', 5), OUT = opt('out', 'research/perf/harness');
 const W = +opt('w', 1050), H = +opt('h', 850), DPR = +opt('dpr', 1), LOAD = +opt('load', cpus().length);
 const CORES = opt('cores', '4,6,8,10').split(',').map(Number), NCPU = cpus().length;
-const SEED = +opt('seed', 12345), WARM = +opt('warm', 40);
+const SEED = +opt('seed', 12345), WARM = +opt('warm', 40), WARM_S = +opt('warm-s', 0), DISCARD = +opt('discard', 0); // WARM_S: seconds of back-to-back drawing before measuring (power-state ramp-up); DISCARD: first pairs dropped from every statistic
 const EXPR_A = opt('a', 'v.swim=true; v.swimAuto=false; v.sway=true'), EXPR_B = opt('b', EXPR_A);
 const SUITE = ['idle', 'idle-pinned', 'busy', 'busy-pinned', 'busy-pinned-reserved'];
-const CONDS = flag('suite') ? SUITE : [opt('cond', 'idle-pinned')];
+const CONDS = opt('conds', '') ? opt('conds').split(',') : flag('suite') ? SUITE : [opt('cond', 'idle-pinned')];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const maskOf = cs => cs.reduce((m, c) => m | (1n << BigInt(c)), 0n);
 const ALL = (1n << BigInt(NCPU)) - 1n, PIN = maskOf(CORES), REST = ALL & ~PIN;
@@ -111,6 +111,7 @@ async function run(cond, round) {
       const ex = { A: ${JSON.stringify(EXPR_A)}, B: ${JSON.stringify(EXPR_B)} }, R = { A: { cpu: [], gpu: [], calls: [] }, B: { cpu: [], gpu: [], calls: [] } };
       const info = v.renderer.info; info.autoReset = false;
       for (let i = 0; i < ${WARM}; i++) { v.swayT += 33; v.draw(); await raf(); }
+      for (const t1 = performance.now() + ${WARM_S} * 1000; performance.now() < t1;) { v.swayT += 33; v.draw(); await raf(); }
       for (let k = 0; k < ${PAIRS}; k++) for (const n of ['A', 'B']) {
         new Function('v', ex[n])(v); info.reset(); v.swayT += 33;
         const q = ext ? gl.createQuery() : null; if (q) gl.beginQuery(ext.TIME_ELAPSED_EXT, q);
@@ -119,10 +120,13 @@ async function run(cond, round) {
         await raf();
         if (q) { for (let j = 0; j < 100 && !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE); j++) await raf(); const bad = gl.getParameter(ext.GPU_DISJOINT_EXT); R[n].gpu.push(bad ? null : gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6); gl.deleteQuery(q); }
       }
-      return { fish: v.drifters.length, R };
+      // diagnostic: GPU ms per draw when 10 draws run back to back inside ONE query (GPU kept busy) vs one draw per rAF above
+      const burst = []; for (let k = 0; k < 8 && ext; k++) { const q = gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, q); for (let i = 0; i < 10; i++) { v.swayT += 33; v.draw(); } gl.endQuery(ext.TIME_ELAPSED_EXT); await raf(); for (let j = 0; j < 100 && !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE); j++) await raf(); burst.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e7); gl.deleteQuery(q); }
+      return { fish: v.drifters.length, R, burst, raf: await (async () => { const a = []; let p = performance.now(); for (let i = 0; i < 60; i++) { await raf(); const n = performance.now(); a.push(n - p); p = n; } return a; })() };
     })()`);
     const procsAfter = procsOf(profile), after = await cpuBusy(500);
-    const r = { cond, round, at: new Date().toISOString(), cpuBusyBeforePct: before, cpuBusyAfterPct: after, seconds: +((Date.now() - t0) / 1000).toFixed(1), browserProcs: procs, browserProcsAfter: procsAfter, evictedOthers: evicted?.moved ?? 0, hardware, fish: res.fish, raw: res.R };
+    const r = { cond, round, at: new Date().toISOString(), cpuBusyBeforePct: before, cpuBusyAfterPct: after, seconds: +((Date.now() - t0) / 1000).toFixed(1), browserProcs: procs, browserProcsAfter: procsAfter, evictedOthers: evicted?.moved ?? 0, hardware, fish: res.fish, burstGpuPerDrawMs: stats(res.burst), rafIntervalMs: stats(res.raf), raw: res.R };
+    for (const n of ['A', 'B']) for (const k in res.R[n]) res.R[n][k] = res.R[n][k].slice(DISCARD);
     const frame = n => res.R[n].cpu.map((c, i) => c + (res.R[n].gpu[i] ?? NaN)); // CPU submit + GPU time, ms (upper bound of frame cost)
     r.summary = { cpuA: stats(res.R.A.cpu), cpuB: stats(res.R.B.cpu), gpuA: stats(res.R.A.gpu), gpuB: stats(res.R.B.gpu), sumA: stats(frame('A')), sumB: stats(frame('B')),
       pairedCpuRatio: stats(res.R.A.cpu.map((a, i) => a / res.R.B.cpu[i]))?.median, pairedGpuRatio: stats(res.R.A.gpu.map((a, i) => a / res.R.B.gpu[i]))?.median };
