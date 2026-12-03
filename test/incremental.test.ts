@@ -6,10 +6,37 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { buildTank, envKey, lookKey, patchLook } from '../src/render/build';
 import { emptyScene } from '../src/scene/defaults';
+import { Store } from '../src/scene/store';
 import type { TankSetup } from '../src/scene/types';
 
 const tank = () => structuredClone(emptyScene().tanks[0]);
 const changed = (fn: (t: TankSetup) => void) => { const a = tank(), b = tank(); fn(b); return { env: envKey(a) !== envKey(b), look: lookKey(a) !== lookKey(b) }; };
+
+describe('PF3 A6a: planning-only fields', () => {
+  it.each([
+    ['plantBuy', (t: TankSetup) => { t.plantBuy = { java_fern: 3 }; }],
+    ['discoverOn', (t: TankSetup) => { t.discoverOn = ['plants']; }],
+    ['constraints', (t: TankSetup) => { t.constraints = { startupUsd: { on: true, value: 500 } }; }],
+  ])('%s leaves env and look keys equal', (_n, fn) => expect(changed(fn)).toEqual({ env: false, look: false }));
+  it('through a real Store.edit, the key holds for plantBuy / discoverOn / constraints and moves for tank size', () => {
+    const st = new Store(), k0 = envKey(st.tank);
+    st.edit(t => { t.plantBuy = { java_fern: 2 }; t.discoverOn = ['plants', 'tank']; t.constraints = { monthlyUsd: { on: true, value: 40 } }; });
+    expect(envKey(st.tank)).toBe(k0);
+    st.edit(t => { t.tank.L += 100; });
+    expect(envKey(st.tank)).not.toBe(k0);
+  });
+  it('locks and the geometry fields still change the env key', () => {
+    for (const fn of [
+      (t: TankSetup) => { t.locks = { objects: [{ target: 'tank' }] } as never; },
+      (t: TankSetup) => { t.tank.L += 100; },
+      (t: TankSetup) => { t.water.level -= 0.1; },
+      (t: TankSetup) => { t.substrate.type = t.substrate.type === 'tsand' ? 'gravel' as never : 'tsand'; },
+      (t: TankSetup) => { t.stand.show = !t.stand.show; },
+      (t: TankSetup) => { t.light.height += 50; },
+      (t: TankSetup) => { t.brief = { ...(t.brief as object), items: { 'constraints.roomTempC': { value: 22, status: 'hard' } } } as never; }, // room temperature lives in the brief, which stays in the key },
+    ]) expect(changed(fn).env).toBe(true);
+  });
+});
 
 describe('envKey / lookKey', () => {
   it('ignores fish, items, the camera and the uniform-only values', () => {
@@ -48,7 +75,7 @@ describe('envKey / lookKey', () => {
       (t: TankSetup) => { t.tank.L += 10; },
       (t: TankSetup) => { const c = t.substrate.custom; c.grains = c.grains.length > 1 ? [{ ...c.grains[0], share: 100 }] : [{ ...c.grains[0], share: 70 }, { grain: 'gravel', color: '#6f6556', share: 30 }]; },
       (t: TankSetup) => { t.stand.height += 10; },
-      (t: TankSetup) => { t.light.height = (t.light.height ?? 100) + 50; },
+      (t: TankSetup) => { t.light.height += 50; },
       (t: TankSetup) => { t.render.beams = !t.render.beams; },
     ]) expect(changed(fn).env).toBe(true);
   });

@@ -771,6 +771,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       // Near something (K) the old fast turn-away stays, so collision legality is unchanged. Between kicks only a slow correction (12 deg/s) is allowed.
       let pulHead = false;
       if (pf[i] === 1 && pc !== null) {
+        if (pc.active(i) && labF[i] === 0 && (K >= 0.3 || ovOn || !free)) pc.cancel(i); // BH5: near something mid-pulse: the pulse stops and the ordinary fast turn-away takes over (collision legality unchanged)
         if (pc.active(i)) { pc.step(i, dt); pulHead = true; }
         else if (labF[i] === 0 && free && pulsing && K < 0.3 && !ovOn) {
           if (kickNow[i] === 1) { let df = Math.atan2(-dz, dx) - yawBefore; if (df > Math.PI) df -= 2 * Math.PI; else if (df < -Math.PI) df += 2 * Math.PI; if (Math.abs(df) > 0.105) { pc.start(i, clamp(df * R2D, -115, 115), yawBefore, spd[i] / L); pulHead = pc.active(i); } }

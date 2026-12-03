@@ -39,6 +39,8 @@ export function bh1Scene(): Scene {
   // R208 BH-S2 lane B: the surface grazers (otocinclus, Amano shrimp, nerite snails): all on the floor, they walk onto glass, rock and wood themselves
   S.fish.push(...[[300, 110], [340, 130], [390, 100]].map(([x, d], i) => fish('oto', x, 60, d, i === 2 ? { sex: 'f' } : {})), ...[[330, 70], [380, 85], [430, 75]].map(([x, d]) => fish('amano', x, 60, d)),
     ...[[470, 60], [520, 75]].map(([x, d]) => fish('nerite', x, 60, d)));
+  { const nd = typeof location !== 'undefined' ? +(new URLSearchParams(location.search).get('danio') ?? 0) : 0; // BH5: ?danio=N replaces the five pilots with N zebra danios in this planted, hardscaped tank (continuous-swimming review of the pulse turn)
+    if (nd > 0) S.fish = Array.from({ length: Math.min(40, nd) }, (_, i) => fish('danio', 250 + (i * 83) % 450, 90 + (i * 47) % 250, 80 + (i * 61) % 260)); }
   ensureUids(S);
   return { ...defaultScene(), name: 'BH1 review tank', tanks: [S] };
 }
