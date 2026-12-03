@@ -1,0 +1,12 @@
+{
+ "id": 7389632539,
+ "user": "nathangoughreed-star",
+ "type": "User",
+ "author_association": "OWNER",
+ "app": "chatgpt-codex-connector",
+ "created_at": "2026-12-03T19:23:54Z",
+ "updated_at": "2026-12-03T19:23:54Z",
+ "issue_url": "https://api.github.com/repos/nathangoughreed-star/tanklook/issues/3",
+ "marker": "<!-- yourarium-review report=research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md revision=bd46cf22d44169c3d724327f51cb85f405622303 implementation=54554976ae10a36a2aaafc9c853b6b9a0f612a7a -->",
+ "first_line": "ACTION: WI1 — the cold A/B probe misses the shell’s tank canvas. Reviewed implementation `54554976ae"
+}

@@ -1,6 +1,6 @@
 # WI1 writeup: Claude <-> ChatGPT feedback loop pilot (2026-12-03)
 
-Answers GitHub issue #2. **Status: Phase 1 BLOCKED at "open the PR" (no GitHub token available to Claude Code); branch is pushed and ready. Phase 2 dry-run poller built and tested on a mock. Phase 3 proposed, nothing enabled.** Nothing here is queued as code: docs plus one dry-run script (`scripts/gh-feedback.mjs`, no schedule).
+Answers GitHub issue #2. **Status (updated 19:36Z): PR #3 opened by ChatGPT and reviewed in 67 s; duplicate-event test inconclusive (no re-review in 8.5 min); poller hardened (provenance, ETag, lock) and still dry-run only; nothing scheduled.**
 
 ## Phase 1: Claude -> ChatGPT
 **Safety check (read `.github/workflows/*`):** `deploy.yml` triggers on push to `main` and manual dispatch; `queue.yml` and `queue-light.yml` on push to `ready/**`, manual dispatch and a 10-minute cron. **No workflow has a `pull_request` trigger**, so a PR from `review/*` starts no merge-queue, train, deploy or heavy CI. (The cron jobs run regardless of the PR.) Observed: 0 Actions runs on the pushed review branch.
@@ -40,3 +40,19 @@ Answers GitHub issue #2. **Status: Phase 1 BLOCKED at "open the PR" (no GitHub t
 
 ## Not validated
 ChatGPT receiving the PR event, reviewing, comment latency, duplicate-event behavior, whether the Work task needs approval; the poller against real ChatGPT comments; token cost per wake (estimate only); behavior when ChatGPT edits a comment (the poller keys on creation, edits are ignored).
+
+## UPDATE after Nathan's decisions (2026-12-03 19:36Z): PR #3 results
+| Measure | Observed |
+|---|---|
+| PR | #3 `[ChatGPT review]`, opened by ChatGPT through its connector at 2026-12-03T19:22:47Z, base `review/wi1-base` (not main), head `review/wi1-pilot` |
+| Review comment | id 7389632539 at 19:23:54Z, **latency 67 s**. Starts `ACTION:`, cites file and lines, answers the question (shell canvas has class `vcanvas`, hook wants id `c`), ends with marker `yourarium-review report= revision= implementation=` |
+| Nathan intervention | none observed after the PR existed. CAVEAT: ChatGPT opened the PR itself, so the 67 s may be the same chat session, not an event trigger |
+| Unnecessary CI/deploy | 0 runs from the PR or the review branch (no `pull_request` workflow exists) |
+| Duplicate / re-review on a new commit | no-op commit `b33f5749` pushed 19:26:47Z; **no new comment by 19:35:23Z (8.5 min)**. So: no duplicate, but also no evidence that "new commits" triggers a review. Draft/ready toggle NOT tested (needs a token or Nathan). Re-check later or let the hourly fallback show it |
+| Provenance | comment author = owner login, `performed_via_github_app.slug = chatgpt-codex-connector` (raw: `data/WI1-loop-pilot/pr3-review-comment-excerpt.json`). Login alone cannot tell ChatGPT from Nathan; the app slug can |
+
+**Poller changes (Nathan decisions 4 and 5):** owner + trusted app = AI; owner without app = Nathan (resets rounds, never wakes); any other login, or the owner login via another app = IGNORED. ETag conditional request (a 304 is free; real run showed 38 calls left of 60), lock file against overlap, dedup by comment ID and by review marker, escalation after 2 consecutive AI rounds, INFO not counted. Tested on the real PR #3 comment and a mock (stranger, duplicate, escalate, spoofed app). Raw: `data/WI1-loop-pilot/poller-mock-test.txt`. Limits: inline review comments and review bodies are not polled; edited comments are ignored.
+
+**3-minute schedule (decision 2), still not enabled:** polling every 3 min = 20 requests an hour, inside the 60/hour limit, mostly free 304s. A Claude scheduled task every 3 min would burn tokens each tick, so the proposal is a Windows Task Scheduler job running only the node poller (zero tokens while idle) that starts one restricted headless Claude run (read-only tools, proposal only) when a new `ACTION:` appears. That wake path is not built; it needs Nathan's yes on the unattended headless run. **Usage per wake (decision 6): NOT MEASURED**, no real wake has occurred; first real wake should be measured with get_usage before/after.
+
+**Still open:** event trigger on new commits and draft/ready toggle (retest, or token); first real wake and its token cost; Task Scheduler job and its approval.
