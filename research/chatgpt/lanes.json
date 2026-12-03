@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-03 (seed from HANDOFF C32->C33; the coordinator edits this by hand at each check)",
+  "note": "Coordinator-reported, NOT verified against git. Keep short; no private data (public repo).",
+  "lanes": [
+    { "id": "PF2", "title": "perf A1 viewer.ts, A2 lighting, A4 retention harness", "owner": "PF2 chat", "status": "running", "unpushed": "see HANDOFF" },
+    { "id": "LZ1", "title": "A3 lazy fish anatomy", "owner": "LZ1 chat", "status": "not shipped (benchmark produced no data)", "unpushed": "commit 54554976 local, not queued (HANDOFF); writeup research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md" },
+    { "id": "BH5", "title": "danio pulse-turn round 2 (flag ?pulse, off by default)", "owner": "BH5 chat", "status": "running", "unpushed": "-" },
+    { "id": "QU1", "title": "merge-queue fixes", "owner": "QU1 chat", "status": "running", "unpushed": "change 2 committed locally, not queued (HANDOFF 12-02)" }
+  ]
+}
