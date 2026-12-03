@@ -952,7 +952,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       if (!o) { labF[i] = 0; labTgt[i] = NaN; return true; }
       labF[i] = pc !== null ? 1 : 0; labTgt[i] = NaN; if (o.x !== undefined) px[i] = o.x; if (o.z !== undefined) pz[i] = o.z; if (o.y !== undefined) py[i] = o.y;
       const y = o.yawDeg * D2R; hx[i] = Math.cos(y); hy[i] = 0; hz[i] = -Math.sin(y); dsx[i] = hx[i]; dsy[i] = 0; dsz[i] = hz[i]; spd[i] = o.speedBL * len[i];
-      mode[i] = MOVE; subMode[i] = 0; burstLeft[i] = 0.2; pulseP[i] = pulseT[i] = 0.5; pv0[i] = 0; if (o.dphi) { if (pc !== null) pc.start(i, o.dphi, y, o.speedBL); else labTgt[i] = y + o.dphi * D2R; } return true;
+      mode[i] = MOVE; subMode[i] = 0; burstLeft[i] = 0.2; pulseP[i] = pulseT[i] = 0.5; pv0[i] = 0; if (o.dphi) { if (pc !== null) pc.start(i, o.dphi, y, o.speedBL, true); else labTgt[i] = y + o.dphi * D2R; } return true;
     },
     setEvents(on: boolean) { eventsOn = on; if (!on) for (let i = 0; i < n; i++) if (chT[i] > 0) endChase(i); },
     step(dt: number) {
