@@ -1,0 +1,3 @@
+Mock fixture (6 comments, gh#2: INFO, ACTION x3 by AI, owner reply; gh#1: ASK). Output of scripts/gh-feedback.mjs --commit:
+INFO -> no wake | ACTION #1 -> WAKE coordinator (no R-row) | ACTION #2,#3 -> ESCALATE (3rd/4th consecutive AI comment, cap 2) | ASK -> Nathan via coordinator | owner comment -> resets rounds
+Second run with the state file: 6 fetched, 0 would wake (dedup works across restarts).
