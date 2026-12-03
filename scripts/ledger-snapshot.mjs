@@ -5,7 +5,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseRequests, parseDecisions, classify, checkLane, buildDecisions, evidenceLinks, BUCKET_LABEL, REPO } from './ledger-lib.mjs';
+import { parseRequests, parseDecisions, parseCurrent, classifyCurrent, ledgerHint, checkLane, buildDecisions, evidenceLinks, BUCKET_LABEL, BUCKET_ORDER, REPO } from './ledger-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const git = a => { try { return execSync('git ' + a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
@@ -58,32 +58,46 @@ export async function buildSnapshot({ offline = false } = {}) {
   let lanes = { updated: 'unknown', lanes: [] };
   try { lanes = JSON.parse(readFileSync(join(ROOT, 'research/chatgpt/lanes.json'), 'utf8')); src('research/chatgpt/lanes.json', true, 'updated ' + lanes.updated + ' (coordinator-reported)'); } catch { src('research/chatgpt/lanes.json', false, 'missing or invalid'); errors.push('lanes.json unreadable: lane state unknown'); }
 
+  // current state comes ONLY from research/chatgpt/current.json (research/workflow.md "Current-state fields"); no entry = unverified historical
+  let current = { entries: {}, updated: null };
+  try { current = parseCurrent(JSON.parse(readFileSync(join(ROOT, 'research/chatgpt/current.json'), 'utf8'))); src('research/chatgpt/current.json', true, `${Object.keys(current.entries).length} entries${current.updated ? ', updated ' + current.updated : ''} (coordinator-maintained)`); }
+  catch { src('research/chatgpt/current.json', false, 'missing or invalid: every request is shown as unverified historical'); errors.push('research/chatgpt/current.json is missing or unreadable: no current state is known, every row is unverified historical'); }
+
   const parsed = parseRequests(reqMd);
   errors.push(...parsed.errors);
   const decisions = parseDecisions(decMd);
-  const ctx = { has, isOnMain, isLive, queue, liveKnown, lanes: lanes.lanes };
+  const ctx = { has, isOnMain, isLive, liveKnown, now: Date.now() };
+  const used = new Set();
   const requests = parsed.requests.map(r => {
-    const c = classify(r, ctx);
+    const entryKey = current.entries[r.key] ? r.key : (r.key === r.id ? r.id : null);
+    const entry = entryKey ? current.entries[entryKey] : undefined;
+    if (entryKey && entry) used.add(entryKey);
+    const c = classifyCurrent(r, entry, ctx);
     const dec = decisions.filter(d => new RegExp('\\b' + r.id + '\\b').test(d.words + ' ' + d.scope + ' ' + d.source));
+    const hint = ledgerHint(r);
     return {
-      key: r.key, id: r.id, asked: r.asked, ask: r.ask, area: null, stage: c.stage, actor: c.actor, bucket: c.bucket, nextAction: c.nextAction, lane: r.chat && r.chat !== '-' ? r.chat : '',
-      lastUpdate: null, sha: c.sha ? c.sha.slice(0, 8) : '', where: c.where, why: c.why, flags: c.flags, discrepancies: c.discrepancies,
-      evidence: evidenceLinks([r.ask, r.shaCol, r.merged, r.liveCol, r.next].join(' '), c.shas),
-      detail: { section: r.section, shape: r.shape, line: r.line, shaCol: r.shaCol, merged: r.merged, liveCol: r.liveCol, next: r.next, decisionHistory: dec.map(d => `${d.date}: ${d.words} (${d.status})`) },
+      key: r.key, id: r.id, asked: r.asked, ask: r.ask, area: null, stage: c.stage, actor: c.actor, state: c.state, bucket: c.bucket, blocker: c.blocker, decision: c.decision,
+      nextAction: c.nextAction, lane: entry?.lane || '', lastUpdate: c.verified, flags: c.flags, discrepancies: c.discrepancies, hasEntry: c.hasEntry,
+      evidence: evidenceLinks([r.ask, r.shaCol, r.merged, r.liveCol, ...c.entryEvidence].join(' '), c.shas),
+      entryEvidence: c.entryEvidence, ledgerHint: hint,
+      detail: { section: r.section, shape: r.shape, line: r.line, historicalLane: r.chat, shaCol: r.shaCol, merged: r.merged, liveCol: r.liveCol, historicalNotes: r.next, decisionHistory: dec.map(d => `${d.date}: ${d.words} (${d.status})`) },
     };
   });
   const counts = {}; for (const r of requests) counts[r.bucket] = (counts[r.bucket] || 0) + 1;
   const stages = {}; for (const r of requests) stages[r.stage] = (stages[r.stage] || 0) + 1;
   const reconciliation = requests.filter(r => r.discrepancies.length).map(r => ({ id: r.key, notes: r.discrepancies }));
-  const decisionCards = buildDecisions(parsed.waiting, requests);
+  const dd = buildDecisions(requests, parsed.waiting, current.entries);
+  reconciliation.push(...dd.recon);
+  for (const k of Object.keys(current.entries)) if (!used.has(k) && !k.startsWith('W')) reconciliation.push({ id: k, notes: ['current.json has an entry for an id that is not in requests.md'] });
+  const decisionCards = dd.decisions;
   const laneRows = lanes.lanes.map(l => checkLane(l, ctx));
   for (const l of laneRows) if (l.discrepancies.length) reconciliation.push({ id: 'lane ' + l.id, notes: l.discrepancies });
   const snapshot = {
     generatedAt: new Date().toISOString(), elapsedMs: Date.now() - t0, offline,
     main: { sha: mainSha ? mainSha.slice(0, 8) : null, build: mainN }, live: live ? { build: live.n, sha: live.sha, date: live.date } : null,
     queue: { ready: ready.map(r => ({ ref: r.ref, sha: r.sha.slice(0, 8), date: r.date, subject: r.subject })), failedNotOnMain: failed.filter(f => has(f.sha) && !anc(f.sha, 'origin/main')).length, failedTotal: failed.length },
-    totals: { requests: requests.length, parsedRows: parsed.requests.length, waitingRows: parsed.waiting.length, decisionsLedgerRows: decisions.length },
-    counts, stages, bucketLabels: BUCKET_LABEL, sources, errors, repo: REPO,
+    totals: { requests: requests.length, withCurrentEntry: requests.filter(r => r.hasEntry).length, parsedRows: parsed.requests.length, waitingRows: parsed.waiting.length, decisionsLedgerRows: decisions.length },
+    counts, stages, bucketLabels: BUCKET_LABEL, bucketOrder: BUCKET_ORDER, sources, errors, repo: REPO,
     usage: { known: false, note: 'Actual usage totals are not collected by any existing public tool; shown as unknown (no custom telemetry in V1).' },
     decisions: decisionCards, lanes: { updated: lanes.updated, note: lanes.note || '', rows: laneRows }, reconciliation, requests,
   };
