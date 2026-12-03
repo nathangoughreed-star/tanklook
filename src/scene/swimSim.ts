@@ -6,7 +6,7 @@
 // step() allocates nothing: per-fish state lives in typed arrays, scratch values are locals.
 import { rng } from '../art/paint';
 import { ACT } from './swimTypes';
-import type { MakeSwimSim, SwimField, SwimPose, SwimSim, SwimmerSpec, V3 } from './swimTypes';
+import type { MakeSwimSim, SwimField, SwimOpts, SwimPose, SwimSim, SwimmerSpec, V3 } from './swimTypes';
 import { makeIsItem, pickHomes } from './swimHome';
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -14,8 +14,11 @@ const MAX_SUB = 1 / 30; // longest internal step (s): a long frame is split so n
 const PIV = 0.2; // slow-turn pivot, body lengths ahead of the centre (~0.3 TL behind the snout)
 const MOVE = 0, REST = 1, HOP = 2; // modes: swim, hover/graze, bottom-dweller hop
 
-export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, seed: number): SwimSim => {
+export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, seed: number, opts?: SwimOpts): SwimSim => {
   const n = fish.length, R = rng(seed ^ 0x5bd1e995);
+  // BH4 flagged pilot (off unless behavior/mixSim.ts passes a controller): pf = fish whose turns are short curvature pulses, labF = held in the lab tank, kickNow = a burst began this step
+  const pc = opts?.pulse ?? null, pf = new Uint8Array(n), labF = new Uint8Array(n), kickNow = new Uint8Array(n), pmv: [number, number] = [0, 0], labTgt = new Float64Array(n).fill(NaN);
+  if (pc) for (let i = 0; i < n; i++) pf[i] = pc.flag(fish[i].kind) ? 1 : 0;
   const F = () => new Float64Array(n);
   const px = F(), py = F(), pz = F(), hx = F(), hy = F(), hz = F(), spd = F();
   const dsx = F(), dsy = F(), dsz = F(), gmarg = F(), pace = F(), rad = F(), len = F(), cruise = F(), turn = F(), band0 = F(), band1 = F(), marg = F();
@@ -589,7 +592,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       // burst-and-coast: when a pulse is due, a short burst starts and the heading is nudged by a few degrees (toward the goal / school, which `wish` already is)
       if (sRate[i] > 0 && mode[i] === MOVE && dst === 0 && subMode[i] === 0) {
         pulseT[i] -= dt;
-        if (pulseT[i] <= 0) { pulseP[i] = (0.7 + R() * 0.6) / sRate[i]; pulseT[i] = pulseP[i]; burstLeft[i] = Math.min(0.2, pulseP[i] * 0.3); jitA[i] = (R() - 0.5) * 2 * sTurn[i] * D2R; pv0[i] = 0; }
+        if (pulseT[i] <= 0) { pulseP[i] = (0.7 + R() * 0.6) / sRate[i]; pulseT[i] = pulseP[i]; burstLeft[i] = Math.min(0.2, pulseP[i] * 0.3); jitA[i] = (R() - 0.5) * 2 * sTurn[i] * D2R; pv0[i] = 0; kickNow[i] = 1; }
       }
       if (burstT[i] > 0) burstT[i] -= dt;
       else if (!isB && mode[i] === MOVE && (g < 0 || !tight[i]) && R() < dt / 70) burstT[i] = 0.8 + R() * 1.2;
@@ -752,6 +755,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       if (dot < -0.95) { const sd = g >= 0 ? gSide[g] : side[i]; dx += -hz[i] * sd * 0.7; dz += hx[i] * sd * 0.7; dm = Math.sqrt(dx * dx + dy * dy + dz * dz); dx /= dm; dy /= dm; dz /= dm; }
 
       // ---- turn (limited rate, quicker when something is close)
+      if (labTgt[i] === labTgt[i]) { dx = Math.cos(labTgt[i]); dy = 0; dz = -Math.sin(labTgt[i]); } // BH4 lab baseline: the OLD rigid turn toward a prescribed heading
       const cd = clamp(hx[i] * dx + hy[i] * dy + hz[i] * dz, -1, 1), ang = Math.acos(cd);
       const pulsing = sRate[i] > 0 && mode[i] === MOVE && dst === 0 && subMode[i] === 0;
       // turning takes way on (Nathan 2026-11-25: "they yaw and pitch effortlessly about their centroid ... in place"): a fish
@@ -761,10 +765,22 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       // burst-and-coast swimmers under way (FB2: they turn in their bursts) and the home-keeping habit species (FB3: belly to the rock, held spot) keep their tuned rates; a burst swimmer hovering does not
       const free = (sRate[i] > 0 && mode[i] === MOVE && dst === 0 && subMode[i] !== 2) || ((ovOn || hb[i] > 0) && !held);
       const way = free ? 1 : clamp(way0 + (bedRest ? 0 : 0.75 * K) + 0.75 * spd[i] / (L * 0.6), way0, 1);
-      const maxStep = turn[i] * (1 + 0.5 * K) * dt * (isB ? 1.3 : 1) * (pulsing ? (burstLeft[i] > 0 ? 1.6 : 0.5) : 1) * way;
+      let maxStep = turn[i] * (1 + 0.5 * K) * dt * (isB ? 1.3 : 1) * (pulsing ? (burstLeft[i] > 0 ? 1.6 : 0.5) : 1) * way;
       const yawBefore = Math.atan2(-hz[i], hx[i]), ohx = hx[i], ohy = hy[i], ohz = hz[i];
+      // BH4 flagged pilot: a burst-and-coast fish turns in its kick, as one short body-bend pulse (behavior/pulseTurn.ts), not by slewing a rigid body at a fixed rate while it glides.
+      // Near something (K) the old fast turn-away stays, so collision legality is unchanged. Between kicks only a slow correction (12 deg/s) is allowed.
+      let pulHead = false;
+      if (pf[i] === 1 && pc !== null) {
+        if (pc.active(i)) { pc.step(i, dt); pulHead = true; }
+        else if (labF[i] === 0 && free && pulsing && K < 0.3 && !ovOn) {
+          if (kickNow[i] === 1) { let df = Math.atan2(-dz, dx) - yawBefore; if (df > Math.PI) df -= 2 * Math.PI; else if (df < -Math.PI) df += 2 * Math.PI; if (Math.abs(df) > 0.105) { pc.start(i, clamp(df * R2D, -115, 115), yawBefore, spd[i] / L); pulHead = pc.active(i); } }
+          if (!pulHead) maxStep = Math.min(maxStep, 12 * D2R * dt);
+        } else if (labF[i] === 1) maxStep = 0; // lab: the bare bench holds the heading whatever the probes say
+        kickNow[i] = 0;
+      }
       let nx: number, ny: number, nz: number;
-      if (ang <= maxStep) { nx = dx; ny = dy; nz = dz; }
+      if (pulHead) { const yy = pc!.yaw(i), hh = Math.sqrt(Math.max(0, 1 - hy[i] * hy[i])); nx = Math.cos(yy) * hh; ny = hy[i]; nz = -Math.sin(yy) * hh; }
+      else if (ang <= maxStep) { nx = dx; ny = dy; nz = dz; }
       else { const t = maxStep / ang; nx = hx[i] * (1 - t) + dx * t; ny = hy[i] * (1 - t) + dy * t; nz = hz[i] * (1 - t) + dz * t; }
       if (isB) ny = 0;
       // pitch limit
@@ -828,7 +844,8 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       effS[i] += (effT - effS[i]) * Math.min(1, dt * 2);
 
       // ---- move
-      px[i] += hx[i] * spd[i] * dt; pz[i] += hz[i] * spd[i] * dt;
+      if (pf[i] === 1 && pc!.active(i)) { pc!.motion(i, pmv); const hh = Math.sqrt(Math.max(0, 1 - hy[i] * hy[i])); px[i] += pmv[0] * hh * spd[i] * dt; pz[i] += pmv[1] * hh * spd[i] * dt; } // BH4: the centre follows its own direction, which lags the head through the pulse
+      else { px[i] += hx[i] * spd[i] * dt; pz[i] += hz[i] * spd[i] * dt; }
       if (isB) {
         const ahx = px[i] + hx[i] * L * 0.6, ahz = pz[i] + hz[i] * L * 0.6;
         const fl = Math.max(field.floorAt(px[i], pz[i]), field.floorAt(ahx, ahz));
@@ -881,6 +898,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
         calmS[i] += (calmT - calmS[i]) * Math.min(1, dt * (pulsing2 ? 14 : 3));
         { const bT = restS[i] > 0 && isB && mode[i] === REST && dst === 0 && spd[i] < L * 0.05 ? 1 : 0; breathS[i] += (bT - breathS[i]) * Math.min(1, dt * 2); if (restS[i] > 0) P.breath = breathS[i]; }
         P.fan = fanS[i]; P.calm = calmS[i]; P.dig = sunk; P.beat = 1 + 0.7 * effS[i]; if (sRate[i] > 0) P.sub = mode[i] === MOVE ? subMode[i] : 2; }
+      if (pf[i] === 1) pc!.pose(i, P);
       if (fgS[i] && digK[i] <= 0.001) pt = -16 - 12 * Math.sin(T * 9 + ph2[i]) * Math.sin(T * 1.3 + ph1[i]) ** 2; // BR2: snout down, a quick dip every second or so
       if (hb[i] && hS[i] === 5) pt += -22 + 8 * Math.sin(T * 15 + ph1[i]); // FB3: pecking: the snout bobs at the surface
       pitchS[i] += (pt - pitchS[i]) * Math.min(1, dt * 4);
@@ -929,6 +947,13 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       return t >= 0 ? fish[t].id : -1;
     },
     startle(x: number, y: number, z: number, radius = 380) { startleAt(x, y, z, radius, -1); },
+    lab(id: number, o: { x?: number; z?: number; y?: number; yawDeg: number; speedBL: number; dphi?: number } | null) {
+      const i = idIndex.get(id); if (i === undefined || (pc !== null && pf[i] !== 1)) return false;
+      if (!o) { labF[i] = 0; labTgt[i] = NaN; return true; }
+      labF[i] = pc !== null ? 1 : 0; labTgt[i] = NaN; if (o.x !== undefined) px[i] = o.x; if (o.z !== undefined) pz[i] = o.z; if (o.y !== undefined) py[i] = o.y;
+      const y = o.yawDeg * D2R; hx[i] = Math.cos(y); hy[i] = 0; hz[i] = -Math.sin(y); dsx[i] = hx[i]; dsy[i] = 0; dsz[i] = hz[i]; spd[i] = o.speedBL * len[i];
+      mode[i] = MOVE; subMode[i] = 0; burstLeft[i] = 0.2; pulseP[i] = pulseT[i] = 0.5; pv0[i] = 0; if (o.dphi) { if (pc !== null) pc.start(i, o.dphi, y, o.speedBL); else labTgt[i] = y + o.dphi * D2R; } return true;
+    },
     setEvents(on: boolean) { eventsOn = on; if (!on) for (let i = 0; i < n; i++) if (chT[i] > 0) endChase(i); },
     step(dt: number) {
       if (!(dt > 0)) return;

@@ -14,7 +14,7 @@ await send('Page.navigate', { url: 'file:///' + SRC.split(String.fromCharCode(92
 const info = await ev(`(async () => { const v = document.querySelector('video'); v.pause(); await new Promise(r => v.readyState >= 2 ? r() : v.addEventListener('loadeddata', r, { once: true })); const b = v.getBoundingClientRect(); return { dur: v.duration, w: v.videoWidth, h: v.videoHeight, rect: [b.left, b.top, b.width, b.height] }; })()`);
 console.log(JSON.stringify(info));
 for (let i = 0; i < N; i++) {
-  const t = info.dur * (i + 0.5) / N; await ev(`(async () => { const v = document.querySelector('video'); v.currentTime = ${t}; await new Promise(r => v.addEventListener('seeked', r, { once: true })); return true; })()`); await sleep(200);
+  const t0 = Number(process.env.START ?? 0), t1 = Number(process.env.END ?? info.dur), t = t0 + (t1 - t0) * (i + 0.5) / N; await ev(`(async () => { const v = document.querySelector('video'); v.currentTime = ${t}; await new Promise(r => v.addEventListener('seeked', r, { once: true })); return true; })()`); await sleep(200);
   const q = await send('Page.captureScreenshot', { format: 'png', clip: { x: info.rect[0], y: info.rect[1], width: info.rect[2], height: info.rect[3], scale: 1 } }); writeFileSync(`${PRE}-${String(i).padStart(2, '0')}.png`, Buffer.from(q.result.data, 'base64'));
 }
 ch.kill(); ws.close(); process.exit(0);

@@ -47,3 +47,15 @@ Travelling Gaussian curvature bump (origin 0.49 BL, width 0.54 BL, 2.5 BL/s towa
 - Telemetry of the production sim at 2-5 ms: no sub-frame structure to resolve (its turns are rate-limited slews); the prototype is the thing sampled at 2 ms. The CSV has no raw midlines, so curvature propagation inside a turn is compared only via origin / width / wave speed.
 - There is no giant danio species in `species.json`; the zebra danio stands in (its sim is the same code).
 - Kribensis 992 deg/s and 0.69 BL step jump still untraced.
+
+## Part 3: flagged pulse-turn port (R279, 2026-12-03)
+Flag: `?pulse` (with `&bh`) or `window.__pulseTurn = true`; OFF by default. Scope: only the near-zero-travel rate-limited turn of flagged danio-type fish in `swimSim.ts` (K < 0.3, free, burst start, heading error > 6 deg); pivots, bottom fish and schooling unchanged. Pulse math in `src/behavior/pulseTurn.ts` (CSV fits from Howe and Astley 2020, see part 2).
+Lab (`?scene=loco1&bh&fish=danio[&pulse]`, `scripts/bh4-lab.mjs`, `bh4-lab-analyze.py`, `lab/lab-report.md`, `lab/lab-strip-*.png`): 40 deg turn at 2 BL/s: old rigid ~500 ms at 113-165 deg/s; pulse head 10-90 % in ~60 ms, peak head rate 615 deg/s (CSV median 598), path rate ratio 0.68 (CSV 0.61), peak slip 16 deg, speed continuous.
+Cost: bundle before first tank unchanged at 1243 / 1350 KB (code is in the lazy behavior chunk); no shader edits so GPU unchanged; tsc clean.
+NOT done / limits: rendered-frame strip against the reference video (headless software-GL screenshots mis-cropped; the strip is the drawn midline of the real rig), slow-motion video (no ffmpeg), ordinary free-wander flag on/off A/B, multi-pulse, Gaussian fit. Kribensis 992 deg/s spike is a separate item.
+
+### Part 3b: review package (2026-12-03)
+Files in `research/behavior/loco/lab/`: `strip3-d40.png` (reference video frames / current rigid / pulse candidate, rendered in the rig, 40 deg right turn at 2 BL/s, one frame per 16 ms), `video-d40-normal.webm` (real time) and `video-d40-slow.webm` (0.2x), `wander.json` (120 s free wander, same seed, flag off vs on). Scripts: `bh4-render.mjs` (frames), `bh4-strip3.py`, `bh4-video.mjs`, `bh4-wander.mjs`.
+Visual review: candidate head swings into the turn within ~32 ms, body forms a C-bend that holds ~110 ms and releases, like the reference; current turn is a slow rigid rotation with the tail trailing. Defects seen: the C-bend is shallower than the real fish's (peak mean curvature is fitted, not the data's peakier core); the reference's tail whip is stronger.
+Free wander (120 s, 1 fish): turn episodes median 1400 ms -> 150 ms, median peak head rate 168 -> 314 deg/s (p90 999), 26 -> 68 episodes (many small turns, median 20 deg), mean speed 1.15 -> 1.04 BL/s, p90 episode still 390 ms (the old turn near walls, K >= 0.3), sim step 30 -> 33 us.
+Not validated: the -80 deg left-turn render came out inconsistent (frames did not show a clean 80 deg swing), so only the 40 deg case is in the package; left/right and other headings are covered numerically in `lab-report.md` (-40, 80, -120 and a 0.5 BL/s case).
