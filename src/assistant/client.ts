@@ -13,6 +13,11 @@ export type StepResponse = { turnId: string; content: Block[]; stopReason: strin
 export type Post = (body: { turnId?: string; messages: Message[] }) => Promise<StepResponse>;
 
 export const MAX_CALLS = 3;
+/** The model can never confirm for the person: its own `confirm` flags are stripped, and a held batch runs only after the person's next message says yes. */
+export interface PendingConfirm { revision: number; actions: unknown[] }
+export const isYes = (t: string) => /^\s*(yes|yep|yeah|yup|sure|ok(ay)?|go ahead|do it|confirm(ed)?|please do|replace it)\b/i.test(t);
+const noConfirm = (a: unknown) => { if (a && typeof a === 'object') { const { confirm: _c, ...rest } = a as Record<string, unknown>; return rest; } return a; };
+const withConfirm = (a: unknown) => { const r = a as { type?: string }; return r?.type === 'set_tank_preset' || r?.type === 'generate_aquarium' ? { ...(a as object), confirm: true } : a; };
 const SEARCH_KINDS: SearchKind[] = ['tank_preset', 'stand', 'style'];
 
 /** What a turn did, for the panel and for the evaluation record. */
@@ -25,6 +30,8 @@ export interface TurnRecord {
   calls: { usage: StepUsage; blocks: Block[] }[];
   searches: { input: unknown; hits: number }[];
   proposed?: unknown; result?: CommandResult;
+  /** set when the executor asked for confirmation: the next "yes" from the person runs exactly this, against the same revision */
+  pending?: PendingConfirm;
   error?: string;
 }
 
@@ -43,10 +50,15 @@ export function summarize(r: CommandResult): string {
 }
 
 /** One user request. `post` is the transport (the local server in the app, a fixture in tests). Never throws. */
-export async function runTurn(store: Store, prompt: string, post: Post, opts: { history?: Message[]; openMenu?: OpenMenu } = {}): Promise<TurnRecord> {
+export async function runTurn(store: Store, prompt: string, post: Post, opts: { history?: Message[]; openMenu?: OpenMenu; pending?: PendingConfirm } = {}): Promise<TurnRecord> {
   const before = tankContext(store);
   const rec: TurnRecord = { prompt, reply: '', outcome: 'error', contextBefore: before, contextAfter: before, calls: [], searches: [] };
   const finish = (patch: Partial<TurnRecord>): TurnRecord => { Object.assign(rec, patch); rec.contextAfter = tankContext(store); return rec; };
+  if (opts.pending && isYes(prompt)) {   // the person said yes to the held batch: no model call, same revision, so a change made meanwhile makes it stale
+    const batch = { schemaVersion: 1, expectedRevision: opts.pending.revision, requestId: `confirm-${store.rev}-${Date.now().toString(36)}`, actions: opts.pending.actions.map(withConfirm) };
+    const result = runCommands(store, batch, opts.openMenu);
+    return finish({ outcome: result.status === 'applied' ? 'applied' : 'rejected', proposed: batch, result, reply: summarize(result) });
+  }
   const messages: Message[] = [...(opts.history ?? []), { role: 'user', content: `Current design: ${JSON.stringify(before)}\n\nRequest: ${prompt}` }];
   let turnId: string | undefined;
   try {
@@ -60,11 +72,11 @@ export async function runTurn(store: Store, prompt: string, post: Post, opts: { 
       if (!uses.length) return finish({ outcome: 'no_action', reply: text || 'I did not find anything to change.' });
       const apply = uses.find(b => b.name === 'apply_actions');
       if (apply) {   // the only write path: parse, then the executor decides
-        const batch = { schemaVersion: 1, expectedRevision: before.revision, requestId: `${turnId}-${apply.id ?? 'a'}`.replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 64), actions: (apply.input as { actions?: unknown })?.actions };
+        const batch = { schemaVersion: 1, expectedRevision: before.revision, requestId: `${turnId}-${apply.id ?? 'a'}`.replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 64), actions: ((apply.input as { actions?: unknown })?.actions as unknown[] | undefined)?.map?.(noConfirm) };
         const parsed = parseBatch(batch);
         if (!parsed.ok) return finish({ outcome: 'rejected', proposed: batch, reply: `I could not turn that into a valid change (${parsed.error}). Nothing was changed.` });
         const result = runCommands(store, batch, opts.openMenu);
-        return finish({ outcome: result.status === 'applied' ? 'applied' : 'rejected', proposed: batch, result, reply: summarize(result) });
+        return finish({ outcome: result.status === 'applied' ? 'applied' : 'rejected', proposed: batch, result, reply: summarize(result), ...(result.reason === 'needs_confirmation' ? { pending: { revision: before.revision, actions: batch.actions as unknown[] } } : {}) });
       }
       const results: Block[] = uses.map(b => {
         const i = (b.input ?? {}) as { kind?: SearchKind; query?: string; limit?: number };

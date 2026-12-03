@@ -14,6 +14,8 @@ import { createBudget } from '../tools/assistant/budget.mjs';
 // @ts-expect-error plain .mjs tooling
 import { createHandler } from '../tools/assistant/handler.mjs';
 // @ts-expect-error plain .mjs tooling
+import { firstJson, transcript } from '../tools/assistant/provider-cli.mjs';
+// @ts-expect-error plain .mjs tooling
 import { ProviderError } from '../tools/assistant/provider.mjs';
 
 // @ts-expect-error node only (no node types in this project)
@@ -31,6 +33,22 @@ describe('AI1 config fails closed', () => {
     for (const bad of [{ ASSISTANT_ENABLED: '' }, { ANTHROPIC_API_KEY: '' }, { ASSISTANT_OWNER_TOKEN: 'short' }, { ASSISTANT_MODEL: 'some-other-model' }, { ASSISTANT_MONTHLY_CAP_USD: '50' }, { ASSISTANT_PORT: 'x' }])
       expect(() => cfg(bad as unknown as Record<string, string>)).toThrow();
     expect(cfg().model).toBe('claude-haiku-5-5');
+  });
+});
+
+describe('AI1 claude-code provider (plan usage)', () => {
+  it('needs no API key but still needs the owner token; unknown provider or model is refused', () => {
+    const base = { ASSISTANT_ENABLED: '1', ASSISTANT_OWNER_TOKEN: 't'.repeat(30), ASSISTANT_PROVIDER: 'claude-code' };
+    expect(loadConfig(base)).toMatchObject({ provider: 'claude-code', model: 'haiku', apiKey: '' });
+    expect(() => loadConfig({ ...base, ASSISTANT_OWNER_TOKEN: '' })).toThrow();
+    expect(() => loadConfig({ ...base, ASSISTANT_MODEL: 'opus' })).toThrow();
+    expect(() => loadConfig({ ...base, ASSISTANT_PROVIDER: 'other' })).toThrow();
+  });
+  it('extracts the JSON reply from surrounding text and builds a plain transcript', () => {
+    expect(firstJson('sure! {"text":"a } b","calls":[{"name":"x","input":{"q":"}"}}]} done')).toEqual({ text: 'a } b', calls: [{ name: 'x', input: { q: '}' } }] });
+    expect(firstJson('no json')).toBeNull(); expect(firstJson('{broken')).toBeNull();
+    expect(transcript([{ role: 'user', content: 'hi' }, { role: 'assistant', content: [{ type: 'tool_use', name: 'search_catalog', input: { kind: 'stand' } }] }, { role: 'user', content: [{ type: 'tool_result', content: '{"hits":[]}' }] }]))
+      .toBe(["USER: hi", "ASSISTANT CALLED search_catalog {\"kind\":\"stand\"}", "TOOL RESULT: {\"hits\":[]}"].join('\n\n'));
   });
 });
 
@@ -172,13 +190,25 @@ describe('AI1 client turn loop (scripted model)', () => {
     await runTurn(s, 'planted breeder', post(tankThenStand));
     const keep = s.tank.items[0]; s.update(sc => { lockObject(sc.tanks[0], keep.uid!); }, { history: false });
     const t = await runTurn(s, 'redraw the plants', post(() => [tool('apply_actions', { actions: [{ type: 'generate_aquarium', style: 'dutch', confirm: true }] })]));
-    expect(['applied', 'rejected']).toContain(t.outcome);
+    expect(t.result?.reason).toBe('needs_confirmation'); expect(t.pending).toBeTruthy();   // the model's own confirm:true was stripped
+    const y = await runTurn(s, 'yes, go ahead', post(() => []), { pending: t.pending });
+    expect(['applied', 'rejected']).toContain(y.outcome);
     expect(s.tank.items.some(i => i.uid === keep.uid && i.x === keep.x && i.depth === keep.depth)).toBe(true);   // either refused, or the locked piece is exactly where it was
   });
   it('replacing an established design needs confirmation; the model cannot self-confirm without the executor accepting it', async () => {
     const s = new Store(freshScene()); await runTurn(s, 'planted breeder', post(tankThenStand)); const before = design(s);
     const t = await runTurn(s, 'replace everything', post(() => [tool('apply_actions', { actions: [{ type: 'generate_aquarium', style: 'jungle' }] })]));
     expect(t.result?.reason).toBe('needs_confirmation'); expect(design(s)).toBe(before);
+  });
+  it('only the person can confirm: a yes runs the held batch once; a change in between makes it stale; a non-yes does nothing', async () => {
+    const s = new Store(freshScene()); await runTurn(s, 'planted breeder', post(tankThenStand));
+    const t = await runTurn(s, 'replace everything', post(() => [tool('apply_actions', { actions: [{ type: 'generate_aquarium', style: 'jungle', confirm: true }] })]));
+    expect(t.pending).toBeTruthy(); const before = design(s);
+    const no = await runTurn(s, 'hmm what about a dutch one', post(() => [{ type: 'text', text: 'ok' }]), { pending: t.pending }); expect(design(s)).toBe(before); expect(no.outcome).toBe('no_action');
+    s.edit(x => { x.substrate.show = !x.substrate.show; }); const manual = design(s);
+    const stale = await runTurn(s, 'yes', post(() => []), { pending: t.pending }); expect(stale.result?.reason).toBe('stale_revision'); expect(design(s)).toBe(manual);
+    const t2 = await runTurn(s, 'replace everything', post(() => [tool('apply_actions', { actions: [{ type: 'generate_aquarium', style: 'jungle' }] })]));
+    const ok = await runTurn(s, 'Yes, go ahead.', post(() => []), { pending: t2.pending }); expect(ok.outcome).toBe('applied'); expect(s.tank.layout.id).toBe('jungle');
   });
   it('a server error reads as unavailable and manual editing is untouched', async () => {
     const s = new Store(freshScene()), before = design(s);

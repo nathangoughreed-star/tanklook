@@ -1,18 +1,21 @@
 // AI1 phase 2: server configuration, read ONLY from the process environment (never from a file in the repo, never from the client).
 // Everything here fails closed: a missing or malformed value makes loadConfig throw, and the server then refuses to start / answers 503.
 export const MODEL_ALLOWLIST = ['claude-haiku-5-5'];
+export const CLI_MODEL_ALLOWLIST = ['haiku'];   // provider 'claude-code': the owner's Claude Code CLI (plan usage), see provider-cli.mjs
 const num = (v, d, lo, hi) => { if (v === undefined || v === '') return d; const n = Number(v); if (!Number.isFinite(n) || n < lo || n > hi) throw new Error('bad numeric setting'); return n; };
 
 export function loadConfig(env = process.env) {
   if (env.ASSISTANT_ENABLED !== '1') throw new Error('disabled: set ASSISTANT_ENABLED=1');
+  const provider = env.ASSISTANT_PROVIDER ?? 'anthropic';
+  if (provider !== 'anthropic' && provider !== 'claude-code') throw new Error('unknown provider');
   const apiKey = env.ANTHROPIC_API_KEY ?? '';
-  if (apiKey.length < 20) throw new Error('ANTHROPIC_API_KEY is not set');
+  if (provider === 'anthropic' && apiKey.length < 20) throw new Error('ANTHROPIC_API_KEY is not set');
   const ownerToken = env.ASSISTANT_OWNER_TOKEN ?? '';
   if (ownerToken.length < 24) throw new Error('ASSISTANT_OWNER_TOKEN must be at least 24 characters');
-  const model = env.ASSISTANT_MODEL ?? 'claude-haiku-5-5';
-  if (!MODEL_ALLOWLIST.includes(model)) throw new Error('model is not on the allowlist');
+  const model = env.ASSISTANT_MODEL ?? (provider === 'claude-code' ? 'haiku' : 'claude-haiku-5-5');
+  if (!(provider === 'claude-code' ? CLI_MODEL_ALLOWLIST : MODEL_ALLOWLIST).includes(model)) throw new Error('model is not on the allowlist');
   return {
-    apiKey, ownerToken, model,
+    provider, apiKey: provider === 'anthropic' ? apiKey : '', ownerToken, model,
     port: num(env.ASSISTANT_PORT, 8787, 1024, 65535),
     // USD per million tokens. Defaults are a conservative guess for a Haiku-class model: VERIFY against Anthropic's pricing page and set the two variables.
     priceInPerMTok: num(env.ASSISTANT_PRICE_IN, 1, 0.01, 1000),
