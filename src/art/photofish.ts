@@ -16,7 +16,9 @@ const load = (f: string, v?: string) => new Promise<HTMLCanvasElement>((res, rej
   im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d')!.drawImage(im, 0, 0); res(c); };
   im.onerror = () => rej(new Error('photofish: ' + f + ' failed to load')); im.src = `${base}art/fish/${f}.webp${v ? '?v=' + v : ''}`;
 });
-const files = import.meta.glob('../data/fishart/*.anatomy.json', { eager: true, import: 'default' }) as Record<string, any>;
+// lazy: one dynamic import per anatomy file, so a scene fetches only the fish it draws (A3, R287); the all-model path (review, ?photoart) imports them all
+const files = import.meta.glob('../data/fishart/*.anatomy.json', { import: 'default' }) as Record<string, () => Promise<any>>;
+const keyOf = (id: string) => `../data/fishart/${id}.anatomy.json`;
 
 /**
  * Per-station factor from the sheet's drawn top-view half-widths to the 3D body's (render.photo thickx = real max width / drawn max).
@@ -59,15 +61,14 @@ const EYE_IRIS = 1.1 / 1.35;
  */
 /** One load per art, however many callers ask (lane FD: a scene's fish first, the rest on idle, a fish added later). */
 const inflight = new Map<string, Promise<boolean>>();
-export async function loadPhotoFish(only?: ReadonlySet<string>): Promise<Set<string>> {
- const done = new Set<string>();
- await Promise.all(Object.values(files).map(async J => {
-  const R = J.anatomy?.render?.photo;
-  if (!R || (only && !only.has(R.art))) return;
-  const id: string = R.art;
+type Loaders = Record<string, () => Promise<any>>;
+/** The art's one job: anatomy import, then images and model plan. getJ runs inside the job so concurrent callers share the whole thing. */
+function start(id: string, getJ: () => Promise<any>): Promise<boolean> {
   let job = inflight.get(id);
   if (!job) { job = (async () => {
   try {
+    const J = await getJ(), R = J?.anatomy?.render?.photo;
+    if (!R || R.art !== id) throw new Error('photofish: anatomy file for ' + id + ' has no matching render.photo');
     const v = R.ver as string | undefined;
     const [card, top, front, fin, op, finop, belly] = await Promise.all([load(id, v), load(id + '-top', v), load(id + '-front', v), R.finImg ? load(id + '-fin', v) : Promise.resolve(null),
       R.opacity ? load(id + '-op', v) : Promise.resolve(null), R.opacity ? load(id + '-finop', v) : Promise.resolve(null), R.bellyImg ? load(id + '-belly', v) : Promise.resolve(null)]);   // fin opacity maps (method row 61)
@@ -157,7 +158,19 @@ export async function loadPhotoFish(only?: ReadonlySet<string>): Promise<Set<str
     return true;
   } catch (e) { console.warn(e); inflight.delete(id); return false; }
   })(); inflight.set(id, job); }
-  if (await job) done.add(id);
+  return job;
+}
+export async function loadPhotoFish(only?: ReadonlySet<string>, loaders: Loaders = files): Promise<Set<string>> {
+ const done = new Set<string>();
+ if (only) await Promise.all([...only].map(async id => {
+  const l = loaders[keyOf(id)];
+  if (!l) { console.warn('photofish: no anatomy file for ' + id); return; }
+  if (await start(id, l)) done.add(id);
+ }));
+ else await Promise.all(Object.values(loaders).map(async l => {
+  let J: any; try { J = await l(); } catch (e) { console.warn(e); return; }
+  const R = J?.anatomy?.render?.photo;
+  if (R && await start(R.art, () => Promise.resolve(J))) done.add(R.art);
  }));
  return done;
 }
