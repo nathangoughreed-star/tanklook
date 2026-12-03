@@ -9,11 +9,17 @@ export const MENU_SECTIONS = ['tank', 'scape', 'plants', 'animals', 'equipment',
 export type MenuSection = typeof MENU_SECTIONS[number];
 export const TANK_GROUPS = ['model', 'sits', 'lid', 'bg', 'water'] as const;
 
+/** Freshwater styles the assistant may ask for (LAYOUT_IDS, src/scene/validate.ts). */
+export const GEN_STYLES = ['planted', 'dutch', 'nature', 'jungle', 'iwagumi', 'driftwood', 'stones', 'blackwater'] as const;
+export type GenStyle = typeof GEN_STYLES[number];
+
 export type Action =
   /** presetId = a TankModel id from src/data/tanks.json (e.g. "g40b"). confirm = the person agreed to the refit of a design that already has animals or pieces. */
   | { type: 'set_tank_preset'; presetId: string; confirm?: boolean }
   /** standId = a StandProduct id (src/data/gear/stands.json), or "none" for the floor. */
   | { type: 'set_stand'; standId: string }
+  /** Redraw the starter set in a freshwater style (plants, hardscape) with the existing generator; the person's own animals stay. scope 'plants' keeps the hardscape. confirm as above. */
+  | { type: 'generate_aquarium'; style: GenStyle; scope?: 'all' | 'plants'; confirm?: boolean }
   | { type: 'open_menu'; section: MenuSection; group?: string };
 export interface CommandBatch { schemaVersion: 1; expectedRevision: number; requestId?: string; actions: Action[] }
 
@@ -47,6 +53,12 @@ export function parseBatch(input: unknown): Parsed {
         if (!only(a, ['type', 'standId'])) return { ok: false, error: `${at}: unknown field` };
         if (typeof a.standId !== 'string' || !ID.test(a.standId)) return { ok: false, error: `${at}: bad standId` };
         actions.push({ type: 'set_stand', standId: a.standId }); break;
+      case 'generate_aquarium':
+        if (!only(a, ['type', 'style', 'scope', 'confirm'])) return { ok: false, error: `${at}: unknown field` };
+        if (!(GEN_STYLES as readonly unknown[]).includes(a.style)) return { ok: false, error: `${at}: style not allowed` };
+        if (a.scope !== undefined && a.scope !== 'all' && a.scope !== 'plants') return { ok: false, error: `${at}: bad scope` };
+        if (a.confirm !== undefined && typeof a.confirm !== 'boolean') return { ok: false, error: `${at}: confirm must be true or false` };
+        actions.push({ type: 'generate_aquarium', style: a.style as GenStyle, ...(a.scope ? { scope: a.scope } : {}), ...(a.confirm !== undefined ? { confirm: a.confirm } : {}) }); break;
       case 'open_menu': {
         if (!only(a, ['type', 'section', 'group'])) return { ok: false, error: `${at}: unknown field` };
         if (!(MENU_SECTIONS as readonly unknown[]).includes(a.section)) return { ok: false, error: `${at}: menu not allowed` };
