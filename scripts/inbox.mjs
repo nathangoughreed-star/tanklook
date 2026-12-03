@@ -1,4 +1,7 @@
-// GitHub inbox: open issues of the public repo, flagged when no R-row in research/requests.md carries gh#N.
+// GitHub inbox: open issues of the public repo (flagged when no R-row in research/requests.md carries gh#N), the designated
+// review PR (title '[ChatGPT review]'), and the latest comments on every listed item with full timestamp, id, link and excerpt.
+// A comment is 'new' unless its id appears in research/requests.md (the coordinator records acknowledged ids in the R-row).
+// Read-only: no scheduler, no wake, no credentials, never starts work.
 //   node scripts/inbox.mjs        (no auth; tolerates rate limits and being offline: says so and exits 0)
 // Convention: the R-row's Ask column contains `gh#N`. See research/workflow.md.
 import { readFileSync } from 'node:fs';
@@ -18,7 +21,22 @@ if (!res.ok) {
   console.log(`inbox: GitHub API ${res.status}${res.status === 403 || res.status === 429 ? ' (rate limited' + (reset ? ', resets ' + new Date(reset * 1000).toISOString() : '') + ')' : ''}; no result`);
   process.exit(0);
 }
-const issues = (await res.json()).filter(i => !i.pull_request);
-const unmapped = issues.filter(i => !mapped.has(i.number));
-console.log(`inbox: ${issues.length} open issue(s), ${unmapped.length} with no R-number`);
-for (const i of issues) console.log(`  gh#${i.number} ${mapped.has(i.number) ? mapped.get(i.number) : 'NO R-NUMBER'}  ${i.title.slice(0, 80)}  (${i.user.login}, updated ${i.updated_at.slice(0, 10)})`);
+const all = await res.json();
+const items = all.filter(i => !i.pull_request || /^\[ChatGPT review\]$/.test(i.title));
+const issues = items.filter(i => !i.pull_request);
+const unmapped = items.filter(i => !mapped.has(i.number));
+const reqText = readFileSync('research/requests.md', 'utf8');
+console.log(`inbox: ${issues.length} open issue(s), ${items.length - issues.length} review PR(s), ${unmapped.length} with no R-number (showing up to 100 open items)`);
+const H = { 'User-Agent': 'tanklook-inbox', Accept: 'application/vnd.github+json' };
+for (const i of items) {
+  const kind = i.pull_request ? 'PR' : 'gh';
+  console.log(`  ${kind}#${i.number} ${mapped.has(i.number) ? mapped.get(i.number) : 'NO R-NUMBER'}  ${i.title.slice(0, 80)}  (${i.user.login}, updated ${i.updated_at})`);
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/issues/${i.number}/comments?per_page=100`, { headers: H });
+    if (!r.ok) { console.log(`      comments: API ${r.status}`); continue; }
+    const cs = await r.json();
+    const fresh = cs.filter(c => !reqText.includes(String(c.id)));
+    console.log(`      comments: ${cs.length}, new (id not in requests.md): ${fresh.length}${cs.length >= 100 ? ' (first 100 only)' : ''}`);
+    for (const c of fresh.slice(-3)) console.log(`      NEW ${c.created_at} id ${c.id} ${c.user.login}${c.performed_via_github_app ? ' via ' + c.performed_via_github_app.slug : ''}: ${c.body.replace(/\s+/g, ' ').slice(0, 160)}  ${c.html_url}`);
+  } catch (e) { console.log('      comments: unreachable (' + e.message + ')'); }
+}
