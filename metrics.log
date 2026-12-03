@@ -1,3 +1,4 @@
 2026-12-02T19:34:23Z run=46947369117 result=red-5 entries=5 wall_s=427
 2026-12-02T20:29:09Z run=46962155421 result=red-2 entries=2 wall_s=467
 2026-12-03T12:49:59Z run=47109167414 result=green entries=1 landed=5017d42e wall_s=88 oldest_entry_age_s=0 attempts=0
+2026-12-03T12:57:55Z run=47109505368 result=red-1 entries=1 wall_s=403
