@@ -190,3 +190,10 @@ The reverted branch carries the old `queue.yml`, so the old per-entry pipeline p
 file it carries). It restores the old `queue.yml` triggers and turns off the light lane (its push/schedule triggers go with phase B).
 Emergency, if the train is misbehaving and nothing can land: Nathan can disable "Merge queue" and "Merge queue (light lane)" under
 GitHub Actions, then push the reverted queue.yml to a `ready/` branch. `train/state` and `train/cand-*` branches can be left alone.
+
+## 9. Phase B activation log (2026-12-02/03)
+
+- Phase B commit: `158be8df47f35725ed9ad0dbbf924d5070220f4d`. Revert: `git revert --no-edit 158be8df47f35725ed9ad0dbbf924d5070220f4d && bash scripts/queue.sh` (emergency: disable the two queue workflows in Actions).
+- Until B is on main, the train exists only on ready branches that carry the new queue.yml. Its continuation (`gh workflow run queue.yml`) dispatches main's OLD workflow, and its migration step cancels old `Merge queue` runs: both are why old runs show `cancelled` and why the train does not keep going by itself. Fix = B on main.
+- First two train batches (runs 46947369117: 5 entries red, 427 s; 46962155421: 2 entries red, 467 s) both failed on shard 4 only; fail-fast cancelled the rest. Shard 4 (87 files, size-estimated manifest) passes locally with 0 failures / 0 retries, so the CI red is Linux- or load-specific; annotations from the B2 reporter (failed tests named as annotations) will name it.
+- Both red batches contained B (class ci) plus jovial-borg-2329372c (code). Bisect queue now holds B alone first (ci class: build + smoke only, no shards).
