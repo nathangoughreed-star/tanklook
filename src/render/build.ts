@@ -28,7 +28,7 @@ import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
 import { FX } from './fx';
 import { roomContact } from './roomLight';
-import { glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
+import { gapShade, glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
 import { snailAspect } from '../art/snails';
 import { fishTL, getSpecies, leafUp, needsWater, speciesOf, type Species } from '../data/species';
 import { finRange } from '../art/fishgen';
@@ -1251,7 +1251,7 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   };
   // coarse grounds in 3D (render/grains.ts): the painted surface darkened to the shadowed gaps between the grains
   const gd = gl && !(sub.type === 'custom' && sub.custom.grains.length > 1); // a blend darkens only its stones' patches (blendGrains)
-  mk(top, gd ? 0x4d4d4d : 0xffffff, topCol, topNrm, topWet); mk(side, gd ? 0x4d4d4d : 0xffffff, sideCol, undefined, undefined, undefined, sideMk.length ? sideMk : undefined); // the skirt a touch darker so the layer reads through the glass
+  mk(top, gd ? gapShade() : 0xffffff, topCol, topNrm, topWet); mk(side, gd ? gapShade() : 0xffffff, sideCol, undefined, undefined, undefined, sideMk.length ? sideMk : undefined); // the skirt a touch darker so the layer reads through the glass
   mk(leca, 0xb4b4b4, lecaCol, undefined, undefined, lecaTexture()); mk(mesh, 0x3a3d38, meshCol, undefined, undefined, meshTexture());
   // the bottom of the ground, seen through the bottom pane from under a tank with no stand (Nathan 2026-10-20: a plain
   // sand-coloured sheet showed there); a layered ground's bottom is its clay balls
