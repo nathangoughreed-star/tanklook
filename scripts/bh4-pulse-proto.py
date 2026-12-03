@@ -37,7 +37,7 @@ def pulse(dphi, dt=0.002, tau=0.045, **kw):
     K = np.where(t < 0, 0, np.where(t < tp, 0.5 - 0.5 * np.cos(np.pi * np.clip(t / tp, 0, 1)), np.where(t < D, 0.5 + 0.5 * np.cos(np.pi * np.clip((t - tp) / (D - tp), 0, 1)), 0))) * kmax
     p = np.minimum(1.0, P['origin'] + P['wave'] * np.maximum(t, 0))
     kap = K[:, None] * np.exp(-(s[None, :] - p[:, None]) ** 2 / (2 * sig ** 2)) * sgn
-    th_rel = np.cumsum(kap, axis=1) * (s[1] - s[0])                       # tangent relative to the head, rad
+    th_rel = -np.cumsum(kap, axis=1) * (s[1] - s[0])                      # forward tangent relative to the HEAD, rad: the head leads the turn and the rear trails it (the video: head turned into the new direction while the tail still follows the old one), so it falls tailward. (Sign fixed 2026-12-03: the first version had the tail ahead of the head.)
     phi = np.radians(dphi) * ss((t - 0.15 * D) / Th)                       # head heading, rad (0 = initial direction, + = left)
     psi = np.zeros(n)
     for i in range(1, n): psi[i] = psi[i - 1] + (phi[i] - psi[i - 1]) * (1 - math.exp(-dt / tau))
