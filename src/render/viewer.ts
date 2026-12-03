@@ -715,7 +715,7 @@ export class Viewer {
     const sel = gearSel();
     for (const vp of this.vps) {
       const sc = vp.scene; if (!sc) continue;
-      for (const o of sc.children.filter(c => c.userData.gearSelBox)) { sc.remove(o); (o as THREE.LineSegments).geometry.dispose(); }
+      for (const o of sc.children.filter(c => c.userData.gearSelBox)) { sc.remove(o); const ls = o as THREE.LineSegments; ls.geometry.dispose(); (ls.material as THREE.Material).dispose(); }
       if (!sel || sel.vi !== vp.i || !this.store.isEditing(vp.i)) continue;
       const piece = sc.children.flatMap(o => (o.userData.gearPieces ?? []) as GearPiece[]).find(p => p.row === sel.row); if (!piece) continue;
       const box = (piece.core ?? piece.box).clone().expandByScalar(3), h = new THREE.Box3Helper(box, new THREE.Color(0xffc83d));
