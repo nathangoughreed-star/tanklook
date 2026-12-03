@@ -715,7 +715,7 @@ export class Viewer {
     const sel = gearSel();
     for (const vp of this.vps) {
       const sc = vp.scene; if (!sc) continue;
-      for (const o of sc.children.filter(c => c.userData.gearSelBox)) { sc.remove(o); (o as THREE.LineSegments).geometry.dispose(); }
+      for (const o of sc.children.filter(c => c.userData.gearSelBox)) { sc.remove(o); const ls = o as THREE.LineSegments; ls.geometry.dispose(); (ls.material as THREE.Material).dispose(); }
       if (!sel || sel.vi !== vp.i || !this.store.isEditing(vp.i)) continue;
       const piece = sc.children.flatMap(o => (o.userData.gearPieces ?? []) as GearPiece[]).find(p => p.row === sel.row); if (!piece) continue;
       const box = (piece.core ?? piece.box).clone().expandByScalar(3), h = new THREE.Box3Helper(box, new THREE.Color(0xffc83d));
@@ -776,6 +776,10 @@ export class Viewer {
 
   /** Opaque draw order: each material's place of first appearance in the scene being drawn (see the constructor). */
   private rank = new Map<THREE.Material, number>();
+  // setSize resets the canvas backing store even at the same logical size.
+  private drawSize = new THREE.Vector2();
+  private stageGap = new THREE.Color();
+  private stageGapReady = false;
   /** Per view: the key its meshes outside the fish and items were built from (`viewKey`), and its `lookKey`. */
   private built: { env: string; look: string }[] = [];
   /** false = every change rebuilds the whole scene, as before audit #52-53 (the fallback; dev checks compare the two). */
@@ -876,8 +880,11 @@ export class Viewer {
     BUB.uBubT.value = this.swayT / 1000; // the bubbles rise on the same clock (still when it stops)
     SWAY.uSway.value.set(this.swayT / 1000, this.sway && !this.exporting ? PLANT_SWAY_AMP : 0);
     const sc = this.store.scene, w = this.host.clientWidth, h = Math.max(60, this.host.clientHeight - this.reserve), r = this.renderer;
-    this.canvas.style.height = this.reserve ? h + 'px' : ''; this.host.style.setProperty('--reserve', this.reserve + 'px');
-    r.setSize(w, h, false);
+    const cssHeight = this.reserve ? h + 'px' : '', cssReserve = this.reserve + 'px';
+    if (this.canvas.style.height !== cssHeight) this.canvas.style.height = cssHeight;
+    if (this.host.style.getPropertyValue('--reserve') !== cssReserve) this.host.style.setProperty('--reserve', cssReserve);
+    const size = r.getSize(this.drawSize);
+    if (size.x !== w || size.y !== h) r.setSize(w, h, false);
     const active = this.active, hw = (w - GAP) / 2;
     if (active.length === 1) Object.assign(active[0], { x: 0, y: 0, w, h });
     else { Object.assign(active[0], { x: 0, y: 0, w: hw, h }); Object.assign(active[1], { x: hw + GAP, y: 0, w: hw, h }); }
@@ -913,7 +920,12 @@ export class Viewer {
     const camLock = sc.camLock && !this.pair, fovOf = (k: number) => (pe ? fovFor(pe.t, lensZoom(active[0].S.camera)) : camLock || active.length === 1 ? shared : fovFor(boxes[k].t, lensZoom(active[k].S.camera)));
     r.setScissorTest(true);
     r.setViewport(0, 0, w, h); r.setScissor(0, 0, w, h);
-    r.setClearColor(new THREE.Color(getComputedStyle(this.host).getPropertyValue('--stage-gap').trim() || '#eef0f3')); r.clear();
+    // Ordinary dirty draws (including theme changes) refresh the CSS value; animation-only draws reuse it.
+    if (!this.swayFrame || !this.stageGapReady) {
+      this.stageGap.set(getComputedStyle(this.host).getPropertyValue('--stage-gap').trim() || '#eef0f3');
+      this.stageGapReady = true;
+    }
+    r.setClearColor(this.stageGap); r.clear();
     // the lens SIZE comes from the straight-on view (above), but the image window is re-centred at every orbit angle
     // (Nathan 2026-10-08) on tank + stand; zooming in crops the room first
     // and keeps the tank itself whole while it fits (windowCentre)
@@ -971,7 +983,13 @@ export class Viewer {
       placeSlice(vp.scene!, vp.T, { ...S, tank: vp.T }, wattsOf({ ...S, tank: vp.T }) > 0); placeShells(vp.scene!, vp.T, S); OUTLINE.uPop.value = S.render.pop; OUTLINE.uVpH.value = vp.h; // placeSlice: the Light map layer at a set height
       // keep the cleared alpha (1): alpha-to-coverage fins would otherwise leave a translucent canvas, through which
       // the page shows on screen and a viewer's background (often white) in an exported PNG
-      this.rank.clear(); vp.scene!.traverse(o => { const m = (o as THREE.Mesh).material; if (m) for (const x of ([] as THREE.Material[]).concat(m)) if (!this.rank.has(x)) this.rank.set(x, this.rank.size); });
+      // Preserve first-appearance ordering, including temporary light-map and gear-selection meshes.
+      // Do not allocate an array for every single-material mesh.
+      this.rank.clear(); vp.scene!.traverse(o => {
+        const m = (o as THREE.Mesh).material;
+        if (Array.isArray(m)) { for (const x of m) if (!this.rank.has(x)) this.rank.set(x, this.rank.size); }
+        else if (m && !this.rank.has(m)) this.rank.set(m, this.rank.size);
+      });
       const cb = r.state.buffers.color, gl = r.getContext();
       cb.setMask(true); gl.colorMask(true, true, true, false); cb.setLocked(true);
       const culled = this.frostCull(vp);
