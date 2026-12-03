@@ -22,6 +22,9 @@ const ready = refs('ready'), failed = refs('failed');
 const failedOpen = failed.filter(f => !anc(f.sha, 'origin/main'));
 const branchOf = sha => [...ready.map(r => ['queued', r]), ...failed.map(r => ['failed', r])].find(([, r]) => r.sha.startsWith(sha.slice(0, 7)) || sha.startsWith(r.sha));
 
+let lanes = { updated: 'never', lanes: [] };
+if (existsSync('research/chatgpt/lanes.json')) lanes = JSON.parse(readFileSync('research/chatgpt/lanes.json', 'utf8'));
+const activeLane = chat => lanes.lanes.some(l => l.status && !/^merged|^idle|^done/i.test(l.status) && new RegExp('\\b' + l.id + '\\b', 'i').test(chat || ''));
 // requests: open rows only (before "## Closed")
 const lines = readFileSync('research/requests.md', 'utf8').split('\n');
 const closedAt = lines.findIndex(l => /^## Closed/.test(l));
@@ -42,12 +45,12 @@ for (const l of open) {
   else if (sha && branchOf(sha)) { const [st, r] = branchOf(sha); stage = st; where = r.ref; }
   else if (held) stage = 'held';
   else if (sha) stage = 'verifying';
-  else if (chat && chat !== '-') stage = 'implementing';
+  else if (chat && chat !== '-') stage = activeLane(chat) ? 'implementing' : 'unverified (no sha; lane not in lanes.json)';
   else stage = /approved|yes/i.test(text) ? 'approved' : 'proposed';
   if (held && !['live', 'merged', 'held'].includes(stage)) where += (where ? '; ' : '') + 'held';
   stageCount[stage] = (stageCount[stage] || 0) + 1;
   if (stage === 'live') liveIds.push(id);
-  else if (stage === 'implementing') implIds.push(`${id} ${cut(ask, 45)} (${cut(chat, 14)})`);
+  else if (stage === 'implementing' || stage.startsWith('unverified')) implIds.push(`${id} ${cut(ask, 45)} (${cut(chat, 14)})`);
   else rowsOut.push(`| ${id} ${gh} | ${cut(ask, 70)} | ${cut(chat, 24)} | ${stage} | ${sha ? sha.slice(0, 8) : '-'}${where ? ' ' + cut(where, 40) : ''} | ${cut(next, 90)} |`);
 }
 
@@ -56,8 +59,6 @@ const waiting = lines.filter(l => /^\|\s*W\d+/.test(l)).map(l => { const c = l.s
 const waitRows = open.filter(l => /waits on nathan|waiting on nathan|ask nathan/i.test(l)).map(l => '- ' + cell(l.split('|')[1]) + ': ' + cut(l.split('|')[3], 120));
 
 // coordinator-reported lanes
-let lanes = { updated: 'never', lanes: [] };
-if (existsSync('research/chatgpt/lanes.json')) lanes = JSON.parse(readFileSync('research/chatgpt/lanes.json', 'utf8'));
 const laneRows = lanes.lanes.map(x => `| ${x.id} | ${cut(x.title, 60)} | ${cut(x.owner || '', 30)} | ${cut(x.status, 40)} | ${cut(x.unpushed || '-', 110)} |`);
 const q = r => `  - ${r.ref} @ ${r.sha} (${r.date}): ${cut(r.subject, 80)}`;
 
