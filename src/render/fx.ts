@@ -28,7 +28,7 @@ export type FxKey = 'caustics' | 'depth' | 'contact' | 'ground' | 'tonemap' | 'v
 export interface Fx { caustics: boolean; depth: boolean; contact: boolean; ground: boolean; tonemap: 0 | 1 | 2; variety: boolean; waterline: boolean; embed: boolean; mix: boolean; sand: boolean; shadows: boolean; hue: boolean; mirror: boolean; relief: boolean; roomlight: boolean; roomcontact: boolean; roomtex: boolean; sheen: boolean; absorb: boolean }
 
 /** What ships (each switches on once Nathan has seen it and said yes; roomlight and roomcontact: Nathan 2026-11-29 ("Yes, both on", sheet research/visual/rr/rr12-sheet.png), lane RR; mirror: Nathan 2026-11-27, lane VF2-B; hue: Nathan 2026-11-27, lane VF2-A; variety on: Nathan 2026-11-11, lane VF-B; tonemap ACES and caustics (animated), depth and waterline: Nathan 2026-11-12, lane VF-A; contact and ground: Nathan 2026-11-12, lane VF-C; embed: Nathan 2026-11-12 blind test, lane VF-C2). */
-export const FX_DEFAULT: Readonly<Fx> = { caustics: true, depth: true, contact: true, ground: true, tonemap: 2, variety: true, waterline: true, embed: true, mix: false, sand: false, shadows: true, hue: true, mirror: true, relief: false, roomlight: true, roomcontact: true, roomtex: true, sheen: false, absorb: false };
+export const FX_DEFAULT: Readonly<Fx> = { caustics: true, depth: true, contact: true, ground: true, tonemap: 2, variety: true, waterline: true, embed: true, mix: false, sand: false, shadows: true, hue: true, mirror: true, relief: false, roomlight: true, roomcontact: true, roomtex: true, sheen: false, absorb: true };
 
 const TONE: Record<string, 0 | 1 | 2> = { none: 0, off: 0, agx: 1, aces: 2 };
 
@@ -63,7 +63,7 @@ export const FXU = {
   uFxRelief: { value: FX.relief ? 1 : 0 },
   /** Shine on room surfaces and the front pane (plan RR4, render/sheen.ts). */
   uFxSheen: { value: FX.sheen ? 1 : 0 },
-  /** V18 experiment (lane VW, fx absorb): per-channel absorption exp(-sigma * path) replaces the VF6 depth shift and the flat water filter + veil. */
+  /** V18 (lane VW, fx absorb; default on after the hybrid screening, GPU within noise): per-channel absorption exp(-sigma * path) replaces the VF6 depth shift and the flat water filter + veil. */
   uFxAbs: { value: FX.absorb ? 1 : 0 },
   /** Caustic clock, seconds (render/viewer.ts advances it while caustics are on; `freezeFx` holds it for the A/B scripts). */
   uFxTime: { value: 0 },
