@@ -4,6 +4,13 @@
 import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
+// `node scripts/status.mjs --json [--offline]`: print the read-only snapshot used by the local Control Center and exit (writes nothing)
+if (process.argv.includes('--json')) {
+  const { buildSnapshot } = await import('./ledger-snapshot.mjs');
+  process.stdout.write(JSON.stringify(await buildSnapshot({ offline: process.argv.includes('--offline') })));
+  process.exit(0);
+}
+
 const git = a => { try { return execSync('git ' + a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
 git('fetch -q origin main');
 git('fetch -q --prune origin "+refs/heads/ready/*:refs/remotes/origin/ready/*" "+refs/heads/failed/*:refs/remotes/origin/failed/*"');
@@ -59,7 +66,7 @@ const waiting = lines.filter(l => /^\|\s*W\d+/.test(l)).map(l => { const c = l.s
 const waitRows = open.filter(l => /waits on nathan|waiting on nathan|ask nathan/i.test(l)).map(l => '- ' + cell(l.split('|')[1]) + ': ' + cut(l.split('|')[3], 120));
 
 // coordinator-reported lanes
-const laneRows = lanes.lanes.map(x => `| ${x.id} | ${cut(x.title, 60)} | ${cut(x.owner || '', 30)} | ${cut(x.status, 40)} | ${cut(x.unpushed || '-', 110)} |`);
+const laneRows = lanes.lanes.map(x => `| ${x.id} | ${cut(x.title, 60)} | ${cut(x.owner || '', 30)} | ${cut(x.state || 'not reported', 20)} | ${cut(x.verified || '-', 24)} | ${cut(x.status, 40)} | ${cut(x.unpushed || '-', 110)} |`);
 const q = r => `  - ${r.ref} @ ${r.sha} (${r.date}): ${cut(r.subject, 80)}`;
 
 const md = `# STATUS (generated; do not edit by hand)

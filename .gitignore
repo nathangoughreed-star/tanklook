@@ -13,3 +13,6 @@ dist-perf2/
 .assistant-data/
 .env.local
 .env*.local
+
+# Control Center generated snapshot (local only; may contain session ids from the ledger)
+tools/control-center/data/
