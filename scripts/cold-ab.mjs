@@ -18,7 +18,7 @@ const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : arg
 const DIRS = opt('dirs', 'dist').split(',').map(s => { const [n, p] = s.includes('=') ? s.split('=') : [s, s]; return { name: n, dir: p }; });
 const VIEWS = opt('views', readdirSync('src/examples').filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).join(',')).split(',');
 const ROUNDS = +opt('rounds', 3), OUT = opt('out', 'research/efficiency/EF1-cold-ab.json');
-const SHOTS = opt('shots', null), PROBE = opt('probe', null), DONE = opt('done', null), WARM = +opt('warm', 0);
+const SHOTS = opt('shots', null), PROBE = opt('probe', null), DONE = opt('done', null), WARM = +opt('warm', 0), NET = opt('net', null)?.split(',').map(Number) ?? null;
 const [W, H] = opt('size', '1050x850').split('x').map(Number);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const T0 = Date.now(), log = (...a) => console.log(`[${((Date.now() - T0) / 1000).toFixed(0).padStart(4)} s]`, ...a);
@@ -52,7 +52,7 @@ const INSTRUMENT = () => {
       if (!d || typeof d.value !== 'function' || k === 'constructor') continue;
       const f = d.value, draw = DRAW.has(k); orig.push([C, k, f]); // first frame: a draw into the tank view's canvas #c itself (not an off-screen target, e.g. plant3d uploadPlant)
       C.prototype[k] = function (...a) {
-        if (draw && P.first == null && fb === null && this.canvas?.id === 'c') { P.first = performance.now(); P.stack = appStack(); requestAnimationFrame(() => { P.firstFrame = performance.now(); }); }
+        if (draw && P.first == null && fb === null && (this.canvas?.id === 'c' || this.canvas?.classList?.contains('vcanvas'))) { P.first = performance.now(); P.stack = appStack(); requestAnimationFrame(() => { P.firstFrame = performance.now(); }); }
         if (k === 'shaderSource') src.set(a[0], a[1]);
         else if (k === 'attachShader') { const s = src.get(a[1]) ?? ''; if (/gl_FragColor|pc_fragColor|out\s+highp\s+vec4/.test(s) || !progInfo.has(a[0])) progInfo.set(a[0], info(s)); }
         else if (k === 'useProgram') cur = a[0];
@@ -99,6 +99,7 @@ async function cold(d, view) {
     // first start is already this example and nothing has warmed the program cache
     await br.s('Page.navigate', { url: d.base + '__none' }); await sleep(300);
     await br.ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(view.endsWith('.json') ? view : `src/examples/${view}.json`, 'utf8'))}); 1`);
+    if (NET) { await br.s('Network.enable'); await br.s('Network.emulateNetworkConditions', { offline: false, latency: NET[0], downloadThroughput: NET[1] * 125, uploadThroughput: NET[1] * 125 }); }   // --net <latency ms>,<down kbit/s> (LZ1 round 2)
     await br.s('Page.navigate', { url: d.base });
     for (let i = 0; i < +opt('wait', 1500); i++) {
       // done once nothing has linked for 4 s after the first frame: 'settled' = the end of the last WebGL call over 20 ms

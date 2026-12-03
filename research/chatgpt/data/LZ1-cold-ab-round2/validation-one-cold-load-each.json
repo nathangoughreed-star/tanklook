@@ -1,0 +1,54 @@
+{
+ "at": "2026-12-03T20:27:17.256Z",
+ "size": "1050x850",
+ "dirs": [
+  "before",
+  "after"
+ ],
+ "runs": [
+  {
+   "round": 0,
+   "view": "betta-bowl",
+   "build": "before",
+   "firstFrame": 11586,
+   "settled": 11586,
+   "glMs": 2852,
+   "programs": 43,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2679,
+     "at": 8061,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "betta-bowl",
+   "build": "after",
+   "firstFrame": 13083,
+   "settled": 16497,
+   "glMs": 1141,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 663,
+     "at": 10746,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ]
+  }
+ ]
+}
