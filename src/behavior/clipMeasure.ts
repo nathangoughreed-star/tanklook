@@ -19,7 +19,7 @@ export interface ClipReport { kind: string; /** mm of body below the drawn sand 
 const newStat = (): ClipStat => ({ frames: 0, over3: 0, over10: 0, max: 0, sum: 0, sumSq: 0, hist: new Array(61).fill(0) });
 const SURF = ['rock', 'wood', 'cave', 'ornament', 'glassL', 'glassR', 'glassB', 'glassF', 'sand', 'water'] as const;
 
-export interface ClipOpts { /** change the review tank first (a mounded, brushed substrate) */ prep?: (S: ReturnType<typeof bh1Scene>['tanks'][0]) => void; secs?: number; seeds?: number[]; dt?: number; every?: number; kinds?: string[]; step?: number; thresh?: number; onHit?: (h: { kind: string; id: number; t: number; worst: number; surf: string; pose: any; beh: string }) => void; sim?: (specs: SwimmerSpec[], map: ReturnType<typeof buildAffordance>['field'], seed: number, w: { S: any; T: any }) => any }
+export interface ClipOpts { /** change the review tank first (a mounded, brushed substrate) */ prep?: (S: ReturnType<typeof bh1Scene>['tanks'][0]) => void; secs?: number; seeds?: number[]; dt?: number; every?: number; kinds?: string[]; step?: number; thresh?: number; onHit?: (h: { kind: string; id: number; t: number; worst: number; surf: string; axial?: number; pose: any; beh: string }) => void; sim?: (specs: SwimmerSpec[], map: ReturnType<typeof buildAffordance>['field'], seed: number, w: { S: any; T: any }) => any }
 export function measureClip(o: ClipOpts = {}): ClipReport[] {
   const secs = o.secs ?? 600, seeds = o.seeds ?? [1], dt = o.dt ?? 0.05, every = o.every ?? 2, step = o.step ?? 5, kinds = o.kinds ?? CLIP_KINDS, th = o.thresh ?? 3;
   const S = bh1Scene().tanks[0]; o.prep?.(S); const fish = S.fish.filter(f => kinds.includes(f.species));
@@ -39,7 +39,7 @@ export function measureClip(o: ClipOpts = {}): ClipReport[] {
       for (const f of fish) {
         const P = sim.pose(f.id)!, spec = specs.find(s => s.id === f.id)!, len = spec.len, parts = shapeOf(f.species), R = boundOf(parts, len);
         const xf = makeXf(P.x, P.y, P.z, P.yaw, P.pitch, P.roll, P.bend ?? 0, len);
-        let finPen = 0; const pen: Record<string, number> = { rock: 0, wood: 0, cave: 0, ornament: 0, glassL: 0, glassR: 0, glassB: 0, glassF: 0, sand: 0, water: 0 };
+        let finPen = 0; const ax: Record<string, number> = {}; const pen: Record<string, number> = { rock: 0, wood: 0, cave: 0, ornament: 0, glassL: 0, glassR: 0, glassB: 0, glassF: 0, sand: 0, water: 0 };
         near.length = 0;
         for (const s of solids) { const b = s.bound; if (Math.hypot(P.x - b[0], P.y - b[1], P.z - b[2]) - b[3] < R && !(f.species === "kuhli" && map.rootItems.has(s.item))) near.push(s); } // a kuhli threads root masses on purpose
         const pts = volumePoints(f.species, len, step);
@@ -55,7 +55,7 @@ export function measureClip(o: ClipOpts = {}): ClipReport[] {
           for (const s of near) {
             const b = s.bound; if (Math.hypot(x - b[0], y - b[1], z - b[2]) - b[3] > 0) continue;
             const d = sdSolid(s, x, y, z); if (d >= 0) continue;
-            const v = Math.max(-d, bp.skin); if (bp.fin) { if (v > finPen) finPen = v; } else if (v > pen[s.kind]) pen[s.kind] = v;
+            const v = Math.max(-d, bp.skin); if (bp.fin) { if (v > finPen) finPen = v; } else if (v > pen[s.kind]) { pen[s.kind] = v; ax[s.kind] = bp.l[0] / len; }
           }
         }
         for (const s of near) if (s.t === 'cap') { const d = capVsBody(parts.slice(0, 1), xf, s.a, s.b, s.r0, s.r1, dir); if (d < 0 && -d > pen[s.kind]) pen[s.kind] = -d; }
@@ -64,7 +64,7 @@ export function measureClip(o: ClipOpts = {}): ClipReport[] {
         st.ids.add(f.id); { const fa = ((st as any).fin ??= { over: 0, max: 0, n: 0 }); fa.n++; if (finPen > 10) fa.over++; if (finPen > fa.max) fa.max = finPen; }
         let worst = 0;
         for (const k of SURF) { const v = pen[k], b = (st.by[k] ??= newStat()); b.frames++; if (v > th) b.over3++; if (v > 10) b.over10++; if (v > b.max) b.max = v; if (v > worst) worst = v }
-        if (worst > 10 && o.onHit) { let sk = "", sv = 0; for (const k of SURF) if (pen[k] > sv) { sv = pen[k]; sk = k; } o.onHit({ kind: f.species, id: f.id, t, worst, surf: sk, pose: P, beh: sim.behavior(f.id) }); }
+        if (worst > 10 && o.onHit) { let sk = "", sv = 0; for (const k of SURF) if (pen[k] > sv) { sv = pen[k]; sk = k; } o.onHit({ kind: f.species, id: f.id, t, worst, surf: sk, axial: ax[sk], pose: P, beh: sim.behavior(f.id) }); }
         const a = st.all; a.frames++; if (worst > th) a.over3++; if (worst > 10) a.over10++; if (worst > a.max) a.max = worst; a.hist[Math.min(60, Math.floor(worst))]++;
       }
     }

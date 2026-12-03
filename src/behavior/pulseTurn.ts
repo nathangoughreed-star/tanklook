@@ -32,6 +32,8 @@ export function makePulse(n: number, kinds: ReadonlySet<string> = new Set(['dani
     s.phi = s.dphi * ss((t - 0.15 * s.D) / s.Th);           // head heading change (rad)
   };
   return {
+    cut: 0,
+    cancel(i) { const s = S[i]; if (s.on) { s.on = false; this.cut = (this.cut ?? 0) + 1; } },
     flag: k => k !== undefined && kinds.has(k),
     active: i => S[i].on,
     start(i, dphiDeg, yaw, _speed, force) {
