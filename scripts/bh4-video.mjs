@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process'; import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 const [D, CASE, PRE] = process.argv.slice(2), PORT = 9400 + (process.pid % 500), sleep = ms => new Promise(r => setTimeout(r, ms));
 const load = lab => { const d = `${D}/${lab}-${CASE}`, c = JSON.parse(readFileSync(d + '/centre.json', 'utf8')), fs = readdirSync(d).filter(f => f.endsWith('.jpg')).sort(); return { cen: c.cen, fm: c.frameMs, jpg: fs.map(f => 'data:image/jpeg;base64,' + readFileSync(`${d}/${f}`).toString('base64')) }; };
-const data = { old: load('old'), pulse: load('pulse') };
+const data = { old: load(process.env.LA ?? 'old'), pulse: load(process.env.LB ?? 'pulse') };
 const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + (process.env.TEMP + '/bh4vid-' + Date.now()), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
@@ -18,7 +18,7 @@ for (const [name, step, fps] of [['normal', 2, 60], ['slow', 1, 25]]) {
     const sc = imgs.old[0].width / D.old.cen[0].rect[2], N = Math.min(imgs.old.length, imgs.pulse.length);
     const mid = k => { let sx = 0, sy = 0; for (let i = 0; i < N; i++) { sx += D[k].cen[i].cx; sy += D[k].cen[i].cy; } return [sx / N * sc, sy / N * sc]; };
     const M = { old: mid('old'), pulse: mid('pulse') }, st = cv.captureStream(${fps}), rec = new MediaRecorder(st, { mimeType: 'video/webm;codecs=vp9', videoBitsPerSecond: 4e6 }), parts = []; rec.ondataavailable = e => parts.push(e.data);
-    const draw = i => { g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); ['old', 'pulse'].forEach((k, j) => { const x = j * (CW + 6); g.drawImage(imgs[k][i], M[k][0] - CW / 2, M[k][1] - CH / 2, CW, CH, x, 26, CW, CH); g.fillStyle = '#000'; g.font = '15px sans-serif'; g.fillText(k === 'old' ? 'CURRENT rigid turn' : 'CANDIDATE pulse turn', x + 6, 18); g.fillStyle = '#000'; g.fillText((i * D[k].fm).toFixed(0) + ' ms  ${name === 'slow' ? '0.2x slow motion' : 'real time'}', x + 6, CH + 18); }); };
+    const draw = i => { g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); ['old', 'pulse'].forEach((k, j) => { const x = j * (CW + 6); g.drawImage(imgs[k][i], M[k][0] - CW / 2, M[k][1] - CH / 2, CW, CH, x, 26, CW, CH); g.fillStyle = '#000'; g.font = '15px sans-serif'; g.fillText(k === 'old' ? 'A: BH4 pilot (current flag)' : 'D: round-2 candidate', x + 6, 18); g.fillStyle = '#000'; g.fillText((i * D[k].fm).toFixed(0) + ' ms  ${name === 'slow' ? '0.2x slow motion' : 'real time'}', x + 6, CH + 18); }); };
     draw(0); rec.start(); await new Promise(r => setTimeout(r, 400));
     for (let rep = 0; rep < ${name === 'slow' ? 2 : 6}; rep++) { for (let i = 0; i < N; i += ${step}) { draw(i); await new Promise(r => setTimeout(r, 1000 / ${fps})); } draw(N - 1); await new Promise(r => setTimeout(r, 300)); }
     draw(N - 1); await new Promise(r => setTimeout(r, 600)); rec.stop(); await new Promise(r => rec.onstop = r);

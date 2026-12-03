@@ -15,7 +15,9 @@ def crop(label):
 def ref(i):
     im = Image.open(f'{R}pulse-{i:02d}.png'); w, h = im.size; t = im.crop((0, 0, int(w * 0.5), int(h * 0.9))); return t.resize((CW, int(CW * t.size[1] / t.size[0])))
 rows = [('REFERENCE: giant danio, Howe and Astley 2020 supplementary video (curvature colours and red centre path are the authors\' overlay), 0.18 s of video per frame', [(ref(i), None) for i in range(N)])]
-for lab, nm in (('old', 'CURRENT: rigid rate-limited turn'), ('pulse', 'CANDIDATE: pulse turn')):
+import os
+ROWS = [x.split('=',1) for x in os.environ.get('ROWS','old=CURRENT: rigid rate-limited turn,pulse=CANDIDATE: pulse turn').split(',')]
+for lab, nm in ROWS:
     rows.append((f'{nm}, {case}, rendered in the TankLook rig, one frame per {STEP * 8} ms of simulated time', crop(lab)))
 H = sum(max(i.size[1] for i, _ in ims) + 22 for _, ims in rows); W = CW * N + 10
 o = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(o); y = 0

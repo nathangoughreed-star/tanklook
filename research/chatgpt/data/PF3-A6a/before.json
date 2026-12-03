@@ -1,0 +1,76 @@
+{
+ "planted": [
+  [
+   "baseline: fish move (control, expect patch)",
+   0,
+   "[]"
+  ],
+  [
+   "plantBuy change",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "plantBuy change 2",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "Discover scope toggle",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "Discover scope toggle 2",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "Keep/Pin lock",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "tank size (control, expect full)",
+   1,
+   "[\"full\"]"
+  ]
+ ],
+ "reef": [
+  [
+   "baseline: fish move (control, expect patch)",
+   1,
+   "[\"patch 1\"]"
+  ],
+  [
+   "plantBuy change",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "plantBuy change 2",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "Discover scope toggle",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "Discover scope toggle 2",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "Keep/Pin lock",
+   1,
+   "[\"full\"]"
+  ],
+  [
+   "tank size (control, expect full)",
+   1,
+   "[\"full\"]"
+  ]
+ ]
+}

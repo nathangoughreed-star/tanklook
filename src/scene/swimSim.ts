@@ -771,6 +771,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       // Near something (K) the old fast turn-away stays, so collision legality is unchanged. Between kicks only a slow correction (12 deg/s) is allowed.
       let pulHead = false;
       if (pf[i] === 1 && pc !== null) {
+        if (pc.active(i) && labF[i] === 0 && (K >= 0.3 || ovOn || !free)) pc.cancel(i); // BH5: near something mid-pulse: the pulse stops and the ordinary fast turn-away takes over (collision legality unchanged)
         if (pc.active(i)) { pc.step(i, dt); pulHead = true; }
         else if (labF[i] === 0 && free && pulsing && K < 0.3 && !ovOn) {
           if (kickNow[i] === 1) { let df = Math.atan2(-dz, dx) - yawBefore; if (df > Math.PI) df -= 2 * Math.PI; else if (df < -Math.PI) df += 2 * Math.PI; if (Math.abs(df) > 0.105) { pc.start(i, clamp(df * R2D, -115, 115), yawBefore, spd[i] / L); pulHead = pc.active(i); } }
@@ -952,7 +953,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       if (!o) { labF[i] = 0; labTgt[i] = NaN; return true; }
       labF[i] = pc !== null ? 1 : 0; labTgt[i] = NaN; if (o.x !== undefined) px[i] = o.x; if (o.z !== undefined) pz[i] = o.z; if (o.y !== undefined) py[i] = o.y;
       const y = o.yawDeg * D2R; hx[i] = Math.cos(y); hy[i] = 0; hz[i] = -Math.sin(y); dsx[i] = hx[i]; dsy[i] = 0; dsz[i] = hz[i]; spd[i] = o.speedBL * len[i];
-      mode[i] = MOVE; subMode[i] = 0; burstLeft[i] = 0.2; pulseP[i] = pulseT[i] = 0.5; pv0[i] = 0; if (o.dphi) { if (pc !== null) pc.start(i, o.dphi, y, o.speedBL); else labTgt[i] = y + o.dphi * D2R; } return true;
+      mode[i] = MOVE; subMode[i] = 0; burstLeft[i] = 0.2; pulseP[i] = pulseT[i] = 0.5; pv0[i] = 0; if (o.dphi) { if (pc !== null) pc.start(i, o.dphi, y, o.speedBL, true); else labTgt[i] = y + o.dphi * D2R; } return true;
     },
     setEvents(on: boolean) { eventsOn = on; if (!on) for (let i = 0; i < n; i++) if (chT[i] > 0) endChase(i); },
     step(dt: number) {

@@ -3,6 +3,7 @@
 import { bareSetup, defaultScene } from '../scene/defaults';
 import { ensureUids } from '../scene/uid';
 import type { Scene } from '../scene/types';
+import { addPile } from '../scene/rockPile';
 
 const IN = 25.4;
 export function loco1Scene(species = 'danio'): Scene {
@@ -13,7 +14,9 @@ export function loco1Scene(species = 'danio'): Scene {
   S.substrate = { ...S.substrate, show: true, type: 'aragonite', fl: 2 * IN, fr: 2 * IN, bl: 2 * IN, br: 2 * IN };
   S.camera = { ...S.camera, el: 8 };
   S.items = [];
-  S.fish = [{ id: 1, species, x: 450, y: 220, depth: 230, yaw: 0, pitch: 0, roll: 0, bend: 0 }];
+  const q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams(), cnt = Math.max(1, Math.min(40, +(q.get('n') ?? 1) || 1));
+  if (q.get('decor') === '1') addPile(S, 11, 11, { x: 640, depth: 190, count: 7, size: 140 }); // BH5: a rock pile in the bare tank, for the hardscape-avoidance check (?decor=1), and ?n=<fish> for a school
+  S.fish = Array.from({ length: cnt }, (_, i) => ({ id: i + 1, species, x: 450 + (i ? ((i * 97) % 500) - 250 : 0), y: 220 + (i ? ((i * 53) % 200) - 100 : 0), depth: 230 + (i ? ((i * 71) % 160) - 80 : 0), yaw: 0, pitch: 0, roll: 0, bend: 0 }));
   ensureUids(S);
   return { ...defaultScene(), name: 'LOCO1 test tank', tanks: [S] };
 }

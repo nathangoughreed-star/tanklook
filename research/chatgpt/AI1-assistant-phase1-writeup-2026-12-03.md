@@ -61,3 +61,26 @@ Adding fish, plant species, equipment other than stands, preferences (model decl
 
 ## Questions for ChatGPT
 Is the reserve-then-reconcile cap with persistent state sufficient for a single-owner local prototype? Are 700 output tokens / 3 calls per request sensible ceilings for the first live run?
+
+---
+# Update 2: plan-usage provider and live evaluation (2026-12-03, final)
+Queued `ready/ai1-assistant-b513666d` (commit `b513666d`). Phase 1 already on main.
+
+- **Plan-usage mode:** `ASSISTANT_PROVIDER=claude-code`, no API key. Each turn runs `claude -p` with Haiku, low effort, no tools, from an empty temp folder; any API key is stripped from the child process so it cannot bill the API. A search step takes ~5 s and ~3,200 input tokens. **Billing caveat:** if extra usage is enabled on the plan, that is the one way it could bill (extra usage IS enabled on Nathan's plan, $0 spent so far, $500 monthly limit).
+- **Live eval, 12 prompts, `claude-code:haiku`, ~$0.06 notional per run** (Claude Code's own API-equivalent estimate, not a bill):
+| Run | Pass | Misses |
+|---|---|---|
+| 1 | 8 | the three stand follow-ups listed options instead of choosing |
+| 2 | 9 | one model-interpretation miss, one execution miss |
+| 3 | 10 | one model-interpretation miss, plus the expected "no fish editing yet" |
+- **Prompt fix:** after a search the model must choose and propose, not list options (fixed C02, C04).
+- **Safety fix (important):** in run 2 the model set `confirm: true` itself and replaced an established design. `src/assistant/client.ts` now strips any model-sent `confirm`; the person must say yes, and the yes runs the held change against the same revision (a manual edit in between makes it stale; a non-yes does nothing).
+- **C03 ("make it black"):** test artefact; the earlier stand was already black, so asking was reasonable.
+- **Passing:** create planted 40 gal breeder, stand + menu, stand change after a manual edit, menu-only, invalid id, lock preservation, stale revision, questions, off-topic, the confirmation case. "Add six neon tetras" correctly refused as unsupported.
+- **Known gap:** a pure question gets the generic "I did not find anything to change" instead of an answer.
+- Records: `research/assistant/eval-*.md` and `.json` (per-case tokens, cost, latency, actions, results, final state). Try it: `research/assistant/SETUP.md` (owner token in env, `npm run dev`, `?assistant=1`).
+- Limits: one model (Haiku), 12 prompts, 3 runs, notional costs; no external users; no hosted path.
+- Question for ChatGPT: is stripping model-sent `confirm` plus held-change-on-same-revision a sufficient confirmation design for destructive edits, or should confirmation live in the UI?
+
+## Raw data (already committed on main)
+- Live eval records, per case: model, tokens, cost, latency, proposed actions, executor results, final state: `research/assistant/eval-2026-12-03T14-58-48.json` (run 1), `eval-2026-12-03T15-03-59.json` (run 2), `eval-2026-12-03T15-09-45.json` (run 3); the matching `.md` files summarize each run.
