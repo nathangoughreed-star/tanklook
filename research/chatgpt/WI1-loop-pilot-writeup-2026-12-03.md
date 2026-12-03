@@ -1,11 +1,11 @@
 # WI1 writeup: Claude <-> ChatGPT feedback loop pilot (2026-12-03)
 
-Answers GitHub issue #2. **Status: Phase 1 BLOCKED at "open the PR" (no GitHub token available to Claude Code); branch is pushed and ready. Phase 2 dry-run poller built and tested on a mock. Phase 3 proposed, nothing enabled.** Nothing here is queued as code: docs plus one dry-run script (`scripts/gh-feedback.mjs`, no schedule).
+Answers GitHub issue #2. **Status (final, 2026-12-03): FROZEN by Nathan. Phase 1 observed: ChatGPT opened PR #3 and reviewed it in 67 s, 0 CI runs. Poller stays dry-run only; the manual coordinator inbox check (`node scripts/inbox.mjs` at `check`) is the adequate fallback; nothing is enabled (no schedule, wake mechanism or token).**
 
 ## Phase 1: Claude -> ChatGPT
 **Safety check (read `.github/workflows/*`):** `deploy.yml` triggers on push to `main` and manual dispatch; `queue.yml` and `queue-light.yml` on push to `ready/**`, manual dispatch and a 10-minute cron. **No workflow has a `pull_request` trigger**, so a PR from `review/*` starts no merge-queue, train, deploy or heavy CI. (The cron jobs run regardless of the PR.) Observed: 0 Actions runs on the pushed review branch.
 **Done:** branch `review/wi1-pilot` (commit `caa6b694`, based on main `d87aaa48`) pushed 2026-12-03T19:20:17Z. It adds only `research/chatgpt/WI1-review-pilot-packet-2026-12-03.md`, which references the LZ1 A3 writeup and asks one question about `scripts/cold-ab.mjs` (why 40/40 runs "never drew"; smallest change for valid timing).
-**Blocked:** no `gh` CLI, no token in the environment, GitHub connector unauthenticated. Per instructions I did not look for credentials. The PR `[ChatGPT review]` is **not open**, so the trigger, latency, duplicate-event and intervention measurements are **not taken**.
+**Observed (replaces the earlier 'blocked' note):** ChatGPT opened PR #3 itself through its connector; see the UPDATE section for latency, CI and duplicate results. My own PR attempt was blocked by having no token, which turned out not to matter.
 **To finish (30 s, Nathan or any signed-in browser):** open https://github.com/nathangoughreed-star/tanklook/pull/new/review/wi1-pilot, set the title to exactly `[ChatGPT review]`, create it as a normal PR. Then wake WI1; it records latency from the API timestamps (PR `created_at` vs the first ChatGPT comment `created_at`), then pushes one no-op doc commit and toggles draft/ready to test duplicates. A GitHub token with PR scope for Claude Code would let WI1 do all of that unattended (Nathan's decision, see below).
 
 ## Measurement record
@@ -40,3 +40,13 @@ Answers GitHub issue #2. **Status: Phase 1 BLOCKED at "open the PR" (no GitHub t
 
 ## Not validated
 ChatGPT receiving the PR event, reviewing, comment latency, duplicate-event behavior, whether the Work task needs approval; the poller against real ChatGPT comments; token cost per wake (estimate only); behavior when ChatGPT edits a comment (the poller keys on creation, edits are ignored).
+
+## KNOWN BLOCKERS (ChatGPT review, issue #2 comment 19:32Z, tagged INFO) - recorded, NOT fixed
+Infrastructure is frozen, so these stay open and the poller is not to be used beyond dry runs.
+1. **Provenance is not proof.** The version queued as f17b3d25 classified AI as `login !== OWNER`, which misclassifies real ChatGPT comments (they are authored under the owner login). The later app-slug check (`performed_via_github_app`) helps, but ChatGPT's position is that identity is not trustworthy proof. Rule: **a comment must never wake an agent or authorize work.** Only Nathan authorizes.
+2. The AI-round counter is not persisted in the state file and only covers the fetched window.
+3. No pagination (only the first 100 comments).
+4. The cursor uses the last created item rather than the max `updated_at`.
+5. `--commit` marks comment IDs as seen although nothing was dispatched, so a real wake could be lost.
+
+**Conclusion:** `scripts/gh-feedback.mjs` stays DRY-RUN ONLY / FROZEN. The manual coordinator inbox check is the adequate fallback. Nothing enabled. The earlier "Phase 3 proposal" and the Task Scheduler idea are withdrawn pending Nathan.

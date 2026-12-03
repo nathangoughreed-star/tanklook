@@ -1,3 +1,6 @@
+// DRY-RUN ONLY / FROZEN (Nathan 2026-12-03). Do not schedule, do not wire to any wake. Known blockers (ChatGPT review, WI1 writeup):
+//   1 identity (even owner login + app slug) is not proof: a comment must never wake an agent or authorize work; 2 AI-round counter not persisted,
+//   fetched window only; 3 no pagination; 4 cursor uses last created item, not max updated_at; 5 --commit marks IDs seen though nothing dispatched.
 // ChatGPT -> Claude feedback poller, DRY RUN ONLY (WI1 Phase 2). Prints what it WOULD wake; wakes nothing, posts nothing.
 //   node scripts/gh-feedback.mjs [--commit]     --commit records the seen IDs in the state file (default: read-only)
 // No auth (public API, 60 req/h; this uses 2 per run). Offline or rate limited: says so, exits 0.
