@@ -1,11 +1,17 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-03T20:27:21.978Z by `node scripts/status.mjs`. Source revision: origin/main eaf3eecd (Build 4291). Live: build 4284 (f2035c71, 2026-12-03), 7 commit(s) behind main.
+Generated 2026-12-03T20:55:24.079Z by `node scripts/status.mjs`. Source revision: origin/main eaf3eecd (Build 4291). Live: build 4284 (f2035c71, 2026-12-03), 7 commit(s) behind main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)
-- ready/ (waiting to land): 2
+- ready/ (waiting to land): 8
+  - ready/c33-coord-3be0661b @ 3be0661b (2026-12-03): Lane registry: state vocabulary (executing / background-job / dependency-blocke...
+  - ready/c33-coord-5640a024 @ 5640a024 (2026-12-03): Lane registry refresh and Nathan's 12-03 authorizations (CC1 finish, PF2 resume...
+  - ready/c33-coord-5f36434a @ 5f36434a (2026-12-03): Permanent standing execution policy (Nathan 2026-12-03): workflow.md, CLAUDE.md...
   - ready/infallible-moser-ecec2f-3b039d60 @ 3b039d60 (2026-12-03): Control Center moves to its own local repo: TankLook keeps only the YourArium a...
+  - ready/infallible-moser-ecec2f-957fb6db @ 957fb6db (2026-12-03): Control Center YourArium side: lane-state vocabulary (state + verified, coordin...
   - ready/infallible-moser-ecec2f-ec9748a7 @ ec9748a7 (2026-12-03): Merge remote-tracking branch 'origin/main' into claude/infallible-moser-ecec2f
+  - ready/la1-lazy-anatomy-31a9252f @ 31a9252f (2026-12-03): Revert A3 lazy anatomy (R287): round-2 cold A/B shows no benefit; keep cold-ab ...
+  - ready/la1-lazy-anatomy-50f525d6 @ 50f525d6 (2026-12-03): LZ1 writeup: round-2 result and revert verdict
 - failed/ not on main: 40 of 61 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
   - failed/amazing-cray-df51a3-01b97648 @ 01b97648 (2026-12-03): V18 hybrid (fx absorb, still off by default): path-dependent in-scatter veil ad...
   - failed/amazing-cray-df51a3-15df0b6a @ 9acb247e (2026-12-03): queue failed: amazing-cray-df51a3-15df0b6a
@@ -52,7 +58,7 @@ Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 109, 
 - R229: Lighting model check (Nathan): "we should probably revisit our lighting model and make sure it agrees with some kind of...
 (Authorizations: `research/decisions.md`. A recommendation is not an authorization.)
 
-## COORDINATOR-REPORTED, NOT VERIFIED (hand-edited research/chatgpt/lanes.json, last updated 2026-12-03 20:40 UTC (C33 reconcile after Nathan authorizations))
+## COORDINATOR-REPORTED, NOT VERIFIED (hand-edited research/chatgpt/lanes.json, last updated 2026-12-03 21:00 UTC (C33; state vocabulary added))
 Unpushed local work and lane ownership as the coordinator last wrote them. Nothing here is checked against git.
 | Lane | Title | Owner chat | Status | Unpushed local work |
 |---|---|---|---|---|
@@ -64,4 +70,4 @@ Unpushed local work and lane ownership as the coordinator last wrote them. Nothi
 | WF1 | three-party workflow (inbox, STATUS, decisions, evidence st... | WF1 chat | DONE: workflow, STATUS, decisions, evid... | - |
 | VW | V16 stone sink cap + V18 depth absorption on by default (R2... | VW chat | DONE: V16 stone-sink cap + V18 absorpti... | - |
 | VP2 | V06 plant stem variation default 2x | VP2 chat | DONE: V06 plant variation default 2x me... | - |
-| CC1 | Control Center V1 (cross-project dashboard, own local repo) | CC1 chat | FINISHING (20:40 UTC): waiting for stat... | viewer lives in a separate local repo with no remote (private); only status.mjs --json goes to TankLook |
+| CC1 | Control Center V1 (cross-project dashboard, own local repo) | CC1 chat | Control Center V1 built, browser-tested... | viewer lives in a separate local repo with no remote (private); only status.mjs --json goes to TankLook |
