@@ -6,6 +6,8 @@ Seeded 2026-12-03 from HANDOFF.md, which records these second-hand (coordinator 
 
 | Date | Nathan's words | Scope | Source | Status |
 |---|---|---|---|---|
+| 12-03 | Nathan to coordinator 33: "I've approved the YourArium Control Center V1 in Issue #4. Proceed." (issue text quotes him: "can you give this to claude to get them started working on it? I like it") | bounded V1 only: local read-only dashboard per gh#4; no V2/V3, no automation, no app changes, no new service; stop at a usable V1 for his review (R291) | this chat + gh#4 | confirmed by Nathan in chat |
+| 12-03 | communication/workflow development FROZEN; two bounded fixes (single review PR, inbox.mjs new-comment view) approved ("I approve the two bounded communication improvements. Complete them, then freeze workflow development.") | R289/R290 | this chat | confirmed by Nathan in chat |
 | 12-03 | "Nathan 2026-12-03: first order of business; his yes is given" (archive finished chats; paraphrase of C32's handoff) | archive finished chats after confirming their work is on main or failed/ has an owner | C32 handoff, HANDOFF.md "Coordinator handoff 2026-12-03 (C32 -> C33)" | relayed, unconfirmed |
 | 12-03 | Token tach 28.55M of a 65.52M day budget: do not act constrained, never turn down work unless very large, then ask first with a size warning (paraphrase) | pacing | memory `behind-pace-dont-ration` | recorded by C33 from Nathan's own chat |
 | 12-03 | writeups for ChatGPT-originated lanes in `research/chatgpt/`, raw data committed (paraphrase) | ChatGPT loop | CLAUDE.md "ChatGPT writeups" | in CLAUDE.md |
