@@ -2,7 +2,17 @@
 
 You never paste the key into a chat. It lives in your own environment, read only by the local server process.
 
-## 1. Put the key and an owner token in your user environment (once)
+## 0. Option A: run on your Claude PLAN (no API key, no Console billing)
+
+The server runs your own Claude Code (`claude -p`, Haiku, low effort, no tools, empty temp folder) as the model. Each turn is paid from your plan usage; any API key in the environment is stripped from that child process so it cannot bill the API. You still need the owner token: run only the SECOND command of Option B below (the one that sets `ASSISTANT_OWNER_TOKEN`), reopen PowerShell, and type that token into the panel.
+
+```powershell
+$env:ASSISTANT_ENABLED='1'; $env:ASSISTANT_PROVIDER='claude-code'; npm run assistant:server
+```
+
+Measured 2026-12-03: one search-step call about 5 s, ~3.2k input / ~100 output tokens (about $0.004 notional). The "$" figures in the panel and eval are Claude Code's own API-equivalent estimate, used so the $10 cap and the $1 eval cap still stop runaway use; they are not a bill. Extra-usage/overage on your plan, if enabled, is the one way this could bill.
+
+## 1. Option B: put the key and an owner token in your user environment (once)
 
 Open a **new PowerShell window** (not Claude's) and run these two lines. `Read-Host -AsSecureString` hides what you type; nothing is written to a file or to the repo.
 
