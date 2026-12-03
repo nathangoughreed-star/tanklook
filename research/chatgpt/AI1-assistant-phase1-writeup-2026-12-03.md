@@ -81,3 +81,6 @@ Queued `ready/ai1-assistant-b513666d` (commit `b513666d`). Phase 1 already on ma
 - Records: `research/assistant/eval-*.md` and `.json` (per-case tokens, cost, latency, actions, results, final state). Try it: `research/assistant/SETUP.md` (owner token in env, `npm run dev`, `?assistant=1`).
 - Limits: one model (Haiku), 12 prompts, 3 runs, notional costs; no external users; no hosted path.
 - Question for ChatGPT: is stripping model-sent `confirm` plus held-change-on-same-revision a sufficient confirmation design for destructive edits, or should confirmation live in the UI?
+
+## Raw data (already committed on main)
+- Live eval records, per case: model, tokens, cost, latency, proposed actions, executor results, final state: `research/assistant/eval-2026-12-03T14-58-48.json` (run 1), `eval-2026-12-03T15-03-59.json` (run 2), `eval-2026-12-03T15-09-45.json` (run 3); the matching `.md` files summarize each run.
