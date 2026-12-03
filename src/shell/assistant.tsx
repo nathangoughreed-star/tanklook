@@ -2,7 +2,7 @@
 // local endpoint and shows what the EXECUTOR reports. The owner token is typed here and kept in sessionStorage only; it is never bundled.
 import { useState } from 'preact/hooks';
 import { openSection } from './open';
-import { httpPost, historyAfter, runTurn, type Message, type TurnRecord } from '../assistant/client';
+import { httpPost, historyAfter, runTurn, type Message, type PendingConfirm, type TurnRecord } from '../assistant/client';
 import type { SectionId } from './logic/sections';
 import type { Store } from '../scene/store';
 
@@ -12,14 +12,14 @@ interface Line { who: 'you' | 'bot'; text: string; meta?: string }
 
 export function AssistantPanel({ store }: { store: Store }) {
   const [open, setOpen] = useState(false), [token, setToken] = useState(read), [text, setText] = useState(''), [busy, setBusy] = useState(false);
-  const [lines, setLines] = useState<Line[]>([]), [hist, setHist] = useState<Message[]>([]);
+  const [lines, setLines] = useState<Line[]>([]), [hist, setHist] = useState<Message[]>([]), [pending, setPending] = useState<PendingConfirm | undefined>();
   const send = async () => {
     const prompt = text.trim(); if (!prompt || busy || !token) return;
     setBusy(true); setText(''); setLines(l => [...l, { who: 'you', text: prompt }]);
-    const rec: TurnRecord = await runTurn(store, prompt, httpPost(token), { history: hist, openMenu: (s, g) => openSection(s as SectionId, g) });
+    const rec: TurnRecord = await runTurn(store, prompt, httpPost(token), { history: hist, pending, openMenu: (s, g) => openSection(s as SectionId, g) });
     const cost = rec.calls.reduce((a, c) => a + c.usage.costUsd, 0), tok = rec.calls.reduce((a, c) => a + c.usage.inputTokens + c.usage.outputTokens, 0);
     setLines(l => [...l, { who: 'bot', text: rec.reply, meta: `${rec.outcome} · ${rec.calls.length} call(s) · ${tok} tokens · $${cost.toFixed(4)}` }]);
-    setHist(h => historyAfter(h, rec)); setBusy(false);
+    setHist(h => historyAfter(h, rec)); setPending(rec.pending); setBusy(false);
   };
   const box = 'position:fixed;left:12px;bottom:12px;z-index:60;font:13px system-ui;color:#111';
   if (!open) return <button type="button" style={`${box};padding:6px 10px;border-radius:6px;border:1px solid #888;background:#fff`} onClick={() => setOpen(true)} data-testid="assistant-open">Assistant (dev)</button>;

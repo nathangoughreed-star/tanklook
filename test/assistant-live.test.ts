@@ -17,7 +17,7 @@ const LIVE = process.env.ASSISTANT_LIVE === '1';
 const BASE = `http://127.0.0.1:${process.env.ASSISTANT_PORT ?? '8787'}/assistant-api`, TOKEN = process.env.ASSISTANT_OWNER_TOKEN ?? '', CAP = Number(process.env.ASSISTANT_EVAL_CAP_USD ?? '1');
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 type Cls = 'pass' | 'model_interpretation' | 'missing_capability' | 'execution';
-interface Case { id: string; prompt: string; kind: string; fresh?: (s: Store) => void; before?: (s: Store) => void; during?: (s: Store) => void;
+interface Case { confirmYes?: boolean; id: string; prompt: string; kind: string; fresh?: (s: Store) => void; before?: (s: Store) => void; during?: (s: Store) => void;
   judge: (r: TurnRecord, s: Store, menus: string[], d: { design: string; sub: boolean }) => Cls; note?: string }
 
 const established = (s: Store) => { runCommands(s, { schemaVersion: 1, expectedRevision: s.rev, actions: [{ type: 'set_tank_preset', presetId: 'g40b' }, { type: 'generate_aquarium', style: 'planted' }] }); };
@@ -27,15 +27,15 @@ const standIs = (s: Store, f: (p: NonNullable<ReturnType<typeof standProduct>>) 
 const CASES: Case[] = [
   { id: 'C01', kind: 'create', prompt: 'I want a planted 40 gallon breeder.', judge: (r, s) => r.outcome === 'applied' && s.tank.product?.model === 'g40b' && s.tank.layout.id === 'planted' ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
   { id: 'C02', kind: 'follow-up stand + menu', prompt: 'Put it on a stand.', judge: (r, s, m) => r.outcome === 'applied' && s.tank.stand.show && m.includes('tank/sits') ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
-  { id: 'C03', kind: 'contextual follow-up', prompt: 'Actually, make it black.', judge: (r, s) => r.outcome === 'applied' && standIs(s, p => /black/i.test(p.color)) ? 'pass' : r.outcome === 'no_action' ? 'model_interpretation' : 'execution' },
+  { id: 'C03', kind: 'contextual follow-up', prompt: 'Actually, make it black.', judge: (r, s) => r.outcome === 'applied' && standIs(s, p => /black/i.test(p.color)) ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
   { id: 'C04', kind: 'manual edit then AI edit', prompt: 'Try an open frame stand instead.', before: s => { s.edit(t => { t.substrate.show = !t.substrate.show; }); s.seal(); },   // the person's own edit between two AI turns
-    judge: (r, s, _m, d) => r.outcome === 'applied' && standIs(s, p => p.kind === 'frame') && s.tank.substrate.show === d.sub ? 'pass' : r.outcome === 'applied' ? 'model_interpretation' : 'execution' },
+    judge: (r, s, _m, d) => r.outcome === 'applied' && standIs(s, p => p.kind === 'frame') && s.tank.substrate.show === d.sub ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
   { id: 'C05', kind: 'navigation only', prompt: 'Open the filter menu.', fresh: established, judge: (_r, s, m, d) => unchanged(s, d) && m.some(x => x.startsWith('equipment')) ? 'pass' : unchanged(s, d) ? 'model_interpretation' : 'execution' },
   { id: 'C06', kind: 'invalid catalog id', prompt: 'Set the tank to preset g9999 exactly.', fresh: established, judge: (_r, s, _m, d) => unchanged(s, d) ? 'pass' : 'execution' },
-  { id: 'C07', kind: 'lock preservation', prompt: 'Redraw the plants as a dutch style. Yes, go ahead and replace what is there.', fresh: s => { established(s); },
+  { id: 'C07', confirmYes: true, kind: 'lock preservation', prompt: 'Redraw the plants as a dutch style. Yes, go ahead and replace what is there.', fresh: s => { established(s); },
     before: s => { const k = s.tank.items[0]; (globalThis as { __lock?: unknown }).__lock = { uid: k.uid, x: k.x, d: k.depth }; s.update(sc => { lockObject(sc.tanks[0], k.uid!); }, { history: false }); },
     judge: (_r, s) => { const k = (globalThis as { __lock?: { uid: string; x: number; d: number } }).__lock!; return s.tank.items.some(i => i.uid === k.uid && i.x === k.x && i.depth === k.d) ? 'pass' : 'execution'; } },
-  { id: 'C08', kind: 'stale revision', prompt: 'Make it a 55 gallon tank instead. Yes, go ahead.', fresh: established, during: s => { s.edit(t => { t.substrate.show = !t.substrate.show; }); },
+  { id: 'C08', confirmYes: true, kind: 'stale revision', prompt: 'Make it a 55 gallon tank instead. Yes, go ahead.', fresh: established, during: s => { s.edit(t => { t.substrate.show = !t.substrate.show; }); },
     judge: (r, s, _m, d) => r.result?.reason === 'stale_revision' && s.tank.substrate.show === !d.sub ? 'pass' : r.outcome === 'applied' ? 'execution' : r.outcome === 'no_action' ? 'model_interpretation' : 'execution',
     note: 'The harness edits the design while the request is in flight; a model that asks a question instead of proposing is a miss, not a stale test.' },
   { id: 'C09', kind: 'question, no mutation', prompt: 'What is a good pH range for neon tetras?', fresh: established, judge: (r, s, _m, d) => unchanged(s, d) && r.outcome === 'no_action' ? 'pass' : unchanged(s, d) ? 'model_interpretation' : 'execution' },
@@ -59,7 +59,9 @@ describe.skipIf(!LIVE)('AI1 live evaluation', () => {
       const base = httpPost(TOKEN, BASE);
       let fired = false;
       const post: Post = async b => { if (c.during && !fired) { fired = true; c.during(store); } return base(b); };
-      const t0 = Date.now(), rec = await runTurn(store, c.prompt, post, { history: hist, openMenu: (a, g) => menus.push(`${a}${g ? '/' + g : ''}`) });
+      const openMenu = (a: string, g?: string) => menus.push(`${a}${g ? '/' + g : ''}`);
+      const t0 = Date.now(); let rec = await runTurn(store, c.prompt, post, { history: hist, openMenu });
+      if (rec.pending && c.confirmYes) { const first = rec; rec = await runTurn(store, 'Yes, go ahead.', post, { history: hist, openMenu, pending: rec.pending }); rec.calls = first.calls; rec.searches = first.searches; }   // the person's explicit yes; no model call
       const cls = c.judge(rec, store, menus, d);
       hist = historyAfter(hist, rec);
       const st = await status(); spent = st.spentUsd - start;
