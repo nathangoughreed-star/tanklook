@@ -1211,7 +1211,7 @@ function plantPlan(S: TankSetup, T: Tank, it: Item, more = it.growth != null) {
     return { x: dx * c + dd * s, y: groundHeight(S, T, x, d) - ground, z: dx * s - dd * c, w: Math.min(CARPET_W, 2 * groundInsideBy(S, T, x, d)) };
   };
   // (what grows past g0 is only built once the plant has a growth of its own: a starter set costs what it did)
-  const sw = `3d${plant3d.sway ? 's' : ''}${more ? '+' : ''}${plant3d.emerse ? '' : 'n'}${plant3d.variety ? 'v' + (plant3d.stemVar === 1 ? '' : plant3d.stemVar) : ''}${plant3d.tex === 'paint' ? '' : plant3d.tex}|`, kf = sw + (carpet ? `${type}|${it.seed}|${it.size}` : k);
+  const sw = `3d${plant3d.sway ? 's' : ''}${more ? '+' : ''}${plant3d.emerse ? '' : 'n'}${plant3d.variety ? 'v' + (plant3d.stemVar === 2 ? '' : plant3d.stemVar) : ''}${plant3d.tex === 'paint' ? '' : plant3d.tex}|`, kf = sw + (carpet ? `${type}|${it.seed}|${it.size}` : k);
   const args = [type, it.seed, h, { spread: it.spread, stems: it.stems, dens: it.dens, fill: tgt?.fill, reach: tgt?.reach, start: tgt?.start, wexp: tgt?.wexp, clip: clip.length ? clip : undefined, drop: drop || undefined, limbs: limbs.length ? limbs : undefined, host: host.length ? host : undefined }, g0, more, it.size] as const;
   let bend: { F: number; C?: number; water: boolean; walls: number[]; ks: string } | undefined;
   const aboveWater = S.water.on && y >= waterY(T, S.water.level) - 2 && PLANT3D[type]?.land; // (a land plant standing above the water, on a rock or wood: nothing to lie over at, lane OG3)
@@ -1263,7 +1263,7 @@ function plantWorker() {
   try { worker = typeof Worker === 'undefined' ? null : new Worker(new URL('./plantWorker.ts', import.meta.url), { type: 'module' }); } catch { worker = null; }
   if (worker) {
     worker.onmessage = (e: MessageEvent<JobOut>) => { busy = false; landed(e.data); pump(); };
-    worker.onerror = () => { worker?.terminate(); worker = null; busy = false; queue.length = 0; };
+    worker.onerror = () => { worker?.terminate(); worker = null; busy = false; queue.length = 0; inFlight.clear(); /* (a terminated worker never lands them) */ };
   }
   return worker;
 }
@@ -1324,7 +1324,7 @@ function landed(out: JobOut) {
   const { P } = w;
   // a carpet: where each leaflet lands is looked up here (the ground), a few ms at a time between frames; the worker
   // then sets it on the ground (12..40 ms in one go on this thread)
-  if (out.anchors) { busy = true; spotsFor(P, out.anchors, q => worker?.postMessage({ id: out.id, ground: q } satisfies PlantJob, [q.buffer])); return; }
+  if (out.anchors) { busy = true; spotsFor(P, out.anchors, q => worker?.postMessage({ id: out.id, ground: q } satisfies PlantJob, [q.buffer]), () => inFlight.get(out.id) === w); return; }
   inFlight.delete(out.id);
   const full = plants.get(P.kf) ?? remember(plants, P.kf, unpackGeometry(out.full!), PLANTS_MAX, dropPlant);
   let drawn = full;
@@ -1339,7 +1339,7 @@ function landed(out: JobOut) {
   toUpload(drawn);
 }
 /** Each leaflet's spot on the ground (x, y, z, w; NaN = left out), looked up at most ~4 ms at a time. */
-function spotsFor(P: Want['P'], a: Float32Array, done: (q: Float32Array) => void) {
+function spotsFor(P: Want['P'], a: Float32Array, done: (q: Float32Array) => void, alive: () => boolean = () => true) {
   const n = a.length / 2, q = new Float32Array(n * 4);
   let i = 0;
   const slice = () => {
@@ -1347,6 +1347,7 @@ function spotsFor(P: Want['P'], a: Float32Array, done: (q: Float32Array) => void
       const p = P.at(a[i * 2], a[i * 2 + 1]);
       if (p) q.set([p.x, p.y, p.z, p.w], i * 4); else q[i * 4] = NaN;
     }
+    if (!alive()) return; // (the worker failed meanwhile: its job was dropped)
     if (i < n) setTimeout(slice, 0); else done(q);
   };
   slice();

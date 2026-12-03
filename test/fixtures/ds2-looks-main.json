@@ -235,7 +235,7 @@
  },
  "planted-community/open": {
   "n": 62,
-  "h": 2404886384,
+  "h": 830188744,
   "sub": "custom",
   "ax": [
    1,
@@ -248,20 +248,20 @@
  },
  "planted-community/balanced": {
   "n": 81,
-  "h": 3277925340,
+  "h": 1101696409,
   "sub": "custom",
   "ax": [
    1,
    1,
    -0.402,
-   0.123,
+   0.122,
    1
   ],
   "mode": "live"
  },
  "planted-community/full": {
   "n": 159,
-  "h": 1916564425,
+  "h": 1725192575,
   "sub": "custom",
   "ax": [
    1,
@@ -326,26 +326,26 @@
  },
  "overgrown-garden/balanced": {
   "n": 58,
-  "h": 803806270,
+  "h": 1750949125,
   "sub": "custom",
   "ax": [
    1,
    0.847,
    -0.576,
-   -0.276,
+   -0.274,
    0.6
   ],
   "mode": "live"
  },
  "overgrown-garden/full": {
   "n": 93,
-  "h": 1183846035,
+  "h": 1738831167,
   "sub": "custom",
   "ax": [
    1,
    1,
    -0.545,
-   -0.532,
+   -0.509,
    0.5
   ],
   "mode": "live"
@@ -391,39 +391,39 @@
  },
  "driftwood-nature/open": {
   "n": 59,
-  "h": 182226384,
+  "h": 835953557,
   "sub": "custom",
   "ax": [
    1,
    0.936,
    -0.24,
-   -0.324,
+   -0.323,
    0.6
   ],
   "mode": "live"
  },
  "driftwood-nature/balanced": {
   "n": 118,
-  "h": 1559478262,
+  "h": 46477870,
   "sub": "custom",
   "ax": [
    1,
    1,
    0.236,
-   -0.221,
+   -0.218,
    0.714
   ],
   "mode": "live"
  },
  "driftwood-nature/full": {
   "n": 220,
-  "h": 4236564313,
+  "h": 1969818411,
   "sub": "custom",
   "ax": [
    1,
    1,
    -0.023,
-   -0.36,
+   -0.359,
    0.529
   ],
   "mode": "live"
@@ -469,26 +469,26 @@
  },
  "african-cichlid-rockscape/open": {
   "n": 18,
-  "h": 3477320147,
+  "h": 3642550357,
   "sub": "custom",
   "ax": [
    1,
    -1,
    -0.75,
-   0.491,
+   0.584,
    1
   ],
   "mode": "live"
  },
  "african-cichlid-rockscape/balanced": {
   "n": 37,
-  "h": 2226450853,
+  "h": 3265278159,
   "sub": "custom",
   "ax": [
    1,
    -1,
    -0.75,
-   0.341,
+   0.327,
    1
   ],
   "mode": "live"
@@ -508,39 +508,39 @@
  },
  "rocky-river-stream/open": {
   "n": 24,
-  "h": 1006196504,
+  "h": 3147354605,
   "sub": "gravel",
   "ax": [
    1,
    -1,
    -0.75,
-   0.674,
+   0.705,
    1
   ],
   "mode": "live"
  },
  "rocky-river-stream/balanced": {
   "n": 45,
-  "h": 1352327232,
+  "h": 3041144659,
   "sub": "gravel",
   "ax": [
    1,
    -0.445,
    -0.75,
-   -0.054,
+   -0.055,
    1
   ],
   "mode": "live"
  },
  "rocky-river-stream/full": {
   "n": 67,
-  "h": 2045926256,
+  "h": 1067686160,
   "sub": "gravel",
   "ax": [
    1,
    -0.056,
    -0.75,
-   -0.078,
+   -0.091,
    1
   ],
   "mode": "live"
@@ -625,13 +625,13 @@
  },
  "goldfish-palace/open": {
   "n": 25,
-  "h": 2357573454,
+  "h": 3896183284,
   "sub": "pea",
   "ax": [
    1,
    -1,
    -0.75,
-   0.687,
+   0.684,
    1
   ],
   "mode": "live"
@@ -1171,39 +1171,39 @@
  },
  "brackish-rocky-coast/open": {
   "n": 17,
-  "h": 115597052,
+  "h": 3518625444,
   "sub": "custom",
   "ax": [
    1,
    -1,
    -0.75,
-   0.64,
+   0.644,
    1
   ],
   "mode": "live"
  },
  "brackish-rocky-coast/balanced": {
   "n": 33,
-  "h": 410826624,
+  "h": 2454487308,
   "sub": "custom",
   "ax": [
    1,
    -1,
    -0.75,
-   0.43,
+   0.437,
    1
   ],
   "mode": "live"
  },
  "brackish-rocky-coast/full": {
   "n": 41,
-  "h": 1038802050,
+  "h": 2074099602,
   "sub": "custom",
   "ax": [
    1,
    -1,
    -0.75,
-   0.594,
+   0.595,
    1
   ],
   "mode": "live"

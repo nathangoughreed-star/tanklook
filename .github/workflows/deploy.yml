@@ -81,7 +81,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -110,6 +110,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # 2026-12-03: runs 47168619088 and 47174221075 failed with 'No artifacts named "github-pages" were found' although the artifact
+      # existed once the run ended: deploy-pages looked it up ~1 s after upload-pages-artifact finished (GitHub API lag; the reused-dist
+      # path is fast enough to hit it). Pause, and retry once after a longer wait before failing.
+      - if: steps.guard.outputs.go == 'true'
+        run: sleep 10
       - id: deployment
         if: steps.guard.outputs.go == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.guard.outputs.go == 'true' && steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: deployment2
+        if: steps.guard.outputs.go == 'true' && steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

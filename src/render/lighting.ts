@@ -7,7 +7,7 @@
 // with the room light off, the tank is the only light in the room (Nathan, 2026-10-08).
 import * as THREE from 'three';
 import { ALGAE_GLSL, ALGAE_STEP, AU, setAlgaeUniforms } from './algae';
-import { WATER_FILTER_GLSL, waterHue } from './waterTint';
+import { WATER_FILTER_GLSL, WATER_SPAN, waterHue } from './waterTint';
 import { FXU } from './fx';
 import { SWIM, SWIM_DECL, SWIM_VERT } from './swim';
 import { MOUTH_DECL, MOUTH_FRAG_CUT, MOUTH_FRAG_TINT } from './mouth'; // MG2
@@ -193,12 +193,18 @@ void aqBow(vec3 o, vec3 dv, inout float a, inout float b) {
  */
 export function waterVolumeMaterial() {
   return new THREE.ShaderMaterial({
-    uniforms: { uWater: LU.uWater, uClip: LU.uClip, uClipN: LU.uClipN, uWCol: LU.uWCol, uWTint: LU.uWTint, uPopV: LU.uPop, uXr: { value: 0 } },
+    uniforms: { uWater: LU.uWater, uClip: LU.uClip, uClipN: LU.uClipN, uWCol: LU.uWCol, uWTint: LU.uWTint, uPopV: LU.uPop, uXr: { value: 0 }, uFxAbs: FXU.uFxAbs },
     vertexShader: 'varying vec3 vP; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `uniform vec4 uWater, uWTint; uniform vec3 uWCol; uniform float uXr; varying vec3 vP;
+    fragmentShader: `uniform vec4 uWater, uWTint; uniform vec3 uWCol; uniform float uXr, uFxAbs; varying vec3 vP;
 ${WATER_FILTER_GLSL}
 void main() {
   vec3 f = aqWaterFilter();
+  if (uFxAbs > 0.5) { // V18 hybrid: the same exp(-sigma * path) as the shaded surfaces, path = the sightline's length in the water box
+    vec3 o = cameraPosition, dv = vP - o; dv = mix(dv, vec3(1e-3), step(abs(dv), vec3(1e-3)));
+    vec3 t0 = (vec3(0.0, 0.0, -uWater.z) - o) / dv, t1 = (vec3(uWater.x, uWater.y, 0.0) - o) / dv, tn = min(t0, t1), tf = max(t0, t1);
+    float a0 = max(max(tn.x, tn.y), max(tn.z, 0.0)), b0 = min(min(tf.x, tf.y), min(tf.z, 1.0));
+    f = exp(-aqWaterSigma() * (max(b0 - a0, 0.0) * length(dv)));
+  }
   // (a ShaderMaterial writes no colour-space conversion: the multiply happens on the sRGB page, so the filter is sRGB too)
   vec3 fs = mix(f * 12.92, 1.055 * pow(f, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, f));
   gl_FragColor = uXr > 0.5 ? vec4(uWCol * 0.85, 1.0 - dot(f, vec3(0.2126, 0.7152, 0.0722))) : vec4(fs, 1.0);
@@ -333,7 +339,7 @@ const AQ_VERT = 'varying vec3 vAqP; varying vec3 vAqN;';
 const AQ_FRAG = `
 uniform vec4 uEm[${AQ_MAX}]; uniform int uEmN; uniform float uMode, uAmb, uBright, uNorm, uBeamM, uRef, uCard, uSub, uFish, uPane; uniform vec3 uLCol;
 float aqSpec = 0.0;
-uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue, uFxRelief; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
+uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue, uFxRelief, uFxAbs; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
 uniform float uKeyDir, uKeyAtt, uKeyComp, uKeySat; uniform vec4 uKeyK;
 uniform float uFishCap; uniform float uRoomMat, uRoomK, uSpillR, uTankRound, uAlgH; uniform vec3 uSpill, uTankMin, uTankMax; uniform vec4 uWater, uWTint; uniform vec3 uWCol; uniform float uPop, uFishCard, uFishRing;
 varying vec3 vAqP; varying vec3 vAqN;
@@ -654,11 +660,11 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
       'float aqWP = uWater.w > 0.0 || (uFxDepth > 0.5 && uCausK.z > 0.5) ? aqWaterPath() : 0.0, aqPk = 1.0 - 0.6 * uPop * max(uFish, uFishCard);\n' +
       // depth (plan VF6, fx depth): the farther the sightline runs through water, the less saturated and the nearer the
       // water's hue, up to DEPTH_MAX at the tank's depth; luminance kept (no haze, no brightness loss: Nathan rejected a fog)
-      'if (aqWP > 0.0 && uFxDepth > 0.5 && uCausK.z > 0.5) { float aqY = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));\n' +
+      'if (aqWP > 0.0 && uFxDepth > 0.5 && uCausK.z > 0.5 && uFxAbs < 0.5) { float aqY = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));\n' +
       // and everything seen through the water a little richer first (Nathan 2026-11-12: keep the depth, boost saturation)
       `  outgoingLight = max(mix(vec3(aqY), outgoingLight, ${(1+DEPTH_SAT).toFixed(2)}), 0.0);\n` +
       `  outgoingLight = mix(outgoingLight, aqY * mix(vec3(1.0), uWTint.rgb / max(dot(uWTint.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.05), ${DEPTH_HUE.toFixed(2)}), ${DEPTH_MAX.toFixed(3)} * aqPk * smoothstep(${DEPTH_FROM.toFixed(2)}, 1.0, aqWP / max(uWater.z, 1.0))); }\n` +
-      'if (uWater.w > 0.0) { float aqF = smoothstep(0.0, 0.5, aqWP) * aqPk; outgoingLight = outgoingLight * mix(vec3(1.0), aqWaterFilter(), aqF) + aqWaterVeil() * (aqF * min(dot(aqLt, vec3(0.2126, 0.7152, 0.0722)), 1.0)); }\n' +
+      'if (uFxAbs > 0.5) { if (uWater.w > 0.0) outgoingLight = outgoingLight * exp(-aqWaterSigma() * (aqWP * aqPk)) + aqWaterVeil() * ((1.0 - exp(-aqWP / ' + WATER_SPAN.toFixed(1) + ')) / 0.632 * aqPk * min(dot(aqLt, vec3(0.2126, 0.7152, 0.0722)), 1.0)); }\n  else if (uWater.w > 0.0) { float aqF = smoothstep(0.0, 0.5, aqWP) * aqPk; outgoingLight = outgoingLight * mix(vec3(1.0), aqWaterFilter(), aqF) + aqWaterVeil() * (aqF * min(dot(aqLt, vec3(0.2126, 0.7152, 0.0722)), 1.0)); }\n' +
       // light map on the substrate (beam overlay on): false colour by level, a dark contour line at each doubling (valued by ui/lightContours), the
       // grain kept faintly so the relief still reads; replaces the lit colour and the water haze
       'if (uMapOn > 0.5 && uSub > 0.5) { float aqI = max(aqIrr(), 1e-6), aqT = log2(aqI / uMapDiv);\n' +

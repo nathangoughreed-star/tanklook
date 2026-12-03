@@ -8,3 +8,11 @@ shots/
 dist-perf/
 dist-perfn/
 dist-perf2/
+
+# AI1 assistant: local spend accounting and secrets (never commit)
+.assistant-data/
+.env.local
+.env*.local
+
+# Control Center generated snapshot (local only; may contain session ids from the ledger)
+tools/control-center/data/

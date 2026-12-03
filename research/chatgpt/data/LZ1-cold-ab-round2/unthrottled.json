@@ -1,0 +1,1037 @@
+{
+ "at": "2026-12-03T20:28:08.792Z",
+ "size": "1050x850",
+ "dirs": [
+  "before",
+  "after"
+ ],
+ "runs": [
+  {
+   "round": 0,
+   "view": "betta-bowl",
+   "build": "before",
+   "firstFrame": 12002,
+   "settled": 12002,
+   "glMs": 2693,
+   "programs": 43,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2530,
+     "at": 8246,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4161
+    },
+    {
+     "firstFrame": 4336
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "betta-bowl",
+   "build": "after",
+   "firstFrame": 11574,
+   "settled": 15225,
+   "glMs": 1812,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1364,
+     "at": 8351,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3519
+    },
+    {
+     "firstFrame": 3135
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "planted",
+   "build": "before",
+   "firstFrame": 14451,
+   "settled": 14759,
+   "glMs": 1824,
+   "programs": 58,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 510,
+     "at": 13155,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "bufferData",
+     "ms": 372,
+     "at": 12535,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 258,
+     "at": 14179,
+     "stack": "",
+     "len": 13545,
+     "marks": [
+      "transmission"
+     ]
+    },
+    {
+     "call": "bufferData",
+     "ms": 224,
+     "at": 12923,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "bufferData",
+     "ms": 105,
+     "at": 12412,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4655
+    },
+    {
+     "firstFrame": 3962
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "planted",
+   "build": "after",
+   "firstFrame": 13682,
+   "settled": 14141,
+   "glMs": 1284,
+   "programs": 58,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 342,
+     "at": 13008,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "bufferData",
+     "ms": 134,
+     "at": 12846,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 131,
+     "at": 13537,
+     "stack": "",
+     "len": 13518,
+     "marks": [
+      "transmission"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 113,
+     "at": 13971,
+     "stack": "",
+     "len": 38398,
+     "marks": [
+      "aqLight",
+      "transmission"
+     ]
+    },
+    {
+     "call": "bufferData",
+     "ms": 104,
+     "at": 12726,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "bufferData",
+     "ms": 103,
+     "at": 12607,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3595
+    },
+    {
+     "firstFrame": 3458
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "reef",
+   "build": "before",
+   "firstFrame": 11105,
+   "settled": 11105,
+   "glMs": 238,
+   "programs": 53,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 2654
+    },
+    {
+     "firstFrame": 2629
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "reef",
+   "build": "after",
+   "firstFrame": 9445,
+   "settled": 9445,
+   "glMs": 282,
+   "programs": 53,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 3991
+    },
+    {
+     "firstFrame": 2202
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "betta-bowl",
+   "build": "after",
+   "firstFrame": 10206,
+   "settled": 12853,
+   "glMs": 2882,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2443,
+     "at": 5998,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2616
+    },
+    {
+     "firstFrame": 2487
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "betta-bowl",
+   "build": "before",
+   "firstFrame": 9343,
+   "settled": 12342,
+   "glMs": 2022,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1594,
+     "at": 6869,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2475
+    },
+    {
+     "firstFrame": 2387
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "planted",
+   "build": "after",
+   "firstFrame": 11605,
+   "settled": 12092,
+   "glMs": 1162,
+   "programs": 58,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 117,
+     "at": 11828,
+     "stack": "",
+     "len": 38398,
+     "marks": [
+      "aqLight",
+      "transmission"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 105,
+     "at": 11102,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4013
+    },
+    {
+     "firstFrame": 3098
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "planted",
+   "build": "before",
+   "firstFrame": 11907,
+   "settled": 33310,
+   "glMs": 5162,
+   "programs": 59,
+   "slow": [
+    {
+     "call": "bufferData",
+     "ms": 217,
+     "at": 10857,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 175,
+     "at": 11913,
+     "stack": "",
+     "len": 38398,
+     "marks": [
+      "aqLight",
+      "transmission"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 106,
+     "at": 12182,
+     "stack": "",
+     "len": 38398,
+     "marks": [
+      "aqLight",
+      "transmission"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 103,
+     "at": 11329,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 100,
+     "at": 11534,
+     "stack": "",
+     "len": 38975,
+     "marks": [
+      "aqLight",
+      "transmission"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3093
+    },
+    {
+     "firstFrame": 3097
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "reef",
+   "build": "after",
+   "firstFrame": 10039,
+   "settled": 14649,
+   "glMs": 980,
+   "programs": 53,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 115,
+     "at": 10455,
+     "stack": "",
+     "len": 38432,
+     "marks": [
+      "aqLight",
+      "transmission"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2064
+    },
+    {
+     "firstFrame": 1933
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "reef",
+   "build": "before",
+   "firstFrame": 8976,
+   "settled": 8976,
+   "glMs": 447,
+   "programs": 53,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 259,
+     "at": 7829,
+     "stack": "",
+     "len": 12160,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2353
+    },
+    {
+     "firstFrame": 1937
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "betta-bowl",
+   "build": "before",
+   "firstFrame": 7939,
+   "settled": 11296,
+   "glMs": 1929,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1544,
+     "at": 5967,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2391
+    },
+    {
+     "firstFrame": 2333
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "betta-bowl",
+   "build": "after",
+   "firstFrame": 8483,
+   "settled": 11290,
+   "glMs": 2401,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2001,
+     "at": 5188,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2429
+    },
+    {
+     "firstFrame": 2316
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "planted",
+   "build": "before",
+   "firstFrame": 10656,
+   "settled": 14963,
+   "glMs": 1917,
+   "programs": 59,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 209,
+     "at": 10409,
+     "stack": "",
+     "len": 2119,
+     "marks": []
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 198,
+     "at": 10671,
+     "stack": "",
+     "len": 38377,
+     "marks": [
+      "aqLight",
+      "transmission"
+     ]
+    },
+    {
+     "call": "bufferData",
+     "ms": 144,
+     "at": 9931,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 107,
+     "at": 10110,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 103,
+     "at": 10905,
+     "stack": "",
+     "len": 38398,
+     "marks": [
+      "aqLight",
+      "transmission"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2923
+    },
+    {
+     "firstFrame": 2704
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "planted",
+   "build": "after",
+   "firstFrame": 10652,
+   "settled": 15142,
+   "glMs": 1382,
+   "programs": 59,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 143,
+     "at": 10122,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2850
+    },
+    {
+     "firstFrame": 2764
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "reef",
+   "build": "before",
+   "firstFrame": 7786,
+   "settled": 7786,
+   "glMs": 187,
+   "programs": 53,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 2132
+    },
+    {
+     "firstFrame": 1919
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "reef",
+   "build": "after",
+   "firstFrame": 8996,
+   "settled": 8996,
+   "glMs": 202,
+   "programs": 53,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 2129
+    },
+    {
+     "firstFrame": 1924
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "betta-bowl",
+   "build": "after",
+   "firstFrame": 8466,
+   "settled": 11614,
+   "glMs": 2652,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2249,
+     "at": 5611,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2576
+    },
+    {
+     "firstFrame": 2307
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "betta-bowl",
+   "build": "before",
+   "firstFrame": 9485,
+   "settled": 11803,
+   "glMs": 1994,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1591,
+     "at": 5802,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2794
+    },
+    {
+     "firstFrame": 2838
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "planted",
+   "build": "after",
+   "firstFrame": 11638,
+   "settled": 12034,
+   "glMs": 548,
+   "programs": 58,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 3871
+    },
+    {
+     "firstFrame": 3337
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "planted",
+   "build": "before",
+   "firstFrame": 12656,
+   "settled": 12656,
+   "glMs": 1093,
+   "programs": 58,
+   "slow": [
+    {
+     "call": "bufferData",
+     "ms": 254,
+     "at": 11718,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "bufferData",
+     "ms": 223,
+     "at": 11480,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 141,
+     "at": 12129,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "bufferData",
+     "ms": 133,
+     "at": 11988,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3332
+    },
+    {
+     "firstFrame": 3199
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "reef",
+   "build": "after",
+   "firstFrame": 10977,
+   "settled": 10977,
+   "glMs": 170,
+   "programs": 53,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 2801
+    },
+    {
+     "firstFrame": 2452
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "reef",
+   "build": "before",
+   "firstFrame": 11504,
+   "settled": 15207,
+   "glMs": 601,
+   "programs": 53,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 2477
+    },
+    {
+     "firstFrame": 2149
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "betta-bowl",
+   "build": "before",
+   "firstFrame": 8954,
+   "settled": 11555,
+   "glMs": 927,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 533,
+     "at": 5392,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2457
+    },
+    {
+     "firstFrame": 2380
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "betta-bowl",
+   "build": "after",
+   "firstFrame": 8671,
+   "settled": 11516,
+   "glMs": 2751,
+   "programs": 44,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2319,
+     "at": 5577,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2510
+    },
+    {
+     "firstFrame": 2389
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "planted",
+   "build": "before",
+   "firstFrame": 11574,
+   "settled": 12119,
+   "glMs": 923,
+   "programs": 58,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 322,
+     "at": 11054,
+     "stack": "",
+     "len": 12198,
+     "marks": [
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 144,
+     "at": 11770,
+     "stack": "",
+     "len": 38398,
+     "marks": [
+      "aqLight",
+      "transmission"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4414
+    },
+    {
+     "firstFrame": 3195
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "planted",
+   "build": "after",
+   "firstFrame": 12315,
+   "settled": 12579,
+   "glMs": 1291,
+   "programs": 58,
+   "slow": [
+    {
+     "call": "bufferData",
+     "ms": 639,
+     "at": 11030,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "bufferData",
+     "ms": 170,
+     "at": 11717,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3780
+    },
+    {
+     "firstFrame": 3561
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "reef",
+   "build": "before",
+   "firstFrame": 10991,
+   "settled": 15154,
+   "glMs": 928,
+   "programs": 53,
+   "slow": [
+    {
+     "call": "bufferData",
+     "ms": 266,
+     "at": 8779,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 2064
+    },
+    {
+     "firstFrame": 1907
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "reef",
+   "build": "after",
+   "firstFrame": 15948,
+   "settled": 15948,
+   "glMs": 1549,
+   "programs": 53,
+   "slow": [
+    {
+     "call": "shaderSource",
+     "ms": 674,
+     "at": 9021,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    },
+    {
+     "call": "shaderSource",
+     "ms": 211,
+     "at": 7878,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 6574
+    },
+    {
+     "firstFrame": 4108
+    }
+   ]
+  }
+ ]
+}

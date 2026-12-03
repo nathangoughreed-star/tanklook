@@ -67,6 +67,7 @@ export async function bootShell() {
   render(<App store={store} viewHost={viewHost} profile={loadProfile} save={save} preview={preview} files={files} viewer={() => viewer} />, root);
 
   viewer = new Viewer(canvas, viewHost, store);
+  if (bh.scene === 'loco1') void import('../behavior/loco1Scene').then(m => m.loco1Controls(viewer!, store)); // BH4 lab bench: prescribed turns, views, slow playback, trace overlay
   if (bh.scene === 'fins1') void import('../behavior/fins1Scene').then(m => m.fins1Controls(viewer!, new URLSearchParams(location.search).get('fins') ?? '111')); // R239: live A/B keys for the fin review tank
   if (bh.scene === 'mouth1') void import('../behavior/mouth1Scene').then(m => { const q = new URLSearchParams(location.search); m.mouth1Controls(viewer!, q.get('mouthmode') ?? 'mix', [+(q.get('g') ?? 0), +(q.get('o') ?? 0), +(q.get('p') ?? 0), +(q.get('t') ?? 0)]); });   // MG2: scripted channels
   watchLiveArt(store, viewer); // FD: the build-B fish art of this scene loads now, the first build waits for it (src/art/liveFish.ts)
