@@ -4,6 +4,13 @@
 import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
+// `node scripts/status.mjs --json [--offline]`: print the read-only snapshot used by the local Control Center and exit (writes nothing)
+if (process.argv.includes('--json')) {
+  const { buildSnapshot } = await import('./ledger-snapshot.mjs');
+  process.stdout.write(JSON.stringify(await buildSnapshot({ offline: process.argv.includes('--offline') })));
+  process.exit(0);
+}
+
 const git = a => { try { return execSync('git ' + a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
 git('fetch -q origin main');
 git('fetch -q --prune origin "+refs/heads/ready/*:refs/remotes/origin/ready/*" "+refs/heads/failed/*:refs/remotes/origin/failed/*"');

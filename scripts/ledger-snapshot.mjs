@@ -1,24 +1,13 @@
-// YourArium Control Center V1: read-only local dashboard. Spec: GitHub issue #4; notes: tools/control-center/README.md
-//   node scripts/control-center.mjs              refresh snapshot (git fetch + live version) then serve on http://127.0.0.1:4173 and open it
-//   node scripts/control-center.mjs --cached     serve the last snapshot without touching git/network (refresh button still works)
-//   node scripts/control-center.mjs --snapshot   only write the snapshot and print a one-line summary
-//   flags: --no-open  --port N  --offline (skip git fetch + live version; marks sources as stale)
-// Reads research/requests.md, decisions.md, chatgpt/lanes.json, git, https://tanklook.com/version.json. Writes only
-// tools/control-center/data/snapshot.json (gitignored). No agents, no paid APIs, no database.
-import { execSync, spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
-import { dirname, join, extname, resolve } from 'node:path';
+// YourArium adapter side of the (separate, local) Control Center: builds ONE read-only JSON snapshot of the request ledger,
+// decisions, lanes, queue and live version. Exposed as `node scripts/status.mjs --json` (prints JSON to stdout, writes nothing).
+// Pure parse/classify logic lives in scripts/ledger-lib.mjs (tests: test/controlcenter.test.ts). No agents, no paid APIs.
+import { execSync } from 'node:child_process';
+import { readFileSync, statSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseRequests, parseDecisions, classify, checkLane, buildDecisions, evidenceLinks, shasIn, BUCKET_LABEL, REPO } from './ledger-lib.mjs';
+import { parseRequests, parseDecisions, classify, checkLane, buildDecisions, evidenceLinks, BUCKET_LABEL, REPO } from './ledger-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const UI = join(ROOT, 'tools', 'control-center');
-const SNAP = join(UI, 'data', 'snapshot.json');
-const args = process.argv.slice(2);
-const flag = f => args.includes(f);
-const port = Number(args[args.indexOf('--port') + 1]) || 4173;
-
 const git = a => { try { return execSync('git ' + a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
 
 export async function buildSnapshot({ offline = false } = {}) {
@@ -98,36 +87,6 @@ export async function buildSnapshot({ offline = false } = {}) {
     usage: { known: false, note: 'Actual usage totals are not collected by any existing public tool; shown as unknown (no custom telemetry in V1).' },
     decisions: decisionCards, lanes: { updated: lanes.updated, note: lanes.note || '', rows: laneRows }, reconciliation, requests,
   };
-  mkdirSync(dirname(SNAP), { recursive: true });
-  writeFileSync(SNAP, JSON.stringify(snapshot));
   return snapshot;
 }
 
-const summary = s => `snapshot: ${s.totals.requests} requests (${Object.entries(s.counts).map(([k, v]) => k + ' ' + v).join(', ')}), ${s.decisions.length} decision cards, ${s.lanes.rows.length} lanes, main build ${s.main.build}, live ${s.live ? s.live.build : 'unknown'}, ${s.errors.length} error(s), ${s.elapsedMs} ms`;
-
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  let snap;
-  if (flag('--cached') && existsSync(SNAP)) console.log('using cached snapshot ' + JSON.parse(readFileSync(SNAP, 'utf8')).generatedAt);
-  else { snap = await buildSnapshot({ offline: flag('--offline') }); console.log(summary(snap)); }
-  if (flag('--snapshot')) process.exit(0);
-  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.css': 'text/css' };
-  const server = createServer(async (req, res) => {
-    const url = new URL(req.url, 'http://127.0.0.1');
-    if (req.method === 'POST' && url.pathname === '/api/refresh') {
-      try { const s = await buildSnapshot({ offline: flag('--offline') }); res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ ok: true, summary: summary(s) })); }
-      catch (e) { res.writeHead(500, { 'content-type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: String(e.message) })); }
-      return;
-    }
-    if (req.method !== 'GET') { res.writeHead(405); res.end(); return; }
-    const rel = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-    const file = resolve(UI, rel);
-    if (!file.startsWith(UI) || !existsSync(file) || !statSync(file).isFile() || /(^|[\\/])README/i.test(rel)) { res.writeHead(404); res.end('not found'); return; }
-    res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
-    res.end(readFileSync(file));
-  });
-  server.listen(port, '127.0.0.1', () => {
-    const u = `http://127.0.0.1:${port}/`;
-    console.log('Control Center: ' + u + '  (Ctrl+C to stop)');
-    if (!flag('--no-open') && process.platform === 'win32') spawn('cmd', ['/c', 'start', '', u], { detached: true, stdio: 'ignore' }).unref();
-  });
-}
