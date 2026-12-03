@@ -14,3 +14,4 @@
 2026-12-03T16:38:14Z run=47150177138 result=green entries=2 landed=ed8bd1a9 wall_s=792 oldest_entry_age_s=0 attempts=0
 2026-12-03T16:49:54Z run=47152950774 result=red-2 entries=2 wall_s=654
 2026-12-03T17:04:56Z run=47155275634 result=green entries=1 landed=a53b46bd wall_s=858 oldest_entry_age_s=0 attempts=0
+2026-12-03T17:16:42Z run=47158258375 result=red-1 entries=1 wall_s=661
