@@ -7,6 +7,7 @@ import path from 'node:path';
 import { loadConfig } from './config.mjs';
 import { createBudget } from './budget.mjs';
 import { createAnthropic } from './provider.mjs';
+import { createClaudeCli } from './provider-cli.mjs';
 import { createHandler, fileLog } from './handler.mjs';
 
 let config;
@@ -15,7 +16,7 @@ const dir = path.resolve(config.dataDir);
 let budget;
 try { budget = createBudget({ file: path.join(dir, 'spend.json'), capUsd: config.monthlyCapUsd }); } catch (e) { console.error(`assistant: not started (spend accounting failed: ${e.message}). Fix or delete ${dir}/spend.json only if you know the true spend.`); process.exit(1); }
 const handle = createHandler({
-  config, budget, provider: createAnthropic({ apiKey: config.apiKey, model: config.model, timeoutMs: config.timeoutMs }),
+  config, budget, provider: config.provider === 'claude-code' ? createClaudeCli({ model: config.model, timeoutMs: Math.max(config.timeoutMs, 90000) }) : createAnthropic({ apiKey: config.apiKey, model: config.model, timeoutMs: config.timeoutMs }),
   killed: () => fs.existsSync(path.join(dir, 'KILL')), log: fileLog(dir),
 });
 
@@ -29,4 +30,4 @@ const server = http.createServer((req, res) => {
     res.writeHead(r.status, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(r.json));
   });
 });
-server.listen(config.port, '127.0.0.1', () => console.log(`assistant: listening on http://127.0.0.1:${config.port} (model ${config.model}, cap $${config.monthlyCapUsd}/month, spent so far $${budget.status().spentUsd}). Stop with Ctrl+C; touch ${path.join(dir, 'KILL')} to switch off.`));
+server.listen(config.port, '127.0.0.1', () => console.log(`assistant: listening on http://127.0.0.1:${config.port} (provider ${config.provider}, model ${config.model}, cap $${config.monthlyCapUsd}/month, spent so far $${budget.status().spentUsd}). Stop with Ctrl+C; touch ${path.join(dir, 'KILL')} to switch off.`));

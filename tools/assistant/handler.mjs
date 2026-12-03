@@ -66,7 +66,7 @@ export function createHandler({ config, budget, provider, now = () => Date.now()
     const t0 = now();
     try {
       const r = await provider.complete({ system, messages: body.messages, tools: TOOLS, maxTokens: config.maxOutputTokens });
-      const cost = costUsd(config, r.usage.inputTokens, r.usage.outputTokens);
+      const cost = Number.isFinite(r.usage.costUsd) ? r.usage.costUsd : costUsd(config, r.usage.inputTokens, r.usage.outputTokens);   // claude-code reports its own notional figure
       budget.settle(rid, cost);
       const content = r.content.filter(b => b.type === 'text' || b.type === 'tool_use').slice(0, 8).map(b => b.type === 'text' ? { type: 'text', text: String(b.text).slice(0, 1200) } : { type: 'tool_use', id: String(b.id).slice(0, 80), name: String(b.name).slice(0, 40), input: b.input });
       const usage = { inputTokens: r.usage.inputTokens, outputTokens: r.usage.outputTokens, costUsd: +cost.toFixed(6), latencyMs: now() - t0, requestId: r.requestId, model: provider.model };
