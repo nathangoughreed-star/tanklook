@@ -200,6 +200,9 @@ export function classify(r, ctx) {
 
 export const BUCKET_LABEL = { me: 'Waiting on me', chatgpt: 'Waiting on ChatGPT', claude: 'Waiting on Claude', finished: 'Finished', system: 'System / blocked', backlog: 'Backlog / not approved', unknown: 'Unverified / unknown', closed_nobuild: 'Closed, no build' };
 
+// lane-state vocabulary (coordinator-reported in lanes.json `state`, with a `verified` timestamp); not process monitoring
+export const LANE_STATES = ['executing', 'background-job', 'dependency-blocked', 'idle-actionable', 'idle-none'];
+
 /** Lane check: verify shas named in a lane's text against git; compare a MERGED claim to git. */
 export function checkLane(l, ctx) {
   const text = `${l.status || ''} ${l.unpushed || ''}`;
@@ -210,7 +213,8 @@ export function checkLane(l, ctx) {
   const disc = [];
   if (claimsMerged && known.length && !known.some(ctx.isOnMain)) disc.push('lane says MERGED but no listed sha is on origin/main');
   if (claimsMerged && !known.length) disc.push('lane says merged but names no verifiable sha');
-  return { id: l.id, title: l.title, owner: l.owner, status: l.status, unpushed: l.unpushed, reportedBy: 'coordinator (lanes.json, hand-edited)', gitVerification: verified ? 'verified by git for the listed shas' : 'not verifiable (no sha in the lane text)', verified, discrepancies: disc };
+  if (l.state && !LANE_STATES.includes(l.state)) disc.push(`lane state "${l.state}" is not in the vocabulary (${LANE_STATES.join(', ')})`);
+  return { id: l.id, title: l.title, owner: l.owner, status: l.status, unpushed: l.unpushed, state: l.state || null, stateVerifiedAt: l.verified || null, reportedBy: 'coordinator (lanes.json, hand-edited)', gitVerification: verified ? 'verified by git for the listed shas' : 'not verifiable (no sha in the lane text)', verified, discrepancies: disc };
 }
 
 export function buildDecisions(waiting, requests) {

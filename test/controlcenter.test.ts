@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { parseRequests, classify, checkLane, splitCells, parseDecisions, evidenceLinks } from '../scripts/ledger-lib.mjs';
 
 const HEAD = '| # | Asked (date) | Nathan\'s ask (short) | Chat | Branch / sha | Merged (build) = expected live by | Live check | Next step |\n|---|---|---|---|---|---|---|---|\n';
-const ONMAIN = 'aaaa1111', LIVE = 'bbbb2222', READY = 'cccc3333', FAILED = 'dddd4444', ORPHAN = 'eeee5555';
+const ONMAIN = 'aaaa1111', LIVE = 'bbbb2222', READY = 'cccc3333', FAILED = 'dddd4444';
 const mk = (over: any = {}) => ({
   has: (s: string) => s !== 'ffff9999', isOnMain: (s: string) => [ONMAIN, LIVE].includes(s), isLive: (s: string) => s === LIVE,
   queue: (s: string) => s === READY ? { kind: 'ready', ref: 'ready/x' } : s === FAILED ? { kind: 'failed', ref: 'failed/y', recovered: over.recovered ?? null } : null,
@@ -121,6 +121,12 @@ describe('classify: stage x next actor, source precedence', () => {
 });
 
 describe('lanes and evidence', () => {
+  it('lane state vocabulary: reported state + verified timestamp pass through; unknown vocabulary is flagged; missing is null', () => {
+    const ok = checkLane({ id: 'A', status: 'x', state: 'background-job', verified: '2026-12-03 21:00 UTC' }, mk());
+    expect(ok).toMatchObject({ state: 'background-job', stateVerifiedAt: '2026-12-03 21:00 UTC' }); expect(ok.discrepancies).toEqual([]);
+    expect(checkLane({ id: 'B', status: 'x', state: 'napping' }, mk()).discrepancies[0]).toMatch(/not in the vocabulary/);
+    expect(checkLane({ id: 'C', status: 'x' }, mk())).toMatchObject({ state: null, stateVerifiedAt: null });
+  });
   it('lane that claims MERGED with no verifiable sha is a discrepancy; verified shas are labelled', () => {
     const c = checkLane({ id: 'LZ1', status: 'MERGED to main', unpushed: '-' }, mk());
     expect(c.discrepancies[0]).toMatch(/no verifiable sha/); expect(c.reportedBy).toMatch(/coordinator/);

@@ -66,7 +66,7 @@ const waiting = lines.filter(l => /^\|\s*W\d+/.test(l)).map(l => { const c = l.s
 const waitRows = open.filter(l => /waits on nathan|waiting on nathan|ask nathan/i.test(l)).map(l => '- ' + cell(l.split('|')[1]) + ': ' + cut(l.split('|')[3], 120));
 
 // coordinator-reported lanes
-const laneRows = lanes.lanes.map(x => `| ${x.id} | ${cut(x.title, 60)} | ${cut(x.owner || '', 30)} | ${cut(x.status, 40)} | ${cut(x.unpushed || '-', 110)} |`);
+const laneRows = lanes.lanes.map(x => `| ${x.id} | ${cut(x.title, 60)} | ${cut(x.owner || '', 30)} | ${cut(x.state || 'not reported', 20)} | ${cut(x.verified || '-', 24)} | ${cut(x.status, 40)} | ${cut(x.unpushed || '-', 110)} |`);
 const q = r => `  - ${r.ref} @ ${r.sha} (${r.date}): ${cut(r.subject, 80)}`;
 
 const md = `# STATUS (generated; do not edit by hand)
