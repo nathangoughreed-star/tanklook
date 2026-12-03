@@ -1,0 +1,4 @@
+# V31 school flex (BH4, 2026-12-02)
+Old-sim water-column fish (neon, harlequin, rummynose, danio ...) had bend 0, finCalm 0, finAmp 1 in 100 % of frames. `src/behavior/schoolFlex.ts` wraps that sim (lazy chunk only): turn C-bend (tail to the inside, up to 0.22 BL) + slow per-fish S-sway, roll bank 11 deg x yaw rate/260 + slow wander, finCalm / finAmp drift with per-fish phases. Dev switch `window.__noFlex` gives a same-pose before.
+Measured over 120 s of the live mixed sim (scripts/bh4-school.mjs stats), 8 neon + 6 harlequin in ?scene=bh1&bh: bend zero-frames 100 % -> 0 %, bend sd 0 -> 0.067 BL (max 0.23); roll sd 3.3 / 2.9 -> 4.5 / 4.6 deg; finCalm mean 0 -> 0.09-0.12 (max 0.74); finAmp sd 0 -> 0.11.
+Strip: research/behavior/s2/bh4-school-strip.png (same poses, flex off above, on below). Weak: the fish are only about 30 px long, the bend shows as a slight tail curve, not a dramatic C; judge it live.
