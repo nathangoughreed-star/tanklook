@@ -1,0 +1,2284 @@
+{
+  "commit": "5568b6375633312ed02bf17b7b078b82c47a7d14",
+  "dirty": "M src/render/lighting.ts\n M src/render/viewer.ts\n M src/scene/lightout.ts\n M test/lightout.test.ts",
+  "time": "2026-12-03T21:46:55.796Z",
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "base": "http://127.0.0.1:5645/",
+  "rounds": 10,
+  "frames": 0,
+  "settleMs": 1000,
+  "scenes": [
+    "src/examples/planted.json",
+    "src/examples/iwagumi.json",
+    "src/examples/ss2-blackwater.json",
+    "src/examples/reef.json",
+    "src/examples/ss2-clownnano.json",
+    "src/examples/betta-bowl.json"
+  ],
+  "records": [
+    {
+      "round": 0,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 31424152,
+      "heapTotalBytes": 34459648,
+      "embedderHeapUsedBytes": 4278632,
+      "backingStorageBytes": 199743328,
+      "dom": {
+        "documents": 1,
+        "nodes": 438,
+        "jsEventListeners": 90
+      },
+      "gpuGeometries": 419,
+      "gpuTextures": 78,
+      "programs": 59,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 1,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 39973168,
+      "heapTotalBytes": 42979328,
+      "embedderHeapUsedBytes": 4919448,
+      "backingStorageBytes": 344113806,
+      "dom": {
+        "documents": 1,
+        "nodes": 458,
+        "jsEventListeners": 90
+      },
+      "gpuGeometries": 616,
+      "gpuTextures": 94,
+      "programs": 73,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 1,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 45249064,
+      "heapTotalBytes": 47099904,
+      "embedderHeapUsedBytes": 5069400,
+      "backingStorageBytes": 408439012,
+      "dom": {
+        "documents": 1,
+        "nodes": 462,
+        "jsEventListeners": 90
+      },
+      "gpuGeometries": 634,
+      "gpuTextures": 100,
+      "programs": 66,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 1,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 47117436,
+      "heapTotalBytes": 49545216,
+      "embedderHeapUsedBytes": 5652760,
+      "backingStorageBytes": 453071993,
+      "dom": {
+        "documents": 1,
+        "nodes": 535,
+        "jsEventListeners": 90
+      },
+      "gpuGeometries": 678,
+      "gpuTextures": 155,
+      "programs": 68,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 1,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 49756312,
+      "heapTotalBytes": 51924992,
+      "embedderHeapUsedBytes": 5575808,
+      "backingStorageBytes": 482198697,
+      "dom": {
+        "documents": 1,
+        "nodes": 535,
+        "jsEventListeners": 90
+      },
+      "gpuGeometries": 669,
+      "gpuTextures": 156,
+      "programs": 67,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 1,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 50109472,
+      "heapTotalBytes": 51924992,
+      "embedderHeapUsedBytes": 5715472,
+      "backingStorageBytes": 496062322,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 174,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 279,
+      "triangles": 321571,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 1,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 55801268,
+      "heapTotalBytes": 58322944,
+      "embedderHeapUsedBytes": 5928456,
+      "backingStorageBytes": 501070285,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 174,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 2,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 60713680,
+      "heapTotalBytes": 62910464,
+      "embedderHeapUsedBytes": 6000056,
+      "backingStorageBytes": 508740490,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 868,
+      "gpuTextures": 175,
+      "programs": 78,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 2,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 65064620,
+      "heapTotalBytes": 67555328,
+      "embedderHeapUsedBytes": 5989744,
+      "backingStorageBytes": 513117825,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 773,
+      "gpuTextures": 175,
+      "programs": 70,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 2,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 65534752,
+      "heapTotalBytes": 68165632,
+      "embedderHeapUsedBytes": 6014784,
+      "backingStorageBytes": 519035373,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 732,
+      "gpuTextures": 175,
+      "programs": 71,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 2,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 67629488,
+      "heapTotalBytes": 70021120,
+      "embedderHeapUsedBytes": 6097024,
+      "backingStorageBytes": 522729210,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 696,
+      "gpuTextures": 175,
+      "programs": 70,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 2,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 67503424,
+      "heapTotalBytes": 69496832,
+      "embedderHeapUsedBytes": 6035104,
+      "backingStorageBytes": 525624793,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 175,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 280,
+      "triangles": 324067,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 2,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 73005444,
+      "heapTotalBytes": 75370496,
+      "embedderHeapUsedBytes": 6250616,
+      "backingStorageBytes": 530632756,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 175,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 3,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 77602424,
+      "heapTotalBytes": 80220160,
+      "embedderHeapUsedBytes": 6399240,
+      "backingStorageBytes": 538302949,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 868,
+      "gpuTextures": 176,
+      "programs": 78,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 3,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 81695060,
+      "heapTotalBytes": 84078592,
+      "embedderHeapUsedBytes": 6369488,
+      "backingStorageBytes": 542680284,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 773,
+      "gpuTextures": 176,
+      "programs": 70,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 3,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 82194368,
+      "heapTotalBytes": 85213184,
+      "embedderHeapUsedBytes": 6404384,
+      "backingStorageBytes": 548597832,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 732,
+      "gpuTextures": 176,
+      "programs": 71,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 3,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 84242224,
+      "heapTotalBytes": 86544384,
+      "embedderHeapUsedBytes": 6450056,
+      "backingStorageBytes": 552291669,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 696,
+      "gpuTextures": 176,
+      "programs": 70,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 3,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 84137192,
+      "heapTotalBytes": 86282240,
+      "embedderHeapUsedBytes": 6420512,
+      "backingStorageBytes": 555187252,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 176,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 280,
+      "triangles": 324067,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 3,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 89673232,
+      "heapTotalBytes": 92680192,
+      "embedderHeapUsedBytes": 6756176,
+      "backingStorageBytes": 560195215,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 176,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 4,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 94345544,
+      "heapTotalBytes": 96743424,
+      "embedderHeapUsedBytes": 6865672,
+      "backingStorageBytes": 567865408,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 868,
+      "gpuTextures": 177,
+      "programs": 78,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 4,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 98440468,
+      "heapTotalBytes": 101650432,
+      "embedderHeapUsedBytes": 6911800,
+      "backingStorageBytes": 572242743,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 773,
+      "gpuTextures": 177,
+      "programs": 70,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 4,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 99067988,
+      "heapTotalBytes": 101998592,
+      "embedderHeapUsedBytes": 6902840,
+      "backingStorageBytes": 578160291,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 732,
+      "gpuTextures": 177,
+      "programs": 71,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 4,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 101070340,
+      "heapTotalBytes": 103854080,
+      "embedderHeapUsedBytes": 6892792,
+      "backingStorageBytes": 581854128,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 696,
+      "gpuTextures": 177,
+      "programs": 70,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 4,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 100912968,
+      "heapTotalBytes": 103329792,
+      "embedderHeapUsedBytes": 6950688,
+      "backingStorageBytes": 584749743,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 177,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 280,
+      "triangles": 324067,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 4,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 106529100,
+      "heapTotalBytes": 109076480,
+      "embedderHeapUsedBytes": 7298632,
+      "backingStorageBytes": 589757706,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 177,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 5,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 110913404,
+      "heapTotalBytes": 113926144,
+      "embedderHeapUsedBytes": 7250496,
+      "backingStorageBytes": 597427899,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 868,
+      "gpuTextures": 178,
+      "programs": 78,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 5,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 114970188,
+      "heapTotalBytes": 118046720,
+      "embedderHeapUsedBytes": 7359992,
+      "backingStorageBytes": 601805234,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 773,
+      "gpuTextures": 178,
+      "programs": 70,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 5,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 115507012,
+      "heapTotalBytes": 118394880,
+      "embedderHeapUsedBytes": 7297744,
+      "backingStorageBytes": 607722782,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 732,
+      "gpuTextures": 178,
+      "programs": 71,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 5,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 117497200,
+      "heapTotalBytes": 119726080,
+      "embedderHeapUsedBytes": 7443496,
+      "backingStorageBytes": 611416619,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 696,
+      "gpuTextures": 178,
+      "programs": 70,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 5,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 117241908,
+      "heapTotalBytes": 119463936,
+      "embedderHeapUsedBytes": 7309664,
+      "backingStorageBytes": 614312202,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 178,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 280,
+      "triangles": 324067,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 5,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 122854380,
+      "heapTotalBytes": 125861888,
+      "embedderHeapUsedBytes": 7612168,
+      "backingStorageBytes": 619320165,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 178,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 6,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 127470028,
+      "heapTotalBytes": 130449408,
+      "embedderHeapUsedBytes": 7854688,
+      "backingStorageBytes": 626990358,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 868,
+      "gpuTextures": 179,
+      "programs": 78,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 6,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 131495452,
+      "heapTotalBytes": 133783552,
+      "embedderHeapUsedBytes": 7689512,
+      "backingStorageBytes": 631367693,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 773,
+      "gpuTextures": 179,
+      "programs": 70,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 6,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 132128820,
+      "heapTotalBytes": 135180288,
+      "embedderHeapUsedBytes": 7683168,
+      "backingStorageBytes": 637285241,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 732,
+      "gpuTextures": 179,
+      "programs": 71,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 6,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 134085940,
+      "heapTotalBytes": 136773632,
+      "embedderHeapUsedBytes": 7789568,
+      "backingStorageBytes": 640979078,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 696,
+      "gpuTextures": 179,
+      "programs": 70,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 6,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 133799088,
+      "heapTotalBytes": 136249344,
+      "embedderHeapUsedBytes": 7847880,
+      "backingStorageBytes": 643874717,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 179,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 280,
+      "triangles": 324067,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 6,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 139419968,
+      "heapTotalBytes": 141860864,
+      "embedderHeapUsedBytes": 8023696,
+      "backingStorageBytes": 648882680,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 179,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 7,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 143882484,
+      "heapTotalBytes": 146972672,
+      "embedderHeapUsedBytes": 8192240,
+      "backingStorageBytes": 656552873,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 868,
+      "gpuTextures": 180,
+      "programs": 78,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 7,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 147903600,
+      "heapTotalBytes": 151093248,
+      "embedderHeapUsedBytes": 8172768,
+      "backingStorageBytes": 660930208,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 773,
+      "gpuTextures": 180,
+      "programs": 70,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 7,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 148505984,
+      "heapTotalBytes": 151965696,
+      "embedderHeapUsedBytes": 8257448,
+      "backingStorageBytes": 666847756,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 732,
+      "gpuTextures": 180,
+      "programs": 71,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 7,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 150442120,
+      "heapTotalBytes": 153034752,
+      "embedderHeapUsedBytes": 8284584,
+      "backingStorageBytes": 670541593,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 696,
+      "gpuTextures": 180,
+      "programs": 70,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 7,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 150087384,
+      "heapTotalBytes": 152772608,
+      "embedderHeapUsedBytes": 8220680,
+      "backingStorageBytes": 673437208,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 180,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 279,
+      "triangles": 321571,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 7,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 155318996,
+      "heapTotalBytes": 157597696,
+      "embedderHeapUsedBytes": 8449528,
+      "backingStorageBytes": 678445171,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 180,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 8,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 159843028,
+      "heapTotalBytes": 162447360,
+      "embedderHeapUsedBytes": 8530096,
+      "backingStorageBytes": 686115364,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 868,
+      "gpuTextures": 181,
+      "programs": 78,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 8,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 163871344,
+      "heapTotalBytes": 167092224,
+      "embedderHeapUsedBytes": 8673160,
+      "backingStorageBytes": 690492699,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 773,
+      "gpuTextures": 181,
+      "programs": 70,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 8,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 164146436,
+      "heapTotalBytes": 167178240,
+      "embedderHeapUsedBytes": 8552688,
+      "backingStorageBytes": 696410247,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 732,
+      "gpuTextures": 181,
+      "programs": 71,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 8,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 166226376,
+      "heapTotalBytes": 168771584,
+      "embedderHeapUsedBytes": 8720448,
+      "backingStorageBytes": 700104084,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 696,
+      "gpuTextures": 181,
+      "programs": 70,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 8,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 166253380,
+      "heapTotalBytes": 168509440,
+      "embedderHeapUsedBytes": 8687088,
+      "backingStorageBytes": 702999667,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 181,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 280,
+      "triangles": 324067,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 8,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 171445824,
+      "heapTotalBytes": 173858816,
+      "embedderHeapUsedBytes": 8752272,
+      "backingStorageBytes": 708007630,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 181,
+      "programs": 71,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 807,
+      "triangles": 3471513,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 9,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 176077336,
+      "heapTotalBytes": 179232768,
+      "embedderHeapUsedBytes": 9027384,
+      "backingStorageBytes": 715677823,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 868,
+      "gpuTextures": 182,
+      "programs": 78,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 9,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 180112296,
+      "heapTotalBytes": 182566912,
+      "embedderHeapUsedBytes": 9062304,
+      "backingStorageBytes": 720055158,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 773,
+      "gpuTextures": 182,
+      "programs": 70,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 9,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 180396792,
+      "heapTotalBytes": 183177216,
+      "embedderHeapUsedBytes": 9011792,
+      "backingStorageBytes": 725972706,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 732,
+      "gpuTextures": 182,
+      "programs": 71,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 9,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 182569956,
+      "heapTotalBytes": 185163776,
+      "embedderHeapUsedBytes": 9137008,
+      "backingStorageBytes": 729666543,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 696,
+      "gpuTextures": 182,
+      "programs": 70,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 9,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 182619160,
+      "heapTotalBytes": 185163776,
+      "embedderHeapUsedBytes": 9095600,
+      "backingStorageBytes": 732562126,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 182,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 280,
+      "triangles": 324067,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 9,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 188065460,
+      "heapTotalBytes": 190513152,
+      "embedderHeapUsedBytes": 9235344,
+      "backingStorageBytes": 737570089,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 182,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 10,
+      "scene": "iwagumi",
+      "index": 1,
+      "heapUsedBytes": 192569248,
+      "heapTotalBytes": 196673536,
+      "embedderHeapUsedBytes": 9355288,
+      "backingStorageBytes": 745240282,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 868,
+      "gpuTextures": 183,
+      "programs": 78,
+      "activeGeometries": 451,
+      "activeMaterialTextures": 31,
+      "activeGeometryBytes": 79341964,
+      "drawCalls": 885,
+      "triangles": 1756374,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 10,
+      "scene": "ss2-blackwater",
+      "index": 2,
+      "heapUsedBytes": 196604548,
+      "heapTotalBytes": 199221248,
+      "embedderHeapUsedBytes": 9382936,
+      "backingStorageBytes": 749617617,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 773,
+      "gpuTextures": 183,
+      "programs": 70,
+      "activeGeometries": 444,
+      "activeMaterialTextures": 29,
+      "activeGeometryBytes": 46770324,
+      "drawCalls": 713,
+      "triangles": 2246966,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 10,
+      "scene": "reef",
+      "index": 3,
+      "heapUsedBytes": 196918556,
+      "heapTotalBytes": 199569408,
+      "embedderHeapUsedBytes": 9363296,
+      "backingStorageBytes": 755535165,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 732,
+      "gpuTextures": 183,
+      "programs": 71,
+      "activeGeometries": 251,
+      "activeMaterialTextures": 56,
+      "activeGeometryBytes": 29344550,
+      "drawCalls": 424,
+      "triangles": 776511,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 10,
+      "scene": "ss2-clownnano",
+      "index": 4,
+      "heapUsedBytes": 198982528,
+      "heapTotalBytes": 201687040,
+      "embedderHeapUsedBytes": 9457832,
+      "backingStorageBytes": 759229002,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 696,
+      "gpuTextures": 183,
+      "programs": 70,
+      "activeGeometries": 193,
+      "activeMaterialTextures": 19,
+      "activeGeometryBytes": 18389896,
+      "drawCalls": 276,
+      "triangles": 272314,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 10,
+      "scene": "betta-bowl",
+      "index": 5,
+      "heapUsedBytes": 199026948,
+      "heapTotalBytes": 201949184,
+      "embedderHeapUsedBytes": 9386632,
+      "backingStorageBytes": 762124585,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 183,
+      "programs": 67,
+      "activeGeometries": 89,
+      "activeMaterialTextures": 22,
+      "activeGeometryBytes": 8914710,
+      "drawCalls": 280,
+      "triangles": 324067,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 10,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 204417604,
+      "heapTotalBytes": 207036416,
+      "embedderHeapUsedBytes": 9819040,
+      "backingStorageBytes": 767132548,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 183,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    }
+  ],
+  "timings": [],
+  "fixtures": [
+    {
+      "index": 0,
+      "species": [
+        "neon",
+        "harlequin",
+        "honeygourami",
+        "bronzecory",
+        "oto",
+        "amano",
+        "trumpet"
+      ],
+      "fish": 45,
+      "items": 56,
+      "warnings": []
+    },
+    {
+      "index": 1,
+      "species": [
+        "ember",
+        "cherryshrimp",
+        "oto"
+      ],
+      "fish": 36,
+      "items": 174,
+      "warnings": []
+    },
+    {
+      "index": 2,
+      "species": [
+        "ember",
+        "harlequin"
+      ],
+      "fish": 48,
+      "items": 28,
+      "warnings": []
+    },
+    {
+      "index": 3,
+      "species": [
+        "ocellaris",
+        "royalgramma",
+        "firefish",
+        "watchman",
+        "cleanershrimp",
+        "turbo",
+        "hermit"
+      ],
+      "fish": 11,
+      "items": 35,
+      "warnings": []
+    },
+    {
+      "index": 4,
+      "species": [
+        "ocellaris",
+        "cleanershrimp",
+        "bta"
+      ],
+      "fish": 5,
+      "items": 20,
+      "warnings": []
+    },
+    {
+      "index": 5,
+      "species": [
+        "betta",
+        "nerite"
+      ],
+      "fish": 2,
+      "items": 5,
+      "warnings": []
+    }
+  ],
+  "uniqueSpecies": [
+    "amano",
+    "betta",
+    "bronzecory",
+    "bta",
+    "cherryshrimp",
+    "cleanershrimp",
+    "ember",
+    "firefish",
+    "harlequin",
+    "hermit",
+    "honeygourami",
+    "neon",
+    "nerite",
+    "ocellaris",
+    "oto",
+    "royalgramma",
+    "trumpet",
+    "turbo",
+    "watchman"
+  ],
+  "gpu": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "referenceReturns": [
+    {
+      "round": 0,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 31424152,
+      "heapTotalBytes": 34459648,
+      "embedderHeapUsedBytes": 4278632,
+      "backingStorageBytes": 199743328,
+      "dom": {
+        "documents": 1,
+        "nodes": 438,
+        "jsEventListeners": 90
+      },
+      "gpuGeometries": 419,
+      "gpuTextures": 78,
+      "programs": 59,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 1,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 55801268,
+      "heapTotalBytes": 58322944,
+      "embedderHeapUsedBytes": 5928456,
+      "backingStorageBytes": 501070285,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 174,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 2,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 73005444,
+      "heapTotalBytes": 75370496,
+      "embedderHeapUsedBytes": 6250616,
+      "backingStorageBytes": 530632756,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 175,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 3,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 89673232,
+      "heapTotalBytes": 92680192,
+      "embedderHeapUsedBytes": 6756176,
+      "backingStorageBytes": 560195215,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 176,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 4,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 106529100,
+      "heapTotalBytes": 109076480,
+      "embedderHeapUsedBytes": 7298632,
+      "backingStorageBytes": 589757706,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 177,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 5,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 122854380,
+      "heapTotalBytes": 125861888,
+      "embedderHeapUsedBytes": 7612168,
+      "backingStorageBytes": 619320165,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 178,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 6,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 139419968,
+      "heapTotalBytes": 141860864,
+      "embedderHeapUsedBytes": 8023696,
+      "backingStorageBytes": 648882680,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 179,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 7,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 155318996,
+      "heapTotalBytes": 157597696,
+      "embedderHeapUsedBytes": 8449528,
+      "backingStorageBytes": 678445171,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 180,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 8,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 171445824,
+      "heapTotalBytes": 173858816,
+      "embedderHeapUsedBytes": 8752272,
+      "backingStorageBytes": 708007630,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 181,
+      "programs": 71,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 807,
+      "triangles": 3471513,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 9,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 188065460,
+      "heapTotalBytes": 190513152,
+      "embedderHeapUsedBytes": 9235344,
+      "backingStorageBytes": 737570089,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 182,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    },
+    {
+      "round": 10,
+      "scene": "planted",
+      "index": 0,
+      "heapUsedBytes": 204417604,
+      "heapTotalBytes": 207036416,
+      "embedderHeapUsedBytes": 9819040,
+      "backingStorageBytes": 767132548,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 183,
+      "programs": 72,
+      "activeGeometries": 446,
+      "activeMaterialTextures": 66,
+      "activeGeometryBytes": 90973802,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "worker": {
+        "queued": 0,
+        "busy": false,
+        "inFlight": [],
+        "worker": false,
+        "uploads": 0
+      },
+      "history": 0
+    }
+  ],
+  "complete": true
+}

@@ -1,0 +1,160 @@
+diff --git a/src/render/lighting.ts b/src/render/lighting.ts
+index f0c8416f..16445f5e 100644
+--- a/src/render/lighting.ts
++++ b/src/render/lighting.ts
+@@ -24,7 +24,7 @@ import { addProductLight } from './light3d';
+ import { CAST, CAST_GLSL } from './castShadow';
+ import { roomOf } from '../scene/roomlight';
+ import { SHEEN_U, SHEEN_GLSL } from './sheen';
+-import { AQ_MAX, LAMP_Y, LUXW, barZ, beamExp, emitters, ledBarDepth, lampHeight, mountOf, lightEnvCached, lightOutCached, renderBright, fixtureOf, techOf, tubeLayout, tubeOf, type Emitter, type LightEnv, type LightScene } from '../scene/lightout';
++import { AQ_MAX, LAMP_Y, LUXW, barZ, beamExp, emitters, ledBarDepth, lampHeight, mountOf, lightEnvCached, lightFrameCached, renderBright, fixtureOf, techOf, tubeLayout, tubeOf, type Emitter, type LightEnv, type LightScene } from '../scene/lightout';
+ // the fixture geometry lives with the light-output model now (lane K); re-exported so importers stay as they were
+ export { AQ_MAX, LAMP_Y, emitters, fitSpots, lampHeight, type Emitter } from '../scene/lightout';
+ 
+@@ -277,19 +277,36 @@ function warmSoon(S: LightScene) {
+   }), 400);
+ }
+ 
++// Bounded value-key cache: fixture geometry and normalization only. Never cache the shared
++// uniforms themselves, since Compare can overwrite them between draws.
++const fixtureFrames = new Map<string, { E: Emitter[]; avg: number; k: number; m: number; gain: number }>();
++function fixtureFrame(T: Tank, l: LightSettings, hgt: number) {
++  const key = JSON.stringify([T, l, hgt]);
++  const hit = fixtureFrames.get(key); if (hit) return hit;
++  const E = emitters(T, l, hgt), m = beamExp(l), gain = beamGain(l), ref: LightSettings = { ...l, spacing: 0, cone: 52 };
++  const R = emitters(T, ref, LAMP_Y), rm = beamExp(ref); let avg = 0, k = 0;
++  for (let i = 1; i <= 5; i++) for (let j = 1; j <= 5; j++) { avg += lightSum(R, [T.L * i / 6, T.H * 0.5, -T.D * j / 6], rm); k++; }
++  const value = { E, avg, k, m, gain };
++  fixtureFrames.set(key, value);
++  if (fixtureFrames.size > 8) fixtureFrames.delete(fixtureFrames.keys().next().value!);
++  return value;
++}
++
+ /** `S` (the setup; lane K): with watts set, the brightness follows the computed lux and `l.bright` is the exposure. */
+ export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams = false, S?: LightScene) {
+   // no fixture (Nathan 2026-10-15): mode 2, the tank is lit by the room light alone (a dark room = a dark tank); mode 0
+   // (the flat reference key) is only for the fish preview and the review sheet
+   const on = l.type !== 'flat'; LU.uMode.value = on ? 1 : 2; if (!on) LU.uAmb.value = roomLevel(roomOf(l));
+   const ck = (on && CAUS_BY_TYPE[l.type]) || [0, 0]; LU.uCausK.value.x = ck[0]; LU.uCausK.value.y = ck[1];
+-  const lo = on && S ? lightOutCached({ ...S, tank: T }) : null, bright = lo ? renderBright(lo, l.bright) : clamp(l.bright, 0.2, 2.5);
++  const frame = on && S ? lightFrameCached({ ...S, tank: T }) : null;
++  const lo = frame?.out ?? null, bright = lo ? renderBright(lo, l.bright) : clamp(l.bright, 0.2, 2.5);
+   LU.uEdgeK.value = EDGE_MIN + (1 - EDGE_MIN) * clamp(on ? bright : roomLevel(roomOf(l)), 0, 1); // V19
+   if (on && S && !lo) warmSoon({ ...S, tank: T });
+   // light map: a spot bulb or a tube counts as one light; an LED bar's emitters share the output of four bulbs
+   LU.uMapOn.value = on && beams ? 1 : 0;
+-  if (on) { LU.uMapGain.value = beamGain(l); LU.uMapW.value = l.type === 'led' ? 4 / Math.max(emitters(T, l).length, 1) : 1; }
+   const hgt = lampHeight(l, lid), up = on ? hgt : 0;
++  const fixture = on ? fixtureFrame(T, l, hgt) : null;
++  if (fixture) { LU.uMapGain.value = fixture.gain; LU.uMapW.value = l.type === 'led' ? 4 / Math.max(fixture.E.length, 1) : 1; }
+   const rr = on && FX.roomlight; // RR1: the tank is the light (no fixture: the room stays the only light)
+   LU.uRoomK.value = roomLevel(roomOf(l)) * (rr ? RR_LIGHT.room : 1); LU.uSpillR.value = (spillReach(T) + up * 0.5) * (rr ? RR_LIGHT.reach : 1);
+   // spill leaves the tank box, extended up to the fixture: a raised light also lights the room over the rim
+@@ -301,19 +318,15 @@ export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams
+   const spill = (rr ? RR_LIGHT.spill * (1 - RR_LIGHT.adapt * roomLevel(roomOf(l))) : 0.9 * (1 - 0.75 * roomLevel(roomOf(l)))) * (1 + 0.8 * clamp((up - LAMP_Y) / 400, 0, 1));
+   if (on) LU.uSpill.value.setRGB(...lightRGB(l.kelvin, !!S?.water.salt)).multiplyScalar(spill * bright); else LU.uSpill.value.setRGB(0, 0, 0); // no fixture: no light leaves the tank
+   if (!on) return;
+-  const E = emitters(T, l, hgt), m = beamExp(l), gain = beamGain(l), ref: LightSettings = { ...l, spacing: 0, cone: 52 };
++  const { E, m, gain, avg, k } = fixture!;
+   E.forEach((e, i) => setVec4(LU.uEm.value, i, e)); LU.uEmN.value = E.length;
+-  // normalised with the fixture at the standard height, auto spacing and standard beam (sample a mid-height plane
+-  // across the tank), so raising it dims the tank (distance falloff) and evens it out (wider footprint), spreading
+-  // the bulbs past the glass loses light outside, and a narrower beam concentrates the same output (gain)
+-  const R = emitters(T, ref, LAMP_Y), rm = beamExp(ref); let avg = 0, k = 0;
+-  for (let i = 1; i <= 5; i++) for (let j = 1; j <= 5; j++) { avg += lightSum(R, [T.L * i / 6, T.H * 0.5, -T.D * j / 6], rm); k++; }
++  // Normalization is calculated at standard fixture height/spacing/beam in fixtureFrame.
+   LU.uNorm.value = gain * k / Math.max(avg, 1e-6); LU.uBeamM.value = m;
+   // depth fade (R193): exp(-att d) under the water, scaled so its mean over the water column is 1
+   const wd = S?.water.on ? waterY(T, S.water.level) : 0, a = KEY_SET.att;
+   LU.uKeyDir.value = KEY_SET.dir; LU.uKeySat.value = KEY_SET.sat * KEY_SET.dir; LU.uKeyK.value.set(KEY_SET.leaf[0], KEY_SET.leaf[1], KEY_SET.solid[0], KEY_SET.solid[1]); LU.uKeyAtt.value = wd > 0 ? a : 0; LU.uKeyComp.value = wd > 0 && a > 0 ? a * wd / (1 - Math.exp(-a * wd)) : 1;
+   LU.uAmb.value = l.room; LU.uBright.value = bright; LU.uLCol.value.setRGB(...lightRGB(l.kelvin, !!S?.water.salt));
+-  const env = lo ? lightEnvCached({ ...S!, tank: T }) : null;
++  const env = frame?.env ?? null;
+   LU.uLoOn.value = env ? 1 : 0; LU.uMapDiv.value = env ? MAP_DIV[l.mapUnit ?? 'par'] : MAP_DIV.rel;
+   LU.uMapStep.value = env ? mapStepOf(l, l.mapUnit ?? 'par') : 0;
+   if (env) setLoUniforms(env, lo!.scale, l.mapUnit ?? 'par');
+diff --git a/src/scene/lightout.ts b/src/scene/lightout.ts
+index adf5a8f2..ee3017b4 100644
+--- a/src/scene/lightout.ts
++++ b/src/scene/lightout.ts
+@@ -557,11 +557,14 @@ function cached<T>(cache: Map<string, T>, key: string, make: () => T): T {
+ const outCache = new Map<string, LightOut | null>(), envCache = new Map<string, LightEnv | null>();
+ /** lightOut, cached on the settings it reads (the viewer asks every frame, per viewport; the panel on every edit). */
+ export function lightOutCached(S: LightScene): LightOut | null {
+-  const l = S.light;
+-  if (!(wattsOf(S) > 0)) return null;
+-  const u = cached(outCache, unitKey(S), () => lightOut(unitS(S)));
++  const w = wattsOf(S);
++  if (!(w > 0)) return null;
++  return scaledOut(S, unitKey(S), w);
++}
++function scaledOut(S: LightScene, key: string, w: number): LightOut | null {
++  const l = S.light, u = cached(outCache, key, () => lightOut(unitS(S)));
+   if (!u) return null;
+-  const w = wattsOf(S), scale = l.par && l.par > 0 && u.mean > 0 ? l.par / (u.mean * w) : 1, f = w * scale;
++  const scale = l.par && l.par > 0 && u.mean > 0 ? l.par / (u.mean * w) : 1, f = w * scale;
+   return {
+     surface: u.surface * f, mean: u.mean * f, min: u.min * f, max: u.max * f, luxMean: u.luxMean * f, luxMid: u.luxMid * f,
+     band: parBand(u.mean * f), scale, tech: u.tech,
+@@ -570,13 +573,20 @@ export function lightOutCached(S: LightScene): LightOut | null {
+ 
+ /** lightEnv with the PAR-override scale applied (as the shader gets it), cached like lightOutCached: for the hover readout. */
+ export function lightEnvCached(S: LightScene): LightEnv | null {
+-  const o = lightOutCached(S);
+-  if (!o) return null;
+-  const e = cached(envCache, unitKey(S), () => lightEnv(unitS(S)));
+-  if (!e) return null;
++  return lightFrameCached(S).env;
++}
++/** Compute both render readouts using one dependency key and one power calculation.
++ * No persistent identity cache: the store mutates setup objects in place. Shade columns
++ * remain live, since they depend on items deliberately omitted from the unit-light key. */
++export function lightFrameCached(S: LightScene): { out: LightOut | null; env: LightEnv | null } {
+   const w = wattsOf(S);
++  if (!(w > 0)) return { out: null, env: null };
++  const key = unitKey(S), out = scaledOut(S, key, w);
++  if (!out) return { out, env: null };
++  const e = cached(envCache, key, () => lightEnv(unitS(S)));
++  if (!e) return { out, env: null };
+   const shade = S.light.mapShade ? shadesOf(S, e.ys) : undefined;
+-  return { ...e, phi: e.phi * w, ind: e.ind.map(v => v * w) as Band, scale: o.scale, ...(shade?.length ? { shade } : {}) };
++  return { out, env: { ...e, phi: e.phi * w, ind: e.ind.map(v => v * w) as Band, scale: out.scale, ...(shade?.length ? { shade } : {}) } };
+ }
+ 
+ /** Lux at mid-water that renders at Brightness 1: a 24 x 12 x 12 in tank under a 20 W white LED bar gives about this
+diff --git a/test/lightout.test.ts b/test/lightout.test.ts
+index cd587900..659c592a 100644
+--- a/test/lightout.test.ts
++++ b/test/lightout.test.ts
+@@ -1,7 +1,7 @@
+ import { describe, expect, it } from 'vitest';
+ import { defaultScene, defaultSetup } from '../src/scene/defaults';
+ import {
+-  EXPOSE, EXP_MAX, KWATER, LREF, TECHS, TECH_IDS, bandsAt, beamExp, lightEnv, lightEnvCached, lightOut, lightOutCached, lineNorm, luxOf, luxPer, parOf, pointNorm, readout, renderBright,
++  EXPOSE, EXP_MAX, KWATER, LREF, TECHS, TECH_IDS, bandsAt, beamExp, lightEnv, lightEnvCached, lightFrameCached, lightOut, lightOutCached, lineNorm, luxOf, luxPer, parOf, pointNorm, readout, renderBright,
+   barZ, bestPos, fitFixture, fixtureOf, powerRange, techOf, techsFor, tubeLayout, tubeOf, wattsOf, type Band, type Emitter, type LightEnv, type LightScene,
+ } from '../src/scene/lightout';
+ import { normTank } from '../src/scene/shape';
+@@ -24,6 +24,22 @@ const JBL_PPE = 1.44;
+ const par = (e: LightEnv, p: number[], n?: number[]) => parOf(bandsAt(e, p, n));
+ 
+ describe('light output model', () => {
++  it('combined frame readouts agree with the independent light model after in-place edits and alternating tanks', () => {
++    const a = scene({ watts: 37 }), b = scene({ type: 'spot', watts: 120, cone: 40, par: 45 });
++    const check = (S: LightScene) => {
++      const f = lightFrameCached(S), direct = lightOut(S);
++      expect(f.out).toEqual(lightOutCached(S));
++      expect(f.env).toEqual(lightEnvCached(S));
++      if (!direct) { expect(f.env).toBeNull(); return; }
++      expect(f.out!.mean).toBeCloseTo(direct.mean, 7);
++      expect(f.out!.luxMid).toBeCloseTo(direct.luxMid, 7);
++      const pt = [S.tank.L / 3, 40, -S.tank.D / 2];
++      expect(parOf(bandsAt(f.env!, pt))).toBeCloseTo(parOf(bandsAt({ ...lightEnv(S)!, scale: direct.scale }, pt)), 7);
++    };
++    check(a); check(b); check(a);
++    a.light.watts = 54; a.water.opacity = 0.4; check(a); check(b);
++    a.light.type = 'flat'; check(a); check(b);
++  });
+   it('doubling watts doubles PAR and lux everywhere', () => {
+     const a = lightOut(scene({ watts: 20 }))!, b = lightOut(scene({ watts: 40 }))!;
+     for (const k of ['mean', 'min', 'max', 'surface', 'luxMean', 'luxMid'] as const) expect(b[k] / a[k]).toBeCloseTo(2, 6);
