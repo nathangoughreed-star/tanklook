@@ -38,13 +38,14 @@ export function flexOld(sim: SwimSim, specs: SwimmerSpec[]): SwimSim {
         a.bend += (turn + lazy - a.bend) * Math.min(1, d * 9);
         const bankT = clamp(-a.yr / 260, -1, 1) * 11 + 2.2 * Math.sin(a.t * 6.283 / a.per + a.ph) + 1.4 * Math.sin(a.t * 6.283 / a.per2 + a.ph2);
         a.bank += (bankT - a.bank) * Math.min(1, d * 5);
-        P.bend = a.bend;
+        const pul = ((P as SwimPose & { pulse?: number }).pulse ?? 0) > 0; // a pulse turn (pulseTurn.ts) draws its own bend
+        if (!pul) P.bend = a.bend;
         P.roll += a.bank;
         // fins: the main fins relax now and then while cruising slowly (never at speed), flutter size drifts per fish
         const rel = Math.max(0, Math.sin(a.t * 6.283 / (11 + 9 * Math.abs(Math.sin(a.ph2))) + a.ph2) - 0.15) / 0.85;
         P.finCalm = rel * (1 - clamp(a.sp / 1.4, 0, 1)) * 0.75;
         P.finAmp = (0.88 + 0.16 * Math.sin(a.t * 6.283 / a.per2 + a.ph));
-        if ((globalThis as { __noFlex?: boolean }).__noFlex) { P.bend = 0; P.roll -= a.bank; P.finCalm = 0; P.finAmp = 1; } // dev: the straight-stick look for a same-pose before / after (scripts/bh4-school.mjs)
+        if ((globalThis as { __noFlex?: boolean }).__noFlex) { if (!pul) P.bend = 0; P.roll -= a.bank; P.finCalm = 0; P.finAmp = 1; } // dev: the straight-stick look for a same-pose before / after (scripts/bh4-school.mjs)
       }
     },
   });

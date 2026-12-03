@@ -61,8 +61,8 @@ ds = 0.05
 kap = np.gradient(np.gradient(lat, ds, axis=1), ds, axis=1)  # 1/BL, small-angle
 slope = (lat[:, 2] - lat[:, 0]) / 0.1
 headTan = np.degrees(np.arctan(slope))
-headYaw = yaw - headTan
-P("\n## Rendered head vs root yaw (bodyFlex mirror of the shader; sign convention: head yaw = root yaw - tangent of the head offset)\n" + f"head tangent angle vs body axis: RMS {np.sqrt(np.mean(headTan**2)):.2f} deg, p95 {pc(abs(headTan),95):.2f}, max {abs(headTan).max():.1f}; head-yaw RATE RMS {np.sqrt(np.mean(sm(np.gradient(headYaw,dt))**2)):.0f} deg/s vs root {np.sqrt(np.mean(yr**2)):.0f} deg/s")
+headYaw = yaw + headTan
+P("\n## Rendered head vs root yaw (bodyFlex mirror of the shader; head yaw = root yaw + atan(dz/ds at the head); sign fixed 2026-12-03)\n" + f"head tangent angle vs body axis: RMS {np.sqrt(np.mean(headTan**2)):.2f} deg, p95 {pc(abs(headTan),95):.2f}, max {abs(headTan).max():.1f}; head-yaw RATE RMS {np.sqrt(np.mean(sm(np.gradient(headYaw,dt))**2)):.0f} deg/s vs root {np.sqrt(np.mean(yr**2)):.0f} deg/s")
 seg = {'head (s .10-.30)': slice(2, 7), 'mid (.40-.60)': slice(8, 13), 'tail (.70-.90)': slice(14, 19)}
 P("\n## Curvature of the rendered midline (1/BL, mean over the segment)")
 K = {}
