@@ -1,0 +1,290 @@
+{
+ "at": "2026-12-03T14:56:05.473Z",
+ "size": "1050x850",
+ "dirs": [
+  "before",
+  "after"
+ ],
+ "runs": [
+  {
+   "round": 0,
+   "view": "betta-bowl",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4964442,\"allB\":5096934,\"n\":57}"
+  },
+  {
+   "round": 0,
+   "view": "betta-bowl",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":0,\"js\":46,\"jsB\":4324518,\"allB\":4457010,\"n\":57}"
+  },
+  {
+   "round": 0,
+   "view": "planted",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4964442,\"allB\":5096934,\"n\":80}"
+  },
+  {
+   "round": 0,
+   "view": "planted",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":5,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4457010,\"n\":84}"
+  },
+  {
+   "round": 0,
+   "view": "reef",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":47,\"jsB\":4964442,\"allB\":5090171,\"n\":74}"
+  },
+  {
+   "round": 0,
+   "view": "reef",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":4,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4450247,\"n\":77}"
+  },
+  {
+   "round": 0,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":48,\"jsB\":4964442,\"allB\":5096934,\"n\":221}"
+  },
+  {
+   "round": 0,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":28,\"anatB\":0,\"js\":75,\"jsB\":4324518,\"allB\":4457010,\"n\":248}"
+  },
+  {
+   "round": 1,
+   "view": "betta-bowl",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":0,\"js\":46,\"jsB\":4324518,\"allB\":4450247,\"n\":57}"
+  },
+  {
+   "round": 1,
+   "view": "betta-bowl",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4964442,\"allB\":5096934,\"n\":57}"
+  },
+  {
+   "round": 1,
+   "view": "planted",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":5,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4457010,\"n\":84}"
+  },
+  {
+   "round": 1,
+   "view": "planted",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4964442,\"allB\":5096934,\"n\":80}"
+  },
+  {
+   "round": 1,
+   "view": "reef",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":4,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4457010,\"n\":77}"
+  },
+  {
+   "round": 1,
+   "view": "reef",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":47,\"jsB\":4964442,\"allB\":5096934,\"n\":74}"
+  },
+  {
+   "round": 1,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":28,\"anatB\":0,\"js\":75,\"jsB\":4324518,\"allB\":4450247,\"n\":248}"
+  },
+  {
+   "round": 1,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":48,\"jsB\":4964442,\"allB\":5096934,\"n\":221}"
+  },
+  {
+   "round": 2,
+   "view": "betta-bowl",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4964442,\"allB\":5096934,\"n\":57}"
+  },
+  {
+   "round": 2,
+   "view": "betta-bowl",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":0,\"js\":46,\"jsB\":4324518,\"allB\":4457010,\"n\":57}"
+  },
+  {
+   "round": 2,
+   "view": "planted",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4987503,\"allB\":6651371,\"n\":80}"
+  },
+  {
+   "round": 2,
+   "view": "planted",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":5,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4457010,\"n\":84}"
+  },
+  {
+   "round": 2,
+   "view": "reef",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":47,\"jsB\":4964442,\"allB\":5096934,\"n\":74}"
+  },
+  {
+   "round": 2,
+   "view": "reef",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":4,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4457010,\"n\":77}"
+  },
+  {
+   "round": 2,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":48,\"jsB\":4964442,\"allB\":5096934,\"n\":221}"
+  },
+  {
+   "round": 2,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":28,\"anatB\":0,\"js\":75,\"jsB\":4324518,\"allB\":4457010,\"n\":248}"
+  },
+  {
+   "round": 3,
+   "view": "betta-bowl",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":0,\"js\":46,\"jsB\":4324518,\"allB\":4457010,\"n\":57}"
+  },
+  {
+   "round": 3,
+   "view": "betta-bowl",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4964442,\"allB\":5096934,\"n\":57}"
+  },
+  {
+   "round": 3,
+   "view": "planted",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":5,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4457010,\"n\":84}"
+  },
+  {
+   "round": 3,
+   "view": "planted",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4964442,\"allB\":5096934,\"n\":80}"
+  },
+  {
+   "round": 3,
+   "view": "reef",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":4,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4457010,\"n\":77}"
+  },
+  {
+   "round": 3,
+   "view": "reef",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":47,\"jsB\":4964442,\"allB\":5090171,\"n\":74}"
+  },
+  {
+   "round": 3,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":28,\"anatB\":0,\"js\":75,\"jsB\":4324518,\"allB\":4457010,\"n\":248}"
+  },
+  {
+   "round": 3,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":48,\"jsB\":4964442,\"allB\":5096934,\"n\":221}"
+  },
+  {
+   "round": 4,
+   "view": "betta-bowl",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4964442,\"allB\":5090171,\"n\":57}"
+  },
+  {
+   "round": 4,
+   "view": "betta-bowl",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":0,\"js\":46,\"jsB\":4324518,\"allB\":4457010,\"n\":57}"
+  },
+  {
+   "round": 4,
+   "view": "planted",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":46,\"jsB\":4964442,\"allB\":5096934,\"n\":80}"
+  },
+  {
+   "round": 4,
+   "view": "planted",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":5,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4457010,\"n\":84}"
+  },
+  {
+   "round": 4,
+   "view": "reef",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":47,\"jsB\":4964442,\"allB\":5096934,\"n\":74}"
+  },
+  {
+   "round": 4,
+   "view": "reef",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":4,\"anatB\":0,\"js\":50,\"jsB\":4324518,\"allB\":4457010,\"n\":77}"
+  },
+  {
+   "round": 4,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "before",
+   "error": "never drew",
+   "probe": "{\"anat\":1,\"anatB\":4142,\"js\":48,\"jsB\":4964442,\"allB\":5096934,\"n\":221}"
+  },
+  {
+   "round": 4,
+   "view": "C:/Users/nreed/AppData/Local/Temp/la1/large.json",
+   "build": "after",
+   "error": "never drew",
+   "probe": "{\"anat\":28,\"anatB\":0,\"js\":75,\"jsB\":4324518,\"allB\":4457010,\"n\":248}"
+  }
+ ]
+}
