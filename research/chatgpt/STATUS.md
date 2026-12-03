@@ -1,11 +1,12 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-03T18:37:46.333Z by `node scripts/status.mjs`. Source revision: origin/main 9adc93ce (Build 4252). Live: build 4244 (8125c754, 2026-12-03), 8 commit(s) behind main.
+Generated 2026-12-03T20:27:21.978Z by `node scripts/status.mjs`. Source revision: origin/main eaf3eecd (Build 4291). Live: build 4284 (f2035c71, 2026-12-03), 7 commit(s) behind main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)
-- ready/ (waiting to land): 1
-  - ready/hungry-moser-fb6274-800adbff @ 800adbff (2026-12-03): QU1: deploy-pages retry (pause + one retry after 45 s): two deploys failed 'No ...
-- failed/ not on main: 39 of 60 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
+- ready/ (waiting to land): 2
+  - ready/infallible-moser-ecec2f-3b039d60 @ 3b039d60 (2026-12-03): Control Center moves to its own local repo: TankLook keeps only the YourArium a...
+  - ready/infallible-moser-ecec2f-ec9748a7 @ ec9748a7 (2026-12-03): Merge remote-tracking branch 'origin/main' into claude/infallible-moser-ecec2f
+- failed/ not on main: 40 of 61 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
   - failed/amazing-cray-df51a3-01b97648 @ 01b97648 (2026-12-03): V18 hybrid (fx absorb, still off by default): path-dependent in-scatter veil ad...
   - failed/amazing-cray-df51a3-15df0b6a @ 9acb247e (2026-12-03): queue failed: amazing-cray-df51a3-15df0b6a
   - failed/amazing-cray-df51a3-614f3cdb @ 614f3cdb (2026-12-03): V18 hybrid sheet: re-shoot the clear community ON row (it had drawn an empty ta...
@@ -15,12 +16,12 @@ Git and the deployed version.json are authoritative. Only pushed branches and co
   - failed/jovial-borg-677b37-2329372c @ f526fbbf (2026-12-03): queue failed: jovial-borg-677b37-2329372c
   - failed/jovial-borg-677b37-f00ffae9 @ 3580434d (2026-12-03): queue failed: jovial-borg-677b37-f00ffae9
   - failed/pf3-a6a-6d9bcb38 @ 9c70373c (2026-12-03): queue failed: pf3-a6a-6d9bcb38
+  - failed/wi1-final-31afbc13 @ bd6eec6f (2026-12-03): queue failed: wi1-final-31afbc13
   - failed/wk1-plant-worker-cleanup-1d611d97 @ ab366124 (2026-12-03): queue failed: wk1-plant-worker-cleanup-1d611d97
   - failed/amazing-cray-df51a3-01075c31 @ 01075c31 (2026-12-02): V16: cap stone embed sink at 6 mm (35 mm sunk stones drew black hatch streaks o...
-  - failed/amazing-cray-df51a3-d0ceec22 @ d0ceec22 (2026-12-02): V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) repla...
 
 ## Open requests (research/requests.md; stage computed from git + deploy)
-Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 108, verifying 4, implementing 1, proposed 1. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
+Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 109, verifying 4, proposed 1. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
 | ID | Ask | Lane | Stage | SHA / branch | Next step |
 |---|---|---|---|---|---|
 | R7  | Name for the Habitat check tile (alternatives: Animal wellbeing, Welf... | - | held | - | waits on Nathan; 2026-11-30 sweep: Nathan 2026-11-30: stays waiting |
@@ -51,15 +52,16 @@ Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 108, 
 - R229: Lighting model check (Nathan): "we should probably revisit our lighting model and make sure it agrees with some kind of...
 (Authorizations: `research/decisions.md`. A recommendation is not an authorization.)
 
-## COORDINATOR-REPORTED, NOT VERIFIED (hand-edited research/chatgpt/lanes.json, last updated 2026-12-03 18:45 UTC (C33 reconcile))
+## COORDINATOR-REPORTED, NOT VERIFIED (hand-edited research/chatgpt/lanes.json, last updated 2026-12-03 20:40 UTC (C33 reconcile after Nathan authorizations))
 Unpushed local work and lane ownership as the coordinator last wrote them. Nothing here is checked against git.
 | Lane | Title | Owner chat | Status | Unpushed local work |
 |---|---|---|---|---|
-| PF2 | perf A1 viewer, A2 lighting, A4 retention harness | PF2 chat | running; no final report yet | unknown; branch claude/amazing-robinson-f1b08e |
-| LZ1 | A3 lazy fish anatomy (R287) | LZ1 chat | MERGED to main as 54554976 (queue 8c7ba... | none; writeup research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md (says 'not shipped', now stale) |
+| PF2 | perf A1 viewer, A2 lighting, A4 retention harness | PF2 chat | RUNNING (resumed 20:40 UTC): A1 viewer,... | branch claude/amazing-robinson-f1b08e (local state coordinator-reported) |
+| LZ1 | A3 lazy fish anatomy (R287) | LZ1 chat | RUNNING (authorized 20:40 UTC): ONE bou... | branch claude/determined-feynman-9a3596; raw data to research/chatgpt/data/LZ1-cold-ab-round2/ |
 | BH5 | danio pulse-turn round 2 (flag ?pulse, off by default) | BH5 chat | merged (bh5-pulse-r2-c6671b23); idle | - |
-| QU1 | merge-queue + deploy | QU1 chat | Phase B live; diagnosing deploy failure... | - |
-| BX1 | pinned-core benchmark harness, A/A noise validation | BX1 chat | harness written, A/A suite running; ask... | worktree Glass-Box-perfharness, uncommitted until published |
-| WF1 | three-party workflow (inbox, STATUS, decisions, evidence st... | WF1 chat | merged (9adc93ce) | - |
-| VW | V16 stone sink cap + V18 depth absorption on by default (R2... | VW chat | two re-queues failed (shard 3: behavior... | branch claude/amazing-cray-df51a3 |
-| VP2 | V06 plant stem variation default 2x | VP2 chat | merged (12f3a951 via 8125c754); idle | - |
+| QU1 | merge-queue + deploy | QU1 chat | IDLE: Phase B live; deploy artifact fai... | - |
+| BX1 | pinned-core benchmark harness, A/A noise validation | BX1 chat | DONE: harness merged (perf-harness-87ce... | - |
+| WF1 | three-party workflow (inbox, STATUS, decisions, evidence st... | WF1 chat | DONE: workflow, STATUS, decisions, evid... | - |
+| VW | V16 stone sink cap + V18 depth absorption on by default (R2... | VW chat | DONE: V16 stone-sink cap + V18 absorpti... | - |
+| VP2 | V06 plant stem variation default 2x | VP2 chat | DONE: V06 plant variation default 2x me... | - |
+| CC1 | Control Center V1 (cross-project dashboard, own local repo) | CC1 chat | FINISHING (20:40 UTC): waiting for stat... | viewer lives in a separate local repo with no remote (private); only status.mjs --json goes to TankLook |
