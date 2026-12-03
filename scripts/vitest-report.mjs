@@ -22,7 +22,10 @@ for (const r of reports) {
     const name = rel(f.name); seen.push(name);
     for (const t of f.assertionResults ?? []) {
       if (t.status === 'passed' && (t.failureMessages ?? []).length) retried.push(`${name} > ${t.fullName}`);
+      // failed tests become annotations on the test file (job logs are unreadable without admin rights, annotations are not)
+      if (t.status === 'failed') console.log(`::error file=${name},title=test failed::${t.fullName} :: ${String((t.failureMessages ?? [])[0] ?? '').replace(/\s+/g, ' ').slice(0, 200)}`);
     }
+    if (f.status === 'failed' && !(f.assertionResults ?? []).some((t) => t.status === 'failed')) console.log(`::error file=${name},title=test file failed::${String(f.message ?? '').replace(/\s+/g, ' ').slice(0, 200)}`);
     const s = (f.endTime - f.startTime) / 1000;
     if (Number.isFinite(s) && s > 0) times[name] = times[name] ? Math.round((times[name] * 0.5 + s * 0.5) * 10) / 10 : Math.round(s * 10) / 10;
   }

@@ -302,6 +302,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     P.headWhip = sifting ? HEAD_WHIP * a.whip : 0; P.headWhipHz = HEAD_WHIP_HZ;
     P.dorsalFold = a.mode === 'go' && a.dart <= 0 && a.goal.kind !== 'bury' ? undefined : 1; // R254: absolute override: folded while sifting, buried, escaping; absent (the species default) while it gets about
     P.calm = 0; P.fan = 0; P.dig = a.sunk; P.bend = a.bend; P.beat = a.beat; P.und = a.und * UND_GAIN; P.curl = a.curl; P.ss = a.ss; P.dip = a.dip; P.fold = 1;
+    P.rest = a.mode === 'rest' && a.sunk < 0.2 && a.dart <= 0 ? 1 : 0; // R262: lying on / in the substrate: nothing to scull
     P.breath = a.mode === 'rest' && a.goal.kind === 'sift' ? 0.7 : a.mouth; // the mouth works while it sifts
     const e = a.ce; e.goal = undefined; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.kind !== 'sift';
   }

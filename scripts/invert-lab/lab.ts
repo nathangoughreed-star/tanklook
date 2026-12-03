@@ -1,11 +1,12 @@
 // Invert lab (invert build method pilot, 2026-11-28; research/invert-model-method.md): renders one invert model in four
 // orthographic views (side, 3/4, top, front) on one canvas, for the side-by-side review sheets. Dev server only:
-//   /scripts/invert-lab/lab.html?m=<snail art | shrimp art | coral:<variant>>[&seed=N]
+//   /scripts/invert-lab/lab.html?m=<snail art | shrimp art | coral:<variant> | herp:<art>>[&seed=N]
 // scripts/invert-lab/shot.mjs drives it headless. window.__labDone = true once drawn.
 import * as THREE from 'three';
 import { snailBody } from '../../src/render/snail3d';
 import { shrimpBody } from '../../src/render/shrimp3d';
 import { reefShape } from '../../src/render/coral3d';
+import { herpBody } from '../../src/render/herp3d';
 import { SNAILS } from '../../src/art/snails';
 import { SHRIMP3D } from '../../src/art/shrimps';
 
@@ -40,7 +41,8 @@ if (m.startsWith('coral:')) {
   if (!g.attributes.normal) g.computeVertexNormals();
   obj = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }));
   scene.add(new THREE.AmbientLight('#ffffff', 1.1), (() => { const l = new THREE.DirectionalLight('#ffffff', 1.6); l.position.set(0.3, 1, 0.5); return l; })());
-} else if (m in SNAILS) obj = snailBody(m, 1);
+} else if (m.startsWith('herp:')) obj = herpBody(m.slice(5), 1);
+else if (m in SNAILS) obj = snailBody(m, 1);
 else if (m in SHRIMP3D) obj = shrimpBody(m, 1);
 else throw new Error('unknown model ' + m);
 scene.add(obj);

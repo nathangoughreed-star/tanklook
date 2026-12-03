@@ -99,6 +99,8 @@ export interface SwimPose { x: number; y: number; z: number; yaw: number; pitch:
   /** R244b (behavior, for FN1): fin calm 0..1: 1 = the fins are held still and relaxed (a hovering betta: only the pectoral pulses move), 0 = the normal flutter; eased by the sim to 1 in a hover and back to 0 while swimming and during a fin flick. Absent = 0. */
   finCalm?: number;
   /** R240: body contact with a perch / bed surface: 0..1 (ramps to 1 over ~0.3 s once the belly is down, 0 in flight), the unit world normal of the surface (out of it) and the gap in mm between the belly and the surface (~0 resting). Absent = in flight. */
+  /** R262: 1 = resting ON the substrate / a surface (belly contact, not moving, not a swim leg): no hover pectoral scull, fan stays ~0; 0 = moving, hovering or in a swim leg. Absent = 0. */
+  rest?: number;
   contact?: number; contactN?: [number, number, number]; contactBelow?: number;
   /** FB2: for a burst-and-coast species, which style it is in now: 0 pulse-glide, 1 slow steady cruise, 2 hover. Absent for every other fish. */
   sub?: number;
@@ -124,6 +126,8 @@ export interface SwimSim {
   startle(x: number, y: number, z: number, radius?: number): void;
   /** BR: false = no random alarms and no rushes (edit mode with something selected or dragged); default true. */
   setEvents(on: boolean): void;
+  /** BH4 lab: put fish `id` at (x, z) mm heading yawDeg at speedBL body lengths per second, freeze its wish-turns, and (with `dphi` degrees, + = yaw increasing) start one prescribed pulse turn now; `lab(id, null)` releases it. Flagged-pulse fish only. */
+  lab?(id: number, o: { x?: number; z?: number; y?: number; yawDeg: number; speedBL: number; dphi?: number } | null): boolean;
   /** Advance by dt seconds (the caller clamps dt to about 0.1). Writes into the poses returned by `pose`. */
   step(dt: number): void;
   /** Current pose of fish `id` (a stable object, updated in place); null if unknown. */
@@ -134,4 +138,18 @@ export interface SwimSim {
   gulp?(id: number): boolean;
 }
 
-export type MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, seed: number) => SwimSim;
+/** BH4: the flagged pilot (behavior/pulseTurn.ts, lazy chunk): short curvature-pulse turns for a species, off unless a controller is passed to makeSwimSim. `dphi` is in the sim's yaw sign (degrees, + = yaw increasing). */
+export interface PulseCtl {
+  flag(kind: string | undefined): boolean;
+  active(i: number): boolean;
+  start(i: number, dphi: number, yaw: number, speed: number, force?: boolean): void;
+  step(i: number, dt: number): void;
+  /** head yaw (rad, atan2(-hz, hx) convention) of the active pulse */
+  yaw(i: number): number;
+  /** unit direction of the centre's motion (x, z) of the active pulse */
+  motion(i: number, out: [number, number]): void;
+  /** writes the body deformation of fish i into its pose (curl, bend, yaw offset, calm) and clears it when no pulse runs */
+  pose(i: number, P: SwimPose): void;
+}
+export interface SwimOpts { pulse?: PulseCtl }
+export type MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, seed: number, opts?: SwimOpts) => SwimSim;

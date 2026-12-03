@@ -153,12 +153,51 @@ export const planFinTexture = (art: string, f: PairedFin, q?: FinPlan, polys: Pa
     ctx.putImageData(out, 0, 0);
     return finish(c);
   });
-export const substrateTexture = (type: PresetSubstrate) => cached('sub:' + type + (FX.sand && SUBSTRATES[type].kind === 'sand' ? ':d' : ''), () => {
+/** SB4: window.__SB2.n = 1 restores the pre-SB4 sand (painted blobs only, no grain detail), as it does for SB3's gravel. */
+const sbOld = () => !!(globalThis as { __SB2?: { n?: number } }).__SB2?.n;
+export const substrateTexture = (type: PresetSubstrate) => cached('sub:' + type + (SUBSTRATES[type].kind === 'sand' && (FX.sand || !sbOld()) ? (sbOld() ? ':d' : ':g4') : ''), () => {
   const c = document.createElement('canvas'); c.width = c.height = 512;
   drawSubstrate(c.getContext('2d')!, 512, type);
-  if (FX.sand && SUBSTRATES[type].kind === 'sand') sandDetail(c.getContext('2d')!, 512, type); // VF-C2
+  if (SUBSTRATES[type].kind === 'sand') { if (!sbOld()) sandGrains(c.getContext('2d')!, 512, type); else if (FX.sand) sandDetail(c.getContext('2d')!, 512, type); } // SB4 / VF-C2
   return finish(c, true);
 });
+/**
+ * SB4: the sands (white, black, aragonite, crushed coral, terrarium) as grains, drawn from real close-ups (research/visual/sb4/README.md).
+ * White silica (Wijk aan Zee, AreiaEZ): translucent grey-white angular grains, about one in six amber / tan, a few dark mineral grains,
+ * the odd cream shell flake. Aragonite ooids (Joulter Cays, Bahamas): smooth, rounded, uniform creamy-white grains, satin, warm brown in
+ * the pits between them. Black volcanic sand (Punaluu): near-black glassy angular grains, a few brown or olive ones, sparse bright
+ * glints. Each grain gets its own soft light (lit corner, shaded side) so it reads as a body, not a dot. A grain is 5-6 px (about 0.4 mm
+ * at the tile's scale). Seamless (every grain is stamped at 3 x 3 offsets). The glints come from the ground shader (render/build.ts sandSheen).
+ */
+interface SandLook { dens: number; rad: [number, number]; round: number; tints: [string, number][]; pit: string; lit: number; shade: number; var: number }
+const SAND_LOOK: Partial<Record<PresetSubstrate, SandLook>> = {
+  white: { dens: 1.05, rad: [2, 3.4], round: 0.55, tints: [['#d6b27a', 0.1], ['#4a4036', 0.03], ['#f4ecd8', 0.04]], pit: 'rgba(70,58,42,0.55)', lit: 0.22, shade: 0.2, var: 0.12 },
+  aragonite: { dens: 1.1, rad: [2.4, 3.2], round: 0.85, tints: [['#efe0c8', 0.12], ['#c9b69a', 0.04]], pit: 'rgba(96,70,44,0.5)', lit: 0.16, shade: 0.17, var: 0.05 },
+  black: { dens: 1.0, rad: [1.8, 3.2], round: 0.4, tints: [['#5a4636', 0.05], ['#53583a', 0.03], ['#6b6e74', 0.05]], pit: 'rgba(0,0,0,0.6)', lit: 0.55, shade: 0.35, var: 0.25 },
+  coral: { dens: 0.9, rad: [2.5, 4.5], round: 0.45, tints: [['#f2ece0', 0.2], ['#a89a82', 0.1]], pit: 'rgba(60,48,36,0.5)', lit: 0.2, shade: 0.2, var: 0.15 },
+  tsand: { dens: 1.0, rad: [2, 3.4], round: 0.55, tints: [['#8a5f34', 0.1], ['#d6b583', 0.1]], pit: 'rgba(60,40,20,0.5)', lit: 0.2, shade: 0.2, var: 0.12 },
+};
+function sandGrains(x: CanvasRenderingContext2D, W: number, type: PresetSubstrate) {
+  const t = SUBSTRATES[type], L = SAND_LOOK[type]; if (!L) return;
+  const r = rng(41), at = (f: (dx: number, dy: number) => void) => { for (const dx of [-W, 0, W]) for (const dy of [-W, 0, W]) f(dx, dy); };
+  // the pits first: a dark warm speckle under everything, so the gaps between grains read shaded
+  x.fillStyle = L.pit; const pits = Math.round(W * W / 22);
+  for (let i = 0; i < pits; i++) { const px = r() * W, py = r() * W; at((dx, dy) => { x.beginPath(); x.arc(px + dx, py + dy, 0.8 + r() * 0.9, 0, 7); x.fill(); }); }
+  const n = Math.round(W * W * L.dens / (Math.PI * ((L.rad[0] + L.rad[1]) / 2) ** 2));
+  const tint = (hex: string) => hexRgbL(hex), shades = t.shades.map(hexRgbL);
+  for (let i = 0; i < n; i++) {
+    const px = r() * W, py = r() * W, rad = L.rad[0] + r() * (L.rad[1] - L.rad[0]), ry = rad * (L.round + (1 - L.round) * r()), a = r() * 3.14;
+    let c = shades[Math.floor(r() * shades.length)], u = r(); for (const [h, share] of L.tints) { if (u < share) { c = tint(h); break; } u -= share; }
+    const k = 1 + (r() - 0.5) * 2 * L.var, f = (m: number) => `rgb(${Math.max(0, Math.min(255, c[0] * k * m)) | 0},${Math.max(0, Math.min(255, c[1] * k * m)) | 0},${Math.max(0, Math.min(255, c[2] * k * m)) | 0})`;
+    // dark side first, then the lit body offset toward the light (upper left), then a small bright facet
+    at((dx, dy) => {
+      if (px + dx > W + 8 || px + dx < -8 || py + dy > W + 8 || py + dy < -8) return;
+      x.fillStyle = f(1 - L.shade); x.beginPath(); x.ellipse(px + dx + 0.5, py + dy + 0.6, rad, ry, a, 0, 7); x.fill();
+      x.fillStyle = f(1); x.beginPath(); x.ellipse(px + dx - 0.2, py + dy - 0.3, rad * 0.88, ry * 0.88, a, 0, 7); x.fill();
+      x.fillStyle = f(1 + L.lit); x.beginPath(); x.ellipse(px + dx - rad * 0.3, py + dy - ry * 0.3, rad * 0.4, ry * 0.35, a, 0, 7); x.fill();
+    });
+  }
+}
 /**
  * VF-C2 (fx sand): the painted-only sands (white, black, aragonite, crushed coral, terrarium) are blobs of three or four
  * shades; up close that is one flat colour. Over the base tile, per pixel-scale: single grains (a dot a pixel or two,

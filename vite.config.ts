@@ -20,7 +20,9 @@ export default defineConfig(({ mode }) => {
     // Dev server: scan only the two pages for dependencies and watch only this checkout. Left to its default, Vite walks every
     // .html under the root, including the hundreds of .claude/worktrees/* checkouts, and hung in "scanning dependencies" (2026-11-26).
     optimizeDeps: { entries: ['index.html', 'review.html'] },
-    server: { watch: { ignored: ['**/.claude/**', '**/aquascape/**', '**/handoff/**', '**/dist*/**'] } },
+    server: { watch: { ignored: ['**/.claude/**', '**/aquascape/**', '**/handoff/**', '**/dist*/**', '**/.assistant-data/**'] },
+      // AI1: the private local assistant endpoint (tools/assistant/server.mjs, 127.0.0.1 only); dev server only, never part of a build
+      proxy: { '/assistant-api': 'http://127.0.0.1:8787' } },
     build: {
       target: 'es2022', chunkSizeWarningLimit: single ? 3000 : 900,
       ...(single ? { outDir: 'dist-single/.build', emptyOutDir: true, modulePreload: false, assetsInlineLimit: 1e8 } : {}),

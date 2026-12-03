@@ -645,6 +645,9 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const dc = stepDisplay(a.dp, dt, dr ? clipFor(dr.disp) : null, a.spec.len);
     P.contact = a.mode === 'rest' ? a.contact : Math.max(0, a.contact - dt * 6); if (a.mode !== 'rest') a.contact = P.contact; P.contactN = a.cN; P.contactBelow = a.cGap;
     if (dc) { P.flare = dc.flare; P.fan = Math.max(P.fan ?? 0, dc.fan); if (a.mode === 'rest' && dc.flare > 0.05) P.calm = 0.08 + 0.1 * mu; if (dc.bend != null) P.bend = dc.bend; } else P.flare = 0;
+    // R262: a fish resting ON the bottom or a perch just sits (no hover scull): rest flag set while its belly is down and it is not displaying / moving, fan ~0, tail still; the mouth / gill breathing stays
+    P.rest = a.mode === 'rest' && a.goal.kind !== 'hover' && a.contact > 0.9 && !dr && a.dart <= 0 && !(dc && dc.flare > 0.05) ? 1 : 0;
+    if (P.rest) { P.fan = Math.min(P.fan ?? 0, 0.05); P.calm = 0; }
     // R244b: a hoverer (betta) HOLDS STATION: tail and body still, only the pectoral pulses (above), and every 8-25 s one short stereotyped flick (0.3-0.6 s): a caudal swish, a dorsal or anal
     // snap, or a small body shimmy. pose.finCalm 1 = the fins held relaxed (FN1 reads it), eased to 0 while swimming and during a flick. No flicks in a display, a dart or while travelling.
     if (a.sp.gait === 'hoverer') {

@@ -7,6 +7,9 @@ export function bhParams(search: string = typeof location === 'undefined' ? '' :
   return { on: q.has('bh') || scene === 'bh1', places: q.has('places'), scene };
 }
 
+/** BH4 flagged pilot (R278): short curvature-pulse turns for danio. OFF by default; `?pulse` in the URL or `window.__pulseTurn = true` before the tank builds turns it on. */
+export const pulseOn = (): boolean => (typeof window !== 'undefined' && (window as unknown as { __pulseTurn?: boolean }).__pulseTurn === true) || bhParams().on && typeof location !== 'undefined' && new URLSearchParams(location.search).has('pulse');
+
 /** The new behavior system for the pilot species (S2 onward): on with `?bh` or `?scene=bh1`; `__bhSet(false)` (dev console) flips it for an old-vs-new comparison. */
 let override: boolean | null = null;
 export const bhActive = (): boolean => override ?? bhParams().on;

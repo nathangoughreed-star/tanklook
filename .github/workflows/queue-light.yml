@@ -5,9 +5,12 @@ name: Merge queue (light lane)
 # tooling, and lands them. Code entries are left alone; queue.yml's train handles them (full tests once per batch).
 # Own concurrency group, so a long train never delays a docs entry. If main moved under it, the lane re-merges and pushes again.
 
-# PHASE A (inert): manual dispatch only until phase B adds the push and schedule triggers (see queue-train.yml).
 on:
+  push:
+    branches: ['ready/**']
   workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
 
 permissions:
   contents: write
