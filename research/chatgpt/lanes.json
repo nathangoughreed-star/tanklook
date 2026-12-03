@@ -1,0 +1,62 @@
+{
+ "updated": "2026-12-03 18:45 UTC (C33 reconcile)",
+ "note": "Coordinator-reported, NOT verified against git. Keep short; no private data (public repo).",
+ "lanes": [
+  {
+   "id": "PF2",
+   "title": "perf A1 viewer, A2 lighting, A4 retention harness",
+   "owner": "PF2 chat",
+   "status": "running; no final report yet",
+   "unpushed": "unknown; branch claude/amazing-robinson-f1b08e"
+  },
+  {
+   "id": "LZ1",
+   "title": "A3 lazy fish anatomy (R287)",
+   "owner": "LZ1 chat",
+   "status": "MERGED to main as 54554976 (queue 8c7bafa3, 12-03) WITHOUT a demonstrated benefit: both cold A/B runs 'never drew'. Landed on LZ1's report of a direct 'queue it' instruction; contradicts evidence-standard.md, awaiting Nathan's decision (keep / revert) before it goes live",
+   "unpushed": "none; writeup research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md (says 'not shipped', now stale)"
+  },
+  {
+   "id": "BH5",
+   "title": "danio pulse-turn round 2 (flag ?pulse, off by default)",
+   "owner": "BH5 chat",
+   "status": "merged (bh5-pulse-r2-c6671b23); idle",
+   "unpushed": "-"
+  },
+  {
+   "id": "QU1",
+   "title": "merge-queue + deploy",
+   "owner": "QU1 chat",
+   "status": "Phase B live; diagnosing deploy failure (github-pages artifact missing) since 17:59 UTC",
+   "unpushed": "-"
+  },
+  {
+   "id": "BX1",
+   "title": "pinned-core benchmark harness, A/A noise validation",
+   "owner": "BX1 chat",
+   "status": "harness written, A/A suite running; asked to publish branch exp/bx1-perf-harness",
+   "unpushed": "worktree Glass-Box-perfharness, uncommitted until published"
+  },
+  {
+   "id": "WF1",
+   "title": "three-party workflow (inbox, STATUS, decisions, evidence standard)",
+   "owner": "WF1 chat",
+   "status": "merged (9adc93ce)",
+   "unpushed": "-"
+  },
+  {
+   "id": "VW",
+   "title": "V16 stone sink cap + V18 depth absorption on by default (R272)",
+   "owner": "VW chat",
+   "status": "two re-queues failed (shard 3: behaviorAffordance, then ds2-pirate golden); fixing; NOT on main",
+   "unpushed": "branch claude/amazing-cray-df51a3"
+  },
+  {
+   "id": "VP2",
+   "title": "V06 plant stem variation default 2x",
+   "owner": "VP2 chat",
+   "status": "merged (12f3a951 via 8125c754); idle",
+   "unpushed": "-"
+  }
+ ]
+}
