@@ -216,7 +216,7 @@ const glassMats = new Map<THREE.Material, THREE.MeshBasicMaterial>();
 /** A grain's shape for the glass row: its colours times a fixed soft light baked in (lit from above, the faces toward
  *  either pane a little, darker toward the rim), so an unlit stone still reads round, not as a flat coin. */
 /** SB2 experiment knob (window.__SB2, tests only): o = old shading, f / b = glass-row detail of the front / back row (0 = 20 faces, 1 = 80), r = back row on (0 / 1), all = emit every row x detail tagged for visibility A/B. */
-const sb2 = (): { n?: number; o?: number; f?: number; b?: number; r?: number; k?: number; m?: number; all?: number } => (globalThis as { __SB2?: object }).__SB2 ?? {};
+export const sb2 = (): { n?: number; o?: number; f?: number; b?: number; r?: number; k?: number; m?: number; all?: number } => (globalThis as { __SB2?: object }).__SB2 ?? {};
 /** SB3: the grey the painted ground is dimmed to under 3D grains (the gaps between them): lighter than SB2's 0x4d so the gaps read as shaded stone, not black. */
 export const gapShade = () => (sb2().n ? 0x4d4d4d : 0x707070);
 const glassGeos = new Map<THREE.BufferGeometry, THREE.BufferGeometry>(), glassGeosOld = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();

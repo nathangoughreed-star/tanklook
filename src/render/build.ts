@@ -28,7 +28,7 @@ import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
 import { FX } from './fx';
 import { roomContact } from './roomLight';
-import { gapShade, glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
+import { sb2, gapShade, glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
 import { snailAspect } from '../art/snails';
 import { fishTL, getSpecies, leafUp, needsWater, speciesOf, type Species } from '../data/species';
 import { finRange } from '../art/fishgen';
@@ -1062,7 +1062,8 @@ function flare(T: Tank, x: number, d: number, y: number, rb: number): [number, n
   return [cx + (x - cx) * k, y, -(cd + (d - cd) * k)];
 }
 
-const SKIRT_DARK = 0.4; // how much darker the ground's skirt gets at the floor than at its top rim
+const SKIRT_DARK = 0.4;
+const SAND_SKIRT_DARK = 0.22; // SB4: a sand bed's cross-section is a little darker toward the floor, not a different material // how much darker the ground's skirt gets at the floor than at its top rim
 /** TV1 (R265, Nathan 2026-12-02: "render after"): while a pour stroke is held only the ground's shape is redrawn (the painted surface; no 3D grains, no litter),
  *  the full tank is rebuilt once on release (render/viewer.ts `liveGround`). */
 export const GROUND_LIVE = { on: false };
@@ -1106,6 +1107,7 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const light = new THREE.Vector3(-0.35, 1, 0.45).normalize(), topCol: number[] = [], topNrm: number[] = [], topWet: number[] = [];
   // terrestrial ground (lane T1): its own colour when dry; darker below the water line (a paludarium's pool) and in a
   // damp band above it where the water wicks up, which also gets a faint wet sheen (`aWet`, see wetSheen)
+  const sandLook = sub.type !== 'custom' && SUBSTRATES[sub.type].kind === 'sand' && !SUBSTRATES[sub.type].terra && !sb2().n ? SAND_SHEEN[sub.type] ?? null : null; // SB4
   const terra = sub.type !== 'custom' && !!SUBSTRATES[sub.type].terra, wetY = S.water.on ? wy : -Infinity;
   const wetAt = (y: number) => y <= wetY ? 1 : clamp(1 - (y - wetY) / 35, 0, 1) ** 1.6;
   const sheenAt = (y: number) => y <= wetY ? 0.25 : wetAt(y); // under water the sheen is the water's, not the ground's
@@ -1180,7 +1182,7 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   // terrestrial ground (not in a bowl): the skirt in height bands, each vertex shaded wet or dry by its height, cut at
   // the water line and its damp band; 'layered': a flat clay-ball drainage layer at the bottom (40 % of the shallowest
   // ground at the glass, 6-40 mm) and a thin dark mesh sheet on it, the soil above
-  const banded = terra && !bowl, sideMk: number[] = [], sideCol: number[] = [], leca: number[][] = [], lecaCol: number[] = [], mesh: number[][] = [], meshCol: number[] = [];
+  const banded = terra && !bowl, sideMk: number[] = [], sideCol: number[] = [], sideNrm: number[] = [], leca: number[][] = [], lecaCol: number[] = [], mesh: number[][] = [], meshCol: number[] = [];
   let dh = 0;
   if (sub.type === 'layered' && banded) {
     let lo = Infinity;
@@ -1194,7 +1196,7 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
     for (let k = 0; k < m; k++) {
       // with 3D grains pressed against the glass, the painted skirt steps back behind them (it hid them)
       const p: P = [e.a[0] + (e.b[0] - e.a[0]) * k / m - e.n[0] * gsh, e.a[1] + (e.b[1] - e.a[1]) * k / m - e.n[1] * gsh], q: P = [e.a[0] + (e.b[0] - e.a[0]) * (k + 1) / m - e.n[0] * gsh, e.a[1] + (e.b[1] - e.a[1]) * (k + 1) / m - e.n[1] * gsh];
-      const s0 = e.s0 + e.len * k / m, s1 = e.s0 + e.len * (k + 1) / m, gp = G(p), gq = G(q);
+      const s0 = e.s0 + e.len * k / m, s1 = e.s0 + e.len * (k + 1) / m, gp = sandLook ? SURF(p[0], p[1]) : G(p), gq = sandLook ? SURF(q[0], q[1]) : G(q); // SB4: a sand skirt rises to the top mesh's own triangles (the smooth ground was a hair lower: a dark line along the rim)
       if (banded) {
         for (let c = 0; c < cuts.length - 1; c++) {
           const y0 = cuts[c], y1 = cuts[c + 1], a0 = Math.min(y0, gp[1]), a1 = Math.min(y1, gp[1]), b0 = Math.min(y0, gq[1]), b1 = Math.min(y1, gq[1]);
@@ -1228,8 +1230,9 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
           const dn = tops[i] - pts[i][1], mk0 = ends[i]; sideMk.push((mk0[0] - e.n[0] * dn) / tile, (mk0[1] - e.n[1] * dn) / tile);
           // the skirt starts at the top surface's own colour at the rim (a flat darker shade left a visible line where they
           // meet) and darkens toward the floor
-          const c = rim[ends[i] === p ? 0 : 1], f = 1 - (tint ? 0.55 : SKIRT_DARK) * (1 - clamp(pts[i][1] / (tops[i] || 1), 0, 1)) ** (tint ? 0.8 : 1);
+          const c = rim[ends[i] === p ? 0 : 1], f = 1 - (tint ? 0.55 : sandLook ? SAND_SKIRT_DARK : SKIRT_DARK) * (1 - clamp(pts[i][1] / (tops[i] || 1), 0, 1)) ** (tint ? 0.8 : 1);
           sideCol.push(c[0] * f, c[1] * f, c[2] * f);
+          if (sandLook) sideNrm.push(e.n[0] * 0.5, 0.7, -e.n[1] * 0.5); // SB4: lit like the surface it meets (a flat vertical normal read a third darker: a jump at the rim)
         }
       }
     }
@@ -1246,12 +1249,12 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
       g.setAttribute('aMk', new THREE.Float32BufferAttribute(maskAt ?? arr.filter((_, i) => i % 2 === 0).flatMap(v => [v[0] / tile, -v[2] / tile]), 2));
       blendGrains(m, sub.custom);
     }
-    if (wet && terra) wetSheen(m, g, wet);
+    if (wet && terra) wetSheen(m, g, wet); else if (sandLook && !map) sandSheen(m, sandLook);
     sc.add(new THREE.Mesh(g, m));
   };
   // coarse grounds in 3D (render/grains.ts): the painted surface darkened to the shadowed gaps between the grains
   const gd = gl && !(sub.type === 'custom' && sub.custom.grains.length > 1); // a blend darkens only its stones' patches (blendGrains)
-  mk(top, gd ? gapShade() : 0xffffff, topCol, topNrm, topWet); mk(side, gd ? gapShade() : 0xffffff, sideCol, undefined, undefined, undefined, sideMk.length ? sideMk : undefined); // the skirt a touch darker so the layer reads through the glass
+  mk(top, gd ? gapShade() : 0xffffff, topCol, topNrm, topWet); mk(side, gd ? gapShade() : 0xffffff, sideCol, sideNrm.length ? sideNrm : undefined, undefined, undefined, sideMk.length ? sideMk : undefined); // the skirt a touch darker so the layer reads through the glass
   mk(leca, 0xb4b4b4, lecaCol, undefined, undefined, lecaTexture()); mk(mesh, 0x3a3d38, meshCol, undefined, undefined, meshTexture());
   // the bottom of the ground, seen through the bottom pane from under a tank with no stand (Nathan 2026-10-20: a plain
   // sand-coloured sheet showed there); a layered ground's bottom is its clay balls
@@ -1268,6 +1271,25 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   if (sub.litter?.density && !GROUND_LIVE.on) for (const o of litterMeshes(S, T, (x, d) => { const p = SURF(x, d); p[1] += gt; return p; })) sc.add(o);
 }
 
+/** SB4: how each painted sand glints (from the reference photos, research/visual/sb4/README.md): `glint` = brightness of single sparkling grains, `share` = the part of grains that catch the light, `satin` = a broad soft sheen (ooids). */
+const SAND_SHEEN: Partial<Record<string, { glint: number; share: number; satin: number }>> = {
+  white: { glint: 0.55, share: 0.05, satin: 0.02 }, aragonite: { glint: 0.3, share: 0.04, satin: 0.07 }, black: { glint: 0.95, share: 0.07, satin: 0.03 },
+  coral: { glint: 0.35, share: 0.04, satin: 0.03 }, tsand: { glint: 0.2, share: 0.03, satin: 0 },
+};
+/** SB4: sparkle on a painted sand. Per grain (a hashed cell about 0.5 mm in the ground's own space) a random facet normal; the few grains
+ *  whose facet mirrors the light to the eye flash, so the glints move as the camera does. Fades out where a cell is under a pixel (far away
+ *  they would shimmer); the lit shader's own light scales it, like wetSheen. */
+function sandSheen(m: THREE.MeshBasicMaterial, k: { glint: number; share: number; satin: number }) {
+  m.userData.post = (sh: THREE.WebGLProgramParametersWithUniforms) => {
+    sh.fragmentShader = sh.fragmentShader.replace('vec3 aqLt = aqLight(); outgoingLight *= aqLt;', `vec3 aqLt = aqLight(); outgoingLight *= aqLt;
+{ vec3 sV = normalize(cameraPosition - vAqP), sN = normalize(vAqN), sH = normalize(normalize(vec3(-0.2, 1.0, 0.35)) + sV);
+  vec3 sc = floor(vAqP / 0.5); vec3 sh3 = fract(sin(vec3(dot(sc, vec3(12.9, 78.2, 37.7)), dot(sc, vec3(26.1, 12.3, 91.3)), dot(sc, vec3(63.7, 41.9, 17.1)))) * 43758.5);
+  float sFade = 1.0 - smoothstep(0.25, 0.6, length(fwidth(vAqP)) / 0.5);
+  vec3 sF = normalize(sN + (sh3 - 0.5) * 1.6);
+  float sG = step(1.0 - ${k.share.toFixed(3)}, fract(sh3.x * 7.31 + sh3.y * 3.17)) * pow(max(dot(sF, sH), 0.0), 40.0);
+  outgoingLight += (${k.glint.toFixed(3)} * sG * sFade + ${k.satin.toFixed(3)} * pow(max(dot(sN, sH), 0.0), 10.0)) * min(aqLt, vec3(1.5)); }`);
+  };
+}
 /**
  * Wet sheen on terrestrial ground (lane T1): where `aWet` > 0 (the damp band above a paludarium's water line, faintly
  * below it) a soft highlight of the light above, seen in the view direction. Its own define keeps its program apart
