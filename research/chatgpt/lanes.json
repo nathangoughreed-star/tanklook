@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03 18:45 UTC (C33 reconcile)",
+ "updated": "2026-12-03 20:40 UTC (C33 reconcile after Nathan authorizations)",
  "note": "Coordinator-reported, NOT verified against git. Keep short; no private data (public repo).",
  "lanes": [
   {
    "id": "PF2",
    "title": "perf A1 viewer, A2 lighting, A4 retention harness",
    "owner": "PF2 chat",
-   "status": "running; no final report yet",
-   "unpushed": "unknown; branch claude/amazing-robinson-f1b08e"
+   "status": "RUNNING (resumed 20:40 UTC): A1 viewer, A2 lighting, A4 retention; after-A/B reruns on a clean server in progress; ships only with evidence; applies the BX1 review rules; A6d after",
+   "unpushed": "branch claude/amazing-robinson-f1b08e (local state coordinator-reported)"
   },
   {
    "id": "LZ1",
    "title": "A3 lazy fish anatomy (R287)",
    "owner": "LZ1 chat",
-   "status": "MERGED to main as 54554976 (queue 8c7bafa3, 12-03) WITHOUT a demonstrated benefit: both cold A/B runs 'never drew'. Landed on LZ1's report of a direct 'queue it' instruction; contradicts evidence-standard.md, awaiting Nathan's decision (keep / revert) before it goes live",
-   "unpushed": "none; writeup research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md (says 'not shipped', now stale)"
+   "status": "RUNNING (authorized 20:40 UTC): ONE bounded round: fix cold-ab canvas selector, validate, alternating A/B against a decision rule written first, then keep or revert by objective result; 54554976 is on main, not live",
+   "unpushed": "branch claude/determined-feynman-9a3596; raw data to research/chatgpt/data/LZ1-cold-ab-round2/"
   },
   {
    "id": "BH5",
@@ -27,36 +27,43 @@
    "id": "QU1",
    "title": "merge-queue + deploy",
    "owner": "QU1 chat",
-   "status": "Phase B live; diagnosing deploy failure (github-pages artifact missing) since 17:59 UTC",
+   "status": "IDLE: Phase B live; deploy artifact failure reported fixed (deploys succeeding since 20:06 UTC)",
    "unpushed": "-"
   },
   {
    "id": "BX1",
    "title": "pinned-core benchmark harness, A/A noise validation",
    "owner": "BX1 chat",
-   "status": "harness written, A/A suite running; asked to publish branch exp/bx1-perf-harness",
-   "unpushed": "worktree Glass-Box-perfharness, uncommitted until published"
+   "status": "DONE: harness merged (perf-harness-87ce1312), ChatGPT review complete with limits (relative A/B screening only); no further infrastructure",
+   "unpushed": "-"
   },
   {
    "id": "WF1",
    "title": "three-party workflow (inbox, STATUS, decisions, evidence standard)",
    "owner": "WF1 chat",
-   "status": "merged (9adc93ce)",
+   "status": "DONE: workflow, STATUS, decisions, evidence standard merged; FROZEN",
    "unpushed": "-"
   },
   {
    "id": "VW",
    "title": "V16 stone sink cap + V18 depth absorption on by default (R272)",
    "owner": "VW chat",
-   "status": "two re-queues failed (shard 3: behaviorAffordance, then ds2-pirate golden); fixing; NOT on main",
-   "unpushed": "branch claude/amazing-cray-df51a3"
+   "status": "DONE: V16 stone-sink cap + V18 absorption default + ds2 golden merged to main (R272); pending deploy",
+   "unpushed": "-"
   },
   {
    "id": "VP2",
    "title": "V06 plant stem variation default 2x",
    "owner": "VP2 chat",
-   "status": "merged (12f3a951 via 8125c754); idle",
+   "status": "DONE: V06 plant variation default 2x merged",
    "unpushed": "-"
+  },
+  {
+   "id": "CC1",
+   "title": "Control Center V1 (cross-project dashboard, own local repo)",
+   "owner": "CC1 chat",
+   "status": "FINISHING (20:40 UTC): waiting for status.mjs --json export to land, repoint registry, browser-test stale/not-connected/refresh, present to Nathan",
+   "unpushed": "viewer lives in a separate local repo with no remote (private); only status.mjs --json goes to TankLook"
   }
  ]
 }
