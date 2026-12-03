@@ -1,28 +1,13 @@
-// Shared, PURE parsing + classification for research/requests.md, decisions.md and lanes.json (no git, no network, no fs).
-// Used by scripts/control-center.mjs (dashboard snapshot) and test/controlcenter.test.ts. scripts/status.mjs is unchanged.
+// Shared, PURE parsing + classification for research/requests.md, decisions.md, lanes.json and research/chatgpt/current.json (no git, no network, no fs).
+// Used by scripts/ledger-snapshot.mjs (the YourArium adapter: `node scripts/status.mjs --json`) and test/controlcenter.test.ts.
 //
-// SCHEMA VARIATIONS found in research/requests.md (inspected 2026-12-03):
-//   open8   | R# | asked | ask | chat | branch/sha | merged | live check | next |      (254 rows; main "## Open" table)
-//   openN   same but a stray unescaped pipe in a cell gives 9-10 cells: id, asked, ask(first) ... last 5 = chat..next (approximate)
+// SCHEMA VARIATIONS found in research/requests.md (inspected 2026-12-03), parsed for IDs, asks, evidence and history ONLY, never for status:
+//   open8   | R# | asked | ask | chat | branch/sha | merged | live check | next |      (main "## Open" table)
+//   openN   same with a stray unescaped pipe (9-10 cells): approximate
 //   closed4 | R# | ask | live build | screenshot |                                       ("## Closed" table)
-//   short   | R# | date | ask text ... | [lane] | [status] |   rows appended after the Closed table (3-7 cells, free-form)
+//   short   | R# | date | ask text ... | [lane] | [status] |   rows appended after the Closed table (free-form)
 //   waiting | W# | question | asked | recommendation |                                  ("## Waiting on Nathan")
-//   Also: open-shaped rows sitting inside the Closed section (text says CLOSED / LIVE); duplicate ids (R275, R282).
-//
-// STAGE x NEXT-ACTOR MAPPING, source precedence (first match wins; every call records which rule fired in `why`):
-//   1. closed4 row                                   -> stage closed (live+shot)            actor none      bucket finished
-//   2. text "CLOSED" in next/live/merged             -> closed (with evidence) or closed-nobuild (false alarm / settled / not pursued...)
-//   3. git: sha on live build                        -> live        (actor claude if "check pending", else unknown)
-//   4. git: sha on origin/main                       -> merged      actor system (deploy)    bucket system
-//   5. git: sha in ready/ or failed/ ref             -> queued (system) | failed (recovered if patch-equivalent on main, else UNKNOWN)
-//   6. text says live ("LIVE (build N")             -> live (ledger claim; no sha to verify) flagged
-//   7. text says NOT approved / not started          -> backlog                              actor unknown   bucket backlog
-//   8. text says waits on / ask / blocked on Nathan  -> stage held|blocked                   actor nathan    bucket me
-//   9. sha present but not found in git              -> unverified (missing/unknown sha)      actor unknown
-//  10. lane named and lane active in lanes.json      -> implementing (COORDINATOR-REPORTED)  actor claude
-//  11. lane named, not in lanes.json                 -> unverified (old lane assignment)     actor unknown   (never "implementing")
-//  12. nothing                                       -> unknown
-// Actor is never guessed: only explicit words set it (Nathan/ChatGPT/Claude/coordinator), git state sets "system".
+//   Also: open-shaped rows inside the Closed section; duplicate ids (a current.json key "R282#2" addresses the second occurrence).
 
 export const REPO = 'https://github.com/nathangoughreed-star/tanklook';
 
@@ -41,15 +26,6 @@ export function splitCells(line) {
   return out.map(cell);
 }
 
-const NATHAN_RE = /(waits? on nathan|waiting on nathan|awaiting nathan'?s?|ask nathan|blocked on nathan|needs nathan'?s?|nathan to (decide|confirm|review|approve)|for nathan'?s? (review|decision|yes))/i;
-const CHATGPT_RE = /(awaiting chatgpt|waits? on chatgpt|waiting on chatgpt|chatgpt (to )?review|for chatgpt review|chatgpt reply)/i;
-const CLAUDE_RE = /(\bC\d+ (merges|checks|rechecks|starts)|coordinator (merges|checks|rechecks|to )|live check pending|pending push|recheck\b|lane started|\bbuilt;)/i;
-const NOBUILD_RE = /(false alarm|settled by|settled by the|not pursued|abandon|superseded|rejected|no work|stays? as is|won'?t fix|dropped|no change)/i;
-const BACKLOG_RE = /(not approved|not started|\bbacklog\b|\bparked\b|status: proposed|\bproposed\b)/i;
-const HELD_RE = /\b(held|on hold|paused|shelved)\b/i;
-const LIVE_RE = /\bLIVE\b|live at \d+|live at build/;
-
-/** Parse research/requests.md text into {requests, waiting, errors}. Never throws on odd rows; flags them instead. */
 export function parseRequests(md) {
   const lines = md.split('\n');
   const requests = [], waiting = [], errors = [], seen = new Map();
@@ -108,98 +84,6 @@ export function evidenceLinks(text, shas = []) {
   return out.slice(0, 12);
 }
 
-const BUCKET_FOR = { finished: 'finished', closed_nobuild: 'closed_nobuild', me: 'me', chatgpt: 'chatgpt', claude: 'claude', system: 'system', backlog: 'backlog', unknown: 'unknown' };
-
-/**
- * Classify one parsed request.
- * ctx = { has(sha)->bool, isOnMain(sha)->bool, isLive(sha)->bool, queue(sha)->{kind:'ready'|'failed', ref, recovered:true|false|null}|null,
- *         liveKnown:boolean, lanes:[{id,status}] }  (all git facts injected, so tests need no repo)
- */
-export function classify(r, ctx) {
-  const res = { stage: 'unknown', actor: 'unknown', bucket: 'unknown', nextAction: '', why: '', discrepancies: [], flags: [], shas: [], sha: '', where: '' };
-  const text = r.evidenceText;
-  const state = [r.merged, r.liveCol, r.next].join(' ');
-  // the ledger is not strict about which column holds the sha: take every sha in sha/merged/live cells, plus shas named after "merged" in the next-step text
-  const afterMerged = [...String(r.next).matchAll(/(?<![a-z])(?:merged|landed)(?: as)?[ ]+(?:[(][^)]*?)?((?:[0-9a-f]{7,40}(?![0-9a-z])[, ]*)+)/gi)].flatMap(m => shasIn(m[1]))
-    .concat([...String(r.next).matchAll(/(?<![0-9a-z])([0-9a-f]{7,40})(?![0-9a-z])[^;|]{0,40}?(?<![a-z])merged(?![- ]*(?:=|no))/gi)].flatMap(m => shasIn(m[1])));
-  const shas = [...new Set([...shasIn([r.shaCol, r.merged, r.liveCol].join(' ')), ...afterMerged])];
-  const known = shas.filter(s => ctx.has(s));
-  const unknownShas = shas.filter(s => !ctx.has(s) && /[a-f]/.test(s));
-  res.shas = known;
-  res.sha = known[known.length - 1] || '';
-  res.nextAction = r.next && r.next !== '-' ? r.next : '';
-  if (unknownShas.length) res.flags.push(`sha not found in local git: ${unknownShas.join(', ')}`);
-  if (r.quality !== 'ok') res.flags.push('row format: ' + r.quality);
-  // does the row still wait on Nathan? 'answered' = a later dated Nathan answer follows the waiting phrase in the same text
-  const waitState = () => {
-    const hits = [...state.matchAll(new RegExp(NATHAN_RE.source, 'gi'))];
-    if (!hits.length) return 'no';
-    const waitAt = Math.max(...hits.map(m => m.index));
-    const ans = [...state.matchAll(/Nathan (?:20[0-9]{2}-)?[0-9]{2}-[0-9]{2}[: ]+([^;]{0,60})/g)].filter(m => m.index > waitAt && !/stays waiting|still waiting|waiting/i.test(m[1]));
-    return ans.length ? 'answered' : 'yes';
-  };
-  const ownerWait = waitState();
-  const set = (stage, actor, bucket, why) => { if (ownerWait === 'yes' && ['live', 'merged', 'queued', 'built'].includes(stage)) { actor = 'nathan'; bucket = 'me'; why += '; the row text still names Nathan as the next actor (merged is not finished)'; } res.stage = stage; res.actor = actor; res.bucket = BUCKET_FOR[bucket]; res.why = why; return res; };
-  const claimsMerged = /\bmerged\b/i.test(state) && !/not merged|never merged/i.test(state);
-
-  // discrepancies: ledger claims vs git
-  if (res.sha) {
-    const claimsLive = LIVE_RE.test(r.liveCol) || /LIVE \(build/.test(state);
-    if (claimsLive && ctx.liveKnown && !ctx.isLive(res.sha) && !res.shas.some(ctx.isLive)) res.discrepancies.push('ledger says LIVE; the listed sha is not an ancestor of the live build');
-    if (claimsMerged && !res.shas.some(ctx.isOnMain)) res.discrepancies.push('ledger says merged; the listed sha is not on origin/main (it may have been squashed or rewritten)');
-  }
-
-  // 1 closed table
-  if (r.shape === 'closed4') return set('closed', 'none', 'finished', 'closed table row: seen on live with a screenshot');
-  // 2 explicit CLOSED in state text
-  if (/\bCLOSED\b/.test(state) || /\bCLOSED\b/.test(r.next)) {
-    if (NOBUILD_RE.test(state)) return set('closed-nobuild', 'none', 'closed_nobuild', 'text says CLOSED with no-build wording (false alarm / settled / not pursued)');
-    return set('closed', 'none', 'finished', 'text says CLOSED');
-  }
-  if (r.shape === 'short' && /\bclosed (at that|on live)\b|\bclosed\b.*\bSB2 done\b/i.test(text)) return set('closed-nobuild', 'none', 'closed_nobuild', 'free-form row says closed at that point (partial; see ask text)');
-  // 2b ledger says it was checked on live (row never moved to the Closed table): finished per the ledger's own rule, flagged as a ledger claim
-  if (/(?<![a-z])LIVE (?:build )?[0-9]+[^;|]{0,40}?(?:checked|yes|good)|(?<![a-z])LIVE [(]build [0-9]+[^)]*checked/.test(state) && !/not live-checked|live check pending|not yet seen|inconclusive|recheck/i.test(state)) { res.flags.push('ledger claims a live check; row was not moved to the Closed table'); return set('live-checked', 'none', 'finished', 'text records a live check (ledger claim, not re-verified)'); }
-  // 3-5 git
-  const liveSha = res.shas.find(ctx.isLive);
-  const mainSha = res.shas.find(ctx.isOnMain);
-  const LC = /not live-checked|live check pending|unit-2 live check not recorded|live check not recorded|not eyeballed/i;
-  if (liveSha && ctx.liveKnown) { res.sha = liveSha; const a = CLAUDE_RE.test(state) || LC.test(state) ? 'claude' : 'unknown'; return set('live', a, a, 'sha is an ancestor of the live build (live != closed: the ledger closes a row only on a live screenshot)'); }
-  if (mainSha) { res.sha = mainSha; if (!ctx.liveKnown) { res.flags.push('live build unknown (version.json unreachable): merged-vs-live cannot be told'); return set('merged', 'unknown', 'unknown', 'sha is on origin/main; live state unknown'); } return set('merged', 'system', 'system', 'sha is on origin/main but not on the live build: deploy pending'); }
-  for (const s of res.shas) {
-    const q = ctx.queue(s);
-    if (q?.kind === 'ready') { res.where = q.ref; return set('queued', 'system', 'system', 'sha is on a ready/ ref waiting for the merge queue'); }
-    if (q?.kind === 'failed') {
-      res.where = q.ref;
-      if (q.recovered === true) return set('failed-recovered', 'unknown', 'unknown', 'failed/ ref whose patch is equivalent to commits already on main (recovered; not unrecovered work)');
-      res.flags.push('failed/ ref: tip is not an ancestor of main and no equivalent patch was found; recovery UNKNOWN (not asserted lost)');
-      return set('failed-unknown', 'unknown', 'unknown', 'failed/ ref; recovered-or-not is unknown');
-    }
-  }
-  // 6 ledger-only live claim (no sha)
-  if (LIVE_RE.test(r.liveCol) && /\bLIVE \(build|live at \d+/.test(state)) { res.flags.push('live claimed by the ledger text with no verifiable sha'); return set('live', 'unknown', 'unknown', 'ledger says LIVE; not verified against git'); }
-  // 7 backlog
-  const hasWork = res.shas.length || (r.chat && r.chat !== '-');
-  if (BACKLOG_RE.test(state) || BACKLOG_RE.test(text.slice(-300))) {
-    if (!/\bapproved\b/i.test(state) || /not approved/i.test(state)) return set('backlog', 'unknown', 'backlog', 'text says not approved / not started / proposed');
-  }
-  // 8 waits on Nathan
-  if (ownerWait === 'answered') { res.discrepancies.push('text says it waits on Nathan, but a later dated Nathan answer is recorded in the same cell; probably already answered'); return set('answer-recorded', 'unknown', 'unknown', 'waiting phrase superseded by a later recorded Nathan answer; needs coordinator confirmation'); }
-  if (ownerWait === 'yes' || (r.shape === 'short' && NATHAN_RE.test(r.next))) return set(HELD_RE.test(state) ? 'held' : 'blocked-on-owner', 'nathan', 'me', 'text names Nathan as the next actor');
-  if (CHATGPT_RE.test(text)) return set('in-review', 'chatgpt', 'chatgpt', 'text names ChatGPT as the next actor');
-  if (HELD_RE.test(state)) return set('held', 'unknown', 'unknown', 'held; ledger does not say who holds it');
-  // 9 sha not in git
-  if (shas.length && !known.length) return set('unverified', 'unknown', 'unknown', 'sha listed but absent from git (missing or unfetched)');
-  // 10/11 lane
-  const lane = (ctx.lanes || []).find(l => r.chat && new RegExp('\\b' + l.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(r.chat));
-  if (known.length) return set('built', CLAUDE_RE.test(state) ? 'claude' : 'unknown', CLAUDE_RE.test(state) ? 'claude' : 'unknown', 'sha exists in git but is not on main or in the queue');
-  if (lane && lane.status && !/^merged|^idle|^done/i.test(lane.status)) { res.flags.push('lane state is coordinator-reported (lanes.json), not verified'); return set('implementing', 'claude', 'claude', 'lane is listed as active in lanes.json (coordinator-reported)'); }
-  if (hasWork) { res.flags.push('old lane assignment, lane not active in lanes.json; not treated as implementing'); return set('unverified', CLAUDE_RE.test(state) ? 'claude' : 'unknown', CLAUDE_RE.test(state) ? 'claude' : 'unknown', 'lane named but not active, no sha: historical / unverified'); }
-  if (CLAUDE_RE.test(state)) return set('unverified', 'claude', 'claude', 'text names Claude/coordinator as next actor');
-  return set('unknown', 'unknown', 'unknown', 'no stage evidence in the row');
-}
-
-export const BUCKET_LABEL = { me: 'Waiting on me', chatgpt: 'Waiting on ChatGPT', claude: 'Waiting on Claude', finished: 'Finished', system: 'System / blocked', backlog: 'Backlog / not approved', unknown: 'Unverified / unknown', closed_nobuild: 'Closed, no build' };
-
 // lane-state vocabulary (coordinator-reported in lanes.json `state`, with a `verified` timestamp); not process monitoring
 export const LANE_STATES = ['executing', 'background-job', 'dependency-blocked', 'idle-actionable', 'idle-none'];
 
@@ -217,10 +101,89 @@ export function checkLane(l, ctx) {
   return { id: l.id, title: l.title, owner: l.owner, status: l.status, unpushed: l.unpushed, state: l.state || null, stateVerifiedAt: l.verified || null, reportedBy: 'coordinator (lanes.json, hand-edited)', gitVerification: verified ? 'verified by git for the listed shas' : 'not verifiable (no sha in the lane text)', verified, discrepancies: disc };
 }
 
-export function buildDecisions(waiting, requests) {
-  const out = waiting.map(w => ({ id: w.id, question: w.question, asked: w.asked, recommendation: w.recommendation, source: 'Waiting on Nathan table', evidence: evidenceLinks(w.question + ' ' + w.recommendation) }));
-  for (const r of requests) {
-    if (r.bucket === 'me') out.push({ id: r.key, question: r.ask, asked: r.asked, recommendation: '', source: 'request row says it waits on Nathan', next: r.nextAction, evidence: r.evidence });
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// CURRENT STATE (Nathan 2026-12-03 correctness phase; research/workflow.md "Current-state fields")
+// A request's current status comes ONLY from its entry in research/chatgpt/current.json. There is NO regex over historical ask/notes
+// text that can put a row in an actionable category: a row without a valid entry is "Unverified historical". Old notes stay visible in
+// the row detail as history, never as status. Stage, next party, execution state and blocker are separate fields.
+// Entry: { stage, next, action, state, decision, blocker, verified, evidence[] }.
+export const STAGES = ['proposed', 'approved', 'implementing', 'verifying', 'queued', 'merged', 'live', 'closed', 'held', 'abandoned', 'superseded'];
+export const NEXT = ['nathan', 'chatgpt', 'claude', 'system', 'none', 'unknown'];
+export const STATE_KEYS = ['ready', 'executing', 'background', 'chatgpt-review', 'nathan-decision', 'dependency', 'capacity', 'unverified', 'backlog', 'finished', 'abandoned', 'superseded'];
+// execution state -> dashboard category (bucket). Exactly the owner's eleven categories.
+export const CATEGORY = { ready: 'ready', executing: 'executing', background: 'background', 'chatgpt-review': 'chatgpt', 'nathan-decision': 'me', dependency: 'dependency', capacity: 'capacity', unverified: 'unknown', backlog: 'backlog', finished: 'finished', abandoned: 'abandoned', superseded: 'abandoned' };
+export const BUCKET_LABEL = { ready: 'Ready to execute', executing: 'Actively executing', background: 'Background job running', chatgpt: 'Waiting on ChatGPT review', me: 'Waiting on my decision', dependency: 'Waiting on a dependency', capacity: 'Waiting for development capacity', unknown: 'Unverified historical', backlog: 'Backlog/not approved', finished: 'Finished', abandoned: 'Abandoned or superseded' };
+export const BUCKET_ORDER = ['me', 'ready', 'executing', 'background', 'chatgpt', 'dependency', 'capacity', 'unknown', 'backlog', 'finished', 'abandoned'];
+const NEEDS_ACTION = ['nathan', 'chatgpt', 'claude', 'system'];
+
+/** Accept {requests:{...}}, {entries:{...}} or a plain id-keyed object; skip underscore/metadata keys. Returns {entries, updated}. */
+export function parseCurrent(json) {
+  const body = json && typeof json === 'object' ? (json.requests || json.entries || json) : {};
+  const entries = {};
+  for (const [k, v] of Object.entries(body)) if (!k.startsWith('_') && v && typeof v === 'object' && !Array.isArray(v) && /^[A-Z][\w#-]*$/.test(k)) entries[k] = v;
+  return { entries, updated: json?.updated || json?._updated || null };
+}
+
+/** Returns a list of problems; empty = valid. A problem never throws: the row falls back to Unverified historical. */
+export function validateEntry(e) {
+  const p = [];
+  if (!STAGES.includes(e.stage)) p.push(`stage "${e.stage}" is not one of ${STAGES.join('|')}`);
+  if (!NEXT.includes(e.next)) p.push(`next "${e.next}" is not one of ${NEXT.join('|')}`);
+  if (!STATE_KEYS.includes(e.state)) p.push(`state "${e.state}" is not one of ${STATE_KEYS.join('|')}`);
+  if (NEEDS_ACTION.includes(e.next) && !String(e.action || '').trim()) p.push('action is required when next is nathan/chatgpt/claude/system');
+  if (e.state === 'chatgpt-review' && !(Array.isArray(e.evidence) && e.evidence.length)) p.push('state chatgpt-review needs evidence of an open review request (issue/PR packet), not a past mention');
+  if (e.state === 'nathan-decision' && e.next !== 'nathan') p.push('state nathan-decision requires next=nathan');
+  if (e.state === 'nathan-decision' && !['blocking', 'optional'].includes(e.decision)) p.push('nathan-decision needs decision = blocking|optional');
+  if (e.decision && e.state !== 'nathan-decision') p.push('decision is only for state nathan-decision');
+  return p;
+}
+
+const parseVerified = v => { const m = /^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(String(v || '')); return m ? Date.parse(`${m[1]}T${m[2] || '00:00'}:00Z`) : NaN; };
+
+/**
+ * Classify one parsed request from its current.json entry. ctx = { has, isOnMain, isLive, liveKnown, now }.
+ * Git facts never decide the category; they only produce discrepancies against what the entry claims.
+ */
+export function classifyCurrent(r, entry, ctx = {}) {
+  const res = { stage: 'unverified historical', actor: 'unknown', state: 'unverified', bucket: 'unknown', blocker: null, nextAction: '', decision: null, verified: null, hasEntry: false, flags: [], discrepancies: [], shas: [], sha: '', entryEvidence: [] };
+  const shas = shasIn([r.shaCol, r.merged, r.liveCol].join(' ')).filter(s => ctx.has?.(s));
+  res.shas = shas; res.sha = shas[shas.length - 1] || '';
+  if (r.quality !== 'ok') res.flags.push('row format: ' + r.quality);
+  if (!entry) { res.flags.push('no current-state entry in current.json: unverified historical (old notes are history, not status)'); return res; }
+  const problems = validateEntry(entry);
+  if (problems.length) { res.flags.push('current.json entry is invalid, row treated as unverified historical: ' + problems.join('; ')); return res; }
+  res.hasEntry = true; res.stage = entry.stage; res.actor = entry.next; res.state = entry.state; res.bucket = CATEGORY[entry.state];
+  res.blocker = entry.blocker || null; res.nextAction = entry.action || ''; res.decision = entry.decision || null; res.verified = entry.verified || null;
+  res.entryEvidence = Array.isArray(entry.evidence) ? entry.evidence.map(String) : [];
+  // consistency checks only (never override the entry)
+  if (['finished', 'abandoned', 'superseded'].includes(entry.state) && entry.next !== 'none') res.flags.push(`state ${entry.state} but next is ${entry.next}`);
+  if (['ready', 'executing', 'background'].includes(entry.state) && ['none', 'unknown'].includes(entry.next)) res.flags.push(`state ${entry.state} but next party is ${entry.next}`);
+  if (['dependency', 'capacity'].includes(entry.state) && !entry.blocker) res.flags.push(`state ${entry.state} but no blocker text recorded`);
+  const vt = parseVerified(entry.verified);
+  if (Number.isNaN(vt)) res.flags.push('entry has no parsable verified timestamp');
+  else if (ctx.now && ctx.now - vt > 3 * 86400000) res.flags.push(`entry last verified ${Math.floor((ctx.now - vt) / 86400000)} days ago`);
+  if (shas.length) {
+    if (entry.stage === 'merged' && !shas.some(s => ctx.isOnMain?.(s))) res.discrepancies.push('current.json says merged; none of the shas in the ledger row is on origin/main (may be rewritten or squashed)');
+    if (entry.stage === 'live' && ctx.liveKnown && !shas.some(s => ctx.isLive?.(s))) res.discrepancies.push('current.json says live; none of the shas in the ledger row is an ancestor of the live build');
   }
-  return out;
+  return res;
+}
+
+/** One short NON-STATUS hint from the old ledger shape, for the row detail only. */
+export function ledgerHint(r) {
+  if (r.shape === 'closed4') return 'Historical: the old "Closed" table lists this row as seen on live.';
+  if (/\bCLOSED\b/.test([r.merged, r.liveCol, r.next].join(' '))) return 'Historical: old notes contain the word CLOSED.';
+  return '';
+}
+
+/** Decisions list: ONLY entries with next=nathan (state nathan-decision). W-table questions without an entry are reconciliation, not decisions. */
+export function buildDecisions(requests, waiting = [], entries = {}) {
+  const decisions = requests.filter(r => r.actor === 'nathan' && r.bucket === 'me').map(r => ({
+    id: r.key, question: r.ask, asked: r.asked, recommendation: '', source: 'current.json (next = nathan)', next: r.nextAction, blocker: r.blocker,
+    kind: r.decision === 'blocking' ? 'blocking approved development' : 'optional proposal', verified: r.verified, evidence: r.evidence,
+  }));
+  const ids = new Set(requests.map(r => r.id));
+  const recon = waiting.filter(w => !entries[w.id]).map(w => ({ id: w.id, notes: [`"Waiting on Nathan" table question ${w.id} has no current.json entry, so it is not listed as a decision: ${w.question.slice(0, 120)}`] }));
+  return { decisions, recon, orphanEntries: Object.keys(entries).filter(k => !k.startsWith('W') && !ids.has(k.replace(/#\d+$/, ''))) };
 }
