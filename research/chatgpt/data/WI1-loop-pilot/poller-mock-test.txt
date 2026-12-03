@@ -1,3 +1,7 @@
 Mock fixture (6 comments, gh#2: INFO, ACTION x3 by AI, owner reply; gh#1: ASK). Output of scripts/gh-feedback.mjs --commit:
 INFO -> no wake | ACTION #1 -> WAKE coordinator (no R-row) | ACTION #2,#3 -> ESCALATE (3rd/4th consecutive AI comment, cap 2) | ASK -> Nathan via coordinator | owner comment -> resets rounds
 Second run with the state file: 6 fetched, 0 would wake (dedup works across restarts).
+
+Round 2 (hardened poller, mock2): stranger ACTION -> IGNORED; owner+chatgpt-codex-connector ACTION -> WAKE; same review marker again -> DUPLICATE (no wake);
+3rd+ consecutive AI ACTION on one thread -> ESCALATE; owner with no app -> Nathan, no wake; owner login via a different app ('evil') -> IGNORED.
+Real data: PR #3 comment 7389632539 = owner login + app chatgpt-codex-connector -> [ai/ACTION] -> WAKE coordinator. Second run: HTTP 304 via ETag (free), no wake.
