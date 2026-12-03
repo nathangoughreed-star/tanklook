@@ -142,7 +142,7 @@ export interface SwimSim {
 export interface PulseCtl {
   flag(kind: string | undefined): boolean;
   active(i: number): boolean;
-  start(i: number, dphi: number, yaw: number, speed: number): void;
+  start(i: number, dphi: number, yaw: number, speed: number, force?: boolean): void;
   step(i: number, dt: number): void;
   /** head yaw (rad, atan2(-hz, hx) convention) of the active pulse */
   yaw(i: number): number;

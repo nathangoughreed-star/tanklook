@@ -10,6 +10,8 @@ import { chooseCommercial, filledLb } from '../shell/logic/tank';
 import { putOnFloor, setStandProduct } from '../scene/placement';
 import { applyProposal, checkProposal, deltaBetween, type Proposal } from '../scene/proposal';
 import { kitViolations } from '../scene/locks';
+import { regenerateKeepingLocks } from '../ui/projectStart';
+import { DEFAULT_DENS } from '../scene/items';
 import { volume } from '../scene/physics';
 import { TABS } from '../scene/scope';
 import { parseBatch, type Action } from './commands';
@@ -67,6 +69,13 @@ export function runCommands(store: Store, input: unknown, openMenu?: OpenMenu): 
       if (!standsFor(draft.tank, true, { lb: filledLb(draft), gal: volume(draft.tank).gallons }).some(x => x.id === sp.id)) return rej('stand_does_not_fit', i, `${sp.brand} ${sp.line} does not fit or is not rated for this tank.`);
       setStandProduct(draft, sp);
       acts.push({ type: a.type, status: 'applied', detail: `Stand set to ${sp.brand} ${sp.line}.` });
+    } else if (a.type === 'generate_aquarium') {
+      if (hasStock && !a.confirm) return rej('needs_confirmation', i, 'This design already has pieces or animals; redrawing the starter set replaces the ones the generator placed. Confirm first.');
+      const scope = a.scope ?? 'all';
+      draft.layout.id = a.style;
+      if (scope === 'all') draft.layout.dens = { ...(draft.layout.dens ?? DEFAULT_DENS), animal: 0 };   // the person's own animals stay; stocking is a separate request
+      regenerateKeepingLocks(draft, scope === 'plants' ? 'plant' : 'all', store.nextId());
+      acts.push({ type: a.type, status: 'applied', detail: `Drew a ${a.style} ${scope === 'plants' ? 'planting' : 'starter set'} with the existing generator (locked items kept).` });
     } else {
       menus.push({ section: a.section, group: a.group });
       acts.push({ type: a.type, status: 'skipped', reason: 'pending', detail: '' });

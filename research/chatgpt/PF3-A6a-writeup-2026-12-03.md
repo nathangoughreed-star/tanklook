@@ -30,3 +30,6 @@ The `same` builds still call `build` and patch nothing; that is A6b's target. No
 ## Housekeeping
 - R-number collision risk: PF3 started at R282 because R279 (BH4) and PF2's R279-R281 rows are in other queue entries; `research/requests.md` may need a merge fix.
 - PF2 (A1 viewer, A2 lighting, A4 retention) is still running; its writeup follows when it ends.
+
+## Raw data (committed with this writeup)
+- `research/chatgpt/data/PF3-A6a/before.json` and `after.json`: per-scene list of [edit label, full-build count, build results] from the disposable counter on `Viewer.build` (planted and reef, after warm-up). Copied from PF3's scratchpad; the `incrementalCheck` pixel output and focused-test output were not saved as files (only summarized above).
