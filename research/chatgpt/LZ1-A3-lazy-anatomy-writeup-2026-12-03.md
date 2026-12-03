@@ -10,6 +10,21 @@ Design: production builds before = origin/main parent of R287 (eager glob), afte
 **KEEP R287 only if ALL hold:** (a) cold first-frame median improves by >= 10 % (pooled alternating runs) in at least 2 of the 3 scenes; (b) no scene's first-frame median is worse by more than the run-to-run noise (spread of before-build runs) ; (c) no regression in total network bytes or request count that matters on the throttled scenario (throttled first-frame must not be worse in any scene beyond noise). Reveal/settled time is reported; a settled-time regression beyond noise in any scene also means REVERT.
 **Otherwise REVERT** (queue a revert commit). Inconclusive = REVERT. No second round.
 
+## ROUND 2 RESULT (2026-12-03): VERDICT REVERT
+Validation passed first: one cold load of each build gave a first-frame time and a tank screenshot (`validation-one-cold-load-each.json`, `shots/`). No overlap with PF2 (its smoke was queued behind the heavy lock; no PF2 browser ran since 20:28 UTC; unthrottled run 20:28:08 to about 20:41 UTC). Same machine, headless Edge; GPU/CPU model not recorded.
+Cold first-frame median, ms, before (eager, origin/main) vs after (R287 lazy); 5 alternating counterbalanced rounds, individual runs in the JSON:
+
+| Scene | before | after | change | before range |
+|---|---:|---:|---:|---|
+| betta-bowl | 9343 | 8671 | -7.2 % | 7939-12002 |
+| planted | 11907 | 11638 | -2.3 % | 10656-14451 |
+| reef | 10991 | 10039 | -8.7 % | 7786-11505 |
+
+Throttled (100 ms latency, 5 Mbit/s; 3 rounds, relative only): betta-bowl 16471 vs 15959 (-3 %), planted 20364 vs 18050 (-11 %), reef 16630 vs 17014 (+2 %). Warm reload medians equal within noise (planted 3199 vs 3561, reef 2149 vs 2452: after slightly slower). Anatomy requests: 1 merged chunk before; 1 / 5 / 4 / 28 after (betta / planted / reef / 28-species).
+Rule applied: >= 10 % improvement in at least 2 of 3 scenes NOT met (0 of 3 unthrottled; run-to-run spread exceeds every difference), so inconclusive = REVERT. The revert (photofish.ts back to the eager glob, lazy test file removed) is queued as `ready/la1-lazy-anatomy-31a9252f`; the cold-ab.mjs `vcanvas` fix, `--net` option and this data are kept.
+Not measured: picker-open (A3b), pixel A/A, reveal beyond the logged settled times. Reproduce: `node scripts/cold-ab.mjs --dirs before=<dist>,after=<dist> --views betta-bowl,planted,reef --rounds 5 --warm 2 --shots <dir> --out <json>`; throttled adds `--net 100,5000`. Round-1 files (`LA1-cold-ab*`) are the void "never drew" runs.
+Raw data: `research/chatgpt/data/LZ1-cold-ab-round2/` (`unthrottled.json/.log`, `throttled-100ms-5mbps.json/.log`, `validation-one-cold-load-each.json`, `shots/`, void round-1 files). Builds: after = `54554976`, before = its parent.
+
 ## What was built
 Lazy registry in `src/art/photofish.ts` replacing the eager `import.meta.glob` (`loadPhotoFish(only)` imports only the requested anatomy files; no-argument path unchanged for review / `?photoart`), plus `test/photofishLazy.test.ts`.
 
