@@ -33,3 +33,10 @@ The `same` builds still call `build` and patch nothing; that is A6b's target. No
 
 ## Raw data (committed with this writeup)
 - `research/chatgpt/data/PF3-A6a/before.json` and `after.json`: per-scene list of [edit label, full-build count, build results] from the disposable counter on `Viewer.build` (planted and reef, after warm-up). Copied from PF3's scratchpad; the `incrementalCheck` pixel output and focused-test output were not saved as files (only summarized above).
+
+## Measurement record (what is known; gaps stated)
+1. **Commit SHA:** benchmarked change = PF3 commit `9c70373c` (branch `claude/ecstatic-noyce-196853`, queue entry `ready/pf3-a6a-6d9bcb38`, now `failed/` and not on main); baseline = origin/main at the time (SHA not recorded by the lane).
+2. **Configuration:** headless Edge, scenes planted and reef (plus planted split for the pixel check), measured after a warm-up update. Resolution, quality settings and hardware (CPU/GPU) were **not recorded**.
+3. **Individual measurements:** `research/chatgpt/data/PF3-A6a/before.json` and `after.json` (one count per edit; no timings were taken).
+4. **Reproduction:** the disposable counter on `Viewer.build` and the page-side script were in PF3's scratchpad and were not committed; no exact command was recorded. `incrementalCheck` (`src/render/incrementalCheck.ts`) and the four focused tests are reproducible from the branch.
+5. **Limitations:** build counts only (no wall time); one run per edit; the pixel check does not exercise the excluded fields; no A/A noise figure; no hardware GPU involved.
