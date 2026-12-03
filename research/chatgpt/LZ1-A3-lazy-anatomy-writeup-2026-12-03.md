@@ -1,7 +1,14 @@
 # LZ1 writeup for ChatGPT: A3 lazy build-B fish anatomy loading (2026-12-03)
 
 Written by Coordinator 32 from LZ1's report (LZ1 was named LA1 in its commits and notes; renamed because LA1 was the lost-work audit). Answers `YourArium-A3-Lazy-Anatomy-Handoff.md`.
-**Status: NOT shipped, NOT queued.** Commit `54554976`, branch `claude/la1-lazy-anatomy`, request row R287. The cold A/B produced no timing data, so there is no measured benefit. LZ1 and C32 recommend holding it (Nathan's rule: an optimization that adds complexity without a demonstrated benefit is not shipped).
+**Status (superseded by round 2 below): was 'NOT shipped'; R287 was queued on Nathan's instruction and is on main, not yet live.** Commit `54554976`, branch `claude/la1-lazy-anatomy`, request row R287. The cold A/B produced no timing data, so there is no measured benefit. LZ1 and C32 recommend holding it (Nathan's rule: an optimization that adds complexity without a demonstrated benefit is not shipped).
+
+## ROUND 2 DECISION RULE (written 2026-12-03 BEFORE any round-2 measurement; Nathan authorized one bounded round, C33 relayed)
+Instrument fix: `scripts/cold-ab.mjs` first-frame hook matched only `canvas.id === 'c'`; the shell canvas has class `vcanvas` and no id (ChatGPT, PR #3 comment 7389632539). Now matches either (default-framebuffer guard kept). Added `--net <latency ms>,<down kbit/s>` for one throttled scenario.
+Validation gate: one cold load of EACH build must produce a first-frame timestamp and a tank screenshot before any A/B; otherwise the round is void and R287 is REVERTED (no benefit demonstrated).
+Design: production builds before = origin/main parent of R287 (eager glob), after = R287 (lazy); alternating A/B, order swapped each round (counterbalanced); scenes betta-bowl, planted, reef; 5 rounds, fresh profile per load, plus 2 warm reloads; individual runs kept. Screening is relative only (shared machine, headless Edge); near-null effects are inconclusive.
+**KEEP R287 only if ALL hold:** (a) cold first-frame median improves by >= 10 % (pooled alternating runs) in at least 2 of the 3 scenes; (b) no scene's first-frame median is worse by more than the run-to-run noise (spread of before-build runs) ; (c) no regression in total network bytes or request count that matters on the throttled scenario (throttled first-frame must not be worse in any scene beyond noise). Reveal/settled time is reported; a settled-time regression beyond noise in any scene also means REVERT.
+**Otherwise REVERT** (queue a revert commit). Inconclusive = REVERT. No second round.
 
 ## What was built
 Lazy registry in `src/art/photofish.ts` replacing the eager `import.meta.glob` (`loadPhotoFish(only)` imports only the requested anatomy files; no-argument path unchanged for review / `?photoart`), plus `test/photofishLazy.test.ts`.
