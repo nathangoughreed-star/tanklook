@@ -1,0 +1,401 @@
+{
+ "old": {
+  "report": [
+   {
+    "frames": 356020,
+    "any3": 0.014718274254255379,
+    "any10": 0.0016515926071569013,
+    "max": 19.5,
+    "by": {
+     "rock": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "wood": {
+      "share3": 0.0135,
+      "share10": 0.0013,
+      "max": 19.5
+     },
+     "cave": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "ornament": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "glassL": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "glassR": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "glassB": {
+      "share3": 0.0006,
+      "share10": 0.0002,
+      "max": 14.5
+     },
+     "glassF": {
+      "share3": 0.0006,
+      "share10": 0.0001,
+      "max": 13.7
+     },
+     "sand": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "water": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     }
+    }
+   }
+  ],
+  "hitsOver10": 588,
+  "hitsOver10DuringPulse": 0,
+  "maxDuringPulse": 0,
+  "surfDuringPulse": {},
+  "axialDuringPulse": {},
+  "worst": [
+   {
+    "t": 55.66,
+    "worst": 19.5,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 44
+   },
+   {
+    "t": 55.65,
+    "worst": 19.1,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 44
+   },
+   {
+    "t": 55.64,
+    "worst": 18.6,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 44
+   },
+   {
+    "t": 9.51,
+    "worst": 18.5,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 46
+   },
+   {
+    "t": 55.63,
+    "worst": 18.1,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 44
+   },
+   {
+    "t": 9.5,
+    "worst": 17.9,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 46
+   },
+   {
+    "t": 106.13,
+    "worst": 17.9,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 46
+   },
+   {
+    "t": 106.12,
+    "worst": 17.8,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 46
+   }
+  ]
+ },
+ "A": {
+  "report": [
+   {
+    "frames": 356020,
+    "any3": 0.020369642154935117,
+    "any10": 0.0021150497163080727,
+    "max": 19.8,
+    "by": {
+     "rock": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "wood": {
+      "share3": 0.0189,
+      "share10": 0.0018,
+      "max": 19.8
+     },
+     "cave": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "ornament": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "glassL": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "glassR": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "glassB": {
+      "share3": 0.0015,
+      "share10": 0.0003,
+      "max": 13.2
+     },
+     "glassF": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "sand": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "water": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     }
+    }
+   }
+  ],
+  "hitsOver10": 753,
+  "hitsOver10DuringPulse": 0,
+  "maxDuringPulse": 0,
+  "surfDuringPulse": {},
+  "axialDuringPulse": {},
+  "worst": [
+   {
+    "t": 54.15,
+    "worst": 19.8,
+    "surf": "wood",
+    "ax": 0.14,
+    "pulse": 0,
+    "id": 42
+   },
+   {
+    "t": 105.78,
+    "worst": 19,
+    "surf": "wood",
+    "ax": 0.14,
+    "pulse": 0,
+    "id": 41
+   },
+   {
+    "t": 54.14,
+    "worst": 18.9,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 42
+   },
+   {
+    "t": 144.19,
+    "worst": 18.2,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 48
+   },
+   {
+    "t": 48.61,
+    "worst": 18.1,
+    "surf": "wood",
+    "ax": 0.14,
+    "pulse": 0,
+    "id": 41
+   },
+   {
+    "t": 144.18,
+    "worst": 18.1,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 48
+   },
+   {
+    "t": 144.2,
+    "worst": 18.1,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 48
+   },
+   {
+    "t": 54.13,
+    "worst": 18,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 42
+   }
+  ]
+ },
+ "D": {
+  "report": [
+   {
+    "frames": 356020,
+    "any3": 0.020378068647828772,
+    "any10": 0.00211224088534352,
+    "max": 19.8,
+    "by": {
+     "rock": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "wood": {
+      "share3": 0.0189,
+      "share10": 0.0018,
+      "max": 19.8
+     },
+     "cave": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "ornament": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "glassL": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "glassR": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "glassB": {
+      "share3": 0.0015,
+      "share10": 0.0003,
+      "max": 13.2
+     },
+     "glassF": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "sand": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     },
+     "water": {
+      "share3": 0,
+      "share10": 0,
+      "max": 0
+     }
+    }
+   }
+  ],
+  "hitsOver10": 752,
+  "hitsOver10DuringPulse": 0,
+  "maxDuringPulse": 0,
+  "surfDuringPulse": {},
+  "axialDuringPulse": {},
+  "worst": [
+   {
+    "t": 54.15,
+    "worst": 19.8,
+    "surf": "wood",
+    "ax": 0.14,
+    "pulse": 0,
+    "id": 42
+   },
+   {
+    "t": 54.14,
+    "worst": 19,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 42
+   },
+   {
+    "t": 105.78,
+    "worst": 19,
+    "surf": "wood",
+    "ax": 0.14,
+    "pulse": 0,
+    "id": 41
+   },
+   {
+    "t": 144.19,
+    "worst": 18.2,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 48
+   },
+   {
+    "t": 48.61,
+    "worst": 18.1,
+    "surf": "wood",
+    "ax": 0.14,
+    "pulse": 0,
+    "id": 41
+   },
+   {
+    "t": 144.18,
+    "worst": 18.1,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 48
+   },
+   {
+    "t": 144.2,
+    "worst": 18.1,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 48
+   },
+   {
+    "t": 54.13,
+    "worst": 18,
+    "surf": "wood",
+    "ax": 0.24,
+    "pulse": 0,
+    "id": 42
+   }
+  ]
+ }
+}
