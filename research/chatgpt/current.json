@@ -831,15 +831,15 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1: when the hide-bucket run exits (~12:05 local), analyze, write the shortlist (up to 3 families) and submit the PR #3 packet for ChatGPT to challenge selection; meanwhile prepare matched-scene variant builds",
+      "action": "PO1: two background jobs running; when the fx-cost job exits (~13:10 local) analyze family C costs; when the review watcher exits (0 = ChatGPT marker for revision 297a3807 matches: read its feedback via node scripts/inbox.mjs and incorporate; 2 = 240-min timeout, tell coordinator; 3 = GitHub unreachable, not a verdict) proceed to build variants A/B1/C behind flags",
       "state": "executing",
       "blocker": null,
-      "verified": "2026-12-04T17:12:46Z",
+      "verified": "2026-12-04T17:47:15Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
-      "note": "12-04: baseline (62/63 runs, delivered fps) and inventory done, on branch claude/nostalgic-cohen-b5c59e (tooling scripts/po1-*.mjs, data research/perf/po1/). BACKGROUND JOB: bash scripts/po1-hide.sh research/perf/po1/hide 3 60 under scripts/lowprio.ps1, log research/perf/po1/hide.log, output research/perf/po1/hide/, expected finish ~12:05 local. Findings: P-G1 gate fails (stress 9% of plant tris removable, planted 0); instanced gravel/sand grains ~30% of planted tris."
+      "note": "12-04 12:40: milestone-1 packet submitted to PR #3 (review/wi1-pilot 9d201969; report 297a3807, impl 5f0a83dd). JOBS: (1) watcher `node scripts/dep-watch.mjs review --report research/chatgpt/PO1-pareto-writeup-2026-12-04.md --revision 297a3807fc8bfea8c3f3c3fab8afa9b9466cc7f9 --impl 5f0a83ddf1bb840462bec62f68218e7b31d97644 --timeout-min 240 --poll-s 120`, expected timeout ~16:45 local, exit 0 = review marker matched; (2) `bash scripts/po1-fx.sh research/perf/po1/fx 3 60` under lowprio, log research/perf/po1/fx.log, output research/perf/po1/fx/, expected ~13:10. Shortlist: A fish CPU submission (invisible), B1 grains / B2 plant geometry (visible, flag), C fx/governor policy; P-G1 dropped."
     }
   }
 }
