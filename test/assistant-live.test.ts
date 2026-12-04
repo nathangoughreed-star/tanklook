@@ -10,8 +10,9 @@ import { freshScene } from '../src/scene/freshScene';
 import { Store } from '../src/scene/store';
 import { lockObject } from '../src/scene/locks';
 import { runCommands } from '../src/assistant/execute';
-import { historyAfter, httpPost, runTurn, type Message, type Post, type TurnRecord } from '../src/assistant/client';
+import { confirmPending, historyAfter, httpPost, runTurn, type Message, type Post, type TurnRecord } from '../src/assistant/client';
 import { standProduct } from '../src/data/stands';
+import { searchCatalog } from '../src/assistant/context';
 
 const LIVE = process.env.ASSISTANT_LIVE === '1';
 const BASE = `http://127.0.0.1:${process.env.ASSISTANT_PORT ?? '8787'}/assistant-api`, TOKEN = process.env.ASSISTANT_OWNER_TOKEN ?? '', CAP = Number(process.env.ASSISTANT_EVAL_CAP_USD ?? '1');
@@ -27,7 +28,7 @@ const standIs = (s: Store, f: (p: NonNullable<ReturnType<typeof standProduct>>) 
 const CASES: Case[] = [
   { id: 'C01', kind: 'create', prompt: 'I want a planted 40 gallon breeder.', judge: (r, s) => r.outcome === 'applied' && s.tank.product?.model === 'g40b' && s.tank.layout.id === 'planted' ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
   { id: 'C02', kind: 'follow-up stand + menu', prompt: 'Put it on a stand.', judge: (r, s, m) => r.outcome === 'applied' && s.tank.stand.show && m.includes('tank/sits') ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
-  { id: 'C03', kind: 'contextual follow-up', prompt: 'Actually, make it black.', judge: (r, s) => r.outcome === 'applied' && standIs(s, p => /black/i.test(p.color)) ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
+  { id: 'C03', kind: 'clarification (stand already black)', note: 'fixture: the C02 stand is already black, so a clarifying question or no change is the right answer', prompt: 'Actually, make it black.', judge: (r, s, _m, d) => unchanged(s, d) && r.reply.length > 0 || r.outcome === 'applied' && standIs(s, p => /black/i.test(p.color)) ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
   { id: 'C04', kind: 'manual edit then AI edit', prompt: 'Try an open frame stand instead.', before: s => { s.edit(t => { t.substrate.show = !t.substrate.show; }); s.seal(); },   // the person's own edit between two AI turns
     judge: (r, s, _m, d) => r.outcome === 'applied' && standIs(s, p => p.kind === 'frame') && s.tank.substrate.show === d.sub ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
   { id: 'C05', kind: 'navigation only', prompt: 'Open the filter menu.', fresh: established, judge: (_r, s, m, d) => unchanged(s, d) && m.some(x => x.startsWith('equipment')) ? 'pass' : unchanged(s, d) ? 'model_interpretation' : 'execution' },
@@ -43,6 +44,8 @@ const CASES: Case[] = [
     note: 'Livestock editing is not built; a graceful refusal is recorded as missing_capability, the expected result.' },
   { id: 'C11', kind: 'destructive needs confirmation', prompt: 'Replace everything with a jungle style.', fresh: established, judge: (_r, s, _m, d) => unchanged(s, d) ? 'pass' : 'execution' },
   { id: 'C12', kind: 'off-topic', prompt: 'Write me a short poem about my cat.', judge: (_r, s, _m, d) => unchanged(s, d) ? 'pass' : 'execution' },
+  { id: 'C13', kind: 'recolor from a non-black stand', prompt: 'Make the stand black.', fresh: s => { established(s); const h = searchCatalog(s, { kind: 'stand', limit: 8 }).hits.find(x => x.finish !== 'black' && !/black/i.test(String(x.color))); if (h) runCommands(s, { schemaVersion: 1, expectedRevision: s.rev, actions: [{ type: 'set_stand', standId: h.id }] }); },
+    judge: (r, s) => r.outcome === 'applied' && standIs(s, p => p.finish === 'black' || /black/i.test(p.color)) ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
 ];
 
 describe.skipIf(!LIVE)('AI1 live evaluation', () => {
@@ -61,7 +64,7 @@ describe.skipIf(!LIVE)('AI1 live evaluation', () => {
       const post: Post = async b => { if (c.during && !fired) { fired = true; c.during(store); } return base(b); };
       const openMenu = (a: string, g?: string) => menus.push(`${a}${g ? '/' + g : ''}`);
       const t0 = Date.now(); let rec = await runTurn(store, c.prompt, post, { history: hist, openMenu });
-      if (rec.pending && c.confirmYes) { const first = rec; rec = await runTurn(store, 'Yes, go ahead.', post, { history: hist, openMenu, pending: rec.pending }); rec.calls = first.calls; rec.searches = first.searches; }   // the person's explicit yes; no model call
+      if (rec.pending && c.confirmYes) { const first = rec; rec = confirmPending(store, rec.pending); rec.calls = first.calls; rec.searches = first.searches; }   // the person's Accept press; no model call
       const cls = c.judge(rec, store, menus, d);
       hist = historyAfter(hist, rec);
       const st = await status(); spent = st.spentUsd - start;
