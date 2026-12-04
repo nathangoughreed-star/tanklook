@@ -1,0 +1,93 @@
+{
+ "when": "2026-12-04T17:57:58.374Z",
+ "view": "src/examples/planted.json",
+ "pairs": 60,
+ "rounds": 3,
+ "size": [
+  1050,
+  850,
+  1
+ ],
+ "cores": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "load": 22,
+ "seed": 12345,
+ "exprA": "v.swim=true;v.swimAuto=false;v.sway=true;__fx.set({caustics:true,shadows:true,mirror:true,absorb:true,depth:true,relief:true,sheen:true,roomlight:true});",
+ "exprB": "v.swim=true;v.swimAuto=false;v.sway=true;__fx.set({caustics:true,shadows:true,mirror:true,absorb:true,depth:true,relief:true,sheen:true,roomlight:true});__fx.set({mirror:false});",
+ "conditions": {
+  "idle-pinned": {
+   "runs": 3,
+   "cpuMedian": {
+    "runs": 6,
+    "values": [
+     16.8,
+     16.8,
+     18,
+     18.4,
+     18.5,
+     18.5
+    ],
+    "median": 18.4,
+    "plusMinusPct": 4.6
+   },
+   "cpuP95": {
+    "runs": 6,
+    "values": [
+     22.2,
+     22.6,
+     23.7,
+     25.1,
+     26.2,
+     26.2
+    ],
+    "median": 25.1,
+    "plusMinusPct": 8
+   },
+   "gpuMedian": {
+    "runs": 6,
+    "values": [
+     18.156,
+     18.436,
+     18.578,
+     19.697,
+     20.307,
+     20.38
+    ],
+    "median": 19.697,
+    "plusMinusPct": 5.6
+   },
+   "gpuP95": {
+    "runs": 6,
+    "values": [
+     24.575,
+     25.848,
+     28.781,
+     28.859,
+     30.711,
+     36.833
+    ],
+    "median": 28.859,
+    "plusMinusPct": 21.2
+   },
+   "pairedCpuRatioPerRun": [
+    1.015,
+    1.022,
+    0.995
+   ],
+   "pairedGpuRatioPerRun": [
+    1.003,
+    1.007,
+    1
+   ],
+   "busyBeforePct": [
+    12,
+    11,
+    12
+   ]
+  }
+ }
+}
