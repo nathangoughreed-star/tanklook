@@ -42,7 +42,8 @@ async function reviewComments() { // conditional GET: a 304 does not spend rate 
   return cached;
 }
 async function check() {
-  if (kind === 'review') { const m = exactReviewMatch(await reviewComments(), { report: opt('report'), revision: opt('revision'), implementation: opt('impl') }); return m ? { done: true, match: m } : { done: false }; }
+  if (kind === 'review') { git('fetch -q origin main'); const rel = (a, b) => git(`cat-file -t ${a}`) === 'commit' && git(`cat-file -t ${b}`) === 'commit' && (git(`merge-base --is-ancestor ${a} ${b} && echo y`) === 'y' || git(`merge-base --is-ancestor ${b} ${a} && echo y`) === 'y');
+    const m = exactReviewMatch(await reviewComments(), { report: opt('report'), revision: opt('revision'), implementation: opt('impl') }, rel); return m ? { done: true, match: m } : { done: false }; }
   if (kind === 'merged' || kind === 'live' || kind === 'queue') {
     if (git('fetch -q origin main') === null) throw new Error('git fetch failed');
     git('fetch -q --prune origin "+refs/heads/ready/*:refs/remotes/origin/ready/*" "+refs/heads/failed/*:refs/remotes/origin/failed/*"');
