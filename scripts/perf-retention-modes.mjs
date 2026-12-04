@@ -102,6 +102,9 @@ try {
     if (mode === 'rotate') { for (let i = 1; i < names.length; i++) await load(i); await load(0); }
     else if (mode === 'reload') { for (let i = 0; i < names.length; i++) await load(0); }
     else if (mode === 'pair') { await load(1); await load(0); }
+    else if (mode === 'probe') { // dev only: does setGearShown still reach the live gear meshes of every loaded scene?
+      for (let i = 0; i < names.length; i++) { await load(i); (report.gearProbe ??= []).push({ scene: names[i], ...(await ev(`(async()=>{const G=await import('/src/render/gear3d.ts');const v=__gb.viewer;const m=[];v.vps[0].scene.traverse(o=>{if(o.userData&&o.userData.gearPieces)m.push(o)});const was=G.gearShown();G.setGearShown(false);const off=m.filter(o=>!o.visible).length;G.setGearShown(true);const on=m.filter(o=>o.visible).length;G.setGearShown(was);return {gearRoots:m.length,hiddenWhenOff:off,visibleWhenOn:on};})()`)) }); }
+    }
     else if (mode === 'idle') { await sleep(idleMs); }
     else throw Error('mode?');
     await checkpoint(c);
