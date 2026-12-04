@@ -816,11 +816,11 @@
     },
     "R299": {
       "stage": "queued",
-      "next": "system",
-      "action": "merge train lands ready/ai1-assistant-7165f558 (confirmation fix: Accept/Cancel buttons, CLI isolation, eval 12 pass/1 missing capability); then dogfooded under R296",
-      "state": "dependency",
+      "next": "claude",
+      "action": "assistant ready for the R296 dogfood: Accept/Cancel fix reviewed, flag default off",
+      "state": "ready",
       "blocker": "merge train",
-      "verified": "2026-12-04T18:55:00Z",
+      "verified": "2026-12-04T19:50:55Z",
       "evidence": [
         "ready/ai1-assistant-7165f558",
         "research/assistant/eval-2026-12-04T18-13-41.*",
