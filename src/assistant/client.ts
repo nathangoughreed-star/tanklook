@@ -22,7 +22,7 @@ const SEARCH_KINDS: SearchKind[] = ['tank_preset', 'stand', 'style'];
 
 /** What a turn did, for the panel and for the evaluation record. */
 export interface TurnRecord {
-  prompt: string;
+  prompt: string; turnId?: string;
   /** what the person is shown; built from executor results (or the model's question when it proposed nothing) */
   reply: string;
   outcome: 'applied' | 'rejected' | 'no_action' | 'error';
@@ -65,7 +65,7 @@ export async function runTurn(store: Store, prompt: string, post: Post, opts: { 
     for (let call = 0; call < MAX_CALLS; call++) {
       const r = await post({ ...(turnId ? { turnId } : {}), messages });
       if ('error' in r) return finish({ outcome: 'error', error: r.error.code, reply: `The assistant is not available (${r.error.message}). Everything else works as usual.` });
-      turnId = r.turnId; rec.calls.push({ usage: r.usage, blocks: r.content });
+      turnId = r.turnId; rec.turnId = turnId; rec.calls.push({ usage: r.usage, blocks: r.content });
       messages.push({ role: 'assistant', content: r.content });
       const uses = r.content.filter(b => b.type === 'tool_use');
       const text = r.content.filter(b => b.type === 'text').map(b => b.text ?? '').join('\n').trim();
@@ -98,6 +98,15 @@ export const historyAfter = (h: Message[], rec: TurnRecord): Message[] => [...h,
 
 /** Default transport: the local server, same origin (vite proxies /assistant-api). The owner token is typed into the panel, never bundled. */
 export const httpPost = (token: string, base = '/assistant-api'): Post => async body => {
-  const res = await fetch(`${base}/step`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
+  const res = await fetch(`${base}/step`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(body), signal: AbortSignal.timeout(150000) });
   try { return await res.json() as StepResponse; } catch { return { error: { code: `http_${res.status}`, message: 'bad response' } }; }
 };
+
+/** Tell the bridge what the app did with the proposal, for its local decision log. Best effort; never blocks or throws. */
+export async function reportOutcome(token: string, base: string, rec: TurnRecord): Promise<void> {
+  try {
+    const turnId = rec.turnId ?? '';
+    await fetch(`${base}/report`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(5000),
+      body: JSON.stringify({ turnId, outcome: rec.outcome, reason: rec.result?.reason ?? rec.error ?? '', summary: rec.reply.slice(0, 500) }) });
+  } catch { /* the log is a convenience */ }
+}
