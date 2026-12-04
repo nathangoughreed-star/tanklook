@@ -1,0 +1,161 @@
+[
+ {
+  "id": "stress-orbitfix",
+  "dist": "dist-perf-base",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "stress-orbitadapt",
+  "dist": "dist-perf-base",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "stress-swim",
+  "dist": "dist-perf-base",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "planted-orbitfix",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-orbitadapt",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "planted-swim",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/planted.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-orbitfix",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "blackwater-orbitadapt",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "reef-orbitfix",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/reef.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "reef-orbitadapt",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/reef.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "reef-swim",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/reef.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "nano-orbitfix",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/ss2-clownnano.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "nano-orbitadapt",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/ss2-clownnano.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "nano-swim",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/ss2-clownnano.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "stress-orbitfix-half",
+  "dist": "dist-perf-base",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "w": 525,
+  "h": 425
+ },
+ {
+  "id": "stress-orbitfix-quarter",
+  "dist": "dist-perf-base",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "w": 262,
+  "h": 212
+ },
+ {
+  "id": "planted-orbitfix-half",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "w": 525,
+  "h": 425
+ },
+ {
+  "id": "planted-orbitfix-quarter",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "w": 262,
+  "h": 212
+ },
+ {
+  "id": "blackwater-orbitfix-half",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "w": 525,
+  "h": 425
+ },
+ {
+  "id": "blackwater-orbitfix-quarter",
+  "dist": "dist-perf-base",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "w": 262,
+  "h": 212
+ }
+]
