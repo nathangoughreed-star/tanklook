@@ -840,6 +840,13 @@
         "decisions.md 12-04 row"
       ],
       "note": "12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local."
+    },
+    "R301": {
+      "next": "chatgpt",
+      "action": "ChatGPT reviews the operational-state implementation (e5aa95b9, report CC33-operational-state-writeup-2026-12-04.md); then check CC1 dashboard screenshot",
+      "state": "chatgpt-review",
+      "stage": "verifying",
+      "verified": "2026-12-04T19:13:23Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
