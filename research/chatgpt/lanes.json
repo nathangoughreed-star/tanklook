@@ -6,10 +6,10 @@
       "id": "PF2",
       "title": "perf A1/A2/A4 (R292-R295)",
       "owner": "PF2 chat",
-      "status": "A1 merged, A2 held, A4 attribution done; WeakRef fix on an experimental branch waits on Nathan (R295); idle",
+      "status": "A4 attribution done; production-build validation of the WeakRef fix authorized 12-04 (resumed)",
       "unpushed": "-",
-      "state": "idle-none",
-      "verified": "2026-12-04T16:03Z"
+      "state": "executing",
+      "verified": "2026-12-04T18:04Z"
     },
     {
       "id": "LZ1",
@@ -87,19 +87,19 @@
       "id": "AI1",
       "title": "assistant: plan-backed Haiku bridge (R299)",
       "owner": "AI1 chat",
-      "status": "R299 queued as ready/ai1-assistant-b0d72971 (flag default off); folded into the R296 dogfood task",
+      "status": "R299 live (flag off); fixing ChatGPT confirmation/isolation findings; then R296 dogfood",
       "unpushed": "-",
-      "state": "dependency-blocked",
-      "verified": "2026-12-04T16:03Z"
+      "state": "executing",
+      "verified": "2026-12-04T18:04Z"
     },
     {
       "id": "PO1",
       "title": "perf + visual Pareto pilot (R300, gh#5)",
       "owner": "po1-pareto",
-      "status": "baseline 63/63 complete 10:36 local; session idle from 10:47 with no job running; woken by coordinator 11:20 local to resume pinned re-run / A-A noise run",
+      "status": "review consumed; building variants A/B1/C behind flags; resumes on background-job exit",
       "unpushed": "branch claude/nostalgic-cohen-b5c59e (scripts committed locally)",
       "state": "executing",
-      "verified": "2026-12-04T16:23Z"
+      "verified": "2026-12-04T18:04Z"
     },
     {
       "id": "LM2",
