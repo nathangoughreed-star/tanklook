@@ -68,6 +68,8 @@ function stats(r, mode) {
     callsP50: pct(L.calls, 0.5), trisP50: pct(L.tris, 0.5), ratioMean: n ? +(L.ratio.reduce((a, b) => a + b, 0) / n).toFixed(3) : null, ratioMin: n ? Math.min(...L.ratio) : null };
 }
 
+/** Kill every msedge whose command line names this profile (one browser at a time; nothing may outlive its run). */
+const sweep = profile => ps(`Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${profile}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`);
 async function run(cfg, runIdx, tag) {
   const profile = mkdtempSync(join(tmpdir(), 'po1-')); let proc = null, ws = null, loads = [];
   try {
@@ -105,10 +107,10 @@ async function run(cfg, runIdx, tag) {
     const after = await cpuBusy(500);
     return { tag, runIdx, cfg, at: new Date().toISOString(), seconds: +((Date.now() - t0) / 1000).toFixed(1), cpuBusyBeforePct: before, cpuBusyAfterPct: after, hardware: hw, canvas: r.canvas, fish: r.fish, govScale: r.govScale, adaptive: r.adaptive, stats: stats(r, cfg.mode), raw: r };
   } finally {
-    try { ws?.close(); } catch { /* gone */ }
+    try { ws?.send(JSON.stringify({ id: 999999, method: 'Browser.close' })); await sleep(500); ws?.close(); } catch { /* gone */ }
     for (const l of loads) try { l.kill(); } catch { /* gone */ }
     try { if (proc?.pid) execFileSync('taskkill', ['/F', '/T', '/PID', String(proc.pid)], { stdio: 'ignore' }); } catch { /* gone */ }
-    await sleep(800); try { rmSync(profile, { recursive: true, force: true }); } catch { /* busy */ }
+    sweep(profile); await sleep(800); try { rmSync(profile, { recursive: true, force: true }); } catch { /* busy */ }
   }
 }
 
@@ -116,6 +118,8 @@ mkdirSync(OUT, { recursive: true });
 const seq = [];
 for (let r = 1; r <= REPS; r++) { const o = PLAN.map(c => c.id); const flip = ORDER === 'ABBA' ? r % 2 === 0 : ORDER === 'BA'; seq.push(...(flip ? [...o].reverse() : o).map(id => ({ id, rep: r }))); }
 process.on('SIGINT', () => process.exit(130));
+process.on('exit', () => ps("Get-CimInstance Win32_Process -Filter \"Name='msedge.exe'\" | Where-Object { $_.CommandLine -like '*user-data-dir=*po1-*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"));
+if (ps("(Get-CimInstance Win32_Process -Filter \"Name='msedge.exe'\" | Where-Object { $_.CommandLine -like '*user-data-dir=*po1-*' }).Count").trim() !== '0') { console.error('stale po1 browsers exist; aborting'); process.exit(2); }
 let i = 0;
 try {
   for (const { id, rep } of seq) {
