@@ -1,0 +1,93 @@
+{
+ "when": "2026-12-04T18:52:11.558Z",
+ "view": "src/examples/ss2-blackwater.json",
+ "pairs": 60,
+ "rounds": 3,
+ "size": [
+  1050,
+  850,
+  1
+ ],
+ "cores": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "load": 22,
+ "seed": 12345,
+ "exprA": "v.swim=true;v.swimAuto=false;v.sway=true;__fx.set({caustics:true,shadows:true,mirror:true,absorb:true,depth:true,relief:true,sheen:true,roomlight:true});",
+ "exprB": "v.swim=true;v.swimAuto=false;v.sway=true;__fx.set({caustics:true,shadows:true,mirror:true,absorb:true,depth:true,relief:true,sheen:true,roomlight:true});__fx.set({roomlight:false});",
+ "conditions": {
+  "idle-pinned": {
+   "runs": 3,
+   "cpuMedian": {
+    "runs": 6,
+    "values": [
+     9.8,
+     11.2,
+     12.3,
+     12.7,
+     13.2,
+     13.5
+    ],
+    "median": 12.7,
+    "plusMinusPct": 14.6
+   },
+   "cpuP95": {
+    "runs": 6,
+    "values": [
+     17,
+     17,
+     20.9,
+     21.3,
+     22.5,
+     24.6
+    ],
+    "median": 21.3,
+    "plusMinusPct": 17.8
+   },
+   "gpuMedian": {
+    "runs": 6,
+    "values": [
+     13.291,
+     13.734,
+     16.295,
+     16.551,
+     17.304,
+     17.398
+    ],
+    "median": 16.551,
+    "plusMinusPct": 12.4
+   },
+   "gpuP95": {
+    "runs": 6,
+    "values": [
+     20.729,
+     22.698,
+     28.044,
+     28.877,
+     47.356,
+     49.321
+    ],
+    "median": 28.877,
+    "plusMinusPct": 49.5
+   },
+   "pairedCpuRatioPerRun": [
+    0.989,
+    1,
+    1.036
+   ],
+   "pairedGpuRatioPerRun": [
+    0.984,
+    0.998,
+    0.993
+   ],
+   "busyBeforePct": [
+    14,
+    27,
+    15
+   ]
+  }
+ }
+}
