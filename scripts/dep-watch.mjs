@@ -1,6 +1,6 @@
 // Deterministic dependency watcher: run it as a Bash background job (run_in_background) and END THE TURN; when it exits, native
 // job completion re-invokes the owning session. Zero AI tokens while waiting. No heavy-job lock is taken.
-//   node scripts/dep-watch.mjs review --report <path> --revision <sha> --impl <sha> [--timeout-min 240] [--poll-s 120]
+//   node scripts/dep-watch.mjs review --report <path> --revision <sha> --impl <sha> [--lane <ID>] [--timeout-min 240] [--poll-s 120]
 //   node scripts/dep-watch.mjs merged --sha <sha>        (commit reachable from origin/main)
 //   node scripts/dep-watch.mjs live   --sha <sha>        (commit contained in the deployed build)
 //   node scripts/dep-watch.mjs queue  --entry <ready-name>  (entry lands on main, or turns up under failed/)
@@ -28,7 +28,7 @@ const lock = join(tmpdir(), `gb-dep-watch-${key}.lock`); // single-flight per ex
 const alive = pid => { try { process.kill(pid, 0); return true; } catch { return false; } };
 function cleanup() { try { if (existsSync(lock) && readFileSync(lock, 'utf8').split(' ')[0] === String(process.pid)) unlinkSync(lock); } catch { /* ignore */ } }
 if (existsSync(lock) && alive(Number(readFileSync(lock, 'utf8').split(' ')[0]))) { console.log(JSON.stringify({ kind, status: 'duplicate', key })); process.exit(5); }
-writeFileSync(lock, `${process.pid} ${new Date().toISOString()}`);
+writeFileSync(lock, `${process.pid} ${new Date().toISOString()} ${kind} ${opt('report') || opt('sha') || opt('entry') || '-'} ${opt('lane') || '-'}`); // read by current-sync (observed watchers)
 process.on('SIGINT', () => out(130, { status: 'interrupted' }));
 
 let etag = null, cached = [], fails = 0;

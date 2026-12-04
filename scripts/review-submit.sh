@@ -31,4 +31,4 @@ trap 'git worktree remove --force "$wt" 2>/dev/null || true' EXIT
 ) || { echo "packet submit failed" >&2; exit 7; }
 echo "submitted $pkt; watching for the ChatGPT review (exit wakes this session)"
 git worktree remove --force "$wt" 2>/dev/null || true; trap - EXIT
-exec node scripts/dep-watch.mjs review --report "$report" --revision "$rev" --impl "$impl" --timeout-min "$tmo" --poll-s "$poll"
+exec node scripts/dep-watch.mjs review --report "$report" --revision "$rev" --impl "$impl" --lane "$lane" --timeout-min "$tmo" --poll-s "$poll"

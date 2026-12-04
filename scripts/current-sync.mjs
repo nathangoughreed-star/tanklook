@@ -7,7 +7,9 @@
 // as UNKNOWN, never as confirmed absence. Local-only facts (session transcript activity, processes, session ids) belong to the
 // Control Center, not this public-repo script. Decision logic lives in current-sync-lib.mjs (unit-tested).
 import { execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { STAGE, REVIEW_PR_COMMENTS, reviewVerdict, lifecycle, freshnessFlag, usableBranches, isDuplicateRequeue } from './current-sync-lib.mjs';
 
 const WRITE = process.argv.includes('--write') && !process.argv.includes('--json');
@@ -82,18 +84,33 @@ for (const [id, e] of Object.entries(cur.entries)) {
   const ff = freshnessFlag(id, e.state, e.verified, now, 'entry'); if (ff) flags.push(ff);
   if (e.stage === 'queued' && !allBranches.length) flag('rule', `${id}: stage queued but no ready/ branch recorded`);
 }
-for (const l of lanes.lanes) {
-  const v = l.verified ? (l.verified.length < 17 ? l.verified + ':00Z' : l.verified) : null;
-  const ff = freshnessFlag(`lane ${l.id}`, l.state, v, now, 'lane'); if (ff) flags.push(ff);
+// OBSERVED local facts (never committed; the Control Center joins them with session activity): live dependency watchers and the heavy-job lock.
+const alivePid = pid => { try { process.kill(pid, 0); return true; } catch { return false; } };
+const observed = { watchers: [], heavy: null };
+try {
+  for (const f of readdirSync(tmpdir())) {
+    if (/^gb-dep-watch-.*\.lock$/.test(f)) { const [pid, since, kind, ref, lane] = readFileSync(join(tmpdir(), f), 'utf8').trim().split(' '); observed.watchers.push({ key: f.slice(13, -5), pid: Number(pid), alive: alivePid(Number(pid)), since, kind: kind || 'unknown', ref: ref || null, lane: lane && lane !== '-' ? lane : null }); }
+    if (f === 'gb-heavy.lock') { const pid = Number((readFileSync(join(tmpdir(), f), 'utf8').match(/\d+/) || [])[0]); observed.heavy = { pid, alive: !!pid && alivePid(pid) }; }
+  }
+} catch { /* tmpdir unreadable: observations stay empty (unknown, not absent) */ }
+// MISSED TRANSITION: a review packet on PR #3 with no ChatGPT marker yet and no live watcher registered for its report = nothing will wake the lane
+const packets = (git('ls-tree --name-only origin/review/wi1-pilot research/chatgpt/') || '').split('\n').filter(p => /review-packet/.test(p));
+if (sources.github === 'ok') for (const pk of packets) {
+  const body = git('show origin/review/wi1-pilot:' + pk) || ''; const rep = (body.match(/Report: `([^`]+)`/) || [])[1];
+  if (!rep) continue;
+  const reviewed = comments.some(c => c.markers.some(m => m.report === rep));
+  const watched = observed.watchers.some(w => w.alive && w.ref === rep);
+  if (!reviewed && !watched) flag('missed-transition', `packet ${pk.split('/').pop()}: no ChatGPT review yet and no live watcher registered for ${rep} on this machine (nothing will wake the lane when the review arrives)`);
 }
+for (const n of failedNames.filter(n => /^state-/.test(n))) if (!supersededFailed(n)) flag('queue', `operational-state update failed/${n} did not land (re-run state-set --wait)`);
 const seen = new Set(), uniq = flags.filter(f => !seen.has(f.text) && seen.add(f.text));
 if (WRITE) { cur.synced = new Date().toISOString(); writeFileSync(CP, JSON.stringify(cur, null, 2) + '\n'); }
 if (JSON_OUT) {
   console.log(JSON.stringify({ generated: new Date().toISOString(), sources, main: git('rev-parse origin/main'), live: live ? { sha: live.sha, n: live.n } : null,
-    queue: { ready: readyNames, failed: failedNames.map(n => ({ name: n, superseded: supersededFailed(n) })) },
+    observed, queue: { ready: readyNames, failed: failedNames.map(n => ({ name: n, superseded: supersededFailed(n) })) },
     reviews: comments.flatMap(c => c.markers.map(m => ({ ...m, comment: c.id, created: c.created, app: c.app }))), advanced, flags: uniq }, null, 2));
 } else {
-  console.log(`current-sync: ${Object.keys(cur.entries).length} entries, ${lanes.lanes.length} lanes, ${advanced.length} git-derived advances${WRITE ? ' (written)' : ' (not written; use --write)'}, ${uniq.length} flags; sources git=${sources.git} live=${sources.live} github=${sources.github}`);
+  console.log(`current-sync: ${Object.keys(cur.entries).length} entries, ${lanes.lanes.length} registered lanes, ${advanced.length} git-derived advances${WRITE ? ' (written)' : ' (not written; use --write)'}, ${uniq.length} flags; sources git=${sources.git} live=${sources.live} github=${sources.github}`);
   for (const a of advanced) console.log('  ADVANCE ' + a);
   for (const f of uniq) console.log(`  FLAG [${f.kind}] ${f.text}`);
 }
