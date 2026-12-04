@@ -1,0 +1,55 @@
+{
+ "kinds": {
+  "other": {
+   "meshes": 141,
+   "tris": 127917
+  },
+  "hardscape": {
+   "meshes": 35,
+   "tris": 159028
+  },
+  "fish": {
+   "meshes": 126,
+   "tris": 488001
+  }
+ },
+ "uniqIdx": 0,
+ "plantMeshes": 0,
+ "plantTris": 0,
+ "plantDeadTris": 0,
+ "plantMixedTris": 0,
+ "plantFullTris": 0,
+ "growthHist": {},
+ "top": [],
+ "bySpecies": {},
+ "meshes": 302,
+ "render": {
+  "level": 422,
+  "canvas": [
+   986,
+   802
+  ],
+  "ratio": 1,
+  "fx": {
+   "caustics": true,
+   "depth": true,
+   "contact": true,
+   "ground": true,
+   "tonemap": 2,
+   "variety": true,
+   "waterline": true,
+   "embed": true,
+   "mix": false,
+   "sand": false,
+   "shadows": true,
+   "hue": true,
+   "mirror": true,
+   "relief": true,
+   "roomlight": true,
+   "roomcontact": true,
+   "roomtex": true,
+   "sheen": true,
+   "absorb": true
+  }
+ }
+}

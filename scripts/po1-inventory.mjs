@@ -27,6 +27,7 @@ const PAGE = `(() => {
     if (!o.isMesh || !o.visible) return; n++;
     const g = o.geometry, idx = g.index, tri = (idx ? idx.count : g.attributes.position.count) / 3, k = kindOf(o);
     const K = out.kinds[k] ??= { meshes: 0, tris: 0 }; K.meshes++; K.tris += tri * (o.isInstancedMesh ? o.count : 1);
+    if (k === 'other') { const m = Array.isArray(o.material) ? o.material[0] : o.material, key = [o.parent?.name || o.parent?.type, m?.type, Object.keys(o.userData).slice(0, 4).join('+'), Object.keys(m?.userData || {}).slice(0, 3).join('+'), o.isInstancedMesh ? 'inst' : '', m?.transparent ? 'transp' : ''].join(' | '); const e = (out.otherBy ??= {})[key] ??= { meshes: 0, tris: 0, maxTris: 0 }; e.meshes++; e.tris += tri * (o.isInstancedMesh ? o.count : 1); e.maxTris = Math.max(e.maxTris, tri); }
     if (k !== 'plant' || !g.attributes.aGrow || !idx) return;
     if (!seen.has(idx)) { seen.add(idx); out.uniqIdx += idx.count; }
     const T = g.attributes.aGrow.array, N = g.attributes.aGrow.count, u = f(g.userData.growth ?? (g.attributes.aGrowth ? g.attributes.aGrowth.array[0] : 1));
@@ -41,7 +42,7 @@ const PAGE = `(() => {
   out.growthHist = P.reduce((h, p) => { const b = (Math.round(p.growth * 10) / 10).toFixed(1); h[b] = (h[b] || 0) + 1; return h; }, {});
   out.top = [...P].sort((a, b) => b.tris - a.tris).slice(0, 12);
   out.bySpecies = P.reduce((h, p) => { const k = String(p.species ?? p.name); const e = h[k] ??= { meshes: 0, tris: 0, dead: 0 }; e.meshes++; e.tris += p.tris; e.dead += p.dead; return h; }, {});
-  out.plants = undefined; out.meshes = n;
+  out.otherBy = Object.fromEntries(Object.entries(out.otherBy || {}).sort((a, b) => b[1].tris - a[1].tris).slice(0, 12)); out.plants = undefined; out.meshes = n;
   out.render = { level: __gb.viewer.renderer.info.render.calls, canvas: [v.renderer.domElement.width, v.renderer.domElement.height], ratio: v.renderer.getPixelRatio(), fx: window.__fx?.get() };
   return out;
 })()`;
