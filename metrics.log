@@ -40,3 +40,4 @@
 2026-12-04T14:34:08Z run=47352937420 result=green entries=2 landed=2d611c5d wall_s=761 oldest_entry_age_s=0 attempts=0
 2026-12-04T15:24:35Z run=47361515708 result=green entries=1 landed=43212778 wall_s=925 oldest_entry_age_s=0 attempts=0
 2026-12-04T15:45:46Z run=47365566612 result=green entries=2 landed=59f7299f wall_s=808 oldest_entry_age_s=0 attempts=0
+2026-12-04T15:56:51Z run=47368405170 result=red-1 entries=1 wall_s=624
