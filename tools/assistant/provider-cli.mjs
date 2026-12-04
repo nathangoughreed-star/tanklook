@@ -38,9 +38,9 @@ export function createClaudeCli({ model = 'haiku', timeoutMs = 90000, bin = proc
     model: `claude-code:${model}`,
     async complete({ system, messages, tools }) {
       const sys = `${system}\n${FORMAT}${JSON.stringify(tools.map(t => ({ name: t.name, description: t.description, input_schema: t.input_schema })))}`;
-      const env = { ...process.env }; delete env.ANTHROPIC_API_KEY; delete env.ANTHROPIC_AUTH_TOKEN; env.MAX_THINKING_TOKENS = '0';
+      const env = { ...process.env }; delete env.ANTHROPIC_API_KEY; delete env.ANTHROPIC_AUTH_TOKEN; env.MAX_THINKING_TOKENS = '0'; env.CLAUDE_CODE_DISABLE_CLAUDE_MDS = '1'; env.CLAUDE_CODE_DISABLE_AUTO_MEMORY = '1';   // R299: no user CLAUDE.md or memory in the prompt (measured: 2813 -> 143 input tokens)
       const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'ai1-cli-'));
-      const args = ['-p', '--output-format', 'json', '--model', model, '--effort', 'low', '--system-prompt', sys, '--tools', '', '--disable-slash-commands', '--no-session-persistence', '--strict-mcp-config'];
+      const args = ['-p', '--output-format', 'json', '--model', model, '--effort', 'low', '--system-prompt', sys, '--tools', '', '--disable-slash-commands', '--no-session-persistence', '--strict-mcp-config', '--setting-sources', 'project'];   // user settings (hooks, plugins, permissions) are not loaded; the cwd is an empty temp folder so 'project' loads nothing. --bare would also skip them but disables the plan login
       const raw = await new Promise((resolve, reject) => {
         const p = spawnImpl(bin, args, { cwd, env, windowsHide: true });
         let out = ''; const timer = setTimeout(() => { p.kill(); reject(new ProviderError('provider_timeout_or_network', true)); }, timeoutMs);
