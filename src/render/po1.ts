@@ -5,4 +5,6 @@
 // Read once at load, like `?fx=`; tests and node import this module with no location, so every switch is then off.
 const fromPage = () => { try { return new URLSearchParams(globalThis.location?.search ?? '').get('po1'); } catch { return null; } };
 const set = new Set((fromPage() ?? '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean));
-export const PO1 = { grain8: set.has('grain8') };
+//   unicache skip re-sending a vector uniform identical to what its program location already holds (render/uniformCache.ts): an invisible
+//            CPU optimization candidate, exact compare, pixels identical.
+export const PO1 = { grain8: set.has('grain8'), unicache: set.has('unicache') };

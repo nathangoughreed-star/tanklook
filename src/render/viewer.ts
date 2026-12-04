@@ -3,6 +3,8 @@ import { settled } from './hardSurface';
 import { FX, fxClock, onFx, tickFx } from './fx';
 import { backdropHooks } from './backdrop';
 import * as THREE from 'three';
+import { PO1 } from './po1';
+import { installUniformCache } from './uniformCache';
 import { rayHitsDoorBox } from '../interact/doorBox';
 import { fishTL, speciesOf } from '../data/species';
 import { D2R, clamp, depthRatio, floorY, tankUnderside } from '../scene/physics';
@@ -454,6 +456,7 @@ export class Viewer {
     settled.redraw = () => { this.dirty = true; }; // GZ1: a clinger was settled onto its wood (render/settleHard.ts): draw it
     // a stencil buffer: hardscape cut open by the glass is capped (render/items.ts capPasses), the beam overlay drawn once
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: false, stencil: true });
+    if (PO1.unicache) installUniformCache(this.renderer.getContext() as WebGL2RenderingContext, canvas); // R300 PO1 experiment, default off
     store.pairTanks = () => (this.pair ? (this.pair.only != null ? [this.pair.S[this.pair.only]] : [...this.pair.S]) : null);
     store.sideCamEdit = (i, fn) => this.pairCamEdit(i, fn); store.sideCam = i => this.pairCamOf(i);
     capping.on = !!this.renderer.getContext().getContextAttributes()?.stencil;
