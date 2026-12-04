@@ -771,28 +771,30 @@
     },
     "R294": {
       "stage": "verifying",
-      "next": "claude",
-      "action": "PF2: production-build validation of the gear3d WeakRef fix (equipment visibility toggle, both Compare viewports, export visibility, longer scene-rotation run); investigate the residual +1 texture/cycle; then submit the updated report revision as a packet on PR #3. Shipping the fix stays Nathan's decision.",
-      "state": "executing",
+      "next": "chatgpt",
+      "action": "PF2: production-build validation DONE (toggle, both Compare viewports, export, 12-cycle rotation: base +15.35 MiB/cycle, fix flat; residual +1 texture/cycle = three r170 per-Scene transmission render target). Packet submitted to PR #3 for ChatGPT review; shipping the fix stays Nathan's decision.",
+      "state": "dependency",
       "blocker": null,
-      "verified": "2026-12-04T18:04:33Z",
+      "verified": "2026-12-04T19:30:00Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
+        "research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)",
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
       "note": "12-04: Nathan authorized production-build validation (ChatGPT recommendation pasted by Nathan); the earlier review (comment 7412893400) covers an older revision"
     },
     "R295": {
       "stage": "verifying",
-      "next": "claude",
-      "action": "PF2: production-build validation of the gear3d WeakRef fix (equipment visibility toggle, both Compare viewports, export visibility, longer scene-rotation run); investigate the residual +1 texture/cycle; then submit the updated report revision as a packet on PR #3. Shipping the fix stays Nathan's decision.",
-      "state": "executing",
+      "next": "chatgpt",
+      "action": "PF2: production-build validation DONE (toggle, both Compare viewports, export, 12-cycle rotation: base +15.35 MiB/cycle, fix flat; residual +1 texture/cycle = three r170 per-Scene transmission render target). Packet submitted to PR #3 for ChatGPT review; shipping the fix stays Nathan's decision.",
+      "state": "dependency",
       "blocker": null,
-      "verified": "2026-12-04T18:04:33Z",
+      "verified": "2026-12-04T19:30:00Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
+        "research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)",
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
       "note": "12-04: Nathan authorized production-build validation (ChatGPT recommendation pasted by Nathan); the earlier review (comment 7412893400) covers an older revision"

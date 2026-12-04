@@ -48,12 +48,23 @@ try {
   const ev = async (ex, ro = true) => { const r = await s('Runtime.evaluate', { expression: ex, awaitPromise: true, returnByValue: ro, timeout: timeoutMs }); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return ro ? r.result.value : r.result; };
   await s('Page.enable'); await s('Runtime.enable'); await s('HeapProfiler.enable');
   await s('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
-  await s('Page.addScriptToEvaluateOnNewDocument', { source: `if(location.origin===${JSON.stringify(base.origin)}){localStorage.setItem('tanklook.scene',${JSON.stringify(raw[0])});localStorage.setItem('tanklook.swim','0');}` });
+  // --gltex: remember where every live WebGL texture was created (top stack frames, line numbers and hashes stripped)
+  if (flag('gltex')) await s('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{window.__glTex=new Map();window.__glTexCreated=0;window.__glTexDeleted=0;for(const C of [WebGLRenderingContext,WebGL2RenderingContext]){const c=C.prototype.createTexture,d=C.prototype.deleteTexture;C.prototype.createTexture=function(){const t=c.call(this);if(t){window.__glTexCreated++;const st=(new Error().stack||'').split('\\n').slice(2,8).map(l=>l.trim().replace(/^at /,'').replace(/https?:\\/\\/[^\\/]+/,'').replace(/[?&]v=[0-9a-f]+/,'').replace(/:\\d+:\\d+\\)?$/,'')).join(' < ');window.__glTex.set(t,st);}return t;};C.prototype.deleteTexture=function(t){if(t&&window.__glTex.delete(t))window.__glTexDeleted++;return d.call(this,t);};}})();` });
+  await s('Page.addScriptToEvaluateOnNewDocument', { source: `if(location.origin===${JSON.stringify(base.origin)}){localStorage.setItem('tanklook.scene',sessionStorage.getItem('pf2scene')||${JSON.stringify(raw[0])});localStorage.setItem('tanklook.swim','0');}` });
   await s('Page.navigate', { url: base.href });
   const wait = async (label, ex) => { const t = Date.now(); while (Date.now() - t < timeoutMs) { try { if (await ev(ex)) return; } catch (e) { } await sleep(200); } throw Error('timeout ' + label); };
   await wait('app handle', '!!window.__gb && !!__gb.viewer');
   if (!prod) await ev(`(async()=>{const {parseScene}=await import('/src/scene/validate.ts');const {prebuildState}=await import('/src/render/items.ts');window.__ret={parseScene,prebuildState};})()`);
   else await ev(`window.__ret={parseScene:null,prebuildState:null}`);
+  if (prod) { // no validator in a production bundle: let the app's own load path (localStorage -> parseScene) migrate each example once, then rotate the migrated JSON
+    for (let i = 0; i < raw.length; i++) {
+      await ev(`sessionStorage.setItem('pf2scene',${JSON.stringify(raw[i])})`); await s('Page.navigate', { url: base.href }); await sleep(1500);
+      await wait('app handle', '!!window.__gb && !!__gb.viewer && !!__gb.store.scene && __gb.store.scene.tanks.length>0');
+      raw[i] = await ev('JSON.stringify(__gb.store.scene)');
+    }
+    await ev(`sessionStorage.setItem('pf2scene',${JSON.stringify(raw[0])})`); await s('Page.navigate', { url: base.href }); await sleep(1500);
+    await wait('app handle', '!!window.__gb && !!__gb.viewer'); await ev(`window.__ret={parseScene:null,prebuildState:null}`);
+  }
   await ev(`(()=>{__gb.viewer.setSwim(false);__gb.viewer.setSway(false);})()`);
   const quiet = prod
     ? `(()=>{const v=__gb.viewer;const c=v.renderer.info.render.calls;const ok=!v.needsBuild&&!v.reveal&&!v.buildHold&&c>0&&window.__lastCalls===c;window.__lastCalls=c;return ok;})()`
@@ -62,6 +73,7 @@ try {
   async function load(i) {
     await ev(`(()=>{const st=__gb.store;const raw=${JSON.stringify(raw[i])};const scene=__ret.parseScene?__ret.parseScene(raw).scene:JSON.parse(raw);st.replace(scene);${keepHistory ? '' : 'st.undoStack.length=0;st.redoStack.length=0;'}})()`);
     await settle();
+    if (prod) { const d = await ev(`(()=>{const v=__gb.viewer;return {tank:__gb.store.scene.tanks[0].name||__gb.store.scene.name,calls:v.renderer.info.render.calls,tris:v.renderer.info.render.triangles,geo:v.renderer.info.memory.geometries}})()`); (report.loads ??= []).push({ i, ...d }); }
   }
   report.gpu = await ev(`(()=>{const gl=__gb.viewer.renderer.getContext(),x=gl.getExtension('WEBGL_debug_renderer_info');return x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):null})()`);
   await settle(); // the first build must exist before prototypes are read from its scene
@@ -85,12 +97,23 @@ try {
     }
     return out;
   }
+  // --textures (dev only): every live THREE.Texture, one compact string each (kind|name|WxH|rt|keys), to find what the +1 gpuTexture per cycle is
+  async function textures() {
+    const url = await ev(`performance.getEntriesByType('resource').map(r=>r.name).find(n=>n.includes('deps/three.js'))`);
+    await ev(`import(${JSON.stringify(url)}).then(T=>{window.__T=T;})`);
+    const p = await ev(`window.__T.Texture.prototype`, false);
+    const q = await s('Runtime.queryObjects', { prototypeObjectId: p.objectId });
+    const r = await s('Runtime.callFunctionOn', { objectId: q.objects.objectId, functionDeclaration: `function(){return Array.prototype.map.call(this,t=>{const im=t.image;const w=im&&(im.width||im.videoWidth)||0,h=im&&(im.height||im.videoHeight)||0;return [t.constructor.name,t.name||'',w+'x'+h,t.isRenderTargetTexture?'rt':'',Object.keys(t.userData||{}).join(','),t.uuid.slice(0,8),t.source&&t.source.uuid?t.source.uuid.slice(0,8):''].join('|');});}`, returnByValue: true });
+    await s('Runtime.releaseObject', { objectId: q.objects.objectId });
+    return r.result.value;
+  }
   const t0 = Date.now();
   async function checkpoint(cycle) {
     await s('HeapProfiler.collectGarbage'); await ev('globalThis.gc&&gc()'); await s('HeapProfiler.collectGarbage');
     const heap = await s('Runtime.getHeapUsage'), dom = await s('Memory.getDOMCounters').catch(() => null);
     const st = await ev(`(()=>{const v=__gb.viewer,r=v.renderer,i=r.info;return {gpuGeometries:i.memory.geometries,gpuTextures:i.memory.textures,programs:i.programs?.length??null,drawCalls:i.render.calls,triangles:i.render.triangles,undo:__gb.store.undoStack?.length,redo:__gb.store.redoStack?.length}})()`);
     const row = { cycle, tSec: Math.round((Date.now() - t0) / 1000), heapMiB: +(heap.usedSize / 1048576).toFixed(2), backingMiB: heap.backingStorageSize != null ? +(heap.backingStorageSize / 1048576).toFixed(2) : null, dom, ...st, counts: await counts() };
+    if (flag('gltex')) row.glTex = await ev(`(()=>{const m=window.__glTex;const g={};for(const [,sig] of m){g[sig]=(g[sig]||0)+1;}return {live:m.size,created:window.__glTexCreated,deleted:window.__glTexDeleted,bySite:g};})()`);
     report.records.push(row); console.log(JSON.stringify(row));
     if (snapAt.includes(cycle) && snapDir) {
       const f = join(snapDir, `${mode}-c${cycle}.heapsnapshot`); chunks.set('w', createWriteStream(f));

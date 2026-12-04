@@ -1,0 +1,951 @@
+{
+  "time": "2026-12-04T19:21:24.431Z",
+  "mode": "rotate",
+  "cycles": 12,
+  "prod": true,
+  "keepHistory": false,
+  "idleMs": 25000,
+  "base": "http://127.0.0.1:5662/",
+  "scenes": [
+    "planted",
+    "iwagumi",
+    "ss2-blackwater",
+    "reef",
+    "ss2-clownnano",
+    "betta-bowl"
+  ],
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "records": [
+    {
+      "cycle": 0,
+      "tSec": 6,
+      "heapMiB": 30.38,
+      "backingMiB": 151.21,
+      "dom": {
+        "documents": 1,
+        "nodes": 484,
+        "jsEventListeners": 86
+      },
+      "gpuGeometries": 419,
+      "gpuTextures": 78,
+      "programs": 59,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 91,
+        "Image": 1,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 608,
+        "Set": 102,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 1,
+      "tSec": 72,
+      "heapMiB": 34.78,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 174,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 676,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 2,
+      "tSec": 114,
+      "heapMiB": 34.71,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 175,
+      "programs": 71,
+      "drawCalls": 807,
+      "triangles": 3471513,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 648,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 3,
+      "tSec": 156,
+      "heapMiB": 35.07,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 176,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 676,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 4,
+      "tSec": 197,
+      "heapMiB": 34.84,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 177,
+      "programs": 71,
+      "drawCalls": 807,
+      "triangles": 3471513,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 648,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 5,
+      "tSec": 243,
+      "heapMiB": 35.25,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 178,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 676,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 6,
+      "tSec": 292,
+      "heapMiB": 35.25,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 179,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 676,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 7,
+      "tSec": 340,
+      "heapMiB": 34.85,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 180,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 676,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 8,
+      "tSec": 383,
+      "heapMiB": 34.59,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 181,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 676,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 9,
+      "tSec": 430,
+      "heapMiB": 34.75,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 182,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 676,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 10,
+      "tSec": 473,
+      "heapMiB": 34.34,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 183,
+      "programs": 71,
+      "drawCalls": 807,
+      "triangles": 3471513,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 648,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 11,
+      "tSec": 515,
+      "heapMiB": 34.53,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 184,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 676,
+        "Set": 120,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 12,
+      "tSec": 560,
+      "heapMiB": 34.6,
+      "backingMiB": 411.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 87
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 185,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": null,
+        "Material": null,
+        "BufferGeometry": null,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 676,
+        "Set": 120,
+        "Promise": "err"
+      }
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "loads": [
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 419
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 612
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 634
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 677
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 673
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 807,
+      "tris": 3471513,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 807,
+      "tris": 3471513,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 807,
+      "tris": 3471513,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 798
+    },
+    {
+      "i": 1,
+      "tank": "Iwagumi",
+      "calls": 873,
+      "tris": 1755118,
+      "geo": 864
+    },
+    {
+      "i": 2,
+      "tank": "Amazon blackwater",
+      "calls": 713,
+      "tris": 2246966,
+      "geo": 773
+    },
+    {
+      "i": 3,
+      "tank": "Reef",
+      "calls": 423,
+      "tris": 775851,
+      "geo": 731
+    },
+    {
+      "i": 4,
+      "tank": "Clownfish and anemone nano",
+      "calls": 280,
+      "tris": 273406,
+      "geo": 700
+    },
+    {
+      "i": 5,
+      "tank": "Betta bowl",
+      "calls": 280,
+      "tris": 324067,
+      "geo": 626
+    },
+    {
+      "i": 0,
+      "tank": "Planted community",
+      "calls": 834,
+      "tris": 3483821,
+      "geo": 798
+    }
+  ],
+  "complete": true
+}
