@@ -822,18 +822,18 @@
       "tier": 1
     },
     "R299": {
-      "stage": "implementing",
-      "next": "claude",
-      "action": "AI1 diagnoses why ready/ai1-assistant-b0d72971 failed the merge train, fixes and re-queues",
-      "state": "executing",
-      "blocker": null,
-      "verified": "2026-12-04T16:06:10Z",
+      "stage": "queued",
+      "next": "system",
+      "action": "merge train lands ready/ai1-assistant-acd16573 (re-queued after a research/requests.md merge conflict, not a test failure); then dogfooded under R296",
+      "state": "dependency",
+      "blocker": "merge train",
+      "verified": "2026-12-04T16:07:15Z",
       "evidence": [
         "ready/ai1-assistant-b0d72971 (code 99ad1aa2, docs b0d72971)",
         "research/chatgpt/AI1-plan-haiku-writeup-2026-12-04.md",
         "PR#3 packet c28476fb"
       ],
-      "note": "12-04: queue entry under failed/ found by current-sync.mjs; AI1 messaged"
+      "note": "12-04: first entry failed on a requests.md conflict; superseded entry ready/ai1-assistant-d9d55470 can be ignored"
     },
     "R300": {
       "stage": "implementing",
