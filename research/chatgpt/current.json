@@ -820,13 +820,13 @@
       "action": "merge train lands ready/ai1-assistant-7165f558 (confirmation fix: Accept/Cancel buttons, CLI isolation, eval 12 pass/1 missing capability); then dogfooded under R296",
       "state": "dependency",
       "blocker": "merge train",
-      "verified": "2026-12-04T18:14:29Z",
+      "verified": "2026-12-04T18:55:00Z",
       "evidence": [
         "ready/ai1-assistant-7165f558",
         "research/assistant/eval-2026-12-04T18-13-41.*",
         "research/assistant/BRIDGE.md"
       ],
-      "note": "12-04: AI1 correction for ChatGPT comment 7414029103 queued; flag default off; a ChatGPT re-review of the correction is optional (packet via scripts/review-submit.sh)"
+      "note": "12-04: AI1 correction (Accept/Cancel confirmation, CLI isolation) landed as 7165f558; flag default off; awaits R296 dogfood"
     },
     "R300": {
       "stage": "implementing",
