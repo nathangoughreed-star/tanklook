@@ -253,7 +253,7 @@
       "next": "system",
       "action": "merge queue running ready/stoic-noyce-5ebfde-59acb1df; then Nathan/ChatGPT review packet on PR #3",
       "state": "background",
-      "verified": "2026-12-04T15:46:12Z",
+      "verified": "2026-12-04T15:46:48Z",
       "evidence": [
         "59acb1df queued",
         "research/light/lm2-tuning.md",
@@ -261,7 +261,13 @@
         "PR #3 packet LM2-review-packet-2026-12-04.md"
       ],
       "blocker": null,
-      "note": "decision made 12-04; tuning not started (no owner lane yet)"
+      "note": "decision made 12-04; no owner lane yet. 12-04 C33 missed starting it; lane LM2 proposed as a start card (the app refuses an automatic start in an event-driven turn); starts on Nathan click or one word in chat",
+      "ready_since": "2026-12-04T14:30:00Z",
+      "decision": "optional",
+      "question": "Start LM2, the authorized light model tuning lane? (The app cannot start it automatically from an event-driven turn.)",
+      "recommendation": "Click the LM2 start card or say \"start LM2\".",
+      "reason": "Approved 12-04; only the session start is missing.",
+      "tier": 1
     },
     "R281": {
       "stage": "proposed",
