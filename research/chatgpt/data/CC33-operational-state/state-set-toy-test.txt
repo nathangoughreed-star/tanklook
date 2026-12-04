@@ -1,0 +1,10 @@
+ok   five concurrent state-set calls queued five entries
+ok   state-only entries classify as light (tooling), not code
+ok   light lane landed every state entry
+ok   all five concurrent updates survive on main
+ok   the untouched entry is unchanged
+ok   main still validates
+ok   an invalid state is refused before anything is pushed
+ok   a derived stage cannot be hand-set
+ok   same-entry race: both changes landed or the loser is visible under failed/
+PASS
