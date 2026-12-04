@@ -37,8 +37,18 @@ chk "an invalid state is refused before anything is pushed" "! (cd ../lane1 && n
 chk "a derived stage cannot be hand-set" "! (cd ../lane1 && node scripts/state-set.mjs R1 --stage live >/dev/null 2>&1)"
 # the same entry from two lanes at once: nothing may be silently lost (landed, or visibly under failed/)
 (cd ../lane1 && git pull -q origin main 2>/dev/null; node scripts/state-set.mjs R2 --action "same A" --lane L1 >/dev/null 2>&1) &
-(cd ../lane2 && git pull -q origin main 2>/dev/null; node scripts/state-set.mjs R2 --next claude --lane L2 >/dev/null 2>&1) & wait
+(cd ../lane2 && git pull -q origin main 2>/dev/null; node scripts/state-set.mjs R2 --note "same B" --lane L2 >/dev/null 2>&1) & wait
 git checkout -q main; git config user.name t; bash scripts/queue-light.sh > "$T/light2.log" 2>&1; git fetch -q origin
-chk "same-entry race: both changes landed or the loser is visible under failed/" "node -e \"const c=JSON.parse(require('child_process').execSync('git show origin/main:research/chatgpt/current.json',{encoding:'utf8'}));const a=c.entries.R2.action==='same A',n=c.entries.R2.next==='claude';const f=require('child_process').execSync('git ls-remote --heads origin \\\"failed/*\\\"',{encoding:'utf8'}).trim().length>0;process.exit((a&&n)||f?0:1)\""
-[ $fails -eq 0 ] && echo PASS || { echo "--- light.log"; tail -8 "$T/light.log"; echo "--- state-set logs"; cat "$T"/ss*.log 2>/dev/null | grep -v warning | head -12; echo FAILED; }
+chk "same-entry race: both changes landed or the loser is visible under failed/" "node -e \"const c=JSON.parse(require('child_process').execSync('git show origin/main:research/chatgpt/current.json',{encoding:'utf8'}));const a=c.entries.R2.action==='same A',n=c.entries.R2.note==='same B';const f=require('child_process').execSync('git ls-remote --heads origin \\\"failed/*\\\"',{encoding:'utf8'}).trim().length>0;process.exit((a&&n)||f?0:1)\""
+# stale retry: an OLDER --wait caller must not overwrite a NEWER update to the same field (ChatGPT R301 finding)
+git checkout -q main; git pull -q origin main 2>/dev/null
+(cd ../lane3 && git pull -q origin main 2>/dev/null; node scripts/state-set.mjs R4 --action "old X" --lane L3 --wait > "$T/wait3.log" 2>&1) &
+wp=$!; sleep 6
+git config user.name t; bash scripts/queue-light.sh > "$T/light3.log" 2>&1   # X lands first
+(cd ../lane4 && git pull -q origin main 2>/dev/null; node scripts/state-set.mjs R4 --action "newer Y" --lane L4 >/dev/null 2>&1)   # then a newer writer, based on main that contains X
+bash scripts/queue-light.sh > "$T/light4.log" 2>&1; wait $wp; git fetch -q origin
+chk "stale retry: the newer update survives (older waiter does not replay over it)" "node -e \"const c=JSON.parse(require('child_process').execSync('git show origin/main:research/chatgpt/current.json',{encoding:'utf8'}));process.exit(c.entries.R4.action==='newer Y'?0:1)\""
+chk "stale retry: the older waiter reports the later update" "grep -q 'LATER' "$T/wait3.log" || grep -q landed "$T/wait3.log""
+chk "partial update that would route a decision wrongly is refused" "! (cd ../lane1 && node scripts/state-set.mjs R6 --state nathan-decision >/dev/null 2>&1)"
+[ $fails -eq 0 ] && echo PASS || { echo "--- light.log"; tail -8 "$T/light.log"; echo "--- state-set logs"; cat "$T"/ss*.log "$T"/wait3.log 2>/dev/null | grep -v warning | head -12; echo FAILED; }
 cd /; rm -rf "$T"; exit $fails
