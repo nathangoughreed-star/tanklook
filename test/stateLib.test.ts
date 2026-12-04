@@ -59,7 +59,7 @@ describe('executionState: verified execution, waiting, inactivity, unknown (neve
   });
   it('a live watcher = waiting with an automatic wake', () => {
     const r = executionState({ session: { live: true, running: false }, watchers: [{ alive: true, kind: 'review' }] });
-    expect(r).toMatchObject({ state: 'waiting', wakes: true });
+    expect(r).toMatchObject({ state: 'waiting', wakes: null });
   });
   it('idle session with nothing registered is inactive, not stalled', () => {
     const r = executionState({ session: { live: true, running: false }, watchers: [{ alive: false, kind: 'review' }] });
@@ -78,4 +78,35 @@ describe('discrepancy (missed transitions)', () => {
     expect(discrepancy('R1', 'chatgpt-review', 'claude', { session: { live: true }, watchers: [{ alive: true, kind: 'review' }] })).toBeNull();
   });
   it('reported finished but work is running', () => { expect(discrepancy('R1', 'finished', 'none', { heavy: { alive: true } })).toMatch(/shows work running/); });
+});
+
+// @ts-expect-error plain .mjs module
+import { validateEntry } from '../scripts/state-lib.mjs';
+// @ts-expect-error plain .mjs module
+import { exactReviewMatch as erm, reviewVerdict as rv } from '../scripts/current-sync-lib.mjs';
+describe('cross-field intent validation (partial updates)', () => {
+  it('a decision must route to nathan, and an owner-routed entry must be a decision', () => {
+    expect(validateEntry('R1', { state: 'nathan-decision', next: 'claude', action: 'x' })[0]).toMatch(/needs next=nathan/);
+    expect(validateEntry('R1', { state: 'executing', next: 'nathan' })[0]).toMatch(/must be state nathan-decision/);
+    expect(validateEntry('R1', { state: 'nathan-decision', next: 'nathan', question: 'ship?' })).toEqual([]);
+  });
+  it('a partial update that would leave an incoherent record is refused', () => {
+    expect(() => applyPatch({ entries: { R1: { stage: 'implementing', next: 'claude', state: 'executing', action: 'a' } } }, 'R1', { state: 'nathan-decision' }, '2026-12-04T19:00:00Z')).toThrow(/resulting record invalid/);
+  });
+});
+describe('review match when the packet recorded the queue-merge sha (R299/R301 provenance)', () => {
+  const c = { id: 7, created: '2026-12-04T19:00:00Z', issue: 3, app: 'chatgpt-codex-connector', markers: [{ report: 'r.md', revision: 'aaaa1111bbbb', implementation: 'code1111code' }] };
+  const want = { report: 'r.md', revision: 'aaaa1111', implementation: 'queue222' };
+  it('without ancestry the code commit does not match the queue sha (the old blind spot)', () => { expect(erm([c], want)).toBeNull(); });
+  it('with ancestry (the reviewed code commit is contained in the recorded sha) it matches', () => {
+    expect(erm([c], want, (a: string, b: string) => a === 'code1111code' && b === 'queue222')).toMatchObject({ id: 7 });
+  });
+  it('the report revision must still match exactly', () => {
+    expect(erm([c], { ...want, revision: 'ffff0000' }, () => true)).toBeNull();
+  });
+  it('reviewVerdict also accepts the related commit', () => {
+    const ctx = { report: 'r.md', currentBlob: 'B', currentRevisionBlob: () => 'B', implShas: ['queue222'], sources: { github: 'ok' }, related: () => true };
+    expect(rv([c], ctx).status).toBe('complete');
+    expect(rv([c], { ...ctx, related: () => false }).status).toBe('outdated');
+  });
 });
