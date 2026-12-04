@@ -31,7 +31,7 @@ const branchOf = sha => [...ready.map(r => ['queued', r]), ...failed.map(r => ['
 
 let lanes = { updated: 'never', lanes: [] };
 if (existsSync('research/chatgpt/lanes.json')) lanes = JSON.parse(readFileSync('research/chatgpt/lanes.json', 'utf8'));
-const activeLane = chat => lanes.lanes.some(l => l.status && !/^merged|^idle|^done/i.test(l.status) && new RegExp('\\b' + l.id + '\\b', 'i').test(chat || ''));
+const activeLane = chat => lanes.lanes.some(l => new RegExp('\\b' + l.id + '\\b', 'i').test(chat || ''));
 // requests: open rows only (before "## Closed")
 const lines = readFileSync('research/requests.md', 'utf8').split('\n');
 const closedAt = lines.findIndex(l => /^## Closed/.test(l));
@@ -66,7 +66,7 @@ const waiting = lines.filter(l => /^\|\s*W\d+/.test(l)).map(l => { const c = l.s
 const waitRows = open.filter(l => /waits on nathan|waiting on nathan|ask nathan/i.test(l)).map(l => '- ' + cell(l.split('|')[1]) + ': ' + cut(l.split('|')[3], 120));
 
 // coordinator-reported lanes
-const laneRows = lanes.lanes.map(x => `| ${x.id} | ${cut(x.title, 60)} | ${cut(x.owner || '', 30)} | ${cut(x.state || 'not reported', 20)} | ${cut(x.verified || '-', 24)} | ${cut(x.status, 40)} | ${cut(x.unpushed || '-', 110)} |`);
+const laneRows = lanes.lanes.map(x => `| ${x.id} | ${cut(x.title, 60)} | ${cut(x.owner || '', 30)} |`);
 const q = r => `  - ${r.ref} @ ${r.sha} (${r.date}): ${cut(r.subject, 80)}`;
 
 const md = `# STATUS (generated; do not edit by hand)
@@ -88,11 +88,11 @@ ${rowsOut.join('\n')}
 ${[...waiting, ...waitRows].join('\n') || '- none recorded'}
 (Authorizations: \`research/decisions.md\`. A recommendation is not an authorization.)
 
-## COORDINATOR-REPORTED, NOT VERIFIED (hand-edited research/chatgpt/lanes.json, last updated ${lanes.updated})
-Unpushed local work and lane ownership as the coordinator last wrote them. Nothing here is checked against git.
-| Lane | Title | Owner chat | Status | Unpushed local work |
-|---|---|---|---|---|
-${laneRows.join('\n') || '| - | none | | | |'}
+## LANE REGISTRY (static: research/chatgpt/lanes.json, identity and ownership only)
+A lane's execution state is observed (session activity, background jobs, dependency watchers), never hand-kept; intent is in current.json.
+| Lane | Title | Owner chat |
+|---|---|---|
+${laneRows.join('\n') || '| - | none | |'}
 `;
 writeFileSync('research/chatgpt/STATUS.md', md);
 console.log(`STATUS.md: Build ${mainN}, live ${live ? live.n : '?'}, ${open.length} open rows (${Object.entries(stageCount).map(([k, v]) => k + ' ' + v).join(', ')}), ready ${ready.length}, failed-not-on-main ${failedOpen.length}, lanes ${lanes.lanes.length}`);

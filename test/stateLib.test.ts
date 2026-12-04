@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error plain .mjs module
+import { applyPatch, validatePatch, validateCurrent, validateLanes, executionState, discrepancy } from '../scripts/state-lib.mjs';
+
+const base = () => ({ entries: {
+  R1: { stage: 'implementing', next: 'claude', action: 'a1', state: 'executing', verified: '2026-12-04T10:00:00Z', evidence: ['x'] },
+  R2: { stage: 'implementing', next: 'claude', action: 'a2', state: 'executing', verified: '2026-12-04T10:00:00Z' } } });
+const NOW = '2026-12-04T19:00:00Z';
+
+describe('applyPatch', () => {
+  it('changes only the targeted entry and stamps it', () => {
+    const { cur, changed } = applyPatch(base(), 'R1', { next: 'nathan', state: 'nathan-decision' }, NOW);
+    expect(cur.entries.R1).toMatchObject({ next: 'nathan', state: 'nathan-decision', verified: NOW });
+    expect(cur.entries.R2).toEqual(base().entries.R2);
+    expect(changed).toEqual(['next', 'state']);
+  });
+  it('two lanes patching different entries of the SAME base merge without loss (disjoint keys)', () => {
+    const a = applyPatch(base(), 'R1', { action: 'A' }, NOW).cur, b = applyPatch(base(), 'R2', { action: 'B' }, NOW).cur;
+    const merged = { entries: { R1: a.entries.R1, R2: b.entries.R2 } };
+    expect(merged.entries.R1.action).toBe('A'); expect(merged.entries.R2.action).toBe('B');
+  });
+  it('blocker none clears; evidenceAdd appends once', () => {
+    const c1 = applyPatch(base(), 'R1', { blocker: 'none', evidenceAdd: ['x', 'y'] }, NOW).cur.entries.R1;
+    expect(c1.blocker).toBeNull(); expect(c1.evidence).toEqual(['x', 'y']);
+  });
+  it('refuses derived stages, unknown states, unknown fields and unknown entries', () => {
+    expect(() => applyPatch(base(), 'R1', { stage: 'live' }, NOW)).toThrow(/derived from git/);
+    expect(() => applyPatch(base(), 'R1', { state: 'stalled' }, NOW)).toThrow(/state must be/);
+    expect(() => applyPatch(base(), 'R1', { verified: 'x' } as any, NOW)).toThrow(/cannot be set/);
+    expect(() => applyPatch(base(), 'R9', { next: 'claude' }, NOW)).toThrow(/no entry/);
+  });
+  it('an owner decision needs next=nathan, and clears when resolved', () => {
+    expect(validatePatch({ state: 'nathan-decision', next: 'claude' })).not.toEqual([]);
+    const open = applyPatch(base(), 'R1', { state: 'nathan-decision', next: 'nathan', question: 'ship?' }, NOW).cur;
+    const done = applyPatch(open, 'R1', { state: 'executing', next: 'claude', question: '' }, NOW).cur.entries.R1;
+    expect(done).toMatchObject({ state: 'executing', next: 'claude' });
+  });
+  it('create requires the core fields', () => {
+    expect(() => applyPatch(base(), 'R3', { next: 'claude' }, NOW, { create: true })).toThrow(/needs/);
+    expect(applyPatch(base(), 'R3', { stage: 'approved', next: 'claude', action: 'go', state: 'ready' }, NOW, { create: true }).cur.entries.R3.state).toBe('ready');
+  });
+});
+
+describe('validation', () => {
+  it('flags bad current.json values and accepts a good one', () => {
+    expect(validateCurrent(base())).toEqual([]);
+    expect(validateCurrent({ entries: { R1: { state: 'stalled' } } })[0]).toMatch(/unknown state/);
+  });
+  it('lanes.json is static: hand-kept status fields are rejected', () => {
+    expect(validateLanes({ lanes: [{ id: 'A', title: 't', owner: 'o' }] })).toEqual([]);
+    expect(validateLanes({ lanes: [{ id: 'A', title: 't', state: 'executing' }] })[0]).toMatch(/derived from observation/);
+  });
+});
+
+describe('executionState: verified execution, waiting, inactivity, unknown (never "stalled")', () => {
+  it('open turn or live heavy job = executing', () => {
+    expect(executionState({ session: { live: true, running: true } }).state).toBe('executing');
+    expect(executionState({ session: { live: true, running: false }, heavy: { alive: true } }).state).toBe('executing');
+  });
+  it('a live watcher = waiting with an automatic wake', () => {
+    const r = executionState({ session: { live: true, running: false }, watchers: [{ alive: true, kind: 'review' }] });
+    expect(r).toMatchObject({ state: 'waiting', wakes: true });
+  });
+  it('idle session with nothing registered is inactive, not stalled', () => {
+    const r = executionState({ session: { live: true, running: false }, watchers: [{ alive: false, kind: 'review' }] });
+    expect(r.state).toBe('inactive'); expect(JSON.stringify(r)).not.toMatch(/stalled work|is stalled/i); expect(r.wakes).toBe(false);
+  });
+  it('no data = unknown', () => { expect(executionState({}).state).toBe('unknown'); });
+});
+
+describe('discrepancy (missed transitions)', () => {
+  const idle = { session: { live: true, running: false } };
+  it('reported executing but nothing observed running', () => { expect(discrepancy('R300', 'executing', 'claude', idle)).toMatch(/missed or the work finished/); });
+  it('waiting on review with no watcher and an idle session: nothing will wake it', () => { expect(discrepancy('R299', 'chatgpt-review', 'claude', idle)).toMatch(/nothing will wake it/); });
+  it('consistent reports and unknown observations raise nothing', () => {
+    expect(discrepancy('R1', 'executing', 'claude', { session: { running: true } })).toBeNull();
+    expect(discrepancy('R1', 'executing', 'claude', {})).toBeNull();
+    expect(discrepancy('R1', 'chatgpt-review', 'claude', { session: { live: true }, watchers: [{ alive: true, kind: 'review' }] })).toBeNull();
+  });
+  it('reported finished but work is running', () => { expect(discrepancy('R1', 'finished', 'none', { heavy: { alive: true } })).toMatch(/shows work running/); });
+});

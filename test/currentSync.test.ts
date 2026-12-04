@@ -57,7 +57,7 @@ describe('lifecycle on a git-proven advance', () => {
 describe('freshness of reported state', () => {
   it('an old reported-active record asks for observed activity and never says stalled', () => {
     const f = freshnessFlag('R300', 'executing', ago(3), NOW, 'entry');
-    expect(f.kind).toBe('stale-report');
+    expect(f.kind).toBe('age-note');
     expect(f.text).toMatch(/check observed activity/);
     expect(f.text).not.toMatch(/(is|appears|looks) stalled/i);
   });

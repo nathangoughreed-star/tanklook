@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # Operational state (2026-12-04): a push that changes only these never builds or deploys the app.
+    paths-ignore:
+      - research/chatgpt/current.json
+      - research/chatgpt/lanes.json
   workflow_dispatch:
     inputs:
       sha:

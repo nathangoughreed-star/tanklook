@@ -37,12 +37,12 @@ export function lifecycle(id, e, target, { dogfoodIds = [] } = {}) {
   return { patch: { next: 'none', action: 'none', state: 'finished', blocker: null }, flag: null };
 }
 
-/** Freshness of HAND-KEPT reported facts. An old record is NOT evidence of stalled work: the flag asks for observed activity. */
+/** AGE NOTE for HAND-KEPT reported facts (secondary: staleness is detected through discrepancies and missed transitions, see state-lib). An old record is NOT evidence of stalled work: the flag asks for observed activity. */
 export function freshnessFlag(label, state, verifiedAt, nowMs, kind = 'entry') {
   const age = verifiedAt ? (nowMs - Date.parse(verifiedAt)) / 3.6e6 : Infinity;
   const active = ['executing', 'background', 'background-job', 'dependency-blocked'].includes(state);
-  if (active && age > LIMITS.activeReportedHours) return { kind: 'stale-report', text: `${label}: reported ${state}; the record is ${age === Infinity ? 'undated' : age.toFixed(1) + ' h'} old (limit ${LIMITS.activeReportedHours} h). Reported state only: check observed activity before concluding anything (old record != stalled)` };
-  if (kind === 'entry' && state === 'dependency' && age > LIMITS.dependencyHours) return { kind: 'stale-report', text: `${label}: dependency not re-verified for ${Math.round(age)} h (limit ${LIMITS.dependencyHours} h)` };
+  if (active && age > LIMITS.activeReportedHours) return { kind: 'age-note', text: `${label}: reported ${state}; the record is ${age === Infinity ? 'undated' : age.toFixed(1) + ' h'} old (limit ${LIMITS.activeReportedHours} h). Reported state only: check observed activity before concluding anything (old record != stalled)` };
+  if (kind === 'entry' && state === 'dependency' && age > LIMITS.dependencyHours) return { kind: 'age-note', text: `${label}: dependency not re-verified for ${Math.round(age)} h (limit ${LIMITS.dependencyHours} h)` };
   return null;
 }
 
