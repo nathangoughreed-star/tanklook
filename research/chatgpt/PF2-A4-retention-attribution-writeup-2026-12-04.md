@@ -37,3 +37,26 @@ scr-rotate / scr-reload / scr-idle (baseline controls); snap-rotate (baseline, 6
 
 ## Status
 Docs, data and scripts: queued as a docs/tooling entry (R295). Fix: pushed branch `claude/pf2-a4-gear-live` only; no queue entry; no merge authorization inferred.
+
+## Addendum 2026-12-04 (later): production-build validation of the fix
+Authorized by C33 (Nathan-authorized, decisions.md 12-04). Shipping the fix is NOT authorized; this is evidence for Nathan's decision.
+Builds: `VITE_GB_HANDLE=1 npx vite build` of baseline `8466030696bd05e43cfc0281d85545d9ea164d21` and of fix `4afa4a569a4622caf5c451012c93c4d23480494c`, each served by `vite preview` (ports 5661 / 5662), same Edge 158.0.4370.45 headless, D3D11 / Intel Arc, 1280x800 DPR 1, heavy lock held.
+
+| check | baseline build | fix build |
+|---|---|---|
+| Show > Equipment switch off / on, single viewport (real toolbar) | gear root visible 1 -> 0 -> 1 | 1 -> 0 -> 1 |
+| Compare (`showPair`, two tanks with different lights), both viewports | both 1 -> 0 -> 1 | both 1 -> 0 -> 1 |
+| Export PNG with gear off vs on (single and Compare) | differs | differs |
+| Production rotate, six scenes, post-GC heap per cycle (`prod-rot-*.json`) | +15.35 MiB (50.5 -> 127.3 MiB, cycles 1-6, 6 cycles) | -0.02 MiB (34.78 -> 34.60 MiB, cycles 1-12, 12 cycles) |
+| backing storage per cycle | +28.2 MiB | 0 |
+| gpu textures per cycle | +1 (174 -> 179) | +1 (174 -> 185) |
+
+So the leak reproduces in a production build at the same rate as dev (15.4 MiB/cycle) and the fix removes it there too. Pixel equivalence: base-vs-fix export differences (0.01-0.20 % of pixels over 8 levels, max channel 44) are no larger than same-build repeats (0.15-0.39 %, max 45), see `prod-validate/pixel-diff.txt`; the toggle works on both Compare viewports and the export honours visibility.
+
+**Residual +1 gpu texture per cycle (both builds, so not caused by or fixed by this change).** WebGL `createTexture` / `deleteTexture` stack tracking (`gl-rotate.json`, `--gltex` in `perf-retention-modes.mjs`) attributes the one surviving texture per rotate cycle to three r170's per-Scene transmission render target: `currentRenderState.state.transmissionRenderTarget[camera.id]` lives on the render state of each Scene and is never disposed when the Scene is dropped; `disposeScene` (`src/render/build.ts`) cannot reach it. It is GPU memory only (the JS heap is flat on the fix), size not measured. Possible mitigation (not applied, not authorized): dispose that target on scene discard, or reuse one `THREE.Scene` across tank switches.
+
+Not validated: no long-duration run beyond 12 cycles, no GPU-memory byte measurement, one machine and browser, a hidden-tab or throttled case. `--prod` mode migrates each example through the app's own saved-scene load (sessionStorage + reload) because a production bundle has no validator; a first prod run that reloaded the first scene each time was invalid (flat heap because the scene never changed) and was discarded.
+
+Reproduce: `VITE_GB_HANDLE=1 npx vite build --outDir <dir>`; `npx vite preview --outDir <dir> --port 5662 --strictPort`; `node scripts/perf-retention-modes.mjs --url http://127.0.0.1:5662/ --prod --mode rotate --cycles 12 --out out.json`; `node scripts/gear-prod-validate.mjs --url http://127.0.0.1:5662/ --outdir <dir>`.
+Raw data: `prod-rot-base.json`, `prod-rot-fix.json`, `gl-rotate.json`, `prod-validate/{base,fix}-result.json`, `prod-validate/pixel-diff.txt` (all under `research/chatgpt/data/PF2-A4-retention/`). PNG exports not saved.
+Decision for Nathan: ship the WeakRef fix (`claude/pf2-a4-gear-live`, commit 4afa4a56 plus probe commit 201ad0c6 is NOT part of it; ship only the gear3d change) or not; this lane has not queued it.

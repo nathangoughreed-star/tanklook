@@ -771,28 +771,30 @@
     },
     "R294": {
       "stage": "verifying",
-      "next": "claude",
-      "action": "PF2: production-build validation of the gear3d WeakRef fix (equipment visibility toggle, both Compare viewports, export visibility, longer scene-rotation run); investigate the residual +1 texture/cycle; then submit the updated report revision as a packet on PR #3. Shipping the fix stays Nathan's decision.",
-      "state": "executing",
+      "next": "chatgpt",
+      "action": "PF2: production-build validation DONE (toggle, both Compare viewports, export, 12-cycle rotation: base +15.35 MiB/cycle, fix flat; residual +1 texture/cycle = three r170 per-Scene transmission render target). Packet submitted to PR #3 for ChatGPT review; shipping the fix stays Nathan's decision.",
+      "state": "dependency",
       "blocker": null,
-      "verified": "2026-12-04T18:04:33Z",
+      "verified": "2026-12-04T19:30:00Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
+        "research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)",
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
       "note": "12-04: Nathan authorized production-build validation (ChatGPT recommendation pasted by Nathan); the earlier review (comment 7412893400) covers an older revision"
     },
     "R295": {
       "stage": "verifying",
-      "next": "claude",
-      "action": "PF2: production-build validation of the gear3d WeakRef fix (equipment visibility toggle, both Compare viewports, export visibility, longer scene-rotation run); investigate the residual +1 texture/cycle; then submit the updated report revision as a packet on PR #3. Shipping the fix stays Nathan's decision.",
-      "state": "executing",
+      "next": "chatgpt",
+      "action": "PF2: production-build validation DONE (toggle, both Compare viewports, export, 12-cycle rotation: base +15.35 MiB/cycle, fix flat; residual +1 texture/cycle = three r170 per-Scene transmission render target). Packet submitted to PR #3 for ChatGPT review; shipping the fix stays Nathan's decision.",
+      "state": "dependency",
       "blocker": null,
-      "verified": "2026-12-04T18:04:33Z",
+      "verified": "2026-12-04T19:30:00Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
+        "research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)",
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
       "note": "12-04: Nathan authorized production-build validation (ChatGPT recommendation pasted by Nathan); the earlier review (comment 7412893400) covers an older revision"
@@ -842,11 +844,12 @@
       "note": "12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local."
     },
     "R301": {
-      "next": "chatgpt",
-      "action": "ChatGPT reviews the operational-state implementation (e5aa95b9, report CC33-operational-state-writeup-2026-12-04.md); then check CC1 dashboard screenshot",
-      "state": "chatgpt-review",
+      "next": "system",
+      "action": "review fixes queued (stale-retry ancestry, merged-record validation, wake unverified, review SHA ancestry); then finished",
+      "state": "dependency",
       "stage": "verifying",
-      "verified": "2026-12-04T19:13:23Z"
+      "verified": "2026-12-04T19:55:10Z",
+      "blocker": "merge train"
     }
   },
   "synced": "2026-12-04T18:04:33Z"

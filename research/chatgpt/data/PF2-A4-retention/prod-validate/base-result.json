@@ -1,0 +1,93 @@
+{
+  "time": "2026-12-04T18:49:47.157Z",
+  "base": "http://127.0.0.1:5661/",
+  "steps": {
+    "single": {
+      "start": {
+        "n": 1,
+        "visible": 1
+      },
+      "pngOn0": {
+        "sha": "5dc668227afb45d6",
+        "bytes": 249437
+      },
+      "afterOff": {
+        "n": 1,
+        "visible": 0
+      },
+      "pngOff": {
+        "sha": "ae8e754fa341fea7",
+        "bytes": 244784
+      },
+      "afterOn": {
+        "n": 1,
+        "visible": 1
+      },
+      "pngOn1": {
+        "sha": "b577cf1de89aa5d4",
+        "bytes": 249794
+      }
+    },
+    "compare": {
+      "flags": {
+        "needsBuild": false,
+        "reveal": false,
+        "buildHold": false,
+        "calls": 834,
+        "vps": [
+          true,
+          true
+        ],
+        "pairShown": true
+      },
+      "start": [
+        {
+          "n": 1,
+          "visible": 1
+        },
+        {
+          "n": 1,
+          "visible": 1
+        }
+      ],
+      "pngOn": {
+        "sha": "c861cbb11d4238f9",
+        "bytes": 175595
+      },
+      "afterOff": [
+        {
+          "n": 1,
+          "visible": 0
+        },
+        {
+          "n": 1,
+          "visible": 0
+        }
+      ],
+      "pngOff": {
+        "sha": "ff423353b5b8e4b6",
+        "bytes": 169880
+      },
+      "afterOn": [
+        {
+          "n": 1,
+          "visible": 1
+        },
+        {
+          "n": 1,
+          "visible": 1
+        }
+      ],
+      "pngOn2": {
+        "sha": "688319ad7929d846",
+        "bytes": 175442
+      },
+      "backToSingle": {
+        "n": 1,
+        "visible": 1
+      }
+    }
+  },
+  "ok": true,
+  "complete": true
+}
