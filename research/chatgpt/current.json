@@ -804,6 +804,34 @@
     "2678fe8e on origin/main and in live build f2035c71"
    ],
    "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+  },
+  "R294": {
+   "stage": "verifying",
+   "next": "chatgpt",
+   "action": "Review the A4 attribution packet on PR #3; advise whether to ship the gear3d WeakRef fix (branch claude/pf2-a4-gear-live, not queued).",
+   "state": "chatgpt-review",
+   "blocker": null,
+   "verified": "2026-12-04T18:30:00Z",
+   "evidence": [
+    "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
+    "research/chatgpt/data/PF2-A4-retention/",
+    "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
+   ],
+   "note": "owner found: gear3d live list keeps replaced scenes; heap slope 15.4 -> 0.01 MiB/cycle on the experimental branch; residual +1 texture/cycle"
+  },
+  "R295": {
+   "stage": "verifying",
+   "next": "chatgpt",
+   "action": "Review the A4 attribution packet on PR #3; advise whether to ship the gear3d WeakRef fix (branch claude/pf2-a4-gear-live, not queued).",
+   "state": "chatgpt-review",
+   "blocker": null,
+   "verified": "2026-12-04T18:30:00Z",
+   "evidence": [
+    "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
+    "research/chatgpt/data/PF2-A4-retention/",
+    "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
+   ],
+   "note": "owner found: gear3d live list keeps replaced scenes; heap slope 15.4 -> 0.01 MiB/cycle on the experimental branch; residual +1 texture/cycle"
   }
  }
 }

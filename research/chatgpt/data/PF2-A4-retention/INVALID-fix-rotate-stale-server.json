@@ -1,0 +1,246 @@
+{
+  "time": "2026-12-04T13:08:13.459Z",
+  "mode": "rotate",
+  "cycles": 6,
+  "prod": false,
+  "keepHistory": false,
+  "idleMs": 25000,
+  "base": "http://127.0.0.1:5651/",
+  "scenes": [
+    "planted",
+    "iwagumi",
+    "ss2-blackwater",
+    "reef",
+    "ss2-clownnano",
+    "betta-bowl"
+  ],
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "records": [
+    {
+      "cycle": 0,
+      "tSec": 1,
+      "heapMiB": 29.35,
+      "backingMiB": 180.61,
+      "dom": {
+        "documents": 1,
+        "nodes": 438,
+        "jsEventListeners": 90
+      },
+      "gpuGeometries": 419,
+      "gpuTextures": 78,
+      "programs": 59,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 961,
+        "Material": 544,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 91,
+        "Image": 1,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 623,
+        "Set": 104,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 1,
+      "tSec": 36,
+      "heapMiB": 52.83,
+      "backingMiB": 479.81,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 174,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 4253,
+        "Material": 2237,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 809,
+        "Set": 122,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 2,
+      "tSec": 55,
+      "heapMiB": 68.19,
+      "backingMiB": 508,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 175,
+      "programs": 71,
+      "drawCalls": 807,
+      "triangles": 3471513,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 7545,
+        "Material": 3809,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 898,
+        "Set": 122,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 3,
+      "tSec": 77,
+      "heapMiB": 83.58,
+      "backingMiB": 536.18,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 176,
+      "programs": 72,
+      "drawCalls": 835,
+      "triangles": 3483833,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 10837,
+        "Material": 5381,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 1043,
+        "Set": 122,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 4,
+      "tSec": 101,
+      "heapMiB": 98.81,
+      "backingMiB": 564.37,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 177,
+      "programs": 71,
+      "drawCalls": 807,
+      "triangles": 3471513,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 14129,
+        "Material": 6953,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 1132,
+        "Set": 122,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 5,
+      "tSec": 126,
+      "heapMiB": 114.38,
+      "backingMiB": 592.56,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 178,
+      "programs": 72,
+      "drawCalls": 835,
+      "triangles": 3483833,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 17421,
+        "Material": 8525,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 1277,
+        "Set": 122,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 6,
+      "tSec": 155,
+      "heapMiB": 129.85,
+      "backingMiB": 620.75,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 179,
+      "programs": 72,
+      "drawCalls": 835,
+      "triangles": 3483833,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 20713,
+        "Material": 10097,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 1394,
+        "Set": 122,
+        "Promise": "err"
+      }
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "complete": true
+}

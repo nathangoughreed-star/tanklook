@@ -1,0 +1,91 @@
+{
+ "old": "rotate-c2.heapsnapshot",
+ "new": "rotate-c6.heapsnapshot",
+ "cls": "Scene",
+ "freshCount": 1,
+ "topGrowers": [
+  {
+   "k": "native:DOMRectReadOnly",
+   "d": 296,
+   "n1": 148,
+   "n2": 444,
+   "dBytes": 16576
+  },
+  {
+   "k": "native:LayoutShiftAttribution",
+   "d": 148,
+   "n1": 74,
+   "n2": 222,
+   "dBytes": 5920
+  },
+  {
+   "k": "native:PerformanceLongAnimationFrameTiming",
+   "d": 99,
+   "n1": 62,
+   "n2": 161,
+   "dBytes": 17424
+  },
+  {
+   "k": "native:PerformanceScriptTiming",
+   "d": 62,
+   "n1": 58,
+   "n2": 120,
+   "dBytes": 7440
+  },
+  {
+   "k": "native:blink::ScriptTimingInfo",
+   "d": 62,
+   "n1": 58,
+   "n2": 120,
+   "dBytes": 8432
+  },
+  {
+   "k": "native:blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::PerformanceScriptTiming, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>",
+   "d": 57,
+   "n1": 53,
+   "n2": 110,
+   "dBytes": 1368
+  },
+  {
+   "k": "native:PerformanceLongTaskTiming",
+   "d": 54,
+   "n1": 33,
+   "n2": 87,
+   "dBytes": 5616
+  },
+  {
+   "k": "native:blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::TaskAttributionTiming, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>",
+   "d": 54,
+   "n1": 33,
+   "n2": 87,
+   "dBytes": 1296
+  },
+  {
+   "k": "native:TaskAttributionTiming",
+   "d": 54,
+   "n1": 33,
+   "n2": 87,
+   "dBytes": 6480
+  },
+  {
+   "k": "native:LayoutShift",
+   "d": 44,
+   "n1": 22,
+   "n2": 66,
+   "dBytes": 6688
+  },
+  {
+   "k": "native:PerformanceMark",
+   "d": 30,
+   "n1": 43,
+   "n2": 73,
+   "dBytes": 4016
+  }
+ ],
+ "chains": [
+  [
+   "Object.scene <- Array.[element] <- Viewer.vps <- Object.viewer <- Window [JSGlobalObject] / http://127.0.0.__gb <- system / NativeContext / http://127.0.0..global_object <- (Global handles).173 / blink::ScriptStateProtectingContext::context_ <- (GC roots).[element] <- .[element]",
+   1
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+Predeclared (before the fix run), A4 experimental fix: gear3d.ts `live` -> WeakRef list.
+Metric: rotate mode, 6 cycles, post-GC heap slope over cycles 2..6 (MiB/cycle) and Object3D growth per cycle; same script/commit base, same machine, lowprio lock.
+Baseline (clean main): heap ~15.4 MiB/cycle, Object3D +3292/cycle, Material +1572/cycle.
+Success: heap slope <= 3 MiB/cycle (>=80 % lower) AND Object3D growth/cycle <= 330 (>=90 % lower); reference-return gpu geometries/textures/programs and drawCalls/triangles unchanged vs baseline.
+Partial: 50-80 % lower -> report residual retainer (re-run heapsnap-diff), keep branch, no claim of fix.
+Stop/hold: <50 % lower, any change in draw calls/triangles, gear3d tests fail, or gear show/hide no longer applies to live meshes.
+No merge/queue; experimental branch only.

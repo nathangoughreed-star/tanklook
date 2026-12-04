@@ -1,0 +1,322 @@
+{
+ "old": "rotate-c2.heapsnapshot",
+ "new": "rotate-c6.heapsnapshot",
+ "cls": "Scene",
+ "freshCount": 24,
+ "topGrowers": [
+  {
+   "k": "object:Array",
+   "d": 320912,
+   "n1": 241063,
+   "n2": 561975,
+   "dBytes": 5134592
+  },
+  {
+   "k": "array:(object elements)",
+   "d": 260236,
+   "n1": 188048,
+   "n2": 448284,
+   "dBytes": 36395544
+  },
+  {
+   "k": "object:Object",
+   "d": 80276,
+   "n1": 110562,
+   "n2": 190838,
+   "dBytes": 2502048
+  },
+  {
+   "k": "object:Vector3",
+   "d": 54260,
+   "n1": 33930,
+   "n2": 88190,
+   "dBytes": 1302240
+  },
+  {
+   "k": "object:Matrix4",
+   "d": 39556,
+   "n1": 22603,
+   "n2": 62159,
+   "dBytes": 632896
+  },
+  {
+   "k": "native:system / PropertyArray",
+   "d": 22028,
+   "n1": 20559,
+   "n2": 42587,
+   "dBytes": 485584
+  },
+  {
+   "k": "object:Euler",
+   "d": 19288,
+   "n1": 11158,
+   "n2": 30446,
+   "dBytes": 694368
+  },
+  {
+   "k": "native:system / JSArrayBufferData",
+   "d": 16348,
+   "n1": 19663,
+   "n2": 36011,
+   "dBytes": 118229688
+  },
+  {
+   "k": "native:ArrayBuffer",
+   "d": 14340,
+   "n1": 12411,
+   "n2": 26751,
+   "dBytes": 1548720
+  },
+  {
+   "k": "object:Matrix3",
+   "d": 13220,
+   "n1": 10732,
+   "n2": 23952,
+   "dBytes": 211520
+  },
+  {
+   "k": "object:Layers",
+   "d": 13216,
+   "n1": 7535,
+   "n2": 20751,
+   "dBytes": 211456
+  },
+  {
+   "k": "closure:onRotationChange",
+   "d": 13168,
+   "n1": 7502,
+   "n2": 20670,
+   "dBytes": 421376
+  },
+  {
+   "k": "object:system / Context / scope @153397",
+   "d": 13168,
+   "n1": 7502,
+   "n2": 20670,
+   "dBytes": 316032
+  },
+  {
+   "k": "object:Quaternion",
+   "d": 13168,
+   "n1": 7510,
+   "n2": 20678,
+   "dBytes": 474048
+  },
+  {
+   "k": "closure:onQuaternionChange",
+   "d": 13168,
+   "n1": 7502,
+   "n2": 20670,
+   "dBytes": 421376
+  },
+  {
+   "k": "object:Color",
+   "d": 12516,
+   "n1": 8578,
+   "n2": 21094,
+   "dBytes": 350448
+  },
+  {
+   "k": "native:Float32Array",
+   "d": 12020,
+   "n1": 10578,
+   "n2": 22598,
+   "dBytes": 1394320
+  },
+  {
+   "k": "object:Mesh",
+   "d": 10936,
+   "n1": 6220,
+   "n2": 17156,
+   "dBytes": 1443552
+  },
+  {
+   "k": "closure:",
+   "d": 10388,
+   "n1": 8346,
+   "n2": 18734,
+   "dBytes": 294512
+  },
+  {
+   "k": "object:Float32BufferAttribute",
+   "d": 9196,
+   "n1": 6086,
+   "n2": 15282,
+   "dBytes": 478192
+  },
+  {
+   "k": "object:MeshBasicMaterial",
+   "d": 6068,
+   "n1": 3622,
+   "n2": 9690,
+   "dBytes": 1674768
+  },
+  {
+   "k": "array:(object properties)",
+   "d": 3732,
+   "n1": 3448,
+   "n2": 7180,
+   "dBytes": 854016
+  },
+  {
+   "k": "object:system / Context / scope @400533",
+   "d": 3504,
+   "n1": 2078,
+   "n2": 5582,
+   "dBytes": 70080
+  },
+  {
+   "k": "object:system / Context / scope @430499",
+   "d": 3504,
+   "n1": 2078,
+   "n2": 5582,
+   "dBytes": 70080
+  },
+  {
+   "k": "object:InstancedBufferAttribute",
+   "d": 3500,
+   "n1": 1981,
+   "n2": 5481,
+   "dBytes": 210000
+  },
+  {
+   "k": "object:Sphere",
+   "d": 3452,
+   "n1": 3025,
+   "n2": 6477,
+   "dBytes": 82848
+  },
+  {
+   "k": "object:Uint16BufferAttribute",
+   "d": 2804,
+   "n1": 2191,
+   "n2": 4995,
+   "dBytes": 145808
+  },
+  {
+   "k": "native:Uint16Array",
+   "d": 2316,
+   "n1": 1819,
+   "n2": 4135,
+   "dBytes": 268656
+  },
+  {
+   "k": "object:BufferGeometry",
+   "d": 2040,
+   "n1": 2395,
+   "n2": 4435,
+   "dBytes": 92160
+  },
+  {
+   "k": "object:ArrayBuffer",
+   "d": 2012,
+   "n1": 7255,
+   "n2": 9267,
+   "dBytes": 104624
+  },
+  {
+   "k": "object:Float32Array",
+   "d": 1524,
+   "n1": 6855,
+   "n2": 8379,
+   "dBytes": 91440
+  },
+  {
+   "k": "object:BufferAttribute",
+   "d": 1356,
+   "n1": 4786,
+   "n2": 6142,
+   "dBytes": 70512
+  },
+  {
+   "k": "object:Group",
+   "d": 1276,
+   "n1": 736,
+   "n2": 2012,
+   "dBytes": 158224
+  },
+  {
+   "k": "object:PlaneGeometry",
+   "d": 1224,
+   "n1": 714,
+   "n2": 1938,
+   "dBytes": 93024
+  },
+  {
+   "k": "object:Box3",
+   "d": 1120,
+   "n1": 1524,
+   "n2": 2644,
+   "dBytes": 26880
+  },
+  {
+   "k": "closure:get",
+   "d": 964,
+   "n1": 559,
+   "n2": 1523,
+   "dBytes": 27200
+  },
+  {
+   "k": "native:system / AccessorPair",
+   "d": 916,
+   "n1": 2197,
+   "n2": 3113,
+   "dBytes": 10992
+  },
+  {
+   "k": "closure:set",
+   "d": 916,
+   "n1": 551,
+   "n2": 1467,
+   "dBytes": 25664
+  },
+  {
+   "k": "object:system / Context / scope @157849",
+   "d": 912,
+   "n1": 510,
+   "n2": 1422,
+   "dBytes": 32832
+  },
+  {
+   "k": "closure:shown",
+   "d": 912,
+   "n1": 512,
+   "n2": 1424,
+   "dBytes": 25536
+  }
+ ],
+ "chains": [
+  [
+   "Mesh.parent <- Object.object <- Array.[element] <- Object.opaque <- Array.[element] <- .17 / part of key (Scene @3901849) -> value (Array @4692599) pair in WeakMap (table @6843075) <- WeakMap.table <- system / ContextCell.[hidden] <- system / Context / scope @1456593.lists <- get.context <- Object.get <- WebGLRenderer.renderLists <- Viewer.renderer <- Object.viewer",
+   1
+  ],
+  [
+   "InstancedMesh.parent <- Object.object <- Array.[element] <- Object.opaque <- Array.[element] <- .31 / part of key (Scene @3913699) -> value (Array @6843093) pair in WeakMap (table @6843075) <- WeakMap.table <- system / ContextCell.[hidden] <- system / Context / scope @1456593.lists <- get.context <- Object.get <- WebGLRenderer.renderLists <- Viewer.renderer <- Object.viewer",
+   1
+  ],
+  [
+   "InstancedMesh.parent <- Object.object <- Array.[element] <- Object.opaque <- Array.[element] <- .40 / part of key (Scene @3933851) -> value (Array @4467831) pair in WeakMap (table @6843075) <- WeakMap.table <- system / ContextCell.[hidden] <- system / Context / scope @1456593.lists <- get.context <- Object.get <- WebGLRenderer.renderLists <- Viewer.renderer <- Object.viewer",
+   1
+  ],
+  [
+   "Mesh.parent <- Object.object <- Array.[element] <- Object.opaque <- Array.[element] <- .49 / part of key (Scene @4069817) -> value (Array @6056493) pair in WeakMap (table @6843075) <- WeakMap.table <- system / ContextCell.[hidden] <- system / Context / scope @1456593.lists <- get.context <- Object.get <- WebGLRenderer.renderLists <- Viewer.renderer <- Object.viewer",
+   1
+  ],
+  [
+   "Mesh.parent <- Object.object <- Array.[element] <- Object.opaque <- Array.[element] <- .39 / part of key (Scene @4134375) -> value (Array @6843097) pair in WeakMap (table @6843075) <- WeakMap.table <- system / ContextCell.[hidden] <- system / Context / scope @1456593.lists <- get.context <- Object.get <- WebGLRenderer.renderLists <- Viewer.renderer <- Object.viewer",
+   1
+  ],
+  [
+   "InstancedMesh.parent <- Object.object <- Array.[element] <- Object.opaque <- Array.[element] <- .2 / part of key (Scene @4195429) -> value (Array @5287283) pair in WeakMap (table @6843075) <- WeakMap.table <- system / ContextCell.[hidden] <- system / Context / scope @1456593.lists <- get.context <- Object.get <- WebGLRenderer.renderLists <- Viewer.renderer <- Object.viewer",
+   1
+  ],
+  [
+   "Mesh.parent <- Object.object <- Array.[element] <- Object.opaque <- Array.[element] <- .47 / part of key (Scene @4270359) -> value (Array @5707403) pair in WeakMap (table @6843075) <- WeakMap.table <- system / ContextCell.[hidden] <- system / Context / scope @1456593.lists <- get.context <- Object.get <- WebGLRenderer.renderLists <- Viewer.renderer <- Object.viewer",
+   1
+  ],
+  [
+   "InstancedMesh.parent <- Object.object <- Array.[element] <- Object.opaque <- Array.[element] <- .37 / part of key (Scene @4287313) -> value (Array @6247199) pair in WeakMap (table @6843075) <- WeakMap.table <- system / ContextCell.[hidden] <- system / Context / scope @1456593.lists <- get.context <- Object.get <- WebGLRenderer.renderLists <- Viewer.renderer <- Object.viewer",
+   1
+  ]
+ ]
+}
