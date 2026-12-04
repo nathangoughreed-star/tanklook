@@ -20,7 +20,7 @@ import { join, extname } from 'node:path';
 
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; }, flag = k => argv.includes('--' + k);
 const PLAN = JSON.parse(readFileSync(opt('plan'), 'utf8')), OUT = opt('dir', 'research/perf/po1-runs'), REPS = +opt('reps', 3), ORDER = opt('order', 'ABBA');
-const DUR = +opt('dur', 10), WARM = +opt('warm', 6), BUSY = +opt('busy', 0), GPU = flag('gpu'), SEED = +opt('seed', 12345), CORES = opt('cores', '');
+const DUR = +opt('dur', 10), WARM = +opt('warm', 6), BUSY = +opt('busy', 0), GPU = flag('gpu'), SEED = +opt('seed', 12345), CORES = opt('cores', '4,6,8,10').split(',').map(Number), PIN = flag('pin'), BUSYLOAD = +opt('busy', 0);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const ps = script => { try { return execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', script], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return ''; } };
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.woff2': 'font/woff2', '.wasm': 'application/wasm' };
@@ -77,7 +77,10 @@ async function run(cfg, runIdx, tag) {
     if (BUSY) await sleep(2000);
     const before = await cpuBusy(800), W = cfg.w ?? 1050, H = cfg.h ?? 850, DPR = cfg.dpr ?? 1, base = serve(cfg.dist), t0 = Date.now();
     const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-vsync', '--disable-frame-rate-limit', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
-    proc = spawn(exe, args, { stdio: 'ignore', windowsHide: true });
+    if (PIN) { // same method as perf-harness.mjs: cmd start /affinity MASK /HIGH, so the browser and all its children inherit the mask
+      const mask = CORES.reduce((m, c) => m | (1n << BigInt(c)), 0n).toString(16), q = x => (/[ ()]/.test(x) ? `"${x}"` : x);
+      proc = spawn('cmd.exe', ['/d', '/s', '/c', `"start "" /affinity ${mask} /HIGH /B ${q(exe)} ${args.map(q).join(' ')}"`], { windowsVerbatimArguments: true, stdio: 'ignore', windowsHide: true });
+    } else proc = spawn(exe, args, { stdio: 'ignore', windowsHide: true });
     const portFile = join(profile, 'DevToolsActivePort'); for (let i = 0; i < 300 && !existsSync(portFile); i++) await sleep(100);
     const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
     ws = new WebSocket(`ws://127.0.0.1:${port}${path}`); await new Promise((a, b) => { ws.onopen = a; ws.onerror = b; });
@@ -101,15 +104,17 @@ async function run(cfg, runIdx, tag) {
       await sleep(2000);
       if (await ev('(__gb.viewer.draw(), __gb.viewer.renderer.info.render.calls > 100)')) break;
     }
+    if (PIN) ps(`Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${profile}*' } | ForEach-Object { try { (Get-Process -Id $_.ProcessId).PriorityClass = 'High' } catch {} }`);
+    const pinInfo = PIN ? JSON.parse(ps(`$p = Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${profile}*' } | ForEach-Object { $q = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue; if ($q) { [pscustomobject]@{ id = $_.ProcessId; affinity = [string]$q.ProcessorAffinity.ToInt64(); priority = [string]$q.PriorityClass } } }; ConvertTo-Json -InputObject @($p) -Compress`) || '[]') : null;
     if (cfg.pre) await ev(cfg.pre);
     const hw = await ev('(() => { const g = __gb.viewer.renderer.getContext(), d = g.getExtension("WEBGL_debug_renderer_info"); return { renderer: d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : "?", timerQuery: !!g.getExtension("EXT_disjoint_timer_query_webgl2") }; })()');
     const r = await ev(PAGE(cfg.mode ?? 'orbit', DUR, WARM, GPU, cfg.adaptive !== false));
     const after = await cpuBusy(500);
-    return { tag, runIdx, cfg, at: new Date().toISOString(), seconds: +((Date.now() - t0) / 1000).toFixed(1), cpuBusyBeforePct: before, cpuBusyAfterPct: after, hardware: hw, canvas: r.canvas, fish: r.fish, govScale: r.govScale, adaptive: r.adaptive, stats: stats(r, cfg.mode), raw: r };
+    return { tag, runIdx, cfg, at: new Date().toISOString(), seconds: +((Date.now() - t0) / 1000).toFixed(1), cpuBusyBeforePct: before, cpuBusyAfterPct: after, hardware: hw, pinned: PIN ? { cores: CORES, procs: pinInfo } : null, canvas: r.canvas, fish: r.fish, govScale: r.govScale, adaptive: r.adaptive, stats: stats(r, cfg.mode), raw: r };
   } finally {
     try { ws?.send(JSON.stringify({ id: 999999, method: 'Browser.close' })); await sleep(500); ws?.close(); } catch { /* gone */ }
     for (const l of loads) try { l.kill(); } catch { /* gone */ }
-    try { if (proc?.pid) execFileSync('taskkill', ['/F', '/T', '/PID', String(proc.pid)], { stdio: 'ignore' }); } catch { /* gone */ }
+    try { if (proc?.pid && !PIN) execFileSync('taskkill', ['/F', '/T', '/PID', String(proc.pid)], { stdio: 'ignore' }); } catch { /* gone */ }
     sweep(profile); await sleep(800); try { rmSync(profile, { recursive: true, force: true }); } catch { /* busy */ }
   }
 }
