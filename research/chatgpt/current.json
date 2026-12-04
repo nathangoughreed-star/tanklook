@@ -223,7 +223,11 @@
     "e97c5343 commit msg: Nathan 11-16 \"R7 keep Habitat\"",
     "requests.md 2026-11-30: stays waiting"
    ],
-   "note": "conflicting record: 11-16 answer says keep Habitat; 11-30 sweep still lists it waiting. Recommendation: close as \"keep Habitat check\" if Nathan agrees"
+   "note": "conflicting record: 11-16 answer says keep Habitat; 11-30 sweep still lists it waiting. Recommendation: close as \"keep Habitat check\" if Nathan agrees",
+   "question": "What should the Habitat check tile be called: keep \"Habitat check\", or switch to Animal wellbeing or Welfare?",
+   "recommendation": "Keep \"Habitat check\" and close the request.",
+   "reason": "Nathan 11-16 \"R7 keep Habitat\" (e97c5343); the 11-30 sweep still lists it waiting.",
+   "tier": 1
   },
   "R9": {
    "stage": "verifying",
@@ -239,7 +243,11 @@
     "e97c5343 commit msg: \"R9 fine\" 11-16",
     "requests.md 2026-11-30: stays waiting"
    ],
-   "note": "test scenes fine; same 11-16 vs 11-30 conflict as R7"
+   "note": "test scenes fine; same 11-16 vs 11-30 conflict as R7",
+   "question": "Can you send the scene JSON of the tank with the round-rock substrate bug, or is it fine now?",
+   "recommendation": "Close it as fine unless the bug reappears; send the scene only if it does.",
+   "reason": "Test scenes pass (1bfbc99f, fc1412f4); Nathan 11-16 \"R9 fine\" vs 11-30 \"stays waiting\".",
+   "tier": 1
   },
   "R166": {
    "stage": "proposed",
@@ -252,7 +260,11 @@
    "evidence": [
     "research/competitors/dogfood-sheet.md",
     "requests.md: sheet ready; waiting on Nathan"
-   ]
+   ],
+   "question": "Will you fill in the competitor dogfood sheet (what you like vs find lackluster)?",
+   "recommendation": "Fill it in when you next dogfood a competitor; nothing is blocked on it.",
+   "reason": "Sheet ready at research/competitors/dogfood-sheet.md; requests.md R166.",
+   "tier": 1
   },
   "R229": {
    "stage": "merged",
@@ -267,7 +279,11 @@
     "3bb70ab1 on origin/main and in live build f2035c71",
     "research/light/lm1-check.md",
     "requests.md 2026-11-30 sweep"
-   ]
+   ],
+   "question": "The light model reads low against anecdotal data (median -38%, in-water -9%). Which evidence should tune it: Gensou or Seneye measurements?",
+   "recommendation": "Use Seneye in-water readings as the primary evidence and keep Gensou as a cross-check.",
+   "reason": "LM1 report research/light/lm1-check.md (72aacfba); tuning is approved and waits on this choice.",
+   "tier": 1
   },
   "R281": {
    "stage": "proposed",
@@ -281,7 +297,11 @@
     "45b42b14 (phase 1: command boundary) on origin/main",
     "requests.md: NOT approved, spends money"
    ],
-   "note": "nothing approved waits on it; phase 2 is backlog until he decides"
+   "note": "nothing approved waits on it; phase 2 is backlog until he decides",
+   "question": "For AI assistant phase 2: which provider and monthly spend cap, and local-only or hosted?",
+   "recommendation": "Leave it unapproved for now; if you proceed, start local-only with a low hard monthly cap.",
+   "reason": "Spends money and is hard to reverse; phase 1 command boundary is on main (45b42b14); requests.md R281 says NOT approved.",
+   "tier": 3
   },
   "R287": {
    "stage": "merged",
@@ -296,7 +316,11 @@
     "requests.md 12-03",
     "research/decisions.md (2e7b145b)"
    ],
-   "note": "no new benchmark campaign unless Nathan asks"
+   "note": "no new benchmark campaign unless Nathan asks",
+   "question": "Keep or revert lazy build-B anatomy loading, which merged without a demonstrated benefit?",
+   "recommendation": "Keep it (low risk, no regression found) and run no new benchmark campaign unless you ask.",
+   "reason": "Merged 54554976; ChatGPT gh#3 found the benchmark hook defect, so the evidence is inconclusive, not negative.",
+   "tier": 1
   },
   "R288": {
    "stage": "closed",
