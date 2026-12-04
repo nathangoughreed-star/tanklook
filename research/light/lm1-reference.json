@@ -26,7 +26,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-chi60-18",
@@ -53,7 +54,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 18
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-chi60-24",
@@ -80,7 +82,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 24
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-bw60-12",
@@ -107,7 +110,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-bw60-18",
@@ -134,7 +138,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 18
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-bw60-24",
@@ -161,7 +166,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 24
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-ts900e-12",
@@ -188,7 +194,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-ts900e-18",
@@ -215,7 +222,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 18
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-ts900sa-12",
@@ -242,7 +250,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-ts900sa-18",
@@ -269,7 +278,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 18
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-ts90b-12",
@@ -296,7 +306,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-sky16-12",
@@ -323,7 +334,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-at-depth",
     "atDepthIn": 12
-   }
+   },
+   "tier": "primary-seneye-water"
   },
   {
    "id": "apd-hl3040-12",
@@ -350,7 +362,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-at-depth",
     "atDepthIn": 12
-   }
+   },
+   "tier": "primary-seneye-water"
   },
   {
    "id": "apd-classic11-12",
@@ -377,7 +390,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-at-depth",
     "atDepthIn": 12
-   }
+   },
+   "tier": "primary-seneye-water"
   },
   {
    "id": "apd-bright18-12",
@@ -404,7 +418,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-at-depth",
     "atDepthIn": 12
-   }
+   },
+   "tier": "primary-seneye-water"
   },
   {
    "id": "apd-chi30-12",
@@ -431,7 +446,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-at-depth",
     "atDepthIn": 12
-   }
+   },
+   "tier": "primary-seneye-water"
   },
   {
    "id": "apd-fugeray5-12",
@@ -458,7 +474,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apd-aqueon12-12",
@@ -485,7 +502,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "por-sky30",
@@ -512,7 +530,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "por-stingray",
@@ -539,7 +558,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "por-satpro",
@@ -566,7 +586,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "jbl68-3.9",
@@ -593,7 +614,8 @@
     "heightAboveWaterIn": 1.8,
     "measure": "center-at-depth",
     "atDepthIn": 3.9
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "jbl68-7.9",
@@ -620,7 +642,8 @@
     "heightAboveWaterIn": 1.8,
     "measure": "center-at-depth",
     "atDepthIn": 7.9
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "jbl68-15.7",
@@ -647,7 +670,8 @@
     "heightAboveWaterIn": 1.8,
     "measure": "center-at-depth",
     "atDepthIn": 15.7
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "jbl68-23.6",
@@ -674,7 +698,8 @@
     "heightAboveWaterIn": 1.8,
     "measure": "center-at-depth",
     "atDepthIn": 23.6
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "fluval22-3.15",
@@ -702,7 +727,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 3.15
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "fluval22-5.9",
@@ -730,7 +756,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 5.9
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "fluval22-11.8",
@@ -758,7 +785,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 11.8
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "fluval32-3.15",
@@ -786,7 +814,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 3.15
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "fluval32-5.9",
@@ -814,7 +843,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 5.9
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "fluval32-11.8",
@@ -842,7 +872,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 11.8
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "fluval46-3.15",
@@ -870,7 +901,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 3.15
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "fluval46-5.9",
@@ -898,7 +930,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 5.9
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "fluval46-11.8",
@@ -926,7 +959,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 11.8
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "fluval46-w18",
@@ -952,7 +986,8 @@
     "waterDepthIn": 18,
     "heightAboveWaterIn": 2,
     "measure": "center"
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "fluval46-w24",
@@ -978,7 +1013,8 @@
     "waterDepthIn": 24,
     "heightAboveWaterIn": 2,
     "measure": "center"
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "gen-vivid2-45",
@@ -1004,7 +1040,8 @@
     "waterDepthIn": 11.8,
     "heightAboveWaterIn": 3,
     "measure": "center"
-   }
+   },
+   "tier": "crosscheck-gensou"
   },
   {
    "id": "gen-wrgb2-60",
@@ -1031,7 +1068,8 @@
     "waterDepthIn": 14.2,
     "heightAboveWaterIn": 3,
     "measure": "center"
-   }
+   },
+   "tier": "crosscheck-gensou"
   },
   {
    "id": "finnex-hlc-5",
@@ -1058,7 +1096,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-at-depth",
     "atDepthIn": 5
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "finnex-hlc-9.5",
@@ -1085,7 +1124,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-at-depth",
     "atDepthIn": 9.5
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "t5-2x54-30",
@@ -1112,7 +1152,8 @@
     "waterDepthIn": 20,
     "heightAboveWaterIn": 10,
     "measure": "center"
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "t5-1x54-24",
@@ -1139,7 +1180,8 @@
     "waterDepthIn": 22,
     "heightAboveWaterIn": 2,
     "measure": "center"
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "t5-2x55-20",
@@ -1166,7 +1208,8 @@
     "waterDepthIn": 12,
     "heightAboveWaterIn": 8,
     "measure": "center"
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "t5-2x35-25",
@@ -1193,7 +1236,8 @@
     "waterDepthIn": 25,
     "heightAboveWaterIn": 3,
     "measure": "center"
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "apogee-fluval59-gravel",
@@ -1220,7 +1264,8 @@
     "heightAboveWaterIn": 2,
     "measure": "center",
     "lid": "glass"
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "apogee-fluval59-15in",
@@ -1248,7 +1293,8 @@
     "measure": "center-at-depth",
     "atDepthIn": 13,
     "lid": "glass"
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "aco-fluval59-75gal",
@@ -1275,7 +1321,8 @@
     "heightAboveWaterIn": 2,
     "measure": "center",
     "lid": "glass"
-   }
+   },
+   "tier": "other-water-meter"
   },
   {
    "id": "asg-hygger36-12",
@@ -1302,7 +1349,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "asg-hygger36-18",
@@ -1329,7 +1377,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 18
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "asg-vivio-12",
@@ -1356,7 +1405,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "asg-chi90pro-12",
@@ -1383,7 +1433,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "asg-chi90pro-18",
@@ -1410,7 +1461,8 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 18
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
   },
   {
    "id": "asg-fluval59-12",
@@ -1437,7 +1489,443 @@
     "heightAboveWaterIn": 1,
     "measure": "center-in-air",
     "atDepthIn": 12
-   }
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-sky16-6",
+   "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 165,
+   "parHigh": 165,
+   "compare": 165,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/92shKZhhf/NICREW-SkyLED"
+   ],
+   "notes": "extra depth of the same page (apd-sky16-12); centre reading 165 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 16,
+    "tankIn": [
+     16.666666666666668,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-sky16-9",
+   "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 106,
+   "parHigh": 106,
+   "compare": 106,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/92shKZhhf/NICREW-SkyLED"
+   ],
+   "notes": "extra depth of the same page (apd-sky16-12); centre reading 106 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 16,
+    "tankIn": [
+     16.666666666666668,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-sky16-15",
+   "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 58,
+   "parHigh": 58,
+   "compare": 58,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/92shKZhhf/NICREW-SkyLED"
+   ],
+   "notes": "extra depth of the same page (apd-sky16-12); centre reading 58 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 16,
+    "tankIn": [
+     16.666666666666668,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-hl3040-6",
+   "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 215,
+   "parHigh": 215,
+   "compare": 215,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/nNHCguTrC/NICREW-HL-3040"
+   ],
+   "notes": "extra depth of the same page (apd-hl3040-12); centre reading 215 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     15.555555555555555,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-hl3040-9",
+   "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 109,
+   "parHigh": 109,
+   "compare": 109,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/nNHCguTrC/NICREW-HL-3040"
+   ],
+   "notes": "extra depth of the same page (apd-hl3040-12); centre reading 109 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     15.555555555555555,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-hl3040-15",
+   "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 60,
+   "parHigh": 60,
+   "compare": 60,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/nNHCguTrC/NICREW-HL-3040"
+   ],
+   "notes": "extra depth of the same page (apd-hl3040-12); centre reading 60 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     15.555555555555555,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-classic11-6",
+   "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 170,
+   "parHigh": 170,
+   "compare": 170,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/7w6HETML0/NICREW-ClassicLED"
+   ],
+   "notes": "extra depth of the same page (apd-classic11-12); centre reading 170 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 11,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-classic11-9",
+   "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 115,
+   "parHigh": 115,
+   "compare": 115,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/7w6HETML0/NICREW-ClassicLED"
+   ],
+   "notes": "extra depth of the same page (apd-classic11-12); centre reading 115 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 11,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-classic11-15",
+   "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 63,
+   "parHigh": 63,
+   "compare": 63,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/7w6HETML0/NICREW-ClassicLED"
+   ],
+   "notes": "extra depth of the same page (apd-classic11-12); centre reading 63 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 11,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-bright18-6",
+   "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 298,
+   "parHigh": 298,
+   "compare": 298,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/DKj_uS8T-/NICREW-BrightLED-ADE-400C"
+   ],
+   "notes": "extra depth of the same page (apd-bright18-12); centre reading 298 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-bright18-9",
+   "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 204,
+   "parHigh": 204,
+   "compare": 204,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/DKj_uS8T-/NICREW-BrightLED-ADE-400C"
+   ],
+   "notes": "extra depth of the same page (apd-bright18-12); centre reading 204 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-bright18-15",
+   "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 114,
+   "parHigh": 114,
+   "compare": 114,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/DKj_uS8T-/NICREW-BrightLED-ADE-400C"
+   ],
+   "notes": "extra depth of the same page (apd-bright18-12); centre reading 114 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-chi30-6",
+   "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 335,
+   "parHigh": 335,
+   "compare": 335,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/NIkBpM8yy/Chihiros-RGB-30"
+   ],
+   "notes": "extra depth of the same page (apd-chi30-12); centre reading 335 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 25,
+    "tankIn": [
+     11.11111111111111,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-chi30-9",
+   "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 191,
+   "parHigh": 191,
+   "compare": 191,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/NIkBpM8yy/Chihiros-RGB-30"
+   ],
+   "notes": "extra depth of the same page (apd-chi30-12); centre reading 191 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 25,
+    "tankIn": [
+     11.11111111111111,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-chi30-15",
+   "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 99,
+   "parHigh": 99,
+   "compare": 99,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/NIkBpM8yy/Chihiros-RGB-30"
+   ],
+   "notes": "extra depth of the same page (apd-chi30-12); centre reading 99 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 25,
+    "tankIn": [
+     11.11111111111111,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
   }
  ]
 }

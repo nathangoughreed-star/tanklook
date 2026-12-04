@@ -1,0 +1,594 @@
+{
+ "plants": 24,
+ "rows": [
+  {
+   "tank": "10 gal",
+   "product": "aquaneat-18-24",
+   "watts": 12,
+   "parBefore": 70,
+   "parAfter": 50,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "moss:gray->fit",
+    "stem:gray->fit",
+    "ludwigia:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 9
+  },
+  {
+   "tank": "10 gal",
+   "product": "hygger-clip-24-7",
+   "watts": 18,
+   "parBefore": 91,
+   "parAfter": 63,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [
+    "ludwigia:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 6
+  },
+  {
+   "tank": "10 gal",
+   "product": "hygger-18w-24-7",
+   "watts": 18,
+   "parBefore": 105,
+   "parAfter": 74,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "10 gal",
+   "product": "seaoura-clip-12-20",
+   "watts": 12,
+   "parBefore": 64,
+   "parAfter": 44,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "moss:gray->fit",
+    "stem:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 6,
+   "fitAfter": 9
+  },
+  {
+   "tank": "10 gal",
+   "product": "nicrew-c10-18-24",
+   "watts": 13,
+   "parBefore": 76,
+   "parAfter": 54,
+   "bandBefore": "high",
+   "bandAfter": "high",
+   "flips": [
+    "stem:gray->fit",
+    "ludwigia:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 8
+  },
+  {
+   "tank": "10 gal",
+   "product": "fluval-plant3-22w",
+   "watts": 22,
+   "parBefore": 131,
+   "parAfter": 94,
+   "bandBefore": "very high",
+   "bandAfter": "very high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "10 gal",
+   "product": "chihiros-wrgb2-pro-45",
+   "watts": 56,
+   "parBefore": 325,
+   "parAfter": 228,
+   "bandBefore": "very high",
+   "bandAfter": "very high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "10 gal",
+   "product": "chihiros-wrgb2-pro-60",
+   "watts": 74,
+   "parBefore": 396,
+   "parAfter": 278,
+   "bandBefore": "very high",
+   "bandAfter": "very high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "10 gal",
+   "product": "finnex-hlc-20",
+   "watts": 16.5,
+   "parBefore": 94,
+   "parAfter": 67,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [
+    "ludwigia:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 6
+  },
+  {
+   "tank": "20 long",
+   "product": "hygger-clip-24-7",
+   "watts": 18,
+   "parBefore": 63,
+   "parAfter": 48,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "moss:gray->fit",
+    "stem:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 6,
+   "fitAfter": 9
+  },
+  {
+   "tank": "20 long",
+   "product": "fluval-plant3-32w",
+   "watts": 32,
+   "parBefore": 121,
+   "parAfter": 96,
+   "bandBefore": "very high",
+   "bandAfter": "very high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "20 long",
+   "product": "chihiros-wrgb2-pro-60",
+   "watts": 74,
+   "parBefore": 278,
+   "parAfter": 219,
+   "bandBefore": "very high",
+   "bandAfter": "very high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "20 long",
+   "product": "finnex-hlc-30",
+   "watts": 26,
+   "parBefore": 95,
+   "parAfter": 74,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "29 gal",
+   "product": "hygger-clip-24-7",
+   "watts": 18,
+   "parBefore": 50,
+   "parAfter": 31,
+   "bandBefore": "medium",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit"
+   ],
+   "fitBefore": 9,
+   "fitAfter": 12
+  },
+  {
+   "tank": "29 gal",
+   "product": "fluval-plant3-32w",
+   "watts": 32,
+   "parBefore": 94,
+   "parAfter": 61,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [
+    "ludwigia:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 6
+  },
+  {
+   "tank": "29 gal",
+   "product": "chihiros-wrgb2-pro-60",
+   "watts": 74,
+   "parBefore": 216,
+   "parAfter": 140,
+   "bandBefore": "very high",
+   "bandAfter": "very high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "29 gal",
+   "product": "finnex-hlc-30",
+   "watts": 26,
+   "parBefore": 74,
+   "parAfter": 47,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "moss:gray->fit",
+    "stem:gray->fit",
+    "ludwigia:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 9
+  },
+  {
+   "tank": "40 breeder",
+   "product": "hygger-clip-24-7",
+   "watts": 18,
+   "parBefore": 37,
+   "parAfter": 29,
+   "bandBefore": "medium",
+   "bandAfter": "low",
+   "flips": [
+    "marimo:gray->fit"
+   ],
+   "fitBefore": 12,
+   "fitAfter": 13
+  },
+  {
+   "tank": "40 breeder",
+   "product": "fluval-aquasky-2-36-48",
+   "watts": 27,
+   "parBefore": 55,
+   "parAfter": 44,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "moss:gray->fit"
+   ],
+   "fitBefore": 8,
+   "fitAfter": 9
+  },
+  {
+   "tank": "40 breeder",
+   "product": "fluval-plant3-46w",
+   "watts": 46,
+   "parBefore": 94,
+   "parAfter": 75,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "40 breeder",
+   "product": "chihiros-wrgb2-pro-90",
+   "watts": 110,
+   "parBefore": 225,
+   "parAfter": 179,
+   "bandBefore": "very high",
+   "bandAfter": "very high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "40 breeder",
+   "product": "finnex-hlc-36",
+   "watts": 32,
+   "parBefore": 65,
+   "parAfter": 52,
+   "bandBefore": "high",
+   "bandAfter": "high",
+   "flips": [
+    "stem:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 6,
+   "fitAfter": 8
+  },
+  {
+   "tank": "55 gal",
+   "product": "hygger-978-48-54",
+   "watts": 36,
+   "parBefore": 60,
+   "parAfter": 39,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit",
+    "moss:gray->fit",
+    "stem:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 6,
+   "fitAfter": 12
+  },
+  {
+   "tank": "55 gal",
+   "product": "seaoura-planted-48-54",
+   "watts": 30,
+   "parBefore": 50,
+   "parAfter": 32,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit",
+    "moss:gray->fit"
+   ],
+   "fitBefore": 8,
+   "fitAfter": 12
+  },
+  {
+   "tank": "55 gal",
+   "product": "hygger-957-48-55",
+   "watts": 36,
+   "parBefore": 60,
+   "parAfter": 39,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit",
+    "moss:gray->fit",
+    "stem:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 6,
+   "fitAfter": 12
+  },
+  {
+   "tank": "55 gal",
+   "product": "nicrew-c10-48-60",
+   "watts": 33,
+   "parBefore": 55,
+   "parAfter": 35,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit",
+    "moss:gray->fit"
+   ],
+   "fitBefore": 8,
+   "fitAfter": 12
+  },
+  {
+   "tank": "55 gal",
+   "product": "hygger-programmable-48-55",
+   "watts": 36,
+   "parBefore": 61,
+   "parAfter": 39,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit",
+    "moss:gray->fit",
+    "stem:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 6,
+   "fitAfter": 12
+  },
+  {
+   "tank": "55 gal",
+   "product": "fluval-plant3-59w",
+   "watts": 59,
+   "parBefore": 98,
+   "parAfter": 63,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [
+    "ludwigia:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 6
+  },
+  {
+   "tank": "55 gal",
+   "product": "chihiros-wrgb2-pro-120",
+   "watts": 138,
+   "parBefore": 230,
+   "parAfter": 146,
+   "bandBefore": "very high",
+   "bandAfter": "very high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "55 gal",
+   "product": "finnex-hlc-48",
+   "watts": 40,
+   "parBefore": 67,
+   "parAfter": 43,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "moss:gray->fit",
+    "stem:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 6,
+   "fitAfter": 9
+  },
+  {
+   "tank": "55 gal",
+   "product": "fluval-plant4-59w",
+   "watts": 59,
+   "parBefore": 99,
+   "parAfter": 63,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [
+    "ludwigia:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 6
+  },
+  {
+   "tank": "75 gal",
+   "product": "hygger-978-48-54",
+   "watts": 36,
+   "parBefore": 50,
+   "parAfter": 36,
+   "bandBefore": "medium",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit"
+   ],
+   "fitBefore": 9,
+   "fitAfter": 12
+  },
+  {
+   "tank": "75 gal",
+   "product": "seaoura-planted-48-54",
+   "watts": 30,
+   "parBefore": 42,
+   "parAfter": 30,
+   "bandBefore": "medium",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit"
+   ],
+   "fitBefore": 9,
+   "fitAfter": 12
+  },
+  {
+   "tank": "75 gal",
+   "product": "hygger-957-48-55",
+   "watts": 36,
+   "parBefore": 50,
+   "parAfter": 36,
+   "bandBefore": "medium",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit"
+   ],
+   "fitBefore": 9,
+   "fitAfter": 12
+  },
+  {
+   "tank": "75 gal",
+   "product": "nicrew-c10-48-60",
+   "watts": 33,
+   "parBefore": 46,
+   "parAfter": 33,
+   "bandBefore": "medium",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit"
+   ],
+   "fitBefore": 9,
+   "fitAfter": 12
+  },
+  {
+   "tank": "75 gal",
+   "product": "hygger-programmable-48-55",
+   "watts": 36,
+   "parBefore": 51,
+   "parAfter": 37,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "anubias:gray->fit",
+    "fern:gray->fit",
+    "buce:gray->fit",
+    "moss:gray->fit"
+   ],
+   "fitBefore": 8,
+   "fitAfter": 12
+  },
+  {
+   "tank": "75 gal",
+   "product": "fluval-plant3-59w",
+   "watts": 59,
+   "parBefore": 81,
+   "parAfter": 59,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [
+    "stem:gray->fit",
+    "ludwigia:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 8
+  },
+  {
+   "tank": "75 gal",
+   "product": "chihiros-wrgb2-pro-120",
+   "watts": 138,
+   "parBefore": 190,
+   "parAfter": 137,
+   "bandBefore": "very high",
+   "bandAfter": "very high",
+   "flips": [],
+   "fitBefore": 5,
+   "fitAfter": 5
+  },
+  {
+   "tank": "75 gal",
+   "product": "finnex-hlc-48",
+   "watts": 40,
+   "parBefore": 55,
+   "parAfter": 40,
+   "bandBefore": "high",
+   "bandAfter": "medium",
+   "flips": [
+    "moss:gray->fit"
+   ],
+   "fitBefore": 8,
+   "fitAfter": 9
+  },
+  {
+   "tank": "75 gal",
+   "product": "fluval-plant4-59w",
+   "watts": 59,
+   "parBefore": 82,
+   "parAfter": 59,
+   "bandBefore": "very high",
+   "bandAfter": "high",
+   "flips": [
+    "stem:gray->fit",
+    "ludwigia:gray->fit",
+    "rotala:gray->fit"
+   ],
+   "fitBefore": 5,
+   "fitAfter": 8
+  }
+ ]
+}

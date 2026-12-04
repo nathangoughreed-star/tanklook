@@ -6,13 +6,13 @@
   "watts": 50,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 127.1,
-  "substrateMean": 42,
+  "ours": 146.1,
+  "substrateMean": 48.3,
   "expected": [
    65,
    87
   ],
-  "errPct": 46,
+  "errPct": 68,
   "inRange": false
  },
  {
@@ -22,13 +22,13 @@
   "watts": 50,
   "tech": "led-planted",
   "depthIn": 18,
-  "ours": 73.8,
-  "substrateMean": 42,
+  "ours": 84.8,
+  "substrateMean": 48.3,
   "expected": [
    50,
    54
   ],
-  "errPct": 37,
+  "errPct": 57,
   "inRange": false
  },
  {
@@ -38,13 +38,13 @@
   "watts": 50,
   "tech": "led-planted",
   "depthIn": 24,
-  "ours": 46.8,
-  "substrateMean": 42,
+  "ours": 53.8,
+  "substrateMean": 48.3,
   "expected": [
    34,
    36
   ],
-  "errPct": 30,
+  "errPct": 49,
   "inRange": false
  },
  {
@@ -54,14 +54,14 @@
   "watts": 30,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 70.9,
-  "substrateMean": 23.9,
+  "ours": 81.5,
+  "substrateMean": 27.5,
   "expected": [
    71,
    96
   ],
-  "errPct": -26,
-  "inRange": false
+  "errPct": -15,
+  "inRange": true
  },
  {
   "id": "apd-bw60-18",
@@ -70,13 +70,13 @@
   "watts": 30,
   "tech": "led-planted",
   "depthIn": 18,
-  "ours": 42.2,
-  "substrateMean": 23.9,
+  "ours": 48.6,
+  "substrateMean": 27.5,
   "expected": [
    53,
    64
   ],
-  "errPct": -34,
+  "errPct": -24,
   "inRange": false
  },
  {
@@ -86,13 +86,13 @@
   "watts": 30,
   "tech": "led-planted",
   "depthIn": 24,
-  "ours": 27.2,
-  "substrateMean": 23.9,
+  "ours": 31.3,
+  "substrateMean": 27.5,
   "expected": [
    39,
    42
   ],
-  "errPct": -35,
+  "errPct": -26,
   "inRange": false
  },
  {
@@ -102,13 +102,13 @@
   "watts": 60,
   "tech": "led-white",
   "depthIn": 12,
-  "ours": 111.6,
-  "substrateMean": 40.4,
+  "ours": 128.4,
+  "substrateMean": 46.4,
   "expected": [
    68,
    159
   ],
-  "errPct": -30,
+  "errPct": -19,
   "inRange": true
  },
  {
@@ -118,13 +118,13 @@
   "watts": 60,
   "tech": "led-white",
   "depthIn": 18,
-  "ours": 71.4,
-  "substrateMean": 40.4,
+  "ours": 82.1,
+  "substrateMean": 46.4,
   "expected": [
    66,
    117
   ],
-  "errPct": -39,
+  "errPct": -30,
   "inRange": true
  },
  {
@@ -134,13 +134,13 @@
   "watts": 65,
   "tech": "led-white",
   "depthIn": 12,
-  "ours": 122.9,
-  "substrateMean": 44.2,
+  "ours": 141.4,
+  "substrateMean": 50.9,
   "expected": [
    119,
    218
   ],
-  "errPct": -44,
+  "errPct": -35,
   "inRange": true
  },
  {
@@ -150,13 +150,13 @@
   "watts": 65,
   "tech": "led-white",
   "depthIn": 18,
-  "ours": 78.3,
-  "substrateMean": 44.2,
+  "ours": 90,
+  "substrateMean": 50.9,
   "expected": [
    101,
    165
   ],
-  "errPct": -53,
+  "errPct": -45,
   "inRange": false
  },
  {
@@ -166,14 +166,14 @@
   "watts": 33,
   "tech": "led-white",
   "depthIn": 12,
-  "ours": 69.4,
-  "substrateMean": 24.3,
+  "ours": 79.8,
+  "substrateMean": 27.9,
   "expected": [
    75,
    126
   ],
-  "errPct": -45,
-  "inRange": false
+  "errPct": -37,
+  "inRange": true
  },
  {
   "id": "apd-sky16-12",
@@ -182,14 +182,14 @@
   "watts": 16,
   "tech": "led-white",
   "depthIn": 12,
-  "ours": 81.3,
-  "substrateMean": 44.7,
+  "ours": 73.1,
+  "substrateMean": 26.4,
   "expected": [
    38,
    81
   ],
-  "errPct": 0,
-  "inRange": false
+  "errPct": -10,
+  "inRange": true
  },
  {
   "id": "apd-hl3040-12",
@@ -198,13 +198,13 @@
   "watts": 18,
   "tech": "led-white",
   "depthIn": 12,
-  "ours": 96.1,
-  "substrateMean": 52.3,
+  "ours": 84.6,
+  "substrateMean": 30.4,
   "expected": [
    39,
    77
   ],
-  "errPct": 25,
+  "errPct": 10,
   "inRange": false
  },
  {
@@ -214,13 +214,13 @@
   "watts": 11,
   "tech": "led-white",
   "depthIn": 12,
-  "ours": 53.3,
-  "substrateMean": 29.5,
+  "ours": 48.8,
+  "substrateMean": 17.8,
   "expected": [
    46,
    80
   ],
-  "errPct": -33,
+  "errPct": -39,
   "inRange": true
  },
  {
@@ -230,13 +230,13 @@
   "watts": 18,
   "tech": "led-white",
   "depthIn": 12,
-  "ours": 87.3,
-  "substrateMean": 48.3,
+  "ours": 79.8,
+  "substrateMean": 29.1,
   "expected": [
    71,
    151
   ],
-  "errPct": -42,
+  "errPct": -47,
   "inRange": true
  },
  {
@@ -246,14 +246,14 @@
   "watts": 25,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 166.4,
-  "substrateMean": 85.5,
+  "ours": 129.7,
+  "substrateMean": 45.3,
   "expected": [
    71,
    132
   ],
-  "errPct": 26,
-  "inRange": false
+  "errPct": -2,
+  "inRange": true
  },
  {
   "id": "apd-fugeray5-12",
@@ -262,14 +262,14 @@
   "watts": 5,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 16.6,
-  "substrateMean": 5,
+  "ours": 19.1,
+  "substrateMean": 5.8,
   "expected": [
    17,
    21
   ],
-  "errPct": -21,
-  "inRange": false
+  "errPct": -9,
+  "inRange": true
  },
  {
   "id": "apd-aqueon12-12",
@@ -278,13 +278,13 @@
   "watts": 12,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 41.2,
-  "substrateMean": 12.4,
+  "ours": 47.4,
+  "substrateMean": 14.2,
   "expected": [
    63,
    87
   ],
-  "errPct": -53,
+  "errPct": -46,
   "inRange": false
  },
  {
@@ -294,13 +294,13 @@
   "watts": 30,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 57.4,
-  "substrateMean": 20.6,
+  "ours": 66,
+  "substrateMean": 23.7,
   "expected": [
    85.5,
    104.50000000000001
   ],
-  "errPct": -40,
+  "errPct": -31,
   "inRange": false
  },
  {
@@ -310,13 +310,13 @@
   "watts": 35.6,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 51.3,
-  "substrateMean": 19.7,
+  "ours": 58.9,
+  "substrateMean": 22.7,
   "expected": [
    81,
    99.00000000000001
   ],
-  "errPct": -43,
+  "errPct": -35,
   "inRange": false
  },
  {
@@ -326,13 +326,13 @@
   "watts": 65,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 93.6,
-  "substrateMean": 36,
+  "ours": 107.6,
+  "substrateMean": 41.4,
   "expected": [
    139.5,
    170.5
   ],
-  "errPct": -40,
+  "errPct": -31,
   "inRange": false
  },
  {
@@ -342,13 +342,13 @@
   "watts": 68,
   "tech": "led-white",
   "depthIn": 3.9,
-  "ours": 145.9,
-  "substrateMean": 40.6,
+  "ours": 166.4,
+  "substrateMean": 24.9,
   "expected": [
    328.7,
    363.3
   ],
-  "errPct": -58,
+  "errPct": -52,
   "inRange": false
  },
  {
@@ -358,13 +358,13 @@
   "watts": 68,
   "tech": "led-white",
   "depthIn": 7.9,
-  "ours": 133.6,
-  "substrateMean": 40.6,
+  "ours": 149.4,
+  "substrateMean": 24.9,
   "expected": [
    218.5,
    241.5
   ],
-  "errPct": -42,
+  "errPct": -35,
   "inRange": false
  },
  {
@@ -374,13 +374,13 @@
   "watts": 68,
   "tech": "led-white",
   "depthIn": 15.7,
-  "ours": 93.1,
-  "substrateMean": 40.6,
+  "ours": 96.7,
+  "substrateMean": 24.9,
   "expected": [
    124.44999999999999,
    137.55
   ],
-  "errPct": -29,
+  "errPct": -26,
   "inRange": false
  },
  {
@@ -390,13 +390,13 @@
   "watts": 68,
   "tech": "led-white",
   "depthIn": 23.6,
-  "ours": 69.6,
-  "substrateMean": 40.6,
+  "ours": 64,
+  "substrateMean": 24.9,
   "expected": [
    95.94999999999999,
    106.05000000000001
   ],
-  "errPct": -31,
+  "errPct": -37,
   "inRange": false
  },
  {
@@ -406,13 +406,13 @@
   "watts": 22,
   "tech": "led-planted",
   "depthIn": 3.15,
-  "ours": 79.8,
-  "substrateMean": 17.8,
+  "ours": 91.8,
+  "substrateMean": 20.5,
   "expected": [
    419.9,
    464.1
   ],
-  "errPct": -82,
+  "errPct": -79,
   "inRange": false
  },
  {
@@ -422,13 +422,13 @@
   "watts": 22,
   "tech": "led-planted",
   "depthIn": 5.9,
-  "ours": 89.5,
-  "substrateMean": 17.8,
+  "ours": 102.9,
+  "substrateMean": 20.5,
   "expected": [
    215.64999999999998,
    238.35000000000002
   ],
-  "errPct": -61,
+  "errPct": -55,
   "inRange": false
  },
  {
@@ -438,13 +438,13 @@
   "watts": 22,
   "tech": "led-planted",
   "depthIn": 11.8,
-  "ours": 54.2,
-  "substrateMean": 17.8,
+  "ours": 62.4,
+  "substrateMean": 20.5,
   "expected": [
    76,
    84
   ],
-  "errPct": -32,
+  "errPct": -22,
   "inRange": false
  },
  {
@@ -454,13 +454,13 @@
   "watts": 32,
   "tech": "led-planted",
   "depthIn": 3.15,
-  "ours": 83.2,
-  "substrateMean": 21.9,
+  "ours": 95.7,
+  "substrateMean": 25.2,
   "expected": [
    430.34999999999997,
    475.65000000000003
   ],
-  "errPct": -82,
+  "errPct": -79,
   "inRange": false
  },
  {
@@ -470,13 +470,13 @@
   "watts": 32,
   "tech": "led-planted",
   "depthIn": 5.9,
-  "ours": 95.3,
-  "substrateMean": 21.9,
+  "ours": 109.5,
+  "substrateMean": 25.2,
   "expected": [
    239.39999999999998,
    264.6
   ],
-  "errPct": -62,
+  "errPct": -57,
   "inRange": false
  },
  {
@@ -486,13 +486,13 @@
   "watts": 32,
   "tech": "led-planted",
   "depthIn": 11.8,
-  "ours": 62.2,
-  "substrateMean": 21.9,
+  "ours": 71.5,
+  "substrateMean": 25.2,
   "expected": [
    101.64999999999999,
    112.35000000000001
   ],
-  "errPct": -42,
+  "errPct": -33,
   "inRange": false
  },
  {
@@ -502,13 +502,13 @@
   "watts": 46,
   "tech": "led-planted",
   "depthIn": 3.15,
-  "ours": 89,
-  "substrateMean": 26.2,
+  "ours": 102.4,
+  "substrateMean": 30.2,
   "expected": [
    446.5,
    493.5
   ],
-  "errPct": -81,
+  "errPct": -78,
   "inRange": false
  },
  {
@@ -518,13 +518,13 @@
   "watts": 46,
   "tech": "led-planted",
   "depthIn": 5.9,
-  "ours": 102.7,
-  "substrateMean": 26.2,
+  "ours": 118.1,
+  "substrateMean": 30.2,
   "expected": [
    253.64999999999998,
    280.35
   ],
-  "errPct": -62,
+  "errPct": -56,
   "inRange": false
  },
  {
@@ -534,13 +534,13 @@
   "watts": 46,
   "tech": "led-planted",
   "depthIn": 11.8,
-  "ours": 69.7,
-  "substrateMean": 26.2,
+  "ours": 80.2,
+  "substrateMean": 30.2,
   "expected": [
    106.39999999999999,
    117.60000000000001
   ],
-  "errPct": -38,
+  "errPct": -28,
   "inRange": false
  },
  {
@@ -550,13 +550,13 @@
   "watts": 46,
   "tech": "led-planted",
   "depthIn": 18,
-  "ours": 72.6,
-  "substrateMean": 60.7,
+  "ours": 59.8,
+  "substrateMean": 43.2,
   "expected": [
    66,
    66
   ],
-  "errPct": 10,
+  "errPct": -9,
   "inRange": false
  },
  {
@@ -566,13 +566,13 @@
   "watts": 46,
   "tech": "led-planted",
   "depthIn": 24,
-  "ours": 59.5,
-  "substrateMean": 51.1,
+  "ours": 42.9,
+  "substrateMean": 32.4,
   "expected": [
    40,
    40
   ],
-  "errPct": 49,
+  "errPct": 7,
   "inRange": false
  },
  {
@@ -582,14 +582,14 @@
   "watts": 35,
   "tech": "led-planted",
   "depthIn": 11.8,
-  "ours": 164,
-  "substrateMean": 147.2,
+  "ours": 123.9,
+  "substrateMean": 93.9,
   "expected": [
    110,
    130
   ],
-  "errPct": 37,
-  "inRange": false
+  "errPct": 3,
+  "inRange": true
  },
  {
   "id": "gen-wrgb2-60",
@@ -598,13 +598,13 @@
   "watts": 75,
   "tech": "led-planted",
   "depthIn": 14.2,
-  "ours": 260.5,
-  "substrateMean": 231.4,
+  "ours": 185.4,
+  "substrateMean": 142.3,
   "expected": [
    130,
    150
   ],
-  "errPct": 86,
+  "errPct": 32,
   "inRange": false
  },
  {
@@ -614,13 +614,13 @@
   "watts": 19,
   "tech": "led-planted",
   "depthIn": 5,
-  "ours": 143.1,
-  "substrateMean": 55.2,
+  "ours": 152.5,
+  "substrateMean": 32.5,
   "expected": [
    155,
    155
   ],
-  "errPct": -8,
+  "errPct": -2,
   "inRange": false
  },
  {
@@ -630,13 +630,13 @@
   "watts": 19,
   "tech": "led-planted",
   "depthIn": 9.5,
-  "ours": 98.2,
-  "substrateMean": 55.2,
+  "ours": 89.8,
+  "substrateMean": 32.5,
   "expected": [
    127,
    127
   ],
-  "errPct": -23,
+  "errPct": -29,
   "inRange": false
  },
  {
@@ -646,13 +646,13 @@
   "watts": 108,
   "tech": "t5-refl",
   "depthIn": 20,
-  "ours": 48.2,
-  "substrateMean": 49.2,
+  "ours": 35.4,
+  "substrateMean": 29.5,
   "expected": [
    50,
    70
   ],
-  "errPct": -20,
+  "errPct": -41,
   "inRange": false
  },
  {
@@ -662,14 +662,14 @@
   "watts": 54,
   "tech": "t5-refl",
   "depthIn": 22,
-  "ours": 41,
-  "substrateMean": 37.1,
+  "ours": 28.5,
+  "substrateMean": 21.5,
   "expected": [
    35,
    45
   ],
-  "errPct": 3,
-  "inRange": true
+  "errPct": -29,
+  "inRange": false
  },
  {
   "id": "t5-2x55-20",
@@ -678,13 +678,13 @@
   "watts": 110,
   "tech": "t5-refl",
   "depthIn": 12,
-  "ours": 80.8,
-  "substrateMean": 75.9,
+  "ours": 71.3,
+  "substrateMean": 55.6,
   "expected": [
    35,
    50
   ],
-  "errPct": 80,
+  "errPct": 59,
   "inRange": false
  },
  {
@@ -694,13 +694,13 @@
   "watts": 70,
   "tech": "t5-refl",
   "depthIn": 25,
-  "ours": 65.4,
-  "substrateMean": 58.4,
+  "ours": 34.3,
+  "substrateMean": 27.4,
   "expected": [
    80,
    80
   ],
-  "errPct": -18,
+  "errPct": -57,
   "inRange": false
  },
  {
@@ -710,13 +710,13 @@
   "watts": 59,
   "tech": "led-planted",
   "depthIn": 21,
-  "ours": 73.3,
-  "substrateMean": 62.2,
+  "ours": 56.5,
+  "substrateMean": 41.8,
   "expected": [
    51,
    52
   ],
-  "errPct": 42,
+  "errPct": 10,
   "inRange": false
  },
  {
@@ -726,14 +726,14 @@
   "watts": 59,
   "tech": "led-planted",
   "depthIn": 13,
-  "ours": 97.6,
-  "substrateMean": 62.2,
+  "ours": 90.6,
+  "substrateMean": 41.8,
   "expected": [
    87,
    91
   ],
-  "errPct": 10,
-  "inRange": false
+  "errPct": 2,
+  "inRange": true
  },
  {
   "id": "aco-fluval59-75gal",
@@ -742,13 +742,13 @@
   "watts": 59,
   "tech": "led-planted",
   "depthIn": 20,
-  "ours": 75.8,
-  "substrateMean": 64,
+  "ours": 59.7,
+  "substrateMean": 43.9,
   "expected": [
    63,
    63
   ],
-  "errPct": 20,
+  "errPct": -5,
   "inRange": false
  },
  {
@@ -758,13 +758,13 @@
   "watts": 36,
   "tech": "led-white",
   "depthIn": 12,
-  "ours": 66.1,
-  "substrateMean": 24,
+  "ours": 76,
+  "substrateMean": 27.6,
   "expected": [
    132,
    132
   ],
-  "errPct": -50,
+  "errPct": -42,
   "inRange": false
  },
  {
@@ -774,13 +774,13 @@
   "watts": 36,
   "tech": "led-white",
   "depthIn": 18,
-  "ours": 42.4,
-  "substrateMean": 24,
+  "ours": 48.7,
+  "substrateMean": 27.6,
   "expected": [
    113,
    113
   ],
-  "errPct": -62,
+  "errPct": -57,
   "inRange": false
  },
  {
@@ -790,13 +790,13 @@
   "watts": 36,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 63.1,
-  "substrateMean": 23.2,
+  "ours": 72.6,
+  "substrateMean": 26.6,
   "expected": [
    65,
    65
   ],
-  "errPct": -3,
+  "errPct": 12,
   "inRange": false
  },
  {
@@ -806,14 +806,14 @@
   "watts": 100,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 183,
-  "substrateMean": 66.4,
+  "ours": 210.5,
+  "substrateMean": 76.4,
   "expected": [
    204,
    306
   ],
-  "errPct": -28,
-  "inRange": false
+  "errPct": -17,
+  "inRange": true
  },
  {
   "id": "asg-chi90pro-18",
@@ -822,14 +822,14 @@
   "watts": 100,
   "tech": "led-planted",
   "depthIn": 18,
-  "ours": 117.4,
-  "substrateMean": 66.4,
+  "ours": 135,
+  "substrateMean": 76.4,
   "expected": [
    124,
    186
   ],
-  "errPct": -24,
-  "inRange": false
+  "errPct": -13,
+  "inRange": true
  },
  {
   "id": "asg-fluval59-12",
@@ -838,13 +838,253 @@
   "watts": 59,
   "tech": "led-planted",
   "depthIn": 12,
-  "ours": 76.5,
-  "substrateMean": 30.1,
+  "ours": 87.9,
+  "substrateMean": 34.6,
   "expected": [
    130,
    142
   ],
-  "errPct": -44,
+  "errPct": -35,
+  "inRange": false
+ },
+ {
+  "id": "apd-sky16-6",
+  "group": "aquariumpardata",
+  "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+  "watts": 16,
+  "tech": "led-white",
+  "depthIn": 6,
+  "ours": 141.4,
+  "substrateMean": 26.4,
+  "expected": [
+   165,
+   165
+  ],
+  "errPct": -14,
+  "inRange": false
+ },
+ {
+  "id": "apd-sky16-9",
+  "group": "aquariumpardata",
+  "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+  "watts": 16,
+  "tech": "led-white",
+  "depthIn": 9,
+  "ours": 101.4,
+  "substrateMean": 26.4,
+  "expected": [
+   106,
+   106
+  ],
+  "errPct": -4,
+  "inRange": false
+ },
+ {
+  "id": "apd-sky16-15",
+  "group": "aquariumpardata",
+  "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+  "watts": 16,
+  "tech": "led-white",
+  "depthIn": 15,
+  "ours": 54.1,
+  "substrateMean": 26.4,
+  "expected": [
+   58,
+   58
+  ],
+  "errPct": -7,
+  "inRange": false
+ },
+ {
+  "id": "apd-hl3040-6",
+  "group": "aquariumpardata",
+  "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 6,
+  "ours": 167,
+  "substrateMean": 30.4,
+  "expected": [
+   215,
+   215
+  ],
+  "errPct": -22,
+  "inRange": false
+ },
+ {
+  "id": "apd-hl3040-9",
+  "group": "aquariumpardata",
+  "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 9,
+  "ours": 118.4,
+  "substrateMean": 30.4,
+  "expected": [
+   109,
+   109
+  ],
+  "errPct": 9,
+  "inRange": false
+ },
+ {
+  "id": "apd-hl3040-15",
+  "group": "aquariumpardata",
+  "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 15,
+  "ours": 62.2,
+  "substrateMean": 30.4,
+  "expected": [
+   60,
+   60
+  ],
+  "errPct": 4,
+  "inRange": false
+ },
+ {
+  "id": "apd-classic11-6",
+  "group": "aquariumpardata",
+  "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+  "watts": 11,
+  "tech": "led-white",
+  "depthIn": 6,
+  "ours": 92.7,
+  "substrateMean": 17.8,
+  "expected": [
+   170,
+   170
+  ],
+  "errPct": -45,
+  "inRange": false
+ },
+ {
+  "id": "apd-classic11-9",
+  "group": "aquariumpardata",
+  "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+  "watts": 11,
+  "tech": "led-white",
+  "depthIn": 9,
+  "ours": 67.1,
+  "substrateMean": 17.8,
+  "expected": [
+   115,
+   115
+  ],
+  "errPct": -42,
+  "inRange": false
+ },
+ {
+  "id": "apd-classic11-15",
+  "group": "aquariumpardata",
+  "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+  "watts": 11,
+  "tech": "led-white",
+  "depthIn": 15,
+  "ours": 36.4,
+  "substrateMean": 17.8,
+  "expected": [
+   63,
+   63
+  ],
+  "errPct": -42,
+  "inRange": false
+ },
+ {
+  "id": "apd-bright18-6",
+  "group": "aquariumpardata",
+  "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 6,
+  "ours": 151.6,
+  "substrateMean": 29.1,
+  "expected": [
+   298,
+   298
+  ],
+  "errPct": -49,
+  "inRange": false
+ },
+ {
+  "id": "apd-bright18-9",
+  "group": "aquariumpardata",
+  "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 9,
+  "ours": 109.8,
+  "substrateMean": 29.1,
+  "expected": [
+   204,
+   204
+  ],
+  "errPct": -46,
+  "inRange": false
+ },
+ {
+  "id": "apd-bright18-15",
+  "group": "aquariumpardata",
+  "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 15,
+  "ours": 59.5,
+  "substrateMean": 29.1,
+  "expected": [
+   114,
+   114
+  ],
+  "errPct": -48,
+  "inRange": false
+ },
+ {
+  "id": "apd-chi30-6",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+  "watts": 25,
+  "tech": "led-planted",
+  "depthIn": 6,
+  "ours": 282.6,
+  "substrateMean": 45.3,
+  "expected": [
+   335,
+   335
+  ],
+  "errPct": -16,
+  "inRange": false
+ },
+ {
+  "id": "apd-chi30-9",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+  "watts": 25,
+  "tech": "led-planted",
+  "depthIn": 9,
+  "ours": 189.2,
+  "substrateMean": 45.3,
+  "expected": [
+   191,
+   191
+  ],
+  "errPct": -1,
+  "inRange": false
+ },
+ {
+  "id": "apd-chi30-15",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+  "watts": 25,
+  "tech": "led-planted",
+  "depthIn": 15,
+  "ours": 92.7,
+  "substrateMean": 45.3,
+  "expected": [
+   99,
+   99
+  ],
+  "errPct": -6,
   "inRange": false
  }
 ]

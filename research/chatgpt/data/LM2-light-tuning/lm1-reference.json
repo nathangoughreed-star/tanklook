@@ -1,0 +1,1931 @@
+{
+ "note": "LM1 (R229, 2026-11-30). compare = the single value the error is taken against (centre reading or published point); parLow/parHigh = the source range. sim = inputs for test/lm1-check.test.ts.",
+ "scenarios": [
+  {
+   "id": "apd-chi60-12",
+   "fixture": "Chihiros RGB 60 (50 W, 22 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 65,
+   "parHigh": 87,
+   "compare": 87,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/T_OLg1-Sq/Chihiros-RGB-60"
+   ],
+   "notes": "centre reading 87, 6 in off-centre 65; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 50,
+    "tankIn": [
+     24.444444444444443,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-chi60-18",
+   "fixture": "Chihiros RGB 60, 18 in",
+   "group": "aquariumpardata",
+   "parLow": 50,
+   "parHigh": 54,
+   "compare": 54,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/T_OLg1-Sq/Chihiros-RGB-60"
+   ],
+   "notes": "centre reading 54, 6 in off-centre 50; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 50,
+    "tankIn": [
+     24.444444444444443,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 18
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-chi60-24",
+   "fixture": "Chihiros RGB 60, 24 in",
+   "group": "aquariumpardata",
+   "parLow": 34,
+   "parHigh": 36,
+   "compare": 36,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/T_OLg1-Sq/Chihiros-RGB-60"
+   ],
+   "notes": "centre reading 36, 6 in off-centre 34; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 50,
+    "tankIn": [
+     24.444444444444443,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 24
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-bw60-12",
+   "fixture": "BeamsWork DA FSPEC 60 (30 W, 25 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 71,
+   "parHigh": 96,
+   "compare": 96,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/PwUklx1Xe/BeamsWork-DA-FSPEC-LED-60"
+   ],
+   "notes": "centre reading 96, 6 in off-centre 71; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 30,
+    "tankIn": [
+     27.77777777777778,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-bw60-18",
+   "fixture": "BeamsWork DA FSPEC 60, 18 in",
+   "group": "aquariumpardata",
+   "parLow": 53,
+   "parHigh": 64,
+   "compare": 64,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/PwUklx1Xe/BeamsWork-DA-FSPEC-LED-60"
+   ],
+   "notes": "centre reading 64, 6 in off-centre 53; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 30,
+    "tankIn": [
+     27.77777777777778,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 18
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-bw60-24",
+   "fixture": "BeamsWork DA FSPEC 60, 24 in",
+   "group": "aquariumpardata",
+   "parLow": 39,
+   "parHigh": 42,
+   "compare": 42,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/PwUklx1Xe/BeamsWork-DA-FSPEC-LED-60"
+   ],
+   "notes": "centre reading 42, 6 in off-centre 39; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 30,
+    "tankIn": [
+     27.77777777777778,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 24
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-ts900e-12",
+   "fixture": "Twinstar 900E (60 W, 35 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 68,
+   "parHigh": 159,
+   "compare": 159,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/ENrCJkPK2/Twinstar-900E-Series"
+   ],
+   "notes": "centre reading 159, 6 in off-centre 68; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 60,
+    "tankIn": [
+     39.33333333333333,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-ts900e-18",
+   "fixture": "Twinstar 900E, 18 in",
+   "group": "aquariumpardata",
+   "parLow": 66,
+   "parHigh": 117,
+   "compare": 117,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/ENrCJkPK2/Twinstar-900E-Series"
+   ],
+   "notes": "centre reading 117, 6 in off-centre 66; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 60,
+    "tankIn": [
+     39.33333333333333,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 18
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-ts900sa-12",
+   "fixture": "Twinstar 900SA v3 (65 W, 35 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 119,
+   "parHigh": 218,
+   "compare": 218,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/-Sa5sVkbS/Twinstar-900SA"
+   ],
+   "notes": "centre reading 218, 6 in off-centre 119; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 65,
+    "tankIn": [
+     38.5,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-ts900sa-18",
+   "fixture": "Twinstar 900SA v3, 18 in",
+   "group": "aquariumpardata",
+   "parLow": 101,
+   "parHigh": 165,
+   "compare": 165,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/-Sa5sVkbS/Twinstar-900SA"
+   ],
+   "notes": "centre reading 165, 6 in off-centre 101; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 65,
+    "tankIn": [
+     38.5,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 18
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-ts90b-12",
+   "fixture": "Twinstar 90B (33 W, 30 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 75,
+   "parHigh": 126,
+   "compare": 126,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/7wcgE9y9y/Twinstar-90B"
+   ],
+   "notes": "centre reading 126, 6 in off-centre 75; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 33,
+    "tankIn": [
+     33.333333333333336,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-sky16-12",
+   "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 38,
+   "parHigh": 81,
+   "compare": 81,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/92shKZhhf/NICREW-SkyLED"
+   ],
+   "notes": "centre reading 81, 6 in off-centre 38; page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 16,
+    "tankIn": [
+     16.666666666666668,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 12
+   },
+   "tier": "primary-seneye-water"
+  },
+  {
+   "id": "apd-hl3040-12",
+   "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 39,
+   "parHigh": 77,
+   "compare": 77,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/nNHCguTrC/NICREW-HL-3040"
+   ],
+   "notes": "centre reading 77, 6 in off-centre 39; page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     15.555555555555555,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 12
+   },
+   "tier": "primary-seneye-water"
+  },
+  {
+   "id": "apd-classic11-12",
+   "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 46,
+   "parHigh": 80,
+   "compare": 80,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/7w6HETML0/NICREW-ClassicLED"
+   ],
+   "notes": "centre reading 80, 6 in off-centre 46; page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 11,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 12
+   },
+   "tier": "primary-seneye-water"
+  },
+  {
+   "id": "apd-bright18-12",
+   "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 71,
+   "parHigh": 151,
+   "compare": 151,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/DKj_uS8T-/NICREW-BrightLED-ADE-400C"
+   ],
+   "notes": "centre reading 151, 6 in off-centre 71; page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 12
+   },
+   "tier": "primary-seneye-water"
+  },
+  {
+   "id": "apd-chi30-12",
+   "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 71,
+   "parHigh": 132,
+   "compare": 132,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/NIkBpM8yy/Chihiros-RGB-30"
+   ],
+   "notes": "centre reading 132, 6 in off-centre 71; page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 25,
+    "tankIn": [
+     11.11111111111111,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 12
+   },
+   "tier": "primary-seneye-water"
+  },
+  {
+   "id": "apd-fugeray5-12",
+   "fixture": "Finnex FugeRay Planted+ (5 W, 10 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 17,
+   "parHigh": 21,
+   "compare": 21,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/L3u5R7CyA/Finnex-FugeRay-Planted+-Cliplight"
+   ],
+   "notes": "centre reading 21, 6 in off-centre 17; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 5,
+    "tankIn": [
+     11.11111111111111,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-aqueon12-12",
+   "fixture": "Aqueon Planted clip (12 W, 8 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 63,
+   "parHigh": 87,
+   "compare": 87,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/LJtF4S4Jl/Aqueon-Planted-Aquarium-Clip-On-LED"
+   ],
+   "notes": "centre reading 87, 6 in off-centre 63; water/air not stated: modelled as distance below the lamp in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 12,
+    "tankIn": [
+     8.88888888888889,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "por-sky30",
+   "fixture": "Nicrew SkyLED Plus (30 W, 34 in), 12 in in air",
+   "group": "portland-in-air",
+   "parLow": 85.5,
+   "parHigh": 104.50000000000001,
+   "compare": 95,
+   "confidence": "C",
+   "sources": [
+    "https://portlandaquarium.net/planted-aquarium-led-light/"
+   ],
+   "notes": "vendor round-up, mostly in air, method unstated",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 30,
+    "tankIn": [
+     37.77777777777778,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "por-stingray",
+   "fixture": "Finnex Stingray 3 (35.6 W, 48 in), 12 in in air",
+   "group": "portland-in-air",
+   "parLow": 81,
+   "parHigh": 99.00000000000001,
+   "compare": 90,
+   "confidence": "C",
+   "sources": [
+    "https://portlandaquarium.net/planted-aquarium-led-light/"
+   ],
+   "notes": "vendor round-up, mostly in air, method unstated",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 35.6,
+    "tankIn": [
+     53.33333333333333,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "por-satpro",
+   "fixture": "Current Satellite Plus Pro (65 W, 48 in), 12 in in air",
+   "group": "portland-in-air",
+   "parLow": 139.5,
+   "parHigh": 170.5,
+   "compare": 155,
+   "confidence": "C",
+   "sources": [
+    "https://portlandaquarium.net/planted-aquarium-led-light/"
+   ],
+   "notes": "vendor round-up, mostly in air, method unstated",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 65,
+    "tankIn": [
+     53.33333333333333,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "jbl68-3.9",
+   "fixture": "JBL LED Solar Natur (68 W, 45 in), 3.9 in below the surface",
+   "group": "jbl",
+   "parLow": 328.7,
+   "parHigh": 363.3,
+   "compare": 346,
+   "confidence": "A",
+   "sources": [
+    "https://www.jbl.de/en/blog/detail/500/par-measurements-in-the-aquarium-the-strength-of-the-jbl-led-solar"
+   ],
+   "notes": "mean of the 3 colour temps, centre, 1.8 in above water, 39 in deep koi tank of unstated length (50 x 31 in assumed)",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 68,
+    "tankIn": [
+     50,
+     31,
+     39
+    ],
+    "waterDepthIn": 39,
+    "heightAboveWaterIn": 1.8,
+    "measure": "center-at-depth",
+    "atDepthIn": 3.9
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "jbl68-7.9",
+   "fixture": "JBL LED Solar Natur (68 W, 45 in), 7.9 in below the surface",
+   "group": "jbl",
+   "parLow": 218.5,
+   "parHigh": 241.5,
+   "compare": 230,
+   "confidence": "A",
+   "sources": [
+    "https://www.jbl.de/en/blog/detail/500/par-measurements-in-the-aquarium-the-strength-of-the-jbl-led-solar"
+   ],
+   "notes": "mean of the 3 colour temps, centre, 1.8 in above water, 39 in deep koi tank of unstated length (50 x 31 in assumed)",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 68,
+    "tankIn": [
+     50,
+     31,
+     39
+    ],
+    "waterDepthIn": 39,
+    "heightAboveWaterIn": 1.8,
+    "measure": "center-at-depth",
+    "atDepthIn": 7.9
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "jbl68-15.7",
+   "fixture": "JBL LED Solar Natur (68 W, 45 in), 15.7 in below the surface",
+   "group": "jbl",
+   "parLow": 124.44999999999999,
+   "parHigh": 137.55,
+   "compare": 131,
+   "confidence": "A",
+   "sources": [
+    "https://www.jbl.de/en/blog/detail/500/par-measurements-in-the-aquarium-the-strength-of-the-jbl-led-solar"
+   ],
+   "notes": "mean of the 3 colour temps, centre, 1.8 in above water, 39 in deep koi tank of unstated length (50 x 31 in assumed)",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 68,
+    "tankIn": [
+     50,
+     31,
+     39
+    ],
+    "waterDepthIn": 39,
+    "heightAboveWaterIn": 1.8,
+    "measure": "center-at-depth",
+    "atDepthIn": 15.7
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "jbl68-23.6",
+   "fixture": "JBL LED Solar Natur (68 W, 45 in), 23.6 in below the surface",
+   "group": "jbl",
+   "parLow": 95.94999999999999,
+   "parHigh": 106.05000000000001,
+   "compare": 101,
+   "confidence": "A",
+   "sources": [
+    "https://www.jbl.de/en/blog/detail/500/par-measurements-in-the-aquarium-the-strength-of-the-jbl-led-solar"
+   ],
+   "notes": "mean of the 3 colour temps, centre, 1.8 in above water, 39 in deep koi tank of unstated length (50 x 31 in assumed)",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 68,
+    "tankIn": [
+     50,
+     31,
+     39
+    ],
+    "waterDepthIn": 39,
+    "heightAboveWaterIn": 1.8,
+    "measure": "center-at-depth",
+    "atDepthIn": 23.6
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "fluval22-3.15",
+   "fixture": "Fluval Plant 3.0 (22 W, 24 in), 3.15 in below",
+   "group": "fluval",
+   "parLow": 419.9,
+   "parHigh": 464.1,
+   "compare": 442,
+   "confidence": "B",
+   "sources": [
+    "https://www.fluvalaquatics.com/us/shop/product/plant-3-0 (via search summary)",
+    "reference/par-calibration-data.md D2"
+   ],
+   "notes": "conditions unstated; modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 22,
+    "tankIn": [
+     26.666666666666664,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 3.15
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "fluval22-5.9",
+   "fixture": "Fluval Plant 3.0 (22 W, 24 in), 5.9 in below",
+   "group": "fluval",
+   "parLow": 215.64999999999998,
+   "parHigh": 238.35000000000002,
+   "compare": 227,
+   "confidence": "B",
+   "sources": [
+    "https://www.fluvalaquatics.com/us/shop/product/plant-3-0 (via search summary)",
+    "reference/par-calibration-data.md D2"
+   ],
+   "notes": "conditions unstated; modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 22,
+    "tankIn": [
+     26.666666666666664,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 5.9
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "fluval22-11.8",
+   "fixture": "Fluval Plant 3.0 (22 W, 24 in), 11.8 in below",
+   "group": "fluval",
+   "parLow": 76,
+   "parHigh": 84,
+   "compare": 80,
+   "confidence": "B",
+   "sources": [
+    "https://www.fluvalaquatics.com/us/shop/product/plant-3-0 (via search summary)",
+    "reference/par-calibration-data.md D2"
+   ],
+   "notes": "conditions unstated; modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 22,
+    "tankIn": [
+     26.666666666666664,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 11.8
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "fluval32-3.15",
+   "fixture": "Fluval Plant 3.0 (32 W, 34 in), 3.15 in below",
+   "group": "fluval",
+   "parLow": 430.34999999999997,
+   "parHigh": 475.65000000000003,
+   "compare": 453,
+   "confidence": "B",
+   "sources": [
+    "https://www.fluvalaquatics.com/us/shop/product/plant-3-0 (via search summary)",
+    "reference/par-calibration-data.md D2"
+   ],
+   "notes": "conditions unstated; modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 32,
+    "tankIn": [
+     37.77777777777778,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 3.15
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "fluval32-5.9",
+   "fixture": "Fluval Plant 3.0 (32 W, 34 in), 5.9 in below",
+   "group": "fluval",
+   "parLow": 239.39999999999998,
+   "parHigh": 264.6,
+   "compare": 252,
+   "confidence": "B",
+   "sources": [
+    "https://www.fluvalaquatics.com/us/shop/product/plant-3-0 (via search summary)",
+    "reference/par-calibration-data.md D2"
+   ],
+   "notes": "conditions unstated; modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 32,
+    "tankIn": [
+     37.77777777777778,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 5.9
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "fluval32-11.8",
+   "fixture": "Fluval Plant 3.0 (32 W, 34 in), 11.8 in below",
+   "group": "fluval",
+   "parLow": 101.64999999999999,
+   "parHigh": 112.35000000000001,
+   "compare": 107,
+   "confidence": "B",
+   "sources": [
+    "https://www.fluvalaquatics.com/us/shop/product/plant-3-0 (via search summary)",
+    "reference/par-calibration-data.md D2"
+   ],
+   "notes": "conditions unstated; modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 32,
+    "tankIn": [
+     37.77777777777778,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 11.8
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "fluval46-3.15",
+   "fixture": "Fluval Plant 3.0 (46 W, 46 in), 3.15 in below",
+   "group": "fluval",
+   "parLow": 446.5,
+   "parHigh": 493.5,
+   "compare": 470,
+   "confidence": "B",
+   "sources": [
+    "https://www.fluvalaquatics.com/us/shop/product/plant-3-0 (via search summary)",
+    "reference/par-calibration-data.md D2"
+   ],
+   "notes": "conditions unstated; modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 46,
+    "tankIn": [
+     51.11111111111111,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 3.15
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "fluval46-5.9",
+   "fixture": "Fluval Plant 3.0 (46 W, 46 in), 5.9 in below",
+   "group": "fluval",
+   "parLow": 253.64999999999998,
+   "parHigh": 280.35,
+   "compare": 267,
+   "confidence": "B",
+   "sources": [
+    "https://www.fluvalaquatics.com/us/shop/product/plant-3-0 (via search summary)",
+    "reference/par-calibration-data.md D2"
+   ],
+   "notes": "conditions unstated; modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 46,
+    "tankIn": [
+     51.11111111111111,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 5.9
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "fluval46-11.8",
+   "fixture": "Fluval Plant 3.0 (46 W, 46 in), 11.8 in below",
+   "group": "fluval",
+   "parLow": 106.39999999999999,
+   "parHigh": 117.60000000000001,
+   "compare": 112,
+   "confidence": "B",
+   "sources": [
+    "https://www.fluvalaquatics.com/us/shop/product/plant-3-0 (via search summary)",
+    "reference/par-calibration-data.md D2"
+   ],
+   "notes": "conditions unstated; modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 46,
+    "tankIn": [
+     51.11111111111111,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 11.8
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "fluval46-w18",
+   "fixture": "Fluval Plant 3.0 (46 W, 46 in) at 18 in water depth (Hagen via UKAPS)",
+   "group": "fluval",
+   "parLow": 66,
+   "parHigh": 66,
+   "compare": 66,
+   "confidence": "C",
+   "sources": [
+    "https://ukaps.org/forum/threads/fluval-plant-3-0-for-high-tech.61339"
+   ],
+   "notes": "claimed Hagen figure; 51 x 18 in tank assumed, lamp 2 in above the water, substrate centre",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 46,
+    "tankIn": [
+     51,
+     18,
+     19
+    ],
+    "waterDepthIn": 18,
+    "heightAboveWaterIn": 2,
+    "measure": "center"
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "fluval46-w24",
+   "fixture": "Fluval Plant 3.0 (46 W, 46 in) at 24 in water depth (Hagen via UKAPS)",
+   "group": "fluval",
+   "parLow": 40,
+   "parHigh": 40,
+   "compare": 40,
+   "confidence": "C",
+   "sources": [
+    "https://ukaps.org/forum/threads/fluval-plant-3-0-for-high-tech.61339"
+   ],
+   "notes": "claimed Hagen figure; 51 x 18 in tank assumed, lamp 2 in above the water, substrate centre",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 46,
+    "tankIn": [
+     51,
+     18,
+     25
+    ],
+    "waterDepthIn": 24,
+    "heightAboveWaterIn": 2,
+    "measure": "center"
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "gen-vivid2-45",
+   "fixture": "Chihiros Vivid II 45 cm (~35 W), 11.8 in water",
+   "group": "gensou",
+   "parLow": 110,
+   "parHigh": 130,
+   "compare": 120,
+   "confidence": "B",
+   "sources": [
+    "https://gensou.sg/?p=33795"
+   ],
+   "notes": "substrate, 100% output; mount height unstated (3 in assumed); 45 x 30 cm tank assumed",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 35,
+    "tankIn": [
+     19.6,
+     12,
+     14
+    ],
+    "waterDepthIn": 11.8,
+    "heightAboveWaterIn": 3,
+    "measure": "center"
+   },
+   "tier": "crosscheck-gensou"
+  },
+  {
+   "id": "gen-wrgb2-60",
+   "fixture": "Chihiros WRGB II 60 cm (~75 W), 14.2 in water",
+   "group": "gensou",
+   "parLow": 130,
+   "parHigh": 150,
+   "compare": 140,
+   "confidence": "B",
+   "sources": [
+    "https://gensou.sg/?p=33794",
+    "https://gensou.sg/chihiros-wrgb-ii-led-review/"
+   ],
+   "notes": "substrate, 100% output; mount height unstated (3 in assumed); 60 x 30 cm tank assumed; the 75 W is an unverified rating",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 75,
+    "tankIn": [
+     26.2,
+     12,
+     17
+    ],
+    "waterDepthIn": 14.2,
+    "heightAboveWaterIn": 3,
+    "measure": "center"
+   },
+   "tier": "crosscheck-gensou"
+  },
+  {
+   "id": "finnex-hlc-5",
+   "fixture": "Finnex Planted+ 24/7 HLC (19 W, 24 in), 5 in below the surface",
+   "group": "fishtanksetups",
+   "parLow": 155,
+   "parHigh": 155,
+   "compare": 155,
+   "confidence": "B",
+   "sources": [
+    "https://fishtanksetups.com/finnex-planted-247-led-light-review/"
+   ],
+   "notes": "max setting, single review, no tank or mount stated; 19 W from the Portland round-up; 1 in above water, 18 in deep tank assumed",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 19,
+    "tankIn": [
+     26.7,
+     12,
+     18
+    ],
+    "waterDepthIn": 18,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 5
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "finnex-hlc-9.5",
+   "fixture": "Finnex Planted+ 24/7 HLC (19 W, 24 in), 9.5 in below the surface",
+   "group": "fishtanksetups",
+   "parLow": 127,
+   "parHigh": 127,
+   "compare": 127,
+   "confidence": "B",
+   "sources": [
+    "https://fishtanksetups.com/finnex-planted-247-led-light-review/"
+   ],
+   "notes": "max setting, single review, no tank or mount stated; 19 W from the Portland round-up; 1 in above water, 18 in deep tank assumed",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 19,
+    "tankIn": [
+     26.7,
+     12,
+     18
+    ],
+    "waterDepthIn": 18,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9.5
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "t5-2x54-30",
+   "fixture": "2 x 54 W T5HO, 30 in above the substrate",
+   "group": "t5",
+   "parLow": 50,
+   "parHigh": 70,
+   "compare": 60,
+   "confidence": "B",
+   "sources": [
+    "https://barrreport.com/threads/massaged-par-data-for-t5ho-lights.5865/"
+   ],
+   "notes": "Barr Report, VaughnH-quoted; 14 in front to back; 20 in water + 10 in air assumed; 48 in long assumed",
+   "sim": {
+    "type": "tube",
+    "tech": "t5-refl",
+    "watts": 108,
+    "count": 2,
+    "tankIn": [
+     48,
+     14,
+     30
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 10,
+    "measure": "center"
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "t5-1x54-24",
+   "fixture": "1 x 54 W T5HO at the top of a 24 in tank",
+   "group": "t5",
+   "parLow": 35,
+   "parHigh": 45,
+   "compare": 40,
+   "confidence": "B",
+   "sources": [
+    "https://barrreport.com/threads/massaged-par-data-for-t5ho-lights.5865/"
+   ],
+   "notes": "Barr Report; 48 x 18 in assumed",
+   "sim": {
+    "type": "tube",
+    "tech": "t5-refl",
+    "watts": 54,
+    "count": 1,
+    "tankIn": [
+     48,
+     18,
+     24
+    ],
+    "waterDepthIn": 22,
+    "heightAboveWaterIn": 2,
+    "measure": "center"
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "t5-2x55-20",
+   "fixture": "2 x 55 W T5HO, 20 in from the substrate (45 gal 36 x 18 x 12)",
+   "group": "t5",
+   "parLow": 35,
+   "parHigh": 50,
+   "compare": 45,
+   "confidence": "B/C",
+   "sources": [
+    "https://barrreport.com/threads/massaged-par-data-for-t5ho-lights.5865/"
+   ],
+   "notes": "Barr Report; 18-month-old GE 9325K bulbs",
+   "sim": {
+    "type": "tube",
+    "tech": "t5-refl",
+    "watts": 110,
+    "count": 2,
+    "tankIn": [
+     36,
+     18,
+     12
+    ],
+    "waterDepthIn": 12,
+    "heightAboveWaterIn": 8,
+    "measure": "center"
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "t5-2x35-25",
+   "fixture": "2 x 35 W T5HO (29 in), 32 x 18 x 25 in, 3 in above water",
+   "group": "t5",
+   "parLow": 80,
+   "parHigh": 80,
+   "compare": 80,
+   "confidence": "C",
+   "sources": [
+    "https://barrreport.com/threads/massaged-par-data-for-t5ho-lights.5865/"
+   ],
+   "notes": "DutchY estimate from graphs; the model picks a 24 in tube for a 32 in tank, its watts are set to 70 https://barrreport.com/threads/massaged-par-data-for-t5ho-lights.5865/post-40400",
+   "sim": {
+    "type": "tube",
+    "tech": "t5-refl",
+    "watts": 70,
+    "count": 2,
+    "tankIn": [
+     32,
+     18,
+     25
+    ],
+    "waterDepthIn": 25,
+    "heightAboveWaterIn": 3,
+    "measure": "center"
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apogee-fluval59-gravel",
+   "fixture": "Fluval Plant 3.0 (59 W, 48-60 in) over a 90 gal, 23 in to gravel, glass top, centre brace, 100%",
+   "group": "apogee-water",
+   "parLow": 51,
+   "parHigh": 52,
+   "compare": 51.5,
+   "confidence": "A",
+   "sources": [
+    "https://www.plantedtank.net/threads/apogee-mq-510-par-readings-for-fluval-led-3-0-48-60.1278863/"
+   ],
+   "notes": "Apogee MQ-510 in water, hobbyist; 90 gal 48 x 18 x 24 in assumed, 21 in of water, glass top with water staining, a 2.25 in strip of LEDs blocked by the brace (not modelled)",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 59,
+    "tankIn": [
+     53,
+     18,
+     22
+    ],
+    "waterDepthIn": 21,
+    "heightAboveWaterIn": 2,
+    "measure": "center",
+    "lid": "glass"
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "apogee-fluval59-15in",
+   "fixture": "same, 15 in below the lights (mid-water)",
+   "group": "apogee-water",
+   "parLow": 87,
+   "parHigh": 91,
+   "compare": 89,
+   "confidence": "A",
+   "sources": [
+    "https://www.plantedtank.net/threads/apogee-mq-510-par-readings-for-fluval-led-3-0-48-60.1278863/"
+   ],
+   "notes": "as above, all LEDs 100%; 15 in below the lamp = 13 in below the surface",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 59,
+    "tankIn": [
+     53,
+     18,
+     22
+    ],
+    "waterDepthIn": 21,
+    "heightAboveWaterIn": 2,
+    "measure": "center-at-depth",
+    "atDepthIn": 13,
+    "lid": "glass"
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "aco-fluval59-75gal",
+   "fixture": "Fluval Plant 3.0 (59 W) over a 75 gal through a Versa-Top, at the substrate",
+   "group": "apogee-water",
+   "parLow": 63,
+   "parHigh": 63,
+   "compare": 63,
+   "confidence": "B",
+   "sources": [
+    "https://forum.aquariumcoop.com/topic/40500-fluval-30-enough-for-75g/"
+   ],
+   "notes": "Apogee MQ-510, one poster (Seattle_Aquarist), full output, substrate 2-3 in deep; 48 x 18 x 21 in tank assumed, 20 in of water, glass lid",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 59,
+    "tankIn": [
+     53,
+     18,
+     21
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 2,
+    "measure": "center",
+    "lid": "glass"
+   },
+   "tier": "other-water-meter"
+  },
+  {
+   "id": "asg-hygger36-12",
+   "fixture": "Hygger 24/7 Planted (36 W, 36 in), 12 in below",
+   "group": "apogee-air",
+   "parLow": 132,
+   "parHigh": 132,
+   "compare": 132,
+   "confidence": "B",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Apogee meter per AquascapeGuide aggregate, 100%, straight under the light, water/air not stated: modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 36,
+    "tankIn": [
+     40,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "asg-hygger36-18",
+   "fixture": "Hygger 24/7 Planted (36 W, 36 in), 18 in below",
+   "group": "apogee-air",
+   "parLow": 113,
+   "parHigh": 113,
+   "compare": 113,
+   "confidence": "B",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Apogee meter per AquascapeGuide aggregate, 100%, straight under the light, water/air not stated: modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 36,
+    "tankIn": [
+     40,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 18
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "asg-vivio-12",
+   "fixture": "Beamswork Vivio 36-40 in, 12 in below (watts unknown, 36 W assumed)",
+   "group": "apogee-air",
+   "parLow": 65,
+   "parHigh": 65,
+   "compare": 65,
+   "confidence": "C",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Apogee per AquascapeGuide; wattage assumed",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 36,
+    "tankIn": [
+     42.22222222222222,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "asg-chi90pro-12",
+   "fixture": "Chihiros WRGB II 90 Pro (100 W, 36 in), 12 in below",
+   "group": "phone-app",
+   "parLow": 204,
+   "parHigh": 306,
+   "compare": 255,
+   "confidence": "C",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Samsung S22 Ultra with the Photone app (not a PAR meter), 100%, modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 100,
+    "tankIn": [
+     40,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "asg-chi90pro-18",
+   "fixture": "Chihiros WRGB II 90 Pro (100 W, 36 in), 18 in below",
+   "group": "phone-app",
+   "parLow": 124,
+   "parHigh": 186,
+   "compare": 155,
+   "confidence": "C",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "Samsung S22 Ultra with the Photone app (not a PAR meter), 100%, modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 100,
+    "tankIn": [
+     40,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 18
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "asg-fluval59-12",
+   "fixture": "Fluval Plant 3.0 (59 W, 48-60 in), 12 in below",
+   "group": "fluval",
+   "parLow": 130,
+   "parHigh": 142,
+   "compare": 136,
+   "confidence": "B",
+   "sources": [
+    "https://www.aquascapeguide.com/post/par-readings-for-planted-aquarium-lights"
+   ],
+   "notes": "online data, conditions unstated, modelled in air",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 59,
+    "tankIn": [
+     60,
+     30,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-in-air",
+    "atDepthIn": 12
+   },
+   "tier": "anecdotal-air-or-unstated"
+  },
+  {
+   "id": "apd-sky16-6",
+   "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 165,
+   "parHigh": 165,
+   "compare": 165,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/92shKZhhf/NICREW-SkyLED"
+   ],
+   "notes": "extra depth of the same page (apd-sky16-12); centre reading 165 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 16,
+    "tankIn": [
+     16.666666666666668,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-sky16-9",
+   "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 106,
+   "parHigh": 106,
+   "compare": 106,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/92shKZhhf/NICREW-SkyLED"
+   ],
+   "notes": "extra depth of the same page (apd-sky16-12); centre reading 106 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 16,
+    "tankIn": [
+     16.666666666666668,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-sky16-15",
+   "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 58,
+   "parHigh": 58,
+   "compare": 58,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/92shKZhhf/NICREW-SkyLED"
+   ],
+   "notes": "extra depth of the same page (apd-sky16-12); centre reading 58 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 16,
+    "tankIn": [
+     16.666666666666668,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-hl3040-6",
+   "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 215,
+   "parHigh": 215,
+   "compare": 215,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/nNHCguTrC/NICREW-HL-3040"
+   ],
+   "notes": "extra depth of the same page (apd-hl3040-12); centre reading 215 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     15.555555555555555,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-hl3040-9",
+   "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 109,
+   "parHigh": 109,
+   "compare": 109,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/nNHCguTrC/NICREW-HL-3040"
+   ],
+   "notes": "extra depth of the same page (apd-hl3040-12); centre reading 109 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     15.555555555555555,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-hl3040-15",
+   "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 60,
+   "parHigh": 60,
+   "compare": 60,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/nNHCguTrC/NICREW-HL-3040"
+   ],
+   "notes": "extra depth of the same page (apd-hl3040-12); centre reading 60 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     15.555555555555555,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-classic11-6",
+   "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 170,
+   "parHigh": 170,
+   "compare": 170,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/7w6HETML0/NICREW-ClassicLED"
+   ],
+   "notes": "extra depth of the same page (apd-classic11-12); centre reading 170 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 11,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-classic11-9",
+   "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 115,
+   "parHigh": 115,
+   "compare": 115,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/7w6HETML0/NICREW-ClassicLED"
+   ],
+   "notes": "extra depth of the same page (apd-classic11-12); centre reading 115 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 11,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-classic11-15",
+   "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 63,
+   "parHigh": 63,
+   "compare": 63,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/7w6HETML0/NICREW-ClassicLED"
+   ],
+   "notes": "extra depth of the same page (apd-classic11-12); centre reading 63 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 11,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-bright18-6",
+   "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 298,
+   "parHigh": 298,
+   "compare": 298,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/DKj_uS8T-/NICREW-BrightLED-ADE-400C"
+   ],
+   "notes": "extra depth of the same page (apd-bright18-12); centre reading 298 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-bright18-9",
+   "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 204,
+   "parHigh": 204,
+   "compare": 204,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/DKj_uS8T-/NICREW-BrightLED-ADE-400C"
+   ],
+   "notes": "extra depth of the same page (apd-bright18-12); centre reading 204 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-bright18-15",
+   "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 114,
+   "parHigh": 114,
+   "compare": 114,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/DKj_uS8T-/NICREW-BrightLED-ADE-400C"
+   ],
+   "notes": "extra depth of the same page (apd-bright18-12); centre reading 114 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-white",
+    "watts": 18,
+    "tankIn": [
+     17.77777777777778,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-chi30-6",
+   "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 335,
+   "parHigh": 335,
+   "compare": 335,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/NIkBpM8yy/Chihiros-RGB-30"
+   ],
+   "notes": "extra depth of the same page (apd-chi30-12); centre reading 335 at 6 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 25,
+    "tankIn": [
+     11.11111111111111,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 6
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-chi30-9",
+   "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 191,
+   "parHigh": 191,
+   "compare": 191,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/NIkBpM8yy/Chihiros-RGB-30"
+   ],
+   "notes": "extra depth of the same page (apd-chi30-12); centre reading 191 at 9 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 25,
+    "tankIn": [
+     11.11111111111111,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 9
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  },
+  {
+   "id": "apd-chi30-15",
+   "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+   "group": "aquariumpardata",
+   "parLow": 99,
+   "parHigh": 99,
+   "compare": 99,
+   "confidence": "B",
+   "sources": [
+    "https://aquariumpardata.com/fixtures/NIkBpM8yy/Chihiros-RGB-30"
+   ],
+   "notes": "extra depth of the same page (apd-chi30-12); centre reading 99 at 15 in;  page says in water: modelled as depth below the surface in water",
+   "sim": {
+    "type": "led",
+    "tech": "led-planted",
+    "watts": 25,
+    "tankIn": [
+     11.11111111111111,
+     20,
+     20
+    ],
+    "waterDepthIn": 20,
+    "heightAboveWaterIn": 1,
+    "measure": "center-at-depth",
+    "atDepthIn": 15
+   },
+   "tier": "primary-seneye-water",
+   "derived": true
+  }
+ ]
+}

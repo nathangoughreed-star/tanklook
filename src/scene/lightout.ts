@@ -10,6 +10,7 @@ import { groundHeight, groundInsideBy, type Ground } from './terrain';
 import { shadeAt, shadesOf, type Shade } from './shade';
 import type { Item, LidType, LightSettings, LightTech, LightType, Tank, WaterSettings } from './types';
 import { lightProduct, type LightProduct } from '../data/gearCatalog';
+import lightTune from '../data/lightTune.json';
 
 // ---------- fixture geometry (was render/lighting.ts) ----------
 
@@ -108,7 +109,10 @@ export const LUXW: Band = [13, 111, 21];
 export const KWATER: Band = [0.012, 0.07, 0.35];
 /** How much of the water's visual tint (`opacity`, as `waterK`) also dims the light. */
 export const TINT_SHARE = 0.5;
-export const NWATER = 1.33, FRESNEL = 0.97, GLASS_LID = 0.9, MESH_LID = 0.8, WALL_W = 0.7;
+export const NWATER = 1.33, FRESNEL = 0.97, GLASS_LID = 0.9, MESH_LID = 0.8;
+/** Fitted values (src/data/lightTune.json, lane LM2); mutable so test/lm2-fit.test.ts can scan them. wallW: weight of the side-glass mirror images. */
+export const TUNE = { wallW: lightTune.wallW, led: lightTune.led, k: lightTune.k };
+export const WALL_W = lightTune.wallW;
 
 export interface Tech {
   label: string;
@@ -158,6 +162,7 @@ export const TECHS: Record<LightTech, Tech> = {
   'mh': { label: 'Metal halide, 10-14K', on: ['pendant'], k: [10000, 14000, 10000], ppe: 0.83, eta: 0.77, split: [0.24, 0.57, 0.19], unc: 0.5 },
   'mh-20k': { label: 'Metal halide, 20K', on: ['pendant'], k: [18000, 20000, 20000], ppe: 0.47, eta: 0.77, split: [0.45, 0.42, 0.13], unc: 0.5 },
 };
+const LED_TECH = new Set<LightTech>(['led-white', 'led-planted', 'led-reef']);
 export const TECH_IDS = Object.keys(TECHS) as LightTech[];
 
 /**
@@ -458,10 +463,10 @@ export function lightEnv(S: LightScene): LightEnv | null {
   const sub = w.on && l.type === 'led' ? lightProduct(l.product) : undefined;
   if (sub?.mount === 'submersible') { const y = waterY(T, w.level) - SUB_DROP - sub.heightMm / 2; for (const e of E) e[1] = y; }
   const env: LightEnv = {
-    E, phi: (l.watts * tech.ppe * tech.eta) / Math.max(E.length, 1), m, norm: line ? lineNorm(m) : pointNorm(m), ind: [0, 0, 0],
-    split: tech.split, k: KWATER.map(k => k / 1000 + tint) as Band,
+    E, phi: (l.watts * tech.ppe * tech.eta * (LED_TECH.has(techOf(l)) ? TUNE.led : 1)) / Math.max(E.length, 1), m, norm: line ? lineNorm(m) : pointNorm(m), ind: [0, 0, 0],
+    split: tech.split, k: KWATER.map(k => (k * TUNE.k) / 1000 + tint) as Band,
     ys: w.on ? waterY(T, w.level) : -Infinity, trans: S.lid === 'glass' ? GLASS_LID : S.lid === 'mesh' ? MESH_LID : 1,
-    walls: shapeOf(T) === 'rect' ? { L: T.L, D: T.D, w: WALL_W } : null, scale: 1,
+    walls: shapeOf(T) === 'rect' ? { L: T.L, D: T.D, w: TUNE.wallW } : null, scale: 1,
   };
   env.ind = bounce(S, env);
   return env;

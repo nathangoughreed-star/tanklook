@@ -1,0 +1,6 @@
+{
+  "note": "LM2 (R229): values fitted to evidence by test/lm2-fit.test.ts, see research/light/lm2-tuning.md. wallW = weight of the side-glass mirror images; k = multiplier on the pure-water absorption KWATER; led = efficiency multiplier on the generic white / planted / reef LED bars.",
+  "wallW": 0,
+  "led": 1.15,
+  "k": 1
+}

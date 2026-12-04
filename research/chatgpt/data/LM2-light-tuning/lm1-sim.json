@@ -1,0 +1,1090 @@
+[
+ {
+  "id": "apd-chi60-12",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 60 (50 W, 22 in), 12 in",
+  "watts": 50,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 146.1,
+  "substrateMean": 48.3,
+  "expected": [
+   65,
+   87
+  ],
+  "errPct": 68,
+  "inRange": false
+ },
+ {
+  "id": "apd-chi60-18",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 60, 18 in",
+  "watts": 50,
+  "tech": "led-planted",
+  "depthIn": 18,
+  "ours": 84.8,
+  "substrateMean": 48.3,
+  "expected": [
+   50,
+   54
+  ],
+  "errPct": 57,
+  "inRange": false
+ },
+ {
+  "id": "apd-chi60-24",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 60, 24 in",
+  "watts": 50,
+  "tech": "led-planted",
+  "depthIn": 24,
+  "ours": 53.8,
+  "substrateMean": 48.3,
+  "expected": [
+   34,
+   36
+  ],
+  "errPct": 49,
+  "inRange": false
+ },
+ {
+  "id": "apd-bw60-12",
+  "group": "aquariumpardata",
+  "fixture": "BeamsWork DA FSPEC 60 (30 W, 25 in), 12 in",
+  "watts": 30,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 81.5,
+  "substrateMean": 27.5,
+  "expected": [
+   71,
+   96
+  ],
+  "errPct": -15,
+  "inRange": true
+ },
+ {
+  "id": "apd-bw60-18",
+  "group": "aquariumpardata",
+  "fixture": "BeamsWork DA FSPEC 60, 18 in",
+  "watts": 30,
+  "tech": "led-planted",
+  "depthIn": 18,
+  "ours": 48.6,
+  "substrateMean": 27.5,
+  "expected": [
+   53,
+   64
+  ],
+  "errPct": -24,
+  "inRange": false
+ },
+ {
+  "id": "apd-bw60-24",
+  "group": "aquariumpardata",
+  "fixture": "BeamsWork DA FSPEC 60, 24 in",
+  "watts": 30,
+  "tech": "led-planted",
+  "depthIn": 24,
+  "ours": 31.3,
+  "substrateMean": 27.5,
+  "expected": [
+   39,
+   42
+  ],
+  "errPct": -26,
+  "inRange": false
+ },
+ {
+  "id": "apd-ts900e-12",
+  "group": "aquariumpardata",
+  "fixture": "Twinstar 900E (60 W, 35 in), 12 in",
+  "watts": 60,
+  "tech": "led-white",
+  "depthIn": 12,
+  "ours": 128.4,
+  "substrateMean": 46.4,
+  "expected": [
+   68,
+   159
+  ],
+  "errPct": -19,
+  "inRange": true
+ },
+ {
+  "id": "apd-ts900e-18",
+  "group": "aquariumpardata",
+  "fixture": "Twinstar 900E, 18 in",
+  "watts": 60,
+  "tech": "led-white",
+  "depthIn": 18,
+  "ours": 82.1,
+  "substrateMean": 46.4,
+  "expected": [
+   66,
+   117
+  ],
+  "errPct": -30,
+  "inRange": true
+ },
+ {
+  "id": "apd-ts900sa-12",
+  "group": "aquariumpardata",
+  "fixture": "Twinstar 900SA v3 (65 W, 35 in), 12 in",
+  "watts": 65,
+  "tech": "led-white",
+  "depthIn": 12,
+  "ours": 141.4,
+  "substrateMean": 50.9,
+  "expected": [
+   119,
+   218
+  ],
+  "errPct": -35,
+  "inRange": true
+ },
+ {
+  "id": "apd-ts900sa-18",
+  "group": "aquariumpardata",
+  "fixture": "Twinstar 900SA v3, 18 in",
+  "watts": 65,
+  "tech": "led-white",
+  "depthIn": 18,
+  "ours": 90,
+  "substrateMean": 50.9,
+  "expected": [
+   101,
+   165
+  ],
+  "errPct": -45,
+  "inRange": false
+ },
+ {
+  "id": "apd-ts90b-12",
+  "group": "aquariumpardata",
+  "fixture": "Twinstar 90B (33 W, 30 in), 12 in",
+  "watts": 33,
+  "tech": "led-white",
+  "depthIn": 12,
+  "ours": 79.8,
+  "substrateMean": 27.9,
+  "expected": [
+   75,
+   126
+  ],
+  "errPct": -37,
+  "inRange": true
+ },
+ {
+  "id": "apd-sky16-12",
+  "group": "aquariumpardata",
+  "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+  "watts": 16,
+  "tech": "led-white",
+  "depthIn": 12,
+  "ours": 73.1,
+  "substrateMean": 26.4,
+  "expected": [
+   38,
+   81
+  ],
+  "errPct": -10,
+  "inRange": true
+ },
+ {
+  "id": "apd-hl3040-12",
+  "group": "aquariumpardata",
+  "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 12,
+  "ours": 84.6,
+  "substrateMean": 30.4,
+  "expected": [
+   39,
+   77
+  ],
+  "errPct": 10,
+  "inRange": false
+ },
+ {
+  "id": "apd-classic11-12",
+  "group": "aquariumpardata",
+  "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+  "watts": 11,
+  "tech": "led-white",
+  "depthIn": 12,
+  "ours": 48.8,
+  "substrateMean": 17.8,
+  "expected": [
+   46,
+   80
+  ],
+  "errPct": -39,
+  "inRange": true
+ },
+ {
+  "id": "apd-bright18-12",
+  "group": "aquariumpardata",
+  "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 12,
+  "ours": 79.8,
+  "substrateMean": 29.1,
+  "expected": [
+   71,
+   151
+  ],
+  "errPct": -47,
+  "inRange": true
+ },
+ {
+  "id": "apd-chi30-12",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+  "watts": 25,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 129.7,
+  "substrateMean": 45.3,
+  "expected": [
+   71,
+   132
+  ],
+  "errPct": -2,
+  "inRange": true
+ },
+ {
+  "id": "apd-fugeray5-12",
+  "group": "aquariumpardata",
+  "fixture": "Finnex FugeRay Planted+ (5 W, 10 in), 12 in",
+  "watts": 5,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 19.1,
+  "substrateMean": 5.8,
+  "expected": [
+   17,
+   21
+  ],
+  "errPct": -9,
+  "inRange": true
+ },
+ {
+  "id": "apd-aqueon12-12",
+  "group": "aquariumpardata",
+  "fixture": "Aqueon Planted clip (12 W, 8 in), 12 in",
+  "watts": 12,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 47.4,
+  "substrateMean": 14.2,
+  "expected": [
+   63,
+   87
+  ],
+  "errPct": -46,
+  "inRange": false
+ },
+ {
+  "id": "por-sky30",
+  "group": "portland-in-air",
+  "fixture": "Nicrew SkyLED Plus (30 W, 34 in), 12 in in air",
+  "watts": 30,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 66,
+  "substrateMean": 23.7,
+  "expected": [
+   85.5,
+   104.50000000000001
+  ],
+  "errPct": -31,
+  "inRange": false
+ },
+ {
+  "id": "por-stingray",
+  "group": "portland-in-air",
+  "fixture": "Finnex Stingray 3 (35.6 W, 48 in), 12 in in air",
+  "watts": 35.6,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 58.9,
+  "substrateMean": 22.7,
+  "expected": [
+   81,
+   99.00000000000001
+  ],
+  "errPct": -35,
+  "inRange": false
+ },
+ {
+  "id": "por-satpro",
+  "group": "portland-in-air",
+  "fixture": "Current Satellite Plus Pro (65 W, 48 in), 12 in in air",
+  "watts": 65,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 107.6,
+  "substrateMean": 41.4,
+  "expected": [
+   139.5,
+   170.5
+  ],
+  "errPct": -31,
+  "inRange": false
+ },
+ {
+  "id": "jbl68-3.9",
+  "group": "jbl",
+  "fixture": "JBL LED Solar Natur (68 W, 45 in), 3.9 in below the surface",
+  "watts": 68,
+  "tech": "led-white",
+  "depthIn": 3.9,
+  "ours": 166.4,
+  "substrateMean": 24.9,
+  "expected": [
+   328.7,
+   363.3
+  ],
+  "errPct": -52,
+  "inRange": false
+ },
+ {
+  "id": "jbl68-7.9",
+  "group": "jbl",
+  "fixture": "JBL LED Solar Natur (68 W, 45 in), 7.9 in below the surface",
+  "watts": 68,
+  "tech": "led-white",
+  "depthIn": 7.9,
+  "ours": 149.4,
+  "substrateMean": 24.9,
+  "expected": [
+   218.5,
+   241.5
+  ],
+  "errPct": -35,
+  "inRange": false
+ },
+ {
+  "id": "jbl68-15.7",
+  "group": "jbl",
+  "fixture": "JBL LED Solar Natur (68 W, 45 in), 15.7 in below the surface",
+  "watts": 68,
+  "tech": "led-white",
+  "depthIn": 15.7,
+  "ours": 96.7,
+  "substrateMean": 24.9,
+  "expected": [
+   124.44999999999999,
+   137.55
+  ],
+  "errPct": -26,
+  "inRange": false
+ },
+ {
+  "id": "jbl68-23.6",
+  "group": "jbl",
+  "fixture": "JBL LED Solar Natur (68 W, 45 in), 23.6 in below the surface",
+  "watts": 68,
+  "tech": "led-white",
+  "depthIn": 23.6,
+  "ours": 64,
+  "substrateMean": 24.9,
+  "expected": [
+   95.94999999999999,
+   106.05000000000001
+  ],
+  "errPct": -37,
+  "inRange": false
+ },
+ {
+  "id": "fluval22-3.15",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (22 W, 24 in), 3.15 in below",
+  "watts": 22,
+  "tech": "led-planted",
+  "depthIn": 3.15,
+  "ours": 91.8,
+  "substrateMean": 20.5,
+  "expected": [
+   419.9,
+   464.1
+  ],
+  "errPct": -79,
+  "inRange": false
+ },
+ {
+  "id": "fluval22-5.9",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (22 W, 24 in), 5.9 in below",
+  "watts": 22,
+  "tech": "led-planted",
+  "depthIn": 5.9,
+  "ours": 102.9,
+  "substrateMean": 20.5,
+  "expected": [
+   215.64999999999998,
+   238.35000000000002
+  ],
+  "errPct": -55,
+  "inRange": false
+ },
+ {
+  "id": "fluval22-11.8",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (22 W, 24 in), 11.8 in below",
+  "watts": 22,
+  "tech": "led-planted",
+  "depthIn": 11.8,
+  "ours": 62.4,
+  "substrateMean": 20.5,
+  "expected": [
+   76,
+   84
+  ],
+  "errPct": -22,
+  "inRange": false
+ },
+ {
+  "id": "fluval32-3.15",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (32 W, 34 in), 3.15 in below",
+  "watts": 32,
+  "tech": "led-planted",
+  "depthIn": 3.15,
+  "ours": 95.7,
+  "substrateMean": 25.2,
+  "expected": [
+   430.34999999999997,
+   475.65000000000003
+  ],
+  "errPct": -79,
+  "inRange": false
+ },
+ {
+  "id": "fluval32-5.9",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (32 W, 34 in), 5.9 in below",
+  "watts": 32,
+  "tech": "led-planted",
+  "depthIn": 5.9,
+  "ours": 109.5,
+  "substrateMean": 25.2,
+  "expected": [
+   239.39999999999998,
+   264.6
+  ],
+  "errPct": -57,
+  "inRange": false
+ },
+ {
+  "id": "fluval32-11.8",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (32 W, 34 in), 11.8 in below",
+  "watts": 32,
+  "tech": "led-planted",
+  "depthIn": 11.8,
+  "ours": 71.5,
+  "substrateMean": 25.2,
+  "expected": [
+   101.64999999999999,
+   112.35000000000001
+  ],
+  "errPct": -33,
+  "inRange": false
+ },
+ {
+  "id": "fluval46-3.15",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (46 W, 46 in), 3.15 in below",
+  "watts": 46,
+  "tech": "led-planted",
+  "depthIn": 3.15,
+  "ours": 102.4,
+  "substrateMean": 30.2,
+  "expected": [
+   446.5,
+   493.5
+  ],
+  "errPct": -78,
+  "inRange": false
+ },
+ {
+  "id": "fluval46-5.9",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (46 W, 46 in), 5.9 in below",
+  "watts": 46,
+  "tech": "led-planted",
+  "depthIn": 5.9,
+  "ours": 118.1,
+  "substrateMean": 30.2,
+  "expected": [
+   253.64999999999998,
+   280.35
+  ],
+  "errPct": -56,
+  "inRange": false
+ },
+ {
+  "id": "fluval46-11.8",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (46 W, 46 in), 11.8 in below",
+  "watts": 46,
+  "tech": "led-planted",
+  "depthIn": 11.8,
+  "ours": 80.2,
+  "substrateMean": 30.2,
+  "expected": [
+   106.39999999999999,
+   117.60000000000001
+  ],
+  "errPct": -28,
+  "inRange": false
+ },
+ {
+  "id": "fluval46-w18",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (46 W, 46 in) at 18 in water depth (Hagen via UKAPS)",
+  "watts": 46,
+  "tech": "led-planted",
+  "depthIn": 18,
+  "ours": 59.8,
+  "substrateMean": 43.2,
+  "expected": [
+   66,
+   66
+  ],
+  "errPct": -9,
+  "inRange": false
+ },
+ {
+  "id": "fluval46-w24",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (46 W, 46 in) at 24 in water depth (Hagen via UKAPS)",
+  "watts": 46,
+  "tech": "led-planted",
+  "depthIn": 24,
+  "ours": 42.9,
+  "substrateMean": 32.4,
+  "expected": [
+   40,
+   40
+  ],
+  "errPct": 7,
+  "inRange": false
+ },
+ {
+  "id": "gen-vivid2-45",
+  "group": "gensou",
+  "fixture": "Chihiros Vivid II 45 cm (~35 W), 11.8 in water",
+  "watts": 35,
+  "tech": "led-planted",
+  "depthIn": 11.8,
+  "ours": 123.9,
+  "substrateMean": 93.9,
+  "expected": [
+   110,
+   130
+  ],
+  "errPct": 3,
+  "inRange": true
+ },
+ {
+  "id": "gen-wrgb2-60",
+  "group": "gensou",
+  "fixture": "Chihiros WRGB II 60 cm (~75 W), 14.2 in water",
+  "watts": 75,
+  "tech": "led-planted",
+  "depthIn": 14.2,
+  "ours": 185.4,
+  "substrateMean": 142.3,
+  "expected": [
+   130,
+   150
+  ],
+  "errPct": 32,
+  "inRange": false
+ },
+ {
+  "id": "finnex-hlc-5",
+  "group": "fishtanksetups",
+  "fixture": "Finnex Planted+ 24/7 HLC (19 W, 24 in), 5 in below the surface",
+  "watts": 19,
+  "tech": "led-planted",
+  "depthIn": 5,
+  "ours": 152.5,
+  "substrateMean": 32.5,
+  "expected": [
+   155,
+   155
+  ],
+  "errPct": -2,
+  "inRange": false
+ },
+ {
+  "id": "finnex-hlc-9.5",
+  "group": "fishtanksetups",
+  "fixture": "Finnex Planted+ 24/7 HLC (19 W, 24 in), 9.5 in below the surface",
+  "watts": 19,
+  "tech": "led-planted",
+  "depthIn": 9.5,
+  "ours": 89.8,
+  "substrateMean": 32.5,
+  "expected": [
+   127,
+   127
+  ],
+  "errPct": -29,
+  "inRange": false
+ },
+ {
+  "id": "t5-2x54-30",
+  "group": "t5",
+  "fixture": "2 x 54 W T5HO, 30 in above the substrate",
+  "watts": 108,
+  "tech": "t5-refl",
+  "depthIn": 20,
+  "ours": 35.4,
+  "substrateMean": 29.5,
+  "expected": [
+   50,
+   70
+  ],
+  "errPct": -41,
+  "inRange": false
+ },
+ {
+  "id": "t5-1x54-24",
+  "group": "t5",
+  "fixture": "1 x 54 W T5HO at the top of a 24 in tank",
+  "watts": 54,
+  "tech": "t5-refl",
+  "depthIn": 22,
+  "ours": 28.5,
+  "substrateMean": 21.5,
+  "expected": [
+   35,
+   45
+  ],
+  "errPct": -29,
+  "inRange": false
+ },
+ {
+  "id": "t5-2x55-20",
+  "group": "t5",
+  "fixture": "2 x 55 W T5HO, 20 in from the substrate (45 gal 36 x 18 x 12)",
+  "watts": 110,
+  "tech": "t5-refl",
+  "depthIn": 12,
+  "ours": 71.3,
+  "substrateMean": 55.6,
+  "expected": [
+   35,
+   50
+  ],
+  "errPct": 59,
+  "inRange": false
+ },
+ {
+  "id": "t5-2x35-25",
+  "group": "t5",
+  "fixture": "2 x 35 W T5HO (29 in), 32 x 18 x 25 in, 3 in above water",
+  "watts": 70,
+  "tech": "t5-refl",
+  "depthIn": 25,
+  "ours": 34.3,
+  "substrateMean": 27.4,
+  "expected": [
+   80,
+   80
+  ],
+  "errPct": -57,
+  "inRange": false
+ },
+ {
+  "id": "apogee-fluval59-gravel",
+  "group": "apogee-water",
+  "fixture": "Fluval Plant 3.0 (59 W, 48-60 in) over a 90 gal, 23 in to gravel, glass top, centre brace, 100%",
+  "watts": 59,
+  "tech": "led-planted",
+  "depthIn": 21,
+  "ours": 56.5,
+  "substrateMean": 41.8,
+  "expected": [
+   51,
+   52
+  ],
+  "errPct": 10,
+  "inRange": false
+ },
+ {
+  "id": "apogee-fluval59-15in",
+  "group": "apogee-water",
+  "fixture": "same, 15 in below the lights (mid-water)",
+  "watts": 59,
+  "tech": "led-planted",
+  "depthIn": 13,
+  "ours": 90.6,
+  "substrateMean": 41.8,
+  "expected": [
+   87,
+   91
+  ],
+  "errPct": 2,
+  "inRange": true
+ },
+ {
+  "id": "aco-fluval59-75gal",
+  "group": "apogee-water",
+  "fixture": "Fluval Plant 3.0 (59 W) over a 75 gal through a Versa-Top, at the substrate",
+  "watts": 59,
+  "tech": "led-planted",
+  "depthIn": 20,
+  "ours": 59.7,
+  "substrateMean": 43.9,
+  "expected": [
+   63,
+   63
+  ],
+  "errPct": -5,
+  "inRange": false
+ },
+ {
+  "id": "asg-hygger36-12",
+  "group": "apogee-air",
+  "fixture": "Hygger 24/7 Planted (36 W, 36 in), 12 in below",
+  "watts": 36,
+  "tech": "led-white",
+  "depthIn": 12,
+  "ours": 76,
+  "substrateMean": 27.6,
+  "expected": [
+   132,
+   132
+  ],
+  "errPct": -42,
+  "inRange": false
+ },
+ {
+  "id": "asg-hygger36-18",
+  "group": "apogee-air",
+  "fixture": "Hygger 24/7 Planted (36 W, 36 in), 18 in below",
+  "watts": 36,
+  "tech": "led-white",
+  "depthIn": 18,
+  "ours": 48.7,
+  "substrateMean": 27.6,
+  "expected": [
+   113,
+   113
+  ],
+  "errPct": -57,
+  "inRange": false
+ },
+ {
+  "id": "asg-vivio-12",
+  "group": "apogee-air",
+  "fixture": "Beamswork Vivio 36-40 in, 12 in below (watts unknown, 36 W assumed)",
+  "watts": 36,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 72.6,
+  "substrateMean": 26.6,
+  "expected": [
+   65,
+   65
+  ],
+  "errPct": 12,
+  "inRange": false
+ },
+ {
+  "id": "asg-chi90pro-12",
+  "group": "phone-app",
+  "fixture": "Chihiros WRGB II 90 Pro (100 W, 36 in), 12 in below",
+  "watts": 100,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 210.5,
+  "substrateMean": 76.4,
+  "expected": [
+   204,
+   306
+  ],
+  "errPct": -17,
+  "inRange": true
+ },
+ {
+  "id": "asg-chi90pro-18",
+  "group": "phone-app",
+  "fixture": "Chihiros WRGB II 90 Pro (100 W, 36 in), 18 in below",
+  "watts": 100,
+  "tech": "led-planted",
+  "depthIn": 18,
+  "ours": 135,
+  "substrateMean": 76.4,
+  "expected": [
+   124,
+   186
+  ],
+  "errPct": -13,
+  "inRange": true
+ },
+ {
+  "id": "asg-fluval59-12",
+  "group": "fluval",
+  "fixture": "Fluval Plant 3.0 (59 W, 48-60 in), 12 in below",
+  "watts": 59,
+  "tech": "led-planted",
+  "depthIn": 12,
+  "ours": 87.9,
+  "substrateMean": 34.6,
+  "expected": [
+   130,
+   142
+  ],
+  "errPct": -35,
+  "inRange": false
+ },
+ {
+  "id": "apd-sky16-6",
+  "group": "aquariumpardata",
+  "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+  "watts": 16,
+  "tech": "led-white",
+  "depthIn": 6,
+  "ours": 141.4,
+  "substrateMean": 26.4,
+  "expected": [
+   165,
+   165
+  ],
+  "errPct": -14,
+  "inRange": false
+ },
+ {
+  "id": "apd-sky16-9",
+  "group": "aquariumpardata",
+  "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+  "watts": 16,
+  "tech": "led-white",
+  "depthIn": 9,
+  "ours": 101.4,
+  "substrateMean": 26.4,
+  "expected": [
+   106,
+   106
+  ],
+  "errPct": -4,
+  "inRange": false
+ },
+ {
+  "id": "apd-sky16-15",
+  "group": "aquariumpardata",
+  "fixture": "NICREW SkyLED (16 W, 15 in), 12 in",
+  "watts": 16,
+  "tech": "led-white",
+  "depthIn": 15,
+  "ours": 54.1,
+  "substrateMean": 26.4,
+  "expected": [
+   58,
+   58
+  ],
+  "errPct": -7,
+  "inRange": false
+ },
+ {
+  "id": "apd-hl3040-6",
+  "group": "aquariumpardata",
+  "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 6,
+  "ours": 167,
+  "substrateMean": 30.4,
+  "expected": [
+   215,
+   215
+  ],
+  "errPct": -22,
+  "inRange": false
+ },
+ {
+  "id": "apd-hl3040-9",
+  "group": "aquariumpardata",
+  "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 9,
+  "ours": 118.4,
+  "substrateMean": 30.4,
+  "expected": [
+   109,
+   109
+  ],
+  "errPct": 9,
+  "inRange": false
+ },
+ {
+  "id": "apd-hl3040-15",
+  "group": "aquariumpardata",
+  "fixture": "NICREW HL-3040 (18 W, 14 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 15,
+  "ours": 62.2,
+  "substrateMean": 30.4,
+  "expected": [
+   60,
+   60
+  ],
+  "errPct": 4,
+  "inRange": false
+ },
+ {
+  "id": "apd-classic11-6",
+  "group": "aquariumpardata",
+  "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+  "watts": 11,
+  "tech": "led-white",
+  "depthIn": 6,
+  "ours": 92.7,
+  "substrateMean": 17.8,
+  "expected": [
+   170,
+   170
+  ],
+  "errPct": -45,
+  "inRange": false
+ },
+ {
+  "id": "apd-classic11-9",
+  "group": "aquariumpardata",
+  "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+  "watts": 11,
+  "tech": "led-white",
+  "depthIn": 9,
+  "ours": 67.1,
+  "substrateMean": 17.8,
+  "expected": [
+   115,
+   115
+  ],
+  "errPct": -42,
+  "inRange": false
+ },
+ {
+  "id": "apd-classic11-15",
+  "group": "aquariumpardata",
+  "fixture": "NICREW ClassicLED (11 W, 16 in), 12 in",
+  "watts": 11,
+  "tech": "led-white",
+  "depthIn": 15,
+  "ours": 36.4,
+  "substrateMean": 17.8,
+  "expected": [
+   63,
+   63
+  ],
+  "errPct": -42,
+  "inRange": false
+ },
+ {
+  "id": "apd-bright18-6",
+  "group": "aquariumpardata",
+  "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 6,
+  "ours": 151.6,
+  "substrateMean": 29.1,
+  "expected": [
+   298,
+   298
+  ],
+  "errPct": -49,
+  "inRange": false
+ },
+ {
+  "id": "apd-bright18-9",
+  "group": "aquariumpardata",
+  "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 9,
+  "ours": 109.8,
+  "substrateMean": 29.1,
+  "expected": [
+   204,
+   204
+  ],
+  "errPct": -46,
+  "inRange": false
+ },
+ {
+  "id": "apd-bright18-15",
+  "group": "aquariumpardata",
+  "fixture": "NICREW BrightLED (18 W, 16 in), 12 in",
+  "watts": 18,
+  "tech": "led-white",
+  "depthIn": 15,
+  "ours": 59.5,
+  "substrateMean": 29.1,
+  "expected": [
+   114,
+   114
+  ],
+  "errPct": -48,
+  "inRange": false
+ },
+ {
+  "id": "apd-chi30-6",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+  "watts": 25,
+  "tech": "led-planted",
+  "depthIn": 6,
+  "ours": 282.6,
+  "substrateMean": 45.3,
+  "expected": [
+   335,
+   335
+  ],
+  "errPct": -16,
+  "inRange": false
+ },
+ {
+  "id": "apd-chi30-9",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+  "watts": 25,
+  "tech": "led-planted",
+  "depthIn": 9,
+  "ours": 189.2,
+  "substrateMean": 45.3,
+  "expected": [
+   191,
+   191
+  ],
+  "errPct": -1,
+  "inRange": false
+ },
+ {
+  "id": "apd-chi30-15",
+  "group": "aquariumpardata",
+  "fixture": "Chihiros RGB 30 (25 W, 10 in), 12 in",
+  "watts": 25,
+  "tech": "led-planted",
+  "depthIn": 15,
+  "ours": 92.7,
+  "substrateMean": 45.3,
+  "expected": [
+   99,
+   99
+  ],
+  "errPct": -6,
+  "inRange": false
+ }
+]
