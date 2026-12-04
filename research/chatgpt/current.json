@@ -249,24 +249,17 @@
       ]
     },
     "R229": {
-      "stage": "implementing",
-      "next": "nathan",
-      "action": "decide: let LM2 land (needs a re-bless of example-lock rows) or hold until ChatGPT reviews; LM2 code is unqueued, its failed entry was test locks, not a bug",
-      "state": "nathan-decision",
-      "verified": "2026-12-04T16:18:31Z",
+      "stage": "held",
+      "next": "none",
+      "action": "LM2 light tuning HELD as experimental; lands only if Nathan explicitly accepts the failed criterion. Open work: record actual watts/channel output/geometry/mounting height with meter readings; treat the 11 other-meter rows as comparison, not blind validation; judge the edge-brightness map separately with lateral readings or matched screenshots; do not reinstate wallW 0.1 for visual continuity",
+      "state": "backlog",
+      "verified": "2026-12-04T16:23:27Z",
       "evidence": [
-        "72aacfba on origin/main and in live build f2035c71",
-        "3bb70ab1 on origin/main and in live build f2035c71",
-        "research/light/lm1-check.md",
-        "requests.md 2026-11-30 sweep"
+        "PR#3 comment 7416407192 (ChatGPT review of 59acb1df: acceptance failed, 39.0% vs 25%)",
+        "research/light/lm2-criterion.md",
+        "failed/ready entry was example-lock rows (tech.test.ts:164, gearFilters.test.ts:84)"
       ],
-      "blocker": null,
-      "note": "12-04: failed queue entry cause = example LOCK rows legitimately move (tech.test.ts:164, gearFilters.test.ts:84); LM2 holds its fix unqueued pending Nathan",
-      "decision": "optional",
-      "question": "LM2 tuned the light model but missed its own held-out criterion and would flip 81 plant states. Let it land now or hold for ChatGPT review?",
-      "recommendation": "Hold until ChatGPT reviews the packet on PR#3.",
-      "reason": "Predeclared leave-one-lamp-out 25% missed (39%); single Seneye source; visible plant-gate change; also raises the risk figure in the example locks (planted 7.246 -> 7.851, iwagumi 5.774 -> 6.156, more rows).",
-      "tier": 2
+      "note": "12-04: review complete; hold applied per Nathan (no further waiting question)"
     },
     "R281": {
       "stage": "proposed",
@@ -838,14 +831,15 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1 baseline profiling and shortlist, then bounded prototypes, PR#3 review, one owner package",
+      "action": "PO1 resumes pinned baseline re-run, A/A noise run and shortlist; baseline 63/63 finished 10:36 local, session had been idle since 10:47 with no job running, woken 11:20",
       "state": "executing",
       "blocker": null,
-      "verified": "2026-12-04T14:11:18Z",
+      "verified": "2026-12-04T16:23:27Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
-      ]
+      ],
+      "note": "12-04: stale record checked against session list, files and processes; not stalled-broken, idle after a turn end; woken"
     }
   }
 }

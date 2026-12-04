@@ -9,8 +9,7 @@
       "status": "A1 merged, A2 held, A4 attribution done; WeakRef fix on an experimental branch waits on Nathan (R295); idle",
       "unpushed": "-",
       "state": "idle-none",
-      "verified": "2026-12-04T16:03Z",
-      "session": "local_26ae2000-59cb-4861-ac62-704a35948a3b"
+      "verified": "2026-12-04T16:03Z"
     },
     {
       "id": "LZ1",
@@ -19,8 +18,7 @@
       "status": "R287 reverted, merged; finished",
       "unpushed": "-",
       "state": "idle-none",
-      "verified": "2026-12-04T16:03Z",
-      "session": "local_33e2dabd-776d-4a84-ab89-16eb11c40e82"
+      "verified": "2026-12-04T16:03Z"
     },
     {
       "id": "BH5",
@@ -29,8 +27,7 @@
       "status": "merged (bh5-pulse-r2-c6671b23); idle",
       "unpushed": "-",
       "state": "idle-none",
-      "verified": "2026-12-03T20:55Z",
-      "session": "local_fbcff007-153c-4872-94b0-4c5ecc9b37bf"
+      "verified": "2026-12-03T20:55Z"
     },
     {
       "id": "QU1",
@@ -39,8 +36,7 @@
       "status": "IDLE: Phase B live; deploy artifact failure reported fixed (deploys succeeding since 20:06 UTC)",
       "unpushed": "-",
       "state": "idle-none",
-      "verified": "2026-12-03T20:55Z",
-      "session": "local_992bb2d4-2517-496d-be12-e0569d224c8f"
+      "verified": "2026-12-03T20:55Z"
     },
     {
       "id": "BX1",
@@ -49,8 +45,7 @@
       "status": "DONE: harness merged (perf-harness-87ce1312), ChatGPT review complete with limits (relative A/B screening only); no further infrastructure",
       "unpushed": "-",
       "state": "idle-none",
-      "verified": "2026-12-03T20:55Z",
-      "session": "local_8d00561e-dd7c-4dc7-b927-541dc214fbe0"
+      "verified": "2026-12-03T20:55Z"
     },
     {
       "id": "WF1",
@@ -59,8 +54,7 @@
       "status": "DONE: workflow, STATUS, decisions, evidence standard merged; FROZEN",
       "unpushed": "-",
       "state": "idle-none",
-      "verified": "2026-12-03T20:55Z",
-      "session": "local_c38f1c67-1439-44da-827e-3219fde39d5c"
+      "verified": "2026-12-03T20:55Z"
     },
     {
       "id": "VW",
@@ -69,8 +63,7 @@
       "status": "DONE: V16 stone-sink cap + V18 absorption default + ds2 golden merged to main (R272); pending deploy",
       "unpushed": "-",
       "state": "idle-none",
-      "verified": "2026-12-03T20:55Z",
-      "session": "local_cb10c6d8-bf16-47b5-aa74-caa2bd39a4ef"
+      "verified": "2026-12-03T20:55Z"
     },
     {
       "id": "VP2",
@@ -79,8 +72,7 @@
       "status": "DONE: V06 plant variation default 2x merged",
       "unpushed": "-",
       "state": "idle-none",
-      "verified": "2026-12-03T20:55Z",
-      "session": "local_f43330b5-153a-4161-a49f-5659414d8aea"
+      "verified": "2026-12-03T20:55Z"
     },
     {
       "id": "CC1",
@@ -89,8 +81,7 @@
       "status": "Control Center V1 built; decision buttons built; calc adapter updated; idle, owns display of ready_since",
       "unpushed": "viewer lives in a separate local repo with no remote (private); only status.mjs --json goes to TankLook",
       "state": "idle-none",
-      "verified": "2026-12-04T16:03Z",
-      "session": "local_4d06af06-6736-450f-9a0a-1f3c59043925"
+      "verified": "2026-12-04T16:03Z"
     },
     {
       "id": "AI1",
@@ -99,28 +90,25 @@
       "status": "R299 queued as ready/ai1-assistant-b0d72971 (flag default off); folded into the R296 dogfood task",
       "unpushed": "-",
       "state": "dependency-blocked",
-      "verified": "2026-12-04T16:03Z",
-      "session": "local_eafe648c-ac6b-4be9-b9e4-fcde725e4213"
+      "verified": "2026-12-04T16:03Z"
     },
     {
       "id": "PO1",
       "title": "perf + visual Pareto pilot (R300, gh#5)",
       "owner": "po1-pareto",
-      "status": "baseline benchmark runs pinned, A/B/B/A with A/A noise run; no variant built yet",
+      "status": "baseline 63/63 complete 10:36 local; session idle from 10:47 with no job running; woken by coordinator 11:20 local to resume pinned re-run / A-A noise run",
       "unpushed": "branch claude/nostalgic-cohen-b5c59e (scripts committed locally)",
-      "state": "background-job",
-      "verified": "2026-12-04T16:03Z",
-      "session": "local_5a334d8d-d329-4548-b3ce-58cbab778aae"
+      "state": "executing",
+      "verified": "2026-12-04T16:23Z"
     },
     {
       "id": "LM2",
       "title": "light model tuning vs Seneye PAR (R229)",
       "owner": "lm2-light-tuning",
-      "status": "code queued as ready/stoic-noyce-5ebfde-2ffec610; failed its leave-one-lamp-out criterion (39% vs 25%); hold-or-land decision with Nathan, ChatGPT review packet on PR#3",
+      "status": "HELD as experimental: failed predeclared leave-one-lamp-out criterion (39% vs 25%), confirmed by ChatGPT review 7416407192; code unqueued; lands only if Nathan explicitly accepts the failed criterion",
       "unpushed": "-",
-      "state": "dependency-blocked",
-      "verified": "2026-12-04T16:03Z",
-      "session": "local_35c78486-4d00-4f54-9961-fb451915e36c"
+      "state": "idle-none",
+      "verified": "2026-12-04T16:23Z"
     }
   ],
   "state_vocabulary": {
