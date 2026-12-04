@@ -816,16 +816,22 @@
       "tier": 1
     },
     "R299": {
-      "stage": "implementing",
-      "next": "claude",
-      "action": "AI1 builds the plan-backed Haiku bridge and flag-gated panel, then reports",
-      "state": "executing",
+      "stage": "queued",
+      "next": "nathan",
+      "action": "Dogfood: run npm run assistant:bridge, open https://tanklook.com/?assistant=1#bridge=<token> after the merge train deploys (research/assistant/BRIDGE.md)",
+      "state": "nathan-decision",
       "blocker": null,
-      "verified": "2026-12-04T14:01:21Z",
+      "verified": "2026-12-04T14:13:20Z",
       "evidence": [
-        "brief sent to AI1 12-04",
-        "decisions.md 12-04 row"
-      ]
+        "ready/ai1-assistant-b0d72971 (code 99ad1aa2, docs b0d72971)",
+        "research/chatgpt/AI1-plan-haiku-writeup-2026-12-04.md",
+        "PR#3 packet c28476fb"
+      ],
+      "decision": "optional",
+      "question": "Try the plan-backed Haiku assistant on the live site; anything wrong or worth changing?",
+      "recommendation": "Dogfood it for a few real prompts; report only what looks wrong.",
+      "reason": "Built, 10 of 12 eval prompts pass, flag default off.",
+      "tier": 1
     },
     "R300": {
       "stage": "implementing",
