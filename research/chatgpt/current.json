@@ -188,11 +188,11 @@
       "note": "look fixes merged; the model refresh Nathan mentioned has no recorded authorization or lane"
     },
     "R221": {
-      "stage": "merged",
+      "stage": "live",
       "next": "unknown",
       "state": "unverified",
       "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "verified": "2026-12-04T17:57:56Z",
       "evidence": [
         "31c56457 on origin/main and in live build f2035c71",
         "BH3 behavior stack commits on origin/main"
@@ -841,5 +841,6 @@
       ],
       "note": "12-04: baseline (62/63 runs, delivered fps) and inventory done, on branch claude/nostalgic-cohen-b5c59e (tooling scripts/po1-*.mjs, data research/perf/po1/). BACKGROUND JOB: bash scripts/po1-hide.sh research/perf/po1/hide 3 60 under scripts/lowprio.ps1, log research/perf/po1/hide.log, output research/perf/po1/hide/, expected finish ~12:05 local. Findings: P-G1 gate fails (stress 9% of plant tris removable, planted 0); instanced gravel/sand grains ~30% of planted tris."
     }
-  }
+  },
+  "synced": "2026-12-04T17:57:57.849Z"
 }
