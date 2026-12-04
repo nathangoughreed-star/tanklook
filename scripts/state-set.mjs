@@ -32,6 +32,7 @@ function attempt() {
   try {
     git(['worktree', 'add', '-q', '--detach', wt, 'origin/main']);
     const cur = JSON.parse(readFileSync(join(wt, CP), 'utf8'));
+    const base = Object.fromEntries(Object.keys(patch).filter(k => k !== 'evidenceAdd').map(k => [k, cur.entries[id]?.[k] ?? null]));
     const { cur: next, changed } = applyPatch(cur, id, patch, new Date().toISOString().slice(0, 19) + 'Z', { create: flag('create') });
     const errs = validateCurrent(next); if (errs.length) die(6, 'validation: ' + errs.slice(0, 4).join('; '));
     if (flag('dry-run')) { console.log(JSON.stringify(next.entries[id], null, 2)); return { dry: true }; }
@@ -41,27 +42,36 @@ function attempt() {
     const name = `state-${id}-${lane}-${git(['rev-parse', '--short=8', 'HEAD'], wt)}`;
     try { git(['push', '-q', 'origin', `HEAD:refs/heads/ready/${name}`], wt); } catch (e) { die(7, 'push failed: ' + String(e.stderr || e.message).slice(0, 200)); }
     console.log(`state-set: queued ready/${name} (${changed.join(', ') || 'verified stamp only'}); light lane lands it in about a minute, no build or deploy`);
-    return { name };
+    return { name, sha: git(['rev-parse', 'HEAD'], wt), base };
   } finally { gitOk(['worktree', 'remove', '--force', wt]); rmSync(dir, { recursive: true, force: true }); }
 }
 
 let r = attempt();
 if (r.dry || !flag('wait')) process.exit(0);
 const sleep = ms => new Promise(res => setTimeout(res, ms));
+const want = (k, v) => (v === 'none' && k === 'blocker' ? null : v);
+const origBase = r.base; // values of the touched fields BEFORE this caller's first attempt: the basis for detecting a same-field conflict
 for (let tries = 1; ; tries++) {
   const deadline = Date.now() + 8 * 60000;
+  let landed = false, dead = false;
   for (;;) {
     await sleep(20000);
     gitOk(['fetch', '-q', '--prune', 'origin', 'main', '+refs/heads/ready/*:refs/remotes/origin/ready/*', '+refs/heads/failed/*:refs/remotes/origin/failed/*']);
-    if (gitOk(['rev-parse', '--verify', '-q', `origin/failed/${r.name}`])) break;
-    if (!gitOk(['rev-parse', '--verify', '-q', `origin/ready/${r.name}`])) {
-      const e = JSON.parse(gitOk(['show', `origin/main:${CP}`]) || '{"entries":{}}').entries[id] || {};
-      const ok = Object.entries(patch).every(([k, v]) => k === 'evidenceAdd' ? v.every(x => (e.evidence || []).includes(x)) : e[k] === (v === 'none' && k === 'blocker' ? null : v));
-      if (ok) { console.log('state-set: landed on main'); process.exit(0); }
-      console.log('state-set: entry gone from ready/ but main does not show the change (overwritten by a later update?)'); break;
-    }
-    if (Date.now() > deadline) { console.log('state-set: not landed within 8 min'); process.exit(2); }
+    // landed = THIS attempt's commit is in main's history (ancestry, not field equality: a later writer may have changed the same field since)
+    if (gitOk(['merge-base', '--is-ancestor', r.sha, 'origin/main']) !== null) { landed = true; break; }
+    if (gitOk(['rev-parse', '--verify', '-q', `origin/failed/${r.name}`]) || !gitOk(['rev-parse', '--verify', '-q', `origin/ready/${r.name}`])) { dead = true; break; }
+    if (Date.now() > deadline) { console.log('state-set: not landed within 8 min (entry still waiting in ready/)'); process.exit(2); }
   }
+  if (landed) {
+    const e = JSON.parse(gitOk(['show', `origin/main:${CP}`]) || '{"entries":{}}').entries[id] || {};
+    const later = Object.entries(patch).filter(([k, v]) => k !== 'evidenceAdd' && e[k] !== want(k, v)).map(([k]) => k);
+    console.log('state-set: landed on main' + (later.length ? ` (a LATER update has since changed ${later.join(', ')}; it was not overwritten)` : ''));
+    process.exit(0);
+  }
+  // never landed (failed/ or the ref vanished without main containing it): replay only if nobody else touched these fields meanwhile
+  const e = JSON.parse(gitOk(['show', `origin/main:${CP}`]) || '{"entries":{}}').entries[id] || {};
+  const clash = Object.entries(patch).filter(([k, v]) => k !== 'evidenceAdd' && (e[k] ?? null) !== (origBase[k] ?? null) && e[k] !== want(k, v)).map(([k]) => k);
+  if (clash.length) { console.log(`state-set: NOT replayed: ${clash.join(', ')} of ${id} changed on main by another writer since your first attempt; review the current value and re-run if your update still applies`); process.exit(2); }
   if (tries >= 3) { console.log('state-set: could not land after 3 attempts'); process.exit(2); }
-  console.log('state-set: re-applying on the latest main'); r = attempt();
+  console.log('state-set: re-applying on the latest main (no one else changed these fields)'); r = attempt();
 }
