@@ -831,15 +831,15 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1 resumes pinned baseline re-run, A/A noise run and shortlist; baseline 63/63 finished 10:36 local, session had been idle since 10:47 with no job running, woken 11:20",
+      "action": "PO1: when the hide-bucket run exits (~12:05 local), analyze, write the shortlist (up to 3 families) and submit the PR #3 packet for ChatGPT to challenge selection; meanwhile prepare matched-scene variant builds",
       "state": "executing",
       "blocker": null,
-      "verified": "2026-12-04T16:23:27Z",
+      "verified": "2026-12-04T17:12:46Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
-      "note": "12-04: stale record checked against session list, files and processes; not stalled-broken, idle after a turn end; woken"
+      "note": "12-04: baseline (62/63 runs, delivered fps) and inventory done, on branch claude/nostalgic-cohen-b5c59e (tooling scripts/po1-*.mjs, data research/perf/po1/). BACKGROUND JOB: bash scripts/po1-hide.sh research/perf/po1/hide 3 60 under scripts/lowprio.ps1, log research/perf/po1/hide.log, output research/perf/po1/hide/, expected finish ~12:05 local. Findings: P-G1 gate fails (stress 9% of plant tris removable, planted 0); instanced gravel/sand grains ~30% of planted tris."
     }
   }
 }
