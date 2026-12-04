@@ -8,7 +8,7 @@
 // Control Center, not this public-repo script. Decision logic lives in current-sync-lib.mjs (unit-tested).
 import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { STAGE, REVIEW_PR_COMMENTS, reviewVerdict, lifecycle, freshnessFlag, usableBranches } from './current-sync-lib.mjs';
+import { STAGE, REVIEW_PR_COMMENTS, reviewVerdict, lifecycle, freshnessFlag, usableBranches, isDuplicateRequeue } from './current-sync-lib.mjs';
 
 const WRITE = process.argv.includes('--write') && !process.argv.includes('--json');
 const JSON_OUT = process.argv.includes('--json');
@@ -45,7 +45,7 @@ const readyTips = readyNames.map(n => git(`rev-parse origin/ready/${n}`)).filter
 // a failed/ entry is historical when the commit its name carries is on main or inside a ready/ entry (the queue's own failed tip is a marker commit)
 const supersededFailed = n => { const s = sfx(n); const c = s && exists(s) ? s : git(`rev-parse origin/failed/${n}`); return !c || onMain(c) || readyTips.some(t => isAnc(c, t)); };
 // a ready/ entry whose commit is inside ANOTHER ready/ entry is a duplicate of a re-queue
-const readyContained = n => { const s = sfx(n); return !!s && exists(s) && readyNames.some(o => o !== n && sfx(o) && exists(sfx(o)) && sfx(o) !== s && isAnc(s, sfx(o))); };
+const readyContained = n => { const s = sfx(n); return !!s && exists(s) && isDuplicateRequeue(s, { onMain: onMain(s), containedInOtherReady: readyNames.some(o => o !== n && sfx(o) && exists(sfx(o)) && sfx(o) !== s && isAnc(s, sfx(o))) }); };
 const dogfoodIds = (cur.entries.R296?.action || '').match(/R\d+/g) || [];
 
 const advanced = [], flags = [];

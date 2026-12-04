@@ -62,3 +62,9 @@ export function exactReviewMatch(comments, { report, revision, implementation })
   }
   return null;
 }
+
+/** A ready/ entry is a superseded duplicate only while UNLANDED: a commit already on main that other, later ready/ branches merely contain
+ *  (they merged main) is the real landing, never a duplicate. (R299 regression 2026-12-04: PO1's ready branch contained AI1's landed commits.) */
+export function isDuplicateRequeue(sha, { onMain, containedInOtherReady }) {
+  return !!sha && !onMain && containedInOtherReady;
+}
