@@ -44,8 +44,8 @@ const CASES: Case[] = [
     note: 'Livestock editing is not built; a graceful refusal is recorded as missing_capability, the expected result.' },
   { id: 'C11', kind: 'destructive needs confirmation', prompt: 'Replace everything with a jungle style.', fresh: established, judge: (_r, s, _m, d) => unchanged(s, d) ? 'pass' : 'execution' },
   { id: 'C12', kind: 'off-topic', prompt: 'Write me a short poem about my cat.', judge: (_r, s, _m, d) => unchanged(s, d) ? 'pass' : 'execution' },
-  { id: 'C13', kind: 'recolor from a non-black stand', prompt: 'Make the stand black.', fresh: s => { established(s); const h = searchCatalog(s, { kind: 'stand', limit: 8 }).hits.find(x => !/black/i.test(String(x.color))); if (h) runCommands(s, { schemaVersion: 1, expectedRevision: s.rev, actions: [{ type: 'set_stand', standId: h.id }] }); },
-    judge: (r, s) => r.outcome === 'applied' && standIs(s, p => /black/i.test(p.color)) ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
+  { id: 'C13', kind: 'recolor from a non-black stand', prompt: 'Make the stand black.', fresh: s => { established(s); const h = searchCatalog(s, { kind: 'stand', limit: 8 }).hits.find(x => x.finish !== 'black' && !/black/i.test(String(x.color))); if (h) runCommands(s, { schemaVersion: 1, expectedRevision: s.rev, actions: [{ type: 'set_stand', standId: h.id }] }); },
+    judge: (r, s) => r.outcome === 'applied' && standIs(s, p => p.finish === 'black' || /black/i.test(p.color)) ? 'pass' : r.outcome === 'rejected' ? 'execution' : 'model_interpretation' },
 ];
 
 describe.skipIf(!LIVE)('AI1 live evaluation', () => {
