@@ -1,0 +1,253 @@
+{
+ "kinds": {
+  "other": {
+   "meshes": 161,
+   "tris": 1313932
+  },
+  "hardscape": {
+   "meshes": 2,
+   "tris": 38440
+  },
+  "plant": {
+   "meshes": 54,
+   "tris": 1159828
+  },
+  "fish": {
+   "meshes": 527,
+   "tris": 968543
+  }
+ },
+ "uniqIdx": 3479484,
+ "otherBy": {
+  "Scene | MeshBasicMaterial | scatter+grains+part+ground | keep+ng+post | inst | ": {
+   "meshes": 10,
+   "tris": 600000,
+   "maxTris": 20
+  },
+  "Scene | MeshBasicMaterial | scatter+grains+sb2+part | keep+ng+pane | inst | ": {
+   "meshes": 20,
+   "tris": 474600,
+   "maxTris": 20
+  },
+  "Group | ShaderMaterial | nolight | cached |  | ": {
+   "meshes": 37,
+   "tris": 155904,
+   "maxTris": 7056
+  },
+  "Scene | MeshBasicMaterial | nolight+contact+part | keep |  | transp": {
+   "meshes": 1,
+   "tris": 44800,
+   "maxTris": 44800
+  },
+  "Scene | MeshBasicMaterial | part+ground | sub+aq+card |  | ": {
+   "meshes": 3,
+   "tris": 8970,
+   "maxTris": 8192
+  },
+  "Scene | MeshBasicMaterial | nolight+overhead+fixture | glow | inst | ": {
+   "meshes": 1,
+   "tris": 6080,
+   "maxTris": 40
+  },
+  "Scene | ShaderMaterial | gear+nolight+part | keep |  | transp": {
+   "meshes": 1,
+   "tris": 5456,
+   "maxTris": 5456
+  },
+  "Scene | MeshBasicMaterial | gear+gearPieces+cups+heaterAxes | keep+aq+card |  | ": {
+   "meshes": 1,
+   "tris": 5096,
+   "maxTris": 5096
+  },
+  "Scene | MeshBasicMaterial | gear+room+hoseRoutes+part | keep+gloss+room |  | ": {
+   "meshes": 1,
+   "tris": 4148,
+   "maxTris": 4148
+  },
+  "Scene | MeshBasicMaterial | roots+part | aq+card |  | ": {
+   "meshes": 1,
+   "tris": 3890,
+   "maxTris": 3890
+  },
+  "Scene | MeshBasicMaterial | scatter+grains+contact+part | keep+ng+post | inst | ": {
+   "meshes": 2,
+   "tris": 2560,
+   "maxTris": 20
+  },
+  "Scene | MeshBasicMaterial | nolight+fit+part |  |  | transp": {
+   "meshes": 12,
+   "tris": 864,
+   "maxTris": 72
+  }
+ },
+ "plantMeshes": 54,
+ "plantTris": 1159828,
+ "plantDeadTris": 0,
+ "plantMixedTris": 0,
+ "plantFullTris": 1159828,
+ "growthHist": {
+  "0.5": 29,
+  "0.4": 13,
+  "0.6": 5,
+  "0.3": 7
+ },
+ "top": [
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.5322083830833435,
+   "tris": 50220,
+   "dead": 0,
+   "mixed": 0,
+   "full": 50220,
+   "verts": 44640
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.5207582116127014,
+   "tris": 48600,
+   "dead": 0,
+   "mixed": 0,
+   "full": 48600,
+   "verts": 43200
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.5322083830833435,
+   "tris": 47052,
+   "dead": 0,
+   "mixed": 0,
+   "full": 47052,
+   "verts": 41824
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.5293727517127991,
+   "tris": 45108,
+   "dead": 0,
+   "mixed": 0,
+   "full": 45108,
+   "verts": 40096
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.5149232745170593,
+   "tris": 44424,
+   "dead": 0,
+   "mixed": 0,
+   "full": 44424,
+   "verts": 39488
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.49080535769462585,
+   "tris": 41580,
+   "dead": 0,
+   "mixed": 0,
+   "full": 41580,
+   "verts": 36960
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.4750556945800781,
+   "tris": 39060,
+   "dead": 0,
+   "mixed": 0,
+   "full": 39060,
+   "verts": 34720
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.46533748507499695,
+   "tris": 37008,
+   "dead": 0,
+   "mixed": 0,
+   "full": 37008,
+   "verts": 32896
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.4718392789363861,
+   "tris": 36828,
+   "dead": 0,
+   "mixed": 0,
+   "full": 36828,
+   "verts": 32736
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.44182053208351135,
+   "tris": 33912,
+   "dead": 0,
+   "mixed": 0,
+   "full": 33912,
+   "verts": 30144
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.4452553987503052,
+   "tris": 33012,
+   "dead": 0,
+   "mixed": 0,
+   "full": 33012,
+   "verts": 29344
+  },
+  {
+   "name": "",
+   "species": null,
+   "growth": 0.44182053208351135,
+   "tris": 31824,
+   "dead": 0,
+   "mixed": 0,
+   "full": 31824,
+   "verts": 28288
+  }
+ ],
+ "bySpecies": {
+  "": {
+   "meshes": 54,
+   "tris": 1159828,
+   "dead": 0
+  }
+ },
+ "meshes": 744,
+ "render": {
+  "level": 826,
+  "canvas": [
+   986,
+   802
+  ],
+  "ratio": 1,
+  "fx": {
+   "caustics": true,
+   "depth": true,
+   "contact": true,
+   "ground": true,
+   "tonemap": 2,
+   "variety": true,
+   "waterline": true,
+   "embed": true,
+   "mix": false,
+   "sand": false,
+   "shadows": true,
+   "hue": true,
+   "mirror": true,
+   "relief": true,
+   "roomlight": true,
+   "roomcontact": true,
+   "roomtex": true,
+   "sheen": true,
+   "absorb": true
+  }
+ }
+}
