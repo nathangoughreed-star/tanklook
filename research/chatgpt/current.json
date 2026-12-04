@@ -826,6 +826,18 @@
         "brief sent to AI1 12-04",
         "decisions.md 12-04 row"
       ]
+    },
+    "R300": {
+      "stage": "implementing",
+      "next": "claude",
+      "action": "PO1 baseline profiling and shortlist, then bounded prototypes, PR#3 review, one owner package",
+      "state": "executing",
+      "blocker": null,
+      "verified": "2026-12-04T14:11:18Z",
+      "evidence": [
+        "gh#5",
+        "decisions.md 12-04 row"
+      ]
     }
   }
 }
