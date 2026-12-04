@@ -188,11 +188,11 @@
       "note": "look fixes merged; the model refresh Nathan mentioned has no recorded authorization or lane"
     },
     "R221": {
-      "stage": "merged",
+      "stage": "live",
       "next": "unknown",
       "state": "unverified",
       "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "verified": "2026-12-04T17:57:56Z",
       "evidence": [
         "31c56457 on origin/main and in live build f2035c71",
         "BH3 behavior stack commits on origin/main"
@@ -771,31 +771,31 @@
     },
     "R294": {
       "stage": "verifying",
-      "next": "chatgpt",
-      "action": "Review the A4 attribution packet on PR #3; advise whether to ship the gear3d WeakRef fix (branch claude/pf2-a4-gear-live, not queued).",
-      "state": "chatgpt-review",
+      "next": "claude",
+      "action": "PF2: production-build validation of the gear3d WeakRef fix (equipment visibility toggle, both Compare viewports, export visibility, longer scene-rotation run); investigate the residual +1 texture/cycle; then submit the updated report revision as a packet on PR #3. Shipping the fix stays Nathan's decision.",
+      "state": "executing",
       "blocker": null,
-      "verified": "2026-12-04T18:30:00Z",
+      "verified": "2026-12-04T18:04:33Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
-      "note": "owner found: gear3d live list keeps replaced scenes; heap slope 15.4 -> 0.01 MiB/cycle on the experimental branch; residual +1 texture/cycle"
+      "note": "12-04: Nathan authorized production-build validation (ChatGPT recommendation pasted by Nathan); the earlier review (comment 7412893400) covers an older revision"
     },
     "R295": {
       "stage": "verifying",
-      "next": "chatgpt",
-      "action": "Review the A4 attribution packet on PR #3; advise whether to ship the gear3d WeakRef fix (branch claude/pf2-a4-gear-live, not queued).",
-      "state": "chatgpt-review",
+      "next": "claude",
+      "action": "PF2: production-build validation of the gear3d WeakRef fix (equipment visibility toggle, both Compare viewports, export visibility, longer scene-rotation run); investigate the residual +1 texture/cycle; then submit the updated report revision as a packet on PR #3. Shipping the fix stays Nathan's decision.",
+      "state": "executing",
       "blocker": null,
-      "verified": "2026-12-04T18:30:00Z",
+      "verified": "2026-12-04T18:04:33Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
-      "note": "owner found: gear3d live list keeps replaced scenes; heap slope 15.4 -> 0.01 MiB/cycle on the experimental branch; residual +1 texture/cycle"
+      "note": "12-04: Nathan authorized production-build validation (ChatGPT recommendation pasted by Nathan); the earlier review (comment 7412893400) covers an older revision"
     },
     "R296": {
       "stage": "live",
@@ -817,29 +817,30 @@
     "R299": {
       "stage": "queued",
       "next": "system",
-      "action": "merge train lands ready/ai1-assistant-acd16573 (re-queued after a research/requests.md merge conflict, not a test failure); then dogfooded under R296",
+      "action": "merge train lands ready/ai1-assistant-7165f558 (confirmation fix: Accept/Cancel buttons, CLI isolation, eval 12 pass/1 missing capability); then dogfooded under R296",
       "state": "dependency",
       "blocker": "merge train",
-      "verified": "2026-12-04T16:07:15Z",
+      "verified": "2026-12-04T18:55:00Z",
       "evidence": [
-        "ready/ai1-assistant-b0d72971 (code 99ad1aa2, docs b0d72971)",
-        "research/chatgpt/AI1-plan-haiku-writeup-2026-12-04.md",
-        "PR#3 packet c28476fb"
+        "ready/ai1-assistant-7165f558",
+        "research/assistant/eval-2026-12-04T18-13-41.*",
+        "research/assistant/BRIDGE.md"
       ],
-      "note": "12-04: first entry failed on a requests.md conflict; superseded entry ready/ai1-assistant-d9d55470 can be ignored"
+      "note": "12-04: AI1 correction (Accept/Cancel confirmation, CLI isolation) landed as 7165f558; flag default off; awaits R296 dogfood"
     },
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1: two background jobs running; when the fx-cost job exits (~13:10 local) analyze family C costs; when the review watcher exits (0 = ChatGPT marker for revision 297a3807 matches: read its feedback via node scripts/inbox.mjs and incorporate; 2 = 240-min timeout, tell coordinator; 3 = GitHub unreachable, not a verdict) proceed to build variants A/B1/C behind flags",
+      "action": "PO1: build/benchmark variants A, B1, C (settled-cadence redraws as its own item) per ChatGPT milestone-1 review (comment 7419480214: matched A/A, reversed order, drop invalid GPU queries); submit the next milestone packet when evidence exists; present ONE consolidated package",
       "state": "executing",
       "blocker": null,
-      "verified": "2026-12-04T17:47:15Z",
+      "verified": "2026-12-04T18:04:33Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
-      "note": "12-04 12:40: milestone-1 packet submitted to PR #3 (review/wi1-pilot 9d201969; report 297a3807, impl 5f0a83dd). JOBS: (1) watcher `node scripts/dep-watch.mjs review --report research/chatgpt/PO1-pareto-writeup-2026-12-04.md --revision 297a3807fc8bfea8c3f3c3fab8afa9b9466cc7f9 --impl 5f0a83ddf1bb840462bec62f68218e7b31d97644 --timeout-min 240 --poll-s 120`, expected timeout ~16:45 local, exit 0 = review marker matched; (2) `bash scripts/po1-fx.sh research/perf/po1/fx 3 60` under lowprio, log research/perf/po1/fx.log, output research/perf/po1/fx/, expected ~13:10. Shortlist: A fish CPU submission (invisible), B1 grains / B2 plant geometry (visible, flag), C fx/governor policy; P-G1 dropped."
+      "note": "12-04: milestone-1 review consumed; fx job and review watcher finished; session resumed natively after the job exit"
     }
-  }
+  },
+  "synced": "2026-12-04T18:04:33Z"
 }

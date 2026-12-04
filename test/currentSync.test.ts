@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain .mjs module
-import { reviewVerdict, lifecycle, freshnessFlag, usableBranches, validationOutstanding } from '../scripts/current-sync-lib.mjs';
+import { reviewVerdict, lifecycle, freshnessFlag, usableBranches, validationOutstanding, isDuplicateRequeue } from '../scripts/current-sync-lib.mjs';
 
 const H = 3.6e6, NOW = Date.parse('2026-12-04T12:00:00Z'), ago = (h: number) => new Date(NOW - h * H).toISOString();
 const ok = { github: 'ok' };
@@ -57,7 +57,7 @@ describe('lifecycle on a git-proven advance', () => {
 describe('freshness of reported state', () => {
   it('an old reported-active record asks for observed activity and never says stalled', () => {
     const f = freshnessFlag('R300', 'executing', ago(3), NOW, 'entry');
-    expect(f.kind).toBe('stale-report');
+    expect(f.kind).toBe('age-note');
     expect(f.text).toMatch(/check observed activity/);
     expect(f.text).not.toMatch(/(is|appears|looks) stalled/i);
   });
@@ -98,5 +98,18 @@ describe('dependency watcher: exact review match', () => {
     expect(exactReviewMatch([c({ markers: [{ report: 'research/y.md', revision: 'abcdef1234567', implementation: '1234567890abc' }] })], want)).toBeNull();
     expect(exactReviewMatch([c({ issue: 2 })], want)).toBeNull();
     expect(exactReviewMatch([c({ app: null })], want)).toBeNull();
+  });
+});
+
+describe('R299 regression: failed entry then successful retry', () => {
+  it('a landed commit contained by another ready/ branch is not a duplicate re-queue', () => {
+    expect(isDuplicateRequeue('acd16573', { onMain: true, containedInOtherReady: true })).toBe(false);
+  });
+  it('an unlanded commit contained by a newer ready/ entry is a duplicate', () => {
+    expect(isDuplicateRequeue('d9d55470', { onMain: false, containedInOtherReady: true })).toBe(true);
+  });
+  it('failed first entry superseded + landed retry leaves the retry usable', () => {
+    const used = usableBranches(['app-b0d72971', 'app-acd16573'], { failedNames: ['app-b0d72971'], supersededFailed: (n: string) => n === 'app-b0d72971', readyContainedInOther: (n: string) => isDuplicateRequeue(n, { onMain: true, containedInOtherReady: true }) });
+    expect(used).toEqual(['app-acd16573']);
   });
 });

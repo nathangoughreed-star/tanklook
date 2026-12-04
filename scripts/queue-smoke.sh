@@ -26,6 +26,12 @@ guard "$W" "git push origin HEAD:main" | grep -q '"deny"' && ok "guard refuses a
   && [ "$(printf 'scripts/queue-plan.sh
 ' | bash scripts/queue-classify.sh)" = ci ] && [ "$(printf 'scripts/foo.sh
 ' | bash scripts/queue-classify.sh)" = tooling ] && ok "queue-classify" || bad "queue-classify gives wrong classes"
+[ "$(printf 'research/chatgpt/current.json
+research/chatgpt/lanes.json
+' | bash scripts/queue-classify.sh)" = tooling ] && [ "$(printf 'research/chatgpt/current.json
+src/a.ts
+' | bash scripts/queue-classify.sh)" = code ] && ok "state files classify as tooling (light lane, no train)" || bad "state-file classification"
+[ -f scripts/state-validate.mjs ] && { node scripts/state-validate.mjs >/dev/null 2>&1 && ok "state files valid" || bad "state files fail scripts/state-validate.mjs"; }
 printf '{"session_id":"smoke","transcript_path":"","cwd":"x","prompt":"hi"}' | $py scripts/workflow_guard.py >/dev/null && ok "workflow_guard runs" || bad "workflow_guard crashes"
 
 # The toy-repo train test. Its output is captured and every non-ok line is surfaced as an annotation (job logs are not readable
