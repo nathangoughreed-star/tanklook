@@ -1,0 +1,7 @@
+Live run, 2026-12-04 (UTC), while PO1's heavy benchmark/build jobs held the machine and the Deploy of build 4419 had just finished:
+  18:54:47  node scripts/state-set.mjs R299 --note ... --lane C33 --wait   (started)
+  18:55:13  ready/state-R299-C33-6da6e92f pushed  (commit 6da6e92f "state: R299 note [C33]")
+  18:55:48  light lane landed it on main (05ce81a1 "queue: merge ready/state-R299-C33-6da6e92f")
+  18:55:59  state-set --wait confirmed the change on origin/main (about 72 s end to end)
+GitHub Actions for that push (api runs list): "Merge queue (light lane)" success 18:55:21; "train (push)" success 18:55:21 (no work, no build);
+  NO "Deploy to GitHub Pages" run for the state commit (the last Deploy, 18:53:42, belongs to the earlier landing e5aa95b9).
