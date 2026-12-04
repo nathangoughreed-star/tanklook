@@ -85,3 +85,18 @@ describe('queue references', () => {
     expect(usableBranches(['app-aaaaaaaa'], { failedNames: ['app-aaaaaaaa'], supersededFailed: () => false, readyContainedInOther: () => false })).toEqual(['app-aaaaaaaa']);
   });
 });
+
+// @ts-expect-error plain .mjs module
+import { exactReviewMatch } from '../scripts/current-sync-lib.mjs';
+describe('dependency watcher: exact review match', () => {
+  const want = { report: 'research/x.md', revision: 'abcdef12', implementation: '12345678' };
+  const c = (o: any = {}) => ({ id: 9, created: ago(1), issue: 3, app: 'chatgpt-codex-connector', markers: [{ report: 'research/x.md', revision: 'abcdef1234567', implementation: '1234567890abc' }], ...o });
+  it('matches only the exact report, revision prefix and implementation prefix on PR#3 from the trusted app', () => {
+    expect(exactReviewMatch([c()], want)).toMatchObject({ id: 9 });
+    expect(exactReviewMatch([c({ markers: [{ report: 'research/x.md', revision: 'abcdef1234567', implementation: '99999999' }] })], want)).toBeNull();
+    expect(exactReviewMatch([c({ markers: [{ report: 'research/x.md', revision: 'ffffffff', implementation: '1234567890abc' }] })], want)).toBeNull();
+    expect(exactReviewMatch([c({ markers: [{ report: 'research/y.md', revision: 'abcdef1234567', implementation: '1234567890abc' }] })], want)).toBeNull();
+    expect(exactReviewMatch([c({ issue: 2 })], want)).toBeNull();
+    expect(exactReviewMatch([c({ app: null })], want)).toBeNull();
+  });
+});

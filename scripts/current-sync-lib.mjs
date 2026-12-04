@@ -50,3 +50,15 @@ export function freshnessFlag(label, state, verifiedAt, nowMs, kind = 'entry') {
 export function usableBranches(names, { failedNames, supersededFailed, readyContainedInOther }) {
   return names.filter(n => !(failedNames.includes(n) && supersededFailed(n)) && !readyContainedInOther(n));
 }
+
+/** Exact dependency match for a waiting review: the designated PR, a trusted app, THIS report path, a revision and implementation
+ *  that START WITH the expected shas (no blob equivalence, no latest-wins). Returns the matching comment or null. */
+export function exactReviewMatch(comments, { report, revision, implementation }) {
+  for (const c of comments) {
+    if (c.issue !== REVIEW_PR_COMMENTS || !TRUSTED_REVIEW_APPS.includes(c.app)) continue;
+    for (const m of c.markers) {
+      if (m.report === report && m.revision?.startsWith(revision) && m.implementation?.startsWith(implementation)) return { id: c.id, created: c.created };
+    }
+  }
+  return null;
+}
