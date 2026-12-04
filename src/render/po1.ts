@@ -1,0 +1,8 @@
+// R300 / PO1 experiment switches (owner-approved objective, 2026-12-04). ALL DEFAULT OFF: a variant exists only when its name is in the
+// page address, `?po1=grain8,...`; nothing here changes what ships. Names:
+//   grain8   gravel / sand grains under 8 mm (the far, non-close ones that are 20 triangles each) are 8-triangle octahedra instead
+//            of 20-triangle icosahedra: a visible-tradeoff experiment (silhouette of single grains), render/grains.ts stoneGeos.
+// Read once at load, like `?fx=`; tests and node import this module with no location, so every switch is then off.
+const fromPage = () => { try { return new URLSearchParams(globalThis.location?.search ?? '').get('po1'); } catch { return null; } };
+const set = new Set((fromPage() ?? '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean));
+export const PO1 = { grain8: set.has('grain8') };

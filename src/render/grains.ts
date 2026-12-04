@@ -2,6 +2,7 @@
 // bark chips through the shared scatter tool: one packed layer sunk into the top surface (the painted tile underneath,
 // darkened, reads as the shadowed gaps between them) and a row pressed against each pane, so the cross-section seen
 // through the glass is stones in profile. Fine grounds (sand, mud, soil, clay) stay a painted surface.
+import { PO1 } from './po1';
 import * as THREE from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { rng } from '../art/paint';
@@ -105,9 +106,9 @@ export function stoneGeos(round: number, speckle: boolean, detail: number, spher
   const q = (v: number) => Math.round(v * 10) / 10, sp = q(sphere), an = q(angular);
   const key = `s${round}${speckle}${detail}|${sp}|${an}`; let gs = grainGeo.get(key); if (gs) return gs;
   const r = rng(91), irr = 1 - sp; // irregularity: none for a ball (glass marbles are all alike)
-  const dt = an > 0.25 ? Math.max(detail, 1) : detail; // facets need corners to cut
+  const dt = an > 0.25 ? Math.max(detail, 1) : Math.max(detail, 0); // facets need corners to cut
   gs = Array.from({ length: 10 }, () => {
-    const g0 = new THREE.IcosahedronGeometry(0.5, dt); g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
+    const g0 = detail < 0 ? new THREE.OctahedronGeometry(0.5, 0) : new THREE.IcosahedronGeometry(0.5, dt); // detail -1: PO1 grain8 (8 triangles) g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
     const g = mergeVertices(g0), p = g.attributes.position, lump = irr * (0.5 * (1 - round) + 0.22) + 0.015 * (1 - an);
     const bumps = Array.from({ length: 3 }, () => new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize()), ph = r() * 9;
     const sy = 1 - irr * (0.12 + 0.7 * r() ** 1.6), sz = 1 - irr * (0.05 + 0.5 * r() ** 1.6); // SB2: mostly fairly round, the odd flat or long one // flat (y) and narrow (z) against its length
@@ -238,7 +239,7 @@ export function grainKinds(g: GrainLook, close = false): ScatterKind[] {
     return chipGeos().map(geo => ({ geo, mat: mat!, weight: 1, size: g.size, reach: 0.5 }));
   }
   // small grains (gravel, under 8 mm): 20 triangles each, not 80 (18k stones in a 20-gal made it 2-3 ms)
-  const sh = shapeOf(g), geos = stoneGeos(g.round, g.speckle, (g.size[0] + g.size[1]) / 2 < 8 && !close ? 0 : 1, sh.sphere, sh.angular), mat = stoneMat(sh.rough, sh.opacity);
+  const sh = shapeOf(g), geos = stoneGeos(g.round, g.speckle, (g.size[0] + g.size[1]) / 2 < 8 && !close ? (PO1.grain8 ? -1 : 0) : 1, sh.sphere, sh.angular), mat = stoneMat(sh.rough, sh.opacity);
   return geos.map(geo => ({ geo, mat, weight: 1, size: g.size, reach: 0.5 }));
 }
 /**
