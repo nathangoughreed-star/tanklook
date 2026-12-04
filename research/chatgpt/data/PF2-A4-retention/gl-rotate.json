@@ -1,0 +1,251 @@
+{
+  "time": "2026-12-04T18:37:00.999Z",
+  "mode": "rotate",
+  "cycles": 4,
+  "prod": false,
+  "keepHistory": false,
+  "idleMs": 25000,
+  "base": "http://127.0.0.1:5651/",
+  "scenes": [
+    "planted",
+    "iwagumi",
+    "ss2-blackwater",
+    "reef",
+    "ss2-clownnano",
+    "betta-bowl"
+  ],
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "records": [
+    {
+      "cycle": 0,
+      "tSec": 1,
+      "heapMiB": 30.41,
+      "backingMiB": 180.61,
+      "dom": {
+        "documents": 1,
+        "nodes": 438,
+        "jsEventListeners": 90
+      },
+      "gpuGeometries": 419,
+      "gpuTextures": 78,
+      "programs": 59,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 961,
+        "Material": 544,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 91,
+        "Image": 1,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 624,
+        "Set": 104,
+        "Promise": "err"
+      },
+      "glTex": {
+        "live": 82,
+        "created": 83,
+        "deleted": 1,
+        "bySite": {
+          "createTexture (/node_modules/.vite/deps/three.js < new WebGLState (/node_modules/.vite/deps/three.js < initGLContext (/node_modules/.vite/deps/three.js < new WebGLRenderer (/node_modules/.vite/deps/three.js < new Viewer (/src/render/viewer.ts < Module.bootShell (/src/shell/boot.tsx": 4,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < Viewer.primeClip (/src/render/viewer.ts < compile (/src/render/viewer.ts < Viewer.startLinks (/src/render/viewer.ts < Viewer.buildAndLink (/src/render/viewer.ts": 1,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < draw (/src/render/castPass.ts < castShadows (/src/render/castPass.ts < Viewer.draw (/src/render/viewer.ts < Viewer.drawGoverned (/src/render/viewer.ts": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < setTexture2D (/node_modules/.vite/deps/three.js < setupDepthTexture (/node_modules/.vite/deps/three.js < setupDepthRenderbuffer (/node_modules/.vite/deps/three.js < WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture2D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 73,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture3D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT3D1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 2
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "tSec": 47,
+      "heapMiB": 36.9,
+      "backingMiB": 451.75,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 174,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 949,
+        "Material": 656,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 688,
+        "Set": 122,
+        "Promise": "err"
+      },
+      "glTex": {
+        "live": 178,
+        "created": 179,
+        "deleted": 1,
+        "bySite": {
+          "createTexture (/node_modules/.vite/deps/three.js < new WebGLState (/node_modules/.vite/deps/three.js < initGLContext (/node_modules/.vite/deps/three.js < new WebGLRenderer (/node_modules/.vite/deps/three.js < new Viewer (/src/render/viewer.ts < Module.bootShell (/src/shell/boot.tsx": 4,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < Viewer.primeClip (/src/render/viewer.ts < compile (/src/render/viewer.ts < Viewer.startLinks (/src/render/viewer.ts < Viewer.buildAndLink (/src/render/viewer.ts": 1,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < draw (/src/render/castPass.ts < castShadows (/src/render/castPass.ts < Viewer.draw (/src/render/viewer.ts < Viewer.drawGoverned (/src/render/viewer.ts": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < setTexture2D (/node_modules/.vite/deps/three.js < setupDepthTexture (/node_modules/.vite/deps/three.js < setupDepthRenderbuffer (/node_modules/.vite/deps/three.js < WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture2D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 168,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture3D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT3D1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 2,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < renderTransmissionPass (/node_modules/.vite/deps/three.js < WebGLRenderer.render (/node_modules/.vite/deps/three.js < Viewer.draw (/src/render/viewer.ts < Viewer.drawGoverned (/src/render/viewer.ts": 1
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "tSec": 76,
+      "heapMiB": 37.06,
+      "backingMiB": 451.75,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 175,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 949,
+        "Material": 656,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 688,
+        "Set": 122,
+        "Promise": "err"
+      },
+      "glTex": {
+        "live": 179,
+        "created": 180,
+        "deleted": 1,
+        "bySite": {
+          "createTexture (/node_modules/.vite/deps/three.js < new WebGLState (/node_modules/.vite/deps/three.js < initGLContext (/node_modules/.vite/deps/three.js < new WebGLRenderer (/node_modules/.vite/deps/three.js < new Viewer (/src/render/viewer.ts < Module.bootShell (/src/shell/boot.tsx": 4,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < Viewer.primeClip (/src/render/viewer.ts < compile (/src/render/viewer.ts < Viewer.startLinks (/src/render/viewer.ts < Viewer.buildAndLink (/src/render/viewer.ts": 1,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < draw (/src/render/castPass.ts < castShadows (/src/render/castPass.ts < Viewer.draw (/src/render/viewer.ts < Viewer.drawGoverned (/src/render/viewer.ts": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < setTexture2D (/node_modules/.vite/deps/three.js < setupDepthTexture (/node_modules/.vite/deps/three.js < setupDepthRenderbuffer (/node_modules/.vite/deps/three.js < WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture2D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 168,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture3D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT3D1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 2,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < renderTransmissionPass (/node_modules/.vite/deps/three.js < WebGLRenderer.render (/node_modules/.vite/deps/three.js < Viewer.draw (/src/render/viewer.ts < Viewer.drawGoverned (/src/render/viewer.ts": 2
+        }
+      }
+    },
+    {
+      "cycle": 3,
+      "tSec": 106,
+      "heapMiB": 37.08,
+      "backingMiB": 451.75,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 176,
+      "programs": 72,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 949,
+        "Material": 656,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 688,
+        "Set": 122,
+        "Promise": "err"
+      },
+      "glTex": {
+        "live": 180,
+        "created": 181,
+        "deleted": 1,
+        "bySite": {
+          "createTexture (/node_modules/.vite/deps/three.js < new WebGLState (/node_modules/.vite/deps/three.js < initGLContext (/node_modules/.vite/deps/three.js < new WebGLRenderer (/node_modules/.vite/deps/three.js < new Viewer (/src/render/viewer.ts < Module.bootShell (/src/shell/boot.tsx": 4,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < Viewer.primeClip (/src/render/viewer.ts < compile (/src/render/viewer.ts < Viewer.startLinks (/src/render/viewer.ts < Viewer.buildAndLink (/src/render/viewer.ts": 1,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < draw (/src/render/castPass.ts < castShadows (/src/render/castPass.ts < Viewer.draw (/src/render/viewer.ts < Viewer.drawGoverned (/src/render/viewer.ts": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < setTexture2D (/node_modules/.vite/deps/three.js < setupDepthTexture (/node_modules/.vite/deps/three.js < setupDepthRenderbuffer (/node_modules/.vite/deps/three.js < WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture2D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 168,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture3D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT3D1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 2,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < renderTransmissionPass (/node_modules/.vite/deps/three.js < WebGLRenderer.render (/node_modules/.vite/deps/three.js < Viewer.draw (/src/render/viewer.ts < Viewer.drawGoverned (/src/render/viewer.ts": 3
+        }
+      }
+    },
+    {
+      "cycle": 4,
+      "tSec": 133,
+      "heapMiB": 37,
+      "backingMiB": 451.75,
+      "dom": {
+        "documents": 1,
+        "nodes": 556,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 798,
+      "gpuTextures": 177,
+      "programs": 71,
+      "drawCalls": 807,
+      "triangles": 3471513,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 949,
+        "Material": 656,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 660,
+        "Set": 122,
+        "Promise": "err"
+      },
+      "glTex": {
+        "live": 181,
+        "created": 182,
+        "deleted": 1,
+        "bySite": {
+          "createTexture (/node_modules/.vite/deps/three.js < new WebGLState (/node_modules/.vite/deps/three.js < initGLContext (/node_modules/.vite/deps/three.js < new WebGLRenderer (/node_modules/.vite/deps/three.js < new Viewer (/src/render/viewer.ts < Module.bootShell (/src/shell/boot.tsx": 4,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < Viewer.primeClip (/src/render/viewer.ts < compile (/src/render/viewer.ts < Viewer.startLinks (/src/render/viewer.ts < Viewer.buildAndLink (/src/render/viewer.ts": 1,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < draw (/src/render/castPass.ts < castShadows (/src/render/castPass.ts < Viewer.draw (/src/render/viewer.ts < Viewer.drawGoverned (/src/render/viewer.ts": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < setTexture2D (/node_modules/.vite/deps/three.js < setupDepthTexture (/node_modules/.vite/deps/three.js < setupDepthRenderbuffer (/node_modules/.vite/deps/three.js < WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js": 1,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture2D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 168,
+          "initTexture (/node_modules/.vite/deps/three.js < uploadTexture (/node_modules/.vite/deps/three.js < WebGLTextures.setTexture3D (/node_modules/.vite/deps/three.js < SingleUniform.setValueT3D1 [as setValue] (/node_modules/.vite/deps/three.js < WebGLUniforms.upload (/node_modules/.vite/deps/three.js < setProgram (/node_modules/.vite/deps/three.js": 2,
+          "WebGLTextures.setupRenderTarget (/node_modules/.vite/deps/three.js < WebGLRenderer.setRenderTarget (/node_modules/.vite/deps/three.js < renderTransmissionPass (/node_modules/.vite/deps/three.js < WebGLRenderer.render (/node_modules/.vite/deps/three.js < Viewer.draw (/src/render/viewer.ts < Viewer.drawGoverned (/src/render/viewer.ts": 4
+        }
+      }
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "complete": true
+}

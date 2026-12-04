@@ -1,0 +1,10 @@
+Pixel comparison of the export PNGs (1280x800 stage export, production builds, scripts/gear-prod-validate.mjs); "px>8" = share of pixels whose max channel differs by more than 8; PNGs themselves are local only.
+single-on  base-vs-fix: 0.013% px>8, max 21
+compare-on base-vs-fix: 0.201% px>8, max 41
+single-off base-vs-fix: 0.180% px>8, max 44
+compare-off base-vs-fix: 0.148% px>8, max 44
+single-on  base same-build repeat: 0.354% px>8, max 45
+single-on  fix  same-build repeat: 0.391% px>8, max 45
+compare-on base same-build repeat: 0.217% px>8, max 44
+compare-on fix  same-build repeat: 0.153% px>8, max 41
+=> base-vs-fix differences are within the same-build repeat noise (animated water / sway residue); no equipment-visibility regression visible.
