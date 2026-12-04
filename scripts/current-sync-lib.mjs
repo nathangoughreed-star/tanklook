@@ -8,6 +8,7 @@ export const REVIEW_PR_COMMENTS = 3; // the designated review PR (#3): the only 
  *  comments: [{id, created, issue, app, markers:[{report, revision, implementation}]}] from the designated PR only.
  *  ctx: {report, currentRevisionBlob(rev)->blob|null, currentBlob, implShas:[...], sources:{github:'ok'|'failed'}} */
 export function reviewVerdict(comments, ctx) {
+  const related = ctx.related || (() => false); // related(a, b): one commit is an ancestor of the other (queue-merge sha vs the code commit a review cites)
   if (ctx.sources?.github !== 'ok') return { status: 'unknown', why: 'GitHub review data unavailable (not evidence of no review)' };
   let outdated = null;
   for (const c of comments) {
@@ -16,7 +17,7 @@ export function reviewVerdict(comments, ctx) {
     for (const m of c.markers) {
       if (m.report !== ctx.report) continue;
       const same = ctx.currentBlob && ctx.currentRevisionBlob(m.revision) === ctx.currentBlob;
-      const implOk = !ctx.implShas.length || ctx.implShas.some(s => m.implementation && (m.implementation.startsWith(s) || s.startsWith(m.implementation)));
+      const implOk = !ctx.implShas.length || ctx.implShas.some(s => m.implementation && (m.implementation.startsWith(s) || s.startsWith(m.implementation) || related(m.implementation, s)));
       if (same && implOk) return { status: 'complete', id: c.id, created: c.created };
       outdated = outdated || { status: 'outdated', id: c.id, created: c.created, why: same ? 'implementation SHA differs' : 'reviewed an earlier report revision' };
     }
@@ -53,11 +54,11 @@ export function usableBranches(names, { failedNames, supersededFailed, readyCont
 
 /** Exact dependency match for a waiting review: the designated PR, a trusted app, THIS report path, a revision and implementation
  *  that START WITH the expected shas (no blob equivalence, no latest-wins). Returns the matching comment or null. */
-export function exactReviewMatch(comments, { report, revision, implementation }) {
+export function exactReviewMatch(comments, { report, revision, implementation }, related = () => false) {
   for (const c of comments) {
     if (c.issue !== REVIEW_PR_COMMENTS || !TRUSTED_REVIEW_APPS.includes(c.app)) continue;
     for (const m of c.markers) {
-      if (m.report === report && m.revision?.startsWith(revision) && m.implementation?.startsWith(implementation)) return { id: c.id, created: c.created };
+      if (m.report === report && m.revision?.startsWith(revision) && (m.implementation?.startsWith(implementation) || (m.implementation && related(m.implementation, implementation)))) return { id: c.id, created: c.created };
     }
   }
   return null;

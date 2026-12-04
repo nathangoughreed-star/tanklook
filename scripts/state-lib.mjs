@@ -41,7 +41,17 @@ export function applyPatch(cur, id, patch, nowIso, { create = false } = {}) {
     if (e[k] !== val) { e[k] = val; changed.push(k); }
   }
   e.verified = nowIso;
+  const merged = validateEntry(id, e); if (merged.length) throw new Error('resulting record invalid: ' + merged.join('; '));
   return { cur: out, changed };
+}
+
+/** Cross-field problems of ONE merged entry: intent must be coherent after a partial update. */
+export function validateEntry(id, e) {
+  const errs = [];
+  if (e.state === 'nathan-decision' && e.next !== 'nathan') errs.push(`${id}: state nathan-decision needs next=nathan (found next=${e.next})`);
+  if (e.next === 'nathan' && e.state && !['nathan-decision', 'backlog', 'finished', 'unverified'].includes(e.state)) errs.push(`${id}: next=nathan with state ${e.state} (an owner decision must be state nathan-decision)`);
+  if (e.state === 'nathan-decision' && !(e.question || e.action)) errs.push(`${id}: an owner decision needs a question or action text`);
+  return errs;
 }
 
 /** Structural problems of a whole current.json ([] = fine). Unknown legacy values are reported, not silently accepted. */
@@ -55,6 +65,7 @@ export function validateCurrent(cur) {
     if (e.state !== undefined && !STATE.includes(e.state)) errs.push(`${id}: unknown state "${e.state}"`);
     if (e.evidence !== undefined && !Array.isArray(e.evidence)) errs.push(`${id}: evidence must be an array`);
     if (e.verified !== undefined && e.verified !== null && Number.isNaN(Date.parse(e.verified))) errs.push(`${id}: verified is not a date`);
+    errs.push(...validateEntry(id, e));
   }
   return errs;
 }
@@ -78,8 +89,8 @@ export function validateLanes(l) {
 export function executionState(obs = {}) {
   const w = (obs.watchers || []).filter(x => x.alive), s = obs.session || null;
   if (s?.running) return { state: 'executing', basis: 'session turn open', why: 'a turn is running now', wakes: null };
-  if (obs.heavy?.alive) return { state: 'executing', basis: 'background job process', why: 'a heavy job holds the lock', wakes: true };
-  if (w.length) return { state: 'waiting', basis: 'dependency watcher process', why: `waiting on ${w.map(x => x.kind).join(', ')}; exit wakes the session automatically`, wakes: true };
+  if (obs.heavy?.alive) return { state: 'executing', basis: 'background job process', why: 'a heavy job holds the lock', wakes: null };
+  if (w.length) return { state: 'waiting', basis: 'dependency watcher process', why: `watcher process alive (${w.map(x => x.kind).join(', ')}); whether its exit resumes the session is NOT verified (a detached watcher does not)`, wakes: null };
   if (s) return { state: 'inactive', basis: s.live ? 'session live, idle, no job or watcher observed' : 'session process not live, no job or watcher observed',
     why: 'nothing observed running and no automatic wake registered; this is inactivity, not a finding that work is stuck', wakes: false };
   return { state: 'unknown', basis: 'no session or job data', why: 'no observation available', wakes: null };
