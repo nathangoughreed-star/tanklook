@@ -6,6 +6,7 @@ Seeded 2026-12-03 from HANDOFF.md, which records these second-hand (coordinator 
 
 | Date | Nathan's words | Scope | Source | Status |
 |---|---|---|---|---|
+| 12-04 | "I dont just want a bandaid. I want the staleness issue to be resolved. I was told it was your fault" | scripts/current-sync.mjs (derive git facts, bound hand-kept facts, report breaches) run first in every check; first run found a failed queue entry (R299) | chat 12-04 | confirmed |
 | 12-04 | "I authorize the complete performance and visual-quality Pareto investigation in Issue #5 ... make the engineering decisions yourselves, and present me with measured, dogfoodable alternatives. Proceed without asking me to approve individual experiments." (confirmed directly in chat; gh#5 body quotes his ChatGPT request) | R300: bounded objective-based pilot per gh#5 charter. NOT authorized: release, production defaults, A4/R295 fix inclusion, fish LOD or lazy anatomy reopen, new infrastructure, paid spend | chat 12-04 + gh#5 | confirmed |
 | 12-04 | "hook a Haiku running off of my plan into the live site right now for dogfooding purposes with built in safeguards" | R299: local plan-backed Haiku bridge + flag-gated panel (default off), no API key or paid service; R281 paid phase 2 stays parked; not authorized: any paid API, credential handling, default-on, deploy changes | chat 12-04 | confirmed |
 | 12-04 | R281 "im leaning toward parking it until more in the program is added and things fixed" | AI assistant phase 2 parked (backlog); phase 1 stays on main, unused | chat 12-04 | confirmed (parked) |
