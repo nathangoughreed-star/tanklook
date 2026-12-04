@@ -74,7 +74,7 @@ for (const [id, e] of Object.entries(cur.entries)) {
     for (const p of new Set([...text.matchAll(/research\/[\w.\-/]+\.md/g)].map(m => m[0]))) {
       const blob = git(`rev-parse origin/main:${p}`);
       const implShas = [...text.matchAll(/\b[0-9a-f]{8,40}\b/g)].map(m => m[0]).filter(exists);
-      const v = reviewVerdict(comments, { report: p, currentBlob: blob, currentRevisionBlob: rev => git(`rev-parse ${rev}:${p}`), implShas, sources });
+      const v = reviewVerdict(comments, { report: p, currentBlob: blob, currentRevisionBlob: rev => git(`rev-parse ${rev}:${p}`), implShas, sources, related: (a, b) => exists(a) && exists(b) && (isAnc(a, b) || isAnc(b, a)) });
       if (v.status === 'complete') flag('discrepancy', `${id}: ChatGPT review of ${p} COMPLETE for the current revision (PR#3 comment ${v.id}, ${v.created}) but the entry still waits on ChatGPT`);
       else if (v.status === 'outdated') flag('info', `${id}: a review of ${p} exists (comment ${v.id}) but it does not match the current revision/implementation: ${v.why}; still waiting`);
       else if (v.status === 'unknown') flag('unknown', `${id}: review state of ${p} UNKNOWN: ${v.why}`);
