@@ -6,6 +6,7 @@ Seeded 2026-12-03 from HANDOFF.md, which records these second-hand (coordinator 
 
 | Date | Nathan's words | Scope | Source | Status |
 |---|---|---|---|---|
+| 12-04 | "hook a Haiku running off of my plan into the live site right now for dogfooding purposes with built in safeguards" | R299: local plan-backed Haiku bridge + flag-gated panel (default off), no API key or paid service; R281 paid phase 2 stays parked; not authorized: any paid API, credential handling, default-on, deploy changes | chat 12-04 | confirmed |
 | 12-04 | R281 "im leaning toward parking it until more in the program is added and things fixed" | AI assistant phase 2 parked (backlog); phase 1 stays on main, unused | chat 12-04 | confirmed (parked) |
 | 12-04 | "lets trim these all (and future ones) down to a single task \"Dogfood and check these\". Dont make 6 items." | Verify-on-live items bundle into one row (R296); standing rule, all projects | chat 12-04; research/workflow.md | confirmed |
 | 12-04 | R229 "i take your rec" (Seneye in-water primary, Gensou cross-check); R7 "keep and close"; R9 "close"; R166 "push this off for later"; R287 "as long as we are sure it didnt really help then we can keep it reverted I guess ... many fixes can stack" | R229 unblocks LM1 tuning; R7 and R9 closed; R166 deferred; R287 stays reverted, to be re-tested as a stacking candidate in a future performance objective; R281 pending (he asked for a fuller explanation) | chat 12-04 | confirmed |
