@@ -1,0 +1,124 @@
+{
+  "time": "2026-12-04T13:21:56.208Z",
+  "mode": "probe",
+  "cycles": 1,
+  "prod": false,
+  "keepHistory": false,
+  "idleMs": 25000,
+  "base": "http://127.0.0.1:5651/",
+  "scenes": [
+    "planted",
+    "iwagumi",
+    "ss2-blackwater",
+    "reef",
+    "ss2-clownnano",
+    "betta-bowl"
+  ],
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "records": [
+    {
+      "cycle": 0,
+      "tSec": 1,
+      "heapMiB": 29.36,
+      "backingMiB": 180.61,
+      "dom": {
+        "documents": 1,
+        "nodes": 438,
+        "jsEventListeners": 90
+      },
+      "gpuGeometries": 419,
+      "gpuTextures": 78,
+      "programs": 59,
+      "drawCalls": 834,
+      "triangles": 3483821,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 961,
+        "Material": 544,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 91,
+        "Image": 1,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 623,
+        "Set": 104,
+        "Promise": "err"
+      }
+    },
+    {
+      "cycle": 1,
+      "tSec": 39,
+      "heapMiB": 31.91,
+      "backingMiB": 449.74,
+      "dom": {
+        "documents": 1,
+        "nodes": 551,
+        "jsEventListeners": 91
+      },
+      "gpuGeometries": 626,
+      "gpuTextures": 174,
+      "programs": 67,
+      "drawCalls": 279,
+      "triangles": 321571,
+      "undo": 0,
+      "redo": 0,
+      "counts": {
+        "Object3D": 169,
+        "Material": 325,
+        "BufferGeometry": 0,
+        "Texture": null,
+        "Canvas": 208,
+        "Image": 2,
+        "ImageBitmap": 0,
+        "ArrayBuffer": 0,
+        "ArrayBufferBytes": 0,
+        "Map": 326,
+        "Set": 122,
+        "Promise": "err"
+      }
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "gearProbe": [
+    {
+      "scene": "planted",
+      "gearRoots": 1,
+      "hiddenWhenOff": 1,
+      "visibleWhenOn": 1
+    },
+    {
+      "scene": "iwagumi",
+      "gearRoots": 1,
+      "hiddenWhenOff": 1,
+      "visibleWhenOn": 1
+    },
+    {
+      "scene": "ss2-blackwater",
+      "gearRoots": 1,
+      "hiddenWhenOff": 1,
+      "visibleWhenOn": 1
+    },
+    {
+      "scene": "reef",
+      "gearRoots": 1,
+      "hiddenWhenOff": 1,
+      "visibleWhenOn": 1
+    },
+    {
+      "scene": "ss2-clownnano",
+      "gearRoots": 1,
+      "hiddenWhenOff": 1,
+      "visibleWhenOn": 1
+    },
+    {
+      "scene": "betta-bowl",
+      "gearRoots": 1,
+      "hiddenWhenOff": 1,
+      "visibleWhenOn": 1
+    }
+  ],
+  "complete": true
+}
