@@ -1,837 +1,837 @@
 {
- "schema": "research/workflow.md#current-state-fields",
- "generated": "2026-12-03T21:01:35Z",
- "entries": {
-  "R23": {
-   "stage": "closed",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "research/screens/live1994",
-    "requests.md note: LIVE 1994 checked 11-13"
-   ],
-   "note": "closure candidate: live 1994 checked 11-13 (earlier 1950 shot was inconclusive, superseded)"
-  },
-  "R25": {
-   "stage": "closed",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "fb945055 on origin/main and in live build f2035c71",
-    "727726a4 on origin/main and in live build f2035c71",
-    "research/screens/live1950",
-    "requests.md note: LIVE 1950 checked 11-13"
-   ],
-   "note": "manual drag in the live UI and 3D backdrop on bow/poly tanks were never separately verified"
-  },
-  "R26": {
-   "stage": "closed",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "research/screens/cp1",
-    "research/screens/live1950",
-    "requests.md note: LIVE 1950 checked 11-13"
-   ],
-   "note": "closed on live check"
-  },
-  "W13": {
-   "stage": "closed",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "e97c5343 commit msg: Nathan 11-16 \"W13 yes\""
-   ],
-   "note": "question answered 11-16 (yes); the W-table row is stale; whether the glass solver landed is tracked elsewhere (R103/GS1), not verified here"
-  },
-  "R27": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "R65 row in Closed table (flip default, lane UF1)",
-    "requests.md note: Nathan 11-14 likes new UI, 11-15 \"yea lets go ahead\"",
-    "19 commits on origin/main mention R27"
-   ],
-   "note": "multi-lane epic; later phases carry their own R-ids; no single next action"
-  },
-  "R35": {
-   "stage": "merged",
-   "next": "claude",
-   "action": "verify on live (screenshot) and close",
-   "state": "ready",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "5340c28a on origin/main and in live build f2035c71",
-    "89063b43 on origin/main and in live build f2035c71"
-   ],
-   "note": "ledger: merged build 2039, live check pending"
-  },
-  "R158": {
-   "stage": "merged",
-   "next": "claude",
-   "action": "verify on live (screenshot) and close",
-   "state": "ready",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "c3e75871 on origin/main and in live build f2035c71"
-   ],
-   "note": "ledger text says live check pending"
-  },
-  "R164": {
-   "stage": "merged",
-   "next": "claude",
-   "action": "verify on live (screenshot) and close",
-   "state": "ready",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "c3e75871 on origin/main and in live build f2035c71"
-   ],
-   "note": "ledger text says live check pending"
-  },
-  "R185": {
-   "stage": "merged",
-   "next": "claude",
-   "action": "verify on live (screenshot) and close",
-   "state": "ready",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "039c892e on origin/main and in live build f2035c71"
-   ],
-   "note": "ledger text says live check pending"
-  },
-  "R186": {
-   "stage": "merged",
-   "next": "claude",
-   "action": "verify on live (screenshot) and close",
-   "state": "ready",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "039c892e on origin/main and in live build f2035c71"
-   ],
-   "note": "ledger text says live check pending"
-  },
-  "R199": {
-   "stage": "merged",
-   "next": "claude",
-   "action": "verify on live (screenshot) and close",
-   "state": "ready",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "070b8f51 on origin/main and in live build f2035c71"
-   ],
-   "note": "ledger text says live check pending"
-  },
-  "R162": {
-   "stage": "held",
-   "next": "none",
-   "state": "backlog",
-   "blocker": "cold-phone goal not met (26.6 s LTE cpu4); no approved follow-up lane recorded",
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "58051039 (FD unit 2) merged, in live build",
-    "requests.md 2026-11-30 sweep"
-   ],
-   "note": "units 1-2 merged; the unmet boot-time goal is not an authorized task today"
-  },
-  "R217": {
-   "stage": "held",
-   "next": "none",
-   "state": "backlog",
-   "blocker": "Nathan 2026-11-30: disregard for now (3 fps tank file); PARKED",
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "3062caee on origin/main and in live build f2035c71",
-    "requests.md 2026-11-30 sweep"
-   ]
-  },
-  "R202": {
-   "stage": "implementing",
-   "next": "unknown",
-   "state": "unverified",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "590154a5 on origin/main and in live build f2035c71",
-    "a1b35fb6 on origin/main and in live build f2035c71",
-    "requests.md: several listed shas not on main by id"
-   ],
-   "note": "many SO1/SO2 species landed; cannot say all 20 did without a species-by-species diff"
-  },
-  "R220": {
-   "stage": "approved",
-   "next": "unknown",
-   "state": "unverified",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "cf8116cb on origin/main and in live build f2035c71",
-    "11cf71df on origin/main and in live build f2035c71",
-    "requests.md: model refresh (FP1) not done"
-   ],
-   "note": "look fixes merged; the model refresh Nathan mentioned has no recorded authorization or lane"
-  },
-  "R221": {
-   "stage": "merged",
-   "next": "unknown",
-   "state": "unverified",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "31c56457 on origin/main and in live build f2035c71",
-    "BH3 behavior stack commits on origin/main"
-   ],
-   "note": "kuhli fix was gated behind ?bh until S2-S4 merged; the behavior stack has since landed but whether it is default was not checked"
-  },
-  "R142": {
-   "stage": "proposed",
-   "next": "unknown",
-   "state": "unverified",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "requests.md: C28 starts it after merging RX1 (0ec473ad)",
-    "no R142 work commit on origin/main (only ledger edits)"
-   ],
-   "note": "not started per git; no Nathan go-ahead on record: coordinator to confirm before it counts as ready"
-  },
-  "R7": {
-   "stage": "proposed",
-   "next": "nathan",
-   "action": "confirm the Habitat check tile name: keep \"Habitat check\" or pick Animal wellbeing / Welfare",
-   "state": "nathan-decision",
-   "decision": "optional",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "e97c5343 commit msg: Nathan 11-16 \"R7 keep Habitat\"",
-    "requests.md 2026-11-30: stays waiting"
-   ],
-   "note": "conflicting record: 11-16 answer says keep Habitat; 11-30 sweep still lists it waiting. Recommendation: close as \"keep Habitat check\" if Nathan agrees",
-   "question": "What should the Habitat check tile be called: keep \"Habitat check\", or switch to Animal wellbeing or Welfare?",
-   "recommendation": "Keep \"Habitat check\" and close the request.",
-   "reason": "Nathan 11-16 \"R7 keep Habitat\" (e97c5343); the 11-30 sweep still lists it waiting.",
-   "tier": 1
-  },
-  "R9": {
-   "stage": "verifying",
-   "next": "nathan",
-   "action": "send the scene JSON of the tank with the rock-base bug, or confirm it is fine",
-   "state": "nathan-decision",
-   "decision": "optional",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "1bfbc99f on origin/main and in live build f2035c71",
-    "fc1412f4 on origin/main and in live build f2035c71",
-    "e97c5343 commit msg: \"R9 fine\" 11-16",
-    "requests.md 2026-11-30: stays waiting"
-   ],
-   "note": "test scenes fine; same 11-16 vs 11-30 conflict as R7",
-   "question": "Can you send the scene JSON of the tank with the round-rock substrate bug, or is it fine now?",
-   "recommendation": "Close it as fine unless the bug reappears; send the scene only if it does.",
-   "reason": "Test scenes pass (1bfbc99f, fc1412f4); Nathan 11-16 \"R9 fine\" vs 11-30 \"stays waiting\".",
-   "tier": 1
-  },
-  "R166": {
-   "stage": "proposed",
-   "next": "nathan",
-   "action": "fill research/competitors/dogfood-sheet.md (what you like vs find lackluster in competitors)",
-   "state": "nathan-decision",
-   "decision": "optional",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "research/competitors/dogfood-sheet.md",
-    "requests.md: sheet ready; waiting on Nathan"
-   ],
-   "question": "Will you fill in the competitor dogfood sheet (what you like vs find lackluster)?",
-   "recommendation": "Fill it in when you next dogfood a competitor; nothing is blocked on it.",
-   "reason": "Sheet ready at research/competitors/dogfood-sheet.md; requests.md R166.",
-   "tier": 1
-  },
-  "R229": {
-   "stage": "merged",
-   "next": "nathan",
-   "action": "decide the light-model evidence source (Gensou vs Seneye); then LM1 tuning proceeds",
-   "state": "nathan-decision",
-   "decision": "blocking",
-   "blocker": "tuning waits on the evidence choice",
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "72aacfba on origin/main and in live build f2035c71",
-    "3bb70ab1 on origin/main and in live build f2035c71",
-    "research/light/lm1-check.md",
-    "requests.md 2026-11-30 sweep"
-   ],
-   "question": "The light model reads low against anecdotal data (median -38%, in-water -9%). Which evidence should tune it: Gensou or Seneye measurements?",
-   "recommendation": "Use Seneye in-water readings as the primary evidence and keep Gensou as a cross-check.",
-   "reason": "LM1 report research/light/lm1-check.md (72aacfba); tuning is approved and waits on this choice.",
-   "tier": 1
-  },
-  "R281": {
-   "stage": "proposed",
-   "next": "nathan",
-   "action": "decide provider + monthly cap and local-only vs hosted for AI assistant phase 2",
-   "state": "nathan-decision",
-   "decision": "optional",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "45b42b14 (phase 1: command boundary) on origin/main",
-    "requests.md: NOT approved, spends money"
-   ],
-   "note": "nothing approved waits on it; phase 2 is backlog until he decides",
-   "question": "For AI assistant phase 2: which provider and monthly spend cap, and local-only or hosted?",
-   "recommendation": "Leave it unapproved for now; if you proceed, start local-only with a low hard monthly cap.",
-   "reason": "Spends money and is hard to reverse; phase 1 command boundary is on main (45b42b14); requests.md R281 says NOT approved.",
-   "tier": 3
-  },
-  "R287": {
-   "stage": "merged",
-   "next": "nathan",
-   "action": "decide keep or revert lazy anatomy loading (no demonstrated benefit; instrumentation defect found in gh#3)",
-   "state": "nathan-decision",
-   "decision": "optional",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "54554976 on origin/main",
-    "requests.md 12-03",
-    "research/decisions.md (2e7b145b)"
-   ],
-   "note": "no new benchmark campaign unless Nathan asks",
-   "question": "Keep or revert lazy build-B anatomy loading, which merged without a demonstrated benefit?",
-   "recommendation": "Keep it (low risk, no regression found) and run no new benchmark campaign unless you ask.",
-   "reason": "Merged 54554976; ChatGPT gh#3 found the benchmark hook defect, so the evidence is inconclusive, not negative.",
-   "tier": 1
-  },
-  "R288": {
-   "stage": "closed",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "requests.md 12-03: review read, comments acknowledged (7391031051, 7389851309, 7390145781)",
-    "research/chatgpt/"
-   ],
-   "note": "review complete; no pending ChatGPT request"
-  },
-  "R289": {
-   "stage": "closed",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "requests.md 12-03: review read, comments acknowledged (7391031051, 7389851309, 7390145781)",
-    "research/chatgpt/"
-   ],
-   "note": "review complete; no pending ChatGPT request"
-  },
-  "R290": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "requests.md 12-03: open; frozen",
-    "branch review/wi1-pilot"
-   ],
-   "note": "standing reusable review PR, not a pending review; workflow development frozen"
-  },
-  "R21": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "51ed3ffe on origin/main and in live build f2035c71",
-    "cd0ba9e4 on origin/main and in live build f2035c71",
-    "75049d62 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); stop 2 and visibility fix merged"
-  },
-  "R145": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "4dd792c9 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); remaining movers (pleco/oto/ADF/axolotl) not tracked as authorized work"
-  },
-  "R148": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "77bd57d4 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R150": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "34b0377c on origin/main and in live build f2035c71",
-    "8e70b648 on origin/main and in live build f2035c71",
-    "745ff9dc on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R151": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "55ccf7c0 on origin/main and in live build f2035c71",
-    "393eac6b on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); status of Nathan's leaf sheets unclear"
-  },
-  "R152": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "58e34327 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R153": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "58e34327 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R154": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "c3e75871 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); unit-2 live check not recorded"
-  },
-  "R155": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "58051039 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); part 1 (share link) only; the public gallery is a later idea, not authorized"
-  },
-  "R156": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "58e34327 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); WM1 12-01 juvenile size line: merge not separately verified"
-  },
-  "R161": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "58e34327 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R163": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "58e34327 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); method page status unclear"
-  },
-  "R165": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "58051039 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R169": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "76977961 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R173": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "3a79739a on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R174": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "1934b9a8 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); Nathan's b8 numbers may still be pending (optional input)"
-  },
-  "R176": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "6533d300 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R177": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "4dcda498 on origin/main and in live build f2035c71",
-    "6cbcd7e4 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); angel dorsal remainder open (pre-existing), not authorized"
-  },
-  "R178": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "89dd549c on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R204": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "c7a56040 on origin/main and in live build f2035c71",
-    "ba18274c on origin/main and in live build f2035c71",
-    "a4e65f81 on origin/main and in live build f2035c71",
-    "28fbd364 on origin/main and in live build f2035c71",
-    "6e01ea45 on origin/main and in live build f2035c71",
-    "6cf80fc2 on origin/main and in live build f2035c71",
-    "5c0066c9 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R209": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "6c178745 on origin/main and in live build f2035c71",
-    "a8c1d446 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R212": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "d1cdf103 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R216": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "9b44e2a2 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R228": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "5f4832d3 on origin/main and in live build f2035c71",
-    "0ba1ff68 on origin/main and in live build f2035c71",
-    "9cedf95a on origin/main and in live build f2035c71",
-    "93bafbc9 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R231": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "4aadb581 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); CI fix; ledger \"pending deploy check\" is moot"
-  },
-  "R104": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "e2ac1855 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R105": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "44a0a340 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R107": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "8a0c5519 on origin/main and in live build f2035c71",
-    "bc649c75 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R109": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "a8019e2d on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R129": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "116d1eea on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); ledger text \"C28 merges\" is stale"
-  },
-  "R132": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "0e6ff51a on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R133": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "5a1ae86d on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R134": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "de17c5ab on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R135": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "de17c5ab on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R136": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "175004f4 on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); ledger text \"C28 merges\" is stale"
-  },
-  "R137": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "f848ffbc on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R138": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "f848ffbc on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R140": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "eaec48bc on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R141": {
-   "stage": "live",
-   "next": "none",
-   "state": "finished",
-   "blocker": null,
-   "verified": "2026-12-03T21:01:35Z",
-   "evidence": [
-    "eaec48bc on origin/main and in live build f2035c71",
-    "2678fe8e on origin/main and in live build f2035c71"
-   ],
-   "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
-  },
-  "R294": {
-   "stage": "verifying",
-   "next": "chatgpt",
-   "action": "Review the A4 attribution packet on PR #3; advise whether to ship the gear3d WeakRef fix (branch claude/pf2-a4-gear-live, not queued).",
-   "state": "chatgpt-review",
-   "blocker": null,
-   "verified": "2026-12-04T18:30:00Z",
-   "evidence": [
-    "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
-    "research/chatgpt/data/PF2-A4-retention/",
-    "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
-   ],
-   "note": "owner found: gear3d live list keeps replaced scenes; heap slope 15.4 -> 0.01 MiB/cycle on the experimental branch; residual +1 texture/cycle"
-  },
-  "R295": {
-   "stage": "verifying",
-   "next": "chatgpt",
-   "action": "Review the A4 attribution packet on PR #3; advise whether to ship the gear3d WeakRef fix (branch claude/pf2-a4-gear-live, not queued).",
-   "state": "chatgpt-review",
-   "blocker": null,
-   "verified": "2026-12-04T18:30:00Z",
-   "evidence": [
-    "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
-    "research/chatgpt/data/PF2-A4-retention/",
-    "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
-   ],
-   "note": "owner found: gear3d live list keeps replaced scenes; heap slope 15.4 -> 0.01 MiB/cycle on the experimental branch; residual +1 texture/cycle"
+  "schema": "research/workflow.md#current-state-fields",
+  "generated": "2026-12-03T21:01:35Z",
+  "entries": {
+    "R23": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "research/screens/live1994",
+        "requests.md note: LIVE 1994 checked 11-13"
+      ],
+      "note": "closure candidate: live 1994 checked 11-13 (earlier 1950 shot was inconclusive, superseded)"
+    },
+    "R25": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "fb945055 on origin/main and in live build f2035c71",
+        "727726a4 on origin/main and in live build f2035c71",
+        "research/screens/live1950",
+        "requests.md note: LIVE 1950 checked 11-13"
+      ],
+      "note": "manual drag in the live UI and 3D backdrop on bow/poly tanks were never separately verified"
+    },
+    "R26": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "research/screens/cp1",
+        "research/screens/live1950",
+        "requests.md note: LIVE 1950 checked 11-13"
+      ],
+      "note": "closed on live check"
+    },
+    "W13": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "e97c5343 commit msg: Nathan 11-16 \"W13 yes\""
+      ],
+      "note": "question answered 11-16 (yes); the W-table row is stale; whether the glass solver landed is tracked elsewhere (R103/GS1), not verified here"
+    },
+    "R27": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "R65 row in Closed table (flip default, lane UF1)",
+        "requests.md note: Nathan 11-14 likes new UI, 11-15 \"yea lets go ahead\"",
+        "19 commits on origin/main mention R27"
+      ],
+      "note": "multi-lane epic; later phases carry their own R-ids; no single next action"
+    },
+    "R35": {
+      "stage": "merged",
+      "next": "claude",
+      "action": "verify on live (screenshot) and close",
+      "state": "ready",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "5340c28a on origin/main and in live build f2035c71",
+        "89063b43 on origin/main and in live build f2035c71"
+      ],
+      "note": "ledger: merged build 2039, live check pending"
+    },
+    "R158": {
+      "stage": "merged",
+      "next": "claude",
+      "action": "verify on live (screenshot) and close",
+      "state": "ready",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "c3e75871 on origin/main and in live build f2035c71"
+      ],
+      "note": "ledger text says live check pending"
+    },
+    "R164": {
+      "stage": "merged",
+      "next": "claude",
+      "action": "verify on live (screenshot) and close",
+      "state": "ready",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "c3e75871 on origin/main and in live build f2035c71"
+      ],
+      "note": "ledger text says live check pending"
+    },
+    "R185": {
+      "stage": "merged",
+      "next": "claude",
+      "action": "verify on live (screenshot) and close",
+      "state": "ready",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "039c892e on origin/main and in live build f2035c71"
+      ],
+      "note": "ledger text says live check pending"
+    },
+    "R186": {
+      "stage": "merged",
+      "next": "claude",
+      "action": "verify on live (screenshot) and close",
+      "state": "ready",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "039c892e on origin/main and in live build f2035c71"
+      ],
+      "note": "ledger text says live check pending"
+    },
+    "R199": {
+      "stage": "merged",
+      "next": "claude",
+      "action": "verify on live (screenshot) and close",
+      "state": "ready",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "070b8f51 on origin/main and in live build f2035c71"
+      ],
+      "note": "ledger text says live check pending"
+    },
+    "R162": {
+      "stage": "held",
+      "next": "none",
+      "state": "backlog",
+      "blocker": "cold-phone goal not met (26.6 s LTE cpu4); no approved follow-up lane recorded",
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58051039 (FD unit 2) merged, in live build",
+        "requests.md 2026-11-30 sweep"
+      ],
+      "note": "units 1-2 merged; the unmet boot-time goal is not an authorized task today"
+    },
+    "R217": {
+      "stage": "held",
+      "next": "none",
+      "state": "backlog",
+      "blocker": "Nathan 2026-11-30: disregard for now (3 fps tank file); PARKED",
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "3062caee on origin/main and in live build f2035c71",
+        "requests.md 2026-11-30 sweep"
+      ]
+    },
+    "R202": {
+      "stage": "implementing",
+      "next": "unknown",
+      "state": "unverified",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "590154a5 on origin/main and in live build f2035c71",
+        "a1b35fb6 on origin/main and in live build f2035c71",
+        "requests.md: several listed shas not on main by id"
+      ],
+      "note": "many SO1/SO2 species landed; cannot say all 20 did without a species-by-species diff"
+    },
+    "R220": {
+      "stage": "approved",
+      "next": "unknown",
+      "state": "unverified",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "cf8116cb on origin/main and in live build f2035c71",
+        "11cf71df on origin/main and in live build f2035c71",
+        "requests.md: model refresh (FP1) not done"
+      ],
+      "note": "look fixes merged; the model refresh Nathan mentioned has no recorded authorization or lane"
+    },
+    "R221": {
+      "stage": "merged",
+      "next": "unknown",
+      "state": "unverified",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "31c56457 on origin/main and in live build f2035c71",
+        "BH3 behavior stack commits on origin/main"
+      ],
+      "note": "kuhli fix was gated behind ?bh until S2-S4 merged; the behavior stack has since landed but whether it is default was not checked"
+    },
+    "R142": {
+      "stage": "proposed",
+      "next": "unknown",
+      "state": "unverified",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "requests.md: C28 starts it after merging RX1 (0ec473ad)",
+        "no R142 work commit on origin/main (only ledger edits)"
+      ],
+      "note": "not started per git; no Nathan go-ahead on record: coordinator to confirm before it counts as ready"
+    },
+    "R7": {
+      "stage": "proposed",
+      "next": "nathan",
+      "action": "confirm the Habitat check tile name: keep \"Habitat check\" or pick Animal wellbeing / Welfare",
+      "state": "nathan-decision",
+      "decision": "optional",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "e97c5343 commit msg: Nathan 11-16 \"R7 keep Habitat\"",
+        "requests.md 2026-11-30: stays waiting"
+      ],
+      "note": "conflicting record: 11-16 answer says keep Habitat; 11-30 sweep still lists it waiting. Recommendation: close as \"keep Habitat check\" if Nathan agrees",
+      "question": "What should the Habitat check tile be called: keep \"Habitat check\", or switch to Animal wellbeing or Welfare?",
+      "recommendation": "Keep \"Habitat check\" and close the request.",
+      "reason": "Nathan 11-16 \"R7 keep Habitat\" (e97c5343); the 11-30 sweep still lists it waiting.",
+      "tier": 1
+    },
+    "R9": {
+      "stage": "verifying",
+      "next": "nathan",
+      "action": "send the scene JSON of the tank with the rock-base bug, or confirm it is fine",
+      "state": "nathan-decision",
+      "decision": "optional",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "1bfbc99f on origin/main and in live build f2035c71",
+        "fc1412f4 on origin/main and in live build f2035c71",
+        "e97c5343 commit msg: \"R9 fine\" 11-16",
+        "requests.md 2026-11-30: stays waiting"
+      ],
+      "note": "test scenes fine; same 11-16 vs 11-30 conflict as R7",
+      "question": "Can you send the scene JSON of the tank with the round-rock substrate bug, or is it fine now?",
+      "recommendation": "Close it as fine unless the bug reappears; send the scene only if it does.",
+      "reason": "Test scenes pass (1bfbc99f, fc1412f4); Nathan 11-16 \"R9 fine\" vs 11-30 \"stays waiting\".",
+      "tier": 1
+    },
+    "R166": {
+      "stage": "proposed",
+      "next": "nathan",
+      "action": "fill research/competitors/dogfood-sheet.md (what you like vs find lackluster in competitors)",
+      "state": "nathan-decision",
+      "decision": "optional",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "research/competitors/dogfood-sheet.md",
+        "requests.md: sheet ready; waiting on Nathan"
+      ],
+      "question": "Will you fill in the competitor dogfood sheet (what you like vs find lackluster)?",
+      "recommendation": "Fill it in when you next dogfood a competitor; nothing is blocked on it.",
+      "reason": "Sheet ready at research/competitors/dogfood-sheet.md; requests.md R166.",
+      "tier": 1
+    },
+    "R229": {
+      "stage": "merged",
+      "next": "nathan",
+      "action": "decide the light-model evidence source (Gensou vs Seneye); then LM1 tuning proceeds",
+      "state": "nathan-decision",
+      "decision": "blocking",
+      "blocker": "tuning waits on the evidence choice",
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "72aacfba on origin/main and in live build f2035c71",
+        "3bb70ab1 on origin/main and in live build f2035c71",
+        "research/light/lm1-check.md",
+        "requests.md 2026-11-30 sweep"
+      ],
+      "question": "The light model reads low against anecdotal data (median -38%, in-water -9%). Which evidence should tune it: Gensou or Seneye measurements?",
+      "recommendation": "Use Seneye in-water readings as the primary evidence and keep Gensou as a cross-check.",
+      "reason": "LM1 report research/light/lm1-check.md (72aacfba); tuning is approved and waits on this choice.",
+      "tier": 1
+    },
+    "R281": {
+      "stage": "proposed",
+      "next": "nathan",
+      "action": "decide provider + monthly cap and local-only vs hosted for AI assistant phase 2",
+      "state": "nathan-decision",
+      "decision": "optional",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "45b42b14 (phase 1: command boundary) on origin/main",
+        "requests.md: NOT approved, spends money"
+      ],
+      "note": "nothing approved waits on it; phase 2 is backlog until he decides",
+      "question": "For AI assistant phase 2: which provider and monthly spend cap, and local-only or hosted?",
+      "recommendation": "Leave it unapproved for now; if you proceed, start local-only with a low hard monthly cap.",
+      "reason": "Spends money and is hard to reverse; phase 1 command boundary is on main (45b42b14); requests.md R281 says NOT approved.",
+      "tier": 3
+    },
+    "R287": {
+      "stage": "closed",
+      "next": "nathan",
+      "action": "decide whether to run one more bounded round (grouped-chunk design, picker-open, pixel check) or leave lazy loading reverted",
+      "state": "nathan-decision",
+      "decision": "optional",
+      "blocker": null,
+      "verified": "2026-12-04T13:52:28Z",
+      "evidence": [
+        "e4926fac revert on main and live",
+        "research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md",
+        "PR#3 comment 7412738946"
+      ],
+      "note": "12-04: reverted and live; card text updated (earlier text said keep)",
+      "question": "Lazy anatomy loading was reverted (0 of 3 scenes reached the 10% bar; gains 2-9% were inside run-to-run noise). Run one more bounded round with a grouped-chunk design, or leave it reverted?",
+      "recommendation": "Leave it reverted unless first-load time is your priority; if it is, one bounded grouped-chunk round with a picker and pixel check.",
+      "reason": "LZ1 verdict REVERT e4926fac; ChatGPT PR#3 comment 7412738946 supports it; picker and visual identity were never tested.",
+      "tier": 1
+    },
+    "R288": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "requests.md 12-03: review read, comments acknowledged (7391031051, 7389851309, 7390145781)",
+        "research/chatgpt/"
+      ],
+      "note": "review complete; no pending ChatGPT request"
+    },
+    "R289": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "requests.md 12-03: review read, comments acknowledged (7391031051, 7389851309, 7390145781)",
+        "research/chatgpt/"
+      ],
+      "note": "review complete; no pending ChatGPT request"
+    },
+    "R290": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "requests.md 12-03: open; frozen",
+        "branch review/wi1-pilot"
+      ],
+      "note": "standing reusable review PR, not a pending review; workflow development frozen"
+    },
+    "R21": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "51ed3ffe on origin/main and in live build f2035c71",
+        "cd0ba9e4 on origin/main and in live build f2035c71",
+        "75049d62 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); stop 2 and visibility fix merged"
+    },
+    "R145": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "4dd792c9 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); remaining movers (pleco/oto/ADF/axolotl) not tracked as authorized work"
+    },
+    "R148": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "77bd57d4 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R150": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "34b0377c on origin/main and in live build f2035c71",
+        "8e70b648 on origin/main and in live build f2035c71",
+        "745ff9dc on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R151": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "55ccf7c0 on origin/main and in live build f2035c71",
+        "393eac6b on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); status of Nathan's leaf sheets unclear"
+    },
+    "R152": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R153": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R154": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "c3e75871 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); unit-2 live check not recorded"
+    },
+    "R155": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58051039 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); part 1 (share link) only; the public gallery is a later idea, not authorized"
+    },
+    "R156": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); WM1 12-01 juvenile size line: merge not separately verified"
+    },
+    "R161": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R163": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); method page status unclear"
+    },
+    "R165": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58051039 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R169": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "76977961 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R173": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "3a79739a on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R174": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "1934b9a8 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); Nathan's b8 numbers may still be pending (optional input)"
+    },
+    "R176": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "6533d300 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R177": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "4dcda498 on origin/main and in live build f2035c71",
+        "6cbcd7e4 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); angel dorsal remainder open (pre-existing), not authorized"
+    },
+    "R178": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "89dd549c on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R204": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "c7a56040 on origin/main and in live build f2035c71",
+        "ba18274c on origin/main and in live build f2035c71",
+        "a4e65f81 on origin/main and in live build f2035c71",
+        "28fbd364 on origin/main and in live build f2035c71",
+        "6e01ea45 on origin/main and in live build f2035c71",
+        "6cf80fc2 on origin/main and in live build f2035c71",
+        "5c0066c9 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R209": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "6c178745 on origin/main and in live build f2035c71",
+        "a8c1d446 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R212": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "d1cdf103 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R216": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "9b44e2a2 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R228": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "5f4832d3 on origin/main and in live build f2035c71",
+        "0ba1ff68 on origin/main and in live build f2035c71",
+        "9cedf95a on origin/main and in live build f2035c71",
+        "93bafbc9 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R231": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "4aadb581 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); CI fix; ledger \"pending deploy check\" is moot"
+    },
+    "R104": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "e2ac1855 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R105": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "44a0a340 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R107": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "8a0c5519 on origin/main and in live build f2035c71",
+        "bc649c75 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R109": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "a8019e2d on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R129": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "116d1eea on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); ledger text \"C28 merges\" is stale"
+    },
+    "R132": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "0e6ff51a on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R133": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "5a1ae86d on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R134": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "de17c5ab on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R135": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "de17c5ab on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R136": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "175004f4 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); ledger text \"C28 merges\" is stale"
+    },
+    "R137": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "f848ffbc on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R138": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "f848ffbc on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R140": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "eaec48bc on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R141": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "eaec48bc on origin/main and in live build f2035c71",
+        "2678fe8e on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R294": {
+      "stage": "verifying",
+      "next": "chatgpt",
+      "action": "Review the A4 attribution packet on PR #3; advise whether to ship the gear3d WeakRef fix (branch claude/pf2-a4-gear-live, not queued).",
+      "state": "chatgpt-review",
+      "blocker": null,
+      "verified": "2026-12-04T18:30:00Z",
+      "evidence": [
+        "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
+        "research/chatgpt/data/PF2-A4-retention/",
+        "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
+      ],
+      "note": "owner found: gear3d live list keeps replaced scenes; heap slope 15.4 -> 0.01 MiB/cycle on the experimental branch; residual +1 texture/cycle"
+    },
+    "R295": {
+      "stage": "verifying",
+      "next": "chatgpt",
+      "action": "Review the A4 attribution packet on PR #3; advise whether to ship the gear3d WeakRef fix (branch claude/pf2-a4-gear-live, not queued).",
+      "state": "chatgpt-review",
+      "blocker": null,
+      "verified": "2026-12-04T18:30:00Z",
+      "evidence": [
+        "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
+        "research/chatgpt/data/PF2-A4-retention/",
+        "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
+      ],
+      "note": "owner found: gear3d live list keeps replaced scenes; heap slope 15.4 -> 0.01 MiB/cycle on the experimental branch; residual +1 texture/cycle"
+    }
   }
- }
 }
