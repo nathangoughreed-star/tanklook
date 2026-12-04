@@ -1,0 +1,2420 @@
+{
+ "blackwater-orbitadapt-r1": {
+  "stats": {
+   "draws": 587,
+   "deliveredFps": 58.69,
+   "gapP50": 16.6,
+   "gapP95": 23.3,
+   "gapP99": 29.8,
+   "gapMax": 38.1,
+   "long33": 3,
+   "long50": 0,
+   "rafP50": 16.6,
+   "rafP95": 23.6,
+   "rafP99": 29.6,
+   "rafLong33": 3,
+   "rafN": 587,
+   "cpuP50": 15.5,
+   "cpuP95": 22.2,
+   "gpuP50": 16.01,
+   "gpuP95": 19.385,
+   "callsP50": 705,
+   "trisP50": 2246942,
+   "ratioMean": 0.8,
+   "ratioMin": 0.8
+  },
+  "cpuBusy": [
+   20,
+   17
+  ],
+  "canvas": [
+   788,
+   641
+  ],
+  "fish": 48,
+  "govScale": 0.8,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitadapt-r2": {
+  "stats": {
+   "draws": 625,
+   "deliveredFps": 62.5,
+   "gapP50": 16,
+   "gapP95": 18.9,
+   "gapP99": 20.5,
+   "gapMax": 34.5,
+   "long33": 1,
+   "long50": 0,
+   "rafP50": 16.1,
+   "rafP95": 18.7,
+   "rafP99": 20.2,
+   "rafLong33": 0,
+   "rafN": 625,
+   "cpuP50": 15,
+   "cpuP95": 17.8,
+   "gpuP50": 16.011,
+   "gpuP95": 17.35,
+   "callsP50": 705,
+   "trisP50": 2246942,
+   "ratioMean": 0.877,
+   "ratioMin": 0.8
+  },
+  "cpuBusy": [
+   20,
+   30
+  ],
+  "canvas": [
+   907,
+   737
+  ],
+  "fish": 48,
+  "govScale": 0.9199999999999999,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitadapt-r3": {
+  "stats": {
+   "draws": 614,
+   "deliveredFps": 61.35,
+   "gapP50": 15.7,
+   "gapP95": 21.7,
+   "gapP99": 26.3,
+   "gapMax": 30.7,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 15.7,
+   "rafP95": 22,
+   "rafP99": 26,
+   "rafLong33": 0,
+   "rafN": 614,
+   "cpuP50": 14.7,
+   "cpuP95": 20.5,
+   "gpuP50": 15.281,
+   "gpuP95": 19.454,
+   "callsP50": 705,
+   "trisP50": 2246942,
+   "ratioMean": 0.8,
+   "ratioMin": 0.8
+  },
+  "cpuBusy": [
+   30,
+   37
+  ],
+  "canvas": [
+   788,
+   641
+  ],
+  "fish": 48,
+  "govScale": 0.8,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitfix-half-r1": {
+  "stats": {
+   "draws": 1050,
+   "deliveredFps": 104.96,
+   "gapP50": 9.4,
+   "gapP95": 12.7,
+   "gapP99": 15.1,
+   "gapMax": 20.1,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 9.4,
+   "rafP95": 12.9,
+   "rafP99": 14.9,
+   "rafLong33": 0,
+   "rafN": 1050,
+   "cpuP50": 8.8,
+   "cpuP95": 11.9,
+   "gpuP50": 9.022,
+   "gpuP95": 10.168,
+   "callsP50": 704,
+   "trisP50": 2246878,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   27,
+   24
+  ],
+  "canvas": [
+   525,
+   260
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitfix-half-r2": {
+  "stats": {
+   "draws": 896,
+   "deliveredFps": 89.57,
+   "gapP50": 10.9,
+   "gapP95": 15.2,
+   "gapP99": 18.5,
+   "gapMax": 24.3,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 11,
+   "rafP95": 15.2,
+   "rafP99": 18.4,
+   "rafLong33": 0,
+   "rafN": 896,
+   "cpuP50": 10.2,
+   "cpuP95": 14.3,
+   "gpuP50": 10.378,
+   "gpuP95": 12.981,
+   "callsP50": 704,
+   "trisP50": 2246878,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   26,
+   34
+  ],
+  "canvas": [
+   525,
+   260
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitfix-half-r3": {
+  "stats": {
+   "draws": 826,
+   "deliveredFps": 82.58,
+   "gapP50": 11.5,
+   "gapP95": 17.5,
+   "gapP99": 24.4,
+   "gapMax": 34.8,
+   "long33": 3,
+   "long50": 0,
+   "rafP50": 11.5,
+   "rafP95": 17.3,
+   "rafP99": 24.3,
+   "rafLong33": 3,
+   "rafN": 826,
+   "cpuP50": 10.8,
+   "cpuP95": 16.4,
+   "gpuP50": 10.543,
+   "gpuP95": 16.177,
+   "callsP50": 704,
+   "trisP50": 2246878,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   24,
+   30
+  ],
+  "canvas": [
+   525,
+   260
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitfix-quarter-r1": {
+  "stats": {
+   "draws": 1202,
+   "deliveredFps": 120.13,
+   "gapP50": 7.7,
+   "gapP95": 12.6,
+   "gapP99": 14.8,
+   "gapMax": 19.5,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 7.7,
+   "rafP95": 12.6,
+   "rafP99": 15,
+   "rafLong33": 0,
+   "rafN": 1202,
+   "cpuP50": 7.1,
+   "cpuP95": 11.9,
+   "gpuP50": 7.582,
+   "gpuP95": 11.803,
+   "callsP50": 695,
+   "trisP50": 2246790,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   16,
+   44
+  ],
+  "canvas": [
+   262,
+   60
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitfix-quarter-r2": {
+  "stats": {
+   "draws": 1234,
+   "deliveredFps": 123.39,
+   "gapP50": 7.6,
+   "gapP95": 11.7,
+   "gapP99": 12.8,
+   "gapMax": 14.4,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 7.6,
+   "rafP95": 11.7,
+   "rafP99": 12.7,
+   "rafLong33": 0,
+   "rafN": 1234,
+   "cpuP50": 6.8,
+   "cpuP95": 10.9,
+   "gpuP50": 7.45,
+   "gpuP95": 11.338,
+   "callsP50": 695,
+   "trisP50": 2246790,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   22,
+   25
+  ],
+  "canvas": [
+   262,
+   60
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitfix-quarter-r3": {
+  "stats": {
+   "draws": 1317,
+   "deliveredFps": 131.61,
+   "gapP50": 7.2,
+   "gapP95": 10.8,
+   "gapP99": 13.8,
+   "gapMax": 16.7,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 7.2,
+   "rafP95": 10.8,
+   "rafP99": 13.9,
+   "rafLong33": 0,
+   "rafN": 1317,
+   "cpuP50": 6.5,
+   "cpuP95": 10.2,
+   "gpuP50": 6.622,
+   "gpuP95": 10.104,
+   "callsP50": 695,
+   "trisP50": 2246790,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   20,
+   31
+  ],
+  "canvas": [
+   262,
+   60
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitfix-r1": {
+  "stats": {
+   "draws": 525,
+   "deliveredFps": 52.47,
+   "gapP50": 18.9,
+   "gapP95": 23.4,
+   "gapP99": 29.1,
+   "gapMax": 41.4,
+   "long33": 3,
+   "long50": 0,
+   "rafP50": 18.9,
+   "rafP95": 23.3,
+   "rafP99": 29.3,
+   "rafLong33": 4,
+   "rafN": 525,
+   "cpuP50": 17.6,
+   "cpuP95": 21.9,
+   "gpuP50": 18.567,
+   "gpuP95": 20.028,
+   "callsP50": 705,
+   "trisP50": 2246942,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   34,
+   37
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitfix-r2": {
+  "stats": {
+   "draws": 508,
+   "deliveredFps": 50.78,
+   "gapP50": 19.4,
+   "gapP95": 25.8,
+   "gapP99": 28,
+   "gapMax": 33.5,
+   "long33": 1,
+   "long50": 0,
+   "rafP50": 19.4,
+   "rafP95": 25.7,
+   "rafP99": 28.5,
+   "rafLong33": 0,
+   "rafN": 508,
+   "cpuP50": 18,
+   "cpuP95": 24.7,
+   "gpuP50": 18.898,
+   "gpuP95": 23.519,
+   "callsP50": 705,
+   "trisP50": 2246942,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   28,
+   47
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-orbitfix-r3": {
+  "stats": {
+   "draws": 502,
+   "deliveredFps": 50.17,
+   "gapP50": 18.5,
+   "gapP95": 30,
+   "gapP99": 37.3,
+   "gapMax": 39.4,
+   "long33": 15,
+   "long50": 0,
+   "rafP50": 18.4,
+   "rafP95": 30.6,
+   "rafP99": 37.7,
+   "rafLong33": 15,
+   "rafN": 502,
+   "cpuP50": 17.3,
+   "cpuP95": 28.2,
+   "gpuP50": 18.104,
+   "gpuP95": 25.818,
+   "callsP50": 705,
+   "trisP50": 2246942,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   17,
+   46
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-swim-r1": {
+  "stats": {
+   "draws": 386,
+   "deliveredFps": 38.55,
+   "gapP50": 25.3,
+   "gapP95": 45.9,
+   "gapP99": 48.2,
+   "gapMax": 60.2,
+   "long33": 156,
+   "long50": 1,
+   "rafP50": 16.8,
+   "rafP95": 26.9,
+   "rafP99": 31,
+   "rafLong33": 4,
+   "rafN": 765,
+   "cpuP50": 7.2,
+   "cpuP95": 23.5,
+   "gpuP50": 23.56,
+   "gpuP95": 31.939,
+   "callsP50": 705,
+   "trisP50": 2246942,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   20,
+   13
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-swim-r2": {
+  "stats": {
+   "draws": 355,
+   "deliveredFps": 35.48,
+   "gapP50": 29.2,
+   "gapP95": 47.9,
+   "gapP99": 54,
+   "gapMax": 64.3,
+   "long33": 160,
+   "long50": 10,
+   "rafP50": 17.3,
+   "rafP95": 31.9,
+   "rafP99": 42.2,
+   "rafLong33": 25,
+   "rafN": 711,
+   "cpuP50": 6.7,
+   "cpuP95": 34.4,
+   "gpuP50": 25.614,
+   "gpuP95": 42.373,
+   "callsP50": 705,
+   "trisP50": 2246942,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   21,
+   21
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "blackwater-swim-r3": {
+  "stats": {
+   "draws": 361,
+   "deliveredFps": 36.08,
+   "gapP50": 25.7,
+   "gapP95": 50,
+   "gapP99": 59.2,
+   "gapMax": 61.2,
+   "long33": 158,
+   "long50": 16,
+   "rafP50": 16.9,
+   "rafP95": 28.1,
+   "rafP99": 43.2,
+   "rafLong33": 23,
+   "rafN": 735,
+   "cpuP50": 6.9,
+   "cpuP95": 32.1,
+   "gpuP50": 24.504,
+   "gpuP95": 39.138,
+   "callsP50": 705,
+   "trisP50": 2246942,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   20,
+   16
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 48,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "nano-orbitadapt-r1": {
+  "stats": {
+   "draws": 1712,
+   "deliveredFps": 171.09,
+   "gapP50": 5.5,
+   "gapP95": 9.9,
+   "gapP99": 14.8,
+   "gapMax": 22.6,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 5.5,
+   "rafP95": 9.9,
+   "rafP99": 14.5,
+   "rafLong33": 0,
+   "rafN": 1712,
+   "cpuP50": 4.5,
+   "cpuP95": 8.6,
+   "gpuP50": 5.201,
+   "gpuP95": 6.175,
+   "callsP50": 280,
+   "trisP50": 273406,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   29,
+   23
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 2,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "nano-orbitadapt-r2": {
+  "stats": {
+   "draws": 1660,
+   "deliveredFps": 165.9,
+   "gapP50": 5.5,
+   "gapP95": 11.4,
+   "gapP99": 17.4,
+   "gapMax": 27.6,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 5.6,
+   "rafP95": 11.3,
+   "rafP99": 17.4,
+   "rafLong33": 0,
+   "rafN": 1660,
+   "cpuP50": 4.5,
+   "cpuP95": 10.2,
+   "gpuP50": 5.423,
+   "gpuP95": 6.783,
+   "callsP50": 280,
+   "trisP50": 273406,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   21,
+   54
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 2,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "nano-orbitadapt-r3": {
+  "stats": {
+   "draws": 1720,
+   "deliveredFps": 171.92,
+   "gapP50": 5.3,
+   "gapP95": 10.4,
+   "gapP99": 15.3,
+   "gapMax": 20.1,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 5.4,
+   "rafP95": 10.3,
+   "rafP99": 14.9,
+   "rafLong33": 0,
+   "rafN": 1720,
+   "cpuP50": 4.3,
+   "cpuP95": 8.9,
+   "gpuP50": 5.101,
+   "gpuP95": 6.584,
+   "callsP50": 280,
+   "trisP50": 273406,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   19,
+   23
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 2,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "nano-orbitfix-r1": {
+  "stats": {
+   "draws": 1714,
+   "deliveredFps": 171.35,
+   "gapP50": 5.6,
+   "gapP95": 9.5,
+   "gapP99": 14,
+   "gapMax": 20.4,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 5.6,
+   "rafP95": 9.6,
+   "rafP99": 13.5,
+   "rafLong33": 0,
+   "rafN": 1714,
+   "cpuP50": 4.5,
+   "cpuP95": 8.2,
+   "gpuP50": 5.175,
+   "gpuP95": 6.576,
+   "callsP50": 280,
+   "trisP50": 273406,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   14,
+   27
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 2,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "nano-orbitfix-r3": {
+  "stats": {
+   "draws": 1991,
+   "deliveredFps": 199.08,
+   "gapP50": 4.8,
+   "gapP95": 7.5,
+   "gapP99": 11.2,
+   "gapMax": 19.1,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 4.8,
+   "rafP95": 7.6,
+   "rafP99": 11.1,
+   "rafLong33": 0,
+   "rafN": 1991,
+   "cpuP50": 3.8,
+   "cpuP95": 6.3,
+   "gpuP50": 4.538,
+   "gpuP95": 4.999,
+   "callsP50": 280,
+   "trisP50": 273406,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   14,
+   24
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 2,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "nano-swim-r1": {
+  "stats": {
+   "draws": 415,
+   "deliveredFps": 41.45,
+   "gapP50": 21,
+   "gapP95": 39.2,
+   "gapP99": 40.7,
+   "gapMax": 42.8,
+   "long33": 166,
+   "long50": 0,
+   "rafP50": 17,
+   "rafP95": 21.3,
+   "rafP99": 22.8,
+   "rafLong33": 0,
+   "rafN": 913,
+   "cpuP50": 2.3,
+   "cpuP95": 4.5,
+   "gpuP50": 10.782,
+   "gpuP95": 11.953,
+   "callsP50": 280,
+   "trisP50": 273406,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   22,
+   27
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 2,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "nano-swim-r2": {
+  "stats": {
+   "draws": 419,
+   "deliveredFps": 41.87,
+   "gapP50": 20.8,
+   "gapP95": 38.8,
+   "gapP99": 39.8,
+   "gapMax": 41.8,
+   "long33": 167,
+   "long50": 0,
+   "rafP50": 17.1,
+   "rafP95": 20.6,
+   "rafP99": 21.3,
+   "rafLong33": 0,
+   "rafN": 921,
+   "cpuP50": 2.2,
+   "cpuP95": 3.5,
+   "gpuP50": 12.092,
+   "gpuP95": 15.842,
+   "callsP50": 280,
+   "trisP50": 273406,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   21,
+   23
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 2,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "nano-swim-r3": {
+  "stats": {
+   "draws": 418,
+   "deliveredFps": 41.74,
+   "gapP50": 21,
+   "gapP95": 38.9,
+   "gapP99": 40.2,
+   "gapMax": 42.5,
+   "long33": 167,
+   "long50": 0,
+   "rafP50": 17.1,
+   "rafP95": 20.6,
+   "rafP99": 21.5,
+   "rafLong33": 0,
+   "rafN": 920,
+   "cpuP50": 2.2,
+   "cpuP95": 3.4,
+   "gpuP50": 6.827,
+   "gpuP95": 18.756,
+   "callsP50": 280,
+   "trisP50": 273406,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   25,
+   28
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 2,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitadapt-r1": {
+  "stats": {
+   "draws": 500,
+   "deliveredFps": 49.91,
+   "gapP50": 19.7,
+   "gapP95": 25.9,
+   "gapP99": 27.6,
+   "gapMax": 54.9,
+   "long33": 1,
+   "long50": 1,
+   "rafP50": 19.8,
+   "rafP95": 25.8,
+   "rafP99": 27.7,
+   "rafLong33": 1,
+   "rafN": 500,
+   "cpuP50": 18.4,
+   "cpuP95": 24.3,
+   "gpuP50": 19.263,
+   "gpuP95": 20.247,
+   "callsP50": 826,
+   "trisP50": 3483797,
+   "ratioMean": 0.8,
+   "ratioMin": 0.8
+  },
+  "cpuBusy": [
+   18,
+   52
+  ],
+  "canvas": [
+   788,
+   641
+  ],
+  "fish": 31,
+  "govScale": 0.8,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitadapt-r2": {
+  "stats": {
+   "draws": 515,
+   "deliveredFps": 51.43,
+   "gapP50": 19.2,
+   "gapP95": 28.8,
+   "gapP99": 33.6,
+   "gapMax": 37.4,
+   "long33": 7,
+   "long50": 0,
+   "rafP50": 19.2,
+   "rafP95": 29.3,
+   "rafP99": 33.9,
+   "rafLong33": 6,
+   "rafN": 515,
+   "cpuP50": 18.2,
+   "cpuP95": 27.4,
+   "gpuP50": 18.443,
+   "gpuP95": 21.563,
+   "callsP50": 826,
+   "trisP50": 3483797,
+   "ratioMean": 0.59,
+   "ratioMin": 0.5120000000000001
+  },
+  "cpuBusy": [
+   26,
+   26
+  ],
+  "canvas": [
+   504,
+   410
+  ],
+  "fish": 31,
+  "govScale": 0.5120000000000001,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitadapt-r3": {
+  "stats": {
+   "draws": 531,
+   "deliveredFps": 53.06,
+   "gapP50": 18.2,
+   "gapP95": 27.9,
+   "gapP99": 33.5,
+   "gapMax": 38.6,
+   "long33": 6,
+   "long50": 0,
+   "rafP50": 18.2,
+   "rafP95": 27.5,
+   "rafP99": 33.6,
+   "rafLong33": 7,
+   "rafN": 531,
+   "cpuP50": 17.2,
+   "cpuP95": 26.2,
+   "gpuP50": 17.093,
+   "gpuP95": 20.779,
+   "callsP50": 826,
+   "trisP50": 3483797,
+   "ratioMean": 0.64,
+   "ratioMin": 0.6400000000000001
+  },
+  "cpuBusy": [
+   35,
+   25
+  ],
+  "canvas": [
+   631,
+   513
+  ],
+  "fish": 31,
+  "govScale": 0.6400000000000001,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitfix-half-r1": {
+  "stats": {
+   "draws": 744,
+   "deliveredFps": 74.37,
+   "gapP50": 13.6,
+   "gapP95": 17.4,
+   "gapP99": 21,
+   "gapMax": 27.2,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 13.6,
+   "rafP95": 17.3,
+   "rafP99": 20.5,
+   "rafLong33": 0,
+   "rafN": 744,
+   "cpuP50": 12.8,
+   "cpuP95": 16.3,
+   "gpuP50": 12.888,
+   "gpuP95": 14.62,
+   "callsP50": 825,
+   "trisP50": 3483733,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   14,
+   27
+  ],
+  "canvas": [
+   525,
+   260
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitfix-half-r2": {
+  "stats": {
+   "draws": 669,
+   "deliveredFps": 66.86,
+   "gapP50": 15.3,
+   "gapP95": 20.1,
+   "gapP99": 23.9,
+   "gapMax": 30.6,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 15.4,
+   "rafP95": 19.8,
+   "rafP99": 23.6,
+   "rafLong33": 0,
+   "rafN": 669,
+   "cpuP50": 14.5,
+   "cpuP95": 18.8,
+   "gpuP50": 13.919,
+   "gpuP95": 17.887,
+   "callsP50": 825,
+   "trisP50": 3483733,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   27,
+   37
+  ],
+  "canvas": [
+   525,
+   260
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitfix-half-r3": {
+  "stats": {
+   "draws": 645,
+   "deliveredFps": 64.45,
+   "gapP50": 15.8,
+   "gapP95": 20.7,
+   "gapP99": 23,
+   "gapMax": 31.3,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 15.8,
+   "rafP95": 20.7,
+   "rafP99": 23.2,
+   "rafLong33": 0,
+   "rafN": 645,
+   "cpuP50": 14.9,
+   "cpuP95": 19.5,
+   "gpuP50": 14.535,
+   "gpuP95": 18.749,
+   "callsP50": 825,
+   "trisP50": 3483733,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   46,
+   33
+  ],
+  "canvas": [
+   525,
+   260
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitfix-quarter-r1": {
+  "stats": {
+   "draws": 689,
+   "deliveredFps": 68.89,
+   "gapP50": 14.7,
+   "gapP95": 20.2,
+   "gapP99": 23.2,
+   "gapMax": 42.8,
+   "long33": 2,
+   "long50": 0,
+   "rafP50": 14.8,
+   "rafP95": 20.2,
+   "rafP99": 23.1,
+   "rafLong33": 2,
+   "rafN": 689,
+   "cpuP50": 13.8,
+   "cpuP95": 19.2,
+   "gpuP50": 12.104,
+   "gpuP95": 17.844,
+   "callsP50": 816,
+   "trisP50": 3483645,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   24,
+   44
+  ],
+  "canvas": [
+   262,
+   60
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitfix-quarter-r2": {
+  "stats": {
+   "draws": 1077,
+   "deliveredFps": 107.68,
+   "gapP50": 8.9,
+   "gapP95": 12.7,
+   "gapP99": 16.4,
+   "gapMax": 19.5,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 8.9,
+   "rafP95": 12.6,
+   "rafP99": 16.4,
+   "rafLong33": 0,
+   "rafN": 1077,
+   "cpuP50": 8.1,
+   "cpuP95": 11.9,
+   "gpuP50": 8.312,
+   "gpuP95": 12.041,
+   "callsP50": 816,
+   "trisP50": 3483645,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   30,
+   28
+  ],
+  "canvas": [
+   262,
+   60
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitfix-quarter-r3": {
+  "stats": {
+   "draws": 807,
+   "deliveredFps": 80.63,
+   "gapP50": 12.1,
+   "gapP95": 18.2,
+   "gapP99": 20.1,
+   "gapMax": 26.5,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 12,
+   "rafP95": 18.3,
+   "rafP99": 20.1,
+   "rafLong33": 0,
+   "rafN": 807,
+   "cpuP50": 11.3,
+   "cpuP95": 17.3,
+   "gpuP50": 10.822,
+   "gpuP95": 17.598,
+   "callsP50": 816,
+   "trisP50": 3483645,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   27,
+   38
+  ],
+  "canvas": [
+   262,
+   60
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitfix-r1": {
+  "stats": {
+   "draws": 460,
+   "deliveredFps": 45.97,
+   "gapP50": 21.7,
+   "gapP95": 24.6,
+   "gapP99": 29.1,
+   "gapMax": 40.2,
+   "long33": 1,
+   "long50": 0,
+   "rafP50": 21.7,
+   "rafP95": 25.1,
+   "rafP99": 29.5,
+   "rafLong33": 1,
+   "rafN": 460,
+   "cpuP50": 20.3,
+   "cpuP95": 23,
+   "gpuP50": 21.322,
+   "gpuP95": 22.075,
+   "callsP50": 826,
+   "trisP50": 3483797,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   26,
+   22
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitfix-r2": {
+  "stats": {
+   "draws": 367,
+   "deliveredFps": 36.66,
+   "gapP50": 26.9,
+   "gapP95": 36,
+   "gapP99": 42.4,
+   "gapMax": 45.7,
+   "long33": 47,
+   "long50": 0,
+   "rafP50": 26.8,
+   "rafP95": 36.1,
+   "rafP99": 43.1,
+   "rafLong33": 47,
+   "rafN": 367,
+   "cpuP50": 25.2,
+   "cpuP95": 34.6,
+   "gpuP50": 25.749,
+   "gpuP95": 30.175,
+   "callsP50": 826,
+   "trisP50": 3483797,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   18,
+   40
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-orbitfix-r3": {
+  "stats": {
+   "draws": 360,
+   "deliveredFps": 35.91,
+   "gapP50": 26.7,
+   "gapP95": 40.1,
+   "gapP99": 45.9,
+   "gapMax": 60.7,
+   "long33": 62,
+   "long50": 2,
+   "rafP50": 26.7,
+   "rafP95": 39.5,
+   "rafP99": 45.8,
+   "rafLong33": 65,
+   "rafN": 360,
+   "cpuP50": 25.2,
+   "cpuP95": 38.4,
+   "gpuP50": 25.101,
+   "gpuP95": 37.698,
+   "callsP50": 826,
+   "trisP50": 3483797,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   31,
+   62
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-swim-r1": {
+  "stats": {
+   "draws": 360,
+   "deliveredFps": 35.95,
+   "gapP50": 25.9,
+   "gapP95": 50.2,
+   "gapP99": 52.9,
+   "gapMax": 57.1,
+   "long33": 165,
+   "long50": 19,
+   "rafP50": 15.9,
+   "rafP95": 31.9,
+   "rafP99": 36.6,
+   "rafLong33": 24,
+   "rafN": 728,
+   "cpuP50": 10.6,
+   "cpuP95": 18.3,
+   "gpuP50": 26.512,
+   "gpuP95": 30.499,
+   "callsP50": 826,
+   "trisP50": 3483797,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   32,
+   18
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-swim-r2": {
+  "stats": {
+   "draws": 327,
+   "deliveredFps": 32.61,
+   "gapP50": 30.3,
+   "gapP95": 53.6,
+   "gapP99": 58.7,
+   "gapMax": 67.7,
+   "long33": 146,
+   "long50": 38,
+   "rafP50": 17,
+   "rafP95": 36.4,
+   "rafP99": 43.8,
+   "rafLong33": 70,
+   "rafN": 662,
+   "cpuP50": 14,
+   "cpuP95": 34.4,
+   "gpuP50": 28.304,
+   "gpuP95": 38.862,
+   "callsP50": 826,
+   "trisP50": 3483797,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   21,
+   73
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "planted-swim-r3": {
+  "stats": {
+   "draws": 339,
+   "deliveredFps": 33.86,
+   "gapP50": 28.4,
+   "gapP95": 53.4,
+   "gapP99": 55.2,
+   "gapMax": 61.5,
+   "long33": 156,
+   "long50": 28,
+   "rafP50": 16.4,
+   "rafP95": 36.7,
+   "rafP99": 38.8,
+   "rafLong33": 108,
+   "rafN": 719,
+   "cpuP50": 17.3,
+   "cpuP95": 26.3,
+   "gpuP50": 23.647,
+   "gpuP95": 30.478,
+   "callsP50": 828,
+   "trisP50": 3483941,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   17,
+   15
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 31,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "reef-orbitadapt-r1": {
+  "stats": {
+   "draws": 1053,
+   "deliveredFps": 105.2,
+   "gapP50": 8.3,
+   "gapP95": 18.6,
+   "gapP99": 24.2,
+   "gapMax": 30.7,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 8.4,
+   "rafP95": 18.1,
+   "rafP99": 24.1,
+   "rafLong33": 0,
+   "rafN": 1053,
+   "cpuP50": 7,
+   "cpuP95": 16.9,
+   "gpuP50": 9.097,
+   "gpuP95": 11.215,
+   "callsP50": 422,
+   "trisP50": 775779,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   17,
+   31
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 5,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "reef-orbitadapt-r2": {
+  "stats": {
+   "draws": 1036,
+   "deliveredFps": 103.5,
+   "gapP50": 8.9,
+   "gapP95": 18.5,
+   "gapP99": 25,
+   "gapMax": 35.4,
+   "long33": 1,
+   "long50": 0,
+   "rafP50": 8.9,
+   "rafP95": 18.3,
+   "rafP99": 24.4,
+   "rafLong33": 1,
+   "rafN": 1036,
+   "cpuP50": 7.6,
+   "cpuP95": 17.3,
+   "gpuP50": 9.172,
+   "gpuP95": 10.834,
+   "callsP50": 422,
+   "trisP50": 775779,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   49,
+   23
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 5,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "reef-orbitadapt-r3": {
+  "stats": {
+   "draws": 1074,
+   "deliveredFps": 107.22,
+   "gapP50": 5.4,
+   "gapP95": 20.1,
+   "gapP99": 22.9,
+   "gapMax": 32.1,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 5.4,
+   "rafP95": 19.9,
+   "rafP99": 22.6,
+   "rafLong33": 0,
+   "rafN": 1074,
+   "cpuP50": 4.5,
+   "cpuP95": 19.2,
+   "gpuP50": 9.007,
+   "gpuP95": 9.75,
+   "callsP50": 422,
+   "trisP50": 775779,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   22,
+   21
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 5,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "reef-orbitfix-r1": {
+  "stats": {
+   "draws": 1072,
+   "deliveredFps": 107.2,
+   "gapP50": 6.6,
+   "gapP95": 18.5,
+   "gapP99": 23.5,
+   "gapMax": 31.7,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 6.6,
+   "rafP95": 18.3,
+   "rafP99": 23.4,
+   "rafLong33": 0,
+   "rafN": 1072,
+   "cpuP50": 5.5,
+   "cpuP95": 17.4,
+   "gpuP50": 9.026,
+   "gpuP95": 9.711,
+   "callsP50": 422,
+   "trisP50": 775779,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   12,
+   12
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 5,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "reef-orbitfix-r2": {
+  "stats": {
+   "draws": 1017,
+   "deliveredFps": 101.65,
+   "gapP50": 8.4,
+   "gapP95": 21.3,
+   "gapP99": 28,
+   "gapMax": 31,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 8.4,
+   "rafP95": 21.1,
+   "rafP99": 27.7,
+   "rafLong33": 0,
+   "rafN": 1017,
+   "cpuP50": 7.2,
+   "cpuP95": 20.6,
+   "gpuP50": 9.21,
+   "gpuP95": 11.152,
+   "callsP50": 422,
+   "trisP50": 775779,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   20,
+   27
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 5,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "reef-orbitfix-r3": {
+  "stats": {
+   "draws": 1025,
+   "deliveredFps": 102.49,
+   "gapP50": 6.6,
+   "gapP95": 19.5,
+   "gapP99": 24.9,
+   "gapMax": 29.2,
+   "long33": 0,
+   "long50": 0,
+   "rafP50": 6.7,
+   "rafP95": 19.3,
+   "rafP99": 24.6,
+   "rafLong33": 0,
+   "rafN": 1025,
+   "cpuP50": 5.7,
+   "cpuP95": 18.5,
+   "gpuP50": 9.102,
+   "gpuP95": 11.632,
+   "callsP50": 422,
+   "trisP50": 775779,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   17,
+   25
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 5,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "reef-swim-r1": {
+  "stats": {
+   "draws": 408,
+   "deliveredFps": 40.77,
+   "gapP50": 21.7,
+   "gapP95": 40.7,
+   "gapP99": 42.1,
+   "gapMax": 42.8,
+   "long33": 163,
+   "long50": 0,
+   "rafP50": 17.1,
+   "rafP95": 22.8,
+   "rafP99": 24.3,
+   "rafLong33": 0,
+   "rafN": 891,
+   "cpuP50": 2.8,
+   "cpuP95": 6.1,
+   "gpuP50": 14.684,
+   "gpuP95": 33.978,
+   "callsP50": 423,
+   "trisP50": 775851,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   19,
+   13
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 5,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "reef-swim-r2": {
+  "stats": {
+   "draws": 392,
+   "deliveredFps": 39.19,
+   "gapP50": 21.9,
+   "gapP95": 41.2,
+   "gapP99": 58.3,
+   "gapMax": 86.3,
+   "long33": 164,
+   "long50": 11,
+   "rafP50": 17.1,
+   "rafP95": 21.9,
+   "rafP99": 42.3,
+   "rafLong33": 13,
+   "rafN": 861,
+   "cpuP50": 2.9,
+   "cpuP95": 6.7,
+   "gpuP50": 16.354,
+   "gpuP95": 35.185,
+   "callsP50": 423,
+   "trisP50": 775851,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   22,
+   40
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 5,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "reef-swim-r3": {
+  "stats": {
+   "draws": 414,
+   "deliveredFps": 41.33,
+   "gapP50": 21.3,
+   "gapP95": 39.1,
+   "gapP99": 41.5,
+   "gapMax": 43.6,
+   "long33": 165,
+   "long50": 0,
+   "rafP50": 17,
+   "rafP95": 20.9,
+   "rafP99": 22.1,
+   "rafLong33": 0,
+   "rafN": 910,
+   "cpuP50": 2.6,
+   "cpuP95": 4,
+   "gpuP50": 14.667,
+   "gpuP95": 27.8,
+   "callsP50": 422,
+   "trisP50": 775779,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   17,
+   16
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 5,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitadapt-r1": {
+  "stats": {
+   "draws": 320,
+   "deliveredFps": 31.99,
+   "gapP50": 29.5,
+   "gapP95": 47.4,
+   "gapP99": 64.3,
+   "gapMax": 71.4,
+   "long33": 106,
+   "long50": 9,
+   "rafP50": 29.6,
+   "rafP95": 47.1,
+   "rafP99": 64.2,
+   "rafLong33": 105,
+   "rafN": 320,
+   "cpuP50": 28.7,
+   "cpuP95": 46.4,
+   "gpuP50": 27.144,
+   "gpuP95": 52.81,
+   "callsP50": 2317,
+   "trisP50": 7208600,
+   "ratioMean": 0.5,
+   "ratioMin": 0.5
+  },
+  "cpuBusy": [
+   17,
+   16
+  ],
+  "canvas": [
+   493,
+   401
+  ],
+  "fish": 122,
+  "govScale": 0.5,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitadapt-r2": {
+  "stats": {
+   "draws": 303,
+   "deliveredFps": 30.28,
+   "gapP50": 31.4,
+   "gapP95": 46.6,
+   "gapP99": 61.7,
+   "gapMax": 69.8,
+   "long33": 123,
+   "long50": 10,
+   "rafP50": 31.5,
+   "rafP95": 46.6,
+   "rafP99": 61.6,
+   "rafLong33": 124,
+   "rafN": 303,
+   "cpuP50": 30.5,
+   "cpuP95": 45.6,
+   "gpuP50": 29.359,
+   "gpuP95": 54.749,
+   "callsP50": 2317,
+   "trisP50": 7208600,
+   "ratioMean": 0.5,
+   "ratioMin": 0.5
+  },
+  "cpuBusy": [
+   19,
+   31
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 122,
+  "govScale": 0.5,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitadapt-r3": {
+  "stats": {
+   "draws": 261,
+   "deliveredFps": 26.08,
+   "gapP50": 37.2,
+   "gapP95": 51.6,
+   "gapP99": 74.1,
+   "gapMax": 80.4,
+   "long33": 186,
+   "long50": 19,
+   "rafP50": 37.2,
+   "rafP95": 51.1,
+   "rafP99": 73.7,
+   "rafLong33": 184,
+   "rafN": 261,
+   "cpuP50": 36.1,
+   "cpuP95": 50.3,
+   "gpuP50": 33.73,
+   "gpuP95": 65.439,
+   "callsP50": 2317,
+   "trisP50": 7208600,
+   "ratioMean": 0.5,
+   "ratioMin": 0.5
+  },
+  "cpuBusy": [
+   15,
+   16
+  ],
+  "canvas": [
+   493,
+   401
+  ],
+  "fish": 122,
+  "govScale": 0.5,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitfix-half-r1": {
+  "stats": {
+   "draws": 263,
+   "deliveredFps": 26.21,
+   "gapP50": 36.2,
+   "gapP95": 54.2,
+   "gapP99": 72.8,
+   "gapMax": 83.4,
+   "long33": 163,
+   "long50": 25,
+   "rafP50": 36.3,
+   "rafP95": 54.3,
+   "rafP99": 73.1,
+   "rafLong33": 163,
+   "rafN": 263,
+   "cpuP50": 35.1,
+   "cpuP95": 53.2,
+   "gpuP50": 31.265,
+   "gpuP95": 49.892,
+   "callsP50": 2316,
+   "trisP50": 7208456,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   22,
+   37
+  ],
+  "canvas": [
+   525,
+   260
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitfix-half-r2": {
+  "stats": {
+   "draws": 416,
+   "deliveredFps": 41.53,
+   "gapP50": 23.4,
+   "gapP95": 29.7,
+   "gapP99": 33.4,
+   "gapMax": 39.3,
+   "long33": 5,
+   "long50": 0,
+   "rafP50": 23.5,
+   "rafP95": 29.7,
+   "rafP99": 33.4,
+   "rafLong33": 4,
+   "rafN": 416,
+   "cpuP50": 22.7,
+   "cpuP95": 28.8,
+   "gpuP50": 22.302,
+   "gpuP95": 29.806,
+   "callsP50": 2317,
+   "trisP50": 7208528,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   39,
+   23
+  ],
+  "canvas": [
+   525,
+   260
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitfix-half-r3": {
+  "stats": {
+   "draws": 332,
+   "deliveredFps": 33.07,
+   "gapP50": 28.5,
+   "gapP95": 43.7,
+   "gapP99": 52.5,
+   "gapMax": 57.8,
+   "long33": 80,
+   "long50": 7,
+   "rafP50": 28.7,
+   "rafP95": 43.8,
+   "rafP99": 53,
+   "rafLong33": 80,
+   "rafN": 332,
+   "cpuP50": 27.8,
+   "cpuP95": 43,
+   "gpuP50": 27.557,
+   "gpuP95": 43.035,
+   "callsP50": 2316,
+   "trisP50": 7208456,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   21,
+   44
+  ],
+  "canvas": [
+   525,
+   260
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitfix-quarter-r1": {
+  "stats": {
+   "draws": 430,
+   "deliveredFps": 42.9,
+   "gapP50": 22.6,
+   "gapP95": 28.4,
+   "gapP99": 35,
+   "gapMax": 42.6,
+   "long33": 7,
+   "long50": 0,
+   "rafP50": 22.7,
+   "rafP95": 28.2,
+   "rafP99": 35,
+   "rafLong33": 7,
+   "rafN": 430,
+   "cpuP50": 21.9,
+   "cpuP95": 27.6,
+   "gpuP50": 20.461,
+   "gpuP95": 32.755,
+   "callsP50": 2314,
+   "trisP50": 7208392,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   21,
+   28
+  ],
+  "canvas": [
+   262,
+   60
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitfix-quarter-r2": {
+  "stats": {
+   "draws": 429,
+   "deliveredFps": 42.87,
+   "gapP50": 22.5,
+   "gapP95": 29.8,
+   "gapP99": 35.3,
+   "gapMax": 41.3,
+   "long33": 10,
+   "long50": 0,
+   "rafP50": 22.5,
+   "rafP95": 30,
+   "rafP99": 35.5,
+   "rafLong33": 10,
+   "rafN": 429,
+   "cpuP50": 21.7,
+   "cpuP95": 29.1,
+   "gpuP50": 21.362,
+   "gpuP95": 33.285,
+   "callsP50": 2315,
+   "trisP50": 7208464,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   25,
+   38
+  ],
+  "canvas": [
+   262,
+   60
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitfix-quarter-r3": {
+  "stats": {
+   "draws": 399,
+   "deliveredFps": 39.9,
+   "gapP50": 23.9,
+   "gapP95": 34.3,
+   "gapP99": 39.2,
+   "gapMax": 42.5,
+   "long33": 25,
+   "long50": 0,
+   "rafP50": 23.9,
+   "rafP95": 34.5,
+   "rafP99": 39.1,
+   "rafLong33": 24,
+   "rafN": 399,
+   "cpuP50": 23,
+   "cpuP95": 33.5,
+   "gpuP50": 22.389,
+   "gpuP95": 36.044,
+   "callsP50": 2314,
+   "trisP50": 7208392,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   39,
+   26
+  ],
+  "canvas": [
+   262,
+   60
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitfix-r1": {
+  "stats": {
+   "draws": 266,
+   "deliveredFps": 26.57,
+   "gapP50": 38.5,
+   "gapP95": 50.8,
+   "gapP99": 53.6,
+   "gapMax": 57.7,
+   "long33": 199,
+   "long50": 16,
+   "rafP50": 38.5,
+   "rafP95": 50.5,
+   "rafP99": 53.8,
+   "rafLong33": 200,
+   "rafN": 266,
+   "cpuP50": 37.4,
+   "cpuP95": 49.6,
+   "gpuP50": 34.58,
+   "gpuP95": 43.395,
+   "callsP50": 2317,
+   "trisP50": 7208600,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   25,
+   26
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitfix-r2": {
+  "stats": {
+   "draws": 234,
+   "deliveredFps": 23.34,
+   "gapP50": 41.7,
+   "gapP95": 67.4,
+   "gapP99": 75.2,
+   "gapMax": 92.8,
+   "long33": 180,
+   "long50": 54,
+   "rafP50": 41.7,
+   "rafP95": 67.6,
+   "rafP99": 75.2,
+   "rafLong33": 183,
+   "rafN": 234,
+   "cpuP50": 40.7,
+   "cpuP95": 65.9,
+   "gpuP50": 39.765,
+   "gpuP95": 55.591,
+   "callsP50": 2317,
+   "trisP50": 7208600,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   20,
+   22
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-orbitfix-r3": {
+  "stats": {
+   "draws": 249,
+   "deliveredFps": 24.83,
+   "gapP50": 40.3,
+   "gapP95": 56.5,
+   "gapP99": 68.5,
+   "gapMax": 73.8,
+   "long33": 174,
+   "long50": 44,
+   "rafP50": 40.1,
+   "rafP95": 56.5,
+   "rafP99": 68.6,
+   "rafLong33": 176,
+   "rafN": 249,
+   "cpuP50": 39.2,
+   "cpuP95": 55.1,
+   "gpuP50": 38.615,
+   "gpuP95": 47.668,
+   "callsP50": 2317,
+   "trisP50": 7208600,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   15,
+   44
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-swim-r1": {
+  "stats": {
+   "draws": 230,
+   "deliveredFps": 23,
+   "gapP50": 43.6,
+   "gapP95": 63.8,
+   "gapP99": 66.8,
+   "gapMax": 67.6,
+   "long33": 164,
+   "long50": 84,
+   "rafP50": 22.6,
+   "rafP95": 52.7,
+   "rafP99": 67,
+   "rafLong33": 177,
+   "rafN": 444,
+   "cpuP50": 32.1,
+   "cpuP95": 49.9,
+   "gpuP50": 40.623,
+   "gpuP95": 50.87,
+   "callsP50": 2315,
+   "trisP50": 7208456,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   12,
+   17
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-swim-r2": {
+  "stats": {
+   "draws": 231,
+   "deliveredFps": 23.06,
+   "gapP50": 43.3,
+   "gapP95": 64.3,
+   "gapP99": 66.2,
+   "gapMax": 66.7,
+   "long33": 167,
+   "long50": 82,
+   "rafP50": 18.6,
+   "rafP95": 50.7,
+   "rafP99": 62.5,
+   "rafLong33": 179,
+   "rafN": 465,
+   "cpuP50": 30.3,
+   "cpuP95": 49,
+   "gpuP50": 40.391,
+   "gpuP95": 48.354,
+   "callsP50": 2315,
+   "trisP50": 7208456,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   22,
+   34
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ },
+ "stress-swim-r3": {
+  "stats": {
+   "draws": 194,
+   "deliveredFps": 19.37,
+   "gapP50": 51.9,
+   "gapP95": 66,
+   "gapP99": 72.7,
+   "gapMax": 78.2,
+   "long33": 185,
+   "long50": 120,
+   "rafP50": 44.5,
+   "rafP95": 66.4,
+   "rafP99": 74.9,
+   "rafLong33": 189,
+   "rafN": 304,
+   "cpuP50": 47.2,
+   "cpuP95": 59.5,
+   "gpuP50": 45.947,
+   "gpuP95": 66.969,
+   "callsP50": 2315,
+   "trisP50": 7208456,
+   "ratioMean": 1,
+   "ratioMin": 1
+  },
+  "cpuBusy": [
+   29,
+   32
+  ],
+  "canvas": [
+   986,
+   802
+  ],
+  "fish": 122,
+  "govScale": 1,
+  "hw": {
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "timerQuery": true
+  }
+ }
+}
