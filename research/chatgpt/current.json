@@ -831,15 +831,15 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1: build/benchmark variants A, B1, C (settled-cadence redraws as its own item) per ChatGPT milestone-1 review (comment 7419480214: matched A/A, reversed order, drop invalid GPU queries); submit the next milestone packet when evidence exists; present ONE consolidated package",
+      "action": "PO1: when the variants benchmark exits (~15:15 local; 108 pinned runs), analyze A/A noise and each variant's fps/p95/p99 vs same-build control, then write results, package and review packet 2. ChatGPT review 1 received 17:49Z (keep A/B/C; add settled-cadence under C; reversed-order hide test) and is incorporated.",
       "state": "executing",
       "blocker": null,
-      "verified": "2026-12-04T18:04:33Z",
+      "verified": "2026-12-04T18:58:08Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
-      "note": "12-04: milestone-1 review consumed; fx job and review watcher finished; session resumed natively after the job exit"
+      "note": "12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local."
     }
   },
   "synced": "2026-12-04T18:04:33Z"
