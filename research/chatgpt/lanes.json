@@ -1,94 +1,121 @@
 {
- "updated": "2026-12-03 21:00 UTC (C33; state vocabulary added)",
- "note": "Coordinator-reported, NOT verified against git. `state` uses state_vocabulary; `verified` is when the coordinator last checked (UTC).",
- "lanes": [
-  {
-   "id": "PF2",
-   "title": "perf A1 viewer, A2 lighting, A4 retention harness",
-   "owner": "PF2 chat",
-   "status": "RUNNING (resumed 20:40 UTC): A1 viewer, A2 lighting, A4 retention; after-A/B reruns on a clean server in progress; ships only with evidence; applies the BX1 review rules; A6d after; overlapped LZ1's heavy-lock run from 20:30 UTC: overlapped rounds to be marked and excluded or rerun",
-   "unpushed": "branch claude/amazing-robinson-f1b08e (local state coordinator-reported)",
-   "state": "background-job",
-   "verified": "2026-12-03T20:40Z"
-  },
-  {
-   "id": "LZ1",
-   "title": "A3 lazy fish anatomy (R287)",
-   "owner": "LZ1 chat",
-   "status": "RUNNING (authorized 20:40 UTC): ONE bounded round: fix cold-ab canvas selector, validate, alternating A/B against a decision rule written first, then keep or revert by objective result; 54554976 is on main, not live; round 2 overlapped PF2's run from 20:30 UTC: overlapped rounds to be marked, clean rounds judged, affected scenes rerun once under the lock",
-   "unpushed": "branch claude/determined-feynman-9a3596; raw data to research/chatgpt/data/LZ1-cold-ab-round2/",
-   "state": "background-job",
-   "verified": "2026-12-03T20:40Z"
-  },
-  {
-   "id": "BH5",
-   "title": "danio pulse-turn round 2 (flag ?pulse, off by default)",
-   "owner": "BH5 chat",
-   "status": "merged (bh5-pulse-r2-c6671b23); idle",
-   "unpushed": "-",
-   "state": "idle-none",
-   "verified": "2026-12-03T20:55Z"
-  },
-  {
-   "id": "QU1",
-   "title": "merge-queue + deploy",
-   "owner": "QU1 chat",
-   "status": "IDLE: Phase B live; deploy artifact failure reported fixed (deploys succeeding since 20:06 UTC)",
-   "unpushed": "-",
-   "state": "idle-none",
-   "verified": "2026-12-03T20:55Z"
-  },
-  {
-   "id": "BX1",
-   "title": "pinned-core benchmark harness, A/A noise validation",
-   "owner": "BX1 chat",
-   "status": "DONE: harness merged (perf-harness-87ce1312), ChatGPT review complete with limits (relative A/B screening only); no further infrastructure",
-   "unpushed": "-",
-   "state": "idle-none",
-   "verified": "2026-12-03T20:55Z"
-  },
-  {
-   "id": "WF1",
-   "title": "three-party workflow (inbox, STATUS, decisions, evidence standard)",
-   "owner": "WF1 chat",
-   "status": "DONE: workflow, STATUS, decisions, evidence standard merged; FROZEN",
-   "unpushed": "-",
-   "state": "idle-none",
-   "verified": "2026-12-03T20:55Z"
-  },
-  {
-   "id": "VW",
-   "title": "V16 stone sink cap + V18 depth absorption on by default (R272)",
-   "owner": "VW chat",
-   "status": "DONE: V16 stone-sink cap + V18 absorption default + ds2 golden merged to main (R272); pending deploy",
-   "unpushed": "-",
-   "state": "idle-none",
-   "verified": "2026-12-03T20:55Z"
-  },
-  {
-   "id": "VP2",
-   "title": "V06 plant stem variation default 2x",
-   "owner": "VP2 chat",
-   "status": "DONE: V06 plant variation default 2x merged",
-   "unpushed": "-",
-   "state": "idle-none",
-   "verified": "2026-12-03T20:55Z"
-  },
-  {
-   "id": "CC1",
-   "title": "Control Center V1 (cross-project dashboard, own local repo)",
-   "owner": "CC1 chat",
-   "status": "Control Center V1 built, browser-tested, screenshot sent to Nathan. Blocked on the queue: train run 47196164324 build failed on test/controlcenter.test.ts line 8 ('ORPHAN' unused, typecheck); CC1 told to fix and re-queue",
-   "unpushed": "viewer lives in a separate local repo with no remote (private); only status.mjs --json goes to TankLook",
-   "state": "dependency-blocked",
-   "verified": "2026-12-03T20:55Z"
+  "updated": "2026-12-04 16:03 UTC (C33)",
+  "note": "Coordinator-reported, NOT verified against git. `state` uses state_vocabulary; `verified` is when the coordinator last checked (UTC).",
+  "lanes": [
+    {
+      "id": "PF2",
+      "title": "perf A1/A2/A4 (R292-R295)",
+      "owner": "PF2 chat",
+      "status": "A1 merged, A2 held, A4 attribution done; WeakRef fix on an experimental branch waits on Nathan (R295); idle",
+      "unpushed": "-",
+      "state": "idle-none",
+      "verified": "2026-12-04T16:03Z"
+    },
+    {
+      "id": "LZ1",
+      "title": "A3 lazy fish anatomy (R287)",
+      "owner": "LZ1 chat",
+      "status": "R287 reverted, merged; finished",
+      "unpushed": "-",
+      "state": "idle-none",
+      "verified": "2026-12-04T16:03Z"
+    },
+    {
+      "id": "BH5",
+      "title": "danio pulse-turn round 2 (flag ?pulse, off by default)",
+      "owner": "BH5 chat",
+      "status": "merged (bh5-pulse-r2-c6671b23); idle",
+      "unpushed": "-",
+      "state": "idle-none",
+      "verified": "2026-12-03T20:55Z"
+    },
+    {
+      "id": "QU1",
+      "title": "merge-queue + deploy",
+      "owner": "QU1 chat",
+      "status": "IDLE: Phase B live; deploy artifact failure reported fixed (deploys succeeding since 20:06 UTC)",
+      "unpushed": "-",
+      "state": "idle-none",
+      "verified": "2026-12-03T20:55Z"
+    },
+    {
+      "id": "BX1",
+      "title": "pinned-core benchmark harness, A/A noise validation",
+      "owner": "BX1 chat",
+      "status": "DONE: harness merged (perf-harness-87ce1312), ChatGPT review complete with limits (relative A/B screening only); no further infrastructure",
+      "unpushed": "-",
+      "state": "idle-none",
+      "verified": "2026-12-03T20:55Z"
+    },
+    {
+      "id": "WF1",
+      "title": "three-party workflow (inbox, STATUS, decisions, evidence standard)",
+      "owner": "WF1 chat",
+      "status": "DONE: workflow, STATUS, decisions, evidence standard merged; FROZEN",
+      "unpushed": "-",
+      "state": "idle-none",
+      "verified": "2026-12-03T20:55Z"
+    },
+    {
+      "id": "VW",
+      "title": "V16 stone sink cap + V18 depth absorption on by default (R272)",
+      "owner": "VW chat",
+      "status": "DONE: V16 stone-sink cap + V18 absorption default + ds2 golden merged to main (R272); pending deploy",
+      "unpushed": "-",
+      "state": "idle-none",
+      "verified": "2026-12-03T20:55Z"
+    },
+    {
+      "id": "VP2",
+      "title": "V06 plant stem variation default 2x",
+      "owner": "VP2 chat",
+      "status": "DONE: V06 plant variation default 2x merged",
+      "unpushed": "-",
+      "state": "idle-none",
+      "verified": "2026-12-03T20:55Z"
+    },
+    {
+      "id": "CC1",
+      "title": "Control Center V1 (cross-project dashboard, own local repo)",
+      "owner": "CC1 chat",
+      "status": "Control Center V1 built; decision buttons built; calc adapter updated; idle, owns display of ready_since",
+      "unpushed": "viewer lives in a separate local repo with no remote (private); only status.mjs --json goes to TankLook",
+      "state": "idle-none",
+      "verified": "2026-12-04T16:03Z"
+    },
+    {
+      "id": "AI1",
+      "title": "assistant: plan-backed Haiku bridge (R299)",
+      "owner": "AI1 chat",
+      "status": "R299 queued as ready/ai1-assistant-b0d72971 (flag default off); folded into the R296 dogfood task",
+      "unpushed": "-",
+      "state": "dependency-blocked",
+      "verified": "2026-12-04T16:03Z"
+    },
+    {
+      "id": "PO1",
+      "title": "perf + visual Pareto pilot (R300, gh#5)",
+      "owner": "po1-pareto",
+      "status": "baseline 63/63 complete 10:36 local; session idle from 10:47 with no job running; woken by coordinator 11:20 local to resume pinned re-run / A-A noise run",
+      "unpushed": "branch claude/nostalgic-cohen-b5c59e (scripts committed locally)",
+      "state": "executing",
+      "verified": "2026-12-04T16:23Z"
+    },
+    {
+      "id": "LM2",
+      "title": "light model tuning vs Seneye PAR (R229)",
+      "owner": "lm2-light-tuning",
+      "status": "HELD as experimental: failed predeclared leave-one-lamp-out criterion (39% vs 25%), confirmed by ChatGPT review 7416407192; code unqueued; lands only if Nathan explicitly accepts the failed criterion",
+      "unpushed": "-",
+      "state": "idle-none",
+      "verified": "2026-12-04T16:23Z"
+    }
+  ],
+  "state_vocabulary": {
+    "executing": "a turn is running now",
+    "background-job": "turn ended; a job is running and will wake the lane (shows as idle in the session list)",
+    "dependency-blocked": "cannot proceed until something else lands or is decided",
+    "idle-actionable": "authorized work remains; the coordinator resumes it at check",
+    "idle-none": "no authorized work remains"
   }
- ],
- "state_vocabulary": {
-  "executing": "a turn is running now",
-  "background-job": "turn ended; a job is running and will wake the lane (shows as idle in the session list)",
-  "dependency-blocked": "cannot proceed until something else lands or is decided",
-  "idle-actionable": "authorized work remains; the coordinator resumes it at check",
-  "idle-none": "no authorized work remains"
- }
 }

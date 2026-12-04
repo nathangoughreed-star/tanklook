@@ -66,77 +66,77 @@
       "note": "multi-lane epic; later phases carry their own R-ids; no single next action"
     },
     "R35": {
-      "stage": "merged",
-      "next": "claude",
-      "action": "verify on live (screenshot) and close",
-      "state": "ready",
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "verified": "2026-12-04T13:57:14Z",
       "evidence": [
         "5340c28a on origin/main and in live build f2035c71",
         "89063b43 on origin/main and in live build f2035c71"
       ],
-      "note": "ledger: merged build 2039, live check pending"
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
     },
     "R158": {
-      "stage": "merged",
-      "next": "claude",
-      "action": "verify on live (screenshot) and close",
-      "state": "ready",
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "verified": "2026-12-04T13:57:14Z",
       "evidence": [
         "c3e75871 on origin/main and in live build f2035c71"
       ],
-      "note": "ledger text says live check pending"
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
     },
     "R164": {
-      "stage": "merged",
-      "next": "claude",
-      "action": "verify on live (screenshot) and close",
-      "state": "ready",
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "verified": "2026-12-04T13:57:14Z",
       "evidence": [
         "c3e75871 on origin/main and in live build f2035c71"
       ],
-      "note": "ledger text says live check pending"
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
     },
     "R185": {
-      "stage": "merged",
-      "next": "claude",
-      "action": "verify on live (screenshot) and close",
-      "state": "ready",
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "verified": "2026-12-04T13:57:14Z",
       "evidence": [
         "039c892e on origin/main and in live build f2035c71"
       ],
-      "note": "ledger text says live check pending"
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
     },
     "R186": {
-      "stage": "merged",
-      "next": "claude",
-      "action": "verify on live (screenshot) and close",
-      "state": "ready",
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "verified": "2026-12-04T13:57:14Z",
       "evidence": [
         "039c892e on origin/main and in live build f2035c71"
       ],
-      "note": "ledger text says live check pending"
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
     },
     "R199": {
-      "stage": "merged",
-      "next": "claude",
-      "action": "verify on live (screenshot) and close",
-      "state": "ready",
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "verified": "2026-12-04T13:57:14Z",
       "evidence": [
         "070b8f51 on origin/main and in live build f2035c71"
       ],
-      "note": "ledger text says live check pending"
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
     },
     "R162": {
       "stage": "held",
@@ -212,115 +212,79 @@
       "note": "not started per git; no Nathan go-ahead on record: coordinator to confirm before it counts as ready"
     },
     "R7": {
-      "stage": "proposed",
-      "next": "nathan",
-      "action": "confirm the Habitat check tile name: keep \"Habitat check\" or pick Animal wellbeing / Welfare",
-      "state": "nathan-decision",
-      "decision": "optional",
-      "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "stage": "closed",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "verified": "2026-12-04T13:55:11Z",
       "evidence": [
         "e97c5343 commit msg: Nathan 11-16 \"R7 keep Habitat\"",
         "requests.md 2026-11-30: stays waiting"
       ],
-      "note": "conflicting record: 11-16 answer says keep Habitat; 11-30 sweep still lists it waiting. Recommendation: close as \"keep Habitat check\" if Nathan agrees",
-      "question": "What should the Habitat check tile be called: keep \"Habitat check\", or switch to Animal wellbeing or Welfare?",
-      "recommendation": "Keep \"Habitat check\" and close the request.",
-      "reason": "Nathan 11-16 \"R7 keep Habitat\" (e97c5343); the 11-30 sweep still lists it waiting.",
-      "tier": 1
+      "note": "closed by Nathan 12-04 in chat"
     },
     "R9": {
-      "stage": "verifying",
-      "next": "nathan",
-      "action": "send the scene JSON of the tank with the rock-base bug, or confirm it is fine",
-      "state": "nathan-decision",
-      "decision": "optional",
-      "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "stage": "closed",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "verified": "2026-12-04T13:55:11Z",
       "evidence": [
         "1bfbc99f on origin/main and in live build f2035c71",
         "fc1412f4 on origin/main and in live build f2035c71",
         "e97c5343 commit msg: \"R9 fine\" 11-16",
         "requests.md 2026-11-30: stays waiting"
       ],
-      "note": "test scenes fine; same 11-16 vs 11-30 conflict as R7",
-      "question": "Can you send the scene JSON of the tank with the round-rock substrate bug, or is it fine now?",
-      "recommendation": "Close it as fine unless the bug reappears; send the scene only if it does.",
-      "reason": "Test scenes pass (1bfbc99f, fc1412f4); Nathan 11-16 \"R9 fine\" vs 11-30 \"stays waiting\".",
-      "tier": 1
+      "note": "closed by Nathan 12-04 in chat"
     },
     "R166": {
       "stage": "proposed",
-      "next": "nathan",
-      "action": "fill research/competitors/dogfood-sheet.md (what you like vs find lackluster in competitors)",
-      "state": "nathan-decision",
-      "decision": "optional",
-      "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "next": "none",
+      "action": "deferred by Nathan 12-04; fill research/competitors/dogfood-sheet.md when he next dogfoods a competitor",
+      "state": "backlog",
+      "verified": "2026-12-04T13:55:11Z",
       "evidence": [
         "research/competitors/dogfood-sheet.md",
         "requests.md: sheet ready; waiting on Nathan"
-      ],
-      "question": "Will you fill in the competitor dogfood sheet (what you like vs find lackluster)?",
-      "recommendation": "Fill it in when you next dogfood a competitor; nothing is blocked on it.",
-      "reason": "Sheet ready at research/competitors/dogfood-sheet.md; requests.md R166.",
-      "tier": 1
+      ]
     },
     "R229": {
-      "stage": "merged",
-      "next": "nathan",
-      "action": "decide the light-model evidence source (Gensou vs Seneye); then LM1 tuning proceeds",
-      "state": "nathan-decision",
-      "decision": "blocking",
-      "blocker": "tuning waits on the evidence choice",
-      "verified": "2026-12-03T21:01:35Z",
+      "stage": "held",
+      "next": "none",
+      "action": "LM2 light tuning HELD as experimental; lands only if Nathan explicitly accepts the failed criterion. Open work: record actual watts/channel output/geometry/mounting height with meter readings; treat the 11 other-meter rows as comparison, not blind validation; judge the edge-brightness map separately with lateral readings or matched screenshots; do not reinstate wallW 0.1 for visual continuity",
+      "state": "backlog",
+      "verified": "2026-12-04T16:23:27Z",
       "evidence": [
-        "72aacfba on origin/main and in live build f2035c71",
-        "3bb70ab1 on origin/main and in live build f2035c71",
-        "research/light/lm1-check.md",
-        "requests.md 2026-11-30 sweep"
+        "PR#3 comment 7416407192 (ChatGPT review of 59acb1df: acceptance failed, 39.0% vs 25%)",
+        "research/light/lm2-criterion.md",
+        "failed/ready entry was example-lock rows (tech.test.ts:164, gearFilters.test.ts:84)"
       ],
-      "question": "The light model reads low against anecdotal data (median -38%, in-water -9%). Which evidence should tune it: Gensou or Seneye measurements?",
-      "recommendation": "Use Seneye in-water readings as the primary evidence and keep Gensou as a cross-check.",
-      "reason": "LM1 report research/light/lm1-check.md (72aacfba); tuning is approved and waits on this choice.",
-      "tier": 1
+      "note": "12-04: review complete; hold applied per Nathan (no further waiting question)"
     },
     "R281": {
       "stage": "proposed",
-      "next": "nathan",
-      "action": "decide provider + monthly cap and local-only vs hosted for AI assistant phase 2",
-      "state": "nathan-decision",
-      "decision": "optional",
-      "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "next": "none",
+      "action": "parked by Nathan 12-04 until more of the program is built and current issues are fixed; no provider, cap or hosting decision needed until he reopens it",
+      "state": "backlog",
+      "verified": "2026-12-04T13:58:08Z",
       "evidence": [
         "45b42b14 (phase 1: command boundary) on origin/main",
         "requests.md: NOT approved, spends money"
       ],
-      "note": "nothing approved waits on it; phase 2 is backlog until he decides",
-      "question": "For AI assistant phase 2: which provider and monthly spend cap, and local-only or hosted?",
-      "recommendation": "Leave it unapproved for now; if you proceed, start local-only with a low hard monthly cap.",
-      "reason": "Spends money and is hard to reverse; phase 1 command boundary is on main (45b42b14); requests.md R281 says NOT approved.",
-      "tier": 3
+      "note": "nothing approved waits on it; phase 2 is backlog until he decides"
     },
     "R287": {
       "stage": "closed",
-      "next": "nathan",
-      "action": "decide whether to run one more bounded round (grouped-chunk design, picker-open, pixel check) or leave lazy loading reverted",
-      "state": "nathan-decision",
-      "decision": "optional",
-      "blocker": null,
-      "verified": "2026-12-04T13:52:28Z",
+      "next": "none",
+      "action": "stays reverted; revisit as a stacking candidate under a future performance objective",
+      "state": "backlog",
+      "verified": "2026-12-04T13:55:11Z",
       "evidence": [
         "e4926fac revert on main and live",
         "research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md",
         "PR#3 comment 7412738946"
       ],
-      "note": "12-04: reverted and live; card text updated (earlier text said keep)",
-      "question": "Lazy anatomy loading was reverted (0 of 3 scenes reached the 10% bar; gains 2-9% were inside run-to-run noise). Run one more bounded round with a grouped-chunk design, or leave it reverted?",
-      "recommendation": "Leave it reverted unless first-load time is your priority; if it is, one bounded grouped-chunk round with a picker and pixel check.",
-      "reason": "LZ1 verdict REVERT e4926fac; ChatGPT PR#3 comment 7412738946 supports it; picker and visual identity were never tested.",
-      "tier": 1
+      "note": "Nathan 12-04: keep reverted, but wants small gains (2-9%) re-tested as part of stacked fixes"
     },
     "R288": {
       "stage": "closed",
@@ -832,6 +796,50 @@
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
       "note": "owner found: gear3d live list keeps replaced scenes; heap slope 15.4 -> 0.01 MiB/cycle on the experimental branch; residual +1 texture/cycle"
+    },
+    "R296": {
+      "stage": "live",
+      "next": "nathan",
+      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199, R299",
+      "state": "nathan-decision",
+      "decision": "optional",
+      "blocker": null,
+      "verified": "2026-12-04T15:08:19Z",
+      "evidence": [
+        "all six merged and in live build f2035c71 or later (see each row)",
+        "R299 folded in 12-04 (ready/ai1-assistant-b0d72971)"
+      ],
+      "question": "Dogfood and check these six shipped changes on the live site: R35 fish no longer wash out to white; R158 watch mode; R164 fish behavior and tap label; R185 substrate type-then-color picker and clown puke; R186 real substrate brands; R199 3D backgrounds. Anything wrong? Also R299: the plan-backed Haiku assistant (after it deploys: run npm run assistant:bridge, then open the printed link; steps in research/assistant/BRIDGE.md).",
+      "recommendation": "Look at each on tanklook.com when convenient; tell me only what looks wrong. Silence means they are fine and the rows stay closed.",
+      "reason": "Each is merged and live; only a human look at the visual result is left.",
+      "tier": 1
+    },
+    "R299": {
+      "stage": "queued",
+      "next": "system",
+      "action": "merge train lands ready/ai1-assistant-acd16573 (re-queued after a research/requests.md merge conflict, not a test failure); then dogfooded under R296",
+      "state": "dependency",
+      "blocker": "merge train",
+      "verified": "2026-12-04T16:07:15Z",
+      "evidence": [
+        "ready/ai1-assistant-b0d72971 (code 99ad1aa2, docs b0d72971)",
+        "research/chatgpt/AI1-plan-haiku-writeup-2026-12-04.md",
+        "PR#3 packet c28476fb"
+      ],
+      "note": "12-04: first entry failed on a requests.md conflict; superseded entry ready/ai1-assistant-d9d55470 can be ignored"
+    },
+    "R300": {
+      "stage": "implementing",
+      "next": "claude",
+      "action": "PO1 resumes pinned baseline re-run, A/A noise run and shortlist; baseline 63/63 finished 10:36 local, session had been idle since 10:47 with no job running, woken 11:20",
+      "state": "executing",
+      "blocker": null,
+      "verified": "2026-12-04T16:23:27Z",
+      "evidence": [
+        "gh#5",
+        "decisions.md 12-04 row"
+      ],
+      "note": "12-04: stale record checked against session list, files and processes; not stalled-broken, idle after a turn end; woken"
     }
   }
 }

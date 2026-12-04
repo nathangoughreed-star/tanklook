@@ -13,10 +13,12 @@ const ALLOWED_BLOCKS = new Set(['text', 'tool_use', 'tool_result']);
 const out = (status, json) => ({ status, json });
 const err = (status, code, message) => out(status, { error: { code, message } });
 
-export function createHandler({ config, budget, provider, now = () => Date.now(), killed = () => false, log = () => {} }) {
+/** origins: (origin) => boolean, the Origin allowlist (default: any localhost page). A request with no Origin header (curl, the eval harness) is fine: the token still decides. */
+export function createHandler({ config, budget, provider, now = () => Date.now(), killed = () => false, log = () => {}, origins = o => ORIGIN.test(o) }) {
   const turns = new Map();   // turnId -> { calls, t }
   const starts = [];         // turn start times (rate limit)
-  let busy = false;
+  let busy = false, sessionCalls = 0;
+  const windowMs = config.rateWindowMs ?? 60000;
   const owner = sha(config.ownerToken);
 
   const shape = body => {
@@ -35,10 +37,17 @@ export function createHandler({ config, budget, provider, now = () => Date.now()
 
   return async function handle({ method, path: p, headers, bodyText }) {
     if (killed()) return err(503, 'disabled', 'The assistant is switched off.');
-    if (!LOCAL.test(headers.host ?? '') || (headers.origin && !ORIGIN.test(headers.origin))) return err(403, 'forbidden', 'Local use only.');
+    if (!LOCAL.test(headers.host ?? '') || (headers.origin && !origins(headers.origin))) return err(403, 'forbidden', 'Local use only.');
+    if (p === '/assistant-api/health' && method === 'GET') return out(200, { ok: true, service: 'yourarium-assistant-bridge', tokenRequired: true });   // no secrets; lets the page decide whether to show the panel
     const got = (headers.authorization ?? '').replace(/^Bearer /, '');
     if (!crypto.timingSafeEqual(sha(got), owner)) return err(401, 'unauthorized', 'Owner token required.');
     if (p === '/assistant-api/status' && method === 'GET') return out(200, { ...budget.status(), model: provider.model, turnsPerMinute: config.turnsPerMinute });
+    if (p === '/assistant-api/report' && method === 'POST') {   // the page tells us what the app DID with a proposal, for the local decision log
+      if (Buffer.byteLength(bodyText ?? '') > 4096) return err(413, 'too_large', 'Request too large.');
+      let r; try { r = JSON.parse(bodyText); } catch { return err(400, 'bad_json', 'Bad JSON.'); }
+      log({ report: true, turnId: String(r?.turnId ?? '').slice(0, 40), outcome: String(r?.outcome ?? '').slice(0, 20), reason: String(r?.reason ?? '').slice(0, 40), summary: String(r?.summary ?? '').slice(0, 600) });
+      return out(200, { ok: true });
+    }
     if (p !== '/assistant-api/step' || method !== 'POST') return err(404, 'not_found', 'No such route.');
     if (Buffer.byteLength(bodyText ?? '') > config.maxBodyBytes) return err(413, 'too_large', 'Request too large.');
     let body; try { body = JSON.parse(bodyText); } catch { return err(400, 'bad_json', 'Bad JSON.'); }
@@ -52,17 +61,18 @@ export function createHandler({ config, budget, provider, now = () => Date.now()
       if (!turn) return err(400, 'unknown_turn', 'Unknown or expired turn.');
       if (turn.calls >= config.maxCallsPerTurn) return err(429, 'call_limit', 'Step limit for this request reached.');
     } else {
-      while (starts.length && t - starts[0] > 60000) starts.shift();
-      if (starts.length >= config.turnsPerMinute) return err(429, 'rate_limited', 'Too many requests; wait a minute.');
+      while (starts.length && t - starts[0] > windowMs) starts.shift();
+      if (starts.length >= config.turnsPerMinute) return err(429, 'rate_limited', 'Too many requests; try again later.');
       starts.push(t); turnId = crypto.randomUUID(); turn = { calls: 0, t };
     }
+    if (config.sessionCallCap && sessionCalls >= config.sessionCallCap) return err(429, 'session_cap', 'This bridge session has used its call allowance; restart the bridge to continue.');
     if (busy) return err(429, 'busy', 'Another request is running.');
 
     const system = SYSTEM, payload = JSON.stringify([system, TOOLS, body.messages]);
     const inEst = Math.ceil(payload.length / 2.5), max = costUsd(config, inEst, config.maxOutputTokens);   // worst case, deliberately high
     const rid = budget.reserve(max);
     if (!rid) return err(402, 'budget_exhausted', 'The monthly assistant budget is used up.');
-    busy = true; turn.calls++; turn.t = t; turns.set(turnId, turn);
+    busy = true; sessionCalls++; turn.calls++; turn.t = t; turns.set(turnId, turn);
     const t0 = now();
     try {
       const r = await provider.complete({ system, messages: body.messages, tools: TOOLS, maxTokens: config.maxOutputTokens });
@@ -70,7 +80,8 @@ export function createHandler({ config, budget, provider, now = () => Date.now()
       budget.settle(rid, cost);
       const content = r.content.filter(b => b.type === 'text' || b.type === 'tool_use').slice(0, 8).map(b => b.type === 'text' ? { type: 'text', text: String(b.text).slice(0, 1200) } : { type: 'tool_use', id: String(b.id).slice(0, 80), name: String(b.name).slice(0, 40), input: b.input });
       const usage = { inputTokens: r.usage.inputTokens, outputTokens: r.usage.outputTokens, costUsd: +cost.toFixed(6), latencyMs: now() - t0, requestId: r.requestId, model: provider.model };
-      log({ turnId, call: turn.calls, ok: true, ...usage });
+      const asked = String([...body.messages].reverse().find(m => typeof m.content === 'string')?.content ?? '').split('Request: ').pop().slice(0, 300);
+      log({ turnId, call: turn.calls, ok: true, ...usage, ...(config.logContent ? { prompt: asked, proposed: content.filter(b => b.type === 'tool_use').map(b => ({ name: b.name, input: b.input })), text: content.filter(b => b.type === 'text').map(b => b.text).join(' ').slice(0, 300) } : {}) });
       return out(200, { turnId, content, stopReason: r.stopReason, usage });
     } catch (e) {
       budget.settle(rid, e?.uncertain === false ? 0 : null);   // a definite 4xx was not billed; anything unclear stays charged at the maximum

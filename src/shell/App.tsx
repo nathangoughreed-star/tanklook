@@ -24,8 +24,8 @@ import { PlumbSwitch, PlumbingView } from './plumbing';
 import { FsExit, useFs } from './fullscreen';
 import { FishLabel, OPEN_CHECK } from './fishLabel';
 import { exitWatch, onWatchChange, watchOn } from './watch';
-// AI1: the private assistant panel exists only in the dev server (import.meta.env.DEV is false in every build, so the chunk is never emitted) and only with ?assistant=1
-const AssistantPanel = import.meta.env.DEV ? lazyC(() => import('./assistant'), m => m.AssistantPanel) : null;
+// AI1 / R299: the assistant panel is an opt-in experiment: its chunk loads only when the URL carries ?assistant, and it draws only while the local bridge answers
+const AssistantPanel = lazyC(() => import('./assistant'), m => m.AssistantPanel);
 const SettingsSection = lazyC(() => import('./settings'), m => m.SettingsSection);
 const PrintSection = lazyC(() => import('./print'), m => m.PrintSection);
 const PrintPaper = lazyC(() => import('./print'), m => m.PrintPaper);
@@ -328,7 +328,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
       {door ? <AnimalDoor store={store} say={files.say} onClose={() => setDoor(false)} /> : null}
       {fs.tankOnly ? <FsExit full={fs.viaApi} /> : null}
       <FishLabel getViewer={viewer} watch={watching} />
-      {AssistantPanel && new URLSearchParams(location.search).has('assistant') ? <AssistantPanel store={store} /> : null}
+      {new URLSearchParams(location.search).has('assistant') ? <AssistantPanel store={store} /> : null}
       {maker ? <Maker store={store} init={maker} viewHost={viewHost} getViewer={viewer} preview={preview} onEnd={() => { setMaker(null); setLibN(n => n + 1); }} /> : null}
     </div>
   );

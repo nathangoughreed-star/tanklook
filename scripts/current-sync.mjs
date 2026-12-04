@@ -1,0 +1,99 @@
+// Keeps research/chatgpt/current.json honest and exports observed repo facts for the Control Center. Run FIRST in every `check`.
+//   node scripts/current-sync.mjs           report only
+//   node scripts/current-sync.mjs --write   also advance git-derivable facts and stamp `synced`
+//   node scripts/current-sync.mjs --json    machine-readable observations (never writes); used by the Control Center refresh
+// Principle (Nathan 2026-12-04): facts git, the deploy, the queue or GitHub can prove are DERIVED here and never hand-kept;
+// hand-kept facts get short freshness limits and a breach is reported, never silently trusted. An unavailable source is reported
+// as UNKNOWN, never as confirmed absence. Local-only facts (session transcript activity, processes, session ids) belong to the
+// Control Center, not this public-repo script. Decision logic lives in current-sync-lib.mjs (unit-tested).
+import { execSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { STAGE, REVIEW_PR_COMMENTS, reviewVerdict, lifecycle, freshnessFlag, usableBranches } from './current-sync-lib.mjs';
+
+const WRITE = process.argv.includes('--write') && !process.argv.includes('--json');
+const JSON_OUT = process.argv.includes('--json');
+const git = a => { try { return execSync('git ' + a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
+const sources = { git: git('fetch -q origin main') === null && git('rev-parse origin/main') === null ? 'failed' : 'ok', live: 'failed', github: 'failed' };
+git('fetch -q --prune origin "+refs/heads/ready/*:refs/remotes/origin/ready/*" "+refs/heads/failed/*:refs/remotes/origin/failed/*"');
+const REPO = 'nathangoughreed-star/tanklook';
+const exists = sha => git(`cat-file -t ${sha}`) === 'commit';
+const isAnc = (a, b) => git(`merge-base --is-ancestor ${a} ${b} && echo y`) === 'y';
+const onMain = sha => isAnc(sha, 'origin/main');
+let live = null;
+try { const r = await fetch('https://tanklook.com/version.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { live = await r.json(); sources.live = 'ok'; } } catch { /* stays failed */ }
+const onLive = sha => !!live && exists(live.sha) && isAnc(sha, live.sha);
+
+// completed reviews: ONLY comments on the designated review PR, with the app provenance GitHub records (performed_via_github_app)
+const comments = [];
+try {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/issues/${REVIEW_PR_COMMENTS}/comments?per_page=100`, { headers: { 'User-Agent': 'tanklook-sync', Accept: 'application/vnd.github+json' } });
+  if (r.ok) {
+    sources.github = 'ok';
+    for (const c of await r.json()) comments.push({ id: c.id, created: c.created_at, issue: REVIEW_PR_COMMENTS, app: c.performed_via_github_app?.slug || null,
+      markers: [...(c.body || '').matchAll(/<!--\s*yourarium-review\s+report=(\S+)\s+revision=(\S+)\s+implementation=(\S+)\s*-->/g)].map(m => ({ report: m[1], revision: m[2], implementation: m[3] })) });
+  }
+} catch { /* stays failed */ }
+
+const CP = 'research/chatgpt/current.json', LP = 'research/chatgpt/lanes.json';
+const cur = JSON.parse(readFileSync(CP, 'utf8')), lanes = JSON.parse(readFileSync(LP, 'utf8'));
+const now = Date.now();
+const lines = c => (git(c) || '').replace(/"/g, '').split('\n').filter(Boolean);
+const readyNames = lines('for-each-ref --format="%(refname:short)" refs/remotes/origin/ready/').map(r => r.replace('origin/ready/', ''));
+const failedNames = lines('for-each-ref --format="%(refname:short)" refs/remotes/origin/failed/').map(r => r.replace('origin/failed/', ''));
+const sfx = n => (n.match(/-([0-9a-f]{8})$/) || [])[1];
+const readyTips = readyNames.map(n => git(`rev-parse origin/ready/${n}`)).filter(Boolean);
+// a failed/ entry is historical when the commit its name carries is on main or inside a ready/ entry (the queue's own failed tip is a marker commit)
+const supersededFailed = n => { const s = sfx(n); const c = s && exists(s) ? s : git(`rev-parse origin/failed/${n}`); return !c || onMain(c) || readyTips.some(t => isAnc(c, t)); };
+// a ready/ entry whose commit is inside ANOTHER ready/ entry is a duplicate of a re-queue
+const readyContained = n => { const s = sfx(n); return !!s && exists(s) && readyNames.some(o => o !== n && sfx(o) && exists(sfx(o)) && sfx(o) !== s && isAnc(s, sfx(o))); };
+const dogfoodIds = (cur.entries.R296?.action || '').match(/R\d+/g) || [];
+
+const advanced = [], flags = [];
+const flag = (kind, text) => flags.push({ kind, text });
+for (const [id, e] of Object.entries(cur.entries)) {
+  const text = JSON.stringify([e.evidence, e.action, e.note]);
+  const allBranches = [...new Set([...text.matchAll(/(?:ready|failed)\/([\w.-]+)/g)].map(m => m[1]))];
+  const branches = usableBranches(allBranches, { failedNames, supersededFailed, readyContainedInOther: readyContained });
+  let shas = [...new Set(branches.map(sfx).filter(x => x && exists(x)))];
+  if (!shas.length && e.stage === 'merged') shas = [...new Set([...text.matchAll(/\b[0-9a-f]{8,40}\b/g)].map(m => m[0]).filter(exists))];
+  if (['queued', 'merged'].includes(e.stage) && shas.length) {
+    if (sources.live !== 'ok' && shas.every(onMain)) { /* merged is provable from git; live is UNKNOWN without the deploy */ }
+    const target = sources.live === 'ok' && shas.every(onLive) ? 'live' : shas.every(onMain) ? 'merged' : null;
+    if (target && STAGE.indexOf(target) > STAGE.indexOf(e.stage)) {
+      const { patch, flag: lf } = lifecycle(id, e, target, { dogfoodIds });
+      advanced.push(`${id}: stage ${e.stage} -> ${target} (git ${shas.map(s => s.slice(0, 8)).join(',')})${Object.keys(patch).length ? ' ; ' + Object.entries(patch).map(([k, v]) => `${k}=${v}`).join(', ') : ''}`);
+      if (lf) flag('discrepancy', lf);
+      if (WRITE) Object.assign(e, patch, { stage: target, verified: new Date().toISOString().slice(0, 19) + 'Z' });
+    }
+  }
+  for (const b of allBranches) if (failedNames.includes(b) && !supersededFailed(b)) flag('queue', `${id}: queue entry ${b} is under failed/ and not superseded by a re-queue or by main`);
+  if (sources.live !== 'ok' && e.stage === 'merged') flag('unknown', `${id}: live status UNKNOWN (deploy version.json unreachable); not advanced`);
+  if (e.next === 'chatgpt' || e.state === 'chatgpt-review') {
+    for (const p of new Set([...text.matchAll(/research\/[\w.\-/]+\.md/g)].map(m => m[0]))) {
+      const blob = git(`rev-parse origin/main:${p}`);
+      const implShas = [...text.matchAll(/\b[0-9a-f]{8,40}\b/g)].map(m => m[0]).filter(exists);
+      const v = reviewVerdict(comments, { report: p, currentBlob: blob, currentRevisionBlob: rev => git(`rev-parse ${rev}:${p}`), implShas, sources });
+      if (v.status === 'complete') flag('discrepancy', `${id}: ChatGPT review of ${p} COMPLETE for the current revision (PR#3 comment ${v.id}, ${v.created}) but the entry still waits on ChatGPT`);
+      else if (v.status === 'outdated') flag('info', `${id}: a review of ${p} exists (comment ${v.id}) but it does not match the current revision/implementation: ${v.why}; still waiting`);
+      else if (v.status === 'unknown') flag('unknown', `${id}: review state of ${p} UNKNOWN: ${v.why}`);
+    }
+  }
+  if (e.state === 'ready') flag('rule', `${id}: state READY with no lane or hold (start the lane or set capacity/dependency + blocker): idle ${Math.round((now - Date.parse(e.ready_since || e.verified)) / 3.6e6)} h`);
+  const ff = freshnessFlag(id, e.state, e.verified, now, 'entry'); if (ff) flags.push(ff);
+  if (e.stage === 'queued' && !allBranches.length) flag('rule', `${id}: stage queued but no ready/ branch recorded`);
+}
+for (const l of lanes.lanes) {
+  const v = l.verified ? (l.verified.length < 17 ? l.verified + ':00Z' : l.verified) : null;
+  const ff = freshnessFlag(`lane ${l.id}`, l.state, v, now, 'lane'); if (ff) flags.push(ff);
+}
+const seen = new Set(), uniq = flags.filter(f => !seen.has(f.text) && seen.add(f.text));
+if (WRITE) { cur.synced = new Date().toISOString(); writeFileSync(CP, JSON.stringify(cur, null, 2) + '\n'); }
+if (JSON_OUT) {
+  console.log(JSON.stringify({ generated: new Date().toISOString(), sources, main: git('rev-parse origin/main'), live: live ? { sha: live.sha, n: live.n } : null,
+    queue: { ready: readyNames, failed: failedNames.map(n => ({ name: n, superseded: supersededFailed(n) })) },
+    reviews: comments.flatMap(c => c.markers.map(m => ({ ...m, comment: c.id, created: c.created, app: c.app }))), advanced, flags: uniq }, null, 2));
+} else {
+  console.log(`current-sync: ${Object.keys(cur.entries).length} entries, ${lanes.lanes.length} lanes, ${advanced.length} git-derived advances${WRITE ? ' (written)' : ' (not written; use --write)'}, ${uniq.length} flags; sources git=${sources.git} live=${sources.live} github=${sources.github}`);
+  for (const a of advanced) console.log('  ADVANCE ' + a);
+  for (const f of uniq) console.log(`  FLAG [${f.kind}] ${f.text}`);
+}
