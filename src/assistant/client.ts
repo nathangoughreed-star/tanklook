@@ -13,9 +13,9 @@ export type StepResponse = { turnId: string; content: Block[]; stopReason: strin
 export type Post = (body: { turnId?: string; messages: Message[] }) => Promise<StepResponse>;
 
 export const MAX_CALLS = 3;
-/** The model can never confirm for the person: its own `confirm` flags are stripped, and a held batch runs only after the person's next message says yes. */
+/** The model can never confirm for the person: its own `confirm` flags are stripped, and a held batch runs only when the person presses Accept
+ * (confirmPending). No typed text confirms anything (R299 correction: "Okay, don't replace it" used to be read as a yes). */
 export interface PendingConfirm { revision: number; actions: unknown[] }
-export const isYes = (t: string) => /^\s*(yes|yep|yeah|yup|sure|ok(ay)?|go ahead|do it|confirm(ed)?|please do|replace it)\b/i.test(t);
 const noConfirm = (a: unknown) => { if (a && typeof a === 'object') { const { confirm: _c, ...rest } = a as Record<string, unknown>; return rest; } return a; };
 const withConfirm = (a: unknown) => { const r = a as { type?: string }; return r?.type === 'set_tank_preset' || r?.type === 'generate_aquarium' ? { ...(a as object), confirm: true } : a; };
 const SEARCH_KINDS: SearchKind[] = ['tank_preset', 'stand', 'style'];
@@ -30,14 +30,14 @@ export interface TurnRecord {
   calls: { usage: StepUsage; blocks: Block[] }[];
   searches: { input: unknown; hits: number }[];
   proposed?: unknown; result?: CommandResult;
-  /** set when the executor asked for confirmation: the next "yes" from the person runs exactly this, against the same revision */
+  /** set when the executor asked for confirmation: only the Accept control runs exactly this, against the same saved revision (stale if anything changed) */
   pending?: PendingConfirm;
   error?: string;
 }
 
 const REASONS: Record<string, string> = {
   stale_revision: 'The design changed while I was working, so I applied nothing. Ask again and I will use the current design.',
-  needs_confirmation: 'That would replace things already in your tank. Say "yes, go ahead" if you want it.',
+  needs_confirmation: 'That would replace things already in your tank. Press Accept to apply it, or Cancel to leave your tank as it is.',
   discovery_open: 'Discovery is open and holds the design. Close it, then ask again.',
   locked: 'A locked item would change, so I applied nothing.', kit_locked: 'A kit or bundle locks part of this design, so I applied nothing.',
 };
@@ -49,16 +49,19 @@ export function summarize(r: CommandResult): string {
   return `${lines.join('\n')}\n(Undo reverts all of it in one step.)`;
 }
 
+/** The person pressed Accept on the held change: no model call, same saved revision, so any change made meanwhile makes it stale and nothing is applied. */
+export function confirmPending(store: Store, pending: PendingConfirm, openMenu?: OpenMenu): TurnRecord {
+  const before = tankContext(store);
+  const batch = { schemaVersion: 1, expectedRevision: pending.revision, requestId: `confirm-${store.rev}-${Date.now().toString(36)}`, actions: pending.actions.map(withConfirm) };
+  const result = runCommands(store, batch, openMenu);
+  return { prompt: '(Accept)', reply: summarize(result), outcome: result.status === 'applied' ? 'applied' : 'rejected', contextBefore: before, contextAfter: tankContext(store), calls: [], searches: [], proposed: batch, result };
+}
+
 /** One user request. `post` is the transport (the local server in the app, a fixture in tests). Never throws. */
-export async function runTurn(store: Store, prompt: string, post: Post, opts: { history?: Message[]; openMenu?: OpenMenu; pending?: PendingConfirm } = {}): Promise<TurnRecord> {
+export async function runTurn(store: Store, prompt: string, post: Post, opts: { history?: Message[]; openMenu?: OpenMenu } = {}): Promise<TurnRecord> {
   const before = tankContext(store);
   const rec: TurnRecord = { prompt, reply: '', outcome: 'error', contextBefore: before, contextAfter: before, calls: [], searches: [] };
   const finish = (patch: Partial<TurnRecord>): TurnRecord => { Object.assign(rec, patch); rec.contextAfter = tankContext(store); return rec; };
-  if (opts.pending && isYes(prompt)) {   // the person said yes to the held batch: no model call, same revision, so a change made meanwhile makes it stale
-    const batch = { schemaVersion: 1, expectedRevision: opts.pending.revision, requestId: `confirm-${store.rev}-${Date.now().toString(36)}`, actions: opts.pending.actions.map(withConfirm) };
-    const result = runCommands(store, batch, opts.openMenu);
-    return finish({ outcome: result.status === 'applied' ? 'applied' : 'rejected', proposed: batch, result, reply: summarize(result) });
-  }
   const messages: Message[] = [...(opts.history ?? []), { role: 'user', content: `Current design: ${JSON.stringify(before)}\n\nRequest: ${prompt}` }];
   let turnId: string | undefined;
   try {

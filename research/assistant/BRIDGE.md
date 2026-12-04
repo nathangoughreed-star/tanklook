@@ -30,8 +30,8 @@ The live site is https and the bridge is on your own PC (`127.0.0.1`). Current E
 | 24 KB request bodies, 700 output tokens | handler / bridge config |
 | 20 requests an hour, 1 in flight, 3 model calls per request, 150 model calls per bridge run, 90 s per call | handler, `provider-cli.mjs` |
 | Notional-cost brake of $10 a month (Claude Code's own estimate, not a bill), kept across restarts | `budget.mjs` |
-| Model gets no tools, no files, no shell, no MCP; runs in an empty temp folder; any API key is removed from its environment | `provider-cli.mjs` |
-| The model only proposes. The page parses it with the phase-1 boundary and applies it through `applyProposal`: stale revision, locks, catalog ids, one undo step; replacing an existing design needs your typed "yes" | `src/assistant/*` |
+| Model gets no tools, no files, no shell, no MCP; runs in an empty temp folder; any API key is removed from its environment; your user settings (hooks, plugins, permissions) are not loaded (`--setting-sources project`, empty cwd) and your CLAUDE.md and memory are not sent (`CLAUDE_CODE_DISABLE_CLAUDE_MDS`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY`). Verified with the real account: before the flag a user hook ran on every call, after it none did. `--bare` would also skip hooks but turns off the plan login, so it is not used. The CLI itself is still signed in as you: that credential is its own, never read by the bridge | `provider-cli.mjs` |
+| The model only proposes. The page parses it with the phase-1 boundary and applies it through `applyProposal`: stale revision, locks, catalog ids, one undo step; replacing an existing design needs you to press **Accept** (typed words never confirm; Cancel or any new message drops it) | `src/assistant/*` |
 | Local log of every request, proposal and what the app did: `.assistant-data/metrics.jsonl` (git-ignored) | handler, `/assistant-api/report` |
 | Kill switch: create an empty file `.assistant-data/KILL`; or Ctrl+C | handler |
 

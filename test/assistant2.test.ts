@@ -4,8 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { freshScene } from '../src/scene/freshScene';
 import { Store } from '../src/scene/store';
 import { lockObject } from '../src/scene/locks';
-import { runTurn, historyAfter, type Block, type Message, type Post } from '../src/assistant/client';
+import { runTurn, confirmPending, historyAfter, type Block, type Message, type Post } from '../src/assistant/client';
 import { runCommands } from '../src/assistant/execute';
+import { AssistantSession } from '../src/assistant/session';
 import { tankContext } from '../src/assistant/context';
 // @ts-expect-error plain .mjs tooling
 import { loadConfig, costUsd } from '../tools/assistant/config.mjs';
@@ -14,7 +15,7 @@ import { createBudget } from '../tools/assistant/budget.mjs';
 // @ts-expect-error plain .mjs tooling
 import { createHandler } from '../tools/assistant/handler.mjs';
 // @ts-expect-error plain .mjs tooling
-import { firstJson, transcript } from '../tools/assistant/provider-cli.mjs';
+import { createClaudeCli, firstJson, transcript } from '../tools/assistant/provider-cli.mjs';
 // @ts-expect-error plain .mjs tooling
 import { ProviderError } from '../tools/assistant/provider.mjs';
 
@@ -191,7 +192,7 @@ describe('AI1 client turn loop (scripted model)', () => {
     const keep = s.tank.items[0]; s.update(sc => { lockObject(sc.tanks[0], keep.uid!); }, { history: false });
     const t = await runTurn(s, 'redraw the plants', post(() => [tool('apply_actions', { actions: [{ type: 'generate_aquarium', style: 'dutch', confirm: true }] })]));
     expect(t.result?.reason).toBe('needs_confirmation'); expect(t.pending).toBeTruthy();   // the model's own confirm:true was stripped
-    const y = await runTurn(s, 'yes, go ahead', post(() => []), { pending: t.pending });
+    const y = confirmPending(s, t.pending!);
     expect(['applied', 'rejected']).toContain(y.outcome);
     expect(s.tank.items.some(i => i.uid === keep.uid && i.x === keep.x && i.depth === keep.depth)).toBe(true);   // either refused, or the locked piece is exactly where it was
   });
@@ -200,15 +201,48 @@ describe('AI1 client turn loop (scripted model)', () => {
     const t = await runTurn(s, 'replace everything', post(() => [tool('apply_actions', { actions: [{ type: 'generate_aquarium', style: 'jungle' }] })]));
     expect(t.result?.reason).toBe('needs_confirmation'); expect(design(s)).toBe(before);
   });
-  it('only the person can confirm: a yes runs the held batch once; a change in between makes it stale; a non-yes does nothing', async () => {
+  it('only Accept confirms: a held change runs once on accept; a change in between makes it stale; typed text never confirms', async () => {
     const s = new Store(freshScene()); await runTurn(s, 'planted breeder', post(tankThenStand));
     const t = await runTurn(s, 'replace everything', post(() => [tool('apply_actions', { actions: [{ type: 'generate_aquarium', style: 'jungle', confirm: true }] })]));
     expect(t.pending).toBeTruthy(); const before = design(s);
-    const no = await runTurn(s, 'hmm what about a dutch one', post(() => [{ type: 'text', text: 'ok' }]), { pending: t.pending }); expect(design(s)).toBe(before); expect(no.outcome).toBe('no_action');
     s.edit(x => { x.substrate.show = !x.substrate.show; }); const manual = design(s);
-    const stale = await runTurn(s, 'yes', post(() => []), { pending: t.pending }); expect(stale.result?.reason).toBe('stale_revision'); expect(design(s)).toBe(manual);
+    const stale = confirmPending(s, t.pending!); expect(stale.result?.reason).toBe('stale_revision'); expect(design(s)).toBe(manual);
     const t2 = await runTurn(s, 'replace everything', post(() => [tool('apply_actions', { actions: [{ type: 'generate_aquarium', style: 'jungle' }] })]));
-    const ok = await runTurn(s, 'Yes, go ahead.', post(() => []), { pending: t2.pending }); expect(ok.outcome).toBe('applied'); expect(s.tank.layout.id).toBe('jungle');
+    const ok = confirmPending(s, t2.pending!); expect(ok.outcome).toBe('applied'); expect(s.tank.layout.id).toBe('jungle'); expect(before).not.toBe(design(s));
+  });
+  it('R299 correction, through the panel logic (AssistantSession): negation, mixed input and plain yes never apply; Accept applies once; Cancel discards', async () => {
+    const mk = async () => {
+      const s = new Store(freshScene()); await runTurn(s, 'planted breeder', post(tankThenStand));
+      let n = 0;   // the stub proposes the replacement once, then only talks
+      const model = post(() => n++ === 0 ? [tool('apply_actions', { actions: [{ type: 'generate_aquarium', style: 'jungle' }] })] : [{ type: 'text', text: 'Sure, what would you like?' }]);
+      const hold = new AssistantSession(s, model); const r = await hold.send('replace everything');
+      expect(r.pending).toBeTruthy(); expect(hold.pending).toBeTruthy(); expect(r.reply).toMatch(/Accept/);
+      return { s, hold };
+    };
+    for (const said of ["Okay, don't replace it", 'yes but not the plants', 'yes', 'ok', 'go ahead', 'Yes, go ahead.', 'no', "don't"]) {
+      const { s, hold } = await mk(); const before = design(s);
+      await hold.send(said);                       // the model is a stub that proposes nothing: this is just a new request
+      expect(design(s), said).toBe(before); expect(hold.pending, said).toBeUndefined();
+      expect(hold.accept(), said).toBeUndefined();   // the held change is gone: nothing left to accept
+    }
+    { const { s, hold } = await mk(); const before = design(s); expect(hold.cancel()).toBe(true); expect(design(s)).toBe(before); expect(hold.accept()).toBeUndefined(); }
+    { const { s, hold } = await mk(); const r = hold.accept(); expect(r?.outcome).toBe('applied'); expect(s.tank.layout.id).toBe('jungle'); expect(hold.accept()).toBeUndefined(); const u = design(s); expect(hold.accept()).toBeUndefined(); expect(design(s)).toBe(u); }
+    { const { s, hold } = await mk(); const manual = (s.edit(x => { x.substrate.show = !x.substrate.show; }), design(s)); const r = hold.accept(); expect(r?.result?.reason).toBe('stale_revision'); expect(design(s)).toBe(manual); expect(hold.pending).toBeUndefined(); }
+  });
+  it('R299 CLI isolation: no tools, no user settings/hooks, no user CLAUDE.md or memory, no API key, empty cwd', async () => {
+    let seen: { args: string[]; env: Record<string, string>; cwd: string } | undefined;
+    const spawnImpl = (_b: string, args: string[], o: { env: Record<string, string>; cwd: string }) => {
+      seen = { args, env: o.env, cwd: o.cwd };
+      const h: Record<string, (x?: unknown) => void> = {}; const out = { on: (e: string, f: (x?: unknown) => void) => { if (e === 'data') setTimeout(() => f(JSON.stringify({ result: '{"text":"hi","calls":[]}', usage: {}, total_cost_usd: 0.001 })), 0); } };
+      return { stdout: out, stdin: { end: () => {} }, kill: () => {}, on: (e: string, f: (x?: unknown) => void) => { h[e] = f; if (e === 'close') setTimeout(() => f(0), 10); } };
+    };
+    const proc = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process; proc.env.ANTHROPIC_API_KEY = 'sk-test-should-not-pass';
+    const cli = createClaudeCli({ spawnImpl: spawnImpl as never }); await cli.complete({ system: 's', messages: [{ role: 'user', content: 'x' }], tools: [] });
+    delete proc.env.ANTHROPIC_API_KEY;
+    const a = seen!.args; const at = (f: string) => a[a.indexOf(f) + 1];
+    expect(at('--tools')).toBe(''); expect(at('--setting-sources')).toBe('project'); expect(a).toContain('--strict-mcp-config'); expect(a).toContain('--disable-slash-commands'); expect(a).toContain('--no-session-persistence');
+    expect(seen!.env.CLAUDE_CODE_DISABLE_CLAUDE_MDS).toBe('1'); expect(seen!.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY).toBe('1'); expect(seen!.env.ANTHROPIC_API_KEY).toBeUndefined();
+    expect(seen!.cwd).toMatch(/ai1-cli-/);
   });
   it('a server error reads as unavailable and manual editing is untouched', async () => {
     const s = new Store(freshScene()), before = design(s);
