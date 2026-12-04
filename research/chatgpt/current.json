@@ -815,18 +815,18 @@
       "tier": 1
     },
     "R299": {
-      "stage": "live",
-      "next": "claude",
-      "action": "AI1: fix ChatGPT findings (comment 7414029103: dedicated Accept/Cancel confirmation, CLI hook isolation check, non-black recolor eval case), queue, report once; then the assistant joins the R296 dogfood task",
-      "state": "executing",
-      "blocker": null,
-      "verified": "2026-12-04T18:04:33Z",
+      "stage": "queued",
+      "next": "system",
+      "action": "merge train lands ready/ai1-assistant-7165f558 (confirmation fix: Accept/Cancel buttons, CLI isolation, eval 12 pass/1 missing capability); then dogfooded under R296",
+      "state": "dependency",
+      "blocker": "merge train",
+      "verified": "2026-12-04T18:14:29Z",
       "evidence": [
-        "ready/ai1-assistant-b0d72971 (code 99ad1aa2, docs b0d72971)",
-        "research/chatgpt/AI1-plan-haiku-writeup-2026-12-04.md",
-        "PR#3 packet c28476fb"
+        "ready/ai1-assistant-7165f558",
+        "research/assistant/eval-2026-12-04T18-13-41.*",
+        "research/assistant/BRIDGE.md"
       ],
-      "note": "12-04: build acd16573 is on main and live (flag default off); not yet dogfood-ready"
+      "note": "12-04: AI1 correction for ChatGPT comment 7414029103 queued; flag default off; a ChatGPT re-review of the correction is optional (packet via scripts/review-submit.sh)"
     },
     "R300": {
       "stage": "implementing",
