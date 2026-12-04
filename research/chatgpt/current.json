@@ -250,9 +250,9 @@
     },
     "R229": {
       "stage": "merged",
-      "next": "claude",
-      "action": "LM1 tuning: Seneye in-water readings primary evidence, Gensou cross-check (Nathan 12-04 took the recommendation)",
-      "state": "ready",
+      "next": "nathan",
+      "action": "start card task_7eb0fb64 for lane LM2 (light model tuning, Seneye primary); click it or say \"start LM2\"",
+      "state": "nathan-decision",
       "verified": "2026-12-04T15:30:14Z",
       "evidence": [
         "72aacfba on origin/main and in live build f2035c71",
@@ -261,7 +261,13 @@
         "requests.md 2026-11-30 sweep"
       ],
       "blocker": null,
-      "note": "decision made 12-04; no owner lane yet. 12-04 C33 missed starting it; lane LM2 proposed as a start card (the app refuses an automatic start in an event-driven turn); starts on Nathan click or one word in chat"
+      "note": "decision made 12-04; no owner lane yet. 12-04 C33 missed starting it; lane LM2 proposed as a start card (the app refuses an automatic start in an event-driven turn); starts on Nathan click or one word in chat",
+      "ready_since": "2026-12-04T14:30:00Z",
+      "decision": "optional",
+      "question": "Start LM2, the authorized light model tuning lane? (The app cannot start it automatically from an event-driven turn.)",
+      "recommendation": "Click the LM2 start card or say \"start LM2\".",
+      "reason": "Approved 12-04; only the session start is missing.",
+      "tier": 1
     },
     "R281": {
       "stage": "proposed",
