@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error plain .mjs module
+import { reviewVerdict, lifecycle, freshnessFlag, usableBranches, validationOutstanding } from '../scripts/current-sync-lib.mjs';
+
+const H = 3.6e6, NOW = Date.parse('2026-12-04T12:00:00Z'), ago = (h: number) => new Date(NOW - h * H).toISOString();
+const ok = { github: 'ok' };
+const marker = (o: any = {}) => ({ report: 'research/x.md', revision: 'rev1', implementation: 'abcd1234ef', ...o });
+const comment = (o: any = {}) => ({ id: 1, created: ago(1), issue: 3, app: 'chatgpt-codex-connector', markers: [marker()], ...o });
+const ctx = (o: any = {}) => ({ report: 'research/x.md', currentBlob: 'B', currentRevisionBlob: (r: string) => (r === 'rev1' || r === 'rev2' ? 'B' : 'OLD'), implShas: [], sources: ok, ...o });
+
+describe('review completion', () => {
+  it('complete: right PR, trusted app, same report content, matching implementation', () => {
+    expect(reviewVerdict([comment()], ctx({ implShas: ['abcd1234'] })).status).toBe('complete');
+  });
+  it('arbitrary marker comments are not trusted (wrong app or wrong PR)', () => {
+    expect(reviewVerdict([comment({ app: null })], ctx()).status).toBe('none');
+    expect(reviewVerdict([comment({ app: 'some-other-app' })], ctx()).status).toBe('none');
+    expect(reviewVerdict([comment({ issue: 2 })], ctx()).status).toBe('none');
+  });
+  it('outdated review: it reviewed an earlier report revision', () => {
+    const v = reviewVerdict([comment({ markers: [marker({ revision: 'old' })] })], ctx());
+    expect(v.status).toBe('outdated');
+  });
+  it('outdated review: implementation SHA differs', () => {
+    expect(reviewVerdict([comment()], ctx({ implShas: ['99999999'] })).status).toBe('outdated');
+  });
+  it('same report content at a different commit still matches (identical blob)', () => {
+    expect(reviewVerdict([comment({ markers: [marker({ revision: 'rev2' })] })], ctx()).status).toBe('complete');
+  });
+  it('unavailable GitHub is UNKNOWN, never confirmed absence', () => {
+    expect(reviewVerdict([], ctx({ sources: { github: 'failed' } })).status).toBe('unknown');
+    expect(reviewVerdict([], ctx()).status).toBe('none');
+  });
+});
+
+describe('lifecycle on a git-proven advance', () => {
+  it('landed system step finishes only when nothing is left to validate', () => {
+    const r = lifecycle('R1', { next: 'system', state: 'dependency', action: 'merge train', note: '' }, 'live');
+    expect(r.patch).toMatchObject({ state: 'finished', next: 'none' });
+  });
+  it('deployment does NOT mark finished while dogfooding/validation is outstanding', () => {
+    const e = { next: 'system', state: 'dependency', action: 'merge train; then dogfooded under R296', note: '' };
+    const r = lifecycle('R299', e, 'live', { dogfoodIds: ['R299'] });
+    expect(r.patch.state).toBeUndefined();
+    expect(r.flag).toMatch(/validation\/dogfooding is outstanding/);
+    expect(validationOutstanding('R2', { action: 'validate production build' })).toBe(true);
+  });
+  it('merged (not live) waits on deploy instead of finishing', () => {
+    const r = lifecycle('R1', { next: 'system', state: 'dependency' }, 'merged');
+    expect(r.patch).toMatchObject({ state: 'dependency', blocker: 'awaiting deploy to live' });
+  });
+  it('a human next actor is left alone', () => {
+    expect(lifecycle('R1', { next: 'nathan', state: 'nathan-decision' }, 'live').patch).toEqual({});
+  });
+});
+
+describe('freshness of reported state', () => {
+  it('an old reported-active record asks for observed activity and never says stalled', () => {
+    const f = freshnessFlag('R300', 'executing', ago(3), NOW, 'entry');
+    expect(f.kind).toBe('stale-report');
+    expect(f.text).toMatch(/check observed activity/);
+    expect(f.text).not.toMatch(/(is|appears|looks) stalled/i);
+  });
+  it('a recent record, a finished state and a background job inside the limit raise nothing', () => {
+    expect(freshnessFlag('R1', 'executing', ago(1), NOW)).toBeNull();
+    expect(freshnessFlag('R1', 'finished', ago(99), NOW)).toBeNull();
+    expect(freshnessFlag('R1', 'background', ago(1.5), NOW)).toBeNull();
+  });
+  it('an undated active record is flagged as undated, not as old', () => {
+    expect(freshnessFlag('lane X', 'background-job', null, NOW, 'lane').text).toMatch(/undated/);
+  });
+  it('dependency has the longer limit', () => {
+    expect(freshnessFlag('R1', 'dependency', ago(5), NOW)).toBeNull();
+    expect(freshnessFlag('R1', 'dependency', ago(13), NOW)).not.toBeNull();
+  });
+});
+
+describe('queue references', () => {
+  it('superseded failed entries and duplicate re-queues are excluded from lifecycle calculations', () => {
+    const used = usableBranches(['app-aaaaaaaa', 'app-bbbbbbbb', 'app-cccccccc'], {
+      failedNames: ['app-aaaaaaaa'], supersededFailed: (n: string) => n === 'app-aaaaaaaa', readyContainedInOther: (n: string) => n === 'app-bbbbbbbb' });
+    expect(used).toEqual(['app-cccccccc']);
+  });
+  it('a failed entry that is not superseded stays in the calculation', () => {
+    expect(usableBranches(['app-aaaaaaaa'], { failedNames: ['app-aaaaaaaa'], supersededFailed: () => false, readyContainedInOther: () => false })).toEqual(['app-aaaaaaaa']);
+  });
+});
