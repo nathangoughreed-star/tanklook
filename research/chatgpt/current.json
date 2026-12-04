@@ -265,21 +265,15 @@
     },
     "R281": {
       "stage": "proposed",
-      "next": "nathan",
-      "action": "decide provider + monthly cap and local-only vs hosted for AI assistant phase 2",
-      "state": "nathan-decision",
-      "decision": "optional",
-      "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "next": "none",
+      "action": "parked by Nathan 12-04 until more of the program is built and current issues are fixed; no provider, cap or hosting decision needed until he reopens it",
+      "state": "backlog",
+      "verified": "2026-12-04T13:58:08Z",
       "evidence": [
         "45b42b14 (phase 1: command boundary) on origin/main",
         "requests.md: NOT approved, spends money"
       ],
-      "note": "nothing approved waits on it; phase 2 is backlog until he decides",
-      "question": "For AI assistant phase 2: which provider and monthly spend cap, and local-only or hosted?",
-      "recommendation": "Leave it unapproved for now; if you proceed, start local-only with a low hard monthly cap.",
-      "reason": "Spends money and is hard to reverse; phase 1 command boundary is on main (45b42b14); requests.md R281 says NOT approved.",
-      "tier": 3
+      "note": "nothing approved waits on it; phase 2 is backlog until he decides"
     },
     "R287": {
       "stage": "closed",
