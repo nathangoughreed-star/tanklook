@@ -802,36 +802,33 @@
     "R296": {
       "stage": "live",
       "next": "nathan",
-      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199",
+      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199, R299",
       "state": "nathan-decision",
       "decision": "optional",
       "blocker": null,
-      "verified": "2026-12-04T13:57:14Z",
+      "verified": "2026-12-04T15:08:19Z",
       "evidence": [
-        "all six merged and in live build f2035c71 or later (see each row)"
+        "all six merged and in live build f2035c71 or later (see each row)",
+        "R299 folded in 12-04 (ready/ai1-assistant-b0d72971)"
       ],
-      "question": "Dogfood and check these six shipped changes on the live site: R35 fish no longer wash out to white; R158 watch mode; R164 fish behavior and tap label; R185 substrate type-then-color picker and clown puke; R186 real substrate brands; R199 3D backgrounds. Anything wrong?",
+      "question": "Dogfood and check these six shipped changes on the live site: R35 fish no longer wash out to white; R158 watch mode; R164 fish behavior and tap label; R185 substrate type-then-color picker and clown puke; R186 real substrate brands; R199 3D backgrounds. Anything wrong? Also R299: the plan-backed Haiku assistant (after it deploys: run npm run assistant:bridge, then open the printed link; steps in research/assistant/BRIDGE.md).",
       "recommendation": "Look at each on tanklook.com when convenient; tell me only what looks wrong. Silence means they are fine and the rows stay closed.",
       "reason": "Each is merged and live; only a human look at the visual result is left.",
       "tier": 1
     },
     "R299": {
       "stage": "queued",
-      "next": "nathan",
-      "action": "Dogfood: run npm run assistant:bridge, open https://tanklook.com/?assistant=1#bridge=<token> after the merge train deploys (research/assistant/BRIDGE.md)",
-      "state": "nathan-decision",
-      "blocker": null,
-      "verified": "2026-12-04T14:13:20Z",
+      "next": "system",
+      "action": "merge train deploys ready/ai1-assistant-b0d72971; then it is dogfooded under R296 (no separate row)",
+      "state": "dependency",
+      "blocker": "merge train",
+      "verified": "2026-12-04T15:08:19Z",
       "evidence": [
         "ready/ai1-assistant-b0d72971 (code 99ad1aa2, docs b0d72971)",
         "research/chatgpt/AI1-plan-haiku-writeup-2026-12-04.md",
         "PR#3 packet c28476fb"
       ],
-      "decision": "optional",
-      "question": "Try the plan-backed Haiku assistant on the live site; anything wrong or worth changing?",
-      "recommendation": "Dogfood it for a few real prompts; report only what looks wrong.",
-      "reason": "Built, 10 of 12 eval prompts pass, flag default off.",
-      "tier": 1
+      "note": "folded into R296 per Nathan one-dogfood-task rule 12-04"
     },
     "R300": {
       "stage": "implementing",
