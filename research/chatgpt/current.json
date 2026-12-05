@@ -918,6 +918,13 @@
       "state": "executing",
       "stage": "implementing",
       "verified": "2026-12-05T20:50:56Z"
+    },
+    "R311": {
+      "next": "claude",
+      "action": "RF1 relabel sourced-flag/estimated-cutoff predation lines; with R310",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:52:07Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
