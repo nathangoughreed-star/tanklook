@@ -853,11 +853,14 @@
       "note": "12-05: review fixes landed (9ad3b7d83). Not observed yet: a state update during a running train; CC1 dashboard view"
     },
     "R302": {
-      "next": "claude",
-      "action": "C34 writing research/sprint-2026-12-04/BACKLOG.md (ranked, owners, severities, acceptance tests) + challenge passes; then ChatGPT review + 4 owner decisions to Nathan",
-      "state": "executing",
+      "next": "nathan",
+      "action": "Backlog on main (research/sprint-2026-12-04/BACKLOG.md); Nathan: approve tiers as objectives + 4 owner decisions; ChatGPT review packet submitted",
+      "state": "nathan-decision",
       "stage": "verifying",
-      "verified": "2026-12-05T19:39:51Z"
+      "verified": "2026-12-05T19:50:53Z",
+      "evidence": [
+        "research/sprint-2026-12-04/BACKLOG.md"
+      ]
     }
   },
   "synced": "2026-12-04T18:04:33Z"
