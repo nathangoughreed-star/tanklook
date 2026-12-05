@@ -872,12 +872,13 @@
       "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R304": {
-      "next": "claude",
-      "action": "SG3 queued (ready/sg3-preview-2771e0-7ba3d035c, carries SG1 830a713ed); after live: on-screen check of Keep/Discard/Cancel, then R296",
-      "state": "executing",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-05T21:02:27Z"
+      "verified": "2026-12-05T23:34:19Z",
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R305": {
       "next": "claude",
