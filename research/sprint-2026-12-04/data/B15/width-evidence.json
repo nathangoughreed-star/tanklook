@@ -1,0 +1,8608 @@
+[
+ {
+  "id": "neon",
+  "name": "Neon tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.41,
+  "tlIn": 1.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 6.76,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.42
+  },
+  "passingCount": 86,
+  "sourcedWidthsIn": [
+   10.1,
+   11.8
+  ],
+  "sourcedWidthOverLen": 6.75,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "cardinal",
+  "name": "Cardinal tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.43,
+  "tlIn": 1.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 6.84,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.89
+  },
+  "passingCount": 76,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 6.66,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "ember",
+  "name": "Ember tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.48,
+  "tlIn": 0.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 8.91,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 5.65
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 13.03,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "dwarfpencil",
+  "name": "Dwarf pencilfish",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.39,
+  "tlIn": 1.4,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 5.86,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.71
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 8.56,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "greenneon",
+  "name": "Green neon tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.39,
+  "tlIn": 1.2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 6.83,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 4.33
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 9.99,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "merah",
+  "name": "Strawberry rasbora",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.38,
+  "tlIn": 0.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "2.5 gal",
+   "widthIn": 5.9,
+   "widthOverLen": 6.29,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "AquarCraft 3.5 Gallon Rimless Nano Betta Tank (3.0 gal inside, rated 3.5)",
+   "shape": "rect",
+   "widthIn": 4.7,
+   "widthOverLen": 5
+  },
+  "passingCount": 108,
+  "sourcedWidthsIn": [
+   13.2,
+   11.8
+  ],
+  "sourcedWidthOverLen": 12.49,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "exclamation",
+  "name": "Exclamation point rasbora",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.37,
+  "tlIn": 0.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "2.5 gal",
+   "widthIn": 5.9,
+   "widthOverLen": 7.95,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "AquarCraft 3.5 Gallon Rimless Nano Betta Tank (3.0 gal inside, rated 3.5)",
+   "shape": "rect",
+   "widthIn": 4.7,
+   "widthOverLen": 6.32
+  },
+  "passingCount": 108,
+  "sourcedWidthsIn": [
+   13.2,
+   11.8
+  ],
+  "sourcedWidthOverLen": 15.77,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "dwarfrasbora",
+  "name": "Dwarf spotted rasbora",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.38,
+  "tlIn": 1.2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "2.5 gal",
+   "widthIn": 5.9,
+   "widthOverLen": 5.03,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "AquarCraft 3.5 Gallon Rimless Nano Betta Tank (3.0 gal inside, rated 3.5)",
+   "shape": "rect",
+   "widthIn": 4.7,
+   "widthOverLen": 4
+  },
+  "passingCount": 108,
+  "sourcedWidthsIn": [
+   13.2,
+   11.8
+  ],
+  "sourcedWidthOverLen": 9.99,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "rummynose",
+  "name": "Rummy-nose tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.4,
+  "tlIn": 2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 6.48,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.6
+  },
+  "passingCount": 59,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 6.5,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "blackskirt",
+  "name": "Black skirt tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.66,
+  "tlIn": 2.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 4.4,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.86
+  },
+  "passingCount": 76,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 4.28,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "harlequin",
+  "name": "Harlequin rasbora",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.46,
+  "tlIn": 2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 6.16,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.6
+  },
+  "passingCount": 76,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 5.99,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "chili",
+  "name": "Chili rasbora",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.38,
+  "tlIn": 0.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "2.5 gal",
+   "widthIn": 5.9,
+   "widthOverLen": 6.57,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "AquarCraft 3.5 Gallon Rimless Nano Betta Tank (3.0 gal inside, rated 3.5)",
+   "shape": "rect",
+   "widthIn": 4.7,
+   "widthOverLen": 5.22
+  },
+  "passingCount": 108,
+  "sourcedWidthsIn": [
+   13.2,
+   11.8
+  ],
+  "sourcedWidthOverLen": 13.03,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "danio",
+  "name": "Zebra danio",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.34,
+  "tlIn": 2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 5.14,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.6
+  },
+  "passingCount": 86,
+  "sourcedWidthsIn": [
+   10.1,
+   11.8
+  ],
+  "sourcedWidthOverLen": 5.13,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "whitecloud",
+  "name": "White cloud mountain minnow",
+  "cat": "fw-fish",
+  "zone": "all",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.38,
+  "tlIn": 1.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 6.43,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.25
+  },
+  "passingCount": 86,
+  "sourcedWidthsIn": [
+   10.1,
+   11.8
+  ],
+  "sourcedWidthOverLen": 6.41,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "cpd",
+  "name": "Celestial pearl danio",
+  "cat": "fw-fish",
+  "zone": "all",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.34,
+  "tlIn": 1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 8.2,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 5.2
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 11.99,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "hatchet",
+  "name": "Marbled hatchetfish",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.7,
+  "tlIn": 1.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 8.1,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.25
+  },
+  "passingCount": 59,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 8.13,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "cherrybarb",
+  "name": "Cherry barb",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.52,
+  "tlIn": 2.2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 4.67,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.36
+  },
+  "passingCount": 86,
+  "sourcedWidthsIn": [
+   10.1,
+   11.8
+  ],
+  "sourcedWidthOverLen": 4.66,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "tigerbarb",
+  "name": "Tiger barb",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.79,
+  "tlIn": 2.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 4.63,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.86
+  },
+  "passingCount": 59,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 4.64,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "boesemani",
+  "name": "Boeseman's rainbowfish",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.56,
+  "tlIn": 4.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 3.01,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 2.85
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 2.78,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "guppy",
+  "name": "Guppy",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.57,
+  "tlIn": 1.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5 gal",
+   "widthIn": 7.7,
+   "widthOverLen": 5.13,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.42
+  },
+  "passingCount": 98,
+  "sourcedWidthsIn": [
+   7.7,
+   11.8
+  ],
+  "sourcedWidthOverLen": 5.15,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "endler",
+  "name": "Endler's livebearer",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.33,
+  "tlIn": 1.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 7.32,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 4.64
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 10.7,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "glasscatfish",
+  "name": "Glass catfish",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.37,
+  "tlIn": 3.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 5.71,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 2.44
+  },
+  "passingCount": 47,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.84,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "yoyoloach",
+  "name": "Yoyo loach",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.52,
+  "tlIn": 6.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 2.86,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 2.73
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 2.81,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "clownpleco",
+  "name": "Clown pleco",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.75,
+  "tlIn": 3.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 3.24,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 2.9
+  },
+  "passingCount": 54,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 3.25,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "saltpepper",
+  "name": "Salt and pepper corydoras",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.85,
+  "tlIn": 1.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 7.33,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Imagitarium Frameless Shallow 13.3",
+   "shape": "rect",
+   "widthIn": 11.3,
+   "widthOverLen": 6.83
+  },
+  "passingCount": 70,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 7.14,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "firemouth",
+  "name": "Firemouth cichlid",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.5,
+  "tlIn": 5.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 2.26,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 2.14
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 2.08,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "neonrainbow",
+  "name": "Neon dwarf rainbowfish",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.56,
+  "tlIn": 3.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 3.21,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.35
+  },
+  "passingCount": 76,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.12,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "falsejulii",
+  "name": "False julii corydoras",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.85,
+  "tlIn": 2.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 4.67,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Imagitarium Frameless Shallow 13.3",
+   "shape": "rect",
+   "widthIn": 11.3,
+   "widthOverLen": 4.35
+  },
+  "passingCount": 76,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 4.54,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "peacockgudgeon",
+  "name": "Peacock gudgeon",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.32,
+  "tlIn": 3.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 2.28,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.44
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.33,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "clownkilli",
+  "name": "Clown killifish",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.34,
+  "tlIn": 1.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 4.88,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.1
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 7.14,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "electricblueacara",
+  "name": "Electric blue acara",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.51,
+  "tlIn": 6.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 1.86,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 1.76
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 1.71,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "convict",
+  "name": "Convict cichlid",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.49,
+  "tlIn": 5.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 2.97,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 1.93
+  },
+  "passingCount": 45,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 2,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "glowlight",
+  "name": "Glowlight tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.41,
+  "tlIn": 1.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 6.42,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.71
+  },
+  "passingCount": 76,
+  "sourcedWidthsIn": [
+   15
+  ],
+  "sourcedWidthOverLen": 7.94,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "pleco",
+  "name": "Common pleco",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.72,
+  "tlIn": 15,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 1.21,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 1.15
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   18
+  ],
+  "sourcedWidthOverLen": 1.2,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "threespot",
+  "name": "Three-spot gourami",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.77,
+  "tlIn": 7.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 2.47,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 1.61
+  },
+  "passingCount": 45,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 1.67,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "platy",
+  "name": "Platy",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.63,
+  "tlIn": 1.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 6.43,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.25
+  },
+  "passingCount": 86,
+  "sourcedWidthsIn": [
+   10.1,
+   11.8
+  ],
+  "sourcedWidthOverLen": 6.41,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "molly",
+  "name": "Black molly",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.56,
+  "tlIn": 3.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 3.02,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.53
+  },
+  "passingCount": 86,
+  "sourcedWidthsIn": [
+   10.1,
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.02,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "swordtail",
+  "name": "Swordtail",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.29,
+  "tlIn": 4.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 4.05,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 2.8
+  },
+  "passingCount": 44,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 2.72,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "betta",
+  "name": "Betta",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.79,
+  "tlIn": 2.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5 gal",
+   "widthIn": 7.7,
+   "widthOverLen": 3,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2
+  },
+  "passingCount": 107,
+  "sourcedWidthsIn": [
+   7.7,
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.01,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "dwarfgourami",
+  "name": "Dwarf gourami",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.8,
+  "tlIn": 3.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 3.21,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.63
+  },
+  "passingCount": 86,
+  "sourcedWidthsIn": [
+   10.1
+  ],
+  "sourcedWidthOverLen": 3.21,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "honeygourami",
+  "name": "Honey gourami",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.67,
+  "tlIn": 2.4,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5 gal",
+   "widthIn": 7.7,
+   "widthOverLen": 3.25,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.17
+  },
+  "passingCount": 98,
+  "sourcedWidthsIn": [
+   7.7,
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.26,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "sparklinggourami",
+  "name": "Sparkling gourami",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.44,
+  "tlIn": 1.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 4.27,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.71
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 6.24,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "croakinggourami",
+  "name": "Croaking gourami",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.42,
+  "tlIn": 3.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 3.85,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.63
+  },
+  "passingCount": 76,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.75,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "gourami",
+  "name": "Pearl gourami",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.76,
+  "tlIn": 4.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 3.71,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 1.58
+  },
+  "passingCount": 47,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 2.5,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "gbr",
+  "name": "German blue ram",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.76,
+  "tlIn": 2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 6.16,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Imagitarium Frameless Shallow 13.3",
+   "shape": "rect",
+   "widthIn": 11.3,
+   "widthOverLen": 5.74
+  },
+  "passingCount": 70,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 5.99,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "bolivianram",
+  "name": "Bolivian ram",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.67,
+  "tlIn": 3.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 5,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 4.91
+  },
+  "passingCount": 35,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 5.05,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "kribensis",
+  "name": "Kribensis",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.48,
+  "tlIn": 4.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 4.05,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "FZONE 9 Gal Shallow Rimless Aquarium",
+   "shape": "rect",
+   "widthIn": 13.8,
+   "widthOverLen": 3.19
+  },
+  "passingCount": 56,
+  "sourcedWidthsIn": [
+   14.8
+  ],
+  "sourcedWidthOverLen": 3.42,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "cockatoo",
+  "name": "Cockatoo dwarf cichlid",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.71,
+  "tlIn": 3.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 3.62,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Imagitarium Frameless Shallow 13.3",
+   "shape": "rect",
+   "widthIn": 11.3,
+   "widthOverLen": 3.38
+  },
+  "passingCount": 70,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.53,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "yellowlab",
+  "name": "Yellow lab cichlid",
+  "cat": "fw-fish",
+  "zone": "all",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.51,
+  "tlIn": 3.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 4.45,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 1.9
+  },
+  "passingCount": 47,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 4.5,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "peacock",
+  "name": "Peacock cichlid",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.59,
+  "tlIn": 4.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 2.75,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 2.61
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 3.81,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "demasoni",
+  "name": "Demasoni cichlid",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.47,
+  "tlIn": 2.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 6.54,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 6.24
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 6.42,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "kadango",
+  "name": "Kadango (red-fin) cichlid",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.5,
+  "tlIn": 6.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 1.91,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 1.81
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 2.64,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "labeo",
+  "name": "Blue-nosed mbuna",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.54,
+  "tlIn": 4.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 2.71,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 2.57
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "auratus",
+  "name": "Golden mbuna",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.48,
+  "tlIn": 4.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 4.16,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 3.97
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 4.09,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "livingstonii",
+  "name": "Livingstone's cichlid",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.58,
+  "tlIn": 9.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 1.3,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 1.23
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "afra",
+  "name": "Dogtooth cichlid",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.47,
+  "tlIn": 3.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 3.25,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 3.08
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "syno",
+  "name": "Malawi synodontis",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.69,
+  "tlIn": 7.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 1.71,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 1.53
+  },
+  "passingCount": 55,
+  "sourcedWidthsIn": [
+   12,
+   11.8
+  ],
+  "sourcedWidthOverLen": 1.58,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "angel",
+  "name": "Angelfish",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 1.42,
+  "tlIn": 5.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 2.97,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Clear-For-Life 60 Gallon Rectangle UniQuarium Acrylic Aquarium B (53.1 gal inside, rated 60)",
+   "shape": "rect",
+   "widthIn": 14.5,
+   "widthOverLen": 2.46
+  },
+  "passingCount": 34,
+  "sourcedWidthsIn": [
+   15.7
+  ],
+  "sourcedWidthOverLen": 2.66,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "discus",
+  "name": "Discus",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 1.44,
+  "tlIn": 5.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 2.17,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 2.05
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   18
+  ],
+  "sourcedWidthOverLen": 3.05,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "clownknife",
+  "name": "Clown knifefish",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "knifefish (reverses)",
+  "aspect": 0.3,
+  "tlIn": 36,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "180 gal",
+   "widthIn": 23.2,
+   "widthOverLen": 0.64,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "300 gal",
+   "shape": "rect",
+   "widthIn": 22.8,
+   "widthOverLen": 0.63
+  },
+  "passingCount": 7,
+  "sourcedWidthsIn": [
+   24
+  ],
+  "sourcedWidthOverLen": 0.67,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "bambooshark",
+  "name": "Brownbanded bamboo shark",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "eel/elongate (bends)",
+  "aspect": 0.16,
+  "tlIn": 37.2,
+  "turnExempt": true,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "8 ft custom",
+   "widthIn": 28.8,
+   "widthOverLen": 0.77,
+   "passes": false
+  },
+  "narrowestPassing": null,
+  "passingCount": 0,
+  "sourcedWidthsIn": [
+   41
+  ],
+  "sourcedWidthOverLen": 1.1,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "bichir",
+  "name": "Senegal bichir",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "eel/elongate (bends)",
+  "aspect": 0.24,
+  "tlIn": 17.5,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "180 gal",
+   "widthIn": 23.2,
+   "widthOverLen": 1.33,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "6 ft custom",
+   "shape": "rect",
+   "widthIn": 22.8,
+   "widthOverLen": 1.3
+  },
+  "passingCount": 10,
+  "sourcedWidthsIn": [
+   23.8
+  ],
+  "sourcedWidthOverLen": 1.36,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "arowana",
+  "name": "Silver arowana",
+  "cat": "fw-fish",
+  "zone": "top",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.2,
+  "tlIn": 36.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "240 gal",
+   "widthIn": 23.1,
+   "widthOverLen": 0.63,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "300 gal",
+   "shape": "rect",
+   "widthIn": 22.8,
+   "widthOverLen": 0.62
+  },
+  "passingCount": 3,
+  "sourcedWidthsIn": [
+   23.1
+  ],
+  "sourcedWidthOverLen": 0.63,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "bicolorblenny",
+  "name": "Bicolor blenny",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.2,
+  "tlIn": 4.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 3.09,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 2.76
+  },
+  "passingCount": 55,
+  "sourcedWidthsIn": [
+   12
+  ],
+  "sourcedWidthOverLen": 2.9,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "elephantnose",
+  "name": "Elephantnose fish",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "knifefish (reverses)",
+  "aspect": 0.3,
+  "tlIn": 9.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 1.87,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 1.78
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 1.84,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "boxfish",
+  "name": "Yellow boxfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.7,
+  "tlIn": 17.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "125 gal",
+   "widthIn": 17.4,
+   "widthOverLen": 0.98,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "135 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 0.97
+  },
+  "passingCount": 12,
+  "sourcedWidthsIn": [
+   23.2
+  ],
+  "sourcedWidthOverLen": 1.31,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "bluedamsel",
+  "name": "Blue damselfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.45,
+  "tlIn": 3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 4.21,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.69
+  },
+  "passingCount": 60,
+  "sourcedWidthsIn": [
+   12
+  ],
+  "sourcedWidthOverLen": 3.96,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "dwarfchainloach",
+  "name": "Dwarf chain loach",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.21,
+  "tlIn": 2.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 5.06,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 4.53
+  },
+  "passingCount": 54,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 4.68,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "bleedingheart",
+  "name": "Bleeding heart tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.4,
+  "tlIn": 2.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 6.54,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 2.79
+  },
+  "passingCount": 47,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 4.41,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "blackneon",
+  "name": "Black neon tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.3,
+  "tlIn": 1.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 8.53,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.42
+  },
+  "passingCount": 59,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 7.89,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "agassizii",
+  "name": "Agassiz's dwarf cichlid",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.27,
+  "tlIn": 3.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 3.71,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Imagitarium Frameless Shallow 13.3",
+   "shape": "rect",
+   "widthIn": 11.3,
+   "widthOverLen": 3.46
+  },
+  "passingCount": 70,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.61,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "silverdollar",
+  "name": "Silver dollar",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.8,
+  "tlIn": 6.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "125 gal",
+   "widthIn": 17.4,
+   "widthOverLen": 2.76,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "135 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 2.73
+  },
+  "passingCount": 12,
+  "sourcedWidthsIn": [
+   15
+  ],
+  "sourcedWidthOverLen": 2.38,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "serpae",
+  "name": "Serpae tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.43,
+  "tlIn": 1.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 7.04,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.83
+  },
+  "passingCount": 59,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 6.52,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "scarletbadis",
+  "name": "Scarlet badis",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.3,
+  "tlIn": 0.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 9.32,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 5.91
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 13.62,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "bumblebeegoby",
+  "name": "Bumblebee goby",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.38,
+  "tlIn": 1.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 7.9,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Imagitarium Frameless Shallow 13.3",
+   "shape": "rect",
+   "widthIn": 11.3,
+   "widthOverLen": 7.36
+  },
+  "passingCount": 76,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 7.69,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "greenspotpuffer",
+  "name": "Green spotted puffer",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.36,
+  "tlIn": 6.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 1.85,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 1.75
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 1.85,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "paradisefish",
+  "name": "Paradise fish",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.43,
+  "tlIn": 3.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 4.05,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.63
+  },
+  "passingCount": 59,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.75,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "jackdempsey",
+  "name": "Jack Dempsey cichlid",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.48,
+  "tlIn": 9.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 1.87,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 1.78
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 1.84,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "frontosa",
+  "name": "Frontosa cichlid",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.53,
+  "tlIn": 13.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "210 gal",
+   "widthIn": 23.1,
+   "widthOverLen": 1.7,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "300 gal",
+   "shape": "rect",
+   "widthIn": 22.8,
+   "widthOverLen": 1.68
+  },
+  "passingCount": 5,
+  "sourcedWidthsIn": [
+   23.8
+  ],
+  "sourcedWidthOverLen": 1.75,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "denison",
+  "name": "Denison barb",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.4,
+  "tlIn": 5.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 2.27,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 2.15
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 3.14,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "congotetra",
+  "name": "Congo tetra",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.44,
+  "tlIn": 3.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 3.69,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 3.5
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 3.41,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "oscar",
+  "name": "Oscar",
+  "cat": "fw-fish",
+  "zone": "all",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.58,
+  "tlIn": 11.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "180 gal",
+   "widthIn": 23.2,
+   "widthOverLen": 1.97,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "6 ft custom",
+   "shape": "rect",
+   "widthIn": 22.8,
+   "widthOverLen": 1.93
+  },
+  "passingCount": 12,
+  "sourcedWidthsIn": [
+   23.6
+  ],
+  "sourcedWidthOverLen": 2,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "goldfish",
+  "name": "Fancy goldfish",
+  "cat": "fw-fish",
+  "zone": "all",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.76,
+  "tlIn": 8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 1.6,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 0.94
+  },
+  "passingCount": 57,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 1.6,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "comet",
+  "name": "Comet goldfish",
+  "cat": "fw-fish",
+  "zone": "all",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.55,
+  "tlIn": 9.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 1.78,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 16 Gallon 6mm",
+   "shape": "rect",
+   "widthIn": 9.4,
+   "widthOverLen": 0.96
+  },
+  "passingCount": 46,
+  "sourcedWidthsIn": [
+   17.5
+  ],
+  "sourcedWidthOverLen": 1.78,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "bronzecory",
+  "name": "Bronze corydoras",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.85,
+  "tlIn": 2.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 4.98,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 4.46
+  },
+  "passingCount": 54,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 5,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "pepperedcory",
+  "name": "Peppered corydoras",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.85,
+  "tlIn": 2.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 4.4,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 2.71
+  },
+  "passingCount": 73,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 4.28,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "pandacory",
+  "name": "Panda corydoras",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.85,
+  "tlIn": 1.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 6.7,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 16 Gallon 6mm",
+   "shape": "rect",
+   "widthIn": 9.4,
+   "widthOverLen": 5.22
+  },
+  "passingCount": 69,
+  "sourcedWidthsIn": [
+   12.1
+  ],
+  "sourcedWidthOverLen": 6.68,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "pygmycory",
+  "name": "Pygmy corydoras",
+  "cat": "fw-fish",
+  "zone": "all",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.65,
+  "tlIn": 1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 10.28,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 5.2
+  },
+  "passingCount": 86,
+  "sourcedWidthsIn": [
+   10.1
+  ],
+  "sourcedWidthOverLen": 10.26,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "sterbai",
+  "name": "Sterba's corydoras",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.78,
+  "tlIn": 2.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 4.74,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Imagitarium Frameless Shallow 13.3",
+   "shape": "rect",
+   "widthIn": 11.3,
+   "widthOverLen": 4.42
+  },
+  "passingCount": 76,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 4.61,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "bristlenose",
+  "name": "Bristlenose pleco",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.81,
+  "tlIn": 4.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 2.46,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Imagitarium Frameless Shallow 13.3",
+   "shape": "rect",
+   "widthIn": 11.3,
+   "widthOverLen": 2.3
+  },
+  "passingCount": 70,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 2.4,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "oto",
+  "name": "Otocinclus",
+  "cat": "fw-fish",
+  "zone": "all",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.46,
+  "tlIn": 1.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 6.21,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.94
+  },
+  "passingCount": 91,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "kuhli",
+  "name": "Kuhli loach",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "eel/elongate (bends)",
+  "aspect": 0.12,
+  "tlIn": 3.9,
+  "turnExempt": true,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 3.08,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Imagitarium Frameless Shallow 13.3",
+   "shape": "rect",
+   "widthIn": 11.3,
+   "widthOverLen": 2.87
+  },
+  "passingCount": 70,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 3,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "clownloach",
+  "name": "Clown loach",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.65,
+  "tlIn": 9.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "125 gal",
+   "widthIn": 17.4,
+   "widthOverLen": 1.92,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "135 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 1.9
+  },
+  "passingCount": 17,
+  "sourcedWidthsIn": [
+   23.6
+  ],
+  "sourcedWidthOverLen": 2.61,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "sae",
+  "name": "Siamese algae eater",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.48,
+  "tlIn": 5.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 2.16,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 1.93
+  },
+  "passingCount": 54,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 2.17,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "balashark",
+  "name": "Bala shark",
+  "cat": "fw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.54,
+  "tlIn": 13,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "240 gal",
+   "widthIn": 23.1,
+   "widthOverLen": 1.78,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "300 gal",
+   "shape": "rect",
+   "widthIn": 22.8,
+   "widthOverLen": 1.75
+  },
+  "passingCount": 3,
+  "sourcedWidthsIn": [
+   23.6
+  ],
+  "sourcedWidthOverLen": 1.82,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "rainbowshark",
+  "name": "Rainbow shark",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.46,
+  "tlIn": 5.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 3.05,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 2.91
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 3,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "redtailshark",
+  "name": "Red-tail shark",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.62,
+  "tlIn": 5.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 3.05,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 2.91
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 3,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "hillstream",
+  "name": "Reticulated hillstream loach",
+  "cat": "fw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.49,
+  "tlIn": 2.4,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 5.4,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 4.83
+  },
+  "passingCount": 55,
+  "sourcedWidthsIn": [
+   11.8
+  ],
+  "sourcedWidthOverLen": 5,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "peapuffer",
+  "name": "Pea puffer",
+  "cat": "fw-fish",
+  "zone": "all",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.43,
+  "tlIn": 1.2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "2.5 gal",
+   "widthIn": 5.9,
+   "widthOverLen": 5.03,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "AquarCraft 3.5 Gallon Rimless Nano Betta Tank (3.0 gal inside, rated 3.5)",
+   "shape": "rect",
+   "widthIn": 4.7,
+   "widthOverLen": 4
+  },
+  "passingCount": 115,
+  "sourcedWidthsIn": [
+   8
+  ],
+  "sourcedWidthOverLen": 6.77,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "cherryshrimp",
+  "name": "Cherry shrimp",
+  "cat": "fw-invert",
+  "zone": "all",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.4,
+  "tlIn": 1.2,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "5 gal",
+   "widthIn": 7.7,
+   "widthOverLen": 6.5,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 4.33
+  },
+  "passingCount": 111,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "amano",
+  "name": "Amano shrimp",
+  "cat": "fw-invert",
+  "zone": "all",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.4,
+  "tlIn": 2,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 5.04,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 3.73
+  },
+  "passingCount": 83,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "cpo",
+  "name": "Orange dwarf crayfish (CPO)",
+  "cat": "fw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.4,
+  "tlIn": 2,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 5.14,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 3.8
+  },
+  "passingCount": 87,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "cajundwarf",
+  "name": "Cajun dwarf crayfish",
+  "cat": "fw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.4,
+  "tlIn": 1.6,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "5 gal",
+   "widthIn": 7.7,
+   "widthOverLen": 4.88,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 3.25
+  },
+  "passingCount": 112,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "rswcrayfish",
+  "name": "Red swamp crayfish",
+  "cat": "fw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.4,
+  "tlIn": 4.7,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "20 gal high",
+   "widthIn": 12.1,
+   "widthOverLen": 2.57,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 20 gal Extra-High",
+   "shape": "rect",
+   "widthIn": 9.4,
+   "widthOverLen": 1.98
+  },
+  "passingCount": 70,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "redclaw",
+  "name": "Redclaw crayfish",
+  "cat": "fw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.4,
+  "tlIn": 7.9,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "50 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 2.23,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 1.54
+  },
+  "passingCount": 39,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "thaicrab",
+  "name": "Thai micro crab",
+  "cat": "fw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.5,
+  "tlIn": 0.5,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "5 gal",
+   "widthIn": 7.7,
+   "widthOverLen": 16.25,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 10.83
+  },
+  "passingCount": 112,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "asellus",
+  "name": "Aquatic isopod (water slater)",
+  "cat": "fw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.34,
+  "tlIn": 0.5,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "2.5 gal",
+   "widthIn": 5.9,
+   "widthOverLen": 12.58,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "AquarCraft 3.5 Gallon Rimless Nano Betta Tank (3.0 gal inside, rated 3.5)",
+   "shape": "rect",
+   "widthIn": 4.7,
+   "widthOverLen": 10
+  },
+  "passingCount": 126,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "nerite",
+  "name": "Nerite snail (zebra)",
+  "cat": "fw-invert",
+  "zone": "all",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.62,
+  "tlIn": 1.3,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "2.5 gal",
+   "widthIn": 5.9,
+   "widthOverLen": 4.72,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "AquarCraft 3.5 Gallon Rimless Nano Betta Tank (3.0 gal inside, rated 3.5)",
+   "shape": "rect",
+   "widthIn": 4.7,
+   "widthOverLen": 3.75
+  },
+  "passingCount": 126,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "mystery",
+  "name": "Mystery snail",
+  "cat": "fw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.92,
+  "tlIn": 2,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "5 gal",
+   "widthIn": 7.7,
+   "widthOverLen": 3.82,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.55
+  },
+  "passingCount": 112,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "ramshorn",
+  "name": "Ramshorn snail",
+  "cat": "fw-invert",
+  "zone": "all",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.86,
+  "tlIn": 1,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "2.5 gal",
+   "widthIn": 5.9,
+   "widthOverLen": 6.04,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "AquarCraft 3.5 Gallon Rimless Nano Betta Tank (3.0 gal inside, rated 3.5)",
+   "shape": "rect",
+   "widthIn": 4.7,
+   "widthOverLen": 4.8
+  },
+  "passingCount": 130,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "trumpet",
+  "name": "Malaysian trumpet snail",
+  "cat": "fw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.5,
+  "tlIn": 0.7,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "5 gal",
+   "widthIn": 7.7,
+   "widthOverLen": 10.26,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 6.84
+  },
+  "passingCount": 111,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "ocellaris",
+  "name": "Ocellaris clownfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.51,
+  "tlIn": 3.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 3.08,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.3
+  },
+  "passingCount": 74,
+  "sourcedWidthsIn": [
+   12.1
+  ],
+  "sourcedWidthOverLen": 3.07,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "royalgramma",
+  "name": "Royal gramma",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.55,
+  "tlIn": 3.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 5.56,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 3.85
+  },
+  "passingCount": 39,
+  "sourcedWidthsIn": [
+   17.5
+  ],
+  "sourcedWidthOverLen": 5.56,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "yellowtang",
+  "name": "Yellow tang",
+  "cat": "sw-fish",
+  "zone": "all",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.87,
+  "tlIn": 7.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 1.63,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 1.54
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   17.9
+  ],
+  "sourcedWidthOverLen": 2.27,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "bluetang",
+  "name": "Blue tang",
+  "cat": "sw-fish",
+  "zone": "all",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.69,
+  "tlIn": 12.2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "125 gal",
+   "widthIn": 17.4,
+   "widthOverLen": 1.42,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "135 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 1.41
+  },
+  "passingCount": 12,
+  "sourcedWidthsIn": [
+   23.2
+  ],
+  "sourcedWidthOverLen": 1.9,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "firefish",
+  "name": "Firefish goby",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.82,
+  "tlIn": 3.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 3.6,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.44
+  },
+  "passingCount": 59,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 3.61,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "banggai",
+  "name": "Banggai cardinalfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 1.02,
+  "tlIn": 3.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 3.21,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.63
+  },
+  "passingCount": 86,
+  "sourcedWidthsIn": [
+   10.1
+  ],
+  "sourcedWidthOverLen": 3.21,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "sixline",
+  "name": "Six-line wrasse",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.37,
+  "tlIn": 3.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 4.45,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 1.9
+  },
+  "passingCount": 47,
+  "sourcedWidthsIn": [
+   17.5
+  ],
+  "sourcedWidthOverLen": 4.45,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "koletang",
+  "name": "Kole tang",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.69,
+  "tlIn": 7.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 1.76,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 1.66
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   18
+  ],
+  "sourcedWidthOverLen": 2.47,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "foxface",
+  "name": "Foxface rabbitfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.64,
+  "tlIn": 9.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 1.3,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 1.23
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   17.9
+  ],
+  "sourcedWidthOverLen": 1.82,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "flameangel",
+  "name": "Flame angelfish",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.7,
+  "tlIn": 5.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 3.05,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 2.91
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   18
+  ],
+  "sourcedWidthOverLen": 3.05,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "lawnmowerblenny",
+  "name": "Lawnmower blenny",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.39,
+  "tlIn": 5.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 2.97,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 2.05
+  },
+  "passingCount": 39,
+  "sourcedWidthsIn": [
+   17.5
+  ],
+  "sourcedWidthOverLen": 2.96,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "orchiddottyback",
+  "name": "Orchid dottyback",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.37,
+  "tlIn": 3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 4.26,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 3.82
+  },
+  "passingCount": 55,
+  "sourcedWidthsIn": [
+   12
+  ],
+  "sourcedWidthOverLen": 4.01,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "domino",
+  "name": "Domino damselfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.72,
+  "tlIn": 5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 3.53,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 1.51
+  },
+  "passingCount": 47,
+  "sourcedWidthsIn": [
+   17.5
+  ],
+  "sourcedWidthOverLen": 3.53,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "flamehawk",
+  "name": "Flame hawkfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.52,
+  "tlIn": 3.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 4.84,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 2.07
+  },
+  "passingCount": 47,
+  "sourcedWidthsIn": [
+   17.5
+  ],
+  "sourcedWidthOverLen": 4.83,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "copperband",
+  "name": "Copperband butterflyfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.66,
+  "tlIn": 7.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "55 gal",
+   "widthIn": 12.8,
+   "widthOverLen": 1.65,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 1.56
+  },
+  "passingCount": 31,
+  "sourcedWidthsIn": [
+   17.9
+  ],
+  "sourcedWidthOverLen": 2.31,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "snowflakemoray",
+  "name": "Snowflake moray eel",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "eel/elongate (bends)",
+  "aspect": 0.16,
+  "tlIn": 34.5,
+  "turnExempt": true,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 0.52,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 0.5
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   18
+  ],
+  "sourcedWidthOverLen": 0.52,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "nasotang",
+  "name": "Naso tang",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.4,
+  "tlIn": 18.1,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "180 gal",
+   "widthIn": 23.2,
+   "widthOverLen": 1.28,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "6 ft custom",
+   "shape": "rect",
+   "widthIn": 22.8,
+   "widthOverLen": 1.25
+  },
+  "passingCount": 9,
+  "sourcedWidthsIn": [
+   24
+  ],
+  "sourcedWidthOverLen": 1.32,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": false,
+    "w10s": true,
+    "w15": false
+   }
+  }
+ },
+ {
+  "id": "powderbluetang",
+  "name": "Powder blue tang",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.59,
+  "tlIn": 8.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "180 gal",
+   "widthIn": 23.2,
+   "widthOverLen": 2.61,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "6 ft custom",
+   "shape": "rect",
+   "widthIn": 22.8,
+   "widthOverLen": 2.56
+  },
+  "passingCount": 9,
+  "sourcedWidthsIn": [
+   24
+  ],
+  "sourcedWidthOverLen": 2.7,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "pajamacardinal",
+  "name": "Pajama cardinalfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.79,
+  "tlIn": 3.3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 3.81,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.53
+  },
+  "passingCount": 60,
+  "sourcedWidthsIn": [
+   12
+  ],
+  "sourcedWidthOverLen": 3.59,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "yellowtailblue",
+  "name": "Yellowtail blue damselfish",
+  "cat": "sw-fish",
+  "zone": "middle",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.64,
+  "tlIn": 3,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 4.26,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.71
+  },
+  "passingCount": 60,
+  "sourcedWidthsIn": [
+   12
+  ],
+  "sourcedWidthOverLen": 4.01,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "tailspotblenny",
+  "name": "Tailspot blenny",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.36,
+  "tlIn": 2.6,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 3.95,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 2.92
+  },
+  "passingCount": 80,
+  "sourcedWidthsIn": [
+   10.1
+  ],
+  "sourcedWidthOverLen": 3.95,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "chromis",
+  "name": "Blue-green chromis",
+  "cat": "sw-fish",
+  "zone": "top",
+  "bodyPlan": "fusiform cruiser",
+  "aspect": 0.5,
+  "tlIn": 3.9,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 4.45,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 1.9
+  },
+  "passingCount": 47,
+  "sourcedWidthsIn": [
+   17.5
+  ],
+  "sourcedWidthOverLen": 4.45,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "coralbeauty",
+  "name": "Coral beauty angelfish",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "deep-bodied",
+  "aspect": 0.66,
+  "tlIn": 4.5,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "60 gal breeder",
+   "widthIn": 18,
+   "widthOverLen": 3.98,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 110 gal",
+   "shape": "rect",
+   "widthIn": 17.2,
+   "widthOverLen": 3.8
+  },
+  "passingCount": 26,
+  "sourcedWidthsIn": [
+   18
+  ],
+  "sourcedWidthOverLen": 3.98,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "watchman",
+  "name": "Yellow watchman goby",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.46,
+  "tlIn": 4.7,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "20 gal long",
+   "widthIn": 12.8,
+   "widthOverLen": 2.7,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "shape": "rect",
+   "widthIn": 11.4,
+   "widthOverLen": 2.42
+  },
+  "passingCount": 54,
+  "sourcedWidthsIn": [
+   12.8
+  ],
+  "sourcedWidthOverLen": 2.71,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "mandarin",
+  "name": "Mandarin dragonet",
+  "cat": "sw-fish",
+  "zone": "bottom",
+  "bodyPlan": "bottom/flat",
+  "aspect": 0.76,
+  "tlIn": 2.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 6.36,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
+   "shape": "rect",
+   "widthIn": 12.1,
+   "widthOverLen": 4.4
+  },
+  "passingCount": 39,
+  "sourcedWidthsIn": [
+   17.5
+  ],
+  "sourcedWidthOverLen": 6.35,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "cleanershrimp",
+  "name": "Skunk cleaner shrimp",
+  "cat": "sw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.4,
+  "tlIn": 2.4,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "20 gal high",
+   "widthIn": 12.1,
+   "widthOverLen": 5.13,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 20 gal Extra-High",
+   "shape": "rect",
+   "widthIn": 9.4,
+   "widthOverLen": 3.97
+  },
+  "passingCount": 70,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "turbo",
+  "name": "Mexican turbo snail",
+  "cat": "sw-invert",
+  "zone": "all",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.92,
+  "tlIn": 2.8,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 3.67,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 2.71
+  },
+  "passingCount": 83,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "bta",
+  "name": "Bubble-tip anemone",
+  "cat": "sw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.5,
+  "tlIn": 5.9,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 2.97,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Marineland Standard Rectangular 40 gal",
+   "shape": "rect",
+   "widthIn": 12.6,
+   "widthOverLen": 2.13
+  },
+  "passingCount": 38,
+  "sourcedWidthsIn": [
+   18
+  ],
+  "sourcedWidthOverLen": 3.05,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "hermit",
+  "name": "Blue-leg hermit crab",
+  "cat": "sw-invert",
+  "zone": "bottom",
+  "bodyPlan": "invertebrate",
+  "aspect": 0.7,
+  "tlIn": 1,
+  "turnExempt": false,
+  "floorApplies": false,
+  "smallestTank": {
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 10.28,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
+   "shape": "rect",
+   "widthIn": 7.5,
+   "widthOverLen": 7.6
+  },
+  "passingCount": 83,
+  "sourcedWidthsIn": [],
+  "sourcedWidthOverLen": null,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "firetoad",
+  "name": "Fire-bellied toad",
+  "cat": "amphibian",
+  "zone": "bottom",
+  "bodyPlan": "amphibian",
+  "aspect": 0.5,
+  "tlIn": 2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "8 ft custom",
+   "widthIn": 28.8,
+   "widthOverLen": 14.35,
+   "passes": false
+  },
+  "narrowestPassing": null,
+  "passingCount": 0,
+  "sourcedWidthsIn": [
+   12
+  ],
+  "sourcedWidthOverLen": 5.98,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "firenewt",
+  "name": "Chinese fire-bellied newt",
+  "cat": "amphibian",
+  "zone": "all",
+  "bodyPlan": "amphibian",
+  "aspect": 0.2,
+  "tlIn": 4,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "15 gal",
+   "widthIn": 12.1,
+   "widthOverLen": 3.02,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 1.27
+  },
+  "passingCount": 13,
+  "sourcedWidthsIn": [
+   12.1
+  ],
+  "sourcedWidthOverLen": 3.01,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": false,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "adf",
+  "name": "African dwarf frog",
+  "cat": "amphibian",
+  "zone": "bottom",
+  "bodyPlan": "amphibian",
+  "aspect": 0.44,
+  "tlIn": 2.2,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5 gal",
+   "widthIn": 7.7,
+   "widthOverLen": 3.55,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 2.36
+  },
+  "passingCount": 53,
+  "sourcedWidthsIn": [
+   7.7
+  ],
+  "sourcedWidthOverLen": 3.56,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ },
+ {
+  "id": "axolotl",
+  "name": "Axolotl",
+  "cat": "amphibian",
+  "zone": "bottom",
+  "bodyPlan": "axolotl",
+  "aspect": 0.26,
+  "tlIn": 11.8,
+  "turnExempt": false,
+  "floorApplies": true,
+  "smallestTank": {
+   "name": "5.5 gal",
+   "widthIn": 8.1,
+   "widthOverLen": 0.68,
+   "passes": true
+  },
+  "narrowestPassing": {
+   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "shape": "rect",
+   "widthIn": 5.1,
+   "widthOverLen": 0.43
+  },
+  "passingCount": 89,
+  "sourcedWidthsIn": [
+   17.7
+  ],
+  "sourcedWidthOverLen": 1.5,
+  "shapes": {
+   "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   },
+   "long shallow 60x6 in, 12 in tall (Decision 3)": {
+    "gate": true,
+    "w10": false,
+    "w10s": false,
+    "w15": false
+   },
+   "long 48x12x12 in": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "30x12x12 in (Decision 3)": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": false
+   },
+   "18 in cube": {
+    "gate": true,
+    "w10": true,
+    "w10s": true,
+    "w15": true
+   }
+  }
+ }
+]
