@@ -885,11 +885,11 @@
       "verified": "2026-12-05T20:32:24Z"
     },
     "R307": {
-      "next": "claude",
-      "action": "RF1: B-21 source compat flags (no UI/rule change)",
-      "state": "executing",
+      "next": "nathan",
+      "action": "RF1 queued (ready/rf1-rule-sources-da8a73-3176784e1): flag judgment rows 88->41; 10 source contradictions unfixed; Nathan: (a) fix the 10 contradicted temper values via the RM1 matrix, (b) relabel sourced-flag + estimated-threshold predation lines",
+      "state": "nathan-decision",
       "stage": "implementing",
-      "verified": "2026-12-05T20:19:11Z"
+      "verified": "2026-12-05T20:39:26Z"
     },
     "R306": {
       "next": "nathan",
