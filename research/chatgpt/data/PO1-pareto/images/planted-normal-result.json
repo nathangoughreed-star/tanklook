@@ -1,0 +1,70 @@
+{
+ "scene": "src/examples/planted.json",
+ "queries": [
+  "?x=1",
+  "?po1=unicache",
+  "?po1=grain8",
+  "?fx=-shadows"
+ ],
+ "comparedTo": "A1",
+ "results": [
+  {
+   "vs": "A2",
+   "differing": 6,
+   "over8": 0,
+   "maxDelta": 1,
+   "total": 790772
+  },
+  {
+   "vs": "B1",
+   "differing": 6,
+   "over8": 0,
+   "maxDelta": 1,
+   "total": 790772
+  },
+  {
+   "vs": "B2",
+   "differing": 61103,
+   "over8": 9817,
+   "maxDelta": 187,
+   "total": 790772
+  },
+  {
+   "vs": "B3",
+   "differing": 119278,
+   "over8": 55908,
+   "maxDelta": 74,
+   "total": 790772
+  }
+ ],
+ "stats": [
+  {
+   "tris": 3483797,
+   "calls": 826,
+   "uni": null
+  },
+  {
+   "tris": 3483797,
+   "calls": 826,
+   "uni": null
+  },
+  {
+   "tris": 3483797,
+   "calls": 826,
+   "uni": {
+    "calls": 171952,
+    "skipped": 171795
+   }
+  },
+  {
+   "tris": 2837501,
+   "calls": 826,
+   "uni": null
+  },
+  {
+   "tris": 3483797,
+   "calls": 826,
+   "uni": null
+  }
+ ]
+}
