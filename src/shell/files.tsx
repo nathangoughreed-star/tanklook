@@ -53,7 +53,18 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
     void ask({ title: 'Unlock this locked item to continue', text: `Locked because it came with your bundle: the ${names}. Unlock it to change it; undo puts the change back, and you can lock it again with "Use this one for sure".`,
       actions: [{ label: 'Cancel', value: 'no' }, { label: 'Unlock', value: 'yes', primary: true }] }).then(v => go(v === 'yes'));
   };
+  /** SG3 (R304, D5): a growth Time preview is open, so what is on screen is a what-if. Save, Share and Download first ask Keep / Discard; Cancel stays in the preview and does nothing. true = go ahead (the preview is closed). */
+  const settlePreview = async (verb: string): Promise<boolean> => {
+    if (!store.preview) return true;
+    const v = await ask({ title: 'Keep the grown tank?', text: `The Plants panel is showing a growth preview, not your design yet. Keep makes the grown tank your design and ${verb} it. Discard ${verb}s the tank as it was before the preview. Cancel stays in the preview and ${verb}s nothing.`,
+      actions: [{ label: 'Cancel', value: 'cancel' }, { label: 'Discard', value: 'discard' }, { label: 'Keep', value: 'keep', primary: true }] });
+    if (v !== 'keep' && v !== 'discard') return false;
+    const p = store.preview;   // (the answer may have come after the preview ended: nothing left to close)
+    if (p) { if (v === 'keep') p.keep(); else p.discard(); }
+    return true;
+  };
   const doSave = async (): Promise<boolean> => {
+    if (!await settlePreview('saves')) return false;
     const g = store.scene, plan = P7.planSave(g);
     if (plan.kind === 'replace' && await ask({ title: 'Replace the saved tank?', text: P7.replaceQuestion(g.name, plan.existing!.saved), actions: [{ label: 'Cancel', value: 'no' }, { label: 'Replace', value: 'yes', primary: true, danger: true }] }) !== 'yes') return false;
     let t = ''; try { t = thumb(); } catch { /* no picture: still save the tank */ }
@@ -80,6 +91,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
     try { await navigator.clipboard.writeText(t); return true; } catch { return false; }
   };
   const share = async () => {
+    if (!await settlePreview('shares')) return;
     const made = shareUrl(store.scene, P7.shareBase(location.protocol, location.href)), copied = copy(made);
     let url: string; try { url = await made; } catch { say(P7.SHARE_UNSUPPORTED, true); return; }
     if (!await copied) { prompt('Copy this link:', url); return; }
@@ -93,7 +105,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
       else if (a === 'open') set({ dlg: 'open' });
       else if (a === 'saveas') set({ dlg: 'saveas' });
       else if (a === 'share') void share();
-      else download(store.scene);
+      else void settlePreview('downloads').then(go => { if (go) download(store.scene); });
     },
     openStart: () => set({ dlg: 'start' }),
     openKits: back => set({ dlg: 'kits', kitsBack: back ?? 'start' }),
@@ -150,12 +162,13 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
       P7.setLibId(null); say(P7.sharedMessage(parsed.scene.name, parsed.warnings), parsed.warnings.length > 0); replaced(); landing.untouched = true; setResult({ kind: 'shared', list: [], i: 0 });   // FD: a share link lands full-width with the result card
     },
     async saveAs(typed, how) {
+      if (!await settlePreview(how === 'browser' ? 'saves' : how === 'file' ? 'downloads' : 'shares')) return;   // before the rename (a design edit would end the preview as a Keep)
       const v = saveAsView(typed, store.scene);
       if (v.rename) { store.update(s => { s.name = v.rename!; }); if (how === 'browser') P7.setLibId(null); } // a new name is a new entry
       set({ dlg: null });
       if (how === 'browser') await doSave(); else if (how === 'file') download(store.scene); else await share();
     },
-    downloadTank(i) { const one = P7.singleTank(store.scene, i); if (!one) return; download(one.scene); say(one.message); },
+    async downloadTank(i) { if (!await settlePreview('downloads')) return; const one = P7.singleTank(store.scene, i); if (!one) return; download(one.scene); say(one.message); },
   };
   return f;
 }

@@ -438,6 +438,7 @@ function parseItems(raw: unknown[], T: Tank, warn: (m: string) => void, g: Groun
     if (isObj(o) && o.kind === 'equip' && typeof o.variant === 'string') o = { ...o, kind: 'stone', variant: 'river', size: Math.min(fin(o.size, 100), 120) };
     const v = isObj(o) && typeof o.variant === 'string' && Object.hasOwn(LIBRARY, o.variant) ? LIBRARY[o.variant] : null;
     if (!isObj(o) || !v) { bad++; continue; }
+    if (o.brood != null) continue;   // SG3 (D5): a growth-preview daughter (written by a save from before the fix) is a what-if, never a plant of the design
     const id = typeof o.id === 'number' && Number.isInteger(o.id) && o.id > 0 && o.id <= ID_MAX && !seen.has(o.id) ? o.id : takeId();
     seen.add(id);
     const it: Item = {

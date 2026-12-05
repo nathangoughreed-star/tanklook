@@ -96,8 +96,8 @@ export function PlantsSection({ store, getViewer }: { store: Store; getViewer: (
         <div class="hint" role="status">{gv.hint}</div>
         {gv.ask ? (
           <div class="growask card" role="group" aria-label="Keep this growth?">
-            <div>Keep these plants at this growth?</div>
-            <div class="btns"><button type="button" class="btn sm" onClick={() => g.keep()}>Keep</button><button type="button" class="btn sm" onClick={() => g.undo()}>Undo</button></div>
+            <div>Keep these plants at this growth? Leaving this panel, Save and Share ask first; an unanswered preview is never saved.</div>
+            <div class="btns"><button type="button" class="btn sm" onClick={() => g.keep()}>Keep</button><button type="button" class="btn sm" onClick={() => g.discard()}>Discard</button></div>
           </div>
         ) : null}
       </Group>

@@ -119,6 +119,8 @@ export class Store {
   /** Per view: does the panel's editing apply to that tank (the "Edit" box on each view's tab). UI state, not saved. */
   editOn: boolean[] = [true, false];
   private undoStack: string[] = [];
+  /** SG3 (R304, D6): how many entries have ever been shifted out of the front of undoStack at the history cap. A mark is `undoBase + length`, a sequence number that stays true when the cap drops the oldest step. */
+  private undoBase = 0;
   private redoStack: string[] = [];
   private lastKey: string | null = null;
   private lastTime = 0;
@@ -127,6 +129,8 @@ export class Store {
   lastCam = 0;
   /** What the last 'load' was: a new scene (open, new, a start) or undo / redo stepping through history. */
   loadedBy: 'replace' | 'history' = 'replace';
+  /** SG3 (R304, D5): the growth Time preview, while one is open (the shell's createGrowth sets it, clears it when the preview ends). `base` is the design as it was before the preview: it is what the autosave writes while the preview is open, so a reload or a closed tab comes back to the committed design and a preview daughter or a half-grown plant is never serialized. `keep` / `discard` close the preview (Save and Share ask which first); Undo and replace discard it. */
+  preview: { base: string; keep(): void; discard(): void; label: string } | null = null;
   /** Project revision (DX0): bumped by every design change (update of kind 'scene' / 'load', replace, undo, redo); never rewound by undo, so a proposal made against an earlier rev can never match again. Camera moves and selection do not count. A proposal is session state: it is not saved. */
   rev = 0;
 
@@ -379,7 +383,7 @@ export class Store {
 
   private pushUndo() {
     this.undoStack.push(JSON.stringify(this.scene));
-    if (this.undoStack.length > MAX_HISTORY) { this.undoStack.shift(); this.loadDepth = Math.max(0, this.loadDepth - 1); }
+    if (this.undoStack.length > MAX_HISTORY) { this.undoStack.shift(); this.undoBase++; this.loadDepth = Math.max(0, this.loadDepth - 1); }
     this.redoStack = [];
   }
   /** Undo depth right after the last whole-scene replace (open, new, shared link): history at or below it is another tank, not an edit. */
@@ -392,23 +396,33 @@ export class Store {
   }
   get canUndo() { return this.undoStack.length > 0; }
   get canRedo() { return this.redoStack.length > 0; }
-  undo() { if (this.frozen) { this.onBlocked?.(); return; } this.step(this.undoStack, this.redoStack); }
+  undo() { if (this.frozen) { this.onBlocked?.(); return; } if (this.preview) { this.preview.discard(); return; } this.step(this.undoStack, this.redoStack); }
   redo() { if (this.frozen) { this.onBlocked?.(); return; } this.step(this.redoStack, this.undoStack); }
   /** The undo depth now, for squash / rollback: a preview (the growth Time slider) that is kept or undone as a whole. */
-  get mark() { return this.undoStack.length; }
-  /** Every step since `mark` becomes one undo step (the preview kept). */
-  squash(mark: number) { if (this.undoStack.length > mark + 1) this.undoStack.length = mark + 1; this.seal(); }
-  /** Back to the scene at `mark`, the steps since dropped from history (the preview undone). */
-  rollback(mark: number) {
-    if (this.undoStack.length <= mark) return;
-    const snap = this.undoStack[mark]; this.undoStack.length = mark;
-    this.restore(snap);
+  get mark() { return this.undoBase + this.undoStack.length; }
+  /** Every step since `mark` becomes one undo step (the preview kept). A mark that the history cap has since dropped is refused (console error): the steps stay as they are. */
+  squash(mark: number) {
+    const m = mark - this.undoBase;
+    if (m < 0) { console.error('squash: the undo mark fell off the history cap'); return; }
+    if (this.undoStack.length > m + 1) this.undoStack.length = m + 1;
+    this.seal();
   }
+  /** Back to the scene at `mark`, the steps since dropped from history (the preview undone). true = done; false = nothing to roll back to (no step since the mark, or the mark fell off the history cap). */
+  rollback(mark: number): boolean {
+    const m = mark - this.undoBase;
+    if (m < 0) { console.error('rollback: the undo mark fell off the history cap'); return false; }
+    if (this.undoStack.length <= m) return false;
+    const snap = this.undoStack[m]; this.undoStack.length = m;
+    this.restore(snap);
+    return true;
+  }
+  /** Put the design back to this exact text (a scene as `JSON.stringify` wrote it) without touching history: the way out when a mark is gone. */
+  revertTo(snap: string) { this.restore(snap); }
   /** The whole editable state (scene + both history stacks), for a session that borrows the design and must give it back exactly (Discovery, AB9). */
-  snapshotAll() { return { scene: JSON.stringify(this.scene), undo: [...this.undoStack], redo: [...this.redoStack], loadDepth: this.loadDepth }; }
+  snapshotAll() { return { scene: JSON.stringify(this.scene), undo: [...this.undoStack], redo: [...this.redoStack], loadDepth: this.loadDepth, base: this.undoBase }; }
   /** Put the design and its undo / redo history back exactly as `snapshotAll` saw them (the view / camera is not part of it). */
-  restoreAll(s: { scene: string; undo: string[]; redo: string[]; loadDepth: number }) {
-    this.undoStack = [...s.undo]; this.redoStack = [...s.redo]; this.loadDepth = s.loadDepth; this.restore(s.scene);
+  restoreAll(s: { scene: string; undo: string[]; redo: string[]; loadDepth: number; base?: number }) {
+    this.undoStack = [...s.undo]; this.redoStack = [...s.redo]; this.loadDepth = s.loadDepth; this.undoBase = s.base ?? 0; this.restore(s.scene);
   }
   private step(from: string[], to: string[]) {
     const snap = from.pop(); if (!snap) return;
@@ -447,6 +461,7 @@ export class Store {
 
   /** Replace the whole scene (open file, new). Undoable. */
   replace(scene: Scene) {
+    this.preview?.discard();   // SG3: an open growth preview is closed first, so the undo step holds the committed design, not the half-grown one
     this.pushUndo(); this.seal();
     this.loadDepth = this.undoStack.length;
     this.scene = scene; this.rev++; for (const t of scene.tanks) ensureUids(t);
@@ -459,13 +474,16 @@ export class Store {
   /** IV1: while Discovery is open this holds the design as it was found (Store.snapshotAll().scene). Autosave then persists THAT design, plus the requirements (locks, switches, brief, constraints) as they are now, so a reload or crash mid-Discovery never stores a preview write. */
   persistBase: string | undefined;
   persistText(): string {
-    if (!this.persistBase) return JSON.stringify(this.scene);
+    const pv = this.preview?.base, from = pv ?? this.persistBase;   // SG3: an open growth preview persists the design from before it (see `preview`)
+    if (!from) return JSON.stringify(this.scene);
     try {
-      const base = JSON.parse(this.persistBase) as Scene;
-      if (base.tanks.length !== this.scene.tanks.length) return this.persistBase;
-      base.tanks.forEach((t, i) => { const c = this.scene.tanks[i] as unknown as Record<string, unknown>, b = t as unknown as Record<string, unknown>; for (const k of ['locks', 'discoverOn', 'brief', 'constraints']) { if (k in c) b[k] = c[k]; else delete b[k]; } });
+      const base = JSON.parse(from) as Scene;
+      if (base.tanks.length !== this.scene.tanks.length) return from;
+      const keys = pv ? ['locks', 'discoverOn', 'brief', 'constraints', 'camera'] : ['locks', 'discoverOn', 'brief', 'constraints'];   // (the framing is remembered through a preview; the camera is not part of the design)
+      base.tanks.forEach((t, i) => { const c = this.scene.tanks[i] as unknown as Record<string, unknown>, b = t as unknown as Record<string, unknown>; for (const k of keys) { if (k in c) b[k] = c[k]; else delete b[k]; } });
+      if (pv) base.camLock = this.scene.camLock;
       return JSON.stringify(base);
-    } catch { return this.persistBase; }
+    } catch { return from; }
   }
   /** SG1: set while an unreadable autosave could not be copied aside (storage full): the slot still holds the only copy, so no save may overwrite it until the person has downloaded it or chosen to replace it. */
   slotHold: string | null = null;
