@@ -771,11 +771,11 @@
     },
     "R294": {
       "stage": "verifying",
-      "next": "chatgpt",
-      "action": "PF2: production-build validation DONE (toggle, both Compare viewports, export, 12-cycle rotation: base +15.35 MiB/cycle, fix flat; residual +1 texture/cycle = three r170 per-Scene transmission render target). Packet submitted to PR #3 for ChatGPT review; shipping the fix stays Nathan's decision.",
-      "state": "dependency",
+      "next": "nathan",
+      "action": "Tell PF2 directly to ship the isolated gear3d WeakRef fix (authorized 12-04 after production validation + ChatGPT review 7422284529); PF2's own classifier refused the relayed authorization. Transmission-texture retention stays a separate investigation.",
+      "state": "nathan-decision",
       "blocker": null,
-      "verified": "2026-12-04T19:30:00Z",
+      "verified": "2026-12-05T19:26:51Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
@@ -786,11 +786,11 @@
     },
     "R295": {
       "stage": "verifying",
-      "next": "chatgpt",
-      "action": "PF2: production-build validation DONE (toggle, both Compare viewports, export, 12-cycle rotation: base +15.35 MiB/cycle, fix flat; residual +1 texture/cycle = three r170 per-Scene transmission render target). Packet submitted to PR #3 for ChatGPT review; shipping the fix stays Nathan's decision.",
-      "state": "dependency",
+      "next": "nathan",
+      "action": "Same as R294: tell PF2 directly to ship the WeakRef fix; closes on live",
+      "state": "nathan-decision",
       "blocker": null,
-      "verified": "2026-12-04T19:30:00Z",
+      "verified": "2026-12-05T19:27:19Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
@@ -818,25 +818,25 @@
     },
     "R299": {
       "stage": "queued",
-      "next": "claude",
-      "action": "assistant ready for the R296 dogfood: Accept/Cancel fix reviewed, flag default off",
-      "state": "ready",
-      "blocker": "merge train",
-      "verified": "2026-12-04T19:50:55Z",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-05T19:28:02Z",
       "evidence": [
         "ready/ai1-assistant-7165f558",
         "research/assistant/eval-2026-12-04T18-13-41.*",
         "research/assistant/BRIDGE.md"
       ],
-      "note": "12-04: AI1 correction (Accept/Cancel confirmation, CLI isolation) landed as 7165f558; flag default off; awaits R296 dogfood"
+      "note": "12-05: live (7165f558); verification bundled into R296 dogfood"
     },
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1: when the variants benchmark exits (~15:15 local; 108 pinned runs), analyze A/A noise and each variant's fps/p95/p99 vs same-build control, then write results, package and review packet 2. ChatGPT review 1 received 17:49Z (keep A/B/C; add settled-cadence under C; reversed-order hide test) and is incorporated.",
+      "action": "PO1: unicache rest-param GC stall fixed; 5-rep confirmation re-run in background, then consolidated package (paired stills, variant list) + review packet 2. Variant code on exp/po1-r300, not queued.",
       "state": "executing",
       "blocker": null,
-      "verified": "2026-12-04T18:58:08Z",
+      "verified": "2026-12-05T19:28:21Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
@@ -844,12 +844,13 @@
       "note": "12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local."
     },
     "R301": {
-      "next": "system",
-      "action": "review fixes queued (stale-retry ancestry, merged-record validation, wake unverified, review SHA ancestry); then finished",
-      "state": "dependency",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "stage": "verifying",
-      "verified": "2026-12-04T19:55:10Z",
-      "blocker": "merge train"
+      "verified": "2026-12-05T19:29:00Z",
+      "blocker": null,
+      "note": "12-05: review fixes landed (9ad3b7d83). Not observed yet: a state update during a running train; CC1 dashboard view"
     },
     "R302": {
       "next": "claude",
