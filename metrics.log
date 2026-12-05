@@ -63,3 +63,4 @@
 2026-12-05T21:47:51Z run=47571739099 result=green entries=1 landed=3675ee6a wall_s=865 oldest_entry_age_s=0 attempts=0
 2026-12-05T21:57:57Z run=47573208559 result=red-2 entries=2 wall_s=566
 2026-12-05T22:14:56Z run=47574140671 result=green entries=1 landed=3bb1ec7a wall_s=957 oldest_entry_age_s=0 attempts=0
+2026-12-05T22:25:01Z run=47575794610 result=red-1 entries=1 wall_s=558
