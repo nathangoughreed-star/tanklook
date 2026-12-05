@@ -1,0 +1,58 @@
+[
+ {
+  "id": "blackwater-orbitfix-uni+g8",
+  "dist": "dist-po1",
+  "q": "?po1=unicache,grain8",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "blackwater-swim-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-uni",
+  "dist": "dist-po1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-g8",
+  "dist": "dist-po1",
+  "q": "?po1=grain8",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-nosh",
+  "dist": "dist-po1",
+  "q": "?fx=-shadows",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-uni+g8",
+  "dist": "dist-po1",
+  "q": "?po1=unicache,grain8",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ }
+]
