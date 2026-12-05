@@ -14,6 +14,8 @@ import { parseScene } from '../src/scene/validate';
 import { DEALS } from '../src/data/deals';
 import { sceneFromDeal } from '../src/demand/dealscene';
 import { defaultProfile, demandOf } from '../src/demand';
+import { basicsOf } from '../src/scene/basics';
+import { applyKind } from '../src/scene/pickerKind';
 import type { Fish, Item, LightSettings, RenderSettings, Scene, StandSettings, TankSetup, WaterSettings } from '../src/scene/types';
 
 /** The member names of `export interface <name> { ... }` in types.ts (comments dropped, nested braces skipped). */
@@ -129,5 +131,21 @@ describe('B-6 parseScene reads every field the app writes', () => {
     }
     expect(n).toBeGreaterThan(0);
     console.log(`B-6: ${n} deal scenes with a bundled light; before the fix a reload raised the set-up price by up to $${jump.toFixed(2)}`);
+  });
+
+  it('every row of the tech of a deal scene reads back, and a bundle turned to salt lists the same missing basics after a reload', () => {
+    let n = 0;
+    for (const d of DEALS) {
+      const sc = sceneFromDeal(d);
+      if (!sc?.tanks[0].tech) continue;
+      n++;
+      expect(roundTrip(sc).tech?.rows, d.name).toEqual(sc.tanks[0].tech.rows);   // generic: no row is dropped
+      applyKind(sc.tanks[0], 'saltwater');                                        // R184: the salt rows start 'none', for the person to add
+      const ids = (S: TankSetup) => basicsOf(S, defaultProfile()).map(b => b.id).sort();
+      expect(ids(roundTrip(sc)), d.name).toEqual(ids(sc.tanks[0]));
+    }
+    expect(n).toBeGreaterThan(0);
+    const salt = sceneFromDeal(DEALS.find(d => sceneFromDeal(d)?.tanks[0].tech)!)!; applyKind(salt.tanks[0], 'saltwater');
+    expect(basicsOf(salt.tanks[0], defaultProfile()).map(b => b.id)).toEqual(expect.arrayContaining(['saltmix', 'refractometer']));   // so the comparison above has something to lose
   });
 });
