@@ -904,11 +904,13 @@
       "verified": "2026-12-05T20:35:43Z"
     },
     "R308": {
-      "next": "claude",
-      "action": "PT1 queued (ready/pt1-plant-traits-40da10-0da756b7c): 24/24 rows sourced (3 full, 21 partial), no PAR source found; 216-cell disagreement reproduced; carpet data must follow Nathan's 10-14 Monte Carlo decision (tables carry HC Cuba); migration needs a separate objective",
-      "state": "executing",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-05T21:07:36Z"
+      "verified": "2026-12-05T23:40:05Z",
+      "blocker": null,
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R309": {
       "next": "claude",
