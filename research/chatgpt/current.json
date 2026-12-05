@@ -890,6 +890,13 @@
       "state": "executing",
       "stage": "implementing",
       "verified": "2026-12-05T20:19:11Z"
+    },
+    "R306": {
+      "next": "nathan",
+      "action": "TW1 queued (ready/tw1-tankmin-4e3d76-d37aa2b5c); Nathan: approve implementing the width floor per body plan + 0.67x volume Caution?",
+      "state": "nathan-decision",
+      "stage": "verifying",
+      "verified": "2026-12-05T20:35:43Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
