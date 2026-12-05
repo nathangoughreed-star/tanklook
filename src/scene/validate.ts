@@ -4,7 +4,7 @@ import { fishTL, getSpecies, hasForm, hasSpecies } from '../data/species';
 import { defaultSetup } from './defaults';
 import { migrateBlend } from './blend';
 import { parsePatches } from './brush';
-import { ANIMAL_RANGE, DENS_RANGE, LIBRARY, MAX_ITEMS, clampItem, legacyDens, seatHook, starterItems } from './items';
+import { ANIMAL_RANGE, DENS_RANGE, LIBRARY, MAX_ITEMS, MAX_STEMS, clampItem, legacyDens, seatHook, starterItems } from './items';
 import { CEILING_H, CEILING_MAX, CEILING_MIN, WALL_GAP, WALL_GAP_MAX, clamp, mapToTank } from './physics';
 import { MH_BULBS, TECH_IDS, fitFixture } from './lightout';
 import { clearTopGear } from './topgear';
@@ -291,6 +291,8 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       height: num(l.height, 50, ...LIMITS.lampH), // added 2026-10-08; older files: the old fixed 50 mm
       // light output (added 2026-10-14, no version bump): kept only when present, so older files load unchanged
       ...(l.watts != null ? { watts: Math.round(num(l.watts, 0, ...LIMITS.watts) * 10) / 10 } : {}),
+      // a deal scene's own light (B-6, 2026-12-05): priced as a basic LED bar only while it equals the watts, so it must read back with them, rounded the same way
+      ...(typeof l.bundled === 'number' && Number.isFinite(l.bundled) ? { bundled: Math.round(num(l.bundled, 0, ...LIMITS.watts) * 10) / 10 } : {}),
       // tubes no longer take a white LED (2026-10-15): that is now the LED tube; pendants never sit in a hood
       ...(l.type === 'tube' && l.tech === 'led-white' ? { tech: 'led-tube' as LightTech }
         : (l.tech === 'mh' || l.tech === 'mh-20k') && raw.lid === 'hood' ? { tech: 'led-white' as LightTech }
@@ -298,6 +300,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       ...(l.bulbW != null ? { bulbW: (MH_BULBS as readonly number[]).includes(Number(l.bulbW)) ? Number(l.bulbW) : 150 } : {}),
       ...(l.par != null ? { par: Math.round(num(l.par, 0, ...LIMITS.par)) } : {}),
       ...(l.mount === 'legs' || l.mount === 'hang' ? { mount: l.mount } : {}),
+      ...(l.hoodLed === 'strips' || l.hoodLed === 'bar' ? { hoodLed: l.hoodLed } : {}), // B-6: how a hood's LED looks (render/lighting.ts); was dropped on load
       // a catalogued light (added 2026-10-20, no version bump): kept only when it is still in the catalogue and not in a hood
       ...(typeof l.product === 'string' && lightProduct(l.product) && raw.lid !== 'hood' ? { product: l.product } : {}),
       ...ownParse(l),
@@ -333,6 +336,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       on: bool(wa.on, true), level: num(wa.level, d.water.level, ...LIMITS.level), opacity: num(wa.opacity, d.water.opacity, ...LIMITS.opacity),
       color: typeof wa.color === 'string' && /^#[0-9a-f]{6}$/i.test(wa.color) ? wa.color.toLowerCase() : d.water.color,
       ...(bool(wa.salt, false) ? { salt: true } : {}),
+      ...(typeof wa.tapNitrate === 'number' && Number.isFinite(wa.tapNitrate) && wa.tapNitrate > 0 ? { tapNitrate: Math.min(1000, wa.tapNitrate) } : {}), // the person's own tap nitrate, ppm as NO3 (lane NB; fullnessTile): was dropped on load (B-6)
     },
     terrain: (() => {
       const cols = Math.round(num(te.cols, d.terrain.cols, ...LIMITS.terrainCols)), rows = Math.round(num(te.rows, 0, 0, 49)); // 49: the Pour brush's grid (SP2)
@@ -354,6 +358,8 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
     ...(raw.doors === 'hinged' || raw.doors === 'sliding' ? { doors: raw.doors } : {}),
     stand: { // no `show` = a file older than stands: off (new tanks start with one on, audit #29)
       ...(typeof st.product === 'string' && standProduct(st.product) ? { product: st.product } : {}), // SP1 (no version bump): kept only while it is still in the catalogue
+      ...(st.generic === true ? { generic: true } : {}), // R183 (B-6, 2026-12-05): a deal's own stand with no product: priced as the generic, so it must read back
+      ...(st.need === 'ask' || st.need === 'none' || st.need === 'added' ? { need: st.need } : {}), // whether the budget counts a stand (placement.ts, dealscene.ts): read back, or New's floor tank gets a stand priced after a reload
       show: bool(st.show, false), height: num(st.height, d.stand.height, ...LIMITS.stand),
       finish: pick(st.finish, ['black', 'white', 'oak'] as const, d.stand.finish),
       style: pick(st.style, ['cabinet', 'frame', 'table', 'custom'] as const, d.stand.style),
@@ -443,6 +449,9 @@ function parseItems(raw: unknown[], T: Tank, warn: (m: string) => void, g: Groun
       ...(typeof o.spread === 'number' && Number.isFinite(o.spread) ? { spread: o.spread } : {}),
       ...(typeof o.stems === 'number' && Number.isFinite(o.stems) ? { stems: o.stems } : {}),
       ...(typeof o.dens === 'number' && Number.isFinite(o.dens) ? { dens: o.dens } : {}),
+      // the person's own patch / mat limits (PD1; B-6, 2026-12-05): same ranges as the sliders (itemEdit iStemsMax / iDensMax)
+      ...(typeof o.stemsMax === 'number' && Number.isFinite(o.stemsMax) ? { stemsMax: Math.round(clamp(o.stemsMax, 1, MAX_STEMS)) } : {}),
+      ...(typeof o.densMax === 'number' && Number.isFinite(o.densMax) ? { densMax: Math.round(clamp(o.densMax, 100, 300)) } : {}),
       ...(typeof o.growth === 'number' && Number.isFinite(o.growth) ? { growth: o.growth } : {}),
       ...(v.kind === 'stone' && typeof o.pile === 'number' && Number.isInteger(o.pile) && o.pile > 0 ? { pile: o.pile } : {}),
       ...((v.kind === 'stone' || v.kind === 'wood') && cleanHs(o.hs) ? { hs: cleanHs(o.hs) } : {}),

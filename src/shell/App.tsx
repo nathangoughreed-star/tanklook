@@ -42,7 +42,7 @@ const DiscoverSection = lazyC(() => import('./discover'), m => m.DiscoverSection
 const AnimalDoor = lazyC(() => import('./discover'), m => m.AnimalDoor);
 import { ChecklistDock } from './checklist';
 import { ANIMAL_DOOR_EVENT, PICKER_EVENT } from './start';
-import { landing, LANDED_EVENT } from './logic/start';
+import { landing, landingOnEmit, LANDED_EVENT } from './logic/start';
 import { getResult, setResult, subscribeResult } from './logic/result';
 import { ResultCard } from './result';
 import { BuildingBar } from './loading';
@@ -79,6 +79,7 @@ function useStore(store: Store) {
     let t = 0;
     const off = store.subscribe(kind => {
       setN(n => n + 1);
+      landingOnEmit(kind, store.loadedBy);   // B-8: undo / redo hands the visitor their own tank back
       if (kind === 'load' && store.loadedBy === 'replace') resetChecklist();   // NT1: a New or opened project shows the Get started card again
       if (kind === 'view' || kind === 'select') return;
       clearTimeout(t); t = window.setTimeout(() => setSlowN(n => n + 1), 150);

@@ -39,6 +39,12 @@ export const blankKinds = (): { kind: SetupKind; label: string; tip: string }[] 
 /** FD unit 2 (R162): a first visit shows a stocked example behind the sheet. While nothing has been changed in it, the Build my own and I already have a
  *  tank doors start from an empty tank without asking "Replace your project?". boot.tsx sets it; the first edit clears it. */
 export const landing = { untouched: false, welcome: false };   // welcome (EV1): the doors are showing, so no panel is open behind them
+/** B-8 (2026-12-05): what a store emit does to the landing flag. A scene edit makes the tank the visitor's (boot.tsx also does this); so does an undo or redo
+ *  (`load` by 'history'): the tank it brings back is theirs, not the example, share or animal start that set `untouched`, so no result card is drawn over it and
+ *  See another / New ask before replacing it. A `load` by 'replace' (an example, a share, New) is what sets the flag again, so it is left alone. */
+export function landingOnEmit(kind: string, loadedBy: 'replace' | 'history'): void {
+  if (kind === 'scene' || (kind === 'load' && loadedBy === 'history')) landing.untouched = false;
+}
 /** EV1: a door has put the visitor in a tank; App folds any open panel so the tank fills the view. */
 export const LANDED_EVENT = 'ui2:landed';
 /** The example behind a first visit's sheet: a house example with only approved fish, priced and checked. */
