@@ -911,6 +911,13 @@
       "state": "executing",
       "stage": "implementing",
       "verified": "2026-12-05T20:49:37Z"
+    },
+    "R310": {
+      "next": "claude",
+      "action": "RF1 fixing 10 contradicted temper values; queues after RF1 entry 1 + RM1 land",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:50:56Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
