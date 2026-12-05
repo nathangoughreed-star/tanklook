@@ -863,11 +863,13 @@
       ]
     },
     "R303": {
-      "next": "claude",
-      "action": "SG1 entry failed (test/sl2.test.ts deep-equals {scene:null}); SG1 fixing + re-queue; SG2 queued; SG3 (R304) committed 00366e025, rebases on SG1's fix",
-      "state": "executing",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-05T20:57:10Z"
+      "verified": "2026-12-05T23:33:04Z",
+      "blocker": null,
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R304": {
       "next": "claude",
