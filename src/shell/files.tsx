@@ -15,6 +15,8 @@ import { landing, LANDED_EVENT } from './logic/start';
 import { restoreChecklist } from './logic/checklist';
 import { setProjectAsker, confirmStart, startProject } from '../ui/projectStart';
 import * as P7 from '../ui/logic/files';
+import { createAskQueue } from './logic/askQueue';
+import { SaveBar, useSaveProblem } from './saveBar';
 import { FILE_MENU, EMPTY_LIBRARY, newProject, libraryRows, savedLine, saveAsView, hashOf, type FileAction } from './logic/files';
 import { Icon } from './ui';
 import { StartSheet } from './start';
@@ -44,7 +46,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
   const subs = new Set<() => void>();
   const set = (p: Partial<FState>) => { st = { ...st, ...p, n: st.n + 1 }; subs.forEach(f => f()); };
   const say = (text: string, bad = false) => { set({ toast: { text, bad } }); clearTimeout(tt); tt = window.setTimeout(() => set({ toast: null }), bad ? 9000 : 6000); };
-  const ask = (a: Omit<Ask, 'resolve'>) => new Promise<string>(res => set({ ask: { ...a, resolve: v => { set({ ask: null }); res(v); } } }));
+  const ask = createAskQueue<Ask>(head => set({ ask: head })).ask;   // D10: a second question waits its turn (it used to replace the first, whose promise never resolved)
   // R125: a swap of something the bundle included first asks; Unlock lets it through (and keeps it unlocked), Cancel drops the edit
   store.kitGate = (hit, go) => {
     const names = hit.map(h => h.name).join(' and ');
@@ -56,7 +58,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
     if (plan.kind === 'replace' && await ask({ title: 'Replace the saved tank?', text: P7.replaceQuestion(g.name, plan.existing!.saved), actions: [{ label: 'Cancel', value: 'no' }, { label: 'Replace', value: 'yes', primary: true, danger: true }] }) !== 'yes') return false;
     let t = ''; try { t = thumb(); } catch { /* no picture: still save the tank */ }
     const r = P7.saveHere(g, t);
-    say(r.message, !r.ok); dispatchEvent(new Event('ui2:saved')); // redraws the header's saved line
+    say(r.message, !r.ok); if (r.ok) dispatchEvent(new Event('ui2:saved')); // redraws the header's saved line (SG1: never "saved" after a Save that failed)
     return r.ok;
   };
   // "replace your project?" (DX5): Save a copy first / Replace / Cancel; true = go ahead
@@ -170,7 +172,7 @@ export function ProjectName({ store, files, saved, phone }: { store: Store; file
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => { if (edit) { ref.current?.focus(); ref.current?.select(); } }, [edit]);
   const done = (commit: boolean) => { if (commit && ref.current) files.rename(ref.current.value); setEdit(false); };
-  const line = savedLine(store.scene, saved);
+  const problem = useSaveProblem(), line = savedLine(store.scene, saved, undefined, problem);
   return (
     <span class="proj" title={store.scene.name}>
       {phone ? null : <span class="dim">· </span>}
@@ -178,7 +180,7 @@ export function ProjectName({ store, files, saved, phone }: { store: Store; file
         ? <input ref={ref} class="input pnameedit" aria-label="Project name" maxLength={P7.NAME_MAX} defaultValue={store.scene.name} onBlur={() => done(true)}
             onKeyDown={e => { if (e.key === 'Enter') done(true); else if (e.key === 'Escape') { e.stopPropagation(); done(false); } }} />
         : <button type="button" class="pname pnamebtn" title="Click to rename" onClick={() => setEdit(true)}>{store.scene.name || 'Untitled'}</button>}
-      <span class={`dot${saved ? '' : ' off'}`} title={line} />
+      <span class={`dot${saved && !problem ? '' : ' off'}`} title={line} />
     </span>
   );
 }
@@ -284,6 +286,7 @@ export function FileLayer({ store, files }: { store: Store; files: Files }) {
         <p class="dlgtext">{s.ask.text}</p>
         <div class="acts end">{s.ask.actions.map(a => <button type="button" class={`btn${a.primary ? ' primary' : ''}${a.danger ? ' danger' : ''}`} onClick={() => s.ask!.resolve(a.value)}>{a.label}</button>)}</div>
       </Dialog> : null}
+      <SaveBar />
       {s.toast ? <div class={`toast fstatus${s.toast.bad ? ' bad' : ''}`} role="status"><span>{s.toast.text}</span>
         <button type="button" class="btn icon ghost" aria-label="Dismiss" onClick={() => files.dismissToast()}><Icon name="x" /></button></div> : null}
     </>

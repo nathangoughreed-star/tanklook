@@ -33,6 +33,8 @@ import { parseIntegrated, parseProduct } from './integrated';
 import { parseSpace } from './space'; // lane P3: layout.space
 
 
+/** D10: ids are small integers; a crafted file or link with an id near 2^53 would make `id + 1` equal `id` and every later add a duplicate. */
+const ID_MAX = 2 ** 31 - 1;
 export class SceneError extends Error {}
 
 type Obj = Record<string, unknown>;
@@ -234,14 +236,15 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
 
   const fish: Fish[] = [], seen = new Set<number>();
   let nextId = 1;
+  const takeId = () => { while (seen.has(nextId)) nextId++; return nextId++; };   // D10: a generated id is never one already used
   const rawFish = Array.isArray(raw.fish) ? raw.fish : [];
-  for (const f of rawFish) if (isObj(f) && typeof f.id === 'number') nextId = Math.max(nextId, f.id + 1);
+  for (const f of rawFish) if (isObj(f) && typeof f.id === 'number' && f.id <= ID_MAX) nextId = Math.max(nextId, f.id + 1);
   let unknown = 0;
   for (const f of rawFish.slice(0, LIMITS.maxFish)) {
     if (!isObj(f)) continue;
     if (typeof f.surface === 'string' && f.surface in OLD_PANES) { OLD_PANES[f.surface](f, tankA); f.surface = 'glass'; } // v7 pane -> v8 glass
     if (typeof f.species !== 'string' || !hasSpecies(f.species)) { unknown++; continue; }
-    const id = typeof f.id === 'number' && Number.isInteger(f.id) && f.id > 0 && !seen.has(f.id) ? f.id : nextId++;
+    const id = typeof f.id === 'number' && Number.isInteger(f.id) && f.id > 0 && f.id <= ID_MAX && !seen.has(f.id) ? f.id : takeId();
     seen.add(id);
     const base = getSpecies(f.species)!, sex = f.sex === 'f' && base.female ? 'f' as const : undefined, adult = fishTL({ sex }, base), tl = typeof f.tl === 'number' ? Math.round(num(f.tl, adult, adult * LIMITS.size[0], adult * LIMITS.size[1])) : adult;
     fish.push({
@@ -428,13 +431,14 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
 function parseItems(raw: unknown[], T: Tank, warn: (m: string) => void, g: Ground): Item[] {
   const out: Item[] = [], seen = new Set<number>(), fin = (v: unknown, def: number) => (typeof v === 'number' && Number.isFinite(v) ? v : def);
   let nextId = 1, bad = 0;
-  for (const o of raw) if (isObj(o) && typeof o.id === 'number') nextId = Math.max(nextId, o.id + 1);
+  const takeId = () => { while (seen.has(nextId)) nextId++; return nextId++; };   // D10
+  for (const o of raw) if (isObj(o) && typeof o.id === 'number' && o.id <= ID_MAX) nextId = Math.max(nextId, o.id + 1);
   for (let o of raw.slice(0, MAX_ITEMS)) {
     // the retired equipment pieces (lane GM3, 2026-10-29: gear is drawn from the Tech menu now): a saved one loads as a plain river stone
     if (isObj(o) && o.kind === 'equip' && typeof o.variant === 'string') o = { ...o, kind: 'stone', variant: 'river', size: Math.min(fin(o.size, 100), 120) };
     const v = isObj(o) && typeof o.variant === 'string' && Object.hasOwn(LIBRARY, o.variant) ? LIBRARY[o.variant] : null;
     if (!isObj(o) || !v) { bad++; continue; }
-    const id = typeof o.id === 'number' && Number.isInteger(o.id) && o.id > 0 && !seen.has(o.id) ? o.id : nextId++;
+    const id = typeof o.id === 'number' && Number.isInteger(o.id) && o.id > 0 && o.id <= ID_MAX && !seen.has(o.id) ? o.id : takeId();
     seen.add(id);
     const it: Item = {
       id, uid: typeof o.uid === 'string' && o.uid && o.uid.length <= 64 ? o.uid : `i${id}`, kind: v.kind, variant: o.variant as string, seed: Math.round(clamp(fin(o.seed, 1), 1, 2e9)),

@@ -31,6 +31,68 @@ export interface UpdateOptions {
 
 const COALESCE_MS = 1200, MAX_HISTORY = 200;
 export const STORAGE_KEY = 'tanklook.scene';
+/** SG1 (R303): where an autosave the parser rejected is kept (byte for byte) before anything writes over the slot. */
+export const UNREADABLE_KEY = 'tanklook.scene.unreadable';
+/** SG1: the camera of the autosave, written alone when only the camera moved (a camera move must never rewrite the design: another tab may have saved a newer one). */
+export const CAMERA_KEY = 'tanklook.scene.cam';
+/** SG1: a tab that was closed while another tab's save stood in its way leaves its own version here (never overwrites the slot). */
+export const OTHER_TAB_KEY = 'tanklook.scene.other-tab';
+
+/** The page's localStorage, or undefined when the browser blocks it (with site data blocked, reading the property itself throws). */
+export function storageOf(): Storage | undefined { try { return globalThis.localStorage ?? undefined; } catch { return undefined; } }
+
+const NO_CAMERA = (k: string, v: unknown) => (k === 'camera' || k === 'camLock' ? undefined : v);
+/** A saved text without its cameras: what stays the same while only the camera moves. null = not JSON. */
+export function contentKeyOf(text: string): string | null { try { return JSON.stringify(JSON.parse(text), NO_CAMERA); } catch { return null; } }
+/** The cameras of `text` as the camera record; `sig` ties it to the design in the autosave slot (`slot`, default `text` itself), so a design saved afterwards makes it stale. null = nothing to record. */
+export function cameraRecordOf(text: string, slot: string = text): string | null {
+  try {
+    const o = JSON.parse(text) as { tanks?: { camera?: unknown }[]; camLock?: unknown }, key = contentKeyOf(slot);
+    if (!key || !Array.isArray(o.tanks)) return null;
+    return JSON.stringify({ sig: sigOf(key), lock: o.camLock === true, cams: o.tanks.map(t => t.camera ?? null) });
+  } catch { return null; }
+}
+/** A short fingerprint (FNV-1a plus the length) of a content key. */
+export function sigOf(key: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36) + key.length.toString(36);
+}
+/** The saved text with the camera record laid over its cameras, when the record was taken with exactly this design (and still parses); else the text itself. */
+function withCamera(txt: string, st: Storage | undefined): string {
+  try {
+    const raw = st?.getItem(CAMERA_KEY); if (!raw) return txt;
+    const rec = JSON.parse(raw) as { sig?: unknown; lock?: unknown; cams?: unknown }, key = contentKeyOf(txt);
+    if (!key || rec.sig !== sigOf(key)) return txt;
+    const o = JSON.parse(txt) as { tanks: { camera?: unknown }[]; camLock?: unknown };
+    if (!Array.isArray(rec.cams) || rec.cams.length !== o.tanks.length) return txt;
+    o.tanks.forEach((t, i) => { if (rec.cams && (rec.cams as unknown[])[i]) t.camera = (rec.cams as unknown[])[i]; });
+    if (typeof rec.lock === 'boolean') o.camLock = rec.lock;
+    const out = JSON.stringify(o);
+    return parseScene(out).warnings.length === parseScene(txt).warnings.length ? out : txt;   // the cameras go through the parser's own checks
+  } catch { return txt; }
+}
+/** Keep the raw text of an unreadable autosave under UNREADABLE_KEY; true only when it is there, byte for byte. */
+function quarantine(st: Storage | undefined, txt: string): boolean {
+  try {
+    if (!st) return false;
+    if (st.getItem(UNREADABLE_KEY) !== txt) st.setItem(UNREADABLE_KEY, txt);
+    return st.getItem(UNREADABLE_KEY) === txt;
+  } catch { return false; }
+}
+export interface LocalLoad {
+  scene: Scene | null;
+  /** why the autosave could not be opened (a missing save is not an error) */
+  error?: string;
+  /** what the parser changed or dropped on the way in (unknown species, retired pieces ...): shown to the person, not discarded */
+  warnings: string[];
+  /** the autosave's text as found (null = nothing there, or storage unreadable) */
+  raw: string | null;
+  /** an unreadable save was copied to UNREADABLE_KEY (byte for byte) */
+  quarantined?: boolean;
+  /** an unreadable save could NOT be copied (storage full): the slot must keep it, see Store.holdSlot */
+  held?: boolean;
+}
 
 /** Custom terrain (a swamp's land, since 2026-10-16) is drawn in the substrate, so it always has its substrate shown:
  *  the Substrate panel then says what you see, not "Bare bottom" (audit #15). */
@@ -71,6 +133,7 @@ export class Store {
   constructor(scene: Scene = emptyScene()) {
     this.scene = scene;
     this.editOn = [0, 1].map(k => k === scene.active);
+    setGlassUnits(scene.units);   // D10: a tank saved in centimetres uses its own glass table from the first build
     // nothing starts selected (Nathan 2026-10-13: a refresh or an opened tank showed a fish highlighted)
   }
 
@@ -360,6 +423,9 @@ export class Store {
     if (lock) for (const t of this.scene.tanks) t.camera = { ...this.scene.tanks[0].camera };
     this.scene.active = Math.min(this.scene.active, this.scene.tanks.length - 1);
     this.syncEditOn();
+    // D8: the tank the panel shows is always one of the tanks it edits (the snapshot's `active` may be the one that was un-ticked since)
+    if (this.scene.tanks.length > 1 && this.editOn.some(Boolean) && !this.editOn[this.scene.active]) this.scene.active = this.editOn.findIndex(Boolean);
+    setGlassUnits(this.scene.units);   // D10: undoing a units switch brings the old glass table back
     this.seal();
     if (this.selId != null && !this.tank.fish.some(f => f.id === this.selId)) this.selId = this.tank.fish.at(-1)?.id ?? null;
     if (this.selItem != null && !this.tank.items.some(it => it.id === this.selItem)) this.selItem = null;
@@ -401,20 +467,33 @@ export class Store {
       return JSON.stringify(base);
     } catch { return this.persistBase; }
   }
-  saveLocal(storage: Storage | undefined = globalThis.localStorage) {
-    try { storage?.setItem(STORAGE_KEY, this.persistText()); } catch { /* storage full or blocked: autosave is best-effort */ }
+  /** SG1: set while an unreadable autosave could not be copied aside (storage full): the slot still holds the only copy, so no save may overwrite it until the person has downloaded it or chosen to replace it. */
+  slotHold: string | null = null;
+  /** Write the autosave. true = it is in storage. false = it is NOT (storage blocked or full, or the slot is held): the caller must not say "saved". */
+  saveLocal(storage?: Storage, text: string = this.persistText()): boolean {
+    if (this.slotHold != null) return false;
+    try { const st = storage ?? storageOf(); if (!st) return false; st.setItem(STORAGE_KEY, text); return true; } catch { return false; }
   }
-  /** SL2: like loadLocal, but tells a missing save (first visit) from a corrupt or incompatible one (error = the reason, shown on the start screen). */
-  static loadLocalChecked(storage: Storage | undefined = globalThis.localStorage): { scene: Scene | null; error?: string } {
+  /** SL2 / SG1: like loadLocal, but tells a missing save (first visit) from a corrupt or incompatible one (error = the reason; the raw text is first copied to UNREADABLE_KEY) and returns the parser's warnings. */
+  static loadLocalChecked(storage?: Storage): LocalLoad {
+    const st = storage ?? storageOf();
     let txt: string | null = null;
-    try { txt = storage?.getItem(STORAGE_KEY) ?? null; } catch { return { scene: null }; }
-    if (!txt) return { scene: null };
-    try { return { scene: parseScene(txt).scene }; } catch (e) { return { scene: null, error: e instanceof Error ? e.message : 'unreadable' }; }
-  }
-  static loadLocal(storage: Storage | undefined = globalThis.localStorage): Scene | null {
+    try { txt = st?.getItem(STORAGE_KEY) ?? null; } catch { return { scene: null, warnings: [], raw: null }; }
+    if (!txt) return { scene: null, warnings: [], raw: null };
     try {
-      const txt = storage?.getItem(STORAGE_KEY);
-      return txt ? parseScene(txt).scene : null;
+      const r = parseScene(txt);
+      let scene = r.scene;
+      const laid = withCamera(txt, st); if (laid !== txt) scene = parseScene(laid).scene;
+      return { scene, warnings: r.warnings, raw: txt };
+    } catch (e) {
+      const quarantined = quarantine(st, txt);
+      return { scene: null, error: e instanceof Error ? e.message : 'unreadable', warnings: [], raw: txt, quarantined, held: !quarantined };
+    }
+  }
+  static loadLocal(storage?: Storage): Scene | null {
+    try {
+      const txt = (storage ?? storageOf())?.getItem(STORAGE_KEY);
+      return txt ? parseScene(withCamera(txt, storage ?? storageOf())).scene : null;
     } catch { return null; }
   }
 }
