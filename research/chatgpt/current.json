@@ -861,6 +861,13 @@
       "evidence": [
         "research/sprint-2026-12-04/BACKLOG.md"
       ]
+    },
+    "R303": {
+      "next": "claude",
+      "action": "SG1 (B-1..4, B-7, B-9 store/boot) and SG2 (B-6, B-8 parser/guard) implementing; briefs prompts/lane-SG1-save-safety.md, prompts/lane-SG2-parser-guard.md",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T19:58:18Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
