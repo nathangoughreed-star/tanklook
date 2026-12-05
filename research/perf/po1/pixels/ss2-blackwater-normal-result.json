@@ -1,0 +1,70 @@
+{
+ "scene": "src/examples/ss2-blackwater.json",
+ "queries": [
+  "?x=1",
+  "?po1=unicache",
+  "?po1=grain8",
+  "?fx=-shadows"
+ ],
+ "comparedTo": "A1",
+ "results": [
+  {
+   "vs": "A2",
+   "differing": 32,
+   "over8": 0,
+   "maxDelta": 1,
+   "total": 790772
+  },
+  {
+   "vs": "B1",
+   "differing": 35,
+   "over8": 0,
+   "maxDelta": 1,
+   "total": 790772
+  },
+  {
+   "vs": "B2",
+   "differing": 11171,
+   "over8": 5892,
+   "maxDelta": 164,
+   "total": 790772
+  },
+  {
+   "vs": "B3",
+   "differing": 91094,
+   "over8": 49271,
+   "maxDelta": 84,
+   "total": 790772
+  }
+ ],
+ "stats": [
+  {
+   "tris": 2246942,
+   "calls": 705,
+   "uni": null
+  },
+  {
+   "tris": 2246942,
+   "calls": 705,
+   "uni": null
+  },
+  {
+   "tris": 2246942,
+   "calls": 705,
+   "uni": {
+    "calls": 148250,
+    "skipped": 148141
+   }
+  },
+  {
+   "tris": 1700990,
+   "calls": 705,
+   "uni": null
+  },
+  {
+   "tris": 2246942,
+   "calls": 705,
+   "uni": null
+  }
+ ]
+}
