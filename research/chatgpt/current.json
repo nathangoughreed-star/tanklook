@@ -864,18 +864,18 @@
     },
     "R303": {
       "next": "claude",
-      "action": "SG1 queued (107e41f9a), SG2 queued (ba79020e0; follow-on: tech.rows salinity/saltmix drop); after live: on-screen check of SaveBar/saved dot and New-tank replace question, then R296",
+      "action": "SG1 entry failed (test/sl2.test.ts deep-equals {scene:null}); SG1 fixing + re-queue; SG2 queued; SG3 (R304) committed 00366e025, rebases on SG1's fix",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T20:20:16Z"
+      "verified": "2026-12-05T20:57:10Z"
     },
     "R304": {
       "next": "claude",
-      "action": "SG3 implementing B-5 (based on SG1's queued entry)",
+      "action": "SG3 queued (ready/sg3-preview-2771e0-7ba3d035c, carries SG1 830a713ed); after live: on-screen check of Keep/Discard/Cancel, then R296",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-05T20:14:03Z"
+      "verified": "2026-12-05T21:02:27Z"
     },
     "R305": {
       "next": "claude",
@@ -900,10 +900,10 @@
     },
     "R308": {
       "next": "claude",
-      "action": "PT1: B-20 plant trait schema + draft data (no migration)",
+      "action": "PT1 queued (ready/pt1-plant-traits-40da10-0da756b7c): 24/24 rows sourced (3 full, 21 partial), no PAR source found; 216-cell disagreement reproduced; carpet data must follow Nathan's 10-14 Monte Carlo decision (tables carry HC Cuba); migration needs a separate objective",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T20:37:19Z"
+      "verified": "2026-12-05T21:07:36Z"
     },
     "R309": {
       "next": "claude",
