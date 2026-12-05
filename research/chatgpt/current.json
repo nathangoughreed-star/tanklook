@@ -871,11 +871,11 @@
     },
     "R304": {
       "next": "claude",
-      "action": "SG3 implementing B-5 (based on SG1's queued entry)",
+      "action": "SG3 queued (ready/sg3-preview-2771e0-7ba3d035c, carries SG1 830a713ed); after live: on-screen check of Keep/Discard/Cancel, then R296",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-05T20:14:03Z"
+      "verified": "2026-12-05T21:02:27Z"
     },
     "R305": {
       "next": "claude",
