@@ -15,7 +15,9 @@ import { gearSel } from '../render/gearSel';
 import { loadProfile } from '../ui/profileNow';
 import { App } from './App';
 import { createFiles } from './files';
-import { startMode } from './logic/files';
+import { startMode, resumeWarning } from './logic/files';
+import { attachAutosave } from './autosave';
+import { sweepImages } from '../scene/imageSweep';
 import { isShareHash } from '../scene/share';
 import { applyViewPrefs } from './view';
 import { pickable } from './animals';
@@ -35,7 +37,9 @@ export async function bootShell() {
   document.body.className = 'ui2';
   document.title = 'TankLook: Vivarium Visualizer';
 
-  const { scene: restored, error: saveError } = Store.loadLocalChecked(); // a return visit resumes the autosave; a first visit opens an empty tank (shell step 2)
+  const loaded = Store.loadLocalChecked(); // a return visit resumes the autosave; a first visit opens an empty tank (shell step 2). SG1: an unreadable save is copied aside before anything writes; the warnings are shown below
+  const { scene: restored, error: saveError } = loaded;
+  sweepImages();   // SG1: pictures no autosave, saved tank or kept copy refers to are removed (they only ever filled the quota)
   const start = startMode(restored, saveError);
   applySavedFx();
   const bh = bhParams();   // R208: ?bh&places (affordance overlay), ?scene=bh1 (review tank, never saved)
@@ -53,11 +57,9 @@ export async function bootShell() {
   const canvas = document.createElement('canvas'); canvas.className = 'vcanvas'; canvas.setAttribute('aria-label', 'Tank view');
   viewHost.append(canvas);
 
-  // autosave, as the old shell does (panels.ts): 400 ms after the last change, and on leaving the page
-  let timer = 0;
-  const save = () => { if (bh.scene) return; clearTimeout(timer); timer = 0; store.saveLocal(); dispatchEvent(new Event('ui2:saved')); };
-  store.subscribe(kind => { if (kind === 'select') return; clearTimeout(timer); timer = window.setTimeout(save, 400); });
-  addEventListener('pagehide', () => { if (timer) save(); });
+  // autosave: 400 ms after the last change, and on leaving the page (src/shell/autosave.ts: writes only what changed, says "saved" only when it is, never writes over another tab's newer save)
+  const autosave = attachAutosave(store, { raw: loaded.raw, quarantined: loaded.quarantined, held: loaded.held, disabled: !!bh.scene });
+  const save = () => autosave.flush();
 
   const root = document.createElement('div'); root.id = 'ui2'; document.body.append(root);
   let viewer: Viewer | undefined;
@@ -88,6 +90,8 @@ export async function bootShell() {
   if (bh.scene) { /* the review tank opens straight, no start sheet */ }
   else if (!linked && start.message) files.say(start.message, true);
   else if (!linked && shouldWelcome(restored, saveError)) files.openStart();   // SS1: a first visit asks how to start
+  const dropped = !bh.scene && !linked && restored ? resumeWarning(loaded.warnings) : null;
+  if (dropped) files.say(dropped, true);   // SG1: resume says what the parser dropped (it used to say nothing)
   if (import.meta.env.DEV || import.meta.env.VITE_GB_HANDLE) Object.assign(window, { __gb: { store, viewer } }); // VITE_GB_HANDLE=1: a production build for scripts/perf-*.mjs
   document.body.dataset.ui2 = 'ready';
 }

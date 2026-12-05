@@ -20,5 +20,11 @@ const view = document.getElementById('view')!;
 if (!webglAvailable()) {
   view.innerHTML = '<p class="nojs">Your browser or device has WebGL turned off, so the tank can\'t be drawn. Try a current Chrome, Edge, Firefox or Safari.</p>';
 } else {
-  void import('./shell/boot').then(m => m.bootShell()); // the shell, its own lazy chunk (lane S1; default since UF1, 2026-11-15). The old UI and its ?ui=1 entry were deleted 2026-11-26 (lane FD)
+  void import('./shell/boot').then(m => m.bootShell()).catch(e => {   // SG1: a failed start says so (it used to leave a blank page); the page's own markup is still there unless boot got as far as removing it
+    console.error(e);
+    document.body.dataset.ui2 = 'failed';
+    const p = document.createElement('p'); p.className = 'nojs'; p.setAttribute('role', 'alert');
+    p.textContent = 'TankLook could not start. If this browser is blocking site data, allow it for this page and reload; otherwise reload, or try a current Chrome, Edge, Firefox or Safari.';
+    (document.getElementById('view') ?? document.body).replaceChildren(p);
+  }); // the shell, its own lazy chunk (lane S1; default since UF1, 2026-11-15). The old UI and its ?ui=1 entry were deleted 2026-11-26 (lane FD)
 }
