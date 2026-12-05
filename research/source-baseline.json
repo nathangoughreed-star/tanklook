@@ -1,14 +1,14 @@
 {
  "unsourced": 483,
  "constUnsourced": 0,
- "total": 10225,
+ "total": 11058,
  "byStatus": {
-  "cited": 5744,
-  "fitted": 84,
-  "derived": 316,
-  "researched": 1175,
-  "claimed": 994,
-  "assumption": 1429,
+  "cited": 5945,
+  "fitted": 115,
+  "derived": 352,
+  "researched": 1338,
+  "claimed": 1099,
+  "assumption": 1726,
   "unsourced": 483
  }
 }
