@@ -1,7 +1,7 @@
 // Habitat check helpers (UI2 §7 P6, lane S1, 2026-11-13): the pure view-model behind the habitat check, moved out of
 // ui/fullnessTile.ts so the old tile and the new shell's Habitat drawer (src/shell/) share one copy. No DOM here.
 import { compatLine, compatRisks } from '../../scene/territory';
-import { pairBasis } from '../stockSummary';
+import { pairBasis, preyEstimateTag } from '../stockSummary';
 import { isJudgment } from '../../data/ruleStatus';
 import { spaceFit, tankExtent, type SpaceFit } from '../../scene/space';
 import { IDEAL_MAX, isOver, plural, type Stocking } from '../../scene/stocking';
@@ -95,7 +95,7 @@ export function tileState(S: TankSetup, r: Stocking, units: Units = 'cm'): TileS
     space: calm(bar(r.spacePercent)), min: mb.level === 'over' && !hard && mb.text !== 'Not assessed' ? { ...mb, level: 'near', text: 'Below an estimate' } : mb, mins, head: hard && head.level !== 'over' ? { ...head, level: 'over', text: 'Too small' } : !hard && mins.some(w => w.level === 'over') && head.level === 'ok' ? { ...head, level: 'near' } : head,
     water: calm(bar(r.waterPercent)), floor: calm(bar(r.floorPercent)), spaceBy: r.spaceBy, topFloor: topBy(r, 'floor'),
     topSpace: topBy(r, r.spaceBy === 'floor' ? 'floor' : 'space'), topMin: topMin(m, units), reason: r.reasons.join(' '), filter, // every reason, the fix that would bring it under 100 % too (the sidebar line moved here, Nathan 2026-10-22)
-    ...(limit ? { limit, fit } : {}), ...(cr ? { compat: { level: cr.level === 'high' ? 'over' as const : 'near' as const, text: compatLine(cr, m => { const b = pairBasis(m.t, m.s, m.o); return !!b && isJudgment(b.ids, b.fields); }) } } : {}),
+    ...(limit ? { limit, fit } : {}), ...(cr ? { compat: { level: cr.level === 'high' ? 'over' as const : 'near' as const, text: compatLine(cr, m => { const b = pairBasis(m.t, m.s, m.o); return !!b && isJudgment(b.ids, b.fields) && (preyEstimateTag(b) ?? true); }) } } : {}),
   };
 }
 
