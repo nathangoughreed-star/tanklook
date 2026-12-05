@@ -897,6 +897,13 @@
       "state": "nathan-decision",
       "stage": "verifying",
       "verified": "2026-12-05T20:35:43Z"
+    },
+    "R308": {
+      "next": "claude",
+      "action": "PT1: B-20 plant trait schema + draft data (no migration)",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:37:19Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
