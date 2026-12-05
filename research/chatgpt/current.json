@@ -864,10 +864,10 @@
     },
     "R303": {
       "next": "claude",
-      "action": "SG1 queued (ready/sg1-save-safety-008be6-107e41f9a); SG2 implementing. After live: UI check of SaveBar/dot on screen (SG1 did not see it), then R296",
+      "action": "SG1 queued (107e41f9a), SG2 queued (ba79020e0; follow-on: tech.rows salinity/saltmix drop); after live: on-screen check of SaveBar/saved dot and New-tank replace question, then R296",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T20:14:31Z"
+      "verified": "2026-12-05T20:20:16Z"
     },
     "R304": {
       "next": "claude",
@@ -876,6 +876,20 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-05T20:14:03Z"
+    },
+    "R305": {
+      "next": "claude",
+      "action": "RM1 queued (ready/rm1-matrix-1aa99a-5405d4514): 44 fixtures, 18 decided baseline!=intended gaps; ChatGPT writeup after it lands",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:32:24Z"
+    },
+    "R307": {
+      "next": "claude",
+      "action": "RF1: B-21 source compat flags (no UI/rule change)",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:19:11Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
