@@ -876,6 +876,13 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-05T20:14:03Z"
+    },
+    "R305": {
+      "next": "claude",
+      "action": "RM1: B-10 regression matrix",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:17:43Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
