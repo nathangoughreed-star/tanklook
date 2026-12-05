@@ -864,18 +864,32 @@
     },
     "R303": {
       "next": "claude",
-      "action": "SG1 (B-1..4, B-7, B-9 store/boot) and SG2 (B-6, B-8 parser/guard) implementing; briefs prompts/lane-SG1-save-safety.md, prompts/lane-SG2-parser-guard.md",
+      "action": "SG1 queued (107e41f9a), SG2 queued (ba79020e0; follow-on: tech.rows salinity/saltmix drop); after live: on-screen check of SaveBar/saved dot and New-tank replace question, then R296",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T19:58:18Z"
+      "verified": "2026-12-05T20:20:16Z"
     },
     "R304": {
       "next": "claude",
-      "action": "SG3: B-5 growth preview semantics per owner decision 2 (Keep/Discard before Save/Share; Cancel stays; reload restores committed design)",
-      "state": "ready",
-      "stage": "approved",
-      "blocker": "SG1 must queue first (shared store.ts undo internals)",
-      "verified": "2026-12-05T19:59:27Z"
+      "action": "SG3 implementing B-5 (based on SG1's queued entry)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-05T20:14:03Z"
+    },
+    "R305": {
+      "next": "claude",
+      "action": "RM1: B-10 regression matrix",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:17:43Z"
+    },
+    "R307": {
+      "next": "claude",
+      "action": "RF1: B-21 source compat flags (no UI/rule change)",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:19:11Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
