@@ -162,6 +162,9 @@ Answered 11-13: decisions 2, 3, 5 (mock up Print), 6-14, most of 4; R8 fix; R10 
 | R306 | 12-05 | B-15 reproduce the tank-minimum and physical-width cases (axolotl, comets, yellow tang, oscar; body plans for a width floor); report only, no stocking-rule change | TW1 | - | - | - | lane started 12-05 |
 | R307 | 12-05 | B-21 source the biological compatibility flags (temper, predator, nip, slow) and label numeric thresholds as estimates; research + data, no UI change | RF1 | - | - | - | lane started 12-05 |
 | R308 | 12-05 | B-20 research + schema design for the unified plant trait table; no migration of live consumers | PT1 | - | - | - | lane started 12-05 |
+| R309 | 12-05 | Width floor per body plan (1.0x + 10 % slack; eels and knifefish exempt; axolotl 9.8 in), volume Caution under 0.67x sourced gallons, de-average 5 tankmin.json rows (B-15 follow-on, decision 1) | TW1 | - | - | - | started 12-05; lands as a reviewed RM1 matrix diff |
+| R310 | 12-05 | Fix 10 temper values the sources contradict (Denison barb, emperor scorpion, redclaw, CPO, axolotl, snowflake moray, bicolor blenny, naso tang, yellowtail blue damsel; tailspot blenny after name check) | RF1 | - | - | - | started 12-05; RM1 matrix diff |
+| R311 | 12-05 | Predation lines with a sourced flag and an estimated size cut-off: "eats smaller fish (sourced); size cut-off is our estimate" | RF1 | - | - | - | started 12-05; RM1 matrix diff |
 
 ## Closed (seen on live)
 

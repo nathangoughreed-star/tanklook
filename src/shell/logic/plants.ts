@@ -56,7 +56,7 @@ export interface GrowthView {
   ask: boolean; running: boolean;
   disabled: string;
 }
-export interface GrowState { goal: { t: number; feed: GrowFeed } | null; sess: { mark: number } | null; left: number; held: boolean }
+export interface GrowState { goal: { t: number; feed: GrowFeed } | null; sess: { mark: number; base: string } | null; left: number; held: boolean }
 export const newGrowState = (): GrowState => ({ goal: null, sess: null, left: 0, held: false });
 export function growthView(s: TankSetup, g: GrowState): GrowthView {
   const t = g.goal?.t ?? (g.sess || s.grow.mode === 'abs' ? s.grow.time : 0), plants = s.items.filter(it => it.kind === 'plant'), over = plants.filter(it => (it.growth ?? 0) >= 1).length;
@@ -107,11 +107,18 @@ export function createGrowth(store: Store, onChange: () => void, hooks: GrowHook
     onChange();
   };
   const to = (t: number, feed: GrowFeed) => {
-    if (!st.sess) { store.seal(); st.sess = { mark: store.mark }; edit(s => beginGrow(s)); }
+    if (!st.sess) {
+      store.seal(); const base = JSON.stringify(store.scene);
+      st.sess = { mark: store.mark, base };
+      store.preview = { base, keep: () => keep(), discard: () => discard(), label: 'Time preview' };   // SG3 (D5): the autosave writes `base` while this is open; Save and Share ask Keep / Discard first
+      edit(s => beginGrow(s));
+    }
     st.goal = { t, feed }; if (!handle) step();
   };
-  const stop = () => { if (handle) cancel(handle); handle = 0; st.goal = null; st.left = 0; waits.clear(); st.sess = null; };
+  const stop = () => { const sessBase = st.sess?.base; if (handle) cancel(handle); handle = 0; st.goal = null; st.left = 0; waits.clear(); st.sess = null; if (store.preview?.base === sessBase) store.preview = null; };
   const unsub = store.subscribe(kind => { if (st.sess && !own && (kind === 'scene' || kind === 'load')) { if (kind === 'load') { stop(); onChange(); } else keep(); } });
+  /** Discard: back to the design as it was before the preview, the preview's steps gone from history. When the undo mark is gone (more than 200 steps of preview) the saved text of that design is put back instead. */
+  function discard() { const sess = st.sess; if (!sess) return; stop(); if (!store.rollback(sess.mark)) store.revertTo(sess.base); onChange(); }
   function keep() { const sess = st.sess; if (!sess) return; stop(); edit(s => endGrow(s), { history: false }); store.squash(sess.mark); onChange(); }
   return {
     state: st,
@@ -120,7 +127,9 @@ export function createGrowth(store: Store, onChange: () => void, hooks: GrowHook
     /** let go of the slider */
     release() { st.held = false; onChange(); },
     keep,
-    undo() { const sess = st.sess; if (!sess) return; stop(); store.rollback(sess.mark); onChange(); },
+    /** Discard the preview (the panel's button, Ctrl+Z, leaving the panel, Save / Share's answer). */
+    discard,
+    undo: discard,
     setFeed(feed: GrowFeed) {
       if (st.sess) to(st.goal?.t ?? store.tank.grow.time, feed); // the preview regrows at the new speed
       else { store.seal(); edit(s => { s.grow.feed = feed; }, {}); }
@@ -128,12 +137,13 @@ export function createGrowth(store: Store, onChange: () => void, hooks: GrowHook
     },
     setMode(mode: GrowMode) {
       const t = st.goal?.t ?? (st.sess ? store.tank.grow.time : 0), feed = st.goal?.feed ?? store.tank.grow.feed;
-      if (st.sess) { const { mark } = st.sess; stop(); store.rollback(mark); } // a preview starts over from the new Time 0
+      if (st.sess) discard(); // a preview starts over from the new Time 0
       store.seal(); edit(s => { s.grow.mode = mode; s.grow.time = 0; }, {});
       if (t > 0) to(t, feed); else store.seal();
       onChange();
     },
-    dispose() { stop(); unsub(); },
+    /** Leaving the panel closes an unconfirmed preview: the design goes back to what it was before it (D5). */
+    dispose() { discard(); stop(); unsub(); },
   };
 }
 export type Growth = ReturnType<typeof createGrowth>;

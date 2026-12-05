@@ -31,6 +31,68 @@ export interface UpdateOptions {
 
 const COALESCE_MS = 1200, MAX_HISTORY = 200;
 export const STORAGE_KEY = 'tanklook.scene';
+/** SG1 (R303): where an autosave the parser rejected is kept (byte for byte) before anything writes over the slot. */
+export const UNREADABLE_KEY = 'tanklook.scene.unreadable';
+/** SG1: the camera of the autosave, written alone when only the camera moved (a camera move must never rewrite the design: another tab may have saved a newer one). */
+export const CAMERA_KEY = 'tanklook.scene.cam';
+/** SG1: a tab that was closed while another tab's save stood in its way leaves its own version here (never overwrites the slot). */
+export const OTHER_TAB_KEY = 'tanklook.scene.other-tab';
+
+/** The page's localStorage, or undefined when the browser blocks it (with site data blocked, reading the property itself throws). */
+export function storageOf(): Storage | undefined { try { return globalThis.localStorage ?? undefined; } catch { return undefined; } }
+
+const NO_CAMERA = (k: string, v: unknown) => (k === 'camera' || k === 'camLock' ? undefined : v);
+/** A saved text without its cameras: what stays the same while only the camera moves. null = not JSON. */
+export function contentKeyOf(text: string): string | null { try { return JSON.stringify(JSON.parse(text), NO_CAMERA); } catch { return null; } }
+/** The cameras of `text` as the camera record; `sig` ties it to the design in the autosave slot (`slot`, default `text` itself), so a design saved afterwards makes it stale. null = nothing to record. */
+export function cameraRecordOf(text: string, slot: string = text): string | null {
+  try {
+    const o = JSON.parse(text) as { tanks?: { camera?: unknown }[]; camLock?: unknown }, key = contentKeyOf(slot);
+    if (!key || !Array.isArray(o.tanks)) return null;
+    return JSON.stringify({ sig: sigOf(key), lock: o.camLock === true, cams: o.tanks.map(t => t.camera ?? null) });
+  } catch { return null; }
+}
+/** A short fingerprint (FNV-1a plus the length) of a content key. */
+export function sigOf(key: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36) + key.length.toString(36);
+}
+/** The saved text with the camera record laid over its cameras, when the record was taken with exactly this design (and still parses); else the text itself. */
+function withCamera(txt: string, st: Storage | undefined): string {
+  try {
+    const raw = st?.getItem(CAMERA_KEY); if (!raw) return txt;
+    const rec = JSON.parse(raw) as { sig?: unknown; lock?: unknown; cams?: unknown }, key = contentKeyOf(txt);
+    if (!key || rec.sig !== sigOf(key)) return txt;
+    const o = JSON.parse(txt) as { tanks: { camera?: unknown }[]; camLock?: unknown };
+    if (!Array.isArray(rec.cams) || rec.cams.length !== o.tanks.length) return txt;
+    o.tanks.forEach((t, i) => { if (rec.cams && (rec.cams as unknown[])[i]) t.camera = (rec.cams as unknown[])[i]; });
+    if (typeof rec.lock === 'boolean') o.camLock = rec.lock;
+    const out = JSON.stringify(o);
+    return parseScene(out).warnings.length === parseScene(txt).warnings.length ? out : txt;   // the cameras go through the parser's own checks
+  } catch { return txt; }
+}
+/** Keep the raw text of an unreadable autosave under UNREADABLE_KEY; true only when it is there, byte for byte. */
+function quarantine(st: Storage | undefined, txt: string): boolean {
+  try {
+    if (!st) return false;
+    if (st.getItem(UNREADABLE_KEY) !== txt) st.setItem(UNREADABLE_KEY, txt);
+    return st.getItem(UNREADABLE_KEY) === txt;
+  } catch { return false; }
+}
+export interface LocalLoad {
+  scene: Scene | null;
+  /** why the autosave could not be opened (a missing save is not an error) */
+  error?: string;
+  /** what the parser changed or dropped on the way in (unknown species, retired pieces ...): shown to the person, not discarded */
+  warnings: string[];
+  /** the autosave's text as found (null = nothing there, or storage unreadable) */
+  raw: string | null;
+  /** an unreadable save was copied to UNREADABLE_KEY (byte for byte) */
+  quarantined?: boolean;
+  /** an unreadable save could NOT be copied (storage full): the slot must keep it, see Store.holdSlot */
+  held?: boolean;
+}
 
 /** Custom terrain (a swamp's land, since 2026-10-16) is drawn in the substrate, so it always has its substrate shown:
  *  the Substrate panel then says what you see, not "Bare bottom" (audit #15). */
@@ -57,6 +119,8 @@ export class Store {
   /** Per view: does the panel's editing apply to that tank (the "Edit" box on each view's tab). UI state, not saved. */
   editOn: boolean[] = [true, false];
   private undoStack: string[] = [];
+  /** SG3 (R304, D6): how many entries have ever been shifted out of the front of undoStack at the history cap. A mark is `undoBase + length`, a sequence number that stays true when the cap drops the oldest step. */
+  private undoBase = 0;
   private redoStack: string[] = [];
   private lastKey: string | null = null;
   private lastTime = 0;
@@ -65,12 +129,15 @@ export class Store {
   lastCam = 0;
   /** What the last 'load' was: a new scene (open, new, a start) or undo / redo stepping through history. */
   loadedBy: 'replace' | 'history' = 'replace';
+  /** SG3 (R304, D5): the growth Time preview, while one is open (the shell's createGrowth sets it, clears it when the preview ends). `base` is the design as it was before the preview: it is what the autosave writes while the preview is open, so a reload or a closed tab comes back to the committed design and a preview daughter or a half-grown plant is never serialized. `keep` / `discard` close the preview (Save and Share ask which first); Undo and replace discard it. */
+  preview: { base: string; keep(): void; discard(): void; label: string } | null = null;
   /** Project revision (DX0): bumped by every design change (update of kind 'scene' / 'load', replace, undo, redo); never rewound by undo, so a proposal made against an earlier rev can never match again. Camera moves and selection do not count. A proposal is session state: it is not saved. */
   rev = 0;
 
   constructor(scene: Scene = emptyScene()) {
     this.scene = scene;
     this.editOn = [0, 1].map(k => k === scene.active);
+    setGlassUnits(scene.units);   // D10: a tank saved in centimetres uses its own glass table from the first build
     // nothing starts selected (Nathan 2026-10-13: a refresh or an opened tank showed a fish highlighted)
   }
 
@@ -316,7 +383,7 @@ export class Store {
 
   private pushUndo() {
     this.undoStack.push(JSON.stringify(this.scene));
-    if (this.undoStack.length > MAX_HISTORY) { this.undoStack.shift(); this.loadDepth = Math.max(0, this.loadDepth - 1); }
+    if (this.undoStack.length > MAX_HISTORY) { this.undoStack.shift(); this.undoBase++; this.loadDepth = Math.max(0, this.loadDepth - 1); }
     this.redoStack = [];
   }
   /** Undo depth right after the last whole-scene replace (open, new, shared link): history at or below it is another tank, not an edit. */
@@ -329,23 +396,33 @@ export class Store {
   }
   get canUndo() { return this.undoStack.length > 0; }
   get canRedo() { return this.redoStack.length > 0; }
-  undo() { if (this.frozen) { this.onBlocked?.(); return; } this.step(this.undoStack, this.redoStack); }
+  undo() { if (this.frozen) { this.onBlocked?.(); return; } if (this.preview) { this.preview.discard(); return; } this.step(this.undoStack, this.redoStack); }
   redo() { if (this.frozen) { this.onBlocked?.(); return; } this.step(this.redoStack, this.undoStack); }
   /** The undo depth now, for squash / rollback: a preview (the growth Time slider) that is kept or undone as a whole. */
-  get mark() { return this.undoStack.length; }
-  /** Every step since `mark` becomes one undo step (the preview kept). */
-  squash(mark: number) { if (this.undoStack.length > mark + 1) this.undoStack.length = mark + 1; this.seal(); }
-  /** Back to the scene at `mark`, the steps since dropped from history (the preview undone). */
-  rollback(mark: number) {
-    if (this.undoStack.length <= mark) return;
-    const snap = this.undoStack[mark]; this.undoStack.length = mark;
-    this.restore(snap);
+  get mark() { return this.undoBase + this.undoStack.length; }
+  /** Every step since `mark` becomes one undo step (the preview kept). A mark that the history cap has since dropped is refused (console error): the steps stay as they are. */
+  squash(mark: number) {
+    const m = mark - this.undoBase;
+    if (m < 0) { console.error('squash: the undo mark fell off the history cap'); return; }
+    if (this.undoStack.length > m + 1) this.undoStack.length = m + 1;
+    this.seal();
   }
+  /** Back to the scene at `mark`, the steps since dropped from history (the preview undone). true = done; false = nothing to roll back to (no step since the mark, or the mark fell off the history cap). */
+  rollback(mark: number): boolean {
+    const m = mark - this.undoBase;
+    if (m < 0) { console.error('rollback: the undo mark fell off the history cap'); return false; }
+    if (this.undoStack.length <= m) return false;
+    const snap = this.undoStack[m]; this.undoStack.length = m;
+    this.restore(snap);
+    return true;
+  }
+  /** Put the design back to this exact text (a scene as `JSON.stringify` wrote it) without touching history: the way out when a mark is gone. */
+  revertTo(snap: string) { this.restore(snap); }
   /** The whole editable state (scene + both history stacks), for a session that borrows the design and must give it back exactly (Discovery, AB9). */
-  snapshotAll() { return { scene: JSON.stringify(this.scene), undo: [...this.undoStack], redo: [...this.redoStack], loadDepth: this.loadDepth }; }
+  snapshotAll() { return { scene: JSON.stringify(this.scene), undo: [...this.undoStack], redo: [...this.redoStack], loadDepth: this.loadDepth, base: this.undoBase }; }
   /** Put the design and its undo / redo history back exactly as `snapshotAll` saw them (the view / camera is not part of it). */
-  restoreAll(s: { scene: string; undo: string[]; redo: string[]; loadDepth: number }) {
-    this.undoStack = [...s.undo]; this.redoStack = [...s.redo]; this.loadDepth = s.loadDepth; this.restore(s.scene);
+  restoreAll(s: { scene: string; undo: string[]; redo: string[]; loadDepth: number; base?: number }) {
+    this.undoStack = [...s.undo]; this.redoStack = [...s.redo]; this.loadDepth = s.loadDepth; this.undoBase = s.base ?? 0; this.restore(s.scene);
   }
   private step(from: string[], to: string[]) {
     const snap = from.pop(); if (!snap) return;
@@ -360,6 +437,9 @@ export class Store {
     if (lock) for (const t of this.scene.tanks) t.camera = { ...this.scene.tanks[0].camera };
     this.scene.active = Math.min(this.scene.active, this.scene.tanks.length - 1);
     this.syncEditOn();
+    // D8: the tank the panel shows is always one of the tanks it edits (the snapshot's `active` may be the one that was un-ticked since)
+    if (this.scene.tanks.length > 1 && this.editOn.some(Boolean) && !this.editOn[this.scene.active]) this.scene.active = this.editOn.findIndex(Boolean);
+    setGlassUnits(this.scene.units);   // D10: undoing a units switch brings the old glass table back
     this.seal();
     if (this.selId != null && !this.tank.fish.some(f => f.id === this.selId)) this.selId = this.tank.fish.at(-1)?.id ?? null;
     if (this.selItem != null && !this.tank.items.some(it => it.id === this.selItem)) this.selItem = null;
@@ -381,6 +461,7 @@ export class Store {
 
   /** Replace the whole scene (open file, new). Undoable. */
   replace(scene: Scene) {
+    this.preview?.discard();   // SG3: an open growth preview is closed first, so the undo step holds the committed design, not the half-grown one
     this.pushUndo(); this.seal();
     this.loadDepth = this.undoStack.length;
     this.scene = scene; this.rev++; for (const t of scene.tanks) ensureUids(t);
@@ -393,28 +474,44 @@ export class Store {
   /** IV1: while Discovery is open this holds the design as it was found (Store.snapshotAll().scene). Autosave then persists THAT design, plus the requirements (locks, switches, brief, constraints) as they are now, so a reload or crash mid-Discovery never stores a preview write. */
   persistBase: string | undefined;
   persistText(): string {
-    if (!this.persistBase) return JSON.stringify(this.scene);
+    const pv = this.preview?.base, from = pv ?? this.persistBase;   // SG3: an open growth preview persists the design from before it (see `preview`)
+    if (!from) return JSON.stringify(this.scene);
     try {
-      const base = JSON.parse(this.persistBase) as Scene;
-      if (base.tanks.length !== this.scene.tanks.length) return this.persistBase;
-      base.tanks.forEach((t, i) => { const c = this.scene.tanks[i] as unknown as Record<string, unknown>, b = t as unknown as Record<string, unknown>; for (const k of ['locks', 'discoverOn', 'brief', 'constraints']) { if (k in c) b[k] = c[k]; else delete b[k]; } });
+      const base = JSON.parse(from) as Scene;
+      if (base.tanks.length !== this.scene.tanks.length) return from;
+      const keys = pv ? ['locks', 'discoverOn', 'brief', 'constraints', 'camera'] : ['locks', 'discoverOn', 'brief', 'constraints'];   // (the framing is remembered through a preview; the camera is not part of the design)
+      base.tanks.forEach((t, i) => { const c = this.scene.tanks[i] as unknown as Record<string, unknown>, b = t as unknown as Record<string, unknown>; for (const k of keys) { if (k in c) b[k] = c[k]; else delete b[k]; } });
+      if (pv) base.camLock = this.scene.camLock;
       return JSON.stringify(base);
-    } catch { return this.persistBase; }
+    } catch { return from; }
   }
-  saveLocal(storage: Storage | undefined = globalThis.localStorage) {
-    try { storage?.setItem(STORAGE_KEY, this.persistText()); } catch { /* storage full or blocked: autosave is best-effort */ }
+  /** SG1: set while an unreadable autosave could not be copied aside (storage full): the slot still holds the only copy, so no save may overwrite it until the person has downloaded it or chosen to replace it. */
+  slotHold: string | null = null;
+  /** Write the autosave. true = it is in storage. false = it is NOT (storage blocked or full, or the slot is held): the caller must not say "saved". */
+  saveLocal(storage?: Storage, text: string = this.persistText()): boolean {
+    if (this.slotHold != null) return false;
+    try { const st = storage ?? storageOf(); if (!st) return false; st.setItem(STORAGE_KEY, text); return true; } catch { return false; }
   }
-  /** SL2: like loadLocal, but tells a missing save (first visit) from a corrupt or incompatible one (error = the reason, shown on the start screen). */
-  static loadLocalChecked(storage: Storage | undefined = globalThis.localStorage): { scene: Scene | null; error?: string } {
+  /** SL2 / SG1: like loadLocal, but tells a missing save (first visit) from a corrupt or incompatible one (error = the reason; the raw text is first copied to UNREADABLE_KEY) and returns the parser's warnings. */
+  static loadLocalChecked(storage?: Storage): LocalLoad {
+    const st = storage ?? storageOf();
     let txt: string | null = null;
-    try { txt = storage?.getItem(STORAGE_KEY) ?? null; } catch { return { scene: null }; }
-    if (!txt) return { scene: null };
-    try { return { scene: parseScene(txt).scene }; } catch (e) { return { scene: null, error: e instanceof Error ? e.message : 'unreadable' }; }
-  }
-  static loadLocal(storage: Storage | undefined = globalThis.localStorage): Scene | null {
+    try { txt = st?.getItem(STORAGE_KEY) ?? null; } catch { return { scene: null, warnings: [], raw: null }; }
+    if (!txt) return { scene: null, warnings: [], raw: null };
     try {
-      const txt = storage?.getItem(STORAGE_KEY);
-      return txt ? parseScene(txt).scene : null;
+      const r = parseScene(txt);
+      let scene = r.scene;
+      const laid = withCamera(txt, st); if (laid !== txt) scene = parseScene(laid).scene;
+      return { scene, warnings: r.warnings, raw: txt };
+    } catch (e) {
+      const quarantined = quarantine(st, txt);
+      return { scene: null, error: e instanceof Error ? e.message : 'unreadable', warnings: [], raw: txt, quarantined, held: !quarantined };
+    }
+  }
+  static loadLocal(storage?: Storage): Scene | null {
+    try {
+      const txt = (storage ?? storageOf())?.getItem(STORAGE_KEY);
+      return txt ? parseScene(withCamera(txt, storage ?? storageOf())).scene : null;
     } catch { return null; }
   }
 }

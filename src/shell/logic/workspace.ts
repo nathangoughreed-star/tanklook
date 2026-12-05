@@ -36,7 +36,7 @@ export interface Visit { snap: ReturnType<Store['snapshotAll']> }
 /** Remember the design and its undo / redo history exactly as they are right now (the view and camera are not part of it). */
 export const enterVisit = (store: Store): Visit => ({ snap: store.snapshotAll() });
 /** Has anything changed since the visit began? (undo back to the entry point counts as unchanged.) */
-export const visitDirty = (store: Store, v: Visit): boolean => store.mark !== v.snap.undo.length || JSON.stringify(store.scene) !== v.snap.scene;
+export const visitDirty = (store: Store, v: Visit): boolean => store.mark !== (v.snap.base ?? 0) + v.snap.undo.length || JSON.stringify(store.scene) !== v.snap.scene;
 /** Put the design back as it was on entry, and the undo / redo stacks with it: one click undoes the whole visit. */
 export function revertVisit(store: Store, v: Visit): void {
   if (!visitDirty(store, v)) return;

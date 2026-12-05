@@ -1,0 +1,50 @@
+[
+ {
+  "id": "planted-orbitfix-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-orbitfix-uni",
+  "dist": "dist-po1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-orbitfix-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "blackwater-orbitfix-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "blackwater-orbitfix-uni",
+  "dist": "dist-po1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "blackwater-orbitfix-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ }
+]

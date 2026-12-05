@@ -33,8 +33,18 @@ export function libraryRows(st?: St): LibRow[] {
 }
 export const EMPTY_LIBRARY = 'No saved tanks yet in this browser. Save puts the tank you are working on here.';
 
-/** What the header says about where this project lives. */
-export function savedLine(scene: Scene, autosaved: boolean, st?: St): string {
+/** SG1: why the autosave is not in storage (the dot's tooltip says it; the notice bar offers the way out). */
+export type SaveProblem = 'full' | 'blocked' | 'held' | 'stale';
+export const PROBLEM_LINE: Record<SaveProblem, string> = {
+  full: 'Not saved: storage is full',
+  blocked: 'Not saved: this browser is blocking site storage',
+  held: 'Not saved: your earlier save is being kept safe',
+  stale: 'Not saved: this tank was changed in another tab',
+};
+
+/** What the header says about where this project lives. A save problem always wins: the line never says "saved" while the autosave is not in storage. */
+export function savedLine(scene: Scene, autosaved: boolean, st?: St, problem?: SaveProblem | null): string {
+  if (problem) return PROBLEM_LINE[problem];
   const plan = planSave(scene, st), cur = libId(st);
   const inLib = plan.kind === 'update' && plan.existing?.id === cur;
   if (!autosaved) return 'Saving…';
@@ -63,4 +73,9 @@ export function hashOf(pasted: string): string | null {
 export function startMode(restored: unknown, error?: string): { mode: 'resume' | 'new'; message?: string } {
   if (restored) return { mode: 'resume' };
   return { mode: 'new', message: error ? `Your last saved tank could not be opened (${error}). This is a new tank; use ... > Open to find a saved one.` : undefined };
+}
+
+/** SG1: what resume says when the parser changed or dropped something of the saved tank (one line; null = nothing to say). */
+export function resumeWarning(warnings: readonly string[]): string | null {
+  return warnings.length ? `Your last tank was opened, but ${warnings.map(w => w.replace(/[.\s]+$/, '')).join('; ')}.` : null;
 }

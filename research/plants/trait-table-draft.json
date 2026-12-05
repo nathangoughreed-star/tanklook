@@ -1,0 +1,4996 @@
+{
+ "meta": {
+  "lane": "PT1 (R308, B-20), research and schema stage only",
+  "date": "2026-12-05",
+  "baseCommit": "06c2dc354",
+  "note": "Draft data for the unified plant trait table. NOT wired to src/. Every field is {value, status, sources, note} or {value:null, status:\"unsourced\", reason, proposed}. status: sourced = two or more pages read agree or the field is a direct quote; single-source = one page; partial = the source covers a related species or only part of the claim; unsourced = null, with the current code value under proposed. PAR numbers are unsourced for every plant: no page read gives PAR.",
+  "temperatureUnits": "deg F (converted from Flowgrow deg C, rounded)",
+  "depthUnits": "inches",
+  "khUnits": "dKH",
+  "sourceWeights": "Flowgrow = hobby grower database (primary for ranges); Aquasabi = seller, its botanical table is copied from Flowgrow (so not an independent second source for temperature, pH or KH), its \"Aquarium Plant Characteristics\" box and prose are its own; Guidarium = editorial hobby site with templated profiles (low weight, used as the independent second source for temperature and pH); Seachem = manufacturer FAQ (direct on liquid carbon); Aquarium Co-Op = seller blog; NORA = peer-reviewed abstract.",
+  "blocked": "Tropica (tropica.com) answers automated requests with a bot check, so no Tropica page was read in PT1; fishkeepingworld returned 403 for most pages."
+ },
+ "coverage": [
+  {
+   "id": "anubias",
+   "sourcesRead": 4,
+   "twoSourced": 7,
+   "single": 1,
+   "nulls": 2
+  },
+  {
+   "id": "fern",
+   "sourcesRead": 5,
+   "twoSourced": 8,
+   "single": 1,
+   "nulls": 1
+  },
+  {
+   "id": "buce",
+   "sourcesRead": 3,
+   "twoSourced": 5,
+   "single": 3,
+   "nulls": 2
+  },
+  {
+   "id": "moss",
+   "sourcesRead": 5,
+   "twoSourced": 8,
+   "single": 1,
+   "nulls": 1
+  },
+  {
+   "id": "marimo",
+   "sourcesRead": 5,
+   "twoSourced": 8,
+   "single": 1,
+   "nulls": 1
+  },
+  {
+   "id": "crypt",
+   "sourcesRead": 3,
+   "twoSourced": 5,
+   "single": 3,
+   "nulls": 2
+  },
+  {
+   "id": "balansae",
+   "sourcesRead": 3,
+   "twoSourced": 7,
+   "single": 1,
+   "nulls": 2
+  },
+  {
+   "id": "sword",
+   "sourcesRead": 4,
+   "twoSourced": 6,
+   "single": 1,
+   "nulls": 3
+  },
+  {
+   "id": "ozelot",
+   "sourcesRead": 2,
+   "twoSourced": 5,
+   "single": 3,
+   "nulls": 2
+  },
+  {
+   "id": "grass",
+   "sourcesRead": 6,
+   "twoSourced": 6,
+   "single": 4,
+   "nulls": 0
+  },
+  {
+   "id": "sagittaria",
+   "sourcesRead": 3,
+   "twoSourced": 7,
+   "single": 1,
+   "nulls": 2
+  },
+  {
+   "id": "lotus",
+   "sourcesRead": 4,
+   "twoSourced": 7,
+   "single": 1,
+   "nulls": 2
+  },
+  {
+   "id": "hornwort",
+   "sourcesRead": 4,
+   "twoSourced": 7,
+   "single": 3,
+   "nulls": 0
+  },
+  {
+   "id": "anacharis",
+   "sourcesRead": 6,
+   "twoSourced": 8,
+   "single": 2,
+   "nulls": 0
+  },
+  {
+   "id": "stem",
+   "sourcesRead": 3,
+   "twoSourced": 6,
+   "single": 2,
+   "nulls": 2
+  },
+  {
+   "id": "ludwigia",
+   "sourcesRead": 3,
+   "twoSourced": 6,
+   "single": 2,
+   "nulls": 2
+  },
+  {
+   "id": "rotala",
+   "sourcesRead": 3,
+   "twoSourced": 6,
+   "single": 2,
+   "nulls": 2
+  },
+  {
+   "id": "stemred",
+   "sourcesRead": 2,
+   "twoSourced": 5,
+   "single": 3,
+   "nulls": 2
+  },
+  {
+   "id": "carpet",
+   "sourcesRead": 4,
+   "twoSourced": 7,
+   "single": 1,
+   "nulls": 2
+  },
+  {
+   "id": "hairgrass",
+   "sourcesRead": 3,
+   "twoSourced": 7,
+   "single": 1,
+   "nulls": 2
+  },
+  {
+   "id": "redroot",
+   "sourcesRead": 4,
+   "twoSourced": 8,
+   "single": 1,
+   "nulls": 1
+  },
+  {
+   "id": "salvinia",
+   "sourcesRead": 3,
+   "twoSourced": 8,
+   "single": 1,
+   "nulls": 1
+  },
+  {
+   "id": "frogbit",
+   "sourcesRead": 4,
+   "twoSourced": 8,
+   "single": 1,
+   "nulls": 1
+  },
+  {
+   "id": "lettuce",
+   "sourcesRead": 3,
+   "twoSourced": 6,
+   "single": 3,
+   "nulls": 1
+  }
+ ],
+ "plants": [
+  {
+   "id": "anubias",
+   "label": "Anubias",
+   "species": "Anubias barteri var. nana",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/anubias-barteri-var-nana",
+    "https://www.aquasabi.de/Anubias-barteri-var-nana_1",
+    "https://guidarium.com/plants/anubias-barteri",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "low to high",
+      "aquasabi": "Low",
+      "guidarium": "Low"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/anubias-barteri-var-nana",
+      "https://www.aquasabi.de/Anubias-barteri-var-nana_1",
+      "https://guidarium.com/plants/anubias-barteri"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 0
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      10,
+      40
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate. Flowgrow: grows under very low and strong light; spot algae under strong light, reduced by phosphate/iron or shade. A caution about algae, not a struggle.",
+     "proposed": 40
+    },
+    "brightNote": "Flowgrow: grows under very low and strong light; spot algae under strong light, reduced by phosphate/iron or shade. A caution about algae, not a struggle."
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/anubias-barteri-var-nana",
+     "https://www.aquasabi.de/Anubias-barteri-var-nana_1",
+     "https://guidarium.com/plants/anubias-barteri"
+    ],
+    "note": "Flowgrow: grows with or without CO2, may be beneficial; Aquasabi CO2: No; Guidarium: no added CO2 needed."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://guidarium.com/plants/anubias-barteri"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\"; Guidarium: Water column feeder"
+   },
+   "substrate": {
+    "value": "tied",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/anubias-barteri-var-nana",
+     "https://www.aquasabi.de/Anubias-barteri-var-nana_1",
+     "https://guidarium.com/plants/anubias-barteri"
+    ],
+    "note": "Guidarium: No substrate required"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      54,
+      86
+     ],
+     "optimumF": [
+      72,
+      79
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/anubias-barteri-var-nana",
+     "https://guidarium.com/plants/anubias-barteri"
+    ],
+    "note": "second source: 68-86 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/anubias-barteri-var-nana",
+     "https://guidarium.com/plants/anubias-barteri"
+    ],
+    "note": "Guidarium pH 6-8"
+   },
+   "kh": {
+    "value": [
+     0,
+     21
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/anubias-barteri-var-nana"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-15 dGH"
+   },
+   "growthClass": {
+    "value": "slow",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/anubias-barteri-var-nana",
+     "https://www.aquasabi.de/Anubias-barteri-var-nana_1",
+     "https://guidarium.com/plants/anubias-barteri"
+    ],
+    "note": "words: {\"flowgrow\":\"slow\",\"aquasabi\":\"Slow\",\"guidarium\":\"Slow\"}; current art=slow, nitrogen=slow"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/anubias-barteri-var-nana",
+     "https://www.aquasabi.de/Anubias-barteri-var-nana_1",
+     "https://guidarium.com/plants/anubias-barteri"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"very easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": "5 - 10 cm",
+    "usageFlowgrow": "Epiphyte (growing on hardscape), Cichlid proof plant, Midground, Nano tanks, Foreground, group",
+    "current": {
+     "needs": {
+      "band": "low",
+      "co2": "none",
+      "ferts": "none"
+     },
+     "response": {
+      "floor": 0,
+      "thrive": [
+       10,
+       40
+      ],
+      "algaeOver": 40,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "none",
+      "substrate": "tied",
+      "gain": "small"
+     },
+     "nitrogenClass": "slow",
+     "artSpeed": "slow",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "fern",
+   "label": "Java fern",
+   "species": "Microsorum (Leptochilus) pteropus",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/microsorum-pteropus",
+    "https://www.aquasabi.de/Microsorum-pteropus_1",
+    "https://guidarium.com/plants/java-fern",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3659369/",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "low to high",
+      "aquasabi": "Low",
+      "guidarium": "Low"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/microsorum-pteropus",
+      "https://www.aquasabi.de/Microsorum-pteropus_1",
+      "https://guidarium.com/plants/java-fern"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 0
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      10,
+      40
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate. Aquasabi: grows well under stronger and weaker light. Aquarium Co-Op: \"At the very high end range of light, you can actually burn or melt it.\"",
+     "proposed": 40
+    },
+    "brightNote": "Aquasabi: grows well under stronger and weaker light. Aquarium Co-Op: \"At the very high end range of light, you can actually burn or melt it.\""
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/microsorum-pteropus",
+     "https://www.aquasabi.de/Microsorum-pteropus_1",
+     "https://guidarium.com/plants/java-fern"
+    ],
+    "note": "Aquasabi: \"does not require the addition of fertiliser or CO2\"; Guidarium: none needed."
+   },
+   "carbon": {
+    "value": "co2",
+    "status": "sourced",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3659369/"
+    ],
+    "note": "mosses and ferns cannot use bicarbonate (Pedersen et al. 2013)"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://guidarium.com/plants/java-fern"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\"; Guidarium: Water column feeder"
+   },
+   "substrate": {
+    "value": "tied",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/microsorum-pteropus",
+     "https://www.aquasabi.de/Microsorum-pteropus_1",
+     "https://guidarium.com/plants/java-fern"
+    ],
+    "note": "Guidarium: No substrate required"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      86
+     ],
+     "optimumF": [
+      68,
+      82
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/microsorum-pteropus",
+     "https://guidarium.com/plants/java-fern"
+    ],
+    "note": "second source: 68-82 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/microsorum-pteropus",
+     "https://guidarium.com/plants/java-fern"
+    ],
+    "note": "Guidarium pH 6-8"
+   },
+   "kh": {
+    "value": [
+     0,
+     14
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/microsorum-pteropus"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-15 dGH"
+   },
+   "growthClass": {
+    "value": "slow",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/microsorum-pteropus",
+     "https://www.aquasabi.de/Microsorum-pteropus_1",
+     "https://guidarium.com/plants/java-fern"
+    ],
+    "note": "words: {\"flowgrow\":\"slow\",\"aquasabi\":\"Slow\",\"guidarium\":\"Slow\"}; current art=slow, nitrogen=slow"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/microsorum-pteropus",
+     "https://www.aquasabi.de/Microsorum-pteropus_1",
+     "https://guidarium.com/plants/java-fern"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"very easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Epiphyte (growing on hardscape), Background, Midground",
+    "current": {
+     "needs": {
+      "band": "low",
+      "co2": "none",
+      "ferts": "none"
+     },
+     "response": {
+      "floor": 0,
+      "thrive": [
+       10,
+       40
+      ],
+      "algaeOver": 40,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "none",
+      "substrate": "tied",
+      "gain": "small"
+     },
+     "nitrogenClass": "slow",
+     "artSpeed": "slow",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "buce",
+   "label": "Bucephalandra",
+   "species": "Bucephalandra sp. (Kedagang as the reference form)",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/bucephalandra-sp-kedagang",
+    "https://www.aquasabi.de/Bucephalandra-sp-Kedagang_1",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "low to high",
+      "aquasabi": "Low",
+      "guidarium": null
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/bucephalandra-sp-kedagang",
+      "https://www.aquasabi.de/Bucephalandra-sp-Kedagang_1"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 5
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      10,
+      40
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 40
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/bucephalandra-sp-kedagang",
+     "https://www.aquasabi.de/Bucephalandra-sp-Kedagang_1"
+    ],
+    "note": "Aquasabi: \"not very demanding\", best \"with... a good supply of CO2\"; Aquasabi CO2: No."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\""
+   },
+   "substrate": {
+    "value": "tied",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/bucephalandra-sp-kedagang",
+     "https://www.aquasabi.de/Bucephalandra-sp-Kedagang_1"
+    ]
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      68,
+      79
+     ],
+     "optimumF": [
+      68,
+      79
+     ]
+    },
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/bucephalandra-sp-kedagang"
+    ],
+    "note": "no independent second temperature source read"
+   },
+   "pH": {
+    "value": [
+     5,
+     7
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/bucephalandra-sp-kedagang"
+    ]
+   },
+   "kh": {
+    "value": [
+     0,
+     10
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/bucephalandra-sp-kedagang"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH)"
+   },
+   "growthClass": {
+    "value": "slow",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/bucephalandra-sp-kedagang",
+     "https://www.aquasabi.de/Bucephalandra-sp-Kedagang_1"
+    ],
+    "note": "words: {\"flowgrow\":\"slow\",\"aquasabi\":\"Slow\",\"guidarium\":null}; current art=slow, nitrogen=slow"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/bucephalandra-sp-kedagang",
+     "https://www.aquasabi.de/Bucephalandra-sp-Kedagang_1"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Easy\",\"guidarium\":null}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Epiphyte (growing on hardscape), Midground, Nano tanks, Foreground, group",
+    "current": {
+     "needs": {
+      "band": "low",
+      "co2": "none",
+      "ferts": "recommended"
+     },
+     "response": {
+      "floor": 5,
+      "thrive": [
+       10,
+       40
+      ],
+      "algaeOver": 40,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "none",
+      "substrate": "tied",
+      "gain": "small"
+     },
+     "nitrogenClass": "slow",
+     "artSpeed": "slow",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "moss",
+   "label": "Java moss",
+   "species": "Taxiphyllum barbieri",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/taxiphyllum-barbieri",
+    "https://www.aquasabi.de/Taxiphyllum-barbieri-Java-moss",
+    "https://guidarium.com/plants/java-moss",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3659369/",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "low to high",
+      "aquasabi": "Low",
+      "guidarium": "Low"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/taxiphyllum-barbieri",
+      "https://www.aquasabi.de/Taxiphyllum-barbieri-Java-moss",
+      "https://guidarium.com/plants/java-moss"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 5
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      10,
+      50
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 50
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/taxiphyllum-barbieri",
+     "https://www.aquasabi.de/Taxiphyllum-barbieri-Java-moss",
+     "https://guidarium.com/plants/java-moss"
+    ],
+    "note": "Aquasabi CO2: No; Guidarium: none needed. Mosses cannot use bicarbonate (Pedersen 2013), so dissolved CO2 is their only carbon."
+   },
+   "carbon": {
+    "value": "co2",
+    "status": "sourced",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3659369/"
+    ],
+    "note": "mosses and ferns cannot use bicarbonate (Pedersen et al. 2013)"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://guidarium.com/plants/java-moss"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\"; Guidarium: Water column feeder"
+   },
+   "substrate": {
+    "value": "tied",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/taxiphyllum-barbieri",
+     "https://www.aquasabi.de/Taxiphyllum-barbieri-Java-moss",
+     "https://guidarium.com/plants/java-moss"
+    ],
+    "note": "Guidarium: No substrate required"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      54,
+      93
+     ],
+     "optimumF": [
+      68,
+      86
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/taxiphyllum-barbieri",
+     "https://guidarium.com/plants/java-moss"
+    ],
+    "note": "second source: 59-86 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/taxiphyllum-barbieri",
+     "https://guidarium.com/plants/java-moss"
+    ],
+    "note": "Guidarium pH 5-8"
+   },
+   "kh": {
+    "value": [
+     0,
+     21
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/taxiphyllum-barbieri"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 0-20 dGH"
+   },
+   "growthClass": {
+    "value": "medium",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/taxiphyllum-barbieri",
+     "https://www.aquasabi.de/Taxiphyllum-barbieri-Java-moss",
+     "https://guidarium.com/plants/java-moss"
+    ],
+    "note": "words: {\"flowgrow\":\"medium\",\"aquasabi\":\"Slow\",\"guidarium\":\"Moderate\"}; current art=medium, nitrogen=slow"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/taxiphyllum-barbieri",
+     "https://www.aquasabi.de/Taxiphyllum-barbieri-Java-moss",
+     "https://guidarium.com/plants/java-moss"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"very easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Epiphyte (growing on hardscape), Plant for spawning, Nano tanks",
+    "current": {
+     "needs": {
+      "band": "low",
+      "co2": "none",
+      "ferts": "none"
+     },
+     "response": {
+      "floor": 5,
+      "thrive": [
+       10,
+       50
+      ],
+      "algaeOver": 50,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "none",
+      "substrate": "tied",
+      "gain": "small"
+     },
+     "nitrogenClass": "slow",
+     "artSpeed": "medium",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "marimo",
+   "label": "Marimo moss ball",
+   "species": "Aegagropila linnaei",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/aegagropila-linnaei",
+    "https://www.aquasabi.de/Aegagropila-linnaei_1",
+    "https://guidarium.com/plants/marimo-moss-ball",
+    "https://www.seachem.com/flourish-excel.php",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "low to high",
+      "aquasabi": "Low",
+      "guidarium": "Low"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/aegagropila-linnaei",
+      "https://www.aquasabi.de/Aegagropila-linnaei_1",
+      "https://guidarium.com/plants/marimo-moss-ball"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 5
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      5,
+      30
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate. Flowgrow: light low to high. \"Browns in strong light\" rests on CL1 pages (Wikipedia, Petco), not re-opened here.",
+     "proposed": 30
+    },
+    "brightNote": "Flowgrow: light low to high. \"Browns in strong light\" rests on CL1 pages (Wikipedia, Petco), not re-opened here."
+   },
+   "co2": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/aegagropila-linnaei",
+     "https://www.aquasabi.de/Aegagropila-linnaei_1",
+     "https://guidarium.com/plants/marimo-moss-ball"
+    ],
+    "note": "Aquasabi CO2: No; Guidarium: none needed."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "none"
+   },
+   "liquidCarbon": {
+    "value": "none",
+    "status": "sourced",
+    "sources": [
+     "https://www.seachem.com/flourish-excel.php"
+    ],
+    "note": "Seachem: \"the majority of the feedback we have gotten is that Flourish Excel has no negative effect on marimo balls\"; start small."
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://guidarium.com/plants/marimo-moss-ball"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\"; Guidarium: Water column feeder"
+   },
+   "substrate": {
+    "value": "loose",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/aegagropila-linnaei",
+     "https://www.aquasabi.de/Aegagropila-linnaei_1",
+     "https://guidarium.com/plants/marimo-moss-ball"
+    ],
+    "note": "sits loose on the bottom (library hint)"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      82
+     ],
+     "optimumF": [
+      59,
+      75
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/aegagropila-linnaei",
+     "https://guidarium.com/plants/marimo-moss-ball"
+    ],
+    "note": "second source: 41-77 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     6,
+     8.5
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/aegagropila-linnaei",
+     "https://guidarium.com/plants/marimo-moss-ball"
+    ],
+    "note": "Guidarium pH 6-8.5"
+   },
+   "kh": {
+    "value": [
+     2,
+     18
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/aegagropila-linnaei"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-20 dGH"
+   },
+   "growthClass": {
+    "value": "slow",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/aegagropila-linnaei",
+     "https://www.aquasabi.de/Aegagropila-linnaei_1",
+     "https://guidarium.com/plants/marimo-moss-ball"
+    ],
+    "note": "words: {\"flowgrow\":\"very slow\",\"aquasabi\":\"Very slow\",\"guidarium\":\"Slow\"}; current art=slow, nitrogen=slow"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/aegagropila-linnaei",
+     "https://www.aquasabi.de/Aegagropila-linnaei_1",
+     "https://guidarium.com/plants/marimo-moss-ball"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": "3 - 10 cm",
+    "usageFlowgrow": "Midground, Foreground, group",
+    "current": {
+     "needs": {
+      "band": "low",
+      "co2": "none",
+      "ferts": "none"
+     },
+     "response": {
+      "floor": 5,
+      "thrive": [
+       5,
+       30
+      ],
+      "algaeOver": 30,
+      "carbon": "co2",
+      "co2": "none",
+      "liquid": "none",
+      "root": "none",
+      "substrate": "tied",
+      "harm": {
+       "warmF": 77,
+       "brightPar": 50
+      }
+     },
+     "nitrogenClass": "slow",
+     "artSpeed": "slow",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "crypt",
+   "label": "Cryptocoryne",
+   "species": "Cryptocoryne wendtii",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-wendtii-green-gecko",
+    "https://www.aquasabi.de/Cryptocoryne-wendtii-Green_1",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "low to high",
+      "aquasabi": "Low",
+      "guidarium": null
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-wendtii-green-gecko",
+      "https://www.aquasabi.de/Cryptocoryne-wendtii-Green_1"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 5
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      20,
+      50
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 50
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-wendtii-green-gecko",
+     "https://www.aquasabi.de/Cryptocoryne-wendtii-Green_1"
+    ],
+    "note": "Aquasabi CO2: No, grows splendidly with CO2."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://www.aquasabi.de/Cryptocoryne-wendtii-Green_1"
+    ],
+    "note": "Aquarium Co-Op: crypts \"tend to feed from the substrate and will greatly benefit from root tabs\". Aquasabi wendtii page: grows splendidly \"with CO2 and fertilization\"; no page says it declines without tabs."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-wendtii-green-gecko",
+     "https://www.aquasabi.de/Cryptocoryne-wendtii-Green_1"
+    ]
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      59,
+      86
+     ],
+     "optimumF": [
+      72,
+      79
+     ]
+    },
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-wendtii-green-gecko"
+    ],
+    "note": "no independent second temperature source read"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-wendtii-green-gecko"
+    ]
+   },
+   "kh": {
+    "value": [
+     1,
+     18
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-wendtii-green-gecko"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH)"
+   },
+   "growthClass": {
+    "value": "medium",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-wendtii-green-gecko",
+     "https://www.aquasabi.de/Cryptocoryne-wendtii-Green_1"
+    ],
+    "note": "words: {\"flowgrow\":\"medium\",\"aquasabi\":\"Medium\",\"guidarium\":null}; current art=slow, nitrogen=slow"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     2,
+     3
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-wendtii-green-gecko",
+     "https://www.aquasabi.de/Cryptocoryne-wendtii-Green_1"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Easy\",\"guidarium\":null}"
+   },
+   "extras": {
+    "heightFlowgrow": "5 - 15 cm",
+    "usageFlowgrow": "Midground, Foreground, group",
+    "current": {
+     "needs": {
+      "band": "low",
+      "co2": "none",
+      "ferts": "recommended"
+     },
+     "response": {
+      "floor": 5,
+      "thrive": [
+       20,
+       50
+      ],
+      "algaeOver": 50,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "needed",
+      "substrate": "any",
+      "gain": "small"
+     },
+     "nitrogenClass": "slow",
+     "artSpeed": "slow",
+     "rootFeederNitrogen": true,
+     "plantDepthIn": [
+      2,
+      3
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "balansae",
+   "label": "Crypt balansae",
+   "species": "Cryptocoryne crispatula var. balansae",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae",
+    "https://www.aquasabi.de/Cryptocoryne-crispatula-var-balansae_1",
+    "https://guidarium.com/plants/balansae"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "low to high",
+      "aquasabi": "Low",
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae",
+      "https://www.aquasabi.de/Cryptocoryne-crispatula-var-balansae_1",
+      "https://guidarium.com/plants/balansae"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 8
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      15,
+      60
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 60
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae",
+     "https://www.aquasabi.de/Cryptocoryne-crispatula-var-balansae_1",
+     "https://guidarium.com/plants/balansae"
+    ],
+    "note": "Aquasabi: CO2 \"not absolutely necessary, but promotes growth\"."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae",
+     "https://www.aquasabi.de/Cryptocoryne-crispatula-var-balansae_1",
+     "https://guidarium.com/plants/balansae"
+    ],
+    "note": "Flowgrow/Aquasabi: grows well \"when continually supplied with sufficient nutrients via the water or the substrate\"; Aquasabi: substrate feeding \"promotes growth\" (not necessary). Guidarium: root feeder, moderate demand."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae",
+     "https://www.aquasabi.de/Cryptocoryne-crispatula-var-balansae_1",
+     "https://guidarium.com/plants/balansae"
+    ],
+    "note": "Guidarium: Nutrient-rich substrate preferred"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      46,
+      86
+     ],
+     "optimumF": [
+      68,
+      79
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae",
+     "https://guidarium.com/plants/balansae"
+    ],
+    "note": "second source: 68-82 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     6,
+     9
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae",
+     "https://guidarium.com/plants/balansae"
+    ],
+    "note": "Guidarium pH 6.5-8.5"
+   },
+   "kh": {
+    "value": [
+     5,
+     21
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 4-20 dGH"
+   },
+   "growthClass": {
+    "value": "medium",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae",
+     "https://www.aquasabi.de/Cryptocoryne-crispatula-var-balansae_1",
+     "https://guidarium.com/plants/balansae"
+    ],
+    "note": "words: {\"flowgrow\":\"medium\",\"aquasabi\":\"Medium\",\"guidarium\":\"Slow\"}; current art=medium, nitrogen=slow"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     2,
+     3
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/cryptocoryne-crispatula-var-balansae",
+     "https://www.aquasabi.de/Cryptocoryne-crispatula-var-balansae_1",
+     "https://guidarium.com/plants/balansae"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background, Midground, Specimen plant",
+    "current": {
+     "needs": {
+      "band": "low",
+      "co2": "none",
+      "ferts": "recommended"
+     },
+     "response": {
+      "floor": 8,
+      "thrive": [
+       15,
+       60
+      ],
+      "algaeOver": 60,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "needed",
+      "substrate": "any",
+      "gain": "small"
+     },
+     "nitrogenClass": "slow",
+     "artSpeed": "medium",
+     "rootFeederNitrogen": true,
+     "plantDepthIn": [
+      2,
+      3
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "sword",
+   "label": "Amazon sword",
+   "species": "Echinodorus grisebachii 'Bleherae' (Amazon sword)",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/echinodorus-grisebachii-bleherae",
+    "https://guidarium.com/plants/amazon-sword",
+    "https://guidarium.com/plants/broadleaf-sword",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": null,
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/echinodorus-grisebachii-bleherae",
+      "https://guidarium.com/plants/amazon-sword"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 8
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      15,
+      60
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 60
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-grisebachii-bleherae",
+     "https://guidarium.com/plants/amazon-sword"
+    ],
+    "note": "Guidarium: \"usually grows well without added CO2\"."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "large"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://guidarium.com/plants/amazon-sword",
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+    ],
+    "note": "Guidarium: \"root feeder\", \"high nutrient demand\", \"root tabs or an enriched bed matter more than frequent water-column dosing\"; Aquarium Co-Op: swords \"greatly benefit\", may need several tabs. No page says it declines without them."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-grisebachii-bleherae",
+     "https://guidarium.com/plants/amazon-sword"
+    ],
+    "note": "Guidarium: Nutrient-rich substrate preferred"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      64,
+      86
+     ],
+     "optimumF": [
+      72,
+      79
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-grisebachii-bleherae",
+     "https://guidarium.com/plants/amazon-sword"
+    ],
+    "note": "second source: 72-82 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     6,
+     7.5
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://guidarium.com/plants/amazon-sword"
+    ],
+    "note": "Flowgrow page has no pH"
+   },
+   "kh": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no KH on any page read; Guidarium gives GH 2-15 only"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-grisebachii-bleherae",
+     "https://guidarium.com/plants/amazon-sword"
+    ],
+    "note": "words: {\"flowgrow\":\"fast\",\"aquasabi\":null,\"guidarium\":\"Moderate\"}; current art=medium, nitrogen=medium"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     2,
+     4
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-grisebachii-bleherae",
+     "https://guidarium.com/plants/amazon-sword"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":null,\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "none",
+      "ferts": "recommended"
+     },
+     "response": {
+      "floor": 8,
+      "thrive": [
+       15,
+       60
+      ],
+      "algaeOver": 60,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "needed",
+      "substrate": "any",
+      "gain": "small"
+     },
+     "nitrogenClass": "medium",
+     "artSpeed": "medium",
+     "rootFeederNitrogen": true,
+     "plantDepthIn": [
+      2,
+      4
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "ozelot",
+   "label": "Echinodorus 'Ozelot'",
+   "species": "Echinodorus 'Ozelot'",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot",
+    "https://www.aquasabi.de/Echinodorus-Ozelot_1"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": null
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot",
+      "https://www.aquasabi.de/Echinodorus-Ozelot_1"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 10
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      20,
+      60
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 60
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot",
+     "https://www.aquasabi.de/Echinodorus-Ozelot_1"
+    ],
+    "note": "Aquasabi CO2: No; Aquasabi staff: CO2 \"very beneficial\"."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "large"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot",
+     "https://www.aquasabi.de/Echinodorus-Ozelot_1"
+    ],
+    "note": "Flowgrow: \"a nutrient-rich substrate and additional fertilisation benefit it\"; Aquasabi: \"prefers nutrient-rich bottom\"; Aquasabi staff answer: substrate fertilisation \"doesn't seem to be absolutely necessary\"."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot",
+     "https://www.aquasabi.de/Echinodorus-Ozelot_1"
+    ]
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      59,
+      86
+     ],
+     "optimumF": [
+      68,
+      82
+     ]
+    },
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot"
+    ],
+    "note": "no independent second temperature source read"
+   },
+   "pH": {
+    "value": [
+     5,
+     7
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot"
+    ]
+   },
+   "kh": {
+    "value": [
+     0,
+     21
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH)"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot",
+     "https://www.aquasabi.de/Echinodorus-Ozelot_1"
+    ],
+    "note": "words: {\"flowgrow\":\"fast\",\"aquasabi\":\"Fast\",\"guidarium\":null}; current art=medium, nitrogen=medium"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     2,
+     4
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/echinodorus-ozelot",
+     "https://www.aquasabi.de/Echinodorus-Ozelot_1"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Easy\",\"guidarium\":null}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "none",
+      "ferts": "recommended"
+     },
+     "response": {
+      "floor": 10,
+      "thrive": [
+       20,
+       60
+      ],
+      "algaeOver": 60,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "needed",
+      "substrate": "any",
+      "gain": "small"
+     },
+     "nitrogenClass": "medium",
+     "artSpeed": "medium",
+     "rootFeederNitrogen": true,
+     "plantDepthIn": [
+      2,
+      4
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "grass",
+   "label": "Vallisneria",
+   "species": "Vallisneria spiralis",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/vallisneria-spiralis",
+    "https://www.aquasabi.de/Vallisneria-spiralis_1",
+    "https://nora.nerc.ac.uk/id/eprint/516882/",
+    "https://seachem.zendesk.com/hc/en-us/articles/115000426233",
+    "https://www.seachem.com/flourish-excel.php",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": null
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/vallisneria-spiralis",
+      "https://www.aquasabi.de/Vallisneria-spiralis_1"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 10
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      15,
+      80
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 80
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/vallisneria-spiralis",
+     "https://www.aquasabi.de/Vallisneria-spiralis_1"
+    ],
+    "note": "Aquasabi CO2: No."
+   },
+   "carbon": {
+    "value": "carbonate",
+    "status": "partial",
+    "sources": [
+     "https://nora.nerc.ac.uk/id/eprint/516882/"
+    ],
+    "note": "Same survey lists Vallisneria spinulosa (not V. spiralis) with diel acid fluctuation; species-level HCO3- use for V. spiralis not found."
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": "caution",
+    "status": "sourced",
+    "sources": [
+     "https://seachem.zendesk.com/hc/en-us/articles/115000426233",
+     "https://www.seachem.com/flourish-excel.php"
+    ],
+    "note": "Seachem lab test: \"Large doses... can sometimes cause some melting\"; \"damage is temporary\"; \"Vals normally tolerate the regular maintenance dose\". A caution, not a hide."
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://www.aquasabi.de/Vallisneria-spiralis_1"
+    ],
+    "note": "Aquarium Co-Op: plants that produce runners \"tend to feed from the substrate and will greatly benefit\". No page read says vallisneria declines without tabs (Flowgrow page is a stub)."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/vallisneria-spiralis",
+     "https://www.aquasabi.de/Vallisneria-spiralis_1"
+    ]
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      41,
+      86
+     ],
+     "optimumF": [
+      68,
+      82
+     ]
+    },
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/vallisneria-spiralis"
+    ],
+    "note": "no independent second temperature source read"
+   },
+   "pH": {
+    "value": [
+     6,
+     8
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/vallisneria-spiralis"
+    ]
+   },
+   "kh": {
+    "value": [
+     2,
+     21
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/vallisneria-spiralis"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH)"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/vallisneria-spiralis",
+     "https://www.aquasabi.de/Vallisneria-spiralis_1"
+    ],
+    "note": "words: {\"flowgrow\":\"fast\",\"aquasabi\":\"Fast\",\"guidarium\":null}; current art=fast, nitrogen=medium"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     2,
+     3
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/vallisneria-spiralis",
+     "https://www.aquasabi.de/Vallisneria-spiralis_1"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"very easy\",\"aquasabi\":\"Easy\",\"guidarium\":null}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "none",
+      "ferts": "recommended"
+     },
+     "response": {
+      "floor": 10,
+      "thrive": [
+       15,
+       80
+      ],
+      "algaeOver": 80,
+      "carbon": "carbonate",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "needed",
+      "substrate": "any",
+      "gain": "small",
+      "harm": {
+       "liquidCarbon": true
+      }
+     },
+     "nitrogenClass": "medium",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": true,
+     "plantDepthIn": [
+      2,
+      3
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "sagittaria",
+   "label": "Dwarf sagittaria",
+   "species": "Sagittaria subulata",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata",
+    "https://www.aquasabi.de/Sagittaria-subulata_1",
+    "https://guidarium.com/plants/dwarf-sagittaria"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "low to high",
+      "aquasabi": "Low",
+      "guidarium": "Low"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata",
+      "https://www.aquasabi.de/Sagittaria-subulata_1",
+      "https://guidarium.com/plants/dwarf-sagittaria"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 10
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      15,
+      50
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 50
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata",
+     "https://www.aquasabi.de/Sagittaria-subulata_1",
+     "https://guidarium.com/plants/dwarf-sagittaria"
+    ],
+    "note": "Aquasabi CO2: No; Guidarium: none needed."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata",
+     "https://www.aquasabi.de/Sagittaria-subulata_1",
+     "https://guidarium.com/plants/dwarf-sagittaria"
+    ],
+    "note": "Flowgrow/Aquasabi: \"A substrate rich in nutrients OR water with a high concentration of nitrate, phosphate, potassium, iron...\" gives strongest growth, so either route works. Guidarium: root feeder, moderate."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata",
+     "https://www.aquasabi.de/Sagittaria-subulata_1",
+     "https://guidarium.com/plants/dwarf-sagittaria"
+    ],
+    "note": "Guidarium: Nutrient-rich substrate preferred"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      86
+     ],
+     "optimumF": [
+      64,
+      82
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata",
+     "https://guidarium.com/plants/dwarf-sagittaria"
+    ],
+    "note": "second source: 59-84 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     9
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata",
+     "https://guidarium.com/plants/dwarf-sagittaria"
+    ],
+    "note": "Guidarium pH 6-8"
+   },
+   "kh": {
+    "value": [
+     2,
+     30
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-15 dGH"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata",
+     "https://www.aquasabi.de/Sagittaria-subulata_1",
+     "https://guidarium.com/plants/dwarf-sagittaria"
+    ],
+    "note": "words: {\"flowgrow\":\"fast\",\"aquasabi\":\"Fast\",\"guidarium\":\"Fast\"}; current art=fast, nitrogen=slow"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     2,
+     3
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/sagittaria-subulata",
+     "https://www.aquasabi.de/Sagittaria-subulata_1",
+     "https://guidarium.com/plants/dwarf-sagittaria"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"very easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background, Midground",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "recommended",
+      "ferts": "recommended",
+      "par": [
+       15,
+       80
+      ]
+     },
+     "response": {
+      "floor": 10,
+      "thrive": [
+       15,
+       50
+      ],
+      "algaeOver": 50,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "needed",
+      "substrate": "any",
+      "gain": "small"
+     },
+     "nitrogenClass": "slow",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": true,
+     "plantDepthIn": [
+      2,
+      3
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "lotus",
+   "label": "Tiger lotus",
+   "species": "Nymphaea lotus 'Red' (tiger lotus)",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/nymphaea-lotus-rot",
+    "https://www.aquasabi.de/Nymphaea-lotus_1",
+    "https://guidarium.com/plants/tiger-lotus",
+    "https://www.aquariumcoop.com/blogs/aquarium/tiger-lotus-care"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/nymphaea-lotus-rot",
+      "https://www.aquasabi.de/Nymphaea-lotus_1",
+      "https://guidarium.com/plants/tiger-lotus"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 12
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      20,
+      90
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 80
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/nymphaea-lotus-rot",
+     "https://www.aquasabi.de/Nymphaea-lotus_1",
+     "https://guidarium.com/plants/tiger-lotus"
+    ],
+    "note": "Aquasabi CO2: Yes; Guidarium: added CO2 helps. Aquasabi \"Yes\" also appears on red root floaters, so it reads as \"recommended\", not \"required\"."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "large"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquasabi.de/Nymphaea-lotus_1",
+     "https://guidarium.com/plants/tiger-lotus",
+     "https://www.aquariumcoop.com/blogs/aquarium/tiger-lotus-care"
+    ],
+    "note": "Aquasabi: \"Nutrient-rich substrate is very beneficial\"; Guidarium: root feeder, high demand; Aquarium Co-Op: feed Easy Root Tabs once established."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/nymphaea-lotus-rot",
+     "https://www.aquasabi.de/Nymphaea-lotus_1",
+     "https://guidarium.com/plants/tiger-lotus"
+    ],
+    "note": "Guidarium: Nutrient-rich substrate preferred"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      59,
+      86
+     ],
+     "optimumF": [
+      72,
+      82
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/nymphaea-lotus-rot",
+     "https://guidarium.com/plants/tiger-lotus"
+    ],
+    "note": "second source: 72-82 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/nymphaea-lotus-rot",
+     "https://guidarium.com/plants/tiger-lotus"
+    ],
+    "note": "Guidarium pH 6-8"
+   },
+   "kh": {
+    "value": [
+     2,
+     14
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/nymphaea-lotus-rot"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-15 dGH"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/nymphaea-lotus-rot",
+     "https://www.aquasabi.de/Nymphaea-lotus_1",
+     "https://guidarium.com/plants/tiger-lotus"
+    ],
+    "note": "words: {\"flowgrow\":\"fast\",\"aquasabi\":\"Fast\",\"guidarium\":\"Fast\"}; current art=fast, nitrogen=slow"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     3,
+     4
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/nymphaea-lotus-rot",
+     "https://www.aquasabi.de/Nymphaea-lotus_1",
+     "https://guidarium.com/plants/tiger-lotus"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"medium\",\"aquasabi\":\"Medium\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background, Midground",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "none",
+      "ferts": "recommended",
+      "par": [
+       20,
+       90
+      ]
+     },
+     "response": {
+      "floor": 12,
+      "thrive": [
+       20,
+       90
+      ],
+      "algaeOver": 80,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "needed",
+      "substrate": "any",
+      "gain": "small"
+     },
+     "nitrogenClass": "slow",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": true,
+     "plantDepthIn": [
+      3,
+      4
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "hornwort",
+   "label": "Hornwort",
+   "species": "Ceratophyllum demersum",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum",
+    "https://guidarium.com/plants/hornwort",
+    "https://www.aquariumcoop.com/blogs/aquarium/hornwort-care",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": null,
+      "guidarium": "Low"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum",
+      "https://guidarium.com/plants/hornwort"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 0
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      10,
+      80
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": null
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum",
+     "https://guidarium.com/plants/hornwort"
+    ],
+    "note": "Flowgrow: \"does not require additional CO2, however, it enhances growth\"; Guidarium: none needed."
+   },
+   "carbon": {
+    "value": "carbonate",
+    "status": "partial",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum"
+    ],
+    "note": "Flowgrow: \"grows fast in soft to very hard water\". Ceratophyllum demersum as a bicarbonate user appears only in a search-result summary (Brix et al. invasive-macrophyte study), not opened."
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": "caution",
+    "status": "single-source",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/hornwort-care"
+    ],
+    "note": "Aquarium Co-Op: sheds needles with \"dosing of certain chemicals like liquid carbon\". Seachem says nothing about hornwort. One source: keep as a caution."
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://guidarium.com/plants/hornwort"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\"; Guidarium: Water column feeder"
+   },
+   "substrate": {
+    "value": "floating",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum",
+     "https://guidarium.com/plants/hornwort"
+    ],
+    "note": "Flowgrow: \"completely rootless\", floating or anchored"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      86
+     ],
+     "optimumF": [
+      50,
+      86
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum",
+     "https://guidarium.com/plants/hornwort",
+     "https://www.aquariumcoop.com/blogs/aquarium/hornwort-care"
+    ],
+    "note": "second source: 50-86 F (comfort range); 50-85 F (lives in)"
+   },
+   "pH": {
+    "value": [
+     6,
+     9
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum",
+     "https://guidarium.com/plants/hornwort"
+    ],
+    "note": "Guidarium pH 6-8"
+   },
+   "kh": {
+    "value": [
+     5,
+     24
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-20 dGH"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum",
+     "https://guidarium.com/plants/hornwort"
+    ],
+    "note": "words: {\"flowgrow\":\"very fast\",\"aquasabi\":null,\"guidarium\":\"Fast\"}; current art=fast, nitrogen=fast"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ceratophyllum-demersum",
+     "https://guidarium.com/plants/hornwort"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"very easy\",\"aquasabi\":null,\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background, Plant for spawning, Midground, Water surface",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "none",
+      "ferts": "none",
+      "par": [
+       10,
+       80
+      ]
+     },
+     "response": {
+      "floor": 0,
+      "thrive": [
+       10,
+       80
+      ],
+      "carbon": "carbonate",
+      "co2": "none",
+      "liquid": "helps",
+      "root": "none",
+      "substrate": "tied",
+      "harm": {
+       "liquidCarbon": true,
+       "warmF": 82
+      }
+     },
+     "nitrogenClass": "fast",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "anacharis",
+   "label": "Anacharis",
+   "species": "Egeria densa",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/egeria-densa",
+    "https://www.aquasabi.de/Egeria-densa_1",
+    "https://guidarium.com/plants/anacharis",
+    "https://nora.nerc.ac.uk/id/eprint/516882/",
+    "https://seachem.zendesk.com/hc/en-us/articles/115000426133",
+    "https://www.seachem.com/flourish-excel.php"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/egeria-densa",
+      "https://www.aquasabi.de/Egeria-densa_1",
+      "https://guidarium.com/plants/anacharis"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 10
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      20,
+      80
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 80
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/egeria-densa",
+     "https://www.aquasabi.de/Egeria-densa_1",
+     "https://guidarium.com/plants/anacharis"
+    ],
+    "note": "Aquasabi CO2: No; Guidarium: none needed."
+   },
+   "carbon": {
+    "value": "carbonate",
+    "status": "sourced",
+    "sources": [
+     "https://nora.nerc.ac.uk/id/eprint/516882/"
+    ],
+    "note": "NORA abstract (30-macrophyte survey): Egeria densa among species with HCO3- use and diel acid fluctuation."
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": "caution",
+    "status": "sourced",
+    "sources": [
+     "https://seachem.zendesk.com/hc/en-us/articles/115000426133",
+     "https://www.seachem.com/flourish-excel.php"
+    ],
+    "note": "Seachem: \"Anacharis is a particularly sensitive species... It is also sensitive to Flourish Excel\"; dose every other day rather than daily. Missing from both current tables."
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "single-source",
+    "sources": [
+     "https://guidarium.com/plants/anacharis"
+    ],
+    "note": "Guidarium: Water column feeder (anacharis grows floating or anchored)"
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/egeria-densa",
+     "https://www.aquasabi.de/Egeria-densa_1",
+     "https://guidarium.com/plants/anacharis"
+    ],
+    "note": "Flowgrow: grows floating or anchored in the substrate"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      86
+     ],
+     "optimumF": [
+      68,
+      75
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/egeria-densa",
+     "https://guidarium.com/plants/anacharis"
+    ],
+    "note": "second source: 50-82 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     9
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/egeria-densa",
+     "https://guidarium.com/plants/anacharis"
+    ],
+    "note": "Guidarium pH 6-8"
+   },
+   "kh": {
+    "value": [
+     2,
+     20
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/egeria-densa"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 3-15 dGH"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/egeria-densa",
+     "https://www.aquasabi.de/Egeria-densa_1",
+     "https://guidarium.com/plants/anacharis"
+    ],
+    "note": "words: {\"flowgrow\":\"very fast\",\"aquasabi\":\"Very fast\",\"guidarium\":\"Fast\"}; current art=fast, nitrogen=fast"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/egeria-densa",
+     "https://www.aquasabi.de/Egeria-densa_1",
+     "https://guidarium.com/plants/anacharis"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"very easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "none",
+      "ferts": "none",
+      "par": [
+       10,
+       80
+      ]
+     },
+     "response": {
+      "floor": 10,
+      "thrive": [
+       20,
+       80
+      ],
+      "algaeOver": 80,
+      "carbon": "carbonate",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "none",
+      "substrate": "any",
+      "gain": "small",
+      "harm": {
+       "warmF": 78
+      }
+     },
+     "nitrogenClass": "fast",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "stem",
+   "label": "Stem plant",
+   "species": "Hygrophila polysperma (plain green stem; Bacopa has no page)",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/hygrophila-polysperma",
+    "https://www.aquasabi.de/Hygrophila-polysperma_1",
+    "https://guidarium.com/plants/water-wisteria"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "low to high",
+      "aquasabi": "Low",
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/hygrophila-polysperma",
+      "https://www.aquasabi.de/Hygrophila-polysperma_1",
+      "https://guidarium.com/plants/water-wisteria"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 15
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      30,
+      100
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 60
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/hygrophila-polysperma",
+     "https://www.aquasabi.de/Hygrophila-polysperma_1",
+     "https://guidarium.com/plants/water-wisteria"
+    ],
+    "note": "Aquasabi CO2: No; Guidarium (wisteria): none needed."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "single-source",
+    "sources": [
+     "https://guidarium.com/plants/water-wisteria"
+    ],
+    "note": "Guidarium (water wisteria stand-in): inert substrate is fine, mixed feeder. PG1 found the small root gain unsupported; kept as helps-small, weak."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/hygrophila-polysperma",
+     "https://www.aquasabi.de/Hygrophila-polysperma_1",
+     "https://guidarium.com/plants/water-wisteria"
+    ],
+    "note": "Guidarium: Inert substrate is fine"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      95
+     ],
+     "optimumF": [
+      72,
+      82
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/hygrophila-polysperma",
+     "https://guidarium.com/plants/water-wisteria"
+    ],
+    "note": "second source: 68-82 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/hygrophila-polysperma",
+     "https://guidarium.com/plants/water-wisteria"
+    ],
+    "note": "Guidarium pH 6-8"
+   },
+   "kh": {
+    "value": [
+     2,
+     21
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/hygrophila-polysperma"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-15 dGH"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/hygrophila-polysperma",
+     "https://www.aquasabi.de/Hygrophila-polysperma_1",
+     "https://guidarium.com/plants/water-wisteria"
+    ],
+    "note": "words: {\"flowgrow\":\"very fast\",\"aquasabi\":\"Very fast\",\"guidarium\":\"Fast\"}; current art=fast, nitrogen=fast"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     1.5,
+     2.5
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/hygrophila-polysperma",
+     "https://www.aquasabi.de/Hygrophila-polysperma_1",
+     "https://guidarium.com/plants/water-wisteria"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"very easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "recommended",
+      "ferts": "recommended",
+      "par": [
+       30,
+       100
+      ]
+     },
+     "response": {
+      "floor": 15,
+      "thrive": [
+       30,
+       100
+      ],
+      "algaeOver": 60,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "helps",
+      "substrate": "any",
+      "gain": "large"
+     },
+     "nitrogenClass": "fast",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": [
+      1.5,
+      2.5
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "ludwigia",
+   "label": "Ludwigia",
+   "species": "Ludwigia repens",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/ludwigia-repens",
+    "https://www.aquasabi.de/Ludwigia-repens_1",
+    "https://guidarium.com/plants/creeping-ludwigia"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/ludwigia-repens",
+      "https://www.aquasabi.de/Ludwigia-repens_1",
+      "https://guidarium.com/plants/creeping-ludwigia"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 15
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      30,
+      120
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 70
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ludwigia-repens",
+     "https://www.aquasabi.de/Ludwigia-repens_1",
+     "https://guidarium.com/plants/creeping-ludwigia"
+    ],
+    "note": "Aquasabi CO2: No; Guidarium: added CO2 helps."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "single-source",
+    "sources": [
+     "https://guidarium.com/plants/creeping-ludwigia"
+    ],
+    "note": "Guidarium: inert substrate is fine, mixed feeder."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ludwigia-repens",
+     "https://www.aquasabi.de/Ludwigia-repens_1",
+     "https://guidarium.com/plants/creeping-ludwigia"
+    ],
+    "note": "Guidarium: Inert substrate is fine"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      82
+     ],
+     "optimumF": [
+      72,
+      79
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ludwigia-repens",
+     "https://guidarium.com/plants/creeping-ludwigia"
+    ],
+    "note": "second source: 59-86 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     7.5
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ludwigia-repens",
+     "https://guidarium.com/plants/creeping-ludwigia"
+    ],
+    "note": "Guidarium pH 5-8"
+   },
+   "kh": {
+    "value": [
+     2,
+     15
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ludwigia-repens"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-15 dGH"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ludwigia-repens",
+     "https://www.aquasabi.de/Ludwigia-repens_1",
+     "https://guidarium.com/plants/creeping-ludwigia"
+    ],
+    "note": "words: {\"flowgrow\":\"fast\",\"aquasabi\":\"Fast\",\"guidarium\":\"Fast\"}; current art=medium, nitrogen=fast"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     1.5,
+     2.5
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/ludwigia-repens",
+     "https://www.aquasabi.de/Ludwigia-repens_1",
+     "https://guidarium.com/plants/creeping-ludwigia"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Background, Midground",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "recommended",
+      "ferts": "recommended",
+      "par": [
+       30,
+       120
+      ]
+     },
+     "response": {
+      "floor": 15,
+      "thrive": [
+       30,
+       120
+      ],
+      "algaeOver": 70,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "helps",
+      "substrate": "any",
+      "gain": "small"
+     },
+     "nitrogenClass": "fast",
+     "artSpeed": "medium",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": [
+      1.5,
+      2.5
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "rotala",
+   "label": "Rotala",
+   "species": "Rotala rotundifolia",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia",
+    "https://www.aquasabi.de/Rotala-rotundifolia_1",
+    "https://guidarium.com/plants/dwarf-rotala"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia",
+      "https://www.aquasabi.de/Rotala-rotundifolia_1",
+      "https://guidarium.com/plants/dwarf-rotala"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 20
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      35,
+      150
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 60
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia",
+     "https://www.aquasabi.de/Rotala-rotundifolia_1",
+     "https://guidarium.com/plants/dwarf-rotala"
+    ],
+    "note": "Aquasabi CO2: No; Guidarium: added CO2 helps."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "single-source",
+    "sources": [
+     "https://guidarium.com/plants/dwarf-rotala"
+    ],
+    "note": "Guidarium: inert substrate is fine, mixed feeder."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia",
+     "https://www.aquasabi.de/Rotala-rotundifolia_1",
+     "https://guidarium.com/plants/dwarf-rotala"
+    ],
+    "note": "Guidarium: Inert substrate is fine"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      90
+     ],
+     "optimumF": [
+      72,
+      82
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia",
+     "https://guidarium.com/plants/dwarf-rotala"
+    ],
+    "note": "second source: 64-86 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     4.5,
+     8
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia",
+     "https://guidarium.com/plants/dwarf-rotala"
+    ],
+    "note": "Guidarium pH 5.5-7.5"
+   },
+   "kh": {
+    "value": [
+     0,
+     21
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-15 dGH"
+   },
+   "growthClass": {
+    "value": "fast",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia",
+     "https://www.aquasabi.de/Rotala-rotundifolia_1",
+     "https://guidarium.com/plants/dwarf-rotala"
+    ],
+    "note": "words: {\"flowgrow\":\"fast\",\"aquasabi\":\"Fast\",\"guidarium\":\"Fast\"}; current art=fast, nitrogen=fast"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     1.5,
+     2.5
+    ]
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/rotala-rotundifolia",
+     "https://www.aquasabi.de/Rotala-rotundifolia_1",
+     "https://guidarium.com/plants/dwarf-rotala"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": "20 - 80 cm",
+    "usageFlowgrow": "Background, Midground",
+    "current": {
+     "needs": {
+      "band": "high",
+      "co2": "recommended",
+      "ferts": "required",
+      "par": [
+       35,
+       150
+      ]
+     },
+     "response": {
+      "floor": 20,
+      "thrive": [
+       35,
+       150
+      ],
+      "algaeOver": 60,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "helps",
+      "substrate": "any",
+      "gain": "small"
+     },
+     "nitrogenClass": "fast",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": [
+      1.5,
+      2.5
+     ],
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "stemred",
+   "label": "Red stem plant",
+   "species": "Alternanthera reineckii (Rotala macrandra, Ludwigia 'Super Red' are lumped in)",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-kleines-papageienblatt",
+    "https://www.aquasabi.de/Alternanthera-reineckii-Mini_1"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": null
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-kleines-papageienblatt",
+      "https://www.aquasabi.de/Alternanthera-reineckii-Mini_1"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 40
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      50,
+      150
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate. Flowgrow: under weak lighting the lower leaves die off; strong light turns it red.",
+     "proposed": 50
+    },
+    "brightNote": "Flowgrow: under weak lighting the lower leaves die off; strong light turns it red."
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "large"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-kleines-papageienblatt",
+     "https://www.aquasabi.de/Alternanthera-reineckii-Mini_1"
+    ],
+    "note": "Aquasabi: grows best with \"CO2 supplementation\", CO2: Yes; Flowgrow: \"rather high demands and needs lots of light\". No page read says required: the current \"needed\" is not supported by these pages (R. macrandra, also lumped in here, does need it per PG1)."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "needed"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "single-source",
+    "sources": [
+     "https://www.aquasabi.de/Alternanthera-reineckii-Mini_1"
+    ],
+    "note": "Aquasabi: needs \"a complete supply of macro and micronutrients\" (water or substrate not split)."
+   },
+   "substrate": {
+    "value": "any",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-kleines-papageienblatt",
+     "https://www.aquasabi.de/Alternanthera-reineckii-Mini_1"
+    ]
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      86
+     ],
+     "optimumF": [
+      63,
+      77
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-kleines-papageienblatt",
+     "https://www.aquasabi.de/Alternanthera-reineckii-Mini_1"
+    ],
+    "note": "second source: 72-82 F (grows best (Aquasabi prose))"
+   },
+   "pH": {
+    "value": [
+     5,
+     7
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-kleines-papageienblatt"
+    ]
+   },
+   "kh": {
+    "value": [
+     0,
+     14
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-kleines-papageienblatt"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH)"
+   },
+   "growthClass": {
+    "value": "medium",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-kleines-papageienblatt",
+     "https://www.aquasabi.de/Alternanthera-reineckii-Mini_1"
+    ],
+    "note": "words: {\"flowgrow\":\"medium\",\"aquasabi\":\"Medium\",\"guidarium\":null}; current art=medium, nitrogen=fast"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     1.5,
+     2.5
+    ]
+   },
+   "difficulty": {
+    "value": 2,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/alternanthera-reineckii-kleines-papageienblatt",
+     "https://www.aquasabi.de/Alternanthera-reineckii-Mini_1"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"medium\",\"aquasabi\":\"Medium\",\"guidarium\":null}"
+   },
+   "extras": {
+    "heightFlowgrow": "10 - 30 cm",
+    "usageFlowgrow": "Midground, Nano tanks, Street (Dutch style), Foreground, group",
+    "current": {
+     "needs": {
+      "band": "high",
+      "co2": "required",
+      "ferts": "required",
+      "par": [
+       40,
+       150
+      ]
+     },
+     "response": {
+      "floor": 40,
+      "thrive": [
+       50,
+       150
+      ],
+      "algaeOver": 50,
+      "carbon": "co2",
+      "co2": "needed",
+      "liquid": "needed",
+      "root": "helps",
+      "substrate": "any"
+     },
+     "nitrogenClass": "fast",
+     "artSpeed": "medium",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": [
+      1.5,
+      2.5
+     ],
+     "cl1": 2
+    }
+   }
+  },
+  {
+   "id": "carpet",
+   "label": "Carpet patch",
+   "species": "Micranthemum tweediei 'Monte Carlo' (Nathan 2026-10-14: Monte Carlo stays the carpet; HC 'Cuba' kept as the reference for the current numbers)",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/micranthemum-tweediei",
+    "https://www.aquasabi.de/Micranthemum-tweediei-Montecarlo-3_1",
+    "https://guidarium.com/plants/monte-carlo",
+    "https://www.flowgrow.de/db/aquaticplants/hemianthus-callitrichoides-cuba"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": "Moderate",
+      "flowgrowHC": "high"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/micranthemum-tweediei",
+      "https://www.aquasabi.de/Micranthemum-tweediei-Montecarlo-3_1",
+      "https://guidarium.com/plants/monte-carlo",
+      "https://www.flowgrow.de/db/aquaticplants/hemianthus-callitrichoides-cuba"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 40
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      50,
+      150
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 50
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "large"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/micranthemum-tweediei",
+     "https://www.aquasabi.de/Micranthemum-tweediei-Montecarlo-3_1",
+     "https://guidarium.com/plants/monte-carlo"
+    ],
+    "note": "Monte Carlo: Aquasabi CO2: Yes, difficulty medium; Guidarium: added CO2 helps. HC 'Cuba' (the current numbers): Aquasabi CO2 Yes, difficult; Flowgrow light high, difficult."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "needed"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://guidarium.com/plants/monte-carlo",
+     "https://www.aquasabi.de/Micranthemum-tweediei-Montecarlo-3_1"
+    ],
+    "note": "Guidarium Monte Carlo: nutrient-rich substrate preferred, mixed feeder; Aquasabi Monte Carlo staff answer: soil substrate and balanced nutrients promote growth."
+   },
+   "substrate": {
+    "value": "fine",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/micranthemum-tweediei",
+     "https://www.aquasabi.de/Micranthemum-tweediei-Montecarlo-3_1",
+     "https://guidarium.com/plants/monte-carlo"
+    ],
+    "note": "Guidarium Monte Carlo: nutrient-rich substrate preferred; Aquasabi: soil substrate promotes growth"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      68,
+      82
+     ],
+     "optimumF": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://guidarium.com/plants/monte-carlo"
+    ],
+    "note": "Flowgrow page has no temperature; Guidarium \"comfort\" range used. second source: 68-82 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     7
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/micranthemum-tweediei",
+     "https://guidarium.com/plants/monte-carlo"
+    ],
+    "note": "Guidarium pH 6-7.5"
+   },
+   "kh": {
+    "value": [
+     2,
+     12
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/micranthemum-tweediei"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-10 dGH"
+   },
+   "growthClass": {
+    "value": "medium",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/micranthemum-tweediei",
+     "https://www.aquasabi.de/Micranthemum-tweediei-Montecarlo-3_1",
+     "https://guidarium.com/plants/monte-carlo"
+    ],
+    "note": "words: {\"flowgrow\":\"medium\",\"aquasabi\":\"Medium\",\"guidarium\":\"Moderate\"}; current art=medium, nitrogen=medium"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     1.2,
+     1.75
+    ]
+   },
+   "difficulty": {
+    "value": 3,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/micranthemum-tweediei",
+     "https://www.aquasabi.de/Micranthemum-tweediei-Montecarlo-3_1",
+     "https://guidarium.com/plants/monte-carlo"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Medium\",\"guidarium\":\"Intermediate\"}"
+   },
+   "extras": {
+    "heightFlowgrow": "1 - 3 cm",
+    "usageFlowgrow": "Foreground, ground cover",
+    "current": {
+     "needs": {
+      "band": "high",
+      "co2": "required",
+      "ferts": "required"
+     },
+     "response": {
+      "floor": 40,
+      "thrive": [
+       50,
+       150
+      ],
+      "algaeOver": 50,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "needed",
+      "root": "helps",
+      "substrate": "fine",
+      "gain": "large"
+     },
+     "nitrogenClass": "medium",
+     "artSpeed": "medium",
+     "rootFeederNitrogen": true,
+     "plantDepthIn": [
+      1.2,
+      1.75
+     ],
+     "cl1": 3
+    }
+   }
+  },
+  {
+   "id": "hairgrass",
+   "label": "Dwarf hairgrass",
+   "species": "Eleocharis acicularis",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/eleocharis-acicularis",
+    "https://www.aquasabi.de/Eleocharis-acicularis_1",
+    "https://guidarium.com/plants/dwarf-hairgrass"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/eleocharis-acicularis",
+      "https://www.aquasabi.de/Eleocharis-acicularis_1",
+      "https://guidarium.com/plants/dwarf-hairgrass"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 20
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      30,
+      150
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 70
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/eleocharis-acicularis",
+     "https://www.aquasabi.de/Eleocharis-acicularis_1",
+     "https://guidarium.com/plants/dwarf-hairgrass"
+    ],
+    "note": "Aquasabi: \"The addition of CO2 is not a must\"; Guidarium: CO2 recommended."
+   },
+   "carbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read says whether this species uses bicarbonate (about half of tested freshwater angiosperms do, Pedersen 2013)",
+    "proposed": "co2"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "helps",
+     "gain": "small"
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquasabi.de/Eleocharis-acicularis_1",
+     "https://guidarium.com/plants/dwarf-hairgrass"
+    ],
+    "note": "Aquasabi: a nutrient-rich substrate \"promotes the growth\" (like CO2, \"not a must\"); Guidarium: root feeder, moderate demand."
+   },
+   "substrate": {
+    "value": "fine",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/eleocharis-acicularis",
+     "https://www.aquasabi.de/Eleocharis-acicularis_1",
+     "https://guidarium.com/plants/dwarf-hairgrass"
+    ],
+    "note": "Aquasabi: \"best supported in a fine-grained substrate such as sand and aquasoil powder\""
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      81
+     ],
+     "optimumF": [
+      68,
+      77
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/eleocharis-acicularis",
+     "https://guidarium.com/plants/dwarf-hairgrass"
+    ],
+    "note": "second source: 59-82 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     7.5
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/eleocharis-acicularis",
+     "https://guidarium.com/plants/dwarf-hairgrass"
+    ],
+    "note": "Guidarium pH 5.5-7.5"
+   },
+   "kh": {
+    "value": [
+     0,
+     14
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/eleocharis-acicularis"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-15 dGH"
+   },
+   "growthClass": {
+    "value": "medium",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/eleocharis-acicularis",
+     "https://www.aquasabi.de/Eleocharis-acicularis_1",
+     "https://guidarium.com/plants/dwarf-hairgrass"
+    ],
+    "note": "words: {\"flowgrow\":\"medium\",\"aquasabi\":\"Medium\",\"guidarium\":\"Moderate\"}; current art=medium, nitrogen=medium"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read gives a planting depth; proposed = PLANT_DEPTH (substrateTraits.ts), inches [min, recommended]",
+    "proposed": [
+     1.2,
+     1.75
+    ]
+   },
+   "difficulty": {
+    "value": 2,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/eleocharis-acicularis",
+     "https://www.aquasabi.de/Eleocharis-acicularis_1",
+     "https://guidarium.com/plants/dwarf-hairgrass"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Intermediate\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Midground, Nano tanks, Foreground, group, Foreground, ground cover",
+    "current": {
+     "needs": {
+      "band": "high",
+      "co2": "recommended",
+      "ferts": "recommended",
+      "par": [
+       30,
+       150
+      ]
+     },
+     "response": {
+      "floor": 20,
+      "thrive": [
+       30,
+       150
+      ],
+      "algaeOver": 70,
+      "carbon": "co2",
+      "co2": "helps",
+      "liquid": "helps",
+      "root": "needed",
+      "substrate": "fine",
+      "gain": "large"
+     },
+     "nitrogenClass": "medium",
+     "artSpeed": "medium",
+     "rootFeederNitrogen": true,
+     "plantDepthIn": [
+      1.2,
+      1.75
+     ],
+     "cl1": 2
+    }
+   }
+  },
+  {
+   "id": "redroot",
+   "label": "Red root floaters",
+   "species": "Phyllanthus fluitans",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans",
+    "https://www.aquasabi.de/Phyllanthus-fluitans_1",
+    "https://guidarium.com/plants/red-root-floater",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans",
+      "https://www.aquasabi.de/Phyllanthus-fluitans_1",
+      "https://guidarium.com/plants/red-root-floater"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 0
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      0,
+      400
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": null
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans",
+     "https://www.aquasabi.de/Phyllanthus-fluitans_1",
+     "https://guidarium.com/plants/red-root-floater"
+    ],
+    "note": "Floater: takes CO2 from the air. Guidarium: none needed (Aquasabi says Yes; see lotus note)."
+   },
+   "carbon": {
+    "value": "air",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans"
+    ],
+    "note": "floater: emersed leaves take CO2 from the air"
+   },
+   "liquidFerts": {
+    "value": "needed",
+    "status": "sourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "needed",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans",
+     "https://www.aquasabi.de/Phyllanthus-fluitans_1"
+    ],
+    "note": "Flowgrow: \"needs ample macro- and micronutrients for healthy growth\"; Aquasabi: not difficult \"good lighting and nutrient-rich water provided\""
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://guidarium.com/plants/red-root-floater"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\"; Guidarium: Water column feeder"
+   },
+   "substrate": {
+    "value": "floating",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans",
+     "https://www.aquasabi.de/Phyllanthus-fluitans_1",
+     "https://guidarium.com/plants/red-root-floater"
+    ],
+    "note": "Guidarium: No substrate required"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      64,
+      86
+     ],
+     "optimumF": [
+      75,
+      82
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans",
+     "https://guidarium.com/plants/red-root-floater"
+    ],
+    "note": "second source: 68-86 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans",
+     "https://guidarium.com/plants/red-root-floater"
+    ],
+    "note": "Guidarium pH 6-8"
+   },
+   "kh": {
+    "value": [
+     0,
+     14
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 2-15 dGH"
+   },
+   "growthClass": {
+    "value": "float",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans",
+     "https://www.aquasabi.de/Phyllanthus-fluitans_1",
+     "https://guidarium.com/plants/red-root-floater"
+    ],
+    "note": "words: {\"flowgrow\":\"fast\",\"aquasabi\":\"Fast\",\"guidarium\":\"Fast\"}; current art=fast, nitrogen=float"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/phyllanthus-fluitans",
+     "https://www.aquasabi.de/Phyllanthus-fluitans_1",
+     "https://guidarium.com/plants/red-root-floater"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"medium\",\"aquasabi\":\"Medium\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Water surface",
+    "current": {
+     "needs": {
+      "band": "high",
+      "co2": "none",
+      "ferts": "recommended",
+      "par": [
+       0,
+       400
+      ],
+      "note": "floater"
+     },
+     "response": {
+      "floor": 0,
+      "thrive": [
+       0,
+       400
+      ],
+      "carbon": "air",
+      "co2": "none",
+      "liquid": "needed",
+      "root": "none",
+      "substrate": "tied"
+     },
+     "nitrogenClass": "float",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "salvinia",
+   "label": "Salvinia",
+   "species": "Salvinia minima (matrix); only S. molesta pages found",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta",
+    "https://guidarium.com/plants/giant-salvinia",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": null,
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta",
+      "https://guidarium.com/plants/giant-salvinia"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 0
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      0,
+      400
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": null
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta",
+     "https://guidarium.com/plants/giant-salvinia"
+    ],
+    "note": "Floater. Guidarium: none needed."
+   },
+   "carbon": {
+    "value": "air",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta"
+    ],
+    "note": "floater: emersed leaves take CO2 from the air"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://guidarium.com/plants/giant-salvinia"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\"; Guidarium: Water column feeder"
+   },
+   "substrate": {
+    "value": "floating",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta",
+     "https://guidarium.com/plants/giant-salvinia"
+    ],
+    "note": "Guidarium: No substrate required"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      50,
+      90
+     ],
+     "optimumF": [
+      75,
+      82
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta",
+     "https://guidarium.com/plants/giant-salvinia"
+    ],
+    "note": "second source: 59-90 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta",
+     "https://guidarium.com/plants/giant-salvinia"
+    ],
+    "note": "Guidarium pH 5-8"
+   },
+   "kh": {
+    "value": [
+     0,
+     21
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 1-15 dGH"
+   },
+   "growthClass": {
+    "value": "float",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta",
+     "https://guidarium.com/plants/giant-salvinia"
+    ],
+    "note": "words: {\"flowgrow\":\"very fast\",\"aquasabi\":null,\"guidarium\":\"Fast\"}; current art=fast, nitrogen=float"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/salvinia-molesta",
+     "https://guidarium.com/plants/giant-salvinia"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":null,\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Water surface",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "none",
+      "ferts": "none",
+      "par": [
+       0,
+       400
+      ],
+      "note": "floater"
+     },
+     "response": {
+      "floor": 0,
+      "thrive": [
+       0,
+       400
+      ],
+      "carbon": "air",
+      "co2": "none",
+      "liquid": "helps",
+      "root": "none",
+      "substrate": "tied"
+     },
+     "nitrogenClass": "float",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "frogbit",
+   "label": "Amazon frogbit",
+   "species": "Limnobium laevigatum",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum",
+    "https://www.aquasabi.de/Limnobium-laevigatum_1",
+    "https://guidarium.com/plants/amazon-frogbit",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": "Medium",
+      "guidarium": "Moderate"
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum",
+      "https://www.aquasabi.de/Limnobium-laevigatum_1",
+      "https://guidarium.com/plants/amazon-frogbit"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 0
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      0,
+      400
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": null
+    }
+   },
+   "co2": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum",
+     "https://www.aquasabi.de/Limnobium-laevigatum_1",
+     "https://guidarium.com/plants/amazon-frogbit"
+    ],
+    "note": "Floater. Flowgrow: \"CO2 injection furthers growth\"; Guidarium: none needed."
+   },
+   "carbon": {
+    "value": "air",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum"
+    ],
+    "note": "floater: emersed leaves take CO2 from the air"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+     "https://guidarium.com/plants/amazon-frogbit"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\"; Guidarium: Water column feeder"
+   },
+   "substrate": {
+    "value": "floating",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum",
+     "https://www.aquasabi.de/Limnobium-laevigatum_1",
+     "https://guidarium.com/plants/amazon-frogbit"
+    ],
+    "note": "Guidarium: No substrate required"
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      39,
+      95
+     ],
+     "optimumF": [
+      68,
+      81
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum",
+     "https://guidarium.com/plants/amazon-frogbit"
+    ],
+    "note": "second source: 64-86 F (comfort range)"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum",
+     "https://guidarium.com/plants/amazon-frogbit"
+    ],
+    "note": "Guidarium pH 6-8"
+   },
+   "kh": {
+    "value": [
+     0,
+     14
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH); Guidarium GH 0-15 dGH"
+   },
+   "growthClass": {
+    "value": "float",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum",
+     "https://www.aquasabi.de/Limnobium-laevigatum_1",
+     "https://guidarium.com/plants/amazon-frogbit"
+    ],
+    "note": "words: {\"flowgrow\":\"very fast\",\"aquasabi\":\"Very fast\",\"guidarium\":\"Fast\"}; current art=fast, nitrogen=float"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/limnobium-laevigatum",
+     "https://www.aquasabi.de/Limnobium-laevigatum_1",
+     "https://guidarium.com/plants/amazon-frogbit"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Easy\",\"guidarium\":\"Beginner\"}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": "Water surface",
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "none",
+      "ferts": "none",
+      "par": [
+       0,
+       400
+      ],
+      "note": "floater"
+     },
+     "response": {
+      "floor": 0,
+      "thrive": [
+       0,
+       400
+      ],
+      "carbon": "air",
+      "co2": "none",
+      "liquid": "helps",
+      "root": "none",
+      "substrate": "tied"
+     },
+     "nitrogenClass": "float",
+     "artSpeed": "fast",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  },
+  {
+   "id": "lettuce",
+   "label": "Water lettuce",
+   "species": "Pistia stratiotes",
+   "sourcesRead": [
+    "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes",
+    "https://www.aquariumcoop.com/blogs/aquarium/root-tabs",
+    "https://www.fishkeepingworld.com/water-lettuce/"
+   ],
+   "light": {
+    "words": {
+     "value": {
+      "flowgrow": "medium to high",
+      "aquasabi": null,
+      "guidarium": null
+     },
+     "status": "sourced",
+     "sources": [
+      "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes"
+     ]
+    },
+    "floorPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": 0
+    },
+    "thrivePar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "proposed": [
+      0,
+      400
+     ]
+    },
+    "algaeOverPar": {
+     "value": null,
+     "status": "unsourced",
+     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate. Fishkeeping World: yellow or brown leaves mean too much direct light; low to moderate light suffices (Flowgrow).",
+     "proposed": null
+    },
+    "brightNote": "Fishkeeping World: yellow or brown leaves mean too much direct light; low to moderate light suffices (Flowgrow)."
+   },
+   "co2": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes"
+    ],
+    "note": "Floater. Flowgrow/FKW: no CO2 statement; air carbon."
+   },
+   "carbon": {
+    "value": "air",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes"
+    ],
+    "note": "floater: emersed leaves take CO2 from the air"
+   },
+   "liquidFerts": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
+    "proposed": "helps"
+   },
+   "liquidCarbon": {
+    "value": null,
+    "status": "unsourced",
+    "reason": "no page read mentions liquid carbon for this plant",
+    "proposed": "none"
+   },
+   "root": {
+    "value": {
+     "need": "none",
+     "gain": null
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.aquariumcoop.com/blogs/aquarium/root-tabs"
+    ],
+    "note": "Aquarium Co-Op: mosses, floaters, anubias and java fern \"typically do not use root tabs as much\""
+   },
+   "substrate": {
+    "value": "floating",
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes"
+    ]
+   },
+   "temperature": {
+    "value": {
+     "toleranceF": [
+      59,
+      95
+     ],
+     "optimumF": [
+      72,
+      86
+     ]
+    },
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes",
+     "https://www.fishkeepingworld.com/water-lettuce/"
+    ],
+    "note": "second source: 72-86 F (best)"
+   },
+   "pH": {
+    "value": [
+     5,
+     8
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes"
+    ]
+   },
+   "kh": {
+    "value": [
+     0,
+     14
+    ],
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes"
+    ],
+    "note": "KH only on Flowgrow (Aquasabi copies it; Guidarium gives GH, not KH)"
+   },
+   "growthClass": {
+    "value": "float",
+    "status": "single-source",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes"
+    ],
+    "note": "words: {\"flowgrow\":\"fast\",\"aquasabi\":null,\"guidarium\":null}; current art=medium, nitrogen=float"
+   },
+   "rootingDepthIn": {
+    "value": null,
+    "status": "not-applicable",
+    "sources": [],
+    "note": "epiphyte, floater or loose: no substrate depth"
+   },
+   "difficulty": {
+    "value": 1,
+    "status": "sourced",
+    "sources": [
+     "https://www.flowgrow.de/db/aquaticplants/pistia-stratiotes"
+    ],
+    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"medium\",\"aquasabi\":null,\"guidarium\":null}"
+   },
+   "extras": {
+    "heightFlowgrow": null,
+    "usageFlowgrow": null,
+    "current": {
+     "needs": {
+      "band": "medium",
+      "co2": "none",
+      "ferts": "recommended",
+      "par": [
+       0,
+       400
+      ],
+      "note": "floater"
+     },
+     "response": {
+      "floor": 0,
+      "thrive": [
+       0,
+       400
+      ],
+      "carbon": "air",
+      "co2": "none",
+      "liquid": "helps",
+      "root": "none",
+      "substrate": "tied"
+     },
+     "nitrogenClass": "float",
+     "artSpeed": "medium",
+     "rootFeederNitrogen": false,
+     "plantDepthIn": null,
+     "cl1": 1
+    }
+   }
+  }
+ ]
+}

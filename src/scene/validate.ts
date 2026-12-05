@@ -4,7 +4,7 @@ import { fishTL, getSpecies, hasForm, hasSpecies } from '../data/species';
 import { defaultSetup } from './defaults';
 import { migrateBlend } from './blend';
 import { parsePatches } from './brush';
-import { ANIMAL_RANGE, DENS_RANGE, LIBRARY, MAX_ITEMS, clampItem, legacyDens, seatHook, starterItems } from './items';
+import { ANIMAL_RANGE, DENS_RANGE, LIBRARY, MAX_ITEMS, MAX_STEMS, clampItem, legacyDens, seatHook, starterItems } from './items';
 import { CEILING_H, CEILING_MAX, CEILING_MIN, WALL_GAP, WALL_GAP_MAX, clamp, mapToTank } from './physics';
 import { MH_BULBS, TECH_IDS, fitFixture } from './lightout';
 import { clearTopGear } from './topgear';
@@ -33,6 +33,8 @@ import { parseIntegrated, parseProduct } from './integrated';
 import { parseSpace } from './space'; // lane P3: layout.space
 
 
+/** D10: ids are small integers; a crafted file or link with an id near 2^53 would make `id + 1` equal `id` and every later add a duplicate. */
+const ID_MAX = 2 ** 31 - 1;
 export class SceneError extends Error {}
 
 type Obj = Record<string, unknown>;
@@ -234,14 +236,15 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
 
   const fish: Fish[] = [], seen = new Set<number>();
   let nextId = 1;
+  const takeId = () => { while (seen.has(nextId)) nextId++; return nextId++; };   // D10: a generated id is never one already used
   const rawFish = Array.isArray(raw.fish) ? raw.fish : [];
-  for (const f of rawFish) if (isObj(f) && typeof f.id === 'number') nextId = Math.max(nextId, f.id + 1);
+  for (const f of rawFish) if (isObj(f) && typeof f.id === 'number' && f.id <= ID_MAX) nextId = Math.max(nextId, f.id + 1);
   let unknown = 0;
   for (const f of rawFish.slice(0, LIMITS.maxFish)) {
     if (!isObj(f)) continue;
     if (typeof f.surface === 'string' && f.surface in OLD_PANES) { OLD_PANES[f.surface](f, tankA); f.surface = 'glass'; } // v7 pane -> v8 glass
     if (typeof f.species !== 'string' || !hasSpecies(f.species)) { unknown++; continue; }
-    const id = typeof f.id === 'number' && Number.isInteger(f.id) && f.id > 0 && !seen.has(f.id) ? f.id : nextId++;
+    const id = typeof f.id === 'number' && Number.isInteger(f.id) && f.id > 0 && f.id <= ID_MAX && !seen.has(f.id) ? f.id : takeId();
     seen.add(id);
     const base = getSpecies(f.species)!, sex = f.sex === 'f' && base.female ? 'f' as const : undefined, adult = fishTL({ sex }, base), tl = typeof f.tl === 'number' ? Math.round(num(f.tl, adult, adult * LIMITS.size[0], adult * LIMITS.size[1])) : adult;
     fish.push({
@@ -291,6 +294,8 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       height: num(l.height, 50, ...LIMITS.lampH), // added 2026-10-08; older files: the old fixed 50 mm
       // light output (added 2026-10-14, no version bump): kept only when present, so older files load unchanged
       ...(l.watts != null ? { watts: Math.round(num(l.watts, 0, ...LIMITS.watts) * 10) / 10 } : {}),
+      // a deal scene's own light (B-6, 2026-12-05): priced as a basic LED bar only while it equals the watts, so it must read back with them, rounded the same way
+      ...(typeof l.bundled === 'number' && Number.isFinite(l.bundled) ? { bundled: Math.round(num(l.bundled, 0, ...LIMITS.watts) * 10) / 10 } : {}),
       // tubes no longer take a white LED (2026-10-15): that is now the LED tube; pendants never sit in a hood
       ...(l.type === 'tube' && l.tech === 'led-white' ? { tech: 'led-tube' as LightTech }
         : (l.tech === 'mh' || l.tech === 'mh-20k') && raw.lid === 'hood' ? { tech: 'led-white' as LightTech }
@@ -298,6 +303,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       ...(l.bulbW != null ? { bulbW: (MH_BULBS as readonly number[]).includes(Number(l.bulbW)) ? Number(l.bulbW) : 150 } : {}),
       ...(l.par != null ? { par: Math.round(num(l.par, 0, ...LIMITS.par)) } : {}),
       ...(l.mount === 'legs' || l.mount === 'hang' ? { mount: l.mount } : {}),
+      ...(l.hoodLed === 'strips' || l.hoodLed === 'bar' ? { hoodLed: l.hoodLed } : {}), // B-6: how a hood's LED looks (render/lighting.ts); was dropped on load
       // a catalogued light (added 2026-10-20, no version bump): kept only when it is still in the catalogue and not in a hood
       ...(typeof l.product === 'string' && lightProduct(l.product) && raw.lid !== 'hood' ? { product: l.product } : {}),
       ...ownParse(l),
@@ -333,6 +339,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       on: bool(wa.on, true), level: num(wa.level, d.water.level, ...LIMITS.level), opacity: num(wa.opacity, d.water.opacity, ...LIMITS.opacity),
       color: typeof wa.color === 'string' && /^#[0-9a-f]{6}$/i.test(wa.color) ? wa.color.toLowerCase() : d.water.color,
       ...(bool(wa.salt, false) ? { salt: true } : {}),
+      ...(typeof wa.tapNitrate === 'number' && Number.isFinite(wa.tapNitrate) && wa.tapNitrate > 0 ? { tapNitrate: Math.min(1000, wa.tapNitrate) } : {}), // the person's own tap nitrate, ppm as NO3 (lane NB; fullnessTile): was dropped on load (B-6)
     },
     terrain: (() => {
       const cols = Math.round(num(te.cols, d.terrain.cols, ...LIMITS.terrainCols)), rows = Math.round(num(te.rows, 0, 0, 49)); // 49: the Pour brush's grid (SP2)
@@ -354,6 +361,8 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
     ...(raw.doors === 'hinged' || raw.doors === 'sliding' ? { doors: raw.doors } : {}),
     stand: { // no `show` = a file older than stands: off (new tanks start with one on, audit #29)
       ...(typeof st.product === 'string' && standProduct(st.product) ? { product: st.product } : {}), // SP1 (no version bump): kept only while it is still in the catalogue
+      ...(st.generic === true ? { generic: true } : {}), // R183 (B-6, 2026-12-05): a deal's own stand with no product: priced as the generic, so it must read back
+      ...(st.need === 'ask' || st.need === 'none' || st.need === 'added' ? { need: st.need } : {}), // whether the budget counts a stand (placement.ts, dealscene.ts): read back, or New's floor tank gets a stand priced after a reload
       show: bool(st.show, false), height: num(st.height, d.stand.height, ...LIMITS.stand),
       finish: pick(st.finish, ['black', 'white', 'oak'] as const, d.stand.finish),
       style: pick(st.style, ['cabinet', 'frame', 'table', 'custom'] as const, d.stand.style),
@@ -428,13 +437,15 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
 function parseItems(raw: unknown[], T: Tank, warn: (m: string) => void, g: Ground): Item[] {
   const out: Item[] = [], seen = new Set<number>(), fin = (v: unknown, def: number) => (typeof v === 'number' && Number.isFinite(v) ? v : def);
   let nextId = 1, bad = 0;
-  for (const o of raw) if (isObj(o) && typeof o.id === 'number') nextId = Math.max(nextId, o.id + 1);
+  const takeId = () => { while (seen.has(nextId)) nextId++; return nextId++; };   // D10
+  for (const o of raw) if (isObj(o) && typeof o.id === 'number' && o.id <= ID_MAX) nextId = Math.max(nextId, o.id + 1);
   for (let o of raw.slice(0, MAX_ITEMS)) {
     // the retired equipment pieces (lane GM3, 2026-10-29: gear is drawn from the Tech menu now): a saved one loads as a plain river stone
     if (isObj(o) && o.kind === 'equip' && typeof o.variant === 'string') o = { ...o, kind: 'stone', variant: 'river', size: Math.min(fin(o.size, 100), 120) };
     const v = isObj(o) && typeof o.variant === 'string' && Object.hasOwn(LIBRARY, o.variant) ? LIBRARY[o.variant] : null;
     if (!isObj(o) || !v) { bad++; continue; }
-    const id = typeof o.id === 'number' && Number.isInteger(o.id) && o.id > 0 && !seen.has(o.id) ? o.id : nextId++;
+    if (o.brood != null) continue;   // SG3 (D5): a growth-preview daughter (written by a save from before the fix) is a what-if, never a plant of the design
+    const id = typeof o.id === 'number' && Number.isInteger(o.id) && o.id > 0 && o.id <= ID_MAX && !seen.has(o.id) ? o.id : takeId();
     seen.add(id);
     const it: Item = {
       id, uid: typeof o.uid === 'string' && o.uid && o.uid.length <= 64 ? o.uid : `i${id}`, kind: v.kind, variant: o.variant as string, seed: Math.round(clamp(fin(o.seed, 1), 1, 2e9)),
@@ -443,6 +454,9 @@ function parseItems(raw: unknown[], T: Tank, warn: (m: string) => void, g: Groun
       ...(typeof o.spread === 'number' && Number.isFinite(o.spread) ? { spread: o.spread } : {}),
       ...(typeof o.stems === 'number' && Number.isFinite(o.stems) ? { stems: o.stems } : {}),
       ...(typeof o.dens === 'number' && Number.isFinite(o.dens) ? { dens: o.dens } : {}),
+      // the person's own patch / mat limits (PD1; B-6, 2026-12-05): same ranges as the sliders (itemEdit iStemsMax / iDensMax)
+      ...(typeof o.stemsMax === 'number' && Number.isFinite(o.stemsMax) ? { stemsMax: Math.round(clamp(o.stemsMax, 1, MAX_STEMS)) } : {}),
+      ...(typeof o.densMax === 'number' && Number.isFinite(o.densMax) ? { densMax: Math.round(clamp(o.densMax, 100, 300)) } : {}),
       ...(typeof o.growth === 'number' && Number.isFinite(o.growth) ? { growth: o.growth } : {}),
       ...(v.kind === 'stone' && typeof o.pile === 'number' && Number.isInteger(o.pile) && o.pile > 0 ? { pile: o.pile } : {}),
       ...((v.kind === 'stone' || v.kind === 'wood') && cleanHs(o.hs) ? { hs: cleanHs(o.hs) } : {}),

@@ -198,6 +198,8 @@ export const ROOM_C = data.roomC;
 const HEAT = data.heat;
 const rowDef = (id: string) => TECH_ROWS.find(r => r.id === id);
 export const optionDef = (row: string, opt: string) => rowDef(row)?.options.find(o => o.id === opt);
+/** Salt rows with no 'none' option in tech.json that a bundle's scene still sets to 'none' (demand/dealscene.ts, R184): "not chosen yet", so scene/basics.ts lists the salt mix and the refractometer as missing. parseTech keeps them (B-6). */
+export const NOT_CHOSEN_ROWS: readonly string[] = ['salinity', 'saltmix'];
 
 const galOf = (S: TankSetup) => volume(S.tank).gallons;
 /** A wet tank with a land animal in it: a paludarium (the land side needs its own dry gear). */
@@ -879,7 +881,7 @@ function parseSump(raw: unknown): SumpSize | undefined {
 export function parseTech(raw: unknown): TechSetup | undefined {
   if (!raw || typeof raw !== 'object') return undefined;
   const r = raw as Record<string, unknown>, rows: Record<string, string> = {};
-  if (r.rows && typeof r.rows === 'object') for (const [k, v] of Object.entries(r.rows as Record<string, unknown>)) if (typeof v === 'string' && optionDef(k, v)) rows[k] = v;
+  if (r.rows && typeof r.rows === 'object') for (const [k, v] of Object.entries(r.rows as Record<string, unknown>)) if (typeof v === 'string' && (optionDef(k, v) || (v === 'none' && NOT_CHOSEN_ROWS.includes(k)))) rows[k] = v;
   const t: TechSetup = { rows };
   if (typeof r.preset === 'string' && (r.preset === 'custom' || PRESETS.some(p => p.id === r.preset))) t.preset = r.preset;
   if (typeof r.filterModel === 'string' && FILTER_MODELS.some(m => m.id === r.filterModel)) t.filterModel = r.filterModel;

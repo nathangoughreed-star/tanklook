@@ -864,18 +864,18 @@
     },
     "R303": {
       "next": "claude",
-      "action": "SG1 queued (107e41f9a), SG2 queued (ba79020e0; follow-on: tech.rows salinity/saltmix drop); after live: on-screen check of SaveBar/saved dot and New-tank replace question, then R296",
+      "action": "SG1 entry failed (test/sl2.test.ts deep-equals {scene:null}); SG1 fixing + re-queue; SG2 queued; SG3 (R304) committed 00366e025, rebases on SG1's fix",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T20:20:16Z"
+      "verified": "2026-12-05T20:57:10Z"
     },
     "R304": {
       "next": "claude",
-      "action": "SG3 implementing B-5 (based on SG1's queued entry)",
+      "action": "SG3 queued (ready/sg3-preview-2771e0-7ba3d035c, carries SG1 830a713ed); after live: on-screen check of Keep/Discard/Cancel, then R296",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-05T20:14:03Z"
+      "verified": "2026-12-05T21:02:27Z"
     },
     "R305": {
       "next": "claude",
@@ -885,11 +885,46 @@
       "verified": "2026-12-05T20:32:24Z"
     },
     "R307": {
+      "next": "nathan",
+      "action": "RF1 queued (ready/rf1-rule-sources-da8a73-3176784e1): flag judgment rows 88->41; 10 source contradictions unfixed; Nathan: (a) fix the 10 contradicted temper values via the RM1 matrix, (b) relabel sourced-flag + estimated-threshold predation lines",
+      "state": "nathan-decision",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:39:26Z"
+    },
+    "R306": {
+      "next": "nathan",
+      "action": "TW1 queued (ready/tw1-tankmin-4e3d76-d37aa2b5c); Nathan: approve implementing the width floor per body plan + 0.67x volume Caution?",
+      "state": "nathan-decision",
+      "stage": "verifying",
+      "verified": "2026-12-05T20:35:43Z"
+    },
+    "R308": {
       "next": "claude",
-      "action": "RF1: B-21 source compat flags (no UI/rule change)",
+      "action": "PT1 queued (ready/pt1-plant-traits-40da10-0da756b7c): 24/24 rows sourced (3 full, 21 partial), no PAR source found; 216-cell disagreement reproduced; carpet data must follow Nathan's 10-14 Monte Carlo decision (tables carry HC Cuba); migration needs a separate objective",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T20:19:11Z"
+      "verified": "2026-12-05T21:07:36Z"
+    },
+    "R309": {
+      "next": "claude",
+      "action": "TW1 implementing width floor + 0.67x volume Caution + de-average rows; queues after RM1 lands",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:49:37Z"
+    },
+    "R310": {
+      "next": "claude",
+      "action": "RF1 fixing 10 contradicted temper values; queues after RF1 entry 1 + RM1 land",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:50:56Z"
+    },
+    "R311": {
+      "next": "claude",
+      "action": "RF1 relabel sourced-flag/estimated-cutoff predation lines; with R310",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:52:07Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"

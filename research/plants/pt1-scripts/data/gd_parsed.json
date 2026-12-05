@@ -1,0 +1,572 @@
+{
+ "amazon-frogbit": {
+  "sci": "Limnobium laevigatum",
+  "Max Height": "30 cm",
+  "Growth Rate": "Fast",
+  "Light": "Moderate",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Free-floating",
+  "Substrate": "No substrate required",
+  "Feeding Strategy": "Water column feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Moderate",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    18,
+    30
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    0,
+    15
+   ]
+  },
+  "feeding": "The Amazon Frogbit does best when the setup matches the way it naturally grows. It is best left free-floating so the plant can spread naturally at the surface. Most of its nutrition comes from the water column, so steady liquid fertilization matters more than heavy root feeding. It does not need a nutrient substrate to stay viable in an aquarium. Keep the routine steady: moderate light and moderate nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/amazon-frogbit"
+ },
+ "amazon-sword": {
+  "sci": "Echinodorus amazonicus",
+  "Max Height": "50 cm",
+  "Growth Rate": "Moderate",
+  "Light": "Moderate",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Nutrient-rich substrate preferred",
+  "Feeding Strategy": "Root feeder",
+  "Nutrient Demand": "High nutrient demand",
+  "Palatability to Fish": "Moderate",
+  "Uproot Resistance": "High",
+  "water": {
+   "tC": [
+    22,
+    28
+   ],
+   "pH": [
+    6.0,
+    7.5
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Amazon Sword does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. Most of its uptake happens through the root zone, so root tabs or an enriched bed matter more than frequent water-column dosing. A nutrient-rich substrate helps it settle faster and usually supports fuller growth. Keep the routine steady: moderate light and high nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/amazon-sword"
+ },
+ "anacharis": {
+  "sci": "Egeria densa",
+  "Max Height": "100 cm",
+  "Growth Rate": "Fast",
+  "Light": "Moderate",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Inert substrate is fine",
+  "Feeding Strategy": "Water column feeder",
+  "Nutrient Demand": "Low nutrient demand",
+  "Palatability to Fish": "High",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    10,
+    28
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    3,
+    15
+   ]
+  },
+  "feeding": "The Anacharis does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. Most of its nutrition comes from the water column, so steady liquid fertilization matters more than heavy root feeding. An inert substrate is workable as long as the rest of the fertilization plan is consistent. Keep the routine steady: moderate light and low nutrient demand usually give better results than big swings from week to week. It is usually treated as a submerged display plant rather than an emersed grow-out choice.",
+  "url": "https://guidarium.com/plants/anacharis"
+ },
+ "anubias-barteri": {
+  "sci": "Anubias barteri",
+  "Max Height": "35 cm",
+  "Growth Rate": "Slow",
+  "Light": "Low",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Attached / wedged to hardscape",
+  "Substrate": "No substrate required",
+  "Feeding Strategy": "Water column feeder",
+  "Nutrient Demand": "Low nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "High",
+  "water": {
+   "tC": [
+    20,
+    30
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Anubias Barteri does best when the setup matches the way it naturally grows. It should be tied or wedged to wood or stone until the roots grip securely. Most of its nutrition comes from the water column, so steady liquid fertilization matters more than heavy root feeding. It does not need a nutrient substrate to stay viable in an aquarium. Keep the routine steady: low light and low nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/anubias-barteri"
+ },
+ "balansae": {
+  "sci": "Cryptocoryne crispatula",
+  "Max Height": "60 cm",
+  "Growth Rate": "Slow",
+  "Light": "Moderate",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Nutrient-rich substrate preferred",
+  "Feeding Strategy": "Root feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "High",
+  "water": {
+   "tC": [
+    20,
+    28
+   ],
+   "pH": [
+    6.5,
+    8.5
+   ],
+   "dGH": [
+    4,
+    20
+   ]
+  },
+  "feeding": "The Balansae does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. Most of its uptake happens through the root zone, so root tabs or an enriched bed matter more than frequent water-column dosing. A nutrient-rich substrate helps it settle faster and usually supports fuller growth. Keep the routine steady: moderate light and moderate nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/balansae"
+ },
+ "broadleaf-sword": {
+  "sci": "Echinodorus bleheri",
+  "Max Height": "50 cm",
+  "Growth Rate": "Moderate",
+  "Light": "Low",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Nutrient-rich substrate preferred",
+  "Feeding Strategy": "Root feeder",
+  "Nutrient Demand": "High nutrient demand",
+  "Palatability to Fish": "Moderate",
+  "Uproot Resistance": "High",
+  "water": {
+   "tC": [
+    20,
+    30
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Broadleaf Sword does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. Most of its uptake happens through the root zone, so root tabs or an enriched bed matter more than frequent water-column dosing. A nutrient-rich substrate helps it settle faster and usually supports fuller growth. Keep the routine steady: low light and high nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/broadleaf-sword"
+ },
+ "creeping-ludwigia": {
+  "sci": "Ludwigia repens",
+  "Max Height": "40 cm",
+  "Growth Rate": "Fast",
+  "Light": "Moderate",
+  "CO2": "Added CO2 helps",
+  "Difficulty": "Beginner",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Inert substrate is fine",
+  "Feeding Strategy": "Mixed feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "Moderate",
+  "water": {
+   "tC": [
+    15,
+    30
+   ],
+   "pH": [
+    5.0,
+    8.0
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Creeping Ludwigia does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. It can use both the root zone and the water column, so a balanced fertilization routine is usually the safest approach. An inert substrate is workable as long as the rest of the fertilization plan is consistent. Keep the routine steady: moderate light and moderate nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/creeping-ludwigia"
+ },
+ "dwarf-hairgrass": {
+  "sci": "Eleocharis parvula",
+  "Max Height": "7 cm",
+  "Growth Rate": "Moderate",
+  "Light": "Moderate",
+  "CO2": "Added CO2 recommended",
+  "Difficulty": "Intermediate",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Nutrient-rich substrate preferred",
+  "Feeding Strategy": "Root feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    15,
+    28
+   ],
+   "pH": [
+    5.5,
+    7.5
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Dwarf Hairgrass does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. Most of its uptake happens through the root zone, so root tabs or an enriched bed matter more than frequent water-column dosing. A nutrient-rich substrate helps it settle faster and usually supports fuller growth. Keep the routine steady: moderate light and moderate nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/dwarf-hairgrass"
+ },
+ "dwarf-rotala": {
+  "sci": "Rotala rotundifolia",
+  "Max Height": "50 cm",
+  "Growth Rate": "Fast",
+  "Light": "Moderate",
+  "CO2": "Added CO2 helps",
+  "Difficulty": "Beginner",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Inert substrate is fine",
+  "Feeding Strategy": "Mixed feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Moderate",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    18,
+    30
+   ],
+   "pH": [
+    5.5,
+    7.5
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Dwarf Rotala does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. It can use both the root zone and the water column, so a balanced fertilization routine is usually the safest approach. An inert substrate is workable as long as the rest of the fertilization plan is consistent. Keep the routine steady: moderate light and moderate nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/dwarf-rotala"
+ },
+ "dwarf-sagittaria": {
+  "sci": "Sagittaria subulata",
+  "Max Height": "25 cm",
+  "Growth Rate": "Fast",
+  "Light": "Low",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Nutrient-rich substrate preferred",
+  "Feeding Strategy": "Root feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Moderate",
+  "Uproot Resistance": "High",
+  "water": {
+   "tC": [
+    15,
+    29
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Dwarf Sagittaria does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. Most of its uptake happens through the root zone, so root tabs or an enriched bed matter more than frequent water-column dosing. A nutrient-rich substrate helps it settle faster and usually supports fuller growth. Keep the routine steady: low light and moderate nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/dwarf-sagittaria"
+ },
+ "giant-salvinia": {
+  "sci": "Salvinia molesta",
+  "Max Height": "4 cm",
+  "Growth Rate": "Fast",
+  "Light": "Moderate",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Free-floating",
+  "Substrate": "No substrate required",
+  "Feeding Strategy": "Water column feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    15,
+    32
+   ],
+   "pH": [
+    5.0,
+    8.0
+   ],
+   "dGH": [
+    1,
+    15
+   ]
+  },
+  "feeding": "The Giant Salvinia does best when the setup matches the way it naturally grows. It is best left free-floating so the plant can spread naturally at the surface. Most of its nutrition comes from the water column, so steady liquid fertilization matters more than heavy root feeding. It does not need a nutrient substrate to stay viable in an aquarium. Keep the routine steady: moderate light and moderate nutrient demand usually give better results than big swings from week to week. It is usually treated as a submerged display plant rather than an emersed grow-out choice.",
+  "url": "https://guidarium.com/plants/giant-salvinia"
+ },
+ "hornwort": {
+  "sci": "Ceratophyllum demersum",
+  "Max Height": "100 cm",
+  "Growth Rate": "Fast",
+  "Light": "Low",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Free-floating",
+  "Substrate": "No substrate required",
+  "Feeding Strategy": "Water column feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    10,
+    30
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    2,
+    20
+   ]
+  },
+  "feeding": "The Hornwort does best when the setup matches the way it naturally grows. It is best left free-floating so the plant can spread naturally at the surface. Most of its nutrition comes from the water column, so steady liquid fertilization matters more than heavy root feeding. It does not need a nutrient substrate to stay viable in an aquarium. Keep the routine steady: low light and moderate nutrient demand usually give better results than big swings from week to week. It is usually treated as a submerged display plant rather than an emersed grow-out choice.",
+  "url": "https://guidarium.com/plants/hornwort"
+ },
+ "java-fern": {
+  "sci": "Leptochilus pteropus",
+  "Max Height": "35 cm",
+  "Growth Rate": "Slow",
+  "Light": "Low",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Attached / wedged to hardscape",
+  "Substrate": "No substrate required",
+  "Feeding Strategy": "Water column feeder",
+  "Nutrient Demand": "Low nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "High",
+  "water": {
+   "tC": [
+    20,
+    28
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Java Fern does best when the setup matches the way it naturally grows. It should be tied or wedged to wood or stone until the roots grip securely. Most of its nutrition comes from the water column, so steady liquid fertilization matters more than heavy root feeding. It does not need a nutrient substrate to stay viable in an aquarium. Keep the routine steady: low light and low nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/java-fern"
+ },
+ "java-moss": {
+  "sci": "Taxiphyllum barbieri",
+  "Max Height": "10 cm",
+  "Growth Rate": "Moderate",
+  "Light": "Low",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Attached / wedged to hardscape",
+  "Substrate": "No substrate required",
+  "Feeding Strategy": "Water column feeder",
+  "Nutrient Demand": "Low nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    15,
+    30
+   ],
+   "pH": [
+    5.0,
+    8.0
+   ],
+   "dGH": [
+    0,
+    20
+   ]
+  },
+  "feeding": "The Java Moss does best when the setup matches the way it naturally grows. It should be tied or wedged to wood or stone until the roots grip securely. Most of its nutrition comes from the water column, so steady liquid fertilization matters more than heavy root feeding. It does not need a nutrient substrate to stay viable in an aquarium. Keep the routine steady: low light and low nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/java-moss"
+ },
+ "marimo-moss-ball": {
+  "sci": "Aegagropila linnaei",
+  "Max Height": "12 cm",
+  "Growth Rate": "Slow",
+  "Light": "Low",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Inert substrate is fine",
+  "Feeding Strategy": "Water column feeder",
+  "Nutrient Demand": "Low nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    5,
+    25
+   ],
+   "pH": [
+    6.0,
+    8.5
+   ],
+   "dGH": [
+    2,
+    20
+   ]
+  },
+  "feeding": "The Marimo Moss Ball does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. Most of its nutrition comes from the water column, so steady liquid fertilization matters more than heavy root feeding. An inert substrate is workable as long as the rest of the fertilization plan is consistent. Keep the routine steady: low light and low nutrient demand usually give better results than big swings from week to week. It is usually treated as a submerged display plant rather than an emersed grow-out choice.",
+  "url": "https://guidarium.com/plants/marimo-moss-ball"
+ },
+ "monte-carlo": {
+  "sci": "Micranthemum tweediei",
+  "Max Height": "5 cm",
+  "Growth Rate": "Moderate",
+  "Light": "Moderate",
+  "CO2": "Added CO2 helps",
+  "Difficulty": "Intermediate",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Nutrient-rich substrate preferred",
+  "Feeding Strategy": "Mixed feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Moderate",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    20,
+    28
+   ],
+   "pH": [
+    6.0,
+    7.5
+   ],
+   "dGH": [
+    2,
+    10
+   ]
+  },
+  "feeding": "The Monte Carlo does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. It can use both the root zone and the water column, so a balanced fertilization routine is usually the safest approach. A nutrient-rich substrate helps it settle faster and usually supports fuller growth. Keep the routine steady: moderate light and moderate nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/monte-carlo"
+ },
+ "red-root-floater": {
+  "sci": "Phyllanthus fluitans",
+  "Max Height": "4 cm",
+  "Growth Rate": "Fast",
+  "Light": "Moderate",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Free-floating",
+  "Substrate": "No substrate required",
+  "Feeding Strategy": "Water column feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Low",
+  "Uproot Resistance": "Low",
+  "water": {
+   "tC": [
+    20,
+    30
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Red Root Floater does best when the setup matches the way it naturally grows. It is best left free-floating so the plant can spread naturally at the surface. Most of its nutrition comes from the water column, so steady liquid fertilization matters more than heavy root feeding. It does not need a nutrient substrate to stay viable in an aquarium. Keep the routine steady: moderate light and moderate nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/red-root-floater"
+ },
+ "tiger-lotus": {
+  "sci": "Nymphaea lotus",
+  "Max Height": "60 cm",
+  "Growth Rate": "Fast",
+  "Light": "Moderate",
+  "CO2": "Added CO2 helps",
+  "Difficulty": "Beginner",
+  "Planting Method": "Bulb / tuber on or partly in substrate",
+  "Substrate": "Nutrient-rich substrate preferred",
+  "Feeding Strategy": "Root feeder",
+  "Nutrient Demand": "High nutrient demand",
+  "Palatability to Fish": "Moderate",
+  "Uproot Resistance": "High",
+  "water": {
+   "tC": [
+    22,
+    28
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Tiger Lotus does best when the setup matches the way it naturally grows. Leave the upper part of the bulb exposed so it does not soften and rot in the substrate. Most of its uptake happens through the root zone, so root tabs or an enriched bed matter more than frequent water-column dosing. A nutrient-rich substrate helps it settle faster and usually supports fuller growth. Keep the routine steady: moderate light and high nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/tiger-lotus"
+ },
+ "water-wisteria": {
+  "sci": "Hygrophila difformis",
+  "Max Height": "50 cm",
+  "Growth Rate": "Fast",
+  "Light": "Moderate",
+  "CO2": "No added CO2 needed",
+  "Difficulty": "Beginner",
+  "Planting Method": "Rooted in substrate",
+  "Substrate": "Inert substrate is fine",
+  "Feeding Strategy": "Mixed feeder",
+  "Nutrient Demand": "Moderate nutrient demand",
+  "Palatability to Fish": "Moderate",
+  "Uproot Resistance": "Moderate",
+  "water": {
+   "tC": [
+    20,
+    28
+   ],
+   "pH": [
+    6.0,
+    8.0
+   ],
+   "dGH": [
+    2,
+    15
+   ]
+  },
+  "feeding": "The Water Wisteria does best when the setup matches the way it naturally grows. Plant it with enough room for the crown and new roots to establish cleanly. It can use both the root zone and the water column, so a balanced fertilization routine is usually the safest approach. An inert substrate is workable as long as the rest of the fertilization plan is consistent. Keep the routine steady: moderate light and moderate nutrient demand usually give better results than big swings from week to week. This plant can also adapt to emersed growth, which is useful for growers who propagate outside the display tank.",
+  "url": "https://guidarium.com/plants/water-wisteria"
+ }
+}
