@@ -346,7 +346,7 @@ export class Viewer {
     const now = performance.now();
     if (now - this.lastInput > CAUS_IDLE_MS) { this.swayAt = 0; return false; }
     this.scanMovers();
-    if (!((this.sway && (this.swayAny || this.bubAny)) || (this.swim && !this.swimAuto && this.swimAny)) || now - this.swayAt < Math.min(200, Math.max(33, 3 * this.swayCost))) return false;
+    if (!((this.sway && (this.swayAny || this.bubAny)) || (this.swim && !this.swimAuto && this.swimAny)) || now - this.swayAt < Math.min(200, Math.max(PO1.cad ? 25 : 33, (PO1.cad ? 2 : 3) * this.swayCost))) return false;
     this.swayT += this.swayAt ? Math.min(now - this.swayAt, 200) : 0; this.swayAt = now;
     return true;
   }
@@ -456,6 +456,7 @@ export class Viewer {
     settled.redraw = () => { this.dirty = true; }; // GZ1: a clinger was settled onto its wood (render/settleHard.ts): draw it
     // a stencil buffer: hardscape cut open by the glass is capped (render/items.ts capPasses), the beam overlay drawn once
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: false, stencil: true });
+    if (PO1.gov) this.govBudget = PO1.gov; // R300 PO1 experiment, default off
     if (PO1.unicache) installUniformCache(this.renderer.getContext() as WebGL2RenderingContext, canvas); // R300 PO1 experiment, default off
     store.pairTanks = () => (this.pair ? (this.pair.only != null ? [this.pair.S[this.pair.only]] : [...this.pair.S]) : null);
     store.sideCamEdit = (i, fn) => this.pairCamEdit(i, fn); store.sideCam = i => this.pairCamOf(i);

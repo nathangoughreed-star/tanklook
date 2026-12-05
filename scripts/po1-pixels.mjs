@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join, extname } from 'node:path';
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
 const DIST = opt('dist'), SCENE = opt('scene'), DIR = opt('dir', 'research/perf/po1/pixels'), W = +opt('w', 1050), H = +opt('h', 850), NAME = opt('name', 'shot');
-const QS = opt('queries', '').split(','), SET = opt('set', '');
+const QS = opt('queries', '').split(','), SET = opt('set', process.env.PO1_SET ?? '');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.woff2': 'font/woff2', '.wasm': 'application/wasm' };
 const srv = createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = join(DIST, p); if (!existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[extname(f)] ?? 'application/octet-stream' }); r.end(readFileSync(f)); }).listen(0);
