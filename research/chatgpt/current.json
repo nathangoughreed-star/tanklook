@@ -900,10 +900,10 @@
     },
     "R308": {
       "next": "claude",
-      "action": "PT1: B-20 plant trait schema + draft data (no migration)",
+      "action": "PT1 queued (ready/pt1-plant-traits-40da10-0da756b7c): 24/24 rows sourced (3 full, 21 partial), no PAR source found; 216-cell disagreement reproduced; carpet data must follow Nathan's 10-14 Monte Carlo decision (tables carry HC Cuba); migration needs a separate objective",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T20:37:19Z"
+      "verified": "2026-12-05T21:07:36Z"
     },
     "R309": {
       "next": "claude",
