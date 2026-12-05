@@ -93,14 +93,16 @@ export function mountOf(id: string): GearMount {
 const SHOW_KEY = 'tanklook-show-gear';
 let shown = true;
 try { shown = localStorage.getItem(SHOW_KEY) !== '0'; } catch { /* private window */ }
-let live: THREE.Object3D[] = [];
+// Weak: a strong list kept every gear mesh ever built, and each mesh's .parent kept its whole old Scene alive after the viewer replaced it
+// (heap +15 MiB per six-scene cycle, research/chatgpt PF2 A4 retention).
+let live: WeakRef<THREE.Object3D>[] = [];
+const liveMeshes = (): THREE.Object3D[] => { const out: THREE.Object3D[] = []; live = live.filter(r => { const o = r.deref(); if (o?.parent) out.push(o); return !!o?.parent; }); return out; };
 export const gearShown = () => shown;
 /** Show or hide every built tank's gear in place (no rebuild); remembered in this browser. */
 export function setGearShown(on: boolean) {
   shown = on;
   try { localStorage.setItem(SHOW_KEY, on ? '1' : '0'); } catch { /* private window */ }
-  live = live.filter(o => o.parent);
-  for (const o of live) o.visible = on;
+  for (const o of liveMeshes()) o.visible = on;
 }
 
 /** The back corner away from the scape's weight (its hardscape's centre of volume), else left. */
@@ -210,7 +212,7 @@ export function buildGear(S: TankSetup, T: Tank, solids: THREE.Box3[], picks = g
   const bm = bubbleMesh(kit.streams, airValveOf(techOf(S))); if (bm) out.push(bm); // the bubble columns, animated (gear/bubbles.ts)
   for (const m of out) m.visible = shown;
   if (out[0]) { out[0].userData.gearPieces = pieces; out[0].userData.cups = kit.cups; out[0].userData.heaterAxes = kit.heaterAxes; out[0].userData.jets = kit.jets; } // jets: the outlets' current (scene/flow.ts)
-  live = live.filter(o => o.parent).concat(out);
+  liveMeshes(); live = live.concat(out.map(o => new WeakRef(o)));
   return out;
 }
 
