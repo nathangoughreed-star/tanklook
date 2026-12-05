@@ -868,6 +868,14 @@
       "state": "executing",
       "stage": "implementing",
       "verified": "2026-12-05T19:58:18Z"
+    },
+    "R304": {
+      "next": "claude",
+      "action": "SG3: B-5 growth preview semantics per owner decision 2 (Keep/Discard before Save/Share; Cancel stays; reload restores committed design)",
+      "state": "ready",
+      "stage": "approved",
+      "blocker": "SG1 must queue first (shared store.ts undo internals)",
+      "verified": "2026-12-05T19:59:27Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
