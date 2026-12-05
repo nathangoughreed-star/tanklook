@@ -904,6 +904,13 @@
       "state": "executing",
       "stage": "implementing",
       "verified": "2026-12-05T20:37:19Z"
+    },
+    "R309": {
+      "next": "claude",
+      "action": "TW1 implementing width floor + 0.67x volume Caution + de-average rows; queues after RM1 lands",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:49:37Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
