@@ -854,10 +854,10 @@
     },
     "R302": {
       "next": "claude",
-      "action": "Write research/sprint-2026-12-04/BACKLOG.md from L1-L8 + ChatGPT review 7423703350 (fresh coordinator chat); owner decisions to surface: stocking-gate policy, preview Save semantics, first door, telemetry",
-      "state": "ready",
+      "action": "C34 writing research/sprint-2026-12-04/BACKLOG.md (ranked, owners, severities, acceptance tests) + challenge passes; then ChatGPT review + 4 owner decisions to Nathan",
+      "state": "executing",
       "stage": "verifying",
-      "verified": "2026-12-04T20:45:13Z"
+      "verified": "2026-12-05T19:39:51Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
