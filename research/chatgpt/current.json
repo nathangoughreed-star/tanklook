@@ -771,11 +771,11 @@
     },
     "R294": {
       "stage": "verifying",
-      "next": "chatgpt",
-      "action": "PF2: production-build validation DONE (toggle, both Compare viewports, export, 12-cycle rotation: base +15.35 MiB/cycle, fix flat; residual +1 texture/cycle = three r170 per-Scene transmission render target). Packet submitted to PR #3 for ChatGPT review; shipping the fix stays Nathan's decision.",
-      "state": "dependency",
+      "next": "nathan",
+      "action": "Tell PF2 directly to ship the isolated gear3d WeakRef fix (authorized 12-04 after production validation + ChatGPT review 7422284529); PF2's own classifier refused the relayed authorization. Transmission-texture retention stays a separate investigation.",
+      "state": "nathan-decision",
       "blocker": null,
-      "verified": "2026-12-04T19:30:00Z",
+      "verified": "2026-12-05T19:26:51Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
