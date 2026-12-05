@@ -15,7 +15,7 @@ describe('SL2 resume where the last session left off', () => {
     expect(r.scene?.name).toBe('Resume me'); expect(r.scene?.tanks[0].camera.zoom).toBeCloseTo(1.7);
     expect(new Store(r.scene!).scene.name).toBe('Resume me');
   });
-  it('first visit: nothing saved, no error (the start screen shows)', () => { expect(Store.loadLocalChecked(fake())).toEqual({ scene: null }); });
+  it('first visit: nothing saved, no error (the start screen shows)', () => { const r = Store.loadLocalChecked(fake()); expect(r.scene).toBeNull(); expect(r.error).toBeUndefined(); expect(r.warnings).toEqual([]); expect(r.raw).toBeNull(); });   // SG1: the result also carries warnings and the raw text
   it('corrupt or incompatible save: no scene and a reason (start screen with a message)', () => {
     for (const bad of ['{not json', '{"version":999,"tanks":[]}', '[]']) { const r = Store.loadLocalChecked(fake(bad)); expect(r.scene).toBeNull(); expect(r.error).toBeTruthy(); }
   });
