@@ -818,17 +818,17 @@
     },
     "R299": {
       "stage": "queued",
-      "next": "claude",
-      "action": "assistant ready for the R296 dogfood: Accept/Cancel fix reviewed, flag default off",
-      "state": "ready",
-      "blocker": "merge train",
-      "verified": "2026-12-04T19:50:55Z",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-05T19:28:02Z",
       "evidence": [
         "ready/ai1-assistant-7165f558",
         "research/assistant/eval-2026-12-04T18-13-41.*",
         "research/assistant/BRIDGE.md"
       ],
-      "note": "12-04: AI1 correction (Accept/Cancel confirmation, CLI isolation) landed as 7165f558; flag default off; awaits R296 dogfood"
+      "note": "12-05: live (7165f558); verification bundled into R296 dogfood"
     },
     "R300": {
       "stage": "implementing",
