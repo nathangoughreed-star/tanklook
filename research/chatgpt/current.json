@@ -864,18 +864,67 @@
     },
     "R303": {
       "next": "claude",
-      "action": "SG1 (B-1..4, B-7, B-9 store/boot) and SG2 (B-6, B-8 parser/guard) implementing; briefs prompts/lane-SG1-save-safety.md, prompts/lane-SG2-parser-guard.md",
+      "action": "SG1 queued (107e41f9a), SG2 queued (ba79020e0; follow-on: tech.rows salinity/saltmix drop); after live: on-screen check of SaveBar/saved dot and New-tank replace question, then R296",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T19:58:18Z"
+      "verified": "2026-12-05T20:20:16Z"
     },
     "R304": {
       "next": "claude",
-      "action": "SG3: B-5 growth preview semantics per owner decision 2 (Keep/Discard before Save/Share; Cancel stays; reload restores committed design)",
-      "state": "ready",
-      "stage": "approved",
-      "blocker": "SG1 must queue first (shared store.ts undo internals)",
-      "verified": "2026-12-05T19:59:27Z"
+      "action": "SG3 implementing B-5 (based on SG1's queued entry)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-05T20:14:03Z"
+    },
+    "R305": {
+      "next": "claude",
+      "action": "RM1 queued (ready/rm1-matrix-1aa99a-5405d4514): 44 fixtures, 18 decided baseline!=intended gaps; ChatGPT writeup after it lands",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:32:24Z"
+    },
+    "R307": {
+      "next": "nathan",
+      "action": "RF1 queued (ready/rf1-rule-sources-da8a73-3176784e1): flag judgment rows 88->41; 10 source contradictions unfixed; Nathan: (a) fix the 10 contradicted temper values via the RM1 matrix, (b) relabel sourced-flag + estimated-threshold predation lines",
+      "state": "nathan-decision",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:39:26Z"
+    },
+    "R306": {
+      "next": "nathan",
+      "action": "TW1 queued (ready/tw1-tankmin-4e3d76-d37aa2b5c); Nathan: approve implementing the width floor per body plan + 0.67x volume Caution?",
+      "state": "nathan-decision",
+      "stage": "verifying",
+      "verified": "2026-12-05T20:35:43Z"
+    },
+    "R308": {
+      "next": "claude",
+      "action": "PT1: B-20 plant trait schema + draft data (no migration)",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:37:19Z"
+    },
+    "R309": {
+      "next": "claude",
+      "action": "TW1 implementing width floor + 0.67x volume Caution + de-average rows; queues after RM1 lands",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:49:37Z"
+    },
+    "R310": {
+      "next": "claude",
+      "action": "RF1 fixing 10 contradicted temper values; queues after RF1 entry 1 + RM1 land",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:50:56Z"
+    },
+    "R311": {
+      "next": "claude",
+      "action": "RF1 relabel sourced-flag/estimated-cutoff predation lines; with R310",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:52:07Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
