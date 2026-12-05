@@ -881,11 +881,13 @@
       "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R305": {
-      "next": "claude",
-      "action": "RM1 queued (ready/rm1-matrix-1aa99a-5405d4514): 44 fixtures, 18 decided baseline!=intended gaps; ChatGPT writeup after it lands",
-      "state": "executing",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-05T20:32:24Z"
+      "verified": "2026-12-05T23:38:37Z",
+      "blocker": null,
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R307": {
       "next": "nathan",
