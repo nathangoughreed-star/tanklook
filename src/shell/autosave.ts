@@ -13,6 +13,7 @@ import { parseScene } from '../scene/validate';
 import { sceneFile } from '../ui/logic/files';
 import { saveNotice, setSaveState, type NoticeAction, type SaveNotice } from './logic/saveState';
 import type { SaveProblem } from './logic/files';
+import type { Scene } from '../scene/types';
 
 export interface AutosaveOpts {
   /** the autosave text this tab started from (what loadLocalChecked read); null = none */
@@ -45,7 +46,7 @@ export function attachAutosave(store: Store, o: AutosaveOpts): Autosave {
   let paused = false, timer: ReturnType<typeof setTimeout> | 0 = 0, ended = false;
   const say = (n: SaveNotice | null, problem?: SaveProblem | null) => setSaveState(problem === undefined ? { notice: n } : { problem, notice: n });
   const act = (label: string, run: () => void, primary = false): NoticeAction => ({ label, run, primary });
-  const dlScene = () => { const f = sceneFile(store.scene); download(f.filename, f.text); };
+  const dlScene = () => { const f = sceneFile(JSON.parse(store.persistText()) as Scene); download(f.filename, f.text); };   // the committed design: a growth preview still open is never in a file
 
   /** the autosave is fine now: a problem notice goes; a kept-copy notice (unreadable save, other tab) stays until the person has seen it */
   const clearProblem = () => { const n = saveNotice(); say(n && n.dismissible ? n : null, null); };
