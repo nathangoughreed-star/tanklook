@@ -1,0 +1,94 @@
+{
+ "note": "B-10 intended outcomes (lane RM1, 2026-12-05): the SOURCED expectation per field, kept apart from baseline.json (today's output, wrong answers included). Hand-edited. One entry: path (dotted path into a baseline row; pairs keys are 'predator > prey'), then exactly one of is / has / lacks, or decided: null when the answer is not decided yet; source = the BACKLOG item and the evidence behind it. Wording-dependent checks (has / lacks on text the fix has not written yet) test only a word the fix must use: tighten them when the fix lands. The test prints every intended != baseline as a report; it never fails on one.",
+ "intents": {
+  "ex-planted": [{ "path": "verdict.pill", "has": "Compatible", "source": "EV1 (R222): every house example passes its own check" }],
+  "ex-iwagumi": [{ "path": "verdict.pill", "has": "Compatible", "source": "EV1 (R222)" }],
+  "ex-betta": [{ "path": "verdict.pill", "has": "Compatible", "source": "EV1 (R222)" }],
+  "ex-paludarium": [{ "path": "verdict.pill", "has": "Compatible", "source": "EV1 (R222)" }],
+  "ex-reef": [
+   { "path": "verdict.pill", "has": "Compatible", "source": "EV1 (R222)" },
+   { "path": "verdict.cats", "has": "ammonia", "source": "B-22 / L2 R5: the pH-aware ammonia note fires for all-mbuna and reef", "note": "wording assumed: the note names ammonia" }
+  ],
+  "ex-blackwater": [{ "path": "verdict.pill", "has": "Compatible", "source": "EV1 (R222)" }],
+  "ex-clownnano": [{ "path": "verdict.pill", "has": "Compatible", "source": "EV1 (R222)" }],
+  "st-neon-cory": [{ "path": "verdict.cats", "lacks": "ammonia", "source": "B-22 / L2 R5: the ammonia note does not fire for neon + cory" }],
+  "st-betta": [{ "path": "verdict.pill", "lacks": "Problem", "source": "Nathan 2026-10-26 (S246): a starter must not trip its own animal checks", "note": "judged in the generator's own build in its smallest tank" }],
+  "st-danio": [{ "path": "verdict.pill", "lacks": "Problem", "source": "Nathan 2026-10-26 (S246): a starter must not trip its own animal checks", "note": "judged in the generator's own build in its smallest tank" }],
+
+  "axolotl-5g": [
+   { "path": "verdict.tankMinimum", "lacks": "Meets", "source": "Decision 1 (b), 2026-12-05; L2 D1: width floor 1.0x adult length (12 in) against an 8.1 in wide tank", "note": "floor value pending ChatGPT's body-plan validation (decision 1 refinement)" },
+   { "path": "verdict.pill", "lacks": "Compatible", "source": "L2 D1 (Axolotl.org 10 gal; care.ts minL 29 gal)" }
+  ],
+  "axolotl-alone": [
+   { "path": "gen.smallestTank", "lacks": "g5_5", "source": "Decision 1 (b); L2 D1: the generator's smallest tank for one axolotl must not be the 5.5 gal", "note": "the right size is B-15's table" }
+  ],
+  "yellowtang-alone": [
+   { "path": "verdict.pill", "lacks": "Compatible", "source": "Decision 1 (b): volume Caution below 0.67x the sourced figure; L2 D1 (90 gal sourced, smallest tank 55 gal)", "note": "0.67x threshold pending validation" }
+  ],
+  "comets-2": [{ "path": "gen.smallestTank", "decided": null, "source": "B-15 stage 0 reproduces; L2 D1 (sourced 30 gal, care.ts 79 gal)" }],
+  "oscar-alone": [{ "path": "gen.smallestTank", "decided": null, "source": "B-15 stage 0; decision 1 note: an oscar in 125 gal stays yellow" }],
+  "oscar-20l": [
+   { "path": "verdict.tankMinimum", "has": "over", "source": "L2 D1 / Seriously Fish 59 in minimum length: an oscar in a 20 long is too small (already right; guard)" }
+  ],
+
+  "arowana-neon": [
+   { "path": "pairs.arowana > neon", "lacks": "prey: none; add neon to arowana: nothing", "source": "B-11 (L2 D3: 90 of 124 fish without prey data, silence = pass): a 'not researched' line instead of silence; B-19: a Caution" },
+   { "path": "pairs.neon > arowana", "decided": null, "source": "B-11: each direction checked separately; whether neon > arowana needs a line depends on neon's own prey data" }
+  ],
+  "neon-arowana": [
+   { "path": "pairs.arowana > neon", "lacks": "prey: none; add neon to arowana: nothing", "source": "B-11 / B-19: the answer must not depend on which fish was added first" }
+  ],
+  "arowana-cherryshrimp": [
+   { "path": "pairs.arowana > cherryshrimp", "lacks": "prey: none; add cherryshrimp to arowana: nothing", "source": "B-11; B-19 acceptance: arowana + cherry shrimp gives a Caution" }
+  ],
+  "pleco-neon": [
+   { "path": "pairs.pleco > neon", "lacks": "prey: eats", "source": "B-19 acceptance: common pleco + neon gives no Caution (guard)" },
+   { "path": "pairs.pleco > neon", "lacks": "Caution", "source": "B-19 acceptance (guard)" }
+  ],
+  "yellowtang-chromis": [
+   { "path": "pairs.yellowtang > chromis", "lacks": "prey: eats", "source": "B-19 acceptance: yellow tang + chromis gives no Caution (guard)" },
+   { "path": "pairs.yellowtang > chromis", "lacks": "Caution", "source": "B-19 acceptance (guard)" }
+  ],
+  "angel-neon": [{ "path": "pairs.angel > neon", "decided": null, "source": "L2 predation sample: angelfish take neons in the hobby literature; B-19 tuning decides whether it is a Caution" }],
+
+  "goldfish-rooted": [
+   { "path": "gen.topStyleWhy", "lacks": "nothing in it clashes", "source": "B-12 / L5 2.1 (Aquarium Co-Op, Practical Fishkeeping: goldfish eat and uproot plants)" },
+   { "path": "verdict.cats", "has": "goldfish", "source": "B-12 acceptance: exactly one Plants advisory with a rooted plant present", "note": "wording assumed: the advisory names the animal" }
+  ],
+  "silverdollar-plants": [
+   { "path": "gen.topStyleWhy", "lacks": "nothing in it clashes", "source": "B-12 / L5 2.1 (silver dollars eat live plants)" },
+   { "path": "gen.finishLush", "lacks": "plant:carpet", "source": "B-12 acceptance: generated finishes for plant eaters hold only anubias, fern and floaters" }
+  ],
+  "jackdempsey-plants": [
+   { "path": "gen.topStyleWhy", "lacks": "nothing in it clashes", "source": "B-12 / L5 2.1 (Jack Dempseys uproot plants)" },
+   { "path": "verdict.cats", "has": "Plants", "source": "B-12 acceptance: one Plants advisory", "note": "wording assumed" }
+  ],
+  "gbr-plants": [{ "path": "verdict.cats", "decided": null, "source": "B-12 acceptance: rams get NO plant advisory (negative control); exact check written with the advisory's wording" }],
+  "mystery-molly-plants": [{ "path": "verdict.cats", "decided": null, "source": "B-12 acceptance: mystery snail and mollies get NO plant advisory (negative control)" }],
+  "cpo-plants": [{ "path": "verdict.cats", "decided": null, "source": "B-12 acceptance: CPO gets NO plant advisory (negative control)" }],
+
+  "carpet-amazonia": [
+   { "path": "plants.substrateRead", "has": "-> soil", "source": "B-13 / L5 R2 (plantfit.ts substrateOf): ADA Amazonia is an aqua soil" },
+   { "path": "plants.fit.carpet", "has": "thrives", "source": "B-13 acceptance: a carpet on Amazonia at 65 PAR with CO2 returns thrives" }
+  ],
+  "carpet-pea": [
+   { "path": "plants.fit.carpet", "has": "struggles", "source": "B-13 acceptance: a carpet on pea gravel returns struggles (guard)" }
+  ],
+  "hornwort-82": [
+   { "path": "plants.fit.hornwort", "lacks": "harmed", "source": "B-20 acceptance: hornwort is not flagged at 82 F (Flowgrow 4-30 C)" }
+  ],
+  "hornwort-84": [
+   { "path": "plants.fit.hornwort", "lacks": "harmed", "source": "B-20 / Challenge: Flowgrow gives hornwort 4-30 C (39-86 F), so the 82 F limit is wrong" }
+  ],
+  "discus-86": [
+   { "path": "plants.fit.hornwort", "lacks": "harmed", "source": "B-20 / Challenge: Flowgrow 39-86 F" },
+   { "path": "plants.fit", "decided": null, "source": "B-20 acceptance: at 86 F exactly the five sourced plants are flagged (the list comes with B-20's trait table)" }
+  ],
+  "all-mbuna": [
+   { "path": "verdict.cats", "has": "ammonia", "source": "B-22 / L2 R5: pH-aware ammonia note fires for all-mbuna", "note": "wording assumed: the note names ammonia" }
+  ],
+  "krib-convict-30b": [
+   { "path": "verdict.cats", "decided": null, "source": "B-22 / L2 R4: guard areas that scale and sum (two guarding pairs in 30 gal breeder); the expected line comes with B-22" }
+  ]
+ }
+}
