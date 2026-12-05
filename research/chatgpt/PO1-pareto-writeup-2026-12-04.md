@@ -59,3 +59,6 @@ Swaps vs the charter's example list are marked.
 
 ## Queue / status
 Tooling: `scripts/po1-bench.mjs`, `po1-inventory.mjs`, `po1-hide.sh` (branch `claude/nostalgic-cohen-b5c59e`, tooling queued as `ready/nostalgic-cohen-b5c59e-*`; no app code changed). Variants: none yet.
+
+## Update 2026-12-05: milestone 2 (variant results) and owner package
+ChatGPT review 1 (PR #3 comment 7419480214, marker 7419515074) kept families A, B, C, asked for settled cadence under C and reversed-order / valid-pair reporting; all incorporated. Variant results, per-run tables, paired stills, known regressions and the owner decision list: `research/chatgpt/PO1-owner-package-2026-12-05.md`. Raw data additions in `data/PO1-pareto/`: `variants-raw-runs.zip`, `variants2-raw-runs.zip`, `uni-confirm-raw-runs.zip`, `uni-confirm-v1-raw-runs.zip`, `fx-raw-runs.zip`, `analysis-*.txt`, `images/`. Implementation SHA for all variants: `exp/po1-r300` (not queued as code; flags default off). Not saved: browser traces. Unicache's first confirm run (v1) is kept as the pre-fix evidence.

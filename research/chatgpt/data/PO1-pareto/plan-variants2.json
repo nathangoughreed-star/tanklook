@@ -1,0 +1,170 @@
+[
+ {
+  "id": "stress-orbitadapt-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "stress-orbitadapt-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "stress-orbitadapt-gov20",
+  "dist": "dist-po1",
+  "q": "?po1=gov20",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "stress-orbitadapt-gov16",
+  "dist": "dist-po1",
+  "q": "?po1=gov16",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "stress-swim-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "stress-swim-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "stress-swim-cad",
+  "dist": "dist-po1",
+  "q": "?po1=cad",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "planted-orbitadapt-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "planted-orbitadapt-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "planted-orbitadapt-gov20",
+  "dist": "dist-po1",
+  "q": "?po1=gov20",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "planted-orbitadapt-gov16",
+  "dist": "dist-po1",
+  "q": "?po1=gov16",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "planted-swim-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "planted-swim-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "planted-swim-cad",
+  "dist": "dist-po1",
+  "q": "?po1=cad",
+  "scene": "src/examples/planted.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-orbitadapt-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-orbitadapt-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-orbitadapt-gov20",
+  "dist": "dist-po1",
+  "q": "?po1=gov20",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-orbitadapt-gov16",
+  "dist": "dist-po1",
+  "q": "?po1=gov16",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-cad",
+  "dist": "dist-po1",
+  "q": "?po1=cad",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ }
+]
