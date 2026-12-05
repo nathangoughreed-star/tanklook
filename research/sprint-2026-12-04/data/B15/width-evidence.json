@@ -3107,7 +3107,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -3283,7 +3283,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -3402,7 +3402,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -3684,11 +3684,12 @@
    "widthIn": 22.8,
    "widthOverLen": 1.3
   },
-  "passingCount": 10,
+  "passingCount": 12,
   "sourcedWidthsIn": [
-   23.8
+   23.6,
+   24
   ],
-  "sourcedWidthOverLen": 1.36,
+  "sourcedWidthOverLen": 1.35,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": false,
@@ -3733,20 +3734,15 @@
   "turnExempt": false,
   "floorApplies": true,
   "smallestTank": {
-   "name": "240 gal",
-   "widthIn": 23.1,
-   "widthOverLen": 0.63,
-   "passes": true
+   "name": "8 ft custom",
+   "widthIn": 28.8,
+   "widthOverLen": 0.79,
+   "passes": false
   },
-  "narrowestPassing": {
-   "name": "300 gal",
-   "shape": "rect",
-   "widthIn": 22.8,
-   "widthOverLen": 0.62
-  },
-  "passingCount": 3,
+  "narrowestPassing": null,
+  "passingCount": 0,
   "sourcedWidthsIn": [
-   23.1
+   22.8
   ],
   "sourcedWidthOverLen": 0.63,
   "shapes": {
@@ -3793,22 +3789,22 @@
   "turnExempt": false,
   "floorApplies": true,
   "smallestTank": {
-   "name": "20 gal long",
-   "widthIn": 12.8,
-   "widthOverLen": 3.09,
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 4.24,
    "passes": true
   },
   "narrowestPassing": {
-   "name": "Lifegard Aquatics Ultra Low Iron Bookshelf Glass 35.82 in",
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
    "shape": "rect",
-   "widthIn": 11.4,
-   "widthOverLen": 2.76
+   "widthIn": 12.1,
+   "widthOverLen": 2.93
   },
-  "passingCount": 55,
+  "passingCount": 39,
   "sourcedWidthsIn": [
-   12
+   17.5
   ],
-  "sourcedWidthOverLen": 2.9,
+  "sourcedWidthOverLen": 4.23,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": true,
@@ -3817,7 +3813,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": true,
     "w10s": true,
     "w15": false
@@ -3829,7 +3825,7 @@
     "w15": true
    },
    "30x12x12 in (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": true,
     "w10s": true,
     "w15": true
@@ -3926,9 +3922,10 @@
   },
   "passingCount": 12,
   "sourcedWidthsIn": [
-   23.2
+   23.2,
+   22.8
   ],
-  "sourcedWidthOverLen": 1.31,
+  "sourcedWidthOverLen": 1.29,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": false,
@@ -3986,7 +3983,8 @@
   },
   "passingCount": 60,
   "sourcedWidthsIn": [
-   12
+   12,
+   17.5
   ],
   "sourcedWidthOverLen": 3.96,
   "shapes": {
@@ -4526,9 +4524,10 @@
   },
   "passingCount": 31,
   "sourcedWidthsIn": [
-   12.8
+   11.8,
+   13.8
   ],
-  "sourcedWidthOverLen": 1.85,
+  "sourcedWidthOverLen": 1.7,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": false,
@@ -4693,22 +4692,23 @@
   "turnExempt": false,
   "floorApplies": true,
   "smallestTank": {
-   "name": "210 gal",
-   "widthIn": 23.1,
-   "widthOverLen": 1.7,
+   "name": "125 gal",
+   "widthIn": 17.4,
+   "widthOverLen": 1.28,
    "passes": true
   },
   "narrowestPassing": {
-   "name": "300 gal",
+   "name": "135 gal",
    "shape": "rect",
-   "widthIn": 22.8,
-   "widthOverLen": 1.68
+   "widthIn": 17.2,
+   "widthOverLen": 1.27
   },
-  "passingCount": 5,
+  "passingCount": 12,
   "sourcedWidthsIn": [
-   23.8
+   17.4,
+   23.6
   ],
-  "sourcedWidthOverLen": 1.75,
+  "sourcedWidthOverLen": 1.28,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": false,
@@ -4957,7 +4957,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -5017,7 +5017,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -5555,7 +5555,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -6791,7 +6791,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -7080,7 +7080,8 @@
   },
   "passingCount": 31,
   "sourcedWidthsIn": [
-   18
+   18,
+   23.3
   ],
   "sourcedWidthOverLen": 2.47,
   "shapes": {
@@ -7091,7 +7092,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -7140,9 +7141,10 @@
   },
   "passingCount": 31,
   "sourcedWidthsIn": [
-   17.9
+   23.3,
+   17.4
   ],
-  "sourcedWidthOverLen": 1.82,
+  "sourcedWidthOverLen": 1.77,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": false,
@@ -7151,7 +7153,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -7187,25 +7189,26 @@
   "turnExempt": false,
   "floorApplies": true,
   "smallestTank": {
-   "name": "60 gal breeder",
-   "widthIn": 18,
-   "widthOverLen": 3.05,
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 2.97,
    "passes": true
   },
   "narrowestPassing": {
-   "name": "Marineland Standard Rectangular 110 gal",
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
    "shape": "rect",
-   "widthIn": 17.2,
-   "widthOverLen": 2.91
+   "widthIn": 12.1,
+   "widthOverLen": 2.05
   },
-  "passingCount": 26,
+  "passingCount": 39,
   "sourcedWidthsIn": [
+   17.5,
    18
   ],
-  "sourcedWidthOverLen": 3.05,
+  "sourcedWidthOverLen": 2.96,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
-    "gate": false,
+    "gate": true,
     "w10": true,
     "w10s": true,
     "w15": true
@@ -7217,7 +7220,7 @@
     "w15": false
    },
    "long 48x12x12 in": {
-    "gate": false,
+    "gate": true,
     "w10": true,
     "w10s": true,
     "w15": true
@@ -7318,11 +7321,12 @@
    "widthIn": 11.4,
    "widthOverLen": 3.82
   },
-  "passingCount": 55,
+  "passingCount": 54,
   "sourcedWidthsIn": [
-   12
+   12.8,
+   17.5
   ],
-  "sourcedWidthOverLen": 4.01,
+  "sourcedWidthOverLen": 4.28,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": true,
@@ -7500,9 +7504,10 @@
   },
   "passingCount": 31,
   "sourcedWidthsIn": [
-   17.9
+   18,
+   23.3
   ],
-  "sourcedWidthOverLen": 2.31,
+  "sourcedWidthOverLen": 2.32,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": false,
@@ -7511,7 +7516,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -7547,25 +7552,26 @@
   "turnExempt": true,
   "floorApplies": false,
   "smallestTank": {
-   "name": "60 gal breeder",
-   "widthIn": 18,
-   "widthOverLen": 0.52,
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 0.51,
    "passes": true
   },
   "narrowestPassing": {
-   "name": "Marineland Standard Rectangular 110 gal",
+   "name": "Marineland High Definition LED Ensemble Aquarium and Stand 60 ga",
    "shape": "rect",
-   "widthIn": 17.2,
-   "widthOverLen": 0.5
+   "widthIn": 12.1,
+   "widthOverLen": 0.35
   },
-  "passingCount": 26,
+  "passingCount": 39,
   "sourcedWidthsIn": [
-   18
+   17.5,
+   17.9
   ],
-  "sourcedWidthOverLen": 0.52,
+  "sourcedWidthOverLen": 0.51,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
-    "gate": false,
+    "gate": true,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -7577,7 +7583,7 @@
     "w15": false
    },
    "long 48x12x12 in": {
-    "gate": false,
+    "gate": true,
     "w10": false,
     "w10s": false,
     "w15": false
@@ -7740,7 +7746,8 @@
   },
   "passingCount": 60,
   "sourcedWidthsIn": [
-   12
+   12,
+   17.5
   ],
   "sourcedWidthOverLen": 3.59,
   "shapes": {
@@ -7787,22 +7794,22 @@
   "turnExempt": false,
   "floorApplies": true,
   "smallestTank": {
-   "name": "20 gal long",
-   "widthIn": 12.8,
-   "widthOverLen": 4.26,
+   "name": "30 gal breeder",
+   "widthIn": 17.5,
+   "widthOverLen": 5.86,
    "passes": true
   },
   "narrowestPassing": {
-   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "name": "LANDEN Aquarium Long 10.8 Gallon Rimless 90LG",
    "shape": "rect",
-   "widthIn": 5.1,
-   "widthOverLen": 1.71
+   "widthIn": 7.5,
+   "widthOverLen": 2.5
   },
-  "passingCount": 60,
+  "passingCount": 47,
   "sourcedWidthsIn": [
-   12
+   17.5
   ],
-  "sourcedWidthOverLen": 4.01,
+  "sourcedWidthOverLen": 5.85,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": true,
@@ -7823,7 +7830,7 @@
     "w15": true
    },
    "30x12x12 in (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": true,
     "w10s": true,
     "w15": true
@@ -7860,7 +7867,8 @@
   },
   "passingCount": 80,
   "sourcedWidthsIn": [
-   10.1
+   10.1,
+   12.8
   ],
   "sourcedWidthOverLen": 3.95,
   "shapes": {
@@ -8556,22 +8564,23 @@
   "turnExempt": false,
   "floorApplies": true,
   "smallestTank": {
-   "name": "5.5 gal",
-   "widthIn": 8.1,
-   "widthOverLen": 0.68,
+   "name": "10 gal",
+   "widthIn": 10.1,
+   "widthOverLen": 0.86,
    "passes": true
   },
   "narrowestPassing": {
-   "name": "Lifegard Aquatics Bookshelf Aquarium 6 Gallon 5mm (4.6 gal inside, rated 6)",
+   "name": "Marineland Standard Rectangular 20 gal Extra-High",
    "shape": "rect",
-   "widthIn": 5.1,
-   "widthOverLen": 0.43
+   "widthIn": 9.4,
+   "widthOverLen": 0.79
   },
-  "passingCount": 89,
+  "passingCount": 83,
   "sourcedWidthsIn": [
+   9.8,
    17.7
   ],
-  "sourcedWidthOverLen": 1.5,
+  "sourcedWidthOverLen": 0.83,
   "shapes": {
    "tray 36x20 in, 2 in water (Nathan 10-20: kuhli)": {
     "gate": true,
@@ -8580,7 +8589,7 @@
     "w15": true
    },
    "long shallow 60x6 in, 12 in tall (Decision 3)": {
-    "gate": true,
+    "gate": false,
     "w10": false,
     "w10s": false,
     "w15": false

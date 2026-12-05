@@ -1853,21 +1853,21 @@
   "bodyPlan": "fusiform cruiser",
   "tlIn": 36.5,
   "floorApplies": true,
-  "base": "240 gal",
-  "basePasses": true,
-  "baseWidthIn": 23.1,
+  "base": "8 ft custom",
+  "basePasses": false,
+  "baseWidthIn": 28.8,
   "variants": {
    "1.0x strict": {
     "name": null,
-    "moved": true
+    "moved": false
    },
    "1.0x with 10% slack": {
     "name": null,
-    "moved": true
+    "moved": false
    },
    "1.5x strict (TURN_K)": {
     "name": null,
-    "moved": true
+    "moved": false
    }
   }
  },
@@ -1877,26 +1877,26 @@
   "bodyPlan": "bottom/flat",
   "tlIn": 4.1,
   "floorApplies": true,
-  "base": "20 gal long",
+  "base": "30 gal breeder",
   "basePasses": true,
-  "baseWidthIn": 12.8,
+  "baseWidthIn": 17.5,
   "variants": {
    "1.0x strict": {
-    "name": "20 gal long",
-    "ratedGal": 20,
-    "widthIn": 12.8,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    },
    "1.0x with 10% slack": {
-    "name": "20 gal long",
-    "ratedGal": 20,
-    "widthIn": 12.8,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    },
    "1.5x strict (TURN_K)": {
-    "name": "20 gal long",
-    "ratedGal": 20,
-    "widthIn": 12.8,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    }
   }
@@ -2327,27 +2327,27 @@
   "bodyPlan": "fusiform cruiser",
   "tlIn": 13.6,
   "floorApplies": true,
-  "base": "210 gal",
+  "base": "125 gal",
   "basePasses": true,
-  "baseWidthIn": 23.1,
+  "baseWidthIn": 17.4,
   "variants": {
    "1.0x strict": {
-    "name": "210 gal",
-    "ratedGal": 210,
-    "widthIn": 23.1,
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
     "moved": false
    },
    "1.0x with 10% slack": {
-    "name": "210 gal",
-    "ratedGal": 210,
-    "widthIn": 23.1,
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
     "moved": false
    },
    "1.5x strict (TURN_K)": {
-    "name": "210 gal",
-    "ratedGal": 210,
-    "widthIn": 23.1,
-    "moved": false
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": true
    }
   }
  },
@@ -3587,26 +3587,26 @@
   "bodyPlan": "deep-bodied",
   "tlIn": 5.9,
   "floorApplies": true,
-  "base": "60 gal breeder",
+  "base": "30 gal breeder",
   "basePasses": true,
-  "baseWidthIn": 18,
+  "baseWidthIn": 17.5,
   "variants": {
    "1.0x strict": {
-    "name": "60 gal breeder",
-    "ratedGal": 60,
-    "widthIn": 18,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    },
    "1.0x with 10% slack": {
-    "name": "60 gal breeder",
-    "ratedGal": 60,
-    "widthIn": 18,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    },
    "1.5x strict (TURN_K)": {
-    "name": "60 gal breeder",
-    "ratedGal": 60,
-    "widthIn": 18,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    }
   }
@@ -3767,26 +3767,26 @@
   "bodyPlan": "eel/elongate (bends)",
   "tlIn": 34.5,
   "floorApplies": false,
-  "base": "60 gal breeder",
+  "base": "30 gal breeder",
   "basePasses": true,
-  "baseWidthIn": 18,
+  "baseWidthIn": 17.5,
   "variants": {
    "1.0x strict": {
-    "name": "60 gal breeder",
-    "ratedGal": 60,
-    "widthIn": 18,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    },
    "1.0x with 10% slack": {
-    "name": "60 gal breeder",
-    "ratedGal": 60,
-    "widthIn": 18,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    },
    "1.5x strict (TURN_K)": {
-    "name": "60 gal breeder",
-    "ratedGal": 60,
-    "widthIn": 18,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    }
   }
@@ -3887,26 +3887,26 @@
   "bodyPlan": "fusiform cruiser",
   "tlIn": 3,
   "floorApplies": true,
-  "base": "20 gal long",
+  "base": "30 gal breeder",
   "basePasses": true,
-  "baseWidthIn": 12.8,
+  "baseWidthIn": 17.5,
   "variants": {
    "1.0x strict": {
-    "name": "20 gal long",
-    "ratedGal": 20,
-    "widthIn": 12.8,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    },
    "1.0x with 10% slack": {
-    "name": "20 gal long",
-    "ratedGal": 20,
-    "widthIn": 12.8,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    },
    "1.5x strict (TURN_K)": {
-    "name": "20 gal long",
-    "ratedGal": 20,
-    "widthIn": 12.8,
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
     "moved": false
    }
   }
@@ -4271,9 +4271,9 @@
   "bodyPlan": "axolotl",
   "tlIn": 11.8,
   "floorApplies": true,
-  "base": "5.5 gal",
+  "base": "10 gal",
   "basePasses": true,
-  "baseWidthIn": 8.1,
+  "baseWidthIn": 10.1,
   "variants": {
    "1.0x strict": {
     "name": "15 gal",

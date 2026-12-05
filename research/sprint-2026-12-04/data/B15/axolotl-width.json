@@ -27,7 +27,7 @@
   "name": "5.5 gal",
   "ratedGal": 5.5,
   "widthIn": 8.1,
-  "passesNow": true,
+  "passesNow": false,
   "passesSourcedWidth": false,
   "passes10x": false
  },
