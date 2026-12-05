@@ -1,0 +1,3 @@
+for s in microsorum-pteropus bucephalandra-sp-kedagang taxiphyllum-barbieri aegagropila-linnaei cryptocoryne-wendtii-green-gecko cryptocoryne-crispatula-var-balansae echinodorus-grisebachii-bleherae echinodorus-ozelot vallisneria-spiralis sagittaria-subulata nymphaea-lotus-rot ceratophyllum-demersum egeria-densa hygrophila-polysperma ludwigia-repens rotala-rotundifolia alternanthera-reineckii-kleines-papageienblatt alternanthera-reineckii-rosanervig hemianthus-callitrichoides-cuba micranthemum-tweediei eleocharis-acicularis phyllanthus-fluitans salvinia-molesta limnobium-laevigatum pistia-stratiotes; do
+  curl -sL -m 30 -A "Mozilla/5.0 (research script)" -o fg/$s.html -w "$s %{http_code} %{size_download}\n" https://www.flowgrow.de/db/aquaticplants/$s; sleep 1.5
+done
