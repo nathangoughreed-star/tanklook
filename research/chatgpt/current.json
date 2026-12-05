@@ -831,17 +831,17 @@
       "note": "12-05: live (7165f558); verification bundled into R296 dogfood"
     },
     "R300": {
-      "stage": "implementing",
+      "stage": "awaiting-review",
       "next": "claude",
-      "action": "PO1: unicache rest-param GC stall fixed; 5-rep confirmation re-run in background, then consolidated package (paired stills, variant list) + review packet 2. Variant code on exp/po1-r300, not queued.",
+      "action": "PO1: owner package ready (research/chatgpt/PO1-owner-package-2026-12-05.md); review packet 2 submitted; WAITING on ChatGPT review. When the review watcher exits 0, read feedback (node scripts/inbox.mjs), apply at most one bounded in-scope refinement, then report to Coordinator 34 / Nathan; exit 2 = 240-min timeout, report package as final; exit 3 = GitHub unreachable, not a verdict.",
       "state": "executing",
       "blocker": null,
-      "verified": "2026-12-05T19:28:21Z",
+      "verified": "2026-12-05T23:24:33Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
-      "note": "12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local."
+      "note": "12-05: milestone 2 done: variants unicache/grain8/gov/cad + existing ?fx=-shadows measured (108+63+30 runs), pixel stills, owner package and raw data on main (revision 231c51032), code on exp/po1-r300 cf1388905 (flags default off, not queued). Packet 2 on PR #3 (review/wi1-pilot). WATCHER: node scripts/dep-watch.mjs review --report research/chatgpt/PO1-owner-package-2026-12-05.md --revision 231c51032009496db0dd6e5073ae18e4d25f7020 --impl cf13889053efe8e1e3083e751ed0fe945910cd79 --timeout-min 240 --poll-s 120 (run_in_background, expected timeout ~20:30 local). unicache has a known tail-frame regression: not proposed as default."
     },
     "R301": {
       "next": "none",
