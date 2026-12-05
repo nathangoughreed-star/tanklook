@@ -108,7 +108,7 @@ export function stoneGeos(round: number, speckle: boolean, detail: number, spher
   const r = rng(91), irr = 1 - sp; // irregularity: none for a ball (glass marbles are all alike)
   const dt = an > 0.25 ? Math.max(detail, 1) : Math.max(detail, 0); // facets need corners to cut
   gs = Array.from({ length: 10 }, () => {
-    const g0 = detail < 0 ? new THREE.OctahedronGeometry(0.5, 0) : new THREE.IcosahedronGeometry(0.5, dt); // detail -1: PO1 grain8 (8 triangles) g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
+    const g0 = detail < 0 ? new THREE.OctahedronGeometry(0.5, 0) : new THREE.IcosahedronGeometry(0.5, dt); g0.deleteAttribute('normal'); g0.deleteAttribute('uv'); // detail -1: PO1 grain8 (8 triangles)
     const g = mergeVertices(g0), p = g.attributes.position, lump = irr * (0.5 * (1 - round) + 0.22) + 0.015 * (1 - an);
     const bumps = Array.from({ length: 3 }, () => new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize()), ph = r() * 9;
     const sy = 1 - irr * (0.12 + 0.7 * r() ** 1.6), sz = 1 - irr * (0.05 + 0.5 * r() ** 1.6); // SB2: mostly fairly round, the odd flat or long one // flat (y) and narrow (z) against its length

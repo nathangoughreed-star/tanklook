@@ -121,7 +121,7 @@ async function run(cfg, runIdx, tag) {
 
 mkdirSync(OUT, { recursive: true });
 const seq = [];
-for (let r = 1; r <= REPS; r++) { const o = PLAN.map(c => c.id); const flip = ORDER === 'ABBA' ? r % 2 === 0 : ORDER === 'BA'; seq.push(...(flip ? [...o].reverse() : o).map(id => ({ id, rep: r }))); }
+for (let r = 1; r <= REPS; r++) { const o = PLAN.map(c => c.id); if (ORDER === 'rotate') { const k = (r - 1) % o.length; seq.push(...[...o.slice(k), ...o.slice(0, k)].map(id => ({ id, rep: r }))); continue; } const flip = ORDER === 'ABBA' ? r % 2 === 0 : ORDER === 'BA'; seq.push(...(flip ? [...o].reverse() : o).map(id => ({ id, rep: r }))); }
 process.on('SIGINT', () => process.exit(130));
 process.on('exit', () => ps("Get-CimInstance Win32_Process -Filter \"Name='msedge.exe'\" | Where-Object { $_.CommandLine -like '*user-data-dir=*po1-*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"));
 if (ps("(Get-CimInstance Win32_Process -Filter \"Name='msedge.exe'\" | Where-Object { $_.CommandLine -like '*user-data-dir=*po1-*' }).Count").trim() !== '0') { console.error('stale po1 browsers exist; aborting'); process.exit(2); }
