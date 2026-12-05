@@ -1,0 +1,20 @@
+{
+ "lane": "TW1 / B-15 / R306",
+ "script": "scripts/b15-tankmin-repro.mjs",
+ "commit": "06c2dc354de78c438edf1842a112986dc0fd994d",
+ "ran": "2026-12-05T20:32:00.091Z",
+ "node": "v24.19.0",
+ "species": {
+  "aquatic": 144,
+  "withSourcedGallons": 126
+ },
+ "tanks": {
+  "catalogueCandidates": 30,
+  "aquariumModels": 132
+ },
+ "generatorArchetypes": 46,
+ "gateValidation": {
+  "agree": 4320,
+  "disagree": []
+ }
+}

@@ -1,0 +1,366 @@
+{
+ "L2_15": {
+  "rated": [
+   "ember",
+   "chili",
+   "cpd",
+   "endler",
+   "peacockgudgeon",
+   "clownkilli",
+   "livingstonii",
+   "boxfish",
+   "scarletbadis",
+   "oto",
+   "yellowtang",
+   "foxface",
+   "copperband",
+   "axolotl"
+  ],
+  "full": [
+   "ember",
+   "chili",
+   "cpd",
+   "endler",
+   "peacockgudgeon",
+   "clownkilli",
+   "livingstonii",
+   "boxfish",
+   "scarletbadis",
+   "oto",
+   "yellowtang",
+   "bluetang",
+   "foxface",
+   "copperband",
+   "axolotl"
+  ],
+  "rated09": [
+   "cardinal",
+   "ember",
+   "chili",
+   "cpd",
+   "endler",
+   "peacockgudgeon",
+   "clownkilli",
+   "glowlight",
+   "pleco",
+   "gbr",
+   "yellowlab",
+   "kadango",
+   "livingstonii",
+   "syno",
+   "bicolorblenny",
+   "elephantnose",
+   "boxfish",
+   "bluedamsel",
+   "dwarfchainloach",
+   "agassizii",
+   "scarletbadis",
+   "oto",
+   "kuhli",
+   "peapuffer",
+   "yellowtang",
+   "bluetang",
+   "koletang",
+   "foxface",
+   "lawnmowerblenny",
+   "orchiddottyback",
+   "domino",
+   "flamehawk",
+   "copperband",
+   "nasotang",
+   "pajamacardinal",
+   "yellowtailblue",
+   "tailspotblenny",
+   "coralbeauty",
+   "axolotl"
+  ]
+ },
+ "caution": {
+  "atPlannerTank_rated": [
+   {
+    "id": "ember",
+    "name": "Ember tetra",
+    "tank": "5.5 gal",
+    "ratedGal": 5.5,
+    "volGal": 10,
+    "ratio": 0.55,
+    "site": "Fishkeeping World"
+   },
+   {
+    "id": "chili",
+    "name": "Chili rasbora",
+    "tank": "2.5 gal",
+    "ratedGal": 2.5,
+    "volGal": 8,
+    "ratio": 0.31,
+    "site": "Fishkeeping World"
+   },
+   {
+    "id": "cpd",
+    "name": "Celestial pearl danio",
+    "tank": "5.5 gal",
+    "ratedGal": 5.5,
+    "volGal": 10,
+    "ratio": 0.55,
+    "site": "Fishkeeping World"
+   },
+   {
+    "id": "endler",
+    "name": "Endler's livebearer",
+    "tank": "5.5 gal",
+    "ratedGal": 5.5,
+    "volGal": 11,
+    "ratio": 0.5,
+    "site": "Seriously Fish"
+   },
+   {
+    "id": "peacockgudgeon",
+    "name": "Peacock gudgeon",
+    "tank": "5.5 gal",
+    "ratedGal": 5.5,
+    "volGal": 11,
+    "ratio": 0.5,
+    "site": "Seriously Fish"
+   },
+   {
+    "id": "clownkilli",
+    "name": "Clown killifish",
+    "tank": "5.5 gal",
+    "ratedGal": 5.5,
+    "volGal": 11,
+    "ratio": 0.5,
+    "site": "Seriously Fish"
+   },
+   {
+    "id": "livingstonii",
+    "name": "Livingstone's cichlid",
+    "tank": "55 gal",
+    "ratedGal": 55,
+    "volGal": 124.2,
+    "ratio": 0.44,
+    "site": "Guidarium"
+   },
+   {
+    "id": "boxfish",
+    "name": "Yellow boxfish",
+    "tank": "125 gal",
+    "ratedGal": 125,
+    "volGal": 203.2,
+    "ratio": 0.62,
+    "site": "averaged retail and care pages"
+   },
+   {
+    "id": "scarletbadis",
+    "name": "Scarlet badis",
+    "tank": "5.5 gal",
+    "ratedGal": 5.5,
+    "volGal": 10.5,
+    "ratio": 0.52,
+    "site": "averaged care pages"
+   },
+   {
+    "id": "oto",
+    "name": "Otocinclus",
+    "tank": "5.5 gal",
+    "ratedGal": 5.5,
+    "volGal": 10,
+    "ratio": 0.55,
+    "site": "Fishkeeping World"
+   },
+   {
+    "id": "yellowtang",
+    "name": "Yellow tang",
+    "tank": "55 gal",
+    "ratedGal": 55,
+    "volGal": 90,
+    "ratio": 0.61,
+    "site": "Saltwater Aquarium Blog"
+   },
+   {
+    "id": "foxface",
+    "name": "Foxface rabbitfish",
+    "tank": "55 gal",
+    "ratedGal": 55,
+    "volGal": 85,
+    "ratio": 0.65,
+    "site": "averaged retail and care pages"
+   },
+   {
+    "id": "copperband",
+    "name": "Copperband butterflyfish",
+    "tank": "55 gal",
+    "ratedGal": 55,
+    "volGal": 87,
+    "ratio": 0.63,
+    "site": "averaged retail and care pages"
+   },
+   {
+    "id": "axolotl",
+    "name": "Axolotl",
+    "tank": "5.5 gal",
+    "ratedGal": 5.5,
+    "volGal": 10,
+    "ratio": 0.55,
+    "site": "Axolotl.org"
+   }
+  ],
+  "atPlannerTank_full": [
+   "ember",
+   "chili",
+   "cpd",
+   "endler",
+   "peacockgudgeon",
+   "clownkilli",
+   "livingstonii",
+   "boxfish",
+   "scarletbadis",
+   "oto",
+   "yellowtang",
+   "bluetang",
+   "foxface",
+   "copperband",
+   "axolotl"
+  ],
+  "afterWidthFloor_rated": [
+   {
+    "id": "ember",
+    "tank": "5.5 gal",
+    "ratio": 0.55
+   },
+   {
+    "id": "chili",
+    "tank": "2.5 gal",
+    "ratio": 0.31
+   },
+   {
+    "id": "cpd",
+    "tank": "5.5 gal",
+    "ratio": 0.55
+   },
+   {
+    "id": "endler",
+    "tank": "5.5 gal",
+    "ratio": 0.5
+   },
+   {
+    "id": "peacockgudgeon",
+    "tank": "5.5 gal",
+    "ratio": 0.5
+   },
+   {
+    "id": "clownkilli",
+    "tank": "5.5 gal",
+    "ratio": 0.5
+   },
+   {
+    "id": "livingstonii",
+    "tank": "55 gal",
+    "ratio": 0.44
+   },
+   {
+    "id": "boxfish",
+    "tank": "125 gal",
+    "ratio": 0.62
+   },
+   {
+    "id": "scarletbadis",
+    "tank": "5.5 gal",
+    "ratio": 0.52
+   },
+   {
+    "id": "oto",
+    "tank": "5.5 gal",
+    "ratio": 0.55
+   },
+   {
+    "id": "yellowtang",
+    "tank": "55 gal",
+    "ratio": 0.61
+   },
+   {
+    "id": "foxface",
+    "tank": "55 gal",
+    "ratio": 0.65
+   },
+   {
+    "id": "copperband",
+    "tank": "55 gal",
+    "ratio": 0.63
+   }
+  ],
+  "atGroupMinimum": [
+   {
+    "id": "ember",
+    "n": 8,
+    "tank": "5.5 gal",
+    "passes": true,
+    "ratio": 0.55
+   },
+   {
+    "id": "cpd",
+    "n": 6,
+    "tank": "5.5 gal",
+    "passes": true,
+    "ratio": 0.55
+   },
+   {
+    "id": "endler",
+    "n": 3,
+    "tank": "5.5 gal",
+    "passes": true,
+    "ratio": 0.5
+   },
+   {
+    "id": "livingstonii",
+    "n": 1,
+    "tank": "55 gal",
+    "ratio": 0.44
+   },
+   {
+    "id": "boxfish",
+    "n": 1,
+    "tank": "125 gal",
+    "ratio": 0.62
+   },
+   {
+    "id": "scarletbadis",
+    "n": 1,
+    "tank": "5.5 gal",
+    "ratio": 0.52
+   },
+   {
+    "id": "yellowtang",
+    "n": 1,
+    "tank": "55 gal",
+    "ratio": 0.61
+   },
+   {
+    "id": "foxface",
+    "n": 1,
+    "tank": "55 gal",
+    "ratio": 0.65
+   },
+   {
+    "id": "copperband",
+    "n": 1,
+    "tank": "55 gal",
+    "ratio": 0.63
+   },
+   {
+    "id": "axolotl",
+    "n": 1,
+    "tank": "5.5 gal",
+    "ratio": 0.55
+   }
+  ]
+ },
+ "geomRightGalShort": [
+  {
+   "id": "oto",
+   "tank": "5.5 gal",
+   "ratedGal": 5.5,
+   "volGal": 10,
+   "footprint": "17.7 in (Guidarium, sourced)"
+  }
+ ]
+}

@@ -1,0 +1,4298 @@
+[
+ {
+  "id": "neon",
+  "name": "Neon tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.5,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "cardinal",
+  "name": "Cardinal tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.8,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "ember",
+  "name": "Ember tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 0.9,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "dwarfpencil",
+  "name": "Dwarf pencilfish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.4,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "greenneon",
+  "name": "Green neon tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.2,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "merah",
+  "name": "Strawberry rasbora",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 0.9,
+  "floorApplies": true,
+  "base": "2.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 5.9,
+  "variants": {
+   "1.0x strict": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "exclamation",
+  "name": "Exclamation point rasbora",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 0.7,
+  "floorApplies": true,
+  "base": "2.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 5.9,
+  "variants": {
+   "1.0x strict": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "dwarfrasbora",
+  "name": "Dwarf spotted rasbora",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.2,
+  "floorApplies": true,
+  "base": "2.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 5.9,
+  "variants": {
+   "1.0x strict": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "rummynose",
+  "name": "Rummy-nose tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 2,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "blackskirt",
+  "name": "Black skirt tetra",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 2.8,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "harlequin",
+  "name": "Harlequin rasbora",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 2,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "chili",
+  "name": "Chili rasbora",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 0.9,
+  "floorApplies": true,
+  "base": "2.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 5.9,
+  "variants": {
+   "1.0x strict": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "danio",
+  "name": "Zebra danio",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 2,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "whitecloud",
+  "name": "White cloud mountain minnow",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.6,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "cpd",
+  "name": "Celestial pearl danio",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "hatchet",
+  "name": "Marbled hatchetfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 1.6,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "cherrybarb",
+  "name": "Cherry barb",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 2.2,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "tigerbarb",
+  "name": "Tiger barb",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 2.8,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "boesemani",
+  "name": "Boeseman's rainbowfish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 4.3,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "guppy",
+  "name": "Guppy",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.5,
+  "floorApplies": true,
+  "base": "5 gal",
+  "basePasses": true,
+  "baseWidthIn": 7.7,
+  "variants": {
+   "1.0x strict": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "endler",
+  "name": "Endler's livebearer",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.1,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "glasscatfish",
+  "name": "Glass catfish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.1,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "yoyoloach",
+  "name": "Yoyo loach",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 6.3,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "clownpleco",
+  "name": "Clown pleco",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 3.9,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "saltpepper",
+  "name": "Salt and pepper corydoras",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 1.7,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "firemouth",
+  "name": "Firemouth cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 5.7,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "neonrainbow",
+  "name": "Neon dwarf rainbowfish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.8,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "falsejulii",
+  "name": "False julii corydoras",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 2.6,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "peacockgudgeon",
+  "name": "Peacock gudgeon",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.5,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "clownkilli",
+  "name": "Clown killifish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.7,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "electricblueacara",
+  "name": "Electric blue acara",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 6.9,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "convict",
+  "name": "Convict cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 5.9,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "glowlight",
+  "name": "Glowlight tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.9,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "pleco",
+  "name": "Common pleco",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 15,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "120 gal",
+    "ratedGal": 120,
+    "widthIn": 23.3,
+    "moved": true
+   }
+  }
+ },
+ {
+  "id": "threespot",
+  "name": "Three-spot gourami",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 7.1,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "platy",
+  "name": "Platy",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.6,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "molly",
+  "name": "Black molly",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.3,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "swordtail",
+  "name": "Swordtail",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 4.3,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "betta",
+  "name": "Betta",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 2.6,
+  "floorApplies": true,
+  "base": "5 gal",
+  "basePasses": true,
+  "baseWidthIn": 7.7,
+  "variants": {
+   "1.0x strict": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "dwarfgourami",
+  "name": "Dwarf gourami",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 3.1,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "honeygourami",
+  "name": "Honey gourami",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 2.4,
+  "floorApplies": true,
+  "base": "5 gal",
+  "basePasses": true,
+  "baseWidthIn": 7.7,
+  "variants": {
+   "1.0x strict": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "sparklinggourami",
+  "name": "Sparkling gourami",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.9,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "croakinggourami",
+  "name": "Croaking gourami",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.1,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "gourami",
+  "name": "Pearl gourami",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 4.7,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "gbr",
+  "name": "German blue ram",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 2,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "bolivianram",
+  "name": "Bolivian ram",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 3.5,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "kribensis",
+  "name": "Kribensis",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 4.3,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "cockatoo",
+  "name": "Cockatoo dwarf cichlid",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 3.3,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "yellowlab",
+  "name": "Yellow lab cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.9,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "peacock",
+  "name": "Peacock cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 4.6,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "demasoni",
+  "name": "Demasoni cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 2.8,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "kadango",
+  "name": "Kadango (red-fin) cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 6.7,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "labeo",
+  "name": "Blue-nosed mbuna",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 4.7,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "auratus",
+  "name": "Golden mbuna",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 4.3,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "livingstonii",
+  "name": "Livingstone's cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 9.8,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": true
+   }
+  }
+ },
+ {
+  "id": "afra",
+  "name": "Dogtooth cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.9,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "syno",
+  "name": "Malawi synodontis",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 7.5,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "angel",
+  "name": "Angelfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 5.9,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "discus",
+  "name": "Discus",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 5.9,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "clownknife",
+  "name": "Clown knifefish",
+  "bodyPlan": "knifefish (reverses)",
+  "tlIn": 36,
+  "floorApplies": true,
+  "base": "180 gal",
+  "basePasses": true,
+  "baseWidthIn": 23.2,
+  "variants": {
+   "1.0x strict": {
+    "name": null,
+    "moved": true
+   },
+   "1.0x with 10% slack": {
+    "name": null,
+    "moved": true
+   },
+   "1.5x strict (TURN_K)": {
+    "name": null,
+    "moved": true
+   }
+  }
+ },
+ {
+  "id": "bambooshark",
+  "name": "Brownbanded bamboo shark",
+  "bodyPlan": "eel/elongate (bends)",
+  "tlIn": 37.2,
+  "floorApplies": false,
+  "base": "8 ft custom",
+  "basePasses": false,
+  "baseWidthIn": 28.8,
+  "variants": {
+   "1.0x strict": {
+    "name": null,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": null,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": null,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "bichir",
+  "name": "Senegal bichir",
+  "bodyPlan": "eel/elongate (bends)",
+  "tlIn": 17.5,
+  "floorApplies": false,
+  "base": "180 gal",
+  "basePasses": true,
+  "baseWidthIn": 23.2,
+  "variants": {
+   "1.0x strict": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "arowana",
+  "name": "Silver arowana",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 36.5,
+  "floorApplies": true,
+  "base": "240 gal",
+  "basePasses": true,
+  "baseWidthIn": 23.1,
+  "variants": {
+   "1.0x strict": {
+    "name": null,
+    "moved": true
+   },
+   "1.0x with 10% slack": {
+    "name": null,
+    "moved": true
+   },
+   "1.5x strict (TURN_K)": {
+    "name": null,
+    "moved": true
+   }
+  }
+ },
+ {
+  "id": "bicolorblenny",
+  "name": "Bicolor blenny",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 4.1,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "elephantnose",
+  "name": "Elephantnose fish",
+  "bodyPlan": "knifefish (reverses)",
+  "tlIn": 9.6,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "boxfish",
+  "name": "Yellow boxfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 17.7,
+  "floorApplies": true,
+  "base": "125 gal",
+  "basePasses": true,
+  "baseWidthIn": 17.4,
+  "variants": {
+   "1.0x strict": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": true
+   },
+   "1.0x with 10% slack": {
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "8 ft custom",
+    "ratedGal": 350,
+    "widthIn": 28.8,
+    "moved": true
+   }
+  }
+ },
+ {
+  "id": "bluedamsel",
+  "name": "Blue damselfish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "dwarfchainloach",
+  "name": "Dwarf chain loach",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 2.5,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "bleedingheart",
+  "name": "Bleeding heart tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 2.7,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "blackneon",
+  "name": "Black neon tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.5,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "agassizii",
+  "name": "Agassiz's dwarf cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.3,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "silverdollar",
+  "name": "Silver dollar",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 6.3,
+  "floorApplies": true,
+  "base": "125 gal",
+  "basePasses": true,
+  "baseWidthIn": 17.4,
+  "variants": {
+   "1.0x strict": {
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "serpae",
+  "name": "Serpae tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.8,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "scarletbadis",
+  "name": "Scarlet badis",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 0.9,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "bumblebeegoby",
+  "name": "Bumblebee goby",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 1.5,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "greenspotpuffer",
+  "name": "Green spotted puffer",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 6.9,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "paradisefish",
+  "name": "Paradise fish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.1,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "jackdempsey",
+  "name": "Jack Dempsey cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 9.6,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "frontosa",
+  "name": "Frontosa cichlid",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 13.6,
+  "floorApplies": true,
+  "base": "210 gal",
+  "basePasses": true,
+  "baseWidthIn": 23.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "210 gal",
+    "ratedGal": 210,
+    "widthIn": 23.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "210 gal",
+    "ratedGal": 210,
+    "widthIn": 23.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "210 gal",
+    "ratedGal": 210,
+    "widthIn": 23.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "denison",
+  "name": "Denison barb",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 5.6,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "congotetra",
+  "name": "Congo tetra",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.5,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "oscar",
+  "name": "Oscar",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 11.8,
+  "floorApplies": true,
+  "base": "180 gal",
+  "basePasses": true,
+  "baseWidthIn": 23.2,
+  "variants": {
+   "1.0x strict": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "goldfish",
+  "name": "Fancy goldfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 8,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "comet",
+  "name": "Comet goldfish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 9.8,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "bronzecory",
+  "name": "Bronze corydoras",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 2.6,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "pepperedcory",
+  "name": "Peppered corydoras",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 2.8,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "pandacory",
+  "name": "Panda corydoras",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 1.8,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "pygmycory",
+  "name": "Pygmy corydoras",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 1,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "sterbai",
+  "name": "Sterba's corydoras",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 2.6,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "bristlenose",
+  "name": "Bristlenose pleco",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 4.9,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "oto",
+  "name": "Otocinclus",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 1.3,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "widthIn": 8.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "kuhli",
+  "name": "Kuhli loach",
+  "bodyPlan": "eel/elongate (bends)",
+  "tlIn": 3.9,
+  "floorApplies": false,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "clownloach",
+  "name": "Clown loach",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 9.1,
+  "floorApplies": true,
+  "base": "125 gal",
+  "basePasses": true,
+  "baseWidthIn": 17.4,
+  "variants": {
+   "1.0x strict": {
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "sae",
+  "name": "Siamese algae eater",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 5.9,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "balashark",
+  "name": "Bala shark",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 13,
+  "floorApplies": true,
+  "base": "240 gal",
+  "basePasses": true,
+  "baseWidthIn": 23.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "240 gal",
+    "ratedGal": 240,
+    "widthIn": 23.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "240 gal",
+    "ratedGal": 240,
+    "widthIn": 23.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "240 gal",
+    "ratedGal": 240,
+    "widthIn": 23.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "rainbowshark",
+  "name": "Rainbow shark",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 5.9,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "redtailshark",
+  "name": "Red-tail shark",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 5.9,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "hillstream",
+  "name": "Reticulated hillstream loach",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 2.4,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "peapuffer",
+  "name": "Pea puffer",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 1.2,
+  "floorApplies": true,
+  "base": "2.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 5.9,
+  "variants": {
+   "1.0x strict": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "cherryshrimp",
+  "name": "Cherry shrimp",
+  "bodyPlan": "invertebrate",
+  "tlIn": 1.2,
+  "floorApplies": false,
+  "base": "5 gal",
+  "basePasses": true,
+  "baseWidthIn": 7.7,
+  "variants": {
+   "1.0x strict": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "amano",
+  "name": "Amano shrimp",
+  "bodyPlan": "invertebrate",
+  "tlIn": 2,
+  "floorApplies": false,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "cpo",
+  "name": "Orange dwarf crayfish (CPO)",
+  "bodyPlan": "invertebrate",
+  "tlIn": 2,
+  "floorApplies": false,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "cajundwarf",
+  "name": "Cajun dwarf crayfish",
+  "bodyPlan": "invertebrate",
+  "tlIn": 1.6,
+  "floorApplies": false,
+  "base": "5 gal",
+  "basePasses": true,
+  "baseWidthIn": 7.7,
+  "variants": {
+   "1.0x strict": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "rswcrayfish",
+  "name": "Red swamp crayfish",
+  "bodyPlan": "invertebrate",
+  "tlIn": 4.7,
+  "floorApplies": false,
+  "base": "20 gal high",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal high",
+    "ratedGal": 20,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal high",
+    "ratedGal": 20,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal high",
+    "ratedGal": 20,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "redclaw",
+  "name": "Redclaw crayfish",
+  "bodyPlan": "invertebrate",
+  "tlIn": 7.9,
+  "floorApplies": false,
+  "base": "50 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "50 gal breeder",
+    "ratedGal": 50,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "50 gal breeder",
+    "ratedGal": 50,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "50 gal breeder",
+    "ratedGal": 50,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "thaicrab",
+  "name": "Thai micro crab",
+  "bodyPlan": "invertebrate",
+  "tlIn": 0.5,
+  "floorApplies": false,
+  "base": "5 gal",
+  "basePasses": true,
+  "baseWidthIn": 7.7,
+  "variants": {
+   "1.0x strict": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "asellus",
+  "name": "Aquatic isopod (water slater)",
+  "bodyPlan": "invertebrate",
+  "tlIn": 0.5,
+  "floorApplies": false,
+  "base": "2.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 5.9,
+  "variants": {
+   "1.0x strict": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "nerite",
+  "name": "Nerite snail (zebra)",
+  "bodyPlan": "invertebrate",
+  "tlIn": 1.3,
+  "floorApplies": false,
+  "base": "2.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 5.9,
+  "variants": {
+   "1.0x strict": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "mystery",
+  "name": "Mystery snail",
+  "bodyPlan": "invertebrate",
+  "tlIn": 2,
+  "floorApplies": false,
+  "base": "5 gal",
+  "basePasses": true,
+  "baseWidthIn": 7.7,
+  "variants": {
+   "1.0x strict": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "ramshorn",
+  "name": "Ramshorn snail",
+  "bodyPlan": "invertebrate",
+  "tlIn": 1,
+  "floorApplies": false,
+  "base": "2.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 5.9,
+  "variants": {
+   "1.0x strict": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "2.5 gal",
+    "ratedGal": 2.5,
+    "widthIn": 5.9,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "trumpet",
+  "name": "Malaysian trumpet snail",
+  "bodyPlan": "invertebrate",
+  "tlIn": 0.7,
+  "floorApplies": false,
+  "base": "5 gal",
+  "basePasses": true,
+  "baseWidthIn": 7.7,
+  "variants": {
+   "1.0x strict": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "ocellaris",
+  "name": "Ocellaris clownfish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.9,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "royalgramma",
+  "name": "Royal gramma",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 3.1,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "yellowtang",
+  "name": "Yellow tang",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 7.9,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "bluetang",
+  "name": "Blue tang",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 12.2,
+  "floorApplies": true,
+  "base": "125 gal",
+  "basePasses": true,
+  "baseWidthIn": 17.4,
+  "variants": {
+   "1.0x strict": {
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "125 gal",
+    "ratedGal": 125,
+    "widthIn": 17.4,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": true
+   }
+  }
+ },
+ {
+  "id": "firefish",
+  "name": "Firefish goby",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 3.5,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "banggai",
+  "name": "Banggai cardinalfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 3.1,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "sixline",
+  "name": "Six-line wrasse",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.9,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "koletang",
+  "name": "Kole tang",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 7.3,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "foxface",
+  "name": "Foxface rabbitfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 9.8,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": true
+   }
+  }
+ },
+ {
+  "id": "flameangel",
+  "name": "Flame angelfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 5.9,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "lawnmowerblenny",
+  "name": "Lawnmower blenny",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 5.9,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "orchiddottyback",
+  "name": "Orchid dottyback",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 3,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "domino",
+  "name": "Domino damselfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 5,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "flamehawk",
+  "name": "Flame hawkfish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.6,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "copperband",
+  "name": "Copperband butterflyfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 7.8,
+  "floorApplies": true,
+  "base": "55 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "55 gal",
+    "ratedGal": 55,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "snowflakemoray",
+  "name": "Snowflake moray eel",
+  "bodyPlan": "eel/elongate (bends)",
+  "tlIn": 34.5,
+  "floorApplies": false,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "nasotang",
+  "name": "Naso tang",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 18.1,
+  "floorApplies": true,
+  "base": "180 gal",
+  "basePasses": true,
+  "baseWidthIn": 23.2,
+  "variants": {
+   "1.0x strict": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "8 ft custom",
+    "ratedGal": 350,
+    "widthIn": 28.8,
+    "moved": true
+   }
+  }
+ },
+ {
+  "id": "powderbluetang",
+  "name": "Powder blue tang",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 8.9,
+  "floorApplies": true,
+  "base": "180 gal",
+  "basePasses": true,
+  "baseWidthIn": 23.2,
+  "variants": {
+   "1.0x strict": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "180 gal",
+    "ratedGal": 180,
+    "widthIn": 23.2,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "pajamacardinal",
+  "name": "Pajama cardinalfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 3.3,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "yellowtailblue",
+  "name": "Yellowtail blue damselfish",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "tailspotblenny",
+  "name": "Tailspot blenny",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 2.6,
+  "floorApplies": true,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "chromis",
+  "name": "Blue-green chromis",
+  "bodyPlan": "fusiform cruiser",
+  "tlIn": 3.9,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "coralbeauty",
+  "name": "Coral beauty angelfish",
+  "bodyPlan": "deep-bodied",
+  "tlIn": 4.5,
+  "floorApplies": true,
+  "base": "60 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 18,
+  "variants": {
+   "1.0x strict": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "watchman",
+  "name": "Yellow watchman goby",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 4.7,
+  "floorApplies": true,
+  "base": "20 gal long",
+  "basePasses": true,
+  "baseWidthIn": 12.8,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "widthIn": 12.8,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "mandarin",
+  "name": "Mandarin dragonet",
+  "bodyPlan": "bottom/flat",
+  "tlIn": 2.8,
+  "floorApplies": true,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "cleanershrimp",
+  "name": "Skunk cleaner shrimp",
+  "bodyPlan": "invertebrate",
+  "tlIn": 2.4,
+  "floorApplies": false,
+  "base": "20 gal high",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "20 gal high",
+    "ratedGal": 20,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "20 gal high",
+    "ratedGal": 20,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "20 gal high",
+    "ratedGal": 20,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "turbo",
+  "name": "Mexican turbo snail",
+  "bodyPlan": "invertebrate",
+  "tlIn": 2.8,
+  "floorApplies": false,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "bta",
+  "name": "Bubble-tip anemone",
+  "bodyPlan": "invertebrate",
+  "tlIn": 5.9,
+  "floorApplies": false,
+  "base": "30 gal breeder",
+  "basePasses": true,
+  "baseWidthIn": 17.5,
+  "variants": {
+   "1.0x strict": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "widthIn": 17.5,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "hermit",
+  "name": "Blue-leg hermit crab",
+  "bodyPlan": "invertebrate",
+  "tlIn": 1,
+  "floorApplies": false,
+  "base": "10 gal",
+  "basePasses": true,
+  "baseWidthIn": 10.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "10 gal",
+    "ratedGal": 10,
+    "widthIn": 10.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "firetoad",
+  "name": "Fire-bellied toad",
+  "bodyPlan": "amphibian",
+  "tlIn": 2,
+  "floorApplies": true,
+  "base": "8 ft custom",
+  "basePasses": false,
+  "baseWidthIn": 28.8,
+  "variants": {
+   "1.0x strict": {
+    "name": null,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": null,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": null,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "firenewt",
+  "name": "Chinese fire-bellied newt",
+  "bodyPlan": "amphibian",
+  "tlIn": 4,
+  "floorApplies": true,
+  "base": "15 gal",
+  "basePasses": true,
+  "baseWidthIn": 12.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "adf",
+  "name": "African dwarf frog",
+  "bodyPlan": "amphibian",
+  "tlIn": 2.2,
+  "floorApplies": true,
+  "base": "5 gal",
+  "basePasses": true,
+  "baseWidthIn": 7.7,
+  "variants": {
+   "1.0x strict": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.0x with 10% slack": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "5 gal",
+    "ratedGal": 5,
+    "widthIn": 7.7,
+    "moved": false
+   }
+  }
+ },
+ {
+  "id": "axolotl",
+  "name": "Axolotl",
+  "bodyPlan": "axolotl",
+  "tlIn": 11.8,
+  "floorApplies": true,
+  "base": "5.5 gal",
+  "basePasses": true,
+  "baseWidthIn": 8.1,
+  "variants": {
+   "1.0x strict": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": true
+   },
+   "1.0x with 10% slack": {
+    "name": "15 gal",
+    "ratedGal": 15,
+    "widthIn": 12.1,
+    "moved": true
+   },
+   "1.5x strict (TURN_K)": {
+    "name": "60 gal breeder",
+    "ratedGal": 60,
+    "widthIn": 18,
+    "moved": true
+   }
+  }
+ }
+]

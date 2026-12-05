@@ -1,0 +1,902 @@
+{
+ "headline": [
+  {
+   "id": "axolotl",
+   "name": "Axolotl",
+   "n": 1,
+   "tlIn": 11.8,
+   "bodyPlan": "axolotl",
+   "smallestTank": {
+    "id": "g5_5",
+    "name": "5.5 gal",
+    "ratedGal": 5.5,
+    "outerIn": [
+     16.3,
+     8.4,
+     10.5
+    ],
+    "widthIn": 8.1,
+    "lengthIn": 15.9,
+    "fullGal": 5.8,
+    "widthOverLen": 0.68,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 99,
+    "minPct": 111
+   },
+   "sourced": {
+    "volGal": 10,
+    "volSite": "Axolotl.org",
+    "volMark": "sourced",
+    "volGate": false,
+    "red": {
+     "Lin": 17.7,
+     "mark": "sourced",
+     "site": "Axolotl.org",
+     "states": "45 cm"
+    },
+    "green": {
+     "Lin": 35.4,
+     "Win": 17.7,
+     "mark": "sourced (est)",
+     "site": "Reptile Centre",
+     "states": "90x45cm"
+    },
+    "careMinGal": 29.1
+   },
+   "ratioRatedToSourced": 0.55,
+   "ratioFullToSourced": 0.58,
+   "ratioRatedToCare": 0.19,
+   "verdict": {
+    "pill": "Problem",
+    "pillTone": "bad",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 111
+    },
+    "sizeWarnings": [
+     "1 Axolotl: below the recommended size: Reptile Centre recommends 628 sq in of floor, this tank has 129 sq in of floor"
+    ],
+    "spatial": {
+     "word": "Caution",
+     "items": [
+      "99% of the floor: nearly full"
+     ]
+    },
+    "otherProblems": [
+     "Environment: Axolotl needs a lid and the top is open: Axolotl axolotls can leap or climb out when startled and are lost on a dry floor | High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+    ],
+    "environmentWord": "Problem"
+   },
+   "generator": {
+    "archetypes": [
+     "axolotl-den"
+    ],
+    "smallestTank": "20 gal high (axolotl-den, n 1)",
+    "smallestGal": 20,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "comet",
+   "name": "Comet goldfish",
+   "n": 2,
+   "tlIn": 9.8,
+   "bodyPlan": "fusiform cruiser",
+   "smallestTank": {
+    "id": "g30b",
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "outerIn": [
+     36,
+     18,
+     12
+    ],
+    "widthIn": 17.5,
+    "lengthIn": 35.5,
+    "fullGal": 31.7,
+    "widthOverLen": 1.78,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 88,
+    "minPct": 100
+   },
+   "sourced": {
+    "volGal": 30,
+    "volSite": "Fishkeeping World",
+    "volMark": "sourced",
+    "volGate": false,
+    "red": {
+     "Lin": 35.5,
+     "Win": 17.5,
+     "mark": "derived (est)",
+     "site": "Fishkeeping World",
+     "states": "30 gal -> 30 gal breeder"
+    },
+    "careMinGal": 79.3
+   },
+   "ratioRatedToSourced": 1,
+   "ratioFullToSourced": 1.06,
+   "ratioRatedToCare": 0.38,
+   "verdict": {
+    "pill": "Caution",
+    "pillTone": "warn",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 100
+    },
+    "sizeWarnings": [
+     "2 Comet goldfish: below the recommended size: Fishkeeping World recommends 18\" tall, this one is 11.8\" tall"
+    ],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Caution"
+   },
+   "generator": {
+    "archetypes": [],
+    "smallestTank": null,
+    "smallestGal": null,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "yellowtang",
+   "name": "Yellow tang",
+   "n": 1,
+   "tlIn": 7.9,
+   "bodyPlan": "deep-bodied",
+   "smallestTank": {
+    "id": "g55",
+    "name": "55 gal",
+    "ratedGal": 55,
+    "outerIn": [
+     48.8,
+     13.2,
+     21.3
+    ],
+    "widthIn": 12.8,
+    "lengthIn": 48.3,
+    "fullGal": 56.1,
+    "widthOverLen": 1.63,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 13,
+    "minPct": 99
+   },
+   "sourced": {
+    "volGal": 90,
+    "volSite": "Saltwater Aquarium Blog",
+    "volMark": "sourced (est)",
+    "volGate": false,
+    "red": {
+     "Lin": 47.9,
+     "Win": 17.9,
+     "mark": "derived (est)",
+     "site": "Saltwater Aquarium Blog",
+     "states": "90 gal -> 90 gal"
+    },
+    "green": {
+     "Lin": 72,
+     "mark": "sourced (est)",
+     "site": "Saltwater Aquarium Blog",
+     "states": "6-foot (1.8 m)"
+    },
+    "careMinGal": 100.1
+   },
+   "ratioRatedToSourced": 0.61,
+   "ratioFullToSourced": 0.62,
+   "ratioRatedToCare": 0.55,
+   "verdict": {
+    "pill": "Compatible",
+    "pillTone": "ok",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 99
+    },
+    "sizeWarnings": [
+     "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long"
+    ],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Compatible"
+   },
+   "generator": {
+    "archetypes": [
+     "seahorse-garden",
+     "blue-glow-reef",
+     "sand-bed-burrowers",
+     "reef-rock-art",
+     "dark-polyp-cave",
+     "marine-fish-rock",
+     "reef-arches",
+     "sps-reef",
+     "reef-skyline",
+     "octopus-den",
+     "classic-skeleton-decor",
+     "seagrass-lagoon",
+     "predator-display"
+    ],
+    "smallestTank": "60 gal breeder (seahorse-garden, n 1)",
+    "smallestGal": 60,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "oscar",
+   "name": "Oscar",
+   "n": 1,
+   "tlIn": 11.8,
+   "bodyPlan": "fusiform cruiser",
+   "smallestTank": {
+    "id": "g180",
+    "name": "180 gal",
+    "ratedGal": 180,
+    "outerIn": [
+     72,
+     24,
+     24
+    ],
+    "widthIn": 23.2,
+    "lengthIn": 71.2,
+    "fullGal": 168.9,
+    "widthOverLen": 1.97,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 15,
+    "minPct": 102
+   },
+   "sourced": {
+    "volGate": false,
+    "red": {
+     "Lin": 59.1,
+     "Win": 23.6,
+     "mark": "sourced",
+     "site": "Seriously Fish",
+     "states": "150 ∗ 60 cm"
+    },
+    "careMinGal": 142.7
+   },
+   "ratioRatedToSourced": null,
+   "ratioFullToSourced": null,
+   "ratioRatedToCare": 1.26,
+   "verdict": {
+    "pill": "Compatible",
+    "pillTone": "ok",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 102
+    },
+    "sizeWarnings": [
+     "1 Oscar: below the recommended size: Seriously Fish recommends 23.6\" front to back, this one is 23.2\" front to back"
+    ],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Compatible"
+   },
+   "generator": {
+    "archetypes": [
+     "big-fish-showcase"
+    ],
+    "smallestTank": "180 gal (big-fish-showcase, n 1)",
+    "smallestGal": 180,
+    "proposesPlannerTank": true
+   }
+  }
+ ],
+ "l2table": [
+  {
+   "id": "mandarin",
+   "name": "Mandarin dragonet",
+   "n": 1,
+   "tlIn": 2.8,
+   "bodyPlan": "bottom/flat",
+   "smallestTank": {
+    "id": "g30b",
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "outerIn": [
+     36,
+     18,
+     12
+    ],
+    "widthIn": 17.5,
+    "lengthIn": 35.5,
+    "fullGal": 31.7,
+    "widthOverLen": 6.36,
+    "passes": true,
+    "fails": [],
+    "cramped": false,
+    "spacePct": 5,
+    "minPct": 100
+   },
+   "sourced": {
+    "volGal": 30,
+    "volSite": "Bulk Reef Supply",
+    "volMark": "sourced (est)",
+    "volGate": false,
+    "red": {
+     "Lin": 35.5,
+     "Win": 17.5,
+     "mark": "derived (est)",
+     "site": "Bulk Reef Supply",
+     "states": "30 gal -> 30 gal breeder"
+    },
+    "careMinGal": 70
+   },
+   "ratioRatedToSourced": 1,
+   "ratioFullToSourced": 1.06,
+   "ratioRatedToCare": 0.43,
+   "verdict": {
+    "pill": "Compatible · 2 not checked",
+    "pillTone": "ok",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets recommended",
+     "level": "ok",
+     "pct": 100
+    },
+    "sizeWarnings": [],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Not checked"
+   },
+   "generator": {
+    "archetypes": [],
+    "smallestTank": null,
+    "smallestGal": null,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "livingstonii",
+   "name": "Livingstone's cichlid",
+   "n": 1,
+   "tlIn": 9.8,
+   "bodyPlan": "fusiform cruiser",
+   "smallestTank": {
+    "id": "g55",
+    "name": "55 gal",
+    "ratedGal": 55,
+    "outerIn": [
+     48.8,
+     13.2,
+     21.3
+    ],
+    "widthIn": 12.8,
+    "lengthIn": 48.3,
+    "fullGal": 56.1,
+    "widthOverLen": 1.3,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 23,
+    "minPct": 99
+   },
+   "sourced": {
+    "volGal": 124.2,
+    "volSite": "Guidarium",
+    "volMark": "sourced (est)",
+    "volGate": false,
+    "red": {
+     "Lin": 48,
+     "mark": "sourced",
+     "site": "Seriously Fish",
+     "states": "48\""
+    },
+    "green": {
+     "Lin": 59.1,
+     "mark": "sourced (est)",
+     "site": "Guidarium",
+     "states": "150 cm"
+    },
+    "careMinGal": 124.2
+   },
+   "ratioRatedToSourced": 0.44,
+   "ratioFullToSourced": 0.45,
+   "ratioRatedToCare": 0.44,
+   "verdict": {
+    "pill": "Compatible",
+    "pillTone": "ok",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 99
+    },
+    "sizeWarnings": [
+     "1 Livingstone's cichlid: below the recommended size: Guidarium gives 124.2 gal of water, this tank holds 56.1 gal; a small volume swings fast"
+    ],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Compatible"
+   },
+   "generator": {
+    "archetypes": [],
+    "smallestTank": null,
+    "smallestGal": null,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "boxfish",
+   "name": "Yellow boxfish",
+   "n": 1,
+   "tlIn": 17.7,
+   "bodyPlan": "deep-bodied",
+   "smallestTank": {
+    "id": "g125",
+    "name": "125 gal",
+    "ratedGal": 125,
+    "outerIn": [
+     72,
+     18,
+     22
+    ],
+    "widthIn": 17.4,
+    "lengthIn": 71.4,
+    "fullGal": 116.4,
+    "widthOverLen": 0.98,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 28,
+    "minPct": 100
+   },
+   "sourced": {
+    "volGal": 203.2,
+    "volSite": "averaged retail and care pages",
+    "volMark": "derived (est)",
+    "volGate": false,
+    "red": {
+     "Lin": 71.2,
+     "Win": 23.2,
+     "mark": "derived (est)",
+     "site": "averaged retail and care pages",
+     "states": "every adult minimum found, averaged: ReefBuilders 125 gal; SaltwaterFish 180 gal (240+ recommended); Reefapp 800 L (211 gal); Quality Marine 250 gal; Top Shelf 250 gal = 203.2 gal"
+    },
+    "careMinGal": 203.2
+   },
+   "ratioRatedToSourced": 0.62,
+   "ratioFullToSourced": 0.57,
+   "ratioRatedToCare": 0.62,
+   "verdict": {
+    "pill": "Caution · 5 not checked",
+    "pillTone": "warn",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 100
+    },
+    "sizeWarnings": [
+     "1 Yellow boxfish: below the recommended size: averaged retail and care pages gives 203.2 gal of water, this tank holds 116.4 gal; a small volume swings fast"
+    ],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Caution"
+   },
+   "generator": {
+    "archetypes": [],
+    "smallestTank": null,
+    "smallestGal": null,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "bluetang",
+   "name": "Blue tang",
+   "n": 1,
+   "tlIn": 12.2,
+   "bodyPlan": "deep-bodied",
+   "smallestTank": {
+    "id": "g125",
+    "name": "125 gal",
+    "ratedGal": 125,
+    "outerIn": [
+     72,
+     18,
+     22
+    ],
+    "widthIn": 17.4,
+    "lengthIn": 71.4,
+    "fullGal": 116.4,
+    "widthOverLen": 1.42,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 12,
+    "minPct": 100
+   },
+   "sourced": {
+    "volGal": 180,
+    "volSite": "LiveAquaria",
+    "volMark": "sourced (est)",
+    "volGate": false,
+    "red": {
+     "Lin": 71.2,
+     "Win": 23.2,
+     "mark": "derived (est)",
+     "site": "LiveAquaria",
+     "states": "180 gal -> 180 gal"
+    },
+    "careMinGal": 179.9
+   },
+   "ratioRatedToSourced": 0.69,
+   "ratioFullToSourced": 0.65,
+   "ratioRatedToCare": 0.69,
+   "verdict": {
+    "pill": "Compatible",
+    "pillTone": "ok",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 100
+    },
+    "sizeWarnings": [
+     "1 Blue tang: below the recommended size: LiveAquaria gives 180 gal of water, this tank holds 116.4 gal; a small volume swings fast"
+    ],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Compatible"
+   },
+   "generator": {
+    "archetypes": [],
+    "smallestTank": null,
+    "smallestGal": null,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "syno",
+   "name": "Malawi synodontis",
+   "n": 3,
+   "tlIn": 7.5,
+   "bodyPlan": "bottom/flat",
+   "smallestTank": {
+    "id": "g20l",
+    "name": "20 gal long",
+    "ratedGal": 20,
+    "outerIn": [
+     30.5,
+     13.1,
+     13
+    ],
+    "widthIn": 12.8,
+    "lengthIn": 30.1,
+    "fullGal": 21.3,
+    "widthOverLen": 1.71,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 74,
+    "minPct": 94
+   },
+   "sourced": {
+    "volGal": 28.5,
+    "volSite": "Seriously Fish",
+    "volMark": "sourced (est)",
+    "volGate": false,
+    "red": {
+     "Lin": 29.8,
+     "Win": 12,
+     "mark": "derived (est)",
+     "site": "Seriously Fish",
+     "states": "28.5 gal -> 29 gal"
+    },
+    "green": {
+     "Lin": 47.2,
+     "Win": 11.8,
+     "mark": "sourced (est)",
+     "site": "Seriously Fish",
+     "states": "120 × 30cm"
+    },
+    "careMinGal": 28.5
+   },
+   "ratioRatedToSourced": 0.7,
+   "ratioFullToSourced": 0.75,
+   "ratioRatedToCare": 0.7,
+   "verdict": {
+    "pill": "Caution",
+    "pillTone": "warn",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 94
+    },
+    "sizeWarnings": [
+     "3 Malawi synodontis: below the recommended size: Seriously Fish recommends 47.2\" long, this one is 30.1\" long"
+    ],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Caution"
+   },
+   "generator": {
+    "archetypes": [],
+    "smallestTank": null,
+    "smallestGal": null,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "angel",
+   "name": "Angelfish",
+   "n": 1,
+   "tlIn": 5.9,
+   "bodyPlan": "deep-bodied",
+   "smallestTank": {
+    "id": "g30b",
+    "name": "30 gal breeder",
+    "ratedGal": 30,
+    "outerIn": [
+     36,
+     18,
+     12
+    ],
+    "widthIn": 17.5,
+    "lengthIn": 35.5,
+    "fullGal": 31.7,
+    "widthOverLen": 2.97,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 20,
+    "minPct": 111
+   },
+   "sourced": {
+    "volGate": false,
+    "red": {
+     "Lin": 39.4,
+     "Win": 15.7,
+     "mark": "sourced (est)",
+     "site": "Seriously Fish",
+     "states": "100 ∗ 40 ∗ 50 cm"
+    },
+    "careMinGal": 52.8
+   },
+   "ratioRatedToSourced": null,
+   "ratioFullToSourced": null,
+   "ratioRatedToCare": 0.57,
+   "verdict": {
+    "pill": "Compatible",
+    "pillTone": "ok",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 111
+    },
+    "sizeWarnings": [
+     "1 Angelfish: below the recommended size: Seriously Fish recommends 19.7\" tall, this one is 11.8\" tall"
+    ],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Compatible"
+   },
+   "generator": {
+    "archetypes": [
+     "overgrown-jungle"
+    ],
+    "smallestTank": "40 gal breeder (overgrown-jungle, n 1)",
+    "smallestGal": 40,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "clownloach",
+   "name": "Clown loach",
+   "n": 5,
+   "tlIn": 9.1,
+   "bodyPlan": "bottom/flat",
+   "smallestTank": {
+    "id": "g125",
+    "name": "125 gal",
+    "ratedGal": 125,
+    "outerIn": [
+     72,
+     18,
+     22
+    ],
+    "widthIn": 17.4,
+    "lengthIn": 71.4,
+    "fullGal": 116.4,
+    "widthOverLen": 1.92,
+    "passes": true,
+    "fails": [],
+    "cramped": true,
+    "spacePct": 60,
+    "minPct": 83
+   },
+   "sourced": {
+    "volGal": 132.1,
+    "volSite": "Guidarium",
+    "volMark": "sourced",
+    "volGate": false,
+    "red": {
+     "Lin": 59.1,
+     "mark": "sourced",
+     "site": "Guidarium",
+     "states": "150 cm"
+    },
+    "green": {
+     "Lin": 70.9,
+     "Win": 23.6,
+     "mark": "sourced",
+     "site": "Seriously Fish",
+     "states": "180 × 60cm"
+    },
+    "careMinGal": 75
+   },
+   "ratioRatedToSourced": 0.95,
+   "ratioFullToSourced": 0.88,
+   "ratioRatedToCare": 1.67,
+   "verdict": {
+    "pill": "Compatible",
+    "pillTone": "ok",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets minimum",
+     "level": "near",
+     "pct": 83
+    },
+    "sizeWarnings": [
+     "5 Clown loaches: below the recommended size: Seriously Fish recommends 23.6\" front to back, this one is 17.4\" front to back"
+    ],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Compatible"
+   },
+   "generator": {
+    "archetypes": [],
+    "smallestTank": null,
+    "smallestGal": null,
+    "proposesPlannerTank": false
+   }
+  },
+  {
+   "id": "arowana",
+   "name": "Silver arowana",
+   "n": 1,
+   "tlIn": 36.5,
+   "bodyPlan": "fusiform cruiser",
+   "smallestTank": {
+    "id": "g240",
+    "name": "240 gal",
+    "ratedGal": 240,
+    "outerIn": [
+     96,
+     24,
+     24
+    ],
+    "widthIn": 23.1,
+    "lengthIn": 95,
+    "fullGal": 223.2,
+    "widthOverLen": 0.63,
+    "passes": true,
+    "fails": [],
+    "cramped": false,
+    "spacePct": 27,
+    "minPct": 100
+   },
+   "sourced": {
+    "volGal": 230,
+    "volSite": "averaged retail and care pages",
+    "volMark": "derived (est)",
+    "volGate": false,
+    "red": {
+     "Lin": 95,
+     "Win": 23.1,
+     "mark": "derived (est)",
+     "site": "averaged retail and care pages",
+     "states": "every adult minimum found, averaged: Petco 250 gal; Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal = 230 gal"
+    },
+    "careMinGal": 230.1
+   },
+   "ratioRatedToSourced": 1.04,
+   "ratioFullToSourced": 0.97,
+   "ratioRatedToCare": 1.04,
+   "verdict": {
+    "pill": "Caution · 4 not checked",
+    "pillTone": "warn",
+    "tankMinimums": {
+     "word": "Compatible",
+     "items": []
+    },
+    "minBar": {
+     "text": "Meets recommended",
+     "level": "ok",
+     "pct": 100
+    },
+    "sizeWarnings": [],
+    "spatial": {
+     "word": "Compatible",
+     "items": []
+    },
+    "otherProblems": [],
+    "environmentWord": "Caution"
+   },
+   "generator": {
+    "archetypes": [],
+    "smallestTank": null,
+    "smallestGal": null,
+    "proposesPlannerTank": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+[
+ {
+  "name": "2.5 gal",
+  "ratedGal": 2.5,
+  "widthIn": 5.9,
+  "passesNow": false,
+  "passesSourcedWidth": false,
+  "passes10x": false
+ },
+ {
+  "name": "3 gal cube",
+  "ratedGal": 3,
+  "widthIn": 8.9,
+  "passesNow": false,
+  "passesSourcedWidth": true,
+  "passes10x": false
+ },
+ {
+  "name": "5 gal",
+  "ratedGal": 5,
+  "widthIn": 7.7,
+  "passesNow": false,
+  "passesSourcedWidth": false,
+  "passes10x": false
+ },
+ {
+  "name": "5.5 gal",
+  "ratedGal": 5.5,
+  "widthIn": 8.1,
+  "passesNow": true,
+  "passesSourcedWidth": false,
+  "passes10x": false
+ },
+ {
+  "name": "6 gal cube",
+  "ratedGal": 6,
+  "widthIn": 11.2,
+  "passesNow": false,
+  "passesSourcedWidth": true,
+  "passes10x": true
+ },
+ {
+  "name": "8 gal cube",
+  "ratedGal": 8,
+  "widthIn": 13.2,
+  "passesNow": false,
+  "passesSourcedWidth": true,
+  "passes10x": true
+ },
+ {
+  "name": "10 gal",
+  "ratedGal": 10,
+  "widthIn": 10.1,
+  "passesNow": true,
+  "passesSourcedWidth": true,
+  "passes10x": false
+ },
+ {
+  "name": "15 gal",
+  "ratedGal": 15,
+  "widthIn": 12.1,
+  "passesNow": true,
+  "passesSourcedWidth": true,
+  "passes10x": true
+ },
+ {
+  "name": "20 gal high",
+  "ratedGal": 20,
+  "widthIn": 12.1,
+  "passesNow": true,
+  "passesSourcedWidth": true,
+  "passes10x": true
+ },
+ {
+  "name": "20 gal long",
+  "ratedGal": 20,
+  "widthIn": 12.8,
+  "passesNow": true,
+  "passesSourcedWidth": true,
+  "passes10x": true
+ },
+ {
+  "name": "29 gal",
+  "ratedGal": 29,
+  "widthIn": 12,
+  "passesNow": true,
+  "passesSourcedWidth": true,
+  "passes10x": true
+ },
+ {
+  "name": "30 gal breeder",
+  "ratedGal": 30,
+  "widthIn": 17.5,
+  "passesNow": true,
+  "passesSourcedWidth": true,
+  "passes10x": true
+ },
+ {
+  "name": "37 gal",
+  "ratedGal": 37,
+  "widthIn": 12.4,
+  "passesNow": true,
+  "passesSourcedWidth": true,
+  "passes10x": true
+ },
+ {
+  "name": "40 gal breeder",
+  "ratedGal": 40,
+  "widthIn": 17.5,
+  "passesNow": true,
+  "passesSourcedWidth": true,
+  "passes10x": true
+ }
+]

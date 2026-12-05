@@ -1,0 +1,3789 @@
+{
+ "adf": [
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "5 gal",
+   "gal": 5,
+   "n": 2,
+   "kinds": 3
+  },
+  {
+   "archetype": "betta-retreat",
+   "tank": "5 gal",
+   "gal": 5,
+   "n": 2,
+   "kinds": 3
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 2,
+   "kinds": 3
+  }
+ ],
+ "amano": [
+  {
+   "archetype": "planted-community",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 4
+  }
+ ],
+ "angel": [
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "asellus": [
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 10,
+   "kinds": 4
+  }
+ ],
+ "axolotl": [
+  {
+   "archetype": "axolotl-den",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "axolotl-den",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "axolotl-den",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "banggai": [
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 2,
+   "kinds": 4
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 2,
+   "kinds": 4
+  },
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 2,
+   "kinds": 4
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "55 gal",
+   "gal": 55,
+   "n": 2,
+   "kinds": 3
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 2,
+   "kinds": 3
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 2,
+   "kinds": 3
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "300 gal",
+   "gal": 300,
+   "n": 2,
+   "kinds": 2
+  }
+ ],
+ "betta": [
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "5 gal",
+   "gal": 5,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "betta-retreat",
+   "tank": "5 gal",
+   "gal": 5,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "betta-retreat",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "betta-retreat",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "blackneon": [
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 3
+  }
+ ],
+ "bolivianram": [
+  {
+   "archetype": "blackwater-creek",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 3
+  },
+  {
+   "archetype": "blackwater-creek",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 2
+  }
+ ],
+ "bronzecory": [
+  {
+   "archetype": "goldfish-palace",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 4,
+   "kinds": 2
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 4,
+   "kinds": 4
+  },
+  {
+   "archetype": "white-sand-stone",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 4,
+   "kinds": 3
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 4,
+   "kinds": 2
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 4,
+   "kinds": 3
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 4,
+   "kinds": 3
+  }
+ ],
+ "cardinal": [
+  {
+   "archetype": "blackwater-creek",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "betta-retreat",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "blackwater-creek",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "blackwater-creek",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "discus-showcase",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 8,
+   "kinds": 3
+  },
+  {
+   "archetype": "discus-showcase",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 8,
+   "kinds": 4
+  },
+  {
+   "archetype": "discus-showcase",
+   "tank": "300 gal",
+   "gal": 300,
+   "n": 8,
+   "kinds": 4
+  }
+ ],
+ "cherryshrimp": [
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 12,
+   "kinds": 4
+  },
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 12,
+   "kinds": 3
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 12,
+   "kinds": 3
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 12,
+   "kinds": 3
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 12,
+   "kinds": 3
+  }
+ ],
+ "chromis": [
+  {
+   "archetype": "seahorse-garden",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "50 gal breeder",
+   "gal": 50,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "55 gal",
+   "gal": 55,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "seahorse-garden",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "90 gal",
+   "gal": 90,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "seahorse-garden",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "125 gal",
+   "gal": 125,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "240 gal",
+   "gal": 240,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "300 gal",
+   "gal": 300,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "8 ft custom",
+   "gal": 350,
+   "n": 6,
+   "kinds": 4
+  }
+ ],
+ "cleanershrimp": [
+  {
+   "archetype": "reef-rock-art",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "clownkilli": [
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 4
+  }
+ ],
+ "congotetra": [
+  {
+   "archetype": "mountain-diorama",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 2
+  }
+ ],
+ "coralbeauty": [
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 4
+  }
+ ],
+ "cpd": [
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "mountain-diorama",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 2
+  }
+ ],
+ "danio": [
+  {
+   "archetype": "white-sand-stone",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "white-sand-stone",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "white-sand-stone",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 8,
+   "kinds": 2
+  }
+ ],
+ "discus": [
+  {
+   "archetype": "discus-showcase",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 4,
+   "kinds": 2
+  },
+  {
+   "archetype": "discus-showcase",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 4,
+   "kinds": 2
+  },
+  {
+   "archetype": "discus-showcase",
+   "tank": "300 gal",
+   "gal": 300,
+   "n": 4,
+   "kinds": 2
+  }
+ ],
+ "dwarfgourami": [
+  {
+   "archetype": "themed-scene",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "dutch-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "dutch-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "dutch-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 3
+  }
+ ],
+ "ember": [
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 8,
+   "kinds": 3
+  },
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "mountain-diorama",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "mountain-diorama",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 8,
+   "kinds": 2
+  }
+ ],
+ "falsejulii": [
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 3
+  }
+ ],
+ "firefish": [
+  {
+   "archetype": "seahorse-garden",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "50 gal breeder",
+   "gal": 50,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "seahorse-garden",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "90 gal",
+   "gal": 90,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "125 gal",
+   "gal": 125,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "240 gal",
+   "gal": 240,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "8 ft custom",
+   "gal": 350,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "foxface": [
+  {
+   "archetype": "seahorse-garden",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 3
+  }
+ ],
+ "gbr": [
+  {
+   "archetype": "discus-showcase",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "discus-showcase",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "discus-showcase",
+   "tank": "300 gal",
+   "gal": 300,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "goldfish": [
+  {
+   "archetype": "goldfish-palace",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 2,
+   "kinds": 4
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "mountain-diorama",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 3
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 2,
+   "kinds": 4
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 2,
+   "kinds": 2
+  }
+ ],
+ "gourami": [
+  {
+   "archetype": "mountain-diorama",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 4,
+   "kinds": 3
+  },
+  {
+   "archetype": "discus-showcase",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 4,
+   "kinds": 3
+  },
+  {
+   "archetype": "big-fish-showcase",
+   "tank": "180 gal",
+   "gal": 180,
+   "n": 4,
+   "kinds": 3
+  },
+  {
+   "archetype": "discus-showcase",
+   "tank": "300 gal",
+   "gal": 300,
+   "n": 4,
+   "kinds": 3
+  },
+  {
+   "archetype": "big-fish-showcase",
+   "tank": "8 ft custom",
+   "gal": 350,
+   "n": 4,
+   "kinds": 4
+  }
+ ],
+ "hatchet": [
+  {
+   "archetype": "blackwater-creek",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "blackwater-creek",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 3
+  }
+ ],
+ "hermit": [
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  }
+ ],
+ "hillstream": [
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 3,
+   "kinds": 2
+  }
+ ],
+ "honeygourami": [
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "betta-retreat",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "blackwater-creek",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "mountain-diorama",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "mountain-diorama",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "kuhli": [
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 5,
+   "kinds": 3
+  },
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 5,
+   "kinds": 3
+  },
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 5,
+   "kinds": 3
+  }
+ ],
+ "labeo": [
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "55 gal",
+   "gal": 55,
+   "n": 5,
+   "kinds": 2
+  },
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 5,
+   "kinds": 2
+  },
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 5,
+   "kinds": 2
+  }
+ ],
+ "merah": [
+  {
+   "archetype": "betta-retreat",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 8,
+   "kinds": 2
+  }
+ ],
+ "neon": [
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "dutch-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 3
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 8,
+   "kinds": 4
+  },
+  {
+   "archetype": "dutch-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "dutch-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 8,
+   "kinds": 2
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 8,
+   "kinds": 2
+  }
+ ],
+ "nerite": [
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "5 gal",
+   "gal": 5,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "betta-retreat",
+   "tank": "5 gal",
+   "gal": 5,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "white-sand-stone",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "betta-retreat",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "white-sand-stone",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 4
+  }
+ ],
+ "ocellaris": [
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 2,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 2,
+   "kinds": 2
+  }
+ ],
+ "oscar": [
+  {
+   "archetype": "big-fish-showcase",
+   "tank": "180 gal",
+   "gal": 180,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "big-fish-showcase",
+   "tank": "8 ft custom",
+   "gal": 350,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "oto": [
+  {
+   "archetype": "dutch-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "dutch-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "dutch-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "rocky-river-stream",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 4
+  }
+ ],
+ "pajamacardinal": [
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 3,
+   "kinds": 2
+  }
+ ],
+ "pandacory": [
+  {
+   "archetype": "dutch-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "blackwater-creek",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "white-sand-stone",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "betta-retreat",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "planted-community",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "overgrown-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "driftwood-nature",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "underwater-forest",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 3
+  }
+ ],
+ "paradisefish": [
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 4,
+   "kinds": 4
+  },
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 4,
+   "kinds": 4
+  }
+ ],
+ "peacockgudgeon": [
+  {
+   "archetype": "mossy-wood-ferns",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 3,
+   "kinds": 3
+  }
+ ],
+ "pepperedcory": [
+  {
+   "archetype": "mountain-diorama",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  }
+ ],
+ "pygmycory": [
+  {
+   "archetype": "blackwater-creek",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 6,
+   "kinds": 3
+  },
+  {
+   "archetype": "goldfish-palace",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "blackwater-creek",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "mountain-diorama",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "white-sand-stone",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 6,
+   "kinds": 4
+  },
+  {
+   "archetype": "blackwater-creek",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 6,
+   "kinds": 4
+  }
+ ],
+ "royalgramma": [
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "55 gal",
+   "gal": 55,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "rswcrayfish": [
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "55 gal",
+   "gal": 55,
+   "n": 1,
+   "kinds": 4
+  }
+ ],
+ "rummynose": [
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 10,
+   "kinds": 4
+  },
+  {
+   "archetype": "overgrown-jungle",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 10,
+   "kinds": 4
+  }
+ ],
+ "sae": [
+  {
+   "archetype": "dutch-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 3,
+   "kinds": 3
+  },
+  {
+   "archetype": "mountain-diorama",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "dutch-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "mountain-diorama",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 3,
+   "kinds": 4
+  },
+  {
+   "archetype": "big-fish-showcase",
+   "tank": "180 gal",
+   "gal": 180,
+   "n": 3,
+   "kinds": 2
+  },
+  {
+   "archetype": "big-fish-showcase",
+   "tank": "8 ft custom",
+   "gal": 350,
+   "n": 3,
+   "kinds": 3
+  }
+ ],
+ "saltpepper": [
+  {
+   "archetype": "floating-canopy",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 5,
+   "kinds": 4
+  },
+  {
+   "archetype": "shell-bed-lake",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 5,
+   "kinds": 2
+  }
+ ],
+ "silverdollar": [
+  {
+   "archetype": "big-fish-showcase",
+   "tank": "8 ft custom",
+   "gal": 350,
+   "n": 5,
+   "kinds": 2
+  }
+ ],
+ "sixline": [
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  }
+ ],
+ "tailspotblenny": [
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "threespot": [
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 4,
+   "kinds": 3
+  },
+  {
+   "archetype": "big-fish-showcase",
+   "tank": "180 gal",
+   "gal": 180,
+   "n": 4,
+   "kinds": 4
+  },
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 4,
+   "kinds": 3
+  }
+ ],
+ "tigerbarb": [
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "55 gal",
+   "gal": 55,
+   "n": 8,
+   "kinds": 3
+  }
+ ],
+ "trumpet": [
+  {
+   "archetype": "iwagumi-stone-garden",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "stone-wood-sculpture",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "silk-plant-natural",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "floating-canopy",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "fluorescent-glow",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "castle-coloured-gravel",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "themed-scene",
+   "tank": "10 gal",
+   "gal": 10,
+   "n": 1,
+   "kinds": 3
+  }
+ ],
+ "turbo": [
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "20 gal high",
+   "gal": 20,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "50 gal breeder",
+   "gal": 50,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "55 gal",
+   "gal": 55,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "soft-coral-garden",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "clownfish-anemone",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "lps-coral-garden",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "reef-islands",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 4
+  }
+ ],
+ "watchman": [
+  {
+   "archetype": "seahorse-garden",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "50 gal breeder",
+   "gal": 50,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "seahorse-garden",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "90 gal",
+   "gal": 90,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "seahorse-garden",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "125 gal",
+   "gal": 125,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "mixed-reef",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "240 gal",
+   "gal": 240,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "300 gal",
+   "gal": 300,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "8 ft custom",
+   "gal": 350,
+   "n": 1,
+   "kinds": 2
+  }
+ ],
+ "whitecloud": [
+  {
+   "archetype": "cool-native-creek",
+   "tank": "30 gal breeder",
+   "gal": 30,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 6,
+   "kinds": 2
+  },
+  {
+   "archetype": "cool-native-creek",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 6,
+   "kinds": 2
+  }
+ ],
+ "yellowlab": [
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "55 gal",
+   "gal": 55,
+   "n": 5,
+   "kinds": 2
+  },
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 5,
+   "kinds": 2
+  },
+  {
+   "archetype": "african-cichlid-rockscape",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 5,
+   "kinds": 2
+  }
+ ],
+ "yellowtailblue": [
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "jellyfish-kreisel",
+   "tank": "40 gal breeder",
+   "gal": 40,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "cold-kelp-coast",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 4
+  }
+ ],
+ "yellowtang": [
+  {
+   "archetype": "seahorse-garden",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "75 gal",
+   "gal": 75,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "90 gal",
+   "gal": 90,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "seahorse-garden",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "seagrass-lagoon",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "reef-rock-art",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "dark-polyp-cave",
+   "tank": "120 gal",
+   "gal": 120,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "125 gal",
+   "gal": 125,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "reef-arches",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "sps-reef",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "reef-skyline",
+   "tank": "150 gal",
+   "gal": 150,
+   "n": 1,
+   "kinds": 2
+  },
+  {
+   "archetype": "classic-skeleton-decor",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "octopus-den",
+   "tank": "210 gal",
+   "gal": 210,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "240 gal",
+   "gal": 240,
+   "n": 1,
+   "kinds": 3
+  },
+  {
+   "archetype": "marine-fish-rock",
+   "tank": "300 gal",
+   "gal": 300,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "predator-display",
+   "tank": "8 ft custom",
+   "gal": 350,
+   "n": 1,
+   "kinds": 3
+  }
+ ]
+}
