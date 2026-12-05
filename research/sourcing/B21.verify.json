@@ -1,0 +1,1091 @@
+[
+ {
+  "id": "livingstonii",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/nimbochromis-livingstonii/",
+  "result": "exact",
+  "score": 1,
+  "quote": "It is an exclusive piscivore in nature"
+ },
+ {
+  "id": "angel",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/",
+  "result": "exact",
+  "score": 1,
+  "quote": "may eat small fish such as tetras"
+ },
+ {
+  "id": "angel",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/",
+  "result": "exact",
+  "score": 1,
+  "quote": "some aggression should be expected from time to time"
+ },
+ {
+  "id": "oscar",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/astronotus-ocellatus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "this species' predatory nature dictates that it should not be combined with much smaller fishes"
+ },
+ {
+  "id": "clownloach",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/chromobotia-macracanthus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "while it will also prey on aquatic snails it should never be considered the answer to an infestation"
+ },
+ {
+  "id": "balashark",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/balantiocheilos-melanopterus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "will also eat very small fishes"
+ },
+ {
+  "id": "balashark",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/balantiocheilos-melanopterus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "normally quite peaceful"
+ },
+ {
+  "id": "peapuffer",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/carinotetraodon-travancoricus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Relishes all kinds of shellfish, as well as worms and other live and frozen foods"
+ },
+ {
+  "id": "bichir",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/polypterus-senegalus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Not to be trusted with tankmates it can fit in its mouth"
+ },
+ {
+  "id": "bichir",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/polypterus-senegalus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "relatively peaceful otherwise"
+ },
+ {
+  "id": "clownknife",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/chitala-ornata/",
+  "result": "compact",
+  "score": 1,
+  "quote": "an obligate, typically nocturnal, predator feeding on smaller fishes, crustaceans and other invertebrates"
+ },
+ {
+  "id": "clownknife",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/chitala-ornata/",
+  "result": "exact",
+  "score": 1,
+  "quote": "can be territorial with conspecifics and other similarly-shaped species"
+ },
+ {
+  "id": "silverdollar",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/metynnis-argenteus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "may eat much smaller fish"
+ },
+ {
+  "id": "silverdollar",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/metynnis-argenteus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Generally peaceful community fish"
+ },
+ {
+  "id": "greenspotpuffer",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/dichotomyctere-nigroviridis/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Relishes all kinds of shellfish, as well as worms and other live and frozen foods"
+ },
+ {
+  "id": "greenspotpuffer",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/dichotomyctere-nigroviridis/",
+  "result": "label",
+  "score": 1,
+  "quote": "they're usually pretty belligerent toward conspecifics"
+ },
+ {
+  "id": "greenspotpuffer",
+  "field": "nip",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/dichotomyctere-nigroviridis/",
+  "result": "exact",
+  "score": 1,
+  "quote": "it tends to nip the fins of slow-moving or long-finned fish"
+ },
+ {
+  "id": "jackdempsey",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.fishbase.se/summary/Rocio-octofasciata.html",
+  "result": "exact",
+  "score": 1,
+  "quote": "Food consists of worms, crustaceans, insects and fish"
+ },
+ {
+  "id": "jackdempsey",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/rocio-octofasciata/",
+  "result": "label",
+  "score": 1,
+  "quote": "pugnacious nature"
+ },
+ {
+  "id": "frontosa",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.seriouslyfish.com/species/cyphotilapia-frontosa/",
+  "result": "compact",
+  "score": 1,
+  "quote": "a generalised predator feeding on smaller fishes, macro-invertebrates, and molluscs"
+ },
+ {
+  "id": "frontosa",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://fishkeepingworld.com/frontosa-cichlid/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Semi-aggressive"
+ },
+ {
+  "id": "blackskirt",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/gymnocorymbus-ternetzi/",
+  "result": "exact",
+  "score": 1,
+  "quote": "reputation as a bit of a fin nipper"
+ },
+ {
+  "id": "blackskirt",
+  "field": "nip",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/gymnocorymbus-ternetzi/",
+  "result": "exact",
+  "score": 1,
+  "quote": "reputation as a bit of a fin nipper"
+ },
+ {
+  "id": "endler",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/poecilia-wingei/",
+  "result": "exact",
+  "score": 1,
+  "quote": "males are peaceful towards one another"
+ },
+ {
+  "id": "endler",
+  "field": "slow",
+  "verdict": "agrees",
+  "url": "https://www.aquariumsource.com/endlers-livebearer/",
+  "result": "exact",
+  "score": 1,
+  "quote": "fish that have flowing fins like the Endler's livebearer"
+ },
+ {
+  "id": "glasscatfish",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/kryptopterus-vitreolus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "peaceful"
+ },
+ {
+  "id": "yoyoloach",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/botia-almorhae/",
+  "result": "exact",
+  "score": 1,
+  "quote": "trailing fins can be nipped"
+ },
+ {
+  "id": "yoyoloach",
+  "field": "nip",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/botia-almorhae/",
+  "result": "exact",
+  "score": 1,
+  "quote": "trailing fins can be nipped"
+ },
+ {
+  "id": "clownpleco",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://fishkeepingworld.com/clown-pleco/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Such behavior makes the species comfortable and peaceful in community tanks or in independent settings."
+ },
+ {
+  "id": "saltpepper",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/corydoras-habrosus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Peaceful and gregarious"
+ },
+ {
+  "id": "firemouth",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/thorichthys-meeki/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Not especially aggressive, though territorial when breeding and may eat much smaller fishes"
+ },
+ {
+  "id": "neonrainbow",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/melanotaenia-praecox/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Very peaceful and suitable for many community aquaria given its relatively small size"
+ },
+ {
+  "id": "falsejulii",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/corydoras-trilineatus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Very peaceful and suitable for many community tanks."
+ },
+ {
+  "id": "peacockgudgeon",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/tateurndina-ocellicauda/",
+  "result": "exact",
+  "score": 1,
+  "quote": "A little territorial with its own kind but is suitable for many communities of small, peaceful fish."
+ },
+ {
+  "id": "clownkilli",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/epiplatys-annulatus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Peaceful with other species but does not make an ideal community fish"
+ },
+ {
+  "id": "electricblueacara",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/andinoacara-pulcher/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Peaceful for a cichlid of this size, and can be combined with other species that are too large to swallow."
+ },
+ {
+  "id": "convict",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/amatitlania-nigrofasciata/",
+  "result": "exact",
+  "score": 1,
+  "quote": "It is an aggressive, territorial species that becomes downright violent when breeding."
+ },
+ {
+  "id": "glowlight",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/hemigrammus-erythrozonus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "It is lively, quite colourful and peaceful."
+ },
+ {
+  "id": "pleco",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.aquariumsource.com/common-pleco/",
+  "result": "exact",
+  "score": 1,
+  "quote": "These fish can exhibit aggressive behavior when they are fully grown."
+ },
+ {
+  "id": "threespot",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/trichopodus-trichopterus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Males are territorial and will squabble amongst themselves, becoming very aggressive when breeding."
+ },
+ {
+  "id": "swordtail",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3227624/",
+  "result": "miss",
+  "score": 0,
+  "quote": "These contests can incorporate both ritualized displays and direct fighting."
+ },
+ {
+  "id": "kribensis",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/pelvicachromis-pulcher/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Recommended for the general community tank, but do note that the fish become very territorial when breeding."
+ },
+ {
+  "id": "pepperedcory",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/corydoras-paleatus/",
+  "result": "compact",
+  "score": 1,
+  "quote": "Peaceful catfish for the smaller community aquarium."
+ },
+ {
+  "id": "rainbowshark",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/epalzeorhynchos-frenatum/",
+  "result": "label",
+  "score": 1,
+  "quote": "These instincts heighten as the fish get older and we therefore recommend it be kept singly in the majority of cases."
+ },
+ {
+  "id": "sparklinggourami",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/trichopsis-pumila/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Best maintained in a pair or small group, either alone or with very peaceful, similarly-sized species"
+ },
+ {
+  "id": "croakinggourami",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/trichopsis-vittata/",
+  "result": "exact",
+  "score": 1,
+  "quote": "This species is peaceful unless breeding."
+ },
+ {
+  "id": "redtailshark",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/epalzeorhynchos-bicolor/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Though normally sold as such this species is largely unsuitable for the general community aquarium."
+ },
+ {
+  "id": "arowana",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/osteoglossum-bicirrhosum/",
+  "result": "compact",
+  "score": 1,
+  "quote": "This species can be aggressive towards conspecifics if space is limited."
+ },
+ {
+  "id": "elephantnose",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/gnathonemus-petersii/",
+  "result": "exact",
+  "score": 1,
+  "quote": "A quiet but territorial species."
+ },
+ {
+  "id": "dwarfchainloach",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/ambastaia-sidthimunki/",
+  "result": "compact",
+  "score": 1,
+  "quote": "When kept singly they can become withdrawn or aggressive towards similarly-shaped fishes."
+ },
+ {
+  "id": "bleedingheart",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/hyphessobrycon-erythrostigma/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Generally peaceful making it an ideal resident of the well-researched community aquarium"
+ },
+ {
+  "id": "bleedingheart",
+  "field": "nip",
+  "verdict": "agrees",
+  "url": "https://www.aquariumsource.com/bleeding-heart-tetra/",
+  "result": "exact",
+  "score": 1,
+  "quote": "When a bleeding heart tetra is kept alone, it may get territorial and resort to fin-nipping others."
+ },
+ {
+  "id": "blackneon",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/hyphessobrycon-herbertaxelrodi/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Very peaceful making it an ideal resident of the well-researched community aquarium."
+ },
+ {
+  "id": "agassizii",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/apistogramma-agassizii/",
+  "result": "label",
+  "score": 1,
+  "quote": "Wild examples are best maintained alone or with small 'dither' fishes"
+ },
+ {
+  "id": "serpae",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/hyphessobrycon-eques/",
+  "result": "exact",
+  "score": 1,
+  "quote": "It has a reputation for nipping the fins of tankmates"
+ },
+ {
+  "id": "serpae",
+  "field": "nip",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/hyphessobrycon-eques/",
+  "result": "exact",
+  "score": 1,
+  "quote": "It has a reputation for nipping the fins of tankmates"
+ },
+ {
+  "id": "scarletbadis",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/dario-dario/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Slow-moving with a retiring nature, and easily intimidated or outcompeted for food by larger or more aggressive tankmates."
+ },
+ {
+  "id": "bumblebeegoby",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/brachygobius-doriae/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Does not make an ideal community fish and best kept in a species-specific set-up."
+ },
+ {
+  "id": "flamehawk",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.fishbase.se/summary/5832",
+  "result": "exact",
+  "score": 1,
+  "quote": "Adults fhey feed on small crustaceans"
+ },
+ {
+  "id": "flamehawk",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.tfhmagazine.com/articles/saltwater/neocirrhites-armatus",
+  "result": "exact",
+  "score": 1,
+  "quote": "will prey on small ornamental fish and motile invertebrates"
+ },
+ {
+  "id": "flamehawk",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.tfhmagazine.com/articles/saltwater/neocirrhites-armatus",
+  "result": "exact",
+  "score": 1,
+  "quote": "a hawkfish can be extremely territorial about its perch"
+ },
+ {
+  "id": "copperband",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.georgiaaquarium.org/animal/copperband-butterflyfish/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Diet consists primarily of benthic invertebrates."
+ },
+ {
+  "id": "copperband",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.tfhmagazine.com/articles/saltwater/buyer-beware-the-copperband-butterflyfish-chelmon-rostratus-full-article",
+  "result": "exact",
+  "score": 1,
+  "quote": "which should be added before aggressive fish such as tangs and angelfish"
+ },
+ {
+  "id": "snowflakemoray",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://aquarium.org/animals/snowflake-moray/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Crustaceans and sometimes smaller fish."
+ },
+ {
+  "id": "snowflakemoray",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://www.tfhmagazine.com/articles/saltwater/echidna-nebulosa",
+  "result": "exact",
+  "score": 1,
+  "quote": "attractive, peaceful, and smaller than most other morays offered in the trade."
+ },
+ {
+  "id": "sixline",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://fishbase.se/summary/5617",
+  "result": "compact",
+  "score": 1,
+  "quote": "Feeds mainly on small crustaceans."
+ },
+ {
+  "id": "hermit",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://reefbuilders.com/2015/11/30/4-crabby-caveats-to-keeping-clibanarius-tricolor/",
+  "result": "exact",
+  "score": 1,
+  "quote": "some specimens may kill and eat resident snails and then abscond with their shells."
+ },
+ {
+  "id": "bambooshark",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/brownbanded-bambooshark/",
+  "result": "exact",
+  "score": 1,
+  "quote": "The brownbanded bamboo shark feeds on benthic organisms and small fishes."
+ },
+ {
+  "id": "koletang",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://reefbuilders.com/2014/06/16/the-kole-tang-a-commendable-surgeonfish-for-medium-sized-aquariums/",
+  "result": "exact",
+  "score": 1,
+  "quote": "C. strigosus can, perhaps, best be described as \"semi-aggressive.\""
+ },
+ {
+  "id": "foxface",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://reefbuilders.com/2013/10/02/foxface-rabbitfish-siganus-vulpinus-hardy-herbivore-overview/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Foxfaces are usually indifferent to most other species, and other fish species—even relatively aggressive and predatory ones—tend to leave them alone out of respect for those venomous spines."
+ },
+ {
+  "id": "flameangel",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://reefbuilders.com/2013/06/12/flame-angelfish-centropyge-loriculus-overview/",
+  "result": "exact",
+  "score": 1,
+  "quote": "the flame angel can be surprisingly aggressive toward fishy tankmates"
+ },
+ {
+  "id": "lawnmowerblenny",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://reefbuilders.com/2015/05/08/the-lawnmower-blenny-a-funny-fascinating-fish-of-unpredictable-utility/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Lawnmower blennies are moderately peaceful but likely to fight with conspecifics, congeners, and similar species."
+ },
+ {
+  "id": "orchiddottyback",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.practicalfishkeeping.co.uk/features/getting-to-know-the-orchid-dottyback/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Territorial, particularly towards similar-looking fish."
+ },
+ {
+  "id": "orchiddottyback",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://reefbuilders.com/2014/08/25/orchid-dottyback-hardy-peaceful-and-just-right-for-reef-tanks/",
+  "result": "exact",
+  "score": 1,
+  "quote": "As mentioned, P. fridmani is quite peaceful as dottybacks go."
+ },
+ {
+  "id": "domino",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.tfhmagazine.com/articles/saltwater/dascyllus-trimaculatus",
+  "result": "exact",
+  "score": 1,
+  "quote": "Almost all damsals are aggressive, and the domino damsel is one of the most aggressive of damsels."
+ },
+ {
+  "id": "bicolorblenny",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://tfhmagazine.com/saltwater-reef/columns/combtooth-blennies-bewitching-bottom-dwellers.htm",
+  "result": "label",
+  "score": 1,
+  "quote": "E. bicolor is usually well behaved in the mini-reef"
+ },
+ {
+  "id": "bluedamsel",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.tfhmagazine.com/articles/saltwater/damsels-in-my-aquarium",
+  "result": "exact",
+  "score": 1,
+  "quote": "Again, I suggest getting juveniles, as large males can be a little feisty"
+ },
+ {
+  "id": "nasotang",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://www.tfhmagazine.com/articles/saltwater/the-naso-tang-full-article",
+  "result": "exact",
+  "score": 1,
+  "quote": "N. lituratus is an excellent ambassador for what may well be the most peaceful genus of surgeonfish."
+ },
+ {
+  "id": "powderbluetang",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://reefbuilders.com/2014/07/07/the-powder-blue-tang-an-iconic-beauty-demanding-exceptional-care/",
+  "result": "exact",
+  "score": 1,
+  "quote": "which can translate into hyper-aggressiveness toward any real or perceived resource competitor in aquaria."
+ },
+ {
+  "id": "pajamacardinal",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://reefbuilders.com/2014/06/25/dig-those-crazy-pajama-cardinalfish/",
+  "result": "exact",
+  "score": 1,
+  "quote": "A hierarchy will develop in the group, but outright aggression among conspecifics will usually be minimal."
+ },
+ {
+  "id": "yellowtailblue",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://www.tfhmagazine.com/articles/saltwater/damsels-in-my-aquarium",
+  "result": "exact",
+  "score": 1,
+  "quote": "this is one of the more peaceful species in this genus"
+ },
+ {
+  "id": "tailspotblenny",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://www.practicalfishkeeping.co.uk/features/characterful-blennies-for-your-reef-tank/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Territorial towards other similar fish including conspecifics."
+ },
+ {
+  "id": "bta",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://reefbuilders.com/2015/03/09/bubble-tip-anemone-safety-tips/",
+  "result": "label",
+  "score": 1,
+  "quote": "it may sting or be stung by any inverts it encounters in its travels"
+ },
+ {
+  "id": "treefrog",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://animaldiversity.org/accounts/Litoria_caerulea/",
+  "result": "exact",
+  "score": 1,
+  "quote": "they are largely insectivorous, and eat moths, locusts, roaches and other insects."
+ },
+ {
+  "id": "crestedgecko",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/new-caledonian-crested-gecko.html",
+  "result": "exact",
+  "score": 1,
+  "quote": "Insects such as crickets, mealworms, flies should also be offered at least occasionally."
+ },
+ {
+  "id": "crestedharlequin",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/new-caledonian-crested-gecko.html",
+  "result": "exact",
+  "score": 1,
+  "quote": "Insects such as crickets, mealworms, flies should also be offered at least occasionally."
+ },
+ {
+  "id": "greenanole",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://animaldiversity.org/accounts/Anolis_carolinensis/",
+  "result": "exact",
+  "score": 1,
+  "quote": "eating a wide variety of insects, including beetles and flies, as well as spiders"
+ },
+ {
+  "id": "greenanolebrown",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://animaldiversity.org/accounts/Anolis_carolinensis/",
+  "result": "exact",
+  "score": 1,
+  "quote": "eating a wide variety of insects, including beetles and flies, as well as spiders"
+ },
+ {
+  "id": "brownanole",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://srelherp.uga.edu/lizards/brown-anole",
+  "result": "exact",
+  "score": 1,
+  "quote": "Anoles eat a wide variety of insects, spiders, and other invertebrates."
+ },
+ {
+  "id": "leopardgecko",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://animaldiversity.org/accounts/Eublepharis_macularius/",
+  "result": "exact",
+  "score": 1,
+  "quote": "known to eat scorpions, centipedes, spiders, and beetles in the wild"
+ },
+ {
+  "id": "regaljumper",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://agris.fao.org/search/en/records/65dfe54b4c5aef494fe66a10",
+  "result": "exact",
+  "score": 1,
+  "quote": "otherwise known to feed almost exclusively on insects and spiders"
+ },
+ {
+  "id": "ballpython",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://animaldiversity.org/accounts/Python_regius/",
+  "result": "exact",
+  "score": 1,
+  "quote": "They feed almost exclusively on rodents and eat infrequently."
+ },
+ {
+  "id": "axolotl",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://animaldiversity.org/accounts/Ambystoma_mexicanum/",
+  "result": "exact",
+  "score": 1,
+  "quote": "axolotls will eat anything that they can catch"
+ },
+ {
+  "id": "axolotl",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://www.aquariumsource.com/axolotl/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Axolotls can actually get quite aggressive with fish and other animals in the tank."
+ },
+ {
+  "id": "paradisefish",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.seriouslyfish.com/species/macropodus-opercularis/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Males are territorially aggressive, this behaviour becoming more pronounced during reproductive periods"
+ },
+ {
+  "id": "denison",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://www.seriouslyfish.com/species/sahyadria-denisonii/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Generally peaceful making it an ideal resident of the well-researched community aquarium."
+ },
+ {
+  "id": "congotetra",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.seriouslyfish.com/species/phenacogrammus-interruptus/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Peaceful but may scare shy species with its active swimming and large adult size."
+ },
+ {
+  "id": "betta",
+  "field": "slow",
+  "verdict": "agrees",
+  "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-siamese-fighters/",
+  "result": "exact",
+  "score": 1,
+  "quote": "The long finnage of most males is also too tempting for other fish to try and nibble — even species not known for nipping, like Neon tetras and dwarf gouramis."
+ },
+ {
+  "id": "chacogoldenknee",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.thebts.co.uk/?p=2804",
+  "result": "compact",
+  "score": 1,
+  "quote": "The mainstay of their captive diet is live crickets, but they will take a wide variety of insects."
+ },
+ {
+  "id": "redknee",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://animaldiversity.org/accounts/Brachypelma_smithi/",
+  "result": "compact",
+  "score": 1,
+  "quote": "Mexican red-knee tarantulas prey on large insects, frogs and mice."
+ },
+ {
+  "id": "redknee",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://animaldiversity.org/accounts/Brachypelma_smithi/",
+  "result": "exact",
+  "score": 1,
+  "quote": "often aggressive toward rogue spiders, which may be in response to competition"
+ },
+ {
+  "id": "chileanrose",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://nationalzoo.si.edu/node/6953",
+  "result": "exact",
+  "score": 1,
+  "quote": "feeding on a variety of invertebrates as well as small vertebrates like mice, frogs and lizards."
+ },
+ {
+  "id": "chileanrose",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://nationalzoo.si.edu/node/6953",
+  "result": "exact",
+  "score": 1,
+  "quote": "They are considered very calm and docile and, as a result, are one of the most popular and widespread tarantula species in the pet trade."
+ },
+ {
+  "id": "curlyhair",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.thebts.co.uk/?p=2804",
+  "result": "compact",
+  "score": 1,
+  "quote": "The mainstay of their captive diet is live crickets, but they will take a wide variety of insects."
+ },
+ {
+  "id": "curlyhair",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.belfastcity.gov.uk/zoo/our-animals/invertebrates/honduran-curly-haired-tarantula",
+  "result": "exact",
+  "score": 1,
+  "quote": "Tarantulas are nocturnal animals as well as being solitary and therefore are docile and rarely bite."
+ },
+ {
+  "id": "pinktoe",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.tarantulaheaven.com/pinktoe-avicularia/",
+  "result": "label",
+  "score": 1,
+  "quote": "can be kept communally in a large, well-planted terrarium with its own kind"
+ },
+ {
+  "id": "emperorscorpion",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://animaldiversity.org/accounts/Pandinus_imperator/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Emperor scorpions typically eat insects and other arthropods and occasionally hunt down small vertebrates."
+ },
+ {
+  "id": "emperorscorpion",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://animaldiversity.org/accounts/Pandinus_imperator/",
+  "result": "label",
+  "score": 1,
+  "quote": "Emperor scorpions are social animals and have been observed living in colonies of up to 15 individuals."
+ },
+ {
+  "id": "orchidmantis",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.keepinginsects.com/praying-mantis/species/orchid-mantis/",
+  "result": "exact",
+  "score": 1,
+  "quote": "Because this species lives on flowers, it eats mainly flying insects in nature."
+ },
+ {
+  "id": "orchidmantis",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.keepinginsects.com/praying-mantis/species/orchid-mantis/",
+  "result": "label",
+  "score": 1,
+  "quote": "Especially because of the size differences between males and females, cannibalism is very common."
+ },
+ {
+  "id": "africanmillipede",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://animals.sandiegozoo.org/node/282",
+  "result": "label",
+  "score": 1,
+  "quote": "A millipede has weak jaws and cannot deliver a good bite"
+ },
+ {
+  "id": "hissingroach",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.ucdavis.edu/news/fear-factors-hissing-cockroaches-now-live-uc-davis-museum",
+  "result": "exact",
+  "score": 1,
+  "quote": "They move slowly, are docile, emit little or no odor, and do not bite."
+ },
+ {
+  "id": "powderblueisopod",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://soil.evs.buffalo.edu/index.php/Porcellionides_pruinosus",
+  "result": "label",
+  "score": 1,
+  "quote": "As an isopod and as a detritovore, P. pruinosus is an important decomposer"
+ },
+ {
+  "id": "indianstick",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://www.dublinzoo.ie/?p=49214",
+  "result": "label",
+  "score": 1,
+  "quote": "The Indian green stick insect is an herbivore, feeding mainly on leaves."
+ },
+ {
+  "id": "purplepincher",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://thecephalopodpage.org/MarineInvertebrateZoology/Coenobitaclypeatus.html",
+  "result": "exact",
+  "score": 1,
+  "quote": "they can become aggressive when it comes to shell selection"
+ },
+ {
+  "id": "cpo",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://www.tfhmagazine.com/articles/freshwater/the-orange-dwarf-crayfish-full-article",
+  "result": "exact",
+  "score": 1,
+  "quote": "Compared to many other crayfish, C. patzcuarensis is quite a peaceful species."
+ },
+ {
+  "id": "rswcrayfish",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.iucngisd.org/gisd/species.php?sc=608",
+  "result": "exact",
+  "score": 1,
+  "quote": "predation on and competition with a variety of aquatic species"
+ },
+ {
+  "id": "rswcrayfish",
+  "field": "temper",
+  "verdict": "agrees",
+  "url": "https://www.iucngisd.org/gisd/species.php?sc=608",
+  "result": "compact",
+  "score": 1,
+  "quote": "aggressive competition with native crayfish."
+ },
+ {
+  "id": "redclaw",
+  "field": "prey",
+  "verdict": "behaviour-only",
+  "url": "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Redclaw.pdf",
+  "result": "miss",
+  "score": 0,
+  "quote": "it is out-competing and predating on native shrimps."
+ },
+ {
+  "id": "redclaw",
+  "field": "temper",
+  "verdict": "disagrees",
+  "url": "https://srac.msstate.edu/pdfs/Fact%20Sheets/244%20Australian%20Red%20Claw%20Crayfish.pdf",
+  "result": "miss",
+  "score": 0,
+  "quote": "Under these conditions nonaggressiveness is a critical adaptation to survival and repopulation."
+ },
+ {
+  "id": "asellus",
+  "field": "temper",
+  "verdict": "not-stated",
+  "url": "https://agris.fao.org/search/es/records/676434e2fccf879925c0e79d",
+  "result": "label",
+  "score": 1,
+  "quote": "In surface waters, Asellidae feed mainly on decaying leaves that are abundantly present."
+ }
+]
