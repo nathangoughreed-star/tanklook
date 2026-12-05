@@ -879,10 +879,10 @@
     },
     "R305": {
       "next": "claude",
-      "action": "RM1: B-10 regression matrix",
+      "action": "RM1 queued (ready/rm1-matrix-1aa99a-5405d4514): 44 fixtures, 18 decided baseline!=intended gaps; ChatGPT writeup after it lands",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T20:17:43Z"
+      "verified": "2026-12-05T20:32:24Z"
     },
     "R307": {
       "next": "claude",
