@@ -883,6 +883,13 @@
       "state": "executing",
       "stage": "implementing",
       "verified": "2026-12-05T20:17:43Z"
+    },
+    "R307": {
+      "next": "claude",
+      "action": "RF1: B-21 source compat flags (no UI/rule change)",
+      "state": "executing",
+      "stage": "implementing",
+      "verified": "2026-12-05T20:19:11Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
