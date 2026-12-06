@@ -1099,9 +1099,8 @@
      "sizeStatement": "Reef Builders: 'Bite-size fish may be taken, especially when the eel starts to gain some size.'"
     },
     "temper": {
-     "ours": 1,
-     "verdict": "disagrees",
-     "suggest": 0,
+     "ours": 0,
+     "verdict": "agrees",
      "sources": [
       {
        "url": "https://www.tfhmagazine.com/articles/saltwater/echidna-nebulosa",
@@ -1110,7 +1109,9 @@
        "quote": "attractive, peaceful, and smaller than most other morays offered in the trade."
       }
      ],
-     "note": "TFH (tier 2): peaceful; predation is the separate prey flag | agent: App has temper 1; TFH says peaceful (0). Predation on small fish/crustaceans is covered by prey flag. No byline shown."
+     "note": "TFH (tier 2): peaceful; predation is the separate prey flag | agent: App has temper 1; TFH says peaceful (0). Predation on small fish/crustaceans is covered by prey flag. No byline shown.",
+     "was": 1,
+     "decision": "Nathan 2026-12-05 (R310): changed from 1 to 0, the source's value"
     }
    }
   },
@@ -1294,18 +1295,19 @@
    "sci": "Ecsenius bicolor",
    "fields": {
     "temper": {
-     "ours": 2,
-     "verdict": "disagrees",
-     "suggest": 0,
+     "ours": 0,
+     "verdict": "agrees",
      "sources": [
       {
-       "url": "https://tfhmagazine.com/saltwater-reef/columns/combtooth-blennies-bewitching-bottom-dwellers.htm",
-       "site": "TFH Magazine (Jeff Kurtz)",
+       "url": "https://reefbuilders.com/2014/12/26/ecsenius-bicolor-a-beginner-friendly-blenny-with-real-character",
+       "site": "Reef Builders",
        "tier": 2,
-       "quote": "E. bicolor is usually well behaved in the mini-reef"
+       "quote": "The bicolor blenny is relatively peaceful, though it may squabble with perceived resource competitors, such as other blennies or species that are very similar in appearance or habits."
       }
      ],
-     "note": "TFH (tier 2): usually well behaved in the mini-reef | agent: App has temper 2 (aggressive); page says well behaved (0). Reef Builders (Kurtz 2014) also says fairly calm but avoid conspecifics. A WebSearch summary (not a fetched page) cited TFH 'extremely territorial'; not verified."
+     "note": "Reef Builders (tier 2): relatively peaceful, squabbles only with similar fish = 0; TFH (Kurtz): usually well behaved in the mini-reef; TFH also: territoriality can be an issue with combtooth blennies in general | agent: App has temper 2 (aggressive); page says well behaved (0). Reef Builders (Kurtz 2014) also says fairly calm but avoid conspecifics. A WebSearch summary (not a fetched page) cited T",
+     "was": 2,
+     "decision": "Nathan 2026-12-05 (R310): changed from 2 to 0, the source's value"
     }
    }
   },
@@ -1344,9 +1346,8 @@
    "sci": "Naso elegans",
    "fields": {
     "temper": {
-     "ours": 1,
-     "verdict": "disagrees",
-     "suggest": 0,
+     "ours": 0,
+     "verdict": "agrees",
      "sources": [
       {
        "url": "https://www.tfhmagazine.com/articles/saltwater/the-naso-tang-full-article",
@@ -1355,7 +1356,9 @@
        "quote": "N. lituratus is an excellent ambassador for what may well be the most peaceful genus of surgeonfish."
       }
      ],
-     "note": "TFH (tier 2), genus-level: the most peaceful genus of surgeonfish; N. elegans like N. lituratus | agent: App has temper 1; page calls genus most peaceful (0) and says N. elegans is almost identical in habits to N. lituratus. Genus-level, not species-specific."
+     "note": "TFH (tier 2), genus-level: the most peaceful genus of surgeonfish; N. elegans like N. lituratus | agent: App has temper 1; page calls genus most peaceful (0) and says N. elegans is almost identical in habits to N. lituratus. Genus-level, not species-specific.",
+     "was": 1,
+     "decision": "Nathan 2026-12-05 (R310): changed from 1 to 0, the source's value"
     }
    }
   },
@@ -1399,9 +1402,8 @@
    "sci": "Chrysiptera parasema",
    "fields": {
     "temper": {
-     "ours": 1,
-     "verdict": "disagrees",
-     "suggest": 0,
+     "ours": 0,
+     "verdict": "agrees",
      "sources": [
       {
        "url": "https://www.tfhmagazine.com/articles/saltwater/damsels-in-my-aquarium",
@@ -1410,7 +1412,9 @@
        "quote": "this is one of the more peaceful species in this genus"
       }
      ],
-     "note": "TFH (tier 2): one of the more peaceful species in the genus (relative statement) | agent: App has temper 1; page says relatively peaceful for Chrysiptera (leans 0), lives in small groups. Relative statement."
+     "note": "TFH (tier 2): one of the more peaceful species in the genus (relative statement) | agent: App has temper 1; page says relatively peaceful for Chrysiptera (leans 0), lives in small groups. Relative statement.",
+     "was": 1,
+     "decision": "Nathan 2026-12-05 (R310): changed from 1 to 0, the source's value"
     }
    }
   },
@@ -1418,9 +1422,8 @@
    "sci": "Ecsenius stigmatura",
    "fields": {
     "temper": {
-     "ours": 0,
-     "verdict": "disagrees",
-     "suggest": 1,
+     "ours": 1,
+     "verdict": "agrees",
      "sources": [
       {
        "url": "https://www.practicalfishkeeping.co.uk/features/characterful-blennies-for-your-reef-tank/",
@@ -1429,7 +1432,9 @@
        "quote": "Territorial towards other similar fish including conspecifics."
       }
      ],
-     "note": "Practical Fishkeeping (tier 2): territorial toward similar fish; page calls E. stigmatura \"goldstreak blenny\" (name match unverified) | agent: App has temper 0; page says territorial toward similar fish (rubric 1). Page labels E. stigmatura as 'goldstreak blenny' (per fetch output, not independently verified). No byline."
+     "note": "Practical Fishkeeping (tier 2): territorial toward similar fish; page calls E. stigmatura \"goldstreak blenny\" (name match unverified) | agent: App has temper 0; page says territorial toward similar fish (rubric 1). Page labels E. stigmatura as 'goldstreak blenny' (per fetch output, not independently verified). No byline.",
+     "was": 0,
+     "decision": "Nathan 2026-12-05 (R310): changed from 0 to 1, the source's value; name confirmed: the page lists Scientific name Ecsenius stigmatura and says \"Tailspot blennies display a dark round mark on the caudal peduncle\""
     }
    }
   },
@@ -1635,9 +1640,8 @@
      "note": "agent: Food list includes fishes, arthropods, worms, amphibians and conspecifics; no prey size."
     },
     "temper": {
-     "ours": 0,
-     "verdict": "disagrees",
-     "suggest": 1,
+     "ours": 2,
+     "verdict": "agrees",
      "sources": [
       {
        "url": "https://www.aquariumsource.com/axolotl/",
@@ -1646,7 +1650,9 @@
        "quote": "Axolotls can actually get quite aggressive with fish and other animals in the tank."
       }
      ],
-     "note": "Aquarium Source (tier 2): quite aggressive with tankmates; TFH: tankmates get nipped or eaten; ADW: predatory and cannibalistic | agent: Supports predatory/cannibalistic behaviour toward cohabitants but page never describes aggression as such; temper=2 rests on predation."
+     "note": "Aquarium Source (tier 2): quite aggressive with tankmates; TFH: tankmates get nipped or eaten; ADW: predatory and cannibalistic | agent: Supports predatory/cannibalistic behaviour toward cohabitants but page never describes aggression as such; temper=2 rests on predation.",
+     "was": 0,
+     "decision": "Nathan 2026-12-05 (R310): changed from 0 to 2, the source's value; page: \"quite aggressive with fish and other animals in the tank\" = 2 on our scale (aggressive toward most tankmates)"
     }
    }
   },
@@ -1673,9 +1679,8 @@
    "sci": "Sahyadria denisonii",
    "fields": {
     "temper": {
-     "ours": 1,
-     "verdict": "disagrees",
-     "suggest": 0,
+     "ours": 0,
+     "verdict": "agrees",
      "sources": [
       {
        "url": "https://www.seriouslyfish.com/species/sahyadria-denisonii/",
@@ -1684,7 +1689,9 @@
        "quote": "Generally peaceful making it an ideal resident of the well-researched community aquarium."
       }
      ],
-     "note": "Seriously Fish: generally peaceful, ideal community resident; the look-alike D. chalakkudiensis is the belligerent one | agent: App has temper 1 (territorial/pushy); page says generally peaceful (0). Page notes look-alike D. chalakkudiensis 'is known to be more belligerent'."
+     "note": "Seriously Fish: generally peaceful, ideal community resident; the look-alike D. chalakkudiensis is the belligerent one | agent: App has temper 1 (territorial/pushy); page says generally peaceful (0). Page notes look-alike D. chalakkudiensis 'is known to be more belligerent'.",
+     "was": 1,
+     "decision": "Nathan 2026-12-05 (R310): changed from 1 to 0, the source's value"
     }
    }
   },
@@ -1896,18 +1903,19 @@
      "sizeStatement": "ADW gives no prey size; adults tear prey apart with pincers."
     },
     "temper": {
-     "ours": 1,
-     "verdict": "disagrees",
-     "suggest": 0,
+     "ours": 0,
+     "verdict": "agrees",
      "sources": [
       {
        "url": "https://animaldiversity.org/accounts/Pandinus_imperator/",
-       "site": "Animal Diversity Web, Univ. of Michigan",
+       "site": "Animal Diversity Web",
        "tier": 1,
-       "quote": "Emperor scorpions are social animals and have been observed living in colonies of up to 15 individuals."
+       "quote": "Despite their fierce appearance, emperor scorpions are rather timid by nature (which makes them popular as pets)."
       }
      ],
-     "note": "ADW: social, colonies of up to 15; cannibalism rare (also questions solo) | agent: App temper 1 + solo; ADW says social/communal and 'Cannibalism has been observed in this species, but it is rare.' Does not support territorial/solitary."
+     "note": "ADW: timid by nature; social, colonies of up to 15; cannibalism rare (also questions solo) | agent: App temper 1 + solo; ADW says social/communal and 'Cannibalism has been observed in this species, but it is rare.' Does not support territorial/solitary.",
+     "was": 1,
+     "decision": "Nathan 2026-12-05 (R310): changed from 1 to 0, the source's value"
     }
    }
   },
@@ -2059,9 +2067,8 @@
      "note": "FWS: omnivorous-polytrophic only | agent: Cites Papavlasopoulou et al. 2014; says omnivore only, nothing on eating fish/shrimp tankmates."
     },
     "temper": {
-     "ours": 1,
-     "verdict": "disagrees",
-     "suggest": 0,
+     "ours": 0,
+     "verdict": "agrees",
      "sources": [
       {
        "url": "https://www.tfhmagazine.com/articles/freshwater/the-orange-dwarf-crayfish-full-article",
@@ -2070,7 +2077,9 @@
        "quote": "Compared to many other crayfish, C. patzcuarensis is quite a peaceful species."
       }
      ],
-     "note": "TFH (tier 2): quite a peaceful species; Aquarium Source: dwarf crayfish generally very peaceful | agent: FWS summary has no behaviour/aggression text; only hobby guides (conflicting) found."
+     "note": "TFH (tier 2): quite a peaceful species; Aquarium Source: dwarf crayfish generally very peaceful | agent: FWS summary has no behaviour/aggression text; only hobby guides (conflicting) found.",
+     "was": 1,
+     "decision": "Nathan 2026-12-05 (R310): changed from 1 to 0, the source's value"
     }
    }
   },
@@ -2141,9 +2150,8 @@
      "sizeStatement": "none given"
     },
     "temper": {
-     "ours": 2,
-     "verdict": "disagrees",
-     "suggest": 1,
+     "ours": 1,
+     "verdict": "agrees",
      "sources": [
       {
        "url": "https://srac.msstate.edu/pdfs/Fact%20Sheets/244%20Australian%20Red%20Claw%20Crayfish.pdf",
@@ -2152,7 +2160,9 @@
        "quote": "Under these conditions nonaggressiveness is a critical adaptation to survival and repopulation."
       }
      ],
-     "note": "SRAC (Mississippi State): relatively gregarious, nonaggressiveness a critical adaptation; juveniles more aggressive; USGS NAS (403) reportedly says aggressive: mixed | agent: App temper 2 (aggressive, solo); SRAC says red claw are 'relatively gregarious and tolerate crowded conditions', adults show limited cannibalism; only juveniles 'more aggressive'. NSW DPI/NT fishnote reportedly say similar; U"
+     "note": "SRAC (Mississippi State): relatively gregarious, nonaggressiveness a critical adaptation; juveniles more aggressive; USGS NAS (403) reportedly says aggressive: mixed | agent: App temper 2 (aggressive, solo); SRAC says red claw are 'relatively gregarious and tolerate crowded conditions', adults show limited cannibalism; only juveniles 'more aggressive'. NSW DPI/NT fishnote reportedly say similar; U",
+     "was": 2,
+     "decision": "Nathan 2026-12-05 (R310): changed from 2 to 1, the source's value; about 1: gregarious, adults non-aggressive, juveniles more aggressive (SRAC PDF; the quote checker cannot read PDFs, so not cited)"
     }
    }
   },

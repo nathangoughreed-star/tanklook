@@ -25,7 +25,7 @@ import { isFloat } from '../art/plants';
 import { LIBRARY } from '../scene/items';
 import { rangeLine, sharedRange } from '../scene/temprange';
 import { coverAdvice, crowdWarnings } from '../scene/territory';
-import { isJudgment } from '../data/ruleStatus';
+import { isJudgment, ruleStatusOf, JUDGMENT } from '../data/ruleStatus';
 import { lifeSupportOf, notChosenLine, type Missing, type SupportKind } from '../scene/lifeSupport';
 import type { TankSetup, Units } from '../scene/types';
 import { notesOf } from './stockPlanLogic';
@@ -80,6 +80,16 @@ export function pairBasis(t: string, s: string, o: string): CatItem['basis'] | u
   if (/^water hardness|^prefers GH/.test(t)) return { ids: both, fields: ['gh', 'ghOk'] };
   return undefined;
 }
+/** R311 (Nathan 2026-12-05): a predation line whose "it eats tankmates" fact is sourced (ruleStatus preyFlag) and whose only judgment is the
+ *  size cut-off (prey.mm, an estimate) says so, instead of "our judgment: no source on file". Still red and still `keptRed`. */
+export function preyEstimateTag(b: NonNullable<CatItem['basis']>): string | undefined {
+  if (b.fields.length !== 1 || b.fields[0] !== 'prey') return undefined;
+  const flag = ruleStatusOf(b.ids, ['preyFlag']);
+  if (!flag || JUDGMENT.has(flag)) return undefined;
+  // 'fish' only for a fish predator that takes fish (no category limit, or a fish category); crayfish, axolotl, herps, spiders: 'animals'
+  const fish = b.ids.every(id => { const cats = CARE[id]?.prey?.cats; return !!getSpecies(id)?.cat.endsWith('-fish') && (!cats || cats.some(c => c.endsWith('-fish'))); });
+  return ` (eats smaller ${fish ? 'fish' : 'animals'} (sourced); size cut-off is our estimate)`;
+}
 const levelOf = (items: CatItem[]): CatLevel => items.some(i => i.level === 'problem') ? 'problem' : items.some(i => i.level === 'caution') ? 'caution' : items.some(i => i.level === 'unknown') ? 'unknown' : 'ok';
 export const worstOf = (ls: CatLevel[]): CatLevel => ls.reduce((a, b) => RANK[b] > RANK[a] ? b : a, 'ok' as CatLevel);
 
@@ -121,7 +131,7 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
     // softened for lack of a source. Those stay red and carry an "our judgment" tag (coordinator 2026-11-26; Nathan decides each, see research/hv-pair-severity.md).
     const judg = !!basis && isJudgment(basis.ids, basis.fields), keep = judg && level === 'problem' && basis!.fields.some(f => KEEP_RED.includes(f));
     const lv: CatItem['level'] = level === 'problem' && judg && !keep ? 'caution' : level;
-    if (keep) text += ' (our judgment: no source on file)';
+    if (keep) text += preyEstimateTag(basis!) ?? ' (our judgment: no source on file)';
     by[c].push({ level: lv, text, ...(also ? { also } : {}), ...(pct !== undefined ? { pct } : {}), ...(go ? { go } : {}), ...(support ? { support } : {}), ...(basis ? { basis } : {}), ...(judg ? { judgment: true as const } : {}), ...(keep ? { keptRed: true as const } : {}), ...(lv !== level ? { capped: true as const } : {}) });
   };
   const count = new Map<string, number>(), fem = new Map<string, number>();

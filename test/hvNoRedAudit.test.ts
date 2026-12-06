@@ -31,6 +31,8 @@ function build(): Record<string, Record<string, string>> {
     if (v.target === 'CARE' && !FIELDS.includes(field)) continue;
     if (v.target === 'TANKMIN' && rest[0] !== 'red') continue;
     ((out[id] ??= {})[field] ??= []).push(v.status ?? 'unsourced');
+    // R311: the predation flag apart from its size cut-off (provenance Rule.flag; without one the flag is as weak as the cut-off)
+    if (v.target === 'CARE' && field === 'prey' && rest[1] === 'mm') (out[id].preyFlag ??= []).push(v.rule?.flag ?? v.status ?? 'unsourced');
   }
   return Object.fromEntries(Object.entries(out).map(([id, f]) => [id, Object.fromEntries(Object.entries(f).map(([k, xs]) => [k, weakest(xs)]))]));
 }

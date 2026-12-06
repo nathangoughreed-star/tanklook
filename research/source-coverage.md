@@ -11,9 +11,9 @@ when it carries the url of the listing it was read from and does not mark the fi
 
 | | values | cited | fitted | derived | researched | claimed | assumption | unsourced | strong |
 |---|---|---|---|---|---|---|---|---|---|
-| **all data** | 11058 | 5945 (54 %) | 115 (1 %) | 352 (3 %) | 1338 (12 %) | 1099 (10 %) | 1726 (16 %) | 483 (4 %) | 58 % |
-| Animal care: min tank, temperament, temperature, pH / GH, group, predation (data/care.ts) | 2703 | 433 |  | 80 | 799 | 774 | 616 | 1 | 19 % |
-| Tank minimum red / green lines, heights, depth notes, advisory gallons (tankmin.json, lane MM) | 523 | 265 |  | 134 | 118 |  | 6 |  | 76 % |
+| **all data** | 11085 | 5949 (54 %) | 115 (1 %) | 374 (3 %) | 1349 (12 %) | 1099 (10 %) | 1717 (15 %) | 482 (4 %) | 58 % |
+| Animal care: min tank, temperament, temperature, pH / GH, group, predation (data/care.ts) | 2703 | 442 |  | 80 | 800 | 774 | 607 |  | 19 % |
+| Tank minimum red / green lines, heights, depth notes, advisory gallons (tankmin.json, lane MM) | 550 | 260 |  | 156 | 128 |  | 6 |  | 76 % |
 | Adult length per species (species.json tl) | 196 | 67 |  | 90 | 17 |  | 22 |  | 80 % |
 | Marine pH band (data/waterchem.ts) | 2 | 2 |  |  |  |  |  |  | 100 % |
 | Reptile / amphibian floor area, height, groups, growth (data/herpstock.ts) | 224 |  |  |  | 224 |  |  |  | 0 % |
@@ -43,9 +43,9 @@ when a page is cited beside it, and `says` in src/data/provenance.ts keeps the p
 
 | | measured | source-stated | TankLook interpretation | derived calculation | conservative default | unsourced |
 |---|---|---|---|---|---|---|
-| **all data** | 10 (0 %) | 5981 (54 %) | 4049 (37 %) | 467 (4 %) | 68 (1 %) | 483 (4 %) |
-| Animal care: min tank, temperament, temperature, pH / GH, group, predation (data/care.ts) |  | 465 | 2091 | 80 | 66 | 1 |
-| Tank minimum red / green lines, heights, depth notes, advisory gallons (tankmin.json, lane MM) |  | 265 | 124 | 134 |  |  |
+| **all data** | 10 (0 %) | 5986 (54 %) | 4050 (37 %) | 489 (4 %) | 68 (1 %) | 482 (4 %) |
+| Animal care: min tank, temperament, temperature, pH / GH, group, predation (data/care.ts) |  | 475 | 2082 | 80 | 66 |  |
+| Tank minimum red / green lines, heights, depth notes, advisory gallons (tankmin.json, lane MM) |  | 260 | 134 | 156 |  |  |
 | Adult length per species (species.json tl) |  | 84 | 22 | 90 |  |  |
 | Marine pH band (data/waterchem.ts) |  |  |  |  | 2 |  |
 | Reptile / amphibian floor area, height, groups, growth (data/herpstock.ts) |  |  | 224 |  |  |  |
@@ -67,14 +67,13 @@ when a page is cited beside it, and `says` in src/data/provenance.ts keeps the p
 | Deals (deals.json) |  | 185 |  |  |  | 8 |
 | Gear deals (gear-deals.json) |  | 206 |  |  |  |  |
 
-Engine constants (top-level numbers in 30 engine files): 123 documented in FORMULAS, 0 unsourced.
+Engine constants (top-level numbers in 30 engine files): 124 documented in FORMULAS, 0 unsourced.
 Numbers written inline in those files' functions (not counted above, a by-hand review list): 400.
 
 ## Work list 1: unsourced values (most user-facing first)
 
 | field | values |
 |---|---|
-| `CARE *.temper` | 1 |
 | `TECH gear.*.monthly.{lo,mode,hi}` | 18 |
 | `TECH gear.*.ref` | 17 |
 | `TECH rows.*.options.*.risk` | 16 |
@@ -216,15 +215,15 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 | `CARE *.group` | 5 |
 | `CARE *.territory.per` | 5 |
 | `CARE *.care` | 4 |
-| `CARE *.temper` | 3 |
+| `CARE *.temper` | 4 |
 | `CARE *.minAreaCm2` | 1 |
 | `CARE *.harmBelow` | 1 |
-| `TANKMIN *.vol.gal` | 55 |
-| `TANKMIN *.red.L` | 13 |
+| `TANKMIN *.vol.gal` | 67 |
 | `TANKMIN *.hRed.H` | 12 |
-| `TANKMIN *.red.W` | 10 |
-| `TANKMIN *.green.L` | 9 |
-| `TANKMIN *.green.W` | 6 |
+| `TANKMIN *.green.L` | 11 |
+| `TANKMIN *.red.L` | 10 |
+| `TANKMIN *.green.W` | 8 |
+| `TANKMIN *.red.W` | 7 |
 | `TANKMIN *.hGreen.H` | 3 |
 | `TANKMIN *.groupVol.*.gal` | 2 |
 | `TANKMIN *.groupVol.*.L` | 2 |
@@ -319,6 +318,8 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 | src/scene/plantfit.ts | FIT_PAR | assumption | TankLook interpretation |  | one representative PAR inside each light level |
 | src/scene/growtime.ts | GROW_RATE | assumption | TankLook interpretation |  | growth multipliers by feeding and plant speed (CO2 helps stems most); not measured |
 | src/scene/animalfit.ts | MIN_SLACK_PCT | assumption | TankLook interpretation |  | a species' smallest tank allows 10 % slack: a 5 gal (19 L) takes a 20 L species |
+| src/scene/turnclear.ts | WIDTH_FLOOR_K | assumption | TankLook interpretation |  | R309 (Nathan 2026-12-05, 'Approve all three'): a fish that must turn round wants a tank at least one adult length front to back (with the usual 10 % slack); the 1.0x is our rule from the B15 evidence (research/sprint-2026-12-04/B15-tank-minimum-repro.md), no page states a factor for every fish |
+| src/scene/tankMin.ts | VOL_CAUTION | assumption | TankLook interpretation |  | R309 (Nathan 2026-12-05): a tank under two thirds of the sourced gallon figure gets a Caution, never a fail (Decision 2); the 0.67 cut is our choice from the B15 measurement, no page states one |
 | src/scene/tankMin.ts | LARGE_BODY_MM | assumption | TankLook interpretation |  | Decision 3 holds large-bodied swimmers to length + width; which fish count as large-bodied (adult 15 cm / 6 in and over) is our cut, no page states one |
 | src/scene/tech.ts | AIR_VALVE_DEFAULT | assumption | conservative default |  | commit 73f971ae (Nathan 2026-11-27): the air pump valve setting until the owner moves it, 0 shut to 1 wide open; our default, a mostly open valve |
 | src/scene/tech.ts | SUMP_FILL | assumption | conservative default |  | lane SU: a sump runs about half full, the rest is room for the water that drains down from the display when the return pump stops; our estimate, no page opened states a share |
