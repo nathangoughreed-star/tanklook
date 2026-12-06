@@ -1,15 +1,15 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-05T19:32:08.934Z by `node scripts/status.mjs`. Source revision: origin/main 0616339c (Build 4481). Live: build 4438 (b168856c, 2026-12-04), 43 commit(s) behind main.
+Generated 2026-12-06T01:08:53.633Z by `node scripts/status.mjs`. Source revision: origin/main 15a81a0d (Build 4600). Live: build 4586 (2b9fc41b, 2026-12-05), 14 commit(s) behind main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)
-- ready/ (waiting to land): 2
-  - ready/c33-coord-e8265904c @ e8265904c (2026-12-05): Merge remote-tracking branch 'origin/main' into c33-coord
-  - ready/state-R296-C33-11cd1073 @ 11cd10731 (2026-12-05): state: R296 action [C33]
-- failed/ not on main: 47 of 68 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
+- ready/ (waiting to land): 1
+  - ready/tw1-tankmin-4e3d76-9cb934f74 @ 9cb934f74 (2026-12-05): R309 (TW1): ruleStatus regenerated; bamboo shark verdict test names 200 gal
+- failed/ not on main: 48 of 69 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
+  - failed/nostalgic-cohen-row-25029eb86 @ b4bf18f09 (2026-12-05): queue failed: nostalgic-cohen-row-25029eb86
+  - failed/rf1-rule-sources-da8a73-3176784e1 @ f4c1ee84b (2026-12-05): queue failed: rf1-rule-sources-da8a73-3176784e1
+  - failed/tw1-tankmin-4e3d76-97018d986 @ 66c8cb4cc (2026-12-05): queue failed: tw1-tankmin-4e3d76-97018d986
   - failed/ai1-assistant-b0d72971 @ 48870ea5c (2026-12-04): queue failed: ai1-assistant-b0d72971
-  - failed/state-R294-PF2-8835d986 @ 1ef9f974a (2026-12-04): queue failed: state-R294-PF2-8835d986
-  - failed/state-R299-AI1-e8647e21 @ cedfc81c0 (2026-12-04): queue failed: state-R299-AI1-e8647e21
   - failed/stoic-noyce-5ebfde-2ffec610 @ ff5f9ecd1 (2026-12-04): queue failed: stoic-noyce-5ebfde-2ffec610
   - failed/stoic-noyce-5ebfde-59acb1df @ 4087b08bc (2026-12-04): queue failed: stoic-noyce-5ebfde-59acb1df
   - failed/amazing-cray-df51a3-01b97648 @ 01b97648a (2026-12-03): V18 hybrid (fx absorb, still off by default): path-dependent in-scatter veil ad...
@@ -18,10 +18,9 @@ Git and the deployed version.json are authoritative. Only pushed branches and co
   - failed/amazing-cray-df51a3-6c19c76e @ d6ad15d22 (2026-12-03): queue failed: amazing-cray-df51a3-6c19c76e
   - failed/amazing-cray-df51a3-ad2ace65 @ ad2ace654 (2026-12-03): V18: depth absorption (hybrid) on by default; GPU within noise (+-0.5 ms, 60 al...
   - failed/amazing-nash-aeb5f1-323be1de @ 4b30415f8 (2026-12-03): queue failed: amazing-nash-aeb5f1-323be1de
-  - failed/infallible-moser-ecec2f-3b039d60 @ f4401dbd0 (2026-12-03): queue failed: infallible-moser-ecec2f-3b039d60
 
 ## Open requests (research/requests.md; stage computed from git + deploy)
-Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 108, verifying 4, implementing 1, proposed 1. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
+Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 116, verifying 4, implementing 1, proposed 2. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
 | ID | Ask | Lane | Stage | SHA / branch | Next step |
 |---|---|---|---|---|---|
 | R7  | Name for the Habitat check tile (alternatives: Animal wellbeing, Welf... | - | held | - | waits on Nathan; 2026-11-30 sweep: Nathan 2026-11-30: stays waiting |
@@ -38,6 +37,7 @@ Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 108, 
 | R274  | Turn the two existing fx flags ON by default: `relief` (rock and wood... | FD1 | held | - | measure GPU/CPU delta of both flags together with alternating frames; first-tank size; cl... |
 | R265  | Substrate designer lags while dragging (Nathan 12-02): "when trying t... | TV1 | verifying | 99206175 | Nathan: try the dish on live; dish vs tank colour matches at the same viewing distance (c... |
 | R250  | PARKED IDEA (Nathan 12-01: "lets just save this as an idea for future... | - | proposed | - | parked |
+| R304  | B-5 growth preview cannot leak into Save/Share/reload; undo marks as ... | - | proposed | - | SG3 starts after SG1 queues (both edit store.ts undo internals) |
 
 ## Decisions needing Nathan
 - W13: GS1: should 'auto' glass on existing tanks use the solver (rimless would draw thicker)? (recommendation: yes for custom tanks; commercial = real product thickness where known, else keep today's auto)
