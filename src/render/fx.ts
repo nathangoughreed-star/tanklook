@@ -28,7 +28,7 @@ export type FxKey = 'caustics' | 'depth' | 'contact' | 'ground' | 'tonemap' | 'v
 export interface Fx { caustics: boolean; depth: boolean; contact: boolean; ground: boolean; tonemap: 0 | 1 | 2; variety: boolean; waterline: boolean; embed: boolean; mix: boolean; sand: boolean; shadows: boolean; hue: boolean; mirror: boolean; relief: boolean; roomlight: boolean; roomcontact: boolean; roomtex: boolean; sheen: boolean; absorb: boolean }
 
 /** What ships (each switches on once Nathan has seen it and said yes; roomlight and roomcontact: Nathan 2026-11-29 ("Yes, both on", sheet research/visual/rr/rr12-sheet.png), lane RR; mirror: Nathan 2026-11-27, lane VF2-B; hue: Nathan 2026-11-27, lane VF2-A; variety on: Nathan 2026-11-11, lane VF-B; tonemap ACES and caustics (animated), depth and waterline: Nathan 2026-11-12, lane VF-A; contact and ground: Nathan 2026-11-12, lane VF-C; embed: Nathan 2026-11-12 blind test, lane VF-C2). */
-export const FX_DEFAULT: Readonly<Fx> = { caustics: true, depth: true, contact: true, ground: true, tonemap: 2, variety: true, waterline: true, embed: true, mix: false, sand: false, shadows: true, hue: true, mirror: true, relief: true, roomlight: true, roomcontact: true, roomtex: true, sheen: true, absorb: true };
+export const FX_DEFAULT: Readonly<Fx> = { caustics: true, depth: true, contact: true, ground: true, tonemap: 2, variety: true, waterline: true, embed: true, mix: false, sand: false, shadows: true, hue: true, mirror: true, relief: true, roomlight: true, roomcontact: true, roomtex: true, sheen: true, absorb: false };   // absorb: the V18 experiment, off until Nathan says yes (FM1/B-30, 2026-12-06: it was flipped on by 559173402 with no decision on record)
 
 const TONE: Record<string, 0 | 1 | 2> = { none: 0, off: 0, agx: 1, aces: 2 };
 
@@ -37,8 +37,9 @@ export function parseFx(q: string | null | undefined, base: Fx = { ...FX_DEFAULT
   const fx = { ...base };
   if (!q) return fx;
   for (const raw of q.split(',').map(s => s.trim().toLowerCase()).filter(Boolean)) {
-    if (raw === 'none') { Object.assign(fx, { absorb: false, caustics: false, depth: false, contact: false, ground: false, tonemap: 0, variety: false, waterline: false, embed: true, mix: false, sand: false, shadows: false, hue: false, mirror: false, relief: false, roomlight: false, roomcontact: false, roomtex: false, sheen: false }); continue; }
-    if (raw === 'all') { Object.assign(fx, { caustics: true, depth: true, contact: true, ground: true, tonemap: fx.tonemap || 1, variety: true, waterline: true, embed: true, mix: true, sand: true, shadows: true, hue: true, mirror: true, relief: true, roomlight: true, roomcontact: true, roomtex: true, sheen: true }); continue; }
+    // B-30: `none` and `all` cover EVERY flag by walking FX_DEFAULT's keys (they were hand-listed: `none` left embed on, `all` left absorb as it was), so no later flag can be missed
+    if (raw === 'none') { for (const k of Object.keys(FX_DEFAULT)) (fx as unknown as Record<string, boolean | number>)[k] = typeof FX_DEFAULT[k as FxKey] === 'number' ? 0 : false; continue; }
+    if (raw === 'all') { const tone = fx.tonemap || 1; for (const k of Object.keys(FX_DEFAULT)) (fx as unknown as Record<string, boolean | number>)[k] = typeof FX_DEFAULT[k as FxKey] === 'number' ? tone : true; continue; }
     const off = raw.startsWith('-'), [k, v] = raw.replace(/^[-+]/, '').split(/[:=]/);
     if (k === 'tonemap') fx.tonemap = off ? 0 : v != null ? TONE[v] ?? 1 : 1;
     else if (k === 'agx' || k === 'aces') fx.tonemap = off ? 0 : TONE[k];
@@ -63,7 +64,7 @@ export const FXU = {
   uFxRelief: { value: FX.relief ? 1 : 0 },
   /** Shine on room surfaces and the front pane (plan RR4, render/sheen.ts). */
   uFxSheen: { value: FX.sheen ? 1 : 0 },
-  /** V18 (lane VW, fx absorb; default on after the hybrid screening, GPU within noise): per-channel absorption exp(-sigma * path) replaces the VF6 depth shift and the flat water filter + veil. */
+  /** V18 experiment (lane VW, fx absorb; off by default, no approval on record): per-channel absorption exp(-sigma * path) replaces the VF6 depth shift and the flat water filter + veil. */
   uFxAbs: { value: FX.absorb ? 1 : 0 },
   /** Caustic clock, seconds (render/viewer.ts advances it while caustics are on; `freezeFx` holds it for the A/B scripts). */
   uFxTime: { value: 0 },
