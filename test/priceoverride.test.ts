@@ -144,3 +144,17 @@ describe('B-16 undo, Save / reload and Share', () => {
     expect(parseScene(JSON.stringify(raw)).scene.tanks[0].priceOverrides).toBeUndefined();
   });
 });
+
+import { costView } from '../src/shell/logic/checks';
+describe('B-16 the Cost drawer lists every priced line', () => {
+  it('prices: the guess beside the figure, "your figure" only on the typed line, the list of the biggest lines marked', () => {
+    const S = scene('planted').tanks[0], plain = costView(D(S)), mine = costView(D({ ...S, priceOverrides: { filter: 99 } }));
+    expect(plain.prices.length).toBeGreaterThan(5);
+    expect(plain.prices.some(p => p.yours)).toBe(false);
+    const f = mine.prices.find(p => p.key === 'filter')!, g = plain.prices.find(p => p.key === 'filter')!;
+    expect(f).toMatchObject({ yours: true, usd: 99, guess: g.usd });
+    expect(f.label).not.toMatch(/your figure/); // the drawer adds its own mark
+    expect(mine.prices.filter(p => p.yours)).toHaveLength(1);
+    expect(mine.setup).not.toBe(plain.setup);
+  });
+});

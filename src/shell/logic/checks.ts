@@ -15,6 +15,7 @@ import { whyOf, type WhyData, type WhyKey } from './why';
 import { tileState, topBy, tankSizeLine, type Bar, type TileState, type TopRow } from '../../ui/logic/habitat';
 import { stockSummary, type StockSummary, type CatLevel } from '../../ui/stockSummary';
 import { demandOf, drivers, type Demand, type UserProfile } from '../../demand';
+import { setupOf } from '../../demand/engine';
 import { swapsFor, type Bar as DBar, type Delta, type Swap } from '../../demand/swaps';
 import { rhythmOf, rhythmNote } from '../../demand/rhythm';
 import { pinnedKit } from '../../demand/pinned';
@@ -109,6 +110,8 @@ export interface CostView {
   deal?: BundleLine; gearSales?: { n: number; first?: GearSale };
   /** PP1 (R232): what the plants cost to buy at planting (they multiply), beside the grown-in price in the total, with the user's own count per kind */
   planting?: { line: string; rows: { variant: string; label: string; buy: number; grown: number; own: boolean }[] };
+  /** PR1 (R315, B-16): every priced line with the person's own figure when they typed one (`yours`); `usd` is what the total uses, `guess` our estimate. Blank input puts the guess back (App's onPrice). */
+  prices: { key: string; label: string; usd: number; guess: number; yours: boolean }[];
   setup: string; monthly: string; minutes: string;
   /** 0-10, the old panel's "Relative difficulty" */
   risk: number; riskWord: string;
@@ -160,6 +163,7 @@ export function costView(D: Demand, k = 8, ctx?: { S: TankSetup; P: UserProfile 
     ...(ctx && notChosenLine(lifeSupportOf(ctx.S)) ? { notChosen: notChosenLine(lifeSupportOf(ctx.S)) } : {}),
     ...(ctx && basicsOf(ctx.S, ctx.P).length ? (b => ({ incomplete: incompleteLine(b), basics: b }))(basicsOf(ctx.S, ctx.P)) : {}),
     ...(deal ? { deal } : {}), ...(gs?.n ? { gearSales: gs } : {}), ...(D.atPlanting ? { planting: plantingView(D.atPlanting) } : {}),
+    prices: D.items.filter(i => i.setup && (i.yours || setupOf(i) >= 0.5)).map(i => ({ key: i.key, label: (i.label.replace(/ \(your figure\)$/, '').replace('; your figure)', ')')) + (i.n && i.n > 1 ? ` × ${i.n}` : ''), usd: Math.round(setupOf(i)), guess: Math.round(i.guessUsd ?? setupOf(i)), yours: !!i.yours })),
     setup: usd(t.setupUsd), monthly: `${usd(t.upkeepUsdMo)}/mo`, minutes: `${fmtMin(t.minPerWeek)}/wk`,
     risk: Math.round(t.risk * 10) / 10, riskWord: ctx && lifeSupportOf(ctx.S).length ? `Incomplete: ${lifeSupportOf(ctx.S).map(m => m.label.replace(/^a /, '')).join(' and ')} not chosen` : riskWord(t.risk), // HV: a tank missing life support is never "Easy"
     rows: D.items.filter(i => (i.setup?.mode ?? 0) >= 0.5).sort((a, b) => b.setup!.mode - a.setup!.mode).slice(0, k)
