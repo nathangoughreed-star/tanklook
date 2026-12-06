@@ -15,9 +15,9 @@ export class MNode {
   get tagName() { return this.nodeName; }
   get firstChild() { return this.childNodes[0] ?? null; }
   get lastChild() { return this.childNodes[this.childNodes.length - 1] ?? null; }
-  get nextSibling() { const p = this.parentNode; return p ? p.childNodes[p.childNodes.indexOf(this) + 1] ?? null : null; }
-  get previousSibling() { const p = this.parentNode; return p ? p.childNodes[p.childNodes.indexOf(this) - 1] ?? null : null; }
-  get previousElementSibling() { let n = this.previousSibling; while (n && n.nodeType !== 1) n = n.previousSibling; return n; }
+  get nextSibling(): MNode | null { const p = this.parentNode; return p ? p.childNodes[p.childNodes.indexOf(this) + 1] ?? null : null; }
+  get previousSibling(): MNode | null { const p = this.parentNode; return p ? p.childNodes[p.childNodes.indexOf(this) - 1] ?? null : null; }
+  get previousElementSibling(): MNode | null { let n: MNode | null = this.previousSibling; while (n && n.nodeType !== 1) n = n.previousSibling; return n; }
   get isConnected(): boolean { let n: MNode | null = this; while (n) { if (n === doc.documentElement) return true; n = n.parentNode; } return false; }
   get className() { return this.attrs.get('class') ?? ''; }
   set className(v: string) { this.attrs.set('class', v); }
