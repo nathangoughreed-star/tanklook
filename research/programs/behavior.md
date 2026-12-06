@@ -1,0 +1,58 @@
+# Program 1: species-specific animal behavior (R326, lane BV1)
+
+Charter: `PROGRAMS.md`. Owns `src/behavior/**`, per-species behavior data (`src/behavior/species.json`, ethograms in `research/behavior/`), `src/data/behaviorLive.json`. Does NOT own `swimSim.ts`, `tailSim.ts`, gait/roam/crawl movement (LO1, `locomotion.md`), rig and articulation (AX1), perf code (PX1). Opened 2026-12-06 (BV1).
+
+Everything here is behind `?bh` / `?scene=bh1` for review; a species reaches visitors only when its id is in `behaviorLive.json` (empty today, Nathan approves species one at a time). Numbers in `species.json` are judgement tuned on screen; the ethograms say outright that quantitative measurements do not exist (hence the research requests below).
+
+## DONE (with commits and where it is documented)
+| Item | Commits / record | Notes |
+|---|---|---|
+| BH1 design: 5 pilots, 3 layers (affordance map, mind, body), displays, settled by Nathan 11-28/11-30 | `research/behavior/bh1-first-slice.md`, `design-summary.md`, `patterns.md`, species digests | Out of scope by Nathan: tank events, day/night, breeding mechanics; colour-up deferred; leaf perch = slice 2 |
+| S1 affordance map, places overlay | eef066e6 (HANDOFF-archive "Behavior (R208)") | `?bh&places` |
+| S2-S5: movement clock, tail swimmer, rest poses, crawler (pleco), undulator (kuhli), mind (drives, personality, homes, startle, grouping, foraging), displays (dominance, courting), rank memory | stack landed 12-01 (combined entry 5c2b5391 and successors); `research/behavior/bh1/`, `s2/` strips | cory, gudgeon, krib, pleco, kuhli, plus slice 2 betta, angel, oto, Amano, nerite in `species.json` |
+| BH2 rule: authored clip ONLY for short stereotyped event moves (startle C-start, escape bury, Amano flip, nerite pull, display snaps, peck bite, perch land/take-off, mouth strike); everything continuous is the general model | HANDOFF-archive "BH2" section; `bh-clips-plan.md` | Clip player `src/behavior/clip.ts`; kuhli bury/unbury built |
+| R248 calm-tank activity budgets, R244 gaits, R255 speeds, R256 body flex | `activity-budgets.md`, `gait.md`, `speed.md` | |
+| BH3: clip system, clipping + substrate, crawlers touch their support (R261/R262 V05), V31 old-sim school flex | 91544e2a1, 4b4557f59, 366cb4652 | |
+| BH4/BH5: locomotion telemetry, danio curvature-pulse turn `?pulse` (flagged, off) | 0b81ccf58, 1a341a325, 86d13782a, 7240924e5; `loco-findings.md` | Now LO1's area (turn mechanics) |
+| R322 BHG1: per-species go-live gate `behaviorLive.json` (empty) + parity test | a296ca779, 41ccf29bd | `test/behaviorLiveGate.test.ts`; closes BACKLOG L4-R4 build part |
+| R322 B-35 school patch (old sim, default ON in browser, off-ramp `?shoal=0`), B-34 speed-coupled beat (`?beatspeed`, off) | 99ec2c6b6, c6c312e42, a81e61fd4 | B-34 belongs to LO1 now; B-35 metrics: sync 13.6 -> 3.4 % |
+
+## UNFINISHED (from BH2/BH3 handoffs, BACKLOG Tier 5, L4)
+Status of each is from the records above; not re-verified in the app except where a row says so.
+1. **No species is live.** The gate has never been used. L4-R4's acceptance still stands: per pilot, clip frames over 0.4 in under 0.2 % (measured 0.14-0.17 %), no single-step jump over 0.3 BL (kribensis still fails: 0.69 BL jump, 992 deg/s, untraced; `loco-findings.md`), Nathan's two-minute watch, and one recorded yes or no in `decisions.md`.
+2. **Leaf contact and grazing (BH-S2c)** never landed on main (betta/oto/kuhli leaf perch, visible grazing). VP2 12f3a951d only tuned the perch radius.
+3. **Pleco hover watchdog**: floating frames 0.87 % (target under 0.5 %), oto glass mouth gap 36 mm, wood 18 mm p95 (BH2 open item 1; V05 landed partly).
+4. **Reposition shuffle clip** for resting bottom fish; **kuhli** flat-head and dip/precaution (unconfirmed with Nathan); **angel fin double count** (tailSim glider fan x0.35 x0.75 plus species.json finAmp 0.75: decide); fin-state variation for pilots (angel/krib/gudgeon constants, V31 lane); mouth/gill wiring (MG3, AX1's now).
+5. **Tier 5 held items** (after B-34/B-35 metrics): L4-R3 glide shape + the 10 missing schoolers (`fishBehavior.ts` QUICK; overlaps LO1), L4-R5 height levels (`level` in species.json for ~25 schoolers, sourced), L4-R6 local-neighbor school prototype (node only), L4-R7 behavior shows the stocking verdict.
+6. **Slice-2 species** (betta, angel, oto, Amano, nerite) have data and clips but no gate decision.
+7. Never designed: colour-up (deferred by Nathan), any species outside the ten above (the old sim covers them).
+
+## Next objectives, priority order
+1. **Cory per-species preview and gate decision (this run, milestone 3).** Best researched (`pandacory.md`), passes the jump gate, no cave/territory dependencies. Adds a `?bhsp=<ids>` per-species review switch (default off) so one species can be judged in a normal user tank without turning on the other pilots; strip and decision recorded. Then the same for the other species as each is ready.
+2. **Kuhli gate readiness**: second-best candidate (undulator, escape-only bury, S/C rest curve); needs the flat-head question answered and RR-BV-2.
+3. **Leaf perch + grazing (S2c)** for betta, oto and kuhli draping; needs RR-BV-3 for the real rest-on-leaf and grazing patterns.
+4. **Crawler contact watchdog** (pleco/bristlenose floating under 0.5 %, oto gap) so the pleco can be put to Nathan.
+5. **Height levels (L4-R5) and schooler glide (L4-R3)**: data-only for levels (mine, after B-35 metrics); glide tuning agreed with LO1 first. Behavior shows the verdict (L4-R7) after those.
+6. Display parameters from research (RR-BV-4) and group-size boldness (RR-BV-5) into `mind.display` and the security drive.
+
+## Open decisions (Nathan)
+- Turn the cory on for everyone (`behaviorLive.json`)? Recorded as the R326 question after the milestone-3 strip.
+- Kribensis jump: fix first (LO1/tailSim territory) or ship without? Needs LO1 to trace the 0.69 BL step.
+- Kuhli: which flat-head behavior bothers him (asked 12-02, no answer on record).
+- Angel fin double count: which of the two stays.
+
+## Cross-lane notes
+- LO1: krib 0.69 BL single-step jump and 992 deg/s turn (tailSim/swimSim); B-34 beat; schooler glide (L4-R3).
+- AX1: mouth/gill wiring when the behavior needs a breathing/strike channel; fin collapse under perched fish.
+- PX1: cost of the mixed sim per behavior-enabled species against `performance.md` budgets once it exists.
+
+## Research requests (to ChatGPT; rules in `PROGRAMS.md`)
+| Request | Topic | Unblocks | Status |
+|---|---|---|---|
+| `requests/RR-BV-1.md` | Panda cory timing: bouts, pauses, sifting, air trips, group sync | cory budgets, `clock`, air interval, gate watch | open |
+| `requests/RR-BV-2.md` | Kuhli loach: shelter, burial, resting postures, knots, activity | kuhli gate, bury/rest tuning | open |
+| `requests/RR-BV-3.md` | Resting on and grazing leaves/surfaces: betta, otocinclus, small fish perch | S2c leaf perch + grazing | open |
+| `requests/RR-BV-4.md` | Territorial display timing: kribensis, peacock gudgeon, pleco | `mind.display` numbers | open |
+| `requests/RR-BV-5.md` | Group size, cover and boldness (the security drive) | drive tuning, L4-R7 | open |
+
+When an answer lands: copy into `research/bio/<topic>.md` with classes and citations, mark the request answered, link here.
