@@ -14,8 +14,8 @@ export const pulseOn = (): boolean => (typeof window !== 'undefined' && (window 
 /** R322 B-34 flagged: tail-beat rate follows speed in the live sim (scene/beatSpeed.ts). OFF by default; `?beatspeed` in the URL or `window.__beatSpeed = true` turns it on. */
 export const beatSpeedOn = (): boolean => typeof window !== 'undefined' && ((window as unknown as { __beatSpeed?: boolean }).__beatSpeed === true || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('beatspeed')));
 
-/** R322 B-35 flagged: reversible school patch (personal delays + school / shoal state) in the live sim (scene/shoalPatch.ts). OFF by default; `?shoal` in the URL or `window.__shoal = true` turns it on. */
-export const shoalOn = (): boolean => typeof window !== 'undefined' && ((window as unknown as { __shoal?: boolean }).__shoal === true || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('shoal')));
+/** R322 B-35: reversible school patch (personal delays + school / shoal state) in the live sim (scene/shoalPatch.ts). DEFAULT ON in the browser (Nathan 2026-12-06, via C35: 'D1 yes'; he checks it from the dogfood list); off-ramp: `?shoal=0` in the URL or `window.__shoal = false`. Off outside a browser (node tests, scripts), where the sim keeps its old behavior unless a test passes opts.shoal. */
+export const shoalOn = (): boolean => { if (typeof window === 'undefined') return false; const w = (window as unknown as { __shoal?: boolean }).__shoal; if (w !== undefined) return w; const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('shoal') : null; return !(q === '0' || q === 'false' || q === 'off'); };
 /** The flags the live swim sim reads (SwimOpts); undefined when all are off, so the default path is untouched. */
 export const liveSimFlags = (): { beatSpeed?: boolean; shoal?: boolean } | undefined => (beatSpeedOn() || shoalOn() ? { ...(beatSpeedOn() ? { beatSpeed: true } : {}), ...(shoalOn() ? { shoal: true } : {}) } : undefined);
 
