@@ -1,0 +1,34 @@
+[
+ {
+  "id": "planted-ctl",
+  "dist": "dist-px1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-uni",
+  "dist": "dist-px1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "bw-ctl",
+  "dist": "dist-px1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "bw-uni",
+  "dist": "dist-px1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ }
+]
