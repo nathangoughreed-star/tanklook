@@ -975,6 +975,14 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T03:07:41Z"
+    },
+    "R312": {
+      "next": "claude",
+      "action": "standing backlog objective; C35 assigns next unblocked item as lanes finish",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T03:09:28Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
