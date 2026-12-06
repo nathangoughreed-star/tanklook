@@ -1,0 +1,27 @@
+{
+ "label": "leaf",
+ "species": "kuhli",
+ "ids": [
+  [
+   7,
+   100
+  ],
+  [
+   8,
+   100
+  ],
+  [
+   9,
+   100
+  ]
+ ],
+ "fishInTank": 38,
+ "stepMsMean": 0.831216666671137,
+ "stepMsMedian": 0.6000000089406967,
+ "stepMsP95": 1.7000000029802322,
+ "restShare": 0.7491804189587153,
+ "speedBLmedian": 0.0060932045036455815,
+ "speedBLp95": 0.6110253934771276,
+ "speedBLmax": 4.473716606518954,
+ "simSeconds": 300
+}
