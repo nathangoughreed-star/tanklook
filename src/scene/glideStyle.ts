@@ -8,7 +8,7 @@
 import type { SwimmerSpec } from './swimTypes';
 type StyleSpec = NonNullable<SwimmerSpec['style']>;
 
-export const GLIDE_RATE = 0.65, GLIDE_TAU = 2.2, GLIDE_TAU_MAX = 0.8;
+export const glideTune = { rate: 0.5, tau: 5, tauMax: 2, gain: 1.6 };   // tests / sweeps may change these; the app never does
 let override: boolean | null = null;
 export const setGlide = (on: boolean | null) => { override = on; };
 export const glideOn = (): boolean => override ?? ((typeof window !== 'undefined' && (window as unknown as { __glide?: boolean }).__glide === true) || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('glide')));
@@ -19,7 +19,7 @@ export const GLIDE_ADD: Record<string, StyleSpec> = Object.fromEntries(
   ['rummynose', 'blackskirt', 'tigerbarb', 'bleedingheart', 'blackneon', 'silverdollar', 'denison', 'balashark', 'chromis']
     .map(k => [k, { rate: 1.1, tau: 0.45, turn: 14, mix: [0.45, 0.3, 0.25] } as StyleSpec]));
 
-export const glideShape = (s: StyleSpec): StyleSpec => ({ ...s, rate: +(s.rate * GLIDE_RATE).toFixed(3), tau: +Math.min(GLIDE_TAU_MAX, s.tau * GLIDE_TAU).toFixed(3) });
+export const glideShape = (s: StyleSpec): StyleSpec => ({ ...s, rate: +(s.rate * glideTune.rate).toFixed(3), tau: +Math.min(glideTune.tauMax, s.tau * glideTune.tau).toFixed(3) });
 /** The style the sim should use for a fish: unchanged when the flag is off. */
 export const styleWithGlide = (kind: string | undefined, s: StyleSpec | undefined, on: boolean = glideOn()): StyleSpec | undefined =>
   !on ? s : s ? glideShape(s) : kind && GLIDE_ADD[kind] ? glideShape(GLIDE_ADD[kind]) : undefined;

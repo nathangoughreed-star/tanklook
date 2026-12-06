@@ -10,7 +10,8 @@ import { shoalShare } from './shoalPatch';
 import { beatRate, BEAT_EXEMPT } from './beatSpeed';
 import type { MakeSwimSim, SwimField, SwimOpts, SwimPose, SwimSim, SwimmerSpec, V3 } from './swimTypes';
 import { makeIsItem, pickHomes } from './swimHome';
-import { glideOn, styleWithGlide } from './glideStyle';
+import { glideOn, glideTune, styleWithGlide } from './glideStyle';
+import { pivotOn, pivotWay } from './pivotRule';
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const MAX_SUB = 1 / 30; // longest internal step (s): a long frame is split so nothing tunnels
@@ -18,6 +19,8 @@ const PIV = 0.2; // slow-turn pivot, body lengths ahead of the centre (~0.3 TL b
 const MOVE = 0, REST = 1, HOP = 2; // modes: swim, hover/graze, bottom-dweller hop
 
 export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, seed: number, opts?: SwimOpts): SwimSim => {
+  const PEAKG = glideOn() ? glideTune.gain : 1; // LO1: peak gain that keeps the MEASURED mean speed with the glidier shape (glideStyle.ts)
+  const PIVOT = pivotOn(); // LO1 (R327): `?pivot` travel-coupled turn rate, default off
   const n = fish.length, R = rng(seed ^ 0x5bd1e995);
   // BH4 flagged pilot (off unless behavior/mixSim.ts passes a controller): pf = fish whose turns are short curvature pulses, labF = held in the lab tank, kickNow = a burst began this step
   const pc = opts?.pulse ?? null, pf = new Uint8Array(n), labF = new Uint8Array(n), kickNow = new Uint8Array(n), pmv: [number, number] = [0, 0], labTgt = new Float64Array(n).fill(NaN);
@@ -778,7 +781,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       const bedRest = isB && mode[i] === REST && dst === 0, way0 = bedRest ? 0.08 : 0.25;
       // burst-and-coast swimmers under way (FB2: they turn in their bursts) and the home-keeping habit species (FB3: belly to the rock, held spot) keep their tuned rates; a burst swimmer hovering does not
       const free = (sRate[i] > 0 && mode[i] === MOVE && dst === 0 && subMode[i] !== 2) || ((ovOn || hb[i] > 0) && !held);
-      const way = free ? 1 : clamp(way0 + (bedRest ? 0 : 0.75 * K) + 0.75 * spd[i] / (L * 0.6), way0, 1);
+      const way = free ? (PIVOT && K < 0.3 && !ovOn ? pivotWay(spd[i], L) : 1) : clamp(way0 + (bedRest ? 0 : 0.75 * K) + 0.75 * spd[i] / (L * 0.6), way0, 1);
       let maxStep = turn[i] * (1 + 0.5 * K) * dt * (isB ? 1.3 : 1) * (pulsing ? (burstLeft[i] > 0 ? 1.6 : 0.5) : 1) * way;
       const yawBefore = Math.atan2(-hz[i], hx[i]), ohx = hx[i], ohy = hy[i], ohz = hz[i];
       // BH4 flagged pilot: a burst-and-coast fish turns in its kick, as one short body-bend pulse (behavior/pulseTurn.ts), not by slewing a rigid body at a fixed rate while it glides.
@@ -829,7 +832,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       if (dst > 0) target = dst === 1 ? L * 0.12 : dst === 2 ? L * 0.05 : dst === 4 ? L * 0.28 : dst === 5 ? L * 0.4 : 0; // approach, push in, wriggle out, walk to cover, hold still
       target *= 1 - 0.5 * K;
       if (pulsing) {
-        if (pv0[i] === 0) { const P = pulseP[i], e = 1 - Math.exp(-P / sTau[i]); pv0[i] = Math.min(Math.max(target, 1e-3) * P / (sTau[i] * e), L * 7) * (1 - 0.5 * K); } // the peak that averages to the cruise speed over a pulse
+        if (pv0[i] === 0) { const P = pulseP[i], e = 1 - Math.exp(-P / sTau[i]); pv0[i] = Math.min(Math.max(target, 1e-3) * P / (sTau[i] * e) * PEAKG, L * 7) * (1 - 0.5 * K); } // the peak that averages to the cruise speed over a pulse
         if (burstLeft[i] > 0) { burstLeft[i] -= dt; spd[i] += (pv0[i] - spd[i]) * Math.min(1, dt * 18); } // the burst: quick acceleration
         else spd[i] *= Math.exp(-dt / sTau[i]);                                                              // the glide: the speed decays
       } else {

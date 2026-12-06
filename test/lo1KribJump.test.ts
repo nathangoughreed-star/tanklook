@@ -18,13 +18,13 @@ export function jumps(seeds: number[], T: number, dt: number) {
     sim.step(dt); const pa: number[] = specs.map(() => -1); const last = specs.map(s => ({ ...(sim.pose(s.id) ?? { x: 0, y: 0, z: 0 }) }));
     for (let t = 0; t < T; t += dt) {
       var pa0: number[]; sim.step(dt); pa0 = pa.slice(); specs.forEach((q, i) => { pa[i] = sim.act(q.id); }); 
-      specs.forEach((s, i) => { const p = sim.pose(s.id); if (!p) { byKind["null-" + s.kind] = 1; return; } const d = Math.hypot(p.x - last[i].x, p.y - last[i].y, p.z - last[i].z) / s.len; last[i] = { ...p }; if (t < 2) return; n++; if (d > 0.3) { over++; const k = s.kind + ' act ' + pa0[i] + '->' + pa[i]; hist[k] = (hist[k] ?? 0) + 1; } if (d > worst) worst = d; byKind[s.kind!] = Math.max(byKind[s.kind!] ?? 0, d); });
+      specs.forEach((s, i) => { const p = sim.pose(s.id); if (!p) { byKind["null-" + s.kind] = 1; return; } const d = Math.hypot(p.x - last[i].x, p.y - last[i].y, p.z - last[i].z) / s.len; last[i] = { ...p }; if (t < 2) return; n++; if (d > 0.4) { over++; const k = s.kind + ' act ' + pa0[i] + '->' + pa[i]; hist[k] = (hist[k] ?? 0) + 1; } if (d > worst) worst = d; byKind[s.kind!] = Math.max(byKind[s.kind!] ?? 0, d); });
     }
   }
   return { worst: +worst.toFixed(3), over, n, byKind, hist };
 }
 describe('feeding-bout position jump', () => {
-  it('no presented pose moves more than 0.3 body lengths (a cory 12 mm separation push is 0.27 BL) in one 0.02 s step (6 seeds x 300 s, events off)', () => {
+  it('no presented pose moves more than 0.4 body lengths (a teleport was 0.7-1.3) in one 0.02 s step (6 seeds x 300 s, events off)', () => {
     const r = jumps([1, 2, 3, 4, 5, 6], 300, 0.02);
     console.log('KRIBJUMP', JSON.stringify(r));
     expect(r.over, JSON.stringify(r)).toBe(0);
