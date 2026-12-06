@@ -1,0 +1,9 @@
+research/chatgpt/data/PX1-fish-cpu/obr-planted
+idle-pinned            cpu  ratio per run 0.955 0.956 0.957  spread +-0.1 %  per-pair sd 15 %  N pairs for 5 %: 86
+idle-pinned            gpu  ratio per run 0.972 0.999 0.998  spread +-1.3 %  per-pair sd 11 %  N pairs for 5 %: 44
+research/chatgpt/data/PX1-fish-cpu/obr-ss2-blackwater
+idle-pinned            cpu  ratio per run 0.975 0.986 0.972  spread +-0.7 %  per-pair sd 10 %  N pairs for 5 %: 38
+idle-pinned            gpu  ratio per run 0.997 1.007 1.004  spread +-0.5 %  per-pair sd 5 %  N pairs for 5 %: 9
+research/chatgpt/data/PX1-fish-cpu/obr-stress-scene
+idle-pinned            cpu  ratio per run 0.962 0.954 0.946  spread +-0.8 %  per-pair sd 15 %  N pairs for 5 %: 85
+idle-pinned            gpu  ratio per run 0.972 0.988 0.978  spread +-0.8 %  per-pair sd 7 %  N pairs for 5 %: 18

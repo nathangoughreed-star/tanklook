@@ -1,0 +1,58 @@
+[
+ {
+  "id": "c0-off",
+  "dist": "dist-px1",
+  "q": "?bhsp=none",
+  "scene": "research/perf/px1/scenes/planted-c0.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "c0-on",
+  "dist": "dist-px1",
+  "q": "?bhsp=pandacory",
+  "scene": "research/perf/px1/scenes/planted-c0.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "c4-off",
+  "dist": "dist-px1",
+  "q": "?bhsp=none",
+  "scene": "research/perf/px1/scenes/planted-c4.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "c4-on",
+  "dist": "dist-px1",
+  "q": "?bhsp=pandacory",
+  "scene": "research/perf/px1/scenes/planted-c4.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "c8-off",
+  "dist": "dist-px1",
+  "q": "?bhsp=none",
+  "scene": "research/perf/px1/scenes/planted-c8.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "c8-on",
+  "dist": "dist-px1",
+  "q": "?bhsp=pandacory",
+  "scene": "research/perf/px1/scenes/planted-c8.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "c8-off2",
+  "dist": "dist-px1",
+  "q": "?bhsp=none",
+  "scene": "research/perf/px1/scenes/planted-c8.json",
+  "mode": "swim",
+  "adaptive": true
+ }
+]

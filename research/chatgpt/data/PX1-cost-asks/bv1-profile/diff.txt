@@ -1,0 +1,28 @@
+== c8 none vs pandacory
+total sampled ms/draw per rep (A / B): [(54.2, 51.2), (50.8, 47.7), (48.8, 48.3)]
+   +1.31  A   0.00  B   1.31  step mixSim-F6iUelbo.js
+   +0.95  A   2.69  B   3.64  uniform4fv
+   +0.90  A   2.87  B   3.77  setValueV4fArray three.module-BdQICRQU.js
+   +0.71  A  24.86  B  25.57  setProgram three.module-BdQICRQU.js
+   +0.52  A   6.02  B   6.54  drawSway files-C8zIG5MW.js
+   +0.46  A  18.17  B  18.63  upload three.module-BdQICRQU.js
+   +0.21  A   0.00  B   0.21  clearance swimWorld-CycpO8u1.js
+   +0.20  A   0.37  B   0.57  uniform1f
+   +0.15  A  24.71  B  24.86  onAnimationFrame three.module-BdQICRQU.js
+   +0.14  A   1.46  B   1.60  setValueV1f three.module-BdQICRQU.js
+   +0.11  A   1.94  B   2.05  mesh.onBeforeRender swim-D4oWDZjD.js
+   +0.10  A   0.83  B   0.93  uniformMatrix4fv
+== c0 none vs pandacory
+total sampled ms/draw per rep (A / B): [(47.9, 47.0), (45.9, 47.9), (51.4, 50.3)]
+   +2.29  A  17.16  B  19.45  upload three.module-BdQICRQU.js
+   +1.95  A   2.61  B   4.56  setValueV4fArray three.module-BdQICRQU.js
+   +1.92  A   2.50  B   4.42  uniform4fv
+   +1.57  A  24.08  B  25.65  setProgram three.module-BdQICRQU.js
+   +1.33  A  32.17  B  33.50  WebGLRenderer.renderBufferDirect three.module-BdQICRQU.js
+   +1.22  A   1.55  B   2.77  setValueV3fArray three.module-BdQICRQU.js
+   +1.21  A   1.50  B   2.71  uniform3fv
+   +1.14  A  23.77  B  24.91  onAnimationFrame three.module-BdQICRQU.js
+   +1.13  A  33.00  B  34.13  Viewer.renderer.renderBufferDirect files-C8zIG5MW.js
+   +1.12  A  24.37  B  25.49  (anon) files-C8zIG5MW.js
+   +0.78  A  36.48  B  37.26  renderObjects three.module-BdQICRQU.js
+   +0.77  A  36.52  B  37.29  renderScene three.module-BdQICRQU.js

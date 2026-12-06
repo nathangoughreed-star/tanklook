@@ -1,0 +1,8 @@
+[
+ {"id":"planted-ctl","dist":"dist-px1","q":"?x=1","scene":"src/examples/planted.json","mode":"orbit","adaptive":false},
+ {"id":"planted-ctl2","dist":"dist-px1","q":"?x=2","scene":"src/examples/planted.json","mode":"orbit","adaptive":false},
+ {"id":"planted-finart","dist":"dist-px1","q":"?finart=1","scene":"src/examples/planted.json","mode":"orbit","adaptive":false},
+ {"id":"bw-ctl","dist":"dist-px1","q":"?x=1","scene":"src/examples/ss2-blackwater.json","mode":"orbit","adaptive":false},
+ {"id":"bw-ctl2","dist":"dist-px1","q":"?x=2","scene":"src/examples/ss2-blackwater.json","mode":"orbit","adaptive":false},
+ {"id":"bw-finart","dist":"dist-px1","q":"?finart=1","scene":"src/examples/ss2-blackwater.json","mode":"orbit","adaptive":false}
+]

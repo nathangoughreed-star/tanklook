@@ -1,0 +1,104 @@
+{
+ "when": "2026-12-06T15:35:55.917Z",
+ "view": "research/perf/stress-scene.json",
+ "pairs": 250,
+ "rounds": 4,
+ "size": [
+  1050,
+  850,
+  1
+ ],
+ "cores": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "load": 22,
+ "seed": 12345,
+ "exprA": "v.swim=true; v.swimAuto=false; v.sway=true; __breatheSet(false);__finSet(false);__strikeSet(false)",
+ "exprB": "v.swim=true; v.swimAuto=false; v.sway=true; __breatheSet(false);__finSet(false);__strikeSet(true);if(!(v.__sf>performance.now())){v.__sf=performance.now()+400;__strikeFire()}",
+ "conditions": {
+  "idle-pinned": {
+   "runs": 4,
+   "cpuMedian": {
+    "runs": 8,
+    "values": [
+     46.3,
+     46.4,
+     46.5,
+     46.6,
+     46.6,
+     47,
+     49.2,
+     49.3
+    ],
+    "median": 46.6,
+    "plusMinusPct": 3.2
+   },
+   "cpuP95": {
+    "runs": 8,
+    "values": [
+     53.8,
+     54.3,
+     54.6,
+     55.6,
+     57.9,
+     58,
+     58.4,
+     58.8
+    ],
+    "median": 57.9,
+    "plusMinusPct": 4.3
+   },
+   "gpuMedian": {
+    "runs": 8,
+    "values": [
+     41.254,
+     41.63,
+     41.642,
+     41.831,
+     42.205,
+     42.439,
+     42.949,
+     42.963
+    ],
+    "median": 42.205,
+    "plusMinusPct": 2
+   },
+   "gpuP95": {
+    "runs": 8,
+    "values": [
+     51.414,
+     52.34,
+     77.841,
+     78.76,
+     113.378,
+     113.397,
+     116.415,
+     116.902
+    ],
+    "median": 113.378,
+    "plusMinusPct": 28.9
+   },
+   "pairedCpuRatioPerRun": [
+    0.996,
+    0.988,
+    0.989,
+    1.002
+   ],
+   "pairedGpuRatioPerRun": [
+    0.995,
+    0.995,
+    0.988,
+    0.995
+   ],
+   "busyBeforePct": [
+    29,
+    19,
+    16,
+    18
+   ]
+  }
+ }
+}
