@@ -105,7 +105,8 @@ export function hookCalm(root: THREE.Object3D) {
   // alone). Fish of one species share their materials, and an opaque layer sorts next to the same layer of the next fish, so the second fish was drawn with the FIRST fish's bend, wave
   // and curl: a ghost body in a different pose, jumping from fish to fish as the camera turned (Nathan 2026-11-28: it vanished only when layer 0, the body, was hidden). Each fish
   // therefore gets its own copy of every built-in material it draws with (the compiled program is shared: same patch and cache key), so the uniforms refresh at every fish.
-  const own = new Map<THREE.Material, THREE.Material>(), rec = newFishRec(); // PX1 `?po1=fishu`: rec = this fish's uniform record for the current render call
+  const own = new Map<THREE.Material, THREE.Material>();
+  let rec: FishRec | undefined; // PX1 `?po1=fishu`: this fish's uniform record for the current render call, allocated on first use (flag off allocates nothing)
   root.traverse(o => {
     const mesh = o as THREE.Mesh;
     let mat = mesh.material as THREE.Material | undefined;
@@ -117,7 +118,7 @@ export function hookCalm(root: THREE.Object3D) {
       mesh.material = c; mat = c;
     }
     mesh.onBeforeRender = () => { hookDraw(root); (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
-    { const ob = mesh.onBeforeRender; mesh.onBeforeRender = (...a) => { if (DETAIL.on) detailPrep(root, a[0], a[2]); /* AX1 R332 */ if (FISHU.on) { fishuDraw(root, rec, mat, a[0]); return; } SWIM.uDFold.value = (root.userData.dfold as number | undefined) ?? 0; (ob as (...x: unknown[]) => void)(...a); }; } // R254: the folded share of the median fins (roam.ts)
+    { const ob = mesh.onBeforeRender; mesh.onBeforeRender = (...a) => { if (DETAIL.on) detailPrep(root, a[0], a[2]); /* AX1 R332 */ if (FISHU.on) { fishuDraw(root, rec ??= newFishRec(), mat, a[0]); return; } SWIM.uDFold.value = (root.userData.dfold as number | undefined) ?? 0; (ob as (...x: unknown[]) => void)(...a); }; } // R254: the folded share of the median fins (roam.ts)
   });
 }
 

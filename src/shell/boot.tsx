@@ -43,13 +43,15 @@ export async function bootShell() {
   const start = startMode(restored, saveError);
   applySavedFx();
   const bh = bhParams();   // R208: ?bh&places (affordance overlay), ?scene=bh1 (review tank, never saved)
-  landing.welcome = !bh.scene && !isShareHash(location.hash) && !start.message && shouldWelcome(restored, saveError);   // EV1: the doors show, tank view behind them with no panel
+  const benchId = new URLSearchParams(location.search).get('bench');   // PX1 / R329: `?bench=<tank>` opens the on-device bench page (src/render/benchPage.ts); nothing else reads it
+  landing.welcome = !bh.scene && !benchId && !isShareHash(location.hash) && !start.message && shouldWelcome(restored, saveError);   // EV1: the doors show, tank view behind them with no panel
   const store = new Store(restored ?? freshScene());   // a first visit opens an empty tank behind the Start sheet (FD's example-behind-the-sheet reverted, Nathan 2026-11-27)
   if (bh.scene === 'bh1') store.replace((await import('../behavior/bh1Scene')).bh1Scene());
   if (bh.scene === 'fins1') store.replace((await import('../behavior/fins1Scene')).fins1Scene());
   if (bh.scene === 'mouth1') store.replace((await import('../behavior/mouth1Scene')).mouth1Scene());   // MG2 gate 1
   if (bh.scene === 'loco1') store.replace((await import('../behavior/loco1Scene')).loco1Scene(new URLSearchParams(location.search).get('fish') ?? 'danio'));   // BH4 locomotion test tank
   if (bh.scene === 'gz1') store.replace((await import('../behavior/gz1Scene')).gz1Scene());
+  if (benchId) { const [{ parseScene: ps }, { exampleScenes: es }] = await Promise.all([import('../scene/validate'), import('../examples')]); const text = benchId === 'stress' ? (await import('../examples/bench-stress.json?raw')).default : (await es())[benchId]; if (text) store.replace(ps(text).scene); }
   store.subscribe(kind => { if (kind === 'scene') landing.untouched = false; });   // the first edit makes the tank the visitor's: no result card, no silent swap
 
   // the existing viewer, unchanged: a host with its canvas, moved into the view area by App
@@ -58,7 +60,7 @@ export async function bootShell() {
   viewHost.append(canvas);
 
   // autosave: 400 ms after the last change, and on leaving the page (src/shell/autosave.ts: writes only what changed, says "saved" only when it is, never writes over another tab's newer save)
-  const autosave = attachAutosave(store, { raw: loaded.raw, quarantined: loaded.quarantined, held: loaded.held, disabled: !!bh.scene });
+  const autosave = attachAutosave(store, { raw: loaded.raw, quarantined: loaded.quarantined, held: loaded.held, disabled: !!bh.scene || !!benchId });
   const save = () => autosave.flush();
 
   const root = document.createElement('div'); root.id = 'ui2'; document.body.append(root);
@@ -72,6 +74,7 @@ export async function bootShell() {
   if (bh.scene === 'loco1') void import('../behavior/loco1Scene').then(m => m.loco1Controls(viewer!, store)); // BH4 lab bench: prescribed turns, views, slow playback, trace overlay
   if (bh.scene === 'fins1') void import('../behavior/fins1Scene').then(m => m.fins1Controls(viewer!, new URLSearchParams(location.search).get('fins') ?? '111')); // R239: live A/B keys for the fin review tank
   if (bh.scene === 'mouth1') void import('../behavior/mouth1Scene').then(m => { const q = new URLSearchParams(location.search); m.mouth1Controls(viewer!, q.get('mouthmode') ?? 'mix', [+(q.get('g') ?? 0), +(q.get('o') ?? 0), +(q.get('p') ?? 0), +(q.get('t') ?? 0)]); });   // MG2: scripted channels
+  if (benchId) void import('../render/benchPage').then(m => m.runBench(viewer!, store, new URLSearchParams(location.search)));   // PX1: instrumentation only, waits for the first build itself
   watchLiveArt(store, viewer); // FD: the build-B fish art of this scene loads now, the first build waits for it (src/art/liveFish.ts)
   applyViewPrefs(viewer, viewHost);
   attachPointer(viewer, store, (what, kind, id) => (what === 'gear' && gearSel()?.row === id) || (what === 'fish' && pickable.fish && store.selId === id) || (what === 'items' && pickItems.sec != null && scapeSec(kind ?? 'stone') === pickItems.sec && store.selItem === id), // R116: a press drags only what a click already selected
