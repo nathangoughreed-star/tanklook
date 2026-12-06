@@ -23,6 +23,7 @@ import { itemLights } from '../scene/lightcheck';
 import { outcomeOf } from '../scene/plantfit';
 import { NEEDS, isLand, parRange } from '../scene/lightneeds';
 import { isFloat } from '../art/plants';
+import { atRiskPlant, eatersOf, eaterPhrase } from '../data/plantEaters';
 import { LIBRARY } from '../scene/items';
 import { rangeLine, sharedRange } from '../scene/temprange';
 import { coverAdvice, crowdWarnings } from '../scene/territory';
@@ -217,6 +218,13 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
       const l = lights?.get(it.id), par = l ? l.par : (([a, b]) => (a + b) / 2)(parRange(n)), oc = l ? l.outcome : outcomeOf(it.variant, par, feed);
       if (oc.state === 'struggle') { const g = bad.get(it.variant); if (g) g.n++; else bad.set(it.variant, { n: 1, why: oc.short || oc.text }); } }
     for (const [v, g] of bad) { add('environment', 'caution', `${g.n > 1 ? `${g.n} ` : ''}${LIBRARY[v]?.label ?? v}: ${g.why}`, 'plants: see the Plants card'); by.environment[by.environment.length - 1].plant = true; } }
+  // B-12 (R314): ONE Plants advisory when an animal that eats or digs up plants (data/plantEaters.ts, a source per species) shares the tank with live plants it would take.
+  // A Caution, never red (plants are not a welfare problem); anubias and Java fern tied to hardscape, floaters and artificial plants are the safe ones.
+  { const eaters = S.water.on && !S.water.salt ? eatersOf(S.fish.map(f => f.species)) : [], risk = S.items.filter(it => it.kind === 'plant' && atRiskPlant(it.variant));
+    if (eaters.length && risk.length) {
+      const names = [...new Set(risk.map(it => LIBRARY[it.variant]?.label ?? it.variant))];
+      add('environment', 'caution', `${eaterPhrase(eaters, id => getSpecies(id)?.name ?? id)}: ${names.join(', ')} will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last`, 'plants: see the Plants card');
+      by.environment[by.environment.length - 1].plant = true; } }
   // HV (Fable 2026-11-25): a heater or filter the animals need and the tank lacks is a Caution with a Fix it button, never green (scene/lifeSupport.ts, one function for every screen)
   const missing = lifeSupportOf(S, us);
   for (const m of missing) add('environment', 'caution', m.text, undefined, undefined, m.go, m.kind);

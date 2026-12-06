@@ -151,13 +151,15 @@ export function plantFit(variant: string, i: FitInputs): FitResult {
   if (plain.length) return res('plainer', plain, pf);
   return res('thrives', []);
 }
-/** The substrate the plants root in, read off the scene (soil / layered = aqua soil, which feeds the roots itself). A product is soil when its
- *  picker type is soil or it is nutrient-active / pre-fertilized, sand when it is a sand grain, otherwise gravel (pea gravel, aquarium gravel, crushed coral). */
+/** Largest grain (mm) still fine enough for a carpet to root in: up to 0.25 in counts as sand / fine gravel (L5 R2, reviewed). */
+const FINE_GRAIN_MM = 6.35;
+/** The substrate the plants root in, read off the scene (soil / layered = aqua soil, which feeds the roots itself). A product is soil when it is
+ *  nutrient-active or pre-fertilized; an inert one is sand / fine gravel up to 0.25 in and gravel above that (aquarium gravel, pea gravel, crushed coral). */
 export function substrateOf(s: TankSetup): SubstrateInput {
   const t = s.substrate.type;
   // B-13 (R314): a real product ('sb-...') is read from its own record, not left to fall through to 'gravel' (14 of the 27 were misread)
   const b = brandOf(t);
-  if (b) return b.type === 'soil' || b.nutrient !== 'inert' ? 'soil' : b.kind === 'sand' ? 'sand' : 'gravel';
+  if (b) return b.nutrient !== 'inert' ? 'soil' : b.type === 'marine' && b.kind === 'pebble' ? 'gravel' : b.mm[1] <= FINE_GRAIN_MM ? 'sand' : 'gravel';
   if (t === 'soil' || t === 'layered') return 'soil';
   if (t === 'aragonite' || t === 'coral' || t === 'tsand') return 'sand';
   if (t === 'custom') { const g = s.substrate.custom.grains?.[0]?.grain; return g === 'sand' || g === 'mud' ? 'sand' : 'gravel'; }

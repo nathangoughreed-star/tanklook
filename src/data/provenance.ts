@@ -511,6 +511,7 @@ export const FORMULAS: Formula[] = [
   { file: 'src/scene/kitlight.ts', symbols: ['PUBLISHED_PM'], status: 'assumption', basis: 'interpretation', why: 'a maker measures PAR at one spot; +-15 % elsewhere in the tank' },
   { file: 'src/scene/kitlight.ts', symbols: ['SWAP_MAX_RATIO'], status: 'assumption', basis: 'interpretation', why: 'over 5x the kit light is a new build, not a swap (UI choice)' },
   { file: 'src/scene/plantfit.ts', symbols: ['TOO_BRIGHT'], status: 'assumption', basis: 'interpretation', why: 'a plant must be 1.4x over its range before it counts as struggling' },
+  { file: 'src/scene/plantfit.ts', symbols: ['FINE_GRAIN_MM'], status: 'assumption', basis: 'interpretation', why: 'an inert substrate with grains up to 0.25 in (6.35 mm) counts as sand / fine gravel a carpet can root in (L5 R2, reviewed; hobby consensus, not a measured threshold); coarser is gravel' },
   { file: 'src/scene/growtime.ts', symbols: ['GROW_RATE_MAX'], status: 'assumption', basis: 'interpretation', why: 'cap on the light / ferts / CO2 growth multiplier' },
   // tech, cost
   { file: 'src/scene/tech.ts', symbols: ['KWH_USD'], status: 'cited', basis: 'interpretation', says: "EIA table 5.6.A: US residential 18.31 c/kWh in July 2026", src: ['eia.gov'], why: 'same 0.17 USD/kWh as factors.json kwhUsd: EIA table 5.6.A, US residential 18.31 c/kWh July 2026 (research/sourcing/other/E1.json)' },
