@@ -50,7 +50,7 @@ function perches(map: AffordanceMap): { p: V3; n: V3 }[] {
 
 const smoothS = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** LO1 tuning knobs (tests set pkSlew = Infinity to reproduce the old teleport). */
-export const lo1Tune = { pkSlew: 11, collideCap: 2.5 };
+export const lo1Tune = { pkSlew: 11, collideCap: 2.5, stepGuard: true, collideBLs: 4.9 };
 export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhSwimSim {
   let clockT = 0;
   const env = map.env, perch = perches(map), poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>();
@@ -300,7 +300,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** Keep the WHOLE body out of glass, water line, rock, wood and caves: centre, snout and tail are each pushed clear (a long fish used to poke its nose through). */
   function collide(a: Agent, dist: number, tipKeep = a.rad * 0.9) {
     const half = a.spec.len * 0.42, cp = Math.cos(a.pitch * D2R), dx = Math.cos(a.yaw * D2R) * cp * half, dz = -Math.sin(a.yaw * D2R) * cp * half, dy = Math.sin(a.pitch * D2R) * half;
-    let mv1 = 0; const cap1 = lo1Tune.collideCap ? Math.max(0.1, 5 * a.sdt) * a.spec.len * lo1Tune.collideCap : Infinity; // LO1 (R327): the first pass pushed up to 12 mm per sample point per frame with no total cap (a cory jumped 0.74 BL in a 0.05 s step, BV1 trace); now capped at 0.25 BL a frame at a 0.02 s step, 0.6 BL at 0.05 s (a tighter cap let two kribensis fuse in test/behaviorHitbox, seeds 4 and 9: this pass also ejects fish from caves and rock)
+    let mv1 = 0; const budget = lo1Tune.collideBLs ? lo1Tune.collideBLs * a.sdt * a.spec.len : Infinity, cap1 = Math.min(budget, lo1Tune.collideCap ? Math.max(0.1, 5 * a.sdt) * a.spec.len * lo1Tune.collideCap : Infinity); // LO1 (R327): the first pass pushed up to 12 mm per sample point per frame with no total cap (a cory jumped 0.74 BL in a 0.05 s step, BV1 trace); now capped at 0.25 BL a frame at a 0.02 s step, 0.6 BL at 0.05 s (a tighter cap let two kribensis fuse in test/behaviorHitbox, seeds 4 and 9: this pass also ejects fish from caves and rock)
     for (let pass = 0; pass < 2; pass++) {
       for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, tipKeep], [-1, tipKeep]] as [number, number][]) {
         const cl = clear(a.x + dx * k, a.y + dy * k, a.z + dz * k, g);
@@ -310,7 +310,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // R253: then the whole silhouette (fins, a tall or pitched body, a bend): a few passes, each moves it by a share of the worst overlap (distance-proportional, so it eases out, never snaps)
     { const glassD = Math.min(a.x, env.max[0] - a.x, -a.z, a.z - env.min[2]), keep = a.mode === 'rest' && a.goal.kind !== 'hover' && glassD > 0.5 * a.spec.len + 12 ? -(0.06 * a.spec.len + 1) : 3; /* (near glass the strict margin stays) */ // lying on its surface: a few mm of overlap with the curve under it is contact, not a clip
       const every = Math.max(1, Math.round(0.1 / a.sdt)), skipB = a.gt % every !== 0 && a.bw >= keep + 2; a.gt++; // a fish that was clear last frame is measured every other frame (the answer cannot change by much in 50 ms)
-      let moved = skipB ? 99 : 0; const cap = 0.1 * a.spec.len; // no more than a tenth of its length a frame: a deep overlap eases out over a few frames, no lurch
+      let moved = skipB ? 99 : 0; const cap = Math.min(0.1 * a.spec.len, Math.max(0, budget - mv1)); // (LO1: pass 1 and this pass share one budget of collideBLs body lengths per second) // no more than a tenth of its length a frame: a deep overlap eases out over a few frames, no lurch
       for (let pass = 0; pass < 6 && moved < cap; pass++) {
         const w = bodyClear(a, 0, gd, 0, keep + 1, 0.6); a.bw = w; a.bd[0] = gd[0]; a.bd[1] = gd[1]; a.bd[2] = gd[2]; if (w >= keep) break;
         const push = Math.min(Math.min(keep - w, w < 0 ? 14 : 3) * (pass === 0 ? 0.8 : 0.6), cap - moved); moved += push;
@@ -521,11 +521,22 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const hor0 = Math.hypot(dx, dz), horK = hor0 > 1 ? Math.min(1, Math.hypot(sx, sz) / (0.7 * hor0)) : 1;
     const wantP = bottom ? (c.phase === 'pause' ? 0 : a.sp.moveTilt) : Math.max(G.act === 'air' ? -70 : -35, Math.min(G.act === 'air' ? 70 : 35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D * (G.act === 'air' ? 1 : horK)));
     a.pitch += (wantP - a.pitch) * Math.min(1, dt * 4); a.roll += (0 - a.roll) * Math.min(1, dt * 4);
-    const cp = Math.cos(a.pitch * D2R), step = a.speed * dt;
-    a.x += cp * Math.cos(a.yaw * D2R) * step; a.z += -cp * Math.sin(a.yaw * D2R) * step; a.y += Math.sin(a.pitch * D2R) * step;
+    const cp = Math.cos(a.pitch * D2R), step = a.speed * dt, T0: V3 = [a.x, a.y, a.z];
+    { // LO1 (R327, cory jumps, root cause): the step is checked BEFORE it is taken. A cory walked its snout through the 2-3 mm coconut shell (the goal was across it); once past the mid-plane the nearest surface is the inner one, collide() pushed it INTO the cave and then threw it out through the mouth, 200 mm in 7 frames (12.5 BL/s, BV1 trace `hot`). A step that would put the snout or centre inside hard material or a cave is shortened (the stall is handled by stuckT / fightT as against any wall).
+      let f = 1;
+      if (lo1Tune.stepGuard && bottom && step > 0) for (let n = 0; n < 4; n++) {
+        const hx = cp * Math.cos(a.yaw * D2R), hz = -cp * Math.sin(a.yaw * D2R), hy = Math.sin(a.pitch * D2R), L = a.spec.len * 0.42;
+        const bad = (k: number) => { const x = a.x + hx * step * f + hx * L * k, y = a.y + hy * step * f + hy * L * k, z = a.z + hz * step * f + hz * L * k; return map.hardDist(x, y, z) < 0 || map.hollowAt(x, y, z)?.hollow.kind === 'cave'; };
+        if (!bad(0) && !bad(1)) break; f *= 0.5; if (n === 3) f = 0;
+      }
+      a.x += cp * Math.cos(a.yaw * D2R) * step * f; a.z += -cp * Math.sin(a.yaw * D2R) * step * f; a.y += Math.sin(a.pitch * D2R) * step * f;
+    }
     if (bottom) { const dy = (groundY(a) - a.y) * Math.min(1, dt * 12); a.y += dy < 0 ? Math.max(dy, -a.spec.len * 5 * dt) : dy; } // back down from the surface at a fish's pace, not a drop
-    const bx = a.x, bz = a.z;
+    const bx = a.x, by = a.y, bz = a.z;
     collide(a, dist, dist < 0.6 * a.spec.len && !(a.dart > 0) ? (G.kind === 'hover' ? a.rad * 0.9 : bellyOff(a) * 0.6) : undefined); // R251: close to its spot, keep the same end clearance settle() keeps, or travel and pushout fight over it
+    { // LO1 (R327): collide() never lifts a frame's total movement above the larger of the pace limit and the travel step itself (a travel step of 4.5 BL/s plus a 4.9 BL/s push was 9 BL/s on screen)
+      const lim = lo1Tune.collideBLs ? (lo1Tune.collideBLs + 0.05) * dt * a.spec.len : 0, tr = Math.hypot(bx - T0[0], by - T0[1], bz - T0[2]), tot = Math.hypot(a.x - T0[0], a.y - T0[1], a.z - T0[2]);
+      const cap2 = Math.max(lim, tr); if (lim > 0 && tot > cap2) { const f = cap2 / tot; a.x = T0[0] + (a.x - T0[0]) * f; a.y = T0[1] + (a.y - T0[1]) * f; a.z = T0[2] + (a.z - T0[2]) * f; } }
     // R251: pressing into something: the step forward is undone by the pushout, frame after frame (a cory shuddered 5 mm back and forth against the rock for seconds). After half a second of it, give the spot up
     { const pushed = Math.hypot(a.x - bx, a.z - bz), fight = step > 0.3 && pushed > 0.5 * step;
       a.fightT = fight ? a.fightT + dt : Math.max(0, a.fightT - 2 * dt);
