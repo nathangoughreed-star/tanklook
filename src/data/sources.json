@@ -317,12 +317,12 @@
    "note": "per-value page url and verbatim quote in research/sourcing/<batch>.json, checked by scripts/verify-quotes.mjs"
   },
   "topshelfaquatics.com": {
-   "title": "Top Shelf Aquatics species listings (care level, temperament, size, tank)",
+   "title": "Top Shelf Aquatics, hawkfish care guide",
    "by": "Top Shelf Aquatics",
-   "url": "https://www.topshelfaquatics.com",
-   "accessed": "2026-10-20",
-   "kind": "retailer",
-   "note": "per-value page url and verbatim quote in research/sourcing/<batch>.json, checked by scripts/verify-quotes.mjs"
+   "url": "https://topshelfaquatics.com/blogs/news/hawkfish-care-guide-perching-behavior-shrimp-safety-and-reef-compatibility",
+   "accessed": "2026-11-28",
+   "kind": "consensus",
+   "note": "R202 (2026-11-28): page opened; per-value quote in the provenance rule"
   },
   "bulkreefsupply.com": {
    "title": "Bulk Reef Supply livestock listings (care level, temperament, size, tank)",
@@ -429,12 +429,12 @@
    "note": "per-value page url and verbatim quote in research/sourcing/<batch>.json, checked by scripts/verify-quotes.mjs"
   },
   "saltwateraquariumblog.com": {
-   "title": "Saltwater Aquarium Blog care guides",
-   "by": "Saltwater Aquarium Blog",
-   "url": "https://www.saltwateraquariumblog.com",
-   "accessed": "2026-10-20",
+   "title": "Salt Water Aquarium Blog, flame hawkfish care",
+   "by": "Salt Water Aquarium Blog",
+   "url": "https://www.saltwateraquariumblog.com/flame-hawkfish-care/",
+   "accessed": "2026-11-28",
    "kind": "consensus",
-   "note": "per-value page url and verbatim quote in research/sourcing/<batch>.json, checked by scripts/verify-quotes.mjs"
+   "note": "R202 (2026-11-28): page opened; per-value quote in the provenance rule"
   },
   "joshsfrogs.com": {
    "title": "Josh's Frogs care sheets",
@@ -884,22 +884,6 @@
    "kind": "reference",
    "note": "R150 (2026-11-25): page opened; per-value quote in the provenance rule"
   },
-  "topshelfaquatics.com": {
-   "title": "Top Shelf Aquatics, hawkfish care guide",
-   "by": "Top Shelf Aquatics",
-   "url": "https://topshelfaquatics.com/blogs/news/hawkfish-care-guide-perching-behavior-shrimp-safety-and-reef-compatibility",
-   "accessed": "2026-11-28",
-   "kind": "consensus",
-   "note": "R202 (2026-11-28): page opened; per-value quote in the provenance rule"
-  },
-  "saltwateraquariumblog.com": {
-   "title": "Salt Water Aquarium Blog, flame hawkfish care",
-   "by": "Salt Water Aquarium Blog",
-   "url": "https://www.saltwateraquariumblog.com/flame-hawkfish-care/",
-   "accessed": "2026-11-28",
-   "kind": "consensus",
-   "note": "R202 (2026-11-28): page opened; per-value quote in the provenance rule"
-  },
   "pufferfishenthusiastsworldwide.com": {
    "title": "Pufferfish Enthusiasts Worldwide, green spotted pufferfish care sheet",
    "by": "Pufferfish Enthusiasts Worldwide",
@@ -923,6 +907,126 @@
    "accessed": "2026-11-28",
    "kind": "reference",
    "note": "opened 2026-11-28 (SO3 R204): alone or groups of more than five, sensitive to poor water and many chemical medications, dim tank with hides"
+  },
+  "georgiaaquarium.org": {
+   "title": "Georgia Aquarium animal pages",
+   "by": "Georgia Aquarium",
+   "url": "https://www.georgiaaquarium.org",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "aquarium.org": {
+   "title": "Monterey Bay Aquarium animal pages",
+   "by": "Monterey Bay Aquarium",
+   "url": "https://aquarium.org",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "reefbuilders.com": {
+   "title": "Reef Builders species overviews (Jeff Kurtz and others)",
+   "by": "Reef Builders",
+   "url": "https://reefbuilders.com",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "ufl.edu": {
+   "title": "Florida Museum of Natural History, Discover Fishes species profiles",
+   "by": "Florida Museum, University of Florida",
+   "url": "https://www.floridamuseum.ufl.edu",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "animaldiversity.org": {
+   "title": "Animal Diversity Web species accounts",
+   "by": "University of Michigan Museum of Zoology",
+   "url": "https://animaldiversity.org",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "bgsu.edu": {
+   "title": "BGSU Herpetarium care pages",
+   "by": "Bowling Green State University",
+   "url": "https://www.bgsu.edu",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "uga.edu": {
+   "title": "Savannah River Ecology Laboratory herpetology pages",
+   "by": "University of Georgia",
+   "url": "https://srelherp.uga.edu",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "fao.org": {
+   "title": "AGRIS (FAO) bibliographic records of peer-reviewed papers",
+   "by": "FAO AGRIS",
+   "url": "https://agris.fao.org",
+   "accessed": "2026-12-05",
+   "kind": "primary",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "thebts.co.uk": {
+   "title": "British Tarantula Society care sheets",
+   "by": "British Tarantula Society",
+   "url": "https://www.thebts.co.uk",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "si.edu": {
+   "title": "Smithsonian's National Zoo animal pages",
+   "by": "Smithsonian Institution",
+   "url": "https://nationalzoo.si.edu",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "gov.uk": {
+   "title": "Belfast Zoo animal pages (belfastcity.gov.uk)",
+   "by": "Belfast City Council, Belfast Zoo",
+   "url": "https://www.belfastcity.gov.uk",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "keepinginsects.com": {
+   "title": "Keeping Insects species care pages (hobby reference, no named author)",
+   "by": "Keeping Insects",
+   "url": "https://www.keepinginsects.com",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "ucdavis.edu": {
+   "title": "UC Davis news and museum pages",
+   "by": "University of California, Davis",
+   "url": "https://www.ucdavis.edu",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "iucngisd.org": {
+   "title": "Global Invasive Species Database",
+   "by": "IUCN SSC Invasive Species Specialist Group",
+   "url": "https://www.iucngisd.org",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "fws.gov": {
+   "title": "US Fish and Wildlife Service Ecological Risk Screening Summaries",
+   "by": "US Fish and Wildlife Service",
+   "url": "https://www.fws.gov",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
   }
  }
 }

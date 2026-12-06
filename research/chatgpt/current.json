@@ -771,42 +771,42 @@
     },
     "R294": {
       "stage": "verifying",
-      "next": "nathan",
-      "action": "Tell PF2 directly to ship the isolated gear3d WeakRef fix (authorized 12-04 after production validation + ChatGPT review 7422284529); PF2's own classifier refused the relayed authorization. Transmission-texture retention stays a separate investigation.",
-      "state": "nathan-decision",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "blocker": null,
-      "verified": "2026-12-05T19:26:51Z",
+      "verified": "2026-12-06T00:13:11Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
         "research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)",
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
-      "note": "12-04: Nathan authorized production-build validation (ChatGPT recommendation pasted by Nathan); the earlier review (comment 7412893400) covers an older revision"
+      "note": "WeakRef fix shipped c983faf81 (merged; Nathan authorized 12-05)"
     },
     "R295": {
       "stage": "verifying",
-      "next": "nathan",
-      "action": "Same as R294: tell PF2 directly to ship the WeakRef fix; closes on live",
-      "state": "nathan-decision",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "blocker": null,
-      "verified": "2026-12-05T19:27:19Z",
+      "verified": "2026-12-06T00:12:42Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
         "research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)",
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
-      "note": "12-04: Nathan authorized production-build validation (ChatGPT recommendation pasted by Nathan); the earlier review (comment 7412893400) covers an older revision"
+      "note": "WeakRef fix shipped c983faf81 (merged; Nathan authorized 12-05)"
     },
     "R296": {
       "stage": "live",
       "next": "nathan",
-      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199, R299, R8, R85, R134, R135, R211, R215, R216 (report only what looks wrong)",
+      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199, R299, R8, R85, R134, R135, R211, R215, R216 (report only what looks wrong), R303 (save bar/dot honest when storage is full; two tabs never overwrite each other), R304 (Keep/Discard on Save/Share with a growth preview open), R294/R295 (gear WeakRef)",
       "state": "nathan-decision",
       "decision": "optional",
       "blocker": null,
-      "verified": "2026-12-05T19:31:12Z",
+      "verified": "2026-12-05T23:31:22Z",
       "evidence": [
         "all six merged and in live build f2035c71 or later (see each row)",
         "R299 folded in 12-04 (ready/ai1-assistant-b0d72971)"
@@ -863,26 +863,31 @@
       ]
     },
     "R303": {
-      "next": "claude",
-      "action": "SG1 entry failed (test/sl2.test.ts deep-equals {scene:null}); SG1 fixing + re-queue; SG2 queued; SG3 (R304) committed 00366e025, rebases on SG1's fix",
-      "state": "executing",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-05T20:57:10Z"
+      "verified": "2026-12-05T23:33:04Z",
+      "blocker": null,
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R304": {
-      "next": "claude",
-      "action": "SG3 queued (ready/sg3-preview-2771e0-7ba3d035c, carries SG1 830a713ed); after live: on-screen check of Keep/Discard/Cancel, then R296",
-      "state": "executing",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-05T21:02:27Z"
+      "verified": "2026-12-05T23:34:19Z",
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R305": {
-      "next": "claude",
-      "action": "RM1 queued (ready/rm1-matrix-1aa99a-5405d4514): 44 fixtures, 18 decided baseline!=intended gaps; ChatGPT writeup after it lands",
-      "state": "executing",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-05T20:32:24Z"
+      "verified": "2026-12-05T23:38:37Z",
+      "blocker": null,
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R307": {
       "next": "nathan",
@@ -899,11 +904,13 @@
       "verified": "2026-12-05T20:35:43Z"
     },
     "R308": {
-      "next": "claude",
-      "action": "PT1 queued (ready/pt1-plant-traits-40da10-0da756b7c): 24/24 rows sourced (3 full, 21 partial), no PAR source found; 216-cell disagreement reproduced; carpet data must follow Nathan's 10-14 Monte Carlo decision (tables carry HC Cuba); migration needs a separate objective",
-      "state": "executing",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-05T21:07:36Z"
+      "verified": "2026-12-05T23:40:05Z",
+      "blocker": null,
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R309": {
       "next": "claude",

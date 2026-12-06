@@ -11,28 +11,28 @@ when it carries the url of the listing it was read from and does not mark the fi
 
 | | values | cited | fitted | derived | researched | claimed | assumption | unsourced | strong |
 |---|---|---|---|---|---|---|---|---|---|
-| **all data** | 10225 | 5744 (56 %) | 84 (1 %) | 316 (3 %) | 1175 (11 %) | 994 (10 %) | 1429 (14 %) | 483 (5 %) | 60 % |
-| Animal care: min tank, temperament, temperature, pH / GH, group, predation (data/care.ts) | 2179 | 364 |  | 80 | 674 | 674 | 386 | 1 | 20 % |
-| Tank minimum red / green lines, heights, depth notes, advisory gallons (tankmin.json, lane MM) | 436 | 234 |  | 116 | 80 |  | 6 |  | 80 % |
-| Adult length per species (species.json tl) | 167 | 57 |  | 72 | 17 |  | 21 |  | 77 % |
+| **all data** | 11058 | 5945 (54 %) | 115 (1 %) | 352 (3 %) | 1338 (12 %) | 1099 (10 %) | 1726 (16 %) | 483 (4 %) | 58 % |
+| Animal care: min tank, temperament, temperature, pH / GH, group, predation (data/care.ts) | 2703 | 433 |  | 80 | 799 | 774 | 616 | 1 | 19 % |
+| Tank minimum red / green lines, heights, depth notes, advisory gallons (tankmin.json, lane MM) | 523 | 265 |  | 134 | 118 |  | 6 |  | 76 % |
+| Adult length per species (species.json tl) | 196 | 67 |  | 90 | 17 |  | 22 |  | 80 % |
 | Marine pH band (data/waterchem.ts) | 2 | 2 |  |  |  |  |  |  | 100 % |
 | Reptile / amphibian floor area, height, groups, growth (data/herpstock.ts) | 224 |  |  |  | 224 |  |  |  | 0 % |
 | Terrarium air temperature and humidity (data/climate.ts AIR) | 208 | 28 |  | 18 | 162 |  |  |  | 22 % |
-| Plant and coral light, CO2, fertiliser, dosing (scene/lightneeds.ts) | 182 |  |  |  |  | 182 |  |  | 0 % |
+| Plant and coral light, CO2, fertiliser, dosing (scene/lightneeds.ts) | 185 |  |  |  |  | 185 |  |  | 0 % |
 | Freshwater PAR tiers | 10 |  |  |  |  | 10 |  |  | 0 % |
 | Reef PAR tiers | 8 | 6 |  |  |  | 2 |  |  | 75 % |
-| Body mass (length-weight a, b) for the stocking engine | 276 | 154 |  |  |  | 122 |  |  | 56 % |
-| Per-species space factors | 79 |  | 79 |  |  |  |  |  | 100 % |
+| Body mass (length-weight a, b) for the stocking engine | 334 | 210 |  |  |  | 124 |  |  | 63 % |
+| Per-species space factors | 110 |  | 110 |  |  |  |  |  | 100 % |
 | Space factor classes | 5 |  | 5 |  |  |  |  |  | 100 % |
 | Biological media litres per filter (data/filtermedia.ts) | 18 | 13 |  | 5 |  |  |  |  | 100 % |
 | Gear sizing, minutes, watts, heat loss (tech.json) | 275 | 8 |  | 2 |  | 2 | 138 | 125 | 4 % |
 | Category cost / time defaults (demand-defaults.json) | 272 |  |  | 20 |  |  | 252 |  | 7 % |
 | Shared cost factors: kWh, water, salt, losses (factors.json) | 70 | 1 |  |  |  | 2 | 3 | 64 | 1 % |
-| Per-item retail prices (demand-items.json) | 921 | 292 |  |  |  |  | 619 | 10 | 32 % |
+| Per-item retail prices (demand-items.json) | 1020 | 325 |  |  |  |  | 685 | 10 | 32 % |
 | Filter and heater specs (data/gear/) | 640 | 499 |  |  |  |  |  | 141 | 78 % |
 | Tank sizes and prices (tanks.json) | 3649 | 3490 |  | 3 | 18 |  | 4 | 134 | 96 % |
 | Kit specs and prices (kits.json) | 207 | 207 |  |  |  |  |  |  | 100 % |
-| Deals (deals.json) | 191 | 183 |  |  |  |  |  | 8 | 96 % |
+| Deals (deals.json) | 193 | 185 |  |  |  |  |  | 8 | 96 % |
 | Gear deals (gear-deals.json) | 206 | 206 |  |  |  |  |  |  | 100 % |
 
 ## Basis: what TankLook did with the source
@@ -43,32 +43,32 @@ when a page is cited beside it, and `says` in src/data/provenance.ts keeps the p
 
 | | measured | source-stated | TankLook interpretation | derived calculation | conservative default | unsourced |
 |---|---|---|---|---|---|---|
-| **all data** | 2 (0 %) | 5801 (57 %) | 3493 (34 %) | 400 (4 %) | 46 (0 %) | 483 (5 %) |
-| Animal care: min tank, temperament, temperature, pH / GH, group, predation (data/care.ts) |  | 409 | 1645 | 80 | 44 | 1 |
-| Tank minimum red / green lines, heights, depth notes, advisory gallons (tankmin.json, lane MM) |  | 234 | 86 | 116 |  |  |
-| Adult length per species (species.json tl) |  | 74 | 21 | 72 |  |  |
+| **all data** | 10 (0 %) | 5981 (54 %) | 4049 (37 %) | 467 (4 %) | 68 (1 %) | 483 (4 %) |
+| Animal care: min tank, temperament, temperature, pH / GH, group, predation (data/care.ts) |  | 465 | 2091 | 80 | 66 | 1 |
+| Tank minimum red / green lines, heights, depth notes, advisory gallons (tankmin.json, lane MM) |  | 265 | 124 | 134 |  |  |
+| Adult length per species (species.json tl) |  | 84 | 22 | 90 |  |  |
 | Marine pH band (data/waterchem.ts) |  |  |  |  | 2 |  |
 | Reptile / amphibian floor area, height, groups, growth (data/herpstock.ts) |  |  | 224 |  |  |  |
 | Terrarium air temperature and humidity (data/climate.ts AIR) |  | 28 | 162 | 18 |  |  |
-| Plant and coral light, CO2, fertiliser, dosing (scene/lightneeds.ts) |  |  | 182 |  |  |  |
+| Plant and coral light, CO2, fertiliser, dosing (scene/lightneeds.ts) |  |  | 185 |  |  |  |
 | Freshwater PAR tiers |  |  | 10 |  |  |  |
 | Reef PAR tiers |  | 6 | 2 |  |  |  |
-| Body mass (length-weight a, b) for the stocking engine | 2 | 152 | 122 |  |  |  |
-| Per-species space factors |  |  |  | 79 |  |  |
+| Body mass (length-weight a, b) for the stocking engine | 10 | 200 | 124 |  |  |  |
+| Per-species space factors |  |  |  | 110 |  |  |
 | Space factor classes |  |  |  | 5 |  |  |
 | Biological media litres per filter (data/filtermedia.ts) |  | 13 |  | 5 |  |  |
 | Gear sizing, minutes, watts, heat loss (tech.json) |  | 8 | 140 | 2 |  | 125 |
 | Category cost / time defaults (demand-defaults.json) |  |  | 252 | 20 |  |  |
 | Shared cost factors: kWh, water, salt, losses (factors.json) |  |  | 6 |  |  | 64 |
-| Per-item retail prices (demand-items.json) |  | 292 | 619 |  |  | 10 |
+| Per-item retail prices (demand-items.json) |  | 325 | 685 |  |  | 10 |
 | Filter and heater specs (data/gear/) |  | 499 |  |  |  | 141 |
 | Tank sizes and prices (tanks.json) |  | 3490 | 22 | 3 |  | 134 |
 | Kit specs and prices (kits.json) |  | 207 |  |  |  |  |
-| Deals (deals.json) |  | 183 |  |  |  | 8 |
+| Deals (deals.json) |  | 185 |  |  |  | 8 |
 | Gear deals (gear-deals.json) |  | 206 |  |  |  |  |
 
-Engine constants (top-level numbers in 30 engine files): 119 documented in FORMULAS, 0 unsourced.
-Numbers written inline in those files' functions (not counted above, a by-hand review list): 393.
+Engine constants (top-level numbers in 30 engine files): 123 documented in FORMULAS, 0 unsourced.
+Numbers written inline in those files' functions (not counted above, a by-hand review list): 400.
 
 ## Work list 1: unsourced values (most user-facing first)
 
@@ -140,7 +140,7 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 
 | file | constants | inline numbers |
 |---|---|---|
-| src/scene/stocking.ts | - | 11 |
+| src/scene/stocking.ts | - | 12 |
 | src/scene/nitrogen.ts | - | 19 |
 | src/scene/lightout.ts | - | 80 |
 | src/scene/kitlight.ts | - | 4 |
@@ -148,17 +148,17 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 | src/scene/lightneeds.ts | - | 1 |
 | src/scene/tech.ts | - | 55 |
 | src/scene/tankfit.ts | - | 10 |
-| src/scene/tankMin.ts | - | 3 |
+| src/scene/tankMin.ts | - | 5 |
 | src/scene/builds.ts | - | 1 |
 | src/scene/plantfit.ts | - | 4 |
 | src/scene/animalfit.ts | - | 2 |
 | src/scene/propagate.ts | - | 23 |
 | src/scene/weight.ts | - | 6 |
-| src/scene/starter.ts | - | 32 |
+| src/scene/starter.ts | - | 34 |
 | src/data/climate.ts | - | 29 |
 | src/data/tankcheck.ts | - | 1 |
 | src/data/aqadvisor.ts | - | 2 |
-| src/demand/engine.ts | - | 69 |
+| src/demand/engine.ts | - | 71 |
 | src/demand/dealmatch.ts | - | 7 |
 | src/demand/dealscene.ts | - | 6 |
 | src/demand/gear.ts | - | 3 |
@@ -171,14 +171,14 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 
 | field | values | why |
 |---|---|---|
-| `CARE *.gh.*` | 176 | FishBase pH / dH range where it lists one, otherwise practice; which rows are which was not recorded |
-| `CARE *.ph.*` | 88 | FishBase pH / dH range where it lists one, otherwise practice; which rows are which was not recorded |
+| `CARE *.gh.*` | 212 | FishBase pH / dH range where it lists one, otherwise practice; which rows are which was not recorded |
+| `CARE *.ph.*` | 124 | FishBase pH / dH range where it lists one, otherwise practice; which rows are which was not recorded |
 | `CARE *.bands.ok` | 75 | group bands, max, sex ratio, depth and tank length: judgement from hobby practice; page named https://petfishonline.com/neon-tetra-tank-size/ |
 | `CARE *.bands.good` | 75 | group bands, max, sex ratio, depth and tank length: judgement from hobby practice; page named https://petfishonline.com/neon-tetra-tank-size/ |
 | `CARE *.bands.great` | 75 | group bands, max, sex ratio, depth and tank length: judgement from hobby practice; page named https://petfishonline.com/neon-tetra-tank-size/ |
 | `CARE *.minLengthMm` | 73 | group bands, max, sex ratio, depth and tank length: judgement from hobby practice; page named https://petfishonline.com/neon-tetra-tank-size/ |
+| `CARE *.phOk.*` | 60 | FishBase pH / dH range where it lists one, otherwise practice; which rows are which was not recorded |
 | `CARE *.sexed.ratio.*` | 42 | group bands, max, sex ratio, depth and tank length: judgement from hobby practice; page named https://guidarium.com/fishes/celestial-pearl-danio-galaxy-rasbora |
-| `CARE *.phOk.*` | 32 | FishBase pH / dH range where it lists one, otherwise practice; which rows are which was not recorded |
 | `CARE *.max` | 19 | group bands, max, sex ratio, depth and tank length: judgement from hobby practice; page named https://modestfish.com/german-blue-ram/ |
 | `CARE *.ghOk.*` | 6 | FishBase pH / dH range where it lists one, otherwise practice; which rows are which was not recorded |
 | `CARE *.harmBelow` | 5 | group bands, max, sex ratio, depth and tank length: judgement from hobby practice; page named https://seriouslyfish.com/species/pseudotropheus-demasoni |
@@ -187,14 +187,14 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 | `CARE *.alone` | 1 | pea puffers are usually advised for a species-only tank: they nip slow fish and fins (common practice and the audit, no page opened); est. (lane CP) |
 | `CARE *.sexed.breedingOnly` | 1 | group bands, max, sex ratio, depth and tank length: judgement from hobby practice; page named https://www.aquariumsource.com/cherry-shrimp |
 | `NEEDS *.par.*` | 62 | band, CO2 and ferts per plant after the planted-tank ratings; no per-plant page recorded |
-| `NEEDS *.band` | 44 | band, CO2 and ferts per plant after the planted-tank ratings; no per-plant page recorded |
-| `NEEDS *.co2` | 32 | band, CO2 and ferts per plant after the planted-tank ratings; no per-plant page recorded |
-| `NEEDS *.ferts` | 32 | band, CO2 and ferts per plant after the planted-tank ratings; no per-plant page recorded |
+| `NEEDS *.band` | 45 | band, CO2 and ferts per plant after the planted-tank ratings; no per-plant page recorded |
+| `NEEDS *.co2` | 33 | band, CO2 and ferts per plant after the planted-tank ratings; no per-plant page recorded |
+| `NEEDS *.ferts` | 33 | band, CO2 and ferts per plant after the planted-tank ratings; no per-plant page recorded |
 | `NEEDS *.dosing` | 12 | band and dosing per coral after reef PAR charts; no per-coral page recorded |
 | `FRESH_TIERS *.{lo,mode,hi}` | 10 | Nathan's PAR tiers, following the planted-tank convention |
 | `REEF_TIERS *.{lo,mode,hi}` | 2 | fish-only tier from the PAR chart |
-| `BODYMASS *.a` | 61 | FishBase has no length-weight row (shrimp, snails, herps): a "keeper-reference" typical adult mass turned into a, b; the reference was not recorded |
-| `BODYMASS *.b` | 61 | FishBase has no length-weight row (shrimp, snails, herps): a "keeper-reference" typical adult mass turned into a, b; the reference was not recorded |
+| `BODYMASS *.a` | 62 | FishBase has no length-weight row (shrimp, snails, herps): a "keeper-reference" typical adult mass turned into a, b; the reference was not recorded |
+| `BODYMASS *.b` | 62 | FishBase has no length-weight row (shrimp, snails, herps): a "keeper-reference" typical adult mass turned into a, b; the reference was not recorded |
 | `TECH gear.*.monthly.months` | 2 | how long a pack lasts at the ref size, "researched 2026-10-19, step 2"; pages not recorded |
 | `FACTORS *.{lo,mode,hi}` | 2 | the lo / hi band is the cheapest and dearest US states, read by eye; not checked per state |
 
@@ -202,9 +202,9 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 
 | field | values |
 |---|---|
-| `CARE *.temp.*` | 230 |
-| `CARE *.tol.*` | 228 |
-| `CARE *.territory.at.*.*` | 32 |
+| `CARE *.temp.*` | 288 |
+| `CARE *.tol.*` | 286 |
+| `CARE *.territory.at.*.*` | 38 |
 | `CARE *.bands.ok` | 29 |
 | `CARE *.bands.good` | 29 |
 | `CARE *.bands.great` | 29 |
@@ -212,19 +212,19 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 | `CARE *.minL` | 18 |
 | `CARE *.sexed.ratio.*` | 12 |
 | `CARE *.max` | 12 |
-| `CARE *.territory.each` | 8 |
+| `CARE *.territory.each` | 10 |
 | `CARE *.group` | 5 |
-| `CARE *.territory.per` | 4 |
+| `CARE *.territory.per` | 5 |
 | `CARE *.care` | 4 |
 | `CARE *.temper` | 3 |
 | `CARE *.minAreaCm2` | 1 |
 | `CARE *.harmBelow` | 1 |
-| `TANKMIN *.vol.gal` | 31 |
+| `TANKMIN *.vol.gal` | 55 |
+| `TANKMIN *.red.L` | 13 |
 | `TANKMIN *.hRed.H` | 12 |
+| `TANKMIN *.red.W` | 10 |
 | `TANKMIN *.green.L` | 9 |
 | `TANKMIN *.green.W` | 6 |
-| `TANKMIN *.red.L` | 6 |
-| `TANKMIN *.red.W` | 3 |
 | `TANKMIN *.hGreen.H` | 3 |
 | `TANKMIN *.groupVol.*.gal` | 2 |
 | `TANKMIN *.groupVol.*.L` | 2 |
@@ -312,6 +312,7 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 | src/scene/lightout.ts | SUB_ALBEDO | assumption | TankLook interpretation |  | diffuse PAR reflectance per substrate: our estimates; only tan sand is bounded by a page (desert sand 0.40 broadband, Wikipedia albedo; research/sourcing/other/E2.json) |
 | src/scene/lightneeds.ts | FRESH_RANGE, REEF_RANGE | derived | derived calculation |  | built from the PAR tiers; LPS reaches 50 over its tier because "some LPS take up to 200 (guide)" |
 | src/scene/lightneeds.ts | MIN_PAR | claimed | TankLook interpretation |  | per-plant minimum PAR for hardy species; the ones marked check are for Nathan to review |
+| src/scene/lightneeds.ts | RESPONSE | claimed | TankLook interpretation |  | PG1 (2026-11-30): per-plant light floor / thrive / algae-over PAR, CO2, liquid vs root tabs, substrate and harm, from the plant response matrix; each row sourced from 2+ fetched pages (research/sourcing/pg1), our reading of them |
 | src/scene/kitlight.ts | TIER_W_PER_GAL, TIER_W_MIN | claimed | TankLook interpretation |  | "ESTIMATES from typical hood LEDs (budget hoods ~4-15 W)"; shown with a "rough" confidence label |
 | src/scene/kitlight.ts | LEVEL_MIN | derived | derived calculation |  | fresh = the FRESH_TIERS lows; reef = midpoints between the wizard reef levels |
 | src/scene/kitlight.ts | MAX_W_PER_GAL | assumption | TankLook interpretation |  | most LED watts per gallon a swap can ask before the tank is the problem (fresh 2.5, reef 6) |
@@ -319,11 +320,13 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 | src/scene/growtime.ts | GROW_RATE | assumption | TankLook interpretation |  | growth multipliers by feeding and plant speed (CO2 helps stems most); not measured |
 | src/scene/animalfit.ts | MIN_SLACK_PCT | assumption | TankLook interpretation |  | a species' smallest tank allows 10 % slack: a 5 gal (19 L) takes a 20 L species |
 | src/scene/tankMin.ts | LARGE_BODY_MM | assumption | TankLook interpretation |  | Decision 3 holds large-bodied swimmers to length + width; which fish count as large-bodied (adult 15 cm / 6 in and over) is our cut, no page states one |
+| src/scene/tech.ts | AIR_VALVE_DEFAULT | assumption | conservative default |  | commit 73f971ae (Nathan 2026-11-27): the air pump valve setting until the owner moves it, 0 shut to 1 wide open; our default, a mostly open valve |
 | src/scene/tech.ts | SUMP_FILL | assumption | conservative default |  | lane SU: a sump runs about half full, the rest is room for the water that drains down from the display when the return pump stops; our estimate, no page opened states a share |
 | src/scene/tech.ts | SUMP_DRAIN_MM, SUMP_LINE_L | assumption | conservative default |  | lane SF (Nathan 2026-10-26: no fixed minimum sump): the water that drains down when the return pump stops, about 1 in over the display surface plus about 0.1 gal from the return line; our estimate, no page opened |
 | src/data/gearCatalog.ts | SKIM_RATED_K | assumption | TankLook interpretation |  | lane GX (Nathan brief 2026-10-27): protein skimmers are rated for about 1.5 to 2 times the tank they really keep clean; the middle, 1.75, is used to state the real tank size; no page opened |
 | src/scene/tech.ts | SUMP_SHARE | assumption | TankLook interpretation |  | lane SU: the sump a display gets until the owner picks one, at least a quarter of its volume (the hobby rule of thumb "20-30 %"; no page opened) and no longer than the display |
 | src/scene/tech.ts | REEF_FLOW_X | assumption | conservative default |  | lane GP: the flow a reef wants from its pumps, as a multiple of the tank volume an hour: about 10x holds soft corals and LPS, 20x SPS (the usual reef-keeping rule of thumb; no page opened here states it). It only caps the coral tier when a real catalogue pump with a listed flow is picked |
+| src/scene/tankfit.ts | POOL_BODY_HEIGHTS | assumption | TankLook interpretation |  | APPROVED by Nathan 2026-11-27 (R200, was R194): a fully aquatic fish in a paludarium pool needs water 1.5 x its body height deep; our judgment, no source. Keeps shallow pools free of fish without a height rule from body length (R150) |
 | src/scene/tankfit.ts | FILTRATION_TARGET | assumption | TankLook interpretation |  | preset filtration targets: cheapest 100 %, balanced 70 % |
 | src/scene/starter.ts | ANIMAL_FILL, KINDS_PER_STOP, LAND_MOST, FULL_READING | assumption | TankLook interpretation |  | how full each starter stop is and how many kinds; land counts kept inside the herp research maxima; the Full stop reads one point under IDEAL_MAX in the stocking engine (lane SR 2026-10-26: a full stocking by a respected keeper is ideal, the experts room-limited lists read a median 74 %) |
 | src/scene/lightproduct.ts | BAR_CHECK | derived | derived calculation |  | median of model / published PAR over 9 LED bars (5-65 W) in air at 12-14 in (reference/par-calibration-data.md D3, Portland Aquarium round-up, no method stated): 27 % below for white-LED, 18 % for planted-RGB lamps; pinned by test/lightfollowups.test.ts |
@@ -334,6 +337,7 @@ Numbers written inline in those files' functions (not counted above, a by-hand r
 | src/scene/tech.ts | KWH_USD | cited | TankLook interpretation | EIA table 5.6.A: US residential 18.31 c/kWh in July 2026 | same 0.17 USD/kWh as factors.json kwhUsd: EIA table 5.6.A, US residential 18.31 c/kWh July 2026 (research/sourcing/other/E1.json) |
 | src/scene/tech.ts | EST_WIDEN, pricePoint | assumption | TankLook interpretation |  | estimated rows get a 25 % wider band; one listed price gets +-10 % for sales and other stores |
 | src/demand/prices.ts | EST_WIDEN | assumption | TankLook interpretation |  | estimated rows get a 25 % wider band |
+| src/demand/engine.ts | BASIC_LED_USD_PER_IN | assumption | conservative default |  | commit 2012eda9 (Nathan 2026-11-26 "probably like $30" for a 48 in kit light): a bundled light with no price of its own is priced as a basic LED bar, $0.50-1.00 an inch (mode $0.70), from the cheapest catalogued bars (AQUANEAT 12 in $7.99, 18-24 in $14.88, Amazon 2026-10-20); an estimate |
 | src/demand/engine.ts | RISK_REPEAT | assumption | TankLook interpretation |  | weight of a repeated risk |
 | src/demand/dealmatch.ts | MIN_SAVING_USD, MIN_SAVING_FRAC, FLOW_OK, HEAT_OK, SIDE_TOL, SIDE_MIN_MM | assumption | TankLook interpretation |  | when a deal counts as a saving and a fit (product choices) |
 | src/demand/gear.ts | L_PER_GAL | cited | source-stated | 1 US gal = 3.785411784 L (definition) | 1 US gal = 3.785 L |
