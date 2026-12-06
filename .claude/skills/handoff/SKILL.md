@@ -22,6 +22,21 @@ handoff point, repeat the "start a new chat" reminder at the end of every reply 
 4. Project state goes in HANDOFF.md; working preferences go in memory; procedures go in skills.
 5. Commit with the `gb-ship` skill.
 
+## Coordinator handoff: verify the successor before you stop (Nathan 2026-12-06)
+"Going forward, a coordinator handoff must include verification that the successor is running and remotely accessible
+before the predecessor stops." So the predecessor coordinator:
+1. Launches the successor itself (`mcp__ccd_session__start_session`, folder = a fetched checkout at origin/main, prompt
+   `You are Coordinator <n>. Read prompts/coordinator-<n>.md and follow it.`). A paste prompt alone is not a handoff.
+   If the app refuses the start (e.g. this chat was itself started by another session and Nathan is on Remote Control),
+   say so at once, hand Nathan the folder and paste prompt, and do NOT stop: keep checking with `list_sessions` until
+   the successor exists, then do steps 2-3.
+2. Confirms with `mcp__ccd_session_mgmt__get_session` that the successor exists and has run a turn on the brief.
+3. Turns Remote Control on for it (`mcp__ccd_session_mgmt__set_remote_control`, enabled true) and confirms
+   `remoteControlState` is "on".
+4. Tells Nathan both facts (running, remote on, with the session link) in its last reply, and only then stops.
+Program lanes are real sessions, not in-process subagents (subagents die with their coordinator chat); the coordinator
+turns Remote Control on for each lane it starts.
+
 ## Hand Nathan the paste prompts (same reply, unasked)
 For each new chat: the folder to open it in (a fetched checkout such as `C:/Users/nreed/Glass-Box-coord` when the shared
 folder is behind origin/main), then the one-line prompt in its own code block:
