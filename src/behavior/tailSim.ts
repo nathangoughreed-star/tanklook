@@ -299,10 +299,11 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** Keep the WHOLE body out of glass, water line, rock, wood and caves: centre, snout and tail are each pushed clear (a long fish used to poke its nose through). */
   function collide(a: Agent, dist: number, tipKeep = a.rad * 0.9) {
     const half = a.spec.len * 0.42, cp = Math.cos(a.pitch * D2R), dx = Math.cos(a.yaw * D2R) * cp * half, dz = -Math.sin(a.yaw * D2R) * cp * half, dy = Math.sin(a.pitch * D2R) * half;
+    let mv1 = 0; const cap1 = Math.max(0.1, 5 * a.sdt) * a.spec.len; // LO1 (R327): the first pass pushed up to 12 mm per sample point per frame with no total cap (a cory jumped 0.74 BL in a 0.05 s step, BV1 trace); now at most a tenth of its length per frame, scaling up with a coarse step (5 BL/s), like the silhouette pass below
     for (let pass = 0; pass < 2; pass++) {
       for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, tipKeep], [-1, tipKeep]] as [number, number][]) {
         const cl = clear(a.x + dx * k, a.y + dy * k, a.z + dz * k, g);
-        if (cl < keep) { const push = Math.min(keep - cl, cl < 0 ? 12 : 3) * (pass === 0 ? 0.6 : 0.4); a.x += g[0] * push; a.y += g[1] * push * 0.6; a.z += g[2] * push; }
+        if (cl < keep) { const push = Math.min(Math.min(keep - cl, cl < 0 ? 12 : 3) * (pass === 0 ? 0.6 : 0.4), Math.max(0, cap1 - mv1)); mv1 += push; a.x += g[0] * push; a.y += g[1] * push * 0.6; a.z += g[2] * push; }
       }
     }
     // R253: then the whole silhouette (fins, a tall or pitched body, a bend): a few passes, each moves it by a share of the worst overlap (distance-proportional, so it eases out, never snaps)
