@@ -790,14 +790,14 @@
       "action": "none",
       "state": "finished",
       "blocker": null,
-      "verified": "2026-12-05T23:37:32Z",
+      "verified": "2026-12-06T00:12:42Z",
       "evidence": [
         "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
         "research/chatgpt/data/PF2-A4-retention/",
         "research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)",
         "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
       ],
-      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
+      "note": "WeakRef fix shipped c983faf81 (merged; Nathan authorized 12-05)"
     },
     "R296": {
       "stage": "live",
