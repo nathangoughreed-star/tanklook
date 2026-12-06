@@ -1,0 +1,4 @@
+ok   planted                            heap 40.2 MiB (0.29/cycle) backing 578 MiB (0.00/cycle) geo 664 tex 109 prog 61 nodes 476 calls 807 tris 3471513
+ok   ss2-blackwater                     heap 40.4 MiB (0.36/cycle) backing 578 MiB (0.00/cycle) geo 639 tex 109 prog 60 nodes 476 calls 713 tris 2246966
+ok   research/perf/stress-scene.json    heap 52.2 MiB (0.27/cycle) backing 588 MiB (0.00/cycle) geo 1080 tex 109 prog 62 nodes 476 calls 2280 tris 7191880
+RETENTION OK (heap slope <= 1 MiB/cycle, geometries and textures flat, rounds >= 2)
