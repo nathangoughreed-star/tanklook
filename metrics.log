@@ -104,3 +104,4 @@
 2026-12-06T10:54:26Z run=47640003600 result=red-3 entries=3 wall_s=600
 2026-12-06T11:05:48Z run=47640937842 result=red-1 entries=1 wall_s=612
 2026-12-06T11:19:22Z run=47641959973 result=green entries=2 landed=e9c5ba0c wall_s=762 oldest_entry_age_s=0 attempts=0
+2026-12-06T11:36:48Z run=47643188945 result=green entries=3 landed=03498ebe wall_s=968 oldest_entry_age_s=0 attempts=0
