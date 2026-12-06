@@ -935,11 +935,11 @@
       "blocker": null
     },
     "R311": {
-      "next": "claude",
-      "action": "RF1 told to merge main (TW1 added provenance FORMULAS lines) and queue now that R309 landed",
-      "state": "executing",
+      "next": "system",
+      "action": "RF1 queued ready/rf1-b21-r310b-2444198ef (93d352b3a): 10 temper values sourced (axolotl 0->2 adds 84 'too aggressive' lines), predation lines read 'sourced flag; size cut-off is our estimate', judgment rows 88->31; then verify on live via R296",
+      "state": "background",
       "stage": "implementing",
-      "verified": "2026-12-06T01:36:51Z",
+      "verified": "2026-12-06T01:39:36Z",
       "blocker": null
     }
   },
