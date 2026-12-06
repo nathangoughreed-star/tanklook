@@ -13,7 +13,7 @@ import { isShrimp3D, shrimpBody } from './shrimp3d';
 
 /** Switches for before/after pictures (every species is drawn in 3D; the flat whole-fish card was removed 2026-10-15). `fade` = the session-10 fixes (turned-away paint fades, card body cut out, body-shape fields, barbels); off = session 9, for pictures. `wrap` = the turned-away paint is smeared lengthwise (bars and spots don't close into hoops over the back and throat); off = session 11's round blur. `merge` = a fish's parts that share a material are one mesh (lane FM: fewer draw calls, same picture); off = one mesh per part, for A/B timing. */
 import { SWIM, SWIM_DECL, SWIM_CONTACT_FN, SWIM_RIG_FN, SWIM_RIG_UNI, SWIM_VERT } from './swim';
-import { LIPS, DISC, discGeometry, barbelPatch, addSweepAttr } from './lipDrive'; // AX1: barbel sweep (flag off = nothing below changes)
+import { LIPS, barbelPatch, addSweepAttr } from './lipDrive'; // AX1: barbel sweep (flag off = nothing below changes)
 import { FINART, FINART_U } from './finArt'; // AX1: pectoral braking flare (flag off = the terms are not compiled in at all: the shader is byte-identical to main)
 export const fish3d = { fade: true, wrap: true, merge: true };
 
@@ -1009,11 +1009,6 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
     const mat = fishMat('barbel:' + art, () => new THREE.MeshBasicMaterial({ color: p.barbelC ? new THREE.Color(p.barbelC) : new THREE.Color(p.shade[2]).multiplyScalar(0.85) }));
     if (LIPS.on) { mat.userData.pre = barbelPatch; mat.userData.lips = true; }
     for (const m of barbelMeshes(p, b, mat)) grp.add(m);
-  }
-  if (LIPS.on && (DISC[art] || DISC[art.replace(/b$/, '')])) { // AX1: sucker-mouth oral disc, flag only (lipDrive.ts)
-    const D = DISC[art] ?? DISC[art.replace(/b$/, '')], sb = surfaceAt(p, D.u, profile(p)(D.u)[1], 0, b), half = Math.abs(surfaceAt(p, D.u - 0.02, 0, 1, 0).z), rz = half * D.w * 0.5, rx = rz * D.len;
-    const mat = fishMat('disc:' + art, () => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(D.col) }); m.userData.pre = barbelPatch; m.userData.lips = true; return m; });
-    const disc = new THREE.Mesh(discGeometry(rx, 0.007, rz), mat); disc.position.set(sb.x - rx * 0.2, sb.y + 0.002, 0); grp.add(disc);
   }
   if (p.barbelTrail) {
     const mat = fishMat('barbelT:' + art, () => { const m = new THREE.MeshBasicMaterial({ color: p.barbelC ? new THREE.Color(p.barbelC) : new THREE.Color(p.shade[2]).multiplyScalar(0.85) }); m.userData.swim = true; return m; });

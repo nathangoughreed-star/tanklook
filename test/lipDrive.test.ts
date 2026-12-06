@@ -1,7 +1,7 @@
 // AX1 run 7: barbel sweep is opt-in and compiled out when off. Off = nothing read or written, no attribute, no patch; on = sweep follows dig / breath, sideways of the barbel.
 import { describe, it, expect, beforeEach } from 'vitest';
 import * as THREE from 'three';
-import { LIPS, LIPS_FORCE, LIP_U, lipDraw, addSweepAttr, barbelPatch, discGeometry, DISC, SWEEP } from '../src/render/lipDrive';
+import { LIPS, LIPS_FORCE, LIP_U, lipDraw, addSweepAttr, barbelPatch, SWEEP } from '../src/render/lipDrive';
 import fishSrc from '../src/render/fish3d.ts?raw';
 import lightSrc from '../src/render/lighting.ts?raw';
 
@@ -45,13 +45,5 @@ describe('lipDrive', () => {
   it('compile-out: fish3d only touches the barbel geometry and material under LIPS.on; the program key only changes for a lips material', () => {
     expect(fishSrc).toContain('if (LIPS.on) m.geometry = addSweepAttr('); expect(fishSrc).toContain('if (LIPS.on) { mat.userData.pre = barbelPatch; mat.userData.lips = true; }');
     expect(lightSrc).toContain("(this.userData.lips ? 'L' : '')");
-  });
-
-  it('oral disc: built only under LIPS.on; radial pulse offsets are zero on the y axis and grow outward', () => {
-    expect(fishSrc).toContain("if (LIPS.on && (DISC[art] || DISC[art.replace(/b$/, '')])) {");
-    expect(Object.keys(DISC).sort()).toEqual(['bristlenose', 'clownpleco', 'oto', 'pleco']);
-    const g = discGeometry(0.05, 0.007, 0.04), a = g.attributes.aBrb, p = g.attributes.position; let mx = 0;
-    for (let i = 0; i < p.count; i++) { expect(a.getY(i)).toBe(0); expect(a.getX(i)).toBeCloseTo(p.getX(i) * 0.25, 6); mx = Math.max(mx, Math.abs(a.getX(i))); }
-    expect(mx).toBeCloseTo(0.0125, 4);
   });
 });
