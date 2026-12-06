@@ -25,7 +25,7 @@ const DIST = opt('dist', 'dist-perf'), VIEW = opt('view', 'planted'), PAIRS = +o
 const W = +opt('w', 1050), H = +opt('h', 850), DPR = +opt('dpr', 1), LOAD = +opt('load', cpus().length);
 const CORES = opt('cores', '4,6,8,10').split(',').map(Number), NCPU = cpus().length;
 const SEED = +opt('seed', 12345), WARM = +opt('warm', 40), WARM_S = +opt('warm-s', 0), DISCARD = +opt('discard', 0); // WARM_S: seconds of back-to-back drawing before measuring (power-state ramp-up); DISCARD: first pairs dropped from every statistic
-const QUERY = opt('query', ''); // PX1: page-address query for the app under test, e.g. '?po1=unicache'
+const QUERY = opt('query', ''), THROTTLE = +opt('throttle', 1); // PX1: --throttle N = CDP CPU throttling rate for the page (lower-end CPU proxy; 1 = off) // PX1: page-address query for the app under test, e.g. '?po1=unicache'
 const EXPR_A = opt('a', 'v.swim=true; v.swimAuto=false; v.sway=true'), EXPR_B = opt('b', EXPR_A);
 const SUITE = ['idle', 'idle-pinned', 'busy', 'busy-pinned', 'busy-pinned-reserved'];
 const CONDS = opt('conds', '') ? opt('conds').split(',') : flag('suite') ? SUITE : [opt('cond', 'idle-pinned')];
@@ -92,6 +92,7 @@ async function run(cond, round) {
     const s = (m, p) => send(m, p, sessionId); await s('Page.enable'); await s('Runtime.enable');
     await s('Page.addScriptToEvaluateOnNewDocument', { source: SEEDER });
     await s('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: DPR, mobile: false });
+    if (THROTTLE > 1) await s('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
     const ev = async (expression, timeout = 600_000) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, timeout }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value; };
     await s('Page.navigate', { url: base });
     await ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(sceneText)}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
