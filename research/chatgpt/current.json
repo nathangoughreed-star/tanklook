@@ -890,11 +890,12 @@
       "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R307": {
-      "next": "nathan",
-      "action": "RF1 queued (ready/rf1-rule-sources-da8a73-3176784e1): flag judgment rows 88->41; 10 source contradictions unfixed; Nathan: (a) fix the 10 contradicted temper values via the RM1 matrix, (b) relabel sourced-flag + estimated-threshold predation lines",
-      "state": "nathan-decision",
+      "next": "none",
+      "action": "RF1 B-21 landed (f216ff06c) and live (build 4586): judgment flag rows 88->41, prey cut-offs labeled estimates. Follow-ups R310/R311. Old failed/rf1-rule-sources-da8a73-3176784e1 is superseded (delete needs Nathan; auto mode refused)",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-05T20:39:26Z"
+      "verified": "2026-12-06T01:01:05Z",
+      "blocker": null
     },
     "R306": {
       "next": "nathan",
