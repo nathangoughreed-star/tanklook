@@ -967,6 +967,14 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T03:06:25Z"
+    },
+    "R316": {
+      "next": "claude",
+      "action": "lane FM1 implementing (R302 backlog under R312)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T03:07:41Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
