@@ -15,6 +15,7 @@ import { groundHeight } from './terrain';
 import { getSpecies } from '../data/species';
 import { groupMinimum } from './groupMin';
 import { scapeSetup, tintFakes, type PlantMode } from './scapes';
+import { eaterSafe } from './eaterSafe';
 import { withChoice } from './tech';
 import { pieceKg } from './setupsheet';
 import { catalogueSizes, fitIn, type AnimalCount } from './tankfit';
@@ -533,7 +534,9 @@ export function recipeBase(a: Archetype | string, tank: TankModel, animals?: Ani
   const pick = (mix: boolean) => seeds.find(s => progresses(arch, at(s, mix), 0.08)) ?? seeds.find(s => progresses(arch, at(s, mix), 0));
   const seedMixed = pick(true), seedPlain = seedMixed === undefined ? pick(false) : undefined, mixed = seedPlain === undefined;
   const seed = seedMixed ?? seedPlain ?? bestStep(seeds.map(s => at(s, true)), seeds, own);
-  return { archetype: arch, tank, animals: roster, build, seed, scenes: at(seed, mixed), mids: [undefined, undefined] };
+  const scenes = at(seed, mixed);
+  for (const d of Object.keys(scenes) as Density[]) eaterSafe(scenes[d], roster.map(r => r.species)); // B-12: a plant-eater tank is drawn with only what survives it (Whole tank, Fill Plants, the style sheet)
+  return { archetype: arch, tank, animals: roster, build, seed, scenes, mids: [undefined, undefined] };
 }
 
 /** The density slider's stops: 0 Open, 2 A Bit of Both (Balanced), 4 Full, and a step between each pair. */
@@ -606,7 +609,7 @@ export function stopScene(base: RecipeBase, stop: number): TankSetup {
   const s = Math.max(0, Math.min(4, Math.round(stop)));
   if (s % 2 === 0) return handOut(base.scenes[s === 0 ? 'open' : s === 2 ? 'balanced' : 'full']);
   const k = s === 1 ? 0 : 1;
-  base.mids[k] ??= drawMid(base, s as 1 | 3);
+  if (!base.mids[k]) { const m = drawMid(base, s as 1 | 3); eaterSafe(m, base.animals.map(r => r.species)); base.mids[k] = m; }
   return handOut(base.mids[k]!);
 }
 
