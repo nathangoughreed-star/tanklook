@@ -4,7 +4,7 @@
 // Rules (Nathan): a check with no data for a species does not fire (counted in `noData`, a small line, not a warning);
 // "Not enough information" only where a requirement truly cannot be assessed (care needs the tool cannot check, temperature with no range).
 import { CARE } from '../data/care';
-import { bettaEvidence } from '../data/evidenceNotes';
+import { NITRATE_EVIDENCE, bettaEvidence } from '../data/evidenceNotes';
 import { toUnits, fmtLenShort, fmtArea, fmtVol } from '../units';
 import { needsOf } from '../data/careNeeds';
 import { openTopProblem } from '../data/lidNeed';
@@ -232,8 +232,8 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
   if (r.contributors.length) {
     const wc = r.nitrogen.waterChange.state;
     // EV4 (R225): the 40 ppm target is a hobby rule of thumb with no cited source for any species here, and it fired Problem on most heavily stocked tanks, so it is a Caution (capped: generators still avoid it)
-    if (wc === 'failure') { add('environment', 'caution', 'Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)'); by.environment[by.environment.length - 1].capped = true; }
-    else if (wc === 'high') add('environment', 'caution', 'High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)');
+    if (wc === 'failure') { add('environment', 'caution', `Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line). ${NITRATE_EVIDENCE}`); by.environment[by.environment.length - 1].capped = true; }
+    else if (wc === 'high') add('environment', 'caution', `High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). ${NITRATE_EVIDENCE}`);
   }
 
   // (e) spatial fullness: room only (water column or floor), never filtration (Nathan 2026-10-27)
