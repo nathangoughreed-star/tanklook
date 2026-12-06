@@ -1030,11 +1030,11 @@
     },
     "R322": {
       "next": "claude",
-      "action": "PO1 (reassigned from planned BHG1): behaviour gate default off, then B-34, B-35 flagged",
+      "action": "BHG1 lane (subagent in C35): behaviour gate default off, then B-34, B-35 flagged",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T08:01:52Z"
+      "verified": "2026-12-06T08:03:34Z"
     },
     "R323": {
       "next": "claude",
