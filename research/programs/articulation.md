@@ -1,0 +1,57 @@
+# Program 3: mouth, jaw, gill, fin and anatomical articulation (R328, lane AX1)
+
+Charter: `PROGRAMS.md`. Owns: fish rig and articulation code, fin and mouth/gill geometry, pipeline hooks (`src/render/mouth.ts`, `mouthParts.ts`, `breathDrive.ts`, `src/data/mouthAnatomy.ts`, fin-fold / fin-pose uniforms in `swim.ts`'s anatomy section only). Does NOT own `swimSim.ts` / `tailSim.ts` (LO1), `src/behavior/**` (BV1), perf code (PX1). Last updated 2026-12-06 (AX1 run 1, milestones 1-3).
+
+## DONE (preserve; Nathan-approved looks are not reopened)
+| Item | State | Commits / files |
+|---|---|---|
+| MG1 feasibility spike: head is one lofted surface; paint moves with vertices; breathing prototype failed visually (side view shows only jaw drop) | closed, prototype not committed | `research/mouth-gills-spike.md`, 203fb1f8 |
+| MG2 gate 1: generic articulated layer (jaw hinge, protrusion, throat, opercular flap, mouth and gill slit cut in the fragment shader, lazy lining meshes), `?scene=mouth1` review tank | done | a4b5f693e; brief `research/mg2-articulated-anatomy-brief.md`, notes `research/mg2-gate1.md` |
+| MG3 oscar polish: lining, gill slit, closed state identical to today (faint lip line and gill edge only), teeth off by default | done | 147a1128d ... 0ef52c535, 21427fe5c (gill picker) |
+| **Gill slit curve: FINAL** (Nathan's 19 clicks, `gillCurve` in `mouthAnatomy.ts`, `?mdbg=1` magenta line confirmed) | FINAL, do not reopen | 21427fe5c, `public/gill-picker.html` |
+| **"Sharper rolled lip rim" try: REJECTED** (reverted 12-01); lips = swell + pink rim tint | closed | decisions.md 12-01 row |
+| MG4 antialiased cut edge (alpha-to-coverage), rim tapers at the corner | done | 6a5f53649, a6f99dde7, d6b8cdcdf |
+| MG5: painted lip line, no dotted closed line, gill cover edge as SHADING only, auto-registration (`userData.moA`) for any fish whose art has an entry; gate 2 betta + neon, `branchio` (betta beard) | done | d27bf56ef, 5e65f8941 |
+| **Oscar mouth APPROVED by Nathan 12-02** | FINAL look | decisions.md 12-02 |
+| MG6 scope (Nathan 12-02): gills for ALL fish; mouth/jaw/lips only 64 mm (about 2.5 in) and up; betta gills-only; neon gills-only | done | 35ebf8414 (`MOUTH_MIN_TL`, `mouthOnFor`) |
+| FB2 resting bottom-fish breath (`uBreath`, head swell) in `swim.ts` | live, kept; fallback only | pre-MG |
+| Fin work: hover pectorals, pelvic cup fix, chromis pectoral, tail fold (stills in `research/fin-check/`) | done 11-25..26 | `research/fin-check/*.png` |
+| R254 dorsal fold channel `uDFold` + `DORSAL_REST`; R258 median-fin tremor/flick for hoverers (`finCalm`, `finAmp`, `pelvicAmp`) | done | 5b5c8725e, 95b982935; `research/behavior/dorsal-fin-posture.md` |
+| R266 fin-fold audit vs the approved cards (122 build-B fish; only the oscar mismatched, now default erect) | done | f601d3f09; `research/visual/fa1` |
+
+## UNFINISHED
+1. **Nothing drives the mouth/gill channels in a normal tank.** The anatomy is registered on oscar, betta and neon, but `gape`, `oper`, `protr`, `throat`, `branchio` are only written by the `?scene=mouth1` review page. (HANDOFF "mouth / gill wiring": needs a feed.) AX1 M3 adds the idle pump behind `?breathe=1`, default OFF (see below).
+2. Only 3 species have anatomy (oscar, betta, neon). The other mouth families (upturned killifish, downturned corydoras, protrusible copperband) are MG2 gate 3, never started. Gate 4 (143 anatomy files) not committed; do not regenerate files before the schema survives gate 3.
+3. Gill landmark passes for the other fish (MG5 open item 3): `gillY`, `gillRear`, `gillHinge`, by family, photo-checked.
+4. Rough spots listed by MG5/MG6: betta gill slit shows water at 25-50 % `oper` (lining `kg` too small); a speck at oscar 100 % gape lower front; no 3/4 views of betta or neon.
+5. Strike / threat / display drivers (gape 0.9, flare 0.95) exist as review mixes only; BV1 owns the behavior that would call them (feed the pose fields).
+6. Fin posture: kribensis, convict, clownfish, blue tang, pea puffer erect-vs-folded photo pairs still to do (`dorsal-fin-posture.md`); pectoral use while braking / turning / backing; fin erection and folding speeds. The angel `finAmp` is constant 0.75, krib/gudgeon fan constant (V31 queue, BV1 / LO1 side).
+7. Reference photo URLs for the oscar head and an open-mouth photo were never recorded (MG4 item 8): `research/mg2-gate1.md` still lacks them.
+8. Size and frame cost were never re-measured after gate 2 (HANDOFF MG5 item 6; heavy benchmark = PX1).
+
+## Next objectives (priority order)
+1. **Idle breathing in live tanks (M3, flagged).** Landed as code behind `?breathe=1` / `__breatheSet`, default OFF. Next step is Nathan's look at the strips in `research/screens/AX1/`, then measured rate, amplitude and phase from RR-AX-1 replace the estimates; temperature feed (tank temp to `BREATHE.tempC`) and an activity term (hovering vs cruising vs resting) follow.
+2. **Gills-only breathing for every fish** (gill landmark passes, item 3 above), by family, photo-checked; the biggest visual win is on stationary fish (pleco, cory, hawkfish, betta, gudgeon).
+3. **Feeding strike and threat feeds**: pose fields from BV1's ethogram, jaw protrusion and gape by feeding mode (RR-AX-2).
+4. **Fin use while hovering, turning, braking** (pectoral sculling, braking flare, reversing) and fin erection / folding in display and at rest (RR-AX-3, RR-AX-4); verify the erect/folded pairs for the five open species.
+5. **MG2 gate 3**: upturned, downturned and protrusible mouth families, deciding shader vs mouth-region mesh; only then gate 4.
+
+## Open decisions (Nathan)
+- D-AX1: turn `?breathe` ON by default (needs the strip, the measured cost from PX1, and his look). Default stays OFF until he says.
+- D-AX2: gills-only breathing visible on small fish at normal zoom or only close up (LOD gate by projected head size, from the MG2 brief).
+- Betta mouth stays gills-only; revisit when he sees it in a normal tank (12-02).
+
+## Research requests
+Files in `requests/` (ChatGPT answers come back as issues; integrate into `research/bio/<topic>.md`).
+| File | Topic | Status |
+|---|---|---|
+| `requests/RR-AX-1.md` | buccal pumping and opercular ventilation vs temperature and activity, with mouth / opercle phase | open (queued 12-06) |
+| `requests/RR-AX-2.md` | jaw protrusion and gape by feeding mode | open |
+| `requests/RR-AX-3.md` | pectoral and median fin use when hovering, turning, braking | open |
+| `requests/RR-AX-4.md` | fin erection and folding in displays and at rest | open |
+
+## M3 (AX1 run 1): idle breathing behind a flag
+- Code: `src/render/breathDrive.ts` (new), a 3-line hook in `mouthDraw` (`src/render/mouth.ts`), `userData.moTl` set at registration in `build.ts`. Pump mixed with MAX() under any real pose input; protrusion untouched; gills-only fish never gape.
+- Estimated parameters (to be replaced by RR-AX-1): rate 1.9 Hz x (60 mm / L)^0.25 clamped 0.7-2.0 (oscar 300 mm: about 1.27 Hz = 76 per minute), Q10 2 about 25 C, amplitudes gape 0.14, oper 0.3, throat 0.25 (the MG3 review mix Nathan saw), cover opens about a quarter cycle after the mouth, resting fish 1.25x amplitude and 0.9x rate.
+- Parity: `test/breathDrive.test.ts` (flag off = channels exactly the pose fields).
+- Strips and cost: `research/screens/AX1/` (see the report in the session notes).

@@ -1,0 +1,109 @@
+# Program 4: performance and frame rate (R329, lane PX1)
+
+Charter: `PROGRAMS.md`. Owner of this file: PX1. Created 2026-12-06 (milestone 1). Machine for every number: Intel Core Ultra 7 165H, Intel Arc Pro iGPU (shared with every other lane), Windows 11, headless Edge D3D11/ANGLE, 1050x850 canvas at DPR 1, Full quality, fx defaults, vsync off.
+
+## 1. State of play (reconciled from PO1, PF1-PF3, R292-R295, B-33)
+
+### DONE (on main)
+| What | Evidence / sha | Result |
+|---|---|---|
+| R292 PF2-A1: viewer.draw skipped redundant work (unconditional `setSize`, style writes, colour read, per-mesh `concat`) | queue `ready/pf2-perf-221ecb9a`; `PF2-A1-A2-A4-writeup-2026-12-03.md` | setSize 30 to 0 per 30 frames; pixel parity within 2/255; speed-up NOT claimed |
+| R295 PF2-A4: `gear3d` live-mesh list holds WeakRefs, so replaced tank scenes can be collected | `c983faf81`, queue `ca15d026f` | Heap climb 15.4 MiB per scene cycle fixed; **re-verified on current main by PX1 2026-12-06: 0.3 MiB per cycle** (section 4) |
+| R294 retention harness (`scripts/perf-retention.mjs`, `compare-retention.mjs`, `perf-ab.mjs`) | `research/perf/pf2/` | Tooling; PX1 adds `scripts/px1-retention-summary.mjs` (pass/fail verdict) |
+| PF1 perf harness (`scripts/perf-harness.mjs`): alternating A/B in one page, pinned cores | `research/perf-harness.md` | A/A ratio repeatable to +-1-3.6 %; absolute ms are not (+-15 to +-75 %) |
+| R300 PO1: delivered-frame bench `scripts/po1-bench.mjs`, scene inventory, hide-bucket attribution | `PO1-pareto-writeup-2026-12-04.md`, `data/PO1-pareto/` | Planted and blackwater are pixel-bound; fish are the CPU cost (9-10 ms of ~15 ms; ~75 % of stress); grains ~14 % of planted GPU; plants ~38 % of planted GPU |
+| R300 `?po1=gov20` (motion governor budget 20 ms, default 26) as an opt-in address flag | `eff752564`, queue `991b7bb0b` | +19-23 % fps in motion on pixel-bound scenes; softer only while the camera moves; OFF unless in the address; first dogfood point (R296 row) |
+| B-33 / R325 cadence benchmark, pose logging and `--vsync` in po1-bench | `3d4dc7d1c`, `ea1267022`, `PO1-B33-cadence-2026-12-06.md` | L6-R1 "one clock" not triggered: light scenes step evenly (CV 0.01-0.2), heavy scenes are cost-throttled |
+
+### FAILED / CLOSED (do not reopen without new evidence)
+| Approach | Why closed |
+|---|---|
+| unicache (skip redundant uniform uploads, `?po1=unicache`) | CPU -2 to -8 ms per frame, but no fps gain on any scene and the p95/p99 draw gaps and long-frame counts got worse (blackwater p95 24 to 38 ms, long frames 1-2 to 47), reproduced under rotated order. Demoted. **Cause of the tail is open** (hypothesis: CPU runs ahead then stalls on GPU back-pressure). Investigating the cause is allowed (new evidence); re-proposing the optimization as is, is not |
+| P-G1 growth-index pruning | Gate failed: 3.4 % of submitted triangles on stress, 0 on planted |
+| PF2-A2 lighting once per draw (R293) | 0.06 ms per frame, below the 0.5 ms target; patch held in `research/perf/pf2/a2-lighting-HELD.patch` |
+| LZ1 A3 lazy fish anatomy | cold-load A/B: 0 of 3 scenes reached the 10 % rule, throttled planted was 11 % slower; reverted |
+| Pinning to get absolute-ms repeatability | Does not work on this shared PC (`perf-harness.md`); only alternating A/B ratios are trusted |
+| Plant geometry B2 | Deferred: no small dominant species set (stress plants average 10 k triangles over 260 meshes) |
+
+### HELD for Nathan (visible compromises; nothing is default)
+- **grain8** (`?po1=grain8`): roughly +11-24 % on gravel-heavy planted tanks, close-up gravel turns faceted.
+- **shadows off** (`?fx=-shadows`, existing switch): +13-25 % on pixel-bound scenes; loses contact and cast shading.
+- **gov16** (`?po1=gov16`): +38-59 % in motion, softer while moving.
+- **cad** (`?po1=cad`): settled redraw cadence 25 ms at 2x cost: +39-46 % settled draws on light scenes; power cost unmeasured.
+- gov20 is the suggested first dogfood point and sits in the R296 dogfood row. Decisions: `PO1-owner-package-2026-12-05.md`.
+
+### UNFINISHED
+- PF3-A6a (`envKey` narrowing) and WK1-A5 (plant worker cleanup): both entries failed in the queue on 12-03 with the cause not established (`failed/pf3-a6a-6d9bcb38`, `failed/wk1-plant-worker-cleanup-1d611d97`). Nobody has re-diagnosed them; not started by PX1.
+- Fish CPU submission (PO1 family A, 9-10 ms of ~15 ms): profiled but no invisible fix has landed.
+- cad power cost, DPR 2 and mobile profile, the owner's own laggy tank, scene-build latency, second GPU tier: untested.
+- Long-session (10+ minutes of swim and sway) heap growth: not measured. The retention harness covers tank switches only.
+
+## 2. Budgets (set 2026-12-06)
+
+**How these were set.** Baselines are medians of the PO1 baseline runs (`research/perf/po1/baseline/`, fixed-quality camera orbit, governor off, 9 runs per scene, unpinned, other lanes' load 17-37 %), cross-checked by the PX1 retention run (`data/PX1-retention/`, settled-swim single draws, medians 20.9 / 18.0 / 43.7 ms CPU, higher because the machine was busier: 45 % CPU busy before the run). Draw calls and triangles are deterministic and exact; heap and GPU object counts are exact after GC. **CPU and GPU ms are not repeatable to better than +-15-75 % across sessions on this PC**, so the ms ceilings below are indicative levels; the enforceable contract is the **delta against the same build with the flag off, measured by alternating frames** (section 3). The GPU timer is bimodal (about 24 ms or 75-130 ms for the same planted scene), so GPU ms is a diagnostic, not a gate.
+
+| Metric (per frame, p50 / p95) | planted | blackwater | stress (72x24x24, 260 plants) |
+|---|---|---|---|
+| Baseline CPU submit ms (p50 / p95) | 14.5 / 19.2 | 10.2 / 14.3 | 27.8 / 43.0 |
+| **CPU ceiling** (baseline + reserve) | **16 / 22** | **12 / 16** | **32 / 48** |
+| Baseline GPU ms (p50, diagnostic) | 13.9 (24 in the normal-mode hide runs) | 10.4 (about 24) | 27.6 (timer noisy) |
+| **GPU ceiling** (indicative) | **16 / 24 hide-run mode** | **12 / 25** | **31** |
+| Baseline draw gap p95 (fixed orbit) | 20 ms | 15 ms | 44 ms |
+| **Draw-gap p95 ceiling** | **23 ms** | **18 ms** | **50 ms** |
+| Baseline draw calls | 826 | 705 | 2316 |
+| **Draw-call ceiling** | **900** | **780** | **2500** |
+| Baseline triangles | 3.48 M | 2.25 M | 7.21 M |
+| **Triangle ceiling** | **3.7 M** | **2.4 M** | **7.6 M** |
+| Baseline JS heap after GC (steady) | 40 MiB | 40 MiB | 52 MiB |
+| **JS heap ceiling** | **48 MiB** | **48 MiB** | **60 MiB** |
+| GPU/engine objects (steady, current) | 664 geometries, 109 textures, 61 programs | 639, 109, 60 | 1080, 109, 62 |
+| **Object ceilings** | geometries 750, textures 120, programs 70 | 720 / 120 / 70 | 1150 / 120 / 70 |
+| Active geometry bytes (current) | 87 MiB | 45 MiB | 218 MiB |
+| **Geometry bytes ceiling** | 95 MiB | 50 MiB | 235 MiB |
+| Backing storage (ArrayBuffer, whole page after the three-scene cycle) | 578 MiB | 578 MiB | 588 MiB |
+| **Backing-storage ceiling** | 640 MiB | 640 MiB | 650 MiB |
+| Retention slope (heap per scene-switch cycle) | **<= 1 MiB** (measured 0.3) | | |
+
+GPU memory in bytes is not exposed by WebGL; geometry bytes plus texture and program counts stand in for it (the harness reads them).
+
+### Reserve for new behavior and articulation systems (inside the ceilings above)
+The reserve is the whole gap between baseline and ceiling; it is the only headroom new systems may use, **combined**. Provisional split (the coordinator may reallocate; each system states its actual use in its own evidence file):
+
+| Resource (planted / blackwater / stress) | Total reserve | BV1 behavior | LO1 locomotion | AX1 articulation |
+|---|---|---|---|---|
+| CPU p50 ms | 1.5 / 1.8 / 4.2 | 0.6 / 0.7 / 1.7 | 0.5 / 0.6 / 1.3 | 0.4 / 0.5 / 1.2 |
+| CPU p95 ms | 2.8 / 1.7 / 5 | 1.1 / 0.7 / 2.0 | 0.9 / 0.5 / 1.5 | 0.8 / 0.5 / 1.5 |
+| Draw calls | 74 / 75 / 184 | 5 % | 5 % | 90 % |
+| Triangles | 0.22 M / 0.15 M / 0.4 M | 0 | 0 | 100 % |
+| JS heap MiB | 8 / 8 / 8 | 3 | 2 | 3 |
+| GPU ms (indicative) | 2 / 1.5 / 3 | 0 | 0 | 100 % |
+
+Behavior and locomotion draw nothing, so their GPU, call and triangle shares are zero; articulation geometry takes those. Per-fish CPU cost times the scene's fish count (planted 31) must fit the CPU row: for example 0.6 ms for BV1 on planted is 19 microseconds per fish per frame.
+
+## 3. How a new system proves it fits (before its default flips)
+1. **Flag off = no change.** With the flag off, calls and triangles are identical to main and frozen-clock stills differ only at the A/A floor (a few dozen pixels, max channel delta 1).
+2. **Alternating A/B in one page**, flag on vs flag off, same build, through `scripts/lowprio.ps1` (`scripts/perf-harness.mjs --a/--b`, or `scripts/po1-bench.mjs` with a plan whose two configs differ only in the flag). At least 300 alternating pairs per run, at least 5 fresh-browser runs, an A/A run in the same session. Report the median over runs of the per-run delta in ms (ratio times baseline p50) and p95.
+3. **Detectability.** The A/A floor is about +-1-3.6 %, which is 0.2-0.5 ms of planted CPU. A share smaller than that (LO1's 0.5 ms) cannot be proven on one fish set: run the system on an amplified scene (the stress scene, or 3-4x the fish) and divide by the amplification, and state the factor.
+4. **Pass rules** (all five, per scene, planted + blackwater + stress): (a) CPU delta p50 and p95 within the system's share; (b) draw calls and triangles delta exact and within the share; (c) draw-gap p95/p99 and long-frame counts (over 33 and 50 ms) not worse than the A/A spread (the unicache lesson: a CPU saving or cost is not the whole story); (d) memory: `node scripts/perf-retention.mjs --scenes planted,ss2-blackwater,research/perf/stress-scene.json --rounds 6` with the flag on, then `node scripts/px1-retention-summary.mjs <report.json>` prints RETENTION OK (heap slope <= 1 MiB per cycle, geometries and textures flat) and steady heap within the share; (e) a settled-view still pair if anything is drawn.
+5. **Record**: evidence file `research/chatgpt/<LANE>-<topic>-<date>.md` with the raw runs, the load of other lanes during each run (the bench records CPU busy before and after), and a line "uses X of Y reserve". If the use exceeds the share, the lane asks the coordinator to reallocate, or optimizes first.
+6. Flipping a default, or anything visible, is Nathan's decision (`node scripts/state-set.mjs ...`).
+
+## 4. Milestone 2 result: memory retention verified (2026-12-06)
+Question: after the R295 fix (`c983faf81`) does heap, GPU geometry or texture count still grow across tank switches on current main (`e9c5ba0c6`)?
+Method: `perf-retention.mjs`, dev server, planted then blackwater then stress then back to planted, 6 rounds, GC before every sample, undo history cleared by the script, via `lowprio.ps1`.
+Result (`research/chatgpt/data/PX1-retention/summary.txt`): heap slope (rounds 2-6) planted 0.29, blackwater 0.36, stress 0.27 MiB per cycle (the earlier unfixed figure was 15.6 MiB, same script: `node scripts/px1-retention-summary.mjs research/perf/pf2/a4-a.json` reports FAIL). Backing storage flat (0.00 per cycle), GPU geometries, textures (109), programs and DOM nodes flat from round 2. The earlier "+1 gpuTexture per cycle" residual is gone. The tiny remaining heap growth decelerates (blackwater +0.7, +0.5, +0.1, +0.2 MiB per cycle) and is not proven zero past 6 cycles. Closed as fixed; not covered: long sessions without tank switches, DPR 2, a user's saved tank, picker-open and UI churn.
+
+## 5. Next objectives (priority order)
+1. **Equivalent-fidelity fish CPU submission.** Fish are 9-10 ms of ~15 ms CPU on planted and blackwater and ~75 % of stress. First step, new evidence only: find the cause of unicache's p95/p99 tail (alternating-frame test with GPU fence/flush after draw to see if the stall is back-pressure), because the same mechanism will punish any CPU-side saving. Then profile the fish draw path for invisible work. Pixel-diff at the A/A floor required.
+2. **CPU/GPU bottleneck isolation on stress.** Stress is CPU and GPU limited together (39 ms each at quarter size); per-pass GPU attribution is unreliable there because of the timer. Use alternating-frame deltas and a CPU-only draw (skip submit) test to produce a per-scene limiter table that BV1/LO1/AX1 budget against.
+3. **Frame pacing of the settled loop.** B-33 showed pose steps are even in light scenes and cost-throttled in heavy ones (planted 11-12 poses a second, stress 3.5-5.9). Candidate: cheaper sway draws (cull and skip static meshes) so the throttle wait shrinks. Flag, default off.
+4. **Large-tank scalability.** Scaling curve (plants and fish count versus CPU and GPU ms) on a generated family around the stress scene to find where it stops being usable, and which term grows superlinearly.
+5. **Long-session memory and scene loading.** Ten-minute swim and sway heap trace (not yet measured) and scene-build latency per tank; then lower-end profiles (CPU and GPU throttle, DPR 2, mobile-like canvas), which need Nathan's say on target hardware.
+
+## 6. Open decisions for Nathan
+- gov20 as the first dogfood point (already in R296), then whether gov16, grain8, shadows off or cad are ever acceptable (four questions in `PO1-owner-package-2026-12-05.md`).
+- Target hardware tier for the lower-end objective (what to protect: a 5-year-old laptop iGPU, a phone?). Until he names one, objective 5 stays a measurement only.
+- Whether the reserve split in section 2 stands, or BV1/LO1/AX1 should share it differently (coordinator).
+
+## Research requests
+None open. Candidate for ChatGPT review of this plan: PR #3 packet with the budget table and the pass rules.

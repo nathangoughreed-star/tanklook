@@ -6,6 +6,8 @@
 // step() allocates nothing: per-fish state lives in typed arrays, scratch values are locals.
 import { rng } from '../art/paint';
 import { ACT } from './swimTypes';
+import { shoalShare } from './shoalPatch';
+import { beatRate, BEAT_EXEMPT } from './beatSpeed';
 import type { MakeSwimSim, SwimField, SwimOpts, SwimPose, SwimSim, SwimmerSpec, V3 } from './swimTypes';
 import { makeIsItem, pickHomes } from './swimHome';
 
@@ -19,6 +21,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
   // BH4 flagged pilot (off unless behavior/mixSim.ts passes a controller): pf = fish whose turns are short curvature pulses, labF = held in the lab tank, kickNow = a burst began this step
   const pc = opts?.pulse ?? null, pf = new Uint8Array(n), labF = new Uint8Array(n), kickNow = new Uint8Array(n), pmv: [number, number] = [0, 0], labTgt = new Float64Array(n).fill(NaN);
   if (pc) for (let i = 0; i < n; i++) pf[i] = pc.flag(fish[i].kind) ? 1 : 0;
+  const bsOn = !!opts?.beatSpeed, bsNo = new Uint8Array(n); for (let i = 0; i < n; i++) bsNo[i] = BEAT_EXEMPT.has(fish[i].kind ?? '') ? 1 : 0; // R322 B-34
   const F = () => new Float64Array(n);
   const px = F(), py = F(), pz = F(), hx = F(), hy = F(), hz = F(), spd = F();
   const dsx = F(), dsy = F(), dsz = F(), gmarg = F(), pace = F(), rad = F(), len = F(), cruise = F(), turn = F(), band0 = F(), band1 = F(), marg = F();
@@ -50,6 +53,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
   const restFlag = new Uint8Array(n), digSt = new Uint8Array(n), hasDig = new Uint8Array(n);
   const fanIdx = new Int8Array(n), mode = new Uint8Array(n), gi = new Int32Array(n).fill(-1), bottom = new Uint8Array(n), tight = new Uint8Array(n);
   // FB2: which of pulse-glide / slow cruise / hover comes next (seeded, by the species' time shares; each lasts 5-15 s so the shares are time shares)
+  const pickSubS = (i: number) => { const u = RS(); return u < mx0[i] ? 0 : u < mx0[i] + mx1[i] ? 1 : 2; }; // B-35's own stream
   const pickSub = (i: number) => { const u = R(); return u < mx0[i] ? 0 : u < mx0[i] + mx1[i] ? 1 : 2; };
   // BR: relations. rv = vertical half-extent (half the drawn body height); prt = pair partner; kd = kind index; stT = alarm time left (stX/Y/Z where it came from);
   // chT = rush time left (chTg its target, chGuard 1 = a guard rush); chCd / gdCd = cooldowns. A stream of its own (RE): a peaceful tank's other randomness does not move.
@@ -73,6 +77,10 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
   const GF = () => new Float64Array(G);
   const gcx = GF(), gcy = GF(), gcz = GF(), ghx = GF(), ghy = GF(), ghz = GF(), gpol = GF(), gspread = GF();
   const ggx = GF(), ggy = GF(), ggz = GF(), ggT = GF(), gModeT = GF(), gSide = GF(), gPh = GF(), gSpeedW = GF();
+  // R322 B-35 (flag opts.shoal, default off; its own random stream RS so a run with the flag off is bit-identical): gShoal = 1 while the group is a loose shoal (each fish keeps its own
+  // style clock and heading), 0 = a school (follows gSub after a personal delay of 0-3 s); gShoalK eases the alignment weight between the two; subSeen / subDly = what the fish has
+  // caught up to and its pending delay
+  const shoalOn = !!opts?.shoal, RS = rng(seed ^ 0x3c6ef372), gShoal = new Uint8Array(G), gShoalT = new Float64Array(G), gShoalK = new Float64Array(G), subSeen = new Uint8Array(n), subDly = new Float64Array(n).fill(-1);
   const gRest = new Float64Array(G), gSub = new Uint8Array(G), gSubT = new Float64Array(G), gHov = new Float64Array(G), gMode = new Uint8Array(G), gTight = new Uint8Array(G), gBottom = new Uint8Array(G);
 
   const FAN = [0, 0.6, -0.6, 1.2, -1.2, 1.9, -1.9, 2.6, -2.6]; // radians off the heading
@@ -213,7 +221,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
   }
   for (let g = 0; g < G; g++) {
     const f = gFirst[g]; gHov[g] = hov[f]; gRest[g] = restS[f]; gTight[g] = tight[f]; gBottom[g] = bottom[f]; gSide[g] = R() < 0.5 ? -1 : 1; gPh[g] = R() * 6.28; gSpeedW[g] = 0.2 + R() * 0.3;
-    gSub[g] = sRate[f] > 0 && !bottom[f] ? pickSub(f) : 0; gSubT[g] = 5 + R() * 10;
+    gSub[g] = sRate[f] > 0 && !bottom[f] ? pickSub(f) : 0; gSubT[g] = 5 + R() * 10; if (shoalOn) { gShoal[g] = RS() < shoalShare(fish[f].kind) ? 1 : 0; gShoalT[g] = 20 + RS() * 40; gShoalK[g] = gShoal[g]; }
     gcx[g] = gcy[g] = gcz[g] = 0;
     for (let m = gStart[g]; m < gStart[g + 1]; m++) { const i = gMem[m]; gcx[g] += fish[i].home.x; gcz[g] += fish[i].home.z; }
     gcx[g] /= gN[g]; gcz[g] /= gN[g]; ghx[g] = 1; ggx[g] = gcx[g]; ggy[g] = fish[f].home.y; ggz[g] = gcz[g];
@@ -224,7 +232,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
 
   // ---- FB1: hold direction (a hovering fish keeps its heading, turned a little at each nudge)
   function setHold(i: number, a: number) {
-    const g = gi[i]; let sx = g >= 0 ? ghx[g] : hx[i], sz = g >= 0 ? ghz[g] : hz[i]; // a school hovers facing the way the school was heading
+    const g = gi[i], sch = g >= 0 && !(shoalOn && gShoal[g] === 1); let sx = sch ? ghx[g] : hx[i], sz = sch ? ghz[g] : hz[i]; // a school hovers facing the way the school was heading
     let hh = Math.sqrt(sx * sx + sz * sz); if (hh < 1e-6) { sx = hx[i]; sz = hz[i]; hh = Math.sqrt(sx * sx + sz * sz) || 1; }
     const ang = (R() - 0.5) * 2 * (g >= 0 ? a * 0.5 : a), c = Math.cos(ang), s = Math.sin(ang), ux = sx / hh, uz = sz / hh;
     holdX[i] = ux * c - uz * s; holdZ[i] = ux * s + uz * c;
@@ -401,7 +409,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
   function alarm(i: number, x: number, y: number, z: number) {
     if (stT[i] > 1.5) return;
     stT[i] = 2 + RE() * 2; stX[i] = x; stY[i] = y; stZ[i] = z;
-    if (sRate[i] > 0 && !bottom[i]) { pulseT[i] = 0; const g = gi[i]; if (g >= 0) { gSub[g] = 0; gSubT[g] = 3 + RE() * 4; } else { subMode[i] = 0; subT[i] = 4 + RE() * 4; } }
+    if (sRate[i] > 0 && !bottom[i]) { pulseT[i] = 0; const g = gi[i]; if (g >= 0) { gSub[g] = 0; gSubT[g] = 3 + RE() * 4; if (shoalOn) { gShoal[g] = 0; gShoalT[g] = Math.max(gShoalT[g], 8 + RS() * 6); subSeen[i] = 0; subDly[i] = -1; } } else { subMode[i] = 0; subT[i] = 4 + RE() * 4; } }
     if (hb[i] && chT[i] <= 0 && hS[i] < 2) { hS[i] = 1; hT[i] = 0; hDur[i] = hH0[i] + RE() * (hH1[i] - hH0[i]); }
   }
   /** An alarm at a point: everyone within `radius` (mm) bolts; a school turns together (all of it goes if any of it was in range). */
@@ -539,6 +547,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       ggT[g] += dt;
       const f = gFirst[g], dd = Math.sqrt((ggx[g] - gcx[g]) ** 2 + (ggz[g] - gcz[g]) ** 2);
       if (dd < len[f] * 1.5 + gspread[g] * 0.5 || ggT[g] > 45) groupGoal(g);
+      if (shoalOn) { gShoalT[g] -= dt; if (gShoalT[g] <= 0) { gShoal[g] = RS() < shoalShare(fish[gFirst[g]].kind) ? 1 : 0; gShoalT[g] = 20 + RS() * 40; } gShoalK[g] += (gShoal[g] - gShoalK[g]) * Math.min(1, dt / 3); }
       if (sRate[gFirst[g]] > 0 && !gBottom[g]) { gSubT[g] -= dt; if (gSubT[g] <= 0) { gSub[g] = pickSub(gFirst[g]); gSubT[g] = 5 + R() * 10; } } // FB2: the school switches style together
       if (gBottom[g] || gHov[g] > 0) {
         gModeT[g] -= dt;
@@ -586,7 +595,10 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       let sk = 0; if (stT[i] > 0) { stT[i] -= dt; sk = clamp(stT[i] / 2, 0, 1); } // BR: alarm strength: full for the first 0-2 s, then fading
       if (sRate[i] > 0) {
         const was = subMode[i];
-        if (g >= 0) subMode[i] = gSub[g]; else { subT[i] -= dt; if (subT[i] <= 0) { subMode[i] = pickSub(i); subT[i] = 5 + R() * 10; } }
+        if (g >= 0 && shoalOn && !bottom[i]) {
+          if (gShoal[g] === 1) { subT[i] -= dt; if (subT[i] <= 0) { subMode[i] = pickSubS(i); subT[i] = 5 + RS() * 10; } subSeen[i] = subMode[i]; } // a shoal: every fish on its own clock
+          else { if (subSeen[i] !== gSub[g]) { if (subDly[i] < 0) subDly[i] = RS() * 3; subDly[i] -= dt; if (subDly[i] <= 0) { subSeen[i] = gSub[g]; subDly[i] = -1; } } subMode[i] = subSeen[i]; } // a school: follows after a personal delay
+        } else if (g >= 0) subMode[i] = gSub[g]; else { subT[i] -= dt; if (subT[i] <= 0) { subMode[i] = pickSub(i); subT[i] = 5 + R() * 10; } }
         if (subMode[i] === 0 && was !== 0) { pulseT[i] = 0.3 + R() * 0.7; pulseP[i] = pulseT[i] + 0.4; burstLeft[i] = 0; pv0[i] = 0; jitA[i] = 0; } // coming out of a hover or a cruise: the first pulse is a beat away, not at once
       }
       // burst-and-coast: when a pulse is due, a short burst starts and the heading is nudged by a few degrees (toward the goal / school, which `wish` already is)
@@ -638,7 +650,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
         const dc = Math.sqrt(dxc * dxc + dyc * dyc + dzc * dzc);
         over = Math.max(0, (dc - r0) / r0);
         if (over > 0.8) ownT[i] = 0;
-        let wg = (t ? 0.7 : 0.6), wa = (t ? 1 : 0.35);
+        let wg = (t ? 0.7 : 0.6), wa = (t ? 1 : 0.35); if (shoalOn && t) wa = 1 - 0.8 * gShoalK[g]; // B-35: a shoal does not match headings (weight 1 -> 0.2)
         if (ownT[i] > 0) { wg = 1; wa = 0.1; }
         let wc = (t ? 0.35 : 0.12) + (t ? 2 : 1.2) * over; wc *= dc < r0 ? dc / r0 : 1; if (ownT[i] > 0 && over < 0.8) wc *= 0.3; wc = Math.min(wc, 2.5 * (1 + sk));
         if (sk > 0 && t) wc *= 1 + 1.5 * sk; // a school tightens when alarmed
@@ -898,7 +910,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
         if (effS[i] > 0.01) calmT = Math.min(2.2, Math.max(calmT, 0.5) + effS[i]); // working against the current: a wider beat
         calmS[i] += (calmT - calmS[i]) * Math.min(1, dt * (pulsing2 ? 14 : 3));
         { const bT = restS[i] > 0 && isB && mode[i] === REST && dst === 0 && spd[i] < L * 0.05 ? 1 : 0; breathS[i] += (bT - breathS[i]) * Math.min(1, dt * 2); if (restS[i] > 0) P.breath = breathS[i]; }
-        P.fan = fanS[i]; P.calm = calmS[i]; P.dig = sunk; P.beat = 1 + 0.7 * effS[i]; if (sRate[i] > 0) P.sub = mode[i] === MOVE ? subMode[i] : 2; }
+        P.fan = fanS[i]; P.calm = calmS[i]; P.dig = sunk; P.beat = (bsOn && mode[i] === MOVE && dst === 0 && !bsNo[i] ? beatRate(spd[i] / L, L) : 1) * (1 + 0.7 * effS[i]); if (sRate[i] > 0) P.sub = mode[i] === MOVE ? subMode[i] : 2; }
       if (pf[i] === 1) pc!.pose(i, P);
       if (fgS[i] && digK[i] <= 0.001) pt = -16 - 12 * Math.sin(T * 9 + ph2[i]) * Math.sin(T * 1.3 + ph1[i]) ** 2; // BR2: snout down, a quick dip every second or so
       if (hb[i] && hS[i] === 5) pt += -22 + 8 * Math.sin(T * 15 + ph1[i]); // FB3: pecking: the snout bobs at the surface
