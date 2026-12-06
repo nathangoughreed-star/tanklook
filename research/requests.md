@@ -177,7 +177,8 @@ Answered 11-13: decisions 2, 3, 5 (mock up Print), 6-14, most of 4; R8 fix; R10 
 | R321 | 12-06 | B-19 default predation Caution by trophic level and size, behind a flag (default off) with the hand-checked list of new lines, after B-11. Nathan 12-06 "B-19 predation (flag-off)" | HN1 | - | - | - | assigned 12-06 after R313 lands |
 | R322 | 12-06 | Tier 5 L4-R4 behaviour-system go-live gate (per species, as planned in research/behavior/bh1-first-slice.md), default off; then B-34 speed-coupled tail beat (live sim) and B-35 school patch, both behind flags. Nathan 12-06 "Tier 5 behaviour gate"; B-34/35 under R312 | BHG1 | - | - | - | proposed 12-06; lane starts on Nathan's next turn |
 | R323 | 12-06 | B-25 result-card fix buttons + "Make it mine" opens the next undone step; then B-14 held-back animals shown greyed with reasons on search (R302 backlog, under R312) | FM1 | - | - | - | assigned 12-06 after R316 |
-| R324 | 12-06 | B-31 four generator correctness fixes, B-30 fx harness hygiene, then B-32 offline coverage replay (measure only) (R302 backlog, under R312) | GN1 | - | - | - | proposed 12-06; lane starts on Nathan's next turn |
+| R324 | 12-06 | B-31 four generator correctness fixes, B-30 fx harness hygiene, then B-32 offline coverage replay (measure only) (R302 backlog, under R312) | FM1 | - | - | - | assigned 12-06 to FM1 (planned GN1 lane not needed) |
+| R325 | 12-06 | B-33 L6 D1 cadence benchmark inside PO1: fish pose updates and frame gaps recorded separately; decides Tier 5 L6-R1 one clock (measure only; R302 backlog, under R312) | PO1 | - | - | - | assigned 12-06 |
 
 ## Closed (seen on live)
 
