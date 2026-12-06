@@ -8,13 +8,11 @@
    "peacockgudgeon",
    "clownkilli",
    "livingstonii",
-   "boxfish",
    "scarletbadis",
    "oto",
    "yellowtang",
    "foxface",
-   "copperband",
-   "axolotl"
+   "snowflakemoray"
   ],
   "full": [
    "ember",
@@ -30,8 +28,7 @@
    "yellowtang",
    "bluetang",
    "foxface",
-   "copperband",
-   "axolotl"
+   "snowflakemoray"
   ],
   "rated09": [
    "cardinal",
@@ -48,11 +45,8 @@
    "kadango",
    "livingstonii",
    "syno",
-   "bicolorblenny",
-   "elephantnose",
    "boxfish",
    "bluedamsel",
-   "dwarfchainloach",
    "agassizii",
    "scarletbadis",
    "oto",
@@ -62,17 +56,13 @@
    "bluetang",
    "koletang",
    "foxface",
+   "flameangel",
    "lawnmowerblenny",
-   "orchiddottyback",
-   "domino",
    "flamehawk",
    "copperband",
-   "nasotang",
+   "snowflakemoray",
    "pajamacardinal",
-   "yellowtailblue",
-   "tailspotblenny",
-   "coralbeauty",
-   "axolotl"
+   "coralbeauty"
   ]
  },
  "caution": {
@@ -141,22 +131,13 @@
     "site": "Guidarium"
    },
    {
-    "id": "boxfish",
-    "name": "Yellow boxfish",
-    "tank": "125 gal",
-    "ratedGal": 125,
-    "volGal": 203.2,
-    "ratio": 0.62,
-    "site": "averaged retail and care pages"
-   },
-   {
     "id": "scarletbadis",
     "name": "Scarlet badis",
     "tank": "5.5 gal",
     "ratedGal": 5.5,
-    "volGal": 10.5,
-    "ratio": 0.52,
-    "site": "averaged care pages"
+    "volGal": 10,
+    "ratio": 0.55,
+    "site": "Aquarium Source"
    },
    {
     "id": "oto",
@@ -181,27 +162,18 @@
     "name": "Foxface rabbitfish",
     "tank": "55 gal",
     "ratedGal": 55,
-    "volGal": 85,
-    "ratio": 0.65,
-    "site": "averaged retail and care pages"
-   },
-   {
-    "id": "copperband",
-    "name": "Copperband butterflyfish",
-    "tank": "55 gal",
-    "ratedGal": 55,
-    "volGal": 87,
-    "ratio": 0.63,
-    "site": "averaged retail and care pages"
-   },
-   {
-    "id": "axolotl",
-    "name": "Axolotl",
-    "tank": "5.5 gal",
-    "ratedGal": 5.5,
-    "volGal": 10,
+    "volGal": 100,
     "ratio": 0.55,
-    "site": "Axolotl.org"
+    "site": "guides"
+   },
+   {
+    "id": "snowflakemoray",
+    "name": "Snowflake moray eel",
+    "tank": "30 gal breeder",
+    "ratedGal": 30,
+    "volGal": 50,
+    "ratio": 0.6,
+    "site": "Freshmarine"
    }
   ],
   "atPlannerTank_full": [
@@ -218,8 +190,7 @@
    "yellowtang",
    "bluetang",
    "foxface",
-   "copperband",
-   "axolotl"
+   "snowflakemoray"
   ],
   "afterWidthFloor_rated": [
    {
@@ -258,14 +229,9 @@
     "ratio": 0.44
    },
    {
-    "id": "boxfish",
-    "tank": "125 gal",
-    "ratio": 0.62
-   },
-   {
     "id": "scarletbadis",
     "tank": "5.5 gal",
-    "ratio": 0.52
+    "ratio": 0.55
    },
    {
     "id": "oto",
@@ -280,12 +246,12 @@
    {
     "id": "foxface",
     "tank": "55 gal",
-    "ratio": 0.65
+    "ratio": 0.55
    },
    {
-    "id": "copperband",
-    "tank": "55 gal",
-    "ratio": 0.63
+    "id": "snowflakemoray",
+    "tank": "30 gal breeder",
+    "ratio": 0.6
    }
   ],
   "atGroupMinimum": [
@@ -317,16 +283,10 @@
     "ratio": 0.44
    },
    {
-    "id": "boxfish",
-    "n": 1,
-    "tank": "125 gal",
-    "ratio": 0.62
-   },
-   {
     "id": "scarletbadis",
     "n": 1,
     "tank": "5.5 gal",
-    "ratio": 0.52
+    "ratio": 0.55
    },
    {
     "id": "yellowtang",
@@ -338,19 +298,13 @@
     "id": "foxface",
     "n": 1,
     "tank": "55 gal",
-    "ratio": 0.65
-   },
-   {
-    "id": "copperband",
-    "n": 1,
-    "tank": "55 gal",
-    "ratio": 0.63
-   },
-   {
-    "id": "axolotl",
-    "n": 1,
-    "tank": "5.5 gal",
     "ratio": 0.55
+   },
+   {
+    "id": "snowflakemoray",
+    "n": 1,
+    "tank": "30 gal breeder",
+    "ratio": 0.6
    }
   ]
  },

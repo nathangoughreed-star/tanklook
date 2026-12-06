@@ -4,7 +4,8 @@
 // "Decisions"): per species a RED line, the minimum (below it the species fails), and an optional GREEN line, the Recommended mark (at or
 // above it all is well); between the two = yellow, "below the recommended size", allowed. Data: src/data/tankmin.json (scripts/tank-min-data.mjs
 // from research/sourcing/tank-minimum/summary.json); every value is sourced, sourced (est) or derived (est) from a gallon figure.
-// Each measure is held on its own (no surplus covers a shortfall); water volume is never a gate (Decision 2): it only gives the yellow note.
+// Each measure is held on its own (no surplus covers a shortfall); water volume is never a gate (Decision 2): it gives the yellow note, and below
+// VOL_CAUTION of the sourced gallon figure a Caution (R309, 2026-12-05). R309 also adds a red width floor for fish that must turn (turnclear.ts).
 // Percent = what the tank would have to be / what it is, so 100 = exactly the line and over 100 = short of it, like the other bars.
 import TM from '../data/tankmin.json';
 import { getSpecies, type Species } from '../data/species';
@@ -16,6 +17,7 @@ import { footprint } from './shape';
 import { countsAgainstWater } from './stocking';
 import { MIN_SLACK_PCT } from './animalfit';
 import { SUBSTRATE_CAP, volume, waterY } from './physics';
+import { widthFloorMm, WIDTH_FLOOR_SITE } from './turnclear';
 import type { TankSetup } from './types';
 
 /** Where a value comes from (Decision 5): a page states it; a page states it without conditions; or worked out from a gallon figure via the smallest catalogue tank holding it. */
@@ -35,6 +37,9 @@ export const minDataOf = (id: string): MinData | undefined => lines[id];
 /** Decision 3: a large-bodied swimmer is held to the stated front-to-back width as well as the length; smaller swimmers to the length. Adult length at or over this, mm. */
 export const LARGE_BODY_MM = 150;
 const GAL_L = 3.785;
+/** R309 (Nathan 2026-12-05): a tank holding less than this share of the species' sourced gallon figure (`vol`, full tank volume) gets a Caution
+ *  in Tank minimums: never a fail (Decision 2 stands), only louder than the yellow "below the recommended size" note. */
+export const VOL_CAUTION = 0.67;
 /** Where a species' minimum comes from when tankmin.json has no red line for it (S245): the care table's minimum volume. */
 export const MINL_SITE = 'the care table, no tank-minimum line';
 
@@ -139,6 +144,10 @@ export const sameInPrint = (m: Measured, f: Fmt = CM): boolean => {
 };
 /** The red sentence of a row in these units: the unmet measure, or why it is not assessed. */
 export const reasonIn = (x: MinRow, f: Fmt = CM) => x.assessed ? reasonOf(x.measure, f) : `not assessed: the tank holds no water (${f.len(x.depthMm)}), and no source states a minimum water depth`;
+/** R309: the volume Caution in words, in these units (undefined when the tank holds enough). */
+export const volCautionIn = (x: MinRow, f: Fmt = CM) => x.volCaution
+  ? `this tank holds ${(f.vol ?? (l => `${Math.round(l)} L`))(x.volCaution.haveLitres)}, under two thirds of the ${x.volCaution.gal} gal ${x.volCaution.site} gives; a small volume swings fast (a caution, not a minimum)`
+  : undefined;
 /** Advisories that never fail, in these units. */
 export const notesIn = (x: MinRow, f: Fmt = CM) => x.tooDeepMm ? [`${f.len(x.depthMm)} of water, deeper than advised (${minDataOf(x.id)?.depth?.note})`] : [];
 
@@ -163,6 +172,8 @@ export interface MinRow {
   maxDepthMm: number;
   /** judged as the only animal in the water: its `greenAlone` line stood in for the green one */
   alone?: boolean;
+  /** R309: the tank holds under VOL_CAUTION of the sourced gallon figure (a Caution, never a fail): the figure, its page, the tank's full volume in L */
+  volCaution?: { gal: number; site: string; haveLitres: number };
 }
 export interface TankMinimum {
   /** the highest species percent; 0 with no animals in the water; Infinity when a species cannot be assessed */
@@ -205,10 +216,19 @@ export function speciesMinimum(sp: Species, g: Geometry, tl?: number, alone = fa
     const need = vd.vol.gal * GAL_L, have = g.tankLitres ?? g.litres, pct = 100 * (have > 0 ? need / have : Infinity);
     if (pct > r.red.pct) r.red = { pct, limiting: 'water', need, have, mark: 'advisory', site: vd.vol.site, states: `${vd.vol.gal} gal` };
   }
+  // R309: the width floor (turnclear.ts widthFloorMm), a red line like a stated width, at this animal's own length (a juvenile's scales with it)
+  const floor = widthFloorMm(sp, sp.tl * Math.min(1, k));
+  if (floor > 0) {
+    const chk: Measured = { pct: 100 * floor / Math.max(1, g.widthMm), limiting: 'width', need: floor, have: g.widthMm, mark: 'advisory', site: WIDTH_FLOOR_SITE, states: `${Math.round(floor)} mm front to back` };
+    if (chk.pct > r.red.pct) r.red = chk;
+    if (chk.pct > r.green.pct) r.green = chk;
+  }
+  const vol = d?.vol, tankL = g.tankLitres ?? g.litres;
+  const volCaution = vol && countsAgainstWater(sp) && tankL < VOL_CAUTION * vol.gal * GAL_L ? { gal: vol.gal, site: vol.site, haveLitres: tankL } : undefined;
   const row: MinRow = { id: sp.id, name: sp.name, n: 1, kind: w.floor ? 'area' : 'run', pct: r.assessed ? r.red.pct : Infinity, comfortPct: r.green.pct, minLengthMm: d?.red?.L ?? 0,
     limiting: r.red.limiting, reason: '', comfortReason: recommendedOf(r.green), measure: r.red, comfort: r.green,
     derived: r.red.mark === 'derived (est)', assessed: r.assessed, depthMm: r.depthMm, tl: w.tl, tooDeepMm: r.tooDeepMm,
-    maxDepthMm: careOf(sp.id)?.maxDepthMm ?? Infinity, ...(solo ? { alone: true } : {}) };
+    maxDepthMm: careOf(sp.id)?.maxDepthMm ?? Infinity, ...(solo ? { alone: true } : {}), ...(volCaution ? { volCaution } : {}) };
   row.reason = reasonIn(row);
   return row;
 }

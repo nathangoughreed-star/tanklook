@@ -1,6 +1,6 @@
 # B15 Tank-minimum cases reproduced end to end; width floor and volume Caution measured
 
-Lane TW1, R306, BACKLOG B-15, 2026-12-05. **Investigation only: nothing in `src/` changed.** Nathan (12-05): "Do not change the stocking rules yet." The proposed rules exist only inside the script below, as hypotheticals.
+Lane TW1, R306, BACKLOG B-15, 2026-12-05. Sections 1 to 6 are the investigation, run before any rule changed (Nathan 12-05: "Do not change the stocking rules yet"). **Nathan then approved all three proposals as R309 ("Approve all three", 12-05); section 7 is the implementation and its before / after.**
 
 ## Short version
 
@@ -207,3 +207,159 @@ This is a proposal; nothing is applied. In every class the floor is a red line, 
 - **Adult lengths were not re-audited.** The axolotl's 300 mm is the upper end of Axolotl.org's 18 to 35 cm; at 250 mm a 1.0x floor would pass the 10 gal.
 - **Group runs** were done only for the volume count and L2's x2, x3 and x5 cases. Width was judged with one animal.
 - **No turtle** exists in the catalogue to test.
+
+## 7 R309 implemented (lane TW1, 2026-12-05)
+
+Nathan's approval, relayed by Coordinator 34: "Approve all three" (12-05), R309. At the time of writing, R309 was not yet in `research/decisions.md` on origin/main; the coordinator said it is recorded there.
+
+### What changed in code
+
+- **Width floor, a red line** (`src/scene/turnclear.ts` `WIDTH_FLOOR_K`, `widthFloorApplies`, `widthFloorMm`; held in `src/scene/tankMin.ts` `speciesMinimum`).
+  - **Who:** every fish (`cat` ending in `-fish`) must have front-to-back width of at least 1.0x its adult length, with the usual 10 % slack (`MIN_SLACK_PCT`, like every red line).
+  - **Exempt:**
+    - eel-shaped bodies that bend: the `turnExempt` ones (kuhli, snakes, card aspect under 0.2), plus the bichir, bamboo shark and snowflake moray;
+    - knifefish that reverse: the clown knifefish and elephantnose, until a source exists;
+    - every animal that is not a fish.
+  - **The axolotl** holds the 25 cm (9.8 in) width Axolotl.org states, restored in `tankmin.json`.
+  - **Width** is the tank's **outer** footprint's shorter side (`floorOf`), as the B15 measurement used; inside the glass it is about 0.4 in less. The code comment says so.
+  - **Reason line:** "wants a tank at least 36.5" front to back (room to turn round: one adult body length), this one is 28.8" front to back".
+- **Volume Caution** (`tankMin.ts` `VOL_CAUTION = 0.67`, `MinRow.volCaution`, `volCautionIn`; `src/ui/stockSummary.ts` `minWarnings`).
+  - **When:** a tank holds under 0.67x the sourced gallon figure (`tankmin.json` `vol`). The volume is the tank's full water volume, not its rated size.
+  - **Effect:** the species' size line becomes a Caution item under Tank minimums, never a fail. The verdict percentage does not move; Decision 2 (volume is never a gate) stands.
+  - **Wording:** where the Recommended line is already the gallon figure, its own sentence says it; otherwise "this tank holds N gal, under two thirds of the X gal <site> gives; a small volume swings fast (a caution, not a minimum)" is appended.
+- **De-averaged `tankmin.json`.** 35 rows carried an averaged figure, not 5. Script: [`scripts/r309-deaverage.mjs`](../../scripts/r309-deaverage.mjs); before / after JSON: `data/B15/r309-deaverage.json`.
+  - **Rule:** the gallon figure is the **lowest figure that two counted pages accept** (the second-lowest counted figure; MX1/MX2: the lowest well-supported, never averaged).
+  - **Not counted:** search snippets, juvenile or single-fish figures for shoaling species, and figures for groups.
+  - **Where the red line was derived from the gallon figure,** it becomes that figure's catalogue tank, and the strictest figure's tank becomes the Recommended (green) line.
+  - **Averaged geometry** was split by hand into each page's own base, the lower one red and the stricter one green: bichir, frontosa, green spotted puffer.
+  - **The arowana** keeps the gallon figure's tank. Seriously Fish states only "at least 2 m long", with no width, and a red line needs both (species onboarding). The width floor binds it anyway.
+  - **Source URLs:** a URL is kept only where it is the named site's own page. The averaged rows carried one page's URL for the whole mean, and a figure from another site must not link to it. 44 lines now name their site without a URL, because those pages' URLs were never recorded.
+  - **Result:** 0 rows carry an averaged value (the script checks every field but `why`).
+- **`groups.ts` `minLengthMm`** follows the new red line for four species, because it is a copy of it (species-onboarding check `group-length`): bicolor blenny 756 to 902, orchid dottyback 761 to 765, copperband 1216 to 1220, yellowtail blue damsel 761 to 902 mm.
+- **Tests** (`test/minimum.test.ts`, new R309 block):
+  - the floor fails every fish it holds below 0.9 of its length;
+  - the slack holds;
+  - the exempt list;
+  - the axolotl gets 10 gal or more;
+  - the arowana's failure is readable;
+  - the volume Caution appears below 0.67x and does not move the verdict.
+- **Baseline updates:**
+  - the turning-clearance sweep lists the arowana beside the bamboo shark as beyond the catalogue;
+  - the onboarding baseline drops the axolotl from `tank-footprint` (it now passes);
+  - the regression matrix baseline is regenerated, and `intended.json` notes cite R309 and gain two arowana guards.
+
+### Acceptance
+
+| Check | Result |
+|---|---|
+| Axolotl x1, smallest tank 10 gal or larger | **10 gal** (was 5.5 gal); 5.5 gal now reads Too small, Tank minimums Problem: "wants at least 174 sq in of floor (Axolotl.org), this tank has 129 sq in" |
+| Arowana with no catalogue tank: readable, no crash | **Readable.** The planner offers the 8 ft custom tank, marked as failing: "1 Silver arowana: wants a tank at least 36.5" front to back (room to turn round: one adult body length), this one is 28.8" front to back" |
+| Kuhli tray (36 x 20 in), 48 x 12 x 12 in, 30 x 12 x 12 in | **Still pass.** No width-floor failure for the kuhli, the protected bottom-dweller cases or the small fish (existing Decision 3 and R150 tests green); in a 12 in wide tank the width floor can fail only fish longer than about 13 in (the arowana, for one) |
+| 0 averaged rows | **0** |
+| Matrix diff limited to tank-minimum / size fields | **Yes.** 6 rows changed: axolotl x2, arowana x3, yellow tang. Every change is the tank minimum, the size line, or what follows from the tank changing size (the axolotl's 10 gal moves its water, floor, filter and nitrate lines) |
+| Tests | 14 targeted files green: minimum, tankfit, fullnessTile, species-onboarding, habitat, groupMin, invariants, fs1 x3, ev3-saltwater, ev1-examples-green, examples, regressionMatrix. 261 passed, 1 expected fail; `tsc --noEmit` clean. No full local vitest |
+
+### Regression matrix: every changed row (before to after)
+
+| Row | Field | Before | After |
+|---|---|---|---|
+| axolotl-5g | gen.smallestTank | g5_5 (6 gal) | g10 (11 gal) |
+| axolotl-5g | verdict.tankMinimum / bars min | near Meets minimum | over Too small |
+| axolotl-5g | verdict.pill | Caution | Problem |
+| axolotl-5g | Tank minimums | Compatible | Problem: "wants at least 174 sq in of floor (Axolotl.org), this tank has 129 sq in of floor" |
+| axolotl-5g | warnings | below the recommended size (Reptile Centre 628 sq in) | the Problem line above |
+| axolotl-alone | tank, gen.smallestTank | g5_5 (6 gal) | g10 (11 gal) |
+| axolotl-alone | sizeLine | Tank 15.9 x 8.1 in, 5.8 gal of water | Tank 19.8 x 10.1 in, 10.8 gal of water |
+| axolotl-alone | bars, filterLoad | water 59 %, floor 99 % near, filter 89 % near | water 38 %, floor 64 %, filter 56 % |
+| axolotl-alone | Spatial fullness | Caution: 99 % of the floor | Compatible |
+| axolotl-alone | Environment Caution | "Water changes cannot hold nitrate near 40 ppm" | "High water-change maintenance to hold nitrate near 40 ppm" |
+| axolotl-alone | warnings | ... this tank has 129 sq in of floor | ... this tank has 201 sq in of floor |
+| axolotl-alone | gen.finishLush | stone:river x4 | stone:river x5 |
+| arowana-neon, neon-arowana, arowana-cherryshrimp | gen.smallestTank | g240 (223 gal) | c8 (348 gal), fails: minimum, cramped |
+| same three | verdict.tankMinimum / bars min | ok Meets recommended | over Too small |
+| same three | verdict.pill | Caution · 4 not checked | Problem · 4 not checked |
+| same three | Tank minimums, warnings | Compatible, none | Problem: "1 Silver arowana: wants a tank at least 36.5" front to back (room to turn round: one adult body length), this one is 23" front to back" |
+| yellowtang-alone | verdict.pill | Compatible | Caution |
+| yellowtang-alone | Tank minimums | Compatible | Caution: "below the recommended size: Saltwater Aquarium Blog recommends 72" long, this one is 48.3" long; this tank holds 56.1 gal, under two thirds of the 90 gal Saltwater Aquarium Blog gives; a small volume swings fast (a caution, not a minimum)" |
+
+Gap table: 18 decided gaps became 15. The three R309 expectations are now met: axolotl-5g never "Meets", axolotl-alone never g5_5, and yellowtang-alone never "Compatible".
+
+### B15 rerun: before / after counts
+
+The same script, `node scripts/b15-tankmin-repro.mjs`, over all 144 aquatic species. Before = commit 994def70e; after = this lane.
+
+- **Smallest tank moved: 7 species.**
+
+| Species | Before | After | Why |
+|---|---|---|---|
+| Axolotl | 5.5 gal | 10 gal | Axolotl.org's 25 cm width restored |
+| Silver arowana | 240 gal | 8 ft custom, fails its minimum | width floor: 36 in fish, widest catalogue tank 30 in |
+| Bicolor blenny | 20 gal long | 30 gal breeder | de-averaged: 30 gal from two pages, so the 30 gal breeder footprint |
+| Yellowtail blue damsel | 20 gal long | 30 gal breeder | de-averaged: 30 gal from four pages |
+| Frontosa | 210 gal | **125 gal** (smaller) | de-averaged: the red line is the 125 gal two pages give for a group, no longer averaged with Seriously Fish's 240 x 60 cm (now the green line) |
+| Flame angelfish | 60 gal breeder | **30 gal breeder** (smaller) | de-averaged: 45 gal, whose footprint (36 x 18 in) the 30 gal breeder shares |
+| Snowflake moray | 60 gal breeder | **30 gal breeder** (smaller) | de-averaged: 50 gal (36 x 18 in footprint); it gets the volume Caution there |
+
+- **Three smallest tanks went down.** That is what "never average" does where the mean sat above the lowest well-supported figure. Each keeps a stricter Recommended line, and the snowflake moray also gets a Caution. Flagged for Nathan to see; this lane did not change those figures beyond the rule.
+- **Tank minimums verdict changed: 15 species** (each alone in its smallest tank). **14 new Cautions**, all from the volume rule:
+  - ember tetra, chili rasbora, celestial pearl danio, Endler's, peacock gudgeon, clown killifish, scarlet badis and otocinclus in 2.5 to 5.5 gal;
+  - Livingstone's cichlid, yellow tang and foxface in 55 gal;
+  - yellow boxfish and blue tang in 125 gal;
+  - snowflake moray in the 30 gal breeder.
+
+  The 15th is the arowana: Compatible became Problem (width floor). The verdict pill changed for 5 of them: Livingstone's, yellow tang, blue tang and foxface (Compatible to Caution), and the arowana (Caution to Problem). For the others the pill was already Caution or Problem for other reasons.
+- **Under 0.67x on rated gallons:** 14 became 12. Boxfish, copperband and axolotl left; snowflake moray joined (its figure went from 62 to 50 gal, while its smallest tank went from the 60 breeder to the 30 breeder).
+- **Under 0.67x on full volume:** 15 became 14. These are the Cautions above, because the rule uses the full volume.
+- **Under 0.9x on rated gallons:** 39 became 32.
+- **At each species' group minimum:** 10 became 8.
+- **Gate validation** is still 4320 / 4320 agree.
+
+### De-averaged rows (before to after)
+
+`red` / `green` are L x W in mm and the page; `vol` is the advisory gallon figure. A dash means no green line. Each row's `why` lists every figure found and which were counted.
+
+| Species | Before: red / vol | After: red / green / vol |
+|---|---|---|
+| tailspotblenny | 504x257 LiveAquaria / 12 gal | 504x257 LiveAquaria / 765x324 Aquarium Domain / 10 gal |
+| yellowtailblue | 756x306 LiveAquaria / 28 gal | 902x445 LiveAquaria / - / 30 gal |
+| domino | 902x445 averaged retail and care pages / 35 gal | 902x445 That Pet Place / - / 30 gal |
+| flamehawk | 902x445 averaged retail and care pages / 37 gal | 902x445 Salt Water Aquarium Blog / - / 40 gal |
+| copperband | 1216x454 averaged retail and care pages / 87 gal | 1220x458 Wikipedia / 1200x591 Aquarium Source / 75 gal |
+| snowflakemoray | 1220x458 averaged retail and care pages / 62 gal | 902x445 Freshmarine / 1216x454 TFH / 50 gal |
+| nasotang | 1829x610 Top Shelf Aquatics (length); standard 6 ft tank (width) / 204 gal | 1829x610 Top Shelf Aquatics (length); standard 6 ft tank (width) / - / 180 gal |
+| powderbluetang | 1829x610 Top Shelf Aquatics (length); standard 6 ft tank (width) / 136 gal | 1829x610 Top Shelf Aquatics (length); standard 6 ft tank (width) / - / 120 gal |
+| pajamacardinal | 756x306 averaged retail and care pages / 26 gal | 756x306 Reefapp / 902x445 LiveAquaria (group) / 26 gal |
+| orchiddottyback | 756x306 LiveAquaria / 28 gal | 765x324 Bulk Reef Supply / 902x445 Reefs.com / 20 gal |
+| lawnmowerblenny | 902x445 averaged retail and care pages / 42 gal | 902x445 several guides / - / 40 gal |
+| flameangel | 1220x458 LiveAquaria / 57 gal | 902x445 That Pet Place / 1220x458 LiveAquaria / 45 gal |
+| foxface | 1216x454 averaged retail and care pages / 85 gal | 1200x591 guides / 1813x441 LiveAquaria / 100 gal |
+| koletang | 1220x458 averaged retail and care pages / 81 gal | 1220x458 LiveAquaria / 1200x591 SaltwaterFish / 70 gal |
+| bichir | 1665x605 Seriously Fish and Practical Fishkeeping, averaged / 117.5 gal | 1500x600 Seriously Fish / 1829x610 Practical Fishkeeping / 90 gal |
+| bambooshark | 2083x1041 That Pet Place / 227 gal | 2083x1041 That Pet Place / - / 200 gal |
+| congotetra | 1200x300 Seriously Fish / 33.8 gal | 1200x300 Seriously Fish / - / 30 gal |
+| denison | 1200x450 Seriously Fish / 57.25 gal | 1200x450 Seriously Fish / - / 55 gal |
+| frontosa | 2115x605 Seriously Fish and a standard 150 gal tank, averaged / 157 gal | 1813x441 Fishkeeping World (3+ adults) / 2400x600 Seriously Fish / 125 gal |
+| jackdempsey | 1200x450 Seriously Fish / 63 gal | 1200x450 Seriously Fish / - / 55 gal |
+| paradisefish | 800x300 Seriously Fish / 19.7 gal | 800x300 Seriously Fish / - / 20 gal |
+| greenspotpuffer | 1200x325 Seriously Fish and Pufferfish Enthusiasts Worldwide, averaged / 41 gal | 1200x300 Seriously Fish / 1200x350 Pufferfish Enthusiasts Worldwide / 53 gal |
+| bumblebeegoby | 450x300 Seriously Fish / 10.5 gal | 450x300 Seriously Fish / - / 11 gal |
+| scarletbadis | 450x300 Seriously Fish / 10.5 gal | 450x300 Seriously Fish / - / 10 gal |
+| serpae | 800x300 Seriously Fish / 19.7 gal | 800x300 Seriously Fish / - / 20 gal |
+| silverdollar | 1800x380 Seriously Fish / 73 gal | 1800x380 Seriously Fish / - / 75 gal |
+| agassizii | 600x300 Seriously Fish / 18 gal | 600x300 Seriously Fish / - / 20 gal |
+| blackneon | 800x300 Seriously Fish / 16.3 gal | 800x300 Seriously Fish / - / 19 gal |
+| bleedingheart | 900x300 Seriously Fish / 20.3 gal | 900x300 Seriously Fish / - / 20 gal |
+| dwarfchainloach | 800x300 Seriously Fish / 23 gal | 800x300 Seriously Fish / - / 20 gal |
+| bluedamsel | 756x306 Quality Marine / 27.9 gal | 756x306 Reefapp (100 L) / 902x445 Quality Marine / 26 gal |
+| boxfish | 1809x590 averaged retail and care pages / 203.2 gal | 1809x590 SaltwaterFish / 2407x578 Quality Marine / 180 gal |
+| elephantnose | 1200x450 Seriously Fish / 70.7 gal | 1200x450 Seriously Fish / - / 50 gal |
+| bicolorblenny | 756x306 Top Shelf Aquatics / 26 gal | 902x445 Top Shelf / - / 30 gal |
+| arowana | 2414x586 averaged retail and care pages / 230 gal | 2407x578 Fish Tank Advisor / - / 250 gal |
+
+### Not verified (R309)
+
+- **The drawn screen:** no browser, by rule. The wording is `habitatView`'s data.
+- **The decision record:** R309 was not yet in `research/decisions.md` on origin/main when this was written.
+- **Figures not re-read:** no web page was reopened for the de-average. It uses only figures already listed in each row's `why` / provenance text, so source URLs could not be recovered for the 44 lines that lost a mismatched one.
+- **`provenance.ts` "says" text** still quotes the averaged figures for some of these species. It is lane RF1's file, so it was left alone (follow-up).
+- **The generator** (`rosterPlan`) was not rerun beyond the B15 script's own generator pass. The matrix's `gen.*` fields cover the axolotl and the arowana.

@@ -64,8 +64,8 @@ export function compatRisks(S: TankSetup): { level: 'high' | 'concern'; items: s
   return block.length ? { level: 'high', items: [...block, ...concern], blockMeta } : concern.length ? { level: 'concern', items: concern } : null;
 }
 /** The tile's headline line for compatRisks. */
-/** `tag` says whether a blocker line rests on judgment only (HV: it stays red and says so). */
-export const compatLine = (r: NonNullable<ReturnType<typeof compatRisks>>, tag?: (m: { s: string; o: string; t: string }) => boolean) => `${r.level === 'high' ? 'High compatibility risk' : 'Compatibility concern'}: ${r.items.map((x, i) => r.blockMeta?.[i] && tag?.(r.blockMeta[i]) ? `${x} (our judgment: no source on file)` : x).join('; ')}.`;
+/** `tag` says whether a blocker line rests on judgment only (HV: it stays red and says so); a string is the tag itself (R311: a sourced predation flag with an estimated size cut-off). */
+export const compatLine = (r: NonNullable<ReturnType<typeof compatRisks>>, tag?: (m: { s: string; o: string; t: string }) => boolean | string) => `${r.level === 'high' ? 'High compatibility risk' : 'Compatibility concern'}: ${r.items.map((x, i) => { const t = r.blockMeta?.[i] && tag?.(r.blockMeta[i]); return t ? `${x}${typeof t === 'string' ? t : ' (our judgment: no source on file)'}` : x; }).join('; ')}.`;
 
 /** Plants per 100 L that read as densely planted for cover (lane CP2): two thirds of the stocking engine's "fully planted" 15. */
 export const DENSE_PLANTS_PER_100L = 10;

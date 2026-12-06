@@ -261,7 +261,8 @@ describe('turning-clearance sweep (diagnostic)', () => {
     const rows = sweep();
     expect(rows.length).toBe(SPECIES.length);
     // R150: the bamboo shark needs a floor about 82 x 41 in (That Pet Place); no stock tank is that wide, so none may pass (a custom tank only)
-    const BEYOND_CATALOGUE = ['bambooshark'];
+    // R309 (2026-12-05): the silver arowana (36 in) is held to one adult length front to back; the widest catalogue tank is 30 in (B15)
+    const BEYOND_CATALOGUE = ['bambooshark', 'arowana'];
     for (const r of rows) if (!r.land) expect(!!r.hit, r.sp.id).toBe(!BEYOND_CATALOGUE.includes(r.sp.id));
   });
   if ((globalThis as any).process?.env.GEN_CLEARANCE) it('writes research/clearance-sweep.md', () => {
@@ -315,5 +316,45 @@ describe('a lone betta in a 12 in cube reads green, near yellow (BT1, Nathan 202
       expect(row.comfort.need, mates.join()).toBe(minDataOf('betta')!.green!.L);
       expect(minBar(m).level, mates.join()).not.toBe('ok');
     }
+  });
+});
+
+describe('R309 (Nathan 2026-12-05, "Approve all three"): width floor red line, volume Caution', async () => {
+  const { VOL_CAUTION, volCautionIn } = await import('../src/scene/tankMin');
+  const { widthFloorApplies, widthFloorMm } = await import('../src/scene/turnclear');
+  const GAL_L = 3.785411784;
+  const roomy = (wMm: number, litres = 20000): Geometry => ({ litres, lengthMm: 5000, widthMm: wMm, areaCm2: 5000 * wMm / 100 });
+  it('a fish that must turn round fails red in a tank narrower than 0.9 of its adult length, whatever the length and water', () => {
+    const held = SPECIES.filter(widthFloorApplies);
+    expect(held.length).toBeGreaterThan(50);
+    for (const sp of held) expect(speciesMinimum(sp, roomy(0.8 * sp.tl)).pct, sp.id).toBeGreaterThanOrEqual(100 / 0.8 - 1e-6);
+  });
+  it('the usual 10 % slack: at 0.95 adult length the width floor alone does not fail the fish', () => {
+    for (const sp of SPECIES.filter(widthFloorApplies)) {
+      const r = speciesMinimum(sp, roomy(0.95 * sp.tl));
+      if (r.pct > MIN_SLACK_PCT) expect(r.measure.need, sp.id).not.toBe(widthFloorMm(sp)); // another (stated) line fails it, never the floor
+    }
+  });
+  it('exempt: eel-shaped bodies that bend, knifefish, and every animal that is not a fish (the axolotl holds its stated 25 cm instead)', () => {
+    for (const id of ['kuhli', 'bichir', 'snowflakemoray', 'bambooshark', 'clownknife', 'elephantnose', 'axolotl']) expect(widthFloorMm(getSpecies(id)!), id).toBe(0);
+    expect(minDataOf('axolotl')!.red?.W).toBe(250);
+  });
+  it('one adult axolotl: the smallest tank is 10 gal or larger (was 5.5 gal)', () => {
+    const t = tankFor([{ species: 'axolotl', n: 1 }])!;
+    expect(t.gallons).toBeGreaterThanOrEqual(10);
+  });
+  it('the silver arowana fits no catalogue tank: a readable failure, not a crash', () => {
+    const t = tankFor([{ species: 'arowana', n: 1 }]); // the planner offers the largest catalogue tank, marked as failing its minimum
+    expect(t?.fails ?? ['minimum']).toContain('minimum');
+    const widest = Math.max(...TANK_MODELS.filter(m => !m.terrarium).map(m => floorOf(tankFromModel(m)).widthMm));
+    expect(widest).toBeLessThan(getSpecies('arowana')!.tl);
+  });
+  it('volume Caution below 0.67 of the sourced gallon figure: a Caution only, the verdict does not move', () => {
+    const sp = getSpecies('yellowtang')!, gal = minDataOf('yellowtang')!.vol!.gal;
+    const under = speciesMinimum(sp, roomy(600, (VOL_CAUTION - 0.05) * gal * GAL_L)), over = speciesMinimum(sp, roomy(600, (VOL_CAUTION + 0.05) * gal * GAL_L));
+    expect(under.volCaution?.gal).toBe(gal);
+    expect(over.volCaution).toBeUndefined();
+    expect(under.pct).toBeCloseTo(over.pct, 6);
+    expect(volCautionIn(under)).toMatch(/caution, not a minimum/);
   });
 });

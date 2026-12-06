@@ -645,7 +645,7 @@
    "tank": "60 gal breeder",
    "gal": 60,
    "n": 6,
-   "kinds": 3
+   "kinds": 2
   },
   {
    "archetype": "seagrass-lagoon",
@@ -921,6 +921,13 @@
   }
  ],
  "coralbeauty": [
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 3
+  },
   {
    "archetype": "blue-glow-reef",
    "tank": "120 gal",
@@ -1370,6 +1377,13 @@
    "kinds": 2
   },
   {
+   "archetype": "reef-rock-art",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
    "archetype": "dark-polyp-cave",
    "tank": "60 gal breeder",
    "gal": 60,
@@ -1590,13 +1604,6 @@
    "gal": 10,
    "n": 1,
    "kinds": 3
-  },
-  {
-   "archetype": "blue-glow-reef",
-   "tank": "60 gal breeder",
-   "gal": 60,
-   "n": 1,
-   "kinds": 4
   }
  ],
  "hillstream": [
@@ -3293,7 +3300,35 @@
    "kinds": 4
   },
   {
+   "archetype": "seahorse-garden",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "blue-glow-reef",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
    "archetype": "seagrass-lagoon",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "sand-bed-burrowers",
+   "tank": "60 gal breeder",
+   "gal": 60,
+   "n": 1,
+   "kinds": 4
+  },
+  {
+   "archetype": "dark-polyp-cave",
    "tank": "60 gal breeder",
    "gal": 60,
    "n": 1,
@@ -3596,41 +3631,6 @@
   }
  ],
  "yellowtang": [
-  {
-   "archetype": "seahorse-garden",
-   "tank": "60 gal breeder",
-   "gal": 60,
-   "n": 1,
-   "kinds": 4
-  },
-  {
-   "archetype": "blue-glow-reef",
-   "tank": "60 gal breeder",
-   "gal": 60,
-   "n": 1,
-   "kinds": 2
-  },
-  {
-   "archetype": "sand-bed-burrowers",
-   "tank": "60 gal breeder",
-   "gal": 60,
-   "n": 1,
-   "kinds": 4
-  },
-  {
-   "archetype": "reef-rock-art",
-   "tank": "60 gal breeder",
-   "gal": 60,
-   "n": 1,
-   "kinds": 4
-  },
-  {
-   "archetype": "dark-polyp-cave",
-   "tank": "60 gal breeder",
-   "gal": 60,
-   "n": 1,
-   "kinds": 4
-  },
   {
    "archetype": "marine-fish-rock",
    "tank": "75 gal",

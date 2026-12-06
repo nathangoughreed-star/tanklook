@@ -364,8 +364,8 @@
   "field": "temper",
   "verdict": "not-stated",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3227624/",
-  "result": "miss",
-  "score": 0,
+  "result": "label",
+  "score": 1,
   "quote": "These contests can incorporate both ritualized displays and direct fighting."
  },
  {
@@ -578,7 +578,7 @@
  {
   "id": "snowflakemoray",
   "field": "temper",
-  "verdict": "disagrees",
+  "verdict": "agrees",
   "url": "https://www.tfhmagazine.com/articles/saltwater/echidna-nebulosa",
   "result": "exact",
   "score": 1,
@@ -677,11 +677,11 @@
  {
   "id": "bicolorblenny",
   "field": "temper",
-  "verdict": "disagrees",
-  "url": "https://tfhmagazine.com/saltwater-reef/columns/combtooth-blennies-bewitching-bottom-dwellers.htm",
-  "result": "label",
+  "verdict": "agrees",
+  "url": "https://reefbuilders.com/2014/12/26/ecsenius-bicolor-a-beginner-friendly-blenny-with-real-character",
+  "result": "exact",
   "score": 1,
-  "quote": "E. bicolor is usually well behaved in the mini-reef"
+  "quote": "The bicolor blenny is relatively peaceful, though it may squabble with perceived resource competitors, such as other blennies or species that are very similar in appearance or habits."
  },
  {
   "id": "bluedamsel",
@@ -695,7 +695,7 @@
  {
   "id": "nasotang",
   "field": "temper",
-  "verdict": "disagrees",
+  "verdict": "agrees",
   "url": "https://www.tfhmagazine.com/articles/saltwater/the-naso-tang-full-article",
   "result": "exact",
   "score": 1,
@@ -722,7 +722,7 @@
  {
   "id": "yellowtailblue",
   "field": "temper",
-  "verdict": "disagrees",
+  "verdict": "agrees",
   "url": "https://www.tfhmagazine.com/articles/saltwater/damsels-in-my-aquarium",
   "result": "exact",
   "score": 1,
@@ -731,7 +731,7 @@
  {
   "id": "tailspotblenny",
   "field": "temper",
-  "verdict": "disagrees",
+  "verdict": "agrees",
   "url": "https://www.practicalfishkeeping.co.uk/features/characterful-blennies-for-your-reef-tank/",
   "result": "exact",
   "score": 1,
@@ -796,8 +796,9 @@
   "field": "prey",
   "verdict": "behaviour-only",
   "url": "https://srelherp.uga.edu/lizards/brown-anole",
-  "result": "exact",
-  "score": 1,
+  "result": "nofetch",
+  "score": 0,
+  "err": "HTTP 504",
   "quote": "Anoles eat a wide variety of insects, spiders, and other invertebrates."
  },
  {
@@ -839,7 +840,7 @@
  {
   "id": "axolotl",
   "field": "temper",
-  "verdict": "disagrees",
+  "verdict": "agrees",
   "url": "https://www.aquariumsource.com/axolotl/",
   "result": "exact",
   "score": 1,
@@ -857,7 +858,7 @@
  {
   "id": "denison",
   "field": "temper",
-  "verdict": "disagrees",
+  "verdict": "agrees",
   "url": "https://www.seriouslyfish.com/species/sahyadria-denisonii/",
   "result": "exact",
   "score": 1,
@@ -965,11 +966,11 @@
  {
   "id": "emperorscorpion",
   "field": "temper",
-  "verdict": "disagrees",
+  "verdict": "agrees",
   "url": "https://animaldiversity.org/accounts/Pandinus_imperator/",
-  "result": "label",
+  "result": "exact",
   "score": 1,
-  "quote": "Emperor scorpions are social animals and have been observed living in colonies of up to 15 individuals."
+  "quote": "Despite their fierce appearance, emperor scorpions are rather timid by nature (which makes them popular as pets)."
  },
  {
   "id": "orchidmantis",
@@ -1037,7 +1038,7 @@
  {
   "id": "cpo",
   "field": "temper",
-  "verdict": "disagrees",
+  "verdict": "agrees",
   "url": "https://www.tfhmagazine.com/articles/freshwater/the-orange-dwarf-crayfish-full-article",
   "result": "exact",
   "score": 1,
@@ -1073,7 +1074,7 @@
  {
   "id": "redclaw",
   "field": "temper",
-  "verdict": "disagrees",
+  "verdict": "agrees",
   "url": "https://srac.msstate.edu/pdfs/Fact%20Sheets/244%20Australian%20Red%20Claw%20Crayfish.pdf",
   "result": "miss",
   "score": 0,

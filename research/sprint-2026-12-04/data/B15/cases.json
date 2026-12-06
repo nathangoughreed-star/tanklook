@@ -7,23 +7,23 @@
    "tlIn": 11.8,
    "bodyPlan": "axolotl",
    "smallestTank": {
-    "id": "g5_5",
-    "name": "5.5 gal",
-    "ratedGal": 5.5,
+    "id": "g10",
+    "name": "10 gal",
+    "ratedGal": 10,
     "outerIn": [
-     16.3,
-     8.4,
-     10.5
+     20.3,
+     10.5,
+     12.6
     ],
-    "widthIn": 8.1,
-    "lengthIn": 15.9,
-    "fullGal": 5.8,
-    "widthOverLen": 0.68,
+    "widthIn": 10.1,
+    "lengthIn": 19.8,
+    "fullGal": 10.8,
+    "widthOverLen": 0.86,
     "passes": true,
     "fails": [],
     "cramped": true,
-    "spacePct": 99,
-    "minPct": 111
+    "spacePct": 64,
+    "minPct": 97
    },
    "sourced": {
     "volGal": 10,
@@ -32,9 +32,10 @@
     "volGate": false,
     "red": {
      "Lin": 17.7,
+     "Win": 9.8,
      "mark": "sourced",
      "site": "Axolotl.org",
-     "states": "45 cm"
+     "states": "45 cm long (US 10 gal: 50 x 25 x 25 cm) for one adult"
     },
     "green": {
      "Lin": 35.4,
@@ -45,9 +46,9 @@
     },
     "careMinGal": 29.1
    },
-   "ratioRatedToSourced": 0.55,
-   "ratioFullToSourced": 0.58,
-   "ratioRatedToCare": 0.19,
+   "ratioRatedToSourced": 1,
+   "ratioFullToSourced": 1.08,
+   "ratioRatedToCare": 0.34,
    "verdict": {
     "pill": "Problem",
     "pillTone": "bad",
@@ -58,19 +59,17 @@
     "minBar": {
      "text": "Meets minimum",
      "level": "near",
-     "pct": 111
+     "pct": 97
     },
     "sizeWarnings": [
-     "1 Axolotl: below the recommended size: Reptile Centre recommends 628 sq in of floor, this tank has 129 sq in of floor"
+     "1 Axolotl: below the recommended size: Reptile Centre recommends 628 sq in of floor, this tank has 201 sq in of floor"
     ],
     "spatial": {
-     "word": "Caution",
-     "items": [
-      "99% of the floor: nearly full"
-     ]
+     "word": "Compatible",
+     "items": []
     },
     "otherProblems": [
-     "Environment: Axolotl needs a lid and the top is open: Axolotl axolotls can leap or climb out when startled and are lost on a dry floor | High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+     "Environment: Axolotl needs a lid and the top is open: Axolotl axolotls can leap or climb out when startled and are lost on a dry floor"
     ],
     "environmentWord": "Problem"
    },
@@ -203,11 +202,13 @@
    "ratioFullToSourced": 0.62,
    "ratioRatedToCare": 0.55,
    "verdict": {
-    "pill": "Compatible",
-    "pillTone": "ok",
+    "pill": "Caution",
+    "pillTone": "warn",
     "tankMinimums": {
-     "word": "Compatible",
-     "items": []
+     "word": "Caution",
+     "items": [
+      "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long; this tank holds 56.1 gal, under two thirds of the 90 gal Saltwater Aquarium Blog gives; a small volume swings fast (a caution, not a minimum)"
+     ]
     },
     "minBar": {
      "text": "Meets minimum",
@@ -215,7 +216,7 @@
      "pct": 99
     },
     "sizeWarnings": [
-     "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long"
+     "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long; this tank holds 56.1 gal, under two thirds of the 90 gal Saltwater Aquarium Blog gives; a small volume swings fast (a caution, not a minimum)"
     ],
     "spatial": {
      "word": "Compatible",
@@ -226,22 +227,22 @@
    },
    "generator": {
     "archetypes": [
-     "seahorse-garden",
-     "blue-glow-reef",
-     "sand-bed-burrowers",
-     "reef-rock-art",
-     "dark-polyp-cave",
      "marine-fish-rock",
      "reef-arches",
      "sps-reef",
      "reef-skyline",
      "octopus-den",
+     "seahorse-garden",
+     "blue-glow-reef",
      "classic-skeleton-decor",
      "seagrass-lagoon",
+     "sand-bed-burrowers",
+     "reef-rock-art",
+     "dark-polyp-cave",
      "predator-display"
     ],
-    "smallestTank": "60 gal breeder (seahorse-garden, n 1)",
-    "smallestGal": 60,
+    "smallestTank": "75 gal (marine-fish-rock, n 1)",
+    "smallestGal": 75,
     "proposesPlannerTank": false
    }
   },
@@ -434,11 +435,13 @@
    "ratioFullToSourced": 0.45,
    "ratioRatedToCare": 0.44,
    "verdict": {
-    "pill": "Compatible",
-    "pillTone": "ok",
+    "pill": "Caution",
+    "pillTone": "warn",
     "tankMinimums": {
-     "word": "Compatible",
-     "items": []
+     "word": "Caution",
+     "items": [
+      "1 Livingstone's cichlid: below the recommended size: Guidarium gives 124.2 gal of water, this tank holds 56.1 gal; a small volume swings fast"
+     ]
     },
     "minBar": {
      "text": "Meets minimum",
@@ -485,39 +488,48 @@
     "fails": [],
     "cramped": true,
     "spacePct": 28,
-    "minPct": 100
+    "minPct": 102
    },
    "sourced": {
-    "volGal": 203.2,
-    "volSite": "averaged retail and care pages",
+    "volGal": 180,
+    "volSite": "SaltwaterFish",
     "volMark": "derived (est)",
     "volGate": false,
     "red": {
      "Lin": 71.2,
      "Win": 23.2,
      "mark": "derived (est)",
-     "site": "averaged retail and care pages",
-     "states": "every adult minimum found, averaged: ReefBuilders 125 gal; SaltwaterFish 180 gal (240+ recommended); Reefapp 800 L (211 gal); Quality Marine 250 gal; Top Shelf 250 gal = 203.2 gal"
+     "site": "SaltwaterFish",
+     "states": "180 gal -> 180 gal"
+    },
+    "green": {
+     "Lin": 94.8,
+     "Win": 22.8,
+     "mark": "derived (est)",
+     "site": "Quality Marine",
+     "states": "250 gal -> 300 gal"
     },
     "careMinGal": 203.2
    },
-   "ratioRatedToSourced": 0.62,
-   "ratioFullToSourced": 0.57,
+   "ratioRatedToSourced": 0.69,
+   "ratioFullToSourced": 0.65,
    "ratioRatedToCare": 0.62,
    "verdict": {
     "pill": "Caution · 5 not checked",
     "pillTone": "warn",
     "tankMinimums": {
-     "word": "Compatible",
-     "items": []
+     "word": "Caution",
+     "items": [
+      "1 Yellow boxfish: below the recommended size: SaltwaterFish gives 180 gal of water, this tank holds 116.4 gal; a small volume swings fast"
+     ]
     },
     "minBar": {
      "text": "Meets minimum",
      "level": "near",
-     "pct": 100
+     "pct": 102
     },
     "sizeWarnings": [
-     "1 Yellow boxfish: below the recommended size: averaged retail and care pages gives 203.2 gal of water, this tank holds 116.4 gal; a small volume swings fast"
+     "1 Yellow boxfish: below the recommended size: SaltwaterFish gives 180 gal of water, this tank holds 116.4 gal; a small volume swings fast"
     ],
     "spatial": {
      "word": "Compatible",
@@ -576,11 +588,13 @@
    "ratioFullToSourced": 0.65,
    "ratioRatedToCare": 0.69,
    "verdict": {
-    "pill": "Compatible",
-    "pillTone": "ok",
+    "pill": "Caution",
+    "pillTone": "warn",
     "tankMinimums": {
-     "word": "Compatible",
-     "items": []
+     "word": "Caution",
+     "items": [
+      "1 Blue tang: below the recommended size: LiveAquaria gives 180 gal of water, this tank holds 116.4 gal; a small volume swings fast"
+     ]
     },
     "minBar": {
      "text": "Meets minimum",
@@ -836,54 +850,60 @@
    "tlIn": 36.5,
    "bodyPlan": "fusiform cruiser",
    "smallestTank": {
-    "id": "g240",
-    "name": "240 gal",
-    "ratedGal": 240,
+    "id": "c8",
+    "name": "8 ft custom",
+    "ratedGal": 350,
     "outerIn": [
      96,
-     24,
-     24
+     30,
+     30
     ],
-    "widthIn": 23.1,
-    "lengthIn": 95,
-    "fullGal": 223.2,
-    "widthOverLen": 0.63,
-    "passes": true,
-    "fails": [],
-    "cramped": false,
-    "spacePct": 27,
-    "minPct": 100
+    "widthIn": 28.8,
+    "lengthIn": 94.8,
+    "fullGal": 347.9,
+    "widthOverLen": 0.79,
+    "passes": false,
+    "fails": [
+     "minimum"
+    ],
+    "cramped": true,
+    "spacePct": 18,
+    "minPct": 127
    },
    "sourced": {
-    "volGal": 230,
-    "volSite": "averaged retail and care pages",
+    "volGal": 250,
+    "volSite": "Fish Tank Advisor",
     "volMark": "derived (est)",
     "volGate": false,
     "red": {
-     "Lin": 95,
-     "Win": 23.1,
+     "Lin": 94.8,
+     "Win": 22.8,
      "mark": "derived (est)",
-     "site": "averaged retail and care pages",
-     "states": "every adult minimum found, averaged: Petco 250 gal; Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal = 230 gal"
+     "site": "Fish Tank Advisor",
+     "states": "250 gal -> 300 gal"
     },
     "careMinGal": 230.1
    },
-   "ratioRatedToSourced": 1.04,
-   "ratioFullToSourced": 0.97,
-   "ratioRatedToCare": 1.04,
+   "ratioRatedToSourced": 1.4,
+   "ratioFullToSourced": 1.39,
+   "ratioRatedToCare": 1.52,
    "verdict": {
-    "pill": "Caution · 4 not checked",
-    "pillTone": "warn",
+    "pill": "Problem · 4 not checked",
+    "pillTone": "bad",
     "tankMinimums": {
-     "word": "Compatible",
-     "items": []
+     "word": "Problem",
+     "items": [
+      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 28.8\" front to back"
+     ]
     },
     "minBar": {
-     "text": "Meets recommended",
-     "level": "ok",
-     "pct": 100
+     "text": "Too small",
+     "level": "over",
+     "pct": 127
     },
-    "sizeWarnings": [],
+    "sizeWarnings": [
+     "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 28.8\" front to back"
+    ],
     "spatial": {
      "word": "Compatible",
      "items": []

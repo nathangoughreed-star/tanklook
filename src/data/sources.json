@@ -1027,6 +1027,14 @@
    "accessed": "2026-12-05",
    "kind": "reference",
    "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "msstate.edu": {
+   "title": "Southern Regional Aquaculture Center fact sheets (Mississippi State University)",
+   "by": "SRAC, Mississippi State University",
+   "url": "https://srac.msstate.edu",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
   }
  }
 }

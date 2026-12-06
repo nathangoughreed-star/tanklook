@@ -831,17 +831,22 @@
       "note": "12-05: live (7165f558); verification bundled into R296 dogfood"
     },
     "R300": {
-      "stage": "review",
-      "next": "owner",
-      "action": "PO1: review-2 refinement DONE (grain bug fixed, flag-off parity ok, rotated rerun done). Very next step: owner/ChatGPT read PO1-owner-package-2026-12-05.md (correction section); owner picks a dogfood point (gov20 suggested first). No job running.",
-      "state": "awaiting-owner",
+      "stage": "implementing",
+      "next": "nathan",
+      "action": "Nathan picks which variants to dogfood; then land the chosen query flags on main, off unless in the address",
+      "state": "nathan-decision",
       "blocker": null,
-      "verified": "2026-12-05T21:00:00Z",
+      "verified": "2026-12-06T01:22:00Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
-      "note": "12-05: rerun job `lowprio.ps1 bash scripts/po1-rerun.sh` finished 20:19 local; output research/perf/po1/rerun and research/chatgpt/data/PO1-pareto/rerun-raw-runs.zip. exp/po1-r300 @ 9adb29dfd. unicache demoted (tail regression reproduced); grain8 +11-24% planted, noisy."
+      "note": "12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local.",
+      "decision": "blocking",
+      "question": "Which large-tank speed-ups may you try on your own laggy tank: softer image only while orbiting (gov20, +19-23 % in motion), faceted gravel up close (grain8, about +11-24 % planted), shadows off as a setting, smoother settled swimming at more GPU (cad)?",
+      "recommendation": "Try gov20 first on your own tank; hold grain8 and cad; shadows-off only as an opt-in setting later. unicache is demoted (frame-time spikes).",
+      "reason": "PO1 owner package research/chatgpt/PO1-owner-package-2026-12-05.md, rerun data research/chatgpt/data/PO1-pareto/; ChatGPT reviews 7419480214, 7447568976",
+      "tier": "1"
     },
     "R301": {
       "next": "none",
@@ -914,27 +919,28 @@
       "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R309": {
-      "next": "claude",
-      "action": "TW1 fixed its 2 red tests (ruleStatus regen, bamboo shark text) and re-queued ready/tw1-tankmin-4e3d76-9cb934f74; train running",
-      "state": "executing",
+      "next": "system",
+      "action": "Landed on main 71f83fc16 (build 4613); awaiting deploy, then verification goes into R296. Bamboo shark 227->200 gal (red line 82x41 in unchanged); arowana now fits no stock tank",
+      "state": "background",
       "stage": "implementing",
-      "verified": "2026-12-06T01:02:49Z"
+      "verified": "2026-12-06T01:34:26Z",
+      "blocker": null
     },
     "R310": {
-      "next": "claude",
-      "action": "RF1 queues the 10 temper fixes after R309 lands (shared ruleStatus.json)",
-      "state": "dependency",
+      "next": "system",
+      "action": "RF1 queued ready/rf1-b21-r310b-2444198ef (93d352b3a): 10 temper values sourced (axolotl 0->2 adds 84 'too aggressive' lines), predation lines read 'sourced flag; size cut-off is our estimate', judgment rows 88->31; then verify on live via R296",
+      "state": "background",
       "stage": "implementing",
-      "verified": "2026-12-06T01:06:29Z",
-      "blocker": "R309 landing (TW1 entry 9cb934f74)"
+      "verified": "2026-12-06T01:38:23Z",
+      "blocker": null
     },
     "R311": {
-      "next": "claude",
-      "action": "RF1 queues the predation relabel with R310 after R309 lands",
-      "state": "dependency",
+      "next": "system",
+      "action": "RF1 queued ready/rf1-b21-r310b-2444198ef (93d352b3a): 10 temper values sourced (axolotl 0->2 adds 84 'too aggressive' lines), predation lines read 'sourced flag; size cut-off is our estimate', judgment rows 88->31; then verify on live via R296",
+      "state": "background",
       "stage": "implementing",
-      "verified": "2026-12-06T01:07:38Z",
-      "blocker": "R309 landing"
+      "verified": "2026-12-06T01:39:36Z",
+      "blocker": null
     }
   },
   "synced": "2026-12-04T18:04:33Z"

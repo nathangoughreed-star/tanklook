@@ -79,8 +79,8 @@ export const CARE: Record<string, AnimalCare> = {
   balashark: A(2, 864, 0, [22, 28], { prey: { mm: 30 } }), rainbowshark: A(2, 243, 2, [22, 26], { solo: true, fam: 'rainbow shark', cover: 'cave', preyChecked: true }), sparklinggourami: A(2, 41, 0, [24, 28], { preyChecked: true, cover: 'plants' }), croakinggourami: A(2, 54, 1, [23, 28], { preyChecked: true, cover: 'plants' }), redtailshark: A(2, 200, 2, [22, 26], { solo: true, fam: 'rainbow shark', cover: 'cave', preyChecked: true }),
   sae: A(1, 93, 0, [22, 26]), hillstream: A(2, 60, 0, [18, 24]), peapuffer: A(2, 20, 2, [24, 28], { prey: { mm: 45, cats: ['fw-invert'] }, nip: true, alone: true, cover: 'plants' }),
   greenneon: A(2, 41, 0, [24, 27]), merah: A(2, 41, 0, [22, 27]), exclamation: A(2, 41, 0, [22, 27]), dwarfrasbora: A(2, 41, 0, [22, 27]),
-  cpo: A(1, 38, 1, [18, 26], { prey: { mm: 40, cats: ['fw-invert'] } }), cajundwarf: A(1, 19, 1, [18, 24], { prey: { mm: 40, cats: ['fw-invert'] } }),
-  rswcrayfish: A(2, 75, 2, [18, 26], { solo: true, prey: { mm: 60 } }), redclaw: A(2, 200, 2, [23, 28], { solo: true, prey: { mm: 100 } }),
+  cpo: A(1, 38, 0, [18, 26], { prey: { mm: 40, cats: ['fw-invert'] } }), cajundwarf: A(1, 19, 1, [18, 24], { prey: { mm: 40, cats: ['fw-invert'] } }),
+  rswcrayfish: A(2, 75, 2, [18, 26], { solo: true, prey: { mm: 60 } }), redclaw: A(2, 200, 1, [23, 28], { solo: true, prey: { mm: 100 } }),
   thaicrab: A(2, 19, 0, [22, 28]), asellus: A(1, 8, 0, [16, 24]),
   cherryshrimp: A(1, 20, 0, [18, 26]), amano: A(1, 40, 0, [18, 26]), nerite: A(1, 8, 0, [22, 28]), mystery: A(1, 19, 0, [20, 26]),
   ramshorn: A(1, 5, 0, [18, 28]), trumpet: A(1, 20, 0, [18, 28]),
@@ -96,7 +96,7 @@ export const CARE: Record<string, AnimalCare> = {
   domino: A(1, 132, 2, [22, 26], { solo: true, preyChecked: true, coral: 1 }), // R202 (2026-11-28): minL = the mean of 5 minimums, 35 gal
   flamehawk: A(2, 139, 1, [23, 27], { solo: true, fam: 'hawkfish', prey: { mm: 40, cats: ['sw-invert', 'sw-fish'] } }), // R202 (2026-11-28): minL = the mean of 3 minimums, 36.7 gal; prey = an estimate
   arowana: A(3, 871, 1, [24, 29], { tol: [20, 30], tolEst: true, solo: true }), // SO3 R204 (2026-11-28): minL = the mean of 5 adult minimums (250, 300, 150, 200, 250 gal) = 230 gal; care 3 because Seriously Fish rates it difficult and only for public aquaria and the largest private tanks; temper 1 (peaceful with fish too big to swallow, aggressive toward its own kind in limited space); solo; prey: any fish that fits its mouth (Fishkeeping World, Fish Tank Advisor) but no size ratio is given, so prey is not set and predation is not marked as researched
-  bicolorblenny: A(1, 98, 2, [23, 26], { tol: [22, 27], tolEst: true, solo: true, fam: 'blenny' }), // SO3 R204 (2026-11-28): minL = the mean of 5 minimums (30, 30, 30, 20, 20 gal) = 26 gal; temper 2 because sources call it semi-aggressive, very territorial toward blennies and similar shapes; solo with fam 'blenny' like the tailspot and lawnmower blennies; no prey size found, so predation is not marked as researched
+  bicolorblenny: A(1, 98, 0, [23, 26], { tol: [22, 27], tolEst: true, solo: true, fam: 'blenny' }), // SO3 R204 (2026-11-28): minL = the mean of 5 minimums (30, 30, 30, 20, 20 gal) = 26 gal; temper 2 because sources call it semi-aggressive, very territorial toward blennies and similar shapes; solo with fam 'blenny' like the tailspot and lawnmower blennies; no prey size found, so predation is not marked as researched
   elephantnose: A(3, 268, 1, [23, 28], { tol: [22, 28], tolEst: true, solo: true }), // SO3 R204 (2026-11-28): minL = the mean of 6 minimums (64, 62.5, 50, 75, 52.8, 120 gal) = 70.7 gal; care 3 because Fishkeeping World says experienced aquarists and every source warns of sensitivity to water and medication; temper 1 (peaceful toward other species, territorial toward its own kind, Fishkeeping World semi-aggressive); solo because sources conflict and one is safe; no prey size found, so predation is not marked as researched
   boxfish: A(3, 769, 0, [24, 26], { tol: [22, 27], tolEst: true, solo: true }), // SO3 R204 (2026-11-28): minL = the mean of 5 adult minimums (125, 180, 211, 250, 250 gal) = 203.2 gal, because no source gives a juvenile minimum; care 3 because retailers label it expert only; solo because every source advises one; no prey size found
   bluedamsel: A(1, 105, 2, [24, 27], { tol: [22, 29], tolEst: true }), // SO3 R204 (2026-11-28): minL = the mean of 4 minimums (25, 30, 30, 26 gal) = 27.9 gal; temper 2 because three opened pages call it aggressive (the male above all) and only two semi-aggressive; no prey size or fin-nipping found, so predation is not marked as researched
@@ -112,21 +112,21 @@ export const CARE: Record<string, AnimalCare> = {
   paradisefish: A(1, 75, 2, [18, 25], { tol: [12, 28], tolEst: true }), // SO1 R202 (2026-11-28): minL = the mean of 3 minimums (19, 20, 20 gal) = 19.7 gal; temper 2 (aggressive per three pages); no prey size found, so predation is not marked researched
   jackdempsey: A(2, 239, 2, [24, 27], { tol: [20, 30], tolEst: true, prey: { mm: 80 }, guard: 1200, cover: 'cave' }), // SO1 R202 (2026-11-28): minL = the mean of 6 minimums (64, 55, 50, 80, 55, 75 gal) = 63 gal; temper 2 (pugnacious, belligerent); prey = an estimate, a third of its length (the pages say anything that fits its mouth)
   frontosa: A(2, 594, 1, [23, 27], { tol: [22, 28], tolEst: true, group: 5, prey: { mm: 105 }, guard: 1200, cover: 'cave' }), // SO1 R202 (2026-11-28): minL = the mean of 4 group minimums (228, 125, 125, 150 gal) = 157 gal; prey = an estimate, a third of its length (no source gives a size)
-  denison: A(2, 217, 1, [18, 25], { tol: [15, 26], tolEst: true, group: 6 }), // SO1 R202 (2026-11-28): minL = the mean of 4 minimums (64, 55, 55, 55 gal) = 57.25 gal; temper 1 because it chases slow, delicate fish (Aquarium Source, Aquariadise); no prey figure found, so predation is not marked as researched
+  denison: A(2, 217, 0, [18, 25], { tol: [15, 26], tolEst: true, group: 6 }), // SO1 R202 (2026-11-28): minL = the mean of 4 minimums (64, 55, 55, 55 gal) = 57.25 gal; temper 1 because it chases slow, delicate fish (Aquarium Source, Aquariadise); no prey figure found, so predation is not marked as researched
   congotetra: A(1, 128, 0, [23, 27], { tol: [22, 28], tolEst: true, group: 6, preyChecked: true }), // SO1 R202 (2026-11-28): minL = the mean of 5 minimums (29, 30, 30, 40, 40 gal) = 33.8 gal; no source says it eats tankmates
   copperband: A(3, 328, 1, [24, 26], { solo: true, fam: 'butterflyfish', coral: 1, prey: { mm: 30, cats: ['sw-invert'] } }), // R202 (2026-11-28): minL = the mean of 6 minimums, 86.7 gal; prey = an estimate (tube worms, clams, small shrimp)
-  snowflakemoray: A(2, 235, 1, [24, 27], { solo: true, prey: { mm: 250, cats: ['sw-invert', 'sw-fish'] } }), // R202 (2026-11-28): minL = the mean of 6 minimums, 62.1 gal; prey = an estimate (crabs, shrimp, small fish)
-  nasotang: A(2, 772, 1, [24, 27], { solo: true, fam: 'tang', coral: 1, preyChecked: true }), // R202 (2026-11-28): minL = the mean of 6 minimums, 204 gal
+  snowflakemoray: A(2, 235, 0, [24, 27], { solo: true, prey: { mm: 250, cats: ['sw-invert', 'sw-fish'] } }), // R202 (2026-11-28): minL = the mean of 6 minimums, 62.1 gal; prey = an estimate (crabs, shrimp, small fish)
+  nasotang: A(2, 772, 0, [24, 27], { solo: true, fam: 'tang', coral: 1, preyChecked: true }), // R202 (2026-11-28): minL = the mean of 6 minimums, 204 gal
   powderbluetang: A(3, 516, 2, [24, 26], { solo: true, fam: 'tang', preyChecked: true }), // R202 (2026-11-28): minL = the mean of 7 minimums, 136.4 gal
   pajamacardinal: A(1, 98, 0, [22, 26], { preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
-  yellowtailblue: A(1, 106, 1, [22, 26], { preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
-  tailspotblenny: A(1, 45, 0, [24, 26], { solo: true, fam: 'blenny', preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
+  yellowtailblue: A(1, 106, 0, [22, 26], { preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
+  tailspotblenny: A(1, 45, 1, [24, 26], { solo: true, fam: 'blenny', preyChecked: true }), // RX2 (R139 phase 2, 2026-11-19)
   bluetang: A(2, 681, 1, [24, 27], { solo: true, fam: 'tang' }), firefish: A(1, 75, 0, [24, 27]), banggai: A(1, 38, 0, [24, 27]),
   sixline: A(1, 208, 1, [24, 27], { solo: true, prey: { mm: 30, cats: ['sw-invert'] } }), chromis: A(1, 115, 0, [24, 27]),
   coralbeauty: A(2, 265, 1, [24, 27], { solo: true, coral: 1 }), watchman: A(1, 75, 0, [24, 27]), mandarin: A(3, 265, 0, [24, 27]),
   cleanershrimp: A(1, 75, 0, [24, 27]), turbo: A(1, 40, 0, [24, 27]), bta: A(2, 600, 0, [24, 27]), hermit: A(1, 40, 0, [24, 27], { prey: { mm: 50, cats: ['sw-invert'] } }),
   dartfrog: A(1, 40, 1), treefrog: A(1, 76, 0, undefined, { prey: { mm: 50, cats: ['amphibian', 'land-invert'] } }), firetoad: A(1, 57, 0), firenewt: A(1, 66, 0),
-  adf: A(2, 19, 0, [22, 27]), axolotl: A(2, 110, 0, [15, 18], { prey: { mm: 80 }, tol: [10, 22] }),
+  adf: A(2, 19, 0, [22, 27]), axolotl: A(2, 110, 2, [15, 18], { prey: { mm: 80 }, tol: [10, 22] }),
   crestedgecko: A(1, 127, 0, undefined, { solo: true, prey: { mm: 40, cats: ['land-invert'] } }), crestedharlequin: A(1, 127, 1, undefined, { solo: true, prey: { mm: 40, cats: ['land-invert'] } }),
   greenanole: A(1, 38, 1, undefined, { prey: { mm: 25, cats: ['land-invert'] } }), greenanolebrown: A(1, 38, 1, undefined, { prey: { mm: 25, cats: ['land-invert'] } }),
   brownanole: A(1, 40, 1, undefined, { prey: { mm: 25, cats: ['land-invert'] } }),
@@ -137,7 +137,7 @@ export const CARE: Record<string, AnimalCare> = {
   chileanrose: A(1, 15, 0, undefined, { solo: true, prey: { mm: 60 } }),
   curlyhair: A(1, 20, 0, undefined, { solo: true, prey: { mm: 60 } }),
   pinktoe: A(2, 12, 0, undefined, { solo: true, prey: { mm: 50 } }),
-  emperorscorpion: A(1, 35, 1, undefined, { solo: true, prey: { mm: 60 } }),
+  emperorscorpion: A(1, 35, 0, undefined, { solo: true, prey: { mm: 60 } }),
   africanmillipede: A(1, 193, 0, undefined),
   hissingroach: A(1, 41, 0, undefined),
   zebraisopod: A(1, 4, 0, undefined),
