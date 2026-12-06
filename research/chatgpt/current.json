@@ -1089,6 +1089,14 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T11:23:36Z"
+    },
+    "R329": {
+      "next": "claude",
+      "action": "PX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:24:55Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
