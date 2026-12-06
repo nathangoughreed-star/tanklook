@@ -1,0 +1,70 @@
+[
+ {
+  "id": "planted-ctl",
+  "dist": "dist-px1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-ctl-sync",
+  "dist": "dist-px1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(()=>{const v=__gb.viewer,gl=v.renderer.getContext(),d=v.draw.bind(v);v.draw=function(...a){const r=d(...a);gl.finish();return r;};return 1})()"
+ },
+ {
+  "id": "planted-uni",
+  "dist": "dist-px1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-uni-sync",
+  "dist": "dist-px1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(()=>{const v=__gb.viewer,gl=v.renderer.getContext(),d=v.draw.bind(v);v.draw=function(...a){const r=d(...a);gl.finish();return r;};return 1})()"
+ },
+ {
+  "id": "bw-ctl",
+  "dist": "dist-px1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "bw-ctl-sync",
+  "dist": "dist-px1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(()=>{const v=__gb.viewer,gl=v.renderer.getContext(),d=v.draw.bind(v);v.draw=function(...a){const r=d(...a);gl.finish();return r;};return 1})()"
+ },
+ {
+  "id": "bw-uni",
+  "dist": "dist-px1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "bw-uni-sync",
+  "dist": "dist-px1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(()=>{const v=__gb.viewer,gl=v.renderer.getContext(),d=v.draw.bind(v);v.draw=function(...a){const r=d(...a);gl.finish();return r;};return 1})()"
+ }
+]

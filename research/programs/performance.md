@@ -18,7 +18,7 @@ Charter: `PROGRAMS.md`. Owner of this file: PX1. Created 2026-12-06 (milestone 1
 ### FAILED / CLOSED (do not reopen without new evidence)
 | Approach | Why closed |
 |---|---|
-| unicache (skip redundant uniform uploads, `?po1=unicache`) | CPU -2 to -8 ms per frame, but no fps gain on any scene and the p95/p99 draw gaps and long-frame counts got worse (blackwater p95 24 to 38 ms, long frames 1-2 to 47), reproduced under rotated order. Demoted. **Cause of the tail is open** (hypothesis: CPU runs ahead then stalls on GPU back-pressure). Investigating the cause is allowed (new evidence); re-proposing the optimization as is, is not |
+| unicache (skip redundant uniform uploads, `?po1=unicache`) | Closed twice. PO1: no fps gain, p95/p99 tail worse. **PX1 2026-12-06 (new evidence, `PX1-unicache-tail-2026-12-06.md`):** forcing a GPU sync every draw did not remove the tail, so it is not back-pressure; and per-frame alternating A/B shows the CPU saving on current main is about 0 % on planted and blackwater (A/A floor +-1.6 %) and 2-3 % (about 1-1.5 ms of 51) on stress. Not worth any tail risk; no flag on main; diagnostic patch in `research/perf/px1/` |
 | P-G1 growth-index pruning | Gate failed: 3.4 % of submitted triangles on stress, 0 on planted |
 | PF2-A2 lighting once per draw (R293) | 0.06 ms per frame, below the 0.5 ms target; patch held in `research/perf/pf2/a2-lighting-HELD.patch` |
 | LZ1 A3 lazy fish anatomy | cold-load A/B: 0 of 3 scenes reached the 10 % rule, throttled planted was 11 % slower; reverted |
@@ -33,7 +33,7 @@ Charter: `PROGRAMS.md`. Owner of this file: PX1. Created 2026-12-06 (milestone 1
 - gov20 is the suggested first dogfood point and sits in the R296 dogfood row. Decisions: `PO1-owner-package-2026-12-05.md`.
 
 ### UNFINISHED
-- PF3-A6a (`envKey` narrowing) and WK1-A5 (plant worker cleanup): both entries failed in the queue on 12-03 with the cause not established (`failed/pf3-a6a-6d9bcb38`, `failed/wk1-plant-worker-cleanup-1d611d97`). Nobody has re-diagnosed them; not started by PX1.
+- ~~PF3-A6a and WK1-A5~~ RESOLVED 2026-12-06: both queue failures were only merge conflicts; the commits (`b120a7965`, `1d611d972`) are already on main with their tests passing. The two `failed/` branches are stale and can be deleted.
 - Fish CPU submission (PO1 family A, 9-10 ms of ~15 ms): profiled but no invisible fix has landed.
 - cad power cost, DPR 2 and mobile profile, the owner's own laggy tank, scene-build latency, second GPU tier: untested.
 - Long-session (10+ minutes of swim and sway) heap growth: not measured. The retention harness covers tank switches only.
@@ -67,7 +67,7 @@ Charter: `PROGRAMS.md`. Owner of this file: PX1. Created 2026-12-06 (milestone 1
 GPU memory in bytes is not exposed by WebGL; geometry bytes plus texture and program counts stand in for it (the harness reads them).
 
 ### Reserve for new behavior and articulation systems (inside the ceilings above)
-The reserve is the whole gap between baseline and ceiling; it is the only headroom new systems may use, **combined**. Provisional split (the coordinator may reallocate; each system states its actual use in its own evidence file):
+The reserve is the whole gap between baseline and ceiling; it is the only headroom new systems may use, **combined**. **Allocation: Coordinator 35, 2026-12-06 (the split below stands; reallocation only through the coordinator).** Each system states its actual use in its own evidence file:
 
 | Resource (planted / blackwater / stress) | Total reserve | BV1 behavior | LO1 locomotion | AX1 articulation |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ Method: `perf-retention.mjs`, dev server, planted then blackwater then stress th
 Result (`research/chatgpt/data/PX1-retention/summary.txt`): heap slope (rounds 2-6) planted 0.29, blackwater 0.36, stress 0.27 MiB per cycle (the earlier unfixed figure was 15.6 MiB, same script: `node scripts/px1-retention-summary.mjs research/perf/pf2/a4-a.json` reports FAIL). Backing storage flat (0.00 per cycle), GPU geometries, textures (109), programs and DOM nodes flat from round 2. The earlier "+1 gpuTexture per cycle" residual is gone. The tiny remaining heap growth decelerates (blackwater +0.7, +0.5, +0.1, +0.2 MiB per cycle) and is not proven zero past 6 cycles. Closed as fixed; not covered: long sessions without tank switches, DPR 2, a user's saved tank, picker-open and UI churn.
 
 ## 5. Next objectives (priority order)
-1. **Equivalent-fidelity fish CPU submission.** Fish are 9-10 ms of ~15 ms CPU on planted and blackwater and ~75 % of stress. First step, new evidence only: find the cause of unicache's p95/p99 tail (alternating-frame test with GPU fence/flush after draw to see if the stall is back-pressure), because the same mechanism will punish any CPU-side saving. Then profile the fish draw path for invisible work. Pixel-diff at the A/A floor required.
+1. **Equivalent-fidelity fish CPU submission.** Fish are 9-10 ms of ~15 ms CPU on planted and blackwater and ~75 % of stress. PX1 showed (12-06) the cost is not in redundant uniform uploads. Next: a CPU profile of the fish draw path (per-fish matrix and bounds work, material count, state changes) with `scripts/perf-profile.mjs`, then an invisible fix behind a flag with alternating A/B and a stills strip. Pixel-diff at the A/A floor required.
 2. **CPU/GPU bottleneck isolation on stress.** Stress is CPU and GPU limited together (39 ms each at quarter size); per-pass GPU attribution is unreliable there because of the timer. Use alternating-frame deltas and a CPU-only draw (skip submit) test to produce a per-scene limiter table that BV1/LO1/AX1 budget against.
 3. **Frame pacing of the settled loop.** B-33 showed pose steps are even in light scenes and cost-throttled in heavy ones (planted 11-12 poses a second, stress 3.5-5.9). Candidate: cheaper sway draws (cull and skip static meshes) so the throttle wait shrinks. Flag, default off.
 4. **Large-tank scalability.** Scaling curve (plants and fish count versus CPU and GPU ms) on a generated family around the stress scene to find where it stops being usable, and which term grows superlinearly.
