@@ -1097,6 +1097,14 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T11:24:55Z"
+    },
+    "R330": {
+      "next": "chatgpt",
+      "action": "Research request files research/programs/requests/RR-*.md; answers as GitHub issues (template Research answer, label research)",
+      "state": "background",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:26:09Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
