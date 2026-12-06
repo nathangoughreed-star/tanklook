@@ -1001,6 +1001,54 @@
       "stage": "implementing",
       "blocker": "R317 first",
       "verified": "2026-12-06T05:42:44Z"
+    },
+    "R319": {
+      "next": "claude",
+      "action": "B-17 queued (ready/pr1-price-override-56896f-01017f697): 4 body-mass rows + space factors refit, matrix diff = all-mbuna floor 45->55, filter 27->44; writeup research/chatgpt/PR1-B17-bodymass-writeup-2026-12-06.md",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T06:54:35Z"
+    },
+    "R320": {
+      "next": "claude",
+      "action": "PR1: B-18 flag-off build + before/after report after B-17",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R319 first",
+      "verified": "2026-12-06T06:48:58Z"
+    },
+    "R321": {
+      "next": "claude",
+      "action": "HN1: B-19 flag-off after B-11 lands",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R313 lands first",
+      "verified": "2026-12-06T06:50:21Z"
+    },
+    "R322": {
+      "next": "claude",
+      "action": "BHG1 lane: start on Nathan's next turn (app refuses starts on relay turns)",
+      "state": "capacity",
+      "stage": "implementing",
+      "blocker": "lane start needs a Nathan-triggered turn",
+      "verified": "2026-12-06T06:52:01Z"
+    },
+    "R323": {
+      "next": "claude",
+      "action": "FM1: B-25 then B-14 after R316",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R316 lands first",
+      "verified": "2026-12-06T06:53:09Z"
+    },
+    "R324": {
+      "next": "claude",
+      "action": "GN1 lane: start on Nathan's next turn (app refuses starts on relay turns)",
+      "state": "capacity",
+      "stage": "implementing",
+      "blocker": "lane start needs a Nathan-triggered turn",
+      "verified": "2026-12-06T06:54:27Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
