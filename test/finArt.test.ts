@@ -39,9 +39,11 @@ describe('finArt', () => {
     FINART.force = 0.9; finDraw(ud); expect(FINART_U.uPecBrk.value).toBe(0.9);
   });
 
-  it('shader: the new terms are inert at uPecBrk = 0 (written so mix(x, y, 0) = x and 1.0 * x)', () => {
+  it('shader: flag off compiles the new terms OUT (the default program is main text); flag on adds them', () => {
     const src: string = fishSrc;
-    expect(src).toContain('float flRest = mix(mix(-0.08, 0.3, flO), 0.55, uPecBrk);'); expect(src).toContain('float flBeat = (1.0 - 0.8 * uPecBrk) * uFinAmp *');
+    expect(src).toContain("'mix(-0.08, 0.3, flO);'"); expect(src).toContain("flexVert(FINART.on)");
+    expect(src).toContain("(FINART.on ? ' uniform float uPecBrk;' : '')"); expect(src).toContain('FINART.on ? { uPecBrk: FINART_U.uPecBrk } : {}');
+    expect(src).toContain('mix(mix(-0.08, 0.3, flO), 0.55, uPecBrk)');
   });
 
   it('cost: per-call time recorded (flag on), far under the 0.4 ms CPU reserve for 100 fish', () => {
