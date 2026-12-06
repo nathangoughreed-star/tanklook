@@ -4,6 +4,7 @@
 // Rules (Nathan): a check with no data for a species does not fire (counted in `noData`, a small line, not a warning);
 // "Not enough information" only where a requirement truly cannot be assessed (care needs the tool cannot check, temperature with no range).
 import { CARE } from '../data/care';
+import { bettaEvidence } from '../data/evidenceNotes';
 import { toUnits, fmtLenShort, fmtArea, fmtVol } from '../units';
 import { needsOf } from '../data/careNeeds';
 import { openTopProblem } from '../data/lidNeed';
@@ -179,7 +180,7 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
     for (const [id, os] of against) by.behaviour.push({ level: 'unknown', notResearched: true, text: `Predation not researched for ${getSpecies(id)!.name} (against ${os.map(o => o.name).join(', ')}): no data on whether it eats them, so no warning is not a pass` }); }
   // EV4 (R225): a one-per-tank species (betta: CARE solo, cited) counted with itself. The pair loop above skips a species against itself, so three bettas were only "expect fighting".
   for (const s of sp) { const males = count.get(s.id)! - (fem.get(s.id) ?? 0);
-    if (CARE[s.id]?.solo && males > 1) add('behaviour', 'problem', `${males} male ${s.name} together: they fight, often to injury; keep one male per tank (set the sex of the ones that are female)`, undefined, undefined, undefined, undefined, { ids: [s.id], fields: ['solo', 'temper'] }); }
+    if (CARE[s.id]?.solo && males > 1) add('behaviour', 'problem', `${males} male ${s.name} together: they fight, often to injury; keep one male per tank (set the sex of the ones that are female)${bettaEvidence(s.id) ? ` (${bettaEvidence(s.id)})` : ''}`, undefined, undefined, undefined, undefined, { ids: [s.id], fields: ['solo', 'temper'] }); }
   // Goldfish beside a betta: the engine named only the shared 75 F. The waste load and the harassment are judgment (no source on file), so Caution.
   if (count.has('goldfish') && count.has('betta')) add('behaviour', 'caution', `Fancy goldfish with Betta: goldfish make several times the waste of a betta-sized fish and eat fast enough to starve it at feeding, and the betta's long fins draw nipping: expect harassment (our judgment: no source on file)`);
   for (const s of sp) { const c = CARE[s.id]; if (c && !c.gh) none(s, 'hardness range'); }
