@@ -1,8 +1,8 @@
 // R322 go-live gate: src/data/behaviorLive.json decides per species whether the new behavior system runs for every visitor. Default OFF (empty), and with it off a tank
 // built through the gated mixed sim moves exactly like today's swim sim (parity), pilots included.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import behaviorLive from '../src/data/behaviorLive.json';
-import { bhOnFor } from '../src/behavior/params';
+import { bhOnFor, bhSpecies } from '../src/behavior/params';
 import { BH_SPECIES } from '../src/behavior/species';
 import { makeMixedSim } from '../src/behavior/mixSim';
 import { buildAffordance } from '../src/behavior/affordance';
@@ -36,5 +36,36 @@ describe('behavior go-live gate (R322)', () => {
     expect(a.mind(cory.id)).not.toBeNull();
     const other = specs.find(s => s.kind !== 'pandacory')!;
     expect(a.mind(other.id)).toBeNull();
+  });
+  describe('?bhsp per-species review switch (R326)', () => {
+    afterEach(() => vi.unstubAllGlobals());
+    it('parses ids, ignores blanks, default empty', () => {
+      expect([...bhSpecies('')]).toEqual([]);
+      expect([...bhSpecies('?bhsp= pandacory,,kuhli ')]).toEqual(['pandacory', 'kuhli']);
+    });
+    it('?scene=bh1 turns every pilot on for review, unless ?bhsp narrows it', async () => {
+      const { bhParams } = await import('../src/behavior/params');
+      expect(bhParams('?scene=bh1').on).toBe(true);
+      expect(bhParams('?scene=bh1&bhsp=none').on).toBe(false);
+      expect(bhParams('?bh&bhsp=pandacory').on).toBe(true);
+    });
+    it('without the param every species is off; with it only the named one is on', () => {
+      vi.stubGlobal('location', { search: '' });
+      for (const k of Object.keys(BH_SPECIES)) expect(bhOnFor(k)).toBe(false);
+      vi.stubGlobal('location', { search: '?bhsp=pandacory' });
+      expect(bhOnFor('pandacory')).toBe(true);
+      expect(bhOnFor('kribensis')).toBe(false);
+      expect(bhOnFor(undefined)).toBe(false);
+    });
+    it('param off: the gated sim equals the old sim; param on for cory: only the cory leaves it', () => {
+      vi.stubGlobal('location', { search: '' });
+      const a = makeMixedSim(specs, map.field, 9, { S, T: S.tank }, bhOnFor), b = flexOld(makeSwimSim(specs, map.field, 9), specs);
+      for (let i = 0; i < 200; i++) { a.step(0.05); b.step(0.05); }
+      for (const s of specs) expect(a.pose(s.id)).toEqual(b.pose(s.id));
+      vi.stubGlobal('location', { search: '?bhsp=pandacory' });
+      const c = makeMixedSim(specs, map.field, 9, { S, T: S.tank }, bhOnFor);
+      expect(c.mind(specs.find(s => s.kind === 'pandacory')!.id)).not.toBeNull();
+      expect(c.mind(specs.find(s => s.kind !== 'pandacory')!.id)).toBeNull();
+    });
   });
 });

@@ -35,6 +35,12 @@ Status of each is from the records above; not re-verified in the app except wher
 5. **Height levels (L4-R5) and schooler glide (L4-R3)**: data-only for levels (mine, after B-35 metrics); glide tuning agreed with LO1 first. Behavior shows the verdict (L4-R7) after those.
 6. Display parameters from research (RR-BV-4) and group-size boldness (RR-BV-5) into `mind.display` and the security drive.
 
+## Milestone 3 result (BV1, 2026-12-06): cory per-species preview, default off
+- Built: `?bhsp=<ids>` (`bhSpecies` in `src/behavior/params.ts`) puts only the named species on the new system in any tank; in `?scene=bh1`, `?bhsp` stops the review tank turning every pilot on (`?bhsp=none` = all old sim). Parity tests in `test/behaviorLiveGate.test.ts` (no param: poses equal the old sim frame for frame; `?bhsp=pandacory`: only the cory has a mind).
+- Strip: `research/screens/BV1/pandacory-off-vs-on-strip.jpg` (top off, bottom on; sim 6/20/40/70 s, same seed); script `scripts/bv1-strip.mjs`, data `pandacory-off.json` / `pandacory-on.json`.
+- Measured (bh1 tank, 38 fish, 4 corys, 300 sim s, deterministic): old sim corys rest 69 % of steps, median speed 0.03 BL/s, max 0.8 BL/s (almost static); new system rests 43 %, median 0.21 BL/s, p95 3.5 BL/s, max 15.9 BL/s (a startle; unchecked). Sim step CPU for the whole tank (headless, loaded PC, noisy): median 0.5 ms off vs 1.2 ms on, p95 2.4 vs 4.3 ms. This is a light estimate, not a PX1 benchmark; budgets not yet written.
+- Not done: gate not flipped; the 15.9 BL/s peak not traced; no Nathan two-minute watch; strip shows corys also higher in the water at 40-70 s (air trips or hover?), unchecked.
+
 ## Open decisions (Nathan)
 - Turn the cory on for everyone (`behaviorLive.json`)? Recorded as the R326 question after the milestone-3 strip.
 - Kribensis jump: fix first (LO1/tailSim territory) or ship without? Needs LO1 to trace the 0.69 BL step.
