@@ -28,7 +28,7 @@ const mk = () => { const s = new Store({ ...defaultScene(), tanks: [project()] }
 const B0 = emptyBrief();
 const pair = (T: TankSetup, brief = B0) => { const r = nextPair({ tank: T, rev: 1 }, brief, startSession(1, ['plants', 'hardscape', 'animals', 'substrate', 'tank'], 'unsure', 's1'), () => undefined); if (!r.ok) throw new Error('no pair'); return r; };
 let A: CandidateRecord;
-beforeEach(() => { clearPairCache(); A = pair(project()).a; });
+beforeEach(() => { clearPairCache(); const r = pair(project()); A = [r.a, r.b].find(c => !c.snapshot.water.salt) ?? r.a; });   // B-31 (R324): the first pair of an unsure project may now pair a freshwater look with a saltwater one (a second world from the third look); these tests lock the freshwater design
 const val = (k: string) => attrValues(A.snapshot, A.facts).find(x => x.key === k)!;
 
 describe('attribute values', () => {
