@@ -1,0 +1,13 @@
+{
+ "view": "planted",
+ "scene": "mouth1",
+ "fish": 1,
+ "frames": 250,
+ "draws": 4500,
+ "strict": 0,
+ "tol": 0,
+ "maxDiff": 0,
+ "first": null,
+ "renderCalls": 0,
+ "flags": true
+}

@@ -1,0 +1,13 @@
+{
+ "view": "planted",
+ "scene": "bh1",
+ "fish": 29,
+ "frames": 250,
+ "draws": 131000,
+ "strict": 0,
+ "tol": 0,
+ "maxDiff": 0,
+ "first": null,
+ "renderCalls": 0,
+ "flags": true
+}

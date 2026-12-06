@@ -64,6 +64,14 @@ Charter: `PROGRAMS.md`. Owner of this file: PX1. Created 2026-12-06 (milestone 1
 | **Backing-storage ceiling** | 640 MiB | 640 MiB | 650 MiB |
 | Retention slope (heap per scene-switch cycle) | **<= 1 MiB** (measured 0.3) | | |
 
+**Baseline workload split (correction 2026-12-06, PR #3 review comment 7456876002; `node scripts/px1-baseline-split.py`).** The CPU, GPU and draw-gap rows above were set from PO1 rows that mix canvas sizes: their CPU p50 / p95 match the HALF-size fixed-orbit configuration (525 px canvas), not the full-size one. Medians over the three runs of each configuration (`data/PO1-pareto/baseline-stats.json`, camera orbit, governor off, unpinned, other-lane load 17-37 %):
+| Configuration | planted CPU p50 / p95, GPU p50, draw-gap p95 / p99, fps | blackwater | stress |
+|---|---|---|---|
+| full size (986 px canvas), fixed quality | 25.2 / 34.6, 25.1, 36.0 / 42.4, 36.7 | 17.6 / 24.7, 18.6, 25.8 / 29.1, 50.8 | 39.2 / 55.1, 38.6, 56.5 / 68.5, 24.8 |
+| half (525 px) | 14.5 / 18.8, 13.9, 20.1 / 23.0, 66.9 | 10.2 / 14.3, 10.4, 15.2 / 18.5, 89.6 | 27.8 / 43.0, 27.6, 43.7 / 52.5, 33.1 |
+| quarter (262 px) | 11.3 / 17.3, 10.8, 18.2 / 20.1, 80.6 | 6.8 / 10.9, 7.5, 11.7 / 13.8, 123.4 | 21.9 / 29.1, 21.4, 29.8 / 35.3, 42.9 |
+Provisional planning rule until the target tier is measured on real hardware: the reserve split below is ADDITIVE and workload-independent (it is a ms allowance), so the ceiling for a configuration is that configuration's baseline plus the reserve. Full-size orbit ceilings: CPU p50 / p95 planted 26.7 / 37.4, blackwater 19.4 / 26.4, stress 43.4 / 60.1; draw-gap p95 planted 39, blackwater 29, stress 62. The table above is the half-size configuration and stays valid as that. Absolute milliseconds are diagnostic on this shared machine (the PX1 idle harness reads planted 14.5, blackwater 13.4, stress 44 ms CPU on a different workload: no camera motion, pinned cores, 1050x850); the systems' own deltas (alternating A/B) are the evidence. Still to do: test the combined flags together, including their effect on resolution and cadence.
+
 GPU memory in bytes is not exposed by WebGL; geometry bytes plus texture and program counts stand in for it (the harness reads them).
 
 ### Reserve for new behavior and articulation systems (inside the ceilings above)
