@@ -919,11 +919,11 @@
       "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R309": {
-      "next": "system",
-      "action": "Landed on main 71f83fc16 (build 4613); awaiting deploy, then verification goes into R296. Bamboo shark 227->200 gal (red line 82x41 in unchanged); arowana now fits no stock tank",
-      "state": "background",
+      "next": "none",
+      "action": "Live (build 4627); verification bundled into R296 (not checked on screen by C34)",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-06T01:34:26Z",
+      "verified": "2026-12-06T02:35:59Z",
       "blocker": null
     },
     "R310": {
