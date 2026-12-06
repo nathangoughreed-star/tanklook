@@ -24,7 +24,7 @@ Only one fixture moves (`all-mbuna`, 78.8 gal): floor 45 % -> 55 %, filter 27 % 
 | labeo x18 | 86.4 -> 120.2 % | 15.7 -> 64.6 % |
 | rummynose x20 | 0 -> 0 | 1.7 -> 2.4 % |
 | scarletbadis x10 | 0 -> 0 | 0.1 -> 0.3 % |
-Labeo x18 now reads floor 120 %; Space (the larger of water and floor) is still 145 % from the water column, so the headline reading is unchanged. Whether a labeo school should read over floor 100 % is not decided here (the floor model uses mass directly).
+Labeo x18 now reads floor 120 %; Space (the larger of water and floor) is still 145 % from the water column, so the headline reading is unchanged. **Accepted by Nathan (2026-12-06, via Coordinator 35, "D5 accept"):** a labeo floor of 120 % is consistent with the 145 % headline and stands as is. (The floor model uses mass directly.)
 
 ## Checks
 - New in `test/bodymass.test.ts`: condition factor (mass over length cubed) within 0.5x-2x of the genus median, for genera with 3+ species, unless a row has a note (pandacory has one); the three fixed rows are within 1.3x of the 3D mass; none of the four keeps the 0.00389 / 3.12 default; rummynose is 0.75-1.0 g; each fish's own space load is within 10 % of before.
@@ -34,3 +34,6 @@ Labeo x18 now reads floor 120 %; Space (the larger of water and floor) is still 
 
 ## Not validated
 Whole-app starter re-bless beyond the tests listed; the scarletbadis mass is a stand-in estimate (a species length-weight row or a body plan would replace it); no live check yet.
+
+## Queue entry and status
+Merged to main as build 4836 (entry `ready/pr1-price-override-56896f-cd5730933`; live after the deploy, not yet checked on tanklook.com). Two earlier entries failed the queue gate because stored calibration fixtures still held the pre-B-17 masses: `test/calibtables.test.ts` (round tables, `GEN_RETABLE=1`; rummynose space reading +0.09 points) and `test/calibv4.test.ts` (`research/calib/fit-round-1-2-3a-3.{json,md}` re-fit with `node scripts/calib-fit.mjs`; water x0.943 -> x0.9425, floor x1.007 -> x1.0074). `research/calib/tables/v4.json` was regenerated too (`GEN_RETABLE_V4=1`). A sweep of the 86 test files that read stored fixtures or the four species, run on the final tip, passed (1092 tests, 7 skipped GEN_ modes).
