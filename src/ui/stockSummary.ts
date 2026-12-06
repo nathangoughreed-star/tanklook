@@ -9,7 +9,7 @@ import { needsOf } from '../data/careNeeds';
 import { openTopProblem } from '../data/lidNeed';
 import { grazerLevel, grazerShort } from '../data/grazers';
 import { getSpecies, type Species } from '../data/species';
-import { whysAnimal } from '../scene/animalfit';
+import { predationUnresearched, whysAnimal } from '../scene/animalfit';
 import { volume } from '../scene/physics';
 import { pairingIn } from '../scene/pairs';
 import { IDEAL_MAX, isOver, countsAgainstWater, stockingMemo, type Stocking } from '../scene/stocking';
@@ -34,7 +34,7 @@ import { notesOf } from './stockPlanLogic';
 export interface MinWarn { level: 'over' | 'near'; text: string; rec?: true; /** the species whose minimum it is (ruleStatus: a minimum that rests on judgment is capped at Caution) */ ids?: string[]; /** EV4: an estimated line (not a page's stated minimum) the tank misses by less than EST_RED_PCT: said as a Caution, never red */ soft?: true }
 export type CatId = 'minimums' | 'social' | 'environment' | 'behaviour' | 'fullness';
 export type CatLevel = 'ok' | 'caution' | 'problem' | 'unknown';
-export interface CatItem { /** EV4: a plant's light / CO2 / fertiliser shortfall. It reads in the verdict, but it is not an animal welfare line: generators and the picker's welfare gate leave it out (a plant is fixed by gear or by a swap) */ plant?: true; /** HV: a judgment-only predation / aggression Problem kept red and tagged "our judgment" */ keptRed?: true; /** HV: was a Problem, capped to Caution because it rests on judgment */ capped?: true; level: 'caution' | 'problem' | 'unknown'; text: string; /** a cross-link: the item is counted here, also relevant there */ also?: string; /** a load percent: the line is tinted along the gauge's green-amber-red scale */ pct?: number; /** R117: where the shell sends the user to fix it (a "Fix it" button): 'lid' = Tank > Lid and top, 'filter' = Equipment > Filter */ go?: 'lid' | 'filter' | 'heater'; /** HV: this line is a missing heater or filter (scene/lifeSupport.ts); a generated design supplies its own gear, so the suggester ignores it */ support?: SupportKind; /** HV: the species and rule fields behind a line (data/ruleStatus.ts); a Problem whose fields rest on judgment alone is capped at Caution and marked `judgment` */ basis?: { ids: string[]; fields: string[] }; judgment?: true }
+export interface CatItem { /** EV4: a plant's light / CO2 / fertiliser shortfall. It reads in the verdict, but it is not an animal welfare line: generators and the picker's welfare gate leave it out (a plant is fixed by gear or by a swap) */ plant?: true; /** HV: a judgment-only predation / aggression Problem kept red and tagged "our judgment" */ keptRed?: true; /** HV: was a Problem, capped to Caution because it rests on judgment */ capped?: true; level: 'caution' | 'problem' | 'unknown'; text: string; /** a cross-link: the item is counted here, also relevant there */ also?: string; /** a load percent: the line is tinted along the gauge's green-amber-red scale */ pct?: number; /** R117: where the shell sends the user to fix it (a "Fix it" button): 'lid' = Tank > Lid and top, 'filter' = Equipment > Filter */ go?: 'lid' | 'filter' | 'heater'; /** HV: this line is a missing heater or filter (scene/lifeSupport.ts); a generated design supplies its own gear, so the suggester ignores it */ support?: SupportKind; /** HV: the species and rule fields behind a line (data/ruleStatus.ts); a Problem whose fields rest on judgment alone is capped at Caution and marked `judgment` */ basis?: { ids: string[]; fields: string[] }; judgment?: true; /** B-11: "predation not researched": a statement of missing data, not a finding. Only a screen reads it: the solver and the generators ignore it (demand/makefit.ts husbOf) */ notResearched?: true }
 export interface Category { id: CatId; label: string; what: string; level: CatLevel; word: string; items: CatItem[]; /** the category's one-line answer (Tank minimums: the smallest tank holding every species' minimum group) */ answer?: string }
 export interface StockSummary {
   cats: Category[];
@@ -90,7 +90,7 @@ export function preyEstimateTag(b: NonNullable<CatItem['basis']>): string | unde
   const fish = b.ids.every(id => { const cats = CARE[id]?.prey?.cats; return !!getSpecies(id)?.cat.endsWith('-fish') && (!cats || cats.some(c => c.endsWith('-fish'))); });
   return ` (eats smaller ${fish ? 'fish' : 'animals'} (sourced); size cut-off is our estimate)`;
 }
-const levelOf = (items: CatItem[]): CatLevel => items.some(i => i.level === 'problem') ? 'problem' : items.some(i => i.level === 'caution') ? 'caution' : items.some(i => i.level === 'unknown') ? 'unknown' : 'ok';
+const levelOf = (items: CatItem[]): CatLevel => items.some(i => i.level === 'problem') ? 'problem' : items.some(i => i.level === 'caution') ? 'caution' : items.some(i => i.level === 'unknown' && !i.notResearched) ? 'unknown' : 'ok';  // B-11: a "not researched" note says what is missing; it never changes the category's word
 export const worstOf = (ls: CatLevel[]): CatLevel => ls.reduce((a, b) => RANK[b] > RANK[a] ? b : a, 'ok' as CatLevel);
 
 /** Air margin: a shared air band this wide or narrower (°C) is a narrow margin. Same width as the water's NARROW_C: the air bands are
@@ -172,6 +172,11 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
       if (w.edge) by[env ? 'environment' : 'behaviour'][by[env ? 'environment' : 'behaviour'].length - 1].capped = true;
     }
   }
+  // B-11 (R313): predation silence is not a pass. Each predator-to-prey direction on its own: a species with no prey rule and no
+  // `preyChecked` is named once, with the tankmates it is unresearched against (a checked partner does not make it safe).
+  { const against = new Map<string, Species[]>();
+    for (const s of sp) for (const o of sp) if (predationUnresearched(s, o).includes(s)) against.set(s.id, [...(against.get(s.id) ?? []), o]);
+    for (const [id, os] of against) by.behaviour.push({ level: 'unknown', notResearched: true, text: `Predation not researched for ${getSpecies(id)!.name} (against ${os.map(o => o.name).join(', ')}): no data on whether it eats them, so no warning is not a pass` }); }
   // EV4 (R225): a one-per-tank species (betta: CARE solo, cited) counted with itself. The pair loop above skips a species against itself, so three bettas were only "expect fighting".
   for (const s of sp) { const males = count.get(s.id)! - (fem.get(s.id) ?? 0);
     if (CARE[s.id]?.solo && males > 1) add('behaviour', 'problem', `${males} male ${s.name} together: they fight, often to injury; keep one male per tank (set the sex of the ones that are female)`, undefined, undefined, undefined, undefined, { ids: [s.id], fields: ['solo', 'temper'] }); }
@@ -237,7 +242,7 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
   const answer = gm ? `Smallest tank for them: ${gm.tank} (${gm.dims} in, ${gm.gal} gal), set by ${gm.by} in a group of ${gm.n}` : undefined;
   const cats = (Object.keys(by) as CatId[]).map((id): Category => { const level = levelOf(by[id]); return { id, label: LABELS[id][0], what: LABELS[id][1], level, word: LEVEL_WORD[level], items: by[id], ...(id === 'minimums' && answer ? { answer } : {}) }; });
   // HV: "Not checked" is not a verdict: the pill is the worst of the checks that ran, with the count of unchecked ones beside it
-  const worst = worstOf(cats.map(c => c.level === 'unknown' ? 'ok' : c.level)), unchecked = cats.reduce((n, c) => n + c.items.filter(i => i.level === 'unknown').length, 0);
+  const worst = worstOf(cats.map(c => c.level === 'unknown' ? 'ok' : c.level)), unchecked = cats.reduce((n, c) => n + c.items.filter(i => i.level === 'unknown' && !i.notResearched).length, 0);
   return { cats, worst, worstWord: LEVEL_WORD[worst], unchecked, missing, noData: [...noData.values()].reduce((a, s) => a + s.size, 0), noDataFor: [...noData.keys()] };
 }
 

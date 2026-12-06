@@ -72,7 +72,7 @@ B-10 matrix: 15 decided gaps (baseline != intended), 9 expectations not decided 
 | jackdempsey-plants | `verdict.cats` | says "Plants" (wording assumed) | Tank minimums: Compatible // Social needs: Compatible // Environment: Caution / Jack Dempsey cichlid: add a cave or arch (Hardscape › Caves): they spawn in o... | B-12 acceptance: one Plants advisory |
 | carpet-amazonia | `plants.substrateRead` | says "-> soil" | sb-ada-amazonia -> gravel | B-13 / L5 R2 (plantfit.ts substrateOf): ADA Amazonia is an aqua soil |
 | carpet-amazonia | `plants.fit.carpet` | says "thrives" | struggles (needs sand, fine gravel or soil to root in) | B-13 acceptance: a carpet on Amazonia at 65 PAR with CO2 returns thrives |
-| all-mbuna | `verdict.cats` | says "ammonia" (wording assumed: the note names ammonia) | Tank minimums: Compatible // Social needs: Compatible // Environment: Compatible // Behavior: Compatible // Spatial fullness: Compatible | B-22 / L2 R5: pH-aware ammonia note fires for all-mbuna |
+| all-mbuna | `verdict.cats` | says "ammonia" (wording assumed: the note names ammonia) | Tank minimums: Compatible // Social needs: Compatible // Environment: Compatible // Behavior: Compatible / Predation not researched for Demasoni cichlid (aga... | B-22 / L2 R5: pH-aware ammonia note fires for all-mbuna |
 | discus-86 | `plants.fit.hornwort` | never says "harmed" | harmed (water over 82 °F stresses it) | B-20 / Challenge: Flowgrow 39-86 F |
 | hornwort-84 | `plants.fit.hornwort` | never says "harmed" | harmed (water over 82 °F stresses it) | B-20 / Challenge: Flowgrow gives hornwort 4-30 C (39-86 F), so the 82 F limit is wrong |
 
