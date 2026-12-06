@@ -1,0 +1,398 @@
+{
+ "label": "on",
+ "species": "pandacory",
+ "simSeconds": 3600,
+ "runs": [
+  {
+   "counts": [
+    {
+     "rest": 122,
+     "forage": 311,
+     "explore": 4,
+     "follow": 150,
+     "hide": 0,
+     "home": 0,
+     "air": 6,
+     "display": 0
+    },
+    {
+     "rest": 170,
+     "forage": 144,
+     "explore": 120,
+     "follow": 85,
+     "hide": 0,
+     "home": 0,
+     "air": 4,
+     "display": 0
+    },
+    {
+     "rest": 113,
+     "forage": 160,
+     "explore": 15,
+     "follow": 219,
+     "hide": 0,
+     "home": 0,
+     "air": 5,
+     "display": 0
+    },
+    {
+     "rest": 138,
+     "forage": 196,
+     "explore": 50,
+     "follow": 93,
+     "hide": 0,
+     "home": 0,
+     "air": 5,
+     "display": 0
+    }
+   ],
+   "hot": [
+    {
+     "t": 255.05,
+     "fish": 1,
+     "st": "follow|follow>",
+     "v": 15.9,
+     "dx": 0.275,
+     "dy": 0.031,
+     "dz": 0.744,
+     "dyaw": 2.7,
+     "since": 1000000254.65
+    },
+    {
+     "t": 255.1,
+     "fish": 1,
+     "st": "follow|follow>",
+     "v": 15.8,
+     "dx": 0.273,
+     "dy": -0.002,
+     "dz": 0.741,
+     "dyaw": 3.7,
+     "since": 1000000254.65
+    },
+    {
+     "t": 255.15,
+     "fish": 1,
+     "st": "follow|follow>",
+     "v": 15.7,
+     "dx": 0.271,
+     "dy": -0.006,
+     "dz": 0.739,
+     "dyaw": 3.6,
+     "since": 1000000255.2
+    },
+    {
+     "t": 255.2,
+     "fish": 1,
+     "st": "follow|follow>",
+     "v": 15.7,
+     "dx": 0.268,
+     "dy": 0.009,
+     "dz": 0.735,
+     "dyaw": 3.3,
+     "since": 1000000255.2
+    },
+    {
+     "t": 255.25,
+     "fish": 1,
+     "st": "follow|follow>",
+     "v": 10.7,
+     "dx": 0.219,
+     "dy": -0.013,
+     "dz": 0.489,
+     "dyaw": 2.5,
+     "since": 1000000255.2
+    },
+    {
+     "t": 682.1,
+     "fish": 3,
+     "st": "rest|rest>",
+     "v": 16.3,
+     "dx": 0.297,
+     "dy": 0.018,
+     "dz": 0.761,
+     "dyaw": 12.3,
+     "since": 1000000682
+    },
+    {
+     "t": 682.15,
+     "fish": 3,
+     "st": "rest|rest>",
+     "v": 15.7,
+     "dx": 0.268,
+     "dy": -0.015,
+     "dz": 0.735,
+     "dyaw": 4.5,
+     "since": 1000000682
+    },
+    {
+     "t": 682.2,
+     "fish": 3,
+     "st": "rest|rest>",
+     "v": 16.3,
+     "dx": 0.299,
+     "dy": -0.039,
+     "dz": 0.757,
+     "dyaw": 2.5,
+     "since": 1000000682
+    },
+    {
+     "t": 682.25,
+     "fish": 3,
+     "st": "rest|rest>",
+     "v": 14.2,
+     "dx": 0.266,
+     "dy": 0.08,
+     "dz": 0.654,
+     "dyaw": 8.1,
+     "since": 1000000682
+    },
+    {
+     "t": 706.95,
+     "fish": 1,
+     "st": "follow|follow>",
+     "v": 10.8,
+     "dx": 0.186,
+     "dy": -0.003,
+     "dz": 0.504,
+     "dyaw": 17.3,
+     "since": 1000000706.75
+    },
+    {
+     "t": 707,
+     "fish": 1,
+     "st": "follow|follow>",
+     "v": 16.3,
+     "dx": 0.295,
+     "dy": 0.046,
+     "dz": 0.758,
+     "dyaw": 7.9,
+     "since": 1000000706.75
+    },
+    {
+     "t": 707.05,
+     "fish": 1,
+     "st": "follow|follow>",
+     "v": 15.7,
+     "dx": 0.268,
+     "dy": -0.02,
+     "dz": 0.735,
+     "dyaw": 4.5,
+     "since": 1000000706.75
+    }
+   ],
+   "fish": 4,
+   "steps": 287996,
+   "hist": [
+    [
+     0.1,
+     0.43805469520410006
+    ],
+    [
+     0.5,
+     0.2803302823650328
+    ],
+    [
+     1,
+     0.08716440506118141
+    ],
+    [
+     2,
+     0.07036903290323476
+    ],
+    [
+     3,
+     0.03670189863748108
+    ],
+    [
+     4,
+     0.05806330643481159
+    ],
+    [
+     4.8,
+     0.027055931332379615
+    ],
+    [
+     6,
+     0.0009652911845997862
+    ],
+    [
+     8,
+     0.0009375130210141808
+    ],
+    [
+     10,
+     0.00007638994986041473
+    ],
+    [
+     1000000000,
+     0.0002812539063042542
+    ]
+   ],
+   "over3": {
+    "forage|forage>": {
+     "frames": 7279,
+     "episodes": 1661,
+     "max": 16.572998905635224,
+     "longest": 27
+    },
+    "follow|follow>": {
+     "frames": 4279,
+     "episodes": 978,
+     "max": 16.295418036325007,
+     "longest": 27
+    },
+    "forage|display>": {
+     "frames": 2878,
+     "episodes": 623,
+     "max": 16.451779490655834,
+     "longest": 11
+    },
+    "rest|rest>": {
+     "frames": 6021,
+     "episodes": 1404,
+     "max": 16.33066012701476,
+     "longest": 29
+    },
+    "rest|rest": {
+     "frames": 26,
+     "episodes": 26,
+     "max": 3.550973514439355,
+     "longest": 1
+    },
+    "follow|follow": {
+     "frames": 39,
+     "episodes": 32,
+     "max": 12.44569287857907,
+     "longest": 7
+    },
+    "explore|explore>": {
+     "frames": 1245,
+     "episodes": 283,
+     "max": 15.888958850209589,
+     "longest": 16
+    },
+    "explore|explore": {
+     "frames": 8,
+     "episodes": 8,
+     "max": 4.37093734188285,
+     "longest": 1
+    },
+    "explore|display>": {
+     "frames": 193,
+     "episodes": 43,
+     "max": 4.5681680932085085,
+     "longest": 9
+    },
+    "rest|display>": {
+     "frames": 2344,
+     "episodes": 514,
+     "max": 16.246910297706627,
+     "longest": 9
+    },
+    "follow|display>": {
+     "frames": 478,
+     "episodes": 115,
+     "max": 4.755503060237462,
+     "longest": 9
+    },
+    "air|air>": {
+     "frames": 369,
+     "episodes": 90,
+     "max": 4.768974263966096,
+     "longest": 11
+    },
+    "air|display>": {
+     "frames": 3,
+     "episodes": 2,
+     "max": 3.4855456882645166,
+     "longest": 2
+    },
+    "rest|display": {
+     "frames": 2,
+     "episodes": 2,
+     "max": 3.4417650591071083,
+     "longest": 1
+    },
+    "forage|display": {
+     "frames": 1,
+     "episodes": 1,
+     "max": 4.187587896259096,
+     "longest": 1
+    }
+   },
+   "maxJumpBL": 0.8286499452817613,
+   "airTotals": [
+    6,
+    4,
+    5,
+    5
+   ],
+   "airPerFishPerHour": [
+    6,
+    4,
+    5,
+    5
+   ],
+   "minY": 50.539989237176115,
+   "shareAbove80mm": 0.005871527777777778,
+   "stateShares": {
+    "forage|forage": {
+     "share": 0.38005555555555554,
+     "hiShare": 0
+    },
+    "rest|rest": {
+     "share": 0.15826736111111112,
+     "hiShare": 0
+    },
+    "forage|forage>": {
+     "share": 0.11530902777777778,
+     "hiShare": 0.0058719021951880515
+    },
+    "rest|rest>": {
+     "share": 0.08731597222222222,
+     "hiShare": 0.002942696941981151
+    },
+    "follow|follow>": {
+     "share": 0.06920833333333333,
+     "hiShare": 0.004716034517359021
+    },
+    "forage|display>": {
+     "share": 0.03412847222222222,
+     "hiShare": 0
+    },
+    "follow|follow": {
+     "share": 0.030583333333333334,
+     "hiShare": 0
+    },
+    "explore|explore": {
+     "share": 0.024121527777777776,
+     "hiShare": 0
+    },
+    "rest|display>": {
+     "share": 0.024024305555555556,
+     "hiShare": 0
+    },
+    "forage|display": {
+     "share": 0.01920138888888889,
+     "hiShare": 0
+    },
+    "explore|explore>": {
+     "share": 0.018739583333333334,
+     "hiShare": 0
+    },
+    "rest|display": {
+     "share": 0.017430555555555557,
+     "hiShare": 0
+    },
+    "follow|display>": {
+     "share": 0.006559027777777778,
+     "hiShare": 0
+    },
+    "air|air>": {
+     "share": 0.0052743055555555555,
+     "hiShare": 0.7300855826201448
+    }
+   }
+  }
+ ]
+}
