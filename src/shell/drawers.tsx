@@ -66,6 +66,7 @@ function Habitat({ v, aq, onFix }: { v: HabitatView; aq?: boolean; onFix?: (p: F
           <Who b={b} />
         </div>
       ))}
+      {v.waterNotes.map(t => <div class="hint" data-waternote>{t}</div>)}
       {v.cats.length ? <div class="cap">By topic</div> : null}
       {v.cats.map(c => (
         <div class="dcat">
