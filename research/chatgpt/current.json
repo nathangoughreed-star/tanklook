@@ -996,22 +996,23 @@
       "verified": "2026-12-06T05:41:23Z"
     },
     "R318": {
-      "next": "nathan",
-      "action": "PE1: B-20 migration after R317, comparisons before retiring old tables",
-      "state": "nathan-decision",
+      "next": "claude",
+      "action": "Nathan D4 yes (12-06): first entry = Monte Carlo carpet, PAR estimate labels, ?traits default on; tests and baselines regenerated; old-table retirement entries follow",
+      "state": "executing",
       "stage": "implementing",
-      "blocker": "R317 first",
-      "verified": "2026-12-06T07:29:47Z",
+      "blocker": null,
+      "verified": "2026-12-06T10:46:16Z",
       "question": "Read the plant trait table before/after (research/plants/b20-before-after.md) and decide: (1) carpet item Monte Carlo (sourced) or HC Cuba (today's values)? (2) may the table's PAR numbers ship as labelled estimates? (3) switch live plant verdicts to the table by default?",
-      "recommendation": "Keep ?traits default OFF until answered; 39 of 216 live verdicts change (root tabs no longer hide crypt/sword/vallisneria at low-tech, algae a note not a hide, redroot floaters need liquid ferts, stems fit at 25 PAR); then migrate consumers one at a time."
+      "recommendation": "Keep ?traits default OFF until answered; 39 of 216 live verdicts change (root tabs no longer hide crypt/sword/vallisneria at low-tech, algae a note not a hide, redroot floaters need liquid ferts, stems fit at 25 PAR); then migrate consumers one at a time.",
+      "decision": "D4 yes with all your recs (decisions.md 12-06)"
     },
     "R319": {
       "next": "claude",
       "action": "B-17 queued (ready/pr1-price-override-56896f-01017f697): 4 body-mass rows + space factors refit, matrix diff = all-mbuna floor 45->55, filter 27->44; writeup research/chatgpt/PR1-B17-bodymass-writeup-2026-12-06.md",
-      "state": "executing",
+      "state": "unverified",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T06:54:35Z"
+      "verified": "2026-12-06T11:21:06Z"
     },
     "R320": {
       "next": "claude",
@@ -1064,6 +1065,38 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T08:00:54Z"
+    },
+    "R326": {
+      "next": "claude",
+      "action": "BV1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:20:37Z"
+    },
+    "R327": {
+      "next": "claude",
+      "action": "LO1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:22:02Z"
+    },
+    "R328": {
+      "next": "claude",
+      "action": "AX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:23:36Z"
+    },
+    "R329": {
+      "next": "claude",
+      "action": "PX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:24:55Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"

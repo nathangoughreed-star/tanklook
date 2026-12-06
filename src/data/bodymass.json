@@ -35,10 +35,11 @@
    "model": 1
   },
   "rummynose": {
-   "a": 0.00389,
-   "b": 3.12,
-   "src": "fishbase-bayes",
-   "model": 1.28
+   "a": 0.0066433,
+   "b": 3.05,
+   "src": "volume-estimate",
+   "note": "R319 (B-17, 2026-12-06): 0.9 g at 50 mm: the 3D body is 0.76 g, the glowlight tetra (congener) row a 0.01259 b 3.05 gives 1.7 g, which would overshoot (challenge A: 0.75-1.0 g). The species page gives only the elongated-class default (0.6 g).",
+   "model": 0.84
   },
   "harlequin": {
    "a": 0.01995,
@@ -297,11 +298,11 @@
    "model": 0.97
   },
   "demasoni": {
-   "a": 0.00389,
-   "b": 3.12,
-   "src": "fishbase-bayes",
-   "model": 1.84,
-   "flag": true
+   "a": 0.011594,
+   "b": 2.99,
+   "src": "volume-estimate",
+   "note": "R319 (B-17, 2026-12-06): 3.9 g at 70 mm, between the 3D body (3.1 g) and the cichlid family row (a 0.01445, b 2.99: 4.9 g). The species page gives only the elongated-class default 0.00389 / 3.12 (1.7 g), a wrong-shape default (L2 D2, challenge A).",
+   "model": 0.79
   },
   "kadango": {
    "a": 0.01445,
@@ -311,11 +312,11 @@
    "flag": true
   },
   "labeo": {
-   "a": 0.00389,
-   "b": 3.12,
-   "src": "fishbase-bayes",
-   "model": 2.86,
-   "flag": true
+   "a": 0.01445,
+   "b": 2.99,
+   "src": "fishbase-family",
+   "note": "R319 (B-17, 2026-12-06): Labidochromis caeruleus FishBase row (same family, a 0.01445 'this (Sub)family body shape'), 24.3 g at 120 mm. The species page gives only the elongated-class default 0.00389 / 3.12 (9.1 g), a wrong-shape default (L2 D2, challenge A); the 3D body is 25.9 g.",
+   "model": 1.06
   },
   "auratus": {
    "a": 0.01445,
@@ -393,7 +394,8 @@
    "b": 3.14,
    "src": "fishbase-bayes",
    "model": 3.32,
-   "flag": true
+   "flag": true,
+   "note": "R319 (B-17, 2026-12-06): left as it is (backlog row 17, challenge A): FishBase gives a sub-family row, not the class default, so it is a species-level estimate; its condition factor reads 0.41x of the genus median and the 3D body is 3.3x heavier, both open and recorded, not corrected"
   },
   "pepperedcory": {
    "a": 0.02344,
@@ -984,10 +986,10 @@
    "note": "FishBase ID 25066 Bayesian (TL cm, a 0.00442-0.02263, b 2.81-3.19); its one table row (SL, n=3, b 3.000) is not used (SO1 R202)"
   },
   "scarletbadis": {
-   "a": 0.00389,
-   "b": 3.12,
-   "src": "fishbase-bayes",
-   "note": "FishBase ID 60260 Bayesian (TL cm, a 0.00180-0.00842, b 2.94-3.30); its length-weight table has no rows (SO1 R202)"
+   "a": 0.01259,
+   "b": 3.05,
+   "src": "estimate",
+   "note": "R319 (B-17, 2026-12-06): 0.14 g at 22 mm: the glowlight tetra's FishBase row (a 0.01259, b 3.05, a small fusiform fish) as a stand-in; no species row and no 3D body. The FishBase ID 60260 Bayesian default (0.00389 / 3.12, 0.05 g) is the elongated-class default, too light for a plump little fish (L2 D2, challenge A)."
   },
   "serpae": {
    "a": 0.01349,
