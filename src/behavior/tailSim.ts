@@ -10,6 +10,7 @@ import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
 import { makeGuard, type GuardMap } from './collide';
+import { newPecState, pecFeedOn, stepPec, type PecState } from './pecFeed';
 import type { Directive } from './displays';
 import { POSTURE, GRAB_DIP, GRAB_PITCH, newBite, sampleBite, biteDur, type Bite } from './peckClip';
 import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips';
@@ -31,7 +32,7 @@ export const frightLog = { tap: {} as Record<string, number>, spread: {} as Reco
 export const jitterLog = { nearT: 0, flips: 0 };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
-  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; /** R258: the slow random whole-body C-curve (non-propagating flex): current, target, seconds to the next target, this fish's size of it */ cv: number; cvTgt: number; cvT: number; cvM: number; pkOff: V3; /** LO1: the drawn feeding offset (pose minus agent position), slew-limited */ pkS: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; /** R258: the slow random whole-body C-curve (non-propagating flex): current, target, seconds to the next target, this fish's size of it */ cv: number; cvTgt: number; cvT: number; cvM: number; pkOff: V3; /** LO1: pectoral-feed state (pecFeed.ts) */ pec?: PecState; /** LO1: the drawn feeding offset (pose minus agent position), slew-limited */ pkS: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** R244b: a hoverer's fin flicks: seconds to the next, progress 0..1 of the current one (-1 = none), kind (0 caudal swish, 1 dorsal, 2 anal, 3 body shimmy), finCalm eased 0..1 */
   fl?: { t: number; p: number; k: number; fc: number };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
@@ -676,6 +677,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       P.finCalm = L.fc;
     }
     if (dr) a.act = dr.act === 'chase' ? ACT.chase : dr.act === 'flee' ? ACT.flee : dr.act === 'pair' ? ACT.pair : ACT.home;
+    if (pecFeedOn()) { const pf = stepPec(a.pec ??= newPecState(), P.x, P.y, P.z, P.yaw, a.spec.len, a.sdt); P.pecBrake = pf.pecBrake; P.pecTurn = pf.pecTurn; P.pecRev = pf.pecRev; } // LO1 for AX1 (`?finart=1`): pectoral braking / turn / reverse inputs; off = no field written
     const e = a.ce; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.act !== 'forage' && !a.dir;
     if (a.mode === 'go' && a.goal.follow == null) { const st = stand(a, a.goal); e.goal = { x: st[0], y: st[1], z: st[2], yaw: yawTo(a, a.goal.p, a.goal.face) }; } else e.goal = undefined;
   }
