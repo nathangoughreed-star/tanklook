@@ -5,7 +5,7 @@
 import { describe, expect, it, afterEach } from 'vitest';
 import { PLANT_TRAITS } from '../src/data/plantTraits';
 import { PLANT_DEPTH } from '../src/data/substrateTraits';
-import { NEEDS, isLand, minPar, needOf, parRange, lightVerdict, type PlantNeed } from '../src/scene/lightneeds';
+import { NEEDS, minPar, needOf, parRange, lightVerdict, type PlantNeed } from '../src/scene/lightneeds';
 import { setTraits } from '../src/scene/traitFit';
 import { depthOf, traitGrowth } from '../src/scene/traitNeeds';
 import { plantDifficulty } from '../src/demand/engine';
@@ -46,7 +46,7 @@ describe('trait consumers: switch on', () => {
   });
 });
 
-if (process.env.GEN_TRAIT_CONSUMERS === '1') {
+if ((globalThis as unknown as { process?: { env: Record<string, string | undefined> } }).process?.env.GEN_TRAIT_CONSUMERS === '1') {
   const flat = (o: unknown, p = '', out: Record<string, string> = {}): Record<string, string> => {
     if (Array.isArray(o)) { if (!o.length) out[p] = '[]'; o.forEach((v, i) => flat(v, `${p}[${i}]`, out)); }
     else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) flat(v, p ? `${p}.${k}` : k, out);
