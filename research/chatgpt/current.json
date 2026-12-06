@@ -1094,12 +1094,14 @@
       "recommendation": "Keep off until RR-AX-1 data and PX1 cost check."
     },
     "R329": {
-      "next": "claude",
+      "next": "nathan",
       "action": "PX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "executing",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:24:55Z"
+      "verified": "2026-12-06T11:55:48Z",
+      "question": "Lower-end performance target: which hardware should TankLook stay smooth on (e.g. a 5-year-old laptop with integrated graphics, a mid phone, or only desktop PCs)?",
+      "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer."
     },
     "R330": {
       "next": "chatgpt",
