@@ -74,3 +74,19 @@ Files in `requests/` (ChatGPT answers come back as issues; integrate into `resea
 - Estimated parameters (to be replaced by RR-AX-1): rate 1.9 Hz x (60 mm / L)^0.25 clamped 0.7-2.0 (oscar 300 mm: about 1.27 Hz = 76 per minute), Q10 2 about 25 C, amplitudes gape 0.14, oper 0.3, throat 0.25 (the MG3 review mix Nathan saw), cover opens about a quarter cycle after the mouth, resting fish 1.25x amplitude and 0.9x rate.
 - Parity: `test/breathDrive.test.ts` (flag off = channels exactly the pose fields).
 - Strips and cost: `research/screens/AX1/` (see the report in the session notes).
+
+## Run 4 (AX1)
+- **Flags-off pixel parity** (stills, seed 12345, swim/sway/fx clock frozen, 986x802, same camera): `scripts/ax1-parity-run.mjs` + `scripts/ax1-parity-diff.py`, data `research/screens/AX1/parity/parity.json`. Baseline = origin/main on 2026-12-06, branch = this one. Draw calls and triangles identical (planted 826 / 3,618,197; blackwater 705 / 2,246,942). Blackwater A/B at the A/A floor (42-366 differing px, max delta 5). Planted A/B 1,627-2,252 differing px, 3 px over delta 8 (max 17, one band y 358-410) against an A/A floor of 858-994 px with 0 over 8: slightly above the floor in both pairs, most likely fin-edge float rounding from the new shader terms. Not strictly at the floor on planted.
+- **Braking flare from a real fish's calm**: the old slope trigger fired on cruise wobble (calm 0.93 gave b 0.81). Replaced by a drop-from-recent-peak trigger with a dead zone (DROP0 0.3, DROP1 0.4, PK_TAU 0.6 s), tests added. In planted (rosy barbs) a real stop fires it (b 0.52-0.76 on calm 0.23-0.64; `ax1-finbrake-natural-planted-trace.json`). A side view in a tank shows no visible change; the flare shows only from front or above (`ax1-finbrake-oscar-front-off-on.png`). No clip made.
+- **LO1 interface** in the shared notes: `AX1-needs-from-LO1.md` (yawRate, speed, decel; pecBrake, pecTurn, pecRev; pose.fan / finCalm as the pulse channel).
+- **Feeding strike** `src/render/strikeDrive.ts`, `?strike=1` / `__strikeSet`, default off, `__strikeFire()` dev trigger, placeholder profile (RR-AX-2), `test/strikeDrive.test.ts`. No behavior feed yet (BV1 would call `fireStrike(ud)`).
+
+## Run 5 (AX1): planted parity fixed
+- Cause: the only change that touches the flags-off default program was the finArt shader terms (`uPecBrk`, `mix(x, y, 0)`), which compile to different GPU code even at 0. Fix: `fish3d.ts` now builds the fin shader text with `flexVert(FINART.on)`; flag off = byte-identical text to main and no new uniform; flag on (`?finart=1` at page load; `__finSet` after load no longer affects already compiled programs) adds the terms. No extra shader switch in the default path.
+- Re-run (`scripts/ax1-parity-run.mjs`, data `research/screens/AX1/parity/parity.json`): planted A/B 4,273 / 4,028 differing px, over-8 8, max delta 17-19; A/A 3,265-4,717, over-8 7-9, max 17-19. Blackwater A/B 495-665, max delta 6; A/A 501-623, max 6. Both at the A/A floor (identical calls and triangles).
+- `PX1-cost-asks.md` written in the shared notes folder.
+
+## Run 6 (AX1)
+- Strips (off on top, on below, 6 phases, head and fins crops): `research/screens/AX1/ax1-strike-oscar-three-quarter-off-on.png`, `ax1-strike-oscar-front-off-on.png` (`AX1_MODE=strike`, `__strikeFire` path, placeholder profile), `ax1-finbrake-calm-oscar-front-off-on.png` (`AX1_MODE=fincalm`: the real `finDraw` trigger driven by calm 1 to 0.15, not a forced uniform; oscar in the review scene).
+- Braking in a real planted tank: the natural trigger fires (run 4 trace), but the fish in the live tank is side-on and I could not turn it head-on (the sim re-poses it each draw), so the front view is the review-scene oscar. Not done: front view in the tank itself.
+- BV1 trigger proposal: shared notes `AX1-strike-trigger-for-BV1.md`. LO1 has not answered `AX1-needs-from-LO1.md`, so pecTurn / pecRev are not wired. Item 5 (lips, barbels, sucker mouths) not started.
