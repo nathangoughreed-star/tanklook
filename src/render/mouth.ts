@@ -6,6 +6,8 @@
 // Reversible on purpose: flag `?mouth=off` (or __mouthSet(false)) turns the whole layer off; closed mouth (all channels 0) takes no branch, so the fish is bit-identical to before.
 import * as THREE from 'three';
 import { BREATHE, breathChannels } from './breathDrive'; // AX1: opt-in idle breathing (default off)
+import { finDraw } from './finArt'; // AX1: pectoral braking flare (default off)
+import { STRIKE, strikeChannels } from './strikeDrive'; // AX1: feeding strike (default off)
 
 export const MOUTH = { on: true };
 if (typeof location !== 'undefined') MOUTH.on = new URLSearchParams(location.search).get('mouth') !== 'off';
@@ -75,14 +77,17 @@ export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { 
 `;
 
 /** Sets the six uniforms for this fish just before it draws (swim.ts hookCalm): the channels from userData, the packed anatomy (Float32Array(20): A, J, R, H, Y) or all zero. */
-const Z = new THREE.Vector4(), BR = [0, 0, 0];
+const Z = new THREE.Vector4(), BR = [0, 0, 0], ST = [0, 0, 0, 0];
 export function mouthDraw(ud: Record<string, unknown>) {
+  finDraw(ud);
   const a = ud.moA as Float32Array | undefined, K = MOUTH_U.uMoK.value;
   if (!a || !MOUTH.on) { K.copy(Z); MOUTH_U.uMoB.value = 0; MOUTH_U.uMoM.value = 1; return; }
   MOUTH_U.uMoB.value = (ud.branchio as number | undefined) ?? 0;
   const mo = a.length > 44 ? a[44] : 1; MOUTH_U.uMoM.value = mo; // MG6: gills-only fish (mo 0) never open the mouth or protrude
   let g = (ud.gape as number | undefined) ?? 0, o = (ud.oper as number | undefined) ?? 0, t = (ud.throat as number | undefined) ?? 0;
   if (BREATHE.on) { breathChannels(ud, BR); g = Math.max(g, BR[0]); o = Math.max(o, BR[1]); t = Math.max(t, BR[2]); } // AX1: idle pump under any real pose input
-  K.set(g * mo, o, ((ud.protr as number | undefined) ?? 0) * mo, t);
+  let pr = (ud.protr as number | undefined) ?? 0;
+  if (STRIKE.on && strikeChannels(ud, ST)) { g = Math.max(g, ST[0]); o = Math.max(o, ST[1]); pr = Math.max(pr, ST[2]); t = Math.max(t, ST[3]); } // AX1: feeding strike (placeholder profile), real pose input still wins via max()
+  K.set(g * mo, o, pr * mo, t);
   MOUTH_U.uMoA.value.fromArray(a, 0); MOUTH_U.uMoJ.value.fromArray(a, 4); MOUTH_U.uMoY.value.fromArray(a, 8); MOUTH_U.uMoR.value.elements.splice(0, 16, ...a.subarray(12, 28)); MOUTH_U.uMoH.value.elements.splice(0, 16, ...a.subarray(28, 44));
 }

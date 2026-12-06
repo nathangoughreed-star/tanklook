@@ -43,7 +43,7 @@ describe('breathDrive', () => {
   it('on: fish without anatomy are untouched', () => { BREATHE.on = true; mouthDraw({}); expect(K().slice(0, 3)).toEqual([0, 0, 0]); }); // (the no-anatomy path copies Vector4 Z, whose w is 1: unchanged by AX1)
 
   it('gills-only passes: gated, mouth off, packs finite, gill curve ordered inside the head', () => {
-    for (const k of ['kribensis', 'bronzecory', 'danio'] as const) {
+    for (const k of ['kribensis', 'bronzecory', 'danio', 'guppy', 'clownloach', 'dwarfgourami', 'clownkilli', 'bluetang', 'peapuffer', 'blackskirt'] as const) {
       const a = MOUTH[k], p = pack(a, false);
       expect(a.gate).toBe('breathe'); expect(a.mouth).toBe(false); expect(p[44]).toBe(0);
       expect([...p].every(Number.isFinite)).toBe(true);

@@ -1,0 +1,52 @@
+// AX1 objective 4: pectoral braking flare is opt-in. Off = uniform 0 and no state written (parity); on = a fast fall in calm raises the brake, it decays, explicit pecBrake wins; plus a per-call timing.
+import { describe, it, expect, beforeEach } from 'vitest';
+import { FINART, FINART_U, finDraw } from '../src/render/finArt';
+import { mouthDraw } from '../src/render/mouth';
+import fishSrc from '../src/render/fish3d.ts?raw';
+
+let T = 0;
+beforeEach(() => { FINART.on = false; FINART.force = null; FINART.now = () => T; T = 1; FINART_U.uPecBrk.value = 0.7; });
+
+describe('finArt', () => {
+  it('default is off', () => { expect(FINART.on).toBe(false); });
+
+  it('off: uniform 0, userData untouched, even with a calm drop and an explicit pecBrake', () => {
+    const ud: Record<string, unknown> = { calm: 1, pecBrake: 1 }; finDraw(ud); T = 1.05; ud.calm = 0; finDraw(ud);
+    expect(FINART_U.uPecBrk.value).toBe(0); expect(Object.keys(ud).sort()).toEqual(['calm', 'pecBrake']);
+  });
+
+  it('off: mouthDraw (which calls finDraw) leaves fish without anatomy untouched too', () => { mouthDraw({ calm: 0 }); expect(FINART_U.uPecBrk.value).toBe(0); });
+
+  it('on: calm falling fast raises the brake, then it relaxes to near 0', () => {
+    FINART.on = true; const ud: Record<string, unknown> = { calm: 1 }; finDraw(ud); expect(FINART_U.uPecBrk.value).toBe(0);
+    T = 1.1; ud.calm = 0.2; finDraw(ud); const peak = FINART_U.uPecBrk.value; expect(peak).toBeGreaterThan(0.4); expect(peak).toBeLessThanOrEqual(1);
+    let prev = peak; for (let i = 0; i < 30; i++) { T += 0.1; finDraw(ud); expect(FINART_U.uPecBrk.value).toBeLessThanOrEqual(prev + 1e-9); prev = FINART_U.uPecBrk.value; }
+    expect(prev).toBeLessThan(0.01);
+  });
+
+  it('on: cruise wobble (calm 0.85-1.0 at 60 ms steps) and a slow coast-down (1 to 0.1 over 4 s) never brake', () => {
+    FINART.on = true; const w: Record<string, unknown> = { calm: 1 }; let m = 0;
+    for (let i = 0; i < 100; i++) { T += 0.06; w.calm = i % 2 ? 0.86 : 1; finDraw(w); m = Math.max(m, FINART_U.uPecBrk.value); }
+    expect(m).toBe(0);
+    const c: Record<string, unknown> = { calm: 1 }; for (let i = 0; i <= 80; i++) { T += 0.05; c.calm = 1 - 0.9 * i / 80; finDraw(c); m = Math.max(m, FINART_U.uPecBrk.value); }
+    expect(m).toBe(0);
+  });
+
+  it('on: steady or rising calm never brakes; explicit pecBrake and force win by max()', () => {
+    FINART.on = true; const ud: Record<string, unknown> = { calm: 0.3 };
+    for (let i = 0; i < 20; i++) { T += 0.05; ud.calm = Math.min(1, 0.3 + i * 0.03); finDraw(ud); expect(FINART_U.uPecBrk.value).toBe(0); }
+    ud.pecBrake = 0.6; finDraw(ud); expect(FINART_U.uPecBrk.value).toBe(0.6);
+    FINART.force = 0.9; finDraw(ud); expect(FINART_U.uPecBrk.value).toBe(0.9);
+  });
+
+  it('shader: the new terms are inert at uPecBrk = 0 (written so mix(x, y, 0) = x and 1.0 * x)', () => {
+    const src: string = fishSrc;
+    expect(src).toContain('float flRest = mix(mix(-0.08, 0.3, flO), 0.55, uPecBrk);'); expect(src).toContain('float flBeat = (1.0 - 0.8 * uPecBrk) * uFinAmp *');
+  });
+
+  it('cost: per-call time recorded (flag on), far under the 0.4 ms CPU reserve for 100 fish', () => {
+    FINART.on = true; const uds = Array.from({ length: 100 }, () => ({ calm: 0.5 } as Record<string, unknown>)); const N = 300;
+    const t0 = performance.now(); for (let k = 0; k < N; k++) { T += 0.016; for (const u of uds) { u.calm = 0.5 + 0.5 * Math.sin(k * 0.1); finDraw(u); } } const msPerFrame = (performance.now() - t0) / N;
+    console.log('finDraw ms per frame, 100 fish:', msPerFrame.toFixed(4)); expect(msPerFrame).toBeLessThan(0.4);
+  });
+});
