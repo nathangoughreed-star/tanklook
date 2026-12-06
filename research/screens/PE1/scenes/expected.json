@@ -1,0 +1,120 @@
+{
+ "eater-goldfish": {
+  "want": "a Caution \"will be eaten or uprooted\" (goldfish with sword, grass, crypt)",
+  "lights": [
+   "sword: 69 PAR, fine, outcome thrive",
+   "grass: 75 PAR, fine, outcome thrive",
+   "crypt: 69 PAR, fine, outcome ok"
+  ],
+  "eatenLine": [
+   "Environment: Fancy goldfish eats plants: Amazon sword, Vallisneria, Cryptocoryne will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last"
+  ],
+  "tooBright": [],
+  "plants": [
+   "sword",
+   "grass",
+   "crypt"
+  ]
+ },
+ "eater-goldfish-safe": {
+  "want": "NO \"will be eaten or uprooted\" line (anubias, fern, frogbit only)",
+  "lights": [
+   "anubias: 69 PAR, fine, outcome ok",
+   "fern: 75 PAR, bright, outcome ok/bright",
+   "frogbit: no light data"
+  ],
+  "eatenLine": [],
+  "tooBright": [],
+  "plants": [
+   "anubias",
+   "fern",
+   "frogbit"
+  ]
+ },
+ "eater-oscar": {
+  "want": "a Caution \"will be eaten or uprooted\" (oscar with sword, stem)",
+  "lights": [
+   "sword: 62 PAR, fine, outcome thrive",
+   "stem: 62 PAR, fine, outcome thrive"
+  ],
+  "eatenLine": [
+   "Environment: Oscar digs up rooted plants: Amazon sword, Stem plant will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last"
+  ],
+  "tooBright": [],
+  "plants": [
+   "sword",
+   "stem"
+  ]
+ },
+ "control-cpo": {
+  "want": "NO \"will be eaten or uprooted\" line (dwarf crayfish with sword, crypt)",
+  "lights": [
+   "sword: 92 PAR, fine, outcome ok",
+   "crypt: 92 PAR, bright, outcome ok/bright"
+  ],
+  "eatenLine": [],
+  "tooBright": [],
+  "plants": [
+   "sword",
+   "crypt"
+  ]
+ },
+ "control-mystery-molly": {
+  "want": "NO \"will be eaten or uprooted\" line (mystery snail, mollies with plants)",
+  "lights": [
+   "sword: 32 PAR, fine, outcome thrive",
+   "crypt: 34 PAR, fine, outcome thrive",
+   "stem: 32 PAR, fine, outcome thrive"
+  ],
+  "eatenLine": [],
+  "tooBright": [],
+  "plants": [
+   "sword",
+   "crypt",
+   "stem"
+  ]
+ },
+ "gate-amazonia": {
+  "want": "plants menu with \"show plants that fit\" on: Carpet is OFFERED on ADA Aqua Soil Amazonia",
+  "lights": [
+   "carpet: 87 PAR, fine, outcome struggle/care",
+   "carpet: 96 PAR, fine, outcome struggle/care",
+   "stem: 87 PAR, fine, outcome thrive"
+  ],
+  "eatenLine": [],
+  "tooBright": [],
+  "plants": [
+   "carpet",
+   "stem"
+  ]
+ },
+ "gate-pea": {
+  "want": "plants menu with \"show plants that fit\" on: Carpet is HIDDEN (\"needs sand, fine gravel or soil\") on pea gravel",
+  "lights": [
+   "carpet: 87 PAR, fine, outcome struggle/care",
+   "carpet: 96 PAR, fine, outcome struggle/care",
+   "stem: 87 PAR, fine, outcome thrive"
+  ],
+  "eatenLine": [],
+  "tooBright": [],
+  "plants": [
+   "carpet",
+   "stem"
+  ]
+ },
+ "shade-bright": {
+  "want": "NO \"too bright\" Caution for anubias, Java fern or Cryptocoryne at high light",
+  "lights": [
+   "anubias: 233 PAR, bright, outcome ok/bright",
+   "fern: 255 PAR, bright, outcome ok/bright",
+   "crypt: 233 PAR, bright, outcome ok/bright"
+  ],
+  "eatenLine": [],
+  "tooBright": [],
+  "plants": [
+   "anubias",
+   "fern",
+   "crypt"
+  ]
+ }
+}
