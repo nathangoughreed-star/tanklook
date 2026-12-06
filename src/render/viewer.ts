@@ -3,6 +3,7 @@ import { settled } from './hardSurface';
 import { FX, fxClock, onFx, tickFx } from './fx';
 import { backdropHooks } from './backdrop';
 import * as THREE from 'three';
+import { PO1_GOV_MS } from './po1';
 import { rayHitsDoorBox } from '../interact/doorBox';
 import { fishTL, speciesOf } from '../data/species';
 import { D2R, clamp, depthRatio, floorY, tankUnderside } from '../scene/physics';
@@ -225,7 +226,7 @@ export class Viewer {
    * ratio steps down (never below half); `govScale` is what the machine needed and is kept, so the next orbit starts there.
    * Once nothing has been drawn for GOV_REST ms the full ratio is drawn once. A machine that holds the budget never changes.
    */
-  govBudget = 26;
+  govBudget = PO1_GOV_MS; // 26 ms unless the address says ?po1=gov20 (R300, render/po1.ts)
   adaptive = true;
   private govScale = 1;
   private govApplied = 1;

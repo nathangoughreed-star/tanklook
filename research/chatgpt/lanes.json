@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-04",
-  "note": "STATIC lane registry (Nathan 2026-12-04): identity and ownership only. A lane's execution state (executing / waiting / inactive / unknown) is DERIVED from observation (session activity, background jobs, dependency watchers) by the Control Center and scripts/current-sync.mjs --json; it is never hand-kept here. Intent (next deliverable, decisions needed) lives in current.json, updated with scripts/state-set.mjs.",
+  "updated": "2026-12-06",
+  "note": "STATIC lane registry (Nathan 2026-12-04): identity and ownership only. A lane's execution state (executing / waiting / inactive / unknown) is DERIVED from observation (session activity, background jobs, dependency watchers) by the Control Center and scripts/current-sync.mjs --json; it is never hand-kept here. Intent (next deliverable, decisions needed) lives in current.json, updated with scripts/state-set.mjs. Optional per lane: \"recommend\": {\"model\": \"haiku|sonnet|opus\", \"effort\": \"low|medium|high|xhigh\", \"why\": \"<a few words>\"} (Nathan 12-05 \"Approve wording\"; Fable is never a lane). Absent = start at Sonnet / medium.",
   "lanes": [
     {
       "id": "PF2",
@@ -61,6 +61,46 @@
       "id": "LM2",
       "title": "light model tuning vs Seneye PAR (R229)",
       "owner": "lm2-light-tuning"
+    },
+    {
+      "id": "HN1",
+      "title": "R313 B-11 predation not-researched + B-22 guards/notes",
+      "owner": "HN1 chat (C35)",
+      "recommend": {
+        "model": "sonnet",
+        "effort": "medium",
+        "why": "bounded backlog implementation"
+      }
+    },
+    {
+      "id": "PE1",
+      "title": "R314 B-13 substrate identity + B-12 plant eaters",
+      "owner": "PE1 chat (C35)",
+      "recommend": {
+        "model": "sonnet",
+        "effort": "medium",
+        "why": "bounded backlog implementation"
+      }
+    },
+    {
+      "id": "PR1",
+      "title": "R315 B-16 per-line price override",
+      "owner": "PR1 chat (C35)",
+      "recommend": {
+        "model": "sonnet",
+        "effort": "medium",
+        "why": "bounded backlog implementation"
+      }
+    },
+    {
+      "id": "FM1",
+      "title": "R316 B-24/B-27 checklist remount + B-26 nearEmpty",
+      "owner": "FM1 chat (C35)",
+      "recommend": {
+        "model": "sonnet",
+        "effort": "medium",
+        "why": "bounded backlog implementation"
+      }
     }
   ]
 }

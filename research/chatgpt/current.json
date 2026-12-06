@@ -833,10 +833,10 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1 lands ?po1=gov20 only (code entry, off by default); then dogfood in R296",
-      "state": "executing",
+      "action": "gov20 code queued ready/po1-gov20-f828fe9b0; on live, Nathan dogfoods via R296",
+      "state": "background",
       "blocker": null,
-      "verified": "2026-12-06T02:57:34Z",
+      "verified": "2026-12-06T03:01:48Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
@@ -943,6 +943,48 @@
       "stage": "implementing",
       "verified": "2026-12-06T02:38:42Z",
       "blocker": null
+    },
+    "R313": {
+      "next": "claude",
+      "action": "B-11 and B-22 queued; confirm landing, add verify-on-live items to R296 dogfood row",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T03:25:37Z"
+    },
+    "R314": {
+      "next": "claude",
+      "action": "B-13 mapping landed (build ~1a110c); B-13 grain rule + B-12 plant-eater table queued as one entry (first two attempts failed on the sources ratchet: FINE_GRAIN_MM needed a provenance row, fixed)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T05:20:13Z"
+    },
+    "R315": {
+      "next": "nathan",
+      "action": "B-16 price override committed on branch (af48201a0), 12 new tests + related suites pass; NOT queued: UI not yet verified on screen (preview needs approval)",
+      "state": "nathan-decision",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T03:19:33Z",
+      "question": "Approve the Browser preview in the Claude app so PR1 can screenshot the Your own prices panel and queue B-16?",
+      "recommendation": "Approve; PR1 then verifies and queues in one step"
+    },
+    "R316": {
+      "next": "claude",
+      "action": "lane FM1 implementing (R302 backlog under R312)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T03:07:41Z"
+    },
+    "R312": {
+      "next": "claude",
+      "action": "standing backlog objective; C35 assigns next unblocked item as lanes finish",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T03:09:28Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
