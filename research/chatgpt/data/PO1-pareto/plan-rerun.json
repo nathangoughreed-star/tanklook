@@ -1,0 +1,194 @@
+[
+ {
+  "id": "stress-orbitfix-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "stress-orbitfix-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "stress-orbitfix-g8",
+  "dist": "dist-po1",
+  "q": "?po1=grain8",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "stress-orbitfix-uni",
+  "dist": "dist-po1",
+  "q": "?po1=unicache",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "stress-swim-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "stress-swim-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "stress-swim-g8",
+  "dist": "dist-po1",
+  "q": "?po1=grain8",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "stress-swim-uni",
+  "dist": "dist-po1",
+  "q": "?po1=unicache",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "planted-orbitfix-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-orbitfix-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-orbitfix-g8",
+  "dist": "dist-po1",
+  "q": "?po1=grain8",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-orbitfix-uni",
+  "dist": "dist-po1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/planted.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "planted-swim-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "planted-swim-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "planted-swim-g8",
+  "dist": "dist-po1",
+  "q": "?po1=grain8",
+  "scene": "src/examples/planted.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "planted-swim-uni",
+  "dist": "dist-po1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/planted.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-orbitfix-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "blackwater-orbitfix-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "blackwater-orbitfix-g8",
+  "dist": "dist-po1",
+  "q": "?po1=grain8",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "blackwater-orbitfix-uni",
+  "dist": "dist-po1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "orbit",
+  "adaptive": false
+ },
+ {
+  "id": "blackwater-swim-A1",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-A2",
+  "dist": "dist-po1",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-g8",
+  "dist": "dist-po1",
+  "q": "?po1=grain8",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim-uni",
+  "dist": "dist-po1",
+  "q": "?po1=unicache",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ }
+]

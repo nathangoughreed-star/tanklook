@@ -831,17 +831,17 @@
       "note": "12-05: live (7165f558); verification bundled into R296 dogfood"
     },
     "R300": {
-      "stage": "implementing",
-      "next": "claude",
-      "action": "PO1 fixed the grain8 flag-off bug ChatGPT found (9adb29dfd); flag-off-vs-main stills + rotated grain8/unicache rerun running (po1-rerun.sh holds gb-heavy.lock), then package update",
-      "state": "executing",
+      "stage": "review",
+      "next": "owner",
+      "action": "PO1: review-2 refinement DONE (grain bug fixed, flag-off parity ok, rotated rerun done). Very next step: owner/ChatGPT read PO1-owner-package-2026-12-05.md (correction section); owner picks a dogfood point (gov20 suggested first). No job running.",
+      "state": "awaiting-owner",
       "blocker": null,
-      "verified": "2026-12-06T01:04:35Z",
+      "verified": "2026-12-05T21:00:00Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
-      "note": "12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local."
+      "note": "12-05: rerun job `lowprio.ps1 bash scripts/po1-rerun.sh` finished 20:19 local; output research/perf/po1/rerun and research/chatgpt/data/PO1-pareto/rerun-raw-runs.zip. exp/po1-r300 @ 9adb29dfd. unicache demoted (tail regression reproduced); grain8 +11-24% planted, noisy."
     },
     "R301": {
       "next": "none",

@@ -1,0 +1,26 @@
+{
+ "planted-normal": {
+  "differing": 8,
+  "over8": 0,
+  "maxDelta": 1,
+  "total": 790772
+ },
+ "planted-close": {
+  "differing": 9,
+  "over8": 0,
+  "maxDelta": 1,
+  "total": 790772
+ },
+ "ss2-blackwater-normal": {
+  "differing": 42,
+  "over8": 0,
+  "maxDelta": 1,
+  "total": 790772
+ },
+ "ss2-blackwater-close": {
+  "differing": 0,
+  "over8": 0,
+  "maxDelta": 0,
+  "total": 790772
+ }
+}

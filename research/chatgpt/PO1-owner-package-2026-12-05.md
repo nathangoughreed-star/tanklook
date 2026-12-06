@@ -1,6 +1,18 @@
 # PO1 / R300 owner package: large-tank frame rate vs visual quality (2026-12-05)
 
-Objective (issue #5): raise sustained frame rate and frame pacing of complex tanks, preserving fidelity where possible; deliver measured, non-dominated alternatives to dogfood. **Nothing here is a default and nothing is merged as one.** Variants are URL flags, default off, on branch `exp/po1-r300` (implementation SHA `7f9c3f80b3aa` plus the later `unicache` fix on the same branch; the report and data are on main). Baseline = main `5f0a83ddf1bb840462bec62f68218e7b31d97644`. Milestone-1 report and ChatGPT review 1 (keep A/B/C): `PO1-pareto-writeup-2026-12-04.md`.
+Objective (issue #5): raise sustained frame rate and frame pacing of complex tanks, preserving fidelity where possible; deliver measured, non-dominated alternatives to dogfood. **Nothing here is a default and nothing is merged as one.** Variants are URL flags, default off, on branch `exp/po1-r300` (implementation SHA `9adb29dfd3a1faf41618b81e8e357b49b226aac2`, which includes the unicache fix and the review-2 grain correction; the report and data are on main). Baseline = main `5f0a83ddf1bb840462bec62f68218e7b31d97644`. Milestone-1 report and ChatGPT review 1 (keep A/B/C): `PO1-pareto-writeup-2026-12-04.md`.
+
+## Correction after ChatGPT review 2 (2026-12-05): flag-off parity bug fixed, grain8 and unicache re-measured
+**Bug (found by review 2, confirmed):** my grain8 edit put a comment on the same line as `g0.deleteAttribute('normal'); g0.deleteAttribute('uv');`, commenting them out, so grain geometry differed from pinned main even with every flag off. All earlier "ctl" runs used that build, so the within-build effects were not tainted, but the "baseline = main" claim was not true. **Fixed** in `9adb29dfd` (deletes restored).
+**Parity check (fixed build, flags off, vs pinned main `5f0a83ddf`, frozen-clock stills, 790 772 px):** planted normal 8 px differ, planted close 9, blackwater normal 42, blackwater close 0; all max channel delta 1, none over 8/255 = same as the A/A floor. Flag-off now equals main. Data: `data/PO1-pareto/parity-flagoff-vs-main.json`.
+**Re-measurement (fixed build, pinned, rotated run order so no variant always sits in the same slot, 3 reps, 24 configs):** `data/PO1-pareto/analysis-rerun-rotated.txt`, `rerun-raw-runs.zip`, `rerun.log`, plan `plan-rerun.json`. Median fps; A1 and A2 are two identical controls (their difference is the noise).
+| Scene / mode | A1 | A2 | unicache | grain8 | reading |
+|---|---|---|---|---|---|
+| planted orbit fixed | 38.9 | 43.4 | 45.5 (p95 41 ms, p99 81 ms, long frames 39 vs 24/5; one 23 fps run) | 48.2 (p95 25 ms, long 2) | grain8 about +11 to +24 % depending on control (A1/A2 differ 11 %): positive but noisy; unicache not shown beneficial, tails worse |
+| blackwater orbit fixed | 52.2 | 52.3 | 49.8 (p95 38 vs 24 ms, long 47 vs 1-2) | 54.3 (+4 %) | grain8 inconclusive (within +-5 %); **unicache tail regression reproduced** |
+| stress orbit fixed | 20.7 | 19.9 | 22.6 | 20.3 | all inconclusive |
+| planted / blackwater / stress swim | 33.0 / 34.0 / 19.7 | 32.4 / 33.7 / 18.6 | 33.7 / 33.8 / 19.6 | 32.1 / 33.3 / 19.3 | all within noise; **the earlier stress-swim unicache +12.8 % did not repeat (-0.4 %)** |
+Consequences: (1) grain8 stays a visible-tradeoff candidate for pixel-bound gravel-heavy tanks, the planted gain is now stated as roughly +11-24 % with the control spread shown, not a single +19.7 %. (2) **unicache is demoted**: no fps benefit anywhere, its CPU saving does not repeat as a benefit on settled stress, and the p95/p99 and long-frame regression reproduced under rotated order on blackwater and planted. It is not recommended for dogfood; kept only as evidence. (3) Earlier dominance wording is softened: gov20/gov16/shadows-off/grain8/cad are separate visible choices, none strictly better than another (gov helps motion only; shadows-off and grain8 help the rest view). **gov20 is the suggested first dogfood point** (+19-23 % in motion on the pixel-bound scenes, only softer while moving). (4) **cad power claims are unmeasured**: no GPU-busy / power data was taken, so "costs more GPU work" is an inference from more draws per second, not a measurement.
 
 ## How to open each variant (same build, same scene, same camera; the flag is only read from the page address, nothing is written to saved tanks)
 ```
@@ -9,7 +21,7 @@ git fetch && git checkout exp/po1-r300 && npm install && npm run dev      (then 
 | Alternative | Query to add to the address | What it is |
 |---|---|---|
 | Baseline | (none) | main behaviour, nothing changes with the flag absent |
-| unicache | `?po1=unicache` | skips re-sending uniform values the GPU already holds. **Invisible** (pixels identical to A/A noise) |
+| unicache | `?po1=unicache` | skips re-sending uniform values the GPU already holds. Invisible, but **not recommended** (frame-time tail regression reproduced, see correction) |
 | grain8 | `?po1=grain8` | gravel/sand grains under 8 mm are 8-triangle instead of 20-triangle. **Visible at close range** |
 | shadows off | `?fx=-shadows` | the existing switch. **Visible** (soft contact shading) |
 | governor budget | `?po1=gov20` or `?po1=gov16` | the existing motion-time governor with a 20 / 16 ms budget (default 26). **Visible only while the camera moves**; rest frame stays sharp |
