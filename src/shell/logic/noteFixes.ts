@@ -10,7 +10,8 @@
 //   lid      lid:open (LW1)                                 the engine's own lid for these animals, with its price
 //   heater   temp:hold:noheater, temp:hold:weak (LW1)       the smallest generic heater that holds the target (or one to add)
 //   chiller  temp:hold:cool, temp:chiller (LW1)             add a chiller; every other temperature note is warning only
-import { MM_IN, PLANT_DEPTH, DWELLER } from '../../data/substrateTraits';
+import { MM_IN, DWELLER } from '../../data/substrateTraits';
+import { depthOf } from '../../scene/traitNeeds';
 import { bedOf, bedDepths, substrateCheck } from '../../scene/substrateCheck';
 import { groundHeight, sampleTerrain, terrainPoints } from '../../scene/terrain';
 import { tankWeight } from '../../scene/weight';
@@ -83,7 +84,7 @@ export function deepenBed(t: TankSetup): DeepenReport | null {
     if (to > from + 0.05) rep.bed = { mm: +(to - from).toFixed(1), from, to };
   }
   // 2. plants whose roots would not reach: a smooth mound at and around each, up to exactly what it needs
-  const short = t.items.filter(it => it.kind === 'plant' && PLANT_DEPTH[it.variant] && groundHeight(g(), T, it.x, it.depth) + 1 < PLANT_DEPTH[it.variant].min);
+  const short = t.items.filter(it => it.kind === 'plant' && depthOf(it.variant) && groundHeight(g(), T, it.x, it.depth) + 1 < depthOf(it.variant)!.min);
   if (short.length) {
     const base = structuredClone(g());
     if (!t.terrain.on || !t.terrain.h.length) {
@@ -97,7 +98,7 @@ export function deepenBed(t: TankSetup): DeepenReport | null {
     for (let k = 0; k < 40; k++) {
         let moved = false;
         for (const it of short) {
-          const need = PLANT_DEPTH[it.variant].min + 0.2, e = need - groundHeight(g(), T, it.x, it.depth);
+          const need = depthOf(it.variant)!.min + 0.2, e = need - groundHeight(g(), T, it.x, it.depth);
           if (e <= 0.1) continue;
           const w = pts.map(p => smooth(1 - Math.hypot(p.x - it.x, p.depth - it.depth) / R)), n2 = w.reduce((s, v) => s + v * v, 0);
           if (n2 <= 0) continue;
@@ -122,7 +123,7 @@ export function deepenBed(t: TankSetup): DeepenReport | null {
     }
     tt.h = tt.h.map(h => +h.toFixed(1));
     raisePlants(); tt.h = tt.h.map(h => +h.toFixed(1));
-    for (const it of short) rep.plants.push({ variant: it.variant, id: it.id, need: PLANT_DEPTH[it.variant].min, from: before.get(it.id)!, to: groundHeight(g(), T, it.x, it.depth) });
+    for (const it of short) rep.plants.push({ variant: it.variant, id: it.id, need: depthOf(it.variant)!.min, from: before.get(it.id)!, to: groundHeight(g(), T, it.x, it.depth) });
   }
   return rep.bed || rep.plants.length ? rep : null;
 }

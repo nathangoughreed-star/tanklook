@@ -1,0 +1,42 @@
+[
+ {
+  "id": "stress-swim",
+  "dist": "dist-b33",
+  "q": "?x=1",
+  "scene": "research/perf/stress-scene.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "planted-swim",
+  "dist": "dist-b33",
+  "q": "?x=1",
+  "scene": "src/examples/planted.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "blackwater-swim",
+  "dist": "dist-b33",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-blackwater.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "reef-swim",
+  "dist": "dist-b33",
+  "q": "?x=1",
+  "scene": "src/examples/reef.json",
+  "mode": "swim",
+  "adaptive": true
+ },
+ {
+  "id": "nano-swim",
+  "dist": "dist-b33",
+  "q": "?x=1",
+  "scene": "src/examples/ss2-clownnano.json",
+  "mode": "swim",
+  "adaptive": true
+ }
+]

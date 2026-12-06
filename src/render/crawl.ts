@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { swimFieldFor, type SwimWorld } from './swimWorld';
 import { makeCrawlSim, type CrawlPlane, type CrawlSim, type CrawlSpec } from '../scene/crawlSim';
 import type { SwimField, V3 } from '../scene/swimTypes';
-import { bhActive } from '../behavior/params';
+import { bhOnFor } from '../behavior/params';
 import { bhLib } from '../behavior/lazy';
 import type { CrawlSim as BhCrawlSim } from '../behavior/crawlSim';
 
@@ -96,8 +96,8 @@ export class Crawl {
   update(meshes: THREE.Object3D[], dt: number, on: boolean, paused: boolean) {
     if (!on || !meshes.length) { this.home(); return; }
     const world = (meshes[0].userData.crawl as CrawlData).world, { field, key: wk } = swimFieldFor(world);
-    const L = bhActive() ? bhLib() : null; // null while the behavior chunk loads: they keep the old sim for those frames
-    const isBh = (m: THREE.Object3D) => { const d = m.userData.crawl as CrawlData; return !!L && !d.spec.plane && !!d.sid && L.CRAWLERS.includes(d.sid) && d.spec.kind !== 'crab'; };
+    const L = meshes.some(m => bhOnFor((m.userData.crawl as CrawlData).sid)) ? bhLib() : null; // null while the behavior chunk loads: they keep the old sim for those frames
+    const isBh = (m: THREE.Object3D) => { const d = m.userData.crawl as CrawlData; return !!L && !d.spec.plane && !!d.sid && bhOnFor(d.sid) && L.CRAWLERS.includes(d.sid) && d.spec.kind !== 'crab'; };
     const mine = L ? meshes.filter(isBh) : [], old = L ? meshes.filter(m => !isBh(m)) : meshes;
     if (!mine.length) { if (this.bh) { this.bh = null; this.bkey = ''; this.bhIds.clear(); } } else {
       for (const m of mine) this.homeOf(m);

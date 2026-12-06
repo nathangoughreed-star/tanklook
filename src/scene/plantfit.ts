@@ -2,7 +2,7 @@
 // (corals in a reef) whose light band and care demand fit the tank: the style draws its usual scape, then any plant that
 // does not fit is swapped for the most similar one that does (same spot, same relative size), so the layout quality is
 // the same either way. Care is the tank's growth feed (low-tech / ferts / CO2 + ferts). Absent `fit` = nothing changes.
-import { NEEDS, RESPONSE, isCoralNeed, isLand, minPar, parRange, type CoralNeed, type Dosing, type PlantNeed } from './lightneeds';
+import { needOf, NEEDS, RESPONSE, isCoralNeed, isLand, minPar, parRange, type CoralNeed, type Dosing, type PlantNeed } from './lightneeds';
 import { brandOf } from '../data/substrateBrands';
 import { traitFit, traitOutcome, traitWhyNot, traitsOf, traitsOn } from './traitFit';
 import type { GrowFeed, Item, TankSetup } from './types';
@@ -25,7 +25,7 @@ const rnd = (n: number) => Math.round(n);
 /** Why this variant does not suit a tank giving `par` at the plants and the owner's care (null = it suits). */
 export function whyNot(variant: string, par: number, care: GrowFeed): WhyNot | null {
   if (traitsOn()) { const w = traitWhyNot(variant, par, care); if (w !== undefined) return w; } // B-20: a view of the one trait evaluation, behind the switch (default off)
-  const n = NEEDS[variant];
+  const n = needOf(variant);
   if (!n || isLand(n)) return null;
   const [lo, hi] = parRange(n);
   // shade plants (low band) are kept up to 80 PAR: they go under floaters and canopy, where the light is far less
@@ -53,7 +53,7 @@ const TOO_BRIGHT = 1.4; // a plant takes this much over its range before it coun
 const shadeBright = (variant: string, n: NonNullable<(typeof NEEDS)[string]>): boolean => !isCoralNeed(n) && (n as PlantNeed).band === 'low' && RESPONSE[variant]?.harm?.brightPar === undefined;
 export function outcomeOf(variant: string, par: number, care: GrowFeed): Outcome {
   if (traitsOn()) { const o = traitOutcome(variant, par, care); if (o) return o; } // B-20: a view of the one trait evaluation, behind the switch (default off)
-  const n = NEEDS[variant];
+  const n = needOf(variant);
   if (!n || isLand(n)) return OK;
   const [lo, hi] = parRange(n), min = minPar(variant);
   const range = `${rnd(lo)}${hi < 300 ? `-${rnd(hi)}` : '+'} PAR`;
@@ -183,7 +183,7 @@ export const gateFits = (s: FitState): boolean => s === 'thrives' || s === 'plai
 
 /** One line for the starter-set panel: what was chosen and why. */
 export function fitCaption(items: Item[], fit: FitLight, care: GrowFeed, salt: boolean, label: (v: string) => string): string {
-  const kinds = [...new Set(items.filter(i => i.kind === (salt ? 'coral' : 'plant') && NEEDS[i.variant] && !isLand(NEEDS[i.variant])).map(i => label(i.variant)))];
+  const kinds = [...new Set(items.filter(i => i.kind === (salt ? 'coral' : 'plant') && needOf(i.variant) && !isLand(needOf(i.variant))).map(i => label(i.variant)))];
   const why = salt ? `${FIT_LABEL[fit].reef.split(' (')[0]}, ${CARE_NAME[care]} dosing` : `${fit} light, ${CARE_NAME[care]}`;
   return kinds.length ? `Chosen for ${why}: ${kinds.join(', ')}.` : `Nothing in this set depends on ${why}.`;
 }

@@ -6,7 +6,7 @@
 //   reef        coral dosing tiers (soft none, LPS regular, SPS daily) raise the tank's feed, as tech.ts reefFeedOf reads it
 //   owned gear  a light the user owns is used, never replaced, and the user is told when it is too weak, with the cheapest fix
 // Prices come from the existing sources only (gearCatalog listed prices, tech.ts optionCost); nothing here has a second table.
-import { NEEDS, isCoralNeed, isLand, minPar, type CoralNeed, type PlantNeed } from './lightneeds';
+import { needOf, isCoralNeed, isLand, minPar, type CoralNeed, type PlantNeed } from './lightneeds';
 import { isFloat } from '../art/plants';
 import { LIBRARY } from './items';
 import { fixtureOf, fitFixture, lightOutCached, powerRange, wattsOf } from './lightout';
@@ -55,7 +55,7 @@ const listOf = (vs: string[]) => { const n = vs.map(nameOf); return n.length > 1
 const inch = (mm: number) => Math.round(mm / 25.4);
 
 /** Plants (live, not floaters, not land) and corals that ask the water light for something. */
-const demanding = (S: TankSetup): Item[] => S.items.filter(it => (it.kind === 'plant' || it.kind === 'coral') && !!NEEDS[it.variant] && !isLand(NEEDS[it.variant]) && !isFloat(it.variant));
+const demanding = (S: TankSetup): Item[] => S.items.filter(it => (it.kind === 'plant' || it.kind === 'coral') && !!needOf(it.variant) && !isLand(needOf(it.variant)) && !isFloat(it.variant));
 /** The PAR at the substrate (coral: at the coral) they need to live fine: the strictest of them, from lightneeds' own minimum. */
 const parTarget = (items: Item[]) => Math.max(0, ...items.map(it => minPar(it.variant)));
 const names = (items: Item[], par: number) => [...new Set(items.filter(it => minPar(it.variant) >= par - 0.01).map(it => it.variant))];
@@ -85,10 +85,10 @@ export function applySetupNeeds(scene: TankSetup, opts: NeedOpts = {}): SetupNee
   const asked = !!opts.brief && valueOf(opts.brief, 'preferences.lowtech') === true, lowTech = asked || !!opts.lowTech;
   let setupUsd = 0, monthlyUsd = 0;
   const say = (l: NeedLine) => { lines.push(l); setupUsd += l.setupUsd; monthlyUsd += l.monthlyUsd; };
-  const hasPhoto = S.items.some(it => (it.kind === 'plant' || it.kind === 'coral') && !!NEEDS[it.variant]);
+  const hasPhoto = S.items.some(it => (it.kind === 'plant' || it.kind === 'coral') && !!needOf(it.variant));
 
   // ---- CO2: never for a low-tech brief or a budget that cannot carry it; the plants that demand it are swapped for ones that suit the light
-  const co2Plants = () => demanding(S).filter(it => it.kind === 'plant' && (NEEDS[it.variant] as PlantNeed).co2 === 'required');
+  const co2Plants = () => demanding(S).filter(it => it.kind === 'plant' && (needOf(it.variant) as PlantNeed).co2 === 'required');
   if (wet && !salt && co2Plants().length) {
     const kit = optionCost(S, 'co2', co2Option(S)).setup.mode, fert = optionCost(S, 'ferts', 'aio').monthly.mode;
     const tight = typeof budget === 'number' && budget > 0 && kit + fert * 12 + (lightFor(S)?.priceUsd ?? 0) > budget * TIGHT_SHARE;
@@ -148,11 +148,11 @@ export function applySetupNeeds(scene: TankSetup, opts: NeedOpts = {}): SetupNee
   if (wet && !salt) {
     const feed = needFeed(S), have = feedFor(S);
     if (FEED_RANK[feed] > FEED_RANK[have] && chosen) {
-      const who = [...new Set(demanding(S).filter(it => it.kind === 'plant' && (NEEDS[it.variant] as PlantNeed)[feed === 'co2' ? 'co2' : 'ferts'] === 'required').map(it => it.variant))];
+      const who = [...new Set(demanding(S).filter(it => it.kind === 'plant' && (needOf(it.variant) as PlantNeed)[feed === 'co2' ? 'co2' : 'ferts'] === 'required').map(it => it.variant))];
       say({ kind: 'flag', setupUsd: 0, monthlyUsd: 0, text: `${listOf(who)} need${who.length > 1 ? '' : 's'}${feed === 'co2' ? ' injected CO2 and' : ''} regular fertiliser; the care you set up (CO2 ${S.tech?.rows.co2 ?? 'none'}, ferts ${S.tech?.rows.ferts ?? 'none'}) is kept, so they will struggle until it is raised.` });
     } else if (FEED_RANK[feed] > FEED_RANK[have]) {
       raise(feed);
-      const fp = demanding(S).filter(it => it.kind === 'plant' && (NEEDS[it.variant] as PlantNeed).ferts === 'required').map(it => it.variant), cp = co2Plants().map(it => it.variant);
+      const fp = demanding(S).filter(it => it.kind === 'plant' && (needOf(it.variant) as PlantNeed).ferts === 'required').map(it => it.variant), cp = co2Plants().map(it => it.variant);
       if (feed === 'co2') {
         const opt = S.tech?.rows.co2 ?? co2Option(S), c = optionCost(S, 'co2', opt), cv = [...new Set(cp)];
         say({ kind: 'co2', setupUsd: c.setup.mode, monthlyUsd: c.monthly.mode, text: `${listOf(cv)} need${cv.length > 1 ? '' : 's'} injected CO2 and strong light: a ${(optionDef('co2', opt)?.label ?? 'CO2 kit').toLowerCase()} is included${opt === 'diy' ? ' (the cheapest way: a yeast or citric acid and baking soda bottle; a pressurized kit is the upgrade)' : ''}, ${usd(c.setup.mode)} to set up and about ${usd(c.monthly.mode)} a month for the refill.` });
@@ -161,9 +161,9 @@ export function applySetupNeeds(scene: TankSetup, opts: NeedOpts = {}): SetupNee
       say({ kind: 'ferts', setupUsd: f.setup.mode, monthlyUsd: f.monthly.mode, text: `${listOf(fv)} need${fv.length > 1 ? '' : 's'} regular fertiliser: an all-in-one liquid is included, about ${usd(f.monthly.mode)} a month.` });
     }
   } else if (salt) {
-    const corals = S.items.filter(it => it.kind === 'coral' && isCoralNeed(NEEDS[it.variant]));
-    const tier = corals.reduce<GrowFeed>((t, it) => { const x = CORAL_TIER[(NEEDS[it.variant] as CoralNeed).dosing]; return FEED_RANK[x] > FEED_RANK[t] ? x : t; }, 'low');
-    const hungry = [...new Set(corals.filter(it => CORAL_TIER[(NEEDS[it.variant] as CoralNeed).dosing] === tier).map(it => it.variant))];
+    const corals = S.items.filter(it => it.kind === 'coral' && isCoralNeed(needOf(it.variant)));
+    const tier = corals.reduce<GrowFeed>((t, it) => { const x = CORAL_TIER[(needOf(it.variant) as CoralNeed).dosing]; return FEED_RANK[x] > FEED_RANK[t] ? x : t; }, 'low');
+    const hungry = [...new Set(corals.filter(it => CORAL_TIER[(needOf(it.variant) as CoralNeed).dosing] === tier).map(it => it.variant))];
     if (FEED_RANK[tier] > FEED_RANK[feedFor(S)] && chosen) {
       say({ kind: 'flag', setupUsd: 0, monthlyUsd: 0, text: `${listOf(hungry)} need ${DOSING_WORDS[tier]} calcium and alkalinity dosing; the dosing you set up is kept, so they will struggle until it is raised.` });
     } else if (FEED_RANK[tier] > FEED_RANK[feedFor(S)]) {

@@ -6,7 +6,8 @@
 //   plant deeper-rooted than the bed where it stands                    -> level 'plant'
 //   a bed deeper than its grain's anaerobic threshold                   -> level 'deep'
 import { brandOf } from '../data/substrateBrands';
-import { DEEP_MM, DWELLER, MM_IN, PLANT_DEPTH, SUBSTRATE_TRAITS, grainRank } from '../data/substrateTraits';
+import { DEEP_MM, DWELLER, MM_IN, SUBSTRATE_TRAITS, grainRank } from '../data/substrateTraits';
+import { depthOf } from './traitNeeds';
 import { getSpecies } from '../data/species';
 import { groundHeight } from './terrain';
 import type { Grain, TankSetup } from './types';
@@ -46,7 +47,7 @@ export function substrateCheck(S: TankSetup): SubstrateNote[] {
   // plants that root: the bed where each stands
   const shallow = new Map<string, { need: number; have: number }>();
   for (const it of S.items) {
-    const d = it.kind === 'plant' ? PLANT_DEPTH[it.variant] : undefined;
+    const d = it.kind === 'plant' ? depthOf(it.variant) : undefined;
     if (!d) continue;
     const have = groundHeight(g, S.tank, it.x, it.depth);
     if (have + 1 >= d.min) continue;
