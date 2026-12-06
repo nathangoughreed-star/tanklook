@@ -2,9 +2,10 @@
 // (data/care.ts). whyAnimal returns the main blocking reason, or null when nothing blocks; whysAnimal returns every reason, blocking
 // ones first, then the material concerns that do not block (`concern`), for the display. Advice only: the list grays it, nothing
 // blocks adding it. Temperature is judged on the whole stocking (temprange.ts), not pair by pair (2026-10-22).
-import { CARE, EXPERTISE_NAME, SHRIMP, type Expertise } from '../data/care';
+import { CARE, EXPERTISE_NAME, SHRIMP, preyKnowledge, type Expertise } from '../data/care';
 import type { Species } from '../data/species';
 import { shareOf } from '../data/growth';
+import { PREDATOR_DIET, defaultPredationOn, preyLengthShare } from '../data/predationDefault';
 import { fmtC, fmtT, operatingCheck, sharedRange, type TempEvidence } from './temprange';
 
 /** A species' smallest tank is allowed 10 % slack (a 5 gal, 19 L, takes a 20 L species); shared by the animal gate, the tank-fit engine and the hard truths. */
@@ -40,6 +41,25 @@ export function preyRisk(pred: Species, prey: Species, predTl?: number, preyTl?:
   return p.mm * k >= tl ? 'eats' : p.young && p.young * k >= tl ? 'young' : null;
 }
 
+/** B-19 (R321): behind the ?predation flag, a fish with no `prey` rule but a researched diet class (data/predationDefault.ts) may eat a
+ *  fish or shrimp up to its class's share of its own length. A Caution only; null when the flag is off, the predator has a rule or a
+ *  checked mark, the prey is not a fish or shrimp-like invert, or it is too big. Sizes follow preyRisk (young predators and prey). */
+export function defaultPreyRisk(pred: Species, prey: Species, predTl?: number, preyTl?: number): { diet: 'piscivore' | 'carnivore' } | null {
+  const diet = defaultPredationOn() && preyKnowledge(pred.id) === 'unknown' ? PREDATOR_DIET[pred.id] : undefined;
+  if (!diet || pred.id === prey.id || !(prey.cat.endsWith('-fish') || (prey.cat.endsWith('-invert') && prey.kind !== 'snail' && prey.kind !== 'sessile'))) return null;
+  const tl = preyTl !== undefined && shareOf(preyTl, prey.tl) < 1 ? preyTl : prey.tl;
+  return preyLengthShare(diet) * pred.tl * shareOf(predTl, pred.tl) >= tl ? { diet } : null;
+}
+
+/** B-11 (R313, 2026-12-05): predation silence is not a pass. Each predator-to-prey direction is judged on its own: `a` as the predator
+ *  of `b` is unresearched when `a` has neither a `prey` rule nor `preyChecked` (care.ts preyKnowledge), whatever is known of `b`. One
+ *  checked species does not make the other safe. Returns the unresearched predators in the pair, 0 to 2 species; empty for a pair that
+ *  never shares space or is one species. Said only: it never blocks, never cautions and no generator reads it. */
+export function predationUnresearched(a: Species, b: Species): Species[] {
+  if (a.id === b.id || !meet(a, b)) return [];
+  return [a, b].filter(x => preyKnowledge(x.id) === 'unknown');
+}
+
 /** `litres`: the tank's volume; `present`: the species already stocked (one entry per species). The main blocking reason, or null. */
 export function whyAnimal(sp: Species, litres: number, expertise: Expertise, present: Species[], env: AnimalEnv = {}): AnimalWhy | null {
   return whysAnimal(sp, litres, expertise, present, env).find(w => !w.concern) ?? null;
@@ -73,6 +93,9 @@ export function whysAnimal(sp: Species, litres: number, expertise: Expertise, pr
     if (eaten === 'eats') bad('it would eat this one');
     if (eats === 'young') bad('may eat its small ones: only consider large adults; smaller ones remain at risk', true);
     if (eaten === 'young') bad('it may eat small ones of this: only consider large adults; smaller ones remain at risk', true);
+    // B-19 (flag off by default): no `prey` rule, so the diet class and the mouth size decide; a Caution, never a block
+    if (!eats && defaultPreyRisk(sp, o, at(sp), at(o))) bad('may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)', true);
+    if (!eaten && defaultPreyRisk(o, sp, at(o), at(sp))) bad('it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)', true);
     if (sp.habitat !== 'land' && o.habitat !== 'land') {
       if (c.temper >= 1 && oc.slow || c.nip && oc.slow) bad('would harass its long fins');
       if (oc.temper >= 1 && c.slow || oc.nip && c.slow) bad("it would harass this one's long fins");

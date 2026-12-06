@@ -2,7 +2,7 @@
 // `needsOf` reads the roster (and the plants) and returns what each one requires: the tank, a heater, a filter, a light tier, CO2,
 // ferts, each with the reason, the species behind it, whether the tank has it, and a fix with its price. `withNeedGear` is the
 // priced build of a tank started from its animals: a basic light until a plant needs more, and the feed those plants call for.
-import { NEEDS, isCoralNeed, isLand, minPar, type PlantNeed } from '../scene/lightneeds';
+import { needOf, isCoralNeed, isLand, minPar, type PlantNeed } from '../scene/lightneeds';
 import { isFloat } from '../art/plants';
 import { lightOutCached } from '../scene/lightout';
 import { applyLightProduct } from '../scene/lightproduct';
@@ -40,7 +40,7 @@ function owns(S: TankSetup, brief: Brief | undefined, key: 'heater' | 'filter' |
 // ---- light tiers
 
 /** Live plants that ask the water light for something (not land plants, floaters or corals). */
-export const livePlants = (S: TankSetup): Item[] => S.items.filter(it => it.kind === 'plant' && !!NEEDS[it.variant] && !isLand(NEEDS[it.variant]) && !isCoralNeed(NEEDS[it.variant]) && !isFloat(it.variant));
+export const livePlants = (S: TankSetup): Item[] => S.items.filter(it => it.kind === 'plant' && !!needOf(it.variant) && !isLand(needOf(it.variant)) && !isCoralNeed(needOf(it.variant)) && !isFloat(it.variant));
 /** The PAR at the substrate the demanding plants want, 0 with none. */
 export const parWanted = (S: TankSetup) => Math.max(0, ...livePlants(S).map(it => minPar(it.variant)));
 
@@ -81,7 +81,7 @@ const ownLight = (S: TankSetup) => S.light.product ? lightProduct(S.light.produc
 const rank = { none: 0, recommended: 1, required: 2 } as const;
 /** The plants whose CO2 / ferts demand is 'required'. */
 function carePlants(S: TankSetup, what: 'co2' | 'ferts'): string[] {
-  return [...new Set(livePlants(S).filter(it => (NEEDS[it.variant] as PlantNeed)[what] === 'required').map(it => it.variant))];
+  return [...new Set(livePlants(S).filter(it => (needOf(it.variant) as PlantNeed)[what] === 'required').map(it => it.variant))];
 }
 const plantName = (v: string) => v;
 export const careRank = rank;

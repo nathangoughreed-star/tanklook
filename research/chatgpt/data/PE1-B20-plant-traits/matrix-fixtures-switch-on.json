@@ -1,0 +1,813 @@
+[
+ {
+  "id": "ex-planted",
+  "changed": [
+   {
+    "path": "plants.fit.stem",
+    "off": "plainer (stays sparse and leggy without CO2)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.stemred",
+    "off": "struggles (needs injected CO2; needs liquid ferts)",
+    "on": "struggles (needs liquid ferts)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "ex-iwagumi",
+  "changed": [
+   {
+    "path": "plants.fit.grass",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "ex-betta",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "ex-paludarium",
+  "changed": [
+   {
+    "path": "plants.fit.grass",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.sword",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "ex-terrarium",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "ex-reef",
+  "changed": [],
+  "gapsOff": 1,
+  "gapsOn": 1
+ },
+ {
+  "id": "ex-rainforest",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "ex-arid",
+  "changed": [
+   {
+    "path": "plants.fit.hairgrass",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "ex-python",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "ex-blackwater",
+  "changed": [
+   {
+    "path": "plants.fit.crypt",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.ozelot",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   },
+   {
+    "path": "plants.fit.sword",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "ex-clownnano",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "st-betta",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "st-ember-nano",
+  "changed": [
+   {
+    "path": "gen.finishLush[1]",
+    "off": "plant:hornwort x10",
+    "on": "plant:ludwigia x6"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:sword x1",
+    "on": "plant:stem x4"
+   },
+   {
+    "path": "gen.finishLush[3]",
+    "off": "stone:lava x5",
+    "on": "plant:sword x1"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "(absent)",
+    "on": "stone:lava x5"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "st-neon-cory",
+  "changed": [
+   {
+    "path": "gen.finishLush[0]",
+    "off": "artificial:plasticstem x14",
+    "on": "plant:carpet x1"
+   },
+   {
+    "path": "gen.finishLush[1]",
+    "off": "artificial:plasticsword x2",
+    "on": "plant:grass x2"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:carpet x1",
+    "on": "plant:stem x12"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "stone:lava x7",
+    "on": "plant:sword x2"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "(absent)",
+    "on": "stone:lava x7"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "st-danio",
+  "changed": [
+   {
+    "path": "gen.finishLush[3]",
+    "off": "plant:sagittaria x6",
+    "on": "plant:hairgrass x5"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "stone:river x5",
+    "on": "plant:sagittaria x1"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "(absent)",
+    "on": "stone:river x5"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "st-clown-nano",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "st-leopard-gecko",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "st-dart-paludarium",
+  "changed": [
+   {
+    "path": "gen.finishLush[0]",
+    "off": "artificial:plasticstem x5",
+    "on": "plant:anubias x3"
+   },
+   {
+    "path": "gen.finishLush[1]",
+    "off": "artificial:plasticsword x3",
+    "on": "plant:fern x5"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:anubias x3",
+    "on": "plant:grass x21"
+   },
+   {
+    "path": "gen.finishLush[3]",
+    "off": "plant:fern x5",
+    "on": "plant:stem x3"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "plant:grass x16",
+    "on": "plant:sword x5"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "plant:stem x3",
+    "on": "stone:river x8"
+   },
+   {
+    "path": "gen.finishLush[6]",
+    "off": "plant:sword x2",
+    "on": "(absent)"
+   },
+   {
+    "path": "gen.finishLush[7]",
+    "off": "stone:river x8",
+    "on": "(absent)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "st-hermit-crabs",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "axolotl-5g",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "axolotl-alone",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "arowana-neon",
+  "changed": [],
+  "gapsOff": 2,
+  "gapsOn": 2
+ },
+ {
+  "id": "neon-arowana",
+  "changed": [],
+  "gapsOff": 1,
+  "gapsOn": 1
+ },
+ {
+  "id": "arowana-cherryshrimp",
+  "changed": [],
+  "gapsOff": 1,
+  "gapsOn": 1
+ },
+ {
+  "id": "pleco-neon",
+  "changed": [
+   {
+    "path": "gen.finishLush[0]",
+    "off": "artificial:plasticstem x6",
+    "on": "plant:anubias x2"
+   },
+   {
+    "path": "gen.finishLush[1]",
+    "off": "artificial:plasticsword x1",
+    "on": "plant:carpet x3"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:anubias x2",
+    "on": "plant:fern x2"
+   },
+   {
+    "path": "gen.finishLush[3]",
+    "off": "plant:carpet x3",
+    "on": "plant:grass x6"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "plant:fern x2",
+    "on": "plant:stem x38"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "plant:stem x38",
+    "on": "plant:stemred x17"
+   },
+   {
+    "path": "gen.finishLush[6]",
+    "off": "plant:stemred x17",
+    "on": "plant:sword x5"
+   },
+   {
+    "path": "gen.finishLush[7]",
+    "off": "plant:sword x4",
+    "on": "stone:lava x16"
+   },
+   {
+    "path": "gen.finishLush[8]",
+    "off": "stone:lava x16",
+    "on": "(absent)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "yellowtang-chromis",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "yellowtang-alone",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "comets-2",
+  "changed": [],
+  "gapsOff": 1,
+  "gapsOn": 1
+ },
+ {
+  "id": "goldfish-rooted",
+  "changed": [
+   {
+    "path": "verdict.bars[3]",
+    "off": "filter ok 42%",
+    "on": "filter ok 41%"
+   },
+   {
+    "path": "verdict.filterLoad",
+    "off": "ok 42%",
+    "on": "ok 41%"
+   },
+   {
+    "path": "plants.fit.crypt",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.grass",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.sword",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "silverdollar-plants",
+  "changed": [
+   {
+    "path": "plants.fit.crypt",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.stem",
+    "off": "plainer (stays sparse and leggy without CO2)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.sword",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "jackdempsey-plants",
+  "changed": [
+   {
+    "path": "plants.fit.grass",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.sword",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "oscar-20l",
+  "changed": [],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "oscar-alone",
+  "changed": [],
+  "gapsOff": 1,
+  "gapsOn": 1
+ },
+ {
+  "id": "carpet-amazonia",
+  "changed": [
+   {
+    "path": "gen.finishLush[0]",
+    "off": "artificial:plasticstem x14",
+    "on": "plant:carpet x1"
+   },
+   {
+    "path": "gen.finishLush[1]",
+    "off": "artificial:plasticsword x2",
+    "on": "plant:grass x2"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:carpet x1",
+    "on": "plant:stem x12"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "stone:lava x7",
+    "on": "plant:sword x2"
+   },
+   {
+    "path": "verdict.cats.Environment: Caution[0]",
+    "off": "2 Carpet patch: needs CO2",
+    "on": "2 Carpet patch: needs ferts"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "(absent)",
+    "on": "stone:lava x7"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "carpet-pea",
+  "changed": [
+   {
+    "path": "gen.finishLush[0]",
+    "off": "artificial:plasticstem x14",
+    "on": "plant:carpet x1"
+   },
+   {
+    "path": "gen.finishLush[1]",
+    "off": "artificial:plasticsword x2",
+    "on": "plant:grass x2"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:carpet x1",
+    "on": "plant:stem x12"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "stone:lava x7",
+    "on": "plant:sword x2"
+   },
+   {
+    "path": "verdict.cats.Environment: Caution[0]",
+    "off": "2 Carpet patch: needs CO2",
+    "on": "2 Carpet patch: needs ferts"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "(absent)",
+    "on": "stone:lava x7"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "all-mbuna",
+  "changed": [],
+  "gapsOff": 1,
+  "gapsOn": 1
+ },
+ {
+  "id": "discus-86",
+  "changed": [
+   {
+    "path": "gen.finishLush[0]",
+    "off": "artificial:silkstem x20",
+    "on": "plant:anubias x4"
+   },
+   {
+    "path": "gen.finishLush[1]",
+    "off": "plant:anubias x4",
+    "on": "plant:carpet x19"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:carpet x19",
+    "on": "plant:grass x28"
+   },
+   {
+    "path": "gen.finishLush[3]",
+    "off": "plant:grass x8",
+    "on": "stone:river x8"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "stone:river x8",
+    "on": "wood:branch x3"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "wood:branch x3",
+    "on": "(absent)"
+   },
+   {
+    "path": "verdict.cats.Environment: Caution[0]",
+    "off": "Carpet patch: needs CO2",
+    "on": "Carpet patch: needs ferts"
+   },
+   {
+    "path": "plants.fit.anacharis",
+    "off": "harmed (water over 78 °F stresses it)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.crypt",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.grass",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.hornwort",
+    "off": "harmed (water over 82 °F stresses it)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.stem",
+    "off": "plainer (stays sparse and leggy without CO2)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.sword",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   }
+  ],
+  "gapsOff": 2,
+  "gapsOn": 1
+ },
+ {
+  "id": "hornwort-82",
+  "changed": [
+   {
+    "path": "gen.finishLush[0]",
+    "off": "artificial:plasticstem x14",
+    "on": "plant:carpet x1"
+   },
+   {
+    "path": "gen.finishLush[1]",
+    "off": "artificial:plasticsword x2",
+    "on": "plant:grass x2"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:carpet x1",
+    "on": "plant:stem x12"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "stone:lava x7",
+    "on": "plant:sword x2"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "(absent)",
+    "on": "stone:lava x7"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "krib-convict-30b",
+  "changed": [],
+  "gapsOff": 1,
+  "gapsOn": 1
+ },
+ {
+  "id": "angel-neon",
+  "changed": [
+   {
+    "path": "gen.finishLush[0]",
+    "off": "artificial:silkstem x15",
+    "on": "plant:carpet x3"
+   },
+   {
+    "path": "gen.finishLush[1]",
+    "off": "artificial:silksword x1",
+    "on": "plant:grass x4"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:carpet x3",
+    "on": "plant:stem x17"
+   },
+   {
+    "path": "gen.finishLush[3]",
+    "off": "plant:grass x1",
+    "on": "plant:stemred x10"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "plant:stem x5",
+    "on": "plant:sword x2"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "plant:stemred x10",
+    "on": "stone:lava x11"
+   },
+   {
+    "path": "gen.finishLush[6]",
+    "off": "plant:sword x1",
+    "on": "(absent)"
+   },
+   {
+    "path": "gen.finishLush[7]",
+    "off": "stone:lava x11",
+    "on": "(absent)"
+   }
+  ],
+  "gapsOff": 1,
+  "gapsOn": 1
+ },
+ {
+  "id": "gbr-plants",
+  "changed": [
+   {
+    "path": "gen.finishLush[1]",
+    "off": "plant:fern x1",
+    "on": "plant:carpet x6"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:grass x11",
+    "on": "plant:fern x1"
+   },
+   {
+    "path": "gen.finishLush[3]",
+    "off": "plant:hairgrass x6",
+    "on": "plant:grass x11"
+   },
+   {
+    "path": "plants.fit.crypt",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.stem",
+    "off": "plainer (stays sparse and leggy without CO2)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.sword",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "mystery-molly-plants",
+  "changed": [
+   {
+    "path": "verdict.bars[3]",
+    "off": "filter ok 26%",
+    "on": "filter ok 25%"
+   },
+   {
+    "path": "verdict.filterLoad",
+    "off": "ok 26%",
+    "on": "ok 25%"
+   },
+   {
+    "path": "plants.fit.crypt",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.stem",
+    "off": "plainer (stays sparse and leggy without CO2)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.sword",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ },
+ {
+  "id": "hornwort-84",
+  "changed": [
+   {
+    "path": "gen.finishLush[0]",
+    "off": "artificial:plasticstem x14",
+    "on": "plant:carpet x1"
+   },
+   {
+    "path": "gen.finishLush[1]",
+    "off": "artificial:plasticsword x2",
+    "on": "plant:grass x2"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:carpet x1",
+    "on": "plant:stem x12"
+   },
+   {
+    "path": "gen.finishLush[4]",
+    "off": "stone:lava x7",
+    "on": "plant:sword x2"
+   },
+   {
+    "path": "plants.fit.hornwort",
+    "off": "harmed (water over 82 °F stresses it)",
+    "on": "thrives"
+   },
+   {
+    "path": "gen.finishLush[5]",
+    "off": "(absent)",
+    "on": "stone:lava x7"
+   }
+  ],
+  "gapsOff": 1,
+  "gapsOn": 0
+ },
+ {
+  "id": "cpo-plants",
+  "changed": [
+   {
+    "path": "plants.fit.crypt",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "thrives"
+   },
+   {
+    "path": "plants.fit.sword",
+    "off": "struggles (needs root tabs in plain gravel or sand)",
+    "on": "plainer (grows slower and plainer without root tabs or aqua soil)"
+   }
+  ],
+  "gapsOff": 0,
+  "gapsOn": 0
+ }
+]

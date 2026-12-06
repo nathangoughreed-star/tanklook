@@ -1,5 +1,6 @@
 // R208 BH-S1: the URL switches of the behavior work. `?bh` turns the new behavior system on for review (later steps), `&places`
 // draws the affordance map as coloured dots, `?scene=bh1` opens the review tank. Nothing here changes a visitor's tank.
+import behaviorLive from '../data/behaviorLive.json';
 export interface BhParams { on: boolean; places: boolean; scene: string }
 export function bhParams(search: string = typeof location === 'undefined' ? '' : location.search): BhParams {
   const q = new URLSearchParams(search);
@@ -21,6 +22,10 @@ export const liveSimFlags = (): { beatSpeed?: boolean; shoal?: boolean } | undef
 /** The new behavior system for the pilot species (S2 onward): on with `?bh` or `?scene=bh1`; `__bhSet(false)` (dev console) flips it for an old-vs-new comparison. */
 let override: boolean | null = null;
 export const bhActive = (): boolean => override ?? bhParams().on;
+/** R322 go-live gate (research/behavior/bh1-first-slice.md S6): a species runs on the new behavior system for every visitor only when its id is in src/data/behaviorLive.json
+ *  (empty = nobody; Nathan approves species one at a time). `?bh` / `?scene=bh1` still turns it on for all pilots for review; `__bhSet(false)` forces it off everywhere. */
+const LIVE: Record<string, unknown> = (behaviorLive as { live: Record<string, unknown> }).live;
+export const bhOnFor = (kind: string | undefined): boolean => override ?? (bhParams().on || (!!kind && Object.prototype.hasOwnProperty.call(LIVE, kind)));
 export const setBhActive = (on: boolean | null) => { override = on; };
 if (typeof window !== 'undefined') (window as unknown as { __bhSet?: (on: boolean | null) => void }).__bhSet = setBhActive;
 

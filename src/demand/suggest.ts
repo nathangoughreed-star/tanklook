@@ -558,7 +558,7 @@ function conceptMaker(w: Wants, P0: UserProfile, units: Units, now: number) {
         const cl = costLines(b, own.rows, t.startupUsd, needStand, P0, tax, `Sales tax (${taxPct}%)`);
         out = { p: { needStand, archetype: a, build: b, scene, totals: t, saved, preTaxUsd: preTax, taxUsd: tax, taxPct, ownedNotes: own.notes, status: cpShown.results, matched, levelOf: b.finish?.level ?? 0, tankCreditUsd: own.tankSaved,
           costLines: cl, layers: layerTotals(cl),
-          unknown: sm.cats.flatMap(c => c.items.filter(i => i.level === 'unknown').map(i => i.text)).slice(0, 1) } };
+          unknown: sm.cats.flatMap(c => c.items.filter(i => i.level === 'unknown' && !i.notResearched).map(i => i.text)).slice(0, 1) } };
         break; // the best finish that passes: a lesser tier of the same build adds nothing
       } else if (cp.overall === 'over' && cp.unknown === 0 && !cp.results.some(r => r.id === 'space' && r.state !== 'pass')) {
         const needs: Partial<Money> = {};
@@ -617,7 +617,7 @@ function conceptMaker(w: Wants, P0: UserProfile, units: Units, now: number) {
     const tankInfo = w.ownTank ? { tankSource: 'owned-required' as const, tankNote: `Uses your ${gal} gal (Required).` }
       : w.availTank ? owns ? { tankSource: 'owned-available' as const, tankNote: `Uses your ${gal} gal: ${credit > 0 ? `its price is credited (${usd(credit)} off)` : 'it is credited as yours'}.` } : { tankSource: 'new' as const } : {};
     const fr = flexReview(w, totals, w.flexLimits?.setupHours ? setupHoursOf(b, P0) : 0, tank.outer, C.space?.on === false ? undefined : w.space);
-    return { scene, needStand, welfareWords: words, unknown: sm.cats.flatMap(k => k.items.filter(i => i.level === 'unknown').map(i => i.text)), needsOk: meetsNeeds(b), totals, grossUsd: gross, saved, preTaxUsd: preTax, taxUsd: tax, taxPct,
+    return { scene, needStand, welfareWords: words, unknown: sm.cats.flatMap(k => k.items.filter(i => i.level === 'unknown' && !i.notResearched).map(i => i.text)), needsOk: meetsNeeds(b), totals, grossUsd: gross, saved, preTaxUsd: preTax, taxUsd: tax, taxPct,
       ownedNotes: own.notes, costLines: cl, layers: layerTotals(cl), tankCreditUsd: credit, ...tankInfo, warnings: fr.warnings, hard: hardC, demand: D, priceK: k };
   };
   return { attempt, finalize, st, evaluate };

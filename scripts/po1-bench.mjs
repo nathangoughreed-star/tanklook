@@ -35,13 +35,13 @@ const pct = (a, f) => { const x = a.filter(Number.isFinite).sort((p, q) => p - q
 const PAGE = (mode, dur, warm, gpu, adaptive) => `(async () => {
   const v = __gb.viewer, st = __gb.store, raf = () => new Promise(r => requestAnimationFrame(r));
   const gl = v.renderer.getContext(), ext = ${gpu} ? gl.getExtension('EXT_disjoint_timer_query_webgl2') : null, info = v.renderer.info; info.autoReset = false;
-  const log = { t: [], cpu: [], calls: [], tris: [], ratio: [], q: [] }; let rec = false;
+  const log = { t: [], cpu: [], calls: [], tris: [], ratio: [], q: [], sw: [] }; let rec = false;
   const od = v.draw.bind(v);
   v.draw = function () {
     if (!rec) return od();
     info.reset(); const q = ext ? gl.createQuery() : null; if (q) gl.beginQuery(ext.TIME_ELAPSED_EXT, q);
     const t = performance.now(); od(); const c = performance.now() - t; if (q) gl.endQuery(ext.TIME_ELAPSED_EXT);
-    log.t.push(t); log.cpu.push(c); log.calls.push(info.render.calls); log.tris.push(info.render.triangles); log.ratio.push(v.renderer.getPixelRatio()); if (q) log.q.push(q);
+    log.t.push(t); log.sw.push(v.swayT); log.cpu.push(c); log.calls.push(info.render.calls); log.tris.push(info.render.triangles); log.ratio.push(v.renderer.getPixelRatio()); if (q) log.q.push(q);
   };
   ${adaptive ? '' : 'v.adaptive = false;'}
   v.swim = true; v.swimAuto = false; v.sway = true;
@@ -59,10 +59,18 @@ const PAGE = (mode, dur, warm, gpu, adaptive) => `(async () => {
   return { span, log, rafs, gpuMs, govScale: v.govScale, adaptive: v.adaptive, canvas: [v.renderer.domElement.width, v.renderer.domElement.height], dpr: v.renderer.getPixelRatio(), fish: v.drifters.length };
 })()`;
 
+/** B-33: a POSE UPDATE is a draw at which the animation clock (viewer.swayT: fish, plants, bubbles) advanced; caustic-only draws repeat the pose. */
+function cadence(r) {
+  const L = r.log, pt = [], dt = []; for (let i = 1; i < L.t.length; i++) if (L.sw[i] !== L.sw[i - 1]) { pt.push(L.t[i]); dt.push(L.sw[i] - L.sw[i - 1]); }
+  const g = pt.slice(1).map((t, i) => t - pt[i]), mean = a => a.reduce((x, y) => x + y, 0) / (a.length || 1), cv = a => { const m = mean(a); return a.length > 1 && m ? +(Math.sqrt(mean(a.map(x => (x - m) ** 2))) / m).toFixed(3) : null; };
+  const dg = L.t.slice(1).map((t, i) => t - L.t[i]), s = r.span / 1000, longs = (a, ms) => a.filter(x => x > ms).length;
+  return { poseUpdates: pt.length, poseRate: +(pt.length / s).toFixed(2), poseGapP50: pct(g, 0.5), poseGapP95: pct(g, 0.95), poseGapP99: pct(g, 0.99), poseGapMax: pct(g, 1), poseGapCV: cv(g), poseLong50: longs(g, 50), poseLong66: longs(g, 66.7), poseLongPerS: +(longs(g, 50) / s).toFixed(2),
+    animStepP50: pct(dt, 0.5), animStepP95: pct(dt, 0.95), animStepCV: cv(dt), drawGapCV: cv(dg), drawGapShort12: dg.filter(x => x < 12).length, drawGapShortFrac: +(dg.filter(x => x < 12).length / (dg.length || 1)).toFixed(3), drawsPerPose: pt.length ? +(L.t.length / pt.length).toFixed(2) : null };
+}
 function stats(r, mode) {
   const L = r.log, gaps = L.t.slice(1).map((t, i) => t - L.t[i]), n = L.t.length;
   const longs = (a, ms) => a.filter(g => g > ms).length;
-  return { draws: n, deliveredFps: +(n / (r.span / 1000)).toFixed(2), gapP50: pct(gaps, 0.5), gapP95: pct(gaps, 0.95), gapP99: pct(gaps, 0.99), gapMax: pct(gaps, 1), long33: longs(gaps, 33.4), long50: longs(gaps, 50),
+  return { cad: cadence(r), draws: n, deliveredFps: +(n / (r.span / 1000)).toFixed(2), gapP50: pct(gaps, 0.5), gapP95: pct(gaps, 0.95), gapP99: pct(gaps, 0.99), gapMax: pct(gaps, 1), long33: longs(gaps, 33.4), long50: longs(gaps, 50),
     rafP50: pct(r.rafs, 0.5), rafP95: pct(r.rafs, 0.95), rafP99: pct(r.rafs, 0.99), rafLong33: longs(r.rafs, 33.4), rafN: r.rafs.length,
     cpuP50: pct(L.cpu, 0.5), cpuP95: pct(L.cpu, 0.95), gpuP50: r.gpuMs.length ? pct(r.gpuMs, 0.5) : null, gpuP95: r.gpuMs.length ? pct(r.gpuMs, 0.95) : null,
     callsP50: pct(L.calls, 0.5), trisP50: pct(L.tris, 0.5), ratioMean: n ? +(L.ratio.reduce((a, b) => a + b, 0) / n).toFixed(3) : null, ratioMin: n ? Math.min(...L.ratio) : null };
@@ -76,7 +84,7 @@ async function run(cfg, runIdx, tag) {
     if (BUSY) loads = Array.from({ length: BUSY }, () => spawn(process.execPath, ['-e', 'for(;;){}'], { stdio: 'ignore', windowsHide: true }));
     if (BUSY) await sleep(2000);
     const before = await cpuBusy(800), W = cfg.w ?? 1050, H = cfg.h ?? 850, DPR = cfg.dpr ?? 1, base = serve(cfg.dist), t0 = Date.now();
-    const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-vsync', '--disable-frame-rate-limit', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
+    const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', ...(flag('vsync') ? [] : ['--disable-gpu-vsync', '--disable-frame-rate-limit']), '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
     if (PIN) { // same method as perf-harness.mjs: cmd start /affinity MASK /HIGH, so the browser and all its children inherit the mask
       const mask = CORES.reduce((m, c) => m | (1n << BigInt(c)), 0n).toString(16), q = x => (/[ ()]/.test(x) ? `"${x}"` : x);
       proc = spawn('cmd.exe', ['/d', '/s', '/c', `"start "" /affinity ${mask} /HIGH /B ${q(exe)} ${args.map(q).join(' ')}"`], { windowsVerbatimArguments: true, stdio: 'ignore', windowsHide: true });

@@ -950,7 +950,8 @@
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T03:25:37Z"
+      "verified": "2026-12-06T09:04:58Z",
+      "note": "B-11 + B-22 landed on main (95d180ff0)"
     },
     "R314": {
       "next": "claude",
@@ -1021,20 +1022,24 @@
       "verified": "2026-12-06T06:48:58Z"
     },
     "R321": {
-      "next": "claude",
+      "next": "nathan",
       "action": "HN1: B-19 flag-off after B-11 lands",
-      "state": "dependency",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": "R313 lands first",
-      "verified": "2026-12-06T06:50:21Z"
+      "verified": "2026-12-06T09:05:53Z",
+      "question": "Turn the B-19 default predation Caution on (flag ?predation, now off)?",
+      "recommendation": "Not yet: review the 208-pair list first (research/chatgpt/HN1-B19-predation-lines-2026-12-06.md); carnivore share 0.33 is an assumption"
     },
     "R322": {
-      "next": "claude",
+      "next": "nathan",
       "action": "BHG1 lane (subagent in C35): behaviour gate default off, then B-34, B-35 flagged",
-      "state": "executing",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T08:03:34Z"
+      "verified": "2026-12-06T08:25:28Z",
+      "question": "Two flags to turn on? (1) B-34 speed-coupled tail beat (?beatspeed), strip research/screens/R322/beatspeed-strip.png. (2) B-35 school patch (?shoal), strip research/screens/R322/shoal-strip.png. Gate (behaviorLive.json) shipped empty.",
+      "recommendation": "(2) Yes after a 2-minute look at ?shoal: 10 danios, 2 seeds x 10 min: synchronized frames 13.6 pct to 3.4, polarization under 0.5 in 2.6 to 26 pct of frames, over 0.9 in 40 to 16, nearest neighbor 1.45 to 1.54 BL (raw research/chatgpt/data/R322/b35-sync.json). (1) Leave off until you eyeball ?beatspeed: Bainbridge-based, clamped 0.6-2.0x, changes only tail-beat rate (parity test), but only your eye can judge it."
     },
     "R323": {
       "next": "claude",
@@ -1046,11 +1051,11 @@
     },
     "R324": {
       "next": "claude",
-      "action": "B-30 queued (fm1-r324-db6d056f3), B-31 queued (fm1-r324-8687fcaee); B-32 replay running (about 1 h), writeup next",
-      "state": "executing",
+      "action": "B-30/B-31 on the merge train, B-32 writeup queued (ba6c367c5); then live visual checks",
+      "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T07:44:49Z"
+      "verified": "2026-12-06T08:57:44Z"
     },
     "R325": {
       "next": "claude",

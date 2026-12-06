@@ -15,10 +15,11 @@ import type { Fish, TankSetup } from '../src/scene/types';
 
 const GOLDEN: Record<string, string[]> = {
   // EP1 (2026-11-28): one design re-keyed (1e2hk811j7q4 -> 1kynl1g1ngm5): its tied plants now sit on the real wood surface (recipe reseat), which changes the key
-  // HG1 (2026-11-27): a and b re-captured: the generated wood skeletons (scene/hardgen.ts) put the limbs plants are tied onto elsewhere, so the drawn designs differ
-  a: ['19hla0x4qt3e', '1kynl1g1ngm5', '19hla0x4qt3e|1b5izw11tl1g'],
-  b: ['1kynl1g1ngm5', '1ypy6wh1jppt', '1kynl1g1ngm5|1cz32b33d6so'],
-  c: ['0w51b2l11bw0', '1cz32b33d6so', '0w51b2l11bw0|1b5izw11tl1g'],
+  // HG1 (2026-11-27): a, b and c re-captured: the generated wood skeletons (scene/hardgen.ts) put the limbs plants are tied onto elsewhere, so the drawn designs differ
+  // B-31 (R324, 2026-12-06): a, b and c re-captured: with no card answered the look order now holds the castle among the first three freshwater looks and puts a saltwater look at the third place (was the fourth), so the first pool differs (all three re-captured)
+  a: ['0w51b2l11bw0', '19hla0x4qt3e', '0w51b2l11bw0|1cz32b33d6so'],
+  b: ['0w51b2l11bw0', '1ypy6wh1jppt', '0w51b2l11bw0|1cz32b33d6so'],
+  c: ['0w51b2l11bw0', '102yece1pkys', '0w51b2l11bw0|1cz32b33d6so'],
 };
 
 const mk = (seed: number, fish: boolean): TankSetup => { const t = structuredClone(defaultSetup()); t.tank = { ...t.tank, L: 36 * IN, D: 18 * IN, H: 16 * IN }; t.water.on = true; t.water.level = 0.9; t.water.salt = false; t.lid = 'glass'; t.layout = { ...t.layout, id: 'nature', seed }; regenerate(t, 'all', 1); if (!fish) t.fish = []; return ensureUids(t); };

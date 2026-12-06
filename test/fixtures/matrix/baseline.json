@@ -26,7 +26,15 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Compatible": [],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Neon tetra (against Harlequin rasbora, Honey gourami, Bronze corydoras, Otocinclus, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Harlequin rasbora (against Neon tetra, Honey gourami, Bronze corydoras, Otocinclus, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Honey gourami (against Neon tetra, Harlequin rasbora, Bronze corydoras, Otocinclus, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Bronze corydoras (against Neon tetra, Harlequin rasbora, Honey gourami, Otocinclus, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Otocinclus (against Neon tetra, Harlequin rasbora, Honey gourami, Bronze corydoras, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Amano shrimp (against Neon tetra, Harlequin rasbora, Honey gourami, Bronze corydoras, Otocinclus, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Malaysian trumpet snail (against Neon tetra, Harlequin rasbora, Honey gourami, Bronze corydoras, Otocinclus, Amano shrimp): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -115,7 +123,11 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Compatible": [],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Ember tetra (against Cherry shrimp, Otocinclus): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Cherry shrimp (against Ember tetra, Otocinclus): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Otocinclus (against Ember tetra, Cherry shrimp): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -167,7 +179,10 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Compatible": [],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Betta (against Nerite snail (zebra)): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Nerite snail (zebra) (against Betta): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
@@ -219,7 +234,10 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Compatible": [],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Fire-bellied toad (against White cloud mountain minnow): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for White cloud mountain minnow (against Fire-bellied toad): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -303,7 +321,14 @@
      "Environment: Not checked": [
       "Blue-leg hermit crab: Shells: needs a spare shell each; short of shells they can attack snails (the tool cannot check this)"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Ocellaris clownfish (against Royal gramma, Firefish goby, Yellow watchman goby, Skunk cleaner shrimp, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Royal gramma (against Ocellaris clownfish, Firefish goby, Yellow watchman goby, Skunk cleaner shrimp, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Firefish goby (against Ocellaris clownfish, Royal gramma, Yellow watchman goby, Skunk cleaner shrimp, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Yellow watchman goby (against Ocellaris clownfish, Royal gramma, Firefish goby, Skunk cleaner shrimp, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Skunk cleaner shrimp (against Ocellaris clownfish, Royal gramma, Firefish goby, Yellow watchman goby, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Mexican turbo snail (against Ocellaris clownfish, Royal gramma, Firefish goby, Yellow watchman goby, Skunk cleaner shrimp, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -478,7 +503,10 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Compatible": [],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Ember tetra (against Harlequin rasbora): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Harlequin rasbora (against Ember tetra): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
@@ -538,7 +566,11 @@
       "Bubble-tip anemone: Tank maturity: best in a tank at least 6 months old, with stable water and steady light (the tool cannot check this)",
       "Bubble-tip anemone: Stings and wanders: it can sting small fish and shrimp and drift into a pump or overflow; guard intakes (the tool cannot check this)"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Ocellaris clownfish (against Skunk cleaner shrimp, Bubble-tip anemone): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Skunk cleaner shrimp (against Ocellaris clownfish, Bubble-tip anemone): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Bubble-tip anemone (against Ocellaris clownfish, Skunk cleaner shrimp): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
@@ -672,7 +704,10 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Compatible": [],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Neon tetra (against Bronze corydoras): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Bronze corydoras (against Neon tetra): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -1002,7 +1037,10 @@
       "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
       "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Silver arowana (against Neon tetra): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Neon tetra (against Silver arowana): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
@@ -1062,7 +1100,10 @@
       "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
       "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Neon tetra (against Silver arowana): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Silver arowana (against Neon tetra): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
@@ -1122,7 +1163,10 @@
       "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
       "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Silver arowana (against Cherry shrimp): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Cherry shrimp (against Silver arowana): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
@@ -1175,7 +1219,10 @@
      "Environment: Not checked": [
       "Common pleco: Adult size: sold at 3-4 in but grows to about 15 in, needs a 75 gal or larger tank and heavy filtration; adults are territorial and very messy (the tool cannot check this)"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Common pleco (against Neon tetra): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Neon tetra (against Common pleco): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -1222,7 +1269,10 @@
       "Blue-green chromis: group of 5: A little under: 6 or more is the usual group"
      ],
      "Environment: Compatible": [],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Yellow tang (against Blue-green chromis): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Blue-green chromis (against Yellow tang): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
@@ -1717,7 +1767,11 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Compatible": [],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Demasoni cichlid (against Blue-nosed mbuna, Yellow lab cichlid): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Blue-nosed mbuna (against Demasoni cichlid, Yellow lab cichlid): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Yellow lab cichlid (against Demasoni cichlid, Blue-nosed mbuna): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -1770,7 +1824,10 @@
       "Carpet patch: needs CO2",
       "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Discus (against Cardinal tetra): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Cardinal tetra (against Discus): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -1879,7 +1936,10 @@
       "Convict cichlid: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it",
       "Convict cichlid: Breeding: becomes violent when breeding and will attack fish several times its size; a species tank or a pair, with caves (the tool cannot check this)"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Kribensis (against Convict cichlid): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Convict cichlid (against Kribensis): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -1931,7 +1991,9 @@
      "Environment: Problem": [
       "Temperature: No suitable shared temperature identified. Neon tetra (70–77 °F) and Angelfish (79–84 °F) have no recorded range in common"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Neon tetra (against Angelfish): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
@@ -1983,7 +2045,9 @@
      "Environment: Not checked": [
       "German blue ram: Breeding territory: when breeding, rams may chase other bottom-dwelling fish; provide separate sheltered areas and watch for any fish kept away from food or cover (the tool cannot check this)"
      ],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Cardinal tetra (against German blue ram): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [],
@@ -2034,7 +2098,10 @@
       "Black molly: Kept 1 male to 3 females: Keep more females than males so one female is not hounded. Your mix is short on females"
      ],
      "Environment: Compatible": [],
-     "Behavior: Compatible": [],
+     "Behavior: Compatible": [
+      "Predation not researched for Mystery snail (against Black molly): no data on whether it eats them, so no warning is not a pass",
+      "Predation not researched for Black molly (against Mystery snail): no data on whether it eats them, so no warning is not a pass"
+     ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [

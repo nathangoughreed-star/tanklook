@@ -9,6 +9,8 @@ import { GROUPS, type GroupCare } from './groups';
 /** 1 beginner, 2 intermediate, 3 expert. */
 export type Expertise = 1 | 2 | 3;
 export const EXPERTISE_NAME: Record<Expertise, string> = { 1: 'Beginner', 2: 'Intermediate', 3: 'Expert' };
+/** B-22 (R313, 2026-12-05): the breeding-pair guarded floor rule behind every care `guard`: GUARD_BL2 body lengths squared, never under GUARD_FLOOR_CM2 (the dwarf cichlids' old 900 stays the floor; 12, not the 10 first suggested, is the smallest whole number that keeps lane CP's audit case, a kribensis pair on a 28 x 15 in floor, flagged; the old hand-set values ran from 2 body lengths squared for a Jack Dempsey to 37 for a ram). An estimate: no source gives a guarded area. */
+export const GUARD_BL2 = 12, GUARD_FLOOR_CM2 = 900;
 export interface AnimalCare extends GroupCare {
   care: Expertise;
   /** smallest tank or enclosure volume, litres */
@@ -41,7 +43,7 @@ export interface AnimalCare extends GroupCare {
   alone?: true;
   /** a breeding pair defends about this much floor, cm2 (kribensis, cockatoo, rams, angel: lane CP2 estimates): a concern when a pair shares a smaller-than-twice floor with
    *  other fish (lane CP 2026-10-22: breeding kribs guard roughly a 2 ft x 1 ft patch around their cave) */
-  guard?: number;
+  guard?: number;  // B-22 (R313): every value below is GUARD_BL2 x (adult length in cm)^2, floored at GUARD_FLOOR_CM2, so the area scales with the fish (test/guard.test.ts keeps it so)
   /** the cover it needs in the scene (lane CP2 2026-10-22): 'plants' = dense planting to break sight lines (pea puffer), 'cave' = a
    *  cave or arch to spawn in (cave-spawning cichlids); advice when the scene lacks it */
   cover?: 'plants' | 'cave';
@@ -66,13 +68,13 @@ export const CARE: Record<string, AnimalCare> = {
   neon: A(1, 54, 0, [21, 25], { tol: [20, 26] }), cardinal: A(1, 54, 0, [24, 28]), ember: A(1, 41, 0, [23, 28]), dwarfpencil: A(2, 41, 0, [24, 28]), rummynose: A(1, 76, 0, [24, 28]),
   blackskirt: A(1, 61, 1, [22, 26], { tol: [20, 28], nip: true }), harlequin: A(1, 54, 0, [22, 27]), chili: A(2, 20, 0, [22, 28]), danio: A(1, 40, 0, [18, 25], { nip: true }), whitecloud: A(1, 54, 0, [16, 22]),
   cpd: A(1, 40, 0, [22, 26]), hatchet: A(2, 68, 0, [23, 27]), cherrybarb: A(1, 54, 0, [22, 27]), tigerbarb: A(1, 72, 2, [20, 26], { nip: true }),
-  boesemani: A(2, 110, 0, [24, 27]), guppy: A(1, 19, 0, [22, 28], { slow: true }), endler: A(1, 41, 0, [24, 30], { slow: true }), glasscatfish: A(2, 81, 0, [22, 26]), yoyoloach: A(1, 243, 1, [20, 27], { nip: true }), clownpleco: A(1, 76, 0, [23, 28]), saltpepper: A(1, 54, 0, [20, 26]), firemouth: A(1, 108, 1, [22, 28], { guard: 900, cover: 'cave' }), neonrainbow: A(1, 54, 0, [23, 28]), falsejulii: A(1, 41, 0, [22, 26]), peacockgudgeon: A(1, 41, 1, [22, 26]), clownkilli: A(2, 41, 0, [20, 26]), electricblueacara: A(1, 208, 1, [22, 28], { guard: 900, cover: 'cave' }), convict: A(1, 114, 2, [24, 28], { guard: 1800, cover: 'cave' }), glowlight: A(1, 68, 0, [24, 28]), pleco: A(1, 284, 1, [22, 30]), threespot: A(1, 81, 1, [24, 30], { feelers: true }), platy: A(1, 38, 0, [18, 26]), molly: A(1, 80, 0, [22, 28]),
+  boesemani: A(2, 110, 0, [24, 27]), guppy: A(1, 19, 0, [22, 28], { slow: true }), endler: A(1, 41, 0, [24, 30], { slow: true }), glasscatfish: A(2, 81, 0, [22, 26]), yoyoloach: A(1, 243, 1, [20, 27], { nip: true }), clownpleco: A(1, 76, 0, [23, 28]), saltpepper: A(1, 54, 0, [20, 26]), firemouth: A(1, 108, 1, [22, 28], { guard: 2488, cover: 'cave' }), neonrainbow: A(1, 54, 0, [23, 28]), falsejulii: A(1, 41, 0, [22, 26]), peacockgudgeon: A(1, 41, 1, [22, 26]), clownkilli: A(2, 41, 0, [20, 26]), electricblueacara: A(1, 208, 1, [22, 28], { guard: 3675, cover: 'cave' }), convict: A(1, 114, 2, [24, 28], { guard: 2700, cover: 'cave' }), glowlight: A(1, 68, 0, [24, 28]), pleco: A(1, 284, 1, [22, 30]), threespot: A(1, 81, 1, [24, 30], { feelers: true }), platy: A(1, 38, 0, [18, 26]), molly: A(1, 80, 0, [22, 28]),
   swordtail: A(2, 57, 1, [18, 26]), betta: A(2, 20, 1, [24, 28], { solo: true, slow: true }), dwarfgourami: A(1, 56, 1, [24, 28], { feelers: true }), // not solo since S196 / lane CW: males are limited by groups.ts `males`
-  honeygourami: A(1, 19, 0, [22, 28], { feelers: true }), gourami: A(1, 81, 0, [24, 28], { feelers: true }), gbr: A(2, 76, 0, [26, 30], { prey: { mm: 30, cats: ['fw-invert'], inverts: 'shrimp', young: 60 }, guard: 900 }), bolivianram: A(2, 110, 0, [22, 26], { guard: 900 }),
-  kribensis: A(1, 71, 1, [22, 26], { guard: 1800, cover: 'cave' }), cockatoo: A(2, 54, 1, [22, 26], { guard: 900, cover: 'cave' }), yellowlab: A(1, 150, 1, [24, 28]),
+  honeygourami: A(1, 19, 0, [22, 28], { feelers: true }), gourami: A(1, 81, 0, [24, 28], { feelers: true }), gbr: A(2, 76, 0, [26, 30], { prey: { mm: 30, cats: ['fw-invert'], inverts: 'shrimp', young: 60 }, guard: 900 }), bolivianram: A(2, 110, 0, [22, 26], { guard: 951 }),
+  kribensis: A(1, 71, 1, [22, 26], { guard: 1452, cover: 'cave' }), cockatoo: A(2, 54, 1, [22, 26], { guard: 900, cover: 'cave' }), yellowlab: A(1, 150, 1, [24, 28]),
   peacock: A(2, 243, 0, [24, 28]), demasoni: A(2, 200, 2, [24, 28]), kadango: A(2, 280, 0, [24, 28]), syno: A(2, 108, 1, [24, 28]),
   labeo: A(2, 200, 2, [24, 28]), auratus: A(2, 205, 2, [24, 28]), livingstonii: A(2, 470, 2, [24, 28], { prey: { mm: 80 } }), afra: A(2, 200, 2, [24, 28]),
-  angel: A(1, 200, 1, [24, 28], { prey: { mm: 30, inverts: 'shrimp' }, slow: true, guard: 2400 }), discus: A(3, 250, 0, [26, 30], { slow: true, tol: [26, 30] }),
+  angel: A(1, 200, 1, [24, 28], { prey: { mm: 30, inverts: 'shrimp' }, slow: true, guard: 2700 }), discus: A(3, 250, 0, [26, 30], { slow: true, tol: [26, 30] }),
   oscar: A(2, 540, 1, [22, 28], { prey: { mm: 100 } }), goldfish: A(1, 75, 0, [16, 23]), comet: A(1, 300, 0, [18, 22], { tol: [15.6, 26.7] }),
   bronzecory: A(1, 72, 0, [22, 26]), sterbai: A(1, 41, 0, [24, 28]), pandacory: A(1, 41, 0, [20, 24]), pepperedcory: A(1, 72, 0, [18, 24]), pygmycory: A(1, 38, 0, [22, 26]), bristlenose: A(1, 80, 0, [22, 27]),
   oto: A(2, 40, 0, [22, 26]), kuhli: A(1, 80, 0, [24, 28]), clownloach: A(2, 284, 0, [24, 28], { prey: { mm: 30, cats: ['fw-invert'] } }),
@@ -110,8 +112,8 @@ export const CARE: Record<string, AnimalCare> = {
   bumblebeegoby: A(2, 40, 0, [22, 28], { tol: [21, 29], tolEst: true, group: 6 }), // SO1 R202 (2026-11-28): minL = the mean of 2 minimums (11, 10 gal) = 10.5 gal; no prey size or predator rule found
   greenspotpuffer: A(3, 155, 2, [23, 27], { tol: [22, 28], tolEst: true, solo: true, nip: true, prey: { mm: 60 } }), // SO1 R202 (2026-11-28): minL = the mean of 2 minimums (29, 53 gal) = 41 gal; prey = an estimate, a third of its length (no source gives a size); brackish water is an unchecked NEEDS line, the engine has no salinity model for freshwater species
   paradisefish: A(1, 75, 2, [18, 25], { tol: [12, 28], tolEst: true }), // SO1 R202 (2026-11-28): minL = the mean of 3 minimums (19, 20, 20 gal) = 19.7 gal; temper 2 (aggressive per three pages); no prey size found, so predation is not marked researched
-  jackdempsey: A(2, 239, 2, [24, 27], { tol: [20, 30], tolEst: true, prey: { mm: 80 }, guard: 1200, cover: 'cave' }), // SO1 R202 (2026-11-28): minL = the mean of 6 minimums (64, 55, 50, 80, 55, 75 gal) = 63 gal; temper 2 (pugnacious, belligerent); prey = an estimate, a third of its length (the pages say anything that fits its mouth)
-  frontosa: A(2, 594, 1, [23, 27], { tol: [22, 28], tolEst: true, group: 5, prey: { mm: 105 }, guard: 1200, cover: 'cave' }), // SO1 R202 (2026-11-28): minL = the mean of 4 group minimums (228, 125, 125, 150 gal) = 157 gal; prey = an estimate, a third of its length (no source gives a size)
+  jackdempsey: A(2, 239, 2, [24, 27], { tol: [20, 30], tolEst: true, prey: { mm: 80 }, guard: 7203, cover: 'cave' }), // SO1 R202 (2026-11-28): minL = the mean of 6 minimums (64, 55, 50, 80, 55, 75 gal) = 63 gal; temper 2 (pugnacious, belligerent); prey = an estimate, a third of its length (the pages say anything that fits its mouth)
+  frontosa: A(2, 594, 1, [23, 27], { tol: [22, 28], tolEst: true, group: 5, prey: { mm: 105 }, guard: 14283, cover: 'cave' }), // SO1 R202 (2026-11-28): minL = the mean of 4 group minimums (228, 125, 125, 150 gal) = 157 gal; prey = an estimate, a third of its length (no source gives a size)
   denison: A(2, 217, 0, [18, 25], { tol: [15, 26], tolEst: true, group: 6 }), // SO1 R202 (2026-11-28): minL = the mean of 4 minimums (64, 55, 55, 55 gal) = 57.25 gal; temper 1 because it chases slow, delicate fish (Aquarium Source, Aquariadise); no prey figure found, so predation is not marked as researched
   congotetra: A(1, 128, 0, [23, 27], { tol: [22, 28], tolEst: true, group: 6, preyChecked: true }), // SO1 R202 (2026-11-28): minL = the mean of 5 minimums (29, 30, 30, 40, 40 gal) = 33.8 gal; no source says it eats tankmates
   copperband: A(3, 328, 1, [24, 26], { solo: true, fam: 'butterflyfish', coral: 1, prey: { mm: 30, cats: ['sw-invert'] } }), // R202 (2026-11-28): minL = the mean of 6 minimums, 86.7 gal; prey = an estimate (tube worms, clams, small shrimp)

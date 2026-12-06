@@ -38,13 +38,14 @@ export interface GatherEnv {
   /** the pool as the caller sees it (unseen, not blocked, pruned) */ poolOf: () => Pending[];
   /** absolute `performance.now()` after which generation stops whatever the pool holds */ hard: number;
   /** after each generation step: a stop reason when the pool is enough, else undefined */ decide: (pool: Pending[], t: number) => 'coverage' | 'soft' | 'hard' | undefined;
+  /** B-31 (R324): draw ONE catalogue look before the proposals on the baseline, so with every score tied (no answers) the first result is a look, not a variation of what the person has */ looksFirst?: boolean;
   /** how a look becomes candidates (default: a catalogue tank drawn for that look) */ look?: (c: Ctx, a: Archetype, sizes: number, big: boolean) => void;
 }
 /** Generate step by step: DX2 proposals on the baseline (cheap, few: variations of one design), then one Explore look at a time (families spread by `lookOrder`), then more proposal rounds. Stops when `decide` says so, at `hard`, or when every source is spent. */
 export function gatherPool(e: GatherEnv): PoolMetrics['stop'] {
   const { ctx, cache, looks, first } = e, look = e.look ?? fromLook;
   for (;;) {
-    if (!cache.proposeDone) { fromPropose(ctx, e.gen, first && looks.length ? 4 : 10); cache.proposeDone = true; }
+    if (!cache.proposeDone && !(e.looksFirst && looks.length && cache.looksDone.size === 0)) { fromPropose(ctx, e.gen, first && looks.length ? 4 : 10); cache.proposeDone = true; }
     else if (cache.looksDone.size < looks.length) look(ctx, looks.find(a => !cache.looksDone.has(a.id))!, e.sizesAtFirst ? 1 : 3, false);   // with a size preference the first pair already looks across the range; later pairs offer each look in 2-3 sizes, each with its own stocking
     else if (e.bigPass && cache.bigDone.size < looks.length) look(ctx, looks.find(a => !cache.bigDone.has(a.id))!, 3, true);
     else if (cache.round < 3) { cache.round++; fromPropose(ctx, e.gen, 10); }
@@ -150,7 +151,7 @@ export function nextCandidates(project: PairProject, brief: Brief, req: Candidat
     pruned = u.length - out.length; return out;
   };
   const soft = performance.now() + (opts.budgetMs ?? 2200), hard = performance.now() + 4 * (opts.budgetMs ?? 2200);
-  const stop = gatherPool({ ctx, cache, gen: base, looks, first: true, sizesAtFirst: true, bigPass: false, poolOf: pooled, hard, look: tankFixed || !free ? lookOnTank(objective === 'complete') : undefined,
+  const stop = gatherPool({ ctx, cache, gen: base, looks, first: true, sizesAtFirst: true, bigPass: false, looksFirst: objective === 'explore', poolOf: pooled, hard, look: tankFixed || !free ? lookOnTank(objective === 'complete') : undefined,
     decide: (pool, t) => { const cov = coverageOf(pool); return pool.length >= n && cov.fams >= Math.min(FAMS_WANTED, Math.max(1, looks.length)) ? 'coverage' : t > soft && pool.length >= 1 ? 'soft' : undefined; } });
   const pool = pooled(), picked = pool.slice(0, n);
   opts.metrics?.({ type: 'first', ms: Math.round(performance.now() - t0), stop, tried: cache.stats.tried, generated: cache.pend.length, yield: cache.stats.tried ? +(cache.pend.length / cache.stats.tried).toFixed(2) : 0, usable: usable().length, pooled: pool.length, pruned,

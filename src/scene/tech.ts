@@ -18,7 +18,7 @@ import type { Range3 } from '../demand/types';
 import { volume } from './physics';
 import { filterProduct, genericCanisterHoseIn, genericHeaterW, heaterProduct, inlineProduct, listedPrice, pumpProduct, PUMP_GEAR_KINDS, reefOptionProducts, reefProduct, skimmerSuitsGal, type AtoProduct, type ChillerProduct, type FilterProduct, type HeaterProduct, type InlineProduct, type PumpProduct, type SkimmerProduct, type UvProduct } from '../data/gearCatalog';
 import { footprint } from './shape';
-import { NEEDS, isCoralNeed, isLand, type PlantNeed } from './lightneeds';
+import { needOf, isCoralNeed, isLand, type PlantNeed } from './lightneeds';
 import { isFloat } from '../art/plants';
 import { roomTempC } from './brief';
 import { getTankModel, TANK_MODELS, tankFromModel, type TankModel } from '../data/tanks';
@@ -236,8 +236,8 @@ export function inferTech(S: TankSetup): TechSetup {
 
 /** A tank started from its animals is fed for its plants (lane GV2): ferts when one needs them, CO2 when one needs injected gas; never below the saved feed. */
 export function needFeed(S: TankSetup): GrowFeed {
-  const live = S.items.filter(it => it.kind === 'plant' && !isFloat(it.variant) && NEEDS[it.variant] && !isLand(NEEDS[it.variant]) && !isCoralNeed(NEEDS[it.variant]));
-  const req = (w: 'co2' | 'ferts') => live.some(it => (NEEDS[it.variant] as PlantNeed)[w] === 'required');
+  const live = S.items.filter(it => it.kind === 'plant' && !isFloat(it.variant) && needOf(it.variant) && !isLand(needOf(it.variant)) && !isCoralNeed(needOf(it.variant)));
+  const req = (w: 'co2' | 'ferts') => live.some(it => (needOf(it.variant) as PlantNeed)[w] === 'required');
   const want: GrowFeed = req('co2') ? 'co2' : req('ferts') ? 'ferts' : 'low', rank = { low: 0, ferts: 1, co2: 2 };
   return rank[want] > rank[S.grow.feed] ? want : S.grow.feed;
 }

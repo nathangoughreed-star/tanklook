@@ -16,8 +16,8 @@ const simOpts = (n: number): SwimOpts | undefined => (pulseOn() || liveSimFlags(
 
 export const isPilot = (s: SwimmerSpec) => { const b = bodyOf(s.kind); return b === 'tail' || b === 'und'; };
 export type BhMixSim = SwimSim & { mind(id: number): Mind | null; behavior(id: number): string; map: ReturnType<typeof buildAffordance> | null; /** dev / tests: who is where and the encounter scripts */ colony: Colony | null };
-export function makeMixedSim(specs: SwimmerSpec[], field: SwimField, seed: number, world: { S: TankSetup; T: Tank }): BhMixSim {
-  const mine = specs.filter(s => bodyOf(s.kind) === 'tail'), eels = specs.filter(s => bodyOf(s.kind) === 'und'), rest = specs.filter(s => !isPilot(s));
+export function makeMixedSim(specs: SwimmerSpec[], field: SwimField, seed: number, world: { S: TankSetup; T: Tank }, gate: (kind: string | undefined) => boolean = () => true): BhMixSim {
+  const mine = specs.filter(s => bodyOf(s.kind) === 'tail' && gate(s.kind)), eels = specs.filter(s => bodyOf(s.kind) === 'und' && gate(s.kind)), rest = specs.filter(s => !mine.includes(s) && !eels.includes(s)); // R322: `gate` (roam.ts passes bhOnFor, the behaviorLive.json gate): a pilot species not yet live keeps the old sim
   if (!mine.length && !eels.length) return Object.assign(flexOld(makeSwimSim(specs, field, seed, simOpts(specs.length)), specs), { mind: () => null, behavior: () => '', map: null, colony: null });
   const map = buildAffordance(world.S, world.T);
   const colony = sharedColony(world.S); colony.reset(e => e.kind === 'bristlenose'); // the pleco (cling sim) stays; the bodies built here replace the rest

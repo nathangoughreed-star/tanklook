@@ -1,0 +1,4 @@
+{
+  "_about": "R322 go-live gate for the new behavior system (src/behavior), per species, like fishLive.json. Key: the species id (src/behavior/species.json). Empty = every visitor keeps today's swim / cling / crawl sims. Only Nathan's approval adds a species (approved: the date). `?bh` or `?scene=bh1` still turns the system on for all pilots for review.",
+  "live": {}
+}

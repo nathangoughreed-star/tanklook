@@ -26,6 +26,8 @@
 import { FILTER_MEDIA_L, MEDIA_L_PER_GPH, SPONGE_L_PER_GAL } from '../data/filtermedia';
 import type { Species } from '../data/species';
 import { LIBRARY } from './items';
+import { traitsOn } from './traitFit';
+import { traitGrowth } from './traitNeeds';
 import type { Patch, TankSetup } from './types';
 import { feedOf, filterFor, optionDef, singleFilter, techOf } from './tech';
 import { MET_CLASS, metClass, tempFactor } from './stocking';
@@ -124,7 +126,7 @@ export function plantUptake(S: TankSetup): PlantParts {
   const feed = feedOf(techOf(S)), co2 = feed === 'co2' ? 1.3 : feed === 'ferts' ? 1.1 : 1;
   for (const it of S.items) {
     if (it.kind !== 'plant' || DRY_PLANTS.has(it.variant)) continue;
-    const p = PLANTS[it.variant] ?? DEFAULT_PLANT;
+    const p0 = PLANTS[it.variant] ?? DEFAULT_PLANT, gc = traitsOn() ? traitGrowth(it.variant) : undefined, p: [PlantClass, number] = gc ? [gc, p0[1]] : p0; // B-20: the table's growth class (the fresh weight stays)
     count++;
     const g = p[0] === 'float' ? p[1] * FLOAT_M2 * light : (p[1] / 100) * RATE_100G[p[0]] * light * co2;
     if (ROOT_FEEDERS.has(it.variant)) { rootCount++; rootGN += g * ROOT_WATER; gN += g * ROOT_WATER; } else gN += g;
