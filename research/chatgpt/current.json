@@ -1083,12 +1083,14 @@
       "verified": "2026-12-06T11:22:02Z"
     },
     "R328": {
-      "next": "claude",
+      "next": "nathan",
       "action": "AX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "executing",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:23:36Z"
+      "verified": "2026-12-06T11:39:55Z",
+      "question": "Idle breathing built behind ?breathe=1 (default OFF); see research/screens/AX1 strips. Look right?",
+      "recommendation": "Keep off until RR-AX-1 data and PX1 cost check."
     },
     "R329": {
       "next": "claude",
