@@ -1102,14 +1102,15 @@
       "recommendation": "Approve the open-mouth look; timing stays placeholder until RR-AX-2. Breathe: approve idea, hold default until RR-AX-1. Full sheet: research/programs/articulation-decisions.md"
     },
     "R329": {
-      "next": "nathan",
-      "action": "PX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "nathan-decision",
+      "next": "claude",
+      "action": "PX1: fold targets into performance.md, per-platform reference-tank measurement plan; adaptive quality behind flags",
+      "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:55:48Z",
+      "verified": "2026-12-06T18:48:54Z",
       "question": "Lower-end performance target: which hardware should TankLook stay smooth on (e.g. a 5-year-old laptop with integrated graphics, a mid phone, or only desktop PCs)?",
-      "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer."
+      "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer.",
+      "decision": "Nathan 12-06: provisional minimum-supported targets (Iris Xe i5-1135G7 / M1 / A54 / iPhone 11 / Tab A9+ / iPad 9; UHD 620 stretch); typical 30 FPS, stress 20 FPS, p95 <=50/<=75 ms; research/programs/hardware-targets.md"
     },
     "R330": {
       "next": "chatgpt",
