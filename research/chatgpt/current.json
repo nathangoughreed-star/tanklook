@@ -1001,6 +1001,14 @@
       "stage": "implementing",
       "blocker": "R317 first",
       "verified": "2026-12-06T05:42:44Z"
+    },
+    "R319": {
+      "next": "claude",
+      "action": "PR1: B-17 after B-16",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R315 lands first",
+      "verified": "2026-12-06T06:47:30Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
