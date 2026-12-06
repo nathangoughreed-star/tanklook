@@ -9,17 +9,18 @@ if (typeof location !== 'undefined') FINART.on = new URLSearchParams(location.se
 if (typeof window !== 'undefined') { const W = window as unknown as { __finSet?: (on: boolean) => void; __finForce?: (v: number | null) => void }; W.__finSet = on => { FINART.on = on; }; W.__finForce = v => { FINART.force = v; }; } // __finForce(0..1) holds the brake for stills
 export const FINART_U = { uPecBrk: { value: 0 } };
 
-const GAIN = 0.6, HOLD_S = 0.5; // placeholders: calm falling 1.7 per second reads as a full brake; the flare relaxes with a 0.5 s time constant
+const DROP0 = 0.3, DROP1 = 0.4, PK_TAU = 0.6, HOLD_S = 0.5; // placeholders: calm 0.7 below its recent peak reads as a full brake (0.3 is the dead zone against wobble); the flare relaxes with a 0.5 s time constant
 /** Per draw: updates this fish's brake state from userData.calm and sets the uniform. Call before the fish's meshes draw. */
 export function finDraw(ud: Record<string, unknown>) {
   if (!FINART.on) { FINART_U.uPecBrk.value = 0; return; }
-  const t = FINART.now(), calm = (ud.calm as number | undefined) ?? 1, t0 = ud.fbT as number | undefined, c0 = ud.fbC as number | undefined;
-  let b = (ud.fbB as number | undefined) ?? 0;
+  const t = FINART.now(), calm = (ud.calm as number | undefined) ?? 1, t0 = ud.fbT as number | undefined;
+  let b = (ud.fbB as number | undefined) ?? 0, pk = Math.max(calm, (ud.fbP as number | undefined) ?? calm);
   if (t0 !== undefined && t > t0) {
-    const dt = t - t0; b *= Math.exp(-dt / HOLD_S);
-    if (c0 !== undefined && dt < 0.5) b = Math.max(b, Math.min(1, Math.max(0, (c0 - calm) / dt * GAIN)));
+    const dt = t - t0; b *= Math.exp(-dt / HOLD_S); pk = Math.max(calm, pk * Math.exp(-dt / PK_TAU)); // pk: calm's recent peak, forgotten with a 0.6 s time constant
+    // a brake is a DROP from the recent peak (cruise wobble of 0.1 per frame is not one): needs more than DROP0 below the peak, full at DROP0 + DROP1; a slow coast-down decays pk as fast as calm falls, so it never brakes
+    b = Math.max(b, Math.min(1, Math.max(0, (pk - calm - DROP0) / DROP1)));
   }
-  ud.fbT = t; ud.fbC = calm; ud.fbB = b;
+  ud.fbT = t; ud.fbC = calm; ud.fbP = pk; ud.fbB = b;
   const x = Math.max(b, (ud.pecBrake as number | undefined) ?? 0, FINART.force ?? 0);
   FINART_U.uPecBrk.value = Math.min(1, x);
 }
