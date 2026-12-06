@@ -7,7 +7,7 @@ import { SPECIES, getSpecies } from '../data/species';
 import { hasCorals, whyAnimal } from '../scene/animalfit';
 import { isCarpet, isFloat } from '../art/plants';
 import { LIBRARY } from '../scene/items';
-import { NEEDS, isCoralNeed, isLand } from '../scene/lightneeds';
+import { needOf, NEEDS, isCoralNeed, isLand } from '../scene/lightneeds';
 import { volume } from '../scene/physics';
 import { filterFor, filterUnits, heatLoss, optionDef, ownKeep, stockCapacity, techOf, withUnits, type FilterUnit, type HeaterUnit } from '../scene/tech';
 import { HEATER_PRODUCTS, filtersNear, listedPrice, productName } from '../data/gearCatalog';
@@ -22,7 +22,7 @@ export interface Swap { key: string; from: string; to: string; toId: string; kin
 
 const totals = (S: TankSetup, P: UserProfile, o: DemandOpts) => { const t = demandOf(S, P, o).totals; return { setup: t.setupUsd, upkeep: t.upkeepUsdMo, minutes: t.minPerWeek, risk: t.risk }; };
 const diff = (a: Delta, b: Delta): Delta => ({ setup: a.setup - b.setup, upkeep: a.upkeep - b.upkeep, minutes: a.minutes - b.minutes, risk: a.risk - b.risk });
-const succulent = (v: string) => (NEEDS[v] as { note?: string } | undefined)?.note === 'succulent';
+const succulent = (v: string) => (needOf(v) as { note?: string } | undefined)?.note === 'succulent';
 const norm: Delta = { setup: 100, upkeep: 10, minutes: 10, risk: 1 };
 
 /** Swaps for one driver row (its key from Demand.items), best first for `bar`. At most `n`; an empty list when nothing helps. */
@@ -44,11 +44,12 @@ export function swapsFor(S: TankSetup, P: UserProfile, key: string, bar: Bar, op
       if (d[bar] < -1e-6) out.push({ key, from: sp.name, to: c.name, toId: c.id, kind: 'animal', delta: d });
     }
   } else if (kind === 'plant') {
-    const lv = LIBRARY[id], need = NEEDS[id];
+    const lv = LIBRARY[id], need = needOf(id);
     if (!lv || !need) return [];
     const rm = label('nothing', diff(totals({ ...S, items: S.items.filter(i => i.variant !== id) }, P, opts), base));
     if (rm) out.push(rm);
-    for (const [v, nd] of Object.entries(NEEDS)) {
+    for (const v of Object.keys(NEEDS)) {
+      const nd = needOf(v) as NonNullable<ReturnType<typeof needOf>>;
       if (v === id || LIBRARY[v]?.kind !== lv.kind || isLand(nd) !== isLand(need) || isCoralNeed(nd) !== isCoralNeed(need)) continue;
       if (plantDifficulty(v) > plantDifficulty(id)) continue;
       if (isFloat(v) !== isFloat(id) || isCarpet(v) !== isCarpet(id) || succulent(v) !== succulent(id)) continue; // a floater stays a floater, a carpet a carpet

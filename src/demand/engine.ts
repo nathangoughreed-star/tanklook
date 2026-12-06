@@ -9,7 +9,9 @@ import dj from '../data/demand-defaults.json';
 import { groupShort, hasCorals, whyAnimal } from '../scene/animalfit';
 import { grazerShort } from '../data/grazers';
 import { itemLights } from '../scene/lightcheck';
-import { NEEDS, isCoralNeed, isLand, parRange, type PlantNeed } from '../scene/lightneeds';
+import { traitsOn } from '../scene/traitFit';
+import { traitDifficulty } from '../scene/traitNeeds';
+import { needOf, isCoralNeed, isLand, parRange, type PlantNeed } from '../scene/lightneeds';
 import { wattsOf } from '../scene/lightout';
 import { lightProduct, listedPrice } from '../data/gearCatalog';
 import { standOf, standLabel } from '../data/stands';
@@ -59,7 +61,8 @@ export interface DemandOpts {
 /** Plant difficulty 0 easy / 1 medium / 2 hard, DERIVED from NEEDS (no hand labels): epiphytes and floaters are easy; band and CO2 add up. */
 const EPIPHYTE = new Set(['anubias', 'moss', 'fern', 'buce']);
 export function plantDifficulty(variant: string): 0 | 1 | 2 {
-  const n = NEEDS[variant];
+  if (traitsOn()) { const d = traitDifficulty(variant); if (d !== undefined) return d; } // B-20: the table's sourced difficulty
+  const n = needOf(variant);
   if (!n || isLand(n) || isCoralNeed(n)) return 0;
   if (isFloat(variant) || EPIPHYTE.has(variant)) return 0;
   const p = n as PlantNeed;
@@ -175,7 +178,7 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
       add('heater', opts.kit?.heater ? `Heater (${hm.label})` : 'Heater', 'gear', { setup: price(scale3(rowPrice(hm.priceKey) ?? add3(pick(G.heater.base), scale3(pick(G.heater.perGal), gal)), sMul.setup)), kwhMo: (opts.kit?.heater?.watts ?? hm.watts) * 24 * 30 * G.heater.duty / 1000 });
     }
     if (salt) add('skimmer', 'Protein skimmer', 'gear', { setup: price(rowPrice('gear:skimmer') ?? pick(G.skimmer.setup)), upkeep: pick(G.skimmer.upkeepUsdMo) });
-    if (plants.some(p => NEEDS[p.variant] && !isLand(NEEDS[p.variant]))) {
+    if (plants.some(p => needOf(p.variant) && !isLand(needOf(p.variant)))) {
       if (S.grow.feed === 'co2') add('co2', 'CO2 injection', 'gear', { setup: price(rowPrice('gear:co2-kit') ?? pick(G.co2.setup)), upkeep: rowPrice('gear:co2-refill') ? scale3(rowPrice('gear:co2-refill')!, 1 / 3) : pick(G.co2.upkeepUsdMo), minutes: r3(G.co2.minPerWeek) });
       if (S.grow.feed !== 'low') add('ferts', 'Fertilizer', 'consumable', { upkeep: rowPrice('gear:ferts') ?? pick(G.ferts.upkeepUsdMo), minutes: r3(G.ferts.minPerWeek) });
     }
@@ -197,7 +200,7 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
   const bought: Record<string, number> = {};
   const paid: Record<string, { units: number; unit?: Range3; label: string }> = {}; // PP1: paid retail units per kind and what one costs // placements paid for so far, per kind: one retail unit covers several (portionsPerUnit)
   for (const it of plants) {
-    const n = NEEDS[it.variant], label = LIBRARY[it.variant]?.label ?? it.variant, diff = plantDifficulty(it.variant);
+    const n = needOf(it.variant), label = LIBRARY[it.variant]?.label ?? it.variant, diff = plantDifficulty(it.variant);
     const cls = !wet || (n && isLand(n)) ? 'land' : n && isCoralNeed(n) ? `coral-${n.band}` : (n as PlantNeed | undefined)?.note === 'succulent' ? 'succulent' : (['easy', 'medium', 'hard'] as const)[diff];
     const unit = (DEFAULTS.plants as unknown as Record<string, { setup: Range3 }>)[cls];
     // risk: difficulty, plus a struggle (the light's verdict when set, else only the care mismatch: CO2 / dosing)

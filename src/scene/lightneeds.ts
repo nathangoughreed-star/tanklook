@@ -8,6 +8,9 @@
 // soft 50-150, LPS 75-150, SPS 150-400). A species' own range can differ by hobbyist; the ones marked `check` in the
 // notes are the ones to review with Nathan.
 
+import { traitsOn } from './traitFit';
+import { traitMinPar, traitNeed } from './traitNeeds';
+
 export type Demand = 'none' | 'recommended' | 'required';
 export type FreshBand = 'low' | 'medium' | 'high';
 export type ReefBand = 'soft' | 'lps' | 'sps';
@@ -133,9 +136,11 @@ const MIN_PAR: Record<string, number> = {
 export function minPar(variant: string): number {
   const n = NEEDS[variant];
   if (!n || isLand(n)) return 0;
+  if (traitsOn()) { const f = traitMinPar(variant); if (f !== undefined) return f; } // B-20: the table's floor
   return MIN_PAR[variant] ?? parRange(n)[0] * 0.85;
 }
-export const needOf = (variant: string) => NEEDS[variant];
+/** The need a consumer reads. Off (the default): the old table, as ever. On (`?traits`, B-20): a table-backed plant reads the need the unified trait table implies (scene/traitNeeds.ts); corals, land plants and unlisted ids keep their old rows. */
+export const needOf = (variant: string): PlantNeed | CoralNeed | LandNeed | undefined => { const o = NEEDS[variant]; if (!traitsOn() || !o || isLand(o) || isCoralNeed(o)) return o; return traitNeed(variant, o as PlantNeed) ?? o; };
 export const isLand = (n: unknown): n is LandNeed => (n as LandNeed)?.band === 'land';
 export const isCoralNeed = (n: unknown): n is CoralNeed => !!n && 'dosing' in (n as object);
 
@@ -148,7 +153,7 @@ export function parRange(n: PlantNeed | CoralNeed): [number, number] {
 export type LightVerdict = 'dim' | 'fine' | 'bright';
 /** Compare the PAR an item really gets with its range (a land plant is always fine). */
 export function lightVerdict(variant: string, par: number): LightVerdict {
-  const n = NEEDS[variant];
+  const n = needOf(variant);
   if (!n || isLand(n)) return 'fine';
   const [lo, hi] = parRange(n);
   return par < lo ? 'dim' : par > hi ? 'bright' : 'fine';

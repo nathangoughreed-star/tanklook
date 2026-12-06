@@ -1,0 +1,824 @@
+[
+ {
+  "id": "anubias",
+  "label": "Anubias",
+  "old": {
+   "band": "low",
+   "par": [
+    0,
+    50
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null
+  },
+  "new": {
+   "band": "low",
+   "par": [
+    10,
+    40
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null,
+   "growth": "slow"
+  }
+ },
+ {
+  "id": "fern",
+  "label": "Java fern",
+  "old": {
+   "band": "low",
+   "par": [
+    0,
+    50
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null
+  },
+  "new": {
+   "band": "low",
+   "par": [
+    10,
+    40
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null,
+   "growth": "slow"
+  }
+ },
+ {
+  "id": "buce",
+  "label": "Bucephalandra",
+  "old": {
+   "band": "low",
+   "par": [
+    0,
+    50
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 5,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null
+  },
+  "new": {
+   "band": "low",
+   "par": [
+    10,
+    40
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 5,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null,
+   "growth": "slow"
+  }
+ },
+ {
+  "id": "moss",
+  "label": "Java moss",
+  "old": {
+   "band": "low",
+   "par": [
+    0,
+    50
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 5,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null
+  },
+  "new": {
+   "band": "low",
+   "par": [
+    10,
+    50
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 5,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null,
+   "growth": "medium"
+  }
+ },
+ {
+  "id": "marimo",
+  "label": "Marimo moss ball",
+  "old": {
+   "band": "low",
+   "par": [
+    0,
+    50
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 5,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null
+  },
+  "new": {
+   "band": "low",
+   "par": [
+    5,
+    30
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 5,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null,
+   "growth": "slow"
+  }
+ },
+ {
+  "id": "crypt",
+  "label": "Cryptocoryne",
+  "old": {
+   "band": "low",
+   "par": [
+    0,
+    50
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 5,
+   "difficulty": 0,
+   "depthMm": [
+    50.8,
+    76.19999999999999
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "low",
+   "par": [
+    20,
+    50
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 5,
+   "difficulty": 0,
+   "depthMm": [
+    50.8,
+    76.19999999999999
+   ],
+   "note": null,
+   "growth": "medium"
+  }
+ },
+ {
+  "id": "balansae",
+  "label": "Crypt balansae",
+  "old": {
+   "band": "low",
+   "par": [
+    0,
+    50
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 8,
+   "difficulty": 0,
+   "depthMm": [
+    50.8,
+    76.19999999999999
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    15,
+    60
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 8,
+   "difficulty": 0,
+   "depthMm": [
+    50.8,
+    76.19999999999999
+   ],
+   "note": null,
+   "growth": "medium"
+  }
+ },
+ {
+  "id": "sword",
+  "label": "Amazon sword",
+  "old": {
+   "band": "medium",
+   "par": [
+    15,
+    80
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 8,
+   "difficulty": 1,
+   "depthMm": [
+    50.8,
+    101.6
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    15,
+    60
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 8,
+   "difficulty": 0,
+   "depthMm": [
+    50.8,
+    101.6
+   ],
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "ozelot",
+  "label": "Echinodorus 'Ozelot'",
+  "old": {
+   "band": "medium",
+   "par": [
+    15,
+    80
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 10,
+   "difficulty": 1,
+   "depthMm": [
+    50.8,
+    101.6
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    20,
+    60
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 10,
+   "difficulty": 0,
+   "depthMm": [
+    50.8,
+    101.6
+   ],
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "grass",
+  "label": "Vallisneria",
+  "old": {
+   "band": "medium",
+   "par": [
+    15,
+    80
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 10,
+   "difficulty": 1,
+   "depthMm": [
+    50.8,
+    76.19999999999999
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    15,
+    80
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 10,
+   "difficulty": 0,
+   "depthMm": [
+    50.8,
+    76.19999999999999
+   ],
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "sagittaria",
+  "label": "Dwarf sagittaria",
+  "old": {
+   "band": "medium",
+   "par": [
+    15,
+    80
+   ],
+   "co2": "recommended",
+   "ferts": "recommended",
+   "minPar": 10,
+   "difficulty": 1,
+   "depthMm": [
+    50.8,
+    76.19999999999999
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "low",
+   "par": [
+    15,
+    50
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 10,
+   "difficulty": 0,
+   "depthMm": [
+    50.8,
+    76.19999999999999
+   ],
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "lotus",
+  "label": "Tiger lotus",
+  "old": {
+   "band": "medium",
+   "par": [
+    20,
+    90
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 12,
+   "difficulty": 1,
+   "depthMm": [
+    76.19999999999999,
+    101.6
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    20,
+    90
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 12,
+   "difficulty": 0,
+   "depthMm": [
+    76.19999999999999,
+    101.6
+   ],
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "hornwort",
+  "label": "Hornwort",
+  "old": {
+   "band": "medium",
+   "par": [
+    10,
+    80
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 1,
+   "depthMm": null,
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    10,
+    80
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "anacharis",
+  "label": "Anacharis",
+  "old": {
+   "band": "medium",
+   "par": [
+    10,
+    80
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 1,
+   "depthMm": null,
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    20,
+    80
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 10,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "stem",
+  "label": "Stem plant",
+  "old": {
+   "band": "medium",
+   "par": [
+    30,
+    100
+   ],
+   "co2": "recommended",
+   "ferts": "recommended",
+   "minPar": 25.5,
+   "difficulty": 1,
+   "depthMm": [
+    38.099999999999994,
+    63.5
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    30,
+    100
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 15,
+   "difficulty": 0,
+   "depthMm": [
+    38.099999999999994,
+    63.5
+   ],
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "ludwigia",
+  "label": "Ludwigia",
+  "old": {
+   "band": "medium",
+   "par": [
+    30,
+    120
+   ],
+   "co2": "recommended",
+   "ferts": "recommended",
+   "minPar": 25,
+   "difficulty": 1,
+   "depthMm": [
+    38.099999999999994,
+    63.5
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    30,
+    120
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 15,
+   "difficulty": 0,
+   "depthMm": [
+    38.099999999999994,
+    63.5
+   ],
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "rotala",
+  "label": "Rotala",
+  "old": {
+   "band": "high",
+   "par": [
+    35,
+    150
+   ],
+   "co2": "recommended",
+   "ferts": "required",
+   "minPar": 29.75,
+   "difficulty": 2,
+   "depthMm": [
+    38.099999999999994,
+    63.5
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    35,
+    150
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 20,
+   "difficulty": 0,
+   "depthMm": [
+    38.099999999999994,
+    63.5
+   ],
+   "note": null,
+   "growth": "fast"
+  }
+ },
+ {
+  "id": "stemred",
+  "label": "Red stem plant",
+  "old": {
+   "band": "high",
+   "par": [
+    40,
+    150
+   ],
+   "co2": "required",
+   "ferts": "required",
+   "minPar": 34,
+   "difficulty": 2,
+   "depthMm": [
+    38.099999999999994,
+    63.5
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "high",
+   "par": [
+    50,
+    150
+   ],
+   "co2": "recommended",
+   "ferts": "required",
+   "minPar": 40,
+   "difficulty": 1,
+   "depthMm": [
+    38.099999999999994,
+    63.5
+   ],
+   "note": null,
+   "growth": "medium"
+  }
+ },
+ {
+  "id": "carpet",
+  "label": "Carpet patch",
+  "old": {
+   "band": "high",
+   "par": [
+    50,
+    400
+   ],
+   "co2": "required",
+   "ferts": "required",
+   "minPar": 42.5,
+   "difficulty": 2,
+   "depthMm": [
+    30.479999999999997,
+    44.449999999999996
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "high",
+   "par": [
+    50,
+    150
+   ],
+   "co2": "recommended",
+   "ferts": "required",
+   "minPar": 40,
+   "difficulty": 2,
+   "depthMm": [
+    30.479999999999997,
+    44.449999999999996
+   ],
+   "note": null,
+   "growth": "medium"
+  }
+ },
+ {
+  "id": "hairgrass",
+  "label": "Dwarf hairgrass",
+  "old": {
+   "band": "high",
+   "par": [
+    30,
+    150
+   ],
+   "co2": "recommended",
+   "ferts": "recommended",
+   "minPar": 20,
+   "difficulty": 2,
+   "depthMm": [
+    30.479999999999997,
+    44.449999999999996
+   ],
+   "note": null
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    30,
+    150
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 20,
+   "difficulty": 1,
+   "depthMm": [
+    30.479999999999997,
+    44.449999999999996
+   ],
+   "note": null,
+   "growth": "medium"
+  }
+ },
+ {
+  "id": "redroot",
+  "label": "Red root floaters",
+  "old": {
+   "band": "high",
+   "par": [
+    0,
+    400
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": "floater"
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    0,
+    400
+   ],
+   "co2": "none",
+   "ferts": "required",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": "floater",
+   "growth": "float"
+  }
+ },
+ {
+  "id": "salvinia",
+  "label": "Salvinia",
+  "old": {
+   "band": "medium",
+   "par": [
+    0,
+    400
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": "floater"
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    0,
+    400
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": "floater",
+   "growth": "float"
+  }
+ },
+ {
+  "id": "frogbit",
+  "label": "Amazon frogbit",
+  "old": {
+   "band": "medium",
+   "par": [
+    0,
+    400
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": "floater"
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    0,
+    400
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": "floater",
+   "growth": "float"
+  }
+ },
+ {
+  "id": "lettuce",
+  "label": "Water lettuce",
+  "old": {
+   "band": "medium",
+   "par": [
+    0,
+    400
+   ],
+   "co2": "none",
+   "ferts": "recommended",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": "floater"
+  },
+  "new": {
+   "band": "medium",
+   "par": [
+    0,
+    400
+   ],
+   "co2": "none",
+   "ferts": "none",
+   "minPar": 0,
+   "difficulty": 0,
+   "depthMm": null,
+   "note": "floater",
+   "growth": "float"
+  }
+ }
+]
