@@ -1,0 +1,93 @@
+{
+ "when": "2026-12-06T16:27:29.664Z",
+ "view": "ss2-blackwater",
+ "pairs": 200,
+ "rounds": 3,
+ "size": [
+  1050,
+  850,
+  1
+ ],
+ "cores": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "load": 22,
+ "seed": 12345,
+ "exprA": "v.swim=true; v.swimAuto=false; v.sway=true; if(!v.__obr){v.__obr=new Map();for(const d of v.drifters)d.traverse(o=>{if(o.isMesh&&o.onBeforeRender&&o.material&&o.material.userData&&o.material.userData.perFish)v.__obr.set(o,o.onBeforeRender)});} for(const [o] of v.__obr) o.onBeforeRender=()=>{};",
+ "exprB": "v.swim=true; v.swimAuto=false; v.sway=true; if(v.__obr) for(const [o,f] of v.__obr) o.onBeforeRender=f;",
+ "conditions": {
+  "idle-pinned": {
+   "runs": 3,
+   "cpuMedian": {
+    "runs": 6,
+    "values": [
+     14,
+     14,
+     14.2,
+     14.4,
+     15.6,
+     16
+    ],
+    "median": 14.4,
+    "plusMinusPct": 6.9
+   },
+   "cpuP95": {
+    "runs": 6,
+    "values": [
+     16.2,
+     16.7,
+     17.3,
+     17.6,
+     17.7,
+     17.8
+    ],
+    "median": 17.6,
+    "plusMinusPct": 4.5
+   },
+   "gpuMedian": {
+    "runs": 6,
+    "values": [
+     22.5,
+     22.597,
+     23.45,
+     23.526,
+     24.335,
+     24.499
+    ],
+    "median": 23.526,
+    "plusMinusPct": 4.2
+   },
+   "gpuP95": {
+    "runs": 6,
+    "values": [
+     27.204,
+     27.312,
+     27.341,
+     27.465,
+     30.563,
+     31.107
+    ],
+    "median": 27.465,
+    "plusMinusPct": 7.1
+   },
+   "pairedCpuRatioPerRun": [
+    0.975,
+    0.971,
+    0.976
+   ],
+   "pairedGpuRatioPerRun": [
+    1.005,
+    1,
+    1.001
+   ],
+   "busyBeforePct": [
+    15,
+    29,
+    16
+   ]
+  }
+ }
+}
