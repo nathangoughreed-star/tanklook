@@ -98,3 +98,4 @@
 2026-12-06T09:35:18Z run=47632864808 result=red-2 entries=2 wall_s=664
 2026-12-06T09:51:15Z run=47633920642 result=green entries=1 landed=b87b92c4 wall_s=911 oldest_entry_age_s=0 attempts=0
 2026-12-06T10:00:29Z run=47635315403 result=red-1 entries=1 wall_s=506
+2026-12-06T10:16:12Z run=47636108333 result=green entries=4 landed=da663799 wall_s=886 oldest_entry_age_s=0 attempts=0
