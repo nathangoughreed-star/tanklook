@@ -1,6 +1,155 @@
 # HANDOFF archive
 Finished lane and feature sections moved out of HANDOFF.md on 2026-10-16, verbatim, newest first.
 
+## Coordinator handoff 2026-12-05 (C33 -> C34)
+**Start here (C34):** brief `prompts/coordinator-34.md`. (1) `check`, starting with `node scripts/current-sync.mjs --write`. (2) Take ownership of PO1, PF2 and LM2. (3) Work unit R302: `research/sprint-2026-12-04/BACKLOG.md`. C33 was local_4f94d663-5b47-4ff7-9b1d-380f7949c2f3; the lanes it started still report to it until told otherwise.
+
+**Main health (12-05 about 16:40 local):**
+- origin/main is about build 4488; live is 4438. Every commit after 4438 is docs or state only, so nothing is waiting to deploy.
+- Queue: light lane and train are both green.
+- `failed/` holds 68 entries, all historical or owned:
+  - `failed/state-R294-PF2-8835d986` and `failed/state-R299-AI1-e8647e21` are superseded by C33's own state updates. Auto mode refused to delete them; Nathan may.
+  - `failed/stoic-noyce-*` are LM2's entries, part of the hold.
+- The shared folder is 929 commits behind. Its 8 dirty files are already on main.
+
+**Lanes:**
+- **PO1** local_5a334d8d-d329-4548-b3ce-58cbab778aae (R300, gh#5, perf + visual Pareto). It runs on its own and resumes itself.
+  - Variant results:
+    - `gov20`/`gov16` governor: orbit +19 to +59 % fps, lower resolution in motion only.
+    - `cad` settled cadence: +39 to +46 % draws, p95 gap 50 -> 32-34 ms, at more GPU work.
+    - `unicache`: pixel-identical. Its confirm run found GC stalls (p95 gap 21 -> 70 ms) from a rest-parameter array; the fix is committed and a 5-rep re-run was running.
+    - `grain8`: faceted gravel in close-up.
+    - Shadows off: loses contact shading.
+  - Next: the consolidated package plus review packet 2.
+  - Variant code is on `exp/po1-r300` (not queued, flags default off). Branch `claude/nostalgic-cohen-b5c59e`.
+- **PF2** local_26ae2000-59cb-4861-ac62-704a35948a3b (R294/R295). Nathan authorized shipping the isolated gear3d WeakRef fix on 12-04 (production validation plus ChatGPT review 7422284529).
+  - PF2's own classifier refused the relayed authorization, so Nathan said he will tell PF2 himself. It has not happened as of 12-05; PF2's process has stopped. Do not relay it.
+  - Branch `claude/pf2-gear-ship`. R294/R295 close on live.
+  - Transmission-texture retention (three r170 per-Scene transmission render target, +1 texture/cycle) stays a separate investigation afterwards.
+  - PF2 is a side session of Coordinator 32 (local_618cf4ec-f7dc-4e0d-a47a-78debd517a0e): archiving C32 would archive PF2, so keep C32 until PF2 is done.
+- **LM2** local_35c78486-4d00-4f54-9961-fb451915e36c (R229): HELD. Nathan: "I am not waiving the failed acceptance criterion."
+- **BX1** local_8d00561e-dd7c-4dc7-b927-541dc214fbe0: left alone (auto mode refused to archive it; Nathan: leave it).
+- **Archived 12-05 on Nathan's yes:** L1-L8, AI1, CC1, LZ1.
+
+**R302 (the next work unit):**
+- Inputs: the eight lane documents, the summary writeup `research/chatgpt/SPRINT-audit-summary-writeup-2026-12-04.md`, and ChatGPT review PR#3 comment 7423703350.
+- ChatGPT's ordering:
+  1. Recovery and unreadable-save quarantine, truthful save status, cross-tab safety (L7).
+  2. Stocking and plant advice honesty: predation default, plant-eater checks, held-back reasons, generator-vs-validator regression matrix, nitrogen mass balance (L2, L5, L8, L1).
+  3. Checklist continuity plus one real-user test (L3).
+  4. Diversity and cadence with fixtures (L1, L4, L6).
+- Owner decisions to surface: stocking-gate policy (L2's tank-minimum red lines vs the decision "volume never a gate"), preview Save semantics (L7), first door (L3 goal door vs L8 "check a tank idea"), telemetry/privacy (L8).
+- Nothing from the sprint is implemented or queued; the backlog needs Nathan's objective approval item by item.
+
+**Waiting on Nathan:**
+- R294/R295: tell PF2 to ship.
+- R296: the single dogfood row, now 14 items (R35, R158, R164, R185, R186, R199, R299, R8, R85, R134, R135, R211, R215, R216).
+- R9 stays waiting per Nathan.
+- R204 (SO3 onboarding shas live) was not touched.
+
+**Operational state (R301, done 12-05):**
+- `lanes.json` is a static registry (id/title/owner).
+- `current.json` holds intent only, written with `node scripts/state-set.mjs R<n> --next/--state/--action ... --lane <ID>`. State-file entries take the light lane (about 1 minute, no build, no deploy).
+- Execution state is derived. `current-sync` flags discrepancies and missed transitions (packets with no review and no watcher).
+- `scripts/review-submit.sh --lane --report --impl <CODE commit> --req --ask` submits a PR#3 packet and becomes its watcher. Review matching accepts ancestry-related implementation shas.
+- Not yet observed: a state update during a running merge train, and the CC1 dashboard view.
+
+**Standing rules adopted 12-04 (research/decisions.md):**
+- Production-build validation, extra benchmarking and bounded corrective iterations inside authorized work need no approval.
+- Authorization to investigate or validate is separate from authorization to ship or to accept a compromise.
+
+**Usage 12-05:** weekly all-models 1 % (resets 12-12 04:00 UTC), Fable 0 %, extra usage on ($0 of $500).
+
+**Chat IDs used by C33 (never reuse):** L1-L8, PO1, CC1, LM2, BX1. Next coordinator: Coordinator 34.
+
+## Older sections
+Moved to HANDOFF-archive.md on 2026-10-27 (verbatim, top of that file): every lane section before 2026-10-26, the archive index, Still open / Known gaps, P1, generic filter / heater models, the length audit. Grep it by lane ID.
+
+## ART1: plant tone (2026-11-26; lane ART1, R169)
+- Check on origin/main 2f612e7d (batch 2 included): NOT closed. Green median S 0.80-0.92, L 0.55-0.67; 55-80 % of pixels above S 0.8. Not cause (a): `plant3d.tex` is 'paint', vertex colour is white. The atlas itself is S 0.72 / L 0.43 (37 % above S 0.8), and the lit render lifts it (lighting.ts `outgoingLight /= aqM` rescales to full strength). So: no top-to-bottom term and too much saturation, in the shader.
+- Done: `PLANT_TONE` (exposure .55, sat .80, low .55) in `src/render/items.ts` plantMaterial `post`, applied last (before the light-map test): pull toward own grey, exposure, darker near the substrate. Green median S about 0.51, S>0.8 share 0. L 0.30-0.43 on planted4/nano; iwagumi and the 40 g breeder still read L 0.52-0.64 (thin blades over a pale back wall, carpet over white sand: the mask counts blended edge pixels; the limiting constant is `exposure`).
+- Measuring: `node scripts/vf-shots.mjs --scenes ... --views front --measure --no-numbers --dir <out>` prints per-variant S / L / S>0.8 / low-vs-top and pass / fail. Before/after pictures: research/visual/art1/cmp-*.png.
+- FOUND: PT's glow / relief / wet-sheen / backlight block in `plantMaterial`'s `post`, the above-water haze fade there, and build.ts's wet-sheen patch all anchor on the string `vec3 aqLt = aqLight(); outgoingLight *= aqLt;`, which does not exist in the compiled shader (lighting.ts splits it over lines since VF5 caustics). They are dead code on main. Not fixed here (turning them on changes the look and costs ~0.6 ms): PT / coordinator to decide.
+- Not done: frame-time and cold-link A/B, fern / stem low-darkening, carpet L.
+
+### ART1 follow-up (2026-11-26)
+- CORRECTION: the first sat .90 / 1.00 strips, the glow pictures and the first tone / glow A/B numbers (0.00 and -0.08 ms) were INVALID: lighting.ts replaces a material's `customProgramCacheKey` with `progKey`, so changing the tone after load recompiled nothing (pixels identical to sat .80). vf-shots now varies `userData.ng` (the part of the key a material can still change) when it applies `--plant` / `--abplant`.
+- PROOF the switches work (planted4, pixels differing of 446250): default vs sat .80 23921; sat .80 vs .90 23895; .90 vs 1.00 23909; default vs glow=1 20577. Flags are read by the app at load in dev pages (`?plant=sat:0.9;glow:1`, items.ts); `vf-shots --plant` now goes through that URL, and a picture made that way is byte-identical to the one made by switching at runtime (variant B, planted4 and nano). `--differs-from <dir>` exits 4 if any picture is byte-identical to its neighbour's (checked: a repeat run of the default fails it). The sat .90 / 1.00 strips and the glow sheet were not regenerated (deleted; strip B replaces them).
+- Anchor guard: `npm run check:anchors` (= `vf-shots.mjs --anchors`, exit 3 on any miss) recompiles every material with `String.prototype.replace` watched and lists each string / RegExp patch that changed nothing (three's own excluded). On the pre-ART1 code it found, in the reference scenes: items.ts plant `post` PT block (glow, relief, sheen, backlight) and the above-water haze fade. By inspection (no reference scene exercises them, same dead string): items.ts `fakeMaterial` plastic / silk highlight, build.ts `wetSheen` (terrestrial ground). Fish and other materials: none missing. It needs a scene with artificial plants and a paludarium to cover those two; not added. (Unaffected by the correction.)
+- PT block revived on the right anchor behind `plantFx.glow` (default off; `--plant glow=1`; also the haze fade). Cost, valid A/B on planted4 (alternating frames, 60 pairs): GPU 8.68 -> 9.11 ms (paired delta +1.72, p95 2.7: noisy, call it +0.4 to +1.7 ms).
+- Tone block (in-between values) A/B: 6.94 -> 6.76 ms (paired delta -0.15): free. Cold link (cold-ab, 5 rounds, planted4; real builds): first frame 6294 -> 6201 ms, not later.
+- In-between strips (nothing on by default): `research/visual/art1/strip-*.png`, six cells per tank: A original, B in between (`on=1,exposure=0.8,sat=1,low=1,ks=0.9,rs=0.5`: only the most saturated tamed, a bit dimmer), C B + darker near the substrate (`low=0.7`), D original colours + darker near the substrate only (`exposure=1,sat=1,low=0.6`), E the full muted tone Nathan disliked, F original colours + glow. Rendered green median S: A 0.90, B 0.73, E 0.51; fish in frame.
+
+### ART1 decision (2026-11-26)
+- Nathan preferred the ORIGINAL plant colours over the muted tone (and, asked about a middle, said "maybe somewhere in between"). Fable's plant saturation gate (green median S at most 0.60, L at most 0.45) is therefore NOT a target. `PLANT_TONE.on` is 0 by default: rendering is pixel-identical to origin/main (planted4 and nano front views, 0 of 446250 pixels differ; research/visual/art1/off vs before). The anchor guard (`npm run check:anchors`) and the glow flag (off) stay. The tone block and `--plant` / `--measure` remain as tools for the in-between strips.
+
+## FG2 fish tiers and review log (2026-11-26, R174, units 1-2)
+- `scripts/fish-tiers.py` writes `research/fish-sheets/tiers.json` (rule per Fable answer 5). Real roster: 99 fish species (species.json's 163 fish rows include 64 build-B look rows such as `angelb`). Tier 1: 37, tier 2: 57, tier 3: 5 (kuhli, hillstream, goldfish, bambooshark, clownknife). New species enter at tier 2.
+- `scripts/fish-review-log.py <species> --minutes N --rounds N --first-pass yes|no` writes `review_minutes`, `review_rounds`, `first_pass`, `verdict_date` into the fish's `build.json` and `research/fish-sheets/review-log.csv`; `--seed` fills one row per look from git (rounds = commits, an upper bound); `--baseline b8` prints the b8 medians. b8 baseline: 0 of 21 recorded (needs Nathan's numbers). Unit 3 (contact sheet) not started.
+
+### ART1 outcome (2026-11-26)
+- Nathan, shown the six strips, picked D ("this one looks the best"): the ORIGINAL plant colours, only darker near the substrate. `PLANT_TONE` now defaults to `on 1, exposure 1, sat 1, low 0.6` (no colour change). Default pictures are byte-identical to strip D (planted4, nano). Strip B (in-between colour; he had also said "the new middle option looks good" before seeing D) is `?plant=on:1;exposure:0.8;ks:0.9;rs:0.5`. Glow stays off. Restore the exact old look with `?plant=on:0` or `PLANT_TONE.on = 0`.
+## BR: behavior relations, unit 1 (2026-11-25; lane BR, branch br-behavior-relations, b2be8a38; R164, R154)
+- Plain roam, counted by script on origin/main: 96 water fish species, 90 roam (the rest cling or have a split tail), **9 on plain roam** (blackskirt, tigerbarb, boesemani, molly, swordtail, kadango, livingstonii, comet, balashark). Answer 7's 13 included oto, bristlenose, hillstream (clingers) and goldfish (does not roam).
+- `swimSim.ts`: `tall` (half drawn body height) in the surface clamp, band, `pickGoal`, habit goals (capped at 45 % of the free water so a shallow tank still gets goals); pair formers of exactly two (`pair` key, same home in `swimHome.ts`, close up when over 2.2 lengths apart, which keeps them within 3); soft push between groups of different kinds; give way to fish 2.5x longer; alarms (seeded every 60-180 s, `sim.startle`, a tap on open water in Tank only / Full screen via `viewer.startleAtPoint`); rush and flee; guard. All new randomness is on its own stream (`RE`).
+- Foes: `scene/foes.ts` calls `whysAnimal(s, Infinity, 3, [o], { tl })` per ordered pair, the same call `compatRisks` makes, keeps reasons said from the acting side and matching `ACTS` (would eat, may eat, would harass, could nip, too aggressive). Chemistry, temperature, one-per-tank ("rivals of its look-alike", "keeps one") give no foe. There is no separately exported pair rule in `animalfit.ts`; this wraps the one call. HV must keep those reason texts' first words or update `ACTS`.
+- Guard (changed in the close-out): a home keeper (care.temper >= 1 or care.guard) rushes only a neighbour that is a flagged foe of it; unflagged neighbours get hold-post / face only. Tests: clean tank with kribensis, neon, corys = 0 rushes in 10 min; kribensis + guppies rush; planted example = 0 in 10 min. Pairs close up beyond 1.6 body lengths. Known gap: angel -> neon is not flagged (CARE.angel.prey = {mm: 30, inverts: shrimp}, neon 38 mm); a mouth gate of 38 mm or more would flag it, data decision for Nathan. Contact sheets: research/fable/7-alive/after/.
+- Steering step (ms per 1/30 s substep, mean, A/B alternated per frame, A = origin/main sim): 50 fish 0.15 -> 0.21, 200 fish 0.70 -> 0.95, 500 fish 2.3 -> 2.6. Substeps capped at 3 from 200 fish.
+- Tests: `test/swimRelations.test.ts`.
+
+## PH1: reference scene from Nathan's planted 48 in tank photo (2026-11-27)
+- Scene `research/visual/vf0/scenes/photo-60t.json` (made by `make-photo-60t.py` beside it; render with `vf-shots --scenes photo-60t --views front --fx "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed"`). Photo, render and side by side: `research/visual/photo1/` (photo.webp, render-shipped.png, compare.png). A second photo (same tank, from the side, cat on the hood) was shown in chat but was not saved to disk.
+- Tank: the 60 gal tall of the Marineland Modern LED 60 gal bundle, 48.5 x 12.75 x 25 in (Nathan). Guesses: plant sizes and rock kinds by eye. Sword rebuild: lane SW1. Rock / driftwood shuffle generator: forwarded to C24.
+- What the side by side shows (gaps, biggest first): (1) Amazon sword draws as a small spiky crown of narrow upright leaves; set to 16-18 in, it reads about 6-8 in tall, nothing like the photo's broad arching leaves that fill the top two thirds. (2) Java fern tied on the wood (lift 70-130 mm) does not show at all. (3) Spiderwood and branch read as two small sticks; the photo's wood is a big branchy mass. (4) Slate slab, shale, lace rock read as plain grey lumps; holey rock OK. (5) Crypts read red-orange, the photo's are green. (6) Stand `finish: 'oak'` drew black (a catalogue stand overrides it?). (7) Room / wall far brighter than the photo, so the tank does not glow.
+- Bug seen, not chased: with bronze corys (or the salvinia floater) in this scene the page reloaded under vf-shots ("Inspected target navigated or closed"), repeatable; angels alone and planted4's corys are fine. Both left out of the scene.
+
+## SW: Amazon sword rebuilt from photos (lane SW, 2026-11-27; PH1 gap 1, Nathan approved: "they look so much better")
+- Why the swords read short: not the builder (its top = the size). `clampItem` (src/scene/items.ts) capped every plant at tank depth x PLANT_ASPECT, so in the 12.75 in deep 60 gal tall a 16-18 in sword loaded as 13.7 in (349 mm). Now `PLANT_OVERHANG` = 1.6 times the depth (leaves curve along the glass since 2026-10-15). Applies to every non-patch plant: only matters for big plants in shallow-front-to-back tanks. Then the leaves: narrow (5.3:1 visible), steep inner spikes, outer ones fanned low, so half the leaf area sat under 45 % of the size.
+- Look (references: Wikimedia Commons, E. grisebachii 'Bleherae' in a discus tank https://commons.wikimedia.org/wiki/File:Symphysodon_%27Red_Turquoise%27_and_%27Blue_Diamond%27.jpg, https://commons.wikimedia.org/wiki/File:Echinodorus_bleheri.jpg, search https://commons.wikimedia.org/w/index.php?search=Echinodorus+grisebachii&type=image; plus Nathan's tank research/visual/photo1/photo.webp): broad lanceolate blades ~3-3.5:1 on pale petioles ~30 % of the leaf, 16-24 leaves, inner ones upright, the rest climb steeply and arch over at the tip, blades face-on, rosette ~1.1-1.4x as wide as tall. Young leaves paler, older deeper green (colours kept as they were: vivid-colour rule).
+- Change (src/art/plants.ts `sword`): len [0.85, 1], wid 0.15 -> 0.25, prof [0.85, 0.3] (the painted cell's alpha already cuts the leaf outline; the sheet no longer tapers it a second time), rise [0.1, 0.75], arch 0.85, twist 0.3, fold -0.08. PLANT_ASPECT sword 1.1 -> 0.95 (its card wider, so the builder squeezes the arch less). `ozelot` untouched (same family; a candidate for the same pass).
+- Pictures: research/visual/photo1/sword-compare.png (photo / before / after), sword-closeup.png.
+- Cost: same vertex and triangle counts (plantvariety fingerprint 33660/172224, positions and colours re-pinned for the sword only); a little more fill from wider blades. planted4 GPU 8.05 ms after (sequential, not an A/B).
+- Tests: test/items.test.ts "a plant reaches at most PLANT_OVERHANG times the tank depth" (was "never wider than the tank"), deliberately.
+- vf-shots on photo-60t sometimes dies with "Inspected target navigated or closed" / "__vf is not defined" while other chats edit source (Vite reload); a rerun passes.
+
+## JF: Java fern rebuilt from a new leaf sheet (lane plants-2, 2026-11-27; PH1 gap 2, Nathan approved)
+- Why it read invisible: not size or placement code. The fern was built at full size (7.5 in measured in the page), but its painted leaf was a 12:1 strap (the first sheet's prompt asked for "about ten times as long as wide": the narrow 'Windelov' look), dark green, alpha-cut thin, so against wood and gravel nothing showed. Stretching that leaf wider (wid 0.1 -> 0.3) only turned its wavy edge into teeth, so the sheet was redone.
+- Look (references: Wikimedia Commons https://commons.wikimedia.org/wiki/File:Leptochilus_pteropus-1-veda_aquarium-bengaluru-India.jpg, https://commons.wikimedia.org/wiki/File:Microsorum_pteropus.jpg; Nathan's tank research/visual/photo1/photo.webp): common broad-leaf form, blades ~3-4:1 widest a little below the middle, short petiole ~10 %, smooth margin with a few shallow waves, strong paler midrib, leathery; leaves rise from the rhizome and arch out; young leaves mid green, old ones dark olive with a few brown spots; 13-18 leaves.
+- New sheet: research/plant-sheets/prompts/leaf-sheet.md `fern` (shipped eae2f203); Nathan's result `C:/Users/nreed/fish-sheets/plants/fern-d2.png` (copied to fern-d1.png, which the cutter reads; the old narrow sheet kept as fern-d1-narrow.png). `scripts/plant-leaves.py` fern cell (40, 448) -> (152, 448), v0 0.07 -> 0.04; atlas rebuilt with `--webp` (every other type's cells unchanged, same mean colours; leaves.webp 1024x2584 -> 1024x2944, +~70 KB).
+- Change (src/art/plants.ts `fern`): len [0.7,1] -> [0.45,1] (mixed sizes, Nathan's irregularity ask), wid 0.1 -> 0.3, prof [0.8,0.8] -> [0.85,0.35] (the cell cuts the outline), rise [0.08,0.6] -> [0.15,0.85], arch 0.4 -> 0.55, twist 0.5 -> 0.4, fold -0.25 -> -0.15, wave [0.1,4] -> [0.05,3], pet 0.06 -> 0.1, colours a step lighter with a young / mid / old pair (vivid-colour rule: not muted).
+- Pictures: research/visual/photo1/plants2/fern-compare.png (photo / before / after, front and close-up).
+- Cost: same vertices / triangles (plantvariety fern 8035/39408; positions and colours re-pinned for the fern only). test/fixtures/anchor-baseline.json re-recorded on purpose: only the amano shrimp of planted/2 (none/rock/cork) moves 7 mm along the fern-covered wood.
+- Still open: in photo-60t the ferns sit at lift 70-130 mm behind the swords' forward-arching leaves; Nathan's fern sits on top of the wood mass, in front. Re-place them once HG1's wood is in. The crypt leaf (brown 'Brown' wendtii cell, olive-brown cols) is why the crypts read red-orange: the next plant.
+
+## HG1: procedural rock + driftwood generator (2026-11-27; lane HG1, R187)
+- A stone or wood piece is drawn from its type + seed, then its own look settings `Item.hs` (scene/types.ts `HardStyle`: tex, tone, branch, spread, gnarl, layers, holes, tall, each 0..1 with 0.5 = the type's own; col = a swatch index). Absent = the type's own look from the seed, so files saved before HG1 load as they are (their pieces redraw with the new generators). `scene/validate.ts` keeps `hs` clamped (`cleanHs`); `locks.ts` counts it as part of a piece's look.
+- Wood: `scene/hardgen.ts` `genWood` grows a skeleton per type from a growth plan (`PLANS`: how many main limbs, base = knot / stump / trunk / log, length, radius, taper, elevation, fork chance / depth / angle / where / how long, wander = gnarl, knob = lumpy radius, broken tips). Types: spider, redmoor (new), manzanita (Y forks, size = height), malaysian (new), mopani, branch, cholla (new: a hollow lattice tube, `latticeGeo` in render/items.ts). `woodLimbs(variant, seed, size, hs)` memoises it; itemDims of generated wood is the limbs' box. `climb` and the cork shells keep their old code.
+- Rock: `render/rockgen.ts` `genRock`: an icosphere pushed along its normals by seeded value / ridged / cell noise per type (river smooth; seiryu plane cuts + vertical grooves + calcite veins; dragon scaly ridges + pits + a jagged top; lava vesicles; lace cell-middles eaten out; holey round holes; shale stepped layers + plane cuts + rust stain), slate = stacked extruded fractured plates. `ledge` keeps the old slab.
+- Texture rides on the grit kind's fraction (aGrit.w = kind +- 0.4; the GRIT shader rounds the kind and scales stone pits / cracks or wood grain, and draws bark furrows above 0.5).
+- Editor (shell/scape.tsx `PieceEditor`, logic/scape.ts `pieceView().gen`): Type (switch within stones or within woods), Shuffle (new seed; colour and settings stay), seed shown, colour swatches + Auto, the type's sliders, Reset look. The Reshape button is hidden for generated pieces.
+- Looks and photo URLs: `research/hardscape/refs.md` (photos themselves in a lane scratchpad, not the repo). Test tanks: `research/screens/HG1/make-scenes.py` -> scenes/<type>.json; `montage.py` stacks the front shots; `scripts/hg1-shots.mjs` = the editor at 1280 / 390.
+
+## HS1: hardscape surface relief (2026-11-28; R213 unit 1; branch hs-relief, worktree ../Glass-Box-hs-relief)
+- Rock and wood looked painted: the grit detail (render/items.ts GRIT) only scaled the colour; the lighting used the smooth mesh normal. Now `gritK()` also writes a height field `gHt` (mm) and `gritN(n, P)` bends the normal by its screen-space slope (Mikkelsen derivative bump, slope capped); lighting.ts `aqPatch` routes a solid's lighting and caustics through that normal (`aqNn`).
+- Height comes from smooth mm-space terms, never from thresholded spots or pixel-antialiased lines (those embossed into stamped rims and dotted lines): stone = broad lumps + new mid ridges (~1/2 in) + the pit / pock noises unthresholded + crack grooves; wood = weathering + soft ridges and fibres along the grain + raised knots + bark grooves. `gGroove` fades a groove once it is under ~3 px wide. Other kinds (clay, coral, cork) use colour-as-height, small.
+- Switch: fx `relief` (uniform uFxRelief, Graphics menu label "Rock and wood surface relief"). Default OFF until Nathan's yes; then flip FX_DEFAULT.relief.
+- Cost: hardscape program link 1.82 -> 1.92 s median (perf-baseline --shaders, research/screens/HS1/shader-variants.mjs, 6 reps); GPU paired delta within +-0.25 ms on planted4 / reef / iwagumi. scripts/cold-ab.mjs gave no numbers on this machine (every load timed out ~180 s, before and after alike).
+- vf-shots close-ups: use `--views at:244/75/160/7` on research/screens/HG1/scenes/*.json with DPR=2; the first one or two scenes of a run often come out blank grey (both fx sets): put two throwaway scenes first. Proof: research/screens/HS1/hs-unit1-{stone,wood}.jpg.
+- Next (R213): unit 2 colour (multi-tone per type from photos), unit 3 wood form (forks, undersides, base flare, faceted limbs).
+- Wood pass 1 (b23175af): fluted twisted tube limbs, torn ends, groove colour. Wood solid WIP (render/woodsdf.ts, after Nathan's photos 2026-11-28): thick limbs as one SDF (capsules, exponential soft-min union, per-limb channels and torn ends, fixed-scale lump / hole noise) meshed with surface nets; thin parts stay tubes. Field must stay continuous: every discontinuity (order-dependent union, gated cuts, endless end plane, radius-scaled noise) became grid-aligned stair-steps; test/woodsdf.test.ts checks it. NOT approved: Nathan "currently looks worse than it did before" (on the stepped version); A/B sheet research/screens/HS1/hs-wood-AB.jpg. Open: banding on big bodies, flat dark colour (mopani lost its two-tone), build 1.5-3.8 s per thick piece on the main thread (needs a worker or a coarser grid), ~140k triangles per piece.
+
+## R200 big-fish data (lane R194, request R200, 2026-11-27, branch r194-big-fish-data)
+- Bichir (445 mm), clown knifefish, bamboo shark species data merged with main; fishLive keeps main's b9 looks for knife and shark, adds bichir -> bichirb.
+- **APPROVED (Nathan 2026-11-27, "Approve 1.5x"); still "our judgment", no source:** pool-depth rule for the stock generator (`POOL_BODY_HEIGHTS` = 1.5 in src/scene/tankfit.ts, "our judgment"): a fully aquatic fish goes into a paludarium pool only if the pool is >= 1.5 x its body height (tl x aspect) deep. Replaces the old `depth < tl` test that kept fish out of shallow pools; the tank minimum keeps `depth <= 0` (no height rule from length). The factor is a one-line change if he revisits it.
+- Tests: test/poolDepth.test.ts (3 example tanks + cypress-swamp roster), test/bigFishVerdict.test.ts (bamboo shark verdict), scene.test.ts LARGE_KNOWN list, reasonable.test.ts and invariants.test.ts (260 / 78) re-pinned, ruleStatus.json + calibtablesv4 regenerated.
+- Bichir tank minimum (1665 x 605 mm, 117.5 gal) is a sourced species-level average of adult-size pages, independent of our 445 mm length; left as is, flagged to the coordinator.
+
+## EP1: tied epiphytes sit on their rock / wood (2026-11-28; lane EP1, R197 + R198)
+- Java fern, anubias, buce and java moss (`EPIPHYTES`) that are raised (lift > 2) or tied are seated on the real mesh surface by `render/epiphytes.ts` `seatEpiphytes` (nearest triangle point, downward faces cost 20 mm extra; nearer the ground than any piece = untied onto the sand). It stores `Item.host` (piece id) + `Item.hostAt` (tie point in the piece's mesh frame), so a tied plant follows its piece through move / turn / resize / reseed / look sliders. Fern, anubias and buce lean toward a steep face's normal (max 35°); moss stays upright (mossHost drapes it).
+- When it runs: `parseScene` (old files come out attached), recipe `reseat` (after a recipe resizes or drops pieces it already tied plants onto) and its hand-outs (`stopScene` / `sceneAt`), and the store after every scene edit via `keepEpiphytesSeated` (scene/items.ts: first sight of a tank, or when the hardscape, ground or a tied plant changed). Not in `starterItems` / `shuffleHard` (layout and A/B searches): seating there changed which designs they picked. Seating twice changes nothing; a locked plant is never moved. planted-community and brackish-rocky-coast pick another composition since EP1 (their cover search sees the plants where drawn; ds2 fixture and one dq7 key re-recorded).
+- Drag (interact/pointer.ts `stickHit`): an epiphyte under the pointer sticks to the first stone / wood / cave / ornament face the ray meets (tieTo), is planted on the substrate when the ray reaches that first, and keeps its last spot over glass or open water.
+- Test: `test/epiphytes.test.ts` (every freshwater recipe x 2 sizes x 3 stops, 5 planted looks + Shuffle, photo-60t, an old floating file, host follow) — no tied plant more than 0.1 in off its host. Proof: `research/screens/EP1/` (`scripts/ep1-shots.mjs`, `--drag`). Dev-server gotcha: vite does not watch files under `.claude/worktrees/`; restart the server after edits there.
+
 ## Coordinator handoff 2026-12-01 (C28 -> C29)
 
 C28 (session local_c8d1d9c7-06d5-4223-97d2-c5e15a1c25e5) replaced C27. Next coordinator: C29. Read "Start here", this section, then `research/requests.md` rows R239-R259 (grep by id), the user skill `check` (it now has a MAIN HEALTH step: read the last queue and deploy runs every check) and memory `start-work-then-present` (Nathan 2026-12-01: when he says explore/start X, start the work the same turn and present results; never gate on a go or on file conflicts).
