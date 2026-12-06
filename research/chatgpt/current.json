@@ -858,14 +858,15 @@
       "note": "12-05: review fixes landed (9ad3b7d83). Not observed yet: a state update during a running train; CC1 dashboard view"
     },
     "R302": {
-      "next": "nathan",
-      "action": "Backlog on main (research/sprint-2026-12-04/BACKLOG.md); Nathan: approve tiers as objectives + 4 owner decisions; ChatGPT review packet submitted",
-      "state": "nathan-decision",
+      "next": "none",
+      "action": "Backlog done and approved (Tier 1, 4 owner decisions, B-10/15/20/21, R309-R311); each remaining Tier 2+ item needs its own objective approval",
+      "state": "finished",
       "stage": "verifying",
-      "verified": "2026-12-05T19:50:53Z",
+      "verified": "2026-12-06T02:45:44Z",
       "evidence": [
         "research/sprint-2026-12-04/BACKLOG.md"
-      ]
+      ],
+      "blocker": null
     },
     "R303": {
       "next": "none",
