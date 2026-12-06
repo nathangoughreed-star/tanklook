@@ -1,6 +1,6 @@
-// B-19 (R321, 2026-12-06): a default predation Caution for fish with no `prey` rule, by diet class and size. BEHIND A FLAG, default
-// OFF: with the flag absent nothing here is read, so every verdict is identical to before (test/predationDefault.test.ts).
-// Turn it on with ?predation in the URL (tests: setDefaultPredation(true)). Whether it becomes the default is Nathan's decision (R321).
+// B-19 (R321, 2026-12-06): a default predation Caution for fish with no `prey` rule, by diet class and size. ON BY DEFAULT since
+// Nathan's ruling "D3 add with your rec" (12-06, relayed by C35; research/decisions.md): ?predation=off in the URL, or
+// setDefaultPredation(false) in tests, restores the old silent output exactly (test/predationDefault.test.ts).
 // Not a blocker: it only ever adds a Caution, because one care page saying "tankmates too large to swallow" is not proof a given
 // neon is eaten. Species with a care.ts `prey` rule or `preyChecked` mark are never touched.
 
@@ -24,8 +24,18 @@ export const CARNIVORE_SHARE = 0.33;
 const PREY_LENGTH_SHARE = { piscivore: PISCIVORE_SHARE, carnivore: CARNIVORE_SHARE } as const;
 export const preyLengthShare = (d: 'piscivore' | 'carnivore'): number => PREY_LENGTH_SHARE[d];
 
-let on = typeof location !== 'undefined' && new URLSearchParams(location.search).has('predation');
-/** Is the default predation Caution on? Off unless the page was opened with ?predation. */
+/** Armored and bottom-dwelling catfish and loaches: a mid-water cichlid (IGNORES_ARMORED_BOTTOM) is not expected to eat them, so the
+ *  default Caution skips these prey. Nathan's rec D3, 12-06: the weak class of the hand-check list (research/chatgpt/HN1-B19-predation-lines-2026-12-06.md),
+ *  including the one implausible line (firemouth + panda cory). A judgment from the lists above, no paper read. */
+export const ARMORED_BOTTOM_PREY: ReadonlySet<string> = new Set([
+  'bronzecory', 'pepperedcory', 'pandacory', 'pygmycory', 'sterbai', 'saltpepper', 'falsejulii', 'pleco', 'clownpleco', 'bristlenose', 'oto', 'hillstream',
+  'yoyoloach', 'clownloach', 'dwarfchainloach', 'kuhli',
+]);
+export const IGNORES_ARMORED_BOTTOM: ReadonlySet<string> = new Set(['firemouth', 'electricblueacara']);
+
+const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('predation') : null;
+let on = q !== 'off' && q !== '0';
+/** Is the default predation Caution on? On unless the page was opened with ?predation=off. */
 export const defaultPredationOn = (): boolean => on;
 /** Tests and the matrix script switch it. */
 export const setDefaultPredation = (v: boolean): void => { on = v; };
