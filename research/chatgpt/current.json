@@ -985,6 +985,14 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T03:09:28Z"
+    },
+    "R317": {
+      "next": "claude",
+      "action": "PE1: B-23 stage 1 (shade plants stay, advisory instead of replacement)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T05:41:23Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
