@@ -98,6 +98,8 @@ export interface SwimPose { x: number; y: number; z: number; yaw: number; pitch:
   thrust?: number; headWhip?: number; headWhipHz?: number;
   /** R244b (behavior, for FN1): fin calm 0..1: 1 = the fins are held still and relaxed (a hovering betta: only the pectoral pulses move), 0 = the normal flutter; eased by the sim to 1 in a hover and back to 0 while swimming and during a fin flick. Absent = 0. */
   finCalm?: number;
+  /** LO1 for AX1 (`?finart=1`, tailSim): pectoral inputs from the presented motion. pecBrake 0..1 (slowing from motion), pecTurn -1..1 (signed yaw rate while slow, + = yaw increasing), pecRev 0..1 (back-paddling). Absent = 0. */
+  pecBrake?: number; pecTurn?: number; pecRev?: number;
   /** R240: body contact with a perch / bed surface: 0..1 (ramps to 1 over ~0.3 s once the belly is down, 0 in flight), the unit world normal of the surface (out of it) and the gap in mm between the belly and the surface (~0 resting). Absent = in flight. */
   /** R262: 1 = resting ON the substrate / a surface (belly contact, not moving, not a swim leg): no hover pectoral scull, fan stays ~0; 0 = moving, hovering or in a swim leg. Absent = 0. */
   rest?: number;
