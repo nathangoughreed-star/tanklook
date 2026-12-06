@@ -42,6 +42,16 @@ describe('breathDrive', () => {
 
   it('on: fish without anatomy are untouched', () => { BREATHE.on = true; mouthDraw({}); expect(K().slice(0, 3)).toEqual([0, 0, 0]); }); // (the no-anatomy path copies Vector4 Z, whose w is 1: unchanged by AX1)
 
+  it('gills-only passes: gated, mouth off, packs finite, gill curve ordered inside the head', () => {
+    for (const k of ['kribensis', 'bronzecory', 'danio'] as const) {
+      const a = MOUTH[k], p = pack(a, false);
+      expect(a.gate).toBe('breathe'); expect(a.mouth).toBe(false); expect(p[44]).toBe(0);
+      expect([...p].every(Number.isFinite)).toBe(true);
+      for (let i = 0; i < 16; i++) { expect(p[12 + i]).toBeLessThan(p[28 + i] + 1e-6); expect(p[12 + i]).toBeGreaterThan(-0.3); expect(p[28 + i]).toBeLessThan(0.5); }
+    }
+    for (const k of ['oscar', 'betta', 'neon']) expect(MOUTH[k].gate).toBeUndefined(); // approved fish keep registering with the flag off
+  });
+
   it('rate: bigger fish slower, warmer water faster, per-fish phase differs', () => {
     const cnt = (tl: number, T: number) => { BREATHE.tempC = T; const ud: Record<string, unknown> = { moTl: tl, brPh: 0 }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 6000; i++) { BREATHE.now = () => i * 0.01; breathChannels(ud, o); if (prev < 0.07 && o[0] >= 0.07) n++; prev = o[0]; } return n; };
     expect(cnt(300, 25)).toBeLessThan(cnt(60, 25)); expect(cnt(100, 30)).toBeGreaterThan(cnt(100, 22));
