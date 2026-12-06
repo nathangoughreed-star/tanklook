@@ -903,11 +903,12 @@
       "blocker": null
     },
     "R306": {
-      "next": "nathan",
-      "action": "TW1 queued (ready/tw1-tankmin-4e3d76-d37aa2b5c); Nathan: approve implementing the width floor per body plan + 0.67x volume Caution?",
-      "state": "nathan-decision",
+      "next": "none",
+      "action": "B-15 reproduction landed (R306); the rule change it fed became R309, approved 12-05 and live at build 4627",
+      "state": "finished",
       "stage": "verifying",
-      "verified": "2026-12-05T20:35:43Z"
+      "verified": "2026-12-06T02:44:09Z",
+      "blocker": null
     },
     "R308": {
       "next": "none",
