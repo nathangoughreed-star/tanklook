@@ -9,14 +9,16 @@ const store = (st?: St): St => { try { return st ?? localStorage; } catch { retu
 /** By itself the sheet shows once: a first visit (nothing autosaved, no unreadable save) that has not seen it. New in the header menu shows it again. */
 export function shouldWelcome(restored: unknown, error?: string, st?: St): boolean {
   if (error) return false;
-  if (restored) return nearEmpty(restored as { tanks?: { fish?: unknown[]; items?: unknown[] }[] });   // EV1 (R222): a saved scene with one fish and no scape is the bare box again: show the doors
+  if (restored) return nearEmpty(restored as Parameters<typeof nearEmpty>[0]);   // EV1 (R222): a saved scene with one fish and no scape is the bare box again: show the doors
   try { return store(st)?.getItem(WELCOME_KEY) !== '1'; } catch { return true; }
 }
-/** EV1: a saved scene that is still the bare box (at most one animal over all its tanks, no rock, wood, cave or plant). */
-export function nearEmpty(scene: { tanks?: { fish?: unknown[]; items?: unknown[] }[] }): boolean {
+/** EV1: a saved scene that is still the bare box (at most one animal over all its tanks, no rock, wood, cave or plant).
+ *  B-26 (2026-12-05): a catalogue tank the visitor deliberately picked counts as work, so a real minimal tank (a 5 gal betta setup) does not bring the doors back on every reload.
+ *  Equipment alone does not count (EV1's case: a heater and one angelfish in the default box is still the bare box). */
+export function nearEmpty(scene: { tanks?: { fish?: unknown[]; items?: unknown[]; product?: unknown }[] }): boolean {
   const t = scene.tanks;
   if (!t?.length) return false;   // not a scene we can read: leave it be
-  return t.reduce((n, k) => n + (k.fish?.length ?? 0), 0) <= 1 && t.every(k => (k.items?.length ?? 0) === 0);
+  return t.reduce((n, k) => n + (k.fish?.length ?? 0), 0) <= 1 && t.every(k => (k.items?.length ?? 0) === 0 && !k.product);
 }
 export function markWelcomed(st?: St): void { try { store(st)?.setItem(WELCOME_KEY, '1'); } catch { /* private mode: it may show again */ } }
 

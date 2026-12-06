@@ -4,6 +4,7 @@
 // the same either way. Care is the tank's growth feed (low-tech / ferts / CO2 + ferts). Absent `fit` = nothing changes.
 import { NEEDS, RESPONSE, isCoralNeed, isLand, minPar, parRange, type CoralNeed, type Dosing, type PlantNeed } from './lightneeds';
 import { brandOf } from '../data/substrateBrands';
+import { traitFit, traitOutcome, traitWhyNot, traitsOf, traitsOn } from './traitFit';
 import type { GrowFeed, Item, TankSetup } from './types';
 
 export type FitLight = 'low' | 'medium' | 'high';
@@ -23,6 +24,7 @@ export interface WhyNot { kind: 'light' | 'care'; text: string }
 const rnd = (n: number) => Math.round(n);
 /** Why this variant does not suit a tank giving `par` at the plants and the owner's care (null = it suits). */
 export function whyNot(variant: string, par: number, care: GrowFeed): WhyNot | null {
+  if (traitsOn()) { const w = traitWhyNot(variant, par, care); if (w !== undefined) return w; } // B-20: a view of the one trait evaluation, behind the switch (default off)
   const n = NEEDS[variant];
   if (!n || isLand(n)) return null;
   const [lo, hi] = parRange(n);
@@ -45,12 +47,18 @@ export function whyNot(variant: string, par: number, care: GrowFeed): WhyNot | n
 export interface Outcome { state: 'thrive' | 'ok' | 'struggle'; severity: number; why: 'dim' | 'bright' | 'care' | null; short: string; text: string }
 const OK: Outcome = { state: 'thrive', severity: 0, why: null, short: '', text: '' };
 const TOO_BRIGHT = 1.4; // a plant takes this much over its range before it counts as struggling (algae, bleaching)
+/** B-23 stage 1 (R317): a shade plant (low-light band: anubias, Java fern, crypts, moss; Flowgrow rates anubias "low to high" light) that is only too BRIGHT lives fine. It is a
+ *  recommendation ('ok', why 'bright'), not a struggle, so the finish keeps it and no Caution fires. A plant whose sources give a hard bright limit (marimo browns above
+ *  50 PAR, RESPONSE.harm.brightPar) still struggles. The borderline light state (B-23 stage 2) is held with LM2. */
+const shadeBright = (variant: string, n: NonNullable<(typeof NEEDS)[string]>): boolean => !isCoralNeed(n) && (n as PlantNeed).band === 'low' && RESPONSE[variant]?.harm?.brightPar === undefined;
 export function outcomeOf(variant: string, par: number, care: GrowFeed): Outcome {
+  if (traitsOn()) { const o = traitOutcome(variant, par, care); if (o) return o; } // B-20: a view of the one trait evaluation, behind the switch (default off)
   const n = NEEDS[variant];
   if (!n || isLand(n)) return OK;
   const [lo, hi] = parRange(n), min = minPar(variant);
   const range = `${rnd(lo)}${hi < 300 ? `-${rnd(hi)}` : '+'} PAR`;
   if (par < min) return { state: 'struggle', severity: Math.min(1, Math.max(0.35, (min - par) / Math.max(min, 1) * 1.5)), why: 'dim', short: 'too dim', text: `This will struggle at ${rnd(par)} PAR: it needs at least ${rnd(min)}, and thrives at ${range}.` };
+  if (par > hi * TOO_BRIGHT && shadeBright(variant, n)) return { state: 'ok', severity: 0, why: 'bright', short: 'bright for it', text: `Bright for it at ${rnd(par)} PAR: a shade plant that thrives at ${range}. It lives fine here but may collect algae; floating plants or a dimmer light help.` };
   if (par > hi * TOO_BRIGHT) return { state: 'struggle', severity: 0, why: 'bright', short: 'too bright', text: `This will struggle at ${rnd(par)} PAR: too bright, it thrives at ${range}.` };
   if (isCoralNeed(n)) {
     const d = (n as CoralNeed).dosing;
@@ -120,6 +128,7 @@ export interface FitInputs {
 export interface FitResult { state: FitState; reasons: string[]; /** what would bring it back to thriving */ fixes: string[] }
 
 export function plantFit(variant: string, i: FitInputs): FitResult {
+  if (traitsOn() && traitsOf(variant)) return traitFit(variant, i); // B-20: the one trait evaluation, behind the switch (default off)
   const r = RESPONSE[variant];
   const res = (state: FitState, reasons: string[], fixes: string[] = []): FitResult => ({ state, reasons, fixes });
   if (!r) return res('thrives', []);

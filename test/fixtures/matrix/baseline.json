@@ -811,8 +811,9 @@
     ],
     "finishLush": [
      "artificial:plasticstem x5",
-     "artificial:plasticsword x10",
-     "plant:fern x1",
+     "artificial:plasticsword x3",
+     "plant:anubias x3",
+     "plant:fern x5",
      "plant:grass x16",
      "plant:stem x3",
      "plant:sword x2",
@@ -970,8 +971,9 @@
      "1 of 2 of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticsword x6",
+     "plant:anubias x2",
      "plant:carpet x6",
+     "plant:fern x4",
      "plant:grass x20",
      "plant:stem x51",
      "plant:stemred x40",
@@ -1029,8 +1031,9 @@
      "1 of 2 of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticsword x6",
+     "plant:anubias x2",
      "plant:carpet x6",
+     "plant:fern x4",
      "plant:grass x20",
      "plant:stem x51",
      "plant:stemred x40",
@@ -1088,8 +1091,9 @@
      "1 of 2 of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticsword x6",
+     "plant:anubias x2",
      "plant:carpet x6",
+     "plant:fern x4",
      "plant:grass x20",
      "plant:stem x51",
      "plant:stemred x40",
@@ -1146,8 +1150,10 @@
     ],
     "finishLush": [
      "artificial:plasticstem x6",
-     "artificial:plasticsword x5",
+     "artificial:plasticsword x1",
+     "plant:anubias x2",
      "plant:carpet x3",
+     "plant:fern x2",
      "plant:stem x38",
      "plant:stemred x17",
      "plant:sword x4",
@@ -1291,7 +1297,8 @@
      "Comet goldfish likes this much flow"
     ],
     "finishLush": [
-     "artificial:plasticsword x14",
+     "plant:anubias x5",
+     "plant:fern x9",
      "stone:river x8"
     ]
    },
@@ -1385,7 +1392,8 @@
      "Silver dollar likes this much flow"
     ],
     "finishLush": [
-     "artificial:plasticsword x19",
+     "plant:anubias x8",
+     "plant:fern x11",
      "stone:river x14",
      "wood:spider x2"
     ]
@@ -1495,7 +1503,8 @@
      "Oscar likes this much flow"
     ],
     "finishLush": [
-     "artificial:plasticsword x8",
+     "plant:anubias x3",
+     "plant:fern x5",
      "stone:river x7"
     ]
    },
@@ -1544,7 +1553,8 @@
      "Oscar likes this much flow"
     ],
     "finishLush": [
-     "artificial:plasticsword x24",
+     "plant:anubias x8",
+     "plant:fern x16",
      "stone:river x14",
      "wood:spider x2"
     ]
@@ -1688,8 +1698,9 @@
      "All of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticsword x8",
      "cave:arch x2",
+     "plant:anubias x2",
+     "plant:fern x6",
      "stone:dragon x11"
     ]
    },
@@ -1736,7 +1747,7 @@
     ],
     "finishLush": [
      "artificial:silkstem x20",
-     "artificial:silksword x4",
+     "plant:anubias x4",
      "plant:carpet x19",
      "plant:grass x8",
      "stone:river x8",
@@ -1947,8 +1958,8 @@
      "All of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticsword x3",
-     "plant:anubias x1",
+     "plant:anubias x3",
+     "plant:fern x1",
      "plant:grass x11",
      "plant:hairgrass x6",
      "stone:river x4",
@@ -2110,7 +2121,7 @@
     ]
    },
    "verdict": {
-    "pill": "Caution",
+    "pill": "Compatible",
     "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
     "bars": [
      "water ok 2%",
@@ -2121,9 +2132,7 @@
     "cats": {
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
-     "Environment: Caution": [
-      "Cryptocoryne: too bright"
-     ],
+     "Environment: Compatible": [],
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
     },
