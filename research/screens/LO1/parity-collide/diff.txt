@@ -1,0 +1,8 @@
+planted AA_branch 7387 25 19
+planted AA_base 3114 13 19
+planted AB_1 3762 7 17
+planted AB_2 2628 5 15
+blackwater AA_branch 4286 7 19
+blackwater AA_base 4463 6 19
+blackwater AB_1 723 0 6
+blackwater AB_2 4035 4 10
