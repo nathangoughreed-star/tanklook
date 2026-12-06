@@ -995,12 +995,14 @@
       "verified": "2026-12-06T05:41:23Z"
     },
     "R318": {
-      "next": "claude",
+      "next": "nathan",
       "action": "PE1: B-20 migration after R317, comparisons before retiring old tables",
-      "state": "dependency",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": "R317 first",
-      "verified": "2026-12-06T05:42:44Z"
+      "verified": "2026-12-06T07:29:47Z",
+      "question": "Read the plant trait table before/after (research/plants/b20-before-after.md) and decide: (1) carpet item Monte Carlo (sourced) or HC Cuba (today's values)? (2) may the table's PAR numbers ship as labelled estimates? (3) switch live plant verdicts to the table by default?",
+      "recommendation": "Keep ?traits default OFF until answered; 39 of 216 live verdicts change (root tabs no longer hide crypt/sword/vallisneria at low-tech, algae a note not a hide, redroot floaters need liquid ferts, stems fit at 25 PAR); then migrate consumers one at a time."
     },
     "R319": {
       "next": "claude",
@@ -1036,19 +1038,27 @@
     },
     "R323": {
       "next": "claude",
-      "action": "FM1: B-25 then B-14 after R316",
-      "state": "dependency",
+      "action": "B-25 (ready/...8c7046829) and B-14 (ready/...bcf11279e) queued with screenshots; B-24/27/26 entry ready/...0d771365e on the train; live check next",
+      "state": "executing",
       "stage": "implementing",
       "blocker": "R316 lands first",
-      "verified": "2026-12-06T06:53:09Z"
+      "verified": "2026-12-06T07:06:50Z"
     },
     "R324": {
       "next": "claude",
-      "action": "GN1 lane: start on Nathan's next turn (app refuses starts on relay turns)",
-      "state": "capacity",
+      "action": "B-30 queued (fm1-r324-db6d056f3), B-31 queued (fm1-r324-8687fcaee); B-32 replay running (about 1 h), writeup next",
+      "state": "executing",
       "stage": "implementing",
-      "blocker": "lane start needs a Nathan-triggered turn",
-      "verified": "2026-12-06T06:54:27Z"
+      "blocker": null,
+      "verified": "2026-12-06T07:44:49Z"
+    },
+    "R325": {
+      "next": "claude",
+      "action": "PO1: B-33 cadence benchmark (measure only; decides Tier 5 L6-R1 one clock)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T07:09:16Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"

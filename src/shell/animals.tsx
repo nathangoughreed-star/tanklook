@@ -26,6 +26,7 @@ import { useFishSwimming } from './view';
 import { dragOut } from './drag';
 import { emptyScene } from '../scene/defaults';
 import { applyKind } from '../scene/pickerKind';
+import { kindInScope } from '../scope';
 import { totalOf, type Pk } from '../ui/stockPlanLogic';
 import { addPick, bumpPick, removePick } from './logic/discoverLite';
 
@@ -145,7 +146,7 @@ export function AnimalsSection({ store, getViewer, pending }: { store: Store; ge
               </div>); })}
           </div>
         ) : <div class="hint">Nothing yet. Pick the animals you want below; you can tell them by their pictures.</div>}
-        <div class="chips" role="group" aria-label="Kind of animal">{KINDS.map(([k, l]) => <button type="button" class={`chip${kind === k ? ' on' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>)}</div>
+        <div class="chips" role="group" aria-label="Kind of animal">{KINDS.filter(([k]) => kindInScope(k)).map(([k, l]) => <button type="button" class={`chip${kind === k ? ' on' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>)}</div>
       </>) : (<>
       <div class="cap">Your animals {sv.total ? <span class="n">{sv.total}</span> : null}</div>
         {sv.rows.length ? (
