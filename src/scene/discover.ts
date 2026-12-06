@@ -15,6 +15,9 @@ import { ensureUids } from './uid';
 import { layerOf, DEFAULT_DENS } from './items';
 import { regenerate, shuffleHard } from './starter';
 import { adaptToTank, handOff } from './reeval';
+import { catalogueSizes } from './tankfit';
+import { tankFromModel } from '../data/tanks';
+import { volume } from './physics';
 import { applySwap, type Swap } from '../demand/swaps';
 import { gateReason } from './experienceGate';
 import { equipPlan, noNewEquipment, type BuyLine } from './equipPlan';
@@ -142,25 +145,32 @@ function narrow(orig: TankSetup, c: TankSetup, f: Focus): TankSetup {
 }
 
 // ---------------------------------------------------------------------------------------------------------------- producers
-interface Producer { id: string; family: string; needs: Tab[]; run(w: TankSetup, k: number, seed: number): boolean | void }
+export interface Producer { id: string; family: string; needs: Tab[]; run(w: TankSetup, k: number, seed: number): boolean | void }
 const nextFishId = (w: TankSetup) => Math.max(0, ...w.fish.map(f => f.id)) + 1;
+/** B-31 (R324): the catalogue tank (generic rectangular sizes; terrariums for a dry scene) nearest `factor` times the water the tank holds now, other than the one it is. Undefined when the catalogue has nothing else. */
+function catalogueTankNear(w: TankSetup, factor: number) {
+  const cur = volume(w.tank).litres, want = cur * factor, own = w.product?.model;
+  return catalogueSizes(!w.water.on).filter(c => c.m.id !== own && Math.abs(c.litres - cur) > cur * 0.02).sort((a, b) => Math.abs(a.litres - want) - Math.abs(b.litres - want))[0]?.m;
+}
 const stops = (w: TankSetup) => ({ ...(w.layout.dens ?? DEFAULT_DENS) });
 const clampStop = (n: number) => Math.max(0, Math.min(4, Math.round(n)));
-const PRODUCERS: Producer[] = [
+export const PRODUCERS: Producer[] = [
   { id: 'plants', family: 'regenerate', needs: ['plants'], run(w, k, seed) { const d = stops(w); d.plant = clampStop(d.plant + [0, 1, -1, 2][k % 4]); w.layout.dens = d; w.layout.plantSeed = seed; regenerate(w, 'plant', nextFishId(w)); } },
   { id: 'hardscape', family: 'regenerate', needs: ['hardscape'], run(w, k, seed) { const d = stops(w); d.hard = clampStop(d.hard + [0, 1, -1, 2][k % 4]); w.layout.dens = d; shuffleHard(w, seed); } },
   { id: 'animals', family: 'regenerate', needs: ['animals'], run(w, k, seed) { const d = stops(w); d.animal = clampStop([2, 3, 4, 1][k % 4]); w.layout.dens = d; w.layout.animalSeed = seed; regenerate(w, 'animal', nextFishId(w)); } },
   { id: 'look', family: 'regenerate', needs: ['hardscape', 'plants'], run(w, _k, seed) { shuffleHard(w, seed); w.layout.plantSeed = seed + 17; regenerate(w, 'plant', nextFishId(w)); } },
-  { id: 'tank', family: 'adapt', needs: ['tank'], run(w, k) { const f = [1.25, 0.8, 1.5, 1.1][k % 4]; adaptToTank(w, { ...w.tank, L: Math.round(w.tank.L * f), ...(w.tank.shape && w.tank.shape !== 'rect' ? {} : {}) }, { thin: false }); } },
+  { id: 'tank', family: 'adapt', needs: ['tank'], run(w, k) { const m = catalogueTankNear(w, [1.25, 0.8, 1.5, 1.1][k % 4]); if (!m) return false; adaptToTank(w, tankFromModel(m), { thin: false }); w.product = { model: m.id }; } },   // B-31: a catalogue size, and the scene stands on that model (the estimate reads the product), never an invented length
 ];
 
 // ---------------------------------------------------------------------------------------------------------------- scoring + diversity
 const sizeOf = (d: ReturnType<typeof deltaBetween>) => (d.items?.add?.length ?? 0) + (d.items?.remove?.length ?? 0) + (d.items?.change?.length ?? 0) + (d.fish?.add?.length ?? 0) + (d.fish?.remove?.length ?? 0) + (d.fish?.change?.length ?? 0) + Object.keys(d.set ?? {}).length;
-const axesOf = (t: TankSetup): DiscoveryProposal['axes'] => {
+/** B-31: the light and the equipment compared by what they ARE (type, model, the rows chosen), not by the length of their JSON. */
+const techKey = (t: TankSetup): string => [t.light?.type ?? '', t.light?.product ?? '', t.light?.tech ?? '', ...Object.entries(t.tech?.rows ?? {}).map(([r, v]) => `${r}:${v}`).sort()].join('|');
+export const axesOf = (t: TankSetup): DiscoveryProposal['axes'] => {
   const litres = t.tank.L * t.tank.D * t.tank.H / 1e6, n = t.fish.length;
-  return { style: t.layout.id, sizeClass: litres < 40 ? 'nano' : litres < 120 ? 'small' : litres < 300 ? 'medium' : 'large', stocking: n === 0 ? 'none' : n < 6 ? 'light' : n < 15 ? 'moderate' : 'busy', tech: JSON.stringify([t.light, t.tech ?? null]).length.toString(36) + (t.tech ? 't' : '') };
+  return { style: t.layout.id, sizeClass: litres < 40 ? 'nano' : litres < 120 ? 'small' : litres < 300 ? 'medium' : 'large', stocking: n === 0 ? 'none' : n < 6 ? 'light' : n < 15 ? 'moderate' : 'busy', tech: techKey(t) };
 };
-const distance = (a: DiscoveryProposal, b: DiscoveryProposal) => (Object.keys(a.axes) as (keyof DiscoveryProposal['axes'])[]).filter(k => a.axes[k] !== b.axes[k]).length + +(a.source !== b.source);
+export const distance = (a: DiscoveryProposal, b: DiscoveryProposal) => (Object.keys(a.axes) as (keyof DiscoveryProposal['axes'])[]).filter(k => a.axes[k] !== b.axes[k]).length;   // B-31: every source string was unique, which made the distance at least 1 and the 'nothing different left' stop unreachable
 const score = (v: Verdict) => v.targets.length * 10 + v.advisories.length;
 const idsOf = (v: Verdict) => new Set([...v.gates, ...v.hard, ...v.advisories.filter(isNeedsIssue)].map(i => i.id));
 
@@ -235,7 +245,7 @@ export function propose(project: Store | TankSetup, brief: Brief, request: Disco
 
   // rank: verdict first, then (narrow objectives) the smallest delta; pick n that differ (diversity), explore / solve prefer spread
   const narrowObj = request.objective === 'refine' || request.objective === 'complete';
-  accepted.sort((a, b) => score(a.verdict) - score(b.verdict) || (narrowObj ? a.size - b.size : 0) || a.size - b.size);
+  accepted.sort((a, b) => score(a.verdict) - score(b.verdict) || (narrowObj ? a.size - b.size : b.size - a.size));   // B-31: explore / solve prefer spread: among equals the LARGER change leads (it was the smallest, against the comment)
   const chosen: DiscoveryProposal[] = [];
   while (chosen.length < n && accepted.length) {
     let bi = 0, bd = -1;
