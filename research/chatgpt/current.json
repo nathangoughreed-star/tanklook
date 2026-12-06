@@ -802,11 +802,11 @@
     "R296": {
       "stage": "live",
       "next": "nathan",
-      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199, R299, R8, R85, R134, R135, R211, R215, R216 (report only what looks wrong), R303 (save bar/dot honest when storage is full; two tabs never overwrite each other), R304 (Keep/Discard on Save/Share with a growth preview open), R294/R295 (gear WeakRef)",
+      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199, R299, R8, R85, R134, R135, R211, R215, R216 (report only what looks wrong), R303 (save bar/dot honest when storage is full; two tabs never overwrite each other), R304 (Keep/Discard on Save/Share with a growth preview open), R294/R295 (gear WeakRef), R309 (bamboo shark says 200 gal and no stock tank fits; arowana fits no stock tank), R310/R311 (axolotl now warns \"too aggressive\"; a \"would eat it\" line ends \"size cut-off is our estimate\")",
       "state": "nathan-decision",
       "decision": "optional",
       "blocker": null,
-      "verified": "2026-12-05T23:31:22Z",
+      "verified": "2026-12-06T02:34:52Z",
       "evidence": [
         "all six merged and in live build f2035c71 or later (see each row)",
         "R299 folded in 12-04 (ready/ai1-assistant-b0d72971)"
