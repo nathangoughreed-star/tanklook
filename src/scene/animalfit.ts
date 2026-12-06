@@ -5,6 +5,7 @@
 import { CARE, EXPERTISE_NAME, SHRIMP, preyKnowledge, type Expertise } from '../data/care';
 import type { Species } from '../data/species';
 import { shareOf } from '../data/growth';
+import { PREDATOR_DIET, defaultPredationOn, preyLengthShare } from '../data/predationDefault';
 import { fmtC, fmtT, operatingCheck, sharedRange, type TempEvidence } from './temprange';
 
 /** A species' smallest tank is allowed 10 % slack (a 5 gal, 19 L, takes a 20 L species); shared by the animal gate, the tank-fit engine and the hard truths. */
@@ -38,6 +39,16 @@ export function preyRisk(pred: Species, prey: Species, predTl?: number, preyTl?:
   // S228: a young predator's mouth is its length share of the adult's (a 2 in oscar takes no neon); a young prey animal is its own length
   const k = shareOf(predTl, pred.tl), tl = preyTl !== undefined && shareOf(preyTl, prey.tl) < 1 ? preyTl : prey.tl;
   return p.mm * k >= tl ? 'eats' : p.young && p.young * k >= tl ? 'young' : null;
+}
+
+/** B-19 (R321): behind the ?predation flag, a fish with no `prey` rule but a researched diet class (data/predationDefault.ts) may eat a
+ *  fish or shrimp up to its class's share of its own length. A Caution only; null when the flag is off, the predator has a rule or a
+ *  checked mark, the prey is not a fish or shrimp-like invert, or it is too big. Sizes follow preyRisk (young predators and prey). */
+export function defaultPreyRisk(pred: Species, prey: Species, predTl?: number, preyTl?: number): { diet: 'piscivore' | 'carnivore' } | null {
+  const diet = defaultPredationOn() && preyKnowledge(pred.id) === 'unknown' ? PREDATOR_DIET[pred.id] : undefined;
+  if (!diet || pred.id === prey.id || !(prey.cat.endsWith('-fish') || (prey.cat.endsWith('-invert') && prey.kind !== 'snail' && prey.kind !== 'sessile'))) return null;
+  const tl = preyTl !== undefined && shareOf(preyTl, prey.tl) < 1 ? preyTl : prey.tl;
+  return preyLengthShare(diet) * pred.tl * shareOf(predTl, pred.tl) >= tl ? { diet } : null;
 }
 
 /** B-11 (R313, 2026-12-05): predation silence is not a pass. Each predator-to-prey direction is judged on its own: `a` as the predator
@@ -82,6 +93,9 @@ export function whysAnimal(sp: Species, litres: number, expertise: Expertise, pr
     if (eaten === 'eats') bad('it would eat this one');
     if (eats === 'young') bad('may eat its small ones: only consider large adults; smaller ones remain at risk', true);
     if (eaten === 'young') bad('it may eat small ones of this: only consider large adults; smaller ones remain at risk', true);
+    // B-19 (flag off by default): no `prey` rule, so the diet class and the mouth size decide; a Caution, never a block
+    if (!eats && defaultPreyRisk(sp, o, at(sp), at(o))) bad('may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)', true);
+    if (!eaten && defaultPreyRisk(o, sp, at(o), at(sp))) bad('it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)', true);
     if (sp.habitat !== 'land' && o.habitat !== 'land') {
       if (c.temper >= 1 && oc.slow || c.nip && oc.slow) bad('would harass its long fins');
       if (oc.temper >= 1 && c.slow || oc.nip && c.slow) bad("it would harass this one's long fins");

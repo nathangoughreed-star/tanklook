@@ -1044,6 +1044,14 @@
    "kind": "primary",
    "note": "ABSTRACT only, read through the Europe PMC record of PMID 15667845 (doi 10.1016/j.chemosphere.2004.10.044); the full text is not open access and was not read (lane HN1, B-22)"
   },
+  "mihalitsis-bellwood-2017": {
+   "title": "Mihalitsis M, Bellwood DR (2017) A morphological and functional basis for maximum prey size in piscivorous fishes. PLoS ONE 12(9):e0184679",
+   "by": "Mihalitsis, Bellwood",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5590994/fullTextXML",
+   "accessed": "2026-12-06",
+   "kind": "primary",
+   "note": "FULL TEXT read through Europe PMC (PMC5590994, open access): maximum prey length 0.56 and 0.41 of predator standard length for two reef predators in aquarium trials; maximum prey depth 27% and 20% (lane HN1, B-19)"
+  },
   "oldfield-murphy-2024": {
    "title": "Oldfield RG, Murphy EK (2024) Life in a fishbowl: space and environmental enrichment affect behaviour of Betta splendens. Animal Welfare 33:e1",
    "by": "Oldfield, Murphy",
