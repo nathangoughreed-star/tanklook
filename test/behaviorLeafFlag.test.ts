@@ -29,4 +29,4 @@ describe('leaf drape flag (R326)', () => {
     expect(leafOn()).toBe(false);
   });
 });
-const GOLDEN = 4249369095; // recorded on origin/main (b4cd0d7e4 + merge), flag off
+const GOLDEN = 47048516; // re-recorded by LO1 (R327) after the cory step guard + collide budget in tailSim.ts (a no-flag bug fix that changes the cory walk); was 4249369095 on b4cd0d7e4, which this build reproduces with lo1Tune.stepGuard=false, collideBLs=0

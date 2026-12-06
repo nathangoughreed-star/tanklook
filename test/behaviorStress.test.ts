@@ -35,4 +35,4 @@ describe('stocking verdict in behavior (R326 L4-R7)', () => {
     finally { setStressOn(null); setStressLevel(null); }
   });
 });
-const GOLDEN = 4249369095; // same golden as behaviorLeafFlag.test.ts (flag off, recorded on main)
+const GOLDEN = 47048516; // same golden as behaviorLeafFlag.test.ts (flag off); re-recorded by LO1 (R327) after the cory step guard in tailSim.ts, was 4249369095

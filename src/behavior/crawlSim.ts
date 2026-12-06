@@ -11,13 +11,14 @@ import type { AffordanceMap, Place } from './affordance';
 import type { V3 } from './shapes';
 import { BH_SPECIES, type BhSpecies } from './species';
 import { Colony, Mind, pickIndex, type Behavior, type ColonyEntry } from './mind';
+import { leafOn } from './params';
 import type { Directive } from './displays';
 import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips';
 import { playClip, type Clip, type ClipBody } from './clip';
 import { CRAWL_CLIPS } from './crawlClips';
 
 export interface CrawlPose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; /** mouth working 0..1 (shader uBreath) */ breath: number; /** S5: dorsal fin flare 0..1 (shader uFlare), played by the display clip */ flare: number; /** S5 display flag (SwimPose.disp): 3 = fins spread, cheek spines out */ disp: number /** S2 clips: nerite retraction / Amano abdomen curl 0..1, and the lift off the surface already in the position */; retract: number; curl: number; /** R254: crawlers never swim hard: 0; dorsalFold stays absent (no override) */ thrust?: number; dorsalFold?: number; /** R262: 1 = on its surface (resting or grazing, belly down, no encounter script), 0 = walking or swimming */ rest?: number }
-export interface CrawlSim { step(dt: number): void; pose(id: number): CrawlPose | null; reset(ids?: number[]): void; act(id: number): string; /** R240: mm between the snout and the surface it grazes (~0 = touching) */ mouthGap?(id: number): number; mouthPitch?(id: number): number; mouthShift?(id: number): number; /** dev: switch the R240 mouth pitch off to compare */ setMouthFix?(on: boolean): void; startle(x: number, y: number, z: number, r?: number): void; mind(id: number): Mind | null }
+export interface CrawlSim { /** LO1 (?bhleaf): the leaf patch (place id) whose disc is the surface the fish's contact point is on now and the distance (mm) of that point to the leaf plane, else null. */ leafOf?(id: number): { id: number; gap: number } | null; step(dt: number): void; pose(id: number): CrawlPose | null; reset(ids?: number[]): void; act(id: number): string; /** R240: mm between the snout and the surface it grazes (~0 = touching) */ mouthGap?(id: number): number; mouthPitch?(id: number): number; mouthShift?(id: number): number; /** dev: switch the R240 mouth pitch off to compare */ setMouthFix?(on: boolean): void; startle(x: number, y: number, z: number, r?: number): void; mind(id: number): Mind | null }
 
 function mulberry(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -48,9 +49,13 @@ interface Agent {
 
 export function makeCrawlerSim(specs: (ClingSpec & { kind?: string })[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): CrawlSim {
   const env = map.env, poses: CrawlPose[] = [], agents: Agent[] = [], byId = new Map<number, number>(), g: V3 = [0, 0, 0], waterTop = env.waterTop;
-const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, fish); }, clm = (p: Place, fish: number) => { if (p.owner !== fish) map.claim(p, fish); }; // an owned home is never released (held for good) nor counted as a user
+/** LO1 for BV1 (?bhleaf): the flat leaf patches (perch places, normal up-ish) a small crawler may stand on; empty with the flag off. A patch's disc radius is about 15 mm (BV1 min 700 mm2) unless the place carries `r`. */
+  const LEAF_R = 15, leaves = leafOn() ? map.places.filter(q => q.tag === 'perch' && q.n[1] >= 0.7) : [];
+  const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, fish); }, clm = (p: Place, fish: number) => { if (p.owner !== fish) map.claim(p, fish); }; // an owned home is never released (held for good) nor counted as a user
   /** Distance to the nearest surface it can stand on (glass, floor, rock, wood, cave shell), its normal into the water, and whether that is the water line. */
+  let leafWin = -1;
   const sd = (p: V3, out: V3): number => {
+    leafWin = -1;
     // R240: exact planes for the glass (the swim field's clearance never reads below ~6 mm at a pane, so a snout touching glass read 6 mm off); floor and water line from the field, rock / wood / cave from the hit shapes
     const c = env.clearance(p[0], p[1], p[2], g, 80), h = map.hardDist(p[0], p[1], p[2]);
     const gl = Math.hypot(g[0], g[1], g[2]); let d = c, nx = g[0], ny = g[1], nz = g[2]; if (gl > 1e-6) { nx /= gl; ny /= gl; nz /= gl; } if (gl < 0.05) { d = 1e9; nx = 0; ny = 1; nz = 0; } // (the field's gradient is zero beyond its 80 mm reach and not a unit vector near edges: a zero surface normal sent a pleco to 'rest' on nothing, normal (0,0,0), pitched 75 degrees in open water) // (the field's gradient is not a unit vector near its edges and in corners: an unnormalised surface normal skewed the body axes and the drawn pose)
@@ -62,9 +67,17 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     }
     const dl = p[0], dr = env.max[0] - p[0], df = -p[2], db = p[2] - env.min[2];
     if (dl < d) { d = dl; nx = 1; ny = 0; nz = 0; } if (dr < d) { d = dr; nx = -1; ny = 0; nz = 0; } if (df < d) { d = df; nx = 0; ny = 0; nz = -1; } if (db < d) { d = db; nx = 0; ny = 0; nz = 1; }
+    if (leaves.length) { // LO1 for BV1 (?bhleaf): a leaf is not a hard piece, so each flat leaf patch (an affordance 'perch' place) is a finite disc of surface: the plane distance when the foot point lies over the disc (+8 mm), its own normal. Only discs within 80 mm are tested.
+      for (const lf of leaves) {
+        const rx = p[0] - lf.p[0], ry = p[1] - lf.p[1], rz = p[2] - lf.p[2];
+        if (rx * rx + ry * ry + rz * rz > (LEAF_R + 80) * (LEAF_R + 80)) continue;
+        const pd = rx * lf.n[0] + ry * lf.n[1] + rz * lf.n[2], fx = rx - lf.n[0] * pd, fy = ry - lf.n[1] * pd, fz = rz - lf.n[2] * pd;
+        if (pd > -3 && fx * fx + fy * fy + fz * fz < (LEAF_R + 8) * (LEAF_R + 8) && pd < d) { d = pd; nx = lf.n[0]; ny = lf.n[1]; nz = lf.n[2]; leafWin = lf.id; }
+      }
+    }
     if (h < d) {
       const n = map.hardNormal(p[0], p[1], p[2]), nl = Math.hypot(n[0], n[1], n[2]); // (zero beyond its reach: a piece that far has no normal to lie on, so it is not a surface here)
-      if (nl > 0.3) { out[0] = n[0] / nl; out[1] = n[1] / nl; out[2] = n[2] / nl; return h; }
+      if (nl > 0.3) { out[0] = n[0] / nl; out[1] = n[1] / nl; out[2] = n[2] / nl; leafWin = -1; return h; }
     }
     out[0] = nx; out[1] = ny; out[2] = nz; return d;
   };
@@ -104,9 +117,10 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     const near = <T extends { p: V3 }>(list: T[]): T => list[pickIndex(list.map(q => 1 / (1 + here(q) / 300)), a.rnd)];
     // what to graze: wood and rock a little more than glass, then the nearest patch of that kind (glass has far more patches, so a plain pick would live on the pane)
     const grazeGoal = (rest: [number, number] | null, act: Behavior): Goal => {
-      const kinds = (['wood', 'rock', 'glass'] as const).map(k => ({ k, list: grazes.filter(f => f.surf === k), w: k === 'wood' ? 3 : k === 'rock' ? 2.5 : 1.5 })).filter(q => q.list.length);
+      const kinds: { k: string; list: { p: V3; n: V3; id?: number }[]; w: number }[] = (['wood', 'rock', 'glass'] as const).map(k => ({ k, list: grazes.filter(f => f.surf === k) as { p: V3; n: V3; id?: number }[], w: k === 'wood' ? 3 : k === 'rock' ? 2.5 : 1.5 })).filter(q => q.list.length);
+      if (leaves.length && a.len <= 60) { const ll = leaves.filter(q => inRange(a, q.p) && dist3(q.p, a.p) > a.len * 0.6); if (ll.length) kinds.push({ k: 'leaf', list: ll, w: 8 }); } // LO1 for BV1 (?bhleaf): leaf patches as graze spots for the small grazers (no food patch: food -1)
       let x = a.rnd() * kinds.reduce((s2, q) => s2 + q.w, 0), pick = kinds[kinds.length - 1]; for (const q of kinds) { if ((x -= q.w) <= 0) { pick = q; break; } }
-      const f = near(pick.list); return { p: f.p, n: f.n, kind: 'graze', place: null, food: f.id, act, rest };
+      const f = near(pick.list); return { p: f.p, n: f.n, kind: 'graze', place: null, food: pick.k === 'leaf' ? -1 : (f.id ?? -1), act, rest };
     };
     if ((b === 'forage' || b === 'explore') && grazes.length) return b === 'forage' ? grazeGoal(mm.forage.time, 'forage') : grazeGoal([3, 8], 'explore');
     if ((b === 'home' || b === 'hide') && (a.home || caves.length)) { const q = a.home && (b === 'home' || a.rnd() < 0.7) ? a.home : near(caves); clm(q, a.spec.id); return ceilingOf(q, b, b === 'hide' ? mm.escape.freeze : null); }
@@ -351,6 +365,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     mouthPitch: (id: number) => { const i = byId.get(id); return i == null ? 0 : agents[i].mp; },
     mouthShift: (id: number) => { const i = byId.get(id); return i == null ? 0 : Math.hypot(...agents[i].mv); },
     setMouthFix(on: boolean) { fixOn = on; },
+    leafOf: id => { const i = byId.get(id); if (i == null || !leaves.length) return null; const gap = sd(agents[i].p, tmp); return leafWin >= 0 ? { id: leafWin, gap } : null; },
     act: id => { const i = byId.get(id); return i == null ? '' : agents[i].mode === 'rest' || agents[i].mode === 'graze' ? `${agents[i].mode}:${agents[i].goal.act}` : agents[i].mode; },
     reset(ids) {
       for (const [id, i] of byId) {
