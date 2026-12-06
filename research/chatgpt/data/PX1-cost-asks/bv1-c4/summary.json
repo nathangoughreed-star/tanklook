@@ -1,0 +1,104 @@
+{
+ "when": "2026-12-06T14:33:05.763Z",
+ "view": "research/perf/px1/scenes/planted-c4.json",
+ "pairs": 250,
+ "rounds": 4,
+ "size": [
+  1050,
+  850,
+  1
+ ],
+ "cores": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "load": 22,
+ "seed": 12345,
+ "exprA": "v.swim=true; v.swimAuto=false; v.sway=true; history.replaceState(null,'','?bhsp=none')",
+ "exprB": "v.swim=true; v.swimAuto=false; v.sway=true; history.replaceState(null,'','?bhsp=pandacory')",
+ "conditions": {
+  "idle-pinned": {
+   "runs": 4,
+   "cpuMedian": {
+    "runs": 8,
+    "values": [
+     18.7,
+     20.9,
+     21.1,
+     21.2,
+     65.9,
+     77,
+     80.6,
+     83.5
+    ],
+    "median": 65.9,
+    "plusMinusPct": 49.2
+   },
+   "cpuP95": {
+    "runs": 8,
+    "values": [
+     24.4,
+     25.2,
+     26.7,
+     29.2,
+     78.9,
+     87.7,
+     91.6,
+     95.4
+    ],
+    "median": 78.9,
+    "plusMinusPct": 45
+   },
+   "gpuMedian": {
+    "runs": 8,
+    "values": [
+     35.551,
+     35.83,
+     65.965,
+     66.225,
+     86.943,
+     87.101,
+     95.069,
+     95.635
+    ],
+    "median": 86.943,
+    "plusMinusPct": 34.6
+   },
+   "gpuP95": {
+    "runs": 8,
+    "values": [
+     61.334,
+     61.581,
+     95.665,
+     95.902,
+     106.239,
+     106.472,
+     129.198,
+     130.53
+    ],
+    "median": 106.239,
+    "plusMinusPct": 32.6
+   },
+   "pairedCpuRatioPerRun": [
+    0.258,
+    0.256,
+    0.27,
+    0.274
+   ],
+   "pairedGpuRatioPerRun": [
+    0.999,
+    0.998,
+    1.001,
+    1.002
+   ],
+   "busyBeforePct": [
+    37,
+    18,
+    38,
+    42
+   ]
+  }
+ }
+}

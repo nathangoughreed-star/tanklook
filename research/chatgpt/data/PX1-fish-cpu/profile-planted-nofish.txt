@@ -1,0 +1,38 @@
+total sampled 6840 ms over 150 draws = 45.6 ms/draw (incl. idle); top self time per draw:
+--- callers
+   3.13 ms upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953 < renderScene:15879
+   1.17 ms getParameters:11151 < getProgram:15980 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953
+   0.25 ms getProgram:15980 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953 < renderScene:15879
+   0.08 ms flatten:9941 < setValueV4fArray:10269 < upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964
+   0.04 ms toArray:2708 < WebGLClipping.setState:8652 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953
+   0.03 ms flatten:9941 < setValueV3fArray:10265 < upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964
+   0.01 ms toArray:1780 < flatten:9941 < setValueV4fArray:10269 < upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052
+   0.00 ms getProgram:15980 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953 < renderScene:15879 < WebGLRenderer.render:15761
+   3.45 ms (program) :0
+   3.31 ms uniform1fv :0
+   3.13 ms upload three.module-BdQICRQU.js:10465
+   2.57 ms WebGLRenderer.renderBufferDirect three.module-BdQICRQU.js:15604
+   2.33 ms uniform4fv :0
+   1.70 ms updateMatrixWorld three.module-BdQICRQU.js:4404
+   1.65 ms uniform3fv :0
+   1.40 ms uniformMatrix4fv :0
+   1.28 ms setProgram three.module-BdQICRQU.js:16067
+   1.20 ms getObjectByProperty three.module-BdQICRQU.js:4349
+   1.18 ms getParameters three.module-BdQICRQU.js:11151
+   1.02 ms projectObject three.module-BdQICRQU.js:15835
+   1.02 ms bindVertexArray :0
+   0.86 ms multiplyMatrices three.module-BdQICRQU.js:3583
+   0.82 ms inner params-T1yEAJUw.js:1437
+   0.74 ms setValueV1f three.module-BdQICRQU.js:9976
+   0.71 ms needsUpdate three.module-BdQICRQU.js:8322
+   0.68 ms refreshUniformsCommon three.module-BdQICRQU.js:14841
+   0.58 ms Viewer.renderer.renderBufferDirect files-Cpwa-U0Z.js:3052
+   0.52 ms step params-T1yEAJUw.js:2296
+   0.50 ms setValue three.module-BdQICRQU.js:10457
+   0.48 ms draw files-Cpwa-U0Z.js:3743
+   0.47 ms renderObjects three.module-BdQICRQU.js:15953
+   0.44 ms sort three.module-BdQICRQU.js:11623
+   0.41 ms update three.module-BdQICRQU.js:9822
+   0.38 ms update files-Cpwa-U0Z.js:984
+   0.35 ms worldKey swimWorld-CycpO8u1.js:288
+   0.34 ms setValueM4 three.module-BdQICRQU.js:10062

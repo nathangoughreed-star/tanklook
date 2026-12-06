@@ -1,0 +1,36 @@
+total sampled 6294 ms over 150 draws = 42.0 ms/draw (incl. idle); top self time per draw:
+--- callers
+   1.59 ms upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953 < renderScene:15879
+   0.31 ms getParameters:11151 < getProgram:15980 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953
+   0.09 ms getProgram:15980 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953 < renderScene:15879
+   0.07 ms flatten:9941 < setValueV4fArray:10269 < upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964
+   0.03 ms toArray:2708 < projectPlanes:8677 < WebGLClipping.setState:8652 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964
+   0.01 ms flatten:9941 < setValueV3fArray:10265 < upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964
+  14.09 ms (idle) :0
+   3.94 ms (program) :0
+   1.59 ms upload three.module-BdQICRQU.js:10465
+   1.35 ms updateMatrixWorld three.module-BdQICRQU.js:4404
+   1.32 ms WebGLRenderer.renderBufferDirect three.module-BdQICRQU.js:15604
+   1.22 ms uniform1fv :0
+   0.98 ms getObjectByProperty three.module-BdQICRQU.js:4349
+   0.96 ms inner params-T1yEAJUw.js:1437
+   0.57 ms projectObject three.module-BdQICRQU.js:15835
+   0.57 ms setProgram three.module-BdQICRQU.js:16067
+   0.53 ms step params-T1yEAJUw.js:2296
+   0.53 ms multiplyMatrices three.module-BdQICRQU.js:3583
+   0.49 ms update files-Cpwa-U0Z.js:984
+   0.41 ms (anon) files-Cpwa-U0Z.js:993
+   0.40 ms (garbage collector) :0
+   0.40 ms draw files-Cpwa-U0Z.js:3743
+   0.37 ms setValueV1f three.module-BdQICRQU.js:9976
+   0.35 ms (anon) files-Cpwa-U0Z.js:3914
+   0.35 ms needsUpdate three.module-BdQICRQU.js:8322
+   0.35 ms bindVertexArray :0
+   0.34 ms refreshUniformsCommon three.module-BdQICRQU.js:14841
+   0.32 ms Viewer.renderer.renderBufferDirect files-Cpwa-U0Z.js:3052
+   0.31 ms getParameters three.module-BdQICRQU.js:11151
+   0.31 ms renderObjects three.module-BdQICRQU.js:15953
+   0.31 ms uniform4fv :0
+   0.31 ms traverse three.module-BdQICRQU.js:4382
+   0.30 ms update three.module-BdQICRQU.js:9822
+   0.29 ms setValue three.module-BdQICRQU.js:10457

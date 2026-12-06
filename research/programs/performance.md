@@ -105,5 +105,17 @@ Result (`research/chatgpt/data/PX1-retention/summary.txt`): heap slope (rounds 2
 - Target hardware tier for the lower-end objective (what to protect: a 5-year-old laptop iGPU, a phone?). Until he names one, objective 5 stays a measurement only.
 - Whether the reserve split in section 2 stands, or BV1/LO1/AX1 should share it differently (coordinator).
 
+## 7. Cost asks answered (2026-12-06, `research/chatgpt/PX1-cost-asks-2026-12-06.md`)
+| System | Flag | Measured cost on planted / blackwater / stress | Reserve share | Verdict |
+|---|---|---|---|---|
+| AX1 breathe | `?breathe=1` | CPU ratio off/on 0.95-1.00 per run, no effect above the +-1-3 % floor (0.4 ms resolution planted); GPU 0.98-1.03 | 0.4 / 0.5 / 1.2 ms | fits, cost not detectable |
+| AX1 finart | `?finart=1` | same; fresh-page GPU p50 planted 22.4 vs 22.4-23.1 ms, blackwater 18.6 vs 18.3-18.4 ms | same | fits, cost not detectable |
+| AX1 strike | `?strike=1`, strike firing every 0.4 s | CPU ratio 0.975-1.007 | same | fits, cost not detectable |
+| AX1 lips | `?lips=1` | not on main yet | | not measured |
+| BV1 pandacory | `?bhsp=pandacory` | profile: `mixSim.step` about 1.2-1.3 ms per draw (inflated), fixed once any cory is present (4 corys 1.24, 8 corys 1.31, 0 corys absent); whole-frame delta unresolved on the shared PC; heap +0.95 to +1.26 MiB | BV1 0.6 ms CPU p50 planted, 3 MiB heap | heap fits; CPU at or above the share (probably 0.6-0.9 ms real); fixed overhead is the target before go-live |
+
+## 8. Fish CPU: next-step design
+`research/programs/px1-fish-uniform-design.md` (per-fish uniform inventory, four options with measured ceilings: option A hook dedupe about 0.7 / 0.3 / 2 ms, full material sharing about 1 / 1.5 / 5-6 ms). Review by AX1 and LO1 first; no code until then.
+
 ## Research requests
 None open. Candidate for ChatGPT review of this plan: PR #3 packet with the budget table and the pass rules.
