@@ -1,6 +1,7 @@
 // Habitat check helpers (UI2 §7 P6, lane S1, 2026-11-13): the pure view-model behind the habitat check, moved out of
 // ui/fullnessTile.ts so the old tile and the new shell's Habitat drawer (src/shell/) share one copy. No DOM here.
 import { compatLine, compatRisks } from '../../scene/territory';
+import { NITRATE_EVIDENCE } from '../../data/evidenceNotes';
 import { pairBasis, preyEstimateTag } from '../stockSummary';
 import { isJudgment } from '../../data/ruleStatus';
 import { spaceFit, tankExtent, type SpaceFit } from '../../scene/space';
@@ -130,9 +131,9 @@ const pctText = (p: number) => p === Infinity ? 'over 999' : String(Math.round(p
 export function waterChangeText(n: Nitrogen): { value: string; note: string } {
   const w = n.waterChange, tap = w.tapMgN > 0 ? ` with tap water at ${Math.round(w.tapMgN / NO3_TO_N)} ppm` : '';
   if (w.state === 'failure' && w.why === 'tap') return { value: 'cannot be met', note: `the tap water's nitrate (${Math.round(w.tapMgN / NO3_TO_N)} ppm) is at or above the 40 ppm target, so water changes cannot bring it down: use RO/DI or a nitrate-removing resin, or test the tap again` };
-  if (w.state === 'failure') return { value: `${pctText(w.uncappedPct)}% a week`, note: `more than two 50 % changes a week${tap}: the stock makes more nitrate than water changes can hold near 40 ppm. Less stock or more plants` };
-  if (w.state === 'high') return { value: `${pctText(w.uncappedPct)}% a week`, note: `high maintenance: over 50 % in one change. Two changes of about ${Math.round(w.perChangePct)}% a week hold about 40 ppm${tap}, or less stock` };
-  return { value: w.uncappedPct >= 1 ? `${Math.round(w.uncappedPct)}% a week` : 'under 1% a week', note: `nitrate alone, to hold about 40 ppm${tap}; the routine ${Math.round(ROUTINE_FLOOR * 100)} % a week still applies (hardness, organics, phosphate)` };
+  if (w.state === 'failure') return { value: `${pctText(w.uncappedPct)}% a week`, note: `more than two 50 % changes a week${tap}: the stock makes more nitrate than water changes can hold near 40 ppm. Less stock or more plants. ${NITRATE_EVIDENCE}` };
+  if (w.state === 'high') return { value: `${pctText(w.uncappedPct)}% a week`, note: `high maintenance: over 50 % in one change. Two changes of about ${Math.round(w.perChangePct)}% a week hold about 40 ppm${tap}, or less stock. ${NITRATE_EVIDENCE}` };
+  return { value: w.uncappedPct >= 1 ? `${Math.round(w.uncappedPct)}% a week` : 'under 1% a week', note: `nitrate alone, to hold about 40 ppm${tap}; the routine ${Math.round(ROUTINE_FLOOR * 100)} % a week still applies (hardness, organics, phosphate). ${NITRATE_EVIDENCE}` };
 }
 
 /** The fork card is due when an edit takes the tank from inside the space to past it (not every frame it stays past). */

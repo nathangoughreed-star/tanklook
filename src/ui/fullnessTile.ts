@@ -5,6 +5,8 @@
 // the tank past it calls the fork card hook (`onSpaceFork`: make room / swap; the card itself is lane P5's).
 // The tile follows the view: hidden while the Animals Show box is off, faded with the rest while another menu is in focus.
 // The pure helpers (bars, top lists, tileState, nitrogen rows, space lines) live in ui/logic/habitat.ts (UI2 P6, 2026-11-13); re-exported here for old importers.
+import { getSpecies } from '../data/species';
+import { waterNotes } from '../scene/waterNotes';
 import { crowdWarnings, coverAdvice } from '../scene/territory';
 import type { Viewer } from '../render/viewer';
 import { writeSpace as writeSpaceTo } from '../scene/spaceStore';
@@ -119,6 +121,7 @@ export function attachFullnessTile(viewer: Viewer, store: Store, opts: FullnessO
         + nitrogenRows(n).map(x => `<div class="ftNRow"><span>${esc(x.label)}</span><b>${esc(x.value)}</b></div>${x.note ? `<div class="ftNNote">${esc(x.note)}</div>` : ''}`).join('')
         + `<div class="ftNNote">Nitrate rises about ${n.nitrateMgNPerWeek.toFixed(1)} mg N/L a week.</div>`
         + `<div class="ftNNote">${st.filter === 'filterless' ? 'With no filter the bacteria build up on the surfaces slowly: let the plants grow in and add the animals a few at a time.' : 'A new filter has no bacteria yet: cycle it (about 4-6 weeks, ammonia and nitrite at 0) before the full stock goes in.'}</div>`
+        + waterNotes([...new Set(S.fish.map(f => f.species))].flatMap(id => { const x = getSpecies(id); return x ? [x] : []; })).map(t => `<div class="ftNNote">${esc(t)}</div>`).join('')
         + `<div class="ftNNote ftNCaveat">Rough figures: animals ±40 %, plant and bacteria rates from few studies.</div>`;
     }
     const e = tankExtent(S.tank);

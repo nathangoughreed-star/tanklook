@@ -1035,6 +1035,38 @@
    "accessed": "2026-12-05",
    "kind": "reference",
    "note": "per-species page url and verbatim quote in research/sourcing/B21.json, checked by scripts/verify-quotes.mjs (lane RF1, B-21)"
+  },
+  "camargo-2005": {
+   "title": "Camargo JA, Alonso A, Salamanca A (2005) Nitrate toxicity to aquatic animals: a review with new data for freshwater invertebrates. Chemosphere 58:1255-1267",
+   "by": "Camargo, Alonso, Salamanca",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:15667845&format=json&resultType=core",
+   "accessed": "2026-12-05",
+   "kind": "primary",
+   "note": "ABSTRACT only, read through the Europe PMC record of PMID 15667845 (doi 10.1016/j.chemosphere.2004.10.044); the full text is not open access and was not read (lane HN1, B-22)"
+  },
+  "oldfield-murphy-2024": {
+   "title": "Oldfield RG, Murphy EK (2024) Life in a fishbowl: space and environmental enrichment affect behaviour of Betta splendens. Animal Welfare 33:e1",
+   "by": "Oldfield, Murphy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10936361",
+   "accessed": "2026-12-05",
+   "kind": "primary",
+   "note": "abstract re-read for B-22 through Europe PMC (PMID 38487786); lane L2 also read part of the body (lane HN1, B-22)"
+  },
+  "saxby-2010": {
+   "title": "Saxby A et al. (2010) Impact of group size on behaviour and welfare of tetras, white clouds, tiger barbs and angelfish. Appl. Anim. Behav. Sci. 125:195",
+   "by": "Saxby et al.",
+   "url": "research/sprint-2026-12-04/L2-stocking-science.md",
+   "accessed": "2026-12-05",
+   "kind": "internal",
+   "note": "ABSTRACT only, via the research-portal.uws.ac.uk record that lane L2 read (H3); the quoted sentence is L2's abstract quote; not re-opened by lane HN1 (B-22)"
+  },
+  "cwea-nitrification": {
+   "title": "CWEA: How alkalinity affects nitrification",
+   "by": "California Water Environment Association",
+   "url": "https://www.cwea.org/news/how-alkalinity-affects-nitrification/",
+   "accessed": "2026-12-05",
+   "kind": "reference",
+   "note": "read by lane L2 (H2); the one sentence used: nitrification rates decline significantly below pH 6.8 (lane HN1, B-22)"
   }
  }
 }
