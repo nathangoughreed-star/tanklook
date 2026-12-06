@@ -946,11 +946,11 @@
     },
     "R313": {
       "next": "claude",
-      "action": "lane HN1 implementing (R302 backlog under R312)",
+      "action": "B-11 and B-22 queued; confirm landing, add verify-on-live items to R296 dogfood row",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T03:03:57Z"
+      "verified": "2026-12-06T03:25:37Z"
     },
     "R314": {
       "next": "claude",
@@ -961,12 +961,30 @@
       "verified": "2026-12-06T03:05:14Z"
     },
     "R315": {
+      "next": "nathan",
+      "action": "B-16 price override committed on branch (af48201a0), 12 new tests + related suites pass; NOT queued: UI not yet verified on screen (preview needs approval)",
+      "state": "nathan-decision",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T03:19:33Z",
+      "question": "Approve the Browser preview in the Claude app so PR1 can screenshot the Your own prices panel and queue B-16?",
+      "recommendation": "Approve; PR1 then verifies and queues in one step"
+    },
+    "R316": {
       "next": "claude",
-      "action": "lane PR1 implementing (R302 backlog under R312)",
+      "action": "lane FM1 implementing (R302 backlog under R312)",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T03:06:25Z"
+      "verified": "2026-12-06T03:07:41Z"
+    },
+    "R312": {
+      "next": "claude",
+      "action": "standing backlog objective; C35 assigns next unblocked item as lanes finish",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T03:09:28Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
