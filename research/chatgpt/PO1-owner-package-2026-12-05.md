@@ -5,7 +5,7 @@ Objective (issue #5): raise sustained frame rate and frame pacing of complex tan
 ## Correction after ChatGPT review 2 (2026-12-05): flag-off parity bug fixed, grain8 and unicache re-measured
 **Bug (found by review 2, confirmed):** my grain8 edit put a comment on the same line as `g0.deleteAttribute('normal'); g0.deleteAttribute('uv');`, commenting them out, so grain geometry differed from pinned main even with every flag off. All earlier "ctl" runs used that build, so the within-build effects were not tainted, but the "baseline = main" claim was not true. **Fixed** in `9adb29dfd` (deletes restored).
 **Parity check (fixed build, flags off, vs pinned main `5f0a83ddf`, frozen-clock stills, 790 772 px):** planted normal 8 px differ, planted close 9, blackwater normal 42, blackwater close 0; all max channel delta 1, none over 8/255 = same as the A/A floor. Flag-off now equals main. Data: `data/PO1-pareto/parity-flagoff-vs-main.json`.
-**Re-measurement (fixed build, pinned, rotated run order so no variant always sits in the same slot, 3 reps, 24 configs):** `data/PO1-pareto/analysis-rerun-rotated.txt`, `rerun-raw-runs.zip`, `rerun.log`, plan `plan-rerun.json`. Median fps; A1 and A2 are two identical controls (their difference is the noise).
+**Re-measurement (fixed build, pinned, rotated run order so no variant always sits in the same slot, 3 reps, 24 configs):** `data/PO1-pareto/analysis-rerun-rotated.txt`, `rerun-raw-runs.zip`, plan `plan-rerun.json`; `rerun.log` is gitignored and was NOT saved. Median fps; A1 and A2 are two identical controls (their difference is the noise).
 | Scene / mode | A1 | A2 | unicache | grain8 | reading |
 |---|---|---|---|---|---|
 | planted orbit fixed | 38.9 | 43.4 | 45.5 (p95 41 ms, p99 81 ms, long frames 39 vs 24/5; one 23 fps run) | 48.2 (p95 25 ms, long 2) | grain8 about +11 to +24 % depending on control (A1/A2 differ 11 %): positive but noisy; unicache not shown beneficial, tails worse |
@@ -69,8 +69,8 @@ p95 draw gap falls with it (planted 24 -> 20 -> 16 ms). These trade resolution d
 
 ## Pareto view (this device, these scenes; not a claim across hardware)
 - **Baseline** stays on the front for fidelity.
-- **Invisible, helps CPU-bound/settled heavy scenes:** unicache (candidate; needs its tail-frame regression understood before any default).
-- **Visible tradeoffs on the front for pixel-bound scenes:** shadows off (+13-25 %, loses shading), grain8 (+9-20 % planted, visible only close), gov20/gov16 (+19-59 % in motion, softer only in motion). **gov16 or gov20 dominate shadows-off for motion smoothness** if softness during motion is acceptable (larger gain, no shading loss), but they do not help the settled view; shadows-off and grain8 help the settled view too.
+- **unicache: demoted, not for dogfood.** No fps benefit anywhere and a reproduced p95/p99 and long-frame regression (see correction section); kept only as evidence.
+- **Visible tradeoffs, separate choices with no dominance:** shadows off (+13-25 % on pixel-bound scenes, loses shading), grain8 (roughly +11-24 % planted, noisy; visible only close), gov20/gov16 (+19-59 % in motion only, softer only while moving; do not help the settled view), cad (smoother settled pacing, power unmeasured). Which is better depends on whether the owner values the settled view, motion sharpness or shading; none strictly beats another. gov20 is the suggested first dogfood point.
 - **Pacing:** cad gives smoother settled pacing at a GPU cost.
 - **Dominated / dropped:** P-G1 growth-index pruning; combinations of unicache+grain8 (not additive).
 
