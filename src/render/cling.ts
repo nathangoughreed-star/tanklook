@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { swimFieldFor, type SwimWorld } from './swimWorld';
 import { makeClingSim, type ClingSim, type ClingSpec } from '../scene/clingSim';
-import { bhActive } from '../behavior/params';
+import { bhOnFor } from '../behavior/params';
 import { bhLib } from '../behavior/lazy';
 import type { CrawlSim } from '../behavior/crawlSim';
 import { hookCalm } from './swim';
@@ -28,8 +28,8 @@ export class Cling {
     if (!on || !meshes.length) { this.home(); return; }
     const world = (meshes[0].userData.cling as ClingData).world, wf = swimFieldFor(world);
     // R208 S3: the bristlenose runs on the new surface crawler when the behavior switch is on; the other clingers keep the cling sim
-    const L = bhActive() ? bhLib() : null; // null while the behavior chunk loads: the pleco keeps the old cling sim for those frames
-    const isCrawler = (m: THREE.Object3D) => !!L && L.CRAWLERS.includes((m.userData.cling as ClingData).spec.kind ?? '');
+    const L = meshes.some(m => bhOnFor((m.userData.cling as ClingData).spec.kind)) ? bhLib() : null; // null while the behavior chunk loads: the pleco keeps the old cling sim for those frames
+    const isCrawler = (m: THREE.Object3D) => !!L && bhOnFor((m.userData.cling as ClingData).spec.kind) && L.CRAWLERS.includes((m.userData.cling as ClingData).spec.kind ?? '');
     const mine = meshes.filter(isCrawler), old = meshes.filter(m => !isCrawler(m));
     const key = old.map(m => { const s = (m.userData.cling as ClingData).spec, h = s.home; return `${s.id}|${s.len}|${s.off}|${s.creep}|${h.surf}|${h.x},${h.y},${h.z}`; }).join(';') + '#' + wf.key;
     if (key !== this.key || (old.length && !this.sim)) { this.sim = old.length ? makeClingSim(old.map(m => (m.userData.cling as ClingData).spec), wf.field, this.seed) : null; this.key = key; }
