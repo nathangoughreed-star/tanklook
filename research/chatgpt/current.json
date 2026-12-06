@@ -1081,6 +1081,14 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T11:22:02Z"
+    },
+    "R328": {
+      "next": "claude",
+      "action": "AX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:23:36Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
