@@ -936,11 +936,11 @@
     },
     "R311": {
       "next": "claude",
-      "action": "RF1 queues the predation relabel with R310 after R309 lands",
-      "state": "dependency",
+      "action": "RF1 told to merge main (TW1 added provenance FORMULAS lines) and queue now that R309 landed",
+      "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-06T01:07:38Z",
-      "blocker": "R309 landing"
+      "verified": "2026-12-06T01:36:51Z",
+      "blocker": null
     }
   },
   "synced": "2026-12-04T18:04:33Z"
