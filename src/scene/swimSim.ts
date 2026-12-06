@@ -10,6 +10,7 @@ import { shoalShare } from './shoalPatch';
 import { beatRate, BEAT_EXEMPT } from './beatSpeed';
 import type { MakeSwimSim, SwimField, SwimOpts, SwimPose, SwimSim, SwimmerSpec, V3 } from './swimTypes';
 import { makeIsItem, pickHomes } from './swimHome';
+import { glideOn, styleWithGlide } from './glideStyle';
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const MAX_SUB = 1 / 30; // longest internal step (s): a long frame is split so nothing tunnels
@@ -187,7 +188,8 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
     side[i] = R() < 0.5 ? -1 : 1; indep[i] = R() < 0.3 ? 1 : 0;
     if (s.hover && s.hover.w > 0) { hov[i] = Math.min(1, s.hover.w); hovPec[i] = s.hover.pec; hovCau[i] = s.hover.caudal; }
     if (s.rest && bottom[i]) restS[i] = clamp(s.rest, 0.05, 0.97);
-    if (s.style && !bottom[i]) { const m = s.style.mix ?? [1, 0, 0], tot = m[0] + m[1] + m[2] || 1; mx0[i] = m[0] / tot; mx1[i] = m[1] / tot; mx2[i] = m[2] / tot; if (!s.hover) { hovPec[i] = 0.6; hovCau[i] = 0.3; } sRate[i] = s.style.rate; sTau[i] = s.style.tau; sTurn[i] = s.style.turn; pulseT[i] = R() / s.style.rate; }
+    const st = glideOn() ? styleWithGlide(s.kind, s.style, true) : s.style; // LO1 (R327): `?glide` flag, default off
+    if (st && !bottom[i]) { const m = st.mix ?? [1, 0, 0], tot = m[0] + m[1] + m[2] || 1; mx0[i] = m[0] / tot; mx1[i] = m[1] / tot; mx2[i] = m[2] / tot; if (!s.hover) { hovPec[i] = 0.6; hovCau[i] = 0.3; } sRate[i] = st.rate; sTau[i] = st.tau; sTurn[i] = st.turn; pulseT[i] = R() / st.rate; }
     if (s.gulp && s.gulp.perHour > 0) { aRate[i] = s.gulp.perHour; aDart[i] = s.gulp.dart ? 1 : 0; }
     if (s.dig && bottom[i]) {
       const d = s.dig; hasDig[i] = 1; dRate[i] = d.rate; dDepth[i] = d.depth; dPitch[i] = d.pitch; dH0[i] = d.hold[0]; dH1[i] = d.hold[1]; dHide[i] = d.hide; dHT0[i] = d.hideT[0]; dHT1[i] = d.hideT[1]; dK[i] = clamp(d.k, 0, 1); dDark[i] = clamp(d.dark, 0, 1); dRest[i] = d.rest;
