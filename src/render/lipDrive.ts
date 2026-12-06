@@ -39,14 +39,6 @@ export function addSweepAttr(geo: THREE.BufferGeometry, axis: THREE.Vector3, len
   return g;
 }
 
-// ---- sucker-mouth oral disc (pleco, oto) ----
-// Plan data (RR-AX-6 placeholders from research/bio/sucker-mouth-photos.md): the disc is a papillose oval lip, near circular on a bristlenose (ventral photo: width about 0.8 of the head width at the snout, length about 0.85 of its width),
-// centred just behind the snout tip on the belly line. It is drawn ONLY with ?lips=1 and works (a radial pulse of about +-11 %) while the fish grazes or sucks (userData.breath, crawlSim / cling).
-export const DISC: Record<string, { u: number; w: number; len: number; col: string }> = { bristlenose: { u: 0.94, w: 0.8, len: 0.85, col: '#b09a72' }, pleco: { u: 0.94, w: 0.8, len: 0.85, col: '#b09a72' }, clownpleco: { u: 0.94, w: 0.8, len: 0.85, col: '#a08c68' }, oto: { u: 0.955, w: 0.7, len: 0.8, col: '#cfc8a8' } };
-/** Oral disc geometry (unit frame of the fish group): a flattened ellipsoid with the radial pulse offset `aBrb` (x, 0, z) * 0.25 per vertex; the shared barbel patch applies it with uBrb. */
-export function discGeometry(rx: number, ry: number, rz: number): THREE.BufferGeometry {
-  const g = new THREE.SphereGeometry(1, 24, 10); g.scale(rx, ry, rz);
-  const pos = g.attributes.position, a = new Float32Array(pos.count * 3);
-  for (let i = 0; i < pos.count; i++) { a[i * 3] = pos.getX(i) * 0.25; a[i * 3 + 2] = pos.getZ(i) * 0.25; }
-  g.setAttribute('aBrb', new THREE.BufferAttribute(a, 3)); return g;
-}
+// ---- sucker-mouth oral disc: NOT a mechanism here (run 9) ----
+// The pleco / oto models already carry a photo-textured oral disc (papillose pad, rim, teeth patches, corner tabs; see research/bio/sucker-mouth-photos.md and the ventral strip),
+// and the swim shader's existing `uBreath` term (swim.ts, driven by userData.breath from crawlSim / cling) already works the mouth region while the fish grazes. A drawn extra disc (run 8) covered the real one and was removed.
