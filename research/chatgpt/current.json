@@ -919,19 +919,20 @@
       "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R309": {
-      "next": "claude",
-      "action": "TW1 fixed its 2 red tests (ruleStatus regen, bamboo shark text) and re-queued ready/tw1-tankmin-4e3d76-9cb934f74; train running",
-      "state": "executing",
+      "next": "system",
+      "action": "Landed on main 71f83fc16 (build 4613); awaiting deploy, then verification goes into R296. Bamboo shark 227->200 gal (red line 82x41 in unchanged); arowana now fits no stock tank",
+      "state": "background",
       "stage": "implementing",
-      "verified": "2026-12-06T01:02:49Z"
+      "verified": "2026-12-06T01:34:26Z",
+      "blocker": null
     },
     "R310": {
       "next": "claude",
-      "action": "RF1 queues the 10 temper fixes after R309 lands (shared ruleStatus.json)",
-      "state": "dependency",
+      "action": "RF1 told to merge main (TW1 added provenance FORMULAS lines) and queue now that R309 landed",
+      "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-06T01:06:29Z",
-      "blocker": "R309 landing (TW1 entry 9cb934f74)"
+      "verified": "2026-12-06T01:35:35Z",
+      "blocker": null
     },
     "R311": {
       "next": "claude",
