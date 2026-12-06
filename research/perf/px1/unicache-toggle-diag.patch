@@ -1,0 +1,82 @@
+diff --git a/src/render/po1.ts b/src/render/po1.ts
+index 5ed7fd987..268ba91c1 100644
+--- a/src/render/po1.ts
++++ b/src/render/po1.ts
+@@ -1,7 +1,8 @@
+ // R300 / PO1: the one experiment the owner picked (Nathan 2026-12-05, "gov20 only"). `?po1=gov20` lowers the motion-time governor's
+ // frame budget from 26 ms to 20 ms (the existing governor, Viewer.govBudget; no second governor): the camera drops resolution earlier
+ // while moving, the rest frame stays sharp. OFF unless named in the page address; nothing else about rendering changes, nothing is saved.
+-// Other PO1 variants (grain8, cad, gov16, unicache, shadows) are deliberately NOT here; they stay on branch exp/po1-r300.
++// Other PO1 variants (grain8, cad, gov16, shadows) are deliberately NOT here; they stay on branch exp/po1-r300.
++// PX1 (R329): `?po1=unicache` is back as a DIAGNOSTIC flag only (to find the cause of its p95/p99 tail, research/chatgpt/PX1-unicache-tail-*.md); never a default.
+ export const GOV_DEFAULT_MS = 26;
+ export const GOV_PO1_MS = 20;
+ /** The governor budget for a page address search string: 20 only for exactly `po1=...gov20...`, else the default 26. */
+@@ -11,3 +12,6 @@ export function govBudgetFor(search: string | null | undefined): number {
+ }
+ const fromPage = () => { try { return globalThis.location?.search ?? ''; } catch { return ''; } };
+ export const PO1_GOV_MS = govBudgetFor(fromPage());
++/** True only for `po1=...unicache...` in the address (PX1 diagnostic, render/uniformCache.ts). */
++export const unicacheFor = (search: string | null | undefined): boolean => { const v = new URLSearchParams(search ?? '').get('po1'); return !!v && v.split(',').some(s => s.trim().toLowerCase() === 'unicache'); };
++export const PO1_UNICACHE = unicacheFor(fromPage());
+diff --git a/src/render/uniformCache.ts b/src/render/uniformCache.ts
+new file mode 100644
+index 000000000..a2b768bcc
+--- /dev/null
++++ b/src/render/uniformCache.ts
+@@ -0,0 +1,33 @@
++// R300 / PO1 family A (invisible optimization candidate, flag `?po1=unicache`, default OFF): skip re-sending a vector uniform whose
++// values are exactly what the same program location already holds.
++// Why: three.js uploads every uniform of a material's program whenever the material (or program) changes between draws, and its
++// ARRAY uniforms (vec3 / vec4 / float arrays: the lit shader's emitter, shade and clip arrays, the jets) have no equality check,
++// so ~2000 draws a frame re-send the same several hundred floats each (profile: uniform3fv / 4fv / 1fv + upload = 10-20 ms of CPU a frame,
++// research/perf/po1/fishprofile.log). A GL uniform lives in its program, so identical data to the same location is a no-op for the picture.
++// Exact compare, no tolerance. A relinked program gets new locations (a new key), a lost context resets everything (cache cleared).
++export function installUniformCache(gl: WebGL2RenderingContext, canvas?: HTMLCanvasElement) {
++  let last = new WeakMap<WebGLUniformLocation, Float32Array>();
++  const stats = { calls: 0, skipped: 0, set: (_on: boolean) => { /* replaced below */ } }; // `set(false)` restores the native methods, set(true) the wrappers: the A/B harness switches per frame (PX1)
++  const natives: Record<string, unknown> = {}, wrapped: Record<string, unknown> = {};
++  (globalThis as unknown as { __po1uni?: typeof stats }).__po1uni = stats;
++  for (const name of ['uniform1fv', 'uniform2fv', 'uniform3fv', 'uniform4fv'] as const) {
++    natives[name] = gl[name]; const orig = gl[name].bind(gl) as (loc: WebGLUniformLocation | null, v: Float32List) => void;
++    (gl as unknown as Record<string, unknown>)[name] = function (this: unknown, loc: WebGLUniformLocation | null, v: Float32List) {
++      // `arguments`, not rest parameters: a rest array per call (~150 k calls a frame set) made garbage and GC stalls (PO1 confirm run, p95 gap 21 -> 70 ms)
++      if (loc && arguments.length === 2 && v && typeof v.length === 'number') {
++        stats.calls++;
++        let p = last.get(loc);
++        if (p && p.length === v.length) {
++          let same = true;
++          for (let i = 0; i < p.length; i++) if (p[i] !== v[i]) { same = false; break; }
++          if (same) { stats.skipped++; return; }
++          p.set(v as ArrayLike<number>);
++        } else { p = new Float32Array(v as ArrayLike<number>); last.set(loc, p); }
++      }
++      return arguments.length === 2 ? orig(loc, v) : (orig as unknown as (...a: unknown[]) => void).apply(gl, arguments as unknown as unknown[]);
++    };
++    wrapped[name] = (gl as unknown as Record<string, unknown>)[name];
++  }
++  stats.set = on => { if (on) last = new WeakMap(); /* native frames may have changed what the program holds: start empty */ for (const n of Object.keys(wrapped)) (gl as unknown as Record<string, unknown>)[n] = on ? wrapped[n] : natives[n]; };
++  canvas?.addEventListener('webglcontextlost', () => { /* locations die with the context; the WeakMap entries are unreachable */ });
++}
+diff --git a/src/render/viewer.ts b/src/render/viewer.ts
+index d3a41f100..6fc945273 100644
+--- a/src/render/viewer.ts
++++ b/src/render/viewer.ts
+@@ -3,7 +3,8 @@ import { settled } from './hardSurface';
+ import { FX, fxClock, onFx, tickFx } from './fx';
+ import { backdropHooks } from './backdrop';
+ import * as THREE from 'three';
+-import { PO1_GOV_MS } from './po1';
++import { PO1_GOV_MS, PO1_UNICACHE } from './po1';
++import { installUniformCache } from './uniformCache';
+ import { rayHitsDoorBox } from '../interact/doorBox';
+ import { fishTL, speciesOf } from '../data/species';
+ import { D2R, clamp, depthRatio, floorY, tankUnderside } from '../scene/physics';
+@@ -455,6 +456,7 @@ export class Viewer {
+     settled.redraw = () => { this.dirty = true; }; // GZ1: a clinger was settled onto its wood (render/settleHard.ts): draw it
+     // a stencil buffer: hardscape cut open by the glass is capped (render/items.ts capPasses), the beam overlay drawn once
+     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: false, stencil: true });
++    if (PO1_UNICACHE) installUniformCache(this.renderer.getContext() as WebGL2RenderingContext, canvas); // PX1 diagnostic, default off
+     store.pairTanks = () => (this.pair ? (this.pair.only != null ? [this.pair.S[this.pair.only]] : [...this.pair.S]) : null);
+     store.sideCamEdit = (i, fn) => this.pairCamEdit(i, fn); store.sideCam = i => this.pairCamOf(i);
+     capping.on = !!this.renderer.getContext().getContextAttributes()?.stencil;

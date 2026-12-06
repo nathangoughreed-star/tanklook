@@ -25,6 +25,7 @@ const DIST = opt('dist', 'dist-perf'), VIEW = opt('view', 'planted'), PAIRS = +o
 const W = +opt('w', 1050), H = +opt('h', 850), DPR = +opt('dpr', 1), LOAD = +opt('load', cpus().length);
 const CORES = opt('cores', '4,6,8,10').split(',').map(Number), NCPU = cpus().length;
 const SEED = +opt('seed', 12345), WARM = +opt('warm', 40), WARM_S = +opt('warm-s', 0), DISCARD = +opt('discard', 0); // WARM_S: seconds of back-to-back drawing before measuring (power-state ramp-up); DISCARD: first pairs dropped from every statistic
+const QUERY = opt('query', ''); // PX1: page-address query for the app under test, e.g. '?po1=unicache'
 const EXPR_A = opt('a', 'v.swim=true; v.swimAuto=false; v.sway=true'), EXPR_B = opt('b', EXPR_A);
 const SUITE = ['idle', 'idle-pinned', 'busy', 'busy-pinned', 'busy-pinned-reserved'];
 const CONDS = opt('conds', '') ? opt('conds').split(',') : flag('suite') ? SUITE : [opt('cond', 'idle-pinned')];
@@ -95,7 +96,7 @@ async function run(cond, round) {
     await s('Page.navigate', { url: base });
     await ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(sceneText)}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
     for (let attempt = 0; attempt < 5; attempt++) {
-      await s('Page.navigate', { url: base });
+      await s('Page.navigate', { url: base + QUERY });
       for (let i = 0; i < 300; i++) { if (await ev('!!window.__gb && __gb.viewer.renderer.info.render.calls > 0')) break; await sleep(200); }
       for (let i = 0; i < 300; i++) { if (await ev('!__gb.viewer.reveal && !__gb.viewer.needsBuild')) break; await sleep(200); }
       for (let i = 0; i < 40; i++) { await ev("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); 1"); await sleep(500); if (await ev(`__gb.viewer.renderer.domElement.width > ${Math.round(W * 0.85)}`)) break; } await sleep(2500);
