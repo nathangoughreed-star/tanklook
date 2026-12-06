@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, extname } from 'node:path';
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
-const DIST = opt('dist', 'dist-perfn'), VIEW = opt('view', 'planted'), N = +opt('n', 120), HIDE = opt('hide', '');
+const DIST = opt('dist', 'dist-perfn'), VIEW = opt('view', 'planted'), N = +opt('n', 120), HIDE = opt('hide', ''), QUERY = opt('query', ''), INCL = opt('incl', '') === '1'; // PX1: --query appends a page-address query; --incl 1 also prints INCLUSIVE ms per draw by function name
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.woff2': 'font/woff2', '.wasm': 'application/wasm' };
 const srv = createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = join(DIST, p); if (!existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[extname(f)] ?? 'application/octet-stream' }); r.end(readFileSync(f)); }).listen(0);
@@ -28,7 +28,7 @@ const ev = async (expression, timeout = 600_000) => { const r = await s('Runtime
 try {
   await s('Page.navigate', { url: base });
   await ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(VIEW.endsWith(".json") ? VIEW : `src/examples/${VIEW}.json`, "utf8"))}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
-  await s('Page.navigate', { url: base });
+  await s('Page.navigate', { url: base + QUERY });
   for (let i = 0; i < 300; i++) { if (await ev('!!window.__gb && __gb.viewer.renderer.info.render.calls > 0')) break; await sleep(200); }
   for (let i = 0; i < 300; i++) { if (await ev('!__gb.viewer.reveal && !__gb.viewer.needsBuild')) break; await sleep(200); }
   for (let i = 0; i < 40; i++) { await ev("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); 1"); await sleep(500); if (await ev('__gb.viewer.renderer.domElement.width > 900')) break; } await sleep(2500);
@@ -42,6 +42,7 @@ try {
   // callers: for the top self-time functions, the chain above them (summed per chain)
   const parent = new Map(); for (const n of prof.nodes) for (const c of n.children ?? []) parent.set(c, n.id);
   const chains = new Map(); prof.samples.forEach((sid, i) => { const n = byId.get(sid), f = n.callFrame; const name = f.functionName; if (!['toArray', 'flatten', 'getParameters', 'getProgram', 'upload'].includes(name)) return; let k = [], p = sid; for (let d = 0; d < 7 && p; d++, p = parent.get(p)) { const q = byId.get(p).callFrame; k.push((q.functionName || '(anon)') + ':' + (q.lineNumber + 1)); } const key = k.join(' < '); chains.set(key, (chains.get(key) ?? 0) + dts[i] / 1000); });
+  if (INCL) { const inc = new Map(); prof.samples.forEach((sid, i) => { const seen = new Set(); for (let p = sid; p; p = parent.get(p)) { const f = byId.get(p).callFrame; seen.add(`${f.functionName || '(anon)'} ${f.url.split('/').pop()}`); } for (const k of seen) inc.set(k, (inc.get(k) ?? 0) + dts[i] / 1000); }); console.log('--- inclusive ms per draw'); [...inc.entries()].sort((a, b) => b[1] - a[1]).slice(0, 70).forEach(([k, ms]) => console.log('INC', (ms / N).toFixed(2).padStart(7), 'ms', k)); }
   console.log('--- callers'); [...chains.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).forEach(([k, ms]) => console.log((ms / N).toFixed(2).padStart(7), 'ms', k));
   [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 28).forEach(([k, ms]) => console.log((ms / N).toFixed(2).padStart(7), 'ms', k));
 } finally { try { await send('Browser.close'); } catch { /* gone */ } proc.kill(); srv.close(); await sleep(400); try { rmSync(profile, { recursive: true, force: true }); } catch { /* busy */ } }

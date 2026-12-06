@@ -1,0 +1,39 @@
+research/chatgpt/data/PX1-cost-asks/ax1-breathe-planted
+idle-pinned            cpu  ratio per run 1.000 0.953 0.989 0.982  spread +-2.3 %  per-pair sd 11 %  N pairs for 5 %: 44
+idle-pinned            gpu  ratio per run 0.990 0.993 1.008 0.997  spread +-0.9 %  per-pair sd 6 %  N pairs for 5 %: 12
+research/chatgpt/data/PX1-cost-asks/ax1-breathe-ss2-blackwater
+idle-pinned            cpu  ratio per run 1.000 1.000 1.000 0.994  spread +-0.3 %  per-pair sd 22 %  N pairs for 5 %: 195
+idle-pinned            gpu  ratio per run 0.997 0.998 1.001 1.000  spread +-0.2 %  per-pair sd 5 %  N pairs for 5 %: 9
+research/chatgpt/data/PX1-cost-asks/ax1-breathe-stress-scene
+idle-pinned            cpu  ratio per run 0.979 0.994 1.005 0.980  spread +-1.3 %  per-pair sd 37 %  N pairs for 5 %: 641
+idle-pinned            gpu  ratio per run 0.991 0.986 0.992 0.992  spread +-0.3 %  per-pair sd 10 %  N pairs for 5 %: 36
+research/chatgpt/data/PX1-cost-asks/ax1-finart-planted
+idle-pinned            cpu  ratio per run 1.006 0.976 0.970 0.988  spread +-1.8 %  per-pair sd 12 %  N pairs for 5 %: 49
+idle-pinned            gpu  ratio per run 0.998 0.998 0.994 1.000  spread +-0.3 %  per-pair sd 7 %  N pairs for 5 %: 19
+research/chatgpt/data/PX1-cost-asks/ax1-finart-ss2-blackwater
+idle-pinned            cpu  ratio per run 0.987 0.963 0.978 0.959  spread +-1.4 %  per-pair sd 9 %  N pairs for 5 %: 31
+idle-pinned            gpu  ratio per run 1.027 0.998 1.001 0.998  spread +-1.5 %  per-pair sd 7 %  N pairs for 5 %: 19
+research/chatgpt/data/PX1-cost-asks/ax1-finart-stress-scene
+idle-pinned            cpu  ratio per run 0.977 0.976 0.947 0.970  spread +-1.5 %  per-pair sd 9 %  N pairs for 5 %: 31
+idle-pinned            gpu  ratio per run 1.007 1.004 0.986 0.985  spread +-1.1 %  per-pair sd 8 %  N pairs for 5 %: 22
+research/chatgpt/data/PX1-cost-asks/ax1-strikefire-planted
+idle-pinned            cpu  ratio per run 0.983 0.987 0.994 0.975  spread +-0.9 %  per-pair sd 10 %  N pairs for 5 %: 39
+idle-pinned            gpu  ratio per run 0.991 1.002 0.997 1.000  spread +-0.5 %  per-pair sd 5 %  N pairs for 5 %: 9
+research/chatgpt/data/PX1-cost-asks/ax1-strikefire-ss2-blackwater
+idle-pinned            cpu  ratio per run 1.006 1.000 1.007 1.000  spread +-0.3 %  per-pair sd 12 %  N pairs for 5 %: 55
+idle-pinned            gpu  ratio per run 1.007 1.002 1.003 1.004  spread +-0.3 %  per-pair sd 33 %  N pairs for 5 %: 477
+research/chatgpt/data/PX1-cost-asks/ax1-strikefire-stress-scene
+idle-pinned            cpu  ratio per run 1.002 0.987 0.994 0.998  spread +-0.7 %  per-pair sd 11 %  N pairs for 5 %: 47
+idle-pinned            gpu  ratio per run 0.994 1.000 0.991 0.995  spread +-0.4 %  per-pair sd 8 %  N pairs for 5 %: 23
+research/chatgpt/data/PX1-cost-asks/bv1-aa-c8
+idle-pinned            cpu  ratio per run 0.991 1.005 0.990 1.011  spread +-1.0 %  per-pair sd 21 %  N pairs for 5 %: 174
+idle-pinned            gpu  ratio per run 0.943 1.007 1.000 0.997  spread +-3.2 %  per-pair sd 7 %  N pairs for 5 %: 19
+research/chatgpt/data/PX1-cost-asks/bv1-c0
+idle-pinned            cpu  ratio per run 1.000 0.995 1.005 0.990  spread +-0.8 %  per-pair sd 24 %  N pairs for 5 %: 234
+idle-pinned            gpu  ratio per run 0.995 1.001 1.012 0.999  spread +-0.9 %  per-pair sd 9 %  N pairs for 5 %: 28
+research/chatgpt/data/PX1-cost-asks/bv1-c4
+idle-pinned            cpu  ratio per run 0.259 0.254 0.274 0.284  spread +-1.5 %  per-pair sd 35 %  N pairs for 5 %: 548
+idle-pinned            gpu  ratio per run 1.002 0.994 0.996 1.008  spread +-0.7 %  per-pair sd 8 %  N pairs for 5 %: 21
+research/chatgpt/data/PX1-cost-asks/bv1-c8
+idle-pinned            cpu  ratio per run 0.257 0.280 0.282 0.276  spread +-1.3 %  per-pair sd 41 %  N pairs for 5 %: 799
+idle-pinned            gpu  ratio per run 0.999 1.013 0.994 0.992  spread +-1.0 %  per-pair sd 7 %  N pairs for 5 %: 18

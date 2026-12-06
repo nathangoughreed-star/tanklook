@@ -1,0 +1,109 @@
+total sampled 9599 ms over 200 draws = 48.0 ms/draw (incl. idle); top self time per draw:
+--- inclusive ms per draw
+INC   48.00 ms (root) 
+INC   45.70 ms draw files-C8zIG5MW.js
+INC   40.41 ms WebGLRenderer.render three.module-BdQICRQU.js
+INC   36.85 ms renderScene three.module-BdQICRQU.js
+INC   36.81 ms renderObjects three.module-BdQICRQU.js
+INC   35.92 ms renderObject three.module-BdQICRQU.js
+INC   33.39 ms Viewer.renderer.renderBufferDirect files-C8zIG5MW.js
+INC   32.64 ms WebGLRenderer.renderBufferDirect three.module-BdQICRQU.js
+INC   25.43 ms (anon) files-C8zIG5MW.js
+INC   24.83 ms onAnimationFrame three.module-BdQICRQU.js
+INC   24.79 ms setProgram three.module-BdQICRQU.js
+INC   21.07 ms (anon) 
+INC   19.05 ms upload three.module-BdQICRQU.js
+INC    6.12 ms drawSway files-C8zIG5MW.js
+INC    4.17 ms setValueV4fArray three.module-BdQICRQU.js
+INC    4.01 ms uniform4fv 
+INC    3.39 ms update files-C8zIG5MW.js
+INC    3.29 ms setValueV1fArray three.module-BdQICRQU.js
+INC    3.25 ms uniform1fv 
+INC    2.73 ms setValueV3fArray three.module-BdQICRQU.js
+INC    2.63 ms uniform3fv 
+INC    2.54 ms setup three.module-BdQICRQU.js
+INC    2.05 ms projectObject three.module-BdQICRQU.js
+INC    1.90 ms (program) 
+INC    1.78 ms mesh.onBeforeRender swim-D4oWDZjD.js
+INC    1.66 ms setValue three.module-BdQICRQU.js
+INC    1.51 ms refreshMaterialUniforms three.module-BdQICRQU.js
+INC    1.39 ms setValueM4 three.module-BdQICRQU.js
+INC    1.37 ms refreshUniformsCommon three.module-BdQICRQU.js
+INC    1.36 ms updateMatrixWorld three.module-BdQICRQU.js
+INC    1.31 ms setValueV1f three.module-BdQICRQU.js
+INC    1.13 ms mouthDraw swim-D4oWDZjD.js
+INC    1.06 ms setMaterial three.module-BdQICRQU.js
+INC    0.99 ms step params-T1yEAJUw.js
+INC    0.96 ms setValueT1 three.module-BdQICRQU.js
+INC    0.95 ms getProgram three.module-BdQICRQU.js
+INC    0.92 ms update three.module-BdQICRQU.js
+INC    0.85 ms needsUpdate three.module-BdQICRQU.js
+INC    0.80 ms setTexture2D three.module-BdQICRQU.js
+INC    0.75 ms bindVertexArrayObject three.module-BdQICRQU.js
+INC    0.73 ms bindVertexArray 
+INC    0.70 ms sort three.module-BdQICRQU.js
+INC    0.68 ms inner params-T1yEAJUw.js
+INC    0.64 ms getObjectByProperty three.module-BdQICRQU.js
+INC    0.64 ms getObjectByName three.module-BdQICRQU.js
+INC    0.61 ms uniformMatrix4fv 
+INC    0.60 ms render three.module-BdQICRQU.js
+INC    0.58 ms bindTexture three.module-BdQICRQU.js
+INC    0.57 ms multiplyMatrices three.module-BdQICRQU.js
+INC    0.56 ms getParameters three.module-BdQICRQU.js
+INC    0.47 ms bhParams params-T1yEAJUw.js
+INC    0.47 ms setValueV3f three.module-BdQICRQU.js
+INC    0.42 ms drawElements 
+INC    0.38 ms arraysEqual three.module-BdQICRQU.js
+INC    0.36 ms setValueV4f three.module-BdQICRQU.js
+INC    0.34 ms setValueV2f three.module-BdQICRQU.js
+INC    0.34 ms getBindingState three.module-BdQICRQU.js
+INC    0.34 ms uniform1f 
+INC    0.33 ms traverse three.module-BdQICRQU.js
+INC    0.30 ms bindTexture 
+INC    0.30 ms setLightUniforms lighting-Cu2VJitc.js
+INC    0.27 ms useProgram three.module-BdQICRQU.js
+INC    0.25 ms enable three.module-BdQICRQU.js
+INC    0.25 ms disable three.module-BdQICRQU.js
+INC    0.23 ms worldKey swimWorld-CycpO8u1.js
+INC    0.23 ms useProgram 
+INC    0.23 ms swimFieldFor swimWorld-CycpO8u1.js
+INC    0.23 ms setFlipSided three.module-BdQICRQU.js
+INC    0.22 ms URLSearchParams 
+INC    0.22 ms frontFace 
+--- callers
+   5.38 ms upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953 < renderScene:15879
+   0.52 ms getParameters:11151 < getProgram:15980 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953
+   0.21 ms getProgram:15980 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953 < renderScene:15879
+   0.11 ms flatten:9941 < setValueV4fArray:10269 < upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964
+   0.05 ms flatten:9941 < setValueV3fArray:10265 < upload:10465 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964
+   0.01 ms toArray:2708 < WebGLClipping.setState:8652 < setProgram:16067 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953
+   0.00 ms getProgram:15980 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953 < renderScene:15879 < WebGLRenderer.render:15761
+   0.00 ms upload:10465 < WebGLRenderer.renderBufferDirect:15604 < Viewer.renderer.renderBufferDirect:3052 < renderObject:15964 < renderObjects:15953 < renderScene:15879 < WebGLRenderer.render:15761
+   5.38 ms upload three.module-BdQICRQU.js:10465
+   4.01 ms uniform4fv :0
+   3.25 ms uniform1fv :0
+   3.15 ms WebGLRenderer.renderBufferDirect three.module-BdQICRQU.js:15604
+   2.63 ms uniform3fv :0
+   1.90 ms (program) :0
+   1.29 ms refreshUniformsCommon three.module-BdQICRQU.js:14841
+   1.13 ms mouthDraw swim-D4oWDZjD.js:222
+   1.11 ms updateMatrixWorld three.module-BdQICRQU.js:4404
+   1.08 ms projectObject three.module-BdQICRQU.js:15835
+   1.07 ms setProgram three.module-BdQICRQU.js:16067
+   0.98 ms setValueV1f three.module-BdQICRQU.js:9976
+   0.84 ms needsUpdate three.module-BdQICRQU.js:8322
+   0.84 ms renderObjects three.module-BdQICRQU.js:15953
+   0.73 ms bindVertexArray :0
+   0.64 ms getObjectByProperty three.module-BdQICRQU.js:4349
+   0.64 ms Viewer.renderer.renderBufferDirect files-C8zIG5MW.js:3052
+   0.61 ms uniformMatrix4fv :0
+   0.57 ms multiplyMatrices three.module-BdQICRQU.js:3583
+   0.52 ms getParameters three.module-BdQICRQU.js:11151
+   0.50 ms sort three.module-BdQICRQU.js:11623
+   0.46 ms setValue three.module-BdQICRQU.js:10457
+   0.46 ms renderObject three.module-BdQICRQU.js:15964
+   0.43 ms setValueV3f three.module-BdQICRQU.js:9996
+   0.42 ms drawElements :0
+   0.39 ms inner params-T1yEAJUw.js:1437
+   0.38 ms mesh.onBeforeRender swim-D4oWDZjD.js:385
+   0.38 ms arraysEqual three.module-BdQICRQU.js:9959
