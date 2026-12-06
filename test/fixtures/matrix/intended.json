@@ -63,11 +63,11 @@
   ],
   "jackdempsey-plants": [
    { "path": "gen.topStyleWhy", "lacks": "nothing in it clashes", "source": "B-12 / L5 2.1 (Jack Dempseys uproot plants)" },
-   { "path": "verdict.cats", "has": "Plants", "source": "B-12 acceptance: one Plants advisory", "note": "wording assumed" }
+   { "path": "verdict.cats", "has": "will be eaten or uprooted", "source": "B-12 acceptance: one Plants advisory with a rooted plant present (R314: the advisory names the animals and the plants at risk)" }
   ],
-  "gbr-plants": [{ "path": "verdict.cats", "decided": null, "source": "B-12 acceptance: rams get NO plant advisory (negative control); exact check written with the advisory's wording" }],
-  "mystery-molly-plants": [{ "path": "verdict.cats", "decided": null, "source": "B-12 acceptance: mystery snail and mollies get NO plant advisory (negative control)" }],
-  "cpo-plants": [{ "path": "verdict.cats", "decided": null, "source": "B-12 acceptance: CPO gets NO plant advisory (negative control)" }],
+  "gbr-plants": [{ "path": "verdict.cats", "lacks": "will be eaten or uprooted", "source": "B-12 acceptance: rams get NO plant advisory (negative control)" }],
+  "mystery-molly-plants": [{ "path": "verdict.cats", "lacks": "will be eaten or uprooted", "source": "B-12 acceptance: mystery snail and mollies get NO plant advisory (negative control)" }],
+  "cpo-plants": [{ "path": "verdict.cats", "lacks": "will be eaten or uprooted", "source": "B-12 acceptance: CPO gets NO plant advisory (negative control)" }],
 
   "carpet-amazonia": [
    { "path": "plants.substrateRead", "has": "-> soil", "source": "B-13 / L5 R2 (plantfit.ts substrateOf): ADA Amazonia is an aqua soil" },
