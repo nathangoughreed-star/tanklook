@@ -20,12 +20,25 @@
   ]
  ],
  "fishInTank": 38,
- "stepMsMean": 1.3426166666472952,
- "stepMsMedian": 0.9000000059604645,
- "stepMsP95": 3.6000000089406967,
- "restShare": 0.4336972828804801,
- "speedBLmedian": 0.2133929160784093,
- "speedBLp95": 3.5277117239889004,
- "speedBLmax": 15.872032531583075,
- "simSeconds": 300
+ "stepMsMean": 1.4162833333313465,
+ "stepMsMedian": 0.7999999970197678,
+ "stepMsP95": 4.0999999940395355,
+ "restShare": 0.43715619269878314,
+ "speedBLmedian": 0.20899578482236866,
+ "speedBLp95": 3.5210864555654733,
+ "speedBLmax": 4.876205316167578,
+ "simSeconds": 300,
+ "behaviorTally": {
+  "forage>": 213,
+  "follow>": 226,
+  "forage": 987,
+  "follow": 68,
+  "display>": 182,
+  "display": 133,
+  "rest>": 192,
+  "rest": 328,
+  "explore>": 33,
+  "explore": 38
+ },
+ "nearestSameKindBL": 4.021044478328799
 }

@@ -6,321 +6,182 @@
   {
    "counts": [
     {
-     "rest": 122,
-     "forage": 311,
-     "explore": 4,
-     "follow": 150,
+     "rest": 132,
+     "forage": 240,
+     "explore": 12,
+     "follow": 67,
      "hide": 0,
      "home": 0,
      "air": 6,
      "display": 0
     },
     {
-     "rest": 170,
-     "forage": 144,
-     "explore": 120,
-     "follow": 85,
+     "rest": 179,
+     "forage": 161,
+     "explore": 113,
+     "follow": 158,
      "hide": 0,
      "home": 0,
      "air": 4,
      "display": 0
     },
     {
-     "rest": 113,
-     "forage": 160,
+     "rest": 132,
+     "forage": 167,
      "explore": 15,
-     "follow": 219,
+     "follow": 201,
      "hide": 0,
      "home": 0,
      "air": 5,
      "display": 0
     },
     {
-     "rest": 138,
-     "forage": 196,
-     "explore": 50,
-     "follow": 93,
+     "rest": 132,
+     "forage": 159,
+     "explore": 78,
+     "follow": 49,
      "hide": 0,
      "home": 0,
      "air": 5,
      "display": 0
     }
    ],
-   "hot": [
-    {
-     "t": 255.05,
-     "fish": 1,
-     "st": "follow|follow>",
-     "v": 15.9,
-     "dx": 0.275,
-     "dy": 0.031,
-     "dz": 0.744,
-     "dyaw": 2.7,
-     "since": 1000000254.65
-    },
-    {
-     "t": 255.1,
-     "fish": 1,
-     "st": "follow|follow>",
-     "v": 15.8,
-     "dx": 0.273,
-     "dy": -0.002,
-     "dz": 0.741,
-     "dyaw": 3.7,
-     "since": 1000000254.65
-    },
-    {
-     "t": 255.15,
-     "fish": 1,
-     "st": "follow|follow>",
-     "v": 15.7,
-     "dx": 0.271,
-     "dy": -0.006,
-     "dz": 0.739,
-     "dyaw": 3.6,
-     "since": 1000000255.2
-    },
-    {
-     "t": 255.2,
-     "fish": 1,
-     "st": "follow|follow>",
-     "v": 15.7,
-     "dx": 0.268,
-     "dy": 0.009,
-     "dz": 0.735,
-     "dyaw": 3.3,
-     "since": 1000000255.2
-    },
-    {
-     "t": 255.25,
-     "fish": 1,
-     "st": "follow|follow>",
-     "v": 10.7,
-     "dx": 0.219,
-     "dy": -0.013,
-     "dz": 0.489,
-     "dyaw": 2.5,
-     "since": 1000000255.2
-    },
-    {
-     "t": 682.1,
-     "fish": 3,
-     "st": "rest|rest>",
-     "v": 16.3,
-     "dx": 0.297,
-     "dy": 0.018,
-     "dz": 0.761,
-     "dyaw": 12.3,
-     "since": 1000000682
-    },
-    {
-     "t": 682.15,
-     "fish": 3,
-     "st": "rest|rest>",
-     "v": 15.7,
-     "dx": 0.268,
-     "dy": -0.015,
-     "dz": 0.735,
-     "dyaw": 4.5,
-     "since": 1000000682
-    },
-    {
-     "t": 682.2,
-     "fish": 3,
-     "st": "rest|rest>",
-     "v": 16.3,
-     "dx": 0.299,
-     "dy": -0.039,
-     "dz": 0.757,
-     "dyaw": 2.5,
-     "since": 1000000682
-    },
-    {
-     "t": 682.25,
-     "fish": 3,
-     "st": "rest|rest>",
-     "v": 14.2,
-     "dx": 0.266,
-     "dy": 0.08,
-     "dz": 0.654,
-     "dyaw": 8.1,
-     "since": 1000000682
-    },
-    {
-     "t": 706.95,
-     "fish": 1,
-     "st": "follow|follow>",
-     "v": 10.8,
-     "dx": 0.186,
-     "dy": -0.003,
-     "dz": 0.504,
-     "dyaw": 17.3,
-     "since": 1000000706.75
-    },
-    {
-     "t": 707,
-     "fish": 1,
-     "st": "follow|follow>",
-     "v": 16.3,
-     "dx": 0.295,
-     "dy": 0.046,
-     "dz": 0.758,
-     "dyaw": 7.9,
-     "since": 1000000706.75
-    },
-    {
-     "t": 707.05,
-     "fish": 1,
-     "st": "follow|follow>",
-     "v": 15.7,
-     "dx": 0.268,
-     "dy": -0.02,
-     "dz": 0.735,
-     "dyaw": 4.5,
-     "since": 1000000706.75
-    }
-   ],
+   "hot": [],
    "fish": 4,
    "steps": 287996,
    "hist": [
     [
      0.1,
-     0.43805469520410006
+     0.4398116640508896
     ],
     [
      0.5,
-     0.2803302823650328
+     0.2804795899943055
     ],
     [
      1,
-     0.08716440506118141
+     0.08386574813539077
     ],
     [
      2,
-     0.07036903290323476
+     0.06951832664342561
     ],
     [
      3,
-     0.03670189863748108
+     0.03639981110848762
     ],
     [
      4,
-     0.05806330643481159
+     0.060535562993930474
     ],
     [
      4.8,
-     0.027055931332379615
+     0.0280073334351866
     ],
     [
      6,
-     0.0009652911845997862
+     0.0007847331212933513
     ],
     [
      8,
-     0.0009375130210141808
+     0.0005972305170905152
     ],
     [
      10,
-     0.00007638994986041473
+     0
     ],
     [
      1000000000,
-     0.0002812539063042542
+     0
     ]
    ],
    "over3": {
     "forage|forage>": {
-     "frames": 7279,
-     "episodes": 1661,
-     "max": 16.572998905635224,
-     "longest": 27
-    },
-    "follow|follow>": {
-     "frames": 4279,
-     "episodes": 978,
-     "max": 16.295418036325007,
-     "longest": 27
-    },
-    "forage|display>": {
-     "frames": 2878,
-     "episodes": 623,
-     "max": 16.451779490655834,
-     "longest": 11
-    },
-    "rest|rest>": {
-     "frames": 6021,
-     "episodes": 1404,
-     "max": 16.33066012701476,
+     "frames": 7808,
+     "episodes": 1832,
+     "max": 7.593648878694646,
      "longest": 29
     },
-    "rest|rest": {
-     "frames": 26,
-     "episodes": 26,
-     "max": 3.550973514439355,
-     "longest": 1
+    "follow|follow>": {
+     "frames": 4093,
+     "episodes": 960,
+     "max": 7.667736856192878,
+     "longest": 30
     },
-    "follow|follow": {
-     "frames": 39,
-     "episodes": 32,
-     "max": 12.44569287857907,
-     "longest": 7
+    "forage|display>": {
+     "frames": 2728,
+     "episodes": 620,
+     "max": 4.95789841350984,
+     "longest": 9
+    },
+    "rest|rest>": {
+     "frames": 6517,
+     "episodes": 1488,
+     "max": 7.8581753885182755,
+     "longest": 28
     },
     "explore|explore>": {
-     "frames": 1245,
-     "episodes": 283,
-     "max": 15.888958850209589,
-     "longest": 16
+     "frames": 1277,
+     "episodes": 299,
+     "max": 7.673376302711725,
+     "longest": 29
+    },
+    "follow|follow": {
+     "frames": 37,
+     "episodes": 35,
+     "max": 5.651637325067511,
+     "longest": 3
+    },
+    "follow|display>": {
+     "frames": 717,
+     "episodes": 163,
+     "max": 4.949999999999997,
+     "longest": 10
+    },
+    "rest|display>": {
+     "frames": 2285,
+     "episodes": 489,
+     "max": 4.728928639337838,
+     "longest": 10
+    },
+    "rest|rest": {
+     "frames": 21,
+     "episodes": 21,
+     "max": 3.451788634983316,
+     "longest": 1
+    },
+    "air|air>": {
+     "frames": 270,
+     "episodes": 74,
+     "max": 4.779114057123668,
+     "longest": 11
     },
     "explore|explore": {
-     "frames": 8,
-     "episodes": 8,
-     "max": 4.37093734188285,
+     "frames": 10,
+     "episodes": 10,
+     "max": 3.7885476191912897,
+     "longest": 1
+    },
+    "air|display>": {
+     "frames": 46,
+     "episodes": 9,
+     "max": 6.858870643530162,
+     "longest": 24
+    },
+    "air|air": {
+     "frames": 2,
+     "episodes": 2,
+     "max": 3.037712585853283,
      "longest": 1
     },
     "explore|display>": {
-     "frames": 193,
-     "episodes": 43,
-     "max": 4.5681680932085085,
+     "frames": 87,
+     "episodes": 21,
+     "max": 4.529032086703377,
      "longest": 9
-    },
-    "rest|display>": {
-     "frames": 2344,
-     "episodes": 514,
-     "max": 16.246910297706627,
-     "longest": 9
-    },
-    "follow|display>": {
-     "frames": 478,
-     "episodes": 115,
-     "max": 4.755503060237462,
-     "longest": 9
-    },
-    "air|air>": {
-     "frames": 369,
-     "episodes": 90,
-     "max": 4.768974263966096,
-     "longest": 11
-    },
-    "air|display>": {
-     "frames": 3,
-     "episodes": 2,
-     "max": 3.4855456882645166,
-     "longest": 2
-    },
-    "rest|display": {
-     "frames": 2,
-     "episodes": 2,
-     "max": 3.4417650591071083,
-     "longest": 1
-    },
-    "forage|display": {
-     "frames": 1,
-     "episodes": 1,
-     "max": 4.187587896259096,
-     "longest": 1
     }
    },
-   "maxJumpBL": 0.8286499452817613,
+   "maxJumpBL": 0.3929087694259138,
    "airTotals": [
     6,
     4,
@@ -333,64 +194,64 @@
     5,
     5
    ],
-   "minY": 50.539989237176115,
-   "shareAbove80mm": 0.005871527777777778,
+   "minY": 51.42544937499692,
+   "shareAbove80mm": 0.004881944444444445,
    "stateShares": {
     "forage|forage": {
-     "share": 0.38005555555555554,
+     "share": 0.38759027777777777,
      "hiShare": 0
     },
     "rest|rest": {
-     "share": 0.15826736111111112,
+     "share": 0.15084722222222222,
      "hiShare": 0
     },
     "forage|forage>": {
-     "share": 0.11530902777777778,
-     "hiShare": 0.0058719021951880515
+     "share": 0.11509375,
+     "hiShare": 0.0028056837722870848
     },
     "rest|rest>": {
-     "share": 0.08731597222222222,
-     "hiShare": 0.002942696941981151
+     "share": 0.09186805555555555,
+     "hiShare": 0.002796885630055182
     },
     "follow|follow>": {
-     "share": 0.06920833333333333,
-     "hiShare": 0.004716034517359021
+     "share": 0.06449305555555555,
+     "hiShare": 0.004145579842790998
     },
     "forage|display>": {
-     "share": 0.03412847222222222,
+     "share": 0.03206944444444444,
      "hiShare": 0
     },
     "follow|follow": {
-     "share": 0.030583333333333334,
+     "share": 0.03059375,
      "hiShare": 0
     },
     "explore|explore": {
-     "share": 0.024121527777777776,
+     "share": 0.025645833333333333,
      "hiShare": 0
     },
     "rest|display>": {
-     "share": 0.024024305555555556,
-     "hiShare": 0
-    },
-    "forage|display": {
-     "share": 0.01920138888888889,
+     "share": 0.0235,
      "hiShare": 0
     },
     "explore|explore>": {
-     "share": 0.018739583333333334,
+     "share": 0.01995138888888889,
+     "hiShare": 0.0064392620953706925
+    },
+    "forage|display": {
+     "share": 0.01815625,
      "hiShare": 0
     },
     "rest|display": {
-     "share": 0.017430555555555557,
+     "share": 0.016791666666666667,
      "hiShare": 0
     },
     "follow|display>": {
-     "share": 0.006559027777777778,
+     "share": 0.007340277777777778,
      "hiShare": 0
     },
-    "air|air>": {
-     "share": 0.0052743055555555555,
-     "hiShare": 0.7300855826201448
+    "follow|display": {
+     "share": 0.005729166666666666,
+     "hiShare": 0
     }
    }
   }
