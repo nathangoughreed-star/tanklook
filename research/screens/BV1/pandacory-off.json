@@ -20,12 +20,12 @@
   ]
  ],
  "fishInTank": 38,
- "stepMsMean": 0.9178166666651766,
+ "stepMsMean": 0.659616666679581,
  "stepMsMedian": 0.5,
- "stepMsP95": 2.3999999910593033,
- "restShare": 0.6864060676779463,
- "speedBLmedian": 0.03230953193958723,
- "speedBLp95": 0.4004569187488377,
- "speedBLmax": 0.787909069139229,
+ "stepMsP95": 1.7000000029802322,
+ "restShare": 0.7220786797799633,
+ "speedBLmedian": 0.03229489427892479,
+ "speedBLp95": 0.346258981387042,
+ "speedBLmax": 0.6958575932337542,
  "simSeconds": 300
 }
