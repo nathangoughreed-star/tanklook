@@ -5,6 +5,7 @@ import { swimPace } from '../scene/swimPace';
 import { BENTHIC, DIG, HABIT, HOVER, REST_PITCH, STYLE, digGrainK, gulpFor } from '../scene/fishBehavior';
 import { bedOf } from '../scene/substrateCheck';
 import { hasTankLight } from '../scene/roomlight';
+import { BREATHE } from './breathDrive';
 import { hookCalm } from './swim';
 import { glbSwap } from './glbfish';
 import * as THREE from 'three';
@@ -1914,7 +1915,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
         home: { x: m.position.x, y: m.position.y, z: m.position.z, yaw: e.y * R2D, pitch: e.z * R2D, roll: e.x * R2D } }, world: { S, T, rise } };
       m.userData.restY = sp.rest; // R240: the belly's depth below the body centre, body lengths (swim.ts swimContact)
       hookCalm(m); // the tail beat is set per fish while it hovers or digs (render/swim.ts)
-      { const mo = Object.values(MOUTH_ANAT).find(x => x.art === sp.art); if (mo) { // MG5: a fish with mouth anatomy gets its packed anatomy (userData.moA) and, lazily, the lining meshes; the pose fields are userData.gape / oper / protr / throat (render/mouth.ts)
+      { const mo = Object.values(MOUTH_ANAT).find(x => x.art === sp.art && (!x.gate || BREATHE.on)); if (mo) { // MG5: a fish with mouth anatomy gets its packed anatomy (userData.moA) and, lazily, the lining meshes; the pose fields are userData.gape / oper / protr / throat (render/mouth.ts)
         const wm = mouthOnFor(sp.tl, mo); /* MG6: mouth only on fish of 64 mm and up; the rest are gills-only */ m.userData.moA = packMouth(mo, wm); m.userData.moTl = sp.tl; void import('./mouthParts').then(r => { const g = m.children.find(c => (c as THREE.Group).isGroup) as THREE.Group | undefined; if (g && g.children[0]) r.addMouthParts(g, mo, g.children[0] as THREE.Mesh, wm); }); } }
     }
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);
