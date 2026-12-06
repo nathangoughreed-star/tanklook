@@ -15,12 +15,17 @@ import type { ClingSpec } from '../src/scene/clingSim';
 import type { SwimmerSpec } from '../src/scene/swimTypes';
 import { cast, field } from './swimCast';
 
+// AX1's allocation flag (`?detail=1`, src/render/detailAlloc.ts, draw layer only). import.meta.glob is empty until that file is on main, so these cases switch on by themselves when it lands.
+const detailMods = import.meta.glob('../src/render/detailAlloc.ts', { eager: true }) as Record<string, { DETAIL: { on: boolean; forcePx: number | null } }>;
+const DETAIL = Object.values(detailMods)[0]?.DETAIL;
 const SIM_FILES = ['src/scene/swimSim.ts', 'src/behavior/tailSim.ts', 'src/behavior/crawlSim.ts', 'src/behavior/mixSim.ts', 'src/behavior/undSim.ts', 'src/behavior/pecFeed.ts', 'src/scene/glideStyle.ts', 'src/scene/pivotRule.ts'];
 describe('sim modules do not see the draw layer', () => {
   for (const f of SIM_FILES) it(f, () => {
     const src = readFileSync(f, 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(/from\s+['"][^'"]*\/render\//.test(src), 'imports src/render').toBe(false);
-    expect(/\b(fishDetail|detailAlloc|drawRate|lodLevel|projectedPx|allocFlag)\b/i.test(src), 'reads a draw-time detail symbol').toBe(false);
+    expect(/\b(fishDetail|detailAlloc|detailPrep|drawRate|lodLevel|projectedPx|allocFlag)\b/i.test(src), 'reads a draw-time detail symbol').toBe(false);
+    expect(/\bDETAIL\b/.test(src), 'reads the DETAIL flag object').toBe(false);
+    expect(/from\s+['"][^'"]*detailAlloc['"]/.test(src), 'imports detailAlloc').toBe(false);
   });
 });
 
@@ -65,5 +70,17 @@ describe('pose and position streams do not depend on how often or how fully the 
     for (const [k, got] of [[4, every4], [7, every7]] as const) { const want = at(k); expect(got.length).toBeGreaterThan(0); for (const g of got) expect(want.has(g), `${name}: sampled every ${k} differs from the every-step reader`).toBe(true); }
     const last = fp.filter(s => s.startsWith(steps + ':')).map(s => s.replace(steps + ':', 'end:')), endGot = never.map(fullPose);
     expect(endGot).toEqual(last);
+  }, 300_000);
+});
+
+describe.skipIf(!DETAIL)('?detail=1 allocation flag on / off (AX1, src/render/detailAlloc.ts)', () => {
+  const cases2: [string, () => Rig, number, number][] = [['school (swimSim)', school, 600, 1 / 30], ['tail swimmers (tailSim via mixSim)', tails, 1000, 0.02], ['crawlers (crawlSim)', crawlers, 600, 0.1]];
+  for (const [name, make, steps, dt] of cases2) it(name + ': identical pose stream with the flag on (also forced small and large) and off', () => {
+    trace(make, 60, dt, 1, true);
+    const keep = { on: DETAIL!.on, px: DETAIL!.forcePx };
+    try {
+      DETAIL!.on = false; DETAIL!.forcePx = null; const off = trace(make, steps, dt, 1, true);
+      for (const px of [null, 8, 400]) { DETAIL!.on = true; DETAIL!.forcePx = px; expect(trace(make, steps, dt, 1, true), `${name}: flag on (forcePx ${px}) changed the sim`).toEqual(off); }
+    } finally { DETAIL!.on = keep.on; DETAIL!.forcePx = keep.px; }
   }, 300_000);
 });
