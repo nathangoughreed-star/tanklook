@@ -1,0 +1,31 @@
+{
+ "label": "off",
+ "species": "pandacory",
+ "ids": [
+  [
+   1,
+   46
+  ],
+  [
+   2,
+   46
+  ],
+  [
+   3,
+   46
+  ],
+  [
+   4,
+   46
+  ]
+ ],
+ "fishInTank": 38,
+ "stepMsMean": 0.659616666679581,
+ "stepMsMedian": 0.5,
+ "stepMsP95": 1.7000000029802322,
+ "restShare": 0.7220786797799633,
+ "speedBLmedian": 0.03229489427892479,
+ "speedBLp95": 0.346258981387042,
+ "speedBLmax": 0.6958575932337542,
+ "simSeconds": 300
+}

@@ -1068,20 +1068,24 @@
       "verified": "2026-12-06T08:00:54Z"
     },
     "R326": {
-      "next": "claude",
+      "next": "nathan",
       "action": "BV1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "executing",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:20:37Z"
+      "verified": "2026-12-06T12:56:58Z",
+      "question": "Put the panda cory on the new behavior system for every visitor (add pandacory to src/data/behaviorLive.json)? Preview in any tank with ?bhsp=pandacory; strip research/screens/BV1/pandacory-off-vs-on-strip.jpg. Old-sim corys are almost static (rest 69 %, median 0.03 body lengths/s); new ones scoot and settle (rest 43 %, median 0.21).",
+      "recommendation": "Wait for LO1 to cap the collision push-out in tailSim.collide (about 16 lurches of 16 body lengths/s per hour for 4 corys), then do the two-minute live watch of ?bhsp=pandacory. Everything else traced: 3-4.8 body lengths/s scoots are the approved legacy cory formula, corys stay on the floor (air trips 4-6 per hour = placeholder 5), cost needs PX1 (BV1-cost-ask.md)."
     },
     "R327": {
-      "next": "claude",
+      "next": "nathan",
       "action": "LO1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "executing",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:22:02Z"
+      "verified": "2026-12-06T12:22:59Z",
+      "question": "Two flagged locomotion looks need your eye, both default OFF: (1) B-34 ?beatspeed speed-coupled tail beat, clip research/screens/LO1/b34-beatspeed/clip.gif (fast vs slow danio, off left, on right, 25 fps, same seed); (2) ?glide glidier burst-and-coast schoolers, clip research/screens/LO1/glide/clip.gif. Calmer and glidier, or not?",
+      "recommendation": "Keep both off until RR-LO-1/2 answers arrive. Glide is the safer one: mean speed -3 percent, distance per kick 1.26 to 2.31 BL, matching the one measured source. B-34 code is not on main yet (still in ready/bhg1-fix-9995f7de3)."
     },
     "R328": {
       "next": "nathan",
@@ -1094,12 +1098,14 @@
       "recommendation": "Keep off until RR-AX-1 data and PX1 cost check."
     },
     "R329": {
-      "next": "claude",
+      "next": "nathan",
       "action": "PX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "executing",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:24:55Z"
+      "verified": "2026-12-06T11:55:48Z",
+      "question": "Lower-end performance target: which hardware should TankLook stay smooth on (e.g. a 5-year-old laptop with integrated graphics, a mid phone, or only desktop PCs)?",
+      "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer."
     },
     "R330": {
       "next": "chatgpt",

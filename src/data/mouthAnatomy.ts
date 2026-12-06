@@ -9,6 +9,7 @@ export interface MouthAnatomy {
   /** inferred (below and behind the corner, under the front of the eye): the lower jaw's hinge */ hinge: [number, number];
   /** measured: the gill cover's rear edge and its front hinge, x at 4 heights from `gillY[0]` (top) to `gillY[1]` (bottom) */ gillY: [number, number]; gillRear: number[]; gillCurve?: [number, number][]; gillHinge: number[];
   /** MG6: false = gills-only whatever the length (Nathan 12-02: the betta jaw looked like the Alien's; mouth data kept) */ mouth?: boolean;
+  /** AX1: 'breathe' = the anatomy is only registered on fish when the ?breathe flag is on (parity with today when off) */ gate?: 'breathe';
   /** configurable */ gapeMaxDeg?: number; slit?: number; lift?: number;
 }
 export const FAMILY: Record<MouthAnatomy['family'], MouthFamily> = { terminal: { gapeMaxDeg: 34, slit: 0.012, lift: 0.03 }, superior: { gapeMaxDeg: 40, slit: 0.01, lift: 0.025 }, inferior: { gapeMaxDeg: 26, slit: 0.01, lift: 0.025 } };
@@ -22,6 +23,20 @@ export const MOUTH: Record<string, MouthAnatomy> = {
   // MG5 gate 2 (2026-12-02), marked by eye on a 20 px grid over bettab.webp / neonb.webp (research/screens/MG5/g2/): betta = upturned superior mouth, big rounded cover; neon = tiny terminal mouth, narrow cover
   betta: { art: 'bettab', W: 1024, H: 528, family: 'superior', lipFront: [1022, 296], corner: [991, 312], hinge: [981, 321], mouth: false, gillY: [270, 370], gillRear: [852, 846, 861, 907], gillHinge: [914, 908, 923, 969], gapeMaxDeg: 30 },
   neon: { art: 'neonb', W: 1024, H: 438, family: 'terminal', lipFront: [1021, 232], corner: [997, 252], hinge: [988, 261], gillY: [213, 293], gillRear: [881, 852, 844, 861], gillHinge: [936, 907, 899, 916], gapeMaxDeg: 28 },
+  // AX1 (R328) gills-only passes, 2026-12-06: gill cover edge and hinge read by eye on a 20 px grid over the head of each sheet (kribensisb, bronzecoryb, daniob), one per family (cichlid, callichthyid catfish,
+  // cyprinid). mouth: false = no jaw or lip work whatever the length; lip / corner / hinge are placeholders for the schema only. gate: 'breathe' = registered only when ?breathe=1, so with the flag off these fish
+  // draw exactly as before (no faint closed gill edge line). Method and checks: research/programs/articulation.md "Gill landmark passes".
+  kribensis: { art: 'kribensisb', W: 1024, H: 420, family: 'terminal', mouth: false, gate: 'breathe', lipFront: [1022, 232], corner: [985, 252], hinge: [975, 262], gillY: [150, 310], gillRear: [808, 778, 790, 835], gillHinge: [845, 848, 855, 880], gapeMaxDeg: 30 },
+  bronzecory: { art: 'bronzecoryb', W: 1024, H: 588, family: 'inferior', mouth: false, gate: 'breathe', lipFront: [1020, 355], corner: [985, 372], hinge: [975, 380], gillY: [255, 395], gillRear: [822, 808, 814, 842], gillHinge: [872, 878, 884, 905], gapeMaxDeg: 22 },
+  danio: { art: 'daniob', W: 1024, H: 382, family: 'terminal', mouth: false, gate: 'breathe', lipFront: [1022, 185], corner: [990, 200], hinge: [982, 208], gillY: [125, 252], gillRear: [862, 838, 840, 880], gillHinge: [895, 893, 897, 905], gapeMaxDeg: 26 },
+  // AX1 run 2b (2026-12-06): the remaining families, same method. Confidence: loach, gourami, killifish, tang, black skirt = seam clearly painted; guppy = faint seam (low); pea puffer = a small slit in front of the pectoral base, not a cover flap.
+  guppy: { art: 'guppyb', W: 1024, H: 377, family: 'superior', mouth: false, gate: 'breathe', lipFront: [1022, 150], corner: [998, 165], hinge: [990, 172], gillY: [135, 255], gillRear: [838, 806, 806, 840], gillHinge: [885, 880, 885, 905], gapeMaxDeg: 28 },
+  clownloach: { art: 'clownloachb', W: 1024, H: 502, family: 'inferior', mouth: false, gate: 'breathe', lipFront: [1020, 290], corner: [990, 305], hinge: [980, 312], gillY: [195, 325], gillRear: [822, 800, 797, 828], gillHinge: [850, 855, 858, 875], gapeMaxDeg: 22 },
+  dwarfgourami: { art: 'dwarfgouramib', W: 1024, H: 552, family: 'terminal', mouth: false, gate: 'breathe', lipFront: [1022, 238], corner: [985, 255], hinge: [975, 265], gillY: [185, 375], gillRear: [812, 797, 797, 835], gillHinge: [885, 875, 872, 892], gapeMaxDeg: 26 },
+  clownkilli: { art: 'clownkillib', W: 1024, H: 344, family: 'superior', mouth: false, gate: 'breathe', lipFront: [1022, 138], corner: [992, 152], hinge: [985, 160], gillY: [120, 238], gillRear: [830, 815, 818, 868], gillHinge: [880, 878, 882, 895], gapeMaxDeg: 30 },
+  bluetang: { art: 'bluetangb', W: 1024, H: 511, family: 'terminal', mouth: false, gate: 'breathe', lipFront: [1020, 290], corner: [995, 300], hinge: [985, 308], gillY: [205, 330], gillRear: [838, 818, 820, 870], gillHinge: [905, 900, 900, 915], gapeMaxDeg: 22 },
+  peapuffer: { art: 'peapufferb', W: 1024, H: 438, family: 'terminal', mouth: false, gate: 'breathe', lipFront: [1018, 232], corner: [990, 235], hinge: [980, 240], gillY: [205, 300], gillRear: [722, 720, 724, 745], gillHinge: [760, 760, 765, 775], gapeMaxDeg: 20 },
+  blackskirt: { art: 'blackskirtb', W: 1024, H: 725, family: 'terminal', mouth: false, gate: 'breathe', lipFront: [1022, 345], corner: [990, 365], hinge: [980, 375], gillY: [300, 465], gillRear: [850, 832, 826, 860], gillHinge: [900, 890, 892, 915], gapeMaxDeg: 28 },
 };
 
 /** MG6: the mouth cut, lips and jaw only exist on a fish this long (mm, species.json `tl`); a smaller fish keeps its gills (cover, throat, beard) and its mouth data, but is drawn gills-only. */

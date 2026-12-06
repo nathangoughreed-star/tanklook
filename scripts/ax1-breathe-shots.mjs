@@ -33,23 +33,34 @@ const grab = async (name, cx, cy, w, h) => { const d = await ev(`(() => { const 
 
 const setup = async (az, el, zoom) => { await ev(`document.querySelectorAll('dialog[open]').forEach(d => d.close()); __gb.viewer.roam.update = () => {}; __gb.store.update(sc => { const t = sc.tanks[0]; t.fish.forEach(f => { f.x = ${process.env.MG5_X ?? 332}; f.y = 200; f.depth = 300; f.yaw = 0; f.pitch = 0; f.roll = 0; }); t.camera = { dist: 700, az: ${az}, el: ${el}, zoom: ${zoom} }; }, { kind: 'scene' }); 1`); await sleep(3000); };
 // ---- AX1 body ----
-const SP = opt('sp', 'oscar'), W_ = +(process.env.AX1_W ?? 380), H_ = +(process.env.AX1_H ?? 300), NC = 6;
+const BOT = !!process.env.AX1_BOTTOM; // crawlers keep their own height: solve with x and depth instead of x and y
+const moveFish = async (x, y, d) => { await ev(`__gb.store.update(sc => { sc.tanks[0].fish.forEach(f => { f.x = ${x}; f.y = ${y}; f.depth = ${d}; }); }, { kind: 'scene' }); 1`); await ev(RAF); await sleep(300); };
+const center = async () => { // put the head mid-canvas: probe pixels per mm for x and (y or depth), then solve
+  let fx = +(process.env.MG5_X ?? 457), fy = +(process.env.AX1_FY ?? 200), fd = 300; const mv = () => moveFish(fx, fy, fd);
+  await mv(); const a = await headAt(); fx += 40; await mv(); const b = await headAt(); fx -= 40; if (BOT) fd += 40; else fy += 40; await mv(); const c = await headAt(); if (BOT) fd -= 40; else fy -= 40;
+  const J = [[(b[0] - a[0]) / 40, (c[0] - a[0]) / 40], [(b[1] - a[1]) / 40, (c[1] - a[1]) / 40]], det = J[0][0] * J[1][1] - J[0][1] * J[1][0], ex = 256 - a[0], ey = 208 - a[1];
+  const u = (J[1][1] * ex - J[0][1] * ey) / det, v = (-J[1][0] * ex + J[0][0] * ey) / det; fx += u; if (BOT) fd += v; else fy += v; await mv(); await sleep(500);
+};
+const SP = opt('sp', 'oscar'), W_ = +(process.env.AX1_W ?? 300), H_ = +(process.env.AX1_H ?? 230), NC = 6;
 await s('Page.navigate', { url: URL_ + `?scene=mouth1&mouthmode=hold&sp=${SP}` }); await ready();
 await setup(38, 3, 7); await sleep(2500);
 const cell = async (on, t) => { // one frame: flag, frozen clock, redraw, crop the canvas around the head
-  await ev(`__mouthHold(0, 0, 0, 0); __breatheSet(${on}); __breatheT(${t}); 1`); await ev(RAF); await sleep(250);
-  const [x, y] = await headAt();
-  return ev(`(() => { const v = __gb.viewer; v.draw(); const c = v.renderer.domElement, k = c.width / c.getBoundingClientRect().width, o = document.createElement('canvas'); o.width = ${W_} * k; o.height = ${H_} * k; o.getContext('2d').drawImage(c, (${x} - ${W_} / 2) * k, (${y} - ${H_} / 2) * k, ${W_} * k, ${H_} * k, 0, 0, o.width, o.height); return o.toDataURL('image/png'); })()`);
+  await ev(`document.querySelectorAll("dialog[open]").forEach(d => d.close()); __mouthHold(0, 0, 0, 0); ${process.env.AX1_MODE === "fin" ? `__finSet(${on}); __finForce(${on ? Math.min(1, (t - 10) / (period / NC) / (NC - 1)) : 0});` : `__breatheSet(${on}); __breatheT(${t});`} 1`); await ev(RAF); await sleep(250);
+  const [x, y0] = await headAt(), y = y0 + +(process.env.AX1_DY ?? 0); if (process.env.AX1_LOG) console.log("head", x.toFixed(0), y0.toFixed(0), await ev("JSON.stringify(__gb.viewer.renderer.domElement.getBoundingClientRect())"));
+  const [L, T] = await ev(`(() => { __gb.viewer.draw(); const r = __gb.viewer.renderer.domElement.getBoundingClientRect(); return [r.left, r.top]; })()`);
+  const png = await s('Page.captureScreenshot', { format: 'png', clip: { x: Math.max(0, L + x - W_ / 2), y: Math.max(0, T + y - H_ / 2), width: W_, height: H_, scale: 2 } });
+  return 'data:image/png;base64,' + png.data;
 };
-const views = [['three-quarter', 38, 3, 7], ['front', 80, 3, 7]];
+if (process.env.AX1_DUMP) { console.log(await ev(`(() => { const vp = __gb.viewer.active[0], out = []; vp.scene.traverse(x => { if (x.userData && (x.userData.roam || x.userData.moA || x.userData.crawl)) out.push([x.type, x.name, Object.keys(x.userData).join(','), x.children.map(c => c.type + ':' + c.children.length).join(' ')].join(' | ')); }); return out.join('\\n'); })()`)); }
+const Z = +(process.env.AX1_ZOOM ?? 7), views = process.env.AX1_MODE === 'fin' ? [['above', 25, 40, Z], ['front', 80, 3, Z]] : [['three-quarter', 38, 3, Z], ['front', 80, 3, Z]];
 const hz = SP === 'oscar' ? 1.27 : 1.6, period = 1 / hz;
 for (const [vn, az, el, zoom] of views) {
-  await setup(az, el, zoom); await sleep(1500);
+  await setup(az, el, zoom); await sleep(1500); if (!process.env.AX1_NOCENTER) await center();
   const rows = [['OFF (flag default)', false], ['ON ?breathe=1', true]], imgs = [];
   for (const [, on] of rows) for (let k = 0; k < NC; k++) imgs.push(await cell(on, 10 + k * period / NC));
   const png = await ev(`(async () => { const imgs = ${JSON.stringify(imgs)}, ims = await Promise.all(imgs.map(u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = u; }))), w = ims[0].width, h = ims[0].height, c = document.createElement('canvas'); c.width = w * ${NC}; c.height = h * 2 + 28; const g = c.getContext('2d'); g.fillStyle = '#111'; g.fillRect(0, 0, c.width, c.height); g.font = '20px sans-serif'; g.fillStyle = '#fff';
     ims.forEach((im, i) => { const r = Math.floor(i / ${NC}), col = i % ${NC}; g.drawImage(im, col * w, r * h + 28); }); g.fillText('${SP} ${vn}: top row OFF (flag default), bottom row ON (?breathe=1), ${NC} phases across one breath cycle (frozen clock), pose channels 0', 8, 20); return c.toDataURL('image/png').split(',')[1]; })()`);
-  writeFileSync(join(OUT, `ax1-breathe-${SP}-${vn}-off-on.png`), Buffer.from(png, 'base64')); console.log('strip', vn);
+  writeFileSync(join(OUT, `ax1-${process.env.AX1_MODE === 'fin' ? 'finbrake' : 'breathe'}-${SP}-${vn}-off-on.png`), Buffer.from(png, 'base64')); console.log('strip', vn);
 }
 const cost = await ev(`(async () => { const m = await import('/src/render/breathDrive.ts'); const ud = { moTl: 300 }, o = [0, 0, 0], N = 200000; const t = performance.now(); for (let i = 0; i < N; i++) m.breathChannels(ud, o); return { ns_per_call: +((performance.now() - t) / N * 1e6).toFixed(0), note: 'JS only, per mesh draw of a fish with anatomy; the shader and its uniforms are unchanged by the flag' }; })()`);
 console.log('cost', JSON.stringify(cost)); writeFileSync(join(OUT, 'ax1-cost.json'), JSON.stringify(cost, null, 1));
