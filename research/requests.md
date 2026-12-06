@@ -170,6 +170,8 @@ Answered 11-13: decisions 2, 3, 5 (mock up Print), 6-14, most of 4; R8 fix; R10 
 | R314 | 12-06 | B-13 substrate identity mapping (27 products, plant gate gets a caller); then B-12 plant-eater and uprooter table and checks (8 species) (R302 backlog, under R312) | PE1 | - | - | - | lane started 12-06 |
 | R315 | 12-06 | B-16 per-line price override: every priced line overridable, total uses it and marks "your figure", undo restores the guess, Save/reload and Share round-trip (R302 backlog, under R312) | PR1 | - | - | - | lane started 12-06 |
 | R316 | 12-06 | B-24 checklist state survives App re-renders + B-27 small first-minute items, then B-26 narrowed nearEmpty (R302 backlog, under R312) | FM1 | - | - | - | lane started 12-06 |
+| R317 | 12-06 | B-23 stage 1 only: "too bright" no longer replaces shade plants in the finish (advisory instead); no borderline light state, no PAR gate (R302 backlog, under R312) | PE1 | - | - | - | assigned 12-06 after R314 |
+| R318 | 12-06 | B-20 migration: one sourced plant trait table with corrected temperature/chemistry cautions; per-consumer migration with expected-output comparisons before any old table retires; live verdict changes behind a flag pending Nathan (R302 backlog, under R312) | PE1 | - | - | - | assigned 12-06 after R317 |
 
 ## Closed (seen on live)
 
