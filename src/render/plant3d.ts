@@ -25,6 +25,7 @@ import { taperTube } from './fish3d';
 import { leafAlgaeShader } from './algae';
 import { JET_REACH, JET_SPREAD, MAX_JETS, strongest, type FlowJet } from '../scene/flow';
 import { FX, onFx } from './fx';
+import { withPL1 } from '../art/plantPL1';
 import { WHITE_UV, cellIndex, rectUV, strapAlong, texOf } from '../art/plantTex';
 import MARIMO_TEX from '../data/plantart/marimo.json';
 /** The marimo's own texture (R182, scripts/marimo-skin.py): the skin's rect, the fringe cards', the share of a card below the ball's outline, its width / height. */
@@ -43,7 +44,7 @@ const JMOSS = JMOSS_TEX as unknown as { mat: Rect4; mats: Rect4[]; matCover: num
  *  vertex colour is white, carrying only the form shading, tint and jitter), 'lum' = the texture's light and dark over
  *  the species' own vertex colours (the default since 2026-11-26: Nathan, 'too pale': the sheets' own greens are pale lime;
  *  lum keeps the approved species palette and the painted detail), 'off' = vertex colours alone, as before the textures. */
-export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2 };
+export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2, pl1: '' };
 // (VP2: how strongly neighbouring stems differ, 2 = shipped (Nathan's pick), 1 = the first cut, 0 = off; the dev server takes ?vp2=N for the A/B strips)
 if (import.meta.env?.DEV && typeof location !== 'undefined') { const q = Number(new URLSearchParams(location.search).get('vp2')); if (Number.isFinite(q) && new URLSearchParams(location.search).has('vp2')) plant3d.stemVar = q; }
 /** 'lum' mode: no channel of the texture's mean counts as darker than this share of its luminance (see the leaf colours). */
@@ -52,6 +53,8 @@ const LUM_FLOOR = 0.6;
  *  reds and browns, the approved species greens for the rest). */
 const PAINT_OWN = new Set(['crypt']);
 onFx(fx => { plant3d.variety = fx.variety; });
+// (lane PL1, R331: ?pl1=all or ?pl1=lotus,lettuce turns on the texture-free plant fixes in art/plantPL1.ts; off = every plant as before)
+if (typeof location !== 'undefined') plant3d.pl1 = new URLSearchParams(location.search).get('pl1') ?? '';
 
 // Variety (lane VF-B, plan VF stage VF2, 2026-11-11): with the `variety` switch on, each plant and leaf differs a little
 // more from its neighbours, from random streams of its own (the plant's existing draws are untouched, so with the switch
@@ -436,7 +439,7 @@ function scalePart(g: THREE.BufferGeometry, sx: number, sy: number, sz: number) 
  * lid): what grows past g0 is sized from that.
  */
 export function plantGeometry(type: PlantType, seed: number, h: number, clump: Clump = {}, g0 = growthOf(type, h), more = true, size = h) {
-  const P = PLANT3D[type]!, r = rng(seed * 7919 + 13), pieces: number[][] = [], links: number[][] = [], out = new Sheets(pieces), extra: THREE.BufferGeometry[] = [];
+  const P = withPL1(type, PLANT3D[type]!, plant3d.pl1), r = rng(seed * 7919 + 13), pieces: number[][] = [], links: number[][] = [], out = new Sheets(pieces), extra: THREE.BufferGeometry[] = [];
   // growth beyond the plant's own part: its own random stream, drawn after everything else, so the part stays as it was
   const re = rng(seed * 6007 + 29), ex = new Sheets(pieces), exTubes: THREE.BufferGeometry[] = [];
   const Gr = P.grow, lg = Math.log(Math.max(1.0001, Gr.more)), size0 = growthLen(type, g0);

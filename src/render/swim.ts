@@ -7,6 +7,7 @@
 // move with the body shares this code: the card, the body, and the outline shell.
 import * as THREE from 'three';
 import { FINART_U } from './finArt';
+import { DETAIL, detailPrep } from './detailAlloc';
 import { LIP_U } from './lipDrive';
 import { PO1_FISHU } from './po1';
 import { MOUTH, MOUTH_U, MOUTH_DECL, MOUTH_VERT, mouthDraw } from './mouth'; // MG2: articulated mouth, jaw and gill cover (mouth.ts)
@@ -117,7 +118,7 @@ export function hookCalm(root: THREE.Object3D) {
       mesh.material = c; mat = c;
     }
     mesh.onBeforeRender = () => { hookDraw(root); (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
-    { const ob = mesh.onBeforeRender; mesh.onBeforeRender = (...a) => { if (FISHU.on) { fishuDraw(root, rec ??= newFishRec(), mat, a[0]); return; } SWIM.uDFold.value = (root.userData.dfold as number | undefined) ?? 0; (ob as (...x: unknown[]) => void)(...a); }; } // R254: the folded share of the median fins (roam.ts)
+    { const ob = mesh.onBeforeRender; mesh.onBeforeRender = (...a) => { if (DETAIL.on) detailPrep(root, a[0], a[2]); /* AX1 R332 */ if (FISHU.on) { fishuDraw(root, rec ??= newFishRec(), mat, a[0]); return; } SWIM.uDFold.value = (root.userData.dfold as number | undefined) ?? 0; (ob as (...x: unknown[]) => void)(...a); }; } // R254: the folded share of the median fins (roam.ts)
   });
 }
 
