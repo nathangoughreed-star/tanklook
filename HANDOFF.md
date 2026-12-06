@@ -250,7 +250,7 @@ C35's program lanes were IN-PROCESS SUBAGENTS of the C35 chat, not sessions. The
   - `lo1-locomotion-2-6ca619a1b`: sim guard test extended for `?detail`.
   - `worktree-agent-ab84fde39ba54bc65-2de440da9`: PL1 inventory, `?pl1` lotus/lettuce flag, base stills.
 - `bv1-behavior-7522521c6`: R326 evidence and cost test, requeued after `failed/bv1-behavior-b53651dd0`, which flaked at 0.331 ms vs a 0.3 limit on CI; the bound is now 1.5 ms absolute, +1.0 ms over the old sim. Also `state-R326-BV1-75844ba2` (light lane), unchecked.
-- `px1-bench-0812812c4` and `px1-bench-d89c7fcae`: bench page plus hardened retention gate and lazy fishu record; then performance.md section 11, "State for PX2". Bench URLs after deploy: `https://tanklook.com/?bench=clownnano|planted|blackwater|stress`, options `&mode=swim|orbit|both&secs=N&soak=1`.
+- `px1-bench-97ac301d7` (supersedes 0812812c4, which failed on a swim.ts conflict with AX1 DETAIL prep, and d89c7fcae): bench page plus hardened retention gate and lazy fishu record; then performance.md section 11, "State for PX2". Bench URLs after deploy: `https://tanklook.com/?bench=clownnano|planted|blackwater|stress`, options `&mode=swim|orbit|both&secs=N&soak=1`.
 - PX1's fishu normal-loop run output (`research/chatgpt/data/PX1-fishu/loop/`, in PX1's worktree `.claude/worktrees/agent-a6c504d41bf4ec5b3`) is untracked and unanalyzed; PX2 reruns or rescues it.
 - **Stale, deletable (commits on main):** `failed/pf3-a6a-6d9bcb38`, `failed/wk1-plant-worker-cleanup-1d611d97`.
 
