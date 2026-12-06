@@ -1037,13 +1037,15 @@
       "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
       "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
      ],
-     "Behavior: Compatible": [
+     "Behavior: Caution": [
+      "Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)",
       "Predation not researched for Silver arowana (against Neon tetra): no data on whether it eats them, so no warning is not a pass",
       "Predation not researched for Neon tetra (against Silver arowana): no data on whether it eats them, so no warning is not a pass"
      ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
+     "Compatibility concern: Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair).",
      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
     ],
     "support": [],
@@ -1051,8 +1053,8 @@
     "filterLoad": "ok 35%"
    },
    "pairs": {
-    "arowana > neon": "prey: none; add neon to arowana: nothing",
-    "neon > arowana": "prey: none; add arowana to neon: nothing"
+    "arowana > neon": "prey: none; add neon to arowana: compatibility: it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Silver arowana)",
+    "neon > arowana": "prey: none; add arowana to neon: compatibility: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Neon tetra)"
    },
    "plants": null
   },
@@ -1100,13 +1102,15 @@
       "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
       "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
      ],
-     "Behavior: Compatible": [
+     "Behavior: Caution": [
+      "Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)",
       "Predation not researched for Neon tetra (against Silver arowana): no data on whether it eats them, so no warning is not a pass",
       "Predation not researched for Silver arowana (against Neon tetra): no data on whether it eats them, so no warning is not a pass"
      ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
+     "Compatibility concern: Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair).",
      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
     ],
     "support": [],
@@ -1114,8 +1118,8 @@
     "filterLoad": "ok 35%"
    },
    "pairs": {
-    "neon > arowana": "prey: none; add arowana to neon: nothing",
-    "arowana > neon": "prey: none; add neon to arowana: nothing"
+    "neon > arowana": "prey: none; add arowana to neon: compatibility: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Neon tetra)",
+    "arowana > neon": "prey: none; add neon to arowana: compatibility: it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Silver arowana)"
    },
    "plants": null
   },
@@ -1163,13 +1167,15 @@
       "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
       "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
      ],
-     "Behavior: Compatible": [
+     "Behavior: Caution": [
+      "Silver arowana with Cherry shrimp: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)",
       "Predation not researched for Silver arowana (against Cherry shrimp): no data on whether it eats them, so no warning is not a pass",
       "Predation not researched for Cherry shrimp (against Silver arowana): no data on whether it eats them, so no warning is not a pass"
      ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
+     "Compatibility concern: Silver arowana with Cherry shrimp: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair).",
      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
     ],
     "support": [],
@@ -1177,8 +1183,8 @@
     "filterLoad": "ok 35%"
    },
    "pairs": {
-    "arowana > cherryshrimp": "prey: none; add cherryshrimp to arowana: nothing",
-    "cherryshrimp > arowana": "prey: none; add arowana to cherryshrimp: nothing"
+    "arowana > cherryshrimp": "prey: none; add cherryshrimp to arowana: compatibility: it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Silver arowana)",
+    "cherryshrimp > arowana": "prey: none; add arowana to cherryshrimp: compatibility: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Cherry shrimp)"
    },
    "plants": null
   },
