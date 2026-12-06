@@ -28,6 +28,8 @@ export function checklistOf(T: TankSetup): Checklist {
   const done = steps.filter(s => s.done).length;
   return { steps, done, all: done === steps.length };
 }
+/** B-25: where "Make it mine" goes: the first setup step still undone (a finished tank, or one with every step done, opens Tank as before). */
+export const nextUndoneSection = (T: TankSetup): SectionId => checklistOf(T).steps.find(s => !s.done)?.section ?? 'tank';
 /** A "new tank": nothing has been designed yet beyond the tank itself. */
 export const isNewTank = (T: TankSetup): boolean => T.items.length === 0 && T.fish.length === 0;
 
