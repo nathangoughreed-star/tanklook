@@ -24,6 +24,14 @@ describe('finArt', () => {
     expect(prev).toBeLessThan(0.01);
   });
 
+  it('on: cruise wobble (calm 0.85-1.0 at 60 ms steps) and a slow coast-down (1 to 0.1 over 4 s) never brake', () => {
+    FINART.on = true; const w: Record<string, unknown> = { calm: 1 }; let m = 0;
+    for (let i = 0; i < 100; i++) { T += 0.06; w.calm = i % 2 ? 0.86 : 1; finDraw(w); m = Math.max(m, FINART_U.uPecBrk.value); }
+    expect(m).toBe(0);
+    const c: Record<string, unknown> = { calm: 1 }; for (let i = 0; i <= 80; i++) { T += 0.05; c.calm = 1 - 0.9 * i / 80; finDraw(c); m = Math.max(m, FINART_U.uPecBrk.value); }
+    expect(m).toBe(0);
+  });
+
   it('on: steady or rising calm never brakes; explicit pecBrake and force win by max()', () => {
     FINART.on = true; const ud: Record<string, unknown> = { calm: 0.3 };
     for (let i = 0; i < 20; i++) { T += 0.05; ud.calm = Math.min(1, 0.3 + i * 0.03); finDraw(ud); expect(FINART_U.uPecBrk.value).toBe(0); }
