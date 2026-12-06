@@ -15,3 +15,10 @@ export function bhLib(): BhLib | null {
   }
   return lib;
 }
+
+/** R326 height levels (`?levels`): the small table module, loaded on first use the same way. */
+let lv: typeof import('./levels') | null = null, lvStarted = false;
+export function lvLib(): typeof import('./levels') | null {
+  if (!lv && !lvStarted) { lvStarted = true; void import('./levels').then(m => { lv = m; }); }
+  return lv;
+}

@@ -1,0 +1,27 @@
+{
+ "label": "on",
+ "species": "kuhli",
+ "ids": [
+  [
+   7,
+   100
+  ],
+  [
+   8,
+   100
+  ],
+  [
+   9,
+   100
+  ]
+ ],
+ "fishInTank": 38,
+ "stepMsMean": 0.8738999999860922,
+ "stepMsMedian": 0.699999988079071,
+ "stepMsP95": 1.7000000029802322,
+ "restShare": 0.6695560371172973,
+ "speedBLmedian": 0.006179777337845563,
+ "speedBLp95": 0.6165036849172598,
+ "speedBLmax": 2.2789015786098203,
+ "simSeconds": 300
+}
