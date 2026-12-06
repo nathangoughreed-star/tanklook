@@ -961,12 +961,14 @@
       "verified": "2026-12-06T03:05:14Z"
     },
     "R315": {
-      "next": "claude",
-      "action": "lane PR1 implementing (R302 backlog under R312)",
-      "state": "executing",
+      "next": "nathan",
+      "action": "B-16 price override committed on branch (af48201a0), 12 new tests + related suites pass; NOT queued: UI not yet verified on screen (preview needs approval)",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T03:06:25Z"
+      "verified": "2026-12-06T03:19:33Z",
+      "question": "Approve the Browser preview in the Claude app so PR1 can screenshot the Your own prices panel and queue B-16?",
+      "recommendation": "Approve; PR1 then verifies and queues in one step"
     },
     "R316": {
       "next": "claude",
