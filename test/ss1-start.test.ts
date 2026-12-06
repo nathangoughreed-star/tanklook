@@ -1,6 +1,6 @@
 // SS1: the new UI's Start sheet rules.
 import { describe, it, expect } from 'vitest';
-import { shouldWelcome, markWelcomed, doorsFor, blankKinds, WELCOME_KEY } from '../src/shell/logic/start';
+import { shouldWelcome, nearEmpty, markWelcomed, doorsFor, blankKinds, WELCOME_KEY } from '../src/shell/logic/start';
 
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
 
@@ -32,5 +32,21 @@ describe('SS1 start sheet', () => {
   it('the blank door offers the aquarium kinds', () => {
     const k = blankKinds().map(x => x.kind);
     expect(k).toContain('freshwater'); expect(k).toContain('saltwater');
+  });
+});
+
+describe('B-26 near-empty counts a chosen catalogue tank as work', () => {
+  const box = (o: object = {}) => ({ fish: [], items: [], ...o });
+  it('the default box with nothing, or with one fish, is the bare box', () => {
+    expect(nearEmpty({ tanks: [box()] })).toBe(true);
+    expect(nearEmpty({ tanks: [box({ fish: [{}] })] })).toBe(true);
+  });
+  it('equipment alone does not count: default box + one betta + a chosen filter is still the bare box (EV1)', () => {
+    expect(nearEmpty({ tanks: [box({ fish: [{}], tech: { filters: [{ kind: 'hob' }], heaters: [{}] }, light: { product: 'L1' } })] })).toBe(true);
+  });
+  it('a chosen catalogue tank with nothing else is work; so is a 5 gal betta setup', () => {
+    expect(nearEmpty({ tanks: [box({ product: 'tank-5g' })] })).toBe(false);
+    expect(nearEmpty({ tanks: [box({ product: 'tank-5g', fish: [{}] })] })).toBe(false);
+    expect(shouldWelcome({ tanks: [box({ product: 'tank-5g', fish: [{}] })] }, undefined, mem())).toBe(false);
   });
 });
