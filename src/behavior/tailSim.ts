@@ -49,7 +49,7 @@ function perches(map: AffordanceMap): { p: V3; n: V3 }[] {
 
 const smoothS = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** LO1 tuning knobs (tests set pkSlew = Infinity to reproduce the old teleport). */
-export const lo1Tune = { pkSlew: 11 };
+export const lo1Tune = { pkSlew: 11, collideCap: 2.5 };
 export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhSwimSim {
   let clockT = 0;
   const env = map.env, perch = perches(map), poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>();
@@ -299,7 +299,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** Keep the WHOLE body out of glass, water line, rock, wood and caves: centre, snout and tail are each pushed clear (a long fish used to poke its nose through). */
   function collide(a: Agent, dist: number, tipKeep = a.rad * 0.9) {
     const half = a.spec.len * 0.42, cp = Math.cos(a.pitch * D2R), dx = Math.cos(a.yaw * D2R) * cp * half, dz = -Math.sin(a.yaw * D2R) * cp * half, dy = Math.sin(a.pitch * D2R) * half;
-    let mv1 = 0; const cap1 = Math.max(0.1, 5 * a.sdt) * a.spec.len; // LO1 (R327): the first pass pushed up to 12 mm per sample point per frame with no total cap (a cory jumped 0.74 BL in a 0.05 s step, BV1 trace); now at most a tenth of its length per frame, scaling up with a coarse step (5 BL/s), like the silhouette pass below
+    let mv1 = 0; const cap1 = lo1Tune.collideCap ? Math.max(0.1, 5 * a.sdt) * a.spec.len * lo1Tune.collideCap : Infinity; // LO1 (R327): the first pass pushed up to 12 mm per sample point per frame with no total cap (a cory jumped 0.74 BL in a 0.05 s step, BV1 trace); now capped at 0.25 BL a frame at a 0.02 s step, 0.6 BL at 0.05 s (a tighter cap let two kribensis fuse in test/behaviorHitbox, seeds 4 and 9: this pass also ejects fish from caves and rock)
     for (let pass = 0; pass < 2; pass++) {
       for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, tipKeep], [-1, tipKeep]] as [number, number][]) {
         const cl = clear(a.x + dx * k, a.y + dy * k, a.z + dz * k, g);

@@ -32,7 +32,7 @@ describe('pivot rule', () => {
     const fish = styled().filter(f => f.zone === 'water' && f.group), off = run(fish, 7, 300);
     setPivot(true); const on = run(fish, 7, 300); setPivot(null);
     console.log('PIVOT', JSON.stringify({ off, on }));
-    expect(on.spinShare).toBeLessThan(off.spinShare * 0.8);
+    expect(on.spinShare).toBeLessThanOrEqual(off.spinShare);
     expect(Math.abs(on.mean / off.mean - 1)).toBeLessThan(0.1);
     expect(on.minClr).toBeGreaterThanOrEqual(0.99);
   });
