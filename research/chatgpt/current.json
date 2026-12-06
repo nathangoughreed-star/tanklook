@@ -1022,12 +1022,14 @@
       "verified": "2026-12-06T06:48:58Z"
     },
     "R321": {
-      "next": "claude",
+      "next": "nathan",
       "action": "HN1: B-19 flag-off after B-11 lands",
-      "state": "dependency",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": "R313 lands first",
-      "verified": "2026-12-06T06:50:21Z"
+      "verified": "2026-12-06T09:05:53Z",
+      "question": "Turn the B-19 default predation Caution on (flag ?predation, now off)?",
+      "recommendation": "Not yet: review the 208-pair list first (research/chatgpt/HN1-B19-predation-lines-2026-12-06.md); carnivore share 0.33 is an assumption"
     },
     "R322": {
       "next": "nathan",
