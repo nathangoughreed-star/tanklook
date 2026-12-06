@@ -14,7 +14,6 @@ import { emptyBrief } from '../src/ui/setupBrief';
 import { clearPairCache, nextPair, type PoolMetrics } from '../src/scene/pairGen';
 import { applyQuickPrefs, emptyAnswers, type QuickAnswers } from '../src/scene/quickPrefs';
 import { QUICK_ARCHETYPES } from '../src/scene/quickArchetypes';
-import { ARCHETYPES } from '../src/scene/archetypes';
 import { volume } from '../src/scene/physics';
 import type { CandidateRecord, DiscoverySession, HabitatDirection } from '../src/scene/discoveryTypes';
 import type { TankSetup } from '../src/scene/types';
@@ -46,8 +45,8 @@ const WORLDS: HabitatDirection[] = ['unsure', 'freshwater', 'saltwater'];
 const LOCKS = ['none', 'tank', 'animals'] as const;
 const STATES = ['stocked', 'new'] as const;
 
-const archIds = new Set(ARCHETYPES.map(a => a.id));
-const lookOf = (r: CandidateRecord) => { const id = r.snapshot.layout.id; return { look: id, catalogue: archIds.has(id), title: r.facts.title, gal: Math.round(volume(r.snapshot.tank).litres / 3.785 * 10) / 10, world: r.snapshot.water.on ? (r.snapshot.water.salt ? 'saltwater' : 'freshwater') : 'dry', key: r.key }; };
+/** A look is its title: a catalogue look is named ("Dutch Garden"), a variation of the project is "Freshwater tank: <animals>". */
+const lookOf = (r: CandidateRecord) => { const id = r.snapshot.layout.id; return { look: r.facts.title, layout: id, catalogue: !/ tank: /.test(r.facts.title), title: r.facts.title, gal: Math.round(volume(r.snapshot.tank).litres / 3.785 * 10) / 10, world: r.snapshot.water.on ? (r.snapshot.water.salt ? 'saltwater' : 'freshwater') : 'dry', key: r.key }; };
 
 function session(brief: ReturnType<typeof emptyBrief>, tank: TankSetup, direction: HabitatDirection) {
   clearPairCache();
@@ -68,7 +67,7 @@ describe.skipIf(!ON)('FM1 B-32 coverage replay (set FM1_B32=1)', () => {
   it('replays every cell and writes the raw data', () => {
     fs.mkdirSync(OUT, { recursive: true });
     const cells: { briefId: string; world: HabitatDirection; lock: string; state: string }[] = [];
-    for (const b of BRIEFS) for (const w of WORLDS) for (const l of LOCKS) for (const st of STATES) { if (l === 'animals' && st === 'new') continue; cells.push({ briefId: b.id, world: w, lock: l, state: st }); }
+    for (const b of BRIEFS) for (const w of WORLDS) for (const l of LOCKS) for (const st of STATES) { if (st === 'new' && !(b.id === 'none' && l === 'none')) continue; cells.push({ briefId: b.id, world: w, lock: l, state: st }); }
     const picked = cells.filter((c: { briefId: string; world: string; lock: string; state: string }) => !ONLY || `${c.briefId}/${c.world}/${c.lock}/${c.state}`.includes(ONLY)).slice(0, LIMIT || undefined);
     const out: unknown[] = [];
     for (const [n, c] of picked.entries()) {
