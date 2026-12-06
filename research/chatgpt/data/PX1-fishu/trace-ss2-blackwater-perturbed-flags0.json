@@ -1,0 +1,61 @@
+{
+ "view": "ss2-blackwater",
+ "flags": false,
+ "mode": "perturbed",
+ "fish": 48,
+ "meshes": 432,
+ "draws": 432,
+ "steps": 4,
+ "stepsWhereAvsA2Differ": 0,
+ "stepsWhereOffVsOnDiffer": 0,
+ "detail": [
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 432,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 432,
+    "first": null
+   }
+  },
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 432,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 432,
+    "first": null
+   }
+  },
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 432,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 432,
+    "first": null
+   }
+  },
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 432,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 432,
+    "first": null
+   }
+  }
+ ]
+}

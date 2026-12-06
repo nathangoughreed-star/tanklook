@@ -6,7 +6,10 @@
 // strength: 0 = the still pose, which is what picking, the selection box and exports see). Every fish part that must
 // move with the body shares this code: the card, the body, and the outline shell.
 import * as THREE from 'three';
-import { MOUTH_U, MOUTH_DECL, MOUTH_VERT, mouthDraw } from './mouth'; // MG2: articulated mouth, jaw and gill cover (mouth.ts)
+import { FINART_U } from './finArt';
+import { LIP_U } from './lipDrive';
+import { PO1_FISHU } from './po1';
+import { MOUTH, MOUTH_U, MOUTH_DECL, MOUTH_VERT, mouthDraw } from './mouth'; // MG2: articulated mouth, jaw and gill cover (mouth.ts)
 
 /** The shared swim uniform: x time in seconds, y strength (0 = still). The viewer sets it per frame. */
 export const SWIM = { ...MOUTH_U, uSwim: { value: new THREE.Vector2(0, 0) }, uCalm: { value: 1 }, uBreath: { value: 0 }, uBeatT: { value: -1 }, uBend: { value: 0 }, uUnd: { value: 0 }, uCurl: { value: 0 }, uSS: { value: 0 }, uDip: { value: 0 }, uFold: { value: 0 }, uFlare: { value: 0 }, uDFold: { value: 0 }, uFnMo: { value: 1 }, uFnRay: { value: 1 }, uThrust: { value: -1 }, uFinAmp: { value: 1 }, uFinCalm: { value: 0 }, uPelvAmp: { value: 1 }, uHeadWhip: { value: new THREE.Vector2(0, 6) }, uContact: { value: 0 }, uContactN: { value: new THREE.Vector3(0, 1, 0) }, uRest: { value: 0.15 }, uSwL: { value: 0 }, uSwO: { value: new THREE.Vector2(0, 0) } }; // uBeatT: this fish's own beat clock, s (roam.ts; quicker in a current), -1 = use the shared time // uCalm (FB1): this fish's tail-beat strength, set per draw by `hookCalm` (1 = the usual beat, near 0 = hovering, above 1 = a wriggle)
@@ -94,12 +97,14 @@ if (uSwim.y > 0.0 && aRig > 0.5) { vec3 swRg = swimRig(0.5 - transformed.x); tra
 /** Gives every swim-shaded mesh under `root` a per-draw tail strength read from `root.userData.calm` (default 1), so one fish can hover while the next beats on (the materials are shared between fish). */
 // uSwO carries a per-fish offset so two fish side by side never undulate in step
 const _cq = new THREE.Quaternion();
+// The per-mesh uniform push, unchanged from before PX1 (flag `?po1=fishu` off runs exactly this, once per mesh).
+function hookDraw(root: THREE.Object3D) { mouthDraw(root.userData); SWIM.uCalm.value = (root.userData.calm as number | undefined) ?? 1; SWIM.uBreath.value = (root.userData.breath as number | undefined) ?? 0; SWIM.uBeatT.value = (root.userData.beatT as number | undefined) ?? -1; SWIM.uBend.value = (root.userData.bend as number | undefined) ?? 0; SWIM.uUnd.value = (root.userData.und as number | undefined) ?? 0; SWIM.uCurl.value = (root.userData.curl as number | undefined) ?? 0; SWIM.uSS.value = (root.userData.ss as number | undefined) ?? 0; SWIM.uDip.value = (root.userData.dip as number | undefined) ?? 0; SWIM.uFold.value = (root.userData.fold as number | undefined) ?? 0; SWIM.uFlare.value = (root.userData.flare as number | undefined) ?? 0; SWIM.uThrust.value = (root.userData.thrust as number | undefined) ?? -1; SWIM.uFinAmp.value = (root.userData.finAmp as number | undefined) ?? 1; SWIM.uFinCalm.value = (root.userData.finCalm as number | undefined) ?? 0; SWIM.uPelvAmp.value = (root.userData.pelvicAmp as number | undefined) ?? 1; SWIM.uHeadWhip.value.set((root.userData.headWhip as number | undefined) ?? 0, (root.userData.headWhipHz as number | undefined) ?? 6); SWIM.uContact.value = (root.userData.contact as number | undefined) ?? 0; { const cn = root.userData.contactN as [number, number, number] | undefined; if (cn && SWIM.uContact.value > 0) SWIM.uContactN.value.set(cn[0], cn[1], cn[2]).applyQuaternion(_cq.copy(root.quaternion).invert()); else SWIM.uContactN.value.set(0, 1, 0); } SWIM.uRest.value = (root.userData.restY as number | undefined) ?? 0.15; SWIM.uSwL.value = ((root.userData.roam ?? root.userData.cling) as { spec: { len: number } } | undefined)?.spec.len ?? 0; { const id = (((root.userData.roam ?? root.userData.cling) as { spec: { id: number } } | undefined)?.spec.id ?? 0); SWIM.uSwO.value.set(root.position.x + id * 137.3, root.position.z + id * 71.1); } }
 export function hookCalm(root: THREE.Object3D) {
   // R208: three uploads a built-in material's uniforms only when the material CHANGES between two draws (WebGLRenderer refreshMaterial; `uniformsNeedUpdate` is honoured for ShaderMaterial
   // alone). Fish of one species share their materials, and an opaque layer sorts next to the same layer of the next fish, so the second fish was drawn with the FIRST fish's bend, wave
   // and curl: a ghost body in a different pose, jumping from fish to fish as the camera turned (Nathan 2026-11-28: it vanished only when layer 0, the body, was hidden). Each fish
   // therefore gets its own copy of every built-in material it draws with (the compiled program is shared: same patch and cache key), so the uniforms refresh at every fish.
-  const own = new Map<THREE.Material, THREE.Material>();
+  const own = new Map<THREE.Material, THREE.Material>(), rec = newFishRec(); // PX1 `?po1=fishu`: rec = this fish's uniform record for the current render call
   root.traverse(o => {
     const mesh = o as THREE.Mesh;
     let mat = mesh.material as THREE.Material | undefined;
@@ -110,7 +115,48 @@ export function hookCalm(root: THREE.Object3D) {
       if (!c) { c = mat.clone(); c.onBeforeCompile = mat.onBeforeCompile; c.customProgramCacheKey = mat.customProgramCacheKey; c.userData = { ...mat.userData, perFish: true }; own.set(mat, c); } // a shallow copy: clone() JSON-copies userData and drops its functions (the fins' flex patch `pre`)
       mesh.material = c; mat = c;
     }
-    mesh.onBeforeRender = () => { mouthDraw(root.userData); SWIM.uCalm.value = (root.userData.calm as number | undefined) ?? 1; SWIM.uBreath.value = (root.userData.breath as number | undefined) ?? 0; SWIM.uBeatT.value = (root.userData.beatT as number | undefined) ?? -1; SWIM.uBend.value = (root.userData.bend as number | undefined) ?? 0; SWIM.uUnd.value = (root.userData.und as number | undefined) ?? 0; SWIM.uCurl.value = (root.userData.curl as number | undefined) ?? 0; SWIM.uSS.value = (root.userData.ss as number | undefined) ?? 0; SWIM.uDip.value = (root.userData.dip as number | undefined) ?? 0; SWIM.uFold.value = (root.userData.fold as number | undefined) ?? 0; SWIM.uFlare.value = (root.userData.flare as number | undefined) ?? 0; SWIM.uThrust.value = (root.userData.thrust as number | undefined) ?? -1; SWIM.uFinAmp.value = (root.userData.finAmp as number | undefined) ?? 1; SWIM.uFinCalm.value = (root.userData.finCalm as number | undefined) ?? 0; SWIM.uPelvAmp.value = (root.userData.pelvicAmp as number | undefined) ?? 1; SWIM.uHeadWhip.value.set((root.userData.headWhip as number | undefined) ?? 0, (root.userData.headWhipHz as number | undefined) ?? 6); SWIM.uContact.value = (root.userData.contact as number | undefined) ?? 0; { const cn = root.userData.contactN as [number, number, number] | undefined; if (cn && SWIM.uContact.value > 0) SWIM.uContactN.value.set(cn[0], cn[1], cn[2]).applyQuaternion(_cq.copy(root.quaternion).invert()); else SWIM.uContactN.value.set(0, 1, 0); } SWIM.uRest.value = (root.userData.restY as number | undefined) ?? 0.15; SWIM.uSwL.value = ((root.userData.roam ?? root.userData.cling) as { spec: { len: number } } | undefined)?.spec.len ?? 0; { const id = (((root.userData.roam ?? root.userData.cling) as { spec: { id: number } } | undefined)?.spec.id ?? 0); SWIM.uSwO.value.set(root.position.x + id * 137.3, root.position.z + id * 71.1); } (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
-    { const ob = mesh.onBeforeRender; mesh.onBeforeRender = (...a) => { SWIM.uDFold.value = (root.userData.dfold as number | undefined) ?? 0; (ob as (...x: unknown[]) => void)(...a); }; } // R254: the folded share of the median fins (roam.ts)
+    mesh.onBeforeRender = () => { hookDraw(root); (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
+    { const ob = mesh.onBeforeRender; mesh.onBeforeRender = (...a) => { if (FISHU.on) { fishuDraw(root, rec, mat, a[0]); return; } SWIM.uDFold.value = (root.userData.dfold as number | undefined) ?? 0; (ob as (...x: unknown[]) => void)(...a); }; } // R254: the folded share of the median fins (roam.ts)
   });
+}
+
+// ---- PX1 `?po1=fishu` (default OFF): each fish's uniforms are computed ONCE per render call and copied from a flat record (design: research/programs/px1-fish-uniform-design.md, option A).
+// Exact by construction: the first mesh of a fish in a render call runs `hookDraw` itself (the unchanged code), then the resulting shared-uniform values are snapshotted into the fish's record. Later meshes of the
+// same fish in the same render call (renderer.info.render.frame) copy the record, or copy nothing when the previous hook call was the same fish (the shared uniforms still hold its values). No shader text changes.
+export const FISHU = { on: PO1_FISHU };
+if (typeof window !== 'undefined') (window as unknown as { __fishuSet?: (on: boolean) => void }).__fishuSet = on => { FISHU.on = on; };
+interface FishRec { f: number; r: unknown; sw: Float64Array; mo: Float64Array; moA: Float32Array | null; wroteMo: boolean }
+const newFishRec = (): FishRec => ({ f: -1, r: null, sw: new Float64Array(26), mo: new Float64Array(10), moA: null, wroteMo: false });
+const FU = { last: null as FishRec | null, frame: -1, ren: null as unknown, moA: null as Float32Array | null }; // last record pushed to the shared uniforms; the render call it was in; the anatomy array the shared uMoA..uMoH hold
+function fishuDraw(root: THREE.Object3D, rec: FishRec, mat: THREE.Material, renderer: unknown) {
+  const fr = (renderer as { info?: { render?: { frame?: number } } } | undefined)?.info?.render?.frame;
+  if (fr === undefined) { SWIM.uDFold.value = (root.userData.dfold as number | undefined) ?? 0; hookDraw(root); FU.last = null; }
+  else {
+    if (fr !== FU.frame || FU.ren !== renderer) { FU.frame = fr; FU.ren = renderer; FU.last = null; FU.moA = null; } // a new render call: nothing about the shared uniforms is known
+    if (rec.f !== fr || rec.r !== renderer) { // first mesh of this fish in this render call: the unchanged code, then snapshot
+      SWIM.uDFold.value = (root.userData.dfold as number | undefined) ?? 0; hookDraw(root); snapRec(rec, root.userData.moA as Float32Array | undefined); rec.f = fr; rec.r = renderer; FU.last = rec;
+    } else if (FU.last !== rec) { pushRec(rec); FU.last = rec; }
+  }
+  (mat as THREE.ShaderMaterial).uniformsNeedUpdate = true;
+}
+const SW_KEYS = ['uCalm', 'uBreath', 'uBeatT', 'uBend', 'uUnd', 'uCurl', 'uSS', 'uDip', 'uFold', 'uFlare', 'uThrust', 'uFinAmp', 'uFinCalm', 'uPelvAmp', 'uContact', 'uRest', 'uSwL', 'uDFold'] as const;
+function snapRec(r: FishRec, a: Float32Array | undefined) {
+  const s = r.sw, S = SWIM as unknown as Record<string, { value: number }>;
+  for (let i = 0; i < 18; i++) s[i] = S[SW_KEYS[i]].value;
+  s[18] = SWIM.uHeadWhip.value.x; s[19] = SWIM.uHeadWhip.value.y; s[20] = SWIM.uContactN.value.x; s[21] = SWIM.uContactN.value.y; s[22] = SWIM.uContactN.value.z; s[23] = SWIM.uSwO.value.x; s[24] = SWIM.uSwO.value.y;
+  const m = r.mo, K = MOUTH_U.uMoK.value; m[0] = K.x; m[1] = K.y; m[2] = K.z; m[3] = K.w; m[4] = MOUTH_U.uMoB.value; m[5] = MOUTH_U.uMoM.value; m[6] = FINART_U.uPecBrk.value; m[7] = FINART_U.uPecTurn.value; m[8] = FINART_U.uPecRev.value; m[9] = LIP_U.uBrb.value;
+  r.wroteMo = !!a && MOUTH.on; r.moA = a ?? null;
+  FU.moA = r.wroteMo ? a! : null; // hookDraw has just written this fish's anatomy into the shared uniforms; with none, the previous fish's stay and nothing is known
+}
+function pushRec(r: FishRec) {
+  const s = r.sw, S = SWIM as unknown as Record<string, { value: number }>;
+  for (let i = 0; i < 18; i++) S[SW_KEYS[i]].value = s[i];
+  SWIM.uHeadWhip.value.set(s[18], s[19]); SWIM.uContactN.value.set(s[20], s[21], s[22]); SWIM.uSwO.value.set(s[23], s[24]);
+  const m = r.mo; MOUTH_U.uMoK.value.set(m[0], m[1], m[2], m[3]); MOUTH_U.uMoB.value = m[4]; MOUTH_U.uMoM.value = m[5]; FINART_U.uPecBrk.value = m[6]; FINART_U.uPecTurn.value = m[7]; FINART_U.uPecRev.value = m[8]; LIP_U.uBrb.value = m[9];
+  const a = r.moA;
+  if (r.wroteMo && a && FU.moA !== a) {
+    MOUTH_U.uMoA.value.fromArray(a, 0); MOUTH_U.uMoJ.value.fromArray(a, 4); MOUTH_U.uMoY.value.fromArray(a, 8);
+    const R = MOUTH_U.uMoR.value.elements, H = MOUTH_U.uMoH.value.elements; for (let i = 0; i < 16; i++) { R[i] = a[12 + i]; H[i] = a[28 + i]; }
+    FU.moA = a;
+  }
 }

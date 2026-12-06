@@ -1,0 +1,60 @@
+{
+ "view": "planted",
+ "flags": false,
+ "mode": "natural",
+ "fish": 31,
+ "meshes": 285,
+ "draws": 285,
+ "steps": 1,
+ "stepsWhereAvsA2Differ": 0,
+ "stepsWhereOffVsOnDiffer": 0,
+ "detail": [
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   }
+  }
+ ],
+ "stills": [
+  {
+   "total": 790772,
+   "aVsA2": {
+    "pixelsDiffer": 4,
+    "maxChannelDiff": 1
+   },
+   "aVsB": {
+    "pixelsDiffer": 9,
+    "maxChannelDiff": 1
+   }
+  },
+  {
+   "total": 790772,
+   "aVsA2": {
+    "pixelsDiffer": 11,
+    "maxChannelDiff": 1
+   },
+   "aVsB": {
+    "pixelsDiffer": 12,
+    "maxChannelDiff": 1
+   }
+  },
+  {
+   "total": 790772,
+   "aVsA2": {
+    "pixelsDiffer": 10,
+    "maxChannelDiff": 1
+   },
+   "aVsB": {
+    "pixelsDiffer": 9,
+    "maxChannelDiff": 1
+   }
+  }
+ ]
+}

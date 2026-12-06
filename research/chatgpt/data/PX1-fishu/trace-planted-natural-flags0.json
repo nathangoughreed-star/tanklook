@@ -1,0 +1,61 @@
+{
+ "view": "planted",
+ "flags": false,
+ "mode": "natural",
+ "fish": 31,
+ "meshes": 285,
+ "draws": 285,
+ "steps": 4,
+ "stepsWhereAvsA2Differ": 0,
+ "stepsWhereOffVsOnDiffer": 0,
+ "detail": [
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   }
+  },
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   }
+  },
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   }
+  },
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 285,
+    "first": null
+   }
+  }
+ ]
+}
