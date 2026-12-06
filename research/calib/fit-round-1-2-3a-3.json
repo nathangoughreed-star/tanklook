@@ -11,8 +11,8 @@
   "pairs": 0
  },
  "solver": {
-  "it": 60,
-  "gnorm": 0.000037000948719919416
+  "it": 52,
+  "gnorm": 5.780501190534305e-8
  },
  "skipped": [
   "ngr-ai 2:f10 focal.ideal: set aside on review (the ideal counts are preferred counts with 8 gouramis held, \"they do not imply the combination becomes green\"; the caution comes from gourami territory, not room)",
@@ -38,41 +38,41 @@
  ],
  "rows": 182,
  "held": 10,
- "g": 0.9426,
+ "g": 0.9425,
  "f": 1.0074,
  "class": {
-  "big": 1.0627,
+  "big": 1.0628,
   "invert": 0.8928,
   "mid": 1.1603,
   "tiny": 0.895
  },
  "species": {
   "amano": {
-   "mult": 0.8415,
+   "mult": 0.8414,
    "own": 1,
    "cls": "invert",
    "answers": 0
   },
   "bristlenose": {
-   "mult": 1.1179,
+   "mult": 1.1178,
    "own": 1.0222,
    "cls": "mid",
    "answers": 12
   },
   "bronzecory": {
-   "mult": 1.1182,
-   "own": 1.0224,
+   "mult": 1.1179,
+   "own": 1.0223,
    "cls": "mid",
    "answers": 27
   },
   "cardinal": {
-   "mult": 0.7996,
+   "mult": 0.7995,
    "own": 0.9478,
    "cls": "tiny",
    "answers": 5
   },
   "cherrybarb": {
-   "mult": 1.0148,
+   "mult": 1.0147,
    "own": 0.9279,
    "cls": "mid",
    "answers": 4
@@ -91,42 +91,42 @@
   },
   "cpd": {
    "mult": 1.0226,
-   "own": 1.2122,
+   "own": 1.2123,
    "cls": "tiny",
    "answers": 14
   },
   "dwarfgourami": {
-   "mult": 1.0784,
+   "mult": 1.0783,
    "own": 0.9861,
    "cls": "mid",
    "answers": 6
   },
   "dwarfpencil": {
-   "mult": 0.7924,
+   "mult": 0.7923,
    "own": 0.9393,
    "cls": "tiny",
    "answers": 7
   },
   "ember": {
    "mult": 0.8911,
-   "own": 1.0563,
+   "own": 1.0564,
    "cls": "tiny",
    "answers": 11
   },
   "gourami": {
-   "mult": 1.0937,
+   "mult": 1.0936,
    "own": 1,
    "cls": "mid",
    "answers": 0
   },
   "guppy": {
-   "mult": 0.6749,
+   "mult": 0.6748,
    "own": 0.8,
    "cls": "tiny",
    "answers": 15
   },
   "harlequin": {
-   "mult": 1.0937,
+   "mult": 1.0936,
    "own": 1,
    "cls": "mid",
    "answers": 0
@@ -138,7 +138,7 @@
    "answers": 7
   },
   "hillstream": {
-   "mult": 0.8453,
+   "mult": 0.8452,
    "own": 1.002,
    "cls": "tiny",
    "answers": 8
@@ -150,32 +150,32 @@
    "answers": 3
   },
   "kadango": {
-   "mult": 1.0017,
+   "mult": 1.0016,
    "own": 1,
    "cls": "big",
    "answers": 1
   },
   "kribensis": {
-   "mult": 1.0895,
+   "mult": 1.0894,
    "own": 0.9962,
    "cls": "mid",
    "answers": 1
   },
   "kuhli": {
-   "mult": 1.1837,
+   "mult": 1.1836,
    "own": 1.0823,
    "cls": "mid",
    "answers": 4
   },
   "molly": {
    "mult": 1.1361,
-   "own": 1.0388,
+   "own": 1.0389,
    "cls": "mid",
    "answers": 8
   },
   "neon": {
    "mult": 0.9781,
-   "own": 1.1594,
+   "own": 1.1595,
    "cls": "tiny",
    "answers": 10
   },
@@ -186,55 +186,55 @@
    "answers": 16
   },
   "pandacory": {
-   "mult": 0.8468,
-   "own": 1.0038,
+   "mult": 0.8466,
+   "own": 1.0037,
    "cls": "tiny",
    "answers": 55
   },
   "peacock": {
-   "mult": 1.0937,
+   "mult": 1.0936,
    "own": 1,
    "cls": "mid",
    "answers": 0
   },
   "peapuffer": {
-   "mult": 0.8203,
-   "own": 0.9723,
+   "mult": 0.8202,
+   "own": 0.9724,
    "cls": "tiny",
    "answers": 13
   },
   "platy": {
-   "mult": 0.8596,
+   "mult": 0.8595,
    "own": 1.0189,
    "cls": "tiny",
    "answers": 4
   },
   "pygmycory": {
-   "mult": 0.7869,
-   "own": 0.9327,
+   "mult": 0.7868,
+   "own": 0.9328,
    "cls": "tiny",
    "answers": 18
   },
   "rummynose": {
-   "mult": 0.8291,
-   "own": 0.9828,
+   "mult": 0.8287,
+   "own": 0.9824,
    "cls": "tiny",
    "answers": 11
   },
   "sae": {
-   "mult": 1.0292,
+   "mult": 1.0291,
    "own": 1.0274,
    "cls": "big",
    "answers": 4
   },
   "sterbai": {
-   "mult": 1.091,
+   "mult": 1.0908,
    "own": 0.9975,
    "cls": "mid",
    "answers": 1
   },
   "syno": {
-   "mult": 1.0017,
+   "mult": 1.0016,
    "own": 1,
    "cls": "big",
    "answers": 1
@@ -246,7 +246,7 @@
    "answers": 21
   },
   "yellowlab": {
-   "mult": 1.0937,
+   "mult": 1.0936,
    "own": 1,
    "cls": "mid",
    "answers": 0
@@ -256,16 +256,16 @@
   "d:guppy"
  ],
  "bias": {
-  "chatgpt": -0.13570179332959448,
-  "chatgpt-high": 0.02242848685551908,
-  "ngr": 0.09711821080218795,
-  "ngr-ai": 0.015007328436455138
+  "chatgpt": -0.13575698247634282,
+  "chatgpt-high": 0.022468319529835495,
+  "ngr": 0.09718816136903692,
+  "ngr-ai": 0.014950483552538824
  },
  "error": {
-  "heldBefore": 0.2191901700808157,
-  "heldAfter": 0.21464996913130702,
-  "fitBefore": 0.3562456626305657,
-  "fitAfter": 0.321928646344985,
+  "heldBefore": 0.21797451059507778,
+  "heldAfter": 0.21384075968969116,
+  "fitBefore": 0.35624358175413395,
+  "fitAfter": 0.3219300776554371,
   "disagreement": null
  },
  "kinds": {
@@ -392,5 +392,5 @@
   "concern -> no": 2,
   "concern -> yes": 1
  },
- "tables": "round 1: current engine, 2026-11-15; round 2: current engine, 2026-11-15; round 3a: current engine, 2026-11-15; round 3: current engine, 2026-11-15"
+ "tables": "round 1: current engine, 2026-12-06; round 2: current engine, 2026-12-06; round 3a: current engine, 2026-12-06; round 3: current engine, 2026-12-06"
 }

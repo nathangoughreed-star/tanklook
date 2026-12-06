@@ -1,19 +1,19 @@
 # Expert calibration, fit of round 1+2+3a+3
 
-4 experts (chatgpt, chatgpt-high, ngr, ngr-ai), 182 answers, 10 on held-out anchors. Noise 0.200 (log) from 0 repeat pairs. Engine readings: round 1: current engine, 2026-11-15; round 2: current engine, 2026-11-15; round 3a: current engine, 2026-11-15; round 3: current engine, 2026-11-15.
+4 experts (chatgpt, chatgpt-high, ngr, ngr-ai), 182 answers, 10 on held-out anchors. Noise 0.200 (log) from 0 repeat pairs. Engine readings: round 1: current engine, 2026-12-06; round 2: current engine, 2026-12-06; round 3a: current engine, 2026-12-06; round 3: current engine, 2026-12-06.
 
 ## Error (rms of log reading at the experts' counts)
 
 | | before | after |
 |---|---|---|
-| held-out anchors | 0.219 | 0.215 |
+| held-out anchors | 0.218 | 0.214 |
 | fitted tanks | 0.356 | 0.322 |
 
 Inter-expert disagreement n/a (no tank answered by two experts yet). Stop rule not met.
 
 ## Multipliers on today's factors
 
-Water (SPACE_PER_L) x0.9426, floor x1.0074. Classes: big +6 %, invert -11 %, mid +16 %, tiny -10 %. Capped at x1.25: d:guppy.
+Water (SPACE_PER_L) x0.9425, floor x1.0074. Classes: big +6 %, invert -11 %, mid +16 %, tiny -10 %. Capped at x1.25: d:guppy.
 
 | species | class | answers | total move | own move |
 |---|---|---|---|---|
