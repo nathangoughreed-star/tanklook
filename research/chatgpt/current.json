@@ -1073,6 +1073,14 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T11:20:37Z"
+    },
+    "R327": {
+      "next": "claude",
+      "action": "LO1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:22:02Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
