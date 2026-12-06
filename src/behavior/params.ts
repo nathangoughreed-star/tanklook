@@ -10,6 +10,9 @@ export function bhParams(search: string = typeof location === 'undefined' ? '' :
 /** BH4 flagged pilot (R278): short curvature-pulse turns for danio. OFF by default; `?pulse` in the URL or `window.__pulseTurn = true` before the tank builds turns it on. */
 export const pulseOn = (): boolean => (typeof window !== 'undefined' && (window as unknown as { __pulseTurn?: boolean }).__pulseTurn === true) || bhParams().on && typeof location !== 'undefined' && new URLSearchParams(location.search).has('pulse');
 
+/** R322 B-34 flagged: tail-beat rate follows speed in the live sim (scene/beatSpeed.ts). OFF by default; `?beatspeed` in the URL or `window.__beatSpeed = true` turns it on. */
+export const beatSpeedOn = (): boolean => typeof window !== 'undefined' && ((window as unknown as { __beatSpeed?: boolean }).__beatSpeed === true || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('beatspeed')));
+
 /** The new behavior system for the pilot species (S2 onward): on with `?bh` or `?scene=bh1`; `__bhSet(false)` (dev console) flips it for an old-vs-new comparison. */
 let override: boolean | null = null;
 export const bhActive = (): boolean => override ?? bhParams().on;

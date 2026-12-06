@@ -6,6 +6,7 @@
 // step() allocates nothing: per-fish state lives in typed arrays, scratch values are locals.
 import { rng } from '../art/paint';
 import { ACT } from './swimTypes';
+import { beatRate, BEAT_EXEMPT } from './beatSpeed';
 import type { MakeSwimSim, SwimField, SwimOpts, SwimPose, SwimSim, SwimmerSpec, V3 } from './swimTypes';
 import { makeIsItem, pickHomes } from './swimHome';
 
@@ -19,6 +20,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
   // BH4 flagged pilot (off unless behavior/mixSim.ts passes a controller): pf = fish whose turns are short curvature pulses, labF = held in the lab tank, kickNow = a burst began this step
   const pc = opts?.pulse ?? null, pf = new Uint8Array(n), labF = new Uint8Array(n), kickNow = new Uint8Array(n), pmv: [number, number] = [0, 0], labTgt = new Float64Array(n).fill(NaN);
   if (pc) for (let i = 0; i < n; i++) pf[i] = pc.flag(fish[i].kind) ? 1 : 0;
+  const bsOn = !!opts?.beatSpeed, bsNo = new Uint8Array(n); for (let i = 0; i < n; i++) bsNo[i] = BEAT_EXEMPT.has(fish[i].kind ?? '') ? 1 : 0; // R322 B-34
   const F = () => new Float64Array(n);
   const px = F(), py = F(), pz = F(), hx = F(), hy = F(), hz = F(), spd = F();
   const dsx = F(), dsy = F(), dsz = F(), gmarg = F(), pace = F(), rad = F(), len = F(), cruise = F(), turn = F(), band0 = F(), band1 = F(), marg = F();
@@ -898,7 +900,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
         if (effS[i] > 0.01) calmT = Math.min(2.2, Math.max(calmT, 0.5) + effS[i]); // working against the current: a wider beat
         calmS[i] += (calmT - calmS[i]) * Math.min(1, dt * (pulsing2 ? 14 : 3));
         { const bT = restS[i] > 0 && isB && mode[i] === REST && dst === 0 && spd[i] < L * 0.05 ? 1 : 0; breathS[i] += (bT - breathS[i]) * Math.min(1, dt * 2); if (restS[i] > 0) P.breath = breathS[i]; }
-        P.fan = fanS[i]; P.calm = calmS[i]; P.dig = sunk; P.beat = 1 + 0.7 * effS[i]; if (sRate[i] > 0) P.sub = mode[i] === MOVE ? subMode[i] : 2; }
+        P.fan = fanS[i]; P.calm = calmS[i]; P.dig = sunk; P.beat = (bsOn && mode[i] === MOVE && dst === 0 && !bsNo[i] ? beatRate(spd[i] / L, L) : 1) * (1 + 0.7 * effS[i]); if (sRate[i] > 0) P.sub = mode[i] === MOVE ? subMode[i] : 2; }
       if (pf[i] === 1) pc!.pose(i, P);
       if (fgS[i] && digK[i] <= 0.001) pt = -16 - 12 * Math.sin(T * 9 + ph2[i]) * Math.sin(T * 1.3 + ph1[i]) ** 2; // BR2: snout down, a quick dip every second or so
       if (hb[i] && hS[i] === 5) pt += -22 + 8 * Math.sin(T * 15 + ph1[i]); // FB3: pecking: the snout bobs at the surface

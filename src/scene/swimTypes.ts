@@ -155,5 +155,6 @@ export interface PulseCtl {
   /** writes the body deformation of fish i into its pose (curl, bend, yaw offset, calm) and clears it when no pulse runs */
   pose(i: number, P: SwimPose): void;
 }
-export interface SwimOpts { pulse?: PulseCtl }
+/** `beatSpeed` (R322 B-34): the tail-beat rate follows speed (Bainbridge), scene/beatSpeed.ts; absent / false = the old rule. */
+export interface SwimOpts { pulse?: PulseCtl; beatSpeed?: boolean }
 export type MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, seed: number, opts?: SwimOpts) => SwimSim;
