@@ -995,12 +995,14 @@
       "verified": "2026-12-06T05:41:23Z"
     },
     "R318": {
-      "next": "claude",
+      "next": "nathan",
       "action": "PE1: B-20 migration after R317, comparisons before retiring old tables",
-      "state": "dependency",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": "R317 first",
-      "verified": "2026-12-06T05:42:44Z"
+      "verified": "2026-12-06T07:29:47Z",
+      "question": "Read the plant trait table before/after (research/plants/b20-before-after.md) and decide: (1) carpet item Monte Carlo (sourced) or HC Cuba (today's values)? (2) may the table's PAR numbers ship as labelled estimates? (3) switch live plant verdicts to the table by default?",
+      "recommendation": "Keep ?traits default OFF until answered; 39 of 216 live verdicts change (root tabs no longer hide crypt/sword/vallisneria at low-tech, algae a note not a hide, redroot floaters need liquid ferts, stems fit at 25 PAR); then migrate consumers one at a time."
     },
     "R319": {
       "next": "claude",
