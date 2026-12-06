@@ -954,11 +954,11 @@
     },
     "R314": {
       "next": "claude",
-      "action": "B-13 mapping landed (build ~1a110c); B-13 grain rule + B-12 plant-eater table queued as one entry (first two attempts failed on the sources ratchet: FINE_GRAIN_MM needed a provenance row, fixed)",
+      "action": "B-13 and B-12 both on main (build 4688); verify on live per R296",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T05:20:13Z"
+      "verified": "2026-12-06T05:38:42Z"
     },
     "R315": {
       "next": "nathan",
