@@ -1,0 +1,61 @@
+{
+ "view": "research/perf/stress-scene.json",
+ "flags": true,
+ "mode": "natural",
+ "fish": 122,
+ "meshes": 1106,
+ "draws": 1106,
+ "steps": 4,
+ "stepsWhereAvsA2Differ": 0,
+ "stepsWhereOffVsOnDiffer": 0,
+ "detail": [
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 1106,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 1106,
+    "first": null
+   }
+  },
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 1106,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 1106,
+    "first": null
+   }
+  },
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 1106,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 1106,
+    "first": null
+   }
+  },
+  {
+   "aVsA2": {
+    "bad": 0,
+    "draws": 1106,
+    "first": null
+   },
+   "aVsB": {
+    "bad": 0,
+    "draws": 1106,
+    "first": null
+   }
+  }
+ ]
+}

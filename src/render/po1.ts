@@ -11,3 +11,9 @@ export function govBudgetFor(search: string | null | undefined): number {
 }
 const fromPage = () => { try { return globalThis.location?.search ?? ''; } catch { return ''; } };
 export const PO1_GOV_MS = govBudgetFor(fromPage());
+/** True for exactly `po1=...fishu...` in a page address search string (PX1 option A, per-fish uniform dedupe in swim.ts; default off). */
+export function fishuFor(search: string | null | undefined): boolean {
+  const v = new URLSearchParams(search ?? '').get('po1');
+  return !!v && v.split(',').some(s => s.trim().toLowerCase() === 'fishu');
+}
+export const PO1_FISHU = fishuFor(fromPage());
