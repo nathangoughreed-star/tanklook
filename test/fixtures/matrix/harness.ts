@@ -87,7 +87,7 @@ function buildOf(animals: AnimalCount[], tankId: string): Build | undefined {
   return bs.filter(meetsNeeds)[0] ?? bs[0];
 }
 
-function fixtureSetup(fx: Fixture): { S: TankSetup; tankId: string; animals: AnimalCount[]; build?: Build } {
+export function fixtureSetup(fx: Fixture): { S: TankSetup; tankId: string; animals: AnimalCount[]; build?: Build } {
   if (fx.example) { const S = exampleSetup(fx.example); return { S, tankId: `example:${fx.example}`, animals: countsOf(S) }; }
   const animals = fx.animals ?? [];
   const tankId = fx.tank ?? tankFor(animals)?.tank.id;
