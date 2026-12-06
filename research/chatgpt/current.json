@@ -1049,6 +1049,14 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T07:07:56Z"
+    },
+    "R325": {
+      "next": "claude",
+      "action": "PO1: B-33 cadence benchmark (measure only; decides Tier 5 L6-R1 one clock)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T07:09:16Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
