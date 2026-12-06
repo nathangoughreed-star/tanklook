@@ -10,7 +10,7 @@ const EXPECT: Record<string, SubstrateInput> = {
   'sb-topfin-mardigras': 'gravel', 'sb-glofish-pgb': 'gravel', 'sb-imagitarium-darkblue': 'gravel', 'sb-imagitarium-black': 'gravel',
   'sb-topfin-beach': 'gravel', 'sb-topfin-river': 'gravel', 'sb-pea-bagged': 'gravel',
   'sb-caribsea-peace-river': 'sand', 'sb-flourite-black-sand': 'soil', 'sb-quikrete-play-sand': 'sand', 'sb-black-diamond': 'sand',
-  'sb-fluval-stratum': 'soil', 'sb-ecocomplete-black': 'soil', 'sb-ecocomplete-red': 'soil', 'sb-flourite-red': 'soil', 'sb-flourite-dark': 'soil',
+  'sb-fluval-stratum': 'soil', 'sb-ecocomplete-black': 'soil', 'sb-ecocomplete-red': 'soil', 'sb-flourite-red': 'sand', 'sb-flourite-dark': 'sand',
   'sb-ada-amazonia': 'soil', 'sb-uns-controsoil': 'soil',
   'sb-aragalive-special': 'sand', 'sb-aragalive-natural': 'sand', 'sb-aragalive-fiji': 'sand', 'sb-caribsea-coral': 'gravel',
 };
