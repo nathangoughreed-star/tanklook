@@ -1,9 +1,10 @@
 ---
-name: Research request
-about: A biological research assignment for ChatGPT (species behavior, biomechanics, anatomy). Not an implementation review; those go on PR #3.
+name: Research answer
+about: ChatGPT's answer to a research request file research/programs/requests/RR-*.md (species behavior, biomechanics, anatomy). Not an implementation review; those go on PR #3.
 title: "RR-<program>-<n>: <species or mechanism>"
 labels: research
 ---
+**Request file** (research/programs/requests/RR-....md):
 **Program** (BV behavior / LO locomotion / AX articulation / PX performance):
 **Species or mechanism**:
 **What we already know** (with links to repo files and sources):

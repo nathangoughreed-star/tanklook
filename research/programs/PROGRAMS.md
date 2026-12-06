@@ -8,7 +8,7 @@ Four ongoing development programs run alongside the R302 backlog (R312). They ar
 | 2. Locomotion and movement realism | R327 | LO1 | `locomotion.md` | `swimSim.ts`, `tailSim.ts`, gait/crawl/roam movement code |
 | 3. Mouth, jaw, gill, fin and anatomical articulation | R328 | AX1 | `articulation.md` | fish rig and articulation code, fin and mouth/gill geometry, fish-sheet pipeline hooks |
 | 4. Performance and frame rate | R329 | PX1 | `performance.md` | render/scene performance code, `scripts/po1-bench.mjs` and the perf harness, performance budgets |
-| Biological research backlog (ChatGPT) | R330 | (shared) | `research-backlog.md` | research request issues |
+| Biological research backlog (ChatGPT) | R330 | (shared) | `research-backlog.md` | `requests/RR-*.md` (requests), research issues (answers) |
 
 When two programs need the same file, the owner above makes the edit, or the two lanes agree in the shared notes folder. Never edit a file another lane owns without telling that lane.
 
@@ -19,21 +19,24 @@ When two programs need the same file, the owner above makes the edit, or the two
   - functional anatomy.
   It describes real animals independently of our simulation's limits.
 - **Claude owns engineering:** implementation, shared behavioral systems, species-data integration, testing, benchmarking and visual evidence.
-- **ChatGPT independently reviews consequential implementations** against the research, on PR #3 (`research/workflow.md`, Review PR). Research assignments and implementation reviews stay separate: research requests are issues, reviews are PR #3 packets.
+- **ChatGPT independently reviews consequential implementations** against the research, on PR #3 (`research/workflow.md`, Review PR). Research assignments and implementation reviews stay separate: research goes through request files and answer issues, reviews through PR #3 packets.
 
 ## Research requests (to ChatGPT)
-- One GitHub issue per request in `nathangoughreed-star/tanklook`, using the "Research request" template (`.github/ISSUE_TEMPLATE/research-request.md`), label `research`.
-- **Title:** `RR-<program>-<n>: <species or mechanism>`, e.g. `RR-BV-1: Corydoras resting and foraging ethogram`.
-- **Body:** the species or mechanism; the existing knowledge, linked to repo files; the questions to resolve; the expected deliverable and its format.
-- **Answers:** ChatGPT answers in the issue. Each finding is tagged with one of four evidence classes:
+Claude can push files but cannot open issues here (no gh/token), so requests are FILES and answers come back as ISSUES:
+- **Request:** one file per request, `research/programs/requests/RR-<program>-<n>.md`, pushed to main through the queue (docs-only). Example: `RR-BV-1.md`, "Corydoras resting and foraging ethogram".
+  - **Body:** the species or mechanism; the existing knowledge, linked to repo files; numbered questions to resolve; the expected deliverable and its format; what implementation it unblocks.
+  - It ends with the evidence-class instruction below and "describe the real animal, not our simulation's limits".
+- **Answer:** ChatGPT opens one issue per request with the "Research answer" template (`.github/ISSUE_TEMPLATE/research-request.md`, label `research`), titled `RR-<program>-<n>: <topic>`, or comments on an existing one. Each finding is tagged with one of four evidence classes:
   - **measured:** a quantitative study, with the citation;
   - **documented observation:** a published or keeper account, with the citation;
   - **inferred:** reasoning from related species or anatomy, labelled as such;
   - **estimated parameter:** a number we can use, with its basis and range.
-- **Integration:** the owning lane copies the answer into `research/bio/<topic>.md`, keeping the classes and citations, closes the issue, and links it from the program file.
-- **Research runs ahead of implementation:** each program keeps at least 2-3 open requests for the work after the current one. `research-backlog.md` lists every request with its status.
-- Nathan relays issues to ChatGPT, or ChatGPT reads them through its connector; the lanes never wait idle on a reply.
-- Publishing an issue does not notify ChatGPT. List new requests in the lane's report so the coordinator can tell Nathan.
+- **Pickup:** `node scripts/inbox.mjs` (run at every check) lists the answer issues. The coordinator maps each to its R330 row and relays it to the owning lane.
+- **Integration:** the lane copies the answer into `research/bio/<topic>.md`, keeping the classes and citations. It marks the request file "answered: gh#N, integrated into ..." and links it from the program file. ChatGPT or Nathan closes the issue.
+- **Research runs ahead of implementation:** each program keeps at least 2-3 open requests for the work after the current one.
+  - Each lane lists its requests in its program file ("Research requests" section).
+  - The coordinator keeps the combined `research-backlog.md`; lanes don't edit it, to avoid conflicts.
+- **Delivery to ChatGPT:** Nathan points ChatGPT at `research/programs/requests/` (or ChatGPT reads it through its connector). The lanes never wait idle on a reply. List new requests in your report so the coordinator can tell Nathan.
 
 ## Performance budgets
 - `performance.md` keeps explicit per-frame budgets (CPU ms, GPU ms, draw calls, triangles, memory) for the reference scenes (planted, blackwater, stress) on this machine.
