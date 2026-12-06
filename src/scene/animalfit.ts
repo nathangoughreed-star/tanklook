@@ -2,7 +2,7 @@
 // (data/care.ts). whyAnimal returns the main blocking reason, or null when nothing blocks; whysAnimal returns every reason, blocking
 // ones first, then the material concerns that do not block (`concern`), for the display. Advice only: the list grays it, nothing
 // blocks adding it. Temperature is judged on the whole stocking (temprange.ts), not pair by pair (2026-10-22).
-import { CARE, EXPERTISE_NAME, SHRIMP, type Expertise } from '../data/care';
+import { CARE, EXPERTISE_NAME, SHRIMP, preyKnowledge, type Expertise } from '../data/care';
 import type { Species } from '../data/species';
 import { shareOf } from '../data/growth';
 import { fmtC, fmtT, operatingCheck, sharedRange, type TempEvidence } from './temprange';
@@ -38,6 +38,15 @@ export function preyRisk(pred: Species, prey: Species, predTl?: number, preyTl?:
   // S228: a young predator's mouth is its length share of the adult's (a 2 in oscar takes no neon); a young prey animal is its own length
   const k = shareOf(predTl, pred.tl), tl = preyTl !== undefined && shareOf(preyTl, prey.tl) < 1 ? preyTl : prey.tl;
   return p.mm * k >= tl ? 'eats' : p.young && p.young * k >= tl ? 'young' : null;
+}
+
+/** B-11 (R313, 2026-12-05): predation silence is not a pass. Each predator-to-prey direction is judged on its own: `a` as the predator
+ *  of `b` is unresearched when `a` has neither a `prey` rule nor `preyChecked` (care.ts preyKnowledge), whatever is known of `b`. One
+ *  checked species does not make the other safe. Returns the unresearched predators in the pair, 0 to 2 species; empty for a pair that
+ *  never shares space or is one species. Said only: it never blocks, never cautions and no generator reads it. */
+export function predationUnresearched(a: Species, b: Species): Species[] {
+  if (a.id === b.id || !meet(a, b)) return [];
+  return [a, b].filter(x => preyKnowledge(x.id) === 'unknown');
 }
 
 /** `litres`: the tank's volume; `present`: the species already stocked (one entry per species). The main blocking reason, or null. */

@@ -46,12 +46,12 @@ import { landing, landingOnEmit, LANDED_EVENT } from './logic/start';
 import { getResult, setResult, subscribeResult } from './logic/result';
 import { ResultCard } from './result';
 import { BuildingBar } from './loading';
-import { resetChecklist } from './logic/checklist';
+import { resetChecklist, nextUndoneSection } from './logic/checklist';
 const ConstraintsSection = lazyC(() => import('./constraints'), m => m.ConstraintsSection);
 const PreferencesSection = lazyC(() => import('./prefs'), m => m.PreferencesSection);
 const Maker = lazyC(() => import('./maker'), m => m.Maker);
 import { EquipmentSection } from './equipment';
-import { OPEN_EVENT } from './open';
+import { OPEN_EVENT, openSection } from './open';
 import { keepingSelection } from './clickOpen';
 import { scopeOf } from './logic/discoverLite';
 import type { Tab } from '../scene/scope';
@@ -318,7 +318,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
         {split || !inEquipment ? null : <PlumbSwitch on={plumb} onChange={setPlumb} />}
         <BuildingBar />
         <PlantingBar store={store} getViewer={viewer} />
-        {result ? <ResultCard store={store} model={model} result={result} onMine={() => { landing.untouched = false; setResult(null); pick('tank'); }} onAnother={r => r.kind === 'example' ? void files.peekExample(r.i) : r.kind === 'animal' ? setDoor(true) : files.openStart()} /> : null}
+        {result ? <ResultCard store={store} model={model} result={result} onMine={() => { landing.untouched = false; setResult(null); pick(nextUndoneSection(store.tank)); }} onFix={to => { landing.untouched = false; setResult(null); openSection(to.section, to.group); }} onAnother={r => r.kind === 'example' ? void files.peekExample(r.i) : r.kind === 'animal' ? setDoor(true) : files.openStart()} /> : null}
         <ChecklistDock tank={store.tank} open={section} onOpen={pick} onAnimal={() => setDoor(true)} phone={phone} on={!result && !!section && !more} />
         <ScapeBars store={store} getViewer={viewer} />
       </main>

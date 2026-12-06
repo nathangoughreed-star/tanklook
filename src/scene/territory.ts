@@ -55,12 +55,18 @@ export function compatRisks(S: TankSetup): { level: 'high' | 'concern'; items: s
     }
   }
   const area = floorOf(S.tank).areaCm2;
-  for (const s of sp) {
-    const g = CARE[s.id]?.guard, mine = S.fish.filter(f => f.species === s.id);
-    if (!g || area >= 2 * g || !sp.some(o => o !== s && o.cat.endsWith('-fish'))) continue;
-    const pair = pairingIn(S, s.id) === 'established' || (mine.some(f => f.sex === 'f') && mine.some(f => f.sex !== 'f'));
-    if (pair) concern.push(`${s.name} breeding pair defends much of this floor (${Math.round(area / 6.4516)} sq in): tankmates need caves and sight breaks elsewhere`);
-  }
+  // B-22 (R313): breeding pairs' guarded floors add up. Every pair-forming species present claims its `guard` (care.ts, scaled with the
+  // fish); the floor must hold twice the SUM, so two or three cichlid pairs are no longer each judged as if the others were absent.
+  const paired = sp.filter(s => {
+    if (!CARE[s.id]?.guard) return false;
+    const mine = S.fish.filter(f => f.species === s.id);
+    return pairingIn(S, s.id) === 'established' || (mine.some(f => f.sex === 'f') && mine.some(f => f.sex !== 'f'));
+  });
+  const claimed = paired.reduce((n, s) => n + CARE[s.id].guard!, 0);
+  if (paired.length && area < 2 * claimed && sp.filter(o => o.cat.endsWith('-fish')).length > 1)
+    concern.push(paired.length === 1
+      ? `${paired[0].name} breeding pair defends much of this floor (${Math.round(area / 6.4516)} sq in): tankmates need caves and sight breaks elsewhere`
+      : `${paired.map(s => s.name).join(', ')} breeding pairs together defend about ${Math.round(claimed / 6.4516)} sq in of the ${Math.round(area / 6.4516)} sq in floor (each pair's patch added up): they need separate caves and sight breaks, or fewer pairs`);
   return block.length ? { level: 'high', items: [...block, ...concern], blockMeta } : concern.length ? { level: 'concern', items: concern } : null;
 }
 /** The tile's headline line for compatRisks. */

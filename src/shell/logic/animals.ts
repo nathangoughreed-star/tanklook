@@ -7,7 +7,8 @@ import { pairRule } from '../../data/groups';
 import { pairingIn, setPairing } from '../../scene/pairs';
 import { FRESH_CLEAR, SALT_CLEAR } from '../../scene/tankEdit';
 import { fitFish, setWaterLevel } from '../../scene/water';
-import { backdropDepth, clampFish, fmtLen, waterY } from '../../scene/physics';
+import { backdropDepth, clampFish, fmtLen, volume, waterY } from '../../scene/physics';
+import { tankFor } from '../../scene/tankfit';
 import { ROLES, groupPicker, offeredIn, roleOf, rolesFor, tankKind, OK_FIT, type Fit, type Role, type SetupKind } from '../../scene/pickerKind';
 import * as stockEdit from '../../scene/stockEdit';
 import { experienceIn, fitsThisTank, type createFitter } from '../../ui/logic/animalPicker';
@@ -36,6 +37,8 @@ export const KIND_WORD: Record<SetupKind, string> = { freshwater: 'freshwater', 
 
 export interface PickRow { /** CM3: a GloFish row: Add puts the species in with this colour form; `art` draws it */ glo?: string; art?: string; id: string; name: string; sci: string; size: string; tag: string; level: Fit['level']; /** one line why it is greyed ('' when it fits) */ reason: string; more: string[]; /** every row of this species already in the tank, summed */ inTank: number; dimorphic: boolean; startCount: number; /** care level badge: 'Beginner' / 'Intermediate' / 'Expert' ('' = no care data) */ care: string; /** which look the picture is baked under */ look: string }
 export interface PickGroup { role: Role; label: string; rows: PickRow[] }
+/** B-14 (R323): a species a typed search matched that "Fits this tank" holds back, listed greyed with the engine's reason; `needGal` = the smallest catalogue tank that would hold it (the "Tanks that fit" action), absent when no size change helps. */
+export interface HeldRow extends PickRow { needGal?: number }
 export interface PickView {
   kind: SetupKind;
   chips: { role: Role | undefined; label: string; n: number }[];
@@ -46,6 +49,8 @@ export interface PickView {
   shown: number;
   /** rows the "Fits this tank" filter holds back */
   hidden: number;
+  /** B-14: on a typed search, the held-back matches with their reasons (never addable from here: Add accepts exactly what it did) */
+  held: HeldRow[];
   /** nothing listed: the sentence that says why */
   none: string;
   placeholder: string;
@@ -100,12 +105,21 @@ export function pickView(S: TankSetup, units: Units, rules: Rules, fitter: Fitte
   }
   const other = query.q.trim() ? searchSpecies(query.q).filter(sp => !inTank.has(sp.id)).length : 0;
   const hidden = all.length - list.length;
+  const held: HeldRow[] = query.q.trim() && query.fitsOnly && !opt.free ? all.filter(sp => !list.includes(sp)).map(sp => heldRow(S, sp, fitOf(sp), units)) : [];
   const none = list.length ? ''
-    : all.length ? `Nothing here fits this tank${query.q.trim() ? ' for that search' : ''}: ${hidden} more ${hidden > 1 ? 'are' : 'is'} held back. Switch off "Fits this tank" to see them.`
+    : all.length ? `Nothing here fits this tank${query.q.trim() ? ' for that search' : ''}: ${hidden} more ${hidden > 1 ? 'are' : 'is'} held back. ${query.q.trim() ? 'They are listed below with the reason.' : 'Switch off "Fits this tank" to see them.'}`
     : already.length ? `${already.length > 2 ? `${already.length} matches are` : `${already.map(sp => sp.name).join(' and ')} ${already.length > 1 ? 'are' : 'is'}`} already in ${opt.heldWord ?? 'your tank'} (above).`
     : query.q.trim() ? `Nothing for a ${kind} setup matches${other ? ` (${other} in other kinds: change the kind in the Tank section)` : ''}.` : 'No animals for this kind of setup yet.';
   const rn = role ? ROLES.find(r => r[0] === role)![1].toLowerCase() : '';
-  return { kind, chips, origins: originChips, groups, shown: list.length, hidden, none, placeholder: role ? `Search ${rn}` : `Search ${salt ? 'marine ' : ''}species (common or scientific name)` };
+  return { kind, chips, origins: originChips, groups, shown: list.length, hidden, held, none, placeholder: role ? `Search ${rn}` : `Search ${salt ? 'marine ' : ''}species (common or scientific name)` };
+}
+
+/** B-14: a held-back row. The reason is the fit text; a row whose text is empty (it cannot be, for a non-ok fit) still says why. */
+function heldRow(S: TankSetup, sp: Species, fit: Fit, units: Units): HeldRow {
+  const r = pickRow(S, sp, fit, units);
+  if (!r.reason) r.reason = 'Does not suit this tank';
+  const t = tankFor([{ species: sp.id, n: startGroup(sp).total }]), gal = t && !t.fails.length ? Math.ceil(t.gallons) : undefined;
+  return gal !== undefined && gal * 3.785 > volume(S.tank).litres ? { ...r, needGal: gal } : r;   // only when a bigger catalogue tank is the way out
 }
 
 function pickRow(S: TankSetup, sp: Species, fit: Fit, units: Units): PickRow {
