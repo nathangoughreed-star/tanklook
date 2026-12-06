@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { BREATHE, breathChannels } from './breathDrive'; // AX1: opt-in idle breathing (default off)
 import { finDraw } from './finArt'; // AX1: pectoral braking flare (default off)
+import { lipDraw } from './lipDrive'; // AX1: barbel sweep (default off)
 import { STRIKE, strikeChannels } from './strikeDrive'; // AX1: feeding strike (default off)
 
 export const MOUTH = { on: true };
@@ -79,7 +80,7 @@ export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { 
 /** Sets the six uniforms for this fish just before it draws (swim.ts hookCalm): the channels from userData, the packed anatomy (Float32Array(20): A, J, R, H, Y) or all zero. */
 const Z = new THREE.Vector4(), BR = [0, 0, 0], ST = [0, 0, 0, 0];
 export function mouthDraw(ud: Record<string, unknown>) {
-  finDraw(ud);
+  finDraw(ud); lipDraw(ud);
   const a = ud.moA as Float32Array | undefined, K = MOUTH_U.uMoK.value;
   if (!a || !MOUTH.on) { K.copy(Z); MOUTH_U.uMoB.value = 0; MOUTH_U.uMoM.value = 1; return; }
   MOUTH_U.uMoB.value = (ud.branchio as number | undefined) ?? 0;
