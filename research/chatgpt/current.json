@@ -1017,6 +1017,14 @@
       "stage": "implementing",
       "blocker": "R319 first",
       "verified": "2026-12-06T06:48:58Z"
+    },
+    "R321": {
+      "next": "claude",
+      "action": "HN1: B-19 flag-off after B-11 lands",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R313 lands first",
+      "verified": "2026-12-06T06:50:21Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
