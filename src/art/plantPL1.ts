@@ -10,7 +10,7 @@ export const PL1_FIX: Partial<Record<PlantType, Fix>> = {
   // Tiger lotus: the leaves were teardrops (widest a quarter along) with too few rows, which showed as one crumpled red lump.
   // A tiger lotus leaf is a broad, nearly round blade with a wavy edge, held out on a long stalk.
   lotus: {
-    leaf: { wid: 0.92, prof: [0.8, 0.5], rise: [0.1, 0.8], arch: 0.4, twist: 0.1, wave: [0.02, 5], pet: 0.55, seg: [16, 13] },
+    leaf: { len: [0.55, 1], wid: 1, prof: [0.9, 0.45], rise: [0.25, 0.7], arch: 1, twist: 0.08, fold: 0.1, wave: [0.025, 6], pet: 0.62, seg: [18, 15] },
     pads: { leaf: { wid: 1, prof: [0.85, 0.5], seg: [14, 13] } },
   },
   // Water lettuce: wave of 9 half-periods over 9 rows aliased into random facets. Finer rows, fewer, slower ripples.

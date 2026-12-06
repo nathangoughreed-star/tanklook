@@ -11,7 +11,7 @@ const FOV = 28, YAW = 0.5, PITCH = 0.22;
 let rig: { r: THREE.WebGLRenderer; canvas: HTMLCanvasElement } | null | undefined;
 
 /** The plant `id` as a transparent PNG data URL of `w` x `h` px, cropped by the caller if it wants (bake does), or null if it cannot be drawn. */
-export function plantStill(id: string, w = 480, h = 300, growth?: number, view: { yaw?: number; pitch?: number; seed?: number; extra?: Record<string, unknown> } = {}): string | null {
+export function plantStill(id: string, w = 480, h = 300, growth?: number, view: { yaw?: number; pitch?: number; seed?: number; extra?: Record<string, unknown>; fit?: { c: number[]; r: number } } = {}): string | null {
   if (!LIBRARY[id]) return null;
   if (rig === undefined) { try { const canvas = document.createElement('canvas'), r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }); r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor(0x000000, 0); rig = { r, canvas }; } catch { rig = null; } }
   if (!rig) return null;
@@ -22,7 +22,8 @@ export function plantStill(id: string, w = 480, h = 300, growth?: number, view: 
   if (!m) return null;
   m.position.set(0, 0, 0); m.rotation.set(0, 0, 0);
   const sc = new THREE.Scene(); sc.add(m); applyLighting(sc);
-  const box = new THREE.Box3().setFromObject(m), c = box.getCenter(new THREE.Vector3()), sph = box.getBoundingSphere(new THREE.Sphere());
+  const box = new THREE.Box3().setFromObject(m), c = view.fit ? new THREE.Vector3(...view.fit.c) : box.getCenter(new THREE.Vector3()), sph = view.fit ? new THREE.Sphere(c, view.fit.r) : box.getBoundingSphere(new THREE.Sphere());
+  (plantStill as unknown as { last: unknown }).last = { c: c.toArray(), r: sph.radius };
   const cam = new THREE.PerspectiveCamera(FOV, w / h, sph.radius / 50, sph.radius * 20), d = sph.radius / Math.sin(FOV / 2 * THREE.MathUtils.DEG2RAD) * 0.85;
   const yaw = view.yaw ?? YAW, pitch = view.pitch ?? PITCH;
   cam.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(d).add(c); cam.lookAt(c);

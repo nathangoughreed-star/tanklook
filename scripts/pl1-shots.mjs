@@ -60,13 +60,13 @@ try {
   await br.ev(`document.querySelectorAll('dialog[open]').forEach(d => d.close()); __fx.time?.(7.3); [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); 1`);
   await sleep(1500);
   if (argv.includes('--still')) { // isolated stills (render/plantStill.ts: the real model, flat light, transparent), composited on grey by pl1sheet.py
-    const FLO = /^(redroot|salvinia|frogbit|lettuce)$/;
+    const FLO = /^(redroot|salvinia|frogbit|lettuce)$/, FIT = opt('fit', 'undefined');
     for (const v of PLANTS) {
       const pitch = FLO.test(v) ? 0.9 : +opt('pitch', 0.22), extra = FLO.test(v) ? '{ spread: 300 }' : '{}';
-      const call = `(async () => { const m = await import('/src/render/plantStill.ts'); return m.plantStill(${JSON.stringify(v)}, ${W}, ${H}, ${GROWTH || 'undefined'}, { pitch: ${pitch}, yaw: ${+opt('yaw', 0.5)}, seed: ${SEED}, extra: ${extra} }); })()`;
+      const call = `(async () => { const m = await import('/src/render/plantStill.ts'); return m.plantStill(${JSON.stringify(v)}, ${W}, ${H}, ${GROWTH || 'undefined'}, { pitch: ${pitch}, yaw: ${+opt('yaw', 0.5)}, seed: ${SEED}, extra: ${extra}, fit: ${FIT} }); })()`;
       await br.ev(call); await sleep(1500); const data = await br.ev(call);
       if (!data) { console.log(v, 'no still'); continue; }
-      writeFileSync(join(OUT, `${v}.png`), Buffer.from(data.split(',')[1], 'base64')); console.log('saved', v);
+      writeFileSync(join(OUT, `${v}.png`), Buffer.from(data.split(',')[1], 'base64')); console.log('saved', v, 'FIT=' + JSON.stringify(await br.ev('(async () => (await import("/src/render/plantStill.ts")).plantStill.last)()')));
     }
     PLANTS.length = 0;
   }
