@@ -66,7 +66,7 @@ redroot 3, salvinia 3, lotus 2, hornwort 1, frogbit 1), so the ranking leans on 
 ## 4. Work done
 
 Switch `?pl1=all` (or `?pl1=lotus,lettuce`), default OFF, read at load (`src/render/plant3d.ts`, table in `src/art/plantPL1.ts`).
-Off = the species row untouched (test `test/plantPL1.test.ts`). Strip: `research/screens/PL1/strip-lotus-lettuce.png`.
+Off = the species row untouched (test `test/plantPL1.test.ts`). Strip: `research/screens/PL1/strip-lotus-lettuce-matched.png`.
 
 | Plant | Change under the switch | Reference |
 |---|---|---|
@@ -74,3 +74,34 @@ Off = the species row untouched (test `test/plantPL1.test.ts`). Strip: `research
 | lotus | leaf wid 0.72 -> 0.92, widest at mid-blade (prof 0.8), grid 10x7 -> 16x13, leaves held up (rise 0.1-0.8), stalk 0.55; pads rounder, 14x13 | Commons category Nymphaea_zenkeri (leaves broad, round, wavy edge, red-brown) |
 
 Still to look at: lotus leaf count at low growth (few leaves reveal), lotus colour reads orange in the key light.
+
+## State for PL2 (2026-12-06, lane PL1 handing off)
+
+**On main / queued.** Entry ready/worktree-agent-ab84fde39ba54bc65-2de440da9 (inventory, `?pl1` switch, lotus + lettuce first fixes, `scripts/pl1-shots.mjs`, texture
+requests) landed (origin/main already contains `src/art/plantPL1.ts`). A second entry queued now (name in the PL1 report to main) carries: the matched strip, `plantStill`
+`view.fit` (fixed camera for matched before/after), the lotus WIP parameters and this section. Nothing failed.
+
+**Flags.** `?pl1=all` or `?pl1=lotus,lettuce` (page URL, read at load, default OFF). Changes only the species row rows listed in `src/art/plantPL1.ts`:
+lettuce (ripple 3.5 half-periods, mesh 16x13) and lotus (WIP: round leaf, 18x15 mesh, held up on long stalks, arch 1.0). No other flag.
+
+**Flag-off parity (required by C35): PASS.** 24 isolated stills (480x340, seed 7, default growth, `scripts/pl1-shots.mjs --still`), three runs: branch A1, branch A2,
+and the pre-PL1 `plant3d.ts` (from the commit before PL1) M. Pixels differing by more than 8/255: A1 vs A2 = 0 on all 24; A1 vs M = 0 on all 24. Floor is exact, flag off equals main.
+(Note: the stills harness uses plantStill, not the whole tank, so tank lighting / water are not covered; the switch only changes the species row handed to `plantGeometry`.)
+
+**Strips.**
+- `research/screens/PL1/strip-lotus-lettuce-matched.png`: same seed, default growth, same fixed camera before and after.
+  - Lettuce: question for Nathan: "turn the smoother, ridged water lettuce on by default (?pl1=lettuce)?" Ready (matched, clearly better; still some crease at the rim, fold 0.95 could drop to about 0.7, untested).
+  - Lotus: NOT ready for Nathan. Still a crumpled red lump; do not show.
+
+**Lotus findings for PL2 (not solved).** Real look (aquasabi.com/Nymphaea-lotus product photo, viewed 2026-12-06; Commons has no `Nymphaea_zenkeri` files, its category is an empty redirect to Category:Nymphaea_lotus):
+a bushy dome of broad, nearly round, shallowly lobed leaves with wavy edges on individual long stalks fanning out at different heights, lying fairly flat or slightly cupped; reddish-green to red with dark spots and stripes. Other sources
+(nparks.gov.sg florafaunaweb 5819, theaquariumwiki.com Tiger_lotus, fishkeeper.co.uk) agree: broad wavy-edged oval leaves, green-with-red to maroon, occasional surface leaves. No source mentions a notch at the stalk.
+Observed in a top view (pitch 1.4): leaves render as half-discs / cut sectors and the stalk and blade share one direction line, so a leaf cannot stand on an upright stalk with a flat blade on top. Suspects: the row-by-row growth reveal truncating leaves at default growth,
+and `leaf()` using one centreline for stalk and blade (arch only bends late). Next step: render the lotus at growth 1 and growth 0.5 from above, compare leaf outline to the photo, and if `leaf()` cannot do a flat blade on a stalk, add a separate peltate-leaf builder for `lotus` (flat disc with a notch, individual stalk heights, some floating at the surface), behind `?pl1`.
+
+**Remaining priority list.** (1) lotus rework as above; (2) hornwort and anacharis: stem variety, density (not started); (3) dwarf sagittaria and hairgrass: lawn density, blade curl (not started); (4) salvinia; (5) frogbit / redroot; (6) textured plants' deficiencies (kinked grass and balansae, tiny stem / ludwigia at default).
+
+**Image-generation requests.** `research/programs/plant-texture-requests.md`, 8 entries in priority order (lotus, lettuce, hornwort, anacharis, sagittaria, hairgrass, salvinia, frogbit + redroot). Nothing generated.
+
+**Harness.** `node scripts/pl1-shots.mjs --still --size WxH [--plants a,b] [--q pl1=all] [--fit "{c:[x,y,z],r:R}"] [--pitch P] --dir DIR`; it prints `FIT=` for the framing it used, pass that to the after run for a matched camera.
+The default (in-tank) mode has unreliable framing for floaters and carpets; prefer `--still`. `scripts/lowprio.ps1` waits on PX1's heavy lock for tens of minutes; PL1 ran the small stills at BelowNormal priority directly. Sheet tool (PIL compositor) is in the lane scratchpad only.
