@@ -1286,14 +1286,12 @@
     "smallestCramped": true,
     "topStyle": "stream",
     "topStyleWhy": [
-     "None of your animals is in this style's usual stock, but nothing in it clashes with them",
+     "None of your animals is in this style's usual stock",
+     "Comet goldfish eats plants: this style plants only anubias, Java fern and floating plants for them",
      "Comet goldfish likes this much flow"
     ],
     "finishLush": [
-     "artificial:plasticmoss x5",
-     "artificial:plasticstem x13",
-     "artificial:plasticsword x17",
-     "plant:carpet x2",
+     "artificial:plasticsword x14",
      "stone:river x8"
     ]
    },
@@ -1333,14 +1331,15 @@
     "smallestCramped": true,
     "topStyle": "stones",
     "topStyleWhy": [
-     "None of your animals is in this style's usual stock, but nothing in it clashes with them"
+     "None of your animals is in this style's usual stock",
+     "Fancy goldfish eats plants: this style plants only anubias, Java fern and floating plants for them"
     ],
     "finishLush": [
      "stone:river x8"
     ]
    },
    "verdict": {
-    "pill": "Compatible",
+    "pill": "Caution",
     "sizeLine": "Tank 35.5 × 17.5 in, 42.5 gal of water",
     "bars": [
      "water ok 51%",
@@ -1351,7 +1350,9 @@
     "cats": {
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
-     "Environment: Compatible": [],
+     "Environment: Caution": [
+      "Fancy goldfish eats plants: Amazon sword, Vallisneria, Cryptocoryne will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last"
+     ],
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
     },
@@ -1379,20 +1380,18 @@
     "smallestCramped": false,
     "topStyle": "stream",
     "topStyleWhy": [
-     "None of your animals is in this style's usual stock, but nothing in it clashes with them",
+     "None of your animals is in this style's usual stock",
+     "Silver dollar eats plants: this style plants only anubias, Java fern and floating plants for them",
      "Silver dollar likes this much flow"
     ],
     "finishLush": [
-     "artificial:plasticmoss x4",
-     "artificial:plasticstem x22",
-     "artificial:plasticsword x28",
-     "plant:carpet x19",
+     "artificial:plasticsword x19",
      "stone:river x14",
      "wood:spider x2"
     ]
    },
    "verdict": {
-    "pill": "Compatible · 4 not checked",
+    "pill": "Caution · 4 not checked",
     "sizeLine": "Tank 71.4 × 17.4 in, 116.4 gal of water",
     "bars": [
      "water ok 52%",
@@ -1403,11 +1402,12 @@
     "cats": {
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
-     "Environment: Not checked": [
+     "Environment: Caution": [
       "Silver dollar: Adult size: about 6 in; a group of five needs a tank about 6 ft long (180 x 38 cm) with open swimming space (the tool cannot check this)",
       "Silver dollar: Plants: eats live plants; use hardy java fern, anubias and hornwort, or artificial plants, and expect others to be shredded (the tool cannot check this)",
       "Silver dollar: Feeding: mainly plant matter (vegetable flake, spirulina, lettuce, cucumber, peas); a diet without greens harms it (the tool cannot check this)",
-      "Silver dollar: Group: skittish and reclusive below five; more is better; tiny fish and shrimp may be eaten (the tool cannot check this)"
+      "Silver dollar: Group: skittish and reclusive below five; more is better; tiny fish and shrimp may be eaten (the tool cannot check this)",
+      "Silver dollar eats plants: Amazon sword, Stem plant, Cryptocoryne will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last"
      ],
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
@@ -1436,7 +1436,8 @@
     "smallestCramped": false,
     "topStyle": "stones",
     "topStyleWhy": [
-     "None of your animals is in this style's usual stock, but nothing in it clashes with them"
+     "None of your animals is in this style's usual stock",
+     "Jack Dempsey cichlid digs up rooted plants: this style plants only anubias, Java fern and floating plants for them"
     ],
     "finishLush": [
      "stone:river x11"
@@ -1460,7 +1461,8 @@
       "Jack Dempsey cichlid: Tankmates: pugnacious and eats any fish that fits its mouth; keep only with robust, similar-sized cichlids and catfish, never peaceful or small fish (the tool cannot check this)",
       "Jack Dempsey cichlid: Breeding: pairs are hostile to their own kind and to similar-shaped fish; give caves and flat rocks, and separate rivals (the tool cannot check this)",
       "Jack Dempsey cichlid: Substrate and plants: digs in sand and uproots plants; use fine sand, dim light, and plants tied to wood or rock (the tool cannot check this)",
-      "Jack Dempsey cichlid: Water: below about 78 F it is calmer (Aquariadise); warmer water raises aggression (the tool cannot check this)"
+      "Jack Dempsey cichlid: Water: below about 78 F it is calmer (Aquariadise); warmer water raises aggression (the tool cannot check this)",
+      "Jack Dempsey cichlid digs up rooted plants: Amazon sword, Vallisneria will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last"
      ],
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
@@ -1488,14 +1490,12 @@
     "smallestCramped": true,
     "topStyle": "stream",
     "topStyleWhy": [
-     "None of your animals is in this style's usual stock, but nothing in it clashes with them",
+     "None of your animals is in this style's usual stock",
+     "Oscar digs up rooted plants: this style plants only anubias, Java fern and floating plants for them",
      "Oscar likes this much flow"
     ],
     "finishLush": [
-     "artificial:plasticmoss x3",
-     "artificial:plasticstem x8",
-     "artificial:plasticsword x5",
-     "plant:carpet x6",
+     "artificial:plasticsword x8",
      "stone:river x7"
     ]
    },
@@ -1539,16 +1539,12 @@
     "smallestCramped": true,
     "topStyle": "stream",
     "topStyleWhy": [
-     "None of your animals is in this style's usual stock, but nothing in it clashes with them",
+     "None of your animals is in this style's usual stock",
+     "Oscar digs up rooted plants: this style plants only anubias, Java fern and floating plants for them",
      "Oscar likes this much flow"
     ],
     "finishLush": [
-     "artificial:plasticmoss x1",
-     "artificial:plasticstem x21",
-     "artificial:plasticsword x35",
-     "plant:carpet x29",
-     "plant:grass x10",
-     "plant:sword x1",
+     "artificial:plasticsword x24",
      "stone:river x14",
      "wood:spider x2"
     ]
@@ -1846,7 +1842,8 @@
     "smallestCramped": false,
     "topStyle": "stones",
     "topStyleWhy": [
-     "1 of 2 of your kinds of animal are in this style's usual stock"
+     "1 of 2 of your kinds of animal are in this style's usual stock",
+     "Convict cichlid digs up rooted plants: this style plants only anubias, Java fern and floating plants for them"
     ],
     "finishLush": [
      "stone:river x8"

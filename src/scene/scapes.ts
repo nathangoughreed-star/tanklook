@@ -18,6 +18,8 @@ import { itemLights } from './lightcheck';
 import { shuffleFish } from './scatter';
 import { regenerate } from './starter';
 import { styleGround } from './scapeground';
+import { eaterSafe } from './eaterSafe';
+import { eatersOf, eaterPhrase } from '../data/plantEaters';
 import { SWAMP_LEVEL } from './terrain';
 import { needsOf, type AnimalCount } from './tankfit';
 import type { FitLight } from './plantfit';
@@ -75,7 +77,10 @@ export function rankStyles(animals: AnimalCount[]): StyleScore[] {
     let score = share;
     const why: string[] = [];
     if (inPool.length) why.push(`${inPool.length === sp.length ? 'All' : `${inPool.length} of ${sp.length}`} of your kinds of animal are in this style's usual stock`);
-    else why.push('None of your animals is in this style\'s usual stock, but nothing in it clashes with them');
+    // B-12 (R314): a style that draws live plants clashes with an animal that eats or digs them up (data/plantEaters.ts, a source per species): said, never "nothing clashes"
+    const eaters = eatersOf(sp.map(x => x.sp.id)), clash = eaters.length > 0 && STYLES[style].plant[1] > 0 && STYLE_KIND[style] !== 'salt';
+    if (!inPool.length) why.push(clash ? 'None of your animals is in this style\'s usual stock' : 'None of your animals is in this style\'s usual stock, but nothing in it clashes with them');
+    if (clash) why.push(`${eaterPhrase(eaters, id => getSpecies(id)?.name ?? id)}: this style plants only anubias, Java fern and floating plants for them`);
     const flow = STYLE_FLOW[style] ?? 'low';
     for (const { sp: s } of sp) {
       const want = careOf(s.id)?.flow as keyof typeof FLOW_RANK | undefined; if (!want) continue;
@@ -187,6 +192,7 @@ export function scapeSetup(build: Build, style: Exclude<LayoutId, 'none'>, mode:
   if (style === 'blackwater') Object.assign(S.water, { color: BLACKWATER[0], opacity: BLACKWATER[1] });
   styleGround(S);
   regenerate(S, 'all', 0, false); // (a scape adds no animal: the build's stock is what was priced)
+  eaterSafe(S, build.animals.map(a => a.species)); // B-12: a plant-eater's tank keeps only anubias, Java fern and floaters live
   const silk = finSensitive(build.animals), T = withPlantMode(S, mode, silk);
   shuffleFish(T, rng(11 + style.length * 17 + T.fish.length), undefined, 100);
   return T;

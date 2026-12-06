@@ -493,6 +493,8 @@ export interface TankSetup {
   customTank?: CustomTankRef;
   /** Lane PP1 (2026-11-30, no version bump): the user's own count of retail units to buy at planting, per plant kind (variant id); overrides the sourced guess in data/plant-propagation.json. Absent = the guess. */
   plantBuy?: Record<string, number>;
+  /** Lane PR1 (R315, B-16, 2026-12-05, no version bump): the user's own price for a priced line, USD for the whole line, keyed by the demand row key ('filter', 'stand', 'hard:dragon_stone', 'plant:java_fern', 'animal:betta' ...). It beats the sourced guess and is shown as "your figure"; absent = every line uses the guess. demand/engine.ts applies it, ui/demandPanel.ts edits it. */
+  priceOverrides?: Record<string, number>;
   /** Guardrails (lane C1, 2026-10-27, no version bump): this tank's limits on startup $, monthly $, minutes a week and space; scene/constraints.ts. Absent = none set, the browser profile's limits apply. */
   constraints?: import('./constraints').Constraints;
   /** The setup brief (lane U1, 2026-10-28, no version bump): hard constraints, preferences and locked choices every entry point pre-fills; scene/brief.ts. Absent = none yet. */

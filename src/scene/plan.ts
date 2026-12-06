@@ -33,6 +33,8 @@ export interface PlanRow {
   serves: string;
   /** 'need' = an animal or the water asks for it; 'look' = the look of the tank (the user's taste); 'extra' = nothing here asks for it */
   kind: 'need' | 'look' | 'extra';
+  /** lane PR1: this line is, or (a grouped line) includes, a price the user typed (S.priceOverrides): shown as "your figure" */
+  yours?: boolean;
 }
 export interface PlanDeal { text: string }
 export interface Plan {
@@ -166,12 +168,12 @@ export function planOf(S: TankSetup, build?: Build, now = Date.now(), u: Units =
   for (const r of D.items) {
     if (!r.setup || mean3(r.setup) <= 0) continue;
     const s = r.key === 'kit' ? kitServes(D.items.filter(inKit).map(p => serve(p, S, animals, needs, st, wantsHeat))) : serve(r, S, animals, needs, st, wantsHeat); if (!s) continue;
-    const row: PlanRow = { item: r.label, usd: Math.round(mean3(r.setup)), ...s };
+    const row: PlanRow = { item: r.label, usd: Math.round(mean3(r.setup)), ...s, ...(r.yours ? { yours: true } : {}) };
     // one line for the hardscape, one for the plants, one for the animals: the shopping list is a list, not the parts catalogue
     const g = r.key.startsWith('hard:') ? (LIBRARY[r.key.slice(5)]?.kind === 'artificial' ? 'fake' : 'hard') : r.key.startsWith('plant:') ? 'plant' : r.key.startsWith('animal:') ? 'animal' : '';
     if (!g) { rows.push(row); continue; }
     const old = grouped.get(g);
-    if (old) { old.usd += row.usd; continue; }
+    if (old) { old.usd += row.usd; if (row.yours) old.yours = true; continue; }
     grouped.set(g, { ...row, item: g === 'hard' ? 'Hardscape (rock, wood, caves, dishes)' : g === 'plant' ? 'Live plants' : g === 'fake' ? 'Artificial plants' : 'Animals' });
   }
   for (const g of ['animal', 'hard', 'plant', 'fake'] as const) { const r = grouped.get(g); if (r) rows.push(r); }
