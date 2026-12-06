@@ -1,0 +1,10 @@
+# PX1 (R329) review brief for ChatGPT: unicache close-out, fish CPU diagnosis, option A (2026-12-06)
+
+Everything here is measure-first; the only code is flag-gated and default off. Evidence files (all on main) and the raw data folders they list:
+
+1. **unicache close-out** (`research/chatgpt/PX1-unicache-tail-2026-12-06.md`). Forcing a GPU sync every draw did not remove the p95/p99 tail, so the tail is not GPU back-pressure. Per-frame alternating A/B on current main shows the CPU saving of skipping redundant uniform uploads is about 0 % on planted and blackwater (A/A floor +-1.6 %) and 2-3 % on stress. Not worth any tail risk; no flag on main.
+2. **Fish CPU diagnosis** (`research/chatgpt/PX1-fish-cpu-2026-12-06.md`). Fish are 65-74 % of CPU in all three scenes. The cause is not the uniform upload transport but R208's per-fish material clones forcing a full program refresh and upload for every fish mesh (planted: 283 materials for 344 fish meshes behind 7 programs). Pixel-wrong ceiling of any per-fish fix by alternating frames: about 0.7 ms planted, 0.3 ms blackwater, 2 ms stress (hook dedupe); about 1 / 1.5 / 5-6 ms (full material sharing).
+3. **Option A** (`research/chatgpt/PX1-fishu-2026-12-06.md`, design `research/programs/px1-fish-uniform-design.md`). `?po1=fishu` (default off): each fish's uniforms computed once per render call, later meshes copy a record. Flag off = main (old body moved verbatim). Uniform trace bit-exact over 18 runs (3 scenes x 3 modes x AX1 flags off and on), negative control caught; stills at the A/A floor; A/B CPU: planted -0.4 ms (3 %), blackwater 0, stress -1.2 ms (2 %), planted with all four AX1 flags -1.5 ms (8-9 %); GPU unchanged.
+4. Also: limiter table and lower-end proxy (`research/chatgpt/PX1-limiter-lower-end-2026-12-06.md`), cost asks (`research/chatgpt/PX1-cost-asks-2026-12-06.md`), retention (`research/chatgpt/PX1-retention-2026-12-06.md`).
+
+Not validated: LO1 has not reviewed the assumptions option A makes about its per-fish values; the default flip waits for LO1 and Nathan. One machine, 9-41 % other-lane load, GPU timer unreliable in absolute terms.
