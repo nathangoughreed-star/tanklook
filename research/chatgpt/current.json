@@ -833,10 +833,10 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1: unicache rest-param GC stall fixed; 5-rep confirmation re-run in background, then consolidated package (paired stills, variant list) + review packet 2. Variant code on exp/po1-r300, not queued.",
+      "action": "PO1 fixed the grain8 flag-off bug ChatGPT found (9adb29dfd); flag-off-vs-main stills + rotated grain8/unicache rerun running (po1-rerun.sh holds gb-heavy.lock), then package update",
       "state": "executing",
       "blocker": null,
-      "verified": "2026-12-05T19:28:21Z",
+      "verified": "2026-12-06T01:04:35Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
