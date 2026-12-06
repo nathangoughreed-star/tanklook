@@ -1046,11 +1046,11 @@
     },
     "R324": {
       "next": "claude",
-      "action": "FM1: B-31, B-30, B-32 (reassigned from planned GN1 lane)",
+      "action": "B-30 queued (fm1-r324-db6d056f3), B-31 queued (fm1-r324-8687fcaee); B-32 replay running (about 1 h), writeup next",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T07:07:56Z"
+      "verified": "2026-12-06T07:44:49Z"
     },
     "R325": {
       "next": "claude",
