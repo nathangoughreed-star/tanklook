@@ -97,6 +97,8 @@ export function finishLines(S: TankSetup, style: Exclude<LayoutId, 'none'>): str
   if (decor.length) lines.push(`Decor: ${plural(decor.length, 'piece')} (${names(decor).join(', ').toLowerCase()})`);
   const live = S.items.filter(i => i.kind === 'plant'), fake = S.items.filter(i => i.kind === 'artificial'), corals = S.items.filter(i => i.kind === 'coral');
   if (live.length) lines.push(`Plants: ${plural(live.length, 'live plant')} (${names(live).join(', ').toLowerCase()})${fake.length ? ` and ${plural(fake.length, 'artificial one')}` : ''}`);
+  const lit = itemLights(S), glare = lit ? live.filter(i => { const o = lit.get(i.id)?.outcome; return o?.state === 'ok' && o.why === 'bright'; }) : []; // B-23 s1: shade plants kept under strong light, said
+  if (glare.length) lines.push(`Bright light: ${names(glare).join(', ').toLowerCase()} are shade plants under strong light; they live fine but may collect algae (floating plants or a dimmer light help)`);
   else if (fake.length) lines.push(`Plants: ${plural(fake.length, 'artificial plant')}, no light or feeding needed`);
   if (corals.length) lines.push(`Corals: ${plural(corals.length, 'piece')} (${names(corals).join(', ').toLowerCase()})`);
   if (S.water.on) {
