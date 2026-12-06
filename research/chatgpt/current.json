@@ -993,6 +993,14 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T05:41:23Z"
+    },
+    "R318": {
+      "next": "claude",
+      "action": "PE1: B-20 migration after R317, comparisons before retiring old tables",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R317 first",
+      "verified": "2026-12-06T05:42:44Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
