@@ -7,6 +7,7 @@ import { aquariumOnly } from '../scope';
 import { profileOf } from '../demand/limitsHome';
 import { setHome, withCaps, capsOf, type Brief, type Home } from '../scene/brief';
 import { demandOf, drivers, limitState, type LimitState, type UserProfile } from '../demand';
+import { setupOf } from '../demand/engine';
 import { swapsFor, type Bar } from '../demand/swaps';
 import type { Demand } from '../demand';
 import type { Store } from '../scene/store';
@@ -55,7 +56,7 @@ export function attachDemandPanel(store: Store, mount: HTMLElement, opts: Demand
   const OPEN_KEY = 'tanklook.demandOpen';
   let shown = (() => { if (opts.side) return false; try { const v = localStorage.getItem(OPEN_KEY); if (v !== null) return v === '1'; } catch { /* ignore */ } return false; })(); /* minimized until opened (UI3) */
   mount.innerHTML = `<div class="dm"><button type="button" class="dmtog" aria-expanded="true" title="Show or hide what this tank costs and asks of you; it updates as you edit"><span class="dmhead">What this tank asks of you</span><span class="dmsum"></span><span class="dmflag" hidden></span><span class="dmcaret" aria-hidden="true">▾</span></button>
-    <div class="dmbody"><div class="dmmode"></div><div class="dmplant" hidden></div><details class="dmset dmplantset" hidden><summary>Plants to buy at planting</summary><div class="dmplantrows"></div></details><div class="dmbars"></div><div class="dmlid" hidden></div><div class="dmdeals" style="font-size:11px;opacity:.85"></div><div class="dmdrill" hidden></div>
+    <div class="dmbody"><div class="dmmode"></div><div class="dmplant" hidden></div><details class="dmset dmplantset" hidden><summary>Plants to buy at planting</summary><div class="dmplantrows"></div></details><details class="dmset dmpriceset" hidden><summary>Your own prices</summary><div class="dmpricerows"></div></details><div class="dmbars"></div><div class="dmlid" hidden></div><div class="dmdeals" style="font-size:11px;opacity:.85"></div><div class="dmdrill" hidden></div>
     <details class="dmset dmguard"><summary>Guardrails</summary><div class="dmlimits"></div></details>
     <div class="dmcomp" role="status"></div><div class="dmsol" hidden></div>
     <details class="dmset"><summary>Your situation</summary><div class="dmsit"></div></details></div></div>`;
@@ -121,6 +122,35 @@ export function attachDemandPanel(store: Store, mount: HTMLElement, opts: Demand
     const v = inp.dataset.v!, n = inp.value.trim() === '' ? undefined : Math.max(0, Math.round(Number(inp.value)));
     store.edit(t => { if (n === undefined || !Number.isFinite(n)) { if (t.plantBuy) { delete t.plantBuy[v]; if (!Object.keys(t.plantBuy).length) delete t.plantBuy; } } else (t.plantBuy ??= {})[v] = n; }, { coalesce: 'plantbuy' });
   });
+  // lane PR1 (R315, B-16): every priced line takes the user's own figure (S.priceOverrides, whole-line dollars); blank puts our guess back; one undo step restores it
+  let forcePrices = false;
+  const clearOwn = (t: TankSetup, k: string) => { if (!t.priceOverrides) return; Reflect.deleteProperty(t.priceOverrides, k); if (!Object.keys(t.priceOverrides).length) Reflect.deleteProperty(t, 'priceOverrides'); };
+  mount.addEventListener('change', e => {
+    const inp = e.target as HTMLInputElement | null;
+    if (!inp || !inp.matches('.dmpo input')) return;
+    const k = inp.dataset.k!, raw = inp.value.trim().replace(/^\$/, '').replace(/,/g, ''), n = raw === '' ? NaN : Number(raw);
+    forcePrices = true;
+    store.edit(t => { if (!Number.isFinite(n) || n < 0) clearOwn(t, k); else (t.priceOverrides ??= {})[k] = Math.round(Math.min(n, 1e6) * 100) / 100; }, { coalesce: 'priceov:' + k });
+  });
+  mount.addEventListener('click', e => {
+    const b = (e.target as HTMLElement | null)?.closest<HTMLElement>('.dmpo [data-reset]');
+    if (!b) return;
+    const k = b.dataset.reset!; forcePrices = true;
+    store.edit(t => clearOwn(t, k));
+  });
+  function renderPrices() {
+    const box = q('.dmpriceset') as HTMLElement, rowsEl = box.querySelector('.dmpricerows') as HTMLElement, items = (D?.items ?? []).filter(c => c.setup && (c.yours || setupOf(c) >= 0.5));
+    if (!items.length) { box.hidden = true; return; }
+    box.hidden = false;
+    if (!forcePrices && rowsEl.contains(document.activeElement)) return; // do not rebuild a box the person is typing in
+    forcePrices = false;
+    const n = items.filter(c => c.yours).length;
+    (box.querySelector('summary') as HTMLElement).textContent = n ? `Your own prices (${n} set)` : 'Your own prices';
+    rowsEl.innerHTML = `<div style="font-size:11px;opacity:.8;margin-bottom:3px">Our guess for each line is shown grey. Type what you really pay (the whole line, in dollars) and the total uses it, marked "your figure". Blank puts our guess back.</div>` + items.map(c => {
+      const name = c.label.replace(/ \(your figure\)$/, '').replace('; your figure)', ')') + (c.n && c.n > 1 ? ` ×${c.n}` : ''), cur = Math.round(setupOf(c)), guess = Math.round(c.guessUsd ?? cur);
+      return `<label class="dmpo${c.yours ? ' yours' : ''}" style="display:flex;gap:6px;align-items:center;font-size:11.5px;margin:2px 0"><span style="flex:1">${esc(name)}${c.yours ? ' <b>(your figure)</b>' : ''}</span>$<input type="number" min="0" max="1000000" step="1" value="${c.yours ? cur : ''}" placeholder="${guess}" data-k="${esc(c.key)}" style="width:64px" aria-label="Your price for ${esc(name)}">${c.yours ? `<button type="button" class="btn sm ghost" data-reset="${esc(c.key)}" title="Put our guess ($${guess}) back" style="padding:0 6px">Use guess</button><span style="opacity:.7">guess $${guess}</span>` : ''}</label>`;
+    }).join('');
+  }
   /** Lane PP1 (R232): what the plants cost to buy at planting (they multiply), beside the grown-in price the total above uses. */
   function renderPlanting() {
     const el = q('.dmplant') as HTMLElement, A = D?.atPlanting;
@@ -146,6 +176,7 @@ export function attachDemandPanel(store: Store, mount: HTMLElement, opts: Demand
       : nP ? 'Plants only: what it costs to keep this planted tank running. Add animals and watch it climb.' : 'Empty tank: the gear and upkeep before anything lives in it.';
     q('.dmsum').innerHTML = `${esc(usd(D.totals.setupUsd))}<span class="dmrest"> · ${esc(usd(D.totals.upkeepUsdMo))}/mo · ${fmtMin(D.totals.minPerWeek)}/wk · difficulty ${D.totals.risk.toFixed(1)}</span>`;
     renderPlanting();
+    renderPrices();
     renderCompliance();
     renderLid();
     renderDeals();

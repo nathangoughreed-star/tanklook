@@ -62,6 +62,10 @@ export interface Contribution {
   lossMo?: number;
   /** how many of this kind the row stands for (grouping in the driver list) */
   n?: number;
+  /** lane PR1: the setup price is the user's own figure (S.priceOverrides, or the custom tank's own price): exact dollars, not scaled by the price level */
+  yours?: boolean;
+  /** lane PR1: with `yours`, what the sourced estimate would have been (expected dollars, price level included) */
+  guessUsd?: number;
 }
 export interface Demand {
   items: Contribution[];

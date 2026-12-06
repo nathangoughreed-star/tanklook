@@ -61,7 +61,7 @@ export function reportOf(scene: Scene, active: number, P: UserProfile, now = Dat
       if (own.id !== 'stand') minimum.setupUsd = Math.max(0, minimum.setupUsd - row.usd); // the minimum has no stand in it
       continue;
     }
-    (row.item === 'Animals' ? buyLater : buyFirst).push({ label: row.item, usd: row.usd, ...(row.kind === 'extra' ? { note: 'not needed' } : {}) });
+    (row.item === 'Animals' ? buyLater : buyFirst).push({ label: row.item, usd: row.usd, ...(row.kind === 'extra' ? { note: 'not needed' } : row.yours && !/your figure/.test(row.item) ? { note: 'includes your figure' } : {}) });
   }
   for (const o of choices) if (!have.some(h => h.label.toLowerCase().startsWith(o.label.toLowerCase()))) have.push({ label: o.label, usd: 0, note: 'you have' });
   minimum.setupUsd = Math.min(minimum.setupUsd, ideal.setupUsd);
