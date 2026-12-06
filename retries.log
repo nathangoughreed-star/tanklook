@@ -3,3 +3,4 @@
 2026-12-06 a454078a test/behaviorTailSim.test.ts > tail swimmers in the review tank near objects they do not vibrate: the path rarely turns back on itself frame to frame
 2026-12-06 e5faffb6 test/behaviorTailSim.test.ts > tail swimmers in the review tank near objects they do not vibrate: the path rarely turns back on itself frame to frame
 2026-12-06 e1f73b6a test/ps1.test.ts > PS1: Keep / Lock never write the working design design, undo stack and rev are identical after any sequence of keeps and locks
+2026-12-06 e6f2ed02 test/ps1.test.ts > PS1: Keep / Lock never write the working design design, undo stack and rev are identical after any sequence of keeps and locks
