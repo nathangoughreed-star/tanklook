@@ -57,16 +57,19 @@ try {
     }
     if (!hit) return { frames, fish: fish.length, nonNull, events: ev_, hit: null };
     const o = hit.o; fm.FINART.now = () => o.userData.fbT; v.swim = false; v.sway = false; // frozen: b no longer decays, the pose no longer moves
+    if (${process.argv.includes('--front')}) { // front view of the SAME frozen fish: turn it head-on to the camera and bring it closer (flare state fbB untouched)
+      o.updateMatrixWorld(true); const g = o.children.find(c => c.type === 'Group'), V3 = o.position.constructor, Q = o.quaternion.constructor, cam = v.active[0].cam.position, p0 = g.localToWorld(new V3(0, 0, 0)), hd = g.localToWorld(new V3(1, 0, 0)).sub(p0).normalize(), want = cam.clone().sub(o.position).normalize();
+      o.quaternion.premultiply(new Q().setFromUnitVectors(hd, want)); const k = 0.45; o.position.set(cam.x + (o.position.x - cam.x) * k, cam.y + (o.position.y - cam.y) * k, cam.z + (o.position.z - cam.z) * k); o.scale.multiplyScalar(1 / k * 0.6); o.updateMatrixWorld(true); }
     const view = () => { v.draw(); const c = v.renderer.domElement, r = c.getBoundingClientRect(); o.updateMatrixWorld(true); const g = o.children.find(c => c.type === 'Group'), V = g.localToWorld(new (o.position.constructor)(0.25, -0.03, 0)); V.project(v.active[0].cam); return [r.left + (V.x * 0.5 + 0.5) * r.width, r.top + (-V.y * 0.5 + 0.5) * r.height]; };
     const pos = view(); window.__hit = { calmNow: o.userData.calm, b: o.userData.fbB, id: hit.id, pos };
     return { frames, fish: fish.length, nonNull, events: ev_, hit: { id: hit.id, b: +hit.b.toFixed(2), calm: +(hit.calm ?? 1).toFixed(3), pos } };
   })()`, (SECS + 120) * 1000);
-  writeFileSync(join(OUT, `ax1-finbrake-natural-${TAG}-trace.json`), JSON.stringify(res, null, 1));
+  writeFileSync(join(OUT, `ax1-finbrake-natural-${TAG}${process.argv.includes('--front') ? '-front' : ''}-trace.json`), JSON.stringify(res, null, 1));
   console.log(JSON.stringify(res));
   if (res.hit) {
     const [cx, cy] = res.hit.pos, W = 200, H = 150; const cell = async on => { await ev(`(async () => { const fm = await import('/src/render/finArt.ts'); fm.FINART.on = ${on}; __gb.viewer.draw(); return 1; })()`); await ev(`__gb.viewer.draw(), 1`); const png = await s('Page.captureScreenshot', { format: 'png', clip: { x: Math.max(0, cx - W / 2), y: Math.max(0, cy - H / 2), width: W, height: H, scale: 5 } }); return png.data; };
     // the flag-off render must be drawn in the same task as the capture: draw, then capture immediately (preserveDrawingBuffer is not needed for CDP screenshots of the composited page)
-    for (const [on, nm] of [[false, 'off'], [true, 'on']]) { const d = await cell(on); writeFileSync(join(OUT, `ax1-finbrake-natural-${TAG}-${nm}.png`), Buffer.from(d, 'base64')); }
+    for (const [on, nm] of [[false, 'off'], [true, 'on']]) { const d = await cell(on); writeFileSync(join(OUT, `ax1-finbrake-natural-${TAG}${process.argv.includes('--front') ? '-front' : ''}-${nm}.png`), Buffer.from(d, 'base64')); }
   }
 } catch (e) { console.log('ERR', String(e).slice(0, 600)); } finally {
   try { await send('Browser.close'); } catch { /* gone */ }
