@@ -1,8 +1,8 @@
 {
  "lane": "TW1 / B-15 / R306",
  "script": "scripts/b15-tankmin-repro.mjs",
- "commit": "06c2dc354de78c438edf1842a112986dc0fd994d",
- "ran": "2026-12-05T20:32:00.091Z",
+ "commit": "4ac7e8d9564ec493588c6319440901eb660d2a90",
+ "ran": "2026-12-05T21:06:56.114Z",
  "node": "v24.19.0",
  "species": {
   "aquatic": 144,

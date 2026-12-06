@@ -1574,7 +1574,27 @@
   "turbo": {
    "why": "aquatic invertebrate: clearance only (Decision 3)"
   },
-  "bta": {"red": {"L": 914, "W": 457, "mark": "derived (est)", "est": true, "site": "Coral Magazine", "url": "https://coralmagazine.com/2019/04/25/best-aquarium-invertebrates-bubbletip-anemone", "states": "30 gal -> 30 gal", "from": "volume", "ref": "g30b"}, "vol": {"gal": 30, "mark": "sourced (est)", "est": true, "site": "Coral Magazine", "url": "https://coralmagazine.com/2019/04/25/best-aquarium-invertebrates-bubbletip-anemone"}, "why": "sessile invertebrate: 30 gal minimum from the retailer and magazine pages; footprint derived from the 30 gal tank"},
+  "bta": {
+   "red": {
+    "L": 914,
+    "W": 457,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Coral Magazine",
+    "url": "https://coralmagazine.com/2019/04/25/best-aquarium-invertebrates-bubbletip-anemone",
+    "states": "30 gal -> 30 gal",
+    "from": "volume",
+    "ref": "g30b"
+   },
+   "vol": {
+    "gal": 30,
+    "mark": "sourced (est)",
+    "est": true,
+    "site": "Coral Magazine",
+    "url": "https://coralmagazine.com/2019/04/25/best-aquarium-invertebrates-bubbletip-anemone"
+   },
+   "why": "sessile invertebrate: 30 gal minimum from the retailer and magazine pages; footprint derived from the 30 gal tank"
+  },
   "hermit": {
    "vol": {
     "gal": 10,
@@ -1719,11 +1739,12 @@
   "axolotl": {
    "red": {
     "L": 450,
+    "W": 250,
     "mark": "sourced",
     "site": "Axolotl.org",
     "url": "https://www.axolotl.org/housing.htm",
-    "states": "45 cm",
-    "from": "length"
+    "states": "45 cm long (US 10 gal: 50 x 25 x 25 cm) for one adult",
+    "from": "footprint"
    },
    "green": {
     "L": 900,
@@ -1748,7 +1769,7 @@
     "site": "Axolotl.org",
     "url": "https://www.axolotl.org/housing.htm"
    },
-   "why": "2 geometry pages: lowest stated minimum"
+   "why": "2 geometry pages: lowest stated minimum; R309 (2026-12-05): the 25 cm width the same page states is held too (it had been dropped)"
   },
   "crestedharlequin": {
    "red": {
@@ -2713,38 +2734,50 @@
     "mark": "derived (est)",
     "est": true,
     "site": "LiveAquaria",
-    "url": "https://liveaquaria.com/product/2229/tail-spot-blenny",
-    "states": "every figure found, averaged: LiveAquaria 10 gal; Quality Marine 10 gal; SaltwaterFish 10 gal; a care guide 8 gal; Fantasea Aquariums 15 gal; Aquarium Domain 20 gal = 12.2 gal",
+    "states": "10 gal -> 10 gal",
     "from": "volume",
-    "ref": "g10"
-   },
-   "vol": {
-    "gal": 12,
-    "mark": "derived (est)",
-    "site": "averaged retail and care pages",
+    "ref": "g10",
     "url": "https://liveaquaria.com/product/2229/tail-spot-blenny"
    },
-   "why": "the mean of every minimum found (6 figures: LiveAquaria 10 gal; Quality Marine 10 gal; SaltwaterFish 10 gal; a care guide 8 gal; Fantasea Aquariums 15 gal; Aquarium Domain 20 gal), 12 gal; the footprint is the standard g10 tank (504 x 257 mm) nearest that volume, because the pages give no base"
-  },
-  "yellowtailblue": {
-   "red": {
-    "L": 756,
-    "W": 306,
+   "vol": {
+    "gal": 10,
     "mark": "derived (est)",
     "est": true,
     "site": "LiveAquaria",
-    "url": "https://m.liveaquaria.com/product/134/?pcatid=134",
-    "states": "every figure found, averaged: LiveAquaria 30 gal; Wikipedia 30 gal; SaltwaterFish 30 gal; Reefs.com 30 gal; Animal-World 20 gal = 28.0 gal",
-    "from": "volume",
-    "ref": "g29"
+    "url": "https://liveaquaria.com/product/2229/tail-spot-blenny"
    },
-   "vol": {
-    "gal": 28,
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), LiveAquaria 10 gal, from 6 counted figures (LiveAquaria 10 gal; Quality Marine 10 gal; SaltwaterFish 10 gal; a care guide 8 gal; Fantasea Aquariums 15 gal; Aquarium Domain 20 gal); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (Aquarium Domain 20 gal). Before: the mean of every minimum found (6 figures: LiveAquaria 10 gal; Quality Marine 10 gal; SaltwaterFish 10 gal; a care guide 8 gal; Fantasea Aquariums 15 gal; Aquarium Domain 20 gal), 12 gal; the footprint is the standard g10 tank (504 x 257 mm) nearest that volume, because the pages give no base",
+   "green": {
+    "L": 765,
+    "W": 324,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
+    "est": true,
+    "site": "Aquarium Domain",
+    "states": "20 gal -> 20 gal long",
+    "from": "volume",
+    "ref": "g20l"
+   }
+  },
+  "yellowtailblue": {
+   "red": {
+    "L": 902,
+    "W": 445,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "LiveAquaria",
+    "states": "30 gal -> 30 gal breeder",
+    "from": "volume",
+    "ref": "g30b",
     "url": "https://m.liveaquaria.com/product/134/?pcatid=134"
    },
-   "why": "the mean of every minimum found (5 figures: LiveAquaria 30 gal; Wikipedia 30 gal; SaltwaterFish 30 gal; Reefs.com 30 gal; Animal-World 20 gal), 28 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base"
+   "vol": {
+    "gal": 30,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "LiveAquaria",
+    "url": "https://m.liveaquaria.com/product/134/?pcatid=134"
+   },
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), LiveAquaria 30 gal, from 5 counted figures (LiveAquaria 30 gal; Wikipedia 30 gal; SaltwaterFish 30 gal; Reefs.com 30 gal; Animal-World 20 gal); the footprint is that figure's catalogue tank. Before: the mean of every minimum found (5 figures: LiveAquaria 30 gal; Wikipedia 30 gal; SaltwaterFish 30 gal; Reefs.com 30 gal; Animal-World 20 gal), 28 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base"
   },
   "domino": {
    "red": {
@@ -2752,19 +2785,20 @@
     "W": 445,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.thatpetplace.com/Dascyllus-trimaculatus-domino-damsel-213599",
-    "states": "every figure found, averaged: LiveAquaria 30 gal; That Pet Place 30 gal; SaltwaterFish 30 gal; Aquatic Community 30 gal; Aquarium Source 55 gal = 35.0 gal",
+    "site": "That Pet Place",
+    "states": "30 gal -> 30 gal breeder",
     "from": "volume",
-    "ref": "g30b"
-   },
-   "vol": {
-    "gal": 35,
-    "mark": "derived (est)",
-    "site": "averaged retail and care pages",
+    "ref": "g30b",
     "url": "https://www.thatpetplace.com/Dascyllus-trimaculatus-domino-damsel-213599"
    },
-   "why": "the mean of every minimum found (5 figures: LiveAquaria 30 gal [search snippet]; That Pet Place 30 gal; SaltwaterFish 30 gal; Aquatic Community 30 gal; Aquarium Source 55 gal), 35 gal; the footprint is the standard g30b tank (902 x 445 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
+   "vol": {
+    "gal": 30,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "That Pet Place",
+    "url": "https://www.thatpetplace.com/Dascyllus-trimaculatus-domino-damsel-213599"
+   },
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), That Pet Place 30 gal, from 4 counted figures (LiveAquaria 30 gal (not counted: search snippet); That Pet Place 30 gal; SaltwaterFish 30 gal; Aquatic Community 30 gal; Aquarium Source 55 gal); the footprint is that figure's catalogue tank. Before: the mean of every minimum found (5 figures: LiveAquaria 30 gal [search snippet]; That Pet Place 30 gal; SaltwaterFish 30 gal; Aquatic Community 30 gal; Aquarium Source 55 gal), 35 gal; the footprint is the standard g30b tank (902 x 445 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
   },
   "flamehawk": {
    "red": {
@@ -2772,59 +2806,77 @@
     "W": 445,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.saltwaterfish.com/product-flame-hawk-haw",
-    "states": "every figure found, averaged: SaltwaterFish 30 gal; Salt Water Aquarium Blog 40 gal; Top Shelf Aquatics 40 gal = 36.7 gal",
+    "site": "Salt Water Aquarium Blog",
+    "states": "40 gal -> 40 gal breeder",
     "from": "volume",
-    "ref": "g30b"
+    "ref": "g40b"
    },
    "vol": {
-    "gal": 37,
-    "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "url": "https://www.saltwaterfish.com/product-flame-hawk-haw"
-   },
-   "why": "the mean of every minimum found (3 figures: SaltwaterFish 30 gal; Salt Water Aquarium Blog 40 gal; Top Shelf Aquatics 40 gal), 36.7 gal; the footprint is the standard g30b tank (902 x 445 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
-  },
-  "copperband": {
-   "red": {
-    "L": 1216,
-    "W": 454,
+    "gal": 40,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.aquariumsource.com/copperband-butterflyfish/",
-    "states": "every figure found, averaged: Wikipedia 75 gal; SaltwaterFish guide 75 gal; Salt Water Aquarium Blog 75 gal; Aquarium Source 100 gal; SaltwaterFish product page 70 gal; LiveAquaria Diver's Den 125 gal = 86.7 gal",
-    "from": "volume",
-    "ref": "g90"
+    "site": "Salt Water Aquarium Blog"
    },
-   "vol": {
-    "gal": 87,
-    "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "url": "https://www.aquariumsource.com/copperband-butterflyfish/"
-   },
-   "why": "the mean of every minimum found (6 figures: Wikipedia 75 gal; SaltwaterFish guide 75 gal; Salt Water Aquarium Blog 75 gal; Aquarium Source 100 gal; SaltwaterFish product page 70 gal; LiveAquaria Diver's Den 125 gal [search snippet]), 86.7 gal; the footprint is the standard g90 tank (1216 x 454 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Salt Water Aquarium Blog 40 gal, from 3 counted figures (SaltwaterFish 30 gal; Salt Water Aquarium Blog 40 gal; Top Shelf Aquatics 40 gal); the footprint is that figure's catalogue tank. Before: the mean of every minimum found (3 figures: SaltwaterFish 30 gal; Salt Water Aquarium Blog 40 gal; Top Shelf Aquatics 40 gal), 36.7 gal; the footprint is the standard g30b tank (902 x 445 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
   },
-  "snowflakemoray": {
+  "copperband": {
    "red": {
     "L": 1220,
     "W": 458,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.thatpetplace.com/Echidna-nebulosa-snowflake-moray-eel-216054",
-    "states": "every figure found, averaged: Wikipedia 45 gal; SaltwaterFish 62.5 gal; TFH 85 gal; That Pet Place 55 gal; Freshmarine 50 gal; Build Your Aquarium 75 gal = 62.1 gal",
+    "site": "Wikipedia",
+    "states": "75 gal -> 75 gal",
     "from": "volume",
-    "ref": "g60b"
+    "ref": "g75"
    },
    "vol": {
-    "gal": 62,
+    "gal": 75,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "url": "https://www.thatpetplace.com/Echidna-nebulosa-snowflake-moray-eel-216054"
+    "est": true,
+    "site": "Wikipedia"
    },
-   "why": "the mean of every minimum found (6 figures, one per page: Wikipedia 45 gal; SaltwaterFish 62.5 gal; TFH 85 gal; That Pet Place 55 gal; Freshmarine 50 gal; Build Your Aquarium 75 gal), 62.1 gal; the footprint is the standard g60b tank (1220 x 458 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Wikipedia 75 gal, from 5 counted figures (Wikipedia 75 gal; SaltwaterFish guide 75 gal; Salt Water Aquarium Blog 75 gal; Aquarium Source 100 gal; SaltwaterFish product page 70 gal; LiveAquaria Diver's Den 125 gal (not counted: search snippet)); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (Aquarium Source 100 gal). Before: the mean of every minimum found (6 figures: Wikipedia 75 gal; SaltwaterFish guide 75 gal; Salt Water Aquarium Blog 75 gal; Aquarium Source 100 gal; SaltwaterFish product page 70 gal; LiveAquaria Diver's Den 125 gal [search snippet]), 86.7 gal; the footprint is the standard g90 tank (1216 x 454 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)",
+   "green": {
+    "L": 1200,
+    "W": 591,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Aquarium Source",
+    "states": "100 gal -> 120 gal",
+    "from": "volume",
+    "ref": "g120",
+    "url": "https://www.aquariumsource.com/copperband-butterflyfish/"
+   }
+  },
+  "snowflakemoray": {
+   "red": {
+    "L": 902,
+    "W": 445,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Freshmarine",
+    "states": "50 gal -> 50 gal breeder",
+    "from": "volume",
+    "ref": "g50b"
+   },
+   "vol": {
+    "gal": 50,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Freshmarine"
+   },
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Freshmarine 50 gal, from 6 counted figures (Wikipedia 45 gal; SaltwaterFish 62.5 gal; TFH 85 gal; That Pet Place 55 gal; Freshmarine 50 gal; Build Your Aquarium 75 gal); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (TFH 85 gal). Before: the mean of every minimum found (6 figures, one per page: Wikipedia 45 gal; SaltwaterFish 62.5 gal; TFH 85 gal; That Pet Place 55 gal; Freshmarine 50 gal; Build Your Aquarium 75 gal), 62.1 gal; the footprint is the standard g60b tank (1220 x 458 mm) nearest that volume, because no page gives a base (R202, 2026-11-28)",
+   "green": {
+    "L": 1216,
+    "W": 454,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "TFH",
+    "states": "85 gal -> 90 gal",
+    "from": "volume",
+    "ref": "g90"
+   }
   },
   "nasotang": {
    "red": {
@@ -2838,13 +2890,12 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 204,
+    "gal": 180,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://topshelfaquatics.com/pages/saltwater-fish/blonde-naso-tang"
+    "site": "SaltwaterFish"
    },
-   "why": "the 6 ft length three pages give, with the 24 in width of a standard 6 ft tank; the gallon figure is the mean of every minimum found (6 figures: SaltwaterFish 180 gal; saltwateraquarium.com 180 gal; Top Shelf Aquatics 250 gal; reefapp.net 237 gal; gensou.sg 240 gal; TFH 137.5 gal), 204 gal (R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), SaltwaterFish 180 gal, from 6 counted figures (SaltwaterFish 180 gal; saltwateraquarium.com 180 gal; Top Shelf Aquatics 250 gal; reefapp.net 237 gal; gensou.sg 240 gal; TFH 137.5 gal); the footprint is the stated base, unchanged. Before: the 6 ft length three pages give, with the 24 in width of a standard 6 ft tank; the gallon figure is the mean of every minimum found (6 figures: SaltwaterFish 180 gal; saltwateraquarium.com 180 gal; Top Shelf Aquatics 250 gal; reefapp.net 237 gal; gensou.sg 240 gal; TFH 137.5 gal), 204 gal (R202, 2026-11-28)"
   },
   "powderbluetang": {
    "red": {
@@ -2858,13 +2909,13 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 136,
+    "gal": 120,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
+    "site": "SaltwaterFish",
     "url": "https://www.saltwaterfish.com/product-powder-blue-tang"
    },
-   "why": "the 6 ft length two pages give, with the 24 in width of a standard 6 ft tank; the gallon figure is the mean of every minimum found (7 figures: SaltwaterFish 120 gal; Top Shelf Aquatics 180 gal; reefbuilders.com 125 gal; Reef Chasers 125 gal; Quality Marine 125 gal; TFH 100 gal; gensou.sg 180 gal), 136 gal (R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), SaltwaterFish 120 gal, from 7 counted figures (SaltwaterFish 120 gal; Top Shelf Aquatics 180 gal; reefbuilders.com 125 gal; Reef Chasers 125 gal; Quality Marine 125 gal; TFH 100 gal; gensou.sg 180 gal); the footprint is the stated base, unchanged. Before: the 6 ft length two pages give, with the 24 in width of a standard 6 ft tank; the gallon figure is the mean of every minimum found (7 figures: SaltwaterFish 120 gal; Top Shelf Aquatics 180 gal; reefbuilders.com 125 gal; Reef Chasers 125 gal; Quality Marine 125 gal; TFH 100 gal; gensou.sg 180 gal), 136 gal (R202, 2026-11-28)"
   },
   "pajamacardinal": {
    "red": {
@@ -2872,39 +2923,58 @@
     "W": 306,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://liveaquaria.com/product/5199/pajama-cardinalfish-group",
-    "states": "every figure found, averaged: LiveAquaria group 30 gal; LiveAquaria single 20 gal; Petco 30 gal; ORA 20 gal; Reefapp 26 gal; a care guide 30 gal = 26.0 gal",
+    "site": "Reefapp",
+    "states": "26 gal -> 29 gal",
     "from": "volume",
     "ref": "g29"
    },
    "vol": {
     "gal": 26,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "url": "https://liveaquaria.com/product/5199/pajama-cardinalfish-group"
+    "est": true,
+    "site": "Reefapp"
    },
-   "why": "the mean of every minimum found (6 figures: LiveAquaria group 30 gal; LiveAquaria single 20 gal; Petco 30 gal; ORA 20 gal; Reefapp 26 gal; a care guide 30 gal), 26 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Reefapp 26 gal, from 5 counted figures (LiveAquaria (group) 30 gal; LiveAquaria (single) 20 gal (not counted: one fish of a shoaling species); Petco 30 gal; ORA 20 gal; Reefapp 26 gal; a care guide 30 gal); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (LiveAquaria (group) 30 gal). Before: the mean of every minimum found (6 figures: LiveAquaria group 30 gal; LiveAquaria single 20 gal; Petco 30 gal; ORA 20 gal; Reefapp 26 gal; a care guide 30 gal), 26 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base",
+   "green": {
+    "L": 902,
+    "W": 445,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "LiveAquaria (group)",
+    "states": "30 gal -> 30 gal breeder",
+    "from": "volume",
+    "ref": "g30b",
+    "url": "https://liveaquaria.com/product/5199/pajama-cardinalfish-group"
+   }
   },
   "orchiddottyback": {
    "red": {
-    "L": 756,
-    "W": 306,
+    "L": 765,
+    "W": 324,
     "mark": "derived (est)",
     "est": true,
-    "site": "LiveAquaria",
-    "url": "https://www.liveaquaria.com/product/162/?pcatid=162",
-    "states": "every figure found, averaged: LiveAquaria 30 gal; Bulk Reef Supply 20 gal; Reefs.com 50 gal; Microcosm 10 gal = 27.5 gal",
+    "site": "Bulk Reef Supply",
+    "states": "20 gal -> 20 gal long",
     "from": "volume",
-    "ref": "g29"
+    "ref": "g20l"
    },
    "vol": {
-    "gal": 28,
+    "gal": 20,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "url": "https://www.liveaquaria.com/product/162/?pcatid=162"
+    "est": true,
+    "site": "Bulk Reef Supply"
    },
-   "why": "the mean of every minimum found (4 figures: LiveAquaria 30 gal; Bulk Reef Supply 20 gal; Reefs.com 50 gal; Microcosm 10 gal), 28 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Bulk Reef Supply 20 gal, from 4 counted figures (LiveAquaria 30 gal; Bulk Reef Supply 20 gal; Reefs.com 50 gal; Microcosm 10 gal); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (Reefs.com 50 gal). Before: the mean of every minimum found (4 figures: LiveAquaria 30 gal; Bulk Reef Supply 20 gal; Reefs.com 50 gal; Microcosm 10 gal), 28 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base",
+   "green": {
+    "L": 902,
+    "W": 445,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Reefs.com",
+    "states": "50 gal -> 50 gal breeder",
+    "from": "volume",
+    "ref": "g50b"
+   }
   },
   "lawnmowerblenny": {
    "red": {
@@ -2912,59 +2982,78 @@
     "W": 445,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.aquariumsource.com/lawnmower-blenny/",
-    "states": "every figure found, averaged: retail pages, low end 30 gal; several guides 40 gal; single-fish high end 55 gal = 41.7 gal",
+    "site": "several guides",
+    "states": "40 gal -> 40 gal breeder",
     "from": "volume",
-    "ref": "g30b"
+    "ref": "g40b"
    },
    "vol": {
-    "gal": 42,
+    "gal": 40,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "url": "https://www.aquariumsource.com/lawnmower-blenny/"
+    "est": true,
+    "site": "several guides"
    },
-   "why": "the mean of every minimum found (3 figures: retail pages, low end 30 gal; several guides 40 gal; single-fish high end 55 gal), 42 gal; the footprint is the standard g30b tank (902 x 445 mm) nearest that volume, because the pages give no base"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), several guides 40 gal, from 3 counted figures (retail pages (low end) 30 gal; several guides 40 gal; single-fish high end 55 gal); the footprint is that figure's catalogue tank. Before: the mean of every minimum found (3 figures: retail pages, low end 30 gal; several guides 40 gal; single-fish high end 55 gal), 42 gal; the footprint is the standard g30b tank (902 x 445 mm) nearest that volume, because the pages give no base"
   },
   "flameangel": {
    "red": {
+    "L": 902,
+    "W": 445,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "That Pet Place",
+    "states": "45 gal -> 50 gal breeder",
+    "from": "volume",
+    "ref": "g50b"
+   },
+   "vol": {
+    "gal": 45,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "That Pet Place"
+   },
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), That Pet Place 45 gal, from 5 counted figures (LiveAquaria 70 gal; Fish Laboratory 70 gal; SaltwaterFish (table 30+, text 50) 30 gal; That Pet Place 45 gal; a guide (220 L) 58 gal); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (LiveAquaria 70 gal). Before: the mean of every minimum found (5 figures: LiveAquaria 70 gal; Fish Laboratory 70 gal; SaltwaterFish (30+ table, 50 text) 40 gal; That Pet Place 45 gal; a guide (220 L) 58 gal), 57 gal; the footprint is the standard g60b tank (1220 x 458 mm) nearest that volume, because the pages give no base",
+   "green": {
     "L": 1220,
     "W": 458,
     "mark": "derived (est)",
     "est": true,
     "site": "LiveAquaria",
-    "url": "https://liveaquaria.com/product/7935/flame-angelfish",
-    "states": "every figure found, averaged: LiveAquaria 70 gal; Fish Laboratory 70 gal; SaltwaterFish (30+ table, 50 text) 40 gal; That Pet Place 45 gal; a guide (220 L) 58 gal = 56.6 gal",
+    "states": "70 gal -> 75 gal",
     "from": "volume",
-    "ref": "g60b"
-   },
-   "vol": {
-    "gal": 57,
-    "mark": "derived (est)",
-    "site": "averaged retail and care pages",
+    "ref": "g75",
     "url": "https://liveaquaria.com/product/7935/flame-angelfish"
-   },
-   "why": "the mean of every minimum found (5 figures: LiveAquaria 70 gal; Fish Laboratory 70 gal; SaltwaterFish (30+ table, 50 text) 40 gal; That Pet Place 45 gal; a guide (220 L) 58 gal), 57 gal; the footprint is the standard g60b tank (1220 x 458 mm) nearest that volume, because the pages give no base"
+   }
   },
   "foxface": {
    "red": {
-    "L": 1216,
-    "W": 454,
+    "L": 1200,
+    "W": 591,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://m.liveaquaria.com/product/687/?pcatid=687",
-    "states": "every figure found, averaged: SaltwaterFish juvenile 40 gal; guides 75 gal; guides 100 gal; LiveAquaria 125 gal = 85.0 gal",
+    "site": "guides",
+    "states": "100 gal -> 120 gal",
     "from": "volume",
-    "ref": "g90"
+    "ref": "g120"
    },
    "vol": {
-    "gal": 85,
+    "gal": 100,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "url": "https://m.liveaquaria.com/product/687/?pcatid=687"
+    "est": true,
+    "site": "guides"
    },
-   "why": "the mean of every minimum found (4 figures: SaltwaterFish juvenile 40 gal; guides 75 gal; guides 100 gal; LiveAquaria 125 gal), 85 gal; the footprint is the standard g90 tank (1216 x 454 mm) nearest that volume, because the pages give no base"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), guides 100 gal, from 3 counted figures (SaltwaterFish (juvenile) 40 gal (not counted: juvenile); guides 75 gal; guides 100 gal; LiveAquaria 125 gal); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (LiveAquaria 125 gal). Before: the mean of every minimum found (4 figures: SaltwaterFish juvenile 40 gal; guides 75 gal; guides 100 gal; LiveAquaria 125 gal), 85 gal; the footprint is the standard g90 tank (1216 x 454 mm) nearest that volume, because the pages give no base",
+   "green": {
+    "L": 1813,
+    "W": 441,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "LiveAquaria",
+    "states": "125 gal -> 125 gal",
+    "from": "volume",
+    "ref": "g125",
+    "url": "https://m.liveaquaria.com/product/687/?pcatid=687"
+   }
   },
   "koletang": {
    "red": {
@@ -2972,42 +3061,59 @@
     "W": 458,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://liveaquaria.com/product/345/?pcatid=345",
-    "states": "every figure found, averaged: Aquarium Domain 65 gal; LiveAquaria 70 gal; Reefs.com 70 gal; SaltwaterFish 120 gal = 81.2 gal",
+    "site": "LiveAquaria",
+    "states": "70 gal -> 75 gal",
     "from": "volume",
-    "ref": "g75"
-   },
-   "vol": {
-    "gal": 81,
-    "mark": "derived (est)",
-    "site": "averaged retail and care pages",
+    "ref": "g75",
     "url": "https://liveaquaria.com/product/345/?pcatid=345"
    },
-   "why": "the mean of every minimum found (4 figures: Aquarium Domain 65 gal; LiveAquaria 70 gal; Reefs.com 70 gal; SaltwaterFish 120 gal), 81 gal; the footprint is the standard g75 tank (1220 x 458 mm) nearest that volume, because the pages give no base"
-  }
-,
+   "vol": {
+    "gal": 70,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "LiveAquaria",
+    "url": "https://liveaquaria.com/product/345/?pcatid=345"
+   },
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), LiveAquaria 70 gal, from 4 counted figures (Aquarium Domain 65 gal; LiveAquaria 70 gal; Reefs.com 70 gal; SaltwaterFish 120 gal); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (SaltwaterFish 120 gal). Before: the mean of every minimum found (4 figures: Aquarium Domain 65 gal; LiveAquaria 70 gal; Reefs.com 70 gal; SaltwaterFish 120 gal), 81 gal; the footprint is the standard g75 tank (1220 x 458 mm) nearest that volume, because the pages give no base",
+   "green": {
+    "L": 1200,
+    "W": 591,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "SaltwaterFish",
+    "states": "120 gal -> 120 gal",
+    "from": "volume",
+    "ref": "g120"
+   }
+  },
   "bichir": {
    "red": {
-    "L": 1665,
-    "W": 605,
-    "mark": "sourced (est)",
-    "est": true,
-    "site": "Seriously Fish and Practical Fishkeeping, averaged",
+    "L": 1500,
+    "W": 600,
+    "mark": "sourced",
+    "site": "Seriously Fish",
     "url": "https://www.seriouslyfish.com/species/polypterus-senegalus/",
-    "states": "Seriously Fish 150 x 60 x 60 cm; Practical Fishkeeping (fishkeeper.co.uk) at least 6 x 2 x 2 ft; the two bases averaged, 166 x 60.5 cm",
+    "states": "150 x 60 x 60 cm",
     "from": "footprint"
    },
    "vol": {
-    "gal": 117.5,
+    "gal": 90,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/polypterus-senegalus/"
+    "site": "Aquarium Source"
    },
-   "why": "the two pages that give a base averaged (150 x 60 cm, 6 x 2 ft); the gallon figure is the mean of every minimum found (5 figures: Furry Critter 55 gal; Aquarium Source 90 gal; That Pet Place 120 gal; Seriously Fish 143 gal; Practical Fishkeeping 180 gal), 117.5 gal (R150, 2026-11-25)"
-  }
-,
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source 90 gal, from 5 counted figures (Furry Critter 55 gal; Aquarium Source 90 gal; That Pet Place 120 gal; Seriously Fish 143 gal; Practical Fishkeeping 180 gal); the footprint is the stated base, unchanged. Before: the two pages that give a base averaged (150 x 60 cm, 6 x 2 ft); the gallon figure is the mean of every minimum found (5 figures: Furry Critter 55 gal; Aquarium Source 90 gal; That Pet Place 120 gal; Seriously Fish 143 gal; Practical Fishkeeping 180 gal), 117.5 gal (R150, 2026-11-25) Footprint de-averaged (R309): red = Seriously Fish 150 x 60 cm, green = Practical Fishkeeping 6 x 2 ft (was the two averaged).",
+   "green": {
+    "L": 1829,
+    "W": 610,
+    "mark": "sourced (est)",
+    "est": true,
+    "site": "Practical Fishkeeping",
+    "url": "https://www.fishkeeper.co.uk/",
+    "states": "at least 6 x 2 x 2 ft (page url not recorded by R150; the site)",
+    "from": "footprint"
+   }
+  },
   "clownknife": {
    "red": {
     "L": 2000,
@@ -3039,13 +3145,13 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 227,
+    "gal": 200,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
+    "site": "That Pet Place",
     "url": "https://www.thatpetplace.com/articles/true-sharks-article"
    },
-   "why": "That Pet Place's shark rule (floor width at least the adult length, length at least twice it) at the low end, 82 x 41 in; a forum keeper's 7 x 4 ft agrees; the gallon figure is the mean of the minimums found (Wikipedia 180 gal; That Pet Place 200 gal; SaltwaterFish 300 gal), 227 gal; LiveAquaria's 360 gal could not be opened (R150, 2026-11-25)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), That Pet Place 200 gal, from 3 counted figures (Wikipedia 180 gal; That Pet Place 200 gal; SaltwaterFish 300 gal); the footprint is the stated base, unchanged. Before: That Pet Place's shark rule (floor width at least the adult length, length at least twice it) at the low end, 82 x 41 in; a forum keeper's 7 x 4 ft agrees; the gallon figure is the mean of the minimums found (Wikipedia 180 gal; That Pet Place 200 gal; SaltwaterFish 300 gal), 227 gal; LiveAquaria's 360 gal could not be opened (R150, 2026-11-25)"
   },
   "congotetra": {
    "red": {
@@ -3058,13 +3164,12 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 33.8,
+    "gal": 30,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/phenacogrammus-interruptus/"
+    "site": "Aquarium Source"
    },
-   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (5 figures: Seriously Fish 29 gal; Aquarium Source 30 gal; That Pet Place 30 gal; Live Fish Direct 40+ gal; Aquariadise 40 gal), 33.8 gal (SO1 R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source 30 gal, from 5 counted figures (Seriously Fish 29 gal; Aquarium Source 30 gal; That Pet Place 30 gal; Live Fish Direct 40 gal; Aquariadise 40 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (5 figures: Seriously Fish 29 gal; Aquarium Source 30 gal; That Pet Place 30 gal; Live Fish Direct 40+ gal; Aquariadise 40 gal), 33.8 gal (SO1 R202, 2026-11-28)"
   },
   "denison": {
    "red": {
@@ -3077,33 +3182,40 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 57.25,
+    "gal": 55,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/sahyadria-denisonii/"
+    "site": "Aquarium Source"
    },
-   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (4 figures: Seriously Fish 64 gal; Aquarium Source 55 gal; Fishkeeping World 55 gal; Aquariadise 55 gal, 75 gal better), 57.25 gal (SO1 R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source 55 gal, from 4 counted figures (Seriously Fish 64 gal; Aquarium Source 55 gal; Fishkeeping World 55 gal; Aquariadise 55 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (4 figures: Seriously Fish 64 gal; Aquarium Source 55 gal; Fishkeeping World 55 gal; Aquariadise 55 gal, 75 gal better), 57.25 gal (SO1 R202, 2026-11-28)"
   },
   "frontosa": {
    "red": {
-    "L": 2115,
-    "W": 605,
-    "mark": "sourced (est)",
-    "est": true,
-    "site": "Seriously Fish and a standard 150 gal tank, averaged",
-    "url": "https://www.seriouslyfish.com/species/cyphotilapia-frontosa/",
-    "states": "Seriously Fish 240 x 60 x 60 cm (about 864 litres, 228 US gal); the retail pages' 125-150 gal fit a standard 72 x 24 in tank (183 x 61 cm); the two bases averaged, 211.5 x 60.5 cm",
-    "from": "footprint"
-   },
-   "vol": {
-    "gal": 157,
+    "L": 1813,
+    "W": 441,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/cyphotilapia-frontosa/"
+    "site": "Fishkeeping World (3+ adults)",
+    "states": "125 gal -> 125 gal (Fishkeeping World 125 gal for 3+ adults; Aquariadise 125-150 gal for 4-6)",
+    "from": "volume",
+    "ref": "g125"
    },
-   "why": "the mean of the group minimums found (4 figures: Seriously Fish 228 gal; Fishkeeping World 125 gal for 3+ adults; Aquariadise 125-150 gal for 4-6, 125 used; That Pet Place 150 gal), 157 gal; a single adult needs 70-75 gal (Fishkeeping World, Aquariadise) (SO1 R202, 2026-11-28)"
+   "vol": {
+    "gal": 125,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Fishkeeping World (3+ adults)"
+   },
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Fishkeeping World (3+ adults) 125 gal, from 4 counted figures (Seriously Fish 228 gal; Fishkeeping World (3+ adults) 125 gal; Aquariadise (4-6) 125 gal; That Pet Place 150 gal); the footprint is the stated base, unchanged. Before: the mean of the group minimums found (4 figures: Seriously Fish 228 gal; Fishkeeping World 125 gal for 3+ adults; Aquariadise 125-150 gal for 4-6, 125 used; That Pet Place 150 gal), 157 gal; a single adult needs 70-75 gal (Fishkeeping World, Aquariadise) (SO1 R202, 2026-11-28) Footprint de-averaged (R309): red = the 125 gal two pages give for a group (125 gal), green = Seriously Fish 240 x 60 cm (was the two averaged).",
+   "green": {
+    "L": 2400,
+    "W": 600,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/cyphotilapia-frontosa/",
+    "states": "240 x 60 x 60 cm (about 864 litres, 228 US gal), for a group",
+    "from": "footprint"
+   }
   },
   "jackdempsey": {
    "red": {
@@ -3116,13 +3228,12 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 63,
+    "gal": 55,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/rocio-octofasciata/"
+    "site": "Aquarium Source"
    },
-   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (6 figures: Seriously Fish 64 gal; Aquarium Source 55 gal; Aquariadise 50 gal; Fishkeeping World 80 gal; LiveAquaria 55 gal; That Pet Place 75 gal), 63 gal (SO1 R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source 55 gal, from 6 counted figures (Seriously Fish 64 gal; Aquarium Source 55 gal; Aquariadise 50 gal; Fishkeeping World 80 gal; LiveAquaria 55 gal; That Pet Place 75 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (6 figures: Seriously Fish 64 gal; Aquarium Source 55 gal; Aquariadise 50 gal; Fishkeeping World 80 gal; LiveAquaria 55 gal; That Pet Place 75 gal), 63 gal (SO1 R202, 2026-11-28)"
   },
   "paradisefish": {
    "red": {
@@ -3135,33 +3246,40 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 19.7,
+    "gal": 20,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/macropodus-opercularis/"
+    "site": "Aquarium Source"
    },
-   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Source 20 gal; FishLab 20 gal), 19.7 gal (SO1 R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source 20 gal, from 3 counted figures (Seriously Fish 19 gal; Aquarium Source 20 gal; FishLab 20 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Source 20 gal; FishLab 20 gal), 19.7 gal (SO1 R202, 2026-11-28)"
   },
   "greenspotpuffer": {
    "red": {
     "L": 1200,
-    "W": 325,
-    "mark": "sourced (est)",
-    "est": true,
-    "site": "Seriously Fish and Pufferfish Enthusiasts Worldwide, averaged",
+    "W": 300,
+    "mark": "sourced",
+    "site": "Seriously Fish",
     "url": "https://www.seriouslyfish.com/species/dichotomyctere-nigroviridis/",
-    "states": "Seriously Fish 120 x 30 cm (about 108 litres, 29 US gal); Pufferfish Enthusiasts Worldwide 120 x 35 x 50 cm for one adult (about 200 litres, 53 gal); the two widths averaged, 120 x 32.5 cm",
+    "states": "120 x 30 cm (about 108 litres, 29 US gal)",
     "from": "footprint"
    },
    "vol": {
-    "gal": 41,
+    "gal": 53,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/dichotomyctere-nigroviridis/"
+    "site": "Pufferfish Enthusiasts Worldwide"
    },
-   "why": "the length is the same on both pages; the gallon figure is the mean of the two minimums that state one (Seriously Fish 29 gal; Pufferfish Enthusiasts Worldwide 53 gal), 41 gal (SO1 R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Pufferfish Enthusiasts Worldwide 53 gal, from 2 counted figures (Seriously Fish 29 gal; Pufferfish Enthusiasts Worldwide 53 gal); the footprint is the stated base, unchanged. Before: the length is the same on both pages; the gallon figure is the mean of the two minimums that state one (Seriously Fish 29 gal; Pufferfish Enthusiasts Worldwide 53 gal), 41 gal (SO1 R202, 2026-11-28) Footprint de-averaged (R309): red = Seriously Fish 120 x 30 cm, green = Pufferfish Enthusiasts Worldwide 120 x 35 cm (was the two widths averaged).",
+   "green": {
+    "L": 1200,
+    "W": 350,
+    "mark": "sourced (est)",
+    "est": true,
+    "site": "Pufferfish Enthusiasts Worldwide",
+    "url": "https://pufferfishenthusiastsworldwide.com/",
+    "states": "120 x 35 x 50 cm for one adult (about 200 litres, 53 gal; page url not recorded by SO1; the site)",
+    "from": "footprint"
+   }
   },
   "bumblebeegoby": {
    "red": {
@@ -3174,13 +3292,13 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 10.5,
+    "gal": 11,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
+    "site": "Seriously Fish",
     "url": "https://www.seriouslyfish.com/species/brachygobius-doriae/"
    },
-   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of the two minimums found (Seriously Fish 11 gal; Aquarium Source 10 gal), 10.5 gal (SO1 R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Seriously Fish 11 gal, from 2 counted figures (Seriously Fish 11 gal; Aquarium Source 10 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base; the gallon figure is the mean of the two minimums found (Seriously Fish 11 gal; Aquarium Source 10 gal), 10.5 gal (SO1 R202, 2026-11-28)"
   },
   "scarletbadis": {
    "red": {
@@ -3193,13 +3311,12 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 10.5,
+    "gal": 10,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/dario-dario/"
+    "site": "Aquarium Source"
    },
-   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of the two minimums found (Seriously Fish 11 gal; Aquarium Source 10 gal, 20 gal for more than 6 fish; Fishkeeping World 10 gal), 10.5 gal (SO1 R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source 10 gal, from 3 counted figures (Seriously Fish 11 gal; Aquarium Source 10 gal; Fishkeeping World 10 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base; the gallon figure is the mean of the two minimums found (Seriously Fish 11 gal; Aquarium Source 10 gal, 20 gal for more than 6 fish; Fishkeeping World 10 gal), 10.5 gal (SO1 R202, 2026-11-28)"
   },
   "serpae": {
    "red": {
@@ -3212,13 +3329,12 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 19.7,
+    "gal": 20,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/hyphessobrycon-eques/"
+    "site": "Aquarium Source"
    },
-   "why": "the footprint is Seriously Fish's stated base (FishBase: a tank of at least 60 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Source 20 gal; Fishkeeping World 20 gal), 19.7 gal (SO1 R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source 20 gal, from 3 counted figures (Seriously Fish 19 gal; Aquarium Source 20 gal; Fishkeeping World 20 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base (FishBase: a tank of at least 60 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Source 20 gal; Fishkeeping World 20 gal), 19.7 gal (SO1 R202, 2026-11-28)"
   },
   "silverdollar": {
    "red": {
@@ -3231,13 +3347,12 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 73,
+    "gal": 75,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/metynnis-argenteus/"
+    "site": "Aquarium Source (5)"
    },
-   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 69 gal; Aquarium Source 75 gal for 5; Fishkeeping World 75 gal for 5), 73 gal (SO1 R202, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source (5) 75 gal, from 3 counted figures (Seriously Fish 69 gal; Aquarium Source (5) 75 gal; Fishkeeping World (5) 75 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 69 gal; Aquarium Source 75 gal for 5; Fishkeeping World 75 gal for 5), 73 gal (SO1 R202, 2026-11-28)"
   },
   "agassizii": {
    "red": {
@@ -3250,13 +3365,12 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 18,
+    "gal": 20,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/apistogramma-agassizii/"
+    "site": "Aquarium Co-Op"
    },
-   "why": "the footprint is Seriously Fish's stated base for a pair (FishBase: a tank of at least 60 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 14 gal; Aquarium Co-Op 20 gal; aqua-fish 20 gal), 18 gal; a harem wants more (a retailer snippet says 100 L or more)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Co-Op 20 gal, from 3 counted figures (Seriously Fish 14 gal; Aquarium Co-Op 20 gal; aqua-fish 20 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base for a pair (FishBase: a tank of at least 60 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 14 gal; Aquarium Co-Op 20 gal; aqua-fish 20 gal), 18 gal; a harem wants more (a retailer snippet says 100 L or more)"
   },
   "blackneon": {
    "red": {
@@ -3269,13 +3383,13 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 16.3,
+    "gal": 19,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
+    "site": "Seriously Fish",
     "url": "https://www.seriouslyfish.com/species/hyphessobrycon-herbertaxelrodi/"
    },
-   "why": "the footprint is Seriously Fish's stated base (FishBase: a tank of at least 60 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Source 20 gal; Aquarium Co-Op 10 gal for six fish), 16.3 gal (SO3 R204, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Seriously Fish 19 gal, from 3 counted figures (Seriously Fish 19 gal; Aquarium Source 20 gal; Aquarium Co-Op (six fish) 10 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base (FishBase: a tank of at least 60 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Source 20 gal; Aquarium Co-Op 10 gal for six fish), 16.3 gal (SO3 R204, 2026-11-28)"
   },
   "bleedingheart": {
    "red": {
@@ -3288,13 +3402,12 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 20.3,
+    "gal": 20,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/hyphessobrycon-erythrostigma/"
+    "site": "Aquarium Source"
    },
-   "why": "the footprint is Seriously Fish's stated base (FishBase: a tank of at least 80 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 21 gal; Aquarium Source 20 gal; Fishkeeping World 20 gal), 20.3 gal (SO3 R204, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source 20 gal, from 3 counted figures (Seriously Fish 21 gal; Aquarium Source 20 gal; Fishkeeping World 20 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base (FishBase: a tank of at least 80 cm); the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 21 gal; Aquarium Source 20 gal; Fishkeeping World 20 gal), 20.3 gal (SO3 R204, 2026-11-28)"
   },
   "dwarfchainloach": {
    "red": {
@@ -3307,13 +3420,12 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 23,
+    "gal": 20,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care pages",
-    "url": "https://www.seriouslyfish.com/species/ambastaia-sidthimunki/"
+    "site": "Aquarium Co-Op"
    },
-   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Co-Op 20 gal; Aquarium Source 30 gal for a small group), 23 gal (SO3 R204, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Co-Op 20 gal, from 3 counted figures (Seriously Fish 19 gal; Aquarium Co-Op 20 gal; Aquarium Source (small group) 30 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (3 figures: Seriously Fish 19 gal; Aquarium Co-Op 20 gal; Aquarium Source 30 gal for a small group), 23 gal (SO3 R204, 2026-11-28)"
   },
   "bluedamsel": {
    "red": {
@@ -3321,20 +3433,28 @@
     "W": 306,
     "mark": "derived (est)",
     "est": true,
-    "site": "Quality Marine",
-    "url": "https://www.qualitymarine.com/quality-marine/fish/damsels/chrysiptera/blue-devil-cc-15006",
-    "states": "every figure found, averaged: Aquarium Source 20-30 gal (25); Quality Marine 30 gal; SaltwaterFish 30 gal; Reefapp 100 L (26 gal) = 27.9 gal",
+    "site": "Reefapp (100 L)",
+    "states": "26 gal -> 29 gal",
     "from": "volume",
     "ref": "g29"
    },
    "vol": {
-    "gal": 27.9,
+    "gal": 26,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.aquariumsource.com/blue-devil-damselfish/"
+    "site": "Reefapp (100 L)"
    },
-   "why": "the mean of every minimum found (4 figures: Aquarium Source 20-30 gal (25); Quality Marine 30 gal; SaltwaterFish 30 gal; Reefapp 100 L (26 gal)), 27.9 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base; Seriously Fish has no page for this species (SO3 R204, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Reefapp (100 L) 26 gal, from 4 counted figures (Aquarium Source (20-30) 20 gal; Quality Marine 30 gal; SaltwaterFish 30 gal; Reefapp (100 L) 26 gal); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (Quality Marine 30 gal). Before: the mean of every minimum found (4 figures: Aquarium Source 20-30 gal (25); Quality Marine 30 gal; SaltwaterFish 30 gal; Reefapp 100 L (26 gal)), 27.9 gal; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base; Seriously Fish has no page for this species (SO3 R204, 2026-11-28)",
+   "green": {
+    "L": 902,
+    "W": 445,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Quality Marine",
+    "states": "30 gal -> 30 gal breeder",
+    "from": "volume",
+    "ref": "g30b"
+   }
   },
   "boxfish": {
    "red": {
@@ -3342,20 +3462,30 @@
     "W": 590,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.saltwaterfish.com/education/yellow-boxfish-care-guide-ostracion-cubicus",
-    "states": "every adult minimum found, averaged: ReefBuilders 125 gal; SaltwaterFish 180 gal (240+ recommended); Reefapp 800 L (211 gal); Quality Marine 250 gal; Top Shelf 250 gal = 203.2 gal",
+    "site": "SaltwaterFish",
+    "states": "180 gal -> 180 gal",
     "from": "volume",
-    "ref": "g180"
-   },
-   "vol": {
-    "gal": 203.2,
-    "mark": "derived (est)",
-    "est": true,
-    "site": "averaged retail and care pages",
+    "ref": "g180",
     "url": "https://www.saltwaterfish.com/education/yellow-boxfish-care-guide-ostracion-cubicus"
    },
-   "why": "the mean of every adult minimum found (5 figures: ReefBuilders 125 gal; SaltwaterFish 180 gal; Reefapp 800 L = 211 gal; Quality Marine 250 gal; Top Shelf 250 gal), 203.2 gal; no source gives a juvenile minimum (ReefBuilders: the small size it is sold at is no reason for a small tank), so the adult figure is used; the footprint is the standard g180 tank (1809 x 590 mm) nearest that volume, because the pages give no base; Seriously Fish has no page for this species (SO3 R204, 2026-11-28)"
+   "vol": {
+    "gal": 180,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "SaltwaterFish",
+    "url": "https://www.saltwaterfish.com/education/yellow-boxfish-care-guide-ostracion-cubicus"
+   },
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), SaltwaterFish 180 gal, from 5 counted figures (ReefBuilders 125 gal; SaltwaterFish 180 gal; Reefapp (800 L) 211 gal; Quality Marine 250 gal; Top Shelf 250 gal); the footprint is that figure's catalogue tank, the Recommended mark the strictest figure's (Quality Marine 250 gal). Before: the mean of every adult minimum found (5 figures: ReefBuilders 125 gal; SaltwaterFish 180 gal; Reefapp 800 L = 211 gal; Quality Marine 250 gal; Top Shelf 250 gal), 203.2 gal; no source gives a juvenile minimum (ReefBuilders: the small size it is sold at is no reason for a small tank), so the adult figure is used; the footprint is the standard g180 tank (1809 x 590 mm) nearest that volume, because the pages give no base; Seriously Fish has no page for this species (SO3 R204, 2026-11-28)",
+   "green": {
+    "L": 2407,
+    "W": 578,
+    "mark": "derived (est)",
+    "est": true,
+    "site": "Quality Marine",
+    "states": "250 gal -> 300 gal",
+    "from": "volume",
+    "ref": "g300"
+   }
   },
   "elephantnose": {
    "red": {
@@ -3368,55 +3498,50 @@
     "from": "footprint"
    },
    "vol": {
-    "gal": 70.7,
+    "gal": 50,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged care and retail pages",
-    "url": "https://www.seriouslyfish.com/species/gnathonemus-petersii/"
+    "site": "Aquarium Source (text 50, FAQ 75)"
    },
-   "why": "the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (6 figures: Seriously Fish 64 gal; Aquarium Source 50 gal in the text and 75 gal in its FAQ, 62.5 gal; Fishkeeping World 50 gal; TankFlare 75 gal; Guidarium 200 L (52.8 gal); That Pet Place 120 gal) = 70.7 gal; Fishkeeper wants at least 5 x 2 ft (no gallons); TankFlare and Guidarium are search-result snippets (SO3 R204, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Aquarium Source (text 50, FAQ 75) 50 gal, from 4 counted figures (Seriously Fish 64 gal; Aquarium Source (text 50, FAQ 75) 50 gal; Fishkeeping World 50 gal; TankFlare 75 gal (not counted: search snippet); Guidarium (200 L) 52.8 gal (not counted: search snippet); That Pet Place 120 gal); the footprint is the stated base, unchanged. Before: the footprint is Seriously Fish's stated base; the gallon figure is the mean of every minimum found (6 figures: Seriously Fish 64 gal; Aquarium Source 50 gal in the text and 75 gal in its FAQ, 62.5 gal; Fishkeeping World 50 gal; TankFlare 75 gal; Guidarium 200 L (52.8 gal); That Pet Place 120 gal) = 70.7 gal; Fishkeeper wants at least 5 x 2 ft (no gallons); TankFlare and Guidarium are search-result snippets (SO3 R204, 2026-11-28)"
   },
   "bicolorblenny": {
    "red": {
-    "L": 756,
-    "W": 306,
+    "L": 902,
+    "W": 445,
     "mark": "derived (est)",
     "est": true,
-    "site": "Top Shelf Aquatics",
-    "url": "https://topshelfaquatics.com/pages/saltwater-fish/bicolor-blenny",
-    "states": "every figure found, averaged: Top Shelf 30 gal; Saltwater Aquarium Blog 30 gal; Quality Marine 30 gal; Microcosm 20 gal; CBA Aquatics 20+ gal = 26 gal",
+    "site": "Top Shelf",
+    "states": "30 gal -> 30 gal breeder",
     "from": "volume",
-    "ref": "g29"
+    "ref": "g30b"
    },
    "vol": {
-    "gal": 26,
+    "gal": 30,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.saltwateraquariumblog.com/bicolor-blenny-care/"
+    "site": "Top Shelf"
    },
-   "why": "the mean of every minimum found (5 figures: Top Shelf 30 gal; Saltwater Aquarium Blog 30 gal; Quality Marine 30 gal; Microcosm 20 gal; CBA Aquatics 20+ gal), 26 gal; Microcosm and CBA are search-result snippets, Fishkeeper gives no figure; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base; Seriously Fish has no page for this species (SO3 R204, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Top Shelf 30 gal, from 3 counted figures (Top Shelf 30 gal; Saltwater Aquarium Blog 30 gal; Quality Marine 30 gal; Microcosm 20 gal (not counted: search snippet); CBA Aquatics 20 gal (not counted: search snippet)); the footprint is that figure's catalogue tank. Before: the mean of every minimum found (5 figures: Top Shelf 30 gal; Saltwater Aquarium Blog 30 gal; Quality Marine 30 gal; Microcosm 20 gal; CBA Aquatics 20+ gal), 26 gal; Microcosm and CBA are search-result snippets, Fishkeeper gives no figure; the footprint is the standard g29 tank (756 x 306 mm) nearest that volume, because the pages give no base; Seriously Fish has no page for this species (SO3 R204, 2026-11-28)"
   },
   "arowana": {
    "red": {
-    "L": 2414,
-    "W": 586,
+    "L": 2407,
+    "W": 578,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.fishkeepingworld.com/silver-arowana",
-    "states": "every adult minimum found, averaged: Petco 250 gal; Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal = 230 gal",
+    "site": "Fish Tank Advisor",
+    "states": "250 gal -> 300 gal",
     "from": "volume",
-    "ref": "g240"
+    "ref": "g300"
    },
    "vol": {
-    "gal": 230,
+    "gal": 250,
     "mark": "derived (est)",
     "est": true,
-    "site": "averaged retail and care pages",
-    "url": "https://www.fishkeepingworld.com/silver-arowana"
+    "site": "Fish Tank Advisor"
    },
-   "why": "the mean of every adult minimum found (5 figures: Petco 250 gal; Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal), 230 gal; Petco and Chewy are search-result snippets; Seriously Fish gives no gallons, only at least 2 m long, and says it suits only public installations or the very largest private tanks; the footprint is the standard g240 tank (2414 x 586 mm inside, 8 ft long) nearest that volume, because only Seriously Fish gives a length; the largest standard tank in the repo, g300, is 8 ft x 24 in x 30 in (SO3 R204, 2026-11-28)"
+   "why": "R309 (2026-12-05) de-averaged: the lowest figure two counted pages accept (R309: never averaged), Fish Tank Advisor 250 gal, from 3 counted figures (Petco 250 gal (not counted: search snippet); Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal (not counted: search snippet)); the footprint is that figure's catalogue tank. Before: the mean of every adult minimum found (5 figures: Petco 250 gal; Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal), 230 gal; Petco and Chewy are search-result snippets; Seriously Fish gives no gallons, only at least 2 m long, and says it suits only public installations or the very largest private tanks; the footprint is the standard g240 tank (2414 x 586 mm inside, 8 ft long) nearest that volume, because only Seriously Fish gives a length; the largest standard tank in the repo, g300, is 8 ft x 24 in x 30 in (SO3 R204, 2026-11-28) Seriously Fish states only a length, at least 2 m, with no width, so the footprint stays the gallon figure's tank; the R309 width floor (one adult length front to back) is what binds this fish."
   }
  }
 }

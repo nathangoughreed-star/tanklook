@@ -13,7 +13,7 @@ import { whysAnimal } from '../scene/animalfit';
 import { volume } from '../scene/physics';
 import { pairingIn } from '../scene/pairs';
 import { IDEAL_MAX, isOver, countsAgainstWater, stockingMemo, type Stocking } from '../scene/stocking';
-import { minDataOf, notesIn, reasonIn, recommendedOf, sameInPrint, tankMinimum, type MinRow, type TankMinimum } from '../scene/tankMin';
+import { minDataOf, notesIn, reasonIn, recommendedOf, sameInPrint, tankMinimum, volCautionIn, type MinRow, type TankMinimum } from '../scene/tankMin';
 import { MIN_SLACK_PCT } from '../scene/animalfit';
 import { groupMinimum, stockingGroupMinimum } from '../scene/groupMin';
 import { plural } from '../scene/stocking';
@@ -256,8 +256,10 @@ export function minWarnings(m: TankMinimum, units: Units): MinWarn[] {
   const f = fmtOf(units), name = (x: MinRow) => plural(x.n, x.name), out: MinWarn[] = [];
   for (const x of [...m.rows].sort((a, b) => b.pct - a.pct)) if (x.pct > MIN_SLACK_PCT) out.push({ level: 'over', text: `${name(x)}: ${reasonIn(x, f)}`, ids: [x.id], ...(softMin(x, m.litres) ? { soft: true as const } : {}) });
   for (const x of [...m.rows].sort((a, b) => b.comfortPct - a.comfortPct)) if (x.pct <= MIN_SLACK_PCT) {
-    const rec = x.comfortPct > 100 && !sameInPrint(x.comfort, f), near = [...(rec ? [recommendedOf(x.comfort, f)] : []), ...notesIn(x, f)];
-    if (near.length) out.push({ level: 'near', text: `${name(x)}: ${near.join('; ')}`, ...(rec && !notesIn(x, f).length ? { rec: true as const } : {}) });
+    // R309: under two thirds of the sourced gallon figure the line is a Caution item (not `rec`), worded once: the volume note says it when it is the recommended line
+    const rec = x.comfortPct > 100 && !sameInPrint(x.comfort, f), vc = volCautionIn(x, f), volRec = rec && x.comfort.limiting === 'water';
+    const near = [...(rec ? [recommendedOf(x.comfort, f)] : []), ...(vc && !volRec ? [vc] : []), ...notesIn(x, f)];
+    if (near.length) out.push({ level: 'near', text: `${name(x)}: ${near.join('; ')}`, ...(rec && !vc && !notesIn(x, f).length ? { rec: true as const } : {}), ...(vc ? { ids: [x.id] } : {}) });
   }
   return out;
 }

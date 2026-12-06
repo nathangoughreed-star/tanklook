@@ -16,15 +16,17 @@
   "st-danio": [{ "path": "verdict.pill", "lacks": "Problem", "source": "Nathan 2026-10-26 (S246): a starter must not trip its own animal checks", "note": "judged in the generator's own build in its smallest tank" }],
 
   "axolotl-5g": [
-   { "path": "verdict.tankMinimum", "lacks": "Meets", "source": "Decision 1 (b), 2026-12-05; L2 D1: width floor 1.0x adult length (12 in) against an 8.1 in wide tank", "note": "floor value pending ChatGPT's body-plan validation (decision 1 refinement)" },
+   { "path": "verdict.tankMinimum", "lacks": "Meets", "source": "Decision 1 (b), 2026-12-05; L2 D1: width floor 1.0x adult length (12 in) against an 8.1 in wide tank", "note": "R309 (Nathan 2026-12-05): the axolotl holds the 25 cm width Axolotl.org states; met since R309" },
    { "path": "verdict.pill", "lacks": "Compatible", "source": "L2 D1 (Axolotl.org 10 gal; care.ts minL 29 gal)" }
   ],
   "axolotl-alone": [
-   { "path": "gen.smallestTank", "lacks": "g5_5", "source": "Decision 1 (b); L2 D1: the generator's smallest tank for one axolotl must not be the 5.5 gal", "note": "the right size is B-15's table" }
+   { "path": "gen.smallestTank", "lacks": "g5_5", "source": "Decision 1 (b); L2 D1: the generator's smallest tank for one axolotl must not be the 5.5 gal", "note": "R309: 10 gal (Axolotl.org 50 x 25 cm); met since R309" }
   ],
   "yellowtang-alone": [
-   { "path": "verdict.pill", "lacks": "Compatible", "source": "Decision 1 (b): volume Caution below 0.67x the sourced figure; L2 D1 (90 gal sourced, smallest tank 55 gal)", "note": "0.67x threshold pending validation" }
+   { "path": "verdict.pill", "lacks": "Compatible", "source": "Decision 1 (b): volume Caution below 0.67x the sourced figure; L2 D1 (90 gal sourced, smallest tank 55 gal)", "note": "R309 (Nathan 2026-12-05): the 0.67x volume Caution; met since R309" }
   ],
+  "arowana-neon": [{ "path": "verdict.tankMinimum", "has": "over", "source": "R309 (Nathan 2026-12-05): width floor, one adult length (36 in) front to back; no catalogue tank is that wide", "note": "a readable Tank minimums Problem, not a crash" }],
+  "arowana-cherryshrimp": [{ "path": "gen.smallestFails", "is": ["minimum"], "source": "R309: the largest catalogue tank is offered, marked as failing its minimum" }],
   "comets-2": [{ "path": "gen.smallestTank", "decided": null, "source": "B-15 stage 0 reproduces; L2 D1 (sourced 30 gal, care.ts 79 gal)" }],
   "oscar-alone": [{ "path": "gen.smallestTank", "decided": null, "source": "B-15 stage 0; decision 1 note: an oscar in 125 gal stays yellow" }],
   "oscar-20l": [

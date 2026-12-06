@@ -211,8 +211,10 @@
    "pill": "Caution",
    "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Ember tetra: below the recommended size: Fishkeeping World gives 10 gal of water, this tank holds 5.8 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -873,8 +875,10 @@
    "pill": "Caution",
    "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Chili rasbora: below the recommended size: Fishkeeping World gives 8 gal of water, this tank holds 2.5 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -1110,8 +1114,10 @@
    "pill": "Problem",
    "pillTone": "bad",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Celestial pearl danio: below the recommended size: Fishkeeping World gives 10 gal of water, this tank holds 5.8 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -1559,8 +1565,10 @@
    "pill": "Caution · 1 not checked",
    "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Endler's livebearer: below the recommended size: Seriously Fish gives 11 gal of water, this tank holds 5.8 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -2120,8 +2128,10 @@
    "pill": "Caution · 1 not checked",
    "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Peacock gudgeon: below the recommended size: Seriously Fish gives 11 gal of water, this tank holds 5.8 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -2193,8 +2203,10 @@
    "pill": "Caution · 1 not checked",
    "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Clown killifish: below the recommended size: Seriously Fish gives 11 gal of water, this tank holds 5.8 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -4031,11 +4043,13 @@
   "ratioFullToSourced": 0.45,
   "ratioRatedToCare": 0.44,
   "verdict": {
-   "pill": "Compatible",
-   "pillTone": "ok",
+   "pill": "Caution",
+   "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Livingstone's cichlid: below the recommended size: Guidarium gives 124.2 gal of water, this tank holds 56.1 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -4447,8 +4461,8 @@
    "minPct": 142
   },
   "sourced": {
-   "volGal": 227,
-   "volSite": "averaged care pages",
+   "volGal": 200,
+   "volSite": "That Pet Place",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -4460,8 +4474,8 @@
    },
    "careMinGal": 226.9
   },
-  "ratioRatedToSourced": 1.54,
-  "ratioFullToSourced": 1.53,
+  "ratioRatedToSourced": 1.75,
+  "ratioFullToSourced": 1.74,
   "ratioRatedToCare": 1.54,
   "verdict": {
    "pill": "Caution · 3 not checked",
@@ -4517,24 +4531,31 @@
    "fails": [],
    "cramped": true,
    "spacePct": 12,
-   "minPct": 103
+   "minPct": 102
   },
   "sourced": {
-   "volGal": 117.5,
-   "volSite": "averaged care pages",
+   "volGal": 90,
+   "volSite": "Aquarium Source",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
-    "Lin": 65.6,
-    "Win": 23.8,
+    "Lin": 59.1,
+    "Win": 23.6,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "states": "150 x 60 x 60 cm"
+   },
+   "green": {
+    "Lin": 72,
+    "Win": 24,
     "mark": "sourced (est)",
-    "site": "Seriously Fish and Practical Fishkeeping, averaged",
-    "states": "Seriously Fish 150 x 60 x 60 cm; Practical Fishkeeping (fishkeeper.co.uk) at least 6 x 2 x 2 ft; the two bases averaged, 166 x 60.5 cm"
+    "site": "Practical Fishkeeping",
+    "states": "at least 6 x 2 x 2 ft (page url not recorded by R150; the site)"
    },
    "careMinGal": 117.6
   },
-  "ratioRatedToSourced": 1.53,
-  "ratioFullToSourced": 1.44,
+  "ratioRatedToSourced": 2,
+  "ratioFullToSourced": 1.88,
   "ratioRatedToCare": 1.53,
   "verdict": {
    "pill": "Problem · 3 not checked",
@@ -4546,10 +4567,10 @@
    "minBar": {
     "text": "Meets minimum",
     "level": "near",
-    "pct": 103
+    "pct": 102
    },
    "sizeWarnings": [
-    "1 Senegal bichir: below the recommended size: Seriously Fish and Practical Fishkeeping, averaged recommends 23.8\" front to back, this one is 23.2\" front to back"
+    "1 Senegal bichir: below the recommended size: Practical Fishkeeping recommends 1729 sq in of floor, this tank has 1653 sq in of floor"
    ],
    "spatial": {
     "word": "Compatible",
@@ -4574,54 +4595,60 @@
   "tlIn": 36.5,
   "bodyPlan": "fusiform cruiser",
   "smallestTank": {
-   "id": "g240",
-   "name": "240 gal",
-   "ratedGal": 240,
+   "id": "c8",
+   "name": "8 ft custom",
+   "ratedGal": 350,
    "outerIn": [
     96,
-    24,
-    24
+    30,
+    30
    ],
-   "widthIn": 23.1,
-   "lengthIn": 95,
-   "fullGal": 223.2,
-   "widthOverLen": 0.63,
-   "passes": true,
-   "fails": [],
-   "cramped": false,
-   "spacePct": 27,
-   "minPct": 100
+   "widthIn": 28.8,
+   "lengthIn": 94.8,
+   "fullGal": 347.9,
+   "widthOverLen": 0.79,
+   "passes": false,
+   "fails": [
+    "minimum"
+   ],
+   "cramped": true,
+   "spacePct": 18,
+   "minPct": 127
   },
   "sourced": {
-   "volGal": 230,
-   "volSite": "averaged retail and care pages",
+   "volGal": 250,
+   "volSite": "Fish Tank Advisor",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
-    "Lin": 95,
-    "Win": 23.1,
+    "Lin": 94.8,
+    "Win": 22.8,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every adult minimum found, averaged: Petco 250 gal; Fish Tank Advisor 250 gal; Fishkeeping World 300 gal; That Pet Place 150 gal; Chewy 200 gal = 230 gal"
+    "site": "Fish Tank Advisor",
+    "states": "250 gal -> 300 gal"
    },
    "careMinGal": 230.1
   },
-  "ratioRatedToSourced": 1.04,
-  "ratioFullToSourced": 0.97,
-  "ratioRatedToCare": 1.04,
+  "ratioRatedToSourced": 1.4,
+  "ratioFullToSourced": 1.39,
+  "ratioRatedToCare": 1.52,
   "verdict": {
-   "pill": "Caution · 4 not checked",
-   "pillTone": "warn",
+   "pill": "Problem · 4 not checked",
+   "pillTone": "bad",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Problem",
+    "items": [
+     "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 28.8\" front to back"
+    ]
    },
    "minBar": {
-    "text": "Meets recommended",
-    "level": "ok",
-    "pct": 100
+    "text": "Too small",
+    "level": "over",
+    "pct": 127
    },
-   "sizeWarnings": [],
+   "sizeWarnings": [
+    "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 28.8\" front to back"
+   ],
    "spatial": {
     "word": "Compatible",
     "items": []
@@ -4643,41 +4670,41 @@
   "tlIn": 4.1,
   "bodyPlan": "bottom/flat",
   "smallestTank": {
-   "id": "g20l",
-   "name": "20 gal long",
-   "ratedGal": 20,
+   "id": "g30b",
+   "name": "30 gal breeder",
+   "ratedGal": 30,
    "outerIn": [
-    30.5,
-    13.1,
-    13
+    36,
+    18,
+    12
    ],
-   "widthIn": 12.8,
-   "lengthIn": 30.1,
-   "fullGal": 21.3,
-   "widthOverLen": 3.09,
+   "widthIn": 17.5,
+   "lengthIn": 35.5,
+   "fullGal": 31.7,
+   "widthOverLen": 4.24,
    "passes": true,
    "fails": [],
-   "cramped": true,
-   "spacePct": 10,
-   "minPct": 94
+   "cramped": false,
+   "spacePct": 6,
+   "minPct": 100
   },
   "sourced": {
-   "volGal": 26,
-   "volSite": "averaged retail and care pages",
+   "volGal": 30,
+   "volSite": "Top Shelf",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
-    "Lin": 29.8,
-    "Win": 12,
+    "Lin": 35.5,
+    "Win": 17.5,
     "mark": "derived (est)",
-    "site": "Top Shelf Aquatics",
-    "states": "every figure found, averaged: Top Shelf 30 gal; Saltwater Aquarium Blog 30 gal; Quality Marine 30 gal; Microcosm 20 gal; CBA Aquatics 20+ gal = 26 gal"
+    "site": "Top Shelf",
+    "states": "30 gal -> 30 gal breeder"
    },
    "careMinGal": 25.9
   },
-  "ratioRatedToSourced": 0.77,
-  "ratioFullToSourced": 0.82,
-  "ratioRatedToCare": 0.77,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.06,
+  "ratioRatedToCare": 1.16,
   "verdict": {
    "pill": "Compatible · 3 not checked",
    "pillTone": "ok",
@@ -4686,13 +4713,11 @@
     "items": []
    },
    "minBar": {
-    "text": "Meets minimum",
-    "level": "near",
-    "pct": 94
+    "text": "Meets recommended",
+    "level": "ok",
+    "pct": 100
    },
-   "sizeWarnings": [
-    "1 Bicolor blenny: below the recommended size: averaged retail and care pages gives 26 gal of water, this tank holds 21.3 gal; a small volume swings fast"
-   ],
+   "sizeWarnings": [],
    "spatial": {
     "word": "Compatible",
     "items": []
@@ -4728,13 +4753,13 @@
    "widthOverLen": 1.87,
    "passes": true,
    "fails": [],
-   "cramped": true,
+   "cramped": false,
    "spacePct": 15,
    "minPct": 98
   },
   "sourced": {
-   "volGal": 70.7,
-   "volSite": "averaged care and retail pages",
+   "volGal": 50,
+   "volSite": "Aquarium Source (text 50, FAQ 75)",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -4746,8 +4771,8 @@
    },
    "careMinGal": 70.8
   },
-  "ratioRatedToSourced": 0.85,
-  "ratioFullToSourced": 0.84,
+  "ratioRatedToSourced": 1.2,
+  "ratioFullToSourced": 1.18,
   "ratioRatedToCare": 0.85,
   "verdict": {
    "pill": "Compatible · 5 not checked",
@@ -4757,13 +4782,11 @@
     "items": []
    },
    "minBar": {
-    "text": "Meets minimum",
-    "level": "near",
+    "text": "Meets recommended",
+    "level": "ok",
     "pct": 98
    },
-   "sizeWarnings": [
-    "1 Elephantnose fish: below the recommended size: averaged care and retail pages gives 70.7 gal of water, this tank holds 59.1 gal; a small volume swings fast"
-   ],
+   "sizeWarnings": [],
    "spatial": {
     "word": "Compatible",
     "items": []
@@ -4801,39 +4824,48 @@
    "fails": [],
    "cramped": true,
    "spacePct": 28,
-   "minPct": 100
+   "minPct": 102
   },
   "sourced": {
-   "volGal": 203.2,
-   "volSite": "averaged retail and care pages",
+   "volGal": 180,
+   "volSite": "SaltwaterFish",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
     "Lin": 71.2,
     "Win": 23.2,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every adult minimum found, averaged: ReefBuilders 125 gal; SaltwaterFish 180 gal (240+ recommended); Reefapp 800 L (211 gal); Quality Marine 250 gal; Top Shelf 250 gal = 203.2 gal"
+    "site": "SaltwaterFish",
+    "states": "180 gal -> 180 gal"
+   },
+   "green": {
+    "Lin": 94.8,
+    "Win": 22.8,
+    "mark": "derived (est)",
+    "site": "Quality Marine",
+    "states": "250 gal -> 300 gal"
    },
    "careMinGal": 203.2
   },
-  "ratioRatedToSourced": 0.62,
-  "ratioFullToSourced": 0.57,
+  "ratioRatedToSourced": 0.69,
+  "ratioFullToSourced": 0.65,
   "ratioRatedToCare": 0.62,
   "verdict": {
    "pill": "Caution · 5 not checked",
    "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Yellow boxfish: below the recommended size: SaltwaterFish gives 180 gal of water, this tank holds 116.4 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
     "level": "near",
-    "pct": 100
+    "pct": 102
    },
    "sizeWarnings": [
-    "1 Yellow boxfish: below the recommended size: averaged retail and care pages gives 203.2 gal of water, this tank holds 116.4 gal; a small volume swings fast"
+    "1 Yellow boxfish: below the recommended size: SaltwaterFish gives 180 gal of water, this tank holds 116.4 gal; a small volume swings fast"
    ],
    "spatial": {
     "word": "Compatible",
@@ -4875,21 +4907,28 @@
    "minPct": 99
   },
   "sourced": {
-   "volGal": 27.9,
-   "volSite": "averaged retail and care pages",
+   "volGal": 26,
+   "volSite": "Reefapp (100 L)",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
     "Lin": 29.8,
     "Win": 12,
     "mark": "derived (est)",
+    "site": "Reefapp (100 L)",
+    "states": "26 gal -> 29 gal"
+   },
+   "green": {
+    "Lin": 35.5,
+    "Win": 17.5,
+    "mark": "derived (est)",
     "site": "Quality Marine",
-    "states": "every figure found, averaged: Aquarium Source 20-30 gal (25); Quality Marine 30 gal; SaltwaterFish 30 gal; Reefapp 100 L (26 gal) = 27.9 gal"
+    "states": "30 gal -> 30 gal breeder"
    },
    "careMinGal": 27.7
   },
-  "ratioRatedToSourced": 0.72,
-  "ratioFullToSourced": 0.76,
+  "ratioRatedToSourced": 0.77,
+  "ratioFullToSourced": 0.82,
   "ratioRatedToCare": 0.72,
   "verdict": {
    "pill": "Compatible · 3 not checked",
@@ -4904,7 +4943,7 @@
     "pct": 99
    },
    "sizeWarnings": [
-    "1 Blue damselfish: below the recommended size: averaged retail and care pages gives 27.9 gal of water, this tank holds 21.3 gal; a small volume swings fast"
+    "1 Blue damselfish: below the recommended size: Quality Marine recommends about 35.5\" long, this one is 30.1\" long"
    ],
    "spatial": {
     "word": "Compatible",
@@ -4946,8 +4985,8 @@
    "minPct": 105
   },
   "sourced": {
-   "volGal": 23,
-   "volSite": "averaged care pages",
+   "volGal": 20,
+   "volSite": "Aquarium Co-Op",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -4959,8 +4998,8 @@
    },
    "careMinGal": 23
   },
-  "ratioRatedToSourced": 0.87,
-  "ratioFullToSourced": 0.92,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.06,
   "ratioRatedToCare": 0.87,
   "verdict": {
    "pill": "Caution · 3 not checked",
@@ -5017,8 +5056,8 @@
    "minPct": 100
   },
   "sourced": {
-   "volGal": 20.3,
-   "volSite": "averaged care pages",
+   "volGal": 20,
+   "volSite": "Aquarium Source",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5030,8 +5069,8 @@
    },
    "careMinGal": 20.3
   },
-  "ratioRatedToSourced": 1.48,
-  "ratioFullToSourced": 1.56,
+  "ratioRatedToSourced": 1.5,
+  "ratioFullToSourced": 1.59,
   "ratioRatedToCare": 1.48,
   "verdict": {
    "pill": "Caution · 3 not checked",
@@ -5086,8 +5125,8 @@
    "minPct": 105
   },
   "sourced": {
-   "volGal": 16.3,
-   "volSite": "averaged care pages",
+   "volGal": 19,
+   "volSite": "Seriously Fish",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5099,8 +5138,8 @@
    },
    "careMinGal": 16.4
   },
-  "ratioRatedToSourced": 1.23,
-  "ratioFullToSourced": 1.3,
+  "ratioRatedToSourced": 1.05,
+  "ratioFullToSourced": 1.12,
   "ratioRatedToCare": 1.22,
   "verdict": {
    "pill": "Caution · 3 not checked",
@@ -5159,8 +5198,8 @@
    "minPct": 98
   },
   "sourced": {
-   "volGal": 18,
-   "volSite": "averaged care pages",
+   "volGal": 20,
+   "volSite": "Aquarium Co-Op",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5172,8 +5211,8 @@
    },
    "careMinGal": 18
   },
-  "ratioRatedToSourced": 0.83,
-  "ratioFullToSourced": 0.88,
+  "ratioRatedToSourced": 0.75,
+  "ratioFullToSourced": 0.79,
   "ratioRatedToCare": 0.83,
   "verdict": {
    "pill": "Caution · 5 not checked",
@@ -5188,7 +5227,7 @@
     "pct": 98
    },
    "sizeWarnings": [
-    "1 Agassiz's dwarf cichlid: below the recommended size: averaged care pages gives 18 gal of water, this tank holds 15.9 gal; a small volume swings fast"
+    "1 Agassiz's dwarf cichlid: below the recommended size: Aquarium Co-Op gives 20 gal of water, this tank holds 15.9 gal; a small volume swings fast"
    ],
    "spatial": {
     "word": "Compatible",
@@ -5230,8 +5269,8 @@
    "minPct": 99
   },
   "sourced": {
-   "volGal": 73,
-   "volSite": "averaged care pages",
+   "volGal": 75,
+   "volSite": "Aquarium Source (5)",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5243,8 +5282,8 @@
    },
    "careMinGal": 72.9
   },
-  "ratioRatedToSourced": 1.71,
-  "ratioFullToSourced": 1.59,
+  "ratioRatedToSourced": 1.67,
+  "ratioFullToSourced": 1.55,
   "ratioRatedToCare": 1.71,
   "verdict": {
    "pill": "Caution · 4 not checked",
@@ -5301,8 +5340,8 @@
    "minPct": 105
   },
   "sourced": {
-   "volGal": 19.7,
-   "volSite": "averaged care pages",
+   "volGal": 20,
+   "volSite": "Aquarium Source",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5314,8 +5353,8 @@
    },
    "careMinGal": 19.8
   },
-  "ratioRatedToSourced": 1.02,
-  "ratioFullToSourced": 1.08,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.06,
   "ratioRatedToCare": 1.01,
   "verdict": {
    "pill": "Caution · 3 not checked",
@@ -5372,8 +5411,8 @@
    "minPct": 111
   },
   "sourced": {
-   "volGal": 10.5,
-   "volSite": "averaged care pages",
+   "volGal": 10,
+   "volSite": "Aquarium Source",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5385,15 +5424,17 @@
    },
    "careMinGal": 10.6
   },
-  "ratioRatedToSourced": 0.52,
-  "ratioFullToSourced": 0.55,
+  "ratioRatedToSourced": 0.55,
+  "ratioFullToSourced": 0.58,
   "ratioRatedToCare": 0.52,
   "verdict": {
    "pill": "Caution · 4 not checked",
    "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Scarlet badis: below the recommended size: Aquarium Source gives 10 gal of water, this tank holds 5.8 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -5401,7 +5442,7 @@
     "pct": 111
    },
    "sizeWarnings": [
-    "1 Scarlet badis: below the recommended size: averaged care pages gives 10.5 gal of water, this tank holds 5.8 gal; a small volume swings fast"
+    "1 Scarlet badis: below the recommended size: Aquarium Source gives 10 gal of water, this tank holds 5.8 gal; a small volume swings fast"
    ],
    "spatial": {
     "word": "Compatible",
@@ -5443,8 +5484,8 @@
    "minPct": 97
   },
   "sourced": {
-   "volGal": 10.5,
-   "volSite": "averaged care pages",
+   "volGal": 11,
+   "volSite": "Seriously Fish",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5456,8 +5497,8 @@
    },
    "careMinGal": 10.6
   },
-  "ratioRatedToSourced": 1.43,
-  "ratioFullToSourced": 1.51,
+  "ratioRatedToSourced": 1.36,
+  "ratioFullToSourced": 1.44,
   "ratioRatedToCare": 1.42,
   "verdict": {
    "pill": "Caution · 5 not checked",
@@ -5507,26 +5548,33 @@
    "widthOverLen": 1.85,
    "passes": true,
    "fails": [],
-   "cramped": false,
+   "cramped": true,
    "spacePct": 22,
-   "minPct": 100
+   "minPct": 98
   },
   "sourced": {
-   "volGal": 41,
-   "volSite": "averaged care pages",
+   "volGal": 53,
+   "volSite": "Pufferfish Enthusiasts Worldwide",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
     "Lin": 47.2,
-    "Win": 12.8,
+    "Win": 11.8,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "states": "120 x 30 cm (about 108 litres, 29 US gal)"
+   },
+   "green": {
+    "Lin": 47.2,
+    "Win": 13.8,
     "mark": "sourced (est)",
-    "site": "Seriously Fish and Pufferfish Enthusiasts Worldwide, averaged",
-    "states": "Seriously Fish 120 x 30 cm (about 108 litres, 29 US gal); Pufferfish Enthusiasts Worldwide 120 x 35 x 50 cm for one adult (about 200 litres, 53 gal); the two widths averaged, 120 x 32.5 cm"
+    "site": "Pufferfish Enthusiasts Worldwide",
+    "states": "120 x 35 x 50 cm for one adult (about 200 litres, 53 gal; page url not recorded by SO1; the site)"
    },
    "careMinGal": 41
   },
-  "ratioRatedToSourced": 1.34,
-  "ratioFullToSourced": 1.37,
+  "ratioRatedToSourced": 1.04,
+  "ratioFullToSourced": 1.06,
   "ratioRatedToCare": 1.34,
   "verdict": {
    "pill": "Compatible · 5 not checked",
@@ -5536,11 +5584,13 @@
     "items": []
    },
    "minBar": {
-    "text": "Meets recommended",
-    "level": "ok",
-    "pct": 100
+    "text": "Meets minimum",
+    "level": "near",
+    "pct": 98
    },
-   "sizeWarnings": [],
+   "sizeWarnings": [
+    "1 Green spotted puffer: below the recommended size: Pufferfish Enthusiasts Worldwide recommends 13.8\" front to back, this one is 12.8\" front to back"
+   ],
    "spatial": {
     "word": "Compatible",
     "items": []
@@ -5581,8 +5631,8 @@
    "minPct": 105
   },
   "sourced": {
-   "volGal": 19.7,
-   "volSite": "averaged care pages",
+   "volGal": 20,
+   "volSite": "Aquarium Source",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5594,8 +5644,8 @@
    },
    "careMinGal": 19.8
   },
-  "ratioRatedToSourced": 1.02,
-  "ratioFullToSourced": 1.08,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.06,
   "ratioRatedToCare": 1.01,
   "verdict": {
    "pill": "Compatible · 4 not checked",
@@ -5654,8 +5704,8 @@
    "minPct": 98
   },
   "sourced": {
-   "volGal": 63,
-   "volSite": "averaged care pages",
+   "volGal": 55,
+   "volSite": "Aquarium Source",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5667,8 +5717,8 @@
    },
    "careMinGal": 63.1
   },
-  "ratioRatedToSourced": 0.95,
-  "ratioFullToSourced": 0.94,
+  "ratioRatedToSourced": 1.09,
+  "ratioFullToSourced": 1.07,
   "ratioRatedToCare": 0.95,
   "verdict": {
    "pill": "Caution · 5 not checked",
@@ -5704,41 +5754,48 @@
   "tlIn": 13.6,
   "bodyPlan": "fusiform cruiser",
   "smallestTank": {
-   "id": "g210",
-   "name": "210 gal",
-   "ratedGal": 210,
+   "id": "g125",
+   "name": "125 gal",
+   "ratedGal": 125,
    "outerIn": [
-    84,
-    24,
-    24
+    72,
+    18,
+    22
    ],
-   "widthIn": 23.1,
-   "lengthIn": 83.1,
-   "fullGal": 195,
-   "widthOverLen": 1.7,
+   "widthIn": 17.4,
+   "lengthIn": 71.4,
+   "fullGal": 116.4,
+   "widthOverLen": 1.28,
    "passes": true,
    "fails": [],
    "cramped": true,
-   "spacePct": 12,
-   "minPct": 104
+   "spacePct": 18,
+   "minPct": 100
   },
   "sourced": {
-   "volGal": 157,
-   "volSite": "averaged care pages",
+   "volGal": 125,
+   "volSite": "Fishkeeping World (3+ adults)",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
-    "Lin": 83.3,
-    "Win": 23.8,
-    "mark": "sourced (est)",
-    "site": "Seriously Fish and a standard 150 gal tank, averaged",
-    "states": "Seriously Fish 240 x 60 x 60 cm (about 864 litres, 228 US gal); the retail pages' 125-150 gal fit a standard 72 x 24 in tank (183 x 61 cm); the two bases averaged, 211.5 x 60.5 cm"
+    "Lin": 71.4,
+    "Win": 17.4,
+    "mark": "derived (est)",
+    "site": "Fishkeeping World (3+ adults)",
+    "states": "125 gal -> 125 gal (Fishkeeping World 125 gal for 3+ adults; Aquariadise 125-150 gal for 4-6)"
+   },
+   "green": {
+    "Lin": 94.5,
+    "Win": 23.6,
+    "mark": "sourced",
+    "site": "Seriously Fish",
+    "states": "240 x 60 x 60 cm (about 864 litres, 228 US gal), for a group"
    },
    "careMinGal": 156.9
   },
-  "ratioRatedToSourced": 1.34,
-  "ratioFullToSourced": 1.24,
-  "ratioRatedToCare": 1.34,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 0.93,
+  "ratioRatedToCare": 0.8,
   "verdict": {
    "pill": "Caution · 6 not checked",
    "pillTone": "warn",
@@ -5749,10 +5806,10 @@
    "minBar": {
     "text": "Meets minimum",
     "level": "near",
-    "pct": 104
+    "pct": 100
    },
    "sizeWarnings": [
-    "1 Frontosa cichlid: below the recommended size: Seriously Fish and a standard 150 gal tank, averaged recommends 1983 sq in of floor, this tank has 1915 sq in of floor"
+    "1 Frontosa cichlid: below the recommended size: Seriously Fish recommends 2232 sq in of floor, this tank has 1240 sq in of floor"
    ],
    "spatial": {
     "word": "Compatible",
@@ -5794,8 +5851,8 @@
    "minPct": 98
   },
   "sourced": {
-   "volGal": 57.25,
-   "volSite": "averaged care pages",
+   "volGal": 55,
+   "volSite": "Aquarium Source",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5807,8 +5864,8 @@
    },
    "careMinGal": 57.3
   },
-  "ratioRatedToSourced": 0.96,
-  "ratioFullToSourced": 0.98,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.02,
   "ratioRatedToCare": 0.96,
   "verdict": {
    "pill": "Caution · 3 not checked",
@@ -5863,8 +5920,8 @@
    "minPct": 98
   },
   "sourced": {
-   "volGal": 33.8,
-   "volSite": "averaged care pages",
+   "volGal": 30,
+   "volSite": "Aquarium Source",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -5876,8 +5933,8 @@
    },
    "careMinGal": 33.8
   },
-  "ratioRatedToSourced": 1.63,
-  "ratioFullToSourced": 1.66,
+  "ratioRatedToSourced": 1.83,
+  "ratioFullToSourced": 1.87,
   "ratioRatedToCare": 1.63,
   "verdict": {
    "pill": "Caution · 4 not checked",
@@ -6607,8 +6664,10 @@
    "pill": "Caution",
    "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Otocinclus: below the recommended size: Fishkeeping World gives 10 gal of water, this tank holds 5.8 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -8232,11 +8291,13 @@
   "ratioFullToSourced": 0.62,
   "ratioRatedToCare": 0.55,
   "verdict": {
-   "pill": "Compatible",
-   "pillTone": "ok",
+   "pill": "Caution",
+   "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long; this tank holds 56.1 gal, under two thirds of the 90 gal Saltwater Aquarium Blog gives; a small volume swings fast (a caution, not a minimum)"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -8244,7 +8305,7 @@
     "pct": 99
    },
    "sizeWarnings": [
-    "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long"
+    "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long; this tank holds 56.1 gal, under two thirds of the 90 gal Saltwater Aquarium Blog gives; a small volume swings fast (a caution, not a minimum)"
    ],
    "spatial": {
     "word": "Compatible",
@@ -8255,22 +8316,22 @@
   },
   "generator": {
    "archetypes": [
-    "seahorse-garden",
-    "blue-glow-reef",
-    "sand-bed-burrowers",
-    "reef-rock-art",
-    "dark-polyp-cave",
     "marine-fish-rock",
     "reef-arches",
     "sps-reef",
     "reef-skyline",
     "octopus-den",
+    "seahorse-garden",
+    "blue-glow-reef",
     "classic-skeleton-decor",
     "seagrass-lagoon",
+    "sand-bed-burrowers",
+    "reef-rock-art",
+    "dark-polyp-cave",
     "predator-display"
    ],
-   "smallestTank": "60 gal breeder (seahorse-garden, n 1)",
-   "smallestGal": 60,
+   "smallestTank": "75 gal (marine-fish-rock, n 1)",
+   "smallestGal": 75,
    "proposesPlannerTank": false
   }
  },
@@ -8317,11 +8378,13 @@
   "ratioFullToSourced": 0.65,
   "ratioRatedToCare": 0.69,
   "verdict": {
-   "pill": "Compatible",
-   "pillTone": "ok",
+   "pill": "Caution",
+   "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Blue tang: below the recommended size: LiveAquaria gives 180 gal of water, this tank holds 116.4 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
@@ -8601,21 +8664,28 @@
    "minPct": 100
   },
   "sourced": {
-   "volGal": 81,
-   "volSite": "averaged retail and care pages",
+   "volGal": 70,
+   "volSite": "LiveAquaria",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
     "Lin": 48,
     "Win": 18,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every figure found, averaged: Aquarium Domain 65 gal; LiveAquaria 70 gal; Reefs.com 70 gal; SaltwaterFish 120 gal = 81.2 gal"
+    "site": "LiveAquaria",
+    "states": "70 gal -> 75 gal"
+   },
+   "green": {
+    "Lin": 47.2,
+    "Win": 23.3,
+    "mark": "derived (est)",
+    "site": "SaltwaterFish",
+    "states": "120 gal -> 120 gal"
    },
    "careMinGal": 81.1
   },
-  "ratioRatedToSourced": 0.68,
-  "ratioFullToSourced": 0.69,
+  "ratioRatedToSourced": 0.79,
+  "ratioFullToSourced": 0.8,
   "ratioRatedToCare": 0.68,
   "verdict": {
    "pill": "Compatible · 2 not checked",
@@ -8630,7 +8700,7 @@
     "pct": 100
    },
    "sizeWarnings": [
-    "1 Kole tang: below the recommended size: averaged retail and care pages gives 81 gal of water, this tank holds 56.1 gal; a small volume swings fast"
+    "1 Kole tang: below the recommended size: LiveAquaria gives 70 gal of water, this tank holds 56.1 gal; a small volume swings fast"
    ],
    "spatial": {
     "word": "Compatible",
@@ -8669,39 +8739,48 @@
    "fails": [],
    "cramped": true,
    "spacePct": 25,
-   "minPct": 99
+   "minPct": 98
   },
   "sourced": {
-   "volGal": 85,
-   "volSite": "averaged retail and care pages",
+   "volGal": 100,
+   "volSite": "guides",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
-    "Lin": 47.9,
-    "Win": 17.9,
+    "Lin": 47.2,
+    "Win": 23.3,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every figure found, averaged: SaltwaterFish juvenile 40 gal; guides 75 gal; guides 100 gal; LiveAquaria 125 gal = 85.0 gal"
+    "site": "guides",
+    "states": "100 gal -> 120 gal"
+   },
+   "green": {
+    "Lin": 71.4,
+    "Win": 17.4,
+    "mark": "derived (est)",
+    "site": "LiveAquaria",
+    "states": "125 gal -> 125 gal"
    },
    "careMinGal": 85.1
   },
-  "ratioRatedToSourced": 0.65,
-  "ratioFullToSourced": 0.66,
+  "ratioRatedToSourced": 0.55,
+  "ratioFullToSourced": 0.56,
   "ratioRatedToCare": 0.65,
   "verdict": {
-   "pill": "Compatible · 2 not checked",
-   "pillTone": "ok",
+   "pill": "Caution · 2 not checked",
+   "pillTone": "warn",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Foxface rabbitfish: below the recommended size: guides gives 100 gal of water, this tank holds 56.1 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
     "level": "near",
-    "pct": 99
+    "pct": 98
    },
    "sizeWarnings": [
-    "1 Foxface rabbitfish: below the recommended size: averaged retail and care pages gives 85 gal of water, this tank holds 56.1 gal; a small volume swings fast"
+    "1 Foxface rabbitfish: below the recommended size: guides gives 100 gal of water, this tank holds 56.1 gal; a small volume swings fast"
    ],
    "spatial": {
     "word": "Compatible",
@@ -8726,41 +8805,48 @@
   "tlIn": 5.9,
   "bodyPlan": "deep-bodied",
   "smallestTank": {
-   "id": "g60b",
-   "name": "60 gal breeder",
-   "ratedGal": 60,
+   "id": "g30b",
+   "name": "30 gal breeder",
+   "ratedGal": 30,
    "outerIn": [
-    48.5,
-    18.5,
-    16
+    36,
+    18,
+    12
    ],
-   "widthIn": 18,
-   "lengthIn": 48,
-   "fullGal": 59.1,
-   "widthOverLen": 3.05,
+   "widthIn": 17.5,
+   "lengthIn": 35.5,
+   "fullGal": 31.7,
+   "widthOverLen": 2.97,
    "passes": true,
    "fails": [],
    "cramped": true,
-   "spacePct": 7,
+   "spacePct": 9,
    "minPct": 100
   },
   "sourced": {
-   "volGal": 57,
-   "volSite": "averaged retail and care pages",
+   "volGal": 45,
+   "volSite": "That Pet Place",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
+    "Lin": 35.5,
+    "Win": 17.5,
+    "mark": "derived (est)",
+    "site": "That Pet Place",
+    "states": "45 gal -> 50 gal breeder"
+   },
+   "green": {
     "Lin": 48,
     "Win": 18,
     "mark": "derived (est)",
     "site": "LiveAquaria",
-    "states": "every figure found, averaged: LiveAquaria 70 gal; Fish Laboratory 70 gal; SaltwaterFish (30+ table, 50 text) 40 gal; That Pet Place 45 gal; a guide (220 L) 58 gal = 56.6 gal"
+    "states": "70 gal -> 75 gal"
    },
    "careMinGal": 57.1
   },
-  "ratioRatedToSourced": 1.05,
-  "ratioFullToSourced": 1.04,
-  "ratioRatedToCare": 1.05,
+  "ratioRatedToSourced": 0.67,
+  "ratioFullToSourced": 0.7,
+  "ratioRatedToCare": 0.53,
   "verdict": {
    "pill": "Compatible · 2 not checked",
    "pillTone": "ok",
@@ -8773,7 +8859,9 @@
     "level": "near",
     "pct": 100
    },
-   "sizeWarnings": [],
+   "sizeWarnings": [
+    "1 Flame angelfish: below the recommended size: LiveAquaria recommends about 866 sq in of floor, this tank has 623 sq in of floor"
+   ],
    "spatial": {
     "word": "Compatible",
     "items": []
@@ -8814,21 +8902,21 @@
    "minPct": 100
   },
   "sourced": {
-   "volGal": 42,
-   "volSite": "averaged retail and care pages",
+   "volGal": 40,
+   "volSite": "several guides",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
     "Lin": 35.5,
     "Win": 17.5,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every figure found, averaged: retail pages, low end 30 gal; several guides 40 gal; single-fish high end 55 gal = 41.7 gal"
+    "site": "several guides",
+    "states": "40 gal -> 40 gal breeder"
    },
    "careMinGal": 42
   },
-  "ratioRatedToSourced": 0.71,
-  "ratioFullToSourced": 0.76,
+  "ratioRatedToSourced": 0.75,
+  "ratioFullToSourced": 0.79,
   "ratioRatedToCare": 0.71,
   "verdict": {
    "pill": "Compatible · 2 not checked",
@@ -8843,7 +8931,7 @@
     "pct": 100
    },
    "sizeWarnings": [
-    "1 Lawnmower blenny: below the recommended size: averaged retail and care pages gives 42 gal of water, this tank holds 31.7 gal; a small volume swings fast"
+    "1 Lawnmower blenny: below the recommended size: several guides gives 40 gal of water, this tank holds 31.7 gal; a small volume swings fast"
    ],
    "spatial": {
     "word": "Compatible",
@@ -8882,24 +8970,31 @@
    "fails": [],
    "cramped": true,
    "spacePct": 5,
-   "minPct": 94
+   "minPct": 100
   },
   "sourced": {
-   "volGal": 28,
-   "volSite": "averaged retail and care pages",
+   "volGal": 20,
+   "volSite": "Bulk Reef Supply",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
-    "Lin": 29.8,
-    "Win": 12,
+    "Lin": 30.1,
+    "Win": 12.8,
     "mark": "derived (est)",
-    "site": "LiveAquaria",
-    "states": "every figure found, averaged: LiveAquaria 30 gal; Bulk Reef Supply 20 gal; Reefs.com 50 gal; Microcosm 10 gal = 27.5 gal"
+    "site": "Bulk Reef Supply",
+    "states": "20 gal -> 20 gal long"
+   },
+   "green": {
+    "Lin": 35.5,
+    "Win": 17.5,
+    "mark": "derived (est)",
+    "site": "Reefs.com",
+    "states": "50 gal -> 50 gal breeder"
    },
    "careMinGal": 28
   },
-  "ratioRatedToSourced": 0.71,
-  "ratioFullToSourced": 0.76,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.06,
   "ratioRatedToCare": 0.71,
   "verdict": {
    "pill": "Compatible · 2 not checked",
@@ -8911,10 +9006,10 @@
    "minBar": {
     "text": "Meets minimum",
     "level": "near",
-    "pct": 94
+    "pct": 100
    },
    "sizeWarnings": [
-    "1 Orchid dottyback: below the recommended size: averaged retail and care pages gives 28 gal of water, this tank holds 21.3 gal; a small volume swings fast"
+    "1 Orchid dottyback: below the recommended size: Reefs.com recommends about 622 sq in of floor, this tank has 383 sq in of floor"
    ],
    "spatial": {
     "word": "Compatible",
@@ -8956,21 +9051,21 @@
    "minPct": 100
   },
   "sourced": {
-   "volGal": 35,
-   "volSite": "averaged retail and care pages",
+   "volGal": 30,
+   "volSite": "That Pet Place",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
     "Lin": 35.5,
     "Win": 17.5,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every figure found, averaged: LiveAquaria 30 gal; That Pet Place 30 gal; SaltwaterFish 30 gal; Aquatic Community 30 gal; Aquarium Source 55 gal = 35.0 gal"
+    "site": "That Pet Place",
+    "states": "30 gal -> 30 gal breeder"
    },
    "careMinGal": 34.9
   },
-  "ratioRatedToSourced": 0.86,
-  "ratioFullToSourced": 0.91,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.06,
   "ratioRatedToCare": 0.86,
   "verdict": {
    "pill": "Compatible · 3 not checked",
@@ -9025,21 +9120,21 @@
    "minPct": 100
   },
   "sourced": {
-   "volGal": 37,
-   "volSite": "averaged retail and care pages",
+   "volGal": 40,
+   "volSite": "Salt Water Aquarium Blog",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
     "Lin": 35.5,
     "Win": 17.5,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every figure found, averaged: SaltwaterFish 30 gal; Salt Water Aquarium Blog 40 gal; Top Shelf Aquatics 40 gal = 36.7 gal"
+    "site": "Salt Water Aquarium Blog",
+    "states": "40 gal -> 40 gal breeder"
    },
    "careMinGal": 36.7
   },
-  "ratioRatedToSourced": 0.81,
-  "ratioFullToSourced": 0.86,
+  "ratioRatedToSourced": 0.75,
+  "ratioFullToSourced": 0.79,
   "ratioRatedToCare": 0.82,
   "verdict": {
    "pill": "Problem · 4 not checked",
@@ -9054,7 +9149,7 @@
     "pct": 100
    },
    "sizeWarnings": [
-    "1 Flame hawkfish: below the recommended size: averaged retail and care pages gives 37 gal of water, this tank holds 31.7 gal; a small volume swings fast"
+    "1 Flame hawkfish: below the recommended size: Salt Water Aquarium Blog gives 40 gal of water, this tank holds 31.7 gal; a small volume swings fast"
    ],
    "spatial": {
     "word": "Compatible",
@@ -9095,24 +9190,31 @@
    "fails": [],
    "cramped": true,
    "spacePct": 19,
-   "minPct": 99
+   "minPct": 100
   },
   "sourced": {
-   "volGal": 87,
-   "volSite": "averaged retail and care pages",
+   "volGal": 75,
+   "volSite": "Wikipedia",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
-    "Lin": 47.9,
-    "Win": 17.9,
+    "Lin": 48,
+    "Win": 18,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every figure found, averaged: Wikipedia 75 gal; SaltwaterFish guide 75 gal; Salt Water Aquarium Blog 75 gal; Aquarium Source 100 gal; SaltwaterFish product page 70 gal; LiveAquaria Diver's Den 125 gal = 86.7 gal"
+    "site": "Wikipedia",
+    "states": "75 gal -> 75 gal"
+   },
+   "green": {
+    "Lin": 47.2,
+    "Win": 23.3,
+    "mark": "derived (est)",
+    "site": "Aquarium Source",
+    "states": "100 gal -> 120 gal"
    },
    "careMinGal": 86.7
   },
-  "ratioRatedToSourced": 0.63,
-  "ratioFullToSourced": 0.65,
+  "ratioRatedToSourced": 0.73,
+  "ratioFullToSourced": 0.75,
   "ratioRatedToCare": 0.63,
   "verdict": {
    "pill": "Compatible · 3 not checked",
@@ -9124,10 +9226,10 @@
    "minBar": {
     "text": "Meets minimum",
     "level": "near",
-    "pct": 99
+    "pct": 100
    },
    "sizeWarnings": [
-    "1 Copperband butterflyfish: below the recommended size: averaged retail and care pages gives 87 gal of water, this tank holds 56.1 gal; a small volume swings fast"
+    "1 Copperband butterflyfish: below the recommended size: Wikipedia gives 75 gal of water, this tank holds 56.1 gal; a small volume swings fast"
    ],
    "spatial": {
     "word": "Compatible",
@@ -9150,54 +9252,65 @@
   "tlIn": 34.5,
   "bodyPlan": "eel/elongate (bends)",
   "smallestTank": {
-   "id": "g60b",
-   "name": "60 gal breeder",
-   "ratedGal": 60,
+   "id": "g30b",
+   "name": "30 gal breeder",
+   "ratedGal": 30,
    "outerIn": [
-    48.5,
-    18.5,
-    16
+    36,
+    18,
+    12
    ],
-   "widthIn": 18,
-   "lengthIn": 48,
-   "fullGal": 59.1,
-   "widthOverLen": 0.52,
+   "widthIn": 17.5,
+   "lengthIn": 35.5,
+   "fullGal": 31.7,
+   "widthOverLen": 0.51,
    "passes": true,
    "fails": [],
    "cramped": true,
-   "spacePct": 33,
+   "spacePct": 46,
    "minPct": 100
   },
   "sourced": {
-   "volGal": 62,
-   "volSite": "averaged retail and care pages",
+   "volGal": 50,
+   "volSite": "Freshmarine",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
-    "Lin": 48,
-    "Win": 18,
+    "Lin": 35.5,
+    "Win": 17.5,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every figure found, averaged: Wikipedia 45 gal; SaltwaterFish 62.5 gal; TFH 85 gal; That Pet Place 55 gal; Freshmarine 50 gal; Build Your Aquarium 75 gal = 62.1 gal"
+    "site": "Freshmarine",
+    "states": "50 gal -> 50 gal breeder"
+   },
+   "green": {
+    "Lin": 47.9,
+    "Win": 17.9,
+    "mark": "derived (est)",
+    "site": "TFH",
+    "states": "85 gal -> 90 gal"
    },
    "careMinGal": 62.1
   },
-  "ratioRatedToSourced": 0.97,
-  "ratioFullToSourced": 0.95,
-  "ratioRatedToCare": 0.97,
+  "ratioRatedToSourced": 0.6,
+  "ratioFullToSourced": 0.63,
+  "ratioRatedToCare": 0.48,
   "verdict": {
    "pill": "Problem · 4 not checked",
    "pillTone": "bad",
    "tankMinimums": {
-    "word": "Compatible",
-    "items": []
+    "word": "Caution",
+    "items": [
+     "1 Snowflake moray eel: below the recommended size: Freshmarine gives 50 gal of water, this tank holds 31.7 gal; a small volume swings fast"
+    ]
    },
    "minBar": {
     "text": "Meets minimum",
     "level": "near",
     "pct": 100
    },
-   "sizeWarnings": [],
+   "sizeWarnings": [
+    "1 Snowflake moray eel: below the recommended size: Freshmarine gives 50 gal of water, this tank holds 31.7 gal; a small volume swings fast"
+   ],
    "spatial": {
     "word": "Compatible",
     "items": []
@@ -9240,8 +9353,8 @@
    "minPct": 103
   },
   "sourced": {
-   "volGal": 204,
-   "volSite": "averaged retail and care pages",
+   "volGal": 180,
+   "volSite": "SaltwaterFish",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -9253,8 +9366,8 @@
    },
    "careMinGal": 204
   },
-  "ratioRatedToSourced": 0.88,
-  "ratioFullToSourced": 0.83,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 0.94,
   "ratioRatedToCare": 0.88,
   "verdict": {
    "pill": "Problem · 5 not checked",
@@ -9269,7 +9382,7 @@
     "pct": 103
    },
    "sizeWarnings": [
-    "1 Naso tang: below the recommended size: averaged retail and care pages gives 204 gal of water, this tank holds 168.9 gal; a small volume swings fast"
+    "1 Naso tang: below the recommended size: Top Shelf Aquatics (length); standard 6 ft tank (width) recommends 24\" front to back, this one is 23.2\" front to back"
    ],
    "spatial": {
     "word": "Compatible",
@@ -9313,8 +9426,8 @@
    "minPct": 103
   },
   "sourced": {
-   "volGal": 136,
-   "volSite": "averaged retail and care pages",
+   "volGal": 120,
+   "volSite": "SaltwaterFish",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -9326,8 +9439,8 @@
    },
    "careMinGal": 136.3
   },
-  "ratioRatedToSourced": 1.32,
-  "ratioFullToSourced": 1.24,
+  "ratioRatedToSourced": 1.5,
+  "ratioFullToSourced": 1.41,
   "ratioRatedToCare": 1.32,
   "verdict": {
    "pill": "Problem · 6 not checked",
@@ -9387,15 +9500,22 @@
   },
   "sourced": {
    "volGal": 26,
-   "volSite": "averaged retail and care pages",
+   "volSite": "Reefapp",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
     "Lin": 29.8,
     "Win": 12,
     "mark": "derived (est)",
-    "site": "averaged retail and care pages",
-    "states": "every figure found, averaged: LiveAquaria group 30 gal; LiveAquaria single 20 gal; Petco 30 gal; ORA 20 gal; Reefapp 26 gal; a care guide 30 gal = 26.0 gal"
+    "site": "Reefapp",
+    "states": "26 gal -> 29 gal"
+   },
+   "green": {
+    "Lin": 35.5,
+    "Win": 17.5,
+    "mark": "derived (est)",
+    "site": "LiveAquaria (group)",
+    "states": "30 gal -> 30 gal breeder"
    },
    "careMinGal": 25.9
   },
@@ -9415,7 +9535,7 @@
     "pct": 99
    },
    "sizeWarnings": [
-    "1 Pajama cardinalfish: below the recommended size: averaged retail and care pages gives 26 gal of water, this tank holds 21.3 gal; a small volume swings fast"
+    "1 Pajama cardinalfish: below the recommended size: LiveAquaria (group) recommends about 35.5\" long, this one is 30.1\" long"
    ],
    "spatial": {
     "word": "Compatible",
@@ -9441,41 +9561,41 @@
   "tlIn": 3,
   "bodyPlan": "fusiform cruiser",
   "smallestTank": {
-   "id": "g20l",
-   "name": "20 gal long",
-   "ratedGal": 20,
+   "id": "g30b",
+   "name": "30 gal breeder",
+   "ratedGal": 30,
    "outerIn": [
-    30.5,
-    13.1,
-    13
+    36,
+    18,
+    12
    ],
-   "widthIn": 12.8,
-   "lengthIn": 30.1,
-   "fullGal": 21.3,
-   "widthOverLen": 4.26,
+   "widthIn": 17.5,
+   "lengthIn": 35.5,
+   "fullGal": 31.7,
+   "widthOverLen": 5.86,
    "passes": true,
    "fails": [],
-   "cramped": true,
-   "spacePct": 9,
-   "minPct": 99
+   "cramped": false,
+   "spacePct": 6,
+   "minPct": 100
   },
   "sourced": {
-   "volGal": 28,
-   "volSite": "averaged retail and care pages",
+   "volGal": 30,
+   "volSite": "LiveAquaria",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
-    "Lin": 29.8,
-    "Win": 12,
+    "Lin": 35.5,
+    "Win": 17.5,
     "mark": "derived (est)",
     "site": "LiveAquaria",
-    "states": "every figure found, averaged: LiveAquaria 30 gal; Wikipedia 30 gal; SaltwaterFish 30 gal; Reefs.com 30 gal; Animal-World 20 gal = 28.0 gal"
+    "states": "30 gal -> 30 gal breeder"
    },
    "careMinGal": 28
   },
-  "ratioRatedToSourced": 0.71,
-  "ratioFullToSourced": 0.76,
-  "ratioRatedToCare": 0.71,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.06,
+  "ratioRatedToCare": 1.07,
   "verdict": {
    "pill": "Compatible · 1 not checked",
    "pillTone": "ok",
@@ -9484,13 +9604,11 @@
     "items": []
    },
    "minBar": {
-    "text": "Meets minimum",
-    "level": "near",
-    "pct": 99
+    "text": "Meets recommended",
+    "level": "ok",
+    "pct": 100
    },
-   "sizeWarnings": [
-    "1 Yellowtail blue damselfish: below the recommended size: averaged retail and care pages gives 28 gal of water, this tank holds 21.3 gal; a small volume swings fast"
-   ],
+   "sizeWarnings": [],
    "spatial": {
     "word": "Compatible",
     "items": []
@@ -9534,8 +9652,8 @@
    "minPct": 100
   },
   "sourced": {
-   "volGal": 12,
-   "volSite": "averaged retail and care pages",
+   "volGal": 10,
+   "volSite": "LiveAquaria",
    "volMark": "derived (est)",
    "volGate": false,
    "red": {
@@ -9543,12 +9661,19 @@
     "Win": 10.1,
     "mark": "derived (est)",
     "site": "LiveAquaria",
-    "states": "every figure found, averaged: LiveAquaria 10 gal; Quality Marine 10 gal; SaltwaterFish 10 gal; a care guide 8 gal; Fantasea Aquariums 15 gal; Aquarium Domain 20 gal = 12.2 gal"
+    "states": "10 gal -> 10 gal"
+   },
+   "green": {
+    "Lin": 30.1,
+    "Win": 12.8,
+    "mark": "derived (est)",
+    "site": "Aquarium Domain",
+    "states": "20 gal -> 20 gal long"
    },
    "careMinGal": 11.9
   },
-  "ratioRatedToSourced": 0.83,
-  "ratioFullToSourced": 0.9,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.08,
   "ratioRatedToCare": 0.84,
   "verdict": {
    "pill": "Problem · 2 not checked",
@@ -9563,7 +9688,7 @@
     "pct": 100
    },
    "sizeWarnings": [
-    "1 Tailspot blenny: below the recommended size: averaged retail and care pages gives 12 gal of water, this tank holds 10.8 gal; a small volume swings fast"
+    "1 Tailspot blenny: below the recommended size: Aquarium Domain recommends about 384 sq in of floor, this tank has 201 sq in of floor"
    ],
    "spatial": {
     "word": "Compatible",
@@ -9742,9 +9867,9 @@
    "archetypes": [
     "blue-glow-reef"
    ],
-   "smallestTank": "120 gal (blue-glow-reef, n 1)",
-   "smallestGal": 120,
-   "proposesPlannerTank": false
+   "smallestTank": "60 gal breeder (blue-glow-reef, n 1)",
+   "smallestGal": 60,
+   "proposesPlannerTank": true
   }
  },
  {
@@ -10031,6 +10156,7 @@
     "reef-skyline",
     "octopus-den",
     "classic-skeleton-decor",
+    "seahorse-garden",
     "seagrass-lagoon"
    ],
    "smallestTank": "20 gal high (soft-coral-garden, n 1)",
@@ -10166,8 +10292,7 @@
   },
   "generator": {
    "archetypes": [
-    "jellyfish-kreisel",
-    "blue-glow-reef"
+    "jellyfish-kreisel"
    ],
    "smallestTank": "10 gal (jellyfish-kreisel, n 1)",
    "smallestGal": 10,
@@ -10400,23 +10525,23 @@
   "tlIn": 11.8,
   "bodyPlan": "axolotl",
   "smallestTank": {
-   "id": "g5_5",
-   "name": "5.5 gal",
-   "ratedGal": 5.5,
+   "id": "g10",
+   "name": "10 gal",
+   "ratedGal": 10,
    "outerIn": [
-    16.3,
-    8.4,
-    10.5
+    20.3,
+    10.5,
+    12.6
    ],
-   "widthIn": 8.1,
-   "lengthIn": 15.9,
-   "fullGal": 5.8,
-   "widthOverLen": 0.68,
+   "widthIn": 10.1,
+   "lengthIn": 19.8,
+   "fullGal": 10.8,
+   "widthOverLen": 0.86,
    "passes": true,
    "fails": [],
    "cramped": true,
-   "spacePct": 99,
-   "minPct": 111
+   "spacePct": 64,
+   "minPct": 97
   },
   "sourced": {
    "volGal": 10,
@@ -10425,9 +10550,10 @@
    "volGate": false,
    "red": {
     "Lin": 17.7,
+    "Win": 9.8,
     "mark": "sourced",
     "site": "Axolotl.org",
-    "states": "45 cm"
+    "states": "45 cm long (US 10 gal: 50 x 25 x 25 cm) for one adult"
    },
    "green": {
     "Lin": 35.4,
@@ -10438,9 +10564,9 @@
    },
    "careMinGal": 29.1
   },
-  "ratioRatedToSourced": 0.55,
-  "ratioFullToSourced": 0.58,
-  "ratioRatedToCare": 0.19,
+  "ratioRatedToSourced": 1,
+  "ratioFullToSourced": 1.08,
+  "ratioRatedToCare": 0.34,
   "verdict": {
    "pill": "Problem",
    "pillTone": "bad",
@@ -10451,19 +10577,17 @@
    "minBar": {
     "text": "Meets minimum",
     "level": "near",
-    "pct": 111
+    "pct": 97
    },
    "sizeWarnings": [
-    "1 Axolotl: below the recommended size: Reptile Centre recommends 628 sq in of floor, this tank has 129 sq in of floor"
+    "1 Axolotl: below the recommended size: Reptile Centre recommends 628 sq in of floor, this tank has 201 sq in of floor"
    ],
    "spatial": {
-    "word": "Caution",
-    "items": [
-     "99% of the floor: nearly full"
-    ]
+    "word": "Compatible",
+    "items": []
    },
    "otherProblems": [
-    "Environment: Axolotl needs a lid and the top is open: Axolotl axolotls can leap or climb out when startled and are lost on a dry floor | High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+    "Environment: Axolotl needs a lid and the top is open: Axolotl axolotls can leap or climb out when startled and are lost on a dry floor"
    ],
    "environmentWord": "Problem"
   },

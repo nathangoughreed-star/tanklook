@@ -1,0 +1,400 @@
+[
+ {
+  "id": "tailspotblenny",
+  "before": {
+   "red": "504x257 LiveAquaria",
+   "vol": 12
+  },
+  "after": {
+   "red": "504x257 LiveAquaria",
+   "green": "765x324 Aquarium Domain",
+   "vol": 10
+  }
+ },
+ {
+  "id": "yellowtailblue",
+  "before": {
+   "red": "756x306 LiveAquaria",
+   "vol": 28
+  },
+  "after": {
+   "red": "902x445 LiveAquaria",
+   "vol": 30
+  }
+ },
+ {
+  "id": "domino",
+  "before": {
+   "red": "902x445 averaged retail and care pages",
+   "vol": 35
+  },
+  "after": {
+   "red": "902x445 That Pet Place",
+   "vol": 30
+  }
+ },
+ {
+  "id": "flamehawk",
+  "before": {
+   "red": "902x445 averaged retail and care pages",
+   "vol": 37
+  },
+  "after": {
+   "red": "902x445 Salt Water Aquarium Blog",
+   "vol": 40
+  }
+ },
+ {
+  "id": "copperband",
+  "before": {
+   "red": "1216x454 averaged retail and care pages",
+   "vol": 87
+  },
+  "after": {
+   "red": "1220x458 Wikipedia",
+   "green": "1200x591 Aquarium Source",
+   "vol": 75
+  }
+ },
+ {
+  "id": "snowflakemoray",
+  "before": {
+   "red": "1220x458 averaged retail and care pages",
+   "vol": 62
+  },
+  "after": {
+   "red": "902x445 Freshmarine",
+   "green": "1216x454 TFH",
+   "vol": 50
+  }
+ },
+ {
+  "id": "nasotang",
+  "before": {
+   "red": "1829x610 Top Shelf Aquatics (length); standard 6 ft tank (width)",
+   "vol": 204
+  },
+  "after": {
+   "red": "1829x610 Top Shelf Aquatics (length); standard 6 ft tank (width)",
+   "vol": 180
+  }
+ },
+ {
+  "id": "powderbluetang",
+  "before": {
+   "red": "1829x610 Top Shelf Aquatics (length); standard 6 ft tank (width)",
+   "vol": 136
+  },
+  "after": {
+   "red": "1829x610 Top Shelf Aquatics (length); standard 6 ft tank (width)",
+   "vol": 120
+  }
+ },
+ {
+  "id": "pajamacardinal",
+  "before": {
+   "red": "756x306 averaged retail and care pages",
+   "vol": 26
+  },
+  "after": {
+   "red": "756x306 Reefapp",
+   "green": "902x445 LiveAquaria (group)",
+   "vol": 26
+  }
+ },
+ {
+  "id": "orchiddottyback",
+  "before": {
+   "red": "756x306 LiveAquaria",
+   "vol": 28
+  },
+  "after": {
+   "red": "765x324 Bulk Reef Supply",
+   "green": "902x445 Reefs.com",
+   "vol": 20
+  }
+ },
+ {
+  "id": "lawnmowerblenny",
+  "before": {
+   "red": "902x445 averaged retail and care pages",
+   "vol": 42
+  },
+  "after": {
+   "red": "902x445 several guides",
+   "vol": 40
+  }
+ },
+ {
+  "id": "flameangel",
+  "before": {
+   "red": "1220x458 LiveAquaria",
+   "vol": 57
+  },
+  "after": {
+   "red": "902x445 That Pet Place",
+   "green": "1220x458 LiveAquaria",
+   "vol": 45
+  }
+ },
+ {
+  "id": "foxface",
+  "before": {
+   "red": "1216x454 averaged retail and care pages",
+   "vol": 85
+  },
+  "after": {
+   "red": "1200x591 guides",
+   "green": "1813x441 LiveAquaria",
+   "vol": 100
+  }
+ },
+ {
+  "id": "koletang",
+  "before": {
+   "red": "1220x458 averaged retail and care pages",
+   "vol": 81
+  },
+  "after": {
+   "red": "1220x458 LiveAquaria",
+   "green": "1200x591 SaltwaterFish",
+   "vol": 70
+  }
+ },
+ {
+  "id": "bichir",
+  "before": {
+   "red": "1665x605 Seriously Fish and Practical Fishkeeping, averaged",
+   "vol": 117.5
+  },
+  "after": {
+   "red": "1500x600 Seriously Fish",
+   "green": "1829x610 Practical Fishkeeping",
+   "vol": 90
+  }
+ },
+ {
+  "id": "bambooshark",
+  "before": {
+   "red": "2083x1041 That Pet Place",
+   "vol": 227
+  },
+  "after": {
+   "red": "2083x1041 That Pet Place",
+   "vol": 200
+  }
+ },
+ {
+  "id": "congotetra",
+  "before": {
+   "red": "1200x300 Seriously Fish",
+   "vol": 33.8
+  },
+  "after": {
+   "red": "1200x300 Seriously Fish",
+   "vol": 30
+  }
+ },
+ {
+  "id": "denison",
+  "before": {
+   "red": "1200x450 Seriously Fish",
+   "vol": 57.25
+  },
+  "after": {
+   "red": "1200x450 Seriously Fish",
+   "vol": 55
+  }
+ },
+ {
+  "id": "frontosa",
+  "before": {
+   "red": "2115x605 Seriously Fish and a standard 150 gal tank, averaged",
+   "vol": 157
+  },
+  "after": {
+   "red": "1813x441 Fishkeeping World (3+ adults)",
+   "green": "2400x600 Seriously Fish",
+   "vol": 125
+  }
+ },
+ {
+  "id": "jackdempsey",
+  "before": {
+   "red": "1200x450 Seriously Fish",
+   "vol": 63
+  },
+  "after": {
+   "red": "1200x450 Seriously Fish",
+   "vol": 55
+  }
+ },
+ {
+  "id": "paradisefish",
+  "before": {
+   "red": "800x300 Seriously Fish",
+   "vol": 19.7
+  },
+  "after": {
+   "red": "800x300 Seriously Fish",
+   "vol": 20
+  }
+ },
+ {
+  "id": "greenspotpuffer",
+  "before": {
+   "red": "1200x325 Seriously Fish and Pufferfish Enthusiasts Worldwide, averaged",
+   "vol": 41
+  },
+  "after": {
+   "red": "1200x300 Seriously Fish",
+   "green": "1200x350 Pufferfish Enthusiasts Worldwide",
+   "vol": 53
+  }
+ },
+ {
+  "id": "bumblebeegoby",
+  "before": {
+   "red": "450x300 Seriously Fish",
+   "vol": 10.5
+  },
+  "after": {
+   "red": "450x300 Seriously Fish",
+   "vol": 11
+  }
+ },
+ {
+  "id": "scarletbadis",
+  "before": {
+   "red": "450x300 Seriously Fish",
+   "vol": 10.5
+  },
+  "after": {
+   "red": "450x300 Seriously Fish",
+   "vol": 10
+  }
+ },
+ {
+  "id": "serpae",
+  "before": {
+   "red": "800x300 Seriously Fish",
+   "vol": 19.7
+  },
+  "after": {
+   "red": "800x300 Seriously Fish",
+   "vol": 20
+  }
+ },
+ {
+  "id": "silverdollar",
+  "before": {
+   "red": "1800x380 Seriously Fish",
+   "vol": 73
+  },
+  "after": {
+   "red": "1800x380 Seriously Fish",
+   "vol": 75
+  }
+ },
+ {
+  "id": "agassizii",
+  "before": {
+   "red": "600x300 Seriously Fish",
+   "vol": 18
+  },
+  "after": {
+   "red": "600x300 Seriously Fish",
+   "vol": 20
+  }
+ },
+ {
+  "id": "blackneon",
+  "before": {
+   "red": "800x300 Seriously Fish",
+   "vol": 16.3
+  },
+  "after": {
+   "red": "800x300 Seriously Fish",
+   "vol": 19
+  }
+ },
+ {
+  "id": "bleedingheart",
+  "before": {
+   "red": "900x300 Seriously Fish",
+   "vol": 20.3
+  },
+  "after": {
+   "red": "900x300 Seriously Fish",
+   "vol": 20
+  }
+ },
+ {
+  "id": "dwarfchainloach",
+  "before": {
+   "red": "800x300 Seriously Fish",
+   "vol": 23
+  },
+  "after": {
+   "red": "800x300 Seriously Fish",
+   "vol": 20
+  }
+ },
+ {
+  "id": "bluedamsel",
+  "before": {
+   "red": "756x306 Quality Marine",
+   "vol": 27.9
+  },
+  "after": {
+   "red": "756x306 Reefapp (100 L)",
+   "green": "902x445 Quality Marine",
+   "vol": 26
+  }
+ },
+ {
+  "id": "boxfish",
+  "before": {
+   "red": "1809x590 averaged retail and care pages",
+   "vol": 203.2
+  },
+  "after": {
+   "red": "1809x590 SaltwaterFish",
+   "green": "2407x578 Quality Marine",
+   "vol": 180
+  }
+ },
+ {
+  "id": "elephantnose",
+  "before": {
+   "red": "1200x450 Seriously Fish",
+   "vol": 70.7
+  },
+  "after": {
+   "red": "1200x450 Seriously Fish",
+   "vol": 50
+  }
+ },
+ {
+  "id": "bicolorblenny",
+  "before": {
+   "red": "756x306 Top Shelf Aquatics",
+   "vol": 26
+  },
+  "after": {
+   "red": "902x445 Top Shelf",
+   "vol": 30
+  }
+ },
+ {
+  "id": "arowana",
+  "before": {
+   "red": "2414x586 averaged retail and care pages",
+   "vol": 230
+  },
+  "after": {
+   "red": "2407x578 Fish Tank Advisor",
+   "vol": 250
+  }
+ }
+]

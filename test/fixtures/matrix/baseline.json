@@ -872,7 +872,7 @@
   "axolotl-5g": {
    "tank": "g5_5",
    "gen": {
-    "smallestTank": "g5_5 (6 gal)",
+    "smallestTank": "g10 (11 gal)",
     "smallestFails": [],
     "smallestCramped": true,
     "topStyle": "stones",
@@ -884,16 +884,18 @@
     ]
    },
    "verdict": {
-    "pill": "Caution",
+    "pill": "Problem",
     "sizeLine": "Tank 15.9 × 8.1 in, 5.8 gal of water",
     "bars": [
      "water ok 59%",
      "floor near 99%",
-     "min near Meets minimum",
+     "min over Too small",
      "filter near 89%"
     ],
     "cats": {
-     "Tank minimums: Compatible": [],
+     "Tank minimums: Problem": [
+      "1 Axolotl: wants at least 174 sq in of floor (Axolotl.org), this tank has 129 sq in of floor"
+     ],
      "Social needs: Compatible": [],
      "Environment: Caution": [
       "Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)"
@@ -904,19 +906,19 @@
      ]
     },
     "warnings": [
-     "1 Axolotl: below the recommended size: Reptile Centre recommends 628 sq in of floor, this tank has 129 sq in of floor"
+     "1 Axolotl: wants at least 174 sq in of floor (Axolotl.org), this tank has 129 sq in of floor"
     ],
     "support": [],
-    "tankMinimum": "near Meets minimum",
+    "tankMinimum": "over Too small",
     "filterLoad": "near 89%"
    },
    "pairs": {},
    "plants": null
   },
   "axolotl-alone": {
-   "tank": "g5_5",
+   "tank": "g10",
    "gen": {
-    "smallestTank": "g5_5 (6 gal)",
+    "smallestTank": "g10 (11 gal)",
     "smallestFails": [],
     "smallestCramped": true,
     "topStyle": "stones",
@@ -924,35 +926,33 @@
      "None of your animals is in this style's usual stock, but nothing in it clashes with them"
     ],
     "finishLush": [
-     "stone:river x4"
+     "stone:river x5"
     ]
    },
    "verdict": {
     "pill": "Caution",
-    "sizeLine": "Tank 15.9 × 8.1 in, 5.8 gal of water",
+    "sizeLine": "Tank 19.8 × 10.1 in, 10.8 gal of water",
     "bars": [
-     "water ok 59%",
-     "floor near 99%",
+     "water ok 38%",
+     "floor ok 64%",
      "min near Meets minimum",
-     "filter near 89%"
+     "filter ok 56%"
     ],
     "cats": {
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Caution": [
-      "Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)"
+      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
      ],
      "Behavior: Compatible": [],
-     "Spatial fullness: Caution": [
-      "99% of the floor: nearly full"
-     ]
+     "Spatial fullness: Compatible": []
     },
     "warnings": [
-     "1 Axolotl: below the recommended size: Reptile Centre recommends 628 sq in of floor, this tank has 129 sq in of floor"
+     "1 Axolotl: below the recommended size: Reptile Centre recommends 628 sq in of floor, this tank has 201 sq in of floor"
     ],
     "support": [],
     "tankMinimum": "near Meets minimum",
-    "filterLoad": "near 89%"
+    "filterLoad": "ok 56%"
    },
    "pairs": {},
    "plants": null
@@ -960,9 +960,11 @@
   "arowana-neon": {
    "tank": "g240",
    "gen": {
-    "smallestTank": "g240 (223 gal)",
-    "smallestFails": [],
-    "smallestCramped": false,
+    "smallestTank": "c8 (348 gal)",
+    "smallestFails": [
+     "minimum"
+    ],
+    "smallestCramped": true,
     "topStyle": "planted",
     "topStyleWhy": [
      "1 of 2 of your kinds of animal are in this style's usual stock"
@@ -978,16 +980,18 @@
     ]
    },
    "verdict": {
-    "pill": "Caution · 4 not checked",
+    "pill": "Problem · 4 not checked",
     "sizeLine": "Tank 95 × 23.1 in, 223.2 gal of water",
     "bars": [
      "water ok 33%",
      "floor ok 0%",
-     "min ok Meets recommended",
+     "min over Too small",
      "filter ok 35%"
     ],
     "cats": {
-     "Tank minimums: Compatible": [],
+     "Tank minimums: Problem": [
+      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+     ],
      "Social needs: Compatible": [],
      "Environment: Caution": [
       "Silver arowana: Tank: an adult needs a very large, long and wide tank (sources say 150-300 gal, mean 230; Seriously Fish at least 2 m long, only for the very largest private aquaria); plan for the adult, not the 4-6 in juvenile it is sold as (the tool cannot check this)",
@@ -999,9 +1003,11 @@
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
     },
-    "warnings": [],
+    "warnings": [
+     "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+    ],
     "support": [],
-    "tankMinimum": "ok Meets recommended",
+    "tankMinimum": "over Too small",
     "filterLoad": "ok 35%"
    },
    "pairs": {
@@ -1013,9 +1019,11 @@
   "neon-arowana": {
    "tank": "g240",
    "gen": {
-    "smallestTank": "g240 (223 gal)",
-    "smallestFails": [],
-    "smallestCramped": false,
+    "smallestTank": "c8 (348 gal)",
+    "smallestFails": [
+     "minimum"
+    ],
+    "smallestCramped": true,
     "topStyle": "planted",
     "topStyleWhy": [
      "1 of 2 of your kinds of animal are in this style's usual stock"
@@ -1031,16 +1039,18 @@
     ]
    },
    "verdict": {
-    "pill": "Caution · 4 not checked",
+    "pill": "Problem · 4 not checked",
     "sizeLine": "Tank 95 × 23.1 in, 223.2 gal of water",
     "bars": [
      "water ok 33%",
      "floor ok 0%",
-     "min ok Meets recommended",
+     "min over Too small",
      "filter ok 35%"
     ],
     "cats": {
-     "Tank minimums: Compatible": [],
+     "Tank minimums: Problem": [
+      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+     ],
      "Social needs: Compatible": [],
      "Environment: Caution": [
       "Silver arowana: Tank: an adult needs a very large, long and wide tank (sources say 150-300 gal, mean 230; Seriously Fish at least 2 m long, only for the very largest private aquaria); plan for the adult, not the 4-6 in juvenile it is sold as (the tool cannot check this)",
@@ -1052,9 +1062,11 @@
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
     },
-    "warnings": [],
+    "warnings": [
+     "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+    ],
     "support": [],
-    "tankMinimum": "ok Meets recommended",
+    "tankMinimum": "over Too small",
     "filterLoad": "ok 35%"
    },
    "pairs": {
@@ -1066,9 +1078,11 @@
   "arowana-cherryshrimp": {
    "tank": "g240",
    "gen": {
-    "smallestTank": "g240 (223 gal)",
-    "smallestFails": [],
-    "smallestCramped": false,
+    "smallestTank": "c8 (348 gal)",
+    "smallestFails": [
+     "minimum"
+    ],
+    "smallestCramped": true,
     "topStyle": "planted",
     "topStyleWhy": [
      "1 of 2 of your kinds of animal are in this style's usual stock"
@@ -1084,16 +1098,18 @@
     ]
    },
    "verdict": {
-    "pill": "Caution · 4 not checked",
+    "pill": "Problem · 4 not checked",
     "sizeLine": "Tank 95 × 23.1 in, 223.2 gal of water",
     "bars": [
      "water ok 28%",
      "floor ok 1%",
-     "min ok Meets recommended",
+     "min over Too small",
      "filter ok 35%"
     ],
     "cats": {
-     "Tank minimums: Compatible": [],
+     "Tank minimums: Problem": [
+      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+     ],
      "Social needs: Compatible": [],
      "Environment: Caution": [
       "Silver arowana: Tank: an adult needs a very large, long and wide tank (sources say 150-300 gal, mean 230; Seriously Fish at least 2 m long, only for the very largest private aquaria); plan for the adult, not the 4-6 in juvenile it is sold as (the tool cannot check this)",
@@ -1105,9 +1121,11 @@
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
     },
-    "warnings": [],
+    "warnings": [
+     "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+    ],
     "support": [],
-    "tankMinimum": "ok Meets recommended",
+    "tankMinimum": "over Too small",
     "filterLoad": "ok 35%"
    },
    "pairs": {
@@ -1233,7 +1251,7 @@
     ]
    },
    "verdict": {
-    "pill": "Compatible",
+    "pill": "Caution",
     "sizeLine": "Tank 48.3 × 12.8 in, 56.1 gal of water",
     "bars": [
      "water ok 13%",
@@ -1242,14 +1260,16 @@
      "filter ok 41%"
     ],
     "cats": {
-     "Tank minimums: Compatible": [],
+     "Tank minimums: Caution": [
+      "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long; this tank holds 56.1 gal, under two thirds of the 90 gal Saltwater Aquarium Blog gives; a small volume swings fast (a caution, not a minimum)"
+     ],
      "Social needs: Compatible": [],
      "Environment: Compatible": [],
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
-     "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long"
+     "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long; this tank holds 56.1 gal, under two thirds of the 90 gal Saltwater Aquarium Blog gives; a small volume swings fast (a caution, not a minimum)"
     ],
     "support": [],
     "tankMinimum": "near Meets minimum",
