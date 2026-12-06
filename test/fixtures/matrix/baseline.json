@@ -1698,9 +1698,9 @@
     "sizeLine": "Tank 48 × 18 in, 78.8 gal of water",
     "bars": [
      "water ok 71%",
-     "floor ok 45%",
+     "floor ok 55%",
      "min ok Meets recommended",
-     "filter ok 27%"
+     "filter ok 44%"
     ],
     "cats": {
      "Tank minimums: Compatible": [],
@@ -1712,7 +1712,7 @@
     "warnings": [],
     "support": [],
     "tankMinimum": "ok Meets recommended",
-    "filterLoad": "ok 27%"
+    "filterLoad": "ok 44%"
    },
    "pairs": {
     "demasoni > labeo": "prey: none; add labeo to demasoni: nothing",
