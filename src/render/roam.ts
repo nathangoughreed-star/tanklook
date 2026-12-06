@@ -5,8 +5,8 @@ import * as THREE from 'three';
 import { swimFieldFor, type SwimWorld } from './swimWorld';
 import { hardFor } from './hardSurface';
 import { makeSwimSim } from '../scene/swimSim';
-import { bhOnFor, liveSimFlags, hiddenLayers } from '../behavior/params';
-import { bhLib } from '../behavior/lazy';
+import { bhOnFor, liveSimFlags, hiddenLayers, levelsOn } from '../behavior/params';
+import { bhLib, lvLib } from '../behavior/lazy';
 import type { SwimField, SwimmerSpec, SwimSim } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
 import { getSpecies } from '../data/species';
@@ -91,6 +91,7 @@ export class Roam {
       // the outlets' current (scene/flow.ts): the field answers flow() too; still water without outlets
       const field = jets.length ? Object.assign(Object.create(wf.field) as typeof wf.field, { flow: (x: number, y: number, z: number, out: [number, number, number]) => flowAt(jets, x, y, z, out) }) : wf.field;
       if (specs.some(sp => sp.habit && sp.habit.peck > 0)) attachHard(field, world);
+      if (levelsOn()) { const Lv = lvLib(); if (!Lv) return; Lv.applyLevels(specs, k => getSpecies(k)?.level); } // R326 `?levels` (default off): the schoolers' water-column bands from behavior/levels.ts
       const L = bhAny ? bhLib() : null;
       if (bhAny && !L) return; // the behavior code is still loading (a separate chunk): the fish stay where they are for a moment
       this.sim = L ? L.makeMixedSim(specs, field, this.seed, world, bhOnFor) : makeSwimSim(specs, field, this.seed, liveSimFlags()); this.key = key;

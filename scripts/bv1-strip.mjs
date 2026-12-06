@@ -15,13 +15,13 @@ let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async e => { const r = await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(e.slice(0, 80) + ' :: ' + JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
 await send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 700, deviceScaleFactor: 1, mobile: false });
-await send('Page.navigate', { url: BASE + '?scene=bh1&bhsp=' + (LABEL === 'on' ? SP : 'none') });
+await send('Page.navigate', { url: BASE + '?scene=bh1&bhsp=' + (LABEL === 'off' ? 'none' : SP) + (LABEL === 'leaf' ? '&bhleaf' : '') });
 for (let i = 0; i < 240; i++) { if (await ev('!!window.__gb?.viewer?.vps?.[0]?.meshById').catch(() => false)) break; await sleep(1000); }
 await sleep(4000);
 await ev(`[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); true`); await sleep(1500);
 // freeze the natural stepping (dt 0 still builds the sim and applies poses), then wait for the sim
 await ev(`(() => { const r = window.__gb.viewer.roam, o = r.update.bind(r); r.update = (m, dt, on, p) => o(m, 0, on, p); return true; })()`);
-for (let i = 0; i < 120; i++) { if (await ev('!!window.__gb.viewer.roam.sim && (' + (LABEL === 'on') + ' ? !!window.__bhSim : true)').catch(() => false)) break; await sleep(1000); }
+for (let i = 0; i < 120; i++) { if (await ev('!!window.__gb.viewer.roam.sim && (' + (LABEL !== 'off') + ' ? !!window.__bhSim : true)').catch(() => false)) break; await sleep(1000); }
 await sleep(1500);
 const ids = await ev(`(() => { const out = []; for (const [i, m] of window.__gb.viewer.vps[0].meshById) { const s = m.userData.roam?.spec; if (s && s.kind === '${SP}') out.push([s.id, s.len]); } return out; })()`);
 const total = await ev(`window.__gb.viewer.vps[0].meshById.size`);
@@ -46,6 +46,9 @@ for (const T of times) {
   console.log('t', T, 'species heights above the lowest (mm)', await ev(`(() => { const S = window.__gb.viewer.roam.sim; return JSON.stringify(${JSON.stringify(ids.map(x => x[0]))}.map(i => { const p = S.pose(i); return [i, Math.round(p.y), S.behavior ? S.behavior(i) : '']; })); })()`));
   const rc = await ev(`(() => { const b = window.__gb.viewer.renderer.domElement.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; })()`); // the lower 55 % of the tank view (sand, where the corys live)
   const q = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80, clip: { x: rc[0], y: rc[1] + rc[3] * 0.45, width: rc[2], height: rc[3] * 0.55, scale: 1.5 } }); writeFileSync(`${OUT}/${SP}-${LABEL}-${T}s.jpg`, Buffer.from(q.result.data, 'base64'));
+  // a close crop on the highest fish of the species when one sits well above the floor (a leaf perch)
+  const hi = await ev(`(() => { const S = window.__gb.viewer.roam.sim, v = window.__gb.viewer, vp = v.vps[0]; let best = null; for (const i of ${JSON.stringify(ids.map(x => x[0]))}) { const y = S.pose(i).y; if (!best || y > best[1]) best = [i, y]; } if (!best || best[1] < 95) return null; const m = vp.meshById.get(best[0]), qq = m.getWorldPosition(vp.cam.position.clone()).project(vp.cam), b = v.renderer.domElement.getBoundingClientRect(); return [b.left + (qq.x + 1) / 2 * b.width, b.top + (1 - qq.y) / 2 * b.height, best[0], best[1]]; })()`);
+  if (hi) { const c = await send('Page.captureScreenshot', { format: 'jpeg', quality: 85, clip: { x: Math.max(0, hi[0] - 140), y: Math.max(0, hi[1] - 90), width: 280, height: 180, scale: 2.5 } }); writeFileSync(`${OUT}/${SP}-${LABEL}-closeup-${T}s.jpg`, Buffer.from(c.result.data, 'base64')); console.log('closeup', T, 'fish', hi[2], 'y', Math.round(hi[3])); }
 }
 writeFileSync(`${OUT}/${SP}-${LABEL}.json`, JSON.stringify({ label: LABEL, species: SP, ids, fishInTank: total, ...stats }, null, 1));
 ch.kill(); ws.close(); process.exit(0);

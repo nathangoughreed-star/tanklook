@@ -35,6 +35,18 @@ export const bhOnFor = (kind: string | undefined): boolean => override ?? (bhPar
 export const setBhActive = (on: boolean | null) => { override = on; };
 if (typeof window !== 'undefined') (window as unknown as { __bhSet?: (on: boolean | null) => void }).__bhSet = setBhActive;
 
+/** R326 leaf drape (S2c, first part): `?bhleaf` (or `__bhLeaf(true)` in the dev console) lets kuhli lie along a broad leaf as along a root. OFF by default; the weight is an estimated parameter until RR-BV-3 is answered. */
+let leafOverride: boolean | null = null;
+export const leafOn = (): boolean => leafOverride ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).has('bhleaf'));
+export const setLeafOn = (on: boolean | null) => { leafOverride = on; };
+if (typeof window !== 'undefined') (window as unknown as { __bhLeaf?: (on: boolean | null) => void }).__bhLeaf = setLeafOn;
+
+/** R326 height levels (L4-R5, `levels.ts`): `?levels` (or `__bhLevels(true)`) puts the common schoolers into their own part of the water column. OFF by default. */
+let levelsOverride: boolean | null = null;
+export const levelsOn = (): boolean => levelsOverride ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).has('levels'));
+export const setLevelsOn = (on: boolean | null) => { levelsOverride = on; };
+if (typeof window !== 'undefined') (window as unknown as { __bhLevels?: (on: boolean | null) => void }).__bhLevels = setLevelsOn;
+
 /** Debug: `?hide=2,3` hides those layers (children of each fish's body group, numbered as in the console listing) on every fish, so a ghost can be traced to its layer by changing the URL only. */
 export const hiddenLayers = (search: string = typeof location === 'undefined' ? '' : location.search): number[] =>
   (new URLSearchParams(search).get('hide') ?? '').split(',').map(t => t.trim()).filter(t => /^\d+$/.test(t)).map(Number);
