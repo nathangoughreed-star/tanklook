@@ -1093,9 +1093,9 @@
       "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:39:55Z",
-      "question": "Idle breathing built behind ?breathe=1 (default OFF); see research/screens/AX1 strips. Look right?",
-      "recommendation": "Keep off until RR-AX-1 data and PX1 cost check."
+      "verified": "2026-12-06T14:04:39Z",
+      "question": "D8: oscar feeding strike (?strike=1, off): does the open-mouth look on the approved oscar read right? (strips ax1-strike-oscar-*-off-on.png). Also D7 ?breathe still open.",
+      "recommendation": "Approve the open-mouth look; timing stays placeholder until RR-AX-2. Breathe: approve idea, hold default until RR-AX-1. Full sheet: research/programs/articulation-decisions.md"
     },
     "R329": {
       "next": "nathan",
