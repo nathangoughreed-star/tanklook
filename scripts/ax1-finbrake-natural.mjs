@@ -32,7 +32,7 @@ try {
   await s('Page.navigate', { url: base });
   await ev(`localStorage.clear(); localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(SCENE, 'utf8'))}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
   for (let attempt = 0; attempt < 5; attempt++) {
-    await s('Page.navigate', { url: base + '?x=1&finart=1' });
+    await s('Page.navigate', { url: base + (opt('q', '') || '?x=1&finart=1' + (process.argv.includes('--bh') ? '&bh=1' : '')) });
     for (let i = 0; i < 300; i++) { if (await ev('!!window.__gb && __gb.viewer.renderer.info.render.calls > 0').catch(() => false)) break; await sleep(200); }
     for (let i = 0; i < 300; i++) { if (await ev('!__gb.viewer.reveal && !__gb.viewer.needsBuild').catch(() => false)) break; await sleep(200); }
     for (let i = 0; i < 40; i++) { await ev("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); 1"); await sleep(500); if (await ev('__gb.viewer.renderer.domElement.width > 1700')) break; }
@@ -45,24 +45,24 @@ try {
     const v = __gb.viewer, fm = await import('/src/render/finArt.ts'), fish = [];
     v.adaptive = false; v.swim = true; v.sway = true; fm.FINART.on = true;
     for (const vp of v.active) vp.scene.traverse(o => { if (o.userData && o.userData.roam) fish.push(o); });
-    const ev_ = [], last = new Map(); let hit = null, frames = 0, nonNull = 0; const t0 = performance.now(), real = fm.FINART.now;
+    const ev_ = [], last = new Map(); let mp = 0; const defd = new Set(), fc = new Set(), kinds = new Set(); let hit = null, frames = 0, nonNull = 0; const t0 = performance.now(), real = fm.FINART.now;
     while (performance.now() - t0 < ${SECS} * 1000 && !hit) {
       await new Promise(r => requestAnimationFrame(r)); frames++;
-      for (const o of fish) { const u = o.userData, b = u.fbB; if (b === undefined) continue; nonNull++; const st = last.get(o) ?? { on: false, pk: 0, calm0: 1 };
+      for (const o of fish) { const u = o.userData, b = u.fbB; if (u.pecBrake !== undefined) defd.add(u.roam.spec.id); if (u.finCalm !== undefined) fc.add(u.roam.spec.id); kinds.add(u.roam.spec.kind ?? u.roam.spec.id); mp = Math.max(mp, Math.abs(u.pecTurn ?? 0), u.pecRev ?? 0, u.pecBrake ?? 0); if (b === undefined) continue; nonNull++; const st = last.get(o) ?? { on: false, pk: 0, calm0: 1 };
         if (b > 0.15 && !st.on) { st.on = true; st.pk = 0; st.calm0 = u.fbC; st.t = performance.now(); }
         if (st.on) { st.pk = Math.max(st.pk, b); if (b < 0.08) { ev_.push({ fish: u.roam.spec.id ?? u.roam.spec.name ?? '?', peak: +st.pk.toFixed(2), s: +((performance.now() - st.t) / 1000).toFixed(2) }); st.on = false; } }
         last.set(o, st);
         if (performance.now() - t0 < 12000) { st.on = false; ev_.length = 0; } // warm-up: the first seconds are the tank settling, not behaviour
-        if (performance.now() - t0 >= 12000 && b > ${THR} && !hit) hit = { o, b, calm: u.calm, id: u.roam.spec.id ?? u.roam.spec.name ?? '?' }; }
+        if (performance.now() - t0 >= 12000 && (${process.argv.includes('--pec') ? 'false' : 'b > ' + THR} || Math.abs(u.pecTurn ?? 0) > ${THR} || (u.pecRev ?? 0) > ${THR} || (u.pecBrake ?? 0) > ${THR}) && !hit) hit = { o, b, calm: u.calm, pt: u.pecTurn ?? 0, pr: u.pecRev ?? 0, pb: u.pecBrake ?? 0, id: u.roam.spec.id ?? u.roam.spec.name ?? '?' }; }
     }
-    if (!hit) return { frames, fish: fish.length, nonNull, events: ev_, hit: null };
-    const o = hit.o; fm.FINART.now = () => o.userData.fbT; v.swim = false; v.sway = false; // frozen: b no longer decays, the pose no longer moves
+    if (!hit) return { frames, fish: fish.length, nonNull, events: ev_, hit: null, maxPec: mp, fishWithPec: [...defd], fishWithFinCalm: [...fc], kinds: [...kinds] };
+    const o = hit.o; v.roam.update = () => {}; v.crawl.update = () => {}; v.cling.update = () => {}; fm.FINART.now = () => o.userData.fbT; v.swim = true; v.sway = false; // frozen: b no longer decays, the pose no longer moves
     if (${process.argv.includes('--front')}) { // front view of the SAME frozen fish: turn it head-on to the camera and bring it closer (flare state fbB untouched)
       o.updateMatrixWorld(true); const g = o.children.find(c => c.type === 'Group'), V3 = o.position.constructor, Q = o.quaternion.constructor, cam = v.active[0].cam.position, p0 = g.localToWorld(new V3(0, 0, 0)), hd = g.localToWorld(new V3(1, 0, 0)).sub(p0).normalize(), want = cam.clone().sub(o.position).normalize();
       o.quaternion.premultiply(new Q().setFromUnitVectors(hd, want)); const k = 0.45; o.position.set(cam.x + (o.position.x - cam.x) * k, cam.y + (o.position.y - cam.y) * k, cam.z + (o.position.z - cam.z) * k); o.scale.multiplyScalar(1 / k * 0.6); o.updateMatrixWorld(true); }
     const view = () => { v.draw(); const c = v.renderer.domElement, r = c.getBoundingClientRect(); o.updateMatrixWorld(true); const g = o.children.find(c => c.type === 'Group'), V = g.localToWorld(new (o.position.constructor)(0.25, -0.03, 0)); V.project(v.active[0].cam); return [r.left + (V.x * 0.5 + 0.5) * r.width, r.top + (-V.y * 0.5 + 0.5) * r.height]; };
     const pos = view(); window.__hit = { calmNow: o.userData.calm, b: o.userData.fbB, id: hit.id, pos };
-    return { frames, fish: fish.length, nonNull, events: ev_, hit: { id: hit.id, b: +hit.b.toFixed(2), calm: +(hit.calm ?? 1).toFixed(3), pos } };
+    return { frames, fish: fish.length, nonNull, events: ev_, hit: { id: hit.id, pecTurn: hit.pt, pecRev: hit.pr, pecBrake: hit.pb, b: +hit.b.toFixed(2), calm: +(hit.calm ?? 1).toFixed(3), pos } };
   })()`, (SECS + 120) * 1000);
   writeFileSync(join(OUT, `ax1-finbrake-natural-${TAG}${process.argv.includes('--front') ? '-front' : ''}-trace.json`), JSON.stringify(res, null, 1));
   console.log(JSON.stringify(res));

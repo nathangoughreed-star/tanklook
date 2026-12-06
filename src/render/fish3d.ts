@@ -482,8 +482,8 @@ function splitAnal(art: string, p: Plan, bend: number, edge: EdgeMode) {
 const flexVert = (pb: boolean) => `if (uSwim.y > 0.0 && aFin.x > 0.0) {
   float flO = clamp(1.0 - uCalm, 0.0, 1.0) * (1.0 - uFold); // 0 swimming (fins in) .. 1 hovering (fins out, sculling); uFold = 1: kept folded (a kuhli lying on the bed)
   float flP = dot(modelMatrix[3].xz, vec2(0.013, 0.019)) * 6.2832 + aFin.y * 0.6;
-  float flRest = ${pb ? 'mix(mix(-0.08, 0.3, flO), 0.55, uPecBrk); // AX1: braking flare' : 'mix(-0.08, 0.3, flO);'}
-  float flBeat = ${pb ? '(1.0 - 0.8 * uPecBrk) * ' : ''}uFinAmp * (0.03 + 0.17 * flO) * (0.85 + 0.15 * sin(uSwim.x * 0.5 + flP)) * sin(uSwim.x * 7.5 + flP - aFin.x * 6.0);
+  float flRest = ${pb ? 'mix(mix(mix(-0.08, 0.3, flO), 0.55, uPecBrk), 0.55, max(0.0, -aFin.y * uPecTurn)) + 0.15 * uPecRev; // AX1: braking flare, turn (inboard fin flares), reverse' : 'mix(-0.08, 0.3, flO);'}
+  float flBeat = ${pb ? '(1.0 - 0.8 * uPecBrk) * (1.0 - 0.8 * max(0.0, -aFin.y * uPecTurn)) * (1.0 + 0.5 * max(0.0, aFin.y * uPecTurn) + 0.8 * uPecRev) * ' : ''}uFinAmp * (0.03 + 0.17 * flO) * (0.85 + 0.15 * sin(uSwim.x * 0.5 + flP)) * sin(uSwim.x * 7.5 + flP - aFin.x * 6.0);
   transformed += normal * (aFin.y * aFin.x * (flRest + flBeat));
 }
 // R239: pelvic fins (aFin.x < 0 = minus the distance from the root): a small constant out-of-plane flutter, looser hovering; their rest pose is unchanged
@@ -493,9 +493,9 @@ if (uSwim.y > 0.0 && aFin.x < 0.0 && uFnMo > 0.5) {
 }
 if (uSwim.y > 0.0 && aRig > 0.5) transformed = swimContact(transformed, 1.0); // R240: folds under a perched body (frame: the body's, once merged)`;
 function flexPatch(sh: THREE.WebGLProgramParametersWithUniforms) {
-  Object.assign(sh.uniforms, FINART.on ? { uPecBrk: FINART_U.uPecBrk } : {}, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold, uFnMo: SWIM.uFnMo, uThrust: SWIM.uThrust, uFinAmp: SWIM.uFinAmp, uFinCalm: SWIM.uFinCalm, uPelvAmp: SWIM.uPelvAmp, uHeadWhip: SWIM.uHeadWhip, uContact: SWIM.uContact, uContactN: SWIM.uContactN, uRest: SWIM.uRest });
+  Object.assign(sh.uniforms, FINART.on ? { uPecBrk: FINART_U.uPecBrk, uPecTurn: FINART_U.uPecTurn, uPecRev: FINART_U.uPecRev } : {}, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold, uFnMo: SWIM.uFnMo, uThrust: SWIM.uThrust, uFinAmp: SWIM.uFinAmp, uFinCalm: SWIM.uFinCalm, uPelvAmp: SWIM.uPelvAmp, uHeadWhip: SWIM.uHeadWhip, uContact: SWIM.uContact, uContactN: SWIM.uContactN, uRest: SWIM.uRest });
   // the fins follow the body's shape too (swim.ts swimRig; R208): their vertices are in the body frame (rigParts), aRig marks them
-  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT, uFnMo, uFinAmp, uPelvAmp, uFinCalm;' + (FINART.on ? ' uniform float uPecBrk;' : '') + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN + ' ' + SWIM_CONTACT_FN)
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT, uFnMo, uFinAmp, uPelvAmp, uFinCalm;' + (FINART.on ? ' uniform float uPecBrk, uPecTurn, uPecRev;' : '') + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN + ' ' + SWIM_CONTACT_FN)
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (uSwim.y > 0.0 && aRig > 0.5) { vec3 flRg = swimRig(0.5 - transformed.x); transformed.z += flRg.x; transformed.y += flRg.y; transformed.x += flRg.z; }\n' + flexVert(FINART.on));
 }
 
