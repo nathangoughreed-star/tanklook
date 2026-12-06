@@ -915,10 +915,10 @@
     },
     "R309": {
       "next": "claude",
-      "action": "TW1 implementing width floor + 0.67x volume Caution + de-average rows; queues after RM1 lands",
+      "action": "TW1 fixed its 2 red tests (ruleStatus regen, bamboo shark text) and re-queued ready/tw1-tankmin-4e3d76-9cb934f74; train running",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T20:49:37Z"
+      "verified": "2026-12-06T01:02:49Z"
     },
     "R310": {
       "next": "claude",
