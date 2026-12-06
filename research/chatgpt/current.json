@@ -954,19 +954,19 @@
     },
     "R314": {
       "next": "claude",
-      "action": "B-13 mapping landed (build ~1a110c); B-13 grain rule + B-12 plant-eater table queued as one entry (first two attempts failed on the sources ratchet: FINE_GRAIN_MM needed a provenance row, fixed)",
+      "action": "B-13 and B-12 both on main (build 4688); verify on live per R296",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T05:20:13Z"
+      "verified": "2026-12-06T05:38:42Z"
     },
     "R315": {
-      "next": "nathan",
-      "action": "B-16 price override committed on branch (af48201a0), 12 new tests + related suites pass; NOT queued: UI not yet verified on screen (preview needs approval)",
-      "state": "nathan-decision",
+      "next": "claude",
+      "action": "B-16 queued (ready/pr1-price-override-56896f-beedaf49e): verified in the preview (override, total, undo, reload); live check after deploy",
+      "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T03:19:33Z",
+      "verified": "2026-12-06T05:38:01Z",
       "question": "Approve the Browser preview in the Claude app so PR1 can screenshot the Your own prices panel and queue B-16?",
       "recommendation": "Approve; PR1 then verifies and queues in one step"
     },
