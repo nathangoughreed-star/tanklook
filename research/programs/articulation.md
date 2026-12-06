@@ -114,3 +114,6 @@ Files in `requests/` (ChatGPT answers come back as issues; integrate into `resea
 - `roam.ts` forwards `pecBrake` / `pecTurn` / `pecRev` to userData only when `FINART.on` (flag off = main, no writes); `finArt.ts` feeds `uPecTurn` / `uPecRev` (clamped), `__finTurn` / `__finRev` hooks override; shader terms compile in only with `?finart=1`. Turn/rev numbers are placeholders pending RR-AX-3. Tests: `test/finArt.test.ts` (11).
 - Planted has no BH species, so its fish never carry the pec fields; strip is from `?scene=bh1&bhsp=...&finart=1`: `ax1-finbrake-natural-bh1-front-off-on.png`. Script fix: the freeze must keep `v.swim` true (the fin flex is gated on `uSwim.y > 0`), otherwise off and on are pixel-identical.
 - PX1 uniform design reviewed in the notes file (7 conditions for option A).
+
+## Run 11 (AX1): detail by size, slice 1 (R332)
+- Design: `research/programs/fish-detail-allocation.md`; flag `?detail=1` (default off); `src/render/detailAlloc.ts`; consumers scale only AX1 channels (pump, strike, pec flare, barbel sweep). Questions: `requests/RR-AX-7.md`. roam.ts pec forwarding was already on main.

@@ -3,6 +3,7 @@
 // Input is an existing pose field, `userData.calm` (1 cruising, near 0 hovering): a fast fall in calm = braking. An explicit `userData.pecBrake` (0..1, from a future behavior feed) wins via max().
 // Off: the uniform stays 0, so the FLEX_VERT terms in fish3d.ts add exactly 0 (mix(x, y, 0) = x): parity with main (test/finArt.test.ts). Cost: a few flops per fish per draw plus two ops per pectoral vertex.
 import * as THREE from 'three';
+import { dk } from './detailAlloc'; // AX1 R332: detail by projected size (default off)
 
 export const FINART = { on: false, force: null as number | null, turn: null as number | null, rev: null as number | null, now: () => (typeof performance !== 'undefined' ? performance.now() : 0) / 1000 };
 if (typeof location !== 'undefined') FINART.on = new URLSearchParams(location.search).get('finart') === '1';
@@ -22,8 +23,9 @@ export function finDraw(ud: Record<string, unknown>) {
   }
   ud.fbT = t; ud.fbC = calm; ud.fbP = pk; ud.fbB = b;
   const x = Math.max(b, (ud.pecBrake as number | undefined) ?? 0, FINART.force ?? 0);
-  FINART_U.uPecBrk.value = Math.min(1, x);
+  const kp = dk('pec'); // AX1 R332: detail by projected size (1 with ?detail off)
+  FINART_U.uPecBrk.value = Math.min(1, x) * kp;
   // LO1's pec feed (tailSim, ?finart=1, forwarded by roam.ts): signed turn demand (+ = yaw increasing = turning toward the fish's local -z side: that side's fin flares and holds, the other sculls harder) and reversing (both fins back-paddle). Placeholder gains until RR-AX-3.
-  FINART_U.uPecTurn.value = Math.max(-1, Math.min(1, FINART.turn ?? (ud.pecTurn as number | undefined) ?? 0)); FINART_U.uPecRev.value = Math.max(0, Math.min(1, FINART.rev ?? (ud.pecRev as number | undefined) ?? 0));
+  FINART_U.uPecTurn.value = Math.max(-1, Math.min(1, FINART.turn ?? (ud.pecTurn as number | undefined) ?? 0)) * kp; FINART_U.uPecRev.value = Math.max(0, Math.min(1, FINART.rev ?? (ud.pecRev as number | undefined) ?? 0)) * kp;
 }
 export const finUniforms = () => ({ uPecBrk: FINART_U.uPecBrk, uPecTurn: FINART_U.uPecTurn, uPecRev: FINART_U.uPecRev }) as Record<string, THREE.IUniform>;
