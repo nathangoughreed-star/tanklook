@@ -4,6 +4,7 @@
 // carries each choice out: rest at a place, forage (sift / pick), explore, follow a neighbour, hide, go home, dash up for air.
 // Plain numbers, no three.js, runs in node. Used only for species in `PILOTS` and only when `?bh` is on.
 import { ACT, type SwimPose, type SwimSim, type SwimmerSpec } from '../scene/swimTypes';
+import { stressNow } from './stress';
 import { MoveClock, pulseFan } from './clock';
 import { levelled, restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
@@ -187,7 +188,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** A spot just behind a neighbour (the one being followed). */
   function followPoint(a: Agent, G: Goal) {
     const t = colony.all.get(G.follow ?? -1); if (!t) return;
-    const back = a.spec.len * (1.1 + 0.5 * a.mind.p.boldness), side = (a.spec.id % 2 ? 1 : -1) * a.spec.len * 0.35;
+    const back = a.spec.len * (1.1 + 0.5 * a.mind.p.boldness) * (1 - 0.25 * stressNow()), // (LO1 for BV1, ?stress: up to 25 % closer behind the leader; stressNow() = 0 with the flag off)
+      side = (a.spec.id % 2 ? 1 : -1) * a.spec.len * 0.35;
     const cy = Math.cos(t.yaw * D2R), sy = -Math.sin(t.yaw * D2R); // heading (x, z)
     const x = t.x - cy * back - sy * side, z = t.z - sy * back + cy * side, fl = floor(x, z);
     G.p = [x, a.sp.zone === 'bottom' ? fl : Math.max(t.y, fl + a.rad * 2, a.sp.mind.depth ? env.waterTop * a.sp.mind.depth.pref[0] * a.sp.mind.depth.pull : 0), z];
