@@ -6,6 +6,7 @@
 // Reversible on purpose: flag `?mouth=off` (or __mouthSet(false)) turns the whole layer off; closed mouth (all channels 0) takes no branch, so the fish is bit-identical to before.
 import * as THREE from 'three';
 import { BREATHE, breathChannels } from './breathDrive'; // AX1: opt-in idle breathing (default off)
+import { finDraw } from './finArt'; // AX1: pectoral braking flare (default off)
 
 export const MOUTH = { on: true };
 if (typeof location !== 'undefined') MOUTH.on = new URLSearchParams(location.search).get('mouth') !== 'off';
@@ -77,6 +78,7 @@ export const MOUTH_FRAG_TINT = DBG === -1 ? '' : `${MDBG ? 'if (uMoY.w > 0.0) { 
 /** Sets the six uniforms for this fish just before it draws (swim.ts hookCalm): the channels from userData, the packed anatomy (Float32Array(20): A, J, R, H, Y) or all zero. */
 const Z = new THREE.Vector4(), BR = [0, 0, 0];
 export function mouthDraw(ud: Record<string, unknown>) {
+  finDraw(ud);
   const a = ud.moA as Float32Array | undefined, K = MOUTH_U.uMoK.value;
   if (!a || !MOUTH.on) { K.copy(Z); MOUTH_U.uMoB.value = 0; MOUTH_U.uMoM.value = 1; return; }
   MOUTH_U.uMoB.value = (ud.branchio as number | undefined) ?? 0;

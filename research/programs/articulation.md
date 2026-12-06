@@ -49,6 +49,8 @@ Files in `requests/` (ChatGPT answers come back as issues; integrate into `resea
 | `requests/RR-AX-2.md` | jaw protrusion and gape by feeding mode | open |
 | `requests/RR-AX-3.md` | pectoral and median fin use when hovering, turning, braking | open |
 | `requests/RR-AX-4.md` | fin erection and folding in displays and at rest | open |
+| `requests/RR-AX-5.md` | gill cover and opening anatomy by family, visible breathing motion | open (run 3) |
+| `requests/RR-AX-6.md` | lips, barbels and sucker mouths in motion | open (run 3) |
 
 ## Run 2 (AX1, 2026-12-06)
 - M3 code landed on main (8e7f0ed52). R328 decision D7 with Nathan (strips). Strips for betta and neon (gills-only fish) added: `research/screens/AX1/ax1-breathe-{betta,neon}-*-off-on.png`. The betta and neon cover motion is a thin slit and an edge line; invisible below close-up zoom (feeds D-AX2).
@@ -56,6 +58,16 @@ Files in `requests/` (ChatGPT answers come back as issues; integrate into `resea
   - NOT checked in render: bronzecory (the review scene's head-position probe returned null for the crawler; data entered from the grid only). Not checked against separate real photos of the open operculum (none recorded; RR-AX-1 covers amplitude).
   - Remaining families (each needs a grid read and a strip): tetra deep-bodied, livebearer, loach, gourami, killifish, puffer, marine perches and tangs; the 143 anatomy files stay un-regenerated.
 - **Fin photo pairs (objective 4):** `research/bio/fin-erect-folded-pairs.md` closes the five open pairs; research only, defaults untouched.
+
+## Run 3 (AX1, 2026-12-06)
+- **Bronzecory render fixed in the strip script:** the review scene's head probe was fine; crawlers ignore store y and the head sat below the 512x416 canvas. Use `MG5_X=500 AX1_NOCENTER=1 AX1_ZOOM=3 AX1_W=200 AX1_H=140 AX1_DY=-55`. Strip `ax1-breathe-bronzecory-*`: a thin dark slit appears at the cover seam (low zoom, small).
+- **Gill landmark passes, all remaining families (flag-gated, mouth off):** guppy (livebearer, faint seam, low confidence), clown loach, dwarf gourami, clown killifish, blue tang, pea puffer (small slit ahead of the pectoral base, not a flap), black skirt (deep-bodied characin). 13 species now have gill anatomy. Strips `research/screens/AX1/ax1-breathe-<sp>-*-off-on.png` (all seen except the front views). The blue tang slit reads stronger and more angular than its faint painted seam: the cover-lift amplitude is a global estimate (RR-AX-5 asks per family).
+- Flag off = main: `gate: 'breathe'` entries are skipped in `build.ts` unless `BREATHE.on` (registration happens at fish build, so toggling the flag needs a tank rebuild); `test/breathDrive.test.ts` asserts every new entry is gated and mouth-off, and the three approved entries are not gated.
+- **Pectoral braking flare (objective 4 mechanism), `?finart=1` / `__finSet(true)`, default OFF:** `src/render/finArt.ts` (new), a uniform `uPecBrk` read in `FLEX_VERT` (fish3d.ts: rest offset mix toward 0.55 and the beat damped by 0.8 x brake), driven by a fast fall in `userData.calm` or an explicit `userData.pecBrake`; decays with 0.5 s time constant. ALL numbers (gain 0.6, hold 0.5 s, flare 0.55, damping 0.8) are estimated placeholders until RR-AX-3. Hover sculling is the existing FLEX_VERT beat, untouched. Not built: turning (inner/outer fin roles), reversing; they need yaw rate and speed from LO1/BV1.
+  - Parity: `test/finArt.test.ts` (flag off: uniform 0, no userData written; shader terms inert at 0).
+  - Strip: `research/screens/AX1/ax1-finbrake-oscar-front-off-on.png` (front view, force 0 to 1 in six steps; the near pectoral swings out as a translucent fan; off row constant).
+  - Cost vs the AX1 reserve (0.4 / 0.5 / 1.2 ms CPU p50 in performance.md): finDraw timed in the test at 0.0275 ms per frame for 100 fish (one call each, flag on); it is called once per swim mesh, so a fish with several meshes multiplies that (about 0.1 ms for 100 fish, estimated). Breathing `breathChannels` about 0.1-0.2 microseconds per call. GPU: two vertex operations per pectoral vertex, no new draw calls or triangles, NOT measured (PX1's).
+- **New requests:** RR-AX-5 (gill cover and opening anatomy by family, with visible motion), RR-AX-6 (lips, barbels and sucker mouths in motion). Open requests: RR-AX-1 to RR-AX-6.
 
 ## M3 (AX1 run 1): idle breathing behind a flag
 - Code: `src/render/breathDrive.ts` (new), a 3-line hook in `mouthDraw` (`src/render/mouth.ts`), `userData.moTl` set at registration in `build.ts`. Pump mixed with MAX() under any real pose input; protrusion untouched; gills-only fish never gape.
