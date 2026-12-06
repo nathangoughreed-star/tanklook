@@ -930,10 +930,11 @@
     },
     "R311": {
       "next": "claude",
-      "action": "RF1 relabel sourced-flag/estimated-cutoff predation lines; with R310",
-      "state": "executing",
+      "action": "RF1 queues the predation relabel with R310 after R309 lands",
+      "state": "dependency",
       "stage": "implementing",
-      "verified": "2026-12-05T20:52:07Z"
+      "verified": "2026-12-06T01:07:38Z",
+      "blocker": "R309 landing"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
