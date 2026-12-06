@@ -43,7 +43,7 @@ let t = 0; const times = [6, 20, 40, 70];
 for (const T of times) {
   await ev(`(() => { const S = window.__gb.viewer.roam.sim; for (let k = 0; k < ${Math.round((T - t) / 0.05)}; k++) S.step(0.05); return true; })()`); t = T;
   await ev('window.__gb.viewer.draw(); window.__gb.viewer.draw(); true'); await sleep(300); // draw() applies the stepped poses (the page only redraws on demand)
-  console.log('t', T, await ev(`(() => { const S = window.__gb.viewer.roam.sim, i = ${ids[0][0]}, p = S.pose(i), m = window.__gb.viewer.vps[0].meshById.get(i); return JSON.stringify([+p.x.toFixed(1), +p.z.toFixed(1), +m.position.x.toFixed(1), +m.position.z.toFixed(1), window.__gb.viewer.roam.key.length]); })()`));
+  console.log('t', T, 'species heights above the lowest (mm)', await ev(`(() => { const S = window.__gb.viewer.roam.sim; return JSON.stringify(${JSON.stringify(ids.map(x => x[0]))}.map(i => { const p = S.pose(i); return [i, Math.round(p.y), S.behavior ? S.behavior(i) : '']; })); })()`));
   const rc = await ev(`(() => { const b = window.__gb.viewer.renderer.domElement.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; })()`); // the lower 55 % of the tank view (sand, where the corys live)
   const q = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80, clip: { x: rc[0], y: rc[1] + rc[3] * 0.45, width: rc[2], height: rc[3] * 0.55, scale: 1.5 } }); writeFileSync(`${OUT}/${SP}-${LABEL}-${T}s.jpg`, Buffer.from(q.result.data, 'base64'));
 }
