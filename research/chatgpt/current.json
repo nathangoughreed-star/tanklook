@@ -922,10 +922,11 @@
     },
     "R310": {
       "next": "claude",
-      "action": "RF1 fixing 10 contradicted temper values; queues after RF1 entry 1 + RM1 land",
-      "state": "executing",
+      "action": "RF1 queues the 10 temper fixes after R309 lands (shared ruleStatus.json)",
+      "state": "dependency",
       "stage": "implementing",
-      "verified": "2026-12-05T20:50:56Z"
+      "verified": "2026-12-06T01:06:29Z",
+      "blocker": "R309 landing (TW1 entry 9cb934f74)"
     },
     "R311": {
       "next": "claude",
