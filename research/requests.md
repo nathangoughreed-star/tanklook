@@ -172,6 +172,12 @@ Answered 11-13: decisions 2, 3, 5 (mock up Print), 6-14, most of 4; R8 fix; R10 
 | R316 | 12-06 | B-24 checklist state survives App re-renders + B-27 small first-minute items, then B-26 narrowed nearEmpty (R302 backlog, under R312) | FM1 | - | - | - | lane started 12-06 |
 | R317 | 12-06 | B-23 stage 1 only: "too bright" no longer replaces shade plants in the finish (advisory instead); no borderline light state, no PAR gate (R302 backlog, under R312) | PE1 | - | - | - | assigned 12-06 after R314 |
 | R318 | 12-06 | B-20 migration: one sourced plant trait table with corrected temperature/chemistry cautions; per-consumer migration with expected-output comparisons before any old table retires; live verdict changes behind a flag pending Nathan (R302 backlog, under R312) | PE1 | - | - | - | assigned 12-06 after R317 |
+| R319 | 12-06 | B-17 body-mass rows (demasoni, labeo, scarletbadis, rummynose, pandacory) fixed with their space factors refit in the same change; gated by the B-10 matrix. Nathan 12-06 trip approval "B-17 body-mass rows" | PR1 | - | - | - | assigned 12-06 after R315 |
+| R320 | 12-06 | B-18 nitrogen reconciliation as a flag-off build (one feed-nitrogen waste model, plant credit scaled by size and light) plus a before/after report over the B-10 matrix and starters; default unchanged until Nathan reviews. Nathan 12-06 "B-18 nitrogen (flag-off)" | PR1 | - | - | - | assigned 12-06 after R319 |
+| R321 | 12-06 | B-19 default predation Caution by trophic level and size, behind a flag (default off) with the hand-checked list of new lines, after B-11. Nathan 12-06 "B-19 predation (flag-off)" | HN1 | - | - | - | assigned 12-06 after R313 lands |
+| R322 | 12-06 | Tier 5 L4-R4 behaviour-system go-live gate (per species, as planned in research/behavior/bh1-first-slice.md), default off; then B-34 speed-coupled tail beat (live sim) and B-35 school patch, both behind flags. Nathan 12-06 "Tier 5 behaviour gate"; B-34/35 under R312 | BHG1 | - | - | - | proposed 12-06; lane starts on Nathan's next turn |
+| R323 | 12-06 | B-25 result-card fix buttons + "Make it mine" opens the next undone step; then B-14 held-back animals shown greyed with reasons on search (R302 backlog, under R312) | FM1 | - | - | - | assigned 12-06 after R316 |
+| R324 | 12-06 | B-31 four generator correctness fixes, B-30 fx harness hygiene, then B-32 offline coverage replay (measure only) (R302 backlog, under R312) | GN1 | - | - | - | proposed 12-06; lane starts on Nathan's next turn |
 
 ## Closed (seen on live)
 
