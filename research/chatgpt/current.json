@@ -954,11 +954,11 @@
     },
     "R314": {
       "next": "claude",
-      "action": "lane PE1 implementing (R302 backlog under R312)",
+      "action": "B-13 mapping landed (build ~1a110c); B-13 grain rule + B-12 plant-eater table queued as one entry (first two attempts failed on the sources ratchet: FINE_GRAIN_MM needed a provenance row, fixed)",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T03:05:14Z"
+      "verified": "2026-12-06T05:20:13Z"
     },
     "R315": {
       "next": "nathan",
