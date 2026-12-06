@@ -50,6 +50,13 @@ Files in `requests/` (ChatGPT answers come back as issues; integrate into `resea
 | `requests/RR-AX-3.md` | pectoral and median fin use when hovering, turning, braking | open |
 | `requests/RR-AX-4.md` | fin erection and folding in displays and at rest | open |
 
+## Run 2 (AX1, 2026-12-06)
+- M3 code landed on main (8e7f0ed52). R328 decision D7 with Nathan (strips). Strips for betta and neon (gills-only fish) added: `research/screens/AX1/ax1-breathe-{betta,neon}-*-off-on.png`. The betta and neon cover motion is a thin slit and an edge line; invisible below close-up zoom (feeds D-AX2).
+- **Gill landmark passes (objective 2, first three families):** kribensis (cichlid), danio (cyprinid), bronzecory (callichthyid catfish) added to `mouthAnatomy.ts` with `mouth: false` and `gate: 'breathe'` (registered only with `?breathe=1`, so flag off = the fish draw exactly as today, no faint closed gill edge). Landmarks read by eye on a 20 px grid over each sheet's head (scratchpad grid method: crop x 620-1024, 20 px lines); the cover edge was read off the painted seam in the sheet, which was itself drawn from photos (fish-model-sheet method), then checked in the render: kribensis and danio strips show the dark slit following the painted seam. Strips: `ax1-breathe-kribensis-*`, `ax1-breathe-danio-*`.
+  - NOT checked in render: bronzecory (the review scene's head-position probe returned null for the crawler; data entered from the grid only). Not checked against separate real photos of the open operculum (none recorded; RR-AX-1 covers amplitude).
+  - Remaining families (each needs a grid read and a strip): tetra deep-bodied, livebearer, loach, gourami, killifish, puffer, marine perches and tangs; the 143 anatomy files stay un-regenerated.
+- **Fin photo pairs (objective 4):** `research/bio/fin-erect-folded-pairs.md` closes the five open pairs; research only, defaults untouched.
+
 ## M3 (AX1 run 1): idle breathing behind a flag
 - Code: `src/render/breathDrive.ts` (new), a 3-line hook in `mouthDraw` (`src/render/mouth.ts`), `userData.moTl` set at registration in `build.ts`. Pump mixed with MAX() under any real pose input; protrusion untouched; gills-only fish never gape.
 - Estimated parameters (to be replaced by RR-AX-1): rate 1.9 Hz x (60 mm / L)^0.25 clamped 0.7-2.0 (oscar 300 mm: about 1.27 Hz = 76 per minute), Q10 2 about 25 C, amplitudes gape 0.14, oper 0.3, throat 0.25 (the MG3 review mix Nathan saw), cover opens about a quarter cycle after the mouth, resting fish 1.25x amplitude and 0.9x rate.
