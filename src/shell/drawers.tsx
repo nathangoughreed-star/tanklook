@@ -144,7 +144,29 @@ function Planting({ v, onBuy, onShow }: { v: NonNullable<CostView['planting']>; 
   );
 }
 
-function Cost({ v, bundle, onBuy, onShow }: { v: CostView | null; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void; onShow?: (on: boolean) => void }) {
+/** PR1 (R315, B-16): every priced line takes the keeper's own figure (the whole line, dollars); the total uses it and says "your figure"; blank or "Use guess" puts our estimate back. */
+function Prices({ v, onPrice }: { v: CostView['prices']; onPrice?: (key: string, usd: number | undefined) => void }) {
+  if (!v.length || !onPrice) return null;
+  const n = v.filter(p => p.yours).length;
+  return (
+    <details class="ownprices" data-ownprices>
+      <summary>{n ? `Your own prices (${n} set)` : 'Your own prices'}</summary>
+      <div class="hint">Our guess for each line is the grey number. Type what you really pay for the whole line, in dollars; the total uses it and marks the line "your figure". Blank puts our guess back.</div>
+      {v.map(p => (
+        <label class={'priceown' + (p.yours ? ' yours' : '')} style="display:flex;gap:6px;align-items:center;margin:2px 0" data-priceown={p.key}>
+          <span style="flex:1">{p.label}{p.yours ? <b> (your figure)</b> : null}</span>
+          <span>$</span>
+          <input type="number" min="0" max="1000000" step="1" value={p.yours ? String(p.usd) : ''} placeholder={String(p.guess)} data-price-input={p.key} aria-label={`Your price for ${p.label}`} style="width:72px;color:#14181f;background:#fff"
+            onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+            onChange={e => { const t = (e.target as HTMLInputElement).value.trim().replace(/^\$/, '').replace(/,/g, ''), x = Number(t); onPrice(p.key, t === '' || !Number.isFinite(x) || x < 0 ? undefined : Math.round(Math.min(x, 1e6) * 100) / 100); }} />
+          {p.yours ? <button type="button" class="btn sm ghost" data-price-reset={p.key} title={`Put our guess ($${p.guess}) back`} onClick={() => onPrice(p.key, undefined)}>Use guess ${p.guess}</button> : null}
+        </label>
+      ))}
+    </details>
+  );
+}
+
+function Cost({ v, bundle, onBuy, onPrice, onShow }: { v: CostView | null; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void; onPrice?: (key: string, usd: number | undefined) => void; onShow?: (on: boolean) => void }) {
   const [sel, setSel] = useState<Fig>('setup');
   const [ask, setAsk] = useState<ApplyPlan | null>(null);
   if (!v) return <div class="hint">No price yet: choose a tank first.</div>;
@@ -173,6 +195,7 @@ function Cost({ v, bundle, onBuy, onShow }: { v: CostView | null; bundle?: Bundl
         </div>
       ) : null}
       {v.planting ? <Planting v={v.planting} onBuy={onBuy} onShow={onShow} /> : null}
+      <Prices v={v.prices} onPrice={onPrice} />
       {ask && bundle ? <ApplyConfirm plan={ask} onNo={() => setAsk(null)} onYes={() => { bundle.apply(ask); setAsk(null); }} /> : null}
       {v.gearSales ? <div class="hint">{v.gearSales.n === 1 ? '1 gear sale fits' : `${v.gearSales.n} gear sales fit`} this tank{v.gearSales.first ? `, such as ${v.gearSales.first.title} (${v.gearSales.first.off}% off)` : ''}: see On sale now in Equipment.</div> : null}
       {v.notChosen ? <div class="hint warn" data-notchosen>{v.notChosen}. The price above leaves {v.notChosen.includes(' and ') ? 'them' : 'it'} out.</div> : null}
@@ -250,13 +273,13 @@ export function DrawerBody({ id, model }: { id: CheckId; model: ChecksModel }) {
   return id === 'habitat' ? <Habitat v={model.habitat} /> : id === 'cost' ? <Cost v={model.cost} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} />;
 }
 
-export function Drawer({ id, model, onClose, onFix, bundle, onBuy, onShowPlanting }: { id: CheckId; model: ChecksModel; onClose: () => void; onFix?: (p: FixPlan) => void; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void; onShowPlanting?: (on: boolean) => void }) {
+export function Drawer({ id, model, onClose, onFix, bundle, onBuy, onPrice, onShowPlanting }: { id: CheckId; model: ChecksModel; onClose: () => void; onFix?: (p: FixPlan) => void; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void; onPrice?: (key: string, usd: number | undefined) => void; onShowPlanting?: (on: boolean) => void }) {
   const title = CHECKS.find(c => c.id === id)!.title;
   return (
     <aside class="drawer" aria-label={title}>
       <div class="sec-head"><h2>{title}</h2><button type="button" class="btn icon ghost" title="Close (Esc)" aria-label="Close" onClick={onClose}><Icon name="x" /></button></div>
       <div class="sec-body">
-        {id === 'habitat' ? <Habitat v={model.habitat} aq onFix={onFix} /> : id === 'cost' ? <Cost v={model.cost} bundle={bundle} onBuy={onBuy} onShow={onShowPlanting} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} onFix={onFix} />}
+        {id === 'habitat' ? <Habitat v={model.habitat} aq onFix={onFix} /> : id === 'cost' ? <Cost v={model.cost} bundle={bundle} onBuy={onBuy} onPrice={onPrice} onShow={onShowPlanting} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} onFix={onFix} />}
         <div class="hint dro">{id === 'notes' ? (model.notes.fixes.length && onFix ? 'Each button makes one change and is one undo step. A note with no button has no exact fix: change it in its own section.' : 'These notes have no exact one-click fix: change each in its own section.') : 'Read-only for now: each setting is changed in its own section.'}</div>
         {id === 'habitat' ? <div class="hint dro"><a href="./how-we-calculate.html" target="_blank" rel="noopener" data-method>How we calculate</a>: the rules, the numbers and how sure we are of each.</div> : null}
       </div>

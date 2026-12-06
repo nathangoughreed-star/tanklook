@@ -71,6 +71,8 @@ export const skillMul = (P: UserProfile, d: Domain) => FACTORS.fundamentalsShare
 
 const RISK_REPEAT = 0.5;
 const ageWiden = (asOf: string, now: number) => Math.min(FACTORS.priceAgeMax, 1 + FACTORS.priceAgePerMonth * Math.max(0, (now - Date.parse(asOf)) / (30.44 * 864e5)));
+/** The expected set-up dollars of a demand row: its mean times the price level, except the user's own figure, which is exact (lane PR1). */
+export const setupOf = (c: Contribution, pl = mean3(FACTORS.priceLevel)) => c.setup ? mean3(c.setup) * (c.yours ? 1 : pl) : 0;
 const pick = (r: Range3): Range3 => ({ lo: r.lo, mode: r.mode, hi: r.hi });
 /** A plant's care need met at a comfortable light, so only the CO2 / dosing mismatch can make it struggle. */
 const comfortPar = (n: PlantNeed) => { const [lo, hi] = parRange(n); return Math.min(hi, lo * 1.2 + 5); };
@@ -122,8 +124,7 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
   // a bare tank of this size on sale right now (read from a retailer page) is what buying the parts would cost
   const tSale = tank === undefined && wet ? tankSaleFor(gal, S.tank.shape ?? 'rect', opts.now ?? Date.now(), undefined, undefined, S.tank) : undefined;
   if (tSale && tSale.usd < tankTypical.mode) add('tank', `Tank (${Math.round(gal)} gal; on sale at ${tSale.retailer} $${Math.round(tSale.usd)}, was $${Math.round(tSale.regularUsd)}${tSale.saleEnds ? ', ends ' + tSale.saleEnds : ''})`, 'tank', { setup: price({ lo: tSale.usd * 0.97, mode: tSale.usd, hi: Math.min(tankTypical.mode, tSale.usd * 1.15) }) });
-  else if (own !== undefined) add('tank', `Tank (${Math.round(gal)} gal; your figure)`, 'tank', { setup: r3(own)! }); // P9: the user's own price, exact (not widened by price age)
-  else if (own !== undefined) add('tank', `Tank (${Math.round(gal)} gal; your figure)`, 'tank', { setup: r3(own)! }); // exact, not widened by price age
+  else if (own !== undefined) add('tank', `Tank (${Math.round(gal)} gal; your figure)`, 'tank', { setup: r3(own)!, yours: true }); // P9: the user's own price, exact (not widened by price age, not scaled by the price level)
   else add('tank', `Tank (${Math.round(gal)} gal)`, 'tank', { setup: price(tankTypical) });
   const stand = interp('gear:stand-', [20, 55], gal);
   // only a stand the owner added counts (Nathan 2026-10-26: an undecided stand is not in the price)
@@ -299,7 +300,13 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
   }
   const items = fold(rows), sum = (f: (c: Contribution) => number) => items.reduce((s, c) => s + f(c), 0);
   const pl = mean3(pick(FACTORS.priceLevel));
-  for (const c of items) if (c.livestock && c.domain && c.setup) c.lossMo = mean3(c.setup) * pl * mean3(pick((FACTORS.annualLoss as Record<Domain, Range3[]>)[c.domain][P.skill[c.domain]])) / 12;
+  // lane PR1 (R315, B-16): the user's own price for a whole line (S.priceOverrides) replaces the sourced guess: exact dollars, marked "your figure"; a line with no set-up price (owned, in a kit) has nothing to override
+  for (const c of items) {
+    const o = S.priceOverrides?.[c.key];
+    if (c.setup && !c.yours && o !== undefined) { c.guessUsd = mean3(c.setup) * pl; c.setup = r3(o)!; c.yours = true; if (!/your figure/.test(c.label)) c.label += ' (your figure)'; }
+    else if (c.setup && c.yours && c.guessUsd === undefined) c.guessUsd = mean3(c.setup) * pl;
+  }
+  for (const c of items) if (c.livestock && c.domain && c.setup) c.lossMo = setupOf(c, pl) * mean3(pick((FACTORS.annualLoss as Record<Domain, Range3[]>)[c.domain][P.skill[c.domain]])) / 12;
   const kwh = kwhRate(P), riskRaw = sum(c => c.risk);
   // lane PP1 (R232): the same plants priced as bought at planting (the grown-in design stays the total)
   let atPlanting: Demand['atPlanting'];
@@ -318,7 +325,7 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
   return {
     items, domain, gallons: gal, warnings, ...(atPlanting ? { atPlanting } : {}),
     totals: {
-      setupUsd: sum(c => (c.setup ? mean3(c.setup) : 0)) * mean3(pick(FACTORS.priceLevel)),
+      setupUsd: sum(c => setupOf(c, pl)),
       upkeepUsdMo: sum(c => (c.upkeep ? mean3(c.upkeep) : 0) + (c.kwhMo ?? 0) * kwh + (c.lossMo ?? 0)),
       minPerWeek: sum(c => (c.minutes ? mean3(c.minutes) : 0)),
       riskRaw, risk: riskScore(riskRaw),

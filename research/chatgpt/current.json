@@ -985,6 +985,80 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T03:09:28Z"
+    },
+    "R317": {
+      "next": "claude",
+      "action": "PE1: B-23 stage 1 (shade plants stay, advisory instead of replacement)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T05:41:23Z"
+    },
+    "R318": {
+      "next": "nathan",
+      "action": "PE1: B-20 migration after R317, comparisons before retiring old tables",
+      "state": "nathan-decision",
+      "stage": "implementing",
+      "blocker": "R317 first",
+      "verified": "2026-12-06T07:29:47Z",
+      "question": "Read the plant trait table before/after (research/plants/b20-before-after.md) and decide: (1) carpet item Monte Carlo (sourced) or HC Cuba (today's values)? (2) may the table's PAR numbers ship as labelled estimates? (3) switch live plant verdicts to the table by default?",
+      "recommendation": "Keep ?traits default OFF until answered; 39 of 216 live verdicts change (root tabs no longer hide crypt/sword/vallisneria at low-tech, algae a note not a hide, redroot floaters need liquid ferts, stems fit at 25 PAR); then migrate consumers one at a time."
+    },
+    "R319": {
+      "next": "claude",
+      "action": "B-17 queued (ready/pr1-price-override-56896f-01017f697): 4 body-mass rows + space factors refit, matrix diff = all-mbuna floor 45->55, filter 27->44; writeup research/chatgpt/PR1-B17-bodymass-writeup-2026-12-06.md",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T06:54:35Z"
+    },
+    "R320": {
+      "next": "claude",
+      "action": "PR1: B-18 flag-off build + before/after report after B-17",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R319 first",
+      "verified": "2026-12-06T06:48:58Z"
+    },
+    "R321": {
+      "next": "claude",
+      "action": "HN1: B-19 flag-off after B-11 lands",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R313 lands first",
+      "verified": "2026-12-06T06:50:21Z"
+    },
+    "R322": {
+      "next": "claude",
+      "action": "BHG1 lane: start on Nathan's next turn (app refuses starts on relay turns)",
+      "state": "capacity",
+      "stage": "implementing",
+      "blocker": "lane start needs a Nathan-triggered turn",
+      "verified": "2026-12-06T06:52:01Z"
+    },
+    "R323": {
+      "next": "claude",
+      "action": "B-25 (ready/...8c7046829) and B-14 (ready/...bcf11279e) queued with screenshots; B-24/27/26 entry ready/...0d771365e on the train; live check next",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": "R316 lands first",
+      "verified": "2026-12-06T07:06:50Z"
+    },
+    "R324": {
+      "next": "claude",
+      "action": "FM1: B-31, B-30, B-32 (reassigned from planned GN1 lane)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T07:07:56Z"
+    },
+    "R325": {
+      "next": "claude",
+      "action": "PO1: B-33 cadence benchmark (measure only; decides Tier 5 L6-R1 one clock)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T07:09:16Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
