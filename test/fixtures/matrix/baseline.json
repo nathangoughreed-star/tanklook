@@ -90,10 +90,10 @@
     "substrateRead": "onyx -> gravel",
     "fit": {
      "anubias": "thrives",
-     "carpet": "struggles (needs liquid ferts; needs sand, fine gravel or soil to root in)",
+     "carpet": "struggles (needs sand, fine gravel or soil to root in)",
      "fern": "thrives",
-     "stem": "plainer (stays sparse and leggy without CO2)",
-     "stemred": "struggles (needs injected CO2; needs liquid ferts)"
+     "stem": "thrives",
+     "stemred": "struggles (needs liquid ferts)"
     },
     "notes": []
    }
@@ -146,8 +146,8 @@
    "plants": {
     "substrateRead": "white -> gravel",
     "fit": {
-     "carpet": "struggles (needs liquid ferts; needs sand, fine gravel or soil to root in)",
-     "grass": "struggles (needs root tabs in plain gravel or sand)"
+     "carpet": "struggles (needs sand, fine gravel or soil to root in)",
+     "grass": "thrives"
     },
     "notes": [
      "The grass needs about 2 in of substrate to root where it stands (it has 1.3 in). Deepen the bed there, or move it to the deeper back."
@@ -254,8 +254,8 @@
     "fit": {
      "anubias": "thrives",
      "fern": "thrives",
-     "grass": "struggles (needs root tabs in plain gravel or sand)",
-     "sword": "struggles (needs root tabs in plain gravel or sand)"
+     "grass": "thrives",
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
     },
     "notes": [
      "The sword needs about 2 in of substrate to root where it stands (it has 1.3 in). Deepen the bed there, or move it to the deeper back.",
@@ -288,7 +288,7 @@
     "substrateRead": "custom -> sand",
     "fit": {
      "anubias": "thrives",
-     "carpet": "struggles (needs liquid ferts)",
+     "carpet": "plainer (stays sparse and leggy without CO2)",
      "fern": "thrives"
     },
     "notes": []
@@ -441,7 +441,7 @@
     "substrateRead": "tsand -> sand",
     "fit": {
      "bromeliad": "thrives",
-     "hairgrass": "struggles (needs root tabs in plain gravel or sand)"
+     "hairgrass": "thrives"
     },
     "notes": []
    }
@@ -524,12 +524,12 @@
     "substrateRead": "custom -> sand",
     "fit": {
      "anubias": "thrives",
-     "crypt": "struggles (needs root tabs in plain gravel or sand)",
+     "crypt": "thrives",
      "fern": "thrives",
      "frogbit": "thrives",
-     "ozelot": "struggles (needs root tabs in plain gravel or sand)",
+     "ozelot": "plainer (grows slower and plainer without root tabs or aqua soil)",
      "redroot": "struggles (needs liquid ferts)",
-     "sword": "struggles (needs root tabs in plain gravel or sand)"
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
     },
     "notes": [
      "The crypt needs about 2 in of substrate to root where it stands (it has 1.5 in). Deepen the bed there, or move it to the deeper back.",
@@ -644,7 +644,8 @@
     ],
     "finishLush": [
      "plant:grass x1",
-     "plant:hornwort x10",
+     "plant:ludwigia x6",
+     "plant:stem x4",
      "plant:sword x1",
      "stone:lava x5"
     ]
@@ -684,10 +685,11 @@
      "1 of 2 of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticstem x14",
-     "artificial:plasticsword x2",
      "plant:carpet x1",
+     "plant:grass x2",
+     "plant:stem x12",
      "plant:stemred x5",
+     "plant:sword x2",
      "stone:lava x7"
     ]
    },
@@ -734,9 +736,10 @@
     ],
     "finishLush": [
      "plant:buce x1",
+     "plant:carpet x5",
      "plant:crypt x2",
      "plant:grass x3",
-     "plant:sagittaria x6",
+     "plant:sagittaria x1",
      "stone:river x5"
     ]
    },
@@ -845,13 +848,11 @@
      "1 of 2 of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticstem x5",
-     "artificial:plasticsword x3",
      "plant:anubias x3",
      "plant:fern x5",
-     "plant:grass x16",
+     "plant:grass x21",
      "plant:stem x3",
-     "plant:sword x2",
+     "plant:sword x5",
      "stone:river x8"
     ]
    },
@@ -1193,14 +1194,13 @@
      "1 of 2 of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticstem x6",
-     "artificial:plasticsword x1",
      "plant:anubias x2",
      "plant:carpet x3",
      "plant:fern x2",
+     "plant:grass x6",
      "plant:stem x38",
      "plant:stemred x17",
-     "plant:sword x4",
+     "plant:sword x5",
      "stone:lava x16"
     ]
    },
@@ -1402,7 +1402,7 @@
      "water ok 51%",
      "floor ok 15%",
      "min ok Meets recommended",
-     "filter ok 42%"
+     "filter ok 41%"
     ],
     "cats": {
      "Tank minimums: Compatible": [],
@@ -1416,15 +1416,15 @@
     "warnings": [],
     "support": [],
     "tankMinimum": "ok Meets recommended",
-    "filterLoad": "ok 42%"
+    "filterLoad": "ok 41%"
    },
    "pairs": {},
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "crypt": "struggles (needs root tabs in plain gravel or sand)",
-     "grass": "struggles (needs root tabs in plain gravel or sand)",
-     "sword": "struggles (needs root tabs in plain gravel or sand)"
+     "crypt": "thrives",
+     "grass": "thrives",
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
     },
     "notes": []
    }
@@ -1479,9 +1479,9 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "crypt": "struggles (needs root tabs in plain gravel or sand)",
-     "stem": "plainer (stays sparse and leggy without CO2)",
-     "sword": "struggles (needs root tabs in plain gravel or sand)"
+     "crypt": "thrives",
+     "stem": "thrives",
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
     },
     "notes": []
    }
@@ -1534,8 +1534,8 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "grass": "struggles (needs root tabs in plain gravel or sand)",
-     "sword": "struggles (needs root tabs in plain gravel or sand)"
+     "grass": "thrives",
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
     },
     "notes": []
    }
@@ -1646,15 +1646,16 @@
      "All of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticstem x14",
-     "artificial:plasticsword x2",
      "plant:carpet x1",
+     "plant:grass x2",
+     "plant:stem x12",
      "plant:stemred x5",
+     "plant:sword x2",
      "stone:lava x7"
     ]
    },
    "verdict": {
-    "pill": "Caution",
+    "pill": "Compatible",
     "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
     "bars": [
      "water ok 35%",
@@ -1665,9 +1666,7 @@
     "cats": {
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
-     "Environment: Caution": [
-      "2 Carpet patch: needs CO2"
-     ],
+     "Environment: Compatible": [],
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
     },
@@ -1697,15 +1696,16 @@
      "All of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticstem x14",
-     "artificial:plasticsword x2",
      "plant:carpet x1",
+     "plant:grass x2",
+     "plant:stem x12",
      "plant:stemred x5",
+     "plant:sword x2",
      "stone:lava x7"
     ]
    },
    "verdict": {
-    "pill": "Caution",
+    "pill": "Compatible",
     "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
     "bars": [
      "water ok 35%",
@@ -1716,9 +1716,7 @@
     "cats": {
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
-     "Environment: Caution": [
-      "2 Carpet patch: needs CO2"
-     ],
+     "Environment: Compatible": [],
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
     },
@@ -1800,10 +1798,9 @@
      "1 of 2 of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:silkstem x20",
      "plant:anubias x4",
      "plant:carpet x19",
-     "plant:grass x8",
+     "plant:grass x28",
      "stone:river x8",
      "wood:branch x3"
     ]
@@ -1821,7 +1818,6 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Caution": [
-      "Carpet patch: needs CO2",
       "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
      ],
      "Behavior: Compatible": [
@@ -1842,14 +1838,14 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "anacharis": "harmed (water over 78 °F stresses it)",
-     "carpet": "struggles (needs liquid ferts; needs sand, fine gravel or soil to root in)",
-     "crypt": "struggles (needs root tabs in plain gravel or sand)",
+     "anacharis": "thrives",
+     "carpet": "struggles (needs sand, fine gravel or soil to root in)",
+     "crypt": "thrives",
      "fern": "thrives",
-     "grass": "struggles (needs root tabs in plain gravel or sand)",
-     "hornwort": "harmed (water over 82 °F stresses it)",
-     "stem": "plainer (stays sparse and leggy without CO2)",
-     "sword": "struggles (needs root tabs in plain gravel or sand)"
+     "grass": "thrives",
+     "hornwort": "thrives",
+     "stem": "thrives",
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
     },
     "notes": []
    }
@@ -1865,10 +1861,11 @@
      "All of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticstem x14",
-     "artificial:plasticsword x2",
      "plant:carpet x1",
+     "plant:grass x2",
+     "plant:stem x12",
      "plant:stemred x5",
+     "plant:sword x2",
      "stone:lava x7"
     ]
    },
@@ -1964,13 +1961,11 @@
      "1 of 2 of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:silkstem x15",
-     "artificial:silksword x1",
      "plant:carpet x3",
-     "plant:grass x1",
-     "plant:stem x5",
+     "plant:grass x4",
+     "plant:stem x17",
      "plant:stemred x10",
-     "plant:sword x1",
+     "plant:sword x2",
      "stone:lava x11"
     ]
    },
@@ -2021,9 +2016,9 @@
     ],
     "finishLush": [
      "plant:anubias x3",
+     "plant:carpet x6",
      "plant:fern x1",
      "plant:grass x11",
-     "plant:hairgrass x6",
      "stone:river x4",
      "wood:branch x3"
     ]
@@ -2062,9 +2057,9 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "crypt": "struggles (needs root tabs in plain gravel or sand)",
-     "stem": "plainer (stays sparse and leggy without CO2)",
-     "sword": "struggles (needs root tabs in plain gravel or sand)"
+     "crypt": "thrives",
+     "stem": "thrives",
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
     },
     "notes": []
    }
@@ -2090,7 +2085,7 @@
      "water ok 34%",
      "floor ok 5%",
      "min near Meets minimum",
-     "filter ok 26%"
+     "filter ok 25%"
     ],
     "cats": {
      "Tank minimums: Compatible": [],
@@ -2109,7 +2104,7 @@
     ],
     "support": [],
     "tankMinimum": "near Meets minimum",
-    "filterLoad": "ok 26%"
+    "filterLoad": "ok 25%"
    },
    "pairs": {
     "mystery > molly": "prey: none; add molly to mystery: nothing",
@@ -2118,9 +2113,9 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "crypt": "struggles (needs root tabs in plain gravel or sand)",
-     "stem": "plainer (stays sparse and leggy without CO2)",
-     "sword": "struggles (needs root tabs in plain gravel or sand)"
+     "crypt": "thrives",
+     "stem": "thrives",
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
     },
     "notes": []
    }
@@ -2136,10 +2131,11 @@
      "All of your kinds of animal are in this style's usual stock"
     ],
     "finishLush": [
-     "artificial:plasticstem x14",
-     "artificial:plasticsword x2",
      "plant:carpet x1",
+     "plant:grass x2",
+     "plant:stem x12",
      "plant:stemred x5",
+     "plant:sword x2",
      "stone:lava x7"
     ]
    },
@@ -2168,7 +2164,7 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "hornwort": "harmed (water over 82 °F stresses it)"
+     "hornwort": "thrives"
     },
     "notes": []
    }
@@ -2212,8 +2208,8 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "crypt": "struggles (needs root tabs in plain gravel or sand)",
-     "sword": "struggles (needs root tabs in plain gravel or sand)"
+     "crypt": "thrives",
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
     },
     "notes": []
    }

@@ -11,6 +11,8 @@ import { emptyBrief, setItem } from '../src/scene/brief';
 import { demandOf } from '../src/demand/engine';
 import { defaultProfile } from '../src/demand/types';
 import type { TankSetup } from '../src/scene/types';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (2026-12-06): this file tests the OLD plant tables (the ?traits=0 off-ramp) until its consumer is retired and its expectations are converted
 
 const M20 = getTankModel('g20h')!, M60 = getTankModel('g60b')!;
 const scene = (id: string, m = M20) => recipeScene(id, 'balanced', m)!;

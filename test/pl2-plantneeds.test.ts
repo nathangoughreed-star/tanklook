@@ -7,6 +7,8 @@ import { plantNeedsView, plantRows, comparablePlant } from '../src/shell/logic/p
 import { lightOutCached } from '../src/scene/lightout';
 import { LIGHT_PRODUCTS } from '../src/data/gearCatalog';
 import { pickLightProduct } from '../src/scene/techEdit';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (2026-12-06): this file tests the OLD plant tables (the ?traits=0 off-ramp) until its consumer is retired and its expectations are converted
 
 /** A fresh tank with a catalogue bar light (the weakest that fits) and these plants. */
 const stocked = (ids: string[]) => {

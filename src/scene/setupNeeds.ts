@@ -125,12 +125,12 @@ export function applySetupNeeds(scene: TankSetup, opts: NeedOpts = {}): SetupNee
       const units = unitsOf(pick.product);
       say({
         kind: 'light', setupUsd: pick.priceUsd, monthlyUsd: 0,
-        text: `${want < 15 ? `${listOf(who)} ${who.length > 1 ? 'are' : 'is'} low-light, so a basic light does it` : `${listOf(who)} ${who.length > 1 ? 'want' : 'wants'} about ${round(want)} PAR${salt ? ' at the coral' : ' at the substrate'}`}: a ${units > 1 ? `${units} x ` : ''}${productName(pick.product)} is included (${units > 1 ? `${units} boxes to span the ${inch(S.tank.L)} in tank, about ${round(pick.par)} PAR` : pick.product.mount === 'hanging' ? `one box covers the ${inch(S.tank.L)} in tank, about ${round(pick.par)} PAR` : `${inch(S.tank.L)} in tank, about ${round(pick.par)} PAR`}), ${usd(pick.priceUsd)}.${pick.par < want ? ` It is the strongest that fits this tank and still falls short (${round(pick.par)} of ${round(want)}): ${salt ? 'a bigger or second fixture' : 'a stronger light'} or hardier ${salt ? 'corals' : 'plants'} would fit better.` : ''}`,
+        text: `${want < 15 ? `${listOf(who)} ${who.length > 1 ? 'are' : 'is'} low-light, so a basic light does it` : `${listOf(who)} ${who.length > 1 ? 'want' : 'wants'} about ${round(want)} PAR${salt ? ' at the coral' : ' at the substrate (an estimate: no page gives plant PAR)'}`}: a ${units > 1 ? `${units} x ` : ''}${productName(pick.product)} is included (${units > 1 ? `${units} boxes to span the ${inch(S.tank.L)} in tank, about ${round(pick.par)} PAR` : pick.product.mount === 'hanging' ? `one box covers the ${inch(S.tank.L)} in tank, about ${round(pick.par)} PAR` : `${inch(S.tank.L)} in tank, about ${round(pick.par)} PAR`}), ${usd(pick.priceUsd)}.${pick.par < want ? ` It is the strongest that fits this tank and still falls short (${round(pick.par)} of ${round(want)}): ${salt ? 'a bigger or second fixture' : 'a stronger light'} or hardier ${salt ? 'corals' : 'plants'} would fit better.` : ''}`,
       });
     } else if (hasLight && weak) {
       const fix = salt ? reefLight(S, want) : lightFor(S);
       const cheap = fix && fix.par >= want ? ` The cheapest fix is the ${productName(fix.product)} (${usd(fix.priceUsd)}, about ${round(fix.par)} PAR).` : '';
-      say({ kind: 'flag', setupUsd: 0, monthlyUsd: 0, text: `${owned ? 'Your light' : 'The light'} gives about ${round(cur)} PAR; ${listOf(who)} want${who.length > 1 ? '' : 's'} about ${round(want)}.${cheap}${owned ? ' It is kept as it is.' : ''}` });
+      say({ kind: 'flag', setupUsd: 0, monthlyUsd: 0, text: `${owned ? 'Your light' : 'The light'} gives about ${round(cur)} PAR; ${listOf(who)} want${who.length > 1 ? '' : 's'} about ${round(want)}${salt ? '' : ' (an estimate)'}.${cheap}${owned ? ' It is kept as it is.' : ''}` });
     }
   } else if (!owned && (!hasLight || (opts.generated && meanPar(S) < want))) {
     // a dry enclosure: a generic LED over the plants, its watts raised within the fixture's range until it reaches what they want
@@ -138,7 +138,7 @@ export function applySetupNeeds(scene: TankSetup, opts: NeedOpts = {}): SetupNee
     const r = powerRange(S.light, S.tank);
     if (r) { let w = r[2]; for (; w < r[1] && meanPar({ ...S, light: { ...S.light, watts: w } }) < want; w = Math.min(r[1], w * 1.25)); S.light.watts = Math.round(w); }
     const got = meanPar(S);
-    say({ kind: 'light', setupUsd: 0, monthlyUsd: 0, text: `${listOf(who)} want${who.length > 1 ? '' : 's'} about ${round(want)} PAR: a ${round(wattsOf(S))} W grow light is included over the plants (about ${round(got)} PAR).${got < want ? ` It is the strongest this fixture goes: ${listOf(who)} will want a stronger one.` : ''}` });
+    say({ kind: 'light', setupUsd: 0, monthlyUsd: 0, text: `${listOf(who)} want${who.length > 1 ? '' : 's'} about ${round(want)} PAR${salt ? '' : ' (an estimate)'}: a ${round(wattsOf(S))} W grow light is included over the plants (about ${round(got)} PAR).${got < want ? ` It is the strongest this fixture goes: ${listOf(who)} will want a stronger one.` : ''}` });
   }
 
   // ---- ferts and CO2 (fresh), coral dosing (salt): the feed the plants / corals call for, raised never lowered. The care rows go into the scene's tech, so the price list charges what these lines say

@@ -6,6 +6,8 @@ import { animalsOfSetup, hardTruths, planOf, planText } from '../src/scene/plan'
 import { tankFor, type AnimalCount } from '../src/scene/tankfit';
 import { LIBRARY, makeItem } from '../src/scene/items';
 import { stockingOf } from '../src/scene/stocking';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (2026-12-06): this file tests the OLD plant tables (the ?traits=0 off-ramp) until its consumer is retired and its expectations are converted
 
 const BETTA: AnimalCount[] = [{ species: 'betta', n: 1 }];
 const TETRA: AnimalCount[] = [{ species: 'neon', n: 10 }, { species: 'bronzecory', n: 6 }];

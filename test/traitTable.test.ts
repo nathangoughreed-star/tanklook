@@ -1,6 +1,6 @@
-// B-20 (R318): the unified plant trait table and its one evaluation (src/scene/traitFit.ts), behind the `?traits` switch (default off).
+// B-20 (R318): the unified plant trait table and its one evaluation (src/scene/traitFit.ts). ON by default since 2026-12-06 (Nathan D4 via C35); `?traits=0` is the off-ramp.
 //   npx vitest run test/traitTable.test.ts                       checks
-//   GEN_TRAIT_REPORT=1 npx vitest run test/traitTable.test.ts    also rewrites research/plants/b20-before-after.md and test/fixtures/plant-old-verdicts.json
+//   GEN_TRAIT_REPORT=1 npx vitest run test/traitTable.test.ts    also rewrites research/plants/b20-before-after.md, test/fixtures/plant-old-verdicts.json (the ?traits=0 off-ramp) and test/fixtures/plant-new-verdicts.json (the default)
 import { describe, expect, it, afterEach } from 'vitest';
 import { PLANT_TRAITS, SOURCES } from '../src/data/plantTraits';
 import { NEEDS, RESPONSE, isLand } from '../src/scene/lightneeds';
@@ -31,23 +31,32 @@ describe('trait table', () => {
     // fields the table corrects on the sources (research/sprint-2026-12-04/B20-plant-trait-schema.md section 6); anything else must match exactly
     const rootOK = new Set(['crypt', 'balansae', 'sword', 'ozelot', 'grass', 'sagittaria', 'lotus', 'hairgrass']); // root 'needed' refuted: helps
     const co2Fix = new Set(['stemred']); // CO2 'needed' not supported for A. reineckii
+    const carpetFix = new Set(['carpet']); // D4 (Nathan 2026-12-06): the carpet item is Monte Carlo, with its own sourced numbers (floor, thrive, algaeOver, liquid ferts), not the old HC Cuba ones
     const diffs: string[] = [];
     for (const k of IDS) {
       const r = RESPONSE[k], t = PLANT_TRAITS[k];
-      if (t.light.floor.v !== r.floor) diffs.push(`${k}.floor`);
-      if (JSON.stringify(t.light.thrive.v) !== JSON.stringify(r.thrive)) diffs.push(`${k}.thrive`);
-      if ((t.light.algaeOver.v ?? undefined) !== r.algaeOver) diffs.push(`${k}.algaeOver`);
+      if (t.light.floor.v !== r.floor && !carpetFix.has(k)) diffs.push(`${k}.floor`);
+      if (JSON.stringify(t.light.thrive.v) !== JSON.stringify(r.thrive) && !carpetFix.has(k)) diffs.push(`${k}.thrive`);
+      if ((t.light.algaeOver.v ?? undefined) !== r.algaeOver && !carpetFix.has(k)) diffs.push(`${k}.algaeOver`);
       const rn = t.root.v!.need; if (rn !== r.root && !(rootOK.has(k) && r.root === 'needed' && rn === 'helps')) diffs.push(`${k}.root`);
       const cn = t.co2.v!.need; if (cn !== r.co2 && !(co2Fix.has(k) && r.co2 === 'needed' && cn === 'helps')) diffs.push(`${k}.co2`);
-      if ((t.liquidFerts.v ?? 'none') !== r.liquid) diffs.push(`${k}.liquid`);
+      if ((t.liquidFerts.v ?? 'none') !== r.liquid && !carpetFix.has(k)) diffs.push(`${k}.liquid`);
     }
     expect(diffs).toEqual([]);
   });
 });
 
-describe('the trait switch is off by default and changes nothing while off', () => {
-  it('off by default', () => expect(traitsOn()).toBe(false));
-  it('old verdicts are exactly the recorded ones (outcomeOf, whyNot, plantFit over the grid)', () => {
+describe('the trait switch is on by default; ?traits=0 changes nothing from the old verdicts', () => {
+  it('on by default (no ?traits in a test run), off with the override', () => { expect(traitsOn()).toBe(true); setTraits(false); expect(traitsOn()).toBe(false); });
+  it('new default verdicts are exactly the recorded ones (outcomeOf, whyNot, plantFit over the grid)', () => {
+    const rec = JSON.parse(readFileSync('test/fixtures/plant-new-verdicts.json', 'utf8')) as Record<string, string>;
+    for (const k of IDS) for (const c of CARES) for (const p of PARS) {
+      const o = outcomeOf(k, p, c), w = whyNot(k, p, c), g = plantFit(k, inputs(p, c));
+      expect(`${o.state}/${o.why}/${o.short}|${w ? w.kind : '-'}|${g.state}`, `${k} ${c} ${p}`).toBe(rec[`${k}|${c}|${p}`]);
+    }
+  });
+  it('old verdicts (?traits=0) are exactly the recorded ones (outcomeOf, whyNot, plantFit over the grid)', () => {
+    setTraits(false);
     const rec = JSON.parse(readFileSync('test/fixtures/plant-old-verdicts.json', 'utf8')) as Record<string, string>;
     for (const k of IDS) for (const c of CARES) for (const p of PARS) {
       const o = outcomeOf(k, p, c), w = whyNot(k, p, c), g = plantFit(k, inputs(p, c));
@@ -62,9 +71,9 @@ describe('one evaluation (switch on)', () => {
     for (const k of IDS) for (const c of CARES) for (const p of PARS) if (fits(k, p, c) !== gateFits(plantFit(k, inputs(p, c)).state)) bad++;
     expect(bad).toBe(0);
   });
-  it('too bright never yields a struggle', () => {
+  it('too bright never yields a struggle (except marimo, whose sourced hard limit RESPONSE.harm.brightPar keeps its old rule)', () => {
     setTraits(true);
-    for (const k of IDS) for (const c of CARES) for (const p of [150, 250, 400]) { const o = outcomeOf(k, p, c); expect(o.state === 'struggle' && o.why === 'bright', `${k} ${c} ${p}`).toBe(false); }
+    for (const k of IDS) for (const c of CARES) for (const p of [150, 250, 400]) { if (k === 'marimo') continue; const o = outcomeOf(k, p, c); expect(o.state === 'struggle' && o.why === 'bright', `${k} ${c} ${p}`).toBe(false); }
   });
   it('86 F flags exactly the five sourced plants; hornwort is not flagged at 82 F; vallisneria is a caution, not harmed', () => {
     setTraits(true);
@@ -87,9 +96,10 @@ describe('one evaluation (switch on)', () => {
 describe('report (GEN_TRAIT_REPORT=1)', () => {
   it('regenerates the old-verdict record and the before/after report', () => {
     if (!(globalThis as unknown as { process?: { env: Record<string, string> } }).process?.env.GEN_TRAIT_REPORT) return;
-    const rec: Record<string, string> = {};
-    for (const k of IDS) for (const c of CARES) for (const p of PARS) { const o = outcomeOf(k, p, c), w = whyNot(k, p, c), g = plantFit(k, inputs(p, c)); rec[`${k}|${c}|${p}`] = `${o.state}/${o.why}/${o.short}|${w ? w.kind : '-'}|${g.state}`; }
-    writeFileSync('test/fixtures/plant-old-verdicts.json', JSON.stringify(rec) + '\n');
+    const rec: Record<string, string> = {}, recNew: Record<string, string> = {};
+    for (const [on, dst] of [[false, rec], [true, recNew]] as const) { setTraits(on); for (const k of IDS) for (const c of CARES) for (const p of PARS) { const o = outcomeOf(k, p, c), w = whyNot(k, p, c), g = plantFit(k, inputs(p, c)); dst[`${k}|${c}|${p}`] = `${o.state}/${o.why}/${o.short}|${w ? w.kind : '-'}|${g.state}`; } }
+    setTraits(undefined);
+    writeFileSync('test/fixtures/plant-old-verdicts.json', JSON.stringify(rec) + '\n'); writeFileSync('test/fixtures/plant-new-verdicts.json', JSON.stringify(recNew) + '\n');
     const oldO: Record<string, string> = {}, newO: Record<string, string> = {}, oldG: Record<string, string> = {}, newG: Record<string, string> = {};
     const key = (k: string, c: string, p: number) => `${k}|${c}|${p}`;
     for (const on of [false, true]) { setTraits(on); for (const k of IDS) for (const c of CARES) for (const p of PAR3) { (on ? newO : oldO)[key(k, c, p)] = outcomeOf(k, p, c).state; (on ? newG : oldG)[key(k, c, p)] = plantFit(k, inputs(p, c)).state; } }
@@ -104,7 +114,7 @@ describe('report (GEN_TRAIT_REPORT=1)', () => {
     setTraits(undefined);
     const md = `# B-20 before / after: the unified plant trait table (lane PE1, R318, generated)
 
-Generated by \`GEN_TRAIT_REPORT=1 npx vitest run test/traitTable.test.ts\`. The trait switch is **off by default** (\`?traits\` turns it on); with it off every verdict is exactly the recorded old one (\`test/fixtures/plant-old-verdicts.json\`, tested).
+Generated by \`GEN_TRAIT_REPORT=1 npx vitest run test/traitTable.test.ts\`. The trait switch is **on by default** since 2026-12-06 (\`?traits=0\` is the off-ramp); with it off every verdict is exactly the recorded old one (\`test/fixtures/plant-old-verdicts.json\`, tested); the default's verdicts are recorded in \`test/fixtures/plant-new-verdicts.json\` (tested).
 Old = \`outcomeOf\` (live) and \`plantFit\` (gate) as shipped. New = the same functions with the switch on (one evaluation, \`src/scene/traitFit.ts\`, rows from \`src/data/plantTraits.ts\`).
 Cells: 24 plants x PAR 25 / 40 / 65 x care low-tech / ferts / CO2 = ${cells.length}. Care: low = nothing added; ferts = liquid ferts + root tabs; CO2 = the same + injection. Sand substrate. **PAR numbers in the table are the code's current estimates for every plant (no page read gives PAR).**
 

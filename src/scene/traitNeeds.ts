@@ -1,6 +1,6 @@
 // B-20 steps 3-7 (R318, 2026-12-06): the OLD-shaped views of the unified trait table (data/plantTraits.ts), for the consumers that still read PlantNeed, minPar,
-// plantDifficulty, PLANT_DEPTH and the nitrogen growth class. They are read only while the trait switch is on (`?traits`, see traitFit.ts); with it off every
-// consumer keeps its old table, so live advice is unchanged until Nathan has read research/chatgpt/PE1-B20-plant-traits-comparison-2026-12-06.md.
+// plantDifficulty, PLANT_DEPTH and the nitrogen growth class. They are read while the trait switch is on (the default since 2026-12-06, see traitFit.ts); with `?traits=0` every
+// consumer keeps its old table. Comparison: research/chatgpt/PE1-B20-plant-traits-comparison-2026-12-06.md.
 // The mapping from table fields to the old words is one place, here, and each rule says what it does to today's value:
 //   co2     needed -> 'required'; helps with a LARGE gain -> 'recommended'; anything else -> 'none'   (no page says any plant REQUIRES injected CO2: carpet and red stems drop required -> recommended)
 //   ferts   liquid ferts needed -> 'required'; root tabs with a LARGE gain -> 'recommended'; else 'none'   (a small gain is not a need)

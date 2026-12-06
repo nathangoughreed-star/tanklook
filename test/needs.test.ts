@@ -8,6 +8,8 @@ import { makeItem } from '../src/scene/items';
 import { IN } from '../src/scene/physics';
 import { filterState, inferTech, keepSet, parseTech, techOf, tempEvidence, withChoice, withUnits, type TechSetup } from '../src/scene/tech';
 import type { TankSetup } from '../src/scene/types';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (2026-12-06): this file tests the OLD plant tables (the ?traits=0 off-ramp) until its consumer is retired and its expectations are converted
 
 const P = defaultProfile();
 const F = (f: number) => (f - 32) * 5 / 9;

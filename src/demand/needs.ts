@@ -158,7 +158,7 @@ export function needsOf(S: TankSetup, brief: Brief | undefined = S.brief): Need[
       const base = own ? listedPrice(own) ?? 0 : basic.priceUsd;
       out.push({
         kind: 'light', species: names, have: has,
-        why: `${names.map(plantName).join(', ')} want${names.length > 1 ? '' : 's'} about ${round(want)} PAR at the substrate; a basic light gives about ${round(basic.par)}`,
+        why: `${names.map(plantName).join(', ')} want${names.length > 1 ? '' : 's'} about ${round(want)} PAR at the substrate (an estimate: no page gives plant PAR); a basic light gives about ${round(basic.par)}`,
         ...(owns(S, brief, 'light') || !pick ? {} : { fix: { label: `Upgrade the light: ${pick.product.brand} ${pick.product.model}`, deltaUsd: Math.max(0, round(pick.priceUsd - base)) } }),
       });
     }

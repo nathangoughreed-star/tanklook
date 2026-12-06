@@ -643,15 +643,15 @@
    "note": null
   },
   "new": {
-   "band": "high",
+   "band": "medium",
    "par": [
-    50,
-    150
+    30,
+    100
    ],
    "co2": "recommended",
-   "ferts": "required",
-   "minPar": 40,
-   "difficulty": 2,
+   "ferts": "none",
+   "minPar": 15,
+   "difficulty": 1,
    "depthMm": [
     30.479999999999997,
     44.449999999999996

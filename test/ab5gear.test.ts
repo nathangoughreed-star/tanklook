@@ -17,6 +17,8 @@ import { NEEDS } from '../src/scene/lightneeds';
 import { isFloat } from '../src/art/plants';
 import { ensureUids } from '../src/scene/uid';
 import type { TankSetup } from '../src/scene/types';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (2026-12-06): this file tests the OLD plant tables (the ?traits=0 off-ramp) until its consumer is retired and its expectations are converted
 
 const b = emptyBrief(), w = customTankWants(b, briefToWants(b)), P = defaultProfile();
 const looks = ARCHETYPES.filter(a => isBuildable(a) && a.env !== 'terrarium' && a.env !== 'paludarium' && a.water !== 'saltwater').slice(0, 10);

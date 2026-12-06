@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { NEEDS, RESPONSE, isLand } from '../src/scene/lightneeds';
 import { gateFits, plantFit, type FitInputs } from '../src/scene/plantfit';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (2026-12-06): this file tests the OLD plant tables (the ?traits=0 off-ramp) until its consumer is retired and its expectations are converted
 
 const base: FitInputs = { par: 30, co2: 'none', liquid: false, rootTabs: false, substrate: 'sand', tempF: 76 };
 const w = (o: Partial<FitInputs>): FitInputs => ({ ...base, ...o });

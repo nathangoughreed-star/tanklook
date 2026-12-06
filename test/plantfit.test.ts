@@ -5,6 +5,8 @@ import { NEEDS, isCoralNeed, isLand, type PlantNeed } from '../src/scene/lightne
 import { FIT_PAR, fits } from '../src/scene/plantfit';
 import { IN } from '../src/scene/physics';
 import type { GrowFeed, LayoutId } from '../src/scene/types';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (2026-12-06): this file tests the OLD plant tables (the ?traits=0 off-ramp) until its consumer is retired and its expectations are converted
 
 const make = (id: LayoutId, fit?: 'low' | 'medium' | 'high', care: GrowFeed = 'low', salt = false) => {
   const s = defaultSetup(); s.tank = { ...s.tank, L: 36 * IN, H: 18 * IN, D: 18 * IN };
