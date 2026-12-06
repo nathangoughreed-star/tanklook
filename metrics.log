@@ -100,3 +100,4 @@
 2026-12-06T10:00:29Z run=47635315403 result=red-1 entries=1 wall_s=506
 2026-12-06T10:16:12Z run=47636108333 result=green entries=4 landed=da663799 wall_s=886 oldest_entry_age_s=0 attempts=0
 2026-12-06T10:25:20Z run=47637550699 result=red-5 entries=5 wall_s=506
+2026-12-06T10:43:46Z run=47638363975 result=green entries=2 landed=c569f735 wall_s=1046 oldest_entry_age_s=0 attempts=0
