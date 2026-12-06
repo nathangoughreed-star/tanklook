@@ -250,7 +250,9 @@ export function propose(project: Store | TankSetup, brief: Brief, request: Disco
   while (chosen.length < n && accepted.length) {
     let bi = 0, bd = -1;
     if (chosen.length) for (let i = 0; i < accepted.length; i++) { const d = Math.min(...chosen.map(c => distance(c, accepted[i]))); if (d > bd) { bd = d; bi = i; } if (!narrowObj && d >= 3) break; }
-    if (chosen.length && bd < 1 && !narrowObj) break; // nothing meaningfully different left
+    // B-31 (R324): the old stop here ('nothing meaningfully different left', bd < 1) could never fire while the source term made every distance at least 1. With the source term gone it fires whenever the
+    // remaining candidates share a chosen one's four axes, which is every regenerate variant of a locked-tank or locked-stocking project: pairs ended with 'no pair' (ab7, ps1, ab-integration). Candidates with the
+    // same axes still differ in design (`seen` drops identical deltas), so they are offered; the axes only order them.
     chosen.push(accepted.splice(bi, 1)[0]);
   }
   if (chosen.length) return { proposals: chosen };
