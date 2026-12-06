@@ -1025,6 +1025,14 @@
       "stage": "implementing",
       "blocker": "R313 lands first",
       "verified": "2026-12-06T06:50:21Z"
+    },
+    "R322": {
+      "next": "claude",
+      "action": "BHG1 lane: start on Nathan's next turn (app refuses starts on relay turns)",
+      "state": "capacity",
+      "stage": "implementing",
+      "blocker": "lane start needs a Nathan-triggered turn",
+      "verified": "2026-12-06T06:52:01Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
