@@ -2,13 +2,13 @@
 //   - plants that REQUIRE injected CO2 set the design's feed to CO2 (the demand model then prices the kit and its refills); with a "No CO2" requirement they are left out instead, so the scape is drawn as it would grow without;
 //   - plants that want more light than the design's own light gives get the smallest stronger light (a purchase the gear prices); if no light reaches them, or the light is owned / required and too weak, the plants it cannot carry are left out.
 // CO2 is added only when a drawn species requires it (it changes what grows); "recommended" CO2 never forces it. Pure; returns the scene (a copy) and what it did, in words.
-import { NEEDS, type PlantNeed } from './lightneeds';
+import { needOf, type PlantNeed } from './lightneeds';
 import { dropPlants, strongerLight, strugglingPlants } from './combine';
 import { layerOf } from './items';
 import { isFloat } from '../art/plants';
 import type { TankSetup } from './types';
 
-const needsCo2 = (v: string): boolean => { const n = NEEDS[v] as PlantNeed | undefined; return !!n && (n as { co2?: string }).co2 === 'required'; };
+const needsCo2 = (v: string): boolean => { const n = needOf(v) as PlantNeed | undefined; return !!n && (n as { co2?: string }).co2 === 'required'; };
 export interface GearFit { scene: TankSetup; said: string[] }
 export function fitGear(S: TankSetup, o: { noCo2?: boolean } = {}): GearFit {
   let scene = S, said: string[] = [];

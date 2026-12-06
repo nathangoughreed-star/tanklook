@@ -5,7 +5,7 @@
 import { LIBRARY } from './items';
 import { defaultSetup } from './defaults';
 import { CARE_NAME, FIT_PAR, fits, type FitLight } from './plantfit';
-import { NEEDS, isCoralNeed, isLand, type PlantNeed } from './lightneeds';
+import { needOf, NEEDS, isCoralNeed, isLand, type PlantNeed } from './lightneeds';
 import { TECHS, fitFixture, lightOutCached, wattsOf } from './lightout';
 import type { GrowFeed, LidType, LightSettings, LightTech, LightType, Tank, TankSetup } from './types';
 
@@ -104,8 +104,8 @@ const DOSING: Record<GrowFeed, string> = { low: 'light', ferts: 'regular', co2: 
 const CARE_ORDER: GrowFeed[] = ['low', 'ferts', 'co2'];
 /** The cheapest care that keeps this variant fine at `par` (null = no care tier does). */
 function minCare(v: string, par: number): GrowFeed | null { return CARE_ORDER.find(c => fits(v, par, c)) ?? null; }
-const isPlantKey = (v: string) => { const n = NEEDS[v]; return !!n && !isLand(n) && !isCoralNeed(n) && (n as PlantNeed).note !== 'succulent' && (n as PlantNeed).note !== 'floater'; };
-const isCoralKey = (v: string) => isCoralNeed(NEEDS[v]);
+const isPlantKey = (v: string) => { const n = needOf(v); return !!n && !isLand(n) && !isCoralNeed(n) && (n as PlantNeed).note !== 'succulent' && (n as PlantNeed).note !== 'floater'; };
+const isCoralKey = (v: string) => isCoralNeed(needOf(v));
 
 export interface Capability {
   /** The highest wizard level the light reaches ('none' = below even low). */

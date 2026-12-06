@@ -5,7 +5,7 @@
 // item panel read the same ones), the tank's light is scene/lightcheck itemLights + lightOut, its care is grow.feed (derived from the Tech rows),
 // gear and prices are the Tech row options and gear catalogue the Equipment screen uses. Pure: no DOM.
 import { LIBRARY, variantInScope } from '../../scene/items';
-import { NEEDS, isCoralNeed, isLand, type CoralNeed, type PlantNeed } from '../../scene/lightneeds';
+import { needOf, isCoralNeed, isLand, type CoralNeed, type PlantNeed } from '../../scene/lightneeds';
 import { PLANT3D, isFloat } from '../../art/plants';
 import { SWAP, fits, outcomeOf } from '../../scene/plantfit';
 import { itemLights } from '../../scene/lightcheck';
@@ -86,7 +86,7 @@ export function tankHas(S: TankSetup): { light: string; co2: string; ferts: stri
 }
 
 const issuesOf = (variant: string, pars: number[], feed: GrowFeed): PlantIssue[] => {
-  const n = NEEDS[variant], out = new Set<PlantIssue>();
+  const n = needOf(variant), out = new Set<PlantIssue>();
   if (!n || isLand(n)) return [];
   for (const par of pars) { const o = outcomeOf(variant, par, feed); if (o.why === 'dim') out.add('dim'); else if (o.why === 'bright') out.add('bright'); }
   if (isCoralNeed(n)) { if (outcomeOf(variant, pars[0] ?? 75, feed).why === 'care') out.add('dosing'); return [...out]; }
@@ -103,7 +103,7 @@ export function plantRows(S: TankSetup): PlantRow[] {
   for (const it of S.items) if (PLANT_KINDS.has(it.kind)) by.set(it.variant, [...(by.get(it.variant) ?? []), it]);
   const rows: PlantRow[] = [];
   for (const [variant, items] of by) {
-    const v = LIBRARY[variant], n = NEEDS[variant], base = { variant, label: v?.label ?? variant, n: items.length, img: plantImg(variant), unmetIds: [] as number[] };
+    const v = LIBRARY[variant], n = needOf(variant), base = { variant, label: v?.label ?? variant, n: items.length, img: plantImg(variant), unmetIds: [] as number[] };
     if (v?.kind === 'artificial') { rows.push({ ...base, kind: 'artificial', light: null, co2: null, ferts: null, plain: 'Artificial: needs no light, CO2 or fertilizer', met: true, issues: [] }); continue; }
     if (!n || isLand(n)) { rows.push({ ...base, kind: 'land', light: null, co2: null, ferts: null, plain: 'Above the water: room light, no CO2 or fertilizer', met: true, issues: [] }); continue; }
     const coral = isCoralNeed(n), pars = items.map(it => lights?.get(it.id)?.par).filter((x): x is number => x != null);
@@ -206,7 +206,7 @@ const lookGap = (a: string, b: string) => {
   const ca = colourOf(a), cb = colourOf(b), dc = Math.hypot(ca[0] - cb[0], ca[1] - cb[1], ca[2] - cb[2]) / 441;
   return Math.abs(Math.log(Math.max(grownMm(a), 1) / Math.max(grownMm(b), 1))) + dc * 2;
 };
-const POOL = Object.keys(LIBRARY).filter(id => LIBRARY[id].kind === 'plant' && !LIBRARY[id].salt && NEEDS[id] && !isLand(NEEDS[id]) && !isCoralNeed(NEEDS[id]) && !LIBRARY[id].hint.startsWith('Terrarium'));
+const POOL = Object.keys(LIBRARY).filter(id => LIBRARY[id].kind === 'plant' && !LIBRARY[id].salt && needOf(id) && !isLand(needOf(id)) && !isCoralNeed(needOf(id)) && !LIBRARY[id].hint.startsWith('Terrarium'));
 
 /** The look-alike for `from` that suits this tank (the tank's mean PAR, each item's own PAR, and its care), or null. Same shape group first (the form: foreground, midground, background, floater...), the
  *  maker's own swap list (plantfit SWAP) before the closest height and colour. */
