@@ -39,6 +39,8 @@ import { customTankWants, type Kind, type Wants } from '../demand/suggest';
 import { defaultProfile, type UserProfile } from '../demand/types';
 import type { Fish, TankSetup, Units } from './types';
 import type { CandidateRecord, DiscoverySession, HabitatDirection, PairResult, ProposalIntent, ProposalPurpose, Comparison } from './discoveryTypes';
+import { eatersOf } from '../data/plantEaters';
+import { eaterSafe } from './eaterSafe';
 import { pendingTarget } from './learning';
 import { leanOf } from './learning';
 import { contentDistance, factsOf, featuresFor, fingerprintOf, keyOf, scoreScene, tokensOf, type Scored } from './pairFacts';
@@ -205,6 +207,7 @@ const blockers = (c: Ctx, v: Verdict): Issue[] => c.rules ? blockingIssues(v, c.
 /** Run one design through every check; null = dropped (and counted for the no-solution explanation). */
 export function ingest(c: Ctx, scene: TankSetup, label: string, source: Pending['source'], ids: { familyId?: string; archetypeId?: string; name?: string } = {}): Pending | null {
   c.cache.stats.tried++;
+  { const sp = [...scene.fish, ...c.orig.fish].map(f => f.species); if (eatersOf(sp).length) { scene = structuredClone(scene); eaterSafe(scene, sp); } }   // B-12: a plant-eater or uprooter in the finished tank (its own or a kept one) gets only anubias, Java fern and floaters proposed
   if (noLive(c.prefs)) scene = noLivePlants(scene);   // QP1: the hard "No live plants" exclusion: swap every plant that has an artificial form; passesHard below drops what still holds a living plant
   const { orig, brief } = c;
   const conf0 = confine(orig, scene, c.scope), fg = conf0 ? fitGear(conf0, { noCo2: c.noCo2 }) : undefined, conf = fg?.scene ?? null, fin = conf && reconcileGear(orig, conf, brief);
