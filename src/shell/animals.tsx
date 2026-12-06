@@ -26,12 +26,21 @@ import { useFishSwimming } from './view';
 import { dragOut } from './drag';
 import { emptyScene } from '../scene/defaults';
 import { applyKind } from '../scene/pickerKind';
+import { kindInScope } from '../scope';
 import { totalOf, type Pk } from '../ui/stockPlanLogic';
 import { addPick, bumpPick, removePick } from './logic/discoverLite';
+import { freshFilter, saveFilter } from './logic/tankFilter';
+import { PICKER_EVENT } from './open';
 
 const FITS_KEY = 'tanklook.ui2.fits';
 const loadFits = () => { try { return localStorage.getItem(FITS_KEY) !== '0'; } catch { return true; } };
 const saveFits = (on: boolean) => { try { localStorage.setItem(FITS_KEY, on ? '1' : '0'); } catch { /* private window: not remembered */ } };
+
+/** B-14: "Tanks that fit": the tank list opens with its size filter at the smallest catalogue tank that holds the animal (the filter is remembered per browser, as the list's own chips are). */
+function tanksThatFit(gal: number) {
+  saveFilter({ ...freshFilter(), gal: [gal, null] });
+  dispatchEvent(new CustomEvent(PICKER_EVENT));
+}
 
 /** Animals can be picked in the view only while the Animals section is open (as the old shell: its menu open). Boot's attachPointer reads this. */
 export const pickable = { fish: false };
@@ -145,7 +154,7 @@ export function AnimalsSection({ store, getViewer, pending }: { store: Store; ge
               </div>); })}
           </div>
         ) : <div class="hint">Nothing yet. Pick the animals you want below; you can tell them by their pictures.</div>}
-        <div class="chips" role="group" aria-label="Kind of animal">{KINDS.map(([k, l]) => <button type="button" class={`chip${kind === k ? ' on' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>)}</div>
+        <div class="chips" role="group" aria-label="Kind of animal">{KINDS.filter(([k]) => kindInScope(k)).map(([k, l]) => <button type="button" class={`chip${kind === k ? ' on' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>)}</div>
       </>) : (<>
       <div class="cap">Your animals {sv.total ? <span class="n">{sv.total}</span> : null}</div>
         {sv.rows.length ? (
@@ -219,6 +228,22 @@ export function AnimalsSection({ store, getViewer, pending }: { store: Store; ge
           </div>
         </div>
       ))}
+      {pv.held.length ? (
+        <div class="pgroup heldgroup" data-held>
+          <div class="cap">Not for this tank <span class="n">{pv.held.length}</span></div>
+          <div class="pgrid">
+            {pv.held.map(r => (
+              <div class="ptile held" data-held-id={r.id} title={[r.reason, ...r.more].join('; ')}>
+                <div class="tart"><FishArt id={r.id} look={r.look} /></div>
+                <div class="tname">{r.name}{r.tag ? <b class="tag">{r.tag}</b> : null}</div>
+                <div class="tmeta"><span>Adult {r.size}</span>{r.care ? <span class="care">{r.care}</span> : null}</div>
+                <small class={`why ${tone(r.level)}`}>{r.reason}{r.more.length ? ` (+${r.more.length} more)` : ''}</small>
+                {r.needGal !== undefined ? <button type="button" class="btn sm ghost" title={`Open the tank list at ${r.needGal} gal and up, the smallest size that holds it`} onClick={() => tanksThatFit(r.needGal!)}>Tanks that fit ({r.needGal}+ gal)</button> : <small class="hint">Turn off "Fits this tank" to add it anyway.</small>}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
       <div class="endnote hint"><button type="button" class="linkbtn" onClick={() => setListOpen(true)}>See all {speciesCount()} species</button> with sizes, levels and where they are from.</div>
       {pv.shown ? <div class="endnote hint">{pv.shown} {pv.shown === 1 ? 'animal' : 'animals'} shown{pv.hidden ? `, ${pv.hidden} held back by "Fits this tank"` : ''}.</div> : null}
       </>)}

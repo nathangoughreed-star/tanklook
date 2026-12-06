@@ -283,6 +283,16 @@ function noLivePlants(S: TankSetup): TankSetup {
   const n = new Map<string, number>(); for (const f of S.fish) n.set(f.species, (n.get(f.species) ?? 0) + 1);
   return withPlantMode(S, 'artificial', finSensitive([...n].map(([species, k]) => ({ species, n: k }))));
 }
+/** B-31 (R324): the same order, but no run of three looks from one world while another world still has looks left: the next look that would make a third in a row is held back for the next place. */
+export function spreadWorlds(order: Archetype[]): Archetype[] {
+  const rest = [...order], out: Archetype[] = [];
+  while (rest.length) {
+    const k = out.length > 1 && KIND_OF(out[out.length - 1]) === KIND_OF(out[out.length - 2]) ? KIND_OF(out[out.length - 1]) : undefined;
+    const at = k ? rest.findIndex(a => KIND_OF(a) !== k) : 0;
+    out.push(...rest.splice(at < 0 ? 0 : at, 1));
+  }
+  return out;
+}
 /** The Explore looks to try, in the order that spreads worlds and families apart (or stays near the champion's). */
 export function lookOrder(c: Pick<Ctx, 'w' | 'prefs'>, direction: HabitatDirection, type: Comparison['type'], champ?: CandidateRecord): Archetype[] {
   const kinds = c.w.kinds?.length ? c.w.kinds : undefined, want = DIRECTION_KIND[direction], lp = c.prefs?.arch, skip = noLive(c.prefs);
@@ -305,9 +315,9 @@ export function lookOrder(c: Pick<Ctx, 'w' | 'prefs'>, direction: HabitatDirecti
     // the cheap freshwater looks lead (a reef or a terrarium look costs about twice as much to draw), then the other worlds join: the first pool still holds a second world inside its time budget
     const fw = mixed.filter(a => KIND_OF(a) === 'freshwater'), rest = mixed.filter(a => KIND_OF(a) !== 'freshwater');
     // a broad first pool holds a decorative / themed family too (lane DS3, DS1 test G): with no liked card steering the order, the third freshwater look is the castle (or the pirate scene)
-    const deco = lp ? undefined : fw.find(a => a.id === 'castle-coloured-gravel') ?? fw.find(a => a.id === 'themed-scene'), fwFirst = deco ? [...fw.filter(a => a !== deco).slice(0, 2), deco] : fw.slice(0, 3);
+    const noAnswers = !lp || (!lp.interested.length && !lp.avoid.length), deco = !noAnswers ? undefined : fw.find(a => a.id === 'castle-coloured-gravel') ?? fw.find(a => a.id === 'themed-scene'), fwFirst = deco ? [...fw.filter(a => a !== deco).slice(0, 2), deco] : fw.slice(0, 3);
     mixed.splice(0, mixed.length, ...fwFirst, ...rest.slice(0, 1), ...fw.filter(a => !fwFirst.includes(a)).slice(0, 1), ...mixed.filter(a => !fwFirst.includes(a) && a !== rest[0] && a !== fw.filter(b => !fwFirst.includes(b))[0]));
-    out.splice(0, out.length, ...mixed);
+    out.splice(0, out.length, ...spreadWorlds(mixed));   // B-31: never three looks in a row from one world (the reef run at positions 6 to 8)
   }
   return type === 'fresh' && champFam ? out.filter(a => !a.recipe.looks.includes(champFam as never)).concat(out.filter(a => a.recipe.looks.includes(champFam as never))) : out;
 }

@@ -2,7 +2,7 @@
 // swapped toward cheaper / easier choices, using the same driver list and swap suggestions the panel shows. Greedy: take the
 // bar that is furthest over its limit, try the best swap among its top drivers, repeat until every limit holds or nothing helps.
 import { limitState, type LimitState } from './cost';
-import { demandOf, FACTORS, kwhRate, type DemandOpts } from './engine';
+import { demandOf, kwhRate, setupOf, type DemandOpts } from './engine';
 import { mean3 } from './range';
 import { applySwap, swapsFor, type Bar, type Swap } from './swaps';
 import type { Demand, UserProfile } from './types';
@@ -42,7 +42,7 @@ export function fitToLimits(S0: TankSetup, P: UserProfile, opts: DemandOpts = {}
   const over = overBy(cur.L, cur.D);
   const fixed = cur.D.items.filter(c => c.group !== 'plant' && c.group !== 'animal'), kwh = kwhRate(P);
   const floor = {
-    setup: fixed.reduce((t, c) => t + (c.setup ? mean3(c.setup) : 0), 0) * mean3(FACTORS.priceLevel),
+    setup: fixed.reduce((t, c) => t + setupOf(c), 0),
     upkeep: fixed.reduce((t, c) => t + (c.upkeep ? mean3(c.upkeep) : 0) + (c.kwhMo ?? 0) * kwh, 0),
     minutes: fixed.reduce((t, c) => t + (c.minutes ? mean3(c.minutes) : 0), 0),
   };

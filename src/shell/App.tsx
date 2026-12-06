@@ -46,12 +46,12 @@ import { landing, landingOnEmit, LANDED_EVENT } from './logic/start';
 import { getResult, setResult, subscribeResult } from './logic/result';
 import { ResultCard } from './result';
 import { BuildingBar } from './loading';
-import { resetChecklist } from './logic/checklist';
+import { resetChecklist, nextUndoneSection } from './logic/checklist';
 const ConstraintsSection = lazyC(() => import('./constraints'), m => m.ConstraintsSection);
 const PreferencesSection = lazyC(() => import('./prefs'), m => m.PreferencesSection);
 const Maker = lazyC(() => import('./maker'), m => m.Maker);
 import { EquipmentSection } from './equipment';
-import { OPEN_EVENT } from './open';
+import { OPEN_EVENT, openSection } from './open';
 import { keepingSelection } from './clickOpen';
 import { scopeOf } from './logic/discoverLite';
 import type { Tab } from '../scene/scope';
@@ -318,12 +318,12 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
         {split || !inEquipment ? null : <PlumbSwitch on={plumb} onChange={setPlumb} />}
         <BuildingBar />
         <PlantingBar store={store} getViewer={viewer} />
-        {result ? <ResultCard store={store} model={model} result={result} onMine={() => { landing.untouched = false; setResult(null); pick('tank'); }} onAnother={r => r.kind === 'example' ? void files.peekExample(r.i) : r.kind === 'animal' ? setDoor(true) : files.openStart()} /> : null}
+        {result ? <ResultCard store={store} model={model} result={result} onMine={() => { landing.untouched = false; setResult(null); pick(nextUndoneSection(store.tank)); }} onFix={to => { landing.untouched = false; setResult(null); openSection(to.section, to.group); }} onAnother={r => r.kind === 'example' ? void files.peekExample(r.i) : r.kind === 'animal' ? setDoor(true) : files.openStart()} /> : null}
         <ChecklistDock tank={store.tank} open={section} onOpen={pick} onAnimal={() => setDoor(true)} phone={phone} on={!result && !!section && !more} />
         <ScapeBars store={store} getViewer={viewer} />
       </main>
       {phone && !ws ? <div class="checkstrip">{split ? <CompareStrip store={store} models={models} side={cmpSide} setSide={setCmpSide} drawer={cmpDrawer} onPick={check} /> : <CheckBar m={model} on={drawer === 'selection' ? null : drawer} onPick={check} />}</div> : null}
-      {drawer === 'selection' ? <SelectionDrawer store={store} getViewer={viewer} onClose={() => setDrawer(d => (d === 'selection' ? null : d))} /> : drawer && split ? <CompareDrawer id={drawer} models={models} onClose={() => setDrawer(null)} /> : drawer ? <Drawer id={drawer} model={model} onClose={() => setDrawer(null)} onFix={p => store.editTank(store.scene.active, t => p.apply(t))} bundle={{ plan: id => applyPlan(store.tank, profile(), id), apply: p => applyBundle(store, p) }} onShowPlanting={on => setAtPlanting(store, viewer(), on)} onBuy={(v, n) => store.editTank(store.scene.active, t => { if (n === undefined) { if (t.plantBuy) { delete t.plantBuy[v]; if (!Object.keys(t.plantBuy).length) delete t.plantBuy; } } else (t.plantBuy ??= {})[v] = n; })} /> : null}
+      {drawer === 'selection' ? <SelectionDrawer store={store} getViewer={viewer} onClose={() => setDrawer(d => (d === 'selection' ? null : d))} /> : drawer && split ? <CompareDrawer id={drawer} models={models} onClose={() => setDrawer(null)} /> : drawer ? <Drawer id={drawer} model={model} onClose={() => setDrawer(null)} onFix={p => store.editTank(store.scene.active, t => p.apply(t))} bundle={{ plan: id => applyPlan(store.tank, profile(), id), apply: p => applyBundle(store, p) }} onShowPlanting={on => setAtPlanting(store, viewer(), on)} onPrice={(k, usd) => store.editTank(store.scene.active, t => { if (usd === undefined) { if (t.priceOverrides) { Reflect.deleteProperty(t.priceOverrides, k); if (!Object.keys(t.priceOverrides).length) Reflect.deleteProperty(t, 'priceOverrides'); } } else (t.priceOverrides ??= {})[k] = usd; })} onBuy={(v, n) => store.editTank(store.scene.active, t => { if (n === undefined) { if (t.plantBuy) { delete t.plantBuy[v]; if (!Object.keys(t.plantBuy).length) delete t.plantBuy; } } else (t.plantBuy ??= {})[v] = n; })} /> : null}
       {phone && !ws ? <TabBar open={more ? 'more' : section} onPick={tab} salt={isSalt(store.tank)} /> : null}
       <FileLayer store={store} files={files} />
       {door ? <AnimalDoor store={store} say={files.say} onClose={() => setDoor(false)} /> : null}

@@ -985,6 +985,82 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T03:09:28Z"
+    },
+    "R317": {
+      "next": "claude",
+      "action": "PE1: B-23 stage 1 (shade plants stay, advisory instead of replacement)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T05:41:23Z"
+    },
+    "R318": {
+      "next": "nathan",
+      "action": "PE1: B-20 migration after R317, comparisons before retiring old tables",
+      "state": "nathan-decision",
+      "stage": "implementing",
+      "blocker": "R317 first",
+      "verified": "2026-12-06T07:29:47Z",
+      "question": "Read the plant trait table before/after (research/plants/b20-before-after.md) and decide: (1) carpet item Monte Carlo (sourced) or HC Cuba (today's values)? (2) may the table's PAR numbers ship as labelled estimates? (3) switch live plant verdicts to the table by default?",
+      "recommendation": "Keep ?traits default OFF until answered; 39 of 216 live verdicts change (root tabs no longer hide crypt/sword/vallisneria at low-tech, algae a note not a hide, redroot floaters need liquid ferts, stems fit at 25 PAR); then migrate consumers one at a time."
+    },
+    "R319": {
+      "next": "claude",
+      "action": "B-17 queued (ready/pr1-price-override-56896f-01017f697): 4 body-mass rows + space factors refit, matrix diff = all-mbuna floor 45->55, filter 27->44; writeup research/chatgpt/PR1-B17-bodymass-writeup-2026-12-06.md",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T06:54:35Z"
+    },
+    "R320": {
+      "next": "claude",
+      "action": "PR1: B-18 flag-off build + before/after report after B-17",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R319 first",
+      "verified": "2026-12-06T06:48:58Z"
+    },
+    "R321": {
+      "next": "claude",
+      "action": "HN1: B-19 flag-off after B-11 lands",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R313 lands first",
+      "verified": "2026-12-06T06:50:21Z"
+    },
+    "R322": {
+      "next": "nathan",
+      "action": "BHG1 lane (subagent in C35): behaviour gate default off, then B-34, B-35 flagged",
+      "state": "nathan-decision",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T08:25:28Z",
+      "question": "Two flags to turn on? (1) B-34 speed-coupled tail beat (?beatspeed), strip research/screens/R322/beatspeed-strip.png. (2) B-35 school patch (?shoal), strip research/screens/R322/shoal-strip.png. Gate (behaviorLive.json) shipped empty.",
+      "recommendation": "(2) Yes after a 2-minute look at ?shoal: 10 danios, 2 seeds x 10 min: synchronized frames 13.6 pct to 3.4, polarization under 0.5 in 2.6 to 26 pct of frames, over 0.9 in 40 to 16, nearest neighbor 1.45 to 1.54 BL (raw research/chatgpt/data/R322/b35-sync.json). (1) Leave off until you eyeball ?beatspeed: Bainbridge-based, clamped 0.6-2.0x, changes only tail-beat rate (parity test), but only your eye can judge it."
+    },
+    "R323": {
+      "next": "claude",
+      "action": "B-25 (ready/...8c7046829) and B-14 (ready/...bcf11279e) queued with screenshots; B-24/27/26 entry ready/...0d771365e on the train; live check next",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": "R316 lands first",
+      "verified": "2026-12-06T07:06:50Z"
+    },
+    "R324": {
+      "next": "claude",
+      "action": "B-30/B-31 on the merge train, B-32 writeup queued (ba6c367c5); then live visual checks",
+      "state": "background",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T08:57:44Z"
+    },
+    "R325": {
+      "next": "claude",
+      "action": "B-33 measured: L6-R1 one clock NOT triggered (pose steps even on light scenes; heavy-scene unevenness from swayDue throttle). Report research/chatgpt/PO1-B33-cadence-2026-12-06.md, entry ready/po1-b33-567e649c8, packet 3 on PR #3",
+      "state": "background",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T08:00:54Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"

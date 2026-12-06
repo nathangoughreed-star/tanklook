@@ -1482,8 +1482,8 @@ export function envKey(S: TankSetup) {
   const { color: _wc, opacity: _o, ...water } = S.water, { color: _c, ...wall } = S.wall;
   const custom = { grains: S.substrate.custom.grains.map(g => g.grain) }; // the grain kinds and their number: the colours, shares and mix are `patchLook`'s
   // the condition (lane AL) is uniforms only
-  // PF3 (A6a): plantBuy, discoverOn and constraints are planning-only (no mesh reads them; checked by grep of src/render); locks stay in (epiphytes.ts seats tied plants by isLocked)
-  const { plantBuy: _pb, discoverOn: _do, constraints: _cn, ...rest } = S; // removed, not nulled: a present key would keep its position and change the string's order
+  // PF3 (A6a): plantBuy, priceOverrides (PR1), discoverOn and constraints are planning-only (no mesh reads them; checked by grep of src/render); locks stay in (epiphytes.ts seats tied plants by isLocked)
+  const { plantBuy: _pb, priceOverrides: _po, discoverOn: _do, constraints: _cn, ...rest } = S; // removed, not nulled: a present key would keep its position and change the string's order
   return JSON.stringify({ ...rest, layout: { ...S.layout, space: null }, fish: null, items: null, camera: null, grow: null, condition: null, tech: S.tech && { ...S.tech, place: null }, light, render, water, wall, substrate: { ...S.substrate, custom: S.substrate.type === 'custom' && grainLook(S.substrate) ? S.substrate.custom : custom } }); // 3D stones take their colours at build
 }
 /** The values `patchLook` sets. */
