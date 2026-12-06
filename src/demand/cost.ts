@@ -1,7 +1,7 @@
 // Limits and drivers (lane DS, 2026-10-19): one expected number per bar, checked against the user's one number per limit.
 // The Monte Carlo spread, percentiles and "likely range" were removed: Nathan's decision was to ask only "what do you want your
 // expected cost to be?". The expected value is Demand.totals (the same figure the old sample mean converged to).
-import { FACTORS, kwhRate, riskLabel } from './engine';
+import { FACTORS, kwhRate, riskLabel, setupOf } from './engine';
 import { mean3 } from './range';
 import type { Contribution, Demand, Limits } from './types';
 
@@ -26,7 +26,7 @@ export function drivers(D: Demand, P: { kwhUsd?: number }, bar: 'setup' | 'upkee
   const f = bar === 'upkeep' ? 'upkeep' : bar === 'setup' ? 'setup' : 'minutes';
   const rows = D.items.map((c: Contribution) => ({
     key: c.key, label: c.label, n: c.n ?? 1,
-    mean: bar === 'risk' ? c.risk : (c[f] ? mean3(c[f]!) : 0) * (bar === 'setup' ? mean3(FACTORS.priceLevel) : 1) + (bar === 'upkeep' ? (c.kwhMo ?? 0) * kwhRate(P) + (c.lossMo ?? 0) : 0),
+    mean: bar === 'risk' ? c.risk : (bar === 'setup' ? setupOf(c) : c[f] ? mean3(c[f]!) : 0) + (bar === 'upkeep' ? (c.kwhMo ?? 0) * kwhRate(P) + (c.lossMo ?? 0) : 0),
   }));
   return rows.filter(r => r.mean > 0).sort((a, b) => b.mean - a.mean).slice(0, top);
 }
