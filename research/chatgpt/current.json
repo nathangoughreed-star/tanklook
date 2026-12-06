@@ -833,10 +833,10 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1 lands ?po1=gov20 only (code entry, off by default); then dogfood in R296",
-      "state": "executing",
+      "action": "gov20 code queued ready/po1-gov20-f828fe9b0; on live, Nathan dogfoods via R296",
+      "state": "background",
       "blocker": null,
-      "verified": "2026-12-06T02:57:34Z",
+      "verified": "2026-12-06T03:01:48Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
