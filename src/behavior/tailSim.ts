@@ -4,12 +4,14 @@
 // carries each choice out: rest at a place, forage (sift / pick), explore, follow a neighbour, hide, go home, dash up for air.
 // Plain numbers, no three.js, runs in node. Used only for species in `PILOTS` and only when `?bh` is on.
 import { ACT, type SwimPose, type SwimSim, type SwimmerSpec } from '../scene/swimTypes';
+import { stressNow } from './stress';
 import { MoveClock, pulseFan } from './clock';
 import { levelled, restAngles } from './restPose';
 import type { AffordanceMap, Place, PlaceTag } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
 import { makeGuard, type GuardMap } from './collide';
+import { newPecState, pecFeedOn, stepPec, type PecState } from './pecFeed';
 import type { Directive } from './displays';
 import { POSTURE, GRAB_DIP, GRAB_PITCH, newBite, sampleBite, biteDur, type Bite } from './peckClip';
 import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips';
@@ -31,7 +33,7 @@ export const frightLog = { tap: {} as Record<string, number>, spread: {} as Reco
 export const jitterLog = { nearT: 0, flips: 0 };
 export type BhSwimSim =SwimSim & { mind(id: number): Mind | null; behavior(id: number): string };
 interface Agent {
-  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; /** R258: the slow random whole-body C-curve (non-propagating flex): current, target, seconds to the next target, this fish's size of it */ cv: number; cvTgt: number; cvT: number; cvM: number; pkOff: V3; /** LO1: the drawn feeding offset (pose minus agent position), slew-limited */ pkS: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
+  spec: SwimmerSpec; sp: BhSpecies; rnd: () => number; clock: MoveClock; mind: Mind; ce: ColonyEntry; home: Place | null; /** R248: a female's anchor (the nearest home-kind place, unclaimed) and whether this pick may ignore the home range */ anchor?: Place | null; free?: boolean; dart: number; mt: number; cover: number; peckT: number; peckP: number; bite: Bite; settle: number; thrust: number; /** R254: smoothed pose.thrust */ thr: number; /** R258: the slow random whole-body C-curve (non-propagating flex): current, target, seconds to the next target, this fish's size of it */ cv: number; cvTgt: number; cvT: number; cvM: number; pkOff: V3; /** LO1: pectoral-feed state (pecFeed.ts) */ pec?: PecState; /** LO1: the drawn feeding offset (pose minus agent position), slew-limited */ pkS: V3; siftYaw: number; dipL: number; lastPitch: number; siftT: number; siftOn: boolean; followT: number; cand: { patch: number; target: ColonyEntry | null; cover: Place | null };
   /** R244b: a hoverer's fin flicks: seconds to the next, progress 0..1 of the current one (-1 = none), kind (0 caudal swish, 1 dorsal, 2 anal, 3 body shimmy), finCalm eased 0..1 */
   fl?: { t: number; p: number; k: number; fc: number };
   /** S5: the encounter script's directive for this fish this frame (displays.ts), forced-speed flag and multiple */
@@ -49,7 +51,7 @@ function perches(map: AffordanceMap): { p: V3; n: V3 }[] {
 
 const smoothS = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** LO1 tuning knobs (tests set pkSlew = Infinity to reproduce the old teleport). */
-export const lo1Tune = { pkSlew: 11 };
+export const lo1Tune = { pkSlew: 11, collideCap: 2.5, stepGuard: true, collideBLs: 4.9 };
 export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhSwimSim {
   let clockT = 0;
   const env = map.env, perch = perches(map), poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>();
@@ -186,7 +188,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** A spot just behind a neighbour (the one being followed). */
   function followPoint(a: Agent, G: Goal) {
     const t = colony.all.get(G.follow ?? -1); if (!t) return;
-    const back = a.spec.len * (1.1 + 0.5 * a.mind.p.boldness), side = (a.spec.id % 2 ? 1 : -1) * a.spec.len * 0.35;
+    const back = a.spec.len * (1.1 + 0.5 * a.mind.p.boldness) * (1 - 0.25 * stressNow()), // (LO1 for BV1, ?stress: up to 25 % closer behind the leader; stressNow() = 0 with the flag off)
+      side = (a.spec.id % 2 ? 1 : -1) * a.spec.len * 0.35;
     const cy = Math.cos(t.yaw * D2R), sy = -Math.sin(t.yaw * D2R); // heading (x, z)
     const x = t.x - cy * back - sy * side, z = t.z - sy * back + cy * side, fl = floor(x, z);
     G.p = [x, a.sp.zone === 'bottom' ? fl : Math.max(t.y, fl + a.rad * 2, a.sp.mind.depth ? env.waterTop * a.sp.mind.depth.pref[0] * a.sp.mind.depth.pull : 0), z];
@@ -299,16 +302,17 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
   /** Keep the WHOLE body out of glass, water line, rock, wood and caves: centre, snout and tail are each pushed clear (a long fish used to poke its nose through). */
   function collide(a: Agent, dist: number, tipKeep = a.rad * 0.9) {
     const half = a.spec.len * 0.42, cp = Math.cos(a.pitch * D2R), dx = Math.cos(a.yaw * D2R) * cp * half, dz = -Math.sin(a.yaw * D2R) * cp * half, dy = Math.sin(a.pitch * D2R) * half;
+    let mv1 = 0; const budget = lo1Tune.collideBLs ? lo1Tune.collideBLs * a.sdt * a.spec.len : Infinity, cap1 = Math.min(budget, lo1Tune.collideCap ? Math.max(0.1, 5 * a.sdt) * a.spec.len * lo1Tune.collideCap : Infinity); // LO1 (R327): the first pass pushed up to 12 mm per sample point per frame with no total cap (a cory jumped 0.74 BL in a 0.05 s step, BV1 trace); now capped at 0.25 BL a frame at a 0.02 s step, 0.6 BL at 0.05 s (a tighter cap let two kribensis fuse in test/behaviorHitbox, seeds 4 and 9: this pass also ejects fish from caves and rock)
     for (let pass = 0; pass < 2; pass++) {
       for (const [k, keep] of [[0, dist > 4 * a.rad ? a.rad * 1.6 : 1], [1, tipKeep], [-1, tipKeep]] as [number, number][]) {
         const cl = clear(a.x + dx * k, a.y + dy * k, a.z + dz * k, g);
-        if (cl < keep) { const push = Math.min(keep - cl, cl < 0 ? 12 : 3) * (pass === 0 ? 0.6 : 0.4); a.x += g[0] * push; a.y += g[1] * push * 0.6; a.z += g[2] * push; }
+        if (cl < keep) { const push = Math.min(Math.min(keep - cl, cl < 0 ? 12 : 3) * (pass === 0 ? 0.6 : 0.4), Math.max(0, cap1 - mv1)); mv1 += push; a.x += g[0] * push; a.y += g[1] * push * 0.6; a.z += g[2] * push; }
       }
     }
     // R253: then the whole silhouette (fins, a tall or pitched body, a bend): a few passes, each moves it by a share of the worst overlap (distance-proportional, so it eases out, never snaps)
     { const glassD = Math.min(a.x, env.max[0] - a.x, -a.z, a.z - env.min[2]), keep = a.mode === 'rest' && a.goal.kind !== 'hover' && glassD > 0.5 * a.spec.len + 12 ? -(0.06 * a.spec.len + 1) : 3; /* (near glass the strict margin stays) */ // lying on its surface: a few mm of overlap with the curve under it is contact, not a clip
       const every = Math.max(1, Math.round(0.1 / a.sdt)), skipB = a.gt % every !== 0 && a.bw >= keep + 2; a.gt++; // a fish that was clear last frame is measured every other frame (the answer cannot change by much in 50 ms)
-      let moved = skipB ? 99 : 0; const cap = 0.1 * a.spec.len; // no more than a tenth of its length a frame: a deep overlap eases out over a few frames, no lurch
+      let moved = skipB ? 99 : 0; const cap = Math.min(0.1 * a.spec.len, Math.max(0, budget - mv1)); // (LO1: pass 1 and this pass share one budget of collideBLs body lengths per second) // no more than a tenth of its length a frame: a deep overlap eases out over a few frames, no lurch
       for (let pass = 0; pass < 6 && moved < cap; pass++) {
         const w = bodyClear(a, 0, gd, 0, keep + 1, 0.6); a.bw = w; a.bd[0] = gd[0]; a.bd[1] = gd[1]; a.bd[2] = gd[2]; if (w >= keep) break;
         const push = Math.min(Math.min(keep - w, w < 0 ? 14 : 3) * (pass === 0 ? 0.8 : 0.6), cap - moved); moved += push;
@@ -519,11 +523,22 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     const hor0 = Math.hypot(dx, dz), horK = hor0 > 1 ? Math.min(1, Math.hypot(sx, sz) / (0.7 * hor0)) : 1;
     const wantP = bottom ? (c.phase === 'pause' ? 0 : a.sp.moveTilt) : Math.max(G.act === 'air' ? -70 : -35, Math.min(G.act === 'air' ? 70 : 35, Math.atan2(sy, Math.hypot(sx, sz)) * R2D * (G.act === 'air' ? 1 : horK)));
     a.pitch += (wantP - a.pitch) * Math.min(1, dt * 4); a.roll += (0 - a.roll) * Math.min(1, dt * 4);
-    const cp = Math.cos(a.pitch * D2R), step = a.speed * dt;
-    a.x += cp * Math.cos(a.yaw * D2R) * step; a.z += -cp * Math.sin(a.yaw * D2R) * step; a.y += Math.sin(a.pitch * D2R) * step;
+    const cp = Math.cos(a.pitch * D2R), step = a.speed * dt, T0: V3 = [a.x, a.y, a.z];
+    { // LO1 (R327, cory jumps, root cause): the step is checked BEFORE it is taken. A cory walked its snout through the 2-3 mm coconut shell (the goal was across it); once past the mid-plane the nearest surface is the inner one, collide() pushed it INTO the cave and then threw it out through the mouth, 200 mm in 7 frames (12.5 BL/s, BV1 trace `hot`). A step that would put the snout or centre inside hard material or a cave is shortened (the stall is handled by stuckT / fightT as against any wall).
+      let f = 1;
+      if (lo1Tune.stepGuard && bottom && step > 0) for (let n = 0; n < 4; n++) {
+        const hx = cp * Math.cos(a.yaw * D2R), hz = -cp * Math.sin(a.yaw * D2R), hy = Math.sin(a.pitch * D2R), L = a.spec.len * 0.42;
+        const bad = (k: number) => { const x = a.x + hx * step * f + hx * L * k, y = a.y + hy * step * f + hy * L * k, z = a.z + hz * step * f + hz * L * k; return map.hardDist(x, y, z) < 0 || map.hollowAt(x, y, z)?.hollow.kind === 'cave'; };
+        if (!bad(0) && !bad(1)) break; f *= 0.5; if (n === 3) f = 0;
+      }
+      a.x += cp * Math.cos(a.yaw * D2R) * step * f; a.z += -cp * Math.sin(a.yaw * D2R) * step * f; a.y += Math.sin(a.pitch * D2R) * step * f;
+    }
     if (bottom) { const dy = (groundY(a) - a.y) * Math.min(1, dt * 12); a.y += dy < 0 ? Math.max(dy, -a.spec.len * 5 * dt) : dy; } // back down from the surface at a fish's pace, not a drop
-    const bx = a.x, bz = a.z;
+    const bx = a.x, by = a.y, bz = a.z;
     collide(a, dist, dist < 0.6 * a.spec.len && !(a.dart > 0) ? (G.kind === 'hover' ? a.rad * 0.9 : bellyOff(a) * 0.6) : undefined); // R251: close to its spot, keep the same end clearance settle() keeps, or travel and pushout fight over it
+    { // LO1 (R327): collide() never lifts a frame's total movement above the larger of the pace limit and the travel step itself (a travel step of 4.5 BL/s plus a 4.9 BL/s push was 9 BL/s on screen)
+      const lim = lo1Tune.collideBLs ? (lo1Tune.collideBLs + 0.05) * dt * a.spec.len : 0, tr = Math.hypot(bx - T0[0], by - T0[1], bz - T0[2]), tot = Math.hypot(a.x - T0[0], a.y - T0[1], a.z - T0[2]);
+      const cap2 = Math.max(lim, tr); if (lim > 0 && tot > cap2) { const f = cap2 / tot; a.x = T0[0] + (a.x - T0[0]) * f; a.y = T0[1] + (a.y - T0[1]) * f; a.z = T0[2] + (a.z - T0[2]) * f; } }
     // R251: pressing into something: the step forward is undone by the pushout, frame after frame (a cory shuddered 5 mm back and forth against the rock for seconds). After half a second of it, give the spot up
     { const pushed = Math.hypot(a.x - bx, a.z - bz), fight = step > 0.3 && pushed > 0.5 * step;
       a.fightT = fight ? a.fightT + dt : Math.max(0, a.fightT - 2 * dt);
@@ -675,6 +690,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       P.finCalm = L.fc;
     }
     if (dr) a.act = dr.act === 'chase' ? ACT.chase : dr.act === 'flee' ? ACT.flee : dr.act === 'pair' ? ACT.pair : ACT.home;
+    if (pecFeedOn()) { const pf = stepPec(a.pec ??= newPecState(), P.x, P.y, P.z, P.yaw, a.spec.len, a.sdt); P.pecBrake = pf.pecBrake; P.pecTurn = pf.pecTurn; P.pecRev = pf.pecRev; } // LO1 for AX1 (`?finart=1`): pectoral braking / turn / reverse inputs; off = no field written
     const e = a.ce; e.x = a.x; e.y = a.y; e.z = a.z; e.yaw = a.yaw; e.beh = a.goal.act; e.resting = a.mode === 'rest' && a.goal.act !== 'forage' && !a.dir;
     if (a.mode === 'go' && a.goal.follow == null) { const st = stand(a, a.goal); e.goal = { x: st[0], y: st[1], z: st[2], yaw: yawTo(a, a.goal.p, a.goal.face) }; } else e.goal = undefined;
   }

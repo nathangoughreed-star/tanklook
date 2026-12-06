@@ -35,6 +35,28 @@ export const bhOnFor = (kind: string | undefined): boolean => override ?? (bhPar
 export const setBhActive = (on: boolean | null) => { override = on; };
 if (typeof window !== 'undefined') (window as unknown as { __bhSet?: (on: boolean | null) => void }).__bhSet = setBhActive;
 
+/** R326 leaf drape (S2c, first part): `?bhleaf` (or `__bhLeaf(true)` in the dev console) lets kuhli lie along a broad leaf as along a root. OFF by default; the weight is an estimated parameter until RR-BV-3 is answered. */
+let leafOverride: boolean | null = null;
+export const leafOn = (): boolean => leafOverride ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).has('bhleaf'));
+export const setLeafOn = (on: boolean | null) => { leafOverride = on; };
+if (typeof window !== 'undefined') (window as unknown as { __bhLeaf?: (on: boolean | null) => void }).__bhLeaf = setLeafOn;
+
+/** R326 height levels (L4-R5, `levels.ts`): `?levels` (or `__bhLevels(true)`) puts the common schoolers into their own part of the water column. OFF by default. */
+let levelsOverride: boolean | null = null;
+export const levelsOn = (): boolean => levelsOverride ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).has('levels'));
+export const setLevelsOn = (on: boolean | null) => { levelsOverride = on; };
+if (typeof window !== 'undefined') (window as unknown as { __bhLevels?: (on: boolean | null) => void }).__bhLevels = setLevelsOn;
+
 /** Debug: `?hide=2,3` hides those layers (children of each fish's body group, numbered as in the console listing) on every fish, so a ghost can be traced to its layer by changing the URL only. */
 export const hiddenLayers = (search: string = typeof location === 'undefined' ? '' : location.search): number[] =>
   (new URLSearchParams(search).get('hide') ?? '').split(',').map(t => t.trim()).filter(t => /^\d+$/.test(t)).map(Number);
+
+/** R326 L4-R7 (`stress.ts`): `?stress` (or `__bhStress(true)`) lets the stocking verdict show in behavior (overcrowded tanks hide more, display less, school tighter). OFF by default. `__bhStressLevel(k)` forces a 0..1 level (strips, tests). */
+let stressOverride: boolean | null = null, stressForced: number | null = null;
+export const stressOn = (): boolean => stressOverride ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).has('stress'));
+export const stressForcedLevel = (): number | null => stressForced ?? urlStressLevel();
+/** `?stress=0.8` forces the level from the URL (strips); a bare `?stress` reads the real verdict. */
+const urlStressLevel = (): number | null => { if (typeof location === 'undefined') return null; const v = new URLSearchParams(location.search).get('stress'); const n = v === null || v === '' ? NaN : Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : null; };
+export const setStressOn = (on: boolean | null) => { stressOverride = on; };
+export const setStressLevel = (k: number | null) => { stressForced = k; };
+if (typeof window !== 'undefined') { const W = window as unknown as { __bhStress?: (on: boolean | null) => void; __bhStressLevel?: (k: number | null) => void }; W.__bhStress = setStressOn; W.__bhStressLevel = setStressLevel; }

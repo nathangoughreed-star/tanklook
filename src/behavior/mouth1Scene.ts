@@ -39,13 +39,13 @@ export function mouth1Controls(v: Viewer, mode0: string, hold: number[]) {
   W.__mouthMode = (m: string) => { mode = m; };
   W.__mouthHold = (g = 0, o = 0, p = 0, t = 0) => { mode = 'hold'; held = { g, o, p, t }; };
   W.__mouthPhase = (s: number) => { ph = s; };   // freeze the mix at second s (stills and clips)
-  const SP = new URLSearchParams(location.search).get('sp') ?? 'oscar', TL = (speciesJson as unknown as { species: { id: string; tl?: number }[] }).species.find(x => x.id === SP)?.tl, wm =mouthOnFor((speciesJson as unknown as { species: { id: string; tl?: number }[] }).species.find(x => x.id === SP)?.tl, MOUTH[SP]), pack1 = pack(MOUTH[SP], wm), t0 = performance.now();
+  const SP = new URLSearchParams(location.search).get('sp') ?? 'oscar', TL = (speciesJson as unknown as { species: { id: string; tl?: number }[] }).species.find(x => x.id === SP)?.tl, wm =mouthOnFor((speciesJson as unknown as { species: { id: string; tl?: number }[] }).species.find(x => x.id === SP)?.tl, MOUTH[SP]), pack1 = MOUTH[SP] ? pack(MOUTH[SP], wm) : undefined, /* AX1 run 8: a species with no anatomy entry (pandacory, pleco) no longer crashes the review tank; it just has no mouth channels */ t0 = performance.now();
   const loop = () => {
     const t = ph >= 0 ? ph : (performance.now() - t0) / 1000, c = mode === 'hold' ? held : (MIXES[mode] ?? MIXES.mix)(t);
     for (const vp of (v as unknown as { vps: { scene?: { traverse(f: (o: { userData?: Record<string, unknown> }) => void): void } }[] }).vps) vp.scene?.traverse(o => {
       if (!o.userData?.roam) return;
-      if (!o.userData.moA && !location.search.includes('nocav')) { const g = (o as unknown as { children: { type: string; userData: Record<string, unknown>; children: unknown[] }[] }).children.find(c => c.type === 'Group'); if (g) void import('../render/mouthParts').then(m => m.addMouthParts(g as never, MOUTH[SP], g.children[0] as never, wm)); }
-      o.userData.moA = pack1; o.userData.moTl = TL; o.userData.gape = c.g;
+      if (MOUTH[SP] && !o.userData.moA && !location.search.includes('nocav')) { const g = (o as unknown as { children: { type: string; userData: Record<string, unknown>; children: unknown[] }[] }).children.find(c => c.type === 'Group'); if (g) void import('../render/mouthParts').then(m => m.addMouthParts(g as never, MOUTH[SP], g.children[0] as never, wm)); }
+      if (pack1) o.userData.moA = pack1; o.userData.moTl = TL; o.userData.gape = c.g;
        o.userData.oper = c.o; o.userData.branchio = SP === 'betta' ? c.t : 0; // the betta's beard follows the threat / throat channel o.userData.protr = c.p; o.userData.throat = c.t;
     });
     (v as unknown as { dirty: boolean }).dirty = true; requestAnimationFrame(loop);

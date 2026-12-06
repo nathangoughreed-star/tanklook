@@ -13,6 +13,7 @@ import { isShrimp3D, shrimpBody } from './shrimp3d';
 
 /** Switches for before/after pictures (every species is drawn in 3D; the flat whole-fish card was removed 2026-10-15). `fade` = the session-10 fixes (turned-away paint fades, card body cut out, body-shape fields, barbels); off = session 9, for pictures. `wrap` = the turned-away paint is smeared lengthwise (bars and spots don't close into hoops over the back and throat); off = session 11's round blur. `merge` = a fish's parts that share a material are one mesh (lane FM: fewer draw calls, same picture); off = one mesh per part, for A/B timing. */
 import { SWIM, SWIM_DECL, SWIM_CONTACT_FN, SWIM_RIG_FN, SWIM_RIG_UNI, SWIM_VERT } from './swim';
+import { LIPS, barbelPatch, addSweepAttr } from './lipDrive'; // AX1: barbel sweep (flag off = nothing below changes)
 import { FINART, FINART_U } from './finArt'; // AX1: pectoral braking flare (flag off = the terms are not compiled in at all: the shader is byte-identical to main)
 export const fish3d = { fade: true, wrap: true, merge: true };
 
@@ -224,6 +225,7 @@ function barbelMeshes(p: Plan, bend: number, mat: THREE.Material) {
     const r = p.barbelR ?? 0.004; m.scale.set(r, len * (1 - 0.25 * k), r);
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(d[0], d[1], d[2] * side).normalize());
     m.position.set(s.x, s.y, z0 + (s.z - z0) * 0.8);
+    if (LIPS.on) m.geometry = addSweepAttr(g, new THREE.Vector3(d[0], d[1], d[2] * side).normalize(), len * (1 - 0.25 * k)); // AX1: per-vertex sweep offset, given in the body frame (rigParts bakes the barbel into that frame)
     out.push(m);
   });
   return out;
@@ -480,8 +482,8 @@ function splitAnal(art: string, p: Plan, bend: number, edge: EdgeMode) {
 const flexVert = (pb: boolean) => `if (uSwim.y > 0.0 && aFin.x > 0.0) {
   float flO = clamp(1.0 - uCalm, 0.0, 1.0) * (1.0 - uFold); // 0 swimming (fins in) .. 1 hovering (fins out, sculling); uFold = 1: kept folded (a kuhli lying on the bed)
   float flP = dot(modelMatrix[3].xz, vec2(0.013, 0.019)) * 6.2832 + aFin.y * 0.6;
-  float flRest = ${pb ? 'mix(mix(-0.08, 0.3, flO), 0.55, uPecBrk); // AX1: braking flare' : 'mix(-0.08, 0.3, flO);'}
-  float flBeat = ${pb ? '(1.0 - 0.8 * uPecBrk) * ' : ''}uFinAmp * (0.03 + 0.17 * flO) * (0.85 + 0.15 * sin(uSwim.x * 0.5 + flP)) * sin(uSwim.x * 7.5 + flP - aFin.x * 6.0);
+  float flRest = ${pb ? 'mix(mix(mix(-0.08, 0.3, flO), 0.55, uPecBrk), 0.55, max(0.0, -aFin.y * uPecTurn)) + 0.15 * uPecRev; // AX1: braking flare, turn (inboard fin flares), reverse' : 'mix(-0.08, 0.3, flO);'}
+  float flBeat = ${pb ? '(1.0 - 0.8 * uPecBrk) * (1.0 - 0.8 * max(0.0, -aFin.y * uPecTurn)) * (1.0 + 0.5 * max(0.0, aFin.y * uPecTurn) + 0.8 * uPecRev) * ' : ''}uFinAmp * (0.03 + 0.17 * flO) * (0.85 + 0.15 * sin(uSwim.x * 0.5 + flP)) * sin(uSwim.x * 7.5 + flP - aFin.x * 6.0);
   transformed += normal * (aFin.y * aFin.x * (flRest + flBeat));
 }
 // R239: pelvic fins (aFin.x < 0 = minus the distance from the root): a small constant out-of-plane flutter, looser hovering; their rest pose is unchanged
@@ -491,9 +493,9 @@ if (uSwim.y > 0.0 && aFin.x < 0.0 && uFnMo > 0.5) {
 }
 if (uSwim.y > 0.0 && aRig > 0.5) transformed = swimContact(transformed, 1.0); // R240: folds under a perched body (frame: the body's, once merged)`;
 function flexPatch(sh: THREE.WebGLProgramParametersWithUniforms) {
-  Object.assign(sh.uniforms, FINART.on ? { uPecBrk: FINART_U.uPecBrk } : {}, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold, uFnMo: SWIM.uFnMo, uThrust: SWIM.uThrust, uFinAmp: SWIM.uFinAmp, uFinCalm: SWIM.uFinCalm, uPelvAmp: SWIM.uPelvAmp, uHeadWhip: SWIM.uHeadWhip, uContact: SWIM.uContact, uContactN: SWIM.uContactN, uRest: SWIM.uRest });
+  Object.assign(sh.uniforms, FINART.on ? { uPecBrk: FINART_U.uPecBrk, uPecTurn: FINART_U.uPecTurn, uPecRev: FINART_U.uPecRev } : {}, { uSwim: SWIM.uSwim, uCalm: SWIM.uCalm, uBeatT: SWIM.uBeatT, uBend: SWIM.uBend, uUnd: SWIM.uUnd, uCurl: SWIM.uCurl, uSS: SWIM.uSS, uDip: SWIM.uDip, uSwL: SWIM.uSwL, uSwO: SWIM.uSwO, uFold: SWIM.uFold, uFnMo: SWIM.uFnMo, uThrust: SWIM.uThrust, uFinAmp: SWIM.uFinAmp, uFinCalm: SWIM.uFinCalm, uPelvAmp: SWIM.uPelvAmp, uHeadWhip: SWIM.uHeadWhip, uContact: SWIM.uContact, uContactN: SWIM.uContactN, uRest: SWIM.uRest });
   // the fins follow the body's shape too (swim.ts swimRig; R208): their vertices are in the body frame (rigParts), aRig marks them
-  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT, uFnMo, uFinAmp, uPelvAmp, uFinCalm;' + (FINART.on ? ' uniform float uPecBrk;' : '') + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN + ' ' + SWIM_CONTACT_FN)
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; attribute float aRig; uniform float uBeatT, uFnMo, uFinAmp, uPelvAmp, uFinCalm;' + (FINART.on ? ' uniform float uPecBrk, uPecTurn, uPecRev;' : '') + (sh.vertexShader.includes('uniform vec2 uSwim') ? '' : ' uniform vec2 uSwim; uniform float uCalm;') + ' ' + SWIM_RIG_UNI + ' ' + SWIM_RIG_FN + ' ' + SWIM_CONTACT_FN)
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (uSwim.y > 0.0 && aRig > 0.5) { vec3 flRg = swimRig(0.5 - transformed.x); transformed.z += flRg.x; transformed.y += flRg.y; transformed.x += flRg.z; }\n' + flexVert(FINART.on));
 }
 
@@ -1005,6 +1007,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
   }
   if (p.barbels) {
     const mat = fishMat('barbel:' + art, () => new THREE.MeshBasicMaterial({ color: p.barbelC ? new THREE.Color(p.barbelC) : new THREE.Color(p.shade[2]).multiplyScalar(0.85) }));
+    if (LIPS.on) { mat.userData.pre = barbelPatch; mat.userData.lips = true; }
     for (const m of barbelMeshes(p, b, mat)) grp.add(m);
   }
   if (p.barbelTrail) {

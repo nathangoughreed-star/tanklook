@@ -5,8 +5,11 @@ import * as THREE from 'three';
 import { swimFieldFor, type SwimWorld } from './swimWorld';
 import { hardFor } from './hardSurface';
 import { makeSwimSim } from '../scene/swimSim';
-import { bhOnFor, liveSimFlags, hiddenLayers } from '../behavior/params';
-import { bhLib } from '../behavior/lazy';
+import { bhOnFor, liveSimFlags, hiddenLayers, levelsOn } from '../behavior/params';
+import { bhLib, lvLib } from '../behavior/lazy';
+import { STRIKE } from './strikeDrive';
+import { FINART } from './finArt';
+import { feedStrike } from '../behavior/strikeFeed';
 import type { SwimField, SwimmerSpec, SwimSim } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
 import { getSpecies } from '../data/species';
@@ -91,6 +94,7 @@ export class Roam {
       // the outlets' current (scene/flow.ts): the field answers flow() too; still water without outlets
       const field = jets.length ? Object.assign(Object.create(wf.field) as typeof wf.field, { flow: (x: number, y: number, z: number, out: [number, number, number]) => flowAt(jets, x, y, z, out) }) : wf.field;
       if (specs.some(sp => sp.habit && sp.habit.peck > 0)) attachHard(field, world);
+      if (levelsOn()) { const Lv = lvLib(); if (!Lv) return; Lv.applyLevels(specs, k => getSpecies(k)?.level); } // R326 `?levels` (default off): the schoolers' water-column bands from behavior/levels.ts
       const L = bhAny ? bhLib() : null;
       if (bhAny && !L) return; // the behavior code is still loading (a separate chunk): the fish stay where they are for a moment
       this.sim = L ? L.makeMixedSim(specs, field, this.seed, world, bhOnFor) : makeSwimSim(specs, field, this.seed, liveSimFlags()); this.key = key;
@@ -105,7 +109,9 @@ export class Roam {
       let h = this.homes.get(m); if (!h) { h = { p: m.position.clone(), q: m.quaternion.clone(), sp: (m.userData.shadow as THREE.Object3D | undefined)?.position.clone() }; this.homes.set(m, h); }
       m.position.set(p.x, p.y, p.z); m.quaternion.setFromEuler(_e.set(p.roll * D2R, p.yaw * D2R, p.pitch * D2R, 'YXZ'));
       const sp = (m.userData.roam as RoamData).spec, fan = p.fan ?? 0;
+      if (STRIKE.on) feedStrike(m.userData, p.breath ?? 0, STRIKE.now()); // BV1: one strike per forage bite (flag off: not reached)
       m.userData.breath = p.breath ?? 0; m.userData.bend = p.bend ?? 0; m.userData.und = p.und ?? 0; m.userData.curl = p.curl ?? 0; m.userData.ss = p.ss ?? 0; m.userData.dip = p.dip ?? 0; m.userData.fold = p.fold ?? 0; m.userData.flare = p.flare ?? 0; m.userData.thrust = p.thrust; m.userData.finAmp = p.finAmp; m.userData.pelvicAmp = p.pelvicAmp; m.userData.finCalm = (p as { finCalm?: number }).finCalm; m.userData.headWhip = p.headWhip ?? 0; m.userData.headWhipHz = p.headWhipHz; m.userData.contact = p.contact ?? 0; m.userData.contactN = p.contactN; m.userData.dig = p.dig ?? 0; m.userData.sub = p.sub; m.userData.fanA = fan; m.userData.calm = p.calm ?? 1; // the tail beat of this fish (swim.ts hookCalm)
+      if (FINART.on) { const pp = p as { pecBrake?: number; pecTurn?: number; pecRev?: number }; m.userData.pecBrake = pp.pecBrake; m.userData.pecTurn = pp.pecTurn; m.userData.pecRev = pp.pecRev; } // AX1: LO1's pec feed (tailSim, ?finart=1); flag off = main (no writes)
       { const dpf = FIN_FORCE.dfold ?? p.dorsalFold, tgt = p.flare && p.flare > 0.02 ? 0 : dpf ?? DORSAL_REST[sp.kind ?? ''] ?? 0, cur = (m.userData.dfold as number | undefined) ?? (dpf === undefined ? DORSAL_REST[sp.kind ?? ''] ?? 0 : tgt); // R254: eased, fold 0.25 s, erect 0.4 s; a display flare unfolds it
         m.userData.dfold = cur + Math.max(-Math.min(Math.max(dt, 0), 0.2) / 0.4, Math.min(Math.min(Math.max(dt, 0), 0.2) / 0.25, tgt - cur)); }
       m.userData.beatT = ((m.userData.beatT as number | undefined) ?? this.t) + Math.min(Math.max(dt, 0), 0.2) * (p.beat ?? 1); // its own beat clock: quicker against a current, never a jump in phase

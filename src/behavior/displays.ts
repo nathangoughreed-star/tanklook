@@ -9,6 +9,7 @@
 //              follows -> he displays at the mouth, she inspects it -> she drifts off. Ends there: no eggs, no cave occupation. Cory: males follow a female in a short line,
 //              then the group breaks up.
 import type { Colony, ColonyEntry } from './mind';
+import { stressNow, STRESS_FX } from './stress';
 import type { V3 } from './shapes';
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -95,11 +96,12 @@ export class Encounters {
 
   /** Called by the sims every half second per fish: may start an encounter with it. */
   consider(id: number) {
+    const calm = 1 - STRESS_FX.display * stressNow(); // L4-R7 (flag `?stress`): a crowded tank shows less display; 1 when off
     const me = this.E(id), r = this.regs.get(id); if (!me || !r || this.by.has(id) || r.busy() || (this.cool.get(id) ?? 0) > this.now) return;
     if (r.disp && r.social() > 0.5 - 0.15 * r.aggr) {
       let best: ColonyEntry | null = null, bd = 1e12;
       for (const o of this.colony.all.values()) { const ro = this.regs.get(o.id); if (!ro || this.by.has(o.id) || ro.busy() || (this.cool.get(o.id) ?? 0) > this.now || !this.rivalOf(id, me, r, o)) continue; const d = this.dist(me, o); if (d < bd) { bd = d; best = o; } }
-      if (best && this.rnd() < 0.25 + 0.5 * r.aggr) { this.startDom(me, best); return; }
+      if (best && this.rnd() < (0.25 + 0.5 * r.aggr) * calm) { this.startDom(me, best); return; }
     }
     if (r.court && me.sex === 'm') {
       const c = r.court; let best: ColonyEntry | null = null, bd = 1e12;
@@ -107,8 +109,8 @@ export class Encounters {
         const ro = this.regs.get(o.id); if (o.id === id || o.kind !== me.kind || o.sex !== 'f' || !ro?.obeys || this.by.has(o.id) || ro.busy() || (this.pairCool.get(`${id}:${o.id}`) ?? 0) > this.now) continue;
         const d = this.dist(me, o); if (d < c.range * me.len && d < bd) { bd = d; best = o; }
       }
-      if (best && c.drive && this.rnd() < c.drive.rate / 120 * (0.5 + r.soc)) { this.startDrive(me, best, c.drive.time); return; }
-      if (best && this.rnd() < c.rate / 120 * (0.5 + r.soc)) this.startCourt(me, best);
+      if (best && c.drive && this.rnd() < c.drive.rate / 120 * (0.5 + r.soc) * calm) { this.startDrive(me, best, c.drive.time); return; }
+      if (best && this.rnd() < c.rate / 120 * (0.5 + r.soc) * calm) this.startCourt(me, best);
     }
   }
 
