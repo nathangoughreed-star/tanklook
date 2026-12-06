@@ -18,3 +18,5 @@ One row per research request issue, kept by the coordinator from the lanes' prog
 | RR-LO-3 | `requests/RR-LO-3.md` | - | LO | Turning radius, turn rates and body bend, routine vs escape | turns | open | - |
 | RR-LO-4 | `requests/RR-LO-4.md` | - | LO | Hovering, station holding, labriform vs body-caudal swimming | hover / pectoral swimming (shared with RR-AX-3) | open | - |
 | RR-LO-5 | `requests/RR-LO-5.md` | - | LO | Gaits of bottom dwellers, shrimp and snails | crawl gaits | open | - |
+| RR-AX-5 | `requests/RR-AX-5.md` | - | AX | Gill cover and opening anatomy by family, with visible motion | per-family cover lift for ?breathe | open | - |
+| RR-AX-6 | `requests/RR-AX-6.md` | - | AX | Lips, barbels and sucker mouths in motion | mouth articulation for catfish, loaches, plecos | open | - |
