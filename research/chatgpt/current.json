@@ -943,6 +943,14 @@
       "stage": "implementing",
       "verified": "2026-12-06T02:38:42Z",
       "blocker": null
+    },
+    "R313": {
+      "next": "claude",
+      "action": "lane HN1 implementing (R302 backlog under R312)",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T03:03:57Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
