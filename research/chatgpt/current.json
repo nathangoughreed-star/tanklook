@@ -1033,6 +1033,14 @@
       "stage": "implementing",
       "blocker": "lane start needs a Nathan-triggered turn",
       "verified": "2026-12-06T06:52:01Z"
+    },
+    "R323": {
+      "next": "claude",
+      "action": "FM1: B-25 then B-14 after R316",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R316 lands first",
+      "verified": "2026-12-06T06:53:09Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
