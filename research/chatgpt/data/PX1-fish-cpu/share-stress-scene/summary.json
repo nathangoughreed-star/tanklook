@@ -1,0 +1,93 @@
+{
+ "when": "2026-12-06T13:52:02.017Z",
+ "view": "research/perf/stress-scene.json",
+ "pairs": 200,
+ "rounds": 3,
+ "size": [
+  1050,
+  850,
+  1
+ ],
+ "cores": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "load": 22,
+ "seed": 12345,
+ "exprA": "v.swim=true; v.swimAuto=false; v.sway=true; if(!v.__own){v.__own=new Map();const can=new Map();for(const d of v.drifters)d.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material)&&o.material.userData.perFish){v.__own.set(o,o.material);if(!can.has(o.geometry))can.set(o.geometry,o.material);}});v.__can=can;} for(const [o] of v.__own) o.material=v.__can.get(o.geometry);",
+ "exprB": "v.swim=true; v.swimAuto=false; v.sway=true; if(v.__own) for(const [o,m] of v.__own) o.material=m;",
+ "conditions": {
+  "idle-pinned": {
+   "runs": 3,
+   "cpuMedian": {
+    "runs": 6,
+    "values": [
+     38.1,
+     40.2,
+     44.6,
+     45.9,
+     46,
+     51.3
+    ],
+    "median": 45.9,
+    "plusMinusPct": 14.4
+   },
+   "cpuP95": {
+    "runs": 6,
+    "values": [
+     47.3,
+     50.3,
+     54.2,
+     55.2,
+     59.7,
+     69
+    ],
+    "median": 55.2,
+    "plusMinusPct": 19.7
+   },
+   "gpuMedian": {
+    "runs": 6,
+    "values": [
+     37.457,
+     38.268,
+     38.691,
+     38.995,
+     48.487,
+     48.752
+    ],
+    "median": 38.995,
+    "plusMinusPct": 14.5
+   },
+   "gpuP95": {
+    "runs": 6,
+    "values": [
+     50.816,
+     51.345,
+     51.409,
+     51.621,
+     155.901,
+     164.206
+    ],
+    "median": 51.621,
+    "plusMinusPct": 109.8
+   },
+   "pairedCpuRatioPerRun": [
+    0.889,
+    0.861,
+    0.879
+   ],
+   "pairedGpuRatioPerRun": [
+    0.992,
+    0.997,
+    1
+   ],
+   "busyBeforePct": [
+    11,
+    28,
+    53
+   ]
+  }
+ }
+}
