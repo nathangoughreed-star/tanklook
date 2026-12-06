@@ -833,10 +833,10 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "PO1: unicache rest-param GC stall fixed; 5-rep confirmation re-run in background, then consolidated package (paired stills, variant list) + review packet 2. Variant code on exp/po1-r300, not queued.",
+      "action": "PO1 fixed the grain8 flag-off bug ChatGPT found (9adb29dfd); flag-off-vs-main stills + rotated grain8/unicache rerun running (po1-rerun.sh holds gb-heavy.lock), then package update",
       "state": "executing",
       "blocker": null,
-      "verified": "2026-12-05T19:28:21Z",
+      "verified": "2026-12-06T01:04:35Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
@@ -890,11 +890,12 @@
       "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R307": {
-      "next": "nathan",
-      "action": "RF1 queued (ready/rf1-rule-sources-da8a73-3176784e1): flag judgment rows 88->41; 10 source contradictions unfixed; Nathan: (a) fix the 10 contradicted temper values via the RM1 matrix, (b) relabel sourced-flag + estimated-threshold predation lines",
-      "state": "nathan-decision",
+      "next": "none",
+      "action": "RF1 B-21 landed (f216ff06c) and live (build 4586): judgment flag rows 88->41, prey cut-offs labeled estimates. Follow-ups R310/R311. Old failed/rf1-rule-sources-da8a73-3176784e1 is superseded (delete needs Nathan; auto mode refused)",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-05T20:39:26Z"
+      "verified": "2026-12-06T01:01:05Z",
+      "blocker": null
     },
     "R306": {
       "next": "nathan",
@@ -914,24 +915,26 @@
     },
     "R309": {
       "next": "claude",
-      "action": "TW1 implementing width floor + 0.67x volume Caution + de-average rows; queues after RM1 lands",
+      "action": "TW1 fixed its 2 red tests (ruleStatus regen, bamboo shark text) and re-queued ready/tw1-tankmin-4e3d76-9cb934f74; train running",
       "state": "executing",
       "stage": "implementing",
-      "verified": "2026-12-05T20:49:37Z"
+      "verified": "2026-12-06T01:02:49Z"
     },
     "R310": {
       "next": "claude",
-      "action": "RF1 fixing 10 contradicted temper values; queues after RF1 entry 1 + RM1 land",
-      "state": "executing",
+      "action": "RF1 queues the 10 temper fixes after R309 lands (shared ruleStatus.json)",
+      "state": "dependency",
       "stage": "implementing",
-      "verified": "2026-12-05T20:50:56Z"
+      "verified": "2026-12-06T01:06:29Z",
+      "blocker": "R309 landing (TW1 entry 9cb934f74)"
     },
     "R311": {
       "next": "claude",
-      "action": "RF1 relabel sourced-flag/estimated-cutoff predation lines; with R310",
-      "state": "executing",
+      "action": "RF1 queues the predation relabel with R310 after R309 lands",
+      "state": "dependency",
       "stage": "implementing",
-      "verified": "2026-12-05T20:52:07Z"
+      "verified": "2026-12-06T01:07:38Z",
+      "blocker": "R309 landing"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
