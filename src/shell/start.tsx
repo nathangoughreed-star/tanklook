@@ -7,8 +7,7 @@ import { listLib } from '../scene/library';
 import { doorsFor, blankKinds, markWelcomed } from './logic/start';
 
 export const ANIMAL_DOOR_EVENT = 'ui2:animaldoor';
-/** The tank picker event (App listens; nothing on this sheet sends it since the 2026-11-27 revert). */
-export const PICKER_EVENT = 'ui2:tankpicker';
+export { PICKER_EVENT } from './open';   // B-14: the constant lives in open.ts, so the Animals section can send it without loading this sheet
 type DialogC = (p: { title: string; onClose: () => void; children: ComponentChildren; wide?: boolean }) => preact.VNode;
 
 export function StartSheet({ files, Dialog }: { files: Files; Dialog: DialogC }) {

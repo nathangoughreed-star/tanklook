@@ -1029,12 +1029,14 @@
       "verified": "2026-12-06T06:50:21Z"
     },
     "R322": {
-      "next": "claude",
-      "action": "BHG1 lane: start on Nathan's next turn (app refuses starts on relay turns)",
-      "state": "capacity",
+      "next": "nathan",
+      "action": "BHG1 lane (subagent in C35): behaviour gate default off, then B-34, B-35 flagged",
+      "state": "nathan-decision",
       "stage": "implementing",
-      "blocker": "lane start needs a Nathan-triggered turn",
-      "verified": "2026-12-06T06:52:01Z"
+      "blocker": null,
+      "verified": "2026-12-06T08:25:28Z",
+      "question": "Two flags to turn on? (1) B-34 speed-coupled tail beat (?beatspeed), strip research/screens/R322/beatspeed-strip.png. (2) B-35 school patch (?shoal), strip research/screens/R322/shoal-strip.png. Gate (behaviorLive.json) shipped empty.",
+      "recommendation": "(2) Yes after a 2-minute look at ?shoal: 10 danios, 2 seeds x 10 min: synchronized frames 13.6 pct to 3.4, polarization under 0.5 in 2.6 to 26 pct of frames, over 0.9 in 40 to 16, nearest neighbor 1.45 to 1.54 BL (raw research/chatgpt/data/R322/b35-sync.json). (1) Leave off until you eyeball ?beatspeed: Bainbridge-based, clamped 0.6-2.0x, changes only tail-beat rate (parity test), but only your eye can judge it."
     },
     "R323": {
       "next": "claude",
@@ -1046,19 +1048,19 @@
     },
     "R324": {
       "next": "claude",
-      "action": "FM1: B-31, B-30, B-32 (reassigned from planned GN1 lane)",
+      "action": "B-30 queued (fm1-r324-db6d056f3), B-31 queued (fm1-r324-8687fcaee); B-32 replay running (about 1 h), writeup next",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T07:07:56Z"
+      "verified": "2026-12-06T07:44:49Z"
     },
     "R325": {
       "next": "claude",
-      "action": "PO1: B-33 cadence benchmark (measure only; decides Tier 5 L6-R1 one clock)",
-      "state": "executing",
+      "action": "B-33 measured: L6-R1 one clock NOT triggered (pose steps even on light scenes; heavy-scene unevenness from swayDue throttle). Report research/chatgpt/PO1-B33-cadence-2026-12-06.md, entry ready/po1-b33-567e649c8, packet 3 on PR #3",
+      "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T07:09:16Z"
+      "verified": "2026-12-06T08:00:54Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
