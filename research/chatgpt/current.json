@@ -832,17 +832,17 @@
     },
     "R300": {
       "stage": "implementing",
-      "next": "nathan",
-      "action": "Nathan picks which variants to dogfood; then land the chosen query flags on main, off unless in the address",
-      "state": "nathan-decision",
+      "next": "claude",
+      "action": "PO1 lands ?po1=gov20 only (code entry, off by default); then dogfood in R296",
+      "state": "executing",
       "blocker": null,
-      "verified": "2026-12-06T01:22:00Z",
+      "verified": "2026-12-06T02:57:34Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
       "note": "12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local.",
-      "decision": "blocking",
+      "decision": "gov20 only (Nathan 12-06)",
       "question": "Which large-tank speed-ups may you try on your own laggy tank: softer image only while orbiting (gov20, +19-23 % in motion), faceted gravel up close (grain8, about +11-24 % planted), shadows off as a setting, smoother settled swimming at more GPU (cad)?",
       "recommendation": "Try gov20 first on your own tank; hold grain8 and cad; shadows-off only as an opt-in setting later. unicache is demoted (frame-time spikes).",
       "reason": "PO1 owner package research/chatgpt/PO1-owner-package-2026-12-05.md, rerun data research/chatgpt/data/PO1-pareto/; ChatGPT reviews 7419480214, 7447568976",
