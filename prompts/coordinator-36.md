@@ -23,6 +23,12 @@ First actions, in this order, without asking:
    - Verify the first end-to-end handoff and tell Nathan.
    - Keep the rolling backlog `research/programs/research-backlog.md` ahead of engineering: the coordinator adds rows; lanes write RR files.
    - No new coordination infrastructure unless a real integration defect needs a bounded fix.
+4b. **Research answers waiting (C35, 12-06 ~23:50):** gh#6 "RR-BV-1: Panda cory timing and activity structure" -> BV2;
+   gh#7 "RR-AX-1: Buccal and opercular ventilation, temperature and activity" -> AX2 (gates `?breathe` placeholders and D7).
+   Both are the first R333 answers: verify the whole path (bio file with classes and citations, RR file marked answered,
+   lane integrates) and report it to Nathan. `inbox.mjs` lists them as "NO R-NUMBER"; mapping RR ids to their request
+   row is an allowed bounded fix if needed. Start BV2 and AX2 now on these triggers, with PX2 and PL2.
+   Start every lane as a real session (start_session), and turn Remote Control on for each after its first turn.
 5. **Decisions.** Nathan's open decisions are listed in the handoff section. Ask each once, with pictures, then let them accumulate on the dashboard. Do not stop unrelated work while awaiting research, texture sheets or his visual decisions.
 
 Standing objectives (all in `research/decisions.md`):
@@ -39,4 +45,4 @@ Rules:
 - Failed approaches are not reopened without new evidence.
 - Defaults flip only on Nathan's decision.
 
-Close requests only on live. Verify-on-live items go into the single R296 dogfood row. When a ChatGPT-originated lane ends with results, write its `research/chatgpt/<LANE>-...-writeup-<date>.md`. Hand off at about 12 % context or 120 turns with the handoff skill. End every reply with "Build N".
+Close requests only on live. Verify-on-live items go into the single R296 dogfood row. When a ChatGPT-originated lane ends with results, write its `research/chatgpt/<LANE>-...-writeup-<date>.md`. When you hand off to Coordinator 37, the handoff skill section "verify the successor before you stop" applies (Nathan 12-06): launch it, confirm it is running and remote-accessible, tell Nathan, then stop. Hand off at about 12 % context or 120 turns with the handoff skill. End every reply with "Build N".
