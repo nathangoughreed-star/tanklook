@@ -1078,12 +1078,14 @@
       "recommendation": "Yes after a two-minute live watch of ?bhsp=pandacory; about 0.7 ms more median sim step for a 38-fish tank (light estimate, PX1 budget pending). Caveat: one 15.9 body-lengths/s peak and some mid-water time are untraced."
     },
     "R327": {
-      "next": "claude",
+      "next": "nathan",
       "action": "LO1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "executing",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:22:02Z"
+      "verified": "2026-12-06T12:22:59Z",
+      "question": "Two flagged locomotion looks need your eye, both default OFF: (1) B-34 ?beatspeed speed-coupled tail beat, clip research/screens/LO1/b34-beatspeed/clip.gif (fast vs slow danio, off left, on right, 25 fps, same seed); (2) ?glide glidier burst-and-coast schoolers, clip research/screens/LO1/glide/clip.gif. Calmer and glidier, or not?",
+      "recommendation": "Keep both off until RR-LO-1/2 answers arrive. Glide is the safer one: mean speed -3 percent, distance per kick 1.26 to 2.31 BL, matching the one measured source. B-34 code is not on main yet (still in ready/bhg1-fix-9995f7de3)."
     },
     "R328": {
       "next": "nathan",
