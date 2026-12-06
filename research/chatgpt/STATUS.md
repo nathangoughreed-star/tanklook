@@ -1,14 +1,14 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-06T01:08:53.633Z by `node scripts/status.mjs`. Source revision: origin/main 15a81a0d (Build 4600). Live: build 4586 (2b9fc41b, 2026-12-05), 14 commit(s) behind main.
+Generated 2026-12-06T02:41:14.822Z by `node scripts/status.mjs`. Source revision: origin/main 40cd2867 (Build 4635). Live: build 4627 (b1cf63a5, 2026-12-06), 8 commit(s) behind main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)
 - ready/ (waiting to land): 1
-  - ready/tw1-tankmin-4e3d76-9cb934f74 @ 9cb934f74 (2026-12-05): R309 (TW1): ruleStatus regenerated; bamboo shark verdict test names 200 gal
+  - ready/po1-docs4-52fb84715 @ 52fb84715 (2026-12-05): merge main; keep main's R300 row
 - failed/ not on main: 48 of 69 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
+  - failed/po1-docs3-bfabb47ad @ 228dfa644 (2026-12-06): queue failed: po1-docs3-bfabb47ad
+  - failed/po1-docs4-9aead1f3f @ 2adec2d1c (2026-12-06): queue failed: po1-docs4-9aead1f3f
   - failed/nostalgic-cohen-row-25029eb86 @ b4bf18f09 (2026-12-05): queue failed: nostalgic-cohen-row-25029eb86
-  - failed/rf1-rule-sources-da8a73-3176784e1 @ f4c1ee84b (2026-12-05): queue failed: rf1-rule-sources-da8a73-3176784e1
-  - failed/tw1-tankmin-4e3d76-97018d986 @ 66c8cb4cc (2026-12-05): queue failed: tw1-tankmin-4e3d76-97018d986
   - failed/ai1-assistant-b0d72971 @ 48870ea5c (2026-12-04): queue failed: ai1-assistant-b0d72971
   - failed/stoic-noyce-5ebfde-2ffec610 @ ff5f9ecd1 (2026-12-04): queue failed: stoic-noyce-5ebfde-2ffec610
   - failed/stoic-noyce-5ebfde-59acb1df @ 4087b08bc (2026-12-04): queue failed: stoic-noyce-5ebfde-59acb1df

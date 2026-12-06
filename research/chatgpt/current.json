@@ -802,11 +802,11 @@
     "R296": {
       "stage": "live",
       "next": "nathan",
-      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199, R299, R8, R85, R134, R135, R211, R215, R216 (report only what looks wrong), R303 (save bar/dot honest when storage is full; two tabs never overwrite each other), R304 (Keep/Discard on Save/Share with a growth preview open), R294/R295 (gear WeakRef)",
+      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199, R299, R8, R85, R134, R135, R211, R215, R216 (report only what looks wrong), R303 (save bar/dot honest when storage is full; two tabs never overwrite each other), R304 (Keep/Discard on Save/Share with a growth preview open), R294/R295 (gear WeakRef), R309 (bamboo shark says 200 gal and no stock tank fits; arowana fits no stock tank), R310/R311 (axolotl now warns \"too aggressive\"; a \"would eat it\" line ends \"size cut-off is our estimate\")",
       "state": "nathan-decision",
       "decision": "optional",
       "blocker": null,
-      "verified": "2026-12-05T23:31:22Z",
+      "verified": "2026-12-06T02:34:52Z",
       "evidence": [
         "all six merged and in live build f2035c71 or later (see each row)",
         "R299 folded in 12-04 (ready/ai1-assistant-b0d72971)"
@@ -858,14 +858,15 @@
       "note": "12-05: review fixes landed (9ad3b7d83). Not observed yet: a state update during a running train; CC1 dashboard view"
     },
     "R302": {
-      "next": "nathan",
-      "action": "Backlog on main (research/sprint-2026-12-04/BACKLOG.md); Nathan: approve tiers as objectives + 4 owner decisions; ChatGPT review packet submitted",
-      "state": "nathan-decision",
+      "next": "none",
+      "action": "Backlog done and approved (Tier 1, 4 owner decisions, B-10/15/20/21, R309-R311); each remaining Tier 2+ item needs its own objective approval",
+      "state": "finished",
       "stage": "verifying",
-      "verified": "2026-12-05T19:50:53Z",
+      "verified": "2026-12-06T02:45:44Z",
       "evidence": [
         "research/sprint-2026-12-04/BACKLOG.md"
-      ]
+      ],
+      "blocker": null
     },
     "R303": {
       "next": "none",
@@ -903,11 +904,12 @@
       "blocker": null
     },
     "R306": {
-      "next": "nathan",
-      "action": "TW1 queued (ready/tw1-tankmin-4e3d76-d37aa2b5c); Nathan: approve implementing the width floor per body plan + 0.67x volume Caution?",
-      "state": "nathan-decision",
+      "next": "none",
+      "action": "B-15 reproduction landed (R306); the rule change it fed became R309, approved 12-05 and live at build 4627",
+      "state": "finished",
       "stage": "verifying",
-      "verified": "2026-12-05T20:35:43Z"
+      "verified": "2026-12-06T02:44:09Z",
+      "blocker": null
     },
     "R308": {
       "next": "none",
@@ -919,27 +921,27 @@
       "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
     },
     "R309": {
-      "next": "system",
-      "action": "Landed on main 71f83fc16 (build 4613); awaiting deploy, then verification goes into R296. Bamboo shark 227->200 gal (red line 82x41 in unchanged); arowana now fits no stock tank",
-      "state": "background",
+      "next": "none",
+      "action": "Live (build 4627); verification bundled into R296 (not checked on screen by C34)",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-06T01:34:26Z",
+      "verified": "2026-12-06T02:35:59Z",
       "blocker": null
     },
     "R310": {
-      "next": "system",
-      "action": "RF1 queued ready/rf1-b21-r310b-2444198ef (93d352b3a): 10 temper values sourced (axolotl 0->2 adds 84 'too aggressive' lines), predation lines read 'sourced flag; size cut-off is our estimate', judgment rows 88->31; then verify on live via R296",
-      "state": "background",
+      "next": "none",
+      "action": "Live (build 4627); verification bundled into R296 (not checked on screen by C34)",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-06T01:38:23Z",
+      "verified": "2026-12-06T02:37:23Z",
       "blocker": null
     },
     "R311": {
-      "next": "system",
-      "action": "RF1 queued ready/rf1-b21-r310b-2444198ef (93d352b3a): 10 temper values sourced (axolotl 0->2 adds 84 'too aggressive' lines), predation lines read 'sourced flag; size cut-off is our estimate', judgment rows 88->31; then verify on live via R296",
-      "state": "background",
+      "next": "none",
+      "action": "Live (build 4627); verification bundled into R296 (not checked on screen by C34)",
+      "state": "finished",
       "stage": "implementing",
-      "verified": "2026-12-06T01:39:36Z",
+      "verified": "2026-12-06T02:38:42Z",
       "blocker": null
     }
   },

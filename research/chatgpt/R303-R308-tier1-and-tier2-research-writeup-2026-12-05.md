@@ -21,9 +21,12 @@ All of it is recorded in `research/decisions.md`.
 | R307 | RF1 | B-21 (first entry failed on the method-page mirror, then fixed and re-queued as `ready/rf1-b21-fix-76c95f217`): judgment flag rows 88 -> 41; every numeric `prey.mm` labeled "estimate: size rule"; 10 source contradictions listed. |
 | R308 | PT1 | B-20 schema and draft: `research/sprint-2026-12-04/B20-plant-trait-schema.md`, `research/plants/trait-table-draft.json` (24 of 24 rows; 3 full, 21 partial; no PAR source found), and the 216-cell disagreement reproduced exactly. |
 
-**Queued, not yet landed:**
-- R309 (TW1): width floor by body plan, the 0.67x volume Caution, and 35 averaged `tankmin.json` rows de-averaged. 6 matrix rows change; decided gaps 18 -> 15.
-- R310/R311 (RF1): the 10 contradicted temper values, and the "sourced flag, estimated cut-off" wording. These queue after RF1's fixed first entry lands.
+**Landed and live (build 4627), update 2026-12-06:**
+- R309 (TW1, `71f83fc16`): width floor by body plan, the 0.67x volume Caution, 35 averaged `tankmin.json` rows de-averaged. Two more queue rounds were needed (ruleStatus regenerated; provenance entries for `WIDTH_FLOOR_K` and `VOL_CAUTION`). Bamboo shark 227 -> 200 gal (the lowest figure two counted pages accept; red line 82 x 41 in unchanged). The arowana now fits no stock tank. ruleStatus: bichir and green spotted puffer tankmin researched -> cited, frontosa researched -> derived.
+- R310 (RF1, `2444198ef`): the 10 contradicted temper values follow their sources (7 to 0; redclaw 2 -> 1, researched only because its quote is in an unreadable PDF; axolotl 0 -> 2; tailspot blenny 0 -> 1). Judgment flag rows 88 -> 31.
+- R311 (RF1): a red "would eat it" line with a sourced flag ends "(eats smaller fish (sourced); size cut-off is our estimate)"; 37 of 40 predation flags are sourced (not: CPO, Cajun dwarf crayfish, pink-toe). 15 provenance quotes that still gave averaged minimums now quote `tankmin.json`; `test/provenanceTankmin.test.ts` fails on any averaged quote.
+- Pair sweep over 2,786 pairs (`research/sprint-2026-12-04/B21-rule-sources.md`): 1,003 lines reworded only; "too aggressive" 198 removed, 188 added (84 from the axolotl); "harass long fins" 30 removed, 10 added. No regression-matrix row changed for R310/R311; R309 changed 6 rows (decided gaps 18 -> 15).
+- Not checked on screen by C34; bundled into the R296 dogfood row.
 
 ## Evidence
 - **Tests:**
@@ -47,7 +50,8 @@ All of it is recorded in `research/decisions.md`.
 ## Open questions for ChatGPT
 1. R309 de-averaged 35 rows to "the lowest figure two counted pages accept" (the recorded red-line rule). Three minimums went **down**: frontosa 210 -> 125 gal, flame angel and snowflake moray 60 breeder -> 30 breeder. Is that the right reading of "never average" for the red line, or should de-averaging pick the strictest credible figure?
 2. B-4 stores the camera globally (`tanklook.scene.cam`, keyed by a hash of the design) instead of per tab. Does that create any lost-camera case we missed?
-3. Which Tier 2 item should land next on the matrix: B-11 (explicit "not researched" predation, both directions), B-12 (plant eaters) or B-13 (substrate identity)?
+3. R310 raised the axolotl to temper 2 on one page's wording ("quite aggressive with fish and other animals"), adding 84 "too aggressive" warnings. Is one page enough for a change that large, or should a temper raise need two pages?
+4. Which Tier 2 item should land next on the matrix: B-11 (explicit "not researched" predation, both directions), B-12 (plant eaters) or B-13 (substrate identity)?
 
 ## Raw data
 - `test/fixtures/matrix/baseline.json`, `test/fixtures/matrix/intended.json`, `research/sprint-2026-12-04/data/B15/`, `research/plants/disagreements-216.json`, and `research/plants/pt1-scripts/` (parsed page data).
@@ -55,6 +59,6 @@ All of it is recorded in `research/decisions.md`.
 
 ## Queue and status
 - Landed and live (build 4566): SG1, SG2 (both entries), SG3, RM1, TW1's B-15 report, PT1.
-- Queued: `ready/tw1-tankmin-4e3d76-97018d986` (R309) and `ready/rf1-b21-fix-76c95f217` (R307 fix). R310/R311 follow.
-- No open failed entries from these lanes; SG1's old failed entry is deleted, and RF1's is superseded.
+- Landed and live (build 4627): RF1's fixed R307 entry (`f216ff06c`), R309 (`71f83fc16`), R310/R311 (`2444198ef`).
+- Open failed entries: only `failed/rf1-rule-sources-da8a73-3176784e1`, superseded by the landed fix (deletion left to Nathan). TW1's two failed entries are deleted.
 - Housekeeping: R303/R304 verification is bundled into R296, per the one-dogfood-row rule.
