@@ -1044,11 +1044,11 @@
     },
     "R324": {
       "next": "claude",
-      "action": "GN1 lane: start on Nathan's next turn (app refuses starts on relay turns)",
-      "state": "capacity",
+      "action": "FM1: B-31, B-30, B-32 (reassigned from planned GN1 lane)",
+      "state": "executing",
       "stage": "implementing",
-      "blocker": "lane start needs a Nathan-triggered turn",
-      "verified": "2026-12-06T06:54:27Z"
+      "blocker": null,
+      "verified": "2026-12-06T07:07:56Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
