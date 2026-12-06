@@ -5,7 +5,7 @@ export interface BhParams { on: boolean; places: boolean; scene: string }
 export function bhParams(search: string = typeof location === 'undefined' ? '' : location.search): BhParams {
   const q = new URLSearchParams(search);
   const scene = q.get('scene') ?? '';
-  return { on: q.has('bh') || scene === 'bh1', places: q.has('places'), scene };
+  return { on: q.has('bh') || (scene === 'bh1' && !q.has('bhsp')), places: q.has('places'), scene };
 }
 
 /** BH4 flagged pilot (R278): short curvature-pulse turns for danio. OFF by default; `?pulse` in the URL or `window.__pulseTurn = true` before the tank builds turns it on. */
@@ -25,7 +25,13 @@ export const bhActive = (): boolean => override ?? bhParams().on;
 /** R322 go-live gate (research/behavior/bh1-first-slice.md S6): a species runs on the new behavior system for every visitor only when its id is in src/data/behaviorLive.json
  *  (empty = nobody; Nathan approves species one at a time). `?bh` / `?scene=bh1` still turns it on for all pilots for review; `__bhSet(false)` forces it off everywhere. */
 const LIVE: Record<string, unknown> = (behaviorLive as { live: Record<string, unknown> }).live;
-export const bhOnFor = (kind: string | undefined): boolean => override ?? (bhParams().on || (!!kind && Object.prototype.hasOwnProperty.call(LIVE, kind)));
+/** R326 per-species review switch: `?bhsp=pandacory,kuhli` puts only those species on the new system in any tank (default OFF; unlike `?bh` it leaves every other species and the rest of the tank alone, so one candidate for the go-live gate can be judged in a normal tank). Parsed once per search string. */
+let spKey = '', spSet: ReadonlySet<string> = new Set();
+export const bhSpecies = (search: string = typeof location === 'undefined' ? '' : location.search): ReadonlySet<string> => {
+  if (search !== spKey) { spKey = search; spSet = new Set((new URLSearchParams(search).get('bhsp') ?? '').split(',').map(t => t.trim()).filter(Boolean)); }
+  return spSet;
+};
+export const bhOnFor = (kind: string | undefined): boolean => override ?? (bhParams().on || (!!kind && (Object.prototype.hasOwnProperty.call(LIVE, kind) || bhSpecies().has(kind))));
 export const setBhActive = (on: boolean | null) => { override = on; };
 if (typeof window !== 'undefined') (window as unknown as { __bhSet?: (on: boolean | null) => void }).__bhSet = setBhActive;
 

@@ -1073,9 +1073,9 @@
       "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T12:15:18Z",
+      "verified": "2026-12-06T12:28:26Z",
       "question": "Put the panda cory on the new behavior system for every visitor (add pandacory to src/data/behaviorLive.json)? Preview in any tank with ?bhsp=pandacory; strip research/screens/BV1/pandacory-off-vs-on-strip.jpg. Old-sim corys are almost static (rest 69 %, median 0.03 body lengths/s); new ones scoot and settle (rest 43 %, median 0.21).",
-      "recommendation": "Yes after a two-minute live watch of ?bhsp=pandacory; about 0.7 ms more median sim step for a 38-fish tank (light estimate, PX1 budget pending). Caveat: one 15.9 body-lengths/s peak and some mid-water time are untraced."
+      "recommendation": "Not yet: BV1 is tracing the cory speed outliers (p95 3.5 BL/s, max 15.9) and the higher swimming height first; the 2-minute watch comes after that."
     },
     "R327": {
       "next": "nathan",
