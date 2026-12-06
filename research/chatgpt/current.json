@@ -1048,11 +1048,11 @@
     },
     "R324": {
       "next": "claude",
-      "action": "B-30 queued (fm1-r324-db6d056f3), B-31 queued (fm1-r324-8687fcaee); B-32 replay running (about 1 h), writeup next",
-      "state": "executing",
+      "action": "B-30/B-31 on the merge train, B-32 writeup queued (ba6c367c5); then live visual checks",
+      "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T07:44:49Z"
+      "verified": "2026-12-06T08:57:44Z"
     },
     "R325": {
       "next": "claude",
