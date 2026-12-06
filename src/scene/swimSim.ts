@@ -4,6 +4,7 @@
 // Fish heading is a unit vector turned at a limited rate toward a desired direction (goal + flocking + avoidance);
 // a hard projection at the end of every step keeps each centre at least its body radius out of anything solid.
 // step() allocates nothing: per-fish state lives in typed arrays, scratch values are locals.
+import { stressNow } from '../behavior/stress';
 import { rng } from '../art/paint';
 import { ACT } from './swimTypes';
 import { shoalShare } from './shoalPatch';
@@ -670,7 +671,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
         if (j === i) continue;
         const same = g >= 0 && gi[j] === g;
         const big = !same && len[j] >= L * 2.5; // BR: give way to a fish 2.5 times longer: a school parts around the angel
-        const sr = same ? L * (tight[i] ? 1.7 : 2.4) : big ? len[j] * 1.2 + L * 1.6 : (L + len[j]) * 0.8;
+        const sr = same ? L * (tight[i] ? 1.7 : 2.4) * (1 - 0.25 * stressNow()) : big ? len[j] * 1.2 + L * 1.6 : (L + len[j]) * 0.8;
         const dx = px[i] - px[j]; if (dx > sr || dx < -sr) continue;
         const dz = pz[i] - pz[j]; if (dz > sr || dz < -sr) continue;
         const dy = py[i] - py[j]; if (dy > sr || dy < -sr) continue;

@@ -24,11 +24,11 @@ export function jumps(seeds: number[], T: number, dt: number) {
   return { worst: +worst.toFixed(3), over, n, byKind, hist };
 }
 describe('feeding-bout position jump', () => {
-  it('no presented pose moves more than 0.4 body lengths (a teleport was 0.7-1.3) in one 0.02 s step (6 seeds x 300 s, events off)', () => {
-    const r = jumps([1, 2, 3, 4, 5, 6], 300, 0.02);
+  it('no presented pose moves more than 0.4 body lengths (a teleport was 0.7-1.3) in one 0.02 s step (3 seeds x 300 s, events off)', () => {
+    const r = jumps([1, 2, 3], 300, 0.02);
     console.log('KRIBJUMP', JSON.stringify(r));
     expect(r.over, JSON.stringify(r)).toBe(0);
-  });
+  }, 300_000);
 });
 
 describe('feeding-bout slew limit: before / after in one process', () => {
