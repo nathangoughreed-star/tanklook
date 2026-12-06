@@ -1622,9 +1622,9 @@
    },
    "pairs": {},
    "plants": {
-    "substrateRead": "sb-ada-amazonia -> gravel",
+    "substrateRead": "sb-ada-amazonia -> soil",
     "fit": {
-     "carpet": "struggles (needs sand, fine gravel or soil to root in)",
+     "carpet": "thrives",
      "stem": "thrives"
     },
     "notes": []
