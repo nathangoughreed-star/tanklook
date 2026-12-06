@@ -1030,11 +1030,11 @@
     },
     "R322": {
       "next": "claude",
-      "action": "BHG1 lane: start on Nathan's next turn (app refuses starts on relay turns)",
-      "state": "capacity",
+      "action": "PO1 (reassigned from planned BHG1): behaviour gate default off, then B-34, B-35 flagged",
+      "state": "executing",
       "stage": "implementing",
-      "blocker": "lane start needs a Nathan-triggered turn",
-      "verified": "2026-12-06T06:52:01Z"
+      "blocker": null,
+      "verified": "2026-12-06T08:01:52Z"
     },
     "R323": {
       "next": "claude",
