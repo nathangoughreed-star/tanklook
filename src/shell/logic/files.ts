@@ -12,7 +12,7 @@ type St = Storage | undefined;
 
 export type FileAction = 'new' | 'open' | 'saveas' | 'share' | 'download';
 export const FILE_MENU: readonly { id: FileAction; label: string; hint: string }[] = [
-  { id: 'new', label: 'New', hint: 'Start an empty tank' },
+  { id: 'new', label: 'New', hint: 'Start a new tank' },
   { id: 'open', label: 'Open…', hint: 'Your saved tanks, the examples, a file or a share link' },
   { id: 'saveas', label: 'Save as…', hint: 'A new name, a file, or a share link' },
   { id: 'share', label: 'Share link', hint: 'Copy a link to this tank' },
