@@ -8,6 +8,7 @@
 import type { AffordanceMap, Place } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
+import { stressNow, STRESS_FX } from './stress';
 import { Encounters, type CourtSpec, type DispSpec } from './displays';
 
 export type Behavior = 'rest' | 'forage' | 'explore' | 'follow' | 'hide' | 'home' | 'air' | 'display';
@@ -75,7 +76,8 @@ export class Mind {
     move('company', mates > 0 && (doing === 'follow' || mates >= 2 || doing === 'rest'), 0.4 + 1.2 * p.sociability);
     // security: drifts to a level built from nearby cover, companions and boldness (low = skittish); a fright knocks it down
     const target = Math.max(0.1, Math.min(1, 0.2 + 0.45 * cover + 0.08 * Math.min(mates, 4) + 0.5 * (p.boldness - 0.3)));
-    d.security += (target - d.security) * Math.min(1, dt * (0.03 + 0.05 * p.boldness));
+    const sk = stressNow(), tgt = sk > 0 ? Math.max(0.1, target - STRESS_FX.security * sk) : target; // L4-R7 (flag `?stress`): a crowded tank lowers the security level it settles at
+    d.security += (tgt - d.security) * Math.min(1, dt * (0.03 + 0.05 * p.boldness));
     d.social = Math.max(0, Math.min(1, d.social + ((rival > 0 ? 0.012 : -0.02) * (0.5 + p.aggression)) * dt));
     if (s.airPerHour) d.air = Math.min(1, d.air + dt * (s.airPerHour / 3600) * (0.6 + 0.8 * p.activity));
   }
@@ -93,6 +95,7 @@ export class Mind {
     sc.follow = w('follow') * d.company * (0.3 + 1.4 * p.sociability) * (0.6 + 0.6 * d.security);
     sc.hide = w('hide') * Math.max(0, 0.65 - d.security) * 3 * (1.3 - p.boldness);
     sc.home = w('home') * (0.3 + 0.7 * d.rest) * (0.5 + 0.5 * (1 - d.security) + 0.3 * (1 - p.boldness));
+    { const k = stressNow(); if (k > 0) { sc.hide! *= 1 + STRESS_FX.hide * k; sc.follow! *= 1 + STRESS_FX.follow * k; sc.explore! *= 1 - STRESS_FX.explore * k; } } // L4-R7 (flag `?stress`)
     sc.air = w('air') * (this.needsAir ? 100 : 0);
     let best: Behavior = 'rest', bv = -1;
     for (const b of BEHAVIORS) {

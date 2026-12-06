@@ -10,7 +10,9 @@ import { makeBehaviorSim } from './tailSim';
 import { makeUndulatorSim } from './undSim';
 import { flexOld } from './schoolFlex';
 import { makePulse } from './pulseTurn';
-import { pulseOn, liveSimFlags } from './params';
+import { pulseOn, liveSimFlags, stressOn, stressForcedLevel } from './params';
+import { setStress, stressOf } from './stress';
+import { stockingMemo } from '../scene/stocking';
 import type { SwimOpts } from '../scene/swimTypes';
 const simOpts = (n: number): SwimOpts | undefined => (pulseOn() || liveSimFlags() ? { ...(pulseOn() ? { pulse: makePulse(n) } : {}), ...liveSimFlags() } : undefined); // flags, all off by default
 
@@ -19,6 +21,7 @@ export type BhMixSim = SwimSim & { mind(id: number): Mind | null; behavior(id: n
 export function makeMixedSim(specs: SwimmerSpec[], field: SwimField, seed: number, world: { S: TankSetup; T: Tank }, gate: (kind: string | undefined) => boolean = () => true): BhMixSim {
   const mine = specs.filter(s => bodyOf(s.kind) === 'tail' && gate(s.kind)), eels = specs.filter(s => bodyOf(s.kind) === 'und' && gate(s.kind)), rest = specs.filter(s => !mine.includes(s) && !eels.includes(s)); // R322: `gate` (roam.ts passes bhOnFor, the behaviorLive.json gate): a pilot species not yet live keeps the old sim
   if (!mine.length && !eels.length) return Object.assign(flexOld(makeSwimSim(specs, field, seed, simOpts(specs.length)), specs), { mind: () => null, behavior: () => '', map: null, colony: null });
+  setStress(stressOn() ? stressForcedLevel() ?? stressOf(stockingMemo(world.S).percent) : 0); // L4-R7 (`?stress`, default off): the stocking verdict as a 0..1 stress level
   const map = buildAffordance(world.S, world.T);
   const colony = sharedColony(world.S); colony.reset(e => e.kind === 'bristlenose'); // the pleco (cling sim) stays; the bodies built here replace the rest
   const bh = mine.length ? makeBehaviorSim(mine, map, seed, colony) : null, und = eels.length ? makeUndulatorSim(eels, map, seed, colony) : null, old = rest.length ? flexOld(makeSwimSim(rest, field, seed, simOpts(rest.length)), rest) : null;
