@@ -3,9 +3,10 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { FINART, FINART_U, finDraw } from '../src/render/finArt';
 import { mouthDraw } from '../src/render/mouth';
 import fishSrc from '../src/render/fish3d.ts?raw';
+import roamSrc from '../src/render/roam.ts?raw';
 
 let T = 0;
-beforeEach(() => { FINART.on = false; FINART.force = null; FINART.now = () => T; T = 1; FINART_U.uPecBrk.value = 0.7; });
+beforeEach(() => { FINART.on = false; FINART.force = null; FINART.turn = null; FINART.rev = null; FINART_U.uPecTurn.value = 0.4; FINART_U.uPecRev.value = 0.4; FINART.now = () => T; T = 1; FINART_U.uPecBrk.value = 0.7; });
 
 describe('finArt', () => {
   it('default is off', () => { expect(FINART.on).toBe(false); });
@@ -42,13 +43,30 @@ describe('finArt', () => {
   it('shader: flag off compiles the new terms OUT (the default program is main text); flag on adds them', () => {
     const src: string = fishSrc;
     expect(src).toContain("'mix(-0.08, 0.3, flO);'"); expect(src).toContain("flexVert(FINART.on)");
-    expect(src).toContain("(FINART.on ? ' uniform float uPecBrk;' : '')"); expect(src).toContain('FINART.on ? { uPecBrk: FINART_U.uPecBrk } : {}');
-    expect(src).toContain('mix(mix(-0.08, 0.3, flO), 0.55, uPecBrk)');
+    expect(src).toContain("(FINART.on ? ' uniform float uPecBrk, uPecTurn, uPecRev;' : '')"); expect(src).toContain('FINART.on ? { uPecBrk: FINART_U.uPecBrk, uPecTurn: FINART_U.uPecTurn, uPecRev: FINART_U.uPecRev } : {}');
+    expect(src).toContain('mix(mix(mix(-0.08, 0.3, flO), 0.55, uPecBrk), 0.55, max(0.0, -aFin.y * uPecTurn)) + 0.15 * uPecRev');
   });
 
   it('cost: per-call time recorded (flag on), far under the 0.4 ms CPU reserve for 100 fish', () => {
     FINART.on = true; const uds = Array.from({ length: 100 }, () => ({ calm: 0.5 } as Record<string, unknown>)); const N = 300;
     const t0 = performance.now(); for (let k = 0; k < N; k++) { T += 0.016; for (const u of uds) { u.calm = 0.5 + 0.5 * Math.sin(k * 0.1); finDraw(u); } } const msPerFrame = (performance.now() - t0) / N;
     console.log('finDraw ms per frame, 100 fish:', msPerFrame.toFixed(4)); expect(msPerFrame).toBeLessThan(0.4);
+  });
+
+  it('off: pecTurn / pecRev in userData are ignored and the uniforms are reset to 0', () => {
+    const ud: Record<string, unknown> = { calm: 1, pecTurn: 1, pecRev: 1 }; finDraw(ud);
+    expect(FINART_U.uPecTurn.value).toBe(0); expect(FINART_U.uPecRev.value).toBe(0); expect(Object.keys(ud).sort()).toEqual(['calm', 'pecRev', 'pecTurn']);
+  });
+
+  it('on: pecTurn is clamped to -1..1 and pecRev to 0..1; the stills hooks win', () => {
+    FINART.on = true; const ud: Record<string, unknown> = { calm: 1, pecTurn: -3, pecRev: 5 }; finDraw(ud);
+    expect(FINART_U.uPecTurn.value).toBe(-1); expect(FINART_U.uPecRev.value).toBe(1);
+    ud.pecTurn = 0.4; ud.pecRev = 0.2; T += 0.016; finDraw(ud); expect(FINART_U.uPecTurn.value).toBeCloseTo(0.4, 9); expect(FINART_U.uPecRev.value).toBeCloseTo(0.2, 9);
+    FINART.turn = 0.9; FINART.rev = 0; T += 0.016; finDraw(ud); expect(FINART_U.uPecTurn.value).toBe(0.9); expect(FINART_U.uPecRev.value).toBe(0);
+    delete ud.pecTurn; delete ud.pecRev; FINART.turn = null; FINART.rev = null; T += 0.016; finDraw(ud); expect(FINART_U.uPecTurn.value).toBe(0); expect(FINART_U.uPecRev.value).toBe(0);
+  });
+
+  it('roam.ts forwards the three pec fields only under FINART.on (flag off writes nothing: source guard)', () => {
+    expect(roamSrc).toContain('if (FINART.on) { const pp = p as { pecBrake?: number; pecTurn?: number; pecRev?: number }; m.userData.pecBrake = pp.pecBrake; m.userData.pecTurn = pp.pecTurn; m.userData.pecRev = pp.pecRev; }');
   });
 });
