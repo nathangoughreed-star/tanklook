@@ -227,50 +227,81 @@ Handed to the next fish-behavior chat (proposed ID BH4, `prompts/lane-BH4.md`). 
 ## Older sections
 Moved to HANDOFF-archive.md (verbatim, newest first): on 2026-10-27 everything before 2026-10-26; on 2026-12-06 (C34) the lane sections of 2026-11-25..11-28 and the C33 -> C34 coordinator handoff.
 
-## Coordinator handoff 2026-12-06 (C34 -> C35)
-**Start here (C35):** brief `prompts/coordinator-35.md`. C34 was local_1245e300-8b30-47b6-8e05-364935689187; lanes it started report to it until told otherwise.
+## Coordinator handoff 2026-12-06 (C35 -> C36)
+**Start here (C36):** brief `prompts/coordinator-36.md`. C35 is the chat titled "Coordinator 35", started by C34 (local_1245e300-8b30-47b6-8e05-364935689187).
 
-**State at handoff (12-06 about 02:45 UTC):**
-- origin/main is about build 4636; live is 4627. Everything after 4627 is docs or state. Merge queue, light lane and train are green.
-- **R302 is done.** `research/sprint-2026-12-04/BACKLOG.md` lists B-1 to B-35, with tiers, challenge passes and the decisions table. Nathan's approvals are in `research/decisions.md` (12-05):
-  - Tier 1;
-  - the 4 owner decisions ("I take your rec"); the first-visit question is postponed;
-  - parallel lanes B-10, B-15, B-21, and B-20 (research and schema only, no migration);
-  - R309-R311 ("Approve all three").
-- **Landed and live:**
-  - SG1/SG2/SG3: Tier 1 save safety, R303/R304. C34 checked Keep/Discard and the reload on tanklook.com.
-  - RM1: B-10 regression matrix, R305.
-  - TW1: B-15 report (R306), then R309 (width floor, 0.67x Caution, de-averaged tankmin; bamboo shark 227 -> 200 gal, arowana fits no stock tank).
-  - RF1: B-21 (R307), then R310 (10 temper values; axolotl 0 -> 2 adds 84 "too aggressive" lines) and R311 (predation lines say "size cut-off is our estimate"; judgment rows 88 -> 31).
-  - PT1: B-20 plant trait schema and draft (R308).
-- **Live verification:** all of it is bundled into R296; the source rows are finished.
-- **ChatGPT writeups** (both on main; Nathan sends them back):
-  - `research/chatgpt/R302-audit-backlog-writeup-2026-12-05.md`
-  - `research/chatgpt/R303-R308-tier1-and-tier2-research-writeup-2026-12-05.md`, which also covers R309-R311. Its open questions: de-averaging lowered 3 minimums (frontosa 210 -> 125 gal); the axolotl temper raise rests on one page; which Tier 2 item goes next.
+C35's program lanes were IN-PROCESS SUBAGENTS of the C35 chat, not sessions. They can't move to C36, and their reports land in C35. C36 continues them as real sessions from the briefs below. Each lane's state lives in its program file under `research/programs/`.
 
-**Lanes:**
-- **PO1** local_5a334d8d-d329-4548-b3ce-58cbab778aae (R300; side session of C33). The package is done after 2 ChatGPT reviews plus 1 correction; that is the limit, so no further packet.
-  - Fixed: the grain8 flag-off parity bug (9adb29dfd). unicache is demoted (frame-time tail regression).
-  - Docs entry `ready/po1-docs4-52fb84715` was in the train; it replaces the conflicted `failed/po1-docs3-bfabb47ad` and `failed/po1-docs4-9aead1f3f`. PO1 deletes those after it lands. Confirm it landed.
-  - **R300 waits on Nathan:** which variants go on main, off unless named in the address (`?po1=gov20` etc.), for him to try on his own tank. C34 recommends gov20 only, holding grain8 and cad; shadows-off maybe later as an opt-in setting.
-  - Pictures: `research/chatgpt/data/PO1-pareto/images/planted-close-triple.png` and `planted-gravel-crop.png`. On his pick, PO1 lands the chosen flags (code, train) and he dogfoods.
-- **RF1** local_03e2b4ee-cf77-408b-81b1-b20c58e18e01: finished. Offer to archive.
-- **LM2** local_35c78486-4d00-4f54-9961-fb451915e36c (R229): HELD; Nathan is not waiving the failed criterion. Leave it.
-- **C33** local_4f94d663-5b47-4ff7-9b1d-380f7949c2f3: keep it until PO1 is done (archiving C33 archives PO1).
-- **Archived 12-05/06 on Nathan's yes:** SG1, SG2, SG3, RM1, PT1, TW1, C32 (with PF2, FP1, WK1, PF3, BH5; FP1's R276 work was confirmed on main).
+**State at handoff (12-06 evening):**
+- origin/main is about build 5024; live is 5022.
+- Nathan's decisions this unit are in `research/decisions.md` (12-06 rows):
+  - R300 gov20 only;
+  - the R312 standing R302 objective;
+  - D1/D3/D4/D5;
+  - the four programs R326-R330;
+  - R329 hardware targets (`research/programs/hardware-targets.md`, verbatim);
+  - R331-R333.
+- Program charter: `research/programs/PROGRAMS.md`.
+- Research backlog: `research/programs/research-backlog.md` (C36 keeps it), 18 open RR files under `research/programs/requests/`.
+
+**Queue at handoff:**
+- **ready:**
+  - `ax1-articulation-7307592b3`: R332 `?detail=1` slice plus `fish-detail-allocation.md` plus RR-AX-7.
+  - `lo1-locomotion-2-6ca619a1b`: sim guard test extended for `?detail`.
+  - `worktree-agent-ab84fde39ba54bc65-2de440da9`: PL1 inventory, `?pl1` lotus/lettuce flag, base stills.
+- `bv1-behavior-7522521c6`: R326 evidence and cost test, requeued after `failed/bv1-behavior-b53651dd0`, which flaked at 0.331 ms vs a 0.3 limit on CI; the bound is now 1.5 ms absolute, +1.0 ms over the old sim. Also `state-R326-BV1-75844ba2` (light lane), unchecked.
+- `px1-bench-0812812c4` and `px1-bench-d89c7fcae`: bench page plus hardened retention gate and lazy fishu record; then performance.md section 11, "State for PX2". Bench URLs after deploy: `https://tanklook.com/?bench=clownnano|planted|blackwater|stress`, options `&mode=swim|orbit|both&secs=N&soak=1`.
+- PX1's fishu normal-loop run output (`research/chatgpt/data/PX1-fishu/loop/`, in PX1's worktree `.claude/worktrees/agent-a6c504d41bf4ec5b3`) is untracked and unanalyzed; PX2 reruns or rescues it.
+- **Stale, deletable (commits on main):** `failed/pf3-a6a-6d9bcb38`, `failed/wk1-plant-worker-cleanup-1d611d97`.
+
+**Programs:**
+- **BV1 behavior (R326), parked.**
+  - Panda cory on the new system: `?bhsp=pandacory`. LO1 fixed fish passing through cave walls (5845c8254, live).
+  - Trace max 16.6 -> 7.9 BL/s.
+  - PX1's settled cost: +0.1 ms p50 sim step for 4 corys, about 0.025 ms per extra cory, inside the 0.6 ms reserve. Notes file BV1-cost-settled.md; data `research/chatgpt/data/PX1-bv1-settle/` rides PX1's last entry.
+  - Strip sent to Nathan: `research/screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg`.
+  - On Nathan's "go": add pandacory to `src/data/behaviorLive.json` (BV2).
+- **LO1 locomotion (R327), parked on research RR-LO-1..5.**
+  - Landed: caef3d49e, pec feed 8ae467095, cory fix 5845c8254, `?pulse` probe and strip, sim guard `test/simDrawGuard.test.ts`.
+  - R327 dashboard question: which flags to review first; is `?glide` acceptable as tuned. LO1 recommends `?pivot` + `?glide` together on the danio school. C35 recommends keeping `?glide` off until RR-LO-2, because the glide ratio is 0.405 vs 0.45-0.60 and the slow share is 19.6 % vs under 15 %.
+  - `?pulse` stays off for schools: turning 1.13-1.19x, reversals +55-75 %.
+  - Pleco floor-suck: nothing to fix (p95 3.1 mm).
+  - Parked: glide tuning (RR-LO-2), startle C-bend (RR-LO-3).
+- **AX1 articulation (R328), parked.**
+  - Flags `?breathe`, `?finart`, `?strike`, `?lips` are off by default. Decision sheet: `research/programs/articulation-decisions.md`.
+  - R332 lead: design `research/programs/fish-detail-allocation.md`, flag `?detail=1`, AX1 channels only.
+  - Next for R332: animation sampling, once PX measures. Sampling-safe vs full-rate fields are in performance.md "State for PX2", copied from LO1's note.
+- **PX1 performance (R329).**
+  - Hardware targets are folded into `performance.md` section 10.
+  - fishu (option A, `?po1=fishu`) is merged, default off.
+  - ChatGPT PR #3 comment 7462876880 says keep it experimental until flag-off resource parity and normal-loop validation are done. Comment 7456876002 asks to correct the retention budget baseline and harden the gate. Neither is done yet, and Nathan was told fishu is not ready.
+  - Limiter table: `research/chatgpt/PX1-limiter-lower-end-2026-12-06.md`. Typical tanks are GPU-bound at the Iris Xe tier: GPU is 1.3-2x over the line, CPU is near it.
+  - Next steps are in performance.md "State for PX2" (PX1 was told to write it before stopping).
+- **PL1 plant visual completeness (R331).**
+  - 15 of 24 confirmed. Priority: lotus, lettuce, hornwort/anacharis, sagittaria/hairgrass, floaters, then textured-plant deficiencies.
+  - `?pl1` flag. Image-generation requests: `research/programs/plant-texture-requests.md` (8, Nathan's to act on).
+  - C35 held the first strip: lotus cameras unmatched, lotus still a lump. PL1 was told to rework it from photos, match the cameras and prove flag-off parity.
+  - State: plant-visual.md "State for PL2".
+- **R332 fish detail by size:** AX lead, PX measures, LO guards. Brief: `research/programs/fish-detail-allocation.md` and the decisions row.
+- **R333 research pipeline:** ChatGPT's hourly automation answers RR files as GitHub issues. As of C35's last inbox, no answer issue has arrived.
+  - C36 verifies the first end-to-end handoff: issue -> `research/bio/<topic>.md` with classes and citations -> request file marked answered -> lane integrates.
+  - Run `node scripts/inbox.mjs` at every check.
 
 **Waiting on Nathan:**
-- The R300 pick.
-- R296 dogfood list: now includes R303, R304, R294/R295, R309, R310/R311.
-- Deleting `failed/rf1-rule-sources-da8a73-3176784e1` (superseded; auto mode refuses remote branch deletes).
-- **Next objectives:** nothing else is authorized. Every other Tier 2+ BACKLOG item needs his objective approval: B-11 explicit "not researched" predation both directions, B-12 plant eaters, B-13 substrate identity, price overrides, the B-20 migration and others. Suggest; don't start. Tiers are priorities, not barriers (memory `parallelism-by-capacity`).
+- R326 two-minute watch at `?bhsp=pandacory`, go or hold.
+- D6 filtration: C35 recommends option c, drop the meter and keep "filter rated for your tank size".
+- D2 / R327 `?beatspeed` and `?glide`: keep off until RR-LO-1/2.
+- D7 `?breathe`: approve the idea, hold the default until RR-AX-1.
+- D8 strike look on the oscar: approve.
+- fishu default: not ready (see PX1).
+- PL strips, when ready.
+- Archiving finished chats on his yes: HN1, RF1, PR1, PE1, FM1 and the idle side chats.
 
-**Process changes this unit:**
-- `check` step 11b (user skill, Nathan 12-06 "Yes, add it"): every ChatGPT ACTION comment since the last check is fetched in full and traced to proof the owner lane handled it. On first run both were handled.
-- `check` step 10 now uses `node cc-command.mjs reconcile/list yourarium` in the Control Center (there is no data/decisions folder).
-- **Lessons:**
-  - state-set states are `executing|background|dependency|capacity|...` (not "waiting"); use `--wait` for sequential updates (concurrent creates raced).
-  - Code entries that touch rules need `GEN_RULE_STATUS=1 npx vitest run test/hvNoRedAudit.test.ts` plus provenance entries for new constants (TW1 took 3 queue rounds).
-  - Entries containing scripts or zips ride the train, not the light lane.
+**Lessons:**
+- Subagent lanes get one SubagentHandback; every later report must come by SendMessage to main.
+- Subagents die with the coordinator chat, so long programs should be real sessions.
+- Per-frame A/B is invalid for sim switches, because each switch rebuilds the sim (the 80 ms artifact). PX1 uses block-alternating ABBA.
+- Sampling profilers inflated the cory step about 4x. Never relay a cost before a production-build A/B.
+- Timing asserts in vitest need CI-robust bounds (the BV1 failure).
 
-**Chat IDs used by C34 (never reuse):** SG1, SG2, SG3, RM1, TW1, RF1, PT1. Next coordinator: Coordinator 35.
+**Chat IDs used by C35 (never reuse):** BV1, LO1, AX1, PX1, PL1. Next lane IDs: BV2, LO2, AX2, PX2, PL2. Next coordinator: Coordinator 36.

@@ -1,6 +1,54 @@
 # HANDOFF archive
 Finished lane and feature sections moved out of HANDOFF.md on 2026-10-16, verbatim, newest first.
 
+## Coordinator handoff 2026-12-06 (C34 -> C35)
+**Start here (C35):** brief `prompts/coordinator-35.md`. C34 was local_1245e300-8b30-47b6-8e05-364935689187; lanes it started report to it until told otherwise.
+
+**State at handoff (12-06 about 02:45 UTC):**
+- origin/main is about build 4636; live is 4627. Everything after 4627 is docs or state. Merge queue, light lane and train are green.
+- **R302 is done.** `research/sprint-2026-12-04/BACKLOG.md` lists B-1 to B-35, with tiers, challenge passes and the decisions table. Nathan's approvals are in `research/decisions.md` (12-05):
+  - Tier 1;
+  - the 4 owner decisions ("I take your rec"); the first-visit question is postponed;
+  - parallel lanes B-10, B-15, B-21, and B-20 (research and schema only, no migration);
+  - R309-R311 ("Approve all three").
+- **Landed and live:**
+  - SG1/SG2/SG3: Tier 1 save safety, R303/R304. C34 checked Keep/Discard and the reload on tanklook.com.
+  - RM1: B-10 regression matrix, R305.
+  - TW1: B-15 report (R306), then R309 (width floor, 0.67x Caution, de-averaged tankmin; bamboo shark 227 -> 200 gal, arowana fits no stock tank).
+  - RF1: B-21 (R307), then R310 (10 temper values; axolotl 0 -> 2 adds 84 "too aggressive" lines) and R311 (predation lines say "size cut-off is our estimate"; judgment rows 88 -> 31).
+  - PT1: B-20 plant trait schema and draft (R308).
+- **Live verification:** all of it is bundled into R296; the source rows are finished.
+- **ChatGPT writeups** (both on main; Nathan sends them back):
+  - `research/chatgpt/R302-audit-backlog-writeup-2026-12-05.md`
+  - `research/chatgpt/R303-R308-tier1-and-tier2-research-writeup-2026-12-05.md`, which also covers R309-R311. Its open questions: de-averaging lowered 3 minimums (frontosa 210 -> 125 gal); the axolotl temper raise rests on one page; which Tier 2 item goes next.
+
+**Lanes:**
+- **PO1** local_5a334d8d-d329-4548-b3ce-58cbab778aae (R300; side session of C33). The package is done after 2 ChatGPT reviews plus 1 correction; that is the limit, so no further packet.
+  - Fixed: the grain8 flag-off parity bug (9adb29dfd). unicache is demoted (frame-time tail regression).
+  - Docs entry `ready/po1-docs4-52fb84715` was in the train; it replaces the conflicted `failed/po1-docs3-bfabb47ad` and `failed/po1-docs4-9aead1f3f`. PO1 deletes those after it lands. Confirm it landed.
+  - **R300 waits on Nathan:** which variants go on main, off unless named in the address (`?po1=gov20` etc.), for him to try on his own tank. C34 recommends gov20 only, holding grain8 and cad; shadows-off maybe later as an opt-in setting.
+  - Pictures: `research/chatgpt/data/PO1-pareto/images/planted-close-triple.png` and `planted-gravel-crop.png`. On his pick, PO1 lands the chosen flags (code, train) and he dogfoods.
+- **RF1** local_03e2b4ee-cf77-408b-81b1-b20c58e18e01: finished. Offer to archive.
+- **LM2** local_35c78486-4d00-4f54-9961-fb451915e36c (R229): HELD; Nathan is not waiving the failed criterion. Leave it.
+- **C33** local_4f94d663-5b47-4ff7-9b1d-380f7949c2f3: keep it until PO1 is done (archiving C33 archives PO1).
+- **Archived 12-05/06 on Nathan's yes:** SG1, SG2, SG3, RM1, PT1, TW1, C32 (with PF2, FP1, WK1, PF3, BH5; FP1's R276 work was confirmed on main).
+
+**Waiting on Nathan:**
+- The R300 pick.
+- R296 dogfood list: now includes R303, R304, R294/R295, R309, R310/R311.
+- Deleting `failed/rf1-rule-sources-da8a73-3176784e1` (superseded; auto mode refuses remote branch deletes).
+- **Next objectives:** nothing else is authorized. Every other Tier 2+ BACKLOG item needs his objective approval: B-11 explicit "not researched" predation both directions, B-12 plant eaters, B-13 substrate identity, price overrides, the B-20 migration and others. Suggest; don't start. Tiers are priorities, not barriers (memory `parallelism-by-capacity`).
+
+**Process changes this unit:**
+- `check` step 11b (user skill, Nathan 12-06 "Yes, add it"): every ChatGPT ACTION comment since the last check is fetched in full and traced to proof the owner lane handled it. On first run both were handled.
+- `check` step 10 now uses `node cc-command.mjs reconcile/list yourarium` in the Control Center (there is no data/decisions folder).
+- **Lessons:**
+  - state-set states are `executing|background|dependency|capacity|...` (not "waiting"); use `--wait` for sequential updates (concurrent creates raced).
+  - Code entries that touch rules need `GEN_RULE_STATUS=1 npx vitest run test/hvNoRedAudit.test.ts` plus provenance entries for new constants (TW1 took 3 queue rounds).
+  - Entries containing scripts or zips ride the train, not the light lane.
+
+**Chat IDs used by C34 (never reuse):** SG1, SG2, SG3, RM1, TW1, RF1, PT1. Next coordinator: Coordinator 35.
+
 ## Coordinator handoff 2026-12-05 (C33 -> C34)
 **Start here (C34):** brief `prompts/coordinator-34.md`. (1) `check`, starting with `node scripts/current-sync.mjs --write`. (2) Take ownership of PO1, PF2 and LM2. (3) Work unit R302: `research/sprint-2026-12-04/BACKLOG.md`. C33 was local_4f94d663-5b47-4ff7-9b1d-380f7949c2f3; the lanes it started still report to it until told otherwise.
 
