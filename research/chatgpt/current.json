@@ -1054,11 +1054,11 @@
     },
     "R325": {
       "next": "claude",
-      "action": "PO1: B-33 cadence benchmark (measure only; decides Tier 5 L6-R1 one clock)",
-      "state": "executing",
+      "action": "B-33 measured: L6-R1 one clock NOT triggered (pose steps even on light scenes; heavy-scene unevenness from swayDue throttle). Report research/chatgpt/PO1-B33-cadence-2026-12-06.md, entry ready/po1-b33-567e649c8, packet 3 on PR #3",
+      "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T07:09:16Z"
+      "verified": "2026-12-06T08:00:54Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
