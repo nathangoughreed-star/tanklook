@@ -1,0 +1,82 @@
+{
+ "when": "2026-12-06T18:12:41.334Z",
+ "view": "research/perf/stress-scene.json",
+ "pairs": 120,
+ "rounds": 2,
+ "size": [
+  1050,
+  850,
+  1
+ ],
+ "cores": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "load": 22,
+ "seed": 12345,
+ "exprA": "v.swim=true; v.swimAuto=false; v.sway=true; const L=v.__lim??=(()=>{const FL=['plantClip','fish','fishCard','solid','frost','sub','room','card','post','plain','glow'],ms=[];for(const vp of v.active)vp.scene.traverse(o=>{if((o.isMesh||o.isPoints||o.isLine)&&o.material&&o.visible)ms.push(o)});const g={fish:[],plants:[],other:[]};for(const o of ms){const m=[].concat(o.material)[0],u=m.userData??{},k=FL.filter(x=>u[x]).join('+');(/fish/.test(k)||u.perFish?g.fish:/plantClip/.test(k)?g.plants:g.other).push(o)}g.all=[...g.fish,...g.plants,...g.other];return g})(); for(const o of L.all)o.visible=true;",
+ "exprB": "v.swim=true; v.swimAuto=false; v.sway=true; const L=v.__lim??=(()=>{const FL=['plantClip','fish','fishCard','solid','frost','sub','room','card','post','plain','glow'],ms=[];for(const vp of v.active)vp.scene.traverse(o=>{if((o.isMesh||o.isPoints||o.isLine)&&o.material&&o.visible)ms.push(o)});const g={fish:[],plants:[],other:[]};for(const o of ms){const m=[].concat(o.material)[0],u=m.userData??{},k=FL.filter(x=>u[x]).join('+');(/fish/.test(k)||u.perFish?g.fish:/plantClip/.test(k)?g.plants:g.other).push(o)}g.all=[...g.fish,...g.plants,...g.other];return g})(); for(const o of L.all)o.visible=true; for(const o of L.other)o.visible=false;",
+ "conditions": {
+  "idle-pinned": {
+   "runs": 2,
+   "cpuMedian": {
+    "runs": 4,
+    "values": [
+     39.1,
+     40.4,
+     41.9,
+     43.6
+    ],
+    "median": 41.9,
+    "plusMinusPct": 5.4
+   },
+   "cpuP95": {
+    "runs": 4,
+    "values": [
+     45.1,
+     47.6,
+     49.5,
+     51.3
+    ],
+    "median": 49.5,
+    "plusMinusPct": 6.3
+   },
+   "gpuMedian": {
+    "runs": 4,
+    "values": [
+     32.113,
+     34,
+     45.693,
+     47.693
+    ],
+    "median": 45.693,
+    "plusMinusPct": 17
+   },
+   "gpuP95": {
+    "runs": 4,
+    "values": [
+     37.29,
+     45.36,
+     53.886,
+     65.185
+    ],
+    "median": 53.886,
+    "plusMinusPct": 25.9
+   },
+   "pairedCpuRatioPerRun": [
+    1.076,
+    1.071
+   ],
+   "pairedGpuRatioPerRun": [
+    1.429,
+    1.435
+   ],
+   "busyBeforePct": [
+    21,
+    11
+   ]
+  }
+ }
+}

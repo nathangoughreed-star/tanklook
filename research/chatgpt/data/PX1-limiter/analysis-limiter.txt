@@ -1,0 +1,13 @@
+scene bucket | CPU ms shown -> hidden (save, runs) | GPU % saved per run | GPU ms shown per run
+planted         fish   CPU [(14.7, 5.2), (15.7, 5.5)] save [9.5, 10.2] | GPU saved % [22, 25] | GPU shown [27.6, 34.7]
+planted         plants CPU [(14.6, 13.9), (15.2, 14.6)] save [0.7, 0.6] | GPU saved % [38, 40] | GPU shown [28.6, 26.0]
+planted         other  CPU [(14.5, 12.3), (17.4, 14.2)] save [2.2, 3.2] | GPU saved % [26, 27] | GPU shown [33.4, 26.6]
+planted         all    CPU [(15, 2.6), (14, 2.6)] save [12.4, 11.4] | GPU saved % [98, 96] | GPU shown [41.0, 27.3]
+ss2-blackwater  fish   CPU [(13.9, 4.5), (14.3, 4.6)] save [9.4, 9.7] | GPU saved % [18, 18] | GPU shown [21.4, 22.8]
+ss2-blackwater  plants CPU [(12.9, 12.6), (13.8, 13.5)] save [0.3, 0.3] | GPU saved % [9, 11] | GPU shown [20.5, 21.3]
+ss2-blackwater  other  CPU [(13, 10.5), (15.5, 12.5)] save [2.5, 3.0] | GPU saved % [64, 66] | GPU shown [25.5, 50.8]
+ss2-blackwater  all    CPU [(12.5, 2.2), (8.8, 2.1)] save [10.3, 6.7] | GPU saved % [99, 99] | GPU shown [27.4, 21.4]
+stress-scene    fish   CPU [(44.3, 11.3), (44.8, 11.7)] save [33.0, 33.1] | GPU saved % [23, 22] | GPU shown [45.1, 43.3]
+stress-scene    plants CPU [(43.4, 41.2), (43.7, 41.6)] save [2.2, 2.1] | GPU saved % [31, 29] | GPU shown [45.4, 47.4]
+stress-scene    other  CPU [(43.6, 40.4), (41.9, 39.1)] save [3.2, 2.8] | GPU saved % [29, 30] | GPU shown [47.7, 45.7]
+stress-scene    all    CPU [(42.3, 6.9), (41.3, 6.5)] save [35.4, 34.8] | GPU saved % [98, 98] | GPU shown [48.3, 50.7]

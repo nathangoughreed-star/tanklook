@@ -1,0 +1,7 @@
+scene config | CPU p50 off (runs) | on | ratio | GPU p50 off | p95 CPU off | busy
+planted         dpr2-thr1  cpuOff [15.1, 14.6] cpuOn [14.9, 14.6] ratio [1.013, 1.015] gpuOff [41.4, 41.2] cpuP95off [18.9, 19.5] busy [41, 13]
+planted         dpr2-thr4  cpuOff [78.3, 84.8] cpuOn [76.4, 82.3] ratio [0.998, 1.102] gpuOff [63.5, 69.3] cpuP95off [161.9, 177.1] busy [27, 31]
+ss2-blackwater  dpr2-thr1  cpuOff [14.9, 14.7] cpuOn [14.9, 14.6] ratio [0.988, 1.016] gpuOff [36.6, 37.0] cpuP95off [16.8, 17.2] busy [19, 18]
+ss2-blackwater  dpr2-thr4  cpuOff [103, 98.7] cpuOn [101.2, 101.9] ratio [0.944, 1.025] gpuOff [82.9, 86.4] cpuP95off [161.2, 166.7] busy [12, 12]
+stress-scene    dpr2-thr1  cpuOff [49.5, 52.5] cpuOn [47.7, 51.4] ratio [1.027, 1.021] gpuOff [65.6, 78.9] cpuP95off [56.8, 58.5] busy [17, 16]
+stress-scene    dpr2-thr4  cpuOff [338.5, 265.4] cpuOn [340.5, 246.6] ratio [1.01, 1.07] gpuOff [264.8, 198.3] cpuP95off [712.2, 487] busy [12, 17]

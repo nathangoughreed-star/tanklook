@@ -1069,13 +1069,17 @@
     },
     "R326": {
       "next": "nathan",
-      "action": "BV1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+      "action": "Cory per-species preview ready for a two-minute live watch",
       "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T12:56:58Z",
-      "question": "Put the panda cory on the new behavior system for every visitor (add pandacory to src/data/behaviorLive.json)? Preview in any tank with ?bhsp=pandacory; strip research/screens/BV1/pandacory-off-vs-on-strip.jpg. Old-sim corys are almost static (rest 69 %, median 0.03 body lengths/s); new ones scoot and settle (rest 43 %, median 0.21).",
-      "recommendation": "Wait for LO1 to cap the collision push-out in tailSim.collide (about 16 lurches of 16 body lengths/s per hour for 4 corys), then do the two-minute live watch of ?bhsp=pandacory. Everything else traced: 3-4.8 body lengths/s scoots are the approved legacy cory formula, corys stay on the floor (air trips 4-6 per hour = placeholder 5), cost needs PX1 (BV1-cost-ask.md)."
+      "verified": "2026-12-06T17:44:40Z",
+      "question": "Watch the panda cory for about two minutes at ?bhsp=pandacory (any tank with corys). Keep it as the default cory (add pandacory to behaviorLive.json) or hold?",
+      "recommendation": "Watch it: the 1-hour trace after LO1's step guard has max speed 7.9 BL/s (was 16.6), nothing over 10, and the new system adds about 0.03-0.05 ms per step against a 0.6 ms reserve (measured sim-step-only, 4 corys). Say go and BV1 adds pandacory to behaviorLive.json.",
+      "evidence": [
+        "research/programs/behavior.md: R326 prep section (cost, post-LO1 trace)",
+        "research/screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg"
+      ]
     },
     "R327": {
       "next": "nathan",
@@ -1083,9 +1087,9 @@
       "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T12:22:59Z",
-      "question": "Two flagged locomotion looks need your eye, both default OFF: (1) B-34 ?beatspeed speed-coupled tail beat, clip research/screens/LO1/b34-beatspeed/clip.gif (fast vs slow danio, off left, on right, 25 fps, same seed); (2) ?glide glidier burst-and-coast schoolers, clip research/screens/LO1/glide/clip.gif. Calmer and glidier, or not?",
-      "recommendation": "Keep both off until RR-LO-1/2 answers arrive. Glide is the safer one: mean speed -3 percent, distance per kick 1.26 to 2.31 BL, matching the one measured source. B-34 code is not on main yet (still in ready/bhg1-fix-9995f7de3)."
+      "verified": "2026-12-06T18:55:25Z",
+      "question": "LO1 R327 round 3 is live (builds up to 4991): cory collide-burst root cause fixed (no flag; corys no longer walk through the coconut shell; frames over 5 BL/s with a collide push 220 per hour -> 0), ?bhleaf, ?stress spacing, ?pivot, ?glide, pec feed behind their flags (all default OFF). Which flags do you want reviewed on screen first, and is ?glide (slow share 19.6 % against a goal under 15 %, ratio 0.405 against 0.45-0.60) acceptable as tuned?",
+      "recommendation": "Review ?pivot and ?glide together on the danio school (clips under research/screens/LO1/); leave ?pulse off for schools: in a 10-danio school it raises heading reversals within 1 s by about 55-75 % (29 -> 44-50 per fish-minute), total turning only 1.13-1.19x in this harness (the 2.3x earlier figure was not reproduced). Cory go-live (R326) is no longer blocked by collide."
     },
     "R328": {
       "next": "nathan",
@@ -1098,14 +1102,15 @@
       "recommendation": "Approve the open-mouth look; timing stays placeholder until RR-AX-2. Breathe: approve idea, hold default until RR-AX-1. Full sheet: research/programs/articulation-decisions.md"
     },
     "R329": {
-      "next": "nathan",
-      "action": "PX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "nathan-decision",
+      "next": "claude",
+      "action": "PX1: fold targets into performance.md, per-platform reference-tank measurement plan; adaptive quality behind flags",
+      "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:55:48Z",
+      "verified": "2026-12-06T18:48:54Z",
       "question": "Lower-end performance target: which hardware should TankLook stay smooth on (e.g. a 5-year-old laptop with integrated graphics, a mid phone, or only desktop PCs)?",
-      "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer."
+      "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer.",
+      "decision": "Nathan 12-06: provisional minimum-supported targets (Iris Xe i5-1135G7 / M1 / A54 / iPhone 11 / Tab A9+ / iPad 9; UHD 620 stretch); typical 30 FPS, stress 20 FPS, p95 <=50/<=75 ms; research/programs/hardware-targets.md"
     },
     "R330": {
       "next": "chatgpt",
