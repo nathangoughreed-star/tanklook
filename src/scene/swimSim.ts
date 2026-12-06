@@ -11,6 +11,7 @@ import { beatRate, BEAT_EXEMPT } from './beatSpeed';
 import type { MakeSwimSim, SwimField, SwimOpts, SwimPose, SwimSim, SwimmerSpec, V3 } from './swimTypes';
 import { makeIsItem, pickHomes } from './swimHome';
 import { glideOn, styleWithGlide } from './glideStyle';
+import { pivotOn, pivotWay } from './pivotRule';
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const MAX_SUB = 1 / 30; // longest internal step (s): a long frame is split so nothing tunnels
@@ -18,6 +19,7 @@ const PIV = 0.2; // slow-turn pivot, body lengths ahead of the centre (~0.3 TL b
 const MOVE = 0, REST = 1, HOP = 2; // modes: swim, hover/graze, bottom-dweller hop
 
 export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, seed: number, opts?: SwimOpts): SwimSim => {
+  const PIVOT = pivotOn(); // LO1 (R327): `?pivot` travel-coupled turn rate, default off
   const n = fish.length, R = rng(seed ^ 0x5bd1e995);
   // BH4 flagged pilot (off unless behavior/mixSim.ts passes a controller): pf = fish whose turns are short curvature pulses, labF = held in the lab tank, kickNow = a burst began this step
   const pc = opts?.pulse ?? null, pf = new Uint8Array(n), labF = new Uint8Array(n), kickNow = new Uint8Array(n), pmv: [number, number] = [0, 0], labTgt = new Float64Array(n).fill(NaN);
@@ -778,7 +780,7 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
       const bedRest = isB && mode[i] === REST && dst === 0, way0 = bedRest ? 0.08 : 0.25;
       // burst-and-coast swimmers under way (FB2: they turn in their bursts) and the home-keeping habit species (FB3: belly to the rock, held spot) keep their tuned rates; a burst swimmer hovering does not
       const free = (sRate[i] > 0 && mode[i] === MOVE && dst === 0 && subMode[i] !== 2) || ((ovOn || hb[i] > 0) && !held);
-      const way = free ? 1 : clamp(way0 + (bedRest ? 0 : 0.75 * K) + 0.75 * spd[i] / (L * 0.6), way0, 1);
+      const way = free ? (PIVOT && K < 0.3 && !ovOn ? pivotWay(spd[i], L) : 1) : clamp(way0 + (bedRest ? 0 : 0.75 * K) + 0.75 * spd[i] / (L * 0.6), way0, 1);
       let maxStep = turn[i] * (1 + 0.5 * K) * dt * (isB ? 1.3 : 1) * (pulsing ? (burstLeft[i] > 0 ? 1.6 : 0.5) : 1) * way;
       const yawBefore = Math.atan2(-hz[i], hx[i]), ohx = hx[i], ohy = hy[i], ohz = hz[i];
       // BH4 flagged pilot: a burst-and-coast fish turns in its kick, as one short body-bend pulse (behavior/pulseTurn.ts), not by slewing a rigid body at a fixed rate while it glides.
