@@ -1,0 +1,4 @@
+{
+ "ns_per_call": 1394,
+ "note": "JS only, per mesh draw of a fish with anatomy; the shader and its uniforms are unchanged by the flag"
+}

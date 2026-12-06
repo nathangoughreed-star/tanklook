@@ -934,7 +934,7 @@
      ],
      "Social needs: Compatible": [],
      "Environment: Caution": [
-      "Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)"
+      "Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
      ],
      "Behavior: Compatible": [],
      "Spatial fullness: Caution": [
@@ -978,7 +978,7 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Caution": [
-      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
      ],
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
@@ -1035,15 +1035,17 @@
       "Silver arowana: Predator: eats any fish that fits in its mouth, and shrimp, snails and other crustaceans; tankmates must be too big to swallow and not compete at the surface (the tool cannot check this)",
       "Silver arowana: Company: keep one; adults are aggressive toward their own kind, a school of about 6 juveniles only in a huge tank (the tool cannot check this)",
       "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
-      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
      ],
-     "Behavior: Compatible": [
+     "Behavior: Caution": [
+      "Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)",
       "Predation not researched for Silver arowana (against Neon tetra): no data on whether it eats them, so no warning is not a pass",
       "Predation not researched for Neon tetra (against Silver arowana): no data on whether it eats them, so no warning is not a pass"
      ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
+     "Compatibility concern: Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair).",
      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
     ],
     "support": [],
@@ -1051,8 +1053,8 @@
     "filterLoad": "ok 35%"
    },
    "pairs": {
-    "arowana > neon": "prey: none; add neon to arowana: nothing",
-    "neon > arowana": "prey: none; add arowana to neon: nothing"
+    "arowana > neon": "prey: none; add neon to arowana: compatibility: it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Silver arowana)",
+    "neon > arowana": "prey: none; add arowana to neon: compatibility: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Neon tetra)"
    },
    "plants": null
   },
@@ -1098,15 +1100,17 @@
       "Silver arowana: Predator: eats any fish that fits in its mouth, and shrimp, snails and other crustaceans; tankmates must be too big to swallow and not compete at the surface (the tool cannot check this)",
       "Silver arowana: Company: keep one; adults are aggressive toward their own kind, a school of about 6 juveniles only in a huge tank (the tool cannot check this)",
       "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
-      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
      ],
-     "Behavior: Compatible": [
+     "Behavior: Caution": [
+      "Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)",
       "Predation not researched for Neon tetra (against Silver arowana): no data on whether it eats them, so no warning is not a pass",
       "Predation not researched for Silver arowana (against Neon tetra): no data on whether it eats them, so no warning is not a pass"
      ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
+     "Compatibility concern: Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair).",
      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
     ],
     "support": [],
@@ -1114,8 +1118,8 @@
     "filterLoad": "ok 35%"
    },
    "pairs": {
-    "neon > arowana": "prey: none; add arowana to neon: nothing",
-    "arowana > neon": "prey: none; add neon to arowana: nothing"
+    "neon > arowana": "prey: none; add arowana to neon: compatibility: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Neon tetra)",
+    "arowana > neon": "prey: none; add neon to arowana: compatibility: it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Silver arowana)"
    },
    "plants": null
   },
@@ -1161,15 +1165,17 @@
       "Silver arowana: Predator: eats any fish that fits in its mouth, and shrimp, snails and other crustaceans; tankmates must be too big to swallow and not compete at the surface (the tool cannot check this)",
       "Silver arowana: Company: keep one; adults are aggressive toward their own kind, a school of about 6 juveniles only in a huge tank (the tool cannot check this)",
       "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
-      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
      ],
-     "Behavior: Compatible": [
+     "Behavior: Caution": [
+      "Silver arowana with Cherry shrimp: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)",
       "Predation not researched for Silver arowana (against Cherry shrimp): no data on whether it eats them, so no warning is not a pass",
       "Predation not researched for Cherry shrimp (against Silver arowana): no data on whether it eats them, so no warning is not a pass"
      ],
      "Spatial fullness: Compatible": []
     },
     "warnings": [
+     "Compatibility concern: Silver arowana with Cherry shrimp: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair).",
      "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
     ],
     "support": [],
@@ -1177,8 +1183,8 @@
     "filterLoad": "ok 35%"
    },
    "pairs": {
-    "arowana > cherryshrimp": "prey: none; add cherryshrimp to arowana: nothing",
-    "cherryshrimp > arowana": "prey: none; add arowana to cherryshrimp: nothing"
+    "arowana > cherryshrimp": "prey: none; add cherryshrimp to arowana: compatibility: it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Silver arowana)",
+    "cherryshrimp > arowana": "prey: none; add arowana to cherryshrimp: compatibility: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Cherry shrimp)"
    },
    "plants": null
   },
@@ -1365,7 +1371,7 @@
      "Tank minimums: Compatible": [],
      "Social needs: Compatible": [],
      "Environment: Caution": [
-      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
      ],
      "Behavior: Compatible": [],
      "Spatial fullness: Compatible": []
@@ -1573,7 +1579,7 @@
      ],
      "Social needs: Compatible": [],
      "Environment: Caution": [
-      "Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line)"
+      "Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
      ],
      "Behavior: Compatible": [],
      "Spatial fullness: Caution": [
@@ -1822,7 +1828,7 @@
      "Social needs: Compatible": [],
      "Environment: Caution": [
       "Carpet patch: needs CO2",
-      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+      "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
      ],
      "Behavior: Compatible": [
       "Predation not researched for Discus (against Cardinal tetra): no data on whether it eats them, so no warning is not a pass",

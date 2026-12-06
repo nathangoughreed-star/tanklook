@@ -1,0 +1,58 @@
+// AX1 (R328) M3: matched OFF / ON close-up strip of idle breathing (?breathe flag), from ?scene=mouth1 hold (pose channels 0; frozen clock via __breatheT). node scripts/ax1-breathe-shots.mjs [--out research/screens/AX1] [--sp oscar]. Vite on 5200 unless --url. Per-draw JS time only; heavy benchmarks are PX1.
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; }, has = k => argv.includes('--' + k);
+const OUT = opt('out', 'research/screens/AX1'), PAIRS = +opt('pairs', 60); mkdirSync(OUT, { recursive: true });
+const DO_ST = has('stills') || !(has('clip') || has('perf')), DO_CL = has('clip') || !(has('stills') || has('perf')), DO_PF = has('perf');
+const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let dev, URL_ = opt('url', '');
+if (!URL_) { const { createServer } = await import('vite'); dev = await createServer({ server: { port: 5200, strictPort: false }, logLevel: 'warn' }); await dev.listen(); URL_ = dev.resolvedUrls.local[0]; }
+const profile = mkdtempSync(join(tmpdir(), 'ax1-'));
+const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const portFile = join(profile, 'DevToolsActivePort');
+for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);
+const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
+const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`); await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+let id = 0; const pending = new Map();
+ws.onmessage = e => { const m = JSON.parse(e.data); if (process.env.MG2_LOG && (m.method === 'Runtime.consoleAPICalled' || m.method === 'Runtime.exceptionThrown')) console.log('PAGE', m.method, JSON.stringify(m.params).slice(0, 300)); const p = m.id && pending.get(m.id); if (p) { pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); } };
+const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const i = ++id; pending.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+const { targetId } = await send('Target.createTarget', { url: 'about:blank' }); const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+const s = (m, p) => send(m, p, sessionId);
+await s('Page.enable'); await s('Runtime.enable'); await s('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 2, mobile: false });
+const ev = async (expression, timeout = 300000) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, timeout }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 400)); return r.result.value; };
+const ready = async () => { for (let i = 0; i < 300; i++) { if (await ev('!!window.__gb && !!__gb.viewer && __gb.viewer.active.length > 0 && !!window.__mouthPhase').catch(() => false)) break; await sleep(200); } await sleep(3500); };
+const RAF = 'new Promise(r => requestAnimationFrame(() => r()))';
+const shot = async (name, clip, scale = 2) => { const png = await s('Page.captureScreenshot', { format: 'png', clip: { ...clip, scale } }); writeFileSync(join(OUT, name), Buffer.from(png.data, 'base64')); };
+// head position on screen: the unit body frame's (0.43, -0.035) point of the first fish
+const headAt = () => ev(`(() => { const vp = __gb.viewer.active[0]; let o; vp.scene.traverse(x => { if (x.userData.roam && !o) o = x; }); const g = o.children.find(c => c.type === "Group"); g.updateMatrixWorld(true); const V = o.position.constructor; const p = g.localToWorld(new V(0.43, -0.035, 0)).project(vp.cam), r = __gb.viewer.renderer.domElement.getBoundingClientRect(); return [(p.x + 1) / 2 * r.width, (1 - p.y) / 2 * r.height]; })()`);
+// canvas grab (the UI panels float over the page, so crop the WebGL canvas itself, redrawn in the same task so the buffer is valid)
+const grab = async (name, cx, cy, w, h) => { const d = await ev(`(() => { const v = __gb.viewer; v.draw(); const c = v.renderer.domElement, k = c.width / c.getBoundingClientRect().width, o = document.createElement('canvas'); o.width = ${w} * k; o.height = ${h} * k; o.getContext('2d').drawImage(c, (${cx} - ${w} / 2) * k, (${cy} - ${h} / 2) * k, ${w} * k, ${h} * k, 0, 0, o.width, o.height); return o.toDataURL('image/png').split(',')[1]; })()`); writeFileSync(join(OUT, name), Buffer.from(d, 'base64')); };
+
+const setup = async (az, el, zoom) => { await ev(`document.querySelectorAll('dialog[open]').forEach(d => d.close()); __gb.viewer.roam.update = () => {}; __gb.store.update(sc => { const t = sc.tanks[0]; t.fish.forEach(f => { f.x = ${process.env.MG5_X ?? 332}; f.y = 200; f.depth = 300; f.yaw = 0; f.pitch = 0; f.roll = 0; }); t.camera = { dist: 700, az: ${az}, el: ${el}, zoom: ${zoom} }; }, { kind: 'scene' }); 1`); await sleep(3000); };
+// ---- AX1 body ----
+const SP = opt('sp', 'oscar'), W_ = +(process.env.AX1_W ?? 380), H_ = +(process.env.AX1_H ?? 300), NC = 6;
+await s('Page.navigate', { url: URL_ + `?scene=mouth1&mouthmode=hold&sp=${SP}` }); await ready();
+await setup(38, 3, 7); await sleep(2500);
+const cell = async (on, t) => { // one frame: flag, frozen clock, redraw, crop the canvas around the head
+  await ev(`__mouthHold(0, 0, 0, 0); __breatheSet(${on}); __breatheT(${t}); 1`); await ev(RAF); await sleep(250);
+  const [x, y] = await headAt();
+  return ev(`(() => { const v = __gb.viewer; v.draw(); const c = v.renderer.domElement, k = c.width / c.getBoundingClientRect().width, o = document.createElement('canvas'); o.width = ${W_} * k; o.height = ${H_} * k; o.getContext('2d').drawImage(c, (${x} - ${W_} / 2) * k, (${y} - ${H_} / 2) * k, ${W_} * k, ${H_} * k, 0, 0, o.width, o.height); return o.toDataURL('image/png'); })()`);
+};
+const views = [['three-quarter', 38, 3, 7], ['front', 80, 3, 7]];
+const hz = SP === 'oscar' ? 1.27 : 1.6, period = 1 / hz;
+for (const [vn, az, el, zoom] of views) {
+  await setup(az, el, zoom); await sleep(1500);
+  const rows = [['OFF (flag default)', false], ['ON ?breathe=1', true]], imgs = [];
+  for (const [, on] of rows) for (let k = 0; k < NC; k++) imgs.push(await cell(on, 10 + k * period / NC));
+  const png = await ev(`(async () => { const imgs = ${JSON.stringify(imgs)}, ims = await Promise.all(imgs.map(u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = u; }))), w = ims[0].width, h = ims[0].height, c = document.createElement('canvas'); c.width = w * ${NC}; c.height = h * 2 + 28; const g = c.getContext('2d'); g.fillStyle = '#111'; g.fillRect(0, 0, c.width, c.height); g.font = '20px sans-serif'; g.fillStyle = '#fff';
+    ims.forEach((im, i) => { const r = Math.floor(i / ${NC}), col = i % ${NC}; g.drawImage(im, col * w, r * h + 28); }); g.fillText('${SP} ${vn}: top row OFF (flag default), bottom row ON (?breathe=1), ${NC} phases across one breath cycle (frozen clock), pose channels 0', 8, 20); return c.toDataURL('image/png').split(',')[1]; })()`);
+  writeFileSync(join(OUT, `ax1-breathe-${SP}-${vn}-off-on.png`), Buffer.from(png, 'base64')); console.log('strip', vn);
+}
+const cost = await ev(`(async () => { const m = await import('/src/render/breathDrive.ts'); const ud = { moTl: 300 }, o = [0, 0, 0], N = 200000; const t = performance.now(); for (let i = 0; i < N; i++) m.breathChannels(ud, o); return { ns_per_call: +((performance.now() - t) / N * 1e6).toFixed(0), note: 'JS only, per mesh draw of a fish with anatomy; the shader and its uniforms are unchanged by the flag' }; })()`);
+console.log('cost', JSON.stringify(cost)); writeFileSync(join(OUT, 'ax1-cost.json'), JSON.stringify(cost, null, 1));
+try { await send('Browser.close'); } catch { /* gone */ } proc.kill(); if (dev) await dev.close(); await sleep(500);
+try { rmSync(profile, { recursive: true, force: true }); } catch { /* locked */ }
+process.exit(0);
