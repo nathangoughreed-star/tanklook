@@ -102,3 +102,22 @@ describe('air environment (terrarium / paludarium)', () => {
     expect(airLines(stock('danio', 6))).toEqual([]);
   });
 });
+
+describe('B-11: predation not researched', () => {
+  const mix = (...ids: string[]): TankSetup => { const S = base(); return { ...S, fish: ids.map(id => ({ ...S.fish[0], species: id })) }; };
+  const lines = (S: TankSetup) => sum(S).cats.find(c => c.id === 'behaviour')!.items.filter(i => i.notResearched).map(i => i.text);
+  it('arowana + neon names each unresearched direction, and says so without changing the category word', () => {
+    const l = lines(mix('arowana', 'neon'));
+    expect(l.length).toBeGreaterThan(0);
+    expect(l.join(' ')).toMatch(/Predation not researched for .*arowana/i);
+    expect(sum(mix('arowana', 'neon')).cats.find(c => c.id === 'behaviour')!.level).not.toBe('unknown');
+  });
+  it('each direction on its own: a checked partner does not clear the unresearched one', () => {
+    // sparkling gourami is preyChecked, arowana is not: arowana is still named, the gourami is not
+    const l = lines(mix('arowana', 'sparklinggourami')).join(' ');
+    expect(l).toMatch(/not researched for \w*\s?[Aa]rowana/);
+    expect(l).not.toMatch(/not researched for Sparkling/i);
+  });
+  it('a pair where both are preyChecked shows none', () => { expect(lines(mix('sparklinggourami', 'croakinggourami'))).toEqual([]); });
+  it('does not count toward the pill not-checked number', () => { const m = sum(mix('arowana', 'neon')); expect(m.unchecked).toBe(m.cats.reduce((n, c) => n + c.items.filter(x => x.level === 'unknown' && !x.notResearched).length, 0)); });
+});

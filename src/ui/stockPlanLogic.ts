@@ -1,6 +1,7 @@
 // Pure logic for the stocking screen and the fork card (lane P5, 2026-10-20): picks and counts, tankmate ranking, the tank the picks need,
 // fork options. No DOM; src/ui/stockPlan.ts draws it. Reads CARE (with the P1 group data merged in) and the P2 engine (scene/tankfit.ts).
 import { scopeSpecies } from '../scope';
+import { bettaEvidence, groupEvidence } from '../data/evidenceNotes';
 import { IDEAL_MAX } from '../scene/stocking';
 import { CARE, EXPERTISE_NAME } from '../data/care';
 import { rosterTiers, type CostTiers } from '../demand/tiers';
@@ -119,7 +120,7 @@ export function overWarn(p: Pk, litres?: number, lengthMm?: number): string | un
     // a species sold unsexed has no mix to judge (DA4): "you have 12 males" would only be the default reading of an unsexed bag
     return mm !== undefined && males > mm && ratioAdvised(p.id) ? malesWarning(name, males, mm, !!c?.sexed || (p.f ?? 0) > 0, c!.males!.each) : undefined;
   }
-  return mx === 1 ? `${name} is best kept one to a tank: expect fighting. The tank shown is sized for all of them` : c?.territory && litres ? `More than about ${mx} ${name} in a tank this size may fight${c.territory.note ? `: ${c.territory.note}` : c.sexed && ratioAdvised(p.id) ? `; keep ${c.sexed.ratio[0]} male to ${c.sexed.ratio[1]} females` : ''}` : `More than ${mx} ${name} in one tank may fight`;
+  return mx === 1 ? `${name} is best kept one to a tank: expect fighting${bettaEvidence(p.id) ? ` (${bettaEvidence(p.id)})` : ''}. The tank shown is sized for all of them` : c?.territory && litres ? `More than about ${mx} ${name} in a tank this size may fight${c.territory.note ? `: ${c.territory.note}` : c.sexed && ratioAdvised(p.id) ? `; keep ${c.sexed.ratio[0]} male to ${c.sexed.ratio[1]} females` : ''}` : `More than ${mx} ${name} in one tank may fight`;
 }
 
 /** The band message for the total count, plus the sex-ratio line for sexed species. `needs`: the species' essential care conditions
@@ -135,7 +136,7 @@ export function notesOf(p: Pk, u: Units = 'cm'): PickNotes {
   const beyond = c?.beyond && c.max && n > c.max ? c.beyond : undefined; // past what the guided advice covers: no band claim either way
   const band = (unpaired || beyond) && bandOf(c, n) !== 'avoid' ? 'ok' : bandOf(c, n);
   const msg = beyond ?? unpaired ?? (c?.max && c.max > 1 && n === c.max && !c.beyond ? `${bandMessage(c, n)} (the most before they fight: ${c.max})` : bandMessage(c, n));
-  const line = n === 0 || !msg ? '' : `Group size: ${msg}${pairing && pairing.status !== 'established' && !unpaired ? ' (only if they are a pair)' : ''}`;
+  const line = n === 0 || !msg ? '' : `Group size: ${msg}${pairing && pairing.status !== 'established' && !unpaired ? ' (only if they are a pair)' : ''}${groupEvidence(p.id) ? ` (${groupEvidence(p.id)})` : ''}`;
   let ratio: string | undefined;
   const r = c?.sexed;
   if (r) {
