@@ -1009,6 +1009,14 @@
       "stage": "implementing",
       "blocker": "R315 lands first",
       "verified": "2026-12-06T06:47:30Z"
+    },
+    "R320": {
+      "next": "claude",
+      "action": "PR1: B-18 flag-off build + before/after report after B-17",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R319 first",
+      "verified": "2026-12-06T06:48:58Z"
     }
   },
   "synced": "2026-12-04T18:04:33Z"
