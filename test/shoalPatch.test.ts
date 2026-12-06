@@ -1,3 +1,4 @@
+// @ts-nocheck (uses node:fs; the repo tsconfig has no node types)
 // R322 B-35: reversible school patch (scene/shoalPatch.ts), flag opts.shoal default off. Metrics from research/sprint-2026-12-04/L4-fish-behavior.md D2 / D3 on 10 danios:
 // sync = share of frames with at least 8 of 10 fish slow (under 0.15 BL/s); pol = length of the mean unit heading (yaw); nn = median nearest-neighbour distance (BL).
 // Set R322_OUT=<file.json> to write the raw numbers (research/chatgpt/data/R322/).

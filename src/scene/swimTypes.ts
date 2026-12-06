@@ -155,6 +155,6 @@ export interface PulseCtl {
   /** writes the body deformation of fish i into its pose (curl, bend, yaw offset, calm) and clears it when no pulse runs */
   pose(i: number, P: SwimPose): void;
 }
-/** `shoal` (R322 B-35): reversible school patch (personal delays + a school / shoal state per group), scene/shoalPatch.ts; absent / false = the old school. */
-export interface SwimOpts { pulse?: PulseCtl; shoal?: boolean }
+/** `shoal` (R322 B-35, school patch, scene/shoalPatch.ts) and `beatSpeed` (R322 B-34, Bainbridge tail beat, scene/beatSpeed.ts): flags, absent / false = the old behavior. */
+export interface SwimOpts { pulse?: PulseCtl; shoal?: boolean; beatSpeed?: boolean }
 export type MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, seed: number, opts?: SwimOpts) => SwimSim;

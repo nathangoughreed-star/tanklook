@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { swimFieldFor, type SwimWorld } from './swimWorld';
 import { hardFor } from './hardSurface';
 import { makeSwimSim } from '../scene/swimSim';
-import { bhActive, hiddenLayers } from '../behavior/params';
+import { bhActive, liveSimFlags, hiddenLayers } from '../behavior/params';
 import { bhLib } from '../behavior/lazy';
 import type { SwimField, SwimmerSpec, SwimSim } from '../scene/swimTypes';
 import type { Tank, TankSetup } from '../scene/types';
@@ -92,7 +92,7 @@ export class Roam {
       if (specs.some(sp => sp.habit && sp.habit.peck > 0)) attachHard(field, world);
       const L = bhActive() ? bhLib() : null;
       if (bhActive() && !L) return; // the behavior code is still loading (a separate chunk): the fish stay where they are for a moment
-      this.sim = L ? L.makeMixedSim(specs, field, this.seed, world) : makeSwimSim(specs, field, this.seed); this.key = key;
+      this.sim = L ? L.makeMixedSim(specs, field, this.seed, world) : makeSwimSim(specs, field, this.seed, liveSimFlags()); this.key = key;
       if (bhActive()) (window as unknown as { __bhSim?: unknown }).__bhSim = this.sim; // dev: the mixed sim, for minds and startle tests in the console
       if (!this.eventsOn) this.sim.setEvents(false);
       this.zMid = (wf.field.min[2] + wf.field.max[2]) / 2; this.xr = [wf.field.min[0], wf.field.max[0]]; this.yr = [wf.field.min[1], wf.field.waterTop];
