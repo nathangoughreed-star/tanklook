@@ -7,14 +7,29 @@ import type { Leaf3D, Plant3D, PlantType } from './plants';
 type Fix = Partial<Omit<Plant3D, 'leaf' | 'pads'>> & { leaf?: Partial<Leaf3D>; pads?: Partial<Omit<NonNullable<Plant3D['pads']>, 'leaf'>> & { leaf?: Partial<Leaf3D> } };
 
 export const PL1_FIX: Partial<Record<PlantType, Fix>> = {
-  // Tiger lotus: the leaves were teardrops (widest a quarter along) with too few rows, which showed as one crumpled red lump.
-  // A tiger lotus leaf is a broad, nearly round blade with a wavy edge, held out on a long stalk.
+  // Tiger lotus (PL2): the leaves were teardrop strips, which showed as one crumpled red lump. A tiger lotus leaf is a nearly round blade
+  // with a narrow notch to the stalk and a wavy rim, on its own long stalk, the plant a bushy dome (Commons Nymphaea_zenkeri_kz01.jpg,
+  // Egyptiantigerlotus.jpg). `disc` builds that round blade (plant3d leaf()); colours are the species row's, untouched.
   lotus: {
-    leaf: { len: [0.55, 1], wid: 1, prof: [0.9, 0.45], rise: [0.25, 0.7], arch: 1, twist: 0.08, fold: 0.1, wave: [0.025, 6], pet: 0.62, seg: [18, 15] },
-    pads: { leaf: { wid: 1, prof: [0.85, 0.5], seg: [14, 13] } },
+    n: [11, 15],
+    leaf: { len: [0.5, 1], wid: 1.5, prof: [1, 1], rise: [0.45, 1.1], arch: 0.1, twist: 0.12, fold: 0.1, wave: [0.05, 1], pet: 0.5, stalkW: 0.3, rib: undefined, seg: [8, 28],
+      disc: { sinus: 0.22, tilt: [0.15, 0.6], ruffle: 7 } },
+    pads: { leaf: { wid: 1, prof: [1, 1], fold: 0.03, wave: [0.03, 1], seg: [7, 28], disc: { sinus: 0.2, tilt: [0, 0], ruffle: 9 } } },
   },
-  // Water lettuce: wave of 9 half-periods over 9 rows aliased into random facets. Finer rows, fewer, slower ripples.
-  lettuce: { leaf: { wave: [0.04, 3.5], seg: [16, 13] } },
+  // Water lettuce: wave of 9 half-periods over 9 rows aliased into random facets. Finer rows, almost no transverse ripple, ridges along the
+  // blade (`ridge`) as in the real leaf (Commons Pistia_stratiotes0.jpg).
+  lettuce: { leaf: { wave: [0.015, 3.5], fold: 0.8, ridge: [4, 0.03], seg: [16, 17] } },
+  // Hornwort (PL2; Commons Ceratophyllum_demersum_(8443788275).jpg): bushy, many short stems thick with whorls of long forked needles that
+  // read as foxtails. More, fuller stems, longer needles; colours untouched.
+  hornwort: { n: [7, 10], nodes: 36, whorl: 10, lean: 2, leaf: { len: [0.09, 0.12], wid: 0.055 } },
+  // Anacharis (PL2; Commons Egeria_densa_detail.jpeg): whorls of long narrow lance leaves spread wide on a pale stem, a bushy mass of stems.
+  anacharis: { n: [8, 12], whorl: 5, lean: 2, leaf: { len: [0.08, 0.11], wid: 0.2, seg: [5, 3] } },
+  // Dwarf sagittaria (PL2; Commons Poda01.JPG): a few long, thin, drooping pale-green ribbons per crown; a lawn is many crowns. More crowns,
+  // thinner and more arching blades.
+  sagittaria: { crowns: [10, 16], leaf: { wid: 0.04, arch: 0.55 } },
+  // Dwarf hairgrass (PL2; Commons Eleocharis_acicularis_-_underthesea_-_560557930.jpeg): small tufts of needle blades on a creeping runner;
+  // the lawn is many tufts. More crowns.
+  hairgrass: { crowns: [18, 28] },
 };
 
 /** The species row with its PL1 fix merged in (or the row itself when the switch is off or the type has no fix). */

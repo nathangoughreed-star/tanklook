@@ -232,13 +232,16 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
     return s < 0.02 || s > 0.97 || au > 0.92 ? 0 : Math.max(mid, side, net);
   };
   const rowsAt: { c: THREE.Vector3; d: THREE.Vector3; side: THREE.Vector3; up: THREE.Vector3; s: number; i: number }[] = [];
+  // a round blade (lane PL2, f.disc): its own frame, tipped up from level more for the inner leaves (small rise), rolled by the twist
+  const DK = f.disc, tiltD = DK ? DK.tilt[0] + (DK.tilt[1] - DK.tilt[0]) * Math.max(0, 1 - rise / 1.25) : 0, RD = DK ? L * (1 - f.pet) * 0.5 * f.wid : 0;
+  const fwdD = DK ? V(Math.cos(tiltD) * hx, Math.sin(tiltD), Math.cos(tiltD) * hz) : null, sideD = fwdD ? V(-hz, 0, hx).applyAxisAngle(fwdD, twist) : null, upD = fwdD ? new THREE.Vector3().crossVectors(sideD!, fwdD).normalize() : null;
   const c = base.clone(), line: number[] = [], tg: Tag[] = [], own = tag.on ? -1 : out.pieces.length, b0 = base.clone();
   // a strap gets longer: each row shows once the leaf has grown past it, the last stretch tapering in as it comes
   const e = Math.max(1e-4, tag.w * 0.15);
   let tPrev = 0;
   for (let i = 0; i < rows; i++) {
     const blade = i >= NP, s = blade ? (i - NP) / NS : 0, t = blade ? f.pet + (1 - f.pet) * s : f.pet * i / NP;
-    for (let q = 0; q < 3; q++) c.addScaledVector(dir(tPrev + (t - tPrev) * (q + 0.5) / 3), L * (t - tPrev) / 3); // walk the centreline
+    if (!DK || i <= NP) for (let q = 0; q < 3; q++) c.addScaledVector(dir(tPrev + (t - tPrev) * (q + 0.5) / 3), L * (t - tPrev) / 3); // walk the centreline (a disc stops at the stalk's end)
     tPrev = t;
     line.push(c.x, c.y, c.z);
     const em = tag.em ?? 0, rowTag: Tag = tag.on ? { a: tag.a, w: tag.w, anc: tag.anc ?? b0, pc: tag.on.pc, par: tag.on.par, apar: tag.on.par, em }
@@ -251,8 +254,11 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
     const w = !blade ? SW : s >= 1 ? 0 : Math.max(NP ? SW : 0, W * Math.sin(Math.PI * Math.max(1e-3, s) ** f.prof[0]) ** f.prof[1]);
     for (let j = 0; j < NC; j++) {
       const u = us[j];
-      const lift = blade ? f.fold * u * u * w / 2 + f.wave[0] * W * Math.abs(u) * Math.sin(s * Math.PI * f.wave[1] + ph + u) : 0;
-      const at = c.clone().addScaledVector(side, u * w / 2).addScaledVector(up, lift);
+      const lift = blade ? f.fold * u * u * w / 2 + f.wave[0] * W * Math.abs(u) * Math.sin(s * Math.PI * f.wave[1] + ph + u) + (f.ridge ? f.ridge[1] * W * Math.sin(f.ridge[0] * Math.PI * u) * Math.sin(Math.PI * s) ** 0.7 : 0) : 0;
+      let at = c.clone().addScaledVector(side, u * w / 2).addScaledVector(up, lift);
+      // a disc: ring `s` of radius s x RD round the stalk's end, `phi` from the heading, the sinus wedge left open behind
+      const phi = DK ? u * (Math.PI - DK.sinus) : 0, rD = DK && blade ? RD * s * (1 + 0.035 * Math.cos(phi * DK!.ruffle * 0.5)) : 0;
+      if (DK && blade) at = c.clone().addScaledVector(fwdD!, rD * Math.cos(phi)).addScaledVector(sideD!, rD * Math.sin(phi)).addScaledVector(upD!, RD * (f.fold * s * s + f.wave[0] * s ** 1.5 * Math.sin(phi * DK.ruffle + ph)));
       // a thick (fleshy) leaf, lane CP: the upper side bulges up and the underside down, meeting at the rim
       if (blade && f.thick) { const th = f.thick * w / 2 * Math.max(0, 1 - u * u); pts.push(at.clone().addScaledVector(up, th)); pbs.push(at.addScaledVector(up, -th)); } else { pts.push(at); pbs.push(at); }
       tg.push(rowTag);
@@ -261,10 +267,10 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
         if (cell) { const y = blade ? v0 + (1 - v0) * s : v0 * i / NP, xx = blade ? x : 0.5; rectUV(cell.up, xx, y, uvF); rectUV(cell.un, xx, y, uvB); }
         else if (strap) { const v = blade ? strap.v(s * L) : 0; rectUV(strap.rect, x, v, uvF); rectUV(strap.rect, x, v, uvB); }
       } else { uvF.push(WHITE_UV[0], WHITE_UV[1]); uvB.push(WHITE_UV[0], WHITE_UV[1]); }
-      const k = blade ? edge.clone().lerp(mid, (1 - Math.abs(u)) ** 1.5) : stalk.clone();
+      const k = blade ? edge.clone().lerp(mid, DK ? (1 - s) ** 1.5 : (1 - Math.abs(u)) ** 1.5) : stalk.clone();
       if (blade && rib && u === 0 && s > 0.02 && s < 0.9) k.lerp(rib, 0.55);
       if (blade && tip && s > 1 - f.tip![1]) k.lerp(tip, ((s - 1 + f.tip![1]) / f.tip![1]) ** 1.5);
-      if (blade && spot) k.lerp(spot, 0.85 * spotAt(s, u));
+      if (blade && spot) k.lerp(spot, 0.85 * (DK ? spotAt(0.5 + 0.5 * s * Math.cos(phi), s * Math.sin(phi)) : spotAt(s, u)));
       if (blade && heart && s < f.heart![1]) k.lerp(heart, (1 - s / f.heart![1]) ** 1.3);
       if (blade && vein) k.lerp(vein, 0.9 * veinAt(s, u));
       cs.push(k.multiplyScalar(bright)); bs.push(blade ? under.clone().lerp(k, 0.3).multiplyScalar(bright) : k);
@@ -1332,7 +1338,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
       for (let i = 0; i <= SEG; i++) { const p = at(i / SEG); line.push(p.x, p.y, p.z); }
       pieces.push(line); padPieces.push(pc);
       all.push(tube([0, 0.2, 0.4, 0.6, 0.8, 1].map(at), 1.2, D.stalk, 24, 4, (s, c) => ({ ...fullBy(a + 0.05 * s, 0.01, 1), anc: c, pc, par: s * SEG, apar: s * SEG, em: PAD })));
-      const L = between(rp, D.len) * (0.65 + 0.35 * u), yaw = rp() * 6.28, base = top.clone().add(V(-Math.cos(yaw) * L / 2, 0.4, -Math.sin(yaw) * L / 2));
+      const L = between(rp, D.len) * (0.65 + 0.35 * u), yaw = rp() * 6.28, base = top.clone().add(D.leaf.disc ? V(0, 0.4, 0) : V(-Math.cos(yaw) * L / 2, 0.4, -Math.sin(yaw) * L / 2)); // (a disc pad sits round the stalk's top)
       leaf(ps, D.leaf, D.stalk, base, yaw, L, Math.PI / 2, 0, Dp.pick(), Dp.bright(), rp, STIFF, { ...fullBy(a + 0.05, 0.06, 1), on: { pc, par: SEG }, em: PAD, anc: top.clone() });
     }
     const pads = ps.geometry();

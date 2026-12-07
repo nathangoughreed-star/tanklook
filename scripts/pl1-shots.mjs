@@ -7,6 +7,7 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'vite';
+import { killProfile, reapOnExit } from './edge-reap.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
@@ -21,6 +22,7 @@ const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 
 async function launch() {
   const profile = mkdtempSync(join(tmpdir(), 'pl1-'));
+  reapOnExit(profile);
   const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
   const portFile = join(profile, 'DevToolsActivePort');
@@ -40,7 +42,7 @@ async function launch() {
     if (r.exceptionDetails) throw new Error(`page: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`);
     return r.result.value;
   };
-  return { s, ev, close: async () => { try { await send('Browser.close'); } catch { /* gone */ } proc.kill(); await sleep(500); try { rmSync(profile, { recursive: true, force: true }); } catch { /* locked */ } } };
+  return { s, ev, close: async () => { try { await send('Browser.close'); } catch { /* gone */ } proc.kill(); killProfile(profile); await sleep(500); try { rmSync(profile, { recursive: true, force: true }); } catch { /* locked */ } } };
 }
 
 const dev = await createServer({ root: process.cwd(), server: { port: 6041, strictPort: false }, logLevel: 'error' });
