@@ -1,0 +1,7 @@
+[
+{ "id": "bw-orbit-off", "dist": "dist-px1", "q": "?x=1", "scene": "src/examples/ss2-blackwater.json", "mode": "orbit" },
+{ "id": "bw-orbit-fishu", "dist": "dist-px1", "q": "?po1=fishu", "scene": "src/examples/ss2-blackwater.json", "mode": "orbit" },
+{ "id": "bw-orbit-aa", "dist": "dist-px1", "q": "?x=2", "scene": "src/examples/ss2-blackwater.json", "mode": "orbit" },
+{ "id": "bw-orbit-fixed-off", "dist": "dist-px1", "q": "?x=1", "scene": "src/examples/ss2-blackwater.json", "mode": "orbit", "adaptive": false },
+{ "id": "bw-orbit-fixed-fishu", "dist": "dist-px1", "q": "?po1=fishu", "scene": "src/examples/ss2-blackwater.json", "mode": "orbit", "adaptive": false }
+]
