@@ -16,5 +16,9 @@ Rules:
 - Work in your own worktree. Commit and queue with the gb-ship skill (`bash scripts/queue.sh`); never push main. Say "queued" and move on; check failed entries yourself.
 - New systems ship behind a flag that is off by default. Flag off must equal main: stills at the A/A floor (`scripts/ax1-parity-*.mjs/.py`). Any visible change gets a matched before/after strip, and turning it on is Nathan's decision through the coordinator. No silent visual compromises. Failed approaches are not reopened without new evidence.
 - Heavy benchmarks belong to PX2 only. Everyone else uses targeted tests and `scripts/lowprio.ps1`.
+- **Close every headless browser.** On 12-06, 32 orphaned bench Edges from `px1-block-ab.mjs` and `px2-parity.mjs` held 56.6 GB and filled C:.
+  - Any script that starts Edge uses `killProfile` + `reapOnExit` from `scripts/edge-reap.mjs` (px1-block-ab already does).
+  - `px2-parity.mjs` (untracked, in worktree `.claude/worktrees/agent-aa6d166e33a784e15`) still has the old broken kill line: port it before running it.
+  - Run `node scripts/edge-reap.mjs` after each bench session.
 - Biology comes from ChatGPT research (RR request files, answers as GitHub issues). Integrate answers into `research/bio/<topic>.md` with their evidence classes and citations kept, and mark the request file "answered: gh#N, integrated into ...". Keep 2-3 open requests ahead of your work.
 - Report to Coordinator 36 ONCE per result: a ready result or a question, with picture paths for anything visual. When you are done, preview_stop your dev servers.
