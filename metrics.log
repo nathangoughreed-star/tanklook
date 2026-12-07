@@ -138,3 +138,4 @@
 2026-12-07T01:07:36Z run=47725387583 result=green entries=3 landed=1079cf7e wall_s=793 oldest_entry_age_s=0 attempts=0
 2026-12-07T11:24:26Z run=47807424784 result=green entries=1 landed=aa836f8a wall_s=789 oldest_entry_age_s=0 attempts=0
 2026-12-07T13:27:09Z run=47828239872 result=green entries=2 landed=13410df0 wall_s=755 oldest_entry_age_s=0 attempts=0
+2026-12-07T14:19:57Z run=47836899454 result=red-1 entries=1 wall_s=1095
