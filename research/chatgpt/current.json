@@ -817,12 +817,12 @@
       "tier": 1
     },
     "R299": {
-      "stage": "queued",
+      "stage": "live",
       "next": "none",
       "action": "none",
       "state": "finished",
       "blocker": null,
-      "verified": "2026-12-05T19:28:02Z",
+      "verified": "2026-12-07T00:28:05Z",
       "evidence": [
         "ready/ai1-assistant-7165f558",
         "research/assistant/eval-2026-12-04T18-13-41.*",
@@ -1121,5 +1121,5 @@
       "verified": "2026-12-06T11:26:09Z"
     }
   },
-  "synced": "2026-12-04T18:04:33Z"
+  "synced": "2026-12-07T00:28:06.715Z"
 }
