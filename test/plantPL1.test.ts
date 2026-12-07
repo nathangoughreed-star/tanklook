@@ -13,4 +13,15 @@ describe('PL1 plant fixes', () => {
     expect(a.leaf.cols).toBe(PLANT3D.lettuce!.leaf.cols);
     expect(withPL1('sword', PLANT3D.sword!, 'all')).toBe(PLANT3D.sword);
   });
+  it('the species rows carry no PL2 fields (disc, ridge) unless the switch is on', () => {
+    expect(PLANT3D.lotus!.leaf.disc).toBeUndefined();
+    expect(PLANT3D.lotus!.pads!.leaf.disc).toBeUndefined();
+    expect(PLANT3D.lettuce!.leaf.ridge).toBeUndefined();
+    const lo = withPL1('lotus', PLANT3D.lotus!, 'lotus');
+    expect(lo.leaf.disc).toBeDefined();
+    expect(lo.pads!.leaf.disc).toBeDefined();
+    expect(lo.leaf.cols).toBe(PLANT3D.lotus!.leaf.cols); // colours untouched
+    expect(lo.pads!.leaf.cols).toBe(PLANT3D.lotus!.pads!.leaf.cols);
+    expect(withPL1('lettuce', PLANT3D.lettuce!, 'lettuce').leaf.ridge).toBeDefined();
+  });
 });

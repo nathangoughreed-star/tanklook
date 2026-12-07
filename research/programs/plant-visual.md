@@ -105,3 +105,61 @@ and `leaf()` using one centreline for stalk and blade (arch only bends late). Ne
 
 **Harness.** `node scripts/pl1-shots.mjs --still --size WxH [--plants a,b] [--q pl1=all] [--fit "{c:[x,y,z],r:R}"] [--pitch P] --dir DIR`; it prints `FIT=` for the framing it used, pass that to the after run for a matched camera.
 The default (in-tank) mode has unreliable framing for floaters and carpets; prefer `--still`. `scripts/lowprio.ps1` waits on PX1's heavy lock for tens of minutes; PL1 ran the small stills at BelowNormal priority directly. Sheet tool (PIL compositor) is in the lane scratchpad only.
+
+## State for PL3 (2026-12-07, lane PL2 handing off)
+
+**Flag.** Still `?pl1=all` / `?pl1=lotus,lettuce`, off by default. PL2 added two optional `Leaf3D` fields, both unset in every species row
+(`src/art/plants.ts`) and only set by `src/art/plantPL1.ts`: `disc` (round blade on a stalk, built in `leaf()` of `src/render/plant3d.ts`) and
+`ridge` (ridges along a blade). Flag-off parity: all 24 aquatic stills pixel-identical, branch vs branch and branch vs the commit before (0 px over 8/255,
+max delta 0; `scripts/pl1-shots.mjs --still --size 480x340`, three runs). Tank lighting/water not covered by that harness (the flag only changes the species row).
+
+**Tiger lotus: reworked (disc leaf), matched strip ready.** `research/screens/PL2/strip-lotus-matched.png`: same fixed camera (zoom 2.2, tank centre), seed 7,
+growth per row (default, 0.5, 1, plus an overhead-ish view), original on the left, `?pl1` on the right.
+Photos viewed 2026-12-07 (Wikimedia Commons, used for the look, nothing downloaded into the repo):
+- https://commons.wikimedia.org/wiki/File:Nymphaea_zenkeri_kz01.jpg (submerged and floating leaves, one photo of a pond)
+- https://commons.wikimedia.org/wiki/File:Egyptiantigerlotus.jpg (aquarium plant, green-with-dark-stripes leaves seen from above)
+- plus PL1's aquasabi.com product photo and nparks.gov.sg florafaunaweb 5819 (red form).
+Written look: each leaf is a nearly round blade (width about equal to length) on its own long stalk; a narrow wedge-shaped notch runs from the rim to the
+stalk attachment (the two basal lobes nearly touch); the rim is wavy, shallowly toothed; the surface is ruffled and slightly cupped; leaves are held at
+different heights and tilts (inner ones tilted up about 35 deg, outer ones nearly level), the whole plant a bushy dome of overlapping round leaves; pads
+float flat with the same notch. Colour untouched (red-brown with dark blotches; it still reads orange-red in the key light, as before).
+Model: `disc: { sinus, tilt, ruffle }` builds rows outward from the stalk end and columns round the rim (sinus wedge left open); `n` 11-15, `pet` 0.5,
+`rise` 0.45-1.1, `stalkW` 0.3. Pads are discs centred on the stalk top (tilt 0).
+Known: at default growth only a few leaves show (as before); leaf count rises with growth. Photo-realistic veins would need a texture (requested in
+`plant-texture-requests.md` item 1: now also lists "radial veins, notch at stalk").
+
+**Water lettuce: refined.** Transverse ripple aliasing is gone (wave 3.5 at amplitude 0.015); new `ridge: [4, 0.03]` gives ridges running along the blade as
+in the real leaf (photo: https://commons.wikimedia.org/wiki/File:Pistia_stratiotes0.jpg; broad obovate cupped leaves, blunt tip, grooves between the veins),
+fold 0.95 -> 0.8, mesh 16x17. Strip: `research/screens/PL2/strip-lettuce-matched.png` (isolated stills, identical fit and seed, original left).
+
+**Not done.** Hornwort and anacharis (checked: silhouettes acceptable in isolated stills; hornwort is uniform dark, no stem variety), dwarf sagittaria and
+hairgrass, salvinia, frogbit / redroot, textured-plant deficiencies. Next: hornwort stem variety, then sagittaria / hairgrass lawn density.
+
+**Harness notes.** `scripts/pl1-shots.mjs` now ends its headless browser through `scripts/edge-reap.mjs` (reapOnExit + killProfile). For matched in-tank strips pass a fixed
+`--zoom` (no auto-framing: before and after then share one camera exactly); in-tank framing is unusable for floaters, use `--still --fit` for those. Occasionally the
+viewer canvas comes out a different size on a run: check both pictures have the same size before comparing.
+
+### PL2 batch 2 (2026-12-07): hornwort, anacharis, dwarf sagittaria, dwarf hairgrass (all behind `?pl1`, params only, no builder change)
+Strips (in-tank, fixed zoom so before/after share one camera, seed 7, original left): `research/screens/PL2/strip-hornwort-matched.png`,
+`strip-anacharis-matched.png`, `strip-sagittaria-matched.png`, `strip-hairgrass-matched.png`. Colours untouched. Flag-off parity unchanged (only `plantPL1.ts` changed).
+- **Hornwort**: stems 7-10 (was 5-8), nodes 36, whorl 10, leaf length 0.09-0.12, lean 2: a bushier foxtail mass. Photo: https://commons.wikimedia.org/wiki/File:Ceratophyllum_demersum_(8443788275).jpg (bushy branching tufts, dense needles at the tips).
+- **Anacharis**: stems 8-12, 5 leaves per whorl (was 4), leaves 0.08-0.11 long and 0.2 wide, midrib row: a dense bush. Photo: https://commons.wikimedia.org/wiki/File:Egeria_densa_detail.jpeg (whorls of long narrow lance leaves spread wide on a pale stem).
+- **Dwarf sagittaria**: crowns 10-16 (was 6-10), blade width 0.04, arch 0.55. Photo: https://commons.wikimedia.org/wiki/File:Poda01.JPG (thin drooping ribbons; Commons has no lawn photo, so density is a judgement).
+- **Dwarf hairgrass**: crowns 18-28 (was 9-14). Photo: https://commons.wikimedia.org/wiki/File:Eleocharis_acicularis_-_underthesea_-_560557930.jpeg (tufts of needle blades on a creeping runner).
+- **Cost note for PX2 (not benchmarked here)**: hornwort and anacharis put roughly 1.5-2x the leaf vertices of the originals in a tank when the flag is on; sagittaria / hairgrass scale with crowns. Flag is off by default, so nothing changes until it is turned on.
+Still open: floaters (salvinia, frogbit, redroot), textured-plant deficiencies.
+
+### PL2 batch 3 (2026-12-07): salvinia and red root floater (behind `?pl1`, params only); frogbit left alone
+Strip: `research/screens/PL2/strip-salvinia-redroot-matched.png` (isolated stills, growth 1, same fit and seed per plant, two yaws, original left, `?pl1` right). Colours untouched.
+- **Salvinia**: leaf mesh 3x5 -> 6x9 (the coarse grid read as angular facets), wid 0.75 -> 0.62 (oblong), fold 0.5 -> 0.18 (nearly flat), leaf 9-14 mm. Photo: https://commons.wikimedia.org/wiki/File:Salvinia_natans_(leaves).jpg (oblong oval leaves in pairs lying flat on the water with a faint central fold, papillae too fine for geometry; a papillae texture is request 7).
+- **Red root**: mesh 3x6 -> 6x9, wid 1, fold 0.4 -> 0.15 (flat round discs). Photo: https://commons.wikimedia.org/wiki/File:Phyllanthus_fluitans_clusters.jpg (round flat smooth discs, faint midline, green to reddish rims).
+- **Frogbit**: unchanged; FP1's rounded cupped leaves already match the references (Limnobium_laevigatum.JPG, Amazon_Frogbit.jpg).
+Difference is modest (smoother, rounder outlines); the rest is texture territory. Next: textured-plant deficiencies (kinked grass and balansae, tiny stem / ludwigia at default).
+
+### PL2 batch 4 (2026-12-07): textured-plant deficiencies (behind `?pl1`, params only)
+- Looked at grass (Vallisneria), balansae, stem, ludwigia in the tank at default and full growth (flag off). Grass and balansae showed no kinks in these views (the PL1 note was
+  not reproduced; balansae's edges are ruffled but read as the species), so nothing changed there. Stem and ludwigia at default read as a couple of sprigs.
+- Fix: `stem`, `stemred` n 5-7 -> 8-11, `ludwigia` n 4-6 -> 7-10 (more stems per clump). Leaf, texture and colour untouched. Strips `research/screens/PL2/strip-stem-matched.png`, `strip-ludwigia-matched.png`
+  (in-tank, fixed zoom, seed 7, original left). The bunch stays tight (a species-row `spread` change had no visible effect, so I dropped it; spreading a clump is an item setting).
+  No new photos: the textures come from the existing sheets. Stem count roughly +50 percent in vertices for those plants when the flag is on (not benchmarked).
+Not done: anything beyond this; the remaining open items are texture sheets (Nathan's list) and a lotus pad / floating-leaf check in a lit tank at default growth.

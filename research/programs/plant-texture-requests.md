@@ -9,7 +9,7 @@ Priority order follows `plant-visual.md` section 3. The geometry fixes land firs
 what geometry cannot.
 
 1. **Tiger lotus (`lotus`)**: 6 leaf looks on white, upper side top row, underside bottom row: broad round-to-oval blades, a
-   notch at the stalk, wavy edge, red-brown to maroon with darker blotches and visible radiating veins; underside purple-red with
+   notch at the stalk (a narrow wedge from rim to stalk attachment, seen in Commons Nymphaea_zenkeri_kz01.jpg), wavy toothed edge, red-brown to maroon with darker blotches and visible radiating veins (geometry for the round leaf shipped behind ?pl1 in PL2); underside purple-red with
    raised veins. A second row of 3 floating pads (green to bronze, spotted). Ref: https://commons.wikimedia.org/wiki/Category:Nymphaea_zenkeri
 2. **Water lettuce (`lettuce`)**: 6 leaves, obovate fan, blunt wavy tip, 10-15 parallel ridged veins fanning from a pale spongy base,
    velvet grey-green to apple green; underside pale with the ribs. Ref: https://commons.wikimedia.org/wiki/Category:Pistia_stratiotes

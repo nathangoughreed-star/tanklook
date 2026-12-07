@@ -79,6 +79,13 @@ export interface Leaf3D {
   /** A fleshy leaf (lane CP, succulents): half its thickness over the blade's width at the middle; the upper side bulges up
    *  and the underside down, meeting at the rim (absent = a flat sheet). */
   thick?: number;
+  /** Ridges running along the blade (lane PL2, water lettuce, behind ?pl1): how many across (full waves from edge to edge) and their
+   *  height as a fraction of the width, fading to nothing at the base and the tip. Absent = none. */
+  ridge?: [number, number];
+  /** A round blade on a stalk (lane PL2, tiger lotus, behind ?pl1): a disc around the stalk's end with a wedge cut from it (the
+   *  sinus, half-angle rad), tipped up `tilt` rad (outer leaves .. inner leaves) from level, its rim ruffled `ruffle` times round.
+   *  Rows run out from the centre, columns round the rim; `wid` x the blade length / 2 is the radius. Absent = the usual strip. */
+  disc?: { sinus: number; tilt: [number, number]; ruffle: number };
   /** Samples along the blade and across it (3 = a midrib, 5 = room for a cup or a ripple). */
   seg: [number, number];
   /** Stalk thickness, times the default (a fraction of the blade width; absent = 1). */
