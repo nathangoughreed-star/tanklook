@@ -1,0 +1,3700 @@
+{
+ "groups": {
+  "bw_d0.5": {
+   "deltas": {
+    "cpu50": [
+     0.9000000000000004,
+     0.5499999999999972,
+     0.19999999999999574
+    ],
+    "cpu95": [
+     1.1500000000000021,
+     0.04999999999999716,
+     0.04999999999999716
+    ],
+    "upd50": [
+     0.1499999999999999,
+     0.1499999999999999,
+     -0.09999999999999987
+    ],
+    "upd95": [
+     0.0,
+     0.050000000000000266,
+     -0.15000000000000036
+    ],
+    "rcpu50": [
+     0.7000000000000011,
+     0.5,
+     0.29999999999999893
+    ],
+    "gpu50": [
+     0.15649999999999942,
+     -0.03550000000000075,
+     0.07400000000000162
+    ],
+    "gpu95": [
+     0.2980000000000018,
+     0.2624999999999993,
+     0.6305000000000014
+    ],
+    "calls50": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "aa": {
+    "cpu50": [
+     0.6999999999999993,
+     4.800000000000001,
+     0.8000000000000007,
+     0.10000000000000142,
+     0.3000000000000007,
+     0.1999999999999993
+    ],
+    "cpu95": [
+     0.1999999999999993,
+     3.8000000000000007,
+     0.40000000000000213,
+     0.5,
+     0.10000000000000142,
+     0.3000000000000007
+    ],
+    "upd50": [
+     0.0,
+     0.5,
+     0.10000000000000009,
+     0.10000000000000009,
+     0.0,
+     0.09999999999999987
+    ],
+    "upd95": [
+     0.3999999999999999,
+     0.5999999999999999,
+     0.19999999999999973,
+     0.0,
+     0.10000000000000009,
+     0.10000000000000009
+    ],
+    "rcpu50": [
+     0.7000000000000011,
+     4.199999999999999,
+     0.7999999999999989,
+     0.10000000000000142,
+     0.1999999999999993,
+     0.1999999999999993
+    ],
+    "gpu50": [
+     0.4900000000000002,
+     2.2059999999999995,
+     0.09399999999999942,
+     0.18100000000000094,
+     0.053000000000000824,
+     0.4980000000000011
+    ],
+    "gpu95": [
+     0.26899999999999835,
+     2.7939999999999987,
+     0.5449999999999999,
+     0.4269999999999996,
+     0.2010000000000005,
+     0.4060000000000006
+    ],
+    "calls50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "runs": [
+    {
+     "file": "run-bw-d0.5-r1-p0-off.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 1,
+     "pos": 0,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 16.2,
+      "cpu95": 19.9,
+      "upd50": 1.3,
+      "upd95": 2.4,
+      "gpu50": 13.24,
+      "gpu95": 16.092,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 14.8,
+      "rcpu95": 18.3
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d0.5-r1-p1-on.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 1,
+     "pos": 1,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 16.8,
+      "cpu95": 20.7,
+      "upd50": 1.5,
+      "upd95": 2.2,
+      "gpu50": 13.061,
+      "gpu95": 16.042,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 15.200000000000001,
+      "rcpu95": 19.0
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d0.5-r1-p2-on.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 1,
+     "pos": 2,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 16.7,
+      "cpu95": 21.2,
+      "upd50": 1.4,
+      "upd95": 2.2,
+      "gpu50": 13.242,
+      "gpu95": 16.469,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 15.1,
+      "rcpu95": 19.599999999999998
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d0.5-r1-p3-off.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 1,
+     "pos": 3,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 15.5,
+      "cpu95": 19.7,
+      "upd50": 1.3,
+      "upd95": 2,
+      "gpu50": 12.75,
+      "gpu95": 15.823,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 14.1,
+      "rcpu95": 18.2
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d0.5-r2-p0-off.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 2,
+     "pos": 0,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 19,
+      "cpu95": 23.1,
+      "upd50": 1.6,
+      "upd95": 2.4,
+      "gpu50": 14.666,
+      "gpu95": 18.011,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 17.2,
+      "rcpu95": 21.4
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d0.5-r2-p1-on.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 2,
+     "pos": 1,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 17,
+      "cpu95": 21.2,
+      "upd50": 1.5,
+      "upd95": 2.1,
+      "gpu50": 13.501,
+      "gpu95": 16.776,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 15.5,
+      "rcpu95": 19.299999999999997
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d0.5-r2-p2-on.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 2,
+     "pos": 2,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 17.3,
+      "cpu95": 21.3,
+      "upd50": 1.5,
+      "upd95": 2.2,
+      "gpu50": 13.554,
+      "gpu95": 16.977,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 15.7,
+      "rcpu95": 19.6
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d0.5-r2-p3-off.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 2,
+     "pos": 3,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 14.2,
+      "cpu95": 19.3,
+      "upd50": 1.1,
+      "upd95": 1.8,
+      "gpu50": 12.46,
+      "gpu95": 15.217,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 13,
+      "rcpu95": 18.0
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d0.5-r3-p0-off.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 3,
+     "pos": 0,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 15.7,
+      "cpu95": 19.9,
+      "upd50": 1.4,
+      "upd95": 2.1,
+      "gpu50": 13.042,
+      "gpu95": 15.273,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 14.200000000000001,
+      "rcpu95": 18.1
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d0.5-r3-p1-on.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 3,
+     "pos": 1,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 16.2,
+      "cpu95": 20.3,
+      "upd50": 1.4,
+      "upd95": 2.1,
+      "gpu50": 12.914,
+      "gpu95": 16.379,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 14.8,
+      "rcpu95": 18.799999999999997
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d0.5-r3-p2-on.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 3,
+     "pos": 2,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 16.4,
+      "cpu95": 20,
+      "upd50": 1.3,
+      "upd95": 2,
+      "gpu50": 13.412,
+      "gpu95": 15.973,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 15.0,
+      "rcpu95": 18.3
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d0.5-r3-p3-off.json.gz",
+     "scene": "bw",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 3,
+     "pos": 3,
+     "fish": 48,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 16.5,
+      "cpu95": 20.3,
+      "upd50": 1.5,
+      "upd95": 2.3,
+      "gpu50": 13.136,
+      "gpu95": 15.818,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 15.0,
+      "rcpu95": 18.6
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    }
+   ]
+  },
+  "bw_d1": {
+   "deltas": {
+    "cpu50": [
+     -0.5499999999999972,
+     -1.5,
+     -0.10000000000000142
+    ],
+    "cpu95": [
+     0.34999999999999787,
+     -3.450000000000003,
+     -1.9000000000000021
+    ],
+    "upd50": [
+     0.09999999999999987,
+     -0.30000000000000004,
+     0.0
+    ],
+    "upd95": [
+     0.09999999999999964,
+     -0.40000000000000036,
+     -0.3999999999999999
+    ],
+    "rcpu50": [
+     -0.6000000000000014,
+     -1.3000000000000043,
+     -0.14999999999999858
+    ],
+    "gpu50": [
+     -0.19550000000000267,
+     -1.5790000000000006,
+     -0.06899999999999906
+    ],
+    "gpu95": [
+     -0.2714999999999961,
+     -1.6544999999999987,
+     -0.30000000000000426
+    ],
+    "calls50": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "aa": {
+    "cpu50": [
+     0.1999999999999993,
+     3.1999999999999993,
+     0.40000000000000213,
+     0.09999999999999787,
+     0.1999999999999993,
+     0.20000000000000284
+    ],
+    "cpu95": [
+     2.3000000000000007,
+     7.899999999999999,
+     6.199999999999999,
+     3.0,
+     0.8000000000000007,
+     1.0
+    ],
+    "upd50": [
+     0.0,
+     0.40000000000000013,
+     0.09999999999999987,
+     0.0,
+     0.0,
+     0.09999999999999987
+    ],
+    "upd95": [
+     0.19999999999999973,
+     0.8999999999999999,
+     0.5999999999999996,
+     0.19999999999999973,
+     0.09999999999999964,
+     0.0
+    ],
+    "rcpu50": [
+     0.20000000000000284,
+     2.6999999999999993,
+     0.3000000000000007,
+     0.1999999999999993,
+     0.3000000000000007,
+     0.1999999999999993
+    ],
+    "gpu50": [
+     0.2099999999999973,
+     3.246000000000002,
+     0.3180000000000014,
+     0.2289999999999992,
+     0.1460000000000008,
+     0.0519999999999996
+    ],
+    "gpu95": [
+     1.5990000000000002,
+     4.057000000000002,
+     3.913999999999998,
+     2.8039999999999985,
+     1.958000000000002,
+     1.3420000000000023
+    ],
+    "calls50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "runs": [
+    {
+     "file": "run-bw-d1-r1-p0-off.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 1,
+     "pos": 0,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.3,
+      "cpu95": 21.7,
+      "upd50": 1.3,
+      "upd95": 2.1,
+      "gpu50": 18.693,
+      "gpu95": 21.212,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 16.9,
+      "rcpu95": 20.099999999999998
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d1-r1-p1-on.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 1,
+     "pos": 1,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 17.8,
+      "cpu95": 24.7,
+      "upd50": 1.4,
+      "upd95": 2.4,
+      "gpu50": 18.717,
+      "gpu95": 23.142,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 16.3,
+      "rcpu95": 22.6
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d1-r1-p2-on.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 1,
+     "pos": 2,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 17.9,
+      "cpu95": 21.7,
+      "upd50": 1.4,
+      "upd95": 2.2,
+      "gpu50": 18.488,
+      "gpu95": 20.338,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 16.5,
+      "rcpu95": 20.099999999999998
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d1-r1-p3-off.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 1,
+     "pos": 3,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.5,
+      "cpu95": 24,
+      "upd50": 1.3,
+      "upd95": 2.3,
+      "gpu50": 18.903,
+      "gpu95": 22.811,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 17.1,
+      "rcpu95": 22.1
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d1-r2-p0-off.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 2,
+     "pos": 0,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 21.5,
+      "cpu95": 30.2,
+      "upd50": 1.8,
+      "upd95": 3.1,
+      "gpu50": 21.826,
+      "gpu95": 25.716,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 19.7,
+      "rcpu95": 27.9
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d1-r2-p1-on.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 2,
+     "pos": 1,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.5,
+      "cpu95": 23.2,
+      "upd50": 1.3,
+      "upd95": 2.3,
+      "gpu50": 18.697,
+      "gpu95": 23.012,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 17.2,
+      "rcpu95": 21.5
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d1-r2-p2-on.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 2,
+     "pos": 2,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.3,
+      "cpu95": 22.4,
+      "upd50": 1.3,
+      "upd95": 2.2,
+      "gpu50": 18.551,
+      "gpu95": 21.054,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 16.9,
+      "rcpu95": 20.700000000000003
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d1-r2-p3-off.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 2,
+     "pos": 3,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.3,
+      "cpu95": 22.3,
+      "upd50": 1.4,
+      "upd95": 2.2,
+      "gpu50": 18.58,
+      "gpu95": 21.659,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 17.0,
+      "rcpu95": 20.900000000000002
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d1-r3-p0-off.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 3,
+     "pos": 0,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.4,
+      "cpu95": 21,
+      "upd50": 1.3,
+      "upd95": 2.2,
+      "gpu50": 18.631,
+      "gpu95": 19.981,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 17.099999999999998,
+      "rcpu95": 19.5
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-bw-d1-r3-p1-on.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 3,
+     "pos": 1,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.6,
+      "cpu95": 22.7,
+      "upd50": 1.4,
+      "upd95": 2.1,
+      "gpu50": 18.747,
+      "gpu95": 22.309,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 17.2,
+      "rcpu95": 21.4
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d1-r3-p2-on.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 3,
+     "pos": 2,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.4,
+      "cpu95": 21.7,
+      "upd50": 1.3,
+      "upd95": 2.1,
+      "gpu50": 18.695,
+      "gpu95": 20.967,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 17.0,
+      "rcpu95": 20.2
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-bw-d1-r3-p3-off.json.gz",
+     "scene": "bw",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 3,
+     "pos": 3,
+     "fish": 48,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.8,
+      "cpu95": 27.2,
+      "upd50": 1.4,
+      "upd95": 2.8,
+      "gpu50": 18.949,
+      "gpu95": 23.895,
+      "calls50": 705,
+      "calls95": 705,
+      "tris50": 2246942,
+      "tris95": 2246942,
+      "rcpu50": 17.4,
+      "rcpu95": 24.5
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    }
+   ]
+  },
+  "planted_d0.5": {
+   "deltas": {
+    "cpu50": [
+     2.0500000000000007,
+     -0.10000000000000142,
+     2.0
+    ],
+    "cpu95": [
+     3.0,
+     1.25,
+     5.449999999999999
+    ],
+    "upd50": [
+     0.09999999999999987,
+     0.0,
+     0.0
+    ],
+    "upd95": [
+     0.1499999999999999,
+     0.04999999999999982,
+     0.1499999999999999
+    ],
+    "rcpu50": [
+     1.8999999999999986,
+     -0.05000000000000426,
+     1.9000000000000057
+    ],
+    "gpu50": [
+     1.3729999999999993,
+     0.03550000000000075,
+     3.1965000000000003
+    ],
+    "gpu95": [
+     1.900500000000001,
+     0.6179999999999986,
+     10.677499999999998
+    ],
+    "calls50": [
+     -0.5,
+     -0.5,
+     0.5
+    ]
+   },
+   "aa": {
+    "cpu50": [
+     0.10000000000000142,
+     1.0999999999999979,
+     0.8000000000000007,
+     3.200000000000003,
+     1.5,
+     4.0
+    ],
+    "cpu95": [
+     0.5,
+     1.1000000000000014,
+     0.5,
+     3.1000000000000014,
+     0.6000000000000014,
+     10.400000000000002
+    ],
+    "upd50": [
+     0.0,
+     0.19999999999999996,
+     0.0,
+     0.19999999999999996,
+     0.19999999999999996,
+     0.0
+    ],
+    "upd95": [
+     0.0,
+     0.30000000000000004,
+     0.09999999999999987,
+     0.10000000000000009,
+     0,
+     0.20000000000000018
+    ],
+    "rcpu50": [
+     0.10000000000000142,
+     0.9000000000000021,
+     0.8000000000000007,
+     3.099999999999998,
+     1.1999999999999993,
+     3.9999999999999964
+    ],
+    "gpu50": [
+     0.06500000000000128,
+     0.8779999999999983,
+     0.42300000000000004,
+     2.3230000000000004,
+     0.5710000000000015,
+     6.689999999999998
+    ],
+    "gpu95": [
+     0.6539999999999999,
+     1.485999999999997,
+     0.07000000000000028,
+     3.504999999999999,
+     0.3379999999999974,
+     20.915000000000003
+    ],
+    "calls50": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ]
+   },
+   "runs": [
+    {
+     "file": "run-planted-d0.5-r1-p0-off.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 1,
+     "pos": 0,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 19.5,
+      "cpu95": 24.8,
+      "upd50": 1.3,
+      "upd95": 1.9,
+      "gpu50": 15.142,
+      "gpu95": 19.356,
+      "calls50": 839,
+      "calls95": 841,
+      "tris50": 3623549,
+      "tris95": 3623693,
+      "rcpu50": 18.2,
+      "rcpu95": 23.1
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d0.5-r1-p1-on.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 1,
+     "pos": 1,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 19.9,
+      "cpu95": 26,
+      "upd50": 1.3,
+      "upd95": 2,
+      "gpu50": 15.386,
+      "gpu95": 19.831,
+      "calls50": 839,
+      "calls95": 841,
+      "tris50": 3623549,
+      "tris95": 3623693,
+      "rcpu50": 18.5,
+      "rcpu95": 24.0
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d0.5-r1-p2-on.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 1,
+     "pos": 2,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 23.1,
+      "cpu95": 29.1,
+      "upd50": 1.5,
+      "upd95": 2.1,
+      "gpu50": 17.709,
+      "gpu95": 23.336,
+      "calls50": 838,
+      "calls95": 839,
+      "tris50": 3623477,
+      "tris95": 3623549,
+      "rcpu50": 21.599999999999998,
+      "rcpu95": 27.4
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d0.5-r1-p3-off.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 1,
+     "pos": 3,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 19.4,
+      "cpu95": 24.3,
+      "upd50": 1.3,
+      "upd95": 1.9,
+      "gpu50": 15.207,
+      "gpu95": 20.01,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 18.099999999999998,
+      "rcpu95": 22.9
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d0.5-r2-p0-off.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 2,
+     "pos": 0,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 19.3,
+      "cpu95": 24.2,
+      "upd50": 1.2,
+      "upd95": 1.8,
+      "gpu50": 14.976,
+      "gpu95": 18.85,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 18,
+      "rcpu95": 22.799999999999997
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d0.5-r2-p1-on.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 2,
+     "pos": 1,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 19,
+      "cpu95": 25.7,
+      "upd50": 1.2,
+      "upd95": 2,
+      "gpu50": 15.165,
+      "gpu95": 20.042,
+      "calls50": 838,
+      "calls95": 840,
+      "tris50": 3623477,
+      "tris95": 3623621,
+      "rcpu50": 17.8,
+      "rcpu95": 23.5
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d0.5-r2-p2-on.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 2,
+     "pos": 2,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 20.5,
+      "cpu95": 26.3,
+      "upd50": 1.4,
+      "upd95": 2,
+      "gpu50": 15.736,
+      "gpu95": 20.38,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 19.0,
+      "rcpu95": 24.9
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d0.5-r2-p3-off.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 2,
+     "pos": 3,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 20.4,
+      "cpu95": 25.3,
+      "upd50": 1.4,
+      "upd95": 2.1,
+      "gpu50": 15.854,
+      "gpu95": 20.336,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 18.900000000000002,
+      "rcpu95": 23.7
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d0.5-r3-p0-off.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 3,
+     "pos": 0,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 18.7,
+      "cpu95": 23.7,
+      "upd50": 1.3,
+      "upd95": 1.8,
+      "gpu50": 14.734,
+      "gpu95": 18.655,
+      "calls50": 839,
+      "calls95": 842,
+      "tris50": 3623549,
+      "tris95": 3623765,
+      "rcpu50": 17.4,
+      "rcpu95": 22.2
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d0.5-r3-p1-on.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 3,
+     "pos": 1,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 19.1,
+      "cpu95": 24.2,
+      "upd50": 1.3,
+      "upd95": 1.9,
+      "gpu50": 14.797,
+      "gpu95": 18.84,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 17.700000000000003,
+      "rcpu95": 22.8
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d0.5-r3-p2-on.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 3,
+     "pos": 2,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 23.1,
+      "cpu95": 34.6,
+      "upd50": 1.3,
+      "upd95": 2.1,
+      "gpu50": 21.487,
+      "gpu95": 39.755,
+      "calls50": 840,
+      "calls95": 842,
+      "tris50": 3623621,
+      "tris95": 3623765,
+      "rcpu50": 21.7,
+      "rcpu95": 33.300000000000004
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d0.5-r3-p3-off.json.gz",
+     "scene": "planted",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 3,
+     "pos": 3,
+     "fish": 31,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 19.5,
+      "cpu95": 24.2,
+      "upd50": 1.3,
+      "upd95": 1.9,
+      "gpu50": 15.157,
+      "gpu95": 18.585,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 18.2,
+      "rcpu95": 22.7
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    }
+   ]
+  },
+  "planted_d1": {
+   "deltas": {
+    "cpu50": [
+     -0.14999999999999858,
+     0.10000000000000142,
+     -1.6999999999999993
+    ],
+    "cpu95": [
+     -1.7999999999999972,
+     0.6500000000000057,
+     -1.6000000000000014
+    ],
+    "upd50": [
+     0.050000000000000044,
+     -0.050000000000000044,
+     -0.09999999999999987
+    ],
+    "upd95": [
+     0.10000000000000009,
+     -0.20000000000000018,
+     0.0
+    ],
+    "rcpu50": [
+     -0.25,
+     0.20000000000000284,
+     -1.75
+    ],
+    "gpu50": [
+     -0.04049999999999798,
+     0.10299999999999798,
+     -1.9514999999999993
+    ],
+    "gpu95": [
+     -1.9649999999999963,
+     2.2784999999999975,
+     -1.0324999999999989
+    ],
+    "calls50": [
+     -1.5,
+     -0.5,
+     -1.5
+    ]
+   },
+   "aa": {
+    "cpu50": [
+     1.2999999999999972,
+     0.3999999999999986,
+     4.300000000000001,
+     1.0,
+     0.1999999999999993,
+     0.10000000000000142
+    ],
+    "cpu95": [
+     2.4000000000000057,
+     1.5,
+     9.100000000000001,
+     1.0,
+     1.3999999999999986,
+     2.5
+    ],
+    "upd50": [
+     0.0,
+     0.0,
+     0.40000000000000013,
+     0.09999999999999987,
+     0.10000000000000009,
+     0.0
+    ],
+    "upd95": [
+     0.09999999999999964,
+     0.2999999999999998,
+     0.2999999999999998,
+     0.2999999999999998,
+     0.30000000000000027,
+     0.09999999999999964
+    ],
+    "rcpu50": [
+     1.1999999999999993,
+     0.3000000000000007,
+     4.0,
+     0.8999999999999986,
+     0.3000000000000007,
+     0.29999999999999716
+    ],
+    "gpu50": [
+     1.0489999999999995,
+     0.08599999999999852,
+     4.166999999999998,
+     0.7859999999999978,
+     0.34999999999999787,
+     0.2680000000000007
+    ],
+    "gpu95": [
+     5.390000000000001,
+     1.634999999999998,
+     9.539999999999996,
+     1.1759999999999984,
+     0.9160000000000004,
+     0.49099999999999966
+    ],
+    "calls50": [
+     1,
+     0,
+     2,
+     0,
+     1,
+     1
+    ]
+   },
+   "runs": [
+    {
+     "file": "run-planted-d1-r1-p0-off.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 1,
+     "pos": 0,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 23.9,
+      "cpu95": 39.7,
+      "upd50": 1.3,
+      "upd95": 2.3,
+      "gpu50": 23.793,
+      "gpu95": 34.354,
+      "calls50": 841,
+      "calls95": 842,
+      "tris50": 3623693,
+      "tris95": 3623765,
+      "rcpu50": 22.599999999999998,
+      "rcpu95": 36.900000000000006
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d1-r1-p1-on.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 1,
+     "pos": 1,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 23.6,
+      "cpu95": 37.2,
+      "upd50": 1.4,
+      "upd95": 2.5,
+      "gpu50": 23.621,
+      "gpu95": 30.282,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 22.2,
+      "rcpu95": 35.3
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d1-r1-p2-on.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 1,
+     "pos": 2,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 22.6,
+      "cpu95": 36.2,
+      "upd50": 1.3,
+      "upd95": 2.2,
+      "gpu50": 22.835,
+      "gpu95": 29.106,
+      "calls50": 839,
+      "calls95": 841,
+      "tris50": 3623549,
+      "tris95": 3623693,
+      "rcpu50": 21.3,
+      "rcpu95": 34.6
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d1-r1-p3-off.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 1,
+     "pos": 3,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 22.6,
+      "cpu95": 37.3,
+      "upd50": 1.3,
+      "upd95": 2.2,
+      "gpu50": 22.744,
+      "gpu95": 28.964,
+      "calls50": 840,
+      "calls95": 841,
+      "tris50": 3623621,
+      "tris95": 3623693,
+      "rcpu50": 21.4,
+      "rcpu95": 35.2
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d1-r2-p0-off.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 2,
+     "pos": 0,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 22.3,
+      "cpu95": 34.3,
+      "upd50": 1.3,
+      "upd95": 2.1,
+      "gpu50": 22.678,
+      "gpu95": 28.156,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 21.0,
+      "rcpu95": 32.5
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d1-r2-p1-on.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 2,
+     "pos": 1,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 22.5,
+      "cpu95": 35,
+      "upd50": 1.2,
+      "upd95": 1.9,
+      "gpu50": 22.649,
+      "gpu95": 29.159,
+      "calls50": 838,
+      "calls95": 840,
+      "tris50": 3623477,
+      "tris95": 3623621,
+      "rcpu50": 21.2,
+      "rcpu95": 32.9
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d1-r2-p2-on.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 2,
+     "pos": 2,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 22.7,
+      "cpu95": 36.4,
+      "upd50": 1.3,
+      "upd95": 2.2,
+      "gpu50": 22.999,
+      "gpu95": 30.075,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 21.5,
+      "rcpu95": 34.8
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d1-r2-p3-off.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 2,
+     "pos": 3,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 22.7,
+      "cpu95": 35.8,
+      "upd50": 1.3,
+      "upd95": 2.4,
+      "gpu50": 22.764,
+      "gpu95": 26.521,
+      "calls50": 839,
+      "calls95": 841,
+      "tris50": 3623549,
+      "tris95": 3623693,
+      "rcpu50": 21.3,
+      "rcpu95": 33.6
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d1-r3-p0-off.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 3,
+     "pos": 0,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 26.3,
+      "cpu95": 42,
+      "upd50": 1.6,
+      "upd95": 2.4,
+      "gpu50": 26.68,
+      "gpu95": 33.532,
+      "calls50": 839,
+      "calls95": 840,
+      "tris50": 3623549,
+      "tris95": 3623621,
+      "rcpu50": 24.8,
+      "rcpu95": 39.800000000000004
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-planted-d1-r3-p1-on.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 3,
+     "pos": 1,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 22.5,
+      "cpu95": 37.1,
+      "upd50": 1.3,
+      "upd95": 2.3,
+      "gpu50": 22.511,
+      "gpu95": 27.484,
+      "calls50": 839,
+      "calls95": 841,
+      "tris50": 3623549,
+      "tris95": 3623693,
+      "rcpu50": 21.2,
+      "rcpu95": 34.5
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d1-r3-p2-on.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 3,
+     "pos": 2,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 22.4,
+      "cpu95": 34.6,
+      "upd50": 1.3,
+      "upd95": 2.2,
+      "gpu50": 22.779,
+      "gpu95": 27.975,
+      "calls50": 838,
+      "calls95": 839,
+      "tris50": 3623477,
+      "tris95": 3623549,
+      "rcpu50": 20.900000000000002,
+      "rcpu95": 32.300000000000004
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-planted-d1-r3-p3-off.json.gz",
+     "scene": "planted",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 3,
+     "pos": 3,
+     "fish": 31,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 22,
+      "cpu95": 32.9,
+      "upd50": 1.2,
+      "upd95": 2.1,
+      "gpu50": 22.513,
+      "gpu95": 23.992,
+      "calls50": 841,
+      "calls95": 842,
+      "tris50": 3623693,
+      "tris95": 3623765,
+      "rcpu50": 20.8,
+      "rcpu95": 31.099999999999998
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    }
+   ]
+  },
+  "stress_d0.5": {
+   "deltas": {
+    "cpu50": [
+     0.6499999999999986,
+     -1.6000000000000014,
+     1.0
+    ],
+    "cpu95": [
+     -2.700000000000003,
+     -1.4500000000000028,
+     0.9499999999999886
+    ],
+    "upd50": [
+     0.25,
+     0.04999999999999982,
+     0.1499999999999999
+    ],
+    "upd95": [
+     0.39999999999999947,
+     -0.4500000000000002,
+     0.09999999999999964
+    ],
+    "rcpu50": [
+     0.19999999999998863,
+     -1.5,
+     0.8999999999999915
+    ],
+    "gpu50": [
+     0.1039999999999992,
+     -1.7644999999999982,
+     0.6730000000000018
+    ],
+    "gpu95": [
+     -1.910500000000006,
+     -6.093999999999994,
+     2.215999999999994
+    ],
+    "calls50": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "aa": {
+    "cpu50": [
+     4.700000000000003,
+     6.200000000000003,
+     1.7999999999999972,
+     2.200000000000003,
+     0.19999999999999574,
+     3.200000000000003
+    ],
+    "cpu95": [
+     3.4000000000000057,
+     7.0,
+     4.0,
+     2.0,
+     1.6999999999999886,
+     5.700000000000003
+    ],
+    "upd50": [
+     0.30000000000000027,
+     0.3999999999999999,
+     0.10000000000000009,
+     0.19999999999999973,
+     0.09999999999999964,
+     0.20000000000000018
+    ],
+    "upd95": [
+     0.5999999999999996,
+     0.3000000000000007,
+     0.10000000000000053,
+     0.20000000000000018,
+     0.0,
+     0.3000000000000007
+    ],
+    "rcpu50": [
+     4.300000000000004,
+     5.899999999999999,
+     1.6000000000000014,
+     1.8999999999999986,
+     0.30000000000000426,
+     3.000000000000007
+    ],
+    "gpu50": [
+     3.2789999999999964,
+     5.140999999999998,
+     1.5859999999999985,
+     1.3969999999999985,
+     0.681999999999995,
+     2.3659999999999997
+    ],
+    "gpu95": [
+     4.128999999999998,
+     14.728000000000002,
+     2.517000000000003,
+     0.7819999999999965,
+     1.8420000000000059,
+     8.518999999999998
+    ],
+    "calls50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "runs": [
+    {
+     "file": "run-stress-d0.5-r1-p0-off.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 1,
+     "pos": 0,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 53.9,
+      "cpu95": 68.3,
+      "upd50": 3.4,
+      "upd95": 4.9,
+      "gpu50": 42.298,
+      "gpu95": 53.49,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 50.5,
+      "rcpu95": 63.199999999999996
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d0.5-r1-p1-on.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 1,
+     "pos": 1,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 58,
+      "cpu95": 68.3,
+      "upd50": 3.9,
+      "upd95": 5.7,
+      "gpu50": 44.74,
+      "gpu95": 54.035,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 53.8,
+      "rcpu95": 63.8
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d0.5-r1-p2-on.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 1,
+     "pos": 2,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 55.8,
+      "cpu95": 66.3,
+      "upd50": 3.7,
+      "upd95": 5.5,
+      "gpu50": 43.343,
+      "gpu95": 53.253,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 51.9,
+      "rcpu95": 61.99999999999999
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d0.5-r1-p3-off.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 1,
+     "pos": 3,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 58.6,
+      "cpu95": 71.7,
+      "upd50": 3.7,
+      "upd95": 5.5,
+      "gpu50": 45.577,
+      "gpu95": 57.619,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 54.800000000000004,
+      "rcpu95": 67.8
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d0.5-r2-p0-off.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 2,
+     "pos": 0,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 54.8,
+      "cpu95": 68.2,
+      "upd50": 3.5,
+      "upd95": 5.6,
+      "gpu50": 42.671,
+      "gpu95": 53.692,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 51.1,
+      "rcpu95": 62.800000000000004
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d0.5-r2-p1-on.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 2,
+     "pos": 1,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 56.2,
+      "cpu95": 69.4,
+      "upd50": 3.8,
+      "upd95": 5.3,
+      "gpu50": 43.136,
+      "gpu95": 54.041,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 52.4,
+      "rcpu95": 64.7
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d0.5-r2-p2-on.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 2,
+     "pos": 2,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 56.4,
+      "cpu95": 71.1,
+      "upd50": 3.7,
+      "upd95": 5.3,
+      "gpu50": 43.818,
+      "gpu95": 55.883,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 52.7,
+      "rcpu95": 66.8
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d0.5-r2-p3-off.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 2,
+     "pos": 3,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 61,
+      "cpu95": 75.2,
+      "upd50": 3.9,
+      "upd95": 5.9,
+      "gpu50": 47.812,
+      "gpu95": 68.42,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 57.0,
+      "rcpu95": 70.80000000000001
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d0.5-r3-p0-off.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 3,
+     "pos": 0,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 52.6,
+      "cpu95": 64.4,
+      "upd50": 3.4,
+      "upd95": 5.2,
+      "gpu50": 40.85,
+      "gpu95": 50.977,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 49.1,
+      "rcpu95": 60.3
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d0.5-r3-p1-on.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 3,
+     "pos": 1,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 56.1,
+      "cpu95": 70.2,
+      "upd50": 3.7,
+      "upd95": 5.4,
+      "gpu50": 43.499,
+      "gpu95": 58.711,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 52.300000000000004,
+      "rcpu95": 66.0
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d0.5-r3-p2-on.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "on",
+     "rep": 3,
+     "pos": 2,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 52.9,
+      "cpu95": 64.5,
+      "upd50": 3.5,
+      "upd95": 5.1,
+      "gpu50": 41.133,
+      "gpu95": 50.192,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 49.3,
+      "rcpu95": 60.1
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d0.5-r3-p3-off.json.gz",
+     "scene": "stress",
+     "dpr": 0.5,
+     "flag": "off",
+     "rep": 3,
+     "pos": 3,
+     "fish": 122,
+     "canvas": [
+      493,
+      401
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 54.4,
+      "cpu95": 68.4,
+      "upd50": 3.5,
+      "upd95": 5.1,
+      "gpu50": 42.436,
+      "gpu95": 53.494,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 50.7,
+      "rcpu95": 64.2
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    }
+   ]
+  },
+  "stress_d1": {
+   "deltas": {
+    "cpu50": [
+     1.3499999999999943,
+     0.44999999999999574,
+     -1.6499999999999986
+    ],
+    "cpu95": [
+     2.0999999999999943,
+     -4.25,
+     -4.8999999999999915
+    ],
+    "upd50": [
+     0.10000000000000009,
+     0.10000000000000009,
+     0.050000000000000266
+    ],
+    "upd95": [
+     0.7000000000000002,
+     0.0,
+     -0.05000000000000071
+    ],
+    "rcpu50": [
+     1.1000000000000085,
+     0.29999999999999716,
+     -1.7000000000000028
+    ],
+    "gpu50": [
+     0.9765000000000015,
+     -0.23850000000000193,
+     -3.6939999999999955
+    ],
+    "gpu95": [
+     -1.2264999999999944,
+     -13.726500000000001,
+     -24.3855
+    ],
+    "calls50": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "aa": {
+    "cpu50": [
+     2,
+     3.6000000000000014,
+     12.200000000000003,
+     1.1000000000000014,
+     0.29999999999999716,
+     0.10000000000000142
+    ],
+    "cpu95": [
+     4.800000000000011,
+     9.0,
+     18.400000000000006,
+     1.3999999999999915,
+     2.5,
+     3.3999999999999915
+    ],
+    "upd50": [
+     0.20000000000000018,
+     0.20000000000000018,
+     0.49999999999999956,
+     0,
+     0,
+     0.0
+    ],
+    "upd95": [
+     0.5,
+     1.0,
+     1.2000000000000002,
+     0.2999999999999998,
+     0.40000000000000036,
+     0.2999999999999998
+    ],
+    "rcpu50": [
+     2.000000000000007,
+     3.200000000000003,
+     11.700000000000003,
+     0.8000000000000043,
+     0.3999999999999915,
+     0.10000000000000142
+    ],
+    "gpu50": [
+     1.7650000000000006,
+     3.0700000000000003,
+     14.858000000000004,
+     1.078000000000003,
+     0.5429999999999993,
+     0.6559999999999988
+    ],
+    "gpu95": [
+     1.139000000000003,
+     27.097,
+     56.591,
+     2.176000000000002,
+     1.4640000000000057,
+     0.8419999999999987
+    ],
+    "calls50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "runs": [
+    {
+     "file": "run-stress-d1-r1-p0-off.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 1,
+     "pos": 0,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 57,
+      "cpu95": 68.1,
+      "upd50": 3.8,
+      "upd95": 5.2,
+      "gpu50": 44.266,
+      "gpu95": 57.156,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 53.099999999999994,
+      "rcpu95": 63.39999999999999
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d1-r1-p1-on.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 1,
+     "pos": 1,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 59.9,
+      "cpu95": 71.9,
+      "upd50": 4,
+      "upd95": 6,
+      "gpu50": 46.664,
+      "gpu95": 55.411,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 55.6,
+      "rcpu95": 66.39999999999999
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d1-r1-p2-on.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 1,
+     "pos": 2,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 58.8,
+      "cpu95": 73.3,
+      "upd50": 4,
+      "upd95": 6.3,
+      "gpu50": 45.586,
+      "gpu95": 57.587,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 54.8,
+      "rcpu95": 67.5
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d1-r1-p3-off.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 1,
+     "pos": 3,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 59,
+      "cpu95": 72.9,
+      "upd50": 4,
+      "upd95": 5.7,
+      "gpu50": 46.031,
+      "gpu95": 58.295,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 55.1,
+      "rcpu95": 69.10000000000001
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d1-r2-p0-off.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 2,
+     "pos": 0,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 59.5,
+      "cpu95": 78.8,
+      "upd50": 4,
+      "upd95": 6.3,
+      "gpu50": 46.651,
+      "gpu95": 82.792,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 55.300000000000004,
+      "rcpu95": 73.8
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d1-r2-p1-on.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 2,
+     "pos": 1,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 58,
+      "cpu95": 71.3,
+      "upd50": 4,
+      "upd95": 6,
+      "gpu50": 44.606,
+      "gpu95": 56.249,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 53.800000000000004,
+      "rcpu95": 66.3
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d1-r2-p2-on.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 2,
+     "pos": 2,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 58.3,
+      "cpu95": 68.8,
+      "upd50": 4,
+      "upd95": 5.6,
+      "gpu50": 45.149,
+      "gpu95": 54.785,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 54.199999999999996,
+      "rcpu95": 64.2
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d1-r2-p3-off.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 2,
+     "pos": 3,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 55.9,
+      "cpu95": 69.8,
+      "upd50": 3.8,
+      "upd95": 5.3,
+      "gpu50": 43.581,
+      "gpu95": 55.695,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 52.1,
+      "rcpu95": 65.7
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d1-r3-p0-off.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 3,
+     "pos": 0,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 66.4,
+      "cpu95": 85.5,
+      "upd50": 4.1,
+      "upd95": 6.5,
+      "gpu50": 56.737,
+      "gpu95": 109.173,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 62.1,
+      "rcpu95": 80.7
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    },
+    {
+     "file": "run-stress-d1-r3-p1-on.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 3,
+     "pos": 1,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 58.7,
+      "cpu95": 69.7,
+      "upd50": 3.9,
+      "upd95": 5.7,
+      "gpu50": 45.942,
+      "gpu95": 56.071,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 54.6,
+      "rcpu95": 65.0
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d1-r3-p2-on.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "on",
+     "rep": 3,
+     "pos": 2,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 58.6,
+      "cpu95": 73.1,
+      "upd50": 3.9,
+      "upd95": 6,
+      "gpu50": 45.286,
+      "gpu95": 56.913,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 54.5,
+      "rcpu95": 69.5
+     },
+     "search": "?breathe=1&finart=1&strike=1&detail=1"
+    },
+    {
+     "file": "run-stress-d1-r3-p3-off.json.gz",
+     "scene": "stress",
+     "dpr": 1,
+     "flag": "off",
+     "rep": 3,
+     "pos": 3,
+     "fish": 122,
+     "canvas": [
+      986,
+      802
+     ],
+     "cov": {
+      "total": 600,
+      "valid": 600,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "distId": {
+      "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2",
+      "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041",
+      "srcShaFrom": "--src-sha",
+      "files": 1913,
+      "bytes": 63508391,
+      "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21"
+     },
+     "m": {
+      "cpu50": 54.2,
+      "cpu95": 67.1,
+      "upd50": 3.6,
+      "upd95": 5.3,
+      "gpu50": 41.879,
+      "gpu95": 52.582,
+      "calls50": 2331,
+      "calls95": 2331,
+      "tris50": 7394696,
+      "tris95": 7394696,
+      "rcpu50": 50.4,
+      "rcpu95": 62.900000000000006
+     },
+     "search": "?breathe=1&finart=1&strike=1"
+    }
+   ]
+  }
+ }
+}
