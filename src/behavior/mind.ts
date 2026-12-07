@@ -9,6 +9,7 @@ import type { AffordanceMap, Place } from './affordance';
 import type { V3 } from './shapes';
 import { penetration, type Cap } from './hitbox';
 import { stressNow, STRESS_FX } from './stress';
+import { airOn, airRate } from './params';
 import { Encounters, type CourtSpec, type DispSpec } from './displays';
 
 export type Behavior = 'rest' | 'forage' | 'explore' | 'follow' | 'hide' | 'home' | 'air' | 'display';
@@ -57,6 +58,8 @@ export class Mind {
   age = 0;
   /** last startle, seconds ago */
   since = 1e9;
+  /** RR-BV-1 (flag `?bhair`): this air cycle's rate multiplier (1 = the old steady fill) and the cached flag and rate; all inert with the flag off. */
+  private airK = 1; private readonly airSto = airOn(); private readonly airHr = airRate();
   /** how often each behavior was started (diagnostics, tests) */
   count: Record<Behavior, number> = { rest: 0, forage: 0, explore: 0, follow: 0, hide: 0, home: 0, air: 0, display: 0 };
   constructor(readonly sp: MindSpec, private rnd: () => number, nFav: number) {
@@ -79,10 +82,12 @@ export class Mind {
     const sk = stressNow(), tgt = sk > 0 ? Math.max(0.1, target - STRESS_FX.security * sk) : target; // L4-R7 (flag `?stress`): a crowded tank lowers the security level it settles at
     d.security += (tgt - d.security) * Math.min(1, dt * (0.03 + 0.05 * p.boldness));
     d.social = Math.max(0, Math.min(1, d.social + ((rival > 0 ? 0.012 : -0.02) * (0.5 + p.aggression)) * dt));
-    if (s.airPerHour) d.air = Math.min(1, d.air + dt * (s.airPerHour / 3600) * (0.6 + 0.8 * p.activity));
+    if (s.airPerHour) d.air = Math.min(1, d.air + dt * ((this.airSto && this.airHr ? this.airHr : s.airPerHour) / 3600) * (0.6 + 0.8 * p.activity) * this.airK);
   }
   /** A fright: security drops, harder for a shy fish. */
   frighten(amount = 0.7) { this.d.security = Math.max(0, this.d.security - amount * (1.15 - 0.5 * this.p.boldness)); this.since = 0; }
+  /** An air trip starts: the drive empties. With `?bhair` the next interval is drawn fresh (20 % refractory + exponential remainder, capped at 5x; mean about 1x the old interval), so trips are independent events, not a steady clock. */
+  airReset() { this.d.air = 0; if (this.airSto) this.airK = 1 / (0.2 + 0.8 * Math.min(5, -Math.log(1 - this.rnd()))); }
   /** True when the air drive has built up enough to override whatever it is doing. */
   get needsAir() { return !!this.sp.airPerHour && this.d.air >= 1; }
   /** Pick the next behavior. `fit` = 0..1 per behavior: is a fitting place (or neighbour) near; absent or 0 = not available. */
@@ -108,7 +113,7 @@ export class Mind {
     if (bv < 0) best = 'rest';
     if (best !== this.cur) this.age = 0;
     this.cur = best; this.count[best]++;
-    if (best === 'air') this.d.air = 0;
+    if (best === 'air') this.airReset();
     return best;
   }
 }

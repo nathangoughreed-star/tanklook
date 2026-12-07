@@ -421,7 +421,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     if (a.sp.mind.spookPerMin && a.dart <= 0 && a.mind.since > 40 && a.goal.act !== 'hide' && a.goal.act !== 'display' && a.rnd() < a.sp.mind.spookPerMin * dt / 60) { const th = a.rnd() * 6.283; react(a, a.x + Math.cos(th) * 150, a.y, a.z + Math.sin(th) * 150, false); }
     if (a.mind.needsAir && a.goal.act !== 'air' && a.goal.act !== 'hide' && a.mind.since > 8) {
       if (a.goal.place) rel(a.goal.place, a.spec.id);
-      a.mind.cur = 'air'; a.mind.count.air++; a.mind.d.air = 0;
+      a.mind.cur = 'air'; a.mind.count.air++; a.mind.airReset();
       a.goal = goalFor(a, 'air')!; a.mode = 'go'; a.best = 1e9; a.stuckT = 0; a.clock.kick();
     }
   }
