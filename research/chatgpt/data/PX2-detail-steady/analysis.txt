@@ -1,0 +1,134 @@
+=== scene bw, DPR 0.5: canvas [493, 401], 48 fish (page 1 start); projected body length px: p10 8 p50 9 p90 20; share below 18 px 71 %, 45 px 100 %, 80 px 100 %
+  pages (median over 600 steady frames): flag rep pos | cpu p50/p95 | roam.update p50 | render-cpu p50 | gpu p50/p95 | calls | gpu coverage
+   off r1 p0 |  16.20  19.90 |  1.30 |  14.80 |  13.24  16.09 |   705 | 600/600 (dis 0, lost 0)
+   on  r1 p1 |  16.80  20.70 |  1.50 |  15.20 |  13.06  16.04 |   705 | 600/600 (dis 0, lost 0)
+   on  r1 p2 |  16.70  21.20 |  1.40 |  15.10 |  13.24  16.47 |   705 | 600/600 (dis 0, lost 0)
+   off r1 p3 |  15.50  19.70 |  1.30 |  14.10 |  12.75  15.82 |   705 | 600/600 (dis 0, lost 0)
+   off r2 p0 |  19.00  23.10 |  1.60 |  17.20 |  14.67  18.01 |   705 | 600/600 (dis 0, lost 0)
+   on  r2 p1 |  17.00  21.20 |  1.50 |  15.50 |  13.50  16.78 |   705 | 600/600 (dis 0, lost 0)
+   on  r2 p2 |  17.30  21.30 |  1.50 |  15.70 |  13.55  16.98 |   705 | 600/600 (dis 0, lost 0)
+   off r2 p3 |  14.20  19.30 |  1.10 |  13.00 |  12.46  15.22 |   705 | 600/600 (dis 0, lost 0)
+   off r3 p0 |  15.70  19.90 |  1.40 |  14.20 |  13.04  15.27 |   705 | 600/600 (dis 0, lost 0)
+   on  r3 p1 |  16.20  20.30 |  1.40 |  14.80 |  12.91  16.38 |   705 | 600/600 (dis 0, lost 0)
+   on  r3 p2 |  16.40  20.00 |  1.30 |  15.00 |  13.41  15.97 |   705 | 600/600 (dis 0, lost 0)
+   off r3 p3 |  16.50  20.30 |  1.50 |  15.00 |  13.14  15.82 |   705 | 600/600 (dis 0, lost 0)
+  paired delta per rep (on minus mean of that rep's off pages, ms; negative = on faster):
+    rep 1: cpu50 +0.90  cpu95 +1.15  upd50 +0.15  upd95 +0.00  rcpu50 +0.70  gpu50 +0.16  gpu95 +0.30  calls50 +0.00
+    rep 2: cpu50 +0.55  cpu95 +0.05  upd50 +0.15  upd95 +0.05  rcpu50 +0.50  gpu50 -0.04  gpu95 +0.26  calls50 +0.00
+    rep 3: cpu50 +0.20  cpu95 +0.05  upd50 -0.10  upd95 -0.15  rcpu50 +0.30  gpu50 +0.07  gpu95 +0.63  calls50 +0.00
+  median over reps [min..max]: cpu50 +0.55 [+0.20..+0.90] (neg 0/3)  cpu95 +0.05 [+0.05..+1.15] (neg 0/3)  upd50 +0.15 [-0.10..+0.15] (neg 1/3)  upd95 +0.00 [-0.15..+0.05] (neg 1/3)  rcpu50 +0.50 [+0.30..+0.70] (neg 0/3)  gpu50 +0.07 [-0.04..+0.16] (neg 1/3)  gpu95 +0.30 [+0.26..+0.63] (neg 0/3)  calls50 +0.00 [+0.00..+0.00] (neg 0/3)
+  same-condition A/A floor (|page - page|, 6 pairs): cpu50 median 0.50 max 4.80  cpu95 median 0.35 max 3.80  upd50 median 0.10 max 0.50  upd95 median 0.15 max 0.60  rcpu50 median 0.45 max 4.20  gpu50 median 0.34 max 2.21  gpu95 median 0.42 max 2.79  calls50 median 0.00 max 0.00
+  verdict vs A/A max: cpu50: within floor (median |delta| 0.55 vs A/A max 4.80); cpu95: within floor (median |delta| 0.05 vs A/A max 3.80); upd50: within floor (median |delta| 0.15 vs A/A max 0.50); upd95: within floor (median |delta| 0.00 vs A/A max 0.60); rcpu50: within floor (median |delta| 0.50 vs A/A max 4.20); gpu50: within floor (median |delta| 0.07 vs A/A max 2.21); gpu95: within floor (median |delta| 0.30 vs A/A max 2.79); calls50: within floor (median |delta| 0.00 vs A/A max 0.00)
+
+=== scene bw, DPR 1: canvas [986, 802], 48 fish (page 1 start); projected body length px: p10 15 p50 19 p90 40; share below 18 px 46 %, 45 px 98 %, 80 px 100 %
+  pages (median over 600 steady frames): flag rep pos | cpu p50/p95 | roam.update p50 | render-cpu p50 | gpu p50/p95 | calls | gpu coverage
+   off r1 p0 |  18.30  21.70 |  1.30 |  16.90 |  18.69  21.21 |   705 | 600/600 (dis 0, lost 0)
+   on  r1 p1 |  17.80  24.70 |  1.40 |  16.30 |  18.72  23.14 |   705 | 600/600 (dis 0, lost 0)
+   on  r1 p2 |  17.90  21.70 |  1.40 |  16.50 |  18.49  20.34 |   705 | 600/600 (dis 0, lost 0)
+   off r1 p3 |  18.50  24.00 |  1.30 |  17.10 |  18.90  22.81 |   705 | 600/600 (dis 0, lost 0)
+   off r2 p0 |  21.50  30.20 |  1.80 |  19.70 |  21.83  25.72 |   705 | 600/600 (dis 0, lost 0)
+   on  r2 p1 |  18.50  23.20 |  1.30 |  17.20 |  18.70  23.01 |   705 | 600/600 (dis 0, lost 0)
+   on  r2 p2 |  18.30  22.40 |  1.30 |  16.90 |  18.55  21.05 |   705 | 600/600 (dis 0, lost 0)
+   off r2 p3 |  18.30  22.30 |  1.40 |  17.00 |  18.58  21.66 |   705 | 600/600 (dis 0, lost 0)
+   off r3 p0 |  18.40  21.00 |  1.30 |  17.10 |  18.63  19.98 |   705 | 600/600 (dis 0, lost 0)
+   on  r3 p1 |  18.60  22.70 |  1.40 |  17.20 |  18.75  22.31 |   705 | 600/600 (dis 0, lost 0)
+   on  r3 p2 |  18.40  21.70 |  1.30 |  17.00 |  18.70  20.97 |   705 | 600/600 (dis 0, lost 0)
+   off r3 p3 |  18.80  27.20 |  1.40 |  17.40 |  18.95  23.89 |   705 | 600/600 (dis 0, lost 0)
+  paired delta per rep (on minus mean of that rep's off pages, ms; negative = on faster):
+    rep 1: cpu50 -0.55  cpu95 +0.35  upd50 +0.10  upd95 +0.10  rcpu50 -0.60  gpu50 -0.20  gpu95 -0.27  calls50 +0.00
+    rep 2: cpu50 -1.50  cpu95 -3.45  upd50 -0.30  upd95 -0.40  rcpu50 -1.30  gpu50 -1.58  gpu95 -1.65  calls50 +0.00
+    rep 3: cpu50 -0.10  cpu95 -1.90  upd50 +0.00  upd95 -0.40  rcpu50 -0.15  gpu50 -0.07  gpu95 -0.30  calls50 +0.00
+  median over reps [min..max]: cpu50 -0.55 [-1.50..-0.10] (neg 3/3)  cpu95 -1.90 [-3.45..+0.35] (neg 2/3)  upd50 +0.00 [-0.30..+0.10] (neg 1/3)  upd95 -0.40 [-0.40..+0.10] (neg 2/3)  rcpu50 -0.60 [-1.30..-0.15] (neg 3/3)  gpu50 -0.20 [-1.58..-0.07] (neg 3/3)  gpu95 -0.30 [-1.65..-0.27] (neg 3/3)  calls50 +0.00 [+0.00..+0.00] (neg 0/3)
+  same-condition A/A floor (|page - page|, 6 pairs): cpu50 median 0.20 max 3.20  cpu95 median 2.65 max 7.90  upd50 median 0.05 max 0.40  upd95 median 0.20 max 0.90  rcpu50 median 0.25 max 2.70  gpu50 median 0.22 max 3.25  gpu95 median 2.38 max 4.06  calls50 median 0.00 max 0.00
+  verdict vs A/A max: cpu50: within floor (median |delta| 0.55 vs A/A max 3.20); cpu95: within floor (median |delta| 1.90 vs A/A max 7.90); upd50: within floor (median |delta| 0.00 vs A/A max 0.40); upd95: within floor (median |delta| 0.40 vs A/A max 0.90); rcpu50: within floor (median |delta| 0.60 vs A/A max 2.70); gpu50: within floor (median |delta| 0.20 vs A/A max 3.25); gpu95: within floor (median |delta| 0.30 vs A/A max 4.06); calls50: within floor (median |delta| 0.00 vs A/A max 0.00)
+
+=== scene planted, DPR 0.5: canvas [493, 401], 31 fish (page 1 start); projected body length px: p10 18 p50 22 p90 29; share below 18 px 35 %, 45 px 100 %, 80 px 100 %
+  pages (median over 600 steady frames): flag rep pos | cpu p50/p95 | roam.update p50 | render-cpu p50 | gpu p50/p95 | calls | gpu coverage
+   off r1 p0 |  19.50  24.80 |  1.30 |  18.20 |  15.14  19.36 |   839 | 600/600 (dis 0, lost 0)
+   on  r1 p1 |  19.90  26.00 |  1.30 |  18.50 |  15.39  19.83 |   839 | 600/600 (dis 0, lost 0)
+   on  r1 p2 |  23.10  29.10 |  1.50 |  21.60 |  17.71  23.34 |   838 | 600/600 (dis 0, lost 0)
+   off r1 p3 |  19.40  24.30 |  1.30 |  18.10 |  15.21  20.01 |   839 | 600/600 (dis 0, lost 0)
+   off r2 p0 |  19.30  24.20 |  1.20 |  18.00 |  14.98  18.85 |   839 | 600/600 (dis 0, lost 0)
+   on  r2 p1 |  19.00  25.70 |  1.20 |  17.80 |  15.16  20.04 |   838 | 600/600 (dis 0, lost 0)
+   on  r2 p2 |  20.50  26.30 |  1.40 |  19.00 |  15.74  20.38 |   839 | 600/600 (dis 0, lost 0)
+   off r2 p3 |  20.40  25.30 |  1.40 |  18.90 |  15.85  20.34 |   839 | 600/600 (dis 0, lost 0)
+   off r3 p0 |  18.70  23.70 |  1.30 |  17.40 |  14.73  18.66 |   839 | 600/600 (dis 0, lost 0)
+   on  r3 p1 |  19.10  24.20 |  1.30 |  17.70 |  14.80  18.84 |   839 | 600/600 (dis 0, lost 0)
+   on  r3 p2 |  23.10  34.60 |  1.30 |  21.70 |  21.49  39.76 |   840 | 600/600 (dis 0, lost 0)
+   off r3 p3 |  19.50  24.20 |  1.30 |  18.20 |  15.16  18.59 |   839 | 600/600 (dis 0, lost 0)
+  paired delta per rep (on minus mean of that rep's off pages, ms; negative = on faster):
+    rep 1: cpu50 +2.05  cpu95 +3.00  upd50 +0.10  upd95 +0.15  rcpu50 +1.90  gpu50 +1.37  gpu95 +1.90  calls50 -0.50
+    rep 2: cpu50 -0.10  cpu95 +1.25  upd50 +0.00  upd95 +0.05  rcpu50 -0.05  gpu50 +0.04  gpu95 +0.62  calls50 -0.50
+    rep 3: cpu50 +2.00  cpu95 +5.45  upd50 +0.00  upd95 +0.15  rcpu50 +1.90  gpu50 +3.20  gpu95 +10.68  calls50 +0.50
+  median over reps [min..max]: cpu50 +2.00 [-0.10..+2.05] (neg 1/3)  cpu95 +3.00 [+1.25..+5.45] (neg 0/3)  upd50 +0.00 [+0.00..+0.10] (neg 0/3)  upd95 +0.15 [+0.05..+0.15] (neg 0/3)  rcpu50 +1.90 [-0.05..+1.90] (neg 1/3)  gpu50 +1.37 [+0.04..+3.20] (neg 0/3)  gpu95 +1.90 [+0.62..+10.68] (neg 0/3)  calls50 -0.50 [-0.50..+0.50] (neg 2/3)
+  same-condition A/A floor (|page - page|, 6 pairs): cpu50 median 1.30 max 4.00  cpu95 median 0.85 max 10.40  upd50 median 0.10 max 0.20  upd95 median 0.10 max 0.30  rcpu50 median 1.05 max 4.00  gpu50 median 0.72 max 6.69  gpu95 median 1.07 max 20.92  calls50 median 0.50 max 1.00
+  verdict vs A/A max: cpu50: within floor (median |delta| 2.00 vs A/A max 4.00); cpu95: within floor (median |delta| 3.00 vs A/A max 10.40); upd50: within floor (median |delta| 0.00 vs A/A max 0.20); upd95: within floor (median |delta| 0.15 vs A/A max 0.30); rcpu50: within floor (median |delta| 1.90 vs A/A max 4.00); gpu50: within floor (median |delta| 1.37 vs A/A max 6.69); gpu95: within floor (median |delta| 1.90 vs A/A max 20.92); calls50: within floor (median |delta| 0.50 vs A/A max 1.00)
+
+=== scene planted, DPR 1: canvas [986, 802], 31 fish (page 1 start); projected body length px: p10 35 p50 44 p90 59; share below 18 px 0 %, 45 px 55 %, 80 px 100 %
+  pages (median over 600 steady frames): flag rep pos | cpu p50/p95 | roam.update p50 | render-cpu p50 | gpu p50/p95 | calls | gpu coverage
+   off r1 p0 |  23.90  39.70 |  1.30 |  22.60 |  23.79  34.35 |   841 | 600/600 (dis 0, lost 0)
+   on  r1 p1 |  23.60  37.20 |  1.40 |  22.20 |  23.62  30.28 |   839 | 600/600 (dis 0, lost 0)
+   on  r1 p2 |  22.60  36.20 |  1.30 |  21.30 |  22.84  29.11 |   839 | 600/600 (dis 0, lost 0)
+   off r1 p3 |  22.60  37.30 |  1.30 |  21.40 |  22.74  28.96 |   840 | 600/600 (dis 0, lost 0)
+   off r2 p0 |  22.30  34.30 |  1.30 |  21.00 |  22.68  28.16 |   839 | 600/600 (dis 0, lost 0)
+   on  r2 p1 |  22.50  35.00 |  1.20 |  21.20 |  22.65  29.16 |   838 | 600/600 (dis 0, lost 0)
+   on  r2 p2 |  22.70  36.40 |  1.30 |  21.50 |  23.00  30.07 |   839 | 600/600 (dis 0, lost 0)
+   off r2 p3 |  22.70  35.80 |  1.30 |  21.30 |  22.76  26.52 |   839 | 600/600 (dis 0, lost 0)
+   off r3 p0 |  26.30  42.00 |  1.60 |  24.80 |  26.68  33.53 |   839 | 600/600 (dis 0, lost 0)
+   on  r3 p1 |  22.50  37.10 |  1.30 |  21.20 |  22.51  27.48 |   839 | 600/600 (dis 0, lost 0)
+   on  r3 p2 |  22.40  34.60 |  1.30 |  20.90 |  22.78  27.98 |   838 | 600/600 (dis 0, lost 0)
+   off r3 p3 |  22.00  32.90 |  1.20 |  20.80 |  22.51  23.99 |   841 | 600/600 (dis 0, lost 0)
+  paired delta per rep (on minus mean of that rep's off pages, ms; negative = on faster):
+    rep 1: cpu50 -0.15  cpu95 -1.80  upd50 +0.05  upd95 +0.10  rcpu50 -0.25  gpu50 -0.04  gpu95 -1.96  calls50 -1.50
+    rep 2: cpu50 +0.10  cpu95 +0.65  upd50 -0.05  upd95 -0.20  rcpu50 +0.20  gpu50 +0.10  gpu95 +2.28  calls50 -0.50
+    rep 3: cpu50 -1.70  cpu95 -1.60  upd50 -0.10  upd95 +0.00  rcpu50 -1.75  gpu50 -1.95  gpu95 -1.03  calls50 -1.50
+  median over reps [min..max]: cpu50 -0.15 [-1.70..+0.10] (neg 2/3)  cpu95 -1.60 [-1.80..+0.65] (neg 2/3)  upd50 -0.05 [-0.10..+0.05] (neg 2/3)  upd95 +0.00 [-0.20..+0.10] (neg 1/3)  rcpu50 -0.25 [-1.75..+0.20] (neg 2/3)  gpu50 -0.04 [-1.95..+0.10] (neg 2/3)  gpu95 -1.03 [-1.96..+2.28] (neg 2/3)  calls50 -1.50 [-1.50..-0.50] (neg 3/3)
+  same-condition A/A floor (|page - page|, 6 pairs): cpu50 median 0.70 max 4.30  cpu95 median 1.95 max 9.10  upd50 median 0.05 max 0.40  upd95 median 0.30 max 0.30  rcpu50 median 0.60 max 4.00  gpu50 median 0.57 max 4.17  gpu95 median 1.41 max 9.54  calls50 median 1.00 max 2.00
+  verdict vs A/A max: cpu50: within floor (median |delta| 0.15 vs A/A max 4.30); cpu95: within floor (median |delta| 1.60 vs A/A max 9.10); upd50: within floor (median |delta| 0.05 vs A/A max 0.40); upd95: within floor (median |delta| 0.00 vs A/A max 0.30); rcpu50: within floor (median |delta| 0.25 vs A/A max 4.00); gpu50: within floor (median |delta| 0.04 vs A/A max 4.17); gpu95: within floor (median |delta| 1.03 vs A/A max 9.54); calls50: within floor (median |delta| 1.50 vs A/A max 2.00)
+
+=== scene stress, DPR 0.5: canvas [493, 401], 122 fish (page 1 start); projected body length px: p10 4 p50 8 p90 12; share below 18 px 100 %, 45 px 100 %, 80 px 100 %
+  pages (median over 600 steady frames): flag rep pos | cpu p50/p95 | roam.update p50 | render-cpu p50 | gpu p50/p95 | calls | gpu coverage
+   off r1 p0 |  53.90  68.30 |  3.40 |  50.50 |  42.30  53.49 |  2331 | 600/600 (dis 0, lost 0)
+   on  r1 p1 |  58.00  68.30 |  3.90 |  53.80 |  44.74  54.03 |  2331 | 600/600 (dis 0, lost 0)
+   on  r1 p2 |  55.80  66.30 |  3.70 |  51.90 |  43.34  53.25 |  2331 | 600/600 (dis 0, lost 0)
+   off r1 p3 |  58.60  71.70 |  3.70 |  54.80 |  45.58  57.62 |  2331 | 600/600 (dis 0, lost 0)
+   off r2 p0 |  54.80  68.20 |  3.50 |  51.10 |  42.67  53.69 |  2331 | 600/600 (dis 0, lost 0)
+   on  r2 p1 |  56.20  69.40 |  3.80 |  52.40 |  43.14  54.04 |  2331 | 600/600 (dis 0, lost 0)
+   on  r2 p2 |  56.40  71.10 |  3.70 |  52.70 |  43.82  55.88 |  2331 | 600/600 (dis 0, lost 0)
+   off r2 p3 |  61.00  75.20 |  3.90 |  57.00 |  47.81  68.42 |  2331 | 600/600 (dis 0, lost 0)
+   off r3 p0 |  52.60  64.40 |  3.40 |  49.10 |  40.85  50.98 |  2331 | 600/600 (dis 0, lost 0)
+   on  r3 p1 |  56.10  70.20 |  3.70 |  52.30 |  43.50  58.71 |  2331 | 600/600 (dis 0, lost 0)
+   on  r3 p2 |  52.90  64.50 |  3.50 |  49.30 |  41.13  50.19 |  2331 | 600/600 (dis 0, lost 0)
+   off r3 p3 |  54.40  68.40 |  3.50 |  50.70 |  42.44  53.49 |  2331 | 600/600 (dis 0, lost 0)
+  paired delta per rep (on minus mean of that rep's off pages, ms; negative = on faster):
+    rep 1: cpu50 +0.65  cpu95 -2.70  upd50 +0.25  upd95 +0.40  rcpu50 +0.20  gpu50 +0.10  gpu95 -1.91  calls50 +0.00
+    rep 2: cpu50 -1.60  cpu95 -1.45  upd50 +0.05  upd95 -0.45  rcpu50 -1.50  gpu50 -1.76  gpu95 -6.09  calls50 +0.00
+    rep 3: cpu50 +1.00  cpu95 +0.95  upd50 +0.15  upd95 +0.10  rcpu50 +0.90  gpu50 +0.67  gpu95 +2.22  calls50 +0.00
+  median over reps [min..max]: cpu50 +0.65 [-1.60..+1.00] (neg 1/3)  cpu95 -1.45 [-2.70..+0.95] (neg 2/3)  upd50 +0.15 [+0.05..+0.25] (neg 0/3)  upd95 +0.10 [-0.45..+0.40] (neg 1/3)  rcpu50 +0.20 [-1.50..+0.90] (neg 1/3)  gpu50 +0.10 [-1.76..+0.67] (neg 1/3)  gpu95 -1.91 [-6.09..+2.22] (neg 2/3)  calls50 +0.00 [+0.00..+0.00] (neg 0/3)
+  same-condition A/A floor (|page - page|, 6 pairs): cpu50 median 2.70 max 6.20  cpu95 median 3.70 max 7.00  upd50 median 0.20 max 0.40  upd95 median 0.25 max 0.60  rcpu50 median 2.45 max 5.90  gpu50 median 1.98 max 5.14  gpu95 median 3.32 max 14.73  calls50 median 0.00 max 0.00
+  verdict vs A/A max: cpu50: within floor (median |delta| 0.65 vs A/A max 6.20); cpu95: within floor (median |delta| 1.45 vs A/A max 7.00); upd50: within floor (median |delta| 0.15 vs A/A max 0.40); upd95: within floor (median |delta| 0.10 vs A/A max 0.60); rcpu50: within floor (median |delta| 0.20 vs A/A max 5.90); gpu50: within floor (median |delta| 0.10 vs A/A max 5.14); gpu95: within floor (median |delta| 1.91 vs A/A max 14.73); calls50: within floor (median |delta| 0.00 vs A/A max 0.00)
+
+=== scene stress, DPR 1: canvas [986, 802], 122 fish (page 1 start); projected body length px: p10 8 p50 16 p90 24; share below 18 px 64 %, 45 px 100 %, 80 px 100 %
+  pages (median over 600 steady frames): flag rep pos | cpu p50/p95 | roam.update p50 | render-cpu p50 | gpu p50/p95 | calls | gpu coverage
+   off r1 p0 |  57.00  68.10 |  3.80 |  53.10 |  44.27  57.16 |  2331 | 600/600 (dis 0, lost 0)
+   on  r1 p1 |  59.90  71.90 |  4.00 |  55.60 |  46.66  55.41 |  2331 | 600/600 (dis 0, lost 0)
+   on  r1 p2 |  58.80  73.30 |  4.00 |  54.80 |  45.59  57.59 |  2331 | 600/600 (dis 0, lost 0)
+   off r1 p3 |  59.00  72.90 |  4.00 |  55.10 |  46.03  58.30 |  2331 | 600/600 (dis 0, lost 0)
+   off r2 p0 |  59.50  78.80 |  4.00 |  55.30 |  46.65  82.79 |  2331 | 600/600 (dis 0, lost 0)
+   on  r2 p1 |  58.00  71.30 |  4.00 |  53.80 |  44.61  56.25 |  2331 | 600/600 (dis 0, lost 0)
+   on  r2 p2 |  58.30  68.80 |  4.00 |  54.20 |  45.15  54.78 |  2331 | 600/600 (dis 0, lost 0)
+   off r2 p3 |  55.90  69.80 |  3.80 |  52.10 |  43.58  55.70 |  2331 | 600/600 (dis 0, lost 0)
+   off r3 p0 |  66.40  85.50 |  4.10 |  62.10 |  56.74 109.17 |  2331 | 600/600 (dis 0, lost 0)
+   on  r3 p1 |  58.70  69.70 |  3.90 |  54.60 |  45.94  56.07 |  2331 | 600/600 (dis 0, lost 0)
+   on  r3 p2 |  58.60  73.10 |  3.90 |  54.50 |  45.29  56.91 |  2331 | 600/600 (dis 0, lost 0)
+   off r3 p3 |  54.20  67.10 |  3.60 |  50.40 |  41.88  52.58 |  2331 | 600/600 (dis 0, lost 0)
+  paired delta per rep (on minus mean of that rep's off pages, ms; negative = on faster):
+    rep 1: cpu50 +1.35  cpu95 +2.10  upd50 +0.10  upd95 +0.70  rcpu50 +1.10  gpu50 +0.98  gpu95 -1.23  calls50 +0.00
+    rep 2: cpu50 +0.45  cpu95 -4.25  upd50 +0.10  upd95 +0.00  rcpu50 +0.30  gpu50 -0.24  gpu95 -13.73  calls50 +0.00
+    rep 3: cpu50 -1.65  cpu95 -4.90  upd50 +0.05  upd95 -0.05  rcpu50 -1.70  gpu50 -3.69  gpu95 -24.39  calls50 +0.00
+  median over reps [min..max]: cpu50 +0.45 [-1.65..+1.35] (neg 1/3)  cpu95 -4.25 [-4.90..+2.10] (neg 2/3)  upd50 +0.10 [+0.05..+0.10] (neg 0/3)  upd95 +0.00 [-0.05..+0.70] (neg 1/3)  rcpu50 +0.30 [-1.70..+1.10] (neg 1/3)  gpu50 -0.24 [-3.69..+0.98] (neg 2/3)  gpu95 -13.73 [-24.39..-1.23] (neg 3/3)  calls50 +0.00 [+0.00..+0.00] (neg 0/3)
+  same-condition A/A floor (|page - page|, 6 pairs): cpu50 median 1.55 max 12.20  cpu95 median 4.10 max 18.40  upd50 median 0.10 max 0.50  upd95 median 0.45 max 1.20  rcpu50 median 1.40 max 11.70  gpu50 median 1.42 max 14.86  gpu95 median 1.82 max 56.59  calls50 median 0.00 max 0.00
+  verdict vs A/A max: cpu50: within floor (median |delta| 0.45 vs A/A max 12.20); cpu95: within floor (median |delta| 4.25 vs A/A max 18.40); upd50: within floor (median |delta| 0.10 vs A/A max 0.50); upd95: within floor (median |delta| 0.00 vs A/A max 1.20); rcpu50: within floor (median |delta| 0.30 vs A/A max 11.70); gpu50: within floor (median |delta| 0.24 vs A/A max 14.86); gpu95: within floor (median |delta| 13.73 vs A/A max 56.59); calls50: within floor (median |delta| 0.00 vs A/A max 0.00)
+
+GPU coverage overall: 43200/43200 valid (100.0 %), worst page 100.0 %
+dist id: {"bytes": 63508391, "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2", "files": 1913, "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21", "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041", "srcShaFrom": "--src-sha"}

@@ -1,0 +1,96 @@
+﻿0. determinism baseline (two OFF pages, off vs off2): focus position max diff 0.000e+00, fbB 0.000e+00, brPh 0.000e+00, clock 0.000e+00
+focus fish (off page): {'i': 25, 'tl': 65, 'len': 65, 'name': None, 'species': None}  (on page): {'i': 25, 'tl': 65, 'len': 65, 'name': None, 'species': None}  fish 31 / 31, canvas [986, 802]
+uniforms readable: off True, on True; dist id: {"bytes": 63508391, "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\ax2-build\\dist-ax2", "files": 1913, "sha256": "82262d11e111dc3ead948fea9a34d35481a3f00eeca90303e9947cc52b13ff21", "srcSha": "c9bad7f431591ce5c80288131506df4c4d941041", "srcShaFrom": "--src-sha"}
+frames 600; px range 6.0..110.0
+
+1. state exactness (same virtual clock, same scripted drive): max |on - off| over all frames
+   fbB   0.000e+00
+   fbP   0.000e+00
+   brPh  0.000e+00
+   brT   0.000e+00
+   clock 0.000e+00
+   focus fish position max |on - off| (sum of axes, world units): 0.000e+00 (0 = identical trajectories)
+
+2. weights in the on page (gill, pec, lips, jaw): at frame 0 [1, 1, 1, 1], at the minimum (frame 300) [0, 0, 0, 0]
+   pec weight exactly 0 over frames 209..421 (213 frames)
+
+3. rendered uniform values (read from the program uniforms), on vs expected = off value x on weight
+   uPecBrk: max |on - off x w_pec| = 0.000e+00 ; max off 1.000, max on 1.000; frames with off > 0.05: 338
+   frames outside tolerance 1e-4: 0
+   largest frame-to-frame step of uPecBrk: off 1.0000, on 1.0000 (both include the scripted pecBrake 1 -> 0 at frame 520, drawn at full weight)
+   largest amount by which an on step exceeds the off step of the same frame: 0.0246 (a pop on zoom would make this positive)
+   uMoK.gape: max |on - off x w_gill| 0.000e+00
+   uMoK.gape: max |on - off| 0.000 (expected up to off x (1 - w_gill) while ramping); largest step off 0.0000, on 0.0000
+   uMoK.oper: max |on - off x w_gill| 0.000e+00
+   uMoK.oper: max |on - off| 0.375 (expected up to off x (1 - w_gill) while ramping); largest step off 0.0834, on 0.0385
+   uMoK.throat: max |on - off x w_gill| 0.000e+00
+   uMoK.throat: max |on - off| 0.312 (expected up to off x (1 - w_gill) while ramping); largest step off 0.0541, on 0.0246
+
+4. pump phase continuity (hz = delta phase / delta clock), rest 150..450
+   hz off: 1.676..1.862, on: 1.676..1.862; max |hz_on - hz_off| 0.000e+00
+
+5. matched stills (crops 140 x 140 around the fish, every 10th frame): pixels differing between off and on (any channel differs by > 2)
+   baseline (off vs off2) differing px per sampled frame: median 80, max 606 (the floor for the off-vs-on numbers)
+   frame  px     differing px  max channel diff  fish band (rows 0..79) differing px: on-vs-off / off-vs-off2 baseline
+      0   110.0     301   21  0 / 0
+     10   109.1     323   20  0 / 0
+     20   106.6     289   21  0 / 0
+     30   102.4     266   18  0 / 0
+     40    97.0     254   26  0 / 0
+     50    90.5     230   16  0 / 0
+     60    83.3     214   15  0 / 0
+     70    75.7     175   18  0 / 0
+     80    68.0     147   18  0 / 0
+     90    60.4     113   24  0 / 0
+    100    53.2     112   21  0 / 0
+    110    46.4      92   18  9 / 36
+    120    40.3      74   18  14 / 58
+    130    34.8      47   14  30 / 64
+    140    29.9      41   14  31 / 67
+    150    25.7      37   13  37 / 80
+    160    22.1      23   21  23 / 56
+    170    19.0      11    7  11 / 41
+    180    16.4      18   41  18 / 40
+    190    14.2      24   29  24 / 41
+    200    12.4      26   48  26 / 39
+    210    10.9      20   12  20 / 36
+    220     9.7      12   14  12 / 25
+    230     8.7      11   48  11 / 25
+    240     7.9      10   14  10 / 22
+    250     7.3       8   13  8 / 14
+    260     6.8       8   51  8 / 12
+    270     6.4       5   14  5 / 13
+    280     6.2       3    7  3 / 14
+    290     6.0       8    7  8 / 14
+    300     6.0       5   48  5 / 10
+    310     6.0       8    7  8 / 14
+    320     6.2       3    7  3 / 14
+    330     6.4       5   14  5 / 13
+    340     6.8       8   51  8 / 12
+    350     7.3       8   13  8 / 14
+    360     7.9      10   14  10 / 22
+    370     8.7      11   48  11 / 25
+    380     9.7      12   14  12 / 25
+    390    10.9      20   12  20 / 36
+    400    12.4      26   48  26 / 39
+    410    14.2      24   29  24 / 41
+    420    16.4      18   41  18 / 40
+    430    19.0      12    7  12 / 41
+    440    22.1      24   48  24 / 56
+    450    25.7      38  118  38 / 80
+    460    29.9      41   14  31 / 67
+    470    34.8      50   14  33 / 64
+    480    40.3      79   18  19 / 58
+    490    46.4      92   18  9 / 36
+    500    53.2     112   21  0 / 0
+    510    60.4     113   24  0 / 0
+    520    68.0     147   18  0 / 0
+    530    75.7     175   18  0 / 0
+    540    83.3     214   15  0 / 0
+    550    90.5     230   16  0 / 0
+    560    97.0     254   26  0 / 0
+    570   102.4     266   18  0 / 0
+    580   106.6     289   21  0 / 0
+    590   109.1     323   20  0 / 0
+
+wrote research/chatgpt/data/PX2-detail-visual/visual-planted-stills.png (rows: off, on, 8x abs diff) and visual-planted-series.json
