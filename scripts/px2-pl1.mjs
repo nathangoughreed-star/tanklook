@@ -1,5 +1,5 @@
 // PX2: cost of the PL2 plant fixes (?pl1=all) on a planted scene with hornwort, anacharis, stem, ludwigia, lotus and lettuce present.
-//   node scripts/px2-pl1.mjs --dist dist-px2 [--reps 3] [--order off,on,on,off] [--frames 600] [--scene research/perf/px2/planted-pl1-scene.json] [--out dir]
+//   node scripts/px2-pl1.mjs --dist dist-px2 [--reps 3] [--order off,on,on,off | off,def,full,full,def,off] [--frames 600] [--scene research/perf/px2/planted-pl1-scene.json] [--out dir]
 // ?pl1 is read at plant-geometry build time, so the flag cannot be flipped inside one page: each condition is a FRESH pinned headless Edge, run in ABBA order (off,on,on,off) per rep,
 // so slow machine drift cancels between the two off runs and the two on runs. Inside each page (adaptive resolution off, seeded Math.random, swim and sway on, viewport 1050 x 850 DPR 1)
 // two conditions alternate in shuffled blocks per frame: `all` (everything drawn) and `noplants` (plant meshes hidden), so the plant share of CPU and GPU is measured in the same frames in
@@ -71,7 +71,7 @@ async function run(flag) {
     await s('Page.navigate', { url: base }); await sleep(1500);
     await ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(SCENE, 'utf8'))}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
     await s('Page.addScriptToEvaluateOnNewDocument', { source: SEEDER });
-    await s('Page.navigate', { url: base + (flag === 'on' ? '?pl1=all' : '?x=1') });
+    await s('Page.navigate', { url: base + ({ on: '?pl1=all', def: '?pl1=all', full: '?pl1=all&pl1d=1' }[flag] ?? '?x=1') }); // def = PL2's trimmed default (pl1d 0.4), full = pl1d=1 (the first-look detail)
     for (let i = 0; i < 600; i++) { if (await ev('!!window.__gb && !!__gb.viewer && __gb.viewer.renderer.info.render.calls > 0').catch(() => false)) break; await sleep(250); }
     for (let i = 0; i < 40; i++) { await ev("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); 1"); await sleep(500); if (await ev(`__gb.viewer.renderer.domElement.width > ${Math.round(W * 0.85)}`)) break; } await sleep(4000);
     const pl1 = await ev('document.location.search');
