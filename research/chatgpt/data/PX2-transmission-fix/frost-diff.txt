@@ -1,4 +1,19 @@
-frame A fixed vs control: {'bytes': 742560, 'differing': 35502, 'maxChannelDiff': 34, 'diff==1': 19801, 'diff2-4': 10959, 'diff>4': 4742} sizes 742560 742560
-frame B fixed vs control: {'bytes': 742560, 'differing': 27, 'maxChannelDiff': 1, 'diff==1': 27, 'diff2-4': 0, 'diff>4': 0} sizes 742560 742560
-fixed A vs fixed B (rebuild path vs fresh load): {'bytes': 742560, 'differing': 420, 'maxChannelDiff': 134, 'diff==1': 263, 'diff2-4': 55, 'diff>4': 102}
-control A vs control B: {'bytes': 742560, 'differing': 35862, 'maxChannelDiff': 134, 'diff==1': 20007, 'diff2-4': 11014, 'diff>4': 4841}
+== stage A (fresh load): differing channel bytes of 742560, max channel diff, diff==1 / 2-4 / >4
+  f1 vs f2 (A/A same build): 35505 differing, max 34, 19806 / 10958 / 4741
+  f1 vs c1 (A/B fixed vs control): 35505 differing, max 34, 19804 / 10960 / 4741
+  f1 vs c2 (A/B fixed vs control): 35510 differing, max 34, 19811 / 10958 / 4741
+  f2 vs c1 (A/B fixed vs control): 17 differing, max 1, 17 / 0 / 0
+  f2 vs c2 (A/B fixed vs control): 25 differing, max 1, 25 / 0 / 0
+  c1 vs c2 (A/A same build): 24 differing, max 1, 24 / 0 / 0
+== stage B (after rebuilds): differing channel bytes of 742560, max channel diff, diff==1 / 2-4 / >4
+  f1 vs f2 (A/A same build): 21 differing, max 1, 21 / 0 / 0
+  f1 vs c1 (A/B fixed vs control): 9 differing, max 1, 9 / 0 / 0
+  f1 vs c2 (A/B fixed vs control): 8 differing, max 1, 8 / 0 / 0
+  f2 vs c1 (A/B fixed vs control): 26 differing, max 1, 26 / 0 / 0
+  f2 vs c2 (A/B fixed vs control): 21 differing, max 1, 21 / 0 / 0
+  c1 vs c2 (A/A same build): 15 differing, max 1, 15 / 0 / 0
+== within a build, stage A vs stage B (rebuild path vs fresh load)
+  f1: 405 differing, max 134, 248 / 55 / 102
+  f2: 35864 differing, max 134, 20011 / 11012 / 4841
+  c1: 35861 differing, max 134, 20004 / 11016 / 4841
+  c2: 35867 differing, max 134, 20011 / 11015 / 4841
