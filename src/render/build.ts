@@ -1916,7 +1916,7 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
       m.userData.restY = sp.rest; // R240: the belly's depth below the body centre, body lengths (swim.ts swimContact)
       hookCalm(m); // the tail beat is set per fish while it hovers or digs (render/swim.ts)
       { const mo = Object.values(MOUTH_ANAT).find(x => x.art === sp.art && (!x.gate || BREATHE.on)); if (mo) { // MG5: a fish with mouth anatomy gets its packed anatomy (userData.moA) and, lazily, the lining meshes; the pose fields are userData.gape / oper / protr / throat (render/mouth.ts)
-        const wm = mouthOnFor(sp.tl, mo); /* MG6: mouth only on fish of 64 mm and up; the rest are gills-only */ m.userData.moA = packMouth(mo, wm); m.userData.moTl = sp.tl; void import('./mouthParts').then(r => { const g = m.children.find(c => (c as THREE.Group).isGroup) as THREE.Group | undefined; if (g && g.children[0]) r.addMouthParts(g, mo, g.children[0] as THREE.Mesh, wm); }); } }
+        const wm = mouthOnFor(sp.tl, mo); /* MG6: mouth only on fish of 64 mm and up; the rest are gills-only */ m.userData.moA = packMouth(mo, wm); m.userData.moTl = sp.tl; m.userData.moArt = sp.art; void import('./mouthParts').then(r => { const g = m.children.find(c => (c as THREE.Group).isGroup) as THREE.Group | undefined; if (g && g.children[0]) r.addMouthParts(g, mo, g.children[0] as THREE.Mesh, wm); }); } }
     }
     if (clinger && f.surface !== 'hardscape') markCling(m, f, w, sp, false);
     else if (clinger && rests) settleOnHard(m, { S, T, rise }, w, sp.rest * w - 1); // GZ1: a clinger placed on hardscape: snout belly point onto the exact surface (once the exact shapes have loaded)

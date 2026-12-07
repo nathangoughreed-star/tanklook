@@ -1,5 +1,7 @@
 # RR-AX-1: Buccal pumping and opercular ventilation (rate, amplitude, phase) vs temperature and activity
 
+**Status: answered: gh#7, integrated into `research/bio/ventilation-rate-amplitude.md` (2026-12-06, AX2). The answer is mostly estimated parameters; open gaps: measured adult rates for oscar/neon/cory/killifish, calibrated gape and cover amplitude, cichlid-vs-tetra phase, cough timing, post-burst recovery.**
+
 Program: articulation (R328, AX1). Charter and answer procedure: `../PROGRAMS.md`.
 
 ## Mechanism
