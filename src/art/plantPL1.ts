@@ -27,6 +27,11 @@ export const PL1_FIX: Partial<Record<PlantType, Fix>> = {
   // Dwarf sagittaria (PL2; Commons Poda01.JPG): a few long, thin, drooping pale-green ribbons per crown; a lawn is many crowns. More crowns,
   // thinner and more arching blades.
   sagittaria: { crowns: [10, 16], leaf: { wid: 0.04, arch: 0.55 } },
+  // Salvinia (PL2; Commons Salvinia_natans_(leaves).jpg): oblong oval leaves in pairs lying nearly flat on the water with a faint central fold, not
+  // cupped angular clusters. Rounder mesh (the 3x5 grid read as facets), flatter.
+  salvinia: { leaf: { len: [9, 14], wid: 0.62, prof: [1, 0.5], fold: 0.18, seg: [6, 9] } },
+  // Red root floater (PL2; Commons Phyllanthus_fluitans_clusters.jpg): round, flat, smooth discs with a faint midline, green to reddish rims.
+  redroot: { leaf: { wid: 1, fold: 0.15, seg: [6, 9] } },
   // Dwarf hairgrass (PL2; Commons Eleocharis_acicularis_-_underthesea_-_560557930.jpeg): small tufts of needle blades on a creeping runner;
   // the lawn is many tufts. More crowns.
   hairgrass: { crowns: [18, 28] },

@@ -148,3 +148,10 @@ Strips (in-tank, fixed zoom so before/after share one camera, seed 7, original l
 - **Dwarf hairgrass**: crowns 18-28 (was 9-14). Photo: https://commons.wikimedia.org/wiki/File:Eleocharis_acicularis_-_underthesea_-_560557930.jpeg (tufts of needle blades on a creeping runner).
 - **Cost note for PX2 (not benchmarked here)**: hornwort and anacharis put roughly 1.5-2x the leaf vertices of the originals in a tank when the flag is on; sagittaria / hairgrass scale with crowns. Flag is off by default, so nothing changes until it is turned on.
 Still open: floaters (salvinia, frogbit, redroot), textured-plant deficiencies.
+
+### PL2 batch 3 (2026-12-07): salvinia and red root floater (behind `?pl1`, params only); frogbit left alone
+Strip: `research/screens/PL2/strip-salvinia-redroot-matched.png` (isolated stills, growth 1, same fit and seed per plant, two yaws, original left, `?pl1` right). Colours untouched.
+- **Salvinia**: leaf mesh 3x5 -> 6x9 (the coarse grid read as angular facets), wid 0.75 -> 0.62 (oblong), fold 0.5 -> 0.18 (nearly flat), leaf 9-14 mm. Photo: https://commons.wikimedia.org/wiki/File:Salvinia_natans_(leaves).jpg (oblong oval leaves in pairs lying flat on the water with a faint central fold, papillae too fine for geometry; a papillae texture is request 7).
+- **Red root**: mesh 3x6 -> 6x9, wid 1, fold 0.4 -> 0.15 (flat round discs). Photo: https://commons.wikimedia.org/wiki/File:Phyllanthus_fluitans_clusters.jpg (round flat smooth discs, faint midline, green to reddish rims).
+- **Frogbit**: unchanged; FP1's rounded cupped leaves already match the references (Limnobium_laevigatum.JPG, Amazon_Frogbit.jpg).
+Difference is modest (smoother, rounder outlines); the rest is texture territory. Next: textured-plant deficiencies (kinked grass and balansae, tiny stem / ludwigia at default).
