@@ -1,0 +1,466 @@
+{
+ "when": "2026-12-07T11:44:16.886Z",
+ "a": "dist-pre",
+ "b": "dist-px1",
+ "reps": 3,
+ "rebuilds": 3,
+ "frames": 400,
+ "scenes": {
+  "planted": {
+   "A": {
+    "loadMs": 13435.7,
+    "loadTaskMs": -468.6,
+    "loadScriptMs": -1096.5,
+    "rebuildWallMs": 832,
+    "rebuildTaskMs": 2497.1,
+    "rebuildScriptMs": 2393.4,
+    "rebuildBuildSyncMs": 614.6,
+    "rebuildBuildCalls": 1,
+    "heapLoadMiB": 34.258,
+    "heapSteadyMiB": 48.328,
+    "heapAfterLastRebuildMiB": 48.039,
+    "rebuildHeapDriftMiB": 8.039,
+    "allocBytesPerFrame": 1229156,
+    "cpuMedMs": 26.4,
+    "geometries": 448,
+    "textures": 96,
+    "programs": 62,
+    "materials": 467,
+    "perFishMaterials": 254,
+    "meshes": 770,
+    "calls": 828,
+    "tris": 3618341,
+    "fish": 31,
+    "allocTopB": [
+     [
+      "next :-1",
+      181826
+     ],
+     [
+      "xi three.module-DBvCe10I.js:3720",
+      132295
+     ],
+     [
+      "Ii swimSim-BMFTWb6p.js:0",
+      106328
+     ],
+     [
+      "yi three.module-DBvCe10I.js:3720",
+      101717
+     ],
+     [
+      "Si three.module-DBvCe10I.js:3720",
+      81488
+     ],
+     [
+      "(anon) files-aLF6dAOR.js:3",
+      54261
+     ],
+     [
+      "update files-aLF6dAOR.js:3",
+      53366
+     ],
+     [
+      "g three.module-DBvCe10I.js:3771",
+      51506
+     ]
+    ]
+   },
+   "B": {
+    "loadMs": 12680.2,
+    "loadTaskMs": -2531.2,
+    "loadScriptMs": -1965,
+    "rebuildWallMs": 828.9,
+    "rebuildTaskMs": 2433.9,
+    "rebuildScriptMs": 2339.6,
+    "rebuildBuildSyncMs": 578.4,
+    "rebuildBuildCalls": 1,
+    "heapLoadMiB": 34.495,
+    "heapSteadyMiB": 48.148,
+    "heapAfterLastRebuildMiB": 48.038,
+    "rebuildHeapDriftMiB": 8.039,
+    "allocBytesPerFrame": 1241530,
+    "cpuMedMs": 24.6,
+    "geometries": 447,
+    "textures": 96,
+    "programs": 62,
+    "materials": 467,
+    "perFishMaterials": 254,
+    "meshes": 770,
+    "calls": 826,
+    "tris": 3618197,
+    "fish": 31,
+    "allocTopB": [
+     [
+      "next :-1",
+      180145
+     ],
+     [
+      "xi three.module-DBvCe10I.js:3720",
+      131947
+     ],
+     [
+      "Ii swimSim-BMFTWb6p.js:0",
+      123195
+     ],
+     [
+      "yi three.module-DBvCe10I.js:3720",
+      103131
+     ],
+     [
+      "Si three.module-DBvCe10I.js:3720",
+      81222
+     ],
+     [
+      "(anon) files-9mLSRJYO.js:3",
+      53891
+     ],
+     [
+      "update files-9mLSRJYO.js:3",
+      52425
+     ],
+     [
+      "splice :-1",
+      51668
+     ]
+    ]
+   },
+   "medianDeltaBminusA": {
+    "loadMs": -755.5,
+    "loadTaskMs": -2062.6,
+    "loadScriptMs": -868.5,
+    "rebuildWallMs": -3.1,
+    "rebuildTaskMs": -63.2,
+    "rebuildScriptMs": -53.8,
+    "rebuildBuildSyncMs": -36.2,
+    "rebuildBuildCalls": 0,
+    "heapLoadMiB": 0.237,
+    "heapSteadyMiB": -0.18,
+    "heapAfterLastRebuildMiB": -0.001,
+    "rebuildHeapDriftMiB": 0,
+    "allocBytesPerFrame": 12374,
+    "cpuMedMs": -1.8,
+    "geometries": -1,
+    "textures": 0,
+    "programs": 0,
+    "materials": 0,
+    "perFishMaterials": 0,
+    "meshes": 0,
+    "calls": -2,
+    "tris": -144,
+    "fish": 0
+   },
+   "pairedPerRepDelta": {
+    "loadMs": -3311.3,
+    "rebuildWallMs": -3,
+    "heapSteadyMiB": -0.18,
+    "allocBytesPerFrame": 16718,
+    "cpuMedMs": -0.5
+   }
+  },
+  "bw": {
+   "A": {
+    "loadMs": 16678.8,
+    "loadTaskMs": 6251.7,
+    "loadScriptMs": 7155,
+    "rebuildWallMs": 1509.7,
+    "rebuildTaskMs": 3129.1,
+    "rebuildScriptMs": 2987.4,
+    "rebuildBuildSyncMs": 818.9,
+    "rebuildBuildCalls": 1,
+    "heapLoadMiB": 34.66,
+    "heapSteadyMiB": 47.291,
+    "heapAfterLastRebuildMiB": 47.699,
+    "rebuildHeapDriftMiB": 7.682,
+    "allocBytesPerFrame": 883091,
+    "cpuMedMs": 20.9,
+    "geometries": 419,
+    "textures": 59,
+    "programs": 53,
+    "materials": 560,
+    "perFishMaterials": 384,
+    "meshes": 675,
+    "calls": 705,
+    "tris": 2246942,
+    "fish": 48,
+    "allocTopB": [
+     [
+      "Ii swimSim-BMFTWb6p.js:0",
+      141928
+     ],
+     [
+      "xi three.module-DBvCe10I.js:3720",
+      120142
+     ],
+     [
+      "yi three.module-DBvCe10I.js:3720",
+      101143
+     ],
+     [
+      "Si three.module-DBvCe10I.js:3720",
+      69888
+     ],
+     [
+      "(anon) files-aLF6dAOR.js:3",
+      63571
+     ],
+     [
+      "bi three.module-DBvCe10I.js:3720",
+      43962
+     ],
+     [
+      "on lighting-y5M5IpQv.js:42",
+      33427
+     ],
+     [
+      "set :-1",
+      29049
+     ]
+    ]
+   },
+   "B": {
+    "loadMs": 14895.9,
+    "loadTaskMs": 5810,
+    "loadScriptMs": 6858.6,
+    "rebuildWallMs": 1566.2,
+    "rebuildTaskMs": 3179.9,
+    "rebuildScriptMs": 3086.4,
+    "rebuildBuildSyncMs": 822,
+    "rebuildBuildCalls": 1,
+    "heapLoadMiB": 34.422,
+    "heapSteadyMiB": 46.985,
+    "heapAfterLastRebuildMiB": 47.39,
+    "rebuildHeapDriftMiB": 7.59,
+    "allocBytesPerFrame": 871869,
+    "cpuMedMs": 20.9,
+    "geometries": 419,
+    "textures": 59,
+    "programs": 53,
+    "materials": 560,
+    "perFishMaterials": 384,
+    "meshes": 675,
+    "calls": 705,
+    "tris": 2246942,
+    "fish": 48,
+    "allocTopB": [
+     [
+      "Ii swimSim-BMFTWb6p.js:0",
+      123134
+     ],
+     [
+      "xi three.module-DBvCe10I.js:3720",
+      120634
+     ],
+     [
+      "yi three.module-DBvCe10I.js:3720",
+      99462
+     ],
+     [
+      "Si three.module-DBvCe10I.js:3720",
+      70872
+     ],
+     [
+      "(anon) files-9mLSRJYO.js:3",
+      64926
+     ],
+     [
+      "bi three.module-DBvCe10I.js:3720",
+      44372
+     ],
+     [
+      "tt lighting-B4s1V9g-.js:42",
+      33284
+     ],
+     [
+      "set :-1",
+      29101
+     ]
+    ]
+   },
+   "medianDeltaBminusA": {
+    "loadMs": -1782.9,
+    "loadTaskMs": -441.7,
+    "loadScriptMs": -296.4,
+    "rebuildWallMs": 56.5,
+    "rebuildTaskMs": 50.8,
+    "rebuildScriptMs": 99,
+    "rebuildBuildSyncMs": 3.1,
+    "rebuildBuildCalls": 0,
+    "heapLoadMiB": -0.238,
+    "heapSteadyMiB": -0.306,
+    "heapAfterLastRebuildMiB": -0.309,
+    "rebuildHeapDriftMiB": -0.092,
+    "allocBytesPerFrame": -11222,
+    "cpuMedMs": 0,
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0,
+    "materials": 0,
+    "perFishMaterials": 0,
+    "meshes": 0,
+    "calls": 0,
+    "tris": 0,
+    "fish": 0
+   },
+   "pairedPerRepDelta": {
+    "loadMs": -753.9,
+    "rebuildWallMs": 3.1,
+    "heapSteadyMiB": -0.312,
+    "allocBytesPerFrame": -20281,
+    "cpuMedMs": 0
+   }
+  },
+  "stress": {
+   "A": {
+    "loadMs": 21885.3,
+    "loadTaskMs": 14104.7,
+    "loadScriptMs": 12103.9,
+    "rebuildWallMs": 3895.3,
+    "rebuildTaskMs": 6362.9,
+    "rebuildScriptMs": 6199.4,
+    "rebuildBuildSyncMs": 3290.1,
+    "rebuildBuildCalls": 1,
+    "heapLoadMiB": 51.659,
+    "heapSteadyMiB": 54.978,
+    "heapAfterLastRebuildMiB": 86.278,
+    "rebuildHeapDriftMiB": 21.749,
+    "allocBytesPerFrame": 2922050,
+    "cpuMedMs": 52.9,
+    "geometries": 1043,
+    "textures": 126,
+    "programs": 66,
+    "materials": 1268,
+    "perFishMaterials": 984,
+    "meshes": 2374,
+    "calls": 2315,
+    "tris": 7387656,
+    "fish": 122,
+    "allocTopB": [
+     [
+      "xi three.module-DBvCe10I.js:3720",
+      284799
+     ],
+     [
+      "yi three.module-DBvCe10I.js:3720",
+      268505
+     ],
+     [
+      "next :-1",
+      251450
+     ],
+     [
+      "update files-aLF6dAOR.js:3",
+      248692
+     ],
+     [
+      "Ii swimSim-BMFTWb6p.js:0",
+      226511
+     ],
+     [
+      "(anon) files-aLF6dAOR.js:3",
+      209913
+     ],
+     [
+      "Si three.module-DBvCe10I.js:3720",
+      155393
+     ],
+     [
+      "g three.module-DBvCe10I.js:3771",
+      150564
+     ]
+    ]
+   },
+   "B": {
+    "loadMs": 21747.4,
+    "loadTaskMs": 11279.5,
+    "loadScriptMs": 11712.7,
+    "rebuildWallMs": 3544.5,
+    "rebuildTaskMs": 5985.1,
+    "rebuildScriptMs": 5813.4,
+    "rebuildBuildSyncMs": 3182,
+    "rebuildBuildCalls": 1,
+    "heapLoadMiB": 51.64,
+    "heapSteadyMiB": 86.469,
+    "heapAfterLastRebuildMiB": 86.911,
+    "rebuildHeapDriftMiB": 22.359,
+    "allocBytesPerFrame": 2969004,
+    "cpuMedMs": 51.5,
+    "geometries": 1043,
+    "textures": 126,
+    "programs": 66,
+    "materials": 1268,
+    "perFishMaterials": 984,
+    "meshes": 2374,
+    "calls": 2315,
+    "tris": 7387656,
+    "fish": 122,
+    "allocTopB": [
+     [
+      "xi three.module-DBvCe10I.js:3720",
+      286643
+     ],
+     [
+      "yi three.module-DBvCe10I.js:3720",
+      266640
+     ],
+     [
+      "update files-9mLSRJYO.js:3",
+      250396
+     ],
+     [
+      "next :-1",
+      245012
+     ],
+     [
+      "Ii swimSim-BMFTWb6p.js:0",
+      230897
+     ],
+     [
+      "(anon) files-9mLSRJYO.js:3",
+      210896
+     ],
+     [
+      "Si three.module-DBvCe10I.js:3720",
+      160394
+     ],
+     [
+      "A swimWorld-BttHpbuG.js:0",
+      150540
+     ]
+    ]
+   },
+   "medianDeltaBminusA": {
+    "loadMs": -137.9,
+    "loadTaskMs": -2825.2,
+    "loadScriptMs": -391.2,
+    "rebuildWallMs": -350.8,
+    "rebuildTaskMs": -377.8,
+    "rebuildScriptMs": -386,
+    "rebuildBuildSyncMs": -108.1,
+    "rebuildBuildCalls": 0,
+    "heapLoadMiB": -0.019,
+    "heapSteadyMiB": 31.491,
+    "heapAfterLastRebuildMiB": 0.633,
+    "rebuildHeapDriftMiB": 0.61,
+    "allocBytesPerFrame": 46954,
+    "cpuMedMs": -1.4,
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0,
+    "materials": 0,
+    "perFishMaterials": 0,
+    "meshes": 0,
+    "calls": 0,
+    "tris": 0,
+    "fish": 0
+   },
+   "pairedPerRepDelta": {
+    "loadMs": 84.4,
+    "rebuildWallMs": -350.8,
+    "heapSteadyMiB": -0.02,
+    "allocBytesPerFrame": 18111,
+    "cpuMedMs": -1.4
+   }
+  }
+ }
+}

@@ -17,6 +17,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync, mkdirSync
 import { createServer } from 'node:http';
 import { tmpdir, cpus } from 'node:os';
 import { join, extname } from 'node:path';
+import { reapOnExit } from './edge-reap.mjs';
 
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; }, flag = k => argv.includes('--' + k);
 const PLAN = JSON.parse(readFileSync(opt('plan'), 'utf8')), OUT = opt('dir', 'research/perf/po1-runs'), REPS = +opt('reps', 3), ORDER = opt('order', 'ABBA');
@@ -79,7 +80,7 @@ function stats(r, mode) {
 /** Kill every msedge whose command line names this profile (one browser at a time; nothing may outlive its run). */
 const sweep = profile => ps(`Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${profile}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`);
 async function run(cfg, runIdx, tag) {
-  const profile = mkdtempSync(join(tmpdir(), 'po1-')); let proc = null, ws = null, loads = [];
+  const profile = mkdtempSync(join(tmpdir(), 'po1-')); reapOnExit(profile); /* PX2: ends this browser when the script is killed or throws */ let proc = null, ws = null, loads = [];
   try {
     if (BUSY) loads = Array.from({ length: BUSY }, () => spawn(process.execPath, ['-e', 'for(;;){}'], { stdio: 'ignore', windowsHide: true }));
     if (BUSY) await sleep(2000);
