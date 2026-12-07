@@ -55,12 +55,14 @@
     {
       "id": "PO1",
       "title": "perf + visual Pareto pilot (R300, gh#5)",
-      "owner": "po1-pareto"
+      "owner": "po1-pareto",
+      "session": "local_5a334d8d-d329-4548-b3ce-58cbab778aae"
     },
     {
       "id": "LM2",
       "title": "light model tuning vs Seneye PAR (R229)",
-      "owner": "lm2-light-tuning"
+      "owner": "lm2-light-tuning",
+      "session": "local_35c78486-4d00-4f54-9961-fb451915e36c"
     },
     {
       "id": "HN1",
@@ -70,7 +72,8 @@
         "model": "sonnet",
         "effort": "medium",
         "why": "bounded backlog implementation"
-      }
+      },
+      "session": "local_4460974f-4f7b-4482-8bc1-ba51f8e21494"
     },
     {
       "id": "PE1",
@@ -80,7 +83,8 @@
         "model": "sonnet",
         "effort": "medium",
         "why": "bounded backlog implementation"
-      }
+      },
+      "session": "local_66f26084-7018-4525-bc54-f182a619439b"
     },
     {
       "id": "PR1",
@@ -90,7 +94,8 @@
         "model": "sonnet",
         "effort": "medium",
         "why": "bounded backlog implementation"
-      }
+      },
+      "session": "local_f2b063aa-79e0-4103-9233-a3f0e7c14fe9"
     },
     {
       "id": "FM1",
@@ -100,7 +105,8 @@
         "model": "sonnet",
         "effort": "medium",
         "why": "bounded backlog implementation"
-      }
+      },
+      "session": "local_c35f3286-c0f8-4e43-ae00-a5649780c4c9"
     }
   ]
 }
