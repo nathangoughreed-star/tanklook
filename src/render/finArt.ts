@@ -3,7 +3,7 @@
 // Input is an existing pose field, `userData.calm` (1 cruising, near 0 hovering): a fast fall in calm = braking. An explicit `userData.pecBrake` (0..1, from a future behavior feed) wins via max().
 // Off: the uniform stays 0, so the FLEX_VERT terms in fish3d.ts add exactly 0 (mix(x, y, 0) = x): parity with main (test/finArt.test.ts). Cost: a few flops per fish per draw plus two ops per pectoral vertex.
 import * as THREE from 'three';
-import { dk, skip } from './detailAlloc'; // AX1 R332: detail by projected size (default off)
+import { dk } from './detailAlloc'; // AX1 R332: detail by projected size (default off)
 
 export const FINART = { on: false, force: null as number | null, turn: null as number | null, rev: null as number | null, now: () => (typeof performance !== 'undefined' ? performance.now() : 0) / 1000 };
 if (typeof location !== 'undefined') FINART.on = new URLSearchParams(location.search).get('finart') === '1';
@@ -14,7 +14,6 @@ const DROP0 = 0.3, DROP1 = 0.4, PK_TAU = 0.6, HOLD_S = 0.5; // placeholders: cal
 /** Per draw: updates this fish's brake state from userData.calm and sets the uniform. Call before the fish's meshes draw. */
 export function finDraw(ud: Record<string, unknown>) {
   if (!FINART.on) { FINART_U.uPecBrk.value = 0; FINART_U.uPecTurn.value = 0; FINART_U.uPecRev.value = 0; return; }
-  if (skip('pec')) { FINART_U.uPecBrk.value = 0; FINART_U.uPecTurn.value = 0; FINART_U.uPecRev.value = 0; return; } // AX1 R332: weight 0 (fish too small or too far): skip the brake state update; it resumes (stale state decays to 0) as the weight ramps up
   const t = FINART.now(), calm = (ud.calm as number | undefined) ?? 1, t0 = ud.fbT as number | undefined;
   let b = (ud.fbB as number | undefined) ?? 0, pk = Math.max(calm, (ud.fbP as number | undefined) ?? calm);
   if (t0 !== undefined && t > t0) {
