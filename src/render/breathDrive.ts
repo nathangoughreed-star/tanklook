@@ -21,7 +21,9 @@ const AMP_DEFAULT: [number, number, number] = [0.14, 0.30, 0.25]; // no group ro
 let seq = 0;
 /** Writes the idle-pump channels (gape, oper, throat) for one fish into out[0..2]. Per-fish state on userData: brPh (phase, rad), brT (clock at the last call). */
 export function breathChannels(ud: Record<string, unknown>, out: number[]) {
-  const now = BREATHE.now(), L = Math.max(15, (ud.moTl as number | undefined) ?? 100), rest = ((ud.breath as number | undefined) ?? 0) > 0, old = BREATHE.legacy;
+  const now = BREATHE.now();
+  if (ud.brN === now && ud.brK === BREATHE.tempC + (BREATHE.legacy ? 1e4 : 0) && ud.brA === (ud.moArt ?? '') && ud.brR === (((ud.breath as number | undefined) ?? 0) > 0)) { const m = ud.brO as number[]; out[0] = m[0]; out[1] = m[1]; out[2] = m[2]; return; } // same clock tick, same inputs (a fish's later meshes in this frame): the same answer
+  const L = Math.max(15, (ud.moTl as number | undefined) ?? 100), rest = ((ud.breath as number | undefined) ?? 0) > 0, old = BREATHE.legacy;
   let ph = ud.brPh as number | undefined, t0 = ud.brT as number | undefined;
   if (ph === undefined) ph = ((++seq * 0.618034) % 1) * 6.2832;
   if (t0 === undefined) t0 = now;
@@ -29,4 +31,5 @@ export function breathChannels(ud: Record<string, unknown>, out: number[]) {
   ph += 6.2832 * hz * (now - t0); ud.brPh = ph; ud.brT = now; // integrated phase: a change in hz changes the slope, never the value
   const k = old ? AMP_DEFAULT : AMP[(ud.moArt as string | undefined) ?? ''] ?? AMP_DEFAULT, a = rest ? 1.25 : 1;
   out[0] = k[0] * a * (0.5 + 0.5 * Math.sin(ph)); out[1] = k[1] * a * (0.5 + 0.5 * Math.sin(ph - (old ? 1.6 : Math.PI / 2))); out[2] = k[2] * a * (0.5 + 0.5 * Math.sin(ph));
+  ud.brN = now; ud.brK = BREATHE.tempC + (old ? 1e4 : 0); ud.brA = ud.moArt ?? ''; ud.brR = rest; const m = (ud.brO ??= [0, 0, 0]) as number[]; m[0] = out[0]; m[1] = out[1]; m[2] = out[2];
 }
