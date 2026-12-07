@@ -1,0 +1,53 @@
+{
+ "tool": "px2-frost-parity",
+ "dist": "C:/Users/nreed/Glass Box/.claude/worktrees/agent-aa6d166e33a784e15/dist-px2",
+ "when": "2026-12-07T16:40:35.564Z",
+ "A": {
+  "w": 420,
+  "h": 442,
+  "hash": 3640200411,
+  "textures": 41
+ },
+ "noiseFloor": {
+  "w": 420,
+  "h": 442,
+  "hash": 2728432361,
+  "textures": 41,
+  "bytesDiffering": 13,
+  "maxChannelDiff": 1,
+  "hashEqualToA": false
+ },
+ "afterRebuilds": [
+  {
+   "cycle": 1,
+   "w": 420,
+   "h": 442,
+   "hash": 3054583397,
+   "textures": 95,
+   "bytesDiffering": 35860,
+   "maxChannelDiff": 134,
+   "hashEqualToA": false
+  },
+  {
+   "cycle": 2,
+   "w": 420,
+   "h": 442,
+   "hash": 2045438731,
+   "textures": 96,
+   "bytesDiffering": 35860,
+   "maxChannelDiff": 134,
+   "hashEqualToA": false
+  },
+  {
+   "cycle": 3,
+   "w": 420,
+   "h": 442,
+   "hash": 3815841733,
+   "textures": 97,
+   "bytesDiffering": 35862,
+   "maxChannelDiff": 134,
+   "hashEqualToA": false
+  }
+ ],
+ "complete": true
+}
