@@ -1,0 +1,24 @@
+per run (median over the run's frames): flag rep pos | all cpu gpu | noplants cpu gpu | plants cpu gpu | tris all | plant meshes / verts / tris
+  off r1 p0 |  17.60  23.07 |  17.75  13.32 | -0.15  9.75 |  4109403 | 54 / 1358491 / 1653224
+  on  r1 p1 |  22.80  29.82 |  21.90  14.84 |  0.90 14.98 |  4927583 | 54 / 1992050 / 2471620
+  on  r1 p2 |  21.50  28.21 |  20.65  14.11 |  0.85 14.10 |  4927511 | 54 / 1992050 / 2471620
+  off r1 p3 |  22.45  27.01 |  22.25  16.09 |  0.20 10.92 |  4109259 | 54 / 1358491 / 1653224
+  off r2 p0 |  19.40  23.97 |  18.90  14.20 |  0.50  9.76 |  4109331 | 54 / 1358491 / 1653224
+  on  r2 p1 |  20.40  26.66 |  19.85  13.54 |  0.55 13.12 |  4927727 | 54 / 1992050 / 2471620
+  on  r2 p2 |  19.65  26.81 |  19.05  13.54 |  0.60 13.27 |  4927583 | 54 / 1992050 / 2471620
+  off r2 p3 |  18.85  23.36 |  19.20  13.63 | -0.35  9.73 |  4109115 | 54 / 1358491 / 1653224
+  off r3 p0 |  18.50  23.32 |  19.00  13.79 | -0.50  9.53 |  4109403 | 54 / 1358491 / 1653224
+  on  r3 p1 |  21.20  27.79 |  20.00  14.36 |  1.20 13.43 |  4927727 | 54 / 1992050 / 2471620
+  on  r3 p2 |  23.20  30.77 |  22.40  15.79 |  0.80 14.98 |  4927511 | 54 / 1992050 / 2471620
+  off r3 p3 |  19.90  23.75 |  19.90  14.61 |  0.00  9.14 |  4109115 | 54 / 1358491 / 1653224
+
+flag summary (median across runs [min..max]):
+  off n=6  cpu all 19.12 [17.60..22.45]  gpu all 23.55 [23.07..27.01]  plant cpu -0.07 [-0.50..0.50]  plant gpu 9.74 [9.14..10.92]  tris 4109295  plant verts 1358491 tris 1653224 calls 828
+  on  n=6  cpu all 21.35 [19.65..23.20]  gpu all 28.00 [26.66..30.77]  plant cpu 0.83 [0.55..1.20]  plant gpu 13.77 [13.12..14.98]  tris 4927583  plant verts 1992050 tris 2471620 calls 827
+
+ABBA paired delta per rep (on mean minus off mean, ms; positive = on is slower):
+  rep 1: cpu_all +2.12  gpu_all +3.98  cpu_plants +0.85  gpu_plants +4.21
+  rep 2: cpu_all +0.90  gpu_all +3.07  cpu_plants +0.50  gpu_plants +3.45
+  rep 3: cpu_all +3.00  gpu_all +5.74  cpu_plants +1.25  gpu_plants +4.87
+median over reps [min..max]: cpu_all +2.12 [0.90..3.00]  gpu_all +3.98 [3.07..5.74]  cpu_plants +0.85 [0.50..1.25]  gpu_plants +4.21 [3.45..4.87]
+off-vs-off spread (the two off runs of a rep, cpu_all / gpu_all, ms): r1 4.85/3.94  r2 0.55/0.61  r3 1.40/0.43
