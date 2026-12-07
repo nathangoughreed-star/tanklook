@@ -19,6 +19,17 @@ export const PL1_FIX: Partial<Record<PlantType, Fix>> = {
   // Water lettuce: wave of 9 half-periods over 9 rows aliased into random facets. Finer rows, almost no transverse ripple, ridges along the
   // blade (`ridge`) as in the real leaf (Commons Pistia_stratiotes0.jpg).
   lettuce: { leaf: { wave: [0.015, 3.5], fold: 0.8, ridge: [4, 0.03], seg: [16, 17] } },
+  // Hornwort (PL2; Commons Ceratophyllum_demersum_(8443788275).jpg): bushy, many short stems thick with whorls of long forked needles that
+  // read as foxtails. More, fuller stems, longer needles; colours untouched.
+  hornwort: { n: [7, 10], nodes: 36, whorl: 10, lean: 2, leaf: { len: [0.09, 0.12], wid: 0.055 } },
+  // Anacharis (PL2; Commons Egeria_densa_detail.jpeg): whorls of long narrow lance leaves spread wide on a pale stem, a bushy mass of stems.
+  anacharis: { n: [8, 12], whorl: 5, lean: 2, leaf: { len: [0.08, 0.11], wid: 0.2, seg: [5, 3] } },
+  // Dwarf sagittaria (PL2; Commons Poda01.JPG): a few long, thin, drooping pale-green ribbons per crown; a lawn is many crowns. More crowns,
+  // thinner and more arching blades.
+  sagittaria: { crowns: [10, 16], leaf: { wid: 0.04, arch: 0.55 } },
+  // Dwarf hairgrass (PL2; Commons Eleocharis_acicularis_-_underthesea_-_560557930.jpeg): small tufts of needle blades on a creeping runner;
+  // the lawn is many tufts. More crowns.
+  hairgrass: { crowns: [18, 28] },
 };
 
 /** The species row with its PL1 fix merged in (or the row itself when the switch is off or the type has no fix). */

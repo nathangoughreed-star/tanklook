@@ -138,3 +138,13 @@ hairgrass, salvinia, frogbit / redroot, textured-plant deficiencies. Next: hornw
 **Harness notes.** `scripts/pl1-shots.mjs` now ends its headless browser through `scripts/edge-reap.mjs` (reapOnExit + killProfile). For matched in-tank strips pass a fixed
 `--zoom` (no auto-framing: before and after then share one camera exactly); in-tank framing is unusable for floaters, use `--still --fit` for those. Occasionally the
 viewer canvas comes out a different size on a run: check both pictures have the same size before comparing.
+
+### PL2 batch 2 (2026-12-07): hornwort, anacharis, dwarf sagittaria, dwarf hairgrass (all behind `?pl1`, params only, no builder change)
+Strips (in-tank, fixed zoom so before/after share one camera, seed 7, original left): `research/screens/PL2/strip-hornwort-matched.png`,
+`strip-anacharis-matched.png`, `strip-sagittaria-matched.png`, `strip-hairgrass-matched.png`. Colours untouched. Flag-off parity unchanged (only `plantPL1.ts` changed).
+- **Hornwort**: stems 7-10 (was 5-8), nodes 36, whorl 10, leaf length 0.09-0.12, lean 2: a bushier foxtail mass. Photo: https://commons.wikimedia.org/wiki/File:Ceratophyllum_demersum_(8443788275).jpg (bushy branching tufts, dense needles at the tips).
+- **Anacharis**: stems 8-12, 5 leaves per whorl (was 4), leaves 0.08-0.11 long and 0.2 wide, midrib row: a dense bush. Photo: https://commons.wikimedia.org/wiki/File:Egeria_densa_detail.jpeg (whorls of long narrow lance leaves spread wide on a pale stem).
+- **Dwarf sagittaria**: crowns 10-16 (was 6-10), blade width 0.04, arch 0.55. Photo: https://commons.wikimedia.org/wiki/File:Poda01.JPG (thin drooping ribbons; Commons has no lawn photo, so density is a judgement).
+- **Dwarf hairgrass**: crowns 18-28 (was 9-14). Photo: https://commons.wikimedia.org/wiki/File:Eleocharis_acicularis_-_underthesea_-_560557930.jpeg (tufts of needle blades on a creeping runner).
+- **Cost note for PX2 (not benchmarked here)**: hornwort and anacharis put roughly 1.5-2x the leaf vertices of the originals in a tank when the flag is on; sagittaria / hairgrass scale with crowns. Flag is off by default, so nothing changes until it is turned on.
+Still open: floaters (salvinia, frogbit, redroot), textured-plant deficiencies.
