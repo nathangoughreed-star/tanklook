@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""PX2 (R295): cross-build pixel diff of the iwagumi frames dumped by px2-frost-parity.mjs --dump. Usage: python scripts/px2-frost-diff.py <fixed-prefix> <control-prefix>
-Compares frame A (fresh load) and frame B (after planted <-> iwagumi rebuilds) of the fixed build against the same frame of the unfixed control build. Same seeds, same viewport, swim/sway off:
-the only expected difference is the +-1 shading noise the parity run measured between two frames of one build."""
+"""PX2 (R295): matched same-stage pixel comparison of the iwagumi frames dumped by px2-frost-parity.mjs --dump.
+Usage: python scripts/px2-frost-diff.py label=prefix [label=prefix ...]   e.g. f1=/tmp/px2-frost-fixed1 f2=/tmp/px2-frost-fixed2 c1=/tmp/px2-frost-control1 c2=/tmp/px2-frost-control2
+Stage A = frame after a fresh load; stage B = frame after planted <-> iwagumi rebuilds. For each stage every pair of captures is compared: same build, two independent page loads (A/A, the run-to-run
+floor), and fixed vs control (A/B). The fix changes nothing visible if A/B is no larger than the A/A floor at the SAME stage."""
 import sys
-
-W, H = 420, 442
+from itertools import combinations
 
 
 def load(p):
@@ -13,21 +13,33 @@ def load(p):
 
 def diff(a, b):
     n = min(len(a), len(b))
-    nd, mx, hist = 0, 0, {}
+    nd, mx, small, mid, big = 0, 0, 0, 0, 0
     for i in range(n):
         d = abs(a[i] - b[i])
         if d:
             nd += 1
-            if d > mx:
-                mx = d
-            k = 1 if d == 1 else 2 if d <= 4 else 3
-            hist[k] = hist.get(k, 0) + 1
-    return {'bytes': n, 'differing': nd, 'maxChannelDiff': mx, 'diff==1': hist.get(1, 0), 'diff2-4': hist.get(2, 0), 'diff>4': hist.get(3, 0)}
+            mx = max(mx, d)
+            if d == 1:
+                small += 1
+            elif d <= 4:
+                mid += 1
+            else:
+                big += 1
+    return nd, mx, small, mid, big
 
 
-fx, ct = sys.argv[1], sys.argv[2]
-for f in ('A', 'B'):
-    a, b = load('%s.%s.rgba' % (fx, f)), load('%s.%s.rgba' % (ct, f))
-    print('frame', f, 'fixed vs control:', diff(a, b), 'sizes', len(a), len(b))
-print('fixed A vs fixed B (rebuild path vs fresh load):', diff(load(fx + '.A.rgba'), load(fx + '.B.rgba')))
-print('control A vs control B:', diff(load(ct + '.A.rgba'), load(ct + '.B.rgba')))
+caps = {}
+for arg in sys.argv[1:]:
+    label, prefix = arg.split('=', 1)
+    caps[label] = {st: load('%s.%s.rgba' % (prefix, st)) for st in ('A', 'B')}
+labels = list(caps)
+for st, title in (('A', 'stage A (fresh load)'), ('B', 'stage B (after rebuilds)')):
+    print('== ' + title + ': differing channel bytes of %d, max channel diff, diff==1 / 2-4 / >4' % len(caps[labels[0]][st]))
+    for x, y in combinations(labels, 2):
+        kind = 'A/A same build' if x[0] == y[0] else 'A/B fixed vs control'
+        nd, mx, s1, s2, s3 = diff(caps[x][st], caps[y][st])
+        print('  %s vs %s (%s): %d differing, max %d, %d / %d / %d' % (x, y, kind, nd, mx, s1, s2, s3))
+print('== within a build, stage A vs stage B (rebuild path vs fresh load)')
+for x in labels:
+    nd, mx, s1, s2, s3 = diff(caps[x]['A'], caps[x]['B'])
+    print('  %s: %d differing, max %d, %d / %d / %d' % (x, nd, mx, s1, s2, s3))
