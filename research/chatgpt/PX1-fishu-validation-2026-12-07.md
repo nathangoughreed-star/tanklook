@@ -86,8 +86,15 @@ All under `research/chatgpt/data/PX1-fishu-validation/`:
 - Not saved: a first parity attempt and a first loop attempt (aborted when benchmark browsers leaked and one run hung; replaced by the complete runs above), PX1's earlier partial loop output (2 of 3 reps, 25 to 50 % other load; the new run supersedes it), and the V8 allocation profiles themselves (only top 8 frames per run are kept).
 
 ## Queue entry and status
-Queued from branch `worktree-agent-aa6d166e33a784e15` (see the PX2 report for the sha). Status: queued.
+Queued as `ready/worktree-agent-aa6d166e33a784e15-02af8bf99` (commit 02af8bf99); the Measurement record below went in a following docs commit. Status: queued.
 
 ## Housekeeping
 - Benchmark browsers: `scripts/px2-parity.mjs` and `scripts/po1-bench.mjs` now end their Edge via `scripts/edge-reap.mjs` (`reapOnExit`, synchronous `killProfile`), after the first attempt leaked browsers. After every run, 0 orphan msedge processes from these profiles remained.
 - PX1's earlier loop process (node pid 52644, hung since 3:06 PM on 2026-12-06) still existed when this lane started; it was not mine and was not stopped.
+
+## Measurement record
+1. **SHA.** Builds: `dist-px1` = origin/main bbc12e6ff (fishu code with lazy record, flags default off); `dist-pre` = 309cc2e66 (main just before fishu, f10b3af21^). Measuring tools: `scripts/px2-parity.mjs`, `scripts/po1-bench.mjs`, `scripts/px2-loop-analyze.py` at commit 02af8bf99.
+2. **Configuration.** Both builds `VITE_GB_HANDLE=1 npx vite build --outDir <dist>`; headless Edge, `--use-angle=d3d11`, hardware GPU, cores 4,6,8,10 at High priority, canvas 1050 x 850 DPR 1, seeded `Math.random`, fresh browser per run. Pacing: adaptive resolution on (off in the fixed-quality pair), vsync on, 6 s warm-up then 20 s measured, round-robin order, 3 reps (5 for the Blackwater follow-up). Parity: 3 reps, build order counterbalanced per (rep, scene), 3 scene switches, 400 swim frames. Scenes: `src/examples/planted.json`, `src/examples/ss2-blackwater.json`, `research/perf/stress-scene.json`; alternate scene for switching `src/examples/betta-bowl.json`.
+3. **Individual measurements.** Every run is its own JSON in `research/chatgpt/data/PX1-fishu-validation/{parity,loop,loop-bw-orbit}/` (raw per-draw gap, CPU and rAF arrays for pacing runs; per-run heap, allocation and switch times for parity). Aggregates: `parity/summary.json`, `loop-paired.json` and `.txt`, `loop-bw-orbit-paired.json` and `.txt`. Per-run other-lane CPU load is in each JSON (`cpuBusyBeforePct`, `cpuBusyAfterPct`).
+4. **Repro.** Build both dists, then `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1 <bash.exe> research/perf/px2/fishu-validation.sh` (parity, then the 54-run loop), then the same with `research/perf/px2/fishu-bw-orbit.sh`; analysis `python scripts/px2-loop-analyze.py <loop dir>`.
+5. **Limitations.** One laptop (Core Ultra 7 165H), headless, other lanes at 10 to 50 % CPU during runs, 3 reps (noise floor wider than any fishu effect); see "What this does NOT validate".
