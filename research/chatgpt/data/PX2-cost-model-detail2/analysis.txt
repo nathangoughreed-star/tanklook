@@ -1,0 +1,146 @@
+== research/chatgpt/data/PX2-cost-model-detail2: 22 runs
+
+-- bw dpr 0.5: 3 runs, 48 fish, 480 hooked meshes, canvas [493, 401], crossOriginIsolated True
+   absolute c0 (trimmed mean ms/frame): cpu 16.10 hook 0.50 gpu 13.18 copy 1.02
+   delta vs c0, median over runs [min..max], ms per frame:
+     cB   hook -0.01 [-0.03..+0.00] cpu +0.00 [-0.27..+0.06] gpu -0.19 [-0.25..+0.14] copy +0.02 [-0.04..+0.02]
+     cF   hook +0.30 [+0.29..+0.32] cpu +0.22 [+0.05..+0.30] gpu +0.14 [-0.02..+0.21] copy +0.02 [-0.03..+0.03]
+     cS   hook -0.01 [-0.01..+0.01] cpu +0.01 [-0.22..+0.18] gpu -0.07 [-0.29..-0.02] copy +0.07 [+0.00..+0.07]
+     cA   hook +0.31 [+0.30..+0.34] cpu +0.53 [-0.02..+0.53] gpu +0.13 [-0.07..+0.34] copy +0.07 [-0.00..+0.08]
+     cAD  hook +0.35 [+0.33..+0.37] cpu +0.31 [+0.10..+0.34] gpu +0.05 [+0.04..+0.18] copy +0.03 [-0.02..+0.06]
+   detail allocation (cAD minus cA): hook +0.03 [+0.02..+0.05] cpu -0.19 [-0.22..+0.12] gpu -0.09 [-0.16..+0.11]
+   hook microseconds per fish per frame by projected body length (px):  bucket: c0 hook | breathe | finart | strike | all3 | all3+detail   [fish-frames in c0]
+       0- 20:    9.29 |   -1.71 |    4.51 |   -1.66 |    4.68 |    4.81   [13005]
+      20- 30:    8.98 |   -1.05 |    5.05 |   -1.42 |    5.72 |    9.48   [1395]
+   pose copy + per-fish feeds (update - sim.step, c0): 21.2 us per fish per frame (1.02 ms per frame)
+   hook (all axes off): 10.5 us per fish per frame (0.50 ms per frame, 3.1 % of draw CPU)
+   fish share below size (px): <30: 100% <45: 100% <60: 100% | pose-copy sampling ceiling at k=4, ms/frame: <30: 0.76 <45: 0.76 <60: 0.76 (of CPU 16.1)
+   mean detail weight drawn at the measured sizes: gill 0.01 pec 0.04 lips 0.00 jaw 0.00 ; px median 9 [p5 7, p95 21]
+
+-- bw dpr 1: 3 runs, 48 fish, 480 hooked meshes, canvas [986, 802], crossOriginIsolated True
+   absolute c0 (trimmed mean ms/frame): cpu 19.24 hook 0.58 gpu 19.39 copy 1.07
+   delta vs c0, median over runs [min..max], ms per frame:
+     cB   hook +0.00 [-0.00..+0.00] cpu -0.05 [-0.29..+0.14] gpu -0.24 [-0.72..+0.14] copy +0.00 [-0.03..+0.04]
+     cF   hook +0.32 [+0.31..+0.38] cpu +0.09 [-0.13..+0.52] gpu -0.10 [-0.57..+0.34] copy +0.01 [-0.01..+0.03]
+     cS   hook -0.00 [-0.01..+0.02] cpu +0.04 [-0.34..+0.09] gpu -0.26 [-0.66..+0.24] copy +0.02 [+0.02..+0.07]
+     cA   hook +0.36 [+0.34..+0.40] cpu +0.36 [+0.29..+0.60] gpu -0.16 [-0.41..+0.13] copy +0.05 [+0.02..+0.06]
+     cAD  hook +0.60 [+0.48..+0.64] cpu +0.45 [+0.06..+1.10] gpu -0.28 [-0.79..+0.03] copy +0.03 [+0.01..+0.03]
+   detail allocation (cAD minus cA): hook +0.24 [+0.15..+0.24] cpu +0.09 [-0.24..+0.50] gpu -0.12 [-0.38..-0.10]
+   hook microseconds per fish per frame by projected body length (px):  bucket: c0 hook | breathe | finart | strike | all3 | all3+detail   [fish-frames in c0]
+       0- 20:   11.06 |   -1.71 |    4.95 |   -1.71 |    5.34 |    9.55   [8037]
+      20- 30:   10.98 |   -0.27 |    5.85 |   -0.61 |    6.94 |   11.03   [399]
+      30- 45:   10.64 |   -1.76 |    5.19 |   -1.66 |    5.48 |   10.04   [5673]
+      45- 60:   10.58 |   -0.72 |    5.16 |   -0.86 |    4.93 |    9.87   [291]
+   pose copy + per-fish feeds (update - sim.step, c0): 22.2 us per fish per frame (1.07 ms per frame)
+   hook (all axes off): 12.0 us per fish per frame (0.58 ms per frame, 3.0 % of draw CPU)
+   fish share below size (px): <30: 59% <45: 98% <60: 100% | pose-copy sampling ceiling at k=4, ms/frame: <30: 0.47 <45: 0.78 <60: 0.80 (of CPU 19.2)
+   mean detail weight drawn at the measured sizes: gill 0.32 pec 0.41 lips 0.08 jaw 0.03 ; px median 19 [p5 14, p95 42]
+
+-- bw dpr 2: 2 runs, 48 fish, 480 hooked meshes, canvas [1972, 1604], crossOriginIsolated True
+   absolute c0 (trimmed mean ms/frame): cpu 34.96 hook 0.63 gpu 34.84 copy 1.10
+   delta vs c0, median over runs [min..max], ms per frame:
+     cB   hook -0.00 [-0.01..+0.01] cpu -0.35 [-0.36..-0.34] gpu +0.31 [+0.14..+0.48] copy +0.05 [+0.02..+0.07]
+     cF   hook +0.33 [+0.29..+0.36] cpu -0.42 [-0.76..-0.07] gpu +1.07 [+0.65..+1.49] copy +0.03 [+0.02..+0.05]
+     cS   hook +0.02 [-0.00..+0.05] cpu +0.14 [-0.30..+0.58] gpu +0.36 [+0.02..+0.69] copy +0.09 [+0.05..+0.14]
+     cA   hook +0.35 [+0.32..+0.37] cpu +0.28 [+0.22..+0.35] gpu +0.24 [+0.16..+0.32] copy +0.11 [+0.09..+0.13]
+     cAD  hook +0.62 [+0.60..+0.64] cpu -0.03 [-0.23..+0.17] gpu +0.46 [-0.00..+0.92] copy +0.10 [+0.07..+0.13]
+   detail allocation (cAD minus cA): hook +0.27 [+0.27..+0.28] cpu -0.31 [-0.44..-0.18] gpu +0.22 [-0.16..+0.61]
+   hook microseconds per fish per frame by projected body length (px):  bucket: c0 hook | breathe | finart | strike | all3 | all3+detail   [fish-frames in c0]
+      20- 30:   10.79 |   -1.92 |    4.32 |   -1.69 |    4.47 |    9.55   [919]
+      30- 45:   11.88 |   -1.78 |    4.87 |   -1.64 |    5.13 |   10.41   [4681]
+      45- 60:   10.67 |   -0.36 |    5.05 |    1.67 |    7.61 |   12.47   [32]
+      60- 90:   11.93 |   -2.56 |    3.97 |   -2.35 |    4.38 |    9.47   [3776]
+      90-inf:   12.14 |   -3.43 |    3.94 |   -3.36 |    3.25 |    8.57   [192]
+   pose copy + per-fish feeds (update - sim.step, c0): 22.9 us per fish per frame (1.10 ms per frame)
+   hook (all axes off): 13.1 us per fish per frame (0.63 ms per frame, 1.8 % of draw CPU)
+   fish share below size (px): <30: 10% <45: 58% <60: 59% | pose-copy sampling ceiling at k=4, ms/frame: <30: 0.08 <45: 0.48 <60: 0.48 (of CPU 35.0)
+   mean detail weight drawn at the measured sizes: gill 0.74 pec 0.87 lips 0.46 jaw 0.40 ; px median 37 [p5 28, p95 84]
+
+-- planted dpr 0.5: 3 runs, 31 fish, 356 hooked meshes, canvas [493, 401], crossOriginIsolated True
+   absolute c0 (trimmed mean ms/frame): cpu 20.63 hook 1.25 gpu 15.72 copy 0.95
+   delta vs c0, median over runs [min..max], ms per frame:
+     cB   hook +0.32 [+0.27..+0.35] cpu +0.36 [+0.23..+0.36] gpu +0.41 [+0.23..+0.48] copy -0.03 [-0.03..+0.04]
+     cF   hook +0.31 [+0.29..+0.38] cpu +0.14 [+0.04..+0.75] gpu +0.13 [+0.02..+0.74] copy +0.04 [-0.00..+0.07]
+     cS   hook +0.03 [+0.01..+0.05] cpu +0.11 [-0.23..+0.39] gpu +0.07 [-0.16..+0.19] copy +0.04 [+0.01..+0.06]
+     cA   hook +0.60 [+0.47..+0.74] cpu +0.51 [-0.15..+1.12] gpu +0.54 [+0.08..+0.57] copy +0.03 [-0.03..+0.03]
+     cAD  hook +0.71 [+0.60..+0.72] cpu +0.87 [+0.41..+0.98] gpu +0.45 [+0.29..+0.79] copy +0.04 [+0.02..+0.06]
+   detail allocation (cAD minus cA): hook +0.11 [-0.02..+0.12] cpu +0.47 [-0.25..+0.55] gpu +0.21 [-0.12..+0.25]
+   hook microseconds per fish per frame by projected body length (px):  bucket: c0 hook | breathe | finart | strike | all3 | all3+detail   [fish-frames in c0]
+       0- 20:   50.26 |    9.40 |    6.00 |   -4.03 |   19.50 |   15.92   [4200]
+      20- 30:   24.32 |    0.58 |    6.04 |   -3.29 |    9.21 |   15.15   [4500]
+      30- 45:   50.89 |   13.16 |    7.41 |   -2.97 |   22.33 |   31.45   [600]
+   pose copy + per-fish feeds (update - sim.step, c0): 30.5 us per fish per frame (0.95 ms per frame)
+   hook (all axes off): 40.4 us per fish per frame (1.25 ms per frame, 6.1 % of draw CPU)
+   fish share below size (px): <30: 94% <45: 100% <60: 100% | pose-copy sampling ceiling at k=4, ms/frame: <30: 0.66 <45: 0.71 <60: 0.71 (of CPU 20.6)
+   mean detail weight drawn at the measured sizes: gill 0.13 pec 0.28 lips 0.01 jaw 0.00 ; px median 23 [p5 17, p95 30]
+
+-- planted dpr 1: 3 runs, 31 fish, 356 hooked meshes, canvas [986, 802], crossOriginIsolated True
+   absolute c0 (trimmed mean ms/frame): cpu 21.54 hook 1.03 gpu 22.82 copy 0.83
+   delta vs c0, median over runs [min..max], ms per frame:
+     cB   hook +0.29 [+0.24..+0.31] cpu +0.54 [+0.36..+0.69] gpu +0.07 [-0.60..+0.73] copy +0.02 [-0.01..+0.06]
+     cF   hook +0.30 [+0.28..+0.41] cpu +0.62 [-0.14..+0.66] gpu -0.37 [-0.96..-0.14] copy +0.02 [+0.00..+0.02]
+     cS   hook +0.02 [+0.02..+0.04] cpu +0.33 [+0.19..+0.67] gpu -0.25 [-0.28..+0.01] copy +0.03 [+0.02..+0.08]
+     cA   hook +0.55 [+0.49..+0.64] cpu +0.52 [+0.48..+0.82] gpu +0.03 [-0.43..+0.18] copy +0.04 [+0.03..+0.04]
+     cAD  hook +0.69 [+0.69..+0.87] cpu +0.66 [+0.41..+0.97] gpu +0.24 [+0.10..+0.93] copy +0.06 [+0.00..+0.08]
+   detail allocation (cAD minus cA): hook +0.20 [+0.14..+0.22] cpu +0.14 [-0.08..+0.16] gpu +0.06 [+0.06..+1.36]
+   hook microseconds per fish per frame by projected body length (px):  bucket: c0 hook | breathe | finart | strike | all3 | all3+detail   [fish-frames in c0]
+      30- 45:   41.34 |    6.36 |    5.03 |   -4.90 |   16.21 |   22.31   [4320]
+      45- 60:   19.58 |    0.93 |    6.68 |   -2.05 |    9.79 |   15.43   [4380]
+      60- 90:   45.36 |    7.99 |    7.01 |   -4.02 |   18.65 |   25.92   [600]
+   pose copy + per-fish feeds (update - sim.step, c0): 26.8 us per fish per frame (0.83 ms per frame)
+   hook (all axes off): 33.1 us per fish per frame (1.03 ms per frame, 4.8 % of draw CPU)
+   fish share below size (px): <30: 0% <45: 46% <60: 94% | pose-copy sampling ceiling at k=4, ms/frame: <30: 0.00 <45: 0.29 <60: 0.58 (of CPU 21.5)
+   mean detail weight drawn at the measured sizes: gill 0.87 pec 0.96 lips 0.36 jaw 0.23 ; px median 46 [p5 35, p95 60]
+
+-- planted dpr 2: 2 runs, 31 fish, 356 hooked meshes, canvas [1972, 1604], crossOriginIsolated True
+   absolute c0 (trimmed mean ms/frame): cpu 39.97 hook 2.14 gpu 41.54 copy 1.40
+   delta vs c0, median over runs [min..max], ms per frame:
+     cB   hook +0.50 [+0.36..+0.64] cpu +1.47 [+0.07..+2.87] gpu +0.56 [+0.33..+0.80] copy -0.05 [-0.10..-0.01]
+     cF   hook +0.62 [+0.47..+0.77] cpu +1.67 [+0.58..+2.75] gpu +0.06 [-0.10..+0.21] copy +0.01 [-0.05..+0.06]
+     cS   hook +0.07 [+0.00..+0.14] cpu +0.93 [-0.62..+2.48] gpu +0.18 [-0.01..+0.38] copy +0.04 [+0.02..+0.05]
+     cA   hook +1.14 [+0.90..+1.37] cpu +2.17 [+0.70..+3.63] gpu +0.72 [+0.13..+1.30] copy +0.00 [+0.00..+0.00]
+     cAD  hook +1.44 [+1.21..+1.67] cpu +2.35 [+0.90..+3.80] gpu +1.31 [+0.53..+2.09] copy +0.00 [-0.04..+0.05]
+   detail allocation (cAD minus cA): hook +0.31 [+0.30..+0.31] cpu +0.18 [+0.17..+0.19] gpu +0.59 [+0.39..+0.79]
+   hook microseconds per fish per frame by projected body length (px):  bucket: c0 hook | breathe | finart | strike | all3 | all3+detail   [fish-frames in c0]
+      60- 90:   82.86 |    9.25 |    7.46 |   -9.84 |   31.70 |   40.60   [2896]
+      90-inf:   45.39 |   -2.33 |    8.03 |   -8.13 |   15.84 |   26.44   [3304]
+   pose copy + per-fish feeds (update - sim.step, c0): 45.1 us per fish per frame (1.40 ms per frame)
+   hook (all axes off): 68.9 us per fish per frame (2.14 ms per frame, 5.3 % of draw CPU)
+   fish share below size (px): <30: 0% <45: 0% <60: 0% | pose-copy sampling ceiling at k=4, ms/frame: <30: 0.00 <45: 0.00 <60: 0.00 (of CPU 40.0)
+   mean detail weight drawn at the measured sizes: gill 1.00 pec 1.00 lips 0.55 jaw 0.55 ; px median 92 [p5 69, p95 120]
+
+-- stress dpr 0.5: 3 runs, 122 fish, 1282 hooked meshes, canvas [493, 401], crossOriginIsolated True
+   absolute c0 (trimmed mean ms/frame): cpu 53.97 hook 3.29 gpu 42.36 copy 2.52
+   delta vs c0, median over runs [min..max], ms per frame:
+     cB   hook +0.51 [+0.50..+0.52] cpu +0.63 [+0.05..+1.02] gpu +0.43 [+0.30..+0.62] copy -0.00 [-0.01..+0.02]
+     cF   hook +1.15 [+1.13..+1.18] cpu +1.43 [+1.14..+1.85] gpu +1.36 [+1.25..+1.62] copy +0.03 [-0.00..+0.04]
+     cS   hook +0.04 [-0.05..+0.07] cpu +0.33 [-0.54..+1.05] gpu +0.05 [-0.43..+0.63] copy +0.06 [+0.05..+0.12]
+     cA   hook +1.59 [+1.58..+1.63] cpu +2.31 [+1.53..+2.88] gpu +1.90 [+1.38..+2.04] copy +0.10 [+0.08..+0.12]
+     cAD  hook +0.79 [+0.76..+0.84] cpu +0.91 [+0.28..+1.87] gpu +0.46 [+0.04..+1.39] copy +0.09 [+0.03..+0.13]
+   detail allocation (cAD minus cA): hook -0.83 [-0.84..-0.74] cpu -1.25 [-1.40..-1.01] gpu -1.34 [-1.44..-0.65]
+   hook microseconds per fish per frame by projected body length (px):  bucket: c0 hook | breathe | finart | strike | all3 | all3+detail   [fish-frames in c0]
+       0- 20:   23.62 |    0.59 |    5.93 |   -2.73 |    9.13 |    3.19   [36600]
+   pose copy + per-fish feeds (update - sim.step, c0): 20.7 us per fish per frame (2.52 ms per frame)
+   hook (all axes off): 26.9 us per fish per frame (3.29 ms per frame, 6.1 % of draw CPU)
+   fish share below size (px): <30: 100% <45: 100% <60: 100% | pose-copy sampling ceiling at k=4, ms/frame: <30: 1.89 <45: 1.89 <60: 1.89 (of CPU 54.0)
+   mean detail weight drawn at the measured sizes: gill 0.00 pec 0.00 lips 0.00 jaw 0.00 ; px median 8 [p5 4, p95 14]
+
+-- stress dpr 1: 3 runs, 122 fish, 1282 hooked meshes, canvas [986, 802], crossOriginIsolated True
+   absolute c0 (trimmed mean ms/frame): cpu 58.66 hook 3.68 gpu 50.01 copy 2.69
+   delta vs c0, median over runs [min..max], ms per frame:
+     cB   hook +0.45 [+0.45..+0.58] cpu +0.39 [-0.45..+0.84] gpu +0.25 [-0.02..+0.69] copy +0.02 [-0.04..+0.05]
+     cF   hook +1.23 [+1.21..+1.37] cpu +1.84 [+1.15..+3.04] gpu +0.85 [+0.20..+1.28] copy +0.02 [-0.00..+0.11]
+     cS   hook +0.03 [-0.12..+0.03] cpu -0.11 [-1.97..+0.70] gpu +0.43 [-1.02..+0.84] copy +0.08 [+0.04..+0.10]
+     cA   hook +1.74 [+1.71..+1.79] cpu +1.43 [+1.32..+2.88] gpu +1.81 [-0.95..+2.14] copy +0.08 [+0.07..+0.16]
+     cAD  hook +1.76 [+1.73..+1.81] cpu +2.00 [+1.25..+2.92] gpu +1.16 [-0.16..+2.28] copy +0.06 [+0.04..+0.15]
+   detail allocation (cAD minus cA): hook -0.01 [-0.03..+0.10] cpu +0.05 [-0.19..+0.68] gpu +0.14 [-1.97..+2.12]
+   hook microseconds per fish per frame by projected body length (px):  bucket: c0 hook | breathe | finart | strike | all3 | all3+detail   [fish-frames in c0]
+       0- 20:   25.31 |   -0.25 |    6.51 |   -3.40 |    9.21 |    6.64   [27012]
+      20- 30:   26.70 |   -0.12 |    6.21 |   -3.71 |    9.17 |   17.16   [8688]
+      30- 45:   54.65 |    9.76 |    5.55 |   -7.32 |   21.73 |   34.35   [900]
+   pose copy + per-fish feeds (update - sim.step, c0): 22.0 us per fish per frame (2.69 ms per frame)
+   hook (all axes off): 30.2 us per fish per frame (3.68 ms per frame, 6.3 % of draw CPU)
+   fish share below size (px): <30: 98% <45: 100% <60: 100% | pose-copy sampling ceiling at k=4, ms/frame: <30: 1.96 <45: 2.01 <60: 2.01 (of CPU 58.7)
+   mean detail weight drawn at the measured sizes: gill 0.05 pec 0.11 lips 0.00 jaw 0.00 ; px median 16 [p5 8, p95 28]
+
+-- lips (fresh page, dpr 1): c0 hook and CPU, base vs lips, per run
