@@ -846,7 +846,8 @@
       "question": "Which large-tank speed-ups may you try on your own laggy tank: softer image only while orbiting (gov20, +19-23 % in motion), faceted gravel up close (grain8, about +11-24 % planted), shadows off as a setting, smoother settled swimming at more GPU (cad)?",
       "recommendation": "Try gov20 first on your own tank; hold grain8 and cad; shadows-off only as an opt-in setting later. unicache is demoted (frame-time spikes).",
       "reason": "PO1 owner package research/chatgpt/PO1-owner-package-2026-12-05.md, rerun data research/chatgpt/data/PO1-pareto/; ChatGPT reviews 7419480214, 7447568976",
-      "tier": "1"
+      "tier": "1",
+      "objective": "OBJ-po1-pareto"
     },
     "R301": {
       "next": "none",
@@ -951,7 +952,8 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-06T09:04:58Z",
-      "note": "B-11 + B-22 landed on main (95d180ff0)"
+      "note": "B-11 + B-22 landed on main (95d180ff0)",
+      "objective": "OBJ-r302-backlog"
     },
     "R314": {
       "next": "claude",
@@ -959,7 +961,8 @@
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T05:38:42Z"
+      "verified": "2026-12-06T05:38:42Z",
+      "objective": "OBJ-r302-backlog"
     },
     "R315": {
       "next": "claude",
@@ -969,7 +972,8 @@
       "blocker": null,
       "verified": "2026-12-06T05:38:01Z",
       "question": "Approve the Browser preview in the Claude app so PR1 can screenshot the Your own prices panel and queue B-16?",
-      "recommendation": "Approve; PR1 then verifies and queues in one step"
+      "recommendation": "Approve; PR1 then verifies and queues in one step",
+      "objective": "OBJ-r302-backlog"
     },
     "R316": {
       "next": "claude",
@@ -977,7 +981,8 @@
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T03:07:41Z"
+      "verified": "2026-12-06T03:07:41Z",
+      "objective": "OBJ-r302-backlog"
     },
     "R312": {
       "next": "claude",
@@ -985,7 +990,8 @@
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T03:09:28Z"
+      "verified": "2026-12-06T03:09:28Z",
+      "objective": "OBJ-r302-backlog"
     },
     "R317": {
       "next": "claude",
@@ -993,7 +999,8 @@
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T05:41:23Z"
+      "verified": "2026-12-06T05:41:23Z",
+      "objective": "OBJ-r302-backlog"
     },
     "R318": {
       "next": "claude",
@@ -1004,7 +1011,8 @@
       "verified": "2026-12-06T10:46:16Z",
       "question": "Read the plant trait table before/after (research/plants/b20-before-after.md) and decide: (1) carpet item Monte Carlo (sourced) or HC Cuba (today's values)? (2) may the table's PAR numbers ship as labelled estimates? (3) switch live plant verdicts to the table by default?",
       "recommendation": "Keep ?traits default OFF until answered; 39 of 216 live verdicts change (root tabs no longer hide crypt/sword/vallisneria at low-tech, algae a note not a hide, redroot floaters need liquid ferts, stems fit at 25 PAR); then migrate consumers one at a time.",
-      "decision": "D4 yes with all your recs (decisions.md 12-06)"
+      "decision": "D4 yes with all your recs (decisions.md 12-06)",
+      "objective": "OBJ-r302-backlog"
     },
     "R319": {
       "next": "claude",
@@ -1041,7 +1049,8 @@
       "blocker": null,
       "verified": "2026-12-06T08:25:28Z",
       "question": "Two flags to turn on? (1) B-34 speed-coupled tail beat (?beatspeed), strip research/screens/R322/beatspeed-strip.png. (2) B-35 school patch (?shoal), strip research/screens/R322/shoal-strip.png. Gate (behaviorLive.json) shipped empty.",
-      "recommendation": "(2) Yes after a 2-minute look at ?shoal: 10 danios, 2 seeds x 10 min: synchronized frames 13.6 pct to 3.4, polarization under 0.5 in 2.6 to 26 pct of frames, over 0.9 in 40 to 16, nearest neighbor 1.45 to 1.54 BL (raw research/chatgpt/data/R322/b35-sync.json). (1) Leave off until you eyeball ?beatspeed: Bainbridge-based, clamped 0.6-2.0x, changes only tail-beat rate (parity test), but only your eye can judge it."
+      "recommendation": "(2) Yes after a 2-minute look at ?shoal: 10 danios, 2 seeds x 10 min: synchronized frames 13.6 pct to 3.4, polarization under 0.5 in 2.6 to 26 pct of frames, over 0.9 in 40 to 16, nearest neighbor 1.45 to 1.54 BL (raw research/chatgpt/data/R322/b35-sync.json). (1) Leave off until you eyeball ?beatspeed: Bainbridge-based, clamped 0.6-2.0x, changes only tail-beat rate (parity test), but only your eye can judge it.",
+      "objective": "OBJ-r302-backlog"
     },
     "R323": {
       "next": "claude",
@@ -1049,7 +1058,8 @@
       "state": "executing",
       "stage": "implementing",
       "blocker": "R316 lands first",
-      "verified": "2026-12-06T07:06:50Z"
+      "verified": "2026-12-06T07:06:50Z",
+      "objective": "OBJ-r302-backlog"
     },
     "R324": {
       "next": "claude",
@@ -1057,7 +1067,8 @@
       "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T08:57:44Z"
+      "verified": "2026-12-06T08:57:44Z",
+      "objective": "OBJ-r302-backlog"
     },
     "R325": {
       "next": "claude",
@@ -1065,7 +1076,8 @@
       "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T08:00:54Z"
+      "verified": "2026-12-06T08:00:54Z",
+      "objective": "OBJ-r302-backlog"
     },
     "R326": {
       "next": "nathan",
@@ -1079,7 +1091,8 @@
       "evidence": [
         "research/programs/behavior.md: R326 prep section (cost, post-LO1 trace)",
         "research/screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg"
-      ]
+      ],
+      "objective": "OBJ-behavior"
     },
     "R327": {
       "next": "nathan",
@@ -1089,7 +1102,8 @@
       "blocker": null,
       "verified": "2026-12-06T18:55:25Z",
       "question": "LO1 R327 round 3 is live (builds up to 4991): cory collide-burst root cause fixed (no flag; corys no longer walk through the coconut shell; frames over 5 BL/s with a collide push 220 per hour -> 0), ?bhleaf, ?stress spacing, ?pivot, ?glide, pec feed behind their flags (all default OFF). Which flags do you want reviewed on screen first, and is ?glide (slow share 19.6 % against a goal under 15 %, ratio 0.405 against 0.45-0.60) acceptable as tuned?",
-      "recommendation": "Review ?pivot and ?glide together on the danio school (clips under research/screens/LO1/); leave ?pulse off for schools: in a 10-danio school it raises heading reversals within 1 s by about 55-75 % (29 -> 44-50 per fish-minute), total turning only 1.13-1.19x in this harness (the 2.3x earlier figure was not reproduced). Cory go-live (R326) is no longer blocked by collide."
+      "recommendation": "Review ?pivot and ?glide together on the danio school (clips under research/screens/LO1/); leave ?pulse off for schools: in a 10-danio school it raises heading reversals within 1 s by about 55-75 % (29 -> 44-50 per fish-minute), total turning only 1.13-1.19x in this harness (the 2.3x earlier figure was not reproduced). Cory go-live (R326) is no longer blocked by collide.",
+      "objective": "OBJ-locomotion"
     },
     "R328": {
       "next": "nathan",
@@ -1099,7 +1113,8 @@
       "blocker": null,
       "verified": "2026-12-06T14:04:39Z",
       "question": "D8: oscar feeding strike (?strike=1, off): does the open-mouth look on the approved oscar read right? (strips ax1-strike-oscar-*-off-on.png). Also D7 ?breathe still open.",
-      "recommendation": "Approve the open-mouth look; timing stays placeholder until RR-AX-2. Breathe: approve idea, hold default until RR-AX-1. Full sheet: research/programs/articulation-decisions.md"
+      "recommendation": "Approve the open-mouth look; timing stays placeholder until RR-AX-2. Breathe: approve idea, hold default until RR-AX-1. Full sheet: research/programs/articulation-decisions.md",
+      "objective": "OBJ-articulation"
     },
     "R329": {
       "next": "claude",
@@ -1110,7 +1125,8 @@
       "verified": "2026-12-06T18:48:54Z",
       "question": "Lower-end performance target: which hardware should TankLook stay smooth on (e.g. a 5-year-old laptop with integrated graphics, a mid phone, or only desktop PCs)?",
       "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer.",
-      "decision": "Nathan 12-06: provisional minimum-supported targets (Iris Xe i5-1135G7 / M1 / A54 / iPhone 11 / Tab A9+ / iPad 9; UHD 620 stretch); typical 30 FPS, stress 20 FPS, p95 <=50/<=75 ms; research/programs/hardware-targets.md"
+      "decision": "Nathan 12-06: provisional minimum-supported targets (Iris Xe i5-1135G7 / M1 / A54 / iPhone 11 / Tab A9+ / iPad 9; UHD 620 stretch); typical 30 FPS, stress 20 FPS, p95 <=50/<=75 ms; research/programs/hardware-targets.md",
+      "objective": "OBJ-performance"
     },
     "R330": {
       "next": "chatgpt",
@@ -1118,8 +1134,66 @@
       "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:26:09Z"
+      "verified": "2026-12-06T11:26:09Z",
+      "objective": "OBJ-research"
     }
   },
-  "synced": "2026-12-04T18:04:33Z"
+  "synced": "2026-12-04T18:04:33Z",
+  "objectives": [
+    {
+      "id": "OBJ-r302-backlog",
+      "title": "Reviewed R302 sprint backlog as a standing development objective (R312)",
+      "state": "active",
+      "criteria": "research/decisions.md#12-06 R312; research/requests.md R312"
+    },
+    {
+      "id": "OBJ-po1-pareto",
+      "title": "Large-tank performance and visual-quality Pareto pilot, gov20 only (R300, gh#5)",
+      "state": "active",
+      "criteria": "research/requests.md R300; github issue #5",
+      "accountable": "local_5a334d8d-d329-4548-b3ce-58cbab778aae"
+    },
+    {
+      "id": "OBJ-behavior",
+      "title": "Program 1: species-specific animal behavior (R326)",
+      "state": "active",
+      "criteria": "research/programs/PROGRAMS.md"
+    },
+    {
+      "id": "OBJ-locomotion",
+      "title": "Program 2: general locomotion and movement realism (R327)",
+      "state": "active",
+      "criteria": "research/programs/PROGRAMS.md"
+    },
+    {
+      "id": "OBJ-articulation",
+      "title": "Program 3: mouth, jaw, gill, fin and anatomical articulation (R328)",
+      "state": "active",
+      "criteria": "research/programs/articulation-decisions.md"
+    },
+    {
+      "id": "OBJ-performance",
+      "title": "Program 4: performance and frame rate on the provisional hardware targets (R329)",
+      "state": "active",
+      "criteria": "research/programs/hardware-targets.md"
+    },
+    {
+      "id": "OBJ-research",
+      "title": "ChatGPT biological research backlog and hourly answer pipeline (R330, R333)",
+      "state": "active",
+      "criteria": "research/programs/research-backlog.md"
+    },
+    {
+      "id": "OBJ-plant-visual",
+      "title": "Plant visual completeness: finish the aquatic plant texture library (R331)",
+      "state": "active",
+      "criteria": "research/programs/plant-visual.md"
+    },
+    {
+      "id": "OBJ-fish-detail",
+      "title": "Fish detail by size: larger fish get proportionally more detail and compute (R332)",
+      "state": "active",
+      "criteria": "research/programs/fish-detail-allocation.md"
+    }
+  ]
 }
