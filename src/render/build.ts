@@ -69,6 +69,7 @@ import { isTarantula } from './tarantula3d';
 import { MOUTH as MOUTH_ANAT, pack as packMouth, mouthOnFor } from '../data/mouthAnatomy';
 import { sagShell, snailBody } from './snail3d';
 import type { BgScene } from '../art/bgscenes';
+import { releaseTransmission } from './transmissionRT';
 import { type BgGradient, sceneTexture, blendTexture, lecaTexture, meshTexture, cardMaterial, pictureTexture, fishBodyTexture, fishTexture, finOpacityTexture, gradientTexture, personTexture, substrateFieldTexture, substrateFineTexture, substrateTexture } from './textures';
 
 /** Back-wall options; color null = no background (back glass only); light = use dark grid lines. */
@@ -2085,6 +2086,7 @@ function snailMeshes(S: TankSetup, T: Tank, f: Fish, sp: Species, ground: number
 }
 
 export function disposeScene(sc: THREE.Object3D | undefined) {
+  releaseTransmission(sc); // the frosted film's transmission target three made for this scene (never disposed by three)
   sc?.traverse(o => {
     const m = o as THREE.Mesh;
     if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose(); // its instance buffers (leaf litter)
