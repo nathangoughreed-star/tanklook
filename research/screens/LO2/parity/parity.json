@@ -1,0 +1,54 @@
+{
+ "planted": {
+  "AA_branch": {
+   "differing": 4331,
+   "over8": 13,
+   "maxDelta": 22,
+   "total": 790772
+  },
+  "AA_base": {
+   "differing": 3395,
+   "over8": 6,
+   "maxDelta": 13,
+   "total": 790772
+  },
+  "AB_1": {
+   "differing": 8600,
+   "over8": 27,
+   "maxDelta": 22,
+   "total": 790772
+  },
+  "AB_2": {
+   "differing": 7228,
+   "over8": 24,
+   "maxDelta": 19,
+   "total": 790772
+  }
+ },
+ "blackwater": {
+  "AA_branch": {
+   "differing": 725,
+   "over8": 0,
+   "maxDelta": 6,
+   "total": 790772
+  },
+  "AA_base": {
+   "differing": 112,
+   "over8": 0,
+   "maxDelta": 3,
+   "total": 790772
+  },
+  "AB_1": {
+   "differing": 123,
+   "over8": 0,
+   "maxDelta": 2,
+   "total": 790772
+  },
+  "AB_2": {
+   "differing": 715,
+   "over8": 0,
+   "maxDelta": 6,
+   "total": 790772
+  }
+ }
+}

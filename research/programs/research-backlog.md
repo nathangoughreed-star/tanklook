@@ -22,3 +22,4 @@ One row per research request issue, kept by the coordinator from the lanes' prog
 | RR-AX-6 | `requests/RR-AX-6.md` | - | AX | Lips, barbels and sucker mouths in motion | mouth articulation for catfish, loaches, plecos | open | - |
 | RR-BV-6 | `requests/RR-BV-6.md` | - | BV | Water-column use of schooling fishes | height levels (L4-R5, ?levels) | open | - |
 | RR-AX-7 | `requests/RR-AX-7.md` | - | AX | Size and anatomy thresholds for visible mouth, gill, fin and barbel articulation (R332) | fish detail by size (?detail) placeholders | open | - |
+| RR-LO-6 | `requests/RR-LO-6.md` | - | LO | Small-fish tail-beat numbers RR-LO-1 could not extract (zebra danio Fig 3, routine-cruise f / a_pp / wavelength / head ratio, slow-gait threshold) | narrowing the `?beatpolicy` sensitivity ranges | open | - |
