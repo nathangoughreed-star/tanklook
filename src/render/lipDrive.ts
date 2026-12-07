@@ -6,7 +6,7 @@
 // Trigger: READ-ONLY, existing state only. `userData.dig` (tailSim: a cory / kuhli sifting the sand, 0..1+) or `userData.breath` (crawlSim / cling: mouth working while it grazes or sucks, 0..1). Nothing is written to BV1 / LO1 files.
 // Sucker mouths (pleco, oto) are NOT built: they need lip and disc landmarks from photos (RR-AX-6); the existing `breath` mouth working keeps driving what it drives today.
 import * as THREE from 'three';
-import { dk } from './detailAlloc'; // AX1 R332: detail by projected size (default off)
+import { dk, skip } from './detailAlloc'; // AX1 R332: detail by projected size (default off)
 
 export const LIPS = { on: false, now: () => (typeof performance !== 'undefined' ? performance.now() : 0) / 1000 };
 if (typeof location !== 'undefined') LIPS.on = new URLSearchParams(location.search).get('lips') === '1';
@@ -19,6 +19,7 @@ export const SWEEP = { hz: 1.6, amp: 0.45 }; // placeholders: barbels sweep abou
 /** Per draw (called from mouthDraw): the barbel sweep offset factor for this fish, from its existing sifting / grazing state. */
 export function lipDraw(ud: Record<string, unknown>) {
   if (!LIPS.on) return;
+  if (skip('lips')) { LIP_U.uBrb.value = 0; return; } // AX1 R332: weight 0, nothing to draw
   const act = Math.min(1, Math.max(0, LIPS_FORCE.v ?? Math.max((ud.dig as number | undefined) ?? 0, (ud.breath as number | undefined) ?? 0)));
   let ph = ud.lpPh as number | undefined; if (ph === undefined) { ph = Math.random() * 6.2832; ud.lpPh = ph; }
   LIP_U.uBrb.value = act < 0.02 ? 0 : dk('lips') * SWEEP.amp * act * Math.sin(6.2832 * SWEEP.hz * LIPS.now() + ph);
