@@ -1,0 +1,724 @@
+{
+ "bw": {
+  "baseGpu": 22.544,
+  "baseCpu": 22.679166666666667,
+  "rows": [
+   {
+    "cond": "hide:other",
+    "gpuSaved": 12.544234210526318,
+    "min": 12.123725,
+    "max": 14.238371951219513,
+    "cpuSaved": 5.002083333333335,
+    "calls": 226.0,
+    "tris": 1165606.0
+   },
+   {
+    "cond": "hide:solid",
+    "gpuSaved": 6.351558139534884,
+    "min": 6.333452503209244,
+    "max": 7.375774999999999,
+    "cpuSaved": -0.7729166666666671,
+    "calls": 7.0,
+    "tris": 374230.0
+   },
+   {
+    "cond": "hide:fish",
+    "gpuSaved": 4.209199999999999,
+    "min": 4.035759210526319,
+    "max": 4.604375000000001,
+    "cpuSaved": 15.897916666666667,
+    "calls": 480.0,
+    "tris": 777724.0
+   },
+   {
+    "cond": "hide:plants",
+    "gpuSaved": 2.631345238095239,
+    "min": 2.4953305519897313,
+    "max": 2.881050000000002,
+    "cpuSaved": 0.43958333333333144,
+    "calls": 21.0,
+    "tris": 416712.0
+   },
+   {
+    "cond": "hide:unflagged:Mesh:MeshBasicMaterial",
+    "gpuSaved": 2.431086649550707,
+    "min": 2.4220406976744187,
+    "max": 2.7176363636363625,
+    "cpuSaved": 0.5187500000000007,
+    "calls": 48.0,
+    "tris": 173702.0
+   },
+   {
+    "cond": "fx:shadows",
+    "gpuSaved": 2.3229791666666664,
+    "min": 1.9058286549707617,
+    "max": 2.40325,
+    "cpuSaved": -0.4750000000000014,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:post",
+    "gpuSaved": 1.4826000000000015,
+    "min": 1.4553166666666684,
+    "max": 2.137881884944921,
+    "cpuSaved": 0.6770833333333321,
+    "calls": 14.0,
+    "tris": 475800.0
+   },
+   {
+    "cond": "hide:sub+post",
+    "gpuSaved": 0.5872064327485376,
+    "min": 0.22162499999999952,
+    "max": 1.1041249999999998,
+    "cpuSaved": 0.06041666666666856,
+    "calls": 3.0,
+    "tris": 11234.0
+   },
+   {
+    "cond": "fx:roomlight",
+    "gpuSaved": 0.5543499999999995,
+    "min": 0.2602342105263169,
+    "max": 0.9225714285714304,
+    "cpuSaved": 0.6625000000000014,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "fx:relief",
+    "gpuSaved": 0.5527556390977466,
+    "min": 0.1308000000000007,
+    "max": 0.5744130434782626,
+    "cpuSaved": 1.09375,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:unflagged:Mesh:ShaderMaterial",
+    "gpuSaved": 0.43792441860465203,
+    "min": 0.18923072215422465,
+    "max": 1.534756097560976,
+    "cpuSaved": 0.7979166666666657,
+    "calls": 63.0,
+    "tris": 120730.0
+   },
+   {
+    "cond": "fx:absorb",
+    "gpuSaved": 0.3992500000000021,
+    "min": 0.12660555555555675,
+    "max": 0.4495744544287561,
+    "cpuSaved": 0.658333333333335,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:room",
+    "gpuSaved": 0.36678886168910907,
+    "min": 0.28781818181818153,
+    "max": 0.7439512195121942,
+    "cpuSaved": 2.039583333333333,
+    "calls": 94.0,
+    "tris": 2362.0
+   },
+   {
+    "cond": "fx:caustics",
+    "gpuSaved": 0.2605397660818731,
+    "min": 0.05651111111111007,
+    "max": 0.3425909090909087,
+    "cpuSaved": 0.408333333333335,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:unflagged:LineSegments:LineBasicMaterial",
+    "gpuSaved": 0.13893333333333402,
+    "min": 0.03143421052631723,
+    "max": 0.34724999999999895,
+    "cpuSaved": 0.4499999999999993,
+    "calls": 18.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "fx:mirror",
+    "gpuSaved": 0.12997093023255957,
+    "min": -0.1116418764302054,
+    "max": 0.5218571428571437,
+    "cpuSaved": 0.5687500000000014,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "fx:depth",
+    "gpuSaved": 0.10285000000000011,
+    "min": 0.05944611528822108,
+    "max": 0.4815111111111108,
+    "cpuSaved": 0.6312500000000014,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:glow",
+    "gpuSaved": 0.08243421052631561,
+    "min": -0.12750609756097475,
+    "max": 0.8886749999999992,
+    "cpuSaved": 0.10208333333333286,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:sub",
+    "gpuSaved": 0.0661609547123625,
+    "min": -0.014955555555555833,
+    "max": 0.16813095238095244,
+    "cpuSaved": -0.06666666666666643,
+    "calls": 1.0,
+    "tris": 7680.0
+   }
+  ],
+  "inventory": {
+   "unflagged:Mesh:MeshBasicMaterial": {
+    "meshes": 66,
+    "tris": 174160,
+    "names": [
+     "roomContact"
+    ]
+   },
+   "unflagged:LineSegments:LineBasicMaterial": {
+    "meshes": 21,
+    "tris": 147.99999999999997,
+    "names": []
+   },
+   "unflagged:Mesh:ShaderMaterial": {
+    "meshes": 64,
+    "tris": 120742,
+    "names": []
+   },
+   "sub+post": {
+    "meshes": 3,
+    "tris": 11234,
+    "names": []
+   },
+   "post": {
+    "meshes": 14,
+    "tris": 475800,
+    "names": []
+   },
+   "room": {
+    "meshes": 18,
+    "tris": 2242,
+    "names": []
+   },
+   "solid": {
+    "meshes": 7,
+    "tris": 374230,
+    "names": []
+   },
+   "plants": {
+    "meshes": 21,
+    "tris": 416712,
+    "names": []
+   },
+   "sub": {
+    "meshes": 1,
+    "tris": 7680,
+    "names": []
+   },
+   "fish": {
+    "meshes": 432,
+    "tris": 657884,
+    "names": []
+   },
+   "glow": {
+    "meshes": 1,
+    "tris": 6080,
+    "names": []
+   }
+  }
+ },
+ "planted": {
+  "baseGpu": 25.527533333333334,
+  "baseCpu": 25.620833333333334,
+  "rows": [
+   {
+    "cond": "hide:plants",
+    "gpuSaved": 10.133073809523811,
+    "min": 9.48064696969697,
+    "max": 10.727082051282052,
+    "cpuSaved": 0.9458333333333329,
+    "calls": 54.0,
+    "tris": 1159828.0
+   },
+   {
+    "cond": "hide:other",
+    "gpuSaved": 6.810508333333335,
+    "min": 6.593192620387743,
+    "max": 7.924425000000003,
+    "cpuSaved": 6.258333333333336,
+    "calls": 223.0,
+    "tris": 1390706.0
+   },
+   {
+    "cond": "hide:fish",
+    "gpuSaved": 6.283021705426357,
+    "min": 4.724623136553369,
+    "max": 8.103867073170733,
+    "cpuSaved": 17.566666666666666,
+    "calls": 568.0,
+    "tris": 1261723.0
+   },
+   {
+    "cond": "hide:post",
+    "gpuSaved": 3.2552299679487184,
+    "min": 2.599626356589148,
+    "max": 3.778075000000001,
+    "cpuSaved": 0.9375,
+    "calls": 12.0,
+    "tris": 602560.0
+   },
+   {
+    "cond": "fx:shadows",
+    "gpuSaved": 2.968448717948718,
+    "min": 2.394001418439718,
+    "max": 3.6980388888888918,
+    "cpuSaved": 0.41875000000000284,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:unflagged:Mesh:MeshBasicMaterial",
+    "gpuSaved": 2.3085487179487174,
+    "min": 1.8409333333333358,
+    "max": 3.0569646341463432,
+    "cpuSaved": 2.46875,
+    "calls": 51.0,
+    "tris": 529616.0
+   },
+   {
+    "cond": "hide:solid",
+    "gpuSaved": 1.7752118758434534,
+    "min": 0.9360333333333344,
+    "max": 2.5261863636363664,
+    "cpuSaved": 1.4645833333333336,
+    "calls": 2.0,
+    "tris": 38440.0
+   },
+   {
+    "cond": "hide:sub",
+    "gpuSaved": 0.8620487179487171,
+    "min": -0.512085714285714,
+    "max": 0.9834768292682945,
+    "cpuSaved": 0.04166666666666785,
+    "calls": 3.0,
+    "tris": 8970.0
+   },
+   {
+    "cond": "fx:caustics",
+    "gpuSaved": 0.8433772893772904,
+    "min": -0.25846666666666707,
+    "max": 1.477245652173913,
+    "cpuSaved": 0.9416666666666664,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:unflagged:LineSegments:LineBasicMaterial",
+    "gpuSaved": 0.6378789505068561,
+    "min": -0.07462945736434179,
+    "max": 0.6555034883720943,
+    "cpuSaved": 2.53125,
+    "calls": 18.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:glow",
+    "gpuSaved": 0.605021888680426,
+    "min": -0.6140015503875951,
+    "max": 0.8969646341463431,
+    "cpuSaved": -1.252083333333335,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:unflagged:Mesh:ShaderMaterial",
+    "gpuSaved": 0.5488987179487168,
+    "min": -0.511333333333333,
+    "max": 1.658891463414637,
+    "cpuSaved": 1.0562500000000021,
+    "calls": 51.0,
+    "tris": 188382.0
+   },
+   {
+    "cond": "hide:room",
+    "gpuSaved": 0.5243987179487171,
+    "min": -0.27510952380952247,
+    "max": 0.801759302325582,
+    "cpuSaved": 2.866666666666667,
+    "calls": 94.0,
+    "tris": 4422.0
+   },
+   {
+    "cond": "fx:roomlight",
+    "gpuSaved": 0.4866630036630042,
+    "min": -0.19265271317829402,
+    "max": 0.937038888888889,
+    "cpuSaved": 0.01666666666666572,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "fx:depth",
+    "gpuSaved": 0.3167042735042749,
+    "min": -0.3460032520325207,
+    "max": 1.5295722222222246,
+    "cpuSaved": -1.4541666666666657,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:card",
+    "gpuSaved": 0.28899633699633753,
+    "min": -0.2583999999999982,
+    "max": 0.7005267441860461,
+    "cpuSaved": 0.877083333333335,
+    "calls": 14.0,
+    "tris": 18448.0
+   },
+   {
+    "cond": "fx:relief",
+    "gpuSaved": 0.21972371794871748,
+    "min": -0.5728757575757548,
+    "max": 0.8828058139534889,
+    "cpuSaved": 1.2708333333333321,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "fx:mirror",
+    "gpuSaved": 0.13084871794871944,
+    "min": -0.6630945736434093,
+    "max": 1.2161214285714301,
+    "cpuSaved": 0.7062500000000007,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "fx:absorb",
+    "gpuSaved": 0.1089254621347635,
+    "min": -0.9051333333333318,
+    "max": 0.8995500000000014,
+    "cpuSaved": 1.7229166666666664,
+    "calls": 0.0,
+    "tris": 0.0
+   }
+  ],
+  "inventory": {
+   "unflagged:Mesh:MeshBasicMaterial": {
+    "meshes": 75,
+    "tris": 530506,
+    "names": [
+     "roomContact"
+    ]
+   },
+   "unflagged:LineSegments:LineBasicMaterial": {
+    "meshes": 21,
+    "tris": 147.99999999999997,
+    "names": []
+   },
+   "unflagged:Mesh:ShaderMaterial": {
+    "meshes": 52,
+    "tris": 188394,
+    "names": []
+   },
+   "sub": {
+    "meshes": 3,
+    "tris": 8970,
+    "names": []
+   },
+   "post": {
+    "meshes": 12,
+    "tris": 602560,
+    "names": []
+   },
+   "room": {
+    "meshes": 18,
+    "tris": 4302,
+    "names": []
+   },
+   "solid": {
+    "meshes": 2,
+    "tris": 38440,
+    "names": []
+   },
+   "plants": {
+    "meshes": 54,
+    "tris": 1159828,
+    "names": []
+   },
+   "fish": {
+    "meshes": 525,
+    "tris": 1076059,
+    "names": []
+   },
+   "card": {
+    "meshes": 2,
+    "tris": 4,
+    "names": []
+   },
+   "glow": {
+    "meshes": 1,
+    "tris": 6080,
+    "names": []
+   }
+  }
+ },
+ "stress": {
+  "baseGpu": 47.74319565217392,
+  "baseCpu": 52.666666666666664,
+  "rows": [
+   {
+    "cond": "hide:plants",
+    "gpuSaved": 15.94317391304348,
+    "min": 13.296388888888885,
+    "max": 21.177758152173915,
+    "cpuSaved": 3.7083333333333357,
+    "calls": 260.0,
+    "tris": 2632972.0
+   },
+   {
+    "cond": "hide:other",
+    "gpuSaved": 12.677450971322855,
+    "min": 11.563760869565215,
+    "max": 15.026506944444442,
+    "cpuSaved": 4.666666666666664,
+    "calls": 346.0,
+    "tris": 1874562.0
+   },
+   {
+    "cond": "hide:fish",
+    "gpuSaved": 10.630547619047618,
+    "min": 10.47915217391305,
+    "max": 14.8106875,
+    "cpuSaved": 38.125,
+    "calls": 1631.0,
+    "tris": 1786488.0
+   },
+   {
+    "cond": "hide:solid",
+    "gpuSaved": 5.0745360777058295,
+    "min": 3.3346666666666636,
+    "max": 5.384304347826088,
+    "cpuSaved": 1.5749999999999957,
+    "calls": 30.0,
+    "tris": 344826.0
+   },
+   {
+    "cond": "hide:unflagged:Mesh:MeshBasicMaterial",
+    "gpuSaved": 4.158773611111108,
+    "min": 2.417108695652175,
+    "max": 4.494484541062803,
+    "cpuSaved": 3.1416666666666657,
+    "calls": 69.0,
+    "tris": 524470.0
+   },
+   {
+    "cond": "fx:shadows",
+    "gpuSaved": 3.97713315217392,
+    "min": 2.9177444444444447,
+    "max": 5.132323369565221,
+    "cpuSaved": -0.69166666666667,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:post",
+    "gpuSaved": 2.414891304347833,
+    "min": 0.973454545454544,
+    "max": 4.604698863636365,
+    "cpuSaved": 3.5729166666666643,
+    "calls": 14.0,
+    "tris": 497720.0
+   },
+   {
+    "cond": "fx:relief",
+    "gpuSaved": 1.9461666666666702,
+    "min": 0.025021739130430376,
+    "max": 2.3671105457909363,
+    "cpuSaved": 1.9874999999999972,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:unflagged:Mesh:ShaderMaterial",
+    "gpuSaved": 1.5332555555555558,
+    "min": -0.013086436170212323,
+    "max": 2.154884541062806,
+    "cpuSaved": 3.0062500000000014,
+    "calls": 148.0,
+    "tris": 394402.0
+   },
+   {
+    "cond": "hide:glow",
+    "gpuSaved": 0.954236413043482,
+    "min": -3.6867954545454538,
+    "max": 0.9880000000000067,
+    "cpuSaved": 2.3187499999999943,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:card",
+    "gpuSaved": 0.7254509713228501,
+    "min": -2.4319680851063836,
+    "max": 1.2577646276595758,
+    "cpuSaved": 1.8208333333333329,
+    "calls": 35.0,
+    "tris": 46120.0
+   },
+   {
+    "cond": "fx:roomlight",
+    "gpuSaved": -0.015021739130432366,
+    "min": -2.0078191489361714,
+    "max": 2.5626875000000027,
+    "cpuSaved": 4.4354166666666615,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:unflagged:LineSegments:LineBasicMaterial",
+    "gpuSaved": -0.31035416666666293,
+    "min": -2.364802325581401,
+    "max": 2.8270365612648263,
+    "cpuSaved": 2.320833333333333,
+    "calls": 17.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "fx:caustics",
+    "gpuSaved": -0.7495434782608683,
+    "min": -2.5941041666666678,
+    "max": 1.6122391304347872,
+    "cpuSaved": 1.2729166666666671,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "fx:depth",
+    "gpuSaved": -0.8875335144927519,
+    "min": -2.713979166666668,
+    "max": 1.4672234042553143,
+    "cpuSaved": -1.3979166666666671,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "fx:mirror",
+    "gpuSaved": -1.2603417553191463,
+    "min": -2.7785227272727298,
+    "max": 0.6007275670675369,
+    "cpuSaved": -0.09791666666666998,
+    "calls": 0.0,
+    "tris": 0.0
+   },
+   {
+    "cond": "hide:room",
+    "gpuSaved": -1.72641304347826,
+    "min": -2.4840679347826082,
+    "max": 2.312841485507249,
+    "cpuSaved": 0.19374999999999432,
+    "calls": 45.0,
+    "tris": 9514.0
+   },
+   {
+    "cond": "hide:sub",
+    "gpuSaved": -1.9588043478260815,
+    "min": -2.7628636363636403,
+    "max": -0.6675803571428602,
+    "cpuSaved": 1.4166666666666643,
+    "calls": 1.0,
+    "tris": 46080.0
+   },
+   {
+    "cond": "hide:sub+post",
+    "gpuSaved": -2.1109809782608693,
+    "min": -3.3144583333333344,
+    "max": 0.8454623188405819,
+    "cpuSaved": 1.2291666666666643,
+    "calls": 3.0,
+    "tris": 11526.0
+   },
+   {
+    "cond": "fx:absorb",
+    "gpuSaved": -4.082682180851066,
+    "min": -4.30786170212766,
+    "max": 0.06236956521739501,
+    "cpuSaved": -0.26874999999999716,
+    "calls": 0.0,
+    "tris": 0.0
+   }
+  ],
+  "inventory": {
+   "unflagged:Mesh:MeshBasicMaterial": {
+    "meshes": 97,
+    "tris": 525648,
+    "names": [
+     "roomContact"
+    ]
+   },
+   "unflagged:LineSegments:LineBasicMaterial": {
+    "meshes": 18,
+    "tris": 121.33333333333333,
+    "names": []
+   },
+   "unflagged:Mesh:ShaderMaterial": {
+    "meshes": 148,
+    "tris": 394402,
+    "names": []
+   },
+   "sub+post": {
+    "meshes": 3,
+    "tris": 11526,
+    "names": []
+   },
+   "post": {
+    "meshes": 14,
+    "tris": 497720,
+    "names": []
+   },
+   "room": {
+    "meshes": 14,
+    "tris": 9418,
+    "names": []
+   },
+   "solid": {
+    "meshes": 30,
+    "tris": 344826,
+    "names": []
+   },
+   "plants": {
+    "meshes": 260,
+    "tris": 2632972,
+    "names": []
+   },
+   "sub": {
+    "meshes": 1,
+    "tris": 46080,
+    "names": []
+   },
+   "fish": {
+    "meshes": 1474,
+    "tris": 1385560,
+    "names": []
+   },
+   "card": {
+    "meshes": 5,
+    "tris": 10,
+    "names": []
+   },
+   "glow": {
+    "meshes": 1,
+    "tris": 12480,
+    "names": []
+   }
+  }
+ }
+}
