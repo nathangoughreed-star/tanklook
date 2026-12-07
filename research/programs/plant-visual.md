@@ -155,3 +155,11 @@ Strip: `research/screens/PL2/strip-salvinia-redroot-matched.png` (isolated still
 - **Red root**: mesh 3x6 -> 6x9, wid 1, fold 0.4 -> 0.15 (flat round discs). Photo: https://commons.wikimedia.org/wiki/File:Phyllanthus_fluitans_clusters.jpg (round flat smooth discs, faint midline, green to reddish rims).
 - **Frogbit**: unchanged; FP1's rounded cupped leaves already match the references (Limnobium_laevigatum.JPG, Amazon_Frogbit.jpg).
 Difference is modest (smoother, rounder outlines); the rest is texture territory. Next: textured-plant deficiencies (kinked grass and balansae, tiny stem / ludwigia at default).
+
+### PL2 batch 4 (2026-12-07): textured-plant deficiencies (behind `?pl1`, params only)
+- Looked at grass (Vallisneria), balansae, stem, ludwigia in the tank at default and full growth (flag off). Grass and balansae showed no kinks in these views (the PL1 note was
+  not reproduced; balansae's edges are ruffled but read as the species), so nothing changed there. Stem and ludwigia at default read as a couple of sprigs.
+- Fix: `stem`, `stemred` n 5-7 -> 8-11, `ludwigia` n 4-6 -> 7-10 (more stems per clump). Leaf, texture and colour untouched. Strips `research/screens/PL2/strip-stem-matched.png`, `strip-ludwigia-matched.png`
+  (in-tank, fixed zoom, seed 7, original left). The bunch stays tight (a species-row `spread` change had no visible effect, so I dropped it; spreading a clump is an item setting).
+  No new photos: the textures come from the existing sheets. Stem count roughly +50 percent in vertices for those plants when the flag is on (not benchmarked).
+Not done: anything beyond this; the remaining open items are texture sheets (Nathan's list) and a lotus pad / floating-leaf check in a lit tank at default growth.
