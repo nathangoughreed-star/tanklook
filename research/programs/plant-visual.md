@@ -105,3 +105,36 @@ and `leaf()` using one centreline for stalk and blade (arch only bends late). Ne
 
 **Harness.** `node scripts/pl1-shots.mjs --still --size WxH [--plants a,b] [--q pl1=all] [--fit "{c:[x,y,z],r:R}"] [--pitch P] --dir DIR`; it prints `FIT=` for the framing it used, pass that to the after run for a matched camera.
 The default (in-tank) mode has unreliable framing for floaters and carpets; prefer `--still`. `scripts/lowprio.ps1` waits on PX1's heavy lock for tens of minutes; PL1 ran the small stills at BelowNormal priority directly. Sheet tool (PIL compositor) is in the lane scratchpad only.
+
+## State for PL3 (2026-12-07, lane PL2 handing off)
+
+**Flag.** Still `?pl1=all` / `?pl1=lotus,lettuce`, off by default. PL2 added two optional `Leaf3D` fields, both unset in every species row
+(`src/art/plants.ts`) and only set by `src/art/plantPL1.ts`: `disc` (round blade on a stalk, built in `leaf()` of `src/render/plant3d.ts`) and
+`ridge` (ridges along a blade). Flag-off parity: all 24 aquatic stills pixel-identical, branch vs branch and branch vs the commit before (0 px over 8/255,
+max delta 0; `scripts/pl1-shots.mjs --still --size 480x340`, three runs). Tank lighting/water not covered by that harness (the flag only changes the species row).
+
+**Tiger lotus: reworked (disc leaf), matched strip ready.** `research/screens/PL2/strip-lotus-matched.png`: same fixed camera (zoom 2.2, tank centre), seed 7,
+growth per row (default, 0.5, 1, plus an overhead-ish view), original on the left, `?pl1` on the right.
+Photos viewed 2026-12-07 (Wikimedia Commons, used for the look, nothing downloaded into the repo):
+- https://commons.wikimedia.org/wiki/File:Nymphaea_zenkeri_kz01.jpg (submerged and floating leaves, one photo of a pond)
+- https://commons.wikimedia.org/wiki/File:Egyptiantigerlotus.jpg (aquarium plant, green-with-dark-stripes leaves seen from above)
+- plus PL1's aquasabi.com product photo and nparks.gov.sg florafaunaweb 5819 (red form).
+Written look: each leaf is a nearly round blade (width about equal to length) on its own long stalk; a narrow wedge-shaped notch runs from the rim to the
+stalk attachment (the two basal lobes nearly touch); the rim is wavy, shallowly toothed; the surface is ruffled and slightly cupped; leaves are held at
+different heights and tilts (inner ones tilted up about 35 deg, outer ones nearly level), the whole plant a bushy dome of overlapping round leaves; pads
+float flat with the same notch. Colour untouched (red-brown with dark blotches; it still reads orange-red in the key light, as before).
+Model: `disc: { sinus, tilt, ruffle }` builds rows outward from the stalk end and columns round the rim (sinus wedge left open); `n` 11-15, `pet` 0.5,
+`rise` 0.45-1.1, `stalkW` 0.3. Pads are discs centred on the stalk top (tilt 0).
+Known: at default growth only a few leaves show (as before); leaf count rises with growth. Photo-realistic veins would need a texture (requested in
+`plant-texture-requests.md` item 1: now also lists "radial veins, notch at stalk").
+
+**Water lettuce: refined.** Transverse ripple aliasing is gone (wave 3.5 at amplitude 0.015); new `ridge: [4, 0.03]` gives ridges running along the blade as
+in the real leaf (photo: https://commons.wikimedia.org/wiki/File:Pistia_stratiotes0.jpg; broad obovate cupped leaves, blunt tip, grooves between the veins),
+fold 0.95 -> 0.8, mesh 16x17. Strip: `research/screens/PL2/strip-lettuce-matched.png` (isolated stills, identical fit and seed, original left).
+
+**Not done.** Hornwort and anacharis (checked: silhouettes acceptable in isolated stills; hornwort is uniform dark, no stem variety), dwarf sagittaria and
+hairgrass, salvinia, frogbit / redroot, textured-plant deficiencies. Next: hornwort stem variety, then sagittaria / hairgrass lawn density.
+
+**Harness notes.** `scripts/pl1-shots.mjs` now ends its headless browser through `scripts/edge-reap.mjs` (reapOnExit + killProfile). For matched in-tank strips pass a fixed
+`--zoom` (no auto-framing: before and after then share one camera exactly); in-tank framing is unusable for floaters, use `--still --fit` for those. Occasionally the
+viewer canvas comes out a different size on a run: check both pictures have the same size before comparing.
