@@ -9,12 +9,14 @@ runs = []
 for f in sorted(glob.glob(d + '/run-*.json.gz')):
     r = json.load(gzip.open(f))
     L = r['L']
-    out = {'file': f.replace('\\', '/').split('/')[-1], 'flag': r['flag'], 'rep': r['rep'], 'pos': r['pos'], 'inv': r['inv'], 'canvas': r['canvas']}
+    cov = r.get('gpuCoverage') or {'valid': sum(1 for g in L['gpu'] if g is not None), 'total': len(L['cond']), 'disjoint': None, 'lost': None}  # older harness: derived from the stored samples
+    out = {'gpuCoverage': cov, 'distId': r.get('distId'), 'file': f.replace('\\', '/').split('/')[-1], 'flag': r['flag'], 'rep': r['rep'], 'pos': r['pos'], 'inv': r['inv'], 'canvas': r['canvas']}
     for ci, name in enumerate(r['conds']):
         idx = [i for i, c in enumerate(L['cond']) if c == ci]
         cpu = [L['cpu'][i] for i in idx]
         gpu = [L['gpu'][i] for i in idx if i < len(L['gpu']) and L['gpu'][i] is not None]
-        out[name] = {'cpu': st.median(cpu), 'gpu': st.median(gpu) if gpu else None, 'calls': st.median([L['calls'][i] for i in idx]), 'tris': st.median([L['tris'][i] for i in idx]), 'n': len(idx), 'ngpu': len(gpu)}
+        q95 = lambda xs: sorted(xs)[min(len(xs) - 1, int(0.95 * len(xs)))] if xs else None
+        out[name] = {'cpu_p95': q95(cpu), 'gpu_p95': q95(gpu), 'cpu': st.median(cpu), 'gpu': st.median(gpu) if gpu else None, 'calls': st.median([L['calls'][i] for i in idx]), 'tris': st.median([L['tris'][i] for i in idx]), 'n': len(idx), 'ngpu': len(gpu)}
     runs.append(out)
 
 flags = [f for f in ('off', 'on', 'def', 'full') if any(r['flag'] == f for r in runs)]
@@ -23,6 +25,8 @@ M = {
     'gpu_all': lambda r: r['all']['gpu'],
     'cpu_plants': lambda r: r['all']['cpu'] - r['noplants']['cpu'],
     'gpu_plants': lambda r: None if r['all']['gpu'] is None or r['noplants']['gpu'] is None else r['all']['gpu'] - r['noplants']['gpu'],
+    'cpu_all_p95': lambda r: r['all']['cpu_p95'],
+    'gpu_all_p95': lambda r: r['all']['gpu_p95'],
     'tris_all': lambda r: r['all']['tris'],
     'plant_verts': lambda r: r['inv']['verts'],
     'plant_tris': lambda r: r['inv']['tris'],
@@ -62,7 +66,7 @@ print()
 res['deltas'] = {}
 reps = sorted({r['rep'] for r in runs})
 for flag in [f for f in flags if f != 'off']:
-    deltas = {k: [] for k in ('cpu_all', 'gpu_all', 'cpu_plants', 'gpu_plants')}
+    deltas = {k: [] for k in ('cpu_all', 'gpu_all', 'cpu_plants', 'gpu_plants', 'cpu_all_p95', 'gpu_all_p95')}
     print('paired delta per rep, %s minus off (mean of the rep\'s runs; ms; positive = slower):' % flag)
     for rep in reps:
         off = [r for r in runs if r['rep'] == rep and r['flag'] == 'off']
@@ -77,5 +81,30 @@ for flag in [f for f in flags if f != 'off']:
     res['deltas'][flag] = deltas
     print()
 print('off-vs-off spread (the two off runs of a rep, cpu_all / gpu_all, ms): ' + '  '.join('r%d %.2f/%.2f' % (rep, abs(offs[0]['all']['cpu'] - offs[1]['all']['cpu']), abs((offs[0]['all']['gpu'] or 0) - (offs[1]['all']['gpu'] or 0))) for rep in reps for offs in [[r for r in runs if r['rep'] == rep and r['flag'] == 'off']] if len(offs) == 2))
+
+print()
+print('GPU query coverage per page (valid / issued; disjoint, lost):')
+for r in runs:
+    c = r.get('gpuCoverage')
+    print('  %-4s r%d p%d: %s' % (r['flag'], r['rep'], r['pos'], ('%d/%d (disjoint %s, lost %s)' % (c['valid'], c['total'], c['disjoint'] if c['disjoint'] is not None else 'n/a', c['lost'] if c['lost'] is not None else 'n/a'))))
+cv = [r['gpuCoverage'] for r in runs if r.get('gpuCoverage')]
+if cv:
+    print('  overall: %d/%d valid (%.1f%%), min page %.1f%%' % (sum(c['valid'] for c in cv), sum(c['total'] for c in cv), 100.0 * sum(c['valid'] for c in cv) / max(1, sum(c['total'] for c in cv)), 100.0 * min(c['valid'] / max(1, c['total']) for c in cv)))
+print()
+print('same-condition page-to-page spread (A/A floor): abs difference between two pages of the SAME flag in the same rep, ms')
+res['aa'] = {}
+for flag in flags:
+    pairs = []
+    for rep in reps:
+        rs = [r for r in runs if r['rep'] == rep and r['flag'] == flag]
+        for i in range(len(rs)):
+            for j in range(i + 1, len(rs)):
+                pairs.append({k: (None if M[k](rs[i]) is None or M[k](rs[j]) is None else abs(M[k](rs[i]) - M[k](rs[j]))) for k in ('cpu_all', 'gpu_all', 'cpu_plants', 'gpu_plants', 'cpu_all_p95', 'gpu_all_p95')})
+    if pairs:
+        res['aa'][flag] = pairs
+        print('  %-4s %d pairs: ' % (flag, len(pairs)) + '  '.join('%s median %.2f max %.2f' % (k, med([x[k] for x in pairs]) or 0, max([x[k] for x in pairs if x[k] is not None] or [0])) for k in ('cpu_all', 'gpu_all', 'cpu_plants', 'gpu_plants', 'cpu_all_p95', 'gpu_all_p95')))
+ids = {json.dumps(r['distId'], sort_keys=True) for r in runs if r.get('distId')}
+for i in ids:
+    print('dist id:', i)
 if '--json' in sys.argv:
     json.dump(res, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)

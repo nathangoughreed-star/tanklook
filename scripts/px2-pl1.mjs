@@ -12,6 +12,7 @@ import { gzipSync } from 'node:zlib';
 import { tmpdir } from 'node:os';
 import { join, extname } from 'node:path';
 import { killProfile, reapOnExit, reapStale } from './edge-reap.mjs';
+import { distId } from './px2-dist-id.mjs';
 reapStale(2);
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
 const DIST = opt('dist', 'dist-px2'), REPS = +opt('reps', 3), FR = +opt('frames', 600), ORDER = opt('order', 'off,on,on,off').split(','), OUT = opt('out', 'research/chatgpt/data/PX2-pl1'), SCENE = opt('scene', 'research/perf/px2/planted-pl1-scene.json');
@@ -21,6 +22,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.woff2': 'font/woff2', '.wasm': 'application/wasm' };
 const srv = createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = join(DIST, p); if (!existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[extname(f)] ?? 'application/octet-stream' }); r.end(readFileSync(f)); }).listen(0);
 await new Promise(r => srv.once('listening', r));
+const ID = distId(DIST, opt('src-sha', ''));
+console.log('dist id: ' + JSON.stringify(ID));
 const base = `http://127.0.0.1:${srv.address().port}/`;
 const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 const SEEDER = `(() => { let s = 12345 >>> 0; Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })()`;
@@ -37,18 +40,22 @@ const PAGE = frames => `(async () => {
   const info = v.renderer.info; info.autoReset = false;
   for (let i = 0; i < 80; i++) { v.swayT += 33; v.draw(); await raf(); }
   const order = []; for (let b = 0; b < ${frames} / 2; b++) { const a = [0, 1]; if (Math.random() < 0.5) a.reverse(); order.push(...a); }
-  const L = { cond: [], cpu: [], gpu: [], calls: [], tris: [] }, qs = [];
+  // GPU timer queries: every query goes into a bounded pending queue (max 16) and is drained in order as soon as it is available (they complete in order), plus a bounded wait after the last frame, so a
+  // slow-to-resolve query is waited for instead of dropped (the earlier harness read frame f-3 and dropped whatever was not ready: 125 to 176 of 300 survived, biased by load). Coverage is reported per page.
+  const L = { cond: [], cpu: [], gpu: [], calls: [], tris: [] }, pend = [], cov = { total: 0, valid: 0, disjoint: 0, lost: 0 };
+  const drain = () => { while (pend.length) { const e = pend[0]; if (!gl.getQueryParameter(e.q, gl.QUERY_RESULT_AVAILABLE)) break; const dis = ext && gl.getParameter(ext.GPU_DISJOINT_EXT); if (dis) { L.gpu[e.k] = null; cov.disjoint++; } else { L.gpu[e.k] = +(gl.getQueryParameter(e.q, gl.QUERY_RESULT) / 1e6).toFixed(3); cov.valid++; } gl.deleteQuery(e.q); pend.shift(); } };
   for (let f = 0; f < order.length; f++) {
     const ci = order[f]; apply(conds[ci]); v.swayT += 33; info.reset();
     const q = ext ? gl.createQuery() : null; if (q) gl.beginQuery(ext.TIME_ELAPSED_EXT, q);
     const t = now(); v.draw(); const cpu = now() - t; if (q) gl.endQuery(ext.TIME_ELAPSED_EXT);
-    L.cond.push(ci); L.cpu.push(+cpu.toFixed(3)); L.calls.push(info.render.calls); L.tris.push(info.render.triangles); qs.push(q);
-    await raf();
-    if (f >= 3) { const k = f - 3, q0 = qs[k]; if (q0) { L.gpu[k] = gl.getQueryParameter(q0, gl.QUERY_RESULT_AVAILABLE) && !gl.getParameter(ext.GPU_DISJOINT_EXT) ? +(gl.getQueryParameter(q0, gl.QUERY_RESULT) / 1e6).toFixed(3) : null; gl.deleteQuery(q0); } }
+    L.cond.push(ci); L.cpu.push(+cpu.toFixed(3)); L.calls.push(info.render.calls); L.tris.push(info.render.triangles); L.gpu.push(null);
+    if (q) { cov.total++; pend.push({ q, k: f }); if (pend.length > 16) { const e = pend.shift(); gl.deleteQuery(e.q); cov.lost++; } }
+    await raf(); drain();
   }
-  for (let k = Math.max(0, qs.length - 3); k < qs.length; k++) { const q0 = qs[k]; if (q0) { for (let j = 0; j < 100 && !gl.getQueryParameter(q0, gl.QUERY_RESULT_AVAILABLE); j++) await raf(); L.gpu[k] = gl.getParameter(ext.GPU_DISJOINT_EXT) ? null : +(gl.getQueryParameter(q0, gl.QUERY_RESULT) / 1e6).toFixed(3); } }
+  for (let j = 0; j < 240 && pend.length; j++) { await raf(); drain(); } // bounded final drain (240 frames)
+  cov.lost += pend.length; for (const e of pend) gl.deleteQuery(e.q);
   for (const o of plants) o.visible = true;
-  return { conds, inv, canvas: [v.renderer.domElement.width, v.renderer.domElement.height], L };
+  return { conds, inv, canvas: [v.renderer.domElement.width, v.renderer.domElement.height], L, gpuCoverage: cov };
 })()`;
 
 async function run(flag) {
@@ -80,7 +87,7 @@ async function run(flag) {
 }
 for (let rep = 1; rep <= REPS; rep++) for (let pos = 0; pos < ORDER.length; pos++) {
   const flag = ORDER[pos]; let r; try { r = await run(flag); } catch (e) { console.log(`run failed (${String(e.message).slice(0, 160)}); one retry`); r = await run(flag); }
-  r.flag = flag; r.rep = rep; r.pos = pos; writeFileSync(join(OUT, `run-r${rep}-p${pos}-${flag}.json.gz`), gzipSync(JSON.stringify(r)));
-  console.log(`r${rep} p${pos} ${flag}: ${r.search} plant meshes ${r.inv.meshes}, ${r.inv.verts} verts, ${Math.round(r.inv.tris)} tris`);
+  r.flag = flag; r.rep = rep; r.pos = pos; r.distId = ID; writeFileSync(join(OUT, `run-r${rep}-p${pos}-${flag}.json.gz`), gzipSync(JSON.stringify(r)));
+  console.log(`r${rep} p${pos} ${flag}: GPU coverage ${r.gpuCoverage.valid}/${r.gpuCoverage.total} (disjoint ${r.gpuCoverage.disjoint}, lost ${r.gpuCoverage.lost}); ${r.search} plant meshes ${r.inv.meshes}, ${r.inv.verts} verts, ${Math.round(r.inv.tris)} tris`);
 }
 srv.close(); process.exit(0);
