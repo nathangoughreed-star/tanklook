@@ -1,0 +1,53 @@
+{
+ "tool": "px2-frost-parity",
+ "dist": "dist-fix",
+ "when": "2026-12-07T17:15:39.806Z",
+ "A": {
+  "w": 420,
+  "h": 442,
+  "hash": 1103055939,
+  "textures": 41
+ },
+ "noiseFloor": {
+  "w": 420,
+  "h": 442,
+  "hash": 1278445464,
+  "textures": 41,
+  "bytesDiffering": 13,
+  "maxChannelDiff": 1,
+  "hashEqualToA": false
+ },
+ "afterRebuilds": [
+  {
+   "cycle": 1,
+   "w": 420,
+   "h": 442,
+   "hash": 162996984,
+   "textures": 94,
+   "bytesDiffering": 35861,
+   "maxChannelDiff": 134,
+   "hashEqualToA": false
+  },
+  {
+   "cycle": 2,
+   "w": 420,
+   "h": 442,
+   "hash": 1700907844,
+   "textures": 94,
+   "bytesDiffering": 35861,
+   "maxChannelDiff": 134,
+   "hashEqualToA": false
+  },
+  {
+   "cycle": 3,
+   "w": 420,
+   "h": 442,
+   "hash": 3639291708,
+   "textures": 94,
+   "bytesDiffering": 35860,
+   "maxChannelDiff": 134,
+   "hashEqualToA": false
+  }
+ ],
+ "complete": true
+}

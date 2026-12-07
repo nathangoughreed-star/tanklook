@@ -47,6 +47,22 @@ describe('transmission target release', () => {
     expect(releaseTransmission(undefined)).toBe(0);
   });
 
+  it('two renderers: a target bound on one while the other is mid-render is never attributed to the other\'s scene; counters are per renderer', () => {
+    const tA = txTarget(), tB = txTarget(), sceneA = new THREE.Scene(), sceneB = new THREE.Scene(), cam = new THREE.PerspectiveCamera();
+    const b = fake((_s, bind) => { bind(tB); bind(null); });
+    const a = fake((_s, bind) => { b.r.render(sceneB, cam); bind(tA); bind(null); }); // renderer B runs synchronously inside renderer A's render
+    // a stray bind on renderer B while A is rendering (B not rendering anything): must not land on A's scene
+    const stray = txTarget(), dStray = disposals(stray);
+    const a2 = fake((_s, bind) => { b.r.setRenderTarget(stray); bind(tA); bind(null); });
+    const sA = trackTransmission(a.r), sB = trackTransmission(b.r), sA2 = trackTransmission(a2.r);
+    a.r.render(sceneA, cam);
+    expect(sA.tracked).toBe(1); expect(sB.tracked).toBe(1);
+    expect(releaseTransmission(sceneA)).toBe(1); expect(releaseTransmission(sceneB)).toBe(1);
+    expect(sA.released).toBe(1); expect(sB.released).toBe(1);
+    const sceneA2 = new THREE.Scene(); a2.r.render(sceneA2, cam);
+    expect(releaseTransmission(sceneA2)).toBe(1); expect(dStray()).toBe(0); expect(sA2.tracked).toBe(1); // only tA (bound by A2 itself); B's stray bind was outside any B render
+  });
+
   it('nested renders attribute a target to the scene being drawn at that moment', () => {
     const t = txTarget(), inner = new THREE.Scene(), outer = new THREE.Scene(), cam = new THREE.PerspectiveCamera();
     const { r } = fake((s, bind) => { if (s === outer) r.render(inner, cam); else { bind(t); bind(null); } });

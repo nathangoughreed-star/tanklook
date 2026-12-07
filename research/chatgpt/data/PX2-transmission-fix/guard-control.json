@@ -1,0 +1,81 @@
+{
+ "tool": "transmission-guard",
+ "dist": "C:/Users/nreed/Glass Box/.claude/worktrees/agent-aa6d166e33a784e15/dist-px2",
+ "when": "2026-12-07T17:08:28.082Z",
+ "checks": [
+  {
+   "name": "1 frosted route draws through transmission",
+   "ok": true,
+   "films": [
+    {
+     "transmission": 0.85,
+     "transparent": false
+    }
+   ],
+   "tracked": null,
+   "hasTracker": false
+  },
+  {
+   "name": "2 frosted replacements: renderer texture count flat",
+   "ok": false,
+   "textures": [
+    113,
+    114,
+    115,
+    116,
+    117
+   ],
+   "geometries": 643
+  },
+  {
+   "name": "2 frosted replacements: targets released with their scene",
+   "ok": false,
+   "tracked": null,
+   "released": null,
+   "framesShown": 1,
+   "hasTracker": false
+  },
+  {
+   "name": "3 non-frost control: textures flat",
+   "ok": true,
+   "textures": [
+    117,
+    117,
+    117,
+    117,
+    117
+   ]
+  },
+  {
+   "name": "3 non-frost control: no transmission target ever bound by it",
+   "ok": true,
+   "trackedBefore": null,
+   "trackedAfter": null
+  },
+  {
+   "name": "4 two cameras: both frosted viewports drew through transmission",
+   "ok": true,
+   "viewports": 2,
+   "films": 2,
+   "trackedDelta": null
+  },
+  {
+   "name": "4 two cameras: renderer texture count flat over replacements",
+   "ok": false,
+   "textures": [
+    124,
+    126,
+    128,
+    130,
+    132
+   ]
+  },
+  {
+   "name": "4 two cameras: live targets <= viewports shown (+ the single-camera scene replaced before pair mode)",
+   "ok": false,
+   "tracked": null,
+   "released": null
+  }
+ ],
+ "complete": true
+}
