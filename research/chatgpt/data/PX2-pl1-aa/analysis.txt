@@ -1,0 +1,29 @@
+per run (median over the run's frames): flag rep pos | all cpu gpu | noplants cpu gpu | plant cpu gpu | tris all | plant meshes / verts / tris
+  off  r1 p0 |  18.10  22.92 |  18.20  13.30 | -0.10  9.62 |  4109259 | 54 / 1358491 / 1653224
+  off  r1 p1 |  18.40  23.31 |  17.85  13.67 |  0.55  9.64 |  4109115 | 54 / 1358491 / 1653224
+  off  r1 p2 |  20.25  23.85 |  19.50  14.07 |  0.75  9.78 |  4109115 | 54 / 1358491 / 1653224
+  off  r1 p3 |  21.05  27.19 |  20.70  15.96 |  0.35 11.22 |  4109259 | 54 / 1358491 / 1653224
+  off  r2 p0 |  21.40  24.73 |  20.70  14.66 |  0.70 10.07 |  4109115 | 54 / 1358491 / 1653224
+  off  r2 p1 |  18.80  23.95 |  18.30  14.04 |  0.50  9.91 |  4109115 | 54 / 1358491 / 1653224
+  off  r2 p2 |  20.25  23.41 |  19.80  14.25 |  0.45  9.15 |  4109187 | 54 / 1358491 / 1653224
+  off  r2 p3 |  18.60  23.27 |  18.60  13.55 |  0.00  9.72 |  4109187 | 54 / 1358491 / 1653224
+
+flag summary (median across runs [min..max]):
+  off  n=8  cpu all 19.52 [18.10..21.40]  gpu all 23.63 [22.92..27.19]  plant cpu 0.47 [-0.10..0.75]  plant gpu 9.75 [9.15..11.22]  tris 4109151  plant verts 1358491 tris 1653224 calls 826
+
+off-vs-off spread (the two off runs of a rep, cpu_all / gpu_all, ms): 
+
+GPU query coverage per page (valid / issued; disjoint, lost):
+  off  r1 p0: 600/600 (disjoint 0, lost 0)
+  off  r1 p1: 600/600 (disjoint 0, lost 0)
+  off  r1 p2: 600/600 (disjoint 0, lost 0)
+  off  r1 p3: 600/600 (disjoint 0, lost 0)
+  off  r2 p0: 600/600 (disjoint 0, lost 0)
+  off  r2 p1: 600/600 (disjoint 0, lost 0)
+  off  r2 p2: 600/600 (disjoint 0, lost 0)
+  off  r2 p3: 600/600 (disjoint 0, lost 0)
+  overall: 4800/4800 valid (100.0%), min page 100.0%
+
+same-condition page-to-page spread (A/A floor): abs difference between two pages of the SAME flag in the same rep, ms
+  off  12 pairs: cpu_all median 1.75 max 2.95  gpu_all median 0.86 max 4.27  cpu_plants median 0.42 max 0.85  gpu_plants median 0.46 max 1.60  cpu_all_p95 median 3.05 max 12.90  gpu_all_p95 median 7.62 max 15.25
+dist id: {"bytes": 63507698, "dist": "dist-trim", "files": 1913, "sha256": "50a88d836ddc63aed1f38c0809c275225b2a57e247daf4f099a7d41535d96d4d", "srcSha": "adfd5d6a44ca69bc363998d32b6cd4e6cbe9de20", "srcShaFrom": "--src-sha"}
