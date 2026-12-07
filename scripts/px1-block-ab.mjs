@@ -10,6 +10,8 @@ import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname } from 'node:path';
+import { killProfile, reapOnExit, reapStale } from './edge-reap.mjs';
+reapStale(2); // leftovers from earlier killed runs (temp-profile headless Edge older than 2 h)
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
 const DIST = opt('dist', 'dist-px1'), BASEQ = opt('base', '?scene=bh1'), QA = opt('a', '&bhsp=none'), QB = opt('b', '&bhsp=pandacory'), CYC = +opt('cycles', 12), BLOCK = +opt('block', 60), SETTLE = +opt('settle', 20), RUNS = +opt('runs', 3), OUT = opt('out', 'research/chatgpt/data/PX1-block-ab'), PIN = opt('pin', '1') === '1', SCENE = opt('scene', ''); // --scene file.json: loaded through localStorage like perf-harness (then --base is just e.g. '?x=1')
 const W = +opt('w', 1050), H = +opt('h', 850), MASK = (0x5 << 4 | 0x5 << 8).toString(16); // cores 4,6,8,10 (one thread of four P cores), like perf-harness
@@ -28,13 +30,15 @@ async function run(n) {
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   const line = `start "" ${PIN ? `/affinity ${MASK} /HIGH` : ''} /B ${qq(exe)} ${args.map(qq).join(' ')}`;
+  reapOnExit(profile); // ends this browser even if the script is killed or throws (a finally does not run then)
   spawn('cmd.exe', ['/d', '/s', '/c', `"${line}"`], { windowsVerbatimArguments: true, stdio: 'ignore', windowsHide: true });
+  let ws = null;
+  try {
   const portFile = join(profile, 'DevToolsActivePort'); for (let i = 0; i < 300 && !existsSync(portFile); i++) await sleep(100);
   const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
-  const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`); await new Promise((a, b) => { ws.onopen = a; ws.onerror = b; });
+  ws = new WebSocket(`ws://127.0.0.1:${port}${path}`); await new Promise((a, b) => { ws.onopen = a; ws.onerror = b; });
   let id = 0; const pend = new Map(); ws.onmessage = e => { const m = JSON.parse(e.data); const p = m.id && pend.get(m.id); if (p) { pend.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); } };
   const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const i = ++id; pend.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
-  try {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank' }); const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const s = (m, p) => send(m, p, sessionId); await s('Page.enable'); await s('Runtime.enable'); await s('Page.addScriptToEvaluateOnNewDocument', { source: SEEDER });
     await s('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
@@ -66,7 +70,7 @@ async function run(n) {
       }
       return { fish: v.drifters.length, crawlers: v.crawlers?.length ?? 0, R };
     })()`);
-  } finally { try { ws.close(); } catch {} spawn('powershell', ['-NoProfile', '-Command', `Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${profile.replace(/\\/g, '\\\\')}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`], { stdio: 'ignore' }); }
+  } finally { try { ws?.close(); } catch {} killProfile(profile); } // synchronous: the browser is gone before the next run starts
 }
 
 const all = [];
