@@ -60,3 +60,10 @@ const urlStressLevel = (): number | null => { if (typeof location === 'undefined
 export const setStressOn = (on: boolean | null) => { stressOverride = on; };
 export const setStressLevel = (k: number | null) => { stressForced = k; };
 if (typeof window !== 'undefined') { const W = window as unknown as { __bhStress?: (on: boolean | null) => void; __bhStressLevel?: (k: number | null) => void }; W.__bhStress = setStressOn; W.__bhStressLevel = setStressLevel; }
+
+/** R326 RR-BV-1 (gh#6): independent stochastic air-trip timing for the cory (`mind.ts` `airReset`): `?bhair` (or `__bhAir(true)`) draws each air cycle's interval as a 20 % refractory plus an exponential remainder (same mean) instead of the steady drive fill; `?bhair=<n>` also sets the rate to n trips per hour (the answer's 1/5/10 sweep). OFF by default; the rate is an estimated parameter, not measured (research/bio/pandacory-timing.md). */
+let airOverride: boolean | null = null, airRateForced: number | null = null;
+export const airOn = (): boolean => airOverride ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).has('bhair'));
+export const airRate = (): number | null => airRateForced ?? ((): number | null => { if (typeof location === 'undefined') return null; const v = new URLSearchParams(location.search).get('bhair'); const n = v === null || v === '' ? NaN : Number(v); return Number.isFinite(n) && n > 0 ? Math.min(60, n) : null; })();
+export const setAirOn = (on: boolean | null, perHour: number | null = null) => { airOverride = on; airRateForced = perHour; };
+if (typeof window !== 'undefined') (window as unknown as { __bhAir?: (on: boolean | null, perHour?: number | null) => void }).__bhAir = (on, perHour = null) => setAirOn(on, perHour);

@@ -80,7 +80,7 @@ The 0.87 % pleco floating and the 36 mm oto glass gap in the BH2 handoff are sta
 ## Research requests (to ChatGPT; rules in `PROGRAMS.md`)
 | Request | Topic | Unblocks | Status |
 |---|---|---|---|
-| `requests/RR-BV-1.md` | Panda cory timing: bouts, pauses, sifting, air trips, group sync | cory budgets, `clock`, air interval, gate watch | open |
+| `requests/RR-BV-1.md` | Panda cory timing: bouts, pauses, sifting, air trips, group sync | cory budgets, `clock`, air interval, gate watch | answered: gh#6, integrated into `research/bio/pandacory-timing.md` (2026-12-06; thin: every panda number is unknown or an inherited estimate) |
 | `requests/RR-BV-2.md` | Kuhli loach: shelter, burial, resting postures, knots, activity | kuhli gate, bury/rest tuning | open |
 | `requests/RR-BV-3.md` | Resting on and grazing leaves/surfaces: betta, otocinclus, small fish perch | S2c leaf perch + grazing | open |
 | `requests/RR-BV-4.md` | Territorial display timing: kribensis, peacock gudgeon, pleco | `mind.display` numbers | open |
@@ -88,3 +88,8 @@ The 0.87 % pleco floating and the 36 mm oto glass gap in the BH2 handoff are sta
 | `requests/RR-BV-6.md` | Water-column use of common schooling fishes | replaces the estimated table behind `?levels` | open |
 
 When an answer lands: copy into `research/bio/<topic>.md` with classes and citations, mark the request answered, link here.
+
+### RR-BV-1 answer used (BV2, 2026-12-06): `?bhair`, default OFF
+- gh#6 integrated into `research/bio/pandacory-timing.md` (classes and citations kept; sources A and B spot-checked against PMC: 47.3 %, 6 of 36). The answer gives no panda numbers: rest/forage bouts, scoot distance, sift rates, startle and contact-rest are unknown, so species.json is unchanged (the answer says keep the baseline).
+- Used: air-trip timing as independent stochastic events with a refractory period (`Mind.airReset`, `?bhair` / `__bhAir(true)`; `?bhair=10` = the answer's 1/5/10 per hour sweep). Mean interval unchanged (5 per hour); spacing changes from near-periodic to refractory + exponential. Flag off: `airReset` only zeroes the drive and draws nothing; parity tests (`behaviorLeafFlag` golden hash, `behaviorLiveGate`, `behaviorMind`) pass; `test/behaviorAirFlag.test.ts` covers steady-vs-random spacing, same mean, rate sweep and the whole-sim override path.
+- Not built (no evidence): long-rest 30-120 s mixture (exploratory only), local rest influence, sand-puff rate. A two-minute clip with no air trip is normal at 5 per hour (P = 37 % for six fish), so the gate watch must not require one. `pandacory` is NOT in `behaviorLive.json`; that waits for Nathan.

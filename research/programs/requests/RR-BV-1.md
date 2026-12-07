@@ -26,3 +26,5 @@ Replaces judgement numbers for the cory (first candidate for the behavior go-liv
 Tag every finding with one of: **measured** (quantitative study, with citation), **documented observation** (published or keeper account, with citation), **inferred** (reasoning from related species or anatomy, labelled), **estimated parameter** (a usable number with its basis and range). Say "unknown" where nothing exists rather than inventing precision. Describe the real animal, not our simulation's limits. Use US units (gallons, inches, deg F) for tank sizes and temperatures.
 
 Answer as one issue with the "Research answer" template (`.github/ISSUE_TEMPLATE/research-request.md`), titled "RR-BV-1: Panda cory timing and activity structure".
+
+**answered: gh#6, integrated into `research/bio/pandacory-timing.md` (BV2, 2026-12-06).**
