@@ -8,7 +8,7 @@ One row per research request issue, kept by the coordinator from the lanes' prog
 | RR-AX-2 | `requests/RR-AX-2.md` | - | AX | Jaw protrusion and gape by feeding mode and mouth type, event timing in ms | feeding strike and threat pose | open | - |
 | RR-AX-3 | `requests/RR-AX-3.md` | - | AX | Pectoral and median fin use when hovering, turning, braking, reversing; pelvic roles | fin use in motion | open | - |
 | RR-AX-4 | `requests/RR-AX-4.md` | - | AX | Fin erection and folding in display and at rest: states, timing, photo pairs | fin erect/fold states | open | - |
-| RR-BV-1 | `requests/RR-BV-1.md` | - | BV | Panda cory timing and activity structure (bouts, sifting, air trips, group sync) | cory go-live tuning | open | - |
+| RR-BV-1 | `requests/RR-BV-1.md` | gh#6 | BV | Panda cory timing and activity structure (bouts, sifting, air trips, group sync) | cory go-live tuning | integrated | `research/bio/pandacory-timing.md` (queued ready/worktree-agent-a9ede51414c957e10-30e9d5faa) |
 | RR-BV-2 | `requests/RR-BV-2.md` | - | BV | Kuhli loach shelter, burial and resting | kuhli gate | open | - |
 | RR-BV-3 | `requests/RR-BV-3.md` | - | BV | Resting on and grazing leaves and surfaces (betta, oto, perching, draping) | leaf perch and grazing (S2c) | open | - |
 | RR-BV-4 | `requests/RR-BV-4.md` | - | BV | Territorial display timing (kribensis, peacock gudgeon, bristlenose) | territory displays | open | - |
