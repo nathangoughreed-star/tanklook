@@ -13,6 +13,11 @@ for (const l of rows) {
   const id = l.split('|')[1].trim();
   for (const m of l.matchAll(/gh#(\d+)/g)) mapped.set(Number(m[1]), id);
 }
+// R333 research answers: an issue titled "RR-XX-n: ..." maps to its request id (research/programs/research-backlog.md),
+// not to an R-row; the backlog row's status says whether it is integrated.
+const rrTitle = (t) => (/^(RR-[A-Z]+-[0-9]+)(?![0-9])/.exec(t) || [])[1];
+const backlog = (() => { try { return readFileSync('research/programs/research-backlog.md', 'utf8').split('\n'); } catch { return []; } })();
+const rrStatus = (id) => { const l = backlog.find(x => x.startsWith(`| ${id} |`)); if (!l) return 'not in backlog'; const c = l.split('|').map(x => x.trim()); return /integrated|answered/.test(c[7] || '') ? 'integrated' : 'AWAITING INTEGRATION'; };
 let res;
 try { res = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100`, { headers: { 'User-Agent': 'tanklook-inbox', Accept: 'application/vnd.github+json' } }); }
 catch (e) { console.log('inbox: GitHub unreachable (' + e.message + '); try again later'); process.exit(0); }
@@ -24,13 +29,13 @@ if (!res.ok) {
 const all = await res.json();
 const items = all.filter(i => !i.pull_request || /^\[ChatGPT review\]$/.test(i.title));
 const issues = items.filter(i => !i.pull_request);
-const unmapped = items.filter(i => !mapped.has(i.number));
+const unmapped = items.filter(i => !mapped.has(i.number) && !rrTitle(i.title));
 const reqText = readFileSync('research/requests.md', 'utf8');
 console.log(`inbox: ${issues.length} open issue(s), ${items.length - issues.length} review PR(s), ${unmapped.length} with no R-number (showing up to 100 open items)`);
 const H = { 'User-Agent': 'tanklook-inbox', Accept: 'application/vnd.github+json' };
 for (const i of items) {
   const kind = i.pull_request ? 'PR' : 'gh';
-  console.log(`  ${kind}#${i.number} ${mapped.has(i.number) ? mapped.get(i.number) : 'NO R-NUMBER'}  ${i.title.slice(0, 80)}  (${i.user.login}, updated ${i.updated_at})`);
+  console.log(`  ${kind}#${i.number} ${mapped.has(i.number) ? mapped.get(i.number) : rrTitle(i.title.trim()) ? rrTitle(i.title) + ' [' + rrStatus(rrTitle(i.title)) + ']' : 'NO R-NUMBER'}  ${i.title.slice(0, 80)}  (${i.user.login}, updated ${i.updated_at})`);
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/issues/${i.number}/comments?per_page=100`, { headers: H });
     if (!r.ok) { console.log(`      comments: API ${r.status}`); continue; }
