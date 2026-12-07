@@ -1,0 +1,4 @@
+frame A fixed vs control: {'bytes': 742560, 'differing': 35502, 'maxChannelDiff': 34, 'diff==1': 19801, 'diff2-4': 10959, 'diff>4': 4742} sizes 742560 742560
+frame B fixed vs control: {'bytes': 742560, 'differing': 27, 'maxChannelDiff': 1, 'diff==1': 27, 'diff2-4': 0, 'diff>4': 0} sizes 742560 742560
+fixed A vs fixed B (rebuild path vs fresh load): {'bytes': 742560, 'differing': 420, 'maxChannelDiff': 134, 'diff==1': 263, 'diff2-4': 55, 'diff>4': 102}
+control A vs control B: {'bytes': 742560, 'differing': 35862, 'maxChannelDiff': 134, 'diff==1': 20007, 'diff2-4': 11014, 'diff>4': 4841}
