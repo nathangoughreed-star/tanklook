@@ -8,7 +8,7 @@ const mk = (extra: Record<string, unknown> = {}) => ({ moA: pack(MOUTH.oscar, tr
 const K = () => MOUTH_U.uMoK.value.toArray();
 
 describe('breathDrive', () => {
-  beforeEach(() => { BREATHE.on = false; BREATHE.tempC = 25; BREATHE.now = () => 1.234; });
+  beforeEach(() => { BREATHE.on = false; BREATHE.legacy = false; BREATHE.tempC = 25; BREATHE.now = () => 1.234; });
 
   it('default is off', () => { expect(BREATHE.on).toBe(false); });
 
@@ -56,5 +56,27 @@ describe('breathDrive', () => {
     const cnt = (tl: number, T: number) => { BREATHE.tempC = T; const ud: Record<string, unknown> = { moTl: tl, brPh: 0 }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 6000; i++) { BREATHE.now = () => i * 0.01; breathChannels(ud, o); if (prev < 0.07 && o[0] >= 0.07) n++; prev = o[0]; } return n; };
     expect(cnt(300, 25)).toBeLessThan(cnt(60, 25)); expect(cnt(100, 30)).toBeGreaterThan(cnt(100, 22));
     const a: Record<string, unknown> = {}, b: Record<string, unknown> = {}; breathChannels(a, [0, 0, 0]); breathChannels(b, [0, 0, 0]); expect(a.brPh).not.toBe(b.brPh);
+  });
+
+  // RR-AX-1 (gh#7) applied: integrated phase, Q10 1.7, 2.5 Hz ceiling, 0.25 cycle lag, per-group amplitude; legacy keeps the placeholders.
+  it('RR-AX-1: a temperature change never jumps the phase (continuous clock integration)', () => {
+    const ud: Record<string, unknown> = { moTl: 100, brPh: 1 }, o = [0, 0, 0]; let prev = NaN, maxStep = 0;
+    for (let i = 0; i < 4000; i++) { BREATHE.tempC = i < 2000 ? 22 : 30; BREATHE.now = () => i * 0.01; breathChannels(ud, o); if (!Number.isNaN(prev)) maxStep = Math.max(maxStep, Math.abs(o[0] - prev)); prev = o[0]; }
+    expect(maxStep).toBeLessThan(0.14 * 2 * Math.PI * 2.5 * 0.01 * 1.01); // no step larger than the fastest legal slope
+  });
+  it('RR-AX-1: rate matches the answer (oscar ~1.25 Hz at 25 C, Q10 1.7 table), cover lags 0.25 cycle', () => {
+    const f = (tl: number, T: number) => { BREATHE.tempC = T; const ud: Record<string, unknown> = { moTl: tl, brPh: 0, moArt: 'oscarb' }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 12000; i++) { BREATHE.now = () => i * 0.005; breathChannels(ud, o); if (prev < 0.07 && o[0] >= 0.07) n++; prev = o[0]; } return n / 60; };
+    expect(f(300, 25) * 60).toBeGreaterThan(70); expect(f(300, 25) * 60).toBeLessThan(80); // 75 bpm centre (45-100)
+    expect(f(300, 18) / f(300, 25)).toBeCloseTo(0.69, 1); expect(f(300, 30) / f(300, 25)).toBeCloseTo(1.304, 1);
+    const ud: Record<string, unknown> = { moTl: 300, brPh: 0, moArt: 'oscarb' }, o = [0, 0, 0]; BREATHE.tempC = 25; BREATHE.now = () => 0; breathChannels(ud, o);
+    const hz = 1.9 * Math.pow(60 / 300, 0.25); let tG = 0, tO = 0, mG = -1, mO = -1; for (let i = 0; i < 1000; i++) { BREATHE.now = () => i * 0.001 / hz; breathChannels(ud, o); if (o[0] > mG) { mG = o[0]; tG = i; } if (o[1] > mO) { mO = o[1]; tO = i; } }
+    expect(((tO - tG) / 1000 + 1) % 1).toBeCloseTo(0.25, 1);
+  });
+  it('RR-AX-1: ceiling 2.5 Hz for small fish, per-group amplitudes, legacy restores the 2 Hz / .14-.30-.25 placeholders', () => {
+    const peak = (art: string, tl: number) => { const ud: Record<string, unknown> = { moTl: tl, brPh: 0, moArt: art }, o = [0, 0, 0]; let g = 0, c = 0, t = 0; for (let i = 0; i < 400; i++) { BREATHE.now = () => i * 0.01; breathChannels(ud, o); g = Math.max(g, o[0]); c = Math.max(c, o[1]); t = Math.max(t, o[2]); } return [g, c, t].map(x => +x.toFixed(2)); };
+    expect(peak('oscarb', 300)).toEqual([0.14, 0.3, 0.25]); expect(peak('bronzecoryb', 50)).toEqual([0.1, 0.3, 0.25]); expect(peak('neonb', 35)).toEqual([0.1, 0.25, 0.2]); expect(peak('bluetangb', 200)).toEqual([0.14, 0.3, 0.25]);
+    BREATHE.legacy = true; expect(peak('neonb', 35)).toEqual([0.14, 0.3, 0.25]); BREATHE.legacy = false;
+    const zc = (L: number, legacy: boolean) => { BREATHE.legacy = legacy; const ud: Record<string, unknown> = { moTl: L, brPh: 0 }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 6000; i++) { BREATHE.now = () => i * 0.005; breathChannels(ud, o); if (prev < 0.07 && o[0] >= 0.07) n++; prev = o[0]; } BREATHE.legacy = false; return n / 30; };
+    expect(zc(20, true)).toBeLessThan(2.05); expect(zc(20, false)).toBeGreaterThan(2.2); expect(zc(20, false)).toBeLessThan(2.55);
   });
 });

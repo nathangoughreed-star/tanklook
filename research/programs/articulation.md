@@ -45,7 +45,7 @@ Charter: `PROGRAMS.md`. Owns: fish rig and articulation code, fin and mouth/gill
 Files in `requests/` (ChatGPT answers come back as issues; integrate into `research/bio/<topic>.md`).
 | File | Topic | Status |
 |---|---|---|
-| `requests/RR-AX-1.md` | buccal pumping and opercular ventilation vs temperature and activity, with mouth / opercle phase | open (queued 12-06) |
+| `requests/RR-AX-1.md` | buccal pumping and opercular ventilation vs temperature and activity, with mouth / opercle phase | answered: gh#7, integrated into `research/bio/ventilation-rate-amplitude.md` (12-06, AX2) |
 | `requests/RR-AX-2.md` | jaw protrusion and gape by feeding mode | open |
 | `requests/RR-AX-3.md` | pectoral and median fin use when hovering, turning, braking | open |
 | `requests/RR-AX-4.md` | fin erection and folding in displays and at rest | open |
@@ -117,3 +117,9 @@ Files in `requests/` (ChatGPT answers come back as issues; integrate into `resea
 
 ## Run 11 (AX1): detail by size, slice 1 (R332)
 - Design: `research/programs/fish-detail-allocation.md`; flag `?detail=1` (default off); `src/render/detailAlloc.ts`; consumers scale only AX1 channels (pump, strike, pec flare, barbel sweep). Questions: `requests/RR-AX-7.md`. roam.ts pec forwarding was already on main.
+
+## AX2 run 1 (2026-12-06): RR-AX-1 (gh#7) answered, integrated and applied to `?breathe`
+- Handoff path (R333 first end-to-end): issue found by `node scripts/inbox.mjs`, body fetched with the public API (no `gh` on this PC), integrated verbatim with evidence classes and sources A-O into `research/bio/ventilation-rate-amplitude.md`, request file marked. Break found: `inbox.mjs` lists gh#7 and gh#6 as "NO R-NUMBER" because it maps issues through a `gh#N` in an R-row of `research/requests.md`, while the R330 backlog (`research-backlog.md`, "Answer issue" column) is where RR ids live; the coordinator has to add `gh#7` to the R333 row (or the script should also read the backlog).
+- Applied to `src/render/breathDrive.ts` (flag stays off, off = main): Q10 1.7 (was 2), rate ceiling 2.5 Hz (was 2.0), cover lag exactly 0.25 cycle, per-group amplitude centres (`AMP`, by `userData.moArt`), integrated phase (no jump on temperature or activity change). `?breathe=est` / `__breatheLegacy(true)` keeps the old placeholders for matched strips. Tests: `test/breathDrive.test.ts` (12, 3 new). Everything remains an estimated parameter: the answer found no measured adult rates or amplitudes for these taxa and says no default flip is justified.
+- Not applied: tank-temperature feed (`BREATHE.tempC` fixed 25 C; `TankSetup.targetC` is not read by any render path), activity multipliers, ram ventilation, aerial-breath event, cough. Details in the bio file.
+- Strips (matched, estimated placeholders vs RR-AX-1 numbers, flag on in both, frozen clock): `research/screens/AX2/ax2-breathe-<sp>-before-after.png`.
