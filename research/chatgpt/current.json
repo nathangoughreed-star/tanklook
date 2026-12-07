@@ -1144,64 +1144,56 @@
       "id": "OBJ-r302-backlog",
       "title": "Reviewed R302 sprint backlog as a standing development objective (R312)",
       "state": "active",
-      "criteria": "research/decisions.md#12-06 R312; research/requests.md R312",
-      "accountable": "local_f638218b-d687-4d22-b9cb-04e181819880"
+      "criteria": "research/decisions.md#12-06 R312; research/requests.md R312"
     },
     {
       "id": "OBJ-po1-pareto",
       "title": "Large-tank performance and visual-quality Pareto pilot, gov20 only (R300, gh#5)",
       "state": "active",
       "criteria": "research/requests.md R300; github issue #5",
-      "accountable": "local_f638218b-d687-4d22-b9cb-04e181819880"
+      "accountable": "local_5a334d8d-d329-4548-b3ce-58cbab778aae"
     },
     {
       "id": "OBJ-behavior",
       "title": "Program 1: species-specific animal behavior (R326)",
       "state": "active",
-      "criteria": "research/programs/PROGRAMS.md",
-      "accountable": "local_f638218b-d687-4d22-b9cb-04e181819880"
+      "criteria": "research/programs/PROGRAMS.md"
     },
     {
       "id": "OBJ-locomotion",
       "title": "Program 2: general locomotion and movement realism (R327)",
       "state": "active",
-      "criteria": "research/programs/PROGRAMS.md",
-      "accountable": "local_f638218b-d687-4d22-b9cb-04e181819880"
+      "criteria": "research/programs/PROGRAMS.md"
     },
     {
       "id": "OBJ-articulation",
       "title": "Program 3: mouth, jaw, gill, fin and anatomical articulation (R328)",
       "state": "active",
-      "criteria": "research/programs/articulation-decisions.md",
-      "accountable": "local_f638218b-d687-4d22-b9cb-04e181819880"
+      "criteria": "research/programs/articulation-decisions.md"
     },
     {
       "id": "OBJ-performance",
       "title": "Program 4: performance and frame rate on the provisional hardware targets (R329)",
       "state": "active",
-      "criteria": "research/programs/hardware-targets.md",
-      "accountable": "local_f638218b-d687-4d22-b9cb-04e181819880"
+      "criteria": "research/programs/hardware-targets.md"
     },
     {
       "id": "OBJ-research",
       "title": "ChatGPT biological research backlog and hourly answer pipeline (R330, R333)",
       "state": "active",
-      "criteria": "research/programs/research-backlog.md",
-      "accountable": "local_f638218b-d687-4d22-b9cb-04e181819880"
+      "criteria": "research/programs/research-backlog.md"
     },
     {
       "id": "OBJ-plant-visual",
       "title": "Plant visual completeness: finish the aquatic plant texture library (R331)",
       "state": "active",
-      "criteria": "research/programs/plant-visual.md",
-      "accountable": "local_f638218b-d687-4d22-b9cb-04e181819880"
+      "criteria": "research/programs/plant-visual.md"
     },
     {
       "id": "OBJ-fish-detail",
       "title": "Fish detail by size: larger fish get proportionally more detail and compute (R332)",
       "state": "active",
-      "criteria": "research/programs/fish-detail-allocation.md",
-      "accountable": "local_f638218b-d687-4d22-b9cb-04e181819880"
+      "criteria": "research/programs/fish-detail-allocation.md"
     }
   ]
 }
