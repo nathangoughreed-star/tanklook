@@ -13,7 +13,7 @@ One row per research request issue, kept by the coordinator from the lanes' prog
 | RR-BV-3 | `requests/RR-BV-3.md` | - | BV | Resting on and grazing leaves and surfaces (betta, oto, perching, draping) | leaf perch and grazing (S2c) | open | - |
 | RR-BV-4 | `requests/RR-BV-4.md` | - | BV | Territorial display timing (kribensis, peacock gudgeon, bristlenose) | territory displays | open | - |
 | RR-BV-5 | `requests/RR-BV-5.md` | - | BV | Group size, cover and boldness (security drive) | security drive | open | - |
-| RR-LO-1 | `requests/RR-LO-1.md` | - | LO | Tail-beat frequency and amplitude vs speed, by body form | tail-beat model | open | - |
+| RR-LO-1 | `requests/RR-LO-1.md` | gh#8 | LO | Tail-beat frequency and amplitude vs speed, by body form | tail-beat model | integrated | `research/bio/tail-beat-speed.md` |
 | RR-LO-2 | `requests/RR-LO-2.md` | - | LO | Burst-and-coast and glide timing in small schoolers | schooler glide (L4-R3) | open | - |
 | RR-LO-3 | `requests/RR-LO-3.md` | - | LO | Turning radius, turn rates and body bend, routine vs escape | turns | open | - |
 | RR-LO-4 | `requests/RR-LO-4.md` | - | LO | Hovering, station holding, labriform vs body-caudal swimming | hover / pectoral swimming (shared with RR-AX-3) | open | - |

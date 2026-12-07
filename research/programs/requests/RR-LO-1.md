@@ -24,3 +24,5 @@ Deciding B-34 `?beatspeed` (default off, Nathan has not ruled), the BEAT_EXEMPT 
 
 ## Evidence classes and ground rule
 Tag every finding with one of: **measured** (quantitative study, with citation), **documented observation** (published or keeper account, with citation), **inferred** (reasoning from related species or anatomy, labelled), **estimated parameter** (a number we can use, with basis and range). Describe the real animal, not our simulation's limits. Answer as one issue titled `RR-LO-1: <topic>` with the research-answer template (label `research`).
+
+**answered: gh#8, integrated into `research/bio/tail-beat-speed.md` (LO2, 2026-12-07).**
