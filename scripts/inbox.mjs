@@ -15,7 +15,12 @@ for (const l of rows) {
 }
 // R333 research answers: an issue titled "RR-XX-n: ..." maps to its request id (research/programs/research-backlog.md),
 // not to an R-row; the backlog row's status says whether it is integrated.
-const rrTitle = (t) => (/^(RR-[A-Z]+-[0-9]+)(?![0-9])/.exec(t) || [])[1];
+const rrTitle = (t) => (/^(?:DRAFT[\s:-]+)?(RR-[A-Z]+-[0-9]+)(?![0-9])/i.exec(t.trim()) || [])[1];
+// Persistent drafts (Nathan 12-07): incomplete research is titled "DRAFT RR-...", has no `research` label and says
+// DRAFT NOT FOR IMPLEMENTATION; it is never routed. Only a non-draft RR issue with the `research` label whose body says
+// READY FOR INTEGRATION is routed to its lane.
+const isDraft = (i) => /^DRAFT(?![A-Za-z])/i.test(i.title.trim()) || /DRAFT NOT FOR IMPLEMENTATION/i.test(i.body || '') || !(i.labels || []).some(l => (l.name || l) === 'research');
+const rrLabel = (i) => { const id = rrTitle(i.title); if (isDraft(i)) return id + ' [DRAFT, do not implement]'; const st = rrStatus(id); if (st === 'integrated' || st === 'not in backlog') return id + ' [' + st + ']'; return id + (/READY FOR INTEGRATION/i.test(i.body || '') ? ' [READY FOR INTEGRATION -> route to lane]' : ' [complete label but not marked READY; wait]'); };
 const backlog = (() => { try { return readFileSync('research/programs/research-backlog.md', 'utf8').split('\n'); } catch { return []; } })();
 const rrStatus = (id) => { const l = backlog.find(x => x.startsWith(`| ${id} |`)); if (!l) return 'not in backlog'; const c = l.split('|').map(x => x.trim()); return /integrated|answered/.test(c[7] || '') ? 'integrated' : 'AWAITING INTEGRATION'; };
 let res;
@@ -35,7 +40,7 @@ console.log(`inbox: ${issues.length} open issue(s), ${items.length - issues.leng
 const H = { 'User-Agent': 'tanklook-inbox', Accept: 'application/vnd.github+json' };
 for (const i of items) {
   const kind = i.pull_request ? 'PR' : 'gh';
-  console.log(`  ${kind}#${i.number} ${mapped.has(i.number) ? mapped.get(i.number) : rrTitle(i.title.trim()) ? rrTitle(i.title) + ' [' + rrStatus(rrTitle(i.title)) + ']' : 'NO R-NUMBER'}  ${i.title.slice(0, 80)}  (${i.user.login}, updated ${i.updated_at})`);
+  console.log(`  ${kind}#${i.number} ${mapped.has(i.number) ? mapped.get(i.number) : rrTitle(i.title) ? rrLabel(i) : 'NO R-NUMBER'}  ${i.title.slice(0, 80)}  (${i.user.login}, updated ${i.updated_at})`);
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/issues/${i.number}/comments?per_page=100`, { headers: H });
     if (!r.ok) { console.log(`      comments: API ${r.status}`); continue; }
