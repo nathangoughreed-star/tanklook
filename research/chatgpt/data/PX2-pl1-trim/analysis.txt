@@ -1,0 +1,38 @@
+per run (median over the run's frames): flag rep pos | all cpu gpu | noplants cpu gpu | plant cpu gpu | tris all | plant meshes / verts / tris
+  off  r1 p0 |  18.75  24.25 |  18.65  13.83 |  0.10 10.42 |  4109115 | 54 / 1358491 / 1653224
+  def  r1 p1 |  19.30  25.53 |  19.75  14.37 | -0.45 11.17 |  4209907 | 54 / 1437198 / 1754016
+  full r1 p2 |  20.50  26.13 |  19.60  14.23 |  0.90 11.90 |  4414451 | 54 / 1592252 / 1958344
+  full r1 p3 |  21.20  26.26 |  20.20  14.35 |  1.00 11.91 |  4414451 | 54 / 1592252 / 1958344
+  def  r1 p4 |  23.35  29.14 |  23.20  16.53 |  0.15 12.61 |  4209979 | 54 / 1437198 / 1754016
+  off  r1 p5 |  20.30  25.21 |  19.65  14.72 |  0.65 10.49 |  4109187 | 54 / 1358491 / 1653224
+  off  r2 p0 |  21.85  26.60 |  22.40  16.54 | -0.55 10.07 |  4109115 | 54 / 1358491 / 1653224
+  def  r2 p1 |  20.30  26.17 |  21.10  14.62 | -0.80 11.55 |  4209979 | 54 / 1437198 / 1754016
+  full r2 p2 |  21.75  27.47 |  21.10  15.11 |  0.65 12.36 |  4414307 | 54 / 1592252 / 1958344
+  full r2 p3 |  20.90  27.03 |  21.05  14.71 | -0.15 12.31 |  4414235 | 54 / 1592252 / 1958344
+  def  r2 p4 |  20.75  25.27 |  19.80  14.61 |  0.95 10.67 |  4209907 | 54 / 1437198 / 1754016
+  off  r2 p5 |  24.30  29.27 |  23.95  17.26 |  0.35 12.00 |  4109259 | 54 / 1358491 / 1653224
+  off  r3 p0 |  21.75  26.35 |  20.80  15.78 |  0.95 10.57 |  4109187 | 54 / 1358491 / 1653224
+  def  r3 p1 |  21.10  26.55 |  21.30  15.37 | -0.20 11.17 |  4209979 | 54 / 1437198 / 1754016
+  full r3 p2 |  22.25  27.46 |  22.00  15.06 |  0.25 12.41 |  4414451 | 54 / 1592252 / 1958344
+  full r3 p3 |  21.35  26.42 |  20.20  14.54 |  1.15 11.89 |  4414307 | 54 / 1592252 / 1958344
+  def  r3 p4 |  20.50  25.68 |  19.95  14.56 |  0.55 11.12 |  4210195 | 54 / 1437198 / 1754016
+  off  r3 p5 |  19.35  24.87 |  18.90  14.54 |  0.45 10.33 |  4109187 | 54 / 1358491 / 1653224
+
+flag summary (median across runs [min..max]):
+  off  n=6  cpu all 21.02 [18.75..24.30]  gpu all 25.78 [24.25..29.27]  plant cpu 0.40 [-0.55..0.95]  plant gpu 10.45 [10.07..12.00]  tris 4109187  plant verts 1358491 tris 1653224 calls 827
+  def  n=6  cpu all 20.62 [19.30..23.35]  gpu all 25.92 [25.27..29.14]  plant cpu -0.02 [-0.80..0.95]  plant gpu 11.17 [10.67..12.61]  tris 4209979  plant verts 1437198 tris 1754016 calls 827
+  full n=6  cpu all 21.27 [20.50..22.25]  gpu all 26.73 [26.13..27.47]  plant cpu 0.77 [-0.15..1.15]  plant gpu 12.11 [11.89..12.41]  tris 4414379  plant verts 1592252 tris 1958344 calls 828
+
+paired delta per rep, def minus off (mean of the rep's runs; ms; positive = slower):
+  rep 1: cpu_all +1.80  gpu_all +2.61  cpu_plants -0.53  gpu_plants +1.44
+  rep 2: cpu_all -2.55  gpu_all -2.21  cpu_plants +0.17  gpu_plants +0.07
+  rep 3: cpu_all +0.25  gpu_all +0.50  cpu_plants -0.53  gpu_plants +0.70
+  median over reps [min..max]: cpu_all +0.25 [-2.55..1.80]  gpu_all +0.50 [-2.21..2.61]  cpu_plants -0.53 [-0.53..0.17]  gpu_plants +0.70 [0.07..1.44]
+
+paired delta per rep, full minus off (mean of the rep's runs; ms; positive = slower):
+  rep 1: cpu_all +1.33  gpu_all +1.47  cpu_plants +0.57  gpu_plants +1.46
+  rep 2: cpu_all -1.75  gpu_all -0.68  cpu_plants +0.35  gpu_plants +1.30
+  rep 3: cpu_all +1.25  gpu_all +1.34  cpu_plants +0.00  gpu_plants +1.70
+  median over reps [min..max]: cpu_all +1.25 [-1.75..1.33]  gpu_all +1.34 [-0.68..1.47]  cpu_plants +0.35 [0.00..0.57]  gpu_plants +1.46 [1.30..1.70]
+
+off-vs-off spread (the two off runs of a rep, cpu_all / gpu_all, ms): r1 1.55/0.96  r2 2.45/2.66  r3 2.40/1.48

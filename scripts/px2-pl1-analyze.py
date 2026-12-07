@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Analyze px2-pl1.mjs output: ?pl1=all on vs off, ABBA fresh pages, with in-page all / noplants alternation.
+"""Analyze px2-pl1.mjs output: flag states vs off, fresh pages in palindrome order (ABBA: off,on,on,off or off,def,full,full,def,off), with in-page all / noplants alternation.
+Conditions: off (no flag), on or def (?pl1=all), full (?pl1=all&pl1d=1). Baseline for every delta is the mean of the off runs of the SAME rep.
 Usage: python scripts/px2-pl1-analyze.py research/chatgpt/data/PX2-pl1 [--json out.json]"""
 import glob, gzip, json, statistics as st, sys
 
@@ -8,13 +9,25 @@ runs = []
 for f in sorted(glob.glob(d + '/run-*.json.gz')):
     r = json.load(gzip.open(f))
     L = r['L']
-    out = {'file': f.split('/')[-1].split('\\')[-1], 'flag': r['flag'], 'rep': r['rep'], 'pos': r['pos'], 'inv': r['inv'], 'canvas': r['canvas']}
+    out = {'file': f.replace('\\', '/').split('/')[-1], 'flag': r['flag'], 'rep': r['rep'], 'pos': r['pos'], 'inv': r['inv'], 'canvas': r['canvas']}
     for ci, name in enumerate(r['conds']):
         idx = [i for i, c in enumerate(L['cond']) if c == ci]
         cpu = [L['cpu'][i] for i in idx]
         gpu = [L['gpu'][i] for i in idx if i < len(L['gpu']) and L['gpu'][i] is not None]
         out[name] = {'cpu': st.median(cpu), 'gpu': st.median(gpu) if gpu else None, 'calls': st.median([L['calls'][i] for i in idx]), 'tris': st.median([L['tris'][i] for i in idx]), 'n': len(idx), 'ngpu': len(gpu)}
     runs.append(out)
+
+flags = [f for f in ('off', 'on', 'def', 'full') if any(r['flag'] == f for r in runs)]
+M = {
+    'cpu_all': lambda r: r['all']['cpu'],
+    'gpu_all': lambda r: r['all']['gpu'],
+    'cpu_plants': lambda r: r['all']['cpu'] - r['noplants']['cpu'],
+    'gpu_plants': lambda r: None if r['all']['gpu'] is None or r['noplants']['gpu'] is None else r['all']['gpu'] - r['noplants']['gpu'],
+    'tris_all': lambda r: r['all']['tris'],
+    'plant_verts': lambda r: r['inv']['verts'],
+    'plant_tris': lambda r: r['inv']['tris'],
+    'calls_all': lambda r: r['all']['calls'],
+}
 
 
 def med(xs):
@@ -27,40 +40,42 @@ def rng(xs):
     return '[%.2f..%.2f]' % (min(xs), max(xs)) if xs else ''
 
 
-print('per run (median over the run\'s frames): flag rep pos | all cpu gpu | noplants cpu gpu | plants cpu gpu | tris all | plant meshes / verts / tris')
+def mean(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+print("per run (median over the run's frames): flag rep pos | all cpu gpu | noplants cpu gpu | plant cpu gpu | tris all | plant meshes / verts / tris")
 for r in runs:
     a, n = r['all'], r['noplants']
-    pg = None if a['gpu'] is None or n['gpu'] is None else a['gpu'] - n['gpu']
-    print('  %-3s r%d p%d | %6.2f %6.2f | %6.2f %6.2f | %5.2f %s | %8.0f | %d / %d / %d' % (r['flag'], r['rep'], r['pos'], a['cpu'], a['gpu'] or float('nan'), n['cpu'], n['gpu'] or float('nan'), a['cpu'] - n['cpu'], '%5.2f' % pg if pg is not None else '  n/a', a['tris'], r['inv']['meshes'], r['inv']['verts'], r['inv']['tris']))
-res = {'runs': runs}
+    pg = M['gpu_plants'](r)
+    print('  %-4s r%d p%d | %6.2f %6.2f | %6.2f %6.2f | %5.2f %s | %8.0f | %d / %d / %d' % (r['flag'], r['rep'], r['pos'], a['cpu'], a['gpu'] or float('nan'), n['cpu'], n['gpu'] or float('nan'), a['cpu'] - n['cpu'], '%5.2f' % pg if pg is not None else '  n/a', a['tris'], r['inv']['meshes'], r['inv']['verts'], r['inv']['tris']))
+res = {'runs': runs, 'flags': flags}
 print()
 print('flag summary (median across runs [min..max]):')
-for flag in ('off', 'on'):
+for flag in flags:
     rs = [r for r in runs if r['flag'] == flag]
-    row = {}
-    for key, fn in (('cpu_all', lambda r: r['all']['cpu']), ('gpu_all', lambda r: r['all']['gpu']), ('cpu_plants', lambda r: r['all']['cpu'] - r['noplants']['cpu']), ('gpu_plants', lambda r: None if r['all']['gpu'] is None or r['noplants']['gpu'] is None else r['all']['gpu'] - r['noplants']['gpu']), ('tris_all', lambda r: r['all']['tris']), ('plant_verts', lambda r: r['inv']['verts']), ('plant_tris', lambda r: r['inv']['tris']), ('calls_all', lambda r: r['all']['calls'])):
-        xs = [fn(r) for r in rs]
-        row[key] = {'median': med(xs), 'values': xs}
+    row = {k: {'median': med([fn(r) for r in rs]), 'values': [fn(r) for r in rs]} for k, fn in M.items()}
     res[flag] = row
-    print('  %-3s n=%d  cpu all %.2f %s  gpu all %.2f %s  plant cpu %.2f %s  plant gpu %.2f %s  tris %.0f  plant verts %.0f tris %.0f calls %.0f' % (flag, len(rs), row['cpu_all']['median'], rng(row['cpu_all']['values']), row['gpu_all']['median'] or float('nan'), rng(row['gpu_all']['values']), row['cpu_plants']['median'], rng(row['cpu_plants']['values']), row['gpu_plants']['median'] or float('nan'), rng(row['gpu_plants']['values']), row['tris_all']['median'], row['plant_verts']['median'], row['plant_tris']['median'], row['calls_all']['median']))
+    print('  %-4s n=%d  cpu all %.2f %s  gpu all %.2f %s  plant cpu %.2f %s  plant gpu %.2f %s  tris %.0f  plant verts %.0f tris %.0f calls %.0f' % (flag, len(rs), row['cpu_all']['median'], rng(row['cpu_all']['values']), row['gpu_all']['median'] or float('nan'), rng(row['gpu_all']['values']), row['cpu_plants']['median'], rng(row['cpu_plants']['values']), row['gpu_plants']['median'] or float('nan'), rng(row['gpu_plants']['values']), row['tris_all']['median'], row['plant_verts']['median'], row['plant_tris']['median'], row['calls_all']['median']))
 print()
-print('ABBA paired delta per rep (on mean minus off mean, ms; positive = on is slower):')
-deltas = {'cpu_all': [], 'gpu_all': [], 'cpu_plants': [], 'gpu_plants': []}
-for rep in sorted({r['rep'] for r in runs}):
-    off = [r for r in runs if r['rep'] == rep and r['flag'] == 'off']
-    on = [r for r in runs if r['rep'] == rep and r['flag'] == 'on']
-    if not off or not on:
-        continue
-    def m(rs, fn):
-        xs = [fn(r) for r in rs]
-        xs = [x for x in xs if x is not None]
-        return sum(xs) / len(xs) if xs else None
-    for key, fn in (('cpu_all', lambda r: r['all']['cpu']), ('gpu_all', lambda r: r['all']['gpu']), ('cpu_plants', lambda r: r['all']['cpu'] - r['noplants']['cpu']), ('gpu_plants', lambda r: None if r['all']['gpu'] is None or r['noplants']['gpu'] is None else r['all']['gpu'] - r['noplants']['gpu'])):
-        a, b = m(on, fn), m(off, fn)
-        deltas[key].append(None if a is None or b is None else a - b)
-    print('  rep %d: ' % rep + '  '.join('%s %+.2f' % (k, deltas[k][-1]) if deltas[k][-1] is not None else '%s n/a' % k for k in deltas))
-print('median over reps [min..max]: ' + '  '.join('%s %+.2f %s' % (k, med(v) if med(v) is not None else float('nan'), rng(v)) for k, v in deltas.items()))
-print('off-vs-off spread (the two off runs of a rep, cpu_all / gpu_all, ms): ' + '  '.join('r%d %.2f/%.2f' % (rep, abs(offs[0]['all']['cpu'] - offs[1]['all']['cpu']), abs((offs[0]['all']['gpu'] or 0) - (offs[1]['all']['gpu'] or 0))) for rep in sorted({r['rep'] for r in runs}) for offs in [[r for r in runs if r['rep'] == rep and r['flag'] == 'off']] if len(offs) == 2))
-res['deltas'] = deltas
+res['deltas'] = {}
+reps = sorted({r['rep'] for r in runs})
+for flag in [f for f in flags if f != 'off']:
+    deltas = {k: [] for k in ('cpu_all', 'gpu_all', 'cpu_plants', 'gpu_plants')}
+    print('paired delta per rep, %s minus off (mean of the rep\'s runs; ms; positive = slower):' % flag)
+    for rep in reps:
+        off = [r for r in runs if r['rep'] == rep and r['flag'] == 'off']
+        on = [r for r in runs if r['rep'] == rep and r['flag'] == flag]
+        if not off or not on:
+            continue
+        for k in deltas:
+            a, b = mean([M[k](r) for r in on]), mean([M[k](r) for r in off])
+            deltas[k].append(None if a is None or b is None else a - b)
+        print('  rep %d: ' % rep + '  '.join('%s %+.2f' % (k, deltas[k][-1]) if deltas[k][-1] is not None else '%s n/a' % k for k in deltas))
+    print('  median over reps [min..max]: ' + '  '.join('%s %+.2f %s' % (k, med(v) if med(v) is not None else float('nan'), rng(v)) for k, v in deltas.items()))
+    res['deltas'][flag] = deltas
+    print()
+print('off-vs-off spread (the two off runs of a rep, cpu_all / gpu_all, ms): ' + '  '.join('r%d %.2f/%.2f' % (rep, abs(offs[0]['all']['cpu'] - offs[1]['all']['cpu']), abs((offs[0]['all']['gpu'] or 0) - (offs[1]['all']['gpu'] or 0))) for rep in reps for offs in [[r for r in runs if r['rep'] == rep and r['flag'] == 'off']] if len(offs) == 2))
 if '--json' in sys.argv:
     json.dump(res, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
