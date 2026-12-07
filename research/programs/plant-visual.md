@@ -163,3 +163,32 @@ Difference is modest (smoother, rounder outlines); the rest is texture territory
   (in-tank, fixed zoom, seed 7, original left). The bunch stays tight (a species-row `spread` change had no visible effect, so I dropped it; spreading a clump is an item setting).
   No new photos: the textures come from the existing sheets. Stem count roughly +50 percent in vertices for those plants when the flag is on (not benchmarked).
 Not done: anything beyond this; the remaining open items are texture sheets (Nathan's list) and a lotus pad / floating-leaf check in a lit tank at default growth.
+
+### PL2 cost trim (2026-12-07, after PX2's measurement of ?pl1=all: plant vertices +46.6 %, whole-frame GPU +4.0 ms)
+New knob `?pl1d=0..1` (`plant3d.pl1Detail`, default 0.4; `withPL1(type, row, on, detail)`). The fix's LOOK (leaf length, width, tilt, ruffle, ridges, discs) always applies in full;
+the counts it raises (stems n, crowns, nodes, whorl, finer mesh seg) are interpolated between the species row (detail 0) and the fix (1). A mesh the fix makes coarser than the species'
+(hornwort needles 5x3 -> 4x3) is a pure saving, applied at every detail. Detail is read at build time (scene rebuild), so there is no per-frame pop; there is no projected-size or
+plant-count gate yet (see below). Also trimmed the fix tables themselves (hornwort keeps the species' nodes 34 and whorl 9 (first look: nodes 36, whorl 10, n 7-10) with needle mesh 4x3; anacharis whorl 4 and mesh as before, n 7-10; stem n 6-9 and ludwigia 6-8;
+lotus mesh 7x24 / pads 6x24; lettuce 13x15 with 3 ridges; redroot 5x8).
+Counts, mean of seeds 7-9 at each plant's catalogue size, full-growth geometry (what PX2 meters), flag off -> flag on (`research/chatgpt/data/PL2-pl1-trim/`):
+
+| plant | first ?pl1 look | trimmed, detail 1 | trimmed, detail 0.4 (default) |
+|---|---|---|---|
+| hornwort | 324k -> 557k verts (1.72x) | 1.17x | 1.08x |
+| anacharis | 145k -> 324k (2.24x) | 1.39x | 1.17x |
+| stem / stemred | 103k -> 169k (1.65x) | 1.44x | 1.06x |
+| ludwigia | 114k -> 229k (2.01x) | 1.53x | 1.17x |
+| lotus | 5.7k -> 18.4k (3.25x) | 2.55x | 1.62x |
+| lettuce | 23k -> 63k (2.74x) | 2.05x | 1.38x |
+| salvinia | 57k -> 161k (2.83x) | 2.19x | 1.42x |
+| redroot | 109k -> 220k (2.03x) | 1.64x | 1.30x |
+| sagittaria / hairgrass / frogbit | 1.03x / 1.00x / 1.00x | same | same |
+| **12 plants together** | **1.14M -> 2.07M (1.81x)** verts, 1.90x tris | 1.38x verts, 1.42x tris | **1.13x verts, 1.14x tris** |
+
+Ranking of where the extra vertices were (first look): hornwort +233k, anacharis +180k, ludwigia +115k, redroot +112k, salvinia +104k, stem and stemred +66k each, lettuce +40k, lotus +13k.
+Hornwort, anacharis and the stem plants are the cost; lotus, lettuce, salvinia and redroot are large ratios of small numbers. Matched strips, original | first ?pl1 | trimmed (default detail) in
+`research/screens/PL2/trim-tank-original-first-trimmed.png` (hornwort, anacharis, ludwigia, lotus), `trim-hornwort-original-first-trimmed.png` (hornwort re-rendered with the final table) and
+`trim-floaters-original-first-trimmed.png` (lettuce, salvinia, redroot). Result: lotus, ludwigia and the floaters show no visible loss; anacharis and hornwort keep most of the extra fullness but are
+less bushy than the first look (`?pl1d=1` gives the fuller look).
+**Gate (3), not built:** the knob is the mechanism; a gate would set `plant3d.pl1Detail` from the scene (plant count or distance bands) before building. That needs the scene builder (`render/items.ts`,
+not mine), and a distance ramp needs LOD rebuilds. Proposal: set it from the number of plant items (full below 8 plants, ramping to 0 at 30), read once per scene build.

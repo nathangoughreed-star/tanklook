@@ -1,0 +1,29 @@
+// TEMPORARY (lane PL2): vertex / triangle counts per plant, flag off vs on. Not committed.
+import { it } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { plant3d, plantGeometry } from '../src/render/plant3d';
+import { LIBRARY } from '../src/scene/items';
+import type { PlantType } from '../src/art/plants';
+
+const IDS = (process.env.PL2_IDS ?? 'hornwort,anacharis,stem,stemred,ludwigia,lotus,lettuce,sagittaria,hairgrass,salvinia,redroot,frogbit').split(',');
+it('counts', () => {
+  const out: string[] = [];
+  let tv0 = 0, tv1 = 0, tt0 = 0, tt1 = 0;
+  for (const id of IDS) {
+    const size = LIBRARY[id].size, row: number[] = [];
+    for (const mode of ['', 'all']) {
+      plant3d.pl1Detail = +(process.env.PL2_D ?? '1');
+      plant3d.pl1 = mode;
+      let v = 0, t = 0;
+      for (const seed of [7, 8, 9]) {
+        const g = plantGeometry(id as PlantType, seed, size, ['salvinia', 'redroot', 'frogbit', 'lettuce'].includes(id) ? { spread: 300 } : {});
+        v += g.attributes.position.count; t += (g.index?.count ?? 0) / 3;
+      }
+      row.push(Math.round(v / 3), Math.round(t / 3));
+    }
+    tv0 += row[0]; tv1 += row[2]; tt0 += row[1]; tt1 += row[3];
+    out.push(`${id.padEnd(11)} verts ${row[0]} -> ${row[2]} (${(row[2] / row[0]).toFixed(2)}x)   tris ${row[1]} -> ${row[3]} (${(row[3] / row[1]).toFixed(2)}x)`);
+  }
+  out.push(`TOTAL verts ${tv0} -> ${tv1} (${(tv1 / tv0).toFixed(2)}x) tris ${tt0} -> ${tt1} (${(tt1 / tt0).toFixed(2)}x)`);
+  writeFileSync(process.env.PL2_OUT ?? 'C:/Users/nreed/AppData/Local/Temp/claude/s/727819871083/scratchpad/pl2/counts.txt', out.join('\n') + '\n');
+}, 300000);
