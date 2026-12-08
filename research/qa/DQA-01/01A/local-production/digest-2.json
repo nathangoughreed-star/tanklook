@@ -1,0 +1,154 @@
+{
+ "designSha": "6666bab5c1b2",
+ "dimsMm": {
+  "D": 294.79999999999995,
+  "H": 299.79999999999995,
+  "L": 752
+ },
+ "equipment": {
+  "gear": {
+   "filter": {
+    "locked": [],
+    "owned": [],
+    "use": "tetra-whisper-iq-20"
+   },
+   "heater": {
+    "locked": [],
+    "owned": [],
+    "use": "aquaneat-100"
+   }
+  },
+  "light": {
+   "count": 2,
+   "type": "flat"
+  },
+  "tech": {
+   "filters": [
+    {
+     "kind": "hob",
+     "product": "tetra-whisper-iq-20"
+    }
+   ],
+   "heaters": [
+    {
+     "product": "aquaneat-100"
+    }
+   ],
+   "preset": "custom",
+   "rows": {
+    "filter": "hob",
+    "heater": "one"
+   }
+  }
+ },
+ "fishBySpecies": {
+  "neon": 8
+ },
+ "fishPositions": [
+  [
+   "fqjrq7uqxf35",
+   "neon",
+   614.3,
+   142.4,
+   94.2
+  ],
+  [
+   "fqjrq7u54m36",
+   "neon",
+   651.5,
+   159.8,
+   156.7
+  ],
+  [
+   "fqjrq7eym537",
+   "neon",
+   587.8,
+   107.7,
+   78.8
+  ],
+  [
+   "fqjrq74cby38",
+   "neon",
+   594.3,
+   133.2,
+   137.2
+  ],
+  [
+   "fqjrq7tuln39",
+   "neon",
+   572.5,
+   103.8,
+   95
+  ],
+  [
+   "fqjrq7q7cf3a",
+   "neon",
+   531.5,
+   130.2,
+   93.4
+  ],
+  [
+   "fqjrq7nv133b",
+   "neon",
+   606.5,
+   177.2,
+   137.9
+  ],
+  [
+   "fqjrq70nff3c",
+   "neon",
+   498.2,
+   121.3,
+   123.1
+  ]
+ ],
+ "itemPositions": [
+  {
+   "depth": 172,
+   "lift": 0,
+   "size": 110,
+   "uid": "iqk0u8fnj83h",
+   "variant": "crypt",
+   "x": 362.5,
+   "yaw": 0
+  },
+  {
+   "depth": 230.6,
+   "lift": 0,
+   "size": 110,
+   "uid": "iqk5szvug73i",
+   "variant": "river",
+   "x": 629.8,
+   "yaw": 14
+  }
+ ],
+ "itemsByKind": {
+  "plant:crypt": 1,
+  "stone:river": 1
+ },
+ "locks": {
+  "objects": [
+   {
+    "props": [
+     "look",
+     "size",
+     "pose",
+     "other"
+    ],
+    "target": "iqk5szvug73i"
+   },
+   {
+    "target": "tank"
+   }
+  ],
+  "roster": []
+ },
+ "nFish": 8,
+ "nItems": 2,
+ "name": "QA-DQA01A",
+ "prices": {
+  "filter": 30
+ },
+ "tankKey": "Marineland|Standard Rectangular 20 long|30x12x12|",
+ "tankModel": "g20l"
+}

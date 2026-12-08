@@ -1,0 +1,235 @@
+{
+ "id": "02H",
+ "batch": "DQA-02",
+ "mode": "local-production",
+ "url": "http://127.0.0.1:5731/",
+ "sha": "bfa3cfcb8e78421693ae23e30c289fbf1ae10c26",
+ "results": [
+  {
+   "step": "A-desktop: start sheet doors",
+   "verdict": "INFO",
+   "note": "Start a tank / Blank tank / Pick fresh or salt water, then build it your way / Example tanks / Finished tanks to look at or start from / Bundles and sales / Kits and discounts / From an animal I want / Name a fish or critter and get a tank that suits it / Just look around"
+  },
+  {
+   "step": "A-desktop: open \"From an animal I want\"",
+   "verdict": "INFO",
+   "note": "1875 ms; clicks so far 1"
+  },
+  {
+   "step": "A-desktop: pick a betta",
+   "verdict": "INFO",
+   "note": "3644 ms; clicks so far 3"
+  },
+  {
+   "step": "A-desktop: door plan text",
+   "verdict": "INFO",
+   "note": " / Bottom & cleanup crew / 17 / Inverts / 9 / Aquatic amphibians / 2 / WHERE FROM / Anywhere / 108 / Asia / 39 / Africa / 18 / South America / 37 / North America / 8 / Central America / 6 / Australia / Oceania / 4 / Europe / 1 / Betta is already in your list (above). / See all 142 species with sizes, levels and where they are from. / 5 gal / Smallest real tank that holds the list. / Cancel / Plan a tank for these (1)"
+  },
+  {
+   "step": "A-desktop: plan a tank",
+   "verdict": "INFO",
+   "note": "3468 ms; clicks so far 4"
+  },
+  {
+   "step": "A-desktop: time from load to the first planned tank",
+   "verdict": "INFO",
+   "note": "14754 ms, 4 clicks (includes the harness's own settle waits of about 8 s)"
+  },
+  {
+   "step": "A-desktop: header after planning",
+   "verdict": "INFO",
+   "note": "TankLook / · / My animal tank / Habitat / Problem / $118 / · $7/mo · 35 min/wk / 80 °F / fits / Notes / 3 / View ▾ / Save"
+  },
+  {
+   "step": "A-desktop: Habitat check text (verbatim)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Problem / Tank 15.7 × 7.7 in, 5.1 gal of water / Room used / 34% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 1 Betta / Room for 1 more Betta before 75 % (Full), 1 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 1 Betta: at least 12\" x 7.7\"; Recommended 11.8\" x 11.8\" / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Problem / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Filter not chosen: a filter sized for this tank is strongly recommended / Behavior / Compatible / Spatial fullness / Compatible / 34% · l"
+  },
+  {
+   "step": "A-desktop: Habitat check",
+   "verdict": "INFO",
+   "note": "2737 ms; clicks so far 5"
+  },
+  {
+   "step": "A-desktop: Equipment panel head",
+   "verdict": "INFO",
+   "note": "TankLook / · / My animal tank / Habitat / Problem / $118 / · $7/mo · 35 min/wk / 80 °F / fits / Notes / 3 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Tank / Plumbing"
+  },
+  {
+   "step": "A-desktop: Equipment: what is still required",
+   "verdict": "INFO",
+   "note": "2256 ms; clicks so far 6"
+  },
+  {
+   "step": "A-desktop: checklist text",
+   "verdict": "INFO",
+   "note": "Habitat / Problem / $118 / · $7/mo · 35 min/wk / 80 °F / fits / Notes / 3"
+  },
+  {
+   "step": "A-desktop: setup checklist",
+   "verdict": "INFO",
+   "note": "1 ms; clicks so far 6"
+  },
+  {
+   "step": "A-desktop: cost panel text",
+   "verdict": "INFO",
+   "note": "Cost and time / TO SET UP / $118 / UPKEEP / $7/mo / TIME / 35 min/wk / RELATIVE DIFFICULTY / 2.5 / 10 · Incomplete: filter not chosen / Difficulty uses your Experience constraint (off means an average keeper). Edit in Constraints / Budget and monthly limit live in Constraints. Time is a best guess to the nearest 5 min, never a limit. / Your own prices / 2 gear sales fit this tank, such as 50W AquaReady Preset Aquarium Heater (OPEN BOX) (40% off): see On sale now in Equipment. / Not chosen yet: a filter. The price above leaves it out. / Incomplete: 2 basics not chosen (substrate, lid). The price above leaves them out: / Substrate: not chosen yet / about $5 / Lid: not chosen yet / about $17 / "
+  },
+  {
+   "step": "A-desktop: cost / shopping guidance",
+   "verdict": "INFO",
+   "note": "2878 ms; clicks so far 8"
+  },
+  {
+   "step": "A-desktop: Print panel text",
+   "verdict": "INFO",
+   "note": "Print / one page builder, three presets / WHAT TO PRINT / Shopping list / what to buy, what you have / Setup sheet / bags, rock, layout, amounts / Full report / picture, checks, costs, notes / PARTS / 7 of 9 / Tank and stand / Equipment / Substrate and rock / Plants / Animals / Already owned / listed apart, $0 / Prices and totals / Where to buy / sales that fit / Picture of the tank / A preset only picks which parts are ticked; change any tick and the page follows. / Print / .txt / .csv"
+  },
+  {
+   "step": "A-desktop: Print / shopping list",
+   "verdict": "INFO",
+   "note": "1954 ms; clicks so far 9"
+  },
+  {
+   "step": "A-desktop: console",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "A-desktop: total real clicks",
+   "verdict": "INFO",
+   "note": "9"
+  },
+  {
+   "step": "A-390x844: start sheet doors",
+   "verdict": "INFO",
+   "note": "Start a tank / Blank tank / Pick fresh or salt water, then build it your way / Example tanks / Finished tanks to look at or start from / Bundles and sales / Kits and discounts / From an animal I want / Name a fish or critter and get a tank that suits it / Just look around"
+  },
+  {
+   "step": "A-390x844: open \"From an animal I want\"",
+   "verdict": "INFO",
+   "note": "1871 ms; clicks so far 1"
+  },
+  {
+   "step": "A-390x844: pick a betta",
+   "verdict": "INFO",
+   "note": "3691 ms; clicks so far 3"
+  },
+  {
+   "step": "A-390x844: door plan text",
+   "verdict": "INFO",
+   "note": " / Bottom & cleanup crew / 17 / Inverts / 9 / Aquatic amphibians / 2 / WHERE FROM / Anywhere / 108 / Asia / 39 / Africa / 18 / South America / 37 / North America / 8 / Central America / 6 / Australia / Oceania / 4 / Europe / 1 / Betta is already in your list (above). / See all 142 species with sizes, levels and where they are from. / 5 gal / Smallest real tank that holds the list. / Cancel / Plan a tank for these (1)"
+  },
+  {
+   "step": "A-390x844: plan a tank",
+   "verdict": "INFO",
+   "note": "3433 ms; clicks so far 4"
+  },
+  {
+   "step": "A-390x844: time from load to the first planned tank",
+   "verdict": "INFO",
+   "note": "13519 ms, 4 clicks (includes the harness's own settle waits of about 8 s)"
+  },
+  {
+   "step": "A-390x844: header after planning",
+   "verdict": "INFO",
+   "note": "My animal tank"
+  },
+  {
+   "step": "A-390x844: layout probe (layout check only)",
+   "verdict": "INFO",
+   "note": "{\"vw\":390,\"vh\":844,\"horizontalScroll\":false,\"clippedControls\":[],\"buttonsUnder24px\":0}"
+  },
+  {
+   "step": "A-390x844: layout probe on the Equipment panel",
+   "verdict": "INFO",
+   "note": "{\"vw\":390,\"vh\":844,\"horizontalScroll\":false,\"clippedControls\":[],\"buttonsUnder24px\":0}"
+  },
+  {
+   "step": "A-390x844: console",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "A-390x844: total real clicks",
+   "verdict": "INFO",
+   "note": "4"
+  },
+  {
+   "step": "A-768x1024: start sheet doors",
+   "verdict": "INFO",
+   "note": "Start a tank / Blank tank / Pick fresh or salt water, then build it your way / Example tanks / Finished tanks to look at or start from / Bundles and sales / Kits and discounts / From an animal I want / Name a fish or critter and get a tank that suits it / Just look around"
+  },
+  {
+   "step": "A-768x1024: open \"From an animal I want\"",
+   "verdict": "INFO",
+   "note": "1883 ms; clicks so far 1"
+  },
+  {
+   "step": "A-768x1024: pick a betta",
+   "verdict": "INFO",
+   "note": "3603 ms; clicks so far 3"
+  },
+  {
+   "step": "A-768x1024: door plan text",
+   "verdict": "INFO",
+   "note": " / Bottom & cleanup crew / 17 / Inverts / 9 / Aquatic amphibians / 2 / WHERE FROM / Anywhere / 108 / Asia / 39 / Africa / 18 / South America / 37 / North America / 8 / Central America / 6 / Australia / Oceania / 4 / Europe / 1 / Betta is already in your list (above). / See all 142 species with sizes, levels and where they are from. / 5 gal / Smallest real tank that holds the list. / Cancel / Plan a tank for these (1)"
+  },
+  {
+   "step": "A-768x1024: plan a tank",
+   "verdict": "INFO",
+   "note": "3461 ms; clicks so far 4"
+  },
+  {
+   "step": "A-768x1024: time from load to the first planned tank",
+   "verdict": "INFO",
+   "note": "13413 ms, 4 clicks (includes the harness's own settle waits of about 8 s)"
+  },
+  {
+   "step": "A-768x1024: header after planning",
+   "verdict": "INFO",
+   "note": "TankLook / · / My animal tank / Problem / $118 / 80 °F / fits / 3"
+  },
+  {
+   "step": "A-768x1024: layout probe (layout check only)",
+   "verdict": "INFO",
+   "note": "{\"vw\":768,\"vh\":1024,\"horizontalScroll\":false,\"clippedControls\":[],\"buttonsUnder24px\":0}"
+  },
+  {
+   "step": "A-768x1024: layout probe on the Equipment panel",
+   "verdict": "INFO",
+   "note": "{\"vw\":768,\"vh\":1024,\"horizontalScroll\":false,\"clippedControls\":[],\"buttonsUnder24px\":0}"
+  },
+  {
+   "step": "A-768x1024: console",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "A-768x1024: total real clicks",
+   "verdict": "INFO",
+   "note": "5"
+  },
+  {
+   "step": "B: manual Sandbox build (20-long, filter, heater, 8 neon, 1 plant)",
+   "verdict": "INFO",
+   "note": "39524 ms incl. harness waits; 20 real clicks"
+  },
+  {
+   "step": "B: Habitat check text (verbatim)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Compatible / Tank 29.6 × 11.6 in, 17.6 gal of water / Room used / 41% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 8 Neon tetras / Room for about 9 more Neon tetras before 75 % (Full), about 17 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 8 Neon tetras: at least 19.8\" x 10.1\" (est. from gallons); Recommended 23.6\" x 11.8\" / Filtration / 4% / Live plants (1) add about 3% to the filter's capacity here: our judgment, a documented guess, up to 25% / Who fills it? / BY TOPIC / Tan"
+  },
+  {
+   "step": "B: console",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "subjective impressions (kept separate from defects)",
+   "verdict": "INFO",
+   "note": "none recorded by an automated pass; this run makes no usability judgments, only counts, times, texts, screenshots and the layout probe"
+  }
+ ],
+ "secs": 107
+}

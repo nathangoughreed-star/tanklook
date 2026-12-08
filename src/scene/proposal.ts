@@ -5,7 +5,7 @@
 //                              (1) or a locked uid / property / roster floor (2, 3); otherwise ONE undo step. It never adds a lock (4).
 //   deltaBetween(before, after) a whole generated tank in, the delta out: how a generator's result becomes a Proposal (DX2)
 import { diffTouches, outOfScope, type Tab, type Touches } from './scope';
-import { dropHeld, lockViolations, type Violation } from './locks';
+import { dropHeld, lockViolations, locksOf, type Violation } from './locks';
 import { ensureUids } from './uid';
 import type { Fish, Item, TankSetup } from './types';
 import type { Store } from './store';
@@ -54,7 +54,9 @@ export interface Check { ok: boolean; after: TankSetup; touches: Touches; /** ta
 /** Would applying `p` to `tank` stay inside its scope and keep every lock? Pure. A delta that edits `locks` is itself refused: a proposal never adds (or drops) a lock. */
 export function checkProposal(tank: TankSetup, p: Proposal, lockBase?: TankSetup): Check {
   const base = ensureUids(structuredClone(tank)), after = previewProposal(base, p), touches = diffTouches(base, after);
-  const violations = lockViolations(lockBase ? ensureUids(structuredClone(lockBase)) : base, after, base.locks);   // PS1: the locks are checked against the design with Discovery-held values laid over it
+  // PS1: the locks are checked against the design with Discovery-held values laid over it. QA-002: the locks are the UNION of the scene's persistent locks and the equipment model's locked gear (`locksOf`),
+  // always: handing lockViolations an explicit scene-lock object skips its own model merge, so any unrelated scene lock used to let a kept light / filter / heater change.
+  const violations = lockViolations(lockBase ? ensureUids(structuredClone(lockBase)) : base, after, locksOf(base));
   if (!same(base.locks, after.locks)) violations.push({ kind: 'locks', target: 'locks', detail: 'A proposal cannot change locks.' });
   const outside = outOfScope(touches, p.scope);
   return { ok: !outside.length && !violations.length, after, touches, outside, violations };

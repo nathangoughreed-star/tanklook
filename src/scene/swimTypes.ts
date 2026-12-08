@@ -158,5 +158,6 @@ export interface PulseCtl {
   pose(i: number, P: SwimPose): void;
 }
 /** `shoal` (R322 B-35, school patch, scene/shoalPatch.ts) and `beatSpeed` (R322 B-34, Bainbridge tail beat, scene/beatSpeed.ts): flags, absent / false = the old behavior. */
-export interface SwimOpts { pulse?: PulseCtl; shoal?: boolean; beatSpeed?: boolean }
+/** `beatPolicy` (LO2, scene/beatPolicy.ts): active-gait tail-beat policy, absent = the old behavior. */
+export interface SwimOpts { pulse?: PulseCtl; shoal?: boolean; beatSpeed?: boolean; beatPolicy?: { b: number; aPP: number | null } }
 export type MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, seed: number, opts?: SwimOpts) => SwimSim;

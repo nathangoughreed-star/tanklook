@@ -1,0 +1,48 @@
+{
+ "substrate": {
+  "show": true,
+  "type": "sb-ada-amazonia",
+  "custom": {
+   "grains": [
+    {
+     "grain": "sand",
+     "color": "#cbb894",
+     "share": 100
+    }
+   ],
+   "mix": 0.5
+  },
+  "fl": 25.4,
+  "fr": 25.4,
+  "bl": 76.19999999999999,
+  "br": 76.19999999999999
+ },
+ "light": {
+  "type": "flat",
+  "count": 2,
+  "rows": 1,
+  "pattern": "grid",
+  "spacing": 0,
+  "cone": 52,
+  "bright": 1,
+  "kelvin": 6500,
+  "room": 0.05,
+  "roomAuto": true,
+  "height": 50
+ },
+ "rows": {
+  "filter": "hob",
+  "heater": "one"
+ },
+ "filters": [
+  {
+   "kind": "hob",
+   "product": "tetra-whisper-iq-20"
+  }
+ ],
+ "heaters": [
+  {
+   "product": "aquaneat-100"
+  }
+ ]
+}

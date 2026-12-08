@@ -16,8 +16,24 @@ export const beatSpeedOn = (): boolean => typeof window !== 'undefined' && ((win
 
 /** R322 B-35: reversible school patch (personal delays + school / shoal state) in the live sim (scene/shoalPatch.ts). DEFAULT ON in the browser (Nathan 2026-12-06, via C35: 'D1 yes'; he checks it from the dogfood list); off-ramp: `?shoal=0` in the URL or `window.__shoal = false`. Off outside a browser (node tests, scripts), where the sim keeps its old behavior unless a test passes opts.shoal. */
 export const shoalOn = (): boolean => { if (typeof window === 'undefined') return false; const w = (window as unknown as { __shoal?: boolean }).__shoal; if (w !== undefined) return w; const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('shoal') : null; return !(q === '0' || q === 'false' || q === 'off'); };
+/** LO2 (R327): `?cbend` (default OFF) draws the startle dart's one-step 60 % yaw turn as a body C-bend that straightens (behavior/tailSim.ts). `window.__cbend = true` does the same. Estimated parameters, see tailSim.ts. */
+export const cbendOn = (): boolean => typeof window !== 'undefined' && ((window as unknown as { __cbend?: boolean }).__cbend === true || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('cbend')));
+
+/** LO2 (R327): `?gaitdart` (default OFF) lets the kuhli's startle dart last the gait's `startle.dartT` (gait.ts, 4 s for a cruiser) instead of the fixed 5 s undSim has always used. `window.__gaitDart = true` does the same. */
+export const gaitDartOn = (): boolean => typeof window !== 'undefined' && ((window as unknown as { __gaitDart?: boolean }).__gaitDart === true || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('gaitdart')));
+
+/** LO2 (R327), RR-LO-1 (gh#8): active-gait tail-beat policy (scene/beatPolicy.ts), a sub-flag of the B-34 experiment. OFF by default. `?beatpolicy` (or `?beatpolicy=active`) turns it on; `&beatb=0.5..1.0` is the frequency exponent, `&beatamp=0.08..0.25` the cruise peak-to-peak tail excursion in body lengths (engineering sensitivity cases, not measured biology). `window.__beatPolicy = { b, aPP }` does the same from the console. */
+export const beatPolicyCfg = (): { b: number; aPP: number | null } | null => {
+  if (typeof window === 'undefined') return null;
+  const w = (window as unknown as { __beatPolicy?: { b?: number; aPP?: number | null } }).__beatPolicy;
+  if (w) return { b: w.b ?? 0.75, aPP: w.aPP ?? null };
+  if (typeof location === 'undefined') return null;
+  const q = new URLSearchParams(location.search), v = q.get('beatpolicy'); if (v === null || v === '0' || v === 'false' || v === 'off') return null;
+  const num = (k: string): number | null => { const x = parseFloat(q.get(k) ?? ''); return Number.isFinite(x) ? x : null; };
+  return { b: Math.min(1.5, Math.max(0.2, num('beatb') ?? 0.75)), aPP: num('beatamp') === null ? null : Math.min(0.4, Math.max(0.03, num('beatamp')!)) };
+};
 /** The flags the live swim sim reads (SwimOpts); undefined when all are off, so the default path is untouched. */
-export const liveSimFlags = (): { beatSpeed?: boolean; shoal?: boolean } | undefined => (beatSpeedOn() || shoalOn() ? { ...(beatSpeedOn() ? { beatSpeed: true } : {}), ...(shoalOn() ? { shoal: true } : {}) } : undefined);
+export const liveSimFlags = (): { beatSpeed?: boolean; shoal?: boolean; beatPolicy?: { b: number; aPP: number | null } } | undefined => { const bp = beatPolicyCfg(); return beatSpeedOn() || shoalOn() || bp ? { ...(beatSpeedOn() ? { beatSpeed: true } : {}), ...(shoalOn() ? { shoal: true } : {}), ...(bp ? { beatPolicy: bp } : {}) } : undefined; };
 
 /** The new behavior system for the pilot species (S2 onward): on with `?bh` or `?scene=bh1`; `__bhSet(false)` (dev console) flips it for an old-vs-new comparison. */
 let override: boolean | null = null;

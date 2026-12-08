@@ -1,0 +1,54 @@
+{
+ "sha": "0cb1f4350953a0db7ae1e7a5a748d6be2899da95",
+ "results": {
+  "model-only (Must-use light, no scene lock)": {
+   "modelLockTargets": [
+    "light"
+   ],
+   "directLockViolations": [
+    "light"
+   ],
+   "checkProposalOk": false,
+   "checkViolations": [
+    "light"
+   ],
+   "applyResult": "locks",
+   "lightAfterApply": "L1 (kept)",
+   "lightBefore": "L1"
+  },
+  "scene-only (Keep tank dimensions, no gear lock)": {
+   "modelLockTargets": [
+    "tank"
+   ],
+   "directLockViolations": [],
+   "checkProposalOk": true,
+   "checkViolations": [],
+   "applyResult": "ACCEPTED",
+   "lightAfterApply": "L2 (CHANGED)",
+   "lightBefore": "L1"
+  },
+  "mixed (Must-use light + Keep tank dimensions)": {
+   "modelLockTargets": [
+    "tank",
+    "light"
+   ],
+   "directLockViolations": [
+    "light"
+   ],
+   "checkProposalOk": true,
+   "checkViolations": [],
+   "applyResult": "ACCEPTED",
+   "lightAfterApply": "L2 (CHANGED)",
+   "lightBefore": "L1"
+  },
+  "control (no locks at all)": {
+   "modelLockTargets": [],
+   "directLockViolations": [],
+   "checkProposalOk": true,
+   "checkViolations": [],
+   "applyResult": "ACCEPTED",
+   "lightAfterApply": "L2 (CHANGED)",
+   "lightBefore": "L1"
+  }
+ }
+}

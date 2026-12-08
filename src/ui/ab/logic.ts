@@ -170,7 +170,7 @@ export function releaseAttr(store: Store, l: AttrLock): void {
 
 /** What the project's locks say about a design (empty = it honours them). The design is read, never changed. */
 export function lockConflicts(tank: TankSetup, design: TankSetup): string[] {
-  return lockViolations(ensureUids(structuredClone(tank)), ensureUids(structuredClone(design)), tank.locks).map(v => v.detail);
+  return lockViolations(ensureUids(structuredClone(tank)), ensureUids(structuredClone(design)), locksOf(tank)).map(v => v.detail);
 }
 /** After a Keep: does the favourite still honour the locks? Names what broke; the caller says so and asks for a new challenger. */
 export const championConflicts = (tank: TankSetup, champion: CandidateRecord | undefined): string[] => champion ? lockConflicts(tank, champion.snapshot) : [];

@@ -43,10 +43,22 @@ export function attachAutosave(store: Store, o: AutosaveOpts): Autosave {
   const first = store.persistText();
   // the design and camera as they are in storage (or as loaded: what a warning dropped stays in the slot until a real edit)
   let lastKey = contentKeyOf(first), lastCam = cameraRecordOf(first);
+  // QA-001 (R335): a recovery copy (OTHER_TAB_KEY) that this tab opened is kept until the design it holds is durably saved (or the person discards it).
+  // `consumed` = the copy's exact text and the content key of the design it became; `spill` = the text THIS tab put under OTHER_TAB_KEY at pagehide.
+  // Both are removed only while the slot still holds those exact bytes, so a newer copy from another tab is never deleted.
+  let consumed: { text: string; key: string | null } | null = null, spill: string | null = null;
   let paused = false, timer: ReturnType<typeof setTimeout> | 0 = 0, ended = false;
   const say = (n: SaveNotice | null, problem?: SaveProblem | null) => setSaveState(problem === undefined ? { notice: n } : { problem, notice: n });
   const act = (label: string, run: () => void, primary = false): NoticeAction => ({ label, run, primary });
   const dlScene = () => { const f = sceneFile(JSON.parse(store.persistText()) as Scene); download(f.filename, f.text); };   // the committed design: a growth preview still open is never in a file
+
+  /** remove OTHER_TAB_KEY only while it still holds exactly `text` (never a newer copy written by another tab) */
+  const dropIf = (text: string | null) => { if (text != null && read(OTHER_TAB_KEY) === text) drop(OTHER_TAB_KEY); };
+  /** the design in the autosave slot is now text with content key `key`: this tab's spill is superseded; a consumed recovery copy is settled only if the recovered design itself is what was saved */
+  const persisted = (key: string | null) => {
+    if (spill != null) { dropIf(spill); spill = null; }
+    if (consumed && key != null && key === consumed.key) { dropIf(consumed.text); consumed = null; }
+  };
 
   /** the autosave is fine now: a problem notice goes; a kept-copy notice (unreadable save, other tab) stays until the person has seen it */
   const clearProblem = () => { const n = saveNotice(); say(n && n.dismissible ? n : null, null); };
@@ -74,17 +86,20 @@ export function attachAutosave(store: Store, o: AutosaveOpts): Autosave {
     if (o.disabled || ended) return;
     const text = store.persistText(), key = contentKeyOf(text), cam = cameraRecordOf(text);
     const contentDirty = key == null || key !== lastKey, camDirty = cam !== lastCam;
-    if (!contentDirty && !camDirty) { if (!paused && store.slotHold == null) saved(); return; }
+    if (!contentDirty && !camDirty) {
+      if (!paused && store.slotHold == null) { if (consumed && slot() === base) persisted(key); saved(); }   // nothing changed since the last write: a recovered design equal to what is stored is safe
+      return;
+    }
     const cur = slot();
     if (cur === undefined) { fail('blocked'); return; }
     if (paused || cur !== base) {   // another tab wrote since this tab read or wrote: never write over it
       if (!paused) enterStale();
-      if (closing && contentDirty) { try { st()?.setItem(OTHER_TAB_KEY, text); } catch { /* full: nothing more to do */ } }
+      if (closing && contentDirty) { try { st()?.setItem(OTHER_TAB_KEY, text); spill = text; } catch { /* full: nothing more to do */ } }
       return;
     }
     if (contentDirty) {
       if (!store.saveLocal(st(), text)) { fail(store.slotHold != null ? 'held' : 'full'); return; }
-      base = text; lastKey = key; lastCam = cam; drop(CAMERA_KEY); saved(); return;
+      base = text; lastKey = key; lastCam = cam; drop(CAMERA_KEY); persisted(key); saved(); return;
     }
     // camera only: the small record, tied to the design in the slot; no design write
     const rec = base == null ? null : cameraRecordOf(text, base);
@@ -94,8 +109,8 @@ export function attachAutosave(store: Store, o: AutosaveOpts): Autosave {
 
   const handle: Autosave = {
     flush,
-    keepMine() { drop(OTHER_TAB_KEY); base = slot() ?? null; paused = false; clearProblem(); flush(); },
-    reloadTheirs() { drop(OTHER_TAB_KEY); (o.reload ?? (() => location.reload()))(); },
+    keepMine() { base = slot() ?? null; paused = false; clearProblem(); flush(); },   // this tab's own kept copy goes only once the write succeeds (persisted); a failed write keeps it
+    reloadTheirs() { dropIf(spill); (o.reload ?? (() => location.reload()))(); },
     dispose() { ended = true; clearTimeout(timer); unsub(); win.removeEventListener('pagehide', onHide); win.removeEventListener('storage', onStorage); },
     get paused() { return paused; },
   };
@@ -111,8 +126,8 @@ export function attachAutosave(store: Store, o: AutosaveOpts): Autosave {
   else {
     const other = read(OTHER_TAB_KEY);
     if (other) say({ id: 'other-tab', dismissible: true, text: 'A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo brings it back).',
-      actions: [act('Open them', () => { try { store.replace(parseScene(other).scene); drop(OTHER_TAB_KEY); say(null); } catch { say({ id: 'other-tab', dismissible: true, text: 'Those changes could not be opened; Download saves them as a file.', actions: [act('Download', () => download('tanklook-other-tab.json', other), true)] }); } }, true),
-        act('Download', () => download('tanklook-other-tab.json', other)), act('Discard', () => { drop(OTHER_TAB_KEY); say(null); })] });
+      actions: [act('Open them', () => { try { store.replace(parseScene(other).scene); /* kept until the recovered design is in the slot (flush -> persisted) */ consumed = { text: other, key: contentKeyOf(store.persistText()) }; say(null); flush(); } catch { say({ id: 'other-tab', dismissible: true, text: 'Those changes could not be opened; Download saves them as a file.', actions: [act('Download', () => download('tanklook-other-tab.json', other), true)] }); } }, true),
+        act('Download', () => download('tanklook-other-tab.json', other)), act('Discard', () => { dropIf(other); if (consumed?.text === other) consumed = null; say(null); })] });
   }
   return handle;
 }

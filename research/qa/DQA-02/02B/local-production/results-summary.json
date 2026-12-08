@@ -1,0 +1,120 @@
+{
+ "id": "02B",
+ "batch": "DQA-02",
+ "mode": "local-production",
+ "url": "http://127.0.0.1:5731/",
+ "sha": "bfa3cfcb8e78421693ae23e30c289fbf1ae10c26",
+ "results": [
+  {
+   "step": "exact school roster Keep",
+   "verdict": "BLOCKED",
+   "note": "no Keep control for a species roster in the production shell (see 01A); the school is present but not roster-locked"
+  },
+  {
+   "step": "fixed recorded seed",
+   "verdict": "BLOCKED",
+   "note": "Discover has no seed control; candidates recorded verbatim"
+  },
+  {
+   "step": "fixture",
+   "verdict": "INFO",
+   "note": "items 2, fish 8, rock isq8pnvd0e3i lock {\"target\":\"isq8pnvd0e3i\",\"props\":[\"look\",\"size\",\"pose\",\"other\"]}, tank locked true"
+  },
+  {
+   "step": "Discover scope line",
+   "verdict": "INFO",
+   "note": "All modes / Looking at Plants only · 2 kept, 1 open"
+  },
+  {
+   "step": "Discover is scoped to Plants only",
+   "verdict": "PASS",
+   "note": "Looking at Plants only · 2 kept, 1 open"
+  },
+  {
+   "step": "5 candidates (rows)",
+   "verdict": "INFO",
+   "note": "[[\"Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant\",\"Removes plants: Cryptocoryne\",\"Changes Equipment and settings that go with it\"],[\"Removes plants: Cryptocoryne\",\"Changes Equipment and settings that go with it\"],[\"Adds plants: 7 Carpet patch, 15 Vallisneria\",\"Removes plants: Cryptocoryne\",\"Changes Equipment and settings that go with it\"],[\"Adds plants: Pink silk plant, Red silk plant, Silk stem plant\",\"Removes plants: Cryptocoryne\",\"Changes Equipment and settings that go with it\"],[\"Adds plants: 5 Anubias, 5 Java fern, 2 Echinodorus 'Ozelot', Cryptocoryne, Red root floaters, 2 Amazon frogbit\",\"Removes plants: Cryptocoryne\",\"Changes Equipment and settings that go with it\"]]"
+  },
+  {
+   "step": "no candidate preview row names animals, tank, hardscape or substrate",
+   "verdict": "PASS",
+   "note": "[\"Changes Equipment and settings that go with it\"]"
+  },
+  {
+   "step": "candidate rows that are not plant rows (shown in a plants-only preview)",
+   "verdict": "INFO",
+   "note": "[\"Changes Equipment and settings that go with it\"]"
+  },
+  {
+   "step": "candidate previews persisted nothing (design identical to before)",
+   "verdict": "PASS",
+   "note": "sha 821a948707f1 -> 821a948707f1"
+  },
+  {
+   "step": "plants before -> after Apply",
+   "verdict": "INFO",
+   "note": "[\"crypt\"] -> [\"anubias\",\"fern\",\"anubias\",\"fern\",\"anubias\",\"fern\",\"anubias\",\"fern\",\"anubias\",\"fern\",\"ozelot\",\"ozelot\",\"crypt\",\"redroot\",\"frogbit\",\"frogbit\"]"
+  },
+  {
+   "step": "Apply changed the plants (comparison meaningful)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "out-of-scope animals unchanged",
+   "verdict": "PASS",
+   "note": "8 -> 8 fish"
+  },
+  {
+   "step": "out-of-scope tank dimensions unchanged and tank still Kept",
+   "verdict": "PASS",
+   "note": "{\"L\":752,\"H\":299.79999999999995,\"D\":294.79999999999995}"
+  },
+  {
+   "step": "out-of-scope hardscape unchanged",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "out-of-scope substrate unchanged",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "tank catalogue identity (product) unchanged by a plants-only accept",
+   "verdict": "FAIL",
+   "note": "{\"model\":\"g20l\",\"key\":\"Marineland|Standard Rectangular 20 lo -> undefined; customTank {\"name\":\"Custom 24 x 12 x 12 in\"}"
+  },
+  {
+   "step": "equipment / light / layout differences after a plants-only accept (not in the QA out-of-scope list; recorded verbatim)",
+   "verdict": "INFO",
+   "note": "/light/type: \"flat\" -> \"led\" ; /light/count: 2 -> 1 ; /light/tech: undefined -> \"led-white\" ; /light/watts: undefined -> 8 ; /tech/rows/chiller: undefined -> \"none\" ; /tech/rows/air: undefined -> \"none\" ; /tech/rows/uv: undefined -> \"none\" ; /tech/rows/conditioner: undefined -> \"yes\" ; /tech/rows/rodi: undefined -> \"none\" ; /tech/rows/ato: undefined -> \"none\" ; /tech/rows/co2: undefined -> \"none\" ; /tech/rows/ferts: undefined -> \"none\" ; /tech/heaters/0/product: \"aquaneat-100\" -> \"tetra-ht-50\" ; /tech/heaters/0/kit: undefined -> true ; /tech/filters/0/product: \"tetra-whisper-iq-20\" -> \"tetra-whisper-pf20\" ; /tech/filters/0/kit: undefined -> true ; /tech/preset: \"custom\" -> undefined ; /layout/id: \"none\" -> \"blackwater\" ; /layout/kind: \"freshwater\" -> undefined ; /layout/comp: undefined -> \"any\" ; /layout/ground: undefined -> true"
+  },
+  {
+   "step": "Tank section after accept (text)",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "Kept rock: same uid, same item values and same lock",
+   "verdict": "PASS",
+   "note": "uid isq8pnvd0e3i; lock {\"target\":\"isq8pnvd0e3i\",\"props\":[\"look\",\"size\",\"pose\",\"other\"]}"
+  },
+  {
+   "step": "one Undo restores the pre-accept design",
+   "verdict": "PASS",
+   "note": "sha 821a948707f1 vs 821a948707f1"
+  },
+  {
+   "step": "Redo restores the accepted design",
+   "verdict": "PASS",
+   "note": "sha d4de2042cf5f vs d4de2042cf5f"
+  },
+  {
+   "step": "console errors/warnings",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 102
+}
