@@ -32,9 +32,11 @@ describe('feeding-bout position jump', () => {
 });
 
 describe('feeding-bout slew limit: before / after in one process', () => {
+  // 100 s per seed (was 300 s): the teleport appears within 100 s on every one of the three seeds on its own (measured: 4 / 6 / 4 steps over 0.4 BL, worst 0.73 / 0.79 / 1.00 BL), and the full 3 x 300 s "after"
+  // run is the test above, so this one only needs the before / after contrast. ~25 s instead of ~96 s (the CI candidate hit the 120 s default); 300 s is only a backstop for a slow runner.
   it('the old teleport (slew off) produces jumps over 0.3 BL; the slew limit removes them', () => {
-    lo1Tune.pkSlew = Infinity; const before = jumps([1, 2, 3], 300, 0.02); lo1Tune.pkSlew = 11; const after = jumps([1, 2, 3], 300, 0.02);
+    lo1Tune.pkSlew = Infinity; const before = jumps([1, 2, 3], 100, 0.02); lo1Tune.pkSlew = 11; const after = jumps([1, 2, 3], 100, 0.02);
     console.log('SLEW', JSON.stringify({ before: { worst: before.worst, over: before.over }, after: { worst: after.worst, over: after.over }, n: after.n }));
     expect(before.over).toBeGreaterThan(0); expect(after.over).toBe(0);
-  });
+  }, 300_000);
 });
