@@ -220,6 +220,12 @@ export class Viewer {
   readonly vps: Viewport[];
   private dirty = true;
   private needsBuild = true;
+  private busyYield = false; private fullMs = 1000;   // how long the last full build + first draw took (assumed slow until one is measured)
+  private busy(on: boolean) { dispatchEvent(new CustomEvent('app:busy', { detail: { id: -1, label: 'Updating the tank', on } })); }   // LI1: drawn by shell/loading.tsx BusyBar
+  /** Would the pending build redo a whole tank scene (not a patch or a live ground swap)? Mirrors build()'s own choice. */
+  private willBuildFull() {
+    return this.vps.some(vp => { const old = this.built[vp.i]; return !!this.setupOf(vp.i) && !(this.live && vp.scene && old?.env) && !(this.incremental && vp.scene && old?.env === this.viewKey(vp.i)); });
+  }
   /** Bumped by every build or patch: the cast-shadow maps redraw when it changes (castPass.ts, lane SH1). */
   private castRev = 0;
   /**
@@ -501,11 +507,17 @@ export class Viewer {
       else if (this.buildHold) { /* waiting for fish art (holdBuild) */ }
       else {
         const builtNow = this.dirty && this.needsBuild;
+        // LI1 (R339): a full rebuild stalls the page 0.65-1.8 s; announce it and give the page one frame to paint the wait line first (CSS-delayed, shell/shell.css)
+        // (only while full builds have been slow: a fast one, as in a terrain drag, must not lose a frame to it)
+        const full = builtNow && this.willBuildFull(), t0b = performance.now();
+        if (full && !this.busyYield && !this.revealNext && !this.reveal && this.fullMs > 150) { this.busyYield = true; this.busy(true); return; }
         if (builtNow) this.buildAndLink();
         if (this.reveal) this.revealTick(performance.now());
         this.causGap(t);
         const caus = this.causticsDue();
         if (this.dirty && !this.reveal?.wait) { this.dirty = false; this.drawGoverned(builtNow); }
+        if (full && !this.reveal) this.fullMs = performance.now() - t0b;
+        if (this.busyYield && builtNow) { this.busyYield = false; this.busy(false); }
         else if (caus) { const t0 = performance.now(); this.draw(); this.causCpu = 0.8 * this.causCpu + 0.2 * (performance.now() - t0); } // the caustics' next step: not camera motion, so the governor and the rest timer ignore it
         else if (this.swayDue()) this.drawSway(); // plants sway (not camera motion either: no governor, no rest timer)
         else { this.govRest(); if (this.variantDue && !this.reveal && !this.needsBuild && performance.now() - this.lastDrawAt > 400) this.precompileVariant(); }

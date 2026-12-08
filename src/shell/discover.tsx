@@ -3,6 +3,7 @@
 // ui/discover/logic createInline (breadth presets, finishSetup), ui/ab (A/B pairs). A preview is drawn in the viewer; NOTHING is written to the
 // design until Apply / Keep (applyCard: one undo step; PS1). Locks are honoured by the engines.
 
+import { Busy } from './busy';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Store } from '../scene/store';
 import type { Tab } from '../scene/scope';
@@ -130,7 +131,7 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
         : <div class="card dnote" role="status"><b class="t">Nothing to fill</b><span class="m">{scope ? `${scopeName(scope)} already has something in it.` : 'Every section has something in it.'} Try Refine to improve what is there.</span></div>)
         : <div class="acts"><button type="button" class="btn primary" disabled={busy} onClick={() => run(mode)}>{ran ? 'Show another' : mode === 'whole' ? 'Show me three setups' : 'Show me an idea'}</button></div>}
       {mode === 'whole' && discoverTabs(eff).includes('tank') ? <p class="hint">{ctl.tankKept() ? <>The tank stays as it is. <button type="button" class="link" onClick={() => { ctl.unlockTank(); bump(n => n + 1); }}>Let Discover pick a different tank</button></> : <>Discover may pick a different tank. <button type="button" class="link" onClick={() => { ctl.keepTank(); bump(n => n + 1); }}>Keep the tank</button></>}</p> : null}
-      {busy ? <p class="hint" role="status">Looking for designs that fit…</p> : null}
+      {busy ? <Busy label="Looking for designs that fit" hint="Still looking. Bigger designs take a few seconds." /> : null}
       {gal ? <div class="gallery" role="group" aria-label="Complete setups">{gal.items.map((g, i) => (
         <button type="button" class={`card gal${i === gal.sel ? ' sel' : ''}`} aria-pressed={i === gal.sel} onClick={() => showBack(g)}>
           <b class="t">{g.title}</b><span class="m">{g.rows.slice(0, 3).map(rowText).join(' · ') || 'No change'}</span></button>))}</div> : null}
@@ -186,7 +187,7 @@ function ThisOrThat({ store, getViewer, profile, scope, say, phone, onBack }: { 
     <div class="discover thisthat" data-mode="thisthat">
       <div class="dback"><button type="button" class="btn sm ghost" onClick={onBack}><Icon name="chev" /> All modes</button><b>This or that</b></div>
       <p class="hint">Pick the one you like more. It learns your taste; your design stays as it is until you use one.{rounds ? ` Round ${rounds + 1}.` : ''}</p>
-      {busy ? <p class="hint" role="status">Looking for two designs…</p> : null}
+      {busy ? <Busy label="Looking for two designs" /> : null}
       {phone && ok ? <div class="seg full" role="tablist">{(['A', 'B'] as const).map((s, i) => <button type="button" role="tab" aria-selected={side === i} class={side === i ? 'on' : ''} onClick={() => setSide(i as 0 | 1)}>{s}</button>)}</div> : null}
       {ok ? <div class="pairs">{([ok.a, ok.b] as const).map((r, i) => { const m = metricsOf(r.facts); return (
         <div class="card pair"><b class="t">{i ? 'B' : 'A'} · {roleText(engine, r.id)}</b><span class="m">{r.facts.title}</span><span class="m">{m.spend} · {m.upkeep} · {m.minutes}</span>

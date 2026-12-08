@@ -1,0 +1,28 @@
+{
+ "settings-chunk-slow-line-ms": 5509,
+ "retry-after-online-ms": 507,
+ "discover-6x-cpu-ms": 162585,
+ "busEvents": [
+  "Updating the tank:true@17405",
+  "Updating the tank:false@17813",
+  "Updating the tank:true@23073",
+  "Updating the tank:false@48504",
+  "Updating the tank:true@74376",
+  "Updating the tank:false@120470",
+  "Updating the tank:true@172248",
+  "Updating the tank:false@177486"
+ ],
+ "watch": {
+  "t0": 3795.2000000476837,
+  "seen": [
+   {
+    "k": "?",
+    "at": 630
+   },
+   {
+    "k": "Constraints",
+    "at": 6215
+   }
+  ]
+ }
+}
