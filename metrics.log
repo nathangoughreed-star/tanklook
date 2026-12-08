@@ -158,3 +158,4 @@
 2026-12-08T12:53:41Z run=48061523310 result=green entries=3 landed=f7841a3d wall_s=931 oldest_entry_age_s=0 attempts=0
 2026-12-08T13:06:48Z run=48064350404 result=green entries=3 landed=4538d529 wall_s=749 oldest_entry_age_s=0 attempts=0
 2026-12-08T13:59:07Z run=48073082308 result=green entries=1 landed=1fb4b753 wall_s=962 oldest_entry_age_s=0 attempts=0
+2026-12-08T14:58:42Z run=48083451718 result=red-1 entries=1 wall_s=1285
