@@ -190,5 +190,24 @@ Hornwort, anacharis and the stem plants are the cost; lotus, lettuce, salvinia a
 `research/screens/PL2/trim-tank-original-first-trimmed.png` (hornwort, anacharis, ludwigia, lotus), `trim-hornwort-original-first-trimmed.png` (hornwort re-rendered with the final table) and
 `trim-floaters-original-first-trimmed.png` (lettuce, salvinia, redroot). Result: lotus, ludwigia and the floaters show no visible loss; anacharis and hornwort keep most of the extra fullness but are
 less bushy than the first look (`?pl1d=1` gives the fuller look).
-**Gate (3), not built:** the knob is the mechanism; a gate would set `plant3d.pl1Detail` from the scene (plant count or distance bands) before building. That needs the scene builder (`render/items.ts`,
-not mine), and a distance ramp needs LOD rebuilds. Proposal: set it from the number of plant items (full below 8 plants, ramping to 0 at 30), read once per scene build.
+**Gate (3), built (PL2 gate, 2026-12-08, behind `?pl1`):** `pl1Gate(plants, base)` in `src/art/plantPL1.ts` scales the detail knob by the scene's plant count: full `plant3d.pl1Detail` (0.4) up to 8
+plants, easing linearly to 0 at 30, in 0.05 steps. `plantPlan` in `src/render/items.ts` (the only edit there: 3 lines) computes it only when `?pl1` is on, adds `d<detail>` to the plant cache key and passes it
+in the clump (`Clump.detail`, read by `plantGeometry` ahead of `plant3d.pl1Detail`); the plan is made when a plant is planned, so it changes at a scene rebuild (adding or removing a plant re-keys
+the plants, like any growth change), never per frame. Flag off: no key part, no option, the species row itself. `?pl1g=0` turns the gate off (the plain knob). Defaults unchanged: `?pl1` off, `pl1d` 0.4.
+In-tank vertex counts (`scripts/pl1-shots.mjs --pad N`, same pad plants each run, `?pl1=all`), flag off | pl1 ungated | pl1 gated:
+| plants | lotus scene | hornwort scene |
+|---|---|---|
+| 1 | 3.8k, 1.55x, 1.55x | 61.9k, 1.00x, 1.00x |
+| 8 | 71.9k, 1.03x, 1.03x | 130.1k, 1.00x, 1.00x |
+| 14 | 118.0k, 1.05x, 1.04x | 176.1k, 1.02x, 1.02x |
+| 22 | 194.4k, 1.05x, 1.00x | 252.5k, 1.03x, 0.96x |
+| 31 | 290.5k, 1.04x, 1.00x | 348.6k, 1.03x, 0.97x |
+(ratios vs flag off; a hornwort scene falls below flag-off because the fix's coarser needle mesh is a saving applied in full.) Flag-off parity: 24 aquatic stills A/A and branch vs base 0 differing
+pixels; in-tank 17-plant scene (lotus, hornwort, stem, sagittaria) A/A and branch vs base 0 differing pixels, identical vertex counts. Unvalidated: GPU time with the gate (PX2 owns the bench),
+and the gate on a saved scene that crosses a count threshold while open (the plants re-key and rebuild; not watched for a visible pop).
+
+**Lotus pad / floating-leaf check, lit tank, default growth (PL2, 2026-12-08, `?pl1=lotus`):** the in-tank harness with the light on, water at the top, a 24 in tank, same seed and camera for both. Strip
+`research/screens/PL2/lotus-lit-pads-original-pl1.png` (default growth front and high views, growth 1 front and high views; left original, right `?pl1=lotus`). Verdict: no defect to fix. At default
+growth two pads already reach the surface; under `?pl1` they stay flat on the water, round, the same colour, with the sinus notch showing, and their stalks run to the pad centre. The thin grey vertical
+sliver seen earlier in a pad is the filter intake pipe: it stands through the surface at that spot and the notch lets it show (the original hides it under the whole pad); not a plant fault. Growth 1
+adds four more pads, all flat at the surface. Unvalidated: pads in a rippled surface with a moving camera (stills only), and a tank with the lights on and several lotus. Raw counts: `research/chatgpt/data/PL2-pl1-trim/gate-logs/`.

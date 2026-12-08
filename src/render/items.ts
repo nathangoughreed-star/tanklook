@@ -19,6 +19,7 @@ import { clampGround, groundHeight, groundInsideBy } from '../scene/terrain';
 import type { Item, Tank, TankSetup } from '../scene/types';
 import { ownAtlas, plantAtlas } from './plantAtlas';
 import { AQ_MAX } from '../scene/lightout';
+import { pl1Gate } from '../art/plantPL1';
 import { artificialGeometry, bendPlant, carpetOnGround, clumpOnGround, dropPlant, growShader, grownView, plant3d, plantGeometry, plantRaycast, revealPlant, unpackGeometry, uploadPlant, type JobOut, type PlantJob } from './plant3d';
 import { reefShape } from './coral3d';
 import { ornamentShape } from './ornament3d';
@@ -1211,8 +1212,10 @@ function plantPlan(S: TankSetup, T: Tank, it: Item, more = it.growth != null) {
     return { x: dx * c + dd * s, y: groundHeight(S, T, x, d) - ground, z: dx * s - dd * c, w: Math.min(CARPET_W, 2 * groundInsideBy(S, T, x, d)) };
   };
   // (what grows past g0 is only built once the plant has a growth of its own: a starter set costs what it did)
-  const sw = `3d${plant3d.sway ? 's' : ''}${more ? '+' : ''}${plant3d.emerse ? '' : 'n'}${plant3d.variety ? 'v' + (plant3d.stemVar === 2 ? '' : plant3d.stemVar) : ''}${plant3d.tex === 'paint' ? '' : plant3d.tex}|`, kf = sw + (carpet ? `${type}|${it.seed}|${it.size}` : k);
-  const args = [type, it.seed, h, { spread: it.spread, stems: it.stems, dens: it.dens, fill: tgt?.fill, reach: tgt?.reach, start: tgt?.start, wexp: tgt?.wexp, clip: clip.length ? clip : undefined, drop: drop || undefined, limbs: limbs.length ? limbs : undefined, host: host.length ? host : undefined }, g0, more, it.size] as const;
+  // (?pl1 only: the detail it is built at follows the scene's plant count, PL2 gate; flag off: no key, no option, nothing changes)
+  const det = plant3d.pl1 ? pl1Gate(S.items.reduce((n, o) => n + (o.kind === 'plant' ? 1 : 0), 0), plant3d.pl1Detail, plant3d.pl1Gate) : undefined;
+  const sw = `3d${plant3d.sway ? 's' : ''}${more ? '+' : ''}${plant3d.emerse ? '' : 'n'}${plant3d.variety ? 'v' + (plant3d.stemVar === 2 ? '' : plant3d.stemVar) : ''}${plant3d.tex === 'paint' ? '' : plant3d.tex}${det == null ? '' : 'd' + det}|`, kf = sw + (carpet ? `${type}|${it.seed}|${it.size}` : k);
+  const args = [type, it.seed, h, { spread: it.spread, stems: it.stems, dens: it.dens, fill: tgt?.fill, reach: tgt?.reach, start: tgt?.start, wexp: tgt?.wexp, clip: clip.length ? clip : undefined, drop: drop || undefined, limbs: limbs.length ? limbs : undefined, host: host.length ? host : undefined, detail: det }, g0, more, it.size] as const;
   let bend: { F: number; C?: number; water: boolean; walls: number[]; ks: string } | undefined;
   const aboveWater = S.water.on && y >= waterY(T, S.water.level) - 2 && PLANT3D[type]?.land; // (a land plant standing above the water, on a rock or wood: nothing to lie over at, lane OG3)
   if (!carpet && !float && !free && !aboveWater) {

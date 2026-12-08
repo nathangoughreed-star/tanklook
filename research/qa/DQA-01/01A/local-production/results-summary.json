@@ -1,0 +1,120 @@
+{
+ "id": "01A",
+ "batch": "DQA-01",
+ "mode": "local-production",
+ "url": "http://127.0.0.1:5731/",
+ "sha": "0cb1f4350953a0db7ae1e7a5a748d6be2899da95",
+ "results": [
+  {
+   "step": "Save toast",
+   "verdict": "INFO",
+   "note": "Saved “QA-DQA01A” in this browser (1 saved). Save as… keeps a file you can back up or share."
+  },
+  {
+   "step": "Save toast says saved in this browser",
+   "verdict": "PASS",
+   "note": "Saved “QA-DQA01A” in this browser (1 saved). Save as… keeps a file you can back up or share."
+  },
+  {
+   "step": "design digest after save",
+   "verdict": "INFO",
+   "note": "{\"fish\":{\"neon\":8},\"items\":{\"plant:crypt\":1,\"stone:river\":1},\"locks\":{\"objects\":[\"iqk5szvug73i\",\"tank\"],\"roster\":[]},\"prices\":{\"filter\":30}}"
+  },
+  {
+   "step": "export holds 8 neon tetra, plant and rock",
+   "verdict": "PASS",
+   "note": "{\"plant:crypt\":1,\"stone:river\":1}"
+  },
+  {
+   "step": "export has a tank lock",
+   "verdict": "PASS",
+   "note": "[\"iqk5szvug73i\",\"tank\"]"
+  },
+  {
+   "step": "export has a rock lock (uid)",
+   "verdict": "PASS",
+   "note": "[\"iqk5szvug73i\",\"tank\"]"
+  },
+  {
+   "step": "export has a price override for the filter",
+   "verdict": "PASS",
+   "note": "{\"filter\":30}"
+  },
+  {
+   "step": "Keep exact roster (school) through the UI",
+   "verdict": "BLOCKED",
+   "note": "the production shell Animals panel has no Keep control for a species roster (lockRoster is only reached from src/ui/discover/keep.ts attachKeep, mounted by src/ui/panels.ts, which no module imports; Discover offers Keep only after applying a generated idea). Not forced."
+  },
+  {
+   "step": "reload: project name is QA-DQA01A",
+   "verdict": "PASS",
+   "note": "TankLook · QA-DQA01A Habitat Compatible $186 · $12/mo · 30 min/wk 73 °F fits Notes 0 View ▾ Save Tank Hardscape Plants A"
+  },
+  {
+   "step": "reload: design digest equals pre-reload (fish, items, positions, locks, prices)",
+   "verdict": "PASS",
+   "note": "see digest-1/2.json"
+  },
+  {
+   "step": "OBSERVED: Blank tank door right after Save + reload asks \"Replace your project?\" (says unsaved changes or locks)",
+   "verdict": "INFO",
+   "note": "Replace your project? |  | This tank has changes (or locks) that are not saved. Opening something else replaces it. Undo brings it back until you reload. |  | CancelReplaceSave a copy, then continue"
+  },
+  {
+   "step": "Open dialog",
+   "verdict": "INFO",
+   "note": "Open | Saved tanks (1) | Example tanks | File or link | QA-DQA01A | Dec 8, 2026, 8:29 AM | Delete"
+  },
+  {
+   "step": "opened saved copy equals saved design",
+   "verdict": "PASS",
+   "note": "see digest-3.json"
+  },
+  {
+   "step": "edit added one more plant item",
+   "verdict": "PASS",
+   "note": "2 -> 3"
+  },
+  {
+   "step": "UI undo restores the pre-edit design",
+   "verdict": "PASS",
+   "note": "2 items"
+  },
+  {
+   "step": "UI redo restores exactly the edited design",
+   "verdict": "PASS",
+   "note": "3 items"
+  },
+  {
+   "step": "share link",
+   "verdict": "INFO",
+   "note": "http://127.0.0.1:5731/#tank=eJyNl0tv4zgSx79Ko_YqC3w_dAvQhxmg... (2310 chars); dialogs: []"
+  },
+  {
+   "step": "console errors/warnings (A, WebGL shader warnings filtered)",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "file import in a second profile keeps design/locks/overrides",
+   "verdict": "PASS",
+   "note": "see digest-7.json"
+  },
+  {
+   "step": "console (profile 2)",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "share link in a third profile keeps design/locks/overrides (as a new unsaved copy)",
+   "verdict": "PASS",
+   "note": "items 3, fish 8, locks [\"iqk5szvug73i\",\"tank\"], prices {\"filter\":30}"
+  },
+  {
+   "step": "console (profile 3)",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 149
+}

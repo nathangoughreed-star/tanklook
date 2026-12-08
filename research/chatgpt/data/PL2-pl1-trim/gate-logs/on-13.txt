@@ -1,0 +1,4 @@
+saved lotus {"verts":122539,"zoom":1.2,"items":"lotus/120//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//,crypt/110//,rotala/240//,ludwigia/220//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//"}
+saved hornwort {"verts":179550,"zoom":1.2,"items":"hornwort/300//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//,crypt/110//,rotala/240//,ludwigia/220//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//"}
+saved stem {"verts":131925,"zoom":1.2,"items":"stem/220//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//,crypt/110//,rotala/240//,ludwigia/220//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//"}
+saved sagittaria {"verts":119814,"zoom":1.2,"items":"sagittaria/70//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//,crypt/110//,rotala/240//,ludwigia/220//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//"}

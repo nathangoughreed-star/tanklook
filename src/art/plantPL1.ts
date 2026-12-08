@@ -67,3 +67,13 @@ export function withPL1(type: PlantType, P: Plant3D, on: string, detail = 1): Pl
   }
   return out;
 }
+
+/** PL2 size/count gate: the detail a scene of `plants` plants builds ?pl1 at. Full `base` up to PL1_GATE_FULL plants, easing
+ *  linearly to 0 at PL1_GATE_ZERO (the look of every fix still applies; only the extra stems / crowns / mesh rows go), in 0.05
+ *  steps so it is a cache key, not a per-plant noise. Set when a plant is planned (a scene rebuild), never per frame. */
+export const PL1_GATE_FULL = 8, PL1_GATE_ZERO = 30;
+export function pl1Gate(plants: number, base: number, gate = true): number {
+  if (!gate) return base;
+  const k = Math.max(0, Math.min(1, (PL1_GATE_ZERO - plants) / (PL1_GATE_ZERO - PL1_GATE_FULL)));
+  return Math.round(base * k * 20) / 20;
+}
