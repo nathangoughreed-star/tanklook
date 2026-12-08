@@ -70,4 +70,15 @@ describe('transmission target release', () => {
     r.render(outer, cam);
     expect(releaseTransmission(outer)).toBe(0); expect(releaseTransmission(inner)).toBe(1);
   });
+
+  it('two renderers drawing the same Scene: each renderer allocations and releases are credited to its own stats', () => {
+    const tA = txTarget(), tB = txTarget(), shared = new THREE.Scene(), cam = new THREE.PerspectiveCamera(), dA = disposals(tA), dB = disposals(tB);
+    const a = fake((_s, bind) => { bind(tA); bind(null); }), b = fake((_s, bind) => { bind(tB); bind(null); });
+    const sA = trackTransmission(a.r), sB = trackTransmission(b.r);
+    a.r.render(shared, cam); b.r.render(shared, cam);
+    expect(sA.tracked).toBe(1); expect(sB.tracked).toBe(1);
+    expect(releaseTransmission(shared)).toBe(2); expect(dA()).toBe(1); expect(dB()).toBe(1);
+    expect(sA.released).toBe(1); expect(sB.released).toBe(1); // before the fix: A 2, B 0
+    expect(releaseTransmission(shared)).toBe(0);
+  });
 });
