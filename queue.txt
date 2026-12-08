@@ -1,1 +1,2 @@
-0 ready/worktree-agent-a9ede51414c957e10-3c6fc7915 ready/qa1-recovery-fix-d13268c06 ready/qa1-recovery-fix-bbe24eb79 ready/qa2-followup-7debe8eda ready/lo2-demo-pivot-20e30fea5
+0 ready/worktree-agent-a9ede51414c957e10-3c6fc7915 ready/qa1-recovery-fix-d13268c06
+0 ready/qa1-recovery-fix-bbe24eb79 ready/qa2-followup-7debe8eda ready/lo2-demo-pivot-20e30fea5
