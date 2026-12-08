@@ -56,5 +56,7 @@ In an isolated profile with fault injection available (so a `Storage.prototype.s
 5. Click Open them. Expect the tank shows A and the dot says "Not saved".
 6. Wait over a second, then close tab C.
 7. Reopen the app in a fresh tab (injection off). Expected: the other-tab copy is still present with the exact text noted in step 2, the main slot still holds B, and the recovery notice is offered again; Open them shows A. Before the fix, the copy was gone and no notice appeared.
-8. Variant: repeat steps 1-5, then turn the injection off and make any edit in C (a failed autosave is retried on the next edit, flush or tab close, not on a timer). Expected: the dot returns to Saved and the other-tab copy is removed; main now holds the recovered design plus the edit.
+8. Two variants, tested separately (corrected 2026-12-08 by C37 after gh#10 review comment 7518284903; the old text wrongly said an edit removes the copy):
+   - 8a, unchanged retry: repeat steps 1-5, turn the injection off and trigger a flush with no edit (close the tab, or wait for the next autosave). Expected: the dot returns to Saved, main holds A, and the other-tab copy is removed (the saved content equals the consumed key).
+   - 8b, edited retry: repeat steps 1-5, turn the injection off and make any edit in C. Expected: the dot returns to Saved and main holds the recovered design plus the edit; the other-tab copy (original A) STAYS and is still offered for recovery, because the saved content no longer equals the consumed key (conservative by design, see Remaining limitations). 8b passes when the edit is persisted and A is still recoverable; the copy remaining is not a failure.
 9. Variant: with the injection on, click Download before closing; the file contains design A.

@@ -817,12 +817,12 @@
       "tier": 1
     },
     "R299": {
-      "stage": "queued",
+      "stage": "live",
       "next": "none",
       "action": "none",
       "state": "finished",
       "blocker": null,
-      "verified": "2026-12-05T19:28:02Z",
+      "verified": "2026-12-08T17:46:01Z",
       "evidence": [
         "ready/ai1-assistant-7165f558",
         "research/assistant/eval-2026-12-04T18-13-41.*",
@@ -1138,7 +1138,7 @@
       "objective": "OBJ-research"
     }
   },
-  "synced": "2026-12-04T18:04:33Z",
+  "synced": "2026-12-08T17:46:03.822Z",
   "objectives": [
     {
       "id": "OBJ-r302-backlog",
