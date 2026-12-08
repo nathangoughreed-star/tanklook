@@ -1029,6 +1029,16 @@ details.concern > .hint, details.concern > .cap, details.concern > .dlist { marg
 .pricechart svg { display: block; } .pricechart-cap { margin-top: var(--s1); } .pricechart-note { margin-top: 2px; color: var(--text-3); }
 .pricerange { display: flex; gap: var(--s1); flex-wrap: wrap; margin-bottom: var(--s2); }
 
+/* LI1: the shared loading indicator (busy.tsx). The delay is a CSS animation so it also runs while the main thread is busy. */
+.gbwait { display: grid; justify-items: center; gap: 4px; padding: var(--s3, 12px); text-align: center; color: var(--text-2); font-size: var(--fs-sm); opacity: 0; animation: busyin .2s ease-out .3s forwards; }
+.gbwait svg.loadwave { width: 120px; max-width: 120px; flex: none; height: 14px; color: var(--accent); stroke-dasharray: 18 6; animation: loadflow 1.6s linear infinite; }
+.gbwait .loadtip { color: var(--text-3); }
+.gbwait.gbwaitfail { opacity: 1; animation: none; color: var(--text); }
+.gbwait .gbwaitacts { display: flex; gap: var(--s2, 8px); justify-content: center; }
+.gbwait.gbwaitfloat { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: calc(var(--z-toast) + 6); border-radius: var(--r-card, 10px); max-width: min(380px, calc(100% - 24px)); }
+@keyframes busyin { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gbwait .loadwave { animation: none; } .gbwait { animation-duration: 0s; } }
+
 /* GQ1 (R338): the small graphics-lowered notice, bottom right, clear of the tank's middle and the bottom bars */
 .ov.qualnote { left: auto; top: auto; right: var(--s3); bottom: var(--s3); width: min(320px, calc(100% - 2 * var(--s3))); padding: var(--s2) var(--s3); display: grid; gap: var(--s2); justify-items: end; z-index: calc(var(--z-overlay) + 2); font-size: var(--fs-sm); color: var(--text-2); text-align: left; }
 .qualnote .qnbody { display: grid; gap: var(--s1); justify-self: stretch; } .qualnote b { color: var(--text); }

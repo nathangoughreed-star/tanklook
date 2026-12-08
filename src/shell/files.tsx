@@ -8,6 +8,7 @@ import type { Scene } from '../scene/types';
 import { listLib } from '../scene/library';
 import { readShare, shareUrl } from '../scene/share';
 import { parseScene } from '../scene/validate';
+import { runBusy, busyBegin } from './busy';
 import { EXAMPLES, examplesInScope, exampleScenes } from '../examples';
 import { setResult } from './logic/result';
 import { freshScene } from '../scene/freshScene';
@@ -92,8 +93,8 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
   };
   const share = async () => {
     if (!await settlePreview('shares')) return;
-    const made = shareUrl(store.scene, P7.shareBase(location.protocol, location.href)), copied = copy(made);
-    let url: string; try { url = await made; } catch { say(P7.SHARE_UNSUPPORTED, true); return; }
+    const end = busyBegin('Making the share link'), made = shareUrl(store.scene, P7.shareBase(location.protocol, location.href)), copied = copy(made);
+    let url: string; try { url = await made; } catch { end(); say(P7.SHARE_UNSUPPORTED, true); return; } finally { end(); }
     if (!await copied) { prompt('Copy this link:', url); return; }
     say(P7.shareCopiedMessage(store.scene, url.length));
   };
@@ -119,7 +120,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
     async peekExample(i0) {
       const list = examplesInScope().map(x => x.id), n = list.length; if (!n) return;
       const i = ((i0 % n) + n) % n, id = list[i];
-      let text: string; try { text = (await exampleScenes())[id]; } catch { say('Could not load the examples (no connection?). Try again in a moment.', true); return; }
+      let text: string; try { text = (await runBusy('Loading the example', () => exampleScenes()))[id]; } catch { say('Could not load the examples (no connection?). Try again in a moment.', true); return; }
       if (!landing.untouched && !await confirmStart(store.scene, P7.savedText())) return;
       try { const { scene } = parseScene(text); store.replace(scene); P7.setLibId(null); landing.untouched = true; set({ dlg: null }); afterReplace(); setResult({ kind: 'example', list, i }); } catch { say('Could not open that example.', true); }
     },
@@ -142,7 +143,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
     async openExample(id) {
       const x = EXAMPLES.find(q => q.id === id); if (!x) return;
       const at = examplesInScope().findIndex(q => q.id === id); if (at >= 0) { void f.peekExample(at); return; }   // EV1: an example lands full-width on the tank with its result card, not on a settings form
-      let text: string; try { text = (await exampleScenes())[id]; } catch { say('Could not load the examples (no connection?). Try again in a moment.', true); return; }
+      let text: string; try { text = (await runBusy('Loading the example', () => exampleScenes()))[id]; } catch { say('Could not load the examples (no connection?). Try again in a moment.', true); return; }
       if (!await confirmStart(store.scene, P7.savedText())) return;
       try { const { scene } = parseScene(text); store.replace(scene); P7.setLibId(null); say(P7.exampleMessage(scene.name)); replaced(); landed(); } catch { say('Could not open that example.', true); }
     },
