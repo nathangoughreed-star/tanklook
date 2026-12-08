@@ -98,19 +98,33 @@ Setup as 02B, one plants-only proposal on screen, then one manual change before 
 - O4: The animal door plans a tank for a betta that immediately reads "Problem" (lid open, filter not chosen). Not necessarily a defect (the door leaves the filter and lid unchosen by design); noted as a generator-versus-verdict item for the coordinator.
 - O5: "Fits this tank" holds every animal back until a filter and heater are chosen (even a neon tetra: "Filter not chosen... Turn off 'Fits this tank' to add it anyway").
 
-## Cross-reference and pending re-run (O1 fix)
+## Retest on 5191 (O1 product-drop fix 2a7b6cd3a)
 
-The 02B product-drop finding (O1) is assigned to QA2; its fix is queued as `ready/qa2-product-2a7b6cd3a` (SHA 2a7b6cd3a, `src/scene/discover.ts` confine). As of this update origin/main is build 5173 and does NOT contain 2a7b6cd3a (`git merge-base --is-ancestor 2a7b6cd3a origin/main` is false), so the deployed site does not have it. PENDING: when it is live, re-run `02B` and `02A --variants mixed` on the deployed site (the runner now also records the Tank section text and a picture after the whole-tank Apply: `mixed-2-tank-section-after-apply.jpg`) and record whether the Tank section still reads "Custom tank". If the whole-tank (02A) path still reads "Custom tank", that would need its own row per QA2. This section is a cross-reference only; nothing was fixed in this lane.
+Deployed https://tanklook.com/ served "Build 5191, 2026-12-08 (6a22eb68)" (read from the page; the fix 2a7b6cd3a, QA2's `src/scene/discover.ts` confine change, is on main). Real UI actions, headless Edge 158 over CDP, fresh profile, 1400 x 1000. Runs: `scripts/dqa-lowprio.ps1 02B --url https://tanklook.com/ --mode deployed --tag retest5191` and the same for `02A --variants mixed`. Raw: `research/qa/DQA-02/02B/deployed-retest5191/`, `research/qa/DQA-02/02A/deployed-retest5191/`.
+
+| Check | Before (5171) | On 5191 | Verdict |
+|---|---|---|---|
+| 02B product drop: Kept catalogue tank after a plants-only Discover accept | product dropped, `customTank` "Custom 24 x 12 x 12 in" | `product` unchanged (Marineland Standard Rectangular 20 long, key intact), `customTank` undefined | **PASS** |
+| Tank section after accept still reads "Custom tank"? | yes | **No.** Reads "Marineland Standard Rectangular 20 long / Commercial tank . about $46", 29.6 x 11.6 x 11.8 in, 18 gal, "Used for sure" (picture `02B/deployed-retest5191/03-tank-section-after-accept.jpg`) | **PASS** |
+| 02A whole-tank Apply keeps the tank product | not checked on 5171 | `product` kept, `customTank` undefined, tank Kept true; Tank section shows the catalogue name (picture `02A/deployed-retest5191/mixed-2-tank-section-after-apply.jpg`) | **PASS** |
+| 02A Must-use light (kessil-a80-tuna-blue) through Apply and reload | unchanged | unchanged | PASS |
+
+Counts: 02B 12 PASS, 0 FAIL, 2 BLOCKED (exact-roster Keep and seed control do not exist in the UI, same as before). 02A mixed 10 PASS, 0 FAIL, 1 BLOCKED (seed). Not changed from the earlier finding and outside the QA out-of-scope list (recorded INFO, not a defect claim): a plants-only accept still changes equipment, light and layout fields.
+
+### 01D (QA-001, autosave recovery) re-run on 5191
+
+`research/qa/DQA-01/01D/deployed-retest5191/`: 16 PASS, 0 FAIL, 18 INFO. D4 (the QA-001 case: failed save, close the tab, reopen, "Open them") PASSES: the recovery key is present and the design is recoverable. The fault is injected (Storage.setItem wrapper), as before. 01C was not re-run on 5191.
+
 
 ## Limitations and disclosures
 
 - One run per case per build; no A/A noise estimate. Discover is stochastic; candidates are recorded but not repeatable.
-- Deployed build changed during the lane (5168, then 5171); DQA-02 deployed results are all on 5171.
+- Deployed build changed during the lane (5168, then 5171); DQA-02 deployed results are on 5171, except the O1 retest (above), which is on 5191.
 - The harness found and was fixed for: a wrong lock click (a card regex that matched a larger container pressed the wrong row's lock, which I replaced with exact aria-label matching and a lock verification line), a stale-light compare, a catalogue-check bug in 02D (re-run), and two false FAILs in the first 02F run (animals not added; converted to BLOCKED/re-run). Reported results are from the corrected runs.
 - 02A deployed ran 3 of 5 variants; 02C, 02E, 02F, 02H, 02D ran on both builds; 02G ran on deployed (and locally once); the 02F alternatives ran on deployed only. Two 02G combinations failed on a cold load in the first deployed run (Start sheet absent) and were re-run after the runner was made to reload once; the reported 02G results are from that re-run.
 - Exact-roster Keep, a seed control, and a brief-entry screen do not exist in the production shell; I report them BLOCKED, not as defects.
 - Same lock/cleanup disclosure as DQA-01: below-normal priority without the heavy-job lock, and the `edge-reap --hours 0` mishap that ended four other lanes' headless Edge processes (the rule from now: only my own browser PIDs and profile dirs are ended; the runner tracks them itself).
-- Remaining test IDs: 02D (clownfish, medium planted community, large community, colorful gravel, Have/Must-use/buy cost lines for each), 02G advice agreement (only if advice appears on a surface not checked), 02H at small viewports past the planning step, and the PENDING post-fix re-run of 02B and the whole-tank Apply of 02A on the deployed site (below).
+- Remaining test IDs: 02D (clownfish, medium planted community, large community, colorful gravel, Have/Must-use/buy cost lines for each), 02G advice agreement (only if advice appears on a surface not checked), 02H at small viewports past the planning step. The post-fix re-run of 02B and the 02A whole-tank Apply is done on 5191 (above).
 
 ## Status
 

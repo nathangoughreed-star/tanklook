@@ -1,0 +1,90 @@
+{
+ "id": "02A",
+ "batch": "DQA-02",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "e19e930aa6f43bf3dc04cd1d7eb90aef396ee9c5",
+ "results": [
+  {
+   "step": "fixed recorded seed for the generated alternatives",
+   "verdict": "BLOCKED",
+   "note": "the shell Discover has no seed control (Show me three setups / Show another draw from the engine's own state); each candidate is recorded verbatim in candidates.json instead"
+  },
+  {
+   "step": "mixed: fixture has the light Must-use (gear.light.locked)",
+   "verdict": "PASS",
+   "note": "[\"kessil-a80-tuna-blue\"]"
+  },
+  {
+   "step": "mixed: fixture (Must-use light + Keep tank dimensions (QA-002 mixed lock))",
+   "verdict": "INFO",
+   "note": "light \"Kessil A80 Tuna Blue\" -> product kessil-a80-tuna-blue; gear {\"f\":{\"owned\":[],\"locked\":[],\"use\":\"tetra-whisper-iq-20\"},\"h\":{\"owned\":[],\"locked\":[],\"use\":\"aquaneat-100\"}}; object locks [\"tank\"]"
+  },
+  {
+   "step": "mixed: 10 alternatives read (4 runs of 3)",
+   "verdict": "INFO",
+   "note": "candidates with a preview row naming light/filter/heater/equipment: 10; distinct such rows: [\"Changes Equipment and settings that go with it\"]; all distinct rows: [\"Adds animals: 8 Neon tetra, Dwarf gourami\",\"Removes animals: 8 Neon tetra\",\"Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant\",\"Removes plants: Cryptocoryne\",\"Changes substrate: Substrate, ground shape or patches\",\"Changes Equipment and settings that go with it\",\"Adds animals: 8 Cardinal tetra, 6 Panda corydoras\",\"Adds plants: 5 Anubias, 5 Java fern, 2 Echinodorus 'Ozelot', Cryptocoryne, Red root floaters, 2 Amazon frogbit\",\"Adds hardscape: 2 Spider wood, 2 Driftwood branch\"]"
+  },
+  {
+   "step": "mixed: the previews wrote nothing to the design",
+   "verdict": "PASS",
+   "note": "sha 333046d34f68 -> 333046d34f68"
+  },
+  {
+   "step": "mixed: Apply (candidate 10) toast",
+   "verdict": "INFO",
+   "note": "Applied. Undo steps back."
+  },
+  {
+   "step": "mixed: Apply changed the design (so the comparison below is meaningful)",
+   "verdict": "PASS",
+   "note": "sha 333046d34f68 -> 396c6aece0c6"
+  },
+  {
+   "step": "mixed: tank catalogue identity (product) unchanged by the whole-tank Apply",
+   "verdict": "PASS",
+   "note": "{\"model\":\"g20l\",\"key\":\"Marineland|Standard Rectang -> {\"model\":\"g20l\",\"key\":\"Marineland|Standard Rectang; customTank undefined; tank Kept true"
+  },
+  {
+   "step": "mixed: Tank section after Apply (model card text)",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "mixed: Must-use light product unchanged through Apply",
+   "verdict": "PASS",
+   "note": "kessil-a80-tuna-blue -> kessil-a80-tuna-blue"
+  },
+  {
+   "step": "mixed: Kept tank unchanged through Apply",
+   "verdict": "PASS",
+   "note": "{\"L\":752,\"H\":299.79999999999995,\"D\":294.79999999999995}"
+  },
+  {
+   "step": "mixed: Undo restores the pre-Apply design (one step)",
+   "verdict": "PASS",
+   "note": "sha 333046d34f68 vs 333046d34f68"
+  },
+  {
+   "step": "mixed: Redo restores exactly the applied design",
+   "verdict": "PASS",
+   "note": "sha 396c6aece0c6 vs 396c6aece0c6"
+  },
+  {
+   "step": "mixed: reload keeps the applied design (ignoring one default-valued key, see next line)",
+   "verdict": "PASS",
+   "note": "sha ed38d38c072a vs 396c6aece0c6"
+  },
+  {
+   "step": "mixed: reload normalizes one default-valued key",
+   "verdict": "INFO",
+   "note": "/tanks/0/layout/comp: \"any\" -> undefined"
+  },
+  {
+   "step": "mixed: Must-use light product unchanged after reload",
+   "verdict": "PASS",
+   "note": "kessil-a80-tuna-blue -> kessil-a80-tuna-blue"
+  }
+ ],
+ "secs": 138
+}
