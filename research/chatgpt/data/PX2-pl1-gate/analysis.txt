@@ -1,0 +1,49 @@
+﻿metrics in ms. delta = flag minus the mean of that rep's two off pages; G-N = gate minus nogate in the same rep. Medians over reps [min..max]. A/A = |page - page| of two same-flag pages in a rep (median / max).
+=== planted-54: plant meshes 54; plant vertices off 1358491, gate 1304383 (-4.0 %), nogate 1437198 (+5.8 %); 12 pages, non-pinned load median 17 % (flagged: r1p0 off)
+  gate - off   gpu_plant50 -1.04 [-1.31..-0.77]  gpu_plant95 -5.48 [-7.31..-3.64]  cpu_plant50 -0.06 [-0.07..-0.05]  gpu50 -2.99 [-3.34..-2.64]  gpu95 -8.37 [-9.57..-7.17]  cpu50 -2.46 [-3.62..-1.30]  cpu95 -3.45 [-3.55..-3.35]
+  nogate - off gpu_plant50 -0.14 [-0.25..-0.03]  gpu_plant95 -4.50 [-4.92..-4.09]  cpu_plant50 +0.26 [+0.18..+0.35]  gpu50 -2.42 [-2.87..-1.97]  gpu95 -9.23 [-11.22..-7.24]  cpu50 -2.54 [-3.65..-1.43]  cpu95 -3.83 [-4.80..-2.85]
+  G-N          gpu_plant50 -0.90 [-1.07..-0.74]  gpu_plant95 -0.97 [-3.22..+1.28]  cpu_plant50 -0.32 [-0.40..-0.25]  gpu50 -0.57 [-0.67..-0.48]  gpu95 +0.86 [-2.33..+4.05]  cpu50 +0.08 [+0.03..+0.12]  cpu95 +0.38 [-0.70..+1.45]
+  A/A floor (6 pairs): gpu_plant50 0.26/3.01  gpu_plant95 4.46/10.79  cpu_plant50 0.40/0.90  gpu50 0.90/7.27  gpu95 6.39/21.26  cpu50 1.82/5.60  cpu95 2.65/14.10
+=== lotus-8: plant meshes 8; plant vertices off 81938, gate 108252 (+32.1 %), nogate 108252 (+32.1 %); 12 pages, non-pinned load median 29 % (flagged: r1p3 nogate, r2p0 off)
+  gate - off   gpu_plant50 +1.17 [+0.83..+1.51]  gpu_plant95 +0.08 [-1.59..+1.76]  cpu_plant50 +0.34 [+0.27..+0.40]  gpu50 +2.24 [+1.88..+2.61]  gpu95 +0.51 [-4.61..+5.62]  cpu50 +1.30 [+1.22..+1.38]  cpu95 -1.98 [-5.85..+1.90]
+  nogate - off gpu_plant50 +0.70 [-0.01..+1.40]  gpu_plant95 -0.81 [-2.09..+0.48]  cpu_plant50 +0.26 [+0.25..+0.28]  gpu50 +1.48 [-2.32..+5.27]  gpu95 +0.02 [-10.02..+10.07]  cpu50 +1.25 [-1.93..+4.43]  cpu95 -0.82 [-10.35..+8.70]
+  G-N          gpu_plant50 +0.47 [+0.11..+0.84]  gpu_plant95 +0.89 [+0.50..+1.29]  cpu_plant50 +0.07 [+0.02..+0.12]  gpu50 +0.77 [-2.66..+4.19]  gpu95 +0.49 [-4.44..+5.41]  cpu50 +0.05 [-3.05..+3.15]  cpu95 -1.15 [-6.80..+4.50]
+  A/A floor (6 pairs): gpu_plant50 0.34/1.85  gpu_plant95 0.59/4.82  cpu_plant50 0.35/0.85  gpu50 1.02/3.18  gpu95 5.32/8.98  cpu50 1.00/1.75  cpu95 3.25/14.80
+=== lotus-14: plant meshes 14; plant vertices off 177939, gate 198004 (+11.3 %), nogate 206294 (+15.9 %); 12 pages, non-pinned load median 51 % (flagged: r2p0 off, r2p2 nogate, r2p5 off)
+  gate - off   gpu_plant50 -0.19 [-0.30..-0.07]  gpu_plant95 -0.20 [-1.67..+1.26]  cpu_plant50 +0.29 [+0.00..+0.57]  gpu50 -1.80 [-2.92..-0.68]  gpu95 -3.43 [-4.20..-2.67]  cpu50 -1.52 [-2.02..-1.02]  cpu95 -2.35 [-4.40..-0.30]
+  nogate - off gpu_plant50 +0.25 [-0.00..+0.50]  gpu_plant95 -0.61 [-1.56..+0.35]  cpu_plant50 +0.29 [-0.08..+0.65]  gpu50 -1.06 [-2.59..+0.47]  gpu95 -4.10 [-9.41..+1.21]  cpu50 -0.91 [-1.92..+0.10]  cpu95 -2.50 [-5.75..+0.75]
+  G-N          gpu_plant50 -0.43 [-0.57..-0.30]  gpu_plant95 +0.40 [-2.01..+2.82]  cpu_plant50 +0.00 [-0.07..+0.08]  gpu50 -0.74 [-1.15..-0.33]  gpu95 +0.67 [-3.88..+5.22]  cpu50 -0.61 [-1.12..-0.10]  cpu95 +0.15 [-1.05..+1.35]
+  A/A floor (6 pairs): gpu_plant50 0.26/1.29  gpu_plant95 2.27/4.43  cpu_plant50 0.28/0.60  gpu50 1.04/6.99  gpu95 7.77/21.69  cpu50 1.47/7.95  cpu95 7.55/13.80
+=== lotus-22: plant meshes 22; plant vertices off 305843, gate 292505 (-4.4 %), nogate 346894 (+13.4 %); 12 pages, non-pinned load median 49 % (flagged: r1p1 gate, r1p4 gate, r1p5 off, r2p0 off)
+  gate - off   gpu_plant50 -0.39 [-0.71..-0.08]  gpu_plant95 -0.18 [-0.55..+0.18]  cpu_plant50 -0.28 [-0.35..-0.20]  gpu50 -4.91 [-7.91..-1.90]  gpu95 -9.08 [-26.75..+8.60]  cpu50 -4.84 [-8.50..-1.18]  cpu95 -7.15 [-23.40..+9.10]
+  nogate - off gpu_plant50 -0.13 [-0.18..-0.08]  gpu_plant95 -1.09 [-1.55..-0.64]  cpu_plant50 -0.05 [-0.10..-0.00]  gpu50 -5.65 [-7.00..-4.29]  gpu95 -11.79 [-22.22..-1.37]  cpu50 -6.54 [-7.60..-5.48]  cpu95 -12.77 [-22.10..-3.45]
+  G-N          gpu_plant50 -0.26 [-0.63..+0.11]  gpu_plant95 +0.91 [+0.09..+1.73]  cpu_plant50 -0.22 [-0.25..-0.20]  gpu50 +0.74 [-0.91..+2.39]  gpu95 +2.72 [-4.54..+9.97]  cpu50 +1.70 [-0.90..+4.30]  cpu95 +5.62 [-1.30..+12.55]
+  A/A floor (6 pairs): gpu_plant50 1.04/3.35  gpu_plant95 4.40/19.94  cpu_plant50 0.62/0.90  gpu50 3.29/16.86  gpu95 11.22/51.96  cpu50 2.22/15.00  cpu95 9.65/43.90
+=== lotus-31: plant meshes 31; plant vertices off 406894, gate 363074 (-10.8 %), nogate 469832 (+15.5 %); 12 pages, non-pinned load median 40 % (flagged: r1p3 nogate, r1p4 gate)
+  gate - off   gpu_plant50 +0.20 [+0.10..+0.30]  gpu_plant95 +2.33 [+0.35..+4.31]  cpu_plant50 -0.46 [-0.93..+0.00]  gpu50 +0.54 [+0.25..+0.82]  gpu95 +6.07 [+1.45..+10.70]  cpu50 -0.24 [-0.25..-0.23]  cpu95 +2.85 [+0.25..+5.45]
+  nogate - off gpu_plant50 +2.75 [+1.20..+4.30]  gpu_plant95 +11.18 [+7.79..+14.58]  cpu_plant50 +0.29 [+0.25..+0.33]  gpu50 +6.17 [+1.44..+10.91]  gpu95 +28.20 [+15.47..+40.92]  cpu50 +4.89 [-0.03..+9.80]  cpu95 +17.72 [+7.05..+28.40]
+  G-N          gpu_plant50 -2.56 [-4.01..-1.10]  gpu_plant95 -8.85 [-10.27..-7.44]  cpu_plant50 -0.75 [-1.25..-0.25]  gpu50 -5.64 [-10.09..-1.18]  gpu95 -22.13 [-30.22..-14.03]  cpu50 -5.12 [-10.05..-0.20]  cpu95 -14.87 [-22.95..-6.80]
+  A/A floor (6 pairs): gpu_plant50 0.66/4.51  gpu_plant95 3.83/20.29  cpu_plant50 0.38/1.45  gpu50 1.24/16.81  gpu95 4.61/65.06  cpu50 1.10/17.90  cpu95 2.65/45.30
+=== hornwort-8: plant meshes 8; plant vertices off 424810, gate 424148 (-0.2 %), nogate 424148 (-0.2 %); 12 pages, non-pinned load median 27 % (flagged: none)
+  gate - off   gpu_plant50 +1.53 [+0.88..+2.18]  gpu_plant95 +1.00 [+0.41..+1.58]  cpu_plant50 -0.36 [-0.55..-0.17]  gpu50 +1.23 [-0.57..+3.02]  gpu95 +0.84 [-1.94..+3.61]  cpu50 -0.41 [-1.27..+0.45]  cpu95 -1.05 [-1.65..-0.45]
+  nogate - off gpu_plant50 +0.46 [-0.52..+1.44]  gpu_plant95 +0.23 [-3.16..+3.62]  cpu_plant50 -0.45 [-0.57..-0.32]  gpu50 -0.79 [-2.33..+0.76]  gpu95 -3.27 [-8.98..+2.45]  cpu50 -1.31 [-1.35..-1.27]  cpu95 -3.40 [-5.25..-1.55]
+  G-N          gpu_plant50 +1.07 [+0.75..+1.40]  gpu_plant95 +0.77 [-2.04..+3.57]  cpu_plant50 +0.09 [-0.23..+0.40]  gpu50 +2.01 [+1.76..+2.27]  gpu95 +4.11 [+1.17..+7.05]  cpu50 +0.90 [+0.07..+1.72]  cpu95 +2.35 [-0.10..+4.80]
+  A/A floor (6 pairs): gpu_plant50 1.80/2.92  gpu_plant95 3.37/7.18  cpu_plant50 0.30/1.35  gpu50 3.67/6.60  gpu95 8.80/15.64  cpu50 2.05/3.25  cpu95 5.50/12.10
+=== hornwort-14: plant meshes 14; plant vertices off 718037, gate 720608 (+0.4 %), nogate 723702 (+0.8 %); 12 pages, non-pinned load median 19 % (flagged: r2p4 gate)
+  gate - off   gpu_plant50 +2.99 [+2.46..+3.53]  gpu_plant95 +5.03 [+3.18..+6.89]  cpu_plant50 +0.40 [+0.30..+0.50]  gpu50 +4.16 [+1.54..+6.77]  gpu95 +7.54 [+3.20..+11.88]  cpu50 +2.66 [+0.18..+5.15]  cpu95 +5.30 [+2.55..+8.05]
+  nogate - off gpu_plant50 +1.97 [+0.17..+3.76]  gpu_plant95 +6.17 [+3.10..+9.23]  cpu_plant50 +0.15 [-0.55..+0.85]  gpu50 +3.18 [+2.02..+4.35]  gpu95 +6.20 [+1.75..+10.65]  cpu50 +1.97 [+1.77..+2.18]  cpu95 +1.38 [+0.65..+2.10]
+  G-N          gpu_plant50 +1.03 [-1.30..+3.35]  gpu_plant95 -1.14 [-6.06..+3.78]  cpu_plant50 +0.25 [-0.35..+0.85]  gpu50 +0.97 [-2.82..+4.76]  gpu95 +1.34 [-7.45..+10.13]  cpu50 +0.69 [-1.60..+2.97]  cpu95 +3.92 [+0.45..+7.40]
+  A/A floor (6 pairs): gpu_plant50 1.51/4.75  gpu_plant95 3.51/14.63  cpu_plant50 0.55/1.30  gpu50 0.88/11.76  gpu95 5.86/27.87  cpu50 2.22/9.15  cpu95 5.35/14.00
+=== hornwort-22: plant meshes 22; plant vertices off 1151070, gate 992936 (-13.7 %), nogate 1142978 (-0.7 %); 12 pages, non-pinned load median 20 % (flagged: r2p0 off, r2p2 nogate)
+  gate - off   gpu_plant50 +0.72 [-0.55..+1.99]  gpu_plant95 -1.92 [-5.26..+1.42]  cpu_plant50 +0.06 [+0.05..+0.08]  gpu50 -1.07 [-3.46..+1.33]  gpu95 -5.00 [-11.49..+1.50]  cpu50 -2.14 [-3.77..-0.50]  cpu95 -3.95 [-8.30..+0.40]
+  nogate - off gpu_plant50 +2.79 [+2.59..+2.99]  gpu_plant95 +4.08 [+0.95..+7.20]  cpu_plant50 +0.05 [+0.05..+0.05]  gpu50 +3.03 [+1.95..+4.11]  gpu95 +5.29 [+0.86..+9.72]  cpu50 +1.41 [-0.47..+3.30]  cpu95 +2.35 [-0.50..+5.20]
+  G-N          gpu_plant50 -2.08 [-3.15..-1.00]  gpu_plant95 -6.00 [-12.46..+0.47]  cpu_plant50 +0.01 [+0.00..+0.03]  gpu50 -4.10 [-7.58..-0.62]  gpu95 -10.29 [-21.22..+0.64]  cpu50 -3.55 [-7.07..-0.03]  cpu95 -6.30 [-13.50..+0.90]
+  A/A floor (6 pairs): gpu_plant50 0.32/3.09  gpu_plant95 4.29/13.64  cpu_plant50 0.60/0.90  gpu50 0.43/8.14  gpu95 4.31/23.81  cpu50 0.97/7.80  cpu95 2.30/12.20
+=== hornwort-31: plant meshes 31; plant vertices off 1676826, gate 1438956 (-14.2 %), nogate 1658233 (-1.1 %); 12 pages, non-pinned load median 20 % (flagged: none)
+  gate - off   gpu_plant50 +1.50 [+1.05..+1.94]  gpu_plant95 +4.06 [+2.67..+5.44]  cpu_plant50 +0.09 [-0.10..+0.27]  gpu50 +1.64 [+0.94..+2.35]  gpu95 +1.69 [+0.76..+2.63]  cpu50 +0.52 [-0.00..+1.05]  cpu95 -0.40 [-1.65..+0.85]
+  nogate - off gpu_plant50 +2.26 [+2.18..+2.34]  gpu_plant95 +4.75 [+4.56..+4.93]  cpu_plant50 +0.31 [-0.12..+0.75]  gpu50 +2.04 [+1.59..+2.50]  gpu95 +3.00 [+2.42..+3.58]  cpu50 +0.56 [+0.38..+0.75]  cpu95 +1.20 [+0.85..+1.55]
+  G-N          gpu_plant50 -0.77 [-1.29..-0.24]  gpu_plant95 -0.69 [-2.26..+0.88]  cpu_plant50 -0.23 [-0.48..+0.02]  gpu50 -0.40 [-1.56..+0.76]  gpu95 -1.31 [-2.82..+0.20]  cpu50 -0.04 [-0.75..+0.67]  cpu95 -1.60 [-2.50..-0.70]
+  A/A floor (6 pairs): gpu_plant50 0.15/2.08  gpu_plant95 2.37/13.74  cpu_plant50 0.25/0.45  gpu50 0.42/5.05  gpu95 4.22/18.48  cpu50 0.70/3.40  cpu95 2.75/5.00
+
+GPU timer coverage over every page: 100.0 % valid (worst page 100.0 %)
+dist id: {"bytes": 63510132, "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\gate-build\\dist-gate", "files": 1913, "sha256": "984ada358144489931a3792f484184efc40fab2aa14d27a8575a1b8f745742b0", "srcSha": "a761d3dc6d22dd09f30d38b545c1ae83413c8b6b", "srcShaFrom": "--src-sha"}

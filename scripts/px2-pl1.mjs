@@ -5,11 +5,11 @@
 // two conditions alternate in shuffled blocks per frame: `all` (everything drawn) and `noplants` (plant meshes hidden), so the plant share of CPU and GPU is measured in the same frames in
 // both flag states and the page-to-page offset cancels in (all - noplants). Per frame: CPU ms (viewer.draw), GPU ms (EXT_disjoint_timer_query_webgl2, diagnostic, read three frames late),
 // draw calls and triangles; plus the plant mesh inventory (meshes, triangles, vertices by mesh). Analysis: python scripts/px2-pl1-analyze.py <out>
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { tmpdir } from 'node:os';
+import { tmpdir, cpus } from 'node:os';
 import { join, extname } from 'node:path';
 import { killProfile, reapOnExit, reapStale } from './edge-reap.mjs';
 import { distId } from './px2-dist-id.mjs';
@@ -58,6 +58,9 @@ const PAGE = frames => `(async () => {
   return { conds, inv, canvas: [v.renderer.domElement.width, v.renderer.domElement.height], L, gpuCoverage: cov };
 })()`;
 
+// machine load during a run (other lanes' browser jobs, QA headless Chrome): CPU time of all cores and of the pinned cores 4,6,8,10 between the start and the end of the measured page, plus the chrome / msedge / node process counts at the start and end
+const loadSnap = () => { const procs = {}; try { for (const l of execFileSync('tasklist', ['/FO', 'CSV', '/NH'], { encoding: 'utf8' }).split('\n')) { const m = l.match(/^"([^"]+)"/); if (m && /^(chrome|msedge|node)\.exe$/i.test(m[1])) procs[m[1].toLowerCase()] = (procs[m[1].toLowerCase()] ?? 0) + 1; } } catch {} return { cpus: cpus().map(c => ({ ...c.times })), procs, t: Date.now() }; };
+const loadDiff = (a, b) => { const u = (x, y) => { const tot = ['user', 'nice', 'sys', 'idle', 'irq'].reduce((s, k) => s + (y[k] - x[k]), 0), idle = y.idle - x.idle; return tot > 0 ? 100 * (1 - idle / tot) : 0; }; const per = a.cpus.map((c, i) => u(c, b.cpus[i])); const pin = [4, 6, 8, 10].filter(i => i < per.length).map(i => per[i]); const oth = per.filter((_, i) => ![4, 6, 8, 10].includes(i)); return { machinePct: +(per.reduce((s, x) => s + x, 0) / per.length).toFixed(1), pinnedPct: +(pin.reduce((s, x) => s + x, 0) / pin.length).toFixed(1), nonPinnedPct: +(oth.reduce((s, x) => s + x, 0) / oth.length).toFixed(1), procsStart: a.procs, procsEnd: b.procs, seconds: +((b.t - a.t) / 1000).toFixed(1) }; };
 async function run(flag) {
   const profile = mkdtempSync(join(tmpdir(), 'pxl-'));
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
@@ -70,6 +73,7 @@ async function run(flag) {
     const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
     ws = new WebSocket(`ws://127.0.0.1:${port}${path}`); await new Promise((a, b) => { ws.onopen = a; ws.onerror = b; });
     let id = 0; const pend = new Map(); ws.onmessage = e => { const m = JSON.parse(e.data); const p = m.id && pend.get(m.id); if (p) { pend.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); } };
+    ws.onclose = () => { for (const p of pend.values()) p.rej(new Error('browser connection closed (profile reaped or browser died)')); pend.clear(); }; // a killed browser must fail the page (retry), not hang it
     const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const i = ++id; pend.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
     const { targetId } = await send('Target.createTarget', { url: 'about:blank' }); const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const s = (m, p) => send(m, p, sessionId); await s('Page.enable'); await s('Runtime.enable');
@@ -78,16 +82,16 @@ async function run(flag) {
     await s('Page.navigate', { url: base }); await sleep(1500);
     await ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(SCENE, 'utf8'))}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
     await s('Page.addScriptToEvaluateOnNewDocument', { source: SEEDER });
-    await s('Page.navigate', { url: base + ({ on: '?pl1=all', def: '?pl1=all', full: '?pl1=all&pl1d=1' }[flag] ?? '?x=1') }); // def = PL2's trimmed default (pl1d 0.4), full = pl1d=1 (the first-look detail)
+    await s('Page.navigate', { url: base + ({ on: '?pl1=all', def: '?pl1=all', full: '?pl1=all&pl1d=1', gate: '?pl1=all', nogate: '?pl1=all&pl1g=0' }[flag] ?? '?x=1') }); // def = PL2's trimmed default (pl1d 0.4), full = pl1d=1 (the first-look detail)
     for (let i = 0; i < 600; i++) { if (await ev('!!window.__gb && !!__gb.viewer && __gb.viewer.renderer.info.render.calls > 0').catch(() => false)) break; await sleep(250); }
     for (let i = 0; i < 40; i++) { await ev("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); 1"); await sleep(500); if (await ev(`__gb.viewer.renderer.domElement.width > ${Math.round(W * 0.85)}`)) break; } await sleep(4000);
     const pl1 = await ev('document.location.search');
-    const r = await ev(PAGE(FR)); r.search = pl1; return r;
+    const L0 = loadSnap(); const r = await ev(PAGE(FR)); r.search = pl1; r.load = loadDiff(L0, loadSnap()); return r;
   } finally { try { ws?.close(); } catch {} killProfile(profile); try { rmSync(profile, { recursive: true, force: true }); } catch {} }
 }
 for (let rep = 1; rep <= REPS; rep++) for (let pos = 0; pos < ORDER.length; pos++) {
   const flag = ORDER[pos]; let r; try { r = await run(flag); } catch (e) { console.log(`run failed (${String(e.message).slice(0, 160)}); one retry`); r = await run(flag); }
   r.flag = flag; r.rep = rep; r.pos = pos; r.distId = ID; writeFileSync(join(OUT, `run-r${rep}-p${pos}-${flag}.json.gz`), gzipSync(JSON.stringify(r)));
-  console.log(`r${rep} p${pos} ${flag}: GPU coverage ${r.gpuCoverage.valid}/${r.gpuCoverage.total} (disjoint ${r.gpuCoverage.disjoint}, lost ${r.gpuCoverage.lost}); ${r.search} plant meshes ${r.inv.meshes}, ${r.inv.verts} verts, ${Math.round(r.inv.tris)} tris`);
+  console.log(`r${rep} p${pos} ${flag}: load ${r.load.pinnedPct}% pinned / ${r.load.nonPinnedPct}% other cores; GPU coverage ${r.gpuCoverage.valid}/${r.gpuCoverage.total} (disjoint ${r.gpuCoverage.disjoint}, lost ${r.gpuCoverage.lost}); ${r.search} plant meshes ${r.inv.meshes}, ${r.inv.verts} verts, ${Math.round(r.inv.tris)} tris`);
 }
 srv.close(); process.exit(0);

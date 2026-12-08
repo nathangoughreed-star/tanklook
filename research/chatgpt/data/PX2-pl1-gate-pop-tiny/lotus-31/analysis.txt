@@ -1,0 +1,92 @@
+﻿distId: {"bytes": 63510132, "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\gate-build\\dist-gate", "files": 1913, "sha256": "984ada358144489931a3792f484184efc40fab2aa14d27a8575a1b8f745742b0", "srcSha": "a761d3dc6d22dd09f30d38b545c1ae83413c8b6b", "srcShaFrom": "--src-sha"}
+page gate: ?pl1=all, start 8 plants, 46 steps, load during page: non-pinned cores 29.7 %, machine 36 %
+page nogate: ?pl1=all&pl1g=0, start 8 plants, 46 steps, load during page: non-pinned cores 18.4 %, machine 25 %
+page off: ?x=1, start 8 plants, 46 steps, load during page: non-pinned cores 17.4 %, machine 24.4 %
+
+step                 expected detail  re-key | gate   quiet ms / max gap ms / cpu p50 | nogate quiet ms / max gap ms / cpu p50 | off    quiet ms / max gap ms / cpu p50 
+add     8 ->  9      0.40 -> 0.40           |    15.9 /   825.5 /     21  kept 0/8 v+7287|    22.3 /   784.3 /   19.7  kept 0/8 v+7287|      27 /   735.1 /   18.9  kept 0/8 v+4781
+add     9 -> 10      0.40 -> 0.35     YES   |      32 /   106.3 /   21.8  kept 9/9 v+5834|    35.1 /    88.6 /   17.5  kept 9/9 v+6560|    32.5 /    89.9 /   16.8  kept 9/9 v+4312
+add    10 -> 11      0.35 -> 0.35           |    32.4 /    72.1 /   15.5  kept 10/10 v+5834|    32.5 /    70.6 /   16.8  kept 10/10 v+6560|      19 /    71.9 /   18.5  kept 10/10 v+4312
+add    11 -> 12      0.35 -> 0.35           |    25.2 /      89 /   19.3  kept 11/11 v+6510|    23.5 /    71.1 /   17.6  kept 11/11 v+7288|    29.1 /    70.9 /   18.9  kept 11/11 v+4816
+add    12 -> 13      0.35 -> 0.30     YES   |    18.8 /      71 /     19  kept 12/12 v+5526|    18.8 /    87.6 /   16.1  kept 12/12 v+6558|    28.8 /      73 /   18.6  kept 12/12 v+4242
+add    13 -> 14      0.30 -> 0.30           |    31.1 /    72.5 /   18.1  kept 13/13 v+5251|    25.4 /    70.7 /   17.1  kept 13/13 v+6195|    24.5 /    70.3 /   18.4  kept 13/13 v+4025
+add    14 -> 15      0.30 -> 0.25     YES   |    22.5 /    87.9 /   18.1  kept 14/14 v+5300|      21 /    71.1 /   17.9  kept 14/14 v+6558|    31.7 /    70.7 /   17.8  kept 14/14 v+4242
+add    15 -> 16      0.25 -> 0.25           |    31.5 /   107.6 /   19.5  kept 15/15 v+5732|    24.5 /   105.6 /   18.7  kept 15/15 v+6924|    22.7 /    88.3 /   16.6  kept 15/15 v+4564
+add    16 -> 17      0.25 -> 0.25           |    29.6 /    71.3 /   20.9  kept 16/16 v+5300|    25.6 /    88.4 /   17.6  kept 16/16 v+6558|    33.1 /    71.1 /   17.8  kept 16/16 v+4242
+add    17 -> 18      0.25 -> 0.20     YES   |    24.9 /    89.5 /   36.6  kept 17/17 v+4906|    22.8 /    88.4 /     18  kept 17/17 v+6558|      32 /      71 /   18.5  kept 17/17 v+4242
+add    18 -> 19      0.20 -> 0.20           |    32.9 /    88.9 /   20.6  kept 18/18 v+4727|    30.8 /    70.8 /   17.8  kept 18/18 v+6195|    33.6 /    72.2 /   17.7  kept 18/18 v+4025
+add    19 -> 20      0.20 -> 0.20           |    31.1 /   123.7 /   18.4  kept 19/19 v+19271|    32.8 /   107.2 /   17.5  kept 19/19 v+22024|    24.5 /   105.1 /   17.4  kept 19/19 v+19271
+add    20 -> 21      0.20 -> 0.15     YES   |    24.8 /   105.8 /   25.7  kept 20/20 v+16825|    19.7 /   106.4 /   18.4  kept 20/20 v+20190|    30.3 /   107.5 /   18.3  kept 20/20 v+16825
+add    21 -> 22      0.15 -> 0.15           |    29.5 /    36.1 /   17.2  kept 21/21 v+2572|    21.5 /    35.4 /   16.6  kept 21/21 v+3004|    25.9 /    35.4 /   17.7  kept 21/21 v+2176
+add    22 -> 23      0.15 -> 0.15           |    24.6 /     141 /   19.2  kept 22/22 v+57090|    26.5 /   142.9 /   18.8  kept 22/22 v+66605|    25.1 /   158.8 /   18.7  kept 22/22 v+68430
+add    23 -> 24      0.15 -> 0.10     YES   |    19.2 /   108.9 /   21.2  kept 23/23 v+12085|    26.5 /    89.4 /   17.1  kept 23/23 v+12085|    17.8 /   106.4 /   17.3  kept 23/23 v+12085
+add    24 -> 25      0.10 -> 0.10           |    32.5 /   106.8 /   18.9  kept 24/24 v+17925|    24.4 /     107 /     17  kept 24/24 v+21510|    20.6 /    88.7 /   19.6  kept 24/24 v+17925
+add    25 -> 26      0.10 -> 0.05     YES   |    20.8 /    35.5 /   18.7  kept 25/25 v+2232|    30.4 /    36.3 /   18.1  kept 25/25 v+3060|    29.1 /    35.2 /   18.3  kept 25/25 v+2232
+add    26 -> 27      0.05 -> 0.05           |    18.1 /   176.6 /   32.6  kept 26/26 v+57090|    24.3 /   159.3 /   17.2  kept 26/26 v+66605|    18.9 /   229.3 /   19.8  kept 26/26 v+68430
+add    27 -> 28      0.05 -> 0.05           |    19.8 /   112.5 /   21.3  kept 27/27 v+12085|    24.9 /    88.9 /   16.1  kept 27/27 v+14502|    33.1 /   106.3 /   18.4  kept 27/27 v+12085
+add    28 -> 29      0.05 -> 0.00     YES   |    21.5 /   106.1 /   19.6  kept 28/28 v+16825|    24.8 /    88.3 /   17.9  kept 28/28 v+20190|    27.9 /     109 /     19  kept 28/28 v+16825
+add    29 -> 30      0.00 -> 0.00           |    20.2 /    35.5 /   20.2  kept 29/29 v+1984|    22.1 /    35.2 /   17.6  kept 29/29 v+2720|    23.7 /      36 /   19.5  kept 29/29 v+1984
+add    30 -> 31      0.00 -> 0.00           |    31.4 /   124.8 /   20.3  kept 30/30 v+57090|    19.2 /   141.2 /   17.3  kept 30/30 v+66605|    33.6 /   161.5 /   18.8  kept 30/30 v+68430
+remove 31 -> 30      0.00 -> 0.00           |    30.6 /    71.5 /   18.5  kept 30/31 v-57090|    31.2 /    70.9 /   17.4  kept 30/31 v-66605|    27.5 /    70.5 /   18.4  kept 30/31 v-68430
+remove 30 -> 29      0.00 -> 0.00           |    25.1 /    35.4 /   15.4  kept 29/30 v-1984|    30.4 /    35.4 /   16.7  kept 29/30 v-2720|    23.1 /    35.1 /   19.3  kept 29/30 v-1984
+remove 29 -> 28      0.05 -> 0.00     YES   |    30.8 /    52.6 /     20  kept 28/29 v-16825|    28.7 /    71.7 /   17.6  kept 28/29 v-20190|    34.7 /    71.6 /     18  kept 28/29 v-16825
+remove 28 -> 27      0.05 -> 0.05           |    18.5 /    77.6 /   24.4  kept 27/28 v-12085|    26.7 /      70 /   17.9  kept 27/28 v-14502|    31.7 /    70.7 /   18.8  kept 27/28 v-12085
+remove 27 -> 26      0.05 -> 0.05           |    18.2 /    72.2 /   34.3  kept 26/27 v-57090|    30.7 /    73.7 /   18.1  kept 26/27 v-66605|      34 /    53.3 /   17.7  kept 26/27 v-68430
+remove 26 -> 25      0.10 -> 0.05     YES   |    29.5 /      36 /   18.9  kept 25/26 v-2232|     9.2 /      36 /     18  kept 25/26 v-3060|    33.1 /    35.4 /   17.6  kept 25/26 v-2232
+remove 25 -> 24      0.10 -> 0.10           |    33.6 /    53.1 /   17.8  kept 24/25 v-17925|    23.9 /    71.7 /   19.5  kept 24/25 v-21510|    26.9 /    70.6 /   16.8  kept 24/25 v-17925
+remove 24 -> 23      0.15 -> 0.10     YES   |    20.6 /    53.6 /     20  kept 23/24 v-12085|    34.8 /    53.5 /   18.2  kept 23/24 v-12085|    21.4 /    70.2 /   16.8  kept 23/24 v-12085
+remove 23 -> 22      0.15 -> 0.15           |      25 /    79.5 /   41.9  kept 22/23 v-57090|    26.3 /    72.2 /   16.5  kept 22/23 v-66605|    23.7 /    52.7 /   17.7  kept 22/23 v-68430
+remove 22 -> 21      0.15 -> 0.15           |    28.9 /    38.3 /   41.7  kept 21/22 v-2572|    32.2 /    35.7 /   16.7  kept 21/22 v-3004|    25.9 /    35.3 /   16.9  kept 21/22 v-2176
+remove 21 -> 20      0.20 -> 0.15     YES   |    26.5 /    87.9 /   31.9  kept 20/21 v-16825|    32.5 /    70.6 /   19.3  kept 20/21 v-20190|    34.3 /    53.7 /   17.9  kept 20/21 v-16825
+remove 20 -> 19      0.20 -> 0.20           |    19.1 /    73.1 /   36.2  kept 19/20 v-19271|    28.9 /    70.7 /   18.7  kept 19/20 v-22024|    20.9 /    72.5 /   19.1  kept 19/20 v-19271
+remove 19 -> 18      0.20 -> 0.20           |    25.2 /      71 /   23.7  kept 18/19 v-4727|    20.6 /    70.4 /   17.6  kept 18/19 v-6195|    30.8 /      54 /     18  kept 18/19 v-4025
+remove 18 -> 17      0.25 -> 0.20     YES   |    22.4 /      71 /   40.4  kept 17/18 v-4906|    29.1 /    71.4 /   16.9  kept 17/18 v-6558|    22.3 /    70.7 /   17.5  kept 17/18 v-4242
+remove 17 -> 16      0.25 -> 0.25           |    32.3 /    89.2 /     30  kept 16/17 v-5300|    29.5 /    70.6 /   16.8  kept 16/17 v-6558|    34.4 /    54.3 /   17.3  kept 16/17 v-4242
+remove 16 -> 15      0.25 -> 0.25           |    33.1 /      88 /   31.8  kept 15/16 v-5732|    35.4 /    52.9 /   16.9  kept 15/16 v-6924|    23.8 /    72.5 /   16.8  kept 15/16 v-4564
+remove 15 -> 14      0.30 -> 0.25     YES   |    17.7 /    70.8 /   33.9  kept 14/15 v-5300|    20.6 /    52.7 /   17.6  kept 14/15 v-6558|    20.9 /    53.6 /   16.8  kept 14/15 v-4242
+remove 14 -> 13      0.30 -> 0.30           |    28.7 /    70.9 /   24.4  kept 13/14 v-5251|    33.3 /    71.1 /     16  kept 13/14 v-6195|    34.4 /    52.7 /   18.5  kept 13/14 v-4025
+remove 13 -> 12      0.35 -> 0.30     YES   |      21 /    72.1 /   36.1  kept 12/13 v-5526|    29.2 /    52.2 /   17.6  kept 12/13 v-6558|    25.6 /    53.1 /   17.5  kept 12/13 v-4242
+remove 12 -> 11      0.35 -> 0.35           |    23.4 /    70.5 /   29.7  kept 11/12 v-6510|    19.5 /    52.6 /   16.9  kept 11/12 v-7288|    30.6 /    53.8 /   17.2  kept 11/12 v-4816
+remove 11 -> 10      0.35 -> 0.35           |    28.4 /      70 /   31.7  kept 10/11 v-5834|    35.6 /    52.4 /   17.1  kept 10/11 v-6560|    27.4 /    70.6 /   18.9  kept 10/11 v-4312
+remove 10 ->  9      0.40 -> 0.35     YES   |    23.2 /    73.8 /   26.7  kept 9/10 v-5834|    34.4 /    53.2 /     16  kept 9/10 v-6560|    27.3 /    53.1 /   18.6  kept 9/10 v-4312
+remove  9 ->  8      0.40 -> 0.40           |    19.8 /    70.7 /   19.8  kept 8/9 v-7287|    30.7 /    53.6 /   16.1  kept 8/9 v-7287|    32.9 /    53.6 /   18.3  kept 8/9 v-4781
+
+summary (ms): re-key steps vs the others, per flag: median / max of quiet time and of the longest rAF gap
+  gate    re-key    n=16  quiet median    22.4 max    32.0   max-gap median    72.9 max   108.9
+  gate    no re-key n=30  quiet median    28.5 max    33.6   max-gap median    72.8 max   825.5
+  nogate  re-key    n=16  quiet median    27.6 max    35.1   max-gap median    71.2 max   106.4
+  nogate  no re-key n=30  quiet median    26.4 max    35.6   max-gap median    70.8 max   784.3
+  off     re-key    n=16  quiet median    29.0 max    34.7   max-gap median    70.7 max   109.0
+  off     no re-key n=30  quiet median    26.9 max    34.4   max-gap median    70.7 max   735.1
+  gate minus nogate (same step), max rAF gap ms: re-key steps median 9.0 max 20.6; other steps median 2.2 max 41.2
+  gate minus nogate (same step), time to quiet ms: re-key steps median -3.2 max 20.3; other steps median -1.5 max 12.2
+
+rebuild check: plant geometries of the scene before the edit that are still the same objects after it (kept / before); a re-key replaces every plant geometry, an ordinary add keeps them all
+  gate    re-key    steps 16: fraction of old plant geometries kept median 0.98 min 0.90 max 1.00; net plant-vertex change median +0
+  gate    no re-key steps 30: fraction of old plant geometries kept median 0.97 min 0.00 max 1.00; net plant-vertex change median +0
+  nogate  re-key    steps 16: fraction of old plant geometries kept median 0.98 min 0.90 max 1.00; net plant-vertex change median +0
+  nogate  no re-key steps 30: fraction of old plant geometries kept median 0.97 min 0.00 max 1.00; net plant-vertex change median +0
+  off     re-key    steps 16: fraction of old plant geometries kept median 0.98 min 0.90 max 1.00; net plant-vertex change median +0
+  off     no re-key steps 30: fraction of old plant geometries kept median 0.97 min 0.00 max 1.00; net plant-vertex change median +0
+
+stills: pixels (700 px wide stills, any channel differing by more than 6) that change between BEFORE and AFTER OUTSIDE the new plant's footprint (footprint = nogate before/after difference, dilated 8 px)
+  add    10 -> 11  re-key expected False  outside footprint: gate 0 px (max 3); nogate 0 px (max 3); off 0 px (max 3)
+  add    14 -> 15  re-key expected True   outside footprint: gate 0 px (max 1); nogate 0 px (max 1); off 0 px (max 1)
+  add    15 -> 16  re-key expected False  outside footprint: gate 0 px (max 2); nogate 0 px (max 1); off 0 px (max 2)
+  add    21 -> 22  re-key expected False  outside footprint: gate 0 px (max 1); nogate 0 px (max 1); off 0 px (max 1)
+  add    22 -> 23  re-key expected False  outside footprint: gate 0 px (max 1); nogate 0 px (max 2); off 0 px (max 1)
+  add    28 -> 29  re-key expected True   outside footprint: gate 0 px (max 2); nogate 0 px (max 2); off 0 px (max 2)
+  add    29 -> 30  re-key expected False  outside footprint: gate 0 px (max 2); nogate 0 px (max 4); off 0 px (max 2)
+  add    30 -> 31  re-key expected False  outside footprint: gate 0 px (max 1); nogate 0 px (max 1); off 0 px (max 2)
+  add     8 ->  9  re-key expected False  outside footprint: gate 0 px (max 1); nogate 0 px (max 1); off 0 px (max 1)
+  add     9 -> 10  re-key expected True   outside footprint: gate 0 px (max 6); nogate 0 px (max 1); off 0 px (max 1)
+  remove 10 ->  9  re-key expected True   outside footprint: gate 0 px (max 6); nogate 0 px (max 1); off 0 px (max 1)
+  remove 11 -> 10  re-key expected False  outside footprint: gate 0 px (max 3); nogate 0 px (max 3); off 0 px (max 3)
+  remove 15 -> 14  re-key expected True   outside footprint: gate 0 px (max 1); nogate 0 px (max 1); off 0 px (max 1)
+  remove 16 -> 15  re-key expected False  outside footprint: gate 0 px (max 1); nogate 0 px (max 1); off 0 px (max 1)
+  remove 22 -> 21  re-key expected False  outside footprint: gate 0 px (max 1); nogate 0 px (max 1); off 0 px (max 1)
+  remove 23 -> 22  re-key expected False  outside footprint: gate 0 px (max 1); nogate 0 px (max 2); off 0 px (max 1)
+  remove 29 -> 28  re-key expected True   outside footprint: gate 0 px (max 2); nogate 0 px (max 2); off 0 px (max 2)
+  remove 30 -> 29  re-key expected False  outside footprint: gate 0 px (max 2); nogate 0 px (max 4); off 0 px (max 2)
+  remove 31 -> 30  re-key expected False  outside footprint: gate 0 px (max 1); nogate 0 px (max 1); off 0 px (max 2)
+  remove  9 ->  8  re-key expected False  outside footprint: gate 0 px (max 0); nogate 0 px (max 1); off 0 px (max 0)
