@@ -17,27 +17,72 @@ const isEntry = (e: unknown): e is LibEntry => {
   return !!x && typeof x.id === 'string' && typeof x.name === 'string' && typeof x.saved === 'number' && typeof x.thumb === 'string';
 };
 
-/** Saved tanks, newest first. */
-export function listLib(st: St = ls()): LibEntry[] {
+const PAYLOAD_PREFIX = 'tanklook.lib.';
+/** The index as stored (no repair, no write): what a save merges into. */
+function readIndex(st: St): LibEntry[] {
   try {
     const a: unknown = JSON.parse(st?.getItem(LIB_KEY) ?? '[]');
-    return Array.isArray(a) ? a.filter(isEntry).sort((p, q) => q.saved - p.saved) : [];
+    return Array.isArray(a) ? a.filter(isEntry) : [];
   } catch { return []; }
+}
+const badOrphans = new Set<string>();   // `id:length` of payloads that did not parse, so a listing does not re-parse them every time
+
+/** Orphan repair (R340): a payload `tanklook.lib.<id>` that parses as a scene but has no index entry (a concurrent save once dropped it)
+ *  gets an entry again, with the scene's own name and the time it was found. Writes the index once, never touches or deletes a payload;
+ *  a deleted tank has no payload (deleteFromLib removes it), so it is not brought back. Storage without key enumeration is skipped. */
+function repairOrphans(st: St, list: LibEntry[]): LibEntry[] {
+  try {
+    if (!st || typeof st.length !== 'number' || typeof st.key !== 'function') return list;
+    const known = new Set(list.map(x => x.id)), found: LibEntry[] = [];
+    for (let i = 0; i < st.length; i++) {
+      const k = st.key(i);
+      if (!k || !k.startsWith(PAYLOAD_PREFIX)) continue;
+      const id = k.slice(PAYLOAD_PREFIX.length), txt = st.getItem(k);
+      if (!id || known.has(id) || txt == null || badOrphans.has(`${id}:${txt.length}`)) continue;
+      try {
+        const { scene } = parseScene(txt);
+        found.push({ id, name: scene.name || 'Recovered tank', saved: Date.now(), thumb: '', tanks: scene.tanks.length });
+      } catch { badOrphans.add(`${id}:${txt.length}`); }
+    }
+    if (!found.length) return list;
+    const merged = [...found, ...readIndex(st).filter(x => !found.some(f => f.id === x.id))];
+    try { st.setItem(LIB_KEY, JSON.stringify(merged)); } catch { /* storage full: still list them this time */ }
+    return merged;
+  } catch { return list; }
+}
+
+/** Saved tanks, newest first (payload-backed tanks missing from the index are put back, see repairOrphans). */
+export function listLib(st: St = ls()): LibEntry[] {
+  try { return repairOrphans(st, readIndex(st)).sort((p, q) => q.saved - p.saved); } catch { return []; }
+}
+
+const MERGE_TRIES = 3;
+/** Put `e` at the top of the index as it is NOW (re-read, so another tab's entry survives), then read it back; a tab that wrote
+ *  in between could have replaced the index, so merge again (up to MERGE_TRIES). False when the entry never stuck. */
+function mergeIntoIndex(st: Storage, e: LibEntry): boolean {
+  for (let i = 0; i < MERGE_TRIES; i++) {
+    st.setItem(LIB_KEY, JSON.stringify([e, ...readIndex(st).filter(x => x.id !== e.id)]));
+    if (readIndex(st).some(x => x.id === e.id && x.saved === e.saved)) return true;
+  }
+  return false;
 }
 
 /** Save under `id` (replacing it) or as a new entry. Throws a readable error when storage is full or blocked. */
 export function saveToLib(scene: Scene, thumb: string, id?: string, st: St = ls()): LibEntry {
   if (!st) throw new Error('This browser is blocking site storage, so tanks can’t be saved here. Use Download to keep a file.');
   const e: LibEntry = { id: id ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: scene.name, saved: Date.now(), thumb, tanks: scene.tanks.length };
-  const list = listLib(st), prev = st.getItem(sceneKey(e.id)), prevIndex = st.getItem(LIB_KEY);
+  const prev = st.getItem(sceneKey(e.id)), prevEntry = readIndex(st).find(x => x.id === e.id);
+  let ok = false;
   try {
     st.setItem(sceneKey(e.id), JSON.stringify(scene));
-    st.setItem(LIB_KEY, JSON.stringify([e, ...list.filter(x => x.id !== e.id)]));
-  } catch {
-    // put back what was there, so a half-written save never leaves a picture without its tank
+    ok = mergeIntoIndex(st, e);
+  } catch { /* handled below */ }
+  if (!ok) {
+    // put back only what is ours (this payload, this entry in the index as it is now), so another tab's work is never touched
     try {
       if (prev == null) st.removeItem(sceneKey(e.id)); else st.setItem(sceneKey(e.id), prev);
-      if (prevIndex == null) st.removeItem(LIB_KEY); else st.setItem(LIB_KEY, prevIndex);
+      const rest = readIndex(st).filter(x => x.id !== e.id), idx = prevEntry ? [prevEntry, ...rest] : rest;
+      if (idx.length || st.getItem(LIB_KEY) != null) st.setItem(LIB_KEY, JSON.stringify(idx));
     } catch { /* nothing more to do */ }
     throw new Error('This browser’s storage is full. Delete some saved tanks, or use Download to keep this one as a file.');
   }
@@ -54,7 +99,7 @@ export function loadFromLib(id: string, st: St = ls()) {
 export function deleteFromLib(id: string, st: St = ls()) {
   try {
     st?.removeItem(sceneKey(id));
-    st?.setItem(LIB_KEY, JSON.stringify(listLib(st).filter(x => x.id !== id)));
+    st?.setItem(LIB_KEY, JSON.stringify(readIndex(st).filter(x => x.id !== id)));
   } catch { /* storage blocked */ }
 }
 

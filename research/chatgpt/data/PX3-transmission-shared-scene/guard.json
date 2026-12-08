@@ -1,0 +1,81 @@
+{
+ "tool": "transmission-guard",
+ "dist": "dist-handle",
+ "when": "2026-12-08T18:22:33.624Z",
+ "checks": [
+  {
+   "name": "1 frosted route draws through transmission",
+   "ok": true,
+   "films": [
+    {
+     "transmission": 0.85,
+     "transparent": false
+    }
+   ],
+   "tracked": 1,
+   "hasTracker": true
+  },
+  {
+   "name": "2 frosted replacements: renderer texture count flat",
+   "ok": true,
+   "textures": [
+    98,
+    98,
+    98,
+    98,
+    98
+   ],
+   "geometries": 628
+  },
+  {
+   "name": "2 frosted replacements: targets released with their scene",
+   "ok": true,
+   "tracked": 6,
+   "released": 5,
+   "framesShown": 1,
+   "hasTracker": true
+  },
+  {
+   "name": "3 non-frost control: textures flat",
+   "ok": true,
+   "textures": [
+    111,
+    111,
+    111,
+    111,
+    111
+   ]
+  },
+  {
+   "name": "3 non-frost control: no transmission target ever bound by it",
+   "ok": true,
+   "trackedBefore": 6,
+   "trackedAfter": 6
+  },
+  {
+   "name": "4 two cameras: both frosted viewports drew through transmission",
+   "ok": true,
+   "viewports": 2,
+   "films": 2,
+   "trackedDelta": 2
+  },
+  {
+   "name": "4 two cameras: renderer texture count flat over replacements",
+   "ok": true,
+   "textures": [
+    115,
+    115,
+    115,
+    115,
+    115
+   ]
+  },
+  {
+   "name": "4 two cameras: live targets <= viewports shown (+ the single-camera scene replaced before pair mode)",
+   "ok": true,
+   "tracked": 19,
+   "released": 17
+  }
+ ],
+ "complete": true
+}

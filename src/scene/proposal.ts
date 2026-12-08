@@ -49,6 +49,13 @@ export function previewProposal(tank: TankSetup, p: Proposal): TankSetup {
   return ensureUids(t);
 }
 
+/** QA5 (QA-002 follow-up): the equipment model's lock intent as plain data: per category, its locked items (sorted); categories with none are omitted, so a missing gear model and an empty one read the same. */
+export const modelLockIntent = (t: TankSetup): Record<string, string[]> => {
+  const g = t.brief?.project?.gear ?? {}, out: Record<string, string[]> = {};
+  for (const cat of Object.keys(g).sort()) { const l = g[cat]?.locked; if (l?.length) out[cat] = [...l].sort(); }
+  return out;
+};
+
 export interface Check { ok: boolean; after: TankSetup; touches: Touches; /** tabs touched outside the scope */ outside: Tab[]; violations: Violation[] }
 
 /** Would applying `p` to `tank` stay inside its scope and keep every lock? Pure. A delta that edits `locks` is itself refused: a proposal never adds (or drops) a lock. */
@@ -58,6 +65,8 @@ export function checkProposal(tank: TankSetup, p: Proposal, lockBase?: TankSetup
   // always: handing lockViolations an explicit scene-lock object skips its own model merge, so any unrelated scene lock used to let a kept light / filter / heater change.
   const violations = lockViolations(lockBase ? ensureUids(structuredClone(lockBase)) : base, after, locksOf(base));
   if (!same(base.locks, after.locks)) violations.push({ kind: 'locks', target: 'locks', detail: 'A proposal cannot change locks.' });
+  // QA5: the same rule for the equipment model's lock intent (brief.project.gear[cat].locked), which `locks` does not carry: a proposal never adds, drops or replaces it either.
+  else if (!same(modelLockIntent(base), modelLockIntent(after))) violations.push({ kind: 'locks', target: 'locks', detail: 'A proposal cannot change locks.' });
   const outside = outOfScope(touches, p.scope);
   return { ok: !outside.length && !violations.length, after, touches, outside, violations };
 }

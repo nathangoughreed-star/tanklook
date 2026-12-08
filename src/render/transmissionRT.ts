@@ -14,7 +14,8 @@ import * as THREE from 'three';
 /** Per-renderer counters, readable as `renderer.__tx` (the guard script reads them): transmission targets seen, and released with their scene. */
 export type TxStats = { tracked: number; released: number };
 
-const owned = new WeakMap<object, { rts: Set<THREE.WebGLRenderTarget>; stats: TxStats }>();
+// scene -> each transmission target it owns, with the stats of the renderer that bound it (two renderers may draw the same Scene; each is credited for its own targets)
+const owned = new WeakMap<object, Map<THREE.WebGLRenderTarget, TxStats>>();
 
 /** three's transmission target: samples 4, mipmapped, resolve flags off (none of the app's own targets has this combination). */
 export function isTransmissionTarget(rt: THREE.WebGLRenderTarget | null | undefined): rt is THREE.WebGLRenderTarget {
@@ -36,8 +37,8 @@ export function trackTransmission(r: Rendererish): TxStats {
   };
   r.setRenderTarget = (rt, face, level) => {
     if (current && isTransmissionTarget(rt)) {
-      let o = owned.get(current); if (!o) owned.set(current, o = { rts: new Set(), stats });
-      if (!o.rts.has(rt)) { o.rts.add(rt); stats.tracked++; }
+      let o = owned.get(current); if (!o) owned.set(current, o = new Map());
+      if (!o.has(rt)) { o.set(rt, stats); stats.tracked++; }
     }
     setRT(rt, face, level);
   };
@@ -48,7 +49,7 @@ export function trackTransmission(r: Rendererish): TxStats {
 export function releaseTransmission(scene: object | undefined | null): number {
   const o = scene ? owned.get(scene) : undefined;
   if (!o) return 0;
-  for (const rt of o.rts) rt.dispose();
-  const n = o.rts.size; o.stats.released += n; owned.delete(scene!);
+  for (const [rt, stats] of o) { rt.dispose(); stats.released++; }
+  const n = o.size; owned.delete(scene!);
   return n;
 }
