@@ -1,0 +1,34 @@
+{
+ "settings-chunk-slow-line-ms": 5534,
+ "retry-after-online-ms": 506,
+ "discover-6x-cpu-ms": 66566,
+ "busEvents": [
+  "Updating the tank:true@17145",
+  "Updating the tank:false@17398",
+  "Updating the tank:true@23261",
+  "Updating the tank:false@51921",
+  "Updating the tank:true@76687",
+  "Updating the tank:false@81941",
+  "Updating the tank:true@83721",
+  "Updating the tank:false@84004",
+  "Updating the tank:true@97135",
+  "Updating the tank:false@101894",
+  "Updating the tank:true@135405",
+  "Updating the tank:false@175054",
+  "Updating the tank:true@206924",
+  "Updating the tank:false@211032"
+ ],
+ "watch": {
+  "t0": 3469.800000011921,
+  "seen": [
+   {
+    "k": "?",
+    "at": 612
+   },
+   {
+    "k": "Constraints",
+    "at": 6225
+   }
+  ]
+ }
+}
