@@ -1,0 +1,117 @@
+[
+ {
+  "ver": "Edg/158.0.4370.61"
+ },
+ {
+  "round": 1,
+  "btnFound": [
+   true,
+   true
+  ],
+  "msgA": "Saved “QA-A1” in this browser (1 saved)",
+  "msgB": "Saved “QA-B1” in this browser (1 saved)",
+  "fireDeltaMs": 1,
+  "index": [
+   "QA-A1"
+  ],
+  "payloadNames": [
+   "QA-A1",
+   "QA-B1"
+  ],
+  "bothListed": false,
+  "bothPayloads": true
+ },
+ {
+  "round": 2,
+  "btnFound": [
+   true,
+   true
+  ],
+  "msgA": "Saved “QA-A2” in this browser (3 saved)",
+  "msgB": "Saved “QA-B2” in this browser (3 saved)",
+  "fireDeltaMs": 0,
+  "index": [
+   "QA-A2",
+   "QA-B1",
+   "QA-A1"
+  ],
+  "payloadNames": [
+   "QA-A1",
+   "QA-B1",
+   "QA-A2",
+   "QA-B2"
+  ],
+  "bothListed": false,
+  "bothPayloads": true
+ },
+ {
+  "round": 3,
+  "btnFound": [
+   true,
+   true
+  ],
+  "msgA": "Saved “QA-A3” in this browser (5 saved)",
+  "msgB": "Saved “QA-B3” in this browser (5 saved)",
+  "fireDeltaMs": 9,
+  "index": [
+   "QA-A3",
+   "QA-B2",
+   "QA-A2",
+   "QA-B1",
+   "QA-A1"
+  ],
+  "payloadNames": [
+   "QA-A3",
+   "QA-A1",
+   "QA-B1",
+   "QA-B3",
+   "QA-A2",
+   "QA-B2"
+  ],
+  "bothListed": false,
+  "bothPayloads": true
+ },
+ {
+  "round": 4,
+  "btnFound": [
+   true,
+   true
+  ],
+  "msgA": "Saved “QA-A4” in this browser (7 saved)",
+  "msgB": "Saved “QA-B4” in this browser (7 saved)",
+  "fireDeltaMs": 12,
+  "index": [
+   "QA-A4",
+   "QA-B3",
+   "QA-A3",
+   "QA-B2",
+   "QA-A2",
+   "QA-B1",
+   "QA-A1"
+  ],
+  "payloadNames": [
+   "QA-A4",
+   "QA-B4",
+   "QA-A3",
+   "QA-A1",
+   "QA-B1",
+   "QA-B3",
+   "QA-A2",
+   "QA-B2"
+  ],
+  "bothListed": false,
+  "bothPayloads": true
+ },
+ {
+  "afterReloadIndex": [
+   "QA-B4",
+   "QA-A4",
+   "QA-B3",
+   "QA-A3",
+   "QA-B2",
+   "QA-A2",
+   "QA-B1",
+   "QA-A1"
+  ]
+ }
+]
