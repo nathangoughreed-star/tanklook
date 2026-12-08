@@ -11,7 +11,7 @@ const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf('--' + k)
 const which = a.find(x => !x.startsWith('--') && /^0[12][A-H]$/.test(x)) ?? a[0];
 const URL_ = arg('url', 'http://127.0.0.1:5731/'), MODE = arg('mode', URL_.includes('127.0.0.1') ? 'local-production' : 'deployed');
 const batch = which.startsWith('01') ? 'DQA-01' : 'DQA-02';
-export const OUT = join('research/qa', batch, which, MODE); mkdirSync(OUT, { recursive: true });
+export const OUT = join('research/qa', batch, which, MODE + (arg('tag', '') ? '-' + arg('tag', '') : '')); mkdirSync(OUT, { recursive: true });
 
 const srv = URL_.includes('127.0.0.1') ? await serve('dist', 5731) : null;
 const ctx = { url: URL_, mode: MODE, out: OUT, sha: SHA(), id: which, batch, args: a, arg, results: [], t0: Date.now() };
