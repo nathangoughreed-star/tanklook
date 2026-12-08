@@ -10,6 +10,7 @@ import { sceneFile } from '../ui/logic/files';
 import { Group } from './ui';
 import { SpeciesListDialog, speciesCount } from './speciesList';
 import { Seg, Toggle } from './tank';
+import { QualityNotesButton } from './qualityNotice';
 import { KEYS } from './logic/view';
 import { setEdges } from './logic/tank';
 import { UNIT_OPTS, UNIT_NOTE, RULE_OPTS, RULE_NOTE, setUnits, chooseRules, rulesNow, graphicsModel, HELP } from './logic/settings';
@@ -33,6 +34,7 @@ function Graphics({ store, getViewer }: { store: Store; getViewer: () => Viewer 
         <span class="val">{m.levelName}</span></div>
       {AUTO_QUALITY ? <Toggle on={m.auto} label={<>Auto <span class="hint">{m.fps}</span></>} onFlip={setAuto} /> : null}
       <div class="hint">{m.reason}</div>
+      <QualityNotesButton />
       {m.showBackToFull ? <button type="button" class="btn sm" onClick={() => backToFull()}>Back to Full quality</button> : null}
       <div class="subh">Effects (this browser only)</div>
       {m.rows.map(r => r.kind === 'switch'
