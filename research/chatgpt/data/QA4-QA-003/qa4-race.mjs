@@ -32,5 +32,5 @@ try {
   log.push({ afterReloadIndex: JSON.parse(st2['tanklook.library'] ?? '[]').map(e => e.name) });
 } catch (e) { log.push({ error: String(e) }); }
 finally { b.close(); }
-writeFileSync(out + '/qa4-browser-race.json', JSON.stringify(log, null, 1));
+writeFileSync(out + '/qa4-browser-race-after-fix.json', JSON.stringify(log, null, 1));
 console.log(JSON.stringify(log).slice(0, 3000));
