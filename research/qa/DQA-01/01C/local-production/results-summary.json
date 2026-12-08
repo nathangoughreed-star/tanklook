@@ -1,0 +1,175 @@
+{
+ "id": "01C",
+ "batch": "DQA-01",
+ "mode": "local-production",
+ "url": "http://127.0.0.1:5731/",
+ "sha": "0cb1f4350953a0db7ae1e7a5a748d6be2899da95",
+ "results": [
+  {
+   "step": "harness probe: Target.closeTarget runs pagehide (so a closed tab flushes like a user-closed one)",
+   "verdict": "PASS",
+   "note": "1796735079243"
+  },
+  {
+   "step": "C1 baseline slot items",
+   "verdict": "INFO",
+   "note": "crypt"
+  },
+  {
+   "step": "C1: A saved the rock to the autosave slot",
+   "verdict": "PASS",
+   "note": "crypt -> crypt,river"
+  },
+  {
+   "step": "C1: B (no edits) after A saved: notice",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replaces it with this tab’s version. | Reload | Keep mine"
+  },
+  {
+   "step": "C1: after B orbited and closed the slot still holds A's rock",
+   "verdict": "PASS",
+   "note": "crypt,river"
+  },
+  {
+   "step": "C1: recovery copy key after B closed",
+   "verdict": "INFO",
+   "note": "none"
+  },
+  {
+   "step": "C1: reopened tab shows A's rock",
+   "verdict": "PASS",
+   "note": "crypt,river"
+  },
+  {
+   "step": "C1 console (A, C)",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "C2a: B notice right after A saved (before B edit)",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replaces it with this tab’s version. | Reload | Keep mine"
+  },
+  {
+   "step": "C2a: B notice after B edited",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replaces it with this tab’s version. | Reload | Keep mine"
+  },
+  {
+   "step": "C2a: B's edit did not overwrite A's saved design (slot unchanged)",
+   "verdict": "PASS",
+   "note": "crypt,river vs crypt,river"
+  },
+  {
+   "step": "C2a: B shows an explicit Reload / Keep mine notice",
+   "verdict": "PASS",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replace"
+  },
+  {
+   "step": "C2a: Reload shows A's design (rock, no Anubias): B's edit dropped by explicit choice",
+   "verdict": "PASS",
+   "note": "crypt,river"
+  },
+  {
+   "step": "C2a: slot still A's design",
+   "verdict": "PASS",
+   "note": "crypt,river"
+  },
+  {
+   "step": "C2a: no leftover recovery copy of the edit the person just chose to drop (Reload)",
+   "verdict": "FAIL",
+   "note": "recovery key PRESENT holding anubias,crypt; notice after reload: \"A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open\""
+  },
+  {
+   "step": "C2b: Keep mine writes B's design explicitly (Anubias present)",
+   "verdict": "PASS",
+   "note": "crypt,river -> anubias,crypt"
+  },
+  {
+   "step": "C2b: A's rock after B overwrote",
+   "verdict": "INFO",
+   "note": "rock gone from the slot (A's version replaced: explicit overwrite)"
+  },
+  {
+   "step": "C2b: A notice after B Keep mine",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replaces it with this tab’s version. | Reload | Keep mine"
+  },
+  {
+   "step": "C2b: B conflict notice cleared and status truthful",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "C2c: closing B with its edit in conflict leaves a recoverable copy (other-tab key) holding B's edit",
+   "verdict": "PASS",
+   "note": "anubias,crypt"
+  },
+  {
+   "step": "C2c: A's design in the slot untouched by the closing tab",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "C2c: reopened tab notice",
+   "verdict": "INFO",
+   "note": "A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo brings it back). | Open them | Download | Discard"
+  },
+  {
+   "step": "C2c: reopened tab offers Open them / Download / Discard",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "C2c: recovery Download file",
+   "verdict": "INFO",
+   "note": "C:\\Users\\nreed\\AppData\\Local\\Temp\\dqa-dl-01c-c2c-1796735228690\\tanklook-other-tab.json"
+  },
+  {
+   "step": "C2c: recovery Download contains B's edit",
+   "verdict": "PASS",
+   "note": "anubias,crypt"
+  },
+  {
+   "step": "C2c: after Download the recovery copy is still kept",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "C2c: after Open them (storage ok), recovery key",
+   "verdict": "INFO",
+   "note": "dropped"
+  },
+  {
+   "step": "C2c: slot after Open them (a normal autosave run)",
+   "verdict": "INFO",
+   "note": "anubias,crypt"
+  },
+  {
+   "step": "C2d: slot after B edited + closed inside the debounce",
+   "verdict": "INFO",
+   "note": "crypt,sagittaria; recovery key none"
+  },
+  {
+   "step": "C2d: B's pending edit was written on pagehide (slot changed from baseline)",
+   "verdict": "PASS",
+   "note": "crypt -> crypt,sagittaria"
+  },
+  {
+   "step": "C2d: A notice after B's pagehide write",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replaces it with this tab’s version. | Reload | Keep mine"
+  },
+  {
+   "step": "C2d: A after its own edit: notice",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replaces it with this tab’s version. | Reload | Keep mine"
+  },
+  {
+   "step": "C2d: A's edit did not silently overwrite B's saved design",
+   "verdict": "PASS",
+   "note": "slot same=true"
+  }
+ ],
+ "secs": 253
+}
