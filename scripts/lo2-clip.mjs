@@ -22,7 +22,7 @@ async function run(on, scan) {
   await send('Page.navigate', { url: `${BASE}?scene=lo2&bhsp=kribensis&lo2pace=${PACE}` + (on ? '&' + FLAG : '') });
   for (let i = 0; i < 240; i++) { if (await ev('!!window.__bhSim && !!window.__gb?.viewer?.vps?.[0]').catch(() => false)) break; await sleep(1000); }
   await sleep(4000); console.log('dbg', await ev('typeof window.__rawStep + " " + typeof window.__bhSim + " " + (window.__bhSim ? JSON.stringify(Object.getOwnPropertyDescriptor(window.__bhSim, "step"), (k,v)=>typeof v=="function"?"fn":v) : "")'));
-  await ev(`(() => { const cv = window.__gb.viewer.renderer.domElement, keep = new Set(); for (let e = cv; e; e = e.parentElement) keep.add(e); document.querySelectorAll('body *').forEach(e => { if (!keep.has(e) && !cv.contains(e) && !e.contains(cv)) e.style.visibility = 'hidden'; }); window.__gb.store.cam(c => { c.el = 10; c.az = 0; c.zoom = 4.5; }); return true; })()`);
+  await ev(`(() => { const cv = window.__gb.viewer.renderer.domElement, keep = new Set(); for (let e = cv; e; e = e.parentElement) keep.add(e); document.querySelectorAll('body *').forEach(e => { if (!keep.has(e) && !cv.contains(e) && !e.contains(cv)) e.style.visibility = 'hidden'; }); window.__gb.store.cam(c => { c.el = 10; c.az = 0; c.zoom = ${Number(process.env.LO2_ZOOM ?? 2.6)}; }); return true; })()`);
   await sleep(1500);
   // freeze the app's own sim stepping and its real-time animation clock; both are driven by hand from here on
   await ev(`(() => { const S = window.__bhSim, v = window.__gb.viewer; if (S.reset) S.reset(); let T = v.swayT; window.__T = () => T; window.__adv = ms => { T += ms; v.dirty = true; }; Object.defineProperty(v, 'swayT', { get: () => T, set: () => {}, configurable: true }); return true; })()`);
@@ -45,7 +45,7 @@ async function run(on, scan) {
       let clip = { ...CL, scale: 1 };
       if (fid) {
         const c = await ev(`(() => { const vp = window.__gb.viewer.vps[0], m = vp.meshById.get(${fid}), q = m.getWorldPosition(vp.cam.position.clone()).project(vp.cam), b = window.__gb.viewer.renderer.domElement.getBoundingClientRect(); return [b.left + (q.x + 1) / 2 * b.width, b.top + (1 - q.y) / 2 * b.height]; })()`);
-        const w = 300, h = 190; clip = { x: Math.max(CL.x, Math.min(CL.x + CL.width - w, c[0] - w / 2)), y: Math.max(CL.y, Math.min(CL.y + CL.height - h, c[1] - h / 2)), width: w, height: h, scale: 1 };
+        const w = Number(process.env.LO2_W ?? 440), h = Number(process.env.LO2_H ?? 280); clip = { x: Math.max(CL.x, Math.min(CL.x + CL.width - w, c[0] - w / 2)), y: Math.max(CL.y, Math.min(CL.y + CL.height - h, c[1] - h / 2)), width: w, height: h, scale: 1 };
       }
       const q = await send('Page.captureScreenshot', { format: 'jpeg', quality: 82, clip });
       writeFileSync(`${OUT}/${tag}${MODE === 'follow' ? '-' + name : ''}-${String(f).padStart(3, '0')}.jpg`, Buffer.from(q.result.data, 'base64'));
