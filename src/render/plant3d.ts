@@ -44,7 +44,7 @@ const JMOSS = JMOSS_TEX as unknown as { mat: Rect4; mats: Rect4[]; matCover: num
  *  vertex colour is white, carrying only the form shading, tint and jitter), 'lum' = the texture's light and dark over
  *  the species' own vertex colours (the default since 2026-11-26: Nathan, 'too pale': the sheets' own greens are pale lime;
  *  lum keeps the approved species palette and the painted detail), 'off' = vertex colours alone, as before the textures. */
-export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2, pl1: '', pl1Detail: 0.4, pl1Gate: true };
+export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2, pl1: '', pl1Detail: 0.4, pl1Gate: 'tier' as 'tier' | 'count' | 'off' };
 // (VP2: how strongly neighbouring stems differ, 2 = shipped (Nathan's pick), 1 = the first cut, 0 = off; the dev server takes ?vp2=N for the A/B strips)
 if (import.meta.env?.DEV && typeof location !== 'undefined') { const q = Number(new URLSearchParams(location.search).get('vp2')); if (Number.isFinite(q) && new URLSearchParams(location.search).has('vp2')) plant3d.stemVar = q; }
 /** 'lum' mode: no channel of the texture's mean counts as darker than this share of its luminance (see the leaf colours). */
@@ -54,7 +54,7 @@ const LUM_FLOOR = 0.6;
 const PAINT_OWN = new Set(['crypt']);
 onFx(fx => { plant3d.variety = fx.variety; });
 // (lane PL1, R331: ?pl1=all or ?pl1=lotus,lettuce turns on the texture-free plant fixes in art/plantPL1.ts; off = every plant as before)
-if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search); plant3d.pl1 = q.get('pl1') ?? ''; if (q.has('pl1d')) plant3d.pl1Detail = Math.max(0, Math.min(1, +(q.get('pl1d') ?? '') || 0)); if (q.get('pl1g') === '0') plant3d.pl1Gate = false; } // (PL2: ?pl1d=0..1, default 0.4, how many of the fix's extra stems / crowns / mesh rows are built)
+if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search); plant3d.pl1 = q.get('pl1') ?? ''; if (q.has('pl1d')) plant3d.pl1Detail = Math.max(0, Math.min(1, +(q.get('pl1d') ?? '') || 0)); { const g = q.get('pl1g'); if (g === '0') plant3d.pl1Gate = 'off'; else if (g === 'count') plant3d.pl1Gate = 'count'; } } // (PL2: ?pl1d=0..1, default 0.4, how many of the fix's extra stems / crowns / mesh rows are built)
 
 // Variety (lane VF-B, plan VF stage VF2, 2026-11-11): with the `variety` switch on, each plant and leaf differs a little
 // more from its neighbours, from random streams of its own (the plant's existing draws are untouched, so with the switch
