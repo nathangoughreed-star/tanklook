@@ -1,0 +1,155 @@
+{
+ "id": "01B",
+ "batch": "DQA-01",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "0cb1f4350953a0db7ae1e7a5a748d6be2899da95",
+ "results": [
+  {
+   "step": "fixture saved",
+   "verdict": "INFO",
+   "note": "plants 87 chars; library copy present true; ids 1"
+  },
+  {
+   "step": "preview open",
+   "verdict": "INFO",
+   "note": "Time=60; ask card shown=true; hint=\"3 of 6 plants overgrown\""
+  },
+  {
+   "step": "while the preview is open the autosave still holds the committed design",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Save with preview open: dialog",
+   "verdict": "INFO",
+   "note": "Keep the grown tank? | The Plants panel is showing a growth preview, not your design yet. Keep makes the grown tank your design and saves it. Discard savess the tank as it was before the preview. Cancel stays in the preview and savess nothing. | CancelDiscardKeep"
+  },
+  {
+   "step": "dialog text has the verb typo \"savess\" (observed copy defect, not a QA-list item)",
+   "verdict": "PASS",
+   "note": "copy: `${verb}s` with verb = \"saves\""
+  },
+  {
+   "step": "Save > Cancel: still in the preview (Time 60, Keep/Discard card shown)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Save > Cancel: saved copy and autosave unchanged (committed design)",
+   "verdict": "PASS",
+   "note": "auto diff:  | lib diff: "
+  },
+  {
+   "step": "Share with preview open: dialog",
+   "verdict": "INFO",
+   "note": "Keep the grown tank? | The Plants panel is showing a growth preview, not your design yet. Keep makes the grown tank your design and shares it. Discard sharess the tank as it was before the preview. Cancel stays in the preview and sharess nothing. | CancelDiscardKeep"
+  },
+  {
+   "step": "Share > Cancel: still in the preview",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Download with preview open: dialog",
+   "verdict": "INFO",
+   "note": "Keep the grown tank? | The Plants panel is showing a growth preview, not your design yet. Keep makes the grown tank your design and downloads it. Discard downloadss the tank as it was before the preview. Cancel stays in the preview and downloadss nothing. | CancelDiscardKeep"
+  },
+  {
+   "step": "Download > Cancel: no file produced",
+   "verdict": "PASS",
+   "note": "null"
+  },
+  {
+   "step": "Download > Cancel: still in the preview",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Save > Discard toast",
+   "verdict": "INFO",
+   "note": "Live: edits change your tank now"
+  },
+  {
+   "step": "Save > Discard: preview closed",
+   "verdict": "PASS",
+   "note": "Time=0"
+  },
+  {
+   "step": "Save > Discard: design is the committed (pre-preview) design",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Save > Discard: saved copy equals committed design",
+   "verdict": "PASS",
+   "note": "auto diff:  | lib diff: "
+  },
+  {
+   "step": "Save > Keep toast",
+   "verdict": "INFO",
+   "note": "Live: edits change your tank now"
+  },
+  {
+   "step": "Keep: what changed in the design vs committed",
+   "verdict": "INFO",
+   "note": "6 paths; first: /tanks/0/items/0/growth: undefined -> 1 | /tanks/0/items/1/growth: undefined -> 1 | /tanks/0/items/2/growth: undefined -> 1 | /tanks/0/items/3: undefined -> {\"id\":4,\"kind\":\"plant\",\"variant\":\"crypt\""
+  },
+  {
+   "step": "Save > Keep: design now differs from the committed one (the grown tank was committed)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Save > Keep: saved copy and autosave equal the grown design",
+   "verdict": "PASS",
+   "note": "auto diff:  | lib diff: "
+  },
+  {
+   "step": "Share > Discard: link payload is the committed (pre-preview) design",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Share > Keep: link payload equals the design committed by Keep",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Share > Keep: committed design differs from the earlier one (growth kept)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Download > Discard: file is the committed design",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Download > Keep: file is the grown design (differs from committed)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Download > Keep: the design after Keep equals the file that was downloaded",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Reload with unresolved preview: the committed (pre-preview) design returns",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "Reload with unresolved preview: autosave holds the committed design",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "console errors/warnings (WebGL shader noise filtered)",
+   "verdict": "INFO",
+   "note": "[\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/plants/marimo.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/plants/marimo.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/plants/marimo.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/plants/marimo.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/dwarfrasbora.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/blackskirt.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/greenneon.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/exclamation.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/merah.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/blackskirt~f%3Aglo-green%3A.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/greenneon.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/greenneonb.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/blackneonb.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/neonb.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/plants/marimo.webp\"]"
+  }
+ ],
+ "secs": 134
+}

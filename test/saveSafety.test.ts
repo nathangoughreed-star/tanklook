@@ -246,6 +246,7 @@ describe('B-4 two tabs', () => {
     expect(saveNotice()?.id).toBe('other-tab');
     saveNotice()!.actions.find(a => a.label === 'Open them')!.run();
     expect(C.store.scene.name).toBe('A design');
+    expect(Store.loadLocal(asStorage(shared))!.name).toBe('A design');   // QA-001: the copy is gone only because the recovered design is now in the slot (the QA-001 block covers failing storage)
     expect(shared.getItem(OTHER_TAB_KEY)).toBeNull();
   });
   it('a storage event pauses the autosave at once; Keep mine writes this tab’s version, Reload takes theirs', () => {
@@ -268,6 +269,135 @@ describe('B-4 two tabs', () => {
     const shared = new FakeStorage(); new Store(freshScene()).saveLocal(asStorage(shared));
     const A = tab(shared); A.fire('tanklook.library'); A.fire('tanklook.img.x');
     expect(A.auto.paused).toBe(false);
+  });
+});
+
+// QA-001 (R335): the recovered-tab copy is deleted only once the recovered design is durably saved (or the person discards it).
+describe('QA-001 recovery copy outlives failed saves', () => {
+  /** tabs A and B conflict, A closes (its design kept under OTHER_TAB_KEY), then tab C boots and shows the notice */
+  function recoverable() {
+    const shared = new FakeStorage(); new Store(freshScene()).saveLocal(asStorage(shared));
+    const A = tab(shared), B = tab(shared);
+    A.store.update(s => { s.name = 'A design'; });
+    B.store.update(s => { s.name = 'B design'; }); B.auto.flush();
+    A.auto.flush(); A.win.dispatchEvent(new Event('pagehide')); A.auto.dispose();
+    const aBytes = shared.getItem(OTHER_TAB_KEY)!, bBytes = shared.getItem(STORAGE_KEY)!;
+    expect(parseScene(aBytes).scene.name).toBe('A design');
+    resetSaveState(); const C = tab(shared);
+    expect(saveNotice()?.id).toBe('other-tab');
+    const open = () => saveNotice()!.actions.find(a => a.label === 'Open them')!.run();
+    return { shared, B, C, aBytes, bBytes, open };
+  }
+  /** a reload offers the kept design again, byte for byte */
+  function reloadOffers(shared: FakeStorage, aBytes: string) {
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(aBytes);
+    resetSaveState(); const D = tab(shared);
+    expect(saveNotice()?.id).toBe('other-tab');
+    saveNotice()!.actions.find(a => a.label === 'Open them')!.run();
+    expect(D.store.scene.name).toBe('A design');
+    return D;
+  }
+  it('the autosave write fails before the debounce: flush and pagehide leave the copy as A and the slot as B; a reload offers A', async () => {
+    const { shared, C, aBytes, bBytes, open } = recoverable();
+    shared.refuse.add(STORAGE_KEY);
+    open();
+    expect(C.store.scene.name).toBe('A design');
+    C.auto.flush(); C.win.dispatchEvent(new Event('pagehide')); await sleep(60);
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(aBytes); expect(shared.getItem(STORAGE_KEY)).toBe(bBytes);
+    expect(saveProblem()).toBe('full');   // and the dot says so
+    shared.refuse.clear(); C.auto.dispose();
+    reloadOffers(shared, aBytes);
+  });
+  it('the write fails during the debounce (storage starts refusing right after Open them): the design is either in the slot or still kept as A, never neither', async () => {
+    const { shared, C, aBytes, bBytes, open } = recoverable();
+    open();
+    shared.refuse.add(STORAGE_KEY);
+    C.store.update(s => { s.name = 'A design, edited'; });   // a debounce is pending and its write fails
+    await sleep(60); C.auto.flush(); C.win.dispatchEvent(new Event('pagehide'));
+    const inSlot = Store.loadLocal(asStorage(shared))!.name;
+    if (inSlot === 'B design') { expect(shared.getItem(STORAGE_KEY)).toBe(bBytes); expect(shared.getItem(OTHER_TAB_KEY)).toBe(aBytes); }
+    else expect(inSlot).toBe('A design');   // Open them wrote the recovered design before the failure began: durable, copy dropped
+    shared.refuse.clear(); C.auto.dispose();
+  });
+  it('pagehide alone (no flush before it) with a failing slot keeps the copy', () => {
+    const { shared, C, aBytes, bBytes, open } = recoverable();
+    shared.refuse.add(STORAGE_KEY); open();
+    C.win.dispatchEvent(new Event('pagehide'));
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(aBytes); expect(shared.getItem(STORAGE_KEY)).toBe(bBytes);
+    shared.refuse.clear(); C.auto.dispose(); reloadOffers(shared, aBytes);
+  });
+  it('a failed write, then storage recovers: the next save writes the recovered design and only then is the copy dropped', () => {
+    const { shared, C, aBytes, open } = recoverable();
+    shared.refuse.add(STORAGE_KEY); open();
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(aBytes);
+    shared.refuse.clear(); C.auto.flush();
+    expect(Store.loadLocal(asStorage(shared))!.name).toBe('A design');
+    expect(shared.getItem(OTHER_TAB_KEY)).toBeNull();
+    expect(saveProblem()).toBeNull();
+  });
+  it('an unrelated save does not clear it: undoing the recovery and a camera-only save leave the copy', () => {
+    const { shared, C, aBytes, open } = recoverable();
+    shared.refuse.add(STORAGE_KEY); open();
+    shared.refuse.clear();
+    C.store.undo();                           // back to the tank that was open: not the recovered design
+    C.auto.flush();                           // equals what is stored: a "saved" without the recovered design
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(aBytes);
+    C.store.cam(c => { c.az += 9; }); C.auto.flush();
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(aBytes);
+  });
+  it('explicit Discard still removes the copy; Download after a failed open holds the recovered edits', () => {
+    const r1 = recoverable();
+    saveNotice()!.actions.find(a => a.label === 'Discard')!.run();
+    expect(r1.shared.getItem(OTHER_TAB_KEY)).toBeNull(); expect(saveNotice()).toBeNull();
+    const r2 = recoverable();
+    r2.shared.refuse.add(STORAGE_KEY); r2.open();
+    saveNotice()!.actions.find(a => a.label === 'Download')!.run();
+    expect(r2.C.download).toHaveBeenCalledOnce();
+    expect(JSON.parse((r2.C.download.mock.calls[0] as any)[1]).name).toBe('A design');
+  });
+  it('no stale-tab overwrite: another tab writes the slot after a failed open; this tab pauses, the slot is theirs, A stays kept', () => {
+    const { shared, C, aBytes, open } = recoverable();
+    shared.refuse.add(STORAGE_KEY); open(); shared.refuse.clear();
+    const E = tab(shared); E.store.update(s => { s.name = 'E design'; }); E.auto.flush();
+    const eBytes = shared.getItem(STORAGE_KEY)!;
+    C.store.update(s => { s.name = 'A design, later'; }); C.auto.flush();
+    expect(C.auto.paused).toBe(true); expect(shared.getItem(STORAGE_KEY)).toBe(eBytes);
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(aBytes);
+    C.win.dispatchEvent(new Event('pagehide'));
+    expect(shared.getItem(STORAGE_KEY)).toBe(eBytes);
+    expect(parseScene(shared.getItem(OTHER_TAB_KEY)!).scene.name).toBe('A design, later');   // kept aside, descended from A
+  });
+  it('a newer copy from a third tab is never deleted by this tab’s later save or by a Discard of the older notice', () => {
+    const { shared, C, aBytes, open } = recoverable();
+    shared.refuse.add(STORAGE_KEY); open(); shared.refuse.clear();
+    const newer = sceneJson(o => { o.name = 'third tab copy'; }); shared.data.set(OTHER_TAB_KEY, newer);
+    C.auto.flush();                           // saves the recovered design: its own copy is no longer there, the newer one is
+    expect(Store.loadLocal(asStorage(shared))!.name).toBe('A design');
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(newer);
+    // a notice shown for the older copy, Discard pressed after a newer copy replaced it
+    shared.data.set(OTHER_TAB_KEY, aBytes); resetSaveState(); tab(shared);
+    shared.data.set(OTHER_TAB_KEY, newer);
+    saveNotice()!.actions.find(a => a.label === 'Discard')!.run();
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(newer);
+  });
+  it('Keep mine deletes this tab’s own kept copy only after its write succeeds, and never another tab’s copy', () => {
+    const shared = new FakeStorage(); new Store(freshScene()).saveLocal(asStorage(shared));
+    const A = tab(shared), B = tab(shared);
+    A.store.update(s => { s.name = 'A design'; });
+    B.store.update(s => { s.name = 'B design'; }); B.auto.flush();
+    A.auto.flush(); A.win.dispatchEvent(new Event('pagehide'));   // A is stale; a hide wrote its version aside (the tab lives on)
+    const spill = shared.getItem(OTHER_TAB_KEY)!; expect(spill).toBeTruthy();
+    shared.refuse.add(STORAGE_KEY);
+    A.auto.keepMine();                        // the write fails: the kept copy stays
+    expect(shared.getItem(OTHER_TAB_KEY)).toBe(spill);
+    shared.refuse.clear(); A.store.update(s => { s.name = 'A design 2'; }); A.auto.flush();
+    expect(Store.loadLocal(asStorage(shared))!.name).toBe('A design 2'); expect(shared.getItem(OTHER_TAB_KEY)).toBeNull();
+    // a copy this tab did not write is not touched by Keep mine
+    const foreign = sceneJson(o => { o.name = 'someone else'; });
+    B.store.update(s => { s.name = 'B again'; }); B.auto.flush(); A.fire(STORAGE_KEY);
+    shared.data.set(OTHER_TAB_KEY, foreign);
+    A.store.update(s => { s.name = 'A again'; }); A.auto.keepMine();
+    expect(Store.loadLocal(asStorage(shared))!.name).toBe('A again'); expect(shared.getItem(OTHER_TAB_KEY)).toBe(foreign);
   });
 });
 
