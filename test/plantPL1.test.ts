@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANT3D } from '../src/art/plants';
-import { withPL1 } from '../src/art/plantPL1';
+import { PL1_GATE_FULL, PL1_GATE_ZERO, pl1Gate, withPL1 } from '../src/art/plantPL1';
 
 describe('PL1 plant fixes', () => {
   it('switch off returns the species row itself', () => {
@@ -39,5 +39,17 @@ describe('PL1 plant fixes', () => {
     expect(d0.leaf.seg[0] * d0.leaf.seg[1]).toBeLessThan(P.leaf.seg[0] * P.leaf.seg[1]);
     // the switch off ignores detail
     expect(withPL1('hornwort', P, '', 0.3)).toBe(P);
+  });
+
+  it('the plant-count gate: full up to a small scene, ramps to nothing, steps of 0.05, off = the knob', () => {
+    expect(pl1Gate(1, 0.4)).toBe(0.4);
+    expect(pl1Gate(PL1_GATE_FULL, 0.4)).toBe(0.4);
+    expect(pl1Gate(PL1_GATE_ZERO, 0.4)).toBe(0);
+    expect(pl1Gate(99, 1)).toBe(0);
+    let last = 1;
+    for (let n = 0; n <= 40; n++) { const d = pl1Gate(n, 1); expect(d).toBeLessThanOrEqual(last); expect(Math.abs(d * 20 - Math.round(d * 20))).toBeLessThan(1e-9); last = d; }
+    expect(pl1Gate(20, 1)).toBeGreaterThan(0.3);
+    expect(pl1Gate(20, 1)).toBeLessThan(0.7);
+    expect(pl1Gate(25, 0.4, false)).toBe(0.4);
   });
 });
