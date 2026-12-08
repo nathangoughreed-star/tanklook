@@ -63,6 +63,8 @@ const key = (o: Item | Fish) => o.uid ?? `id:${o.id}`;
 const tabOfItem = (it: Item): Tab => (layerOf(it) === 'plant' ? 'plants' : 'hardscape');
 /** keys of the TankSetup that are never design and never change in a proposal */
 const FROZEN: (keyof TankSetup)[] = ['brief', 'locks', 'constraints', 'camera', 'render'];
+/** The keys that name WHICH tank the design stands in (not its dimensions, which are TANK_PROPS): they follow the tank tab. */
+const TANK_IDENTITY: (keyof TankSetup)[] = ['product', 'integrated', 'customTank'];
 const SUPPORT_NAMES: Record<string, string> = { light: 'light', tech: 'filtration / heating / CO2 / ferts', product: 'tank product', integrated: 'integrated kit', lid: 'lid', stand: 'stand', feeding: 'feeding', layout: '' };
 
 // ---------------------------------------------------------------------------------------------------------------- regions
@@ -87,6 +89,8 @@ export function confine(orig: TankSetup, w: TankSetup, scope: readonly Tab[]): T
   const on = (t: Tab) => scope.includes(t), r = structuredClone(w), L = locksOf(orig);
   for (const k of FROZEN) { const v = orig[k]; if (v === undefined) delete r[k]; else (r as unknown as Record<string, unknown>)[k] = structuredClone(v); }
   r.stand = { ...r.stand, finish: orig.stand.finish };   // AB7: the stand's colour is cosmetic and never a Discovery axis: candidates keep the project's (black by default)
+  // which tank this is (the catalogue product, its kit, a saved custom tank) travels with the tank tab: a candidate generated without it must not drop the project's (DQA-02B: "Custom tank" beside a real catalogue size)
+  if (!on('tank')) for (const k of TANK_IDENTITY) { const v = orig[k]; if (v === undefined) delete r[k]; else (r as unknown as Record<string, unknown>)[k] = structuredClone(v); }
   if (!on('tank')) for (const k of Object.values(TANK_PROPS).flat()) { const v = orig[k]; if (v === undefined) delete r[k]; else (r as unknown as Record<string, unknown>)[k] = structuredClone(v); }
   if (!on('hardscape') || L.objects.some(o => o.target === 'backdrop')) for (const k of HARDSCAPE_KEYS) { const v = orig[k]; if (v === undefined) delete r[k]; else (r as unknown as Record<string, unknown>)[k] = structuredClone(v); }   // the backdrop is hardscape: it follows the tab and its lock
   if (!on('substrate')) for (const k of SUBSTRATE_KEYS) { const v = orig[k]; if (v === undefined) delete r[k]; else (r as unknown as Record<string, unknown>)[k] = structuredClone(v); }
