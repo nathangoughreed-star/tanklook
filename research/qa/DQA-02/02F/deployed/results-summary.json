@@ -3,12 +3,12 @@
  "batch": "DQA-02",
  "mode": "deployed",
  "url": "https://tanklook.com/",
- "sha": "bfa3cfcb8e78421693ae23e30c289fbf1ae10c26",
+ "sha": "3bd42785e9b87796a3ad16514dad90c9a65d95d3",
  "results": [
   {
    "step": "arowana + neon: advice text (verbatim)",
    "verdict": "INFO",
-   "note": "Habitat check / VERDICT / Problem · 4 not checked / Tank 71.2 × 23.2 in, 168.9 gal of water / Silver arowana with Neon tetra: may eat it / Silver arowana need a tank 36.5\" front to back (this one is 23.2\") / Room used / 37% / Comfortable (under 75%) / Full (Over past 100%) / 1 Silver arowana: 83% of the room used / 8 Neon tetras: 17% of the room used / Room for 1 more Silver arowana before 75 % (Full), about 2 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Too small / 1 Silver arowana: at least 94.8\" x 22.8\" (est. from gallons); Recommended 250 gal of water / 8 Neon tetras: at least 19.8\" x 10.1\" (est. from gallons); Recommended 23.6\" x 11.8\" / BY TOPIC / Tank minimums / Problem / Silver arowana need a tank 36.5\" front to back (this one is 23.2\") / Social needs / Compatible / Environment / Caution / Silver arowana: Tank / Silver arowana: Predator "
+   "note": "Habitat check / VERDICT / Problem · 4 not checked / Tank 71.2 × 23.2 in, 168.9 gal of water / Silver arowana with Neon tetra: may eat it / Silver arowana need a tank 36.5\" front to back (this one is 23.2\") / Room used / 40% / Comfortable (under 75%) / Full (Over past 100%) / 1 Silver arowana: 84% of the room used / 8 Neon tetras: 16% of the room used / Room for 1 more Silver arowana before 75 % (Full), 1 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Too small / 1 Silver arowana: at least 94.8\" x 22.8\" (est. from gallons); Recommended 250 gal of water / 8 Neon tetras: at least 19.8\" x 10.1\" (est. from gallons); Recommended 23.6\" x 11.8\" / BY TOPIC / Tank minimums / Problem / Silver arowana need a tank 36.5\" front to back (this one is 23.2\") / Social needs / Compatible / Environment / Caution / Silver arowana: Tank / Silver arowana: Predator / Silv"
   },
   {
    "step": "arowana + neon: predation wording present / \"nothing clashes\"-type wording present",
@@ -23,22 +23,67 @@
   {
    "step": "goldfish + Amazon sword (rooted): advice text",
    "verdict": "INFO",
-   "note": "Habitat check / VERDICT / Caution / Tank 48.3 × 12.8 in, 56.1 gal of water / Room used / 117% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 6 Fancy goldfish / Who fills it? / Floor / 45% / All of the floor used is 6 Fancy goldfish / Who fills it? / Tank minimum / Meets recommended / 6 Fancy goldfish: at least 30.1\" x 12.8\" (est. from gallons); Recommended 20 gal of water / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Caution / Fancy goldfish eats plants: Amazon sword will be eaten or uprooted. Anubias... / Filter not chosen: a filter sized for this tank is strongly recommended / High water-change maintenance to hold nitrate near 40 ppm (see the nitrate... / Behavior / Compatible / Spatial fullness / Caution / Over full: 117% of the swimming room / Overstocked mainly because of the 6 Fancy goldfish (100% of the load). The "
+   "note": "Habitat check / VERDICT / Caution / Tank 48.3 × 12.8 in, 56.1 gal of water / Room used / 118% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 6 Fancy goldfish / Who fills it? / Floor / 45% / All of the floor used is 6 Fancy goldfish / Who fills it? / Tank minimum / Meets recommended / 6 Fancy goldfish: at least 30.1\" x 12.8\" (est. from gallons); Recommended 20 gal of water / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Caution / Fancy goldfish eats plants: Amazon sword will be eaten or uprooted. Anubias... / Filter not chosen: a filter sized for this tank is strongly recommended / High water-change maintenance to hold nitrate near 40 ppm (see the nitrate... / Behavior / Compatible / Spatial fullness / Caution / Over full: 118% of the swimming room / Overstocked mainly because of the 6 Fancy goldfish (100% of the load). The "
   },
   {
    "step": "goldfish + rooted plant: a plant-eating advisory is shown (not \"nothing clashes\")",
    "verdict": "PASS",
-   "note": "Habitat check / VERDICT / Caution / Tank 48.3 × 12.8 in, 56.1 gal of water / Room used / 117% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 6 Fancy goldfish / Who fills i"
+   "note": "Habitat check / VERDICT / Caution / Tank 48.3 × 12.8 in, 56.1 gal of water / Room used / 118% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 6 Fancy goldfish / Who fills i"
   },
   {
    "step": "goldfish + Amazon sword + Java fern: advice text",
    "verdict": "INFO",
-   "note": "Habitat check / VERDICT / Caution / Tank 48.3 × 12.8 in, 56.1 gal of water / Room used / 117% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 6 Fancy goldfish / Who fills it? / Floor / 45% / All of the floor used is 6 Fancy goldfish / Who fills it? / Tank minimum / Meets recommended / 6 Fancy goldfish: at least 30.1\" x 12.8\" (est. from gallons); Recommended 20 gal of water / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Caution / Fancy goldfish eats plants: Amazon sword will be eaten or uprooted. Anubias... / Filter not chosen: a filter sized for this tank is strongly recommended / High water-change maintenance to hold nitrate near 40 ppm (see the nitrate... / Behavior / Compatible / Spatial fullness / Caution / Over full: 117% of the swimming room / Overstocked mainly because of the 6 Fancy goldfish (100% of the load). The "
+   "note": "Habitat check / VERDICT / Caution / Tank 48.3 × 12.8 in, 56.1 gal of water / Room used / 118% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 6 Fancy goldfish / Who fills it? / Floor / 45% / All of the floor used is 6 Fancy goldfish / Who fills it? / Tank minimum / Meets recommended / 6 Fancy goldfish: at least 30.1\" x 12.8\" (est. from gallons); Recommended 20 gal of water / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Caution / Fancy goldfish eats plants: Amazon sword will be eaten or uprooted. Anubias... / Filter not chosen: a filter sized for this tank is strongly recommended / High water-change maintenance to hold nitrate near 40 ppm (see the nitrate... / Behavior / Compatible / Spatial fullness / Caution / Over full: 118% of the swimming room / Overstocked mainly because of the 6 Fancy goldfish (100% of the load). The "
+  },
+  {
+   "step": "goldfish-fern-only: Java fern add clicked true; plants in the exported design",
+   "verdict": "INFO",
+   "note": "[\"fern\"]"
+  },
+  {
+   "step": "goldfish-fern-only: advice text with goldfish + Java fern (verbatim)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Caution / Tank 48.3 × 12.8 in, 56.1 gal of water / Room used / 122% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 6 Fancy goldfish / Who fills it? / Floor / 46% / All of the floor used is 6 Fancy goldfish / Who fills it? / Tank minimum / Meets recommended / 6 Fancy goldfish: at least 30.1\" x 12.8\" (est. from gallons); Recommended 20 gal of water / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Caution / Filter not chosen: a filter sized for this tank is strongly recommended / High water-change maintenance to hold nitrate near 40 ppm (see the nitrate... / Behavior / Compatible / Spatial fullness / Caution / Over full: 122% of the swimming room / Overstocked mainly because of the 6 Fancy goldfish (100% of the load). The tank itself is too small for them (122% of its space): no filter fixes that, it needs about 260 L of water or fewer animals. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+  },
+  {
+   "step": "goldfish-fern-only: plant-eater line",
+   "verdict": "INFO",
+   "note": "(none shown)"
+  },
+  {
+   "step": "goldfish-anubias-only: Anubias add clicked true; plants in the exported design",
+   "verdict": "INFO",
+   "note": "[\"anubias\"]"
+  },
+  {
+   "step": "goldfish-anubias-only: advice text with goldfish + Anubias (verbatim)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Caution / Tank 48.3 × 12.8 in, 56.1 gal of water / Room used / 116% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 6 Fancy goldfish / Who fills it? / Floor / 44% / All of the floor used is 6 Fancy goldfish / Who fills it? / Tank minimum / Meets recommended / 6 Fancy goldfish: at least 30.1\" x 12.8\" (est. from gallons); Recommended 20 gal of water / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Caution / Filter not chosen: a filter sized for this tank is strongly recommended / High water-change maintenance to hold nitrate near 40 ppm (see the nitrate... / Behavior / Compatible / Spatial fullness / Caution / Over full: 116% of the swimming room / Overstocked mainly because of the 6 Fancy goldfish (100% of the load). The tank itself is too small for them (116% of its space): no filter fixes that, it needs about 247 L of water or fewer animals. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+  },
+  {
+   "step": "goldfish-anubias-only: plant-eater line",
+   "verdict": "INFO",
+   "note": "(none shown)"
+  },
+  {
+   "step": "goldfish-floater-only: Amazon frogbit add clicked true; plants in the exported design",
+   "verdict": "INFO",
+   "note": "[\"frogbit\"]"
+  },
+  {
+   "step": "goldfish-floater-only: advice text with goldfish + Amazon frogbit (verbatim)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Caution / Tank 48.3 × 12.8 in, 56.1 gal of water / Room used / 119% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 6 Fancy goldfish / Who fills it? / Floor / 45% / All of the floor used is 6 Fancy goldfish / Who fills it? / Tank minimum / Meets recommended / 6 Fancy goldfish: at least 30.1\" x 12.8\" (est. from gallons); Recommended 20 gal of water / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Caution / Filter not chosen: a filter sized for this tank is strongly recommended / High water-change maintenance to hold nitrate near 40 ppm (see the nitrate... / Behavior / Compatible / Spatial fullness / Caution / Over full: 119% of the swimming room / Overstocked mainly because of the 6 Fancy goldfish (100% of the load). The tank itself is too small for them (119% of its space): no filter fixes that, it needs about 254 L of water or fewer animals. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+  },
+  {
+   "step": "goldfish-floater-only: plant-eater line",
+   "verdict": "INFO",
+   "note": "(none shown)"
   },
   {
    "step": "neon + cryptocoryne (control): advice text",
    "verdict": "INFO",
-   "note": "Habitat check / VERDICT / Compatible / Tank 29.6 × 11.6 in, 17.6 gal of water / Room used / 40% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 8 Neon tetras / Room for about 9 more Neon tetras before 75 % (Full), about 18 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 8 Neon tetras: at least 19.8\" x 10.1\" (est. from gallons); Recommended 23.6\" x 11.8\" / Filtration / 4% / Live plants (1) add about 3% to the filter's capacity here: our judgment, a documented guess, up to 25% / Who fills it? / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Compatible / Behavior / Compatible / Spatial fullness / Compatible / 40% · limited by swimming room. Comfortable: under the 75% mark. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section."
+   "note": "Habitat check / VERDICT / Compatible / Tank 29.6 × 11.6 in, 17.6 gal of water / Room used / 40% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 8 Neon tetras / Room for about 10 more Neon tetras before 75 % (Full), about 19 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 8 Neon tetras: at least 19.8\" x 10.1\" (est. from gallons); Recommended 23.6\" x 11.8\" / Filtration / 4% / Live plants (1) add about 3% to the filter's capacity here: our judgment, a documented guess, up to 25% / Who fills it? / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Compatible / Behavior / Compatible / Spatial fullness / Compatible / 40% · limited by swimming room. Comfortable: under the 75% mark. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section"
   },
   {
    "step": "control: no predation or plant-eater advisory",
@@ -46,5 +91,5 @@
    "note": "Habitat check / VERDICT / Compatible / Tank 29.6 × 11.6 in, 17.6 gal of water / Room used / 40% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 8 Neon tetras / Room for abo"
   }
  ],
- "secs": 135
+ "secs": 319
 }

@@ -27,7 +27,7 @@ async function addAnimal(t, search, nameRe, addRe = '^Add') {
 }
 let ctx0;
 async function scenario(ctx, key, tankSearch, tankRe, steps) {
-  const b = await F.newBrowser('02f-' + key, ctx.out);
+  const b = await F.newBrowser('02f-' + key, ctx.out); ctx.curB = b;
   try {
     const t = await F.openApp(b, ctx.url, key); if (key === 'arowana') await header(ctx, b, t);
     await F.blankFresh(t); await F.pickTank(t, tankSearch, tankRe); if (key === 'control') await F.setFilterHeater(t);
@@ -58,6 +58,22 @@ export async function run02F(ctx) {
       await t.clickText('^Plants$'); await sleep(1500); await t.clickWithin('Java fern', '^Add$'); await sleep(1200); await t.clickText('^Done$'); await sleep(800); },
     async t => { const a = await readAdvice(t, ctx, 'goldfish-fern'); info(ctx, 'goldfish + Amazon sword + Java fern: advice text', a.slice(0, 900)); },
   ]);
+
+  // (2b) goldfish + each permitted alternative ON ITS OWN (sword-free), each confirmed in the exported design, exact advice text recorded
+  for (const [key, nm] of [['goldfish-fern', 'Java fern'], ['goldfish-anubias', 'Anubias'], ['goldfish-floater', 'Amazon frogbit']]) {
+    await scenario(ctx, key + '-only', '55 gal', '^55 gal', [
+      async t => { await addAnimal(t, 'goldfish', 'Fancy goldfish', '^Add'); },
+      async t => {
+        await t.clickText('^Plants$'); await sleep(1800);
+        const added = await t.clickWithin(nm, '^Add$', { optional: true }); await sleep(1500); await t.clickText('^Done$', { optional: true }); await sleep(800);
+        const p0 = await F.downloadScene(t, ctx.curB.downloadDir, join(ctx.out, key + '-only', 'design.json')); const items = (G.T0(F.sceneJson(p0)).items ?? []).filter(i => i.kind === 'plant').map(i => i.variant);
+        const confirmed = items.length > 0; info(ctx, `${key}-only: ${nm} add clicked ${!!added}; plants in the exported design`, JSON.stringify(items));
+        if (!confirmed) { blocked(ctx, `${key}-only: ${nm} could not be added`, `Add clicked: ${!!added}; the exported design holds no plant`); return; }
+        const a = await readAdvice(t, ctx, key + '-only'); info(ctx, `${key}-only: advice text with goldfish + ${nm} (verbatim)`, a.slice(0, 1200));
+        const line = (a.match(/[^/]*eats plants[^/]*/i) ?? [''])[0]; info(ctx, `${key}-only: plant-eater line`, line || '(none shown)');
+      },
+    ]);
+  }
   // (3) ordinary community control
   await scenario(ctx, 'control', '20 long', 'Marineland Standard Rectangular 20 long', [
     async t => { await addAnimal(t, 'neon tetra', 'Neon tetra', '^Add 8'); await F.addPlant(t, 'Cryptocoryne'); },

@@ -57,6 +57,11 @@ async function oneVariant(ctx, b, key, v) {
     const p1 = await F.downloadScene(t, dl, join(ctx.out, dir, 'design-2-after-apply.json')); const s1 = F.sceneJson(p1), g1 = G.gearOf(s1), d1 = F.digest(s1);
     info(ctx, `${key}: Apply (candidate ${cands.length}) toast`, toast);
     check(ctx, `${key}: Apply changed the design (so the comparison below is meaningful)`, d1.designSha !== d0.designSha, `sha ${d0.designSha} -> ${d1.designSha}`);
+    const tankKept = (G.T0(s1).locks?.objects ?? []).some(o => o.target === 'tank');
+    check(ctx, `${key}: tank catalogue identity (product) unchanged by the whole-tank Apply`, JSON.stringify(G.T0(s0).product) === JSON.stringify(G.T0(s1).product), `${JSON.stringify(G.T0(s0).product)?.slice(0, 50)} -> ${JSON.stringify(G.T0(s1).product)?.slice(0, 50)}; customTank ${JSON.stringify(G.T0(s1).customTank)}; tank Kept ${tankKept}`);
+    await t.clickText('^Tank$'); await sleep(1500); await t.shot(join(ctx.out, `${dir}-2-tank-section-after-apply.jpg`));
+    info(ctx, `${key}: Tank section after Apply (model card text)`, (await t.text('.panel')).split(String.fromCharCode(10)).join(' / ').replace(/\s+/g, ' ').slice(0, 260));
+    await t.clickText('^Done$'); await sleep(800);
     const keepLightProd = g0.light === g1.light;
     if (v.light) check(ctx, `${key}: Must-use light product unchanged through Apply`, keepLightProd, `${g0.light} -> ${g1.light}`);
     else info(ctx, `${key}: light product through Apply (not kept)`, `${g0.light} -> ${g1.light}${keepLightProd ? ' (same)' : ' (CHANGED)'}`);

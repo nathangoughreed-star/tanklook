@@ -12,7 +12,7 @@ Authorization: R334 (QA collaboration only). No flag, default, biological rule, 
 | 02D briefs | PARTIAL | betta via animal door: 2 PASS (catalogue tank, water type) plus recorded texts; clownfish BLOCKED (door found no Add); medium planted community, large community, colorful gravel BLOCKED (not performed) |
 | 02E oscar in the 20-long | UI both builds | held with reason: PASS; fit action: works but lands on an empty list first (O3); catalogue tank (180 gal) frees the oscar; Habitat text recorded |
 | 02F predation / plant-eater advisories | UI both builds | arowana+neon: advisory shown, plant-eater advisory for goldfish+sword shown, control clean (3 PASS); fern/anubias alternative: not verified (see 02F) |
-| 02G substrate vs carpet | NOT executed | remaining |
+| 02G substrate vs carpet | UI on deployed 5171 and local 5139 | substrate identity follows the pick and non-substrate inputs are identical (3 PASS); NO trait/fit advice about plant vs substrate was found in any surface checked, so the advice-agreement part is BLOCKED (see 02G) |
 | 02H beginner flow, 390x844 and 768x1024 | UI both builds | recorded (counts, times, texts, layout probes); no layout overflow found; subjective items not judged |
 
 Defect status (details below): QA-002 is not reachable through the Discover UI on either build (upstream confinement holds, as the QA source follow-up said); the shared validator gap is real on 0cb1f4350 and fixed on 4538d5292. New observed items O1 to O5 are listed after the per-test sections.
@@ -71,13 +71,17 @@ Setup as 02B, one plants-only proposal on screen, then one manual change before 
 
 "Fits this tank" holds animals back until a filter and heater are chosen and for size; the harness turned that real switch off to add them (recorded).
 - Silver arowana + neon tetra (180 gal tank, 71.2 x 23.2 in): VERDICT "Problem . 4 not checked"; "Silver arowana with Neon tetra: may eat it"; Behavior "Caution"; "Predation not researched for Silver arowana (against Neon tetra): no data on..." and the same for Neon against Silver arowana; Tank minimum "Too small" (arowana needs 36.5 in front to back). The advisory is not contradicted by a "nothing clashes" line. PASS. The researched/estimated/unknown wording is "not researched" here; the R309/R311/R313/R314/R321 record labels were not compared (not judged).
-- Fancy goldfish (6) + Amazon sword in a 55 gal tank: Environment "Caution: Fancy goldfish eats plants: Amazon sword will be eaten or uprooted. Anubias..." (text cut by the UI). PASS (advisory shown). The Java fern step: the advice text did not change and I did not verify that the fern was actually added, so the "permitted alternative" check is NOT confirmed.
+- Fancy goldfish (6) + Amazon sword in a 55 gal tank: Environment "Caution: Fancy goldfish eats plants: Amazon sword will be eaten or uprooted. Anubias..." (text cut by the UI). PASS (advisory shown).
+- Permitted alternatives, added one at a time to the same goldfish tank on deployed 5171, each CONFIRMED in the exported design (`goldfish-fern-only`, `goldfish-anubias-only`, `goldfish-floater-only` folders: plants in the export are `["fern"]`, `["anubias"]`, `["frogbit"]`): in all three the Environment section reads "Caution" with only "Filter not chosen: ..." and "High water-change maintenance to hold nitrate near 40 ppm..."; the "Fancy goldfish eats plants" line is absent (plant-eater line: none shown). Verdict stays "Caution" because of the 116% to 122% room used (overstocking), not plants. Full texts: `research/qa/DQA-02/02F/deployed/goldfish-*-only-advice.txt`. The earlier combined sword + fern run on the local build was inconclusive (the advice text did not change) and is superseded by these runs.
 - Control (8 neon + cryptocoryne, 20-long): VERDICT "Compatible", no predation or plant-eater line. PASS.
 - Raw texts: `research/qa/DQA-02/02F/<mode>/*-advice.txt`.
 
-## 02G substrate
+## 02G substrate versus carpet (deployed 5171; local 5139 first pass)
 
-Not executed in this lane (stopped at a clean boundary). Remaining: carpet on Amazonia vs pea gravel with matching light/CO2/fertilizer; low-tech sword/crypt; R318 substrate policy. The substrate swatches are in the Hardscape section ("Scape" substrate and ground).
+- Four fresh 20-long builds, each with the same filter and heater, light and CO2/fertilizer left at the same defaults (exports: light `flat`, count 2, `bright 1`, `kelvin 6500`; rows `filter hob`, `heater one`; compared equal between the pairs: PASS). Substrate picked in Hardscape > Substrate (type tab, then swatch): ADA Aqua Soil Amazonia (type tab "Aqua soil", export `substrate.type = "sb-ada-amazonia"`) versus Pea gravel (export `"pea"`). Plants: Carpet patch (Monte Carlo); and low-tech Amazon sword + Cryptocoryne.
+- PASS: the export's substrate identity follows the pick in all four builds and differs between Amazonia and pea gravel; every non-substrate input is identical between the pairs.
+- Recorded verbatim: Plants tiles before adding ("Carpet patch / spreads to 15.7 in / Expert / High light", "Amazon sword / to 23.6 in tall / Beginner / Medium light", "Cryptocoryne / to 11.8 in tall / Beginner / Low light"); the tile's details view (no substrate wording found); the substrate product facts card ("Water chemistry effect: None" before something is placed); Habitat check ("No animals" with plants only, identical for Amazonia and pea gravel).
+- BLOCKED: trait/fit advice agreement and R318 policy labels. In the surfaces I checked (Plants tile, tile details, Substrate facts card, Habitat check) the UI shows no statement about a plant's fit to the selected substrate, so there is nothing to compare with the recorded R318 policy; the Habitat check ignores plants-only designs. I did not look at advice that may appear only after selecting a placed plant in the tank (not explored). "No surprise artificial replacement on accept": the shell shows no accept action that swaps the substrate, so nothing to accept (BLOCKED, not a pass). Files: `research/qa/DQA-02/02G/<mode>/`.
 
 ## 02H beginner flow and layout
 
@@ -94,15 +98,19 @@ Not executed in this lane (stopped at a clean boundary). Remaining: carpet on Am
 - O4: The animal door plans a tank for a betta that immediately reads "Problem" (lid open, filter not chosen). Not necessarily a defect (the door leaves the filter and lid unchosen by design); noted as a generator-versus-verdict item for the coordinator.
 - O5: "Fits this tank" holds every animal back until a filter and heater are chosen (even a neon tetra: "Filter not chosen... Turn off 'Fits this tank' to add it anyway").
 
+## Cross-reference and pending re-run (O1 fix)
+
+The 02B product-drop finding (O1) is assigned to QA2; its fix is queued as `ready/qa2-product-2a7b6cd3a` (SHA 2a7b6cd3a, `src/scene/discover.ts` confine). As of this update origin/main is build 5173 and does NOT contain 2a7b6cd3a (`git merge-base --is-ancestor 2a7b6cd3a origin/main` is false), so the deployed site does not have it. PENDING: when it is live, re-run `02B` and `02A --variants mixed` on the deployed site (the runner now also records the Tank section text and a picture after the whole-tank Apply: `mixed-2-tank-section-after-apply.jpg`) and record whether the Tank section still reads "Custom tank". If the whole-tank (02A) path still reads "Custom tank", that would need its own row per QA2. This section is a cross-reference only; nothing was fixed in this lane.
+
 ## Limitations and disclosures
 
 - One run per case per build; no A/A noise estimate. Discover is stochastic; candidates are recorded but not repeatable.
 - Deployed build changed during the lane (5168, then 5171); DQA-02 deployed results are all on 5171.
 - The harness found and was fixed for: a wrong lock click (a card regex that matched a larger container pressed the wrong row's lock, which I replaced with exact aria-label matching and a lock verification line), a stale-light compare, a catalogue-check bug in 02D (re-run), and two false FAILs in the first 02F run (animals not added; converted to BLOCKED/re-run). Reported results are from the corrected runs.
-- 02A deployed ran 3 of 5 variants; 02C, 02E, 02F, 02H, 02D ran on both builds; 02G was not run.
+- 02A deployed ran 3 of 5 variants; 02C, 02E, 02F, 02H, 02D ran on both builds; 02G ran on deployed (and locally once); the 02F alternatives ran on deployed only. Two 02G combinations failed on a cold load in the first deployed run (Start sheet absent) and were re-run after the runner was made to reload once; the reported 02G results are from that re-run.
 - Exact-roster Keep, a seed control, and a brief-entry screen do not exist in the production shell; I report them BLOCKED, not as defects.
-- Same lock/cleanup disclosure as DQA-01: below-normal priority without the heavy-job lock, and the `edge-reap --hours 0` mishap that ended four other lanes' headless Edge processes.
-- Remaining test IDs: 02G (all), 02D (clownfish, medium planted community, large community, colorful gravel, Have/Must-use/buy cost lines for each), 02F (Java fern / anubias / floater alternative verification), 02H at small viewports past the planning step.
+- Same lock/cleanup disclosure as DQA-01: below-normal priority without the heavy-job lock, and the `edge-reap --hours 0` mishap that ended four other lanes' headless Edge processes (the rule from now: only my own browser PIDs and profile dirs are ended; the runner tracks them itself).
+- Remaining test IDs: 02D (clownfish, medium planted community, large community, colorful gravel, Have/Must-use/buy cost lines for each), 02G advice agreement (only if advice appears on a surface not checked), 02H at small viewports past the planning step, and the PENDING post-fix re-run of 02B and the whole-tank Apply of 02A on the deployed site (below).
 
 ## Status
 
