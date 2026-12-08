@@ -48,3 +48,17 @@ In a worktree on a build containing `2a16f9b05`:
 2. To confirm the failure before the fix: check out `src/scene/proposal.ts` from `0cb1f4350` over the fix and rerun step 1: 9 tests fail.
 3. By hand in the model: build a tank with a valid light L1, `keepGear(t,'light',L1)`, `lockObject(t,'tank',['dimensions'])`; a proposal setting the light to another `LIGHT_PRODUCTS` id with scope of all five tabs must give `checkProposal(t,p).ok === false` with a violation whose target is `light`.
 4. UI: DQA-02A (QA3).
+
+## Follow-up (R336): the two report-only call sites, fixed
+
+Both sites were confirmed to be the same defect shape (an explicit `project.locks` / `tank.locks` passed to `lockViolations`, which skips the equipment-model merge whenever any scene lock exists). Neither is intentionally different: they feed what the user reads about a design, so under-reporting hid a changed kept light, filter or heater.
+- `src/ui/ab/logic.ts` `lockConflicts` (and so `championConflicts`, the favourite's "does it still honour the locks" check) now passes `locksOf(tank)`.
+- `src/scene/proposalHistory.ts` `reEvaluate` (its `lockConflicts` and the `usable` flag) now uses `locksOf(project)` for both the violations and the roster-floor extension.
+- `kitViolations` untouched (its kit-only lock set is deliberate); `pairGen.ts` uses the default and was unaffected.
+- Implementation commit `7debe8eda`, queue entry `ready/qa2-followup-7debe8eda` (queued; merged / live not confirmed at the time of writing).
+
+Evidence: new `test/qa2-lock-reports.test.ts` (28 tests: light, filter, heater x {model plus an unrelated tank-dimensions scene lock, model plus an empty scene-lock object, model only}; each checks `lockConflicts` / `championConflicts` list the change, `reEvaluate().lockConflicts` names the part and `usable` is false, and a design that keeps the part reports nothing; plus an unrelated tank-size lock is still reported). Written first and run on main (9728dc6c5): 12 of 28 FAILED (the unrelated-lock and empty-lock cases, both sites, all three parts; model-only passed, as in QA-002). After the fix: 28 pass. Neighbors, all pass: `test/qa2-lock-validator.test.ts`, `test/ab2.test.ts`, `test/ab3.test.ts`, `test/ab-integration.test.ts`, `test/kitLocks.test.ts`. `npm run build` exit 0 (1279 KB of 1350 KB).
+
+Not validated: the on-screen wording in the favourite banner or the history card (model-level only; no browser run); the designs in the tests are hand-built snapshots (injected), not generator output.
+
+Retest: `npx vitest run test/qa2-lock-reports.test.ts`; to see the failure, restore `src/ui/ab/logic.ts` and `src/scene/proposalHistory.ts` from 9728dc6c5 and rerun (12 fail).
