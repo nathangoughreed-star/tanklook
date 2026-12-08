@@ -44,7 +44,7 @@ const JMOSS = JMOSS_TEX as unknown as { mat: Rect4; mats: Rect4[]; matCover: num
  *  vertex colour is white, carrying only the form shading, tint and jitter), 'lum' = the texture's light and dark over
  *  the species' own vertex colours (the default since 2026-11-26: Nathan, 'too pale': the sheets' own greens are pale lime;
  *  lum keeps the approved species palette and the painted detail), 'off' = vertex colours alone, as before the textures. */
-export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2, pl1: '', pl1Detail: 0.4 };
+export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2, pl1: '', pl1Detail: 0.4, pl1Gate: true };
 // (VP2: how strongly neighbouring stems differ, 2 = shipped (Nathan's pick), 1 = the first cut, 0 = off; the dev server takes ?vp2=N for the A/B strips)
 if (import.meta.env?.DEV && typeof location !== 'undefined') { const q = Number(new URLSearchParams(location.search).get('vp2')); if (Number.isFinite(q) && new URLSearchParams(location.search).has('vp2')) plant3d.stemVar = q; }
 /** 'lum' mode: no channel of the texture's mean counts as darker than this share of its luminance (see the leaf colours). */
@@ -54,7 +54,7 @@ const LUM_FLOOR = 0.6;
 const PAINT_OWN = new Set(['crypt']);
 onFx(fx => { plant3d.variety = fx.variety; });
 // (lane PL1, R331: ?pl1=all or ?pl1=lotus,lettuce turns on the texture-free plant fixes in art/plantPL1.ts; off = every plant as before)
-if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search); plant3d.pl1 = q.get('pl1') ?? ''; if (q.has('pl1d')) plant3d.pl1Detail = Math.max(0, Math.min(1, +(q.get('pl1d') ?? '') || 0)); } // (PL2: ?pl1d=0..1, default 0.4, how many of the fix's extra stems / crowns / mesh rows are built)
+if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search); plant3d.pl1 = q.get('pl1') ?? ''; if (q.has('pl1d')) plant3d.pl1Detail = Math.max(0, Math.min(1, +(q.get('pl1d') ?? '') || 0)); if (q.get('pl1g') === '0') plant3d.pl1Gate = false; } // (PL2: ?pl1d=0..1, default 0.4, how many of the fix's extra stems / crowns / mesh rows are built)
 
 // Variety (lane VF-B, plan VF stage VF2, 2026-11-11): with the `variety` switch on, each plant and leaf differs a little
 // more from its neighbours, from random streams of its own (the plant's existing draws are untouched, so with the switch
@@ -348,6 +348,8 @@ function tint(g: THREE.BufferGeometry, k: number, warm: number) {
 /** A clump's own spread (mm across the circle its stems or crowns start in) and count; absent = the species' own, drawn
  *  from the seed (Nathan 2026-10-14: "5 stems over 12 inches" or "10 stems in 4 inches"). */
 export interface Clump {
+  /** PL2 gate: the ?pl1 detail this plant is built at (plant3d.pl1Detail scaled by the scene's plant count, items.ts); unset = plant3d.pl1Detail. */
+  detail?: number;
   spread?: number; stems?: number;
   /** R235: what a placed patch grows into by growth 1: its stem / crown count and the circle (mm) it spreads over (scene/patch.ts patchTarget). */
   fill?: number; reach?: number;
@@ -445,7 +447,7 @@ function scalePart(g: THREE.BufferGeometry, sx: number, sy: number, sz: number) 
  * lid): what grows past g0 is sized from that.
  */
 export function plantGeometry(type: PlantType, seed: number, h: number, clump: Clump = {}, g0 = growthOf(type, h), more = true, size = h) {
-  const P = withPL1(type, PLANT3D[type]!, plant3d.pl1, plant3d.pl1Detail), r = rng(seed * 7919 + 13), pieces: number[][] = [], links: number[][] = [], out = new Sheets(pieces), extra: THREE.BufferGeometry[] = [];
+  const P = withPL1(type, PLANT3D[type]!, plant3d.pl1, clump.detail ?? plant3d.pl1Detail), r = rng(seed * 7919 + 13), pieces: number[][] = [], links: number[][] = [], out = new Sheets(pieces), extra: THREE.BufferGeometry[] = [];
   // growth beyond the plant's own part: its own random stream, drawn after everything else, so the part stays as it was
   const re = rng(seed * 6007 + 29), ex = new Sheets(pieces), exTubes: THREE.BufferGeometry[] = [];
   const Gr = P.grow, lg = Math.log(Math.max(1.0001, Gr.more)), size0 = growthLen(type, g0);
