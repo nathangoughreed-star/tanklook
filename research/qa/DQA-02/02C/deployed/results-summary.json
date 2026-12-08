@@ -1,0 +1,85 @@
+{
+ "id": "02C",
+ "batch": "DQA-02",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "bfa3cfcb8e78421693ae23e30c289fbf1ae10c26",
+ "results": [
+  {
+   "step": "rename: proposal generated",
+   "verdict": "INFO",
+   "note": "[\"Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant\",\"Removes plants: Cryptocoryne\",\"Changes Equipment and settings that go with it\"]"
+  },
+  {
+   "step": "rename: Discover state after the manual change",
+   "verdict": "INFO",
+   "note": "{\"staleNotice\":true,\"applyDisabled\":true,\"applyPresent\":true,\"text\":\"All modes / Explore / Looking at Plants only · 2 kept, 1 open / Whole design /  / Very different directions from what you have /  / Show another / Dutch Garden /  / Your design changed, so this preview is out of date. Show another. /  / Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 C\"}"
+  },
+  {
+   "step": "rename: outcome of Apply after the manual change",
+   "verdict": "INFO",
+   "note": "Apply disabled (stale)"
+  },
+  {
+   "step": "rename: the manual edit (project name) was not silently reverted",
+   "verdict": "PASS",
+   "note": "name \"QA-DQA02C-manual\""
+  },
+  {
+   "step": "rename: stale handling",
+   "verdict": "INFO",
+   "note": "proposal refused/invalidated: Apply disabled (stale)"
+  },
+  {
+   "step": "price: proposal generated",
+   "verdict": "INFO",
+   "note": "[\"Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant\",\"Removes plants: Cryptocoryne\",\"Changes Equipment and settings that go with it\"]"
+  },
+  {
+   "step": "price: Discover state after the manual change",
+   "verdict": "INFO",
+   "note": "{\"staleNotice\":true,\"applyDisabled\":true,\"applyPresent\":true,\"text\":\"All modes / Explore / Looking at Plants only · 2 kept, 1 open / Whole design /  / Very different directions from what you have /  / Show another / Dutch Garden /  / Your design changed, so this preview is out of date. Show another. /  / Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 C\"}"
+  },
+  {
+   "step": "price: outcome of Apply after the manual change",
+   "verdict": "INFO",
+   "note": "Apply disabled (stale)"
+  },
+  {
+   "step": "price: the manual edit (filter price override 41) was not silently reverted",
+   "verdict": "PASS",
+   "note": "{\"filter\":41}"
+  },
+  {
+   "step": "price: stale handling",
+   "verdict": "INFO",
+   "note": "Apply disabled (stale)"
+  },
+  {
+   "step": "undo: proposal generated",
+   "verdict": "INFO",
+   "note": "[\"Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant\",\"Removes plants: Cryptocoryne\",\"Changes Equipment and settings that go with it\"]"
+  },
+  {
+   "step": "undo: Discover state after the manual change",
+   "verdict": "INFO",
+   "note": "{\"staleNotice\":true,\"applyDisabled\":true,\"applyPresent\":true,\"text\":\"All modes / Explore / Looking at Plants only · 1 kept, 1 open / Whole design /  / Very different directions from what you have /  / Show another / Dutch Garden /  / Your design changed, so this preview is out of date. Show another. /  / Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 C\"}"
+  },
+  {
+   "step": "undo: outcome of Apply after the manual change",
+   "verdict": "INFO",
+   "note": "Apply disabled (stale)"
+  },
+  {
+   "step": "undo: stale handling",
+   "verdict": "INFO",
+   "note": "Apply disabled (stale)"
+  },
+  {
+   "step": "undo: design afterwards",
+   "verdict": "INFO",
+   "note": "tank lock present false (before: true); plants [\"crypt\"]"
+  }
+ ],
+ "secs": 221
+}

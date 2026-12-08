@@ -1,0 +1,331 @@
+{
+ "version": 10,
+ "name": "New tank",
+ "units": "in",
+ "tanks": [
+  {
+   "tank": {
+    "L": 752,
+    "H": 299.79999999999995,
+    "D": 294.79999999999995
+   },
+   "camera": {
+    "dist": 3000,
+    "az": 15,
+    "el": 8,
+    "zoom": 1
+   },
+   "render": {
+    "edge": "a2c",
+    "grid": false,
+    "rim": true,
+    "edges": true,
+    "beams": false,
+    "pop": 0.15,
+    "bg": "none",
+    "bgSides": [
+     "back"
+    ],
+    "bgArc": 145,
+    "bgImages": [],
+    "glass": 5,
+    "glassType": "standard"
+   },
+   "light": {
+    "type": "flat",
+    "count": 2,
+    "rows": 1,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 52,
+    "bright": 1,
+    "kelvin": 6500,
+    "room": 0.05,
+    "roomAuto": true,
+    "height": 50
+   },
+   "substrate": {
+    "show": false,
+    "type": "gravel",
+    "custom": {
+     "grains": [
+      {
+       "grain": "sand",
+       "color": "#cbb894",
+       "share": 100
+      }
+     ],
+     "mix": 0.5
+    },
+    "fl": 25.4,
+    "fr": 25.4,
+    "bl": 76.19999999999999,
+    "br": 76.19999999999999
+   },
+   "layout": {
+    "id": "none",
+    "seed": 1,
+    "dens": {
+     "hard": 2,
+     "plant": 2,
+     "animal": 0
+    },
+    "kind": "freshwater"
+   },
+   "terrain": {
+    "on": false,
+    "cols": 7,
+    "rows": 0,
+    "h": [],
+    "pools": []
+   },
+   "water": {
+    "on": true,
+    "level": 1,
+    "color": "#7fb8a8",
+    "opacity": 0
+   },
+   "lid": "open",
+   "stand": {
+    "show": false,
+    "height": 762,
+    "finish": "oak",
+    "style": "cabinet",
+    "table": {
+     "shape": "rect",
+     "L": 914.4,
+     "D": 457.2,
+     "x": 0,
+     "z": 0
+    },
+    "need": "ask"
+   },
+   "wall": {
+    "show": true,
+    "side": "back",
+    "color": "#d8d2c6"
+   },
+   "person": {
+    "show": true,
+    "height": 1750,
+    "side": "right"
+   },
+   "backdrop": {
+    "kind": "none",
+    "depth": 50,
+    "seed": 1
+   },
+   "grow": {
+    "feed": "low",
+    "time": 0,
+    "mode": "rel"
+   },
+   "condition": {
+    "level": 0
+   },
+   "fish": [
+    {
+     "id": 1,
+     "species": "neon",
+     "x": 538.5334455780685,
+     "y": 165.2313255800592,
+     "depth": 218.67317050499838,
+     "yaw": 34,
+     "pitch": 5,
+     "roll": 0,
+     "bend": 0.1,
+     "tl": 40,
+     "fin": 0.85,
+     "uid": "fsugvd0k5635"
+    },
+    {
+     "id": 2,
+     "species": "neon",
+     "x": 514.0090711675584,
+     "y": 190.5443491763881,
+     "depth": 197.88371140314263,
+     "yaw": 20,
+     "pitch": 2,
+     "roll": 4,
+     "bend": 0.31,
+     "fin": 0.64,
+     "uid": "fsugvdmwrx36"
+    },
+    {
+     "id": 3,
+     "species": "neon",
+     "x": 432.5555218793452,
+     "y": 202.10272227606868,
+     "depth": 218.8542391571216,
+     "yaw": 30,
+     "pitch": -6,
+     "roll": 2,
+     "bend": 0.32,
+     "tl": 39,
+     "fin": 0.99,
+     "uid": "fsugvdpoe837"
+    },
+    {
+     "id": 4,
+     "species": "neon",
+     "x": 561.9560212604702,
+     "y": 154.041608300189,
+     "depth": 186.26640966041012,
+     "yaw": 26,
+     "pitch": -6,
+     "roll": -4,
+     "bend": 0.3,
+     "tl": 35,
+     "fin": 0.71,
+     "uid": "fsugvdq7ds38"
+    },
+    {
+     "id": 5,
+     "species": "neon",
+     "x": 493.1779087372124,
+     "y": 151.95651369765093,
+     "depth": 197.21103625250979,
+     "yaw": 29,
+     "pitch": 5,
+     "roll": 1,
+     "bend": 0.39,
+     "tl": 37,
+     "fin": 0.68,
+     "uid": "fsugvd4zk739"
+    },
+    {
+     "id": 6,
+     "species": "neon",
+     "x": 457.98399820551276,
+     "y": 140.99973087737436,
+     "depth": 168.4631659197621,
+     "yaw": 13,
+     "pitch": -3,
+     "roll": -5,
+     "bend": -0.06,
+     "tl": 36,
+     "fin": 1,
+     "uid": "fsugvd7ac73a"
+    },
+    {
+     "id": 7,
+     "species": "neon",
+     "x": 419.32498317584395,
+     "y": 161.32659967258095,
+     "depth": 184.79702508775515,
+     "yaw": 23,
+     "pitch": 7,
+     "roll": -4,
+     "bend": 0.09,
+     "tl": 39,
+     "fin": 0.93,
+     "uid": "fsugvdsxt03b"
+    },
+    {
+     "id": 8,
+     "species": "neon",
+     "x": 506.3464195691049,
+     "y": 204.76242151004845,
+     "depth": 228.802405406069,
+     "yaw": 13,
+     "pitch": -5,
+     "roll": 1,
+     "bend": 0.03,
+     "tl": 39,
+     "fin": 0.5,
+     "uid": "fsugvdxssp3c"
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "kind": "plant",
+     "variant": "crypt",
+     "seed": 826464717,
+     "x": 396.1573329016566,
+     "depth": 129.6553941225074,
+     "lift": 0,
+     "yaw": 0,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 110,
+     "uid": "isurku218p3h"
+    },
+    {
+     "id": 2,
+     "kind": "stone",
+     "variant": "river",
+     "seed": 825119666,
+     "x": 141.77440124452113,
+     "depth": 98.45780292496084,
+     "lift": 0,
+     "yaw": -25,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 110,
+     "uid": "isuw8i91qc3i"
+    }
+   ],
+   "tech": {
+    "rows": {
+     "filter": "hob",
+     "heater": "one"
+    },
+    "heaters": [
+     {
+      "product": "aquaneat-100"
+     }
+    ],
+    "filters": [
+     {
+      "kind": "hob",
+      "product": "tetra-whisper-iq-20"
+     }
+    ],
+    "preset": "custom"
+   },
+   "product": {
+    "model": "g20l",
+    "key": "Marineland|Standard Rectangular 20 long|30x12x12|",
+    "sig": "752x295x300xrectx0x0"
+   },
+   "brief": {
+    "v": 5,
+    "items": {},
+    "project": {
+     "gear": {
+      "filter": {
+       "owned": [],
+       "locked": [],
+       "use": "tetra-whisper-iq-20"
+      },
+      "heater": {
+       "owned": [],
+       "locked": [],
+       "use": "aquaneat-100"
+      }
+     }
+    }
+   },
+   "locks": {
+    "objects": [
+     {
+      "target": "isuw8i91qc3i",
+      "props": [
+       "look",
+       "size",
+       "pose",
+       "other"
+      ]
+     },
+     {
+      "target": "tank"
+     }
+    ],
+    "roster": []
+   }
+  }
+ ],
+ "active": 0,
+ "camLock": true
+}
