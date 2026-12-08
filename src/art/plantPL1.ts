@@ -77,3 +77,16 @@ export function pl1Gate(plants: number, base: number, gate = true): number {
   const k = Math.max(0, Math.min(1, (PL1_GATE_ZERO - plants) / (PL1_GATE_ZERO - PL1_GATE_FULL)));
   return Math.round(base * k * 20) / 20;
 }
+
+/**
+ * PL3 deterministic detail tiers: the detail a species is built at under ?pl1, a multiple of the `?pl1d` base (0.4), the SAME whatever else is in the
+ * tank. The PL2 count gate above made the detail depend on how many plants were in the scene when each plant was planned, so a tank built by edits
+ * differed from the same tank loaded fresh, and Compare / thumbnails / preview switches (which rebuild everything) re-keyed the plants visibly.
+ * A tier needs no count: lotus keeps the base (its silhouette is the look and it is cheap, about 8k vertices a plant), every other species builds
+ * at 0 (the fix's LOOK still applies in full; only the extra stems / crowns / mesh rows go), which is what the count gate gave at 30 plants and
+ * what hornwort, the heaviest, shows no visible change at (PX2 rebuild probe). Rationale and numbers: research/chatgpt/PL3-pl1-deterministic-2026-12-08.md.
+ */
+export const PL1_TIER: Partial<Record<PlantType, number>> = { lotus: 1 };
+export function pl1Tier(type: PlantType, base: number): number {
+  return Math.round(base * (PL1_TIER[type] ?? 0) * 20) / 20;
+}

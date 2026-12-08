@@ -1,0 +1,200 @@
+{
+ "hornwort-22": {
+  "count": {
+   "compare": {
+    "final": 992936,
+    "plants": 22,
+    "geoms": 22,
+    "built": 1126342,
+    "afterCompare": 992936,
+    "compareMs": 6259
+   },
+   "fresh": {
+    "final": 992936,
+    "plants": 22,
+    "geoms": 22
+   },
+   "incremental": {
+    "final": 1126342,
+    "plants": 22,
+    "geoms": 22,
+    "built": 1126342
+   },
+   "reload": {
+    "final": 992936,
+    "plants": 22,
+    "geoms": 22,
+    "built": 1126342,
+    "afterReload": 992936
+   }
+  },
+  "full": {
+   "compare": {
+    "final": 1142978,
+    "plants": 22,
+    "geoms": 22,
+    "built": 1142978,
+    "afterCompare": 1142978,
+    "compareMs": 3997
+   },
+   "fresh": {
+    "final": 1142978,
+    "plants": 22,
+    "geoms": 22
+   },
+   "incremental": {
+    "final": 1142978,
+    "plants": 22,
+    "geoms": 22,
+    "built": 1142978
+   },
+   "reload": {
+    "final": 1142978,
+    "plants": 22,
+    "geoms": 22,
+    "built": 1142978,
+    "afterReload": 1142978
+   }
+  },
+  "off": {
+   "fresh": {
+    "final": 1151070,
+    "plants": 22,
+    "geoms": 22
+   },
+   "incremental": {
+    "final": 1151070,
+    "plants": 22,
+    "geoms": 22,
+    "built": 1151070
+   }
+  },
+  "tier": {
+   "compare": {
+    "final": 991176,
+    "plants": 22,
+    "geoms": 22,
+    "built": 991176,
+    "afterCompare": 991176,
+    "compareMs": 4156
+   },
+   "fresh": {
+    "final": 991176,
+    "plants": 22,
+    "geoms": 22
+   },
+   "incremental": {
+    "final": 991176,
+    "plants": 22,
+    "geoms": 22,
+    "built": 991176
+   },
+   "reload": {
+    "final": 991176,
+    "plants": 22,
+    "geoms": 22,
+    "built": 991176,
+    "afterReload": 991176
+   }
+  }
+ },
+ "lotus-31": {
+  "count": {
+   "compare": {
+    "final": 363074,
+    "plants": 31,
+    "geoms": 31,
+    "built": 406844,
+    "afterCompare": 363074,
+    "compareMs": 5351
+   },
+   "fresh": {
+    "final": 363074,
+    "plants": 31,
+    "geoms": 31
+   },
+   "incremental": {
+    "final": 406844,
+    "plants": 31,
+    "geoms": 31,
+    "built": 406844
+   },
+   "reload": {
+    "final": 363074,
+    "plants": 31,
+    "geoms": 31,
+    "built": 406844,
+    "afterReload": 363074
+   }
+  },
+  "full": {
+   "compare": {
+    "final": 469832,
+    "plants": 31,
+    "geoms": 31,
+    "built": 469832,
+    "afterCompare": 469832,
+    "compareMs": 3809
+   },
+   "fresh": {
+    "final": 469832,
+    "plants": 31,
+    "geoms": 31
+   },
+   "incremental": {
+    "final": 469832,
+    "plants": 31,
+    "geoms": 31,
+    "built": 469832
+   },
+   "reload": {
+    "final": 469832,
+    "plants": 31,
+    "geoms": 31,
+    "built": 469832,
+    "afterReload": 469832
+   }
+  },
+  "off": {
+   "fresh": {
+    "final": 406894,
+    "plants": 31,
+    "geoms": 31
+   },
+   "incremental": {
+    "final": 406894,
+    "plants": 31,
+    "geoms": 31,
+    "built": 406894
+   }
+  },
+  "tier": {
+   "compare": {
+    "final": 416602,
+    "plants": 31,
+    "geoms": 31,
+    "built": 416602,
+    "afterCompare": 416602,
+    "compareMs": 4722
+   },
+   "fresh": {
+    "final": 416602,
+    "plants": 31,
+    "geoms": 31
+   },
+   "incremental": {
+    "final": 416602,
+    "plants": 31,
+    "geoms": 31,
+    "built": 416602
+   },
+   "reload": {
+    "final": 416602,
+    "plants": 31,
+    "geoms": 31,
+    "built": 416602,
+    "afterReload": 416602
+   }
+  }
+ }
+}
