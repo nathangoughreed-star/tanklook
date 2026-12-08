@@ -16,6 +16,12 @@ export const beatSpeedOn = (): boolean => typeof window !== 'undefined' && ((win
 
 /** R322 B-35: reversible school patch (personal delays + school / shoal state) in the live sim (scene/shoalPatch.ts). DEFAULT ON in the browser (Nathan 2026-12-06, via C35: 'D1 yes'; he checks it from the dogfood list); off-ramp: `?shoal=0` in the URL or `window.__shoal = false`. Off outside a browser (node tests, scripts), where the sim keeps its old behavior unless a test passes opts.shoal. */
 export const shoalOn = (): boolean => { if (typeof window === 'undefined') return false; const w = (window as unknown as { __shoal?: boolean }).__shoal; if (w !== undefined) return w; const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('shoal') : null; return !(q === '0' || q === 'false' || q === 'off'); };
+/** LO2 (R327): `?cbend` (default OFF) draws the startle dart's one-step 60 % yaw turn as a body C-bend that straightens (behavior/tailSim.ts). `window.__cbend = true` does the same. Estimated parameters, see tailSim.ts. */
+export const cbendOn = (): boolean => typeof window !== 'undefined' && ((window as unknown as { __cbend?: boolean }).__cbend === true || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('cbend')));
+
+/** LO2 (R327): `?gaitdart` (default OFF) lets the kuhli's startle dart last the gait's `startle.dartT` (gait.ts, 4 s for a cruiser) instead of the fixed 5 s undSim has always used. `window.__gaitDart = true` does the same. */
+export const gaitDartOn = (): boolean => typeof window !== 'undefined' && ((window as unknown as { __gaitDart?: boolean }).__gaitDart === true || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('gaitdart')));
+
 /** LO2 (R327), RR-LO-1 (gh#8): active-gait tail-beat policy (scene/beatPolicy.ts), a sub-flag of the B-34 experiment. OFF by default. `?beatpolicy` (or `?beatpolicy=active`) turns it on; `&beatb=0.5..1.0` is the frequency exponent, `&beatamp=0.08..0.25` the cruise peak-to-peak tail excursion in body lengths (engineering sensitivity cases, not measured biology). `window.__beatPolicy = { b, aPP }` does the same from the console. */
 export const beatPolicyCfg = (): { b: number; aPP: number | null } | null => {
   if (typeof window === 'undefined') return null;
