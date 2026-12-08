@@ -1,0 +1,180 @@
+{
+ "id": "01D",
+ "batch": "DQA-01",
+ "mode": "local-production",
+ "url": "http://127.0.0.1:5731/",
+ "sha": "0cb1f4350953a0db7ae1e7a5a748d6be2899da95",
+ "results": [
+  {
+   "step": "D1 baseline (no fault): autosave present",
+   "verdict": "INFO",
+   "note": "1498 chars; dot {\"off\":false,\"title\":\"Autosaved. Save puts it in your saved tanks.\"}"
+  },
+  {
+   "step": "D1 injected: notice after an edit with autosave failing",
+   "verdict": "INFO",
+   "note": "Not saved: this browser’s storage is full, so your changes are only in this tab. Download keeps this tank as a file. | Download"
+  },
+  {
+   "step": "D1: status never says Saved (dot off + Not saved notice)",
+   "verdict": "PASS",
+   "note": "dot {\"off\":true,\"title\":\"Not saved: storage is full\"}"
+  },
+  {
+   "step": "D1: autosave slot still holds the earlier design (no plant)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "D1: injected failure hits",
+   "verdict": "INFO",
+   "note": "1"
+  },
+  {
+   "step": "D1: the notice Download file contains the unsaved edit (plant)",
+   "verdict": "PASS",
+   "note": "crypt"
+  },
+  {
+   "step": "D1: header Save while autosave key fails: status afterwards",
+   "verdict": "INFO",
+   "note": "notice \"Not saved: this browser’s storage is full, so your changes are only in this tab. Download \" dot {\"off\":true,\"title\":\"Not saved: storage is full\"}; toast \"Saved “QA-DQA01D” in this browser (1 saved). Save as… keeps a file you can back up or share.\""
+  },
+  {
+   "step": "D1: fault removed, no new edit, after 2.5 s",
+   "verdict": "INFO",
+   "note": "notice \"Not saved: this browser’s storage is full, so your changes are only in\"; dot {\"off\":true,\"title\":\"Not saved: storage is full\"}"
+  },
+  {
+   "step": "D1: after the fault is removed and the next edit, the slot holds both plants and the status is truthful",
+   "verdict": "PASS",
+   "note": "anubias,crypt; dot {\"off\":false,\"title\":\"Saved in this browser as “QA-DQA01D”\"}; notice \"\""
+  },
+  {
+   "step": "D1 console",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "D2 injected (malformed autosave seeded): notice at boot",
+   "verdict": "INFO",
+   "note": "Your last saved tank could not be opened. A copy of it is kept in this browser; Download saves it as a file you can send us. | Download the copy"
+  },
+  {
+   "step": "D2: original bytes are kept under the unreadable key",
+   "verdict": "PASS",
+   "note": "unreadable key 32 chars"
+  },
+  {
+   "step": "D2: \"Download the copy\" file is byte-identical to the original malformed autosave",
+   "verdict": "PASS",
+   "note": "32 chars"
+  },
+  {
+   "step": "D2: a real edit then writes a readable design to the slot while the original stays under the unreadable key",
+   "verdict": "PASS",
+   "note": "slot 1604 chars; unreadable intact true"
+  },
+  {
+   "step": "D3-download injected (malformed + quarantine write fails): notice",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "D3-download: slot is held (original bytes untouched, no unreadable copy)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "D3-download: after an edit nothing has overwritten the original bytes",
+   "verdict": "PASS",
+   "note": "slot 32 chars"
+  },
+  {
+   "step": "D3-download: notice after edit",
+   "verdict": "INFO",
+   "note": "Your earlier save could not be opened and there is no room to keep a copy, so nothing is being saved: that would overwrite it. Download it, or replace it. | Dow"
+  },
+  {
+   "step": "D3-download: the earlier save downloaded byte-identical",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "D3-download: after Download (which releases the hold) the slot",
+   "verdict": "INFO",
+   "note": "replaced by a 1604-char design (original is in the downloaded file)"
+  },
+  {
+   "step": "D3-replace injected (malformed + quarantine write fails): notice",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "D3-replace: slot is held (original bytes untouched, no unreadable copy)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "D3-replace: after an edit nothing has overwritten the original bytes",
+   "verdict": "PASS",
+   "note": "slot 32 chars"
+  },
+  {
+   "step": "D3-replace: notice after edit",
+   "verdict": "INFO",
+   "note": "Your earlier save could not be opened and there is no room to keep a copy, so nothing is being saved: that would overwrite it. Download it, or replace it. | Dow"
+  },
+  {
+   "step": "D3-replace: Replace it (explicit) then writes the current design over the original",
+   "verdict": "PASS",
+   "note": "slot 1602 chars"
+  },
+  {
+   "step": "D3-replace: notice after Replace it",
+   "verdict": "INFO",
+   "note": "(none)"
+  },
+  {
+   "step": "D4 B notice (conflict)",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replace"
+  },
+  {
+   "step": "D4 setup: B's edit sits under the other-tab recovery key",
+   "verdict": "PASS",
+   "note": "anubias,crypt"
+  },
+  {
+   "step": "D4 C notice at boot",
+   "verdict": "INFO",
+   "note": "A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo brings it back). | Open"
+  },
+  {
+   "step": "D4 (injected failing autosave) after Open them: notice / dot",
+   "verdict": "INFO",
+   "note": "\"Not saved: this browser’s storage is full, so your changes are only in this tab. Download keeps this tank as a\" {\"off\":true,\"title\":\"Not saved: storage is full\"}"
+  },
+  {
+   "step": "D4: storage after Open them with failing writes",
+   "verdict": "INFO",
+   "note": "slot unchanged=true; recovery key ABSENT"
+  },
+  {
+   "step": "D4: Download in the failing tab contains the recovered edits (Anubias)",
+   "verdict": "PASS",
+   "note": "anubias,crypt"
+  },
+  {
+   "step": "D4 reopen after C closed: notice / recovery key / slot",
+   "verdict": "INFO",
+   "note": "\"\" / ABSENT / slot items crypt,river"
+  },
+  {
+   "step": "D4 (QA-001): the recovered design is still recoverable after the failed save and a normal tab close",
+   "verdict": "FAIL",
+   "note": "LOST: recovery key dropped by Open them, slot holds A's design only (QA-001 reproduced in a real browser, fault-injected)"
+  }
+ ],
+ "secs": 175
+}
