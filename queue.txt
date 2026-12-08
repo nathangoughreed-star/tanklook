@@ -1,1 +1,0 @@
-0 ready/worktree-agent-a9b54014122165dc1-f81f3d497 ready/lo2-demo-pivot-7f7729c1e ready/worktree-agent-a4dc6ee14b6ba5ad8-a761d3dc6
