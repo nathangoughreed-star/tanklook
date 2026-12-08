@@ -211,3 +211,7 @@ and the gate on a saved scene that crosses a count threshold while open (the pla
 growth two pads already reach the surface; under `?pl1` they stay flat on the water, round, the same colour, with the sinus notch showing, and their stalks run to the pad centre. The thin grey vertical
 sliver seen earlier in a pad is the filter intake pipe: it stands through the surface at that spot and the notch lets it show (the original hides it under the whole pad); not a plant fault. Growth 1
 adds four more pads, all flat at the surface. Unvalidated: pads in a rippled surface with a moving camera (stills only), and a tank with the lights on and several lotus. Raw counts: `research/chatgpt/data/PL2-pl1-trim/gate-logs/`.
+
+## State for PL4 (2026-12-08, lane PL3 handing off)
+`?pl1` detail is now deterministic: fixed per-species tiers (`PL1_TIER` in `src/art/plantPL1.ts`: lotus = base 0.4, every other species 0), no plant-count gate; `?pl1g=count` keeps the PL2 gate as a measurement control, `?pl1g=0` is full detail. Same composition gives identical per-geometry vertices fresh / incremental / Compare round trip / reload (lotus-31 416.6k, hornwort-22 991k; old gate 363k vs 407k and 993k vs 1.126M). Flag-off parity exact (0 px, identical vertex lists). Report `research/chatgpt/PL3-pl1-deterministic-2026-12-08.md`, strips `research/screens/PL3/`. Open: lotus-31 sits 14.7 % above the old gate's fresh figure; whether to lower the lotus tier is a tradeoff for ChatGPT/Nathan. Not default-on.
+

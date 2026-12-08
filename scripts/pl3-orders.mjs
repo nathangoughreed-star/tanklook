@@ -88,7 +88,7 @@ async function run(mode, order) {
     return res;
   } finally { try { ws?.close(); } catch {} killProfile(profile); try { rmSync(profile, { recursive: true, force: true }); } catch {} }
 }
-for (const mode of MODES) for (const order of (mode === 'off' ? ['fresh', 'incremental'] : ORDERS)) {
+for (const mode of MODES) for (const order of (mode === 'off' ? ORDERS.filter(o => o === 'fresh' || o === 'incremental') : ORDERS)) {
   let r; try { r = await run(mode, order); } catch (e) { console.log(`run failed (${String(e.message).slice(0, 200)}); one retry`); r = await run(mode, order); }
   writeFileSync(join(OUT, `${mode}-${order}.json.gz`), gzipSync(JSON.stringify(r)));
   console.log(`${mode} ${order}: plants ${r.inv.final.plants} geoms ${r.inv.final.geoms} verts ${r.inv.final.verts}` + (r.inv.afterCompare ? ` (pair ${r.inv.pair.verts})` : ''));
