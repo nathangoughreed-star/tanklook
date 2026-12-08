@@ -1,0 +1,14 @@
+﻿distId: {"bytes": 63510132, "dist": "C:\\Users\\nreed\\AppData\\Local\\Temp\\claude\\s\\727819871083\\scratchpad\\gate-build\\dist-gate", "files": 1913, "sha256": "984ada358144489931a3792f484184efc40fab2aa14d27a8575a1b8f745742b0", "srcSha": "a761d3dc6d22dd09f30d38b545c1ae83413c8b6b", "srcShaFrom": "--src-sha"}
+page gate: ?pl1=all, load non-pinned 16.6 %
+page nogate: ?pl1=all&pl1g=0, load non-pinned 15.3 %
+page off: ?x=1, load non-pinned 13.7 %
+
+full rebuild probes: count | gate detail at that count | per flag: plant verts before -> after (geoms kept/before) | quiet ms | max rAF gap ms | px changed in the still
+   9 plants  detail 0.40 | gate 647960->647960 (0/9) 31 ms 698.2 ms px 0 | nogate 647960->647960 (0/9) 19.6 ms 683.3 ms px 0 | off 676913->676913 (0/9) 29.7 ms 713.4 ms px 0
+  10 plants  detail 0.35 | gate 716455->716455 (0/10) 24.1 ms 1319.3 ms px 0 | nogate 716455->716455 (0/10) 34.4 ms 660.6 ms px 0 | off 747287->747287 (0/10) 34.4 ms 718 ms px 0
+  14 plants  detail 0.30 | gate 994075->994075 (0/14) 20.2 ms 1497.9 ms px 0 | nogate 994075->994075 (0/14) 34.2 ms 707.3 ms px 0 | off 1035393->1035393 (0/14) 31.5 ms 682.3 ms px 0
+  15 plants  detail 0.25 | gate 1074515->1074515 (0/15) 29.4 ms 1811.3 ms px 0 | nogate 1074515->1074515 (0/15) 31.4 ms 652.5 ms px 0 | off 1119764->1119764 (0/15) 34.4 ms 750.7 ms px 0
+  22 plants  detail 0.15 | gate 1435581->1276526 (0/22) 28.8 ms 1834.6 ms px 7007 | nogate 1466074->1466074 (0/22) 32.9 ms 1197.9 ms px 0 | off 1514396->1514396 (0/22) 23 ms 814.6 ms px 0
+  29 plants  detail 0.00 | gate 1390866->1389282 (0/29) 20.4 ms 1790.4 ms px 1009 | nogate 1597682->1597682 (0/29) 34.6 ms 851.8 ms px 0 | off 1627152->1627152 (0/29) 25.7 ms 695.7 ms px 0
+  30 plants  detail 0.00 | gate 1426392->1426392 (0/30) 23.4 ms 715.6 ms px 0 | nogate 1640977->1640977 (0/30) 31.3 ms 1146.4 ms px 0 | off 1664262->1664262 (0/30) 19.4 ms 694.2 ms px 0
+  31 plants  detail 0.00 | gate 1438956->1438956 (0/31) 19.6 ms 820.5 ms px 0 | nogate 1658233->1658233 (0/31) 29.9 ms 690.2 ms px 0 | off 1676826->1676826 (0/31) 21.4 ms 1157.2 ms px 0

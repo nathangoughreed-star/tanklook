@@ -1,0 +1,3350 @@
+{
+ "rows": [
+  {
+   "kind": "add",
+   "from": 8,
+   "to": 9,
+   "det": [
+    0.4,
+    0.4
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 29,
+    "gap": 939.8,
+    "cpu": 17.9,
+    "cpuMax": 55.5,
+    "built": true,
+    "geom": -1,
+    "sync": 14.8,
+    "kept": [
+     8,
+     9,
+     0
+    ],
+    "verts": [
+     567185,
+     647960
+    ]
+   },
+   "nogate": {
+    "quiet": 31.3,
+    "gap": 980.5,
+    "cpu": 39.8,
+    "cpuMax": 87.2,
+    "built": true,
+    "geom": -1,
+    "sync": 16.4,
+    "kept": [
+     8,
+     9,
+     0
+    ],
+    "verts": [
+     567185,
+     647960
+    ]
+   },
+   "off": {
+    "quiet": 15.9,
+    "gap": 799.4,
+    "cpu": 21.3,
+    "cpuMax": 91.6,
+    "built": true,
+    "geom": -1,
+    "sync": 2.4,
+    "kept": [
+     8,
+     9,
+     0
+    ],
+    "verts": [
+     590857,
+     676913
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 9,
+   "to": 10,
+   "det": [
+    0.4,
+    0.35
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 34.9,
+    "gap": 89.5,
+    "cpu": 15.4,
+    "cpuMax": 23,
+    "built": true,
+    "geom": 1,
+    "sync": 18.2,
+    "kept": [
+     9,
+     10,
+     9
+    ],
+    "verts": [
+     647960,
+     716455
+    ]
+   },
+   "nogate": {
+    "quiet": 34.1,
+    "gap": 160.6,
+    "cpu": 20.1,
+    "cpuMax": 26,
+    "built": true,
+    "geom": 1,
+    "sync": 17.8,
+    "kept": [
+     9,
+     10,
+     9
+    ],
+    "verts": [
+     647960,
+     716455
+    ]
+   },
+   "off": {
+    "quiet": 34.1,
+    "gap": 124.7,
+    "cpu": 15,
+    "cpuMax": 19.6,
+    "built": true,
+    "geom": 1,
+    "sync": 17.9,
+    "kept": [
+     9,
+     10,
+     9
+    ],
+    "verts": [
+     676913,
+     747287
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 10,
+   "to": 11,
+   "det": [
+    0.35,
+    0.35
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 34.8,
+    "gap": 105.5,
+    "cpu": 17.2,
+    "cpuMax": 22,
+    "built": true,
+    "geom": 1,
+    "sync": 18.1,
+    "kept": [
+     10,
+     11,
+     10
+    ],
+    "verts": [
+     716455,
+     775165
+    ]
+   },
+   "nogate": {
+    "quiet": 18.7,
+    "gap": 125.4,
+    "cpu": 18.8,
+    "cpuMax": 28,
+    "built": true,
+    "geom": 1,
+    "sync": 2,
+    "kept": [
+     10,
+     11,
+     10
+    ],
+    "verts": [
+     716455,
+     775165
+    ]
+   },
+   "off": {
+    "quiet": 35.5,
+    "gap": 106.8,
+    "cpu": 14.5,
+    "cpuMax": 23.8,
+    "built": true,
+    "geom": 1,
+    "sync": 20.1,
+    "kept": [
+     10,
+     11,
+     10
+    ],
+    "verts": [
+     747287,
+     805932
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 11,
+   "to": 12,
+   "det": [
+    0.35,
+    0.35
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 18.4,
+    "gap": 89.3,
+    "cpu": 18,
+    "cpuMax": 482.2,
+    "built": true,
+    "geom": 1,
+    "sync": 2.2,
+    "kept": [
+     11,
+     12,
+     11
+    ],
+    "verts": [
+     775165,
+     844805
+    ]
+   },
+   "nogate": {
+    "quiet": 18.9,
+    "gap": 106.3,
+    "cpu": 17,
+    "cpuMax": 21.7,
+    "built": true,
+    "geom": 1,
+    "sync": 2.7,
+    "kept": [
+     11,
+     12,
+     11
+    ],
+    "verts": [
+     775165,
+     844805
+    ]
+   },
+   "off": {
+    "quiet": 35.2,
+    "gap": 102.6,
+    "cpu": 15.1,
+    "cpuMax": 18.6,
+    "built": true,
+    "geom": 1,
+    "sync": 18.4,
+    "kept": [
+     11,
+     12,
+     11
+    ],
+    "verts": [
+     805932,
+     878963
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 12,
+   "to": 13,
+   "det": [
+    0.35,
+    0.3
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 22.2,
+    "gap": 107.2,
+    "cpu": 17.6,
+    "cpuMax": 21.7,
+    "built": true,
+    "geom": 1,
+    "sync": 6.1,
+    "kept": [
+     12,
+     13,
+     12
+    ],
+    "verts": [
+     844805,
+     925580
+    ]
+   },
+   "nogate": {
+    "quiet": 34,
+    "gap": 106.3,
+    "cpu": 17,
+    "cpuMax": 21.7,
+    "built": true,
+    "geom": 1,
+    "sync": 17.9,
+    "kept": [
+     12,
+     13,
+     12
+    ],
+    "verts": [
+     844805,
+     925580
+    ]
+   },
+   "off": {
+    "quiet": 22.7,
+    "gap": 106.7,
+    "cpu": 16.8,
+    "cpuMax": 450,
+    "built": true,
+    "geom": 1,
+    "sync": 6.5,
+    "kept": [
+     12,
+     13,
+     12
+    ],
+    "verts": [
+     878963,
+     965019
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 13,
+   "to": 14,
+   "det": [
+    0.3,
+    0.3
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 19.3,
+    "gap": 89.1,
+    "cpu": 17.5,
+    "cpuMax": 26.1,
+    "built": true,
+    "geom": 1,
+    "sync": 3.1,
+    "kept": [
+     13,
+     14,
+     13
+    ],
+    "verts": [
+     925580,
+     994075
+    ]
+   },
+   "nogate": {
+    "quiet": 18,
+    "gap": 105.5,
+    "cpu": 17.1,
+    "cpuMax": 21.6,
+    "built": true,
+    "geom": 1,
+    "sync": 1.7,
+    "kept": [
+     13,
+     14,
+     13
+    ],
+    "verts": [
+     925580,
+     994075
+    ]
+   },
+   "off": {
+    "quiet": 34.5,
+    "gap": 70.4,
+    "cpu": 15.7,
+    "cpuMax": 17.6,
+    "built": true,
+    "geom": 1,
+    "sync": 17.8,
+    "kept": [
+     13,
+     14,
+     13
+    ],
+    "verts": [
+     965019,
+     1035393
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 14,
+   "to": 15,
+   "det": [
+    0.3,
+    0.25
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 23.7,
+    "gap": 106.3,
+    "cpu": 18.1,
+    "cpuMax": 29.8,
+    "built": true,
+    "geom": 1,
+    "sync": 7.3,
+    "kept": [
+     14,
+     15,
+     14
+    ],
+    "verts": [
+     994075,
+     1074515
+    ]
+   },
+   "nogate": {
+    "quiet": 26.3,
+    "gap": 107.2,
+    "cpu": 17.7,
+    "cpuMax": 27.6,
+    "built": true,
+    "geom": 1,
+    "sync": 9.6,
+    "kept": [
+     14,
+     15,
+     14
+    ],
+    "verts": [
+     994075,
+     1074515
+    ]
+   },
+   "off": {
+    "quiet": 35.1,
+    "gap": 88.4,
+    "cpu": 14.4,
+    "cpuMax": 20.6,
+    "built": true,
+    "geom": 1,
+    "sync": 18.2,
+    "kept": [
+     14,
+     15,
+     14
+    ],
+    "verts": [
+     1035393,
+     1119764
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 15,
+   "to": 16,
+   "det": [
+    0.25,
+    0.25
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 19,
+    "gap": 106,
+    "cpu": 17,
+    "cpuMax": 21.9,
+    "built": true,
+    "geom": 1,
+    "sync": 2.6,
+    "kept": [
+     15,
+     16,
+     15
+    ],
+    "verts": [
+     1074515,
+     1154955
+    ]
+   },
+   "nogate": {
+    "quiet": 21.6,
+    "gap": 125.1,
+    "cpu": 17.1,
+    "cpuMax": 27.4,
+    "built": true,
+    "geom": 1,
+    "sync": 4.6,
+    "kept": [
+     15,
+     16,
+     15
+    ],
+    "verts": [
+     1074515,
+     1154955
+    ]
+   },
+   "off": {
+    "quiet": 35.4,
+    "gap": 87.9,
+    "cpu": 17.2,
+    "cpuMax": 21.1,
+    "built": true,
+    "geom": 1,
+    "sync": 18.6,
+    "kept": [
+     15,
+     16,
+     15
+    ],
+    "verts": [
+     1119764,
+     1204135
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 16,
+   "to": 17,
+   "det": [
+    0.25,
+    0.25
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 29.3,
+    "gap": 107.3,
+    "cpu": 16.5,
+    "cpuMax": 20.3,
+    "built": true,
+    "geom": 1,
+    "sync": 13,
+    "kept": [
+     16,
+     17,
+     16
+    ],
+    "verts": [
+     1154955,
+     1233300
+    ]
+   },
+   "nogate": {
+    "quiet": 21.5,
+    "gap": 106.7,
+    "cpu": 17,
+    "cpuMax": 22,
+    "built": true,
+    "geom": 1,
+    "sync": 4.5,
+    "kept": [
+     16,
+     17,
+     16
+    ],
+    "verts": [
+     1154955,
+     1233300
+    ]
+   },
+   "off": {
+    "quiet": 33.9,
+    "gap": 124.6,
+    "cpu": 16.8,
+    "cpuMax": 21.2,
+    "built": true,
+    "geom": 1,
+    "sync": 17.9,
+    "kept": [
+     16,
+     17,
+     16
+    ],
+    "verts": [
+     1204135,
+     1287599
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 17,
+   "to": 18,
+   "det": [
+    0.25,
+    0.2
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 29.6,
+    "gap": 124.6,
+    "cpu": 16,
+    "cpuMax": 22.4,
+    "built": true,
+    "geom": 1,
+    "sync": 12.9,
+    "kept": [
+     17,
+     18,
+     17
+    ],
+    "verts": [
+     1233300,
+     1298015
+    ]
+   },
+   "nogate": {
+    "quiet": 24.7,
+    "gap": 141.4,
+    "cpu": 16.1,
+    "cpuMax": 18.5,
+    "built": true,
+    "geom": 1,
+    "sync": 7.9,
+    "kept": [
+     17,
+     18,
+     17
+    ],
+    "verts": [
+     1233300,
+     1307260
+    ]
+   },
+   "off": {
+    "quiet": 34.7,
+    "gap": 124.6,
+    "cpu": 14.7,
+    "cpuMax": 19.8,
+    "built": true,
+    "geom": 1,
+    "sync": 18,
+    "kept": [
+     17,
+     18,
+     17
+    ],
+    "verts": [
+     1287599,
+     1365166
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 18,
+   "to": 19,
+   "det": [
+    0.2,
+    0.2
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 34.1,
+    "gap": 107.7,
+    "cpu": 17.2,
+    "cpuMax": 20.5,
+    "built": true,
+    "geom": 1,
+    "sync": 17.2,
+    "kept": [
+     18,
+     19,
+     18
+    ],
+    "verts": [
+     1298015,
+     1356725
+    ]
+   },
+   "nogate": {
+    "quiet": 27.7,
+    "gap": 125.1,
+    "cpu": 15.1,
+    "cpuMax": 19.2,
+    "built": true,
+    "geom": 1,
+    "sync": 10.7,
+    "kept": [
+     18,
+     19,
+     18
+    ],
+    "verts": [
+     1307260,
+     1375755
+    ]
+   },
+   "off": {
+    "quiet": 34.2,
+    "gap": 107.7,
+    "cpu": 15.1,
+    "cpuMax": 18.1,
+    "built": true,
+    "geom": 1,
+    "sync": 17.6,
+    "kept": [
+     18,
+     19,
+     18
+    ],
+    "verts": [
+     1365166,
+     1435540
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 19,
+   "to": 20,
+   "det": [
+    0.2,
+    0.2
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 32.3,
+    "gap": 71.9,
+    "cpu": 16.9,
+    "cpuMax": 21.3,
+    "built": true,
+    "geom": 1,
+    "sync": 16.1,
+    "kept": [
+     19,
+     20,
+     19
+    ],
+    "verts": [
+     1356725,
+     1375996
+    ]
+   },
+   "nogate": {
+    "quiet": 20.7,
+    "gap": 70.4,
+    "cpu": 16.6,
+    "cpuMax": 24.1,
+    "built": true,
+    "geom": 1,
+    "sync": 4.6,
+    "kept": [
+     19,
+     20,
+     19
+    ],
+    "verts": [
+     1375755,
+     1397779
+    ]
+   },
+   "off": {
+    "quiet": 33.8,
+    "gap": 53.6,
+    "cpu": 13.2,
+    "cpuMax": 18.1,
+    "built": true,
+    "geom": 1,
+    "sync": 17.8,
+    "kept": [
+     19,
+     20,
+     19
+    ],
+    "verts": [
+     1435540,
+     1454811
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 20,
+   "to": 21,
+   "det": [
+    0.2,
+    0.15
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 19.1,
+    "gap": 52.5,
+    "cpu": 20.3,
+    "cpuMax": 27.4,
+    "built": true,
+    "geom": 1,
+    "sync": 2.6,
+    "kept": [
+     20,
+     21,
+     20
+    ],
+    "verts": [
+     1375996,
+     1392821
+    ]
+   },
+   "nogate": {
+    "quiet": 22.1,
+    "gap": 71.7,
+    "cpu": 16.9,
+    "cpuMax": 24.2,
+    "built": true,
+    "geom": 1,
+    "sync": 5.8,
+    "kept": [
+     20,
+     21,
+     20
+    ],
+    "verts": [
+     1397779,
+     1417969
+    ]
+   },
+   "off": {
+    "quiet": 30.1,
+    "gap": 53.5,
+    "cpu": 14.9,
+    "cpuMax": 19.2,
+    "built": true,
+    "geom": 1,
+    "sync": 13.4,
+    "kept": [
+     20,
+     21,
+     20
+    ],
+    "verts": [
+     1454811,
+     1471636
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 21,
+   "to": 22,
+   "det": [
+    0.15,
+    0.15
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 21.1,
+    "gap": 106.6,
+    "cpu": 21.3,
+    "cpuMax": 29.7,
+    "built": true,
+    "geom": 1,
+    "sync": 4.9,
+    "kept": [
+     21,
+     22,
+     21
+    ],
+    "verts": [
+     1392821,
+     1435581
+    ]
+   },
+   "nogate": {
+    "quiet": 34.9,
+    "gap": 107.2,
+    "cpu": 17,
+    "cpuMax": 22.7,
+    "built": true,
+    "geom": 1,
+    "sync": 17.9,
+    "kept": [
+     21,
+     22,
+     21
+    ],
+    "verts": [
+     1417969,
+     1466074
+    ]
+   },
+   "off": {
+    "quiet": 34,
+    "gap": 88.6,
+    "cpu": 23.1,
+    "cpuMax": 36.8,
+    "built": true,
+    "geom": 1,
+    "sync": 17,
+    "kept": [
+     21,
+     22,
+     21
+    ],
+    "verts": [
+     1471636,
+     1514396
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 22,
+   "to": 23,
+   "det": [
+    0.15,
+    0.15
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 30.2,
+    "gap": 35,
+    "cpu": 19.2,
+    "cpuMax": 33.2,
+    "built": true,
+    "geom": 1,
+    "sync": 14.1,
+    "kept": [
+     22,
+     23,
+     22
+    ],
+    "verts": [
+     1435581,
+     1438709
+    ]
+   },
+   "nogate": {
+    "quiet": 34.1,
+    "gap": 35.2,
+    "cpu": 19,
+    "cpuMax": 36.6,
+    "built": true,
+    "geom": 1,
+    "sync": 17.7,
+    "kept": [
+     22,
+     23,
+     22
+    ],
+    "verts": [
+     1466074,
+     1469730
+    ]
+   },
+   "off": {
+    "quiet": 25.5,
+    "gap": 35.7,
+    "cpu": 15.5,
+    "cpuMax": 18.6,
+    "built": true,
+    "geom": 1,
+    "sync": 9.2,
+    "kept": [
+     22,
+     23,
+     22
+    ],
+    "verts": [
+     1514396,
+     1517040
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 23,
+   "to": 24,
+   "det": [
+    0.15,
+    0.1
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 30.8,
+    "gap": 52.6,
+    "cpu": 17.7,
+    "cpuMax": 23.9,
+    "built": true,
+    "geom": 1,
+    "sync": 13.9,
+    "kept": [
+     23,
+     24,
+     23
+    ],
+    "verts": [
+     1438709,
+     1450794
+    ]
+   },
+   "nogate": {
+    "quiet": 24.7,
+    "gap": 52.4,
+    "cpu": 18.5,
+    "cpuMax": 28.9,
+    "built": true,
+    "geom": 1,
+    "sync": 8.1,
+    "kept": [
+     23,
+     24,
+     23
+    ],
+    "verts": [
+     1469730,
+     1481815
+    ]
+   },
+   "off": {
+    "quiet": 31.9,
+    "gap": 53.3,
+    "cpu": 15.1,
+    "cpuMax": 18.9,
+    "built": true,
+    "geom": 1,
+    "sync": 15.2,
+    "kept": [
+     23,
+     24,
+     23
+    ],
+    "verts": [
+     1517040,
+     1529125
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 24,
+   "to": 25,
+   "det": [
+    0.1,
+    0.1
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 18.4,
+    "gap": 53.2,
+    "cpu": 18.5,
+    "cpuMax": 22.7,
+    "built": true,
+    "geom": 1,
+    "sync": 2,
+    "kept": [
+     24,
+     25,
+     24
+    ],
+    "verts": [
+     1450794,
+     1468719
+    ]
+   },
+   "nogate": {
+    "quiet": 23.8,
+    "gap": 70.7,
+    "cpu": 19,
+    "cpuMax": 22.6,
+    "built": true,
+    "geom": 1,
+    "sync": 6.9,
+    "kept": [
+     24,
+     25,
+     24
+    ],
+    "verts": [
+     1481815,
+     1503325
+    ]
+   },
+   "off": {
+    "quiet": 34,
+    "gap": 53.1,
+    "cpu": 14.9,
+    "cpuMax": 19.8,
+    "built": true,
+    "geom": 1,
+    "sync": 17.5,
+    "kept": [
+     24,
+     25,
+     24
+    ],
+    "verts": [
+     1529125,
+     1547050
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 25,
+   "to": 26,
+   "det": [
+    0.1,
+    0.05
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 19.7,
+    "gap": 88.7,
+    "cpu": 18.3,
+    "cpuMax": 20.9,
+    "built": true,
+    "geom": 1,
+    "sync": 3.4,
+    "kept": [
+     25,
+     26,
+     25
+    ],
+    "verts": [
+     1468719,
+     1511479
+    ]
+   },
+   "nogate": {
+    "quiet": 23.7,
+    "gap": 106.4,
+    "cpu": 19.7,
+    "cpuMax": 27.4,
+    "built": true,
+    "geom": 1,
+    "sync": 6.7,
+    "kept": [
+     25,
+     26,
+     25
+    ],
+    "verts": [
+     1503325,
+     1551430
+    ]
+   },
+   "off": {
+    "quiet": 33.1,
+    "gap": 71.8,
+    "cpu": 14.9,
+    "cpuMax": 24.6,
+    "built": true,
+    "geom": 1,
+    "sync": 16.8,
+    "kept": [
+     25,
+     26,
+     25
+    ],
+    "verts": [
+     1547050,
+     1589810
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 26,
+   "to": 27,
+   "det": [
+    0.05,
+    0.05
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 25.1,
+    "gap": 35.4,
+    "cpu": 19.8,
+    "cpuMax": 32.7,
+    "built": true,
+    "geom": 1,
+    "sync": 8.2,
+    "kept": [
+     26,
+     27,
+     26
+    ],
+    "verts": [
+     1511479,
+     1513711
+    ]
+   },
+   "nogate": {
+    "quiet": 26.3,
+    "gap": 36,
+    "cpu": 16.9,
+    "cpuMax": 38.5,
+    "built": true,
+    "geom": 1,
+    "sync": 9.9,
+    "kept": [
+     26,
+     27,
+     26
+    ],
+    "verts": [
+     1551430,
+     1554490
+    ]
+   },
+   "off": {
+    "quiet": 29.1,
+    "gap": 36,
+    "cpu": 14.3,
+    "cpuMax": 18.9,
+    "built": true,
+    "geom": 1,
+    "sync": 12.6,
+    "kept": [
+     26,
+     27,
+     26
+    ],
+    "verts": [
+     1589810,
+     1592042
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 27,
+   "to": 28,
+   "det": [
+    0.05,
+    0.05
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 30.1,
+    "gap": 54.1,
+    "cpu": 19.4,
+    "cpuMax": 479.5,
+    "built": true,
+    "geom": 1,
+    "sync": 13.8,
+    "kept": [
+     27,
+     28,
+     27
+    ],
+    "verts": [
+     1513711,
+     1525796
+    ]
+   },
+   "nogate": {
+    "quiet": 34.1,
+    "gap": 53.7,
+    "cpu": 17.6,
+    "cpuMax": 23,
+    "built": true,
+    "geom": 1,
+    "sync": 17.1,
+    "kept": [
+     27,
+     28,
+     27
+    ],
+    "verts": [
+     1554490,
+     1568992
+    ]
+   },
+   "off": {
+    "quiet": 32.4,
+    "gap": 52.4,
+    "cpu": 20.8,
+    "cpuMax": 40.2,
+    "built": true,
+    "geom": 1,
+    "sync": 16.1,
+    "kept": [
+     27,
+     28,
+     27
+    ],
+    "verts": [
+     1592042,
+     1604127
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 28,
+   "to": 29,
+   "det": [
+    0.05,
+    0.0
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 21.1,
+    "gap": 53,
+    "cpu": 19.2,
+    "cpuMax": 26.6,
+    "built": true,
+    "geom": 1,
+    "sync": 4.7,
+    "kept": [
+     28,
+     29,
+     28
+    ],
+    "verts": [
+     1525796,
+     1542621
+    ]
+   },
+   "nogate": {
+    "quiet": 29.8,
+    "gap": 70.2,
+    "cpu": 17.4,
+    "cpuMax": 25.4,
+    "built": true,
+    "geom": 1,
+    "sync": 13.4,
+    "kept": [
+     28,
+     29,
+     28
+    ],
+    "verts": [
+     1568992,
+     1589182
+    ]
+   },
+   "off": {
+    "quiet": 30.7,
+    "gap": 56.5,
+    "cpu": 17.2,
+    "cpuMax": 21.2,
+    "built": true,
+    "geom": 1,
+    "sync": 14.3,
+    "kept": [
+     28,
+     29,
+     28
+    ],
+    "verts": [
+     1604127,
+     1620952
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 29,
+   "to": 30,
+   "det": [
+    0.0,
+    0.0
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 29.6,
+    "gap": 71.5,
+    "cpu": 17.7,
+    "cpuMax": 34.6,
+    "built": true,
+    "geom": 1,
+    "sync": 12.7,
+    "kept": [
+     29,
+     30,
+     29
+    ],
+    "verts": [
+     1542621,
+     1579731
+    ]
+   },
+   "nogate": {
+    "quiet": 26.7,
+    "gap": 89.5,
+    "cpu": 18.2,
+    "cpuMax": 22.7,
+    "built": true,
+    "geom": 1,
+    "sync": 10.5,
+    "kept": [
+     29,
+     30,
+     29
+    ],
+    "verts": [
+     1589182,
+     1632477
+    ]
+   },
+   "off": {
+    "quiet": 25.5,
+    "gap": 70.3,
+    "cpu": 14.6,
+    "cpuMax": 18.6,
+    "built": true,
+    "geom": 1,
+    "sync": 8.9,
+    "kept": [
+     29,
+     30,
+     29
+    ],
+    "verts": [
+     1620952,
+     1658062
+    ]
+   }
+  },
+  {
+   "kind": "add",
+   "from": 30,
+   "to": 31,
+   "det": [
+    0.0,
+    0.0
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 31.6,
+    "gap": 34.8,
+    "cpu": 19.2,
+    "cpuMax": 26.2,
+    "built": true,
+    "geom": 1,
+    "sync": 15.3,
+    "kept": [
+     30,
+     31,
+     30
+    ],
+    "verts": [
+     1579731,
+     1581467
+    ]
+   },
+   "nogate": {
+    "quiet": 27.5,
+    "gap": 35.6,
+    "cpu": 19.5,
+    "cpuMax": 26,
+    "built": true,
+    "geom": 1,
+    "sync": 10.6,
+    "kept": [
+     30,
+     31,
+     30
+    ],
+    "verts": [
+     1632477,
+     1634857
+    ]
+   },
+   "off": {
+    "quiet": 35.4,
+    "gap": 35.6,
+    "cpu": 16.4,
+    "cpuMax": 23.8,
+    "built": true,
+    "geom": 1,
+    "sync": 18.8,
+    "kept": [
+     30,
+     31,
+     30
+    ],
+    "verts": [
+     1658062,
+     1659798
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 31,
+   "to": 30,
+   "det": [
+    0.0,
+    0.0
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 30.8,
+    "gap": 35.7,
+    "cpu": 19.4,
+    "cpuMax": 34.3,
+    "built": true,
+    "geom": -1,
+    "sync": 14.1,
+    "kept": [
+     31,
+     30,
+     30
+    ],
+    "verts": [
+     1581467,
+     1579731
+    ]
+   },
+   "nogate": {
+    "quiet": 30,
+    "gap": 35.5,
+    "cpu": 19.6,
+    "cpuMax": 28.1,
+    "built": true,
+    "geom": -1,
+    "sync": 13.6,
+    "kept": [
+     31,
+     30,
+     30
+    ],
+    "verts": [
+     1634857,
+     1632477
+    ]
+   },
+   "off": {
+    "quiet": 34.9,
+    "gap": 40.8,
+    "cpu": 16.2,
+    "cpuMax": 74,
+    "built": true,
+    "geom": -1,
+    "sync": 18.2,
+    "kept": [
+     31,
+     30,
+     30
+    ],
+    "verts": [
+     1659798,
+     1658062
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 30,
+   "to": 29,
+   "det": [
+    0.0,
+    0.0
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 20.6,
+    "gap": 35.6,
+    "cpu": 17.8,
+    "cpuMax": 31.3,
+    "built": true,
+    "geom": -1,
+    "sync": 4,
+    "kept": [
+     30,
+     29,
+     29
+    ],
+    "verts": [
+     1579731,
+     1542621
+    ]
+   },
+   "nogate": {
+    "quiet": 22.2,
+    "gap": 34.9,
+    "cpu": 18.8,
+    "cpuMax": 28.8,
+    "built": true,
+    "geom": -1,
+    "sync": 6.1,
+    "kept": [
+     30,
+     29,
+     29
+    ],
+    "verts": [
+     1632477,
+     1589182
+    ]
+   },
+   "off": {
+    "quiet": 34.1,
+    "gap": 34.7,
+    "cpu": 26.4,
+    "cpuMax": 35.4,
+    "built": true,
+    "geom": -1,
+    "sync": 17.8,
+    "kept": [
+     30,
+     29,
+     29
+    ],
+    "verts": [
+     1658062,
+     1620952
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 29,
+   "to": 28,
+   "det": [
+    0.05,
+    0.0
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 19.8,
+    "gap": 35.7,
+    "cpu": 18.9,
+    "cpuMax": 26.4,
+    "built": true,
+    "geom": -1,
+    "sync": 2.7,
+    "kept": [
+     29,
+     28,
+     28
+    ],
+    "verts": [
+     1542621,
+     1525796
+    ]
+   },
+   "nogate": {
+    "quiet": 32.7,
+    "gap": 34.8,
+    "cpu": 19.5,
+    "cpuMax": 34.8,
+    "built": true,
+    "geom": -1,
+    "sync": 16.6,
+    "kept": [
+     29,
+     28,
+     28
+    ],
+    "verts": [
+     1589182,
+     1568992
+    ]
+   },
+   "off": {
+    "quiet": 31.7,
+    "gap": 18.5,
+    "cpu": 16.6,
+    "cpuMax": 25.5,
+    "built": true,
+    "geom": -1,
+    "sync": 15.3,
+    "kept": [
+     29,
+     28,
+     28
+    ],
+    "verts": [
+     1620952,
+     1604127
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 28,
+   "to": 27,
+   "det": [
+    0.05,
+    0.05
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 21.8,
+    "gap": 35.7,
+    "cpu": 17.4,
+    "cpuMax": 21.3,
+    "built": true,
+    "geom": -1,
+    "sync": 5.2,
+    "kept": [
+     28,
+     27,
+     27
+    ],
+    "verts": [
+     1525796,
+     1513711
+    ]
+   },
+   "nogate": {
+    "quiet": 18.7,
+    "gap": 34.8,
+    "cpu": 18.1,
+    "cpuMax": 28.1,
+    "built": true,
+    "geom": -1,
+    "sync": 2.2,
+    "kept": [
+     28,
+     27,
+     27
+    ],
+    "verts": [
+     1568992,
+     1554490
+    ]
+   },
+   "off": {
+    "quiet": 35.2,
+    "gap": 35.6,
+    "cpu": 19.1,
+    "cpuMax": 24.4,
+    "built": true,
+    "geom": -1,
+    "sync": 18.3,
+    "kept": [
+     28,
+     27,
+     27
+    ],
+    "verts": [
+     1604127,
+     1592042
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 27,
+   "to": 26,
+   "det": [
+    0.05,
+    0.05
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 20.2,
+    "gap": 36.3,
+    "cpu": 17.3,
+    "cpuMax": 20.9,
+    "built": true,
+    "geom": -1,
+    "sync": 3.3,
+    "kept": [
+     27,
+     26,
+     26
+    ],
+    "verts": [
+     1513711,
+     1511479
+    ]
+   },
+   "nogate": {
+    "quiet": 18.3,
+    "gap": 35.5,
+    "cpu": 17,
+    "cpuMax": 23.6,
+    "built": true,
+    "geom": -1,
+    "sync": 1.9,
+    "kept": [
+     27,
+     26,
+     26
+    ],
+    "verts": [
+     1554490,
+     1551430
+    ]
+   },
+   "off": {
+    "quiet": 32.5,
+    "gap": 35,
+    "cpu": 17,
+    "cpuMax": 25.3,
+    "built": true,
+    "geom": -1,
+    "sync": 16.1,
+    "kept": [
+     27,
+     26,
+     26
+    ],
+    "verts": [
+     1592042,
+     1589810
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 26,
+   "to": 25,
+   "det": [
+    0.1,
+    0.05
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 23.6,
+    "gap": 35.7,
+    "cpu": 19.5,
+    "cpuMax": 455.8,
+    "built": true,
+    "geom": -1,
+    "sync": 7,
+    "kept": [
+     26,
+     25,
+     25
+    ],
+    "verts": [
+     1511479,
+     1468719
+    ]
+   },
+   "nogate": {
+    "quiet": 20.1,
+    "gap": 35.7,
+    "cpu": 18.7,
+    "cpuMax": 24.9,
+    "built": true,
+    "geom": -1,
+    "sync": 3.8,
+    "kept": [
+     26,
+     25,
+     25
+    ],
+    "verts": [
+     1551430,
+     1503325
+    ]
+   },
+   "off": {
+    "quiet": 22,
+    "gap": 18.2,
+    "cpu": 17.6,
+    "cpuMax": 20.8,
+    "built": true,
+    "geom": -1,
+    "sync": 4.9,
+    "kept": [
+     26,
+     25,
+     25
+    ],
+    "verts": [
+     1589810,
+     1547050
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 25,
+   "to": 24,
+   "det": [
+    0.1,
+    0.1
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 25.1,
+    "gap": 35.5,
+    "cpu": 16.5,
+    "cpuMax": 24.6,
+    "built": true,
+    "geom": -1,
+    "sync": 8.9,
+    "kept": [
+     25,
+     24,
+     24
+    ],
+    "verts": [
+     1468719,
+     1450794
+    ]
+   },
+   "nogate": {
+    "quiet": 21.4,
+    "gap": 35.7,
+    "cpu": 17.4,
+    "cpuMax": 22.1,
+    "built": true,
+    "geom": -1,
+    "sync": 5,
+    "kept": [
+     25,
+     24,
+     24
+    ],
+    "verts": [
+     1503325,
+     1481815
+    ]
+   },
+   "off": {
+    "quiet": 30.2,
+    "gap": 18.2,
+    "cpu": 15.2,
+    "cpuMax": 21.7,
+    "built": true,
+    "geom": -1,
+    "sync": 13.4,
+    "kept": [
+     25,
+     24,
+     24
+    ],
+    "verts": [
+     1547050,
+     1529125
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 24,
+   "to": 23,
+   "det": [
+    0.15,
+    0.1
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 28.3,
+    "gap": 35.1,
+    "cpu": 21.1,
+    "cpuMax": 31.1,
+    "built": true,
+    "geom": -1,
+    "sync": 11.6,
+    "kept": [
+     24,
+     23,
+     23
+    ],
+    "verts": [
+     1450794,
+     1438709
+    ]
+   },
+   "nogate": {
+    "quiet": 17.7,
+    "gap": 35.5,
+    "cpu": 18.7,
+    "cpuMax": 28.1,
+    "built": true,
+    "geom": -1,
+    "sync": 1.1,
+    "kept": [
+     24,
+     23,
+     23
+    ],
+    "verts": [
+     1481815,
+     1469730
+    ]
+   },
+   "off": {
+    "quiet": 25.5,
+    "gap": 18.2,
+    "cpu": 17.6,
+    "cpuMax": 22.6,
+    "built": true,
+    "geom": -1,
+    "sync": 9.1,
+    "kept": [
+     24,
+     23,
+     23
+    ],
+    "verts": [
+     1529125,
+     1517040
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 23,
+   "to": 22,
+   "det": [
+    0.15,
+    0.15
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 19.7,
+    "gap": 35.4,
+    "cpu": 17.7,
+    "cpuMax": 28.4,
+    "built": true,
+    "geom": -1,
+    "sync": 3.3,
+    "kept": [
+     23,
+     22,
+     22
+    ],
+    "verts": [
+     1438709,
+     1435581
+    ]
+   },
+   "nogate": {
+    "quiet": 21.7,
+    "gap": 34.8,
+    "cpu": 16.8,
+    "cpuMax": 22.4,
+    "built": true,
+    "geom": -1,
+    "sync": 5.5,
+    "kept": [
+     23,
+     22,
+     22
+    ],
+    "verts": [
+     1469730,
+     1466074
+    ]
+   },
+   "off": {
+    "quiet": 34.8,
+    "gap": 18.2,
+    "cpu": 18.1,
+    "cpuMax": 95.3,
+    "built": true,
+    "geom": -1,
+    "sync": 18,
+    "kept": [
+     23,
+     22,
+     22
+    ],
+    "verts": [
+     1517040,
+     1514396
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 22,
+   "to": 21,
+   "det": [
+    0.15,
+    0.15
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 30.6,
+    "gap": 35.7,
+    "cpu": 17.6,
+    "cpuMax": 22.3,
+    "built": true,
+    "geom": -1,
+    "sync": 14.1,
+    "kept": [
+     22,
+     21,
+     21
+    ],
+    "verts": [
+     1435581,
+     1392821
+    ]
+   },
+   "nogate": {
+    "quiet": 34.2,
+    "gap": 35.6,
+    "cpu": 16.6,
+    "cpuMax": 22.4,
+    "built": true,
+    "geom": -1,
+    "sync": 17.2,
+    "kept": [
+     22,
+     21,
+     21
+    ],
+    "verts": [
+     1466074,
+     1417969
+    ]
+   },
+   "off": {
+    "quiet": 35.1,
+    "gap": 35.1,
+    "cpu": 16.8,
+    "cpuMax": 21.7,
+    "built": true,
+    "geom": -1,
+    "sync": 18.1,
+    "kept": [
+     22,
+     21,
+     21
+    ],
+    "verts": [
+     1514396,
+     1471636
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 21,
+   "to": 20,
+   "det": [
+    0.2,
+    0.15
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 25.2,
+    "gap": 35.6,
+    "cpu": 17.4,
+    "cpuMax": 24.6,
+    "built": true,
+    "geom": -1,
+    "sync": 8.6,
+    "kept": [
+     21,
+     20,
+     20
+    ],
+    "verts": [
+     1392821,
+     1375996
+    ]
+   },
+   "nogate": {
+    "quiet": 32.8,
+    "gap": 36.1,
+    "cpu": 19.5,
+    "cpuMax": 23.6,
+    "built": true,
+    "geom": -1,
+    "sync": 15.9,
+    "kept": [
+     21,
+     20,
+     20
+    ],
+    "verts": [
+     1417969,
+     1397779
+    ]
+   },
+   "off": {
+    "quiet": 27.1,
+    "gap": 35.2,
+    "cpu": 15.7,
+    "cpuMax": 20.7,
+    "built": true,
+    "geom": -1,
+    "sync": 10.9,
+    "kept": [
+     21,
+     20,
+     20
+    ],
+    "verts": [
+     1471636,
+     1454811
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 20,
+   "to": 19,
+   "det": [
+    0.2,
+    0.2
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 23.6,
+    "gap": 35.6,
+    "cpu": 15.9,
+    "cpuMax": 21.7,
+    "built": true,
+    "geom": -1,
+    "sync": 7.1,
+    "kept": [
+     20,
+     19,
+     19
+    ],
+    "verts": [
+     1375996,
+     1356725
+    ]
+   },
+   "nogate": {
+    "quiet": 19.8,
+    "gap": 18.3,
+    "cpu": 17.5,
+    "cpuMax": 23,
+    "built": true,
+    "geom": -1,
+    "sync": 3.3,
+    "kept": [
+     20,
+     19,
+     19
+    ],
+    "verts": [
+     1397779,
+     1375755
+    ]
+   },
+   "off": {
+    "quiet": 25.6,
+    "gap": 18.7,
+    "cpu": 15.6,
+    "cpuMax": 18.8,
+    "built": true,
+    "geom": -1,
+    "sync": 8.7,
+    "kept": [
+     20,
+     19,
+     19
+    ],
+    "verts": [
+     1454811,
+     1435540
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 19,
+   "to": 18,
+   "det": [
+    0.2,
+    0.2
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 19.8,
+    "gap": 18.5,
+    "cpu": 17.7,
+    "cpuMax": 26.1,
+    "built": true,
+    "geom": -1,
+    "sync": 3,
+    "kept": [
+     19,
+     18,
+     18
+    ],
+    "verts": [
+     1356725,
+     1298015
+    ]
+   },
+   "nogate": {
+    "quiet": 30.6,
+    "gap": 35.1,
+    "cpu": 20,
+    "cpuMax": 29.5,
+    "built": true,
+    "geom": -1,
+    "sync": 13.8,
+    "kept": [
+     19,
+     18,
+     18
+    ],
+    "verts": [
+     1375755,
+     1307260
+    ]
+   },
+   "off": {
+    "quiet": 35.4,
+    "gap": 18.7,
+    "cpu": 13.7,
+    "cpuMax": 19.5,
+    "built": true,
+    "geom": -1,
+    "sync": 18.3,
+    "kept": [
+     19,
+     18,
+     18
+    ],
+    "verts": [
+     1435540,
+     1365166
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 18,
+   "to": 17,
+   "det": [
+    0.25,
+    0.2
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 23.4,
+    "gap": 18.6,
+    "cpu": 17.4,
+    "cpuMax": 42.6,
+    "built": true,
+    "geom": -1,
+    "sync": 5.6,
+    "kept": [
+     18,
+     17,
+     17
+    ],
+    "verts": [
+     1298015,
+     1233300
+    ]
+   },
+   "nogate": {
+    "quiet": 19.1,
+    "gap": 18.3,
+    "cpu": 14.9,
+    "cpuMax": 21.3,
+    "built": true,
+    "geom": -1,
+    "sync": 2.8,
+    "kept": [
+     18,
+     17,
+     17
+    ],
+    "verts": [
+     1307260,
+     1233300
+    ]
+   },
+   "off": {
+    "quiet": 34.2,
+    "gap": 18.5,
+    "cpu": 15.9,
+    "cpuMax": 23.6,
+    "built": true,
+    "geom": -1,
+    "sync": 17.6,
+    "kept": [
+     18,
+     17,
+     17
+    ],
+    "verts": [
+     1365166,
+     1287599
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 17,
+   "to": 16,
+   "det": [
+    0.25,
+    0.25
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 20.5,
+    "gap": 36.2,
+    "cpu": 17.6,
+    "cpuMax": 22.4,
+    "built": true,
+    "geom": -1,
+    "sync": 3.9,
+    "kept": [
+     17,
+     16,
+     16
+    ],
+    "verts": [
+     1233300,
+     1154955
+    ]
+   },
+   "nogate": {
+    "quiet": 22.6,
+    "gap": 18.4,
+    "cpu": 16.9,
+    "cpuMax": 23.8,
+    "built": true,
+    "geom": -1,
+    "sync": 5.4,
+    "kept": [
+     17,
+     16,
+     16
+    ],
+    "verts": [
+     1233300,
+     1154955
+    ]
+   },
+   "off": {
+    "quiet": 32.8,
+    "gap": 18.2,
+    "cpu": 16.4,
+    "cpuMax": 20.1,
+    "built": true,
+    "geom": -1,
+    "sync": 15.6,
+    "kept": [
+     17,
+     16,
+     16
+    ],
+    "verts": [
+     1287599,
+     1204135
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 16,
+   "to": 15,
+   "det": [
+    0.25,
+    0.25
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 28.4,
+    "gap": 35.5,
+    "cpu": 15.9,
+    "cpuMax": 18.7,
+    "built": true,
+    "geom": -1,
+    "sync": 11.9,
+    "kept": [
+     16,
+     15,
+     15
+    ],
+    "verts": [
+     1154955,
+     1074515
+    ]
+   },
+   "nogate": {
+    "quiet": 19.5,
+    "gap": 18.1,
+    "cpu": 15.2,
+    "cpuMax": 20.8,
+    "built": true,
+    "geom": -1,
+    "sync": 2.8,
+    "kept": [
+     16,
+     15,
+     15
+    ],
+    "verts": [
+     1154955,
+     1074515
+    ]
+   },
+   "off": {
+    "quiet": 25,
+    "gap": 18.1,
+    "cpu": 15,
+    "cpuMax": 18.4,
+    "built": true,
+    "geom": -1,
+    "sync": 8.6,
+    "kept": [
+     16,
+     15,
+     15
+    ],
+    "verts": [
+     1204135,
+     1119764
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 15,
+   "to": 14,
+   "det": [
+    0.3,
+    0.25
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 21.9,
+    "gap": 35.6,
+    "cpu": 16.4,
+    "cpuMax": 22.9,
+    "built": true,
+    "geom": -1,
+    "sync": 5.1,
+    "kept": [
+     15,
+     14,
+     14
+    ],
+    "verts": [
+     1074515,
+     994075
+    ]
+   },
+   "nogate": {
+    "quiet": 34.7,
+    "gap": 18.1,
+    "cpu": 18.2,
+    "cpuMax": 21.4,
+    "built": true,
+    "geom": -1,
+    "sync": 18.2,
+    "kept": [
+     15,
+     14,
+     14
+    ],
+    "verts": [
+     1074515,
+     994075
+    ]
+   },
+   "off": {
+    "quiet": 32.2,
+    "gap": 18.1,
+    "cpu": 16.3,
+    "cpuMax": 19.8,
+    "built": true,
+    "geom": -1,
+    "sync": 15.6,
+    "kept": [
+     15,
+     14,
+     14
+    ],
+    "verts": [
+     1119764,
+     1035393
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 14,
+   "to": 13,
+   "det": [
+    0.3,
+    0.3
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 27,
+    "gap": 18.1,
+    "cpu": 17.6,
+    "cpuMax": 21,
+    "built": true,
+    "geom": -1,
+    "sync": 9.8,
+    "kept": [
+     14,
+     13,
+     13
+    ],
+    "verts": [
+     994075,
+     925580
+    ]
+   },
+   "nogate": {
+    "quiet": 35.5,
+    "gap": 18.3,
+    "cpu": 15.3,
+    "cpuMax": 20.1,
+    "built": true,
+    "geom": -1,
+    "sync": 18.3,
+    "kept": [
+     14,
+     13,
+     13
+    ],
+    "verts": [
+     994075,
+     925580
+    ]
+   },
+   "off": {
+    "quiet": 33,
+    "gap": 18.8,
+    "cpu": 15.3,
+    "cpuMax": 19.5,
+    "built": true,
+    "geom": -1,
+    "sync": 16.6,
+    "kept": [
+     14,
+     13,
+     13
+    ],
+    "verts": [
+     1035393,
+     965019
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 13,
+   "to": 12,
+   "det": [
+    0.35,
+    0.3
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 35.1,
+    "gap": 34.7,
+    "cpu": 18.4,
+    "cpuMax": 26.8,
+    "built": true,
+    "geom": -1,
+    "sync": 18.5,
+    "kept": [
+     13,
+     12,
+     12
+    ],
+    "verts": [
+     925580,
+     844805
+    ]
+   },
+   "nogate": {
+    "quiet": 29.6,
+    "gap": 18.6,
+    "cpu": 15.6,
+    "cpuMax": 19.6,
+    "built": true,
+    "geom": -1,
+    "sync": 13.1,
+    "kept": [
+     13,
+     12,
+     12
+    ],
+    "verts": [
+     925580,
+     844805
+    ]
+   },
+   "off": {
+    "quiet": 34,
+    "gap": 18.3,
+    "cpu": 14.3,
+    "cpuMax": 18.1,
+    "built": true,
+    "geom": -1,
+    "sync": 17.4,
+    "kept": [
+     13,
+     12,
+     12
+    ],
+    "verts": [
+     965019,
+     878963
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 12,
+   "to": 11,
+   "det": [
+    0.35,
+    0.35
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 19.2,
+    "gap": 36,
+    "cpu": 21.2,
+    "cpuMax": 35.6,
+    "built": true,
+    "geom": -1,
+    "sync": 2.6,
+    "kept": [
+     12,
+     11,
+     11
+    ],
+    "verts": [
+     844805,
+     775165
+    ]
+   },
+   "nogate": {
+    "quiet": 33,
+    "gap": 18.6,
+    "cpu": 13.5,
+    "cpuMax": 17.1,
+    "built": true,
+    "geom": -1,
+    "sync": 16.5,
+    "kept": [
+     12,
+     11,
+     11
+    ],
+    "verts": [
+     844805,
+     775165
+    ]
+   },
+   "off": {
+    "quiet": 35.2,
+    "gap": 18.6,
+    "cpu": 15.4,
+    "cpuMax": 20.4,
+    "built": true,
+    "geom": -1,
+    "sync": 17.9,
+    "kept": [
+     12,
+     11,
+     11
+    ],
+    "verts": [
+     878963,
+     805932
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 11,
+   "to": 10,
+   "det": [
+    0.35,
+    0.35
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 27.8,
+    "gap": 18.6,
+    "cpu": 21.9,
+    "cpuMax": 33.7,
+    "built": true,
+    "geom": -1,
+    "sync": 10.3,
+    "kept": [
+     11,
+     10,
+     10
+    ],
+    "verts": [
+     775165,
+     716455
+    ]
+   },
+   "nogate": {
+    "quiet": 34.6,
+    "gap": 18.2,
+    "cpu": 17.2,
+    "cpuMax": 25.4,
+    "built": true,
+    "geom": -1,
+    "sync": 17.7,
+    "kept": [
+     11,
+     10,
+     10
+    ],
+    "verts": [
+     775165,
+     716455
+    ]
+   },
+   "off": {
+    "quiet": 33.5,
+    "gap": 18.1,
+    "cpu": 15,
+    "cpuMax": 18.9,
+    "built": true,
+    "geom": -1,
+    "sync": 16.4,
+    "kept": [
+     11,
+     10,
+     10
+    ],
+    "verts": [
+     805932,
+     747287
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 10,
+   "to": 9,
+   "det": [
+    0.4,
+    0.35
+   ],
+   "rekey": true,
+   "gate": {
+    "quiet": 31.3,
+    "gap": 18.4,
+    "cpu": 18.9,
+    "cpuMax": 25.5,
+    "built": true,
+    "geom": -1,
+    "sync": 14.6,
+    "kept": [
+     10,
+     9,
+     9
+    ],
+    "verts": [
+     716455,
+     647960
+    ]
+   },
+   "nogate": {
+    "quiet": 32,
+    "gap": 18.2,
+    "cpu": 16.4,
+    "cpuMax": 20.8,
+    "built": true,
+    "geom": -1,
+    "sync": 15.8,
+    "kept": [
+     10,
+     9,
+     9
+    ],
+    "verts": [
+     716455,
+     647960
+    ]
+   },
+   "off": {
+    "quiet": 26,
+    "gap": 18.2,
+    "cpu": 15.7,
+    "cpuMax": 20.1,
+    "built": true,
+    "geom": -1,
+    "sync": 9.6,
+    "kept": [
+     10,
+     9,
+     9
+    ],
+    "verts": [
+     747287,
+     676913
+    ]
+   }
+  },
+  {
+   "kind": "remove",
+   "from": 9,
+   "to": 8,
+   "det": [
+    0.4,
+    0.4
+   ],
+   "rekey": false,
+   "gate": {
+    "quiet": 25.2,
+    "gap": 18.2,
+    "cpu": 20.3,
+    "cpuMax": 29,
+    "built": true,
+    "geom": -1,
+    "sync": 8.1,
+    "kept": [
+     9,
+     8,
+     8
+    ],
+    "verts": [
+     647960,
+     567185
+    ]
+   },
+   "nogate": {
+    "quiet": 34.8,
+    "gap": 18.6,
+    "cpu": 15.4,
+    "cpuMax": 19.3,
+    "built": true,
+    "geom": -1,
+    "sync": 18.2,
+    "kept": [
+     9,
+     8,
+     8
+    ],
+    "verts": [
+     647960,
+     567185
+    ]
+   },
+   "off": {
+    "quiet": 34.7,
+    "gap": 18.6,
+    "cpu": 15.4,
+    "cpuMax": 19.8,
+    "built": true,
+    "geom": -1,
+    "sync": 17.7,
+    "kept": [
+     9,
+     8,
+     8
+    ],
+    "verts": [
+     676913,
+     590857
+    ]
+   }
+  }
+ ],
+ "stills": [
+  {
+   "kind": "add",
+   "from": 10,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1426
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1426
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1426
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "add",
+   "from": 14,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 929
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 929
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 929
+   },
+   "expected_rekey": true
+  },
+  {
+   "kind": "add",
+   "from": 15,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1391
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1391
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1391
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "add",
+   "from": 21,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1357
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 5,
+    "footprint_px": 1357
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1357
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "add",
+   "from": 22,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 1,
+    "footprint_px": 3305
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 1,
+    "footprint_px": 3305
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 1,
+    "footprint_px": 3305
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "add",
+   "from": 28,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 647
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 647
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 647
+   },
+   "expected_rekey": true
+  },
+  {
+   "kind": "add",
+   "from": 29,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1359
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1359
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1359
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "add",
+   "from": 30,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 5,
+    "footprint_px": 3310
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 5,
+    "footprint_px": 3310
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 5,
+    "footprint_px": 3310
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "add",
+   "from": 8,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1303
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1303
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1303
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "add",
+   "from": 9,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1312
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1312
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1312
+   },
+   "expected_rekey": true
+  },
+  {
+   "kind": "remove",
+   "from": 10,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1312
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1312
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1312
+   },
+   "expected_rekey": true
+  },
+  {
+   "kind": "remove",
+   "from": 11,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1426
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1426
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1426
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "remove",
+   "from": 15,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 929
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 929
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 929
+   },
+   "expected_rekey": true
+  },
+  {
+   "kind": "remove",
+   "from": 16,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1391
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1391
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1391
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "remove",
+   "from": 22,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1357
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 5,
+    "footprint_px": 1357
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1357
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "remove",
+   "from": 23,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 1,
+    "footprint_px": 3305
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 1,
+    "footprint_px": 3305
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 1,
+    "footprint_px": 3305
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "remove",
+   "from": 29,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 647
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 647
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 647
+   },
+   "expected_rekey": true
+  },
+  {
+   "kind": "remove",
+   "from": 30,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1359
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1359
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1359
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "remove",
+   "from": 31,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 5,
+    "footprint_px": 3310
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 5,
+    "footprint_px": 3310
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 5,
+    "footprint_px": 3310
+   },
+   "expected_rekey": false
+  },
+  {
+   "kind": "remove",
+   "from": 9,
+   "gate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1303
+   },
+   "nogate": {
+    "outside_px": 0,
+    "max_diff_outside": 3,
+    "footprint_px": 1303
+   },
+   "off": {
+    "outside_px": 0,
+    "max_diff_outside": 2,
+    "footprint_px": 1303
+   },
+   "expected_rekey": false
+  }
+ ]
+}
