@@ -14,7 +14,7 @@ const AMP: Record<string, [number, number, number]> = {
   oscarb: [0.14, 0.30, 0.25], kribensisb: [0.14, 0.30, 0.25],                                        // cichlids (oscar row)
   bronzecoryb: [0.10, 0.30, 0.25], clownloachb: [0.10, 0.30, 0.25],                                  // benthic: cover and throat do the work (cory row)
   bettab: [0.10, 0.25, 0.20], dwarfgouramib: [0.10, 0.25, 0.20],                                     // labyrinth (betta row)
-  neonb: [0.10, 0.25, 0.20], daniob: [0.10, 0.25, 0.20], blackskirtb: [0.10, 0.25, 0.20], guppyb: [0.10, 0.25, 0.20], clownkillib: [0.10, 0.25, 0.20], // small characin / cyprinid / livebearer / killifish (neon row)
+  neonb: [0.10, 0.25, 0.20], daniob: [0.10, 0.25, 0.20], blackskirtb: [0.10, 0.25, 0.20], guppyb: [0.10, 0.25, 0.20], clownkillib: [0.10, 0.25, 0.20], platyb: [0.10, 0.25, 0.20], mollyb: [0.10, 0.25, 0.20], cherrybarbb: [0.10, 0.25, 0.20], tigerbarbb: [0.10, 0.25, 0.20], harlequinb: [0.10, 0.25, 0.20], whitecloudb: [0.10, 0.25, 0.20], gouramib: [0.10, 0.25, 0.20], // small characin / cyprinid / livebearer / killifish (neon row)
 };
 const AMP_DEFAULT: [number, number, number] = [0.14, 0.30, 0.25]; // no group row (blue tang, pea puffer): the old placeholder
 
