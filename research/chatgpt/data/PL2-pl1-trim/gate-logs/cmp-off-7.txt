@@ -1,0 +1,2 @@
+saved lotus {"verts":71939,"zoom":1.2,"items":"lotus/120//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//,crypt/110//,rotala/240//"}
+saved hornwort {"verts":130051,"zoom":1.2,"items":"hornwort/300//,grass/280//,stem/220//,sword/250//,fern/150//,anubias/90//,crypt/110//,rotala/240//"}

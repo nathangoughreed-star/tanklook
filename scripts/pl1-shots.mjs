@@ -81,6 +81,8 @@ try {
         const T = t.tank, ex = ${GROWTH ? `{ growth: ${+GROWTH} }` : '{}'};
         if (/^(redroot|salvinia|frogbit|lettuce)$/.test(${JSON.stringify(v)})) ex.spread = 300;
         t.items.push(I.makeItem(T, ${JSON.stringify(v)}, 1, ${SEED}, T.L / 2, T.D * 0.5, ex, t));
+        // --pad N: N more plants around it (cycling PAD types, same seeds every run) so a scene's plant count is what a real tank's is (PL2 gate)
+        for (let i = 0; i < ${+opt('pad', 0)}; i++) { const pt = ${JSON.stringify(opt('padtypes', 'grass,stem,sword,fern,anubias,crypt,rotala,ludwigia').split(','))}[i % ${opt('padtypes', 'grass,stem,sword,fern,anubias,crypt,rotala,ludwigia').split(',').length}]; if (I.LIBRARY[pt]) t.items.push(I.makeItem(T, pt, 1, 100 + i, T.L * (0.1 + 0.8 * ((i * 0.381966) % 1)), T.D * (0.2 + 0.6 * ((i * 0.618034) % 1)), {}, t)); }
         t.camera = { dist: 3000, az: ${AZ}, el: ${/^(redroot|salvinia|frogbit|lettuce)$/.test(v) ? +opt('elfloat', 50) : EL}, zoom: ${+opt('zoom', 1)} };
       });
       for (let i = 0; i < 600 && (viewer.reveal || viewer.needsBuild); i++) await raf();
@@ -96,7 +98,8 @@ try {
         const pan = viewer.pans[0]; viewer.setPan(0, pan.x - f.cx * f.vp.w / 2, pan.y + f.cy * f.vp.h / 2);
       }
       for (let i = 0; i < 4; i++) { viewer.draw(); await raf(); }
-      return { zoom: store.scene.tanks[0].camera.zoom, items: store.scene.tanks[0].items.map(i => [i.variant, i.size, i.spread, i.stems].join('/')).join(',') };
+      let verts = 0; viewer.active[0].scene.traverse(o => { if (o.userData.plant && o.geometry) verts += o.geometry.attributes.position?.count ?? 0; });
+      return { verts, zoom: store.scene.tanks[0].camera.zoom, items: store.scene.tanks[0].items.map(i => [i.variant, i.size, i.spread, i.stems].join('/')).join(',') };
     })()`);
     if (typeof info === 'string') { console.log(v, info); continue; }
     await sleep(600);

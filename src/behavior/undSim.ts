@@ -15,7 +15,7 @@ import { penetration, type Cap } from './hitbox';
 import { bestYaw, makeGuard } from './collide';
 import { BH_SPECIES, type BhSpecies } from './species';
 import { easeSpeed, speedPeak } from './speed';
-import { leafOn } from './params';
+import { gaitDartOn, leafOn } from './params';
 /** R326 `?bhleaf`: share of a kuhli's rest choices that lie along a leaf (the root-mass weight is 2). ESTIMATED parameter: no data yet, see research/programs/requests/RR-BV-3.md. */
 const LEAF_DRAPE_W = 1.5;
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
@@ -196,7 +196,7 @@ const rel = (p: Place, fish: number) => { if (p.owner !== fish) map.release(p, f
     if (m.since < 1.5) return;
     m.frighten(0.7); m.cur = 'hide'; m.count.hide++; m.age = 0;
     if (a.goal.place) rel(a.goal.place, a.spec.id);
-    a.goal = hideGoal(a, [sx, sy, sz]); a.mode = 'go'; a.dart = 5; a.best = 1e9; a.stuckT = 0; a.clock.kick(); a.act = ACT.startled;
+    a.goal = hideGoal(a, [sx, sy, sz]); a.mode = 'go'; a.dart = gaitDartOn() ? a.sp.startle.dartT : 5; a.best = 1e9; a.stuckT = 0; a.clock.kick(); a.act = ACT.startled;
     if (spread) colony.spread(a.spec.id, a.x, a.y, a.z, 6 * a.spec.len, esc.spread, a.rnd);
   }
   function tickMind(a: Agent) {
