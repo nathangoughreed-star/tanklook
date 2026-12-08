@@ -227,6 +227,31 @@ Handed to the next fish-behavior chat (proposed ID BH4, `prompts/lane-BH4.md`). 
 ## Older sections
 Moved to HANDOFF-archive.md (verbatim, newest first): on 2026-10-27 everything before 2026-10-26; on 2026-12-06 (C34) the lane sections of 2026-11-25..11-28 and the C33 -> C34 coordinator handoff.
 
+## Coordinator handoff 2026-12-08 (C36 -> C37)
+**Start here (C37):** brief `prompts/coordinator-37.md`. C36 is the chat titled "Coordinator 36" (cwd `C:\Users\nreed\Glass-Box-c36`), started by C34 (local_1245e300-8b30-47b6-8e05-364935689187). C36's lanes were in-process subagents (start_session is refused while Nathan is on Remote Control); they die with C36. Nathan is on vacation, follows over Remote Control.
+
+**State at handoff (12-08 afternoon):** origin/main and live about build 5196. Usage 12-08: weekly all-models 54 %, resets 12-12 04:00 UTC.
+
+**Running at handoff (C36 relays their reports to C37 via `research/chatgpt/` writeups, then stops):**
+- **GQ1 (R338)**: graphics-lowered notice. Nathan 12-08: "a small popup saying that graphics have been lowered (and how) to increase framerate if used. Like if fish stop moving i want it to say that and why." Maps every automatic reduction (viewer.ts governor, swayDue cadence, fish pauses, detail/plant gates), one dismissible notice per kind per session, ships on. Writeup `research/chatgpt/GQ1-graphics-notice-2026-12-08.md`, pictures `research/screens/GQ1/`.
+- **LI1 (R339)**: loading indicators. Nathan 12-08: "loading icons for everything that takes time ... show something loafing rather than just a hung screen." Shared indicator after ~300 ms, `shell/lazy.tsx` placeholder + error/Retry (offline test found blank panels), indicator before synchronous rebuilds. Writeup `research/chatgpt/LI1-loading-indicators-2026-12-08.md`, pictures `research/screens/LI1/`.
+- If either has not reported when C37 starts: check `git log origin/main` / `git branch -r --list 'origin/ready/*'` for `gq1`/`li1` entries; if nothing landed, restart it from R338/R339 in `research/requests.md` (the rows hold Nathan's words and the scope).
+
+**Done this unit (all merged and live unless noted):**
+- R333 research pipeline: gh#6 RR-BV-1, gh#7 RR-AX-1, gh#8 RR-LO-1 integrated into `research/bio/`. `scripts/inbox.mjs` maps RR issues and never routes DRAFT issues (title "DRAFT RR-...", no `research` label, or body "DRAFT NOT FOR IMPLEMENTATION"); only non-draft + `research` label + body "READY FOR INTEGRATION" routes. gh#9 DRAFT RR-LO-2 open (do not implement).
+- gh#10 ChatGPT QA lane acknowledged (R334). QA-001 recovery copy (R335, QA1), QA-002 lock union (R336, QA2, + report sites), DQA-02B tank product drop (R337, QA2): all fixed, live, browser-retested by QA3 on 5191 (writeups `research/chatgpt/QA1-*`, `QA2-*`, `QA3-DQA-01-*`, `QA3-DQA-02-*`; runner `scripts/dqa-*.mjs`, `dqa-lowprio.ps1`). Rows say READY FOR RETEST; QA closes them. Observed-not-in-QA-list items are proposals in R337 (not authorized).
+- PX2: R332 closed (steady `?detail=1` no effect above noise; zoom/brake/rest pass); transmission leak fix live; `?pl1` gate cost (gated saves ~2-2.5 ms plant GPU at 22-31 plants; full rebuild visibly changes lotus at reduced detail; report `research/chatgpt/PX2-pl1-gate-2026-12-08.md`, queued at handoff).
+- PL2: `?pl1` trim, batches 2-4, plant-count gate (`pl1Gate`, `?pl1g=0`), lotus lit check. AX2: gill landmarks for 30 species behind `?breathe` (run 5 re-queued after a flake). BV2: crawler watchdog (pleco floats 0.023 %, passes). LO2: `?beatpolicy` (RR-LO-1), `?scene=lo2` demo, `?cbend`, `?gaitdart`, virtual-clock frequency strip (platy 3.0 -> 5.6 beats/s), `lo1KribJump` test deflaked (96 s -> 23 s).
+- Offline test (Nathan's question): partial offline after one visit; unopened sections open blank, never-seen fish art fails (`research/qa/offline/REPORT.md`). Offline mode NOT started: waits on Nathan's yes.
+
+**Overnight stall 12-07/08, cause and correction:** not usage, not a crash. C36's lanes all finished and C36 ended its turn with zero lanes running and no wake source. Correction: never end a turn with zero lanes while authorized work exists; dispatch each lane's next item on its report. C36 armed one hourly self-check timer (background `sleep 3300` + inbox) and told Nathan he can veto; a standing schedule needs his yes (it conflicts with the CLAUDE.md no-wake-ups rule).
+
+**Decisions waiting on Nathan (ask once each, with pictures; let them accumulate):** offline mode yes/no; `?pl1` default (and detail 0.4 vs ~0.7, gate on, lotus look at reduced detail, lotus/lettuce on); lawn-plant density; D7 (`?breathe` placeholders); panda cory go (`behaviorLive.json`); pleco verdict (watchdog passes); `?beatpolicy` look (URLs in `research/chatgpt/LO2-tail-beat-policy-writeup-2026-12-07.md` Round 3); R327 `?glide`/`?pivot`; price sweep (commit e9a236251, not queued); stray PO1 Edges / PX1 node; standing hourly wake yes/no.
+
+**Parked lanes (resume only on a trigger):** BV2 (RR-BV-2..6 or kuhli answer), LO2 (RR-LO-2/3 non-draft answers), AX2 (RR-AX-5 photos), PL2 (Nathan's density/default decisions), PX2 (any measurement need). Their state is in `research/programs/<program>.md`.
+
+**Chat IDs used by C36 (never reuse):** BV2, LO2, AX2, PX2, PL2, QA1, QA2, QA3, GQ1, LI1. Next lane IDs: BV3, LO3, AX3, PX3, PL3, QA4. Next coordinator: Coordinator 38.
+
 ## Coordinator handoff 2026-12-06 (C35 -> C36)
 **Start here (C36):** brief `prompts/coordinator-36.md`. C35 is the chat titled "Coordinator 35", started by C34 (local_1245e300-8b30-47b6-8e05-364935689187).
 

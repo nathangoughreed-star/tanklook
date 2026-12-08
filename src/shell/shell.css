@@ -1038,3 +1038,8 @@ details.concern > .hint, details.concern > .cap, details.concern > .dlist { marg
 .gbwait.gbwaitfloat { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: calc(var(--z-toast) + 6); border-radius: var(--r-card, 10px); max-width: min(380px, calc(100% - 24px)); }
 @keyframes busyin { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gbwait .loadwave { animation: none; } .gbwait { animation-duration: 0s; } }
+
+/* GQ1 (R338): the small graphics-lowered notice, bottom right, clear of the tank's middle and the bottom bars */
+.ov.qualnote { left: auto; top: auto; right: var(--s3); bottom: var(--s3); width: min(320px, calc(100% - 2 * var(--s3))); padding: var(--s2) var(--s3); display: grid; gap: var(--s2); justify-items: end; z-index: calc(var(--z-overlay) + 2); font-size: var(--fs-sm); color: var(--text-2); text-align: left; }
+.qualnote .qnbody { display: grid; gap: var(--s1); justify-self: stretch; } .qualnote b { color: var(--text); }
+.ui2app.phone .ov.qualnote { bottom: 70px; width: min(300px, calc(100% - 2 * var(--s3))); }

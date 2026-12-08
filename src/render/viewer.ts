@@ -204,6 +204,9 @@ const SWIM_SLOW_MS = 50;
 const SWAY_KEY = 'tanklook.sway', SWIM_KEY = 'tanklook.swim';
 /** fired when fish swim turns on/off or the slow-machine pause kicks in (the shell's "Another moment" button shows only while the fish are still) */
 export const SWIM_EVENT = 'viewer:swim';
+/** GQ1 (R338): an AUTOMATIC quality reduction engaged (or the idle rest ended); the shell's notice (shell/qualityNotice.tsx) listens. Announcement only, no behavior. */
+export const QUALITY_EVENT = 'tank:quality';
+const said = (kind: 'motion' | 'fish' | 'idle', on: boolean, scale?: number) => dispatchEvent(new CustomEvent(QUALITY_EVENT, { detail: { kind, on, scale } }));
 /** Fish swim in place unless turned off here before, or the system asks for reduced motion (lane FX1). */
 function loadSwim() {
   try { const v = localStorage.getItem(SWIM_KEY); if (v != null) return v === '1'; } catch { /* private mode */ }
@@ -347,10 +350,11 @@ export class Viewer {
     }
     this.swayAny = pl; this.bubAny = bu; this.swimAny = fi; this.drifters = dr; this.crawlers = cr; this.feeders = fe; this.clingers = cl;
   }
+  private idleSaid = false;
   private swayDue() {
     if (!(this.sway || this.swim) || this.reveal || this.needsBuild || perf.level > 0 || fxClock.frozen != null) { this.swayAt = 0; return false; }
     const now = performance.now();
-    if (now - this.lastInput > CAUS_IDLE_MS) { this.swayAt = 0; return false; }
+    if (now - this.lastInput > CAUS_IDLE_MS) { this.swayAt = 0; if (!this.idleSaid && (this.swayAny || this.swimAny || this.bubAny)) { this.idleSaid = true; said('idle', true); } return false; }
     this.scanMovers();
     if (!((this.sway && (this.swayAny || this.bubAny)) || (this.swim && !this.swimAuto && this.swimAny)) || now - this.swayAt < Math.min(200, Math.max(33, 3 * this.swayCost))) return false;
     this.swayT += this.swayAt ? Math.min(now - this.swayAt, 200) : 0; this.swayAt = now;
@@ -364,10 +368,10 @@ export class Viewer {
     this.swayCost = 0.8 * this.swayCost + 0.2 * cost;
     if (this.swim && !this.swimAuto && this.swimAny) { // a run of slow redraws: hold the fish still for this visit
       this.swimSlow = cost > SWIM_SLOW_MS ? this.swimSlow + 1 : Math.max(0, this.swimSlow - 2);
-      if (this.swimSlow >= 12) { this.swimAuto = true; this.dirty = true; dispatchEvent(new Event(SWIM_EVENT)); }
+      if (this.swimSlow >= 12) { this.swimAuto = true; this.dirty = true; dispatchEvent(new Event(SWIM_EVENT)); said('fish', true); }
     }
   }
-  private govStep(scale: number) { this.govScale = scale; this.govSlow = this.govFast = 0; this.govGap = 0; this.govSkip = 6; this.dirty = true; }
+  private govStep(scale: number) { if (scale < 1) said('motion', true, scale); this.govScale = scale; this.govSlow = this.govFast = 0; this.govGap = 0; this.govSkip = 6; this.dirty = true; }
   /** Nothing drawn for GOV_REST ms: the camera has stopped, so give the full picture back. */
   private govRest() {
     if ((this.govApplied === 1 && !this.mirrorDue) || performance.now() - this.lastDrawAt < GOV_REST) return;
@@ -541,7 +545,7 @@ export class Viewer {
   /** "Try again" (Graphics settings): clears the slow-machine back-off. */
   causRetry() { this.causReset(); }
   /** Something the person did (pointer, wheel, key): the caustics may move again. */
-  noteInput() { this.lastInput = performance.now(); }
+  noteInput() { this.lastInput = performance.now(); if (this.idleSaid) { this.idleSaid = false; said('idle', false); } }
   /** Back-off restarts (from 20 steps a second) when the performance level or the caustics switch changes. */
   private causReset() { this.causRate = CAUS_FPS; this.causCpu = this.causGapMs = 0; this.causSteps = 0; }
   /**
