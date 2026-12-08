@@ -1,0 +1,1 @@
+0 ready/qa2-product-2a7b6cd3a ready/qa3-dqa-e19e930aa ready/worktree-agent-a9b54014122165dc1-9e405c205 ready/lo2-freq-visual-097018070
