@@ -1,0 +1,38 @@
+{
+ "light": "kessil-a80-tuna-blue",
+ "lightKept": [],
+ "lightCount": 2,
+ "filter": {
+  "owned": [],
+  "locked": [
+   "tetra-whisper-iq-20"
+  ],
+  "use": "tetra-whisper-iq-20"
+ },
+ "heater": {
+  "owned": [],
+  "locked": [
+   "aquaneat-100"
+  ],
+  "use": "aquaneat-100"
+ },
+ "techFilters": [
+  {
+   "kind": "hob",
+   "product": "tetra-whisper-iq-20"
+  }
+ ],
+ "techHeaters": [
+  {
+   "product": "aquaneat-100"
+  }
+ ],
+ "locks": {
+  "objects": [
+   {
+    "target": "tank"
+   }
+  ],
+  "roster": []
+ }
+}

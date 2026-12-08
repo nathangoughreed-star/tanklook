@@ -1,0 +1,315 @@
+{
+ "version": 10,
+ "name": "New tank",
+ "units": "in",
+ "tanks": [
+  {
+   "tank": {
+    "L": 752,
+    "H": 299.79999999999995,
+    "D": 294.79999999999995
+   },
+   "camera": {
+    "dist": 3000,
+    "az": 15,
+    "el": 8,
+    "zoom": 1
+   },
+   "render": {
+    "edge": "a2c",
+    "grid": false,
+    "rim": true,
+    "edges": true,
+    "beams": false,
+    "pop": 0.15,
+    "bg": "none",
+    "bgSides": [
+     "back"
+    ],
+    "bgArc": 145,
+    "bgImages": [],
+    "glass": 5,
+    "glassType": "standard"
+   },
+   "light": {
+    "type": "spot",
+    "count": 2,
+    "rows": 1,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 90,
+    "bright": 1,
+    "kelvin": 14000,
+    "room": 0.05,
+    "roomAuto": true,
+    "height": 200,
+    "product": "kessil-a80-tuna-blue",
+    "tech": "led-reef",
+    "mount": "legs",
+    "watts": 30
+   },
+   "substrate": {
+    "show": false,
+    "type": "gravel",
+    "custom": {
+     "grains": [
+      {
+       "grain": "sand",
+       "color": "#cbb894",
+       "share": 100
+      }
+     ],
+     "mix": 0.5
+    },
+    "fl": 25.4,
+    "fr": 25.4,
+    "bl": 76.19999999999999,
+    "br": 76.19999999999999
+   },
+   "layout": {
+    "id": "none",
+    "seed": 1,
+    "dens": {
+     "hard": 2,
+     "plant": 2,
+     "animal": 0
+    },
+    "kind": "freshwater"
+   },
+   "terrain": {
+    "on": false,
+    "cols": 7,
+    "rows": 0,
+    "h": [],
+    "pools": []
+   },
+   "water": {
+    "on": true,
+    "level": 1,
+    "color": "#7fb8a8",
+    "opacity": 0
+   },
+   "lid": "open",
+   "stand": {
+    "show": false,
+    "height": 762,
+    "finish": "oak",
+    "style": "cabinet",
+    "table": {
+     "shape": "rect",
+     "L": 914.4,
+     "D": 457.2,
+     "x": 0,
+     "z": 0
+    },
+    "need": "ask"
+   },
+   "wall": {
+    "show": true,
+    "side": "back",
+    "color": "#d8d2c6"
+   },
+   "person": {
+    "show": true,
+    "height": 1750,
+    "side": "right"
+   },
+   "backdrop": {
+    "kind": "none",
+    "depth": 50,
+    "seed": 1
+   },
+   "grow": {
+    "feed": "low",
+    "time": 0,
+    "mode": "rel"
+   },
+   "condition": {
+    "level": 0
+   },
+   "fish": [
+    {
+     "id": 1,
+     "species": "neon",
+     "x": 380.9425112109631,
+     "y": 118.88644436692987,
+     "depth": 112.34401302332057,
+     "yaw": -173,
+     "pitch": -5,
+     "roll": -4,
+     "bend": -0.06,
+     "fin": 0.76,
+     "uid": "frz9vqi50c35"
+    },
+    {
+     "id": 2,
+     "species": "neon",
+     "x": 456.71387465149166,
+     "y": 64.47955661056841,
+     "depth": 38.70784118952229,
+     "yaw": -151,
+     "pitch": 3,
+     "roll": -4,
+     "bend": -0.36,
+     "fin": 0.53,
+     "uid": "frz9vrcj6m36"
+    },
+    {
+     "id": 3,
+     "species": "neon",
+     "x": 436.9689848929644,
+     "y": 57.12564865653447,
+     "depth": 88.70787577664478,
+     "yaw": -153,
+     "pitch": -2,
+     "roll": -4,
+     "bend": 0.1,
+     "tl": 40,
+     "fin": 0.98,
+     "uid": "frz9vrqrij37"
+    },
+    {
+     "id": 4,
+     "species": "neon",
+     "x": 489.73541742153463,
+     "y": 104.49750347898174,
+     "depth": 133.12392141191287,
+     "yaw": -156,
+     "pitch": 4,
+     "roll": -5,
+     "bend": -0.01,
+     "fin": 0.46,
+     "uid": "frz9vrrin638"
+    },
+    {
+     "id": 5,
+     "species": "neon",
+     "x": 373.62793571427466,
+     "y": 85.99844796869009,
+     "depth": 47.04254915175959,
+     "yaw": -162,
+     "pitch": 6,
+     "roll": -4,
+     "bend": -0.01,
+     "tl": 36,
+     "fin": 0.86,
+     "uid": "frz9vrz0on39"
+    },
+    {
+     "id": 6,
+     "species": "neon",
+     "x": 453.57795981615783,
+     "y": 96.48935131125972,
+     "depth": 50.49346765587106,
+     "yaw": -164,
+     "pitch": 7,
+     "roll": 3,
+     "bend": 0.12,
+     "tl": 36,
+     "fin": 0.79,
+     "uid": "frz9vrwy3d3a"
+    },
+    {
+     "id": 7,
+     "species": "neon",
+     "x": 382.8794317081571,
+     "y": 105.15159990316677,
+     "depth": 61.520108079295596,
+     "yaw": -157,
+     "pitch": 0,
+     "roll": -3,
+     "bend": -0.12,
+     "tl": 37,
+     "fin": 0.62,
+     "uid": "frz9vri6sw3b"
+    },
+    {
+     "id": 8,
+     "species": "neon",
+     "x": 453.45507552623747,
+     "y": 100.99559472494745,
+     "depth": 119.16253560094161,
+     "yaw": -161,
+     "pitch": 4,
+     "roll": 2,
+     "bend": 0.2,
+     "tl": 40,
+     "fin": 0.97,
+     "uid": "frz9vrr2kx3c"
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "kind": "plant",
+     "variant": "crypt",
+     "seed": 319624908,
+     "x": 374.47065920904276,
+     "depth": 98.98650547137481,
+     "lift": 0,
+     "yaw": 0,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 110,
+     "uid": "irzjd7fdws3h"
+    }
+   ],
+   "tech": {
+    "rows": {
+     "filter": "hob",
+     "heater": "one"
+    },
+    "heaters": [
+     {
+      "product": "aquaneat-100"
+     }
+    ],
+    "filters": [
+     {
+      "kind": "hob",
+      "product": "tetra-whisper-iq-20"
+     }
+    ],
+    "preset": "custom"
+   },
+   "product": {
+    "model": "g20l",
+    "key": "Marineland|Standard Rectangular 20 long|30x12x12|",
+    "sig": "752x295x300xrectx0x0"
+   },
+   "brief": {
+    "v": 5,
+    "items": {},
+    "project": {
+     "gear": {
+      "filter": {
+       "owned": [],
+       "locked": [],
+       "use": "tetra-whisper-iq-20"
+      },
+      "heater": {
+       "owned": [],
+       "locked": [],
+       "use": "aquaneat-100"
+      },
+      "light": {
+       "owned": [],
+       "locked": [],
+       "use": "kessil-a80-tuna-blue"
+      }
+     }
+    }
+   },
+   "locks": {
+    "objects": [
+     {
+      "target": "tank"
+     }
+    ],
+    "roster": []
+   }
+  }
+ ],
+ "active": 0,
+ "camLock": true
+}

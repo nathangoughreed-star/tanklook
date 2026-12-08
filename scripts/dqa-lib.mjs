@@ -122,6 +122,7 @@ export class Tab {
       return { x: r.left + r.width / 2, y: r.top + r.height / 2, n: els.length, label: (e.getAttribute('aria-label') || e.innerText || e.title || '').trim().slice(0, 50) }; })()`);
   }
   async mouse(x, y, type = 'click') {
+    this.nClicks = (this.nClicks ?? 0) + 1;
     await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
     await this.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
     await this.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });

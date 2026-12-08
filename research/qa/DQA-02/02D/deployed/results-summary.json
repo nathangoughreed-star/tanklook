@@ -1,0 +1,80 @@
+{
+ "id": "02D",
+ "batch": "DQA-02",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "bfa3cfcb8e78421693ae23e30c289fbf1ae10c26",
+ "results": [
+  {
+   "step": "betta: door plan",
+   "verdict": "INFO",
+   "note": "/ 18 / South America / 37 / North America / 8 / Central America / 6 / Australia / Oceania / 4 / Europe / 1 / Betta is already in your list (above). / See all 142 species with sizes, levels and where they are from. / 5 gal / Smallest real tank that holds the list. / Cancel / Plan a tank for these (1)"
+  },
+  {
+   "step": "betta: planned tank",
+   "verdict": "INFO",
+   "note": "product {\"model\":\"g5\"}; customTank {\"name\":\"Custom 24 x 12 x 12 in\"}; dims mm {\"L\":398.4,\"H\":250,\"D\":195.2}; fish [\"betta\"]; light novique-8w-clip-nano; filters undefined; heaters undefined"
+  },
+  {
+   "step": "betta: the planned tank is a catalogue tank (model id exists in src/data/tanks.json)",
+   "verdict": "PASS",
+   "note": "model g5"
+  },
+  {
+   "step": "betta: water types among the planned animals (species.json salt flag)",
+   "verdict": "INFO",
+   "note": "[\"fresh\"] tank water.salt=false"
+  },
+  {
+   "step": "betta: animals and water type agree (no habitat crossover)",
+   "verdict": "PASS",
+   "note": "[\"fresh\"] vs salt=false"
+  },
+  {
+   "step": "betta: Habitat check text (verbatim)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Problem / Tank 15.7 × 7.7 in, 5.1 gal of water / Room used / 34% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 1 Betta / Room for 1 more Betta before 75 % (Full), 1 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 1 Betta: at least 12\" x 7.7\"; Recommended 11.8\" x 11.8\" / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Problem / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Filter not chosen: a filter sized for this tank is strongly recommended / Behavior / Compatible / Spatial fullness / Compatible / 34% · l"
+  },
+  {
+   "step": "betta: cost panel text (Have / Must-use / buy lines, verbatim)",
+   "verdict": "INFO",
+   "note": "Cost and time / TO SET UP / $118 / UPKEEP / $7/mo / TIME / 35 min/wk / RELATIVE DIFFICULTY / 2.5 / 10 · Incomplete: filter not chosen / Difficulty uses your Experience constraint (off means an average keeper). Edit in Constraints / Budget and monthly limit live in Constraints. Time is a best guess to the nearest 5 min, never a limit. / Your own prices / 2 gear sales fit this tank, such as 50W AquaReady Preset Aquarium Heater (OPEN BOX) (40% off): see On sale now in Equipment. / Not chosen yet: a filter. The price above leaves it out. / Incomplete: 2 basics not chosen (substrate, lid). The price above leaves them out: / Substrate: not chosen yet / about $5 / Lid: not chosen yet / about $17 / "
+  },
+  {
+   "step": "betta: 0 alternatives (preview rows, verbatim)",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "betta: rows that name the tank",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "betta: console",
+   "verdict": "INFO",
+   "note": "[\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/blackskirt.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/dwarfrasbora.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/exclamation.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/greenneon.webp\",\"log-error: Failed to load resource: the server responded with a status of 404 () https://tanklook.com/gallery/bettab.webp\"]"
+  },
+  {
+   "step": "clownfish: pick clownfish in the animal door",
+   "verdict": "BLOCKED",
+   "note": "no Add button for clownfish: From the animals I want / / Pick the animals you want, as many as you like. We plan the smallest real tank that holds the whole list, and build it around them. / / YOUR LIST / Nothing yet. Pick the an"
+  },
+  {
+   "step": "brief: medium planted community",
+   "verdict": "BLOCKED",
+   "note": "not executed in this lane: the shell has no brief-entry screen (only the animal door, blank tank + sections, Discover); a manual build would not be the brief the QA test describes. Remaining for a later pass."
+  },
+  {
+   "step": "brief: large community",
+   "verdict": "BLOCKED",
+   "note": "not executed in this lane: the shell has no brief-entry screen (only the animal door, blank tank + sections, Discover); a manual build would not be the brief the QA test describes. Remaining for a later pass."
+  },
+  {
+   "step": "brief: artificial / colorful gravel preference",
+   "verdict": "BLOCKED",
+   "note": "not executed in this lane: the shell has no brief-entry screen (only the animal door, blank tank + sections, Discover); a manual build would not be the brief the QA test describes. Remaining for a later pass."
+  }
+ ],
+ "secs": 48
+}
