@@ -1,0 +1,195 @@
+{
+ "id": "02G",
+ "batch": "DQA-02",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "3bd42785e9b87796a3ad16514dad90c9a65d95d3",
+ "results": [
+  {
+   "step": "carpet-amazonia: swatches under Aqua soil",
+   "verdict": "INFO",
+   "note": "[\"Fluval Plant & Shrimp Stratum\",\"CaribSea Eco-Complete Black\",\"CaribSea Eco-Complete Red\",\"Seachem Flourite Red\",\"Seachem Flourite Dark\",\"ADA Aqua Soil Amazonia\",\"UNS Black\"]"
+  },
+  {
+   "step": "carpet-amazonia: substrate product facts (verbatim)",
+   "verdict": "INFO",
+   "note": "Rock and wood cover / 0 % of the floor / Water chemistry effect / None / Place something and its effect on your water shows here."
+  },
+  {
+   "step": "carpet-amazonia: Plants tile for Carpet patch before adding (verbatim)",
+   "verdict": "INFO",
+   "note": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "carpet-amazonia: Carpet patch details text (substrate lines, verbatim)",
+   "verdict": "INFO",
+   "note": "(no substrate wording found)"
+  },
+  {
+   "step": "carpet-amazonia: Habitat check (verbatim, first 800)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / No animals / Tank 29.6 × 11.6 in, 17.6 gal of water / No animals in the water yet: the check fills in as you add them. / No animals in the water. / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+  },
+  {
+   "step": "carpet-amazonia: export substrate identity",
+   "verdict": "INFO",
+   "note": "{\"type\":\"sb-ada-amazonia\",\"show\":true,\"keys\":[\"show\",\"type\",\"custom\",\"fl\",\"fr\",\"bl\",\"br\"]}"
+  },
+  {
+   "step": "carpet-amazonia: export non-substrate inputs",
+   "verdict": "INFO",
+   "note": "{\"light\":{\"type\":\"flat\",\"count\":2,\"bright\":1,\"kelvin\":6500},\"rows\":{\"filter\":\"hob\",\"heater\":\"one\"},\"plants\":[\"carpet\"]}"
+  },
+  {
+   "step": "carpet-pea: swatches under Pea gravel",
+   "verdict": "INFO",
+   "note": "[\"Pea gravel\",\"Generic Bagged pea gravel\"]"
+  },
+  {
+   "step": "carpet-pea: substrate product facts (verbatim)",
+   "verdict": "INFO",
+   "note": "Rock and wood cover / 0 % of the floor / Water chemistry effect / None / Place something and its effect on your water shows here."
+  },
+  {
+   "step": "carpet-pea: Plants tile for Carpet patch before adding (verbatim)",
+   "verdict": "INFO",
+   "note": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "carpet-pea: Carpet patch details text (substrate lines, verbatim)",
+   "verdict": "INFO",
+   "note": "(no substrate wording found)"
+  },
+  {
+   "step": "carpet-pea: Habitat check (verbatim, first 800)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / No animals / Tank 29.6 × 11.6 in, 17.6 gal of water / No animals in the water yet: the check fills in as you add them. / No animals in the water. / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+  },
+  {
+   "step": "carpet-pea: export substrate identity",
+   "verdict": "INFO",
+   "note": "{\"type\":\"pea\",\"show\":true,\"keys\":[\"show\",\"type\",\"custom\",\"fl\",\"fr\",\"bl\",\"br\"]}"
+  },
+  {
+   "step": "carpet-pea: export non-substrate inputs",
+   "verdict": "INFO",
+   "note": "{\"light\":{\"type\":\"flat\",\"count\":2,\"bright\":1,\"kelvin\":6500},\"rows\":{\"filter\":\"hob\",\"heater\":\"one\"},\"plants\":[\"carpet\"]}"
+  },
+  {
+   "step": "lowtech-amazonia: swatches under Aqua soil",
+   "verdict": "INFO",
+   "note": "[\"Fluval Plant & Shrimp Stratum\",\"CaribSea Eco-Complete Black\",\"CaribSea Eco-Complete Red\",\"Seachem Flourite Red\",\"Seachem Flourite Dark\",\"ADA Aqua Soil Amazonia\",\"UNS Black\"]"
+  },
+  {
+   "step": "lowtech-amazonia: substrate product facts (verbatim)",
+   "verdict": "INFO",
+   "note": "Rock and wood cover / 0 % of the floor / Water chemistry effect / None / Place something and its effect on your water shows here."
+  },
+  {
+   "step": "lowtech-amazonia: Plants tile for Amazon sword before adding (verbatim)",
+   "verdict": "INFO",
+   "note": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add"
+  },
+  {
+   "step": "lowtech-amazonia: Amazon sword details text (substrate lines, verbatim)",
+   "verdict": "INFO",
+   "note": "(no substrate wording found)"
+  },
+  {
+   "step": "lowtech-amazonia: Plants tile for Cryptocoryne before adding (verbatim)",
+   "verdict": "INFO",
+   "note": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add"
+  },
+  {
+   "step": "lowtech-amazonia: Cryptocoryne details text (substrate lines, verbatim)",
+   "verdict": "INFO",
+   "note": "(no substrate wording found)"
+  },
+  {
+   "step": "lowtech-amazonia: Habitat check (verbatim, first 800)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / No animals / Tank 29.6 × 11.6 in, 17.6 gal of water / No animals in the water yet: the check fills in as you add them. / No animals in the water. / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+  },
+  {
+   "step": "lowtech-amazonia: export substrate identity",
+   "verdict": "INFO",
+   "note": "{\"type\":\"sb-ada-amazonia\",\"show\":true,\"keys\":[\"show\",\"type\",\"custom\",\"fl\",\"fr\",\"bl\",\"br\"]}"
+  },
+  {
+   "step": "lowtech-amazonia: export non-substrate inputs",
+   "verdict": "INFO",
+   "note": "{\"light\":{\"type\":\"flat\",\"count\":2,\"bright\":1,\"kelvin\":6500},\"rows\":{\"filter\":\"hob\",\"heater\":\"one\"},\"plants\":[\"sword\",\"crypt\"]}"
+  },
+  {
+   "step": "lowtech-pea: swatches under Pea gravel",
+   "verdict": "INFO",
+   "note": "[\"Pea gravel\",\"Generic Bagged pea gravel\"]"
+  },
+  {
+   "step": "lowtech-pea: substrate product facts (verbatim)",
+   "verdict": "INFO",
+   "note": "Rock and wood cover / 0 % of the floor / Water chemistry effect / None / Place something and its effect on your water shows here."
+  },
+  {
+   "step": "lowtech-pea: Plants tile for Amazon sword before adding (verbatim)",
+   "verdict": "INFO",
+   "note": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add"
+  },
+  {
+   "step": "lowtech-pea: Amazon sword details text (substrate lines, verbatim)",
+   "verdict": "INFO",
+   "note": "(no substrate wording found)"
+  },
+  {
+   "step": "lowtech-pea: Plants tile for Cryptocoryne before adding (verbatim)",
+   "verdict": "INFO",
+   "note": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add"
+  },
+  {
+   "step": "lowtech-pea: Cryptocoryne details text (substrate lines, verbatim)",
+   "verdict": "INFO",
+   "note": "(no substrate wording found)"
+  },
+  {
+   "step": "lowtech-pea: Habitat check (verbatim, first 800)",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / No animals / Tank 29.6 × 11.6 in, 17.6 gal of water / No animals in the water yet: the check fills in as you add them. / No animals in the water. / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+  },
+  {
+   "step": "lowtech-pea: export substrate identity",
+   "verdict": "INFO",
+   "note": "{\"type\":\"pea\",\"show\":true,\"keys\":[\"show\",\"type\",\"custom\",\"fl\",\"fr\",\"bl\",\"br\"]}"
+  },
+  {
+   "step": "lowtech-pea: export non-substrate inputs",
+   "verdict": "INFO",
+   "note": "{\"light\":{\"type\":\"flat\",\"count\":2,\"bright\":1,\"kelvin\":6500},\"rows\":{\"filter\":\"hob\",\"heater\":\"one\"},\"plants\":[\"sword\",\"crypt\"]}"
+  },
+  {
+   "step": "carpet: substrate identity in the export follows the pick (Amazonia vs pea gravel differ)",
+   "verdict": "PASS",
+   "note": "\"sb-ada-amazonia\" vs \"pea\""
+  },
+  {
+   "step": "carpet: every non-substrate input is identical between the two builds",
+   "verdict": "PASS",
+   "note": "identical"
+  },
+  {
+   "step": "carpet: Habitat text differs between Amazonia and pea gravel?",
+   "verdict": "INFO",
+   "note": "false"
+  },
+  {
+   "step": "low-tech: every non-substrate input is identical between the two builds",
+   "verdict": "PASS",
+   "note": "compared light and tech"
+  },
+  {
+   "step": "R318 policy labels / \"no surprise artificial replacement on accept\"",
+   "verdict": "BLOCKED",
+   "note": "the advice texts are recorded verbatim above; the shell shows no accept action that swaps the substrate from the plant advice, so there is nothing to accept; label correctness vs R318 is not judged here"
+  }
+ ],
+ "secs": 199
+}

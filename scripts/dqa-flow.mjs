@@ -14,7 +14,11 @@ export async function openApp(b, url, label, opts = {}) {
   await t.goto(url); return t;
 }
 /** from the Start sheet: Blank tank, Freshwater (a fresh profile shows the sheet) */
-export async function blankFresh(t) { await t.clickText('Blank tank'); await t.clickText('^Freshwater'); await sleep(1500); }
+export async function blankFresh(t) {
+  try { await t.clickText('Blank tank'); }
+  catch (e) { t.log('Start sheet not there (slow cold load?): reloading once'); await t.ev('location.reload()').catch(() => {}); await sleep(7000); await t.clickText('Blank tank'); }
+  await t.clickText('^Freshwater'); await sleep(1500);
+}
 export async function pickTank(t, search, nameRe) {
   await t.clickText('^Tank$'); await sleep(600); await t.clickText('Change…'); await sleep(600);
   await t.type('input', search, 'Search tanks'); await sleep(1500); await t.clickLabel(nameRe); await sleep(800); await t.clickText('^Done$'); await sleep(1000);

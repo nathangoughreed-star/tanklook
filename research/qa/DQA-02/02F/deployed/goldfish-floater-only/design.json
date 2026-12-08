@@ -1,0 +1,244 @@
+{
+ "version": 10,
+ "name": "New tank",
+ "units": "in",
+ "tanks": [
+  {
+   "tank": {
+    "L": 1226.3,
+    "H": 533.8,
+    "D": 324.5
+   },
+   "camera": {
+    "dist": 3000,
+    "az": 15,
+    "el": 8,
+    "zoom": 1
+   },
+   "render": {
+    "edge": "a2c",
+    "grid": false,
+    "rim": true,
+    "edges": true,
+    "beams": false,
+    "pop": 0.15,
+    "bg": "none",
+    "bgSides": [
+     "back"
+    ],
+    "bgArc": 145,
+    "bgImages": [],
+    "glass": 6,
+    "glassType": "standard"
+   },
+   "light": {
+    "type": "flat",
+    "count": 2,
+    "rows": 1,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 52,
+    "bright": 1,
+    "kelvin": 6500,
+    "room": 0.05,
+    "roomAuto": true,
+    "height": 50
+   },
+   "substrate": {
+    "show": false,
+    "type": "gravel",
+    "custom": {
+     "grains": [
+      {
+       "grain": "sand",
+       "color": "#cbb894",
+       "share": 100
+      }
+     ],
+     "mix": 0.5
+    },
+    "fl": 25.4,
+    "fr": 25.4,
+    "bl": 76.19999999999999,
+    "br": 76.19999999999999
+   },
+   "layout": {
+    "id": "none",
+    "seed": 1,
+    "dens": {
+     "hard": 2,
+     "plant": 2,
+     "animal": 0
+    },
+    "kind": "freshwater"
+   },
+   "terrain": {
+    "on": false,
+    "cols": 7,
+    "rows": 0,
+    "h": [],
+    "pools": []
+   },
+   "water": {
+    "on": true,
+    "level": 1,
+    "color": "#7fb8a8",
+    "opacity": 0
+   },
+   "lid": "open",
+   "stand": {
+    "show": false,
+    "height": 762,
+    "finish": "oak",
+    "style": "cabinet",
+    "table": {
+     "shape": "rect",
+     "L": 1255,
+     "D": 457.2,
+     "x": 0,
+     "z": 0
+    },
+    "need": "ask"
+   },
+   "wall": {
+    "show": true,
+    "side": "back",
+    "color": "#d8d2c6"
+   },
+   "person": {
+    "show": true,
+    "height": 1750,
+    "side": "right"
+   },
+   "backdrop": {
+    "kind": "none",
+    "depth": 50,
+    "seed": 1
+   },
+   "grow": {
+    "feed": "low",
+    "time": 0,
+    "mode": "rel"
+   },
+   "condition": {
+    "level": 0
+   },
+   "fish": [
+    {
+     "id": 1,
+     "species": "goldfish",
+     "x": 876.5728806768079,
+     "y": 266.2845478294396,
+     "depth": 170.5216077169287,
+     "yaw": 144,
+     "pitch": 2,
+     "roll": -5,
+     "bend": -0.23,
+     "tl": 194,
+     "fin": 0.46,
+     "uid": "fu4ni5nb6q35"
+    },
+    {
+     "id": 2,
+     "species": "goldfish",
+     "x": 1095.3565521446778,
+     "y": 225.3536297970453,
+     "depth": 142.95995019406547,
+     "yaw": 163,
+     "pitch": 0,
+     "roll": -5,
+     "bend": -0.34,
+     "tl": 202,
+     "fin": 0.5,
+     "uid": "fu4ni5d33f36"
+    },
+    {
+     "id": 3,
+     "species": "goldfish",
+     "x": 679.4636581384437,
+     "y": 276.54206835436105,
+     "depth": 215.9521453227033,
+     "yaw": 141,
+     "pitch": 3,
+     "roll": -1,
+     "bend": 0.2,
+     "tl": 198,
+     "fin": 0.69,
+     "uid": "fu4ni5bl3s37"
+    },
+    {
+     "id": 4,
+     "species": "goldfish",
+     "x": 1061.015182576196,
+     "y": 247.0347370297743,
+     "depth": 118.85274464890826,
+     "yaw": 127,
+     "pitch": -1,
+     "roll": 2,
+     "bend": -0.21,
+     "tl": 206,
+     "fin": 0.64,
+     "uid": "fu4ni5v1xg38"
+    },
+    {
+     "id": 5,
+     "species": "goldfish",
+     "x": 609.5196060271421,
+     "y": 210.77387486546445,
+     "depth": 219.92908246871085,
+     "yaw": 165,
+     "pitch": 1,
+     "roll": 4,
+     "bend": 0.14,
+     "tl": 209,
+     "fin": 0.8,
+     "uid": "fu4ni5yzse39"
+    },
+    {
+     "id": 6,
+     "species": "goldfish",
+     "x": 884.4585030383687,
+     "y": 268.1370903448017,
+     "depth": 103.04893476540455,
+     "yaw": 141,
+     "pitch": 1,
+     "roll": 0,
+     "bend": -0.12,
+     "tl": 206,
+     "fin": 0.45,
+     "uid": "fu4ni5w7l73a"
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "kind": "plant",
+     "variant": "frogbit",
+     "seed": 761339242,
+     "x": 693.7830676989838,
+     "depth": 230.689865916362,
+     "lift": 0,
+     "yaw": 0,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 200,
+     "uid": "iu546wjz5j3f"
+    }
+   ],
+   "tech": {
+    "rows": {
+     "heater": "none",
+     "filter": "none"
+    },
+    "heaters": [],
+    "filters": []
+   },
+   "product": {
+    "model": "g55",
+    "sig": "1226x325x534xrectx0x0"
+   }
+  }
+ ],
+ "active": 0,
+ "camLock": true
+}
