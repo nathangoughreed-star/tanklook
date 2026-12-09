@@ -8,6 +8,8 @@ import { OK_FIT, type Fit } from '../scene/pickerKind';
 import type { Rules } from '../scene/brief';
 import { summaryOf, type StockSummary } from './stockSummary';
 import { CARE } from '../data/care';
+import { fitGearOn } from '../scene/fitgearFlag';
+import { lifeSupportOf } from '../scene/lifeSupport';
 import { maxOf, sexFish, startPick, type Pk } from './stockPlanLogic';
 
 /** How many of a species the picker's Add puts in (a pair, a school of six, else one). */
@@ -44,7 +46,7 @@ export function withCandidate(S: TankSetup, sp: Species): TankSetup {
  * line (worst first), the rest go in `more`. A tank that already has a Caution is not turned away from every animal by it: only what the
  * candidate adds counts. `base` is the cheap per-species reading (care gate) used for a species already in the stock and as the care-level gate.
  */
-export function strictReader(S: TankSetup, units: Units, cheap: (sp: Species) => Fit): (sp: Species) => Fit {
+export function strictReader(S: TankSetup, units: Units, cheap: (sp: Species) => Fit, fitGear: boolean = fitGearOn()): (sp: Species) => Fit {
   const have = new Set(S.fish.map(f => f.species));
   const before = new Set(lines(summaryOf(S, units)).map(l => l.key));
   const memo = new Map<string, Fit>();
@@ -53,7 +55,8 @@ export function strictReader(S: TankSetup, units: Units, cheap: (sp: Species) =>
     const c = cheap(sp);
     let fit = c;
     if (!have.has(sp.id) && getSpecies(sp.id)) {
-      const fresh = lines(summaryOf(withCandidate(S, sp), units)).filter(l => !before.has(l.key)).sort((a, b) => (a.level === b.level ? 0 : a.level === 'problem' ? -1 : 1));
+      const cand = withCandidate(S, sp), notChosen = fitGear ? new Set(lifeSupportOf(cand, units === 'in').map(m => m.text)) : undefined;   // QA7 ?fitgear: a filter / heater that is not chosen yet is not a reason to hold the animal back (the Habitat card says it)
+      const fresh = lines(summaryOf(cand, units)).filter(l => !before.has(l.key) && !notChosen?.has(l.text)).sort((a, b) => (a.level === b.level ? 0 : a.level === 'problem' ? -1 : 1));
       // the care-level gate (the owner's own, not in the summary) still counts; everything else is the summary's
       const gate = c.level !== 'ok' && c.more.length === 0 && /^expertise:/.test(c.text) ? c : undefined;
       fit = fresh.length ? { level: fresh[0].level, text: fresh[0].text, more: fresh.slice(1).map(l => l.text) } : gate ?? OK_FIT;
