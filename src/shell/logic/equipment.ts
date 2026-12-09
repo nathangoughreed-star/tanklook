@@ -5,7 +5,7 @@
 import { tempIssues } from './lidTemp';
 import { commitTech, withTech, addReturnInline, removeReturnInline, setReturnOutlet, addHeater, pickHeaterProduct, tuneHeater, addFilter, pickFilterProduct, tuneFilter, setPump, setAirValve, setRowProduct, pickLightProduct, tuneLight, pickPreset, setHeaterWatts, setLightWatts } from '../../scene/techEdit';
 import { editGear, gearOfTank, GENERIC, isLockedItem, isOwned, lockItem, ownItem, ownedFor, setInUse, unlockItem, unownItem, type GearModel } from '../../scene/gearOwn';
-import { airValveOf, deliveredFlow, filterUnits, heatLoss, heaterUnits, presetsFor, roomOf, rowsFor, specialHeaters, techOf, withChoice, rowProduct, GEAR } from '../../scene/tech';
+import { airValveOf, deliveredFlow, filterUnits, heatLoss, heaterUnits, withUnits, presetsFor, roomOf, rowsFor, specialHeaters, techOf, withChoice, rowProduct, GEAR } from '../../scene/tech';
 import {
   FILTER_PRODUCTS, HEATER_PRODUCTS, REEF_ROWS, hoseLabel, inlineFor, inlineKinds, type InlineKind, filterProduct, heaterProduct, lightProduct, lightsFor, listedPrice, productName, pumpProduct, pumpRatedFor, pumpsFor,
   reefOptionProducts, reefProduct, skimmerSuitsGal, type SkimmerProduct, type ChillerProduct, type UvProduct, type SumpProduct, type OverflowProduct,
@@ -318,7 +318,9 @@ export function useItem(S: TankSetup, cat: CatId, item: string): void {
       else if (item === GENERIC) { const first = rowsFor(S).find(r => r.id === cat)?.options.find(o => o.id !== 'none'); if (first && (techOf(S).rows[cat] ?? 'none') === 'none') commitTech(S, s => withChoice(s, cat, first.id)); }
     }
   }
-  editGear(S, g => setInUse(g, cat, orig));
+  const g = setInUse(gearOfTank(S), cat, orig);
+  syncOwnedFlag(S, cat, g);   // before the model is written: an emptied model is re-derived from the scene's flags
+  editGear(S, () => g);
 }
 /** The Tech option a reef / planted product belongs to (the row it fills when "Use" turns the row on). */
 function optionFor(row: string, id: string): string | undefined {
@@ -326,7 +328,29 @@ function optionFor(row: string, id: string): string | undefined {
   return (opts[row] ?? []).find(o => reefOptionProducts(row, o).some(p => p.id === id));
 }
 /** "I have this" / "I don't have this". Owning never changes what is in use, except the first thing owned in a category when nothing was. */
-export const setOwned = (S: TankSetup, cat: CatId, item: string, on: boolean): void => editGear(S, g => on ? (isOwned(g, cat, item) ? g : ownItem(g, cat, item)) : unownItem(g, cat, item));
+export function setOwned(S: TankSetup, cat: CatId, item: string, on: boolean): void {
+  const g0 = gearOfTank(S), g = on ? (isOwned(g0, cat, item) ? g0 : ownItem(g0, cat, item)) : unownItem(g0, cat, item);
+  syncOwnedFlag(S, cat, g);   // before the model is written: an emptied model is re-derived from the scene's flags
+  editGear(S, () => g);
+}
+/** QA13 (R346): the cost engine reads the scene's own flag on the light / first heater / first filter unit (the older "I own one" sheet sets it), while the Equipment screen writes the
+ *  gear model. Keep them one fact: the unit on the design is owned (so $0, a "you have" line) exactly when the item in use for the category is in the owned list. */
+function syncOwnedFlag(S: TankSetup, cat: CatId, g: GearModel): void {
+  if (cat !== 'light' && cat !== 'heater' && cat !== 'filter') return;
+  const use = g[cat]?.use, flip = <T extends { owned?: boolean; paidUsd?: number }>(u: T, own: boolean): T => { const { owned: _o, paidUsd: _p, ...rest } = u; return (own ? { ...rest, owned: true, ...(u.paidUsd !== undefined ? { paidUsd: u.paidUsd } : {}) } : rest) as T; };
+  // owned only when the unit ON THE DESIGN is the item in use (a brand we do not list sits on the design as the generic one)
+  const on = (item: string | undefined) => use !== undefined && isOwned(g, cat, use) && (use === (item ?? GENERIC) || (!!customOf(use) && (item ?? GENERIC) === GENERIC));
+  if (cat === 'light') { if (use !== undefined && hoodProduct(use)) return; const own = on(S.light.product); if (!!S.light.owned !== own) S.light = flip(S.light, own); return; }
+  if (cat === 'heater') {
+    const units = heaterUnits(techOf(S)), own = on(units[0]?.product);
+    if (!units.length || !!units[0].owned === own) return;
+    commitTech(S, s => { const t = techOf(s); return { ...withUnits(t, 'heater', [flip(units[0], own), ...units.slice(1)]), preset: t.preset }; });   // an ownership flag is not a change of preset
+  } else {
+    const units = filterUnits(techOf(S)), own = on(units[0]?.product);
+    if (!units.length || !!units[0].owned === own) return;
+    commitTech(S, s => { const t = techOf(s); return { ...withUnits(t, 'filter', [flip(units[0], own), ...units.slice(1)]), preset: t.preset }; });
+  }
+}
 /** "Use this one for sure": independent of owned and in use (P8). */
 export const setLock = (S: TankSetup, cat: CatId, item: string, on: boolean): void => editGear(S, g => on ? (isLockedItem(g, cat, item) ? g : lockItem(g, cat, item)) : unlockItem(g, cat, item));
 
