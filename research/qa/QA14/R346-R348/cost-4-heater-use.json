@@ -1,0 +1,33 @@
+{
+ "text": "Cost and time\nTO SET UP\n$87\nUPKEEP\n$8/mo\nTIME\n30 min/wk\nRELATIVE DIFFICULTY\n0.9 / 10 · Easy\nDifficulty uses your Experience constraint (off means an average keeper). Edit in Constraints\nBudget and monthly limit live in Constraints. Time is a best guess to the nearest 5 min, never a limit.\nYour own prices\n3 gear sales fit this tank, such as 150W AquaReady Preset Aquarium Heater (OPEN BOX) (57% off): see On sale now in Equipment.\nIncomplete: 2 basics not chosen (light, substrate). The price above leaves them out:\nLight: not chosen yet\nabout $109\nSubstrate: not chosen yet\nabout $14\nLower it?\nCOSTS MOST TO SET UP\nTank (18 gal; on sale at Petco $35, was $70)\n$35\nHeating: One heater\n$14\nSiphon / gravel vacuum\n$7\nThermometer\n$6\nBucket (aquarium only)\n$5\nFish net\n$5\nDechlorinator (first bottle)\n$5\nRead-only for now: each setting is changed in its own section.",
+ "lines": [
+  {
+   "key": "tank",
+   "value": ""
+  },
+  {
+   "key": "startconditioner",
+   "value": ""
+  },
+  {
+   "key": "siphon",
+   "value": ""
+  },
+  {
+   "key": "bucket",
+   "value": ""
+  },
+  {
+   "key": "net",
+   "value": ""
+  },
+  {
+   "key": "thermometer",
+   "value": ""
+  },
+  {
+   "key": "heater",
+   "value": ""
+  }
+ ]
+}
