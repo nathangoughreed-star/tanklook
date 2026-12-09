@@ -6,7 +6,7 @@
 import { TABS, type Tab } from './scope';
 import { discoverTabs } from './discoverScope';
 import { gateReason } from './experienceGate';
-import { confine, propose, type DiscoveryProposal, type Objective, type Focus } from './discover';
+import { confine, plantsOnly, propose, type DiscoveryProposal, type Objective, type Focus } from './discover';
 import { gatherPool } from './candidates';
 import { checkProposal, deltaBetween, previewProposal } from './proposal';
 import { locksOf, lockViolations, rosterMet } from './locks';
@@ -210,7 +210,7 @@ export function ingest(c: Ctx, scene: TankSetup, label: string, source: Pending[
   { const sp = [...scene.fish, ...c.orig.fish].map(f => f.species); if (eatersOf(sp).length) { scene = structuredClone(scene); eaterSafe(scene, sp); } }   // B-12: a plant-eater or uprooter in the finished tank (its own or a kept one) gets only anubias, Java fern and floaters proposed
   if (noLive(c.prefs)) scene = noLivePlants(scene);   // QP1: the hard "No live plants" exclusion: swap every plant that has an artificial form; passesHard below drops what still holds a living plant
   const { orig, brief } = c;
-  const conf0 = confine(orig, scene, c.scope), fg = conf0 ? fitGear(conf0, { noCo2: c.noCo2 }) : undefined, conf = fg?.scene ?? null, fin = conf && reconcileGear(orig, conf, brief);
+  const conf0 = confine(orig, scene, c.scope), fg = conf0 ? fitGear(conf0, { noCo2: c.noCo2, fixedGear: plantsOnly(c.scope) }) : undefined, conf = fg?.scene ?? null, fin = conf && reconcileGear(orig, conf, brief);
   if (!fin) return drop(c, `${label}: leaves a plant without its hardscape or a piece outside the tank`);
   const delta = deltaBetween(orig, fin), chk = checkProposal(orig, { baseRev: c.baseRev, scope: c.scope, delta, summary: '' });
   if (!chk.ok) return drop(c, `${label}: ${chk.outside.length ? `would change ${chk.outside.join(', ')}` : chk.violations.map(v => v.detail).join(' ')}`, [], chk.violations.map(v => v.kind === 'roster' ? `Lower the roster floor: ${v.detail}` : `Unlock "${v.target}": ${v.detail}`));
