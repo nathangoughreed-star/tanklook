@@ -17,6 +17,7 @@ import { sump, skimmerHob, uv, ato, surfaceSkim, chillerFan } from './gear/reef'
 import { airstone, powerhead } from './gear/pump';
 import { bubbleMesh } from './gear/bubbles';
 import { co2 } from './gear/co2';
+import { co2MistOn } from '../scene/co2mistFlag';
 import { clearOnTop, TOP, BESIDE } from './gear/dry';
 export { heaterLength } from './gear/heater';
 export { DROP_COLOURS, type GearPick, type GearSide, type GearSpot, type GearWall } from './gear/common';
@@ -220,7 +221,7 @@ export function buildGear(S: TankSetup, T: Tank, solids: THREE.Box3[], picks = g
 export const solidBoxes = (meshes: THREE.Mesh[]) => meshes.filter(m => !m.userData.plant).map(m => new THREE.Box3().setFromObject(m));
 
 /** The part key: what the gear's look depends on beyond the scene's envKey (the hardscape it keeps clear of, the plants' feed). */
-export const gearKey = (S: TankSetup, hard: string[]) => 'gear' + JSON.stringify(gearPicks(S)) + hard.join('') + (gearPicks(S).length ? (techOf(S).returnOutlet ?? '') + `|air${airValveOf(techOf(S))}|${techOf(S).pumps?.airpump ?? ''}` : ''); // the air valve and pump set the bubbles
+export const gearKey = (S: TankSetup, hard: string[]) => 'gear' + JSON.stringify(gearPicks(S)) + hard.join('') + (gearPicks(S).length ? (techOf(S).returnOutlet ?? '') + `|air${airValveOf(techOf(S))}|${techOf(S).pumps?.airpump ?? ''}` + (co2MistOn() ? '|mist' : '') : ''); // the air valve and pump set the bubbles
 
 /** The review sheet's gear models (review.html): id, label, the picks that show it (with what it hangs on) and the tank. */
 export const GEAR_LOOKS: { id: string; label: string; picks: GearPick[]; salt?: boolean }[] = [
