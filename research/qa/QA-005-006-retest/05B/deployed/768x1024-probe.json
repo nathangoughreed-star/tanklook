@@ -1,0 +1,16 @@
+{
+ "cardClass": "dfail",
+ "cardText": "No design fits\n\nYou kept: the tank (5 gal).\n\nToo many animals for the room (134% of it).\n6 Celestial pearl danios: wants a tank at least 17.7\" long (Seriously Fish), this one is 15.7\" long\nBetta, Nerite snail (zebra) need a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm; Nerite snail (zebra) nerite snails climb out of the water and dry out on the floor\n\nSmallest changes that could help. Each button changes one thing, then Discover looks again; nothing changes until you press one.\n\nLet Discover change the tank (it is kept now)\na tank of about 9 gal, or fewer animals (change it yourself)\nRelax: 8 Neon tetras: estimated from a gallon figure (Fishkeeping World: 10 gal, the smallest such tank is a 10 gal): wants about 19.8\" long, this one is 15.7\" long (an estimate, not a published hard minimum: a caution) (change it yourself)\nRelax: 1 Dwarf gourami: estimated from a gallon figure (Aquarium Co-Op: 10 gal, the smallest such tank is a 10 gal): wants about 19.8\" long, this one is 15.7\" long (an estimate, not a published hard minimum: a caution) (change it yourself)\nRelax: No animals suit this setup, and a complete setup needs animals. (change it yourself)\nRelax: Betta needs a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm (change it yourself)\na tank of about 7 gal, or fewer animals (change it yourself)\nRelax: 8 Ember tetras: wants a tank at",
+ "btns": [
+  {
+   "text": "Let Discover change the tank (it is kept now)",
+   "w": 332,
+   "h": 44,
+   "fg": "rgb(232, 235, 241)",
+   "bg": "rgb(36, 42, 53)",
+   "font": "12px"
+  }
+ ],
+ "hasFailCard": true,
+ "vwOverflow": false
+}

@@ -1,0 +1,20 @@
+{
+ "batch": "DQA-03",
+ "test": "03B",
+ "executor": "Claude (lane QA3)",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "served": {
+  "domTitle": "Build 5287, 2026-12-09 (9cd0ffb2)",
+  "version": {
+   "n": "5287",
+   "sha": "9cd0ffb2",
+   "date": "2026-12-09"
+  },
+  "url": "https://tanklook.com/"
+ },
+ "deployment": "deployed",
+ "browser": "Edg/158.0.4370.61",
+ "viewport": "1400x1000",
+ "flags": "none (fault injected via CDP script, labelled)",
+ "time": "2026-12-09T15:13:49.013Z"
+}

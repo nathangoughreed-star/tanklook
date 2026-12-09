@@ -1,0 +1,70 @@
+{
+ "id": "04D",
+ "batch": "DQA-04",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "results": [
+  {
+   "step": "oscar is held back in the 20-long with its reasons and a fit action",
+   "verdict": "PASS",
+   "note": "Oscar / Adult 11.8″ / Intermediate / 1 Oscar: wants a tank at least 23.6\" front to back (Seriously Fish), this one is 11.6\" front to back (+2 more) / Tanks that fit (169+ gal)"
+  },
+  {
+   "step": "fit action label",
+   "verdict": "INFO",
+   "note": "Tanks that fit (169+ gal)"
+  },
+  {
+   "step": "destination after the fit action (text, verbatim, first 800)",
+   "verdict": "INFO",
+   "note": "◂ / Choose a tank / Start from a bundle or kit / arrow keys flip, the tank redraws / 1 of 5 setup steps done / Custom tanks / 0 / none yet / New custom tank / Commercial tanks / 812 / fixed size and build · in use: Marineland Standard Rectangular 20 long / Open a group to browse; the tank you flip to redraws in the room."
+  },
+  {
+   "step": "destination as landed: is a fit filter visible without another click?",
+   "verdict": "INFO",
+   "note": "no fit / filter wording on the landed screen; groups collapsed"
+  },
+  {
+   "step": "after opening Commercial tanks (text, first 700)",
+   "verdict": "INFO",
+   "note": "Commercial tanks / 812 / fixed size and build / Common tanks 0 / All tanks 63 / No classic standard size matches these filters, so every size, maker and kit is shown. / Under 20 gal / 20-40 / 40-75 / 75+ / Fits my space / On sale / Filters (1) / Sort / Size, then maker / Price, low to high / Price, high to low / Gallons, small to large / Gallons, large to small / Length, short to long / Length, long to short / Name, A to Z / Clear / 63 tanks shown / 180 gal (any maker) / 72 × 24 × 24 in · rimmed · ~$936 / finished $1,800 - $5,900 / Custom Aquariums 180 Gallon Glass Saltwater Aquarium / 72 × 24 × 24 in · rimmed · $2,183 / Price history / finished $1,800 - $5,900 / Custom Aquariums 180 Gallon "
+  },
+  {
+   "step": "destination: visible tank rows mentioning gal (first 12)",
+   "verdict": "INFO",
+   "note": "[\"Under 20 gal\",\"180 gal (any maker) / 72 × 24 × 24 in · rimmed · ~$936 / finished $1,800 - $5,900\",\"Glasscages 72 in Rimless Low-Iron 180 gal w/ black stand / 72 × 24 × 24 in · rimless / fin\",\"Marineland Standard Rectangular 180 Gal / 72 × 24 × 24 in · rimmed / finished $1,800 - $5,\",\"210 gal (any maker) / 84 × 24 × 24 in · rimmed · ~$1,092 / finished $2,050 - $6,800\",\"Aqueon Standard Rectangular Black Trim 210 Gal / 72.5 × 24.5 × 29.3 in · rimmed / finished\",\"Custom Aquariums 240 gal 30H x 72L x 24D / 72 × 24 × 30 in · rimmed · $3,978 / Price histo\",\"Aqueon Standard Rectangular 210 Gal / 72.5 × 24.5 × 29.3 in · rimmed / finished $2,000 - $\",\"Glasscages 72 in Rimless (180 gal) / 72 × 24 × 24 in · rimless / finished $2,000 - $6,350\",\"Marineland Standard Rectangular 220 gal Extra-High / 72 × 24 × 30 in · rimmed / finished $\",\"240 gal (any maker) / 96 × 24 × 24 in · rimmed · ~$1,248 / finished $2,300 - $7,900\",\"300 gal (any maker) / 96 × 24 × 30 in · rimmed · ~$1,560 / finished $2,600 - $8,100\"]"
+  },
+  {
+   "step": "destination: Common / All tanks controls",
+   "verdict": "INFO",
+   "note": "[\"Custom tanks / 0 / none yet\",\"Commercial tanks / 812 / fixed size and build\",\"Common tanks 0\",\"All tanks 63 [on]\"]"
+  },
+  {
+   "step": "the fit action lands on eligible tank results directly (not an empty Common list)",
+   "verdict": "PASS",
+   "note": "rows 12; \"No commercial tank matches\" shown: false; \"Common 0\" wording: true"
+  },
+  {
+   "step": "listed tank rows are all at or above the 169 gal fit size (rows whose name states gallons)",
+   "verdict": "PASS",
+   "note": "18 named rows; below 169: []; first rows [\"180 gal (any maker)\",\"Custom Aquariums 180 Gallon Glass Saltwater Aquarium\",\"Custom Aquariums 180 Gallon Tall\",\"Glasscages 72 in Rimless Low-Iron 180 gal w/ black stand\"]"
+  },
+  {
+   "step": "picked tank row",
+   "verdict": "INFO",
+   "note": "180 gal (any maker)"
+  },
+  {
+   "step": "after choosing the listed tank the oscar is no longer held back",
+   "verdict": "PASS",
+   "note": "held now: false"
+  },
+  {
+   "step": "console",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 43
+}

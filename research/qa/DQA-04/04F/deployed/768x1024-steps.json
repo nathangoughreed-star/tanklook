@@ -1,0 +1,156 @@
+[
+ {
+  "name": "start sheet",
+  "ok": true,
+  "err": "",
+  "ms": 1970,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 109,
+  "scrollableExtraPx": 6757,
+  "clicks": 1
+ },
+ {
+  "name": "pick betta, plan",
+  "ok": true,
+  "err": "",
+  "ms": 7685,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 0,
+  "clicks": 4
+ },
+ {
+  "name": "planned card: Choose a filter",
+  "ok": true,
+  "err": "",
+  "ms": 8579,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 4108,
+  "clicks": 5
+ },
+ {
+  "name": "equipment: use first filter",
+  "ok": true,
+  "err": "",
+  "ms": 1768,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 4105,
+  "clicks": 6
+ },
+ {
+  "name": "equipment: Done",
+  "ok": true,
+  "err": "",
+  "ms": 1350,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 0,
+  "clicks": 7
+ },
+ {
+  "name": "Tank > Lid and top > lid fix link",
+  "ok": true,
+  "err": "",
+  "ms": 5751,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 0,
+  "clicks": 10
+ },
+ {
+  "name": "Tank: Done",
+  "ok": true,
+  "err": "",
+  "ms": 1284,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 0,
+  "clicks": 11
+ },
+ {
+  "name": "Equipment > heater > Use",
+  "ok": true,
+  "err": "",
+  "ms": 6644,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 0,
+  "clicks": 16
+ },
+ {
+  "name": "costs: open the cost drawer",
+  "ok": true,
+  "err": "",
+  "ms": 1964,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 0,
+  "clicks": 17
+ },
+ {
+  "name": "costs: close",
+  "ok": true,
+  "err": "",
+  "ms": 965,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 0,
+  "clicks": 18
+ },
+ {
+  "name": "Save in this browser",
+  "ok": true,
+  "err": "",
+  "ms": 1966,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 0,
+  "clicks": 19
+ },
+ {
+  "name": "File > Open > Saved tanks > open the saved entry",
+  "ok": true,
+  "err": "",
+  "ms": 7343,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 0,
+  "scrollableExtraPx": 0,
+  "clicks": 23
+ },
+ {
+  "name": "Print: open",
+  "ok": true,
+  "err": "",
+  "ms": 3182,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 9,
+  "scrollableExtraPx": 0,
+  "clicks": 24
+ },
+ {
+  "name": "Print: shopping list controls reachable",
+  "ok": true,
+  "err": "",
+  "ms": 92,
+  "overflowX": false,
+  "clipped": [],
+  "smallTargets": 9,
+  "scrollableExtraPx": 0,
+  "clicks": 24
+ }
+]
