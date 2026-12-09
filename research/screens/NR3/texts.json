@@ -1,0 +1,30 @@
+{
+ "build": {
+  "domTitle": "Build 5307, 2026-12-09 (b7a96b7e)",
+  "version": {
+   "n": "5307",
+   "sha": "b7a96b7e",
+   "date": "2026-12-09"
+  },
+  "url": "https://tanklook.com/?nitrogen=1"
+ },
+ "schools": 2,
+ "t1": [
+  "With an assumed source-water nitrate of 0 ppm (none entered), the modeled...",
+  "With an assumed source-water nitrate of 0 ppm (none entered), the modeled weekly schedule (at most 2 water changes of 50 percent) cannot keep this stock near the 40 ppm nitrate target (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures,"
+ ],
+ "t2": [
+  "With the source-water nitrate you entered (5 ppm as NO3), the modeled weekly...",
+  "With the source-water nitrate you entered (5 ppm as NO3), the modeled weekly schedule (at most 2 water changes of 50 percent) cannot keep this stock near the 40 ppm nitrate target (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and"
+ ],
+ "t3": [
+  "The source-water nitrate you entered (60 ppm as NO3) is at or above the 40 ppm...",
+  "The source-water nitrate you entered (60 ppm as NO3) is at or above the 40 ppm target, so no water change can hold nitrate near it for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) f"
+ ],
+ "off": [
+  "Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate...",
+  "Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+ ],
+ "offHead": "TankLook\n\u00b7\nNew tank\nHabitat\nProblem\n$265\n\u00b7 $35/mo \u00b7 35 min/wk\n70 \u00b0F\nfits\nNotes\n3\nView \u25be\nSave\nTank\nHardscape\nPlants\nAnimals\nEquipment\nPreferences\nConstraints\nDiscover\nPrint\nSettings\nTank\nModel, water, ",
+ "note": "Flag-on shots from https://tanklook.com/?nitrogen=1 (live build 5307). t1..t3 and off hold the full nitrate sentences found in the page (the screenshots show the clamped first lines). Tap nitrate has no control in the live single-tank UI (.ftTap absent): set by Download, edit water.tapNitrate, File > Open. Stock: 20 long, goldfish added via Add anyway (deliberately overstocked to reach the failure). Flag-off shot: same tank, no ?nitrogen, tap blank."
+}
