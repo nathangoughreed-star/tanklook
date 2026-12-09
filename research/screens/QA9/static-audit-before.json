@@ -1,0 +1,23 @@
+{
+ "refs": {
+  "plants": 59,
+  "gear": 268,
+  "stands": 43,
+  "tanks": 156,
+  "tank-ui": 24,
+  "scape": 30
+ },
+ "missing": {
+  "plants": [
+   "marimo"
+  ],
+  "gear": [],
+  "tanks": [
+   "rect-r-212x212",
+   "column-r-47x47"
+  ],
+  "stands": [],
+  "scape": [],
+  "tank-ui": []
+ }
+}

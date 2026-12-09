@@ -7,6 +7,7 @@ import { OPEN_EVENT } from './open';
 import { KITS_EVENT } from './kits';
 import { hasWork } from '../ui/newTank';
 import { takeOpen } from './logic/sections';
+import { hasStill } from './logic/gallery';
 import type { Store } from '../scene/store';
 import type { TankSetup } from '../scene/types';
 import { STAND_FINISHES } from '../render/build';
@@ -193,7 +194,7 @@ function PicTiles<T extends string>({ label, tiles, on, onPick }: { label: strin
   return (
     <div class="vtgrid" role="group" aria-label={label} data-testid={`tiles-${label.toLowerCase().replace(/\W+/g, '-')}`}>
       {tiles.map(t => <button type="button" class={`vttile${on === t.id ? ' on' : ''}`} aria-pressed={on === t.id} data-tile={t.id} title={t.sub ? `${t.label}: ${t.sub}` : t.label} onClick={() => onPick(t.id)}>
-        <span class="vtpic">{bad[t.img] ? null : <img src={tileSrc(import.meta.env.BASE_URL, t.img)} alt="" loading="lazy" decoding="async" draggable={false} onError={() => setBad(b => ({ ...b, [t.img]: true }))} />}</span>
+        <span class="vtpic">{bad[t.img] || !hasStill('tank-ui', t.img) ? null : <img src={tileSrc(import.meta.env.BASE_URL, t.img)} alt="" loading="lazy" decoding="async" draggable={false} onError={() => setBad(b => ({ ...b, [t.img]: true }))} />}</span>
         <span class="vtlbl">{t.label}</span>{t.sub ? <small>{t.sub}</small> : null}
       </button>)}
     </div>
@@ -254,7 +255,7 @@ function HoodPicker({ store, S }: { store: Store; S: TankSetup }) {
       <div class="pgrid">
         {v.tiles.map(t => (
           <button type="button" class={`ptile stile${t.on ? ' on' : ''}`} aria-pressed={t.on} data-hood={t.id} onClick={() => store.edit(s => chooseHood(s, t.id))}>
-            <div class="tart">{bad[t.id] ? null : <img class="stillart" src={`${import.meta.env.BASE_URL}gallery/gear/${t.art}.webp`} alt={`${t.brand} ${t.name}`} loading="lazy" onError={() => setBad(b => ({ ...b, [t.id]: true }))} />}</div>
+            <div class="tart">{bad[t.id] || !hasStill('gear', t.art) ? null : <img class="stillart" src={`${import.meta.env.BASE_URL}gallery/gear/${t.art}.webp`} alt={`${t.brand} ${t.name}`} loading="lazy" onError={() => setBad(b => ({ ...b, [t.id]: true }))} />}</div>
             <div class="tname">{t.brand}</div>
             <div class="tmeta"><span>{t.price}</span></div><div class="tmeta"><span>{t.name.startsWith(t.brand + ' ') ? t.name.slice(t.brand.length + 1) : t.name}</span></div>
             <small class="why">{t.store} · {t.fits}</small>
@@ -477,7 +478,7 @@ export function TankPicker({ store, preview, onClose, onChosen, onMaker, libN }:
 /** TP1: the row's picture, a baked still of our own 3D model of that tank (public/gallery/tanks, shared by tanks that look alike); the generic icon when there is none. */
 function TankTile({ r }: { r: PickRow }) {
   const [bad, setBad] = useState(false);
-  if (!r.tile || bad) return <span class="thumb tthumb"><Icon name="tank" /></span>;
+  if (!r.tile || bad || !hasStill('tanks', r.tile)) return <span class="thumb tthumb"><Icon name="tank" /></span>;
   return <span class="thumb tthumb tpic"><img src={`${import.meta.env.BASE_URL}gallery/tanks/${r.tile}.webp`} alt="" loading="lazy" onError={() => setBad(true)} /></span>;
 }
 
@@ -517,8 +518,8 @@ function StandPicker({ S, store }: { S: TankSetup; store: Store }) {
 }
 /** A small drawing of the stand in its finish: a cabinet (box, doors) or an open frame (legs, a shelf). */
 function StandArt({ p }: { p: StandProduct }) {
-  const [bad, setBad] = useState(false); // R96: the baked still of the product's model (public/gallery/stands), the drawing below when it is missing
-  if (!bad) return <img class="stillart" src={`${import.meta.env.BASE_URL}gallery/stands/${p.id}.webp`} alt={`${p.brand} ${p.line}`} onError={() => setBad(true)} />;
+  const [bad, setBad] = useState(false); // R96: the baked still of the product's model (public/gallery/stands), the drawing below when it is missing (QA9: and without a request when the file is not listed)
+  if (!bad && hasStill('stands', p.id)) return <img class="stillart" src={`${import.meta.env.BASE_URL}gallery/stands/${p.id}.webp`} alt={`${p.brand} ${p.line}`} onError={() => setBad(true)} />;
   const c = '#' + STAND_FINISHES[p.finish].color.toString(16).padStart(6, '0');
   return p.kind === 'cabinet'
     ? <svg viewBox="0 0 80 50" aria-hidden="true"><rect x="4" y="6" width="72" height="5" fill={c} /><rect x="6" y="11" width="68" height="34" fill={c} opacity=".92" /><path d="M40 12v32M34 28h3M43 28h3" stroke="#0007" stroke-width="1.2" /></svg>

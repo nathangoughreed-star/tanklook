@@ -11,6 +11,7 @@ import {
 } from './logic/equipment';
 import { LightingGroup, LightLayoutGroup } from './lighting';
 import { artOf } from './logic/gearArt';
+import { hasStill } from './logic/gallery';
 import { gearSel, onGearSel } from '../render/gearSel';
 import { setLiveValve } from '../render/gear/bubbles';
 import { orientOf, withOrient, hangOn, type Orient } from '../interact/gearDrag';
@@ -30,15 +31,17 @@ const gotoSection = (section: SectionId, group?: string) => openSection(section,
 /** The product's picture: the baked still (public/gallery/gear/<stem>.webp), else drawn live from its 3D model, else the plain icon (R61). */
 const liveArt = new Map<string, string>();
 function GearArt({ cat, item }: { cat: string; item: string }) {
-  const art = artOf(cat, item), baked = art ? `${import.meta.env.BASE_URL}gallery/gear/${art.stem}.webp` : '';
+  // QA9: only a product with a baked file is requested (src/shell/logic/gallery.ts); the rest are drawn live straight away, no 404 first
+  const art = artOf(cat, item), has = !!art && hasStill('gear', art.stem), baked = has ? `${import.meta.env.BASE_URL}gallery/gear/${art!.stem}.webp` : '';
   const [src, setSrc] = useState(baked), [dead, setDead] = useState(false);
-  useEffect(() => { setSrc(baked); setDead(false); }, [baked]);
-  if (!art || dead) return <Icon name="gear" />;
   const fallback = () => {
+    if (!art) return;
     if (liveArt.has(art.stem)) { const u = liveArt.get(art.stem)!; if (u && u !== src) setSrc(u); else if (!u) setDead(true); return; }
     void import('../render/gearStill').then(m => { let u = ''; try { u = m.gearStill(art.spec) ?? ''; } catch { /* no WebGL */ } liveArt.set(art.stem, u); if (u) setSrc(u); else setDead(true); });
   };
-  return <img class="gearart" src={src} alt="" loading="lazy" draggable={false} onError={fallback} />;
+  useEffect(() => { setSrc(baked); setDead(false); if (art && !has) fallback(); }, [baked, art?.stem]);
+  if (!art || dead) return <Icon name="gear" />;
+  return <img class="gearart" src={src || undefined} alt="" loading="lazy" draggable={false} onError={fallback} />;
 }
 
 function Row({ r, store, cat }: { r: GearRow; store: Store; cat: CatId }) {
