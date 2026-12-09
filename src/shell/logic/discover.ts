@@ -50,6 +50,18 @@ export function scopedStore(store: Store, tabs: readonly Tab[] | undefined): Sto
 }
 
 // ---------------------------------------------------------------------------------------------------------------- "From an animal I want"
+import { fitGearOn } from '../../scene/fitgearFlag';
+import { defaultLid } from '../../data/lidNeed';
+import { lifeFixPlans } from './lifeFix';
+import { commitTech } from '../../scene/techEdit';
+import { filterState, inferTech, techOf, withUnits } from '../../scene/tech';
+/** QA7 ?fitgear (O4): the door's tank starts with the lid its animals need and the one sensible filter and heater (the same defaults "Fix it" offers), so the first reading is the animals' own, not "lid open, filter not chosen". */
+function startGear(T: TankSetup, units: Units) {
+  if (T.water.on && T.lid === 'open') T.lid = defaultLid(T);
+  const id = inferTech(T).rows.filter;   // an explicit unit: the generic filter equals the inferred row, which a bare row choice would drop again (the tank stays 'unset' while it is stock-first)
+  if (filterState(T) === 'unset' && id && id !== 'none') commitTech(T, s => withUnits(techOf(s), 'filter', [{ kind: id }]));
+  lifeFixPlans(T, units).heater?.apply(T);
+}
 import { addPick, removePick, bumpPick } from './discoverLite';
 export { addPick, removePick, bumpPick };
 export interface DoorPlan { plan: Plan; tankName?: string; gallons?: number; problem?: string; ok: boolean }
@@ -72,5 +84,6 @@ export function animalScene(picks: Pk[], units: Units, camera?: TankSetup['camer
   const r = rng(1 + live.length * 7919);
   shuffleFish(T, r, undefined, 100); placeNew(T, r, added); stageFish(T, live);
   const g = withNeedGear(T); if (g !== T) T.light = g.light;
+  if (fitGearOn()) startGear(T, units);
   return s;
 }

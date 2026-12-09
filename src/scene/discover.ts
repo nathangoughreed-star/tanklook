@@ -65,6 +65,10 @@ const tabOfItem = (it: Item): Tab => (layerOf(it) === 'plant' ? 'plants' : 'hard
 const FROZEN: (keyof TankSetup)[] = ['brief', 'locks', 'constraints', 'camera', 'render'];
 /** The keys that name WHICH tank the design stands in (not its dimensions, which are TANK_PROPS): they follow the tank tab. */
 const TANK_IDENTITY: (keyof TankSetup)[] = ['product', 'integrated', 'customTank'];
+/** QA7 (R343): the supporting system a plants-only run may NOT change: the light, the filtration / heating rows, the CO2 / fertiliser feed and the lid. */
+const GEAR_KEYS: (keyof TankSetup)[] = ['light', 'tech', 'grow', 'lid'];
+/** A run that opens the Plants menu and nothing else: it changes plants only (Keep / scope contract). Whole-tank and multi-menu runs keep today's behaviour (their gear changes are listed in `gear`). */
+export const plantsOnly = (scope: readonly Tab[]): boolean => scope.length > 0 && scope.every(t => t === 'plants');
 const SUPPORT_NAMES: Record<string, string> = { light: 'light', tech: 'filtration / heating / CO2 / ferts', product: 'tank product', integrated: 'integrated kit', lid: 'lid', stand: 'stand', feeding: 'feeding', layout: '' };
 
 // ---------------------------------------------------------------------------------------------------------------- regions
@@ -88,6 +92,7 @@ function restoreProps(into: object, from: object, table: Record<string, readonly
 export function confine(orig: TankSetup, w: TankSetup, scope: readonly Tab[]): TankSetup | null {
   const on = (t: Tab) => scope.includes(t), r = structuredClone(w), L = locksOf(orig);
   for (const k of FROZEN) { const v = orig[k]; if (v === undefined) delete r[k]; else (r as unknown as Record<string, unknown>)[k] = structuredClone(v); }
+  if (plantsOnly(scope)) for (const k of GEAR_KEYS) { const v = orig[k]; if (v === undefined) delete r[k]; else (r as unknown as Record<string, unknown>)[k] = structuredClone(v); }   // QA7: a plants-only accept leaves equipment, light and feed as they were
   r.stand = { ...r.stand, finish: orig.stand.finish };   // AB7: the stand's colour is cosmetic and never a Discovery axis: candidates keep the project's (black by default)
   // which tank this is (the catalogue product, its kit, a saved custom tank) travels with the tank tab: a candidate generated without it must not drop the project's (DQA-02B: "Custom tank" beside a real catalogue size)
   if (!on('tank')) for (const k of TANK_IDENTITY) { const v = orig[k]; if (v === undefined) delete r[k]; else (r as unknown as Record<string, unknown>)[k] = structuredClone(v); }

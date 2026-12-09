@@ -24,7 +24,7 @@ import { loadLibrary, type CustomTank } from '../scene/customTanks';
 import { pinPreset } from '../demand/pinned';
 import { soleProduct } from '../data/tanks';
 import {
-  modelCard, sitsOnSummary, lidSummary, bgSummary, bdShown, bdDepthShown, BD_KINDS, BD_TITLE, BD_DEPTH_MM, len, LIDS, lidHeld, customRows, customLine, commercialRows, commercialLine,
+  modelCard, sitsOnSummary, lidSummary, bgSummary, bdShown, bdDepthShown, BD_KINDS, BD_TITLE, BD_DEPTH_MM, len, LIDS, lidHeld, customRows, customLine, commercialRows, commercialLine, pickerShowsAll,
   previewRow, chooseCommercial, chooseCustom, saleOf, filledLb, SIZE_CHIPS, loadGroups, saveGroups, GROUP_DEFAULT, type PickRow, type SizeChip, type TankGroup, type Units, kindView, setKind,
   bgArcShown, arcText, setBgArc, PIC_SIDES, PIC_FITS, PIC_MAX, addPicture, removePicture, togglePicSide, setPicFit, setPicScale,
   hoodView, chooseHood, lidProductView, chooseLidProduct, tablePos, setTableX, setTableZ, placeTank, setStandFinish, finishCss, tableOn,
@@ -382,7 +382,7 @@ export function TankPicker({ store, preview, onClose, onChosen, onMaker, libN }:
   const [q, setQ] = useState('');
   const [chips, setChips] = useState<Set<SizeChip>>(new Set());
   const [fits, setFits] = useState(false), [sale, setSale] = useState(false);
-  const [allSizes, setAllSizes] = useState(false); // popular sizes first (Nathan 2026-11-25); a search reaches every tank
+  const [allSizes, setAllSizes] = useState<boolean | null>(null); // null = automatic (QA6: All tanks when Common has none under the filters); popular sizes first (Nathan 2026-11-25); a search reaches every tank
   const [tf, setTf] = useState<TankFilter>(() => loadFilter()); // TP1: remembered per browser
   const setFilter = (n: TankFilter) => { setTf(n); saveFilter(n); };
   const clearAll = () => { setFilter({ ...freshFilter(), sort: tf.sort }); setChips(new Set()); setFits(false); setSale(false); };
@@ -391,9 +391,9 @@ export function TankPicker({ store, preview, onClose, onChosen, onMaker, libN }:
   const searching = !!q.trim();
   const custom = customRows(S, lib, u, q);
   // Two tiers, Common tanks then All tanks (Nathan 2026-11-27); a search always reaches every tank. Both counts follow the filters.
-  const tierAll = allSizes || !!q.trim();
   const commAll = useMemo(() => commercialRows(S, u, { q, chips, fits, sale, f: tf }), [S, u, q, chips, fits, sale, tf]);
   const commCommon = useMemo(() => commercialRows(S, u, { q, chips, fits, sale, f: tf, popular: true }), [S, u, q, chips, fits, sale, tf]);
+  const tierAll = pickerShowsAll(allSizes, searching, commCommon.rows.length, commAll.rows.length);
   const comm = tierAll ? commAll : commCommon;
   const showCustom = g.custom || searching, showComm = g.commercial || searching;
   const visible: PickRow[] = [...(showCustom ? custom : []), ...(showComm ? comm.rows : [])];
@@ -454,7 +454,7 @@ export function TankPicker({ store, preview, onClose, onChosen, onMaker, libN }:
               <button type="button" class={!tierAll ? 'on' : ''} aria-pressed={!tierAll} data-testid="tier-common" disabled={searching} title={searching ? 'A search looks through every tank' : 'The classic standard sizes, any maker'} onClick={() => setAllSizes(false)}>Common tanks <span class="n">{commCommon.rows.length}</span></button>
               <button type="button" class={tierAll ? 'on' : ''} aria-pressed={tierAll} data-testid="all-sizes" title="Every size, maker and kit in the catalog" onClick={() => setAllSizes(true)}>All tanks <span class="n">{commAll.rows.length}</span></button>
             </div>
-            <div class="hint tierhint">{tierAll ? (searching ? 'Searching every size, maker and kit.' : 'Every size, maker and kit in the catalog.') : 'The classic standard sizes, any maker. Switch to All tanks for every product.'}</div>
+            <div class="hint tierhint">{tierAll ? (searching ? 'Searching every size, maker and kit.' : allSizes === null ? 'No classic standard size matches these filters, so every size, maker and kit is shown.' : 'Every size, maker and kit in the catalog.') : 'The classic standard sizes, any maker. Switch to All tanks for every product.'}</div>
             <div class="chips">
               {SIZE_CHIPS.map(([c, t]) => <button type="button" class={`chip${chips.has(c) ? ' on' : ''}`} aria-pressed={chips.has(c)} onClick={() => { const n = new Set(chips); if (n.has(c)) n.delete(c); else n.add(c); setChips(n); }}>{t}</button>)}
               <button type="button" class={`chip${fits ? ' on' : ''}`} aria-pressed={fits} disabled={comm.noSpace} title={comm.noSpace ? 'Set your space in Constraints first (comes in shell step 5)' : 'Only tanks that fit the space you set'} onClick={() => setFits(!fits)}>Fits my space</button>

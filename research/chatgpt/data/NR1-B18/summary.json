@@ -1,0 +1,44 @@
+{
+ "fixtures": 44,
+ "rowsChanged": 30,
+ "pillChanged": [
+  "pleco-neon"
+ ],
+ "changedIds": [
+  "ex-iwagumi",
+  "ex-reef",
+  "ex-clownnano",
+  "st-ember-nano",
+  "st-danio",
+  "st-clown-nano",
+  "axolotl-5g",
+  "axolotl-alone",
+  "arowana-neon",
+  "neon-arowana",
+  "arowana-cherryshrimp",
+  "pleco-neon",
+  "yellowtang-chromis",
+  "yellowtang-alone",
+  "comets-2",
+  "goldfish-rooted",
+  "silverdollar-plants",
+  "jackdempsey-plants",
+  "oscar-20l",
+  "oscar-alone",
+  "carpet-amazonia",
+  "carpet-pea",
+  "all-mbuna",
+  "discus-86",
+  "hornwort-82",
+  "krib-convict-30b",
+  "angel-neon",
+  "gbr-plants",
+  "mystery-molly-plants",
+  "hornwort-84"
+ ],
+ "starters": 360,
+ "load100Crossings": {
+  "matrix": 0,
+  "starters": 4
+ }
+}

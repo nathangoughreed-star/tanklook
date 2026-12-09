@@ -1,0 +1,2228 @@
+{
+ "ex-planted": {
+  "tank": "example:planted",
+  "gen": {
+   "smallestTank": "g30b (32 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "5 of 7 of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 35.5 × 17.5 in, 42.5 gal of water",
+   "bars": [
+    "water near 75%",
+    "floor ok 44%",
+    "min ok Meets recommended",
+    "filter ok 9%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [
+     "Predation not researched for Neon tetra (against Harlequin rasbora, Honey gourami, Bronze corydoras, Otocinclus, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Harlequin rasbora (against Neon tetra, Honey gourami, Bronze corydoras, Otocinclus, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Honey gourami (against Neon tetra, Harlequin rasbora, Bronze corydoras, Otocinclus, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Bronze corydoras (against Neon tetra, Harlequin rasbora, Honey gourami, Otocinclus, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Otocinclus (against Neon tetra, Harlequin rasbora, Honey gourami, Bronze corydoras, Amano shrimp, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Amano shrimp (against Neon tetra, Harlequin rasbora, Honey gourami, Bronze corydoras, Otocinclus, Malaysian trumpet snail): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Malaysian trumpet snail (against Neon tetra, Harlequin rasbora, Honey gourami, Bronze corydoras, Otocinclus, Amano shrimp): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 9%"
+  },
+  "pairs": {
+   "neon > harlequin": "prey: none; add harlequin to neon: nothing",
+   "neon > honeygourami": "prey: none; add honeygourami to neon: nothing",
+   "neon > bronzecory": "prey: none; add bronzecory to neon: nothing",
+   "neon > oto": "prey: none; add oto to neon: nothing",
+   "neon > amano": "prey: none; add amano to neon: nothing",
+   "neon > trumpet": "prey: none; add trumpet to neon: nothing",
+   "harlequin > neon": "prey: none; add neon to harlequin: nothing",
+   "harlequin > honeygourami": "prey: none; add honeygourami to harlequin: nothing",
+   "harlequin > bronzecory": "prey: none; add bronzecory to harlequin: nothing",
+   "harlequin > oto": "prey: none; add oto to harlequin: nothing",
+   "harlequin > amano": "prey: none; add amano to harlequin: nothing",
+   "harlequin > trumpet": "prey: none; add trumpet to harlequin: nothing",
+   "honeygourami > neon": "prey: none; add neon to honeygourami: nothing",
+   "honeygourami > harlequin": "prey: none; add harlequin to honeygourami: nothing",
+   "honeygourami > bronzecory": "prey: none; add bronzecory to honeygourami: nothing",
+   "honeygourami > oto": "prey: none; add oto to honeygourami: nothing",
+   "honeygourami > amano": "prey: none; add amano to honeygourami: nothing",
+   "honeygourami > trumpet": "prey: none; add trumpet to honeygourami: nothing",
+   "bronzecory > neon": "prey: none; add neon to bronzecory: nothing",
+   "bronzecory > harlequin": "prey: none; add harlequin to bronzecory: nothing",
+   "bronzecory > honeygourami": "prey: none; add honeygourami to bronzecory: nothing",
+   "bronzecory > oto": "prey: none; add oto to bronzecory: nothing",
+   "bronzecory > amano": "prey: none; add amano to bronzecory: nothing",
+   "bronzecory > trumpet": "prey: none; add trumpet to bronzecory: nothing",
+   "oto > neon": "prey: none; add neon to oto: nothing",
+   "oto > harlequin": "prey: none; add harlequin to oto: nothing",
+   "oto > honeygourami": "prey: none; add honeygourami to oto: nothing",
+   "oto > bronzecory": "prey: none; add bronzecory to oto: nothing",
+   "oto > amano": "prey: none; add amano to oto: nothing",
+   "oto > trumpet": "prey: none; add trumpet to oto: nothing",
+   "amano > neon": "prey: none; add neon to amano: nothing",
+   "amano > harlequin": "prey: none; add harlequin to amano: nothing",
+   "amano > honeygourami": "prey: none; add honeygourami to amano: nothing",
+   "amano > bronzecory": "prey: none; add bronzecory to amano: nothing",
+   "amano > oto": "prey: none; add oto to amano: nothing",
+   "amano > trumpet": "prey: none; add trumpet to amano: nothing",
+   "trumpet > neon": "prey: none; add neon to trumpet: nothing",
+   "trumpet > harlequin": "prey: none; add harlequin to trumpet: nothing",
+   "trumpet > honeygourami": "prey: none; add honeygourami to trumpet: nothing",
+   "trumpet > bronzecory": "prey: none; add bronzecory to trumpet: nothing",
+   "trumpet > oto": "prey: none; add oto to trumpet: nothing",
+   "trumpet > amano": "prey: none; add amano to trumpet: nothing"
+  },
+  "plants": {
+   "substrateRead": "onyx -> gravel",
+   "fit": {
+    "anubias": "thrives",
+    "carpet": "struggles (needs liquid ferts; needs sand, fine gravel or soil to root in)",
+    "fern": "thrives",
+    "stem": "plainer (stays sparse and leggy without CO2)",
+    "stemred": "struggles (needs injected CO2; needs liquid ferts)"
+   },
+   "notes": []
+  }
+ },
+ "ex-iwagumi": {
+  "tank": "example:iwagumi",
+  "gen": {
+   "smallestTank": "g20h (21 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 24 × 14 in, 20.4 gal of water",
+   "bars": [
+    "water near 85%",
+    "floor ok 13%",
+    "min ok Meets recommended",
+    "filter ok 2%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [
+     "Predation not researched for Ember tetra (against Cherry shrimp, Otocinclus): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Cherry shrimp (against Ember tetra, Otocinclus): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Otocinclus (against Ember tetra, Cherry shrimp): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 2%"
+  },
+  "pairs": {
+   "ember > cherryshrimp": "prey: none; add cherryshrimp to ember: nothing",
+   "ember > oto": "prey: none; add oto to ember: nothing",
+   "cherryshrimp > ember": "prey: none; add ember to cherryshrimp: nothing",
+   "cherryshrimp > oto": "prey: none; add oto to cherryshrimp: nothing",
+   "oto > ember": "prey: none; add ember to oto: nothing",
+   "oto > cherryshrimp": "prey: none; add cherryshrimp to oto: nothing"
+  },
+  "plants": {
+   "substrateRead": "white -> gravel",
+   "fit": {
+    "carpet": "struggles (needs liquid ferts; needs sand, fine gravel or soil to root in)",
+    "grass": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": [
+    "The grass needs about 2 in of substrate to root where it stands (it has 1.3 in). Deepen the bed there, or move it to the deeper back."
+   ]
+  }
+ },
+ "ex-betta": {
+  "tank": "example:betta",
+  "gen": {
+   "smallestTank": "g5 (5 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 11.3 × 11.3 in, 4.3 gal of water",
+   "bars": [
+    "water ok 44%",
+    "floor ok 10%",
+    "min near Meets minimum",
+    "filter ok 4%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [
+     "Predation not researched for Betta (against Nerite snail (zebra)): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Nerite snail (zebra) (against Betta): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "1 Betta: below the recommended size: Seriously Fish recommends 17.7\" long, this one is 11.3\" long"
+   ],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "ok 4%"
+  },
+  "pairs": {
+   "betta > nerite": "prey: none; add nerite to betta: nothing",
+   "nerite > betta": "prey: none; add betta to nerite: nothing"
+  },
+  "plants": {
+   "substrateRead": "pea -> gravel",
+   "fit": {
+    "anubias": "thrives",
+    "fern": "thrives",
+    "moss": "thrives"
+   },
+   "notes": []
+  }
+ },
+ "ex-paludarium": {
+  "tank": "example:paludarium",
+  "gen": {
+   "smallestTank": "c8 (348 gal)",
+   "smallestFails": [
+    "depth"
+   ],
+   "smallestCramped": false,
+   "topStyle": "stream",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock",
+    "White cloud mountain minnow prefers gentler water than this style gives"
+   ],
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 24 × 24 in, 19.7 gal of water",
+   "bars": [
+    "water ok 36%",
+    "floor ok 30%",
+    "min ok Meets recommended",
+    "filter ok 3%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [
+     "Predation not researched for Fire-bellied toad (against White cloud mountain minnow): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for White cloud mountain minnow (against Fire-bellied toad): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 3%"
+  },
+  "pairs": {
+   "firetoad > whitecloud": "prey: none; add whitecloud to firetoad: nothing",
+   "whitecloud > firetoad": "prey: none; add firetoad to whitecloud: nothing"
+  },
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "anubias": "thrives",
+    "fern": "thrives",
+    "grass": "struggles (needs root tabs in plain gravel or sand)",
+    "sword": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": [
+    "The sword needs about 2 in of substrate to root where it stands (it has 1.3 in). Deepen the bed there, or move it to the deeper back.",
+    "The gravel bed is up to 14.8 in deep; over about 6 in it can go oxygen-poor in pockets (rotten-egg smell, black patches). Keep it shallower, add rooted plants or Malaysian trumpet snails, or use a coarser grain."
+   ]
+  }
+ },
+ "ex-terrarium": {
+  "tank": "example:terrarium",
+  "gen": {
+   "smallestTank": "n_36x18x24 (65 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": null,
+   "topStyleWhy": null,
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "No water",
+   "sizeLine": "Tank 42.4 × 30 in, 33 gal of water",
+   "bars": [],
+   "cats": {},
+   "warnings": [],
+   "support": [],
+   "tankMinimum": null,
+   "filterLoad": null
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "custom -> sand",
+   "fit": {
+    "anubias": "thrives",
+    "carpet": "struggles (needs liquid ferts)",
+    "fern": "thrives"
+   },
+   "notes": []
+  }
+ },
+ "ex-reef": {
+  "tank": "example:reef",
+  "gen": {
+   "smallestTank": "g30b (32 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "reef",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "Compatible · 1 not checked",
+   "sizeLine": "Tank 48 × 18 in, 73.4 gal of water",
+   "bars": [
+    "water ok 31%",
+    "floor ok 19%",
+    "min ok Meets recommended",
+    "filter ok 22%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Not checked": [
+     "Blue-leg hermit crab: Shells: needs a spare shell each; short of shells they can attack snails (the tool cannot check this)"
+    ],
+    "Behavior: Compatible": [
+     "Predation not researched for Ocellaris clownfish (against Royal gramma, Firefish goby, Yellow watchman goby, Skunk cleaner shrimp, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Royal gramma (against Ocellaris clownfish, Firefish goby, Yellow watchman goby, Skunk cleaner shrimp, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Firefish goby (against Ocellaris clownfish, Royal gramma, Yellow watchman goby, Skunk cleaner shrimp, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Yellow watchman goby (against Ocellaris clownfish, Royal gramma, Firefish goby, Skunk cleaner shrimp, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Skunk cleaner shrimp (against Ocellaris clownfish, Royal gramma, Firefish goby, Yellow watchman goby, Mexican turbo snail, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Mexican turbo snail (against Ocellaris clownfish, Royal gramma, Firefish goby, Yellow watchman goby, Skunk cleaner shrimp, Blue-leg hermit crab): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 22%"
+  },
+  "pairs": {
+   "ocellaris > royalgramma": "prey: none; add royalgramma to ocellaris: nothing",
+   "ocellaris > firefish": "prey: none; add firefish to ocellaris: nothing",
+   "ocellaris > watchman": "prey: none; add watchman to ocellaris: nothing",
+   "ocellaris > cleanershrimp": "prey: none; add cleanershrimp to ocellaris: nothing",
+   "ocellaris > turbo": "prey: none; add turbo to ocellaris: nothing",
+   "ocellaris > hermit": "prey: none; add hermit to ocellaris: nothing",
+   "royalgramma > ocellaris": "prey: none; add ocellaris to royalgramma: nothing",
+   "royalgramma > firefish": "prey: none; add firefish to royalgramma: nothing",
+   "royalgramma > watchman": "prey: none; add watchman to royalgramma: nothing",
+   "royalgramma > cleanershrimp": "prey: none; add cleanershrimp to royalgramma: nothing",
+   "royalgramma > turbo": "prey: none; add turbo to royalgramma: nothing",
+   "royalgramma > hermit": "prey: none; add hermit to royalgramma: nothing",
+   "firefish > ocellaris": "prey: none; add ocellaris to firefish: nothing",
+   "firefish > royalgramma": "prey: none; add royalgramma to firefish: nothing",
+   "firefish > watchman": "prey: none; add watchman to firefish: nothing",
+   "firefish > cleanershrimp": "prey: none; add cleanershrimp to firefish: nothing",
+   "firefish > turbo": "prey: none; add turbo to firefish: nothing",
+   "firefish > hermit": "prey: none; add hermit to firefish: nothing",
+   "watchman > ocellaris": "prey: none; add ocellaris to watchman: nothing",
+   "watchman > royalgramma": "prey: none; add royalgramma to watchman: nothing",
+   "watchman > firefish": "prey: none; add firefish to watchman: nothing",
+   "watchman > cleanershrimp": "prey: none; add cleanershrimp to watchman: nothing",
+   "watchman > turbo": "prey: none; add turbo to watchman: nothing",
+   "watchman > hermit": "prey: none; add hermit to watchman: nothing",
+   "cleanershrimp > ocellaris": "prey: none; add ocellaris to cleanershrimp: nothing",
+   "cleanershrimp > royalgramma": "prey: none; add royalgramma to cleanershrimp: nothing",
+   "cleanershrimp > firefish": "prey: none; add firefish to cleanershrimp: nothing",
+   "cleanershrimp > watchman": "prey: none; add watchman to cleanershrimp: nothing",
+   "cleanershrimp > turbo": "prey: none; add turbo to cleanershrimp: nothing",
+   "cleanershrimp > hermit": "prey: none; add hermit to cleanershrimp: nothing",
+   "turbo > ocellaris": "prey: none; add ocellaris to turbo: nothing",
+   "turbo > royalgramma": "prey: none; add royalgramma to turbo: nothing",
+   "turbo > firefish": "prey: none; add firefish to turbo: nothing",
+   "turbo > watchman": "prey: none; add watchman to turbo: nothing",
+   "turbo > cleanershrimp": "prey: none; add cleanershrimp to turbo: nothing",
+   "turbo > hermit": "prey: none; add hermit to turbo: nothing",
+   "hermit > ocellaris": "prey: none; add ocellaris to hermit: nothing",
+   "hermit > royalgramma": "prey: none; add royalgramma to hermit: nothing",
+   "hermit > firefish": "prey: none; add firefish to hermit: nothing",
+   "hermit > watchman": "prey: none; add watchman to hermit: nothing",
+   "hermit > cleanershrimp": "prey: none; add cleanershrimp to hermit: nothing",
+   "hermit > turbo": "prey: none; add turbo to hermit: nothing"
+  },
+  "plants": null
+ },
+ "ex-rainforest": {
+  "tank": "example:rainforest",
+  "gen": {
+   "smallestTank": "t18x24x18 (34 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": null,
+   "topStyleWhy": null,
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "No water",
+   "sizeLine": "Tank 24 × 18 in, 13.5 gal of water",
+   "bars": [],
+   "cats": {},
+   "warnings": [],
+   "support": [],
+   "tankMinimum": null,
+   "filterLoad": null
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "soil -> soil",
+   "fit": {
+    "bromeliad": "thrives",
+    "creeper": "thrives",
+    "fittonia": "thrives",
+    "pothos": "thrives",
+    "sphagnum": "thrives",
+    "tropfern": "thrives"
+   },
+   "notes": []
+  }
+ },
+ "ex-arid": {
+  "tank": "example:arid",
+  "gen": {
+   "smallestTank": "t36x18x18 (50 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": null,
+   "topStyleWhy": null,
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "No water",
+   "sizeLine": "Tank 48 × 24 in, 26.9 gal of water",
+   "bars": [],
+   "cats": {},
+   "warnings": [],
+   "support": [],
+   "tankMinimum": null,
+   "filterLoad": null
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "tsand -> sand",
+   "fit": {
+    "bromeliad": "thrives",
+    "hairgrass": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": []
+  }
+ },
+ "ex-python": {
+  "tank": "example:python",
+  "gen": {
+   "smallestTank": "t48x24x24 (120 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": null,
+   "topStyleWhy": null,
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "No water",
+   "sizeLine": "Tank 48 × 24 in, 26.9 gal of water",
+   "bars": [],
+   "cats": {},
+   "warnings": [],
+   "support": [],
+   "tankMinimum": null,
+   "filterLoad": null
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "soil -> soil",
+   "fit": {
+    "bromeliad": "thrives",
+    "fittonia": "thrives",
+    "pothos": "thrives",
+    "tropfern": "thrives"
+   },
+   "notes": []
+  }
+ },
+ "ex-blackwater": {
+  "tank": "example:blackwater",
+  "gen": {
+   "smallestTank": "g30b (32 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 36 × 18 in, 44.9 gal of water",
+   "bars": [
+    "water ok 49%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter ok 4%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [
+     "Predation not researched for Ember tetra (against Harlequin rasbora): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Harlequin rasbora (against Ember tetra): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "This tank holds about 45 gal; the stand is rated for up to 40 gal"
+   ],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 4%"
+  },
+  "pairs": {
+   "ember > harlequin": "prey: none; add harlequin to ember: nothing",
+   "harlequin > ember": "prey: none; add ember to harlequin: nothing"
+  },
+  "plants": {
+   "substrateRead": "custom -> sand",
+   "fit": {
+    "anubias": "thrives",
+    "crypt": "struggles (needs root tabs in plain gravel or sand)",
+    "fern": "thrives",
+    "frogbit": "thrives",
+    "ozelot": "struggles (needs root tabs in plain gravel or sand)",
+    "redroot": "struggles (needs liquid ferts)",
+    "sword": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": [
+    "The crypt needs about 2 in of substrate to root where it stands (it has 1.5 in). Deepen the bed there, or move it to the deeper back.",
+    "The ozelot needs about 2 in of substrate to root where it stands (it has 1.8 in). Deepen the bed there, or move it to the deeper back.",
+    "The sword needs about 2 in of substrate to root where it stands (it has 1.8 in). Deepen the bed there, or move it to the deeper back."
+   ]
+  }
+ },
+ "ex-clownnano": {
+  "tank": "example:clownnano",
+  "gen": {
+   "smallestTank": "g30b (32 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "clownnano",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "Compatible · 2 not checked",
+   "sizeLine": "Tank 24 × 12 in, 20 gal of water",
+   "bars": [
+    "water ok 32%",
+    "floor ok 9%",
+    "min near Meets minimum",
+    "filter ok 38%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Not checked": [
+     "Bubble-tip anemone: Tank maturity: best in a tank at least 6 months old, with stable water and steady light (the tool cannot check this)",
+     "Bubble-tip anemone: Stings and wanders: it can sting small fish and shrimp and drift into a pump or overflow; guard intakes (the tool cannot check this)"
+    ],
+    "Behavior: Compatible": [
+     "Predation not researched for Ocellaris clownfish (against Skunk cleaner shrimp, Bubble-tip anemone): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Skunk cleaner shrimp (against Ocellaris clownfish, Bubble-tip anemone): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Bubble-tip anemone (against Ocellaris clownfish, Skunk cleaner shrimp): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "1 Bubble-tip anemone: below the recommended size: Coral Magazine's adult line, scaled to its length recommends about 305 sq in of floor, this tank has 288 sq in of floor"
+   ],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "ok 38%"
+  },
+  "pairs": {
+   "ocellaris > cleanershrimp": "prey: none; add cleanershrimp to ocellaris: nothing",
+   "ocellaris > bta": "prey: none; add bta to ocellaris: nothing",
+   "cleanershrimp > ocellaris": "prey: none; add ocellaris to cleanershrimp: nothing",
+   "cleanershrimp > bta": "prey: none; add bta to cleanershrimp: nothing",
+   "bta > ocellaris": "prey: none; add ocellaris to bta: nothing",
+   "bta > cleanershrimp": "prey: none; add cleanershrimp to bta: nothing"
+  },
+  "plants": null
+ },
+ "st-betta": {
+  "tank": "g5",
+  "gen": {
+   "smallestTank": "g5 (5 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "plant:grass x2",
+    "plant:stem x3",
+    "plant:stemred x1",
+    "plant:sword x1",
+    "stone:lava x4"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 15.7 × 7.7 in, 5.1 gal of water",
+   "bars": [
+    "water ok 30%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter ok 2%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 2%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "st-ember-nano": {
+  "tank": "g10",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "plant:grass x1",
+    "plant:hornwort x10",
+    "plant:sword x1",
+    "stone:lava x5"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 19.8 × 10.1 in, 10.8 gal of water",
+   "bars": [
+    "water ok 70%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter ok 1%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 1%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "st-neon-cory": {
+  "tank": "g20l",
+  "gen": {
+   "smallestTank": "g20l (21 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "artificial:plasticstem x14",
+    "artificial:plasticsword x2",
+    "plant:carpet x1",
+    "plant:stemred x5",
+    "stone:lava x7"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
+   "bars": [
+    "water ok 52%",
+    "floor ok 40%",
+    "min near Meets minimum",
+    "filter ok 21%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [
+     "Predation not researched for Neon tetra (against Bronze corydoras): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Bronze corydoras (against Neon tetra): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "ok 21%"
+  },
+  "pairs": {
+   "neon > bronzecory": "prey: none; add bronzecory to neon: nothing",
+   "bronzecory > neon": "prey: none; add neon to bronzecory: nothing"
+  },
+  "plants": null
+ },
+ "st-danio": {
+  "tank": "g10",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "stream",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock",
+    "Zebra danio likes this much flow"
+   ],
+   "finishLush": [
+    "plant:buce x1",
+    "plant:crypt x2",
+    "plant:grass x3",
+    "plant:sagittaria x6",
+    "stone:river x5"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 19.8 × 10.1 in, 10.8 gal of water",
+   "bars": [
+    "water near 100%",
+    "floor ok 0%",
+    "min near Meets minimum",
+    "filter ok 5%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Caution": [
+     "100% of the swimming room: nearly full"
+    ]
+   },
+   "warnings": [
+    "8 Zebra danios: below the recommended size: Seriously Fish recommends 35.4\" long, this one is 19.8\" long"
+   ],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "ok 5%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "st-clown-nano": {
+  "tank": "g15",
+  "gen": {
+   "smallestTank": "g15 (16 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "reef",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "coral:leather x2",
+    "coral:montipora x12",
+    "coral:zoanthid x1",
+    "stone:liverock x10"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 24.1 × 12.1 in, 15.9 gal of water",
+   "bars": [
+    "water ok 43%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter ok 28%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 28%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "st-leopard-gecko": {
+  "tank": "t36x18x18",
+  "gen": {
+   "smallestTank": "t36x18x18 (50 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": null,
+   "topStyleWhy": null,
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "No water",
+   "sizeLine": "Tank 36 × 18 in, 15.1 gal of water",
+   "bars": [],
+   "cats": {},
+   "warnings": [
+    "This tank holds about 50 gal; the stand is rated for up to 40 gal"
+   ],
+   "support": [],
+   "tankMinimum": null,
+   "filterLoad": null
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "st-dart-paludarium": {
+  "tank": "g30b",
+  "gen": {
+   "smallestTank": "g30b (32 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "swamp",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "artificial:plasticstem x5",
+    "artificial:plasticsword x3",
+    "plant:anubias x3",
+    "plant:fern x5",
+    "plant:grass x16",
+    "plant:stem x3",
+    "plant:sword x2",
+    "stone:river x8"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 35.5 × 17.5 in, 9.5 gal of water",
+   "bars": [
+    "water ok 0%",
+    "floor ok 2%",
+    "min ok Meets recommended",
+    "filter ok 3%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 3%"
+  },
+  "pairs": {
+   "dartfrog > nerite": "prey: none; add nerite to dartfrog: nothing",
+   "nerite > dartfrog": "prey: none; add dartfrog to nerite: nothing"
+  },
+  "plants": null
+ },
+ "st-hermit-crabs": {
+  "tank": "t24x12x12",
+  "gen": {
+   "smallestTank": "t24x12x12 (15 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": null,
+   "topStyleWhy": null,
+   "finishLush": null
+  },
+  "verdict": {
+   "pill": "No water",
+   "sizeLine": "Tank 24 × 12 in, 4.5 gal of water",
+   "bars": [],
+   "cats": {},
+   "warnings": [],
+   "support": [],
+   "tankMinimum": null,
+   "filterLoad": null
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "axolotl-5g": {
+  "tank": "g5_5",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "stones",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock, but nothing in it clashes with them"
+   ],
+   "finishLush": [
+    "stone:river x4"
+   ]
+  },
+  "verdict": {
+   "pill": "Problem",
+   "sizeLine": "Tank 15.9 × 8.1 in, 5.8 gal of water",
+   "bars": [
+    "water ok 59%",
+    "floor near 99%",
+    "min over Too small",
+    "filter ok 72%"
+   ],
+   "cats": {
+    "Tank minimums: Problem": [
+     "1 Axolotl: wants at least 174 sq in of floor (Axolotl.org), this tank has 129 sq in of floor"
+    ],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "In the modeled weekly change, water changes (with the tap nitrate you entered) cannot hold nitrate near 40 ppm for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Caution": [
+     "99% of the floor: nearly full"
+    ]
+   },
+   "warnings": [
+    "1 Axolotl: wants at least 174 sq in of floor (Axolotl.org), this tank has 129 sq in of floor"
+   ],
+   "support": [],
+   "tankMinimum": "over Too small",
+   "filterLoad": "ok 72%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "axolotl-alone": {
+  "tank": "g10",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "stones",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock, but nothing in it clashes with them"
+   ],
+   "finishLush": [
+    "stone:river x5"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 19.8 × 10.1 in, 10.8 gal of water",
+   "bars": [
+    "water ok 38%",
+    "floor ok 64%",
+    "min near Meets minimum",
+    "filter near 80%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "1 Axolotl: below the recommended size: Reptile Centre recommends 628 sq in of floor, this tank has 201 sq in of floor"
+   ],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "near 80%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "arowana-neon": {
+  "tank": "g240",
+  "gen": {
+   "smallestTank": "c8 (348 gal)",
+   "smallestFails": [
+    "minimum"
+   ],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "plant:anubias x2",
+    "plant:carpet x6",
+    "plant:fern x4",
+    "plant:grass x20",
+    "plant:stem x51",
+    "plant:stemred x40",
+    "plant:sword x6",
+    "stone:lava x16"
+   ]
+  },
+  "verdict": {
+   "pill": "Problem · 4 not checked",
+   "sizeLine": "Tank 95 × 23.1 in, 223.2 gal of water",
+   "bars": [
+    "water ok 33%",
+    "floor ok 0%",
+    "min over Too small",
+    "filter ok 58%"
+   ],
+   "cats": {
+    "Tank minimums: Problem": [
+     "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+    ],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "Silver arowana: Tank: an adult needs a very large, long and wide tank (sources say 150-300 gal, mean 230; Seriously Fish at least 2 m long, only for the very largest private aquaria); plan for the adult, not the 4-6 in juvenile it is sold as (the tool cannot check this)",
+     "Silver arowana: Predator: eats any fish that fits in its mouth, and shrimp, snails and other crustaceans; tankmates must be too big to swallow and not compete at the surface (the tool cannot check this)",
+     "Silver arowana: Company: keep one; adults are aggressive toward their own kind, a school of about 6 juveniles only in a huge tank (the tool cannot check this)",
+     "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
+     "In the modeled weekly change, water changes (with the tap nitrate you entered) cannot hold nitrate near 40 ppm for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Caution": [
+     "Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)",
+     "Predation not researched for Silver arowana (against Neon tetra): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Neon tetra (against Silver arowana): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "Compatibility concern: Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair).",
+    "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+   ],
+   "support": [],
+   "tankMinimum": "over Too small",
+   "filterLoad": "ok 58%"
+  },
+  "pairs": {
+   "arowana > neon": "prey: none; add neon to arowana: compatibility: it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Silver arowana)",
+   "neon > arowana": "prey: none; add arowana to neon: compatibility: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Neon tetra)"
+  },
+  "plants": null
+ },
+ "neon-arowana": {
+  "tank": "g240",
+  "gen": {
+   "smallestTank": "c8 (348 gal)",
+   "smallestFails": [
+    "minimum"
+   ],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "plant:anubias x2",
+    "plant:carpet x6",
+    "plant:fern x4",
+    "plant:grass x20",
+    "plant:stem x51",
+    "plant:stemred x40",
+    "plant:sword x6",
+    "stone:lava x16"
+   ]
+  },
+  "verdict": {
+   "pill": "Problem · 4 not checked",
+   "sizeLine": "Tank 95 × 23.1 in, 223.2 gal of water",
+   "bars": [
+    "water ok 33%",
+    "floor ok 0%",
+    "min over Too small",
+    "filter ok 58%"
+   ],
+   "cats": {
+    "Tank minimums: Problem": [
+     "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+    ],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "Silver arowana: Tank: an adult needs a very large, long and wide tank (sources say 150-300 gal, mean 230; Seriously Fish at least 2 m long, only for the very largest private aquaria); plan for the adult, not the 4-6 in juvenile it is sold as (the tool cannot check this)",
+     "Silver arowana: Predator: eats any fish that fits in its mouth, and shrimp, snails and other crustaceans; tankmates must be too big to swallow and not compete at the surface (the tool cannot check this)",
+     "Silver arowana: Company: keep one; adults are aggressive toward their own kind, a school of about 6 juveniles only in a huge tank (the tool cannot check this)",
+     "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
+     "In the modeled weekly change, water changes (with the tap nitrate you entered) cannot hold nitrate near 40 ppm for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Caution": [
+     "Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)",
+     "Predation not researched for Neon tetra (against Silver arowana): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Silver arowana (against Neon tetra): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "Compatibility concern: Silver arowana with Neon tetra: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair).",
+    "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+   ],
+   "support": [],
+   "tankMinimum": "over Too small",
+   "filterLoad": "ok 58%"
+  },
+  "pairs": {
+   "neon > arowana": "prey: none; add arowana to neon: compatibility: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Neon tetra)",
+   "arowana > neon": "prey: none; add neon to arowana: compatibility: it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Silver arowana)"
+  },
+  "plants": null
+ },
+ "arowana-cherryshrimp": {
+  "tank": "g240",
+  "gen": {
+   "smallestTank": "c8 (348 gal)",
+   "smallestFails": [
+    "minimum"
+   ],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "plant:anubias x2",
+    "plant:carpet x6",
+    "plant:fern x4",
+    "plant:grass x20",
+    "plant:stem x51",
+    "plant:stemred x40",
+    "plant:sword x6",
+    "stone:lava x16"
+   ]
+  },
+  "verdict": {
+   "pill": "Problem · 4 not checked",
+   "sizeLine": "Tank 95 × 23.1 in, 223.2 gal of water",
+   "bars": [
+    "water ok 28%",
+    "floor ok 1%",
+    "min over Too small",
+    "filter ok 58%"
+   ],
+   "cats": {
+    "Tank minimums: Problem": [
+     "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+    ],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "Silver arowana: Tank: an adult needs a very large, long and wide tank (sources say 150-300 gal, mean 230; Seriously Fish at least 2 m long, only for the very largest private aquaria); plan for the adult, not the 4-6 in juvenile it is sold as (the tool cannot check this)",
+     "Silver arowana: Predator: eats any fish that fits in its mouth, and shrimp, snails and other crustaceans; tankmates must be too big to swallow and not compete at the surface (the tool cannot check this)",
+     "Silver arowana: Company: keep one; adults are aggressive toward their own kind, a school of about 6 juveniles only in a huge tank (the tool cannot check this)",
+     "Silver arowana: Feeding: a surface predator that takes live and frozen fish strips, prawns, earthworms and insects; avoid feeder goldfish and livebearers, and mammal or bird meat (the tool cannot check this)",
+     "In the modeled weekly change, water changes (with the tap nitrate you entered) cannot hold nitrate near 40 ppm for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Caution": [
+     "Silver arowana with Cherry shrimp: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair)",
+     "Predation not researched for Silver arowana (against Cherry shrimp): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Cherry shrimp (against Silver arowana): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "Compatibility concern: Silver arowana with Cherry shrimp: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair).",
+    "1 Silver arowana: wants a tank at least 36.5\" front to back (room to turn round: one adult body length), this one is 23\" front to back"
+   ],
+   "support": [],
+   "tankMinimum": "over Too small",
+   "filterLoad": "ok 58%"
+  },
+  "pairs": {
+   "arowana > cherryshrimp": "prey: none; add cherryshrimp to arowana: compatibility: it may eat this one: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Silver arowana)",
+   "cherryshrimp > arowana": "prey: none; add arowana to cherryshrimp: compatibility: may eat it: its mouth takes fish and shrimp this size (a diet-based estimate, not checked for this pair) (Cherry shrimp)"
+  },
+  "plants": null
+ },
+ "pleco-neon": {
+  "tank": "g125",
+  "gen": {
+   "smallestTank": "g60b (59 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "artificial:plasticstem x6",
+    "artificial:plasticsword x1",
+    "plant:anubias x2",
+    "plant:carpet x3",
+    "plant:fern x2",
+    "plant:stem x38",
+    "plant:stemred x17",
+    "plant:sword x4",
+    "stone:lava x16"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution · 1 not checked",
+   "sizeLine": "Tank 71.4 × 17.4 in, 116.4 gal of water",
+   "bars": [
+    "water ok 30%",
+    "floor ok 15%",
+    "min ok Meets recommended",
+    "filter near 95%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "Common pleco: Adult size: sold at 3-4 in but grows to about 15 in, needs a 75 gal or larger tank and heavy filtration; adults are territorial and very messy (the tool cannot check this)",
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Compatible": [
+     "Predation not researched for Common pleco (against Neon tetra): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Neon tetra (against Common pleco): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "near 95%"
+  },
+  "pairs": {
+   "pleco > neon": "prey: none; add neon to pleco: nothing",
+   "neon > pleco": "prey: none; add pleco to neon: nothing"
+  },
+  "plants": null
+ },
+ "yellowtang-chromis": {
+  "tank": "g125",
+  "gen": {
+   "smallestTank": "g55 (56 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "reef",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock",
+    "Yellow tang likes more flow than a still tank has (add a powerhead)",
+    "Blue-green chromis likes more flow than a still tank has (add a powerhead)"
+   ],
+   "finishLush": [
+    "coral:hammer x15",
+    "coral:leather x2",
+    "stone:liverock x30"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 71.4 × 17.4 in, 116.4 gal of water",
+   "bars": [
+    "water ok 31%",
+    "floor ok 0%",
+    "min near Meets minimum",
+    "filter ok 44%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Caution": [
+     "Blue-green chromis: group of 5: A little under: 6 or more is the usual group"
+    ],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [
+     "Predation not researched for Yellow tang (against Blue-green chromis): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Blue-green chromis (against Yellow tang): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 71.4\" long"
+   ],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "ok 44%"
+  },
+  "pairs": {
+   "yellowtang > chromis": "prey: none; add chromis to yellowtang: nothing",
+   "chromis > yellowtang": "prey: none; add yellowtang to chromis: nothing"
+  },
+  "plants": null
+ },
+ "yellowtang-alone": {
+  "tank": "g55",
+  "gen": {
+   "smallestTank": "g55 (56 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "reef",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock",
+    "Yellow tang likes more flow than a still tank has (add a powerhead)"
+   ],
+   "finishLush": [
+    "coral:leather x1",
+    "coral:montipora x15",
+    "coral:zoanthid x2",
+    "stone:liverock x20"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 48.3 × 12.8 in, 56.1 gal of water",
+   "bars": [
+    "water ok 13%",
+    "floor ok 0%",
+    "min near Meets minimum",
+    "filter ok 57%"
+   ],
+   "cats": {
+    "Tank minimums: Caution": [
+     "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long; this tank holds 56.1 gal, under two thirds of the 90 gal Saltwater Aquarium Blog gives; a small volume swings fast (a caution, not a minimum)"
+    ],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "1 Yellow tang: below the recommended size: Saltwater Aquarium Blog recommends 72\" long, this one is 48.3\" long; this tank holds 56.1 gal, under two thirds of the 90 gal Saltwater Aquarium Blog gives; a small volume swings fast (a caution, not a minimum)"
+   ],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "ok 57%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "comets-2": {
+  "tank": "g30b",
+  "gen": {
+   "smallestTank": "g30b (32 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "stream",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock",
+    "Comet goldfish eats plants: this style plants only anubias, Java fern and floating plants for them",
+    "Comet goldfish likes this much flow"
+   ],
+   "finishLush": [
+    "plant:anubias x5",
+    "plant:fern x9",
+    "stone:river x8"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 35.5 × 17.5 in, 31.7 gal of water",
+   "bars": [
+    "water near 88%",
+    "floor ok 0%",
+    "min near Meets minimum",
+    "filter near 83%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "2 Comet goldfish: below the recommended size: Fishkeeping World recommends 18\" tall, this one is 11.8\" tall"
+   ],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "near 83%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "goldfish-rooted": {
+  "tank": "g40b",
+  "gen": {
+   "smallestTank": "g29 (29 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "stones",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock",
+    "Fancy goldfish eats plants: this style plants only anubias, Java fern and floating plants for them"
+   ],
+   "finishLush": [
+    "stone:river x8"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 35.5 × 17.5 in, 42.5 gal of water",
+   "bars": [
+    "water ok 51%",
+    "floor ok 15%",
+    "min ok Meets recommended",
+    "filter ok 57%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "Fancy goldfish eats plants: Amazon sword, Vallisneria, Cryptocoryne will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last"
+    ],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 57%"
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "crypt": "struggles (needs root tabs in plain gravel or sand)",
+    "grass": "struggles (needs root tabs in plain gravel or sand)",
+    "sword": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": []
+  }
+ },
+ "silverdollar-plants": {
+  "tank": "g125",
+  "gen": {
+   "smallestTank": "g125 (116 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "stream",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock",
+    "Silver dollar eats plants: this style plants only anubias, Java fern and floating plants for them",
+    "Silver dollar likes this much flow"
+   ],
+   "finishLush": [
+    "plant:anubias x8",
+    "plant:fern x11",
+    "stone:river x14",
+    "wood:spider x2"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution · 4 not checked",
+   "sizeLine": "Tank 71.4 × 17.4 in, 116.4 gal of water",
+   "bars": [
+    "water ok 52%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter near 97%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "Silver dollar: Adult size: about 6 in; a group of five needs a tank about 6 ft long (180 x 38 cm) with open swimming space (the tool cannot check this)",
+     "Silver dollar: Plants: eats live plants; use hardy java fern, anubias and hornwort, or artificial plants, and expect others to be shredded (the tool cannot check this)",
+     "Silver dollar: Feeding: mainly plant matter (vegetable flake, spirulina, lettuce, cucumber, peas); a diet without greens harms it (the tool cannot check this)",
+     "Silver dollar: Group: skittish and reclusive below five; more is better; tiny fish and shrimp may be eaten (the tool cannot check this)",
+     "Silver dollar eats plants: Amazon sword, Stem plant, Cryptocoryne will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last",
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "near 97%"
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "crypt": "struggles (needs root tabs in plain gravel or sand)",
+    "stem": "plainer (stays sparse and leggy without CO2)",
+    "sword": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": []
+  }
+ },
+ "jackdempsey-plants": {
+  "tank": "g75",
+  "gen": {
+   "smallestTank": "g60b (59 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "stones",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock",
+    "Jack Dempsey cichlid digs up rooted plants: this style plants only anubias, Java fern and floating plants for them"
+   ],
+   "finishLush": [
+    "stone:river x11"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution · 5 not checked",
+   "sizeLine": "Tank 48 × 18 in, 78.8 gal of water",
+   "bars": [
+    "water ok 24%",
+    "floor ok 17%",
+    "min ok Meets recommended",
+    "filter near 75%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "Jack Dempsey cichlid: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it",
+     "Jack Dempsey cichlid: Adult size: grows to about 9-10 in and needs a tank at least 4 ft long (64 gal for a pair); sold at 1-2 in (the tool cannot check this)",
+     "Jack Dempsey cichlid: Tankmates: pugnacious and eats any fish that fits its mouth; keep only with robust, similar-sized cichlids and catfish, never peaceful or small fish (the tool cannot check this)",
+     "Jack Dempsey cichlid: Breeding: pairs are hostile to their own kind and to similar-shaped fish; give caves and flat rocks, and separate rivals (the tool cannot check this)",
+     "Jack Dempsey cichlid: Substrate and plants: digs in sand and uproots plants; use fine sand, dim light, and plants tied to wood or rock (the tool cannot check this)",
+     "Jack Dempsey cichlid: Water: below about 78 F it is calmer (Aquariadise); warmer water raises aggression (the tool cannot check this)",
+     "Jack Dempsey cichlid digs up rooted plants: Amazon sword, Vallisneria will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last"
+    ],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "near 75%"
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "grass": "struggles (needs root tabs in plain gravel or sand)",
+    "sword": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": []
+  }
+ },
+ "oscar-20l": {
+  "tank": "g20l",
+  "gen": {
+   "smallestTank": "g180 (169 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "stream",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock",
+    "Oscar digs up rooted plants: this style plants only anubias, Java fern and floating plants for them",
+    "Oscar likes this much flow"
+   ],
+   "finishLush": [
+    "plant:anubias x3",
+    "plant:fern x5",
+    "stone:river x7"
+   ]
+  },
+  "verdict": {
+   "pill": "Problem",
+   "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
+   "bars": [
+    "water near 111%",
+    "floor ok 25%",
+    "min over Too small",
+    "filter over 107%"
+   ],
+   "cats": {
+    "Tank minimums: Problem": [
+     "1 Oscar: wants a tank at least 59\" long (Seriously Fish), this one is 30.1\" long"
+    ],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "In the modeled weekly change, water changes (with the tap nitrate you entered) cannot hold nitrate near 40 ppm for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Caution": [
+     "111% of the swimming room: over full. Published stockings run this full, but there is no room to spare"
+    ]
+   },
+   "warnings": [
+    "1 Oscar: wants a tank at least 59\" long (Seriously Fish), this one is 30.1\" long"
+   ],
+   "support": [],
+   "tankMinimum": "over Too small",
+   "filterLoad": "over 107%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "oscar-alone": {
+  "tank": "g180",
+  "gen": {
+   "smallestTank": "g180 (169 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "stream",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock",
+    "Oscar digs up rooted plants: this style plants only anubias, Java fern and floating plants for them",
+    "Oscar likes this much flow"
+   ],
+   "finishLush": [
+    "plant:anubias x8",
+    "plant:fern x16",
+    "stone:river x14",
+    "wood:spider x2"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 71.2 × 23.2 in, 168.9 gal of water",
+   "bars": [
+    "water ok 15%",
+    "floor ok 6%",
+    "min near Meets minimum",
+    "filter near 97%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "1 Oscar: below the recommended size: Seriously Fish recommends 23.6\" front to back, this one is 23.2\" front to back"
+   ],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "near 97%"
+  },
+  "pairs": {},
+  "plants": null
+ },
+ "carpet-amazonia": {
+  "tank": "g20l",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "artificial:plasticstem x14",
+    "artificial:plasticsword x2",
+    "plant:carpet x1",
+    "plant:stemred x5",
+    "stone:lava x7"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
+   "bars": [
+    "water ok 35%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter ok 1%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "2 Carpet patch: needs CO2"
+    ],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 1%"
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "sb-ada-amazonia -> soil",
+   "fit": {
+    "carpet": "thrives",
+    "stem": "thrives"
+   },
+   "notes": []
+  }
+ },
+ "carpet-pea": {
+  "tank": "g20l",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "artificial:plasticstem x14",
+    "artificial:plasticsword x2",
+    "plant:carpet x1",
+    "plant:stemred x5",
+    "stone:lava x7"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
+   "bars": [
+    "water ok 35%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter ok 1%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "2 Carpet patch: needs CO2"
+    ],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 1%"
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "pea -> gravel",
+   "fit": {
+    "carpet": "struggles (needs sand, fine gravel or soil to root in)",
+    "stem": "thrives"
+   },
+   "notes": []
+  }
+ },
+ "all-mbuna": {
+  "tank": "g75",
+  "gen": {
+   "smallestTank": "g60b (59 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "malawi",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "cave:arch x2",
+    "plant:anubias x2",
+    "plant:fern x6",
+    "stone:dragon x11"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 48 × 18 in, 78.8 gal of water",
+   "bars": [
+    "water ok 71%",
+    "floor ok 55%",
+    "min ok Meets recommended",
+    "filter ok 50%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [
+     "Predation not researched for Demasoni cichlid (against Blue-nosed mbuna, Yellow lab cichlid): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Blue-nosed mbuna (against Demasoni cichlid, Yellow lab cichlid): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Yellow lab cichlid (against Demasoni cichlid, Blue-nosed mbuna): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 50%"
+  },
+  "pairs": {
+   "demasoni > labeo": "prey: none; add labeo to demasoni: nothing",
+   "demasoni > yellowlab": "prey: none; add yellowlab to demasoni: nothing",
+   "labeo > demasoni": "prey: none; add demasoni to labeo: nothing",
+   "labeo > yellowlab": "prey: none; add yellowlab to labeo: nothing",
+   "yellowlab > demasoni": "prey: none; add demasoni to yellowlab: nothing",
+   "yellowlab > labeo": "prey: none; add labeo to yellowlab: nothing"
+  },
+  "plants": null
+ },
+ "discus-86": {
+  "tank": "g75",
+  "gen": {
+   "smallestTank": "g60b (59 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "driftwood",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "artificial:silkstem x20",
+    "plant:anubias x4",
+    "plant:carpet x19",
+    "plant:grass x8",
+    "stone:river x8",
+    "wood:branch x3"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 48 × 18 in, 78.8 gal of water",
+   "bars": [
+    "water ok 72%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter ok 74%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Caution": [
+     "Carpet patch: needs CO2",
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Compatible": [
+     "Predation not researched for Discus (against Cardinal tetra): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Cardinal tetra (against Discus): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 74%"
+  },
+  "pairs": {
+   "discus > cardinal": "prey: none; add cardinal to discus: nothing",
+   "cardinal > discus": "prey: none; add discus to cardinal: nothing"
+  },
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "anacharis": "harmed (water over 78 °F stresses it)",
+    "carpet": "struggles (needs liquid ferts; needs sand, fine gravel or soil to root in)",
+    "crypt": "struggles (needs root tabs in plain gravel or sand)",
+    "fern": "thrives",
+    "grass": "struggles (needs root tabs in plain gravel or sand)",
+    "hornwort": "harmed (water over 82 °F stresses it)",
+    "stem": "plainer (stays sparse and leggy without CO2)",
+    "sword": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": []
+  }
+ },
+ "hornwort-82": {
+  "tank": "g20l",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "artificial:plasticstem x14",
+    "artificial:plasticsword x2",
+    "plant:carpet x1",
+    "plant:stemred x5",
+    "stone:lava x7"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
+   "bars": [
+    "water ok 35%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter ok 1%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 1%"
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "hornwort": "thrives"
+   },
+   "notes": []
+  }
+ },
+ "krib-convict-30b": {
+  "tank": "g30b",
+  "gen": {
+   "smallestTank": "g30b (32 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "stones",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock",
+    "Convict cichlid digs up rooted plants: this style plants only anubias, Java fern and floating plants for them"
+   ],
+   "finishLush": [
+    "stone:river x8"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution · 1 not checked",
+   "sizeLine": "Tank 35.5 × 17.5 in, 31.7 gal of water",
+   "bars": [
+    "water ok 42%",
+    "floor ok 44%",
+    "min ok Meets recommended",
+    "filter ok 58%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Caution": [
+     "Kribensis: Kept 1 male to 1 female: Keep as one male/female pair; breeding pairs are territorial and need hiding caves. Your mix is short on females"
+    ],
+    "Environment: Caution": [
+     "Kribensis: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it",
+     "Convict cichlid: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it",
+     "Convict cichlid: Breeding: becomes violent when breeding and will attack fish several times its size; a species tank or a pair, with caves (the tool cannot check this)",
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ],
+    "Behavior: Compatible": [
+     "Predation not researched for Kribensis (against Convict cichlid): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Convict cichlid (against Kribensis): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 58%"
+  },
+  "pairs": {
+   "kribensis > convict": "prey: none; add convict to kribensis: nothing",
+   "convict > kribensis": "prey: none; add kribensis to convict: nothing"
+  },
+  "plants": null
+ },
+ "angel-neon": {
+  "tank": "g55",
+  "gen": {
+   "smallestTank": "g30b (32 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "1 of 2 of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "artificial:silkstem x15",
+    "artificial:silksword x1",
+    "plant:carpet x3",
+    "plant:grass x1",
+    "plant:stem x5",
+    "plant:stemred x10",
+    "plant:sword x1",
+    "stone:lava x11"
+   ]
+  },
+  "verdict": {
+   "pill": "Problem",
+   "sizeLine": "Tank 48.3 × 12.8 in, 56.1 gal of water",
+   "bars": [
+    "water ok 47%",
+    "floor ok 0%",
+    "min near Below an estimate",
+    "filter ok 56%"
+   ],
+   "cats": {
+    "Tank minimums: Caution": [
+     "2 Angelfish: wants a tank at least 15.7\" front to back (Seriously Fish), this one is 12.8\" front to back (an estimate, not a published hard minimum: a caution)"
+    ],
+    "Social needs: Compatible": [],
+    "Environment: Problem": [
+     "Temperature: No suitable shared temperature identified. Neon tetra (70–77 °F) and Angelfish (79–84 °F) have no recorded range in common"
+    ],
+    "Behavior: Compatible": [
+     "Predation not researched for Neon tetra (against Angelfish): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "2 Angelfish: wants a tank at least 15.7\" front to back (Seriously Fish), this one is 12.8\" front to back"
+   ],
+   "support": [],
+   "tankMinimum": "near Below an estimate",
+   "filterLoad": "ok 56%"
+  },
+  "pairs": {
+   "angel > neon": "prey: none; add neon to angel: water temperature: No suitable shared temperature identified: its 21–25 °C against 26–29 °C (Angelfish)",
+   "neon > angel": "prey: none; add angel to neon: water temperature: No suitable shared temperature identified: its 26–29 °C against 21–25 °C (Neon tetra)"
+  },
+  "plants": null
+ },
+ "gbr-plants": {
+  "tank": "g29",
+  "gen": {
+   "smallestTank": "g15 (16 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "driftwood",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "plant:anubias x3",
+    "plant:fern x1",
+    "plant:grass x11",
+    "plant:hairgrass x6",
+    "stone:river x4",
+    "wood:branch x3"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution · 1 not checked",
+   "sizeLine": "Tank 29.8 × 12 in, 28.7 gal of water",
+   "bars": [
+    "water ok 53%",
+    "floor ok 14%",
+    "min ok Meets recommended",
+    "filter ok 5%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Caution": [
+     "2 German blue rams: Compatibility unconfirmed; monitor aggression and provide a separation option (pairing not set: select one to mark them a pair)"
+    ],
+    "Environment: Not checked": [
+     "German blue ram: Breeding territory: when breeding, rams may chase other bottom-dwelling fish; provide separate sheltered areas and watch for any fish kept away from food or cover (the tool cannot check this)"
+    ],
+    "Behavior: Compatible": [
+     "Predation not researched for Cardinal tetra (against German blue ram): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 5%"
+  },
+  "pairs": {
+   "gbr > cardinal": "prey: none; add cardinal to gbr: nothing",
+   "cardinal > gbr": "prey: none; add gbr to cardinal: nothing"
+  },
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "crypt": "struggles (needs root tabs in plain gravel or sand)",
+    "stem": "plainer (stays sparse and leggy without CO2)",
+    "sword": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": []
+  }
+ },
+ "mystery-molly-plants": {
+  "tank": "g29",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "stones",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock, but nothing in it clashes with them"
+   ],
+   "finishLush": [
+    "stone:river x7"
+   ]
+  },
+  "verdict": {
+   "pill": "Caution",
+   "sizeLine": "Tank 29.8 × 12 in, 28.7 gal of water",
+   "bars": [
+    "water ok 34%",
+    "floor ok 5%",
+    "min near Meets minimum",
+    "filter ok 30%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Caution": [
+     "Black molly: Kept 1 male to 3 females: Keep more females than males so one female is not hounded. Your mix is short on females"
+    ],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [
+     "Predation not researched for Mystery snail (against Black molly): no data on whether it eats them, so no warning is not a pass",
+     "Predation not researched for Black molly (against Mystery snail): no data on whether it eats them, so no warning is not a pass"
+    ],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [
+    "4 Black mollys: below the recommended size: Seriously Fish recommends 35.4\" long, this one is 29.8\" long"
+   ],
+   "support": [],
+   "tankMinimum": "near Meets minimum",
+   "filterLoad": "ok 30%"
+  },
+  "pairs": {
+   "mystery > molly": "prey: none; add molly to mystery: nothing",
+   "molly > mystery": "prey: none; add mystery to molly: nothing"
+  },
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "crypt": "struggles (needs root tabs in plain gravel or sand)",
+    "stem": "plainer (stays sparse and leggy without CO2)",
+    "sword": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": []
+  }
+ },
+ "hornwort-84": {
+  "tank": "g20l",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": true,
+   "topStyle": "planted",
+   "topStyleWhy": [
+    "All of your kinds of animal are in this style's usual stock"
+   ],
+   "finishLush": [
+    "artificial:plasticstem x14",
+    "artificial:plasticsword x2",
+    "plant:carpet x1",
+    "plant:stemred x5",
+    "stone:lava x7"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
+   "bars": [
+    "water ok 35%",
+    "floor ok 0%",
+    "min ok Meets recommended",
+    "filter ok 1%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 1%"
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "hornwort": "harmed (water over 82 °F stresses it)"
+   },
+   "notes": []
+  }
+ },
+ "cpo-plants": {
+  "tank": "g20l",
+  "gen": {
+   "smallestTank": "g10 (11 gal)",
+   "smallestFails": [],
+   "smallestCramped": false,
+   "topStyle": "stones",
+   "topStyleWhy": [
+    "None of your animals is in this style's usual stock, but nothing in it clashes with them"
+   ],
+   "finishLush": [
+    "stone:river x7"
+   ]
+  },
+  "verdict": {
+   "pill": "Compatible",
+   "sizeLine": "Tank 30.1 × 12.8 in, 21.3 gal of water",
+   "bars": [
+    "water ok 2%",
+    "floor ok 2%",
+    "min ok Meets recommended",
+    "filter ok 0%"
+   ],
+   "cats": {
+    "Tank minimums: Compatible": [],
+    "Social needs: Compatible": [],
+    "Environment: Compatible": [],
+    "Behavior: Compatible": [],
+    "Spatial fullness: Compatible": []
+   },
+   "warnings": [],
+   "support": [],
+   "tankMinimum": "ok Meets recommended",
+   "filterLoad": "ok 0%"
+  },
+  "pairs": {},
+  "plants": {
+   "substrateRead": "gravel -> gravel",
+   "fit": {
+    "crypt": "struggles (needs root tabs in plain gravel or sand)",
+    "sword": "struggles (needs root tabs in plain gravel or sand)"
+   },
+   "notes": []
+  }
+ }
+}

@@ -10,9 +10,16 @@ import type { TankSetup } from './types';
 
 const needsCo2 = (v: string): boolean => { const n = needOf(v) as PlantNeed | undefined; return !!n && (n as { co2?: string }).co2 === 'required'; };
 export interface GearFit { scene: TankSetup; said: string[] }
-export function fitGear(S: TankSetup, o: { noCo2?: boolean } = {}): GearFit {
+/** `fixedGear` (QA7, a plants-only run): the light and the feed are the project's and never change; plants they cannot carry are left out instead of buying a stronger light or adding CO2. */
+export function fitGear(S: TankSetup, o: { noCo2?: boolean; fixedGear?: boolean } = {}): GearFit {
   let scene = S, said: string[] = [];
   if (!S.water.on || !S.items.some(i => layerOf(i) === 'plant')) return { scene, said };
+  if (o.fixedGear) {
+    const co2 = S.items.filter(i => layerOf(i) === 'plant' && !isFloat(i.variant) && needsCo2(i.variant));
+    if (co2.length && S.grow.feed !== 'co2') { const d = dropPlants(scene, new Set(co2.map(i => i.uid!).filter(Boolean))); if (d) { scene = d.scene; said.push(`left out ${co2.length} plant${co2.length > 1 ? 's' : ''} that need injected CO2 (your gear stays as it is)`); } }
+    const sad = strugglingPlants(scene); if (sad.length) { const d = dropPlants(scene, new Set(sad)); if (d) { scene = d.scene; said.push(d.said); } }
+    return { scene, said };
+  }
   const co2 = S.items.filter(i => layerOf(i) === 'plant' && !isFloat(i.variant) && needsCo2(i.variant));
   if (co2.length) {
     if (o.noCo2) { const d = dropPlants(scene, new Set(co2.map(i => i.uid!).filter(Boolean))); if (d) { scene = d.scene; said.push(`left out ${co2.length} plant${co2.length > 1 ? 's' : ''} that need injected CO2 (you said no CO2)`); } }

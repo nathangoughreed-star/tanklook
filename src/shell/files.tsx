@@ -18,7 +18,7 @@ import { setProjectAsker, confirmStart, startProject } from '../ui/projectStart'
 import * as P7 from '../ui/logic/files';
 import { createAskQueue } from './logic/askQueue';
 import { SaveBar, useSaveProblem } from './saveBar';
-import { FILE_MENU, EMPTY_LIBRARY, newProject, libraryRows, savedLine, saveAsView, hashOf, type FileAction } from './logic/files';
+import { FILE_MENU, EMPTY_LIBRARY, newProject, libraryRows, savedLine, saveAsView, hashOf, previewAskText, type FileAction } from './logic/files';
 import { Icon } from './ui';
 import { StartSheet } from './start';
 import { DealsScreen, ExamplesScreen, ExampleGrid, KITS_EVENT } from './kits';
@@ -57,7 +57,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
   /** SG3 (R304, D5): a growth Time preview is open, so what is on screen is a what-if. Save, Share and Download first ask Keep / Discard; Cancel stays in the preview and does nothing. true = go ahead (the preview is closed). */
   const settlePreview = async (verb: string): Promise<boolean> => {
     if (!store.preview) return true;
-    const v = await ask({ title: 'Keep the grown tank?', text: `The Plants panel is showing a growth preview, not your design yet. Keep makes the grown tank your design and ${verb} it. Discard ${verb}s the tank as it was before the preview. Cancel stays in the preview and ${verb}s nothing.`,
+    const v = await ask({ title: 'Keep the grown tank?', text: previewAskText(verb),
       actions: [{ label: 'Cancel', value: 'cancel' }, { label: 'Discard', value: 'discard' }, { label: 'Keep', value: 'keep', primary: true }] });
     if (v !== 'keep' && v !== 'discard') return false;
     const p = store.preview;   // (the answer may have come after the preview ended: nothing left to close)

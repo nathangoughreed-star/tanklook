@@ -1,0 +1,87 @@
+{
+ "fixtures": 44,
+ "rowsChanged": 30,
+ "pillChanged": [
+  "pleco-neon"
+ ],
+ "changedIds": [
+  "ex-iwagumi",
+  "ex-reef",
+  "ex-clownnano",
+  "st-ember-nano",
+  "st-danio",
+  "st-clown-nano",
+  "axolotl-5g",
+  "axolotl-alone",
+  "arowana-neon",
+  "neon-arowana",
+  "arowana-cherryshrimp",
+  "pleco-neon",
+  "yellowtang-chromis",
+  "yellowtang-alone",
+  "comets-2",
+  "goldfish-rooted",
+  "silverdollar-plants",
+  "jackdempsey-plants",
+  "oscar-20l",
+  "oscar-alone",
+  "carpet-amazonia",
+  "carpet-pea",
+  "all-mbuna",
+  "discus-86",
+  "hornwort-82",
+  "krib-convict-30b",
+  "angel-neon",
+  "gbr-plants",
+  "mystery-molly-plants",
+  "hornwort-84"
+ ],
+ "regenerated": {
+  "matrix fixtures": {
+   "stockLoadCross100": 0,
+   "filtrationBarCross100": 1,
+   "wcStateChanges": 6,
+   "filterChanged": 3,
+   "overLoadOff": 1,
+   "overLoadOn": 1,
+   "filtOver100Off": 0,
+   "filtOver100On": 1,
+   "n": 44
+  },
+  "starter sweep (selected filters)": {
+   "stockLoadCross100": 6,
+   "filtrationBarCross100": 11,
+   "wcStateChanges": 30,
+   "filterChanged": 22,
+   "overLoadOff": 202,
+   "overLoadOn": 202,
+   "filtOver100Off": 21,
+   "filtOver100On": 26,
+   "n": 360
+  }
+ },
+ "fixed": {
+  "matrix fixtures": {
+   "stockLoadCross100": 3,
+   "filtrationBarCross100": 4,
+   "wcStateChanges": 6,
+   "filterChanged": 0,
+   "overLoadOff": 1,
+   "overLoadOn": 4,
+   "filtOver100Off": 0,
+   "filtOver100On": 4,
+   "n": 44
+  },
+  "starter sweep (selected filters)": {
+   "stockLoadCross100": 4,
+   "filtrationBarCross100": 14,
+   "wcStateChanges": 30,
+   "filterChanged": 0,
+   "overLoadOff": 202,
+   "overLoadOn": 206,
+   "filtOver100Off": 21,
+   "filtOver100On": 35,
+   "n": 360
+  }
+ }
+}
