@@ -1,0 +1,296 @@
+[
+ {
+  "substrate": "ADA Aqua Soil Amazonia",
+  "state": "off",
+  "hint": "",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add",
+   "gated": false,
+   "title": "A low carpet plant."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add",
+   "gated": false,
+   "title": "A big rosette."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add",
+   "gated": false,
+   "title": "A low rosette of wavy bronze-green leaves (C. wendtii)."
+  },
+  "greyed": "Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "ADA Aqua Soil Amazonia",
+  "state": "fit-noCO2-noferts",
+  "hint": "Grayed: does not do well at 106 PAR with nothing added. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / needs liquid ferts (would help: open to liquid ferts) / Add anyway",
+   "gated": true,
+   "title": "needs liquid ferts (would help: open to liquid ferts). Still addable: Add anyway."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / over 60 PAR without CO2 its leaves collect algae (would help: dim the light, open to CO2) / Add anyway",
+   "gated": true,
+   "title": "over 60 PAR without CO2 its leaves collect algae (would help: dim the light, open to CO2). Still addable: Add anyway."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / over 50 PAR without CO2 its leaves collect algae (would help: dim the light, open to CO2) / Add anyway",
+   "gated": true,
+   "title": "over 50 PAR without CO2 its leaves collect algae (would help: dim the light, open to CO2). Still addable: Add anyway."
+  },
+  "greyed": "· 18 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "ADA Aqua Soil Amazonia",
+  "state": "fit-inject-liquid-tabs",
+  "hint": "Grayed: does not do well at 106 PAR with CO2 injection, liquid ferts, root tabs. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add",
+   "gated": false,
+   "title": "A low carpet plant."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add",
+   "gated": false,
+   "title": "A big rosette."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add",
+   "gated": false,
+   "title": "A low rosette of wavy bronze-green leaves (C. wendtii)."
+  },
+  "greyed": "· 1 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "ADA Aqua Soil Amazonia",
+  "state": "fit-liquidC-liquidferts",
+  "hint": "Grayed: does not do well at 106 PAR with liquid carbon, liquid ferts. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add",
+   "gated": false,
+   "title": "A low carpet plant."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add",
+   "gated": false,
+   "title": "A big rosette."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add",
+   "gated": false,
+   "title": "A low rosette of wavy bronze-green leaves (C. wendtii)."
+  },
+  "greyed": "· 4 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "pea gravel",
+  "state": "off",
+  "hint": "",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add",
+   "gated": false,
+   "title": "A low carpet plant."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add",
+   "gated": false,
+   "title": "A big rosette."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add",
+   "gated": false,
+   "title": "A low rosette of wavy bronze-green leaves (C. wendtii)."
+  },
+  "greyed": "Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "pea gravel",
+  "state": "fit-noCO2-noferts",
+  "hint": "Grayed: does not do well at 111 PAR with nothing added. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / needs liquid ferts; needs sand, fine gravel or soil to root in (would help: open to liquid ferts, fine substrate) / Add anyway",
+   "gated": true,
+   "title": "needs liquid ferts; needs sand, fine gravel or soil to root in (would help: open to liquid ferts, fine substrate). Still addable: Add anyway."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)) / Add anyway",
+   "gated": true,
+   "title": "needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)). Still addable: Add anyway."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)) / Add anyway",
+   "gated": true,
+   "title": "needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)). Still addable: Add anyway."
+  },
+  "greyed": "· 19 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "pea gravel",
+  "state": "fit-inject-liquid-tabs",
+  "hint": "Grayed: does not do well at 111 PAR with CO2 injection, liquid ferts, root tabs. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / needs sand, fine gravel or soil to root in (would help: fine substrate) / Add anyway",
+   "gated": true,
+   "title": "needs sand, fine gravel or soil to root in (would help: fine substrate). Still addable: Add anyway."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add",
+   "gated": false,
+   "title": "A big rosette."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add",
+   "gated": false,
+   "title": "A low rosette of wavy bronze-green leaves (C. wendtii)."
+  },
+  "greyed": "· 3 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "pea gravel",
+  "state": "fit-liquidC-liquidferts",
+  "hint": "Grayed: does not do well at 111 PAR with liquid carbon, liquid ferts. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / needs sand, fine gravel or soil to root in (would help: fine substrate) / Add anyway",
+   "gated": true,
+   "title": "needs sand, fine gravel or soil to root in (would help: fine substrate). Still addable: Add anyway."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)) / Add anyway",
+   "gated": true,
+   "title": "needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)). Still addable: Add anyway."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)) / Add anyway",
+   "gated": true,
+   "title": "needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)). Still addable: Add anyway."
+  },
+  "greyed": "· 12 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "play sand",
+  "state": "off",
+  "hint": "",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add",
+   "gated": false,
+   "title": "A low carpet plant."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add",
+   "gated": false,
+   "title": "A big rosette."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add",
+   "gated": false,
+   "title": "A low rosette of wavy bronze-green leaves (C. wendtii)."
+  },
+  "greyed": "Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "play sand",
+  "state": "fit-noCO2-noferts",
+  "hint": "Grayed: does not do well at 106 PAR with nothing added. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / needs liquid ferts (would help: open to liquid ferts) / Add anyway",
+   "gated": true,
+   "title": "needs liquid ferts (would help: open to liquid ferts). Still addable: Add anyway."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)) / Add anyway",
+   "gated": true,
+   "title": "needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)). Still addable: Add anyway."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)) / Add anyway",
+   "gated": true,
+   "title": "needs root tabs in plain gravel or sand (would help: open to root tabs (or aqua soil)). Still addable: Add anyway."
+  },
+  "greyed": "· 19 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "play sand",
+  "state": "fit-inject-liquid-tabs",
+  "hint": "Grayed: does not do well at 106 PAR with CO2 injection, liquid ferts, root tabs. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add",
+   "gated": false,
+   "title": "A low carpet plant."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add",
+   "gated": false,
+   "title": "A big rosette."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add",
+   "gated": false,
+   "title": "A low rosette of wavy bronze-green leaves (C. wendtii)."
+  },
+  "greyed": "· 1 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "Eco-Complete",
+  "state": "off",
+  "hint": "",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add",
+   "gated": false,
+   "title": "A low carpet plant."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add",
+   "gated": false,
+   "title": "A big rosette."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add",
+   "gated": false,
+   "title": "A low rosette of wavy bronze-green leaves (C. wendtii)."
+  },
+  "greyed": "Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "Eco-Complete",
+  "state": "fit-noCO2-noferts",
+  "hint": "Grayed: does not do well at 106 PAR with nothing added. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / needs liquid ferts (would help: open to liquid ferts) / Add anyway",
+   "gated": true,
+   "title": "needs liquid ferts (would help: open to liquid ferts). Still addable: Add anyway."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / over 60 PAR without CO2 its leaves collect algae (would help: dim the light, open to CO2) / Add anyway",
+   "gated": true,
+   "title": "over 60 PAR without CO2 its leaves collect algae (would help: dim the light, open to CO2). Still addable: Add anyway."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / over 50 PAR without CO2 its leaves collect algae (would help: dim the light, open to CO2) / Add anyway",
+   "gated": true,
+   "title": "over 50 PAR without CO2 its leaves collect algae (would help: dim the light, open to CO2). Still addable: Add anyway."
+  },
+  "greyed": "· 18 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ },
+ {
+  "substrate": "Eco-Complete",
+  "state": "fit-inject-liquid-tabs",
+  "hint": "Grayed: does not do well at 106 PAR with CO2 injection, liquid ferts, root tabs. Each says what would bring it back.",
+  "Carpet patch": {
+   "text": "i / Carpet patch / spreads to 15.7″ / Expert / High light / Add",
+   "gated": false,
+   "title": "A low carpet plant."
+  },
+  "Amazon sword": {
+   "text": "i / Amazon sword / to 23.6″ tall / Beginner / Medium light / Add",
+   "gated": false,
+   "title": "A big rosette."
+  },
+  "Cryptocoryne": {
+   "text": "i / Cryptocoryne / to 11.8″ tall / Beginner / Low light / Add",
+   "gated": false,
+   "title": "A low rosette of wavy bronze-green leaves (C. wendtii)."
+  },
+  "greyed": "· 1 greyed | Greyed plants do not suit the tank's light and care, each with its reason. They can still be added."
+ }
+]

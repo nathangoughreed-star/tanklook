@@ -66,7 +66,7 @@ export async function run01D(ctx) {
       check(ctx, 'D2: "Download the copy" file is byte-identical to the original malformed autosave', !!file && readFileSync(file, 'utf8') === BAD, file ? `${readFileSync(file, 'utf8').length} chars` : 'no file');
       await F.addPlant(t, 'Cryptocoryne'); await sleep(2000);
       const st2 = await t.storage();
-      check(ctx, 'D2: a real edit then writes a readable design to the slot while the original stays under the unreadable key', st2[SLOT] !== BAD && !!variantsOf(st2[SLOT]) !== null && st2[UNREAD] === BAD, `slot ${st2[SLOT] ? st2[SLOT].length : 0} chars; unreadable intact ${st2[UNREAD] === BAD}`);
+      check(ctx, 'D2: a real edit then writes a readable design (parses, holds the added plant) to the slot while the original stays under the unreadable key', st2[SLOT] !== BAD && /crypt/.test(variantsOf(st2[SLOT])) && st2[UNREAD] === BAD, `slot ${st2[SLOT] ? st2[SLOT].length : 0} chars; unreadable intact ${st2[UNREAD] === BAD}`);
       await t.shot(join(ctx.out, 'd2-after-edit.jpg'));
     } finally { b.close(); } }
   // ---------------- D3

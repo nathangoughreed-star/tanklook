@@ -35,7 +35,7 @@ export async function addSchool(t, search, nameRe, addRe) {
 export async function addPlant(t, nameRe) { await t.clickText('^Plants$'); await sleep(1500); await t.clickWithin(nameRe, '^Add$'); await sleep(1200); await t.clickText('^Done$'); await sleep(800); }
 /** Hardscape > Objects > click the tile (the placed piece is selected), optionally press its Keep */
 export async function addRock(t, nameRe = '^River stone', { keep = false } = {}) {
-  await t.clickText('^Hardscape$'); await sleep(1000); await t.clickText('^Objects$'); await sleep(800); await t.clickLabel(nameRe); await sleep(1200);
+  await t.clickText('^Hardscape$'); await sleep(1000); await t.waitFor(`!/Loading [A-Za-z]/.test(document.body.innerText)`, 20000); await sleep(600); await t.clickText('^Objects$'); await sleep(800); await t.clickLabel(nameRe); await sleep(1200);
   if (keep) { await t.click('button', '^Keep$'); await sleep(500); }
   await t.clickText('^Done$'); await sleep(800);
 }

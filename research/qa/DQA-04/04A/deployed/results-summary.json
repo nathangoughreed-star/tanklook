@@ -1,0 +1,120 @@
+{
+ "id": "04A",
+ "batch": "DQA-04",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "results": [
+  {
+   "step": "step 0 planned: page text (card)",
+   "verdict": "INFO",
+   "note": " / Each check in the top bar opens the reasons behind it: Habitat, Cost, Water and Notes. / My animal tank · Tank 15.7 × 7.7 in, 5.1 gal of water / $118 to set up · $7/mo · 35 min/wk / Problem 34% · limited by swimming room. Comfortable: under the 75% mark. / Filter not chosen: a filter sized for this tank is strongly recommended / Choose a filter / Make it mine / Pick different animals / New tank planned around your animals. Undo brings the previous project back."
+  },
+  {
+   "step": "step 0 Habitat verdict",
+   "verdict": "INFO",
+   "note": "Habitat Problem"
+  },
+  {
+   "step": "step 0: planned betta tank reads Problem (recorded start state)",
+   "verdict": "PASS",
+   "note": "Habitat Problem"
+  },
+  {
+   "step": "Habitat check 0-planned: verdict + Environment section",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Problem / Tank ... Environment / Problem / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Filter not chosen: a filter sized for this tank is strongly recommended / Behavior / Compatible / Spatial fullness / Compatible / 34% · limited by swimming room. C"
+  },
+  {
+   "step": "step 1 \"Choose a filter\" link opens (page text after the workspace loaded)",
+   "verdict": "INFO",
+   "note": "TankLook / · / My animal tank / Habitat / Problem / $118 / · $7/mo · 35 min/wk / 80 °F / fits / Notes / 3 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Equipment / Filter, light, heater and the rest / Live: edits change your tank now / ↶ Revert this visit / Done / Filter / Generic filter / Heater / Generic heater / Light / Novique Clip-On Light 8W, 1-5 gal / Conditioner / Generic water conditioner / Walstad / Low-tec"
+  },
+  {
+   "step": "step 1 first filter \"Use\" pressed",
+   "verdict": "INFO",
+   "note": "true"
+  },
+  {
+   "step": "after filter: Habitat verdict",
+   "verdict": "INFO",
+   "note": "Habitat Problem"
+  },
+  {
+   "step": "Habitat check 1-after-filter: verdict + Environment section",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Problem / Tank ... Environment / Problem / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Behavior / Compatible / Spatial fullness / Compatible / 34% · limited by swimming room. Comfortable: under the 75% mark. / AqAdvisor / Check / AqAdvisor ↗ / Read-o"
+  },
+  {
+   "step": "step 2 Tank section lid warning (verbatim)",
+   "verdict": "INFO",
+   "note": "Problem: Betta needs a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm. Add a glass top (about $18)"
+  },
+  {
+   "step": "step 2 lid fix link(s)",
+   "verdict": "INFO",
+   "note": "[{\"text\":\"Add a glass top (about $18)\",\"title\":\"Changes the lid from Open to a glass top (about $18). It keeps the animals in and the heat and water in. Nothing else changes.\"}]"
+  },
+  {
+   "step": "step 2 after the lid fix link: page text",
+   "verdict": "INFO",
+   "note": "TankLook / · / My animal tank / Habitat / Compatible / $135 / · $6/mo · 35 min/wk / 80 °F / fits / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Tank / Model, water, stand, lid, background / Live: edits change your tank now / Ideas for Tank / ↶ Revert this visit / Done / Tank / standard 5 gal / Dimensions / 15.7 × 7.7 × 9.8 in / Volume / 5.1 gal inside the glass / Water / Freshwater / Lid and top / Glass li"
+  },
+  {
+   "step": "after lid step: Habitat verdict",
+   "verdict": "INFO",
+   "note": "Habitat Compatible"
+  },
+  {
+   "step": "Habitat check 2-after-lid: verdict + Environment section",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Compatible / T ... Environment / Compatible / Behavior / Compatible / Spatial fullness / Compatible / 34% · limited by swimming room. Comfortable: under the 75% mark. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section. / How we calculate: the "
+  },
+  {
+   "step": "step 3 heater Use pressed",
+   "verdict": "INFO",
+   "note": "true"
+  },
+  {
+   "step": "after heater: Habitat verdict",
+   "verdict": "INFO",
+   "note": "Habitat Compatible"
+  },
+  {
+   "step": "after heater: header",
+   "verdict": "INFO",
+   "note": "TankLook / · / My animal tank / Habitat / Compatible / $140 / · $6/mo · 35 min/wk / 80 °F / fits / Notes / 0 / View ▾ / Save"
+  },
+  {
+   "step": "Habitat check 3-after-heater: verdict + Environment section",
+   "verdict": "INFO",
+   "note": "Habitat check / VERDICT / Compatible / T ... Environment / Compatible / Behavior / Compatible / Spatial fullness / Compatible / 34% · limited by swimming room. Comfortable: under the 75% mark. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section. / How we calculate: the "
+  },
+  {
+   "step": "Discover (tank held, setup complete): text",
+   "verdict": "INFO",
+   "note": "All modes / Whole tank / Looking at the whole design · 1 kept, 2 open / / Complete setups side by side / / Show another / / The tank stays as it is. Let Discover pick a different tank / / Freshwater tank: Betta / Changes Equipment and settings that go with it / Fake but Natural / Adds animals: Betta, Nerite snail (zebra) · Removes animals: Betta · Adds plants: 5 Silk stem plant, Silk moss mat / Freshwater tank: Betta / Changes Equipment and settings that go with it / Apply / Keep / Show another / / Only 2 setups fit."
+  },
+  {
+   "step": "Discover outcome",
+   "verdict": "INFO",
+   "note": "setups offered"
+  },
+  {
+   "step": "Verdict sequence (Habitat pill)",
+   "verdict": "INFO",
+   "note": "0 planned: Habitat Problem | 1 filter: Habitat Problem | 2 lid: Habitat Compatible | 3 heater: Habitat Compatible"
+  },
+  {
+   "step": "after filter, lid and heater steps the Habitat verdict no longer reads Problem",
+   "verdict": "PASS",
+   "note": "lid link used: true; final Habitat Compatible"
+  },
+  {
+   "step": "console",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 68
+}

@@ -45,7 +45,7 @@ export const T0 = s => s.tanks?.[s.active ?? 0] ?? s;
 export const gearOf = s => { const T = T0(s); return { light: T.light?.product ?? null, lightKept: T.brief?.project?.gear?.light?.locked ?? null, lightCount: T.light?.count, filter: T.brief?.project?.gear?.filter ?? null, heater: T.brief?.project?.gear?.heater ?? null, techFilters: T.tech?.filters ?? null, techHeaters: T.tech?.heaters ?? null, locks: T.locks ?? null }; };
 
 /** Discover: open the section, optional scope ("Ideas for X" is reached through that section's header button), pick a mode */
-export async function openDiscover(t) { await t.clickText('^Discover$'); await sleep(1200); }
+export async function openDiscover(t) { await nav(t, 'Discover'); }
 export async function pickMode(t, re) { await t.click('button.mode', re); await sleep(600); }
 export const discoverText = t => t.ev(`(document.querySelector('.discover') || {}).innerText || ''`);
 export const previewRows = t => t.ev(`[...document.querySelectorAll('.discover .card.preview li')].map(e => e.innerText.trim())`);
@@ -90,4 +90,10 @@ export async function showIdea(t, first) {
 export function outsidePlants(s) {
   const T = T0(s); const items = (T.items ?? []).filter(i => i.kind !== 'plant');
   return F.designKey({ tank: T.tank, product: T.product, fish: T.fish, items, substrate: T.substrate, locks: T.locks, tech: T.tech, light: T.light, water: T.water });
+}
+
+/** open a section from the nav: desktop shows it directly, a phone puts the less-used ones under More */
+export async function nav(t, name) {
+  if (await t.clickText("^" + name + "$", { optional: true })) { await sleep(1200); return; }
+  await t.clickText("^More$"); await sleep(700); await t.clickText("^" + name + "$"); await sleep(1200);
 }

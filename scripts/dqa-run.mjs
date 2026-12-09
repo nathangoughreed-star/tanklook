@@ -8,9 +8,9 @@ import { serve } from './dqa-lib.mjs';
 import { SHA, quietConsole } from './dqa-flow.mjs';
 
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : a[i + 1]; };
-const which = a.find(x => !x.startsWith('--') && /^0[12][A-H]$/.test(x)) ?? a[0];
+const which = a.find(x => !x.startsWith('--') && /^0[1-5][A-H]$/.test(x)) ?? a[0];
 const URL_ = arg('url', 'http://127.0.0.1:5731/'), MODE = arg('mode', URL_.includes('127.0.0.1') ? 'local-production' : 'deployed');
-const batch = which.startsWith('01') ? 'DQA-01' : 'DQA-02';
+const batch = which.startsWith('05') ? 'QA-005-006-retest' : 'DQA-0' + which[1];
 export const OUT = join('research/qa', batch, which, MODE + (arg('tag', '') ? '-' + arg('tag', '') : '')); mkdirSync(OUT, { recursive: true });
 
 const srv = URL_.includes('127.0.0.1') ? await serve('dist', 5731) : null;
