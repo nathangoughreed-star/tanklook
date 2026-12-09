@@ -170,8 +170,9 @@ export function costView(D: Demand, k = 8, ctx?: { S: TankSetup; P: UserProfile 
     prices: D.items.filter(i => i.setup && (i.yours || setupOf(i) >= 0.5)).map(i => ({ key: i.key, label: (i.label.replace(/ \(your figure\)$/, '').replace('; your figure)', ')')) + (i.n && i.n > 1 ? ` × ${i.n}` : ''), usd: Math.round(setupOf(i)), guess: Math.round(i.guessUsd ?? setupOf(i)), yours: !!i.yours })),
     setup: usd(t.setupUsd), monthly: `${usd(t.upkeepUsdMo)}/mo`, minutes: `${fmtMin(t.minPerWeek)}/wk`,
     risk: Math.round(t.risk * 10) / 10, riskWord: ctx && lifeSupportOf(ctx.S).length ? `Incomplete: ${lifeSupportOf(ctx.S).map(m => m.label.replace(/^a /, '')).join(' and ')} not chosen` : riskWord(t.risk), // HV: a tank missing life support is never "Easy"
-    rows: D.items.filter(i => (i.setup?.mode ?? 0) >= 0.5).sort((a, b) => b.setup!.mode - a.setup!.mode).slice(0, k)
-      .map(i => ({ label: i.n && i.n > 1 ? `${i.label} × ${i.n}` : i.label, setup: usd(i.setup!.mode) })),
+    // QA15 (R348b): each line is what the set-up total adds for it (setupOf: mean x the store price level, a typed figure exact), the same figure as the price fields and the set-up breakdown; it was the bare mode, so a $41 override moved the line by $67 and the header by $73
+    rows: D.items.filter(i => setupOf(i) >= 0.5).sort((a, b) => setupOf(b) - setupOf(a)).slice(0, k)
+      .map(i => ({ label: i.n && i.n > 1 ? `${i.label} × ${i.n}` : i.label, setup: usd(setupOf(i)) })),
     lower: () => (ctx ? lowerIt(ctx.S, ctx.P) : []),
     detail: (bar: DBar) => ctx ? breakdownOf(D, ctx.S, ctx.P, bar) : { title: BREAK_TITLE[bar], rows: [], warnings: [], empty: 'Nothing in this tank adds to it.' },
   };

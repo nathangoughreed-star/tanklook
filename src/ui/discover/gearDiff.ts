@@ -4,6 +4,7 @@ import type { TankSetup } from '../../scene/types';
 import { techOf, optionDef, TECH_ROWS, type FilterUnit, type HeaterUnit } from '../../scene/tech';
 import { filterProduct, heaterProduct, lightProduct } from '../../data/gearCatalog';
 import type { BuyLine } from '../../scene/equipPlan';
+import { wattsOf } from '../../scene/lightout';
 
 export interface GearLine { verb: 'add' | 'remove' | 'change'; text: string }
 export interface GearFacts { toBuy?: BuyLine[]; mustUse?: string[] }
@@ -13,7 +14,7 @@ const none = (s?: string) => !s || s === 'none';
 const tally = (names: string[]) => { const m = new Map<string, number>(); for (const n of names) m.set(n, (m.get(n) ?? 0) + 1); return [...m].map(([n, k]) => k > 1 ? `${k} x ${n}` : n); };
 
 const brandModel = (p: { brand: string; model: string }) => p.model.toLowerCase().startsWith(p.brand.toLowerCase()) ? p.model : `${p.brand} ${p.model}`;
-const lightName = (S: TankSetup) => { const l = S.light, p = lightProduct(l.product); return p ? brandModel(p) : `${l.count > 1 ? l.count + ' x ' : ''}${l.type} light, ${Math.round(l.watts ?? 0)} W`; };
+const lightName = (S: TankSetup) => { const l = S.light, p = lightProduct(l.product); return p ? brandModel(p) : l.type === 'flat' ? 'no light (room light only)' : `${l.count > 1 ? l.count + ' x ' : ''}${l.type} light, ${Math.round(wattsOf(S))} W`; };   // QA15: 'flat' is the fixture that means no lamp (0 W is right, the word was misleading); other fixtures show their real draw, typical when unset
 const filterName = (u: FilterUnit) => { const p = filterProduct(u.product); return p ? brandModel(p) : (l => /filter/i.test(l) ? l : `${l} filter`)(optionDef('filter', u.kind)?.label ?? u.kind); };
 const heaterName = (u: HeaterUnit) => { const p = heaterProduct(u.product); return p ? brandModel(p) : u.w ? `${Math.round(u.w)} W heater` : 'Heater'; };
 
