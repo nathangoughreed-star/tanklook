@@ -12,7 +12,8 @@ import { TABS, type Tab } from '../../scene/scope';
 import { isGearKept } from '../../scene/gearOwn';
 import { SUBSTRATE_KEYS, HARDSCAPE_KEYS, lockObject, lockRoster, unlockObject, unlockRoster, lockViolations, locksOf, isLocked, gearPart, type GearLock } from '../../scene/locks';
 import { foreignPieces, type AttrLock } from '../../scene/attrs';
-import { applyProposal, checkProposal, deltaBetween, type Proposal } from '../../scene/proposal';
+import { applyProposal, checkProposal, deltaBetween, previewProposal, type Proposal } from '../../scene/proposal';
+import { gearLines } from '../discover/gearDiff';
 import { ensureUids, newUid } from '../../scene/uid';
 import { getSpecies } from '../../data/species';
 import { diffRows, TAB_LABEL, type DiffRow } from '../discover/logic';
@@ -215,10 +216,10 @@ export function makePlan(store: Store, rec: CandidateRecord, s: DiscoverySession
   if (delta.set) { for (const k of ['locks', 'brief', 'constraints', 'camera', 'render', 'discoverOn'] as const) delete (delta.set as Record<string, unknown>)[k]; if (!Object.keys(delta.set).length) delete delta.set; }
   const proposal: Proposal = { baseRev: store.rev, scope: [...TABS], delta, summary: rec.facts.title };
   const chk = checkProposal(store.tank, proposal, store.effTank);
-  const gear = delta.set ? Object.keys(delta.set).filter(k => !['tank', 'substrate', 'terrain', 'patches'].includes(k)) : [];
+  const after = previewProposal(store.tank, proposal);
   const rows = diffRows(store.tank, { ...proposal, gear: [] } as unknown as DiscoveryProposal);
   return {
-    rec, proposal, rows: gear.length ? [...rows, { tab: 'gear', verb: 'change', text: 'Equipment and settings that go with it' }] : rows,
+    rec, proposal, rows: [...rows, ...gearLines(store.tank, after, rec.facts).map(g => ({ tab: 'gear' as const, ...g }))],
     outside: chk.touches.tabs.filter(t => !s.scope.includes(t)), conflicts: chk.violations.map(v => v.detail), buy: rec.facts.toBuy,
   };
 }

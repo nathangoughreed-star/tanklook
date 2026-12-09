@@ -1,0 +1,82 @@
+{
+ "variant": "after",
+ "case": "index",
+ "injected": "INJECTED: setItem on tanklook.library throws after A's payload is removed",
+ "ver": "Edg/158.0.4370.61",
+ "afterSaves": {
+  "label": "saved A then B (B current)",
+  "indexNames": [
+   "QA-B",
+   "QA-A"
+  ],
+  "indexBytes": 19029,
+  "payloadKeys": [
+   "mxg8halunavq:1449B:QA-B",
+   "mxg8h7w1dfdo:1449B:QA-A"
+  ],
+  "current": "mxg8halunavq"
+ },
+ "afterOpenA": {
+  "label": "A opened (A current)",
+  "indexNames": [
+   "QA-B",
+   "QA-A"
+  ],
+  "indexBytes": 19029,
+  "payloadKeys": [
+   "mxg8halunavq:1449B:QA-B",
+   "mxg8h7w1dfdo:1449B:QA-A"
+  ],
+  "current": "mxg8h7w1dfdo"
+ },
+ "inject": "patched",
+ "listBefore": [
+  "QA-B / Dec 9, 2026, 9:38 AM",
+  "QA-A / Dec 9, 2026, 9:38 AM · open now"
+ ],
+ "listAfterDelete": [
+  "QA-B / Dec 9, 2026, 9:38 AM"
+ ],
+ "toast": "Deleted “QA-A”, but this browser could not update the saved list. The tank is gone and will not be offered; the list tidies itself the next time storage allows.",
+ "dialogText": "Open\nSaved tanks (1)\nExample tanks\nFile or link\nQA-B\nDec 9, 2026, 9:38 AM\nDelete",
+ "afterDelete": {
+  "label": "right after Delete for good",
+  "indexNames": [
+   "QA-B",
+   "QA-A"
+  ],
+  "indexBytes": 19029,
+  "payloadKeys": [
+   "mxg8halunavq:1449B:QA-B"
+  ],
+  "current": null
+ },
+ "afterReload": {
+  "label": "after reload (before opening the list)",
+  "indexNames": [
+   "QA-B",
+   "QA-A"
+  ],
+  "indexBytes": 19029,
+  "payloadKeys": [
+   "mxg8halunavq:1449B:QA-B"
+  ],
+  "current": null
+ },
+ "listAfterReload": [
+  "QA-B / Dec 9, 2026, 9:38 AM"
+ ],
+ "afterReloadList": {
+  "label": "after reload + list opened (orphan repair runs on listing)",
+  "indexNames": [
+   "QA-B",
+   "QA-A"
+  ],
+  "indexBytes": 19029,
+  "payloadKeys": [
+   "mxg8halunavq:1449B:QA-B"
+  ],
+  "current": null
+ },
+ "consoleErr": []
+}

@@ -12,7 +12,7 @@ import { grazerLevel, grazerShort } from '../data/grazers';
 import { getSpecies, type Species } from '../data/species';
 import { predationUnresearched, whysAnimal } from '../scene/animalfit';
 import { volume } from '../scene/physics';
-import { nitrogenV2 } from '../scene/nitrogen';
+import { nitrogenV2, nitrateFailureText } from '../scene/nitrogen';
 import { pairingIn } from '../scene/pairs';
 import { IDEAL_MAX, isOver, countsAgainstWater, stockingMemo, type Stocking } from '../scene/stocking';
 import { minDataOf, notesIn, reasonIn, recommendedOf, sameInPrint, tankMinimum, volCautionIn, type MinRow, type TankMinimum } from '../scene/tankMin';
@@ -233,7 +233,7 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
   if (r.contributors.length) {
     const wc = r.nitrogen.waterChange.state;
     // EV4 (R225): the 40 ppm target is a hobby rule of thumb with no cited source for any species here, and it fired Problem on most heavily stocked tanks, so it is a Caution (capped: generators still avoid it)
-    if (wc === 'failure') { add('environment', 'caution', `${nitrogenV2() ? 'In the modeled weekly change, water changes (with the tap nitrate you entered) cannot hold nitrate near 40 ppm for this stock' : 'Water changes cannot hold nitrate near 40 ppm for this stock'} (see the nitrate line). ${NITRATE_EVIDENCE}`); by.environment[by.environment.length - 1].capped = true; }
+    if (wc === 'failure') { add('environment', 'caution', `${nitrogenV2() ? nitrateFailureText(r.nitrogen.waterChange, S.water.tapNitrate) : 'Water changes cannot hold nitrate near 40 ppm for this stock'} (see the nitrate line). ${NITRATE_EVIDENCE}`); by.environment[by.environment.length - 1].capped = true; }
     else if (wc === 'high') add('environment', 'caution', `High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). ${NITRATE_EVIDENCE}`);
   }
 

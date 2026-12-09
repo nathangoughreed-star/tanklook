@@ -55,11 +55,11 @@ describe('P7 library: add / rename / delete', () => {
     const a = F.saveHere(named('A'), '', st), b = F.saveHere(named('B'), '', st);
     if (!a.ok || !b.ok) throw new Error('save');
     expect(F.libId(st)).toBe(b.entry.id);
-    expect(F.deleteSaved(a.entry.id, st)).toBe(true);
+    expect(F.deleteSaved(a.entry.id, st).ok).toBe(true);
     expect(F.libId(st)).toBe(b.entry.id);
-    expect(F.deleteSaved(b.entry.id, st)).toBe(true);
+    expect(F.deleteSaved(b.entry.id, st).ok).toBe(true);
     expect(F.libId(st)).toBeNull();
-    expect(F.deleteSaved('nope', st)).toBe(false);
+    expect(F.deleteSaved('nope', st).ok).toBe(false);
     expect(listLib(st)).toEqual([]);
   });
   it('a full or blocked store reports the reason and leaves the library alone', () => {

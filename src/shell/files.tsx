@@ -139,7 +139,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
       try { store.replace(o.scene); } catch { say('Could not open that tank.', true); return; }
       P7.setLibId(id); say(o.message, o.bad); replaced(); landed();
     },
-    deleteSaved(id) { P7.deleteSaved(id); set({}); },
+    deleteSaved(id) { const r = P7.deleteSaved(id); set({}); say(r.message, !r.ok); },
     async openExample(id) {
       const x = EXAMPLES.find(q => q.id === id); if (!x) return;
       const at = examplesInScope().findIndex(q => q.id === id); if (at >= 0) { void f.peekExample(at); return; }   // EV1: an example lands full-width on the tank with its result card, not on a settings form

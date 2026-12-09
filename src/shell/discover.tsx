@@ -25,7 +25,7 @@ import { Icon, Pill } from './ui';
 import { AnimalsSection } from './animals';
 
 const VERB = { add: 'Adds', remove: 'Removes', change: 'Changes' } as const;
-const rowText = (r: Preview['rows'][number]) => `${VERB[r.verb]} ${r.tab === 'gear' ? '' : TAB_LABEL[r.tab as Tab].toLowerCase() + ': '}${r.text}`;
+const rowText = (r: Preview['rows'][number]) => r.tab === 'gear' ? r.text : `${VERB[r.verb]} ${TAB_LABEL[r.tab as Tab].toLowerCase()}: ${r.text}`;
 const GAP_LABEL: Record<string, string> = { hardscape: 'Hardscape', plants: 'Plants', animals: 'Animals', substrate: 'Substrate' };
 
 export interface DiscoverProps {
@@ -134,7 +134,7 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
       {busy ? <Busy label="Looking for designs that fit" hint="Still looking. Bigger designs take a few seconds." /> : null}
       {gal ? <div class="gallery" role="group" aria-label="Complete setups">{gal.items.map((g, i) => (
         <button type="button" class={`card gal${i === gal.sel ? ' sel' : ''}`} aria-pressed={i === gal.sel} onClick={() => showBack(g)}>
-          <b class="t">{g.title}</b><span class="m">{g.rows.slice(0, 3).map(rowText).join(' · ') || 'No change'}</span></button>))}</div> : null}
+          <b class="t">{g.title}</b><span class="m">{(g.rows.slice(0, 3).map(rowText).join(' · ') + (g.rows.length > 3 ? ` · +${g.rows.length - 3} more` : '')) || 'No change'}</span></button>))}</div> : null}
       {p && !gal ? <div class="card preview"><b class="t">{p.title}</b>{p.stale ? <p class="hint bad" role="alert">Your design changed, so this preview is out of date. Show another.</p> : null}
         <ul>{p.rows.map(r => <li>{rowText(r)}</li>)}{p.rows.length ? null : <li>No change</li>}</ul>
         <Pill tone="neutral">{p.fit === 1 ? 'Only this one fits' : `${p.fit} designs fit`}</Pill></div> : null}
