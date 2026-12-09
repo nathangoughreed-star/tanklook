@@ -11,14 +11,14 @@ import { applyProposal, deltaBetween, type ApplyResult, type Proposal } from '..
 import { confine } from '../scene/discover';
 import { regenerate } from '../scene/starter';
 import type { Layer } from '../scene/items';
-import { atStake, hasWork } from './newTank';
+import { atStake, hasWork, sameAsSaved } from './newTank';
 
 export const ALL_TABS: readonly Tab[] = ['tank', 'animals', 'plants', 'hardscape', 'substrate'];
 
 /** Does any tank in the scene hold a lock (object or roster)? A lock is a decision the person made: replacing the project loses it. */
 export const hasLocks = (scene: Scene): boolean => scene.tanks.some(t => !!t.locks && (t.locks.objects.length > 0 || t.locks.roster.length > 0));
 /** Something a new project would throw away: work, or locks, not already saved as it stands. */
-export const needsAsk = (scene: Scene, savedText?: string | null): boolean => (hasWork(scene) || hasLocks(scene)) && JSON.stringify(scene) !== savedText;
+export const needsAsk = (scene: Scene, savedText?: string | null): boolean => (hasWork(scene) || hasLocks(scene)) && !sameAsSaved(scene, savedText);
 export { atStake };
 
 /** The ask-first hook: the page sets the real dialog (Save copy / Replace / Cancel); tests set a spy. Resolves true to go ahead. */

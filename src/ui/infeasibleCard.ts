@@ -148,8 +148,8 @@ export const conflictCardHtml = (c: ConflictCardIn): string => {
   const plain = [...new Set(c.conflicts.map(t => t.replace(/^[a-z ]+ #\d+: /i, '')))];   // "plants #1: X" and "plants #2: X" say the same thing once
   const why = plain.length ? `<ul class="dq12-why">${plain.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
   const keep = c.kept ? `<p class="dq12-kept">You kept: ${esc(c.kept)}.</p>` : '';
-  const btn = c.relaxations.filter(r => r.act), said = c.relaxations.filter(r => !r.act);
-  const fix = btn.length ? `<p class="dq12-lead">Smallest changes that could help. Each button changes one thing, then Discover looks again; nothing changes until you press one.</p><div class="dq12-fixes">${c.relaxations.map((r, i) => r.act ? `<button type="button" data-a="relax" data-i="${i}">${esc(r.label)}</button>` : '').join('')}</div>` : '';
-  const sayText = said.length ? `<div class="dq12-said">${said.map(r => `<span class="dq10-said">${esc(r.label)} (change it yourself)</span>`).join('')}</div>` : '';
+  const named = c.relaxations.filter(r => r.label.trim()), btn = named.filter(r => r.act), said = named.filter(r => !r.act);   // QA6: a blank label would draw an empty bar
+  const fix = btn.length ? `<p class="dq12-lead">Smallest changes that could help. Each button changes one thing, then Discover looks again; nothing changes until you press one.</p><div class="dq12-fixes">${c.relaxations.map((r, i) => r.act && r.label.trim() ? `<button type="button" class="btn dq12-fix" data-a="relax" data-i="${i}">${esc(r.label)}</button>` : '').join('')}</div>` : '';
+  const sayText = said.length ? `<ul class="dq12-said">${said.map(r => `<li class="dq10-said">${esc(r.label)} (change it yourself)</li>`).join('')}</ul>` : '';
   return `<div class="dq10-nofit dq12-card" role="alert"><b>${esc(c.title ?? 'No design fits')}</b>${keep}${why}${fix}${sayText}</div>`;
 };

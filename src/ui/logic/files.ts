@@ -8,6 +8,7 @@ import { deleteFromLib, libText, listLib, loadFromLib, saveToLib, type LibEntry 
 import { sceneImageIds, withImages } from '../../scene/images';
 import { LONG_LINK } from '../../scene/share';
 import { needsAsk } from '../projectStart';
+import { sameAsSaved } from '../newTank';
 
 type St = Storage | undefined;
 const ls = (): St => { try { return globalThis.localStorage; } catch { return undefined; } };
@@ -35,7 +36,7 @@ export const when = (t: number): string => new Date(t).toLocaleString(undefined,
 /** The stored text of the saved tank this project came from (null when unsaved): a project saved as it stands has nothing to lose. */
 export const savedText = (st: St = ls()): string | null => { const id = libId(st); return id ? libText(id, st) : null; };
 /** True when the project is saved exactly as it stands (what New's "save first" checks after saving). */
-export const isSavedAsIs = (scene: Scene, st: St = ls()): boolean => { const now = libId(st); return !!now && JSON.stringify(scene) === libText(now, st); };
+export const isSavedAsIs = (scene: Scene, st: St = ls()): boolean => { const now = libId(st); return !!now && sameAsSaved(scene, libText(now, st)); };
 /** Would replacing the project lose work (unsaved edits or locks)? The caller asks only when this is true. */
 export const replaceNeedsAsk = (scene: Scene, st: St = ls()): boolean => needsAsk(scene, savedText(st));
 

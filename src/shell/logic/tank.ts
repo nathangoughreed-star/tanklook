@@ -239,6 +239,11 @@ export function productKey(S: TankSetup): string | undefined {
   return m ? optKey(m, v) : undefined;
 }
 
+/** QA6 (R343, DQA-02 O3): the tier the picker shows. A person's own pick (Common / All tanks) wins; a search reaches every tank; otherwise, when the Common tier is empty under the
+ *  current filters but every tank has matches (the oscar's "Tanks that fit" opens at 169+ gal, bigger than any classic size), All tanks shows instead of an empty list. */
+export const pickerShowsAll = (chosen: boolean | null, searching: boolean, commonCount: number, allCount: number): boolean =>
+  searching || (chosen ?? (commonCount === 0 && allCount > 0));
+
 export interface Commercial { rows: PickRow[]; total: number; /** no space set in Constraints: "Fits my space" cannot filter */ noSpace: boolean; /** makers in the catalogue for this kind, most tanks first (the brand filter's options) */ brands: [string, number][] }
 /** Every catalogue choice for the setup's kind (bare tanks first, then kits and bundles), filtered by the search, size chips and "Fits my space". */
 export function commercialRows(S: TankSetup, _u: Units, o: { q?: string; chips?: ReadonlySet<SizeChip>; fits?: boolean; sale?: boolean; f?: TankFilter; now?: number; /** only the classic generic sizes (POPULAR_TANK_IDS, any maker) and the tank in use */ popular?: boolean } = {}): Commercial {

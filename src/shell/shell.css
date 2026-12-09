@@ -1043,3 +1043,10 @@ details.concern > .hint, details.concern > .cap, details.concern > .dlist { marg
 .ov.qualnote { left: auto; top: auto; right: var(--s3); bottom: var(--s3); width: min(320px, calc(100% - 2 * var(--s3))); padding: var(--s2) var(--s3); display: grid; gap: var(--s2); justify-items: end; z-index: calc(var(--z-overlay) + 2); font-size: var(--fs-sm); color: var(--text-2); text-align: left; }
 .qualnote .qnbody { display: grid; gap: var(--s1); justify-self: stretch; } .qualnote b { color: var(--text); }
 .ui2app.phone .ov.qualnote { bottom: 70px; width: min(300px, calc(100% - 2 * var(--s3))); }
+/* QA6 (R343, DQA-02 O2): the Discover conflict card (conflictCardHtml): each relaxation on its own line, buttons in the UI2 button look (no bare browser button) */
+.dfail .dq12-card { display: grid; gap: var(--s2); font-size: var(--fs-sm); }
+.dfail .dq12-card p, .dfail .dq12-card ul { margin: 0; }
+.dfail .dq12-why, .dfail .dq12-said { padding-left: 18px; }
+.dfail .dq12-said { list-style: none; padding-left: 0; color: var(--text-3); display: grid; gap: var(--s1); }
+.dfail .dq12-fixes { display: grid; gap: var(--s1); }
+.dfail .dq12-fixes .btn { text-align: left; height: auto; white-space: normal; justify-content: flex-start; padding-top: var(--s1); padding-bottom: var(--s1); }
