@@ -227,6 +227,31 @@ Handed to the next fish-behavior chat (proposed ID BH4, `prompts/lane-BH4.md`). 
 ## Older sections
 Moved to HANDOFF-archive.md (verbatim, newest first): on 2026-10-27 everything before 2026-10-26; on 2026-12-06 (C34) the lane sections of 2026-11-25..11-28 and the C33 -> C34 coordinator handoff.
 
+## Coordinator handoff 2026-12-09 (C37 -> C38)
+Next coordinator: Sonnet, high (routine dispatch and QA follow-through; no design work pending). Nathan sets this in the model picker when he starts the successor.
+
+**Start here (C38):** brief `prompts/coordinator-38.md`. C37 is the chat "Coordinator 37" (cwd `C:\Users\nreed\Glass-Box-c37`), started by C34 (local_1245e300-8b30-47b6-8e05-364935689187). C37's lanes were in-process subagents; all reported. Nathan is on vacation, follows over Remote Control. His 12-08 instruction to C37: "Resume eligible standing objectives wherever capacity permits. Prioritize the DQA-02 usability findings, nitrogen modeling, outstanding QA corrections and equivalent-fidelity performance improvements. Do not wait for my subjective decisions or pending biological research when unrelated authorized work remains available. Report any genuine blocker."
+
+**State at handoff (12-09 early):** origin/main and live build 5265. Usage: weekly all-models 56 % on 12-08 evening (resets 12-12 04:00 UTC), on pace. Disk C: ~21 GB free (C37 removed 16 merged checkouts on Nathan's yes; 58 unregistered non-empty leftover folders not inspected, cleanup needs his yes).
+
+**In the merge queue at handoff (confirm landed, then live; failed = fix):**
+- `ready/worktree-agent-a4cb1c3850a96b30a-c34f9128d` PX4 (R331/R342): GPU query collector `scripts/gpu-query-queue.mjs` (coverage 7200/7200), trim/tier repeat, `?pl1g` dev/harness only, hashed flag-off parity test. Writeup `research/chatgpt/PX4-plant-cost-repeat-2026-12-08.md`, PR#3 packet 48dba1136. Result: tier never slower than trim, plant GPU +1-2 ms, whole-frame/pacing inside A/A noise on Arc (no Iris Xe here).
+- `ready/worktree-agent-a599487250ba1893b-8c3e5878a` QA9 (R343): all gallery stills gated by `src/data/galleryFiles.json` / `hasStill`; keepSet pick fix in `techEdit.pickRowOption` (legacy-only path). Writeup `research/chatgpt/QA9-gallery-and-keepset-2026-12-08.md`.
+
+**Done this unit (live 5265 unless noted):** QA4 R340 library race, QA5 R341 model-lock intent, PX3 R342 transmission stats, PL3 R342 deterministic plant tiers, GQ1/LI1 R338/R339 closed on live, VL1 live shots, NR1+NR2 R320 nitrogen v2 behind `?nitrogen` (NR1 entry failed on the sources ratchet; NR2 fixed it plus ChatGPT ACTION 7529780435; writeup `research/chatgpt/NR2-B18-nitrogen-corrections-2026-12-08.md`, packet 803172f67), QA6/QA7/QA8 R343 DQA-02 usability (writeups `research/chatgpt/QA6-*`, `QA7-*`, `QA8-*`). Verify-on-live items appended to R296.
+
+**ChatGPT ACTIONs handled:** 7489669637 (PL2) and 7528518732 (PL3) -> PX4; 7529780435 (NR1) -> NR2. Their new packets (NR2, PX4) await ChatGPT's next review; act on ACTION replies at each check.
+
+**Decisions waiting on Nathan (ask once each with pictures; accumulate):** `?fitgear` default (asked 12-08 with QA7 pictures `research/screens/QA7/`: "Fits this tank" ignores not-yet-chosen gear; animal door starts with lid/filter/heater, betta Problem $118 -> Compatible $138); B-18 `?nitrogen` default (after ChatGPT review of NR2); `?pl1` default and lotus tier 0.4 (PL3/PX4 stills); offline mode; lawn-plant density; D7 `?breathe`; panda cory go; pleco verdict; `?beatpolicy`; `?glide`/`?pivot` (R327); price sweep e9a236251; stray PO1 Edges / PX1 node; standing hourly wake; B-20 `?traits`; B-28 recruiting; optional: hold the plants' layout style on plants-only accepts (one line in `confine`).
+
+**Not started, needs Nathan (new features):** exact-roster Keep / brief entry UI (blocks DQA 01A/02D), plant-to-substrate fit statement (02G), Web Locks for library saves, transmission guard as required CI check, multi-slot recovery, shortening the betta relaxation list.
+
+**Remaining authorized work:** none queued beyond the two entries above. Next eligible: new gh#10 QA findings (READY FOR ENGINEERING), ChatGPT ACTION replies on NR2/PX4 packets, non-DRAFT research answers (gh#9 RR-LO-2 is DRAFT). Parked lanes and triggers unchanged from C36's section below (BV2, LO2, AX2, PL2, PX2).
+
+**Housekeeping:** `failed/nr1-b18-e076d28e7` is superseded by NR2 (landed); C37's delete was refused by the auto-mode classifier, so delete it only with Nathan's OK. About 80 older `failed/*` branches remain (pre-C37, not triaged).
+
+**Chat IDs used by C37 (never reuse):** QA4, QA5, QA6, QA7, QA8, QA9, PX3, PX4, PL3, VL1, NR1, NR2. Next free: BV3, LO3, AX3, PX5, PL4, QA10, NR3. Next coordinator after C38: Coordinator 39.
+
 ## Coordinator handoff 2026-12-08 (C36 -> C37)
 **Start here (C37):** brief `prompts/coordinator-37.md`. C36 is the chat titled "Coordinator 36" (cwd `C:\Users\nreed\Glass-Box-c36`), started by C34 (local_1245e300-8b30-47b6-8e05-364935689187). C36's lanes were in-process subagents (start_session is refused while Nathan is on Remote Control); they die with C36. Nathan is on vacation, follows over Remote Control.
 
