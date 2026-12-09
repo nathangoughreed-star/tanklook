@@ -1,0 +1,53 @@
+{
+ "_about": "NR3 stable fixtures (from NR2 fixed-gear data): stock and gear chosen with the flag OFF, evaluated under both flag states. filt = filtration bar percent, tan = g TAN/day, filterGDay = filter capacity g TAN/day, wcState = water-change state.",
+ "cases": {
+  "comets-2": {
+   "off": {
+    "filt": 88.0971417,
+    "load": 88.0971417,
+    "tan": 0.0844268529,
+    "filterGDay": 0.136905452,
+    "wcState": "high"
+   },
+   "on": {
+    "filt": 124.138191,
+    "load": 124.138191,
+    "tan": 0.118966366,
+    "filterGDay": 0.136905452,
+    "wcState": "high"
+   }
+  },
+  "discus-86": {
+   "off": {
+    "filt": 79.9389954,
+    "load": 79.9389954,
+    "tan": 0.227585673,
+    "filterGDay": 0.397058893,
+    "wcState": "high"
+   },
+   "on": {
+    "filt": 106.091375,
+    "load": 106.091375,
+    "tan": 0.300892086,
+    "filterGDay": 0.397058893,
+    "wcState": "high"
+   }
+  },
+  "oscar-20l": {
+   "off": {
+    "filt": 69.7615711,
+    "load": 110.656151,
+    "tan": 0.240939794,
+    "filterGDay": 0.49339443,
+    "wcState": "failure"
+   },
+   "on": {
+    "filt": 106.964943,
+    "load": 110.656151,
+    "tan": 0.369431349,
+    "filterGDay": 0.49339443,
+    "wcState": "failure"
+   }
+  }
+ }
+}
