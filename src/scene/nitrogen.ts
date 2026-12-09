@@ -31,14 +31,46 @@ import { traitGrowth } from './traitNeeds';
 import type { Patch, TankSetup } from './types';
 import { feedOf, filterFor, optionDef, singleFilter, techOf } from './tech';
 import { MET_CLASS, metClass, tempFactor } from './stocking';
+import { itemLights } from './lightcheck';
+import { wattsOf } from './lightout';
 
 export type Feeding = 'light' | 'normal' | 'heavy';
 export const FEED_PCT: Record<Feeding, number> = { light: 0.5, normal: 1, heavy: 2 };
 export const feedingOf = (S: TankSetup): Feeding => S.feeding ?? 'normal';
 
 const BASE = 0.00035, TAN_PER_FEED = 0.02;
+
+// B-18 / R320 (lane NR1, 2026-12-08): the nitrogen reconciliation, behind a switch. `?nitrogen` in the page address (or `__nitrogenSet(true)`) turns it on; default OFF, and with it
+// off nothing below changes (parity is a test). Two parts: (1) waste as a share of the NITROGEN FED, so TAN over N fed stays inside 0.6-0.95 at every size and feeding level
+// (the old sum of a fasted W^0.75 term and 0.02 g TAN per g feed gave 1.0 for a 0.2 g fish but 0.43 at 100 g and about 0.37 for an oscar); (2) a plant credit that scales with the
+// item's size and the PAR it really gets (it was a fixed fresh weight per item and a constant light of 0.7). Read the before/after report before making it the default.
+let nOverride: boolean | undefined;
+export const nitrogenV2 = (): boolean => nOverride ?? (typeof location !== 'undefined' && /[?&]nitrogen(=1|=on|&|$)/.test(location.search));
+export const setNitrogenV2 = (on: boolean | undefined): void => { nOverride = on; };
+if (typeof window !== 'undefined') (window as unknown as { __nitrogenSet: typeof setNitrogenV2 }).__nitrogenSet = setNitrogenV2;
+/** g N per g of dry feed: about 40 % crude protein / 6.25 (flakes and pellets run 35-45 %). */
+export const FEED_N = 0.064;
+/** Bounds of TAN over N fed (a mass balance: the rest of the nitrogen is faeces and growth). Timmons and Ebeling give 0.092 g TAN per g protein = 0.575 of the N fed; small fish excrete more of it. */
+export const TAN_FRAC_MIN = 0.6, TAN_FRAC_MAX = 0.95;
+/** The share of N taken in that becomes TAN: floor + (max - floor) x endogenous / (endogenous + N taken in), so the fasted (W^0.75) term pushes small fish toward the top and a big fish on a full ration sits near the floor. */
+export const tanFraction = (endogenousG: number, nFedG: number): number => TAN_FRAC_MIN + (TAN_FRAC_MAX - TAN_FRAC_MIN) * (endogenousG + nFedG > 0 ? endogenousG / (endogenousG + nFedG) : 1);
+/** g TAN a day (before temperature and class factors) from a fish of mass `w` g under the feed-nitrogen model. */
+export function tanFedModel(w: number, feeding: Feeding): number {
+  const endo = BASE * w ** 0.75, nFed = FEED_N * (FEED_PCT[feeding] / 100) * w;
+  return nFed * tanFraction(endo, nFed);
+}
+/** The multiplier on the intake estimate: temperature (appetite and metabolism, 1.07 a degree), the class factor (invertebrates and herps, bottom grazers) and marine animals (x1.5). */
+export function intakeMultiplier(sp: Species, tempC: number, salt: boolean): number {
+  const cls = metClass(sp), invert = cls === 'shrimp' || cls === 'shell' || cls === 'applesnail' || cls === 'herp';
+  const f = cls === 'grazer' ? 0.75 : invert ? MET_CLASS[cls] / 0.6 : 1;
+  return tempFactor(tempC) * f * (salt && sp.salt ? 1.5 : 1);
+}
+/** B-18 (flag): g N a day one animal takes in, the nominal ration (feed N) times the intake multiplier. The multipliers change the intake BEFORE the waste is partitioned, so TAN over this number stays inside TAN_FRAC_MIN-TAN_FRAC_MAX;
+ *  over the nominal ration alone it is that fraction times the multiplier (temperature, class and marine animals really do turn over more or less N than the ration says). */
+export const nIntakeOf = (sp: Species, w: number, feeding: Feeding, tempC: number, salt: boolean): number => FEED_N * (FEED_PCT[feeding] / 100) * w * intakeMultiplier(sp, tempC, salt);
 /** g TAN a day from one animal of mass `w` g at `tempC`: fasted base plus the feed. */
 export function tanOf(sp: Species, w: number, feeding: Feeding, tempC: number, salt: boolean): number {
+  if (nitrogenV2()) { const m = intakeMultiplier(sp, tempC, salt), nIn = nIntakeOf(sp, w, feeding, tempC, salt); return nIn * tanFraction(BASE * w ** 0.75 * m, nIn); }
   const cls = metClass(sp), invert = cls === 'shrimp' || cls === 'shell' || cls === 'applesnail' || cls === 'herp';
   const f = cls === 'grazer' ? 0.75 : invert ? MET_CLASS[cls] / 0.6 : 1;
   return (BASE * w ** 0.75 + TAN_PER_FEED * (FEED_PCT[feeding] / 100) * w) * tempFactor(tempC) * f * (salt && sp.salt ? 1.5 : 1);
@@ -120,18 +152,27 @@ export const isLivePlantPatch = (p: Patch) => p.brush.startsWith('plant:') && (L
 
 export interface PlantParts { /** g N a day the plants take from the water */ gN: number; /** of it, from root feeders (half their uptake) */ rootGN: number; count: number; rootCount: number; light: number; co2: number }
 /** g N a day the plants can take (ammonium first), from the items and painted plant patches. */
+/** B-18 plant credit tunables (heuristics, not measurements): PAR at the plant's base -> share of full uptake, par / (par + parHalf), parHalf 17 makes 40 PAR (medium light) the old 0.7;
+ *  fresh weight scales with the item's size against the variant's default to the power sizeExp (stems lengthen, rosettes widen), capped at sizeMax times the default;
+ *  a painted patch has no PAR of its own, so it takes patchPar (a conservative fixed figure, below medium light) when a lamp is set. Change them here, nothing else reads the numbers. */
+export const PLANT_TUNE = { parHalf: 17, sizeExp: 1.5, sizeMax: 8, patchPar: 20 };
+export const lightShare = (par: number): number => par > 0 ? par / (par + PLANT_TUNE.parHalf) : 0;
+export const sizeFactor = (size: number, dflt: number): number => dflt > 0 && size > 0 ? Math.min(PLANT_TUNE.sizeMax, (size / dflt) ** PLANT_TUNE.sizeExp) : 1;
 export function plantUptake(S: TankSetup): PlantParts {
   let gN = 0, count = 0, rootGN = 0, rootCount = 0;
+  const v2 = nitrogenV2(), lights = v2 ? itemLights(S) : null;
   const light = 0.7; // a lit tank's share of full uptake; LightSettings has no off state, so the 0.3 'light off' branch was dead (S207 review)
   const feed = feedOf(techOf(S)), co2 = feed === 'co2' ? 1.3 : feed === 'ferts' ? 1.1 : 1;
   for (const it of S.items) {
     if (it.kind !== 'plant' || DRY_PLANTS.has(it.variant)) continue;
     const p0 = PLANTS[it.variant] ?? DEFAULT_PLANT, gc = traitsOn() ? traitGrowth(it.variant) : undefined, p: [PlantClass, number] = gc ? [gc, p0[1]] : p0; // B-20: the table's growth class (the fresh weight stays)
     count++;
-    const g = p[0] === 'float' ? p[1] * FLOAT_M2 * light : (p[1] / 100) * RATE_100G[p[0]] * light * co2;
+    // B-18 (flag): light from this item's own PAR (no light set = the old 0.7 stand-in; a tank with no lamp configured = not counted, a modeled default, not a claim that ambient light grows nothing); floaters sit at the surface in full light, so keep 0.7; size scales the fresh weight
+    const lt = !v2 ? light : p[0] === 'float' ? (wattsOf(S) > 0 ? light : 0) : lights ? lightShare(lights.get(it.id)?.par ?? 0) : wattsOf(S) > 0 ? light : 0;
+    const g = p[0] === 'float' ? p[1] * FLOAT_M2 * lt : (p[1] / 100) * (v2 ? sizeFactor(it.size, LIBRARY[it.variant]?.size ?? 0) : 1) * RATE_100G[p[0]] * lt * co2;
     if (ROOT_FEEDERS.has(it.variant)) { rootCount++; rootGN += g * ROOT_WATER; gN += g * ROOT_WATER; } else gN += g;
   }
-  for (const p of S.patches ?? []) if (isLivePlantPatch(p)) { count += PATCH_PLANTS; gN += PATCH_PLANTS * (PATCH_FW / 100) * RATE_100G.medium * light * co2; }
+  for (const p of S.patches ?? []) if (isLivePlantPatch(p)) { count += PATCH_PLANTS; gN += PATCH_PLANTS * (PATCH_FW / 100) * RATE_100G.medium * (v2 ? (wattsOf(S) > 0 ? lightShare(PLANT_TUNE.patchPar) : 0) : light) * co2; }
   return { gN: gN * (1 - DIE_OFF_RETURN), rootGN: rootGN * (1 - DIE_OFF_RETURN), count, rootCount, light, co2 };
 }
 

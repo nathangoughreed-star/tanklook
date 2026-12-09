@@ -31,6 +31,7 @@ import { totalOf, type Pk } from '../ui/stockPlanLogic';
 import { addPick, bumpPick, removePick } from './logic/discoverLite';
 import { freshFilter, saveFilter } from './logic/tankFilter';
 import { PICKER_EVENT } from './open';
+import { isBaked } from './logic/gallery';
 
 const FITS_KEY = 'tanklook.ui2.fits';
 const loadFits = () => { try { return localStorage.getItem(FITS_KEY) !== '0'; } catch { return true; } };
@@ -51,15 +52,15 @@ const tone = (l: PickRow['level']) => (l === 'problem' ? 'bad' : 'warn');
 const paint = new Map<string, string>();
 const speciesAspectOf = (art: string, dflt: number) => artMeta(art)?.aspect ?? dflt;
 export function FishArt({ id, look, big, art }: { id: string; look: string; big?: boolean; art?: string }) {
-  const baked = `${import.meta.env.BASE_URL}gallery/${encodeURIComponent(look)}.webp`;
-  const [src, setSrc] = useState(baked);
-  useEffect(() => { setSrc(baked); }, [baked]);
+  const known = isBaked(look), baked = `${import.meta.env.BASE_URL}gallery/${encodeURIComponent(look)}.webp`;   // QA6: only a look with a baked file is requested (no 404 for the rest)
+  const [src, setSrc] = useState(known ? baked : '');
+  useEffect(() => { if (known) setSrc(baked); else fallback(); }, [baked, known]);
   const fallback = () => {
     let u = paint.get(look);
     if (u === undefined) { try { const sp = getSpecies(id)!; u = (sp.kind === 'sessile' ? drawSessileCard(sp.art, 480) : sp.kind === 'snail' ? drawSnailCard(sp.art, 'side', 480) : drawFishCard(art ?? sp.art, art ? speciesAspectOf(art, sp.aspect) : sp.aspect, 480)).toDataURL(); } catch { u = ''; } paint.set(look, u); }
     if (u && u !== src) setSrc(u);
   };
-  return <img class={`fishart${big ? ' big' : ''}`} src={src} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={fallback} />;
+  return <img class={`fishart${big ? ' big' : ''}`} src={src || undefined} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={fallback} />;
 }
 
 /** CM3: one swatch: a small render of the fish in that form (same card art as the tank, no baked file: forms are not in the gallery). */

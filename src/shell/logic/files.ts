@@ -79,3 +79,7 @@ export function startMode(restored: unknown, error?: string): { mode: 'resume' |
 export function resumeWarning(warnings: readonly string[]): string | null {
   return warnings.length ? `Your last tank was opened, but ${warnings.map(w => w.replace(/[.\s]+$/, '')).join('; ')}.` : null;
 }
+
+/** SG3 / QA6: the Keep / Discard question while a growth preview is open. `verb` is already the third-person form ("saves", "shares", "downloads"): the text used to add another "s" ("savess"). */
+export const previewAskText = (verb: string): string =>
+  `The Plants panel is showing a growth preview, not your design yet. Keep makes the grown tank your design and ${verb} it. Discard ${verb} the tank as it was before the preview. Cancel stays in the preview and ${verb} nothing.`;
