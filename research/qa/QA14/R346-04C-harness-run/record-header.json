@@ -1,0 +1,20 @@
+{
+ "batch": "DQA-04",
+ "test": "04C",
+ "executor": "Claude (lane QA3)",
+ "sha": "0ba24ce5a7ff5695d680d9847c383401cdc748f8",
+ "served": {
+  "domTitle": "Build 5307, 2026-12-09 (b7a96b7e)",
+  "version": {
+   "n": "5307",
+   "sha": "b7a96b7e",
+   "date": "2026-12-09"
+  },
+  "url": "https://tanklook.com/"
+ },
+ "deployment": "deployed",
+ "browser": "Edg/158.0.4370.61",
+ "viewport": "1400x1000",
+ "flags": "none",
+ "time": "2026-12-09T17:32:32.225Z"
+}

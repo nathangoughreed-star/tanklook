@@ -1,0 +1,205 @@
+[
+ {
+  "k": "build",
+  "v": {
+   "domTitle": "Build 5307, 2026-12-09 (b7a96b7e)",
+   "version": {
+    "n": "5307",
+    "sha": "b7a96b7e",
+    "date": "2026-12-09"
+   },
+   "url": "https://tanklook.com/"
+  }
+ },
+ {
+  "k": "before",
+  "v": {
+   "light": {
+    "type": "flat",
+    "count": 2,
+    "rows": 1,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 52,
+    "bright": 1,
+    "kelvin": 6500,
+    "room": 0.05,
+    "roomAuto": true,
+    "height": 50
+   },
+   "filters": [
+    {
+     "kind": "hob",
+     "product": "tetra-whisper-iq-20"
+    }
+   ],
+   "heaters": [
+    {
+     "product": "aquaneat-100"
+    }
+   ],
+   "rows": {
+    "filter": "hob",
+    "heater": "one"
+   },
+   "feed": "low",
+   "gear": {
+    "filter": {
+     "owned": [],
+     "locked": [],
+     "use": "tetra-whisper-iq-20"
+    },
+    "heater": {
+     "owned": [],
+     "locked": [],
+     "use": "aquaneat-100"
+    }
+   }
+  }
+ },
+ {
+  "k": "header before",
+  "v": "$168  |  $12/mo  |  30 min/wk"
+ },
+ {
+  "k": "gallery cards",
+  "v": 3
+ },
+ {
+  "k": "gallery card text (with +N more)",
+  "v": [
+   "Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami · Removes animals: 8 Neon tetra · Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant · +5 more",
+   "Freshwater tank: Neon tetra / No change",
+   "Blackwater Creek / Adds animals: 8 Cardinal tetra, 6 Panda corydoras · Removes animals: 8 Neon tetra · Adds plants: 5 Anubias, 5 Java fern, 2 Echinodorus 'Ozelot', Cryptocoryne, Red root floaters, 2 Amazon frogbit · +5 more"
+  ]
+ },
+ {
+  "k": "card 1 preview rows",
+  "v": [
+   "Adds animals: 8 Neon tetra, Dwarf gourami",
+   "Removes animals: 8 Neon tetra",
+   "Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant",
+   "Changes substrate: Substrate, ground shape or patches",
+   "Light: 2 x flat light, 0 W -> led light, 10 W (to buy, about $109)",
+   "Filter: Tetra Whisper IQ 20 Power Filter (130 GPH) -> Tetra Whisper PF20 Power Filter (to buy, about $28)",
+   "Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT30 Submersible Heater (to buy, about $18)",
+   "Plant feed: low -> co2 (to buy, about $230)"
+  ]
+ },
+ {
+  "k": "card 1 header while previewed",
+  "v": "$168  |  $12/mo  |  30 min/wk"
+ },
+ {
+  "k": "card 2 preview rows",
+  "v": [
+   "No change"
+  ]
+ },
+ {
+  "k": "card 2 header while previewed",
+  "v": "$168  |  $12/mo  |  30 min/wk"
+ },
+ {
+  "k": "card 3 preview rows",
+  "v": [
+   "Adds animals: 8 Cardinal tetra, 6 Panda corydoras",
+   "Removes animals: 8 Neon tetra",
+   "Adds plants: 5 Anubias, 5 Java fern, 2 Echinodorus 'Ozelot', Cryptocoryne, Red root floaters, 2 Amazon frogbit",
+   "Adds hardscape: 2 Spider wood, 2 Driftwood branch",
+   "Changes substrate: Substrate, ground shape or patches",
+   "Light: 2 x flat light, 0 W -> led light, 8 W (to buy, about $109)",
+   "Filter: Tetra Whisper IQ 20 Power Filter (130 GPH) -> Tetra Whisper PF20 Power Filter (to buy, about $28)",
+   "Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT10 Submersible Heater 50 W (to buy, about $15)"
+  ]
+ },
+ {
+  "k": "card 3 header while previewed",
+  "v": "$168  |  $12/mo  |  30 min/wk"
+ },
+ {
+  "k": "apply card 1 rows",
+  "v": [
+   "Adds animals: 8 Neon tetra, Dwarf gourami",
+   "Removes animals: 8 Neon tetra",
+   "Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant",
+   "Changes substrate: Substrate, ground shape or patches",
+   "Light: 2 x flat light, 0 W -> led light, 10 W (to buy, about $109)",
+   "Filter: Tetra Whisper IQ 20 Power Filter (130 GPH) -> Tetra Whisper PF20 Power Filter (to buy, about $28)",
+   "Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT30 Submersible Heater (to buy, about $18)",
+   "Plant feed: low -> co2 (to buy, about $230)"
+  ]
+ },
+ {
+  "k": "after",
+  "v": {
+   "light": {
+    "type": "led",
+    "count": 1,
+    "rows": 1,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 52,
+    "bright": 1,
+    "kelvin": 6500,
+    "room": 0.05,
+    "roomAuto": true,
+    "height": 50,
+    "tech": "led-white",
+    "watts": 10
+   },
+   "filters": [
+    {
+     "kind": "hob",
+     "product": "tetra-whisper-pf20",
+     "kit": true
+    }
+   ],
+   "heaters": [
+    {
+     "product": "tetra-ht30",
+     "kit": true
+    }
+   ],
+   "rows": {
+    "filter": "hob",
+    "heater": "one",
+    "chiller": "none",
+    "air": "none",
+    "uv": "none",
+    "conditioner": "yes",
+    "rodi": "none",
+    "ato": "none",
+    "co2": "none",
+    "ferts": "none"
+   },
+   "feed": "co2",
+   "gear": {
+    "filter": {
+     "owned": [],
+     "locked": [],
+     "use": "tetra-whisper-iq-20"
+    },
+    "heater": {
+     "owned": [],
+     "locked": [],
+     "use": "aquaneat-100"
+    }
+   }
+  }
+ },
+ {
+  "k": "header after",
+  "v": "$914  |  $19/mo  |  1 h 10 min/wk"
+ },
+ {
+  "k": "header after undo",
+  "v": "$168  |  $12/mo  |  30 min/wk"
+ },
+ {
+  "k": "console",
+  "v": [
+   "log-warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently https://tanklook.com/assets/items-CXIbbAk6.js"
+  ]
+ }
+]

@@ -1,0 +1,79 @@
+{
+ "variant": "live",
+ "case": "healthy",
+ "injected": "none (control)",
+ "ver": "Edg/158.0.4370.61",
+ "afterSaves": {
+  "label": "saved A then B (B current)",
+  "indexNames": [
+   "QA-B",
+   "QA-A"
+  ],
+  "indexBytes": 19029,
+  "payloadKeys": [
+   "mxgf1yf9r5zo:1449B:QA-A",
+   "mxgf214jzbby:1449B:QA-B"
+  ],
+  "current": "mxgf214jzbby"
+ },
+ "afterOpenA": {
+  "label": "A opened (A current)",
+  "indexNames": [
+   "QA-B",
+   "QA-A"
+  ],
+  "indexBytes": 19029,
+  "payloadKeys": [
+   "mxgf1yf9r5zo:1449B:QA-A",
+   "mxgf214jzbby:1449B:QA-B"
+  ],
+  "current": "mxgf1yf9r5zo"
+ },
+ "inject": "none",
+ "listBefore": [
+  "QA-B / Dec 9, 2026, 12:42 PM",
+  "QA-A / Dec 9, 2026, 12:42 PM · open now"
+ ],
+ "listAfterDelete": [
+  "QA-B / Dec 9, 2026, 12:42 PM"
+ ],
+ "toast": "Deleted “QA-A” from this browser.",
+ "dialogText": "Open\nSaved tanks (1)\nExample tanks\nFile or link\nQA-B\nDec 9, 2026, 12:42 PM\nDelete",
+ "afterDelete": {
+  "label": "right after Delete for good",
+  "indexNames": [
+   "QA-B"
+  ],
+  "indexBytes": 9515,
+  "payloadKeys": [
+   "mxgf214jzbby:1449B:QA-B"
+  ],
+  "current": null
+ },
+ "afterReload": {
+  "label": "after reload (before opening the list)",
+  "indexNames": [
+   "QA-B"
+  ],
+  "indexBytes": 9515,
+  "payloadKeys": [
+   "mxgf214jzbby:1449B:QA-B"
+  ],
+  "current": null
+ },
+ "listAfterReload": [
+  "QA-B / Dec 9, 2026, 12:42 PM"
+ ],
+ "afterReloadList": {
+  "label": "after reload + list opened (orphan repair runs on listing)",
+  "indexNames": [
+   "QA-B"
+  ],
+  "indexBytes": 9515,
+  "payloadKeys": [
+   "mxgf214jzbby:1449B:QA-B"
+  ],
+  "current": null
+ },
+ "consoleErr": []
+}

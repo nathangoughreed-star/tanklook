@@ -43,8 +43,10 @@ async function failedOpen(ctx, b, tag) {
 }
 
 export async function run03B(ctx) {
+  const only = ctx.arg ? ctx.arg('only', '') : '';   // QA14: --only 8b runs just that block
+  const want = k => !only || only === k;
   // ---- R: steps 1-7
-  { const b = await F.newBrowser('03b-r', ctx.out);
+  if (want('R')) { const b = await F.newBrowser('03b-r', ctx.out);
     try {
       const { S, C, d, s5 } = await failedOpen(ctx, b, 'R');
       await header(ctx, b, C, 'none (fault injected via CDP script, labelled)');
@@ -59,7 +61,7 @@ export async function run03B(ctx) {
       check(ctx, 'R step 7: Open them shows the recovered design (Anubias present)', /anubias/.test(variants(JSON.stringify(rs))), variants(JSON.stringify(rs)));
     } catch (e) { ctx.results.push({ step: 'R harness error', verdict: 'BLOCKED', note: String(e.message).slice(0, 300) }); } finally { b.close(); } }
   // ---- 8a
-  { const b = await F.newBrowser('03b-8a', ctx.out);
+  if (want('8a')) { const b = await F.newBrowser('03b-8a', ctx.out);
     try {
       const { S, C } = await failedOpen(ctx, b, '8a');
       await setFault(C, false); await sleep(2500);
@@ -72,7 +74,7 @@ export async function run03B(ctx) {
       info(ctx, '8a: reopened tab status', `dot ${JSON.stringify(dD)}; notice "${nD.slice(0, 80)}"`);
     } catch (e) { ctx.results.push({ step: '8a harness error', verdict: 'BLOCKED', note: String(e.message).slice(0, 300) }); } finally { b.close(); } }
   // ---- 8b
-  { const b = await F.newBrowser('03b-8b', ctx.out);
+  if (want('8b')) { const b = await F.newBrowser('03b-8b', ctx.out);
     try {
       const { S, C } = await failedOpen(ctx, b, '8b');
       await setFault(C, false); await F.addRock(C, '^River stone'); await sleep(2500);
@@ -84,7 +86,7 @@ export async function run03B(ctx) {
       check(ctx, '8b: the copy is still offered for recovery in a fresh tab', /Open them/.test(nD) && sD[OTHER] === S.copy, `notice "${nD.slice(0, 120)}"`);
     } catch (e) { ctx.results.push({ step: '8b harness error', verdict: 'BLOCKED', note: String(e.message).slice(0, 300) }); } finally { b.close(); } }
   // ---- T: third copy (acceptance 6): variant 1 Discard of the older notice, variant 2 a later successful save in C
-  for (const how of ['discard', 'save']) {
+  for (const how of want('T') ? ['discard', 'save'] : []) {
     const b = await F.newBrowser('03b-t-' + how, ctx.out);
     try {
       const S = await setup(ctx, b, 'T' + how);

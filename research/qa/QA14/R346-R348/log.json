@@ -1,0 +1,273 @@
+[
+ {
+  "k": "build",
+  "v": {
+   "domTitle": "Build 5307, 2026-12-09 (b7a96b7e)",
+   "version": {
+    "n": "5307",
+    "sha": "b7a96b7e",
+    "date": "2026-12-09"
+   },
+   "url": "https://tanklook.com/"
+  }
+ },
+ {
+  "k": "S0 blank 20 long header",
+  "v": "$72  |  $0/mo  |  25 min/wk"
+ },
+ {
+  "k": "S0 filter lines",
+  "v": "(no filter line)"
+ },
+ {
+  "k": "S1 Use filter (not owned) header",
+  "v": "$97  |  $4/mo  |  30 min/wk"
+ },
+ {
+  "k": "S1 filter lines",
+  "v": "Filtration: Hang-on-back filter $23"
+ },
+ {
+  "k": "S1 purchases",
+  "v": " / Tank (18 gal; on sale at Petco $35, was $70) / $35 / Filtration: Hang-on-back filter / $23 / Siphon / gravel vacuum / $7 / Thermometer / $6 / Bucket (aquarium only) / $5 / Fish net / $5 / Dechlorinator (first bottle) / $5 / Read-only for now: each setting is changed in its own section."
+ },
+ {
+  "k": "S2 filter owned header",
+  "v": "$72  |  $4/mo  |  30 min/wk"
+ },
+ {
+  "k": "S2 filter lines",
+  "v": "(no filter line)"
+ },
+ {
+  "k": "S2 purchases",
+  "v": " / Tank (18 gal; on sale at Petco $35, was $70) / $35 / Siphon / gravel vacuum / $7 / Thermometer / $6 / Bucket (aquarium only) / $5 / Fish net / $5 / Dechlorinator (first bottle) / $5 / Read-only for now: each setting is changed in its own section."
+ },
+ {
+  "k": "S2 row owned pill",
+  "v": true
+ },
+ {
+  "k": "S2 panel head",
+  "v": "Cost and time / TO SET UP / $72 / UPKEEP / $4/mo / TIME / 30 min/wk / RELATIVE DIFFICULTY / 0.7 / 10 · Easy / Difficulty uses your Experience constraint (off means an average keeper). Edit in Constraints / Budget and monthly limit live in Constraints. Time is a best guess to the nearest 5 min, never"
+ },
+ {
+  "k": "S3 Not mine header (expect filter priced again)",
+  "v": "$97  |  $4/mo  |  30 min/wk"
+ },
+ {
+  "k": "S3b owned again header",
+  "v": "$72  |  $4/mo  |  30 min/wk"
+ },
+ {
+  "k": "H1 Use heater header",
+  "v": "$87  |  $8/mo  |  30 min/wk"
+ },
+ {
+  "k": "H1 heating lines",
+  "v": [
+   "Heater (OPEN BOX) (57% off): see On sale now in Equipment. / Incomplete: 2 basics not chosen (light, substrate). The price above leaves them out: / Light: not chosen yet / about $109",
+   "Heating: One heater / $14"
+  ]
+ },
+ {
+  "k": "H2 heater owned header",
+  "v": "$72  |  $8/mo  |  30 min/wk"
+ },
+ {
+  "k": "H2 heating lines",
+  "v": [
+   "Heater (OPEN BOX) (57% off): see On sale now in Equipment. / Incomplete: 2 basics not chosen (light, substrate). The price above leaves them out: / Light: not chosen yet / about $109"
+  ]
+ },
+ {
+  "k": "H3 heater Not mine header",
+  "v": "$87  |  $8/mo  |  30 min/wk"
+ },
+ {
+  "k": "H3b heater owned again header",
+  "v": "$72  |  $8/mo  |  30 min/wk"
+ },
+ {
+  "k": "light used",
+  "v": "Kessil A80 Tuna Blue"
+ },
+ {
+  "k": "A0 before-accept header",
+  "v": "$285  |  $13/mo  |  35 min/wk"
+ },
+ {
+  "k": "A0 filter lines",
+  "v": "(no filter line)"
+ },
+ {
+  "k": "A0 purchases",
+  "v": " / Light: Kessil A80 Tuna Blue / $149 / Tank (18 gal; on sale at Petco $35, was $70) / $35 / Water test kit (ammonia, nitrite, nitrate, pH) / $28 / Neon tetra × 8 / $24 / Siphon / gravel vacuum / $7 / Thermometer / $6 / Bucket (aquarium only) / $5 / Fish net / $5 / SWAPS THAT LOWER IT / Neon tetra × 8 / $26 / Leave them out: set-up −$56 · upkeep −$4/mo · time same · risk −0.5 / Read-only for now: each setting is changed in its own section."
+ },
+ {
+  "k": "A0 stored",
+  "v": {
+   "filters": [
+    {
+     "kind": "hob",
+     "product": "tetra-whisper-iq-20",
+     "owned": true
+    }
+   ],
+   "heaters": [
+    {
+     "product": "aquaneat-100",
+     "owned": true
+    }
+   ],
+   "gear": {
+    "filter": {
+     "owned": [
+      "tetra-whisper-iq-20"
+     ],
+     "locked": [],
+     "use": "tetra-whisper-iq-20"
+    },
+    "heater": {
+     "owned": [
+      "aquaneat-100"
+     ],
+     "locked": [],
+     "use": "aquaneat-100"
+    },
+    "light": {
+     "owned": [],
+     "locked": [],
+     "use": "kessil-a80-tuna-blue"
+    }
+   }
+  }
+ },
+ {
+  "k": "R348a preview rows",
+  "v": [
+   "Adds animals: 8 Neon tetra, Dwarf gourami",
+   "Removes animals: 8 Neon tetra",
+   "Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant",
+   "Changes substrate: Substrate, ground shape or patches",
+   "Light: Kessil A80 Tuna Blue -> led light, 10 W (to buy, about $109)",
+   "Plant feed: low -> co2 (to buy, about $230)"
+  ]
+ },
+ {
+  "k": "R348a preview header",
+  "v": "$285  |  $13/mo  |  35 min/wk"
+ },
+ {
+  "k": "R348a discover text",
+  "v": "All modes / Whole tank / Looking at the whole design · 1 kept, 9 open / / Complete setups side by side / / Show another / / The tank stays as it is. Let Discover pick a different tank / / Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami · Removes animals: 8 Neon tetra · Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant · +3 more / Freshwater tank: Neon tetra / No change / Blackwater Creek / Adds animals: 8 Cardinal tetra, 6 Panda corydoras · Removes animals: 8 Neon tetra · Adds plants: 5 Anubias, 5 Java fern, 2 Echinodorus 'Ozelot', Cryptocoryne, Red root floaters, 2 Amazon frogbit · +3 more / Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami / Removes animals: 8 Neon tetra / Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant / Changes substrate: Substrate, ground shape o"
+ },
+ {
+  "k": "R348a preview header +3s",
+  "v": "$285  |  $13/mo  |  35 min/wk"
+ },
+ {
+  "k": "R348a accepted header",
+  "v": "$865  |  $19/mo  |  1 h 10 min/wk"
+ },
+ {
+  "k": "A1 filter lines",
+  "v": "(no filter line)"
+ },
+ {
+  "k": "A1 purchases",
+  "v": " / Red stem plant × 15 / $150 / Rotala × 16 / $128 / Light (10 W) / $108 / Crypt balansae × 8 / $80 / Ludwigia × 8 / $64 / Stem plant × 6 / $48 / Tank (18 gal; on sale at Petco $35, was $70) / $35 / Cryptocoryne × 8 / $32 / SWAPS THAT LOWER IT / Red stem plant × 15 / $179 / Leave them out: set-up −$179 · upkeep −$1/mo · time −+10 min · risk −1.2 / Swap for Java moss: set-up −$138 · upkeep −$1/mo · time same · risk −1.1 / Rotala × 16 / $158 / Leave them out: set-up −$158 · upkeep −$1/mo · time −+"
+ },
+ {
+  "k": "A1 stored",
+  "v": {
+   "filters": [
+    {
+     "kind": "hob",
+     "product": "tetra-whisper-iq-20",
+     "owned": true
+    }
+   ],
+   "heaters": [
+    {
+     "product": "aquaneat-100",
+     "owned": true
+    }
+   ],
+   "gear": {
+    "filter": {
+     "owned": [
+      "tetra-whisper-iq-20"
+     ],
+     "locked": [],
+     "use": "tetra-whisper-iq-20"
+    },
+    "heater": {
+     "owned": [
+      "aquaneat-100"
+     ],
+     "locked": [],
+     "use": "aquaneat-100"
+    },
+    "light": {
+     "owned": [],
+     "locked": [],
+     "use": "kessil-a80-tuna-blue"
+    }
+   }
+  }
+ },
+ {
+  "k": "R348a summary",
+  "v": "before $285  |  $13/mo  |  35 min/wk | preview $285  |  $13/mo  |  35 min/wk | accepted $865  |  $19/mo  |  1 h 10 min/wk"
+ },
+ {
+  "k": "U undo header",
+  "v": "$285  |  $13/mo  |  35 min/wk"
+ },
+ {
+  "k": "U redo header",
+  "v": "$865  |  $19/mo  |  1 h 10 min/wk"
+ },
+ {
+  "k": "R348b override key",
+  "v": "light"
+ },
+ {
+  "k": "R348b before: header / light line",
+  "v": "$865  |  $19/mo  |  1 h 10 min/wk / Light (10 W) / $108"
+ },
+ {
+  "k": "R348b after: header / light line",
+  "v": "$792  |  $19/mo  |  1 h 10 min/wk / Light (10 W) (your figure) / $41"
+ },
+ {
+  "k": "R348b open-panel head",
+  "v": "Cost and time / TO SET UP / $792 / UPKEEP / $19/mo / TIME / 1 h 10 min/wk / RELATIVE DIFFICULTY / 4.5 / 10 · Moderate / Difficulty uses your Experience constraint (off means an average keeper). Edit in Constraints / Budget and monthly limit live in Constraints. Time is a best guess to the nearest 5 min, never a limit. / Plants at planting: $283 instead of $584 grown in ($301 less). Buy Red stem plant 6 of 15, Rotala 7 of 16, Ludwigia 3 of 8; the rest fills in over about 40 weeks. Slow, so buy all: Cryptocoryne. A guess from how each plant spreads; some need trimming and replanting. The total above stays the grown-in design. / Show at planting / Plants to buy at planting / Your own prices (1 "
+ },
+ {
+  "k": "R348b input rows",
+  "v": [
+   {
+    "key": "light",
+    "value": "41"
+   }
+  ]
+ },
+ {
+  "k": "RL reload header (pre-reload was $792  |  $19/mo  |  1 h 10 min/wk)",
+  "v": "$792  |  $19/mo  |  1 h 10 min/wk"
+ },
+ {
+  "k": "RL stored equal",
+  "v": true
+ },
+ {
+  "k": "RL filter lines",
+  "v": "(no filter line)"
+ },
+ {
+  "k": "console",
+  "v": []
+ }
+]

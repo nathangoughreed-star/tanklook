@@ -1,0 +1,45 @@
+{
+ "id": "03B",
+ "batch": "DQA-03",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "0ba24ce5a7ff5695d680d9847c383401cdc748f8",
+ "results": [
+  {
+   "step": "8b setup: B's notice at the conflict",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replace"
+  },
+  {
+   "step": "8b steps 1-2: the other-tab copy exists and holds B's edit (Anubias); main slot lacks it",
+   "verdict": "PASS",
+   "note": "copy items anubias,crypt; main items crypt,river"
+  },
+  {
+   "step": "8b step 3: C notice at boot",
+   "verdict": "INFO",
+   "note": "A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo brings it back). | Open"
+  },
+  {
+   "step": "8b step 5: after Open them with the slot failing",
+   "verdict": "INFO",
+   "note": "notice \"Not saved: this browser’s storage is full, so your changes are only in this tab. Download keeps this\" dot {\"off\":true,\"title\":\"Not saved: storage is full\"}"
+  },
+  {
+   "step": "8b: the edit is persisted: status Saved, slot holds recovered design plus the edit",
+   "verdict": "PASS",
+   "note": "dot {\"off\":false,\"title\":\"Autosaved. Save puts it in your saved tanks.\"}; slot items anubias,crypt,river"
+  },
+  {
+   "step": "8b: the other-tab copy (original) STAYS",
+   "verdict": "FAIL",
+   "note": "ABSENT"
+  },
+  {
+   "step": "8b: the copy is still offered for recovery in a fresh tab",
+   "verdict": "FAIL",
+   "note": "notice \"\""
+  }
+ ],
+ "secs": 64
+}
