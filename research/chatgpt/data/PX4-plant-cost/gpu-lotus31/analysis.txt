@@ -1,0 +1,59 @@
+per run (median over the run's frames): flag rep pos | all cpu gpu | noplants cpu gpu | plant cpu gpu | tris all | plant meshes / verts / tris
+  off  r1 p0 |  21.35  21.07 |  20.60  17.30 |  0.75  3.77 |  3200501 | 31 / 406894 / 530916
+  trim r1 p1 |  22.05  25.36 |  21.65  18.80 |  0.40  6.56 |  3302213 | 31 / 469832 / 632628
+  tier r1 p2 |  23.70  27.93 |  25.05  20.40 | -1.35  7.53 |  3233205 | 31 / 416602 / 563620
+  tier r1 p3 |  20.10  23.48 |  20.40  16.98 | -0.30  6.50 |  3233205 | 31 / 416602 / 563620
+  trim r1 p4 |  20.85  24.17 |  20.30  17.26 |  0.55  6.90 |  3302285 | 31 / 469832 / 632628
+  off  r1 p5 |  21.80  25.18 |  20.90  18.91 |  0.90  6.28 |  3200429 | 31 / 406894 / 530916
+  off  r2 p0 |  21.55  24.24 |  21.60  18.57 | -0.05  5.67 |  3200501 | 31 / 406894 / 530916
+  trim r2 p1 |  24.25  29.07 |  24.80  20.45 | -0.55  8.62 |  3302213 | 31 / 469832 / 632628
+  tier r2 p2 |  22.10  24.86 |  22.10  18.03 |  0.00  6.83 |  3233205 | 31 / 416602 / 563620
+  tier r2 p3 |  19.75  22.81 |  19.10  17.12 |  0.65  5.69 |  3233205 | 31 / 416602 / 563620
+  trim r2 p4 |  21.35  25.25 |  21.20  17.87 |  0.15  7.38 |  3302285 | 31 / 469832 / 632628
+  off  r2 p5 |  18.00  20.38 |  17.65  15.01 |  0.35  5.37 |  3200429 | 31 / 406894 / 530916
+
+flag summary (median across runs [min..max]):
+  off  n=4  cpu all 21.45 [18.00..21.80]  gpu all 22.65 [20.38..25.18]  plant cpu 0.55 [-0.05..0.90]  plant gpu 5.52 [3.77..6.28]  tris 3200465  plant verts 406894 tris 530916 calls 804
+  trim n=4  cpu all 21.70 [20.85..24.25]  gpu all 25.30 [24.17..29.07]  plant cpu 0.28 [-0.55..0.55]  plant gpu 7.14 [6.56..8.62]  tris 3302249  plant verts 469832 tris 632628 calls 804
+  tier n=4  cpu all 21.10 [19.75..23.70]  gpu all 24.17 [22.81..27.93]  plant cpu -0.15 [-1.35..0.65]  plant gpu 6.66 [5.69..7.53]  tris 3233205  plant verts 416602 tris 563620 calls 804
+
+paired delta per rep, trim minus off (mean of the rep's runs; ms; positive = slower):
+  rep 1: cpu_all -0.12  gpu_all +1.64  cpu_plants -0.35  gpu_plants +1.71  cpu_all_p95 +2.10  gpu_all_p95 -2.78
+  rep 2: cpu_all +3.03  gpu_all +4.85  cpu_plants -0.35  gpu_plants +2.48  cpu_all_p95 +4.30  gpu_all_p95 +0.62
+  median over reps [min..max]: cpu_all +1.45 [-0.12..3.03]  gpu_all +3.24 [1.64..4.85]  cpu_plants -0.35 [-0.35..-0.35]  gpu_plants +2.09 [1.71..2.48]  cpu_all_p95 +3.20 [2.10..4.30]  gpu_all_p95 -1.08 [-2.78..0.62]
+
+paired delta per rep, tier minus off (mean of the rep's runs; ms; positive = slower):
+  rep 1: cpu_all +0.32  gpu_all +2.58  cpu_plants -1.65  gpu_plants +1.99  cpu_all_p95 +4.30  gpu_all_p95 +4.58
+  rep 2: cpu_all +1.15  gpu_all +1.53  cpu_plants +0.17  gpu_plants +0.74  cpu_all_p95 +3.15  gpu_all_p95 +0.95
+  median over reps [min..max]: cpu_all +0.74 [0.32..1.15]  gpu_all +2.05 [1.53..2.58]  cpu_plants -0.74 [-1.65..0.17]  gpu_plants +1.36 [0.74..1.99]  cpu_all_p95 +3.72 [3.15..4.30]  gpu_all_p95 +2.77 [0.95..4.58]
+
+off-vs-off spread (the two off runs of a rep, cpu_all / gpu_all, ms): r1 0.45/4.12  r2 3.55/3.86
+
+GPU query coverage per page (valid / issued; disjoint, lost):
+  off  r1 p0: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  trim r1 p1: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  tier r1 p2: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  tier r1 p3: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  trim r1 p4: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  off  r1 p5: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  off  r2 p0: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  trim r2 p1: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  tier r2 p2: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  tier r2 p3: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  trim r2 p4: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  off  r2 p5: 600/600 (disjoint 0, lost 0)  [all 300/300]  [noplants 300/300]
+  overall: 7200/7200 valid (100.0%), min page 100.0%
+
+same-condition page-to-page spread (A/A floor): abs difference between two pages of the SAME flag in the same rep, ms
+  off  2 pairs: cpu_all median 2.00 max 3.55  gpu_all median 3.99 max 4.12  cpu_plants median 0.28 max 0.40  gpu_plants median 1.40 max 2.51  cpu_all_p95 median 11.30 max 12.30  gpu_all_p95 median 13.94 max 19.36
+  trim 2 pairs: cpu_all median 2.05 max 2.90  gpu_all median 2.51 max 3.82  cpu_plants median 0.43 max 0.70  gpu_plants median 0.79 max 1.23  cpu_all_p95 median 5.50 max 5.50  gpu_all_p95 median 1.85 max 2.12
+  tier 2 pairs: cpu_all median 2.97 max 3.60  gpu_all median 3.25 max 4.45  cpu_plants median 0.85 max 1.05  gpu_plants median 1.08 max 1.14  cpu_all_p95 median 4.75 max 6.10  gpu_all_p95 median 2.14 max 3.88
+dist id: {"bytes": 63524391, "dist": "dist-px4", "files": 1914, "sha256": "78d2525c686881dc13a4c1c775f2b31d877977639407aef2637e069dabb6d5bf", "srcSha": "4237edd0b6c70a2552f97722ecdb0d8755ff65f3", "srcShaFrom": "--src-sha"}
+
+GPU coverage by flag and condition (valid / issued, summed over pages):
+  off  all      1200/1200 (100.0%)
+  off  noplants 1200/1200 (100.0%)
+  trim all      1200/1200 (100.0%)
+  trim noplants 1200/1200 (100.0%)
+  tier all      1200/1200 (100.0%)
+  tier noplants 1200/1200 (100.0%)
