@@ -54,7 +54,7 @@ const LUM_FLOOR = 0.6;
 const PAINT_OWN = new Set(['crypt']);
 onFx(fx => { plant3d.variety = fx.variety; });
 // (lane PL1, R331: ?pl1=all or ?pl1=lotus,lettuce turns on the texture-free plant fixes in art/plantPL1.ts; off = every plant as before)
-if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search); plant3d.pl1 = q.get('pl1') ?? ''; if (q.has('pl1d')) plant3d.pl1Detail = Math.max(0, Math.min(1, +(q.get('pl1d') ?? '') || 0)); { const g = q.get('pl1g'); if (g === '0') plant3d.pl1Gate = 'off'; else if (g === 'count') plant3d.pl1Gate = 'count'; } } // (PL2: ?pl1d=0..1, default 0.4, how many of the fix's extra stems / crowns / mesh rows are built)
+if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search); plant3d.pl1 = q.get('pl1') ?? ''; if (q.has('pl1d')) plant3d.pl1Detail = Math.max(0, Math.min(1, +(q.get('pl1d') ?? '') || 0)); if (import.meta.env?.DEV || import.meta.env?.VITE_GB_HANDLE) { const g = q.get('pl1g'); if (g === '0') plant3d.pl1Gate = 'off'; else if (g === 'count') plant3d.pl1Gate = 'count'; } } // (?pl1g=0 and ?pl1g=count are benchmark CONTROLS (PX4): read only by dev and VITE_GB_HANDLE harness builds, never by a production build, where ?pl1 is always the deterministic tiers) // (PL2: ?pl1d=0..1, default 0.4, how many of the fix's extra stems / crowns / mesh rows are built)
 
 // Variety (lane VF-B, plan VF stage VF2, 2026-11-11): with the `variety` switch on, each plant and leaf differs a little
 // more from its neighbours, from random streams of its own (the plant's existing draws are untouched, so with the switch

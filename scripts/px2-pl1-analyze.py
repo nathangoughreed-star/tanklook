@@ -10,7 +10,7 @@ for f in sorted(glob.glob(d + '/run-*.json.gz')):
     r = json.load(gzip.open(f))
     L = r['L']
     cov = r.get('gpuCoverage') or {'valid': sum(1 for g in L['gpu'] if g is not None), 'total': len(L['cond']), 'disjoint': None, 'lost': None}  # older harness: derived from the stored samples
-    out = {'gpuCoverage': cov, 'distId': r.get('distId'), 'file': f.replace('\\', '/').split('/')[-1], 'flag': r['flag'], 'rep': r['rep'], 'pos': r['pos'], 'inv': r['inv'], 'canvas': r['canvas']}
+    out = {'conds': r['conds'], 'renderer': r.get('renderer'), 'gpuCoverage': cov, 'distId': r.get('distId'), 'file': f.replace('\\', '/').split('/')[-1], 'flag': r['flag'], 'rep': r['rep'], 'pos': r['pos'], 'inv': r['inv'], 'canvas': r['canvas']}
     for ci, name in enumerate(r['conds']):
         idx = [i for i, c in enumerate(L['cond']) if c == ci]
         cpu = [L['cpu'][i] for i in idx]
@@ -19,7 +19,7 @@ for f in sorted(glob.glob(d + '/run-*.json.gz')):
         out[name] = {'cpu_p95': q95(cpu), 'gpu_p95': q95(gpu), 'cpu': st.median(cpu), 'gpu': st.median(gpu) if gpu else None, 'calls': st.median([L['calls'][i] for i in idx]), 'tris': st.median([L['tris'][i] for i in idx]), 'n': len(idx), 'ngpu': len(gpu)}
     runs.append(out)
 
-flags = [f for f in ('off', 'on', 'def', 'full') if any(r['flag'] == f for r in runs)]
+flags = [f for f in ('off', 'on', 'def', 'trim', 'tier', 'full') if any(r['flag'] == f for r in runs)]
 M = {
     'cpu_all': lambda r: r['all']['cpu'],
     'gpu_all': lambda r: r['all']['gpu'],
@@ -86,7 +86,8 @@ print()
 print('GPU query coverage per page (valid / issued; disjoint, lost):')
 for r in runs:
     c = r.get('gpuCoverage')
-    print('  %-4s r%d p%d: %s' % (r['flag'], r['rep'], r['pos'], ('%d/%d (disjoint %s, lost %s)' % (c['valid'], c['total'], c['disjoint'] if c['disjoint'] is not None else 'n/a', c['lost'] if c['lost'] is not None else 'n/a'))))
+    bc = c.get('byCond') or {}
+    print('  %-4s r%d p%d: %s%s' % (r['flag'], r['rep'], r['pos'], ('%d/%d (disjoint %s, lost %s)' % (c['valid'], c['total'], c['disjoint'] if c['disjoint'] is not None else 'n/a', c['lost'] if c['lost'] is not None else 'n/a')), ''.join('  [%s %d/%d]' % (r['conds'][int(k)] if 'conds' in r else k, v['valid'], v['total']) for k, v in sorted(bc.items()))))
 cv = [r['gpuCoverage'] for r in runs if r.get('gpuCoverage')]
 if cv:
     print('  overall: %d/%d valid (%.1f%%), min page %.1f%%' % (sum(c['valid'] for c in cv), sum(c['total'] for c in cv), 100.0 * sum(c['valid'] for c in cv) / max(1, sum(c['total'] for c in cv)), 100.0 * min(c['valid'] / max(1, c['total']) for c in cv)))
@@ -108,3 +109,14 @@ for i in ids:
     print('dist id:', i)
 if '--json' in sys.argv:
     json.dump(res, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
+print()
+print('GPU coverage by flag and condition (valid / issued, summed over pages):')
+for flag in flags:
+    for ci, name in enumerate(('all', 'noplants')):
+        v = t = 0
+        for r in runs:
+            if r['flag'] == flag and r.get('gpuCoverage') and r['gpuCoverage'].get('byCond'):
+                b = r['gpuCoverage']['byCond'].get(str(ci)) or {}
+                v += b.get('valid', 0); t += b.get('total', 0)
+        if t:
+            print('  %-4s %-8s %d/%d (%.1f%%)' % (flag, name, v, t, 100.0 * v / t))

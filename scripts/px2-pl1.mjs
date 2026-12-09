@@ -13,6 +13,7 @@ import { tmpdir, cpus } from 'node:os';
 import { join, extname } from 'node:path';
 import { killProfile, reapOnExit, reapStale } from './edge-reap.mjs';
 import { distId } from './px2-dist-id.mjs';
+import { makeGpuQueue } from './gpu-query-queue.mjs';
 reapStale(2);
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
 const DIST = opt('dist', 'dist-px2'), REPS = +opt('reps', 3), FR = +opt('frames', 600), ORDER = opt('order', 'off,on,on,off').split(','), OUT = opt('out', 'research/chatgpt/data/PX2-pl1'), SCENE = opt('scene', 'research/perf/px2/planted-pl1-scene.json');
@@ -40,22 +41,20 @@ const PAGE = frames => `(async () => {
   const info = v.renderer.info; info.autoReset = false;
   for (let i = 0; i < 80; i++) { v.swayT += 33; v.draw(); await raf(); }
   const order = []; for (let b = 0; b < ${frames} / 2; b++) { const a = [0, 1]; if (Math.random() < 0.5) a.reverse(); order.push(...a); }
-  // GPU timer queries: every query goes into a bounded pending queue (max 16) and is drained in order as soon as it is available (they complete in order), plus a bounded wait after the last frame, so a
-  // slow-to-resolve query is waited for instead of dropped (the earlier harness read frame f-3 and dropped whatever was not ready: 125 to 176 of 300 survived, biased by load). Coverage is reported per page.
-  const L = { cond: [], cpu: [], gpu: [], calls: [], tris: [] }, pend = [], cov = { total: 0, valid: 0, disjoint: 0, lost: 0 };
-  const drain = () => { while (pend.length) { const e = pend[0]; if (!gl.getQueryParameter(e.q, gl.QUERY_RESULT_AVAILABLE)) break; const dis = ext && gl.getParameter(ext.GPU_DISJOINT_EXT); if (dis) { L.gpu[e.k] = null; cov.disjoint++; } else { L.gpu[e.k] = +(gl.getQueryParameter(e.q, gl.QUERY_RESULT) / 1e6).toFixed(3); cov.valid++; } gl.deleteQuery(e.q); pend.shift(); } };
+  // GPU timer queries through scripts/gpu-query-queue.mjs (bounded pending queue drained in order, bounded final wait, every loss counted, coverage in total and per condition).
+  const makeGpuQueue = ${makeGpuQueue.toString().replace(/^export /, '')};
+  const L = { cond: [], cpu: [], gpu: [], calls: [], tris: [] }, cov = { total: 0, valid: 0, disjoint: 0, lost: 0, byCond: {} }, gq = makeGpuQueue(gl, ext, L, cov, 16);
   for (let f = 0; f < order.length; f++) {
     const ci = order[f]; apply(conds[ci]); v.swayT += 33; info.reset();
     const q = ext ? gl.createQuery() : null; if (q) gl.beginQuery(ext.TIME_ELAPSED_EXT, q);
     const t = now(); v.draw(); const cpu = now() - t; if (q) gl.endQuery(ext.TIME_ELAPSED_EXT);
     L.cond.push(ci); L.cpu.push(+cpu.toFixed(3)); L.calls.push(info.render.calls); L.tris.push(info.render.triangles); L.gpu.push(null);
-    if (q) { cov.total++; pend.push({ q, k: f }); if (pend.length > 16) { const e = pend.shift(); gl.deleteQuery(e.q); cov.lost++; } }
-    await raf(); drain();
+    if (q) gq.add(q, f, ci);
+    await raf(); gq.drain();
   }
-  for (let j = 0; j < 240 && pend.length; j++) { await raf(); drain(); } // bounded final drain (240 frames)
-  cov.lost += pend.length; for (const e of pend) gl.deleteQuery(e.q);
+  await gq.finish(raf, 240);
   for (const o of plants) o.visible = true;
-  return { conds, inv, canvas: [v.renderer.domElement.width, v.renderer.domElement.height], L, gpuCoverage: cov };
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info'); return { renderer: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : null, conds, inv, canvas: [v.renderer.domElement.width, v.renderer.domElement.height], L, gpuCoverage: cov };
 })()`;
 
 // machine load during a run (other lanes' browser jobs, QA headless Chrome): CPU time of all cores and of the pinned cores 4,6,8,10 between the start and the end of the measured page, plus the chrome / msedge / node process counts at the start and end
@@ -82,7 +81,7 @@ async function run(flag) {
     await s('Page.navigate', { url: base }); await sleep(1500);
     await ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(SCENE, 'utf8'))}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
     await s('Page.addScriptToEvaluateOnNewDocument', { source: SEEDER });
-    await s('Page.navigate', { url: base + ({ on: '?pl1=all', def: '?pl1=all', full: '?pl1=all&pl1d=1', gate: '?pl1=all', nogate: '?pl1=all&pl1g=0' }[flag] ?? '?x=1') }); // def = PL2's trimmed default (pl1d 0.4), full = pl1d=1 (the first-look detail)
+    await s('Page.navigate', { url: base + ({ on: '?pl1=all', def: '?pl1=all&pl1g=0', trim: '?pl1=all&pl1g=0', tier: '?pl1=all', full: '?pl1=all&pl1g=0&pl1d=1', gate: '?pl1=all', nogate: '?pl1=all&pl1g=0' }[flag] ?? '?x=1') }); // def = PL2's trimmed default (pl1d 0.4), full = pl1d=1 (the first-look detail)
     for (let i = 0; i < 600; i++) { if (await ev('!!window.__gb && !!__gb.viewer && __gb.viewer.renderer.info.render.calls > 0').catch(() => false)) break; await sleep(250); }
     for (let i = 0; i < 40; i++) { await ev("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done')?.click(); 1"); await sleep(500); if (await ev(`__gb.viewer.renderer.domElement.width > ${Math.round(W * 0.85)}`)) break; } await sleep(4000);
     const pl1 = await ev('document.location.search');
@@ -92,6 +91,6 @@ async function run(flag) {
 for (let rep = 1; rep <= REPS; rep++) for (let pos = 0; pos < ORDER.length; pos++) {
   const flag = ORDER[pos]; let r; try { r = await run(flag); } catch (e) { console.log(`run failed (${String(e.message).slice(0, 160)}); one retry`); r = await run(flag); }
   r.flag = flag; r.rep = rep; r.pos = pos; r.distId = ID; writeFileSync(join(OUT, `run-r${rep}-p${pos}-${flag}.json.gz`), gzipSync(JSON.stringify(r)));
-  console.log(`r${rep} p${pos} ${flag}: load ${r.load.pinnedPct}% pinned / ${r.load.nonPinnedPct}% other cores; GPU coverage ${r.gpuCoverage.valid}/${r.gpuCoverage.total} (disjoint ${r.gpuCoverage.disjoint}, lost ${r.gpuCoverage.lost}); ${r.search} plant meshes ${r.inv.meshes}, ${r.inv.verts} verts, ${Math.round(r.inv.tris)} tris`);
+  console.log(`r${rep} p${pos} ${flag}: load ${r.load.pinnedPct}% pinned / ${r.load.nonPinnedPct}% other cores; GPU coverage ${r.gpuCoverage.valid}/${r.gpuCoverage.total} (disjoint ${r.gpuCoverage.disjoint}, lost ${r.gpuCoverage.lost}; all ${JSON.stringify(r.gpuCoverage.byCond[0])}, noplants ${JSON.stringify(r.gpuCoverage.byCond[1])}); ${r.search} plant meshes ${r.inv.meshes}, ${r.inv.verts} verts, ${Math.round(r.inv.tris)} tris`);
 }
 srv.close(); process.exit(0);

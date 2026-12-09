@@ -19,6 +19,14 @@ function tank(n: number): TankSetup {
 const keyOf = (S: TankSetup, it: Item) => plantPlan(S, S.tank, it, true)!.kf;
 const keys = (S: TankSetup) => new Map(S.items.map(it => [it.id, keyOf(S, it)]));
 const argsDetail = (S: TankSetup, it: Item) => (plantPlan(S, S.tank, it, true)!.args[3] as { detail?: number }).detail;
+/** Vertex count plus an FNV-1a hash over every attribute's bytes and the index: byte-identical geometry <=> equal hashes. */
+function geoHash(g: { attributes: Record<string, { array: ArrayLike<number>; count: number }>; index: { array: ArrayLike<number> } | null }) {
+  let h = 2166136261 >>> 0;
+  const eat = (a: ArrayLike<number>) => { const u = new Uint32Array(new Float32Array(a as ArrayLike<number> as number[]).buffer); for (let i = 0; i < u.length; i++) { h ^= u[i]; h = Math.imul(h, 16777619) >>> 0; } };
+  for (const k of Object.keys(g.attributes).sort()) eat(g.attributes[k].array);
+  if (g.index) eat(g.index.array);
+  return { n: g.attributes.position.count, attrs: Object.keys(g.attributes).sort().join(','), h };
+}
 const was = { ...plant3d };
 afterEach(() => Object.assign(plant3d, was));
 
@@ -76,9 +84,21 @@ describe('?pl1 deterministic detail (PL3)', () => {
     const S = tank(31), base = keys(S);
     for (const g of ['tier', 'count', 'off'] as const) { plant3d.pl1Gate = g; expect(keys(S)).toEqual(base); }
     for (const it of S.items) { expect(argsDetail(S, it)).toBeUndefined(); expect(keyOf(S, it)).not.toMatch(/\|3d[^|]*d[0-9.]/); }
-    // and the geometry is the species row's, exactly: plantGeometry gets no detail
-    const it = S.items[2], g1 = plantGeometry(...plantPlan(S, S.tank, it, true)!.args), g2 = plantGeometry(it.variant as never, it.seed, 150, {});
-    expect(g1.attributes.position.count).toBeGreaterThan(0);
-    expect(g2.attributes.position.count).toBeGreaterThan(0);
+    // and the geometry is the species row's, exactly: like-for-like inputs (the planned args, with and without the detail key, under every gate mode) give the same attributes, hashed
+    for (const it of S.items.filter((_, i) => i < 10)) {
+      const plan = plantPlan(S, S.tank, it, true)!, [type, seed, h, clump, g0, more, size] = plan.args;
+      const ref = geoHash(plantGeometry(type, seed, h, { ...clump, detail: undefined }, g0, more, size));
+      expect(ref.n).toBeGreaterThan(0);
+      for (const g of ['tier', 'count', 'off'] as const) { plant3d.pl1Gate = g; expect(geoHash(plantGeometry(...plantPlan(S, S.tank, it, true)!.args))).toEqual(ref); }
+      delete (clump as { detail?: number }).detail; // the key absent altogether, not just undefined
+      expect(geoHash(plantGeometry(type, seed, h, clump, g0, more, size))).toEqual(ref);
+    }
+  });
+
+  it('the geometry hash separates real changes (the check above can fail): flag on at detail 0.4 differs from flag off for a lotus', () => {
+    plant3d.pl1 = '';
+    const S = tank(10), it = S.items.find(i => i.variant === 'lotus')!, off = geoHash(plantGeometry(...plantPlan(S, S.tank, it, true)!.args));
+    plant3d.pl1 = 'all'; plant3d.pl1Gate = 'tier';
+    expect(geoHash(plantGeometry(...plantPlan(S, S.tank, it, true)!.args))).not.toEqual(off);
   });
 });
