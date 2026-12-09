@@ -1,0 +1,50 @@
+{
+ "id": "02E",
+ "batch": "DQA-02",
+ "mode": "local-production",
+ "url": "http://127.0.0.1:5731/",
+ "sha": "20f53d9753dece653ef968f0297bf2832e7a47df",
+ "results": [
+  {
+   "step": "20-long: oscar search panel text",
+   "verdict": "INFO",
+   "note": "TankLook / · / New tank / Habitat / No animals / $111 / · $8/mo · 30 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Animals / Who lives here and how they fit / Live: edits change your tank now / 1 of 5 setup steps done / Ideas for Animals / ↶ Revert this visit / Done / In this tank / No animals yet. Pick one on the right to add it. / YOUR ANIMALS / No animals yet. Pick one below to add it. / ADD ANIMALS / Fits this tank / · 1 held back / All / 109 / Schooling fish / 37 / GloFish / 3 / Centerpiece fish / 11 / Community fish / 6 / African cichlids / 10 / South American cichlids /"
+  },
+  {
+   "step": "oscar is listed under \"Not for this tank\" in the 20-long (held back, not hidden)",
+   "verdict": "PASS",
+   "note": "Oscar / Adult 11.8″ / Intermediate / 1 Oscar: wants a tank at least 23.6\" front to back (Seriously Fish), this one is 11.6\" front to back (+2 more) / Tanks that fit (169+ gal)"
+  },
+  {
+   "step": "held-back oscar tile explains its reason (reason text in the tile)",
+   "verdict": "PASS",
+   "note": "1 Oscar: wants a tank at least 23.6\" front to back (Seriously Fish), this one is 11.6\" front to back; 133% of the swimming room: too many for this tank; Water changes cannot hold nitrate near 40 ppm for this stock (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Ca"
+  },
+  {
+   "step": "oscar held tile: fit action",
+   "verdict": "INFO",
+   "note": "Tanks that fit (169+ gal) [Open the tank list at 169 gal and up, the smallest size that holds it]"
+  },
+  {
+   "step": "after the fit action (page text)",
+   "verdict": "INFO",
+   "note": "TankLook / · / New tank / Habitat / No animals / $111 / · $8/mo · 30 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Tank / Model, water, stand, lid, background / Live: edits change your tank now / Ideas for Tank / ↶ Revert this visit / Done / Tank / Marineland Standard Rectangular 20 long / Dimensions / 29.6 × 11.6 × 11.8 in / Volume / 18 gal inside the glass (sold as 20 gal) / Water / Freshwater / Lid and top / Open / ◂ / Choose a tank / Start from a bundle or kit / arrow keys flip, the tank redraws / 1 of 5 setup steps done / Custom tanks / 0 / none yet / New custom tank / Commercial tanks / 812 / fixed size and build · in use: Marineland Standard Rectangular 20 long / Open a group to browse; the tank you flip to redraws in the room."
+  },
+  {
+   "step": "Commercial tanks opened (panel text)",
+   "verdict": "INFO",
+   "note": "Commercial tanks / 812 / fixed size and build / Common tanks 0 / All tanks 63 / No classic standard size matches these filters, so every size, maker and kit is shown. / Under 20 gal / 20-40 / 40-75 / 75+ / Fits my space / On sale / Filters (1) / Sort / Size, then maker / Price, low to high / Price, high to low / Gallons, small to large / Gallons, large to small / Length, short to long / Length, long to short / Name, A to Z / Clear / 63 tanks shown / 180 gal (any maker) / 72 × 24 × 24 in · rimmed · ~$936 / finished $1,800 - $5,900 / Custom Aquariums 180 Gallon Glass Saltwater Aquarium / 72 × 24 × 24 in · rimmed · $2,183 / Price history / finished $1,800 - $5,900 / Custom Aquariums 180 Gallon Tall / 72 × 18 × 30 in · rimmed · $5,404 / Price history / finished $1,800 - $5,900 / Glasscages 72 in Rimless Low-Iron 180 gal w/ black stand / 72 × 24 × 24 in · rimless / finished $1,800 - $5,900 / "
+  },
+  {
+   "step": "tank list buttons (first 40)",
+   "verdict": "INFO",
+   "note": "[\"Print\",\"Settings\",\"Back to the tank\",\"Ideas for Tank\",\"↶ Revert this visit\",\"Done\",\"Back to the Tank section\",\"Start from a bundle or kit\",\"1 of 5 setup steps done\",\"Hide setup steps\",\"Search tanks\",\"Custom tanks 0 none yet\",\"New custom tank\",\"Commercial tanks 812 fixed size and buil\",\"Common tanks 0\",\"All tanks 63\",\"Under 20 gal\",\"20-40\",\"40-75\",\"75+\",\"Fits my space\",\"On sale\",\"Filters (1)\",\"Sort by\",\"Clear\",\"Choose this tank first, then lock it\",\"Price history\",\"Choose this tank first, then lock it\",\"Price history\",\"Choose this tank first, then lock it\",\"Choose this tank first, then lock it\",\"Choose this tank first, then lock it\",\"Price history\",\"Choose this tank first, then lock it\",\"Price history\",\"Choose this tank first, then lock it\",\"Choose this tank first, then lock it\",\"Choose this tank first, then lock it\",\"Choose this tank first, then lock it\",\"Price history\"]"
+  },
+  {
+   "step": "console errors/warnings",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 35
+}

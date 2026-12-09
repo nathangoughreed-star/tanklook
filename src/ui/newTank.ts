@@ -45,7 +45,16 @@ export function hasWork(scene: Scene): boolean {
 }
 /** Whether to warn: something to lose, and not already saved as it stands (`savedText` = the stored JSON of the tank this one came from). */
 export function atStake(scene: Scene, savedText?: string | null): boolean {
-  return hasWork(scene) && JSON.stringify(scene) !== savedText;
+  return hasWork(scene) && !sameAsSaved(scene, savedText);
+}
+/** Is the scene exactly what Save wrote? After a reload the resumed scene went through the parser, which can order keys differently from the text Save stored, so a
+ *  plain string compare called an untouched project "unsaved" (QA6 / DQA-02: File > New asked "Replace your project?" right after Save + reload). The saved text is
+ *  therefore also compared in the parser's own form; a real edit still differs in both. */
+export function sameAsSaved(scene: Scene, savedText?: string | null): boolean {
+  if (!savedText) return false;
+  const now = JSON.stringify(scene);
+  if (now === savedText) return true;
+  try { return now === JSON.stringify(parseScene(savedText).scene); } catch { return false; }
 }
 
 /** The warning (index.html #newDlg). `save` tries to save and says whether it did; resolves true to go ahead, false when cancelled. */
