@@ -9,6 +9,7 @@ import { dropHeld, lockViolations, locksOf, type Violation } from './locks';
 import { ensureUids } from './uid';
 import type { Fish, Item, TankSetup } from './types';
 import type { Store } from './store';
+import { reconcileGearAfterApply } from './gearSync';
 
 /** Edits to one keyed list: by uid, so renumbered ids never matter. */
 export interface ListDelta<T> { add?: T[]; remove?: string[]; change?: { uid: string; set: Partial<T> }[] }
@@ -83,6 +84,7 @@ export function applyProposal(store: Store, p: Proposal): ApplyResult {
   if (!c.ok) return { ok: false, reason: c.violations.length ? 'locks' : 'scope', outside: c.outside, violations: c.violations };
   store.seal();
   const i = store.scene.active;
+  reconcileGearAfterApply(store.tank, c.after);   // QA15 (R349): the equipment model follows the light / filter / heater the proposal put on the design
   store.update(s => { dropHeld(c.after); s.tanks[i] = c.after; });   // PS1: the held values are real now; the locks stay
   store.seal();
   return { ok: true, touches: c.touches };

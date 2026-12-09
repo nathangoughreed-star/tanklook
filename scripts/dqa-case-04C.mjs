@@ -4,6 +4,8 @@
 import { join } from 'node:path';
 import * as G from './dqa-flow2.mjs';
 import { check, info, blocked, dump, header } from './dqa-cases-01.mjs';
+// QA15: the header takes about 2 s to settle after a click (QA14 measured a stale $72 at 0.9 s); every wait before a header read is at least 2.5 s.
+const SETTLE = 2600;
 const { F } = G; const { sleep } = F;
 const flat = s => String(s ?? '').split(String.fromCharCode(10)).join(' / ').replace(/\s+/g, ' ');
 const loaded = t => t.waitFor(`!/Loading [A-Za-z]/.test(document.body.innerText)`, 20000);
@@ -25,20 +27,20 @@ export async function run04C(ctx) {
     await F.blankFresh(t); await F.pickTank(t, '20 long', 'Marineland Standard Rectangular 20 long');
     await t.clickText('^Equipment$'); await loaded(t); await sleep(1500);
     const hNone = await topCost(t);
-    await t.clickWithin('Tetra Whisper IQ 20', '^Use$'); await sleep(900);
+    await t.clickWithin('Tetra Whisper IQ 20', '^Use$'); await sleep(SETTLE);
     const hNoOwn = await topCost(t);
-    const own = await t.clickWithin('Tetra Whisper IQ 20', '^I own it$', { optional: true }); await sleep(900);
+    const own = await t.clickWithin('Tetra Whisper IQ 20', '^I own it$', { optional: true }); await sleep(SETTLE);
     const hOwn = await topCost(t); const ownedPill = await t.ev(`/Owned . .0/.test(document.body.innerText)`); await t.shot(join(ctx.out, 'equipment-owned-filter.jpg'));
-    const notMine = await t.clickWithin('Tetra Whisper IQ 20', '^Not mine$', { optional: true }); await sleep(900); const hBack = await topCost(t); await t.clickWithin('Tetra Whisper IQ 20', '^I own it$', { optional: true }); await sleep(900);
+    const notMine = await t.clickWithin('Tetra Whisper IQ 20', '^Not mine$', { optional: true }); await sleep(SETTLE); const hBack = await topCost(t); await t.clickWithin('Tetra Whisper IQ 20', '^I own it$', { optional: true }); await sleep(SETTLE);
     info(ctx, 'ownership cost trace: no filter / filter in use / owned / Not mine / owned again', `${hNone} | ${hNoOwn} | ${hOwn} | ${hBack} (Not mine pressed: ${notMine}); row shows an Owned pill with $0: ${ownedPill}`);
     info(ctx, 'header cost before / after pressing "I own it" on the filter (nothing else changed)', `${hNoOwn} -> ${hOwn}; I own it pressed: ${own}`);
     check(ctx, 'owning the filter lowers the set-up cost (the owned price is not counted as a new purchase)', dollars(hOwn) < dollars(hNoOwn), `${hNoOwn} -> ${hOwn}`);
-    await t.clickLabel('^Temperature Control'); await sleep(700); await t.clickLabel('^Heater$'); await sleep(900);
+    await t.clickLabel('^Temperature Control'); await sleep(700); await t.clickLabel('^Heater$'); await sleep(SETTLE);
     await t.clickWithin('AQUANEAT Adjustable Heater', '^Use$'); await sleep(700);
     await t.click('button', '^Use AQUANEAT Adjustable Heater.* for sure$'); await sleep(800);
     await t.clickText('^Done$'); await sleep(800);
     await G.openLightKind(t); const L = await G.lightNames(t); const lightName = L.find(n => !/reef|marine/i.test(n)) ?? L[0];
-    await t.clickWithin(lightName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), '^Use$'); await sleep(900); await t.clickText('^Done$'); await sleep(800);
+    await t.clickWithin(lightName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), '^Use$'); await sleep(SETTLE); await t.clickText('^Done$'); await sleep(800);
     info(ctx, 'setup: light chosen (the needed purchase)', lightName);
     await F.addSchool(t, 'neon tetra', 'Neon tetra', '^Add 8');
     const d0p = await F.downloadScene(t, dl, join(ctx.out, 'design-0-before.json')); const s0 = F.sceneJson(d0p); dump(ctx, 'gear-0.json', gear(s0));
@@ -52,7 +54,7 @@ export async function run04C(ctx) {
     await G.openDiscover(t); await G.pickMode(t, '^Whole tank'); await sleep(500);
     await t.clickText('^Show me three setups'); await G.waitIdle(t); await sleep(600);
     let got = null;
-    try { await t.click('.discover .gallery .card.gal:nth-child(1)'); await sleep(900); got = { rows: await G.previewRows(t), text: flat(await G.discoverText(t)).slice(0, 500) }; } catch (e) { info(ctx, 'Discover idea', 'harness: ' + e.message.slice(0, 160)); }
+    try { await t.click('.discover .gallery .card.gal:nth-child(1)'); await sleep(SETTLE); got = { rows: await G.previewRows(t), text: flat(await G.discoverText(t)).slice(0, 500) }; } catch (e) { info(ctx, 'Discover idea', 'harness: ' + e.message.slice(0, 160)); }
     await t.shot(join(ctx.out, 'proposal.jpg'));
     const hP = await topCost(t);
     info(ctx, 'PROPOSAL: rows (verbatim)', JSON.stringify(got?.rows ?? [])); info(ctx, 'PROPOSAL: Discover text', got?.text ?? '(none)'); info(ctx, 'PROPOSAL: header cost while the preview is shown', hP);
@@ -78,8 +80,8 @@ export async function run04C(ctx) {
       const hBefore = await topCost(t);
       await F.costOpen(t); await F.setPrice(t, keyPurchase, '41'); await F.costClose(t); await sleep(800);
       const hO = await topCost(t); await costPanel(t, ctx, '3-after-override'); info(ctx, 'OVERRIDE $41 on the purchase: header before -> after', `${hBefore} -> ${hO}`);
-      await t.click('button', '^Undo$'); await sleep(900); const hU = await topCost(t); info(ctx, 'UI Undo of the override: header cost', hU);
-      await t.click('button', '^Redo$', { optional: true }); await sleep(900); const hR = await topCost(t); info(ctx, 'UI Redo: header cost', hR);
+      await t.click('button', '^Undo$'); await sleep(SETTLE); const hU = await topCost(t); info(ctx, 'UI Undo of the override: header cost', hU);
+      await t.click('button', '^Redo$', { optional: true }); await sleep(SETTLE); const hR = await topCost(t); info(ctx, 'UI Redo: header cost', hR);
       check(ctx, 'Undo returns to the pre-override cost and Redo to the overridden cost', hU === hBefore && hR === hO, `${hBefore} / ${hU} / ${hO} / ${hR}`);
     }
     const dPre = await F.downloadScene(t, dl, join(ctx.out, 'design-2-pre-reload.json')); const sPre = F.sceneJson(dPre);
