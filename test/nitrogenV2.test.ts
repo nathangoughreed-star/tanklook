@@ -14,8 +14,11 @@ import { starterAnimals } from '../src/scene/starter';
 import { stockingOf } from '../src/scene/stocking';
 import { styleGround } from '../src/scene/scapeground';
 import { STYLES, isLandStyle, isReefy, makeItem } from '../src/scene/items';
-import { getSpecies } from '../src/data/species';
-import { fixtureSetup, runFixture, type Fixture } from './fixtures/matrix/harness';
+import { getSpecies, SPECIES } from '../src/data/species';
+import { metClass, tempFactor } from '../src/scene/stocking';
+import { fixtureSetup, runFixture, NOW, type Fixture } from './fixtures/matrix/harness';
+import { buildsFor, distinctBuilds, meetsNeeds } from '../src/scene/builds';
+import { getTankModel } from '../src/data/tanks';
 
 const set = (on: boolean | undefined) => (N as any).setNitrogenV2?.(on);
 afterEach(() => set(undefined));
@@ -51,15 +54,36 @@ const collect = () => {
 if (process.env.NR1_PARITY === '1') {
   it('records parity-off.json (run on the engine before B-18)', () => { fs.mkdirSync(path.dirname(PARITY), { recursive: true }); fs.writeFileSync(PARITY, JSON.stringify(collect()) + '\n'); }, 300000);
 } else if (process.env.NR1_DUMP) {
+  // NR2: dump = REGENERATED builds (the generator picks its gear under each flag state) and FIXED gear (stock + gear chosen with the flag off, then evaluated under both).
+  const TANK_FOR_DIM: Record<string, string> = { '24': 'g20h', '36': 'g40b', '48': 'g55', '72': 'g125' };
+  const ext = (S: any) => { const n = stockingOf(S).nitrogen; return { ...numbers(S), filter: n.filter.label, filterKind: n.filter.kind, filterGDay: g(n.filter.gDay), filterMediaL: g(n.filter.mediaL), safeG: g(n.safeG) }; };
+  /** a starter tank with the gear the generator picks for its animals in a catalogue tank of about that size (the 'balanced'-first build that meets its needs) */
+  const withGear = (S: any, tankId: string) => {
+    const counts = new Map<string, number>(); for (const f of S.fish) counts.set(f.species, (counts.get(f.species) ?? 0) + 1);
+    const m = getTankModel(tankId); if (!m) return null;
+    const bs = distinctBuilds(buildsFor([...counts].map(([species, n]) => ({ species, n })), m, NOW)), b = bs.filter(meetsNeeds)[0] ?? bs[0];
+    if (!b) return null; const o = structuredClone(S); o.tech = structuredClone(b.setup.tech); return o;
+  };
   it('dumps before/after JSON', () => {
     const dir = path.resolve(process.env.NR1_DUMP); fs.mkdirSync(dir, { recursive: true });
+    const starters = starterSetups().map(({ key, S }) => ({ key, S, tankId: TANK_FOR_DIM[key.split(' ')[1].split('x')[0]] }));
+    const fixedFx: Record<string, any> = {}, fixedSt: Record<string, any> = {};
+    set(false);
+    for (const fx of FIXTURES) fixedFx[fx.id] = fixtureSetup(fx).S;
+    for (const st of starters) { const o = withGear(st.S, st.tankId); if (o) fixedSt[st.key] = o; }
     for (const [tag, on] of [['off', false], ['on', true]] as const) {
       set(on);
-      fs.writeFileSync(path.join(dir, `numbers-${tag}.json`), JSON.stringify(collect(), null, 1) + '\n');
+      const nums: Record<string, any> = {}, fixed: Record<string, any> = {};
+      for (const fx of FIXTURES) nums[`fx:${fx.id}`] = ext(fixtureSetup(fx).S);
+      for (const st of starters) { const o = withGear(st.S, st.tankId); if (o) nums[`starter:${st.key}`] = ext(o); }
+      for (const [k, S] of Object.entries(fixedFx)) fixed[`fx:${k}`] = ext(S);
+      for (const [k, S] of Object.entries(fixedSt)) fixed[`starter:${k}`] = ext(S);
+      fs.writeFileSync(path.join(dir, `numbers-${tag}.json`), JSON.stringify(nums, null, 1) + '\n');
+      fs.writeFileSync(path.join(dir, `fixed-${tag}.json`), JSON.stringify(fixed, null, 1) + '\n');
       const rows: Record<string, unknown> = {}; for (const fx of FIXTURES) rows[fx.id] = runFixture(fx);
       fs.writeFileSync(path.join(dir, `matrix-rows-${tag}.json`), JSON.stringify(rows, null, 1) + '\n');
     }
-  }, 900000);
+  }, 1800000);
 } else {
   describe('B-18 nitrogen reconciliation (flag)', () => {
     it('is off by default', () => { expect(N.nitrogenV2()).toBe(false); });
@@ -109,9 +133,43 @@ if (process.env.NR1_PARITY === '1') {
       expect(big / small).toBeGreaterThan(5);
       const dim = N.plantUptake(tankWith('stem', 220, 8)).gN, bright = N.plantUptake(tankWith('stem', 220, 60)).gN;
       expect(bright).toBeGreaterThan(dim * 1.2);
-      expect(N.plantUptake(tankWith('stem', 220, 0)).gN).toBe(0);                          // no lamp, no credit
+      expect(N.plantUptake(tankWith('stem', 220, 0)).gN).toBe(0);                          // no lamp configured: not counted (a modeled default, not a claim of no uptake)
       set(false);
       expect(N.plantUptake(tankWith('stem', 440, 60)).gN).toBe(N.plantUptake(tankWith('stem', 110, 8)).gN); // the old credit: a fixed weight, a constant light
+    });
+    it('real tanOf path: TAN-N over N taken in stays inside 0.6-0.95 for every class x temperature x salinity x feeding (g N, g TAN-N a day)', () => {
+      set(true);
+      const byClass = new Map<string, any>(); for (const sp of SPECIES) if (!byClass.has(metClass(sp))) byClass.set(metClass(sp), sp);
+      const salty = SPECIES.find(sp => sp.salt)!;
+      expect(byClass.size).toBeGreaterThanOrEqual(6);
+      let n = 0;
+      for (const sp of [...byClass.values(), salty]) for (const t of [10, 18, 25, 28, 32]) for (const salt of [false, true]) for (const f of ['light', 'normal', 'heavy'] as const) for (const w of [0.2, 3, 40, 900]) {
+        const tanN = N.tanOf(sp, w, f, t, salt), nIn = N.nIntakeOf(sp, w, f, t, salt), nominal = N.FEED_N * (N.FEED_PCT[f] / 100) * w, m = N.intakeMultiplier(sp, t, salt);
+        const lab = `${sp.id} ${metClass(sp)} ${t}C salt=${salt} ${f} ${w}g`;
+        expect(nIn, lab).toBeCloseTo(nominal * m, 12);
+        expect(tanN / nIn, lab).toBeGreaterThanOrEqual(N.TAN_FRAC_MIN - 1e-12); expect(tanN / nIn, lab).toBeLessThanOrEqual(N.TAN_FRAC_MAX + 1e-12);
+        n++;
+      }
+      expect(n).toBeGreaterThan(500);
+      // the reviewer's case: a messy species at the reference temperature returns more than the nominal ration only through the exposed intake multiplier
+      const messy = byClass.get('messy'); expect(N.intakeMultiplier(messy, 25, false)).toBe(tempFactor(25) * 1);
+    });
+    it('patch credit does not change when an unrelated plant is added; no lamp counts nothing', () => {
+      set(true);
+      const withPatch = (S: any) => { S.patches = [{ brush: 'plant:stem' }]; return S; };
+      const empty = withPatch(tankWith('stem', 220, 20)); empty.items = [];
+      const patchOnly = N.plantUptake(empty).gN; expect(patchOnly).toBeGreaterThan(0);
+      for (const [v, sz, w] of [['anubias', 400, 60], ['stem', 110, 8]] as const) {
+        const plantAlone = N.plantUptake(tankWith(v, sz, 20)).gN, both = N.plantUptake(withPatch(tankWith(v, sz, 20))).gN;
+        expect(both - plantAlone, `${v} ${w}`).toBeCloseTo(patchOnly, 12);
+      }
+      const dark = withPatch(tankWith('stem', 220, 0)); dark.items = []; expect(N.plantUptake(dark).gN).toBe(0);
+    });
+    it('the plant tunables are named and read by the credit', () => {
+      set(true);
+      const old = { ...N.PLANT_TUNE }; try {
+        const a = N.plantUptake(tankWith('stem', 330, 20)).gN; N.PLANT_TUNE.sizeExp = 3; const b = N.plantUptake(tankWith('stem', 330, 20)).gN; expect(b).toBeGreaterThan(a);
+      } finally { Object.assign(N.PLANT_TUNE, old); }
     });
     it('an unlit tank reads ammonia = plant-free ammonia with the flag on', () => {
       set(true);
