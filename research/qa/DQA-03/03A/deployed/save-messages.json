@@ -1,0 +1,50 @@
+[
+ {
+  "round": 1,
+  "method": "page-timer DOM click (QA4 method)",
+  "A": "Saved “QA-A1” in this browser (1 saved)",
+  "B": "Saved “QA-B1” in this browser (1 saved)"
+ },
+ {
+  "round": 2,
+  "method": "page-timer DOM click (QA4 method)",
+  "A": "Saved “QA-A2” in this browser (3 saved)",
+  "B": "Saved “QA-B2” in this browser (3 saved)"
+ },
+ {
+  "round": 3,
+  "method": "page-timer DOM click (QA4 method)",
+  "A": "Saved “QA-A3” in this browser (5 saved)",
+  "B": "Saved “QA-B3” in this browser (5 saved)"
+ },
+ {
+  "round": 4,
+  "method": "page-timer DOM click (QA4 method)",
+  "A": "Saved “QA-A4” in this browser (7 saved)",
+  "B": "Saved “QA-B4” in this browser (7 saved)"
+ },
+ {
+  "round": 5,
+  "method": "concurrent real mouse events",
+  "A": "Saved “QA-A5” in this browser (10 saved)",
+  "B": null
+ },
+ {
+  "round": 6,
+  "method": "concurrent real mouse events",
+  "A": "Saved “QA-A6” in this browser (12 saved)",
+  "B": null
+ },
+ {
+  "round": 7,
+  "method": "concurrent real mouse events",
+  "A": "Saved “QA-A7” in this browser (14 saved)",
+  "B": null
+ },
+ {
+  "round": 8,
+  "method": "concurrent real mouse events",
+  "A": "Saved “QA-A8” in this browser (16 saved)",
+  "B": null
+ }
+]

@@ -1,0 +1,170 @@
+{
+ "id": "03B",
+ "batch": "DQA-03",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "results": [
+  {
+   "step": "R setup: B's notice at the conflict",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replace"
+  },
+  {
+   "step": "R steps 1-2: the other-tab copy exists and holds B's edit (Anubias); main slot lacks it",
+   "verdict": "PASS",
+   "note": "copy items anubias,crypt; main items crypt,river"
+  },
+  {
+   "step": "R step 3: C notice at boot",
+   "verdict": "INFO",
+   "note": "A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo brings it back). | Open"
+  },
+  {
+   "step": "R step 5: after Open them with the slot failing",
+   "verdict": "INFO",
+   "note": "notice \"Not saved: this browser’s storage is full, so your changes are only in this tab. Download keeps this\" dot {\"off\":true,\"title\":\"Not saved: storage is full\"}"
+  },
+  {
+   "step": "R step 5: the tank shows the recovered design and the status is Not saved",
+   "verdict": "PASS",
+   "note": "dot {\"off\":true,\"title\":\"Not saved: storage is full\"}"
+  },
+  {
+   "step": "R: the other-tab copy is still present after the failed write, byte-identical",
+   "verdict": "PASS",
+   "note": "identical"
+  },
+  {
+   "step": "R step 7: reopened fresh tab: the other-tab copy is still there, byte-identical",
+   "verdict": "PASS",
+   "note": "identical"
+  },
+  {
+   "step": "R step 7: the main slot still holds the earlier design (not the recovered one)",
+   "verdict": "PASS",
+   "note": "identical to the pre-open slot"
+  },
+  {
+   "step": "R step 7: the recovery notice is offered again",
+   "verdict": "PASS",
+   "note": "A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo bri"
+  },
+  {
+   "step": "R step 7: Open them shows the recovered design (Anubias present)",
+   "verdict": "PASS",
+   "note": "anubias,crypt"
+  },
+  {
+   "step": "8a setup: B's notice at the conflict",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replace"
+  },
+  {
+   "step": "8a steps 1-2: the other-tab copy exists and holds B's edit (Anubias); main slot lacks it",
+   "verdict": "PASS",
+   "note": "copy items anubias,crypt; main items crypt,river"
+  },
+  {
+   "step": "8a step 3: C notice at boot",
+   "verdict": "INFO",
+   "note": "A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo brings it back). | Open"
+  },
+  {
+   "step": "8a step 5: after Open them with the slot failing",
+   "verdict": "INFO",
+   "note": "notice \"Not saved: this browser’s storage is full, so your changes are only in this tab. Download keeps this\" dot {\"off\":true,\"title\":\"Not saved: storage is full\"}"
+  },
+  {
+   "step": "8a after fault off, no edit, 2.5 s",
+   "verdict": "INFO",
+   "note": "dot {\"off\":true,\"title\":\"Not saved: storage is full\"}; slot items crypt,river; copy present"
+  },
+  {
+   "step": "8a: after a flush with no edit the main slot holds the recovered design",
+   "verdict": "PASS",
+   "note": "slot items anubias,crypt"
+  },
+  {
+   "step": "8a: the other-tab copy is removed (saved content equals the consumed copy)",
+   "verdict": "PASS",
+   "note": "removed"
+  },
+  {
+   "step": "8a: reopened tab status",
+   "verdict": "INFO",
+   "note": "dot {\"off\":false,\"title\":\"Autosaved. Save puts it in your saved tanks.\"}; notice \"\""
+  },
+  {
+   "step": "8b setup: B's notice at the conflict",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you changed here since is lost); Keep mine replace"
+  },
+  {
+   "step": "8b steps 1-2: the other-tab copy exists and holds B's edit (Anubias); main slot lacks it",
+   "verdict": "PASS",
+   "note": "copy items anubias,crypt; main items crypt,river"
+  },
+  {
+   "step": "8b step 3: C notice at boot",
+   "verdict": "INFO",
+   "note": "A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo brings it back). | Open"
+  },
+  {
+   "step": "8b step 5: after Open them with the slot failing",
+   "verdict": "INFO",
+   "note": "notice \"Not saved: this browser’s storage is full, so your changes are only in this tab. Download keeps this\" dot {\"off\":true,\"title\":\"Not saved: storage is full\"}"
+  },
+  {
+   "step": "8b: the edit is persisted: status Saved, slot holds recovered design plus the edit",
+   "verdict": "PASS",
+   "note": "dot {\"off\":false,\"title\":\"Autosaved. Save puts it in your saved tanks.\"}; slot items anubias,crypt,river"
+  },
+  {
+   "step": "8b: the other-tab copy (original) STAYS",
+   "verdict": "FAIL",
+   "note": "ABSENT"
+  },
+  {
+   "step": "8b: the copy is still offered for recovery in a fresh tab",
+   "verdict": "FAIL",
+   "note": "notice \"\""
+  },
+  {
+   "step": "T-discard: C notice (older copy X)",
+   "verdict": "INFO",
+   "note": "A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo bri"
+  },
+  {
+   "step": "T-discard: E's conflict notice; the copy key now",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you change || copy items crypt,river,sword (X was anubias,crypt)"
+  },
+  {
+   "step": "T-discard: Discard pressed in C",
+   "verdict": "INFO",
+   "note": "true"
+  },
+  {
+   "step": "T-discard: the newer third-tab copy Y is NOT deleted by C's Discard of the older notice",
+   "verdict": "PASS",
+   "note": "Y intact"
+  },
+  {
+   "step": "T-save: C notice (older copy X)",
+   "verdict": "INFO",
+   "note": "A tab you closed had changes that another tab’s save stood in the way of. They are kept here. Open them replaces the tank now open (undo bri"
+  },
+  {
+   "step": "T-save: E's conflict notice; the copy key now",
+   "verdict": "INFO",
+   "note": "This tank was changed in another tab. Reload shows that version (what you change || copy items crypt,river,sword (X was anubias,crypt)"
+  },
+  {
+   "step": "T-save: the newer third-tab copy Y is NOT deleted by C's later successful save",
+   "verdict": "PASS",
+   "note": "Y intact"
+  }
+ ],
+ "secs": 325
+}

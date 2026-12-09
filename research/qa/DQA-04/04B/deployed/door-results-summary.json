@@ -1,0 +1,345 @@
+{
+ "id": "04B",
+ "batch": "DQA-04",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "results": [
+  {
+   "step": "fw-20long: tank chosen (header)",
+   "verdict": "INFO",
+   "note": "TankLook / · / New tank / Habitat / No animals / $72 / · $0/mo · 25 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / "
+  },
+  {
+   "step": "fw-20long: Preferences section (verbatim, first 600)",
+   "verdict": "INFO",
+   "note": "Preferences / 1 of 5 setup steps done / The looks you like and the things you do not want. These steer Discover and Suggest; they never block anything. / Looks / Press a card: Interested, then Avoid, then clear. / Surprise me / Skip the choosing: Discover shows a wide mix, one look from each family. / Nature / Nature / River / Stones and wood, an organic layout and open water to swim in. / Not chosen / Jungle / Jungle / Lush planted / Dense, layered, overgrown greenery. / Not chosen / Iwagumi / Iwagumi / Stone-focused / A few strong stones, a low lawn and lots of open space. / Not chosen / Dutch / Dutch / Planted garden / Deliberate groups of many plants, colours and textures. / Not chosen /"
+  },
+  {
+   "step": "fw-20long: Constraints section (verbatim, first 600)",
+   "verdict": "INFO",
+   "note": "Constraints / 1 of 5 setup steps done / Every limit lives here. Other sections read them; none keeps its own copy. / Money and time / Set-up budget / $ / On / Monthly limit / $ a month / On / No new equipment / spend nothing beyond what I have / A switched-off limit keeps its number and is not checked. / Space / Not set / Experience / Count my experience / optional / Off: the difficulty bar uses an average keeper, and nothing is left out for being hard. / Your home / Not set / If it does not all fit"
+  },
+  {
+   "step": "fw-20long: Looks > Colorful decorative pressed once, card now reads",
+   "verdict": "INFO",
+   "note": "true :: Colorful decorative"
+  },
+  {
+   "step": "fw-20long: Hardscape controls (all visible labels)",
+   "verdict": "INFO",
+   "note": "[\"New tank\",\"Habitat\",\"$72\",\"75 °F\",\"Notes\",\"View ▾\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Back to the tank\",\"1 of 5 setup steps done\",\"Hide setup steps\",\"Ideas for Hardscape\",\"↶ Revert this visit\",\"Done\",\"Substrate\",\"Objects\",\"Bare bottom\",\"Aquarium gravel\",\"Natural gravel\",\"Pea gravel\",\"Sand\",\"Aqua soil\",\"Marine\",\"Custom blend\",\"Custom terrain\",\"Pour substrate\",\"Level\",\"Front to back\",\"Left to right\",\"Back-left corner\"]"
+  },
+  {
+   "step": "fw-20long: substrate/gravel options listed (any colour wording)",
+   "verdict": "INFO",
+   "note": "[\"Aquarium gravel\",\"Natural gravel\",\"Pea gravel\",\"Sand\",\"Aqua soil\"]"
+  },
+  {
+   "step": "fw-20long: colourful gravel preference",
+   "verdict": "BLOCKED",
+   "note": "no substrate/gravel option with colour wording found via Hardscape > Substrate (options listed above); recorded individually, not a defect claim"
+  },
+  {
+   "step": "fw-20long: Objects tiles with artificial/decoration wording",
+   "verdict": "INFO",
+   "note": "[\"Decor\"]"
+  },
+  {
+   "step": "fw-20long: an artificial decoration can be placed via Hardscape > Objects",
+   "verdict": "PASS",
+   "note": "Decor"
+  },
+  {
+   "step": "fw-20long: Animals filter controls (kind / experience / fits)",
+   "verdict": "INFO",
+   "note": "[\"Fits this tank\\n· 109 held back\",\"All\\n109\",\"Schooling fish\\n37\",\"GloFish\\n3\",\"Centerpiece fish\\n11\",\"Community fish\\n6\",\"African cichlids\\n10\",\"South American cichlids\\n7\",\"Central American cichlids\\n2\",\"Algae eaters\\n8\",\"Bottom & cleanup crew\\n17\",\"Inverts\\n9\",\"Aquatic amphibians\\n2\",\"Anywhere\\n109\",\"Asia\\n40\",\"Africa\\n18\",\"South America\\n37\",\"North America\\n8\",\"Central America\\n6\",\"Australia / Oceania\\n4\",\"Europe\\n1\",\"The Lab\\n3\"]"
+  },
+  {
+   "step": "fw-20long: neon tetra added",
+   "verdict": "INFO",
+   "note": "false"
+  },
+  {
+   "step": "fw-20long: neon tetra search result text",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "fw-20long: Discover (Colorful interested) rows mentioning gravel/substrate/decor/plastic/silk/castle",
+   "verdict": "INFO",
+   "note": "[\"Changes substrate: Substrate, ground shape or patches\",\"Changes substrate: Substrate, ground shape or patches\"] | cards: Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami · Adds plants ## Blackwater Creek / Adds animals: 8 Cardinal tetra, 6 Panda corydoras ·"
+  },
+  {
+   "step": "fw-20long: Habitat verdict at the end",
+   "verdict": "INFO",
+   "note": "Habitat No animals"
+  },
+  {
+   "step": "fw-20long: console",
+   "verdict": "INFO",
+   "note": "[\"log-warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently https://tanklook.com/assets/items-CXIbbAk6.js\"]"
+  },
+  {
+   "step": "fw-40breeder: tank chosen (header)",
+   "verdict": "INFO",
+   "note": "TankLook / · / New tank / Habitat / No animals / $146 / · $0/mo · 30 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print /"
+  },
+  {
+   "step": "fw-40breeder: Preferences section (verbatim, first 600)",
+   "verdict": "INFO",
+   "note": "Preferences / 1 of 5 setup steps done / The looks you like and the things you do not want. These steer Discover and Suggest; they never block anything. / Looks / Press a card: Interested, then Avoid, then clear. / Surprise me / Skip the choosing: Discover shows a wide mix, one look from each family. / Nature / Nature / River / Stones and wood, an organic layout and open water to swim in. / Not chosen / Jungle / Jungle / Lush planted / Dense, layered, overgrown greenery. / Not chosen / Iwagumi / Iwagumi / Stone-focused / A few strong stones, a low lawn and lots of open space. / Not chosen / Dutch / Dutch / Planted garden / Deliberate groups of many plants, colours and textures. / Not chosen /"
+  },
+  {
+   "step": "fw-40breeder: Constraints section (verbatim, first 600)",
+   "verdict": "INFO",
+   "note": "Constraints / 1 of 5 setup steps done / Every limit lives here. Other sections read them; none keeps its own copy. / Money and time / Set-up budget / $ / On / Monthly limit / $ a month / On / No new equipment / spend nothing beyond what I have / A switched-off limit keeps its number and is not checked. / Space / Not set / Experience / Count my experience / optional / Off: the difficulty bar uses an average keeper, and nothing is left out for being hard. / Your home / Not set / If it does not all fit"
+  },
+  {
+   "step": "fw-40breeder: Looks > Colorful decorative pressed once, card now reads",
+   "verdict": "INFO",
+   "note": "true :: Colorful decorative"
+  },
+  {
+   "step": "fw-40breeder: Hardscape controls (all visible labels)",
+   "verdict": "INFO",
+   "note": "[\"New tank\",\"Habitat\",\"$146\",\"75 °F\",\"Notes\",\"View ▾\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Back to the tank\",\"1 of 5 setup steps done\",\"Hide setup steps\",\"Ideas for Hardscape\",\"↶ Revert this visit\",\"Done\",\"Substrate\",\"Objects\",\"Bare bottom\",\"Aquarium gravel\",\"Natural gravel\",\"Pea gravel\",\"Sand\",\"Aqua soil\",\"Marine\",\"Custom blend\",\"Custom terrain\",\"Pour substrate\",\"Level\",\"Front to back\",\"Left to right\",\"Back-left corner\"]"
+  },
+  {
+   "step": "fw-40breeder: substrate/gravel options listed (any colour wording)",
+   "verdict": "INFO",
+   "note": "[\"Aquarium gravel\",\"Natural gravel\",\"Pea gravel\",\"Sand\",\"Aqua soil\"]"
+  },
+  {
+   "step": "fw-40breeder: colourful gravel preference",
+   "verdict": "BLOCKED",
+   "note": "no substrate/gravel option with colour wording found via Hardscape > Substrate (options listed above); recorded individually, not a defect claim"
+  },
+  {
+   "step": "fw-40breeder: Objects tiles with artificial/decoration wording",
+   "verdict": "INFO",
+   "note": "[\"Decor\"]"
+  },
+  {
+   "step": "fw-40breeder: an artificial decoration can be placed via Hardscape > Objects",
+   "verdict": "PASS",
+   "note": "Decor"
+  },
+  {
+   "step": "fw-40breeder: Animals filter controls (kind / experience / fits)",
+   "verdict": "INFO",
+   "note": "[\"Fits this tank\\n· 109 held back\",\"All\\n109\",\"Schooling fish\\n37\",\"GloFish\\n3\",\"Centerpiece fish\\n11\",\"Community fish\\n6\",\"African cichlids\\n10\",\"South American cichlids\\n7\",\"Central American cichlids\\n2\",\"Algae eaters\\n8\",\"Bottom & cleanup crew\\n17\",\"Inverts\\n9\",\"Aquatic amphibians\\n2\",\"Anywhere\\n109\",\"Asia\\n40\",\"Africa\\n18\",\"South America\\n37\",\"North America\\n8\",\"Central America\\n6\",\"Australia / Oceania\\n4\",\"Europe\\n1\",\"The Lab\\n3\"]"
+  },
+  {
+   "step": "fw-40breeder: harlequin rasbora added",
+   "verdict": "INFO",
+   "note": "false"
+  },
+  {
+   "step": "fw-40breeder: harlequin rasbora search result text",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "fw-40breeder: filter/heater step",
+   "verdict": "INFO",
+   "note": "harness: no button /^Use$/ in card /Tetra Whisper IQ 20/"
+  },
+  {
+   "step": "fw-40breeder: Discover (Colorful interested) rows mentioning gravel/substrate/decor/plastic/silk/castle",
+   "verdict": "INFO",
+   "note": "[\"Changes substrate: Substrate, ground shape or patches\",\"Changes substrate: Substrate, ground shape or patches\"] | cards: Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami · Adds plants ## Blackwater Creek / Adds animals: 8 Cardinal tetra, 6 Panda corydoras ·"
+  },
+  {
+   "step": "fw-40breeder: Habitat verdict at the end",
+   "verdict": "INFO",
+   "note": "Habitat No animals"
+  },
+  {
+   "step": "fw-40breeder: console",
+   "verdict": "INFO",
+   "note": "[\"log-warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently https://tanklook.com/assets/items-CXIbbAk6.js\"]"
+  },
+  {
+   "step": "fw-large: tank chosen (header)",
+   "verdict": "INFO",
+   "note": "TankLook / · / New tank / Habitat / No animals / $719 / · $1/mo · 35 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print /"
+  },
+  {
+   "step": "fw-large: Preferences section (verbatim, first 600)",
+   "verdict": "INFO",
+   "note": "Preferences / 1 of 5 setup steps done / The looks you like and the things you do not want. These steer Discover and Suggest; they never block anything. / Looks / Press a card: Interested, then Avoid, then clear. / Surprise me / Skip the choosing: Discover shows a wide mix, one look from each family. / Nature / Nature / River / Stones and wood, an organic layout and open water to swim in. / Not chosen / Jungle / Jungle / Lush planted / Dense, layered, overgrown greenery. / Not chosen / Iwagumi / Iwagumi / Stone-focused / A few strong stones, a low lawn and lots of open space. / Not chosen / Dutch / Dutch / Planted garden / Deliberate groups of many plants, colours and textures. / Not chosen /"
+  },
+  {
+   "step": "fw-large: Constraints section (verbatim, first 600)",
+   "verdict": "INFO",
+   "note": "Constraints / 1 of 5 setup steps done / Every limit lives here. Other sections read them; none keeps its own copy. / Money and time / Set-up budget / $ / On / Monthly limit / $ a month / On / No new equipment / spend nothing beyond what I have / A switched-off limit keeps its number and is not checked. / Space / Not set / Experience / Count my experience / optional / Off: the difficulty bar uses an average keeper, and nothing is left out for being hard. / Your home / Not set / If it does not all fit"
+  },
+  {
+   "step": "fw-large: Looks > Colorful decorative pressed once, card now reads",
+   "verdict": "INFO",
+   "note": "true :: Colorful decorative"
+  },
+  {
+   "step": "fw-large: Hardscape controls (all visible labels)",
+   "verdict": "INFO",
+   "note": "[\"New tank\",\"Habitat\",\"$719\",\"75 °F\",\"Notes\",\"View ▾\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Back to the tank\",\"1 of 5 setup steps done\",\"Hide setup steps\",\"Ideas for Hardscape\",\"↶ Revert this visit\",\"Done\",\"Substrate\",\"Objects\",\"Bare bottom\",\"Aquarium gravel\",\"Natural gravel\",\"Pea gravel\",\"Sand\",\"Aqua soil\",\"Marine\",\"Custom blend\",\"Custom terrain\",\"Pour substrate\",\"Level\",\"Front to back\",\"Left to right\",\"Back-left corner\"]"
+  },
+  {
+   "step": "fw-large: substrate/gravel options listed (any colour wording)",
+   "verdict": "INFO",
+   "note": "[\"Aquarium gravel\",\"Natural gravel\",\"Pea gravel\",\"Sand\",\"Aqua soil\"]"
+  },
+  {
+   "step": "fw-large: colourful gravel preference",
+   "verdict": "BLOCKED",
+   "note": "no substrate/gravel option with colour wording found via Hardscape > Substrate (options listed above); recorded individually, not a defect claim"
+  },
+  {
+   "step": "fw-large: Objects tiles with artificial/decoration wording",
+   "verdict": "INFO",
+   "note": "[\"Decor\"]"
+  },
+  {
+   "step": "fw-large: an artificial decoration can be placed via Hardscape > Objects",
+   "verdict": "PASS",
+   "note": "Decor"
+  },
+  {
+   "step": "fw-large: Animals filter controls (kind / experience / fits)",
+   "verdict": "INFO",
+   "note": "[\"Fits this tank\\n· 109 held back\",\"All\\n109\",\"Schooling fish\\n37\",\"GloFish\\n3\",\"Centerpiece fish\\n11\",\"Community fish\\n6\",\"African cichlids\\n10\",\"South American cichlids\\n7\",\"Central American cichlids\\n2\",\"Algae eaters\\n8\",\"Bottom & cleanup crew\\n17\",\"Inverts\\n9\",\"Aquatic amphibians\\n2\",\"Anywhere\\n109\",\"Asia\\n40\",\"Africa\\n18\",\"South America\\n37\",\"North America\\n8\",\"Central America\\n6\",\"Australia / Oceania\\n4\",\"Europe\\n1\",\"The Lab\\n3\"]"
+  },
+  {
+   "step": "fw-large: angelfish added",
+   "verdict": "INFO",
+   "note": "false"
+  },
+  {
+   "step": "fw-large: angelfish search result text",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "fw-large: filter/heater step",
+   "verdict": "INFO",
+   "note": "harness: no button /^Use$/ in card /Tetra Whisper IQ 20/"
+  },
+  {
+   "step": "fw-large: Discover (Colorful interested) rows mentioning gravel/substrate/decor/plastic/silk/castle",
+   "verdict": "INFO",
+   "note": "[\"Changes substrate: Substrate, ground shape or patches\",\"Changes substrate: Substrate, ground shape or patches\"] | cards: Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami · Adds plants ## Blackwater Creek / Adds animals: 8 Cardinal tetra, 6 Panda corydoras ·"
+  },
+  {
+   "step": "fw-large: Habitat verdict at the end",
+   "verdict": "INFO",
+   "note": "Habitat No animals"
+  },
+  {
+   "step": "fw-large: console",
+   "verdict": "INFO",
+   "note": "[\"log-warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently https://tanklook.com/assets/items-CXIbbAk6.js\"]"
+  },
+  {
+   "step": "marine: tank chosen (header)",
+   "verdict": "INFO",
+   "note": "TankLook / · / New tank / Habitat / No animals / $455 / · $13/mo · 1 h 5 min/wk / 78 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Corals / Animals / Equipment / Preferences / Constraints / Discover / Pri"
+  },
+  {
+   "step": "marine: Preferences section (verbatim, first 600)",
+   "verdict": "INFO",
+   "note": "Preferences / 1 of 5 setup steps done / The looks you like and the things you do not want. These steer Discover and Suggest; they never block anything. / Looks / Press a card: Interested, then Avoid, then clear. / Surprise me / Skip the choosing: Discover shows a wide mix, one look from each family. / Classic / Classic mixed reef / A bit of every coral on live rock, the postcard reef. / Not chosen / Colourful / Colourful SPS reef / Branching, bright stony corals. The showpiece reef. / Not chosen / Soft / Soft coral garden / Swaying, forgiving corals in gentle colours. / Not chosen / Rock / Rock sculpture / Rock as architecture: arches, towers and open sand. / Not chosen / Blue / Blue glow re"
+  },
+  {
+   "step": "marine: Constraints section (verbatim, first 600)",
+   "verdict": "INFO",
+   "note": "Constraints / 1 of 5 setup steps done / Every limit lives here. Other sections read them; none keeps its own copy. / Money and time / Set-up budget / $ / On / Monthly limit / $ a month / On / No new equipment / spend nothing beyond what I have / A switched-off limit keeps its number and is not checked. / Space / Not set / Experience / Count my experience / optional / Off: the difficulty bar uses an average keeper, and nothing is left out for being hard. / Your home / Not set / If it does not all fit"
+  },
+  {
+   "step": "marine: Hardscape controls (all visible labels)",
+   "verdict": "INFO",
+   "note": "[\"New tank\",\"Habitat\",\"$455\",\"78 °F\",\"Notes\",\"View ▾\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Corals\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Back to the tank\",\"1 of 5 setup steps done\",\"Hide setup steps\",\"Ideas for Hardscape\",\"↶ Revert this visit\",\"Done\",\"Substrate\",\"Objects\",\"Bare bottom\",\"Aquarium gravel\",\"Natural gravel\",\"Pea gravel\",\"Sand\",\"Aqua soil\",\"Marine\",\"Custom blend\",\"Custom terrain\",\"Pour substrate\",\"Level\",\"Front to back\",\"Left to right\",\"Back-left corner\"]"
+  },
+  {
+   "step": "marine: substrate/gravel options listed (any colour wording)",
+   "verdict": "INFO",
+   "note": "[\"Aquarium gravel\",\"Natural gravel\",\"Pea gravel\",\"Sand\",\"Aqua soil\"]"
+  },
+  {
+   "step": "marine: colourful gravel preference",
+   "verdict": "BLOCKED",
+   "note": "no substrate/gravel option with colour wording found via Hardscape > Substrate (options listed above); recorded individually, not a defect claim"
+  },
+  {
+   "step": "marine: Objects tiles with artificial/decoration wording",
+   "verdict": "INFO",
+   "note": "[\"Decor\"]"
+  },
+  {
+   "step": "marine: an artificial decoration can be placed via Hardscape > Objects",
+   "verdict": "PASS",
+   "note": "Decor"
+  },
+  {
+   "step": "marine: Animals filter controls (kind / experience / fits)",
+   "verdict": "INFO",
+   "note": "[\"Fits this tank\\n· 33 held back\",\"All\\n33\",\"Schooling fish\\n1\",\"Centerpiece fish\\n16\",\"Community fish\\n5\",\"Algae eaters\\n1\",\"Bottom & cleanup crew\\n7\",\"Inverts\\n3\",\"Anywhere\\n33\",\"Indo-Pacific\\n30\",\"Caribbean / West Atlantic\\n2\",\"Red Sea\\n6\"]"
+  },
+  {
+   "step": "marine: harness error",
+   "verdict": "BLOCKED",
+   "note": "no visible enabled input /Search species/; buttons: New tank | Habitat No animals | $455 · $13/mo · 1 h 5 min/wk | 78 °F no data | Notes 0 | View ▾ | Hide plants, equipment, hardscape or ani | Two setups side by side: tank B starts a | Undo | Redo | Save | File menu | Tank | Hardscape | Corals | Ani"
+  },
+  {
+   "step": "door: open (dialog text)",
+   "verdict": "INFO",
+   "note": "From the animals I want / / Pick the animals you want, as many as you like. We plan the smallest real tank that holds the whole list, and build it around them. / / YOUR LIST / Nothing yet. Pick the animals you want below; you can tell them by their pictures. / Freshwater / Saltwater / ADD ANIMALS / All / 109 / Schooling fish / 37 / Centerpiece fish / 11 / Community fish / 6 / African cichlids / 10 / South American cichlids / 7 / Central American cichlids / 2 / Algae eaters / 8 / Bottom & cleanup"
+  },
+  {
+   "step": "door: controls (water / kind / experience filters)",
+   "verdict": "INFO",
+   "note": "[\"Close\",\"Freshwater\",\"Saltwater\",\"All\\n109\",\"Schooling fish\\n37\",\"Centerpiece fish\\n11\",\"Community fish\\n6\",\"African cichlids\\n10\",\"South American cichlids\\n7\",\"Central American cichlids\\n2\",\"Algae eaters\\n8\",\"Bottom & cleanup crew\\n17\",\"Inverts\\n9\",\"Aquatic amphibians\\n2\",\"Anywhere\\n109\",\"Asia\\n40\",\"Africa\\n18\",\"South America\\n37\",\"North America\\n8\",\"Central America\\n6\",\"Australia / Oceania\\n4\",\"Europe\\n1\",\"Bala shark: details\",\"Add 6\",\"Black molly: details\",\"Add 8\",\"Black neon tetra: details\",\"Add 6\",\"Black skirt tetra: details\",\"Add 6\",\"Bleeding heart tetra: details\",\"Add 6\",\"Boeseman's rainbowfish: details\",\"Add 6\",\"Cardinal tetra: details\",\"Add 8\",\"Celestial pearl danio: details\",\"Add 6\",\"Cherry barb: details\",\"Add 6\",\"Chili rasbora: details\",\"Add 8\",\"Clown killifish: details\",\"Add 8\",\"Congo tetra: details\",\"Add 6\",\"Denison barb: details\",\"Add 6\",\"Dwarf pencilfish: details\",\"Add 8\",\"Dwarf spotted rasbora: details\",\"Add 8\",\"Ember tetra: details\",\"Add 8\",\"Endler's livebearer: details\",\"Add 6\",\"Exclamation point rasbora: details\",\"Add 8\",\"Glass catfish: details\",\"Add 6\",\"Glowlight tetra: details\",\"Add 6\",\"Green neon tetra: details\",\"Add 8\",\"Guppy: details\",\"Add 6\",\"Harlequin rasbora: details\",\"Add 8\",\"Marbled hatchetfish: details\",\"Add 6\",\"Neon dwarf rainbowfish: details\",\"Add 6\",\"Neon tetra: details\",\"Add 8\",\"Peacock gudgeon: details\",\"Add 6\",\"Platy: details\",\"Add 8\",\"Pygmy corydoras: details\",\"Add 6\",\"Rummy-nose tetra: details\",\"Add 10\",\"Serpae tetra: details\",\"Add 6\",\"Silver dollar: details\",\"Add 6\",\"Strawberry rasbora: details\",\"Add 8\",\"Swordtail: details\",\"Add 8\",\"Tiger barb: details\",\"Add 8\",\"White cloud mountain minnow: details\",\"Add 6\",\"Zebra danio: details\",\"Add 8\",\"Betta: details\",\"Add\",\"Clown knifefish: details\",\"Add\",\"Comet goldfish: details\",\"Add 6\",\"Dwarf gourami: details\",\"Add\",\"Electric blue acara: details\",\"Add\",\"Fancy goldfish: details\",\"Add 6\",\"Green spotted puffer: details\",\"Add\",\"Pearl gourami: details\",\"Add\",\"Reticulated hillstream loach: details\",\"Add\",\"Silver arowana: details\",\"Add\",\"Three-spot gourami: details\",\"Add\",\"Croaking gourami: details\",\"Add\",\"Honey gourami: details\",\"Add\",\"Paradise fish: details\",\"Add\",\"Pea puffer: details\",\"Add 8\",\"Scarlet badis: details\",\"Add\",\"Sparkling gourami: details\",\"Add\",\"Blue-nosed mbuna: details\",\"Add\",\"Demasoni cichlid: details\",\"Add\",\"Dogtooth cichlid: details\",\"Add\",\"Frontosa cichlid: details\",\"Add\",\"Golden mbuna: details\",\"Add\",\"Kadango (red-fin) cichlid: details\",\"Add\",\"Kribensis: details\",\"Add\",\"Livingstone's cichlid: details\",\"Add\",\"Peacock cichlid: details\",\"Add\",\"Yellow lab cichlid: details\",\"Add\",\"Agassiz's dwarf cichlid: details\",\"Add\",\"Angelfish: details\",\"Add 6\",\"Bolivian ram: details\",\"Add\",\"Cockatoo dwarf cichlid: details\",\"Add\",\"Discus: details\",\"Add 6\",\"German blue ram: details\",\"Add\",\"Oscar: details\",\"Add\",\"Convict cichlid: details\",\"Add\",\"Firemouth cichlid: details\",\"Add\",\"Amano shrimp: details\",\"Add 6\",\"Bristlenose pleco: details\",\"Add\",\"Cherry shrimp: details\",\"Add 12\",\"Clown pleco: details\",\"Add\",\"Common pleco: details\",\"Add\",\"Nerite snail (zebra): details\",\"Add\",\"Otocinclus: details\",\"Add 6\",\"Siamese algae eater: details\",\"Add\",\"Bronze corydoras: details\",\"Add 6\",\"Bumblebee goby: details\",\"Add\",\"Clown loach: details\",\"Add 6\",\"Dwarf chain loach: details\",\"Add\",\"Elephantnose fish: details\",\"Add\",\"False julii corydoras: details\",\"Add 6\",\"Jack Dempsey cichlid: details\",\"Add\",\"Kuhli loach: details\",\"Add 6\",\"Malawi synodontis: details\",\"Add\",\"Panda corydoras: details\",\"Add 6\",\"Peppered corydoras: details\",\"Add 6\",\"Rainbow shark: details\",\"Add\",\"Red-tail shark: details\",\"Add\",\"Salt and pepper corydoras: details\",\"Add 6\",\"Senegal bichir: details\",\"Add\",\"Sterba's corydoras: details\",\"Add 6\",\"Yoyo loach: details\",\"Add 6\",\"Aquatic isopod (water slater): details\",\"Add\",\"Cajun dwarf crayfish: details\",\"Add\",\"Malaysian trumpet snail: details\",\"Add\",\"Mystery snail: details\",\"Add\",\"Orange dwarf crayfish (CPO): details\",\"Add\",\"Ramshorn snail: details\",\"Add\",\"Red swamp crayfish: details\",\"Add\",\"Redclaw crayfish: details\",\"Add\",\"Thai micro crab: details\",\"Add\",\"African dwarf frog: details\",\"Add 6\",\"Axolotl: details\",\"Add\",\"See all 142 species\",\"Cancel\",\"Plan a tank for these (0)\"]"
+  },
+  {
+   "step": "door: Saltwater selected explicitly",
+   "verdict": "INFO",
+   "note": "true"
+  },
+  {
+   "step": "door: clownfish search results (tiles)",
+   "verdict": "INFO",
+   "note": "[\"i / Ocellaris clownfish / 3.9″ / Beginner / Add 2\"]"
+  },
+  {
+   "step": "door: dialog text with the search",
+   "verdict": "INFO",
+   "note": "From the animals I want / / Pick the animals you want, as many as you like. We plan the smallest real tank that holds the whole list, and build it around them. / / YOUR LIST / Nothing yet. Pick the animals you want below; you can tell them by their pictures. / Freshwater / Saltwater / ADD ANIMALS / All / 33 / Schooling fish / 1 / Centerpiece fish / 16 / Community fish / 5 / Algae eaters / 1 / Bottom & cleanup crew / 7 / Inverts / 3 / WHERE FROM / Anywhere / 33 / Indo-Pacific / 30 / Caribbean / West Atlantic / 2 / Red Sea / 6 / CENTERPIECE FISH 1 / i / Ocellaris clownfish / 3.9″ / Beginner / Add 2 / See all 142 species with sizes, levels and where they are from. / 1 animal shown. / Cancel / P"
+  },
+  {
+   "step": "door: with Saltwater selected, a clownfish can be added from the search results",
+   "verdict": "PASS",
+   "note": "Add pressed: true"
+  },
+  {
+   "step": "door: plan line",
+   "verdict": "INFO",
+   "note": "HERE FROM / Anywhere / 32 / Indo-Pacific / 29 / Caribbean / West Atlantic / 2 / Red Sea / 6 / Ocellaris clownfish is already in your list (above). / See all 142 species with sizes, levels and where they are from. / 15 gal / Smallest real tank that holds the list. / Cancel / Plan a tank for these (2)"
+  },
+  {
+   "step": "door: planned tank (header)",
+   "verdict": "INFO",
+   "note": "TankLook / · / My animal tank / Habitat / Caution / $664 / · $47/mo · 1 h 5 min/wk / 78 °F / fits / Notes / 1 / View ▾ / Save / Tank / Hardscape / Corals / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / My animal tank · Tank 24"
+  },
+  {
+   "step": "door: Habitat verdict",
+   "verdict": "INFO",
+   "note": "Habitat Caution"
+  },
+  {
+   "step": "door: console",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 299
+}

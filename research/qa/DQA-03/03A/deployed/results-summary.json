@@ -1,0 +1,90 @@
+{
+ "id": "03A",
+ "batch": "DQA-03",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "results": [
+  {
+   "step": "raw storage right after the 8 rounds (before any reload)",
+   "verdict": "INFO",
+   "note": "index 16 entries; payload keys 16"
+  },
+  {
+   "step": "index missing right after the rounds (raw, informational: QA4 found the race narrowed, not closed)",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "QA-003: after reload the Open > Saved tanks dialog lists all 16 saved names (8 rounds x 2 tabs)",
+   "verdict": "PASS",
+   "note": "dialog shows 16; header \"Open / Saved tanks (16) / Example tanks / File or link / QA-A8 / Dec 9, 2026, 10\"; missing []"
+  },
+  {
+   "step": "QA-003: stored payload keys equal the dialog list length (no orphan left unlisted)",
+   "verdict": "PASS",
+   "note": "payload keys 16; listed 16"
+  },
+  {
+   "step": "QA-003: raw index after the first listing contains all 16 (repair wrote it back)",
+   "verdict": "PASS",
+   "note": "[]"
+  },
+  {
+   "step": "QA-003: QA-A1 opens from the Saved list and its export carries that name",
+   "verdict": "PASS",
+   "note": "header \"TankLook / · / QA-A1 / Habitat / No animals / $80 \"; export name QA-A1"
+  },
+  {
+   "step": "QA-003: QA-B1 opens from the Saved list and its export carries that name",
+   "verdict": "PASS",
+   "note": "header \"TankLook / · / QA-B1 / Habitat / No animals / $80 \"; export name QA-B1"
+  },
+  {
+   "step": "QA-003: QA-B4 opens from the Saved list and its export carries that name",
+   "verdict": "PASS",
+   "note": "header \"TankLook / · / QA-B4 / Habitat / No animals / $80 \"; export name QA-B4"
+  },
+  {
+   "step": "QA-003: QA-B8 opens from the Saved list and its export carries that name",
+   "verdict": "PASS",
+   "note": "header \"TankLook / · / QA-B8 / Habitat / No animals / $80 \"; export name QA-B8"
+  },
+  {
+   "step": "delete QA-A2 in tab 1 (Delete pressed, any confirm answered)",
+   "verdict": "INFO",
+   "note": "true :: Open / Saved tanks (15) / Example tanks / File or link / QA-A8 / Dec 9, 2026, 10:35 AM / Delete / QA-B8 / Dec 9, 2026, 10:34 AM · open now / Delete / QA-A7 / De"
+  },
+  {
+   "step": "QA-003: a tank deleted in tab 1 stays gone after tab 2 reloads (not listed, payload absent)",
+   "verdict": "PASS",
+   "note": "listed 15; payload names include QA-A2: false"
+  },
+  {
+   "step": "QA-003: the other 15 are still listed",
+   "verdict": "PASS",
+   "note": "[]"
+  },
+  {
+   "step": "QA-003: with a hand-corrupted tanklook.lib.* value the Saved list still opens and shows the 15 good tanks",
+   "verdict": "PASS",
+   "note": "listed 15"
+  },
+  {
+   "step": "QA-003: the corrupt value is kept untouched (nothing deleted)",
+   "verdict": "PASS",
+   "note": "identical"
+  },
+  {
+   "step": "corrupt entry shown in the list?",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "console (tab A / tab B)",
+   "verdict": "INFO",
+   "note": "[[],[]]"
+  }
+ ],
+ "secs": 341
+}

@@ -1,0 +1,20 @@
+{
+ "batch": "DQA-04",
+ "test": "04B",
+ "executor": "Claude (lane QA3)",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "served": {
+  "domTitle": "Build 5292, 2026-12-09 (b0985d04)",
+  "version": {
+   "n": "5292",
+   "sha": "b0985d04",
+   "date": "2026-12-09"
+  },
+  "url": "https://tanklook.com/"
+ },
+ "deployment": "deployed",
+ "browser": "Edg/158.0.4370.61",
+ "viewport": "1400x1000",
+ "flags": "none",
+ "time": "2026-12-09T15:39:14.365Z"
+}

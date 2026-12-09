@@ -1,0 +1,240 @@
+{
+ "id": "04F",
+ "batch": "DQA-04",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "results": [
+  {
+   "step": "390x844: start sheet",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 109; scrollable 11984px"
+  },
+  {
+   "step": "390x844: pick betta, plan",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "390x844: planned card: Choose a filter",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 4401px"
+  },
+  {
+   "step": "390x844: equipment: use first filter",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 4370px"
+  },
+  {
+   "step": "390x844: equipment: Done",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "390x844: Tank > Lid and top > lid fix link",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 133px"
+  },
+  {
+   "step": "390x844: Tank: Done",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "390x844: Equipment > heater > Use",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "390x844: Habitat pill after the equipment steps",
+   "verdict": "INFO",
+   "note": "Habitat Compatible"
+  },
+  {
+   "step": "390x844: cost drawer text",
+   "verdict": "INFO",
+   "note": "My animal tank / Habitat / Compatible / $128 / 80 °F / fits / Notes / 0 / Cost and time / TO SET UP / $128 / UPKEEP / $6/mo / TIME / 35 min/wk / RELATIVE DIFFICULTY / 2.7 / 10 · Easy / Difficulty uses your Experience constraint (off means an average keeper). Edit in Constraints / Budget and monthly limit live in Constraints. Time is a best guess to the nearest 5 min, never a limit. / Your own prices / 2 gear sales fit this tank, such as 22W AquaReady Preset Aquarium Heater (OPEN BOX) (60% off): "
+  },
+  {
+   "step": "390x844: costs: open the cost drawer",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 173px"
+  },
+  {
+   "step": "390x844: costs: close",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "390x844: save toast",
+   "verdict": "INFO",
+   "note": "Saved “My animal tank” in this browser (1 saved). Save as… keeps a file you can back up or share."
+  },
+  {
+   "step": "390x844: Save in this browser",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "390x844: Open dialog",
+   "verdict": "INFO",
+   "note": "Open / Saved tanks (1) / Example tanks / File or link / My animal tank / Dec 9, 2026, 10:09 AM · open now / Delete"
+  },
+  {
+   "step": "390x844: File > Open > Saved tanks > open the saved entry",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "390x844: Print surface (verbatim, first 700)",
+   "verdict": "INFO",
+   "note": "My animal tank / Print / one page builder, three presets / WHAT TO PRINT / Shopping list / what to buy, what you have / Setup sheet / bags, rock, layout, amounts / Full report / picture, checks, costs, notes / PARTS / 7 of 9 / Tank and stand / Equipment / Substrate and rock / Plants / Animals / Already owned / listed apart, $0 / Prices and totals / Where to buy / sales that fit / Picture of the tank / A preset only picks which parts are ticked; change any tick and the page follows. / Shopping list / / My animal tank · Freshwater · 5 gal, 15.7 x 7.7 x 9.8 in / / Incomplete: 1 basic not chosen (substrate). The total below counts only what is on the list. / / TANK AND STAND / $25 / 1 / Tank (5 "
+  },
+  {
+   "step": "390x844: Print: open",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 9; scrollable 860px"
+  },
+  {
+   "step": "390x844: Print/shopping controls",
+   "verdict": "INFO",
+   "note": "[\"Shopping list what to buy, what you have\",\"Print\"]"
+  },
+  {
+   "step": "390x844: print sections found",
+   "verdict": "INFO",
+   "note": "8"
+  },
+  {
+   "step": "390x844: Print: shopping list controls reachable",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 9; scrollable 860px"
+  },
+  {
+   "step": "390x844: the whole path (14 steps) was completed by real clicks",
+   "verdict": "PASS",
+   "note": "14 of 14 steps reachable; clicks 26"
+  },
+  {
+   "step": "390x844: console",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "768x1024: start sheet",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 109; scrollable 6757px"
+  },
+  {
+   "step": "768x1024: pick betta, plan",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "768x1024: planned card: Choose a filter",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 4108px"
+  },
+  {
+   "step": "768x1024: equipment: use first filter",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 4105px"
+  },
+  {
+   "step": "768x1024: equipment: Done",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "768x1024: Tank > Lid and top > lid fix link",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "768x1024: Tank: Done",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "768x1024: Equipment > heater > Use",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "768x1024: Habitat pill after the equipment steps",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "768x1024: cost drawer text",
+   "verdict": "INFO",
+   "note": " / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Cost and time / TO SET UP / $140 / UPKEEP / $6/mo / TIME / 35 min/wk / RELATIVE DIFFICULTY / 2.7 / 10 · Easy / Difficulty uses your Experience constraint (off means an average keeper). Edit in Constraints / Budget and monthly limit live in Constraints. Time is a best guess to the nearest 5 min, never a limit. / Your own prices / 2 gear sales fit this tank, such as 50W AquaReady Preset Aquarium"
+  },
+  {
+   "step": "768x1024: costs: open the cost drawer",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "768x1024: costs: close",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "768x1024: save toast",
+   "verdict": "INFO",
+   "note": "Saved “My animal tank” in this browser (1 saved). Save as… keeps a file you can back up or share."
+  },
+  {
+   "step": "768x1024: Save in this browser",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "768x1024: Open dialog",
+   "verdict": "INFO",
+   "note": "Open / Saved tanks (1) / Example tanks / File or link / My animal tank / Dec 9, 2026, 10:10 AM · open now / Delete"
+  },
+  {
+   "step": "768x1024: File > Open > Saved tanks > open the saved entry",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 0; scrollable 0px"
+  },
+  {
+   "step": "768x1024: Print surface (verbatim, first 700)",
+   "verdict": "INFO",
+   "note": "TankLook / · / My animal tank / Compatible / $140 / 80 °F / fits / 0 / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Print / one page builder, three presets / WHAT TO PRINT / Shopping list / what to buy, what you have / Setup sheet / bags, rock, layout, amounts / Full report / picture, checks, costs, notes / PARTS / 7 of 9 / Tank and stand / Equipment / Substrate and rock / Plants / Animals / Already owned / listed apart, $0 / Prices and totals / Where to buy / sales that fit / Picture of the tank / A preset only picks which parts are ticked; change any tick and the page follows. / Print / .txt / .csv / Shopping list / / My animal"
+  },
+  {
+   "step": "768x1024: Print: open",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 9; scrollable 0px"
+  },
+  {
+   "step": "768x1024: Print/shopping controls",
+   "verdict": "INFO",
+   "note": "[\"Print\",\"Shopping list what to buy, what you have\",\"Print\"]"
+  },
+  {
+   "step": "768x1024: print sections found",
+   "verdict": "INFO",
+   "note": "8"
+  },
+  {
+   "step": "768x1024: Print: shopping list controls reachable",
+   "verdict": "PASS",
+   "note": "overflowX false; clipped []; targets under 24px 9; scrollable 0px"
+  },
+  {
+   "step": "768x1024: the whole path (14 steps) was completed by real clicks",
+   "verdict": "PASS",
+   "note": "14 of 14 steps reachable; clicks 24"
+  },
+  {
+   "step": "768x1024: console",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 114
+}

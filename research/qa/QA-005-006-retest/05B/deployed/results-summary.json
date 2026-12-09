@@ -1,0 +1,135 @@
+{
+ "id": "05B",
+ "batch": "QA-005-006-retest",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "results": [
+  {
+   "step": "desktop: Discover Whole tank panel before run",
+   "verdict": "INFO",
+   "note": "All modes / Whole tank / Looking at the whole design · 1 kept, 2 open / / Complete setups side by side / / Show me three setups / / The tank stays as it is. Let Discover pick a different tank"
+  },
+  {
+   "step": "desktop: card text (verbatim, first 700)",
+   "verdict": "INFO",
+   "note": "No design fits / / You kept: the tank (5 gal). / / Too many animals for the room (134% of it). / 6 Celestial pearl danios: wants a tank at least 17.7\" long (Seriously Fish), this one is 15.7\" long / Betta, Nerite snail (zebra) need a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm; Nerite snail (zebra) nerite snails climb out of the water and dry out on the floor / / Smallest changes that could help. Each button changes one thing, then Discover looks again; nothing changes until you press one. / / Let Discover change the tank (it is kept now) / a tank of about 9 gal, or fewer animals (change it yourself) / Relax: 8 Neon "
+  },
+  {
+   "step": "desktop: the \"No design fits\" card appears for the kept betta tank",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "desktop: every action in the card has a readable label (none blank)",
+   "verdict": "PASS",
+   "note": "1 buttons; blank 0"
+  },
+  {
+   "step": "desktop: button label vs own background contrast (WCAG ratio; transparent bg is not resolved)",
+   "verdict": "INFO",
+   "note": "[[\"Let Discover change the tank (it is kept\",12.1,\"rgb(232, 235, 241)\",\"rgb(36, 42, 53)\"]]"
+  },
+  {
+   "step": "desktop: label/background contrast at least 3:1 for every card button",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "desktop: guidance not concatenated (\"(change it yourself)Relax\" runs absent)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "desktop: no horizontal overflow",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "desktop: keyboard focus targets inside Discover (first 3 by Tab)",
+   "verdict": "INFO",
+   "note": "[{\"text\":\"Let Discover pick a different tank\",\"outline\":\"solid 2px\",\"shadow\":\"none\"},{\"text\":\"Let Discover change the tank (it is kept\",\"outline\":\"solid 2px\",\"shadow\":\"none\"},{\"text\":\"All modes\",\"outline\":\"solid 2px\",\"shadow\":\"none\"}]"
+  },
+  {
+   "step": "desktop: keyboard Tab reaches buttons inside Discover with a visible focus style",
+   "verdict": "PASS",
+   "note": "{\"text\":\"Let Discover pick a different tank\",\"outline\":\"solid 2px\",\"shadow\":\"none\"}"
+  },
+  {
+   "step": "desktop: clicking first recovery action",
+   "verdict": "INFO",
+   "note": "Let Discover change the tank (it is kept now)"
+  },
+  {
+   "step": "desktop: Discover text after the action",
+   "verdict": "INFO",
+   "note": "All modes / Whole tank / Looking at the whole design · 0 kept, 3 open / / Complete setups side by side / / Show another / / Discover may pick a different tank. Keep the tank / / Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami / Removes animals: Betta / Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant / Changes substrate: Substrate, ground shape or patches / Changes tank: Tank size or shape / Changes Equipment and settings that go with"
+  },
+  {
+   "step": "desktop: console",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "390x844: harness error",
+   "verdict": "BLOCKED",
+   "note": "no visible enabled button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Discover$/; buttons: My animal tank | Camera, what is shown, viewpoint map, ex | Hide plants, equipment, hardscape or ani | Undo | Redo | Save in this browser (Ctrl+S) | File menu | Choose a fil"
+  },
+  {
+   "step": "768x1024: Discover Whole tank panel before run",
+   "verdict": "INFO",
+   "note": "All modes / Whole tank / Looking at the whole design · 1 kept, 2 open / / Complete setups side by side / / Show me three setups / / The tank stays as it is. Let Discover pick a different tank"
+  },
+  {
+   "step": "768x1024: card text (verbatim, first 700)",
+   "verdict": "INFO",
+   "note": "No design fits / / You kept: the tank (5 gal). / / Too many animals for the room (134% of it). / 6 Celestial pearl danios: wants a tank at least 17.7\" long (Seriously Fish), this one is 15.7\" long / Betta, Nerite snail (zebra) need a lid and the top is open: Betta bettas jump, and they breathe the air above the water, so a lid also keeps that air warm; Nerite snail (zebra) nerite snails climb out of the water and dry out on the floor / / Smallest changes that could help. Each button changes one thing, then Discover looks again; nothing changes until you press one. / / Let Discover change the tank (it is kept now) / a tank of about 9 gal, or fewer animals (change it yourself) / Relax: 8 Neon "
+  },
+  {
+   "step": "768x1024: the \"No design fits\" card appears for the kept betta tank",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "768x1024: every action in the card has a readable label (none blank)",
+   "verdict": "PASS",
+   "note": "1 buttons; blank 0"
+  },
+  {
+   "step": "768x1024: button label vs own background contrast (WCAG ratio; transparent bg is not resolved)",
+   "verdict": "INFO",
+   "note": "[[\"Let Discover change the tank (it is kept\",12.1,\"rgb(232, 235, 241)\",\"rgb(36, 42, 53)\"]]"
+  },
+  {
+   "step": "768x1024: label/background contrast at least 3:1 for every card button",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "768x1024: guidance not concatenated (\"(change it yourself)Relax\" runs absent)",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "768x1024: no horizontal overflow",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "768x1024: keyboard focus targets inside Discover (first 3 by Tab)",
+   "verdict": "INFO",
+   "note": "[{\"text\":\"Let Discover pick a different tank\",\"outline\":\"solid 2px\",\"shadow\":\"none\"},{\"text\":\"Let Discover change the tank (it is kept\",\"outline\":\"solid 2px\",\"shadow\":\"none\"},{\"text\":\"All modes\",\"outline\":\"solid 2px\",\"shadow\":\"none\"}]"
+  },
+  {
+   "step": "768x1024: keyboard Tab reaches buttons inside Discover with a visible focus style",
+   "verdict": "PASS",
+   "note": "{\"text\":\"Let Discover pick a different tank\",\"outline\":\"solid 2px\",\"shadow\":\"none\"}"
+  },
+  {
+   "step": "768x1024: console",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 108
+}

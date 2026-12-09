@@ -1,0 +1,160 @@
+{
+ "id": "04E",
+ "batch": "DQA-04",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "316e1a795cfd19f05ceac085c0466fde2ac85c76",
+ "results": [
+  {
+   "step": "light chosen so that the fit gate has a PAR to work with (Equipment > Lighting > Use)",
+   "verdict": "INFO",
+   "note": "Kessil A80 Tuna Blue"
+  },
+  {
+   "step": "substrate ADA Aqua Soil Amazonia: swatches under \"Aqua soil\"",
+   "verdict": "INFO",
+   "note": "[\"Fluval Plant & Shrimp Stratum\",\"CaribSea Eco-Complete Black\",\"CaribSea Eco-Complete Red\",\"Seachem Flourite Red\",\"Seachem Flourite Dark\",\"ADA Aqua Soil Amazonia\",\"UNS Black\"]"
+  },
+  {
+   "step": "substrate ADA Aqua Soil Amazonia: product facts card",
+   "verdict": "INFO",
+   "note": "Rock and wood cover / 0 % of the floor / Water chemistry effect / None / Place something and its effect on your water shows here."
+  },
+  {
+   "step": "ADA Aqua Soil Amazonia / off: Carpet patch",
+   "verdict": "INFO",
+   "note": "normal :: A low carpet plant. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "ADA Aqua Soil Amazonia / fit-noCO2-noferts: Carpet patch",
+   "verdict": "INFO",
+   "note": "GREYED :: needs liquid ferts (would help: open to liquid ferts). Still addable: Add anyway. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / needs liquid ferts (would help: open to liquid fer"
+  },
+  {
+   "step": "ADA Aqua Soil Amazonia / fit-inject-liquid-tabs: Carpet patch",
+   "verdict": "INFO",
+   "note": "normal :: A low carpet plant. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "ADA Aqua Soil Amazonia / fit-liquidC-liquidferts: Carpet patch",
+   "verdict": "INFO",
+   "note": "normal :: A low carpet plant. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "substrate pea gravel: swatches under \"Pea gravel\"",
+   "verdict": "INFO",
+   "note": "[\"Pea gravel\",\"Generic Bagged pea gravel\"]"
+  },
+  {
+   "step": "substrate pea gravel: product facts card",
+   "verdict": "INFO",
+   "note": "Rock and wood cover / 0 % of the floor / Water chemistry effect / None / Place something and its effect on your water shows here."
+  },
+  {
+   "step": "pea gravel / off: Carpet patch",
+   "verdict": "INFO",
+   "note": "normal :: A low carpet plant. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "pea gravel / fit-noCO2-noferts: Carpet patch",
+   "verdict": "INFO",
+   "note": "GREYED :: needs liquid ferts; needs sand, fine gravel or soil to root in (would help: open to liquid ferts, fine substrate). Still addable: Add anyway. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / needs liquid ferts; needs sand, fine gravel or soi"
+  },
+  {
+   "step": "pea gravel / fit-inject-liquid-tabs: Carpet patch",
+   "verdict": "INFO",
+   "note": "GREYED :: needs sand, fine gravel or soil to root in (would help: fine substrate). Still addable: Add anyway. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / needs sand, fine gravel or soil to root in (would "
+  },
+  {
+   "step": "pea gravel / fit-liquidC-liquidferts: Carpet patch",
+   "verdict": "INFO",
+   "note": "GREYED :: needs sand, fine gravel or soil to root in (would help: fine substrate). Still addable: Add anyway. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / needs sand, fine gravel or soil to root in (would "
+  },
+  {
+   "step": "substrate Peace River",
+   "verdict": "BLOCKED",
+   "note": "swatch /Peace River/ not found among [\"Natural gravel\",\"Crushed gravel\",\"River stone\",\"Top Fin Classic Beach\",\"Top Fin River Rock\"]"
+  },
+  {
+   "step": "substrate play sand: swatches under \"Sand\"",
+   "verdict": "INFO",
+   "note": "[\"White sand\",\"Black sand\",\"CaribSea Peace River\",\"Seachem Flourite Black Sand\",\"Quikrete Play sand\",\"Black Diamond Blasting grit\"]"
+  },
+  {
+   "step": "substrate play sand: product facts card",
+   "verdict": "INFO",
+   "note": "Rock and wood cover / 0 % of the floor / Water chemistry effect / None / Place something and its effect on your water shows here."
+  },
+  {
+   "step": "play sand / off: Carpet patch",
+   "verdict": "INFO",
+   "note": "normal :: A low carpet plant. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "play sand / fit-noCO2-noferts: Carpet patch",
+   "verdict": "INFO",
+   "note": "GREYED :: needs liquid ferts (would help: open to liquid ferts). Still addable: Add anyway. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / needs liquid ferts (would help: open to liquid fer"
+  },
+  {
+   "step": "play sand / fit-inject-liquid-tabs: Carpet patch",
+   "verdict": "INFO",
+   "note": "normal :: A low carpet plant. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "substrate Eco-Complete: swatches under \"Aqua soil\"",
+   "verdict": "INFO",
+   "note": "[\"Fluval Plant & Shrimp Stratum\",\"CaribSea Eco-Complete Black\",\"CaribSea Eco-Complete Red\",\"Seachem Flourite Red\",\"Seachem Flourite Dark\",\"ADA Aqua Soil Amazonia\",\"UNS Black\"]"
+  },
+  {
+   "step": "substrate Eco-Complete: product facts card",
+   "verdict": "INFO",
+   "note": "Rock and wood cover / 0 % of the floor / Water chemistry effect / None / Place something and its effect on your water shows here."
+  },
+  {
+   "step": "Eco-Complete / off: Carpet patch",
+   "verdict": "INFO",
+   "note": "normal :: A low carpet plant. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "Eco-Complete / fit-noCO2-noferts: Carpet patch",
+   "verdict": "INFO",
+   "note": "GREYED :: needs liquid ferts (would help: open to liquid ferts). Still addable: Add anyway. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / needs liquid ferts (would help: open to liquid fer"
+  },
+  {
+   "step": "Eco-Complete / fit-inject-liquid-tabs: Carpet patch",
+   "verdict": "INFO",
+   "note": "normal :: A low carpet plant. :: i / Carpet patch / spreads to 15.7″ / Expert / High light / Add"
+  },
+  {
+   "step": "R296 B-13: with CO2 + ferts opted in, Carpet patch is not greyed on ADA Amazonia but is greyed or hidden on pea gravel",
+   "verdict": "PASS",
+   "note": "Amazonia: normal; pea gravel: greyed"
+  },
+  {
+   "step": "Plants panel after adding Carpet patch (placed-plant list / needs surface, verbatim, first 900)",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "placed-plant rows found",
+   "verdict": "INFO",
+   "note": "[\"PLACED 1 PLANT / ▾ / Carpet patch 1 / 53 % established / Remove all\"]"
+  },
+  {
+   "step": "plant details surface (needs wording)",
+   "verdict": "INFO",
+   "note": "true :: In this tank / 1 plant / ! 1 of 1 kinds is missing something: Carpet patch. / Tank: light 106 PAR, very high; CO2 none; ferts none / Add CO2 system + fertilizer (+$90) / Replace with easier plants (1) / Remove these plants (1) / Carpet patch ×1 → Dwarf hairgrass / Carpet patch / ×1 / ✗ Not met / ✓ / Light / High light / tank gives 118 PAR / met / ✗ / CO2 / CO2 needed / none / not met / ✗ / Ferts / Ferts needed / none / not met"
+  },
+  {
+   "step": "Habitat check with the carpet placed (mentions of plant / light / substrate)",
+   "verdict": "INFO",
+   "note": "[]"
+  },
+  {
+   "step": "console",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 126
+}
