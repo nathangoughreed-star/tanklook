@@ -7,3 +7,4 @@
 2026-12-07 abda451d test/lo1KribJump.test.ts > feeding-bout slew limit: before / after in one process the old teleport (slew off) produces jumps over 0.3 BL; the slew limit removes them
 2026-12-07 8b482bf9 test/ps1.test.ts > PS1: Keep / Lock never write the working design design, undo stack and rev are identical after any sequence of keeps and locks
 2026-12-08 1fb4b753 test/ps1.test.ts > PS1: Keep / Lock never write the working design design, undo stack and rev are identical after any sequence of keeps and locks
+2026-12-09 f185bb55 test/ps1.test.ts > PS1: Keep / Lock never write the working design design, undo stack and rev are identical after any sequence of keeps and locks
