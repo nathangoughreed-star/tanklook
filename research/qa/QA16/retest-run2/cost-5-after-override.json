@@ -1,0 +1,73 @@
+{
+ "text": "Cost and time\nTO SET UP\n$792\nUPKEEP\n$19/mo\nTIME\n1 h 10 min/wk\nRELATIVE DIFFICULTY\n4.5 / 10 · Moderate\nDifficulty uses your Experience constraint (off means an average keeper). Edit in Constraints\nBudget and monthly limit live in Constraints. Time is a best guess to the nearest 5 min, never a limit.\nPlants at planting: $283 instead of $584 grown in ($301 less). Buy Red stem plant 6 of 15, Rotala 7 of 16, Ludwigia 3 of 8; the rest fills in over about 40 weeks. Slow, so buy all: Cryptocoryne. A guess from how each plant spreads; some need trimming and replanting. The total above stays the grown-in design.\nShow at planting\nPlants to buy at planting\nYour own prices (1 set)\n3 gear sales fit this tank, such as 150W AquaReady Preset Aquarium Heater (OPEN BOX) (57% off): see On sale now in Equipment.\nLower it?\nCOSTS MOST TO SET UP\nRed stem plant × 15\n$179\nRotala × 16\n$158\nCrypt balansae × 8\n$90\nLudwigia × 8\n$72\nStem plant × 6\n$52\nLight (10 W) (your figure)\n$41\nTank (18 gal; on sale at Petco $35, was $70)\n$38\nCryptocoryne × 8\n$34\nSWAPS THAT LOWER IT\nRed stem plant × 15\n$179\nLeave them out: set-up −$179 · upkeep −$1/mo · time −+10 min · risk −1.2\nSwap for Java moss: set-up −$138 · upkeep −$1/mo · time same · risk −1.1\nRotala × 16\n$158\nLeave them out: set-up −$158 · upkeep −$1/mo · time −+10 min · risk −0.7\nSwap for Java moss: set-up −$108 · upkeep −$1/mo · time −+5 min · risk −0.6\nCrypt balansae × 8\n$90\nLeave them out: set-up −$90 · upkeep −$1/mo · time −+5 min · risk −0.1\nSwap for Java moss: set-up −$65 · upkeep same/mo · time same · risk same\nLudwigia × 8\n$72\nLeave them out: set-up −$72 · upkeep same/mo · time same · risk −0.2\nSwap for Java moss: set-up −$47 · upkeep same/mo · time same · risk −0.1\nStem plant × 6\n$52\nLeave them out: set-up −$52 · upkeep same/mo · time −+10 min · risk −0.2\nSwap for Java moss: set-up −$35 · upkeep same/mo · time −+5 min · risk −0.1\nRead-only for now: each setting is changed in its own section.",
+ "lines": [
+  {
+   "key": "tank",
+   "value": ""
+  },
+  {
+   "key": "substrate",
+   "value": ""
+  },
+  {
+   "key": "light",
+   "value": "41"
+  },
+  {
+   "key": "plant:ludwigia",
+   "value": ""
+  },
+  {
+   "key": "plant:crypt",
+   "value": ""
+  },
+  {
+   "key": "plant:stemred",
+   "value": ""
+  },
+  {
+   "key": "plant:balansae",
+   "value": ""
+  },
+  {
+   "key": "plant:rotala",
+   "value": ""
+  },
+  {
+   "key": "plant:stem",
+   "value": ""
+  },
+  {
+   "key": "animal:neon",
+   "value": ""
+  },
+  {
+   "key": "animal:dwarfgourami",
+   "value": ""
+  },
+  {
+   "key": "testkit",
+   "value": ""
+  },
+  {
+   "key": "startconditioner",
+   "value": ""
+  },
+  {
+   "key": "siphon",
+   "value": ""
+  },
+  {
+   "key": "bucket",
+   "value": ""
+  },
+  {
+   "key": "net",
+   "value": ""
+  },
+  {
+   "key": "thermometer",
+   "value": ""
+  }
+ ]
+}

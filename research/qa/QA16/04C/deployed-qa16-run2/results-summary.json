@@ -1,0 +1,150 @@
+{
+ "id": "04C",
+ "batch": "DQA-04",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "1ffd97f028f58b8c534e2bb22b1818beaee8cb7a",
+ "results": [
+  {
+   "step": "ownership cost trace: no filter / filter in use / owned / Not mine / owned again",
+   "verdict": "INFO",
+   "note": "$72 · $0/mo · 25 min/wk | $97 · $4/mo · 30 min/wk | $72 · $4/mo · 30 min/wk | $97 · $4/mo · 30 min/wk (Not mine pressed: true); row shows an Owned pill with $0: true"
+  },
+  {
+   "step": "header cost before / after pressing \"I own it\" on the filter (nothing else changed)",
+   "verdict": "INFO",
+   "note": "$97 · $4/mo · 30 min/wk -> $72 · $4/mo · 30 min/wk; I own it pressed: true"
+  },
+  {
+   "step": "owning the filter lowers the set-up cost (the owned price is not counted as a new purchase)",
+   "verdict": "PASS",
+   "note": "$97 · $4/mo · 30 min/wk -> $72 · $4/mo · 30 min/wk"
+  },
+  {
+   "step": "setup: light chosen (the needed purchase)",
+   "verdict": "INFO",
+   "note": "Kessil A80 Tuna Blue"
+  },
+  {
+   "step": "BEFORE: header cost",
+   "verdict": "INFO",
+   "note": "$300 · $13/mo · 35 min/wk"
+  },
+  {
+   "step": "BEFORE: shopping lines (\"costs most to set up\", verbatim)",
+   "verdict": "INFO",
+   "note": "/ Light: Kessil A80 Tuna Blue / $156 / Tank (18 gal; on sale at Petco $35, was $70) / $38 / Water test kit (ammonia, nitrite, nitrate, pH) / $30 / Neon tetra × 8 / $26 / Heating: One heater / $15 / Siphon / gravel vacuum / $9 / Thermometer / $8 / Dechlorinator (first bottle) / $7 /"
+  },
+  {
+   "step": "BEFORE: gear owned/locked as stored",
+   "verdict": "INFO",
+   "note": "{\"filter\":{\"owned\":[\"tetra-whisper-iq-20\"],\"locked\":[],\"use\":\"tetra-whisper-iq-20\"},\"heater\":{\"owned\":[],\"locked\":[\"aquaneat-100\"],\"use\":\"aquaneat-100\"},\"light\":{\"owned\":[],\"locked\":[],\"use\":\"kessil-a80-tuna-blue\"}}"
+  },
+  {
+   "step": "BEFORE: the filter line in the cost panel",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "the owned filter is not listed as a purchase in \"costs most to set up\"",
+   "verdict": "PASS",
+   "note": "no filtration line"
+  },
+  {
+   "step": "PROPOSAL: rows (verbatim)",
+   "verdict": "INFO",
+   "note": "[\"Adds animals: 8 Neon tetra, Dwarf gourami\",\"Removes animals: 8 Neon tetra\",\"Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant\",\"Changes substrate: Substrate, ground shape or patches\",\"Light: Kessil A80 Tuna Blue -> led light, 10 W (to buy, about $109)\",\"Plant feed: low -> co2 (to buy, about $230)\"]"
+  },
+  {
+   "step": "PROPOSAL: Discover text",
+   "verdict": "INFO",
+   "note": "All modes / Whole tank / Looking at the whole design · 1 kept, 9 open / / Complete setups side by side / / Show another / / The tank stays as it is. Let Discover pick a different tank / / Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami · Removes animals: 8 Neon tetra · Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant · +3 more / Freshwater tank: Neon tetra / No change / Blackwater Creek / Adds animals: 8 Cardinal tetra, 6 Panda corydo"
+  },
+  {
+   "step": "PROPOSAL: header cost while the preview is shown",
+   "verdict": "INFO",
+   "note": "$300 · $13/mo · 35 min/wk"
+  },
+  {
+   "step": "proposal applied",
+   "verdict": "INFO",
+   "note": "true"
+  },
+  {
+   "step": "ACCEPTED: the owned filter is still the design filter",
+   "verdict": "PASS",
+   "note": "[{\"kind\":\"hob\",\"product\":\"tetra-whisper-iq-20\",\"owned\":true}] -> [{\"kind\":\"hob\",\"product\":\"tetra-whisper-iq-20\",\"owned\":true}]"
+  },
+  {
+   "step": "ACCEPTED: the Must-use heater is unchanged (required gear survives)",
+   "verdict": "PASS",
+   "note": "[{\"product\":\"aquaneat-100\"}] -> [{\"product\":\"aquaneat-100\"}]"
+  },
+  {
+   "step": "ACCEPTED: the owned flag and the Must-use lock are still stored",
+   "verdict": "PASS",
+   "note": "owned [\"tetra-whisper-iq-20\"]; locked heater [\"aquaneat-100\"]"
+  },
+  {
+   "step": "ACCEPTED: light product (the purchase, not Must-use)",
+   "verdict": "INFO",
+   "note": "kessil-a80-tuna-blue -> null"
+  },
+  {
+   "step": "ACCEPTED: header cost",
+   "verdict": "INFO",
+   "note": "$880 · $19/mo · 1 h 10 min/wk"
+  },
+  {
+   "step": "ACCEPTED: shopping lines (verbatim)",
+   "verdict": "INFO",
+   "note": "/ Red stem plant × 15 / $179 / Rotala × 16 / $158 / Light (10 W) / $115 / Crypt balansae × 8 / $90 / Ludwigia × 8 / $72 / Stem plant × 6 / $52 / Tank (18 gal; on sale at Petco $35, was $70) / $38 / Cryptocoryne × 8 / $34 /"
+  },
+  {
+   "step": "COST: before / proposal preview / accepted headers",
+   "verdict": "INFO",
+   "note": "$300 · $13/mo · 35 min/wk | $300 · $13/mo · 35 min/wk | $880 · $19/mo · 1 h 10 min/wk"
+  },
+  {
+   "step": "price override target",
+   "verdict": "INFO",
+   "note": "purchase key: light; all keys: [\"tank\",\"substrate\",\"light\",\"plant:ludwigia\",\"plant:crypt\",\"plant:stemred\",\"plant:balansae\",\"plant:rotala\",\"plant:stem\",\"animal:neon\",\"animal:dwarfgourami\",\"testkit\",\"startconditioner\",\"siphon\",\"bucket\",\"net\",\"thermometer\",\"heater\"]"
+  },
+  {
+   "step": "OVERRIDE $41 on the purchase: header before -> after",
+   "verdict": "INFO",
+   "note": "$880 · $19/mo · 1 h 10 min/wk -> $806 · $19/mo · 1 h 10 min/wk"
+  },
+  {
+   "step": "UI Undo of the override: header cost",
+   "verdict": "INFO",
+   "note": "$880 · $19/mo · 1 h 10 min/wk"
+  },
+  {
+   "step": "UI Redo: header cost",
+   "verdict": "INFO",
+   "note": "$806 · $19/mo · 1 h 10 min/wk"
+  },
+  {
+   "step": "Undo returns to the pre-override cost and Redo to the overridden cost",
+   "verdict": "PASS",
+   "note": "$880 · $19/mo · 1 h 10 min/wk / $880 · $19/mo · 1 h 10 min/wk / $806 · $19/mo · 1 h 10 min/wk / $806 · $19/mo · 1 h 10 min/wk"
+  },
+  {
+   "step": "RELOAD: header cost",
+   "verdict": "INFO",
+   "note": "$806 · $19/mo · 1 h 10 min/wk"
+  },
+  {
+   "step": "RELOAD: gear, locks, owned flags and prices equal the pre-reload design",
+   "verdict": "PASS",
+   "note": "see design-2/3 json"
+  },
+  {
+   "step": "console",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 129
+}

@@ -1,0 +1,87 @@
+  [R] navigate https://tanklook.com/
+build :: {"domTitle":"Build 5325, 2026-12-09 (810477aa)","version":{"n":"5325","sha":"810477aa","date":"2026-12-09"},"url":"https://tanklook.com/"}
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Blank tank/ -> "Blank tank
+Pick fresh or salt water, then build it"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Freshwater/ -> "Freshwater
+Fish, shrimp, snails and plants in fres"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Tank$/ -> "Tank"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Change…/ -> "Change…"
+  [R] click input /Search tanks/ -> "Search tanks"
+  [R] type "20 long" into input
+  [R] click label /Marineland Standard Rectangular 20 long/ -> "Marineland Standard Rectangular 20 long"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Equipment$/ -> "Equipment"
+  [R] click /^Use$/ in card /Tetra Whisper IQ 20/ -> "Use"
+  [R] click /^I own it$/ in card /Tetra Whisper IQ 20/ -> "I own it"
+  [R] click label /^Temperature Control/ -> "Temperature Control / Heater: none · Chiller: none"
+  [R] click label /^Heater$/ -> "Heater"
+  [R] click /^Use$/ in card /AQUANEAT Adjustable Heater/ -> "Use"
+  [R] click /^I own it$/ in card /AQUANEAT Adjustable Heater/ -> "I own it"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Animals$/ -> "Animals"
+  [R] click input /Search species/ -> "Search animals"
+  [R] type "neon tetra" into input
+  [R] click /^Add 8/ in card /Neon tetra/ -> "Add 8"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done"
+  [R] click button /File menu/ -> "File menu"
+  [R] click [role=menuitem] /^Download$/ -> "Download"
+before :: {"filter":{"use":"tetra-whisper-iq-20","ownedList":["tetra-whisper-iq-20"],"product":"tetra-whisper-iq-20","unitOwned":true},"heater":{"use":"aquaneat-100","ownedList":["aquaneat-100"],"product":"aquaneat-100","unitOwned":true},"light":{"unitOwned":false}}
+header before :: $128  |  $12/mo  |  30 min/wk
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Discover$/ -> "Discover"
+  [R] click button.mode /^Whole tank/ -> "Whole tank
+Complete setups side by side"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Show me three setups/ -> "Show me three setups"
+gallery cards :: 3
+  [R] click .discover .gallery .card.gal:nth-child(1) -> "Dutch Garden
+Adds animals: 8 Neon tetra, Dwarf gou"
+card 1 rows :: ["Adds animals: 8 Neon tetra, Dwarf gourami","Removes animals: 8 Neon tetra","Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant","Changes substrate: Substrate, ground shape or patches","Light: no light (room light only) -> led light, 10 W (to buy, about $109)","Plant feed: low -> co2 (to buy, about $230)"]
+  [R] shot research\qa\QA16\retest-run2\preview-card1.png
+  [R] click .discover .gallery .card.gal:nth-child(2) -> "Freshwater tank: Neon tetra
+No change"
+card 2 rows :: ["No change"]
+  [R] shot research\qa\QA16\retest-run2\preview-card2.png
+  [R] click .discover .gallery .card.gal:nth-child(3) -> "Blackwater Creek
+Adds animals: 8 Cardinal tetra, 6"
+card 3 rows :: ["Adds animals: 8 Cardinal tetra, 6 Panda corydoras","Removes animals: 8 Neon tetra","Adds plants: 5 Anubias, 5 Java fern, 2 Echinodorus 'Ozelot', Cryptocoryne, Red root floaters, 2 Amazon frogbit","Adds hardscape: 2 Spider wood, 2 Driftwood branch","Changes substrate: Substrate, ground shape or patches","Light: no light (room light only) -> led light, 8 W (to buy, about $109)"]
+  [R] shot research\qa\QA16\retest-run2\preview-card3.png
+CHECK d_no_light_label :: PASS ["Light: no light (room light only) -> led light, 10 W (to buy, about $109)","Light: no light (room light only) -> led light, 8 W (to buy, about $109)"]
+  [R] click .discover .gallery .card.gal:nth-child(1) -> "Dutch Garden
+Adds animals: 8 Neon tetra, Dwarf gou"
+  [R] click .discover .dacts button /^Apply$/ -> "Apply"
+  [R] shot research\qa\QA16\retest-run2\accepted.png
+  [R] click button /File menu/ -> "File menu"
+  [R] click [role=menuitem] /^Download$/ -> "Download"
+applied :: {"filter":{"use":"tetra-whisper-iq-20","ownedList":["tetra-whisper-iq-20"],"product":"tetra-whisper-iq-20","unitOwned":true},"heater":{"use":"aquaneat-100","ownedList":["aquaneat-100"],"product":"aquaneat-100","unitOwned":true},"light":{"unitOwned":false}}
+header applied :: $865  |  $19/mo  |  1 h 10 min/wk
+parts changed by the proposal :: []
+CHECK a_apply_gear_matches :: PASS {"changed":[],"f1":{"filter":{"use":"tetra-whisper-iq-20","ownedList":["tetra-whisper-iq-20"],"product":"tetra-whisper-iq-20","unitOwned":true},"heater":{"use":"aquaneat-100","ownedList":["aquaneat-100"],"product":"aquaneat-100","unitOwned":true},"light":{"unitOwned":false}}}
+  [R] click button /^Undo$/ -> "Undo"
+  [R] click button /File menu/ -> "File menu"
+  [R] click [role=menuitem] /^Download$/ -> "Download"
+undo :: {"filter":{"use":"tetra-whisper-iq-20","ownedList":["tetra-whisper-iq-20"],"product":"tetra-whisper-iq-20","unitOwned":true},"heater":{"use":"aquaneat-100","ownedList":["aquaneat-100"],"product":"aquaneat-100","unitOwned":true},"light":{"unitOwned":false}}
+header undo :: $128  |  $12/mo  |  30 min/wk
+  [R] click button /^Redo$/ -> "Redo"
+  [R] click button /File menu/ -> "File menu"
+  [R] click [role=menuitem] /^Download$/ -> "Download"
+redo :: {"filter":{"use":"tetra-whisper-iq-20","ownedList":["tetra-whisper-iq-20"],"product":"tetra-whisper-iq-20","unitOwned":true},"heater":{"use":"aquaneat-100","ownedList":["aquaneat-100"],"product":"aquaneat-100","unitOwned":true},"light":{"unitOwned":false}}
+header redo :: $865  |  $19/mo  |  1 h 10 min/wk
+CHECK b_undo_redo :: PASS undo==before true; redo==applied true
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^\$\d/ -> "$865
+· $19/mo · 1 h 10 min/wk"
+  [R] shot research\qa\QA16\retest-run2\cost-4-pre-override.png
+  [R] click button /^Close$/ -> "Close"
+override key :: light
+before header / line :: [865,115,"Light (10 W) / $115"]
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^\$\d/ -> "$865
+· $19/mo · 1 h 10 min/wk"
+  [R] click [data-price-input="light"] -> "Your price for Light (10 W)"
+  [R] type "41" into [data-price-input="light"]
+  [R] click button /^Close$/ -> "Close"
+  [R] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^\$\d/ -> "$792
+· $19/mo · 1 h 10 min/wk"
+  [R] shot research\qa\QA16\retest-run2\cost-5-after-override.png
+  [R] click button /^Close$/ -> "Close"
+after header / line :: [792,41,"Light (10 W) (your figure) / $41"]
+CHECK c_line_header_delta :: PASS header 865->792 (-73); line 115->41 (-74)
+console :: ["log-warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently https://tanklook.com/assets/items-CXIbbAk6.js"]
+RESULT :: {"d_no_light_label":"PASS","a_apply_gear_matches":"PASS","b_undo_redo":"PASS","c_line_header_delta":"PASS"}

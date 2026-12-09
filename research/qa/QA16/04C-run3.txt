@@ -1,0 +1,138 @@
+  [C] navigate https://tanklook.com/
+record {"batch":"DQA-04","test":"04C","executor":"Claude (lane QA3)","sha":"1ffd97f028f58b8c534e2bb22b1818beaee8cb7a","served":{"domTitle":"Build 5325, 2026-12-09 (810477aa)","version":{"n":"5325","sha":"810477aa","date":"2026-12-09"},"url":"https://tanklook.com/"},"deployment":"deployed","browser":"Edg/158.0.4370.61","viewport":"1400x1000","flags":"none","time":"2026-12-09T23:03:27.835Z"}
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Blank tank/ -> "Blank tank
+Pick fresh or salt water, then build it"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Freshwater/ -> "Freshwater
+Fish, shrimp, snails and plants in fres"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Tank$/ -> "Tank"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Change…/ -> "Change…"
+  [C] click input /Search tanks/ -> "Search tanks"
+  [C] type "20 long" into input
+  [C] click label /Marineland Standard Rectangular 20 long/ -> "Marineland Standard Rectangular 20 long"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Equipment$/ -> "Equipment"
+  [C] click /^Use$/ in card /Tetra Whisper IQ 20/ -> "Use"
+  [C] click /^I own it$/ in card /Tetra Whisper IQ 20/ -> "I own it"
+  [C] shot research\qa\DQA-04\04C\deployed-qa16-run3\equipment-owned-filter.jpg
+  [C] click /^Not mine$/ in card /Tetra Whisper IQ 20/ -> "Not mine"
+  [C] click /^I own it$/ in card /Tetra Whisper IQ 20/ -> "I own it"
+INFO ownership cost trace: no filter / filter in use / owned / Not mine / owned again :: $72 · $0/mo · 25 min/wk | $97 · $4/mo · 30 min/wk | $72 · $4/mo · 30 min/wk | $97 · $4/mo · 30 min/wk (Not mine pressed: true); row shows an Owned pill with $0: true
+INFO header cost before / after pressing "I own it" on the filter (nothing else changed) :: $97 · $4/mo · 30 min/wk -> $72 · $4/mo · 30 min/wk; I own it pressed: true
+PASS owning the filter lowers the set-up cost (the owned price is not counted as a new purchase) :: $97 · $4/mo · 30 min/wk -> $72 · $4/mo · 30 min/wk
+  [C] click label /^Temperature Control/ -> "Temperature Control / Heater: none · Chiller: none"
+  [C] click label /^Heater$/ -> "Heater"
+  [C] click /^Use$/ in card /AQUANEAT Adjustable Heater/ -> "Use"
+  [C] click button /^Use AQUANEAT Adjustable Heater.* for sure$/ -> "Use AQUANEAT Adjustable Heater G419 100 W for sure"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Equipment$/ -> "Equipment"
+  [C] click button.gh /^Lighting/ -> "Lighting
+Light: Generic light"
+  [C] click [data-kind=light] button.kh /^Light/ -> "Light
+Generic light"
+  [C] click /^Use$/ in card /Kessil A80 Tuna Blue/ -> "Use"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done"
+INFO setup: light chosen (the needed purchase) :: Kessil A80 Tuna Blue
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Animals$/ -> "Animals"
+  [C] click input /Search species/ -> "Search animals"
+  [C] type "neon tetra" into input
+  [C] click /^Add 8/ in card /Neon tetra/ -> "Add 8"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done"
+  [C] click button /File menu/ -> "File menu"
+  [C] click [role=menuitem] /^Download$/ -> "Download"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^\$\d/ -> "$300
+· $13/mo · 35 min/wk"
+  [C] shot research\qa\DQA-04\04C\deployed-qa16-run3\cost-0-before.jpg
+  [C] click button /^Close$/ -> "Close"
+INFO BEFORE: header cost :: $300 · $13/mo · 35 min/wk
+INFO BEFORE: shopping lines ("costs most to set up", verbatim) :: / Light: Kessil A80 Tuna Blue / $156 / Tank (18 gal; on sale at Petco $35, was $70) / $38 / Water test kit (ammonia, nitrite, nitrate, pH) / $30 / Neon tetra × 8 / $26 / Heating: One heater / $15 / Siphon / gravel vacuum / $9 / Thermometer / $8 / Dechlorinator (first bottle) / $7 /
+INFO BEFORE: gear owned/locked as stored :: {"filter":{"owned":["tetra-whisper-iq-20"],"locked":[],"use":"tetra-whisper-iq-20"},"heater":{"owned":[],"locked":["aquaneat-100"],"use":"aquaneat-100"},"light":{"owned":[],"locked":[],"use":"kessil-a80-tuna-blue"}}
+INFO BEFORE: the filter line in the cost panel :: 
+PASS the owned filter is not listed as a purchase in "costs most to set up" :: no filtration line
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Discover$/ -> "Discover"
+  [C] click button.mode /^Whole tank/ -> "Whole tank
+Complete setups side by side"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Show me three setups/ -> "Show me three setups"
+  [C] click .discover .gallery .card.gal:nth-child(1) -> "Dutch Garden
+Adds animals: 8 Neon tetra, Dwarf gou"
+  [C] shot research\qa\DQA-04\04C\deployed-qa16-run3\proposal.jpg
+INFO PROPOSAL: rows (verbatim) :: ["Adds animals: 8 Neon tetra, Dwarf gourami","Removes animals: 8 Neon tetra","Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant","Changes substrate: Substrate, ground shape or patches","Light: Kessil A80 Tuna Blue -> led light, 10 W (to buy, about $109)","Plant feed: low -> co2 (to buy, about $230)"]
+INFO PROPOSAL: Discover text :: All modes / Whole tank / Looking at the whole design · 1 kept, 9 open / / Complete setups side by side / / Show another / / The tank stays as it is. Let Discover pick a different tank / / Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami · Removes animals: 8 Neon tetra · Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant · +3 more / Freshwater tank: Neon tetra / No change / Blackwater Creek / Adds animals: 8 Cardinal tetra, 6 Panda corydo
+INFO PROPOSAL: header cost while the preview is shown :: $300 · $13/mo · 35 min/wk
+  [C] click .discover .dacts button /^Apply$/ -> "Apply"
+INFO proposal applied :: true
+  [C] shot research\qa\DQA-04\04C\deployed-qa16-run3\accepted.jpg
+  [C] click button /File menu/ -> "File menu"
+  [C] click [role=menuitem] /^Download$/ -> "Download"
+PASS ACCEPTED: the owned filter is still the design filter :: [{"kind":"hob","product":"tetra-whisper-iq-20","owned":true}] -> [{"kind":"hob","product":"tetra-whisper-iq-20","owned":true}]
+PASS ACCEPTED: the Must-use heater is unchanged (required gear survives) :: [{"product":"aquaneat-100"}] -> [{"product":"aquaneat-100"}]
+PASS ACCEPTED: the owned flag and the Must-use lock are still stored :: owned ["tetra-whisper-iq-20"]; locked heater ["aquaneat-100"]
+INFO ACCEPTED: light product (the purchase, not Must-use) :: kessil-a80-tuna-blue -> null
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^\$\d/ -> "$880
+· $19/mo · 1 h 10 min/wk"
+  [C] shot research\qa\DQA-04\04C\deployed-qa16-run3\cost-1-accepted.jpg
+  [C] click button /^Close$/ -> "Close"
+INFO ACCEPTED: header cost :: $880 · $19/mo · 1 h 10 min/wk
+INFO ACCEPTED: shopping lines (verbatim) :: / Red stem plant × 15 / $179 / Rotala × 16 / $158 / Light (10 W) / $115 / Crypt balansae × 8 / $90 / Ludwigia × 8 / $72 / Stem plant × 6 / $52 / Tank (18 gal; on sale at Petco $35, was $70) / $38 / Cryptocoryne × 8 / $34 /
+INFO COST: before / proposal preview / accepted headers :: $300 · $13/mo · 35 min/wk | $300 · $13/mo · 35 min/wk | $880 · $19/mo · 1 h 10 min/wk
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^\$\d/ -> "$880
+· $19/mo · 1 h 10 min/wk"
+  [C] shot research\qa\DQA-04\04C\deployed-qa16-run3\cost-2-pre-override.jpg
+  [C] click button /^Close$/ -> "Close"
+INFO price override target :: purchase key: light; all keys: ["tank","substrate","light","plant:ludwigia","plant:crypt","plant:stemred","plant:balansae","plant:rotala","plant:stem","animal:neon","animal:dwarfgourami","testkit","startconditioner","siphon","bucket","net","thermometer","heater"]
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^\$\d/ -> "$880
+· $19/mo · 1 h 10 min/wk"
+  [C] click [data-price-input="light"] -> "Your price for Light (10 W)"
+  [C] type "41" into [data-price-input="light"]
+  [C] click button /^Close$/ -> "Close"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^\$\d/ -> "$806
+· $19/mo · 1 h 10 min/wk"
+  [C] shot research\qa\DQA-04\04C\deployed-qa16-run3\cost-3-after-override.jpg
+  [C] click button /^Close$/ -> "Close"
+INFO OVERRIDE $41 on the purchase: header before -> after :: $880 · $19/mo · 1 h 10 min/wk -> $806 · $19/mo · 1 h 10 min/wk
+  [C] click button /^Undo$/ -> "Undo"
+INFO UI Undo of the override: header cost :: $880 · $19/mo · 1 h 10 min/wk
+  [C] click button /^Redo$/ -> "Redo"
+INFO UI Redo: header cost :: $806 · $19/mo · 1 h 10 min/wk
+PASS Undo returns to the pre-override cost and Redo to the overridden cost :: $880 · $19/mo · 1 h 10 min/wk / $880 · $19/mo · 1 h 10 min/wk / $806 · $19/mo · 1 h 10 min/wk / $806 · $19/mo · 1 h 10 min/wk
+  [C] click button /File menu/ -> "File menu"
+  [C] click [role=menuitem] /^Download$/ -> "Download"
+  [C] navigate https://tanklook.com/
+  [C] click button /File menu/ -> "File menu"
+  [C] click [role=menuitem] /^Download$/ -> "Download"
+  [C] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^\$\d/ -> "$806
+· $19/mo · 1 h 10 min/wk"
+  [C] shot research\qa\DQA-04\04C\deployed-qa16-run3\cost-4-after-reload.jpg
+  [C] click button /^Close$/ -> "Close"
+INFO RELOAD: header cost :: $806 · $19/mo · 1 h 10 min/wk
+PASS RELOAD: gear, locks, owned flags and prices equal the pre-reload design :: see design-2/3 json
+INFO console :: []
+
+== 04C (deployed) ==
+INFO     ownership cost trace: no filter / filter in use / owned / Not mine / owned again :: $72 · $0/mo · 25 min/wk | $97 · $4/mo · 30 min/wk | $72 · $4/mo · 30 min/wk | $97 · $4/mo · 30 min/wk (Not mine pressed: true); row shows an Owned pill with $0: true
+INFO     header cost before / after pressing "I own it" on the filter (nothing else changed) :: $97 · $4/mo · 30 min/wk -> $72 · $4/mo · 30 min/wk; I own it pressed: true
+PASS     owning the filter lowers the set-up cost (the owned price is not counted as a new purchase) :: $97 · $4/mo · 30 min/wk -> $72 · $4/mo · 30 min/wk
+INFO     setup: light chosen (the needed purchase) :: Kessil A80 Tuna Blue
+INFO     BEFORE: header cost :: $300 · $13/mo · 35 min/wk
+INFO     BEFORE: shopping lines ("costs most to set up", verbatim) :: / Light: Kessil A80 Tuna Blue / $156 / Tank (18 gal; on sale at Petco $35, was $70) / $38 / Water test kit (ammonia, nitrite, nitrate, pH) / $30 / Neon tetra × 8 / $26 / Heating: One heater / $15 / Siphon / gravel vacuum / $9 / Thermometer / $8 / Dechlorinator (first bottle) / $7 /
+INFO     BEFORE: gear owned/locked as stored :: {"filter":{"owned":["tetra-whisper-iq-20"],"locked":[],"use":"tetra-whisper-iq-20"},"heater":{"owned":[],"locked":["aquaneat-100"],"use":"aquaneat-100"},"light":{"owned":[],"locked":[],"use":"kessil-a80-tuna-blue"}}
+INFO     BEFORE: the filter line in the cost panel
+PASS     the owned filter is not listed as a purchase in "costs most to set up" :: no filtration line
+INFO     PROPOSAL: rows (verbatim) :: ["Adds animals: 8 Neon tetra, Dwarf gourami","Removes animals: 8 Neon tetra","Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant","Changes substrate: Substrate, ground shape or patches","Light: Kessil A80 Tuna Blue -> led light, 10 W (to buy, about $109)","Plant feed: low -> co2 (to buy, about $230)"]
+INFO     PROPOSAL: Discover text :: All modes / Whole tank / Looking at the whole design · 1 kept, 9 open / / Complete setups side by side / / Show another / / The tank stays as it is. Let Discover pick a different tank / / Dutch Garden / Adds animals: 8 Neon tetra, Dwarf gourami · Removes animals: 8 Neon tetra · Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant · +3 more / Freshwater tank: Neon tetra / No change / Blackwater Creek / Adds animals: 8 Cardinal tetra, 6 Panda corydo
+INFO     PROPOSAL: header cost while the preview is shown :: $300 · $13/mo · 35 min/wk
+INFO     proposal applied :: true
+PASS     ACCEPTED: the owned filter is still the design filter :: [{"kind":"hob","product":"tetra-whisper-iq-20","owned":true}] -> [{"kind":"hob","product":"tetra-whisper-iq-20","owned":true}]
+PASS     ACCEPTED: the Must-use heater is unchanged (required gear survives) :: [{"product":"aquaneat-100"}] -> [{"product":"aquaneat-100"}]
+PASS     ACCEPTED: the owned flag and the Must-use lock are still stored :: owned ["tetra-whisper-iq-20"]; locked heater ["aquaneat-100"]
+INFO     ACCEPTED: light product (the purchase, not Must-use) :: kessil-a80-tuna-blue -> null
+INFO     ACCEPTED: header cost :: $880 · $19/mo · 1 h 10 min/wk
+INFO     ACCEPTED: shopping lines (verbatim) :: / Red stem plant × 15 / $179 / Rotala × 16 / $158 / Light (10 W) / $115 / Crypt balansae × 8 / $90 / Ludwigia × 8 / $72 / Stem plant × 6 / $52 / Tank (18 gal; on sale at Petco $35, was $70) / $38 / Cryptocoryne × 8 / $34 /
+INFO     COST: before / proposal preview / accepted headers :: $300 · $13/mo · 35 min/wk | $300 · $13/mo · 35 min/wk | $880 · $19/mo · 1 h 10 min/wk
+INFO     price override target :: purchase key: light; all keys: ["tank","substrate","light","plant:ludwigia","plant:crypt","plant:stemred","plant:balansae","plant:rotala","plant:stem","animal:neon","animal:dwarfgourami","testkit","startconditioner","siphon","bucket","net","thermometer","heater"]
+INFO     OVERRIDE $41 on the purchase: header before -> after :: $880 · $19/mo · 1 h 10 min/wk -> $806 · $19/mo · 1 h 10 min/wk
+INFO     UI Undo of the override: header cost :: $880 · $19/mo · 1 h 10 min/wk
+INFO     UI Redo: header cost :: $806 · $19/mo · 1 h 10 min/wk
+PASS     Undo returns to the pre-override cost and Redo to the overridden cost :: $880 · $19/mo · 1 h 10 min/wk / $880 · $19/mo · 1 h 10 min/wk / $806 · $19/mo · 1 h 10 min/wk / $806 · $19/mo · 1 h 10 min/wk
+INFO     RELOAD: header cost :: $806 · $19/mo · 1 h 10 min/wk
+PASS     RELOAD: gear, locks, owned flags and prices equal the pre-reload design :: see design-2/3 json
+INFO     console :: []
