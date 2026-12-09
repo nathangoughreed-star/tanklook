@@ -53,6 +53,8 @@ export const FEED_N = 0.064;
 /** Bounds of TAN over N fed (a mass balance: the rest of the nitrogen is faeces and growth). Timmons and Ebeling give 0.092 g TAN per g protein = 0.575 of the N fed; small fish excrete more of it. */
 export const TAN_FRAC_MIN = 0.6, TAN_FRAC_MAX = 0.95;
 /** The share of N taken in that becomes TAN: floor + (max - floor) x endogenous / (endogenous + N taken in), so the fasted (W^0.75) term pushes small fish toward the top and a big fish on a full ration sits near the floor. */
+/** How the flag-on screens and notes must describe the intake (NR3, after the NR2 review): it is a reference / estimated intake, never feed actually delivered. The multiplier scales the fasted proxy and the ration together, so it cancels inside tanFraction: flag-on TAN is the NR1 figure (fed model x multiplier) and the intake only sets the denominator the fraction is reported against. */
+export const INTAKE_NOTE = 'Intake is a reference ration (estimated intake), not feed measured or delivered. The intake multiplier (temperature, class, marine) cancels in the TAN fraction, so TAN equals the earlier (NR1) figure for the same inputs; only the intake it is compared with changes.';
 export const tanFraction = (endogenousG: number, nFedG: number): number => TAN_FRAC_MIN + (TAN_FRAC_MAX - TAN_FRAC_MIN) * (endogenousG + nFedG > 0 ? endogenousG / (endogenousG + nFedG) : 1);
 /** g TAN a day (before temperature and class factors) from a fish of mass `w` g under the feed-nitrogen model. */
 export function tanFedModel(w: number, feeding: Feeding): number {
@@ -65,7 +67,7 @@ export function intakeMultiplier(sp: Species, tempC: number, salt: boolean): num
   const f = cls === 'grazer' ? 0.75 : invert ? MET_CLASS[cls] / 0.6 : 1;
   return tempFactor(tempC) * f * (salt && sp.salt ? 1.5 : 1);
 }
-/** B-18 (flag): g N a day one animal takes in, the nominal ration (feed N) times the intake multiplier. The multipliers change the intake BEFORE the waste is partitioned, so TAN over this number stays inside TAN_FRAC_MIN-TAN_FRAC_MAX;
+/** B-18 (flag): g N a day one animal takes in, the ESTIMATED intake: a reference ration (feed N) times the intake multiplier. The multipliers change the intake BEFORE the waste is partitioned, so TAN over this number stays inside TAN_FRAC_MIN-TAN_FRAC_MAX;
  *  over the nominal ration alone it is that fraction times the multiplier (temperature, class and marine animals really do turn over more or less N than the ration says). */
 export const nIntakeOf = (sp: Species, w: number, feeding: Feeding, tempC: number, salt: boolean): number => FEED_N * (FEED_PCT[feeding] / 100) * w * intakeMultiplier(sp, tempC, salt);
 /** g TAN a day from one animal of mass `w` g at `tempC`: fasted base plus the feed. */
@@ -155,6 +157,7 @@ export interface PlantParts { /** g N a day the plants take from the water */ gN
 /** B-18 plant credit tunables (heuristics, not measurements): PAR at the plant's base -> share of full uptake, par / (par + parHalf), parHalf 17 makes 40 PAR (medium light) the old 0.7;
  *  fresh weight scales with the item's size against the variant's default to the power sizeExp (stems lengthen, rosettes widen), capped at sizeMax times the default;
  *  a painted patch has no PAR of its own, so it takes patchPar (a conservative fixed figure, below medium light) when a lamp is set. Change them here, nothing else reads the numbers. */
+export const PATCH_PAR_NOTE = 'A painted plant patch takes a fixed PAR of 20 as a documented fallback assumption (it has no light reading of its own), not a lower bound: a shaded patch can get less, and a bright one more. With no lamp configured nothing is credited, a modeling rule.';
 export const PLANT_TUNE = { parHalf: 17, sizeExp: 1.5, sizeMax: 8, patchPar: 20 };
 export const lightShare = (par: number): number => par > 0 ? par / (par + PLANT_TUNE.parHalf) : 0;
 export const sizeFactor = (size: number, dflt: number): number => dflt > 0 && size > 0 ? Math.min(PLANT_TUNE.sizeMax, (size / dflt) ** PLANT_TUNE.sizeExp) : 1;
@@ -231,6 +234,13 @@ export function waterChangeState(risePerWeek: number, tapMgN = 0): WaterChange {
   return { state: 'failure', uncappedPct: pct, changes: CHANGES_MAX, perChangePct: ONE_CHANGE_MAX, tapMgN, why: 'too-much' };
 }
 /** The tank's tap (source) water nitrate, mg N/L: the setting is ppm as NO3, default 0 (no reading entered). */
+/** B-18 copy: why the nitrate line fails, the source-water nitrate (what was entered, or an assumed 0) kept apart from the schedule limit. `tapPpm` is the entered setting (ppm as NO3), undefined when none. */
+export function nitrateFailureText(wc: WaterChange, tapPpm?: number): string {
+  const entered = typeof tapPpm === 'number' && tapPpm > 0, ppm = Math.round(entered ? tapPpm! : 0);
+  if (wc.why === 'tap') return `The source-water nitrate you entered (${ppm} ppm as NO3) is at or above the 40 ppm target, so no water change can hold nitrate near it for this stock`;
+  const src = entered ? `the source-water nitrate you entered (${ppm} ppm as NO3)` : 'an assumed source-water nitrate of 0 ppm (none entered)';
+  return `With ${src}, the modeled weekly schedule (at most ${CHANGES_MAX} water changes of ${ONE_CHANGE_MAX} percent) cannot keep this stock near the 40 ppm nitrate target`;
+}
 export const tapNitrateMgN = (S: TankSetup) => Math.max(0, S.water.tapNitrate ?? 0) * NO3_TO_N;
 export function nitrogenBudget(S: TankSetup, litres: number, tempC: number, tan: number, opt?: string): Nitrogen {
   const filter = filterCapacity(S, litres, tempC, opt), plants = plantUptake(S), feeding = feedingOf(S);
