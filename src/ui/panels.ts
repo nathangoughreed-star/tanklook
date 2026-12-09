@@ -399,7 +399,7 @@ export function attachPanels(store: Store, viewer: Viewer) {
     if (del) {
       const id = del.dataset.libdel!, ent = listLib().find(x => x.id === id);
       if (!ent || !confirm(`Delete “${ent.name}” from this browser? This can’t be undone.`)) return;
-      fileOps.deleteSaved(id); renderLib();
+      const r = fileOps.deleteSaved(id); renderLib(); say(r.message, !r.ok);
       return;
     }
     if (!op) return;

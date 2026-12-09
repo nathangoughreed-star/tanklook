@@ -4,7 +4,7 @@
 // status line stay with the caller, which passes in what it needs and shows what comes back. Storage is injectable.
 import type { Scene } from '../../scene/types';
 import { SceneError, parseScene } from '../../scene/validate';
-import { deleteFromLib, libText, listLib, loadFromLib, saveToLib, type LibEntry } from '../../scene/library';
+import { deleteFromLib, libText, listLib, loadFromLib, saveToLib, type LibDelete, type LibEntry } from '../../scene/library';
 import { sceneImageIds, withImages } from '../../scene/images';
 import { LONG_LINK } from '../../scene/share';
 import { needsAsk } from '../projectStart';
@@ -41,12 +41,18 @@ export const isSavedAsIs = (scene: Scene, st: St = ls()): boolean => { const now
 export const replaceNeedsAsk = (scene: Scene, st: St = ls()): boolean => needsAsk(scene, savedText(st));
 
 // ---------- the library ----------
-/** Delete a saved tank; clears "current" when it was the one. Returns false when there was no such entry. */
-export function deleteSaved(id: string, st: St = ls()): boolean {
-  if (!listLib(st).some(x => x.id === id)) return false;
-  deleteFromLib(id, st);
+/** What Delete for good really did (QA-007): ok = the tank is gone from this browser (a 'partial' also counts: its payload is gone and the
+ *  stale list entry is hidden); failed = it is STILL saved and still current if it was. `message` is ready to show. */
+export type DeleteOutcome = { ok: boolean; status: LibDelete; message: string };
+/** Delete a saved tank; clears "current" only once its payload is really gone. */
+export function deleteSaved(id: string, st: St = ls()): DeleteOutcome {
+  const name = listLib(st).find(x => x.id === id)?.name;
+  if (name === undefined) return { ok: false, status: 'missing', message: 'That saved tank is already gone.' };
+  const status = deleteFromLib(id, st);
+  if (status === 'failed') return { ok: false, status, message: `Could not delete “${name}”: this browser would not remove it, so it is still saved. Close other TankLook tabs and try again, or use Download to keep a copy.` };
   if (libId(st) === id) setLibId(null, st);
-  return true;
+  if (status === 'partial') return { ok: true, status, message: `Deleted “${name}”, but this browser could not update the saved list. The tank is gone and will not be offered; the list tidies itself the next time storage allows.` };
+  return { ok: true, status, message: `Deleted “${name}” from this browser.` };
 }
 
 /** What Save will do: add a new entry, update the tank this project came from, or replace a different tank of the same name (ask first). */

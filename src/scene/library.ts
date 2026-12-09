@@ -33,21 +33,23 @@ const badOrphans = new Set<string>();   // `id:length` of payloads that did not 
 function repairOrphans(st: St, list: LibEntry[]): LibEntry[] {
   try {
     if (!st || typeof st.length !== 'number' || typeof st.key !== 'function') return list;
-    const known = new Set(list.map(x => x.id)), found: LibEntry[] = [];
+    const known = new Set(list.map(x => x.id)), found: LibEntry[] = [], have = new Set<string>();
     for (let i = 0; i < st.length; i++) {
       const k = st.key(i);
       if (!k || !k.startsWith(PAYLOAD_PREFIX)) continue;
       const id = k.slice(PAYLOAD_PREFIX.length), txt = st.getItem(k);
+      if (id) have.add(id);
       if (!id || known.has(id) || txt == null || badOrphans.has(`${id}:${txt.length}`)) continue;
       try {
         const { scene } = parseScene(txt);
         found.push({ id, name: scene.name || 'Recovered tank', saved: Date.now(), thumb: '', tanks: scene.tanks.length });
       } catch { badOrphans.add(`${id}:${txt.length}`); }
     }
-    if (!found.length) return list;
+    const live = list.filter(x => have.has(x.id));   // QA-007: an entry whose payload is gone (a delete that could not update the index) is not offered
+    if (!found.length) return live;
     const merged = [...found, ...readIndex(st).filter(x => !found.some(f => f.id === x.id))];
     try { st.setItem(LIB_KEY, JSON.stringify(merged)); } catch { /* storage full: still list them this time */ }
-    return merged;
+    return merged.filter(x => have.has(x.id) || found.some(f => f.id === x.id));
   } catch { return list; }
 }
 
@@ -96,11 +98,30 @@ export function loadFromLib(id: string, st: St = ls()) {
   return parseScene(txt);
 }
 
-export function deleteFromLib(id: string, st: St = ls()) {
+/** What a delete really did (QA-007): 'deleted' = payload and index entry both gone; 'failed' = the payload is still stored (nothing was
+ *  changed, the tank is still saved); 'partial' = the payload is gone but the index entry could not be removed (listLib hides such an
+ *  entry, so it is never offered as openable); 'missing' = there was nothing to delete. */
+export type LibDelete = 'deleted' | 'failed' | 'partial' | 'missing';
+const INDEX_TRIES = 2;
+export function deleteFromLib(id: string, st: St = ls()): LibDelete {
+  if (!st) return 'failed';
+  const key = sceneKey(id);
+  let had: boolean;
   try {
-    st?.removeItem(sceneKey(id));
-    st?.setItem(LIB_KEY, JSON.stringify(readIndex(st).filter(x => x.id !== id)));
-  } catch { /* storage blocked */ }
+    had = st.getItem(key) != null;
+    if (had) { try { st.removeItem(key); } catch { /* checked below: it may or may not have gone */ } if (st.getItem(key) != null) return 'failed'; }
+  } catch { return 'failed'; }
+  let listed = false;
+  try { listed = readIndex(st).some(x => x.id === id); } catch { /* treat as unlisted */ }
+  if (!listed) return had ? 'deleted' : 'missing';
+  // payload first, then the entry (re-read each try so another tab's entries survive); verify the entry is really gone
+  for (let i = 0; i < INDEX_TRIES; i++) {
+    try {
+      st.setItem(LIB_KEY, JSON.stringify(readIndex(st).filter(x => x.id !== id)));
+      if (!readIndex(st).some(x => x.id === id)) return 'deleted';
+    } catch { /* try again, then report partial */ }
+  }
+  return 'partial';
 }
 
 /** The stored JSON of a saved tank (what Save wrote), or null: lets New tell a tank that is already saved from one that would be lost. */
