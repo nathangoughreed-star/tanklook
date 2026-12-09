@@ -17,6 +17,7 @@ import type { DiscoveryProposal, Objective } from '../../scene/discover';
 import type { Range3 } from '../../demand/types';
 import type { Fish, Item, RosterMode, TankSetup } from '../../scene/types';
 import type { Store } from '../../scene/store';
+import { gearLines } from './gearDiff';
 
 export const TAB_LABEL: Record<Tab, string> = { tank: 'Tank', animals: 'Animals', plants: 'Plants', hardscape: 'Hardscape', substrate: 'Substrate' };
 /** The left-panel section each tab (and each verdict issue tab) opens. */
@@ -263,9 +264,9 @@ export function createInline(store: Store, d: InlineDeps): InlineController {
     // a design never carries the project's own settings: locks, brief, constraints, camera and render stay as they are
     if (delta.set) { for (const k of ['locks', 'brief', 'constraints', 'camera', 'render', 'discoverOn']) delete (delta.set as Record<string, unknown>)[k]; if (!Object.keys(delta.set).length) delete delta.set; }
     const proposal: Proposal = { baseRev, scope: [...TABS], delta, summary: rec.facts.title };
-    const after = previewProposal(tank, proposal), gear = delta.set ? Object.keys(delta.set).filter(k => !['tank', 'substrate', 'terrain', 'patches'].includes(k)) : [];
+    const after = previewProposal(tank, proposal);
     const rows = diffRows(tank, { ...proposal, gear: [] } as unknown as DiscoveryProposal);
-    return { fit, id: ++seq, kind, ...(tab ? { tab } : {}), rec, baseRev, proposal, rows: gear.length ? [...rows, { tab: 'gear', verb: 'change', text: 'Equipment and settings that go with it' }] : rows, after, title: rec.facts.title, stale: false };
+    return { fit, id: ++seq, kind, ...(tab ? { tab } : {}), rec, baseRev, proposal, rows: [...rows, ...gearLines(tank, after, rec.facts).map(g => ({ tab: 'gear' as const, ...g }))], after, title: rec.facts.title, stale: false };
   };
   const tankKept = () => !tankFree || locksOf(store.effTank).objects.some(o => o.target === 'tank');
   const counts = () => openCounts(store.effTank, !tankKept());
