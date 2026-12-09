@@ -5,6 +5,7 @@ import type { Store } from '../scene/store';
 import type { Viewer } from '../render/viewer';
 import { canPrebuild, plantWarm, prebuildHooks, prebuildPlants } from '../render/items';
 import { placedView } from './logic/scape';
+import { hasStill } from './logic/gallery';
 import { plantLibrary, setPlantsGate, setPlantsFit, setPlantsOpen, growthView, createGrowth, type Growth } from './logic/plants';
 import { Placed, PieceEditor, Search, SliderRow, sealer } from './scape';
 import { plantPick, plantDetail, type PlantGroup } from './logic/plantcards';
@@ -18,14 +19,15 @@ import { dragPiece } from './drag';
 /** The plant's picture: the baked still (public/gallery/plants/<id>.webp), else drawn live from the 3D model, else nothing. */
 const live = new Map<string, string>();
 export function PlantArt({ id, big }: { id: string; big?: boolean }) {
-  const baked = `${import.meta.env.BASE_URL}gallery/plants/${id}.webp`;
+  // QA9: only a plant with a baked file is requested (src/shell/logic/gallery.ts); the rest are drawn live straight away, no 404 first
+  const has = hasStill('plants', id), baked = has ? `${import.meta.env.BASE_URL}gallery/plants/${id}.webp` : '';
   const [src, setSrc] = useState(baked);
-  useEffect(() => { setSrc(baked); }, [baked]);
   const fallback = () => {
-    if (live.has(id)) { const u = live.get(id)!; if (u && u !== src) setSrc(u); return; }
+    if (live.has(id)) { const u = live.get(id)!; if (u) setSrc(u); return; }
     void import('../render/plantStill').then(m => { let u = ''; try { u = m.plantStill(id) ?? ''; } catch { /* no WebGL */ } live.set(id, u); if (u) setSrc(u); });
   };
-  return <img class={`fishart plantart${big ? ' big' : ''}`} src={src} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={fallback} />;
+  useEffect(() => { setSrc(baked); if (!has) fallback(); }, [baked, id]);
+  return <img class={`fishart plantart${big ? ' big' : ''}`} src={src || undefined} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={fallback} />;
 }
 
 /** R236 (Nathan 2026-11-30): in a saltwater tank this section is Corals, and corals are not listed under Animals. A coral is a reef piece, so Add places it on the open spot (select it to move it); each card says its care level, light and height. */

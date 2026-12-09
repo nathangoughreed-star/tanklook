@@ -6,6 +6,7 @@
 import { CHEM } from '../../data/waterchem';
 import { KINDS, LIBRARY, isLimbWood, itemDims, variantInScope } from '../../scene/items';
 import { footprint } from '../../scene/shape';
+import { hasStill } from './gallery';
 import { isSalt } from '../../scene/stockEdit';
 import { getSpecies } from '../../data/species';
 import { scapeSec } from '../../scene/itemEdit';
@@ -95,7 +96,7 @@ const oneLine = (hint: string, max = 64) => {
   const first = hint.split(/(?<=[.;:])\s/)[0].replace(/[.;:]$/, '');
   return first.length <= max ? first : first.slice(0, max - 1).replace(/[\s,]+\S*$/, '') + '…';
 };
-export const tileImg = (id: string) => `gallery/scape/${encodeURIComponent(id)}.webp`;
+export const tileImg = (id: string) => hasStill('scape', id) ? `gallery/scape/${encodeURIComponent(id)}.webp` : '';   // QA9: '' (no request, the tile draws its placeholder) when there is no baked file
 
 /** Tiles of the Hardscape and Decor library, grouped by kind. A search shows every kind that matches; with none, only the open tab. */
 export function scapeTiles(S: TankSetup, tab: ScapeTab, q: string): { groups: ScapeTileGroup[]; shown: number; none: string } {

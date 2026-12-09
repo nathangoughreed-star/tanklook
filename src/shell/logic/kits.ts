@@ -11,6 +11,7 @@ import { TANK_MODELS, saleLive, type TankModel } from '../../data/tanks';
 import { tileOf } from './tankFilter';
 import type { DockOpt } from '../../ui/tankDockLogic';
 import imgs from '../../data/saleImgs.json';
+import { hasStill } from './gallery';
 export { boxList, BOX_ORDER, BOX_NEEDS } from './boxList';
 
 /** SK3 (Nathan 2026-11-17): three deal categories, each hidden when empty. A deal lands in exactly one. */
@@ -62,14 +63,14 @@ export function saleItems(now = Date.now(), models: TankModel[] = TANK_MODELS, g
     if (!saleLive(v, now) || v.discontinued || !productUrl(v.url)) continue;
     const title = `${v.brand}${v.line ? ' ' + v.line : ''}`, key = v.url + '|' + title; if (seen.has(key)) continue; seen.add(key);
     const o = { key: key, m, v, name: title, gal: m.ratedGal } as unknown as DockOpt;
-    let still: string | undefined; try { still = `gallery/tanks/${tileOf(o).key}.webp`; } catch { /* no picture */ }
+    let still: string | undefined; try { const k = tileOf(o).key; if (hasStill('tanks', k)) still = `gallery/tanks/${k}.webp`; } catch { /* no picture */ }
     const img = itemPhoto(v.url);
     out.push({ id: 'tank-' + out.length, kind: m.terrarium ? 'Terrarium' : v.price_kind === 'kit' ? 'Tank kit' : 'Tank', title, store: v.retailer ?? 'a retailer', gal: m.ratedGal, usd: v.price_usd!, regularUsd: v.regular_usd!,
       saveUsd: v.regular_usd! - v.price_usd!, off: Math.round((1 - v.price_usd! / v.regular_usd!) * 100), ...(v.sale_ends ? { ends: v.sale_ends } : {}), asOf: v.checked!, url: v.url, ...(img ? { img } : {}), ...(still ? { still } : {}) });
   }
   for (const g of gear) {
     if (now - Date.parse(g.asOf.slice(0, 10) + 'T00:00:00') > GEAR_DEAL_DAYS * 864e5 || g.price.usd >= g.price.regularUsd) continue;
-    const img = itemPhoto(g.url), still = g.slot === 'co2' ? 'gallery/gear/generic-co2.webp' : g.slot === 'skimmer' ? 'gallery/gear/generic-skimmer.webp' : undefined;
+    const img = itemPhoto(g.url), stem = g.slot === 'co2' ? 'generic-co2' : g.slot === 'skimmer' ? 'generic-skimmer' : '', still = stem && hasStill('gear', stem) ? `gallery/gear/${stem}.webp` : undefined;
     out.push({ id: g.id, kind: KIND_WORD[g.slot] ?? g.slot, title: g.title, store: g.store, ...(g.galMax ? { gal: g.galMax } : {}), usd: g.price.usd, regularUsd: g.price.regularUsd, saveUsd: g.price.regularUsd - g.price.usd,
       off: gearPctOff(g), asOf: g.asOf, url: g.url, ...(img ? { img } : {}), ...(still ? { still } : {}) });
   }

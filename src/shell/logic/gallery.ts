@@ -5,3 +5,11 @@ import galleryLooks from '../../data/galleryLooks.json';
 
 const BAKED = new Set<string>(galleryLooks as string[]);
 export const isBaked = (look: string): boolean => BAKED.has(look);
+
+// QA9 (R343): the same for the other picker folders. src/data/galleryFiles.json (scripts/gallery-manifest.mjs, rewritten from disk by `npm run build`) lists the baked stills per folder;
+// a picker asks for <folder>/<stem>.webp only when it is listed and draws its fallback straight away otherwise (no 404 per tile).
+import galleryFiles from '../../data/galleryFiles.json';
+
+export const galleryFolders = ['plants', 'gear', 'tanks', 'stands', 'scape', 'tank-ui'] as const;
+const FILES: Record<string, Set<string>> = Object.fromEntries(Object.entries(galleryFiles as Record<string, string[]>).map(([k, v]) => [k, new Set(v)]));
+export const hasStill = (folder: string, stem: string): boolean => FILES[folder]?.has(stem) ?? false;

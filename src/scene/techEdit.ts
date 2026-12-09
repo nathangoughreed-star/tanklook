@@ -7,7 +7,7 @@ import { FILTER_PRODUCTS, HEATER_PRODUCTS, SUMP_PRODUCTS, genericHeaterW, inline
 import { fromUnits } from '../units';
 import { applyLightProduct } from './lightproduct';
 import {
-  AIR_VALVE_DEFAULT, applyPreset, canisterOf, feedFor, filterUnits, heatLoss, keepSet, optionDef, ownKeep, setFeed, sumpDefault, sumpFromModel, sumpOf, techOf, withChoice, withUnits, withoutUnit,
+  AIR_VALVE_DEFAULT, applyPreset, canisterOf, feedFor, filterState, filterUnits, heatLoss, keepSet, optionDef, ownKeep, setFeed, sumpDefault, sumpFromModel, sumpOf, techOf, withChoice, withUnits, withoutUnit,
   type FilterUnit, type HeaterUnit, type TechSetup,
 } from './tech';
 import type { TankSetup } from './types';
@@ -24,7 +24,12 @@ export const syncFeed = (s: TankSetup): void => { s.tech = keepSet(s, setFeed(te
 
 // ---- presets and rows
 export const pickPreset = (S: TankSetup, id: string): TechSetup => applyPreset(S, id);
-export const pickRowOption = (S: TankSetup, row: string, opt: string): TechSetup => withChoice(S, row, opt);
+// QA9 (R343): on a tank with no filter of the owner's yet (filterState 'unset'), picking a filter row is an explicit choice even when it equals the inferred default, which keepSet would drop;
+// it is saved as a unit so the tank reads "chosen". A tank whose filter is already chosen is written exactly as before.
+export const pickRowOption = (S: TankSetup, row: string, opt: string): TechSetup => {
+  const t = withChoice(S, row, opt);
+  return row === 'filter' && opt !== 'none' && filterState(S) === 'unset' ? { ...t, filters: [{ kind: opt }] } : t;
+};
 
 // ---- heaters
 /** The heaters as saved units, each at the size it has now (a heater sized to the need keeps that size once another is added). */
