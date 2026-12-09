@@ -1,0 +1,86 @@
+[
+ {
+  "id": "lotus31-off",
+  "dist": "dist-px5",
+  "q": "?x=1",
+  "scene": "research/perf/px2/gate-scenes/lotus-31.json",
+  "mode": "swim"
+ },
+ {
+  "id": "lotus31-trim",
+  "dist": "dist-px5",
+  "q": "?pl1=all&pl1g=0",
+  "scene": "research/perf/px2/gate-scenes/lotus-31.json",
+  "mode": "swim"
+ },
+ {
+  "id": "lotus31-tier",
+  "dist": "dist-px5",
+  "q": "?pl1=all",
+  "scene": "research/perf/px2/gate-scenes/lotus-31.json",
+  "mode": "swim"
+ },
+ {
+  "id": "lotus31-aa",
+  "dist": "dist-px5",
+  "q": "?x=2",
+  "scene": "research/perf/px2/gate-scenes/lotus-31.json",
+  "mode": "swim"
+ },
+ {
+  "id": "planted54-off",
+  "dist": "dist-px5",
+  "q": "?x=1",
+  "scene": "research/perf/px2/planted-pl1-scene.json",
+  "mode": "swim"
+ },
+ {
+  "id": "planted54-trim",
+  "dist": "dist-px5",
+  "q": "?pl1=all&pl1g=0",
+  "scene": "research/perf/px2/planted-pl1-scene.json",
+  "mode": "swim"
+ },
+ {
+  "id": "planted54-tier",
+  "dist": "dist-px5",
+  "q": "?pl1=all",
+  "scene": "research/perf/px2/planted-pl1-scene.json",
+  "mode": "swim"
+ },
+ {
+  "id": "planted54-aa",
+  "dist": "dist-px5",
+  "q": "?x=2",
+  "scene": "research/perf/px2/planted-pl1-scene.json",
+  "mode": "swim"
+ },
+ {
+  "id": "mixed8-off",
+  "dist": "dist-px5",
+  "q": "?x=1",
+  "scene": "research/perf/px2/gate-scenes/hornwort-8.json",
+  "mode": "swim"
+ },
+ {
+  "id": "mixed8-trim",
+  "dist": "dist-px5",
+  "q": "?pl1=all&pl1g=0",
+  "scene": "research/perf/px2/gate-scenes/hornwort-8.json",
+  "mode": "swim"
+ },
+ {
+  "id": "mixed8-tier",
+  "dist": "dist-px5",
+  "q": "?pl1=all",
+  "scene": "research/perf/px2/gate-scenes/hornwort-8.json",
+  "mode": "swim"
+ },
+ {
+  "id": "mixed8-aa",
+  "dist": "dist-px5",
+  "q": "?x=2",
+  "scene": "research/perf/px2/gate-scenes/hornwort-8.json",
+  "mode": "swim"
+ }
+]

@@ -1,5 +1,7 @@
 # PX4: plant cost repeat, PL2 trim and PL3 tiers (R331, R342)
 
+> **Corrections (2026-12-09): read `PX5-PX4-addendum-2026-12-09.md` first.** It qualifies the "within A/A" and "tier not slower than trim" claims, the all-minus-noplants reading and the geometry-test wording.
+
 Lane PX4, 2026-12-08. Answers the two open asks of ChatGPT's PL2 review (comment 7489669637) and PL3 review (comment 7528518732): repaired GPU collection, same-session A/A, paired GPU p50/p95, normal-loop pacing, dense lotus and a small mixed tank, visual match, PL3's two low items. Everything stays behind `?pl1` (default OFF).
 
 ## What was asked vs done

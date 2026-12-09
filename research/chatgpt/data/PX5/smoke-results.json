@@ -1,0 +1,200 @@
+{
+ "url": "https://tanklook.com/",
+ "date": "2026-12-09T16:08:13.058Z",
+ "plants": [
+  "Hornwort",
+  "Ludwigia",
+  "Anacharis",
+  "Water lettuce",
+  "Lotus",
+  "Cryptocoryne"
+ ],
+ "results": [
+  {
+   "id": "A1",
+   "q": "?pl1=all",
+   "build": {
+    "domTitle": "Build 5292, 2026-12-09 (b0985d04)",
+    "version": {
+     "n": "5292",
+     "sha": "b0985d04",
+     "date": "2026-12-09"
+    },
+    "url": "https://tanklook.com/?pl1=all"
+   },
+   "hasHandle": "undefined",
+   "added": [
+    "Hornwort",
+    "Ludwigia",
+    "Anacharis",
+    "Water lettuce",
+    "Lotus",
+    "Cryptocoryne"
+   ],
+   "bufBytes": 73606728,
+   "bufCalls": 450,
+   "frames": 102,
+   "vertsMedian": 591638,
+   "vertsMin": 591638,
+   "vertsMax": 591638,
+   "plantText": "",
+   "pngSha": "1b2001e4065c",
+   "console": []
+  },
+  {
+   "id": "B",
+   "q": "?pl1=all&pl1g=0",
+   "build": {
+    "domTitle": "Build 5292, 2026-12-09 (b0985d04)",
+    "version": {
+     "n": "5292",
+     "sha": "b0985d04",
+     "date": "2026-12-09"
+    },
+    "url": "https://tanklook.com/?pl1=all&pl1g=0"
+   },
+   "hasHandle": "undefined",
+   "added": [
+    "Hornwort",
+    "Ludwigia",
+    "Anacharis",
+    "Water lettuce",
+    "Lotus",
+    "Cryptocoryne"
+   ],
+   "bufBytes": 73606728,
+   "bufCalls": 450,
+   "frames": 102,
+   "vertsMedian": 591638,
+   "vertsMin": 591638,
+   "vertsMax": 591638,
+   "plantText": "",
+   "pngSha": "f168ce1b5bef",
+   "console": []
+  },
+  {
+   "id": "C",
+   "q": "?pl1=all&pl1g=count",
+   "build": {
+    "domTitle": "Build 5292, 2026-12-09 (b0985d04)",
+    "version": {
+     "n": "5292",
+     "sha": "b0985d04",
+     "date": "2026-12-09"
+    },
+    "url": "https://tanklook.com/?pl1=all&pl1g=count"
+   },
+   "hasHandle": "undefined",
+   "added": [
+    "Hornwort",
+    "Ludwigia",
+    "Anacharis",
+    "Water lettuce",
+    "Lotus",
+    "Cryptocoryne"
+   ],
+   "bufBytes": 73606728,
+   "bufCalls": 450,
+   "frames": 113,
+   "vertsMedian": 591638,
+   "vertsMin": 591638,
+   "vertsMax": 591638,
+   "plantText": "",
+   "pngSha": "86369545af90",
+   "console": []
+  },
+  {
+   "id": "A2",
+   "q": "?pl1=all",
+   "build": {
+    "domTitle": "Build 5292, 2026-12-09 (b0985d04)",
+    "version": {
+     "n": "5292",
+     "sha": "b0985d04",
+     "date": "2026-12-09"
+    },
+    "url": "https://tanklook.com/?pl1=all"
+   },
+   "hasHandle": "undefined",
+   "added": [
+    "Hornwort",
+    "Ludwigia",
+    "Anacharis",
+    "Water lettuce",
+    "Lotus",
+    "Cryptocoryne"
+   ],
+   "bufBytes": 73606728,
+   "bufCalls": 450,
+   "frames": 90,
+   "vertsMedian": 591638,
+   "vertsMin": 591638,
+   "vertsMax": 591638,
+   "plantText": "",
+   "pngSha": "41a6ec6f1132",
+   "console": []
+  },
+  {
+   "id": "OFF",
+   "q": "?x=1",
+   "build": {
+    "domTitle": "Build 5292, 2026-12-09 (b0985d04)",
+    "version": {
+     "n": "5292",
+     "sha": "b0985d04",
+     "date": "2026-12-09"
+    },
+    "url": "https://tanklook.com/?x=1"
+   },
+   "hasHandle": "undefined",
+   "added": [
+    "Hornwort",
+    "Ludwigia",
+    "Anacharis",
+    "Water lettuce",
+    "Lotus",
+    "Cryptocoryne"
+   ],
+   "bufBytes": 82045248,
+   "bufCalls": 450,
+   "frames": 113,
+   "vertsMedian": 631082,
+   "vertsMin": 631082,
+   "vertsMax": 631082,
+   "plantText": "",
+   "pngSha": "3d638f74e9d8",
+   "console": []
+  },
+  {
+   "id": "OFF-g0",
+   "q": "?pl1g=0",
+   "build": {
+    "domTitle": "Build 5292, 2026-12-09 (b0985d04)",
+    "version": {
+     "n": "5292",
+     "sha": "b0985d04",
+     "date": "2026-12-09"
+    },
+    "url": "https://tanklook.com/?pl1g=0"
+   },
+   "hasHandle": "undefined",
+   "added": [
+    "Hornwort",
+    "Ludwigia",
+    "Anacharis",
+    "Water lettuce",
+    "Lotus",
+    "Cryptocoryne"
+   ],
+   "bufBytes": 82045248,
+   "bufCalls": 450,
+   "frames": 113,
+   "vertsMedian": 631082,
+   "vertsMin": 631082,
+   "vertsMax": 631082,
+   "plantText": "",
+   "pngSha": "d6e3f8efc8b9",
+   "console": []
+  }
+ ]
+}
