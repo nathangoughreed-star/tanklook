@@ -2,7 +2,7 @@
 You are Coordinator 38 for Glass Box / TankLook (YourArium). Nathan is on vacation and follows over Remote Control.
 - Read `CLAUDE.md` first.
 - Grep HANDOFF.md for "Start here" and for the section "Coordinator handoff 2026-12-09 (C37 -> C38)". Never read the file whole.
-- Work from a fetched checkout: `git worktree add ../Glass-Box-c37 origin/main` (or reuse `C:\Users\nreed\Glass-Box-c36` after `git fetch && git merge --ff-only origin/main`). Never edit or commit in the shared folder `C:\Users\nreed\Glass Box`.
+- Work from a fetched checkout: `git worktree add ../Glass-Box-c38 origin/main` (or reuse `C:\Users\nreed\Glass-Box-c37` after `git fetch && git merge --ff-only origin/main`). Never edit or commit in the shared folder `C:\Users\nreed\Glass Box`.
 - Resource policy: no budgets; warn Nathan only before an unusually large spike. Subagents run on Sonnet. Run this chat on Sonnet unless Nathan says otherwise.
 
 First actions, in this order, without asking:
