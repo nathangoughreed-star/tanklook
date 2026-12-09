@@ -11,6 +11,7 @@ import { checkProposal, previewProposal, type Proposal, type ApplyResult } from 
 import { lockObject, unlockObject, lockRoster, unlockRoster, locksOf, isLocked } from '../../scene/locks';
 import { SUBSTRATE_KEYS } from '../../scene/locks';
 import { newUid } from '../../scene/uid';
+import { reconcileGearAfterApply } from '../../scene/gearSync';
 import { LIBRARY, layerOf } from '../../scene/items';
 import { getSpecies } from '../../data/species';
 import type { DiscoveryProposal, Objective } from '../../scene/discover';
@@ -138,8 +139,9 @@ export function applyCard(store: Store, p0: DiscoveryProposal, keep: boolean): A
   if (!c.ok) return { ok: false, reason: c.violations.length ? 'locks' : 'scope', outside: c.outside, violations: c.violations };
   const t = appliedTargets(p), i = store.scene.active;
   store.seal();
+  const A = c.after;
+  reconcileGearAfterApply(store.tank, A);   // QA17 (R349): the equipment model follows the gear the card put on the design, in this same undo step
   store.update(s => {
-    const A = c.after;
     if (keep) { for (const u of t.uids) lockObject(A, u); if (t.substrate) lockObject(A, 'substrate'); if (t.tank) lockObject(A, 'tank', ['dimensions']); }
     s.tanks[i] = A;
   });
