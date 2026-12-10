@@ -1,0 +1,398 @@
+{
+ "when": "2026-12-10T02:26:05.669Z",
+ "before": "main 6a7c6aaa2 (BB1 shader for every airstone)",
+ "after": "BB2 branch",
+ "resolution": "1400x900 css @2x",
+ "results": [
+  {
+   "case": "air-valve0",
+   "qs": "",
+   "valve": 0,
+   "rows": {
+    "air": "airstone",
+    "co2": "none"
+   },
+   "clockMs": 7300,
+   "bubbleBoxCss": {
+    "x": 360.891443177209,
+    "y": 224.56772010478426,
+    "w": 57.48688128623792,
+    "h": 146.48736951359393,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 2919,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 26,
+    "diffBoundsCss": [
+     331,
+     375,
+     580,
+     408
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 2762,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 22,
+    "diffBoundsCss": [
+     331,
+     375,
+     580,
+     408
+    ]
+   }
+  },
+  {
+   "case": "air-valve0",
+   "qs": "",
+   "valve": 0,
+   "rows": {
+    "air": "airstone",
+    "co2": "none"
+   },
+   "clockMs": 11900,
+   "bubbleBoxCss": {
+    "x": 360.891443177209,
+    "y": 224.56772010478426,
+    "w": 57.48688128623792,
+    "h": 146.48736951359393,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 2960,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 33,
+    "diffBoundsCss": [
+     331,
+     375,
+     580,
+     408
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 2817,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 28,
+    "diffBoundsCss": [
+     331,
+     375,
+     580,
+     408
+    ]
+   }
+  },
+  {
+   "case": "air-valve50",
+   "qs": "",
+   "valve": 0.5,
+   "rows": {
+    "air": "airstone",
+    "co2": "none"
+   },
+   "clockMs": 7300,
+   "bubbleBoxCss": {
+    "x": 360.891443177209,
+    "y": 224.56772010478426,
+    "w": 57.48688128623792,
+    "h": 146.48736951359393,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 2400,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 16,
+    "diffBoundsCss": [
+     331,
+     375,
+     579,
+     408
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 3011,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 33,
+    "diffBoundsCss": [
+     331,
+     375,
+     580,
+     408
+    ]
+   }
+  },
+  {
+   "case": "air-valve50",
+   "qs": "",
+   "valve": 0.5,
+   "rows": {
+    "air": "airstone",
+    "co2": "none"
+   },
+   "clockMs": 11900,
+   "bubbleBoxCss": {
+    "x": 360.891443177209,
+    "y": 224.56772010478426,
+    "w": 57.48688128623792,
+    "h": 146.48736951359393,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 2355,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 21,
+    "diffBoundsCss": [
+     331,
+     376,
+     579,
+     408
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 3062,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 34,
+    "diffBoundsCss": [
+     331,
+     375,
+     580,
+     408
+    ]
+   }
+  },
+  {
+   "case": "air-valve100",
+   "qs": "",
+   "valve": 1,
+   "rows": {
+    "air": "airstone",
+    "co2": "none"
+   },
+   "clockMs": 7300,
+   "bubbleBoxCss": {
+    "x": 360.891443177209,
+    "y": 224.56772010478426,
+    "w": 57.48688128623792,
+    "h": 146.48736951359393,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 1253,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 11,
+    "diffBoundsCss": [
+     331,
+     375,
+     579,
+     408
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 1667,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 15,
+    "diffBoundsCss": [
+     331,
+     375,
+     579,
+     408
+    ]
+   }
+  },
+  {
+   "case": "air-valve100",
+   "qs": "",
+   "valve": 1,
+   "rows": {
+    "air": "airstone",
+    "co2": "none"
+   },
+   "clockMs": 11900,
+   "bubbleBoxCss": {
+    "x": 360.891443177209,
+    "y": 224.56772010478426,
+    "w": 57.48688128623792,
+    "h": 146.48736951359393,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 1697,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 9,
+    "diffBoundsCss": [
+     331,
+     375,
+     579,
+     408
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 1853,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 11,
+    "diffBoundsCss": [
+     331,
+     375,
+     579,
+     408
+    ]
+   }
+  },
+  {
+   "case": "mixed-off",
+   "qs": "",
+   "valve": 0.5,
+   "rows": {
+    "air": "airstone",
+    "co2": "pressurized"
+   },
+   "clockMs": 7300,
+   "bubbleBoxCss": {
+    "x": 360.891443177209,
+    "y": 224.56772010478426,
+    "w": 57.48688128623792,
+    "h": 146.48736951359393,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 616,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 7,
+    "diffBoundsCss": [
+     333,
+     376,
+     577,
+     406
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 2420,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 16,
+    "diffBoundsCss": [
+     331,
+     375,
+     580,
+     408
+    ]
+   }
+  },
+  {
+   "case": "mixed-off",
+   "qs": "",
+   "valve": 0.5,
+   "rows": {
+    "air": "airstone",
+    "co2": "pressurized"
+   },
+   "clockMs": 11900,
+   "bubbleBoxCss": {
+    "x": 360.891443177209,
+    "y": 224.56772010478426,
+    "w": 57.48688128623792,
+    "h": 146.48736951359393,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 624,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 8,
+    "diffBoundsCss": [
+     333,
+     376,
+     578,
+     406
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 2453,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 18,
+    "diffBoundsCss": [
+     331,
+     375,
+     579,
+     408
+    ]
+   }
+  },
+  {
+   "case": "mixed-on",
+   "qs": "?co2mist",
+   "valve": 0.5,
+   "rows": {
+    "air": "airstone",
+    "co2": "pressurized"
+   },
+   "clockMs": 7300,
+   "bubbleBoxCss": {
+    "x": 304.4168999853329,
+    "y": 222.8749442951604,
+    "w": 123.87146301910991,
+    "h": 152.04228639868307,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 1871,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 11,
+    "diffBoundsCss": [
+     331,
+     376,
+     579,
+     408
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 2040,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 21,
+    "diffBoundsCss": [
+     331,
+     375,
+     578,
+     408
+    ]
+   }
+  },
+  {
+   "case": "mixed-on",
+   "qs": "?co2mist",
+   "valve": 0.5,
+   "rows": {
+    "air": "airstone",
+    "co2": "pressurized"
+   },
+   "clockMs": 11900,
+   "bubbleBoxCss": {
+    "x": 304.4168999853329,
+    "y": 222.8749442951604,
+    "w": 123.87146301910991,
+    "h": 152.04228639868307,
+    "n": 1
+   },
+   "oldVsNew": {
+    "diffPixels": 1874,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 20,
+    "diffBoundsCss": [
+     331,
+     375,
+     579,
+     408
+    ]
+   },
+   "newVsNewControl": {
+    "diffPixels": 2132,
+    "diffPixelsInBubbleBox": 0,
+    "maxChannelDiff": 18,
+    "diffBoundsCss": [
+     331,
+     375,
+     580,
+     408
+    ]
+   }
+  }
+ ]
+}

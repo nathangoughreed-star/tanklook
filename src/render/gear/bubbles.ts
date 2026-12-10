@@ -34,7 +34,64 @@ const RISE = 230;
 /** s: forming at the stone; sitting at the surface; the ring spreading after the pop */
 const FORM = 0.12, SIT = 0.1, RING = 0.35;
 
-const VERT = /* glsl */`
+// Air-only tanks (the default, and every tank with ?co2mist off) use the original shader and the original buffers, byte for byte (BB2 parity test).
+const VERT_AIR = /* glsl */`
+uniform float uBubT; uniform float uLive; uniform float uValve;
+attribute vec3 aOrg; attribute vec4 aA; attribute vec4 aB;
+varying float vKind; varying float vA; varying vec3 vN; varying vec3 vV;
+float h11(float n) { return fract(sin(n * 127.1 + 311.7) * 43758.5453); }
+void main() {
+  float phase = aA.x, seed = aA.y, H = aA.z, kind = aA.w, L = aB.x, rmax = aB.y, spread = aB.z, k = aB.w;
+  float flow = (uLive >= 0.0 ? uLive : uValve) * k;
+  float cyc = uBubT / L + phase, n = floor(cyc), s = fract(cyc) * L;
+  // this bubble, this time round: does the valve let it out (a soft edge so the slider fades bubbles in and out), how big
+  float hr = h11(n * 1.7 + seed * 91.0), on = clamp((flow - hr * 1.05) / 0.08, 0.0, 1.0);
+  float r = rmax * (0.45 + 0.55 * h11(n * 3.1 + seed * 53.0)) * (0.7 + 0.35 * min(flow, 1.3));
+  float tRise = max(0.0, s - ${FORM}), hTop = H - 0.4 * r;
+  float y = min(${RISE.toFixed(1)} * tRise, hTop), hh = y / H;
+  float tTop = ${FORM} + hTop / ${RISE.toFixed(1)}, tPop = tTop + ${SIT};
+  // wander: a drift off the column that grows with height (wider with more air), plus a quick zig-zag
+  vec2 dir = vec2(h11(n * 5.3 + seed * 17.0) - 0.5, h11(n * 7.7 + seed * 29.0) - 0.5) * 2.0;
+  vec2 off = dir * spread * (0.35 + 0.65 * clamp(flow, 0.0, 1.3)) * pow(hh, 0.7)
+           + vec2(sin(uBubT * 9.0 + seed * 40.0), cos(uBubT * 7.0 + seed * 23.0)) * r * 0.7 * min(1.0, hh * 4.0);
+  vec3 c = aOrg + vec3(off.x, y, off.y);
+  vec3 w;
+  if (kind < 0.5) {
+    // grows as it forms at the stone and a little as it rises; flattens a touch; gone at the pop
+    float g = clamp(s / ${FORM}, 0.0, 1.0) * (1.0 + 0.25 * hh) * on * step(s, tPop);
+    vec3 q = position * vec3(1.0, 0.85, 1.0) * r * g;
+    w = c + q; vN = normalize(position * vec3(1.0, 1.18, 1.0)); vA = 1.0;
+  } else {
+    // the ring where it broke: spreads to ~5 radii and fades
+    float u = (s - tPop) / ${RING};
+    float shown = step(0.0, u) * step(u, 1.0) * on;
+    float R = r * (1.0 + 4.0 * u) * shown;
+    w = vec3(c.x, aOrg.y + H - 0.8, c.z) + vec3(position.x, 0.0, position.z) * R;
+    vN = vec3(0.0, 1.0, 0.0); vA = (1.0 - u) * shown;
+  }
+  vKind = kind;
+  vec4 wp = modelMatrix * vec4(w, 1.0);
+  vV = cameraPosition - wp.xyz; vN = normalize(mat3(modelMatrix) * vN);
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}`;
+const FRAG_AIR = /* glsl */`
+varying float vKind; varying float vA; varying vec3 vN; varying vec3 vV;
+void main() {
+  if (vA <= 0.001) discard;
+  vec3 col; float a;
+  if (vKind < 0.5) {
+    // a bubble: clear in the middle, a bright rim (total reflection at its edge), a small highlight up top
+    float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.6);
+    float hi = smoothstep(0.82, 0.97, dot(normalize(vN), normalize(vec3(0.2, 1.0, 0.45))));
+    col = mix(vec3(0.78, 0.9, 0.96), vec3(1.0), f * 0.6 + hi);
+    a = clamp(0.06 + 0.75 * f + 0.6 * hi, 0.0, 0.95);
+  } else { col = vec3(0.92, 0.97, 1.0); a = 0.45 * vA; }
+  gl_FragColor = vec4(col, a);
+  #include <colorspace_fragment>
+}`;
+
+// A tank with a CO2 mist stream (?co2mist) uses the extended shader and an extra per-vertex attribute.
+const VERT_MIST = /* glsl */`
 uniform float uBubT; uniform float uLive; uniform float uValve;
 attribute vec3 aOrg; attribute vec4 aA; attribute vec4 aB; attribute vec3 aC; // aC: rise speed mm/s, drift x, z (mm)
 varying float vKind; varying float vMist; varying float vA; varying vec3 vN; varying vec3 vV;
@@ -76,7 +133,7 @@ void main() {
   vV = cameraPosition - wp.xyz; vN = normalize(mat3(modelMatrix) * vN);
   gl_Position = projectionMatrix * viewMatrix * wp;
 }`;
-const FRAG = /* glsl */`
+const FRAG_MIST = /* glsl */`
 varying float vKind; varying float vMist; varying float vA; varying vec3 vN; varying vec3 vV;
 void main() {
   if (vA <= 0.001) discard;
@@ -92,13 +149,14 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-const pool = new Map<number, THREE.ShaderMaterial>();
+const pool = new Map<string, THREE.ShaderMaterial>();
 /** One material per valve setting (the uniforms other than the valve are shared), so programs are shared too. */
-function material(valve: number) {
-  let m = pool.get(valve);
+function material(valve: number, mist: boolean) {
+  const key = (mist ? 'm' : 'a') + valve;
+  let m = pool.get(key);
   if (!m) {
-    m = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ...BUB, uValve: { value: valve } }, vertexShader: VERT, fragmentShader: FRAG }));
-    pool.set(valve, m);
+    m = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ...BUB, uValve: { value: valve } }, vertexShader: mist ? VERT_MIST : VERT_AIR, fragmentShader: mist ? FRAG_MIST : FRAG_AIR }));
+    pool.set(key, m);
   }
   return m;
 }
@@ -114,6 +172,7 @@ const ring = (() => { const pos: number[] = [], idx: number[] = []; for (let i =
 export function bubbleMesh(streams: BubbleStream[], valve: number): THREE.Mesh | null {
   if (!streams.length) return null;
   const pos: number[] = [], idx: number[] = [], org: number[] = [], aa: number[] = [], bb: number[] = [], cc: number[] = [];
+  const hasMist = streams.some(st => st.mist);
   const box = new THREE.Box3();
   let si = 0;
   for (const st of streams) {
@@ -128,7 +187,7 @@ export function bubbleMesh(streams: BubbleStream[], valve: number): THREE.Mesh |
       for (const [g, kind] of (mist ? [[grain, 2]] : [[ball, 0], [ring, 1]]) as readonly (readonly [typeof ball, number])[]) {
         const v0 = pos.length / 3;
         pos.push(...g.pos); for (const j of g.idx) idx.push(v0 + j);
-        for (let j = 0; j < g.pos.length / 3; j++) { org.push(st.p.x, st.p.y, st.p.z); aa.push(phase, seed, H, kind); bb.push(...B); cc.push(rise, st.mist?.drift[0] ?? 0, st.mist?.drift[1] ?? 0); }
+        for (let j = 0; j < g.pos.length / 3; j++) { org.push(st.p.x, st.p.y, st.p.z); aa.push(phase, seed, H, kind); bb.push(...B); if (hasMist) cc.push(rise, st.mist?.drift[0] ?? 0, st.mist?.drift[1] ?? 0); }
       }
     }
     const pad = st.spread * 1.4 + st.rmax * 6 + Math.abs(st.mist?.drift[0] ?? 0) + Math.abs(st.mist?.drift[1] ?? 0);
@@ -141,10 +200,10 @@ export function bubbleMesh(streams: BubbleStream[], valve: number): THREE.Mesh |
   g.setAttribute('aOrg', new THREE.Float32BufferAttribute(org, 3));
   g.setAttribute('aA', new THREE.Float32BufferAttribute(aa, 4));
   g.setAttribute('aB', new THREE.Float32BufferAttribute(bb, 4));
-  g.setAttribute('aC', new THREE.Float32BufferAttribute(cc, 3));
+  if (hasMist) g.setAttribute('aC', new THREE.Float32BufferAttribute(cc, 3)); // only a tank with mist carries the extra attribute
   g.setIndex(idx);
   g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
-  const m = new THREE.Mesh(g, material(Math.round(valve * 100) / 100));
+  const m = new THREE.Mesh(g, material(Math.round(valve * 100) / 100, hasMist));
   m.renderOrder = 3.5; // with the clear gear: after the water volume, before the surface and the panes
   m.userData.nolight = true; m.userData.bubbles = true; m.userData.gear = true;
   m.raycast = () => {}; // never picked or hit
