@@ -1,11 +1,13 @@
 // CO2 regulator, cylinder and drop checker. (render/gear3d.ts split per type, lane GM1, 2026-10-29: moved as is, no behaviour change).
 import * as THREE from 'three';
 import { backdropDepth, clamp } from '../../scene/physics';
+import { co2MistOn } from '../../scene/co2mistFlag';
 import { cabinetGear } from '../../scene/cabinetGear';
 import { GearPick, V, along, hash, C, DROP_COLOURS, Frame, GearWall, Spot, lerp, sucker, line, overRim, behind, lineCutout, cutoutY } from './common';
 
 /** `f` is the wall the diffuser hangs on; `fr` gives the frame of any wall (the drop checker picks its own glass, far from the diffuser; the line and cylinder run from the back frame). */
 export function co2(f: Frame, sp: Spot, level: GearPick['co2'], fr: (w: GearWall) => Frame, inline = false) {
+  const mist = co2MistOn();
   const { kit, t } = f, bk = fr('back'), b = 26, g0 = f.ground(sp.u, b);
   // diffuser low under the filter's outlet: a glass cup round a white ceramic disc, on a glass stem with a suction cup
   const y = lerp(g0 + 40, f.wy - 60, sp.y ?? 0.15), u = f.slot(sp.u, 40, y - 40, y + 40, 0, 50, sp.fixed);
@@ -16,13 +18,16 @@ export function co2(f: Frame, sp: Spot, level: GearPick['co2'], fr: (w: GearWall
   kit.tube('clear', [c.clone().add(V(0, -8, 0)), c.clone().add(V(0, -18, 0)), f.P(u, y - 18, 8), f.P(u, y + 30, 6)], 3, C.glass, 0.12, 8);
   sucker(f, u, y + 10, 4);
   // the fine mist rising from the disc toward the outlet's flow
-  for (let i = 0; i < 60; i++) {
+  if (mist) { // ?co2mist (BB1): one animated stream, grains about 0.02-0.07 in, rising about 3 in/s, carried along the glass by the flow, gone by about 12 in up
+    const top = Math.min(f.wy - 20, c.y + 312);
+    kit.streams.push({ p: c.clone().add(V(0, 12, 0)), top, rate: 130, rmax: 0.9, spread: 28, k: 1, mist: { rise: 75, drift: [f.along.x * 45 + f.inward.x * 15, f.along.z * 45 + f.inward.z * 15] } });
+  } else for (let i = 0; i < 60; i++) {
     const h = hash(i, 9, 1) ** 1.6 * (f.wy - y - 20), dr = 4 + h * 0.18;
     kit.ball('clear', c.clone().add(V((hash(i, 2, 3) - 0.5) * dr * 2, 12 + h, (hash(i, 4, 5) - 0.5) * dr)), 0.7 + 0.5 * hash(i, 6, 7), C.water, 0.1, 0);
   }
   }
   const skipBox = (bk: 'clear' | 'wet', n: number) => kit.parts[bk].slice(-n).forEach(g => kit.lines.add(g)); // parts that are not the diffuser: the selection box leaves them out (lane GD1)
-  if (!inline) skipBox('clear', 60); // the mist
+  if (!inline && !mist) skipBox('clear', 60); // the mist
   // the line up out of the tank, the bubble counter outside the rim, down to the cylinder
   const route = inline ? [f.P(u, f.H - 10, -t - 18), f.P(u, f.H - 60, -t - 18)] : overRim(f, u, f.P(u, y + 30, 6), 6, f.H - 60, -t - 18); // an in-line unit's CO2 line starts outside the glass, at the hose
   line(f, route, 0xc9d6d8);
