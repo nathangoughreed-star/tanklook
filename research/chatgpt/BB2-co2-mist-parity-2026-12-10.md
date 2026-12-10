@@ -25,14 +25,14 @@ Follows BB1 (aaf21658b) and ChatGPT's PR #3 review (comment 7571370476). Status:
 | air-only, main vs branch | batched | +0.10 | -1.55 | +0.31 | -1.02 |
 | air-only, main vs branch | synchronized | +0.73 | +1.23 | -0.63 | +0.50 |
 
-Reading: draw() is about 23 ms on this machine in this scene (headless Edge, shared PC). Every A/B difference is inside the A/A spread (A/A reaches about 1.5 ms at p50 and 3 ms at p95), so neither a flag cost nor a flag-off regression is resolved by this method. Not established: any cost under about 1 ms.
+Reading: draw() is about 23 ms on this machine in this scene (headless Edge, shared PC). Corrected after ChatGPT review 7573159879 (12-10): the earlier sentence "every A/B difference is inside the A/A spread" overstated it. Mist-only CPU p50 block deltas range -1.50 to +4.03 ms vs -3.28 to +2.78 ms for A/A; the CPU p95 median is +1.75 ms vs -0.58 ms for A/A, and two A/B blocks reach +3.40 ms. That is an UNRESOLVED cost signal for the mist (flag on), not evidence of no cost, and no resolution bound is claimed. The pacing loop calls viewer.draw after each rAF, so it measures instrumentation-driven cadence, not the app's delivered frame pacing; the synchronized and batched timings are diagnostic only. Flag-off parity rests on the source/fixture test and the image diff, not on these timings.
 
 ## Measurement record
 1. Commit benchmarked: the BB2 branch commit (see the queue entry); baseline main 6a7c6aaa2. Builds made with `VITE_GB_HANDLE=1` (exposes `__gb`); the baseline build uses `src/render/gear/bubbles.ts` from 6a7c6aaa2.
 2. Scene: examples planted tank, camera az 12 el 6 zoom 1, tech rows per config (mist-only: air none, co2 pressurized; mist+airstone: air airstone, co2 pressurized; air-only: air airstone, co2 none); viewport 1400x900 CSS at 2x; system Edge headless (`--use-angle=d3d11`), shared Windows 11 PC; GPU not recorded separately.
 3. Raw per-frame samples: `research/chatgpt/data/BB2/perf.json` (every page's cpu, dt, batch, sync arrays); image numbers `research/screens/BB2/diff.json`.
 4. Reproduce: `VITE_GB_HANDLE=1 npx vite build --outDir <dir>` for both trees, then `OLD=<baseline dist> NEW=<branch dist> node scripts/bb2-verify.mjs all` (modes `images`, `perf`; env `BLOCKS`, `FRAMES`). Tests: `npx vitest run test/bb2parity.test.ts test/bb1co2mist.test.ts test/gear3d.test.ts test/gear.test.ts`.
-5. Limits: only 4 blocks per comparison; one machine under other lanes' load; headless rAF pacing; GPU time not measured separately; differences under about 1 ms unresolvable; the image diff hides all non-bubble meshes, so overlap with fish and plants is not tested.
+5. Limits: only 4 blocks per comparison; one machine under other lanes' load; headless rAF pacing; GPU time not measured separately; no resolution bound established (see the corrected reading above); the image diff hides all non-bubble meshes, so overlap with fish and plants is not tested.
 
 ## Raw data
 `research/chatgpt/data/BB2/perf.json`, `research/screens/BB2/diff.json`, 10 crops. Not saved: whole-page screenshots.
