@@ -1,0 +1,204 @@
+[
+ {
+  "k": "build",
+  "v": {
+   "domTitle": "Build 5340, 2026-12-10 (6a7c6aaa)",
+   "version": {
+    "n": "5340",
+    "sha": "6a7c6aaa",
+    "date": "2026-12-10"
+   },
+   "url": "https://tanklook.com/"
+  }
+ },
+ {
+  "k": "before",
+  "v": {
+   "filter": {
+    "use": "tetra-whisper-iq-20",
+    "ownedList": [],
+    "product": "tetra-whisper-iq-20",
+    "unitOwned": false
+   },
+   "heater": {
+    "use": "aquaneat-100",
+    "ownedList": [],
+    "product": "aquaneat-100",
+    "unitOwned": false
+   },
+   "light": {
+    "unitOwned": false
+   }
+  }
+ },
+ {
+  "k": "header before",
+  "v": "$168  |  $12/mo  |  30 min/wk"
+ },
+ {
+  "k": "gallery cards",
+  "v": 3
+ },
+ {
+  "k": "card 1 rows",
+  "v": [
+   "Adds animals: 8 Neon tetra, Dwarf gourami",
+   "Removes animals: 8 Neon tetra",
+   "Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant",
+   "Changes substrate: Substrate, ground shape or patches",
+   "Light: no light (room light only) -> led light, 10 W (to buy, about $109)",
+   "Filter: Tetra Whisper IQ 20 Power Filter (130 GPH) -> Tetra Whisper PF20 Power Filter (to buy, about $28)",
+   "Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT30 Submersible Heater (to buy, about $18)",
+   "Plant feed: low -> co2 (to buy, about $230)"
+  ]
+ },
+ {
+  "k": "card 2 rows",
+  "v": [
+   "No change"
+  ]
+ },
+ {
+  "k": "card 3 rows",
+  "v": [
+   "Adds animals: 8 Cardinal tetra, 6 Panda corydoras",
+   "Removes animals: 8 Neon tetra",
+   "Adds plants: 5 Anubias, 5 Java fern, 2 Echinodorus 'Ozelot', Cryptocoryne, Red root floaters, 2 Amazon frogbit",
+   "Adds hardscape: 2 Spider wood, 2 Driftwood branch",
+   "Changes substrate: Substrate, ground shape or patches",
+   "Light: no light (room light only) -> led light, 8 W (to buy, about $109)",
+   "Filter: Tetra Whisper IQ 20 Power Filter (130 GPH) -> Tetra Whisper PF20 Power Filter (to buy, about $28)",
+   "Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT10 Submersible Heater 50 W (to buy, about $15)"
+  ]
+ },
+ {
+  "k": "CHECK d_no_light_label",
+  "v": "PASS [\"Light: no light (room light only) -> led light, 10 W (to buy, about $109)\",\"Light: no light (room light only) -> led light, 8 W (to buy, about $109)\"]"
+ },
+ {
+  "k": "applied",
+  "v": {
+   "filter": {
+    "use": "tetra-whisper-pf20",
+    "ownedList": [],
+    "product": "tetra-whisper-pf20",
+    "unitOwned": false
+   },
+   "heater": {
+    "use": "tetra-ht30",
+    "ownedList": [],
+    "product": "tetra-ht30",
+    "unitOwned": false
+   },
+   "light": {
+    "unitOwned": false
+   }
+  }
+ },
+ {
+  "k": "header applied",
+  "v": "$914  |  $19/mo  |  1 h 10 min/wk"
+ },
+ {
+  "k": "parts changed by the proposal",
+  "v": [
+   "filter",
+   "heater"
+  ]
+ },
+ {
+  "k": "CHECK a_apply_gear_matches",
+  "v": "PASS {\"changed\":[\"filter\",\"heater\"],\"f1\":{\"filter\":{\"use\":\"tetra-whisper-pf20\",\"ownedList\":[],\"product\":\"tetra-whisper-pf20\",\"unitOwned\":false},\"heater\":{\"use\":\"tetra-ht30\",\"ownedList\":[],\"product\":\"tetra-ht30\",\"unitOwned\":false},\"light\":{\"unitOwned\":false}}}"
+ },
+ {
+  "k": "undo",
+  "v": {
+   "filter": {
+    "use": "tetra-whisper-iq-20",
+    "ownedList": [],
+    "product": "tetra-whisper-iq-20",
+    "unitOwned": false
+   },
+   "heater": {
+    "use": "aquaneat-100",
+    "ownedList": [],
+    "product": "aquaneat-100",
+    "unitOwned": false
+   },
+   "light": {
+    "unitOwned": false
+   }
+  }
+ },
+ {
+  "k": "header undo",
+  "v": "$168  |  $12/mo  |  30 min/wk"
+ },
+ {
+  "k": "redo",
+  "v": {
+   "filter": {
+    "use": "tetra-whisper-pf20",
+    "ownedList": [],
+    "product": "tetra-whisper-pf20",
+    "unitOwned": false
+   },
+   "heater": {
+    "use": "tetra-ht30",
+    "ownedList": [],
+    "product": "tetra-ht30",
+    "unitOwned": false
+   },
+   "light": {
+    "unitOwned": false
+   }
+  }
+ },
+ {
+  "k": "header redo",
+  "v": "$914  |  $19/mo  |  1 h 10 min/wk"
+ },
+ {
+  "k": "CHECK b_undo_redo",
+  "v": "PASS undo==before true; redo==applied true"
+ },
+ {
+  "k": "override key",
+  "v": "light"
+ },
+ {
+  "k": "before header / line",
+  "v": [
+   914,
+   115,
+   "Light (10 W) / $115"
+  ]
+ },
+ {
+  "k": "after header / line",
+  "v": [
+   840,
+   41,
+   "Light (10 W) (your figure) / $41"
+  ]
+ },
+ {
+  "k": "CHECK c_line_header_delta",
+  "v": "PASS header 914->840 (-74); line 115->41 (-74)"
+ },
+ {
+  "k": "console",
+  "v": [
+   "log-warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently https://tanklook.com/assets/items-CXIbbAk6.js"
+  ]
+ },
+ {
+  "k": "RESULT",
+  "v": {
+   "d_no_light_label": "PASS",
+   "a_apply_gear_matches": "PASS",
+   "b_undo_redo": "PASS",
+   "c_line_header_delta": "PASS"
+  }
+ }
+]
