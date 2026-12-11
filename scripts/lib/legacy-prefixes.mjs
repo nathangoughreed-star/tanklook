@@ -1,0 +1,25 @@
+// Name prefixes of the throwaway browser profiles that scripts left in %TEMP% before QA26 (2026-12-11).
+// Used ONLY by scripts/sweep-legacy-profiles.mjs (explicit, dry-run by default). Nothing sweeps these automatically.
+export const KNOWN_PREFIXES = [
+  'a4-', 'ab11-chrome-', 'ab3-chrome-', 'ab5-chrome-', 'ab5d-chrome-', 'ab6-chrome-', 'abj-chrome-', 'aq1-chrome-',
+  'arrow-', 'at1-chrome-', 'ax1-', 'ax1n-', 'ax1p-', 'bb1-', 'bb2-', 'bd1-chrome-', 'bh4-chrome-', 'bh4lab-',
+  'bh4r-', 'bh4v-', 'bh4vid-', 'bh4w-', 'bh5c-', 'bh5e-', 'bh5f-', 'bh5s-', 'bk-', 'bl1-chrome-', 'br-',
+  'bv1-chrome-', 'bv1t-chrome-', 'cb2-chrome-', 'cm2-chrome-', 'cm3-chrome-', 'coldab-', 'cp1-chrome-',
+  'ct1-chrome-', 'ct1b-chrome-', 'ct1c-chrome-', 'ct1d-chrome-', 'ct1e-chrome-', 'da1-', 'dq10-chrome-',
+  'dq11-chrome-', 'dq12-chrome-', 'dq13-chrome-', 'dq2-chrome-', 'dq3-chrome-', 'dq4-chrome-', 'dqa-', 'ds2-chrome-',
+  'ds3-chrome-', 'ds3b-chrome-', 'dx1-chrome-', 'dx3-chrome-', 'dx4-chrome-', 'dx5-chrome-', 'dx7-chrome-',
+  'e-snail-chrome-', 'ed1-', 'ep1-chrome-', 'eq1-chrome-', 'ev4-chrome-', 'fa1-chrome-', 'fa2-chrome-', 'fdshot-',
+  'fdtrace-', 'fdwaits-', 'fishshot-', 'fl2-chrome-', 'fn1-', 'fs-', 'gb1-chrome-', 'gb2-chrome-', 'gd1-chrome-',
+  'gk-chrome-', 'gm8-chrome-', 'gq1-chrome-', 'gs2-chrome-', 'gs7-chrome-', 'hb1-chrome-', 'hg1-chrome-',
+  'hm1-chrome-', 'hm3-chrome-', 'hn1-chrome-', 'hv-chrome-', 'hv-m-', 'i-jitter-chrome-', 'invlab-', 'kf-chrome-',
+  'li1-chrome-', 'lo1c-', 'lo2v-', 'lw1-chrome-', 'mg1-', 'mg2-', 'mg3-', 'nf1-chrome-', 'nt1-chrome-', 'og2-',
+  'or1-chrome-', 'ox2-', 'ox5-', 'p1-chrome-', 'p10-chrome-', 'p2-chrome-', 'p3-chrome-', 'p4-chrome-', 'p5-chrome-',
+  'p7-chrome-', 'p8-chrome-', 'pb2-chrome-', 'pc1-chrome-', 'pd1-chrome-', 'pe1-chrome-', 'perf-', 'pf-',
+  'pg1-chrome-', 'ph-', 'pl1-', 'pl3-', 'pl4-shots-', 'po1-', 'po1i-', 'pp-', 'pr1-chrome-', 'pt-', 'px1t-', 'pxb-',
+  'pxbp-', 'pxc-', 'pxd-', 'pxg-', 'pxl-', 'pxp-', 'pxr-', 'pxs-', 'pxv-', 'qa23-', 'qp3-', 'r253-chrome-', 'r322s-',
+  'r87-chrome-', 'r91-chrome-', 's1-chrome-', 's10-chrome-', 's10u-chrome-', 's11-chrome-', 's2-chrome-',
+  's3-chrome-', 's4-chrome-', 's5-chrome-', 's6-chrome-', 's7-chrome-', 's8-chrome-', 's9-chrome-', 'sc-chrome-',
+  'sd1-chrome-', 'sheets-', 'sk1-chrome-', 'sm1-chrome-', 'sp1-', 'sp2-', 'st3-chrome-', 'sv1-chrome-',
+  'sx1-chrome-', 'ta1-chrome-', 'uf1-chrome-', 'ui1-chrome-', 'ui4-chrome-', 'vfshots-', 'vl1-chrome-',
+  'vl1g-chrome-', 'vr0-', 'wg1-', 'wt1-', 'ya-ab-', 'ya-gear-', 'ya-ret2-', 'ya-retention-',
+];
