@@ -156,6 +156,7 @@ function pushRec(r: FishRec) {
   SWIM.uHeadWhip.value.set(s[18], s[19]); SWIM.uContactN.value.set(s[20], s[21], s[22]); SWIM.uSwO.value.set(s[23], s[24]);
   const m = r.mo; MOUTH_U.uMoK.value.set(m[0], m[1], m[2], m[3]); MOUTH_U.uMoB.value = m[4]; MOUTH_U.uMoM.value = m[5]; FINART_U.uPecBrk.value = m[6]; FINART_U.uPecTurn.value = m[7]; FINART_U.uPecRev.value = m[8]; LIP_U.uBrb.value = m[9];
   const a = r.moA;
+  if (!r.wroteMo) { MOUTH_U.uMoY.value.w = 0; FU.moA = null; } // no anatomy on this fish: the cut stays off (QA22 block 3)
   if (r.wroteMo && a && FU.moA !== a) {
     MOUTH_U.uMoA.value.fromArray(a, 0); MOUTH_U.uMoJ.value.fromArray(a, 4); MOUTH_U.uMoY.value.fromArray(a, 8);
     const R = MOUTH_U.uMoR.value.elements, H = MOUTH_U.uMoH.value.elements; for (let i = 0; i < 16; i++) { R[i] = a[12 + i]; H[i] = a[28 + i]; }
