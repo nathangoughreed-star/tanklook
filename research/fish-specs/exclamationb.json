@@ -342,5 +342,6 @@
  "sat_auto": true,
  "fin_opacity": {
   "preset": "solid"
- }
+ },
+ "ghost_clean": 1
 }

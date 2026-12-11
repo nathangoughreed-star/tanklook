@@ -718,9 +718,20 @@
       240.0
      ]
     ],
-    "ver": "fde0b871"
+    "ver": "7dd6145a"
    },
-   "fit": "{'thick': 0.76, 'pedT': 0.3, 'rmsPctSL': 0.48, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.76, 'pedT': 0.3, 'rmsPctSL': 0.48, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-12-11",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass",
+     "cutout-colour-bleed",
+     "sheet-fix",
+     "fin-tone"
+    ]
+   }
   }
  },
  "reliability": {
