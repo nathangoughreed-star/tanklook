@@ -29,7 +29,7 @@ import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
 import { FX } from './fx';
 import { roomContact } from './roomLight';
-import { sb2, gapShade, glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
+import { sb2, gapShade, gapMatchColour, glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
 import { snailAspect } from '../art/snails';
 import { fishTL, getSpecies, leafUp, needsWater, speciesOf, type Species } from '../data/species';
 import { finRange } from '../art/fishgen';
@@ -1239,14 +1239,14 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
       }
     }
   }
-  const mk = (arr: number[][], shade: number, cols?: number[], nrm?: number[], wet?: number[], map?: THREE.Texture, maskAt?: number[]) => {
+  const mk = (arr: number[][], shade: THREE.ColorRepresentation, cols?: number[], nrm?: number[], wet?: number[], map?: THREE.Texture, maskAt?: number[]) => {
     if (!arr.length) return;
     const g = new THREE.BufferGeometry(); if (cols?.length) g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
     if (nrm) g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); // applyLighting keeps a normal it finds
     g.setAttribute('position', new THREE.Float32BufferAttribute(arr.filter((_, i) => i % 2 === 0).flat(), 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(arr.filter((_, i) => i % 2 === 1).flat(), 2));
     const m = new THREE.MeshBasicMaterial({ map: map ?? (sub.type === 'custom' ? blendTexture(sub.custom, 'a') : substrateTexture(sub.type)), color: shade, vertexColors: !!cols?.length, side: THREE.DoubleSide });
-    m.userData.sub = true;
+    m.userData.sub = true; if (map && map === gapFlat) m.userData.gapFlat = true; // QA23: patchLook keeps the flat gap
     if (sub.type === 'custom' && sub.custom.grains.length > 1) {
       g.setAttribute('aMk', new THREE.Float32BufferAttribute(maskAt ?? arr.filter((_, i) => i % 2 === 0).flatMap(v => [v[0] / tile, -v[2] / tile]), 2));
       blendGrains(m, sub.custom);
@@ -1256,7 +1256,9 @@ export function addSubstrate(sc: THREE.Scene, S: TankSetup, T: Tank) {
   };
   // coarse grounds in 3D (render/grains.ts): the painted surface darkened to the shadowed gaps between the grains
   const gd = gl && !(sub.type === 'custom' && sub.custom.grains.length > 1); // a blend darkens only its stones' patches (blendGrains)
-  mk(top, gd ? gapShade() : 0xffffff, topCol, topNrm, topWet); mk(side, gd ? gapShade() : 0xffffff, sideCol, sideNrm.length ? sideNrm : undefined, undefined, undefined, sideMk.length ? sideMk : undefined); // the skirt a touch darker so the layer reads through the glass
+  // QA23 (?gapmatch, default off): the ground under the 3D grains is one flat colour matched to the grains' mean (a white 1 px map keeps the shader the same)
+  const gapCol = gd ? gapMatchColour(sub) : null, gapFlat = gapCol ? flatTexture() : undefined;
+  mk(top, gapCol ?? (gd ? gapShade() : 0xffffff), topCol, topNrm, topWet, gapFlat); mk(side, gapCol ?? (gd ? gapShade() : 0xffffff), sideCol, sideNrm.length ? sideNrm : undefined, undefined, gapFlat, sideMk.length ? sideMk : undefined); // the skirt a touch darker so the layer reads through the glass
   mk(leca, 0xb4b4b4, lecaCol, undefined, undefined, lecaTexture()); mk(mesh, 0x3a3d38, meshCol, undefined, undefined, meshTexture());
   // the bottom of the ground, seen through the bottom pane from under a tank with no stand (Nathan 2026-10-20: a plain
   // sand-coloured sheet showed there); a layered ground's bottom is its clay balls
@@ -1392,6 +1394,11 @@ void main() {`).replace('texture2D(map, vMapUv);', 'aqBlend(vMapUv);').replace('
   };
 }
 
+/** QA23: a white 1 px map (the flat gap colour under 3D grains, ?gapmatch): the material colour alone then sets the ground's colour. */
+const flatTexture = (() => {
+  let t: THREE.DataTexture | undefined;
+  return () => { if (!t) { t = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; } return t; };
+})();
 /** Soft dark ellipse for contact shadows (radial falloff to zero at the edge). */
 const shadowTex = (() => {
   let t: THREE.Texture | undefined;
@@ -1503,7 +1510,7 @@ export function patchLook(sc: THREE.Scene, S: TankSetup) {
     if (o.userData.waterVol) { o.userData.waterVol = S.water.opacity > 0 ? 'on' : 'off'; o.visible = o.userData.waterVol === 'on'; }
     if (m.userData.waterSurf) { m.color.copy(s.color); m.opacity = s.opacity; }
     else if (m.userData.wallPaint) m.color.set(S.wall.color);
-    else if (m.userData.sub && S.substrate.type === 'custom') {
+    else if (m.userData.sub && !m.userData.gapFlat && S.substrate.type === 'custom') {
       m.map = blendTexture(b, 'a');
       const u = m.userData.blend as BlendUniforms | undefined;
       if (u) blendUniforms(b, u); // the same uniform objects the program holds
