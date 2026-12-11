@@ -1,0 +1,55 @@
+{
+ "id": "05A",
+ "batch": "QA-005-006-retest",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "6d39da5a0c9ed021673eef80370c0556809cb4ee",
+ "results": [
+  {
+   "step": "Save toast",
+   "verdict": "INFO",
+   "note": "Saved “QA-RT05A” in this browser (1 saved). Save as… keeps a file you can back up or share."
+  },
+  {
+   "step": "Open dialog (saved list)",
+   "verdict": "INFO",
+   "note": "Open | Saved tanks (1) | Example tanks | File or link | QA-RT05A | Dec 11, 2026, 8:24 AM · open now | Delete"
+  },
+  {
+   "step": "after clicking the saved entry (current design equals saved)",
+   "verdict": "INFO",
+   "note": "(no dialog, opened directly)"
+  },
+  {
+   "step": "QA-005: opening the saved copy over the identical unchanged design raises no \"Replace your project?\" prompt",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "step": "QA-005: after Save + reload, File > New shows no unsaved-changes prompt",
+   "verdict": "PASS",
+   "note": "Start a tank | Blank tank | Pick fresh or salt water, then build it your way | Example tanks | Finished tanks to look at"
+  },
+  {
+   "step": "QA-005: Blank tank > Freshwater after Save + reload raises no unsaved-work prompt (the 01A observation)",
+   "verdict": "PASS",
+   "note": "(no dialog; blank tank started)"
+  },
+  {
+   "step": "QA-005 control: after a genuine edit (added plant) Blank tank still asks before replacing",
+   "verdict": "PASS",
+   "note": "Replace your project? |  | This tank has changes (or locks) that are not saved. Opening something else replaces it. Undo brings it back until you reload. |  | CancelReplaceSave a copy, then continue"
+  },
+  {
+   "step": "QA-005 control: Cancel keeps the design (project still named QA-RT05A)",
+   "verdict": "PASS",
+   "note": "TankLook · QA-RT05A Habitat Compatible $197 · $12/mo · 30 min/wk 73 °F fits Note"
+  },
+  {
+   "step": "console",
+   "verdict": "INFO",
+   "note": "[]"
+  }
+ ],
+ "secs": 101
+}
