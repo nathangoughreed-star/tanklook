@@ -19,3 +19,16 @@ Status: queued (docs only). No code changed.
 
 ## Open questions for ChatGPT
 None.
+
+## Block 2 (ChatGPT review 7622152488, ACTION)
+Done:
+- `?fitgear` split into two choices in `research/decisions/packets/DP1-fitgear-default.md`: (A) picker correction (`pickerStrict.ts`), (B) auto-adding lid/filter/heater at project creation (`discover.ts animalScene/startGear`). Rollback-time estimate removed; the packet says reverting changes future behavior only and saved gear stays.
+- Live smoke tests on build 5351 under the browser lock (script `scripts/dp1-fitgear.mjs`, evidence `research/qa/DP1/`, log JSON files there). Results: freshwater betta off Problem $118 / on Compatible $138; marine clownfish off Caution $664 / on Compatible $488 (a $176 DROP, unexplained, plus a hang-on filter on a saltwater tank); land and mixed doors are not reachable (the door picker offers no land animals); flag-on Habitat still explains the missing heater and filter on a blank tank, and the filter line goes away once a filter is chosen; Save, reload (flag on and off), share payload and share opened in a fresh profile keep identical gear and the same $138 header (only difference: `water.salt` false vs absent).
+- CO2 packet: "drift with the filter flow" replaced by fixed simulated sideways drift; pixel parity qualified to the sampled, masked bubble region; question reframed as a look preference only, default stays off pending normal-loop performance validation; BB2 p95 numbers quoted from `research/chatgpt/data/BB2/perf.json` as given in the review.
+
+Not done / not validated:
+- Matched moving CO2 clip at normal zoom: NOT made (needs a CO2-equipped tank set up through the UI on live, a frame capture loop and a GIF encoder; not a short capture). The existing stills and the 3-frame strip remain.
+- Declined-filter and undersized-filter existing projects: not exercised live (checkbox not found; the filter click did not apply). Code reading only. A flag-off comparison on an existing project was impossible on a blank tank (flag off holds every animal back, so no animal could be added).
+- Marine cost drop cause; heater contents of the door build.
+
+Raw data: `research/qa/DP1/*.json` and the log files; screenshots there are a few small JPGs. Not saved: screenshots of discarded attempts.
