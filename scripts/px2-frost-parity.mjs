@@ -1,6 +1,7 @@
 // PX2 (R295): pixel parity of the frosted-film transmission fix. One fresh Edge per dist. Frame A = iwagumi loaded fresh; frame B = iwagumi after planted -> iwagumi through store.replace (the rebuild
 // path that disposes the old scene), compared pixel by pixel inside the page (gl.readPixels right after draw, swim and sway off, fx clock frozen); also an FNV hash of frame A so two dists can be compared.
 //   node scripts/px2-frost-parity.mjs --dist dist-fix [--out file.json] [--scenes planted,iwagumi]
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -19,7 +20,7 @@ const srv = createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')
 const base = `http://127.0.0.1:${srv.address().port}/`;
 const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 const raw = names.map(n => readFileSync(n.endsWith('.json') ? n : `src/examples/${n}.json`, 'utf8'));
-const profile = mkdtempSync(join(tmpdir(), 'pxr-'));
+const profile = tempProfile('pxr-');
 reapOnExit(profile);
 const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
 const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);

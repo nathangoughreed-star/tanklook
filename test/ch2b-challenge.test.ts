@@ -109,7 +109,7 @@ describe('L4: ?propcost preview equals the header after Apply (differential over
 // ---------------------------------------------------------------------------------------------- L5 (neighbouring paths)
 describe('L5: other Equipment paths on a kit tank (QA19 only guards "Use")', () => {
   // "I have this" on a filter that is not the kit's writes that filter into the gear model as IN USE while the design keeps the kit's filter, with no question and no note.
-  it.fails('owning a different filter leaves the model and the design agreeing on the filter in use', () => {
+  it('owning a different filter leaves the model and the design agreeing on the filter in use', () => {
     const st = kitStore(), fB = FILTER_PRODUCTS[1].id;
     expect(gearItemOf(st.tank, 'filter')).toBe('generic');
     st.edit(s => setOwned(s, 'filter', fB, true));

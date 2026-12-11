@@ -2,6 +2,7 @@
 // Cold load of the NEW shell (lane FD, 2026-11-25; cold-ab.mjs measures ?ui=1 only), fresh profile each load, network throttled over CDP.
 // Per load: ms to the shell on screen (body.ui2), ms to the first tank part (performance mark "tank part 0" / "tank at once"), and the
 // bytes (encoded, over the wire) fetched before each of those, split into JS+CSS, fish art (/art/fish/) and other.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -31,7 +32,7 @@ for (const d of DIRS) {
 const exe = process.env.BROWSER_EXE ?? ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
 
 async function load(d) {
-  const profile = mkdtempSync(join(tmpdir(), 'fdtrace-'));
+  const profile = tempProfile('fdtrace-');
   const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-extensions', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
   const pf = join(profile, 'DevToolsActivePort');

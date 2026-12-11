@@ -6,13 +6,14 @@
 //   tank   : the whole tank canvas, off-<n>.jpg / on-<n>.jpg
 //   follow : crop around the FASTEST and the SLOWEST swimmer of the window (picked by a scan pass on the off run), off-fast-<n>.jpg, on-slow-<n>.jpg ...
 // Montage / animated GIF: python scripts/lo1-gif.py <outDir>. Headless software GL: slow (about 1 s a frame). Needs the dev server running.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process'; import { writeFileSync, mkdirSync } from 'node:fs';
 const [BASE, OUT, WARM = '10', SCAN = '60', FPS = '12.5', N = '10'] = process.argv.slice(2), FLAG = 'pulse', MODE = 'follow', SPAN = '4', sleep = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync(OUT, { recursive: true });
 let ids = null;
 async function run(on, scan) {
   const PORT = 9300 + Math.floor(Math.random() * 500);
-  const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,1000', '--user-data-dir=' + (process.env.TEMP + '/lo1c-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+  const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,1000', '--user-data-dir=' + (tempProfile('lo1c-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
   let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
   const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

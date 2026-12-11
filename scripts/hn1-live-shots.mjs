@@ -1,12 +1,13 @@
 // HN1 (R313): live check of B-11 + B-22 on the deployed site, DOM only (production has no window.__gb). Scenes come from
 // scripts/hn1-live-scenes.ts (saved scenes put in the autosave slot, as a returning visitor's would be). Shots: research/screens/HN1/live-*.jpg
 // Run: URL=https://tanklook.com/ node scripts/hn1-live-shots.mjs [probe]
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', URL = process.env.URL ?? 'https://tanklook.com/', PORT = 9397, PROBE = process.argv[2] === 'probe';
 mkdirSync('research/screens/HN1', { recursive: true });
 const SC = JSON.parse(readFileSync('research/screens/HN1/scenes.json', 'utf8'));
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,1000', '--user-data-dir=' + (process.env.TEMP + '/hn1-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,1000', '--user-data-dir=' + (tempProfile('hn1-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

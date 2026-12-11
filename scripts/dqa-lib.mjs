@@ -7,6 +7,7 @@
 //   - Browser.download dir        Browser.setDownloadBehavior; files land in <dir>
 //   - tab.inject(src)             Page.addScriptToEvaluateOnNewDocument (fault injection only; label such cases "injected")
 // Use: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1 node scripts/dqa-run.mjs <case>
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -31,7 +32,7 @@ const EXES = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C
 
 export class Browser {
   static async launch({ name = 'dqa', exe = EXES.find(existsSync), profile, args = [], downloadDir } = {}) {
-    profile ??= mkdtempSync(join(tmpdir(), `dqa-${name}-`));
+    profile ??= tempProfile(`dqa-${name}-`);
     reapOnExit(profile);
     const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
       '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, ...args, 'about:blank'], { stdio: 'ignore' });

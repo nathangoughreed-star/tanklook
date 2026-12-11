@@ -1,5 +1,6 @@
 // R239 (FN1): fin stills on the review fish. `node scripts/fn1-shots.mjs --port 5391 --out DIR --tag after [--species kribensis,oscar] [--times 3.1,3.7] [--calm 1]`
 // Headless Edge over CDP against a running vite dev server (window.__gb). One fish in a 72 in tank, side-on close-up, swim shader at fixed times (the fish is held: a fish is "selected").
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,7 +11,7 @@ const TL = { kribensis: 110, oscar: 300, angel: 150, neon: 38, betta: 65 };
 mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
-const profile = mkdtempSync(join(tmpdir(), 'fn1-'));
+const profile = tempProfile('fn1-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort'); for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);
 const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');

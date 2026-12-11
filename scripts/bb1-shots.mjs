@@ -2,6 +2,7 @@
 // Usage: URL=http://localhost:5431/ node scripts/bb1-shots.mjs     (a `vite preview` of dist must be running; URL has no query)
 // Pictures: research/screens/BB1/{off,on,strip-N}.png   Perf: research/chatgpt/data/BB1/perf.json
 // Waits for %TEMP%/gb-browser-c38.lock to clear (other lanes use Edge), takes it as "BB1", removes it in finally.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -17,7 +18,7 @@ for (let i = 0; existsSync(LOCK); i++) { if (i > 40) throw new Error('browser lo
 writeFileSync(LOCK, 'BB1');
 let proc, profile;
 try {
-  profile = mkdtempSync(join(tmpdir(), 'bb1-'));
+  profile = tempProfile('bb1-');
   proc = spawn(EXE, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1400,900', 'about:blank'], { stdio: 'ignore' });
   const portFile = join(profile, 'DevToolsActivePort');
   for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);

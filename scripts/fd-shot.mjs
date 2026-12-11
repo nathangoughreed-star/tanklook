@@ -1,5 +1,6 @@
 // `node scripts/fd-shot.mjs --base http://127.0.0.1:4180/ --out research/fd/shots --name landing [--w 1280 --h 800 --mobile] [--url-suffix "#tank=..."] [--click "Just look around"] [--wait 9000] [--steps "click:Text;wait:2000;shot:name"]`
 // FD (2026-11-26): fresh-profile headless Edge, one page load, screenshots at named steps. Steps: click:<visible text or CSS selector>, wait:<ms>, shot:<name>, eval:<js>.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,7 +11,7 @@ const SUF = opt('url-suffix', ''), STEPS = opt('steps', 'wait:9000;shot:' + NAME
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync(OUT, { recursive: true });
 const exe = process.env.BROWSER_EXE ?? ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
-const profile = mkdtempSync(join(tmpdir(), 'fdshot-'));
+const profile = tempProfile('fdshot-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const pf = join(profile, 'DevToolsActivePort'); for (let i = 0; i < 200 && !existsSync(pf); i++) await sleep(100);
 const [port, path] = readFileSync(pf, 'utf8').trim().split('\n');

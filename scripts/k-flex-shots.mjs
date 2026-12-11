@@ -2,11 +2,12 @@
 //   node scripts/k-flex-shots.mjs <baseUrl> [species,...]     e.g. http://localhost:5243/
 // Headless Chrome over CDP (software WebGL). The fish is frozen in place, upright and broadside to the camera; the pose inputs the sim would give it at that speed (old and new
 // mapping, mirrored from tailSim.ts / undSim.ts) are fed to the renderer, and the beat clock is set so the tail is at its peak. Writes research/behavior/s2/k-flex-raw-*.jpg.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 const BASE = process.argv[2] ?? 'http://localhost:5243/', PORT = 9400 + (process.pid % 500), OUT = 'research/behavior/s2', ONLY = (process.argv[3] ?? 'angel,kribensis,peacockgudgeon,pandacory,betta,kuhli').split(',');
 mkdirSync(OUT, { recursive: true });
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (process.env.TEMP + '/kf-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (tempProfile('kf-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

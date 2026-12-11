@@ -50,7 +50,7 @@ export function scopedStore(store: Store, tabs: readonly Tab[] | undefined): Sto
 }
 
 // ---------------------------------------------------------------------------------------------------------------- "From an animal I want"
-import { fitGearOn } from '../../scene/fitgearFlag';
+import { fitStartOn } from '../../scene/fitgearFlag';
 import { defaultLid } from '../../data/lidNeed';
 import { lifeFixPlans } from './lifeFix';
 /** QA7 ?fitgear (O4): the door's tank starts with the lid its animals need and the one sensible filter and heater (the same defaults "Fix it" offers), so the first reading is the animals' own, not "lid open, filter not chosen". */
@@ -81,6 +81,6 @@ export function animalScene(picks: Pk[], units: Units, camera?: TankSetup['camer
   const r = rng(1 + live.length * 7919);
   shuffleFish(T, r, undefined, 100); placeNew(T, r, added); stageFish(T, live);
   const g = withNeedGear(T); if (g !== T) T.light = g.light;
-  if (fitGearOn()) startGear(T, units);
+  if (fitStartOn(T.water.on && !T.water.salt && !isMixed(an))) startGear(T, units);   // QA30: ?fitstart = freshwater only; the ?fitgear alias = every kind
   return s;
 }

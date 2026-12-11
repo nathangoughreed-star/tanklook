@@ -1,11 +1,12 @@
 // Lane SD2 (shadow stills of the ?scene=bh1&bh tank). URL=http://localhost:5391/ TAG=name FX=comma-list node scripts/sd2-shots.mjs
 // Usage: URL=http://localhost:6171/ TAG=before node scripts/bd1-shots.mjs [kinds...]   Pictures: research/screens/SD2/<TAG>-<kind>-<view>.png
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', URL = process.env.URL ?? 'http://localhost:6171/', PORT = 9000 + Math.floor(Math.random() * 400), TAG = process.env.TAG ?? 'shot';
 const KINDS = process.argv.slice(2).length ? process.argv.slice(2) : ['rock', 'cork', 'river', 'reef', 'moss', 'jungle'];
 const OUT = process.env.OUT ?? 'research/screens/SD2'; mkdirSync(OUT, { recursive: true });
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1500,900', '--user-data-dir=' + (process.env.TEMP + '/sd1-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=d3d11', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1500,900', '--user-data-dir=' + (tempProfile('sd1-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=d3d11', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

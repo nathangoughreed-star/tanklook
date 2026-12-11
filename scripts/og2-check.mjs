@@ -1,5 +1,6 @@
 // Lane OG2: headless checks of the Overflowing Garden outside the unit tests: the AR / USDZ export of a garden scene (rim planters, houseplants past the glass) and that /review.html still loads. (HANDOFF "Machine load": run through scripts/lowprio.ps1.)
 //   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1 node scripts/og2-check.mjs [port=6109]
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +15,7 @@ const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 if (!exe) { console.error('No Edge or Chrome found; set BROWSER_EXE.'); process.exit(1); }
 const dev = await createServer({ root: process.cwd(), server: { port: PORT, strictPort: true }, logLevel: 'error' });
 await dev.listen();
-const profile = mkdtempSync(join(tmpdir(), 'og2-'));
+const profile = tempProfile('og2-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling',
   '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 try {

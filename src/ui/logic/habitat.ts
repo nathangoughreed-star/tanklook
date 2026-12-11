@@ -133,6 +133,8 @@ export function waterChangeText(n: Nitrogen): { value: string; note: string } {
   if (w.state === 'failure' && w.why === 'tap') return { value: 'cannot be met', note: `the tap water's nitrate (${Math.round(w.tapMgN / NO3_TO_N)} ppm) is at or above the 40 ppm target, so water changes cannot bring it down: use RO/DI or a nitrate-removing resin, or test the tap again` };
   if (w.state === 'failure') return { value: `${pctText(w.uncappedPct)}% a week`, note: `more than two 50 % changes a week${tap}: the stock makes more nitrate than water changes can hold near 40 ppm. Less stock or more plants. ${NITRATE_EVIDENCE}` };
   if (w.state === 'high') return { value: `${pctText(w.uncappedPct)}% a week`, note: `high maintenance: over 50 % in one change. Two changes of about ${Math.round(w.perChangePct)}% a week hold about 40 ppm${tap}, or less stock. ${NITRATE_EVIDENCE}` };
+  // QA29 (CH2 N3): the modeled nitrate rise can be exactly 0 (plants take all the fish nitrogen). Keep the zero, say it is nitrate only, keep the routine change and ammonia apart.
+  if (w.uncappedPct <= 0) return { value: 'none needed for nitrate', note: `nitrate only: the model has the plants taking up the fishes' nitrogen, so waste adds no nitrate to remove${tap}. The routine ${Math.round(ROUTINE_FLOOR * 100)} % a week still applies (hardness, organics, phosphate), and ammonia is a separate line (see the filter load above). ${NITRATE_EVIDENCE}` };
   return { value: w.uncappedPct >= 1 ? `${Math.round(w.uncappedPct)}% a week` : 'under 1% a week', note: `nitrate alone, to hold about 40 ppm${tap}; the routine ${Math.round(ROUTINE_FLOOR * 100)} % a week still applies (hardness, organics, phosphate). ${NITRATE_EVIDENCE}` };
 }
 

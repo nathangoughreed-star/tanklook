@@ -1,12 +1,13 @@
 // LI1 (R339): screenshots + rough timings of the loading indicators on a LOCAL PRODUCTION BUILD (npm run build; npx vite preview --port 4391).
 // Run: node scripts/li1-shots.mjs [explore]   (via scripts/lowprio.ps1; one browser job at a time). Shots: research/screens/LI1/*.jpg, timings: research/chatgpt/data/LI1-loading-indicators/timings.json
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', URL = process.env.URL ?? 'http://localhost:4391/', PORT = 9394;
 const OUT = 'research/screens/LI1', DATA = 'research/chatgpt/data/LI1-loading-indicators';
 mkdirSync(OUT, { recursive: true }); mkdirSync(DATA, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,1000', '--user-data-dir=' + (process.env.TEMP + '/li1-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,1000', '--user-data-dir=' + (tempProfile('li1-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

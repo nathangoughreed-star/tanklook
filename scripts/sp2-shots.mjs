@@ -2,6 +2,7 @@
 //   node scripts/sp2-shots.mjs [url=http://localhost:5193/] [out=research/screens/SP2]
 // Needs a dev server already running at url. Drives a headless Edge / Chrome over CDP: opens Hardscape > Substrate,
 // turns on Pour, presses and holds on the tank (real mouse events), and saves before / after pictures at 1280 and 390.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,7 +14,7 @@ mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms)), log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const BROWSERS = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
 const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
-const profile = mkdtempSync(join(tmpdir(), 'sp2-'));
+const profile = tempProfile('sp2-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling',
   '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 try {
