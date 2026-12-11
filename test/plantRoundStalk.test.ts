@@ -1,0 +1,43 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { PLANT3D, type PlantType } from '../src/art/plants';
+import { plant3d, plantGeometry } from '../src/render/plant3d';
+
+// Lane PL4 (R356): ?roundstalk draws a petiole leaf's bare stalk as a thin round tube. Off must be byte-identical to origin/main (hashes below were taken from main before the change).
+function geoHash(g: { attributes: Record<string, { array: ArrayLike<number>; count: number }>; index: { array: ArrayLike<number> } | null }) {
+  let h = 2166136261 >>> 0;
+  const eat = (a: ArrayLike<number>) => { const u = new Uint32Array(new Float32Array(a as ArrayLike<number> as number[]).buffer); for (let i = 0; i < u.length; i++) { h ^= u[i]; h = Math.imul(h, 16777619) >>> 0; } };
+  for (const k of Object.keys(g.attributes).sort()) eat(g.attributes[k].array);
+  if (g.index) eat(g.index.array);
+  return { n: g.attributes.position.count, h };
+}
+const TYPES: PlantType[] = ['sword', 'crypt', 'anubias', 'fern', 'lotus', 'lettuce'];
+const HASHES: Record<string, { n: number; h: number }> = {
+  sword: { n: 10368, h: 3151453100 }, crypt: { n: 7920, h: 746680474 }, anubias: { n: 2979, h: 2909876020 },
+  fern: { n: 3375, h: 1240323943 }, lotus: { n: 3773, h: 1420227550 }, lettuce: { n: 20416, h: 1435742296 },
+};
+const was = { ...plant3d };
+afterEach(() => Object.assign(plant3d, was));
+const build = (t: PlantType) => geoHash(plantGeometry(t, 7, 300, {}, 1) as never);
+
+describe('?roundstalk (PL4)', () => {
+  it('flag off: geometry hashes equal main', () => {
+    const got: Record<string, unknown> = {};
+    for (const t of TYPES) got[t] = build(t);
+    console.log('HASHES', JSON.stringify(got));
+    for (const t of TYPES) if (HASHES[t]) expect(got[t]).toEqual(HASHES[t]);
+  });
+  it('flag on: stalks are tubes, geometry finite', () => {
+    const rows: Record<string, string> = {};
+    for (const t of Object.keys(PLANT3D) as PlantType[]) {
+      if (!(PLANT3D[t]!.leaf.pet > 0)) continue;
+      const off = build(t);
+      (plant3d as { roundStalk?: boolean }).roundStalk = true;
+      const g = plantGeometry(t, 7, 300, {}, 1), on = geoHash(g as never);
+      expect(on.h).not.toBe(off.h);
+      for (const v of g.attributes.position.array) expect(Number.isFinite(v)).toBe(true);
+      (plant3d as { roundStalk?: boolean }).roundStalk = false;
+      rows[t] = `${off.n} -> ${on.n}`;
+    }
+    console.log('VERTS', JSON.stringify(rows));
+  });
+});
