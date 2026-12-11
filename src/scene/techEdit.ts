@@ -63,7 +63,7 @@ export const setFilterSize = (S: TankSetup, i: number, idx: number): TechSetup =
   return m ? withUnits(t, 'filter', us.map((u, k) => k === i ? { kind: u.kind, model: m.id, ...(u.kit ? { kit: true } : {}), ...ownKeep(u) } : u)) : t;
 };
 /** Filter `i` becomes a catalogued product; its owned mark stays. */
-export const pickFilterProduct = (S: TankSetup, i: number, id: string): TechSetup => { const t = techOf(S); return withUnits(t, 'filter', filterUnits(t).map((u, k) => k === i ? { kind: u.kind, product: id, ...(u.kit ? { kit: true } : {}), ...ownKeep(u) } : u)); };
+export const pickFilterProduct = (S: TankSetup, i: number, id: string): TechSetup => { const t = techOf(S); return withUnits(t, 'filter', filterUnits(t).map((u, k) => k === i ? { kind: (FILTER_PRODUCTS.find(x => x.id === id)?.kind as FilterKind | undefined) ?? u.kind, product: id, ...(u.kit ? { kit: true } : {}), ...ownKeep(u) } : u)); };
 /** "Tune as generic": a catalogue filter becomes the generic size nearest its flow (unchanged when it is not a product). */
 export const tuneFilter = (S: TankSetup, i: number): TechSetup => {
   const t = techOf(S), us = filterUnits(t), p = FILTER_PRODUCTS.find(x => x.id === us[i]?.product);

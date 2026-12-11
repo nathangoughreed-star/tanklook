@@ -81,7 +81,7 @@ describe('filters and the sump', () => {
         same(withSump, s => TE.setSumpSide(s, side, v, u), s => { const t = techOf(s), z = sumpOf(s, true)!, mm = Math.min(3000, Math.max(50, Math.round(v * (u === 'in' ? 25.4 : 10)))); return { ...t, sump: { L: z.L, D: z.D, H: z.H, [side]: mm } }; });
       for (const i of [0, 1]) {
         same(S, s => TE.setFilterModel(s, i, 'x'), s => { const t = techOf(s); return withUnits(t, 'filter', filterUnits(t).map((u, k) => k === i ? { ...u, model: 'x' } : u)); });
-        same(S, s => TE.pickFilterProduct(s, i, fp2.id), s => { const t = techOf(s); return withUnits(t, 'filter', filterUnits(t).map((u, k) => k === i ? { kind: u.kind, product: fp2.id, ...(u.kit ? { kit: true } : {}), ...ownKeep(u) } : u)); });
+        same(S, s => TE.pickFilterProduct(s, i, fp2.id), s => { const t = techOf(s); return withUnits(t, 'filter', filterUnits(t).map((u, k) => k === i ? { kind: fp2.kind as typeof u.kind, product: fp2.id, ...(u.kit ? { kit: true } : {}), ...ownKeep(u) } : u)); });
         for (const idx of [0, 1, 2, 9]) same(S, s => TE.setFilterSize(s, i, idx), s => { const t = techOf(s), us = filterUnits(t), kind = optionDef('filter', us[i]?.kind ?? '')?.kind, mm = kind ? filterModelsOld(kind)[Math.round(idx)] : undefined; return mm ? withUnits(t, 'filter', us.map((u, k) => k === i ? { kind: u.kind, model: mm.id, ...(u.kit ? { kit: true } : {}), ...ownKeep(u) } : u)) : t; });
         same(S, s => TE.tuneFilter(s, i), s => {
           const t = techOf(s), us = filterUnits(t), p = FILTER_PRODUCTS.find(x => x.id === us[i]?.product);
