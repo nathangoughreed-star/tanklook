@@ -1,0 +1,164 @@
+{
+ "designSha": "8bb9030d1d80",
+ "dimsMm": {
+  "D": 294.79999999999995,
+  "H": 299.79999999999995,
+  "L": 752
+ },
+ "equipment": {
+  "gear": {
+   "filter": {
+    "locked": [],
+    "owned": [],
+    "use": "tetra-whisper-iq-20"
+   },
+   "heater": {
+    "locked": [],
+    "owned": [],
+    "use": "aquaneat-100"
+   }
+  },
+  "light": {
+   "count": 2,
+   "type": "flat"
+  },
+  "tech": {
+   "filters": [
+    {
+     "kind": "hob",
+     "product": "tetra-whisper-iq-20"
+    }
+   ],
+   "heaters": [
+    {
+     "product": "aquaneat-100"
+    }
+   ],
+   "preset": "custom",
+   "rows": {
+    "filter": "hob",
+    "heater": "one"
+   }
+  }
+ },
+ "fishBySpecies": {
+  "neon": 8
+ },
+ "fishPositions": [
+  [
+   "f0a94igdt335",
+   "neon",
+   347.8,
+   124.7,
+   174.4
+  ],
+  [
+   "f0a94i008436",
+   "neon",
+   324.8,
+   120.3,
+   205.1
+  ],
+  [
+   "f0a94irm9e37",
+   "neon",
+   369.2,
+   91.5,
+   221.9
+  ],
+  [
+   "f0a94idyat38",
+   "neon",
+   393.2,
+   67.9,
+   213.6
+  ],
+  [
+   "f0a94iixso39",
+   "neon",
+   429,
+   97.6,
+   216.6
+  ],
+  [
+   "f0a94is4gl3a",
+   "neon",
+   273.2,
+   104.3,
+   188.4
+  ],
+  [
+   "f0a94iozk93b",
+   "neon",
+   398.7,
+   128.9,
+   233.9
+  ],
+  [
+   "f0a94iqpjw3c",
+   "neon",
+   363.9,
+   132.9,
+   214.8
+  ]
+ ],
+ "itemPositions": [
+  {
+   "depth": 167.8,
+   "lift": 0,
+   "size": 110,
+   "uid": "i0am9dtsuh3h",
+   "variant": "crypt",
+   "x": 403.3,
+   "yaw": 0
+  },
+  {
+   "depth": 222.8,
+   "lift": 0,
+   "size": 110,
+   "uid": "i0ari4kcc13i",
+   "variant": "river",
+   "x": 129.5,
+   "yaw": 20
+  },
+  {
+   "depth": 222.2,
+   "lift": 43.6,
+   "size": 90,
+   "uid": "i0bnls514c21",
+   "variant": "anubias",
+   "x": 143.9,
+   "yaw": 0
+  }
+ ],
+ "itemsByKind": {
+  "plant:anubias": 1,
+  "plant:crypt": 1,
+  "stone:river": 1
+ },
+ "locks": {
+  "objects": [
+   {
+    "props": [
+     "look",
+     "size",
+     "pose",
+     "other"
+    ],
+    "target": "i0ari4kcc13i"
+   },
+   {
+    "target": "tank"
+   }
+  ],
+  "roster": []
+ },
+ "nFish": 8,
+ "nItems": 3,
+ "name": "QA-DQA01A",
+ "prices": {
+  "filter": 30
+ },
+ "tankKey": "Marineland|Standard Rectangular 20 long|30x12x12|",
+ "tankModel": "g20l"
+}

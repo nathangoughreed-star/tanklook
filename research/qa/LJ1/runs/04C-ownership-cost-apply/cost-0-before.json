@@ -1,0 +1,45 @@
+{
+ "text": "Cost and time\nTO SET UP\n$300\nUPKEEP\n$13/mo\nTIME\n35 min/wk\nRELATIVE DIFFICULTY\n1.3 / 10 · Easy\nDifficulty uses your Experience constraint (off means an average keeper). Edit in Constraints\nBudget and monthly limit live in Constraints. Time is a best guess to the nearest 5 min, never a limit.\nYour own prices\n3 gear sales fit this tank, such as 150W AquaReady Preset Aquarium Heater (OPEN BOX) (57% off): see On sale now in Equipment.\nIncomplete: 1 basic not chosen (substrate). The price above leaves them out:\nSubstrate: not chosen yet\nabout $14\nLower it?\nCOSTS MOST TO SET UP\nLight: Kessil A80 Tuna Blue\n$156\nTank (18 gal; on sale at Petco $35, was $70)\n$38\nWater test kit (ammonia, nitrite, nitrate, pH)\n$30\nNeon tetra × 8\n$27\nHeating: One heater\n$15\nSiphon / gravel vacuum\n$9\nThermometer\n$8\nDechlorinator (first bottle)\n$7\nSWAPS THAT LOWER IT\nNeon tetra × 8\n$27\nLeave them out: set-up −$56 · upkeep −$4/mo · time same · risk −0.5\nRead-only for now: each setting is changed in its own section.",
+ "keys": [
+  {
+   "key": "tank",
+   "value": ""
+  },
+  {
+   "key": "light",
+   "value": ""
+  },
+  {
+   "key": "animal:neon",
+   "value": ""
+  },
+  {
+   "key": "testkit",
+   "value": ""
+  },
+  {
+   "key": "startconditioner",
+   "value": ""
+  },
+  {
+   "key": "siphon",
+   "value": ""
+  },
+  {
+   "key": "bucket",
+   "value": ""
+  },
+  {
+   "key": "net",
+   "value": ""
+  },
+  {
+   "key": "thermometer",
+   "value": ""
+  },
+  {
+   "key": "heater",
+   "value": ""
+  }
+ ]
+}
