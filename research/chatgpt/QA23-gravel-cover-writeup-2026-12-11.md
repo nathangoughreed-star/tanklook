@@ -54,3 +54,53 @@ Phone GPU cost; other gravels' look under `?gapmatch` (only light grey checked);
 
 ## Open question for ChatGPT / Nathan
 The sparse look is the 1.6-cover design plus tile gaps, not fps. Decide: ship `?gapmatch` as default, raise the cap on big tanks (cost above), or raise the cover target.
+
+---
+
+# Block 2 (2026-12-11): final K, live colour / undo / reload, cap by grain and footprint, fixed-count backings
+
+Asked (ChatGPT, PR #3 comment 7632011174): keep both flags off; verify the final K=0.42 and live colour edits, undo and reload; compare backings at fixed grain count; the cap depends on grain size and footprint, and pea gravel already hits it in some tanks below 40 gal. Both flags stay OFF, no default change.
+
+## 1. Tests at the final K = 0.42
+`npx vitest run test/gapmatch.test.ts`: 4 of 4 pass (3 from block 1, now run at K 0.42, plus the new one below). Nothing was red.
+
+## 2. Live colour edit, Undo, reload (flag on)
+New unit test (same file) drives the real `Store`: edit the custom gravel colour, then check
+- the gap colour changes (`gapMatchColour`) and `envKey` changes, so a 3D-gravel tank is REBUILT on a colour edit (the in-place `patchLook` path is not used for 3D grains, and it skips the flat gap on purpose);
+- `undo()` restores the old gap colour and the old `envKey`; `redo()` returns the new one;
+- save/load (`parseScene` of the JSON) and the share-link round trip (`shareHash` / `readShare`) keep the substrate, so the gap colour is identical after reload;
+- flag off: `gapMatchColour` is null again on the same scene.
+Correction to block 1's limitation note: a live colour edit DOES refresh the gap (by rebuild); that sentence in "Measurement record" is out of date. Not covered by unit test: the pixels after the rebuild.
+
+## 3. Cap by grain size and footprint (every catalogue tank x 5 gravels)
+Cap 30000, target 1.6 covers. Per gravel, the largest floor that does not bind (1.6 x area / grain footprint = 30000): gravel 5.6 mm 578 sq in; black 5.3 mm 508; blue 4.9 mm 442; custom gravel 5.7 mm 593; **pea 4.2 mm 325 sq in** (grains per sq in at 1.6 covers: 92 for pea, 52 for gravel). Footprint, not gallons, decides it: a 30 gal breeder (623 sq in floor) binds on every gravel, so do the 40 gal breeder, 55 gal and 60 gal.
+146 catalogue tanks x 5 gravels = 730 rows; 273 bind. Binding rows in tanks under 40 gal rated:
+
+| tank (floor sq in) | pea 4.2 mm covers | other gravels that bind |
+|---|---|---|
+| 20 gal long g20l (383) | 1.36 | none |
+| 29 gal g29 (358) | 1.45 | none |
+| 30 gal breeder g30b (623) | 0.84 | gravel 1.48, blue 1.14, black 1.30, custom 1.52 |
+| 37 gal g37 (369) | 1.41 | none |
+| Zoo Med axolotl 26.6 gal (627) | 0.83 | gravel 1.47, blue 1.13, black 1.30, custom 1.51 |
+| 36 gal bow bow36 (415) | 1.25 | none |
+| 35 gal hex hex35 (404) | 1.29 | none |
+| 14 more small catalogue tanks (18 to 35.6 gal) | 1.0 to 1.55 | blue on a few (1.36 to 1.55) |
+
+So ChatGPT is right: **pea gravel binds in 21 tanks under 40 gal (lowest cover 0.83: the 30 gal breeder and the axolotl tank)**; 73 of 146 catalogue tanks bind on pea in total. 1.4 covers is about 75 % of the floor hidden, 0.84 about 57 %. Other gravels bind under 40 gal only on wide 26 to 30 gal floors (2 rows gravel, 9 blue, 5 black, 2 custom).
+Pebbles (12-26 mm) are solid packed beds and never bind (block 1). Covers for binding rows use the real placer (`grainMeshes`). Raw: `data/QA23-gravel/cap-by-grain.json` (grades, all 273 binding rows); script `test/qa23-cap-by-grain.table.test.ts` (`QA23_TABLE=1 npx vitest run test/qa23-cap-by-grain.table.test.ts`).
+
+## 4. Backings at a fixed grain count (`research/screens/QA23/`)
+Same scene, same grains: 24 x 12 x 12 in tank, close view from above, 27102 grain instances in all four (identical with the flag off and on; the flag changes only the colour under the grains). Cropped 700 x 440, labelled in the picture. Production build (`VITE_GB_HANDLE=1 npm run build`, `vite preview`), headless Edge.
+
+| picture | gravel | flag | stone / gap mean sRGB (Otsu) | gap / stone |
+|---|---|---|---|---|
+| `block2-light-off.png` | #b9b9b5 | off (painted tile x 0x707070) | 138 / 62 | 0.45 |
+| `block2-light-on.png` | #b9b9b5 | on (flat, mean x 0.42) | 150 / 117 | 0.78 |
+| `block2-dark-off.png` | #5b4a3a | off | 75 / 38 | 0.54 |
+| `block2-dark-on.png` | #5b4a3a | on | 83 / 63 | 0.76 |
+
+Light gravel: off shows near-black gaps with painted tile blobs between stones; on shows a flat mid-grey. Dark brown gravel: on gives a brown matched to the stones instead of near-black. The Otsu ratio is crude with a flat gap (read the pictures). The soft round blobs are the glass-row grains, present in both flags. Raw: `data/QA23-gravel/block2-backings-light.json`, `block2-backings-dark.json`; script `scripts/qa23-gravel.mjs MODE=backings` (ONLY=light|dark). A first attempt on the vite DEV server gave a blank frame for light-on in headless Edge only (the same view renders fine in the app's own browser pane and in the production build); not chased, so the pictures are from the production build.
+
+## Not validated (block 2)
+Pixels after a live colour edit or undo (unit level only); only 2 gravel colours, one tank, close view; no third backing tried; K 0.42 remains a judgement; no perf runs (none asked); the dev-server blank-frame cause; no picture of a tank where the cap binds (pictures are the default 24 in tank at 1.6 covers), so whether 0.84 covers on a breeder looks sparse is unseen.

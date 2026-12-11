@@ -78,6 +78,21 @@ try {
         console.log(name, JSON.stringify(out.at(-1)));
       }
       writeFileSync(join(DATA, 'shots.json'), JSON.stringify({ when: new Date().toISOString(), url: URL_, results: out }, null, 1));
+    } else if (MODE === 'backings') {
+      // block 2: backings compared at a FIXED grain count: same tank, same grains (count asserted equal), ?gapmatch off (painted tile backing) vs on (flat matched backing), two gravel colours; cropped + labelled
+      const out = [];
+      for (const [cname, col] of [['light', '#b9b9b5'], ['dark', '#5b4a3a']].filter(([n]) => !process.env.ONLY || process.env.ONLY.includes(n))) {
+        GRAVEL.color = col;
+        for (const [flag, q] of [['off', ''], ['on', '?gapmatch']]) {
+          await load(q, 'g24', CAMS.close, 1000, 700, 1);
+          let an; for (let t = 0; t < 6; t++) { await ev('__gb.viewer.draw(); 1'); an = await ev(`(() => { const an = ${ANALYZE}; __gb.viewer.draw(); return an(${cvs}, [0.15, 0.2, 0.85, 0.9]); })()`); if (an.stoneShare < 0.99) break; await sleep(4000); } // a blank first frame (headless, right after the rebuild) is retried
+          const c = await counts();
+          await ev(`(() => { document.getElementById('qa23lbl')?.remove(); const d = document.createElement('div'); d.id = 'qa23lbl'; d.textContent = '${cname} gravel ${col} | gapmatch ${flag} | ${c.grainInstances} grains'; d.style.cssText = 'position:fixed;left:160px;top:150px;z-index:99999;background:#000c;color:#fff;font:16px sans-serif;padding:4px 8px'; document.body.appendChild(d); return 1; })()`);
+          const r = await send('Page.captureScreenshot', { format: 'png', clip: { x: 150, y: 140, width: 700, height: 440, scale: 1 } }); writeFileSync(join(SHOTS, `block2-${cname}-${flag}.png`), Buffer.from(r.result.data, 'base64'));
+          out.push({ colour: cname, hex: col, flag, ...c, ...an }); console.log(cname, flag, JSON.stringify(out.at(-1)));
+        }
+      }
+      writeFileSync(join(DATA, process.env.ONLY ? 'block2-backings-' + process.env.ONLY + '.json' : 'block2-backings.json'), JSON.stringify({ when: new Date().toISOString(), url: URL_, tank: '24x12x12 in new-tank default, close camera', results: out }, null, 1));
     } else if (MODE === 'perf') {
       // fresh page per run: A = default cap (30000), B = ?grainmax=60000, order A B B A per tank, then an A A A A control per tank
       const FRAMES = +(process.env.FRAMES ?? 240), res = [];
