@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Store } from '../scene/store';
 import type { Viewer } from '../render/viewer';
 import { getSpecies, type Sex } from '../data/species';
-import { ensureLive } from '../art/liveFish';
+import { cardSnapshot, ensureLive } from '../art/liveFish';
 import { emptyBrief, rulesOf } from '../scene/brief';
 import { LIMITS } from '../scene/validate';
 import { createFitter } from '../ui/logic/animalPicker';
@@ -51,16 +51,20 @@ const tone = (l: PickRow['level']) => (l === 'problem' ? 'bad' : 'warn');
 /** The species picture: the baked still (public/gallery/<look>.webp), else the painted card, else nothing. */
 const paint = new Map<string, string>();
 const speciesAspectOf = (art: string, dflt: number) => artMeta(art)?.aspect ?? dflt;
-export function FishArt({ id, look, big, art }: { id: string; look: string; big?: boolean; art?: string }) {
+export function FishArt({ id, look: lookProp, big, art }: { id: string; look: string; big?: boolean; art?: string }) {
+  const { wait, look } = cardSnapshot(id, lookProp, art), [, setLive] = useState(0);   // QA21 block 2: readiness and the look come from the species as it is now, not the parent's possibly stale prop   // QA21: an approved build-B species shows no picture (never its old model) until its art is in
+  useEffect(() => { if (!wait) return; let on = true; const bump = () => { if (on) setLive(n => n + 1); }; void ensureLive([id]).then(bump, bump); return () => { on = false; }; }, [id, wait]);
   const known = isBaked(look), baked = `${import.meta.env.BASE_URL}gallery/${encodeURIComponent(look)}.webp`;   // QA6: only a look with a baked file is requested (no 404 for the rest)
-  const [src, setSrc] = useState(known ? baked : '');
-  useEffect(() => { if (known) setSrc(baked); else fallback(); }, [baked, known]);
+  const [drawn, setSrc] = useState(''), [badLook, setBad] = useState('');   // the drawn card, only for a look with no baked still
+  useEffect(() => { if (!wait && !known) fallback(); }, [look, known, wait]);
+  const src = wait ? '' : known && badLook !== look ? baked : drawn;   // derived in render, so a look that changed under us never paints the previous still for a frame
   const fallback = () => {
     let u = paint.get(look);
     if (u === undefined) { try { const sp = getSpecies(id)!; u = (sp.kind === 'sessile' ? drawSessileCard(sp.art, 480) : sp.kind === 'snail' ? drawSnailCard(sp.art, 'side', 480) : drawFishCard(art ?? sp.art, art ? speciesAspectOf(art, sp.aspect) : sp.aspect, 480)).toDataURL(); } catch { u = ''; } paint.set(look, u); }
-    if (u && u !== src) setSrc(u);
+    if (u && u !== drawn) setSrc(u);
   };
-  return <img class={`fishart${big ? ' big' : ''}`} src={src || undefined} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={fallback} />;
+  if (wait) return <span class={`fishart wait${big ? ' big' : ''}`} aria-hidden="true" />;
+  return <img class={`fishart${big ? ' big' : ''}`} src={src || undefined} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={() => { setBad(look); fallback(); }} />;
 }
 
 /** CM3: one swatch: a small render of the fish in that form (same card art as the tank, no baked file: forms are not in the gallery). */
@@ -124,7 +128,7 @@ export function AnimalsSection({ store, getViewer, pending }: { store: Store; ge
 
   const pv = pickView(S, units, rules, fitter, query, pending ? { held: new Set(pending.picks.map(p => p.id)), free: true, heldWord: 'your list' } : {});
   const tileIds = pv.groups.flatMap(g => g.rows.map(r => r.id)).join(',');
-  useEffect(() => { let on = true; void ensureLive(tileIds.split(',').filter(Boolean)).then(c => { if (on && c.length) setN(n => n + 1); }); return () => { on = false; }; }, [tileIds]);   // FD: a tile's build-B art is fetched when the tile shows, so it never shows the old model (the Cardinal tetra tile showed the wrong fish)
+  useEffect(() => { let on = true; void ensureLive(tileIds.split(',').filter(Boolean)).then(c => { if (on && c.length) setN(n => n + 1); }, e => console.warn(e)); return () => { on = false; }; }, [tileIds]);   // FD: a tile's build-B art is fetched when the tile shows, so it never shows the old model (the Cardinal tetra tile showed the wrong fish)
   const sv = stockView(S, rules, units, fitter);
   // the exact fit reading is worked out a slice at a time after the first paint, then redraws the list
   const detSp = pvId ? getSpecies(pvId) : undefined, det = detSp ? speciesDetail(S, detSp, pending ? OK_FIT : fitter.exactNow(S, units, rules, detSp), units) : null;

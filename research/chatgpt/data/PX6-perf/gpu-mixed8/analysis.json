@@ -1,0 +1,2471 @@
+{
+ "runs": [
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r1-p0-full.json.gz",
+   "flag": "full",
+   "rep": 1,
+   "pos": 0,
+   "inv": {
+    "meshes": 8,
+    "verts": 482022,
+    "tris": 531840,
+    "perMesh": [
+     [
+      null,
+      76120,
+      81408
+     ],
+     [
+      null,
+      64715,
+      69216
+     ],
+     [
+      null,
+      73485,
+      78624
+     ],
+     [
+      null,
+      100550,
+      107520
+     ],
+     [
+      null,
+      71800,
+      76800
+     ],
+     [
+      null,
+      20232,
+      26112
+     ],
+     [
+      null,
+      30440,
+      44288
+     ],
+     [
+      null,
+      44680,
+      47872
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 26.4,
+    "gpu_p95": 27.751,
+    "cpu": 17.55,
+    "gpu": 19.2035,
+    "calls": 784.0,
+    "tris": 3146439.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 27.5,
+    "gpu_p95": 23.494,
+    "cpu": 17.85,
+    "gpu": 15.3975,
+    "calls": 776.0,
+    "tris": 2614599.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r1-p1-trim.json.gz",
+   "flag": "trim",
+   "rep": 1,
+   "pos": 1,
+   "inv": {
+    "meshes": 8,
+    "verts": 424148,
+    "tris": 467904,
+    "perMesh": [
+     [
+      null,
+      66605,
+      71232
+     ],
+     [
+      null,
+      55470,
+      59328
+     ],
+     [
+      null,
+      65320,
+      69888
+     ],
+     [
+      null,
+      90495,
+      96768
+     ],
+     [
+      null,
+      62825,
+      67200
+     ],
+     [
+      null,
+      17703,
+      22848
+     ],
+     [
+      null,
+      26635,
+      38752
+     ],
+     [
+      null,
+      39095,
+      41888
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 31.5,
+    "gpu_p95": 31.574,
+    "cpu": 21.35,
+    "gpu": 23.086,
+    "calls": 782.0,
+    "tris": 3082359.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 29.5,
+    "gpu_p95": 25.533,
+    "cpu": 21.5,
+    "gpu": 18.3165,
+    "calls": 774.0,
+    "tris": 2614455.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r1-p2-tier.json.gz",
+   "flag": "tier",
+   "rep": 1,
+   "pos": 2,
+   "inv": {
+    "meshes": 8,
+    "verts": 366274,
+    "tris": 403968,
+    "perMesh": [
+     [
+      null,
+      57090,
+      61056
+     ],
+     [
+      null,
+      46225,
+      49440
+     ],
+     [
+      null,
+      57155,
+      61152
+     ],
+     [
+      null,
+      80440,
+      86016
+     ],
+     [
+      null,
+      53850,
+      57600
+     ],
+     [
+      null,
+      15174,
+      19584
+     ],
+     [
+      null,
+      22830,
+      33216
+     ],
+     [
+      null,
+      33510,
+      35904
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 36.3,
+    "gpu_p95": 38.724,
+    "cpu": 22.6,
+    "gpu": 23.438,
+    "calls": 781.0,
+    "tris": 3018351.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 33.7,
+    "gpu_p95": 31.542,
+    "cpu": 22.3,
+    "gpu": 19.804499999999997,
+    "calls": 773.0,
+    "tris": 2614383.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r1-p3-tier.json.gz",
+   "flag": "tier",
+   "rep": 1,
+   "pos": 3,
+   "inv": {
+    "meshes": 8,
+    "verts": 366274,
+    "tris": 403968,
+    "perMesh": [
+     [
+      null,
+      57090,
+      61056
+     ],
+     [
+      null,
+      46225,
+      49440
+     ],
+     [
+      null,
+      57155,
+      61152
+     ],
+     [
+      null,
+      80440,
+      86016
+     ],
+     [
+      null,
+      53850,
+      57600
+     ],
+     [
+      null,
+      15174,
+      19584
+     ],
+     [
+      null,
+      22830,
+      33216
+     ],
+     [
+      null,
+      33510,
+      35904
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 31.7,
+    "gpu_p95": 30.143,
+    "cpu": 21.9,
+    "gpu": 23.463500000000003,
+    "calls": 783.0,
+    "tris": 3018495.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 30.9,
+    "gpu_p95": 25.05,
+    "cpu": 21.85,
+    "gpu": 18.984,
+    "calls": 775.0,
+    "tris": 2614527.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r1-p4-trim.json.gz",
+   "flag": "trim",
+   "rep": 1,
+   "pos": 4,
+   "inv": {
+    "meshes": 8,
+    "verts": 424148,
+    "tris": 467904,
+    "perMesh": [
+     [
+      null,
+      66605,
+      71232
+     ],
+     [
+      null,
+      55470,
+      59328
+     ],
+     [
+      null,
+      65320,
+      69888
+     ],
+     [
+      null,
+      90495,
+      96768
+     ],
+     [
+      null,
+      62825,
+      67200
+     ],
+     [
+      null,
+      17703,
+      22848
+     ],
+     [
+      null,
+      26635,
+      38752
+     ],
+     [
+      null,
+      39095,
+      41888
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 32.5,
+    "gpu_p95": 37.952,
+    "cpu": 22.9,
+    "gpu": 23.7755,
+    "calls": 781.0,
+    "tris": 3082287.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 30.9,
+    "gpu_p95": 30.524,
+    "cpu": 23.1,
+    "gpu": 19.801000000000002,
+    "calls": 773.0,
+    "tris": 2614383.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r1-p5-full.json.gz",
+   "flag": "full",
+   "rep": 1,
+   "pos": 5,
+   "inv": {
+    "meshes": 8,
+    "verts": 482022,
+    "tris": 531840,
+    "perMesh": [
+     [
+      null,
+      76120,
+      81408
+     ],
+     [
+      null,
+      64715,
+      69216
+     ],
+     [
+      null,
+      73485,
+      78624
+     ],
+     [
+      null,
+      100550,
+      107520
+     ],
+     [
+      null,
+      71800,
+      76800
+     ],
+     [
+      null,
+      20232,
+      26112
+     ],
+     [
+      null,
+      30440,
+      44288
+     ],
+     [
+      null,
+      44680,
+      47872
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 31.6,
+    "gpu_p95": 36.017,
+    "cpu": 20.65,
+    "gpu": 21.2335,
+    "calls": 780.0,
+    "tris": 3146151.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 31.7,
+    "gpu_p95": 27.131,
+    "cpu": 21.35,
+    "gpu": 17.921,
+    "calls": 772.0,
+    "tris": 2614311.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r2-p0-full.json.gz",
+   "flag": "full",
+   "rep": 2,
+   "pos": 0,
+   "inv": {
+    "meshes": 8,
+    "verts": 482022,
+    "tris": 531840,
+    "perMesh": [
+     [
+      null,
+      76120,
+      81408
+     ],
+     [
+      null,
+      64715,
+      69216
+     ],
+     [
+      null,
+      73485,
+      78624
+     ],
+     [
+      null,
+      100550,
+      107520
+     ],
+     [
+      null,
+      71800,
+      76800
+     ],
+     [
+      null,
+      20232,
+      26112
+     ],
+     [
+      null,
+      30440,
+      44288
+     ],
+     [
+      null,
+      44680,
+      47872
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 34.4,
+    "gpu_p95": 41.06,
+    "cpu": 20.6,
+    "gpu": 20.93,
+    "calls": 780.0,
+    "tris": 3146151.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 31.1,
+    "gpu_p95": 31.594,
+    "cpu": 20.6,
+    "gpu": 17.9935,
+    "calls": 772.0,
+    "tris": 2614311.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r2-p1-trim.json.gz",
+   "flag": "trim",
+   "rep": 2,
+   "pos": 1,
+   "inv": {
+    "meshes": 8,
+    "verts": 424148,
+    "tris": 467904,
+    "perMesh": [
+     [
+      null,
+      66605,
+      71232
+     ],
+     [
+      null,
+      55470,
+      59328
+     ],
+     [
+      null,
+      65320,
+      69888
+     ],
+     [
+      null,
+      90495,
+      96768
+     ],
+     [
+      null,
+      62825,
+      67200
+     ],
+     [
+      null,
+      17703,
+      22848
+     ],
+     [
+      null,
+      26635,
+      38752
+     ],
+     [
+      null,
+      39095,
+      41888
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 42.3,
+    "gpu_p95": 43.496,
+    "cpu": 23.85,
+    "gpu": 25.082,
+    "calls": 783.0,
+    "tris": 3082431.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 41.9,
+    "gpu_p95": 39.31,
+    "cpu": 23.1,
+    "gpu": 20.360500000000002,
+    "calls": 775.0,
+    "tris": 2614527.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r2-p2-tier.json.gz",
+   "flag": "tier",
+   "rep": 2,
+   "pos": 2,
+   "inv": {
+    "meshes": 8,
+    "verts": 366274,
+    "tris": 403968,
+    "perMesh": [
+     [
+      null,
+      57090,
+      61056
+     ],
+     [
+      null,
+      46225,
+      49440
+     ],
+     [
+      null,
+      57155,
+      61152
+     ],
+     [
+      null,
+      80440,
+      86016
+     ],
+     [
+      null,
+      53850,
+      57600
+     ],
+     [
+      null,
+      15174,
+      19584
+     ],
+     [
+      null,
+      22830,
+      33216
+     ],
+     [
+      null,
+      33510,
+      35904
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 34,
+    "gpu_p95": 33.736,
+    "cpu": 22.8,
+    "gpu": 24.924,
+    "calls": 781.0,
+    "tris": 3018351.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 31.8,
+    "gpu_p95": 28.85,
+    "cpu": 22.5,
+    "gpu": 20.225,
+    "calls": 773.0,
+    "tris": 2614383.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r2-p3-tier.json.gz",
+   "flag": "tier",
+   "rep": 2,
+   "pos": 3,
+   "inv": {
+    "meshes": 8,
+    "verts": 366274,
+    "tris": 403968,
+    "perMesh": [
+     [
+      null,
+      57090,
+      61056
+     ],
+     [
+      null,
+      46225,
+      49440
+     ],
+     [
+      null,
+      57155,
+      61152
+     ],
+     [
+      null,
+      80440,
+      86016
+     ],
+     [
+      null,
+      53850,
+      57600
+     ],
+     [
+      null,
+      15174,
+      19584
+     ],
+     [
+      null,
+      22830,
+      33216
+     ],
+     [
+      null,
+      33510,
+      35904
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 88.7,
+    "gpu_p95": 96.814,
+    "cpu": 39.8,
+    "gpu": 44.4715,
+    "calls": 780.0,
+    "tris": 3018279.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 74.3,
+    "gpu_p95": 77.583,
+    "cpu": 40.650000000000006,
+    "gpu": 36.117000000000004,
+    "calls": 772.0,
+    "tris": 2614311.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r2-p4-trim.json.gz",
+   "flag": "trim",
+   "rep": 2,
+   "pos": 4,
+   "inv": {
+    "meshes": 8,
+    "verts": 424148,
+    "tris": 467904,
+    "perMesh": [
+     [
+      null,
+      66605,
+      71232
+     ],
+     [
+      null,
+      55470,
+      59328
+     ],
+     [
+      null,
+      65320,
+      69888
+     ],
+     [
+      null,
+      90495,
+      96768
+     ],
+     [
+      null,
+      62825,
+      67200
+     ],
+     [
+      null,
+      17703,
+      22848
+     ],
+     [
+      null,
+      26635,
+      38752
+     ],
+     [
+      null,
+      39095,
+      41888
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 35.7,
+    "gpu_p95": 33.106,
+    "cpu": 22.75,
+    "gpu": 25.411,
+    "calls": 782.0,
+    "tris": 3082359.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 35.5,
+    "gpu_p95": 27.145,
+    "cpu": 22.8,
+    "gpu": 20.242,
+    "calls": 774.0,
+    "tris": 2614455.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r2-p5-full.json.gz",
+   "flag": "full",
+   "rep": 2,
+   "pos": 5,
+   "inv": {
+    "meshes": 8,
+    "verts": 482022,
+    "tris": 531840,
+    "perMesh": [
+     [
+      null,
+      76120,
+      81408
+     ],
+     [
+      null,
+      64715,
+      69216
+     ],
+     [
+      null,
+      73485,
+      78624
+     ],
+     [
+      null,
+      100550,
+      107520
+     ],
+     [
+      null,
+      71800,
+      76800
+     ],
+     [
+      null,
+      20232,
+      26112
+     ],
+     [
+      null,
+      30440,
+      44288
+     ],
+     [
+      null,
+      44680,
+      47872
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 34.3,
+    "gpu_p95": 40.833,
+    "cpu": 23.5,
+    "gpu": 25.4255,
+    "calls": 782.0,
+    "tris": 3146295.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 33.8,
+    "gpu_p95": 32.226,
+    "cpu": 23.55,
+    "gpu": 19.938000000000002,
+    "calls": 774.0,
+    "tris": 2614455.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r3-p0-full.json.gz",
+   "flag": "full",
+   "rep": 3,
+   "pos": 0,
+   "inv": {
+    "meshes": 8,
+    "verts": 482022,
+    "tris": 531840,
+    "perMesh": [
+     [
+      null,
+      76120,
+      81408
+     ],
+     [
+      null,
+      64715,
+      69216
+     ],
+     [
+      null,
+      73485,
+      78624
+     ],
+     [
+      null,
+      100550,
+      107520
+     ],
+     [
+      null,
+      71800,
+      76800
+     ],
+     [
+      null,
+      20232,
+      26112
+     ],
+     [
+      null,
+      30440,
+      44288
+     ],
+     [
+      null,
+      44680,
+      47872
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 35.5,
+    "gpu_p95": 44.926,
+    "cpu": 25.45,
+    "gpu": 26.8065,
+    "calls": 782.0,
+    "tris": 3146295.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 38.4,
+    "gpu_p95": 34.4,
+    "cpu": 25.8,
+    "gpu": 21.5535,
+    "calls": 774.0,
+    "tris": 2614455.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r3-p1-trim.json.gz",
+   "flag": "trim",
+   "rep": 3,
+   "pos": 1,
+   "inv": {
+    "meshes": 8,
+    "verts": 424148,
+    "tris": 467904,
+    "perMesh": [
+     [
+      null,
+      66605,
+      71232
+     ],
+     [
+      null,
+      55470,
+      59328
+     ],
+     [
+      null,
+      65320,
+      69888
+     ],
+     [
+      null,
+      90495,
+      96768
+     ],
+     [
+      null,
+      62825,
+      67200
+     ],
+     [
+      null,
+      17703,
+      22848
+     ],
+     [
+      null,
+      26635,
+      38752
+     ],
+     [
+      null,
+      39095,
+      41888
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 43,
+    "gpu_p95": 56.428,
+    "cpu": 25.7,
+    "gpu": 25.813000000000002,
+    "calls": 780.0,
+    "tris": 3082215.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 43.3,
+    "gpu_p95": 40.666,
+    "cpu": 25.6,
+    "gpu": 20.834,
+    "calls": 772.0,
+    "tris": 2614311.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r3-p2-tier.json.gz",
+   "flag": "tier",
+   "rep": 3,
+   "pos": 2,
+   "inv": {
+    "meshes": 8,
+    "verts": 366274,
+    "tris": 403968,
+    "perMesh": [
+     [
+      null,
+      57090,
+      61056
+     ],
+     [
+      null,
+      46225,
+      49440
+     ],
+     [
+      null,
+      57155,
+      61152
+     ],
+     [
+      null,
+      80440,
+      86016
+     ],
+     [
+      null,
+      53850,
+      57600
+     ],
+     [
+      null,
+      15174,
+      19584
+     ],
+     [
+      null,
+      22830,
+      33216
+     ],
+     [
+      null,
+      33510,
+      35904
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 42.6,
+    "gpu_p95": 50.511,
+    "cpu": 23.45,
+    "gpu": 23.305999999999997,
+    "calls": 783.0,
+    "tris": 3018495.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 41.1,
+    "gpu_p95": 39.765,
+    "cpu": 23.55,
+    "gpu": 19.945,
+    "calls": 775.0,
+    "tris": 2614527.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r3-p3-tier.json.gz",
+   "flag": "tier",
+   "rep": 3,
+   "pos": 3,
+   "inv": {
+    "meshes": 8,
+    "verts": 366274,
+    "tris": 403968,
+    "perMesh": [
+     [
+      null,
+      57090,
+      61056
+     ],
+     [
+      null,
+      46225,
+      49440
+     ],
+     [
+      null,
+      57155,
+      61152
+     ],
+     [
+      null,
+      80440,
+      86016
+     ],
+     [
+      null,
+      53850,
+      57600
+     ],
+     [
+      null,
+      15174,
+      19584
+     ],
+     [
+      null,
+      22830,
+      33216
+     ],
+     [
+      null,
+      33510,
+      35904
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 25.4,
+    "gpu_p95": 23.503,
+    "cpu": 19.15,
+    "gpu": 17.268,
+    "calls": 784.0,
+    "tris": 3018567.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 24.8,
+    "gpu_p95": 20.231,
+    "cpu": 19.7,
+    "gpu": 16.178,
+    "calls": 776.0,
+    "tris": 2614599.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r3-p4-trim.json.gz",
+   "flag": "trim",
+   "rep": 3,
+   "pos": 4,
+   "inv": {
+    "meshes": 8,
+    "verts": 424148,
+    "tris": 467904,
+    "perMesh": [
+     [
+      null,
+      66605,
+      71232
+     ],
+     [
+      null,
+      55470,
+      59328
+     ],
+     [
+      null,
+      65320,
+      69888
+     ],
+     [
+      null,
+      90495,
+      96768
+     ],
+     [
+      null,
+      62825,
+      67200
+     ],
+     [
+      null,
+      17703,
+      22848
+     ],
+     [
+      null,
+      26635,
+      38752
+     ],
+     [
+      null,
+      39095,
+      41888
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 25.8,
+    "gpu_p95": 23.771,
+    "cpu": 18.6,
+    "gpu": 17.555,
+    "calls": 782.0,
+    "tris": 3082359.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 24.9,
+    "gpu_p95": 20.5,
+    "cpu": 18.7,
+    "gpu": 15.488499999999998,
+    "calls": 774.0,
+    "tris": 2614455.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  },
+  {
+   "conds": [
+    "all",
+    "noplants"
+   ],
+   "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gpuCoverage": {
+    "total": 600,
+    "valid": 600,
+    "disjoint": 0,
+    "lost": 0,
+    "byCond": {
+     "0": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     },
+     "1": {
+      "total": 300,
+      "valid": 300,
+      "disjoint": 0,
+      "lost": 0
+     }
+    }
+   },
+   "distId": {
+    "dist": "dist-px6",
+    "srcSha": "78fc872c2180849b5d6d5b78113c803d319a7806",
+    "srcShaFrom": "--src-sha",
+    "files": 1914,
+    "bytes": 63549065,
+    "sha256": "21b79eb1c698c2c21521d2f7686b61926973198505af12d07b359e4f3a193810"
+   },
+   "file": "run-r3-p5-full.json.gz",
+   "flag": "full",
+   "rep": 3,
+   "pos": 5,
+   "inv": {
+    "meshes": 8,
+    "verts": 482022,
+    "tris": 531840,
+    "perMesh": [
+     [
+      null,
+      76120,
+      81408
+     ],
+     [
+      null,
+      64715,
+      69216
+     ],
+     [
+      null,
+      73485,
+      78624
+     ],
+     [
+      null,
+      100550,
+      107520
+     ],
+     [
+      null,
+      71800,
+      76800
+     ],
+     [
+      null,
+      20232,
+      26112
+     ],
+     [
+      null,
+      30440,
+      44288
+     ],
+     [
+      null,
+      44680,
+      47872
+     ]
+    ]
+   },
+   "canvas": [
+    986,
+    802
+   ],
+   "all": {
+    "cpu_p95": 29,
+    "gpu_p95": 25.34,
+    "cpu": 19.8,
+    "gpu": 18.141,
+    "calls": 780.0,
+    "tris": 3146151.0,
+    "n": 300,
+    "ngpu": 300
+   },
+   "noplants": {
+    "cpu_p95": 27.8,
+    "gpu_p95": 23.268,
+    "cpu": 20.3,
+    "gpu": 16.294,
+    "calls": 772.0,
+    "tris": 2614311.0,
+    "n": 300,
+    "ngpu": 300
+   }
+  }
+ ],
+ "flags": [
+  "full",
+  "trim",
+  "tier"
+ ],
+ "full": {
+  "cpu_all": {
+   "median": 20.625,
+   "values": [
+    17.55,
+    20.65,
+    20.6,
+    23.5,
+    25.45,
+    19.8
+   ]
+  },
+  "gpu_all": {
+   "median": 21.08175,
+   "values": [
+    19.2035,
+    21.2335,
+    20.93,
+    25.4255,
+    26.8065,
+    18.141
+   ]
+  },
+  "cpu_plants": {
+   "median": -0.32500000000000107,
+   "values": [
+    -0.3000000000000007,
+    -0.7000000000000028,
+    0.0,
+    -0.05000000000000071,
+    -0.3500000000000014,
+    -0.5
+   ]
+  },
+  "gpu_plants": {
+   "median": 3.5592499999999987,
+   "values": [
+    3.8059999999999974,
+    3.3125,
+    2.9364999999999988,
+    5.487499999999997,
+    5.253,
+    1.8469999999999978
+   ]
+  },
+  "cpu_all_p95": {
+   "median": 32.95,
+   "values": [
+    26.4,
+    31.6,
+    34.4,
+    34.3,
+    35.5,
+    29
+   ]
+  },
+  "gpu_all_p95": {
+   "median": 38.425,
+   "values": [
+    27.751,
+    36.017,
+    41.06,
+    40.833,
+    44.926,
+    25.34
+   ]
+  },
+  "tris_all": {
+   "median": 3146223.0,
+   "values": [
+    3146439.0,
+    3146151.0,
+    3146151.0,
+    3146295.0,
+    3146295.0,
+    3146151.0
+   ]
+  },
+  "plant_verts": {
+   "median": 482022.0,
+   "values": [
+    482022,
+    482022,
+    482022,
+    482022,
+    482022,
+    482022
+   ]
+  },
+  "plant_tris": {
+   "median": 531840.0,
+   "values": [
+    531840,
+    531840,
+    531840,
+    531840,
+    531840,
+    531840
+   ]
+  },
+  "calls_all": {
+   "median": 781.0,
+   "values": [
+    784.0,
+    780.0,
+    780.0,
+    782.0,
+    782.0,
+    780.0
+   ]
+  }
+ },
+ "trim": {
+  "cpu_all": {
+   "median": 22.825,
+   "values": [
+    21.35,
+    22.9,
+    23.85,
+    22.75,
+    25.7,
+    18.6
+   ]
+  },
+  "gpu_all": {
+   "median": 24.42875,
+   "values": [
+    23.086,
+    23.7755,
+    25.082,
+    25.411,
+    25.813000000000002,
+    17.555
+   ]
+  },
+  "cpu_plants": {
+   "median": -0.07499999999999929,
+   "values": [
+    -0.14999999999999858,
+    -0.20000000000000284,
+    0.75,
+    -0.05000000000000071,
+    0.09999999999999787,
+    -0.09999999999999787
+   ]
+  },
+  "gpu_plants": {
+   "median": 4.745499999999998,
+   "values": [
+    4.769499999999997,
+    3.974499999999999,
+    4.721499999999999,
+    5.1690000000000005,
+    4.979000000000003,
+    2.0665000000000013
+   ]
+  },
+  "cpu_all_p95": {
+   "median": 34.1,
+   "values": [
+    31.5,
+    32.5,
+    42.3,
+    35.7,
+    43,
+    25.8
+   ]
+  },
+  "gpu_all_p95": {
+   "median": 35.528999999999996,
+   "values": [
+    31.574,
+    37.952,
+    43.496,
+    33.106,
+    56.428,
+    23.771
+   ]
+  },
+  "tris_all": {
+   "median": 3082359.0,
+   "values": [
+    3082359.0,
+    3082287.0,
+    3082431.0,
+    3082359.0,
+    3082215.0,
+    3082359.0
+   ]
+  },
+  "plant_verts": {
+   "median": 424148.0,
+   "values": [
+    424148,
+    424148,
+    424148,
+    424148,
+    424148,
+    424148
+   ]
+  },
+  "plant_tris": {
+   "median": 467904.0,
+   "values": [
+    467904,
+    467904,
+    467904,
+    467904,
+    467904,
+    467904
+   ]
+  },
+  "calls_all": {
+   "median": 782.0,
+   "values": [
+    782.0,
+    781.0,
+    783.0,
+    782.0,
+    780.0,
+    782.0
+   ]
+  }
+ },
+ "tier": {
+  "cpu_all": {
+   "median": 22.700000000000003,
+   "values": [
+    22.6,
+    21.9,
+    22.8,
+    39.8,
+    23.45,
+    19.15
+   ]
+  },
+  "gpu_all": {
+   "median": 23.45075,
+   "values": [
+    23.438,
+    23.463500000000003,
+    24.924,
+    44.4715,
+    23.305999999999997,
+    17.268
+   ]
+  },
+  "cpu_plants": {
+   "median": -0.02500000000000213,
+   "values": [
+    0.3000000000000007,
+    0.04999999999999716,
+    0.3000000000000007,
+    -0.8500000000000085,
+    -0.10000000000000142,
+    -0.5500000000000007
+   ]
+  },
+  "gpu_plants": {
+   "median": 4.0565000000000015,
+   "values": [
+    3.6335000000000015,
+    4.479500000000002,
+    4.698999999999998,
+    8.354499999999994,
+    3.360999999999997,
+    1.0899999999999999
+   ]
+  },
+  "cpu_all_p95": {
+   "median": 35.15,
+   "values": [
+    36.3,
+    31.7,
+    34,
+    88.7,
+    42.6,
+    25.4
+   ]
+  },
+  "gpu_all_p95": {
+   "median": 36.23,
+   "values": [
+    38.724,
+    30.143,
+    33.736,
+    96.814,
+    50.511,
+    23.503
+   ]
+  },
+  "tris_all": {
+   "median": 3018423.0,
+   "values": [
+    3018351.0,
+    3018495.0,
+    3018351.0,
+    3018279.0,
+    3018495.0,
+    3018567.0
+   ]
+  },
+  "plant_verts": {
+   "median": 366274.0,
+   "values": [
+    366274,
+    366274,
+    366274,
+    366274,
+    366274,
+    366274
+   ]
+  },
+  "plant_tris": {
+   "median": 403968.0,
+   "values": [
+    403968,
+    403968,
+    403968,
+    403968,
+    403968,
+    403968
+   ]
+  },
+  "calls_all": {
+   "median": 782.0,
+   "values": [
+    781.0,
+    783.0,
+    781.0,
+    780.0,
+    783.0,
+    784.0
+   ]
+  }
+ },
+ "deltas": {
+  "trim": {
+   "cpu_all": [
+    3.0249999999999986,
+    1.25,
+    -0.4750000000000014
+   ],
+   "gpu_all": [
+    3.212250000000001,
+    2.0687500000000014,
+    -0.789749999999998
+   ],
+   "cpu_plants": [
+    0.32500000000000107,
+    0.375,
+    0.4250000000000007
+   ],
+   "gpu_plants": [
+    0.8127499999999994,
+    0.7332500000000017,
+    -0.027249999999996888
+   ],
+   "cpu_all_p95": [
+    3.0,
+    4.650000000000006,
+    2.1499999999999986
+   ],
+   "gpu_all_p95": [
+    2.878999999999998,
+    -2.6454999999999984,
+    4.966499999999996
+   ]
+  },
+  "tier": {
+   "cpu_all": [
+    3.1499999999999986,
+    9.249999999999996,
+    -1.3250000000000028
+   ],
+   "gpu_all": [
+    3.2322500000000005,
+    11.52,
+    -2.18675
+   ],
+   "cpu_plants": [
+    0.6750000000000007,
+    -0.25000000000000355,
+    0.09999999999999964
+   ],
+   "gpu_plants": [
+    0.49725000000000286,
+    2.3147499999999983,
+    -1.3245000000000005
+   ],
+   "cpu_all_p95": [
+    5.0,
+    27.000000000000007,
+    1.75
+   ],
+   "gpu_all_p95": [
+    2.5494999999999948,
+    24.32849999999999,
+    1.8740000000000023
+   ]
+  }
+ },
+ "aa": {
+  "full": [
+   {
+    "cpu_all": 3.099999999999998,
+    "gpu_all": 2.030000000000001,
+    "cpu_plants": 0.40000000000000213,
+    "gpu_plants": 0.4934999999999974,
+    "cpu_all_p95": 5.200000000000003,
+    "gpu_all_p95": 8.266000000000002
+   },
+   {
+    "cpu_all": 2.8999999999999986,
+    "gpu_all": 4.4955,
+    "cpu_plants": 0.05000000000000071,
+    "gpu_plants": 2.5509999999999984,
+    "cpu_all_p95": 0.10000000000000142,
+    "gpu_all_p95": 0.22700000000000387
+   },
+   {
+    "cpu_all": 5.649999999999999,
+    "gpu_all": 8.665500000000002,
+    "cpu_plants": 0.14999999999999858,
+    "gpu_plants": 3.4060000000000024,
+    "cpu_all_p95": 6.5,
+    "gpu_all_p95": 19.586000000000002
+   }
+  ],
+  "trim": [
+   {
+    "cpu_all": 1.5499999999999972,
+    "gpu_all": 0.6895000000000024,
+    "cpu_plants": 0.05000000000000426,
+    "gpu_plants": 0.7949999999999982,
+    "cpu_all_p95": 1.0,
+    "gpu_all_p95": 6.377999999999997
+   },
+   {
+    "cpu_all": 1.1000000000000014,
+    "gpu_all": 0.3290000000000006,
+    "cpu_plants": 0.8000000000000007,
+    "gpu_plants": 0.44750000000000156,
+    "cpu_all_p95": 6.599999999999994,
+    "gpu_all_p95": 10.39
+   },
+   {
+    "cpu_all": 7.099999999999998,
+    "gpu_all": 8.258000000000003,
+    "cpu_plants": 0.19999999999999574,
+    "gpu_plants": 2.9125000000000014,
+    "cpu_all_p95": 17.2,
+    "gpu_all_p95": 32.657
+   }
+  ],
+  "tier": [
+   {
+    "cpu_all": 0.7000000000000028,
+    "gpu_all": 0.02550000000000452,
+    "cpu_plants": 0.25000000000000355,
+    "gpu_plants": 0.8460000000000001,
+    "cpu_all_p95": 4.599999999999998,
+    "gpu_all_p95": 8.580999999999996
+   },
+   {
+    "cpu_all": 16.999999999999996,
+    "gpu_all": 19.5475,
+    "cpu_plants": 1.1500000000000092,
+    "gpu_plants": 3.6554999999999964,
+    "cpu_all_p95": 54.7,
+    "gpu_all_p95": 63.077999999999996
+   },
+   {
+    "cpu_all": 4.300000000000001,
+    "gpu_all": 6.037999999999997,
+    "cpu_plants": 0.4499999999999993,
+    "gpu_plants": 2.2709999999999972,
+    "cpu_all_p95": 17.200000000000003,
+    "gpu_all_p95": 27.008000000000003
+   }
+  ]
+ }
+}

@@ -11,6 +11,7 @@ import type { Viewer } from '../render/viewer';
 
 const LIVE = fishLive.live as Record<string, { look: string }>;
 const swapped = new Set<string>();
+const attempted = new Set<string>();   // species ensureLive has finished with, loaded or not (a failed load keeps the old look for good, so the card stops waiting)
 const photofish = () => import('./photofish');
 
 /** Loads the build-B art for the live species among `ids` (all of them if `ids` is undefined) and swaps them in. Resolves to the species ids that changed look. */
@@ -18,10 +19,29 @@ export async function ensureLive(ids?: Iterable<string>): Promise<string[]> {
   const want = [...new Set(ids ?? Object.keys(LIVE))].filter(id => LIVE[id] && !swapped.has(id));
   if (!want.length) return [];
   const arts = new Map(want.map(id => [id, getSpecies(LIVE[id].look)?.art ?? '']));
-  const done = await (await photofish()).loadPhotoFish(new Set(arts.values()));
+  let done = new Set<string>();
+  try { done = await (await photofish()).loadPhotoFish(new Set(arts.values())); } finally { for (const id of want) attempted.add(id); }
   const changed: string[] = [];
   for (const id of want) if (done.has(arts.get(id)!) && goLive(id, LIVE[id].look)) { swapped.add(id); changed.push(id); }
   return changed;
+}
+
+/**
+ * QA21 (R352): true while an approved build-B species still carries its OLD look (its build-B art has not loaded yet and has not failed). A picker card
+ * keys its picture by the species' look, which goLive only changes once the art is in, so until then the card showed the old model's baked still and
+ * swapped to the new one a moment later (Nathan's phone, 2026-12-11). Cards draw a neutral placeholder while this is true. Never true for a species that
+ * is not in fishLive.json, or one that names itself as its look.
+ */
+export const livePending = (id: string): boolean => !!LIVE[id] && LIVE[id].look !== id && !swapped.has(id) && !attempted.has(id);
+
+/**
+ * QA21 block 2: what a picker card draws, read in ONE step from the species as it is now (readiness and look together). A card's own load can win the
+ * race against the parent's bulk load and swap the species before the parent re-renders, so the look the parent passed down can be stale: the species'
+ * current look decides. An explicit `art` override (a GloFish form row) keeps the look it was given and never waits.
+ */
+export function cardSnapshot(id: string, look: string, art?: string): { wait: boolean; look: string } {
+  if (art) return { wait: false, look };
+  return { wait: livePending(id), look: getSpecies(id)?.look ?? look };
 }
 
 /** `?photoart`: every build-B fish, approved or not, plus the orchid dottyback cutout. */

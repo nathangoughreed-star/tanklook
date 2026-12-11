@@ -105,7 +105,7 @@
     9.65,
     10.49,
     11.04,
-    11.083,
+    12.0,
     12.33,
     12.15,
     11.88,
@@ -990,9 +990,20 @@
       245.0
      ]
     ],
-    "ver": "177099ae"
+    "ver": "ae1e2211"
    },
-   "fit": "{'thick': 0.95, 'pedT': 0.3, 'rmsPctSL': 0.5, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}"
+   "fit": "{'thick': 0.95, 'pedT': 0.3, 'rmsPctSL': 0.5, 'note': 'least-squares fit of fish3d sections() half-thickness to the top-view half-width'}",
+   "pipeline": {
+    "rev": 1,
+    "built": "2026-12-11",
+    "lessons": [
+     "root-band-soft",
+     "front-mouth-wide-pass",
+     "cutout-colour-bleed",
+     "sheet-fix",
+     "fin-tone"
+    ]
+   }
   }
  },
  "reliability": {

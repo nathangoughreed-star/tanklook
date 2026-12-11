@@ -1,0 +1,179 @@
+{
+ "version": 10,
+ "name": "My animal tank",
+ "units": "in",
+ "tanks": [
+  {
+   "tank": {
+    "L": 612.3,
+    "H": 318.8,
+    "D": 307.5
+   },
+   "customTank": {
+    "name": "Custom 24 x 12 x 12 in"
+   },
+   "camera": {
+    "dist": 3000,
+    "az": 15,
+    "el": 8,
+    "zoom": 0.15
+   },
+   "render": {
+    "edge": "a2c",
+    "grid": false,
+    "rim": true,
+    "edges": true,
+    "beams": false,
+    "pop": 0.15,
+    "bg": "none",
+    "bgSides": [
+     "back"
+    ],
+    "bgArc": 145,
+    "bgImages": [],
+    "glass": "auto",
+    "glassType": "standard"
+   },
+   "light": {
+    "type": "flat",
+    "count": 2,
+    "rows": 1,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 52,
+    "bright": 1,
+    "kelvin": 6500,
+    "room": 0.15,
+    "roomAuto": true,
+    "height": 50
+   },
+   "substrate": {
+    "show": false,
+    "type": "gravel",
+    "custom": {
+     "grains": [
+      {
+       "grain": "sand",
+       "color": "#cbb894",
+       "share": 100
+      }
+     ],
+     "mix": 0.5
+    },
+    "fl": 25.4,
+    "fr": 25.4,
+    "bl": 76.19999999999999,
+    "br": 76.19999999999999
+   },
+   "layout": {
+    "id": "none",
+    "seed": 1,
+    "dens": {
+     "hard": 2,
+     "plant": 2,
+     "animal": 0
+    }
+   },
+   "terrain": {
+    "on": false,
+    "cols": 7,
+    "rows": 0,
+    "h": [],
+    "pools": []
+   },
+   "water": {
+    "on": true,
+    "level": 1,
+    "color": "#7fb8a8",
+    "opacity": 0,
+    "salt": true
+   },
+   "lid": "glass",
+   "stand": {
+    "show": false,
+    "height": 762,
+    "finish": "black",
+    "style": "cabinet",
+    "table": {
+     "shape": "rect",
+     "L": 914.4,
+     "D": 457.2,
+     "x": 0,
+     "z": 0
+    },
+    "need": "ask"
+   },
+   "wall": {
+    "show": false,
+    "side": "back",
+    "color": "#d8d2c6"
+   },
+   "person": {
+    "show": false,
+    "height": 1750,
+    "side": "left"
+   },
+   "backdrop": {
+    "kind": "none",
+    "depth": 50,
+    "seed": 1
+   },
+   "grow": {
+    "feed": "low",
+    "time": 0,
+    "mode": "rel"
+   },
+   "condition": {
+    "level": 0
+   },
+   "fish": [
+    {
+     "id": 1,
+     "species": "ocellaris",
+     "x": 79.25966311125084,
+     "y": 90.48459515739816,
+     "depth": 243.99237987294327,
+     "yaw": -177,
+     "pitch": -6,
+     "roll": 1,
+     "bend": -0.27,
+     "tl": 101,
+     "fin": 0.88,
+     "uid": "f4k48c3u8l55"
+    },
+    {
+     "id": 2,
+     "species": "ocellaris",
+     "x": 499.45995963667514,
+     "y": 38.024485025719194,
+     "depth": 167.458125257981,
+     "yaw": 163,
+     "pitch": 7,
+     "roll": -1,
+     "bend": -0.12,
+     "tl": 101,
+     "fin": 0.49,
+     "uid": "f4k48c5ias56"
+    }
+   ],
+   "items": [],
+   "stockFirst": true,
+   "product": {
+    "model": "g15"
+   },
+   "tech": {
+    "rows": {
+     "filter": "hob"
+    },
+    "preset": "custom",
+    "filters": [
+     {
+      "kind": "hob"
+     }
+    ]
+   }
+  }
+ ],
+ "active": 0,
+ "camLock": true
+}

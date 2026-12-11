@@ -220,6 +220,8 @@ if spec.get('card_sheet'):   # the body card from a sheet whose panel 1 has the 
                 upd_ = hs_ & (den_ > 0); sub_[upd_] = num_[upd_] / den_[upd_, None]; w_[upd_] = 1.0
             ca_[y0h_:y1h_, x0h_:x1h_] = np.where(hs_[..., None], sub_, ca_[y0h_:y1h_, x0h_:x1h_])
             cs_ = Image.fromarray(np.clip(ca_, 0, 255).astype(np.uint8)); print('card sheet: %d black flank px filled' % hole_.sum())
+    if spec.get('ghost_clean', 0) and (spec.get('pectoral') or {}).get('poly'):   # QA22 / R353 (method row 90): the finless flank keeps the pectoral's thin edge; it shows as a ghost fin beside the 3D one
+        import fishghost; cs_, ng_ = fishghost.clean(cs_, sheet, spec['pectoral']['poly'], spec['pectoral']['root'][0], LM['ped'][0] + 10); print('ghost fin: %d ring px cleaned in the card sheet%s' % (ng_, '' if ng_ else ' (skipped: no clean flank to copy)'))
     sqc = Image.new('RGB', (N, N)); sqc.paste(cs_.crop((0, 0, cs_.width, sy1 + 8)), (0, 0))
     side_card = os.path.join(work, 'side_full_card.png'); sqc.save(side_card)
     if spec.get('root_band', 1): import fishroot; print('root band: %d px darkened in side_full_card.png' % fishroot.smooth_root(side_card, LM['ped']))

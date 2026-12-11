@@ -26,6 +26,7 @@ import { leafAlgaeShader } from './algae';
 import { JET_REACH, JET_SPREAD, MAX_JETS, strongest, type FlowJet } from '../scene/flow';
 import { FX, onFx } from './fx';
 import { withPL1 } from '../art/plantPL1';
+import { roundStalkOn } from '../scene/roundstalkFlag';
 import { WHITE_UV, cellIndex, rectUV, strapAlong, texOf } from '../art/plantTex';
 import MARIMO_TEX from '../data/plantart/marimo.json';
 /** The marimo's own texture (R182, scripts/marimo-skin.py): the skin's rect, the fringe cards', the share of a card below the ball's outline, its width / height. */
@@ -44,7 +45,7 @@ const JMOSS = JMOSS_TEX as unknown as { mat: Rect4; mats: Rect4[]; matCover: num
  *  vertex colour is white, carrying only the form shading, tint and jitter), 'lum' = the texture's light and dark over
  *  the species' own vertex colours (the default since 2026-11-26: Nathan, 'too pale': the sheets' own greens are pale lime;
  *  lum keeps the approved species palette and the painted detail), 'off' = vertex colours alone, as before the textures. */
-export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2, pl1: '', pl1Detail: 0.4, pl1Gate: 'tier' as 'tier' | 'count' | 'off' };
+export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2, pl1: '', pl1Detail: 0.4, pl1Gate: 'tier' as 'tier' | 'count' | 'off', /** PL4 (R356): ?roundstalk, a petiole leaf's bare stalk as a round tube */ roundStalk: roundStalkOn() };
 // (VP2: how strongly neighbouring stems differ, 2 = shipped (Nathan's pick), 1 = the first cut, 0 = off; the dev server takes ?vp2=N for the A/B strips)
 if (import.meta.env?.DEV && typeof location !== 'undefined') { const q = Number(new URLSearchParams(location.search).get('vp2')); if (Number.isFinite(q) && new URLSearchParams(location.search).has('vp2')) plant3d.stemVar = q; }
 /** 'lum' mode: no channel of the texture's mean counts as darker than this share of its luminance (see the leaf colours). */
@@ -134,6 +135,25 @@ class Sheets {
     this.sides(p, c, rows, cols, back, tg, pb, uv);
     this.jit?.(this.col, c0);
   }
+  /** PL4: a tapered round tube (diameter d0 at the first point to d1 at the last, `R` sides, `N` rings) through the centreline `pts`, merged into this sheet's own arrays. `tg(s, centre)` tags each ring (s = 0 base .. 1 tip). */
+  tube(pts: THREE.Vector3[], d0: number, d1: number, col: THREE.Color, N: number, R: number, tg: (s: number, c: THREE.Vector3) => Tag) {
+    const curve = new THREE.CatmullRomCurve3(pts), o = this.pos.length / 3, c = new THREE.Vector3(), d = new THREE.Vector3(), n1 = new THREE.Vector3(), n2 = new THREE.Vector3();
+    for (let k = 0; k <= N; k++) {
+      const s = k / N; curve.getPoint(s, c); curve.getTangent(s, d);
+      if (k === 0) { const a = Math.abs(d.x) < 0.6 ? V(1, 0, 0) : V(0, 0, 1); n1.crossVectors(d, a).normalize(); } else n1.addScaledVector(d, -n1.dot(d)).normalize(); // (parallel transport: no twist along the stalk)
+      n2.crossVectors(d, n1);
+      const rad = (d0 + (d1 - d0) * s) / 2, t = tg(s, c);
+      for (let j = 0; j < R; j++) {
+        const a = (j / R) * Math.PI * 2, ca = Math.cos(a) * rad, sa = Math.sin(a) * rad;
+        this.pos.push(c.x + n1.x * ca + n2.x * sa, c.y + n1.y * ca + n2.y * sa, c.z + n1.z * ca + n2.z * sa); this.col.push(col.r, col.g, col.b); this.uv.push(WHITE_UV[0], WHITE_UV[1]);
+        this.anc.push(t.anc.x, t.anc.y, t.anc.z); this.gr.push(t.a, t.w); this.pc.push(t.pc); this.par.push(t.par); this.apar.push(t.apar); this.em.push(t.em ?? 0);
+      }
+    }
+    for (let k = 0; k < N; k++) for (let j = 0; j < R; j++) {
+      const a = o + k * R + j, a1 = o + k * R + (j + 1) % R, b = a + R, b1 = a1 + R;
+      this.idx.push(a, a1, b, a1, b1, b);
+    }
+  }
   private sides(p: THREE.Vector3[], c: THREE.Color[], rows: number, cols: number, back: THREE.Color[] | undefined, tg: Tag[], pb?: THREE.Vector3[], uv?: { f: number[]; b: number[] }) {
     for (const side of back ? [0, 1] : [0]) {
       const o = this.pos.length / 3;
@@ -200,6 +220,8 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
   if (f.rib) us.splice(us.length >> 1, 1, -0.07, 0, 0.07);
   // rows: a few up the bare stalk (a narrow strip in the stalk colour), then the blade
   const NS = f.seg[0], NP = f.pet > 0 ? 3 : 0, NC = us.length, rows = NP + NS + 1, W = L * f.wid, SW = Math.max(0.6, W * 0.07 * (f.stalkW ?? 1));
+  // PL4 (?roundstalk): the bare stalk is a round tube (real petiole: ~3/16 in across at the base of a 12 in sword leaf, 2/3 of that under the blade); the sheet's stalk rows are left out and the blade starts at the tube's width
+  const round = NP > 0 && plant3d.roundStalk, D0 = round ? Math.max(0.5, Math.min(L * 0.016 * (f.stalkW ?? 1), W * 0.5)) : 0, D1 = D0 * 0.67;
   const rib = f.rib ? new THREE.Color(f.rib) : null, stalk = new THREE.Color(stalkCol), pts: THREE.Vector3[] = [], pbs: THREE.Vector3[] = [], cs: THREE.Color[] = [], bs: THREE.Color[] = [];
   const edge = new THREE.Color(cols[0]), mid = new THREE.Color(cols[1]), under = new THREE.Color(f.under), tip = f.tip ? new THREE.Color(f.tip[0]) : null;
   const hx = Math.cos(yaw), hz = Math.sin(yaw), ph = r() * 6.28;
@@ -238,20 +260,21 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
   const c = base.clone(), line: number[] = [], tg: Tag[] = [], own = tag.on ? -1 : out.pieces.length, b0 = base.clone();
   // a strap gets longer: each row shows once the leaf has grown past it, the last stretch tapering in as it comes
   const e = Math.max(1e-4, tag.w * 0.15);
+  const em = tag.em ?? 0, tagAt = (i: number, t: number, at: THREE.Vector3): Tag => tag.on ? { a: tag.a, w: tag.w, anc: tag.anc ?? b0, pc: tag.on.pc, par: tag.on.par, apar: tag.on.par, em }
+    : tag.ext ? { a: tag.a + (tag.w - e) * t, w: e, anc: at.clone(), pc: own, par: i, apar: i, em }
+      : { a: tag.a, w: tag.w, anc: tag.anc ?? b0, pc: own, par: i, apar: 0, em };
   let tPrev = 0;
   for (let i = 0; i < rows; i++) {
     const blade = i >= NP, s = blade ? (i - NP) / NS : 0, t = blade ? f.pet + (1 - f.pet) * s : f.pet * i / NP;
     if (!DK || i <= NP) for (let q = 0; q < 3; q++) c.addScaledVector(dir(tPrev + (t - tPrev) * (q + 0.5) / 3), L * (t - tPrev) / 3); // walk the centreline (a disc stops at the stalk's end)
     tPrev = t;
     line.push(c.x, c.y, c.z);
-    const em = tag.em ?? 0, rowTag: Tag = tag.on ? { a: tag.a, w: tag.w, anc: tag.anc ?? b0, pc: tag.on.pc, par: tag.on.par, apar: tag.on.par, em }
-      : tag.ext ? { a: tag.a + (tag.w - e) * t, w: e, anc: c.clone(), pc: own, par: i, apar: i, em }
-        : { a: tag.a, w: tag.w, anc: tag.anc ?? b0, pc: own, par: i, apar: 0, em };
+    const rowTag = tagAt(i, t, c);
     const d = dir(t);
     // across the blade: horizontal and square to the heading, turned about the midrib by the twist
     // (`face`, lane T2: the blade's upper side turned toward it, e.g. a climber's leaf held flat against its wall)
     const fx = face ? new THREE.Vector3().crossVectors(d, face) : null, side0 = fx && fx.lengthSq() > 0.01 ? fx.normalize() : V(-hz, 0, hx), side = side0.addScaledVector(d, -side0.dot(d)).normalize().applyAxisAngle(d, twist * s), up = new THREE.Vector3().crossVectors(side, d).normalize();
-    const w = !blade ? SW : s >= 1 ? 0 : Math.max(NP ? SW : 0, W * Math.sin(Math.PI * Math.max(1e-3, s) ** f.prof[0]) ** f.prof[1]);
+    const w = !blade ? SW : s >= 1 ? 0 : Math.max(NP ? (round ? D1 : SW) : 0, W * Math.sin(Math.PI * Math.max(1e-3, s) ** f.prof[0]) ** f.prof[1]);
     for (let j = 0; j < NC; j++) {
       const u = us[j];
       const lift = blade ? f.fold * u * u * w / 2 + f.wave[0] * W * Math.abs(u) * Math.sin(s * Math.PI * f.wave[1] + ph + u) + (f.ridge ? f.ridge[1] * W * Math.sin(f.ridge[0] * Math.PI * u) * Math.sin(Math.PI * s) ** 0.7 : 0) : 0;
@@ -307,6 +330,14 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
     }
   }
   if (!tag.on) out.pieces.push(line);
+  if (round) {
+    // the stalk: a tube through the same centreline (rows 0..NP), tagged like the sheet rows it replaces; then drop those rows (the blade's first row sits where the tube ends)
+    const sc = stalk.clone().multiplyScalar(bright), cut = NP * NC, ctr = Array.from({ length: NP + 1 }, (_, i) => V(line[i * 3], line[i * 3 + 1], line[i * 3 + 2]));
+    out.tube(ctr, D0, D1, sc, NP * 2, 5, (s, at) => tagAt(s * NP, f.pet * s, at));
+    pts.splice(0, cut); pbs.splice(0, cut); cs.splice(0, cut); bs.splice(0, cut); tg.splice(0, cut); uvF.splice(0, cut * 2); uvB.splice(0, cut * 2);
+    out.grid(pts, cs, rows - NP, NC, bs, tg, f.thick ? pbs : undefined, tx ? { f: uvB, b: uvF } : { f: uvF, b: uvB });
+    return c;
+  }
   out.grid(pts, cs, rows, NC, bs, tg, f.thick ? pbs : undefined, tx ? { f: uvB, b: uvF } : { f: uvF, b: uvB });
   return c;
 }

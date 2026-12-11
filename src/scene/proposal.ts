@@ -63,6 +63,8 @@ export interface Check { ok: boolean; after: TankSetup; touches: Touches; /** ta
 /** Would applying `p` to `tank` stay inside its scope and keep every lock? Pure. A delta that edits `locks` is itself refused: a proposal never adds (or drops) a lock. */
 export function checkProposal(tank: TankSetup, p: Proposal, lockBase?: TankSetup): Check {
   const base = ensureUids(structuredClone(tank)), raw = previewProposal(base, p), touches = diffTouches(base, raw);
+  // Scope vs locks (QA19 block 3): `touches` / scope come from the RAW delta, locks from the landed (kit-normalized) design. That is deliberate: a kit's bundled light / filter / heater live on
+  // the 'tank' tab (the five tabs have no gear tab), so a tank-scoped kit swap already names the tab that carries the kit gear, and only the LOCK check needs to see the gear itself.
   // QA19 (FC1 G1/G3): Store.update lays a kit's own gear on (holdIntegrated), so the locks and the gear model are checked against the design as it will LAND, not the bare delta
   const after = structuredClone(raw); holdIntegrated(after);
   // PS1: the locks are checked against the design with Discovery-held values laid over it. QA-002: the locks are the UNION of the scene's persistent locks and the equipment model's locked gear (`locksOf`),
@@ -80,17 +82,26 @@ export type ApplyResult =
   | { ok: false; reason: 'stale'; baseRev: number; currentRev: number }
   | { ok: false; reason: 'scope' | 'locks'; outside: Tab[]; violations: Violation[] };
 
-/** Apply `p` to the store's active tank as ONE undo step, after the revision, scope and lock checks. Nothing changes when it refuses. Locks are never added. */
-export function applyProposal(store: Store, p: Proposal): ApplyResult {
+/** QA20 block 2: the ONE pure preparation Apply and the cost preview share: the revision check, the scope and lock check, the gear-model reconcile and dropHeld. Touches nothing; `candidate` is what Apply commits. */
+export type Prepared = { ok: true; candidate: TankSetup; touches: Touches } | Exclude<ApplyResult, { ok: true }>;
+export function prepareProposal(store: Pick<Store, 'rev' | 'tank' | 'effTank'>, p: Proposal): Prepared {
   if (p.baseRev !== store.rev) return { ok: false, reason: 'stale', baseRev: p.baseRev, currentRev: store.rev };
   const c = checkProposal(store.tank, p, store.effTank);
   if (!c.ok) return { ok: false, reason: c.violations.length ? 'locks' : 'scope', outside: c.outside, violations: c.violations };
+  reconcileGearAfterApply(store.tank, c.after);   // QA15 (R349): the equipment model follows the light / filter / heater the proposal put on the design
+  dropHeld(c.after);   // PS1: the held values are real now; the locks stay
+  return { ok: true, candidate: c.after, touches: c.touches };
+}
+
+/** Apply `p` to the store's active tank as ONE undo step, after the revision, scope and lock checks. Nothing changes when it refuses. Locks are never added. */
+export function applyProposal(store: Store, p: Proposal): ApplyResult {
+  const r = prepareProposal(store, p);
+  if (!r.ok) return r;
   store.seal();
   const i = store.scene.active;
-  reconcileGearAfterApply(store.tank, c.after);   // QA15 (R349): the equipment model follows the light / filter / heater the proposal put on the design
-  store.update(s => { dropHeld(c.after); s.tanks[i] = c.after; });   // PS1: the held values are real now; the locks stay
+  store.update(s => { s.tanks[i] = r.candidate; });
   store.seal();
-  return { ok: true, touches: c.touches };
+  return { ok: true, touches: r.touches };
 }
 
 /** The delta that turns `before` into `after` (uid-matched; every other key of `after` that differs is a whole-field set). Used to turn a generator's whole result into a proposal. */
