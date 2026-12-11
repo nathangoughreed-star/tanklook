@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Store } from '../scene/store';
 import type { Viewer } from '../render/viewer';
 import { getSpecies, type Sex } from '../data/species';
-import { ensureLive } from '../art/liveFish';
+import { ensureLive, livePending } from '../art/liveFish';
 import { emptyBrief, rulesOf } from '../scene/brief';
 import { LIMITS } from '../scene/validate';
 import { createFitter } from '../ui/logic/animalPicker';
@@ -52,14 +52,17 @@ const tone = (l: PickRow['level']) => (l === 'problem' ? 'bad' : 'warn');
 const paint = new Map<string, string>();
 const speciesAspectOf = (art: string, dflt: number) => artMeta(art)?.aspect ?? dflt;
 export function FishArt({ id, look, big, art }: { id: string; look: string; big?: boolean; art?: string }) {
+  const wait = !art && livePending(id), [, setLive] = useState(0);   // QA21: an approved build-B species shows no picture (never its old model) until its art is in
+  useEffect(() => { if (!wait) return; let on = true; const bump = () => { if (on) setLive(n => n + 1); }; void ensureLive([id]).then(bump, bump); return () => { on = false; }; }, [id, wait]);
   const known = isBaked(look), baked = `${import.meta.env.BASE_URL}gallery/${encodeURIComponent(look)}.webp`;   // QA6: only a look with a baked file is requested (no 404 for the rest)
-  const [src, setSrc] = useState(known ? baked : '');
-  useEffect(() => { if (known) setSrc(baked); else fallback(); }, [baked, known]);
+  const [src, setSrc] = useState(known && !wait ? baked : '');
+  useEffect(() => { if (wait) setSrc(''); else if (known) setSrc(baked); else fallback(); }, [baked, known, wait]);
   const fallback = () => {
     let u = paint.get(look);
     if (u === undefined) { try { const sp = getSpecies(id)!; u = (sp.kind === 'sessile' ? drawSessileCard(sp.art, 480) : sp.kind === 'snail' ? drawSnailCard(sp.art, 'side', 480) : drawFishCard(art ?? sp.art, art ? speciesAspectOf(art, sp.aspect) : sp.aspect, 480)).toDataURL(); } catch { u = ''; } paint.set(look, u); }
     if (u && u !== src) setSrc(u);
   };
+  if (wait) return <span class={`fishart wait${big ? ' big' : ''}`} aria-hidden="true" />;
   return <img class={`fishart${big ? ' big' : ''}`} src={src || undefined} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={fallback} />;
 }
 

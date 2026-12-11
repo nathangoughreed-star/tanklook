@@ -13,6 +13,7 @@ import { categoriesInScope, SPECIES, searchSpecies, speciesTag, type Category, t
 import galleryLooks from '../data/galleryLooks.json';
 import { drawFishCard } from '../art/placeholder';
 import { SpeciesPreview } from '../render/preview3d';
+import { ensureLive, livePending } from '../art/liveFish';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /** The collage: a spread of every kind, so the first look says "fish, frogs, lizards, snakes, spiders, reef, shrimp". */
@@ -96,6 +97,7 @@ export function attachStockGallery(view: HTMLElement, pick: (id: string) => void
     box.style.setProperty('--ruler', `${pct.toFixed(2)}%`); box.dataset.ruler = pick[1];
   };
   const want = (img: HTMLImageElement, sp: Species, size: readonly [number, number]) => {
+    if (livePending(sp.id)) { img.removeAttribute('src'); img.classList.remove('ready'); const again = () => want(img, sp, size); void ensureLive([sp.id]).then(again, again); return; }   // QA21: an approved build-B fish waits for its art, never showing its old still first
     const key = `${sp.look}@${size[0]}`, have = stills.get(key);
     if (have) { img.src = have; img.classList.add('ready'); ruler(img, sp, stillDims.get(key)!); return; }
     if (!noBake.has(sp.look)) { // the baked still first; a missing file falls through to a live render

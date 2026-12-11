@@ -1,0 +1,110 @@
+{
+ "planted54": {
+  "control": {
+   "mean": 5.663478374481201,
+   "share_gt12": 13.456470385901373,
+   "max_block64": 60.93701171875,
+   "p99": 85.0,
+   "max": 207.0,
+   "pass": false
+  },
+  "trim": {
+   "mean": 5.665989875793457,
+   "share_gt12": 13.4522972487645,
+   "max_block64": 60.933349609375,
+   "p99": 85.0,
+   "max": 207.0,
+   "pass": false,
+   "pass_parts": {
+    "mean<=0.6": false,
+    "share<=2%": false,
+    "block<=10": false
+   }
+  },
+  "tier": {
+   "mean": 5.6670026779174805,
+   "share_gt12": 13.450526826948856,
+   "max_block64": 60.93359375,
+   "p99": 85.0,
+   "max": 207.0,
+   "pass": false,
+   "pass_parts": {
+    "mean<=0.6": false,
+    "share<=2%": false,
+    "block<=10": false
+   }
+  }
+ },
+ "lotus31": {
+  "control": {
+   "mean": 0.0,
+   "share_gt12": 0.0,
+   "max_block64": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "pass": true
+  },
+  "trim": {
+   "mean": 10.681378364562988,
+   "share_gt12": 23.629946432094208,
+   "max_block64": 125.30029296875,
+   "p99": 136.0,
+   "max": 207.0,
+   "pass": false,
+   "pass_parts": {
+    "mean<=0.6": false,
+    "share<=2%": false,
+    "block<=10": false
+   }
+  },
+  "tier": {
+   "mean": 2.497636556625366,
+   "share_gt12": 6.1486749657296915,
+   "max_block64": 18.071044921875,
+   "p99": 38.0,
+   "max": 194.0,
+   "pass": false,
+   "pass_parts": {
+    "mean<=0.6": false,
+    "share<=2%": false,
+    "block<=10": false
+   }
+  }
+ },
+ "mixed8": {
+  "control": {
+   "mean": 0.0010002882918342948,
+   "share_gt12": 0.0,
+   "max_block64": 0.035400390625,
+   "p99": 0.0,
+   "max": 9.0,
+   "pass": true
+  },
+  "trim": {
+   "mean": 0.20779693126678467,
+   "share_gt12": 0.5562918262153946,
+   "max_block64": 5.8837890625,
+   "p99": 3.0,
+   "max": 140.0,
+   "pass": true,
+   "pass_parts": {
+    "mean<=0.6": true,
+    "share<=2%": true,
+    "block<=10": true
+   }
+  },
+  "tier": {
+   "mean": 0.47336527705192566,
+   "share_gt12": 1.1855503229755227,
+   "max_block64": 15.53564453125,
+   "p99": 16.0,
+   "max": 143.0,
+   "pass": false,
+   "pass_parts": {
+    "mean<=0.6": true,
+    "share<=2%": true,
+    "block<=10": false
+   }
+  }
+ }
+}

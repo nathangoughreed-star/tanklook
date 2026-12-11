@@ -10,6 +10,7 @@ import { ensureUids } from './uid';
 import type { Fish, Item, TankSetup } from './types';
 import type { Store } from './store';
 import { reconcileGearAfterApply } from './gearSync';
+import { holdIntegrated } from './integrated';
 
 /** Edits to one keyed list: by uid, so renumbered ids never matter. */
 export interface ListDelta<T> { add?: T[]; remove?: string[]; change?: { uid: string; set: Partial<T> }[] }
@@ -61,7 +62,11 @@ export interface Check { ok: boolean; after: TankSetup; touches: Touches; /** ta
 
 /** Would applying `p` to `tank` stay inside its scope and keep every lock? Pure. A delta that edits `locks` is itself refused: a proposal never adds (or drops) a lock. */
 export function checkProposal(tank: TankSetup, p: Proposal, lockBase?: TankSetup): Check {
-  const base = ensureUids(structuredClone(tank)), after = previewProposal(base, p), touches = diffTouches(base, after);
+  const base = ensureUids(structuredClone(tank)), raw = previewProposal(base, p), touches = diffTouches(base, raw);
+  // Scope vs locks (QA19 block 3): `touches` / scope come from the RAW delta, locks from the landed (kit-normalized) design. That is deliberate: a kit's bundled light / filter / heater live on
+  // the 'tank' tab (the five tabs have no gear tab), so a tank-scoped kit swap already names the tab that carries the kit gear, and only the LOCK check needs to see the gear itself.
+  // QA19 (FC1 G1/G3): Store.update lays a kit's own gear on (holdIntegrated), so the locks and the gear model are checked against the design as it will LAND, not the bare delta
+  const after = structuredClone(raw); holdIntegrated(after);
   // PS1: the locks are checked against the design with Discovery-held values laid over it. QA-002: the locks are the UNION of the scene's persistent locks and the equipment model's locked gear (`locksOf`),
   // always: handing lockViolations an explicit scene-lock object skips its own model merge, so any unrelated scene lock used to let a kept light / filter / heater change.
   const violations = lockViolations(lockBase ? ensureUids(structuredClone(lockBase)) : base, after, locksOf(base));
