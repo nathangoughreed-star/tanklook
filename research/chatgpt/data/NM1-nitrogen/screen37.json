@@ -1,0 +1,836 @@
+[
+ {
+  "list": "Aquarium Co-Op 5 gal pea puffer",
+  "gal": 5,
+  "off": {
+   "tan": 0.0004,
+   "bar": 0.3,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 28
+  },
+  "on": {
+   "tan": 0.0003,
+   "bar": 0.5,
+   "nitrate_mgN_L_week": 0.1,
+   "wcPct": 1.2,
+   "state": "routine",
+   "space": 28
+  },
+  "tanRatio": 0.75,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 5 gal green neon school",
+  "gal": 5,
+  "off": {
+   "tan": 0.0021,
+   "bar": 1.6,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 91
+  },
+  "on": {
+   "tan": 0.0017,
+   "bar": 3.3,
+   "nitrate_mgN_L_week": 0.56,
+   "wcPct": 6.2,
+   "state": "routine",
+   "space": 91
+  },
+  "tanRatio": 0.81,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 10 gal centerpiece gourami",
+  "gal": 10,
+  "off": {
+   "tan": 0.0037,
+   "bar": 2.4,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 102
+  },
+  "on": {
+   "tan": 0.0029,
+   "bar": 4.7,
+   "nitrate_mgN_L_week": 0.52,
+   "wcPct": 5.8,
+   "state": "routine",
+   "space": 102
+  },
+  "tanRatio": 0.78,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 10 gal cookie cutter betta",
+  "gal": 10,
+  "off": {
+   "tan": 0.0076,
+   "bar": 4.9,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 102
+  },
+  "on": {
+   "tan": 0.0071,
+   "bar": 11.5,
+   "nitrate_mgN_L_week": 1.26,
+   "wcPct": 14,
+   "state": "routine",
+   "space": 102
+  },
+  "tanRatio": 0.93,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 10 gal aquascape cardinals",
+  "gal": 10,
+  "off": {
+   "tan": 0.008,
+   "bar": 5.2,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 90
+  },
+  "on": {
+   "tan": 0.0074,
+   "bar": 12.1,
+   "nitrate_mgN_L_week": 1.32,
+   "wcPct": 14.7,
+   "state": "routine",
+   "space": 90
+  },
+  "tanRatio": 0.93,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 10 gal white cloud colony",
+  "gal": 10,
+  "off": {
+   "tan": 0.0028,
+   "bar": 2.6,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 67
+  },
+  "on": {
+   "tan": 0.0023,
+   "bar": 5.3,
+   "nitrate_mgN_L_week": 0.4,
+   "wcPct": 4.5,
+   "state": "routine",
+   "space": 67
+  },
+  "tanRatio": 0.82,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 10 gal fancy guppy colony",
+  "gal": 10,
+  "off": {
+   "tan": 0.003,
+   "bar": 1.8,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 91
+  },
+  "on": {
+   "tan": 0.0025,
+   "bar": 3.7,
+   "nitrate_mgN_L_week": 0.44,
+   "wcPct": 4.9,
+   "state": "routine",
+   "space": 91
+  },
+  "tanRatio": 0.83,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 10 gal pea puffers",
+  "gal": 10,
+  "off": {
+   "tan": 0.0012,
+   "bar": 0.7,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 45
+  },
+  "on": {
+   "tan": 0.0009,
+   "bar": 1.4,
+   "nitrate_mgN_L_week": 0.17,
+   "wcPct": 1.9,
+   "state": "routine",
+   "space": 45
+  },
+  "tanRatio": 0.75,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 10 gal African dwarf frogs",
+  "gal": 10,
+  "off": {
+   "tan": 0.0141,
+   "bar": 9.5,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 113
+  },
+  "on": {
+   "tan": 0.0158,
+   "bar": 26.5,
+   "nitrate_mgN_L_week": 2.8,
+   "wcPct": 31.2,
+   "state": "routine",
+   "space": 113
+  },
+  "tanRatio": 1.12,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 10 gal apistogramma pair",
+  "gal": 10,
+  "off": {
+   "tan": 0.0089,
+   "bar": 5.4,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 44
+  },
+  "on": {
+   "tan": 0.0099,
+   "bar": 15,
+   "nitrate_mgN_L_week": 1.76,
+   "wcPct": 19.5,
+   "state": "routine",
+   "space": 44
+  },
+  "tanRatio": 1.11,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 20 gal neon school look-good",
+  "gal": 20,
+  "off": {
+   "tan": 0.017,
+   "bar": 9.9,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 103
+  },
+  "on": {
+   "tan": 0.0159,
+   "bar": 23.1,
+   "nitrate_mgN_L_week": 1.48,
+   "wcPct": 16.4,
+   "state": "routine",
+   "space": 103
+  },
+  "tanRatio": 0.94,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 20 gal unheated danios",
+  "gal": 20,
+  "off": {
+   "tan": 0.0262,
+   "bar": 15.2,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 129
+  },
+  "on": {
+   "tan": 0.0261,
+   "bar": 37.9,
+   "nitrate_mgN_L_week": 2.42,
+   "wcPct": 26.8,
+   "state": "routine",
+   "space": 129
+  },
+  "tanRatio": 1,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 20 gal bristlenose breeding",
+  "gal": 20,
+  "off": {
+   "tan": 0.014,
+   "bar": 7.9,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 42
+  },
+  "on": {
+   "tan": 0.017,
+   "bar": 23.9,
+   "nitrate_mgN_L_week": 1.58,
+   "wcPct": 17.5,
+   "state": "routine",
+   "space": 42
+  },
+  "tanRatio": 1.21,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 29 gal angelfish pair",
+  "gal": 29,
+  "off": {
+   "tan": 0.0762,
+   "bar": 31.3,
+   "nitrate_mgN_L_week": 1.68,
+   "wcPct": 18.6,
+   "state": "routine",
+   "space": 47
+  },
+  "on": {
+   "tan": 0.1026,
+   "bar": 105.3,
+   "nitrate_mgN_L_week": 6.76,
+   "wcPct": 75.1,
+   "state": "high",
+   "space": 47
+  },
+  "tanRatio": 1.35,
+  "flags": [
+   "filter bar crosses 100 % with the flag on",
+   "water-change state routine -> high"
+  ]
+ },
+ {
+  "list": "Aquarium Co-Op 29 gal single fancy goldfish",
+  "gal": 29,
+  "off": {
+   "tan": 0.0257,
+   "bar": 15.3,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 39
+  },
+  "on": {
+   "tan": 0.0345,
+   "bar": 51.4,
+   "nitrate_mgN_L_week": 2.27,
+   "wcPct": 25.3,
+   "state": "routine",
+   "space": 39
+  },
+  "tanRatio": 1.34,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 20 gal single fancy goldfish (minimum rule)",
+  "gal": 20,
+  "off": {
+   "tan": 0.0257,
+   "bar": 17.1,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 54
+  },
+  "on": {
+   "tan": 0.0345,
+   "bar": 57.4,
+   "nitrate_mgN_L_week": 3.2,
+   "wcPct": 35.5,
+   "state": "routine",
+   "space": 54
+  },
+  "tanRatio": 1.34,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 40 gal saulosi colony",
+  "gal": 40,
+  "off": {
+   "tan": 0.0136,
+   "bar": 2.7,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 29
+  },
+  "on": {
+   "tan": 0.0135,
+   "bar": 6.8,
+   "nitrate_mgN_L_week": 0.56,
+   "wcPct": 6.2,
+   "state": "routine",
+   "space": 29
+  },
+  "tanRatio": 0.99,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Co-Op 40 gal flowerhorn",
+  "gal": 40,
+  "off": {
+   "tan": 0.2409,
+   "bar": 106.3,
+   "nitrate_mgN_L_week": 7.84,
+   "wcPct": 87.1,
+   "state": "high",
+   "space": 53
+  },
+  "on": {
+   "tan": 0.3694,
+   "bar": 206.6,
+   "nitrate_mgN_L_week": 10.53,
+   "wcPct": 116.9,
+   "state": "failure",
+   "space": 53
+  },
+  "tanRatio": 1.53,
+  "flags": [
+   "water-change state high -> failure",
+   "nitrate failure on a published list",
+   "TAN x1.53"
+  ]
+ },
+ {
+  "list": "Aquarium Co-Op 55 gal angelfish school",
+  "gal": 55,
+  "off": {
+   "tan": 0.3811,
+   "bar": 145.7,
+   "nitrate_mgN_L_week": 10.55,
+   "wcPct": 117.3,
+   "state": "failure",
+   "space": 118
+  },
+  "on": {
+   "tan": 0.5128,
+   "bar": 226.2,
+   "nitrate_mgN_L_week": 10.55,
+   "wcPct": 117.3,
+   "state": "failure",
+   "space": 118
+  },
+  "tanRatio": 1.35,
+  "flags": [
+   "nitrate failure on a published list"
+  ]
+ },
+ {
+  "list": "Aquarium Co-Op 55 gal tiger barbs",
+  "gal": 55,
+  "off": {
+   "tan": 0.0211,
+   "bar": 4.4,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 42
+  },
+  "on": {
+   "tan": 0.0215,
+   "bar": 11.2,
+   "nitrate_mgN_L_week": 0.7,
+   "wcPct": 7.8,
+   "state": "routine",
+   "space": 42
+  },
+  "tanRatio": 1.02,
+  "flags": []
+ },
+ {
+  "list": "Fishkeeping World 10 gal tetra centerpiece",
+  "gal": 10,
+  "off": {
+   "tan": 0.0087,
+   "bar": 5.7,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 109
+  },
+  "on": {
+   "tan": 0.0079,
+   "bar": 12.9,
+   "nitrate_mgN_L_week": 1.41,
+   "wcPct": 15.7,
+   "state": "routine",
+   "space": 109
+  },
+  "tanRatio": 0.91,
+  "flags": []
+ },
+ {
+  "list": "Fishkeeping World 10 gal ember school",
+  "gal": 10,
+  "off": {
+   "tan": 0.0012,
+   "bar": 0.8,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 63
+  },
+  "on": {
+   "tan": 0.0008,
+   "bar": 1.2,
+   "nitrate_mgN_L_week": 0.14,
+   "wcPct": 1.5,
+   "state": "routine",
+   "space": 63
+  },
+  "tanRatio": 0.67,
+  "flags": [
+   "TAN x0.67"
+  ]
+ },
+ {
+  "list": "Fishkeeping World 30 gal community",
+  "gal": 30,
+  "off": {
+   "tan": 0.0243,
+   "bar": 11.2,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 51
+  },
+  "on": {
+   "tan": 0.0276,
+   "bar": 31.7,
+   "nitrate_mgN_L_week": 1.71,
+   "wcPct": 19,
+   "state": "routine",
+   "space": 51
+  },
+  "tanRatio": 1.14,
+  "flags": []
+ },
+ {
+  "list": "Fishkeeping World 40 gal community",
+  "gal": 40,
+  "off": {
+   "tan": 0.0201,
+   "bar": 4.6,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 64
+  },
+  "on": {
+   "tan": 0.0201,
+   "bar": 11.6,
+   "nitrate_mgN_L_week": 0.83,
+   "wcPct": 9.2,
+   "state": "routine",
+   "space": 64
+  },
+  "tanRatio": 1,
+  "flags": []
+ },
+ {
+  "list": "Fishkeeping World 40 gal guppies only",
+  "gal": 40,
+  "off": {
+   "tan": 0.01,
+   "bar": 2.2,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 69
+  },
+  "on": {
+   "tan": 0.0082,
+   "bar": 4.4,
+   "nitrate_mgN_L_week": 0.34,
+   "wcPct": 3.8,
+   "state": "routine",
+   "space": 69
+  },
+  "tanRatio": 0.82,
+  "flags": []
+ },
+ {
+  "list": "Fishkeeping World 40 gal mollies only",
+  "gal": 40,
+  "off": {
+   "tan": 0.0483,
+   "bar": 10.4,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 51
+  },
+  "on": {
+   "tan": 0.0541,
+   "bar": 29.3,
+   "nitrate_mgN_L_week": 2.23,
+   "wcPct": 24.8,
+   "state": "routine",
+   "space": 51
+  },
+  "tanRatio": 1.12,
+  "flags": []
+ },
+ {
+  "list": "Fishkeeping World 40 gal fancy goldfish",
+  "gal": 40,
+  "off": {
+   "tan": 0.077,
+   "bar": 21.1,
+   "nitrate_mgN_L_week": 1.08,
+   "wcPct": 12,
+   "state": "routine",
+   "space": 73
+  },
+  "on": {
+   "tan": 0.1035,
+   "bar": 70.9,
+   "nitrate_mgN_L_week": 4.26,
+   "wcPct": 47.4,
+   "state": "routine",
+   "space": 73
+  },
+  "tanRatio": 1.34,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Source 40 gal peaceful community",
+  "gal": 40,
+  "off": {
+   "tan": 0.0332,
+   "bar": 7.7,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 54
+  },
+  "on": {
+   "tan": 0.0333,
+   "bar": 19.3,
+   "nitrate_mgN_L_week": 1.37,
+   "wcPct": 15.3,
+   "state": "routine",
+   "space": 54
+  },
+  "tanRatio": 1,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Source 40 gal planted ember aquascape",
+  "gal": 40,
+  "off": {
+   "tan": 0.0101,
+   "bar": 2.4,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 33
+  },
+  "on": {
+   "tan": 0.0088,
+   "bar": 5.3,
+   "nitrate_mgN_L_week": 0.36,
+   "wcPct": 4,
+   "state": "routine",
+   "space": 33
+  },
+  "tanRatio": 0.87,
+  "flags": []
+ },
+ {
+  "list": "Aquarium Source 40 gal German blue ram",
+  "gal": 40,
+  "off": {
+   "tan": 0.0193,
+   "bar": 3.8,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 46
+  },
+  "on": {
+   "tan": 0.0195,
+   "bar": 9.5,
+   "nitrate_mgN_L_week": 0.8,
+   "wcPct": 8.9,
+   "state": "routine",
+   "space": 46
+  },
+  "tanRatio": 1.01,
+  "flags": []
+ },
+ {
+  "list": "Aqueon 29 gal fancy goldfish",
+  "gal": 29,
+  "off": {
+   "tan": 0.1026,
+   "bar": 77.3,
+   "nitrate_mgN_L_week": 3.42,
+   "wcPct": 38,
+   "state": "routine",
+   "space": 156
+  },
+  "on": {
+   "tan": 0.1379,
+   "bar": 205.5,
+   "nitrate_mgN_L_week": 6.32,
+   "wcPct": 70.2,
+   "state": "high",
+   "space": 156
+  },
+  "tanRatio": 1.34,
+  "flags": [
+   "filter bar crosses 100 % with the flag on",
+   "water-change state routine -> high"
+  ]
+ },
+ {
+  "list": "Gensou 55 gal small-tetra planted",
+  "gal": 55,
+  "off": {
+   "tan": 0.021,
+   "bar": 4.4,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 70
+  },
+  "on": {
+   "tan": 0.0175,
+   "bar": 9.1,
+   "nitrate_mgN_L_week": 0.57,
+   "wcPct": 6.3,
+   "state": "routine",
+   "space": 70
+  },
+  "tanRatio": 0.83,
+  "flags": []
+ },
+ {
+  "list": "Gensou 55 gal mixed community",
+  "gal": 55,
+  "off": {
+   "tan": 0.0514,
+   "bar": 11.5,
+   "nitrate_mgN_L_week": 0.02,
+   "wcPct": 0.2,
+   "state": "routine",
+   "space": 71
+  },
+  "on": {
+   "tan": 0.0537,
+   "bar": 30,
+   "nitrate_mgN_L_week": 1.75,
+   "wcPct": 19.4,
+   "state": "routine",
+   "space": 71
+  },
+  "tanRatio": 1.04,
+  "flags": []
+ },
+ {
+  "list": "Gensou 55 gal combo A rummynose angel",
+  "gal": 55,
+  "off": {
+   "tan": 0.1215,
+   "bar": 34.5,
+   "nitrate_mgN_L_week": 2.31,
+   "wcPct": 25.6,
+   "state": "routine",
+   "space": 92
+  },
+  "on": {
+   "tan": 0.1438,
+   "bar": 70.2,
+   "nitrate_mgN_L_week": 4.69,
+   "wcPct": 52.1,
+   "state": "high",
+   "space": 92
+  },
+  "tanRatio": 1.18,
+  "flags": [
+   "water-change state routine -> high"
+  ]
+ },
+ {
+  "list": "Bulk Reef Supply 20 gal starter",
+  "gal": 20,
+  "off": {
+   "tan": 0.0319,
+   "bar": 17.3,
+   "nitrate_mgN_L_week": 0,
+   "wcPct": 0,
+   "state": "routine",
+   "space": 71
+  },
+  "on": {
+   "tan": 0.0358,
+   "bar": 48.6,
+   "nitrate_mgN_L_week": 3.32,
+   "wcPct": 36.8,
+   "state": "routine",
+   "space": 71
+  },
+  "tanRatio": 1.12,
+  "flags": []
+ },
+ {
+  "list": "Saltwater Aquarium Blog 40 gal damselfish display",
+  "gal": 40,
+  "off": {
+   "tan": 0.1132,
+   "bar": 33.7,
+   "nitrate_mgN_L_week": 2.57,
+   "wcPct": 28.6,
+   "state": "routine",
+   "space": 120
+  },
+  "on": {
+   "tan": 0.1306,
+   "bar": 70.6,
+   "nitrate_mgN_L_week": 5.38,
+   "wcPct": 59.8,
+   "state": "high",
+   "space": 120
+  },
+  "tanRatio": 1.15,
+  "flags": [
+   "water-change state routine -> high"
+  ]
+ },
+ {
+  "list": "Saltwater Aquarium Blog 55 gal damselfish display",
+  "gal": 55,
+  "off": {
+   "tan": 0.1415,
+   "bar": 45.8,
+   "nitrate_mgN_L_week": 2.96,
+   "wcPct": 32.8,
+   "state": "routine",
+   "space": 132
+  },
+  "on": {
+   "tan": 0.1632,
+   "bar": 82.4,
+   "nitrate_mgN_L_week": 5.32,
+   "wcPct": 59.1,
+   "state": "high",
+   "space": 132
+  },
+  "tanRatio": 1.15,
+  "flags": [
+   "water-change state routine -> high"
+  ]
+ }
+]

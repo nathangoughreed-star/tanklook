@@ -1,0 +1,682 @@
+{
+ "small-community": [
+  {
+   "input": "baseline (flag on, regenerated gear)",
+   "change": "-",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "animal TAN (coefficients, documented +-40 %)",
+   "change": "x0.6",
+   "tan_gN_day": 0.0082,
+   "filterBar_pct": 12.5,
+   "nitrate_mgN_L_week": 0.715,
+   "waterChange_pct_week": 7.9
+  },
+  {
+   "input": "animal TAN (coefficients, documented +-40 %)",
+   "change": "x1.4",
+   "tan_gN_day": 0.0192,
+   "filterBar_pct": 29.1,
+   "nitrate_mgN_L_week": 1.668,
+   "waterChange_pct_week": 18.5
+  },
+  {
+   "input": "temperature",
+   "change": "-3 C (-5.4 F)",
+   "tan_gN_day": 0.0111,
+   "filterBar_pct": 20.7,
+   "nitrate_mgN_L_week": 0.968,
+   "waterChange_pct_week": 10.8
+  },
+  {
+   "input": "temperature",
+   "change": "+3 C (+5.4 F)",
+   "tan_gN_day": 0.0169,
+   "filterBar_pct": 20.9,
+   "nitrate_mgN_L_week": 1.467,
+   "waterChange_pct_week": 16.3
+  },
+  {
+   "input": "filter bacteria capacity (rate per litre of media: low confidence)",
+   "change": "x0.5",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 41.6,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "filter bacteria capacity (rate per litre of media: low confidence)",
+   "change": "x1.5",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 13.9,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x0.25",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x0.5",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x1.5",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "plant share cap of the day's TAN (a 60 % guess)",
+   "change": "40 %",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "plant share cap of the day's TAN (a 60 % guess)",
+   "change": "80 %",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "feeding level (S.feeding)",
+   "change": "light (0.5 %/day)",
+   "tan_gN_day": 0.0074,
+   "filterBar_pct": 11.2,
+   "nitrate_mgN_L_week": 0.642,
+   "waterChange_pct_week": 7.1
+  },
+  {
+   "input": "feeding level (S.feeding)",
+   "change": "heavy (2 %/day)",
+   "tan_gN_day": 0.0258,
+   "filterBar_pct": 39.2,
+   "nitrate_mgN_L_week": 2.247,
+   "waterChange_pct_week": 25
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "parHalf 10",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "parHalf 30",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "sizeExp 1.0",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "sizeExp 2.0",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "0 ppm",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 13.2
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "20 ppm",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": 26.6
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "40 ppm",
+   "tan_gN_day": 0.0137,
+   "filterBar_pct": 20.8,
+   "nitrate_mgN_L_week": 1.191,
+   "waterChange_pct_week": "Infinity"
+  }
+ ],
+ "heavily-planted": [
+  {
+   "input": "baseline (flag on, regenerated gear)",
+   "change": "-",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "animal TAN (coefficients, documented +-40 %)",
+   "change": "x0.6",
+   "tan_gN_day": 0.0021,
+   "filterBar_pct": 0.6,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "animal TAN (coefficients, documented +-40 %)",
+   "change": "x1.4",
+   "tan_gN_day": 0.0048,
+   "filterBar_pct": 1.4,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "temperature",
+   "change": "-3 C (-5.4 F)",
+   "tan_gN_day": 0.0028,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "temperature",
+   "change": "+3 C (+5.4 F)",
+   "tan_gN_day": 0.0042,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "filter bacteria capacity (rate per litre of media: low confidence)",
+   "change": "x0.5",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 2,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "filter bacteria capacity (rate per litre of media: low confidence)",
+   "change": "x1.5",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 0.7,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x0.25",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0.019,
+   "waterChange_pct_week": 0.2
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x0.5",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x1.5",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "plant share cap of the day's TAN (a 60 % guess)",
+   "change": "40 %",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1.5,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "plant share cap of the day's TAN (a 60 % guess)",
+   "change": "80 %",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 0.5,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "feeding level (S.feeding)",
+   "change": "light (0.5 %/day)",
+   "tan_gN_day": 0.0019,
+   "filterBar_pct": 0.5,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "feeding level (S.feeding)",
+   "change": "heavy (2 %/day)",
+   "tan_gN_day": 0.0064,
+   "filterBar_pct": 1.9,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "parHalf 10",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "parHalf 30",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "sizeExp 1.0",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "sizeExp 2.0",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "0 ppm",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "20 ppm",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": 0
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "40 ppm",
+   "tan_gN_day": 0.0034,
+   "filterBar_pct": 1,
+   "nitrate_mgN_L_week": 0,
+   "waterChange_pct_week": "Infinity"
+  }
+ ],
+ "oscar-75": [
+  {
+   "input": "baseline (flag on, regenerated gear)",
+   "change": "-",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": 84.9
+  },
+  {
+   "input": "animal TAN (coefficients, documented +-40 %)",
+   "change": "x0.6",
+   "tan_gN_day": 0.2217,
+   "filterBar_pct": 17.3,
+   "nitrate_mgN_L_week": 4.579,
+   "waterChange_pct_week": 50.9
+  },
+  {
+   "input": "animal TAN (coefficients, documented +-40 %)",
+   "change": "x1.4",
+   "tan_gN_day": 0.5172,
+   "filterBar_pct": 40.5,
+   "nitrate_mgN_L_week": 10.712,
+   "waterChange_pct_week": 119
+  },
+  {
+   "input": "temperature",
+   "change": "-3 C (-5.4 F)",
+   "tan_gN_day": 0.3001,
+   "filterBar_pct": 28.7,
+   "nitrate_mgN_L_week": 6.206,
+   "waterChange_pct_week": 69
+  },
+  {
+   "input": "temperature",
+   "change": "+3 C (+5.4 F)",
+   "tan_gN_day": 0.4548,
+   "filterBar_pct": 29.1,
+   "nitrate_mgN_L_week": 9.417,
+   "waterChange_pct_week": 104.6
+  },
+  {
+   "input": "filter bacteria capacity (rate per litre of media: low confidence)",
+   "change": "x0.5",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 57.8,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": 84.9
+  },
+  {
+   "input": "filter bacteria capacity (rate per litre of media: low confidence)",
+   "change": "x1.5",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 19.3,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": 84.9
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x0.25",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 29,
+   "nitrate_mgN_L_week": 7.661,
+   "waterChange_pct_week": 85.1
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x0.5",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.656,
+   "waterChange_pct_week": 85.1
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x1.5",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.635,
+   "waterChange_pct_week": 84.8
+  },
+  {
+   "input": "plant share cap of the day's TAN (a 60 % guess)",
+   "change": "40 %",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": 84.9
+  },
+  {
+   "input": "plant share cap of the day's TAN (a 60 % guess)",
+   "change": "80 %",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": 84.9
+  },
+  {
+   "input": "feeding level (S.feeding)",
+   "change": "light (0.5 %/day)",
+   "tan_gN_day": 0.1924,
+   "filterBar_pct": 15,
+   "nitrate_mgN_L_week": 3.973,
+   "waterChange_pct_week": 44.1
+  },
+  {
+   "input": "feeding level (S.feeding)",
+   "change": "heavy (2 %/day)",
+   "tan_gN_day": 0.7212,
+   "filterBar_pct": 56.5,
+   "nitrate_mgN_L_week": 14.945,
+   "waterChange_pct_week": 166.1
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "parHalf 10",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.643,
+   "waterChange_pct_week": 84.9
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "parHalf 30",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.648,
+   "waterChange_pct_week": 85
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "sizeExp 1.0",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": 84.9
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "sizeExp 2.0",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": 84.9
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "0 ppm",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": 84.9
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "20 ppm",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": 170.6
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "40 ppm",
+   "tan_gN_day": 0.3694,
+   "filterBar_pct": 28.9,
+   "nitrate_mgN_L_week": 7.645,
+   "waterChange_pct_week": "Infinity"
+  }
+ ],
+ "discus-75": [
+  {
+   "input": "baseline (flag on, regenerated gear)",
+   "change": "-",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.2,
+   "nitrate_mgN_L_week": 6.922,
+   "waterChange_pct_week": 76.9
+  },
+  {
+   "input": "animal TAN (coefficients, documented +-40 %)",
+   "change": "x0.6",
+   "tan_gN_day": 0.1805,
+   "filterBar_pct": 43.9,
+   "nitrate_mgN_L_week": 4.097,
+   "waterChange_pct_week": 45.5
+  },
+  {
+   "input": "animal TAN (coefficients, documented +-40 %)",
+   "change": "x1.4",
+   "tan_gN_day": 0.4212,
+   "filterBar_pct": 104.5,
+   "nitrate_mgN_L_week": 9.748,
+   "waterChange_pct_week": 108.3
+  },
+  {
+   "input": "temperature",
+   "change": "-3 C (-5.4 F)",
+   "tan_gN_day": 0.2444,
+   "filterBar_pct": 73.5,
+   "nitrate_mgN_L_week": 5.596,
+   "waterChange_pct_week": 62.2
+  },
+  {
+   "input": "temperature",
+   "change": "+3 C (+5.4 F)",
+   "tan_gN_day": 0.3704,
+   "filterBar_pct": 74.9,
+   "nitrate_mgN_L_week": 8.555,
+   "waterChange_pct_week": 95.1
+  },
+  {
+   "input": "filter bacteria capacity (rate per litre of media: low confidence)",
+   "change": "x0.5",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 148.4,
+   "nitrate_mgN_L_week": 6.662,
+   "waterChange_pct_week": 74
+  },
+  {
+   "input": "filter bacteria capacity (rate per litre of media: low confidence)",
+   "change": "x1.5",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 49.5,
+   "nitrate_mgN_L_week": 6.922,
+   "waterChange_pct_week": 76.9
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x0.25",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 75.4,
+   "nitrate_mgN_L_week": 7.028,
+   "waterChange_pct_week": 78.1
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x0.5",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 75,
+   "nitrate_mgN_L_week": 6.993,
+   "waterChange_pct_week": 77.7
+  },
+  {
+   "input": "plant uptake (rates extrapolated from one study)",
+   "change": "x1.5",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 73.5,
+   "nitrate_mgN_L_week": 6.852,
+   "waterChange_pct_week": 76.1
+  },
+  {
+   "input": "plant share cap of the day's TAN (a 60 % guess)",
+   "change": "40 %",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.2,
+   "nitrate_mgN_L_week": 6.922,
+   "waterChange_pct_week": 76.9
+  },
+  {
+   "input": "plant share cap of the day's TAN (a 60 % guess)",
+   "change": "80 %",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.2,
+   "nitrate_mgN_L_week": 6.922,
+   "waterChange_pct_week": 76.9
+  },
+  {
+   "input": "feeding level (S.feeding)",
+   "change": "light (0.5 %/day)",
+   "tan_gN_day": 0.1594,
+   "filterBar_pct": 38.6,
+   "nitrate_mgN_L_week": 3.601,
+   "waterChange_pct_week": 40
+  },
+  {
+   "input": "feeding level (S.feeding)",
+   "change": "heavy (2 %/day)",
+   "tan_gN_day": 0.5793,
+   "filterBar_pct": 144.3,
+   "nitrate_mgN_L_week": 13.325,
+   "waterChange_pct_week": 148.1
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "parHalf 10",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.1,
+   "nitrate_mgN_L_week": 6.908,
+   "waterChange_pct_week": 76.8
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "parHalf 30",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.4,
+   "nitrate_mgN_L_week": 6.943,
+   "waterChange_pct_week": 77.1
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "sizeExp 1.0",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.2,
+   "nitrate_mgN_L_week": 6.922,
+   "waterChange_pct_week": 76.9
+  },
+  {
+   "input": "PLANT_TUNE (uncalibrated heuristics)",
+   "change": "sizeExp 2.0",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.2,
+   "nitrate_mgN_L_week": 6.922,
+   "waterChange_pct_week": 76.9
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "0 ppm",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.2,
+   "nitrate_mgN_L_week": 6.922,
+   "waterChange_pct_week": 76.9
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "20 ppm",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.2,
+   "nitrate_mgN_L_week": 6.922,
+   "waterChange_pct_week": 154.5
+  },
+  {
+   "input": "source-water nitrate (ppm as NO3)",
+   "change": "40 ppm",
+   "tan_gN_day": 0.3009,
+   "filterBar_pct": 74.2,
+   "nitrate_mgN_L_week": 6.922,
+   "waterChange_pct_week": "Infinity"
+  }
+ ]
+}

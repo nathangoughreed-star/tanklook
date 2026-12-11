@@ -1,0 +1,522 @@
+{
+ "small-community": {
+  "fixed": {
+   "off": {
+    "tankGal": 21.3,
+    "tempF": 74.3,
+    "animals": 12,
+    "plantItems": 0,
+    "filter": "Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 0.48,
+    "tan_gN_day": 0.0136,
+    "filterCap_gTAN_day": 0.0941,
+    "safeLoad_gTAN_day": 0.0659,
+    "plantUptake_gN_day": 0,
+    "byPlants_gN_day": 0,
+    "byBacteria_gN_day": 0.0136,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 20.63,
+    "filterBarNoPlants_pct": 20.63,
+    "nitrateRise_mgN_L_week": 1.182,
+    "nitrateRise_ppmNO3_week": 5.23,
+    "waterChange_state": "routine",
+    "waterChange_uncapped_pct_week": 13.1,
+    "waterChange_changes_per_week": 1,
+    "waterChange_per_change_pct": 13.1,
+    "split_pct": {
+     "plants": 0,
+     "waterChanges": 100,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": []
+   },
+   "on": {
+    "tankGal": 21.3,
+    "tempF": 74.3,
+    "animals": 12,
+    "plantItems": 0,
+    "filter": "Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 0.48,
+    "tan_gN_day": 0.0137,
+    "filterCap_gTAN_day": 0.0941,
+    "safeLoad_gTAN_day": 0.0659,
+    "plantUptake_gN_day": 0,
+    "byPlants_gN_day": 0,
+    "byBacteria_gN_day": 0.0137,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 20.78,
+    "filterBarNoPlants_pct": 20.78,
+    "nitrateRise_mgN_L_week": 1.191,
+    "nitrateRise_ppmNO3_week": 5.27,
+    "waterChange_state": "routine",
+    "waterChange_uncapped_pct_week": 13.2,
+    "waterChange_changes_per_week": 1,
+    "waterChange_per_change_pct": 13.2,
+    "split_pct": {
+     "plants": 0,
+     "waterChanges": 100,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": []
+   }
+  },
+  "regenerated": {
+   "off": {
+    "tankGal": 21.3,
+    "tempF": 74.3,
+    "animals": 12,
+    "plantItems": 0,
+    "filter": "Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 0.48,
+    "tan_gN_day": 0.0136,
+    "filterCap_gTAN_day": 0.0941,
+    "safeLoad_gTAN_day": 0.0659,
+    "plantUptake_gN_day": 0,
+    "byPlants_gN_day": 0,
+    "byBacteria_gN_day": 0.0136,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 20.63,
+    "filterBarNoPlants_pct": 20.63,
+    "nitrateRise_mgN_L_week": 1.182,
+    "nitrateRise_ppmNO3_week": 5.23,
+    "waterChange_state": "routine",
+    "waterChange_uncapped_pct_week": 13.1,
+    "waterChange_changes_per_week": 1,
+    "waterChange_per_change_pct": 13.1,
+    "split_pct": {
+     "plants": 0,
+     "waterChanges": 100,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": []
+   },
+   "on": {
+    "tankGal": 21.3,
+    "tempF": 74.3,
+    "animals": 12,
+    "plantItems": 0,
+    "filter": "Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 0.48,
+    "tan_gN_day": 0.0137,
+    "filterCap_gTAN_day": 0.0941,
+    "safeLoad_gTAN_day": 0.0659,
+    "plantUptake_gN_day": 0,
+    "byPlants_gN_day": 0,
+    "byBacteria_gN_day": 0.0137,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 20.78,
+    "filterBarNoPlants_pct": 20.78,
+    "nitrateRise_mgN_L_week": 1.191,
+    "nitrateRise_ppmNO3_week": 5.27,
+    "waterChange_state": "routine",
+    "waterChange_uncapped_pct_week": 13.2,
+    "waterChange_changes_per_week": 1,
+    "waterChange_per_change_pct": 13.2,
+    "split_pct": {
+     "plants": 0,
+     "waterChanges": 100,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": []
+   }
+  }
+ },
+ "heavily-planted": {
+  "fixed": {
+   "off": {
+    "tankGal": 42.5,
+    "tempF": 75.2,
+    "animals": 16,
+    "plantItems": 13,
+    "filter": "2 x Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 0.96,
+    "tan_gN_day": 0.0044,
+    "filterCap_gTAN_day": 0.1947,
+    "safeLoad_gTAN_day": 0.1363,
+    "plantUptake_gN_day": 0.0107,
+    "byPlants_gN_day": 0.0026,
+    "byBacteria_gN_day": 0.0018,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 1.29,
+    "filterBarNoPlants_pct": 3.23,
+    "nitrateRise_mgN_L_week": 0,
+    "nitrateRise_ppmNO3_week": 0,
+    "waterChange_state": "routine",
+    "waterChange_uncapped_pct_week": 0,
+    "waterChange_changes_per_week": 1,
+    "waterChange_per_change_pct": 0,
+    "split_pct": {
+     "plants": 100,
+     "waterChanges": 0,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": []
+   },
+   "on": {
+    "tankGal": 42.5,
+    "tempF": 75.2,
+    "animals": 16,
+    "plantItems": 13,
+    "filter": "2 x Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 0.96,
+    "tan_gN_day": 0.0034,
+    "filterCap_gTAN_day": 0.1947,
+    "safeLoad_gTAN_day": 0.1363,
+    "plantUptake_gN_day": 0.0119,
+    "byPlants_gN_day": 0.0021,
+    "byBacteria_gN_day": 0.0014,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 1,
+    "filterBarNoPlants_pct": 2.51,
+    "nitrateRise_mgN_L_week": 0,
+    "nitrateRise_ppmNO3_week": 0,
+    "waterChange_state": "routine",
+    "waterChange_uncapped_pct_week": 0,
+    "waterChange_changes_per_week": 1,
+    "waterChange_per_change_pct": 0,
+    "split_pct": {
+     "plants": 100,
+     "waterChanges": 0,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": []
+   }
+  },
+  "regenerated": {
+   "off": {
+    "tankGal": 42.5,
+    "tempF": 75.2,
+    "animals": 16,
+    "plantItems": 13,
+    "filter": "2 x Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 0.96,
+    "tan_gN_day": 0.0044,
+    "filterCap_gTAN_day": 0.1947,
+    "safeLoad_gTAN_day": 0.1363,
+    "plantUptake_gN_day": 0.0107,
+    "byPlants_gN_day": 0.0026,
+    "byBacteria_gN_day": 0.0018,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 1.29,
+    "filterBarNoPlants_pct": 3.23,
+    "nitrateRise_mgN_L_week": 0,
+    "nitrateRise_ppmNO3_week": 0,
+    "waterChange_state": "routine",
+    "waterChange_uncapped_pct_week": 0,
+    "waterChange_changes_per_week": 1,
+    "waterChange_per_change_pct": 0,
+    "split_pct": {
+     "plants": 100,
+     "waterChanges": 0,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": []
+   },
+   "on": {
+    "tankGal": 42.5,
+    "tempF": 75.2,
+    "animals": 16,
+    "plantItems": 13,
+    "filter": "2 x Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 0.96,
+    "tan_gN_day": 0.0034,
+    "filterCap_gTAN_day": 0.1947,
+    "safeLoad_gTAN_day": 0.1363,
+    "plantUptake_gN_day": 0.0119,
+    "byPlants_gN_day": 0.0021,
+    "byBacteria_gN_day": 0.0014,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 1,
+    "filterBarNoPlants_pct": 2.51,
+    "nitrateRise_mgN_L_week": 0,
+    "nitrateRise_ppmNO3_week": 0,
+    "waterChange_state": "routine",
+    "waterChange_uncapped_pct_week": 0,
+    "waterChange_changes_per_week": 1,
+    "waterChange_per_change_pct": 0,
+    "split_pct": {
+     "plants": 100,
+     "waterChanges": 0,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": []
+   }
+  }
+ },
+ "oscar-75": {
+  "fixed": {
+   "off": {
+    "tankGal": 78.8,
+    "tempF": 77,
+    "animals": 1,
+    "plantItems": 2,
+    "filter": "4 x Sponge filter (small)",
+    "filterKind": "sponge",
+    "filterMediaL": 2.4,
+    "tan_gN_day": 0.2409,
+    "filterCap_gTAN_day": 0.4793,
+    "safeLoad_gTAN_day": 0.3355,
+    "plantUptake_gN_day": 0.0009,
+    "byPlants_gN_day": 0.0009,
+    "byBacteria_gN_day": 0.2401,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 71.55,
+    "filterBarNoPlants_pct": 71.82,
+    "nitrateRise_mgN_L_week": 5.636,
+    "nitrateRise_ppmNO3_week": 24.95,
+    "waterChange_state": "high",
+    "waterChange_uncapped_pct_week": 62.6,
+    "waterChange_changes_per_week": 2,
+    "waterChange_per_change_pct": 31.3,
+    "split_pct": {
+     "plants": 0.4,
+     "waterChanges": 99.6,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ]
+   },
+   "on": {
+    "tankGal": 78.8,
+    "tempF": 77,
+    "animals": 1,
+    "plantItems": 2,
+    "filter": "4 x Sponge filter (small)",
+    "filterKind": "sponge",
+    "filterMediaL": 2.4,
+    "tan_gN_day": 0.3694,
+    "filterCap_gTAN_day": 0.4793,
+    "safeLoad_gTAN_day": 0.3355,
+    "plantUptake_gN_day": 0.001,
+    "byPlants_gN_day": 0.001,
+    "byBacteria_gN_day": 0.3684,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 109.82,
+    "filterBarNoPlants_pct": 110.12,
+    "nitrateRise_mgN_L_week": 8.65,
+    "nitrateRise_ppmNO3_week": 38.29,
+    "waterChange_state": "high",
+    "waterChange_uncapped_pct_week": 96.1,
+    "waterChange_changes_per_week": 2,
+    "waterChange_per_change_pct": 48.1,
+    "split_pct": {
+     "plants": 0.3,
+     "waterChanges": 99.7,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ]
+   }
+  },
+  "regenerated": {
+   "off": {
+    "tankGal": 78.8,
+    "tempF": 77,
+    "animals": 1,
+    "plantItems": 2,
+    "filter": "4 x Sponge filter (small)",
+    "filterKind": "sponge",
+    "filterMediaL": 2.4,
+    "tan_gN_day": 0.2409,
+    "filterCap_gTAN_day": 0.4793,
+    "safeLoad_gTAN_day": 0.3355,
+    "plantUptake_gN_day": 0.0009,
+    "byPlants_gN_day": 0.0009,
+    "byBacteria_gN_day": 0.2401,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 71.55,
+    "filterBarNoPlants_pct": 71.82,
+    "nitrateRise_mgN_L_week": 5.636,
+    "nitrateRise_ppmNO3_week": 24.95,
+    "waterChange_state": "high",
+    "waterChange_uncapped_pct_week": 62.6,
+    "waterChange_changes_per_week": 2,
+    "waterChange_per_change_pct": 31.3,
+    "split_pct": {
+     "plants": 0.4,
+     "waterChanges": 99.6,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ]
+   },
+   "on": {
+    "tankGal": 78.8,
+    "tempF": 77,
+    "animals": 1,
+    "plantItems": 2,
+    "filter": "sump",
+    "filterKind": "sump",
+    "filterMediaL": 16.867,
+    "tan_gN_day": 0.3694,
+    "filterCap_gTAN_day": 1.8216,
+    "safeLoad_gTAN_day": 1.2751,
+    "plantUptake_gN_day": 0.001,
+    "byPlants_gN_day": 0.001,
+    "byBacteria_gN_day": 0.3684,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 28.89,
+    "filterBarNoPlants_pct": 28.97,
+    "nitrateRise_mgN_L_week": 7.645,
+    "nitrateRise_ppmNO3_week": 33.84,
+    "waterChange_state": "high",
+    "waterChange_uncapped_pct_week": 84.9,
+    "waterChange_changes_per_week": 2,
+    "waterChange_per_change_pct": 42.5,
+    "split_pct": {
+     "plants": 0.3,
+     "waterChanges": 99.7,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ]
+   }
+  }
+ },
+ "discus-75": {
+  "fixed": {
+   "off": {
+    "tankGal": 78.8,
+    "tempF": 81.5,
+    "animals": 18,
+    "plantItems": 8,
+    "filter": "3 x Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 1.44,
+    "tan_gN_day": 0.2276,
+    "filterCap_gTAN_day": 0.3971,
+    "safeLoad_gTAN_day": 0.2779,
+    "plantUptake_gN_day": 0.0054,
+    "byPlants_gN_day": 0.0054,
+    "byBacteria_gN_day": 0.2222,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 79.94,
+    "filterBarNoPlants_pct": 81.88,
+    "nitrateRise_mgN_L_week": 5.216,
+    "nitrateRise_ppmNO3_week": 23.09,
+    "waterChange_state": "high",
+    "waterChange_uncapped_pct_week": 58,
+    "waterChange_changes_per_week": 2,
+    "waterChange_per_change_pct": 29,
+    "split_pct": {
+     "plants": 2.4,
+     "waterChanges": 97.6,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ]
+   },
+   "on": {
+    "tankGal": 78.8,
+    "tempF": 81.5,
+    "animals": 18,
+    "plantItems": 8,
+    "filter": "3 x Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 1.44,
+    "tan_gN_day": 0.3009,
+    "filterCap_gTAN_day": 0.3971,
+    "safeLoad_gTAN_day": 0.2779,
+    "plantUptake_gN_day": 0.006,
+    "byPlants_gN_day": 0.006,
+    "byBacteria_gN_day": 0.2949,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 106.09,
+    "filterBarNoPlants_pct": 108.26,
+    "nitrateRise_mgN_L_week": 6.922,
+    "nitrateRise_ppmNO3_week": 30.64,
+    "waterChange_state": "high",
+    "waterChange_uncapped_pct_week": 76.9,
+    "waterChange_changes_per_week": 2,
+    "waterChange_per_change_pct": 38.5,
+    "split_pct": {
+     "plants": 2,
+     "waterChanges": 98,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ]
+   }
+  },
+  "regenerated": {
+   "off": {
+    "tankGal": 78.8,
+    "tempF": 81.5,
+    "animals": 18,
+    "plantItems": 8,
+    "filter": "3 x Internal filter (small)",
+    "filterKind": "internal",
+    "filterMediaL": 1.44,
+    "tan_gN_day": 0.2276,
+    "filterCap_gTAN_day": 0.3971,
+    "safeLoad_gTAN_day": 0.2779,
+    "plantUptake_gN_day": 0.0054,
+    "byPlants_gN_day": 0.0054,
+    "byBacteria_gN_day": 0.2222,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 79.94,
+    "filterBarNoPlants_pct": 81.88,
+    "nitrateRise_mgN_L_week": 5.216,
+    "nitrateRise_ppmNO3_week": 23.09,
+    "waterChange_state": "high",
+    "waterChange_uncapped_pct_week": 58,
+    "waterChange_changes_per_week": 2,
+    "waterChange_per_change_pct": 29,
+    "split_pct": {
+     "plants": 2.4,
+     "waterChanges": 97.6,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ]
+   },
+   "on": {
+    "tankGal": 78.8,
+    "tempF": 81.5,
+    "animals": 18,
+    "plantItems": 8,
+    "filter": "4 x Sponge filter (small)",
+    "filterKind": "sponge",
+    "filterMediaL": 2.4,
+    "tan_gN_day": 0.3009,
+    "filterCap_gTAN_day": 0.5676,
+    "safeLoad_gTAN_day": 0.3973,
+    "plantUptake_gN_day": 0.006,
+    "byPlants_gN_day": 0.006,
+    "byBacteria_gN_day": 0.2949,
+    "unprocessed_gN_day": 0,
+    "filterBar_pct": 74.22,
+    "filterBarNoPlants_pct": 75.73,
+    "nitrateRise_mgN_L_week": 6.922,
+    "nitrateRise_ppmNO3_week": 30.64,
+    "waterChange_state": "high",
+    "waterChange_uncapped_pct_week": 76.9,
+    "waterChange_changes_per_week": 2,
+    "waterChange_per_change_pct": 38.5,
+    "split_pct": {
+     "plants": 2,
+     "waterChanges": 98,
+     "unprocessed": 0
+    },
+    "nitrateWarnings": [
+     "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species."
+    ]
+   }
+  }
+ }
+}
