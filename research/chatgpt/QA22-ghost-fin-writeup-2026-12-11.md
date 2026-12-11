@@ -32,5 +32,11 @@ peacockgudgeonb, cherrybarbb, electricblueacarab, exclamationb, denisonb. Still 
 - Not fixed. Next step: bisect the block by statement (lining discard, `moE`, `moOr` tint) with a `?mf=` variant.
 - Leak fixed: `scripts/fish-autoshot.mjs` now removes its `%TEMP%/fishshot-<ms>` Chrome profile on exit. About 148 other `scripts/*.mjs` shot scripts use the same `user-data-dir=...Date.now()` pattern and still leak; `scripts/fish-shots.js` does not spawn Chrome.
 
+## Block 3: the flank line fixed (2026-12-11)
+- Cause: `MOUTH_FRAG_CUT` (`src/render/mouth.ts`) runs its lip / gill cut when `uMoY.w > 0.0`. `MOUTH_U.uMoY` was a `THREE.Vector4`, which starts at w = 1, so a fish with NO registered mouth anatomy ran the cut on all-zero landmarks: the lip-line curve (`mdd`, `mwx`, band `moE < moB + 0.007`) and gill edge drew a long pale line across the flank. Measured in the page: uMoY = [0,0,0,1], uMoA/uMoJ w = 1 on the gudgeon. A fish drawn after one WITH anatomy also kept that fish's landmarks (the old comment in `swim.ts` says so).
+- Fix: `uMoY.w` starts at 0, `mouthDraw` sets it to 0 for a fish with no anatomy, and `pushRec` in `src/render/swim.ts` does the same when it replays a fish with none (and forgets the cached anatomy so the next anatomy fish re-uploads). Test: `test/mouthNoAnatomy.test.ts` (plus `fishu`, `breathDrive` pass).
+- Before / after (left / right): `research/screens/QA22/block3-gudgeon-cherry-before-after.png` (gudgeon top, cherry barb bottom: line gone). Fish WITH anatomy (neon tetra and oscar, head close-up): pixel-identical before and after (`research/screens/QA22/block3-anatomy-fish-head-before-after.png` shows the neon).
+- How many fish showed it: of 7 checked in the pectoral close-up (gudgeon, cherry barb, neon, oscar, `gbrb`, `daniob`, `bronzecoryb`) only the gudgeon and cherry barb showed the line; the line needs the cut band to cross the visible flank, so other no-anatomy fish may show it from other angles. Not swept further.
+
 ## Queue
 Entry: see report (ready/qa22-...). Status: queued.

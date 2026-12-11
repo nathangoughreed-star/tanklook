@@ -21,6 +21,8 @@ const v4 = () => ({ value: new THREE.Vector4() });
 /** uMoK = channels (gape, oper, protr, throat); uMoA = mouth line (x of the lip front, y there, slope); uMoJ = jaw hinge (x, y), max gape angle (rad), slit softness;
  *  uMoR / uMoH = x of the gill cover's rear edge / front hinge at 4 heights; uMoY = (top y, bottom y, flare lift, slit softness). All in the unit body frame (nose x = +0.5, y up, z across). */
 export const MOUTH_U = { uMoB: { value: 0 }, uMoM: { value: 1 }, uMoK: v4(), uMoA: v4(), uMoJ: v4(), uMoR: { value: new THREE.Matrix4() }, uMoH: { value: new THREE.Matrix4() }, uMoY: v4() };
+// QA22 block 3: a fish with no registered anatomy must draw NONE of the lip / gill cut. The cut runs when uMoY.w > 0, and Vector4 starts at w = 1, so a fish with no anatomy ran it on all-zero landmarks (a lip line along y = 0, gill edge at 0/0).
+MOUTH_U.uMoY.value.w = 0;
 
 export const MOUTH_DECL = DBG === -1 ? '' : `uniform vec4 uMoK, uMoA, uMoJ, uMoY; uniform float uMoB, uMoM; uniform mat4 uMoR, uMoH; varying vec3 vMoR, vMoL; varying float vMoV, vMoG;
 float moAt(mat4 a, int i) { return a[i / 4][i - 4 * (i / 4)]; }
@@ -83,7 +85,7 @@ const Z = new THREE.Vector4(), BR = [0, 0, 0], ST = [0, 0, 0, 0];
 export function mouthDraw(ud: Record<string, unknown>) {
   finDraw(ud); lipDraw(ud);
   const a = ud.moA as Float32Array | undefined, K = MOUTH_U.uMoK.value;
-  if (!a || !MOUTH.on) { K.copy(Z); MOUTH_U.uMoB.value = 0; MOUTH_U.uMoM.value = 1; return; }
+  if (!a || !MOUTH.on) { K.copy(Z); MOUTH_U.uMoB.value = 0; MOUTH_U.uMoM.value = 1; MOUTH_U.uMoY.value.w = 0; return; } // w 0 = no anatomy: the shader skips the lip / gill cut (the previous fish's landmarks used to stay)
   MOUTH_U.uMoB.value = (ud.branchio as number | undefined) ?? 0;
   const mo = a.length > 44 ? a[44] : 1; MOUTH_U.uMoM.value = mo; // MG6: gills-only fish (mo 0) never open the mouth or protrude
   let g = (ud.gape as number | undefined) ?? 0, o = (ud.oper as number | undefined) ?? 0, t = (ud.throat as number | undefined) ?? 0;
