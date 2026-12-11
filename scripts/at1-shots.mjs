@@ -1,12 +1,13 @@
 // Lane S11 (2026-11-14): phone / tablet / desktop pass over every shell section. Needs the DEV server (window.__gb):
 //   npx vite --port 6411 --strictPort ; then  URL=http://localhost:6411/ PHASE=before node scripts/s11-shots.mjs
 // -> research/screens/S11/<PHASE>/<device>/NN-name.jpg, facts.json (overflow + small-target counts per shot, page errors), contact sheets via scripts/s11-sheet.py
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', BASE = process.env.URL ?? 'http://localhost:6411/', PORT = 9531, PHASE = process.env.PHASE ?? 'after';
 const DEVICES = { desk1280: [1280, 800, false], phone390: [390, 844, true], _x: [0,0,false] }; const _unused = { phone390: [390, 844, true], phone360: [360, 780, true], tabP: [768, 1024, true], tabL: [1024, 768, true], d1600: [1600, 900, false], d1280: [1280, 720, false] };
 const ONLYDEV = process.env.DEV?.split(',') ?? Object.keys(DEVICES), ONLYSEC = process.env.SEC?.split(',');
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + (process.env.TEMP + '/at1-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + (tempProfile('at1-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

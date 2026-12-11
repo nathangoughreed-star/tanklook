@@ -2,11 +2,12 @@
 //   URL=http://localhost:6481/ TAG=before node scripts/p8-shots.mjs   (the base commit)
 //   URL=http://localhost:5982/ TAG=after  node scripts/p8-shots.mjs   (this branch)
 // Shots: research/screens/P8/<TAG>-<units>-<n>-<step>-panel.png (the Equipment section), plus <TAG>-state.json (tech + menu HTML length + status per step).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', URL = process.env.URL ?? 'http://localhost:5982/', TAG = process.env.TAG ?? 'after', PORT = 9410 + (TAG === 'before' ? 1 : 2);
 const DIR = 'research/screens/P8'; mkdirSync(DIR, { recursive: true });
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + (process.env.TEMP + '/p8-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + (tempProfile('p8-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

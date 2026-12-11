@@ -5,6 +5,7 @@
 // CPU = viewer.draw() ms, SIM = ms inside roam.sim.step (the sim-step-only timer: the part a sim change can move), GPU = timer query ms. Frames step the sway clock by a fixed 33 ms.
 // Per-cycle medians per condition are paired (A,B within one cycle, order alternated), so slow drift cancels; the A/A floor is the same with --b equal to --a.
 // Output: <out>/run-N.json (raw per-frame arrays) and summary.json.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -26,7 +27,7 @@ const q = a => { const x = a.filter(v => v != null && isFinite(v)).sort((p, r) =
 const med = a => q(a)?.p50;
 
 async function run(n) {
-  const profile = mkdtempSync(join(tmpdir(), 'pxb-'));
+  const profile = tempProfile('pxb-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   const line = `start "" ${PIN ? `/affinity ${MASK} /HIGH` : ''} /B ${qq(exe)} ${args.map(qq).join(' ')}`;

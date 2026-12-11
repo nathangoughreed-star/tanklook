@@ -1,5 +1,6 @@
 // Single-page, repeated-scene retention and animation CPU benchmark. Run against a LOCAL Vite dev server.
 // Node 22+, no npm dependencies beyond the app. Never run against a real visitor's browser/profile.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir, platform } from 'node:os';
@@ -18,7 +19,7 @@ const raw = paths.map(p => readFileSync(p,'utf8'));
 const candidates = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe','/usr/bin/chromium','/usr/bin/google-chrome','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
 const exe = opt('browser',process.env.BROWSER_EXE ?? candidates.find(existsSync));
 if (!exe) throw Error('Set BROWSER_EXE or --browser.');
-const profile = mkdtempSync(join(tmpdir(),'ya-retention-'));
+const profile = tempProfile('ya-retention-');
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 const git = (...a) => { try { return execFileSync('git',a,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim(); } catch { return null; } };
 const report = { commit:git('rev-parse','HEAD'), dirty:git('status','--porcelain','--','src','test'), time:new Date().toISOString(), browser:exe, base:base.href, rounds,frames,settleMs,scenes:paths, records:[], timings:[] };

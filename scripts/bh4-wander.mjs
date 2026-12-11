@@ -1,9 +1,10 @@
 // BH4: free-wander A/B (same seed/scene): flag off vs on, hand-stepped sim, turn-episode statistics. node scripts/bh4-wander.mjs <base> [seconds=120] -> research/behavior/loco/lab/wander.json
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process'; import { writeFileSync } from 'node:fs';
 const BASE = process.argv[2], SEC = Number(process.argv[3] ?? 120), PORT = 9400 + (process.pid % 500), DT = 0.01;
 const sleep = ms => new Promise(r => setTimeout(r, ms)); const res = {};
 for (const label of (process.argv[4] ?? 'old,pulse').split(',')) {
-  const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1000,700', '--user-data-dir=' + (process.env.TEMP + '/bh4w-' + Date.now() + label), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+  const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1000,700', '--user-data-dir=' + (tempProfile('bh4w-' + label)), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
   let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
   const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

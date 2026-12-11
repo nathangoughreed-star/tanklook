@@ -3,6 +3,7 @@
 // The render's beat clock (render/roam.ts: beatT += dt * pose.beat, dt = viewer swayT delta) is driven here by a fixed 1/30 s of swayT per frame, so beatT follows SIM time exactly. Every frame records, for every fish,
 // the sim pose (beat, calm, position) and the render's beatT; the analysis derives tail phase and beats per sim-second from them (python scripts/lo2-beat-visual-analyze.py <dir>).
 // The camera follows the focus fish at a fixed projected length from its lateral axis; every other mesh is hidden, so each crop shows only that fish. The scene, seed and frame count are identical on every page.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -80,7 +81,7 @@ const PAGE = (n, focusKind) => `(async () => {
 })()`;
 
 async function run(flag) {
-  const profile = mkdtempSync(join(tmpdir(), 'lo2v-'));
+  const profile = tempProfile('lo2v-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile);

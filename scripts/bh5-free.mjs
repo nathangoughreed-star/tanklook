@@ -1,9 +1,10 @@
 // BH5: continuous free-swimming capture (hand-stepped, app loop frozen, one frame per 1/FPS of sim time). node scripts/bh5-free.mjs <base> <bare|planted|school> <old|pulseD> <outDir> [seconds=20] [fps=25]
 // bare = ?scene=loco1 (n=1), planted = ?scene=bh1&danio=1 (hardscape + plants, one danio), school = ?scene=bh1&danio=10. Same seed per scene, so old and D start identically. Writes NNNN.jpg + telemetry.json (per frame: id, x, y, z, yaw, pulse).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process'; import { writeFileSync, mkdirSync } from 'node:fs';
 const [BASE, SC, LABEL, OUT, SEC = '20', FPS = '25'] = process.argv.slice(2), PORT = 9400 + (process.pid % 500), sleep = ms => new Promise(r => setTimeout(r, ms));
 const url = { bare: '?scene=loco1&bh&fish=danio&n=1', planted: '?scene=bh1&bh&danio=1', school: '?scene=bh1&bh&danio=10' }[SC] + (LABEL.startsWith('pulse') ? '&pulse=' + (LABEL.slice(5) || 'D') : '');
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1800,1000', '--user-data-dir=' + (process.env.TEMP + '/bh5f-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1800,1000', '--user-data-dir=' + (tempProfile('bh5f-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

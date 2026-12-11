@@ -5,11 +5,12 @@
 //   7 remove the CO2 prohibition: low-tech stays eligible, no forced all-high-tech  8 Close without adopting: design unchanged; Make It Yours commits as ONE undoable change
 // Every step is asserted (exit 1 on the first failure). Specs of every pair seen -> research/screens/DQ4/spec-<tag>.json; screenshots research/screens/DQ4/demo-<tag>-*.jpg.
 // Run with the dev server up: URL=http://localhost:5173/ node scripts/dq4-demo.mjs   (ONLY=d desktop only, ONLY=m 375 px only)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', URL = process.env.URL ?? 'http://localhost:5173/', PORT = 9397, DIR = 'research/screens/DQ4';
 mkdirSync(DIR, { recursive: true });
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,900', '--user-data-dir=' + (process.env.TEMP + '/dq4-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,900', '--user-data-dir=' + (tempProfile('dq4-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

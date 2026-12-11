@@ -1,11 +1,12 @@
 // V31 (BH4): school bend / roll / fin state. node scripts/bh4-school.mjs <baseUrl> stats|strip
 //  stats: steps the live mixed sim 120 s with the flex off then on (same code, window.__noFlex) and prints per-school bend / roll / finCalm / finAmp stats.
 //  strip: finds a turning neon, then for 8 frames (0.1 s apart) shoots the SAME pose twice: flex off (before) and on (after). Output research/behavior/s2/bh4-school-{before,after}-N.png
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const BASE = process.argv[2] ?? 'http://localhost:5173/', MODE = process.argv[3] ?? 'stats', PORT = 9400 + (process.pid % 500), OUT = 'research/behavior/s2';
 mkdirSync(OUT, { recursive: true });
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (process.env.TEMP + '/bh4-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (tempProfile('bh4-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

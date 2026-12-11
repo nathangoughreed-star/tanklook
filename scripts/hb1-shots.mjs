@@ -1,11 +1,12 @@
 // Lane HB1 (2026-11-14): header bars proof. DEV server: npx vite --port 6412 --strictPort ; PHASE=before|after URL=http://localhost:6412/ node scripts/hb1-shots.mjs
 // -> research/screens/HB1/<PHASE>/<device>-<step>.png + facts.json (header overflow, overlap of header items)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', BASE = process.env.URL ?? 'http://localhost:6412/', PORT = 9512, PHASE = process.env.PHASE ?? 'after';
 const DEVICES = { d1920: [1920, 1080, false], d1280: [1280, 720, false], tab1024: [1024, 768, false], tab768: [768, 1024, false], phone390: [390, 844, true] };
 const ONLY = process.env.DEV?.split(',') ?? Object.keys(DEVICES);
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + (process.env.TEMP + '/hb1-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + (tempProfile('hb1-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

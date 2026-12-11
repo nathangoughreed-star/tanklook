@@ -21,6 +21,7 @@
 //          --shaders --variants file.mjs: compile A/B of the module's edits (default export: { name: fs => fs })
 //          --ab file.mjs: extra A/B in each breakdown view; the module exports [{ name, a: 'js', b: 'js' }], each a page
 //          expression run before the frame of that side (handle: __gb.viewer / __gb.store, helpers: __pb)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn, execSync } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer as httpServer } from 'node:http';
@@ -68,7 +69,7 @@ const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 if (!exe) { console.error('No Edge or Chrome found; set BROWSER_EXE.'); process.exit(1); }
 
 async function launch() {
-  const profile = mkdtempSync(join(tmpdir(), 'perf-'));
+  const profile = tempProfile('perf-');
   const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--no-default-browser-check',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });

@@ -7,6 +7,7 @@
 // --flags 1: page loaded with ?breathe=1&finart=1&lips=1&strike=1 (+ a strike fired every step); the 'on' path of AX1 condition 6.
 // --mode perturbed: roam frozen, every fish's pose channels set to random values; noanat: every third fish has its anatomy (moA) removed (AX1 condition 1).
 // Needs the vite dev server (the page imports the modules by path). Seeded Math.random as in perf-harness.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,7 +21,7 @@ const SEEDER = `(() => { let s = 12345 >>> 0; Math.random = () => { s = (s + 0x6
 const { createServer } = await import('vite');
 const dev = await createServer({ server: { port: 5198, strictPort: false }, logLevel: 'warn' }); await dev.listen();
 const base = dev.resolvedUrls.local[0];
-const profile = mkdtempSync(join(tmpdir(), 'px1t-'));
+const profile = tempProfile('px1t-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort');
 for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);

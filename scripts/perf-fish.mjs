@@ -6,6 +6,7 @@
 // renderer.render). Conditions are measured ALTERNATING frame by frame (house rule: sequential runs lie on a shared machine).
 // --q '?fx=-caustics' loads the page with that query (fx switches).
 // A condition is a page expression (variable v = the viewer) run before its frame. Prints a table, writes JSON to --out.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -24,7 +25,7 @@ const srv = createServer((q, r) => {
 }).listen(0);
 const base = `http://127.0.0.1:${srv.address().port}/`;
 const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
-const profile = mkdtempSync(join(tmpdir(), 'pf-'));
+const profile = tempProfile('pf-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort'); for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);
 const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');

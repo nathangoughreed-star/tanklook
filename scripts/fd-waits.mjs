@@ -3,6 +3,7 @@
 // Cold load of the NEW shell (lane FD, 2026-11-25; cold-ab.mjs measures ?ui=1 only), fresh profile each load, network throttled over CDP.
 // Per load: ms to the shell on screen (body.ui2), ms to the first tank part (performance mark "tank part 0" / "tank at once"), and the
 // bytes (encoded, over the wire) fetched before each of those, split into JS+CSS, fish art (/art/fish/) and other.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -42,7 +43,7 @@ const INST = `(() => { if (window.__w) return; const W = window.__w = { last: 0,
   new PerformanceObserver(l => { for (const e of l.getEntries()) { if (/^tank /.test(e.name)) { W.marks++; W.last = Math.max(W.last, e.startTime); } } }).observe({ type: 'mark', buffered: false }); })()`;
 
 async function session(d, scene) {
-  const profile = mkdtempSync(join(tmpdir(), 'fdwaits-'));
+  const profile = tempProfile('fdwaits-');
   const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-extensions', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
   const pf = join(profile, 'DevToolsActivePort');
   for (let i = 0; i < 200 && !existsSync(pf); i++) await sleep(100);

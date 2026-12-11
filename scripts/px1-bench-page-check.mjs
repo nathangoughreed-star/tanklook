@@ -1,6 +1,7 @@
 // PX1: drives the on-device bench page (src/render/benchPage.ts) in headless Edge against the vite dev server (or --url) and prints/saves its JSON.
 // node scripts/px1-bench-page-check.mjs --tank stress [--secs 6] [--warm 2] [--mode both] [--extra '&edit=1'] [--url http://host/] [--viewport 390x844x3] [--shot out.png] [--out out.json]
 // --tank none: opens the app WITHOUT ?bench and verifies nothing from the bench page is present (flag-off parity check).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,7 +12,7 @@ const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let dev, base = URL0;
 if (!base) { const { createServer } = await import('vite'); dev = await createServer({ server: { port: 5201, strictPort: false }, logLevel: 'error' }); await dev.listen(); base = dev.resolvedUrls.local[0]; }
-const profile = mkdtempSync(join(tmpdir(), 'pxbp-'));
+const profile = tempProfile('pxbp-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort'); for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);
 const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');

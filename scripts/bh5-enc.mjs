@@ -1,9 +1,10 @@
 // BH5: side-by-side WebM (old | Variant D, or any two frame dirs) from bh5-free.mjs frames; no ffmpeg (canvas + MediaRecorder in headless Chrome).
 // node scripts/bh5-enc.mjs <dirLeft> <dirRight> <out.webm> [fps=25] [speed=1] [from=0] [to=end] [titleL] [titleR]   (speed 0.2 = slow motion: frames are held 5x longer)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process'; import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 const [L, R, OUT, FPS = '25', SPEED = '1', FROM = '0', TO = '1e9', TL = 'ORIGINAL (rigid turns)', TR = 'VARIANT D (pulse turns)'] = process.argv.slice(2), PORT = 9400 + (process.pid % 500), sleep = ms => new Promise(r => setTimeout(r, ms));
 const load = d => readdirSync(d).filter(f => f.endsWith('.jpg')).sort().slice(Number(FROM), Number(TO)).map(f => 'data:image/jpeg;base64,' + readFileSync(`${d}/${f}`).toString('base64'));
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + (process.env.TEMP + '/bh5e-' + Date.now()), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + (tempProfile('bh5e-' + Date.now())), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

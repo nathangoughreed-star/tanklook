@@ -1,10 +1,11 @@
 // Lane GB2 (2026-11-18): Sand 57 / Gravel 43 at Mixed 100 / 50 / 0, fx mix on and off.
 //   dev server running; node scripts/gb1-shots.mjs <prefix>        (URL=http://localhost:5701/ OLD=1 for a build from before GB1,
 //   whose blend holds the six old fields: one- and two-grain cases only)  -> shots/<prefix>_*.png at 1280 x 800
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 const PREFIX = process.argv[2] ?? 'gb2', BASE = process.env.URL ?? 'http://localhost:5173/', PORT = 9491 + Math.floor(Math.random() * 50), OLD = !!process.env.OLD;
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1280,800', '--user-data-dir=' + (process.env.TEMP + '/gb2-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1280,800', '--user-data-dir=' + (tempProfile('gb2-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

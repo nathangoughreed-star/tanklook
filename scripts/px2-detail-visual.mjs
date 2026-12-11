@@ -9,6 +9,7 @@
 //   rest: userData.breath = 1 over frames 150..450 (spans the minimum; changes the pump rate and amplitude at both ends while the weights are ramping or zero).
 // Per frame: the fish's state (fbB, fbP brake state; brPh, brT pump phase), the weights (ud.dpxW, ud.dpx), the shader uniform values actually used (uPecBrk, uMoK.xyz read from the renderer's program uniforms),
 // and every 10th frame a 140 x 140 crop around the fish (PNG data URL) for matched stills. Compare: python scripts/px2-detail-visual-analyze.py <dir>
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -101,7 +102,7 @@ const PAGE = (n, SWIM) => `(async () => {
 })()`;
 
 async function run(flag) {
-  const profile = mkdtempSync(join(tmpdir(), 'pxv-'));
+  const profile = tempProfile('pxv-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile);

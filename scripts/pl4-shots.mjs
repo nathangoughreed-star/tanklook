@@ -1,6 +1,7 @@
 // PL4 (R356): same tank, same camera, ?roundstalk off beside on. Dev server only (local).
 //   node scripts/pl4-shots.mjs --url http://127.0.0.1:5742/ --scene research/chatgpt/data/PL4-stalks/pl4-rosette-scene.json --sha <sha> --out research/screens/PL4
 // Writes <out>/closeup.jpg and <out>/front.jpg: left = flag off, right = ?roundstalk, each titled with the flag, build and URL.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,7 +12,7 @@ const scene = readFileSync(opt('scene', 'research/chatgpt/data/PL4-stalks/pl4-sh
 if (!['127.0.0.1', 'localhost'].includes(base.hostname)) throw Error('local only');
 mkdirSync(outDir, { recursive: true });
 const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
-const profile = mkdtempSync(join(tmpdir(), 'pl4-shots-')), sleep = ms => new Promise(r => setTimeout(r, ms));
+const profile = tempProfile('pl4-shots-'), sleep = ms => new Promise(r => setTimeout(r, ms));
 const proc = spawn(exe, ['--headless=new', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1100,700', '--use-angle=d3d11', '--ignore-gpu-blocklist', 'about:blank'], { stdio: 'ignore' });
 let ws;
 try {

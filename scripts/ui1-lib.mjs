@@ -1,5 +1,6 @@
 // UI1 (2026-11-13): tiny headless-Chrome driver over CDP for the UI inventory shots. Not app code.
 // Start Chrome once:  node scripts/ui1-lib.mjs start   (headless, port 9551, 1600x900)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 export const PORT = 9551, URL = process.env.URL ?? 'http://localhost:5173/?ui=1';
@@ -15,6 +16,6 @@ export async function connect() {
   await size(1600, 900); return { send, ev, shot, size, close: () => ws.close() };
 }
 if (process.argv[2] === 'start') {
-  const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + process.env.TEMP + '/ui1-chrome', '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist', URL], { detached: true, stdio: 'ignore' });
+  const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + tempProfile('ui1-chrome-'), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist', URL], { detached: true, stdio: 'ignore' });
   ch.unref(); console.log('chrome started');
 }

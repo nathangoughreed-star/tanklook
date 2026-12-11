@@ -1,13 +1,14 @@
 // GQ1 (R338): screenshots of the graphics-lowered notice on a local production build (npm run build; vite preview on :4173).
 // Run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1 node scripts/gq1-shots.mjs   Shots: research/screens/GQ1/
 // Real triggers: orbit the camera on a heavy scene (?bench=stress) in software GL so the motion-time governor steps down. SYNTH=1 dispatches the events by hand instead.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 const HEAVY = JSON.stringify(readFileSync('src/examples/bench-stress.json', 'utf8'));
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', BASE = process.env.BASE ?? 'http://127.0.0.1:4173/', PORT = 9394;
 mkdirSync('research/screens/GQ1', { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,1000', '--user-data-dir=' + (process.env.TEMP + '/gq1-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,1000', '--user-data-dir=' + (tempProfile('gq1-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

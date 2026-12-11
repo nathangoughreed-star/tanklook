@@ -4,6 +4,7 @@
 // Every --sample-every s: JS heap used WITHOUT a GC (Runtime.getHeapUsage), GPU geometry / texture / program counts, DOM counters. Every --gc-every s: a forced double GC first, then the same (post-GC heap, backing storage = ArrayBuffers).
 // The forced GCs are a perturbation (tens of ms, 10 times in 20 minutes); the pacing record does not depend on them: an injected rAF logger keeps the rAF interval p50 / p95 / p99 and long-frame counts PER MINUTE for the
 // whole run, so a slow degradation of pacing shows as a trend. Outputs <out>/soak-<tank>.json (samples, per-minute pacing, the bench page's own result) and prints the verdict figures.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -24,7 +25,7 @@ const SEEDER = `(() => { let s = 12345 >>> 0; Math.random = () => { s = (s + 0x6
   window.__min = []; (function () { let last = performance.now(), start = last, cur = []; const pct = (a, f) => { const x = a.slice().sort((p, q) => p - q); return x.length ? +x[Math.min(x.length - 1, Math.floor(f * x.length))].toFixed(2) : null; };
     const tick = n => { cur.push(n - last); last = n; if (n - start >= 60000) { window.__min.push({ t: Math.round((n - performance.timeOrigin + performance.timeOrigin) / 1000), n: cur.length, p50: pct(cur, 0.5), p95: pct(cur, 0.95), p99: pct(cur, 0.99), max: +Math.max(...cur).toFixed(1), long33: cur.filter(x => x > 33.4).length, long50: cur.filter(x => x > 50).length }); cur = []; start = n; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
 
-const profile = mkdtempSync(join(tmpdir(), 'pxs-'));
+const profile = tempProfile('pxs-');
 reapOnExit(profile);
 const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--enable-precise-memory-info', '--js-flags=--expose-gc', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
 const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);

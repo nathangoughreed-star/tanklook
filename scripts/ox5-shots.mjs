@@ -2,6 +2,7 @@
 //   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1 node scripts/ox5-shots.mjs [dir=shots/ox5] [port=6152]
 // Drives the real flow: Guided -> World = Open to anything -> Skip Equipment -> Skip Limits -> Explore, waits for the first batch's pictures, reacts to a few cards, then sets a $40 firm budget
 // and returns through Adjust constraints for the no-result state. Writes PNGs and a report.json (batch size, picture sizes in kB: a blank frame is about 2 kB).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -16,7 +17,7 @@ const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 if (!exe) { console.error('No Edge or Chrome found; set BROWSER_EXE.'); process.exit(1); }
 const dev = await createServer({ root: process.cwd(), server: { port: PORT, strictPort: true }, logLevel: 'error' });
 await dev.listen();
-const profile = mkdtempSync(join(tmpdir(), 'ox5-'));
+const profile = tempProfile('ox5-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling',
   '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const report = { when: new Date().toISOString() };

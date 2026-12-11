@@ -1,12 +1,13 @@
 // Bake gallery stills for chosen build-B looks only (same framing as scripts/bake-gallery.mjs BAKE), headless.
 // For new species whose catalogue row does not exist yet: SO1/SO2 copy <look>.webp to public/gallery/<id>.webp.
 // usage: node scripts/review/bake-looks.mjs <devPort> <outDir> <look1,look2,...>
+import { tempProfile } from '../lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 const [PORTAPP, OUT, IDS] = process.argv.slice(2);
 fs.mkdirSync(OUT, { recursive: true });
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', PORT = 9400 + Math.floor(Math.random() * 400);
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1200,900', '--user-data-dir=' + (process.env.TEMP + '/bk-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1200,900', '--user-data-dir=' + (tempProfile('bk-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
