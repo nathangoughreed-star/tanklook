@@ -35,14 +35,14 @@ function kitSwap(st: Store) {
 }
 
 describe('A1 / A2: kit swap through applyProposal (assistant execute path; Discover cannot reach it)', () => {
-  it.fails('A1: after the swap gear.filter.use names the filter the design really has', () => {
+  it('A1: after the swap gear.filter.use names the filter the design really has', () => {
     const st = new Store();
     st.edit(s => { useItem(s, 'filter', fA); setOwned(s, 'filter', fA, true); });
     expect(kitSwap(st).ok).toBe(true);
     expect(st.tank.integrated?.kit).toBe('fluval-flex-9');
     expect(gear(st.tank)?.filter?.use).toBe(gearItemOf(st.tank, 'filter'));   // today: 'aquaclear-20' vs 'generic' (the kit's filter)
   });
-  it.fails('A2: a filter locked as "Must use" is not replaced by a kit swap', () => {
+  it('A2: a filter locked as "Must use" is not replaced by a kit swap', () => {
     const st = new Store();
     st.edit(s => { useItem(s, 'filter', fA); keepGear(s, 'filter', fA); });
     const r = kitSwap(st);
@@ -67,7 +67,7 @@ describe('A3: Guided "What you have" sheet vs the gear model', () => {
     st.edit(s => { setOwned(s, 'filter', fA, true); });
     expect(filterUnits(techOf(st.tank))[0].owned).toBe(true);
   });
-  it.fails('a generic ("Not sure") owned filter keeps its owned flag after an unrelated "I have this" tap in that category', () => {
+  it('a generic ("Not sure") owned filter keeps its owned flag after an unrelated "I have this" tap in that category', () => {
     const st = new Store();
     sheet(st, 'generic');
     expect(filterUnits(techOf(st.tank))[0].owned).toBe(true);

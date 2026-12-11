@@ -10,6 +10,12 @@ import { keepInWater } from './water';
 import { clearTopGear } from './topgear';
 import { clampItem, keepCoralsSeated, keepEpiphytesSeated, keepHardscapeSeated } from './items';
 import { holdIntegrated } from './integrated';
+import { reconcileGearAfterApply } from './gearSync';
+/** QA19 (#3): a kit tank puts its own light / filter / heater back over whatever an edit set; the equipment model, when there is one, follows what the design really holds. */
+function holdKitAndModel(t: TankSetup): void {
+  if (!t.integrated || !t.brief?.project?.gear) { holdIntegrated(t); return; }
+  const pre = structuredClone(t); holdIntegrated(t); reconcileGearAfterApply(pre, t);
+}
 import { prunePairs } from './pairs';
 import { ensureUids } from './uid';
 import { groupSize, type Group } from './duplicate';
@@ -317,7 +323,7 @@ export class Store {
     if (kind !== 'view' && kind !== 'select' && !reqOnly) this.rev++;
     // a terrain grid of another kind than its tank's (copied from the other tank, or a new shape) is resampled onto it
     const regrid = (t: TankSetup) => { const te = t.terrain; if (te.h.length && !sameGrid(te, t.tank)) t.terrain = { ...sampleTerrain(t, t.tank, te.cols), on: te.on }; };
-    if (kind === 'scene') { for (const t of this.scene.tanks) { ensureUids(t); holdIntegrated(t); prunePairs(t); regrid(t); swampGround(t); keepInWater(t); keepHardscapeSeated(t); keepCoralsSeated(t); fitTable(t); clearTopGear(t); for (const it of t.items) clampItem(it, t.tank, t); keepEpiphytesSeated(t); } clearCams(this.scene.tanks, this.scene.camLock); }
+    if (kind === 'scene') { for (const t of this.scene.tanks) { ensureUids(t); holdKitAndModel(t); prunePairs(t); regrid(t); swampGround(t); keepInWater(t); keepHardscapeSeated(t); keepCoralsSeated(t); fitTable(t); clearTopGear(t); for (const it of t.items) clampItem(it, t.tank, t); keepEpiphytesSeated(t); } clearCams(this.scene.tanks, this.scene.camLock); }
     if (this.selId != null && !this.tank.fish.some(f => f.id === this.selId)) this.selId = null;
     if (this.selItem != null && !this.tank.items.some(it => it.id === this.selItem)) this.selItem = null;
     this.pruneExtras();
