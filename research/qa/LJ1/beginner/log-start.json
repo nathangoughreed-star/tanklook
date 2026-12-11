@@ -1,0 +1,26 @@
+[
+ {
+  "k": "build",
+  "v": "{\"domTitle\":\"Build 5351, 2026-12-10 (ae08b9eb)\",\"version\":{\"n\":\"5351\",\"sha\":\"ae08b9eb\",\"date\":\"2026-12-10\"},\"url\":\"https://tanklook.com/\"}"
+ },
+ {
+  "k": "load-to-8s dialog text",
+  "v": "Start a tank / Blank tank / Pick fresh or salt water, then build it your way / Example tanks / Finished tanks to look at or start from / Bundles and sales / Kits and discounts / From an animal I want / Name a fish or critter and get a tank that suits it / Just look around"
+ },
+ {
+  "k": "visible buttons",
+  "v": "[\"My tank\",\"Habitat No animals\",\"$80 · $0/mo · 25 min/wk\",\"75 °F no data\",\"Notes 0\",\"View ▾\",\"Hide plants, equipment, hardscape or ani\",\"Two setups side by side: tank B starts a\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Close\",\"Blank tank Pick fresh or salt water, the\",\"Example tanks Finished tanks to look at \",\"Bundles and sales Kits and discounts\",\"From an animal I want Name a fish or cri\",\"Just look around\"]"
+ },
+ {
+  "k": "body text head",
+  "v": "TankLook / · / My tank / Habitat / No animals / $80 / · $0/mo · 25 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Start a tank / Blank tank / Pick fresh or salt water, then build it your way / Example tanks / Finished tanks to look at or start from / Bundles and sales / Kits and discounts / From an animal I want / Name a fish or critter and get a tank that suits it / Just look around"
+ },
+ {
+  "k": "console (non-GL)",
+  "v": "[]"
+ },
+ {
+  "k": "elapsed ms",
+  "v": 11927
+ }
+]

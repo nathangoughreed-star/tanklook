@@ -1,0 +1,82 @@
+[
+ {
+  "k": "build",
+  "v": "{\"domTitle\":\"Build 5351, 2026-12-10 (ae08b9eb)\",\"version\":{\"n\":\"5351\",\"sha\":\"ae08b9eb\",\"date\":\"2026-12-10\"},\"url\":\"https://tanklook.com/\"}"
+ },
+ {
+  "k": "load-to-8s dialog text",
+  "v": "Start a tank / Blank tank / Pick fresh or salt water, then build it your way / Example tanks / Finished tanks to look at or start from / Bundles and sales / Kits and discounts / From an animal I want / Name a fish or critter and get a tank that suits it / Just look around"
+ },
+ {
+  "k": "visible buttons",
+  "v": "[\"My tank\",\"Habitat No animals\",\"$80 · $0/mo · 25 min/wk\",\"75 °F no data\",\"Notes 0\",\"View ▾\",\"Hide plants, equipment, hardscape or ani\",\"Two setups side by side: tank B starts a\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Close\",\"Blank tank Pick fresh or salt water, the\",\"Example tanks Finished tanks to look at \",\"Bundles and sales Kits and discounts\",\"From an animal I want Name a fish or cri\",\"Just look around\"]"
+ },
+ {
+  "k": "body text head",
+  "v": "TankLook / · / My tank / Habitat / No animals / $80 / · $0/mo · 25 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Start a tank / Blank tank / Pick fresh or salt water, then build it your way / Example tanks / Finished tanks to look at or start from / Bundles and sales / Kits and discounts / From an animal I want / Name a fish or critter and get a tank that suits it / Just look around"
+ },
+ {
+  "k": "03 after From an animal I want: dialog",
+  "v": "From the animals I want / / Pick the animals you want, as many as you like. We plan the smallest real tank that holds the whole list, and build it around them. / / YOUR LIST / Nothing yet. Pick the animals you want below; you can tell them by their pictures. / Freshwater / Saltwater / ADD ANIMALS / All / 109 / Schooling fish / 37 / Centerpiece fish / 11 / Community fish / 6 / African cichlids / 10 / South American cichlids / 7 / Central American cichlids / 2 / Algae eaters / 8 / Bottom & cleanup crew / 17 / Inverts / 9 / Aquatic amphibians / 2 / WHERE FROM / Anywhere / 109 / Asia / 40 / Africa / 18 / South America / 37 / North America / 8 / Central America / 6 / Australia / Oceania / 4 / Eur"
+ },
+ {
+  "k": "03 buttons",
+  "v": "[\"My tank\",\"Habitat No animals\",\"$80 · $0/mo · 25 min/wk\",\"75 °F no data\",\"Notes 0\",\"View ▾\",\"Hide plants, equipment, hardscape or ani\",\"Two setups side by side: tank B starts a\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Close\",\"Freshwater\",\"Saltwater\",\"Search animals\",\"All 109\",\"Schooling fish 37\",\"Centerpiece fish 11\",\"Community fish 6\",\"African cichlids 10\",\"South American cichlids 7\",\"Central American cichlids 2\",\"Algae eaters 8\",\"Bottom & cleanup crew 17\",\"Inverts 9\",\"Aquatic amphibians 2\",\"Anywhere 109\",\"Asia 40\",\"Africa 18\",\"South America 37\",\"North America 8\",\"Central America 6\",\"Austr"
+ },
+ {
+  "k": "04 after type betta: dialog",
+  "v": "From the animals I want / / Pick the animals you want, as many as you like. We plan the smallest real tank that holds the whole list, and build it around them. / / YOUR LIST / Nothing yet. Pick the animals you want below; you can tell them by their pictures. / Freshwater / Saltwater / ADD ANIMALS / All / 109 / Schooling fish / 37 / Centerpiece fish / 11 / Community fish / 6 / African cichlids / 10 / South American cichlids / 7 / Central American cichlids / 2 / Algae eaters / 8 / Bottom & cleanup crew / 17 / Inverts / 9 / Aquatic amphibians / 2 / WHERE FROM / Anywhere / 109 / Asia / 40 / Africa / 18 / South America / 37 / North America / 8 / Central America / 6 / Australia / Oceania / 4 / Eur"
+ },
+ {
+  "k": "04 buttons",
+  "v": "[\"My tank\",\"Habitat No animals\",\"$80 · $0/mo · 25 min/wk\",\"75 °F no data\",\"Notes 0\",\"View ▾\",\"Hide plants, equipment, hardscape or ani\",\"Two setups side by side: tank B starts a\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Close\",\"Freshwater\",\"Saltwater\",\"Search animals\",\"All 109\",\"Schooling fish 37\",\"Centerpiece fish 11\",\"Community fish 6\",\"African cichlids 10\",\"South American cichlids 7\",\"Central American cichlids 2\",\"Algae eaters 8\",\"Bottom & cleanup crew 17\",\"Inverts 9\",\"Aquatic amphibians 2\",\"Anywhere 109\",\"Asia 40\",\"Africa 18\",\"South America 37\",\"North America 8\",\"Central America 6\",\"Austr"
+ },
+ {
+  "k": "05 after ^Add: dialog",
+  "v": "From the animals I want / / Pick the animals you want, as many as you like. We plan the smallest real tank that holds the whole list, and build it around them. / / YOUR LIST 1 / Betta / − / 1 / + / Freshwater / Saltwater / ADD ANIMALS / All / 108 / Schooling fish / 37 / Centerpiece fish / 10 / Community fish / 6 / African cichlids / 10 / South American cichlids / 7 / Central American cichlids / 2 / Algae eaters / 8 / Bottom & cleanup crew / 17 / Inverts / 9 / Aquatic amphibians / 2 / WHERE FROM / Anywhere / 108 / Asia / 39 / Africa / 18 / South America / 37 / North America / 8 / Central America / 6 / Australia / Oceania / 4 / Europe / 1 / Betta is already in your list (above). / See all 142 "
+ },
+ {
+  "k": "05 buttons",
+  "v": "[\"My tank\",\"Habitat No animals\",\"$80 · $0/mo · 25 min/wk\",\"75 °F no data\",\"Notes 0\",\"View ▾\",\"Hide plants, equipment, hardscape or ani\",\"Two setups side by side: tank B starts a\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Close\",\"One fewer Betta\",\"One more Betta\",\"Remove Betta\",\"Freshwater\",\"Saltwater\",\"Search animals\",\"All 108\",\"Schooling fish 37\",\"Centerpiece fish 10\",\"Community fish 6\",\"African cichlids 10\",\"South American cichlids 7\",\"Central American cichlids 2\",\"Algae eaters 8\",\"Bottom & cleanup crew 17\",\"Inverts 9\",\"Aquatic amphibians 2\",\"Anywhere 108\",\"Asia 39\",\"Africa 18\",\"South Americ"
+ },
+ {
+  "k": "06 after ^Plan a tank for these: dialog",
+  "v": ""
+ },
+ {
+  "k": "06 buttons",
+  "v": "[\"My animal tank\",\"Habitat Problem\",\"$118 · $7/mo · 35 min/wk\",\"80 °F fits\",\"Notes 3\",\"View ▾\",\"Hide plants, equipment, hardscape or ani\",\"Two setups side by side: tank B starts a\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Choose a filter\",\"Make it mine\",\"Pick different animals\",\"Dismiss\"]"
+ },
+ {
+  "k": "07 after ^Habitat: dialog",
+  "v": ""
+ },
+ {
+  "k": "07 buttons",
+  "v": "[\"My animal tank\",\"Habitat Problem\",\"$118 · $7/mo · 35 min/wk\",\"80 °F fits\",\"Notes 3\",\"View ▾\",\"Hide plants, equipment, hardscape or ani\",\"Two setups side by side: tank B starts a\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Choose a filter\",\"Make it mine\",\"Pick different animals\",\"Close\",\"Who fills it?\",\"Who fills it?\",\"Betta needs a lid and the top is open: B\",\"Open Lid and top\",\"Filter not chosen: a filter sized for th\",\"Adds a generic hang-on-back filter, the \",\"Open Filter\",\"Check\",\"AqAdvisor ↗\",\"How we calculate\"]"
+ },
+ {
+  "k": "08 after ^Equipment$: dialog",
+  "v": ""
+ },
+ {
+  "k": "08 buttons",
+  "v": "[\"My animal tank\",\"Habitat Problem\",\"$118 · $7/mo · 35 min/wk\",\"80 °F fits\",\"Notes 3\",\"View ▾\",\"Hide plants, equipment, hardscape or ani\",\"Two setups side by side: tank B starts a\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Tank\",\"Plumbing\",\"Close\",\"Who fills it?\",\"Who fills it?\",\"Betta needs a lid and the top is open: B\",\"Open Lid and top\",\"Filter not chosen: a filter sized for th\",\"Adds a generic hang-on-back filter, the \",\"Open Filter\",\"Check\",\"AqAdvisor ↗\",\"How we calculate\"]"
+ },
+ {
+  "k": "09 after ^Discover$: dialog",
+  "v": ""
+ },
+ {
+  "k": "09 buttons",
+  "v": "[\"My animal tank\",\"Habitat Problem\",\"$118 · $7/mo · 35 min/wk\",\"80 °F fits\",\"Notes 3\",\"View ▾\",\"Hide plants, equipment, hardscape or ani\",\"Two setups side by side: tank B starts a\",\"Undo\",\"Redo\",\"Save\",\"File menu\",\"Tank\",\"Hardscape\",\"Plants\",\"Animals\",\"Equipment\",\"Preferences\",\"Constraints\",\"Discover\",\"Print\",\"Settings\",\"Fold the panel\",\"Explore Very different directions from w\",\"Remix Shuffle within your style; keeps y\",\"Refine Small changes to what you have\",\"Fill only the gaps Finish your setup: on\",\"Whole tank Complete setups side by side\",\"This or that Pick between two tanks so i\",\"Close\",\"Who fills it?\",\"Who fills it?\",\"Betta needs a lid and the top is open: B\",\"Open Lid and top\",\"Filt"
+ },
+ {
+  "k": "console (non-GL)",
+  "v": "[]"
+ },
+ {
+  "k": "elapsed ms",
+  "v": 32000
+ }
+]
