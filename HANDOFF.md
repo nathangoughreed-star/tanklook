@@ -227,6 +227,21 @@ Handed to the next fish-behavior chat (proposed ID BH4, `prompts/lane-BH4.md`). 
 ## Older sections
 Moved to HANDOFF-archive.md (verbatim, newest first): on 2026-10-27 everything before 2026-10-26; on 2026-12-06 (C34) the lane sections of 2026-11-25..11-28 and the C33 -> C34 coordinator handoff.
 
+## Coordinator handoff 2026-12-11 (C39 -> C40)
+**Start here (C40):** brief `prompts/coordinator-40.md`. C39 is "C39: Coordinator 39, Sprint 2 lanes" (cwd `C:\Users\nreed\Glass-Box-c39`), a side session of C34 (local_1245e300-8b30-47b6-8e05-364935689187). C39 handed off at ~88 % context. Its full lane log (per-lane model, time, subagent tokens, usage readings) is `C39-sprint2-ledger.md` in C34's shared notes folder (`C:\Users\nreed\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_1245e300-8b30-47b6-8e05-364935689187\`): read it first.
+
+**State at handoff (12-11 ~19:00 UTC):** origin/main and live build 5418. Usage 72 % weekly at 15:13 UTC (69 % at 13:10), projection ~85 % at the 12-12 04:00 UTC reset; extra usage still on ($0). All lanes ran on Sonnet (no allow-opus file).
+
+**Sprint 2 (R351) done:** FC1, LJ1, NM1, DP1 (+ block 2), CH2 block 1, PX6 (inconclusive; ChatGPT INFO 7625478776 agrees), QA19 (+ blocks 2, 3: owned flag on the generic answer, kit swap vs locks / gear model, Equipment pick on a kit tank asks via breakNote), QA20 (`?propcost`, off; + block 2: prepareProposal shared with Apply), QA21 (R352 card placeholder; + block 2 race fix). Writeups in `research/chatgpt/`; packets submitted except PL4, QA22, QA23, DP1 block 2, CH2 block 2 and the SPRINT2 results writeup.
+
+**Still running at handoff (C39 subagents; results land as queue entries, check branches):** CH2 block 2 (`ch2b`: claims L1-L6 incl. why `?fitgear` marine totals $488 vs $664, and visual checks of `?propcost`, the kit confirm, the card placeholder), QA22 block 2 (`qa22b`: the long thin line from the pectoral across the flank, 3D side, R353), QA23 (`qa23`: R355 gravel cap / gap colour, `?gapmatch`). Queued at handoff: dp1b, pl4, qa20b, qa21b, qa22.
+
+**C40 to do:** (1) confirm the queued / running entries land (failed = fix); (2) CH2 block 2 verdicts -> fix lanes only for confirmed defects (marine fitgear first if confirmed); (3) pictures still owed to Nathan: QA21 live picker at 412 px with the Start sheet closed, PL4 tight stalk close-up like his screenshot, QA23 gravel off / on, QA22 line fix; (4) packets for PL4, QA22, QA23, DP1 block 2, CH2; (5) `research/chatgpt/SPRINT2-results-writeup-2026-12-11.md` (asked vs done, evidence, not validated, per-lane model + time + subagent tokens from the ledger) + packet; R351 notes; Nathan summary; all before 04:00 UTC.
+
+**Waiting on Nathan (asked 12-11 with pictures):** `?fitgear` A picker (rec yes) and B auto-gear (rec freshwater only; marine on hold for the $176 drop); CO2 mist look (still dots / mist / denser; default stays off). New: after leaving a kit, drop the Must-use lock on the old kit filter? R354 rooted plant with no substrate: ON HOLD, Nathan revisits later. NM1 owner items (plant rates vs research note, overloaded filter lowers nitrate, tap nitrate >= target = failure) and CH2 N3 (a planted tank shows zero nitrate rise, so no water change): in the results writeup for Nathan / ChatGPT.
+
+**Chat IDs used by C39 (never reuse):** FC1, LJ1, NM1, DP1, CH2, PX6, QA19, QA20, QA21, QA22, QA23, PL4. Next free: BV3, LO3, AX3, QA24, BB3, PL5. Next coordinator after C40: Coordinator 41.
+
 ## Coordinator handoff 2026-12-11 (C38 -> C39)
 Next coordinator: Sonnet, high. It mostly dispatches and keeps the books; the sprint lanes carry the judgment. Nathan sets this in the model picker if he starts the successor himself.
 
