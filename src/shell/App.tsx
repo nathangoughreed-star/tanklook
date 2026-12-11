@@ -12,6 +12,9 @@ import type { MakerInit } from './maker';
 import { lazyC } from './lazy';
 import { startSpec, specOfEntry } from './logic/tank';
 import type { UserProfile } from '../demand';
+import { propCostOn } from '../scene/propcostFlag';
+import { proposalCost, onProposalView, type PropCost } from './logic/propCost';
+import type { Proposal } from '../scene/proposal';
 import { checksModel, CHECKS, type CheckId, type ChecksModel } from './logic/checks';
 import { closeLightMap } from './logic/lighting';
 import { applyPlan, applyBundle } from './logic/deals';
@@ -210,14 +213,14 @@ function WsBody({ id, tank, s8 }: { id: SectionId; tank: TankHost; s8: S8Host })
   return <EquipmentSection store={s8.store} units={s8.store.scene.units} />;
 }
 
-function CheckBar({ m, on, onPick, head }: { m: ChecksModel; on: CheckId | null; onPick: (id: CheckId) => void; head?: boolean }) {
+function CheckBar({ m, on, onPick, head, pc }: { m: ChecksModel; on: CheckId | null; onPick: (id: CheckId) => void; head?: boolean; pc?: PropCost | null }) {
   const c = (id: CheckId, body: ComponentChildren) => (
     <button type="button" class={`check${on === id ? ' on' : ''}`} aria-pressed={on === id} title={CHECKS.find(x => x.id === id)!.title} onClick={() => onPick(id)}>{body}</button>
   );
   const bar = (
     <div class={`checkbar${head ? ' head' : ' glass'}`} role="toolbar" aria-label="Checks">
       {c('habitat', <><span class="lb">Habitat </span><Pill tone={m.habitat.pill.tone}>{m.habitat.pill.word}</Pill></>)}<div class="vsep" />
-      {c('cost', m.cost ? <><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span></> : <span class="dim">No price yet</span>)}<div class="vsep" />
+      {c('cost', m.cost && pc ? <><span class="lb">This tank now </span><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span><span class="lb"> · With this idea </span><b>{pc.setup}</b><span class="dim"> · {pc.monthly} · {pc.minutes} ({pc.dSetup}, {pc.dMonthly}, {pc.dMinutes})</span></> : m.cost ? <><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span></> : <span class="dim">No price yet</span>)}<div class="vsep" />
       {c('water', <><Icon name="drop" /> {m.water.temp} <Pill tone={m.water.pill.tone}>{m.water.pill.word}</Pill></>)}<div class="vsep" />
       {c('notes', <><Icon name="note" /><span class="lb"> Notes</span> <Pill tone={m.notes.tone}>{m.notes.count}</Pill></>)}
     </div>
@@ -261,6 +264,10 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
   const split = store.scene.tanks.length > 1, [cmpSide, setCmpSide] = useState(0);
   const models = useMemo(() => split ? [0, 1].map(i => checksModel(store.scene.tanks[i], i, store.scene.units, profile())) : [], [slow, store, split]);
   const model = useMemo(() => checksModel(store.tank, store.scene.active, store.scene.units, profile()), [slow, store]);
+  // QA20 (?propcost): the proposal on view (Discover) priced as Apply will price it; null with the flag off, so nothing else changes
+  const [onView, setOnView] = useState<Proposal | null>(null);
+  useEffect(() => propCostOn() ? onProposalView(setOnView) : undefined, []);
+  const propCost = useMemo(() => propCostOn() && onView ? proposalCost(store.tank, store.effTank, onView, store.scene.active, profile()) : null, [slow, store, onView]);
 
   useEffect(() => { if (!maker) viewRef.current?.prepend(viewHost); }, [viewHost, maker]);
   // step 4: animals can be picked in the view while Animals is open; picking one opens the Selection drawer, clearing it closes it
@@ -304,7 +311,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
   return (
     <div class={cls}>
       <Header store={store} files={files} saved={saved} phone={phone}
-        checks={phone || split ? null : <CheckBar head m={model} on={drawer === 'selection' ? null : drawer} onPick={check} />}
+        checks={phone || split ? null : <CheckBar head m={model} on={drawer === 'selection' ? null : drawer} onPick={check} pc={propCost} />}
         view={<ViewCluster store={store} getViewer={viewer} phone={phone} compare={<CompareButtons store={store} phone={phone} say={files.say} />} />} />
       {phone ? null : <Rail open={section} onPick={pick} salt={isSalt(store.tank)} />}
       <Panel id={section} more={more} salt={isSalt(store.tank)} onPick={pick} onClose={() => { setSection(null); setMore(false); setPicker(false); }} tank={{ store, picker, setPicker, leave: () => { setSection(null); setPicker(false); }, maker: openMaker, preview, libN }} s8={{ store, profile, getViewer: viewer, phone }} disc={{ scope, onScope: setScope, say: files.say }} s5={{ onSurprise: () => { setScope(undefined); setSection('discover'); } }} />
@@ -324,7 +331,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
         <ChecklistDock tank={store.tank} open={section} onOpen={pick} onAnimal={() => setDoor(true)} phone={phone} on={!result && !!section && !more} />
         <ScapeBars store={store} getViewer={viewer} />
       </main>
-      {phone && !ws ? <div class="checkstrip">{split ? <CompareStrip store={store} models={models} side={cmpSide} setSide={setCmpSide} drawer={cmpDrawer} onPick={check} /> : <CheckBar m={model} on={drawer === 'selection' ? null : drawer} onPick={check} />}</div> : null}
+      {phone && !ws ? <div class="checkstrip">{split ? <CompareStrip store={store} models={models} side={cmpSide} setSide={setCmpSide} drawer={cmpDrawer} onPick={check} /> : <CheckBar m={model} on={drawer === 'selection' ? null : drawer} onPick={check} pc={propCost} />}</div> : null}
       {drawer === 'selection' ? <SelectionDrawer store={store} getViewer={viewer} onClose={() => setDrawer(d => (d === 'selection' ? null : d))} /> : drawer && split ? <CompareDrawer id={drawer} models={models} onClose={() => setDrawer(null)} /> : drawer ? <Drawer id={drawer} model={model} onClose={() => setDrawer(null)} onFix={p => store.editTank(store.scene.active, t => p.apply(t))} bundle={{ plan: id => applyPlan(store.tank, profile(), id), apply: p => applyBundle(store, p) }} onShowPlanting={on => setAtPlanting(store, viewer(), on)} onPrice={(k, usd) => store.editTank(store.scene.active, t => { if (usd === undefined) { if (t.priceOverrides) { Reflect.deleteProperty(t.priceOverrides, k); if (!Object.keys(t.priceOverrides).length) Reflect.deleteProperty(t, 'priceOverrides'); } } else (t.priceOverrides ??= {})[k] = usd; })} onBuy={(v, n) => store.editTank(store.scene.active, t => { if (n === undefined) { if (t.plantBuy) { delete t.plantBuy[v]; if (!Object.keys(t.plantBuy).length) delete t.plantBuy; } } else (t.plantBuy ??= {})[v] = n; })} /> : null}
       {phone && !ws ? <TabBar open={more ? 'more' : section} onPick={tab} salt={isSalt(store.tank)} /> : null}
       <FileLayer store={store} files={files} />
