@@ -38,9 +38,25 @@ describe('L2: the door tank with 2 clownfish, ?fitgear off vs on', () => {
   });
   // Same tank, same inferred gear (skimmer row 'hob'): writing the gear down explicitly (flag on) should not move the skimmer's price. It moves $302 -> $136: engine.ts:180 prices the no-tech
   // path with the in-sump skimmer row (gear:skimmer, not sized to the tank) while techDemand prices the inferred 'hob' skimmer sized to 16 gal.
-  it.fails('flag off and flag on price the same inferred hang-on skimmer the same', () => {
+  // QA24 fixed it: the no-tech path prices the inferred skimmer through scene/tech.ts optionCost, the same path techDemand uses.
+  it('flag off and flag on price the same inferred hang-on skimmer the same', () => {
     const off = line(door(false).v, /skimmer/i), on = line(door(true).v, /skimmer/i);
     expect(off).toBe(on);
+    expect(off).toBe('$136');
+  });
+  const tankOf = (sp: string, id: string, on: boolean) => {
+    g.window = { __fitGear: on };
+    const T = animalScene(addPick(addPick([], sp), sp), 'in')!.tanks[0], m = getTankModel(id)!;
+    T.tank = tankFromModel(m); T.product = { model: m.id } as never;
+    return costView(demandFor(T, 0, P), 20, { S: T, P });
+  };
+  it('a 90 gal marine tank (large, flag off) prices the same sized skimmer as flag on (QA24)', () => {
+    expect(line(tankOf('ocellaris', 'g90', false), /skimmer/i)).toBe(line(tankOf('ocellaris', 'g90', true), /skimmer/i));
+  });
+  it('a freshwater tank has no skimmer line and its total does not move (QA24)', () => {
+    const v = tankOf('neon', 'g20l', false);
+    expect(line(v, /skimmer/i)).toBeUndefined();
+    expect(v.setup).toBe('$175');
   });
 });
 
