@@ -19,3 +19,10 @@ Should a kit tank's Equipment-screen filter pick tell the user the kit filter wa
 
 ## Queue
 Single entry at the tip (three commits: #1, #2, #3 + writeup); commit 1 alone has A1/A2 flips in the ch2 file so it is not independently green.
+
+## Block 2 (ChatGPT review of FC1 + LJ1, PR #3 comment 7622950922)
+New file test/qa19b-kit-ownership.test.ts (17 tests, all pass; no source fix needed: block 1's fixes already cover each case).
+1. Kit swap: fixture asserts (Must-use fA held, kit would replace it) are plain `it`; applyCard refuses with reason 'locks' and leaves the design untouched; acceptPlan (A/B Make It Yours) refuses and writes nothing; acceptPlan with no lock is accepted and the model follows the kit; a COMPATIBLE kit (Must-use on the kit's own filter, same kit re-applied) is accepted with model and lock intact. The only remaining `it.fails` in FC1/CH2 is G5 (printed-plan rows, out of scope); it has no kit or ownership precondition to move.
+2. Guided ownership, filter / heater / light: after `applyOwned` the model use and unit flag agree; the next Equipment `setOwned` in the category keeps the flag and another owned item survives; plan rows are identical after a parseScene save/reload round trip, and owned never costs more than unowned (filter, light: strictly less). Heater: the default room needs no heater, so the plan prices it the same either way (asserted >=, a weaker claim). A Must-use heater lock survives a filter sheet answer.
+3. layout.comp: an explicit "mound" survives reload; "any" and absent reload to the same value, a second round trip is byte-identical, and generated items are identical.
+Not validated: browser behavior; the 02A reload hash itself (only the parseScene round trip); other definitions of a "compatible" kit.
