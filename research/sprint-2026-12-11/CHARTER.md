@@ -51,6 +51,12 @@ Fable has its own weekly bucket (4% used) but presumably also counts toward the 
 | PX6 perf (Wave 2, deferrable) | Opus / medium | Benchmark operation. |
 | Fix lanes | Sonnet / medium | Narrow fixes, failing test first. |
 
+**How the models are reached:**
+- Lanes run as in-process subagents (the Agent tool, `lane` type, worktree isolation where they write code).
+- The subagent model guard (`~/.claude/scripts/subagent_model_guard.py`) denies `opus` and `fable` unless `C:\Users\nreed\.claude\allow-opus-subagents` exists and is under 24 h old. Only Nathan creates that file; C38 told him so on 12-11.
+- With the file present: use the table above, passing `model: "opus"` or `model: "fable"` on the Agent call.
+- Without it: FC1, NM1 and CH2 run on Sonnet at high effort, everything else on Sonnet at medium. Never work around the guard.
+
 ## Lanes
 
 Every lane gets a capped first block: one scoped task, then a report. The coordinator adds work only after reading the burn.
