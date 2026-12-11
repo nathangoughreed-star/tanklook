@@ -50,18 +50,18 @@ describe('R349 / R344 / QA15 28c8cd8cd + QA17 79f3f129d: after an Apply the gear
   // The gap: a kit product's own filter / heater / light are laid on the design by Store.update -> holdIntegrated (scene/integrated.ts:104) AFTER reconcileGearAfterApply
   // ran on the pre-hold tank, so the reconcile sees no change. The design then holds the kit's generic filter while the model still names the old (owned) item.
   const consistent = (st: Store) => { for (const p of ['filter', 'heater'] as const) expect(modelUse(st.tank, p)).toBe(gearItemOf(st.tank, p)); };
-  it.fails('GAP G1 (applyProposal, kit tank): the model follows the kit gear the design now holds', () => {
+  it('GAP G1 (applyProposal, kit tank): the model follows the kit gear the design now holds', () => {
     const st = mk(); expect(applyProposal(st, kitProposal(st)).ok).toBe(true);
     expect(st.tank.integrated?.kit).toBeTruthy(); expect(gearItemOf(st.tank, 'filter')).toBe('generic');   // precondition: the design really took the kit's gear
     consistent(st);
   });
-  it.fails('GAP G1 (applyCard, kit tank): same, through the Discover card Apply', () => {
+  it('GAP G1 (applyCard, kit tank): same, through the Discover card Apply', () => {
     const st = mk(); const card = { ...kitProposal(st), source: 'test', size: 1, gear: ['integrated kit'] } as unknown as DiscoveryProposal;
     expect(applyCard(st, card, false).ok).toBe(true);
     expect(gearItemOf(st.tank, 'filter')).toBe('generic');
     consistent(st);
   });
-  it.fails('GAP G1 (assistant set_tank_preset to a kit tank): same, through the assistant', () => {
+  it('GAP G1 (assistant set_tank_preset to a kit tank): same, through the assistant', () => {
     const st = mk(); const r = runCommands(st, { schemaVersion: 1, expectedRevision: st.rev, actions: [{ type: 'set_tank_preset', presetId: KIT }] });
     expect(r.ok).toBe(true); expect(gearItemOf(st.tank, 'filter')).toBe('generic');
     consistent(st);
@@ -86,11 +86,11 @@ describe('R336 / R341 / QA2 2a16f9b05 + QA5 56bbb5cf7: an Apply never changes a 
   });
   // The gap: a kit tank carries its own light / filter / heater, laid on by holdIntegrated in Store.update AFTER checkProposal ran on the delta (which names only tank / product / integrated).
   const keptFilterIntact = (st: Store) => expect(gearItemOf(st.tank, 'filter')).toBe(fA);
-  it.fails('GAP G3 (applyProposal, kit tank, Must-use filter): refused, or the kept filter stays', () => {
+  it('GAP G3 (applyProposal, kit tank, Must-use filter): refused, or the kept filter stays', () => {
     const st = mk(true); const r = applyProposal(st, kitProposal(st));
     expect(r.ok === false || gearItemOf(st.tank, 'filter') === fA).toBe(true); if (r.ok) keptFilterIntact(st);
   });
-  it.fails('GAP G3 (assistant set_tank_preset to a kit tank, Must-use filter): refused, or the kept filter stays', () => {
+  it('GAP G3 (assistant set_tank_preset to a kit tank, Must-use filter): refused, or the kept filter stays', () => {
     const st = mk(true); const r = runCommands(st, { schemaVersion: 1, expectedRevision: st.rev, actions: [{ type: 'set_tank_preset', presetId: KIT }] });
     expect(r.ok === false || gearItemOf(st.tank, 'filter') === fA).toBe(true);
   });
@@ -123,14 +123,14 @@ describe('R346 / QA13 0793a40f5: "I own it" is one fact for the cost engine and 
     const st = mk(); expect(filterUnits(techOf(st.tank))[0].owned).toBe(true);
   });
   // The other "I own it" entry point is the Guided "What you have" sheet (ui/guided/equipmentStep.ts -> ownedGear.applyOwned): it writes the unit flag only.
-  it.fails('GAP G4 (Guided sheet after the Equipment screen made a gear model): the model learns what the sheet says is owned and in use', () => {
+  it('GAP G4 (Guided sheet after the Equipment screen made a gear model): the model learns what the sheet says is owned and in use', () => {
     const st = mk(); const st0 = emptyOwned(); st0.on.add('filter'); st0.filterKind = 'hob'; st0.filter = fB;
     st.edit(s => applyOwned(s, st0), { coalesce: 'owned' });
     expect(filterUnits(techOf(st.tank))[0]).toMatchObject({ product: fB, owned: true });   // the engine side works ($0)
     expect(modelUse(st.tank, 'filter')).toBe(fB);   // the model still says the old item is in use
     expect(isOwned(gearOfTank(st.tank), 'filter', fB)).toBe(true);
   });
-  it.fails('GAP G4b: a later Equipment action in the same category does not silently un-own what the Guided sheet marked owned', () => {
+  it('GAP G4b: a later Equipment action in the same category does not silently un-own what the Guided sheet marked owned', () => {
     const st = mk(); const st0 = emptyOwned(); st0.on.add('filter'); st0.filterKind = 'hob'; st0.filter = fB;
     st.edit(s => applyOwned(s, st0), { coalesce: 'owned' });
     st.edit(s => setOwned(s, 'filter', fA, true));   // an unrelated tap on the old item re-derives the unit flag from the model
