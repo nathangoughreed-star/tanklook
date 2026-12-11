@@ -339,7 +339,7 @@ function syncOwnedFlag(S: TankSetup, cat: CatId, g: GearModel): void {
   if (cat !== 'light' && cat !== 'heater' && cat !== 'filter') return;
   const use = g[cat]?.use, flip = <T extends { owned?: boolean; paidUsd?: number }>(u: T, own: boolean): T => { const { owned: _o, paidUsd: _p, ...rest } = u; return (own ? { ...rest, owned: true, ...(u.paidUsd !== undefined ? { paidUsd: u.paidUsd } : {}) } : rest) as T; };
   // owned only when the unit ON THE DESIGN is the item in use (a brand we do not list sits on the design as the generic one)
-  const on = (item: string | undefined) => use !== undefined && isOwned(g, cat, use) && (use === (item ?? GENERIC) || (!!customOf(use) && (item ?? GENERIC) === GENERIC));
+  const on = (item: string | undefined) => use !== undefined && isOwned(g, cat, use) && (use === (item ?? GENERIC) || ((!!customOf(use) || use === 'care' || use === 'unknown') && (item ?? GENERIC) === GENERIC));   // 'care' / 'unknown' are the sheet's "Not sure" answers: the generic unit
   if (cat === 'light') { if (use !== undefined && hoodProduct(use)) return; const own = on(S.light.product); if (!!S.light.owned !== own) S.light = flip(S.light, own); return; }
   if (cat === 'heater') {
     const units = heaterUnits(techOf(S)), own = on(units[0]?.product);
