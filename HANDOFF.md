@@ -227,6 +227,49 @@ Handed to the next fish-behavior chat (proposed ID BH4, `prompts/lane-BH4.md`). 
 ## Older sections
 Moved to HANDOFF-archive.md (verbatim, newest first): on 2026-10-27 everything before 2026-10-26; on 2026-12-06 (C34) the lane sections of 2026-11-25..11-28 and the C33 -> C34 coordinator handoff.
 
+## Coordinator handoff 2026-12-11 (C38 -> C39)
+Next coordinator: Sonnet, high. It mostly dispatches and keeps the books; the sprint lanes carry the judgment. Nathan sets this in the model picker if he starts the successor himself.
+
+**Start here (C39):**
+- Your brief is `prompts/coordinator-39.md`.
+- First job: run Sprint 2 (R351) per `research/sprint-2026-12-11/CHARTER.md`. Nathan authorized it on 12-11; his exact words are in `research/decisions.md`.
+- C38 is the chat "C38: Coordinator 38" (cwd `C:\Users\nreed\Glass-Box-c38`), a side session of C34 (local_1245e300-8b30-47b6-8e05-364935689187).
+- Nathan is on vacation and follows over Remote Control. Ask him few questions.
+
+**State at handoff (2026-12-11, about 01:30 UTC):**
+- origin/main is about build 5357; live is 5351 or later.
+- Usage at 01:09 UTC: weekly all-models 65% used, Fable 4%. The reset is 2026-12-12 04:00 UTC.
+- Extra usage is still enabled ($0 spent), and Nathan said no paid usage, so the charter's 95% hard stop is the guard.
+
+**Done in C38 (all live):**
+- R346 owned-gear cost (QA13).
+- R344, R348b and R349 (QA15 + QA17): Discover Apply, via both applyProposal and applyCard, syncs gear.*.use and owned; setup lines use setupOf; "no light (room light only)". Retested on live by QA16/QA18; finished, verify items in R296.
+- R320 nitrogen labels (NR3, `?nitrogen` still default off).
+- PX5 addendum.
+- R350 CO2 diffuser mist: BB1 (`?co2mist`, default off) and BB2 (flag-off parity: byte-identical airstone shader and buffers).
+  - ChatGPT reviews 7571370476 and 7573159879.
+  - The BB2 writeup's timing claims were corrected.
+  - The mist stays experimental.
+- Housekeeping: 40 merged worktrees removed on Nathan's yes (C: went from 3 to 46 GB free); `failed/qa16-harness-68cdc0c95` deleted on his yes.
+
+**Open:**
+- R347: 03B step 8b recovery copy. Expected behavior is held as a proposal.
+- R348a: the preview header label. Held as a proposal.
+- `src/assistant/execute.ts:88` writes the tank with no gear reconcile. This is FC1's known path.
+- applyCard lacks the dropHeld and effTank that applyProposal has. Open question; no test needs them yet.
+
+**Merge queue note:**
+- The train's 10-minute scheduled trigger did not fire on 12-09 between 18:09 and 23:30 UTC. Entries waited until the next push to `ready/**`.
+- If an entry sits more than 30 min with no train run, queue any docs entry to kick it.
+- Every `ready/` entry is tested against main, so merge origin/main into a long-lived branch before queueing it; QA16 failed on a requests.md conflict.
+
+**Decisions waiting on Nathan:**
+- The C37 list below still applies.
+- New: the CO2 mist look (R350): tune first, or make it the default?
+- In the sprint, DP1 builds packets for the top 2-3 of these.
+
+**Chat IDs used by C38 (never reuse):** QA10-QA18, NR3, PX5, BB1, BB2. Sprint 2 reserves FC1, LJ1, DP1, NM1, CH2 and PX6. Next free: BV3, LO3, AX3, PL4, QA19, BB3. Next coordinator after C39: Coordinator 40.
+
 ## Coordinator handoff 2026-12-09 (C37 -> C38)
 Next coordinator: Sonnet, high (routine dispatch and QA follow-through; no design work pending). Nathan sets this in the model picker when he starts the successor.
 
