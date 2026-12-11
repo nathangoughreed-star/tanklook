@@ -7,7 +7,7 @@ import type { ComponentChildren } from 'preact';
 import type { Store } from '../scene/store';
 import { GENERIC } from '../scene/gearOwn';
 import {
-  categoryGroups, groupOfKind, buyTree, returnView, addInline, removeInline, setOutlet, airView, setValve, categoryView, presetLadder, applyPresetEdit, useItem, setOwned, setLock, ownSum, addOwnAny, specOf, isCat, type CatId, type GearRow,
+  categoryGroups, groupOfKind, buyTree, returnView, addInline, removeInline, setOutlet, airView, setValve, categoryView, presetLadder, applyPresetEdit, pickItem, setOwned, setLock, ownSum, addOwnAny, specOf, isCat, type CatId, type GearRow,
 } from './logic/equipment';
 import { LightingGroup, LightLayoutGroup } from './lighting';
 import { artOf } from './logic/gearArt';
@@ -45,7 +45,7 @@ function GearArt({ cat, item }: { cat: string; item: string }) {
 }
 
 function Row({ r, store, cat }: { r: GearRow; store: Store; cat: CatId }) {
-  const use = () => store.edit(s => useItem(s, cat, r.item));
+  const use = () => { pickItem(store, cat, r.item, m => confirm(m)); };
   const lock = () => store.edit(s => setLock(s, cat, r.item, !r.locked));
   const own = () => store.edit(s => setOwned(s, cat, r.item, !r.owned));
   return (
