@@ -35,7 +35,7 @@ import { techDemand } from './tech';
 import { choreDays } from './rhythm';
 import { isLivePlantPatch, PATCH_PLANTS } from '../scene/nitrogen';
 import { waterChangeFraction } from '../scene/stocking';
-import { filterNeeded, heaterNeeded, sumpLitres, techOf } from '../scene/tech';
+import { filterNeeded, heaterNeeded, optionCost, sumpLitres, techOf } from '../scene/tech';
 import { withNeedGear } from './needs';
 import { TERRARIUM_STAND_ROW, terrariumPrice, terrariumStandK } from '../scene/drygear';
 import type { Contribution, Demand, Domain, Group, Range3, Rangeish, UserProfile } from './types';
@@ -177,7 +177,13 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
       const hm = opts.kit?.heater ? matchHeater(opts.kit.heater.watts) : defaultHeater(gal, G.heater.wattsPerGal);
       add('heater', opts.kit?.heater ? `Heater (${hm.label})` : 'Heater', 'gear', { setup: price(scale3(rowPrice(hm.priceKey) ?? add3(pick(G.heater.base), scale3(pick(G.heater.perGal), gal)), sMul.setup)), kwhMo: (opts.kit?.heater?.watts ?? hm.watts) * 24 * 30 * G.heater.duty / 1000 });
     }
-    if (salt) add('skimmer', 'Protein skimmer', 'gear', { setup: price(rowPrice('gear:skimmer') ?? pick(G.skimmer.setup)), upkeep: pick(G.skimmer.upkeepUsdMo) });
+    if (salt) {
+      // QA24: the same inferred skimmer (hang-on, or in-sump with a sump) priced by the ONE sized path techDemand uses once the gear is written down (scene/tech.ts optionCost),
+      // not the flat in-sump row; the flat row stays only as the fallback when the option has no priced part
+      const so = techOf(S).rows.skimmer ?? 'hob', sc = optionCost(S, 'skimmer', so);
+      if (sc.setup.mode > 0) add('skimmer', 'Protein skimmer', 'gear', { setup: price(sc.setup), upkeep: sc.monthly.hi > 0 ? sc.monthly : pick(G.skimmer.upkeepUsdMo) });
+      else add('skimmer', 'Protein skimmer', 'gear', { setup: price(rowPrice('gear:skimmer') ?? pick(G.skimmer.setup)), upkeep: pick(G.skimmer.upkeepUsdMo) });
+    }
     if (plants.some(p => needOf(p.variant) && !isLand(needOf(p.variant)))) {
       if (S.grow.feed === 'co2') add('co2', 'CO2 injection', 'gear', { setup: price(rowPrice('gear:co2-kit') ?? pick(G.co2.setup)), upkeep: rowPrice('gear:co2-refill') ? scale3(rowPrice('gear:co2-refill')!, 1 / 3) : pick(G.co2.upkeepUsdMo), minutes: r3(G.co2.minPerWeek) });
       if (S.grow.feed !== 'low') add('ferts', 'Fertilizer', 'consumable', { upkeep: rowPrice('gear:ferts') ?? pick(G.ferts.upkeepUsdMo), minutes: r3(G.ferts.minPerWeek) });
