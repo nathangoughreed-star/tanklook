@@ -14,6 +14,7 @@ import type { Store } from '../scene/store';
 import type { TankSetup } from '../scene/types';
 import { clearItem, setItem, valueOf, type Brief, type DimsIn } from '../scene/brief';
 import { equipmentOf, removeEquipment, setEquipment, setOwnedUse, setNoNewEquipment, galOfDims } from '../scene/project';
+import { gearOfTank, ownItem, setGear, setInUse } from '../scene/gearOwn';
 import { equipUseOf, projectExtras } from '../scene/brief';
 import { equipPlan } from '../scene/equipPlan';
 import { OWNED, PICK_CARE, PICK_UNKNOWN } from '../demand/suggest';
@@ -92,6 +93,13 @@ export function applyOwned(S: TankSetup, s: OwnedState) {
   if (!filter && filterUnits(next).some(u => u.owned) && filterUnits(next).every(u => u.owned)) { delete next.rows.filter; delete next.filters; delete next.filterModel; delete next.filterProduct; }
   S.tech = next;
   if (S.water.on) S.grow.feed = feedFor(S);
+  // QA19 (FC1 G4): the unit flags above are what the cost engine reads; a gear model made on the Equipment screen must hear the same answers, or its next owned tap re-derives the flag away
+  if (S.brief?.project?.gear) {
+    let g = gearOfTank(S);
+    for (const [cat, on] of [['heater', heater], ['filter', filter]] as const) { if (on) { const item = s[cat] === GENERIC ? PICK_CARE : s[cat]!; g = setInUse(ownItem(g, cat, item), cat, item); } }
+    if (s.on.has('light') && s.light) { const item = s.light === GENERIC ? PICK_CARE : s.light; g = setInUse(ownItem(g, 'light', item), 'light', item); }
+    S.brief = setGear(S.brief, g);
+  }
 }
 
 /** The owned tank in the brief (lane GV9): `constraints.existingTank`, the item an existing tank is recorded with everywhere else (Suggest, the report,
