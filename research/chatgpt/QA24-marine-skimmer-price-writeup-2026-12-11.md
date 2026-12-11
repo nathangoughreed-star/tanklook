@@ -11,6 +11,8 @@ Done: `src/demand/engine.ts` (the salt line of the wet-gear block) prices the sk
 | 40 gal marine (g40b) | $826 | $746 | $671 | $302 / $223 / $223 |
 | 90 gal marine (g90) | $1,247 | $1,274 | $954 | $302 / $329 / $329 |
 | 20 gal freshwater (g20l) | $175 | $175 | $214 | no skimmer |
+| reef example (no tech, setup mean) | 3673.971 | 3664.219 | n/a | skimmer line only; upkeep, minutes, risk unchanged |
+| clownnano example (no tech, setup mean) | 1606.355 | 1456.816 | n/a | skimmer line only (flat row mean 250 -> sized hang-on 120 mode); re-pinned in test/gearFilters.test.ts and test/tech.test.ts |
 Raw: research/chatgpt/data/QA24-skimmer/before-after.json.
 
 ## Case table (test/qa24-skimmer.test.ts, test/ch2b-challenge.test.ts; all pass)
