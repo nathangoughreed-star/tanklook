@@ -5,6 +5,7 @@
 // two conditions alternate in shuffled blocks per frame: `all` (everything drawn) and `noplants` (plant meshes hidden), so the plant share of CPU and GPU is measured in the same frames in
 // both flag states and the page-to-page offset cancels in (all - noplants). Per frame: CPU ms (viewer.draw), GPU ms (EXT_disjoint_timer_query_webgl2, diagnostic, read three frames late),
 // draw calls and triangles; plus the plant mesh inventory (meshes, triangles, vertices by mesh). Analysis: python scripts/px2-pl1-analyze.py <out>
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -61,7 +62,7 @@ const PAGE = frames => `(async () => {
 const loadSnap = () => { const procs = {}; try { for (const l of execFileSync('tasklist', ['/FO', 'CSV', '/NH'], { encoding: 'utf8' }).split('\n')) { const m = l.match(/^"([^"]+)"/); if (m && /^(chrome|msedge|node)\.exe$/i.test(m[1])) procs[m[1].toLowerCase()] = (procs[m[1].toLowerCase()] ?? 0) + 1; } } catch {} return { cpus: cpus().map(c => ({ ...c.times })), procs, t: Date.now() }; };
 const loadDiff = (a, b) => { const u = (x, y) => { const tot = ['user', 'nice', 'sys', 'idle', 'irq'].reduce((s, k) => s + (y[k] - x[k]), 0), idle = y.idle - x.idle; return tot > 0 ? 100 * (1 - idle / tot) : 0; }; const per = a.cpus.map((c, i) => u(c, b.cpus[i])); const pin = [4, 6, 8, 10].filter(i => i < per.length).map(i => per[i]); const oth = per.filter((_, i) => ![4, 6, 8, 10].includes(i)); return { machinePct: +(per.reduce((s, x) => s + x, 0) / per.length).toFixed(1), pinnedPct: +(pin.reduce((s, x) => s + x, 0) / pin.length).toFixed(1), nonPinnedPct: +(oth.reduce((s, x) => s + x, 0) / oth.length).toFixed(1), procsStart: a.procs, procsEnd: b.procs, seconds: +((b.t - a.t) / 1000).toFixed(1) }; };
 async function run(flag) {
-  const profile = mkdtempSync(join(tmpdir(), 'pxl-'));
+  const profile = tempProfile('pxl-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile);

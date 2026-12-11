@@ -1,10 +1,11 @@
 // Lane OR1 (R104, 2026-11-16): screenshots of the continent filter and the animal info card at 1280 and 390 px.
 //   npx vite --port 5174 --strictPort ; URL=http://localhost:5174/ node scripts/or1-shots.mjs  ->  research/screens/OR1/
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', BASE = process.env.URL ?? 'http://localhost:5174/', PORT = +(process.env.PORT ?? 9577), OUT = 'research/screens/OR1';
 mkdirSync(OUT, { recursive: true });
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + process.env.TEMP + '/or1-chrome-' + Date.now(), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + tempProfile('or1-chrome-'), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

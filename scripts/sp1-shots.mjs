@@ -1,6 +1,7 @@
 // Lane SP1 (R269): "stock photo" tank scenes. Builds each spec in the live app code (starter layouts, applyCount, store), saves the scene JSON and a 1920x1080 PNG.
 //   node scripts/sp1-shots.mjs url=http://localhost:5183/ ids=08,01 [out=research/stock-photos]
 // Needs a dev server already running at url. Headless Edge / Chrome over CDP, one browser at a time (run through scripts/lowprio.ps1).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +15,7 @@ mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms)), log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const BROWSERS = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
 const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
-const profile = mkdtempSync(join(tmpdir(), 'sp1-'));
+const profile = tempProfile('sp1-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling',
   '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 

@@ -7,6 +7,7 @@
 // Options: --rounds 3  --views betta-bowl,iwagumi,... (or scene .json paths)  --shots <dir> (a screenshot per view and build, once settled)
 //          --probe <page expression> (logged per load)  --done <page expression> (also wait until it is true; lane PL: the reveal's last part)  --wait 1500 (x 100 ms before giving up)  --size 1050x850  --out research/efficiency/EF1-cold-ab.json
 //          --warm N (then N reloads in the same profile, programs cached: warm first frame)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -70,7 +71,7 @@ const INSTRUMENT = () => {
 // ---------- the browser over the DevTools protocol (as scripts/perf-baseline.mjs) ----------
 const exe = process.env.BROWSER_EXE ?? ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
 async function launch() {
-  const profile = mkdtempSync(join(tmpdir(), 'coldab-'));
+  const profile = tempProfile('coldab-');
   const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--no-default-browser-check',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });

@@ -1,6 +1,7 @@
 // Lane BR: headless frames of the roaming tank (vite dev server + headless Chrome over DevTools), for contact sheets.
 //   node scripts/br-sheets.mjs out=research/fable/7-alive/after/raw [port=6120] [jobs=planted,reef,betta,angels]
 // Each job writes <out>/<job>_<n>.png (the viewer's own rectangle) and <out>/<job>.json (what it measured in the page).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +15,7 @@ const { createServer } = await import('vite');
 const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
 const dev = await createServer({ root: process.cwd(), server: { port: PORT, strictPort: true }, logLevel: 'error' });
 await dev.listen();
-const profile = mkdtempSync(join(tmpdir(), 'br-'));
+const profile = tempProfile('br-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 try {
   const portFile = join(profile, 'DevToolsActivePort');

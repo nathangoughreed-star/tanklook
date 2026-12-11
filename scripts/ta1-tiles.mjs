@@ -2,6 +2,7 @@
 // and leaf litter -> public/gallery/substrate/<id>.webp). Usage: node scripts/ta1-tiles.mjs [--sheet] [--only=id,id]
 //   --sheet writes seeds 1-4 of every hardscape item to research/screens/TA1/seeds/ (for picking the typical one); the chosen seeds live in scripts/ta1-seeds.json.
 // It starts vite, receives the webp files from scripts/ta1-bake.html run in headless Chrome (software GL), and stops both when the page says done.
+import { tempProfile } from './lib/temp-profile.mjs';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';
 import { createServer } from 'vite';
 const ROOT = path.resolve(import.meta.dirname, '..'), args = process.argv.slice(2), sheet = args.includes('--sheet');
@@ -24,5 +25,5 @@ const srv = http.createServer((req, res) => {
     const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, buf);
   });
 }).listen(8799, '127.0.0.1');
-chrome = spawn(CHROME, ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=800,600', '--user-data-dir=' + path.join(process.env.TEMP || '/tmp', 'ta1-chrome'), url], { stdio: 'ignore' });
+chrome = spawn(CHROME, ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=800,600', '--user-data-dir=' + tempProfile('ta1-chrome-'), url], { stdio: 'ignore' });
 setTimeout(() => { console.error('timeout'); stop(1); }, 15 * 60 * 1000);

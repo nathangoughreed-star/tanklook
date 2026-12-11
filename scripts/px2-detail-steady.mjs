@@ -6,6 +6,7 @@
 // Per frame: viewer.draw CPU ms, roam.update ms, GPU ms (EXT_disjoint_timer_query_webgl2 through a bounded pending queue drained in order, coverage reported per page), draw calls. Once: per-fish projected
 // body length in pixels (same formula as detailAlloc.projPx) at the start and the end, so the share of fish below each threshold is known. Every run file records the dist id (sha256 over the dist + source SHA).
 // Analysis: python scripts/px2-detail-steady-analyze.py <out>
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -62,7 +63,7 @@ const PAGE = frames => `(async () => {
 })()`;
 
 async function run(flag) {
-  const profile = mkdtempSync(join(tmpdir(), 'pxd-'));
+  const profile = tempProfile('pxd-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile);

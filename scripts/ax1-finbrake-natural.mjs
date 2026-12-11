@@ -1,6 +1,7 @@
 // AX1 run 4 item 3: the pectoral braking flare fired by a REAL fish's own calm in a running tank (no forced value). node scripts/ax1-finbrake-natural.mjs --scene <scene.json> --out <dir> [--secs 90] [--port 5400] [--thr 0.4]
 // Runs the tank live with ?finart=1, watches every roaming fish's userData.fbB (derived from its real userData.calm), and the first time one passes --thr it freezes the flare clock and the sim, then saves that same frozen pose
 // twice (flag off, flag on) as a crop around the fish, plus a JSON trace of every event (fish, calm before/after, peak brake).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +15,7 @@ const SEEDER = `(() => { let s = 12345 >>> 0; Math.random = () => { s = (s + 0x6
 const { createServer } = await import('vite');
 const dev = await createServer({ root: ROOT, server: { port: PORT, strictPort: true }, logLevel: 'error' }); await dev.listen();
 const base = dev.resolvedUrls.local[0];
-const profile = mkdtempSync(join(tmpdir(), 'ax1n-'));
+const profile = tempProfile('ax1n-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort');
 for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);

@@ -2,13 +2,14 @@
 //   node scripts/bh4-lab.mjs <baseUrl> <label> [cases]    cases = "dphi:speedBL:yaw,..." default "40:2:0,-40:2:0,40:0.5:90,80:2:0,-120:2:180"
 //   -> research/behavior/loco/lab/<label>-<case>.json   (analysed by scripts/bh4-lab-analyze.py)
 // pass SHOTS=1 to also save a rendered frame every 32 ms (headless software GL: slow) to research/behavior/loco/lab/shots/<label>-<case>-NN.png, camera = the page's current view
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const BASE = process.argv[2] ?? 'http://localhost:5173/', LABEL = process.argv[3] ?? 'pulse', CASES = (process.argv[4] ?? '40:2:0,-40:2:0,40:0.5:90,80:2:0,-120:2:180').split(',').map(c => c.split(':').map(Number)), PORT = 9400 + (process.pid % 500), OUT = 'research/behavior/loco/lab';
 const SHOTS = !!process.env.SHOTS, DT = Number(process.env.DT ?? 0.002), VIEW = process.env.VIEW ?? 'top', DUR = Number(process.env.DUR ?? 1.6);
 mkdirSync(OUT, { recursive: true }); if (SHOTS) mkdirSync(OUT + '/shots', { recursive: true });
 const pulse = LABEL.startsWith('pulse');
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (process.env.TEMP + '/bh4lab-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (tempProfile('bh4lab-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

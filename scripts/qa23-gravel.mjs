@@ -3,6 +3,7 @@
 //   URL=http://localhost:5441/ MODE=perf    node scripts/qa23-gravel.mjs   -> data/perf.json (fresh-page ABBA 30000 vs 60000 cap, A/A control, p50 / p95)
 //   MODE=jpg FILE=<jpg>  measures the owner's phone screenshot the same way -> data/phone-shot.json
 // Takes %TEMP%/gb-browser-c38.lock (waits while another lane holds it), removes it in finally.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,13 +16,13 @@ const LOCK = join(process.env.TEMP ?? tmpdir(), 'gb-browser-c38.lock');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 for (let i = 0; existsSync(LOCK); i++) { if (i > 300) throw new Error('browser lock still held after 150 min'); await sleep(30000); }
 writeFileSync(LOCK, 'QA23');
-let proc, profile;
+let proc;
 const GRAVEL = { grain: 'gravel', color: process.env.GRAVEL ?? '#b9b9b5', share: 100 };
 const TANKS = { g24: null, g75: { L: 1232, H: 540, D: 470 }, g125: { L: 1829, H: 559, D: 457 } };
 // camera: the owner's close-up from above, and the ordinary front view
 const CAMS = { close: { az: 0, el: 80, zoom: 8 }, front: { az: 0, el: 6, zoom: 1 } };
 try {
-  profile = mkdtempSync(join(tmpdir(), 'qa23-'));
+  const profile = tempProfile('qa23-');
   proc = spawn(EXE, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1400,900', 'about:blank'], { stdio: 'ignore' });
   const portFile = join(profile, 'DevToolsActivePort');
   for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);
@@ -115,4 +116,4 @@ try {
     }
   }
   ws.close();
-} finally { try { proc?.kill(); } catch { /* gone */ } await sleep(1500); try { if (profile) (await import('node:fs')).rmSync(profile, { recursive: true, force: true }); } catch { /* still locked */ } try { (await import('node:fs')).rmSync(LOCK, { force: true }); } catch { /* gone */ } }
+} finally { try { proc?.kill(); } catch { /* gone */ } try { (await import('node:fs')).rmSync(LOCK, { force: true }); } catch { /* gone */ } }

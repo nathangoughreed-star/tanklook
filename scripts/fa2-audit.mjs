@@ -1,11 +1,12 @@
 // Lane FA2: fish colour audit. One fish at a time, large, side-on in the planted tank; the flank mean is read from the screenshot
 // (fish pixels = pixels that differ from the same view with no fish). Env: TAG=before|after, FX="" (eg tonemap:none), IDS=a,b (default: all fish),
 // URL, SHOTS=1 saves each picture. Output: research/screens/FA2/audit-<TAG>.json
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', URL = process.env.URL ?? 'http://localhost:5992/', PORT = 9362 + Math.floor(Math.random() * 50), TAG = process.env.TAG ?? 'before';
 mkdirSync('research/screens/FA2', { recursive: true });
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1200,700', '--user-data-dir=' + (process.env.TEMP + '/fa2-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1200,700', '--user-data-dir=' + (tempProfile('fa2-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

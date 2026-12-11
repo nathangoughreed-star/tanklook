@@ -3,6 +3,7 @@
 // waits until the page has written the gallery page, which it writes after all the images.
 // `npm run sheets -- --record` does the review page's Record button instead (no dev-server slot needed): bumps the changed
 // models in src/data/model-versions.json (build = commit count + 1) and writes their sheets + the gallery.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -22,7 +23,7 @@ const INDEX = RECORD ? 'src/data/model-versions.json' : 'public/model-sheets/ind
 const server = await createServer({ server: { port: 5413, strictPort: false }, logLevel: 'warn' });
 await server.listen();
 const url = server.resolvedUrls.local[0] + (RECORD ? 'review.html?record' + (process.argv.find(a => a.startsWith('--only=')) ? '&only=' + process.argv.find(a => a.startsWith('--only=')).slice(7) : '') : 'review.html?export');
-const profile = mkdtempSync(join(tmpdir(), 'sheets-'));
+const profile = tempProfile('sheets-');
 const browser = spawn(exe, ['--headless=new', ...(RECORD ? ['--use-angle=d3d11', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--no-first-run', `--user-data-dir=${profile}`, url], { stdio: 'ignore' });
 
 const done = await new Promise(resolve => {

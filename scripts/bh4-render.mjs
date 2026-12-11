@@ -1,9 +1,10 @@
 // BH4: rendered frames of a prescribed turn in ?scene=loco1 (headless software GL, slow). node scripts/bh4-render.mjs <base> <label old|pulse> <outDir> [cases dphi:speed:yaw,...]
 // Frame every FRAME_MS of sim time (default 8) for SPAN s (default 0.8), canvas rect screenshot (jpeg), plus centre.json (projected fish centre in canvas px per frame).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process'; import { writeFileSync, mkdirSync } from 'node:fs';
 const BASE = process.argv[2], LABEL = process.argv[3], OUT = process.argv[4], CASES = (process.argv[5] ?? '40:2:0').split(',').map(c => c.split(':').map(Number));
 const FM = Number(process.env.FRAME_MS ?? 8) / 1000, SPAN = Number(process.env.SPAN ?? 0.4), VIEW = process.env.VIEW ?? 'top', PORT = 9400 + (process.pid % 500), pulse = LABEL.startsWith('pulse'), PV = LABEL.slice(5);
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (process.env.TEMP + '/bh4r-' + Date.now() + LABEL), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (tempProfile('bh4r-' + LABEL)), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

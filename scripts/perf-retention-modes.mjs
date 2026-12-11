@@ -9,6 +9,7 @@
 // --prod: page served by `vite preview` of a VITE_GB_HANDLE=1 build; the dev-only imports are unavailable, so scenes load with
 // JSON.parse + store.replace (no validator) and "quiet" means no build/reveal/hold plus a stable draw-call count. Local servers only.
 // Take scripts/lowprio.ps1 (the heavy lock) around it; one run at a time.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, createWriteStream } from 'node:fs';
 import { tmpdir, platform } from 'node:os';
@@ -26,7 +27,7 @@ const out = opt('out', 'perf-retention-modes.json'), timeoutMs = 240000, settleM
 const raw = names.map(n => readFileSync(n.endsWith('.json') ? n : `src/examples/${n}.json`, 'utf8'));
 const exe = opt('browser', process.env.BROWSER_EXE ?? ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync));
 if (!exe) throw Error('Set BROWSER_EXE or --browser.');
-const profile = mkdtempSync(join(tmpdir(), 'ya-ret2-'));
+const profile = tempProfile('ya-ret2-');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const bargs = ['--headless=new', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1280,800', '--js-flags=--expose-gc'];
 if (platform() === 'win32') bargs.push('--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization');

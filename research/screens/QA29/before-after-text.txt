@@ -1,0 +1,9 @@
+QA29 planted-tank nitrate row (Fullness tile > Nitrogen breakdown), zero modeled nitrate rise. TEXT, not a screenshot (browser pane needed user approval, none given).
+BEFORE
+  Nitrate-only water change      under 1% a week
+  Nitrate rises about 0.0 mg N/L a week.
+  note: nitrate alone, to hold about 40 ppm; the routine 10 % a week still applies (hardness, organics, phosphate).
+AFTER
+  Nitrate-only water change      none needed for nitrate
+  Modeled nitrate rise from the animals: 0 mg N/L a week (the plants take it).
+  note: nitrate only: the model has the plants taking up the fishes' nitrogen, so waste adds no nitrate to remove. The routine 10 % a week still applies (hardness, organics, phosphate), and ammonia is a separate line (see the filter load above).

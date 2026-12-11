@@ -1,9 +1,10 @@
 // BH4: frames of a local mp4 via headless Chrome (no ffmpeg here). node scripts/bh4-vidframes.mjs <mp4> <outPrefix> <n>   (n frames evenly over the clip; prints duration and size)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 const SRC = resolve(process.argv[2]), PRE = process.argv[3], N = Number(process.argv[4] ?? 8), PORT = 9400 + (process.pid % 500);
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,900', '--user-data-dir=' + (process.env.TEMP + '/bh4v-' + Date.now()), '--no-first-run', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,900', '--user-data-dir=' + (tempProfile('bh4v-' + Date.now())), '--no-first-run', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

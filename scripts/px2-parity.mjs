@@ -9,6 +9,7 @@
 //   steady:   heap used (after GC), GPU resource counts (geometries, textures, programs), scene material count, per-frame allocation by the V8 SAMPLING HEAP
 //             PROFILER in allocation mode (bytes only, never time) over --frames swim frames, and per-frame draw CPU (informational; the pacing result is the loop run).
 // Output: <out>/run-<scene>-<build>-r<rep>.json (raw), summary.json (per scene, per build, medians and paired B-A per rep).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -34,7 +35,7 @@ const med = a => { const x = a.filter(v => v != null && isFinite(v)).sort((p, q)
 const metric = (m, k) => m.metrics.find(x => x.name === k)?.value;
 
 async function run(dist, sceneKey) {
-  const base = serve(dist), profile = mkdtempSync(join(tmpdir(), 'pxp-'));
+  const base = serve(dist), profile = tempProfile('pxp-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile); // ends this browser even if the script is killed or throws

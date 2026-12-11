@@ -2,6 +2,7 @@
 // scripts/fish-autoshot.mjs), opens scripts/invert-lab/lab.html?m=<model> for each model and saves the four-view strip.
 //   node scripts/invert-lab/shot.mjs <outDir> <model> [<model> ...]      model = snail art | shrimp art | coral:<variant>[@seed]
 // Prints one JSON line {"ok":[files],"fail":[...]}.
+import { tempProfile } from '../lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -17,7 +18,7 @@ const up = async (url, ms) => { const t = Date.now(); while (Date.now() - t < ms
 if (!await up(BASE, 60000)) { console.log(JSON.stringify({ ok: [], fail: ['vite did not start'] })); done(1); }
 else {
   kids.push(spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${CPORT}`, '--window-size=1700,500',
-    '--user-data-dir=' + process.env.TEMP + '/invlab-' + Date.now(), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' }));
+    '--user-data-dir=' + tempProfile('invlab-'), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' }));
   let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${CPORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
   const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let n = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

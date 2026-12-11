@@ -4,6 +4,7 @@
 // Orders: fresh = the whole scene loaded at once; incremental = the first --base plants loaded, the rest added one at a time through store.update (what the UI does);
 // compare = incremental, then viewer.showPair([scene, a 5-plant variant of it]) and showPair(null) (Compare and back: every item re-planned); reload = incremental, scene saved as JSON, page reloaded.
 // Per page: plant geometry inventory after the viewer is quiet (count, total vertices, sorted per-geometry vertex counts), and for compare / reload the same after the round trip.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -36,7 +37,7 @@ const SETUP = `(() => { const v = __gb.viewer; v.adaptive = false; if (window.__
   return true; })()`;
 
 async function run(mode, order) {
-  const profile = mkdtempSync(join(tmpdir(), 'pl3-'));
+  const profile = tempProfile('pl3-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile);
