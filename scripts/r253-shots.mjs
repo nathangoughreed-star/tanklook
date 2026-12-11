@@ -2,13 +2,14 @@
 //   BASE=http://localhost:5196/ TAG=after GUARD=1 KIND=angel node scripts/r253-shots.mjs     (GUARD=0 = the old behavior; KIND=angel | gudgeon)
 // Waits until the fish is close to wood or rock (silhouette clearance under 25 mm; with GUARD=0 until a real overlap shows), then takes N frames GAP ms apart, 3x scale, cropped about the fish.
 // -> research/behavior/s2/r253-<TAG>-<KIND>-<k>-<n>.jpg
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', BASE = process.env.BASE ?? 'http://localhost:5196/', TAG = process.env.TAG ?? 'after', KIND = process.env.KIND ?? 'angel', GUARD = process.env.GUARD !== '0';
 const N = +(process.env.N ?? 4), GAP = +(process.env.GAP ?? 500), WANT = +(process.env.WANT ?? 2), PORT = 9300 + Math.floor(Math.random() * 400), OUT = 'research/behavior/s2';
 const IDS = KIND === 'angel' ? [15, 16] : KIND === 'cory' ? [1, 2, 3, 4] : [10, 11, 12], LEN = KIND === 'angel' ? 150 : KIND === 'cory' ? 46 : 90, SPEC = KIND === 'angel' ? 'angel' : KIND === 'cory' ? 'pandacory' : 'peacockgudgeon';
 mkdirSync(OUT, { recursive: true });
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1280,720', '--user-data-dir=' + (process.env.TEMP + '/r253-chrome-' + TAG + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1280,720', '--user-data-dir=' + (tempProfile('r253-chrome-' + TAG + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

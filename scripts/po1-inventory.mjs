@@ -4,6 +4,7 @@
 // meshes by triangles, and for every plant mesh the triangles whose three vertices all have shader growth state s <= 0 at the mesh's
 // current growth (exact float32 GROW_VERT semantics, handoff section 3), i.e. the triangles P-G1 could drop. Also unique index buffers
 // (shared buffers counted once) and the settings the scene was drawn with (quality level, fx, canvas).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -49,7 +50,7 @@ const PAGE = `(() => {
 
 mkdirSync(DIR, { recursive: true });
 for (const [name, path] of SCENES) {
-  const profile = mkdtempSync(join(tmpdir(), 'po1i-')); let proc, ws;
+  const profile = tempProfile('po1i-'); let proc, ws;
   try {
     proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
     const pf = join(profile, 'DevToolsActivePort'); for (let i = 0; i < 300 && !existsSync(pf); i++) await sleep(100);

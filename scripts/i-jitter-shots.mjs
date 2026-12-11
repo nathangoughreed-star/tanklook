@@ -2,11 +2,12 @@
 //   BASE=http://localhost:5192/ TAG=after node scripts/i-jitter-shots.mjs      PROBE=1 prints what the page exposes
 // Waits for a bottom fish or a kribensis to be moving within reach of rock / wood, then takes N frames (GAP ms apart) and crops each around the fish (camera projection of its pose).
 // -> research/behavior/s2/raw-jitter-<TAG>-<k>-<n>.jpg full frames and crop boxes in raw-jitter-<TAG>-<k>.json; the strips are made from them (scripts/i-jitter-strip.py).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', BASE = process.env.BASE ?? 'http://localhost:5192/', TAG = process.env.TAG ?? 'after', N = +(process.env.N ?? 8), GAP = +(process.env.GAP ?? 120), WANT = +(process.env.WANT ?? 2), PORT = 9471 + (TAG === 'after' ? 1 : 0), OUT = 'research/behavior/s2';
 mkdirSync(OUT, { recursive: true });
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1280,720', '--user-data-dir=' + (process.env.TEMP + '/i-jitter-chrome-' + TAG + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1280,720', '--user-data-dir=' + (tempProfile('i-jitter-chrome-' + TAG + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

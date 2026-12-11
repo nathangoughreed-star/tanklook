@@ -2,6 +2,7 @@
 // `node scripts/mg1-shots.mjs [--out research/screens/MG1] [--pairs 60] [--no-perf] [--gain 2]`
 // Stills: kribensis, oscar, neon centred and held (roam stopped), breathing off / mouth open / gills flared / mouth shut, at 2x, from ?scene=gills1.
 // Perf: a 60-fish tank, GPU ms (EXT_disjoint_timer_query_webgl2) of one draw with breathing off vs on, ALTERNATING per frame (sequential timings lie on a shared machine).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,7 +14,7 @@ const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const dev = await createServer({ server: { port: 5431, strictPort: false }, logLevel: 'warn' }); await dev.listen();
 const URL_ = dev.resolvedUrls.local[0];
-const profile = mkdtempSync(join(tmpdir(), 'mg1-'));
+const profile = tempProfile('mg1-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort');
 for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);

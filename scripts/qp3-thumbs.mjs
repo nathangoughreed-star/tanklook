@@ -4,6 +4,7 @@
 // balanced density stop, the stocking suggestion for its roster, TILE_VIEW camera/lighting, same tank rule as the Explore pool), drawn by viewer.thumbnail, then cropped 3:2, scaled to 320 px
 // wide and written as webp (quality searched down until the file is under BUDGET bytes) to public/art/quick/<habitat>-<id>.webp. Also one contact sheet per habitat in
 // research/screens/QP4/ (labelled, shown at 160 px wide = the card size, next to the file size) so siblings can be compared.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -62,7 +63,7 @@ const PAGE = `(async () => {
 const BROWSERS = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
 const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 if (!exe) { console.error('No Edge or Chrome found; set BROWSER_EXE.'); process.exit(1); }
-const profile = mkdtempSync(join(tmpdir(), 'qp3-'));
+const profile = tempProfile('qp3-');
 const proc = spawn(exe, ['--headless=new', `--use-angle=${GL}`, '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
   '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 let code = 0;

@@ -1,6 +1,7 @@
 // PX4: same-scene, same-camera stills of ?pl1 variants for the visual match check: off (no flag), trim (?pl1=all&pl1g=0, PL2's trimmed detail 0.4 on every species), tier (?pl1=all, PL3 tiers).
 //   node scripts/px4-stills.mjs --dist dist-px4 --src-sha <sha> --scene <scene.json> --name <scene name> --out <dir> [--modes off,trim,tier]
 // One fresh pinned headless Edge per mode, seeded Math.random, adaptive resolution off, sway/swim frozen at one time, fx clock frozen, viewport 1050 x 850 DPR 1; a full-size PNG per mode (analysis and compose: python scripts/px4-compose.py).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -30,7 +31,7 @@ const SEEDER = `(() => { let s = 12345 >>> 0; Math.random = () => { s = (s + 0x6
 const loadSnap = () => { const procs = {}; try { for (const l of execFileSync('tasklist', ['/FO', 'CSV', '/NH'], { encoding: 'utf8' }).split('\n')) { const m = l.match(/^"([^"]+)"/); if (m && /^(chrome|msedge|node)\.exe$/i.test(m[1])) procs[m[1].toLowerCase()] = (procs[m[1].toLowerCase()] ?? 0) + 1; } } catch {} return { cpus: cpus().map(c => ({ ...c.times })), procs, t: Date.now() }; };
 const loadDiff = (a, b) => { const u = (x, y) => { const tot = ['user', 'nice', 'sys', 'idle', 'irq'].reduce((s, k) => s + (y[k] - x[k]), 0), idle = y.idle - x.idle; return tot > 0 ? 100 * (1 - idle / tot) : 0; }; const per = a.cpus.map((c, i) => u(c, b.cpus[i])); const pin = [4, 6, 8, 10].filter(i => i < per.length).map(i => per[i]); const oth = per.filter((_, i) => ![4, 6, 8, 10].includes(i)); return { machinePct: +(per.reduce((s, x) => s + x, 0) / per.length).toFixed(1), pinnedPct: +(pin.reduce((s, x) => s + x, 0) / pin.length).toFixed(1), nonPinnedPct: +(oth.reduce((s, x) => s + x, 0) / oth.length).toFixed(1), procsStart: a.procs, procsEnd: b.procs, seconds: +((b.t - a.t) / 1000).toFixed(1) }; };
 async function run(flag) {
-  const profile = mkdtempSync(join(tmpdir(), 'pxl-'));
+  const profile = tempProfile('pxl-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile);

@@ -3,6 +3,7 @@
 // <out>/wt1_<case>_<before|after>.png, and the GPU cost of both builds on the blackwater cube as a paired A/B on ALTERNATING
 // frames (one draw in each build's page in turn; GPU timer queries, so the shared machine's CPU noise does not enter).
 // One headless Edge / Chrome (hardware GPU, ANGLE d3d11), one page per build, run through scripts/lowprio.ps1. Changes no app code.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -18,7 +19,7 @@ mkdirSync(OUT, { recursive: true });
 
 const builds = [{ name: 'before', root: BEFORE, port: 5441 }, { name: 'after', root: AFTER, port: 5442 }];
 for (const b of builds) { b.srv = await createServer({ root: b.root, configFile: join(b.root, 'vite.config.ts'), server: { port: b.port, strictPort: false }, logLevel: 'warn' }); await b.srv.listen(); b.url = b.srv.resolvedUrls.local[0]; }
-const profile = mkdtempSync(join(tmpdir(), 'wt1-'));
+const profile = tempProfile('wt1-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort');
 for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);

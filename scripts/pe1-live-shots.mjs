@@ -3,6 +3,7 @@
 // check or the Plants panel is read; one extra flow runs the real start path (From an animal I want: goldfish, then Discover > Fill Plants).
 // Writes research/screens/PE1/<scene>-*.png and research/screens/PE1/live-results.json (text read + pass/fail per item).
 //   node scripts/pe1-live-shots.mjs [sceneName ...]      (names: the scene files, plus discover-fill-goldfish)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', URL = process.env.URL ?? 'https://tanklook.com/', OUT = 'research/screens/PE1', SC = OUT + '/scenes';
@@ -13,7 +14,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function session(fn) {
   const PORT = 9300 + Math.floor(Math.random() * 600);
-  const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,900', '--user-data-dir=' + (process.env.TEMP + '/pe1-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'], { stdio: 'ignore' });
+  const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,900', '--user-data-dir=' + (tempProfile('pe1-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'], { stdio: 'ignore' });
   try {
     let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch { /* starting */ } await sleep(500); }
     const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => { ws.onopen = r; });

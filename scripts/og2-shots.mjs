@@ -1,6 +1,7 @@
 // Lane OG2: headless pictures of the Overflowing Garden (HANDOFF "Machine load": run through scripts/lowprio.ps1).
 //   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1 node scripts/og2-shots.mjs [tank="40 gal breeder"] [stops=2,4] [port=6108] [cam=zoom,el,az]
 // Starts a vite server and a headless Edge / Chrome, draws each stop through scripts/og2-shots.js (its pictures land in shots/og2_<tank>_stop<n>.png).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,7 +16,7 @@ const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 if (!exe) { console.error('No Edge or Chrome found; set BROWSER_EXE.'); process.exit(1); }
 const dev = await createServer({ root: process.cwd(), server: { port: PORT, strictPort: true }, logLevel: 'error' });
 await dev.listen();
-const profile = mkdtempSync(join(tmpdir(), 'og2-'));
+const profile = tempProfile('og2-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling',
   '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 try {

@@ -8,6 +8,7 @@
 // the summed ms inside every fish mesh's onBeforeRender hook (hookCalm: uniform push, detailPrep), GPU ms by timer query (diagnostic, never added to CPU), and PER FISH the hook ms and the projected body length
 // in pixels (same formula as detailAlloc.projPx). The static server sends COOP/COEP so performance.now() has 5 us resolution (the hook is a few us per mesh; the 100 us default would not resolve it).
 // Output: <out>/run-<scene>-<variant>-r<rep>.json.gz (raw), analysis by scripts/px2-cost-analyze.py.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -63,7 +64,7 @@ const PAGE = frames => `(async () => {
 })()`;
 
 async function run(sceneKey, variant) {
-  const profile = mkdtempSync(join(tmpdir(), 'pxc-'));
+  const profile = tempProfile('pxc-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile);

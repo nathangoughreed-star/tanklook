@@ -1,10 +1,11 @@
 // BH4 locomotion telemetry: ONE fish in the bare ?scene=loco1 tank, sim stepped by hand at 0.02 s (deterministic given the seed), full pose + rendered-midline log.
 //   node scripts/bh4-loco.mjs <baseUrl> <species> <seconds> <label>  -> research/behavior/loco/<label>-<species>.json (analysed by scripts/bh4-loco-analyze.py)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const BASE = process.argv[2] ?? 'http://localhost:5173/', SP = process.argv[3] ?? 'danio', SECS = Number(process.argv[4] ?? 120), LABEL = process.argv[5] ?? 'now', PORT = 9400 + (process.pid % 500), OUT = 'research/behavior/loco';
 mkdirSync(OUT, { recursive: true });
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (process.env.TEMP + '/bh4-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (tempProfile('bh4-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

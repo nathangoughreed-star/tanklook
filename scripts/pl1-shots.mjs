@@ -2,6 +2,7 @@
 //   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1 node scripts/pl1-shots.mjs --dir research/screens/PL1/base [--plants sagittaria,hairgrass] [--q "pl1=hornwort"] [--growth 0.6]
 // --q is added to the page URL (a flag, read by the app at load); --growth sets each plant's growth (0..1), default its catalogue size.
 // Camera: front view, eye slightly above, each plant framed to fill ~70 % of the picture height (zoom found by projecting its bounding box).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,7 +22,7 @@ const BROWSERS = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 
 async function launch() {
-  const profile = mkdtempSync(join(tmpdir(), 'pl1-'));
+  const profile = tempProfile('pl1-');
   reapOnExit(profile);
   const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });

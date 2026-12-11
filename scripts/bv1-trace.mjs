@@ -3,12 +3,13 @@
 // Steps the sim by hand (0.05 s), records per fish per step: speed in body lengths/s, mind state (cur), behavior string, height above the lowest
 // point seen. Writes research/screens/BV1/<species>-<label>-trace.json: speed histogram, frames over 3 BL/s by state (episodes, durations, max),
 // air trips per fish per hour, share of time above the floor by state, largest single-step jump.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const [BASE, LABEL, SP = 'pandacory', SECS = '3600', SEEDS = '1'] = process.argv.slice(2), PORT = 9400 + (process.pid % 500), OUT = 'research/screens/BV1';
 mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=900,600', '--user-data-dir=' + (process.env.TEMP + '/bv1t-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=900,600', '--user-data-dir=' + (tempProfile('bv1t-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

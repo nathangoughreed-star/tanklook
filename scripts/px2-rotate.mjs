@@ -4,6 +4,7 @@
 // Each scene is first loaded once through the app's own load path (localStorage -> parseScene migration) and its parsed JSON captured; the rotation then calls store.replace(JSON) per load (no validator is available in a
 // production bundle), clears undo / redo history (intentional retention, as the PX1 run did) and waits for a quiet viewer (no build / reveal / hold, stable draw calls) plus 4 s. A cycle ends on the reference scene and
 // takes a checkpoint after a forced double GC: JS heap used, backing storage (ArrayBuffers), DOM counters, renderer geometries / textures / programs. Summary: least-squares slope over cycles 2..N and over the last half.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -22,7 +23,7 @@ const srv = createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')
 const base = `http://127.0.0.1:${srv.address().port}/`;
 const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 const raw = names.map(n => readFileSync(n.endsWith('.json') ? n : `src/examples/${n}.json`, 'utf8'));
-const profile = mkdtempSync(join(tmpdir(), 'pxr-'));
+const profile = tempProfile('pxr-');
 reapOnExit(profile);
 const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
 const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
