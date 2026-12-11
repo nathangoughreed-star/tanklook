@@ -22,3 +22,10 @@ Tank view and Discover cards not checked.
 
 ## Not validated
 The flip on screen; the placeholder on screen; stockGallery change has no DOM test.
+
+## Block 2 (ChatGPT review, PR #3 comment 7625378463)
+Race named: a card's own `ensureLive` could win against the parent's bulk batch, swap the species, and the card then drew the OLD baked still from its stale `look` prop.
+- Fix: `cardSnapshot(id, look, art)` (src/art/liveFish.ts) returns readiness and the species' CURRENT look in one step; `FishArt` (src/shell/animals.tsx) uses it, derives the picture in render (no one-frame stale still), and keeps explicit `art` overrides (GloFish rows) on their own look. The parent's bulk `ensureLive` now has a rejection handler.
+- stockGallery `want` already reads `sp.look` (the live species object) in the same synchronous step as `livePending`, so it does not have this shape; its `ensureLive` already handles rejection.
+- Tests: test/qa21CardRace.test.ts (mocked photofish with independently released loads: own load beats bulk; failed load; remount; art override). 4 pass; test/qa21CardLive.test.ts still passes; `npm run build` passes.
+- Not done: cold throttled phone timing measurement; after-fix on-screen transition; tank view / Discover spot-check; tank loader hold timeout.
