@@ -1,0 +1,115 @@
+[
+ {
+  "k": "ex-off ERROR",
+  "v": "no button /^Add/ in card /Betta/"
+ },
+ {
+  "k": "ex-on ERROR",
+  "v": "no button /^Add/ in card /Betta/"
+ },
+ {
+  "k": "persist saved (flag on)",
+  "v": {
+   "lid": "glass",
+   "tech": {
+    "rows": {
+     "filter": "hob"
+    },
+    "preset": "custom",
+    "filters": [
+     {
+      "kind": "hob"
+     }
+    ]
+   },
+   "stockFirst": true,
+   "salt": false,
+   "water": true,
+   "digest": "97b8ad167cac"
+  }
+ },
+ {
+  "k": "persist reload, flag on",
+  "v": {
+   "lid": "glass",
+   "tech": {
+    "rows": {
+     "filter": "hob"
+    },
+    "preset": "custom",
+    "filters": [
+     {
+      "kind": "hob"
+     }
+    ]
+   },
+   "stockFirst": true,
+   "water": true,
+   "digest": "48da1f95f328"
+  }
+ },
+ {
+  "k": "persist reload, flag OFF",
+  "v": {
+   "lid": "glass",
+   "tech": {
+    "rows": {
+     "filter": "hob"
+    },
+    "preset": "custom",
+    "filters": [
+     {
+      "kind": "hob"
+     }
+    ]
+   },
+   "stockFirst": true,
+   "water": true,
+   "digest": "48da1f95f328"
+  }
+ },
+ {
+  "k": "share link head",
+  "v": "https://tanklook.com/#tank=eJxtVUuP4ygQ_iutb68ksh3HD26jbY1mpT6stHNr9QHbJGGDwQvk1Vb--6rAiVq"
+ },
+ {
+  "k": "share payload digest",
+  "v": "48da1f95f328"
+ },
+ {
+  "k": "share opened (fresh profile, no flag): header",
+  "v": "Habitat Compatible | $138 · $6/mo · 35 min/wk"
+ },
+ {
+  "k": "share opened: gear",
+  "v": {
+   "lid": "glass",
+   "tech": {
+    "rows": {
+     "filter": "hob"
+    },
+    "preset": "custom",
+    "filters": [
+     {
+      "kind": "hob"
+     }
+    ]
+   },
+   "stockFirst": true,
+   "water": true,
+   "digest": "48da1f95f328"
+  }
+ },
+ {
+  "k": "digests equal saved/reload-on/reload-off",
+  "v": [
+   "97b8ad167cac",
+   "48da1f95f328",
+   "48da1f95f328"
+  ]
+ },
+ {
+  "k": "land probe: text after typing gecko",
+  "v": "TankLook / · / My tank / Habitat / No animals / $80 / · $0/mo · 25 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / From the animals I want / / Pick the animals you want, as many as you like. We plan the smallest real tank that holds the whole list, and build it around them. / / YOUR LIST / Nothing yet. Pick the animals you want below; you can tell them by their pictures. / Freshwater / Saltwater / ADD ANIMALS / All / 109 / Schooling fish / 37 / Centerpiece fish / 11 / Community fish / 6 / African cichlids / 10 / South American cichlids / 7 / Central American cichlids / 2 / Algae eaters / 8 / Bottom & cleanup crew / 17 / Inverts / 9 / Aquatic amphibians / 2 / WHERE FROM / Anywhere / 109 / Asia / 40 / Africa / 18 / South America / 37 / North America / 8 / Central America / 6 / Australia / Oceania / 4 / Europe / 1 / Nothing for a freshwater setup matches. / See all 142 species with sizes, levels and where they are from. / Cancel / Plan a tank for these (0)"
+ }
+]

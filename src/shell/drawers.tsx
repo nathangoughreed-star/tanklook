@@ -274,12 +274,13 @@ export function DrawerBody({ id, model }: { id: CheckId; model: ChecksModel }) {
   return id === 'habitat' ? <Habitat v={model.habitat} /> : id === 'cost' ? <Cost v={model.cost} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} />;
 }
 
-export function Drawer({ id, model, onClose, onFix, bundle, onBuy, onPrice, onShowPlanting }: { id: CheckId; model: ChecksModel; onClose: () => void; onFix?: (p: FixPlan) => void; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void; onPrice?: (key: string, usd: number | undefined) => void; onShowPlanting?: (on: boolean) => void }) {
+export function Drawer({ id, model, onClose, onFix, bundle, onBuy, onPrice, onShowPlanting, propNote }: { propNote?: string; id: CheckId; model: ChecksModel; onClose: () => void; onFix?: (p: FixPlan) => void; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void; onPrice?: (key: string, usd: number | undefined) => void; onShowPlanting?: (on: boolean) => void }) {
   const title = CHECKS.find(c => c.id === id)!.title;
   return (
     <aside class="drawer" aria-label={title}>
       <div class="sec-head"><h2>{title}</h2><button type="button" class="btn icon ghost" title="Close (Esc)" aria-label="Close" onClick={onClose}><Icon name="x" /></button></div>
       <div class="sec-body">
+        {propNote && id === 'cost' ? <div class="hint" role="status"><b>This tank now.</b> {propNote}</div> : null}
         {id === 'habitat' ? <Habitat v={model.habitat} aq onFix={onFix} /> : id === 'cost' ? <Cost v={model.cost} bundle={bundle} onBuy={onBuy} onPrice={onPrice} onShow={onShowPlanting} /> : id === 'water' ? <Water v={model.water} /> : <Notes v={model.notes} onFix={onFix} />}
         <div class="hint dro">{id === 'notes' ? (model.notes.fixes.length && onFix ? 'Each button makes one change and is one undo step. A note with no button has no exact fix: change it in its own section.' : 'These notes have no exact one-click fix: change each in its own section.') : 'Read-only for now: each setting is changed in its own section.'}</div>
         {id === 'habitat' ? <div class="hint dro"><a href="./how-we-calculate.html" target="_blank" rel="noopener" data-method>How we calculate</a>: the rules, the numbers and how sure we are of each.</div> : null}

@@ -1,0 +1,53 @@
+[
+ {
+  "k": "ex-on base betta failed",
+  "v": "no button /^Add/ in card /Betta/"
+ },
+ {
+  "k": "ex-on base animal",
+  "v": "guppy"
+ },
+ {
+  "k": "ex-on unset: habitat",
+  "v": {
+   "header": "Habitat Caution | $140 · $4/mo · 30 min/wk",
+   "environment": "Environment / Caution / Heater not chosen: Guppy wants 75–81 °F, and the water would follow the... / Filter not chosen: a filter sized for this tank is strongly recommended / Behavior / Compatible / Spatial fullness / Compatible / 63% · limited by swimming room. Comfortable: under the 75% mark. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+  }
+ },
+ {
+  "k": "ex-on unset: picker",
+  "v": {
+   "heldBackText": [
+    "Fits this tank / · 4 held back",
+    "Nothing here fits this tank for that search: 4 more are held back. They are listed below with the reason. "
+   ],
+   "addButtons": 0,
+   "snip": "Fits this tank / · 4 held back / All / 108 / Schooling fish / 36 / GloFish / 3 / Centerpiece fish / 11 / Community fish / 6 / African cichlids / 10 / South American cichlids / 7 / Central American cichlids / 2 / Algae eaters / 8 / Bottom & cleanup crew / 17 / Inverts / 9 / Aquatic amphibians / 2 / WHERE FROM / Anywhere / 108 / Asia / 40 / Africa / 18 / South America / 36 / North America / 8 / Central America / 6 / Au"
+  }
+ },
+ {
+  "k": "ex-on undersized (3 gal filter): habitat",
+  "v": {
+   "header": "Habitat Caution | $140 · $4/mo · 30 min/wk",
+   "environment": ""
+  }
+ },
+ {
+  "k": "ex-on undersized: picker",
+  "v": {
+   "heldBackText": [
+    "Fits this tank / · 4 held back",
+    "Nothing here fits this tank for that search: 4 more are held back. They are listed below with the reason. "
+   ],
+   "addButtons": 0,
+   "snip": "Fits this tank / · 4 held back / All / 108 / Schooling fish / 36 / GloFish / 3 / Centerpiece fish / 11 / Community fish / 6 / African cichlids / 10 / South American cichlids / 7 / Central American cichlids / 2 / Algae eaters / 8 / Bottom & cleanup crew / 17 / Inverts / 9 / Aquatic amphibians / 2 / WHERE FROM / Anywhere / 108 / Asia / 40 / Africa / 18 / South America / 36 / North America / 8 / Central America / 6 / Au"
+  }
+ },
+ {
+  "k": "ex-on adequate generic filter: habitat",
+  "v": {
+   "header": "Habitat Caution | $169 · $8/mo · 30 min/wk",
+   "environment": "Environment / Caution / Heater not chosen: Guppy wants 75–81 °F, and the water would follow the... / Behavior / Compatible / Spatial fullness / Compatible / 63% · limited by swimming room. Comfortable: under the 75% mark. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+  }
+ }
+]

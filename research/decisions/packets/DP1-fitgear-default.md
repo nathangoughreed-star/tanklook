@@ -1,29 +1,51 @@
-# DP1 packet: `?fitgear` default (R343 / QA7)
+# DP1 packet: `?fitgear`, two separate choices (R343 / QA7; revised after ChatGPT review 7622152488)
 
-**Question for Nathan (one sentence):** Should a planned tank start with the lid, filter and heater its animals need, and "Fits this tank" stop holding animals back for gear you have not picked yet (so a new betta tank reads Compatible, $138, instead of Problem, $118)?  Yes / no / ask me later.
+The one flag does two different things. Answer each on its own.
 
-## Pictures (send these)
-1. `research/decisions/packets/img/DP1-fitgear-betta-off-on.jpg`: betta, "Plan a tank for these", Habitat check, flag off (left) vs `?fitgear` (right). Source: QA7 captures `research/screens/QA7/O4-door-betta-*-2-habitat.jpg`.
-2. `research/decisions/packets/img/DP1-fitgear-neon-off-on.jpg`: Animals picker, search "neon", empty 20 gal tank, "Fits this tank" on. Source: `research/screens/QA7/O5-fits-neon-*.jpg`.
-3. `research/decisions/packets/img/DP1-fitgear-live-5351-betta-problem.jpg`: the live site today (build 5351, no flag): the first-use betta journey lands on a red "Problem" right after "Plan a tank for these". Source: LJ1 capture `research/qa/LJ1/beginner/06--Plan-a-tank-for-these.jpg` on branch `origin/lj1` (only the annotated picture is copied here).
+## Choice A: the picker correction (ask this one first)
 
-Pictures 1-2 are matched pairs from QA7's preview build (same tank, same view), not re-shot on live; the flag code is the same on live.
+**Question for Nathan:** When you pick animals, should "Fits this tank" stop holding a fish back just because you have not chosen a filter or heater yet (the Habitat card still tells you it is missing)?  Yes / no.
 
-## Effect in plain words
-- Today (flag off): a new animal tank is made with an open top and no filter on purpose. For a betta that triggers two red lines (it needs a lid, a filter is not chosen), so the first thing a beginner sees is "Problem". The cost shown ($118, $7/mo) leaves the gear out.
-- In the picker, "Fits this tank" hides a neon tetra because "Filter not chosen", though the filter is just not picked yet. Four neon-type fish are held back on an empty 20 gal tank; with the flag, neon tetra and green neon tetra show, and only the two that truly do not fit (black neon: tank too short; dwarf rainbowfish: nearly full) stay held back.
-- Flag on: the animal door adds the species' usual lid, a generic filter and a sized heater. Betta: Problem $118, $7/mo becomes Compatible $138, $6/mo. A real mismatch (oscar in a 5 gal) is still held back (QA7 test).
+What it does (code: `src/ui/pickerStrict.ts`, flag-on branch): when it judges a candidate animal, it ignores only the two "Filter not chosen" / "Heater not chosen" lines (the same text `lifeSupport.ts` writes on the Habitat card). Every other problem still holds the animal back. It applies to any open Guided project, new or reopened, because it only changes what the picker shows; it writes nothing into the project.
 
-## Options
-A. Make it the default (recommended).
-B. Leave off; add a plain "gear not chosen yet" note instead of Problem (new work).
-C. Leave off, ask again later.
+Pictures:
+1. `research/decisions/packets/img/DP1-fitgear-neon-off-on.jpg`: same empty 20 gal tank, search "neon". Off: neon tetra and green neon tetra are held back ("Filter not chosen", "Heater not chosen"). On: both show with Add 8; black neon (tank too short) and dwarf rainbowfish (nearly full) are still held back for real reasons. Source: QA7 `research/screens/QA7/O5-fits-neon-*.jpg`.
 
-## Recommendation
-A. Today's first impression on the commonest beginner path is a red "Problem" the user did not cause, and the picker hides fish for gear nobody has chosen. The flag only changes the starting gear of new door tanks and the picker filter; the rules that judge a real mismatch are unchanged.
+Live check (block 2, `research/qa/DP1/`, build 5351): on a blank tank with no gear, the flag-off picker held back everything I tried (betta, guppy, zebra danio, cardinal tetra: no Add button; neon search: 4 held back). With the flag on a guppy added fine, and the Habitat card then still said "Heater not chosen: Guppy wants 75-81 F..." and "Filter not chosen: a filter sized for this tank is strongly recommended" (Caution). After choosing a filter, the filter line went away and the heater line stayed. So Habitat keeps explaining missing gear with the flag on.
 
-## Rollback
-One line: make `fitGearOn` in `src/scene/fitgearFlag.ts` default false again (`?fitgear=0` already forces it off), through the merge queue, about 20 minutes to live. Saved tanks keep their gear (not tested here).
+Options: A1 turn it on for everyone (recommended); A2 leave off.
+Recommendation: A1. Reason: with no gear chosen yet (every new blank tank) the flag-off picker blocks almost every animal for a reason the user cannot yet act on, while the Habitat card still reports the missing gear. It changes only the picker's filtering.
+Not verified: a project with a filter explicitly declined ("no filter") or one with an undersized filter. The code path suggests no change (a declined filter is not the "not chosen" line, so nothing is suppressed; an undersized filter does not produce those lines at all), but my live attempts at both states did not apply cleanly (the "no filter" checkbox did not appear where I looked; the undersized filter click did not register, cost stayed $140), so this is from reading the code, not from a live result.
+
+## Choice B: add a lid, filter and heater when a new project is built from animals
+
+**Question for Nathan:** When you pick animals and press "Plan a tank for these", should the new tank come with the lid, filter and heater those animals need already added (and priced), instead of starting with an open top and no filter?  Yes / no / freshwater only.
+
+What it does (code: `src/shell/logic/discover.ts`, `animalScene` and `startGear`): only when the door builds a new project. It adds the animals' usual lid, a generic hang-on filter and a sized heater, and the cost includes them. It does not touch projects that already exist.
+
+Pictures:
+2. `research/decisions/packets/img/DP1-fitgear-betta-off-on.jpg`: betta door. Off: Habitat Problem, $118, $7/mo (lid and filter missing). On: Compatible, $138, $6/mo. (QA7 capture.)
+3. `research/decisions/packets/img/DP1-fitgear-live-5351-betta-problem.jpg`: live today, no flag: the first-use betta path lands on a red Problem right after "Plan a tank for these".
+4. `research/decisions/packets/img/DP1-fitgear-marine-live-off-on.jpg`: live build 5351, marine door, 2 ocellaris clownfish. Off: Caution, $664, $47/mo ("Filter not chosen"). On: Compatible, $488, $33/mo.
+
+Live smoke test, doors (build 5351, fresh profile each; `research/qa/DP1/`):
+
+| Door | Flag off | Flag on (saved gear) |
+|---|---|---|
+| Freshwater, 1 betta | Problem, $118, $7/mo; lid open, no filter | Compatible, $138, $6/mo; glass lid, hang-on filter |
+| Marine, 2 clownfish | Caution, $664, $47/mo; lid open, no filter | Compatible, $488, $33/mo; glass lid, hang-on filter |
+| Land (gecko) | not reachable: the door picker offers no land animals (search "gecko" finds none) | same |
+| Mixed (fish + frog) | not reachable for the same reason | same |
+
+Two things to know about the marine row. The flag-on total is $176 LOWER than flag-off, which I did not explain (the flag only adds gear, so a drop is unexpected; it needs a look before a default flip). And it gives a saltwater tank a generic hang-on filter, which is not a normal marine setup. The betta heater shows in the cost but my saved-design dump only listed the filter, so what exactly was added for the heater is not confirmed.
+
+Save, reload, Share with the flag on (betta door): the saved design, the reload with `?fitgear`, the reload without the flag, the share-link payload and the share link opened in a fresh profile (no flag) all keep the same glass lid and hang-on filter and the same header (Compatible, $138). The only difference between "just saved" and "after reload" is a normalizing `water.salt` false vs absent.
+
+Options: B1 default on for freshwater only; B2 default on for all doors; B3 leave off.
+Recommendation: B3 for now, then B1. Reason: freshwater betta is the clear win (Problem to Compatible, $20 more), but marine shows an unexplained $176 price drop and a freshwater-style filter, so marine should not flip until someone explains it. If you prefer to decide now: B1.
+
+## Turning the default back off
+Changes future behavior only: new doors stop adding gear and the picker goes back to holding animals back. Any lid, filter or heater already saved in a project stays in that project; removing it would be a separate, deliberate fix. (`?fitgear=0` already forces the flag off for a visit.) How long a change takes to reach live was not verified.
 
 ## Not validated
-Flag on was checked only on the betta door and a blank freshwater tank, not marine or land doors. The $138 includes a generic filter and heater picked automatically; the price accuracy of those defaults was not re-checked. Saved-project behavior after a flip was not tested by this lane.
+Declined-filter and undersized-filter projects (code reading only, see A); heater contents of the door build; marine cost drop; land and mixed doors (not offered in the door picker).

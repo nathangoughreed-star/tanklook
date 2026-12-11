@@ -1,0 +1,277 @@
+[
+ {
+  "k": "equipment",
+  "v": "TankLook / · / New tank / Habitat / No animals / $80 / · $0/mo · 25 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Equipment / Filter, light, heater and the rest / Live: edits change your tank now / 0 of 5 setup steps done / ↶ Revert this visit / Done / Light / Generic light / Conditioner / Generic water conditioner / Walstad / Low-tech / Planted mid / High-tech / Placement / click a piece in the tank / Click a piece of equipment in the tank to pick it. Drag it along where it can mount; the arrow keys nudge it 0.25 in; Esc lets go. / Filtration & Water Clarity / Filter / none / I own / nothing yet / Add one I own (any brand) / Owning is not the same as using: the plan prefers what you own, at $0, when it fits. / Buy / 99 · fits this tank, price / HANG-ON-BACK46 / Rated up to 20 gal / this tank / 14 / Top Fin Silenstream PF20 Power Filter / hang-on-back · 120 gph · 10-20 gal / ~$20 / fits 15 gal / Use / I own it / Imagitarium EX-FIL 20 Hang-On-Back Filter / hang-on-back · 130 gph · 10-20 gal / ~$20 / fits 15 gal / Use / I own it / Tetra Whisper IQ 20 Power Filter (130 GPH) / hang-on-back · 130 gph · 0-20 gal / $23 / fits 15 gal / Use / I own it / Tetra Whisper PF20 Power Filter / hang-on-back · 105 gph · 10-20 gal / ~$26 / fits 15 gal / Use / I own it / hygger HOB Filter 105 GPH (10-20 gal) / hang-on-back · 105 gph · 10-20 gal / $28 / fits 15 gal / Use / I own it / Aqueon SmartClean Power Filter 10-20 gal / hang-on-back · 100 gph · 10-20 gal / $29 / fits 15 gal / Use / I own it / Aqueon QuietFlow LED PRO 10 / hang-on-back · 100 gph · 5-20 gal / $30 / fits 15 gal / Use / I own it / AquaClear 20 Power Filter / hang-on-back · 100 gph · 5-20 gal / ~$33 / fits 15 gal / Use / I own it / Marineland Penguin Pro 125 Power Filter / hang-on-back · 125 gph · ?-20 gal / $34 / fits 15 gal / Use / I own it / NICREW Slim HOB Filter (42 GPH, up to 5 gal) / hang-on-back · 42 gph · 1-5 gal / $13 / too small for 15 gal / Use / I own it / Vibrant Life Medium Power Filter (5-10 gal) / hang-on-back · 75 gph · 5-10 gal / ~$15 / too small for 15 gal / Use / I own it / Top Fin Silenstream PF10 Power Filter / hang-on-back · 100 gph · 3-10 gal / ~$15 / too small for 15 gal / Use / I own it / Imagitarium EX-FIL 10 Hang-On-Back Filter / hang-on-back · 100 gph · 3-10 gal / ~$15 / too small for 15 gal / Use / I own it / Tetra Whisper PF10 Power Filter / hang-on-back · 90 gph"
+ },
+ {
+  "k": "buttons",
+  "v": [
+   "New tank",
+   "Habitat No animals",
+   "$80 · $0/mo · 25 min/wk",
+   "75 °F no data",
+   "Notes 0",
+   "View ▾",
+   "Hide plants, equipment, hardscape or ani",
+   "Two setups side by side: tank B starts a",
+   "Undo",
+   "Redo",
+   "Save",
+   "File menu",
+   "Tank",
+   "Hardscape",
+   "Plants",
+   "Animals",
+   "Equipment",
+   "Preferences",
+   "Constraints",
+   "Discover",
+   "Print",
+   "Settings",
+   "Back to the tank",
+   "0 of 5 setup steps done",
+   "Hide setup steps",
+   "↶ Revert this visit",
+   "Done",
+   "Walstad",
+   "Low-tech",
+   "Planted mid",
+   "High-tech",
+   "Placement click a piece in the tank",
+   "Filtration & Water Clarity",
+   "Filter none",
+   "I own nothing yet",
+   "Add one I own (any brand)",
+   "Rated up to 20 gal this tank 14",
+   "Use",
+   "I own it",
+   "Use Top Fin Silenstream PF20 Power Filte",
+   "Use",
+   "I own it",
+   "Use Imagitarium EX-FIL 20 Hang-On-Back F",
+   "Use",
+   "I own it",
+   "Use Tetra Whisper IQ 20 Power Filter (13",
+   "Use",
+   "I own it",
+   "Use Tetra Whisper PF20 Power Filter for ",
+   "Use",
+   "I own it",
+   "Use hygger HOB Filter 105 GPH (10-20 gal",
+   "Use",
+   "I own it",
+   "Use Aqueon SmartClean Power Filter 10-20",
+   "Use",
+   "I own it",
+   "Use Aqueon QuietFlow LED PRO 10 for sure",
+   "Use",
+   "I own it",
+   "Use AquaClear 20 Power Filter for sure",
+   "Use",
+   "I own it",
+   "Use Marineland Penguin Pro 125 Power Fil",
+   "Use",
+   "I own it",
+   "Use NICREW Slim HOB Filter (42 GPH, up t",
+   "Use",
+   "I own it",
+   "Use Vibrant Life Medium Power Filter (5-",
+   "Use",
+   "I own it",
+   "Use Top Fin Silenstream PF10 Power Filte",
+   "Use",
+   "I own it",
+   "Use Imagitarium EX-FIL 10 Hang-On-Back F",
+   "Use",
+   "I own it",
+   "Use Tetra Whisper PF10 Power Filter for ",
+   "20-40 gal 11",
+   "40-75 gal 17",
+   "75-125 gal 4",
+   "20-40 gal 3",
+   "40-75 gal 8",
+   "75-125 gal 6",
+   "125+ gal 7",
+   "Rated up to 20 gal this tank 6",
+   "Use",
+   "I own it",
+   "Use Top Fin IF20 Internal Filter for sur",
+   "Use",
+   "I own it",
+   "Use Fluval U1 Underwater Filter for sure",
+   "Use",
+   "I own it",
+   "Use DaToo DTF-01 In-Tank Filter (1-10 ga",
+   "Use",
+   "I own it",
+   "Use Tetra Whisper 3i Internal Filter for",
+   "Use",
+   "I own it",
+   "Use NICREW Internal Filter (40 GPH, up t",
+   "Use",
+   "I own it",
+   "Use Tetra Whisper 10i Internal Filter fo",
+   "20-40 gal 6",
+   "40-75 gal 3",
+   "125+ gal 1",
+   "Rated up to 20 gal this tank 6",
+   "Use",
+   "I own it",
+   "Use Aquaneat Bio Sponge Filter (Medium, ",
+   "Use",
+   "I own it",
+   "Use AQQA Square Sponge Filter (5-20 gal)",
+   "Use",
+   "I own it",
+   "Use Aquaneat Bio Sponge Filter (Small, u",
+   "Use",
+   "I own it",
+   "Use Pawfly Mini Sponge Filter Kit (up to",
+   "Use",
+   "I own it",
+   "Use Aquarium Co-Op Coarse Sponge Filter ",
+   "Use",
+   "I own it",
+   "Use Pawfly Sponge Filter 3-Pack (5-10 ga",
+   "20-40 gal 3",
+   "40-75 gal 3",
+   "Use",
+   "Use Generic filter for sure",
+   "Surface skimmer none",
+   "UV none",
+   "Temperature Control Heater: none · Chill",
+   "Lighting Light: Generic light",
+   "Aeration & CO₂ Air: none · CO2: none",
+   "Maintenance & Water Care Top-off: none ·",
+   "Tank",
+   "Plumbing",
+   "Dismiss"
+  ]
+ },
+ {
+  "k": "fresh-betta-off header",
+  "v": "Habitat Problem | $118 · $7/mo · 35 min/wk"
+ },
+ {
+  "k": "fresh-betta-off gear",
+  "v": {
+   "lid": "open",
+   "stockFirst": true,
+   "salt": false,
+   "water": true,
+   "digest": "7c64c49e38b4"
+  }
+ },
+ {
+  "k": "fresh-betta-off habitat text",
+  "v": "TankLook / · / My animal tank / Habitat / Problem / $118 / · $7/mo · 35 min/wk / 80 °F / fits / Notes / 3 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / My animal tank · Tank 15.7 × 7.7 in, 5.1 gal of water / $118 to set up · $7/mo · 35 min/wk / Problem 34% · limited by swimming room. Comfortable: under the 75% mark. / Filter not chosen: a filter sized for this tank is strongly recommended / Choose a filter / Make it mine / Pick different animals / Habitat check / VERDICT / Problem / Tank 15.7 × 7.7 in, 5.1 gal of water / Room used / 34% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 1 Betta / Room for 1 more Betta before 75 % (Full), 1 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 1 Betta: at least 12\" x 7.7\"; Recommended 11.8\" x 11.8\" / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Problem / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Filter not chosen: a filter sized for this tank is strongly recommended / Behavior / Compatible / Spatial fullness / Compatible / 34% · limited by swimming room. Comfortable: under the 75% mark. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section. / How we ca"
+ },
+ {
+  "k": "fresh-betta-off equipment text",
+  "v": "TankLook / · / My animal tank / Habitat / Problem / $118 / · $7/mo · 35 min/wk / 80 °F / fits / Notes / 3 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Loading this workspace / Tank / Plumbing / Habitat check / VERDICT / Problem / Tank 15.7 × 7.7 in, 5.1 gal of water / Room used / 34% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 1 Betta / Room for 1 more Betta before 75 % (Full), 1 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 1 Betta: at least 12\" x 7.7\"; Recommended 11.8\" x 11.8\" / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Problem / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Filter not chosen: a filter sized for this tank is strongly re"
+ },
+ {
+  "k": "marine-clown-off header",
+  "v": "Habitat Caution | $664 · $47/mo · 1 h 5 min/wk"
+ },
+ {
+  "k": "marine-clown-off gear",
+  "v": {
+   "lid": "open",
+   "stockFirst": true,
+   "salt": true,
+   "water": true,
+   "digest": "bfb9beeb7841"
+  }
+ },
+ {
+  "k": "marine-clown-off habitat text",
+  "v": "TankLook / · / My animal tank / Habitat / Caution / $664 / · $47/mo · 1 h 5 min/wk / 78 °F / fits / Notes / 1 / View ▾ / Save / Tank / Hardscape / Corals / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Building the tank / Each check in the top bar opens the reasons behind it: Habitat, Cost, Water and Notes. / My animal tank · Tank 24.1 × 12.1 in, 15.9 gal of water / $664 to set up · $47/mo · 1 h 5 min/wk / Caution 44% · limited by swimming room. Comfortable: under the 75% mark. / Filter not chosen: a filter sized for this tank is strongly recommended / Choose a filter / Make it mine / Pick different animals / Habitat check / VERDICT / Caution / Tank 24.1 × 12.1 in, 15.9 gal of water / Room used / 44% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 2 Ocellaris clownfish / Room for 1 more Ocellaris clownfish before 75 % (Full), about 2 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 2 Ocellaris clownfish: at least 24\" x 12.1\" (est. from gallons); Recommended 15 gal of water / At this pH about 10 times more of any ammonia is in its toxic form than at pH 7. Keep spare filter capacity, add animals slowly, and never skip cycling. / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Caution / Filter not chosen: a filter sized for this"
+ },
+ {
+  "k": "marine-clown-off equipment text",
+  "v": "TankLook / · / My animal tank / Habitat / Caution / $664 / · $47/mo · 1 h 5 min/wk / 78 °F / fits / Notes / 1 / View ▾ / Save / Tank / Hardscape / Corals / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Loading this workspace / Tank / Plumbing / Habitat check / VERDICT / Caution / Tank 24.1 × 12.1 in, 15.9 gal of water / Room used / 44% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 2 Ocellaris clownfish / Room for 1 more Ocellaris clownfish before 75 % (Full), about 2 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 2 Ocellaris clownfish: at least 24\" x 12.1\" (est. from gallons); Recommended 15 gal of water / At this pH about 10 times more of any ammonia is in its toxic form than at pH 7. Keep spare filter capacity, add animals slowly, and never skip cycling. / BY TOP"
+ },
+ {
+  "k": "land-gecko false ERROR",
+  "v": "no button /^Add/ in card /Crested gecko/"
+ },
+ {
+  "k": "mixed-betta-frog false ERROR",
+  "v": "no button /^Add/ in card /Dyeing dart frog/"
+ },
+ {
+  "k": "fresh-betta-on header",
+  "v": "Habitat Compatible | $138 · $6/mo · 35 min/wk"
+ },
+ {
+  "k": "fresh-betta-on gear",
+  "v": {
+   "lid": "glass",
+   "tech": {
+    "rows": {
+     "filter": "hob"
+    },
+    "preset": "custom",
+    "filters": [
+     {
+      "kind": "hob"
+     }
+    ]
+   },
+   "stockFirst": true,
+   "salt": false,
+   "water": true,
+   "digest": "0b11c4b93232"
+  }
+ },
+ {
+  "k": "fresh-betta-on habitat text",
+  "v": "TankLook / · / My animal tank / Habitat / Compatible / $138 / · $6/mo · 35 min/wk / 80 °F / fits / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / My animal tank · Tank 15.7 × 7.7 in, 5.1 gal of water / $138 to set up · $6/mo · 35 min/wk / Compatible 34% · limited by swimming room. Comfortable: under the 75% mark. / Make it mine / Pick different animals / Habitat check / VERDICT / Compatible / Tank 15.7 × 7.7 in, 5.1 gal of water / Room used / 34% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 1 Betta / Room for 1 more Betta before 75 % (Full), 1 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 1 Betta: at least 12\" x 7.7\"; Recommended 11.8\" x 11.8\" / Filtration / 2% / No live plants are counted toward the filter (up to 25% extra capacity with about 15 plants per 26 gal: our judgment) / Who fills it? / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environment / Compatible / Behavior / Compatible / Spatial fullness / Compatible / 34% · limited by swimming room. Comfortable: under the 75% mark. / AqAdvisor / Check / AqAdvisor ↗ / Read-only for now: each setting is changed in its own section. / How we calculate: the rules, the numbers and how sure we are of each."
+ },
+ {
+  "k": "fresh-betta-on equipment text",
+  "v": "TankLook / · / My animal tank / Habitat / Compatible / $138 / · $6/mo · 35 min/wk / 80 °F / fits / Notes / 0 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Loading this workspace / Tank / Plumbing / Habitat check / VERDICT / Compatible / Tank 15.7 × 7.7 in, 5.1 gal of water / Room used / 34% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 1 Betta / Room for 1 more Betta before 75 % (Full), 1 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 1 Betta: at least 12\" x 7.7\"; Recommended 11.8\" x 11.8\" / Filtration / 2% / No live plants are counted toward the filter (up to 25% extra capacity with about 15 plants per 26 gal: our judgment) / Who fills it? / BY TOPIC / Tank minimums / Compatible / Social needs / Compatible / Environmen"
+ },
+ {
+  "k": "marine-clown-on header",
+  "v": "Habitat Compatible | $488 · $33/mo · 1 h 10 min/wk"
+ },
+ {
+  "k": "marine-clown-on gear",
+  "v": {
+   "lid": "glass",
+   "tech": {
+    "rows": {
+     "filter": "hob"
+    },
+    "preset": "custom",
+    "filters": [
+     {
+      "kind": "hob"
+     }
+    ]
+   },
+   "stockFirst": true,
+   "salt": true,
+   "water": true,
+   "digest": "0d2b5142cc73"
+  }
+ },
+ {
+  "k": "marine-clown-on habitat text",
+  "v": "TankLook / · / My animal tank / Habitat / Compatible / $488 / · $33/mo · 1 h 10 min/wk / 78 °F / fits / Notes / 0 / View ▾ / Save / Tank / Hardscape / Corals / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Building the tank / Each check in the top bar opens the reasons behind it: Habitat, Cost, Water and Notes. / My animal tank · Tank 24.1 × 12.1 in, 15.9 gal of water / $488 to set up · $33/mo · 1 h 10 min/wk / Compatible 44% · limited by swimming room. Comfortable: under the 75% mark. / Make it mine / Pick different animals / Habitat check / VERDICT / Compatible / Tank 24.1 × 12.1 in, 15.9 gal of water / Room used / 44% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 2 Ocellaris clownfish / Room for 1 more Ocellaris clownfish before 75 % (Full), about 2 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 2 Ocellaris clownfish: at least 24\" x 12.1\" (est. from gallons); Recommended 15 gal of water / Filtration / 24% / No live plants are counted toward the filter (up to 25% extra capacity with about 15 plants per 26 gal: our judgment) / Who fills it? / At this pH about 10 times more of any ammonia is in its toxic form than at pH 7. Keep spare filter capacity, add animals slowly, and never skip cycling. / BY TOPIC / Tank minimums / Compatible / Social needs / Compa"
+ },
+ {
+  "k": "marine-clown-on equipment text",
+  "v": "TankLook / · / My animal tank / Habitat / Compatible / $488 / · $33/mo · 1 h 10 min/wk / 78 °F / fits / Notes / 0 / View ▾ / Save / Tank / Hardscape / Corals / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / Loading this workspace / Tank / Plumbing / Habitat check / VERDICT / Compatible / Tank 24.1 × 12.1 in, 15.9 gal of water / Room used / 44% / Comfortable (under 75%) / Full (Over past 100%) / All of the room used is 2 Ocellaris clownfish / Room for 1 more Ocellaris clownfish before 75 % (Full), about 2 more before 100 % (Over). / Who fills it? / Floor / 0% / Who fills it? / Tank minimum / Meets recommended / 2 Ocellaris clownfish: at least 24\" x 12.1\" (est. from gallons); Recommended 15 gal of water / Filtration / 24% / No live plants are counted toward the filter (up to 25% extra capacity with about 15 plants per 26 gal: our judgment) / Who fills it? /"
+ },
+ {
+  "k": "land-gecko true ERROR",
+  "v": "no button /^Add/ in card /Crested gecko/"
+ },
+ {
+  "k": "mixed-betta-frog true ERROR",
+  "v": "no button /^Add/ in card /Dyeing dart frog/"
+ }
+]

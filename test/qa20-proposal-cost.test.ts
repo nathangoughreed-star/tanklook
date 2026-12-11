@@ -5,12 +5,17 @@ import { Store } from '../src/scene/store';
 import { applyProposal, deltaBetween, previewProposal, type Proposal } from '../src/scene/proposal';
 import { defaultProfile } from '../src/demand/types';
 import { useItem, setOwned, setLock } from '../src/shell/logic/equipment';
-import { checksModel } from '../src/shell/logic/checks';
-import { proposalCost, setProposalOnView, onProposalView, proposalOnView } from '../src/shell/logic/propCost';
+import { checksModel, demandFor, usd } from '../src/shell/logic/checks';
+import { proposalCost, changeWord, setProposalOnView, onProposalView, proposalOnView } from '../src/shell/logic/propCost';
 import { propCostOn } from '../src/scene/propcostFlag';
 import { FILTER_PRODUCTS, HEATER_PRODUCTS } from '../src/data/gearCatalog';
 import { clearPairCache } from '../src/scene/pairGen';
 import type { TankSetup } from '../src/scene/types';
+import { freshScene } from '../src/scene/freshScene';
+import { chooseCommercial } from '../src/shell/logic/tank';
+import { getTankModel } from '../src/data/tanks';
+import { TABS } from '../src/scene/scope';
+import { keepGear } from '../src/scene/gearOwn';
 
 const P = defaultProfile();
 const [fA] = [FILTER_PRODUCTS[0].id], [hA] = [HEATER_PRODUCTS[0].id];
@@ -32,29 +37,68 @@ function proposalFor(st: Store): Proposal {
   return { baseRev: st.rev, scope: ['tank', 'plants', 'animals', 'hardscape', 'gear'] as never, delta: deltaBetween(st.tank, draft), summary: 'more light and fish' };
 }
 
+const header = (st: Store) => { const c = checksModel(st.tank, st.scene.active, st.scene.units, P).cost!; return [c.setup, c.monthly, c.minutes]; };
+/** The estimate for `p`, then the real Apply, then the header the committed tank shows: the three must agree. Returns the estimate and the headers before / after. */
+function parity(st: Store, p: Proposal) {
+  const before = header(st), pc = proposalCost(st, p, P), t0 = demandFor(st.tank, st.scene.active, P).totals;
+  expect(pc).not.toBeNull();
+  expect(applyProposal(st, p).ok).toBe(true);
+  const after = header(st), t1 = demandFor(st.tank, st.scene.active, P).totals;
+  expect([pc!.setup, pc!.monthly, pc!.minutes]).toEqual(after);
+  return { pc: pc!, before, after, t0, t1 };
+}
+const kitProposal = (st: Store): Proposal => { const d = structuredClone(st.tank); chooseCommercial(d, { m: getTankModel('n_flex_9gal')! } as never); return { baseRev: st.rev, scope: [...TABS], delta: deltaBetween(st.tank, d), summary: 'kit' }; };
+
 describe('QA20: proposal cost before Apply equals the header after Apply', () => {
   it('04C-like case: owned filter, Must-use heater, a price override', () => {
-    const st = tank04C(), p = proposalFor(st);
-    const before = checksModel(st.tank, st.scene.active, st.scene.units, P).cost!;
-    const pc = proposalCost(st.tank, st.effTank, p, st.scene.active, P);
-    expect(pc).not.toBeNull();
-    const r = applyProposal(st, p); expect(r.ok).toBe(true);
-    const after = checksModel(st.tank, st.scene.active, st.scene.units, P).cost!;
-    expect([pc!.setup, pc!.monthly, pc!.minutes]).toEqual([after.setup, after.monthly, after.minutes]);
-    expect([pc!.setup, pc!.monthly, pc!.minutes]).not.toEqual([before.setup, before.monthly, before.minutes]);   // the case really moves the header
-    // the owned filter and the Must-use heater are not new purchases in the proposal total either
+    const st = tank04C(), r = parity(st, proposalFor(st));
+    expect(r.after).not.toEqual(r.before);   // the case really moves the header
     expect(st.tank.brief?.project?.gear?.filter?.owned).toEqual([fA]); expect(st.tank.brief?.project?.gear?.heater?.locked).toEqual([hA]);
   });
-  it('a proposal that would be refused (stale or locked) has no figure; the tank is not touched by asking', () => {
-    const st = tank04C(), p = proposalFor(st), snap = JSON.stringify(st.tank);
-    expect(proposalCost(st.tank, st.effTank, p, st.scene.active, P)).not.toBeNull();
-    expect(JSON.stringify(st.tank)).toBe(snap);
-    const bad: Proposal = { ...p, delta: { set: { locks: { objects: [], roster: [] } } as never } };
-    expect(proposalCost(st.tank, st.effTank, bad, st.scene.active, P)).toBeNull();
+  it('an integrated kit swap (the Store lays the kit gear on after the proposal)', () => {
+    const st = new Store(freshScene()); st.edit(s => { useItem(s, 'filter', fA); });
+    const r = parity(st, kitProposal(st));
+    expect(st.tank.integrated?.kit).toBeTruthy(); expect(r.after).not.toEqual(r.before);
   });
-  it('the change words are the difference between the two totals', () => {
-    const st = tank04C(), p = proposalFor(st), pc = proposalCost(st.tank, st.effTank, p, st.scene.active, P)!;
-    expect(pc.dSetup).toMatch(/^[+−]\$\d|same/); expect(pc.dMonthly).toMatch(/\/mo$|same/); expect(pc.dMinutes).toMatch(/\/wk$|same/);
+  it('a kit tank where the proposal sets its own light: the kit gear is held back, the estimate follows', () => {
+    const st = new Store(freshScene()); expect(applyProposal(st, kitProposal(st)).ok).toBe(true);
+    const draft = structuredClone(st.tank); draft.light = { ...draft.light, watts: 99, count: 3 } as never;
+    parity(st, { baseRev: st.rev, scope: [...TABS], delta: deltaBetween(st.tank, draft), summary: 'light on a kit' });
+  });
+  it('held gear (A/B Keep): a kept filter stays, the proposal changes the rest', () => {
+    const st = new Store(); st.edit(s => { useItem(s, 'filter', fA); keepGear(s, 'filter', fA); });
+    const r = parity(st, proposalFor(st));
+    expect(st.tank.brief?.project?.gear?.filter?.locked).toContain(fA); expect(r.after).not.toEqual(r.before);
+  });
+  it('an altered price override carried by the proposal', () => {
+    const st = tank04C(), draft = structuredClone(st.tank); draft.priceOverrides = { tank: 333 };
+    const r = parity(st, { baseRev: st.rev, scope: [...TABS], delta: deltaBetween(st.tank, draft), summary: 'override' });
+    expect(r.pc.dSetup).toBe(changeWord(r.t1.setupUsd - r.t0.setupUsd, usd, 0.5)); expect(r.t1.setupUsd).toBeGreaterThan(r.t0.setupUsd + 100);
+  });
+  it('the change words are the real amounts: from the totals, and within a dollar of the difference of the two header strings', () => {
+    const st = tank04C(), r = parity(st, proposalFor(st)), num = (x: string) => Number(x.replace(/[^0-9.]/g, ''));
+    expect(r.pc.dSetup).toBe(changeWord(r.t1.setupUsd - r.t0.setupUsd, usd, 0.5));
+    expect(r.pc.dMonthly).toBe(changeWord(r.t1.upkeepUsdMo - r.t0.upkeepUsdMo, usd, 0.5, '/mo'));
+    expect(Math.abs(num(r.pc.dSetup) * (r.pc.dSetup.startsWith('−') ? -1 : 1) - (num(r.after[0]) - num(r.before[0])))).toBeLessThanOrEqual(1);
+  });
+  it('rounding boundary of the change word', () => {
+    expect(changeWord(0.49, usd, 0.5)).toBe('same'); expect(changeWord(-0.49, usd, 0.5)).toBe('same');
+    expect(changeWord(0.5, usd, 0.5)).toBe('+$1'); expect(changeWord(-0.5, usd, 0.5)).toBe('−$1');
+    expect(changeWord(1.5, usd, 0.5)).toBe('+$2'); expect(changeWord(579.6, usd, 0.5)).toBe('+$580'); expect(changeWord(0.7, usd, 0.5, '/mo')).toBe('+$1/mo');
+  });
+  it('STALE: the store moves while a result is on view: the estimate is gone and Apply refuses', () => {
+    const st = tank04C(), p = proposalFor(st);
+    expect(proposalCost(st, p, P)).not.toBeNull();
+    st.edit(t => { t.priceOverrides = { tank: 150 }; });   // the design changed under the preview
+    expect(proposalCost(st, p, P)).toBeNull();
+    const snap = JSON.stringify(st.tank), r = applyProposal(st, p);
+    expect(r.ok).toBe(false); expect(r.ok === false && r.reason).toBe('stale'); expect(JSON.stringify(st.tank)).toBe(snap);
+  });
+  it('a locked proposal has no figure; asking touches nothing', () => {
+    const st = tank04C(), p = proposalFor(st), snap = JSON.stringify(st.tank);
+    expect(proposalCost(st, p, P)).not.toBeNull(); expect(JSON.stringify(st.tank)).toBe(snap);
+    const bad: Proposal = { ...p, delta: { set: { locks: { objects: [], roster: [] } } as never } };
+    expect(proposalCost(st, bad, P)).toBeNull();
   });
 });
 
