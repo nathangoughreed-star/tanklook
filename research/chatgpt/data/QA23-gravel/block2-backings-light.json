@@ -1,0 +1,53 @@
+{
+ "when": "2026-12-11T19:43:35.303Z",
+ "url": "http://localhost:5452/",
+ "tank": "24x12x12 in new-tank default, close camera",
+ "results": [
+  {
+   "colour": "light",
+   "hex": "#b9b9b5",
+   "flag": "off",
+   "grainInstances": 27102,
+   "grainMeshes": 34,
+   "w": 656,
+   "h": 457,
+   "threshold": 101,
+   "stoneShare": 0.71,
+   "gapShare": 0.29,
+   "stoneRGB": [
+    138,
+    141,
+    138
+   ],
+   "gapRGB": [
+    62,
+    64,
+    62
+   ],
+   "gapOverStone": 0.452
+  },
+  {
+   "colour": "light",
+   "hex": "#b9b9b5",
+   "flag": "on",
+   "grainInstances": 27102,
+   "grainMeshes": 34,
+   "w": 656,
+   "h": 457,
+   "threshold": 135,
+   "stoneShare": 0.423,
+   "gapShare": 0.577,
+   "stoneRGB": [
+    150,
+    153,
+    151
+   ],
+   "gapRGB": [
+    117,
+    120,
+    116
+   ],
+   "gapOverStone": 0.776
+  }
+ ]
+}

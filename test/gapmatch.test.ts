@@ -5,6 +5,10 @@ import { gapMatchColour, grainMeshes } from '../src/render/grains';
 import { blendFrom } from '../src/scene/blend';
 import { defaultScene } from '../src/scene/defaults';
 import { getTankModel, tankFromModel } from '../src/data/tanks';
+import { Store } from '../src/scene/store';
+import { envKey } from '../src/render/build';
+import { parseScene } from '../src/scene/validate';
+import { readShare, shareHash } from '../src/scene/share';
 
 // a no-op canvas, so the grain textures can be built in node (only matrices are read here)
 const noop: object = new Proxy(function () { /* */ }, { get: (_t, k) => (k === 'data' ? new Uint8ClampedArray(4096) : noop), apply: () => noop, set: () => true });
@@ -36,5 +40,21 @@ describe('QA23 flags', () => {
     g.__gapMatch = true; const c = gapMatchColour(S.substrate)!; expect(c).not.toBeNull();
     expect(c.g).toBeGreaterThan(0.05); expect(c.g).toBeLessThan(0.5);
     expect(gapMatchColour(scene('white').substrate)).toBeNull(); // sand stays painted
+  });
+  it('gap colour follows a live colour edit, Undo/Redo and a save/share reload (flag on)', async () => {
+    g.__gapMatch = true;
+    const st = new Store(); st.edit(t => { t.substrate.type = 'custom'; t.substrate.custom = blendFrom('gravel', '#b8b8b4'); });
+    const gap = () => gapMatchColour(st.tank.substrate)!.getHexString();
+    const key = () => envKey(st.tank), a = gap(), ka = key();
+    st.edit(t => { t.substrate.custom = blendFrom('gravel', '#7a5a3a'); });
+    const b = gap(); expect(b).not.toBe(a);                    // new colour -> new gap colour
+    expect(key()).not.toBe(ka);                                // 3D grains: envKey changes, so the tank rebuilds (patchLook never sees it)
+    st.undo(); expect(gap()).toBe(a); expect(key()).toBe(ka);  // Undo restores the old gap colour and build key
+    st.redo(); expect(gap()).toBe(b);
+    const back = (await readShare(await shareHash(st.scene))).scene.tanks[0];  // share round trip
+    expect(gapMatchColour(back.substrate)!.getHexString()).toBe(b);
+    const saved = parseScene(JSON.parse(JSON.stringify(st.scene))).scene.tanks[0]; // save/load
+    expect(gapMatchColour(saved.substrate)!.getHexString()).toBe(b);
+    g.__gapMatch = false; expect(gapMatchColour(saved.substrate)).toBeNull(); // flag off: nothing
   });
 });
