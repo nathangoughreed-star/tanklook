@@ -33,3 +33,8 @@ const subs = new Set<(p: Proposal | null) => void>();
 export const proposalOnView = (): Proposal | null => cur;
 export function setProposalOnView(p: Proposal | null): void { if (cur === p) return; cur = p; for (const f of subs) f(p); }
 export function onProposalView(f: (p: Proposal | null) => void): () => void { subs.add(f); return () => { subs.delete(f); }; }
+
+/** QA28: what the header does when Discover tells it the proposal on view changed. While the cost drawer holds the idea (keep), a "nothing on view" (Discover closing because the drawer opened) is ignored; a new proposal always wins and ends the hold. */
+export function ideaUpdate(incoming: Proposal | null, keep: boolean): { set: boolean; keep: boolean } {
+  return incoming ? { set: true, keep: false } : keep ? { set: false, keep: true } : { set: true, keep: false };
+}
