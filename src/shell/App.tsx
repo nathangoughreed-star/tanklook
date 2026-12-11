@@ -13,7 +13,7 @@ import { lazyC } from './lazy';
 import { startSpec, specOfEntry } from './logic/tank';
 import type { UserProfile } from '../demand';
 import { propCostOn } from '../scene/propcostFlag';
-import { proposalCost, onProposalView, type PropCost } from './logic/propCost';
+import { proposalCost, onProposalView, proposalOnView, ideaUpdate, type PropCost } from './logic/propCost';
 import type { Proposal } from '../scene/proposal';
 import { checksModel, CHECKS, type CheckId, type ChecksModel } from './logic/checks';
 import { closeLightMap } from './logic/lighting';
@@ -220,7 +220,7 @@ function CheckBar({ m, on, onPick, head, pc }: { m: ChecksModel; on: CheckId | n
   const bar = (
     <div class={`checkbar${head ? ' head' : ' glass'}`} role="toolbar" aria-label="Checks">
       {c('habitat', <><span class="lb">Habitat </span><Pill tone={m.habitat.pill.tone}>{m.habitat.pill.word}</Pill></>)}<div class="vsep" />
-      {c('cost', m.cost && pc ? <><span class="lb">This tank now </span><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span><span class="lb"> · With this idea </span><b>{pc.setup}</b><span class="dim"> · {pc.monthly} · {pc.minutes} ({pc.dSetup}, {pc.dMonthly}, {pc.dMinutes})</span></> : m.cost ? <><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span></> : <span class="dim">No price yet</span>)}<div class="vsep" />
+      {c('cost', m.cost && pc ? <><span class="pcfull"><span class="lb">This tank now </span><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span><span class="lb"> · With this idea </span><b>{pc.setup}</b><span class="dim"> · {pc.monthly} · {pc.minutes} ({pc.dSetup}, {pc.dMonthly}, {pc.dMinutes})</span></span><span class="pccompact" title={`Now ${m.cost.setup}; with this idea ${pc.setup} (${pc.dSetup}), ${pc.monthly}, ${pc.minutes}`}>{m.cost.setup} → <b>{pc.setup}</b></span></> : m.cost ? <><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span></> : <span class="dim">No price yet</span>)}<div class="vsep" />
       {c('water', <><Icon name="drop" /> {m.water.temp} <Pill tone={m.water.pill.tone}>{m.water.pill.word}</Pill></>)}<div class="vsep" />
       {c('notes', <><Icon name="note" /><span class="lb"> Notes</span> <Pill tone={m.notes.tone}>{m.notes.count}</Pill></>)}
     </div>
@@ -266,7 +266,9 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
   const model = useMemo(() => checksModel(store.tank, store.scene.active, store.scene.units, profile()), [slow, store]);
   // QA20 (?propcost): the proposal on view (Discover) priced as Apply will price it; null with the flag off, so nothing else changes
   const [onView, setOnView] = useState<Proposal | null>(null);
-  useEffect(() => propCostOn() ? onProposalView(setOnView) : undefined, []);
+  const keepIdea = useRef(false);   // QA28: opening the cost drawer on a phone closes Discover, which clears the proposal on view; the drawer keeps it until it closes or a new one is shown
+  useEffect(() => propCostOn() ? onProposalView(p => { const r = ideaUpdate(p, keepIdea.current); keepIdea.current = r.keep; if (r.set) setOnView(p); }) : undefined, []);
+  useEffect(() => { if (drawer !== 'cost' && keepIdea.current) { keepIdea.current = false; setOnView(proposalOnView()); } }, [drawer]);   // the cost drawer closed: back to whatever Discover really has on view (nothing, once it is closed)
   const propCost = useMemo(() => propCostOn() && onView ? proposalCost(store, onView, profile()) : null, [slow, store, onView]);
 
   useEffect(() => { if (!maker) viewRef.current?.prepend(viewHost); }, [viewHost, maker]);
@@ -301,7 +303,7 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
   const pick = (id: SectionId) => { setResult(null); setMore(false); setPicker(false); if (id === 'discover' && section !== 'discover') setScope(undefined); setSection(railClick(section, id)); if (phone) setDrawer(null); };
   const ideas = (id: SectionId) => { setScope(scopeOf(id)); setMore(false); setPicker(false); setSection('discover'); if (phone) setDrawer(null); };
   const tab = (id: SectionId | 'more') => { if (id === 'more') { setSection(null); setMore(!more); setDrawer(null); } else pick(id); };
-  const check = (id: CheckId) => { if (drawer === 'selection') store.select(null); setDrawer(drawer === id ? null : id); if (phone) { setSection(null); setMore(false); } };
+  const check = (id: CheckId) => { if (propCostOn() && id === 'cost' && drawer !== id && onView) keepIdea.current = true; if (drawer === 'selection') store.select(null); setDrawer(drawer === id ? null : id); if (phone) { setSection(null); setMore(false); } };
   const ws = isWorkspace(section) && !more;   // WS2: the open section is a full-screen workspace
   const inEquipment = ws && section === 'equipment';   // R128: the Plumbing view and its toggle exist only while the Equipment workspace is open (the choice is remembered for next time)
   const panelOpen = (!!section && !ws) || more;

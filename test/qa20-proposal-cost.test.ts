@@ -6,7 +6,8 @@ import { applyProposal, deltaBetween, previewProposal, type Proposal } from '../
 import { defaultProfile } from '../src/demand/types';
 import { useItem, setOwned, setLock } from '../src/shell/logic/equipment';
 import { checksModel, demandFor, usd } from '../src/shell/logic/checks';
-import { proposalCost, changeWord, setProposalOnView, onProposalView, proposalOnView } from '../src/shell/logic/propCost';
+import { readFileSync } from 'node:fs';
+import { proposalCost, ideaUpdate, changeWord, setProposalOnView, onProposalView, proposalOnView } from '../src/shell/logic/propCost';
 import { propCostOn } from '../src/scene/propcostFlag';
 import { FILTER_PRODUCTS, HEATER_PRODUCTS } from '../src/data/gearCatalog';
 import { clearPairCache } from '../src/scene/pairGen';
@@ -117,5 +118,25 @@ describe('QA20: flag and publish/subscribe', () => {
     const got: (Proposal | null)[] = [], off = onProposalView(x => got.push(x)), p = proposalFor(tank04C());
     setProposalOnView(p); setProposalOnView(null); off(); setProposalOnView(p);
     expect(got).toEqual([p, null]); expect(proposalOnView()).toBe(p);
+  });
+});
+
+describe('QA28: the cost drawer keeps the idea on view (narrow screens)', () => {
+  it('a clear while the drawer holds the idea is ignored; a new proposal wins; no hold means clear', () => {
+    const p = proposalFor(tank04C());
+    expect(ideaUpdate(null, true)).toEqual({ set: false, keep: true });
+    expect(ideaUpdate(p, true)).toEqual({ set: true, keep: false });
+    expect(ideaUpdate(null, false)).toEqual({ set: true, keep: false });
+  });
+  it('kept proposal still prices while fresh and gives null once the tank has moved (stale)', () => {
+    const st = tank04C(), p = proposalFor(st);
+    expect(proposalCost(st, p, P)).not.toBeNull();
+    st.editTank(st.scene.active, t => { t.priceOverrides = { tank: 150 }; });
+    expect(proposalCost(st, p, P)).toBeNull();
+  });
+  it('flag off: the header markup is the old one, and the flag is off', () => {
+    const src = readFileSync('src/shell/App.tsx', 'utf8');
+    expect(src).toContain(': m.cost ? <><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span></>');
+    expect(propCostOn()).toBe(false);
   });
 });
