@@ -24,3 +24,10 @@ None taken. The browser lock (gb-browser-c38.lock) was held by PX6 (lock file 35
 
 ## Queue status
 Entry: filled in by the report.
+
+## Block 2 (ChatGPT review of PR #3, comment 7624197494)
+- Freshness: new pure `prepareProposal(store, p)` in `src/scene/proposal.ts` does the baseRev check, checkProposal, reconcileGearAfterApply and dropHeld. `applyProposal` and `proposalCost` both call it, so they cannot drift. A stale proposal has no estimate and Apply refuses it (test: the store moves under a visible proposal).
+- Normalization: `proposalCost(store, p, P)` lays the prepared candidate through a scratch `Store`'s own `update` (holdKitAndModel and the rest), then prices that tank with the header's `demandFor` + `costView`.
+- Parity tests (estimate equals header after a real Apply): 04C-like, integrated kit swap, kit tank with a light change (kit gear held back), held gear (Keep filter), altered price override. Change words asserted against actual totals; rounding boundaries of `changeWord` (0.49 same, 0.5 +$1, -0.5 -$1, 1.5 +$2, 579.6 +$580). 12 tests in `test/qa20-proposal-cost.test.ts` pass; qa19-kit-filter-swap, qa15-gear-consistency, fc1-fix-completeness, qa5-model-lock-intent also pass (56 passed, 1 expected fail).
+- Drawer: with the flag on and a proposal on view, the Cost drawer starts with "This tank now. These figures are the tank as it is now. With the idea on view: ..." (`propNote` in `drawers.tsx`).
+- Browser / 412 px layout / screenshots: NOT done. The browser lock was held by PX6, then DP1, through more than 25 minutes of waiting (it was already 77 minutes old at first look). No screenshots exist; narrow-width layout is unverified.
