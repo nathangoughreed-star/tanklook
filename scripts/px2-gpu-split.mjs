@@ -9,6 +9,7 @@
 // Per frame: CPU ms (viewer.draw), GPU ms by timer query (diagnostic, polled three frames late). Saving of a condition = median(all) - median(condition) inside the run. Hiding things overlaps (a hidden pane also removes what is
 // seen through it): the per-class savings are NOT additive and are compared to the hide:other total. Also records the class inventory (meshes, triangles, draw calls per class).
 // Output: <out>/run-<scene>-r<rep>.json.gz, analysis scripts/px2-gpu-split-analyze.py.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -67,7 +68,7 @@ const PAGE = (samples, expand) => `(async () => {
 })()`;
 
 async function run(sceneKey) {
-  const profile = mkdtempSync(join(tmpdir(), 'pxg-'));
+  const profile = tempProfile('pxg-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile);

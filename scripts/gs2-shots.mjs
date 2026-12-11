@@ -1,11 +1,12 @@
 // GS2 (2026-11-15): proof shots of the Glass check Solve for modes (Size, Safety factor, the What can I build chart); dev server URL in URL, output research/screens/GS2. Pattern from ct1-shots (?ui=2): Tank section, docked picker, custom tank maker with its glass panel, phone,
 // and the old shell unchanged. From a production build:
 //   npx vite build && npx vite preview --port 6333 --strictPort   (another shell), then
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', BASE = process.env.URL ?? 'http://localhost:5175/', PORT = 9473, OUT = process.env.OUT ?? 'research/screens/GS2';
 mkdirSync(OUT, { recursive: true });
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + (process.env.TEMP + '/gs2-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1600,900', '--user-data-dir=' + (tempProfile('gs2-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

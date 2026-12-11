@@ -5,6 +5,7 @@
 // unchanged), then plants are ADDED one at a time up to the scene's full plant count and REMOVED one at a time back to --base, with the page frozen (swim off, sway off, fx clock frozen, adaptive resolution off) so a still is a function
 // of the scene alone. Every step (store.update, as the UI does) records: whether the build ran, time until the viewer is quiet (no build, reveal or hold), the longest requestAnimationFrame gap from the edit to quiet + 30 frames
 // (a hitch), and the steady draw CPU over 30 frames after; selected steps also save a still before and after (PNG, 700 px wide). Compare: python scripts/px2-gate-pop-analyze.py <raw dir> <out dir>
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -62,7 +63,7 @@ const SETUP = `(() => { const v = __gb.viewer; v.adaptive = false; if (window.__
   return true; })()`;
 
 async function run(flag) {
-  const profile = mkdtempSync(join(tmpdir(), 'pxg-'));
+  const profile = tempProfile('pxg-');
   const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
   const qq = s => (/[ ()]/.test(s) ? `"${s}"` : s);
   reapOnExit(profile);

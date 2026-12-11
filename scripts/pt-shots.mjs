@@ -2,6 +2,7 @@
 //   node scripts/pt-shots.mjs [port=6151] [shots=pilot:paint:pt_pilot_paint;pilot:lum:pt_pilot_lum;pilot:off:pt_pilot_off] [dump=ref:shots/pt_ref_scene.json]
 // Starts a vite server and a headless Edge / Chrome and draws each `scene:mode:name` through scripts/pt-shots.js (pictures land in shots/<name>.png).
 // `dump` also saves a scene as json (for scripts/perf-baseline.mjs --views).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -16,7 +17,7 @@ const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 if (!exe) { console.error('No Edge or Chrome found; set BROWSER_EXE.'); process.exit(1); }
 const dev = await createServer({ root: process.cwd(), server: { port: PORT, strictPort: true }, logLevel: 'error' });
 await dev.listen();
-const profile = mkdtempSync(join(tmpdir(), 'pt-'));
+const profile = tempProfile('pt-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling',
   '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 try {

@@ -1,10 +1,11 @@
 // BH4: WebM of OLD vs PULSE side by side from scripts/bh4-render.mjs frames (no ffmpeg: canvas + MediaRecorder in headless Chrome).
 // node scripts/bh4-video.mjs <framesDir> <case d40-v2-h0> <outPrefix>   -> <outPrefix>-normal.webm (about real time: every 2nd 8 ms frame at 62.5 fps) and <outPrefix>-slow.webm (0.2x: every frame at 25 fps)
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process'; import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 const [D, CASE, PRE] = process.argv.slice(2), PORT = 9400 + (process.pid % 500), sleep = ms => new Promise(r => setTimeout(r, ms));
 const load = lab => { const d = `${D}/${lab}-${CASE}`, c = JSON.parse(readFileSync(d + '/centre.json', 'utf8')), fs = readdirSync(d).filter(f => f.endsWith('.jpg')).sort(); return { cen: c.cen, fm: c.frameMs, jpg: fs.map(f => 'data:image/jpeg;base64,' + readFileSync(`${d}/${f}`).toString('base64')) }; };
 const data = { old: load(process.env.LA ?? 'old'), pulse: load(process.env.LB ?? 'pulse') };
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + (process.env.TEMP + '/bh4vid-' + Date.now()), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + (tempProfile('bh4vid-' + Date.now())), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

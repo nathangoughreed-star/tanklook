@@ -3,12 +3,13 @@
 // off = ?scene=bh1&bhsp=none (old sim, every species; ?bhsp stops the review tank turning every pilot on); on = ?scene=bh1&bhsp=<species> (only that species on the new system). Same scene, same seed,
 // natural per-frame stepping disabled, the sim is stepped by hand (headless software GL draws far below real time), so both runs see the same sim seconds.
 // Writes research/screens/BV1/<species>-<label>-<sec>s.jpg and BV1/<species>-<label>.json (per-step CPU, rest share, speed stats for that species).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const [BASE, LABEL, SP = 'pandacory'] = process.argv.slice(2), PORT = 9400 + (process.pid % 500), OUT = 'research/screens/BV1';
 mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1200,700', '--user-data-dir=' + (process.env.TEMP + '/bv1-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1200,700', '--user-data-dir=' + (tempProfile('bv1-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };

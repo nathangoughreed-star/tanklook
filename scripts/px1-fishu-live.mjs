@@ -4,6 +4,7 @@
 // Every fish mesh's hook is wrapped: with the flag ON it runs the hook (record or copy), snapshots every shared fish uniform, then runs the SAME mesh's hook again with the flag OFF (the unchanged
 // code, computed fresh at that instant) and snapshots again. Any difference = the cache served a stale or wrong value in live motion. With AX1 flags off the two must be bit-identical; with them on the
 // brake / strike states advance by microseconds between the two calls (real clocks), the AX1 clocks are therefore stepped once per frame (constant within a frame) so the two calls see the same instant; a tolerance of 1e-4 is applied and the strict count is reported too.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -17,7 +18,7 @@ const SEEDER = `(() => { let s = 12345 >>> 0; Math.random = () => { s = (s + 0x6
 const { createServer } = await import('vite');
 const dev = await createServer({ server: { port: 5198, strictPort: false }, logLevel: 'warn' }); await dev.listen();
 const base = dev.resolvedUrls.local[0];
-const profile = mkdtempSync(join(tmpdir(), 'px1t-'));
+const profile = tempProfile('px1t-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort');
 for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);

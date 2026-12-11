@@ -2,6 +2,7 @@
 //   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1 node scripts/da1-shots.mjs --url http://localhost:6106/ --out shots/da1 [--steps steps.json]
 // A step is ["click", "<text>"] (the first visible button / tile whose text contains it), ["pick", "<selector>", "<value>"] (a <select>), ["wait", ms], ["text"] (print the guided dialog's
 // text) or ["shot", "<name>"].
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +15,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync(OUT, { recursive: true });
 
 const exe = process.env.BROWSER_EXE ?? ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
-const profile = mkdtempSync(join(tmpdir(), 'da1-'));
+const profile = tempProfile('da1-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling',
   '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort');

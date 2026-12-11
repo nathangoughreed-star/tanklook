@@ -1,5 +1,6 @@
 // Lane ED1: the default environment (room light 0.05, wall, person, camera) vs the old generated default, on six looks. Writes PNGs to out=DIR (old-N.png / new-N.png).
 //   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1 node scripts/ed1-shots.mjs out=DIR [port=6121]
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,7 +11,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const { createServer } = await import('vite');
 const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
 const dev = await createServer({ root: process.cwd(), server: { port: PORT, strictPort: true }, logLevel: 'error' }); await dev.listen();
-const profile = mkdtempSync(join(tmpdir(), 'ed1-'));
+const profile = tempProfile('ed1-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 try {
   const portFile = join(profile, 'DevToolsActivePort');

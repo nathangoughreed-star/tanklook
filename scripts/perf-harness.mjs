@@ -14,6 +14,7 @@
 //   suite: --suite runs the conditions idle, idle-pinned, busy, busy-pinned, busy-pinned-reserved ROUND-ROBIN for --rounds
 //     rounds (so drift in time hits every condition equally). busy = --load N (default 22) spinning node processes, normal priority.
 // Output (--out dir): one JSON per run (raw per-frame arrays) + summary.json (median / p95 per run and the spread across runs).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -73,7 +74,7 @@ const stats = a => { const x = a.filter(v => v != null && isFinite(v)).sort((p, 
 /** One run: fresh browser, `cond` isolation, PAIRS alternating A/B frames. */
 async function run(cond, round) {
   const pinned = cond.includes('pinned'), busy = cond.startsWith('busy'), reserved = cond.includes('reserved');
-  const profile = mkdtempSync(join(tmpdir(), 'ph-')), load = busy ? startLoad(LOAD) : [];
+  const profile = tempProfile('ph-'), load = busy ? startLoad(LOAD) : [];
   let evicted = null, proc = null, ws = null;
   try {
     if (busy) await sleep(2500); // let the spinners reach every core

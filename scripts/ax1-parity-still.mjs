@@ -1,5 +1,6 @@
 // AX1 (R328) run 4: flags-off parity still of a real tank. node scripts/ax1-parity-still.mjs --root <tree dir> --scene <scene.json> --out <png> [--port 5300]
 // Serves <tree> with vite (dev), seeds Math.random (mulberry32 12345, same as PO1), loads the scene, freezes swim / sway / fx clock, draws once, writes the canvas PNG.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +15,7 @@ const vitePath = pathToFileURL(join(ROOT, 'node_modules/vite/dist/node/index.js'
 let viteMod; try { viteMod = await import(vitePath); } catch { viteMod = await import('vite'); }
 const dev = await viteMod.createServer({ root: ROOT, configFile: join(ROOT, 'vite.config.ts'), server: { port: PORT, strictPort: true }, logLevel: 'warn' }); await dev.listen();
 const base = dev.resolvedUrls.local[0];
-const profile = mkdtempSync(join(tmpdir(), 'ax1p-'));
+const profile = tempProfile('ax1p-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort');
 for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);

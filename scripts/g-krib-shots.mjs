@@ -1,11 +1,12 @@
 // R247: close-up frame strips of the kribensis (fish id 5 in ?scene=bh1&bh) while it pecks and while it turns, plus the pose track.
 //   node scripts/g-krib-shots.mjs <baseUrl> <label>     e.g. http://localhost:5185/ after
 // Headless Chrome over CDP (software WebGL), real time: the strip is a burst of side-on screenshots with the camera held on the fish.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const BASE = process.argv[2] ?? 'http://localhost:5185/', LABEL = process.argv[3] ?? 'after', PORT = 9400 + (process.pid % 500), OUT = 'research/behavior/s2', ID = Number(process.env.FISH ?? 5);
 mkdirSync(OUT, { recursive: true });
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (process.env.TEMP + '/gk-chrome-' + Date.now()), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, '--window-size=1400,800', '--user-data-dir=' + (tempProfile('gk-chrome-' + Date.now())), '--no-first-run', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

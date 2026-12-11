@@ -5,6 +5,7 @@
 // First build is the reference. Output: per scene and build, per-round block median, the ratio to the reference of the same round,
 // pooled median / p95 of the frame times, and the count of valid frames. CPU draw submission only (not GPU time). Relative screening
 // only: effects under ~10 % near 1.0 are inconclusive. Take scripts/lowprio.ps1 (heavy lock) around it.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir, platform } from 'node:os';
@@ -20,7 +21,7 @@ const rounds = Number(opt('rounds', '12')), K = Number(opt('block', '15')), time
 const raw = names.map(n => readFileSync(n.endsWith('.json') ? n : `src/examples/${n}.json`, 'utf8'));
 const exe = opt('browser', process.env.BROWSER_EXE ?? ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync));
 if (!exe) throw Error('Set BROWSER_EXE or --browser.');
-const profile = mkdtempSync(join(tmpdir(), 'ya-ab-'));
+const profile = tempProfile('ya-ab-');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const bargs = ['--headless=new', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1280,800'];
 if (platform() === 'win32') bargs.push('--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization');

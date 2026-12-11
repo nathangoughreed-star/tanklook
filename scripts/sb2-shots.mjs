@@ -5,6 +5,7 @@
 // Writes <out>/<id>.png (the saved camera), <id>-<view>.png for each extra view, manifest.json (commit, fx flags, viewport) and,
 // with probe=1, gaps.json: for every solid piece (stone / wood / cave / coral) the contact gap to what is under it, in inches.
 // Views are camera overrides on top of the saved camera: front (saved), side (az 90, el 2), top (el 80), low (el -3 is not allowed, so el 0).
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn, execSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,7 +22,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)), log = (...a) => console
 const files = ['03-community-75-school.json'];
 const BROWSERS = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
 const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
-const profile = mkdtempSync(join(tmpdir(), 'vr0-'));
+const profile = tempProfile('vr0-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling',
   '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 

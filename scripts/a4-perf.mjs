@@ -2,6 +2,7 @@
 // cost of the heavy arthropod models in the terrarium example. Per species and count N: the animals' triangles and draw calls (every visible mesh whose
 // material is flagged `fish`) and the GPU ms they add, measured as a paired A/B on ALTERNATING frames (animals hidden / shown; sequential timings lie on a
 // shared machine). Hardware GPU via ANGLE d3d11, headless Edge / Chrome over the DevTools protocol. Changes no app code.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -23,7 +24,7 @@ const scene = (sp, n) => {
 };
 const dev = await createServer({ server: { port: 5431, strictPort: false }, logLevel: 'warn' }); await dev.listen();
 const URL_ = dev.resolvedUrls.local[0];
-const profile = mkdtempSync(join(tmpdir(), 'a4-'));
+const profile = tempProfile('a4-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort');
 for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);

@@ -3,6 +3,7 @@
 // 1. Show > Equipment switch (the real toolbar) off / on: gear roots hidden / visible in the live scene; export PNG with gear off and on.
 // 2. Compare (viewer.showPair, as Discover does) with two different tanks: BOTH viewports' gear roots hide / show with the same switch; export in pair state.
 // PNGs are written to --outdir as <step>.png for a byte / pixel comparison between builds. Local servers only; take the heavy lock around it.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir, platform } from 'node:os';
@@ -12,7 +13,7 @@ const base = new URL(opt('url', 'http://127.0.0.1:5661/')); if (!['127.0.0.1', '
 const outdir = opt('outdir', 'gear-prod'); mkdirSync(outdir, { recursive: true });
 const first = readFileSync('src/examples/planted.json', 'utf8'), second = readFileSync(`src/examples/${opt('second', 'iwagumi')}.json`, 'utf8');
 const exe = opt('browser', ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync));
-const profile = mkdtempSync(join(tmpdir(), 'ya-gear-')), sleep = ms => new Promise(r => setTimeout(r, ms)), timeoutMs = 120000;
+const profile = tempProfile('ya-gear-'), sleep = ms => new Promise(r => setTimeout(r, ms)), timeoutMs = 120000;
 const bargs = ['--headless=new', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1280,800'];
 if (platform() === 'win32') bargs.push('--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization');
 const proc = spawn(exe, [...bargs, 'about:blank'], { stdio: 'ignore' });

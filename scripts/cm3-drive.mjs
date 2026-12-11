@@ -1,11 +1,12 @@
 // CM3: run a JS expression (file) in headless Chrome against the dev server; optional screenshot. Usage:
 // URL=http://localhost:5177/ node scripts/cm3-drive.mjs <expr-file> [shot.png] [width] [height]
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { writeFileSync, readFileSync } from 'node:fs';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', BASE = process.env.URL ?? 'http://localhost:5177/', PORT = 9460 + Math.floor(Math.random() * 30);
 const [file, shotPath, W = '1280', H = '800'] = process.argv.slice(2);
 const mobile = +W < 600;
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--window-size=${W},${H}`, '--user-data-dir=' + (process.env.TEMP + '/cm3-chrome-' + Date.now()), '--no-first-run', '--use-gl=swiftshader', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--window-size=${W},${H}`, '--user-data-dir=' + (tempProfile('cm3-chrome-' + Date.now())), '--no-first-run', '--use-gl=swiftshader', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.some(t => t.type === 'page')) break; } catch {} await sleep(500); }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);

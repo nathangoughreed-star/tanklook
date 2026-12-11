@@ -13,6 +13,7 @@
 // owned-gear credit, no finish ladder / strategies (one concept per archetype x tank), no sales tax, the stand is whatever `demandOf` prices.
 //
 // Options (key=value): tanks=3 (sizes per archetype)  only=id,id (archetypes)  out=file.json  (render:) gl=d3d11,d3d11,swiftshader (one fresh browser per entry)  batch=6  port=5631
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn, execSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
@@ -252,7 +253,7 @@ if (mode === 'render') {
   const runs = [];
   try {
     for (const GL of GLS) {
-      const profile = mkdtempSync(join(tmpdir(), 'ox2-'));
+      const profile = tempProfile('ox2-');
       const proc = spawn(exe, ['--headless=new', `--use-angle=${GL}`, '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--no-first-run', '--no-default-browser-check',
         '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions',
         '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });

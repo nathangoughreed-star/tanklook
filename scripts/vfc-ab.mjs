@@ -16,6 +16,7 @@
 //          --perf   also run scripts/perf-baseline.mjs on the tanks (steady draw, programs, first frame) into <out>/perf-baseline.json
 //          --cold <dist dir>   also run scripts/cold-ab.mjs: cold first frame (program link) of <dist dir> (before) vs a fresh `npm run build` (after)
 // Headless Edge / Chrome on the hardware GPU (--use-angle=d3d11), as perf-baseline.mjs.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn, execSync } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -40,7 +41,7 @@ const BROWSERS = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
   'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome'];
 const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 async function launch() {
-  const profile = mkdtempSync(join(tmpdir(), 'vfshots-'));
+  const profile = tempProfile('vfshots-');
   const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
   const portFile = join(profile, 'DevToolsActivePort');

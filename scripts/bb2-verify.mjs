@@ -3,6 +3,7 @@
 //   OLD=<dist dir of the baseline build> NEW=<dist dir of the branch build> node scripts/bb2-verify.mjs [images|perf|all]
 // Pictures: research/screens/BB2/   Perf: research/chatgpt/data/BB2/perf.json
 // Waits for %TEMP%/gb-browser-c38.lock to clear, takes it as "BB2", removes it in finally.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -25,7 +26,7 @@ const servers = []; let proc, profile;
 try {
   for (const [dir, port] of [[OLD, P_OLD], [NEW, P_NEW]]) servers.push(spawn(process.execPath, [VITE, 'preview', '--outDir', dir, '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore' }));
   await sleep(4000);
-  profile = mkdtempSync(join(tmpdir(), 'bb2-'));
+  profile = tempProfile('bb2-');
   proc = spawn(EXE, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1400,900', 'about:blank'], { stdio: 'ignore' });
   const portFile = join(profile, 'DevToolsActivePort');
   for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);

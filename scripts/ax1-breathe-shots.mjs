@@ -1,4 +1,5 @@
 // AX1 (R328) M3: matched OFF / ON close-up strip of idle breathing (?breathe flag), from ?scene=mouth1 hold (pose channels 0; frozen clock via __breatheT). node scripts/ax1-breathe-shots.mjs [--out research/screens/AX1] [--sp oscar]. Vite on 5200 unless --url. Per-draw JS time only; heavy benchmarks are PX1.
+import { tempProfile } from './lib/temp-profile.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,7 +11,7 @@ const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let dev, URL_ = opt('url', '');
 if (!URL_) { const { createServer } = await import('vite'); dev = await createServer({ server: { port: 5200, strictPort: false }, logLevel: 'warn' }); await dev.listen(); URL_ = dev.resolvedUrls.local[0]; }
-const profile = mkdtempSync(join(tmpdir(), 'ax1-'));
+const profile = tempProfile('ax1-');
 const proc = spawn(exe, ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const portFile = join(profile, 'DevToolsActivePort');
 for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(100);
