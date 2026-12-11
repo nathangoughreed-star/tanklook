@@ -1,0 +1,18 @@
+{
+ "url": "https://tanklook.com/",
+ "when": "2026-12-11T18:22:24.901Z",
+ "log": {
+  "V3 argv": "v3 --url https://tanklook.com/ --tag",
+  "V3 config": "throttle=true toggleFits=false",
+  "V3 responsiveness pings (ms; X = no answer in 4 s)": "1s old=0 ph=0 img=0 tiles=0 [] ; 2s old=0 ph=0 img=0 tiles=0 [] ; 4s old=0 ph=0 img=0 tiles=0 [] ; 5s old=0 ph=0 img=0 tiles=0 [] ; 7s old=0 ph=0 img=0 tiles=0 [] ; 8s old=0 ph=0 img=0 tiles=0 [] ; 10s old=0 ph=0 img=0 tiles=0 [] ; 12s old=0 ph=0 img=0 tiles=0 [] ; 13s old=0 ph=0 img=0 tiles=0 [] ; 15s old=0 ph=0 img=0 tiles=0 [] ; 16s old=0 ph=0 img=0 tiles=0 [] ; 18s old=0 ph=0 img=0 tiles=0 []",
+  "V3 shot t+2000ms": "ok",
+  "V3 shot t+10000ms": "ok",
+  "V3 shot t+30000ms": "ok",
+  "V3 shot t+60000ms": "ok",
+  "V3 old-model stills ever set": "[]",
+  "V3 art events": "[[12045,\"add\",\"other(amano)\"],[12045,\"add\",\"other(cherryshrimp)\"],[12045,\"add\",\"other(trumpet)\"],[12045,\"add\",\"other(ramshorn)\"]]",
+  "V3 placeholders ever seen": 7,
+  "V3 timeline [ms, tiles, placeholders, imgs, first imgs]": "[[501,0,0,0,\"\"],[2508,0,0,0,\"\"],[4507,0,0,0,\"\"],[6501,0,0,0,\"\"],[8501,0,0,0,\"\"],[10507,0,0,0,\"\"],[12501,0,0,0,\"\"],[14504,0,0,0,\"\"],[16500,0,0,0,\"\"],[18501,0,0,0,\"\"],[20503,0,0,0,\"\"],[22508,0,0,0,\"\"],[24504,0,0,0,\"\"],[26508,0,0,0,\"\"],[28502,0,0,0,\"\"],[30502,0,0,0,\"\"],[32502,0,0,0,\"\"],[34504,0,0,0,\"\"],[36501,0,0,0,\"\"],[38501,0,0,0,\"\"],[40500,0,0,0,\"\"]]",
+  "V3 longest page stall (ms between 500 ms ticks)": 513
+ }
+}

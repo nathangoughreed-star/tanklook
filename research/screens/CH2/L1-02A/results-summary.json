@@ -1,0 +1,150 @@
+{
+ "id": "02A",
+ "batch": "DQA-02",
+ "mode": "deployed",
+ "url": "https://tanklook.com/",
+ "sha": "babe96edefbe28aeed028dcfdf9409be42205248",
+ "results": [
+  {
+   "step": "fixed recorded seed for the generated alternatives",
+   "verdict": "BLOCKED",
+   "note": "the shell Discover has no seed control (Show me three setups / Show another draw from the engine's own state); each candidate is recorded verbatim in candidates.json instead"
+  },
+  {
+   "step": "mixed: fixture has the light Must-use (gear.light.locked)",
+   "verdict": "PASS",
+   "note": "[\"kessil-a80-tuna-blue\"]"
+  },
+  {
+   "step": "mixed: fixture (Must-use light + Keep tank dimensions (QA-002 mixed lock))",
+   "verdict": "INFO",
+   "note": "light \"Kessil A80 Tuna Blue\" -> product kessil-a80-tuna-blue; gear {\"f\":{\"owned\":[],\"locked\":[],\"use\":\"tetra-whisper-iq-20\"},\"h\":{\"owned\":[],\"locked\":[],\"use\":\"aquaneat-100\"}}; object locks [\"tank\"]"
+  },
+  {
+   "step": "mixed: 10 alternatives read (4 runs of 3)",
+   "verdict": "INFO",
+   "note": "candidates with a preview row naming light/filter/heater/equipment: 7; distinct such rows: [\"Filter: Tetra Whisper IQ 20 Power Filter (130 GPH) -> Tetra Whisper PF20 Power Filter (to buy, about $28)\",\"Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT30 Submersible Heater (to buy, about $18)\",\"Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT10 Submersible Heater 50 W (to buy, about $15)\"]; all distinct rows: [\"Adds animals: 8 Neon tetra, Dwarf gourami\",\"Removes animals: 8 Neon tetra\",\"Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant\",\"Removes plants: Cryptocoryne\",\"Changes substrate: Substrate, ground shape or patches\",\"Filter: Tetra Whisper IQ 20 Power Filter (130 GPH) -> Tetra Whisper PF20 Power Filter (to buy, about $28)\",\"Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT30 Submersible Heater (to buy, about $18)\",\"Plant feed: low -> co2 (to buy, about $230)\",\"Adds animals: 8 Cardinal tetra, 6 Panda corydoras\",\"Adds plants: 5 Anubias, 5 Java fern, 2 Echinodorus 'Ozelot', Cryptocoryne, Red root floaters, 2 Amazon frogbit\",\"Adds hardscape: 2 Spider wood, 2 Driftwood branch\",\"Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT10 Submersible Heater 50 W (to buy, about $15)\"]"
+  },
+  {
+   "step": "mixed: the previews wrote nothing to the design",
+   "verdict": "PASS",
+   "note": "sha 095662653d3c -> 095662653d3c"
+  },
+  {
+   "step": "mixed: Apply (candidate 10) toast",
+   "verdict": "INFO",
+   "note": "Applied. Undo steps back."
+  },
+  {
+   "step": "mixed: Apply changed the design (so the comparison below is meaningful)",
+   "verdict": "PASS",
+   "note": "sha 095662653d3c -> 47a997a6c82e"
+  },
+  {
+   "step": "mixed: tank catalogue identity (product) unchanged by the whole-tank Apply",
+   "verdict": "PASS",
+   "note": "{\"model\":\"g20l\",\"key\":\"Marineland|Standard Rectang -> {\"model\":\"g20l\",\"key\":\"Marineland|Standard Rectang; customTank undefined; tank Kept true"
+  },
+  {
+   "step": "mixed: Tank section after Apply (model card text)",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "mixed: Must-use light product unchanged through Apply",
+   "verdict": "PASS",
+   "note": "kessil-a80-tuna-blue -> kessil-a80-tuna-blue"
+  },
+  {
+   "step": "mixed: Kept tank unchanged through Apply",
+   "verdict": "PASS",
+   "note": "{\"L\":752,\"H\":299.79999999999995,\"D\":294.79999999999995}"
+  },
+  {
+   "step": "mixed: Undo restores the pre-Apply design (one step)",
+   "verdict": "PASS",
+   "note": "sha 095662653d3c vs 095662653d3c"
+  },
+  {
+   "step": "mixed: Redo restores exactly the applied design",
+   "verdict": "PASS",
+   "note": "sha 47a997a6c82e vs 47a997a6c82e"
+  },
+  {
+   "step": "mixed: reload keeps the applied design (ignoring one default-valued key, see next line)",
+   "verdict": "PASS",
+   "note": "sha acff76381fcb vs 47a997a6c82e"
+  },
+  {
+   "step": "mixed: reload normalizes one default-valued key",
+   "verdict": "INFO",
+   "note": "/tanks/0/layout/comp: \"any\" -> undefined"
+  },
+  {
+   "step": "mixed: Must-use light product unchanged after reload",
+   "verdict": "PASS",
+   "note": "kessil-a80-tuna-blue -> kessil-a80-tuna-blue"
+  },
+  {
+   "step": "ctrl: fixture (control: no locks)",
+   "verdict": "INFO",
+   "note": "light \"Kessil A80 Tuna Blue\" -> product kessil-a80-tuna-blue; gear {\"f\":{\"owned\":[],\"locked\":[],\"use\":\"tetra-whisper-iq-20\"},\"h\":{\"owned\":[],\"locked\":[],\"use\":\"aquaneat-100\"}}; object locks []"
+  },
+  {
+   "step": "ctrl: 10 alternatives read (4 runs of 3)",
+   "verdict": "INFO",
+   "note": "candidates with a preview row naming light/filter/heater/equipment: 7; distinct such rows: [\"Light: Kessil A80 Tuna Blue -> led light, 10 W (to buy, about $109)\",\"Filter: Tetra Whisper IQ 20 Power Filter (130 GPH) -> Tetra Whisper PF20 Power Filter (to buy, about $28)\",\"Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT30 Submersible Heater (to buy, about $18)\",\"Light: Kessil A80 Tuna Blue -> led light, 8 W (to buy, about $109)\",\"Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT10 Submersible Heater 50 W (to buy, about $15)\"]; all distinct rows: [\"Adds animals: 8 Neon tetra, Dwarf gourami\",\"Removes animals: 8 Neon tetra\",\"Adds plants: 8 Ludwigia, 8 Cryptocoryne, 15 Red stem plant, 8 Crypt balansae, 16 Rotala, 6 Stem plant\",\"Removes plants: Cryptocoryne\",\"Changes substrate: Substrate, ground shape or patches\",\"Light: Kessil A80 Tuna Blue -> led light, 10 W (to buy, about $109)\",\"Filter: Tetra Whisper IQ 20 Power Filter (130 GPH) -> Tetra Whisper PF20 Power Filter (to buy, about $28)\",\"Heater: AQUANEAT Adjustable Heater G419 100 W -> Tetra HT30 Submersible Heater (to buy, about $18)\",\"Plant feed: low -> co2 (to buy, about $230)\",\"Adds animals: 8 Cardinal tetra, 6 Panda corydoras\",\"Adds plants: 5 Anubias, 5 Java fern, 2 Echinodorus 'Ozelot', Cryptocoryne, Red root floaters, 2 Amazon frogbit\",\"Adds hardscape: 2 Spider wood, 2 Driftwood branch\"]"
+  },
+  {
+   "step": "ctrl: the previews wrote nothing to the design",
+   "verdict": "PASS",
+   "note": "sha 9930488d2e3d -> 9930488d2e3d"
+  },
+  {
+   "step": "ctrl: Apply (candidate 10) toast",
+   "verdict": "INFO",
+   "note": "Applied. Undo steps back."
+  },
+  {
+   "step": "ctrl: Apply changed the design (so the comparison below is meaningful)",
+   "verdict": "PASS",
+   "note": "sha 9930488d2e3d -> 9818c5afffeb"
+  },
+  {
+   "step": "ctrl: tank catalogue identity (product) unchanged by the whole-tank Apply",
+   "verdict": "PASS",
+   "note": "{\"model\":\"g20l\",\"key\":\"Marineland|Standard Rectang -> {\"model\":\"g20l\",\"key\":\"Marineland|Standard Rectang; customTank undefined; tank Kept false"
+  },
+  {
+   "step": "ctrl: Tank section after Apply (model card text)",
+   "verdict": "INFO",
+   "note": ""
+  },
+  {
+   "step": "ctrl: light product through Apply (not kept)",
+   "verdict": "INFO",
+   "note": "kessil-a80-tuna-blue -> null (CHANGED)"
+  },
+  {
+   "step": "ctrl: Undo restores the pre-Apply design (one step)",
+   "verdict": "PASS",
+   "note": "sha 9930488d2e3d vs 9930488d2e3d"
+  },
+  {
+   "step": "ctrl: Redo restores exactly the applied design",
+   "verdict": "PASS",
+   "note": "sha 9818c5afffeb vs 9818c5afffeb"
+  },
+  {
+   "step": "ctrl: reload keeps the applied design (ignoring one default-valued key, see next line)",
+   "verdict": "PASS",
+   "note": "sha 66a4f2204eba vs 9818c5afffeb"
+  },
+  {
+   "step": "ctrl: reload normalizes one default-valued key",
+   "verdict": "INFO",
+   "note": "/tanks/0/layout/comp: \"any\" -> undefined"
+  }
+ ],
+ "secs": 237
+}

@@ -1,0 +1,66 @@
+  [v1desktop] navigate https://tanklook.com/?propcost
+  [v1desktop] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Blank tank/ -> "Blank tank
+Pick fresh or salt water, then build it"
+  [v1desktop] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Freshwater/ -> "Freshwater
+Fish, shrimp, snails and plants in fres"
+  [v1desktop] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Tank$/ -> "Tank"
+  [v1desktop] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Change…/ -> "Change…"
+  [v1desktop] click input /Search tanks/ -> "Search tanks"
+  [v1desktop] type "20 long" into input
+  [v1desktop] click label /Marineland Standard Rectangular 20 long/ -> "Marineland Standard Rectangular 20 long"
+  [v1desktop] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done"
+  [v1desktop] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Animals$/ -> "Animals"
+  [v1desktop] click input /Search species/ -> "Search animals"
+  [v1desktop] type "neon tetra" into input
+  [v1desktop] shot research\screens\CH2\V1-desktop-addfish-fail.jpg
+  [v1desktop] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done"
+  [v1desktop] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Discover$/ -> "Discover"
+  [v1desktop] click button.mode /^Whole tank/ -> "Whole tank
+Complete setups side by side"
+  [v1desktop] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Show me three setups/ -> "Show me three setups"
+  [v1desktop] click .discover .gallery .card.gal:nth-child(1) -> "Dutch Garden
+Adds animals: 8 Neon tetra, Dwarf gou"
+  [v1desktop] shot research\screens\CH2\V1-desktop-preview-full.jpg
+  [v1desktop] click header button, .checkstrip button /\$\d/ -> "This tank now
+$72
+· $0/mo · 25 min/wk
+· With this "
+  [v1desktop] shot research\screens\CH2\V1-desktop-drawer.jpg
+  [v1m412] navigate https://tanklook.com/?propcost
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Blank tank/ -> "Blank tank
+Pick fresh or salt water, then build it"
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Freshwater/ -> "Freshwater
+Fish, shrimp, snails and plants in fres"
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Tank$/ -> "Tank"
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Change…/ -> "Change…"
+  [v1m412] click input /Search tanks/ -> "Search tanks"
+  [v1m412] type "20 long" into input
+  [v1m412] click label /Marineland Standard Rectangular 20 long/ -> "Marineland Standard Rectangular 20 long"
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done" (1 of 2)
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Animals$/ -> "Animals"
+  [v1m412] click input /Search species/ -> "Search animals"
+  [v1m412] type "neon tetra" into input
+  [v1m412] shot research\screens\CH2\V1-m412-addfish-fail.jpg
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Done$/ -> "Done" (1 of 2)
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^More$/ -> "More"
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Discover$/ -> "Discover"
+  [v1m412] click button.mode /^Whole tank/ -> "Whole tank
+Complete setups side by side"
+  [v1m412] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Show me three setups/ -> "Show me three setups"
+  [v1m412] click .discover .gallery .card.gal:nth-child(1) -> "Dutch Garden
+Adds animals: 8 Neon tetra, Dwarf gou"
+  [v1m412] shot research\screens\CH2\V1-m412-preview-full.jpg
+  [v1m412] click header button, .checkstrip button /\$\d/ -> "This tank now
+$72
+· With this idea
+$914"
+  [v1m412] shot research\screens\CH2\V1-m412-drawer.jpg
+  [v3] navigate https://tanklook.com/
+  [v3] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Blank tank/ -> "Blank tank
+Pick fresh or salt water, then build it"
+  [v3] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Freshwater/ -> "Freshwater
+Fish, shrimp, snails and plants in fres"
+  [v3] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /^Animals$/ -> "Animals"
+  [v3] click button,[role=tab],[role=menuitem],[role=switch],summary,a[href],.chip,.libopen,label /Fits this tank/ -> "Fits this tank
+· 109 held back"
+  [v3] shot research\screens\CH2\V3-1-t1000.jpg

@@ -1,0 +1,16 @@
+{
+ "url": "https://tanklook.com/",
+ "when": "2026-12-11T17:55:21.479Z",
+ "log": {
+  "V3 argv": "v3 --url https://tanklook.com/ --throttle 1 --equip 1 --toggle 1 --tag -eq-toggle-slow4g",
+  "V3 equip": "tank 20 long + filter + heater chosen, so \"Fits this tank\" lists species",
+  "V3 config": "throttle=true toggleFits=true",
+  "V3 fits toggle": "true",
+  "V3 responsiveness pings (ms; X = no answer in 4 s)": "4 1 1 1 1 1 1 1 0 1 2 1",
+  "V3 shot t+2000ms": "ok",
+  "V3 shot t+10000ms": "ok",
+  "V3 shot t+30000ms": "TIMED OUT (page unresponsive?)",
+  "V3 shot t+60000ms": "TIMED OUT (page unresponsive?)",
+  "V3 final read": "TIMED OUT"
+ }
+}
