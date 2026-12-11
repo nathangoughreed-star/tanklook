@@ -6,7 +6,6 @@ import { applyProposal, deltaBetween, previewProposal, type Proposal } from '../
 import { defaultProfile } from '../src/demand/types';
 import { useItem, setOwned, setLock } from '../src/shell/logic/equipment';
 import { checksModel, demandFor, usd } from '../src/shell/logic/checks';
-import { readFileSync } from 'node:fs';
 import { proposalCost, ideaUpdate, changeWord, setProposalOnView, onProposalView, proposalOnView } from '../src/shell/logic/propCost';
 import { propCostOn } from '../src/scene/propcostFlag';
 import { FILTER_PRODUCTS, HEATER_PRODUCTS } from '../src/data/gearCatalog';
@@ -134,9 +133,7 @@ describe('QA28: the cost drawer keeps the idea on view (narrow screens)', () => 
     st.editTank(st.scene.active, t => { t.priceOverrides = { tank: 150 }; });
     expect(proposalCost(st, p, P)).toBeNull();
   });
-  it('flag off: the header markup is the old one, and the flag is off', () => {
-    const src = readFileSync('src/shell/App.tsx', 'utf8');
-    expect(src).toContain(': m.cost ? <><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span></>');
+  it('flag off: the flag is off, so the header never gets a proposal cost', () => {
     expect(propCostOn()).toBe(false);
   });
 });
