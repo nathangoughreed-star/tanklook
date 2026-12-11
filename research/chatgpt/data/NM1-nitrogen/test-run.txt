@@ -1,0 +1,8 @@
+ RUN  v5.0.3 C:/Users/nreed/Glass Box/.claude/worktrees/agent-a9cc5d67ca9e54c42
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  08:19:27
+   Duration  10.83s (import 57%, transform 36%, tests 7%)
+  Transform  transforming modules took 7.35s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
