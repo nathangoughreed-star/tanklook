@@ -1052,3 +1052,8 @@ details.concern > .hint, details.concern > .cap, details.concern > .dlist { marg
 .dfail .dq12-said { list-style: none; padding-left: 0; color: var(--text-3); display: grid; gap: var(--s1); }
 .dfail .dq12-fixes { display: grid; gap: var(--s1); }
 .dfail .dq12-fixes .btn { text-align: left; height: auto; white-space: normal; justify-content: flex-start; padding-top: var(--s1); padding-bottom: var(--s1); }
+
+/* QA28 (?propcost): the strip chip's idea figure is one compact line on a phone ("$72 → $914"), so the figure is never cut off */
+.checkbar .pccompact { display: none; }
+.ui2app.phone .checkbar .pcfull { display: none; }
+.ui2app.phone .checkbar .pccompact { display: inline; }
