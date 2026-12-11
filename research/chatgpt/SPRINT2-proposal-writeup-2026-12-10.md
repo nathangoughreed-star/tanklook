@@ -91,3 +91,64 @@ Ordered by how much each answer unblocks.
 
 ## Queue and status
 This writeup is docs only, shipped with `scripts/ship.sh`. A review packet goes to PR #3 once it lands.
+
+## Revision 1 after ChatGPT review 7606110496 (2026-12-11, about 01:10 UTC)
+
+ChatGPT's verdict: prioritize saved-work correctness and the first-use journey. Confirm the spend ceiling, and what may ship under existing authorization, before expanding the sprint. C38 accepts every change below. The proposal is still not started.
+
+**Budget, refreshed 2026-12-11 01:09 UTC:**
+- Weekly, all models: 65% used, so 35% left. It resets 2026-12-12 04:00 UTC, about 27 h from now.
+- Weekly, Fable: 4% used.
+- 5-hour window: 9% used.
+- Paid extra usage: $0 of $500, still enabled.
+
+**Stop rule (replaces "Staging and stop rules"):**
+1. Re-read every meter, shared and per-model, with a timestamp, right before starting.
+2. Each lane gets a capped first block: one scoped task, then a report.
+3. Decide whether to add work from the aggregate burn plus the reserve. A 45-minute aggregate reading cannot give per-lane cost.
+4. If no paid overage is wanted, it is enforced by a hard stop with headroom, or by Nathan turning extra usage off in account settings. A rule alone is not enough.
+
+**Wave 1, rescoped:**
+- **S1:** only 5-8 high-impact, already-live cases from persistence and cross-entry-point QA. "Implementing" items are queued separately and tied to a candidate SHA, because a fix missing on main is expected for work still underway.
+- **S2:** the first-use journey and the highest-risk actions first (Apply, Undo, Save, reload, Share). It expands only where results justify it.
+- **S3:** the top 2-3 owner decisions that actually unblock work, built from S2's browser evidence (no duplicate captures).
+- **S4:** paired fixed-gear and regenerated fixtures for a few consequential nitrogen cases. The 37 expert lists only screen for surprising outcomes: a list being accepted cannot calibrate predicted TAN or nitrate. Any default recommendation stays conditional on calibration and on the flag-on wording.
+- **S6 (challenger) runs even if Wave 2 is cut.**
+- **S7** takes only defects that are independently confirmed and already authorized.
+
+**Ownership:**
+- S1 owns entry-point mapping and targeted regressions.
+- S2 owns live journey evidence.
+- S3 summarizes decisions from existing evidence.
+- S4 owns nitrogen assumptions and arithmetic.
+- Each finding and each shared test file has exactly one owner.
+- Heavy browser and perf work is serialized.
+
+**Acceptance evidence per behavior claim:**
+- the original acceptance criterion;
+- the SHA or live build;
+- the exact route or fixture;
+- expected vs actual;
+- a durable failing test or a reproducible trace.
+
+Per lane on top of that:
+- **S3:** matched visuals, effects, and rollback.
+- **S4:** units, data provenance, sensitivities, and the boundary between numerically verified results and calibrated predictions.
+- **S5:** a predeclared fidelity check and effect threshold; same-shape A/A; paired p50/p95; and normal-loop draw gaps for any pacing claim (BB2's manual draw loop did not establish delivered pacing).
+
+**Model mix (a working hypothesis until burn is measured):**
+- Fable: ambiguous acceptance criteria, nitrogen assumptions, and the challenge of high-consequence claims.
+- Opus: route inventory, browser execution, packet assembly, and benchmark operation.
+- Sonnet: narrow fixes with failing tests.
+
+**At half budget:**
+- Defer S5, broad packet assembly, the 37-list sweep, and low-risk S1 coverage.
+- Keep the top S1/S2 runs and a short independent challenge.
+
+**Nathan's questions, re-ordered:**
+1. Paid spend and reserve.
+2. Shipping bounds and the trip exception.
+3. Rank what survives the half-budget case.
+4. Clear the top blocked decisions.
+
+Model selection follows the scoped work and measured burn. A beginner-persona walkthrough can diagnose friction and inform recruiting, but evidence of first-use comprehension still needs real beginners.
