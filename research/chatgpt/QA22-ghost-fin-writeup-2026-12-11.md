@@ -26,5 +26,11 @@ peacockgudgeonb, cherrybarbb, electricblueacarab, exclamationb, denisonb. Still 
 - A long thin line from the pectoral across the flank is in the 3D render before AND after, for gudgeon and cherrybarb. It is not in the body card; source not found. May be what Nathan sees as the remaining "outline".
 - Pelvic remnant at the belly root not handled. No live-site check. Remaining ~110 fish not reviewed.
 
+## Block 2: the long thin line on the flank (2026-12-11)
+- Picture (peacock gudgeon top, cherry barb bottom, left = default, right = changed): `research/screens/QA22/sheen-on-off.png` (glass sheen on / off: the line is unchanged, so it is NOT the tank's glass reflection) and `research/screens/QA22/mouthcut-on-off.png` (default / `?mf=0`, the mouth-cut shader block off: the line is gone on both fish).
+- Verdict: the line is drawn by the mouth/gill cut block (`MOUTH_FRAG_CUT` in `src/render/mouth.ts`), not the card, the fins or the glass. Neither fish has mouth anatomy registered in a normal tank (gudgeon has none; cherry barb is `gate: 'breathe'`), so which statement in that block draws it is NOT yet found. Tried and ruled out: gating the lip line (`mwx`) and the gill crescent discard on `uMoM`; both left the line unchanged (reverted).
+- Not fixed. Next step: bisect the block by statement (lining discard, `moE`, `moOr` tint) with a `?mf=` variant.
+- Leak fixed: `scripts/fish-autoshot.mjs` now removes its `%TEMP%/fishshot-<ms>` Chrome profile on exit. About 148 other `scripts/*.mjs` shot scripts use the same `user-data-dir=...Date.now()` pattern and still leak; `scripts/fish-shots.js` does not spawn Chrome.
+
 ## Queue
 Entry: see report (ready/qa22-...). Status: queued.
