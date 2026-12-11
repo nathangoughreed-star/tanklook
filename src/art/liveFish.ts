@@ -34,6 +34,16 @@ export async function ensureLive(ids?: Iterable<string>): Promise<string[]> {
  */
 export const livePending = (id: string): boolean => !!LIVE[id] && LIVE[id].look !== id && !swapped.has(id) && !attempted.has(id);
 
+/**
+ * QA21 block 2: what a picker card draws, read in ONE step from the species as it is now (readiness and look together). A card's own load can win the
+ * race against the parent's bulk load and swap the species before the parent re-renders, so the look the parent passed down can be stale: the species'
+ * current look decides. An explicit `art` override (a GloFish form row) keeps the look it was given and never waits.
+ */
+export function cardSnapshot(id: string, look: string, art?: string): { wait: boolean; look: string } {
+  if (art) return { wait: false, look };
+  return { wait: livePending(id), look: getSpecies(id)?.look ?? look };
+}
+
 /** `?photoart`: every build-B fish, approved or not, plus the orchid dottyback cutout. */
 async function dogfood() {
   await import('./photoart').catch(e => console.warn(e));
