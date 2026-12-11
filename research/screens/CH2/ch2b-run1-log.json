@@ -1,0 +1,25 @@
+{
+ "url": "https://tanklook.com/",
+ "when": "2026-12-11T17:19:40.884Z",
+ "log": {
+  "V1 desktop ERROR": "no button /^Add/ in card /Neon tetra/",
+  "V1 m412 ERROR": "no button /^Add/ in card /Neon tetra/",
+  "V2 tank search buttons": "New tank | Habitat No animals | $80 · $0/mo · 25 min/wk | 75 °F no data | Notes 0 | View ▾ | Hide plants, equipment, hardscape or ani | Two setups side by side: tank B starts a | Undo | Redo | Save | File menu | Tank | Hardscape | Plants | Animals | Equipment | Preferences | Constraints | Discover | Print | Settings | Back to the tank | Ideas for Tank | ↶ Revert this visit | Done | Back to the Tank section | Start from a bundle or kit | 0 of 5 setup steps done | Hide setup steps | Search tanks | Custom tanks 0 yours, kept across setups | New custom tank | Commercial tanks 36 fixed size and build | Common tanks 0 | All tanks 36 | Under 20 gal | 20-40 | 40-75 | 75+",
+  "V2 tank dialog after pick": "Tank / Custom 24 x 12 x 12 in / Dimensions / 24 × 12 × 12 in / Volume / 15 gal inside the glass / Water / Freshwater / Sits on / The floor / Lid and top / Open ## ◂ / Choose a tank / Start from a bundle or kit / arrow keys flip, the tank redraws / 0 of 5 setup steps done / Custom tanks / 0 / yours, kept across setups / No custom tank matches. / New custom tank / Commercial tanks / 36 / fixed size and build / Common tanks 0 / All tanks 36 / Searching every size, maker and kit. / Under 20 gal / 20-40 / 40-75 / 75+ / Fits my space / On sale / Filters / Sort / Size, then maker / Price, low to high / Price, high to low / Gallons, small to large / Gallons, large to small / Length, short to long / ",
+  "V2 tank": "TankLook / · / New tank / Habitat / No animals / $88 / · $0/mo · 25 min/wk / 75 °F / no data / Notes / 0 / View ▾ / Save",
+  "V2 equipment before": "27 Use buttons; in use: ",
+  "V2 confirm text (answered Cancel)": "",
+  "V2 after cancel": "26 Use buttons; in use: Tetra Whisper IQ 20 Power Filter (130 GPH) / hang-on-back · 130 gph · 0-20 gal / $23 / In use / fits 9.4 gal / I own it ## Tetra Whisper IQ 20 Power Filter (130 GPH) / hang-on-back · 130 gph · 0-20 gal / $23 / In use / fits 9.4 gal / I own it ## hang-on-back · 130 gph · 0-20 gal / $23 / In use / fits 9.4 gal / I own it ## hang-on-back · 130 gph · 0-20 gal / $23 / In use / fits 9.4 gal",
+  "V2 confirms total": 0,
+  "V2 after yes": "26 Use buttons; in use: Vibrant Life Medium Power Filter (5-10 gal) / hang-on-back · 75 gph · 5-10 gal / ~$15 / In use / fits 9.4 gal / I own it ## Vibrant Life Medium Power Filter (5-10 gal) / hang-on-back · 75 gph · 5-10 gal / ~$15 / In use / fits 9.4 gal / I own it ## hang-on-back · 75 gph · 5-10 gal / ~$15 / In use / fits 9.4 gal / I own it ## hang-on-back · 75 gph · 5-10 gal / ~$15 / In use / fits 9.4 gal",
+  "V2 header after yes": "$118 · $3/mo · 30 min/wk",
+  "V3 t+800ms": "{\"imgs\":[],\"waits\":0,\"waitSeen\":7,\"bad\":0}",
+  "V3 t+2500ms": "{\"imgs\":[],\"waits\":0,\"waitSeen\":7,\"bad\":0}",
+  "V3 t+6000ms": "{\"imgs\":[],\"waits\":0,\"waitSeen\":7,\"bad\":0}",
+  "V3 t+12000ms": "{\"imgs\":[],\"waits\":0,\"waitSeen\":7,\"bad\":0}",
+  "V3 t+25000ms": "{\"imgs\":[],\"waits\":0,\"waitSeen\":7,\"bad\":0}",
+  "V3 old-model stills ever set": "[]",
+  "V3 events": "[[11987,\"add\",\"other(amano)\"],[11987,\"add\",\"other(cherryshrimp)\"],[11987,\"add\",\"other(trumpet)\"],[11987,\"add\",\"other(ramshorn)\"]]",
+  "V3 placeholders ever seen": 7
+ }
+}

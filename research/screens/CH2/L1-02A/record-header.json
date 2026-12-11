@@ -1,0 +1,20 @@
+{
+ "batch": "DQA-02",
+ "test": "02A",
+ "executor": "Claude (lane QA3)",
+ "sha": "babe96edefbe28aeed028dcfdf9409be42205248",
+ "served": {
+  "domTitle": "Build 5425, 2026-12-11 (b6825147)",
+  "version": {
+   "n": "5425",
+   "sha": "b6825147",
+   "date": "2026-12-11"
+  },
+  "url": "https://tanklook.com/"
+ },
+ "deployment": "deployed",
+ "browser": "Edg/159.0.4402.55",
+ "viewport": "1400x1000",
+ "flags": "none",
+ "time": "2026-12-11T15:48:46.393Z"
+}

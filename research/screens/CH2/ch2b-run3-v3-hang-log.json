@@ -1,0 +1,12 @@
+{
+ "url": "https://tanklook.com/",
+ "when": "2026-12-11T17:43:50.463Z",
+ "log": {
+  "V3 fits toggle": "true",
+  "V3 shot t+2000ms": "TIMED OUT (page unresponsive?)",
+  "V3 shot t+10000ms": "TIMED OUT (page unresponsive?)",
+  "V3 shot t+30000ms": "TIMED OUT (page unresponsive?)",
+  "V3 shot t+60000ms": "TIMED OUT (page unresponsive?)",
+  "V3 final read": "TIMED OUT"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "url": "https://tanklook.com/",
+ "when": "2026-12-11T17:58:51.520Z",
+ "log": {
+  "V3 argv": "v3 --url https://tanklook.com/ --throttle 0 --equip 1 --pings 30 --pingms 2000 --tag -eq-long-ctrl",
+  "V3 equip": "tank 20 long + filter + heater chosen, so \"Fits this tank\" lists species",
+  "V3 config": "throttle=false toggleFits=false",
+  "V3 responsiveness pings (ms; X = no answer in 4 s)": "13 0 2 1 1 1 2 1 2 1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 2",
+  "V3 shot t+2000ms": "ok",
+  "V3 shot t+10000ms": "ok",
+  "V3 shot t+30000ms": "ok",
+  "V3 shot t+60000ms": "ok",
+  "V3 old-model stills ever set": "[]",
+  "V3 art events": "[[28767,\"add\",\"other(amano)\"],[28767,\"add\",\"other(cherryshrimp)\"],[28767,\"add\",\"other(nerite)\"],[28767,\"add\",\"other(bumblebeegoby)\"],[28767,\"add\",\"other(trumpet)\"],[28767,\"add\",\"other(mystery)\"],[28767,\"add\",\"other(ramshorn)\"],[28767,\"add\",\"other(adf)\"],[28767,\"add\",\"other(axolotl)\"],[29158,\"attr\",\"other(trumpet)\"],[29158,\"attr\",\"other(ramshorn)\"]]",
+  "V3 placeholders ever seen": 53,
+  "V3 timeline [ms, tiles, placeholders, imgs, first imgs]": "[]",
+  "V3 longest page stall (ms between 500 ms ticks)": 0
+ }
+}
