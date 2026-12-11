@@ -1,0 +1,612 @@
+[
+ {
+  "id": "auratusb",
+  "score": 39.92,
+  "note": ""
+ },
+ {
+  "id": "mandarinb",
+  "score": 34.12,
+  "note": ""
+ },
+ {
+  "id": "angelb",
+  "score": 31.67,
+  "note": ""
+ },
+ {
+  "id": "gouramib",
+  "score": 29.93,
+  "note": ""
+ },
+ {
+  "id": "dwarfpencilb",
+  "score": 29.22,
+  "note": ""
+ },
+ {
+  "id": "falsejuliib",
+  "score": 26.65,
+  "note": ""
+ },
+ {
+  "id": "coralbeautyb",
+  "score": 26.49,
+  "note": ""
+ },
+ {
+  "id": "saltpepperb",
+  "score": 26.2,
+  "note": ""
+ },
+ {
+  "id": "bluetangc",
+  "score": 25.82,
+  "note": ""
+ },
+ {
+  "id": "lawnmowerblennyb",
+  "score": 25.73,
+  "note": ""
+ },
+ {
+  "id": "synob",
+  "score": 25.44,
+  "note": ""
+ },
+ {
+  "id": "glasscatfishb",
+  "score": 24.94,
+  "note": ""
+ },
+ {
+  "id": "ocellarisb",
+  "score": 24.67,
+  "note": ""
+ },
+ {
+  "id": "croakinggouramib",
+  "score": 24.44,
+  "note": ""
+ },
+ {
+  "id": "whitecloudb",
+  "score": 22.99,
+  "note": ""
+ },
+ {
+  "id": "daniob",
+  "score": 22.64,
+  "note": ""
+ },
+ {
+  "id": "dwarfgouramib",
+  "score": 22.19,
+  "note": ""
+ },
+ {
+  "id": "boxfishb",
+  "score": 22.13,
+  "note": ""
+ },
+ {
+  "id": "greenspotpufferb",
+  "score": 21.26,
+  "note": ""
+ },
+ {
+  "id": "gbrb",
+  "score": 20.85,
+  "note": ""
+ },
+ {
+  "id": "yoyoloachb",
+  "score": 20.56,
+  "note": ""
+ },
+ {
+  "id": "sparklinggouramib",
+  "score": 19.85,
+  "note": ""
+ },
+ {
+  "id": "swordtailb",
+  "score": 19.5,
+  "note": ""
+ },
+ {
+  "id": "sixlineb",
+  "score": 19.36,
+  "note": ""
+ },
+ {
+  "id": "convictb",
+  "score": 19.27,
+  "note": ""
+ },
+ {
+  "id": "peapufferb",
+  "score": 18.96,
+  "note": ""
+ },
+ {
+  "id": "plecob",
+  "score": 18.92,
+  "note": ""
+ },
+ {
+  "id": "saeb",
+  "score": 18.69,
+  "note": ""
+ },
+ {
+  "id": "pajamacardinalb",
+  "score": 18.01,
+  "note": ""
+ },
+ {
+  "id": "jackdempseyb",
+  "score": 17.98,
+  "note": ""
+ },
+ {
+  "id": "peacockgudgeonb",
+  "score": 17.39,
+  "note": ""
+ },
+ {
+  "id": "dwarfchainloachb",
+  "score": 17.26,
+  "note": ""
+ },
+ {
+  "id": "livingstoniib",
+  "score": 17.24,
+  "note": ""
+ },
+ {
+  "id": "paradisefishb",
+  "score": 17.1,
+  "note": ""
+ },
+ {
+  "id": "endlerb",
+  "score": 16.96,
+  "note": ""
+ },
+ {
+  "id": "frontosab",
+  "score": 16.38,
+  "note": ""
+ },
+ {
+  "id": "bristlenoseb",
+  "score": 16.19,
+  "note": ""
+ },
+ {
+  "id": "agassiziib",
+  "score": 15.89,
+  "note": ""
+ },
+ {
+  "id": "discusc",
+  "score": 15.7,
+  "note": ""
+ },
+ {
+  "id": "kuhlib",
+  "score": 15.41,
+  "note": ""
+ },
+ {
+  "id": "guppyb",
+  "score": 14.84,
+  "note": ""
+ },
+ {
+  "id": "oscarb",
+  "score": 14.84,
+  "note": ""
+ },
+ {
+  "id": "greenneonb",
+  "score": 14.65,
+  "note": ""
+ },
+ {
+  "id": "cockatoob",
+  "score": 14.61,
+  "note": ""
+ },
+ {
+  "id": "demasonib",
+  "score": 14.49,
+  "note": ""
+ },
+ {
+  "id": "sterbaib",
+  "score": 14.42,
+  "note": ""
+ },
+ {
+  "id": "neonb",
+  "score": 14.37,
+  "note": ""
+ },
+ {
+  "id": "balasharkb",
+  "score": 14.16,
+  "note": ""
+ },
+ {
+  "id": "cherrybarbb",
+  "score": 14.13,
+  "note": ""
+ },
+ {
+  "id": "clownkillib",
+  "score": 12.88,
+  "note": ""
+ },
+ {
+  "id": "congotetrab",
+  "score": 12.88,
+  "note": ""
+ },
+ {
+  "id": "cpdb",
+  "score": 12.74,
+  "note": ""
+ },
+ {
+  "id": "kribensisb",
+  "score": 12.72,
+  "note": ""
+ },
+ {
+  "id": "electricblueacarab",
+  "score": 12.68,
+  "note": ""
+ },
+ {
+  "id": "blackskirtb",
+  "score": 12.44,
+  "note": ""
+ },
+ {
+  "id": "afrab",
+  "score": 12.4,
+  "note": ""
+ },
+ {
+  "id": "clownplecob",
+  "score": 12.28,
+  "note": ""
+ },
+ {
+  "id": "neonrainbowb",
+  "score": 12.17,
+  "note": ""
+ },
+ {
+  "id": "glowlightb",
+  "score": 11.81,
+  "note": ""
+ },
+ {
+  "id": "flameangelb",
+  "score": 11.78,
+  "note": ""
+ },
+ {
+  "id": "bamboosharkb",
+  "score": 11.33,
+  "note": ""
+ },
+ {
+  "id": "tigerbarbb",
+  "score": 11.3,
+  "note": ""
+ },
+ {
+  "id": "bichirb",
+  "score": 10.94,
+  "note": ""
+ },
+ {
+  "id": "threespotb",
+  "score": 10.64,
+  "note": ""
+ },
+ {
+  "id": "firemouthb",
+  "score": 9.78,
+  "note": ""
+ },
+ {
+  "id": "pygmycoryb",
+  "score": 9.78,
+  "note": ""
+ },
+ {
+  "id": "serpaeb",
+  "score": 9.57,
+  "note": ""
+ },
+ {
+  "id": "boesemanib",
+  "score": 9.5,
+  "note": ""
+ },
+ {
+  "id": "koletangb",
+  "score": 9.48,
+  "note": ""
+ },
+ {
+  "id": "scarletbadisb",
+  "score": 9.36,
+  "note": ""
+ },
+ {
+  "id": "clownloachb",
+  "score": 9.28,
+  "note": ""
+ },
+ {
+  "id": "merahb",
+  "score": 9.11,
+  "note": ""
+ },
+ {
+  "id": "rummynoseb",
+  "score": 8.94,
+  "note": ""
+ },
+ {
+  "id": "chromisb",
+  "score": 8.9,
+  "note": ""
+ },
+ {
+  "id": "denisonb",
+  "score": 8.66,
+  "note": ""
+ },
+ {
+  "id": "exclamationb",
+  "score": 8.53,
+  "note": ""
+ },
+ {
+  "id": "blackneonb",
+  "score": 8.13,
+  "note": ""
+ },
+ {
+  "id": "goldfishb",
+  "score": 8.13,
+  "note": ""
+ },
+ {
+  "id": "bronzecoryb",
+  "score": 7.99,
+  "note": ""
+ },
+ {
+  "id": "clownknifeb",
+  "score": 7.75,
+  "note": ""
+ },
+ {
+  "id": "labeob",
+  "score": 7.59,
+  "note": ""
+ },
+ {
+  "id": "harlequinb",
+  "score": 7.58,
+  "note": ""
+ },
+ {
+  "id": "otob",
+  "score": 7.52,
+  "note": ""
+ },
+ {
+  "id": "chilib",
+  "score": 7.5,
+  "note": ""
+ },
+ {
+  "id": "pandacoryb",
+  "score": 7.46,
+  "note": ""
+ },
+ {
+  "id": "bettab",
+  "score": 7.43,
+  "note": ""
+ },
+ {
+  "id": "bleedingheartb",
+  "score": 7.42,
+  "note": ""
+ },
+ {
+  "id": "bolivianramb",
+  "score": 7.42,
+  "note": ""
+ },
+ {
+  "id": "honeygouramib",
+  "score": 7.19,
+  "note": ""
+ },
+ {
+  "id": "cometb",
+  "score": 7.18,
+  "note": ""
+ },
+ {
+  "id": "platyb",
+  "score": 7.08,
+  "note": ""
+ },
+ {
+  "id": "dwarfrasborab",
+  "score": 6.84,
+  "note": ""
+ },
+ {
+  "id": "bluedamselb",
+  "score": 6.83,
+  "note": ""
+ },
+ {
+  "id": "yellowtailblueb",
+  "score": 6.82,
+  "note": ""
+ },
+ {
+  "id": "arowanab",
+  "score": 6.43,
+  "note": ""
+ },
+ {
+  "id": "emberb",
+  "score": 6.36,
+  "note": ""
+ },
+ {
+  "id": "kadangob",
+  "score": 6.03,
+  "note": ""
+ },
+ {
+  "id": "cardinalc",
+  "score": 5.71,
+  "note": ""
+ },
+ {
+  "id": "yellowlabb",
+  "score": 5.69,
+  "note": ""
+ },
+ {
+  "id": "firefishb",
+  "score": 5.49,
+  "note": ""
+ },
+ {
+  "id": "orchiddottybackb",
+  "score": 4.75,
+  "note": ""
+ },
+ {
+  "id": "flamehawkb",
+  "score": 4.72,
+  "note": ""
+ },
+ {
+  "id": "tailspotb",
+  "score": 4.45,
+  "note": ""
+ },
+ {
+  "id": "royalgrammab",
+  "score": 4.37,
+  "note": ""
+ },
+ {
+  "id": "nasotangb",
+  "score": 3.7,
+  "note": ""
+ },
+ {
+  "id": "mollyb",
+  "score": 2.63,
+  "note": ""
+ },
+ {
+  "id": "yellowtangb",
+  "score": 2.41,
+  "note": ""
+ },
+ {
+  "id": "banggaib",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "bicolorblennyb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "dominob",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "elephantnoseb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "foxfaceb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "hatchetb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "hillstreamb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "peacockb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "pepperedcoryb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "powderbluetangb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "rainbowsharkb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "redtailsharkb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "silverdollarb",
+  "score": 0.0,
+  "note": "skipped"
+ },
+ {
+  "id": "snowflakemorayb",
+  "score": null,
+  "note": "no pectoral polygon / card sheet"
+ },
+ {
+  "id": "watchmanb",
+  "score": 0.0,
+  "note": "skipped"
+ }
+]

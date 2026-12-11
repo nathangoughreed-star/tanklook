@@ -341,5 +341,6 @@
   "preset": "solid"
  },
  "sat": 0.56,
- "sat_auto": true
+ "sat_auto": true,
+ "ghost_clean": 1
 }

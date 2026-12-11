@@ -366,5 +366,6 @@
   }
  },
  "fin_opacity_source": "pigmented, caudal translucent, pectoral clear (photo check): weak evidence: one true electric blue photo (dark, unusable) plus the neon-blue A. pulcher line: blue dorsal / anal barely see-through, caudal background faintly through, pectorals clear. Commons: The Electric Blue Acara (Andinoacara pulcher, electric blue morph).jpg, Andinoacara pulcher spec. neonblue.jpg, Andinoacara pulcher spec. neonblue & offspring 2.jpg",
- "clamp_top": false
+ "clamp_top": false,
+ "ghost_clean": 1
 }
