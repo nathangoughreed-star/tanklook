@@ -345,27 +345,23 @@ function kitBreak(S: TankSetup, cat: CatId, item: string): string | undefined {
   return held && (customOf(item) ? GENERIC : item) !== gearItemOf(S, held) ? breakNote(S, held) : undefined;
 }
 /** "I have this" / "I don't have this". Owning never changes what is in use, except the first thing owned in a category when nothing was. On a kit tank the kit's item stays the one in use
- *  (QA25): the model and the design must agree, and only pickOwned / pickLock below (which ask first) can leave the kit. */
+ *  (QA25): the model and the design must agree, and only pickLock below (which asks first) or pickItem can leave the kit. */
 export function setOwned(S: TankSetup, cat: CatId, item: string, on: boolean): void {
   const g0 = gearOfTank(S); let g = on ? (isOwned(g0, cat, item) ? g0 : ownItem(g0, cat, item)) : unownItem(g0, cat, item);
   if (on && kitBreak(S, cat, item)) g = setInUse(g, cat, gearItemOf(S, cat as 'light') ?? GENERIC);
   syncOwnedFlag(S, cat, g);   // before the model is written: an emptied model is re-derived from the scene's flags
   editGear(S, () => g);
 }
-/** QA25: "I have this" (turning on) and "Must use" (turning on) for an item that is not the kit's own, on a gear part the kit supplies: the same question as pickItem; yes releases the kit,
- *  puts the item in use and owns / locks it in ONE undo step, no changes nothing. Anything else (turning off, the kit's own item, a part the kit does not supply) is the silent edit as before.
- *  Returns whether anything was done. */
-function askThenDo(store: Pick<Store, 'tank' | 'edit'>, cat: CatId, item: string, on: boolean, ask: (msg: string) => boolean, edit: (s: TankSetup, on: boolean) => void): boolean {
+/** QA25 block 2: "I have this" only records ownership: on a kit tank it never asks and never installs (setOwned keeps the kit's item in use). Kept as the one entry point the screen calls. */
+export const pickOwned = (store: Pick<Store, 'tank' | 'edit'>, cat: CatId, item: string, on: boolean, _ask?: (msg: string) => boolean): boolean => { store.edit(s => setOwned(s, cat, item, on)); return true; };
+/** QA25: "Must use" (turning on) for an item that is not the kit's own, on a gear part the kit supplies: the same question as pickItem; yes releases the kit, puts the item in use and locks it in
+ *  ONE undo step, no changes nothing. Turning off, the kit's own item, or a part the kit does not supply is the silent edit. Returns whether anything was done. */
+export function pickLock(store: Pick<Store, 'tank' | 'edit'>, cat: CatId, item: string, on: boolean, ask: (msg: string) => boolean): boolean {
   const msg = on ? kitBreak(store.tank, cat, item) : undefined;
-  if (!msg) { store.edit(s => edit(s, on)); return true; }
-  if (!ask(msg)) return false;
-  store.edit(s => { releaseProduct(s); useItem(s, cat, item); edit(s, true); });
+  if (msg && !ask(msg)) return false;
+  store.edit(s => { if (msg) { releaseProduct(s); useItem(s, cat, item); } setLock(s, cat, item, on); });
   return true;
 }
-export const pickOwned = (store: Pick<Store, 'tank' | 'edit'>, cat: CatId, item: string, on: boolean, ask: (msg: string) => boolean): boolean =>
-  askThenDo(store, cat, item, on, ask, (s, o) => setOwned(s, cat, item, o));
-export const pickLock = (store: Pick<Store, 'tank' | 'edit'>, cat: CatId, item: string, on: boolean, ask: (msg: string) => boolean): boolean =>
-  askThenDo(store, cat, item, on, ask, (s, o) => setLock(s, cat, item, o));
 /** QA13 (R346): the cost engine reads the scene's own flag on the light / first heater / first filter unit (the older "I own one" sheet sets it), while the Equipment screen writes the
  *  gear model. Keep them one fact: the unit on the design is owned (so $0, a "you have" line) exactly when the item in use for the category is in the owned list. */
 function syncOwnedFlag(S: TankSetup, cat: CatId, g: GearModel): void {
