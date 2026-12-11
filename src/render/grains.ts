@@ -11,6 +11,7 @@ import { waterY } from '../scene/physics';
 import { footprint } from '../scene/shape';
 import type { BlendGrain, Tank, TankSetup } from '../scene/types';
 import { FX } from './fx';
+import { gapMatchOn, grainCap, GRAIN_CAP } from '../scene/gapmatchFlag';
 import { insideIn, scatter, type GroundAt, type ScatterKind } from './scatter';
 
 /** How a ground's grains look in 3D: chips (bark) or stones, diameter range (mm), roundness 0-1, colours, flecked,
@@ -219,6 +220,16 @@ const glassMats = new Map<THREE.Material, THREE.MeshBasicMaterial>();
 export const sb2 = (): { n?: number; o?: number; f?: number; b?: number; r?: number; k?: number; m?: number; all?: number } => (globalThis as { __SB2?: object }).__SB2 ?? {};
 /** SB3: the grey the painted ground is dimmed to under 3D grains (the gaps between them): lighter than SB2's 0x4d so the gaps read as shaded stone, not black. */
 export const gapShade = () => (sb2().n ? 0x4d4d4d : 0x707070);
+/** QA23 (?gapmatch): how dark the gaps are against the stones' mean colour (the stones are drawn at 0.8 of their palette, lit from above; a gap sits in the shade of its neighbours). */
+export const GAP_K = 0.42;
+/** QA23 (?gapmatch): the colour of the ground under the 3D grains, the mean of the grains' palette (the same calm palette the stones are drawn from, at the same 0.8) times GAP_K; null = flag off or no 3D grains. */
+export function gapMatchColour(sub: TankSetup['substrate']): THREE.Color | null {
+  if (!gapMatchOn()) return null;
+  const gs = grainLooks(sub); if (!gs.length) return null;
+  const m = new THREE.Color(0, 0, 0); let n = 0;
+  for (const g of gs) for (const c of calmPal(g.colors, g.shape === 'chip' ? 1 : 0.8).body) { m.add(c); n++; }
+  return n ? m.multiplyScalar(GAP_K / n) : null;
+}
 const glassGeos = new Map<THREE.BufferGeometry, THREE.BufferGeometry>(), glassGeosOld = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();
 function glassGeo(g: THREE.BufferGeometry) {
   const old = !!sb2().o, cache = old ? glassGeosOld : glassGeos;
@@ -285,7 +296,7 @@ function packedGrains(S: TankSetup, T: Tank, ground: GroundAt, looks: GrainLook[
   const wy = S.water.on ? waterY(T, S.water.level) : -Infinity;
   const big = Math.max(...looks.map(g => g.size[1])), mean = looks.reduce((a, g) => a + (g.size[0] + g.size[1]) / 2, 0) / looks.length;
   // per placed grain: plan position, centre height, contact radius
-  const MAX = 30000, X = new Float32Array(MAX), Dp = new Float32Array(MAX), Y = new Float32Array(MAX), R = new Float32Array(MAX);
+  const MAX = grainCap(), X = new Float32Array(MAX), Dp = new Float32Array(MAX), Y = new Float32Array(MAX), R = new Float32Array(MAX);
   const C = Math.max(4, big), NX = Math.ceil(L / C) + 2, NZ = Math.ceil(D / C) + 2, grid: number[][] = Array.from({ length: NX * NZ }, () => []);
   const cellOf = (x: number, d: number) => (Math.floor(x / C) + 1) * NZ + Math.floor(d / C) + 1;
   const rest = (x: number, d: number, rc: number, hh: number, base: number) => {
@@ -338,7 +349,7 @@ function packedGrains(S: TankSetup, T: Tank, ground: GroundAt, looks: GrainLook[
 }
 function topGrains(S: TankSetup, T: Tank, ground: GroundAt, g: GrainLook, layer: number, area = footprint(T).area): THREE.InstancedMesh[] {
   const mean = (g.size[0] + g.size[1]) / 2, foot = Math.PI * (mean / 2) ** 2 * (g.shape === 'chip' ? 0.55 : 0.8);
-  const wy = g.wet && S.water.on ? waterY(T, S.water.level) : -Infinity, chip = g.shape === 'chip', count = Math.min(30000, Math.round(1.6 * area / foot)); // 1.6 covers (was 1.25): fewer painted gaps showing
+  const wy = g.wet && S.water.on ? waterY(T, S.water.level) : -Infinity, chip = g.shape === 'chip', count = Math.min(grainCap(), Math.round(1.6 * area / foot)); // 1.6 covers (was 1.25): fewer painted gaps showing
   // a blend's layer: points over the floor kept by its share there (a few spare for the ones scatter turns down)
   let at: [number, number][] | undefined;
   if (g.at) {
@@ -467,7 +478,7 @@ function paneGrains(S: TankSetup, T: Tank, groundY: (x: number, d: number) => nu
 interface GrainSnap { geo: THREE.BufferGeometry; mat: THREE.Material | THREE.Material[]; m: Float32Array; c: Float32Array | null; nolight: boolean; order: number }
 const grainCache = new Map<string, GrainSnap[]>();
 function cachedGrains(tag: string, S: TankSetup, T: Tank, make: () => THREE.InstancedMesh[]): THREE.InstancedMesh[] {
-  const key = tag + JSON.stringify(sb2()) + (FX.mix ? 'm' : '') + (FX.ground ? 'g' : '') + JSON.stringify([{ ...S.substrate, litter: null }, S.terrain, S.layout.id, S.layout.seed, S.backdrop, S.render?.bgSides, T, S.water.on, S.water.level]);
+  const key = tag + JSON.stringify(sb2()) + (grainCap() !== GRAIN_CAP ? 'cap' + grainCap() : '') + (FX.mix ? 'm' : '') + (FX.ground ? 'g' : '') + JSON.stringify([{ ...S.substrate, litter: null }, S.terrain, S.layout.id, S.layout.seed, S.backdrop, S.render?.bgSides, T, S.water.on, S.water.level]);
   let snap = grainCache.get(key);
   if (snap) { grainCache.delete(key); grainCache.set(key, snap); } // most recent last
   else {

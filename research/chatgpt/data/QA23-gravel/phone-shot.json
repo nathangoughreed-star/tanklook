@@ -1,0 +1,24 @@
+{
+ "image": [
+  1080,
+  2340
+ ],
+ "lowerStones": {
+  "w": 1080,
+  "h": 515,
+  "threshold": 117,
+  "stoneShare": 0.694,
+  "gapShare": 0.306,
+  "stoneRGB": [
+   168,
+   169,
+   164
+  ],
+  "gapRGB": [
+   66,
+   67,
+   65
+  ],
+  "gapOverStone": 0.395
+ }
+}
