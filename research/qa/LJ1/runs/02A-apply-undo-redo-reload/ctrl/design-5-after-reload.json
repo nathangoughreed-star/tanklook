@@ -1,0 +1,766 @@
+{
+ "version": 10,
+ "name": "New tank",
+ "units": "in",
+ "tanks": [
+  {
+   "tank": {
+    "L": 752,
+    "H": 299.79999999999995,
+    "D": 294.79999999999995
+   },
+   "camera": {
+    "dist": 3000,
+    "az": 15,
+    "el": 8,
+    "zoom": 1
+   },
+   "render": {
+    "edge": "a2c",
+    "grid": false,
+    "rim": true,
+    "edges": true,
+    "beams": false,
+    "pop": 0.15,
+    "bg": "none",
+    "glass": 5,
+    "bgSides": [
+     "back"
+    ],
+    "bgArc": 145,
+    "bgImages": [],
+    "glassType": "standard"
+   },
+   "light": {
+    "type": "led",
+    "count": 1,
+    "rows": 1,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 52,
+    "bright": 1,
+    "kelvin": 6500,
+    "room": 0.05,
+    "roomAuto": true,
+    "height": 50,
+    "watts": 8,
+    "tech": "led-white"
+   },
+   "substrate": {
+    "show": true,
+    "type": "custom",
+    "litter": {
+     "leaf": "catappa",
+     "density": 70,
+     "seed": 138045
+    },
+    "custom": {
+     "grains": [
+      {
+       "grain": "sand",
+       "color": "#937764",
+       "share": 84
+      },
+      {
+       "grain": "gravel",
+       "color": "#3b281c",
+       "share": 16
+      }
+     ],
+     "mix": 0.44
+    },
+    "fl": 28,
+    "fr": 40,
+    "bl": 49,
+    "br": 59
+   },
+   "layout": {
+    "id": "blackwater",
+    "seed": 1,
+    "dens": {
+     "hard": 2,
+     "plant": 2,
+     "animal": 0
+    },
+    "ground": true
+   },
+   "water": {
+    "on": true,
+    "level": 1,
+    "opacity": 0,
+    "color": "#7fb8a8"
+   },
+   "terrain": {
+    "on": true,
+    "cols": 7,
+    "rows": 4,
+    "h": [
+     28.4,
+     37.5,
+     39.8,
+     34.2,
+     29.4,
+     31.1,
+     39.6,
+     36.1,
+     41,
+     50.6,
+     50.8,
+     56.7,
+     50.9,
+     43,
+     48.1,
+     52.9,
+     64.3,
+     60.6,
+     67,
+     63.2,
+     50.5,
+     49.1,
+     56.4,
+     61.6,
+     57.7,
+     54.1,
+     55.6,
+     59.2
+    ],
+    "pools": []
+   },
+   "lid": "open",
+   "stand": {
+    "need": "ask",
+    "show": false,
+    "height": 762,
+    "finish": "oak",
+    "style": "cabinet",
+    "table": {
+     "shape": "rect",
+     "L": 914.4,
+     "D": 457.2,
+     "x": 0,
+     "z": 0
+    }
+   },
+   "backdrop": {
+    "kind": "none",
+    "depth": 50,
+    "seed": 1
+   },
+   "grow": {
+    "feed": "low",
+    "time": 0,
+    "mode": "rel"
+   },
+   "condition": {
+    "level": 0
+   },
+   "person": {
+    "show": true,
+    "height": 1750,
+    "side": "right"
+   },
+   "wall": {
+    "show": true,
+    "side": "back",
+    "color": "#d8d2c6"
+   },
+   "fish": [
+    {
+     "id": 1,
+     "species": "cardinal",
+     "uid": "f0jxm487g2cm",
+     "x": 381.6029951067619,
+     "y": 188.8583883673474,
+     "depth": 231.3127162652376,
+     "yaw": 29,
+     "pitch": -8,
+     "roll": 1,
+     "bend": -0.03,
+     "fin": 0.82,
+     "tl": 43
+    },
+    {
+     "id": 2,
+     "species": "cardinal",
+     "uid": "f0jxm42wytcn",
+     "x": 409.11962945320363,
+     "y": 205.54247902002388,
+     "depth": 252.14396526609303,
+     "yaw": 18,
+     "pitch": 4,
+     "roll": -4,
+     "bend": 0.13,
+     "fin": 0.94,
+     "tl": 46
+    },
+    {
+     "id": 3,
+     "species": "cardinal",
+     "uid": "f0jxm457u5co",
+     "x": 510.38058494863975,
+     "y": 150.4396830230779,
+     "depth": 258.73436961328593,
+     "yaw": 18,
+     "pitch": -2,
+     "roll": 5,
+     "bend": -0.3,
+     "fin": 0.81
+    },
+    {
+     "id": 4,
+     "species": "cardinal",
+     "uid": "f0jxm4j6a4cp",
+     "x": 402.10283703653266,
+     "y": 163.08347001131975,
+     "depth": 268.359861297149,
+     "yaw": 26,
+     "pitch": -1,
+     "roll": -2,
+     "bend": -0.34,
+     "fin": 0.86
+    },
+    {
+     "id": 5,
+     "species": "cardinal",
+     "uid": "f0jxm43yikcq",
+     "x": 468.06661136021256,
+     "y": 155.45715197134072,
+     "depth": 271.0094987541826,
+     "yaw": 39,
+     "pitch": 3,
+     "roll": 0,
+     "bend": 0.14,
+     "fin": 1,
+     "tl": 42
+    },
+    {
+     "id": 6,
+     "species": "cardinal",
+     "uid": "f0jxm4xbwwcr",
+     "x": 561.6633916760682,
+     "y": 156.5016482610191,
+     "depth": 249.36840656815838,
+     "yaw": 22,
+     "pitch": -2,
+     "roll": 5,
+     "bend": 0.35,
+     "fin": 0.46,
+     "tl": 46
+    },
+    {
+     "id": 7,
+     "species": "cardinal",
+     "uid": "f0jxm4zyw1cs",
+     "x": 583.9479653196365,
+     "y": 201.10093404004422,
+     "depth": 193.24971001086047,
+     "yaw": 23,
+     "pitch": 6,
+     "roll": -1,
+     "bend": 0.18,
+     "fin": 0.77,
+     "tl": 43
+    },
+    {
+     "id": 8,
+     "species": "cardinal",
+     "uid": "f0jxm4kihict",
+     "x": 566.1528464184976,
+     "y": 201.65306502618824,
+     "depth": 231.5487158191185,
+     "yaw": 28,
+     "pitch": 4,
+     "roll": -1,
+     "bend": 0.03,
+     "fin": 0.49,
+     "tl": 46
+    },
+    {
+     "id": 9,
+     "species": "pandacory",
+     "uid": "f0jxm4girecu",
+     "x": 383.1319496905503,
+     "y": 28.71857825355281,
+     "depth": 41.360438831907864,
+     "yaw": -176,
+     "pitch": 0,
+     "roll": 0,
+     "bend": -0.35,
+     "fin": 0.88
+    },
+    {
+     "id": 10,
+     "species": "pandacory",
+     "uid": "f0jxm4f9xgcv",
+     "x": 452.16103333118485,
+     "y": 45.341264195313904,
+     "depth": 165.36139842889474,
+     "yaw": -113,
+     "pitch": 0,
+     "roll": 0,
+     "bend": 0.31,
+     "fin": 0.64,
+     "tl": 44
+    },
+    {
+     "id": 11,
+     "species": "pandacory",
+     "uid": "f0jxm4phvocw",
+     "x": 304.0484998168384,
+     "y": 45.24453677036085,
+     "depth": 226.5610720008425,
+     "yaw": 37,
+     "pitch": 0,
+     "roll": 0,
+     "bend": 0.04,
+     "fin": 0.81,
+     "tl": 45
+    },
+    {
+     "id": 12,
+     "species": "pandacory",
+     "uid": "f0jxm4tumpcx",
+     "x": 237.24135475295358,
+     "y": 44.09262671279485,
+     "depth": 176.2482510826457,
+     "yaw": -79,
+     "pitch": 0,
+     "roll": 0,
+     "bend": 0.15,
+     "fin": 0.94,
+     "tl": 44
+    },
+    {
+     "id": 13,
+     "species": "pandacory",
+     "uid": "f0jxm4ockccy",
+     "x": 94.44646876772617,
+     "y": 34.00302360016496,
+     "depth": 164.85378762939942,
+     "yaw": -38,
+     "pitch": 0,
+     "roll": 0,
+     "bend": -0.09,
+     "fin": 0.93,
+     "tl": 43
+    },
+    {
+     "id": 14,
+     "species": "pandacory",
+     "uid": "f0jxm4g9ezcz",
+     "x": 138.66632122952473,
+     "y": 29.31010750351909,
+     "depth": 87.88143154952674,
+     "yaw": -30,
+     "pitch": 0,
+     "roll": 0,
+     "bend": -0.2,
+     "fin": 0.5,
+     "tl": 44
+    }
+   ],
+   "items": [
+    {
+     "id": 2,
+     "uid": "icf61r5",
+     "kind": "wood",
+     "variant": "spider",
+     "seed": 393432800,
+     "x": 104.34013479880917,
+     "depth": 164.68910147494478,
+     "lift": 0,
+     "yaw": -50,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 202
+    },
+    {
+     "id": 4,
+     "uid": "idkbkf7",
+     "kind": "wood",
+     "variant": "branch",
+     "seed": 546487221,
+     "x": 256.2316339796019,
+     "depth": 105.07970521282964,
+     "lift": 0,
+     "yaw": -118,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 341
+    },
+    {
+     "id": 5,
+     "uid": "itvz870",
+     "kind": "wood",
+     "variant": "branch",
+     "seed": 857146647,
+     "x": 541.4399999999999,
+     "depth": 147.39999999999998,
+     "lift": 0,
+     "yaw": -26,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 319
+    },
+    {
+     "id": 6,
+     "uid": "i10ykzkr",
+     "kind": "wood",
+     "variant": "spider",
+     "seed": 28944435,
+     "x": 626.0305493360099,
+     "depth": 175.29092073729728,
+     "lift": 0,
+     "yaw": -156,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 251
+    },
+    {
+     "id": 8,
+     "uid": "ioeprpb",
+     "kind": "plant",
+     "variant": "anubias",
+     "seed": 552871326,
+     "x": 289.5,
+     "depth": 190.2,
+     "lift": 48.7,
+     "yaw": 4,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 42,
+     "host": 4,
+     "hostAt": [
+      -96.8,
+      65,
+      13.2
+     ]
+    },
+    {
+     "id": 9,
+     "uid": "ivobhj9",
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 657294668,
+     "x": 143.2,
+     "depth": 164.5,
+     "lift": 42.4,
+     "yaw": 13,
+     "pitch": -32,
+     "tilt": 16,
+     "size": 63,
+     "host": 2,
+     "hostAt": [
+      22.4,
+      51.7,
+      -36
+     ]
+    },
+    {
+     "id": 10,
+     "uid": "ivd55vq",
+     "kind": "plant",
+     "variant": "anubias",
+     "seed": 142187650,
+     "x": 134.7,
+     "depth": 162.1,
+     "lift": 15,
+     "yaw": -11,
+     "pitch": -35,
+     "tilt": -8,
+     "size": 42,
+     "host": 2,
+     "hostAt": [
+      20.2,
+      24.3,
+      -24.6
+     ]
+    },
+    {
+     "id": 11,
+     "uid": "irl4f96",
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 276762689,
+     "x": 134.5,
+     "depth": 158.5,
+     "lift": 35.9,
+     "yaw": -9,
+     "pitch": -5,
+     "tilt": 35,
+     "size": 63,
+     "host": 2,
+     "hostAt": [
+      21.8,
+      44.9,
+      -24.7
+     ]
+    },
+    {
+     "id": 12,
+     "uid": "i1jm9qfc",
+     "kind": "plant",
+     "variant": "anubias",
+     "seed": 730743493,
+     "x": 218.5,
+     "depth": 90.5,
+     "lift": 118.7,
+     "yaw": 14,
+     "pitch": -18,
+     "tilt": -31,
+     "size": 42,
+     "host": 4,
+     "hostAt": [
+      19.4,
+      129,
+      30.9
+     ]
+    },
+    {
+     "id": 13,
+     "uid": "ip73zrd",
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 34677969,
+     "x": 280.3,
+     "depth": 109.3,
+     "lift": 109.6,
+     "yaw": -3,
+     "pitch": 5,
+     "tilt": 35,
+     "size": 63,
+     "host": 4,
+     "hostAt": [
+      -25.8,
+      122.4,
+      -14.9
+     ]
+    },
+    {
+     "id": 14,
+     "uid": "icqgxmb",
+     "kind": "plant",
+     "variant": "anubias",
+     "seed": 27339360,
+     "x": 566.1,
+     "depth": 160,
+     "lift": 117.4,
+     "yaw": 3,
+     "pitch": -30,
+     "tilt": 15,
+     "size": 42,
+     "host": 5,
+     "hostAt": [
+      9.9,
+      129.1,
+      -33.5
+     ]
+    },
+    {
+     "id": 15,
+     "uid": "ihs2bno",
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 314935067,
+     "x": 532.8,
+     "depth": 151.9,
+     "lift": 83.7,
+     "yaw": -1,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 63,
+     "host": 5,
+     "hostAt": [
+      -14.8,
+      96.4,
+      -8.8
+     ]
+    },
+    {
+     "id": 16,
+     "uid": "i5j011e",
+     "kind": "plant",
+     "variant": "anubias",
+     "seed": 751831346,
+     "x": 652.2,
+     "depth": 132.5,
+     "lift": 74.1,
+     "yaw": -9,
+     "pitch": -13,
+     "tilt": 31,
+     "size": 42,
+     "host": 6,
+     "hostAt": [
+      -3.6,
+      83.1,
+      -44
+     ]
+    },
+    {
+     "id": 17,
+     "uid": "i5hwjgv",
+     "kind": "plant",
+     "variant": "fern",
+     "seed": 245298302,
+     "x": 644.7,
+     "depth": 167.9,
+     "lift": 3.6,
+     "yaw": -12,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 63,
+     "host": 6,
+     "hostAt": [
+      -13.5,
+      16,
+      -13.3
+     ]
+    },
+    {
+     "id": 18,
+     "uid": "ij4hs3o",
+     "kind": "plant",
+     "variant": "ozelot",
+     "seed": 914129747,
+     "x": 577.1642537050693,
+     "depth": 274.5628426202237,
+     "lift": 0,
+     "yaw": -14,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 134
+    },
+    {
+     "id": 19,
+     "uid": "iv38byt",
+     "kind": "plant",
+     "variant": "ozelot",
+     "seed": 499471301,
+     "x": 569.257679323945,
+     "depth": 259.64612843872465,
+     "lift": 0,
+     "yaw": 5,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 143
+    },
+    {
+     "id": 20,
+     "uid": "i1ufzzdu",
+     "kind": "plant",
+     "variant": "crypt",
+     "seed": 810094843,
+     "x": 685.994049860388,
+     "depth": 269.9728812782037,
+     "lift": 0,
+     "yaw": -3,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 75
+    },
+    {
+     "id": 21,
+     "uid": "i1dux4yn",
+     "kind": "plant",
+     "variant": "redroot",
+     "seed": 738563649,
+     "x": 634.7421090751886,
+     "depth": 145.98434245764741,
+     "lift": 0,
+     "yaw": -159,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 200,
+     "spread": 273
+    },
+    {
+     "id": 22,
+     "uid": "i1pzfuuy",
+     "kind": "plant",
+     "variant": "frogbit",
+     "seed": 686428228,
+     "x": 134.92223348319533,
+     "depth": 153.14277809687422,
+     "lift": 0,
+     "yaw": 130,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 200,
+     "spread": 396
+    },
+    {
+     "id": 23,
+     "uid": "iyre5rr",
+     "kind": "plant",
+     "variant": "frogbit",
+     "seed": 13321297,
+     "x": 271.20158590972426,
+     "depth": 187.48247964222446,
+     "lift": 0,
+     "yaw": -151,
+     "pitch": 0,
+     "tilt": 0,
+     "size": 200,
+     "spread": 315
+    }
+   ],
+   "product": {
+    "model": "g20l",
+    "key": "Marineland|Standard Rectangular 20 long|30x12x12|",
+    "sig": "752x295x300xrectx0x0"
+   },
+   "tech": {
+    "rows": {
+     "filter": "hob",
+     "heater": "one",
+     "chiller": "none",
+     "air": "none",
+     "uv": "none",
+     "conditioner": "yes",
+     "rodi": "none",
+     "ato": "none",
+     "co2": "none",
+     "ferts": "none"
+    },
+    "heaters": [
+     {
+      "product": "tetra-ht-50",
+      "kit": true
+     }
+    ],
+    "filters": [
+     {
+      "kind": "hob",
+      "product": "tetra-whisper-pf20",
+      "kit": true
+     }
+    ]
+   },
+   "brief": {
+    "v": 5,
+    "items": {},
+    "project": {
+     "gear": {
+      "light": {
+       "owned": [],
+       "locked": [],
+       "use": "generic"
+      },
+      "heater": {
+       "owned": [],
+       "locked": [],
+       "use": "tetra-ht-50"
+      },
+      "filter": {
+       "owned": [],
+       "locked": [],
+       "use": "tetra-whisper-pf20"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "active": 0,
+ "camLock": true
+}

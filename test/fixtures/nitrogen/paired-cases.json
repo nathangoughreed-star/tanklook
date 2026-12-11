@@ -1,0 +1,9 @@
+{
+  "note": "NM1 (R351 Sprint 2, 2026-12-11): the consequential cases for the nitrogen model, as test/fixtures/matrix Fixture rows. Fixed gear = the build the generator picks with ?nitrogen OFF, evaluated under both flag states; regenerated = the generator run again under each flag state.",
+  "cases": [
+    { "id": "small-community", "label": "small community: 8 neon tetra + 4 bronze cory, 20 gal long, no extra plants", "group": "problem", "tank": "g20l", "animals": [{ "species": "neon", "n": 8 }, { "species": "bronzecory", "n": 4 }], "ref": "NM1" },
+    { "id": "heavily-planted", "label": "heavily planted: 10 neon tetra + 6 ember tetra, 40 gal breeder, 13 plants incl. floater, CO2, PAR 65", "group": "problem", "tank": "g40b", "animals": [{ "species": "neon", "n": 10 }, { "species": "ember", "n": 6 }], "plants": ["stem", "stem", "stemred", "rotala", "ludwigia", "hornwort", "crypt", "crypt", "sword", "carpet", "carpet", "carpet", "redroot"], "par": 65, "co2": "inject", "liquid": true, "tabs": true, "ref": "NM1" },
+    { "id": "oscar-75", "label": "big fish: 1 oscar, 75 gal, sword + grass", "group": "problem", "tank": "g75", "animals": [{ "species": "oscar", "n": 1 }], "plants": ["sword", "grass"], "par": 30, "ref": "NM1" },
+    { "id": "discus-75", "label": "high bioload: 6 discus + 12 cardinal tetra, 75 gal, 8 plants, 86 F (matrix discus-86)", "group": "problem", "tank": "g75", "animals": [{ "species": "discus", "n": 6 }, { "species": "cardinal", "n": 12 }], "plants": ["sword", "stem", "hornwort", "anacharis", "crypt", "grass", "carpet", "fern"], "par": 40, "tempF": 86, "ref": "NM1 (matrix discus-86)" }
+  ]
+}
