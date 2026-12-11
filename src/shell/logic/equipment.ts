@@ -3,8 +3,10 @@
 // in use marked, and an independent "Use this one for sure" lock per item. Pure: no DOM. Engine calls go only through scene/techEdit.ts (P4),
 // scene/gearOwn.ts (P8) and src/units.ts; the catalogue lists are read from data/gearCatalog.ts and data/hoods.ts.
 import { tempIssues } from './lidTemp';
+import { breakNote, releaseProduct } from '../../scene/integrated';
+import type { Store } from '../../scene/store';
 import { commitTech, withTech, addReturnInline, removeReturnInline, setReturnOutlet, addHeater, pickHeaterProduct, tuneHeater, addFilter, pickFilterProduct, tuneFilter, setPump, setAirValve, setRowProduct, pickLightProduct, tuneLight, pickPreset, setHeaterWatts, setLightWatts } from '../../scene/techEdit';
-import { editGear, gearOfTank, GENERIC, isLockedItem, isOwned, lockItem, ownItem, ownedFor, setInUse, unlockItem, unownItem, type GearModel } from '../../scene/gearOwn';
+import { editGear, gearItemOf, gearOfTank, GENERIC, isLockedItem, isOwned, lockItem, ownItem, ownedFor, setInUse, unlockItem, unownItem, type GearModel } from '../../scene/gearOwn';
 import { airValveOf, deliveredFlow, filterUnits, heatLoss, heaterUnits, withUnits, presetsFor, roomOf, rowsFor, specialHeaters, techOf, withChoice, rowProduct, GEAR } from '../../scene/tech';
 import {
   FILTER_PRODUCTS, HEATER_PRODUCTS, REEF_ROWS, hoseLabel, inlineFor, inlineKinds, type InlineKind, filterProduct, heaterProduct, lightProduct, lightsFor, listedPrice, productName, pumpProduct, pumpRatedFor, pumpsFor,
@@ -326,6 +328,16 @@ export function useItem(S: TankSetup, cat: CatId, item: string): void {
 function optionFor(row: string, id: string): string | undefined {
   const opts: Record<string, string[]> = { overflow: ['sump'], sump: ['sump'], skimmer: ['hob', 'sump'], surfskim: ['surface'], uv: ['uv'], co2: ['pressurized', 'cartridge', 'diy'], ato: ['ato'], chiller: ['fan', 'chiller'] };
   return (opts[row] ?? []).find(o => reefOptionProducts(row, o).some(p => p.id === id));
+}
+/** QA19 block 3: "Use" on the Equipment screen. On a kit tank, an item other than the kit's own for a gear part it supplies would be put straight back by the kit (scene/integrated.ts
+ *  holdIntegrated), so the pick used to vanish silently. Leaving the kit is supported (breakNote / releaseProduct, the Tech menu's "Change it anyway"): ask with that same text; yes releases
+ *  the kit and puts the item on in ONE undo step, no keeps the kit and changes nothing. Returns whether anything was done. `ask` is window.confirm in the app. */
+export function pickItem(store: Pick<Store, 'tank' | 'edit'>, cat: CatId, item: string, ask: (msg: string) => boolean): boolean {
+  const S = store.tank, held = cat === 'light' || cat === 'filter' || cat === 'heater' ? cat : undefined;
+  const msg = held && (customOf(item) ? GENERIC : item) !== gearItemOf(S, held) ? breakNote(S, held) : undefined;
+  if (msg && !ask(msg)) return false;
+  store.edit(s => { if (msg) releaseProduct(s); useItem(s, cat, item); });
+  return true;
 }
 /** "I have this" / "I don't have this". Owning never changes what is in use, except the first thing owned in a category when nothing was. */
 export function setOwned(S: TankSetup, cat: CatId, item: string, on: boolean): void {
