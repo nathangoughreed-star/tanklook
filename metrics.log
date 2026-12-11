@@ -207,3 +207,4 @@
 2026-12-11T20:49:43Z run=48870053146 result=green entries=3 landed=dd900c67 wall_s=929 oldest_entry_age_s=0 attempts=0
 2026-12-11T21:07:56Z run=48872884933 result=red-1 entries=1 wall_s=1038
 2026-12-11T22:36:24Z run=48888264091 result=green entries=2 landed=cb5e5ad4 wall_s=831 oldest_entry_age_s=0 attempts=0
+2026-12-11T22:50:29Z run=48890555135 result=green entries=1 landed=590d9b63 wall_s=800 oldest_entry_age_s=0 attempts=0
