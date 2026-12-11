@@ -8,7 +8,7 @@ import { OK_FIT, type Fit } from '../scene/pickerKind';
 import type { Rules } from '../scene/brief';
 import { summaryOf, type StockSummary } from './stockSummary';
 import { CARE } from '../data/care';
-import { fitGearOn } from '../scene/fitgearFlag';
+import { fitPickOn } from '../scene/fitgearFlag';
 import { lifeSupportOf } from '../scene/lifeSupport';
 import { maxOf, sexFish, startPick, type Pk } from './stockPlanLogic';
 
@@ -46,7 +46,7 @@ export function withCandidate(S: TankSetup, sp: Species): TankSetup {
  * line (worst first), the rest go in `more`. A tank that already has a Caution is not turned away from every animal by it: only what the
  * candidate adds counts. `base` is the cheap per-species reading (care gate) used for a species already in the stock and as the care-level gate.
  */
-export function strictReader(S: TankSetup, units: Units, cheap: (sp: Species) => Fit, fitGear: boolean = fitGearOn()): (sp: Species) => Fit {
+export function strictReader(S: TankSetup, units: Units, cheap: (sp: Species) => Fit, fitGear: boolean = fitPickOn()): (sp: Species) => Fit {
   const have = new Set(S.fish.map(f => f.species));
   const before = new Set(lines(summaryOf(S, units)).map(l => l.key));
   const memo = new Map<string, Fit>();
