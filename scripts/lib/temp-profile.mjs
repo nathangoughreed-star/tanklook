@@ -98,7 +98,12 @@ export function cleanupAll() {
   if (G.cleaning) return; G.cleaning = true;
   try {
     const left = [];
-    for (const [dir, rec] of G.live) if (!removeProfile(dir, 4)) left.push({ dir, pids: [...rec.pids] });
+    // An adopted browser that is still running is ended too, even when the dir could be deleted (on Linux an unlocked dir
+    // deletes fine while the browser lives on; on Windows the lock makes the delete fail). The reaper re-verifies the command line first.
+    for (const [dir, rec] of G.live) {
+      const running = [...rec.pids].filter(pidAlive);
+      if (!removeProfile(dir, 4) || running.length) left.push({ dir, pids: running.length ? running : [...rec.pids] });
+    }
     G.live.clear(); reapProfiles(left);
   } finally { G.cleaning = false; }
 }
@@ -128,7 +133,10 @@ export function adoptBrowser(dir, child) {
   return child;
 }
 
-const pidAlive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+const pidAlive = pid => {
+  try { process.kill(pid, 0); } catch (e) { return e.code === 'EPERM'; }
+  try { return !/^\d+ \(.*\) [ZX]/.test(readFileSync(`/proc/${pid}/stat`, 'utf8')); } catch { return true; }   // Linux zombie = dead
+};
 
 /** Is this entry under the root abandoned? lease older than 10 min AND owner pid dead (24 h lease = pid reuse backstop). Unreadable marker -> not stale. */
 export function isStaleProfile(dir, now = Date.now()) {

@@ -17,7 +17,10 @@ const scripts: string[] = [];
 const runNode = (file: string, extra: Record<string, string> = {}) => spawnSync(process.execPath, [file], { encoding: 'utf8', env: env({ GB_NO_PROFILE_SWEEP: '1', ...extra }), timeout: 60000 });
 const waitFor = async (cond: () => boolean, ms = 25000) => { const t = Date.now(); while (Date.now() - t < ms) { if (cond()) return true; await sleep(300); } return cond(); };
 const readFileSyncSafe = (f: string) => { try { return readFileSync(f, 'utf8'); } catch { return ''; } };
-const alive = (pid: number) => { try { process.kill(pid, 0); return true; } catch (e: any) { return e.code === 'EPERM'; } };
+const alive = (pid: number) => {
+  try { process.kill(pid, 0); } catch (e: any) { return e.code === 'EPERM'; }
+  try { return !/^\d+ \(.*\) [ZX]/.test(readFileSync(`/proc/${pid}/stat`, 'utf8')); } catch { return true; }   // Linux: a killed child nobody reaped (container PID 1) is a zombie, not alive
+};
 const mark = (dir: string, m: object, ageMs = 0) => {
   mkdirSync(dir, { recursive: true });
   const f = join(dir, '.gb-owner.json'); writeFileSync(f, JSON.stringify(m));
