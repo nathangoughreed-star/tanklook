@@ -6,6 +6,10 @@
 //             fish farm, foam untested). Flow only gates it (oxygen: at least 2 m3 a day through the media per g TAN a day).
 //   PLANTS    take ammonium first, nitrate once it is gone: fresh weight x rate per 100 g (slow 0.001, medium 0.003, fast 0.006 g N/day,
 //             extrapolated from one measured Egeria study), times light and CO2, less 30 % returned by die-off; floaters 0.3 g N/m2/day.
+//             R358 (Nathan 12-12, "your recs, based on research where applicable"): the coded rates are a DELIBERATE CONSERVATIVE HAIRCUT of the
+//             research table (research/filtration/research-plant-nitrogen.md: 0.0014 / 0.006 / 0.012), 0.7x / 0.5x / 0.5x of it, i.e. LESS plant
+//             credit; uncalibrated, kept as coded, no numeric change. The die-off (0.3 here vs 0.2-0.4 in the research) and CO2 (1.3 vs 1.5) also sit
+//             inside or under the research values. The haircut is recorded in src/data/provenance.ts (RATE_100G row).
 //             Root feeders (swords, crypts, vals, lotus, carpets) draw about half their nitrogen from the substrate (root tabs, mulm), so
 //             only half their uptake counts against the water column (Nathan 2026-10-20).
 //   SHARING   plants and bacteria take ammonium side by side, and plants take little at night: plants get at most 60 % of the
@@ -214,10 +218,11 @@ export const NITRATE_TARGET_N = 9;
 export const NO3_TO_N = 14.007 / 62.004;
 /** One water change past this share is high maintenance (Decision 2 state b); two of them a week is the most the schedule plans. */
 export const ONE_CHANGE_MAX = 50, CHANGES_MAX = 2;
-export type WaterChangeState = 'routine' | 'high' | 'failure';
+/** 'source-limited' (R358, only under ?nitrogen): the tap water is already at or above the target AND this stock adds no nitrate (rise 0), so there is nothing for a water change to hold down: neither a failure of the stock nor a percentage. */
+export type WaterChangeState = 'routine' | 'high' | 'failure' | 'source-limited';
 export interface WaterChange {
   state: WaterChangeState;
-  /** nitrate-only weekly share, uncapped (Infinity when tap nitrate is at or above the target) */
+  /** nitrate-only weekly share, uncapped (Infinity when tap nitrate is at or above the target and the stock adds nitrate; 0 when source-limited) */
   uncappedPct: number;
   /** how the week's share is split: one change, or two smaller ones */
   changes: number; perChangePct: number;
@@ -227,6 +232,8 @@ export interface WaterChange {
 /** Decision 2's three states from the weekly nitrate rise (mg N/L) and the tap water's nitrate (mg N/L). */
 export function waterChangeState(risePerWeek: number, tapMgN = 0): WaterChange {
   const head = NITRATE_TARGET_N - tapMgN;
+  // R358 (?nitrogen only): a stock that adds no nitrate cannot fail a target the tap water already misses: its own state, finite, never 'failure'. Flag off keeps the old result.
+  if (head <= 0 && risePerWeek < 1e-9 && nitrogenV2()) return { state: 'source-limited', uncappedPct: 0, changes: 0, perChangePct: 0, tapMgN };
   if (head <= 0) return { state: 'failure', uncappedPct: Infinity, changes: 0, perChangePct: 0, tapMgN, why: 'tap' };
   const pct = risePerWeek / head * 100;
   if (pct <= ONE_CHANGE_MAX) return { state: 'routine', uncappedPct: pct, changes: 1, perChangePct: pct, tapMgN };
