@@ -1,6 +1,7 @@
 // UI2 shell step 4 (lane S4, 2026-11-14): the Animals section, Water look and the Selection drawer as pure view-models + edits
 // (screen map §2a rows "Section Animals", inventory rows 28-29). No DOM. Engine calls go ONLY through P2's scene/stockEdit.ts and
 // ui/logic/animalPicker.ts; the selected-animal edits are the old panel's, moved here unchanged in behaviour.
+import { missingNeedsOf, needWarnOn } from '../../scene/needwarn';
 import { SPECIES, fishTL, getSpecies, searchSpecies, gloForm, speciesOf, speciesTag, type Sex, type Species } from '../../data/species';
 import { HERP } from '../../data/herpstock';
 import { pairRule } from '../../data/groups';
@@ -195,16 +196,19 @@ export function setCount(store: StockStore, sp: Species, to: (n: number) => numb
   return { ok: true };
 }
 
+const NEED_WORD = { heater: 'a heater', filter: 'a filter', lid: 'a lid', cover: 'more cover (plants or a cave)' } as const;
 /** Add a species at its start count (a group for schooling fish, else one). Already listed: say so, change nothing. */
 export function addSpecies(store: StockStore, sp: Species, sex?: Sex, pct = 100, albino = false, form?: string): EditResult {
   const sx = sp.female ? sex : undefined;
   if (store.tank.fish.some(f => stockEdit.inRow(f, sp, sx))) return { ok: false, why: `${stockEdit.rowName(sp, sx)} is already in the stocking list: use + or type a number.` };
-  const g = startGroup(sp), before = new Set(store.tank.fish.map(f => f.id));
+  const g = startGroup(sp), before = new Set(store.tank.fish.map(f => f.id)), needNow = needWarnOn() ? new Set(missingNeedsOf(store.tank, true).map(n => n.kind)) : undefined;
   const r = setCount(store, sp, () => g.total, sx, pct);
   if (r.ok) sexNew(store, sp, g, before, sx);
   if (r.ok && albino) albinoNew(store, sp, before);
   if (r.ok && form) formNew(store, sp, before, form);
-  return r.ok ? { ok: true, note: `${g.total} ${sp.name} added${g.f ? ` (${g.n} male${g.n === 1 ? '' : 's'}, ${g.f} female${g.f === 1 ? '' : 's'})` : ''}.` } : r;
+  // QA34 ?needwarn (R360): an animal that needs something the tank lacks is added anyway, with a warning that stays in Notes until the need is met or the animal is removed
+  const lack = r.ok && needNow ? [...new Set(missingNeedsOf(store.tank, true).filter(n => !needNow.has(n.kind)).map(n => NEED_WORD[n.kind]))] : [];
+  return r.ok ? { ok: true, note: `${g.total} ${sp.name} added${g.f ? ` (${g.n} male${g.n === 1 ? '' : 's'}, ${g.f} female${g.f === 1 ? '' : 's'})` : ''}.${lack.length ? ` Heads up: it needs ${lack.join(' and ')}. That warning stays in Notes until it is met or the animal is removed.` : ''}` } : r;
 }
 
 /** CM3: the animals just added from the GloFish group come in with that colour form. */

@@ -6,6 +6,7 @@ import { SPECIES, getSpecies } from '../src/data/species';
 import { OK_FIT, offeredIn, tankKind } from '../src/scene/pickerKind';
 import { summaryOf } from '../src/ui/stockSummary';
 import { strictReader, withCandidate } from '../src/ui/pickerStrict';
+import { missingNeedsOf } from '../src/scene/needwarn';
 import type { TankSetup } from '../src/scene/types';
 
 const base = (): TankSetup => { const sc = parseScene(JSON.parse(SCENES[Object.keys(SCENES).find(k => { const t = parseScene(JSON.parse(SCENES[k])).scene; return t.tanks[t.active].water.on && !t.tanks[t.active].water.salt; })!])).scene; return sc.tanks[sc.active]; };
@@ -17,11 +18,12 @@ const bad = (S: TankSetup) => summaryOf(S, 'in').cats.flatMap(c => c.items.filte
 const reader = (S: TankSetup) => strictReader(S, 'in', () => OK_FIT);
 const offered = (S: TankSetup) => SPECIES.filter(s => offeredIn(s, tankKind(S)) && !S.fish.some(f => f.species === s.id));
 
-/** The agreement: an un-grayed species adds no Caution / Problem line to the stocking summary; a grayed one names a line the summary has. */
+/** The agreement: an un-grayed species adds no Caution / Problem line to the stocking summary; a grayed one names a line the summary has.
+ *  QA34 (R360): except lines that are only something MISSING (filter, heater, lid, cover; scene/needwarn.ts): the picker no longer holds an animal back for those. */
 function agrees(S: TankSetup) {
   const rd = reader(S), before = new Set(bad(S)); let ok = 0, gray = 0;
   for (const sp of offered(S)) {
-    const fit = rd(sp), after = bad(withCandidate(S, sp)), fresh = after.filter(l => !before.has(l)), all = after.map(l => l.split('|').slice(1).join('|'));
+    const cand = withCandidate(S, sp), miss = new Set(missingNeedsOf(cand, true).map(m => `environment|${m.text}`)), fit = rd(sp), after = bad(cand), fresh = after.filter(l => !before.has(l) && !miss.has(l)), all = after.map(l => l.split('|').slice(1).join('|'));
     if (fit.level === 'ok') { expect(fresh, `${sp.id} un-grayed`).toEqual([]); ok++; }
     else { expect(fresh.length, `${sp.id} grayed`).toBeGreaterThan(0); expect(all, `${sp.id} words`).toContain(fit.text); gray++; }
   }

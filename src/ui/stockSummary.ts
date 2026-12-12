@@ -30,6 +30,7 @@ import { rangeLine, sharedRange } from '../scene/temprange';
 import { coverAdvice, crowdWarnings } from '../scene/territory';
 import { isJudgment, ruleStatusOf, JUDGMENT } from '../data/ruleStatus';
 import { lifeSupportOf, notChosenLine, type Missing, type SupportKind } from '../scene/lifeSupport';
+import { needWarnOn, type NeedKind } from '../scene/needwarn';
 import type { TankSetup, Units } from '../scene/types';
 import { notesOf } from './stockPlanLogic';
 
@@ -37,7 +38,7 @@ import { notesOf } from './stockPlanLogic';
 export interface MinWarn { level: 'over' | 'near'; text: string; rec?: true; /** the species whose minimum it is (ruleStatus: a minimum that rests on judgment is capped at Caution) */ ids?: string[]; /** EV4: an estimated line (not a page's stated minimum) the tank misses by less than EST_RED_PCT: said as a Caution, never red */ soft?: true }
 export type CatId = 'minimums' | 'social' | 'environment' | 'behaviour' | 'fullness';
 export type CatLevel = 'ok' | 'caution' | 'problem' | 'unknown';
-export interface CatItem { /** EV4: a plant's light / CO2 / fertiliser shortfall. It reads in the verdict, but it is not an animal welfare line: generators and the picker's welfare gate leave it out (a plant is fixed by gear or by a swap) */ plant?: true; /** HV: a judgment-only predation / aggression Problem kept red and tagged "our judgment" */ keptRed?: true; /** HV: was a Problem, capped to Caution because it rests on judgment */ capped?: true; level: 'caution' | 'problem' | 'unknown'; text: string; /** a cross-link: the item is counted here, also relevant there */ also?: string; /** a load percent: the line is tinted along the gauge's green-amber-red scale */ pct?: number; /** R117: where the shell sends the user to fix it (a "Fix it" button): 'lid' = Tank > Lid and top, 'filter' = Equipment > Filter */ go?: 'lid' | 'filter' | 'heater'; /** HV: this line is a missing heater or filter (scene/lifeSupport.ts); a generated design supplies its own gear, so the suggester ignores it */ support?: SupportKind; /** HV: the species and rule fields behind a line (data/ruleStatus.ts); a Problem whose fields rest on judgment alone is capped at Caution and marked `judgment` */ basis?: { ids: string[]; fields: string[] }; judgment?: true; /** B-11: "predation not researched": a statement of missing data, not a finding. Only a screen reads it: the solver and the generators ignore it (demand/makefit.ts husbOf) */ notResearched?: true }
+export interface CatItem { /** EV4: a plant's light / CO2 / fertiliser shortfall. It reads in the verdict, but it is not an animal welfare line: generators and the picker's welfare gate leave it out (a plant is fixed by gear or by a swap) */ plant?: true; /** HV: a judgment-only predation / aggression Problem kept red and tagged "our judgment" */ keptRed?: true; /** HV: was a Problem, capped to Caution because it rests on judgment */ capped?: true; /** QA34 ?needwarn: this line is something the tank lacks that the animals need (heater, filter, lid, cover): a warning in the Notes needs group, never a Problem */ need?: NeedKind; level: 'caution' | 'problem' | 'unknown'; text: string; /** a cross-link: the item is counted here, also relevant there */ also?: string; /** a load percent: the line is tinted along the gauge's green-amber-red scale */ pct?: number; /** R117: where the shell sends the user to fix it (a "Fix it" button): 'lid' = Tank > Lid and top, 'filter' = Equipment > Filter */ go?: 'lid' | 'filter' | 'heater'; /** HV: this line is a missing heater or filter (scene/lifeSupport.ts); a generated design supplies its own gear, so the suggester ignores it */ support?: SupportKind; /** HV: the species and rule fields behind a line (data/ruleStatus.ts); a Problem whose fields rest on judgment alone is capped at Caution and marked `judgment` */ basis?: { ids: string[]; fields: string[] }; judgment?: true; /** B-11: "predation not researched": a statement of missing data, not a finding. Only a screen reads it: the solver and the generators ignore it (demand/makefit.ts husbOf) */ notResearched?: true }
 export interface Category { id: CatId; label: string; what: string; level: CatLevel; word: string; items: CatItem[]; /** the category's one-line answer (Tank minimums: the smallest tank holding every species' minimum group) */ answer?: string }
 export interface StockSummary {
   cats: Category[];
@@ -127,7 +128,7 @@ function airChecks(land: Species[], add: (c: CatId, level: CatItem['level'], tex
  * @param mins the tank-minimum lines (ui/fullnessTile.ts minWarnings), passed in so this file does not import the tile.
  */
 export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: Units = 'cm'): StockSummary {
-  const us = units === 'in';
+  const us = units === 'in', needWarn = needWarnOn();
   const by: Record<CatId, CatItem[]> = { minimums: [], social: [], environment: [], behaviour: [], fullness: [] };
   const add = (c: CatId, level: CatItem['level'], text: string, also?: string, pct?: number, go?: CatItem['go'], support?: SupportKind, basis?: CatItem['basis']) => {
     // HV: a judgment-only rule never renders red, EXCEPT predation and aggression (prey, temper, nip, slow): an animal that would be eaten or hurt is never
@@ -201,9 +202,11 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
   else if (sh.state === 'single') add('environment', 'caution', rangeLine(sh, us));
   else if (sh.state === 'unknown') add('environment', 'unknown', 'No recorded temperature range for some of these animals');
   airChecks(land, (c, l, t) => add(c, l, t, undefined, undefined, undefined, undefined, { ids: land.map(x => x.id), fields: ['air'] }), us);
-  for (const t of coverAdvice(S)) add('environment', 'caution', t.replace(/\.$/, ''), 'it also limits fighting: see Behavior');
+  for (const t of coverAdvice(S)) { add('environment', 'caution', t.replace(/\.$/, ''), 'it also limits fighting: see Behavior'); if (needWarn) by.environment[by.environment.length - 1].need = 'cover'; }
   // the lid IS checked (lane LB1, data/lidNeed.ts): an open top with an animal that needs one is a Problem, named; the old "Lid:" lines are no longer "cannot check"
   const openTop = openTopProblem(S); if (openTop) add('environment', 'problem', openTop.text, undefined, undefined, 'lid');
+  // QA34 ?needwarn (R360): a missing lid is a warning, never the red Problem. Capped like a judgment line, so a generator still avoids it (avoidedLine).
+  if (openTop && needWarn) { const it = by.environment[by.environment.length - 1]; it.level = 'caution'; it.capped = true; it.need = 'lid'; }
   for (const s of sp) for (const n of needsOf(s.id)) if (n.status === 'unchecked' && !n.text.startsWith('Lid')) add('environment', 'unknown', `${s.name}: ${n.text} (the tool cannot check this)`);
   const litres = volume(S.tank).litres;
   for (const s of sp) {
@@ -228,7 +231,7 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
       by.environment[by.environment.length - 1].plant = true; } }
   // HV (Fable 2026-11-25): a heater or filter the animals need and the tank lacks is a Caution with a Fix it button, never green (scene/lifeSupport.ts, one function for every screen)
   const missing = lifeSupportOf(S, us);
-  for (const m of missing) add('environment', 'caution', m.text, undefined, undefined, m.go, m.kind);
+  for (const m of missing) { add('environment', 'caution', m.text, undefined, undefined, m.go, m.kind); if (needWarn) by.environment[by.environment.length - 1].need = m.kind; }
   // Filtration bar shelved (Nathan 2026-10-30): no filtration percent is shown. The missing choice is still "Not enough information" (never green, B1 audit), the nitrate lines stay
   if (r.contributors.length) {
     const wc = r.nitrogen.waterChange.state;

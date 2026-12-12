@@ -34,6 +34,7 @@ import { lidIssues, tempIssues } from './lidTemp';
 import { tempEvidence } from '../../scene/tech';
 import { lifeFixPlans } from './lifeFix';
 import { lifeSupportOf, notChosenLine, type Missing } from '../../scene/lifeSupport';
+import { needWarnOn } from '../../scene/needwarn';
 import { basicsOf, incompleteLine, type Basic } from '../../scene/basics';
 import { verdictOf, type Issue, type Verdict } from '../../scene/verdict';
 
@@ -211,14 +212,19 @@ export function notesView(v: Verdict, brief: Brief = emptyBrief(), S?: TankSetup
   let extra: Issue[] = [];
   if (S) try { extra = [...lidIssues(S), ...tempIssues(S, ctx.units ?? 'in')]; } catch { /* nothing to add */ }
   v = { ...v, advisories: [...v.advisories, ...extra] };
+  // QA34 ?needwarn (R360): what the animals need and the tank lacks (heater, filter, lid, cover, a bottom dweller's substrate, water in an enclosure) is its own warning group, first; it stays until the need is met or the animal is removed (the list is read from the live tank)
+  const isNeed = (i: Issue) => i.id.startsWith('need:') || i.id === 'lid:open' || i.id.startsWith('substrate:needs:');
+  const needs = needWarnOn() ? v.advisories.filter(isNeed).filter((i, _, all) => !(i.id === 'need:lid' && all.some(x => x.id === 'lid:open'))) : [];
+  if (needs.length) v = { ...v, advisories: v.advisories.filter(i => !isNeed(i)) };
   const groups = [
+    ...(needs.length ? [{ title: 'Needs not met yet', items: needs }] : []),
     { title: 'Welfare and physical limits', items: v.gates }, { title: 'Your limits', items: v.hard },
     { title: 'Preferences not met', items: v.targets }, { title: 'Advice', items: v.advisories },
   ].filter(g => g.items.length);
   const count = groups.reduce((s, g) => s + g.items.length, 0);
   let fixes: FixPlan[] = [];
   if (S && count) try { fixes = fixPlans(S, groups.flatMap(g => g.items), { ...(ctx.price ? { price: ctx.price } : {}), units: ctx.units ?? 'in' }); } catch { /* no fix offered */ }
-  return { count, tone: v.gates.length + v.hard.length ? 'warn' : 'neutral', info: count ? checksNote(rulesOf(brief)) : '', groups, fixes };
+  return { count, tone: v.gates.length + v.hard.length + needs.length ? 'warn' : 'neutral', info: count ? checksNote(rulesOf(brief)) : '', groups, fixes };
 }
 
 /** Everything the check bar and the drawers show, for one tank, in one pass (each engine is memoised or cheap). */

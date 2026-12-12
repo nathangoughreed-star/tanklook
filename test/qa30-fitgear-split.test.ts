@@ -21,7 +21,7 @@ const g = globalThis as unknown as { window?: Win };
 const set = (w?: Win) => { if (w) g.window = w; else delete g.window; };
 afterEach(() => { delete g.window; });
 const P = defaultProfile();
-const FLAGS = { off: {}, pick: { __fitPick: true }, start: { __fitStart: true }, gear: { __fitGear: true } } as const;
+const FLAGS = { off: { __fitPick: false }, pick: { __fitPick: true }, start: { __fitStart: true }, gear: { __fitGear: true } } as const;
 const door = (ids: string[], f: keyof typeof FLAGS, units: 'in' | 'cm' = 'in') => {
   set(FLAGS[f] as Win);
   let pk: ReturnType<typeof addPick> = []; for (const id of ids) pk = addPick(pk, id);
@@ -32,20 +32,20 @@ const price = (T: TankSetup) => { const D = demandFor(T, 0, P), v = costView(D, 
 
 describe('flags', () => {
   it('URL: fitpick / fitstart / fitgear alias, default off', () => {
-    expect([fitPickOn(''), fitStartOn(true, ''), fitGearOn('')]).toEqual([false, false, false]);
+    expect([fitPickOn(''), fitStartOn(true, ''), fitGearOn('')]).toEqual([true, false, false]);   // QA34 (R360): A is ON by default; B and the alias stay off
     expect([fitPickOn('?fitpick'), fitStartOn(true, '?fitpick'), fitGearOn('?fitpick')]).toEqual([true, false, false]);
-    expect([fitPickOn('?fitstart'), fitStartOn(true, '?fitstart'), fitStartOn(false, '?fitstart')]).toEqual([false, true, false]);
+    expect([fitPickOn('?fitstart'), fitStartOn(true, '?fitstart'), fitStartOn(false, '?fitstart')]).toEqual([true, true, false]);   // A is on by default whatever else is named
     expect([fitPickOn('?fitgear'), fitStartOn(true, '?fitgear'), fitStartOn(false, '?fitgear')]).toEqual([true, true, true]);
-    expect([fitPickOn('?fitpick=off'), fitStartOn(true, '?fitstart=0')]).toEqual([false, false]);
+    expect([fitPickOn('?fitpick=off'), fitStartOn(true, '?fitstart=0'), fitPickOn('?fitpick=0'), fitPickOn('?fitgear=0'), fitPickOn('?fitgear=0&fitpick=1')]).toEqual([false, false, false, false, true]);
   });
 });
 
 describe('A (?fitpick) alone: the picker changes, no gear is added', () => {
   const tank = () => { const S = structuredClone(defaultSetup()); S.tank = tankFromModel(getTankModel('g20l')!); S.water.on = true; S.water.level = 0.9; S.water.salt = false; S.lid = 'glass'; S.fish = []; S.items = []; S.stockFirst = true; return S; };
-  it('picker: held back by default, fits under fitpick, fitgear alias and not under fitstart', () => {
+  it('picker: held back with ?fitpick=0, fits by default and under fitpick, fitgear alias and not under fitstart', () => {
     const neon = getSpecies('neon')!, S = tank();
     const read = (f: keyof typeof FLAGS) => { set(FLAGS[f] as Win); return strictReader(S, 'in', () => OK_FIT)(neon); };
-    expect(read('off').level).not.toBe('ok'); expect(read('start').level).not.toBe('ok');
+    expect(read('off').level).not.toBe('ok'); expect(read('start').level).toBe('ok');   // QA34: A is the default, so ?fitstart alone no longer changes the picker
     expect(read('pick').level).toBe('ok'); expect(read('gear').level).toBe('ok');
   });
   it('the door adds no gear under fitpick alone (identical scene to off)', () => {
