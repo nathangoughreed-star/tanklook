@@ -22,6 +22,7 @@ import { substrateCheck } from './substrateCheck';
 import { getSpecies } from '../data/species';
 import { volume } from './physics';
 import { cabinetGear } from './cabinetGear';
+import { needWarnOn } from './needwarn';
 
 export type VerdictTab = 'tank' | 'animals' | 'plants' | 'hardscape' | 'substrate' | 'equipment';
 export interface Issue {
@@ -70,6 +71,7 @@ function compute(S: TankSetup, b: Brief, o: VerdictOpts): Verdict {
       if (c.id === 'fullness') continue;
       for (const it of c.items) {
         if (it.plant && o.avoid) continue; // EV4: a plant shortfall is not a welfare line the generators avoid
+        if (it.need && !o.avoid) { put(advisories, { id: `need:${it.need}`, tab: it.need === 'lid' ? 'tank' : it.need === 'cover' ? 'plants' : 'equipment', uids: fishUids(S), text: it.text }); continue; }   // QA34 ?needwarn: a missing thing is a warning in the Notes needs group, never a gate
         if (o.avoid ? avoidedLine(it) : it.level === 'problem') put(gates, { id: `cat:${c.id}`, tab: 'animals', uids: fishUids(S), text: it.text });
         else if (it.level === 'caution') put(advisories, { id: `cat:${c.id}:caution`, tab: 'animals', uids: fishUids(S), text: it.text });
       }
@@ -77,7 +79,7 @@ function compute(S: TankSetup, b: Brief, o: VerdictOpts): Verdict {
   } catch { /* an unfinished scene has nothing to judge */ }
   // ---- welfare: reptiles and amphibians, growth
   const stock = (x: StockIssue, to: Issue[], id: string) => put(to, { id, tab: 'animals', uids: bySpecies(x.who), text: `${x.who}: ${x.text}` });
-  for (const x of herpCheck(S)) stock(x, x.level === 'warn' ? gates : advisories, `herp:${x.level}`);
+  for (const x of herpCheck(S)) { if (needWarnOn() && !o.avoid && x.text === 'needs water in the enclosure') { put(advisories, { id: 'need:water', tab: 'tank', uids: bySpecies(x.who), text: `${x.who}: ${x.text}` }); continue; } stock(x, x.level === 'warn' ? gates : advisories, `herp:${x.level}`); }   // QA34 ?needwarn: water missing from an enclosure is a need, not a gate
   for (const x of growthCheck(S)) stock(x, advisories, 'grow');
   // ---- the brief's conflicts: the animals against the water / the look / the enclosure
   for (const c of conflictsOf(b, S)) {
@@ -138,7 +140,7 @@ function compute(S: TankSetup, b: Brief, o: VerdictOpts): Verdict {
 let memo: { key: string; v: Verdict } | undefined;
 const keyOf = (S: TankSetup, b: Brief, o: VerdictOpts): string => {
   const rev = (S as { rev?: number }).rev;
-  return JSON.stringify([rev !== undefined ? rev : S, b, o.totals, o.limits, o.units, o.avoid]);
+  return JSON.stringify([rev !== undefined ? rev : S, b, o.totals, o.limits, o.units, o.avoid, needWarnOn()]);
 };
 
 export function verdictOf(S: TankSetup, b: Brief, o: VerdictOpts = {}): Verdict {

@@ -2,6 +2,7 @@
 // from the stocking engine, hard truths from the care gates), what to buy with each item tied to the need it serves (an item no need asks for
 // is flagged, a need with nothing on the list is flagged), the totals (the demand model's one number each) and the sales that fit.
 // Pure; src/ui/planSheet.ts draws it and writes the text. It READS stocking, tankfit, tech, the care gates and the demand model.
+import { needWarnOn } from './needwarn';
 import { fmtMin } from '../units';
 import { dealShip } from '../data/deals';
 import { gearShip } from '../data/gearDeals';
@@ -193,7 +194,7 @@ export function planOf(S: TankSetup, build?: Build, now = Date.now(), u: Units =
     ...truths,
   ];
   const names = animals.map(a => `${a.n} ${getSpecies(a.species)?.name ?? a.species}`);
-  const fits = verdict.every(v => v.level !== 'bad') && missing.length === 0;
+  const fits = verdict.every(v => v.level !== 'bad') && (needWarnOn() || missing.length === 0);   // QA34 ?needwarn (R360): a missing heater / filter on the list is a warning line, not "does not fit"
   const deals: PlanDeal[] = [];
   const dealLine = (s: string) => { if (!deals.some(d => d.text === s)) deals.push({ text: s }); };
   if (build?.bundle) dealLine(`Bundle: ${build.bundle.retailer} ${build.bundle.name}, ${usd(build.bundle.price.usd)}${build.bundle.price.regularUsd ? ` (was ${usd(build.bundle.price.regularUsd)})` : ''}, ${dealShip(build.bundle).text}`);

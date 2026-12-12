@@ -9,7 +9,7 @@ import type { Rules } from '../scene/brief';
 import { summaryOf, type StockSummary } from './stockSummary';
 import { CARE } from '../data/care';
 import { fitPickOn } from '../scene/fitgearFlag';
-import { lifeSupportOf } from '../scene/lifeSupport';
+import { missingNeedsOf } from '../scene/needwarn';
 import { maxOf, sexFish, startPick, type Pk } from './stockPlanLogic';
 
 /** How many of a species the picker's Add puts in (a pair, a school of six, else one). */
@@ -55,7 +55,7 @@ export function strictReader(S: TankSetup, units: Units, cheap: (sp: Species) =>
     const c = cheap(sp);
     let fit = c;
     if (!have.has(sp.id) && getSpecies(sp.id)) {
-      const cand = withCandidate(S, sp), notChosen = fitGear ? new Set(lifeSupportOf(cand, units === 'in').map(m => m.text)) : undefined;   // QA7 ?fitgear: a filter / heater that is not chosen yet is not a reason to hold the animal back (the Habitat card says it)
+      const cand = withCandidate(S, sp), notChosen = fitGear ? new Set(missingNeedsOf(cand, units === 'in').map(m => m.text)) : undefined;   // QA7 / QA34 (R360): something simply missing (filter, heater, lid, cover) is never a reason to hold the animal back; the Habitat card and Notes say it
       const fresh = lines(summaryOf(cand, units)).filter(l => !before.has(l.key) && !notChosen?.has(l.text)).sort((a, b) => (a.level === b.level ? 0 : a.level === 'problem' ? -1 : 1));
       // the care-level gate (the owner's own, not in the summary) still counts; everything else is the summary's
       const gate = c.level !== 'ok' && c.more.length === 0 && /^expertise:/.test(c.text) ? c : undefined;
