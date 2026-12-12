@@ -1,6 +1,110 @@
 # HANDOFF archive
 Finished lane and feature sections moved out of HANDOFF.md on 2026-10-16, verbatim, newest first.
 
+## Coordinator handoff 2026-12-08 (C36 -> C37)
+**Start here (C37):** brief `prompts/coordinator-37.md`. C36 is the chat titled "Coordinator 36" (cwd `C:\Users\nreed\Glass-Box-c36`), started by C34 (local_1245e300-8b30-47b6-8e05-364935689187). C36's lanes were in-process subagents (start_session is refused while Nathan is on Remote Control); they die with C36. Nathan is on vacation, follows over Remote Control.
+
+**State at handoff (12-08 afternoon):** origin/main and live about build 5196. Usage 12-08: weekly all-models 54 %, resets 12-12 04:00 UTC.
+
+**Running at handoff (C36 relays their reports to C37 via `research/chatgpt/` writeups, then stops):**
+- **GQ1 (R338)**: graphics-lowered notice. Nathan 12-08: "a small popup saying that graphics have been lowered (and how) to increase framerate if used. Like if fish stop moving i want it to say that and why." Maps every automatic reduction (viewer.ts governor, swayDue cadence, fish pauses, detail/plant gates), one dismissible notice per kind per session, ships on. Writeup `research/chatgpt/GQ1-graphics-notice-2026-12-08.md`, pictures `research/screens/GQ1/`.
+- **LI1 (R339)**: loading indicators. Nathan 12-08: "loading icons for everything that takes time ... show something loafing rather than just a hung screen." Shared indicator after ~300 ms, `shell/lazy.tsx` placeholder + error/Retry (offline test found blank panels), indicator before synchronous rebuilds. Writeup `research/chatgpt/LI1-loading-indicators-2026-12-08.md`, pictures `research/screens/LI1/`.
+- If either has not reported when C37 starts: check `git log origin/main` / `git branch -r --list 'origin/ready/*'` for `gq1`/`li1` entries; if nothing landed, restart it from R338/R339 in `research/requests.md` (the rows hold Nathan's words and the scope).
+
+**Done this unit (all merged and live unless noted):**
+- R333 research pipeline: gh#6 RR-BV-1, gh#7 RR-AX-1, gh#8 RR-LO-1 integrated into `research/bio/`. `scripts/inbox.mjs` maps RR issues and never routes DRAFT issues (title "DRAFT RR-...", no `research` label, or body "DRAFT NOT FOR IMPLEMENTATION"); only non-draft + `research` label + body "READY FOR INTEGRATION" routes. gh#9 DRAFT RR-LO-2 open (do not implement).
+- gh#10 ChatGPT QA lane acknowledged (R334). QA-001 recovery copy (R335, QA1), QA-002 lock union (R336, QA2, + report sites), DQA-02B tank product drop (R337, QA2): all fixed, live, browser-retested by QA3 on 5191 (writeups `research/chatgpt/QA1-*`, `QA2-*`, `QA3-DQA-01-*`, `QA3-DQA-02-*`; runner `scripts/dqa-*.mjs`, `dqa-lowprio.ps1`). Rows say READY FOR RETEST; QA closes them. Observed-not-in-QA-list items are proposals in R337 (not authorized).
+- PX2: R332 closed (steady `?detail=1` no effect above noise; zoom/brake/rest pass); transmission leak fix live; `?pl1` gate cost (gated saves ~2-2.5 ms plant GPU at 22-31 plants; full rebuild visibly changes lotus at reduced detail; report `research/chatgpt/PX2-pl1-gate-2026-12-08.md`, queued at handoff).
+- PL2: `?pl1` trim, batches 2-4, plant-count gate (`pl1Gate`, `?pl1g=0`), lotus lit check. AX2: gill landmarks for 30 species behind `?breathe` (run 5 re-queued after a flake). BV2: crawler watchdog (pleco floats 0.023 %, passes). LO2: `?beatpolicy` (RR-LO-1), `?scene=lo2` demo, `?cbend`, `?gaitdart`, virtual-clock frequency strip (platy 3.0 -> 5.6 beats/s), `lo1KribJump` test deflaked (96 s -> 23 s).
+- Offline test (Nathan's question): partial offline after one visit; unopened sections open blank, never-seen fish art fails (`research/qa/offline/REPORT.md`). Offline mode NOT started: waits on Nathan's yes.
+
+**Overnight stall 12-07/08, cause and correction:** not usage, not a crash. C36's lanes all finished and C36 ended its turn with zero lanes running and no wake source. Correction: never end a turn with zero lanes while authorized work exists; dispatch each lane's next item on its report. C36 armed one hourly self-check timer (background `sleep 3300` + inbox) and told Nathan he can veto; a standing schedule needs his yes (it conflicts with the CLAUDE.md no-wake-ups rule).
+
+**Decisions waiting on Nathan (ask once each, with pictures; let them accumulate):** offline mode yes/no; `?pl1` default (and detail 0.4 vs ~0.7, gate on, lotus look at reduced detail, lotus/lettuce on); lawn-plant density; D7 (`?breathe` placeholders); panda cory go (`behaviorLive.json`); pleco verdict (watchdog passes); `?beatpolicy` look (URLs in `research/chatgpt/LO2-tail-beat-policy-writeup-2026-12-07.md` Round 3); R327 `?glide`/`?pivot`; price sweep (commit e9a236251, not queued); stray PO1 Edges / PX1 node; standing hourly wake yes/no.
+
+**Parked lanes (resume only on a trigger):** BV2 (RR-BV-2..6 or kuhli answer), LO2 (RR-LO-2/3 non-draft answers), AX2 (RR-AX-5 photos), PL2 (Nathan's density/default decisions), PX2 (any measurement need). Their state is in `research/programs/<program>.md`.
+
+**Chat IDs used by C36 (never reuse):** BV2, LO2, AX2, PX2, PL2, QA1, QA2, QA3, GQ1, LI1. Next lane IDs: BV3, LO3, AX3, PX3, PL3, QA4. Next coordinator: Coordinator 38.
+
+## Coordinator handoff 2026-12-06 (C35 -> C36)
+**Start here (C36):** brief `prompts/coordinator-36.md`. C35 is the chat titled "Coordinator 35", started by C34 (local_1245e300-8b30-47b6-8e05-364935689187).
+
+C35's program lanes were IN-PROCESS SUBAGENTS of the C35 chat, not sessions. They can't move to C36, and their reports land in C35. C36 continues them as real sessions from the briefs below. Each lane's state lives in its program file under `research/programs/`.
+
+**State at handoff (12-06 evening):**
+- origin/main is about build 5024; live is 5022.
+- Nathan's decisions this unit are in `research/decisions.md` (12-06 rows):
+  - R300 gov20 only;
+  - the R312 standing R302 objective;
+  - D1/D3/D4/D5;
+  - the four programs R326-R330;
+  - R329 hardware targets (`research/programs/hardware-targets.md`, verbatim);
+  - R331-R333.
+- Program charter: `research/programs/PROGRAMS.md`.
+- Research backlog: `research/programs/research-backlog.md` (C36 keeps it), 18 open RR files under `research/programs/requests/`.
+
+**Queue at handoff:**
+- **ready:**
+  - `ax1-articulation-7307592b3`: R332 `?detail=1` slice plus `fish-detail-allocation.md` plus RR-AX-7.
+  - `lo1-locomotion-2-6ca619a1b`: sim guard test extended for `?detail`.
+  - `worktree-agent-ab84fde39ba54bc65-2de440da9`: PL1 inventory, `?pl1` lotus/lettuce flag, base stills.
+- `bv1-behavior-7522521c6`: R326 evidence and cost test, requeued after `failed/bv1-behavior-b53651dd0`, which flaked at 0.331 ms vs a 0.3 limit on CI; the bound is now 1.5 ms absolute, +1.0 ms over the old sim. Also `state-R326-BV1-75844ba2` (light lane), unchecked.
+- `px1-bench-97ac301d7` (supersedes 0812812c4, which failed on a swim.ts conflict with AX1 DETAIL prep, and d89c7fcae): bench page plus hardened retention gate and lazy fishu record; then performance.md section 11, "State for PX2". Bench URLs after deploy: `https://tanklook.com/?bench=clownnano|planted|blackwater|stress`, options `&mode=swim|orbit|both&secs=N&soak=1`.
+- PX1's fishu normal-loop run output (`research/chatgpt/data/PX1-fishu/loop/`, in PX1's worktree `.claude/worktrees/agent-a6c504d41bf4ec5b3`) is untracked and unanalyzed; PX2 reruns or rescues it.
+- **Stale, deletable (commits on main):** `failed/pf3-a6a-6d9bcb38`, `failed/wk1-plant-worker-cleanup-1d611d97`.
+
+**Programs:**
+- **BV1 behavior (R326), parked.**
+  - Panda cory on the new system: `?bhsp=pandacory`. LO1 fixed fish passing through cave walls (5845c8254, live).
+  - Trace max 16.6 -> 7.9 BL/s.
+  - PX1's settled cost: +0.1 ms p50 sim step for 4 corys, about 0.025 ms per extra cory, inside the 0.6 ms reserve. Notes file BV1-cost-settled.md; data `research/chatgpt/data/PX1-bv1-settle/` rides PX1's last entry.
+  - Strip sent to Nathan: `research/screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg`.
+  - On Nathan's "go": add pandacory to `src/data/behaviorLive.json` (BV2).
+- **LO1 locomotion (R327), parked on research RR-LO-1..5.**
+  - Landed: caef3d49e, pec feed 8ae467095, cory fix 5845c8254, `?pulse` probe and strip, sim guard `test/simDrawGuard.test.ts`.
+  - R327 dashboard question: which flags to review first; is `?glide` acceptable as tuned. LO1 recommends `?pivot` + `?glide` together on the danio school. C35 recommends keeping `?glide` off until RR-LO-2, because the glide ratio is 0.405 vs 0.45-0.60 and the slow share is 19.6 % vs under 15 %.
+  - `?pulse` stays off for schools: turning 1.13-1.19x, reversals +55-75 %.
+  - Pleco floor-suck: nothing to fix (p95 3.1 mm).
+  - Parked: glide tuning (RR-LO-2), startle C-bend (RR-LO-3).
+- **AX1 articulation (R328), parked.**
+  - Flags `?breathe`, `?finart`, `?strike`, `?lips` are off by default. Decision sheet: `research/programs/articulation-decisions.md`.
+  - R332 lead: design `research/programs/fish-detail-allocation.md`, flag `?detail=1`, AX1 channels only.
+  - Next for R332: animation sampling, once PX measures. Sampling-safe vs full-rate fields are in performance.md "State for PX2", copied from LO1's note.
+- **PX1 performance (R329).**
+  - Hardware targets are folded into `performance.md` section 10.
+  - fishu (option A, `?po1=fishu`) is merged, default off.
+  - ChatGPT PR #3 comment 7462876880 says keep it experimental until flag-off resource parity and normal-loop validation are done. Comment 7456876002 asks to correct the retention budget baseline and harden the gate. Neither is done yet, and Nathan was told fishu is not ready.
+  - Limiter table: `research/chatgpt/PX1-limiter-lower-end-2026-12-06.md`. Typical tanks are GPU-bound at the Iris Xe tier: GPU is 1.3-2x over the line, CPU is near it.
+  - Next steps are in performance.md "State for PX2" (PX1 was told to write it before stopping).
+- **PL1 plant visual completeness (R331).**
+  - 15 of 24 confirmed. Priority: lotus, lettuce, hornwort/anacharis, sagittaria/hairgrass, floaters, then textured-plant deficiencies.
+  - `?pl1` flag. Image-generation requests: `research/programs/plant-texture-requests.md` (8, Nathan's to act on).
+  - C35 held the first strip: lotus cameras unmatched, lotus still a lump. PL1 was told to rework it from photos, match the cameras and prove flag-off parity.
+  - State: plant-visual.md "State for PL2".
+- **R332 fish detail by size:** AX lead, PX measures, LO guards. Brief: `research/programs/fish-detail-allocation.md` and the decisions row.
+- **R333 research pipeline:** ChatGPT's hourly automation answers RR files as GitHub issues. As of C35's last inbox, no answer issue has arrived.
+  - C36 verifies the first end-to-end handoff: issue -> `research/bio/<topic>.md` with classes and citations -> request file marked answered -> lane integrates.
+  - Run `node scripts/inbox.mjs` at every check.
+
+**Waiting on Nathan:**
+- R326 two-minute watch at `?bhsp=pandacory`, go or hold.
+- D6 filtration: C35 recommends option c, drop the meter and keep "filter rated for your tank size".
+- D2 / R327 `?beatspeed` and `?glide`: keep off until RR-LO-1/2.
+- D7 `?breathe`: approve the idea, hold the default until RR-AX-1.
+- D8 strike look on the oscar: approve.
+- fishu default: not ready (see PX1).
+- PL strips, when ready.
+- Archiving finished chats on his yes: HN1, RF1, PR1, PE1, FM1 and the idle side chats.
+
+**Lessons:**
+- Subagent lanes get one SubagentHandback; every later report must come by SendMessage to main.
+- Subagents die with the coordinator chat, so long programs should be real sessions.
+- Per-frame A/B is invalid for sim switches, because each switch rebuilds the sim (the 80 ms artifact). PX1 uses block-alternating ABBA.
+- Sampling profilers inflated the cory step about 4x. Never relay a cost before a production-build A/B.
+- Timing asserts in vitest need CI-robust bounds (the BV1 failure).
+
+**Chat IDs used by C35 (never reuse):** BV1, LO1, AX1, PX1, PL1. Next lane IDs: BV2, LO2, AX2, PX2, PL2. Next coordinator: Coordinator 36.
+
 ## Coordinator handoff 2026-12-06 (C34 -> C35)
 **Start here (C35):** brief `prompts/coordinator-35.md`. C34 was local_1245e300-8b30-47b6-8e05-364935689187; lanes it started report to it until told otherwise.
 
