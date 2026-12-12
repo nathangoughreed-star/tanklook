@@ -2,7 +2,7 @@
 
 Charter: `research/sprint-2026-12-11/CHARTER.md` (proposal + ChatGPT Revision 1: `research/chatgpt/SPRINT2-proposal-writeup-2026-12-10.md`). Run by Coordinator 39 (lanes FC1 to PL4) and Coordinator 40 (QA24 to QA31, finish). Deadline: weekly reset 2026-12-12 04:00 UTC. Ledgers (outside the repo, in C34's shared notes folder): `C39-sprint2-ledger.md`, `C40-sprint2-ledger.md`.
 
-**Status of this file:** written by C40 at ~19:50 UTC while the last nine entries were still in the merge train; the "Queue" column is updated at the end (see "Final queue state").
+**Status of this file:** drafted by C40 at ~19:50 UTC, completed at ~01:55 UTC on 12-12 (final queue state below).
 
 ## 1. Asked vs done
 
@@ -25,7 +25,7 @@ Charter: `research/sprint-2026-12-11/CHARTER.md` (proposal + ChatGPT Revision 1:
 | QA19 | Generic "I have this" owned flag; kit swap keeps Must-use / owned gear; Equipment "Use" on a kit tank asks first (breakNote), one undo | `QA19-owned-and-kit-fixes-writeup-2026-12-11.md`; 974 tests at block 3 |
 | QA21 | Animal cards show a neutral placeholder, never an old model's still, while the approved model loads; race fix (look + readiness from one snapshot) | `QA21-card-model-flash-writeup-2026-12-11.md`; live picture `research/screens/QA27/qa21-animals-picker-slow4g-live.jpg` (12 frames, no old still, by eye) |
 | QA22 | Flank line on fish without mouth anatomy removed (uMoY.w default 0); 5 models ghost-cleaned | `QA22-ghost-fin-writeup-2026-12-11.md`; `research/screens/QA27/qa22-*-before-vs-live.jpg` |
-| QA24 | Marine default total prices the inferred skimmer by size (same path as explicit gear): 16 gal $664 -> $498, 40 gal $826 -> $746, 90 gal $1,247 -> $1,274; freshwater unchanged | `QA24-marine-skimmer-price-writeup-2026-12-11.md`, `data/QA24-skimmer/before-after.json` |
+| QA24 | Marine default total prices the inferred skimmer by size (same path as explicit gear): 16 gal $664 -> $498, 40 gal $826 -> $746, 90 gal $1,247 -> $1,274; freshwater unchanged; example pins: reef $3,673.97 -> $3,664.22, clownnano $1,606.36 -> $1,456.82 (only the skimmer line moves) | `QA24-marine-skimmer-price-writeup-2026-12-11.md`, `data/QA24-skimmer/before-after.json` |
 | QA25 | Kit tank: "I have this" records ownership only (never installs, never asks); "Must use" of a non-kit item asks, Yes leaves the kit in one undo | `QA25-kit-owned-mustuse-writeup-2026-12-11.md` |
 | QA29 | Planted tank with zero modeled nitrate rise: "none needed for nitrate" + routine 10 % a week + ammonia note (was "under 1% a week" / "rises 0.0") | `QA29-nitrate-zero-maintenance-writeup-2026-12-11.md` |
 | QA31 | Installing a filter of another kind (e.g. hang-on in place of a kit's internal) survives reload; Tech menu product pick now changes the row kind | `QA31-kit-leave-filter-reload-writeup-2026-12-11.md` |
@@ -36,7 +36,7 @@ Charter: `research/sprint-2026-12-11/CHARTER.md` (proposal + ChatGPT Revision 1:
 |---|---|---|---|
 | `?propcost` | QA20 (+b2), QA28 | Discover proposal cost shown before Apply, priced by the same `prepareProposal` as Apply; phone chip "$80 -> $886"; cost drawer keeps the idea | experimental (ChatGPT 7624197494) |
 | `?fitpick` / `?fitstart` / `?fitgear` | QA30 (split of QA7's `?fitgear`) | A: picker ignores unchosen gear; B: animal door starts a freshwater tank with lid / filter / heater; `?fitgear` = both, every tank kind | waiting on Nathan (A rec yes; B rec freshwater only; marine B held) |
-| `?roundstalk` | PL4 | 5-sided tapered stalks for rosette leaves; fewer verts for most presets; ABBA no cost (CPU only) | waiting on Nathan; picture `research/screens/QA27/pl4-roundstalk-off-vs-on-z4.jpg` |
+| `?roundstalk` | PL4 | 5-sided tapered stalks for rosette leaves; fewer verts for most presets; ABBA no cost (CPU only) | **REJECTED by Nathan 12-11** on the close-up `research/screens/QA27/pl4-roundstalk-off-vs-on-z4.jpg`: "vastly inferior to the existing method". Stays off; removal of the code awaits his answer |
 | `?gapmatch`, `?grainmax=60000` | QA23 (+b2) | Gravel gap colour matched to the stones; higher grain cap | keep off (ChatGPT 7632011174); +3 to +5 ms mean at 75 / 125 gal |
 | `?nitrogen` | NM1 | v2 nitrogen numbers | keep off pending calibration |
 
@@ -55,24 +55,24 @@ All lanes ran as background `lane` subagents on **Sonnet** (no allow-opus file e
 | PX6 | medium | 99 min (95 holding the browser lock) | ~146k | n/r |
 | QA20 / b2 | medium | 14 min / n/r | ~132k / n/r | n/r |
 | QA21 / b2, QA22 / b2 / b3, QA23 b1, PL4 | medium | n/r | n/r | n/r |
-| QA24 | default | 9.4 min | 108k | 28 |
+| QA24 (+ requeue fix) | default | 9.4 + 2.6 min | 120k cumulative | 49 |
 | QA25 / b2 | default | 2.6 + ~4.6 min | 109k cumulative | 19-21 |
-| QA26 | default | ~25 min | 150k | 52 |
+| QA26 b1 / b2 | default | ~25 / ~16 min | 150k / 202k cumulative | 52 / 51 |
 | QA27 | default | 31 min | 172k | 107 |
-| QA28 | default | 25 min | 121k | 66 |
+| QA28 (+ requeue fix) | default | 25 + 1 min | 124k cumulative | 71 |
 | QA29 | default | 5.5 min | 106k | 27 |
 | QA30 | default | 3.6 min | 92k | 25 |
 | QA31 | default | 3.7 min | 92k | 24 |
-| QA23 b2 | default | ~20 min | 138k | 54 |
+| QA23 b2 (+ conflict fix) | default | ~20 + 1 min | 143k cumulative | 59 |
 
-**Weekly usage (all models):** 65 % at 12-11 01:09 UTC (C38), 69 % at C39 start, 72 % mid-run, 74 % at C40 start (19:15 UTC), 76 % at 19:47 UTC. Sprint 2 so far: about 7 points of the weekly bucket. Fable bucket 4 % -> 8 % (not used by lanes). Paid usage: $0.00. The 93 % step-down and 95 % stop were never close. (C39's ledger clock read ~2-4 h ahead of UTC in its later entries; order is reliable, absolute times are not.)
+**Weekly usage (all models):** 65 % at 12-11 01:09 UTC (C38), 69 % at C39 start, 72 % mid-run, 74 % at C40 start (19:15 UTC), 76 % at 19:47 UTC, 76 % at 01:45 UTC on 12-12. Sprint 2 total: about 7 points of the weekly bucket. Fable bucket 4 % -> 8 % (not used by lanes). Paid usage: $0.00. The 93 % step-down and 95 % stop were never close. (C39's ledger clock read ~2-4 h ahead of UTC in its later entries; order is reliable, absolute times are not.)
 
 ## 5. Decisions and questions for Nathan (not decided by any AI)
 
 1. `?fitpick` (A) default on? Rec yes. `?fitstart` (B) default on for freshwater? Rec yes; marine B stays held (ChatGPT: skimmer fix addresses one artifact, not marine suitability).
 2. CO2 mist look: still dots / mist / denser (default stays off).
 3. After leaving a kit, drop the Must-use lock on the old kit filter? (QA19 / QA25 leave it.)
-4. `?roundstalk` default on? (picture sent)
+4. `?roundstalk`: REJECTED by Nathan (12-11). Open: remove the code, or leave it off?
 5. NM1 owner items: plant uptake rates (0.7 / 0.5 / 0.5x of the research note), an overloaded filter lowering nitrate, tap nitrate >= target treated as failure.
 6. R354 rooted plant with no substrate: on hold by Nathan.
 7. Gravel: pea gravel hits the 30k grain cap in 21 catalogue tanks under 40 gal (cover 0.83 on the 30 gal breeder vs 1.6 normal); `?grainmax` costs +3 to +5 ms. Likely the cause of R355's sparse look.
@@ -108,4 +108,22 @@ All lanes ran as background `lane` subagents on **Sonnet** (no allow-opus file e
 
 ## Final queue state
 
-(filled in at the end)
+State at 01:50 UTC 12-12: origin/main = live = build 5482.
+
+| Entry | Lane | State |
+|---|---|---|
+| dp1b, pl4, qa22, qa21b, qa23, ch2b, qa22b, qa22c | C39 lanes | landed before C40 (build 5447) |
+| QA25 b1 / b2 | kit own / Must-use | live |
+| QA30 | fitgear split | live (flags off) |
+| QA29 | nitrate-zero wording | live |
+| QA31 | cross-kind filter reload | live |
+| QA26 b1 | profile helper, 215 scripts | live |
+| QA27 | pictures | live (docs) |
+| QA24 | marine skimmer price | failed once (example pins), fixed, live |
+| QA28 | `?propcost` phone | failed once (test used node:fs), fixed, live; flag-off markup no longer covered by a test |
+| QA23 b2 | gravel verify | failed once (conflict), fixed, live |
+| QA26 b2 | owned profile root + lease (ChatGPT 7636970896 High) | FAILED on Linux CI (adopted-pid test); lane fixing; if not green by 04:00 it carries over |
+
+**ChatGPT reviews received during C40:** 7632011174 (DP1 + CH2 + QA23, ACTION, acted on: QA24 scope, QA25 b2, QA29, QA30, QA23 b2), 7636970896 (QA26, ACTION, acted on: QA26 b2). No review yet for QA22, PL4 (watchers timed out after 240 min; PL4 moot after Nathan's rejection), QA24, QA25, QA28, QA29, QA30, QA31 (packets submitted; QA24 / QA28 packets follow this writeup).
+
+**Coordinator note:** C40's landing watcher on QA24 timed out instead of firing when the entry landed, so C40 sat idle ~22:45-01:45 UTC; nothing was lost (all entries landed by themselves), but the final writeup and summary came ~3 h later than they could have.
