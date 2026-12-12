@@ -67,6 +67,15 @@ function Habitat({ v, aq, onFix }: { v: HabitatView; aq?: boolean; onFix?: (p: F
         </div>
       ))}
       {v.waterNotes.map(t => <div class="hint" data-waternote>{t}</div>)}
+      {v.nitrate ? (
+        <div class="dbar" data-nitrate>
+          <div class="cap">Nitrate and water changes</div>
+          <div class="drow"><span>{v.nitrate.change.label}</span><b data-nitrate-value>{v.nitrate.change.value}</b></div>
+          {v.nitrate.change.note ? <div class="hint" data-nitrate-note>{v.nitrate.change.note}</div> : null}
+          <div class="hint" data-nitrate-rise>{v.nitrate.rise}</div>
+          <div class="hint" data-nitrate-caveat>{v.nitrate.caveat}</div>
+        </div>
+      ) : null}
       {v.cats.length ? <div class="cap">By topic</div> : null}
       {v.cats.map(c => (
         <div class="dcat">
