@@ -122,8 +122,10 @@ State at 01:50 UTC 12-12: origin/main = live = build 5482.
 | QA24 | marine skimmer price | failed once (example pins), fixed, live |
 | QA28 | `?propcost` phone | failed once (test used node:fs), fixed, live; flag-off markup no longer covered by a test |
 | QA23 b2 | gravel verify | failed once (conflict), fixed, live |
-| QA26 b2 | owned profile root + lease (ChatGPT 7636970896 High) | FAILED on Linux CI (adopted-pid test); lane fixing; if not green by 04:00 it carries over |
+| QA26 b2 | owned profile root + lease (ChatGPT 7636970896 High) | failed once on Linux CI (adopted pid not reaped after an unlocked dir delete; zombie pids), fixed, landed 2e046ce5f before 04:00 |
 
 **ChatGPT reviews received during C40:** 7632011174 (DP1 + CH2 + QA23, ACTION, acted on: QA24 scope, QA25 b2, QA29, QA30, QA23 b2), 7636970896 (QA26, ACTION, acted on: QA26 b2). No review yet for QA22, PL4 (watchers timed out after 240 min; PL4 moot after Nathan's rejection), QA24, QA25, QA28, QA29, QA30, QA31 (packets submitted; QA24 / QA28 packets follow this writeup).
+
+**Tooling note:** `scripts/dep-watch.mjs queue --entry` timed out twice (QA24, QA26 b2) although both entries landed: it does not detect a landing. Fix before relying on it.
 
 **Coordinator note:** C40's landing watcher on QA24 timed out instead of firing when the entry landed, so C40 sat idle ~22:45-01:45 UTC; nothing was lost (all entries landed by themselves), but the final writeup and summary came ~3 h later than they could have.
