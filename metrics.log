@@ -211,3 +211,4 @@
 2026-12-11T23:00:00Z run=48892661419 result=red-1 entries=1 wall_s=493
 2026-12-12T02:01:28Z run=48915003960 result=green entries=1 landed=f079a9ca wall_s=858 oldest_entry_age_s=0 attempts=0
 2026-12-12T23:44:59Z run=49040643900 result=green entries=1 landed=57b9c64a wall_s=746 oldest_entry_age_s=0 attempts=0
+2026-12-12T23:58:43Z run=49041854587 result=green entries=2 landed=56c6bad8 wall_s=775 oldest_entry_age_s=0 attempts=0
