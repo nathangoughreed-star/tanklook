@@ -1,0 +1,110 @@
+[
+ {
+  "kind": "planted",
+  "flag": "off",
+  "vname": "412",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": null,
+  "console": []
+ },
+ {
+  "kind": "planted",
+  "flag": "on",
+  "vname": "412",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": "NITRATE AND WATER CHANGES\nNitrate-only water change\nnone needed for nitrate\nnitrate only: the model has the plants taking up the fishes' nitrogen, so waste adds no nitrate to remove. The routine 10 % a week still applies (hardness, organics, phosphate), and ammonia is a separate line (see the filter load above). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species.\nModeled nitrate rise from the animals: 0 mg N/L a week (the plants take it).\nRough figures: animals ±40 %, plant and bacteria rates from few studies.",
+  "console": []
+ },
+ {
+  "kind": "unplanted",
+  "flag": "off",
+  "vname": "412",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": null,
+  "console": []
+ },
+ {
+  "kind": "unplanted",
+  "flag": "on",
+  "vname": "412",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": "NITRATE AND WATER CHANGES\nNitrate-only water change\n14% a week\nnitrate alone, to hold about 40 ppm; the routine 10 % a week still applies (hardness, organics, phosphate). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species.\nNitrate rises about 1.3 mg N/L a week.\nRough figures: animals ±40 %, plant and bacteria rates from few studies.",
+  "console": []
+ },
+ {
+  "kind": "marine",
+  "flag": "off",
+  "vname": "412",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": null,
+  "console": []
+ },
+ {
+  "kind": "marine",
+  "flag": "on",
+  "vname": "412",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": "NITRATE AND WATER CHANGES\nNitrate-only water change\n19% a week\nnitrate alone, to hold about 40 ppm; the routine 10 % a week still applies (hardness, organics, phosphate). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species.\nNitrate rises about 1.8 mg N/L a week.\nRough figures: animals ±40 %, plant and bacteria rates from few studies.",
+  "console": []
+ },
+ {
+  "kind": "planted",
+  "flag": "off",
+  "vname": "desktop",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": null,
+  "console": []
+ },
+ {
+  "kind": "planted",
+  "flag": "on",
+  "vname": "desktop",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": "NITRATE AND WATER CHANGES\nNitrate-only water change\nnone needed for nitrate\nnitrate only: the model has the plants taking up the fishes' nitrogen, so waste adds no nitrate to remove. The routine 10 % a week still applies (hardness, organics, phosphate), and ammonia is a separate line (see the filter load above). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species.\nModeled nitrate rise from the animals: 0 mg N/L a week (the plants take it).\nRough figures: animals ±40 %, plant and bacteria rates from few studies.",
+  "console": []
+ },
+ {
+  "kind": "unplanted",
+  "flag": "off",
+  "vname": "desktop",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": null,
+  "console": []
+ },
+ {
+  "kind": "unplanted",
+  "flag": "on",
+  "vname": "desktop",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": "NITRATE AND WATER CHANGES\nNitrate-only water change\n14% a week\nnitrate alone, to hold about 40 ppm; the routine 10 % a week still applies (hardness, organics, phosphate). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species.\nNitrate rises about 1.3 mg N/L a week.\nRough figures: animals ±40 %, plant and bacteria rates from few studies.",
+  "console": []
+ },
+ {
+  "kind": "marine",
+  "flag": "off",
+  "vname": "desktop",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": null,
+  "console": []
+ },
+ {
+  "kind": "marine",
+  "flag": "on",
+  "vname": "desktop",
+  "opened": "ok",
+  "title": "Habitat check",
+  "nitrateBlockText": "NITRATE AND WATER CHANGES\nNitrate-only water change\n19% a week\nnitrate alone, to hold about 40 ppm; the routine 10 % a week still applies (hardness, organics, phosphate). The 40 ppm target is a ceiling, not a safe level: a review (Camargo et al. 2005) found that about 44 ppm (10 mg N/L) can harm freshwater invertebrates, fish and amphibians over long exposures, and suggests about 9 ppm (2 mg N/L) for the most sensitive species.\nNitrate rises about 1.8 mg N/L a week.\nRough figures: animals ±40 %, plant and bacteria rates from few studies.",
+  "console": []
+ }
+]

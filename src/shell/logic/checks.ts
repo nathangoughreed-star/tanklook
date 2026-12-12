@@ -12,7 +12,8 @@ import { roomWorking, type RoomWorking } from '../../ui/logic/room';
 import { bar as barOf } from '../../ui/logic/habitat';
 import { briefOf } from './brief';
 import { whyOf, type WhyData, type WhyKey } from './why';
-import { tileState, topBy, tankSizeLine, type Bar, type TileState, type TopRow } from '../../ui/logic/habitat';
+import { tileState, topBy, tankSizeLine, nitrateView, type NitrateView, type Bar, type TileState, type TopRow } from '../../ui/logic/habitat';
+import { nitrateRowsOn } from '../../scene/nitrateFlag';
 import { waterNotes } from '../../scene/waterNotes';
 import { getSpecies } from '../../data/species';
 import { stockSummary, type StockSummary, type CatLevel } from '../../ui/stockSummary';
@@ -58,6 +59,8 @@ export interface HabitatView {
   cats: { label: string; word: string; tone: Tone; items: { text: string; /** R242: the one plain line (the full text is behind the tap) and the changes that would clear it */ short: string; how: string[]; /** HV: the one-click fix that states its effect (shell/logic/lifeFix.ts), for a missing heater or filter */ fix?: FixPlan; /** R117: the "Fix it" button's destination, when the row has an obvious section */ go?: GoTarget }[] }[];
   bars: { key: string; label: string; bar: Bar; tone: Tone; top: TopRow[]; topLines: string[]; /** HV: the Room bar's working: ticks at 75 and 100, the count-as line, the headroom */ room?: RoomWorking; /** SX1 (R152): the per-species working, computed when opened */ why?: () => WhyData }[];
   warnings: { tone: Tone; text: string; short: string; how: string[] }[];
+  /** QA33 (R357): the nitrate and water-change rows; present only under `?nitrate` (scene/nitrateFlag.ts), absent otherwise so the drawer is unchanged */
+  nitrate?: NitrateView;
   /** B-22 (R313): the pH-aware ammonia and blackwater notes for the stocked species (scene/waterNotes.ts); text only, no verdict */
   waterNotes: string[];
   reason: string;
@@ -97,6 +100,7 @@ export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMe
   const sc = (() => { try { const sp = standOf(S); return sp ? standCheck(sp, filledLb(S), volume(S.tank).gallons) : undefined; } catch { return undefined; } })();
   if (sc) warnings.push({ tone: sc.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: sc.text, ...briefOf(sc.text) });
   return {
+    ...(!empty && nitrateRowsOn() ? (() => { const nitrate = nitrateView(r.nitrogen); return nitrate ? { nitrate } : {}; })() : {}),
     empty, tank: S, waterNotes: empty ? [] : waterNotes([...new Set(S.fish.map(f => f.species))].flatMap(id => { const x = getSpecies(id); return x ? [x] : []; })), support: empty ? [] : support, pill, sizeLine: tankSizeLine(S, r, units), reason: st.reason, warnings, bars,
     cats: empty ? [] : sm.cats.map(c => ({ label: c.label, word: c.word, tone: TONE[c.level], items: c.items.map(i => ({ text: i.text, ...briefOf(i.text), ...(i.support && fixes[i.support] ? { fix: fixes[i.support] } : {}), ...(i.go ? { go: i.go === 'lid' ? GO_LID : i.go === 'heater' ? GO_HEATER : GO_FILTER } : {}) })) })),
   };

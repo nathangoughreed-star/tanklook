@@ -17,7 +17,7 @@ import type { Store } from '../scene/store';
 import { tankView } from '../render/tankView';
 import { GAUGE_TIP, gaugeStyle } from './gauge';
 import { stockSummary, summaryHtml, minWarnings, toUnits, type MinWarn } from './stockSummary';
-import { topBy, tileState, nitrogenRows, overLine, forkDue, fromUnits, tankSizeLine, fmtLen as fmt, fmtBox, type Bar, type TopRow, type SpaceFork } from './logic/habitat';
+import { topBy, tileState, nitrogenRows, nitrateRiseLine, overLine, forkDue, fromUnits, tankSizeLine, fmtLen as fmt, fmtBox, type Bar, type TopRow, type SpaceFork } from './logic/habitat';
 export { minWarnings, toUnits, type MinWarn };
 export { NEAR_FULL, bar, topBy, MIN_WORD, minBar, topMin, tankSizeLine, spaceReason, tileState, mg, nitrogenRows, waterChangeText, forkDue, fromUnits, overLine,
   type Level, type Bar, type TopRow, type TileState, type NRow, type SpaceFork } from './logic/habitat';
@@ -119,7 +119,7 @@ export function attachFullnessTile(viewer: Viewer, store: Store, opts: FullnessO
       const seg = (cls: string, g: number) => g > 0 ? `<i class="${cls}" style="width:${g / n.tan * 100}%"></i>` : '';
       nBody.innerHTML = `<div class="ftNSplit" aria-hidden="true">${seg('p', n.byPlants)}${seg('b', n.byBacteria)}${seg('u', n.unprocessed)}</div>`
         + nitrogenRows(n).map(x => `<div class="ftNRow"><span>${esc(x.label)}</span><b>${esc(x.value)}</b></div>${x.note ? `<div class="ftNNote">${esc(x.note)}</div>` : ''}`).join('')
-        + `<div class="ftNNote">${n.nitrateMgNPerWeek > 0 ? `Nitrate rises about ${n.nitrateMgNPerWeek.toFixed(1)} mg N/L a week.` : 'Modeled nitrate rise from the animals: 0 mg N/L a week (the plants take it).'}</div>`
+        + `<div class="ftNNote">${nitrateRiseLine(n)}</div>`
         + `<div class="ftNNote">${st.filter === 'filterless' ? 'With no filter the bacteria build up on the surfaces slowly: let the plants grow in and add the animals a few at a time.' : 'A new filter has no bacteria yet: cycle it (about 4-6 weeks, ammonia and nitrite at 0) before the full stock goes in.'}</div>`
         + waterNotes([...new Set(S.fish.map(f => f.species))].flatMap(id => { const x = getSpecies(id); return x ? [x] : []; })).map(t => `<div class="ftNNote">${esc(t)}</div>`).join('')
         + `<div class="ftNNote ftNCaveat">Rough figures: animals ±40 %, plant and bacteria rates from few studies.</div>`;

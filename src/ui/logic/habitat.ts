@@ -8,7 +8,7 @@ import { spaceFit, tankExtent, type SpaceFit } from '../../scene/space';
 import { IDEAL_MAX, isOver, plural, type Stocking } from '../../scene/stocking';
 import { MIN_SLACK_PCT } from '../../scene/animalfit';
 import { minDataOf, tankMinimum, type MinLine, type TankMinimum } from '../../scene/tankMin';
-import { NO3_TO_N, PLANT_SHARE_FILTERLESS, PLANT_SHARE_MAX, type Nitrogen } from '../../scene/nitrogen';
+import { NO3_TO_N, PLANT_SHARE_FILTERLESS, PLANT_SHARE_MAX, nitrogenV2, type Nitrogen } from '../../scene/nitrogen';
 import { filterState, type FilterState } from '../../scene/tech';
 import dd from '../../data/demand-defaults.json';
 import type { SpaceLimit, TankSetup, Units } from '../../scene/types';
@@ -126,10 +126,28 @@ export function nitrogenRows(n: Nitrogen): NRow[] {
   rows.push({ label: 'Nitrate-only water change', ...waterChangeText(n) });
   return rows;
 }
+/** The modeled nitrate rise from the animals, as one line (the tile and the Habitat drawer's nitrate row say it the same way). */
+export const nitrateRiseLine = (n: Nitrogen): string => n.nitrateMgNPerWeek > 0 ? `Nitrate rises about ${n.nitrateMgNPerWeek.toFixed(1)} mg N/L a week.` : 'Modeled nitrate rise from the animals: 0 mg N/L a week (the plants take it).';
+/** The tile's last line: how rough the numbers are (the same words as the literal in ui/fullnessTile.ts, which test/ch2-challenge.test.ts N7 reads from that file; test/qa33-habitat-nitrate-rows.test.ts checks they match). */
+export const NITROGEN_CAVEAT = 'Rough figures: animals ±40 %, plant and bacteria rates from few studies.';
+/** QA33 (R357, `?nitrate`): what the Habitat drawer's "Nitrate and water changes" block shows: the nitrate-only water change row (the tile's own copy), the modeled rise line and the rough-figures caveat. */
+export interface NitrateView { change: NRow; rise: string; caveat: string }
+export function nitrateView(n: Nitrogen): NitrateView | undefined {
+  if (!(n.tan > 0)) return undefined;   // no animals making ammonia: nothing to say (the tile hid its nitrogen block the same way)
+  return { change: { label: 'Nitrate-only water change', ...waterChangeText(n) }, rise: nitrateRiseLine(n), caveat: NITROGEN_CAVEAT };
+}
 const pctText = (p: number) => p === Infinity ? 'over 999' : String(Math.round(p));
 /** The nitrate-only weekly water change in Decision 2's three states (research/tank-minimum-first-principles.md), beside the 10 % routine floor. */
 export function waterChangeText(n: Nitrogen): { value: string; note: string } {
+  const t = waterChangeBase(n);
+  // R358 (?nitrogen only): an overloaded filter leaves ammonia unprocessed, and that is not nitrate: say so beside the figure so a smaller water change is not read as a healthier tank
+  return nitrogenV2() && n.ammoniaPercent > 100 ? { ...t, note: `${t.note} ${OVERLOAD_CAVEAT}` } : t;
+}
+export const OVERLOAD_CAVEAT = 'The filter is over its limit here: unprocessed ammonia is shown separately and is not counted in the water-change figure.';
+function waterChangeBase(n: Nitrogen): { value: string; note: string } {
   const w = n.waterChange, tap = w.tapMgN > 0 ? ` with tap water at ${Math.round(w.tapMgN / NO3_TO_N)} ppm` : '';
+  // R358 (?nitrogen only): the tap water already misses the target and this stock adds no nitrate: not a failure and no percentage (never Infinity)
+  if (w.state === 'source-limited') return { value: 'none added by this stock', note: `your tap water is already at or above the target; this stock adds no nitrate. The tap reads ${Math.round(w.tapMgN / NO3_TO_N)} ppm against the 40 ppm target. Nitrate only: water changes cannot lower what the tap water brings (RO/DI water or a nitrate-removing resin would), and the routine ${Math.round(ROUTINE_FLOOR * 100)} % a week still applies (hardness, organics, phosphate).` };
   if (w.state === 'failure' && w.why === 'tap') return { value: 'cannot be met', note: `the tap water's nitrate (${Math.round(w.tapMgN / NO3_TO_N)} ppm) is at or above the 40 ppm target, so water changes cannot bring it down: use RO/DI or a nitrate-removing resin, or test the tap again` };
   if (w.state === 'failure') return { value: `${pctText(w.uncappedPct)}% a week`, note: `more than two 50 % changes a week${tap}: the stock makes more nitrate than water changes can hold near 40 ppm. Less stock or more plants. ${NITRATE_EVIDENCE}` };
   if (w.state === 'high') return { value: `${pctText(w.uncappedPct)}% a week`, note: `high maintenance: over 50 % in one change. Two changes of about ${Math.round(w.perChangePct)}% a week hold about 40 ppm${tap}, or less stock. ${NITRATE_EVIDENCE}` };
