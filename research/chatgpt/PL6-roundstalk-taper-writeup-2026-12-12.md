@@ -1,6 +1,6 @@
 # PL6: refined ?roundstalk (taper), 2026-12-12
 
-Status: CODE QUEUED, PICTURES AND PERF NOT YET MEASURED (see "Not validated"). `?roundstalk` stays default OFF (Nathan 12-12, R362: round stems are kept, they need refining, he looks again before any default change).
+Status: queued with pictures and perf. `?roundstalk` stays default OFF (Nathan 12-12, R362: round stems are kept, they need refining, he looks again before any default change).
 
 ## Asked vs done
 Asked (Nathan, after the PL5 sheets): refine the crude round stalk with taper; (1) real taper plus smooth blend into the blade, (2) diameter from blade width / plant proportion with a floor, (3) colour from the blade base with a paler/greener crown, (4) rounder section if vertices allow; flag-off byte-identical; vertex report; perf-ab; three-column sheets.
@@ -21,12 +21,26 @@ Most presets end within about +-5% of flag-off. The cost is concentrated in the 
 ## Tests
 `npx vitest run test/plantRoundStalk.test.ts`: 4 passed (flag-off hashes unchanged; flag-on finite; taper monotonic non-increasing, top diameter = blade base width when in range, floor 1.6 mm; old and new both build and differ). `npm run build` passes.
 
-## Seen in earlier renders (NOT the final code, so provisional)
-Before the last colour and width tweaks (x0.62 brightness, 30% width cap) the new stalk was clearly better than the old tube on long-stalk plants (monstera, anthurium) but too wide, flat-looking and olive-yellow against dark blades on sword, crypt and ozelot. The tweaks target exactly that; the result has not been looked at. No per-preset verdict is claimed here.
+## Pictures (research/screens/PL6/, rendered from the final code, code commit aff2bd5)
+Three columns: flat (off) | old round (PL4) | NEW. Side `pl6-side-1.jpg` (sword, ozelot, crypt, anubias), `pl6-side-2.jpg` (fern, lotus, monstera, anthurium); three-quarter `pl6-tq-1.jpg`, `pl6-tq-2.jpg`; base close-ups `pl6-base-1.jpg` (sword, ozelot, crypt), `pl6-base-2.jpg` (anubias, monstera, anthurium); three-quarter close-ups `pl6-baseq-1.jpg`, `pl6-baseq-2.jpg`. Each under 0.35 MB.
+
+## Verdict per preset (new vs flat; my judgment from the pictures, Nathan decides)
+- sword: better than the old tube; versus flat about the same to slightly better. Stalks now taper, dark and matched to the blade; no bright wedge, no hairline. Stalks read a little busier than flat at the very base.
+- ozelot: same as flat, clearly better than old round (no dark wiry tube, no colour jump).
+- crypt: same as flat; close-up base is slightly olive/greener than the orange blades and the stalks are chunkier than flat. Still the weakest preset.
+- anubias: slightly better than flat (visible round stalks with taper), same colour.
+- monstera: better (long stalks keep thickness at the crown and narrow to the blade).
+- anthurium: better (same reasons).
+- fern, lotus: same (not looked at closely; no regression seen at this size).
+Where still bad: crypt base colour (olive against orange) and stalk bulk at the crown at close-up; the crown colour shift is a guess at real petioles and was not checked against a photo.
+
+## Perf (rosette scene, 16 rounds x 15-frame blocks, ABBA, A/A control, via lowprio; headless Edge, ANGLE D3D11)
+Median frame ms (ratio to off1): off1 13.10 (1.000); off2 = A/A control 12.40 (0.956); old PL4 round 11.50 (0.848); new 12.30 (0.933); p95: 19.4 / 19.6 / 19.9 / 22.3.
+Headline: no cost detected. The A/A control alone moved 4.4%, and new is within that kind of noise of off. The p95 for new is higher (22.3 vs 19.4 ms), a single run on a shared machine, inconclusive; this is CPU draw submission only, not GPU time. Raw: research/chatgpt/data/PL6-roundstalk-taper/perf-ab-raw.json. Command in Reproduce.
 
 ## Not validated
-- Pictures: the final three-column sheets are not rendered. The browser and heavy locks were held by other lanes (BB4, QA35) for over 90 minutes, so the render queued behind them never started. Any files in research/screens/PL6/ may predate the final code and are not committed.
-- Perf: perf-ab ABBA with A/A control not run (same lock reason). Vertex counts are the only cost evidence; no CPU or GPU cost is claimed either way.
+- Only one seed and one camera set per preset; presets not in the sheets (about 14) were not looked at, only vertex-counted.
+- Perf is a screening: effects under about 10% are inconclusive; GPU time not measured.
 - Rounder than 6 sides was not attempted.
 
 ## Reproduce
@@ -34,4 +48,4 @@ Before the last colour and width tweaks (x0.62 brightness, 30% width cap) the ne
 - Perf: `node scripts/perf-ab.mjs --builds off1=http://127.0.0.1:<port>/,off2=http://127.0.0.1:<port>/?aa=1,old=http://127.0.0.1:<port>/?roundstalk=1&roundstalkv1=1,new=http://127.0.0.1:<port>/?roundstalk=1 --scenes research/chatgpt/data/PL4-stalks/pl4-rosette-scene.json --rounds 16 --block 15`
 
 ## Queue entry
-See the final line of the lane report (ready/ branch name); status at writing: queued.
+Code: ready/worktree-agent-a363d94d3ffd763e4-aff2bd554 (queued). Pictures, perf data and this writeup update: second queue entry from the same branch.
