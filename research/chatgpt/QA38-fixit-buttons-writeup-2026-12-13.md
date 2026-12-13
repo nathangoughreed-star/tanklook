@@ -17,9 +17,10 @@ Asked (Nathan 12-13): "for every warning or need, remember we want a button to a
 | Filter not chosen (Habitat, Notes) | yellow | YES (Habitat existed; Notes row new) | Generic filter the tank would have got. |
 | Needs a lid / open top (Habitat, Notes) | yellow with needwarn (red if ?needwarn=0) | YES (Habitat new; Notes group button existed) | "Add a glass/mesh top (about $)". |
 | Group below advised size, "group of 1" (Habitat Social, Notes) | yellow | YES (new) | "Add N more X" up to the normal start group; refused (no button) for sexed, pair, solo, fighting species, or if it would overfill the tank. |
-| Sex ratio off / unpaired pair (Social) | yellow | no | needs a choice of sex or pair, not a plain add. Open question. |
+| Sex ratio: "Your mix is short on females" / "has no males" (Habitat Social, Notes) | yellow | YES (R372) | "Add N females" (or "Add 1 male"): the smallest number that clears the ratio line, new animals marked by sex (`gender`, and `sex` for species with a female row); refused if the tank would overfill. |
+| Sex ratio: "Your mix has males / has females" (species kept all one sex); an unpaired pair of a pair species | yellow | no | adding cannot decide it: the cure is removing the wrong sex, or the keeper saying who is paired (an add would be a guess). |
 | Substrate too shallow (Notes) | yellow | yes, existing "Fix" | raises the bed (a change, not an add). |
-| Plant light / CO2 / fertiliser short (Environment, "see the Plants card") | yellow | no in Habitat; buttons exist in the Plants card | not wired to the Habitat row. Not done. |
+| Plant light / CO2 / fertiliser short (Environment, "Xs: ...") | yellow | YES (R372) | the Plants card's own plan (CO2 system + fertiliser, fertiliser, or a stronger light, with the price in the label), tried on a copy and offered only if it reduces that plant's missing needs. A too-bright plant and a coral's dosing have no add. |
 | Needs water in the enclosure (Notes) | yellow | no | switching water on redesigns the tank. Not done. |
 | Plants will be eaten / uprooted | yellow | no | would remove or swap, not add. |
 | Nitrate / high water-change | yellow | no | maintenance, nothing to add. |
@@ -35,7 +36,7 @@ Asked (Nathan 12-13): "for every warning or need, remember we want a button to a
 1. Which plants: a fixed mixed set of easy plants that suit the tank's light; no species-specific preference (plant-eaters are not considered; a goldfish tank gets the same list).
 2. Count: exactly the shortfall (6 plants in a 15 gallon), all one click; they are priced like any added plant.
 3. Group fix adds up to the normal start group (e.g. 6 for a school), refused when it would overfill the tank.
-4. Should sex-ratio and plant-gear (CO2/ferts/light) rows also get a button in Habitat?
+4. (Answered yes, R372, built.) Nathan approved the plant mix, the plant count, and the group fix "for now, to be revisited".
 5. Three yellow rows break the colour rule (see FLAG); left for QA39.
 
 ## Pictures (scripted headless Chrome, lock held, production build, `scripts/qa38-shots.mjs`)
@@ -43,3 +44,7 @@ Asked (Nathan 12-13): "for every warning or need, remember we want a button to a
 
 ## Not verified
 Plant placement look in the 3D view (no picture of the planted tank); salt tanks (no plant fix by design, untested in browser); `?needwarn=0` path; full vitest suite not run (related tests: qa38, qa34, nf1, territory, qa8). Reproduce: `npm run build`, `npx vite preview --port 4438`, `node scripts/qa38-shots.mjs`.
+
+## R372 continuation: sex-ratio and plant-gear buttons
+Built in `src/shell/logic/needFix.ts` (pure, no UI imports: `sexNeeds`, `sexPlan`, `plantGearPlans`, all behind `rowFixesOf`), so it moves into QA40's evaluation manager unchanged. Habitat rows and Notes rows (`cat:social:caution`, `cat:environment:caution`) pick them up through the same lookup. Tests added to `test/qa38-fixit.test.ts` (6 males + 1 female cherry barbs: row text, count, females marked, row gone, balanced mix has none; a CO2-needing plant: row carries a Plants-card action and it lowers that plant's issues). Pictures: `research/screens/QA38/sex-*` and `gear-*` (the gear pictures were taken before a label fix: they show "Add CO2 system (+$-122)"; the committed code now drops a negative price from the label; not re-shot, browser lock was held by another lane) (before/after, desktop and 412 px), raw text in `log-b.json`; script `scripts/qa38b-shots.mjs` with scenes made from the same test setup.
+Not verified: a species with a separate female row (`sp.female`) in the browser (unit path only through the shared code), coral dosing rows (no button by design).
