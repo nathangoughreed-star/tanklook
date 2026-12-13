@@ -18,8 +18,10 @@ import { CARE } from '../../data/care';
 import { notesOf } from '../../ui/stockPlanLogic';
 import { startGroup } from '../../ui/pickerStrict';
 import { lifeFixPlans } from './lifeFix';
+import { plantNeedsView, plantRows } from './plantNeeds';
 import { lidFix, type PriceOf } from './lidTemp';
 import type { FixPlan } from './noteFixes';
+import type { Species } from '../../data/species';
 import type { TankSetup, Units } from '../../scene/types';
 
 const usd = (v: number) => '$' + Math.round(v).toLocaleString('en-US');
@@ -110,6 +112,70 @@ function groupPlan(S: TankSetup, need: GroupNeed, price?: PriceOf): FixPlan | un
   };
 }
 
+// ---------------------------------------------------------------------------------------------------------------- the sex ratio
+export interface SexNeed { id: string; name: string; sex: 'f' | 'm'; add: number; prefix: string }
+const RATIO_OFF = /Your mix (has|is short)/;
+const femOf = (S: TankSetup, id: string) => S.fish.filter(f => f.species === id && (f.sex === 'f' || f.gender === 'f')).length;
+/** The ratio line the Habitat check shows for a species (ui/stockSummary: males apart from females), '' when it says nothing is off. */
+const ratioOff = (id: string, total: number, f: number): string => { const r = notesOf({ id, n: total - f, f }, 'in').ratio ?? ''; return RATIO_OFF.test(r) ? r : ''; };
+/** A sexed species short on females, or all female with no male: adding the missing sex is what completes the ratio. "Your mix has males / has females" (a species kept all one sex)
+ *  and an unpaired pair are not listed: adding cannot decide them (they need a removal or the keeper's say on who is paired). */
+export function sexNeeds(S: TankSetup): SexNeed[] {
+  const out: SexNeed[] = [];
+  for (const id of new Set(S.fish.map(f => f.species))) {
+    const sp = getSpecies(id), c = CARE[id];
+    if (!sp || !c?.sexed || c.sexed.ratio[0] === 0 || c.sexed.ratio[1] === 0) continue;
+    const total = rowTotal(S, id), f = femOf(S, id), r = ratioOff(id, total, f);
+    if (!r) continue;
+    const sex = /short on females/.test(r) ? 'f' : /no males/.test(r) ? 'm' : undefined;
+    if (!sex) continue;
+    let k = 1; while (k < 20 && ratioOff(id, total + k, f + (sex === 'f' ? k : 0))) k++;
+    if (k < 20) out.push({ id, name: sp.name, sex, add: k, prefix: `${sp.name}: ` });
+  }
+  return out;
+}
+const rowTotal = (S: TankSetup, id: string) => S.fish.filter(f => f.species === id).length;
+function sexPlan(S: TankSetup, need: SexNeed, price?: PriceOf): FixPlan | undefined {
+  const sp = getSpecies(need.id) as Species, total = rowTotal(S, need.id), f = femOf(S, need.id);
+  const sx = need.sex === 'f' && sp.female ? 'f' as const : undefined;
+  if (planCount(S, sp, () => total + need.add, sx).kind !== 'ok') return undefined;
+  const apply = (t: TankSetup) => {
+    const before = new Set(t.fish.map(x => x.id)), have = rowCount(t, sp, sx);
+    applyCount(t, sp, () => have + need.add, sx, { first: t.fish.reduce((m, x) => Math.max(m, x.id), 0) + 1, seed: SEED0 + 55, pct: 100 });
+    for (const x of t.fish) if (!before.has(x.id) && x.species === sp.id) { x.gender = need.sex; if (sp.female) { if (need.sex === 'f') x.sex = 'f'; else delete x.sex; } }
+  };
+  const copy = structuredClone(S); apply(copy);
+  if (rowTotal(copy, need.id) !== total + need.add || ratioOff(need.id, total + need.add, femOf(copy, need.id)) || isOver(stockingOf(copy).spacePercent)) return undefined;
+  void f;
+  const word = need.sex === 'f' ? (need.add === 1 ? 'female' : 'females') : (need.add === 1 ? 'male' : 'males'), what = `Add ${need.add} ${word}`;
+  return {
+    kind: 'sex', label: what, what, count: 1, ids: [`sex:${need.id}`],
+    describe: `Adds ${need.add} ${word} ${sp.name}, marked ${need.sex === 'f' ? 'female' : 'male'}, which brings the mix to the ratio the sources advise${about(price, S, copy)}. More animals use more room and filter: check the Room bar after. Ctrl+Z undoes it.`,
+    apply,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------- plant light, CO2, fertiliser
+/** The Plants card's own actions (plantNeeds.ts: stronger light, CO2 system, fertiliser) for the Habitat row of a plant the tank cannot feed. Same plans, same dry runs; here each is checked once more
+ *  against the row it belongs to. A plant that is too bright, or a coral's dosing, has no add. Rows are matched by the plant's label. */
+/** The Plants card prices a fix as the change in the whole estimate, which can come out negative when the tank's gear was not chosen yet: say no price then, never "+$-122". */
+const tidy = (l: string) => l.replace(/ \(\+\$-[^)]*\)/, '');
+function plantGearPlans(S: TankSetup, price?: PriceOf): [(text: string) => boolean, FixPlan][] {
+  const out: [(text: string) => boolean, FixPlan][] = [], v = plantNeedsView(S, price);
+  for (const r of v.rows) {
+    if (r.met) continue;
+    const want = r.issues.includes('co2') ? 'co2' : r.issues.includes('ferts') ? 'ferts' : r.issues.includes('dim') ? 'light' : undefined;
+    const pf = want && v.fixes.find(x => x.kind === want || (want === 'ferts' && x.kind === 'co2'));
+    if (!pf) continue;
+    const copy = structuredClone(S); pf.apply(copy);
+    const after = plantRows(copy).find(x => x.variant === r.variant);
+    if (after && after.issues.length >= r.issues.length) continue;   // it must help this plant
+    const label = r.label;
+    out.push([t => t.replace(/^\d+ /, '').startsWith(`${label}: `), { kind: pf.kind, label: tidy(pf.label), what: tidy(pf.label), count: 1, ids: [`plantgear:${r.variant}`], describe: pf.describe, apply: pf.apply }]);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------------------------------------------- the lookup the drawers use
 /** The fix for one warning row, by the row's text; undefined when no single click adds what it wants. Built once per tank (each plan is a dry run). */
 export type RowFix = (text: string, id?: string) => FixPlan | undefined;
@@ -123,6 +189,9 @@ export function rowFixesOf(S: TankSetup, units: Units = 'in', price?: PriceOf): 
   const seen = new Set<string>();   // the same plants clear every plant row: one plan per row text, built from that row's own numbers
   for (const n of coverNeeds(S)) { const p = n.need === 'plants' ? plantsPlan(S, n, price) : cavePlan(S, n, price); if (p && !seen.has(n.text)) { seen.add(n.text); byText.set(norm(n.text), p); } }
   for (const g of groupNeeds(S)) { const p = groupPlan(S, g, price); if (p) prefixes.push([g.prefix, p]); }
+  const sexes = sexNeeds(S).flatMap(n => { const p = sexPlan(S, n, price); return p ? [[n, p] as const] : []; });
+  const gear = plantGearPlans(S, price);
   return (text, id) => byText.get(norm(text)) ?? prefixes.find(([p]) => text.startsWith(p))?.[1]
+    ?? sexes.find(([n]) => text.startsWith(n.prefix) && /Your mix (is short on females|has no males)/.test(text))?.[1] ?? gear.find(([m]) => m(text))?.[1]
     ?? (id && /^temp:(hold:noheater|target)$/.test(id) && /heater/i.test(text) ? life.heater : undefined);
 }
