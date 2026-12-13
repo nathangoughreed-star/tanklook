@@ -43,14 +43,14 @@ const TECH_PARTS: Record<'filter' | 'heater', readonly (keyof NonNullable<TankSe
 export const isGearLock = (t: string): t is GearLock => (GEAR_LOCKS as readonly string[]).includes(t);
 /** What a gear lock holds, as plain data (compared by value). */
 export function gearPart(t: TankSetup, part: GearLock): unknown {
-  if (part === 'light') return t.light;
+  if (part === 'light') { const { room, roomAuto, ...fixture } = t.light; void room; void roomAuto; return fixture; }   // QA41 / R374: the room light is the ROOM's lighting, not the fixture: moving it never touches a light lock
   if (part === 'stand') return t.stand?.finish;   // the stand's colour only (cosmetic)
   const tech = t.tech as unknown as Record<string, unknown> | undefined;
   return { row: tech ? (tech.rows as Record<string, string> | undefined)?.[part] : undefined, ...Object.fromEntries(TECH_PARTS[part].map(k => [k, tech?.[k]])) };
 }
 /** Copy one gear part from `from` into `into` (in place). */
 export function copyGear(into: TankSetup, from: TankSetup, part: GearLock): void {
-  if (part === 'light') { into.light = structuredClone(from.light); return; }
+  if (part === 'light') { const { room, roomAuto } = into.light; into.light = { ...structuredClone(from.light), room }; if (roomAuto === undefined) delete into.light.roomAuto; else into.light.roomAuto = roomAuto; return; }   // the fixture comes over, the room light stays as the person set it
   if (part === 'stand') { into.stand = { ...into.stand, finish: from.stand.finish }; return; }
   const src = from.tech as unknown as Record<string, unknown> | undefined;
   if (!src && !into.tech) return;
