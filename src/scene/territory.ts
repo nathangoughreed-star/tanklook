@@ -77,17 +77,20 @@ export const compatLine = (r: NonNullable<ReturnType<typeof compatRisks>>, tag?:
 export const DENSE_PLANTS_PER_100L = 10;
 /** Cover the stocked animals need and the scene lacks (lane CP2 2026-10-22, care `cover`): dense planting (live or artificial, so
  *  sight lines break) or a cave or arch (water dishes do not count). Advice only, one line per species. */
-export function coverAdvice(S: TankSetup): string[] {
+/** QA38 (R367): one row of cover advice with the numbers behind it, so a "Fix it" button can state what it adds. `text` is exactly the coverAdvice line. */
+export interface CoverNeed { id: string; name: string; need: 'plants' | 'cave'; /** plants wanted / caves wanted (1) */ want: number; /** plants / caves the tank has */ have: number; text: string }
+export function coverNeeds(S: TankSetup): CoverNeed[] {
   if (!S.water.on) return [];
-  const litres = volume(S.tank).litres, out: string[] = [];
+  const litres = volume(S.tank).litres, out: CoverNeed[] = [];
   const plants = S.items.filter(i => i.kind === 'plant' || i.kind === 'artificial').length + (S.patches ?? []).filter(p => p.brush.startsWith('plant:')).length * PATCH_PLANTS;
   const caves = S.items.filter(i => i.kind === 'cave' && i.variant !== 'dish' && i.variant !== 'stonedish' && i.variant !== 'planter').length;
   for (const id of new Set(S.fish.map(f => f.species))) {
     const need = CARE[id]?.cover, name = getSpecies(id)?.name;
     if (!need || !name) continue;
     const want = Math.ceil(DENSE_PLANTS_PER_100L * litres / 100);
-    if (need === 'plants' && plants < want) out.push(`${name}: plant densely (about ${want} plants for this tank, you have ${plants}) so they can break sight lines and claim spots.`);
-    if (need === 'cave' && !caves) out.push(`${name}: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it.`);
+    if (need === 'plants' && plants < want) out.push({ id, name, need, want, have: plants, text: `${name}: plant densely (about ${want} plants for this tank, you have ${plants}) so they can break sight lines and claim spots.` });
+    if (need === 'cave' && !caves) out.push({ id, name, need, want: 1, have: 0, text: `${name}: add a cave or arch (Hardscape › Caves): they spawn in one and a pair guards it.` });
   }
   return out;
 }
+export const coverAdvice = (S: TankSetup): string[] => coverNeeds(S).map(n => n.text);
