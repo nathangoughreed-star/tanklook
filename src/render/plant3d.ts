@@ -27,6 +27,7 @@ import { JET_REACH, JET_SPREAD, MAX_JETS, strongest, type FlowJet } from '../sce
 import { FX, onFx } from './fx';
 import { withPL1 } from '../art/plantPL1';
 import { roundStalkOn, roundStalkV1, stalkDims, stalkDia } from '../scene/roundstalkFlag';
+import { whorlTexOn } from '../scene/whorltexFlag';
 import { WHITE_UV, cellIndex, rectUV, strapAlong, texOf } from '../art/plantTex';
 import MARIMO_TEX from '../data/plantart/marimo.json';
 /** The marimo's own texture (R182, scripts/marimo-skin.py): the skin's rect, the fringe cards', the share of a card below the ball's outline, its width / height. */
@@ -45,14 +46,14 @@ const JMOSS = JMOSS_TEX as unknown as { mat: Rect4; mats: Rect4[]; matCover: num
  *  vertex colour is white, carrying only the form shading, tint and jitter), 'lum' = the texture's light and dark over
  *  the species' own vertex colours (the default since 2026-11-26: Nathan, 'too pale': the sheets' own greens are pale lime;
  *  lum keeps the approved species palette and the painted detail), 'off' = vertex colours alone, as before the textures. */
-export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2, pl1: '', pl1Detail: 0.4, pl1Gate: 'tier' as 'tier' | 'count' | 'off', /** PL4 (R356): ?roundstalk, a petiole leaf's bare stalk as a round tube */ roundStalk: roundStalkOn() };
+export const plant3d = { sway: true, emerse: true, gpu: true, variety: FX.variety, tex: 'lum' as 'paint' | 'lum' | 'off', stemVar: 2, pl1: '', pl1Detail: 0.4, pl1Gate: 'tier' as 'tier' | 'count' | 'off', /** PL4 (R356): ?roundstalk, a petiole leaf's bare stalk as a round tube */ roundStalk: roundStalkOn(), /** PL9 (R331): ?whorltex, hornwort / anacharis stems as crossed texture cards from the painted whorl strips */ whorlTex: whorlTexOn() };
 // (VP2: how strongly neighbouring stems differ, 2 = shipped (Nathan's pick), 1 = the first cut, 0 = off; the dev server takes ?vp2=N for the A/B strips)
 if (import.meta.env?.DEV && typeof location !== 'undefined') { const q = Number(new URLSearchParams(location.search).get('vp2')); if (Number.isFinite(q) && new URLSearchParams(location.search).has('vp2')) plant3d.stemVar = q; }
 /** 'lum' mode: no channel of the texture's mean counts as darker than this share of its luminance (see the leaf colours). */
 const LUM_FLOOR = 0.6;
 /** Leaf sheets that keep their own painted colour under 'lum' (Nathan 2026-11-26, picked from strips: the crypts' painted
  *  reds and browns, the approved species greens for the rest). */
-const PAINT_OWN = new Set(['crypt']);
+const PAINT_OWN = new Set(['crypt', 'lotus']);
 onFx(fx => { plant3d.variety = fx.variety; });
 // (lane PL1, R331: ?pl1=all or ?pl1=lotus,lettuce turns on the texture-free plant fixes in art/plantPL1.ts; off = every plant as before)
 if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search); plant3d.pl1 = q.get('pl1') ?? ''; if (q.has('pl1d')) plant3d.pl1Detail = Math.max(0, Math.min(1, +(q.get('pl1d') ?? '') || 0)); if (import.meta.env?.DEV || import.meta.env?.VITE_GB_HANDLE) { const g = q.get('pl1g'); if (g === '0') plant3d.pl1Gate = 'off'; else if (g === 'count') plant3d.pl1Gate = 'count'; } } // (?pl1g=0 and ?pl1g=count are benchmark CONTROLS (PX4): read only by dev and VITE_GB_HANDLE harness builds, never by a production build, where ?pl1 is always the deterministic tiers) // (PL2: ?pl1d=0..1, default 0.4, how many of the fix's extra stems / crowns / mesh rows are built)
@@ -231,11 +232,11 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
   // a painted leaf texture (lane PT): the leaf's cell (no random draw: the look index of its colour pair, else a hash of
   // where it sits in the buffer) or, for a strap, the atlas column for its length
   const tx = f.tex && plant3d.tex !== 'off' ? texOf(f.tex) : undefined, lum = plant3d.tex === 'lum' && !PAINT_OWN.has(f.tex!);
-  const cell = tx?.kind === 'leaf' ? tx.cells[cellIndex(f.cols.indexOf(cols), out.pos.length / 3, tx.cells.length)] : undefined, strap = tx?.kind === 'strap' ? strapAlong(tx, L) : undefined;
+  const cell = tx?.kind === 'leaf' ? tx.cells[cellIndex(f.cols.indexOf(cols), out.pos.length / 3, tx.cells.length)] : undefined, strap = tx?.kind === 'strap' ? strapAlong(f.strapMm ? { ...tx, baseMm: f.strapMm[0], tipMm: f.strapMm[1] } : tx, L) : undefined;
   const v0 = tx?.kind === 'leaf' ? tx.v0 : 0, mu = cell?.mu ?? (tx?.kind === 'strap' ? tx.mean : [1, 1, 1]), mn = cell?.mn ?? mu, uvF: number[] = [], uvB: number[] = [];
   // leaf character (painted types only, no random draw: hashes of the leaf's place in the buffer): its own droop, and an age (older = a little yellower and darker)
   const hz1 = (k: number) => { const x = Math.sin((out.pos.length / 3 + 1) * k) * 43758.5453; return x - Math.floor(x); };
-  const archK = tx ? 0.7 + 0.6 * hz1(12.9898) : 1, age = tx ? hz1(78.233) ** 2 : 0;
+  const archK = tx ? 0.7 + 0.6 * hz1(12.9898) : 1, age = tx && !f.rect ? hz1(78.233) ** 2 : 0;
   // spots (optional): soft round blobs at (along, across), round on the leaf itself (across scaled by the width)
   const spot = f.spots ? new THREE.Color(f.spots.col) : null, blobs = f.spots ? Array.from({ length: Math.round(between(r, f.spots.n)) }, () => [0.08 + r() * 0.85, (r() - 0.5) * 1.6, 0.6 + r() * 0.4]) : [];
   const spotAt = (s: number, u: number) => {
@@ -277,7 +278,7 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
     // across the blade: horizontal and square to the heading, turned about the midrib by the twist
     // (`face`, lane T2: the blade's upper side turned toward it, e.g. a climber's leaf held flat against its wall)
     const fx = face ? new THREE.Vector3().crossVectors(d, face) : null, side0 = fx && fx.lengthSq() > 0.01 ? fx.normalize() : V(-hz, 0, hx), side = side0.addScaledVector(d, -side0.dot(d)).normalize().applyAxisAngle(d, twist * s), up = new THREE.Vector3().crossVectors(side, d).normalize();
-    const w = !blade ? SW : s >= 1 ? 0 : Math.max(NP ? (round ? D1 : SW) : 0, W * Math.sin(Math.PI * Math.max(1e-3, s) ** f.prof[0]) ** f.prof[1]);
+    const w = !blade ? SW : s >= 1 ? (f.rect ? W : 0) : Math.max(NP ? (round ? D1 : SW) : 0, W * Math.sin(Math.PI * Math.max(1e-3, s) ** f.prof[0]) ** f.prof[1]);
     for (let j = 0; j < NC; j++) {
       const u = us[j];
       const lift = blade ? f.fold * u * u * w / 2 + f.wave[0] * W * Math.abs(u) * Math.sin(s * Math.PI * f.wave[1] + ph + u) + (f.ridge ? f.ridge[1] * W * Math.sin(f.ridge[0] * Math.PI * u) * Math.sin(Math.PI * s) ** 0.7 : 0) : 0;
@@ -308,7 +309,7 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
         // mean is tiny, and dividing by it lifted every pale texel to bright blue glints; Nathan 2026-11-26)
         const ku = cs.pop()!.clone(), kb = bs.pop()!.clone(), cap = (x: number, m: number, M: number[]) => Math.min(4, x / Math.max(m, LUM_FLOOR * (0.2126 * M[0] + 0.7152 * M[1] + 0.0722 * M[2])));
         // ambient occlusion by hand: a leaf is darker where it springs from the crown (the other leaves shade it), full by ~45 % of the blade
-        const ao = blade ? 0.6 + 0.4 * Math.min(1, s / 0.45) ** 0.8 : 0.55;
+        const ao = f.rect ? 1 : blade ? 0.6 + 0.4 * Math.min(1, s / 0.45) ** 0.8 : 0.55;
         ku.multiplyScalar(ao); kb.multiplyScalar(ao);
         const ag = new THREE.Color(1 - 0.16 * age, 1 - 0.1 * age, 1 - 0.3 * age); ku.multiply(ag); kb.multiply(ag);
         if (lum) { cs.push(kb.setRGB(cap(kb.r, mn[0], mn), cap(kb.g, mn[1], mn), cap(kb.b, mn[2], mn))); bs.push(ku.setRGB(cap(ku.r, mu[0], mu), cap(ku.g, mu[1], mu), cap(ku.b, mu[2], mu))); } else { cs.push(new THREE.Color(bright * ao, bright * ao, bright * ao).multiply(ag)); bs.push(new THREE.Color(bright * ao, bright * ao, bright * ao).multiply(ag)); }
@@ -339,7 +340,9 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
     if (v1) out.tube(ctr, D0, D1, sc, NP * 2, 5, (s, at) => tagAt(s * NP, f.pet * s, at));
     else {
       // top colour = the blade's base colour (centre column), the crown a little paler and greener, as a real petiole is
-      const top = mid.clone().multiplyScalar(bright * (tx ? 0.62 : 1)), low = top.clone().lerp(new THREE.Color(0.4, 0.7, 0.3), 0.1).multiplyScalar(1.12); // (a painted blade is darker than its colour pair: the tube samples white)
+      // PL10: a blade that shows its painted texture as it is (crypt: no 'lum' divide) is the texture's own mean colour, not the colour pair, so the stalk takes the atlas cell's mean (x its age tint)
+      const ownTex = tx && cell && !lum;
+      const top = (ownTex ? new THREE.Color().setRGB(mu[0], mu[1], mu[2]).multiply(new THREE.Color(1 - 0.16 * age, 1 - 0.1 * age, 1 - 0.3 * age)).multiplyScalar(bright * 0.62) : mid.clone().multiplyScalar(bright * (tx ? 0.62 : 1))), low = top.clone().lerp(new THREE.Color(0.4, 0.7, 0.3), 0.1).multiplyScalar(1.12); // (a painted blade is darker than its colour pair: the tube samples white)
       out.tube(ctr, D0, D1, sc, 8, 6, (s, at) => tagAt(s * NP, f.pet * s, at), s => stalkDia(D0, D1, s), s => low.clone().lerp(top, s * s * (3 - 2 * s)));
     }
     pts.splice(0, cut); pbs.splice(0, cut); cs.splice(0, cut); bs.splice(0, cut); tg.splice(0, cut); uvF.splice(0, cut * 2); uvB.splice(0, cut * 2);
@@ -620,6 +623,7 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
     const n0 = Math.round(between(r, P.n)), n = clump.stems ? Math.min(MAX_STEMS, Math.round(clump.stems)) : n0, nodes = Math.round((P.nodes ?? 20) * kNodes);
     const base = clump.spread ? clump.spread / 2 : Wc * P.spread / 2, rad = Math.max(0.8, h * (P.stemK ?? 0.006) * kStalk), e = 0.03;
     // a pair of leaves at each node, or a whorl of them (lane T2: hornwort, anacharis)
+    const WT = plant3d.whorlTex && P.whorlTex ? P.whorlTex : null;
     const whorl = P.whorl ? Array.from({ length: P.whorl }, (_, j) => j * 2 * Math.PI / P.whorl!) : [0, Math.PI];
     /**
      * One stem along at(t) (t = 0 base .. 1 top) with `nn` leaf pairs; T(t) = the growth at which it has grown up to t
@@ -640,11 +644,26 @@ export function plantGeometry(type: PlantType, seed: number, h: number, clump: C
         const rise = lerp(f.rise[0], f.rise[1], up ** 0.5) * (0.85 + q() * 0.3), cols = tc ?? D.pick(), br = D.bright();
         const tag: LeafTag = emTag({ ...fullBy(T(t) - e, e + 0.1, by), on: { pc, par: t * SEG } });
         if (t < (P.leafFrom ?? 0)) continue; // a bare cane below its tuft (bamboo)
-        for (const o of whorl) leaf(into, f, P.stalk, at(t), rot + o, L, rise, D.twist(), cols, br, q, bend(0.4), tag);
+        if (!WT) for (const o of whorl) leaf(into, f, P.stalk, at(t), rot + o, L, rise, D.twist(), cols, br, q, bend(0.4), tag);
         // the emersed pair: held up stiffly along the stem (no sway: bend() would take draws from the plant's own stream)
         if (E) {
           const re2 = lerp(fe.rise[0], fe.rise[1], up ** 0.5) * (0.85 + rq() * 0.3), ce = Q.pick(), be = Q.bright();
           for (const o of whorl) leaf(es, fe, P.stalk, at(t), rot + o, L * (E.k ?? 1), re2, Q.twist(), ce, be, rq, STIFF, { ...tag, em: EMERSED });
+        }
+      }
+      // PL9 (?whorltex): the whorls as crossed cards cut from the painted strip: pieces along the stem (one strip tile long), each a
+      // flat rectangle standing on the stem at 60 degrees from the next, riding on the stem like a leaf at its base
+      if (WT) {
+        const tx = texOf(WT.tex), len = Array.from({ length: 13 }, (_, j) => at(j / 12)).reduce((a, p, j, ar) => a + (j ? p.distanceTo(ar[j - 1]) : 0), 0);
+        if (tx?.kind === 'strap') {
+          const K = Math.max(1, Math.round(len / tx.midMm));
+          for (let i = 0; i < K; i++) {
+            const t0 = i / K, p0 = at(t0), p1 = at((i + 1) / K), v = p1.clone().sub(p0), Lc = v.length() * (i === K - 1 ? 1 : 1.04);
+            if (Lc < 1) continue;
+            const fc: Leaf3D = { ...f, tex: WT.tex, len: [1, 1], wid: WT.w / Lc, prof: [1, 0], rise: [0, 0], arch: 0, twist: 0, fold: 0, wave: [0, 0], pet: 0, seg: [3, 2], rib: undefined, spots: undefined, tip: undefined, heart: undefined, veins: undefined, thick: undefined, pinnae: undefined, disc: undefined, ridge: undefined, rect: true, strapMm: [i === 0 ? tx.baseMm : 0.01, i === K - 1 ? tx.tipMm : 0.01] };
+            const tg: LeafTag = emTag({ ...fullBy(T(t0) - e, e + 0.1, by), on: { pc, par: t0 * SEG } }), yaw = Math.atan2(v.z, v.x), ri = Math.acos(Math.max(-1, Math.min(1, v.y / v.length())));
+            for (let k = 0; k < 3; k++) { const ph = rot + k * Math.PI / 3 + i * 0.5; leaf(into, fc, P.stalk, p0, yaw, Lc, ri, 0, f.cols[(i + k) % f.cols.length], 1, q, STIFF, tg, V(Math.cos(ph), 0, Math.sin(ph))); }
+          }
         }
       }
       return pc;

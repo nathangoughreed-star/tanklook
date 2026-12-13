@@ -128,7 +128,9 @@ describe("this plan's water: target, holding it, a measurement, kept apart", () 
 describe('the species card: the setup, not the combination, and fixable', () => {
   it('no heater in an entered cold room: requires heating, with the fix; an assumed room is a concern only', () => {
     const neon = sp('neon');
-    const w = whyAnimal(neon, 200, 3, [], { water: { heater: false, chiller: false, room: 17, roomSet: true } });
+    // QA39 (R371): a missing heater is yellow, so it is a concern (the animal stays selectable), not a blocker
+    const w = whysAnimal(neon, 200, 3, [], { water: { heater: false, chiller: false, room: 17, roomSet: true } })[0];
+    expect(w).toMatchObject({ concern: true });
     expect(w?.text).toMatch(/^water temperature: requires heating, wants 21–25 °C, no heater, the water is estimated at the 17 °C room: raise the temperature to 21–25 °C: add a heater/);
     expect(whyAnimal(neon, 200, 3, [], { water: { heater: false, chiller: false, room: 17, roomSet: false } })).toBeNull();
     expect(whysAnimal(neon, 200, 3, [], { water: { heater: false, chiller: false, room: 17, roomSet: false } })[0]).toMatchObject({ concern: true });
@@ -179,7 +181,7 @@ describe('the plan sheet: the two outputs, said once for the whole stocking', ()
   it('betta, no heater, the room entered as 20 °C: a broad range the modelled water misses, naming who', () => {
     const S = { ...tank('betta'), tech: { rows: { heater: 'none' }, roomC: 20 } } as ReturnType<typeof tank>, t = hardTruths(S, animalsOfSetup(S), false);
     expect(t.find(x => /^Temperature: /.test(x.text))).toMatchObject({ level: 'warn', text: expect.stringMatching(/^Temperature: shared range 24–27 °C; this plan's water is outside it as set/) });
-    expect(t.find(x => /^Water temperature: /.test(x.text))).toMatchObject({ level: 'bad', text: expect.stringMatching(/estimated at the 20 °C room \(a model, not a measurement\), outside the shared range 24–27 °C \(too cold for Betta.*\): raise the temperature to 24–27 °C: add a heater/) });
+    expect(t.find(x => /^Water temperature: /.test(x.text))).toMatchObject({ level: 'warn', text: expect.stringMatching(/estimated at the 20 °C room \(a model, not a measurement\), outside the shared range 24–27 °C \(too cold for Betta.*\): raise the temperature to 24–27 °C: add a heater/) });
     expect(t.some(x => /incompatib|No suitable shared/i.test(x.text))).toBe(false);
   });
   it('betta, no heater, the room NOT entered: a conditional concern; the range line stays about the species', () => {
@@ -197,7 +199,7 @@ describe('the plan sheet: the two outputs, said once for the whole stocking', ()
   });
   it('through planOf: the Tech menu choice of no heater wins over the shopping list heater row (found in the browser check)', () => {
     const S = { ...tank('betta'), tech: { rows: { heater: 'none' }, roomC: 20 } } as ReturnType<typeof tank>;
-    expect(planOf(S).verdict.find(v => /^Water temperature: /.test(v.text))).toMatchObject({ level: 'bad', text: expect.stringMatching(/estimated at the 20 °C room/) });
+    expect(planOf(S).verdict.find(v => /^Water temperature: /.test(v.text))).toMatchObject({ level: 'warn', text: expect.stringMatching(/estimated at the 20 °C room/) });
   });
   it('a line with several reasons keeps the main one and lists the others under it', () => {
     const S = tank('betta'), more = hardTruths({ ...S, fish: [] }, [{ species: 'oscar', n: 1 }, { species: 'neon', n: 6 }, { species: 'cardinal', n: 6 }], true).find(v => v.text.startsWith('Oscar'))!;

@@ -82,7 +82,8 @@ export function reportOf(scene: Scene, active: number, P: UserProfile, now = Dat
   const nw = needWarnOn();   // QA34 ?needwarn (R360): a missing heater / filter / lid is a warning in the report too, never a Problem
   for (const m of plan.missing) warn(nw ? 'caution' : 'problem', m);
   for (const c of summaryOf(S, 'in').cats) for (const it of c.items) warn(it.level, `${c.label}: ${it.text}`);
-  for (const n of planNeeds(S)) warn(n.severity === 'S3' && !(nw && /: Lid: /.test(n.text)) ? 'problem' : 'caution', n.text);
+  // QA39 (R371): a care need the tool cannot check is a Caution (something to confirm), never a Problem
+  for (const n of planNeeds(S)) warn(n.severity === 'S3' && !nw ? 'problem' : 'caution', n.text);
   const rank: Record<WarnLevel, number> = { problem: 0, caution: 1, unknown: 2 };
   warnings.sort((a, b) => rank[a.level] - rank[b.level]);
 
