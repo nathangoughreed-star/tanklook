@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { PLANT3D, type PlantType } from '../src/art/plants';
 import { plant3d, plantGeometry } from '../src/render/plant3d';
-import { stalkDia, stalkDims } from '../src/scene/roundstalkFlag';
+import { roundStalkOn, roundStalkV1, stalkDia, stalkDims } from '../src/scene/roundstalkFlag';
 
 // Lane PL4 (R356): ?roundstalk draws a petiole leaf's bare stalk as a thin round tube. Off must be byte-identical to origin/main (hashes below were taken from main before the change).
 function geoHash(g: { attributes: Record<string, { array: ArrayLike<number>; count: number }>; index: { array: ArrayLike<number> } | null }) {
@@ -18,9 +18,18 @@ const HASHES: Record<string, { n: number; h: number }> = {
 };
 const was = { ...plant3d };
 afterEach(() => Object.assign(plant3d, was));
-const build = (t: PlantType) => geoHash(plantGeometry(t, 7, 300, {}, 1) as never);
+// PL7 (R369): round stalks are the default now, so the 'off' build forces the flag false; the HASHES above are the flat-sheet (flag off) geometry and are unchanged.
+const build = (t: PlantType) => { const was0 = plant3d.roundStalk; plant3d.roundStalk = false; try { return geoHash(plantGeometry(t, 7, 300, {}, 1) as never); } finally { plant3d.roundStalk = was0; } };
 
-describe('?roundstalk (PL4)', () => {
+describe('?roundstalk (PL4, default on since PL7)', () => {
+  it('PL7: default is on; ?roundstalk=0|off|false and window.__roundStalk=false turn it off', () => {
+    expect(roundStalkOn('')).toBe(true); expect(roundStalkOn('?roundstalk')).toBe(true); expect(roundStalkOn('?roundstalk=1')).toBe(true);
+    for (const v of ['0', 'off', 'false']) expect(roundStalkOn('?roundstalk=' + v)).toBe(false);
+    (globalThis as { __roundStalk?: boolean }).__roundStalk = false; expect(roundStalkOn('')).toBe(false);
+    delete (globalThis as { __roundStalk?: boolean }).__roundStalk;
+    expect(roundStalkV1('?roundstalkv1')).toBe(true); expect(roundStalkV1('')).toBe(false);
+    expect(plant3d.roundStalk).toBe(true);
+  });
   it('flag off: geometry hashes equal main', () => {
     const got: Record<string, unknown> = {};
     for (const t of TYPES) got[t] = build(t);

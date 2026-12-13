@@ -340,7 +340,9 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
     else {
       // top colour = the blade's base colour (centre column), the crown a little paler and greener, as a real petiole is
       const top = mid.clone().multiplyScalar(bright * (tx ? 0.62 : 1)), low = top.clone().lerp(new THREE.Color(0.4, 0.7, 0.3), 0.1).multiplyScalar(1.12); // (a painted blade is darker than its colour pair: the tube samples white)
-      out.tube(ctr, D0, D1, sc, 8, 6, (s, at) => tagAt(s * NP, f.pet * s, at), s => stalkDia(D0, D1, s), s => low.clone().lerp(top, s * s * (3 - 2 * s)));
+      // PL7 (R369): a tiny leaf (under 60 mm = 2.4 in long: ludwigia, redroot, creeper...) gets a cheaper tube (4 rings, 5 sides) since there are hundreds of them; bigger leaves are unchanged (8 rings, 6 sides)
+      const small = L < 60;
+      out.tube(ctr, D0, D1, sc, small ? 4 : 8, small ? 5 : 6, (s, at) => tagAt(s * NP, f.pet * s, at), s => stalkDia(D0, D1, s), s => low.clone().lerp(top, s * s * (3 - 2 * s)));
     }
     pts.splice(0, cut); pbs.splice(0, cut); cs.splice(0, cut); bs.splice(0, cut); tg.splice(0, cut); uvF.splice(0, cut * 2); uvB.splice(0, cut * 2);
     out.grid(pts, cs, rows - NP, NC, bs, tg, f.thick ? pbs : undefined, tx ? { f: uvB, b: uvF } : { f: uvF, b: uvB });
