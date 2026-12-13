@@ -340,7 +340,9 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
     if (v1) out.tube(ctr, D0, D1, sc, NP * 2, 5, (s, at) => tagAt(s * NP, f.pet * s, at));
     else {
       // top colour = the blade's base colour (centre column), the crown a little paler and greener, as a real petiole is
-      const top = mid.clone().multiplyScalar(bright * (tx ? 0.62 : 1)), low = top.clone().lerp(new THREE.Color(0.4, 0.7, 0.3), 0.1).multiplyScalar(1.12); // (a painted blade is darker than its colour pair: the tube samples white)
+      // PL10: a blade that shows its painted texture as it is (crypt: no 'lum' divide) is the texture's own mean colour, not the colour pair, so the stalk takes the atlas cell's mean (x its age tint)
+      const ownTex = tx && cell && !lum;
+      const top = (ownTex ? new THREE.Color().setRGB(mu[0], mu[1], mu[2]).multiply(new THREE.Color(1 - 0.16 * age, 1 - 0.1 * age, 1 - 0.3 * age)).multiplyScalar(bright * 0.62) : mid.clone().multiplyScalar(bright * (tx ? 0.62 : 1))), low = top.clone().lerp(new THREE.Color(0.4, 0.7, 0.3), 0.1).multiplyScalar(1.12); // (a painted blade is darker than its colour pair: the tube samples white)
       out.tube(ctr, D0, D1, sc, 8, 6, (s, at) => tagAt(s * NP, f.pet * s, at), s => stalkDia(D0, D1, s), s => low.clone().lerp(top, s * s * (3 - 2 * s)));
     }
     pts.splice(0, cut); pbs.splice(0, cut); cs.splice(0, cut); bs.splice(0, cut); tg.splice(0, cut); uvF.splice(0, cut * 2); uvB.splice(0, cut * 2);
