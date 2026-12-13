@@ -1,11 +1,11 @@
 [
  {
   "k": "sex-desktop button before",
-  "v": "sex:cherrybarb :: Add 8 females"
+  "v": "sex:cherrybarb :: Add 2 females"
  },
  {
   "k": "sex-desktop button after",
-  "v": "sex:cherrybarb :: Add 8 females"
+  "v": "sex:cherrybarb :: Add 2 females"
  },
  {
   "k": "sex-desktop text",
@@ -13,38 +13,62 @@
  },
  {
   "k": "sex-412 button before",
-  "v": "sex:cherrybarb :: Add 8 females"
+  "v": "sex:cherrybarb :: Add 2 females"
  },
  {
   "k": "sex-412 button after",
-  "v": "sex:cherrybarb :: Add 8 females"
+  "v": "sex:cherrybarb :: Add 2 females"
  },
  {
   "k": "sex-412 text",
   "v": ""
  },
  {
-  "k": "gear-desktop button before",
-  "v": "plantgear:stemred :: Add CO2 system (+$-122)"
+  "k": "gear_co2-desktop button before",
+  "v": "plantgear:stemred :: Add CO2 system"
  },
  {
-  "k": "gear-desktop button after",
-  "v": "life:filter :: Add a hang-on-back filter"
+  "k": "gear_co2-desktop button after",
+  "v": "plantgear:stemred :: Add CO2 system"
  },
  {
-  "k": "gear-desktop text",
+  "k": "gear_co2-desktop text",
   "v": ""
  },
  {
-  "k": "gear-412 button before",
-  "v": "plantgear:stemred :: Add CO2 system (+$-122)"
+  "k": "gear_co2-412 button before",
+  "v": "plantgear:stemred :: Add CO2 system"
  },
  {
-  "k": "gear-412 button after",
+  "k": "gear_co2-412 button after",
   "v": "life:filter :: Add a hang-on-back filter"
  },
  {
-  "k": "gear-412 text",
+  "k": "gear_co2-412 text",
+  "v": ""
+ },
+ {
+  "k": "gear_ferts-desktop button before",
+  "v": "plantgear:rotala :: Add fertilizer (+$0, +$6/mo)"
+ },
+ {
+  "k": "gear_ferts-desktop button after",
+  "v": "life:filter :: Add a hang-on-back filter"
+ },
+ {
+  "k": "gear_ferts-desktop text",
+  "v": ""
+ },
+ {
+  "k": "gear_ferts-412 button before",
+  "v": "plantgear:rotala :: Add fertilizer"
+ },
+ {
+  "k": "gear_ferts-412 button after",
+  "v": "life:filter :: Add a hang-on-back filter"
+ },
+ {
+  "k": "gear_ferts-412 text",
   "v": ""
  }
 ]
