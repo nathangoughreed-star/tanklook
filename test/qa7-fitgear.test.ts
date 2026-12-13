@@ -42,7 +42,7 @@ describe('O5: "Fits this tank" and gear that is not chosen yet', () => {
 describe('O4: the animal door', () => {
   const betta = () => addPick([], 'betta');
   it('flag off (default): unchanged, lid open and no filter chosen (Problem)', () => {
-    const sc = animalScene(betta(), 'in')!, T = sc.tanks[0];
+    const sc = animalScene(betta(), 'in')!, T = sc.tanks[0]; (g as any).window = { __needWarn: false };   // QA35: ?needwarn is the default; this test pins the old red reading
     expect(T.lid).toBe('open'); expect(openTopProblem(T)).toBeTruthy(); expect(lifeSupportOf(T).some(m => m.kind === 'filter')).toBe(true); expect(worst(T)).toBeGreaterThan(0);
     g.window = { __fitGear: false }; expect(JSON.stringify(animalScene(betta(), 'in'))).toBe(JSON.stringify(sc));
   });

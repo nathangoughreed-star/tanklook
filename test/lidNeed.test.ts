@@ -1,5 +1,6 @@
 // Lane LB1 (Nathan 2026-11-03): a generated setup comes with a lid unless the user insists on none; the pros and cons are told, the animals that need a lid are named.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+afterEach(() => { delete (globalThis as any).window; });
 import { defaultLid, lidFreeChosen, lidFreeProsCons, lidNeedOf, lidNeedOfSetup, openTopProblem, setLidFree, withDefaultLid } from '../src/data/lidNeed';
 import { getTankModel, tankFromModel } from '../src/data/tanks';
 import { emptyBrief, parseBrief } from '../src/scene/brief';
@@ -93,7 +94,8 @@ describe('going without: pros, cons and the warning', () => {
     const p = openTopProblem(tank(['neon', 'hatchet']))!; expect(p.names).toEqual(['Marbled hatchetfish']); expect(p.text).toMatch(/Marbled hatchetfish needs a lid/);
     expect(openTopProblem(tank(['hatchet'], 'glass'))).toBeUndefined(); expect(openTopProblem(tank(['yellowlab']))).toBeUndefined();
   });
-  it('the stocking summary words it as a Problem in Environment, and the "cannot check" line for the lid is gone', () => {
+  it('the stocking summary words it as a Problem in Environment (?needwarn=0, the old reading; QA35 made a Caution the default), and the "cannot check" line for the lid is gone', () => {
+    (globalThis as any).window = { __needWarn: false };
     const S = tank(['hatchet']), env = summaryOf(S).cats.find(c => c.id === 'environment')!;
     expect(env.items.some(i => i.level === 'problem' && /Marbled hatchetfish needs a lid/.test(i.text))).toBe(true);
     expect(env.items.some(i => /Lid:.*cannot check/.test(i.text))).toBe(false);

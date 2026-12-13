@@ -77,9 +77,9 @@ describe('invariant 2: locks hold', () => {
   });
 });
 
-describe('invariant 7: generators see the whole tank', () => {
+describe('invariant 7: generators see the whole tank', () => {   // QA35: the base is read in generator (avoid) mode like the proposals, since a missing lid is a Notes warning for the user but still a gate for a generator
   it('a plants-only redraw never adds a gate the project did not already have', () => {
-    const t = project(), base = new Set(verdictOf(t, B).gates.map(i => i.id)), { d } = run(t, { scope: ['plants'], objective: 'explore' });
+    const t = project(), base = new Set(verdictOf(t, B, { avoid: true }).gates.map(i => i.id)), { d } = run(t, { scope: ['plants'], objective: 'explore' });
     expect(d.proposals.length).toBeGreaterThan(0);
     for (const p of d.proposals) for (const g of p.verdict.gates) expect(base.has(g.id)).toBe(true);
   });
