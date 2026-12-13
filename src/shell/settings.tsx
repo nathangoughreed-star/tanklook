@@ -12,6 +12,7 @@ import { SpeciesListDialog, speciesCount } from './speciesList';
 import { Seg, Toggle } from './tank';
 import { QualityNotesButton } from './qualityNotice';
 import { KEYS } from './logic/view';
+import { PctEdit } from './pctEdit';
 import { setEdges } from './logic/tank';
 import { UNIT_OPTS, UNIT_NOTE, RULE_OPTS, RULE_NOTE, setUnits, chooseRules, rulesNow, graphicsModel, HELP } from './logic/settings';
 
@@ -52,7 +53,8 @@ function Graphics({ store, getViewer }: { store: Store; getViewer: () => Viewer 
       <div class="row"><span class="lbl" title="Lifts fish off busy backgrounds: brighter color and a darker outline. 0 = plain lighting.">Fish stand out</span>
         <input class="slider" type="range" min={0} max={100} step={5} value={Math.round(render.pop * 100)} aria-label="Fish stand out"
           onInput={e => store.update(s => { for (const t of s.tanks) t.render.pop = +(e.target as HTMLInputElement).value / 100; })} onChange={() => store.seal()} />
-        <span class="val">{Math.round(render.pop * 100)}</span></div>
+        <PctEdit class="val" value={Math.round(render.pop * 100)} min={0} max={100} step={5} label="Fish stand out"
+          onCommit={v => store.update(s => { for (const t of s.tanks) t.render.pop = v / 100; })} onDone={() => store.seal()} /></div>
       <Toggle on={!!v?.sway} label="Plants sway in the current" onFlip={on => { v?.setSway(on); bump(n => n + 1); }} />
       <Toggle on={!!v?.swim && !v?.swimAuto} label={v?.swimAuto ? 'Fish swim and roam (paused: this machine is too slow)' : 'Fish swim and roam'} onFlip={on => { v?.setSwim(on); bump(n => n + 1); }} />
       <div class="acts-row"><button type="button" class="btn sm" title="Every fish back to the spot you placed it at" onClick={() => v?.resetRoam()}>Reset fish to where I placed them</button></div>

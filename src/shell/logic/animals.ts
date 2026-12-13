@@ -266,6 +266,13 @@ export function waterLook(S: TankSetup, units: Units): WaterLook {
     off: w.on ? '' : 'Water is off in this tank: turn it on in the Tank section to set its look.',
   };
 }
+/** The Level box (R366): the water depth in the display unit (a tenth), its range, and the way back to the 0.1-1 level the slider holds. */
+export function waterLevelEdit(S: TankSetup, units: Units) {
+  const mm = waterY(S.tank, 1), per = units === 'in' ? 25.4 : 10, r = (x: number) => Math.round(x * 10) / 10;
+  const lo = r(mm * 0.1 / per), hi = r(mm / per);
+  return { value: r(waterY(S.tank, S.water.level) / per), min: lo, max: hi, step: 0.1, unit: units === 'in' ? '″' : ' cm', unitWord: units === 'in' ? 'inches' : 'centimeters',
+    toLevel: (v: number) => Math.min(1, Math.max(0.1, v >= hi ? 1 : v * per / mm)) };
+}
 export const setLevel = (store: Pick<Store, 'edit'>, v: number) => store.edit(s => setWaterLevel(s, v), { coalesce: 'wLevel' });
 export const setTint = (store: Pick<Store, 'edit'>, v: number) => store.edit(s => { s.water.opacity = v; }, { coalesce: 'wOpac' });
 export const setColor = (store: Pick<Store, 'edit'>, c: string) => store.edit(s => { s.water.color = c; if (s.water.opacity < 0.05) s.water.opacity = 0.3; }, { coalesce: 'wColor' }); // a colour picked on clear water should show
