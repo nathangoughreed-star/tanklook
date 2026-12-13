@@ -32,6 +32,7 @@ import { addPick, bumpPick, removePick } from './logic/discoverLite';
 import { freshFilter, saveFilter } from './logic/tankFilter';
 import { PICKER_EVENT } from './open';
 import { isBaked } from './logic/gallery';
+import { PctEdit } from './pctEdit';
 
 const FITS_KEY = 'tanklook.ui2.fits';
 const loadFits = () => { try { return localStorage.getItem(FITS_KEY) !== '0'; } catch { return true; } };
@@ -287,7 +288,7 @@ export function SelectionDrawer({ store, getViewer, onClose }: { store: Store; g
         {v.extra > 0 ? <div class="hint">{v.extra} more selected with it: the buttons below act on this one.</div> : null}
         {v.lines.map(([k, t]) => <div class="drow"><span>{k}</span><b>{t}</b></div>)}
         <div class="field"><div class="cap" title="Adult is 100%. Drag, or pick a life stage where the species has them">Size, % of adult</div>
-          <div class="row"><input class="slider" type="range" min={15} max={130} step={1} value={v.size.pct} aria-label="Size, percent of adult size" onInput={e => setSize(store, +(e.target as HTMLInputElement).value)} /><span class="val">{v.size.text}</span></div>
+          <div class="row"><input class="slider" type="range" min={15} max={130} step={1} value={v.size.pct} aria-label="Size, percent of adult size" onInput={e => setSize(store, +(e.target as HTMLInputElement).value)} /><PctEdit class="val" value={v.size.pct} min={15} max={130} shown={v.size.text} label="Size, percent of adult size" onCommit={x => setSize(store, x)} /></div>
           {v.size.stages ? <div class="seg" role="group" aria-label="Life stage">{v.size.stages.map(b => <button type="button" class={b.on ? 'on' : ''} aria-pressed={b.on} title={b.text} onClick={() => setSize(store, b.pct)}>{b.name}</button>)}</div> : null}</div>
         {v.albino ? <div class="field"><button type="button" class="tglrow" role="switch" aria-checked={v.albino.on} title={`Albino form (no melanin: pale body, pink eyes). Applies to all ${v.albino.n} of this species. Source: ${v.albino.src}`} onClick={() => setAlbino(store, !v.albino!.on)}><span class={`toggle${v.albino.on ? ' on' : ''}`} />Albino{v.albino.n > 1 ? <span class="hint"> · all {v.albino.n}</span> : null}</button></div> : null}
         {v.forms ? <FormsMenu store={store} f={v.forms} /> : null}

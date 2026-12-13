@@ -12,6 +12,7 @@ import {
   brushOn, pickBrush, pourView, pourOn, setPourTool, setPourSize, setPourFlow, smoothGround, settleGround, groupTurn, groupSizeBy, groupDelete, groupDuplicate, GRAINS, KEEP_PROPS,
 } from './logic/scape';
 import { Icon } from './ui';
+import { PctEdit, pctOf } from './pctEdit';
 import { MAX_GRAINS } from '../scene/blend';
 import { grain3D } from '../art/placeholder';
 
@@ -27,7 +28,7 @@ export function SliderRow({ label, title, min, max, step = 1, value, text, onInp
   return (
     <div class="row" title={title}><span class="lbl">{label}</span>
       <input class="slider" type="range" min={min} max={max} step={step} value={value} disabled={disabled} aria-label={label} onInput={e => onInput(+val(e))} onChange={() => { onDone?.(); sealer.store?.seal(); }} />
-      <span class="val">{text}</span></div>
+      {pctOf(text) === value ? <PctEdit class="val" value={value} min={min} max={max} step={step} label={label} disabled={disabled} onCommit={onInput} onDone={() => { onDone?.(); sealer.store?.seal(); }} /> : <span class="val">{text}</span>}</div>
   );
 }
 
@@ -218,7 +219,7 @@ export function BrushBlock({ store }: { store: Store }) {
 }
 
 /** What the blend editor in the dish's lazy chunk uses (shell/blendEditor.tsx imports none of it itself). */
-const BLEND_API = { L: { setBlendGrain, setBlendColor, setBlendShare, setBlendMix, addBlendGrain, removeBlendGrain, shuffleBlend, GRAINS, setBlendShape, blendShapeView }, MAX_GRAINS, grain3D, Icon } as unknown as import('./blendEditor').BlendApi;
+const BLEND_API = { L: { setBlendGrain, setBlendColor, setBlendShare, setBlendMix, addBlendGrain, removeBlendGrain, shuffleBlend, GRAINS, setBlendShape, blendShapeView }, MAX_GRAINS, grain3D, Icon, Pct: PctEdit } as unknown as import('./blendEditor').BlendApi;
 /** The test dish (TV1, R265), its own lazy chunk: loaded the first time it is opened. */
 type DishMod = typeof import('./testDish');
 let dishMod: Promise<DishMod> | null = null;
@@ -273,7 +274,7 @@ export function ScapeBars({ store, getViewer }: { store: Store; getViewer: () =>
             <button type="button" class={bv.erase ? 'on' : ''} onClick={() => store.setBrush({ erase: true })}>Erase</button>
           </div>
           {bv.single && !bv.erase ? null : <label class="mini">Size <input class="slider" type="range" min={bv.sizeMin} max={bv.sizeMax} value={bv.size} onInput={e => store.setBrush({ size: +val(e) })} /> {bv.sizeText}</label>}
-          {bv.erase || bv.single ? null : <label class="mini">Density <input class="slider" type="range" min={5} max={100} value={bv.density} onInput={e => store.setBrush({ density: +val(e) })} /> {bv.densityText}</label>}
+          {bv.erase || bv.single ? null : <label class="mini">Density <input class="slider" type="range" min={5} max={100} value={bv.density} onInput={e => store.setBrush({ density: +val(e) })} /> <PctEdit value={bv.density} min={5} max={100} label="Density" onCommit={v => store.setBrush({ density: v })} /></label>}
           <button type="button" class="btn sm" onClick={() => brushOn(store, false)}>Done</button>
         </div>
       ) : null}
