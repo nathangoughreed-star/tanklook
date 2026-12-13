@@ -38,7 +38,7 @@ import { SITS_TILES, BG_TILES, sitsTileOn, tileSrc } from './logic/tankTiles';
 import { defaultProfile } from '../demand/types';
 import { TankFilters } from './tankFilters';
 import { freshFilter, loadFilter, saveFilter, type TankFilter } from './logic/tankFilter';
-import { waterLook, setLevel, setTint, setColor, applyPreset } from './logic/animals';
+import { waterLook, waterLevelEdit, setLevel, setTint, setColor, applyPreset } from './logic/animals';
 import { PctEdit } from './pctEdit';
 
 export type MakerHow = { how: 'new' | 'copy' | 'edit' } | { how: 'lib'; id: string };
@@ -133,14 +133,14 @@ export function TankSection({ store, onPicker, onMaker, libN }: { store: Store; 
 
 /** AT1 (R41): Water look (level, tint, colour, presets) lives with the tank, not with the animals. R84 (Nathan 2026-11-15): the group is "Water" and holds the water type (fresh / salt) on top. */
 function WaterLook({ store, open, onToggle }: { store: Store; open: boolean; onToggle: () => void }) {
-  const wl = waterLook(store.tank, store.scene.units), kv = kindView(store.tank), kt = kv.opts.find(([id]) => id === kv.on)?.[1];
+  const wl = waterLook(store.tank, store.scene.units), le = waterLevelEdit(store.tank, store.scene.units), kv = kindView(store.tank), kt = kv.opts.find(([id]) => id === kv.on)?.[1];
   return (
     <Group title="Water" sum={[kt, wl.on ? `${wl.levelText} · ${wl.tintText}` : 'off'].filter(Boolean).join(' · ')} open={open} onToggle={onToggle}>
       <KindRow store={store} S={store.tank} />
       {wl.off ? <div class="hint">{wl.off}</div> : null}
       <div class="row"><span class="lbl">Level</span>
         <input class="slider" type="range" min={0.1} max={1} step={0.01} value={wl.level} disabled={!wl.on} aria-label="Water level" onInput={e => setLevel(store, +(e.target as HTMLInputElement).value)} />
-        <span class="val">{wl.levelText}</span></div>
+        <PctEdit class="val" value={le.value} min={le.min} max={le.max} step={le.step} unit={le.unit} unitWord={le.unitWord} shown={wl.levelText} label="Water level" disabled={!wl.on} onCommit={v => setLevel(store, le.toLevel(v))} onDone={() => store.seal()} /></div>
       <div class="row"><span class="lbl">Tint</span>
         <input class="slider" type="range" min={0} max={0.95} step={0.01} value={wl.opacity} disabled={!wl.on} aria-label="Water tint" onInput={e => setTint(store, +(e.target as HTMLInputElement).value)} />
         <PctEdit class="val" value={Math.round(wl.opacity * 100)} min={0} max={95} shown={wl.tintText} label="Water tint" disabled={!wl.on} onCommit={v => setTint(store, v / 100)} /></div>

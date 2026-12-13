@@ -4,8 +4,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 /** What a typed percent means: the number in `raw` (a trailing % and spaces are fine), clamped to [min, max] and snapped to `step` from min; null when it is not a number. */
-export function parsePct(raw: string, min: number, max: number, step = 1): number | null {
-  const t = raw.replace(/%/g, '').trim().replace(',', '.');
+export function parsePct(raw: string, min: number, max: number, step = 1): number | null { return parseNum(raw, min, max, step); }
+/** The same rule for any unit (QA37, R366): also drops a typed unit word or mark (", the inch sign, in, inches, cm, high) before reading the number. */
+export function parseNum(raw: string, min: number, max: number, step = 1): number | null {
+  const t = raw.replace(/[%″"]|\b(?:inches|inch|in|cm|high)\b/gi, '').trim().replace(',', '.');
   if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
   let v = Math.min(max, Math.max(min, +t));
   if (step > 0) v = Math.min(max, min + Math.round((v - min) / step) * step);
@@ -15,7 +17,7 @@ export function parsePct(raw: string, min: number, max: number, step = 1): numbe
 export const pctOf = (text: string): number | null => { const m = /^\s*(-?\d+(?:\.\d+)?)\s*%\s*$/.exec(text); return m ? +m[1] : null; };
 
 export interface PctEditProps {
-  /** The slider's current value in percent (the same number the slider is at). */
+  /** The slider's current value (percent unless `unit` says otherwise; the same number the slider is at). */
   value: number; min?: number; max?: number; step?: number;
   /** Called with the clamped, snapped value on commit, the same call a slider drag makes. */
   onCommit: (v: number) => void;
@@ -25,9 +27,14 @@ export interface PctEditProps {
   shown?: string;
   /** Names the box for screen readers, e.g. "Grain 1 share". */
   label: string; disabled?: boolean; class?: string;
+  /** What follows the number while editing and in the default readout: '%' (default), '″' or ' cm'. */
+  unit?: string;
+  /** What the unit is called to a screen reader: "percent" (default), "inches". */
+  unitWord?: string;
 }
 
-export function PctEdit({ value, min = 0, max = 100, step = 1, onCommit, onDone, shown, label, disabled, class: cls }: PctEditProps) {
+/** A readout you can type in, for any unit; PctEdit is the percent case. */
+export function PctEdit({ value, min = 0, max = 100, step = 1, onCommit, onDone, shown, label, disabled, class: cls, unit = '%', unitWord = 'percent' }: PctEditProps) {
   const [text, setText] = useState<string | null>(null), box = useRef<HTMLInputElement>(null), skip = useRef(false);
   useEffect(() => { if (text !== null) { box.current?.focus(); box.current?.select(); } }, [text === null]);
   const commit = () => {
@@ -37,11 +44,11 @@ export function PctEdit({ value, min = 0, max = 100, step = 1, onCommit, onDone,
     if (v != null && v !== value) { onCommit(v); onDone?.(); }
   };
   if (text === null) {
-    return <button type="button" class={`pctedit${cls ? ' ' + cls : ''}`} disabled={disabled} aria-label={`${label}: ${value} percent, edit`} title="Click to type a percent" onClick={() => setText(String(value))}>{shown ?? `${value}%`}</button>;
+    return <button type="button" class={`pctedit${cls ? ' ' + cls : ''}`} disabled={disabled} aria-label={`${label}: ${value} ${unitWord}, edit`} title={`Click to type ${unitWord === 'percent' ? 'a percent' : unitWord}`} onClick={() => setText(String(value))}>{shown ?? `${value}${unit}`}</button>;
   }
   return (
     <span class={`pctedit on${cls ? ' ' + cls : ''}`}>
-      <input ref={box} type="text" inputMode="decimal" autocomplete="off" aria-label={`${label} (percent), Enter to apply, Escape to cancel`} value={text}
+      <input ref={box} type="text" inputMode="decimal" autocomplete="off" aria-label={`${label} (${unitWord}), Enter to apply, Escape to cancel`} value={text}
         onInput={e => setText((e.target as HTMLInputElement).value)} onBlur={commit}
         onKeyDown={e => {
           if (e.key === 'Enter') { e.preventDefault(); commit(); }
@@ -50,7 +57,7 @@ export function PctEdit({ value, min = 0, max = 100, step = 1, onCommit, onDone,
             e.preventDefault(); const cur = parsePct(text, min, max, step) ?? value;
             setText(String(parsePct(String(cur + (e.key === 'ArrowUp' ? step : -step)), min, max, step) ?? cur));
           }
-        }} />%
+        }} />{unit}
     </span>
   );
 }
