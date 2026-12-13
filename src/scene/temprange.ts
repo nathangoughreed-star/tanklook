@@ -93,7 +93,8 @@ export interface TempEvidence {
   heatHolds?: boolean;
 }
 export type CheckState = 'inside' | 'outside' | 'conditional' | 'unchecked';
-export interface TempCheck { state: CheckState; text: string; fix?: string }
+/** `lack`: the check is outside only because a heater is missing (QA39, R371: yellow = a missing thing; red = the user's own incompatible choices). */
+export interface TempCheck { state: CheckState; text: string; fix?: string; lack?: 'heater' }
 
 const below = (c: number, r: R) => c < r[0];
 /** The correction in the direction of the mismatch: below the range warms, above it cools (never a heater). */
@@ -128,8 +129,9 @@ export function operatingCheck(r: SharedRange, ev?: TempEvidence, usArg?: boolea
     ? { state: 'inside', text: `Water temperature: ${model}, inside the shared range ${band}` }
     : { state: 'unchecked', text: `Water temperature: unchecked, the room temperature is not entered (${C} assumed, inside ${band})` };
   const fix = correction(c, r.range, { heater: false, target: false }, us);
-  if (!ev.roomSet) return { state: 'conditional', fix, text: `Water temperature: if the room is about ${C} (assumed, not entered), the unheated water would be ${below(c, r.range) ? 'below' : 'above'} ${band} (${misses(r, c)}): enter the room temperature, or ${fix}` };
-  return { state: 'outside', fix, text: `Water temperature: ${model}, outside the shared range ${band} (${misses(r, c)}): ${fix}` };
+  const lack = below(c, r.range) ? { lack: 'heater' as const } : {};
+  if (!ev.roomSet) return { state: 'conditional', fix, ...lack, text: `Water temperature: if the room is about ${C} (assumed, not entered), the unheated water would be ${below(c, r.range) ? 'below' : 'above'} ${band} (${misses(r, c)}): enter the room temperature, or ${fix}` };
+  return { state: 'outside', fix, ...lack, text: `Water temperature: ${model}, outside the shared range ${band} (${misses(r, c)}): ${fix}` };
 }
 
 /** Is the setup expected to hold the target? Asked only once a target is set: a target above the room needs a heater that holds it,
@@ -139,7 +141,7 @@ export function holdCheck(ev?: TempEvidence): TempCheck | null {
   const us = ev.us, T = (c: number) => fmtT(c, us), t = ev.target, room = `${ev.roomSet ? '' : 'assumed '}${T(ev.room)} room`;
   const cond = (x: TempCheck): TempCheck => ev.roomSet ? x : { ...x, state: 'conditional' };
   if (t > ev.room + 0.5) {
-    if (!ev.heater) return cond({ state: 'outside', fix: `add a heater set to ${T(t)}`, text: `Holding ${T(t)}: requires heating, the ${room} is cooler and there is no heater: add a heater set to ${T(t)}` });
+    if (!ev.heater) return cond({ state: 'outside', fix: `add a heater set to ${T(t)}`, lack: 'heater', text: `Holding ${T(t)}: requires heating, the ${room} is cooler and there is no heater: add a heater set to ${T(t)}` });
     if (ev.heatHolds === false) return cond({ state: 'outside', fix: 'a stronger heater', text: `Holding ${T(t)}: the heater is not expected to hold it in the ${room}: a stronger heater` });
     return { state: 'inside', text: `Holding ${T(t)}: the heater is expected to hold it in the ${room} (expected, not measured)` };
   }
@@ -156,7 +158,7 @@ export function measuredCheck(r: SharedRange, ev?: TempEvidence): TempCheck | nu
   const us = ev.us, c = ev.measured, band = fmtC(r.range, us);
   if (c >= r.range[0] && c <= r.range[1]) return { state: 'inside', text: `Measured water temperature ${fmtT(c, us)}: inside the shared range ${band}` };
   const fix = correction(c, r.range, { heater: ev.heater, target: false }, us);
-  return { state: 'outside', fix, text: `Measured water temperature ${fmtT(c, us)}: outside the shared range ${band} (${misses(r, c)}): ${fix}` };
+  return { state: 'outside', fix, ...(!ev.heater && below(c, r.range) ? { lack: 'heater' as const } : {}), text: `Measured water temperature ${fmtT(c, us)}: outside the shared range ${band} (${misses(r, c)}): ${fix}` };
 }
 
 /** The level of the shared-range line given this plan's checks: no shared range blocks, one shared value is a caution; a valid range is never shown as
@@ -167,5 +169,6 @@ export function rangeVerdict(r: SharedRange, checks: (TempCheck | null)[], us?: 
   if (checks.some(c => c?.state === 'outside')) return { level: 'warn', text: `${text}; this plan's water is outside it as set (see below)` };
   return { level: r.state === 'broad' || r.state === 'narrow' ? 'ok' : 'warn', text };
 }
-/** A check's level on the plan sheet: outside fails the current setup, a conditional or unchecked one is a concern. */
-export const checkLevel = (c: TempCheck): 'ok' | 'warn' | 'bad' => c.state === 'outside' ? 'bad' : c.state === 'inside' ? 'ok' : 'warn';
+/** A check's level on the plan sheet: outside fails the current setup (the user's own target or reading), unless only a heater is missing (a caution:
+ *  adding one fixes it); a conditional or unchecked one is a concern. */
+export const checkLevel = (c: TempCheck): 'ok' | 'warn' | 'bad' => c.state === 'outside' ? c.lack ? 'warn' : 'bad' : c.state === 'inside' ? 'ok' : 'warn';

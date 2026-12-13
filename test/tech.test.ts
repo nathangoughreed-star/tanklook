@@ -7,7 +7,7 @@ import {
 } from '../src/scene/tech';
 import type { TankSetup } from '../src/scene/types';
 import { getSpecies } from '../src/data/species';
-import { whyAnimal } from '../src/scene/animalfit';
+import { whyAnimal, whysAnimal } from '../src/scene/animalfit';
 import { whyNot } from '../src/scene/plantfit';
 import { reefFeedOf, tempEvidence } from '../src/scene/tech';
 import { demandOf } from '../src/demand/engine';
@@ -211,7 +211,9 @@ describe('benefits wired (lane TM step 5)', () => {
     expect(neon).toBeTruthy();
     const S = sized(762, 305, 305, { fish: true }), cold = tempEvidence({ ...S, tech: { rows: { heater: 'none' }, roomC: 17 } });
     expect(cold).toMatchObject({ heater: false, room: 17, roomSet: true });
-    expect(whyAnimal(neon, 200, 3, [], { water: cold })?.text).toMatch(/requires heating.*no heater/);
+    // QA39 (R371): a missing heater is yellow: the card still says what the room is too cold for, but as a concern, so the Animals gate does not block
+    expect(whyAnimal(neon, 200, 3, [], { water: cold })).toBeNull();
+    expect(whysAnimal(neon, 200, 3, [], { water: cold })[0]).toMatchObject({ concern: true, text: expect.stringMatching(/requires heating.*no heater/) });
     expect(whyAnimal(neon, 200, 3, [], {})).toBeNull();
     expect(tempEvidence({ ...S, tech: { rows: { heater: 'one' } } })).toMatchObject({ heater: true, roomSet: false });
     expect(tempEvidence({ ...S, tech: { rows: { heater: 'one' }, targetC: 25, measuredC: 24 } })).toMatchObject({ target: 25, measured: 24 });
