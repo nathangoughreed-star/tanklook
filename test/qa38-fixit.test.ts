@@ -104,14 +104,25 @@ import { plantRows } from '../src/shell/logic/plantNeeds';
 
 describe('the sex ratio row', () => {
   const mix = (m: number, f: number) => { const S = stock(empty('g40b'), ['cherrybarb']); const base = S.fish[0]; S.fish = []; let id = 1; for (let i = 0; i < m; i++) S.fish.push({ ...base, id: id++, gender: 'm' }); for (let i = 0; i < f; i++) S.fish.push({ ...base, id: id++, gender: 'f' }); return S; };
-  it('six males and one female: the row says short on females and the button adds exactly enough, marked female', () => {
-    const S = mix(6, 1), n = sexNeeds(S); expect(n.length).toBe(1);
+  it('four males and four females: the row says short on females and the button adds exactly enough, marked female', () => {
+    const S = mix(4, 4), n = sexNeeds(S); expect(n.length).toBe(1);
     const row = habitatView(S, 'in').cats.flatMap(c => c.items).find(i => /Your mix is short on females/.test(i.text))!;
     expect(row.fix?.what).toBe(`Add ${n[0].add} females`);
     const T = structuredClone(S); row!.fix!.apply(T);
-    expect(T.fish.filter(f => f.gender === 'f').length).toBe(1 + n[0].add);
+    expect(T.fish.filter(f => f.gender === 'f').length).toBe(4 + n[0].add);
     expect(sexNeeds(T)).toEqual([]);
     expect(habitatView(T, 'in').cats.flatMap(c => c.items).some(i => /Your mix is short/.test(i.text))).toBe(false);
+  });
+  it('a big shortfall (six males, one female: eight to add, more than doubles the school) has no button; the row text stands', () => {
+    const S = mix(6, 1); expect(sexNeeds(S)).toEqual([]);
+    expect(habitatView(S, 'in').cats.flatMap(c => c.items).find(i => /Your mix is short on females/.test(i.text))?.fix).toBeUndefined();
+  });
+  it('an unsexed-by-sale species (cpd, boesemani) with a skewed mix: no row verdict and no button', () => {
+    for (const id of ['cpd', 'boesemani']) {
+      const S = stock(empty('g40b'), [id]), b = S.fish[0]; S.fish = []; for (let i = 0; i < 6; i++) S.fish.push({ ...b, id: i + 1, gender: i < 5 ? 'm' : 'f' });
+      expect(sexNeeds(S)).toEqual([]);
+      expect(habitatView(S, 'in').cats.flatMap(c => c.items).some(i => i.fix?.kind === 'sex')).toBe(false);
+    }
   });
   it('a balanced mix has no row and no fix', () => { expect(sexNeeds(mix(2, 4))).toEqual([]); });
 });

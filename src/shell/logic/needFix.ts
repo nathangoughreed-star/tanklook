@@ -15,6 +15,7 @@ import { lifeSupportOf } from '../../scene/lifeSupport';
 import { openTopProblem } from '../../data/lidNeed';
 import { getSpecies } from '../../data/species';
 import { CARE } from '../../data/care';
+import { SOLD_BY } from '../../data/soldSex';
 import { notesOf } from '../../ui/stockPlanLogic';
 import { startGroup } from '../../ui/pickerStrict';
 import { lifeFixPlans } from './lifeFix';
@@ -124,13 +125,15 @@ export function sexNeeds(S: TankSetup): SexNeed[] {
   const out: SexNeed[] = [];
   for (const id of new Set(S.fish.map(f => f.species))) {
     const sp = getSpecies(id), c = CARE[id];
-    if (!sp || !c?.sexed || c.sexed.ratio[0] === 0 || c.sexed.ratio[1] === 0) continue;
+    // the gate of the row itself (DA4, data/soldSex.ts; stricter: a species missing from SOLD_BY gets no button; DA3 breeding-only is a grey tip): only a species people really buy by sex gets the verdict, so only it gets a button
+    if (!sp || !c?.sexed || c.sexed.ratio[0] === 0 || c.sexed.ratio[1] === 0 || SOLD_BY[id]?.by !== 'sexed' || c.sexed.breedingOnly) continue;
     const total = rowTotal(S, id), f = femOf(S, id), r = ratioOff(id, total, f);
     if (!r) continue;
     const sex = /short on females/.test(r) ? 'f' : /no males/.test(r) ? 'm' : undefined;
     if (!sex) continue;
     let k = 1; while (k < 20 && ratioOff(id, total + k, f + (sex === 'f' ? k : 0))) k++;
-    if (k < 20) out.push({ id, name: sp.name, sex, add: k, prefix: `${sp.name}: ` });
+    // a small top-up only: never more than the normal start group, never more than doubling what is there (a skewed bag is the keeper's choice, the row text stands)
+    if (k < 20 && k <= startGroup(sp).total && total + k <= 2 * total) out.push({ id, name: sp.name, sex, add: k, prefix: `${sp.name}: ` });
   }
   return out;
 }

@@ -20,10 +20,10 @@ async function run(c, view) {
     rec(`${tag} button before`, await t.ev(open)); await sleep(600);
     await t.shot(join(OUT, `${tag}-1-habitat-before.jpg`));
     await t.ev(`document.querySelector('aside.drawer [data-lifefix]')?.click()`); await sleep(2500);
-    rec(`${tag} button after`, await t.ev(open)); await sleep(600);
+    await sleep(2500); rec(`${tag} button after`, await t.ev(open)); await sleep(600);
     await t.shot(join(OUT, `${tag}-2-habitat-after.jpg`));
     rec(`${tag} text`, (await t.text()).split(String.fromCharCode(10)).filter(x => /Your mix|CO2|ferti|light/i.test(x)).slice(0, 6).join(' / '));
   } catch (e) { rec(`${tag} ERROR`, e.message); } finally { b.close(); }
 }
-try { for (const c of ['sex', 'gear'].filter(x => !process.env.CASE || x === process.env.CASE)) for (const view of [{ name: 'desktop', w: 1400, h: 1000, mobile: false }, { name: '412', w: 412, h: 900, mobile: true }]) await run(c, view); }
+try { for (const c of ['sex', 'gear_co2', 'gear_ferts'].filter(x => !process.env.CASE || process.env.CASE.split(',').includes(x))) for (const view of [{ name: 'desktop', w: 1400, h: 1000, mobile: false }, { name: '412', w: 412, h: 900, mobile: true }]) await run(c, view); }
 catch (e) { rec('ERROR', e.message); } finally { writeFileSync(join(OUT, 'log-b.json'), JSON.stringify(log, null, 1)); try { unlinkSync(LOCK); } catch { /* gone */ } process.exit(0); }
