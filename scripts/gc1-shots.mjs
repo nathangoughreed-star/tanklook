@@ -9,7 +9,7 @@ import { browserSlot } from 'file:///C:/Users/nreed/Glass-Box-c41/scripts/lib/br
 const nl = String.fromCharCode(10), flat = s => String(s ?? '').split(nl).join(' / ').replace(/\s+/g, ' ');
 const release = await browserSlot('GC1');
 const log = []; const rec = (k, v) => { log.push({ k, v }); console.log(k, '::', String(typeof v === 'string' ? v : JSON.stringify(v)).slice(0, 1500)); };
-const CASES = { stem: ['stem', '^\\s*i?\\s*Stem plant', '10 gallon', 'Optional: add a baking-soda'], big: ['stem', '^\\s*i?\\s*Stem plant', '40 gallon breeder', 'Optional: add 2 baking-soda'], red: ['red', '^\\s*i?\\s*Red stem plant', '10 gallon', 'Add CO2 system'] };
+const CASES = { stem: ['stem', '^\\s*i?\\s*Stem plant', '10 gallon', 'Optional: add a baking-soda'], big: ['stem', '^\\s*i?\\s*Stem plant', '40 gallon breeder', 'Optional: add 3 baking-soda'], red: ['red', '^\\s*i?\\s*Red stem plant', '10 gallon', 'Add CO2 system'] };
 async function run(c, view) {
   const tag = `${c}-${view.name}`, b = await F.newBrowser('gc1-' + tag, OUT);
   try {
