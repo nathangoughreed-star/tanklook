@@ -237,7 +237,7 @@ export function notesView(v: Verdict, brief: Brief = emptyBrief(), S?: TankSetup
   const rowFixes: Record<string, FixPlan> = {};
   if (S && count) try {   // QA38: the rows the group buttons above do not cover (lid:open already has its own; a heater-temperature note gets one only when no group heater button is shown)
     const rf = rowFixesOf(S, ctx.units ?? 'in', ctx.price);
-    for (const i of groups.flatMap(g => g.items)) if (/^need:(heater|filter|lid|cover)$/.test(i.id) || i.id === 'cat:social:caution' || (/^temp:(hold:noheater|target)$/.test(i.id) && !fixes.some(f => f.kind === 'heater'))) { const p = rf(i.text, i.id); if (p) rowFixes[i.text] = p; }
+    for (const i of groups.flatMap(g => g.items)) if (/^need:(heater|filter|lid|cover)$/.test(i.id) || i.id === 'cat:social:caution' || i.id === 'cat:environment:caution' || (/^temp:(hold:noheater|target)$/.test(i.id) && !fixes.some(f => f.kind === 'heater'))) { const p = rf(i.text, i.id); if (p) rowFixes[i.text] = p; }
   } catch { /* no row fix offered */ }
   return { count, tone: v.gates.length + v.hard.length + needs.length ? 'warn' : 'neutral', info: count ? checksNote(rulesOf(brief)) : '', groups, fixes, rowFixes };
 }
