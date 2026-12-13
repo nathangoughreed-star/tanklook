@@ -34,7 +34,7 @@ const RISE = 230;
 /** s: forming at the stone; sitting at the surface; the ring spreading after the pop */
 const FORM = 0.12, SIT = 0.1, RING = 0.35;
 
-// Air-only tanks (the default, and every tank with ?co2mist off) use the original shader and the original buffers, byte for byte (BB2 parity test).
+// Tanks with no mist stream (no CO2 diffuser, or ?co2mist=0) use the original shader and the original buffers, byte for byte (BB2 parity test).
 const VERT_AIR = /* glsl */`
 uniform float uBubT; uniform float uLive; uniform float uValve;
 attribute vec3 aOrg; attribute vec4 aA; attribute vec4 aB;

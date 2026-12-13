@@ -25,8 +25,10 @@ const flag = (v: boolean | undefined) => { (globalThis as any).__co2Mist = v; };
 afterEach(() => flag(undefined));
 
 describe('?co2mist (BB1, R350)', () => {
-  it('is off by default and reads the URL', () => {
-    expect(co2MistOn('')).toBe(false); expect(co2MistOn('?co2mist=0')).toBe(false); expect(co2MistOn('?co2mist')).toBe(true);
+  it('is ON by default (BB4, R363) and reads the URL: ?co2mist=0 / false / off turn it off', () => {
+    expect(co2MistOn('')).toBe(true); expect(co2MistOn('?co2mist')).toBe(true); expect(co2MistOn('?x=1')).toBe(true);
+    for (const v of ['0', 'false', 'off']) expect(co2MistOn('?co2mist=' + v)).toBe(false);
+    flag(false); expect(co2MistOn('?co2mist')).toBe(false); flag(true); expect(co2MistOn('?co2mist=0')).toBe(true);
   });
   it('off: no stream, the 60 still grains stay in the gear mesh', () => {
     flag(false); const off = meshes(scene('none'));
