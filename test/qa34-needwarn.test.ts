@@ -72,20 +72,20 @@ describe('part 2: the picker ignores what is only missing (live by default)', ()
 });
 
 describe('part 3: ?needwarn flag', () => {
-  it('URL and window override, default off', () => {
-    expect(needWarnOn('')).toBe(false); expect(needWarnOn('?needwarn')).toBe(true); expect(needWarnOn('?needwarn=0')).toBe(false); expect(needWarnOn('?needwarn=off')).toBe(false);
-    flags({ __needWarn: true }); expect(needWarnOn('')).toBe(true);
-    flags({ __needWarn: false }); expect(needWarnOn('?needwarn')).toBe(false);
+  it('default ON (QA35); ?needwarn=0 and window override turn it off', () => {
+    expect(needWarnOn('')).toBe(true); expect(needWarnOn('?needwarn')).toBe(true); expect(needWarnOn('?needwarn=0')).toBe(false); expect(needWarnOn('?needwarn=off')).toBe(false);
+    flags({ __needWarn: false }); expect(needWarnOn('')).toBe(false);
+    flags({ __needWarn: true }); expect(needWarnOn('?needwarn=0')).toBe(true);
   });
   const betta = () => mk([['betta', 1]]);
-  it('FLAG OFF parity: a betta in an open, unheated tank is still the red Problem, the lid line is a Problem gate, no need group, no marker anywhere', () => {
+  it('?needwarn=0 equals the old reading: a betta in an open, unheated tank is still the red Problem, the lid line is a Problem gate, no need group, no marker anywhere', () => {
     const S = betta(); flags({ __needWarn: false });
     const sm = summaryOf(S, 'in'); expect(sm.worst).toBe('problem');
     expect(JSON.stringify(sm)).not.toContain('"need"');
     expect(habitatView(S, 'in').pill.word).toBe('Problem');
     expect(verdictOf(S, emptyBrief(), { units: 'in' }).gates.some(i => /needs a lid/.test(i.text))).toBe(true);
     expect(titles(S)).not.toContain('Needs not met yet'); expect(titles(S)).toContain('Welfare and physical limits');
-    delete g.window; expect(JSON.stringify(summaryOf(S, 'in'))).toBe(JSON.stringify(sm));   // no override at all = off
+    delete g.window; expect(JSON.stringify(summaryOf(S, 'in'))).not.toBe(JSON.stringify(sm));   // no override at all = ON now (QA35)
   });
   it('FLAG ON: the same tank is a Caution (never Problem), the lid is a warning in Notes, the pill is amber, nothing is a gate', () => {
     const S = betta(); flags({ __needWarn: true });
@@ -100,9 +100,9 @@ describe('part 3: ?needwarn flag', () => {
   it('FLAG ON: a heater need is in the same group and the warning clears when the heater is added; the lid clears when the lid is added', () => {
     let S = mk([['betta', 1]]); flags({ __needWarn: true });
     expect(missingNeedsOf(S).map(m => m.kind).sort()).toEqual(['heater', 'lid']);
-    expect(notes(S).groups[0].items.some(i => i.id === 'need:heater')).toBe(true);
+    expect(notes(S).groups[0].items.some(i => /heater/i.test(i.text))).toBe(true);
     const fix = lifeFixPlans(S, 'in').heater!; const T = structuredClone(S); fix.apply(T); S = T;
-    expect(missingNeedsOf(S).map(m => m.kind)).toEqual(['lid']); expect(notes(S).groups[0].items.some(i => i.id === 'need:heater')).toBe(false);
+    expect(missingNeedsOf(S).map(m => m.kind)).toEqual(['lid']); expect(notes(S).groups.flatMap(x => x.items).some(i => /heater/i.test(i.text))).toBe(false);
     const U = structuredClone(S); expect(addLid(U)).toBe(true);
     expect(missingNeedsOf(U)).toEqual([]); expect(titles(U)).not.toContain('Needs not met yet'); expect(summaryOf(U, 'in').worst).toBe('ok');
   });
@@ -122,5 +122,13 @@ describe('part 3: ?needwarn flag', () => {
     const add = (on: boolean) => { flags({ __needWarn: on }); let T = structuredClone(mk([])); const store = { get tank() { return T; }, edit: (fn: (s: TankSetup) => void) => { fn(T); }, nextId: () => T.fish.reduce((m, f) => Math.max(m, f.id), 0) + 1, select: () => {} } as never;
       const r = addSpecies(store, getSpecies('betta')!); return r.ok ? r.note ?? '' : r.why; };
     expect(add(true)).toMatch(/Heads up: it needs a heater and a lid.*stays in Notes/); expect(add(false)).not.toMatch(/Heads up/);
+  });
+  it('QA35: drop-and-drop adds say the same Heads up; the heater need is said once (Notes needs group), with its Fix', async () => {
+    flags({ __needWarn: true });
+    const { dropSpecies } = await import('../src/shell/logic/animals');
+    let T = structuredClone(mk([])); const store = { get tank() { return T; }, edit: (fn: (s: TankSetup) => void) => { fn(T); }, nextId: () => T.fish.reduce((m, f) => Math.max(m, f.id), 0) + 1, select: () => {}, seal: () => {} } as never;
+    const r = dropSpecies(store, getSpecies('betta')!, undefined, undefined); expect(r.ok && r.note).toMatch(/Heads up: it needs a heater and a lid/);
+    const S = mk([['betta', 1]]); const items = notes(S).groups.flatMap(x => x.items);
+    expect(items.filter(i => /heater/i.test(i.text)).length).toBeLessThanOrEqual(1);
   });
 });

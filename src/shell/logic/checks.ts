@@ -218,8 +218,13 @@ export function notesView(v: Verdict, brief: Brief = emptyBrief(), S?: TankSetup
   v = { ...v, advisories: [...v.advisories, ...extra] };
   // QA34 ?needwarn (R360): what the animals need and the tank lacks (heater, filter, lid, cover, a bottom dweller's substrate, water in an enclosure) is its own warning group, first; it stays until the need is met or the animal is removed (the list is read from the live tank)
   const isNeed = (i: Issue) => i.id.startsWith('need:') || i.id === 'lid:open' || i.id.startsWith('substrate:needs:');
-  const needs = needWarnOn() ? v.advisories.filter(isNeed).filter((i, _, all) => !(i.id === 'need:lid' && all.some(x => x.id === 'lid:open'))) : [];
-  if (needs.length) v = { ...v, advisories: v.advisories.filter(i => !isNeed(i)) };
+  // QA35: the older "Water temperature ... add a heater" note (temp:hold:noheater / temp:target, carries the Fix button) and the plain "Heater not chosen" need are one need: say it once, with the Fix
+  const isHeaterTemp = (i: Issue) => /^temp:(hold:noheater|target)$/.test(i.id) && /heater/i.test(i.text);
+  const heaterTemp = needWarnOn() && v.advisories.some(isHeaterTemp);
+  if (heaterTemp) v = { ...v, advisories: v.advisories.filter(i => i.id !== 'need:heater') };
+  const isNeed2 = (i: Issue) => isNeed(i) || (heaterTemp && isHeaterTemp(i));
+  const needs = needWarnOn() ? v.advisories.filter(isNeed2).filter((i, _, all) => !(i.id === 'need:lid' && all.some(x => x.id === 'lid:open'))) : [];
+  if (needs.length) v = { ...v, advisories: v.advisories.filter(i => !isNeed2(i)) };
   const groups = [
     ...(needs.length ? [{ title: 'Needs not met yet', items: needs }] : []),
     { title: 'Welfare and physical limits', items: v.gates }, { title: 'Your limits', items: v.hard },

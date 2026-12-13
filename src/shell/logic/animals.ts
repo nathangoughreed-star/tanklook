@@ -201,15 +201,20 @@ const NEED_WORD = { heater: 'a heater', filter: 'a filter', lid: 'a lid', cover:
 export function addSpecies(store: StockStore, sp: Species, sex?: Sex, pct = 100, albino = false, form?: string): EditResult {
   const sx = sp.female ? sex : undefined;
   if (store.tank.fish.some(f => stockEdit.inRow(f, sp, sx))) return { ok: false, why: `${stockEdit.rowName(sp, sx)} is already in the stocking list: use + or type a number.` };
-  const g = startGroup(sp), before = new Set(store.tank.fish.map(f => f.id)), needNow = needWarnOn() ? new Set(missingNeedsOf(store.tank, true).map(n => n.kind)) : undefined;
+  const g = startGroup(sp), before = new Set(store.tank.fish.map(f => f.id)), needNow = needNowOf(store);
   const r = setCount(store, sp, () => g.total, sx, pct);
   if (r.ok) sexNew(store, sp, g, before, sx);
   if (r.ok && albino) albinoNew(store, sp, before);
   if (r.ok && form) formNew(store, sp, before, form);
   // QA34 ?needwarn (R360): an animal that needs something the tank lacks is added anyway, with a warning that stays in Notes until the need is met or the animal is removed
-  const lack = r.ok && needNow ? [...new Set(missingNeedsOf(store.tank, true).filter(n => !needNow.has(n.kind)).map(n => NEED_WORD[n.kind]))] : [];
-  return r.ok ? { ok: true, note: `${g.total} ${sp.name} added${g.f ? ` (${g.n} male${g.n === 1 ? '' : 's'}, ${g.f} female${g.f === 1 ? '' : 's'})` : ''}.${lack.length ? ` Heads up: it needs ${lack.join(' and ')}. That warning stays in Notes until it is met or the animal is removed.` : ''}` } : r;
+  return r.ok ? { ok: true, note: `${g.total} ${sp.name} added${g.f ? ` (${g.n} male${g.n === 1 ? '' : 's'}, ${g.f} female${g.f === 1 ? '' : 's'})` : ''}.${headsUp(store, needNow)}` } : r;
 }
+const needNowOf = (store: Pick<StockStore, 'tank'>) => needWarnOn() ? new Set(missingNeedsOf(store.tank, true).map(n => n.kind)) : undefined;
+/** QA35: the same "Heads up" for every add path (button, drop): what the add newly lacks. */
+const headsUp = (store: Pick<StockStore, 'tank'>, needNow: Set<string> | undefined): string => {
+  const lack = needNow ? [...new Set(missingNeedsOf(store.tank, true).filter(n => !needNow.has(n.kind)).map(n => NEED_WORD[n.kind]))] : [];
+  return lack.length ? ` Heads up: it needs ${lack.length > 1 ? `${lack.slice(0, -1).join(', ')} and ${lack[lack.length - 1]}` : lack[0]}. That warning stays in Notes until it is met or the animal is removed.` : '';
+};
 
 /** CM3: the animals just added from the GloFish group come in with that colour form. */
 function formNew(store: StockStore, sp: Species, before: Set<number>, form: string) {
@@ -399,10 +404,11 @@ export function stagesOf(sp: Species | undefined, units: Units, cur: number): { 
 
 /** A species dropped into the tank: its start count gathered round the drop point, or one more there if it is already listed. */
 export function dropSpecies(store: StockStore & Pick<Store, 'seal'>, sp: Species, sex: Sex | undefined, at: Parameters<typeof stockEdit.applyCount>[4]['at'], pct = 100, albino = false, form?: string): EditResult {
-  const g = startGroup(sp), before = new Set(store.tank.fish.map(f => f.id));
+  const g = startGroup(sp), before = new Set(store.tank.fish.map(f => f.id)), needNow = needNowOf(store);
   const r = setCount(store, sp, k => stockEdit.dropTarget(k, g.total), sex, pct, at);
   if (r.ok) { if (!store.tank.fish.some(f => f.species === sp.id && before.has(f.id))) sexNew(store, sp, g, before, sex); if (albino) albinoNew(store, sp, before); if (form) formNew(store, sp, before, form); store.seal(); }
-  return r;
+  const hu = r.ok ? headsUp(store, needNow) : '';
+  return r.ok && hu ? { ...r, note: `${r.note ?? `${g.total} ${sp.name} added.`}${hu}` } as EditResult : r;
 }
 
 export interface CopyOpt { n: number; angle: number; scale: number; spacing: number; reshape: boolean }
