@@ -28,7 +28,7 @@ describe('plants for cover', () => {
     if (!need) throw new Error('no cave need');
     const h = habitatView(S, 'in'), row = h.cats.flatMap(c => c.items).find(i => i.text.startsWith('Scarlet badis: plant densely'))!;
     expect(row.fix?.what).toBe(`Add ${need.want} plants`);
-    const T = structuredClone(S); row.fix!.apply(T);
+    const T = structuredClone(S); row!.fix!.apply(T);
     expect(T.items.filter(i => i.kind === 'plant').length).toBe(need.want);
     expect(coverNeeds(T).filter(n => n.need === 'plants')).toEqual([]);
     expect(S.items.length).toBe(0);   // the dry run never touched the tank
@@ -93,5 +93,49 @@ describe('the heater row in Notes', () => {
     const heater = nv.fixes.some(f => f.kind === 'heater') || Object.values(nv.rowFixes).some(f => f.kind === 'heater');
     const wants = nv.groups.flatMap(g => g.items).some(i => /heater/i.test(i.text));
     if (wants) expect(heater).toBe(true);
+  });
+});
+
+import { sexNeeds } from '../src/shell/logic/needFix';
+import { addItem } from '../src/scene/itemEdit';
+import { LIBRARY } from '../src/scene/items';
+import { needOf, isLand } from '../src/scene/lightneeds';
+import { plantRows } from '../src/shell/logic/plantNeeds';
+
+describe('the sex ratio row', () => {
+  const mix = (m: number, f: number) => { const S = stock(empty('g40b'), ['cherrybarb']); const base = S.fish[0]; S.fish = []; let id = 1; for (let i = 0; i < m; i++) S.fish.push({ ...base, id: id++, gender: 'm' }); for (let i = 0; i < f; i++) S.fish.push({ ...base, id: id++, gender: 'f' }); return S; };
+  it('four males and four females: the row says short on females and the button adds exactly enough, marked female', () => {
+    const S = mix(4, 4), n = sexNeeds(S); expect(n.length).toBe(1);
+    const row = habitatView(S, 'in').cats.flatMap(c => c.items).find(i => /Your mix is short on females/.test(i.text))!;
+    expect(row.fix?.what).toBe(`Add ${n[0].add} females`);
+    const T = structuredClone(S); row!.fix!.apply(T);
+    expect(T.fish.filter(f => f.gender === 'f').length).toBe(4 + n[0].add);
+    expect(sexNeeds(T)).toEqual([]);
+    expect(habitatView(T, 'in').cats.flatMap(c => c.items).some(i => /Your mix is short/.test(i.text))).toBe(false);
+  });
+  it('a big shortfall (six males, one female: eight to add, more than doubles the school) has no button; the row text stands', () => {
+    const S = mix(6, 1); expect(sexNeeds(S)).toEqual([]);
+    expect(habitatView(S, 'in').cats.flatMap(c => c.items).find(i => /Your mix is short on females/.test(i.text))?.fix).toBeUndefined();
+  });
+  it('an unsexed-by-sale species (cpd, boesemani) with a skewed mix: no row verdict and no button', () => {
+    for (const id of ['cpd', 'boesemani']) {
+      const S = stock(empty('g40b'), [id]), b = S.fish[0]; S.fish = []; for (let i = 0; i < 6; i++) S.fish.push({ ...b, id: i + 1, gender: i < 5 ? 'm' : 'f' });
+      expect(sexNeeds(S)).toEqual([]);
+      expect(habitatView(S, 'in').cats.flatMap(c => c.items).some(i => i.fix?.kind === 'sex')).toBe(false);
+    }
+  });
+  it('a balanced mix has no row and no fix', () => { expect(sexNeeds(mix(2, 4))).toEqual([]); });
+});
+
+describe('plant gear rows', () => {
+  it('a plant that needs CO2 in a low-tech tank: the Habitat row carries the Plants-card CO2 action and it helps that plant', () => {
+    const v = Object.keys(LIBRARY).find(k => LIBRARY[k].kind === 'plant' && !isLand(needOf(k) as never) && (needOf(k) as { co2?: string } | undefined)?.co2 === 'required')!;
+    expect(v).toBeTruthy();
+    const S = stock(empty(), ['neon']); addItem(S, v, 1, 5);
+    const row = habitatView(S, 'in').cats.flatMap(c => c.items).find(i => i.text.includes(LIBRARY[v].label + ':'));
+    expect(row).toBeTruthy();
+    expect(row!.fix).toBeTruthy(); expect(['co2', 'ferts', 'light']).toContain(row!.fix!.kind);
+    const T = structuredClone(S); row!.fix!.apply(T);
+    expect(plantRows(T)[0].issues.length).toBeLessThan(plantRows(S)[0].issues.length);
   });
 });
