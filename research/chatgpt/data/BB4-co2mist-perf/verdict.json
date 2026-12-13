@@ -1,0 +1,559 @@
+{
+ "when": "2026-12-13T04:24:26.784Z",
+ "configs": {
+  "diffuser": {
+   "rounds": {
+    "ab": 16,
+    "aa": 16
+   },
+   "stats": {
+    "cpuP50": {
+     "abMedian": 0.15,
+     "abMean": -0.045,
+     "abRange": [
+      -2.43,
+      2.3
+     ],
+     "aaMedian": 0.7,
+     "aaSpreadP90abs": 2.825,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "cpuP95": {
+     "abMedian": 2.15,
+     "abMean": 0.653,
+     "abRange": [
+      -6,
+      5.7
+     ],
+     "aaMedian": 1.05,
+     "aaSpreadP90abs": 8.15,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": true,
+     "cost": false
+    },
+    "cpuP99": {
+     "abMedian": 2.025,
+     "abMean": 0.881,
+     "abRange": [
+      -6.45,
+      6.8
+     ],
+     "aaMedian": -0.075,
+     "aaSpreadP90abs": 12.95,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "dtP50": {
+     "abMedian": 0,
+     "abMean": 0,
+     "abRange": [
+      0,
+      0
+     ],
+     "aaMedian": 0,
+     "aaSpreadP90abs": 0,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "dtP95": {
+     "abMedian": 0,
+     "abMean": 0.519,
+     "abRange": [
+      -0.05,
+      8.15
+     ],
+     "aaMedian": 0,
+     "aaSpreadP90abs": 0.1,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": true,
+     "cost": false
+    },
+    "dtP99": {
+     "abMedian": 0,
+     "abMean": -0.516,
+     "abRange": [
+      -16.5,
+      8.25
+     ],
+     "aaMedian": -0.025,
+     "aaSpreadP90abs": 16.35,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "dropped": {
+     "abMedian": 0.75,
+     "abMean": 0.375,
+     "abRange": [
+      -5,
+      5
+     ],
+     "aaMedian": 0.75,
+     "aaSpreadP90abs": 4,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "drawsPerSec": {
+     "abMedian": -0.282,
+     "abMean": -0.194,
+     "abRange": [
+      -1.81,
+      1.97
+     ],
+     "aaMedian": -0.095,
+     "aaSpreadP90abs": 2.414,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "cpuMsPerSec": {
+     "abMedian": 6.098,
+     "abMean": 3.727,
+     "abRange": [
+      -41.51,
+      45.68
+     ],
+     "aaMedian": 19.441,
+     "aaSpreadP90abs": 43.214,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "gpuP50": {
+     "abMedian": 0.016,
+     "abMean": 0.165,
+     "abRange": [
+      -0.69,
+      1.57
+     ],
+     "aaMedian": 0.045,
+     "aaSpreadP90abs": 1.374,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "gpuP95": {
+     "abMedian": 0.004,
+     "abMean": 0.505,
+     "abRange": [
+      -3.65,
+      5.25
+     ],
+     "aaMedian": 0.052,
+     "aaSpreadP90abs": 4.915,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": true,
+     "cost": false
+    }
+   },
+   "biasedControl": [
+    "cpuP95"
+   ],
+   "fidelity": {
+    "ok": true,
+    "flagOnAllHaveVisibleMistMesh": true,
+    "flagOffNoMistMesh": true,
+    "sampleOn": [
+     {
+      "vis": true,
+      "verts": 4488
+     }
+    ],
+    "sampleOff": []
+   },
+   "gpuCoverage": {
+    "A": 1,
+    "B": 1,
+    "extExposed": true
+   }
+  },
+  "diffuser-air": {
+   "rounds": {
+    "ab": 16,
+    "aa": 16
+   },
+   "stats": {
+    "cpuP50": {
+     "abMedian": -0.162,
+     "abMean": 0.017,
+     "abRange": [
+      -1.95,
+      2.1
+     ],
+     "aaMedian": -0.512,
+     "aaSpreadP90abs": 2.45,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "cpuP95": {
+     "abMedian": -1.675,
+     "abMean": -1.597,
+     "abRange": [
+      -8,
+      4.9
+     ],
+     "aaMedian": -0.125,
+     "aaSpreadP90abs": 4,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": true,
+     "cost": false
+    },
+    "cpuP99": {
+     "abMedian": -1.325,
+     "abMean": -1.216,
+     "abRange": [
+      -8.75,
+      5.2
+     ],
+     "aaMedian": 0.175,
+     "aaSpreadP90abs": 6.25,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "dtP50": {
+     "abMedian": 0,
+     "abMean": 0,
+     "abRange": [
+      0,
+      0
+     ],
+     "aaMedian": 0,
+     "aaSpreadP90abs": 0.2,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "dtP95": {
+     "abMedian": 0,
+     "abMean": -0.522,
+     "abRange": [
+      -8.25,
+      8.2
+     ],
+     "aaMedian": 0.025,
+     "aaSpreadP90abs": 0.1,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": true,
+     "cost": false
+    },
+    "dtP99": {
+     "abMedian": -0.05,
+     "abMean": -1.584,
+     "abRange": [
+      -16.4,
+      8.25
+     ],
+     "aaMedian": 0.025,
+     "aaSpreadP90abs": 8.2,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "dropped": {
+     "abMedian": -1.75,
+     "abMean": -1.281,
+     "abRange": [
+      -5,
+      3.5
+     ],
+     "aaMedian": 0,
+     "aaSpreadP90abs": 3.5,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "drawsPerSec": {
+     "abMedian": 0.153,
+     "abMean": 0.27,
+     "abRange": [
+      -1.17,
+      2.11
+     ],
+     "aaMedian": 0.344,
+     "aaSpreadP90abs": 1.443,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "cpuMsPerSec": {
+     "abMedian": 0.027,
+     "abMean": -3.997,
+     "abRange": [
+      -36.78,
+      26.96
+     ],
+     "aaMedian": -5.046,
+     "aaSpreadP90abs": 52.817,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "gpuP50": {
+     "abMedian": 0.009,
+     "abMean": -0.103,
+     "abRange": [
+      -1.51,
+      1.05
+     ],
+     "aaMedian": -0.012,
+     "aaSpreadP90abs": 0.709,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "gpuP95": {
+     "abMedian": -0.131,
+     "abMean": -0.368,
+     "abRange": [
+      -4.16,
+      3.93
+     ],
+     "aaMedian": -0.162,
+     "aaSpreadP90abs": 1.819,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": true,
+     "cost": false
+    }
+   },
+   "fidelity": {
+    "ok": true,
+    "flagOnAllHaveVisibleMistMesh": true,
+    "flagOffNoMistMesh": true,
+    "sampleOn": [
+     {
+      "vis": true,
+      "verts": 11978
+     }
+    ],
+    "sampleOff": [
+     {
+      "vis": true,
+      "verts": 7490
+     }
+    ]
+   },
+   "gpuCoverage": {
+    "A": 1,
+    "B": 1,
+    "extExposed": true
+   }
+  },
+  "big": {
+   "rounds": {
+    "ab": 16,
+    "aa": 16
+   },
+   "stats": {
+    "cpuP50": {
+     "abMedian": 0.087,
+     "abMean": 0.244,
+     "abRange": [
+      -4.52,
+      5.55
+     ],
+     "aaMedian": 0.012,
+     "aaSpreadP90abs": 4.125,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "cpuP95": {
+     "abMedian": 0,
+     "abMean": 0.066,
+     "abRange": [
+      -4.8,
+      3.65
+     ],
+     "aaMedian": -1.025,
+     "aaSpreadP90abs": 3.95,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": true,
+     "cost": false
+    },
+    "cpuP99": {
+     "abMedian": 1.65,
+     "abMean": 0.622,
+     "abRange": [
+      -9.55,
+      5.4
+     ],
+     "aaMedian": -1.575,
+     "aaSpreadP90abs": 12.2,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "dtP50": {
+     "abMedian": 0.038,
+     "abMean": 0.528,
+     "abRange": [
+      -8.48,
+      8.35
+     ],
+     "aaMedian": 0.062,
+     "aaSpreadP90abs": 8.4,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "dtP95": {
+     "abMedian": -0.075,
+     "abMean": 0.5,
+     "abRange": [
+      -0.35,
+      8.7
+     ],
+     "aaMedian": 0.1,
+     "aaSpreadP90abs": 0.35,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": true,
+     "cost": false
+    },
+    "dtP99": {
+     "abMedian": 0.075,
+     "abMean": 0.628,
+     "abRange": [
+      -8.75,
+      9.15
+     ],
+     "aaMedian": -0.15,
+     "aaSpreadP90abs": 8.8,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "dropped": {
+     "abMedian": 0.5,
+     "abMean": 0.188,
+     "abRange": [
+      -13.5,
+      8
+     ],
+     "aaMedian": 2,
+     "aaSpreadP90abs": 9.5,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "drawsPerSec": {
+     "abMedian": -0.114,
+     "abMean": 0.038,
+     "abRange": [
+      -0.79,
+      0.85
+     ],
+     "aaMedian": -0.081,
+     "aaSpreadP90abs": 0.765,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "cpuMsPerSec": {
+     "abMedian": 6.842,
+     "abMean": 0.581,
+     "abRange": [
+      -66.17,
+      38.77
+     ],
+     "aaMedian": 6.338,
+     "aaSpreadP90abs": 33.488,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "gpuP50": {
+     "abMedian": -0.083,
+     "abMean": -0.133,
+     "abRange": [
+      -1.64,
+      1.01
+     ],
+     "aaMedian": 0.41,
+     "aaSpreadP90abs": 1.741,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": false,
+     "cost": false
+    },
+    "gpuP95": {
+     "abMedian": 0.392,
+     "abMean": -0.167,
+     "abRange": [
+      -4.47,
+      2.96
+     ],
+     "aaMedian": 1.013,
+     "aaSpreadP90abs": 2.914,
+     "nAB": 16,
+     "nAA": 16,
+     "tested": true,
+     "cost": false
+    }
+   },
+   "biasedControl": [
+    "cpuP95"
+   ],
+   "fidelity": {
+    "ok": true,
+    "flagOnAllHaveVisibleMistMesh": true,
+    "flagOffNoMistMesh": true,
+    "sampleOn": [
+     {
+      "vis": true,
+      "verts": 6000
+     }
+    ],
+    "sampleOff": []
+   },
+   "gpuCoverage": {
+    "A": 1,
+    "B": 1,
+    "extExposed": true
+   }
+  }
+ },
+ "verdict": "INCONCLUSIVE",
+ "verdictDetail": {
+  "anyCost": false,
+  "anyInconclusive": true,
+  "fidelityOk": true
+ }
+}
