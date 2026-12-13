@@ -5,10 +5,13 @@ import type { ComponentType } from 'preact';
 import type { Store } from '../scene/store';
 import type { BlendGrain } from '../scene/types';
 import type * as Logic from './logic/scape';
+import type { PctEdit } from './pctEdit';
 
 export interface BlendApi {
   L: Pick<typeof Logic, 'setBlendGrain' | 'setBlendColor' | 'setBlendShare' | 'setBlendMix' | 'addBlendGrain' | 'removeBlendGrain' | 'shuffleBlend' | 'GRAINS' | 'setBlendShape' | 'blendShapeView'>;
   MAX_GRAINS: number; grain3D: (g: string) => boolean; Icon: ComponentType<{ name: string }>;
+  /** The shared typed-percent readout (shell/pctEdit.tsx), handed in so this chunk imports nothing from the shell. */
+  Pct: typeof PctEdit;
 }
 const val = (e: Event) => (e.target as HTMLInputElement).value;
 /** Inches for a grain's size, to the nearest 1/100 in (US units; mm in the title). */
@@ -52,7 +55,7 @@ function GrainShape({ store, i, g, seal, api }: { store: Store; i: number; g: Bl
 
 /** Custom blend editor (GB1), shown in the test dish on a draft: a bar of the mix in its colours, one compact line per grain (colour dot, kind, share, remove), how mixed, and Shuffle. */
 export function BlendEditor({ store, api }: { store: Store; api: BlendApi }) {
-  const { setBlendGrain, setBlendColor, setBlendShare, setBlendMix, addBlendGrain, removeBlendGrain, shuffleBlend, GRAINS } = api.L, { MAX_GRAINS, grain3D, Icon } = api;
+  const { setBlendGrain, setBlendColor, setBlendShare, setBlendMix, addBlendGrain, removeBlendGrain, shuffleBlend, GRAINS } = api.L, { MAX_GRAINS, grain3D, Icon, Pct } = api;
   const c = store.tank.substrate.custom, n = c.grains.length, mix = Math.round(c.mix * 100);
   const seal = () => store.seal();
   return (
@@ -70,7 +73,7 @@ export function BlendEditor({ store, api }: { store: Store; api: BlendApi }) {
             {n > 1
               ? <input class="slider" type="range" min={0} max={100} value={g.share} aria-label={`Grain ${i + 1} share`} title="Its share: the others adjust to fill 100 %" onInput={e => setBlendShare(store, i, +val(e))} onChange={seal} />
               : <span class="hint">The whole floor</span>}
-            <span class="bpct">{g.share}%</span>
+            {n > 1 ? <Pct class="bpct" value={g.share} label={`Grain ${i + 1} share`} onCommit={v => setBlendShare(store, i, v)} onDone={seal} /> : <span class="bpct">{g.share}%</span>}
             {n > 1
               ? <button type="button" class="btn icon sm ghost" aria-label={`Remove grain ${i + 1}`} title="Remove this grain" onClick={() => removeBlendGrain(store, i)}><Icon name="x" /></button>
               : <span />}
@@ -87,7 +90,7 @@ export function BlendEditor({ store, api }: { store: Store; api: BlendApi }) {
           <span class="bend">Patches</span>
           <input class="slider" type="range" min={0} max={100} value={mix} aria-label="Mixed" title="Low: the grains lie in drifts and patches. High: evenly stirred together" onInput={e => setBlendMix(store, +val(e))} onChange={seal} />
           <span class="bend">Even</span>
-          <span class="bpct">{mix}%</span>
+          <Pct class="bpct" value={mix} label="Mixed" onCommit={v => setBlendMix(store, v)} onDone={seal} />
         </div>
       ) : null}
     </div>

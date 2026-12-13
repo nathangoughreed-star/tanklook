@@ -39,6 +39,7 @@ import { defaultProfile } from '../demand/types';
 import { TankFilters } from './tankFilters';
 import { freshFilter, loadFilter, saveFilter, type TankFilter } from './logic/tankFilter';
 import { waterLook, setLevel, setTint, setColor, applyPreset } from './logic/animals';
+import { PctEdit } from './pctEdit';
 
 export type MakerHow = { how: 'new' | 'copy' | 'edit' } | { how: 'lib'; id: string };
 
@@ -142,7 +143,7 @@ function WaterLook({ store, open, onToggle }: { store: Store; open: boolean; onT
         <span class="val">{wl.levelText}</span></div>
       <div class="row"><span class="lbl">Tint</span>
         <input class="slider" type="range" min={0} max={0.95} step={0.01} value={wl.opacity} disabled={!wl.on} aria-label="Water tint" onInput={e => setTint(store, +(e.target as HTMLInputElement).value)} />
-        <span class="val">{wl.tintText}</span></div>
+        <PctEdit class="val" value={Math.round(wl.opacity * 100)} min={0} max={95} shown={wl.tintText} label="Water tint" disabled={!wl.on} onCommit={v => setTint(store, v / 100)} /></div>
       <div class="row"><span class="lbl">Color</span>
         <input type="color" class="colorbox" value={wl.color} disabled={!wl.on} aria-label="Water color" onInput={e => setColor(store, (e.target as HTMLInputElement).value)} /><span /></div>
       <div class="chips">{wl.presets.map(p => <button type="button" class={`chip${wl.current === p.id ? ' on' : ''}`} disabled={!wl.on} onClick={() => applyPreset(store, p)}>{p.label}</button>)}</div>
@@ -364,7 +365,7 @@ function BgPictures({ store, S }: { store: Store; S: TankSetup }) {
               <button type="button" class="btn sm ghost" aria-label="Remove picture" title="Remove this picture" onClick={() => store.edit(s => removePicture(s, b.img))}>✕</button></div>
             {b.fit === 'tile' ? <div class="row"><span class="lbl">Size</span>
               <input class="slider" type="range" min={LIMITS.bgScale[0]} max={LIMITS.bgScale[1]} step={5} value={b.scale} aria-label="Tile size" title="Tile height, % of the tank height" onInput={e => store.edit(s => setPicScale(s, b.img, +(e.target as HTMLInputElement).value), { coalesce: 'bgScale:' + b.img })} />
-              <span class="val">{b.scale}%</span></div> : null}
+              <PctEdit class="val" value={b.scale} min={LIMITS.bgScale[0]} max={LIMITS.bgScale[1]} step={5} label="Tile size" onCommit={v => store.edit(s => setPicScale(s, b.img, v), { coalesce: 'bgScale:' + b.img })} /></div> : null}
           </div>
         </div>); })}
       {say ? <div class={`hint${say.bad ? ' warn' : ''}`} role="status">{say.t}</div> : null}

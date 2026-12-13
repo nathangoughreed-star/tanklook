@@ -31,7 +31,7 @@ export function TestDishDialog({ store, onClose, onPour, api }: { store: Store; 
     try { d = new TestDish(); } catch { setNoGl(true); return; }
     box.current?.append(d.canvas); dish.current = d;
     if (import.meta.env.DEV) Object.assign(window, { __dish: d }); // for scripts: the dish's camera and timings
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !(e.target as HTMLElement | null)?.closest?.('.pctedit')) { e.stopPropagation(); onClose(); } };  // Escape inside a percent box only cancels the typing
     window.addEventListener('keydown', key, true);
     return () => { window.removeEventListener('keydown', key, true); d.dispose(); d.canvas.remove(); dish.current = null; };
   }, []);
