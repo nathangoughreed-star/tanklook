@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { PLANT3D, type PlantType } from '../src/art/plants';
 import { plant3d, plantGeometry } from '../src/render/plant3d';
+import { stalkDia, stalkDims } from '../src/scene/roundstalkFlag';
 
 // Lane PL4 (R356): ?roundstalk draws a petiole leaf's bare stalk as a thin round tube. Off must be byte-identical to origin/main (hashes below were taken from main before the change).
 function geoHash(g: { attributes: Record<string, { array: ArrayLike<number>; count: number }>; index: { array: ArrayLike<number> } | null }) {
@@ -39,5 +40,30 @@ describe('?roundstalk (PL4)', () => {
       rows[t] = `${off.n} -> ${on.n}`;
     }
     console.log('VERTS', JSON.stringify(rows));
+  });
+  it('PL6 taper: diameter never increases from crown to blade, top matches the blade base width, floor holds', () => {
+    for (const L of [60, 150, 300, 600]) for (const W of [4, 12, 40]) for (const wB of [0.2, 2, 6, 30]) {
+      const { d0, d1 } = stalkDims(L, W, 1, wB);
+      expect(d0).toBeGreaterThanOrEqual(1.6); expect(d1).toBeLessThanOrEqual(d0); expect(d1).toBeGreaterThanOrEqual(0.4 * d0);
+      if (wB >= 0.4 * d0 && wB <= 0.85 * d0) expect(d1).toBe(wB);
+      let prev = Infinity;
+      for (let k = 0; k <= 40; k++) { const d = stalkDia(d0, d1, k / 40); expect(d).toBeLessThanOrEqual(prev + 1e-9); prev = d; }
+      expect(stalkDia(d0, d1, 0)).toBeCloseTo(d0); expect(stalkDia(d0, d1, 1)).toBeCloseTo(d1);
+    }
+  });
+  it('PL6 new vs old tube: finite, and the V1 override still builds', () => {
+    const rows: Record<string, string> = {};
+    for (const t of Object.keys(PLANT3D) as PlantType[]) {
+      if (!(PLANT3D[t]!.leaf.pet > 0)) continue;
+      const off = build(t);
+      (plant3d as { roundStalk?: boolean }).roundStalk = true;
+      (globalThis as { __roundStalkV1?: boolean }).__roundStalkV1 = true; const old = geoHash(plantGeometry(t, 7, 300, {}, 1) as never);
+      (globalThis as { __roundStalkV1?: boolean }).__roundStalkV1 = false; const g = plantGeometry(t, 7, 300, {}, 1), nw = geoHash(g as never);
+      for (const v of g.attributes.position.array) expect(Number.isFinite(v)).toBe(true);
+      expect(nw.h).not.toBe(old.h);
+      (plant3d as { roundStalk?: boolean }).roundStalk = false;
+      rows[t] = `${off.n} / ${old.n} / ${nw.n}`;
+    }
+    console.log('VERTS3', JSON.stringify(rows));
   });
 });
