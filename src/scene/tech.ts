@@ -677,10 +677,12 @@ export const setWaterChangeFraction = (f: (S: TankSetup) => number) => { wcFract
 const wcGalWk = (S: TankSetup) => (galOf(S) + sumpLitres(S) / 3.785) * wcFraction(S); // lane SU: all the water, the sump's too
 
 /** GC1 (R376): how many units of a CO2 option this tank runs (baking-soda reactors / yeast bottles side by side): the saved count, else for the baking-soda kit enough to cover the tank (one unit suits `cap.maxGal`), never above `cap.maxUnits`. 1 for every other option. */
+/** Units needed for `gal`: one per `perUnit` gallons, with 5 % slack (a "40 gal" tank measures about 41), at least 1. Not capped. */
+export const unitsNeeded = (gal: number, perUnit: number) => Math.max(1, Math.ceil(gal / (perUnit * 1.05)));
 export function co2UnitsFor(S: TankSetup, opt: string, t: TechSetup = techOf(S)): number {
   const c = optionDef('co2', opt)?.cap;
   if (!c?.maxUnits || (opt !== 'bscit' && opt !== 'diy')) return 1;
-  const auto = opt === 'bscit' ? Math.ceil(galOf(S) / (c.maxGal ?? 20)) : 1;
+  const auto = opt === 'bscit' ? unitsNeeded(galOf(S), c.maxGal ?? 20) : 1;
   return Math.max(1, Math.min(c.maxUnits, t.co2Units ?? auto));
 }
 /** Setup, consumables, power and minutes of one row's option on this tank (every figure sized to it). */

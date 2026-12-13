@@ -5,12 +5,11 @@ import { existsSync, writeFileSync, unlinkSync, mkdirSync } from 'node:fs';
 import * as F from './dqa-flow.mjs';
 const { sleep } = F;
 const base = process.env.URL ?? 'http://localhost:4439/', OUT = 'research/screens/GC1'; mkdirSync(OUT, { recursive: true });
-const LOCK = join(process.env.TEMP ?? '.', 'gb-browser-c38.lock');
+import { browserSlot } from 'file:///C:/Users/nreed/Glass-Box-c41/scripts/lib/browser-lock.mjs';
 const nl = String.fromCharCode(10), flat = s => String(s ?? '').split(nl).join(' / ').replace(/\s+/g, ' ');
-while (existsSync(LOCK)) await sleep(15000);
-writeFileSync(LOCK, 'GC1');
+const release = await browserSlot('GC1');
 const log = []; const rec = (k, v) => { log.push({ k, v }); console.log(k, '::', String(typeof v === 'string' ? v : JSON.stringify(v)).slice(0, 1500)); };
-const CASES = { stem: ['stem', '^Stem plant', '10 gallon', 'Optional: add a baking-soda'], big: ['stem', '^Stem plant', '40 gallon', 'Optional: add 2 baking-soda'], red: ['red', '^Red stem plant', '10 gallon', 'Add CO2 system'] };
+const CASES = { stem: ['stem', '^\\s*i?\\s*Stem plant', '10 gallon', 'Optional: add a baking-soda'], big: ['stem', '^\\s*i?\\s*Stem plant', '40 gallon breeder', 'Optional: add 2 baking-soda'], red: ['red', '^\\s*i?\\s*Red stem plant', '10 gallon', 'Add CO2 system'] };
 async function run(c, view) {
   const tag = `${c}-${view.name}`, b = await F.newBrowser('gc1-' + tag, OUT);
   try {
@@ -18,10 +17,11 @@ async function run(c, view) {
     await t.goto(base); await sleep(7000);
     await F.blankFresh(t); await t.clickText('^Dismiss$', { optional: true }).catch(() => {}); await sleep(500);
     const [q, nm, tankQ, btn] = CASES[c];
-    await F.pickTank(t, tankQ, tankQ.split(' ')[0]);
+    await F.pickTank(t, tankQ, tankQ.split(' ').slice(0, 2).join('.*'));
     await t.clickText('^Plants$'); await sleep(1500);
     await t.type('input', q, 'Search'); await sleep(1500);
     await t.clickWithin(nm, '^Add$'); await sleep(1500);
+    if (view.mobile) { await t.clickText('placed').catch(() => {}); await sleep(1200); await t.ev('document.querySelector(".pnacts,.pncard")?.scrollIntoView({block:"center"})').catch(() => {}); await sleep(500); }
     await t.shot(join(OUT, `${tag}-1-plants-before.jpg`)); rec(`${tag} before`, flat(await t.text()).slice(0, 1500));
     await t.clickText(btn); await sleep(2000);
     await t.shot(join(OUT, `${tag}-2-plants-after.jpg`)); rec(`${tag} after`, flat(await t.text()).slice(0, 1500));
@@ -30,9 +30,9 @@ async function run(c, view) {
   } catch (e) { rec(`${tag} ERROR`, e.message); } finally { b.close(); }
 }
 try {
-  for (const c of Object.keys(CASES)) for (const view of [{ name: 'desktop', w: 1400, h: 1000, mobile: false }, { name: '412', w: 412, h: 900, mobile: true }].filter(v => !process.env.ONLY || v.name === process.env.ONLY)) await run(c, view);
+  for (const c of Object.keys(CASES).filter(x => !process.env.CASE || x === process.env.CASE)) for (const view of [{ name: 'desktop', w: 1400, h: 1000, mobile: false }, { name: '412', w: 412, h: 900, mobile: true }].filter(v => !process.env.ONLY || v.name === process.env.ONLY)) await run(c, view);
 } catch (e) { rec('ERROR', e.message); } finally {
   writeFileSync(join(OUT, 'log.json'), JSON.stringify(log, null, 1));
-  try { unlinkSync(LOCK); } catch { /* gone */ }
+  try { release(); } catch { /* gone */ }
   process.exit(0);
 }

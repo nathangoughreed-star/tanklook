@@ -173,7 +173,7 @@ function careFixes(S: TankSetup, rows: PlantRow[], price?: PriceOf): PlantFix[] 
 
 /** One CO2 fix for `opt`: set up, monthly, and the chore it adds, in the label and the hover. `alt` marks the choices other than the cheapest adequate one. Null when applying it would not feed the plants. */
 function co2Fix(S: TankSetup, rows: PlantRow[], opt: string, units: number, alt: boolean, addFerts: boolean, price: PriceOf | undefined, optional = false): PlantFix | null {
-  const prods = reefOptionProducts('co2', opt) as Co2Product[], prod = cheapest(prods) ?? (opt === 'bscit' ? prods[0] : undefined);
+  const prods = reefOptionProducts('co2', opt) as Co2Product[], prod = opt === 'diy' ? undefined : cheapest(prods) ?? (opt === 'bscit' ? prods[0] : undefined); // yeast: the generic part's price ($29), not the $86 metal generator kits
   const apply = (t: TankSetup) => {
     commitTech(t, s => withChoice(s, 'co2', opt));
     if (units > 1) commitTech(t, s => ({ ...techOf(s), co2Units: units }));
