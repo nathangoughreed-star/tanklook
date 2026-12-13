@@ -42,7 +42,7 @@ describe('?co2mist on: exactly the BB1/BB2 stream (BB3 changes the default only)
   });
 });
 
-describe('static mist (flag off, the default)', () => {
+describe('static mist (flag off: ?co2mist=0, the override since BB4)', () => {
   const org = new THREE.Vector3(300, 100, 50), top = org.y + 300, drift: [number, number] = [45, 15];
   const snap = () => mistSnapshot(org, top, drift);
   it('is deterministic: the same call, and a rebuilt tank, give identical geometry', () => {

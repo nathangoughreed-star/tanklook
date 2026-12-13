@@ -21,9 +21,9 @@ export function co2(f: Frame, sp: Spot, level: GearPick['co2'], fr: (w: GearWall
   sucker(f, u, y + 10, 4);
   // the fine mist rising from the disc toward the outlet's flow
   const drift: [number, number] = [f.along.x * 45 + f.inward.x * 15, f.along.z * 45 + f.inward.z * 15], top = Math.min(f.wy - 20, c.y + MIST.column);
-  if (mist) { // ?co2mist (BB1): one animated stream, grains about 0.02-0.07 in, rising about 3 in/s, carried along the glass by the flow, gone by about 12 in up
+  if (mist) { // the default since BB4 (R363), BB1's animated mist: one animated stream, grains about 0.02-0.07 in, rising about 3 in/s, carried along the glass by the flow, gone by about 12 in up
     kit.streams.push({ p: c.clone().add(V(0, 12, 0)), top, rate: MIST.rate, rmax: MIST.rmax, spread: MIST.spread, k: 1, mist: { rise: MIST.rise, drift } });
-  } else { // BB3 (R361): the default is a frozen snapshot of that same stream (gear/co2MistStatic.ts), as dense as the animated one, merged into the clear gear mesh: no draw call
+  } else { // BB3 (R361): with ?co2mist=0 the mist is a frozen snapshot of that same stream (gear/co2MistStatic.ts), as dense as the animated one, merged into the clear gear mesh: no draw call
     const grains = mistSnapshot(c.clone().add(V(0, 12, 0)), top, drift);
     if (grains.length) { kit.put('clear', mistGeometry(grains), 0xd6ebf5, undefined, 0.03); staticMist = true; }
   }

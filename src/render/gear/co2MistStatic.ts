@@ -1,4 +1,4 @@
-// BB3 (R361): the STATIC CO2 mist (the default, ?co2mist off). Nathan 12-12: "the static one should look as dense as the dynamic one, just static".
+// BB3 (R361): the STATIC CO2 mist (the off override, ?co2mist=0; the animated mist is the default since BB4). Nathan 12-12: "the static one should look as dense as the dynamic one, just static".
 // It is a frozen snapshot of the very stream the dynamic mist animates (gear/bubbles.ts, kind 2 mist grains): the same grain slots, phases, seeds,
 // sizes, rise, wander, sideways drift and shrink-away near the top, evaluated once at a fixed clock time with the shader's own formulas.
 // Deterministic (no Math.random, no wall clock): the same tank gives the same mist every load. The grains are small tetrahedra (12 vertices each
