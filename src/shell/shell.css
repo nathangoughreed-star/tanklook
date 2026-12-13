@@ -921,7 +921,7 @@ body.placing, body.placing * { cursor: copy !important; user-select: none }
 .blend2 .bbar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; background: var(--bg-sunken); }
 .blend2 .bbar span { flex-basis: 0; min-width: 3px; transition: flex-grow .12s; }
 .blend2 .bgrains { display: grid; gap: var(--s1); }
-.blend2 .bgrain { display: grid; grid-template-columns: 30px minmax(110px, 180px) minmax(0, 1fr) 44px 30px; align-items: center; gap: var(--s2);
+.blend2 .bgrain { display: grid; grid-template-columns: 30px minmax(110px, 180px) minmax(0, 1fr) 56px 30px; align-items: center; gap: var(--s2);
   padding: 6px var(--s2); border-radius: var(--r-ctl); background: var(--bg-raised); border: 1px solid var(--line); }
 .blend2 .bgrain .slider { width: 100%; }
 .blend2 .bpct { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-2); font-size: var(--fs-sm); }
@@ -934,7 +934,7 @@ body.placing, body.placing * { cursor: copy !important; user-select: none }
   background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
 .blend2 .badd:hover { color: var(--text); border-color: var(--text-3); background: var(--bg-hover); }
 .blend2 .badd .i { width: 14px; height: 14px; }
-.blend2 .bmix { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto 44px; align-items: center; gap: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--line); }
+.blend2 .bmix { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto 56px; align-items: center; gap: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--line); }
 .blend2 .bmix .lbl { color: var(--text-2); }
 .blend2 .bmix .bend { color: var(--text-3); font-size: var(--fs-sm); }
 .blend2 .bmix .slider { width: 100%; }
@@ -1057,3 +1057,18 @@ details.concern > .hint, details.concern > .cap, details.concern > .dlist { marg
 .checkbar .pccompact { display: none; }
 .ui2app.phone .checkbar .pcfull { display: none; }
 .ui2app.phone .checkbar .pccompact { display: inline; }
+
+/* R365: a long share slider. The blend editor is a size container; where a one-line grain row would leave the slider short (the dish's 390 px side panel, a phone), the slider takes its own full-width line under the kind and the percent. */
+.blend2 { container-type: inline-size; }
+@container (max-width: 440px) {
+  .blend2 .bgrain { grid-template-columns: 30px minmax(0, 1fr) 56px 30px; }
+  .blend2 .bgrain > .slider, .blend2 .bgrain > .hint { grid-row: 2; grid-column: 1 / -1; min-width: 120px; }
+}
+/* R365: an editable percent (shell/pctEdit.tsx): reads like the plain readout, a thin box on hover, a number box while typing. */
+.pctedit { font: inherit; color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; background: none; border: 1px solid transparent; border-radius: var(--r-ctl); padding: 1px 4px; cursor: text; min-height: 26px; white-space: nowrap; }
+button.pctedit:hover:not(:disabled), button.pctedit:focus-visible { border-color: var(--line); background: var(--bg-hover); color: var(--text); }
+button.pctedit:disabled { cursor: default; }
+.pctedit.on { display: inline-flex; align-items: center; justify-content: flex-end; gap: 1px; border-color: var(--text-3); background: var(--bg-raised); color: var(--text); cursor: auto; }
+.pctedit.on input { width: 2.4em; min-width: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; text-align: right; padding: 0; }
+@media (pointer: coarse) { .pctedit.on input { font-size: 16px; width: 2.6em; } }
+.blend2 .bpct.pctedit { justify-self: end; }
