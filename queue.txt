@@ -1,2 +1,1 @@
-0 ready/worktree-agent-a1e22b442c5e8ec88-74bfa8245
 0 ready/worktree-agent-ad18feb857b614e23-9142270c4
