@@ -271,7 +271,7 @@ function Notes({ v, onFix }: { v: NotesView; onFix?: (p: FixPlan) => void }) {
     <>
       {v.info ? <div class="hint">{v.info}</div> : null}
       {v.groups.map(g => (
-        <div class="dcat"><div class="cap">{g.title}</div><ul class="dlist">{g.items.map(i => <li>{i.text}{i.relax ? <i class="hint"> Smallest change: {i.relax}.</i> : null}{goTargetOf(i.id) ? <> <GoButton to={goTargetOf(i.id)!} /></> : null}</li>)}</ul></div>
+        <div class="dcat"><div class="cap">{g.title}</div><ul class="dlist">{g.items.map(i => <li>{i.text}{i.relax ? <i class="hint"> Smallest change: {i.relax}.</i> : null}{goTargetOf(i.id) ? <> <GoButton to={goTargetOf(i.id)!} /></> : null}{onFix && v.rowFixes[i.text] ? <> <button type="button" class="btn sm primary fixit" data-rowfix={v.rowFixes[i.text].kind} title={v.rowFixes[i.text].describe} onClick={() => onFix(v.rowFixes[i.text])}>{v.rowFixes[i.text].what}</button></> : null}</li>)}</ul></div>
       ))}
       {onFix && v.fixes.length ? <FixButtons fixes={v.fixes} onFix={onFix} /> : null}
     </>
