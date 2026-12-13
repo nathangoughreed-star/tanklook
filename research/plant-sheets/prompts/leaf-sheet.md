@@ -39,6 +39,59 @@ Species: Vallisneria spiralis (straight vallisneria), submersed. Canvas 2:3 port
 Species: Micranthemum tweediei 'Monte Carlo', submersed. Canvas 1:1 square, a grid of 3 x 3 single leaves. Top two rows: six leaves seen from their upper side, small, nearly round to broadly oval, a little wider near the tip, with a very short stalk at the bottom; a fresh mid-green, darker toward the base and a touch yellower at the rim, one faint midrib and almost no visible side veins, a slight soft sheen-free waxy surface; vary the size and roundness a little from leaf to leaf. Bottom row: three undersides, paler and greyer green with the midrib a little raised. Not lime, not neon: a natural healthy green.
 ```
 
+## Species paragraphs (batch 3: the nine aquatic types still without a sheet, R370 / PL8, 2026-12-13)
+
+Same shared block, same rules (white background, flat, top-down, no shadows). Three layouts:
+- **Leaf cells** (lotus, frogbit, lettuce, salvinia, redroot): uppers on top, undersides below in the same order, mirrored left-right, like batch 2.
+- **Strap strips** (sagittaria, hairgrass): four upright strips like the vallisneria sheet (base, repeatable middle, tip, second middle).
+- **Whorl strips** (hornwort, anacharis): four upright pieces of leafy stem on white (base, repeatable middle, foxtail tip, second middle). A single leaf is the wrong asset for these: their leaves are tiny and the look is the whorl.
+Save as `<type>-d1.png` (`python scripts/plant-sheet-queue.py sagittaria hairgrass ...` does the copying).
+
+### sagittaria: Sagittaria subulata, dwarf sagittaria (plant type `sagittaria`)
+```
+Species: Sagittaria subulata (dwarf sagittaria, dwarf arrowhead), submersed. Canvas 2:3 portrait. Four separate straight vertical strips of one narrow, grass-like, flat ribbon leaf, side by side, each strip filling about 90% of the canvas height and about one tenth of its width: (1) the leaf base, rising from a pale, nearly white, slightly translucent sheathing foot; (2) a middle section whose two edges are straight and parallel and whose top and bottom edges are cut straight across, so it can be repeated seamlessly end to end; (3) the leaf tip, narrowing evenly to a sharp point, with a smooth edge; (4) a second middle section, cut straight across the same way, in a slightly yellower green. The leaf is a fresh, slightly translucent mid-green (a touch yellower than vallisneria), flat and thin, with three to five fine parallel veins running its length (the centre one a little paler) and very faint cross-veins; no serrations, no red streaks, no wave.
+```
+
+### hairgrass: Eleocharis acicularis, dwarf hairgrass (plant type `hairgrass`)
+```
+Species: Eleocharis acicularis (dwarf hairgrass), submersed. This is a colour-gradient sheet for a needle-fine blade, so draw each blade about ten times wider than the real one (a thin round-ish ribbon) so the colour can be read. Canvas 2:3 portrait. Four separate straight vertical strips of one blade, side by side, each strip filling about 90% of the canvas height and about one tenth of its width: (1) the blade base, rising from a pale, almost white-green sheath foot with a hint of brown at the very bottom; (2) a middle section whose two edges are straight and parallel and whose top and bottom edges are cut straight across, so it can be repeated seamlessly end to end; (3) the blade tip, narrowing to a fine point; (4) a second middle section, cut straight across the same way, slightly yellower. Bright fresh grass green (lighter and more yellow than vallisneria), very faint lengthwise ridges only, no midrib, no cross-veins, smooth edges, uniform and slightly glossy like a fine reed.
+```
+
+### hornwort: Ceratophyllum demersum, hornwort / coontail (plant type `hornwort`)
+```
+Species: Ceratophyllum demersum (hornwort, coontail), submersed. This is a stem-and-whorl strip sheet, not single leaves. Canvas 2:3 portrait. Four separate upright pieces of one rootless bushy stem, side by side, each piece filling about 90% of the canvas height and about one fifth of its width, not touching each other or the canvas edge: (1) the lower part of a stem, a thinner brown-green stem with whorls spaced further apart; (2) a middle section whose top and bottom edges are cut straight across at a whorl-free gap, so it can be repeated seamlessly end to end, with whorls closely stacked; (3) the stem tip, whorls getting shorter, denser and paler toward the top, forming a bushy foxtail; (4) a second middle section, cut straight across the same way, slightly different. On each stem, whorls of six to twelve stiff, needle-like leaves radiate around the stem at every node, each leaf 1 to 4 cm long, forked once or twice into thread-like segments with tiny spiny teeth along the edges, radiating out and slightly upward in a stiff, brittle, bottle-brush look. Dark olive to deep green, the newest tip growth a lighter fresh green; the stem itself a pale green-brown. Seen from the side with the stem vertical and centred; no other plants, no roots.
+```
+
+### anacharis: Egeria densa, Brazilian waterweed (plant type `anacharis`)
+```
+Species: Egeria densa (anacharis, Brazilian waterweed), submersed. This is a stem-and-whorl strip sheet, not single leaves. Canvas 2:3 portrait. Four separate upright pieces of one leafy stem, side by side, each piece filling about 90% of the canvas height and about one fifth of its width, not touching each other or the canvas edge: (1) the lower part of a stem, pale green with whorls spaced wider apart and slightly older, darker leaves; (2) a middle section whose top and bottom edges are cut straight across at a whorl-free gap, so it can be repeated seamlessly end to end; (3) the stem tip, leaves shorter, closer together and a fresher lighter green toward the top; (4) a second middle section, cut straight across the same way, slightly different. On each stem, whorls of four to six (usually four) slightly translucent bright-green strap-shaped leaves radiate around the stem at every node, each about 1 to 3 cm long and 2 to 4 mm wide, linear with a pointed tip, a smooth to finely toothed edge and a faint midrib, spreading outward and curving gently back toward the stem. Seen from the side with the stem vertical and centred; fresh mid-green, natural, not neon; no other plants, no roots.
+```
+
+### lotus: Nymphaea zenkeri, tiger lotus, red form (plant type `lotus`)
+```
+Species: Nymphaea zenkeri (red tiger lotus), submersed leaves. Canvas 3:2 landscape, a grid of 3 columns x 2 rows. Top row: three leaves seen from their upper side, a round to broadly oval blade (about as wide as long, slightly longer than wide) with a deep narrow notch at the base where the long stalk joins, so the two basal lobes are rounded; a gently toothed to wavy margin; the colour is a rich brick-red to wine-red, covered with irregular dark maroon to near-black blotches and freckles (tiger markings), darker at the base and along the veins, a few lobes more olive-green-red at the edge. The stalk is about a third of the total height, slender, dark red-brown. Strong veins fan out from where the stalk joins, with fine netting between them. Bottom row: the undersides of the same three leaves in the same order, the outline mirrored left-right, a plain deep purple-red to crimson with raised paler veins, the blotches faint.
+```
+
+### frogbit: Limnobium laevigatum, Amazon frogbit (plant type `frogbit`)
+```
+Species: Limnobium laevigatum (Amazon frogbit), floating leaves. Canvas 3:2 landscape, a grid of 3 columns x 2 rows. Top row: three leaves seen from their upper side, a round to slightly kidney-shaped blade (about as wide as long) with a smooth, entire margin and a tiny notch at the base where the stalk joins, on a short stalk about a third of the blade's height; glossy, saturated mid green, one a touch lighter and one a touch deeper, with a faint paler midrib and almost invisible side veins; thick and slightly waxy. Bottom row: the undersides of the same three leaves in the same order, the outline mirrored left-right, a pale spongy grey-green to creamy-white with a swollen, slightly spongy look near the base and faint veins.
+```
+
+### lettuce: Pistia stratiotes, water lettuce (plant type `lettuce`)
+```
+Species: Pistia stratiotes (water lettuce), floating leaves. Canvas 3:2 landscape, a grid of 3 columns x 2 rows. Top row: three leaves seen from their upper side, each a fan- or wedge-shaped (obovate to spatulate) blade widest near the top, with a broad blunt, slightly notched and gently wavy top edge and a narrow wedge-shaped base with no stalk; the blade about one and a third times as long as wide; thick and velvety, a pale grey-green to soft yellow-green (one a touch deeper green); six to fifteen strong, parallel, ridged veins fan out from the base to the top edge, paler than the blade, with fine cross-veins. Bottom row: the undersides of the same three leaves in the same order, the outline mirrored left-right, a paler whitish-green and spongy at the base with the ribs raised.
+```
+
+### salvinia: Salvinia natans, floating fern (plant type `salvinia`)
+```
+Species: Salvinia natans (floating fern), floating leaves. Canvas 3:2 landscape, a grid of 3 columns x 2 rows. Top row: three single floating leaves seen from their upper side, small oval (about one and a third times as long as wide) with a rounded tip, a smooth margin, a very short or no stalk and a slightly heart-shaped base; the upper surface is covered with fine rows of tiny pale papillae (water-repelling bumps) in a regular pattern either side of a clear, slightly sunken midrib; a soft, matte pale to mid green (one a touch greyer, one with a faint brownish edge). Bottom row: the undersides of the same three leaves in the same order, the outline mirrored left-right, covered in dense short pale brown-white hairs, lighter, fuzzy and brownish-green.
+```
+
+### redroot: Phyllanthus fluitans, red root floater (plant type `redroot`)
+```
+Species: Phyllanthus fluitans (red root floater), floating leaves. Canvas 3:2 landscape, a grid of 4 columns x 2 rows. Top row: four single leaves seen from their upper side, small, roundish to broadly heart-shaped (about one and a quarter times as long as wide), the base slightly notched where a very short stalk joins, a smooth margin; a gradient from fresh green at the middle to rust-red to orange-brown at the rim, each leaf a different amount of red (one nearly all green, one mostly deep red-brown); a fine paler midrib and faint side veins; waxy and water-repellent. Bottom row: the undersides of the same four leaves in the same order, the outline mirrored left-right, a paler, duller green-pink with the midrib and a faint pocket either side of it.
+```
+
 ## What the cutter does with a sheet (lane PT)
 1. It finds each leaf against white (threshold plus a 1 px feather), crops it to its bounding box, and keeps the
    alpha as the leaf outline.
