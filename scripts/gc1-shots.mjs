@@ -10,22 +10,22 @@ const nl = String.fromCharCode(10), flat = s => String(s ?? '').split(nl).join('
 while (existsSync(LOCK)) await sleep(15000);
 writeFileSync(LOCK, 'GC1');
 const log = []; const rec = (k, v) => { log.push({ k, v }); console.log(k, '::', String(typeof v === 'string' ? v : JSON.stringify(v)).slice(0, 1500)); };
-const CASES = { stem: ['stem', '^Stem plant'], red: ['red', '^Red stem plant'] };
+const CASES = { stem: ['stem', '^Stem plant', '10 gallon', 'Optional: add a baking-soda'], big: ['stem', '^Stem plant', '40 gallon', 'Optional: add 2 baking-soda'], red: ['red', '^Red stem plant', '10 gallon', 'Add CO2 system'] };
 async function run(c, view) {
   const tag = `${c}-${view.name}`, b = await F.newBrowser('gc1-' + tag, OUT);
   try {
     const t = await b.tab('about:blank', { w: view.w, h: view.h, mobile: view.mobile, label: tag, inject: [] });
     await t.goto(base); await sleep(7000);
     await F.blankFresh(t); await t.clickText('^Dismiss$', { optional: true }).catch(() => {}); await sleep(500);
-    await F.pickTank(t, '10 gallon', '10');
+    const [q, nm, tankQ, btn] = CASES[c];
+    await F.pickTank(t, tankQ, tankQ.split(' ')[0]);
     await t.clickText('^Plants$'); await sleep(1500);
-    const [q, nm] = CASES[c];
     await t.type('input', q, 'Search'); await sleep(1500);
     await t.clickWithin(nm, '^Add$'); await sleep(1500);
     await t.shot(join(OUT, `${tag}-1-plants-before.jpg`)); rec(`${tag} before`, flat(await t.text()).slice(0, 1500));
-    const btn = c === 'stem' ? 'Optional: add a baking-soda' : 'Add CO2 system';
     await t.clickText(btn); await sleep(2000);
     await t.shot(join(OUT, `${tag}-2-plants-after.jpg`)); rec(`${tag} after`, flat(await t.text()).slice(0, 1500));
+    await t.clickText('^Equipment$').catch(() => {}); await sleep(1500); await t.shot(join(OUT, `${tag}-4-equipment.jpg`)); rec(`${tag} equipment`, flat(await t.text()).slice(0, 1800)); await t.clickText('^Done$').catch(() => {}); await sleep(600);
     await t.clickText('^\\$\\d'); await sleep(1800); await t.shot(join(OUT, `${tag}-3-cost.jpg`)); rec(`${tag} cost`, flat(await t.text()).slice(0, 2500));
   } catch (e) { rec(`${tag} ERROR`, e.message); } finally { b.close(); }
 }
