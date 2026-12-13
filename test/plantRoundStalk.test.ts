@@ -13,8 +13,9 @@ function geoHash(g: { attributes: Record<string, { array: ArrayLike<number>; cou
 }
 const TYPES: PlantType[] = ['sword', 'crypt', 'anubias', 'fern', 'lotus', 'lettuce'];
 const HASHES: Record<string, { n: number; h: number }> = {
-  sword: { n: 10368, h: 3151453100 }, crypt: { n: 7920, h: 746680474 }, anubias: { n: 2979, h: 2909876020 },
-  fern: { n: 3375, h: 1240323943 }, lotus: { n: 3773, h: 1420227550 }, lettuce: { n: 20416, h: 1435742296 },
+  // PL9 (2026-12-13): re-pinned deliberately: the leaf atlas was re-packed (nine new types), so every textured plant's uv moved (sword, crypt, anubias, fern, lettuce: uv only, verified by hashing without uv); lotus and lettuce now carry a texture.
+  sword: { n: 10368, h: 4280410564 }, crypt: { n: 7920, h: 1613197833 }, anubias: { n: 2979, h: 3076135387 },
+  fern: { n: 3375, h: 2321602650 }, lotus: { n: 3773, h: 3295219368 }, lettuce: { n: 20416, h: 1769244434 },
 };
 const was = { ...plant3d };
 afterEach(() => Object.assign(plant3d, was));

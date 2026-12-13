@@ -2,6 +2,7 @@
 // out from the tank as it stands in the editor: the verdict (space and filtration bars, hard truths), the shopping list with the need each item
 // serves, the totals, the sales that fit, and the one-line cycle note. Print uses the browser's print dialog; .txt downloads the same text.
 import { fmtMin } from '../units';
+import { needWarnOn } from '../scene/needwarn';
 import type { Build } from '../scene/builds';
 import { bundleLine, planOf, planText, type Level, type Plan } from '../scene/plan';
 import { pinnedKit } from '../demand/pinned';
@@ -38,13 +39,14 @@ const bar = (label: string, pct: number) => `<div class="planBar"><span>${label}
 export function planHtml(p: Plan, needs: { severity: string; text: string }[] = [], sm?: StockSummary): string {
   // lane GV9: the set-up total is the listed prices x the engine's price level (prices vary between stores): the same line as the report's
   const spread = Math.max(0, Math.round(p.setupUsd - p.rows.reduce((t, r) => t + r.usd, 0)));
+  const nw = needWarnOn();   // QA39 (R371): a missing thing (heater, filter, a care need to confirm) is yellow, never red; ?needwarn=0 keeps the old reading
   const needRows = p.rows.map(r => `<tr class="${r.kind}"><th scope="row">${esc(r.item)}${r.kind === 'extra' ? ' <em>(not needed)</em>' : ''}</th><td class="q">${usd(r.usd)}</td><td>${esc(r.serves)}</td></tr>`).join('');
   return `<h1>${esc(p.title)}</h1><p class="sheetSub">${esc(p.tank)}: ${esc(p.animals.join(', '))}</p>
 <h2>Does it fit?</h2>
 ${sm?.missing.length ? `<p class="planVerdict warn"><b>Not chosen yet: ${esc(sm.missing.map(m => m.label).join(' and '))}.</b> The list and the prices below leave ${sm.missing.length === 1 ? 'it' : 'them'} out.</p>` : ''}<p class="planVerdict ${p.fits ? needs.length ? 'warn' : 'ok' : 'bad'}"><b>${p.fits ? needs.length ? 'It fits the tank, with care needs to confirm.' : 'Yes, it fits.' : 'Not yet.'}</b></p>
 ${sm ? `<h3>Stocking summary: ${esc(sm.worstWord)}</h3>${summaryHtml(sm, esc)}` : ''}${bar('Water column', p.waterPct)}${bar('Floor', p.floorPct)}
-<ul class="planTruths">${p.verdict.slice(2).map(v => `<li class="${v.level}"><b>${MARK[v.level]}</b> ${esc(v.text)}${v.more?.length ? `<ul class="planMore">${v.more.map(m => `<li>also: ${esc(m)}</li>`).join('')}</ul>` : ''}</li>`).join('')}${p.missing.map(m => `<li class="bad"><b>${MARK.bad}</b> ${esc(m)}</li>`).join('')}</ul>
-${needs.length ? `<h3>Care needs the tool cannot check</h3><ul class="planTruths">${needs.map(n => `<li class="${n.severity === 'S3' ? 'bad' : 'warn'}"><b>?</b> ${esc(n.text)}</li>`).join('')}</ul>` : ''}
+<ul class="planTruths">${p.verdict.slice(2).map(v => `<li class="${v.level}"><b>${MARK[v.level]}</b> ${esc(v.text)}${v.more?.length ? `<ul class="planMore">${v.more.map(m => `<li>also: ${esc(m)}</li>`).join('')}</ul>` : ''}</li>`).join('')}${p.missing.map(m => nw ? `<li class="warn"><b>${MARK.warn}</b> ${esc(m)}</li>` : `<li class="bad"><b>${MARK.bad}</b> ${esc(m)}</li>`).join('')}</ul>
+${needs.length ? `<h3>Care needs the tool cannot check</h3><ul class="planTruths">${needs.map(n => `<li class="${n.severity === 'S3' && !nw ? 'bad' : 'warn'}"><b>?</b> ${esc(n.text)}</li>`).join('')}</ul>` : ''}
 <h2>What to buy, and why</h2>
 <table>${needRows}</table>${spread ? `<p class="sheetNote">The set-up cost below adds about ${usd(spread)} to these listed prices: prices vary between stores.</p>` : ''}
 <h2>What it costs</h2>${p.bundle ? `<p class="sheetNote">${esc(bundleLine(p.bundle))}</p>` : ''}

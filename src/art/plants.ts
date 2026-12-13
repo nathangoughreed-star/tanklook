@@ -92,6 +92,10 @@ export interface Leaf3D {
   stalkW?: number;
   /** A painted leaf texture (lane PT): the name of its entry in src/data/plantart/leaves.json (absent = vertex colours only). */
   tex?: string;
+  /** PL9 (R331): the leaf is drawn as a rectangle (no tip taper, no base shading; the stem cards of ?whorltex). */
+  rect?: boolean;
+  /** PL9: base and tip lengths (mm) of a strap texture, in place of the sheet's own (the middle pieces of a stem card). */
+  strapMm?: [number, number];
 }
 export interface Plant3D {
   /** rosette = leaves from one crown; rhizome = leaves along a creeping root; stem = upright stems with paired leaves;
@@ -137,6 +141,8 @@ export interface Plant3D {
     out?: number };
   /** Stem plants: leaves per node, set round the stem (absent = a pair; lane T2: hornwort, anacharis). */
   whorl?: number;
+  /** PL9 (R331, ?whorltex): the stem is drawn as crossed cards cut from this painted whorl strip (leaves.json type `tex`), `w` mm wide. */
+  whorlTex?: { tex: string; w: number };
   /** Stem plants: stem radius as a fraction of the height (absent = 0.006; lane CP: a jade plant's thick trunk). */
   stemK?: number;
   /** Stem plants: how far the stems lean out by the top, times the usual (lane T2: fittonia sprawls; absent = 1). */
@@ -242,7 +248,7 @@ export const PLANT3D: Partial<Record<PlantType, Plant3D>> = {
   // Dwarf sagittaria (S. subulata): a run of small grassy rosettes joined by runners, the start of a lawn
   sagittaria: { grow: { speed: 'fast', overflow: 'spread', len: [30, 150], more: 10 }, sway: 0.25, form: 'rosette', n: [40, 60], crowns: [6, 10], spread: 0.9, stalk: '#4a7a34', leaf: {
     len: [0.6, 1], wid: 0.05, prof: [1, 0.25], rise: [0.05, 0.75], arch: 0.4, twist: 0.6, fold: 0, wave: [0, 0], pet: 0,
-    cols: [['#3e7a2e', '#6aa64e'], ['#468634', '#76b456'], ['#3a722a', '#62a046']], under: '#5e8a48', seg: [8, 3] } },
+    cols: [['#3e7a2e', '#6aa64e'], ['#468634', '#76b456'], ['#3a722a', '#62a046']], under: '#5e8a48', seg: [8, 3], tex: 'sagittaria' } },
   // Echinodorus 'Ozelot': a mid-sized sword, broader leaves speckled maroon, younger leaves a little redder
   ozelot: { grow: { speed: 'medium', overflow: 'emerge', len: [80, 500], more: 4 }, sway: 0.25, form: 'rosette', n: [12, 18], spread: 0.05, stalk: '#4a6a2c', leaf: {
     len: [0.75, 1], wid: 0.22, prof: [0.7, 0.75], rise: [0.08, 0.8], arch: 0.4, twist: 0.4, fold: -0.12, wave: [0.04, 3], pet: 0.25,
@@ -269,31 +275,31 @@ export const PLANT3D: Partial<Record<PlantType, Plant3D>> = {
   // Leaf length in mm (like the carpet)
   redroot: { grow: { speed: 'fast', overflow: 'spread', len: [60, 600], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#7a3e34', float: { per: [2.5, 3.2], leaves: [5, 7], roots: [1, 3], rootLen: [12, 45] }, leaf: {
     len: [6, 10], wid: 0.95, prof: [1, 0.55], rise: [1.35, 1.5], arch: 0.05, twist: 0.2, fold: 0.4, wave: [0, 0], pet: 0.05,
-    cols: [['#3e7a2e', '#7ab04e'], ['#4a7e30', '#86b858'], ['#447a2c', '#7eae4c'], ['#5e6a2c', '#94984a'], ['#7a3a28', '#a85a3e']], under: '#7a4a3a', seg: [3, 6] } },
+    cols: [['#3e7a2e', '#7ab04e'], ['#4a7e30', '#86b858'], ['#447a2c', '#7eae4c'], ['#5e6a2c', '#94984a'], ['#7a3a28', '#a85a3e']], under: '#7a4a3a', seg: [3, 6], tex: 'redroot' } },
   // Salvinia: floating chains of paired oval leaves, cupped and velvety pale green, short brown roots
   salvinia: { grow: { speed: 'fast', overflow: 'spread', len: [60, 600], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#4e3e2a', float: { per: [2.5, 3.5], leaves: [4, 8], roots: [1, 2], rootLen: [8, 25] }, leaf: {
     len: [8, 13], wid: 0.75, prof: [0.9, 0.55], rise: [1.3, 1.5], arch: 0.05, twist: 0.1, fold: 0.5, wave: [0, 0], pet: 0,
-    cols: [['#4a7e30', '#86b858'], ['#548836', '#92c262'], ['#46782c', '#7eb052']], under: '#6a8a4a', seg: [3, 5] } },
+    cols: [['#4a7e30', '#86b858'], ['#548836', '#92c262'], ['#46782c', '#7eb052']], under: '#6a8a4a', seg: [3, 5], tex: 'salvinia' } },
   // Amazon frogbit (Limnobium laevigatum): rosettes of round-to-kidney, glossy, slightly cupped leaves on short stalks, spongy
   // and pale underneath, veins faint; long fine pale roots. FP1 (R276, 2026-12-02): finer outline (no hexagons), rim turned up,
   // smooth round discs, no veins, a spread of greens per leaf. Photos viewed: Wikimedia Commons Limnobium_laevigatum.JPG and Amazon_Frogbit.jpg (round, flat,
   // saturated mid green, veinless): research/screens/FP1/README.md
   frogbit: { grow: { speed: 'fast', overflow: 'spread', len: [70, 700], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#8aa868', float: { per: [0.45, 0.6], leaves: [4, 6], roots: [3, 6], rootLen: [40, 140] }, leaf: {
     len: [16, 28], wid: 0.95, prof: [1, 0.42], rise: [1.3, 1.48], arch: 0.05, twist: 0.1, fold: 0.12, wave: [0, 0], pet: 0.3,
-    cols: [['#3e8e30', '#5cb046'], ['#4a9a36', '#68bc4c'], ['#38822c', '#52a43e'], ['#58a63a', '#78c654'], ['#46963a', '#62b84e']], under: '#8a9a6a', seg: [6, 9] } },
+    cols: [['#3e8e30', '#5cb046'], ['#4a9a36', '#68bc4c'], ['#38822c', '#52a43e'], ['#58a63a', '#78c654'], ['#46963a', '#62b84e']], under: '#8a9a6a', seg: [6, 9] } },  // PL9: frogbit-d1 sheet is in the atlas but not used: in lum mode it came out a harsher green than the FP1-tuned colours (research/screens/PL9)
   // Water lettuce (Pistia stratiotes): open rosettes of thick, velvety, pale grey-green leaves, widest at the blunt, wavy-edged
   // tip (obovate / spatulate), 6-15 parallel ridged veins fanning from the spongy base, rim turned up; feathery dark roots.
   // FP1 (R276): fine mesh (no flat triangles), cupped rim, ridges, vein colour, six greens (deep to yellow-green to grey-green)
   // so no two leaves match. Look from UF/IFAS pisstra.pdf, UMN Extension, Penn State Sea Grant, NCSU (research/screens/FP1/README.md)
   lettuce: { grow: { speed: 'medium', overflow: 'spread', len: [90, 700], more: 1 }, sway: 0, form: 'float', n: [0, 0], spread: 1, stalk: '#4a4636', float: { per: [0.13, 0.18], leaves: [7, 11], roots: [6, 10], rootLen: [40, 110] }, leaf: {
     len: [28, 55], wid: 0.74, prof: [1.6, 0.34], rise: [0.55, 1.25], arch: 0.45, twist: 0.12, fold: 0.95, wave: [0.06, 9], pet: 0,
-    cols: [['#3c7a24', '#6aa83c'], ['#468a2c', '#76b444'], ['#54902e', '#84bc4c'], ['#3c7048', '#66a070'], ['#6a9a2c', '#98c840'], ['#2e6624', '#58903a']], under: '#7a9a58', rib: '#d2e6a8', veins: { col: '#b4d484', n: 8, w: 0.2 }, seg: [9, 9] } },
+    cols: [['#3c7a24', '#6aa83c'], ['#468a2c', '#76b444'], ['#54902e', '#84bc4c'], ['#3c7048', '#66a070'], ['#6a9a2c', '#98c840'], ['#2e6624', '#58903a']], under: '#7a9a58', rib: '#d2e6a8', veins: { col: '#b4d484', n: 8, w: 0.2 }, seg: [9, 9], tex: 'lettuce' } },
   // Tiger lotus (Nymphaea zenkeri): a bulb with broad, rounded, red leaves blotched dark maroon; grown on, it sends lily
   // pads up on long stalks to lie on the water (lane GR2). Size = the submersed leaves' height
   lotus: { grow: { speed: 'fast', overflow: 'spread', len: [40, 250], more: 3 }, sway: 0.15, form: 'rosette', n: [7, 11], spread: 0.08, stalk: '#5a2a26', leaf: {
     len: [0.7, 1], wid: 0.72, prof: [0.5, 0.55], rise: [0.25, 1.05], arch: 0.3, twist: 0.2, fold: 0.06, wave: [0.03, 4], pet: 0.4,
     cols: [['#6e2424', '#a4443a'], ['#7a2a26', '#b05040'], ['#82322a', '#b45a44']], under: '#4e1e2a', rib: '#c0705a',
-    spots: { col: '#34121a', n: [10, 18], r: 0.07 }, seg: [10, 7] },
+    spots: { col: '#34121a', n: [10, 18], r: 0.07 }, seg: [10, 7], tex: 'lotus' },
     pads: { n: [1, 7], from: 0.35, len: [60, 130], out: 220, stalk: '#5a3a26', leaf: {
       len: [1, 1], wid: 0.95, prof: [0.75, 0.35], rise: [1.5708, 1.5708], arch: 0, twist: 0, fold: 0.04, wave: [0.01, 3], pet: 0,
       cols: [['#3e6a2a', '#5e8a3e'], ['#5a5a2a', '#7e7a40'], ['#6a3a26', '#8e5a3a']], under: '#6e2a2e', spots: { col: '#4a1e1a', n: [6, 14], r: 0.08 }, seg: [8, 9] } } },
@@ -415,13 +421,13 @@ export const PLANT3D: Partial<Record<PlantType, Plant3D>> = {
   // Dwarf hairgrass (Eleocharis acicularis): dense tufts of needle-fine bright green blades on runners, a fine lawn
   hairgrass: { grow: { speed: 'medium', overflow: 'spread', len: [25, 140], more: 10 }, sway: 0.35, form: 'rosette', n: [320, 420], lawn: 2400, crowns: [9, 14], spread: 0.9, stalk: '#4a7a30', leaf: {
     len: [0.5, 1], wid: 0.014, prof: [1, 0.2], rise: [0.04, 0.6], arch: 0.5, twist: 0.4, fold: 0, wave: [0, 0], pet: 0,
-    cols: [['#3e8a2e', '#6ab84e'], ['#468e34', '#74bc56'], ['#3a8028', '#62ae46']], under: '#5e9a48', seg: [6, 3] } },
+    cols: [['#3e8a2e', '#6ab84e'], ['#468e34', '#74bc56'], ['#3a8028', '#62ae46']], under: '#5e9a48', seg: [6, 3], tex: 'hairgrass' } },
   // Hornwort (Ceratophyllum demersum): bushy stems of whorled, stiff, needle-like dark green leaves, a foxtail at each tip
-  hornwort: { grow: { speed: 'fast', overflow: 'trail', len: [80, 900], more: 4, shoots: 1.5 }, sway: 0.55, form: 'stem', n: [5, 8], nodes: 34, whorl: 9, lean: 1.6, spread: 0.9, stalk: '#3a5a26', leaf: {
+  hornwort: { grow: { speed: 'fast', overflow: 'trail', len: [80, 900], more: 4, shoots: 1.5 }, sway: 0.55, form: 'stem', n: [5, 8], nodes: 34, whorl: 9, whorlTex: { tex: 'hornwort', w: 30 }, lean: 1.6, spread: 0.9, stalk: '#3a5a26', leaf: {
     len: [0.075, 0.095], wid: 0.05, prof: [1, 0.35], rise: [0.35, 0.9], arch: -0.25, twist: 0.3, fold: 0, wave: [0, 0], pet: 0,
     cols: [['#2a5a20', '#467e32'], ['#2e6224', '#4c8638'], ['#264e1e', '#3e722e']], under: '#3e6a30', seg: [5, 3] } },
   // Anacharis (Egeria densa): long stems densely set with whorls of small, bright green strap leaves, curled back
-  anacharis: { grow: { speed: 'fast', overflow: 'trail', len: [80, 900], more: 4, shoots: 1 }, sway: 0.6, form: 'stem', n: [5, 8], nodes: 46, whorl: 4, lean: 1.6, spread: 0.9, stalk: '#5a8a3a', leaf: {
+  anacharis: { grow: { speed: 'fast', overflow: 'trail', len: [80, 900], more: 4, shoots: 1 }, sway: 0.6, form: 'stem', n: [5, 8], nodes: 46, whorl: 4, whorlTex: { tex: 'anacharis', w: 26 }, lean: 1.6, spread: 0.9, stalk: '#5a8a3a', leaf: {
     len: [0.065, 0.08], wid: 0.17, prof: [0.8, 0.45], rise: [0.9, 1.45], arch: 0.45, twist: 0.2, fold: 0.1, wave: [0, 0], pet: 0,
     cols: [['#3a7a2a', '#5e9e42'], ['#428430', '#66a648'], ['#367026', '#58963e']], under: '#5a8a46', seg: [4, 3] } },
 };

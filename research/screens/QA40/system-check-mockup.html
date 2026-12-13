@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA40 mockup: Tank check (static, no app code)</title>
+<style>
+:root{--ink:#14181f;--mut:#5b6472;--line:#dfe3ea;--bg:#f4f6f9;--card:#fff;--red:#b42318;--redbg:#fdecea;--yel:#9a6700;--yelbg:#fff6dc;--gry:#5b6472;--grybg:#eef0f4;--ok:#1a7f4b;--acc:#1d5fd1}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar b.t{font-size:15px}.pill{border-radius:999px;padding:2px 10px;font-size:12px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.pill.chk{border-color:var(--acc);outline:2px solid #cfe0fb;font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:baseline}
+.d-red{background:var(--red)}.d-yel{background:#e0a100}.d-gry{background:#9aa3b2}
+.stage{flex:1;display:flex;min-height:0}
+.scene{flex:1;background:repeating-linear-gradient(45deg,#e9eef5,#e9eef5 12px,#e2e8f1 12px,#e2e8f1 24px);display:flex;align-items:center;justify-content:center;color:#8a94a6;font-size:13px}
+.panel{width:640px;max-width:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ph{padding:12px 16px;border-bottom:1px solid var(--line)}
+.ph h1{font-size:17px;margin:0 0 4px}.ph .sum{color:var(--mut);font-size:13px}
+.ph .tot{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.body{display:flex;min-height:0;flex:1}
+.nav{width:178px;border-right:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:2px;background:#fafbfc}
+.nav a{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:13px;cursor:pointer}
+.nav a:hover{background:#eef2f8}.nav a.on{background:#e4edfc;font-weight:600}
+.badge{min-width:20px;text-align:center;border-radius:999px;font-size:11px;padding:1px 6px;font-weight:700}
+.b-red{background:var(--red);color:#fff}.b-yel{background:#f2c14e;color:#3b2a00}.b-gry{background:#d5dae3;color:#333}.b-ok{background:#d9f2e3;color:var(--ok)}
+.main{flex:1;overflow:auto;padding:12px 16px 40px}
+.area{margin-bottom:18px;scroll-margin-top:8px}
+.area h2{font-size:14px;margin:0 0 6px;display:flex;align-items:center;gap:8px;text-transform:none}
+.area .sub{color:var(--mut);font-size:12px;font-weight:400}
+.iss{border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:9px 11px;margin:7px 0;background:#fff}
+.iss.red{border-left-color:var(--red);background:var(--redbg)}.iss.yel{border-left-color:#e0a100;background:var(--yelbg)}.iss.gry{border-left-color:#9aa3b2;background:var(--grybg)}
+.sev{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.red .sev{color:var(--red)}.yel .sev{color:var(--yel)}.gry .sev{color:var(--gry)}
+.msg{font-weight:600;margin:2px 0}
+.who{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0}.chip{font-size:11px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mut)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.fix{background:var(--acc);color:#fff;border:0;border-radius:7px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;min-height:34px}
+.fix small{font-weight:400;opacity:.9;margin-left:6px}
+.ghost{background:none;border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12px;color:var(--ink);cursor:pointer;min-height:34px}
+details.why{margin-top:5px;font-size:12.5px;color:#333}details.why summary{cursor:pointer;color:var(--acc)}
+.src{color:var(--mut)}
+.clear{color:var(--ok);font-size:13px;padding:4px 0}
+.mail{border:1px dashed #b9c2d0;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mut);margin:8px 0 14px;background:#fafbfd}
+.legend{font-size:12px;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.tabs{display:none}
+.note{position:fixed;right:8px;bottom:6px;font-size:11px;color:#8a94a6;background:#fffc;padding:2px 6px;border-radius:5px}
+@media (max-width:640px){
+ .scene{display:none}.panel{width:100%;border:0}
+ .body{flex-direction:column}.nav{display:none}
+ .tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);background:#fafbfc;position:sticky;top:0;z-index:2}
+ .tabs a{flex:none;display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:13px}
+ .fix{width:100%;min-height:44px;font-size:14px}.ghost{min-height:44px}
+ .bar{padding:6px 10px;gap:6px}.main{padding:10px 12px 60px}
+}
+</style></head>
+<body><div class="app">
+<div class="bar"><b class="t" id="tname"></b>
+ <span class="pill chk" id="chkpill"></span><span class="pill">Cost and time $0</span><span class="pill">Water 78 F</span></div>
+<div class="stage"><div class="scene">tank view (not drawn in this mockup)</div>
+<div class="panel"><div class="ph"><h1>Tank check</h1><div class="sum" id="sum"></div><div class="tot" id="tot"></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="body"><div class="nav" id="nav"></div><div class="main" id="main"></div></div></div></div></div>
+<div class="note" id="note">static mockup, example numbers and prices are illustrative</div>
+<script>
+const AREAS=['Animals','Plants','Equipment','Tank','Water','Care'];
+const SUB={Animals:'compatibility, group and sex, behavior',Plants:'health, light, CO2, fertilizer, substrate, cover',Equipment:'filter, heater, lid and cover, light, air',Tank:'size, stocking, spatial fullness',Water:'temperature, chemistry, nitrate, maintenance',Care:'your budget, time and limits'};
+const S={
+betta:{name:'New 20 gal tank',pill:'1 yellow',sum:'1 Betta. Nothing is wrong. 4 things would complete this tank.',issues:[
+ {a:'Equipment',s:'yel',m:'Filter not chosen',who:['Betta'],why:'A filter sized for this tank is strongly recommended. A tank with a missing filter is never a problem, only a warning: it stays here until you add one or remove the animal.',src:'Seriously Fish; Glass Box filtration rule',fix:'Add a hang-on-back filter',cost:'about $25'},
+ {a:'Equipment',s:'yel',m:'Open top: a lid keeps your Betta in',who:['Betta'],why:'Bettas jump, and they breathe the air above the water, so a lid also keeps that air warm.',src:'Seriously Fish',fix:'Add a glass top',cost:'about $40'},
+ {a:'Equipment',s:'yel',m:'No light chosen yet',who:[],why:'Plants and a day/night rhythm need a light. Today this is only said in the cost drawer and the print list ("Not chosen yet"); here it joins the one list.',src:'Glass Box basics list',fix:'Add a 24 in LED',cost:'about $45',isnew:true},
+ {a:'Tank',s:'yel',m:'No substrate chosen yet',who:[],why:'A bed for plants and bottom feeders.',src:'Glass Box basics list',fix:'Add 2 in of substrate',cost:'about $20',isnew:true}]},
+trio:{name:'20 gal long, 6 fish, 0 plants',pill:'5 yellow',sum:'Scarlet badis, Croaking gourami, Sparkling gourami. No red: nothing you chose clashes. 5 things would complete this tank, 3 are not researched.',issues:[
+ {a:'Plants',s:'yel',m:'Plant densely: about 9 plants for this tank, you have 0',who:['Scarlet badis','Croaking gourami','Sparkling gourami'],why:'Cover lets them break sight lines and claim spots. Today this one need is said three times in Habitat (once per species), three times in Notes, and a fourth time in other words ("needs dense planting, wood and leaf litter"). Here it is one issue with three names on it.',src:'Seriously Fish; Glass Box territory rule',fix:'Add 9 plants',cost:'about $54'},
+ {a:'Equipment',s:'yel',m:'Open top: Croaking gourami and Sparkling gourami need a lid',who:['Croaking gourami','Sparkling gourami'],why:'Croaking gouramis are excellent jumpers and, as labyrinth fish, need warm humid air above the water. Seriously Fish advises a well-covered tank, not filled to the top.',src:'Seriously Fish',fix:'Add a glass top',cost:'about $40'},
+ {a:'Equipment',s:'yel',m:'Filter not chosen',who:['all animals'],why:'A filter sized for this tank is strongly recommended.',src:'Seriously Fish; Glass Box filtration rule',fix:'Add a hang-on-back filter',cost:'about $25'},
+ {a:'Animals',s:'yel',m:'Scarlet badis: 1 male to 3 females is the usual group; your mix is short on females',who:['Scarlet badis'],why:'One male to several females in a small tank; several males only in a larger tank where each has a territory and cover. Today this is shown as yellow in Habitat but sits under grey-looking "Advice" in Notes: one colour here.',src:'Seriously Fish',fix:'Add 1 female Scarlet badis',cost:'about $12',alt:'or set the sex of the ones you have'},
+ {a:'Animals',s:'gry',m:'Not researched: does a Scarlet badis eat the gouramis?',who:['Scarlet badis'],why:'No data on whether it eats them, so no warning is not a pass.',src:'Glass Box predation table (gap)'},
+ {a:'Animals',s:'gry',m:'Scarlet badis is easily intimidated by larger or active fish',who:['Scarlet badis'],why:'Keep it alone or with tiny calm fish. The tool cannot check this against your gouramis, so it is a tip, not a verdict. Today it also appears on the plan sheet as "Care needs the tool cannot check" with different wording.',src:'Seriously Fish'},
+ {a:'Animals',s:'gry',m:'Scarlet badis often refuses prepared food',who:['Scarlet badis'],why:'Needs live or frozen micro foods (brine shrimp nauplii, daphnia, microworm); it can starve in a plain tank. Confirm it before buying.',src:'Seriously Fish'},
+ {a:'Tank',s:'yel',m:'No substrate chosen yet',who:[],why:'A bed for plants and bottom feeders; also the planting in the Plants area needs it.',src:'Glass Box basics list',fix:'Add 2 in of substrate',cost:'about $20',isnew:true}]}
+};
+const sevWord={red:'Red: you chose things that clash',yel:'Yellow: needed to complete this',gry:'Grey: not researched or a tip'};
+const st=(location.hash||'#betta').slice(1).split('&')[0]; const D=S[st]||S.betta;
+const per=a=>D.issues.filter(i=>i.a===a); const cnt=(l,k)=>l.filter(i=>i.s===k).length;
+document.getElementById('tname').textContent=D.name;
+const dots=(l)=>['red','yel','gry'].map(k=>cnt(l,k)?`<span><span class="dot d-${k}"></span>${cnt(l,k)}</span>`:'').join(' ')||'<span style="color:var(--ok)">all clear</span>';
+document.getElementById('chkpill').innerHTML='Check '+dots(D.issues);
+document.getElementById('sum').textContent=D.sum;
+document.getElementById('tot').innerHTML=['red','yel','gry'].map(k=>`<span class="pill"><span class="dot d-${k}"></span>${cnt(D.issues,k)} ${k==='yel'?'yellow':k==='red'?'red':'grey'}</span>`).join('')+`<span class="pill">Fix everything yellow: ${st==='betta'?'about $130':'about $151'}</span>`;
+const badge=l=>{const r=cnt(l,'red'),y=cnt(l,'yel'),g=cnt(l,'gry');return r?`<span class="badge b-red">${r}</span>`:y?`<span class="badge b-yel">${y}</span>`:g?`<span class="badge b-gry">${g}</span>`:'<span class="badge b-ok">ok</span>';};
+const ordered=[...AREAS].sort((a,b)=>(cnt(per(b),'red')-cnt(per(a),'red'))||(cnt(per(b),'yel')-cnt(per(a),'yel'))||AREAS.indexOf(a)-AREAS.indexOf(b));
+document.getElementById('nav').innerHTML=ordered.map((a,i)=>`<a href="#${st}&${a}" data-a="${a}" class="${i===0?'on':''}"><span>${a}</span>${badge(per(a))}</a>`).join('');
+document.getElementById('tabs').innerHTML=ordered.map(a=>`<a href="#${st}&${a}" data-a="${a}">${a} ${badge(per(a))}</a>`).join('');
+const card=i=>`<div class="iss ${i.s}"><div class="sev">${sevWord[i.s].split(':')[0]}</div><div class="msg">${i.m}</div>
+${i.who.length?`<div class="who">${i.who.map(w=>`<span class="chip">${w}</span>`).join('')}</div>`:''}
+<details class="why"><summary>Why</summary>${i.why}<div class="src">Source: ${i.src}</div>${i.isnew?'<div class="src"><b>New in this proposal.</b></div>':''}</details>
+<div class="row">${i.fix?`<button class="fix">${i.fix}<small>${i.cost}</small></button>`:''}${i.alt?`<span class="src">${i.alt}</span>`:''}<button class="ghost">Show on the tank</button>${i.s==='gry'?'<button class="ghost">Got it</button>':''}</div></div>`;
+document.getElementById('main').innerHTML=
+ `<div class="mail"><b>Alert mailbox.</b> These stay here, saved with this tank, until the need is met or the animal is removed. A missing thing is a warning, never a block. Nothing here stops you adding anything.</div>`+
+ ordered.map(a=>{const l=per(a).sort((x,y)=>'red,yel,gry'.indexOf(x.s)-'red,yel,gry'.indexOf(y.s));return `<section class="area" id="${a}"><h2>${a} ${badge(l)} <span class="sub">${SUB[a]}</span></h2>${l.length?l.map(card).join(''):'<div class="clear">Nothing to fix here.</div>'}</section>`;}).join('')+
+ `<div class="legend"><span><span class="dot d-red"></span>Red: you chose things that clash</span><span><span class="dot d-yel"></span>Yellow: needed to complete this</span><span><span class="dot d-gry"></span>Grey: not researched, or a tip</span></div>`;
+document.querySelectorAll('[data-a]').forEach(e=>e.addEventListener('click',ev=>{ev.preventDefault();document.querySelectorAll('.nav a').forEach(x=>x.classList.toggle('on',x.dataset.a===e.dataset.a));document.getElementById(e.dataset.a).scrollIntoView({behavior:'smooth'});}));
+</script></body></html>

@@ -142,7 +142,7 @@ function setupTemp(sp: Species, water?: TempEvidence): AnimalWhy | null {
   if (k.state !== 'outside' && k.state !== 'conditional') return null;
   const us = water.us, at = water.target ?? water.room, need = at < t[0] ? 'requires heating' : 'requires cooling';
   const why = water.target !== undefined ? `the target is ${fmtT(at, us)}` : `no heater, the water is estimated at the ${water.roomSet ? '' : 'assumed '}${fmtT(at, us)} room`;
-  return { kind: 'compat', temp: true, ...(k.state === 'conditional' ? { concern: true as const } : {}), text: `water temperature: ${need}, wants ${fmtC(t, us)}, ${why}: ${k.fix}` };
+  return { kind: 'compat', temp: true, ...(k.state === 'conditional' || k.lack ? { concern: true as const } : {}), text: `water temperature: ${need}, wants ${fmtC(t, us)}, ${why}: ${k.fix}` };
 }
 
 /** Water temperature on the whole stocking (temprange.ts): adding `sp` empties the shared comfortable range (blocking), or leaves it
