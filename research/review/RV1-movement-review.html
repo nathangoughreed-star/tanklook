@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movement review package (RV1, 2026-12-13)</title>
+<style>
+:root{--bg:#fff;--fg:#1b2430;--mut:#5b6775;--line:#d9dee5;--acc:#0b5cad;--ok:#17703a;--no:#9a3412;--mid:#8a6d00}
+@media(prefers-color-scheme:dark){:root{--bg:#10161d;--fg:#e6ebf1;--mut:#9aa7b5;--line:#2a3441;--acc:#6db3ff;--ok:#5fd48b;--no:#ff9a6b;--mid:#e5c55a}}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:12px;max-width:900px;margin-inline:auto}
+h1{font-size:1.3rem;margin:.2em 0}h2{font-size:1.1rem;margin:1.6em 0 .4em;border-top:2px solid var(--line);padding-top:.6em}
+a{color:var(--acc);word-break:break-all}table{border-collapse:collapse;width:100%;font-size:.88rem}
+td,th{border:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left}th{background:rgba(127,127,127,.12)}
+.rec{font-weight:600}.yes{color:var(--ok)}.off{color:var(--no)}.mid{color:var(--mid)}
+.k{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-top:.6em}
+img{max-width:100%;height:auto;border:1px solid var(--line);margin:4px 0}.note{color:var(--mut);font-size:.88rem}
+code{background:rgba(127,127,127,.15);padding:0 3px;border-radius:3px;font-size:.88em}
+.box{border:1px solid var(--line);padding:8px 10px;margin:8px 0;border-radius:6px}
+</style></head><body>
+<h1>Movement review package: behavior, locomotion, articulation</h1>
+<p class="note">RV1, request R375, 2026-12-13. Checked against main <code>78af0a675</code> (build 5581); live site is build 5569 and already contains every flag below (flag strings and the bh1 / lo2 / mouth1 scenes are in the live bundle). Every link is a plain URL on <b>https://tanklook.com</b>; none is dev-only. Nothing is on by default and this lane changed no code or default. Full text: <code>research/review/RV1-movement-review-package-2026-12-13.md</code>.</p>
+
+<table>
+<tr><th>#</th><th>Decision</th><th>Baseline / variant link</th><th>Recommend</th></tr>
+<tr><td>1</td><td>Panda cory on new behavior (<code>?bhsp=pandacory</code>)</td><td><a href="https://tanklook.com/?scene=bh1&bhsp=none">off</a> / <a href="https://tanklook.com/?scene=bh1&bhsp=pandacory">on</a></td><td class="rec yes">Yes after your 2-min watch</td></tr>
+<tr><td>2</td><td>Glidier schoolers (<code>?glide</code>)</td><td><a href="https://tanklook.com/?scene=bh1&bh&danio=10">off</a> / <a href="https://tanklook.com/?scene=bh1&bh&danio=10&glide">on</a></td><td class="rec mid">Your eye; keep off meanwhile</td></tr>
+<tr><td>3</td><td>School heights (<code>?levels</code>)</td><td><a href="https://tanklook.com/?scene=bh1&bhsp=none">off</a> / <a href="https://tanklook.com/?scene=bh1&bhsp=none&levels">on</a></td><td class="rec off">Off until RR-BV-6</td></tr>
+<tr><td>4</td><td>Stocking verdict drives behavior (<code>?stress</code>)</td><td><a href="https://tanklook.com/?scene=bh1">off</a> / <a href="https://tanklook.com/?scene=bh1&stress=1">on</a></td><td class="rec off">Off; your product call</td></tr>
+<tr><td>5</td><td>Turning: <code>?pivot</code>, <code>?pulse</code>, <code>?cbend</code></td><td><a href="https://tanklook.com/?scene=bh1&bh&danio=10">off</a> / <a href="https://tanklook.com/?scene=bh1&bh&danio=10&pivot">pivot</a> / <a href="https://tanklook.com/?scene=bh1&bh&danio=10&pulse">pulse</a></td><td class="rec mid">Pivot yes; pulse needs evidence; cbend off</td></tr>
+<tr><td>6</td><td>Tail beat vs speed (<code>?beatspeed</code>, <code>?beatpolicy</code>)</td><td><a href="https://tanklook.com/?scene=lo2&bhsp=kribensis&lo2pace=platy:2.2,angel:4.5">off</a> / <a href="https://tanklook.com/?scene=lo2&bhsp=kribensis&lo2pace=platy:2.2,angel:4.5&beatpolicy&beatb=1&beatamp=0.2">policy</a> / <a href="https://tanklook.com/?scene=lo2&bhsp=kribensis&lo2pace=platy:2.2,angel:4.5&beatspeed">legacy</a></td><td class="rec off">Retire beatspeed; policy needs evidence</td></tr>
+<tr><td>7</td><td>Idle breathing (<code>?breathe=1</code>)</td><td><a href="https://tanklook.com/?scene=mouth1&mouthmode=hold&sp=oscar">off</a> / <a href="https://tanklook.com/?scene=mouth1&mouthmode=hold&sp=oscar&breathe=1">on</a></td><td class="rec off">Off; cost unresolved; look once</td></tr>
+<tr><td>8</td><td>Strike, barbels, fin flare, kuhli leaf, others</td><td>see section 8</td><td class="rec mid">Strike: approve look; rest off</td></tr>
+</table>
+<p class="note">Owed: B-35 school patch <code>?shoal</code> is already ON (your 12-06 yes); A/B <a href="https://tanklook.com/">default</a> vs <a href="https://tanklook.com/?shoal=0">?shoal=0</a>. Flags work, tests pass: 20 of 21 test files (102 tests), 1 opt-in skipped, 0 broken. Baseline and variant loads share tank, scene and sim seed; the live page runs on real frame time so motion drifts apart after a few seconds, so compare over a minute. The reused clips below are hand-stepped and frame-matched; glide and levels have no current clip (browser lock was busy).</p>
+
+<h2>1. Panda cory (<code>?bhsp=pandacory</code>)</h2>
+<p><b>Changes:</b> the four panda corys use the new behavior system (rest, scoot, follow, air trips) instead of the old near-static bottom sim.</p>
+<p><span class="k">Watch, 60 s</span><br>Look at the sand. Off: corys almost still. On: short scoots (about 0.2 s, one every few seconds), rests, following. Good: all stay on the sand, none floats or jumps or sits in the cave. Bad: a teleport, a hover a few millimeters up, a pointless dart at the glass. A 2-minute window with no air trip is normal.</p>
+<p><span class="k">Measured</span><br>Rest 69% to 43%; median speed 0.03 to 0.21 body lengths/s; max speed 16.6 to 7.9 (cave fix); frames over 10 body lengths/s: 0; cost +0.03-0.4 ms, inside the 0.6 ms reserve (<code>behavior.md</code>, <code>performance.md</code> sec 11). Speeds and air rate are inherited estimates.</p>
+<img src="../screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg" alt="cory off over on strip"><p class="note">Top off, bottom on, 6/20/40/70 sim s, same seed (reused, still valid).</p>
+<p><b class="yes">Recommend: yes, after your watch</b> (add to <code>behaviorLive.json</code>). Keep <code>&amp;bhair</code> off (no data). Other pilots (kuhli, betta, angel, oto, pleco, gudgeon, krib) are not recommended yet; the same <code>?bhsp=&lt;id&gt;</code> pattern lets you look.</p>
+
+<h2>2. Glidier schoolers (<code>?glide</code>)</h2>
+<p><b>Changes:</b> burst-and-coast fish kick half as often and coast about five times longer; nine more species become burst-and-coast (hatchetfish stay steady).</p>
+<p><span class="k">Watch, 45 s</span><br>Follow the whole school. Good: calmer kick-then-coast, school still covers ground and stays together. Bad: fish that seem to idle, or hard jerky kicks (peak is 1.6x).</p>
+<p><span class="k">Measured (6 seeds, node sim, not rerun here)</span><br>Mean speed +4%; slowest/fastest 0.205 to 0.405 (target 0.45-0.60 missed); distance per kick 1.17 to 4.19 body lengths (source 2.3); near-stopped frames 15.9% to 19.6% (target under 15% missed). No per-frame cost.</p>
+<p class="box"><b>No current clip.</b> The browser lock was held by other lanes for 30+ minutes, so the new glide clip was not shot. The older <a href="../screens/LO1/glide/clip.gif">LO1 glide clip</a> shows the superseded first shape: do not judge from it. Use the live pair above.</p>
+<p class="note">Older clip <code>LO1/glide</code> shows the superseded first shape. <b class="mid">Recommend: your eye; keep off meanwhile.</b></p>
+
+<h2>3. School heights (<code>?levels</code>)</h2>
+<p><b>Changes:</b> 15 schooling species get a preferred depth band (danio and 7 more high; neon and 6 more low).</p>
+<p><span class="k">Watch, 45 s</span><br>Danio in the upper third, neon in the lower half, tank looks layered. Bad: fish on a rail, pinned to the surface or floor.</p>
+<p><span class="k">Measured</span><br>Danio height 0.43-0.83 to 0.68-0.92; neon 0.41-0.83 to 0.17-0.46 (overlap 100% to 0). The table is estimated; RR-BV-6 open.</p>
+<p class="box"><b>No clip</b> (same lock wait). Use the live pair above.</p>
+<p><b class="off">Recommend: off until RR-BV-6</b>, unless you like the look.</p>
+
+<h2>4. Stocking verdict drives behavior (<code>?stress</code>)</h2>
+<p><b>Changes:</b> overstocking (0 at 75% of ideal, 1 at 150%) makes fish hide more, display less, rest less, school tighter.</p>
+<p><span class="k">Watch, 60 s</span><br>More fish in cover, fewer displays, tighter school. Bad: tank looks empty, or no change.</p>
+<p><span class="k">Measured (level 1 vs 0, 300 sim s)</span><br>Hiding 8.1% to 53.3%; display 6.5% to 2.2%; rest 39.7% to 16.2%; neighbor spacing 2.18 to 2.07 body lengths. Mapping and multipliers estimated.</p>
+<img src="../screens/BV1/stocking-stress-off-vs-on-strip.jpg" alt="stress strip"><p class="note">Top off, bottom on (reused, still valid).</p>
+<p><b class="off">Recommend: off.</b> Product call: should the verdict show in behavior at all?</p>
+
+<h2>5. Turning (<code>?pivot</code>, <code>?pulse</code>, <code>?cbend</code>)</h2>
+<p><b>Changes:</b> pivot stops nearly-stopped fish spinning in place; pulse makes danio turns short sharp bends; cbend draws the startle as a C-bend (tap the glass).</p>
+<p><span class="k">Watch, 45 s</span><br>Pulse: pick one danio, watch its turns; good = quick bend then straight swim, bad = back-and-forth twitching. Pivot: rotation in place (off) vs arcs (on). Cbend: tap glass; good = C for a tenth of a second.</p>
+<p><span class="k">Measured</span><br>Pivot (20 schoolers, 300 s, one seed): spin frames 1.11% to 0.73% (-34%), mean speed -1%. Pulse: school turning 1.13-1.19x, reversals within 1 s +55-75% (twitch), 0 frames over 10 mm into rocks; danio only. Cbend: estimated, wiring test only.</p>
+<img src="../screens/LO1/pulse-chain/montage.jpg" alt="pulse montage"><p class="note">Pulse OFF/ON (12-06). Weak: ON and OFF crops follow different fish; <a href="../screens/LO1/pulse-chain/clip.gif">clip</a>. Prefer the live pair.</p>
+<p><b class="mid">Recommend: pivot yes after a watch; pulse needs evidence (close-up and ruling on twitch); cbend off.</b></p>
+
+<h2>6. Tail beat vs speed (<code>?beatspeed</code>, <code>?beatpolicy</code>)</h2>
+<p><b>Changes:</b> tail beat frequency follows speed. Legacy does it at all speeds; the policy only while actively swimming 0.8-3 body lengths/s.</p>
+<p><span class="k">Watch, 30 s</span><br>Watch the six platy tails. Off: about 3 beats/s. Policy (b 1.0, amp 0.2): about 5.6 beats/s and a wider sweep. Legacy: slower than normal when fish are slow, flutter on bursts. Bad: fluttering tail on a gliding or slowing fish.</p>
+<p><span class="k">Measured (node sim, sensitivity cases, not biology)</span><br>Sim trace identical flag on/off. Platy 3.02 to 5.64 beats/s (x1.87) on the fixture. Legacy: platy 2.70 to 2.21 Hz, danio 2.90 to 1.94, burst flutter to 5.9 Hz. ChatGPT RR-LO-1: all-speed fit unsupported. Hook cost not benchmarked.</p>
+<img src="../screens/LO2/freq/strip-platy.png" alt="platy strip"><p class="note">Same platy, same position, 1/30 s apart. Off top, on below; tail phase drifts. <a href="../screens/LO2/freq/clip-platy.gif">clip</a>, <a href="../screens/LO2/freq/phase-platy.png">phase plot</a>, <a href="../screens/LO2/demo/montage.jpg">demo montage</a>, <a href="../screens/LO1/b34-beatspeed/clip.gif">legacy beatspeed clip</a> (no visible difference to the eye).</p>
+<p><b class="off">Recommend: retire beatspeed; beatpolicy needs evidence</b> (RR-LO-6, keeper footage). If you want it, the gentle b 0.75 default is least risky.</p>
+
+<h2>7. Idle breathing (<code>?breathe=1</code>)</h2>
+<p><b>Changes:</b> gills and mouth pump on every fish; visible only at close zoom. Try other fish by changing <code>sp=</code> (betta, neon, bronzecory, kribensis, danio) or add <code>?breathe=1</code> to a normal tank and zoom to a head.</p>
+<p><span class="k">Watch, 30 s</span><br>Head only. Good: slow pump about 75 per minute for an oscar, covers lift just after the mouth opens. Bad: gasping, a never-ending pump on a cruiser, nothing visible on small fish at normal zoom (the D-AX2 question).</p>
+<p><span class="k">Measured / estimated</span><br>Rate and amplitude: estimated (RR-AX-1: no default flip justified). Cost conflicts: AX1 says not detectable; PX2 says breathe+finart+strike add +0.7 / +0.5 / +1.5 ms hook time, above AX1's 0.4 ms planted reserve. Per-flag split not on record.</p>
+<img src="../screens/AX2/ax2-breathe-oscar-three-quarter-before-after.png" alt="oscar breathe"><p class="note">Oscar head, top: old placeholder numbers, bottom: new numbers (12-08). Also <a href="../screens/AX2/ax2-breathe-oscar-front-before-after.png">front view</a>.</p>
+<p><b class="off">Recommend: off; look once at close zoom;</b> split the cost and answer D-AX2 first.</p>
+
+<h2>8. Small articulation and leftovers</h2>
+<table>
+<tr><th>Flag</th><th>What / try</th><th>Recommend</th></tr>
+<tr><td><code>?strike=1</code></td><td>Jaw gape, protrusion and throat flare on a bite (alters the approved oscar mouth). <a href="https://tanklook.com/?scene=mouth1&mouthmode=hold&sp=oscar&strike=1">try</a>. <a href="../screens/AX1/ax1-strike-oscar-three-quarter-off-on.png">strip</a></td><td class="yes">Approve the look; numbers pending RR-AX-2</td></tr>
+<tr><td><code>?lips=1</code></td><td>Cory barbels sweep while sifting; subtle. <a href="https://tanklook.com/?scene=mouth1&mouthmode=hold&sp=bronzecory&lips=1">try</a>. <a href="../screens/AX1/ax1-lips-bronzecory-three-quarter-off-on.png">strip</a></td><td class="mid">Yes later (RR-AX-6)</td></tr>
+<tr><td><code>?finart=1</code></td><td>Pectoral flare when braking. <a href="https://tanklook.com/?scene=bh1&finart=1">try</a>. <a href="../screens/AX1/ax1-finbrake-natural-bh1-front-off-on.png">strip</a></td><td class="off">Off</td></tr>
+<tr><td><code>?bhleaf</code></td><td>Kuhli drapes on a leaf. <a href="https://tanklook.com/?scene=bh1&bhleaf">try</a>. <a href="../screens/BV1/kuhli-leaf-off-vs-on-strip.jpg">strip</a></td><td class="off">Off until RR-BV-3</td></tr>
+<tr><td><code>?gaitdart</code></td><td>Kuhli dart length from gait; nothing visible</td><td class="off">Off / drop</td></tr>
+<tr><td><code>?bhair</code></td><td>Cory air trips random; no data</td><td class="off">Off</td></tr>
+</table>
+
+<h2>Established / inconclusive / not verified</h2>
+<div class="box"><b>Established:</b> every flag parses on main and is in the live bundle; guard and parity tests pass; cory moves, push-out bugs fixed, cost fits; pivot -34% spin frames; beatpolicy reaches the sim; levels separate heights; stress shifts the behavior mix.<br>
+<b>Inconclusive:</b> glide reads calmer or not; pulse in ordinary swimming; every biological number (all estimated); per-flag cost of breathe/finart/strike and of beatpolicy, glide, pivot, levels, stress (not benchmarked).<br>
+<b>Not verified:</b> new glide/levels clips (browser lock busy); real-time feel on the live site (links verified by code parse and bundle strings, not loaded); frame-time impact; cbend/pulse close-ups (a startle cannot be triggered honestly headless); the heavy sweeps were not rerun.</div>
+<h2>Decisions you make</h2>
+<ol><li>Add <code>pandacory</code> to the go-live gate?</li><li><code>?glide</code> on or off?</li><li><code>?levels</code> now or after RR-BV-6?</li><li>Should <code>?stress</code> exist as behavior?</li><li><code>?pivot</code> yes/no; <code>?pulse</code> accept or ask for close-up; <code>?cbend</code> off.</li><li>Retire <code>?beatspeed</code>; <code>?beatpolicy</code> hold or try gentle.</li><li><code>?breathe</code>: keep off until cost split; D-AX2 answer.</li><li><code>?strike</code> look approved or not.</li></ol>
+<p class="note">Also open: kuhli flat-head question (asked 12-02), angelfish fin double count (which stays).</p>
+</body></html>

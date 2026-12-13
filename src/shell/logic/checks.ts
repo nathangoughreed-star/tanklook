@@ -34,6 +34,7 @@ import { fixPlans, GO_LID, GO_FILTER, GO_HEATER, type FixPlan, type GoTarget } f
 import { lidIssues, tempIssues } from './lidTemp';
 import { tempEvidence } from '../../scene/tech';
 import { lifeFixPlans } from './lifeFix';
+import { rowFixesOf } from './needFix';
 import { lifeSupportOf, notChosenLine, type Missing } from '../../scene/lifeSupport';
 import { needWarnOn } from '../../scene/needwarn';
 import { basicsOf, incompleteLine, type Basic } from '../../scene/basics';
@@ -69,10 +70,10 @@ export interface HabitatView {
   /** the scene it was worked from (the drawer's AqAdvisor row asks about it) */
   tank: TankSetup;
 }
-export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMemo(S)): HabitatView {
+export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMemo(S), price?: (T: TankSetup) => number): HabitatView {
   const st: TileState = tileState(S, r, units), sm: StockSummary = stockSummary(S, r, st.mins, units);
   const empty = !S.water.on || !r.contributors.length, support = lifeSupportOf(S, units === 'in');
-  const fixes = empty ? {} : lifeFixPlans(S, units);
+  const fixes = empty ? {} : lifeFixPlans(S, units), rowFix = empty ? undefined : (() => { try { return rowFixesOf(S, units, price); } catch { return undefined; } })();   // QA38: a one-click add for the other rows too (plants, a cave, a lid, more of a group)
   const tooBig = st.fit?.fits === false;
   const pill = empty ? { tone: 'neutral' as Tone, word: S.water.on ? 'No animals' : 'No water' }
     : { tone: tooBig && sm.worst === 'ok' ? 'bad' as Tone : TONE[sm.worst], word: `${sm.worstWord}${tooBig ? ' · too big' : ''}${sm.unchecked ? ` · ${sm.unchecked} not checked` : ''}` };
@@ -102,7 +103,7 @@ export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMe
   return {
     ...(!empty && nitrateRowsOn() ? (() => { const nitrate = nitrateView(r.nitrogen); return nitrate ? { nitrate } : {}; })() : {}),
     empty, tank: S, waterNotes: empty ? [] : waterNotes([...new Set(S.fish.map(f => f.species))].flatMap(id => { const x = getSpecies(id); return x ? [x] : []; })), support: empty ? [] : support, pill, sizeLine: tankSizeLine(S, r, units), reason: st.reason, warnings, bars,
-    cats: empty ? [] : sm.cats.map(c => ({ label: c.label, word: c.word, tone: TONE[c.level], items: c.items.map(i => ({ text: i.text, ...briefOf(i.text), ...(i.support && fixes[i.support] ? { fix: fixes[i.support] } : {}), ...(i.go ? { go: i.go === 'lid' ? GO_LID : i.go === 'heater' ? GO_HEATER : GO_FILTER } : {}) })) })),
+    cats: empty ? [] : sm.cats.map(c => ({ label: c.label, word: c.word, tone: TONE[c.level], items: c.items.map(i => ({ text: i.text, ...briefOf(i.text), ...(i.support && fixes[i.support] ? { fix: fixes[i.support] } : rowFix?.(i.text) ? { fix: rowFix(i.text) } : {}), ...(i.go ? { go: i.go === 'lid' ? GO_LID : i.go === 'heater' ? GO_HEATER : GO_FILTER } : {}) })) })),
   };
 }
 
@@ -210,7 +211,7 @@ export function waterView(S: TankSetup, units: Units, rows: Climate[] = climateO
 }
 
 // ---------- Notes ----------
-export interface NotesView { count: number; tone: Tone; info: string; groups: { title: string; items: Issue[] }[]; /** NF1: the "Fix these" buttons, one per kind of fix that applies (empty without a tank to read) */ fixes: FixPlan[] }
+export interface NotesView { count: number; tone: Tone; info: string; groups: { title: string; items: Issue[] }[]; /** NF1: the "Fix these" buttons, one per kind of fix that applies (empty without a tank to read) */ fixes: FixPlan[]; /** QA38 (R367): a one-click add for a single row, by the row's text: the need rows (plants, a cave, heater, filter, lid) and a group below its advised size */ rowFixes: Record<string, FixPlan> }
 export function notesView(v: Verdict, brief: Brief = emptyBrief(), S?: TankSetup, ctx: { units?: Units; price?: (T: TankSetup) => number } = {}): NotesView {
   // LW1: the open-top and hold-the-temperature warnings the old UI had; the engine verdict does not carry them, so they join the Advice here
   let extra: Issue[] = [];
@@ -233,7 +234,12 @@ export function notesView(v: Verdict, brief: Brief = emptyBrief(), S?: TankSetup
   const count = groups.reduce((s, g) => s + g.items.length, 0);
   let fixes: FixPlan[] = [];
   if (S && count) try { fixes = fixPlans(S, groups.flatMap(g => g.items), { ...(ctx.price ? { price: ctx.price } : {}), units: ctx.units ?? 'in' }); } catch { /* no fix offered */ }
-  return { count, tone: v.gates.length + v.hard.length + needs.length ? 'warn' : 'neutral', info: count ? checksNote(rulesOf(brief)) : '', groups, fixes };
+  const rowFixes: Record<string, FixPlan> = {};
+  if (S && count) try {   // QA38: the rows the group buttons above do not cover (lid:open already has its own; a heater-temperature note gets one only when no group heater button is shown)
+    const rf = rowFixesOf(S, ctx.units ?? 'in', ctx.price);
+    for (const i of groups.flatMap(g => g.items)) if (/^need:(heater|filter|lid|cover)$/.test(i.id) || i.id === 'cat:social:caution' || i.id === 'cat:environment:caution' || (/^temp:(hold:noheater|target)$/.test(i.id) && !fixes.some(f => f.kind === 'heater'))) { const p = rf(i.text, i.id); if (p) rowFixes[i.text] = p; }
+  } catch { /* no row fix offered */ }
+  return { count, tone: v.gates.length + v.hard.length + needs.length ? 'warn' : 'neutral', info: count ? checksNote(rulesOf(brief)) : '', groups, fixes, rowFixes };
 }
 
 /** Everything the check bar and the drawers show, for one tank, in one pass (each engine is memoised or cheap). */
@@ -242,9 +248,9 @@ export function checksModel(S: TankSetup, active: number, units: Units, P: UserP
   const brief = S.brief ?? emptyBrief();
   let D: Demand | null = null;
   try { D = demandFor(S, active, P); } catch { /* an unfinished tank has no price yet */ }
-  let notes: NotesView = { count: 0, tone: 'neutral', info: '', groups: [], fixes: [] };
+  let notes: NotesView = { count: 0, tone: 'neutral', info: '', groups: [], fixes: [], rowFixes: {} };
   try { notes = notesView(verdictOf(S, brief, { units, limits: P.limits, ...(D ? { totals: D.totals } : {}) }), brief, S, { units, price: T => demandFor(T, active, P).totals.setupUsd }); } catch { /* nothing to judge */ }
   let water: WaterView = { temp: '-', pill: { tone: 'neutral', word: 'none' }, rows: [] };
   try { water = waterView(S, units); } catch { /* ignore */ }
-  return { habitat: habitatView(S, units), cost: D ? costView(D, 8, { S, P }) : null, water, notes };
+  return { habitat: habitatView(S, units, undefined, T => demandFor(T, active, P).totals.setupUsd), cost: D ? costView(D, 8, { S, P }) : null, water, notes };
 }
