@@ -129,9 +129,9 @@ export function plumbingOf(S: TankSetup, opts: PlumbOpts = {}): Plumb {
   }
 
   // ---- CO2: cylinder (or the kit) -> the in-line reactor if there is one, else a diffuser in the tank; out through plants and the surface
-  const co2 = parts.find(p => p.row === 'co2' && ['co2kit', 'co2cart', 'diyco2'].includes(p.gear));
+  const co2 = parts.find(p => p.row === 'co2' && ['co2kit', 'co2cart', 'diyco2', 'co2bscit'].includes(p.gear));
   if (co2) {
-    const cyl = add({ id: 'co2', kind: 'co2', name: co2.gear === 'co2kit' ? 'CO₂ cylinder' : co2.gear === 'co2cart' ? 'CO₂ cartridge' : 'DIY CO₂', lines: co2.gear === 'co2kit' ? ['regulator · bubble counter'] : [] });
+    const cyl = add({ id: 'co2', kind: 'co2', name: co2.gear === 'co2kit' ? 'CO₂ cylinder' : co2.gear === 'co2cart' ? 'CO₂ cartridge' : co2.gear === 'co2bscit' ? 'Baking-soda CO₂ reactor' : 'DIY CO₂', lines: co2.gear === 'co2kit' ? ['regulator · bubble counter'] : [] });
     if (co2Inline) edges.push({ from: cyl.id, to: co2Inline.id, flow: 'co2' });
     else { const d = add({ id: 'diffuser', kind: 'inline', name: 'CO₂ diffuser', lines: ['in the tank'], inTank: true }); inTank.push(d); edges.push({ from: cyl.id, to: d.id, flow: 'co2' }, { from: d.id, to: 'tank', flow: 'co2' }); }
     const plants = add({ id: 'plants', kind: 'sink', name: 'plant uptake', lines: [] }), air = add({ id: 'air', kind: 'sink', name: 'off-gassing at the surface', lines: [] });

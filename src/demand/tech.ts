@@ -44,6 +44,8 @@ export function techDemand(S: TankSetup, rows: Contribution[], c: TechCtx) {
     // a heater built into the filter or in line on its return is the tank's heater: one line, no second price (lane IL1, Nathan 2026-11-16)
     if (r.id === 'heater') { const sp = heatLoss(S, t).units.filter(u => u.builtIn || u.inline), b = sp.find(u => u.builtIn), n = heatLoss(S, t).units.length; if (sp.length) label = `Heater: ${b ? `built into ${productName(b.builtIn!)}` : `in line on the canister return (${productName(sp[0].inline!)})`}${n > 1 ? ` + ${n - 1} more` : ''}`; }
     if (r.id === 'co2') { const ip = returnInlineOf(S, t).find(x => x.kind !== 'heater'); if (ip && opt === 'pressurized') label += `, in-line ${ip.kind === 'reactor' ? 'reactor' : 'diffuser'} (${productName(ip)})`; }
+    // a charge the owner renews (baking-soda reactor, yeast bottle): say how often, so the cheap option's chore is on the row (GC1, R376)
+    if (r.id === 'co2' && def?.cap?.rechargeDays) label += `, fresh charge every ${def.cap.rechargeDays} days`;
     const group: Group = CONSUMABLE.has(r.id) && cost.setup.mode === 0 ? 'consumable' : 'gear';
     // heaters / filters added on top of a bundle's own: their setup is a row of its own ('heater+'), which a bundle's price does not cover
     let setup = cost.setup;

@@ -36,7 +36,7 @@ function hasInlineUv(S: TankSetup, sump: boolean) {
   const f = parts.find(p => p.gear === 'filter' && p.model), kind = f && FILTER_MODELS.find(m => m.id === f.model)?.kind;
   return sump || !kind || kind === 'canister';
 }
-const hasCo2 = (S: TankSetup) => techParts(S).some(p => p.gear === 'co2kit' || p.gear === 'diyco2' || p.gear === 'co2cart');
+const hasCo2 = (S: TankSetup) => techParts(S).some(p => p.gear === 'co2kit' || p.gear === 'diyco2' || p.gear === 'co2cart' || p.gear === 'co2bscit');
 
 /** The gear's places in a cabinet stand (style 'cabinet'); undefined for no stand or another style, which keep their own layout. */
 export function cabinetGear(S: TankSetup): CabinetGear | undefined {

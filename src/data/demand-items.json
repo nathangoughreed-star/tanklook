@@ -1597,6 +1597,20 @@
    "unit": "chiller; IceProbe thermoelectric $240, JBJ Arctica 1/10HP $651-766 (open box $487)",
    "url": "https://www.bulkreefsupply.com/specials/heating-and-cooling-sale.html"
   },
+  "gear:co2-bscit-kit": {
+   "lo": 18,
+   "mode": 25,
+   "hi": 35,
+   "unit": "per kit (two 2 L bottles, tubing, check valve, bubble counter; citric acid and baking soda NOT included); Nathan's Amazon kit ~$25 (user-reported 2026-12-13), Tropical Treasures puts a build at $15-25, a desertcart Clscea G200 kit lists about EUR 80 so the high end is generous; lo/hi estimated",
+   "url": "https://tropicaltreasureswyo.com/blogs/diy-aquarium-projects/diy-co-for-planted-aquariums-two-easy-builds-that-actually-work"
+  },
+  "gear:co2-bscit-charge": {
+   "lo": 2.5,
+   "mode": 4,
+   "hi": 6,
+   "unit": "per fresh charge (about 200 g baking soda + 200 g citric acid); ESTIMATED from bulk grocery / food-grade citric acid prices, not a read listing; a charge lasts about a week at a planted-tank bubble rate (forum range: days to 4-8 weeks)",
+   "url": "https://www.fishlore.com/aquariumfishforum/threads/citric-acid-baking-soda-ratio-co2-reactor.545827/post-5340125"
+  },
   "gear:diy-co2": {
    "lo": 22,
    "mode": 28.99,

@@ -162,6 +162,9 @@ export interface TechOption {
   minGal?: number;
   /** another row's option this one needs (an in-sump skimmer needs the sump) */
   needs?: Record<string, string>;
+  /** CO2 options (GC1, R376): what the option can do, as data. maxGal = the largest tank it suits (absent = any); serves = the highest plant CO2 demand it meets (helps < needed < needed-high);
+   *  rechargeDays = how often it needs a fresh charge; autoPick false = offered as an alternative, never chosen by the picker (scene/co2Pick.ts) */
+  cap?: { maxGal?: number; serves: 'helps' | 'needed' | 'needed-high'; rechargeDays?: number; autoPick?: boolean };
 }
 export interface TechRow { id: string; label: string; water: Water; options: TechOption[]; /** a quality-of-life row: it saves time (water-change hose, automatic feeder) */ qol?: boolean }
 type Num3 = { lo: number; mode: number; hi: number };
@@ -174,6 +177,8 @@ export interface GearDef {
   /** minutes per week at `ref` gallons, per unit */
   minutes?: Num3;
   watts?: number; hours?: number;
+  /** a consumable charge that has to be renewed this often, days (shown with the row; GC1) */
+  rechargeDays?: number;
   ref?: number;
   exp?: { price?: number; watts?: number; minutes?: number; monthly?: number };
   byKind?: Record<string, number>;
@@ -743,7 +748,7 @@ export function optionCost(S: TankSetup, row: string, opt: string, o: { kwhUsd?:
 }
 
 /** The gear parts a reef / planted catalogue product stands in for. */
-const REEF_PARTS = new Set(['skimmerhob', 'skimmer', 'surfaceskim', 'uv', 'co2kit', 'co2cart', 'diyco2', 'ato', 'chiller', 'chillerfan']);
+const REEF_PARTS = new Set(['skimmerhob', 'skimmer', 'surfaceskim', 'uv', 'co2kit', 'co2cart', 'diyco2', 'co2bscit', 'ato', 'chiller', 'chillerfan']);
 /** The catalogue product picked for a row, if it belongs to the option chosen there. */
 export function rowProduct(t: TechSetup, row: string, opt = (row === 'sump' || row === 'overflow' ? t.rows.filter : t.rows[row]) ?? 'none') { // PB2: sump and overflow are picked under the filter row's sump option
   const p = reefProduct(row, t.products?.[row]);
@@ -847,7 +852,7 @@ export function techParts(S: TankSetup): TechPiece[] {
     }
     for (const gear of def?.parts ?? []) {
       const g = GEAR[gear];
-      if (!g || g.inWaterChange || g.perWaterChange || (!g.watts && !g.sized && !g.draw && !['dropchecker', 'diyco2', 'sump', 'refractometer', 'hydrometer', 'chiller', 'rodi'].includes(gear))) continue;
+      if (!g || g.inWaterChange || g.perWaterChange || (!g.watts && !g.sized && !g.draw && !['dropchecker', 'diyco2', 'co2bscit', 'sump', 'refractometer', 'hydrometer', 'chiller', 'rodi'].includes(gear))) continue;
       const piece: TechPiece = { row: row.id, option: opt, gear, n: def?.count ?? 1, ...(t.place?.[row.id] ? { place: t.place[row.id] } : {}) };
       if (g.sized === 'filter' && def?.kind) { const f = filterFor(S, def.kind, t.filterModel, t.filterProduct); Object.assign(piece, { model: f.model.id, n: f.n, gph: f.product?.gph ?? f.model.gph, watts: f.product?.watts ?? f.model.watts, ...(f.product ? { product: f.product.id } : {}) }); }
       else if (g.sized === 'heater') { const h = heatLoss(S, t); Object.assign(piece, { model: h.heater.id, n: h.n, watts: h.heater.watts }); }
@@ -857,7 +862,7 @@ export function techParts(S: TankSetup): TechPiece[] {
       const rp = rowProduct(t, row.id, opt);
       if (rp && REEF_PARTS.has(gear)) { piece.product = rp.id; if (rp.watts !== undefined) piece.watts = rp.watts; }
       if (g.sized === 'filter' && def?.kind === 'canister' && row.id === 'filter') { const ri = returnInlineOf(S, t); if (ri.length) piece.inline = ri.map(x => x.id); }
-      if (row.id === 'co2' && ['co2kit', 'co2cart', 'diyco2'].includes(gear) && returnInlineOf(S, t).some(x => x.kind !== 'heater')) piece.inlineCo2 = true;
+      if (row.id === 'co2' && ['co2kit', 'co2cart', 'diyco2', 'co2bscit'].includes(gear) && returnInlineOf(S, t).some(x => x.kind !== 'heater')) piece.inlineCo2 = true;
       if (gear === 'returnpump') piece.gph = Math.round(galOf(S) * (g.gphPerGal ?? 6));
       out.push(piece);
     }
