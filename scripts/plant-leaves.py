@@ -42,6 +42,17 @@ TYPES = {
     'buce': dict(kind='leaf', cols=3, rows=2, upper=[0, 1, 2], under=[3, 4, 5], cell=(88, 288), v0=0.15),
     'fern': dict(kind='leaf', cols=3, rows=2, upper=[0, 1, 2], under=[3, 4, 5], cell=(152, 448), v0=0.04),  # broad common form (sheet d2, 2026-11-27; the narrow 10:1 sheet is fern-d1-narrow.png)
     'ozelot': dict(kind='leaf', cols=3, rows=2, upper=[0, 1, 2], under=[3, 4, 5], cell=(88, 352), v0=0.22),
+    # batch 3 (R370 / PL8, 2026-12-13): the nine aquatic types without a sheet. Cells follow research/plant-sheets/prompts/leaf-sheet.md.
+    'lotus': dict(kind='leaf', cols=3, rows=2, upper=[0, 1, 2], under=[3, 4, 5], cell=(168, 232), v0=0.3),
+    'frogbit': dict(kind='leaf', cols=3, rows=2, upper=[0, 1, 2], under=[3, 4, 5], cell=(120, 160), v0=0.25),
+    'lettuce': dict(kind='leaf', cols=3, rows=2, upper=[0, 1, 2], under=[3, 4, 5], cell=(128, 168), v0=0.0),
+    'salvinia': dict(kind='leaf', cols=3, rows=2, upper=[0, 1, 2], under=[3, 4, 5], cell=(96, 120), v0=0.0),
+    'redroot': dict(kind='leaf', cols=4, rows=2, upper=[0, 1, 2, 3], under=[4, 5, 6, 7], cell=(64, 80), v0=0.05),
+    'sagittaria': dict(kind='strap', strips=4, order=dict(base=0, mid=1, tip=2, mid2=3), width=40, base=(15, 48), tip=(15, 48), mid=(50, 160), tiles=4),
+    'hairgrass': dict(kind='strap', strips=4, order=dict(base=0, mid=1, tip=2, mid2=3), width=32, base=(10, 48), tip=(10, 48), mid=(40, 160), tiles=4),
+    # whorl strips (leafy stem pieces): the same strap cut, wider; the renderer side (stem cards) is a separate lane
+    'hornwort': dict(kind='strap', strips=4, order=dict(base=0, mid=1, tip=2, mid2=3), width=96, base=(30, 96), tip=(30, 128), mid=(60, 192), tiles=4),
+    'anacharis': dict(kind='strap', strips=4, order=dict(base=0, mid=1, tip=2, mid2=3), width=80, base=(30, 96), tip=(30, 128), mid=(60, 192), tiles=4),
     'grass': dict(kind='strap', strips=4, order=dict(base=0, mid=1, tip=2, mid2=3), width=40, base=(40, 64), tip=(40, 64), mid=(100, 160), tiles=4),
 }
 
