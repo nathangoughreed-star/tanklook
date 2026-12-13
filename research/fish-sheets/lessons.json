@@ -169,6 +169,13 @@
    "commit_time": "2026-12-02T14:00:00-05:00",
    "kind": "spec",
    "what": "fish-build.py: spec belly_floor {station: min bottom % SL} deepens a sunken belly to the reference photo's depth (bumblebee goby, R270). Needs spec field belly_floor"
+  },
+  {
+   "id": "solid-face-bb5",
+   "commit": "BB5",
+   "commit_time": "2026-12-13T12:00:00-05:00",
+   "kind": "render",
+   "what": "fish3d.ts bledTexture(solid) + SOLID_FACE: the body texture of the croaking and sparkling gourami is made opaque all over (coarse bleed underlay), so alpha to coverage no longer punches the nose cap and chin open and the outline hull no longer shows as a dark translucent wedge head-on (R368). The same defect is shared by every fin-opacity photo fish with a front layer (ember, cpd, dwarf rasbora checked); not widened without Nathan's say"
   }
  ]
 }
