@@ -47,7 +47,7 @@ export function gearPicks(S: TankSetup): GearPick[] {
       case 'filter': if (p.model && !(S.stockFirst && filterState(S) !== 'chosen')) out.push({ id: p.model, row: p.row, ...(p.n > 1 ? { n: p.n } : {}), ...(p.product ? { product: p.product } : {}), ...(p.inline ? { inline: p.inline } : {}), ...(place ? { place } : {}) }); break;
       case 'heater': if (p.model) out.push({ id: p.model, row: p.row, watts: p.watts ?? genericHeaterW(heatLoss(S, techOf(S)).needW), ...(p.product ? { product: p.product } : {}), ...(place ? { place } : {}) }); break; // one pick per heater (scene/tech techParts)
       case 'sump': pick('sump'); break;
-      case 'co2kit': case 'diyco2': case 'co2cart': pick('co2'); if (p.inlineCo2) out[out.length - 1].inlineCo2 = true; break;
+      case 'co2kit': case 'diyco2': case 'co2cart': case 'co2bscit': pick('co2'); if (p.inlineCo2) out[out.length - 1].inlineCo2 = true; break;
       case 'surfaceskim': pick('surfskim'); break;
       case 'chillerfan': pick('chillerfan'); break;
       case 'airpump': pick('airstone'); break;

@@ -229,5 +229,29 @@
   "note": "For planted tanks of 15-40 gal.",
   "url": "https://www.saltwaterfish.com/product-fluval-pressurized-88-g-co2-kit",
   "asOf": "2026-10-29"
+ },
+ {
+  "id": "bscit-generic-2bottle",
+  "brand": "Generic",
+  "model": "Baking-soda + citric-acid CO2 reactor kit (two 2 L bottles, tubing, check valve, bubble counter)",
+  "kind": "reactor",
+  "priceUsd": 25,
+  "est": [
+   "priceUsd"
+  ],
+  "needSpec": [
+   "watts"
+  ],
+  "note": "About $25 on Amazon (Nathan's own purchase, 2026-12-13, not a read listing: the price is an estimate until we open the listing). The citric acid and baking soda are bought separately (about $4 a charge). Works for small tanks only; needs a fresh charge about weekly.",
+  "url": "https://tropicaltreasureswyo.com/blogs/diy-aquarium-projects/diy-co-for-planted-aquariums-two-easy-builds-that-actually-work",
+  "asOf": "2026-12-13",
+  "colors": {
+   "body": "#e6eaec",
+   "cup": "#1f1f1f"
+  },
+  "colorsEst": [
+   "body",
+   "cup"
+  ]
  }
 ]

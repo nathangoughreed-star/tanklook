@@ -14,6 +14,7 @@ import { applyLightProduct } from '../../scene/lightproduct';
 import { commitTech, setRowProduct } from '../../scene/techEdit';
 import { feedFor, optionCost, optionDef, techOf, withChoice } from '../../scene/tech';
 import { co2Option } from '../../scene/setupNeeds';
+import { co2Candidates, co2DemandOf, co2Pick, rechargeWords, breakEvenMonths, CO2_SHORT } from '../../scene/co2Pick';
 import { isSalt } from '../../scene/stockEdit';
 import { removeItem } from '../../scene/itemEdit';
 import { reefOptionProducts, listedPrice, productName, lightProduct, type Co2Product } from '../../data/gearCatalog';
@@ -36,6 +37,8 @@ export interface PlantRow {
 }
 export interface PlantFix {
   kind: 'light' | 'co2' | 'ferts';
+  /** GC1: another way to the same need, not the cheapest adequate one / an extra the plants like but do not need */
+  alt?: boolean; optional?: boolean;
   /** the button text, with the price: "Add CO2 system (+$47)" */
   label: string;
   /** the hover text: exactly what changes */
@@ -58,6 +61,8 @@ export interface PlantNeedsView {
   summary: string; ok: boolean;
   tank: { light: string; co2: string; ferts: string };
   fixes: PlantFix[];
+  /** GC1: optional CO2 kits when the plants only like CO2 (never when a plant needs it); empty otherwise */
+  boost: PlantFix[];
   /** the "Remove these plants" button; null when the tank has none */
   remove: { n: number; label: string; describe: string; apply: (t: TankSetup) => void } | null;
   replace: ReplacePlan | null;
@@ -146,25 +151,10 @@ function careFixes(S: TankSetup, rows: PlantRow[], price?: PriceOf): PlantFix[] 
   const out: PlantFix[] = [];
   const hasFerts = (optionDef('ferts', techOf(S).rows.ferts ?? 'none')?.fert ?? 0) >= 1;
   if (needCo2) {
-    const opt = co2Option(S), prod = cheapest(reefOptionProducts('co2', opt) as Co2Product[]);
-    const addFerts = !hasFerts;
-    const apply = (t: TankSetup) => {
-      commitTech(t, s => withChoice(s, 'co2', opt));
-      if (prod) commitTech(t, s => setRowProduct(s, 'co2', prod.id));
-      if (addFerts) commitTech(t, s => withChoice(s, 'ferts', 'aio'));
-    };
-    const copy = structuredClone(S); apply(copy);
-    if (copy.grow.feed === 'co2') {
-      const c = optionCost(S, 'co2', opt), f = addFerts ? optionCost(S, 'ferts', 'aio') : null;
-      const setup = costOf(S, copy, price, c.setup.mode + (f?.setup.mode ?? 0)), monthly = c.monthly.mode + (f?.monthly.mode ?? 0);
-      const optName = (optionDef('co2', opt)?.label ?? 'CO2').replace(/ \(.*/, '');
-      out.push({
-        kind: 'co2', label: `Add CO2 system${addFerts ? ' + fertilizer' : ''} (+${usd(setup)})`, setupUsd: setup, monthlyUsd: monthly,
-        describe: `Adds ${optName}${prod ? `: the cheapest we list, ${productName(prod)}, ${usd(listedPrice(prod)!)}` : ''}${addFerts ? ', and an all-in-one liquid fertilizer, because CO2 needs fertilizer to work' : ''}. About +${usd(setup)} to set up and +${usd(monthly)} a month for refills${addFerts ? ' and ferts' : ''}. `
-          + `The tank's care becomes CO2 + ferts, so ${rows.filter(r => r.issues.includes('co2')).map(r => r.label).join(', ')} get${rows.filter(r => r.issues.includes('co2')).length === 1 ? 's' : ''} what ${rows.filter(r => r.issues.includes('co2')).length === 1 ? 'it needs' : 'they need'}. Ctrl+Z undoes it.`,
-        apply,
-      });
-    }
+    // GC1 (R376): the cheapest option that can serve these plants on this tank size (data: tech.json cap); the others that can are listed as alternatives; the old rule is the fallback
+    const demand = co2DemandOf(S), cands = co2Candidates(S, demand), pick = co2Pick(S, demand);
+    const order = pick ? [pick, ...cands.filter(c => c.opt !== pick.opt)].map(c => ({ opt: c.opt, units: c.units })) : [{ opt: co2Option(S), units: 1 }];
+    order.forEach((c, i) => { const f = co2Fix(S, rows, c.opt, c.units, i > 0, !hasFerts, price); if (f) out.push(f); });
   } else if (needFerts) {
     const apply = (t: TankSetup) => { commitTech(t, s => withChoice(s, 'ferts', 'aio')); };
     const copy = structuredClone(S); apply(copy);
@@ -179,6 +169,45 @@ function careFixes(S: TankSetup, rows: PlantRow[], price?: PriceOf): PlantFix[] 
     }
   }
   return out;
+}
+
+/** One CO2 fix for `opt`: set up, monthly, and the chore it adds, in the label and the hover. `alt` marks the choices other than the cheapest adequate one. Null when applying it would not feed the plants. */
+function co2Fix(S: TankSetup, rows: PlantRow[], opt: string, units: number, alt: boolean, addFerts: boolean, price: PriceOf | undefined, optional = false): PlantFix | null {
+  const prods = reefOptionProducts('co2', opt) as Co2Product[], prod = opt === 'diy' ? undefined : cheapest(prods) ?? (opt === 'bscit' ? prods[0] : undefined); // yeast: the generic part's price ($29), not the $86 metal generator kits
+  const apply = (t: TankSetup) => {
+    commitTech(t, s => withChoice(s, 'co2', opt));
+    if (units > 1) commitTech(t, s => ({ ...techOf(s), co2Units: units }));
+    if (prod) commitTech(t, s => setRowProduct(s, 'co2', prod.id));
+    if (addFerts) commitTech(t, s => withChoice(s, 'ferts', 'aio'));
+  };
+  const copy = structuredClone(S); apply(copy);
+  if (copy.grow.feed !== 'co2') return null;
+  const tw = units > 1 ? { ...techOf(S), co2Units: units } : undefined, c = optionCost(S, 'co2', opt, tw ? { tech: tw } : {}), f = addFerts ? optionCost(S, 'ferts', 'aio') : null, cap = optionDef('co2', opt)?.cap;
+  const setup = costOf(S, copy, price, c.setup.mode + (f?.setup.mode ?? 0)), monthly = c.monthly.mode + (f?.monthly.mode ?? 0);
+  const optName = (optionDef('co2', opt)?.label ?? 'CO2').replace(/ \(.*/, ''), chore = rechargeWords(cap?.rechargeDays), mins = Math.round(c.minutes.mode);
+  const short0 = CO2_SHORT[opt] ?? 'CO2 system', short = units > 1 ? `${units} ${short0.replace(/ (kit|bottle)$/, ' $1s')}` : `a ${short0}`, fert = addFerts ? ' + fertilizer' : '';
+  const who = rows.filter(r => r.issues.includes('co2')).map(r => r.label);
+  const label = opt === 'pressurized' && !alt && !optional ? `Add CO2 system${fert} (+${usd(setup)})`
+    : `${optional ? 'Optional: add' : alt ? 'Or add' : 'Add'} ${short}${fert} (+${usd(setup)}${chore ? `, ${chore}` : ''})`;
+  const rig = optionCost(S, 'co2', 'pressurized'), be = cap?.rechargeDays ? breakEvenMonths({ setupUsd: c.setup.mode, monthlyUsd: c.monthly.mode }, { setupUsd: rig.setup.mode, monthlyUsd: rig.monthly.mode }) : null;
+  const upkeep = cap?.rechargeDays ? ` More upkeep than a pressurized system: ${units > 1 ? `${units} units side by side, ` : ''}about ${mins} minutes a week and a fresh charge every ${cap.rechargeDays} days (about +${usd(c.monthly.mode)} a month in powders), no solenoid so it also runs at night${cap.maxGal ? `, and one unit only suits about ${cap.maxGal} gal` : ''}.`
+    + (be !== null ? ` The pressurized rig costs about ${usd(rig.setup.mode)} to set up and about ${usd(rig.monthly.mode)} a month: after about ${be} month${be === 1 ? '' : 's'} it has cost less in total than this.` : ' This stays cheaper than the pressurized rig month after month.') : '';
+  return {
+    kind: 'co2', label, setupUsd: setup, monthlyUsd: monthly, ...(alt ? { alt: true } : {}), ...(optional ? { optional: true } : {}),
+    describe: `Adds ${optName}${prod && listedPrice(prod) ? `: ${productName(prod)}, ${usd(listedPrice(prod)!)}` : ''}${addFerts ? ', and an all-in-one liquid fertilizer, because CO2 needs fertilizer to work' : ''}. About +${usd(setup)} to set up and +${usd(monthly)} a month${cap?.rechargeDays ? ' for powders' : ' for refills'}${addFerts ? ' and ferts' : ''}.${upkeep} `
+      + (who.length ? `The tank's care becomes CO2 + ferts, so ${who.join(', ')} get${who.length === 1 ? 's' : ''} what ${who.length === 1 ? 'it needs' : 'they need'}. ` : `The tank's care becomes CO2 + ferts: plants that like CO2 grow faster and fuller. `) + 'Ctrl+Z undoes it.',
+    apply,
+  };
+}
+
+/** Optional boost (GC1): plants that only "like" CO2 and a tank with none: the cheap kits, offered as an extra, never as a need. */
+export function co2Boost(S: TankSetup, price?: PriceOf): PlantFix[] {
+  if (!S.water.on || isSalt(S) || (optionDef('co2', techOf(S).rows.co2 ?? 'none')?.co2 ?? 0) >= 1) return [];
+  if (co2DemandOf(S) !== 'helps') return [];
+  const cands = co2Candidates(S, 'helps'), pick = co2Pick(S, 'helps');
+  if (!pick || pick.opt === 'pressurized') return [];
+  const hasFerts = (optionDef('ferts', techOf(S).rows.ferts ?? 'none')?.fert ?? 0) >= 1;
+  return [pick, ...cands.filter(c => c.opt !== pick.opt && c.opt !== 'pressurized')].map((o, i) => co2Fix(S, [], o.opt, o.units, i > 0, !hasFerts, price, i === 0)).filter((f): f is PlantFix => !!f);
 }
 
 /** A stronger light: only when a plant is too dim, the light is not one the owner brought, and a catalogue light that fits reaches higher. */
@@ -266,7 +295,7 @@ export function plantNeedsView(S: TankSetup, price?: PriceOf): PlantNeedsView {
     describe: `Takes every plant out of the tank: ${rows.map(r => `${r.label} ×${r.n}`).join(', ')}. The rest of the design is not touched. Ctrl+Z brings them back.`,
     apply: (t: TankSetup) => { for (const it of removable) removeItem(t, it.id); },
   } : null;
-  return { rows, total, summary, ok: !!rows.length && !bad.length, tank: has, fixes, remove, replace: replacePlan(S, rows), fert: fertView(S), co2Sys: co2System(S) };
+  return { rows, total, summary, ok: !!rows.length && !bad.length, tank: has, fixes, remove, boost: co2Boost(S, price), replace: replacePlan(S, rows), fert: fertView(S), co2Sys: co2System(S) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------- fertiliser row and the CO2 pointer

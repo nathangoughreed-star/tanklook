@@ -63,6 +63,8 @@ export interface TechSetup {
    *  (atomizers) and reactors, ids in data/gear/inline.json. Only a canister has one, and each must fit its hose (techOf drops the rest);
    *  the schematic Plumbing view draws the water path from this list. */
   returnInline?: string[];
+  /** GC1 (R376): how many baking-soda reactors / yeast bottles run side by side on a big tank (1-3; absent = 1, or sized to the tank for the baking-soda kit): kit, powders and weekly minutes scale with it, the drop checker does not */
+  co2Units?: number;
   /** how the canister's return enters the tank (Nathan 2026-11-26): the flared lily pipe (absent: the default), a spray bar along
    *  the back glass, or the plain nozzle. It sets the current the plants and fish feel (scene/flow.ts) and what is drawn. */
   returnOutlet?: 'lily' | 'spraybar' | 'nozzle';
@@ -162,6 +164,9 @@ export interface TechOption {
   minGal?: number;
   /** another row's option this one needs (an in-sump skimmer needs the sump) */
   needs?: Record<string, string>;
+  /** CO2 options (GC1, R376): what the option can do, as data. maxGal = the largest tank it suits (absent = any); serves = the highest plant CO2 demand it meets (helps < needed < needed-high);
+   *  rechargeDays = how often it needs a fresh charge; autoPick false = offered as an alternative, never chosen by the picker (scene/co2Pick.ts) */
+  cap?: { /** the largest tank ONE unit suits (gal) */ maxGal?: number; /** how many units may run side by side (absent = 1) */ maxUnits?: number; serves: 'helps' | 'needed' | 'needed-high'; rechargeDays?: number; autoPick?: boolean };
 }
 export interface TechRow { id: string; label: string; water: Water; options: TechOption[]; /** a quality-of-life row: it saves time (water-change hose, automatic feeder) */ qol?: boolean }
 type Num3 = { lo: number; mode: number; hi: number };
@@ -174,6 +179,8 @@ export interface GearDef {
   /** minutes per week at `ref` gallons, per unit */
   minutes?: Num3;
   watts?: number; hours?: number;
+  /** a consumable charge that has to be renewed this often, days (shown with the row; GC1) */
+  rechargeDays?: number;
   ref?: number;
   exp?: { price?: number; watts?: number; minutes?: number; monthly?: number };
   byKind?: Record<string, number>;
@@ -385,6 +392,7 @@ export function withChoice(S: TankSetup, row: string, opt: string): TechSetup {
   if (row === 'filter' && opt !== 'sump' && rows.skimmer === 'sump') rows.skimmer = 'hob';
   const next: TechSetup = { ...t, rows, preset: 'custom' };
   if (row === 'filter') { delete next.filterModel; delete next.filterProduct; delete next.filters; delete next.returnInline; if (opt !== 'none') delete next.filterless; } // as withUnits (S207 review)
+  if (row === 'co2') delete next.co2Units;
   if (row === 'heater') { delete next.heaterW; delete next.heaterProduct; delete next.heaters; }
   if (next.products?.[row]) { next.products = { ...next.products }; delete next.products[row]; if (!Object.keys(next.products).length) delete next.products; } // a product belongs to its option
   if (row === 'filter' && next.products && (next.products.sump || next.products.overflow)) { next.products = { ...next.products }; delete next.products.sump; delete next.products.overflow; if (!Object.keys(next.products).length) delete next.products; } // PB2: so do a sump tank and an overflow box
@@ -668,6 +676,15 @@ let wcFraction: (S: TankSetup) => number = () => 0.1;
 export const setWaterChangeFraction = (f: (S: TankSetup) => number) => { wcFraction = f; };
 const wcGalWk = (S: TankSetup) => (galOf(S) + sumpLitres(S) / 3.785) * wcFraction(S); // lane SU: all the water, the sump's too
 
+/** GC1 (R376): how many units of a CO2 option this tank runs (baking-soda reactors / yeast bottles side by side): the saved count, else for the baking-soda kit enough to cover the tank (one unit suits `cap.maxGal`), never above `cap.maxUnits`. 1 for every other option. */
+/** Units needed for `gal`: one per `perUnit` gallons, with 5 % slack (a "40 gal" tank measures about 41), at least 1. Not capped. */
+export const unitsNeeded = (gal: number, perUnit: number) => Math.max(1, Math.ceil(gal / (perUnit * 1.05)));
+export function co2UnitsFor(S: TankSetup, opt: string, t: TechSetup = techOf(S)): number {
+  const c = optionDef('co2', opt)?.cap;
+  if (!c?.maxUnits || (opt !== 'bscit' && opt !== 'diy')) return 1;
+  const auto = opt === 'bscit' ? unitsNeeded(galOf(S), c.maxGal ?? 20) : 1;
+  return Math.max(1, Math.min(c.maxUnits, t.co2Units ?? auto));
+}
 /** Setup, consumables, power and minutes of one row's option on this tank (every figure sized to it). */
 export function optionCost(S: TankSetup, row: string, opt: string, o: { kwhUsd?: number; tech?: TechSetup } = {}): OptionCost {
   const t0 = o.tech ?? techOf(S), t = { ...(row === 'heater' || row === 'filter' ? unitsFor(t0, row, opt) : t0) }, def = optionDef(row, opt), gal = galOf(S), kwhUsd = o.kwhUsd ?? KWH_USD;
@@ -680,7 +697,7 @@ export function optionCost(S: TankSetup, row: string, opt: string, o: { kwhUsd?:
   for (const id of def?.parts ?? []) {
     const g = GEAR[id];
     if (!g) continue;
-    let n = def?.count ?? 1, setup: Range3 | undefined, est = false, watts = (g.watts ?? 0) * sizeK(g, gal, 'watts'), hours = g.hours ?? 24;
+    let n = row === 'co2' && (id === 'co2bscit' || id === 'diyco2') ? co2UnitsFor(S, opt, t) : (def?.count ?? 1), setup: Range3 | undefined, est = false, watts = (g.watts ?? 0) * sizeK(g, gal, 'watts'), hours = g.hours ?? 24;
     let minutes: Range3 = g.minutes ? s3(g.minutes, sizeK(g, gal, 'minutes')) : Z, monthly: Range3 = Z, kwhMo: number | undefined;
     if (g.sized === 'filter' && def?.kind) {
       const f = filterFor(S, def.kind, row === 'filter' ? t.filterModel : undefined, row === 'filter' ? t.filterProduct : undefined);
@@ -732,7 +749,7 @@ export function optionCost(S: TankSetup, row: string, opt: string, o: { kwhUsd?:
     if (row === 'flow' && pump?.gph && gal > 0) turnover = pump.gph * n / gal; // lane GP: the picked pump's own flow
     if (doser && DOSING.has(id)) minutes = s3(minutes, 0.2);
     const kwh = kwhMo ?? watts * hours * 30 / 1000;
-    parts.push({ gear: id, label: g.label, n, setup: setup && s3(setup, n), est, monthly: s3(monthly, 1), watts: watts * n, kwhMo: kwh * n, minutes: s3(minutes, n) });
+    parts.push({ gear: id, label: g.label, n, setup: setup && s3(setup, n), est, monthly: s3(monthly, row === 'co2' && (id === 'co2bscit' || id === 'diyco2') ? n : 1), watts: watts * n, kwhMo: kwh * n, minutes: s3(minutes, n) });
   }
   // an in-line diffuser or reactor on the canister return is the CO2 row's diffuser (lane IL1): the kit's in-tank one is replaced, so this is the only diffuser line; the regulator and cylinder still come from the kit
   if (row === 'co2' && opt === 'pressurized') for (const ip of returnInlineOf(S, t).filter(x => x.kind !== 'heater').slice(0, 1)) parts.push({ gear: 'inlineco2', label: `In-line CO2 ${ip.kind === 'reactor' ? 'reactor' : 'diffuser'}: ${ip.brand} ${ip.model} (replaces the kit's in-tank diffuser)`, n: 1, setup: pricePoint(ip.priceUsd ?? 0), est: !!ip.est?.includes('priceUsd'), monthly: Z, watts: 0, kwhMo: 0, minutes: Z });
@@ -743,7 +760,7 @@ export function optionCost(S: TankSetup, row: string, opt: string, o: { kwhUsd?:
 }
 
 /** The gear parts a reef / planted catalogue product stands in for. */
-const REEF_PARTS = new Set(['skimmerhob', 'skimmer', 'surfaceskim', 'uv', 'co2kit', 'co2cart', 'diyco2', 'ato', 'chiller', 'chillerfan']);
+const REEF_PARTS = new Set(['skimmerhob', 'skimmer', 'surfaceskim', 'uv', 'co2kit', 'co2cart', 'diyco2', 'co2bscit', 'ato', 'chiller', 'chillerfan']);
 /** The catalogue product picked for a row, if it belongs to the option chosen there. */
 export function rowProduct(t: TechSetup, row: string, opt = (row === 'sump' || row === 'overflow' ? t.rows.filter : t.rows[row]) ?? 'none') { // PB2: sump and overflow are picked under the filter row's sump option
   const p = reefProduct(row, t.products?.[row]);
@@ -847,7 +864,7 @@ export function techParts(S: TankSetup): TechPiece[] {
     }
     for (const gear of def?.parts ?? []) {
       const g = GEAR[gear];
-      if (!g || g.inWaterChange || g.perWaterChange || (!g.watts && !g.sized && !g.draw && !['dropchecker', 'diyco2', 'sump', 'refractometer', 'hydrometer', 'chiller', 'rodi'].includes(gear))) continue;
+      if (!g || g.inWaterChange || g.perWaterChange || (!g.watts && !g.sized && !g.draw && !['dropchecker', 'diyco2', 'co2bscit', 'sump', 'refractometer', 'hydrometer', 'chiller', 'rodi'].includes(gear))) continue;
       const piece: TechPiece = { row: row.id, option: opt, gear, n: def?.count ?? 1, ...(t.place?.[row.id] ? { place: t.place[row.id] } : {}) };
       if (g.sized === 'filter' && def?.kind) { const f = filterFor(S, def.kind, t.filterModel, t.filterProduct); Object.assign(piece, { model: f.model.id, n: f.n, gph: f.product?.gph ?? f.model.gph, watts: f.product?.watts ?? f.model.watts, ...(f.product ? { product: f.product.id } : {}) }); }
       else if (g.sized === 'heater') { const h = heatLoss(S, t); Object.assign(piece, { model: h.heater.id, n: h.n, watts: h.heater.watts }); }
@@ -857,7 +874,7 @@ export function techParts(S: TankSetup): TechPiece[] {
       const rp = rowProduct(t, row.id, opt);
       if (rp && REEF_PARTS.has(gear)) { piece.product = rp.id; if (rp.watts !== undefined) piece.watts = rp.watts; }
       if (g.sized === 'filter' && def?.kind === 'canister' && row.id === 'filter') { const ri = returnInlineOf(S, t); if (ri.length) piece.inline = ri.map(x => x.id); }
-      if (row.id === 'co2' && ['co2kit', 'co2cart', 'diyco2'].includes(gear) && returnInlineOf(S, t).some(x => x.kind !== 'heater')) piece.inlineCo2 = true;
+      if (row.id === 'co2' && ['co2kit', 'co2cart', 'diyco2', 'co2bscit'].includes(gear) && returnInlineOf(S, t).some(x => x.kind !== 'heater')) piece.inlineCo2 = true;
       if (gear === 'returnpump') piece.gph = Math.round(galOf(S) * (g.gphPerGal ?? 6));
       out.push(piece);
     }
@@ -899,6 +916,7 @@ export function parseTech(raw: unknown): TechSetup | undefined {
     if (Object.keys(products).length) t.products = products;
   }
   if (Array.isArray(r.returnInline)) { const ids = (r.returnInline as unknown[]).filter((v): v is string => typeof v === 'string' && !!inlineProduct(v)).slice(0, 4); if (ids.length) t.returnInline = ids; }
+  if (Number.isInteger(r.co2Units) && (r.co2Units as number) >= 2 && (r.co2Units as number) <= 3) t.co2Units = r.co2Units as number;
   if (Array.isArray(r.heaters)) t.heaters = (r.heaters as unknown[]).slice(0, 8).flatMap(v => {
     const u = v as Partial<HeaterUnit> | null; if (!u || typeof u !== 'object') return [];
     return [{ ...(typeof u.product === 'string' && heaterProduct(u.product) ? { product: u.product } : {}), ...(typeof u.w === 'number' && isFinite(u.w) ? { w: Math.min(2000, Math.max(5, Math.round(u.w))) } : {}), ...(u.kit === true ? { kit: true } : {}), ...ownParse(u) }];

@@ -5,18 +5,17 @@ The one-page version is research/workflow-cheat-sheet.md.
 
 It never blocks a prompt. When a rule trips it adds a note the chat must relay to Nathan in one line at the top of its
 reply, then carry on.
-  usage   first prompt of the day in any Glass Box chat: the chat reads the plan usage (get_usage) and tells Nathan
-          the day's share (weekly % left / workdays to the reset) and how much of it is used.
   model   chat runs on Opus or Fable (default is Sonnet; Opus only for design / judgment on purpose; Fable only in a
           fresh short chat with one question). Once per chat.
   long    chat has passed ~120 prompts or a ~12 MB transcript; repeats every 20 prompts, like the standing handoff reminder.
+(Removed 2026-12-14, Nathan's resource policy of 2026-12-04, "Do not report ordinary token use": the daily "usage"
+note that asked the first chat of the day to read get_usage and report the day's share.)
 (Removed after review: "6+ chats busy" fired constantly; shared-folder code is refused by ship.sh; a push to main is
 refused by git_guard.py.)
 """
-import json, os, re, sys, tempfile, datetime
+import json, os, re, sys, tempfile
 
 LONG_TURNS, LONG_BYTES, REPEAT = 120, 12_000_000, 20
-DAY_FILE = os.path.join(os.path.expanduser("~"), ".claude", "gb-usage-day.txt")
 
 
 def tail(path, n):
@@ -48,20 +47,6 @@ def main():
     except Exception:
         st = {}
     notes = []
-
-    today = datetime.date.today().isoformat()
-    try:
-        last = open(DAY_FILE).read().strip()
-    except Exception:
-        last = ""
-    if last != today:
-        try:
-            open(DAY_FILE, "w").write(today)
-        except Exception:
-            pass
-        notes.append("First Glass Box prompt today: call get_usage once and tell Nathan the day's share in one line: "
-                     "weekly all-models % used, % left, workdays (Mon-Fri) until the weekly reset, and day's share = "
-                     "% left / workdays left. If today's share already looks spent, say so: no new chats today.")
 
     n, size, text = 0, 0, ""
     if tp and os.path.exists(tp):

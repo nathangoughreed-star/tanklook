@@ -39,9 +39,10 @@ export function PlantNeedsCard({ store, profile }: { store: Store; profile: () =
       <div class="wstrayh"><b>In this tank</b><span class="hint">{v.total} {w('plant')}{v.total === 1 ? '' : 's'}</span></div>
       <div class={`pnsum ${v.ok ? 'ok' : 'warn'}`} role="status"><span><b aria-hidden="true">{v.ok ? '✓' : '!'}</b> {w(v.summary)}</span>
         <span class="pntank">Tank: light {v.tank.light}; CO2 {v.tank.co2}; ferts {v.tank.ferts}</span></div>
+      {v.boost.length ? <div class="pnacts pnboost" role="group" aria-label="Optional CO2"><span class="hint">Your plants grow better with CO2 (not required):</span>{v.boost.map(f => <button type="button" class={`btn sm ${f.alt ? 'ghost' : ''}`} title={f.describe} onClick={() => run(f.label, f.apply)}>{f.label}</button>)}</div> : null}
       {v.fixes.length || v.replace || v.remove ? (
         <div class="pnacts" role="group" aria-label={w('Fix these plants')}>
-          {v.fixes.map(f => <button type="button" class="btn sm primary" title={f.describe} onClick={() => run(f.label, f.apply)}>{w(f.label)}</button>)}
+          {v.fixes.map(f => <button type="button" class={`btn sm ${f.alt ? '' : 'primary'}`} title={f.describe} onClick={() => run(f.label, f.apply)}>{w(f.label)}</button>)}
           {v.replace ? <button type="button" class="btn sm" title={v.replace.describe} disabled={!v.replace.count} onClick={() => run(v.replace!.label, v.replace!.apply)}>{w(v.replace.label)}{v.replace.count ? ` (${v.replace.count})` : ''}</button> : null}
           {v.remove ? <button type="button" class="btn sm ghost" title={v.remove.describe} onClick={() => run(v.remove!.label, v.remove!.apply)}>{w(v.remove.label)}</button> : null}
         </div>
