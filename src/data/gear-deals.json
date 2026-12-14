@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-18",
+ "asOf": "2026-12-14",
  "note": "Gear on sale at five specialist stores, read by scripts/gear-deals.py (lane GD). price.usd = sale price, regularUsd = the store's own was-price. Rerun before a release.",
  "rows": [
   {
@@ -13,109 +13,20 @@
     "regularUsd": 516.99
    },
    "url": "https://buceplant.com/products/chihiros-rgb-vivid2-led-light-black-10th-anniversary-edition?variant=42997256716488",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
-   "id": "buceplant-twinstar-led-ea-iv-series-aquarium-light-fixture-42820377641160",
-   "store": "Buce Plant",
+   "id": "aquaforestaquarium-ada-cube-garden-60p-layout-renewal-campaign-set-ada-aquasky-rgb-ii-60-garden-mat-metal-cabinet-600-mi",
+   "store": "Aqua Forest Aquarium",
    "slot": "light",
    "salt": false,
-   "title": "Twinstar LED - EA Series Vr. IV Aquarium Light Fixture (200EA IV)",
-   "fitMm": [
-    190,
-    240
-   ],
+   "title": "ADA Cube Garden 60P Layout Renewal Campaign set + NA LIGHT PRO 600 + Light Screen 600 + Garden Mat + Metal Cabinet 600 Mineral Gray + Super Jet Filter ES-300",
    "price": {
-    "usd": 59.19,
-    "regularUsd": 73.99
+    "usd": 2215.0,
+    "regularUsd": 2460.0
    },
-   "url": "https://buceplant.com/products/twinstar-led-ea-iv-series-aquarium-light-fixture?variant=42820377641160",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "buceplant-onf-flat-one-led-light-blue-white-pendant-32476493414481",
-   "store": "Buce Plant",
-   "slot": "light",
-   "salt": false,
-   "title": "ONF Flat ONE+ LED Light (Blue/White) - Pendant (24\" Pendant)",
-   "fitMm": [
-    581,
-    871
-   ],
-   "price": {
-    "usd": 335.99,
-    "regularUsd": 419.99
-   },
-   "url": "https://buceplant.com/products/onf-flat-one-led-light-blue-white-pendant?variant=32476493414481",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "buceplant-onf-flat-one-led-light-blue-white-pendant-32476493447249",
-   "store": "Buce Plant",
-   "slot": "light",
-   "salt": false,
-   "title": "ONF Flat ONE+ LED Light (Blue/White) - Pendant (36\" Pendant)",
-   "fitMm": [
-    871,
-    1306
-   ],
-   "price": {
-    "usd": 419.99,
-    "regularUsd": 524.99
-   },
-   "url": "https://buceplant.com/products/onf-flat-one-led-light-blue-white-pendant?variant=32476493447249",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "buceplant-onf-flat-one-led-light-blue-white-32476486926417",
-   "store": "Buce Plant",
-   "slot": "light",
-   "salt": false,
-   "title": "ONF Flat ONE+ LED Light (Blue/White) - With Legs (24\" With Legs)",
-   "fitMm": [
-    581,
-    871
-   ],
-   "price": {
-    "usd": 327.99,
-    "regularUsd": 409.99
-   },
-   "url": "https://buceplant.com/products/onf-flat-one-led-light-blue-white?variant=32476486926417",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "buceplant-onf-flat-one-led-light-blue-white-32476486959185",
-   "store": "Buce Plant",
-   "slot": "light",
-   "salt": false,
-   "title": "ONF Flat ONE+ LED Light (Blue/White) - With Legs (36\" With Legs)",
-   "fitMm": [
-    871,
-    1306
-   ],
-   "price": {
-    "usd": 331.99,
-    "regularUsd": 414.99
-   },
-   "url": "https://buceplant.com/products/onf-flat-one-led-light-blue-white?variant=32476486959185",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "buceplant-twinstar-led-s-model-40925921805",
-   "store": "Buce Plant",
-   "slot": "light",
-   "salt": false,
-   "title": "Twinstar LED - S Series Aquarium Light Fixture (900S - 36 Inch)",
-   "fitMm": [
-    855,
-    1080
-   ],
-   "price": {
-    "usd": 255.99,
-    "regularUsd": 319.99
-   },
-   "url": "https://buceplant.com/products/twinstar-led-s-model?variant=40925921805",
-   "asOf": "2026-11-18"
+   "url": "https://aquaforestaquarium.com/products/ada-cube-garden-60p-layout-renewal-campaign-set-ada-aquasky-rgb-ii-60-garden-mat-metal-cabinet-600-mineral-gray-metal-pipe-flow-p-1-outflow-and-v-1-inflow?variant=44940518588525",
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-led-light-s-line-ver-iv-sa-design-with-adjustable-leg-pendant-option-copy-43284517290093",
@@ -132,7 +43,7 @@
     "regularUsd": 144.99
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-led-light-s-line-ver-iv-sa-design-with-adjustable-leg-pendant-option-copy?variant=43284517290093",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-led-light-s-line-ver-iv-sa-design-with-adjustable-leg-pendant-option-copy-43284517322861",
@@ -149,7 +60,7 @@
     "regularUsd": 174.99
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-led-light-s-line-ver-iv-sa-design-with-adjustable-leg-pendant-option-copy?variant=43284517322861",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-led-light-s-line-ver-iv-sa-design-with-adjustable-leg-pendant-option-copy-43284517355629",
@@ -166,7 +77,7 @@
     "regularUsd": 229.99
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-led-light-s-line-ver-iv-sa-design-with-adjustable-leg-pendant-option-copy?variant=43284517355629",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-led-light-s-line-ver-iv-sa-design-with-adjustable-leg-pendant-option-copy-43284702658669",
@@ -183,7 +94,7 @@
     "regularUsd": 309.99
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-led-light-s-line-ver-iv-sa-design-with-adjustable-leg-pendant-option-copy?variant=43284702658669",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-led-light-s-line-vr-iv-with-fixed-leg-design-33198086520941",
@@ -200,7 +111,7 @@
     "regularUsd": 149.99
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-led-light-s-line-vr-iv-with-fixed-leg-design?variant=33198086520941",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-led-light-s-line-vr-iv-with-fixed-leg-design-33198017577069",
@@ -217,7 +128,7 @@
     "regularUsd": 169.99
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-led-light-s-line-vr-iv-with-fixed-leg-design?variant=33198017577069",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-led-light-s-line-vr-iv-with-fixed-leg-design-33198017609837",
@@ -234,24 +145,7 @@
     "regularUsd": 259.99
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-led-light-s-line-vr-iv-with-fixed-leg-design?variant=33198017609837",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "aquaforestaquarium-twinstar-light-ver-iii-sa-series-led-adjustable-type-40946620399725",
-   "store": "Aqua Forest Aquarium",
-   "slot": "light",
-   "salt": false,
-   "title": "Twinstar LED Light (S-LINE Ver. IV) SA design with adjustable leg/pendant option (450SA (for 45cm to 55cm tank) *With Manual Controller)",
-   "fitMm": [
-    428,
-    540
-   ],
-   "price": {
-    "usd": 114.99,
-    "regularUsd": 128.99
-   },
-   "url": "https://aquaforestaquarium.com/products/twinstar-light-ver-iii-sa-series-led-adjustable-type?variant=40946620399725",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-light-ver-iii-sa-series-led-adjustable-type-45701913018477",
@@ -268,7 +162,7 @@
     "regularUsd": 139.99
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-light-ver-iii-sa-series-led-adjustable-type?variant=45701913018477",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-light-b-line-ver-ii-led-adjustable-type-43823458353261",
@@ -285,7 +179,7 @@
     "regularUsd": 119.0
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-light-b-line-ver-ii-led-adjustable-type?variant=43823458353261",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-twinstar-light-ver-iii-c-series-led-adjustable-leg-w-built-in-dimmer-39999274647661",
@@ -302,7 +196,7 @@
     "regularUsd": 79.99
    },
    "url": "https://aquaforestaquarium.com/products/twinstar-light-ver-iii-c-series-led-adjustable-leg-w-built-in-dimmer?variant=39999274647661",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-copy-of-5-lb-aluminum-co2-cyliner-brand-new-unfilled-empty-32496077144173",
@@ -315,7 +209,7 @@
     "regularUsd": 268.94
    },
    "url": "https://aquaforestaquarium.com/products/copy-of-5-lb-aluminum-co2-cyliner-brand-new-unfilled-empty?variant=32496077144173",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-archaea-co2-regulator-pro-single-gauge-fits-cga-320-7828526337",
@@ -328,7 +222,7 @@
     "regularUsd": 99.99
    },
    "url": "https://aquaforestaquarium.com/products/archaea-co2-regulator-pro-single-gauge-fits-cga-320?variant=7828526337",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "aquaforestaquarium-archaea-co2-regulator-pro-single-gauge-fits-paintball-tank-7822489345",
@@ -341,20 +235,7 @@
     "regularUsd": 99.99
    },
    "url": "https://aquaforestaquarium.com/products/archaea-co2-regulator-pro-single-gauge-fits-paintball-tank?variant=7822489345",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "brs-kessil-a160we-tuna-blue-led-light",
-   "store": "Bulk Reef Supply",
-   "slot": "light",
-   "salt": true,
-   "title": "A160WE Tuna Blue LED Light",
-   "price": {
-    "usd": 245.65,
-    "regularUsd": 289.0
-   },
-   "url": "https://www.bulkreefsupply.com/kessil-a160we-tuna-blue-led-light.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-kessil-a160we-tuna-sun-led-light",
@@ -367,7 +248,7 @@
     "regularUsd": 289.0
    },
    "url": "https://www.bulkreefsupply.com/kessil-a160we-tuna-sun-led-light.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-a80-tuna-blue-nano-led-light-kessil",
@@ -380,7 +261,7 @@
     "regularUsd": 149.0
    },
    "url": "https://www.bulkreefsupply.com/a80-tuna-blue-nano-led-light-kessil.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-a80-tuna-sun-nano-led-light-kessil",
@@ -393,112 +274,126 @@
     "regularUsd": 149.0
    },
    "url": "https://www.bulkreefsupply.com/a80-tuna-sun-nano-led-light-kessil.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-h80-tuna-sun-flora-refugium-led-light-kessil",
+   "id": "brs-waterproof-10000k-led-fixture-8821-00-tunze",
    "store": "Bulk Reef Supply",
    "slot": "light",
    "salt": true,
-   "title": "H80 Tuna Flora Refugium LED Light",
+   "title": "Waterproof 10000K LED Fixture 8821.00",
    "price": {
-    "usd": 126.65,
-    "regularUsd": 149.0
+    "usd": 84.99,
+    "regularUsd": 99.99
    },
-   "url": "https://www.bulkreefsupply.com/h80-tuna-sun-flora-refugium-led-light-kessil.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/waterproof-10000k-led-fixture-8821-00-tunze.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-hydra-64-hd-led-reef-light-black-aqua-illumination",
+   "id": "brs-co2-regulator-7077-3-tunze",
+   "store": "Bulk Reef Supply",
+   "slot": "co2",
+   "salt": true,
+   "title": "CO2 Regulator 7077.3",
+   "price": {
+    "usd": 127.49,
+    "regularUsd": 149.99
+   },
+   "url": "https://www.bulkreefsupply.com/co2-regulator-7077-3-tunze.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-ecochic-waterproof-refugium-led-light-8831-00-tunze",
    "store": "Bulk Reef Supply",
    "slot": "light",
    "salt": true,
-   "title": "Hydra 64 HD LED Reef Light - Black Body",
+   "title": "Eco Chic Waterproof Refugium LED Light 8831.00",
    "price": {
-    "usd": 678.0,
-    "regularUsd": 799.88
+    "usd": 84.99,
+    "regularUsd": 99.99
    },
-   "url": "https://www.bulkreefsupply.com/hydra-64-hd-led-reef-light-black-aqua-illumination.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/ecochic-waterproof-refugium-led-light-8831-00-tunze.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-hydra-64-hd-led-reef-light-white-aqua-illumination",
+   "id": "brs-curve-5-protein-skimmer-bubble-magus",
    "store": "Bulk Reef Supply",
-   "slot": "light",
+   "slot": "skimmer",
    "salt": true,
-   "title": "Hydra 64 HD LED Reef Light - White Body",
+   "title": "Curve 5 Protein Skimmer",
    "price": {
-    "usd": 678.0,
-    "regularUsd": 799.88
+    "usd": 151.99,
+    "regularUsd": 189.99
    },
-   "url": "https://www.bulkreefsupply.com/hydra-64-hd-led-reef-light-white-aqua-illumination.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/curve-5-protein-skimmer-bubble-magus.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-hydra-32-hd-led-reef-light-black-aqua-illumination",
+   "id": "brs-curve-7-protein-skimmer-bubble-magus",
    "store": "Bulk Reef Supply",
-   "slot": "light",
+   "slot": "skimmer",
    "salt": true,
-   "title": "Hydra 32 HD LED Reef Light - Black Body",
+   "title": "Curve 7 Protein Skimmer",
+   "galMax": 180,
    "price": {
-    "usd": 403.0,
-    "regularUsd": 479.88
+    "usd": 207.99,
+    "regularUsd": 259.99
    },
-   "url": "https://www.bulkreefsupply.com/hydra-32-hd-led-reef-light-black-aqua-illumination.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/curve-7-protein-skimmer-bubble-magus.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-hydra-32-hd-led-reef-light-white-aqua-illumination",
+   "id": "brs-curve-9-protein-skimmer-bubble-magus",
    "store": "Bulk Reef Supply",
-   "slot": "light",
+   "slot": "skimmer",
    "salt": true,
-   "title": "Hydra 32 HD LED Reef Light - White Body",
+   "title": "Curve 9+ Protein Skimmer",
+   "galMax": 240,
    "price": {
-    "usd": 403.0,
-    "regularUsd": 479.88
+    "usd": 327.99,
+    "regularUsd": 409.99
    },
-   "url": "https://www.bulkreefsupply.com/hydra-32-hd-led-reef-light-white-aqua-illumination.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/curve-9-protein-skimmer-bubble-magus.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-prime-16-hd-led-reef-light-black-body-aqua-illumination",
+   "id": "brs-curve-5-elite-protein-skimmer-bubble-magus",
    "store": "Bulk Reef Supply",
-   "slot": "light",
+   "slot": "skimmer",
    "salt": true,
-   "title": "Prime 16 HD LED Reef Light - Black Body",
+   "title": "Curve 5 Elite Protein Skimmer",
    "price": {
-    "usd": 233.0,
-    "regularUsd": 279.88
+    "usd": 199.99,
+    "regularUsd": 249.99
    },
-   "url": "https://www.bulkreefsupply.com/prime-16-hd-led-reef-light-black-body-aqua-illumination.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/curve-5-elite-protein-skimmer-bubble-magus.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-prime-16-hd-led-reef-light-white-body-aqua-illumination",
+   "id": "brs-curve-7-elite-protein-skimmer-bubble-magus",
    "store": "Bulk Reef Supply",
-   "slot": "light",
+   "slot": "skimmer",
    "salt": true,
-   "title": "Prime 16 HD LED Reef Light - White Body",
+   "title": "Curve 7 Elite Protein Skimmer",
    "price": {
-    "usd": 233.0,
-    "regularUsd": 279.88
+    "usd": 303.99,
+    "regularUsd": 379.99
    },
-   "url": "https://www.bulkreefsupply.com/prime-16-hd-led-reef-light-white-body-aqua-illumination.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/curve-7-elite-protein-skimmer-bubble-magus.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-100w-titanium-heater-element-bulk-reef-supply-1",
+   "id": "brs-curve-9-elite-protein-skimmer-bubble-magus",
    "store": "Bulk Reef Supply",
-   "slot": "heater",
+   "slot": "skimmer",
    "salt": true,
-   "title": "100W Titanium Heater Element (OPEN BOX)",
-   "watts": 100,
+   "title": "Curve 9 Elite Protein Skimmer",
    "price": {
-    "usd": 51.99,
-    "regularUsd": 64.99
+    "usd": 359.99,
+    "regularUsd": 449.99
    },
-   "url": "https://www.bulkreefsupply.com/100w-titanium-heater-element-bulk-reef-supply-1.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/curve-9-elite-protein-skimmer-bubble-magus.html",
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-a500x-controllable-led-aquarium-light-tuna-blue-kessil",
@@ -511,85 +406,59 @@
     "regularUsd": 849.0
    },
    "url": "https://www.bulkreefsupply.com/a500x-controllable-led-aquarium-light-tuna-blue-kessil.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-radion-xr30-g5-freshwater-led-light-fixture-ecotech-marine",
+   "id": "brs-curve-7-elite-protein-skimmer-bubble-magus-ob-a",
    "store": "Bulk Reef Supply",
-   "slot": "light",
-   "salt": false,
-   "title": "Radion XR30 G5 Freshwater LED Light Fixture",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Curve 7 Elite Protein Skimmer (OPEN BOX)",
    "price": {
-    "usd": 799.9,
-    "regularUsd": 999.88
+    "usd": 295.99,
+    "regularUsd": 369.99
    },
-   "url": "https://www.bulkreefsupply.com/radion-xr30-g5-freshwater-led-light-fixture-ecotech-marine.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/curve-7-elite-protein-skimmer-bubble-magus-ob-a.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-radion-xr15-g5-freshwater-led-light-fixture-ecotech-marine",
+   "id": "brs-curve-5-elite-protein-skimmer-bubble-magus-ob-a",
    "store": "Bulk Reef Supply",
-   "slot": "light",
-   "salt": false,
-   "title": "Radion XR15 G5 Freshwater LED Light Fixture",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Curve 5 Elite Protein Skimmer (OPEN BOX)",
    "price": {
-    "usd": 439.9,
-    "regularUsd": 549.88
+    "usd": 199.99,
+    "regularUsd": 249.99
    },
-   "url": "https://www.bulkreefsupply.com/radion-xr15-g5-freshwater-led-light-fixture-ecotech-marine.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/curve-5-elite-protein-skimmer-bubble-magus-ob-a.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-radion-xr30-g6-blue-led-light-fixture-ecotech-marine",
+   "id": "brs-radion-xr30-g6-blue-led-light-fixture-ecotech-marine-ob-a",
    "store": "Bulk Reef Supply",
    "slot": "light",
    "salt": true,
-   "title": "Radion XR30 G6 Blue LED Light Fixture",
+   "title": "Radion XR30 G6 Blue LED Light Fixture (OPEN BOX)",
    "price": {
-    "usd": 875.0,
-    "regularUsd": 999.0
+    "usd": 849.99,
+    "regularUsd": 999.99
    },
-   "url": "https://www.bulkreefsupply.com/radion-xr30-g6-blue-led-light-fixture-ecotech-marine.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/radion-xr30-g6-blue-led-light-fixture-ecotech-marine-ob-a.html",
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-radion-xr30-g6-pro-led-light-fixture-ecotech-marine",
+   "id": "brs-deskmate-3-8-gallon-aio-aquarium-w-led-light-eshopps-ob-a",
    "store": "Bulk Reef Supply",
    "slot": "light",
    "salt": true,
-   "title": "Radion XR30 G6 Pro LED Light Fixture",
+   "title": "DeskMate 3.8 Gallon AIO Aquarium w/ LED Light (OPEN BOX)",
    "price": {
-    "usd": 875.0,
-    "regularUsd": 999.0
+    "usd": 127.98,
+    "regularUsd": 159.98
    },
-   "url": "https://www.bulkreefsupply.com/radion-xr30-g6-pro-led-light-fixture-ecotech-marine.html",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "brs-radion-xr15-g6-pro-led-light-fixture-ecotech-marine",
-   "store": "Bulk Reef Supply",
-   "slot": "light",
-   "salt": true,
-   "title": "Radion XR15 G6 Pro LED Light Fixture",
-   "price": {
-    "usd": 479.0,
-    "regularUsd": 549.88
-   },
-   "url": "https://www.bulkreefsupply.com/radion-xr15-g6-pro-led-light-fixture-ecotech-marine.html",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "brs-radion-xr15-g6-blue-led-light-fixture-ecotech-marine",
-   "store": "Bulk Reef Supply",
-   "slot": "light",
-   "salt": true,
-   "title": "Radion XR15 G6 Blue LED Light Fixture",
-   "price": {
-    "usd": 479.0,
-    "regularUsd": 549.88
-   },
-   "url": "https://www.bulkreefsupply.com/radion-xr15-g6-blue-led-light-fixture-ecotech-marine.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/deskmate-3-8-gallon-aio-aquarium-w-led-light-eshopps-ob-a.html",
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-jump-sk400-protein-skimmer-maxspect",
@@ -599,25 +468,11 @@
    "title": "Jump SK400 Protein Skimmer",
    "galMax": 265,
    "price": {
-    "usd": 333.74,
+    "usd": 222.5,
     "regularUsd": 444.99
    },
    "url": "https://www.bulkreefsupply.com/jump-sk400-protein-skimmer-maxspect.html",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "brs-miniq-nano-internal-protein-skimmer-bubble-magus-ob-a",
-   "store": "Bulk Reef Supply",
-   "slot": "skimmer",
-   "salt": true,
-   "title": "MiniQ Nano Internal Protein Skimmer (OPEN BOX)",
-   "galMax": 20,
-   "price": {
-    "usd": 58.49,
-    "regularUsd": 64.99
-   },
-   "url": "https://www.bulkreefsupply.com/miniq-nano-internal-protein-skimmer-bubble-magus-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-jump-sk800-protein-skimmer-maxspect",
@@ -627,11 +482,89 @@
    "title": "Jump SK800 Protein Skimmer",
    "galMax": 713,
    "price": {
-    "usd": 524.99,
+    "usd": 350.0,
     "regularUsd": 699.99
    },
    "url": "https://www.bulkreefsupply.com/jump-sk800-protein-skimmer-maxspect.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-pico-led-v2-light-fixture-saltwater-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": true,
+   "title": "Pico LED V2 Light Fixture - Reef",
+   "price": {
+    "usd": 91.99,
+    "regularUsd": 114.99
+   },
+   "url": "https://www.bulkreefsupply.com/pico-led-v2-light-fixture-saltwater-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-pico-led-v2-light-fixture-refugium-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": true,
+   "title": "Pico LED V2 Light Fixture - Refugium",
+   "price": {
+    "usd": 91.99,
+    "regularUsd": 114.99
+   },
+   "url": "https://www.bulkreefsupply.com/pico-led-v2-light-fixture-refugium-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-pico-led-v2-light-fixture-freshwater-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": false,
+   "title": "Pico LED V2 Light Fixture - Freshwater",
+   "price": {
+    "usd": 91.99,
+    "regularUsd": 114.99
+   },
+   "url": "https://www.bulkreefsupply.com/pico-led-v2-light-fixture-freshwater-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-pico-led-light-fixture-2023-model-reef-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": true,
+   "title": "Pico LED Light Fixture 2023 Model - Reef",
+   "price": {
+    "usd": 55.99,
+    "regularUsd": 69.99
+   },
+   "url": "https://www.bulkreefsupply.com/pico-led-light-fixture-2023-model-reef-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-pico-led-light-fixture-2023-model-refugium-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": true,
+   "title": "Pico LED Light Fixture 2023 Model - Refugium",
+   "price": {
+    "usd": 55.99,
+    "regularUsd": 69.99
+   },
+   "url": "https://www.bulkreefsupply.com/pico-led-light-fixture-2023-model-refugium-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-pico-led-light-fixture-2023-model-freshwater-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": false,
+   "title": "Pico LED Light Fixture 2023 Model - Freshwater",
+   "price": {
+    "usd": 55.99,
+    "regularUsd": 69.99
+   },
+   "url": "https://www.bulkreefsupply.com/pico-led-light-fixture-2023-model-freshwater-reefbreeders.html",
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-25-watt-pre-set-quartz-glass-heater-lifegard-aquatics",
@@ -645,7 +578,62 @@
     "regularUsd": 19.99
    },
    "url": "https://www.bulkreefsupply.com/25-watt-pre-set-quartz-glass-heater-lifegard-aquatics.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-reefer-dc-600-protein-skimmer-red-sea-ob-a",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Reefer DC 600 Protein Skimmer (OPEN BOX)",
+   "galMax": 740,
+   "price": {
+    "usd": 449.65,
+    "regularUsd": 529.0
+   },
+   "url": "https://www.bulkreefsupply.com/reefer-dc-600-protein-skimmer-red-sea-ob-a.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-150w-scuba-preset-heater-sicce-ob-a",
+   "store": "Bulk Reef Supply",
+   "slot": "heater",
+   "salt": true,
+   "title": "150W Scuba Preset Heater (OPEN BOX)",
+   "watts": 150,
+   "price": {
+    "usd": 29.74,
+    "regularUsd": 34.99
+   },
+   "url": "https://www.bulkreefsupply.com/150w-scuba-preset-heater-sicce-ob-a.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-nsk-50-dc-pro-nano-protein-skimmer-fiji-cube",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "NSK-50 DC Pro Nano Protein Skimmer",
+   "price": {
+    "usd": 135.99,
+    "regularUsd": 159.99
+   },
+   "url": "https://www.bulkreefsupply.com/nsk-50-dc-pro-nano-protein-skimmer-fiji-cube.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-nsk-70-dc-pro-nano-protein-skimmer-fiji-cube",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "NSK-70 DC Pro Nano Protein Skimmer",
+   "galMax": 50,
+   "price": {
+    "usd": 148.74,
+    "regularUsd": 174.99
+   },
+   "url": "https://www.bulkreefsupply.com/nsk-70-dc-pro-nano-protein-skimmer-fiji-cube.html",
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-jump-sk200-protein-skimmer-maxspect",
@@ -654,11 +642,11 @@
    "salt": true,
    "title": "Jump SK200 Protein Skimmer",
    "price": {
-    "usd": 209.99,
+    "usd": 140.0,
     "regularUsd": 279.99
    },
    "url": "https://www.bulkreefsupply.com/jump-sk200-protein-skimmer-maxspect.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-hob-1-5-hang-on-back-protein-skimmer-aquaready",
@@ -667,11 +655,11 @@
    "salt": true,
    "title": "HOB-1.5 Hang-on-Back Protein Skimmer",
    "price": {
-    "usd": 217.41,
+    "usd": 231.9,
     "regularUsd": 289.88
    },
    "url": "https://www.bulkreefsupply.com/hob-1-5-hang-on-back-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-ws-1-in-sump-protein-skimmer-aquaready",
@@ -680,11 +668,11 @@
    "salt": true,
    "title": "WS-1 In-Sump Protein Skimmer",
    "price": {
-    "usd": 119.91,
+    "usd": 127.9,
     "regularUsd": 159.88
    },
    "url": "https://www.bulkreefsupply.com/ws-1-in-sump-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-nf-1-internal-nano-protein-skimmer-aquaready",
@@ -693,11 +681,11 @@
    "salt": true,
    "title": "NF-1 Internal Nano Protein Skimmer",
    "price": {
-    "usd": 78.66,
+    "usd": 83.9,
     "regularUsd": 104.88
    },
    "url": "https://www.bulkreefsupply.com/nf-1-internal-nano-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-ws-1-in-sump-protein-skimmer-aquaready-ob-a",
@@ -711,7 +699,7 @@
     "regularUsd": 189.99
    },
    "url": "https://www.bulkreefsupply.com/ws-1-in-sump-protein-skimmer-aquaready-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-a360xe-led-light-tuna-blue-kessil",
@@ -724,7 +712,7 @@
     "regularUsd": 499.0
    },
    "url": "https://www.bulkreefsupply.com/a360xe-led-light-tuna-blue-kessil.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-a360xe-led-light-tuna-sun-kessil",
@@ -737,7 +725,7 @@
     "regularUsd": 499.0
    },
    "url": "https://www.bulkreefsupply.com/a360xe-led-light-tuna-sun-kessil.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-bullet-1-hang-on-back-protein-skimmer-aquaready",
@@ -747,11 +735,11 @@
    "title": "Bullet-1 Hang-On-Back Protein Skimmer",
    "galMax": 30,
    "price": {
-    "usd": 89.91,
+    "usd": 95.9,
     "regularUsd": 119.88
    },
    "url": "https://www.bulkreefsupply.com/bullet-1-hang-on-back-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-bullet-2-hang-on-back-protein-skimmer-aquaready",
@@ -761,11 +749,11 @@
    "title": "Bullet-2 Hang-On-Back Protein Skimmer",
    "galMax": 50,
    "price": {
-    "usd": 134.91,
+    "usd": 143.9,
     "regularUsd": 179.88
    },
    "url": "https://www.bulkreefsupply.com/bullet-2-hang-on-back-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-bullet-3-hang-on-back-protein-skimmer-aquaready",
@@ -775,11 +763,11 @@
    "title": "Bullet-3 Hang-On-Back Protein Skimmer",
    "galMax": 80,
    "price": {
-    "usd": 153.66,
+    "usd": 163.9,
     "regularUsd": 204.88
    },
    "url": "https://www.bulkreefsupply.com/bullet-3-hang-on-back-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-bullet-2-hang-on-back-protein-skimmer-aquaready-ob-a",
@@ -793,7 +781,7 @@
     "regularUsd": 179.99
    },
    "url": "https://www.bulkreefsupply.com/bullet-2-hang-on-back-protein-skimmer-aquaready-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-bullet-1-hang-on-back-protein-skimmer-aquaready-ob-a",
@@ -807,7 +795,35 @@
     "regularUsd": 114.99
    },
    "url": "https://www.bulkreefsupply.com/bullet-1-hang-on-back-protein-skimmer-aquaready-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-shark-150-internal-protein-skimmer-sicce",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Shark 150 Internal Protein Skimmer",
+   "galMax": 40,
+   "price": {
+    "usd": 119.99,
+    "regularUsd": 149.99
+   },
+   "url": "https://www.bulkreefsupply.com/shark-150-internal-protein-skimmer-sicce.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-shark-300-internal-protein-skimmer-sicce",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Shark 300 Internal Protein Skimmer",
+   "galMax": 80,
+   "price": {
+    "usd": 135.99,
+    "regularUsd": 169.99
+   },
+   "url": "https://www.bulkreefsupply.com/shark-300-internal-protein-skimmer-sicce.html",
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-cones-hob-hang-on-back-protein-skimmer-aquaready",
@@ -816,11 +832,11 @@
    "salt": true,
    "title": "ConeS HOB Hang-On-Back Protein Skimmer",
    "price": {
-    "usd": 262.41,
+    "usd": 279.9,
     "regularUsd": 349.88
    },
    "url": "https://www.bulkreefsupply.com/cones-hob-hang-on-back-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-cones-q-2-in-sump-protein-skimmer-aquaready",
@@ -830,11 +846,11 @@
    "title": "ConeS Q-2 In-Sump Protein Skimmer",
    "galMax": 250,
    "price": {
-    "usd": 264.66,
+    "usd": 282.3,
     "regularUsd": 352.88
    },
    "url": "https://www.bulkreefsupply.com/cones-q-2-in-sump-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-cones-q-3-in-sump-protein-skimmer-aquaready",
@@ -844,11 +860,11 @@
    "title": "ConeS Q-3 In-Sump Protein Skimmer",
    "galMax": 420,
    "price": {
-    "usd": 337.41,
+    "usd": 359.9,
     "regularUsd": 449.88
    },
    "url": "https://www.bulkreefsupply.com/cones-q-3-in-sump-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-cones-q-1-in-sump-protein-skimmer-aquaready",
@@ -858,11 +874,11 @@
    "title": "ConeS Q-1 In-Sump Protein Skimmer",
    "galMax": 140,
    "price": {
-    "usd": 200.91,
+    "usd": 214.3,
     "regularUsd": 267.88
    },
    "url": "https://www.bulkreefsupply.com/cones-q-1-in-sump-protein-skimmer-aquaready.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-minox-tropic-led-aquarium-light-fixture-black-giesemann-aquaristic",
@@ -875,7 +891,21 @@
     "regularUsd": 199.0
    },
    "url": "https://www.bulkreefsupply.com/minox-tropic-led-aquarium-light-fixture-black-giesemann-aquaristic.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-cones-q-3-in-sump-protein-skimmer-aquaready-ob-a",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "ConeS Q-3 In-Sump Protein Skimmer (OPEN BOX)",
+   "galMax": 420,
+   "price": {
+    "usd": 356.99,
+    "regularUsd": 419.99
+   },
+   "url": "https://www.bulkreefsupply.com/cones-q-3-in-sump-protein-skimmer-aquaready-ob-a.html",
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-jump-sk200-protein-skimmer-maxspect-ob-a",
@@ -889,46 +919,7 @@
     "regularUsd": 279.99
    },
    "url": "https://www.bulkreefsupply.com/jump-sk200-protein-skimmer-maxspect-ob-a.html",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "brs-hydra-edge-44hd-led-reef-light-fixture-aquaillumination",
-   "store": "Bulk Reef Supply",
-   "slot": "light",
-   "salt": true,
-   "title": "Hydra Edge 44HD LED Reef Light Fixture",
-   "price": {
-    "usd": 335.0,
-    "regularUsd": 399.99
-   },
-   "url": "https://www.bulkreefsupply.com/hydra-edge-44hd-led-reef-light-fixture-aquaillumination.html",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "brs-hydra-edge-44hd-led-freshwater-light-fixture-aquaillumination",
-   "store": "Bulk Reef Supply",
-   "slot": "light",
-   "salt": false,
-   "title": "Hydra Edge 44HD LED Freshwater Light Fixture",
-   "price": {
-    "usd": 187.9,
-    "regularUsd": 234.88
-   },
-   "url": "https://www.bulkreefsupply.com/hydra-edge-44hd-led-freshwater-light-fixture-aquaillumination.html",
-   "asOf": "2026-11-18"
-  },
-  {
-   "id": "brs-hydra-edge-68hd-led-reef-light-fixture-aquaillumination",
-   "store": "Bulk Reef Supply",
-   "slot": "light",
-   "salt": true,
-   "title": "Hydra Edge 68HD LED Reef Light Fixture",
-   "price": {
-    "usd": 590.0,
-    "regularUsd": 699.88
-   },
-   "url": "https://www.bulkreefsupply.com/hydra-edge-68hd-led-reef-light-fixture-aquaillumination.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-30w-aquaready-preset-aquarium-heater-aquaready-ob-a",
@@ -942,7 +933,7 @@
     "regularUsd": 32.99
    },
    "url": "https://www.bulkreefsupply.com/30w-aquaready-preset-aquarium-heater-aquaready-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-50w-aquaready-preset-aquarium-heater-aquaready-ob-a",
@@ -956,7 +947,7 @@
     "regularUsd": 34.99
    },
    "url": "https://www.bulkreefsupply.com/50w-aquaready-preset-aquarium-heater-aquaready-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-150w-aquaready-preset-aquarium-heater-aquaready-ob-a",
@@ -970,7 +961,7 @@
     "regularUsd": 37.99
    },
    "url": "https://www.bulkreefsupply.com/150w-aquaready-preset-aquarium-heater-aquaready-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-200w-aquaready-preset-aquarium-heater-aquaready-ob-a",
@@ -984,7 +975,7 @@
     "regularUsd": 38.99
    },
    "url": "https://www.bulkreefsupply.com/200w-aquaready-preset-aquarium-heater-aquaready-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-250w-aquaready-preset-aquarium-heater-aquaready-ob-a",
@@ -998,20 +989,183 @@
     "regularUsd": 39.99
    },
    "url": "https://www.bulkreefsupply.com/250w-aquaready-preset-aquarium-heater-aquaready-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
-   "id": "brs-hydra-edge-44hd-led-reef-light-fixture-aquaillumination-ob-a",
+   "id": "brs-300w-aquaready-preset-aquarium-heater-aquaready-ob-a",
+   "store": "Bulk Reef Supply",
+   "slot": "heater",
+   "salt": true,
+   "title": "300W AquaReady Preset Aquarium Heater (OPEN BOX)",
+   "watts": 300,
+   "price": {
+    "usd": 17.59,
+    "regularUsd": 40.99
+   },
+   "url": "https://www.bulkreefsupply.com/300w-aquaready-preset-aquarium-heater-aquaready-ob-a.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-meridian-11-led-light-fixture-reefbreeders",
    "store": "Bulk Reef Supply",
    "slot": "light",
    "salt": true,
-   "title": "Hydra Edge 44HD LED Reef Light Fixture (OPEN BOX)",
+   "title": "Meridian 11 LED Light Fixture",
    "price": {
-    "usd": 339.99,
-    "regularUsd": 399.99
+    "usd": 367.99,
+    "regularUsd": 459.99
    },
-   "url": "https://www.bulkreefsupply.com/hydra-edge-44hd-led-reef-light-fixture-aquaillumination-ob-a.html",
-   "asOf": "2026-11-18"
+   "url": "https://www.bulkreefsupply.com/meridian-11-led-light-fixture-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-meridian-24-led-light-fixture-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": true,
+   "title": "Meridian 24 LED Light Fixture",
+   "price": {
+    "usd": 639.99,
+    "regularUsd": 799.99
+   },
+   "url": "https://www.bulkreefsupply.com/meridian-24-led-light-fixture-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-meridian-35-led-light-fixture-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": true,
+   "title": "Meridian 35 LED Light Fixture",
+   "price": {
+    "usd": 919.99,
+    "regularUsd": 1149.99
+   },
+   "url": "https://www.bulkreefsupply.com/meridian-35-led-light-fixture-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-meridian-45-led-light-fixture-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": true,
+   "title": "Meridian 45 LED Light Fixture",
+   "price": {
+    "usd": 1199.99,
+    "regularUsd": 1499.99
+   },
+   "url": "https://www.bulkreefsupply.com/meridian-45-led-light-fixture-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-meridian-63-led-light-fixture-reefbreeders",
+   "store": "Bulk Reef Supply",
+   "slot": "light",
+   "salt": true,
+   "title": "Meridian 63 LED Light Fixture",
+   "price": {
+    "usd": 1559.99,
+    "regularUsd": 1949.99
+   },
+   "url": "https://www.bulkreefsupply.com/meridian-63-led-light-fixture-reefbreeders.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-deltec-400i-protein-skimmer-deltec",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Deltec 400i Protein Skimmer",
+   "price": {
+    "usd": 517.49,
+    "regularUsd": 574.99
+   },
+   "url": "https://www.bulkreefsupply.com/deltec-400i-protein-skimmer-deltec.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-deltec-600i-protein-skimmer-deltec",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Deltec 600i Protein Skimmer",
+   "galMax": 155,
+   "price": {
+    "usd": 629.99,
+    "regularUsd": 699.99
+   },
+   "url": "https://www.bulkreefsupply.com/deltec-600i-protein-skimmer-deltec.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-deltec-1000i-protein-skimmer-deltec",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Deltec 1000i Protein Skimmer",
+   "galMax": 255,
+   "price": {
+    "usd": 688.49,
+    "regularUsd": 764.99
+   },
+   "url": "https://www.bulkreefsupply.com/deltec-1000i-protein-skimmer-deltec.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-deltec-1500i-protein-skimmer-deltec",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Deltec 1500i Protein Skimmer",
+   "galMax": 395,
+   "price": {
+    "usd": 917.99,
+    "regularUsd": 1019.99
+   },
+   "url": "https://www.bulkreefsupply.com/deltec-1500i-protein-skimmer-deltec.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-deltec-2000i-protein-skimmer-deltec",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Deltec 2000i Protein Skimmer",
+   "galMax": 525,
+   "price": {
+    "usd": 1358.99,
+    "regularUsd": 1509.99
+   },
+   "url": "https://www.bulkreefsupply.com/deltec-2000i-protein-skimmer-deltec.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-deltec-3000i-protein-skimmer-deltec",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Deltec 3000i Protein Skimmer",
+   "galMax": 790,
+   "price": {
+    "usd": 1682.99,
+    "regularUsd": 1869.99
+   },
+   "url": "https://www.bulkreefsupply.com/deltec-3000i-protein-skimmer-deltec.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-deltec-6000i-protein-skimmer-deltec",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "Deltec 6000i Protein Skimmer",
+   "galMax": 1580,
+   "price": {
+    "usd": 3163.49,
+    "regularUsd": 3514.99
+   },
+   "url": "https://www.bulkreefsupply.com/deltec-6000i-protein-skimmer-deltec.html",
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-6w-jolly-preset-heater-bundle-sicce",
@@ -1021,11 +1175,11 @@
    "title": "6W Jolly Preset Heater Bundle",
    "watts": 6,
    "price": {
-    "usd": 30.0,
+    "usd": 18.0,
     "regularUsd": 59.99
    },
    "url": "https://www.bulkreefsupply.com/6w-jolly-preset-heater-bundle-sicce.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-22w-aquaready-preset-aquarium-heater-aquaready-ob-a",
@@ -1039,7 +1193,7 @@
     "regularUsd": 29.99
    },
    "url": "https://www.bulkreefsupply.com/22w-aquaready-preset-aquarium-heater-aquaready-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-eheim-classic-1500xl-special-edition-canister-filter-eheim-ob-a",
@@ -1052,7 +1206,46 @@
     "regularUsd": 659.95
    },
    "url": "https://www.bulkreefsupply.com/eheim-classic-1500xl-special-edition-canister-filter-eheim-ob-a.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-nyos-quantum-120-protein-skimmer-fish-food-bundle",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "NYOS Quantum 120 Protein Skimmer & Fish Food Bundle",
+   "price": {
+    "usd": 275.24,
+    "regularUsd": 366.98
+   },
+   "url": "https://www.bulkreefsupply.com/nyos-quantum-120-protein-skimmer-fish-food-bundle.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-nyos-quantum-160-protein-skimmer-fish-food-bundle",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "NYOS Quantum 160 Protein Skimmer & Fish Food Bundle",
+   "price": {
+    "usd": 357.74,
+    "regularUsd": 476.98
+   },
+   "url": "https://www.bulkreefsupply.com/nyos-quantum-160-protein-skimmer-fish-food-bundle.html",
+   "asOf": "2026-12-14"
+  },
+  {
+   "id": "brs-nyos-quantum-220-protein-skimmer-fish-food-bundle",
+   "store": "Bulk Reef Supply",
+   "slot": "skimmer",
+   "salt": true,
+   "title": "NYOS Quantum 220 Protein Skimmer & Fish Food Bundle",
+   "price": {
+    "usd": 500.24,
+    "regularUsd": 666.98
+   },
+   "url": "https://www.bulkreefsupply.com/nyos-quantum-220-protein-skimmer-fish-food-bundle.html",
+   "asOf": "2026-12-14"
   },
   {
    "id": "brs-ap9xe-led-light-fixture-kessil",
@@ -1065,7 +1258,7 @@
     "regularUsd": 959.0
    },
    "url": "https://www.bulkreefsupply.com/ap9xe-led-light-fixture-kessil.html",
-   "asOf": "2026-11-18"
+   "asOf": "2026-12-14"
   }
  ]
 }
