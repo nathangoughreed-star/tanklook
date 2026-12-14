@@ -29,6 +29,8 @@ import { groupSize, moveGroup, settleFish, turnGroup, type Group } from '../scen
 import { gearGrab, gearLean, gearMove, pickGear, pickRow, nudgePlace, drawnPlace, withPlace, cycleSkip, cycleNote, rimFor, type GearDrag } from './gearDrag';
 import { cycle, gearSel, setGearSel } from '../render/gearSel';
 import { clickTarget, type ClickTarget } from './clickMenu';
+import { hitMarker } from './hitMarker';
+import { cbendOn } from '../behavior/params';
 import { viewLocked, isWatching, FISH_TAP, WATCH_EXIT } from './viewLock';
 import { MAX_PATCHES, addArea, placeSingle, erasable, erasePatches, extendPath, newPatch, patchAt } from '../scene/brush';
 import { POUR_COLS, pourGrid, pourStep, pressTool, roundHeights } from '../scene/pour';
@@ -505,6 +507,13 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
     d.moved = true;
   });
 
+  // R380 (flag-gated by ?cbend): in the editing view the orbit path above never runs for a press on open water, so a tap there only selected or deselected things. With ?cbend, a tap (under 4 px of travel) on open water (no animal or piece under it)
+  // startles the fish and draws a hit marker where it landed; a tap on an animal or piece is left alone and selects as before. Capture phase, so it sees the tap whatever the editor does with it; the editor's own handling still runs.
+  {
+    let tap: { x: number; y: number } | null = null;
+    canvas.addEventListener('pointerdown', e => { tap = cbendOn() && e.button === 0 && !viewLocked() ? { x: e.clientX, y: e.clientY } : null; }, true);
+    canvas.addEventListener('pointerup', e => { const t = tap; tap = null; if (t && !viewLocked() && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 4 && viewer.startleAtPoint(e.clientX, e.clientY)) { hitMarker(e.clientX, e.clientY); if (gear && !gear.moved) { gear = null; setGearSel(null); } if (move && !move.moved) move = null; if (drag && !drag.moved) drag = null; canvas.classList.remove('dragging'); } }, true); // the tap was a startle: drop a gear / piece / animal press that never moved, so the editor does not also select it or open its menu
+  }
   const end = (e: PointerEvent) => {
     if (lp) { clearTimeout(lp.timer); lp = null; }
     queueMicrotask(() => { cycle.skip = false; }); // after this handler's click lookup
@@ -526,7 +535,7 @@ export function attachPointer(viewer: Viewer, store: Store, canPick: (what: 'ite
     // a plain click on empty space (no orbit drag) clears the selection, so nothing is highlighted
     // a click on a cabinet stand opens or closes its doors (lane SF, Nathan 2026-10-26: "have the doors open on click to reveal beneath")
     // a click on an animal, piece, gear, the light, stand or lid opens its menu at its options (Nathan 2026-11-11)
-    if (orbit && viewLocked() && !isWatching() && e.type === 'pointerup' && Math.hypot(e.clientX - orbit.x, e.clientY - orbit.y) < 4) viewer.startleAtPoint(e.clientX, e.clientY); // BR: a tap on open water in Tank only / Full screen startles the fish
+    if (orbit && viewLocked() && !isWatching() && e.type === 'pointerup' && Math.hypot(e.clientX - orbit.x, e.clientY - orbit.y) < 4) { if (viewer.startleAtPoint(e.clientX, e.clientY) && cbendOn()) hitMarker(e.clientX, e.clientY); } // BR: a tap on open water in Tank only / Full screen startles the fish
     if (orbit && !viewLocked() && e.type === 'pointerup' && Math.hypot(e.clientX - orbit.x, e.clientY - orbit.y) < 4) {
       const hit = focus ? viewer.hitTest(e.clientX, e.clientY) : null, t = hit && store.isEditing(hit.vp.i) ? clickTarget(viewer, store, hit) : null;
       if (viewer.handleAt(e.clientX, e.clientY) && viewer.standAt(e.clientX, e.clientY) && (!t || t.kind === 'stand')) { tankView.standOpen = !tankView.standOpen; viewer.rebuild(); } // only from the handle box (CB1); the stand's options open on any other click
