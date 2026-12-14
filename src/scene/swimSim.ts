@@ -8,8 +8,8 @@ import { stressNow } from '../behavior/stress';
 import { rng } from '../art/paint';
 import { ACT } from './swimTypes';
 import { shoalShare } from './shoalPatch';
-import { beatRate, BEAT_EXEMPT } from './beatSpeed';
-import { gaitClass, policyAmp, policyBeat, type GaitClass } from './beatPolicy';
+import { beatRate, BEAT_EXEMPT, BEAT_MAX } from './beatSpeed';
+import { gaitClass, policyAmp, policyBeat, toneBeat, TONE_U, type GaitClass } from './beatPolicy';
 import type { MakeSwimSim, SwimField, SwimOpts, SwimPose, SwimSim, SwimmerSpec, V3 } from './swimTypes';
 import { makeIsItem, pickHomes } from './swimHome';
 import { glideOn, glideTune, styleWithGlide } from './glideStyle';
@@ -918,10 +918,10 @@ export const makeSwimSim: MakeSwimSim = (fish: SwimmerSpec[], field: SwimField, 
         if (effS[i] > 0.01) calmT = Math.min(2.2, Math.max(calmT, 0.5) + effS[i]); // working against the current: a wider beat
         calmS[i] += (calmT - calmS[i]) * Math.min(1, dt * (pulsing2 ? 14 : 3));
         { const bT = restS[i] > 0 && isB && mode[i] === REST && dst === 0 && spd[i] < L * 0.05 ? 1 : 0; breathS[i] += (bT - breathS[i]) * Math.min(1, dt * 2); if (restS[i] > 0) P.breath = breathS[i]; }
-        P.fan = fanS[i]; P.calm = calmS[i]; P.dig = sunk; P.beat = (bsOn && mode[i] === MOVE && dst === 0 && !bsNo[i] ? beatRate(spd[i] / L, L) : 1) * (1 + 0.7 * effS[i]);
+        P.fan = fanS[i]; P.calm = calmS[i]; P.dig = sunk; P.beat = (bsOn && mode[i] === MOVE && dst === 0 && !bsNo[i] ? toneBeat(beatRate(spd[i] / L * TONE_U, L), BEAT_MAX, L) : 1) * (1 + 0.7 * effS[i]);
         if (bp !== null && bpC[i] !== 'fin' && !isB && mode[i] === MOVE && dst === 0) { // LO2: a burst keeps the nominal beat (no speed-driven flutter while it decelerates); active cruise follows water-relative speed
           if (pulsing2 || hover2) P.beat = 1 * (1 + 0.7 * effS[i]);
-          else { const uw = rel + 3 * effS[i]; P.beat = policyBeat(bpC[i] as Exclude<GaitClass, 'fin'>, uw, bp.b); P.calm = calmS[i] * policyAmp(bpC[i] as Exclude<GaitClass, 'fin'>, uw, bp.aPP); }
+          else { const uw = rel + 3 * effS[i]; P.beat = toneBeat(policyBeat(bpC[i] as Exclude<GaitClass, 'fin'>, uw * TONE_U, bp.b), policyBeat(bpC[i] as Exclude<GaitClass, 'fin'>, 1e3, bp.b), L); P.calm = calmS[i] * policyAmp(bpC[i] as Exclude<GaitClass, 'fin'>, uw, bp.aPP); }
         } if (sRate[i] > 0) P.sub = mode[i] === MOVE ? subMode[i] : 2; }
       if (pf[i] === 1) pc!.pose(i, P);
       if (fgS[i] && digK[i] <= 0.001) pt = -16 - 12 * Math.sin(T * 9 + ph2[i]) * Math.sin(T * 1.3 + ph1[i]) ** 2; // BR2: snout down, a quick dip every second or so

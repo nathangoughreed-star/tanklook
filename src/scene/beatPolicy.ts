@@ -3,7 +3,7 @@
 // so this replaces it with a power law in the ACTIVE window only: f = f_ref (u / u_ref)^b, u_ref = 1 BL/s, f_ref = the renderer's nominal rate (beatSpeed.nominalHz, an explicit estimate, not biology).
 // Every number below (window edges, b 0.5-1.0, a_pp 0.08-0.25 BL, the per-class windows) is an engineering SENSITIVITY CASE, not measured biology.
 // The renderer's beat clock integrates the multiplier (render/roam.ts beatT += dt * beat), so the wave phase is 2 pi (x/lambda - integral f dt), never absolute time times a changing f: no phase reset on speed changes.
-import { BEAT_EXEMPT } from './beatSpeed';
+import { BEAT_EXEMPT, nominalHz } from './beatSpeed';
 
 /** b = frequency exponent (answer sweep 0.5-1.0); aPP = peak-to-peak tail excursion in body lengths for active cruise (answer sweep 0.08-0.25), or null = keep the rig's own amplitude. */
 export interface BeatPolicyCfg { b: number; aPP: number | null }
@@ -31,3 +31,12 @@ export const activeWeight = (cls: Exclude<GaitClass, 'fin'>, u: number): number 
 export const policyBeat = (cls: Exclude<GaitClass, 'fin'>, u: number, b: number): number => { const w = WINDOW[cls], uc = Math.min(w.hi, Math.max(w.lo, u)); return 1 + activeWeight(cls, u) * Math.max(0, Math.pow(uc / w.uref, b) - 1); };
 /** Multiplier on the pose's `calm` (the wave amplitude) so cruise peak-to-peak becomes cfg.aPP; 1 when aPP is null or outside the active window. */
 export const policyAmp = (cls: Exclude<GaitClass, 'fin'>, u: number, aPP: number | null): number => aPP === null ? 1 : 1 + activeWeight(cls, u) * (aPP / A_PP_RIG - 1);
+
+/** RV3 (R379 ask 2, Nathan: "the 5.6 beats per sec should be reserved for maximal bursts"): re-shapes a beat multiplier m (1 = nominal; mMax = the largest value the rule can give, reached only at its top speed) with a convex curve, so ordinary
+ *  swimming sits well below the top and the top is unchanged, then holds the absolute rate at HZ_TOP (5.6 Hz). Applies only inside the flag-on variants (?beatspeed, ?beatpolicy); the default path never calls it. Estimated parameters, not biology. */
+/** The speed axis is also stretched (the rule sees 0.6 x the real speed), so its top is reached at about 1.7x the old speed: ordinary swimming sits near nominal and 5.6 Hz needs a real burst. */
+export const HZ_TOP = 5.6, TONE_EXP = 2.2, TONE_U = 0.6;
+export const toneBeat = (m: number, mMax: number, lenMm: number): number => {
+  const top = Math.max(1.0001, mMax), t = m <= 1 ? m : 1 + Math.pow(Math.min(m, top) - 1, TONE_EXP) * Math.pow(top - 1, 1 - TONE_EXP);
+  return Math.min(t, HZ_TOP / nominalHz(lenMm));
+};

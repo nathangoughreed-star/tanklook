@@ -1,0 +1,84 @@
+{
+ "lenMm": 45,
+ "nominalHz": 2.88,
+ "rows": [
+  {
+   "mode": "beatspeed",
+   "uBLs": 0.5,
+   "rawHz": 2,
+   "toneHz": 1.73
+  },
+  {
+   "mode": "beatspeed",
+   "uBLs": 1,
+   "rawHz": 2.67,
+   "toneHz": 2.13
+  },
+  {
+   "mode": "beatspeed",
+   "uBLs": 1.5,
+   "rawHz": 3.33,
+   "toneHz": 2.53
+  },
+  {
+   "mode": "beatspeed",
+   "uBLs": 2,
+   "rawHz": 4,
+   "toneHz": 2.88
+  },
+  {
+   "mode": "beatspeed",
+   "uBLs": 3,
+   "rawHz": 5.33,
+   "toneHz": 3.08
+  },
+  {
+   "mode": "beatspeed",
+   "uBLs": 4,
+   "rawHz": 5.75,
+   "toneHz": 3.73
+  },
+  {
+   "mode": "beatspeed",
+   "uBLs": 6,
+   "rawHz": 5.75,
+   "toneHz": 5.6
+  },
+  {
+   "mode": "beatspeed",
+   "uBLs": 10,
+   "rawHz": 5.75,
+   "toneHz": 5.6
+  },
+  {
+   "mode": "beatpolicy",
+   "uBLs": 0.8,
+   "rawHz": 2.88,
+   "toneHz": 2.88
+  },
+  {
+   "mode": "beatpolicy",
+   "uBLs": 1.5,
+   "rawHz": 3.9,
+   "toneHz": 2.88
+  },
+  {
+   "mode": "beatpolicy",
+   "uBLs": 2,
+   "rawHz": 4.84,
+   "toneHz": 2.91
+  },
+  {
+   "mode": "beatpolicy",
+   "uBLs": 3,
+   "rawHz": 6.55,
+   "toneHz": 3.46
+  },
+  {
+   "mode": "beatpolicy",
+   "uBLs": 5,
+   "rawHz": 6.55,
+   "toneHz": 5.6
+  }
+ ]
+}
