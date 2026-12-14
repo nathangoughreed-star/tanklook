@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Live movement review (RV2)</title>
+<style>
+:root{--bg:#fff;--fg:#1b2430;--mut:#5b6775;--line:#d9dee5;--acc:#0b5cad;--ok:#17703a;--no:#9a3412;--mid:#8a6d00;--card:#f4f6f9}
+@media(prefers-color-scheme:dark){:root{--bg:#10161d;--fg:#e6ebf1;--mut:#9aa7b5;--line:#2a3441;--acc:#6db3ff;--ok:#5fd48b;--no:#ff9a6b;--mid:#e5c55a;--card:#18212b}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:10px;max-width:1100px;margin-inline:auto}
+h1{font-size:1.25rem;margin:.2em 0}h2{font-size:1.1rem;margin:0 0 .3em}
+a{color:var(--acc)}code{background:rgba(127,127,127,.15);padding:0 3px;border-radius:3px;font-size:.88em;word-break:break-all}
+.note{color:var(--mut);font-size:.88rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}nav a{border:1px solid var(--line);border-radius:14px;padding:3px 10px;text-decoration:none;font-size:.85rem}
+section.d{border:2px solid var(--line);border-radius:8px;padding:10px;margin:14px 0;background:var(--card);scroll-margin-top:6px}
+.rec{font-weight:600}.yes{color:var(--ok)}.off{color:var(--no)}.mid{color:var(--mid)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.vp{border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden}
+.vp .lab{display:flex;justify-content:space-between;gap:6px;padding:4px 8px;font-size:.82rem;align-items:center;flex-wrap:wrap}
+.vp .lab b{font-size:.9rem;white-space:nowrap}.vp .lab .st{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 40%;text-align:right}.vp .lab{flex-wrap:nowrap}
+.frame{position:relative;width:100%;aspect-ratio:16/10;background:#0b1118;color:#cfd8e3}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1118}
+.frame .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px;font-size:.85rem}
+button,select,textarea{font:inherit;color:var(--fg)}
+button{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
+button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+@media(prefers-color-scheme:dark){button.go{color:#08121c}}
+select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px;min-height:34px;max-width:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.st{font-size:.8rem;color:var(--mut)}
+.k{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-top:.7em}
+.verdict{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.verdict label{border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;background:var(--bg)}
+.verdict input{margin-right:4px}.verdict label.sel{border-color:var(--acc);outline:2px solid var(--acc)}
+textarea{width:100%;min-height:64px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
+.box{border:1px solid var(--line);padding:8px 10px;margin:8px 0;border-radius:6px;background:var(--bg)}
+#out{width:100%;min-height:140px;font:13px/1.3 ui-monospace,monospace}
+.sticky{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5;border-bottom:1px solid var(--line)}
+</style></head><body>
+<h1>Live movement review (RV2, request R377)</h1>
+<div class="sticky">
+ <div class="ctl"><button id="pauseAll">Pause everything</button><span class="st" id="gstat">Nothing running. Press Play on a pair.</span></div>
+ <nav id="nav"></nav>
+</div>
+<div class="box">
+ <b>How to use.</b> Each decision has two real, running Glass Box tanks: <b>baseline</b> (flag off) and <b>variant</b> (flag on), same scene, same tank, same settings. Press <b>Play pair</b>: both load, then start on the same instant. Only one pair runs at a time (two live 3D views cost your graphics chip; starting another pair stops the first and clears it). <b>Pause</b> freezes both. A pair also pauses itself when scrolled off screen. Watch for the time in the script beside each pair, then tap a verdict and write what you saw in your own words; it saves on this device. At the bottom, <b>Copy all notes</b> makes one block of text to send to Coordinator 41.
+ <p class="note">Fish are not frame-locked: the sim runs on real time, so the two tanks drift apart after a few seconds even with the same seed. Compare the overall look over the whole watch, not fish for fish. There is no speed control (the app has no time-scale hook, and this page changes no app behavior). Nothing here is on by default in the real app.</p>
+</div>
+<div id="list"></div>
+<section class="d" id="notes"><h2>Send back</h2>
+ <p class="note">Collects every verdict and note above. Tap <b>Copy all notes</b>, then paste into the chat to Coordinator 41. If copy is blocked, select the text below and copy by hand.</p>
+ <div class="ctl"><button class="go" id="copy">Copy all notes</button><button id="clear">Clear all notes</button><span class="st" id="copyst"></span></div>
+ <textarea id="out" readonly></textarea>
+</section>
+<p class="note">Related: <a href="../">the app</a>. RV1 package text: <code>research/review/RV1-movement-review-package-2026-12-13.md</code>. This page is static (<code>public/review-live/index.html</code>); it has no effect on the app's load.</p>
+
+<script>
+'use strict';
+const APP = (location.protocol === 'http:' || location.protocol === 'https:') ? location.origin + '/' : 'https://tanklook.com/';
+const SAME = APP === location.origin + '/';
+const B1 = '?scene=bh1', D10 = '?scene=bh1&bh&danio=10', LO2 = '?scene=lo2&bhsp=kribensis&lo2pace=platy:2.2,angel:4.5', MO = '?scene=mouth1&mouthmode=hold&sp=oscar';
+// pairs: [{n: dropdown name, a: baseline query, b: variant query, flag: label}]
+const D = [
+ { id:'pandacory', n:1, title:'Panda cory on the new behavior', flag:'?bhsp=pandacory', rec:['yes','Yes, after your watch (add to behaviorLive.json)'], secs:60,
+   pairs:[{n:'bhsp=pandacory', a:B1+'&bhsp=none', b:B1+'&bhsp=pandacory'}],
+   what:'The four panda corys use the new behavior system (rest, scoot, follow, air trips) instead of the old near-static bottom sim.',
+   watch:'Watch the sand for 60 s. Off: corys almost still. On: short scoots (about 0.2 s, one every few seconds), rests, following. Good: all stay on the sand, none floats or jumps or sits in the cave. Bad: a teleport, a hover a few millimeters up, a pointless dart at the glass. A 2-minute window with no air trip is normal.',
+   nums:'Rest 69% to 43%; median speed 0.03 to 0.21 body lengths/s; max 16.6 to 7.9 (cave fix); frames over 10 body lengths/s: 0; cost +0.03 to 0.4 ms, inside the 0.6 ms reserve. Speeds and air rate are inherited estimates. Keep ?bhair off (no data).' },
+ { id:'glide', n:2, title:'Glidier schoolers', flag:'?glide', rec:['mid','Your eye; keep off meanwhile'], secs:45,
+   pairs:[{n:'glide', a:D10, b:D10+'&glide'}],
+   what:'Burst-and-coast fish kick half as often and coast about five times longer; nine more species become burst-and-coast (hatchetfish stay steady). Ten danios here.',
+   watch:'Follow the whole school for 45 s. Good: calmer kick-then-coast, school still covers ground and stays together. Bad: fish that seem to idle, or hard jerky kicks (peak is 1.6x).',
+   nums:'Node sim, 6 seeds: mean speed +4%; slowest/fastest 0.205 to 0.405 (target 0.45-0.60 missed); distance per kick 1.17 to 4.19 body lengths (source 2.3); near-stopped frames 15.9% to 19.6% (target under 15% missed). No per-frame cost.' },
+ { id:'levels', n:3, title:'School heights', flag:'?levels', rec:['off','Off until RR-BV-6, unless you like the look'], secs:45,
+   pairs:[{n:'levels', a:B1+'&bhsp=none', b:B1+'&bhsp=none&levels'}],
+   what:'15 schooling species get a preferred depth band (danio and 7 more high; neon and 6 more low).',
+   watch:'45 s. Variant: danio in the upper third, neon in the lower half, tank looks layered. Bad: fish on a rail, pinned to the surface or floor.',
+   nums:'Danio height 0.43-0.83 to 0.68-0.92; neon 0.41-0.83 to 0.17-0.46 (overlap 100% to 0). The table is estimated; RR-BV-6 is open.' },
+ { id:'stress', n:4, title:'Stocking verdict drives behavior', flag:'?stress', rec:['off','Off; your product call'], secs:60,
+   pairs:[{n:'stress=1', a:B1, b:B1+'&stress=1'}],
+   what:'Overstocking (0 at 75% of ideal, 1 at 150%) makes fish hide more, display less, rest less, school tighter. The variant is forced to the overstocked end (stress=1).',
+   watch:'60 s. Variant: more fish in cover, fewer displays, tighter school. Bad: the tank looks empty, or no change at all. The question for you: should the stocking verdict show in behavior at all?',
+   nums:'Level 1 vs 0, 300 sim s: hiding 8.1% to 53.3%; display 6.5% to 2.2%; rest 39.7% to 16.2%; neighbor spacing 2.18 to 2.07 body lengths. Mapping and multipliers estimated.' },
+ { id:'turning', n:5, title:'Turning: pivot, pulse (cbend needs a tap)', flag:'?pivot, ?pulse, ?cbend', rec:['mid','Pivot yes after a watch; pulse needs evidence; cbend off'], secs:45,
+   pairs:[{n:'pivot', a:D10, b:D10+'&pivot'},{n:'pulse', a:D10, b:D10+'&pulse'},{n:'cbend (tap the glass)', a:D10, b:D10+'&cbend'}],
+   what:'Pivot stops nearly-stopped fish spinning in place; pulse makes danio turns short sharp bends; cbend draws the startle as a C-bend. Pick the variant in the dropdown above the right viewport.',
+   watch:'45 s. Pulse: pick one danio and watch its turns; good = a quick bend then straight swim, bad = back-and-forth twitching. Pivot: rotation in place (baseline) vs arcs. Cbend: tap the glass in the right viewport; good = a C shape for a tenth of a second.',
+   nums:'Pivot (20 schoolers, 300 s, one seed): spin frames 1.11% to 0.73% (-34%), mean speed -1%. Pulse: school turning 1.13-1.19x, reversals within 1 s +55-75% (twitch), 0 frames over 10 mm into rocks; danio only. Cbend: estimated, wiring test only.' },
+ { id:'beat', n:6, title:'Tail beat vs speed', flag:'?beatpolicy, ?beatspeed', rec:['off','Retire beatspeed; policy needs evidence'], secs:30,
+   pairs:[{n:'beatpolicy (b 1, amp 0.2)', a:LO2, b:LO2+'&beatpolicy&beatb=1&beatamp=0.2'},{n:'beatspeed (legacy)', a:LO2, b:LO2+'&beatspeed'}],
+   what:'Tail beat frequency follows speed. Legacy does it at all speeds; the policy only while actively swimming 0.8-3 body lengths/s. Six platies and three angelfish on bare sand.',
+   watch:'30 s, the six platy tails. Baseline: about 3 beats/s. Policy: about 5.6 beats/s and a wider sweep. Legacy: slower than normal when fish are slow, flutter on bursts. Bad: a fluttering tail on a gliding or slowing fish. If you want the policy, the gentle b 0.75 default is least risky.',
+   nums:'Node sim, sensitivity cases, not biology: sim trace identical flag on/off. Platy 3.02 to 5.64 beats/s (x1.87) on the fixture. Legacy: platy 2.70 to 2.21 Hz, danio 2.90 to 1.94, burst flutter to 5.9 Hz. ChatGPT RR-LO-1: all-speed fit unsupported. Hook cost not benchmarked.' },
+ { id:'breathe', n:7, title:'Idle breathing', flag:'?breathe=1', rec:['off','Off; look once at close zoom; cost unresolved'], secs:30,
+   pairs:[{n:'oscar', a:MO, b:MO+'&breathe=1'},{n:'betta', a:'?scene=mouth1&mouthmode=hold&sp=betta', b:'?scene=mouth1&mouthmode=hold&sp=betta&breathe=1'},{n:'kribensis', a:'?scene=mouth1&mouthmode=hold&sp=kribensis', b:'?scene=mouth1&mouthmode=hold&sp=kribensis&breathe=1'}],
+   what:'Gills and mouth pump on every fish; visible only at close zoom. Pick another fish in the dropdown.',
+   watch:'30 s, head only. Good: a slow pump, about 75 per minute for an oscar, covers lift just after the mouth opens. Bad: gasping, a never-ending pump on a cruiser, nothing visible on small fish at normal zoom (the D-AX2 question).',
+   nums:'Rate and amplitude estimated (RR-AX-1: no default flip justified). Cost conflicts: AX1 says not detectable; PX2 says breathe+finart+strike add +0.7 / +0.5 / +1.5 ms hook time, above AX1\'s 0.4 ms reserve. Per-flag split not on record.' },
+ { id:'small', n:8, title:'Small articulation and leftovers', flag:'?strike, ?lips, ?finart, ?bhleaf', rec:['mid','Strike: approve the look; lips later; finart, bhleaf off'], secs:30,
+   pairs:[{n:'strike=1 (oscar jaw)', a:MO, b:MO+'&strike=1'},{n:'lips=1 (cory barbels)', a:'?scene=mouth1&mouthmode=hold&sp=bronzecory', b:'?scene=mouth1&mouthmode=hold&sp=bronzecory&lips=1'},{n:'finart=1 (fin flare)', a:B1, b:B1+'&finart=1'},{n:'bhleaf (kuhli on leaf)', a:B1, b:B1+'&bhleaf'}],
+   what:'Strike: jaw gape, protrusion and throat flare on a bite (alters the approved oscar mouth). Lips: cory barbels sweep while sifting, subtle. Finart: pectoral flare when braking. Bhleaf: kuhli drapes on a leaf. Pick one in the dropdown. (Gaitdart and bhair have nothing to watch.)',
+   watch:'30 s each. Strike: does the jaw look right on a bite. Lips: barbels move while sifting. Finart: a flare when fish brake. Bhleaf: a kuhli lying over a leaf.',
+   nums:'Strike: approve the look, numbers pending RR-AX-2. Lips: yes later (RR-AX-6). Finart: off. Bhleaf: off until RR-BV-3. Gaitdart: off / drop. Bhair: off.' },
+ { id:'shoal', n:9, title:'Owed: school patch (already on)', flag:'?shoal=0 turns it off', rec:['mid','Already ON since your 12-06 yes; compare once'], secs:45,
+   pairs:[{n:'shoal on vs off', a:B1+'&shoal=0', b:B1}],
+   what:'B-35 school patch is already on. Left is with it switched OFF (?shoal=0), right is the real default (on). Here the variant is the current default.',
+   watch:'45 s. Does the right tank school better than the left, and does it look right.',
+   nums:'Already approved on; this is the owed A/B look.' },
+];
+
+const $ = (s, r=document) => r.querySelector(s), el = (t, a={}, ...k) => { const e = document.createElement(t); for (const [x,y] of Object.entries(a)) x==='class'?e.className=y:x==='html'?e.innerHTML=y:e.setAttribute(x,y); k.flat().forEach(c=>e.append(c)); return e; };
+const NK = 'rv2:note:', store = { get(k){ try{return localStorage.getItem(k)}catch{return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch{} }, del(k){ try{localStorage.removeItem(k)}catch{} } };
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let running = null; // the one running pair
+const pairs = new Map();
+
+// rAF gate: lets us hold an app's frame loop (same origin only)
+function gate(w){ try{
+  if (!w.__rv2) { const orig = w.requestAnimationFrame.bind(w), q = []; const g = { paused:false, orig, q }; w.__rv2 = g;
+    w.requestAnimationFrame = cb => { if (g.paused) { q.push(cb); return -1; } return orig(cb); }; }
+  return w.__rv2; }catch{ return null; } }
+// Hide the app's own chrome inside a review viewport (same origin only; the app is not changed). The app's sheet wins over an injected sheet, so set inline !important styles, re-applied on a timer because the UI re-renders.
+const HIDE = '.apphead,.checkstrip,.tabbar,.ov,#buildHint,dialog,.toast', IMP = (e, o) => { for (const k in o) e.style.setProperty(k, o[k], 'important'); };
+function strip(w){ try { const d = w.document; d.querySelectorAll(HIDE).forEach(e => IMP(e, {display:'none'}));
+  const a = d.querySelector('.ui2app'), v = d.querySelector('.viewer'), h = d.querySelector('.vhost');
+  if (a) IMP(a, {display:'block', height:'100vh'}); if (v) IMP(v, {position:'fixed', inset:'0', height:'100vh', width:'100vw'}); if (h) IMP(h, {height:'100%'});
+  IMP(d.documentElement, {overflow:'hidden'}); IMP(d.body, {overflow:'hidden'});
+  const c = d.querySelector('canvas'); if (!w.__rv2s) w.__rv2s = setInterval(() => strip(w), 700);
+  // the app sizes its canvas on a resize event: send one whenever the canvas does not fill the frame
+  if (c && (Math.abs(c.clientHeight - w.innerHeight) > 2 || Math.abs(c.clientWidth - w.innerWidth) > 2)) w.dispatchEvent(new w.Event('resize')); } catch {} }
+// ready = the frame loop has run at 20+ frames/s for 2 s in a row after the scene loaded (a tank that is still building runs far slower), min 5 s, max 90 s
+async function whenBuilt(w, tok, owner){ const t0 = performance.now(); let calm = 0, last = 0, lt = performance.now(); try { w.__c = 0; w.__cOn = true; (function f(){ if (!w.__cOn) return; w.__c++; w.requestAnimationFrame(f); })(); } catch { return true; }
+  while (performance.now() - t0 < 90000) { if (owner.tok !== tok) return false; await new Promise(r => setTimeout(r, 500)); let n; try { n = w.__c; } catch { return true; } const now = performance.now(), fps = (n - last) / ((now - lt) / 1000); last = n; lt = now; const hasCanvas = !!w.document.querySelector('canvas'); if (now - t0 > 5000 && hasCanvas && fps >= 20) calm += 500; else calm = 0; if (calm >= 2000) { w.__cOn = false; return true; } }
+  w.__cOn = false; return true; }
+function setPaused(fr, p){ const g = fr.gate; if (!g) return false; if (p) g.paused = true; else if (g.paused) { g.paused = false; g.q.splice(0).forEach(cb => g.orig(cb)); } return true; }
+
+class Pair {
+  constructor(d, host){ this.d = d; this.host = host; this.idx = 0; this.vps = []; this.state = 'idle'; this.visible = true; this.build(); }
+  build(){
+    const d = this.d, h = this.host;
+    this.sel = null;
+    const pair = el('div', {class:'pair'});
+    for (const side of ['a','b']) {
+      const fr = el('div', {class:'frame'}), ph = el('div', {class:'ph'});
+      const lab = el('div', {class:'lab'});
+      const nm = el('b', {}), fl = el('span', {class:'st'});
+      lab.append(nm, fl); fr.append(ph);
+      const vp = { side, frame:fr, ph, nm, fl, ifr:null, gate:null, ready:false };
+      pair.append(el('div', {class:'vp'}, lab, fr)); this.vps.push(vp);
+    }
+    this.pairEl = pair;
+    const ctl = el('div', {class:'ctl'});
+    this.go = el('button', {class:'go'}, 'Play pair'); this.pb = el('button', {}, 'Pause'); this.st = el('span', {class:'st'});
+    this.go.onclick = () => this.play(); this.pb.onclick = () => this.togglePause();
+    if (d.pairs.length > 1) { this.sel = el('select', {'aria-label':'variant'}); d.pairs.forEach((p,i) => this.sel.append(el('option', {value:i}, 'Variant: ' + p.n))); this.sel.onchange = () => { this.idx = +this.sel.value; this.stop(true); this.label(); }; ctl.append(this.sel); }
+    ctl.append(this.go, this.pb, this.st);
+    h.append(ctl, pair); this.label();
+  }
+  get cur(){ return this.d.pairs[this.idx]; }
+  url(side){ return APP + this.cur[side]; }
+  label(){
+    const p = this.cur, base = p.a, off = this.d.id === 'shoal';
+    this.vps[0].nm.textContent = off ? 'Baseline: shoal OFF' : 'Baseline: flag off';
+    this.vps[1].nm.textContent = off ? 'Variant: shoal ON (default)' : 'Variant: ' + p.n;
+    this.vps.forEach(v => { v.fl.textContent = v.side === 'a' ? p.a : p.b; v.ph.innerHTML = '<div>Stopped. Press <b>Play pair</b>.</div><div class="st">' + esc(v.side === 'a' ? p.a : p.b) + '</div>'; });
+    this.st.textContent = '';
+  }
+  async play(){
+    if (running && running !== this) running.stop(true);
+    running = this; this.state = 'loading'; this.go.textContent = 'Restart pair'; setG('Loading ' + this.d.title + ' ...');
+    const tok = this.tok = {};
+    await Promise.all(this.vps.map(v => new Promise(res => {
+      v.ph.innerHTML = '<div>Loading ...</div>'; v.ready = false; v.gate = null;
+      if (v.ifr) v.ifr.remove();
+      const f = el('iframe', {title:v.nm.textContent, allow:'fullscreen', loading:'eager'}); v.ifr = f;
+      f.addEventListener('load', async () => { if (this.tok !== tok) return res(); if (SAME) { const w = f.contentWindow; strip(w); v.ph.style.display = 'none'; await whenBuilt(w, tok, this); strip(w); try { v.gate = gate(w); } catch {} } v.ready = true; res(); });
+      f.src = this.url(v.side) + '&rv2=1'; v.frame.append(f);
+    })));
+    if (this.tok !== tok) return;
+    // both are built: freeze both, then release together
+    this.vps.forEach(v => v.ph.style.display = 'none'); this.vps.forEach(v => setPaused(v, true));
+    this.st.textContent = 'Starting ...';
+    await new Promise(r => setTimeout(r, SAME ? 600 : 0)); if (this.tok !== tok) return;
+    this.vps.forEach(v => setPaused(v, false));
+    this.state = 'running'; this.pb.textContent = 'Pause'; this.t0 = performance.now(); this.tick(tok);
+    setG('Running: ' + this.d.title + (SAME ? '' : ' (opened from a file: pause and start-together are off; open this page from tanklook.com/review-live/)'));
+  }
+  tick(tok){ if (this.tok !== tok || this.state === 'idle') return; if (this.state === 'running') { const s = Math.round((performance.now() - this.t0) / 1000); this.st.textContent = s + ' s of ' + this.d.secs + ' s watch'; } setTimeout(() => this.tick(tok), 500); }
+  pause(p, why){
+    if (this.state !== 'running' && this.state !== 'paused') return;
+    if (!SAME) return;
+    this.vps.forEach(v => setPaused(v, p)); 
+    if (p) { this.state = 'paused'; this.pb.textContent = 'Resume'; this.pausedAt = performance.now(); this.st.textContent = 'Paused' + (why ? ' (' + why + ')' : ''); }
+    else { this.state = 'running'; this.pb.textContent = 'Pause'; this.t0 += performance.now() - this.pausedAt; }
+  }
+  togglePause(){ if (this.state === 'running') { this.manual = true; this.pause(true); } else if (this.state === 'paused') { this.manual = false; this.pause(false); } }
+  stop(clear){
+    this.tok = {}; this.state = 'idle';
+    this.vps.forEach(v => { if (v.ifr) { v.ifr.src = 'about:blank'; v.ifr.remove(); v.ifr = null; } v.gate = null; v.ph.style.display = ''; });
+    this.go.textContent = 'Play pair'; this.pb.textContent = 'Pause'; this.label(); if (running === this) { running = null; setG('Nothing running. Press Play on a pair.'); }
+  }
+}
+function setG(t){ $('#gstat').textContent = t; }
+$('#pauseAll').onclick = () => { if (running) running.togglePause(); };
+
+// notes
+function noteKey(id){ return NK + id; }
+function loadNote(id){ try { return JSON.parse(store.get(noteKey(id)) || '{}'); } catch { return {}; } }
+function saveNote(id, o){ store.set(noteKey(id), JSON.stringify(o)); refreshOut(); }
+const VL = { right:'looks right', wrong:'looks wrong', unsure:'not sure' };
+function buildOut(){
+  const lines = ['RV2 live movement review notes, ' + new Date().toISOString().slice(0,16).replace('T',' ') + ' (Nathan, in his own words)', ''];
+  let n = 0;
+  for (const d of D) { const o = loadNote(d.id); if (!o.v && !(o.t||'').trim()) continue; n++;
+    lines.push(d.n + '. ' + d.title + ' [' + d.flag + '] (RV1 recommended: ' + d.rec[1] + ')');
+    lines.push('   Verdict: ' + (VL[o.v] || 'no verdict') + (o.p ? '  (variant viewed: ' + o.p + ')' : ''));
+    if ((o.t||'').trim()) lines.push('   Notes: ' + o.t.trim().replace(/\n/g, '\n          '));
+    lines.push(''); }
+  if (!n) lines.push('(no notes yet)');
+  return lines.join('\n');
+}
+function refreshOut(){ $('#out').value = buildOut(); }
+
+// build sections
+const nav = $('#nav'), list = $('#list');
+for (const d of D) {
+  nav.append(el('a', {href:'#'+d.id}, String(d.n)));
+  const s = el('section', {class:'d', id:d.id});
+  s.append(el('h2', {}, d.n + '. ' + d.title));
+  s.append(el('div', {html:'<code>' + esc(d.flag) + '</code> &nbsp; <span class="rec ' + d.rec[0] + '">RV1 recommends: ' + esc(d.rec[1]) + '</span>'}));
+  s.append(el('p', {html:'<span class="k">What changes</span>' + esc(d.what)}));
+  const host = el('div'); s.append(host);
+  const P = new Pair(d, host); pairs.set(d.id, P);
+  s.append(el('p', {html:'<span class="k">Watch script (' + d.secs + ' s)</span>' + esc(d.watch)}));
+  s.append(el('p', {html:'<span class="k">Numbers</span>' + esc(d.nums)}));
+  // verdict
+  const o = loadNote(d.id), vd = el('div', {class:'verdict'});
+  for (const [k, t] of Object.entries(VL)) {
+    const inp = el('input', {type:'radio', name:'v-'+d.id, value:k}); if (o.v === k) inp.checked = true;
+    const lab = el('label', {}, inp, t); if (o.v === k) lab.classList.add('sel');
+    inp.onchange = () => { const x = loadNote(d.id); x.v = k; x.p = P.cur.n; saveNote(d.id, x); vd.querySelectorAll('label').forEach(l => l.classList.toggle('sel', l === lab)); };
+    vd.append(lab);
+  }
+  const ta = el('textarea', {placeholder:'What did you see? In your words.', 'aria-label':'notes for decision ' + d.n}); ta.value = o.t || '';
+  ta.oninput = () => { const x = loadNote(d.id); x.t = ta.value; x.p = P.cur.n; saveNote(d.id, x); };
+  s.append(el('span', {class:'k'}, 'Your verdict'), vd, ta);
+  list.append(s);
+}
+refreshOut();
+$('#copy').onclick = async () => { const t = buildOut(); const st = $('#copyst'); try { await navigator.clipboard.writeText(t); st.textContent = 'Copied.'; } catch { $('#out').select(); try { document.execCommand('copy'); st.textContent = 'Copied.'; } catch { st.textContent = 'Copy blocked: select the text below and copy.'; } } };
+$('#clear').onclick = () => { if (!confirm('Clear all notes on this device?')) return; for (const d of D) store.del(noteKey(d.id)); location.reload(); };
+
+// pause when the running pair scrolls out of view; resume when it comes back (unless paused by hand)
+const io = new IntersectionObserver(es => { for (const e of es) { const P = pairs.get(e.target.id); if (!P) continue; P.visible = e.isIntersecting; if (P !== running) continue; if (!e.isIntersecting && P.state === 'running') P.pause(true, 'off screen'); else if (e.isIntersecting && P.state === 'paused' && !P.manual) P.pause(false); } }, { threshold: 0.05 });
+document.querySelectorAll('section.d[id]').forEach(s => { if (pairs.has(s.id)) io.observe(s); });
+document.addEventListener('visibilitychange', () => { if (!running) return; if (document.hidden && running.state === 'running') running.pause(true, 'tab hidden'); else if (!document.hidden && running.state === 'paused' && !running.manual) running.pause(false); });
+window.__rv2page = { pairs, D, get running(){ return running; } };
+</script>
+</body></html>

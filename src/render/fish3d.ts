@@ -770,11 +770,40 @@ const matCache = new Map<string, THREE.MeshBasicMaterial>();
  * Colours bled outward into the transparent area (the body material is opaque, so where the solid reaches past the
  * painted outline, near the nose and at grazing angles, it would show the black of empty texels).
  */
-function bledTexture(map: THREE.Texture, noseBlur = true) {
+/** Looks whose body texture is made opaque all over (bledTexture `solid`). The defect is shared by every fin-opacity photo fish; widened only on request (BB5). */
+const SOLID_FACE = new Set(['croakinggouramib', 'sparklinggouramib']);
+/** BB5: the same looks' FRONT layer fades in earlier (normal.x 0.15..0.5, default 0.35..0.75), so no body base shows through it on the forehead, snout and chin when seen head-on; the top layer keeps its default (a wider top ramp showed the top art's eye rings at the head's corners). */
+const FACE_RAMP: Record<string, { top?: [number, number]; front?: [number, number] }> = { croakinggouramib: { front: [0.15, 0.5] }, sparklinggouramib: { front: [0.15, 0.5] } };
+
+function bledTexture(map: THREE.Texture, noseBlur = true, solid = false) {
   const src = map.image as HTMLCanvasElement, c = document.createElement('canvas'), t = document.createElement('canvas');
   c.width = t.width = src.width; c.height = t.height = src.height;
   const ctx = c.getContext('2d')!, tc = t.getContext('2d')!;
   ctx.drawImage(src, 0, 0);
+  // solid: the bleed below reaches only 20 px past the painted outline, and a fin-opacity body draws with alpha to coverage, so the nose cap
+  // (which samples the card well past the snout tip, head-on) and the chin came out see-through: the dark outline hull showed inside as a
+  // dark, translucent wedge between the eyes and over the lower jaw (BB5, R368, croaking gourami). Bleed a coarse copy until every texel is
+  // painted and put it under the card BEFORE the fine bleed (which would carry the dark lip line up the snout), so the body is opaque all over and the colour of the nose cap is the head's own (the face layers still paint the real lips and chin on top).
+  if (solid) {
+    const sw = 20, sh = Math.max(6, Math.round(sw * c.height / c.width));
+    const sm = document.createElement('canvas'), st = document.createElement('canvas'); sm.width = st.width = sw; sm.height = st.height = sh;
+    const sc = sm.getContext('2d')!, stc = st.getContext('2d')!;
+    { // only the solidly painted texels feed the underlay: the card's soft edge carries a dark fringe from the sheet's black ground
+      const full = document.createElement('canvas'); full.width = c.width; full.height = c.height;
+      const fc = full.getContext('2d')!; fc.drawImage(c, 0, 0);
+      const id = fc.getImageData(0, 0, full.width, full.height), px = id.data;
+      for (let i = 3; i < px.length; i += 4) if (px[i] < 250) px[i] = 0;
+      fc.putImageData(id, 0, 0); sc.drawImage(full, 0, 0, sw, sh);
+    }
+    for (let k = 0; k < 48; k++) {
+      stc.clearRect(0, 0, sw, sh); stc.drawImage(sm, 0, 0);
+      sc.globalCompositeOperation = 'destination-over';
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) sc.drawImage(st, dx, dy);
+      sc.globalCompositeOperation = 'source-over';
+    }
+    ctx.globalCompositeOperation = 'destination-over'; ctx.imageSmoothingEnabled = true; ctx.drawImage(sm, 0, 0, c.width, c.height);
+    ctx.fillStyle = '#6b5a45'; ctx.fillRect(0, 0, c.width, c.height); ctx.globalCompositeOperation = 'source-over';
+  }
   for (let k = 0; k < 10; k++) {
     tc.clearRect(0, 0, t.width, t.height); tc.drawImage(c, 0, 0);
     ctx.globalCompositeOperation = 'destination-over';
@@ -883,10 +912,10 @@ function syAt(sy: ProjLayer['sy'], u: number) {
   for (let j = 1; j < sy.length; j++) if (u <= sy[j][0]) { const [u0, f0] = sy[j - 1], [u1, f1] = sy[j]; return f0 + (f1 - f0) * (u - u0) / (u1 - u0 || 1); }
   return sy[sy.length - 1][1];
 }
-function projGeometry(g: THREE.BufferGeometry, kind: 'top' | 'front', L: ProjLayer) {
+function projGeometry(g: THREE.BufferGeometry, kind: 'top' | 'front', L: ProjLayer, ramp?: [number, number]) {
   const pos = g.attributes.position, nor = g.attributes.normal, col = g.attributes.color, n = pos.count;
   const uv = new Float32Array(n * 2), c4 = new Float32Array(n * 4);
-  const [a0, a1] = L.ramp ?? (kind === 'top' ? [0.45, 0.8] : [0.35, 0.75]);
+  const [a0, a1] = ramp ?? L.ramp ?? (kind === 'top' ? [0.45, 0.8] : [0.35, 0.75]);
   const iw = (L.img as HTMLCanvasElement).width, ih = (L.img as HTMLCanvasElement).height;
   for (let i = 0; i < n; i++) {
     const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
@@ -924,7 +953,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
   const grp = new THREE.Group(), st = seeThrough(p); grp.scale.setScalar(w);
   const bodyKey = `body:${map.uuid}:${fish3d.fade}:${fish3d.wrap}:${st ? art + aspect : ''}`;
   const bodyMake = (side: THREE.Side) => () => {
-    const t = bledTexture(map, !PROJ_ART[art]?.front), m = new THREE.MeshBasicMaterial({ map: t.map, vertexColors: true }); m.userData.swim = true; if (p.tailBlend || hasMouth(art)) m.alphaToCoverage = true; // MG4: the mouth cut's edge is antialiased by coverage
+    const t = bledTexture(map, !PROJ_ART[art]?.front, SOLID_FACE.has(art)), m = new THREE.MeshBasicMaterial({ map: t.map, vertexColors: true }); m.userData.swim = true; if (p.tailBlend || hasMouth(art)) m.alphaToCoverage = true; // MG4: the mouth cut's edge is antialiased by coverage
     const cl = st && clarityMap(art, aspect);
     if (cl) { // see-through by region (lighting.ts aqPatch, userData.clear): both sides drawn, far flank first, so the body reads as a volume
       // true blending, not alpha to coverage (tailBlend fish): coverage has only a few levels, and the mask's gradients came out as hard-edged boxes
@@ -962,7 +991,7 @@ export function fishBody(art: string, aspect: number, w: number, bend: number, m
   const pa = PROJ_ART[art];
   if (pa) for (const kind of ['top', 'front'] as const) {
     const L = pa[kind]; if (!L) continue;
-    const gk = `${key}|proj|${kind}`; let pg = projGeoCache.get(gk); if (!pg) { pg = projGeometry(g, kind, L); projGeoCache.set(gk, pg); }
+    const gk = `${key}|proj|${kind}`; let pg = projGeoCache.get(gk); if (!pg) { pg = projGeometry(g, kind, L, FACE_RAMP[art]?.[kind]); projGeoCache.set(gk, pg); }
     const m = new THREE.Mesh(pg, fishMat(`proj:${kind}:${art}`, () => {
       const t = new THREE.CanvasTexture(L.img as HTMLCanvasElement); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.channel = 1; // projected coords (projGeometry uv1)
       const pm = new THREE.MeshBasicMaterial({ map: t, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });

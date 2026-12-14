@@ -1,0 +1,631 @@
+[
+ {
+  "id": "pandacory",
+  "idx": 0,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&bhsp=none&rv2=1",
+    "fps": 60.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&bhsp=pandacory&rv2=1",
+    "fps": 60.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   90,
+   90
+  ]
+ },
+ {
+  "id": "glide",
+  "idx": 0,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&bh&danio=10&rv2=1",
+    "fps": 52.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&bh&danio=10&glide&rv2=1",
+    "fps": 52.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ },
+ {
+  "id": "levels",
+  "idx": 0,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&bhsp=none&rv2=1",
+    "fps": 48.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&bhsp=none&levels&rv2=1",
+    "fps": 48.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   65,
+   65
+  ]
+ },
+ {
+  "id": "stress",
+  "idx": 0,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&rv2=1",
+    "fps": 60,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&stress=1&rv2=1",
+    "fps": 60,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ },
+ {
+  "id": "turning",
+  "idx": 0,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&bh&danio=10&rv2=1",
+    "fps": 60,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&bh&danio=10&pivot&rv2=1",
+    "fps": 60,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   92,
+   92
+  ]
+ },
+ {
+  "id": "turning",
+  "idx": 1,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&bh&danio=10&rv2=1",
+    "fps": 60.3,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&bh&danio=10&pulse&rv2=1",
+    "fps": 60.3,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ },
+ {
+  "id": "turning",
+  "idx": 2,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&bh&danio=10&rv2=1",
+    "fps": 52.3,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&bh&danio=10&cbend&rv2=1",
+    "fps": 52.3,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ },
+ {
+  "id": "beat",
+  "idx": 0,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=lo2&bhsp=kribensis&lo2pace=platy:2.2,angel:4.5&rv2=1",
+    "fps": 60.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=lo2&bhsp=kribensis&lo2pace=platy:2.2,angel:4.5&beatpolicy&beatb=1&beatamp=0.2&rv2=1",
+    "fps": 60.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ },
+ {
+  "id": "beat",
+  "idx": 1,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=lo2&bhsp=kribensis&lo2pace=platy:2.2,angel:4.5&rv2=1",
+    "fps": 60.1,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=lo2&bhsp=kribensis&lo2pace=platy:2.2,angel:4.5&beatspeed&rv2=1",
+    "fps": 60.1,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   80,
+   80
+  ]
+ },
+ {
+  "id": "breathe",
+  "idx": 0,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=oscar&rv2=1",
+    "fps": 58.8,
+    "canvas": [
+     417,
+     260
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=oscar&breathe=1&rv2=1",
+    "fps": 58.8,
+    "canvas": [
+     417,
+     260
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ },
+ {
+  "id": "breathe",
+  "idx": 1,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=betta&rv2=1",
+    "fps": 59.5,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=betta&breathe=1&rv2=1",
+    "fps": 59.5,
+    "canvas": [
+     417,
+     260
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   95,
+   95
+  ]
+ },
+ {
+  "id": "breathe",
+  "idx": 2,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=kribensis&rv2=1",
+    "fps": 59.9,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=kribensis&breathe=1&rv2=1",
+    "fps": 59.9,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ },
+ {
+  "id": "small",
+  "idx": 0,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=oscar&rv2=1",
+    "fps": 59.7,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=oscar&strike=1&rv2=1",
+    "fps": 59.7,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   90,
+   90
+  ]
+ },
+ {
+  "id": "small",
+  "idx": 1,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=bronzecory&rv2=1",
+    "fps": 60,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=mouth1&mouthmode=hold&sp=bronzecory&lips=1&rv2=1",
+    "fps": 60,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": false,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ },
+ {
+  "id": "small",
+  "idx": 2,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&rv2=1",
+    "fps": 42.4,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&finart=1&rv2=1",
+    "fps": 42.4,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   53,
+   53
+  ]
+ },
+ {
+  "id": "small",
+  "idx": 3,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&rv2=1",
+    "fps": 60.1,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&bhleaf&rv2=1",
+    "fps": 60.1,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ },
+ {
+  "id": "shoal",
+  "idx": 0,
+  "secs": 6,
+  "vps": [
+   {
+    "url": "?scene=bh1&shoal=0&rv2=1",
+    "fps": 60.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   },
+   {
+    "url": "?scene=bh1&rv2=1",
+    "fps": 60.2,
+    "canvas": [
+     522,
+     326
+    ],
+    "bhSim": true,
+    "gated": true,
+    "dpr": 1
+   }
+  ],
+  "pausedFrames": [
+   0,
+   0
+  ],
+  "resumedFrames": [
+   91,
+   91
+  ]
+ }
+]
