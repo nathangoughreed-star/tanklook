@@ -260,7 +260,7 @@ export interface UvProduct extends GearListing {
 }
 export interface Co2Product extends GearListing {
   /** regulator = a regulator for a cylinder bought separately; cartridge = a disposable-cartridge desktop kit; diy = a yeast generator */
-  kind: 'regulator' | 'cartridge' | 'diy'; stages?: number; cartridgeG?: number; lastsDays?: number; bottleL?: number;
+  kind: 'regulator' | 'cartridge' | 'diy' | 'reactor'; stages?: number; cartridgeG?: number; lastsDays?: number; bottleL?: number;
 }
 export interface AtoProduct extends GearListing { sensors?: number; pump?: string }
 export interface ChillerProduct extends GearListing {
@@ -299,7 +299,7 @@ export function reefProduct(row: string, id?: string): ReefProduct | undefined {
 /** Which products a row's option offers: skimmer hob / sump, surface, UV, CO2 by option, ATO, chiller fan / compressor. */
 export function reefOptionProducts(row: string, opt: string): ReefProduct[] {
   const all = REEF_ROWS[row] ?? [];
-  const kinds: Record<string, string> = { 'skimmer.hob': 'hob', 'skimmer.sump': 'sump', 'surfskim.surface': 'surface', 'co2.pressurized': 'regulator', 'co2.cartridge': 'cartridge', 'co2.diy': 'diy', 'chiller.fan': 'fan', 'chiller.chiller': 'compressor', 'uv.uv': '', 'overflow.sump': '', 'sump.sump': '' };
+  const kinds: Record<string, string> = { 'skimmer.hob': 'hob', 'skimmer.sump': 'sump', 'surfskim.surface': 'surface', 'co2.pressurized': 'regulator', 'co2.cartridge': 'cartridge', 'co2.diy': 'diy', 'co2.bscit': 'reactor', 'chiller.fan': 'fan', 'chiller.chiller': 'compressor', 'uv.uv': '', 'overflow.sump': '', 'sump.sump': '' };
   const k = kinds[`${row}.${opt}`];
   if (k === undefined) return row === 'ato' && opt === 'ato' ? all : [];
   return k ? all.filter(p => (p as { kind?: string }).kind === k) : all;

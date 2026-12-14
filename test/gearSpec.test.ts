@@ -9,7 +9,7 @@ describe('gear catalogue split per type', () => {
   it('keeps the old key order and counts', () => {
     expect(Object.keys(gearCatalog)).toEqual(['asOf', 'note', 'skimmers', 'uv', 'co2', 'ato', 'chillers', 'heaters', 'filters', 'lights', 'pumps', 'inline', 'overflows', 'sumps']);
     expect([gearCatalog.skimmers, gearCatalog.uv, gearCatalog.co2, gearCatalog.ato, gearCatalog.chillers, gearCatalog.heaters, gearCatalog.filters, gearCatalog.lights, gearCatalog.pumps].map(a => a.length))
-      .toEqual([12, 13, 10, 6, 8, 55, 98, 60, 46]); // lights 58 -> 60: two kit-only bundle lights (the HD 45 and HD 75 ensembles' hidden LEDs, 934669fb and 75f00852, 2026-11-26)
+      .toEqual([12, 13, 11, 6, 8, 55, 98, 60, 46]); // GC1 2026-12-13: co2 10 -> 11 (the baking-soda reactor kit). lights 58 -> 60: two kit-only bundle lights (the HD 45 and HD 75 ensembles' hidden LEDs, 934669fb and 75f00852, 2026-11-26)
   });
   it('the wrappers expose the same arrays', () => {
     expect(HEATER_PRODUCTS).toBe(gearCatalog.heaters);
@@ -17,7 +17,7 @@ describe('gear catalogue split per type', () => {
     expect(ALL_LIGHT_PRODUCTS).toBe(gearCatalog.lights);
     expect(LIGHT_PRODUCTS.every(p => !p.kitOnly)).toBe(true);
     expect(PUMP_PRODUCTS).toBe(gearCatalog.pumps);
-    expect(SKIMMER_PRODUCTS.length + UV_PRODUCTS.length + CO2_PRODUCTS.length + ATO_PRODUCTS.length + CHILLER_PRODUCTS.length).toBe(49);
+    expect(SKIMMER_PRODUCTS.length + UV_PRODUCTS.length + CO2_PRODUCTS.length + ATO_PRODUCTS.length + CHILLER_PRODUCTS.length).toBe(50);
   });
 });
 
