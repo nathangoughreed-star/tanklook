@@ -21,12 +21,23 @@ export function fixOf(i: Issue, m: ChecksModel): FixPlan | undefined {
   return kind ? m.notes.fixes.find(f => f.kind === kind) : undefined;
 }
 
-export interface AreaView { area: Area; title: string; about: string; worst: Severity | 'ok'; red: number; yellow: number; grey: number; issues: (Issue & { fix?: FixPlan })[] }
+/** why a yellow has no button: what the person does instead (R367: every yellow has a fix or says why not) */
+export function noFixReason(i: Issue): string {
+  const s = i.message.toLowerCase();
+  if (/male|female|group|school|pair/.test(s)) return 'Needs your choice: set the sex of the ones you have, or add the right mix, in Animals';
+  if (/light|co2|fertili/.test(s)) return 'Change it on the Plants card (light, CO2 or fertiliser)';
+  if (/eat|uproot|nip/.test(s)) return 'Needs your choice: swap the plants or the animals';
+  if (/nitrate|water change/.test(s)) return 'Maintenance: it is cleared by more or bigger water changes';
+  if (/substrate/.test(s)) return 'Change the substrate in Hardscape';
+  return 'Needs your choice: change it in its own section';
+}
+
+export interface AreaView { area: Area; title: string; about: string; worst: Severity | 'ok'; red: number; yellow: number; grey: number; issues: (Issue & { fix?: FixPlan; /** R367: a yellow with no one-click fix says why (never silent) */ noFix?: string })[] }
 export interface SystemView { verdict: string; red: number; yellow: number; tips: number; areas: AreaView[] }
 
 export function systemView(ev: Evaluation, m: ChecksModel): SystemView {
   const areas: AreaView[] = AREAS.map(area => {
-    const issues = ev.byArea[area].map(i => ({ ...i, ...(fixOf(i, m) ? { fix: fixOf(i, m) } : {}) }));
+    const issues = ev.byArea[area].map(i => { const fix = fixOf(i, m); return { ...i, ...(fix ? { fix } : i.severity === 'yellow' ? { noFix: noFixReason(i) } : {}) }; });
     const c = ev.counts.perArea[area];
     return { area, title: AREA_TITLE[area], about: AREA_ABOUT[area], worst: c.red ? 'red' as const : c.yellow ? 'yellow' as const : c.grey ? 'grey' as const : 'ok' as const, ...c, issues };
   });

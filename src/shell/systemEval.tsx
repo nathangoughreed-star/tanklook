@@ -53,6 +53,7 @@ function Card({ i, m, ask }: { i: AreaView['issues'][number]; m: ChecksModel; as
         {i.who?.length ? <div class="sevwho">{i.who.map(w => <span class="sevchip">{w}</span>)}</div> : null}
       </div>
       <span class="sevword">{WORD[i.severity]}</span>
+      {!i.fix && i.noFix ? <span class="sevnofix" title={i.noFix} data-nofix>{i.noFix}</span> : null}
       {i.fix ? <button type="button" class="btn primary sevgo" data-fix={i.fix.kind} onClick={() => ask([i.fix!], i.fix!.label)}>Fix</button> : null}
     </div>
   );

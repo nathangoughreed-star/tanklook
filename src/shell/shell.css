@@ -1124,3 +1124,5 @@ button.pctedit:disabled { cursor: default; }
   .sysmodal-head { padding: var(--s2) var(--s3); } .systabs { padding: 0 var(--s2); } .sysbody { padding: var(--s2); }
   .sevword { display: none; }
 }
+.sevnofix { grid-column: 3 / 5; max-width: 260px; font-size: var(--fs-sm); opacity: .7; text-align: right; }
+@media (max-width: 640px) { .sevnofix { grid-column: 2 / 4; max-width: none; text-align: left; } }
