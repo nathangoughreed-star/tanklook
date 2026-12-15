@@ -32,7 +32,7 @@ const spec = { review: ['report', 'revision', 'impl'], exchange: ['job', 'type',
 const exchangeFields = () => ({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq')), attempt: Number(opt('attempt') || 1), key: opt('job') && opt('type') && opt('request') ? requestKey(opt('job'), opt('type'), opt('request')) : null, lane: opt('lane') || null });
 if (!spec || spec.some(k => !opt(k))) out(6, { status: 'bad-usage', usage: 'see header of scripts/dep-watch.mjs' });
 let xreq = null; // the typed request this watcher waits on (validated by the same parser the replies go through)
-if (kind === 'exchange') { try { xreq = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq')), binds: opt('binds'), landed: opt('landed') }).marker; } catch (e) { out(6, { status: 'bad-usage', why: String(e.message) }); } }
+if (kind === 'exchange') { try { xreq = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq')), binds: opt('binds'), landed: opt('landed'), supersedes: Number(opt('seq')) > 1 ? (opt('supersedes') || `${opt('request')}:${Number(opt('seq')) - 1}`) : undefined }).marker; } catch (e) { out(6, { status: 'bad-usage', why: String(e.message) }); } }
 const key = createHash('sha1').update(kind + spec.map(k => opt(k)).join('|')).digest('hex').slice(0, 12);
 const lock = join(tmpdir(), `gb-dep-watch-${key}.lock`); // single-flight per exact dependency; NOT the heavy-job lock
 const transportLock = kind === 'exchange' ? join(tmpdir(), `gb-exchange-transport-${opt('transport', 'review-pr')}.lock`) : null; // ONE typed request in flight per transport
@@ -63,7 +63,7 @@ async function check() {
   if (kind === 'exchange') {
     git('fetch -q origin review/wi1-pilot');
     const { requests } = readPackets(git);
-    const superseded = requests.find(o => o.job === xreq.job && o.type === xreq.type && ((o.request === xreq.request && o.seq > xreq.seq) || (o.request !== xreq.request && o.supersedes === xreq.request)));
+    const superseded = requests.find(o => o.job === xreq.job && o.type === xreq.type && ((o.request === xreq.request && o.seq > xreq.seq) || (o.supersedesRef && o.supersedesRef.request === xreq.request && o.supersedesRef.seq === xreq.seq)));
     if (superseded) return { done: false, impossible: `superseded by ${superseded.request} seq ${superseded.seq}` };
     const m = matchResponse(await reviewComments(), xreq);
     if (m?.status === 'validated') return { done: true, match: m, verdict: m.verdict, resume: resumeInfo({ type: xreq.type, lane: opt('lane'), coordinator: coordinator() }) };
