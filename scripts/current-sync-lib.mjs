@@ -1,28 +1,33 @@
 // PURE decision logic for scripts/current-sync.mjs (no git, no network, no fs) so it can be unit-tested with synthetic fixtures.
 export const STAGE = ['proposed', 'approved', 'implementing', 'verifying', 'queued', 'merged', 'live', 'closed'];
 export const LIMITS = { activeReportedHours: 2, dependencyHours: 12 };
-export const TRUSTED_REVIEW_APPS = ['chatgpt-codex-connector'];
-export const REVIEW_PR_COMMENTS = 3; // the designated review PR (#3): the only place a completed review is read from
+import { TRUSTED_APPS, REVIEW_PR, classifyLegacy, isTrusted } from './lib/exchange.mjs';
+export { matchResponse, buildExchanges, commentFromGithub, parseBody } from './lib/exchange.mjs'; // the ONE shared parser (scripts/lib/exchange.mjs)
+export const TRUSTED_REVIEW_APPS = TRUSTED_APPS;
+export const REVIEW_PR_COMMENTS = REVIEW_PR; // the designated review PR (#3): the only place a completed review is read from
 
 /** Completed independent review for one report, or why not. Never trusts an arbitrary marker comment.
  *  comments: [{id, created, issue, app, markers:[{report, revision, implementation}]}] from the designated PR only.
- *  ctx: {report, currentRevisionBlob(rev)->blob|null, currentBlob, implShas:[...], sources:{github:'ok'|'failed'}} */
+ *  ctx: {report, currentRevisionBlob(rev)->blob|null, currentBlob, implShas:[...], sources:{github:'ok'|'failed'}, legacyPackets?}
+ *  With ctx.legacyPackets (review-submit.sh packet evidence) a legacy marker counts only when `historical-identified`; an `ambiguous` one is
+ *  recorded (status 'ambiguous') and never counts as a review (Nathan amendment 1). Without it the old behaviour is kept (unit-test fixtures). */
 export function reviewVerdict(comments, ctx) {
   const related = ctx.related || (() => false); // related(a, b): one commit is an ancestor of the other (queue-merge sha vs the code commit a review cites)
   if (ctx.sources?.github !== 'ok') return { status: 'unknown', why: 'GitHub review data unavailable (not evidence of no review)' };
-  let outdated = null;
+  let outdated = null, ambiguous = null;
   for (const c of comments) {
     if (c.issue !== REVIEW_PR_COMMENTS) continue;
-    if (!TRUSTED_REVIEW_APPS.includes(c.app)) continue;
+    if (!isTrusted(c)) continue; // channel + app + AUTHOR (owner login)
     for (const m of c.markers) {
       if (m.report !== ctx.report) continue;
+      if (ctx.legacyPackets && classifyLegacy(m, ctx.legacyPackets).class === 'ambiguous') { ambiguous = ambiguous || { status: 'ambiguous', id: c.id, created: c.created, why: 'legacy marker not tied to a result request by packet evidence; counts for nothing' }; continue; }
       const same = ctx.currentBlob && ctx.currentRevisionBlob(m.revision) === ctx.currentBlob;
       const implOk = !ctx.implShas.length || ctx.implShas.some(s => m.implementation && (m.implementation.startsWith(s) || s.startsWith(m.implementation) || related(m.implementation, s)));
       if (same && implOk) return { status: 'complete', id: c.id, created: c.created };
       outdated = outdated || { status: 'outdated', id: c.id, created: c.created, why: same ? 'implementation SHA differs' : 'reviewed an earlier report revision' };
     }
   }
-  return outdated || { status: 'none' };
+  return outdated || ambiguous || { status: 'none' };
 }
 
 /** Does this landed request still owe validation or dogfooding? Then deployment must not mark it finished. */
@@ -56,7 +61,7 @@ export function usableBranches(names, { failedNames, supersededFailed, readyCont
  *  that START WITH the expected shas (no blob equivalence, no latest-wins). Returns the matching comment or null. */
 export function exactReviewMatch(comments, { report, revision, implementation }, related = () => false) {
   for (const c of comments) {
-    if (c.issue !== REVIEW_PR_COMMENTS || !TRUSTED_REVIEW_APPS.includes(c.app)) continue;
+    if (!isTrusted(c)) continue; // channel + app + AUTHOR (owner login)
     for (const m of c.markers) {
       if (m.report === report && m.revision?.startsWith(revision) && (m.implementation?.startsWith(implementation) || (m.implementation && related(m.implementation, implementation)))) return { id: c.id, created: c.created };
     }

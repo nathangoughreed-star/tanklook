@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { STAGE, REVIEW_PR_COMMENTS, reviewVerdict, lifecycle, freshnessFlag, usableBranches, isDuplicateRequeue } from './current-sync-lib.mjs';
+import { commentFromGithub, readPackets, classifyLegacy, buildExchanges, scopeRounds } from './lib/exchange.mjs';
 
 const WRITE = process.argv.includes('--write') && !process.argv.includes('--json');
 const JSON_OUT = process.argv.includes('--json');
@@ -31,10 +32,14 @@ try {
   const r = await fetch(`https://api.github.com/repos/${REPO}/issues/${REVIEW_PR_COMMENTS}/comments?per_page=100`, { headers: { 'User-Agent': 'tanklook-sync', Accept: 'application/vnd.github+json' } });
   if (r.ok) {
     sources.github = 'ok';
-    for (const c of await r.json()) comments.push({ id: c.id, created: c.created_at, issue: REVIEW_PR_COMMENTS, app: c.performed_via_github_app?.slug || null,
-      markers: [...(c.body || '').matchAll(/<!--\s*yourarium-review\s+report=(\S+)\s+revision=(\S+)\s+implementation=(\S+)\s*-->/g)].map(m => ({ report: m[1], revision: m[2], implementation: m[3] })) });
+    for (const c of await r.json()) comments.push(commentFromGithub(c, REVIEW_PR_COMMENTS)); // the ONE shared parser (scripts/lib/exchange.mjs): quoted markers are invisible
   }
 } catch { /* stays failed */ }
+
+// packet evidence from the review branch: legacy review-submit.sh packets (to classify legacy markers) and typed exchange packets (the requests)
+git('fetch -q origin review/wi1-pilot');
+const { legacyPackets, requests: exchangeRequests } = readPackets(git);
+const legacyReviews = comments.flatMap(c => c.markers.map(m => ({ ...m, comment: c.id, created: c.created, app: c.app, ...classifyLegacy(m, legacyPackets) })));
 
 const CP = 'research/chatgpt/current.json', LP = 'research/chatgpt/lanes.json';
 const cur = JSON.parse(readFileSync(CP, 'utf8')), lanes = JSON.parse(readFileSync(LP, 'utf8'));
@@ -74,9 +79,10 @@ for (const [id, e] of Object.entries(cur.entries)) {
     for (const p of new Set([...text.matchAll(/research\/[\w.\-/]+\.md/g)].map(m => m[0]))) {
       const blob = git(`rev-parse origin/main:${p}`);
       const implShas = [...text.matchAll(/\b[0-9a-f]{8,40}\b/g)].map(m => m[0]).filter(exists);
-      const v = reviewVerdict(comments, { report: p, currentBlob: blob, currentRevisionBlob: rev => git(`rev-parse ${rev}:${p}`), implShas, sources, related: (a, b) => exists(a) && exists(b) && (isAnc(a, b) || isAnc(b, a)) });
+      const v = reviewVerdict(comments, { report: p, currentBlob: blob, currentRevisionBlob: rev => git(`rev-parse ${rev}:${p}`), implShas, sources, related: (a, b) => exists(a) && exists(b) && (isAnc(a, b) || isAnc(b, a)), legacyPackets });
       if (v.status === 'complete') flag('discrepancy', `${id}: ChatGPT review of ${p} COMPLETE for the current revision (PR#3 comment ${v.id}, ${v.created}) but the entry still waits on ChatGPT`);
       else if (v.status === 'outdated') flag('info', `${id}: a review of ${p} exists (comment ${v.id}) but it does not match the current revision/implementation: ${v.why}; still waiting`);
+      else if (v.status === 'ambiguous') flag('info', `${id}: a legacy review marker for ${p} exists (comment ${v.id}) but no review-submit.sh result packet ties it to a request: AMBIGUOUS, counts for nothing; still waiting`);
       else if (v.status === 'unknown') flag('unknown', `${id}: review state of ${p} UNKNOWN: ${v.why}`);
     }
   }
@@ -103,12 +109,28 @@ if (sources.github === 'ok') for (const pk of packets) {
   if (!reviewed && !watched) flag('missed-transition', `packet ${pk.split('/').pop()}: no ChatGPT review yet and no live watcher registered for ${rep} on this machine (nothing will wake the lane when the review arrives)`);
 }
 for (const n of failedNames.filter(n => /^state-/.test(n))) if (!supersededFailed(n)) flag('queue', `operational-state update failed/${n} did not land (re-run state-set --wait)`);
+// typed exchanges (research|investigation|plan|result|verification): state per request; observational only (never sends or triggers)
+const exchanges = buildExchanges({ requests: exchangeRequests, comments, legacy: legacyReviews, nowMs: now, liveKeys: observed.watchers.filter(w => w.alive && w.kind === 'exchange').map(w => w.ref) });
+for (const e of exchanges) {
+  const watched = observed.watchers.some(w => w.alive && w.kind === 'exchange' && w.ref === e.key);
+  if (sources.github === 'ok' && e.status === 'sent' && !watched) flag('missed-transition', `exchange ${e.key} seq ${e.seq}: sent, no reply yet and no live watcher registered on this machine (nothing will wake the owner when it arrives)`);
+  if (e.headerFlags?.length) flag('info', `exchange ${e.key} seq ${e.seq}: request header FLAGGED (${e.headerFlags.join(', ')}): a route or procedure was defaulted rather than supplied`);
+  if (e.status === 'blocked') flag('info', `exchange ${e.key} seq ${e.seq}: BLOCKED (${e.reason})`);
+  if (e.status === 'response') flag('info', `exchange ${e.key} seq ${e.seq}: a reply exists but does not validate (${e.reason})`);
+}
+for (const [scope, r] of Object.entries(scopeRounds(exchanges))) if (r.exceeds) flag('info', `exchange scope ${scope}: more than one targeted verification (one review plus one correction, then stop or ask)`);
+for (const c of comments) if (c.app && c.malformed?.length) flag('info', `PR#3 comment ${c.id}: ${c.malformed.length} malformed swp-exchange marker(s) ignored (${c.malformed[0].reason})`);
+// (c)/(d): legacy packets past the window with no reply are BLOCKED (visible row, no automatic resend); a marker VARIANT (chatgpt-review:) is historical evidence of a review only
+const variantReports = new Set(comments.flatMap(c => (c.variants || []).map(v => v.report).filter(Boolean)));
+for (const v of comments.flatMap(c => (c.variants || []).map(x => ({ ...x, comment: c.id })))) flag('info', `PR#3 comment ${v.comment}: marker variant "chatgpt-review:" for ${v.report || '?'} recorded as HISTORICAL; it clears no gate`);
+const unansweredLegacy = legacyPackets.filter(p => p.structured && p.at && now - Date.parse(p.at) > 240 * 60000 && !comments.some(c => c.markers.some(m => m.report === p.report)) && !variantReports.has(p.report));
+if (sources.github === 'ok' && unansweredLegacy.length) flag('info', `${unansweredLegacy.length} legacy review packet(s) have no review marker and are past the 240 min window: BLOCKED, not resent automatically (${unansweredLegacy.slice(0, 5).map(p => p.file.split('/').pop()).join(', ')}${unansweredLegacy.length > 5 ? ', ...' : ''}); the owner decides, one packet at a time`);
 const seen = new Set(), uniq = flags.filter(f => !seen.has(f.text) && seen.add(f.text));
 if (WRITE) { cur.synced = new Date().toISOString(); writeFileSync(CP, JSON.stringify(cur, null, 2) + '\n'); }
 if (JSON_OUT) {
   console.log(JSON.stringify({ generated: new Date().toISOString(), sources, main: git('rev-parse origin/main'), live: live ? { sha: live.sha, n: live.n } : null,
     observed, queue: { ready: readyNames, failed: failedNames.map(n => ({ name: n, superseded: supersededFailed(n) })) },
-    reviews: comments.flatMap(c => c.markers.map(m => ({ ...m, comment: c.id, created: c.created, app: c.app }))), advanced, flags: uniq }, null, 2));
+    reviews: legacyReviews, exchanges, blockedLegacyPackets: sources.github === 'ok' ? unansweredLegacy.map(p => ({ packet: p.file, report: p.report, submitted: p.at })) : null, advanced, flags: uniq }, null, 2));
 } else {
   console.log(`current-sync: ${Object.keys(cur.entries).length} entries, ${lanes.lanes.length} registered lanes, ${advanced.length} git-derived advances${WRITE ? ' (written)' : ' (not written; use --write)'}, ${uniq.length} flags; sources git=${sources.git} live=${sources.live} github=${sources.github}`);
   for (const a of advanced) console.log('  ADVANCE ' + a);
