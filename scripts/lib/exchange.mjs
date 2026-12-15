@@ -38,11 +38,11 @@ export const shaMatch = (a, b) => typeof a === 'string' && typeof b === 'string'
 // ---------- text scanning: what a reader can actually see as a reply ----------
 /** Lines of a comment/packet body that are NOT inside a code fence, a quote block, an indented code block, and with inline code spans removed. */
 export function visibleLines(body) {
-  const out = []; let fence = null;
+  const out = []; let fence = null; // fence = {ch, len} of the OPENING run: only a run of the same character, at least as long, with nothing after it, closes it
   for (const raw of String(body || '').split(/\r?\n/)) {
-    const f = raw.match(/^\s*(`{3,}|~{3,})/);
-    if (f) { if (!fence) fence = f[1][0]; else if (f[1][0] === fence) fence = null; continue; }
-    if (fence) continue;
+    if (fence) { const c = raw.match(/^\s*(`{3,}|~{3,})\s*$/); if (c && c[1][0] === fence.ch && c[1].length >= fence.len) fence = null; continue; }
+    const f = raw.match(/^\s*(`{3,}|~{3,})(.*)$/);
+    if (f && !(f[1][0] === '`' && f[2].includes('`'))) { fence = { ch: f[1][0], len: f[1].length }; continue; } // a backtick fence's info string holds no backtick (else it is an inline span)
     if (/^\s*>/.test(raw) || /^( {4}|\t)/.test(raw)) continue;
     out.push(raw.replace(/(`+)[\s\S]*?\1/g, ''));
   }
@@ -108,7 +108,8 @@ export function parseBody(body) {
   const exchange = [], malformed = [], claims = [], notices = [];
   for (const ln of lines) {
     // reviewer MALFORMED-REQUEST NOTICE `<!-- swp-exchange-malformed job= type= request= seq= reason= -->`: never a reply, never a parse error; from the trusted reviewer it stops the automatic retry
-    const mn = /<!--\s*swp-exchange-malformed\s+([^>]*?)-->/.exec(ln); if (mn) { const g = k => (new RegExp(`\\b${k}=(\\S+)`).exec(mn[1]) || [])[1] || null; notices.push({ job: g('job'), type: g('type'), request: g('request'), seq: g('seq') ? Number(g('seq')) : null, reason: g('reason') }); continue; }
+    // Only an OWN-LINE notice with every field present and valid (job, type, request, seq, reason) is a notice; a prose-embedded or incomplete one is ignored (never a signal, never malformed).
+    if (/swp-exchange-malformed/.test(ln)) { const n = parseNotice(ln); if (n) notices.push(n); continue; }
     // reviewer CLAIM line `<!-- swp-exchange-claim request=<id> seq=<n> -->` (overlapping runs): recorded, never a reply, never malformed, never a verdict
     const cl = /^\s*<!--\s*swp-exchange-claim\s+([^>]*?)-->\s*$/.exec(ln) || /<!--\s*swp-exchange-claim\b/.exec(ln); if (cl) { claims.push(parseClaim(cl[1] || '')); continue; }
     if (!/swp-exchange(?![-\w])/.test(ln) || !/<!--/.test(ln)) continue;
@@ -118,6 +119,12 @@ export function parseBody(body) {
     const v = validateMarker(p.attrs); if (v.ok) exchange.push(v.marker); else malformed.push({ reason: v.reason, ...named });
   }
   return { legacy, variants, exchange, malformed, claims, notices };
+}
+function parseNotice(ln) {
+  const m = /^\s*<!--\s*swp-exchange-malformed\s+([^>]*?)\s*-->\s*$/.exec(ln); if (!m) return null;
+  const a = {}; for (const tok of m[1].split(/\s+/).filter(Boolean)) { const i = tok.indexOf('='); if (i < 1) return null; const k = tok.slice(0, i); if (!['job', 'type', 'request', 'seq', 'reason'].includes(k) || k in a) return null; a[k] = tok.slice(i + 1); }
+  if (!ID_RE.test(a.job || '') || !TYPES.includes(a.type) || !ID_RE.test(a.request || '') || !/^[1-9]\d{0,3}$/.test(a.seq || '') || !/^[A-Za-z0-9._:-]{1,120}$/.test(a.reason || '')) return null;
+  return { job: a.job, type: a.type, request: a.request, seq: Number(a.seq), reason: a.reason };
 }
 /** A VALID claim (WORKFLOW 3a lifecycle step 2): `<!-- swp-exchange-claim v=1 job= type= request= seq= binds= -->` on its own line. Anything else (old short form, no binds, extra fields)
  *  is recorded as invalid and never counts as the review-active signal. -> {valid, job,type,request,seq,binds} | {valid:false} */
@@ -167,12 +174,12 @@ export const REPO = 'nathangoughreed-star/tanklook';
 /** A reply is trusted only on channel (PR #3) + app + AUTHOR. */
 export const isTrusted = c => c.issue === REVIEW_PR && TRUSTED_APPS.includes(c.app) && typeof c.author === 'string' && TRUSTED_LOGINS.includes(c.author.toLowerCase());
 const trusted = isTrusted;
-function bindsOk(req, m) {
+function bindsOk(req, m, { alias = true } = {}) { // alias=false: EXACT binds (a claim never uses the response-only landed alias)
   for (const k of BIND_KEYS[req.type]) {
     const want = req.binds[k], got = m.binds[k];
     if (NONSHA[k]) { if (want !== got) return `bind ${k} differs`; continue; }
     if (!shaEq(want, got)) {
-      if (k === 'impl' && req.landed && shaEq(req.landed, got)) continue; // the ONE alias: the explicit queue-merge sha of the same content
+      if (alias && k === 'impl' && req.landed && shaEq(req.landed, got)) continue; // the ONE alias: the explicit queue-merge sha of the same content
       return `bind ${k} differs`;
     }
   }
@@ -181,15 +188,19 @@ function bindsOk(req, m) {
 /** Does a trusted RESPONSE marker satisfy this request? Same job + type + request id + seq + every bind, from the trusted app on the designated PR.
  *  req = {job,type,request,seq,binds,landed?}. -> {status:'validated',id,created,verdict} | {status:'response',why,id} (a same-key reply that does not validate) | null.
  *  Replies of another type or request id are invisible here: a reply satisfies ONLY its own type. */
-export function matchResponse(comments, req) {
+export function matchResponse(comments, req, { since = null } = {}) {
+  // since (iso, optional): the FIRST delivery time of this request; a reply that predates it is not an answer to this submission. Unknown stays unchecked (never guessed).
+  const t0 = since ? Date.parse(since) : NaN;
   let stale = null;
   for (const c of comments) {
     if (!trusted(c)) continue;
+    if (!Number.isNaN(t0) && Date.parse(c.created) < t0) continue;
     for (const m of c.exchange || []) {
       if (m.role !== 'response' || m.job !== req.job || m.type !== req.type || m.request !== req.request) continue;
       const why = m.seq !== req.seq ? `reply is for seq ${m.seq}, request is seq ${req.seq}` : bindsOk(req, m);
       if (!why) return { status: 'validated', id: c.id, created: c.created, verdict: m.verdict };
-      stale = stale || { status: 'response', why, id: c.id, created: c.created, verdict: m.verdict };
+      const s1 = { status: 'response', why, id: c.id, created: c.created, verdict: m.verdict, otherSeq: m.seq !== req.seq };
+      if (!stale || (stale.otherSeq && !s1.otherSeq)) stale = s1; // a same-seq failing reply outranks a reply to another seq
     }
   }
   return stale;
@@ -223,11 +234,13 @@ export function buildExchanges({ requests, comments, legacy = [], nowMs = Date.n
     const higher = sameId.filter(o => o.seq > r.seq);
     const byRef = requests.find(o => o.job === r.job && o.type === r.type && o !== r && o.supersedesRef && o.supersedesRef.request === r.request && o.supersedesRef.seq === r.seq);
     const superseded = higher.length ? higher.map(o => o.seq).sort((a, b) => a - b)[0] : byRef ? `${byRef.request}#${byRef.seq}` : null;
-    const m = matchResponse(comments, r);
+    const firstSub = requests.filter(o => o.key === r.key && o.seq === r.seq && o.submitted).map(o => o.submitted).sort()[0] || null;
+    const m = matchResponse(comments, r, { since: firstSub });
+    const stale = m?.status === 'response' && m.otherSeq; // a reply to ANOTHER seq is a diagnostic, never an outcome for this seq (R3-03)
     let status, reason = null, operationalIssue = false;
     if (superseded != null) { status = 'blocked'; reason = `superseded by ${typeof superseded === 'number' ? 'seq ' + superseded : superseded}`; }
     else if (m?.status === 'validated') status = 'validated';
-    else if (m) { status = 'response'; reason = m.why; operationalIssue = true; }
+    else if (m && !stale) { status = 'response'; reason = m.why; operationalIssue = true; }
     else if (r.timeoutMin != null && r.submitted && nowMs - Date.parse(r.submitted) > r.timeoutMin * 60000) { status = 'blocked'; 
       if ((r.attempt || 1) >= 2) { reason = `retry (attempt 2) also timed out after ${r.timeoutMin} min: BLOCKED, recorded as an operational issue for the coordinator; no further resend, not escalated to Nathan automatically`; operationalIssue = true; }
       else reason = `timeout after ${r.timeoutMin} min with no reply: blocked (the automatic retry reconciles first, once)`; }
@@ -235,11 +248,12 @@ export function buildExchanges({ requests, comments, legacy = [], nowMs = Date.n
       const amb = r.report && legacy.find(l => l.class === 'ambiguous' && l.report === r.report);
       status = amb ? 'ambiguous' : 'sent';
       if (amb) reason = 'only an ambiguous legacy marker names this report; it satisfies no typed gate';
+      else if (stale) reason = `${m.why} (diagnostic only: this seq is still open)`;
     }
     if (status === 'sent' && !liveKeys.includes(r.key) && !r.submitted) status = 'due';
     const nValid = comments.reduce((n, c) => n + ((c.exchange || []).filter(x => x.role === 'response' && x.job === r.job && x.type === r.type && x.request === r.request && x.seq === r.seq).length && matchResponse([c], r)?.status === 'validated' ? 1 : 0), 0);
-    out.push({ job: r.job, type: r.type, request: r.request, key: r.key, seq: r.seq, attempt: r.attempt || 1, headerFlags: (r.headerFlags || sameId.flatMap(o => o.headerFlags || [])), supersedeCheck: r.supersedeCheck || sameId.map(o => o.supersedeCheck).find(Boolean) || null, gate: m?.status === 'validated' ? gateEffect(r.type, m.verdict) : null, operationalIssue, escalateToNathan: false, duplicateReplies: Math.max(0, nValid - 1), status, reason, binds: r.binds, report: r.report, packet: r.packet || null, submitted: r.submitted || null,
-      verdict: m?.status === 'validated' ? m.verdict : null, response: m ? { comment: m.id, created: m.created, validated: m.status === 'validated' } : null,
+    out.push({ job: r.job, type: r.type, request: r.request, key: r.key, seq: r.seq, attempt: r.attempt || 1, headerFlags: (r.headerFlags || sameId.flatMap(o => o.headerFlags || [])), supersedeCheck: r.supersedeCheck || sameId.map(o => o.supersedeCheck).find(Boolean) || null, gate: m?.status === 'validated' ? gateEffect(r.type, m.verdict) : null, operationalIssue, escalateToNathan: false, duplicateReplies: Math.max(0, nValid - 1), status, reason, timeoutMin: r.timeoutMin, binds: r.binds, report: r.report, packet: r.packet || null, submitted: r.submitted || null,
+      verdict: m?.status === 'validated' ? m.verdict : null, response: m && !stale ? { comment: m.id, created: m.created, validated: m.status === 'validated' } : null,
       reviewRound: r.type === 'verification' ? { of: r.binds.of, fresh: false } : { fresh: true } });
   }
   return out;
@@ -261,32 +275,47 @@ export function scopeRounds(exchanges) {
 /** Requests on the review-pr transport that are still open: typed exchanges in state `sent`, plus unanswered legacy packets younger than the timeout.
  *  Blocked (timeout/superseded) and answered requests are not in flight. -> [{kind,key,since}] */
 export function inFlight({ requests, comments, legacyPackets = [], nowMs = Date.now(), legacyWindowMin = DEFAULT_TIMEOUT_MIN }) {
-  const out = buildExchanges({ requests, comments, nowMs }).filter(e => e.status === 'sent').map(e => ({ kind: 'exchange', key: `${e.key}#${e.seq}`, since: e.submitted }));
+  // `sent`, plus an attempt-1 request that timed out but is still inside its recovery window (one claim extension = 2 timeouts from submission) awaiting the single retry: not yet free (R3-03)
+  const recovering = e => e.status === 'blocked' && e.attempt === 1 && /^timeout/.test(e.reason || '') && e.submitted && nowMs - Date.parse(e.submitted) <= 2 * (e.timeoutMin ?? DEFAULT_TIMEOUT_MIN) * 60000;
+  const out = buildExchanges({ requests, comments, nowMs }).filter(e => e.status === 'sent' || recovering(e)).map(e => ({ kind: 'exchange', key: `${e.key}#${e.seq}`, since: e.submitted }));
   const answered = r => comments.some(c => c.markers.some(m => m.report === r) || (c.variants || []).some(v => v.report === r));
   for (const p of legacyPackets) if (p.structured && p.at && nowMs - Date.parse(p.at) <= legacyWindowMin * 60000 && !answered(p.report)) out.push({ kind: 'legacy', key: p.file, since: p.at });
   return out;
 }
+export const MAX_COMMENT_PAGES = 50; // 5000 comments: far beyond any real inbox; exceeding it is an error, never a silent truncation
+/** ALL PR #3 comments, following pagination to the end. A failed page or an unfinished pagination THROWS: it is never returned as a short or empty list. */
 export async function fetchReviewComments(fetchFn = globalThis.fetch) {
-  const r = await fetchFn(`https://api.github.com/repos/${REPO}/issues/${REVIEW_PR}/comments?per_page=100`, { headers: { 'User-Agent': 'tanklook-exchange', Accept: 'application/vnd.github+json' } });
-  if (!r.ok) throw new Error('github ' + r.status);
-  return (await r.json()).map(c => commentFromGithub(c, REVIEW_PR));
+  const all = [];
+  for (let page = 1; page <= MAX_COMMENT_PAGES; page++) {
+    const r = await fetchFn(`https://api.github.com/repos/${REPO}/issues/${REVIEW_PR}/comments?per_page=100&page=${page}`, { headers: { 'User-Agent': 'tanklook-exchange', Accept: 'application/vnd.github+json' } });
+    if (!r.ok) throw new Error('github ' + r.status);
+    const rows = await r.json(); if (!Array.isArray(rows)) throw new Error('github: comments page is not a list');
+    all.push(...rows);
+    const link = r.headers?.get ? r.headers.get('link') : null;
+    const more = link !== null && link !== undefined ? /rel="next"/.test(link) : rows.length >= 100; // no Link header at all: a full page means there may be more
+    if (!more) return all.map(c => commentFromGithub(c, REVIEW_PR));
+  }
+  throw new Error(`github: more than ${MAX_COMMENT_PAGES} pages of comments; pagination not complete`);
 }
 
 // ---------- ONE automatic retry, reconciled first (Nathan C3 2026-12-15; WORKFLOW 3a) ----------
 /** The only OBSERVABLE sign that a review is running: a VALID claim (see parseClaim), bounded in age. */
 export function reviewActive(comments, req, attemptAnnouncedIso, { nowMs = Date.now(), timeoutMin = DEFAULT_TIMEOUT_MIN, attempt = 1 } = {}) {
-  // The ONLY signal is a VALID claim (3a): trusted provenance, posted after the request, same job/type/request/seq and EVERY bind as the request (the rule a reply obeys),
-  // and no older than one timeout at reconcile time. Prose, malformed, quoted, stale, other-type/seq/revision claims never delay the retry.
-  return comments.some(c => isTrusted(c) && Date.parse(c.created) > Date.parse(attemptAnnouncedIso || 0) && nowMs - Date.parse(c.created) <= timeoutMin * 60000
-    && (c.claims || []).some(k => k.valid && k.job === req.job && k.type === req.type && k.request === req.request && k.seq === req.seq && k.attempt === attempt && !bindsOk(req, { binds: k.binds })));
+  // The ONLY signal is a VALID claim (3a): trusted provenance, posted after the request, same job/type/request/seq and EVERY bind EXACTLY (no landed alias: that is response-only),
+  // and no older than one timeout at reconcile time, and not dated in the future. The announcement time OF THIS ATTEMPT must be known: unknown means no signal (no fallback to another attempt).
+  const t0 = attemptAnnouncedIso ? Date.parse(attemptAnnouncedIso) : NaN; if (Number.isNaN(t0)) return false;
+  const SKEW = 5 * 60000;
+  return comments.some(c => { const t = Date.parse(c.created); return isTrusted(c) && !Number.isNaN(t) && t > t0 && t <= nowMs + SKEW && nowMs - t <= timeoutMin * 60000
+    && (c.claims || []).some(k => k.valid && k.job === req.job && k.type === req.type && k.request === req.request && k.seq === req.seq && k.attempt === attempt && !bindsOk(req, { binds: k.binds }, { alias: false })); });
 }
 /** Reconcile before any retry. Order: valid reply (answered) -> review active (wait one more timeout) -> superseded seq or newer bound revision -> retry exactly once.
  *  A retry keeps job/type/request/seq/binds and sets attempt 2: never delivered -> resend; delivered but unanswered -> re-announce (no new content). Attempt 2 timing out = BLOCKED. */
-export function reconcile({ req, attempt = 1, delivered = true, comments = [], superseded = false, newerRevision = false, active = false, extended = false, revisionCheckable = false, submittedIso = null }) { // revision checkability is UNKNOWN unless the caller positively establishes it (path present AND lookup done): Nathan 12-15
-  const m = matchResponse(comments, req);
+export function reconcile({ req, attempt = 1, delivered = true, comments = [], superseded = false, newerRevision = false, active = false, extended = false, revisionCheckable = false, submittedIso = null, readable = true }) { // revision checkability is UNKNOWN unless the caller positively establishes it (path present AND lookup done): Nathan 12-15
+  const m = matchResponse(comments, req, { since: submittedIso });
   const supersedeCheck = revisionCheckable ? 'checked (seq and bound revision)' : 'supersede not checked (seq only: no report= path to look up the revision)'; // never recorded as "not superseded" when it could not run (T8g)
   const R = d => ({ ...d, supersedeCheck });
   if (m?.status === 'validated') return R({ action: 'none', state: 'answered', code: 0, escalateToNathan: false });
+  if (!readable) return R({ action: 'none', state: 'unreadable', code: 25, operationalIssue: true, escalateToNathan: false, reason: 'a source read (git or GitHub) failed: delivery and revision state are UNKNOWN; nothing resent, nothing cleared (retry the check)' });
   // A reply from the trusted reviewer to THIS request that fails validation (wrong bind or seq, or a malformed marker) STOPS the retry: re-announcing could make the reviewer
   // review the same request twice. It is recorded as an operational issue for the coordinator to read; not escalated to Nathan automatically.
   // Only a reply or notice posted AFTER this seq was first sent, naming this request id, and contradicting none of its job/type/seq counts (a missing field is no contradiction): a reply to an EARLIER seq never blocks recovery.
@@ -317,6 +346,7 @@ export function gateEffect(type, verdict, { checked = false, currency = 'unknown
   const no = why => ({ receipt: true, clears: false, why });
   if (type === 'research') return no('research gates nothing; its output is cited evidence');
   if (type === 'verification') return no('a verification never clears a gate: it only closes the findings it names');
+  if (!VERDICTS.includes(verdict)) return no(`unsupported verdict ${verdict}`);
   if (!checked) return no('receipt only: the coordinator has not recorded the checks (evidence, policy text, bound revisions)');
   if (currency !== 'current') return no(`bound revisions are ${currency}: an unknown or stale revision never clears a gate`);
   if ((flags || []).length && !flagsResolved) return no(`defaulted header values (${flags.join(', ')}) are not resolved`);
@@ -353,29 +383,33 @@ export function resumeInfo({ type, lane, coordinator }) {
 // ---------- git helpers (injected git) ----------
 export const REVIEW_BRANCH = 'origin/review/wi1-pilot';
 export const PACKET_DIR = 'research/chatgpt/';
-/** Latest commit (time, subject) per file under the packet dir, from ONE log call. */
-export function packetCommits(git, ref = REVIEW_BRANCH) {
-  const out = git(`log --format=%x01%cI%x09%s --name-only ${ref} -- ${PACKET_DIR}`) || '', map = {};
+function readLog(git, ref) {
+  const out = git(`log --format=%x01%cI%x09%s --name-only ${ref} -- ${PACKET_DIR}`), map = {};
+  if (out === null || out === undefined) return { map, ok: false }; // a FAILED read, distinct from an empty log
   for (const blk of out.split('\x01').filter(Boolean)) { const [head, ...files] = blk.split('\n'); const [at, ...s] = head.split('\t'); for (const f of files.map(x => x.trim()).filter(Boolean)) if (!map[f]) map[f] = { at, subject: s.join('\t') }; }
-  return map;
+  return { map, ok: true };
 }
+/** Latest commit (time, subject) per file under the packet dir, from ONE log call. */
+export function packetCommits(git, ref = REVIEW_BRANCH) { return readLog(git, ref).map; }
+/** -> { legacyPackets, requests, ok }: ok is false when the log or any packet read FAILED (so an empty result is not a checked absence). */
 export function readPackets(git, ref = REVIEW_BRANCH) {
-  const commits = packetCommits(git, ref), files = Object.keys(commits), legacyPackets = [], requests = [];
+  const { map: commits, ok: logOk } = readLog(git, ref), files = Object.keys(commits), legacyPackets = [], requests = []; let ok = logOk;
   for (const f of files) {
     const base = f.split('/').pop();
     const typed = /-exchange-packet-/.test(base), legacy = /review-packet/.test(base);
     if (!typed && !legacy) continue;
-    const text = git(`show ${ref}:${f}`) || '';
+    const got = git(`show ${ref}:${f}`); if (got === null || got === undefined) { ok = false; continue; }
+    const text = got;
     if (legacy) legacyPackets.push(parseLegacyPacket(f, text, commits[f].subject, commits[f].at));
     if (typed) for (const m of parseBody(text).exchange) if (m.role === 'request') requests.push({ ...m, packet: f, submitted: commits[f].at, headerFlags: ((/^Flags: (.+)$/m.exec(text) || [])[1] || '').split(/,\s*/).filter(Boolean), supersedeCheck: (/^Supersede check: (.+)$/m.exec(text) || [])[1] || null });
   }
-  return { legacyPackets, requests };
+  return { legacyPackets, requests, ok };
 }
 
 // ---------- CLI for review-submit.sh ----------
 //   node scripts/lib/exchange.mjs build-request --job J --type T --request ID --seq N --binds k:v,.. [--report P] [--supersedes X] [--timeout-min N] [--attempt 1|2] [--landed SHA]
 //   node scripts/lib/exchange.mjs header <same args> [--route R] [--phase P] [--scope S] [--procedure V]  -> the SWP-Request header text
-//   node scripts/lib/exchange.mjs reconcile <job/type/request/seq/binds/attempt/extended/report> -> JSON decision; exit 0 answered, 4 superseded, 2 blocked, 20 wait, 21 resend, 22 re-announce, 23 invalid reply or 24 malformed notice (retry stopped)
+//   node scripts/lib/exchange.mjs reconcile <job/type/request/seq/binds/attempt/extended/report> -> JSON decision; exit 0 answered, 4 superseded, 2 blocked, 20 wait, 21 resend, 22 re-announce, 23 invalid reply, 24 malformed notice (retry stopped) or 25 unreadable source (unknown, nothing resent)
 //        -> prints the request marker line, then the response template line
 //   node scripts/lib/exchange.mjs max-seq --job J --type T --request ID      -> prints the highest seq already on the review branch (0 if none)
 // Exit: 0 ok, 6 invalid.
@@ -401,24 +435,27 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       if (opt('route') && !ROUTES.includes(opt('route'))) { console.error(`route must be one of ${ROUTES.join('|')} ('automatic' is a transport kind, not a route)`); process.exit(6); }
       console.log(buildHeader(marker, { route: opt('route'), phase: opt('phase'), scope: opt('scope'), procedure: proc }));
     } else if (cmd === 'reconcile') {
-      git('fetch -q origin main'); git('fetch -q origin review/wi1-pilot');
-      const { requests } = readPackets(git);
+      const mainFetched = git('fetch -q origin main') !== null, revFetched = git('fetch -q origin review/wi1-pilot') !== null;
+      const { requests, ok: packetsOk } = readPackets(git);
+      const readable = revFetched && packetsOk; // a failed fetch or packet read is UNKNOWN, never an empty/checked state
       const seqN = Number(opt('seq')), mine0 = requests.filter(r => r.key === requestKey(opt('job'), opt('type'), opt('request')) && r.seq === seqN).sort((a, b) => a.attempt - b.attempt)[0];
       const { marker: req } = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: seqN, binds: opt('binds'), landed: opt('landed'), supersedes: seqN > 1 ? (mine0?.supersedes || opt('supersedes') || `${opt('request')}:${seqN - 1}`) : undefined });
       const mine = requests.filter(r => r.key === req.key && r.seq === req.seq), first = mine.sort((a, b) => a.attempt - b.attempt)[0];
       const superseded = requests.some(o => o.job === req.job && o.type === req.type && ((o.request === req.request && o.seq > req.seq) || (o.supersedesRef && o.supersedesRef.request === req.request && o.supersedesRef.seq === req.seq)));
       const docKey = ['brief', 'plan', 'report'].find(k => k in req.binds), rpath = opt('report');
-      const newerRevision = !!(rpath && docKey && (git(`log -1 --format=%H origin/main -- ${rpath}`) || req.binds[docKey]) && !shaMatch(git(`log -1 --format=%H origin/main -- ${rpath}`) || req.binds[docKey], req.binds[docKey]));
+      const head = rpath && docKey && mainFetched ? git(`log -1 --format=%H origin/main -- ${rpath}`) : null; // checkable only after a SUCCESSFUL lookup that found the path; no fallback to the bound revision
+      const revisionCheckable = !!(head && SHA40_RE.test(head)), newerRevision = revisionCheckable && !shaMatch(head, req.binds[docKey]);
       const comments = await fetchReviewComments();
-      const attemptN = Number(opt('attempt') || 1), announced = (mine.find(r => r.attempt === attemptN) || first)?.submitted;
-      const d = reconcile({ req, submittedIso: first?.submitted, revisionCheckable: !!(rpath && docKey), attempt: Number(opt('attempt') || 1), delivered: !!first, comments, superseded, newerRevision, active: reviewActive(comments, req, announced, { nowMs: Date.now(), timeoutMin: first?.timeoutMin ?? DEFAULT_TIMEOUT_MIN, attempt: attemptN }), extended: opt('extended') === '1' });
+      const attemptN = Number(opt('attempt') || 1), announced = mine.find(r => r.attempt === attemptN)?.submitted; // the actual attempt's time, or unknown (no attempt-1 fallback)
+      const d = reconcile({ req, submittedIso: first?.submitted, readable, revisionCheckable, attempt: attemptN, delivered: !!first, comments, superseded, newerRevision, active: reviewActive(comments, req, announced, { nowMs: Date.now(), timeoutMin: first?.timeoutMin ?? DEFAULT_TIMEOUT_MIN, attempt: attemptN }), extended: opt('extended') === '1' });
       console.log(JSON.stringify({ key: req.key, seq: req.seq, ...d })); process.exit(d.code);
     } else if (cmd === 'in-flight' || cmd === 'wait-clear') {
       // in-flight: print the open requests (exit 0 when none, 9 when some). wait-clear: poll until none (zero model tokens), or exit 2 = BLOCKED (never submit, never resend).
       const tmo = Number(opt('timeout-min') ?? DEFAULT_TIMEOUT_MIN) * 60000, poll = Math.max(1, Number(opt('poll-s') ?? 120)) * 1000, t0 = Date.now();
       for (;;) {
-        git('fetch -q origin review/wi1-pilot');
-        const { requests, legacyPackets } = readPackets(git); const open = inFlight({ requests, comments: await fetchReviewComments(), legacyPackets });
+        if (git('fetch -q origin review/wi1-pilot') === null) throw new Error('git fetch of the review branch failed: transport state unknown, not clear');
+        const { requests, legacyPackets, ok: packetsOk } = readPackets(git); if (!packetsOk) throw new Error('review branch packet read failed: transport state unknown, not clear');
+        const open = inFlight({ requests, comments: await fetchReviewComments(), legacyPackets });
         if (!open.length) { console.log('[]'); break; }
         if (cmd === 'in-flight') { console.log(JSON.stringify(open)); process.exit(9); }
         if (Date.now() - t0 >= tmo) { console.log(JSON.stringify(open)); process.exit(2); }

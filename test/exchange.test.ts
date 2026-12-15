@@ -17,7 +17,7 @@ const binds: Record<string, Record<string, string>> = { research: { brief: A }, 
 const baseMarker = (type: string, role = 'response', over: any = {}) => ({ role, job: 'yourarium', type, request: 'X1', seq: 1, binds: binds[type], verdict: role === 'response' ? (type === 'research' ? 'info' : 'accept') : null, report: null, supersedes: null, landed: null, ...over });
 const line = (type: string, role = 'response', over: any = {}) => formatMarker(baseMarker(type, role, over));
 const req = (type: string, over: any = {}) => buildRequest({ job: 'yourarium', type, request: 'X1', seq: 1, binds: binds[type], ...over }).marker;
-const gh = (body: string, o: any = {}) => commentFromGithub({ id: o.id ?? 1, created_at: '2026-12-15T10:00:00Z', body, performed_via_github_app: o.app === null ? null : { slug: o.app ?? 'chatgpt-codex-connector' }, user: o.author === null ? null : { login: o.author ?? 'nathangoughreed-star' } }, o.issue ?? 3);
+const gh = (body: string, o: any = {}) => commentFromGithub({ id: o.id ?? 1, created_at: o.at ?? '2030-01-01T00:00:00Z', body, performed_via_github_app: o.app === null ? null : { slug: o.app ?? 'chatgpt-codex-connector' }, user: o.author === null ? null : { login: o.author ?? 'nathangoughreed-star' } }, o.issue ?? 3);
 const verdictOf = (m: any) => m?.status ?? null;
 
 describe('marker grammar', () => {
@@ -234,7 +234,7 @@ describe('exchange state: duplicate, supersede, timeout, rounds', () => {
     let ex = buildExchanges({ requests: [r1, r2], comments: [stale], nowMs: Date.now() });
     expect(ex.find((e: any) => e.seq === 1)).toMatchObject({ status: 'blocked', reason: expect.stringMatching(/superseded by seq 2/), response: { validated: true } });
     expect(ex.find((e: any) => e.seq === 1).status).not.toBe('validated');
-    expect(ex.find((e: any) => e.seq === 2).status).toBe('response'); // the old reply is for seq 1: recorded, not valid for seq 2
+    expect(ex.find((e: any) => e.seq === 2).status).toBe('sent'); // the old reply is for seq 1: a diagnostic only, seq 2 stays open (R3-03)
     ex = buildExchanges({ requests: [r1, r2], comments: [stale, gh(line('plan-review', 'response', { seq: 2 }), { id: 2 })], nowMs: Date.now() });
     expect(ex.find((e: any) => e.seq === 2).status).toBe('validated');
   });
@@ -440,7 +440,7 @@ describe('one in flight (checked at submission)', () => {
     expect(X.inFlight({ requests: [sent()], comments: [], nowMs: now })).toHaveLength(1);
     expect(X.inFlight({ requests: [sent()], comments: [gh(line('plan-review'))], nowMs: now })).toHaveLength(0);
     expect(X.inFlight({ requests: [sent({ seq: 1 }), sent({ seq: 2, supersedes: 'X1:1' })], comments: [], nowMs: now })).toHaveLength(1);
-    expect(X.inFlight({ requests: [{ ...sent(), submitted: old }], comments: [], nowMs: now })).toHaveLength(0);
+    expect(X.inFlight({ requests: [{ ...sent(), submitted: new Date(now - 9 * 3600e3).toISOString() }], comments: [], nowMs: now })).toHaveLength(0); // past the whole recovery window
   });
   it('an unanswered legacy packet inside the window counts; an old one (blocked) or a replied/variant-reviewed one does not', () => {
     expect(X.inFlight({ requests: [], comments: [], legacyPackets: [lp()], nowMs: now })).toHaveLength(1);
@@ -462,6 +462,82 @@ describe('coordinator resumption (documented rule)', () => {
   });
 });
 
+
+describe('QA-R3 correction (R3-01..R3-06)', () => {
+  const rq = req('plan-review'), now = Date.now(), recent = new Date(now - 60e3).toISOString();
+  const resp = (o: any = {}) => gh(line('plan-review', 'response', o), { id: 77 });
+  const cl = (o: any = {}) => { const x: any = { ...rq, ...o }; return `<!-- swp-exchange-claim v=1 job=${x.job} type=${x.type} request=${x.request} seq=${x.seq} attempt=${x.attempt ?? 1} binds=${Object.entries(x.binds).map(([k, v]) => k + ':' + v).join(',')} -->`; };
+  const page = (n: number, extra: any[] = []) => [...Array.from({ length: n }, (_, i) => ({ id: 1000 + i, created_at: '2026-12-15T09:00:00Z', body: 'chatter', user: { login: 'someone' } })), ...extra];
+  const resp1 = (rows: any, link: string | null, ok = true) => ({ ok, status: ok ? 200 : 502, headers: { get: (h: string) => (h.toLowerCase() === 'link' ? link : null) }, json: async () => rows });
+
+  it('R3-01: pagination is followed to the end (a current reply on page 2 is seen); a failed or never-ending pagination throws, never a short list', async () => {
+    const reply = { id: 5000, created_at: '2030-01-01T00:00:00Z', body: line('plan-review'), performed_via_github_app: { slug: 'chatgpt-codex-connector' }, user: { login: 'nathangoughreed-star' } };
+    const urls: string[] = [];
+    const ok = async (u: string) => { urls.push(u); return /page=1\b/.test(u) ? resp1(page(100), '<x?page=2>; rel="next"') : resp1([reply], '<x?page=1>; rel="prev"'); };
+    const all = await X.fetchReviewComments(ok); expect(all).toHaveLength(101); expect(urls).toHaveLength(2);
+    expect(matchResponse(all, rq)).toMatchObject({ status: 'validated', id: 5000 });
+    await expect(X.fetchReviewComments(async (u: string) => (/page=1\b/.test(u) ? resp1(page(100), '<x>; rel="next"') : resp1([], null, false)))).rejects.toThrow(/github 502/);
+    await expect(X.fetchReviewComments(async () => resp1(page(100), '<x>; rel="next"'))).rejects.toThrow(/pagination not complete/);
+  });
+
+  it('R3-02: a failed git read is UNKNOWN: readPackets/packetCommits report ok=false, and reconcile on an unreadable source resends nothing', () => {
+    expect(X.readPackets(() => null).ok).toBe(false);
+    expect(X.readPackets(() => '').ok).toBe(true); // a successful EMPTY log is a real (checked) absence
+    const d = X.reconcile({ req: rq, delivered: false, readable: false, revisionCheckable: false });
+    expect(d).toMatchObject({ action: 'none', state: 'unreadable', code: 25, operationalIssue: true }); expect(d.retry).toBeUndefined();
+    expect(X.reconcile({ req: rq, delivered: false, readable: false, comments: [gh(line('plan-review'))] }).state).toBe('answered'); // a reply actually read still counts
+  });
+
+  it('R3-03: a reply to an earlier seq is a diagnostic only: the current seq stays in flight; an attempt-1 timeout awaiting its single retry still holds the slot, for a bounded window', () => {
+    const r2 = { ...req('plan-review', { seq: 2, supersedes: 'X1:1' }), packet: 'p', submitted: recent };
+    const old1 = resp({ seq: 1 });
+    expect(buildExchanges({ requests: [r2], comments: [old1], nowMs: now })[0]).toMatchObject({ status: 'sent', response: null });
+    expect(X.inFlight({ requests: [r2], comments: [old1], nowMs: now })).toHaveLength(1);
+    expect(X.reconcile({ req: r2, delivered: true, comments: [old1], submittedIso: recent }).action).toBe('reannounce'); // components now agree
+    const at = (h: number) => ({ ...r2, submitted: new Date(now - h * 3600e3).toISOString() });
+    expect(X.inFlight({ requests: [at(5)], comments: [], nowMs: now })).toHaveLength(1); // timed out (240 min) but inside one extension + retry window
+    expect(X.inFlight({ requests: [at(9)], comments: [], nowMs: now })).toHaveLength(0);
+    expect(X.inFlight({ requests: [{ ...at(5), attempt: 2 }], comments: [], nowMs: now })).toHaveLength(0); // attempt 2 timed out = finally blocked
+  });
+
+  it('R3-04: a claim needs a known time for its own attempt, exact binds (no landed alias), and no future date', () => {
+    const L = 'c'.repeat(40), rl = req('result-review', { landed: L }), SUB = '2026-12-15T11:00:00Z', NOW = Date.parse('2026-12-15T12:30:00Z');
+    const clr = (impl: string) => cl({ ...rl, binds: { ...rl.binds, impl } });
+    const act = (body: string, at: string, announced: any = SUB, r = rl) => { const c = gh(body); c.created = at; return X.reviewActive([c], r, announced, { nowMs: NOW, timeoutMin: 240, attempt: 1 }); };
+    expect(act(clr(I), '2026-12-15T12:00:00Z')).toBe(true);
+    expect(act(clr(L), '2026-12-15T12:00:00Z')).toBe(false); // the landed alias is response-only
+    expect(act(clr(I), '2026-12-15T12:00:00Z', null)).toBe(false); // unknown announcement: no signal
+    expect(act(clr(I), '2026-12-15T12:00:00Z', 'not-a-date')).toBe(false);
+    expect(act(clr(I), '2026-12-15T20:00:00Z')).toBe(false); // future-dated
+    expect(matchResponse([gh(line('result-review', 'response', { binds: { report: A, impl: L } }))], rl)).toMatchObject({ status: 'validated' }); // the alias still works for a reply
+  });
+
+  it('R3-05: fences close only on the opening char and length; only an own-line complete notice counts; a reply predating the submission is no answer', () => {
+    const nested = '````\n```\ninner\n```\n' + line('plan-review') + '\n````';
+    expect(parseBody(nested).exchange).toEqual([]); expect(matchResponse([gh(nested)], rq)).toBeNull();
+    expect(parseBody('```\n' + line('plan-review') + '\n```').exchange).toEqual([]);
+    expect(parseBody('~~~\n```\n~~~\n' + line('plan-review')).exchange).toHaveLength(1); // closed by its own char; the response after it is visible
+    expect(parseBody('```\ncode\n```\n' + line('plan-review')).exchange).toHaveLength(1);
+    expect(parseBody('Prose <!-- swp-exchange-malformed request=X1 --> example').notices).toEqual([]);
+    expect(parseBody('<!-- swp-exchange-malformed request=X1 -->').notices).toEqual([]); // own line but incomplete
+    expect(parseBody('<!-- swp-exchange-malformed job=yourarium type=plan-review request=X1 seq=1 reason=missing-bind -->').notices).toHaveLength(1);
+    const prose = gh('Prose <!-- swp-exchange-malformed request=X1 --> example');
+    expect(X.reconcile({ req: rq, delivered: true, comments: [prose] }).action).toBe('reannounce');
+    const SUBM = '2026-12-15T11:00:00Z', before = gh(line('plan-review')), good = gh(line('plan-review')); before.created = '2026-12-15T10:00:00Z'; good.created = '2026-12-15T11:30:00Z';
+    expect(matchResponse([before], rq, { since: SUBM })).toBeNull();
+    expect(matchResponse([before], rq)).toMatchObject({ status: 'validated' }); // unknown delivery time: not guessed
+    expect(X.reconcile({ req: rq, delivered: true, comments: [before], submittedIso: SUBM }).action).toBe('reannounce');
+    const a1 = { ...rq, packet: 'p1', submitted: '2026-12-15T11:00:00Z', attempt: 1 }, a2 = { ...rq, packet: 'p2', submitted: '2026-12-15T13:00:00Z', attempt: 2 };
+    expect(buildExchanges({ requests: [a1, a2], comments: [good], nowMs: Date.parse('2026-12-15T13:30:00Z') })[0]).toMatchObject({ status: 'validated', attempt: 2 }); // a reply after attempt 1 still counts when attempt 2 exists
+    expect(buildExchanges({ requests: [a1, a2], comments: [before], nowMs: Date.parse('2026-12-15T13:30:00Z') })[0].status).not.toBe('validated');
+  });
+
+  it('R3-06: gateEffect refuses an unsupported verdict even with gate evidence', () => {
+    expect(X.gateEffect('plan-review', 'bogus', { checked: true, currency: 'current', gateEvidence: 'x' })).toMatchObject({ clears: false });
+    expect(X.gateEffect('plan-review', 'info', { checked: true, currency: 'current', gateEvidence: 'x' })).toMatchObject({ clears: true });
+  });
+});
+
 // ---------------- scratch end-to-end: local bare origin + stubbed fetch (PR #3 comments only). No network, no PR, no real watcher. ----------------
 const BASH = process.platform === 'win32' && existsSync('C:/Program Files/Git/bin/bash.exe') ? 'C:/Program Files/Git/bin/bash.exe' : 'bash';
 const haveBash = spawnSync(BASH, ['-c', 'echo ok'], { encoding: 'utf8' }).stdout?.trim() === 'ok';
@@ -475,7 +551,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   const env = (comments: any[] = []) => { writeFileSync(cf, JSON.stringify(comments)); return { ...process.env, NODE_OPTIONS: `--import ${stub}`, FAKE_COMMENTS: cf, TMP: tmpd, TEMP: tmpd, TMPDIR: tmpd, GIT_TERMINAL_PROMPT: '0', ...IDENT, GB_WORKFLOW_PROFILES: join(root, 'profiles') }; };
   const run = (cmd: string, args: string[], comments: any[] = []) => spawnSync(cmd, args, { cwd: work, env: env(comments), encoding: 'utf8', timeout: 100000 });
   const last = (r: any) => JSON.parse(String(r.stdout).trim().split('\n').pop());
-  const ghc = (id: number, body: string, app = 'chatgpt-codex-connector', login = 'nathangoughreed-star', at = '2026-12-15T10:00:00Z') => ({ id, created_at: at, body, performed_via_github_app: app ? { slug: app } : null, user: { login: login } });
+  const ghc = (id: number, body: string, app = 'chatgpt-codex-connector', login = 'nathangoughreed-star', at = new Date(Date.now() + 120000).toISOString()) => ({ id, created_at: at, body, performed_via_github_app: app ? { slug: app } : null, user: { login: login } });
   const submit = (args: string[], comments: any[] = [], serial = false, retry = false) => run(BASH, ['scripts/review-submit.sh', '--timeout-min', '0', '--poll-s', '30', ...(serial ? [] : ['--no-serial', '1']), ...(retry ? [] : ['--no-retry', '1']), ...args], comments);
   const watchX = (type: string, request: string, seq: number, bindsStr: string, comments: any[] = [], extra: string[] = []) => run(process.execPath, ['scripts/dep-watch.mjs', 'exchange', '--job', 'yourarium', '--type', type, '--request', request, '--seq', String(seq), '--binds', bindsStr, '--lane', 'IMP1', '--timeout-min', '0', ...extra], comments);
   const packets = () => { git(['fetch', '-q', 'origin', 'review/wi1-pilot']); return git(['ls-tree', '--name-only', 'origin/review/wi1-pilot', 'research/chatgpt/']).split('\n'); };
@@ -573,7 +649,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     const bindsStr = `plan:${sh.PLAN},base:${sh.C0}`;
     const j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], [ghc(7, resp('plan-review', 'R383-plan-1', 1, bindsStr))]).stdout);
     expect(j.exchanges.find((e: any) => e.seq === 1)).toMatchObject({ status: 'blocked' });
-    expect(j.exchanges.find((e: any) => e.seq === 2).status).toBe('response'); // recorded, does not validate seq 2
+    expect(j.exchanges.find((e: any) => e.seq === 2).status).toBe('sent'); // the reply to seq 1 is a diagnostic only: seq 2 stays open (R3-03)
   });
 
   it('one typed request in flight per transport (exit 5 transport-busy), but the same request may take over with a new seq', () => {
@@ -687,4 +763,14 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     const code: number = await new Promise(res => child.on('exit', c => res(c as number)));
     expect(code).toBe(0); expect(JSON.parse(out.trim().split('\n').pop()!)).toMatchObject({ status: 'satisfied', verdict: 'action', resume: { wakes: 'IMP1', owner: 'Coordinator 99' } });
   }, 60000);
+  it('R3-02 (CLI): with every git call failing, reconcile is UNKNOWN (exit 25, nothing resent) and in-flight/wait-clear fail closed; a missing report path is not a checked revision', () => {
+    const bindsStr = `plan:${sh.PLAN},base:${sh.C0}`, args = ['scripts/lib/exchange.mjs', 'reconcile', '--job', 'yourarium', '--type', 'plan-review', '--request', 'R3-unread', '--seq', '1', '--binds', bindsStr];
+    const broken = { ...env([]), GIT_DIR: join(root, 'no-such-git-dir') };
+    const r = spawnSync(process.execPath, [...args, '--report', 'research/plan.md'], { cwd: work, env: broken, encoding: 'utf8' });
+    expect(r.status, r.stderr).toBe(25); expect(last(r)).toMatchObject({ action: 'none', state: 'unreadable', operationalIssue: true });
+    for (const c of ['in-flight', 'wait-clear']) { const x = spawnSync(process.execPath, ['scripts/lib/exchange.mjs', c, '--timeout-min', '0'], { cwd: work, env: broken, encoding: 'utf8' }); expect(x.status).toBe(6); expect(x.stdout).not.toMatch(/^\[\]/); }
+    const noPath = run(process.execPath, [...args, '--report', 'research/does-not-exist.md']); // git works, the path lookup finds nothing: undelivered -> resend, supersede NOT checked
+    expect(noPath.status, noPath.stderr).toBe(21); expect(last(noPath)).toMatchObject({ supersedeCheck: expect.stringMatching(/^supersede not checked/) });
+    const withPath = run(process.execPath, [...args, '--report', 'research/plan.md']); expect(last(withPath).supersedeCheck).toMatch(/^checked/);
+  });
 });
