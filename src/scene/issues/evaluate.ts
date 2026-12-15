@@ -16,6 +16,7 @@ const sevOfTone = (t: string): Severity => t === 'bad' || t === 'problem' ? 'red
 /** provisional area by what the old surface said (step 2 replaces this with the real table) */
 export function areaOf(text: string, id = '', cat = ''): { area: Area; topic: string } {
   const s = `${id} ${cat} ${text}`.toLowerCase();
+  if (/\b\d+ animals together\b|\bkept \d+ male|\bgroup\b/.test(s) && !/need:|lid|heater|filter/.test(id)) return { area: 'animals', topic: 'group' };
   if (/^(limit|brief|hard|target)|budget|monthly|your limit/.test(id) || /^your limits/.test(cat)) return { area: 'care', topic: 'limits' };
   if (/\bplants?\b|\bcover\b|\blight\b|co2|fertili|substrate/.test(s) && !/\b(lid|heater|filter)\b/.test(id) && !/\bkept \d+ male|\bgroup\b/.test(s)) return { area: 'plants', topic: /cover|dense/.test(s) ? 'cover' : /substrate/.test(s) ? 'substrate' : 'health' };
   if (/\b(lid|heater|filter|chiller)\b|open top|cabinet|\bair\b/.test(s)) return { area: 'equipment', topic: /\blid\b|open top/.test(s) ? 'lid' : /\b(heater|chiller)\b/.test(s) ? 'heater' : 'filter' };
