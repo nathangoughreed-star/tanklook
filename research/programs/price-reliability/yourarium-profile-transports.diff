@@ -14,9 +14,9 @@
    It posts the packet on PR #3 (`[ChatGPT review]`, branch `review/wi1-pilot`, never merged, the only review PR) and
    becomes the watcher that wakes the session when ChatGPT replies with the review marker.
 +- Typed requests (plan, verification, later investigation and research; contract in WORKFLOW section 3a draft): add
-+  `--type plan|result|verification --request <stable id> [--base <sha>] [--correction <sha> --of <request-id>]`. The packet prints the
++  `--type plan-review|result-review|verification --request <stable id> [--base <sha>] [--findings F1 --correction <sha> --of <request-id>]`. The packet prints the
 +  request marker and the response template; ChatGPT replies with ONE `swp-exchange role=response` line of its own (a quoted marker is never a
-+  verdict). Typed requests are serial: a second request waits until the first is answered, blocked or superseded. A timeout is BLOCKED, never resent.
++  verdict). Typed requests are serial: a second request waits until the first is answered, blocked or superseded. On a timeout the script reconciles and retries ONCE automatically (attempt 2, same identity); a second timeout is BLOCKED and an operational issue, never resent again.
 +  A plan request resumes the launching session; the exit JSON names the coordinator of record (HANDOFF.md) as the owner of the decision.
  - State page: `node scripts/status.mjs`, ship `research/chatgpt/STATUS.md` (with lanes.json) as docs, when the state
    ChatGPT should see has changed.

@@ -29,10 +29,10 @@ const git = a => { try { return execSync('git ' + a, { encoding: 'utf8', stdio: 
 const REPO = 'nathangoughreed-star/tanklook';
 
 const spec = { review: ['report', 'revision', 'impl'], exchange: ['job', 'type', 'request', 'seq', 'binds'], merged: ['sha'], live: ['sha'], queue: ['entry'] }[kind];
-const exchangeFields = () => ({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq')), key: opt('job') && opt('type') && opt('request') ? requestKey(opt('job'), opt('type'), opt('request')) : null, lane: opt('lane') || null });
+const exchangeFields = () => ({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq')), attempt: Number(opt('attempt') || 1), key: opt('job') && opt('type') && opt('request') ? requestKey(opt('job'), opt('type'), opt('request')) : null, lane: opt('lane') || null });
 if (!spec || spec.some(k => !opt(k))) out(6, { status: 'bad-usage', usage: 'see header of scripts/dep-watch.mjs' });
 let xreq = null; // the typed request this watcher waits on (validated by the same parser the replies go through)
-if (kind === 'exchange') { try { xreq = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq')), binds: opt('binds'), of: opt('of'), landed: opt('landed') }).marker; } catch (e) { out(6, { status: 'bad-usage', why: String(e.message) }); } }
+if (kind === 'exchange') { try { xreq = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq')), binds: opt('binds'), landed: opt('landed') }).marker; } catch (e) { out(6, { status: 'bad-usage', why: String(e.message) }); } }
 const key = createHash('sha1').update(kind + spec.map(k => opt(k)).join('|')).digest('hex').slice(0, 12);
 const lock = join(tmpdir(), `gb-dep-watch-${key}.lock`); // single-flight per exact dependency; NOT the heavy-job lock
 const transportLock = kind === 'exchange' ? join(tmpdir(), `gb-exchange-transport-${opt('transport', 'review-pr')}.lock`) : null; // ONE typed request in flight per transport
@@ -93,6 +93,6 @@ for (;;) {
     if (r.done) out(0, { status: 'satisfied', ...r, waited_min: Math.round((Date.now() - start) / 60000) });
     if (r.impossible) out(4, { status: 'impossible', why: r.impossible });
   } catch (e) { if (++fails >= MAX_FAILS) out(3, { status: 'source-failed', why: String(e.message), note: 'data source unavailable; this is NOT evidence the dependency is unmet' }); }
-  if (Date.now() - start >= TIMEOUT_MS) out(2, { status: 'timeout', blocked: true, waited_min: Math.round(TIMEOUT_MS / 60000), ...(kind === 'exchange' ? { blocked: true, note: 'BLOCKED, never resent: the owner extends, resubmits as a new seq, or takes the manual route', lastReply, resume: resumeInfo({ type: xreq.type, lane: opt('lane'), coordinator: coordinator() }) } : {}) });
+  if (Date.now() - start >= TIMEOUT_MS) out(2, { status: 'timeout', blocked: true, waited_min: Math.round(TIMEOUT_MS / 60000), ...(kind === 'exchange' ? { blocked: true, retryEligible: Number(opt('attempt') || 1) < 2, note: 'BLOCKED. review-submit.sh reconciles and retries ONCE automatically (attempt 2); a second timeout is an operational issue for the coordinator, never resent again, not escalated to Nathan automatically', lastReply, resume: resumeInfo({ type: xreq.type, lane: opt('lane'), coordinator: coordinator() }) } : {}) });
   await new Promise(r => setTimeout(r, POLL_MS));
 }

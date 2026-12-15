@@ -3,25 +3,28 @@
 // PURE except the clearly marked git helpers, which take an injected `git` function. No network, no fs.
 //
 // Marker grammar (one HTML comment on a line of its own, outside code spans, code fences and quote blocks):
-//   <!-- swp-exchange v=1 role=request|response job=<job> type=<type> request=<id> seq=<n> binds=<key>:<sha>[,<key>:<sha>...]
-//        [report=<repo path>] [supersedes=<seq|request-id>] [timeout=<min>] [of=<request-id>] [landed=<sha>] [verdict=<v>] -->
+//   <!-- swp-exchange v=1 [role=request] job=<job> type=<type> request=<id> seq=<n> binds=<key>:<rev>[,<key>:<rev>...]
+//        [report=<repo path>] [supersedes=<seq|request-id>] [timeout=<min>] [attempt=1|2] [landed=<sha>] verdict=<accept|action|info> -->
+// A marker without `role` (or role=response) is a RESPONSE and needs a verdict (research replies are always `info`); role=request marks the request itself and never counts.
+// Types and header per WORKFLOW 3a (QA-17): research, investigation, plan-review, result-review, verification.
 // Request identity = job + type + request id (never the path). `report=` is informational public material only.
 // The legacy `<!-- yourarium-review report= revision= implementation= -->` marker is still read, but a legacy marker is never
 // proven to be a result review by its shas alone: it is `historical-identified` only when independent packet evidence ties it
 // to a result request submitted by review-submit.sh, otherwise `ambiguous` (recorded and surfaced, satisfies no new gate).
 
-export const TYPES = ['research', 'investigation', 'plan', 'result', 'verification'];
+export const TYPES = ['research', 'investigation', 'plan-review', 'result-review', 'verification'];
 export const BIND_KEYS = {
   research: ['brief'],
   investigation: ['brief', 'baseline'],
-  plan: ['plan', 'base'],
-  result: ['report', 'impl'],
-  verification: ['correction'],
+  'plan-review': ['plan', 'base'],
+  'result-review': ['report', 'impl'],
+  verification: ['findings', 'correction', 'of'],
 };
-export const VERDICTS = ['approved', 'changes-requested', 'blocked', 'inconclusive'];
+const NONSHA = { findings: /^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$/, of: /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/ }; // identifiers, matched exactly (not revisions)
+export const VERDICTS = ['accept', 'action', 'info']; // accept; action = material findings; info (a research reply is always info)
 export const DEFAULT_TIMEOUT_MIN = 240;
 export const MIN_SHA = 12;
-const ATTRS = ['v', 'role', 'job', 'type', 'request', 'seq', 'binds', 'report', 'supersedes', 'timeout', 'of', 'landed', 'verdict'];
+const ATTRS = ['v', 'role', 'job', 'type', 'request', 'seq', 'binds', 'report', 'supersedes', 'timeout', 'attempt', 'landed', 'verdict'];
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const SHA_RE = /^[0-9a-f]{12,40}$/;
 const PATH_RE = /^(?![\\/])(?!.*\.\.)(?![A-Za-z]:)[\w./-]{1,200}$/;
@@ -57,8 +60,9 @@ function parseAttrs(s) {
 export function parseBinds(s) {
   const b = {}; for (const part of String(s || '').split(',')) {
     const i = part.indexOf(':'); if (i < 1) return { error: 'bind without key:sha' };
-    const k = part.slice(0, i), v = part.slice(i + 1).toLowerCase();
+    const k = part.slice(0, i), raw = part.slice(i + 1), v = NONSHA[k] ? raw : raw.toLowerCase();
     if (k in b) return { error: `duplicate bind ${k}` };
+    if (NONSHA[k]) { if (!NONSHA[k].test(v)) return { error: `bind ${k} is not a valid identifier` }; b[k] = v; continue; }
     if (!SHA_RE.test(v)) return { error: `bind ${k} is not a hex revision of at least ${MIN_SHA} characters` };
     b[k] = v;
   } return { binds: b };
@@ -66,6 +70,7 @@ export function parseBinds(s) {
 /** Validate and normalise one marker's attributes. -> {ok:true, marker} | {ok:false, reason} */
 export function validateMarker(a) {
   if (a.v !== '1') return { ok: false, reason: 'unsupported or missing v (need v=1)' };
+  if (a.role === undefined) a = { ...a, role: 'response' }; // WORKFLOW 3a Reply-Marker carries no role: a marker without role is a response
   if (a.role !== 'request' && a.role !== 'response') return { ok: false, reason: 'role must be request or response' };
   if (!TYPES.includes(a.type)) return { ok: false, reason: `unknown type ${a.type}` };
   if (!ID_RE.test(a.job || '')) return { ok: false, reason: 'bad or missing job' };
@@ -79,15 +84,15 @@ export function validateMarker(a) {
   if (extra.length) return { ok: false, reason: `extra bind ${extra.join(',')} for type ${a.type}` };
   if (a.report !== undefined && !PATH_RE.test(a.report)) return { ok: false, reason: 'report must be a relative repo path' };
   if (a.timeout !== undefined && !/^\d{1,5}$/.test(a.timeout)) return { ok: false, reason: 'bad timeout' };
-  if (a.landed !== undefined && (a.type !== 'result' || a.role !== 'request' || !SHA_RE.test(a.landed))) return { ok: false, reason: 'landed is a request-side alias for result requests only (12+ hex)' };
-  if (a.of !== undefined && !ID_RE.test(a.of)) return { ok: false, reason: 'bad of' };
-  if (a.type === 'verification' && !a.of) return { ok: false, reason: 'verification needs of=<request-id>' };
+  if (a.landed !== undefined && (a.type !== 'result-review' || a.role !== 'request' || !SHA_RE.test(a.landed))) return { ok: false, reason: 'landed is a request-side alias for result requests only (12+ hex)' };
+  if (a.attempt !== undefined && !/^[12]$/.test(a.attempt)) return { ok: false, reason: 'attempt must be 1 or 2' };
+  if (a.attempt !== undefined && a.role !== 'request') return { ok: false, reason: 'attempt is request-side only' };
   if (a.supersedes !== undefined && !(/^[1-9]\d{0,3}$/.test(a.supersedes) || ID_RE.test(a.supersedes))) return { ok: false, reason: 'bad supersedes' };
-  if (a.role === 'response') { if (!VERDICTS.includes(a.verdict)) return { ok: false, reason: `a response needs verdict=${VERDICTS.join('|')}` }; if (a.supersedes !== undefined || a.timeout !== undefined) return { ok: false, reason: 'request-only attribute on a response' }; }
+  if (a.role === 'response') { if (!VERDICTS.includes(a.verdict)) return { ok: false, reason: `a response needs verdict=${VERDICTS.join('|')}` }; if (a.type === 'research' && a.verdict !== 'info') return { ok: false, reason: 'a research reply is always info' }; if (a.supersedes !== undefined || a.timeout !== undefined) return { ok: false, reason: 'request-only attribute on a response' }; }
   else if (a.verdict !== undefined) return { ok: false, reason: 'a request carries no verdict' };
   return { ok: true, marker: { role: a.role, job: a.job, type: a.type, request: a.request, seq: Number(a.seq), binds: pb.binds, key: requestKey(a.job, a.type, a.request),
     report: a.report || null, supersedes: a.supersedes === undefined ? null : (/^\d+$/.test(a.supersedes) ? Number(a.supersedes) : a.supersedes),
-    timeoutMin: a.timeout === undefined ? DEFAULT_TIMEOUT_MIN : Number(a.timeout), of: a.of || null, landed: a.landed ? a.landed.toLowerCase() : null, verdict: a.verdict || null } };
+    timeoutMin: a.timeout === undefined ? DEFAULT_TIMEOUT_MIN : Number(a.timeout), attempt: a.attempt === undefined ? 1 : Number(a.attempt), landed: a.landed ? a.landed.toLowerCase() : null, verdict: a.verdict || null } };
 }
 /** Parse a PR comment or packet body. -> { legacy:[{report,revision,implementation}], exchange:[marker], malformed:[{reason}] }. Quoted/fenced/inline-code markers are invisible. */
 export function parseBody(body) {
@@ -107,31 +112,31 @@ export function parseBody(body) {
 /** The comment object every consumer uses (current-sync, dep-watch). `markers` stays the legacy-shaped list. */
 export function commentFromGithub(c, issue) {
   const p = parseBody(c.body || '');
-  return { id: c.id, created: c.created_at, issue, app: c.performed_via_github_app?.slug || null, author: c.user?.login || null, markers: p.legacy, variants: p.variants, exchange: p.exchange, malformed: p.malformed };
+  return { id: c.id, created: c.created_at, issue, app: c.performed_via_github_app?.slug || null, author: c.user?.login || null, body: c.body || '', markers: p.legacy, variants: p.variants, exchange: p.exchange, malformed: p.malformed };
 }
 
 // ---------- building and printing requests ----------
 export function formatMarker(m) {
-  const parts = ['swp-exchange', 'v=1', `role=${m.role}`, `job=${m.job}`, `type=${m.type}`, `request=${m.request}`, `seq=${m.seq}`,
+  const parts = ['swp-exchange', 'v=1', ...(m.role === 'request' ? ['role=request'] : []), `job=${m.job}`, `type=${m.type}`, `request=${m.request}`, `seq=${m.seq}`,
     `binds=${BIND_KEYS[m.type].map(k => `${k}:${m.binds[k]}`).join(',')}`];
   if (m.report) parts.push(`report=${m.report}`);
   if (m.supersedes != null) parts.push(`supersedes=${m.supersedes}`);
   if (m.timeoutMin != null && m.timeoutMin !== DEFAULT_TIMEOUT_MIN && m.role === 'request') parts.push(`timeout=${m.timeoutMin}`);
-  if (m.of) parts.push(`of=${m.of}`);
+  if (m.attempt > 1) parts.push(`attempt=${m.attempt}`);
   if (m.landed) parts.push(`landed=${m.landed}`);
   if (m.verdict) parts.push(`verdict=${m.verdict}`);
   return `<!-- ${parts.join(' ')} -->`;
 }
 /** Build and validate a request marker from plain fields; throws on anything the parser would refuse. */
-export function buildRequest({ job, type, request, seq = 1, binds, report, supersedes, timeoutMin, of, landed }) {
+export function buildRequest({ job, type, request, seq = 1, binds, report, supersedes, timeoutMin, attempt = 1, landed }) {
   const bs = typeof binds === 'string' ? binds : Object.entries(binds || {}).map(([k, v]) => `${k}:${v}`).join(',');
-  const line = formatMarker({ role: 'request', job, type, request, seq, binds: Object.fromEntries(bs.split(',').filter(Boolean).map(p => p.split(':').map((x, i) => i ? x.toLowerCase() : x))), report, supersedes, timeoutMin, of, landed });
+  const line = formatMarker({ role: 'request', job, type, request, seq, binds: Object.fromEntries(bs.split(',').filter(Boolean).map(p => p.split(':')).map(([k, v]) => [k, NONSHA[k] ? v : v.toLowerCase()])), report, supersedes, timeoutMin, attempt, landed });
   const p = parseBody(line); if (p.exchange.length !== 1) throw new Error('invalid request: ' + (p.malformed[0]?.reason || 'unparseable'));
   return { marker: p.exchange[0], line };
 }
 /** The response a reviewer must write: ONE line of its own, with the verdict filled in. Printed in packets inside a code span, which the parser never reads. */
 export function responseTemplate(m) {
-  return formatMarker({ ...m, role: 'response', verdict: '<VERDICT>', supersedes: null, landed: null, report: null }).replace('verdict=<VERDICT>', `verdict=<${VERDICTS.join('|')}>`);
+  return formatMarker({ ...m, role: 'response', verdict: '<VERDICT>', supersedes: null, landed: null, report: null, attempt: 1 }).replace('verdict=<VERDICT>', `verdict=<${m.type === 'research' ? 'info' : VERDICTS.join('|')}>`);
 }
 
 // ---------- matching ----------
@@ -145,6 +150,7 @@ const trusted = isTrusted;
 function bindsOk(req, m) {
   for (const k of BIND_KEYS[req.type]) {
     const want = req.binds[k], got = m.binds[k];
+    if (NONSHA[k]) { if (want !== got) return `bind ${k} differs`; continue; }
     if (!shaMatch(want, got)) {
       if (k === 'impl' && req.landed && shaMatch(req.landed, got)) continue; // the ONE alias: the explicit queue-merge sha of the same content
       return `bind ${k} differs`;
@@ -153,7 +159,7 @@ function bindsOk(req, m) {
   return null;
 }
 /** Does a trusted RESPONSE marker satisfy this request? Same job + type + request id + seq + every bind, from the trusted app on the designated PR.
- *  req = {job,type,request,seq,binds,of?,landed?}. -> {status:'validated',id,created,verdict} | {status:'response',why,id} (a same-key reply that does not validate) | null.
+ *  req = {job,type,request,seq,binds,landed?}. -> {status:'validated',id,created,verdict} | {status:'response',why,id} (a same-key reply that does not validate) | null.
  *  Replies of another type or request id are invisible here: a reply satisfies ONLY its own type. */
 export function matchResponse(comments, req) {
   let stale = null;
@@ -161,7 +167,7 @@ export function matchResponse(comments, req) {
     if (!trusted(c)) continue;
     for (const m of c.exchange || []) {
       if (m.role !== 'response' || m.job !== req.job || m.type !== req.type || m.request !== req.request) continue;
-      const why = m.seq !== req.seq ? `reply is for seq ${m.seq}, request is seq ${req.seq}` : (req.type === 'verification' && m.of !== req.of ? 'of differs' : bindsOk(req, m));
+      const why = m.seq !== req.seq ? `reply is for seq ${m.seq}, request is seq ${req.seq}` : bindsOk(req, m);
       if (!why) return { status: 'validated', id: c.id, created: c.created, verdict: m.verdict };
       stale = stale || { status: 'response', why, id: c.id, created: c.created, verdict: m.verdict };
     }
@@ -190,26 +196,31 @@ export function classifyLegacy(m, legacyPackets) {
  *  legacy: [{report, revision, implementation, class}] -> exchanges[] with status due|sent|response|validated|ambiguous|blocked. */
 export function buildExchanges({ requests, comments, legacy = [], nowMs = Date.now(), liveKeys = [] }) {
   const out = [];
-  for (const r of requests) {
+  // ONE logical request per (job,type,request,seq): its delivery attempts (1, and at most one automatic retry = 2) are the same request, never a new review
+  const logical = [...new Map(requests.map(r => [`${r.key}#${r.seq}`, requests.filter(o => o.key === r.key && o.seq === r.seq).sort((a, b) => (a.attempt || 1) - (b.attempt || 1)).pop()])).values()];
+  for (const r of logical) {
     const sameId = requests.filter(o => o.key === r.key);
     const higher = sameId.filter(o => o.seq > r.seq);
     const byRef = requests.find(o => o.job === r.job && o.type === r.type && o !== r && o.supersedes === r.request && o.request !== r.request);
     const superseded = higher.length ? higher.map(o => o.seq).sort((a, b) => a - b)[0] : byRef ? `${byRef.request}#${byRef.seq}` : null;
     const m = matchResponse(comments, r);
-    let status, reason = null;
+    let status, reason = null, operationalIssue = false;
     if (superseded != null) { status = 'blocked'; reason = `superseded by ${typeof superseded === 'number' ? 'seq ' + superseded : superseded}`; }
     else if (m?.status === 'validated') status = 'validated';
     else if (m) { status = 'response'; reason = m.why; }
-    else if (r.timeoutMin != null && r.submitted && nowMs - Date.parse(r.submitted) > r.timeoutMin * 60000) { status = 'blocked'; reason = `timeout after ${r.timeoutMin} min with no reply (not silently resent)`; }
+    else if (r.timeoutMin != null && r.submitted && nowMs - Date.parse(r.submitted) > r.timeoutMin * 60000) { status = 'blocked'; 
+      if ((r.attempt || 1) >= 2) { reason = `retry (attempt 2) also timed out after ${r.timeoutMin} min: BLOCKED, recorded as an operational issue for the coordinator; no further resend, not escalated to Nathan automatically`; operationalIssue = true; }
+      else reason = `timeout after ${r.timeoutMin} min with no reply: blocked (the automatic retry reconciles first, once)`; }
     else {
       const amb = r.report && legacy.find(l => l.class === 'ambiguous' && l.report === r.report);
       status = amb ? 'ambiguous' : 'sent';
       if (amb) reason = 'only an ambiguous legacy marker names this report; it satisfies no typed gate';
     }
     if (status === 'sent' && !liveKeys.includes(r.key) && !r.submitted) status = 'due';
-    out.push({ job: r.job, type: r.type, request: r.request, key: r.key, seq: r.seq, status, reason, binds: r.binds, report: r.report, packet: r.packet || null, submitted: r.submitted || null,
+    const nValid = comments.reduce((n, c) => n + ((c.exchange || []).filter(x => x.role === 'response' && x.job === r.job && x.type === r.type && x.request === r.request && x.seq === r.seq).length && matchResponse([c], r)?.status === 'validated' ? 1 : 0), 0);
+    out.push({ job: r.job, type: r.type, request: r.request, key: r.key, seq: r.seq, attempt: r.attempt || 1, operationalIssue, escalateToNathan: false, duplicateReplies: Math.max(0, nValid - 1), status, reason, binds: r.binds, report: r.report, packet: r.packet || null, submitted: r.submitted || null,
       verdict: m?.status === 'validated' ? m.verdict : null, response: m ? { comment: m.id, created: m.created, validated: m.status === 'validated' } : null,
-      reviewRound: r.type === 'verification' ? { of: r.of, fresh: false } : { fresh: true } });
+      reviewRound: r.type === 'verification' ? { of: r.binds.of, fresh: false } : { fresh: true } });
   }
   return out;
 }
@@ -220,7 +231,7 @@ export function scopeRounds(exchanges) {
     if (e.status !== 'validated' && e.status !== 'sent') continue;
     const scope = e.type === 'verification' ? e.reviewRound.of : e.request;
     const s = (scopes[scope] ||= { reviews: 0, verifications: 0, exceeds: false });
-    if (e.type === 'verification') s.verifications++; else if (e.type === 'plan' || e.type === 'result') s.reviews++;
+    if (e.type === 'verification') s.verifications++; else if (e.type === 'plan-review' || e.type === 'result-review') s.reviews++;
     s.exceeds = s.verifications > 1;
   }
   return scopes;
@@ -241,6 +252,32 @@ export async function fetchReviewComments(fetchFn = globalThis.fetch) {
   return (await r.json()).map(c => commentFromGithub(c, REVIEW_PR));
 }
 
+// ---------- ONE automatic retry, reconciled first (Nathan C3 2026-12-15; WORKFLOW 3a) ----------
+/** A trusted-author comment posted after the request that names it but carries no valid reply: the only OBSERVABLE sign that a review is running. */
+export function reviewActive(comments, req, submittedIso) {
+  return comments.some(c => isTrusted(c) && Date.parse(c.created) > Date.parse(submittedIso || 0) && (c.body || '').includes(req.request) && matchResponse([c], req)?.status !== 'validated');
+}
+/** Reconcile before any retry. Order: valid reply (answered) -> review active (wait one more timeout) -> superseded seq or newer bound revision -> retry exactly once.
+ *  A retry keeps job/type/request/seq/binds and sets attempt 2: never delivered -> resend; delivered but unanswered -> re-announce (no new content). Attempt 2 timing out = BLOCKED. */
+export function reconcile({ req, attempt = 1, delivered = true, comments = [], superseded = false, newerRevision = false, active = false, extended = false }) {
+  const m = matchResponse(comments, req);
+  if (m?.status === 'validated') return { action: 'none', state: 'answered', code: 0, escalateToNathan: false };
+  if (active && !extended) return { action: 'wait', state: 'awaiting response', code: 20, escalateToNathan: false };
+  if (superseded || newerRevision) return { action: 'none', state: 'superseded', code: 4, reason: superseded ? 'a superseding seq exists' : 'a newer bound revision exists', escalateToNathan: false };
+  if (attempt >= 2) return { action: 'none', state: 'blocked', code: 2, operationalIssue: true, escalateToNathan: false, reason: 'the retry also timed out: blocked, recorded as an operational issue; no further resend' };
+  return { action: delivered ? 'reannounce' : 'resend', state: 'sent', code: delivered ? 22 : 21, escalateToNathan: false, retry: { job: req.job, type: req.type, request: req.request, seq: req.seq, binds: req.binds, attempt: 2 } };
+}
+export const PHASE_OF = { research: 'none', investigation: 'investigation', 'plan-review': 'plan', 'result-review': 'result', verification: 'result' };
+/** The standard `SWP-Request: v=1` header every request opens with (WORKFLOW 3a). */
+export function buildHeader(m, { route = 'automatic', phase, scope, procedure = '0.2.1 (WORKFLOW.md section 3, retrievable on the repository)' } = {}) {
+  return ['SWP-Request: v=1', `Job: ${m.job}`, `Type: ${m.type}`, `Request: ${m.request}`,
+    `Seq: ${m.seq}    Supersedes: ${m.supersedes == null ? 'none' : m.supersedes}    Attempt: ${m.attempt || 1}`,
+    `Route: ${route}    Phase: ${phase || PHASE_OF[m.type]}    Scope: ${scope || m.request}`,
+    `Binds: ${BIND_KEYS[m.type].map(k => `${k}:${m.binds[k]}`).join(', ')}`,
+    `Procedure: ${procedure}`, `Timeout: ${m.timeoutMin} minutes    Authority: findings are advice; no scope, acceptance or release`,
+    `Reply-Marker: ${responseTemplate(m)}`].join('\n');
+}
+
 // ---------- coordinator resumption ----------
 /** `Coordinator of record: <name> (since ...)` line of HANDOFF.md. */
 export function coordinatorOfRecord(handoffText) {
@@ -250,7 +287,7 @@ export function coordinatorOfRecord(handoffText) {
  *  A plan request is a coordinator decision, so its result names the coordinator of record as the owner to act (the launching lane relays once). */
 export function resumeInfo({ type, lane, coordinator }) {
   const launcher = lane || null;
-  if (type === 'plan' || type === 'verification') return { wakes: launcher || 'launching session', owner: coordinator || 'unknown (HANDOFF.md has no Coordinator of record line)', rule: 'coordinator of record owns the plan decision; the launcher forwards the exit JSON once' };
+  if (type === 'plan-review' || type === 'verification') return { wakes: launcher || 'launching session', owner: coordinator || 'unknown (HANDOFF.md has no Coordinator of record line)', rule: 'coordinator of record owns the plan decision; the launcher forwards the exit JSON once' };
   return { wakes: launcher || 'launching session', owner: launcher || coordinator || 'launching session', rule: 'the launching session acts on the exit' };
 }
 
@@ -277,7 +314,9 @@ export function readPackets(git, ref = REVIEW_BRANCH) {
 }
 
 // ---------- CLI for review-submit.sh ----------
-//   node scripts/lib/exchange.mjs build-request --job J --type T --request ID --seq N --binds k:v,.. [--report P] [--supersedes X] [--timeout-min N] [--of ID] [--landed SHA]
+//   node scripts/lib/exchange.mjs build-request --job J --type T --request ID --seq N --binds k:v,.. [--report P] [--supersedes X] [--timeout-min N] [--attempt 1|2] [--landed SHA]
+//   node scripts/lib/exchange.mjs header <same args> [--route R] [--phase P] [--scope S] [--procedure V]  -> the SWP-Request header text
+//   node scripts/lib/exchange.mjs reconcile <job/type/request/seq/binds/attempt/extended/report> -> JSON decision; exit 0 answered, 4 superseded, 2 blocked, 20 wait, 21 resend, 22 re-announce
 //        -> prints the request marker line, then the response template line
 //   node scripts/lib/exchange.mjs max-seq --job J --type T --request ID      -> prints the highest seq already on the review branch (0 if none)
 // Exit: 0 ok, 6 invalid.
@@ -288,11 +327,24 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const git = a => { try { return execSync('git ' + a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
   try {
     if (cmd === 'build-request') {
-      const { marker, line } = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq') || 1), binds: opt('binds'), report: opt('report'), supersedes: opt('supersedes') && (/^\d+$/.test(opt('supersedes')) ? Number(opt('supersedes')) : opt('supersedes')), timeoutMin: opt('timeout-min') ? Number(opt('timeout-min')) : undefined, of: opt('of'), landed: opt('landed') });
+      const { marker, line } = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq') || 1), binds: opt('binds'), report: opt('report'), supersedes: opt('supersedes') && (/^\d+$/.test(opt('supersedes')) ? Number(opt('supersedes')) : opt('supersedes')), timeoutMin: opt('timeout-min') ? Number(opt('timeout-min')) : undefined, attempt: Number(opt('attempt') || 1), landed: opt('landed') });
       console.log(line); console.log(responseTemplate(marker));
     } else if (cmd === 'max-seq') {
       const { requests } = readPackets(git); const key = requestKey(opt('job'), opt('type'), opt('request'));
       console.log(Math.max(0, ...requests.filter(r => r.key === key).map(r => r.seq)));
+    } else if (cmd === 'header') {
+      const { marker } = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq') || 1), binds: opt('binds'), report: opt('report'), supersedes: opt('supersedes') && (/^\d+$/.test(opt('supersedes')) ? Number(opt('supersedes')) : opt('supersedes')), timeoutMin: opt('timeout-min') ? Number(opt('timeout-min')) : undefined, attempt: Number(opt('attempt') || 1), landed: opt('landed') });
+      console.log(buildHeader(marker, { route: opt('route'), phase: opt('phase'), scope: opt('scope'), procedure: opt('procedure') }));
+    } else if (cmd === 'reconcile') {
+      git('fetch -q origin main'); git('fetch -q origin review/wi1-pilot');
+      const { marker: req } = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq')), binds: opt('binds'), landed: opt('landed') });
+      const { requests } = readPackets(git), mine = requests.filter(r => r.key === req.key && r.seq === req.seq), first = mine.sort((a, b) => a.attempt - b.attempt)[0];
+      const superseded = requests.some(o => o.job === req.job && o.type === req.type && ((o.request === req.request && o.seq > req.seq) || (o.request !== req.request && o.supersedes === req.request)));
+      const docKey = ['brief', 'plan', 'report'].find(k => k in req.binds), rpath = opt('report');
+      const newerRevision = !!(rpath && docKey && (git(`log -1 --format=%H origin/main -- ${rpath}`) || req.binds[docKey]) && !shaMatch(git(`log -1 --format=%H origin/main -- ${rpath}`) || req.binds[docKey], req.binds[docKey]));
+      const comments = await fetchReviewComments();
+      const d = reconcile({ req, attempt: Number(opt('attempt') || 1), delivered: !!first, comments, superseded, newerRevision, active: reviewActive(comments, req, first?.submitted), extended: opt('extended') === '1' });
+      console.log(JSON.stringify({ key: req.key, seq: req.seq, ...d })); process.exit(d.code);
     } else if (cmd === 'in-flight' || cmd === 'wait-clear') {
       // in-flight: print the open requests (exit 0 when none, 9 when some). wait-clear: poll until none (zero model tokens), or exit 2 = BLOCKED (never submit, never resend).
       const tmo = Number(opt('timeout-min') ?? DEFAULT_TIMEOUT_MIN) * 60000, poll = Math.max(1, Number(opt('poll-s') ?? 120)) * 1000, t0 = Date.now();
