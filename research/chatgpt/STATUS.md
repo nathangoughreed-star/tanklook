@@ -1,10 +1,9 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-15T21:04:03.496Z by `node scripts/status.mjs`. Source revision: origin/main 9dbb16b3 (Build 5779). Live: build 5779 (9dbb16b3, 2026-12-15), = main.
+Generated 2026-12-15T21:15:39.686Z by `node scripts/status.mjs`. Source revision: origin/main 80d32080 (Build 5785). Live: build 5779 (9dbb16b3, 2026-12-15), 6 commit(s) behind main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)
-- ready/ (waiting to land): 2
-  - ready/c42-63fdee957 @ 63fdee957 (2026-12-15): Merge remote-tracking branch 'origin/main' into c42
+- ready/ (waiting to land): 1
   - ready/youthful-mclaren-b5d5bd-768be2bd2 @ 768be2bd2 (2026-12-15): Merge origin/main into QA40 branch (keep R389 kit price span and my System Eval...
 - failed/ not on main: 76 of 98 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
   - failed/price-sweep-2026-12-14-6537f56ef @ e77a98e74 (2026-12-15): queue failed: price-sweep-2026-12-14-6537f56ef
@@ -21,7 +20,7 @@ Git and the deployed version.json are authoritative. Only pushed branches and co
   - failed/worktree-agent-ad65b63fc8a97a15f-378a999bf @ ac1ec137c (2026-12-13): queue failed: worktree-agent-ad65b63fc8a97a15f-378a999bf
 
 ## Open requests (research/requests.md; stage computed from git + deploy)
-Stage counts: held 16, live 18, unverified (no sha; lane not in lanes.json) 177, verifying 4, implementing 17, proposed 12, approved 3. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
+Stage counts: held 17, live 18, unverified (no sha; lane not in lanes.json) 178, verifying 5, implementing 17, proposed 12, approved 3. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
 | ID | Ask | Lane | Stage | SHA / branch | Next step |
 |---|---|---|---|---|---|
 | R7  | Name for the Habitat check tile (alternatives: Animal wellbeing, Welf... | - | held | - | waits on Nathan; 2026-11-30 sweep: Nathan 2026-11-30: stays waiting |
@@ -59,6 +58,8 @@ Stage counts: held 16, live 18, unverified (no sha; lane not in lanes.json) 177,
 | R296  | Dogfood and check these (single bundled task, Nathan 12-04: no per-it... | C33 | held | - | Nathan dogfoods on tanklook.com and reports only what looks wrong; R299 (Haiku assistant,... |
 | R301  | Operational state: static lanes.json, derived execution state, state-... |  | proposed | - | PR#3 review 7421615293 (12-04): stale-retry + cross-field findings fixed in 9ad3b7d83 (la... |
 | R302  | Audit sprint (8 Fable lanes, read-only): docs research/sprint-2026-12... |  | proposed | - |  |
+| R392  | Bubblers as standalone equipment with different ends (Nathan 12-02: "... | RC1 | verifying | f1a7d6e8 | built, not on main; recovery after R318 |
+| R393  | Offline mode (Nathan: "Does the tanklook app run without internet? If... | C42 | held | - | waiting on Nathan (optional) |
 
 ## Decisions needing Nathan
 - W13: GS1: should 'auto' glass on existing tanks use the solver (rimless would draw thicker)? (recommendation: yes for custom tanks; commercial = real product thickness where known, else keep today's auto)
@@ -73,6 +74,7 @@ Stage counts: held 16, live 18, unverified (no sha; lane not in lanes.json) 177,
 - R229: Lighting model check (Nathan): "we should probably revisit our lighting model and make sure it agrees with some kind of...
 - R350: Animate the CO2 diffuser mist (src/render/gear/co2.ts draws 60 static spheres) with the same GPU-animated stream approa...
 - R354: Rooted plant can be added to a tank with no substrate (it stands on the bare glass floor). Nathan 12-11 (phone, live): ...
+- R393: Offline mode (Nathan: "Does the tanklook app run without internet? If it doesnt now could we build an offline mode? Wha...
 (Authorizations: `research/decisions.md`. A recommendation is not an authorization.)
 
 ## LANE REGISTRY (static: research/chatgpt/lanes.json, identity and ownership only)

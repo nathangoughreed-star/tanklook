@@ -805,7 +805,6 @@
       "next": "none",
       "action": "Nathan 12-14 accepted: look when convenient, report only what looks wrong; silence = fine, rows stay closed (event D-20261214172328-r29uxo)",
       "state": "finished",
-      "decision": "accepted",
       "blocker": null,
       "verified": "2026-12-15T12:27:45Z",
       "evidence": [
@@ -816,7 +815,8 @@
       "question": "Dogfood and check these six shipped changes on the live site: R35 fish no longer wash out to white; R158 watch mode; R164 fish behavior and tap label; R185 substrate type-then-color picker and clown puke; R186 real substrate brands; R199 3D backgrounds. Anything wrong? Also R299: the plan-backed Haiku assistant (after it deploys: run npm run assistant:bridge, then open the printed link; steps in research/assistant/BRIDGE.md).",
       "recommendation": "Look at each on tanklook.com when convenient; tell me only what looks wrong. Silence means they are fine and the rows stay closed.",
       "reason": "Each is merged and live; only a human look at the visual result is left.",
-      "tier": 1
+      "tier": 1,
+      "note": "Decision: accepted."
     },
     "R299": {
       "stage": "live",
@@ -843,8 +843,7 @@
         "gh#5",
         "decisions.md 12-04 row"
       ],
-      "note": "12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local.",
-      "decision": "gov20 only (Nathan 12-06)",
+      "note": "Decision: gov20 only (Nathan 12-06). 12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local.",
       "question": "Which large-tank speed-ups may you try on your own laggy tank: softer image only while orbiting (gov20, +19-23 % in motion), faceted gravel up close (grain8, about +11-24 % planted), shadows off as a setting, smoother settled swimming at more GPU (cad)?",
       "recommendation": "Try gov20 first on your own tank; hold grain8 and cad; shadows-off only as an opt-in setting later. unicache is demoted (frame-time spikes).",
       "reason": "PO1 owner package research/chatgpt/PO1-owner-package-2026-12-05.md, rerun data research/chatgpt/data/PO1-pareto/; ChatGPT reviews 7419480214, 7447568976",
@@ -1012,11 +1011,11 @@
       "stage": "implementing",
       "blocker": null,
       "verified": "2026-12-15T21:03:51Z",
-      "decision": "D4 yes with all your recs (decisions.md 12-06)",
       "objective": "OBJ-r302-backlog",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Decision: D4 yes with all your recs (decisions.md 12-06)."
     },
     "R319": {
       "next": "claude",
@@ -1046,15 +1045,16 @@
       "note": "B-19 on by default (D3) landed build 4877; live check of B-11/B-19/B-22 11/11 pass"
     },
     "R322": {
-      "next": "nathan",
-      "action": "BHG1 lane (subagent in C35): behaviour gate default off, then B-34, B-35 flagged",
-      "state": "nathan-decision",
+      "next": "claude",
+      "action": "School patch is on by default (his D1 yes, 12-06). Speed-coupled tail beat: he asked 12-14 to tone it down; tuned by RV3, check it live",
+      "state": "capacity",
       "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-06T08:25:28Z",
-      "question": "Two flags to turn on? (1) B-34 speed-coupled tail beat (?beatspeed), strip research/screens/R322/beatspeed-strip.png. (2) B-35 school patch (?shoal), strip research/screens/R322/shoal-strip.png. Gate (behaviorLive.json) shipped empty.",
-      "recommendation": "(2) Yes after a 2-minute look at ?shoal: 10 danios, 2 seeds x 10 min: synchronized frames 13.6 pct to 3.4, polarization under 0.5 in 2.6 to 26 pct of frames, over 0.9 in 40 to 16, nearest neighbor 1.45 to 1.54 BL (raw research/chatgpt/data/R322/b35-sync.json). (1) Leave off until you eyeball ?beatspeed: Bainbridge-based, clamped 0.6-2.0x, changes only tail-beat rate (parity test), but only your eye can judge it.",
-      "objective": "OBJ-r302-backlog"
+      "blocker": "batched with the R379 live check",
+      "verified": "2026-12-15T21:14:40Z",
+      "objective": "OBJ-r302-backlog",
+      "evidence": [
+        "research/requests.md R379 (his review notes, 12-14)"
+      ]
     },
     "R323": {
       "next": "none",
@@ -1084,41 +1084,42 @@
       "objective": "OBJ-r302-backlog"
     },
     "R326": {
-      "next": "nathan",
-      "action": "Cory per-species preview ready for a two-minute live watch",
-      "state": "nathan-decision",
+      "next": "claude",
+      "action": "Panda cory: \"scoot is good, but they are a bit too active in general\" (12-14). Tuned by RV3; check live, then bring one default yes or no",
+      "state": "capacity",
       "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-06T17:44:40Z",
-      "question": "Watch the panda cory for about two minutes at ?bhsp=pandacory (any tank with corys). Keep it as the default cory (add pandacory to behaviorLive.json) or hold?",
-      "recommendation": "Watch it: the 1-hour trace after LO1's step guard has max speed 7.9 BL/s (was 16.6), nothing over 10, and the new system adds about 0.03-0.05 ms per step against a 0.6 ms reserve (measured sim-step-only, 4 corys). Say go and BV1 adds pandacory to behaviorLive.json.",
+      "blocker": "batched with the R379 live check",
+      "verified": "2026-12-15T21:14:40Z",
       "evidence": [
         "research/programs/behavior.md: R326 prep section (cost, post-LO1 trace)",
+        "research/requests.md R379 (his review notes, 12-14)",
         "research/screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg"
       ],
       "objective": "OBJ-behavior"
     },
     "R327": {
-      "next": "nathan",
-      "action": "LO1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "nathan-decision",
+      "next": "claude",
+      "action": "Glide, levels, stress spacing: \"looks right\" (12-14). Bring the defaults as one question after the R379 live check",
+      "state": "capacity",
       "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-06T18:55:25Z",
-      "question": "LO1 R327 round 3 is live (builds up to 4991): cory collide-burst root cause fixed (no flag; corys no longer walk through the coconut shell; frames over 5 BL/s with a collide push 220 per hour -> 0), ?bhleaf, ?stress spacing, ?pivot, ?glide, pec feed behind their flags (all default OFF). Which flags do you want reviewed on screen first, and is ?glide (slow share 19.6 % against a goal under 15 %, ratio 0.405 against 0.45-0.60) acceptable as tuned?",
-      "recommendation": "Review ?pivot and ?glide together on the danio school (clips under research/screens/LO1/); leave ?pulse off for schools: in a 10-danio school it raises heading reversals within 1 s by about 55-75 % (29 -> 44-50 per fish-minute), total turning only 1.13-1.19x in this harness (the 2.3x earlier figure was not reproduced). Cory go-live (R326) is no longer blocked by collide.",
-      "objective": "OBJ-locomotion"
+      "blocker": "batched with the R379 live check",
+      "verified": "2026-12-15T21:14:40Z",
+      "objective": "OBJ-locomotion",
+      "evidence": [
+        "research/requests.md R379 (his review notes, 12-14)"
+      ]
     },
     "R328": {
-      "next": "nathan",
-      "action": "AX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
-      "state": "nathan-decision",
+      "next": "claude",
+      "action": "Oscar strike: he watched and \"He just didnt do it\"; mouth breathing to tone down. Tuned by RV3; confirm live that the strike shows, then ask again",
+      "state": "capacity",
       "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-06T14:04:39Z",
-      "question": "D8: oscar feeding strike (?strike=1, off): does the open-mouth look on the approved oscar read right? (strips ax1-strike-oscar-*-off-on.png). Also D7 ?breathe still open.",
-      "recommendation": "Approve the open-mouth look; timing stays placeholder until RR-AX-2. Breathe: approve idea, hold default until RR-AX-1. Full sheet: research/programs/articulation-decisions.md",
-      "objective": "OBJ-articulation"
+      "blocker": "batched with the R379 live check",
+      "verified": "2026-12-15T21:14:40Z",
+      "objective": "OBJ-articulation",
+      "evidence": [
+        "research/requests.md R379 (his review notes, 12-14)"
+      ]
     },
     "R329": {
       "next": "unknown",
@@ -1129,9 +1130,8 @@
       "verified": "2026-12-15T21:03:51Z",
       "question": "Lower-end performance target: which hardware should TankLook stay smooth on (e.g. a 5-year-old laptop with integrated graphics, a mid phone, or only desktop PCs)?",
       "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer.",
-      "decision": "Nathan 12-06: provisional minimum-supported targets (Iris Xe i5-1135G7 / M1 / A54 / iPhone 11 / Tab A9+ / iPad 9; UHD 620 stretch); typical 30 FPS, stress 20 FPS, p95 <=50/<=75 ms; research/programs/hardware-targets.md",
       "objective": "OBJ-performance",
-      "note": "12-15 audit: was marked executing since 12-06; no PX1 lane found running, what remains is not checked",
+      "note": "Decision: Nathan 12-06: provisional minimum-supported targets (Iris Xe i5-1135G7 / M1 / A54 / iPhone 11 / Tab A9+ / iPad 9; UHD 620 stretch); typical 30 FPS, stress 20 FPS, p95 <=50/<=75 ms; research/programs/hardware-targets.md. 12-15 audit: was marked executing since 12-06; no PX1 lane found running, what remains is not checked",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ]
@@ -1257,12 +1257,12 @@
       "verified": "2026-12-15T21:03:51Z"
     },
     "R390": {
-      "next": "system",
-      "state": "background",
-      "stage": "queued",
-      "action": "merge queue entry c42-63fdee957, then live check",
+      "next": "claude",
+      "state": "executing",
+      "stage": "merged",
+      "action": "Check the tank search on the live site",
       "blocker": null,
-      "verified": "2026-12-15T21:03:51Z"
+      "verified": "2026-12-15T21:14:40Z"
     },
     "R168": {
       "next": "nathan",
@@ -1393,19 +1393,16 @@
       ]
     },
     "R239": {
-      "next": "nathan",
-      "state": "nathan-decision",
+      "next": "claude",
+      "state": "capacity",
       "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "Go ahead with small fin motion and ray shading so fins look less like flat cutouts?",
-      "recommendation": "Yes: motion first, then ray shading; no full per-ray geometry.",
-      "reason": "proposed 12-01; part may already be covered by later fin work, to be checked first",
+      "action": "Fin motion and ray shading: authorized 12-01 (\"i would like to try all of what you said\"). Check what later fin work covered, then do the rest",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
-      "blocker": null,
+      "verified": "2026-12-15T21:14:40Z",
+      "blocker": "owed-work order 12-15: Nathan \"Do not restart all neglected work simultaneously\"",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
+        "research/audits/request-audit-2026-12-15.md",
+        "research/requests.md"
       ]
     },
     "R275": {
@@ -1494,11 +1491,12 @@
       "next": "claude",
       "state": "capacity",
       "stage": "implementing",
-      "action": "V18 water depth: off since 12-06 (no approval on record, fails on blackwater); redo as a flagged variant inside OBJ-visual-realism",
-      "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
-      "verified": "2026-12-15T21:03:51Z",
+      "action": "Water depth colour (V18): APPROVED on by default, Nathan 12-03 \"i approved it\". Check in moving water and on a blackwater tank, then turn it on",
+      "blocker": "first water item after the room look lands (same files)",
+      "verified": "2026-12-15T21:14:40Z",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
+        "research/audits/request-audit-2026-12-15.md",
+        "research/decisions.md"
       ]
     },
     "R348": {
@@ -1763,6 +1761,36 @@
       "verified": "2026-12-15T21:10:38Z",
       "evidence": [
         "research/audits/accounting-rule-plan-2026-12-15.md"
+      ]
+    },
+    "R392": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "implementing",
+      "action": "Recover the bubblers build (BU1: choice of bubbler ends, card in Equipment) from its failed branch",
+      "blocker": "next in the recovery lane after R318",
+      "tier": 1,
+      "verified": "2026-12-15T21:14:40Z",
+      "evidence": [
+        "failed/confident-turing-ebec66-717e328c",
+        "40b616e97",
+        "f1a7d6e87"
+      ]
+    },
+    "R393": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "The app works only partly without internet: after one online visit it reopens with saved tanks, but sections never opened and fish never seen are missing. Build a full offline mode?",
+      "recommendation": "Not now; later, with an app-store style install.",
+      "reason": "tested 12-08; his yes or no was never given",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-15T21:14:40Z",
+      "evidence": [
+        "HANDOFF-archive.md"
       ]
     }
   },

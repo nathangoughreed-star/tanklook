@@ -29,9 +29,12 @@ def A(r): # the two warnings as first proposed
     if stranded.get(r): out.append('stranded')
     if e.get('state')=='executing' and age(e.get('verified','2000-01-01T00:00:00Z'))>48 and not any(a[2] for a in act.get(r,[])): out.append('stale-executing')
     return out
+_bad=subprocess.run(['node','--input-type=module','-e',"import {validateEntry as v} from './scripts/ledger-lib.mjs';let t='';process.stdin.on('data',d=>t+=d).on('end',()=>console.log(Object.entries(JSON.parse(t).entries).filter(([k,e])=>v(e).length).map(x=>x[0]).join(' ')))"],input=g('show',SNAP+':research/chatgpt/current.json'),capture_output=True,text=True,encoding='utf-8'); assert _bad.returncode==0,_bad.stderr
+INVALID=set(_bad.stdout.split())  # entries the dashboard reader rejects
 def B(r): # general rule: accounted for only by evidence
     e=cur.get(r); txt=' '.join(l for _,l in rows[r])
     if stranded.get(r): return 'unaccounted: built work not on main'
+    if r in INVALID: return 'unaccounted: status entry unreadable'
     if any(a[2] and age(a[0])<48 for a in act.get(r,[])): return 'ok: moving'
     if not e:
         return 'ok: closed, live evidence' if LIVE.search(txt) else 'unaccounted: no status, no evidence'
@@ -52,4 +55,5 @@ c=collections.Counter(B(r) for r in rows); print('B over all rows:'); [print(' '
 print('A flags overall',[r for r in rows if A(r)])
 ids=set(re.findall(r'\bR\d{1,3}\b',dec)); print('ids in decisions.md without a row:',sorted(ids-set(rows)))
 norid=[l for l in dec.splitlines() if re.match(r'\| 1[0-2]-\d\d \|',l) and not re.search(r'\bR\d{1,3}\b',l)]; print('decision lines with no request id:',len(norid),'of',len([l for l in dec.splitlines() if re.match(r'\| 1[0-2]-\d\d \|',l)]))
+print('invalid entries',sorted(INVALID)); print('found later:',{r:(A(r),B(r)) for r in ('R275','R322','R326','R327','R328')})
 json.dump({r:{'A':A(r),'B':B(r)} for r in rows},open(sys.argv[1],'w'))
