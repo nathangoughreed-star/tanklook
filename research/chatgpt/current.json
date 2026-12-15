@@ -1135,6 +1135,15 @@
       "blocker": null,
       "verified": "2026-12-06T11:26:09Z",
       "objective": "OBJ-research"
+    },
+    "R387": {
+      "next": "claude",
+      "action": "ER1 room form study (flagged variants, pictures, measured cost) and ER2 in-water inventory running; one package to Nathan next",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T19:05:00Z",
+      "objective": "OBJ-visual-realism"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
@@ -1193,6 +1202,12 @@
       "title": "Fish detail by size: larger fish get proportionally more detail and compute (R332)",
       "state": "active",
       "criteria": "research/programs/fish-detail-allocation.md"
+    },
+    {
+      "id": "OBJ-visual-realism",
+      "title": "Program 5: visual realism of the whole rendered scene at acceptable cost (R387)",
+      "state": "active",
+      "criteria": "research/programs/visual-realism.md"
     }
   ]
 }

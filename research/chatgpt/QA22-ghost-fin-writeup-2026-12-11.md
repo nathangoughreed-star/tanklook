@@ -2,6 +2,19 @@
 
 **Nathan:** "Also the gudgeons fins dont match up with the outline perfectly, there's still a ghost piece of the fin being painted on the body. Can we fix this, and ideally fix it for other models that probably have the same issue?"
 
+## Current state (refreshed 2026-12-15 by C42; read this first, the dated blocks below are the history)
+- **Two separate causes, both fixed on main and in the live build (checked against version.json, build 5745):**
+  1. Ghost fin edge painted on the body card: `d1ef33572ab5fcc9b3c825f3260cc7c51fea1af2` (scripts/fishghost.py, hook in scripts/fish-build.py, five fish rebuilt).
+  2. Long thin line across the flank, drawn by the mouth/gill shader block: `d86a4154632a35064b99f45eb647d274a8bebd54` (src/render/mouth.ts, src/render/swim.ts). This replaces the "source not found" and "Not fixed" statements in the first block's "Not validated" list and in block 2.
+- `d86a4154...` is a descendant of `d1ef3357...`, so it contains both. None of these code files, nor the five cards, has changed on main since.
+- Re-run 2026-12-15: `test/mouthNoAnatomy.test.ts` 2 of 2 pass. The full local suite was not run.
+- **Still not validated:**
+  - Nathan has not confirmed the gudgeon looks right to him on the live site.
+  - Only 5 of 122 scored live looks were rebuilt; the other 117 were not individually reviewed. The sweep score does not separate a ghost edge from a busy flank, so there is no reliable automatic count of affected fish.
+  - The cleaner smears patterned flanks; those fish need a different method, which does not exist yet.
+  - The pelvic remnant at the belly root is not handled.
+  - The flank line was looked for on 7 fish from one camera angle only.
+
 ## Cause
 The body texture comes from the sheet's finless-flank copy (`card_sheet`, `scripts/fish-build.py`). ChatGPT repaints the flank where the pectoral was but leaves the fin's thin outer edge: a tan leading-edge sliver along the top, a rim arc along the bottom. The pectoral is a separate 3D mesh, so that remnant shows on the body beside the real fin. Not a registration offset: the repainted area matches the spec polygon; the leftover lies outside it. Seen in a contact sheet of 15 live cards: 12 carried it.
 
@@ -39,4 +52,4 @@ peacockgudgeonb, cherrybarbb, electricblueacarab, exclamationb, denisonb. Still 
 - How many fish showed it: of 7 checked in the pectoral close-up (gudgeon, cherry barb, neon, oscar, `gbrb`, `daniob`, `bronzecoryb`) only the gudgeon and cherry barb showed the line; the line needs the cut band to cross the visible flank, so other no-anatomy fish may show it from other angles. Not swept further.
 
 ## Queue
-Entry: see report (ready/qa22-...). Status: queued.
+Landed 2026-12-11 (merges af4f21f75, bed907f90, b4e0abd0b).
