@@ -1048,9 +1048,9 @@
       "next": "claude",
       "action": "School patch is on by default (his D1 yes, 12-06). Speed-coupled tail beat: he asked 12-14 to tone it down; tuned by RV3, check it live",
       "state": "capacity",
-      "stage": "implementing",
+      "stage": "merged",
       "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-15T21:20:22Z",
       "objective": "OBJ-r302-backlog",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
@@ -1087,9 +1087,9 @@
       "next": "claude",
       "action": "Panda cory: \"scoot is good, but they are a bit too active in general\" (12-14). Tuned by RV3; check live, then bring one default yes or no",
       "state": "capacity",
-      "stage": "implementing",
+      "stage": "merged",
       "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-15T21:20:22Z",
       "evidence": [
         "research/programs/behavior.md: R326 prep section (cost, post-LO1 trace)",
         "research/requests.md R379 (his review notes, 12-14)",
@@ -1101,9 +1101,9 @@
       "next": "claude",
       "action": "Glide, levels, stress spacing: \"looks right\" (12-14). Bring the defaults as one question after the R379 live check",
       "state": "capacity",
-      "stage": "implementing",
+      "stage": "merged",
       "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-15T21:20:22Z",
       "objective": "OBJ-locomotion",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
@@ -1113,9 +1113,9 @@
       "next": "claude",
       "action": "Oscar strike: he watched and \"He just didnt do it\"; mouth breathing to tone down. Tuned by RV3; confirm live that the strike shows, then ask again",
       "state": "capacity",
-      "stage": "implementing",
+      "stage": "merged",
       "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-15T21:20:22Z",
       "objective": "OBJ-articulation",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
@@ -1147,11 +1147,11 @@
     },
     "R387": {
       "next": "claude",
-      "action": "Make the four approved room changes the default (Nathan 12-15 \"yes all four\"), then the result review",
+      "action": "Room look: finish the branch with the four changes on, then ChatGPT result review BEFORE it goes live (review planned, not sent)",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-15T21:10:38Z",
+      "verified": "2026-12-15T21:20:22Z",
       "objective": "OBJ-visual-realism",
       "evidence": [
         "branch er1-room-form 650297e9e",
@@ -1163,11 +1163,11 @@
       "state": "nathan-decision",
       "stage": "proposed",
       "blocker": null,
-      "action": "approve or change the Keep list design",
-      "verified": "2026-12-15T21:11:32Z",
+      "action": "carry R386-plan-1.md to ChatGPT, and say if the pictured design is what you want",
+      "verified": "2026-12-15T21:20:22Z",
       "decision": "blocking",
-      "question": "Build the Keep list in Discover as pictured, and remove the scattered padlocks?",
-      "recommendation": "Yes, as pictured.",
+      "question": "Is the Keep list as pictured what you want? Please also give ChatGPT the plan review request R386-plan-1.md.",
+      "recommendation": "Yes to the look; nothing is built until the plan review is answered.",
       "reason": "design and pictures in research/design/R386",
       "tier": 1,
       "evidence": [
@@ -1755,13 +1755,13 @@
       "state": "nathan-decision",
       "stage": "proposed",
       "decision": "blocking",
-      "action": "carry R391-plan-2.md to ChatGPT",
+      "action": "carry R391-plan-3.md to ChatGPT",
       "question": "Please give ChatGPT the plan review request for the accounting rule and paste its answer back.",
       "recommendation": "Carry it; nothing is built before the answer.",
       "reason": "plan reviews go by hand in this project",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-15T21:10:38Z",
+      "verified": "2026-12-15T21:20:22Z",
       "evidence": [
         "research/audits/accounting-rule-plan-2026-12-15.md"
       ]
