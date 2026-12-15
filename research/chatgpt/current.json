@@ -1159,17 +1159,21 @@
       ]
     },
     "R386": {
-      "next": "claude",
-      "state": "executing",
+      "next": "nathan",
+      "state": "nathan-decision",
       "stage": "proposed",
       "blocker": null,
-      "action": "Correct the Keep list plan once for the five review findings, then bring it to Nathan for his yes to build",
-      "verified": "2026-12-15T21:28:58Z",
+      "action": "authorize the build, or change the design",
+      "verified": "2026-12-15T21:44:36Z",
       "tier": 1,
       "evidence": [
         "research/design/R386-keep-tree.md",
         "research/design/R386-plan-1-review-2026-12-15.md"
-      ]
+      ],
+      "decision": "blocking",
+      "question": "Build the Keep list as corrected and pictured?",
+      "recommendation": "Yes, in three stages behind a switch that is off; result review before it becomes the default.",
+      "reason": "plan review processed, all five findings accepted"
     },
     "R268": {
       "next": "claude",
@@ -1455,11 +1459,11 @@
     },
     "R277": {
       "next": "none",
-      "state": "superseded",
-      "stage": "superseded",
+      "state": "finished",
+      "stage": "closed",
       "action": "",
-      "note": "covered by R326 (reader check 12-15)",
-      "verified": "2026-12-15T21:03:51Z",
+      "note": "superseded by R326, not dropped (reader check 12-15). \"superseded\" is refused by the save check until R391 lands; set it back then",
+      "verified": "2026-12-15T21:47:06Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"

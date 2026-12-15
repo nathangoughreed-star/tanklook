@@ -1,11 +1,11 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-15T21:24:58.522Z by `node scripts/status.mjs`. Source revision: origin/main 80d32080 (Build 5785). Live: build 5785 (80d32080, 2026-12-15), = main.
+Generated 2026-12-15T21:49:33.485Z by `node scripts/status.mjs`. Source revision: origin/main b88bbc64 (Build 5790). Live: build 5790 (b88bbc64, 2026-12-15), = main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)
-- ready/ (waiting to land): 1
-  - ready/youthful-mclaren-b5d5bd-768be2bd2 @ 768be2bd2 (2026-12-15): Merge origin/main into QA40 branch (keep R389 kit price span and my System Eval...
-- failed/ not on main: 76 of 98 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
+- ready/ (waiting to land): 0
+- failed/ not on main: 77 of 99 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
+  - failed/c42-d0dc9be4b @ 98097ef3b (2026-12-15): queue failed: c42-d0dc9be4b
   - failed/price-sweep-2026-12-14-6537f56ef @ e77a98e74 (2026-12-15): queue failed: price-sweep-2026-12-14-6537f56ef
   - failed/worktree-agent-aad7dbef06b8f8c6a-3c7616cc6 @ 10a04da29 (2026-12-15): queue failed: worktree-agent-aad7dbef06b8f8c6a-3c7616cc6
   - failed/worktree-agent-aad7dbef06b8f8c6a-497825030 @ c9492fe16 (2026-12-15): queue failed: worktree-agent-aad7dbef06b8f8c6a-497825030
@@ -17,7 +17,6 @@ Git and the deployed version.json are authoritative. Only pushed branches and co
   - failed/price-sweep-2026-12-14-ff6909fcd @ c05658f0e (2026-12-14): queue failed: price-sweep-2026-12-14-ff6909fcd
   - failed/worktree-agent-a1e22b442c5e8ec88-74bfa8245 @ e88c9d89f (2026-12-13): queue failed: worktree-agent-a1e22b442c5e8ec88-74bfa8245
   - failed/worktree-agent-a38da31f48dd7d0b4-887b4322d @ da7c19a0f (2026-12-13): queue failed: worktree-agent-a38da31f48dd7d0b4-887b4322d
-  - failed/worktree-agent-ad65b63fc8a97a15f-378a999bf @ ac1ec137c (2026-12-13): queue failed: worktree-agent-ad65b63fc8a97a15f-378a999bf
 
 ## Open requests (research/requests.md; stage computed from git + deploy)
 Stage counts: held 17, live 18, unverified (no sha; lane not in lanes.json) 177, verifying 5, implementing 17, proposed 12, approved 3. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
