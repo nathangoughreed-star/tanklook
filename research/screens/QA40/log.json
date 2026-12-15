@@ -1,7 +1,7 @@
 [
  {
   "k": "badis-desktop system",
-  "v": "TankLook / · / New tank / System Evaluation / 4 yellow / Habitat / Caution · 4 not checked / $108 / · $3/mo · 25 min/wk / 70 °F (assumed) room / no heater / Notes / 6 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / System Evaluation / No red: nothing you chose clashes. 4 things would complete this tank. / Fix all (4) / Plants1 / Equipment3 / Animals / Tank / Water / Care / Climate / Gauges / Scarlet badis: plant densely (about 6 plants for this tank, you have 0) so... / Scarlet badis / Croaking gourami / Sparkling gourami / YELLOW / Fix / 4 tips not counted. They stay, with the rest of the care notes."
+  "v": "TankLook / · / New tank / System Evaluation / 4 yellow / Habitat / Caution · 4 not checked / $108 / · $3/mo · 25 min/wk / 70 °F (assumed) room / no heater / Notes / 6 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / System Evaluation / No red: nothing you chose clashes. 4 things would complete this tank. / 0 red / 4 yellow / Fix all (4) / Plants / 1 / Equipment / 3 / Animals / Tank / Water / Care / Climate / Gauges / Scarlet badis: plant densely (about 6 plants for this tank, you have 0) so... / Scarlet badis / Croaking gourami / Sparkling gourami / YELLOW / Fix / 4 tips not counted. They stay, with the rest of the care notes."
  },
  {
   "k": "badis-desktop confirm",
@@ -9,7 +9,7 @@
  },
  {
   "k": "badis-desktop after fix",
-  "v": "System Evaluation / No red: nothing you chose clashes. 3 things would complete this tank. / Fix all (3) / Equipment3 / Animals / Plants / Tank / Water / Care / Climate / Gauges / Croaking gourami and sparkling gourami need a lid (the top is open) / Croaking gourami / Sparkling gourami / YELLOW / Fix / Heater not chosen: Scarlet badis, Croaking gourami, Sparkling gourami want... / Scarlet badis / Croaking gourami / Sparkling gourami / YELLOW / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / YELLOW / Fix / Fix all in Equipment (3) / 5 tips not counted. They stay, with the rest of the care notes."
+  "v": "System Evaluation / No red: nothing you chose clashes. 3 things would complete this tank. / 0 red / 3 yellow / Fix all (3) / Equipment / 3 / Animals / Plants / Tank / Water / Care / Climate / Gauges / Croaking gourami and sparkling gourami need a lid (the top is open) / Croaking gourami / Sparkling gourami / YELLOW / Fix / Heater not chosen: Scarlet badis, Croaking gourami, Sparkling gourami want... / Scarlet badis / Croaking gourami / Sparkling gourami / YELLOW / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / YELLOW / Fix / Fix all in Equipment (3) / 5 tips not counted. They stay, with the rest of the care notes."
  },
  {
   "k": "badis-desktop fixall",
@@ -17,7 +17,7 @@
  },
  {
   "k": "badis-412 system",
-  "v": "New tank / System Evaluation / 4 yellow / Habitat / Caution · 4 not checked / $108 / 70 °F (assumed) room / no heater / Notes / 6 / System Evaluation / No red: nothing you chose clashes. 4 things would complete this tank. / Fix all (4) / Plants1 / Equipment3 / Animals / Tank / Water / Care / Climate / Gauges / Scarlet badis: plant densely (about 6 plants for this tank, you have 0) so... / Scarlet badis / Croaking gourami / Sparkling gourami / Fix / 4 tips not counted. They stay, with the rest of the care notes. / Tank / Hardscape / Plants / Animals / More"
+  "v": "New tank / System Evaluation / 4 yellow / Habitat / Caution · 4 not checked / $107 / 70 °F (assumed) room / no heater / Notes / 6 / System Evaluation / No red: nothing you chose clashes. 4 things would complete this tank. / 0 red / 4 yellow / Fix all (4) / Plants / 1 / 3 / Scarlet badis: plant densely (about 6 plants for this tank, you have 0) so... / Scarlet badis / Croaking gourami / Sparkling gourami / Fix / 4 tips not counted. They stay, with the rest of the care notes. / Tank / Hardscape / Plants / Animals / More"
  },
  {
   "k": "badis-412 confirm",
@@ -25,7 +25,7 @@
  },
  {
   "k": "badis-412 after fix",
-  "v": "System Evaluation / No red: nothing you chose clashes. 3 things would complete this tank. / Fix all (3) / Equipment3 / Animals / Plants / Tank / Water / Care / Climate / Gauges / Croaking gourami and sparkling gourami need a lid (the top is open) / Croaking gourami / Sparkling gourami / Fix / Heater not chosen: Scarlet badis, Croaking gourami, Sparkling gourami want... / Scarlet badis / Croaking gourami / Sparkling gourami / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / Fix / Fix all in Equipment (3) / 5 tips not counted. They stay, with the rest of the care notes."
+  "v": "System Evaluation / No red: nothing you chose clashes. 3 things would complete this tank. / 0 red / 3 yellow / Fix all (3) / Equipment / 3 / Croaking gourami and sparkling gourami need a lid (the top is open) / Croaking gourami / Sparkling gourami / Fix / Heater not chosen: Scarlet badis, Croaking gourami, Sparkling gourami want... / Scarlet badis / Croaking gourami / Sparkling gourami / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / Fix / Fix all in Equipment (3) / 5 tips not counted. They stay, with the rest of the care notes."
  },
  {
   "k": "badis-412 fixall",
@@ -33,7 +33,7 @@
  },
  {
   "k": "betta-desktop system",
-  "v": "TankLook / · / New tank / System Evaluation / 3 yellow / Habitat / Caution / $89 / · $1/mo · 25 min/wk / 70 °F (assumed) room / no heater / Notes / 3 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / System Evaluation / No red: nothing you chose clashes. 3 things would complete this tank. / Fix all (3) / Equipment3 / Animals / Plants / Tank / Water / Care / Climate / Gauges / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Betta / YELLOW / Fix / Heater not chosen: Betta wants 75–84 °F, and the water would follow the... / Betta / YELLOW / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / YELLOW / Fix / Fix all in Equipment (3)"
+  "v": "TankLook / · / New tank / System Evaluation / 3 yellow / Habitat / Caution / $88 / · $1/mo · 25 min/wk / 70 °F (assumed) room / no heater / Notes / 3 / View ▾ / Save / Tank / Hardscape / Plants / Animals / Equipment / Preferences / Constraints / Discover / Print / Settings / System Evaluation / No red: nothing you chose clashes. 3 things would complete this tank. / 0 red / 3 yellow / Fix all (3) / Equipment / 3 / Animals / Plants / Tank / Water / Care / Climate / Gauges / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Betta / YELLOW / Fix / Heater not chosen: Betta wants 75–84 °F, and the water would follow the... / Betta / YELLOW / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / YELLOW / Fix / Fix all in Equipment (3)"
  },
  {
   "k": "betta-desktop confirm",
@@ -41,7 +41,7 @@
  },
  {
   "k": "betta-desktop after fix",
-  "v": "System Evaluation / No red: nothing you chose clashes. 2 things would complete this tank. / Fix all (2) / Equipment2 / Animals / Plants / Tank / Water / Care / Climate / Gauges / Heater not chosen: Betta wants 75–84 °F, and the water would follow the... / Betta / YELLOW / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / YELLOW / Fix / Fix all in Equipment (2)"
+  "v": "System Evaluation / No red: nothing you chose clashes. 2 things would complete this tank. / 0 red / 2 yellow / Fix all (2) / Equipment / 2 / Animals / Plants / Tank / Water / Care / Climate / Gauges / Heater not chosen: Betta wants 75–84 °F, and the water would follow the... / Betta / YELLOW / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / YELLOW / Fix / Fix all in Equipment (2)"
  },
  {
   "k": "betta-desktop fixall",
@@ -49,7 +49,7 @@
  },
  {
   "k": "betta-412 system",
-  "v": "New tank / System Evaluation / 3 yellow / Habitat / Caution / $88 / 70 °F (assumed) room / no heater / Notes / 3 / System Evaluation / No red: nothing you chose clashes. 3 things would complete this tank. / Fix all (3) / Equipment3 / Animals / Plants / Tank / Water / Care / Climate / Gauges / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Betta / Fix / Heater not chosen: Betta wants 75–84 °F, and the water would follow the... / Betta / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / Fix / Fix all in Equipment (3) / Tank / Hardscape / Plants / Animals / More"
+  "v": "New tank / System Evaluation / 3 yellow / Habitat / Caution / $88 / 70 °F (assumed) room / no heater / Notes / 3 / System Evaluation / No red: nothing you chose clashes. 3 things would complete this tank. / 0 red / 3 yellow / Fix all (3) / Equipment / 3 / Betta needs a lid and the top is open: Betta bettas jump, and they breathe the... / Betta / Fix / Heater not chosen: Betta wants 75–84 °F, and the water would follow the... / Betta / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / Fix / Fix all in Equipment (3) / Tank / Hardscape / Plants / Animals / More"
  },
  {
   "k": "betta-412 confirm",
@@ -57,7 +57,7 @@
  },
  {
   "k": "betta-412 after fix",
-  "v": "System Evaluation / No red: nothing you chose clashes. 2 things would complete this tank. / Fix all (2) / Equipment2 / Animals / Plants / Tank / Water / Care / Climate / Gauges / Heater not chosen: Betta wants 75–84 °F, and the water would follow the... / Betta / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / Fix / Fix all in Equipment (2)"
+  "v": "System Evaluation / No red: nothing you chose clashes. 2 things would complete this tank. / 0 red / 2 yellow / Fix all (2) / Equipment / 2 / Heater not chosen: Betta wants 75–84 °F, and the water would follow the... / Betta / Fix / Filter not chosen: a filter sized for this tank is strongly recommended / Fix / Fix all in Equipment (2)"
  },
  {
   "k": "betta-412 fixall",

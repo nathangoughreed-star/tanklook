@@ -1086,7 +1086,7 @@ button.pctedit:disabled { cursor: default; }
 .systab .bdg { margin-left: 8px; border-radius: 999px; padding: 0 8px; background: var(--warn-weak); color: var(--warn); font-size: var(--fs-sm); }
 .systab.red .bdg { background: var(--bad-weak); color: var(--bad); }
 .sysbody { flex: 1; overflow-y: auto; padding: var(--s3) var(--s4); display: grid; gap: var(--s2); align-content: start; }
-.sevcard { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s3); border-left: 4px solid var(--line, #3a4150); border-radius: var(--r-ctl); padding: var(--s2) var(--s3); background: var(--bg-raised); }
+.sevcard { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: var(--s3); border-left: 4px solid var(--line, #3a4150); border-radius: var(--r-ctl); padding: var(--s2) var(--s3); background: var(--bg-raised); }
 .sevcard.red { border-left-color: var(--bad); background: var(--bad-weak); }
 .sevcard.yellow { border-left-color: var(--warn); background: var(--warn-weak); }
 .sevcard.grey { opacity: .8; }
@@ -1106,8 +1106,21 @@ button.pctedit:disabled { cursor: default; }
 .systotal { font-size: 16px; }
 .sysbtns { display: flex; justify-content: flex-end; gap: var(--s2); }
 .sysbtns .btn { min-height: 44px; min-width: 96px; }
+.sevicon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, .08); }
+.sevcard.yellow .sevicon { background: rgba(255, 190, 60, .18); color: var(--warn); } .sevcard.red .sevicon { background: rgba(255, 90, 90, .2); color: var(--bad); }
+.sevicon svg, .systab svg { width: 20px; height: 20px; }
+.systab { display: inline-flex; align-items: center; gap: 8px; }
+.systab svg { opacity: .85; }
+.sysmini { display: flex; gap: 6px; margin-top: 8px; }
+.sevchip.red { background: var(--bad-weak); color: var(--bad); } .sevchip.yellow { background: var(--warn-weak); color: var(--warn); }
+.sevcard { border-radius: 14px; padding: 12px 14px; border-left-width: 0; box-shadow: inset 4px 0 0 var(--line, #3a4150); }
+.sevcard.red { box-shadow: inset 4px 0 0 var(--bad); } .sevcard.yellow { box-shadow: inset 4px 0 0 var(--warn); }
+.sysbody { gap: var(--s3); }
+.sevgo { border-radius: 999px; padding: 0 20px; }
 @media (max-width: 640px) {
+  .systab .tabname { display: none; } .systab.on .tabname { display: inline; } .systab { padding: 10px 12px; }
+  .sevcard { grid-template-columns: auto 1fr auto; } .sevicon { width: 34px; height: 34px; }
   .sysmodal { width: 100vw; height: 100vh; border-radius: 0; border: 0; }
   .sysmodal-head { padding: var(--s2) var(--s3); } .systabs { padding: 0 var(--s2); } .sysbody { padding: var(--s2); }
-  .sevcard { grid-template-columns: 1fr auto; } .sevword { display: none; }
+  .sevword { display: none; }
 }

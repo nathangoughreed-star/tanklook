@@ -42,14 +42,20 @@ export function systemView(ev: Evaluation, m: ChecksModel): SystemView {
 import type { TankSetup } from '../../scene/types';
 import type { UserProfile } from '../../demand/types';
 import { demandFor } from './checks';
+import { cleanMessage, needKeyOf } from '../../scene/issues/merge';
 
 /** the one plain line for a card: the Habitat row's own short form when it has one, else the first clause of the message */
 export function shortOf(i: Issue, m: ChecksModel): string {
+  const need = needKeyOf(i), n = /about (\d+) plants/.exec(i.message)?.[1];
+  if (need === 'lid') return 'Needs a lid: the top is open';
+  if (need === 'heater') return 'Needs a heater: the water would run cold';
+  if (need === 'filter') return 'Needs a filter';
+  if (need === 'cover') return n ? `Needs more plants for cover (about ${n})` : 'Needs more cover';
   for (const p of i.legacy) {
-    if (p.surface === 'habitat') { const s = m.habitat.cats.find(c => c.label === p.cat)?.items.find(t => t.text === p.text)?.short; if (s) return s; }
-    if (p.surface === 'habitat-warning') { const s = m.habitat.warnings.find(w => w.text === p.text)?.short; if (s) return s; }
+    if (p.surface === 'habitat') { const s = m.habitat.cats.find(c => c.label === p.cat)?.items.find(t => t.text === p.text)?.short; if (s) return cleanMessage(s); }
+    if (p.surface === 'habitat-warning') { const s = m.habitat.warnings.find(w => w.text === p.text)?.short; if (s) return cleanMessage(s); }
   }
-  const first = i.message.split(/(?<=[.;])\s|: | so /)[0];
+  const first = cleanMessage(i.message).split(/(?<=[.;])\s|: | so /)[0];
   return first.length > 110 ? first.slice(0, 107) + '...' : first;
 }
 
