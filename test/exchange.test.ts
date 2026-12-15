@@ -352,6 +352,23 @@ describe('one automatic retry: reconcile first (QA-17 T7)', () => {
     expect(two).toMatchObject({ status: 'validated', duplicateReplies: 1 });
     expect(buildExchanges({ requests: [a1], comments: [], nowMs: Date.now() })[0]).toMatchObject({ status: 'blocked', operationalIssue: false });
   });
+  it('D1: a same-request reply from the trusted reviewer that fails validation STOPS the retry (operational issue, not escalated); an untrusted one does not; valid -> answered; none -> retry once', () => {
+    const wrongBind = gh(line('plan-review', 'response', { binds: { plan: B, base: B } })), wrongSeq = gh(line('plan-review', 'response', { seq: 2 })),
+      malformed = gh(line('plan-review').replace(' verdict=accept', '')), unrelated = gh('Looks interesting, will check.');
+    for (const c of [wrongBind, wrongSeq, malformed]) {
+      const d = X.reconcile({ ...base, comments: [c] });
+      expect(d, JSON.stringify(c.malformed)).toMatchObject({ action: 'none', state: 'reply-invalid', operationalIssue: true, escalateToNathan: false });
+      expect(d.retry).toBeUndefined();
+    }
+    expect(X.reconcile({ ...base, comments: [{ ...wrongBind, author: 'someone-else' }] }).action).toBe('reannounce'); // untrusted author: not the reviewer
+    expect(X.reconcile({ ...base, comments: [{ ...malformed, author: 'someone-else' }] }).action).toBe('reannounce');
+    expect(X.reconcile({ ...base, comments: [unrelated] }).action).toBe('reannounce');
+    expect(X.reconcile({ ...base, comments: [gh(line('plan-review', 'response', { request: 'OTHER' }))] }).action).toBe('reannounce'); // another request: irrelevant
+    expect(X.reconcile({ ...base, comments: [wrongBind, gh(line('plan-review'), { id: 2 })] }).state).toBe('answered');
+    expect(X.reconcile(base).action).toBe('reannounce');
+    const ex = buildExchanges({ requests: [{ ...rq, packet: 'p', submitted: new Date().toISOString() }], comments: [wrongBind], nowMs: Date.now() })[0];
+    expect(ex).toMatchObject({ status: 'response', operationalIssue: true, escalateToNathan: false });
+  });
   it('attempt is request-side only and must be 1 or 2', () => {
     expect(parseBody(line('plan-review', 'request', { attempt: 3 })).exchange).toEqual([]);
     expect(parseBody(line('plan-review', 'response', { attempt: 2 })).exchange).toEqual([]);
@@ -562,6 +579,14 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     expect(j.exchanges.find((e: any) => e.request === 'R383-res-1').headerFlags).toEqual(['route-defaulted']);
     expect(j.exchanges.find((e: any) => e.request === 'R383-route-1').headerFlags).toEqual([]);
     expect(j.flags.some((f: any) => /R383-res-1.*FLAGGED \(route-defaulted\)/.test(f.text))).toBe(true);
+  });
+
+  it('D1 end to end: an invalid reply from the trusted reviewer stops the retry: exit 2, no attempt-2 packet pushed', () => {
+    const bad = resp('research', 'R383-d1-1', 1, `brief:${sh.C0}`, 'info'); // wrong brief revision
+    const before = packets().length;
+    const r = submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'research', '--request', 'R383-d1-1', '--report', 'research/plan.md', '--route', 'direct'], [ghc(11, bad)], false, true);
+    expect(r.status, r.stderr).toBe(2); expect(last(r)).toMatchObject({ state: 'reply-invalid', operationalIssue: true, escalateToNathan: false });
+    expect(packets().length).toBe(before + 1); expect(packets().some(p => /R383-d1-1-s1-a2/.test(p))).toBe(false);
   });
 
   it('retry without a report path records "supersede not checked" in the attempt-2 packet and the export', () => {

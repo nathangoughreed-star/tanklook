@@ -118,6 +118,7 @@ if [ -n "$type" ]; then
     drc=0; node scripts/lib/exchange.mjs reconcile --job "$job" --type "$type" --request "$request" --seq "$seq" --binds "$binds" --attempt "$attempt" ${extended:+--extended 1} ${report:+--report "$report"} ${landed:+--landed "$landed"} || drc=$?
     case "$drc" in
       0|4|2) exit "$drc";;
+      23) echo "the trusted reviewer replied but the reply does not validate: automatic retry stopped (operational issue for the coordinator)" >&2; exit 2;;
       20) extended=1; rc=0; watch || rc=$?; [ "$rc" -eq 2 ] || exit "$rc";;
       21) exec bash "$0" "${orig[@]}" --attempt 2 --seq "$seq";;
       22) exec bash "$0" "${orig[@]}" --attempt 2 --seq "$seq" --reannounce 1;;

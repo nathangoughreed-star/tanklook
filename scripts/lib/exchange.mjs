@@ -103,9 +103,10 @@ export function parseBody(body) {
   const exchange = [], malformed = [];
   for (const ln of lines) {
     if (!/swp-exchange/.test(ln) || !/<!--/.test(ln)) continue;
-    const m = LINE_RE.exec(ln); if (!m) { malformed.push({ reason: 'swp-exchange marker must be on a line of its own' }); continue; }
-    const p = parseAttrs(m[1]); if (p.error) { malformed.push({ reason: p.error }); continue; }
-    const v = validateMarker(p.attrs); if (v.ok) exchange.push(v.marker); else malformed.push({ reason: v.reason });
+    const named = { request: (/\brequest=([A-Za-z0-9._-]+)/.exec(ln) || [])[1] || null, job: (/\bjob=([A-Za-z0-9._-]+)/.exec(ln) || [])[1] || null }; // what a malformed marker NAMES, so a failed reply to a request is recognised
+    const m = LINE_RE.exec(ln); if (!m) { malformed.push({ reason: 'swp-exchange marker must be on a line of its own', ...named }); continue; }
+    const p = parseAttrs(m[1]); if (p.error) { malformed.push({ reason: p.error, ...named }); continue; }
+    const v = validateMarker(p.attrs); if (v.ok) exchange.push(v.marker); else malformed.push({ reason: v.reason, ...named });
   }
   return { legacy, variants, exchange, malformed };
 }
@@ -207,7 +208,7 @@ export function buildExchanges({ requests, comments, legacy = [], nowMs = Date.n
     let status, reason = null, operationalIssue = false;
     if (superseded != null) { status = 'blocked'; reason = `superseded by ${typeof superseded === 'number' ? 'seq ' + superseded : superseded}`; }
     else if (m?.status === 'validated') status = 'validated';
-    else if (m) { status = 'response'; reason = m.why; }
+    else if (m) { status = 'response'; reason = m.why; operationalIssue = true; }
     else if (r.timeoutMin != null && r.submitted && nowMs - Date.parse(r.submitted) > r.timeoutMin * 60000) { status = 'blocked'; 
       if ((r.attempt || 1) >= 2) { reason = `retry (attempt 2) also timed out after ${r.timeoutMin} min: BLOCKED, recorded as an operational issue for the coordinator; no further resend, not escalated to Nathan automatically`; operationalIssue = true; }
       else reason = `timeout after ${r.timeoutMin} min with no reply: blocked (the automatic retry reconciles first, once)`; }
@@ -264,6 +265,10 @@ export function reconcile({ req, attempt = 1, delivered = true, comments = [], s
   const supersedeCheck = revisionCheckable ? 'checked (seq and bound revision)' : 'supersede not checked (seq only: no report= path to look up the revision)'; // never recorded as "not superseded" when it could not run (T8g)
   const R = d => ({ ...d, supersedeCheck });
   if (m?.status === 'validated') return R({ action: 'none', state: 'answered', code: 0, escalateToNathan: false });
+  // A reply from the trusted reviewer to THIS request that fails validation (wrong bind or seq, or a malformed marker) STOPS the retry: re-announcing could make the reviewer
+  // review the same request twice. It is recorded as an operational issue for the coordinator to read; not escalated to Nathan automatically.
+  const badMarker = comments.find(c => isTrusted(c) && (c.malformed || []).some(x => x.request === req.request && (!x.job || x.job === req.job)));
+  if (m?.status === 'response' || badMarker) return R({ action: 'none', state: 'reply-invalid', code: 23, operationalIssue: true, escalateToNathan: false, reason: `the trusted reviewer replied to this request but the reply does not validate (${m?.why || badMarker.malformed[0].reason}): retry stopped, coordinator to read the reply (comment ${m?.id ?? badMarker.id})` });
   if (active && !extended) return R({ action: 'wait', state: 'awaiting response', code: 20, escalateToNathan: false });
   if (superseded || newerRevision) return R({ action: 'none', state: 'superseded', code: 4, reason: superseded ? 'a superseding seq exists' : 'a newer bound revision exists', escalateToNathan: false });
   if (attempt >= 2) return R({ action: 'none', state: 'blocked', code: 2, operationalIssue: true, escalateToNathan: false, reason: 'the retry also timed out: blocked, recorded as an operational issue; no further resend' });
@@ -337,7 +342,7 @@ export function readPackets(git, ref = REVIEW_BRANCH) {
 // ---------- CLI for review-submit.sh ----------
 //   node scripts/lib/exchange.mjs build-request --job J --type T --request ID --seq N --binds k:v,.. [--report P] [--supersedes X] [--timeout-min N] [--attempt 1|2] [--landed SHA]
 //   node scripts/lib/exchange.mjs header <same args> [--route R] [--phase P] [--scope S] [--procedure V]  -> the SWP-Request header text
-//   node scripts/lib/exchange.mjs reconcile <job/type/request/seq/binds/attempt/extended/report> -> JSON decision; exit 0 answered, 4 superseded, 2 blocked, 20 wait, 21 resend, 22 re-announce
+//   node scripts/lib/exchange.mjs reconcile <job/type/request/seq/binds/attempt/extended/report> -> JSON decision; exit 0 answered, 4 superseded, 2 blocked, 20 wait, 21 resend, 22 re-announce, 23 invalid reply (retry stopped)
 //        -> prints the request marker line, then the response template line
 //   node scripts/lib/exchange.mjs max-seq --job J --type T --request ID      -> prints the highest seq already on the review branch (0 if none)
 // Exit: 0 ok, 6 invalid.
