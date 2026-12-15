@@ -1,26 +1,26 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-06T02:41:14.822Z by `node scripts/status.mjs`. Source revision: origin/main 40cd2867 (Build 4635). Live: build 4627 (b1cf63a5, 2026-12-06), 8 commit(s) behind main.
+Generated 2026-12-15T20:59:53.684Z by `node scripts/status.mjs`. Source revision: origin/main 9dbb16b3 (Build 5779). Live: build 5779 (9dbb16b3, 2026-12-15), = main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)
 - ready/ (waiting to land): 1
-  - ready/po1-docs4-52fb84715 @ 52fb84715 (2026-12-05): merge main; keep main's R300 row
-- failed/ not on main: 48 of 69 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
-  - failed/po1-docs3-bfabb47ad @ 228dfa644 (2026-12-06): queue failed: po1-docs3-bfabb47ad
-  - failed/po1-docs4-9aead1f3f @ 2adec2d1c (2026-12-06): queue failed: po1-docs4-9aead1f3f
-  - failed/nostalgic-cohen-row-25029eb86 @ b4bf18f09 (2026-12-05): queue failed: nostalgic-cohen-row-25029eb86
-  - failed/ai1-assistant-b0d72971 @ 48870ea5c (2026-12-04): queue failed: ai1-assistant-b0d72971
-  - failed/stoic-noyce-5ebfde-2ffec610 @ ff5f9ecd1 (2026-12-04): queue failed: stoic-noyce-5ebfde-2ffec610
-  - failed/stoic-noyce-5ebfde-59acb1df @ 4087b08bc (2026-12-04): queue failed: stoic-noyce-5ebfde-59acb1df
-  - failed/amazing-cray-df51a3-01b97648 @ 01b97648a (2026-12-03): V18 hybrid (fx absorb, still off by default): path-dependent in-scatter veil ad...
-  - failed/amazing-cray-df51a3-15df0b6a @ 9acb247ec (2026-12-03): queue failed: amazing-cray-df51a3-15df0b6a
-  - failed/amazing-cray-df51a3-614f3cdb @ 614f3cdb4 (2026-12-03): V18 hybrid sheet: re-shoot the clear community ON row (it had drawn an empty ta...
-  - failed/amazing-cray-df51a3-6c19c76e @ d6ad15d22 (2026-12-03): queue failed: amazing-cray-df51a3-6c19c76e
-  - failed/amazing-cray-df51a3-ad2ace65 @ ad2ace654 (2026-12-03): V18: depth absorption (hybrid) on by default; GPU within noise (+-0.5 ms, 60 al...
-  - failed/amazing-nash-aeb5f1-323be1de @ 4b30415f8 (2026-12-03): queue failed: amazing-nash-aeb5f1-323be1de
+  - ready/c42-63fdee957 @ 63fdee957 (2026-12-15): Merge remote-tracking branch 'origin/main' into c42
+- failed/ not on main: 76 of 98 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
+  - failed/price-sweep-2026-12-14-6537f56ef @ e77a98e74 (2026-12-15): queue failed: price-sweep-2026-12-14-6537f56ef
+  - failed/worktree-agent-aad7dbef06b8f8c6a-3c7616cc6 @ 10a04da29 (2026-12-15): queue failed: worktree-agent-aad7dbef06b8f8c6a-3c7616cc6
+  - failed/worktree-agent-aad7dbef06b8f8c6a-497825030 @ c9492fe16 (2026-12-15): queue failed: worktree-agent-aad7dbef06b8f8c6a-497825030
+  - failed/worktree-agent-aad7dbef06b8f8c6a-4b88b4859 @ 09a5d0565 (2026-12-15): queue failed: worktree-agent-aad7dbef06b8f8c6a-4b88b4859
+  - failed/youthful-mclaren-b5d5bd-356dd0cf0 @ 9d978db80 (2026-12-15): queue failed: youthful-mclaren-b5d5bd-356dd0cf0
+  - failed/youthful-mclaren-b5d5bd-8656c5a97 @ 13253dd1d (2026-12-15): queue failed: youthful-mclaren-b5d5bd-8656c5a97
+  - failed/youthful-mclaren-b5d5bd-e1692c009 @ d7d471cb2 (2026-12-15): queue failed: youthful-mclaren-b5d5bd-e1692c009
+  - failed/price-sweep-2026-12-14-d04cae5de @ ef1b1251b (2026-12-14): queue failed: price-sweep-2026-12-14-d04cae5de
+  - failed/price-sweep-2026-12-14-ff6909fcd @ c05658f0e (2026-12-14): queue failed: price-sweep-2026-12-14-ff6909fcd
+  - failed/worktree-agent-a1e22b442c5e8ec88-74bfa8245 @ e88c9d89f (2026-12-13): queue failed: worktree-agent-a1e22b442c5e8ec88-74bfa8245
+  - failed/worktree-agent-a38da31f48dd7d0b4-887b4322d @ da7c19a0f (2026-12-13): queue failed: worktree-agent-a38da31f48dd7d0b4-887b4322d
+  - failed/worktree-agent-ad65b63fc8a97a15f-378a999bf @ ac1ec137c (2026-12-13): queue failed: worktree-agent-ad65b63fc8a97a15f-378a999bf
 
 ## Open requests (research/requests.md; stage computed from git + deploy)
-Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 116, verifying 4, implementing 1, proposed 2. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
+Stage counts: held 16, live 18, unverified (no sha; lane not in lanes.json) 177, verifying 4, implementing 17, proposed 12, approved 3. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
 | ID | Ask | Lane | Stage | SHA / branch | Next step |
 |---|---|---|---|---|---|
 | R7  | Name for the Habitat check tile (alternatives: Animal wellbeing, Welf... | - | held | - | waits on Nathan; 2026-11-30 sweep: Nathan 2026-11-30: stays waiting |
@@ -38,6 +38,26 @@ Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 116, 
 | R265  | Substrate designer lags while dragging (Nathan 12-02): "when trying t... | TV1 | verifying | 99206175 | Nathan: try the dish on live; dish vs tank colour matches at the same viewing distance (c... |
 | R250  | PARKED IDEA (Nathan 12-01: "lets just save this as an idea for future... | - | proposed | - | parked |
 | R304  | B-5 growth preview cannot leak into Save/Share/reload; undo marks as ... | - | proposed | - | SG3 starts after SG1 queues (both edit store.ts undo internals) |
+| R323  | B-25 result-card fix buttons + "Make it mine" opens the next undone s... | FM1 | held | - | assigned 12-06 after R316 |
+| R347  | DQA-03B step 8b (QA12, single run, probable): after the edited retry,... | - | held | - | opened 12-09 by C38; repeat run queued behind QA13 (one browser job at a time); 12-09 QA1... |
+| R348  | DQA-04C observations split from R346 (QA13 found a different cause): ... | - | held | - | opened 12-09 by C38; repro queued behind R347 (one browser job at a time); 12-09 QA14 rep... |
+| R350  | Animate the CO2 diffuser mist (src/render/gear/co2.ts draws 60 static... | BB1 | held | - | behind flag ?co2mist, default OFF; before/after pictures and a short clip-strip to Nathan... |
+| R354  | Rooted plant can be added to a tank with no substrate (it stands on t... | Nathan | held | - | ON HOLD: Nathan to revisit later (what the app should do is his decision; options to pres... |
+| R297  | (renumbered 12-04 from a duplicate R275; SB2, see HANDOFF-archive) Su... |  | proposed | - |  |
+| R278  | Sand grain material + surface-to-cross-section seam (SB4, continues S... |  | approved | - |  |
+| R282  | A6a (PF3, perf; ChatGPT spec `research/perf/chatgpt/YourArium-A6-Scen... |  | proposed | - |  |
+| R283  | A6b (backlog, measurement-gated after A6a): skip no-op builds via an ... |  | proposed | - |  |
+| R284  | A6c (backlog, profile first): Store maintenance chain (`store.ts` ~25... |  | proposed | - |  |
+| R285  | A6d: `gearSelBox` material disposal leak. Fold into PF2 / A4 retentio... |  | proposed | - |  |
+| R286  | P-G1 (backlog, measurement-gated): plant index-only growth GPU experi... |  | proposed | - |  |
+| R279  | Flagged pilot: short pulse turns for danio-type fish replacing the ra... |  | proposed | - |  |
+| R292  | PF2-A1 (ChatGPT audit, Nathan approved): viewer draw skipped redundan... |  | approved | - |  |
+| R293  | PF2-A2: lighting computed once per draw. HELD: `setLightUniforms` 0.0... |  | held | - |  |
+| R294  | PF2-A4: retention harness + multi-build A/B scripts (`scripts/perf-re... |  | proposed | - |  |
+| R295 gh#1 | PF2 A4 retention attribution (owner-approved gh#1 7411988344; continu... |  | approved | - |  |
+| R296  | Dogfood and check these (single bundled task, Nathan 12-04: no per-it... | C33 | held | - | Nathan dogfoods on tanklook.com and reports only what looks wrong; R299 (Haiku assistant,... |
+| R301  | Operational state: static lanes.json, derived execution state, state-... |  | proposed | - | PR#3 review 7421615293 (12-04): stale-retry + cross-field findings fixed in 9ad3b7d83 (la... |
+| R302  | Audit sprint (8 Fable lanes, read-only): docs research/sprint-2026-12... |  | proposed | - |  |
 
 ## Decisions needing Nathan
 - W13: GS1: should 'auto' glass on existing tanks use the solver (rimless would draw thicker)? (recommendation: yes for custom tanks; commercial = real product thickness where known, else keep today's auto)
@@ -50,6 +70,8 @@ Stage counts: held 9, live 12, unverified (no sha; lane not in lanes.json) 116, 
 - R219: More reference photos of real tanks in real rooms (forwarded by lane RR3, paraphrased: we only ever compare against the...
 - R227: DECISION for Nathan (eval 2026-11-29): pause fish batches b12+ and fish polish (27% of commits since 10-30; two agents ...
 - R229: Lighting model check (Nathan): "we should probably revisit our lighting model and make sure it agrees with some kind of...
+- R350: Animate the CO2 diffuser mist (src/render/gear/co2.ts draws 60 static spheres) with the same GPU-animated stream approa...
+- R354: Rooted plant can be added to a tank with no substrate (it stands on the bare glass floor). Nathan 12-11 (phone, live): ...
 (Authorizations: `research/decisions.md`. A recommendation is not an authorization.)
 
 ## LANE REGISTRY (static: research/chatgpt/lanes.json, identity and ownership only)
@@ -68,3 +90,7 @@ A lane's execution state is observed (session activity, background jobs, depende
 | AI1 | assistant: plan-backed Haiku bridge (R299) | AI1 chat |
 | PO1 | perf + visual Pareto pilot (R300, gh#5) | po1-pareto |
 | LM2 | light model tuning vs Seneye PAR (R229) | lm2-light-tuning |
+| HN1 | R313 B-11 predation not-researched + B-22 guards/notes | HN1 chat (C35) |
+| PE1 | R314 B-13 substrate identity + B-12 plant eaters | PE1 chat (C35) |
+| PR1 | R315 B-16 per-line price override | PR1 chat (C35) |
+| FM1 | R316 B-24/B-27 checklist remount + B-26 nearEmpty | FM1 chat (C35) |

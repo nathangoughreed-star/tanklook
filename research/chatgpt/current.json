@@ -200,16 +200,16 @@
       "note": "kuhli fix was gated behind ?bh until S2-S4 merged; the behavior stack has since landed but whether it is default was not checked"
     },
     "R142": {
-      "stage": "proposed",
-      "next": "unknown",
-      "state": "unverified",
-      "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "stage": "approved",
+      "next": "claude",
+      "state": "capacity",
+      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "verified": "2026-12-15T21:20:00Z",
       "evidence": [
-        "requests.md: C28 starts it after merging RX1 (0ec473ad)",
-        "no R142 work commit on origin/main (only ledger edits)"
+        "research/audits/request-audit-2026-12-15.md"
       ],
-      "note": "not started per git; no Nathan go-ahead on record: coordinator to confirm before it counts as ready"
+      "note": "not started per git; no Nathan go-ahead on record: coordinator to confirm before it counts as ready",
+      "action": "Backfill the rest of the older species (batch 1 of 5 species landed)"
     },
     "R7": {
       "stage": "closed",
@@ -336,15 +336,16 @@
       "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); stop 2 and visibility fix merged"
     },
     "R145": {
-      "stage": "live",
-      "next": "none",
-      "state": "finished",
-      "blocker": null,
-      "verified": "2026-12-03T21:01:35Z",
+      "stage": "approved",
+      "next": "claude",
+      "state": "capacity",
+      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "verified": "2026-12-15T21:20:00Z",
       "evidence": [
-        "4dd792c9 on origin/main and in live build f2035c71"
+        "research/audits/request-audit-2026-12-15.md"
       ],
-      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); remaining movers (pleco/oto/ADF/axolotl) not tracked as authorized work"
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); remaining movers (pleco/oto/ADF/axolotl) not tracked as authorized work",
+      "action": "Add air gulping to the remaining species (plecos, oto, ADF, axolotl) where the research supports it"
     },
     "R148": {
       "stage": "live",
@@ -1003,15 +1004,16 @@
     },
     "R318": {
       "next": "claude",
-      "action": "Nathan D4 yes (12-06): first entry = Monte Carlo carpet, PAR estimate labels, ?traits default on; tests and baselines regenerated; old-table retirement entries follow",
+      "action": "Lane RC1: recover eade60e18 (plant trait table default) onto main; it failed the queue 12-06 and was never re-queued",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T10:46:16Z",
-      "question": "Read the plant trait table before/after (research/plants/b20-before-after.md) and decide: (1) carpet item Monte Carlo (sourced) or HC Cuba (today's values)? (2) may the table's PAR numbers ship as labelled estimates? (3) switch live plant verdicts to the table by default?",
-      "recommendation": "Keep ?traits default OFF until answered; 39 of 216 live verdicts change (root tabs no longer hide crypt/sword/vallisneria at low-tech, algae a note not a hide, redroot floaters need liquid ferts, stems fit at 25 PAR); then migrate consumers one at a time.",
+      "verified": "2026-12-15T21:20:00Z",
       "decision": "D4 yes with all your recs (decisions.md 12-06)",
-      "objective": "OBJ-r302-backlog"
+      "objective": "OBJ-r302-backlog",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
     },
     "R319": {
       "next": "claude",
@@ -1144,6 +1146,104 @@
       "blocker": null,
       "verified": "2026-12-15T19:05:00Z",
       "objective": "OBJ-visual-realism"
+    },
+    "R386": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "approved",
+      "blocker": null,
+      "action": "Design lane KT1: keep tree in Discover and the other change tools, with pictures for Nathan; no build before his yes",
+      "verified": "2026-12-15T21:20:00Z"
+    },
+    "R268": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "action": "Lane RC1: recover failed/sq1-stand-bay-a630e88a (gear fits inside the cabinet bay) onto main",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "verified": "2026-12-15T21:20:00Z"
+    },
+    "R369": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "action": "Lane RC1: recover PL7 66ad8ca00 (round stalks default) onto main",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "verified": "2026-12-15T21:20:00Z"
+    },
+    "R267": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Delete the pre-build-B fish models: re-plan OM1 on current main (failed 4 times 12-02; a half-landed part caused R388), keep every saved tank loading",
+      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "verified": "2026-12-15T21:20:00Z"
+    },
+    "R210": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Add the ethogram prompt step to scripts/sheet-queue.py and PIPELINE.md (BH1 settled 11-28, the wait is over)",
+      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "verified": "2026-12-15T21:20:00Z"
+    },
+    "R180": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Hang-on-back filter on polygon tanks: reproduce the snap-back, then fix",
+      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "verified": "2026-12-15T21:20:00Z"
+    },
+    "R273": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Rocks rest on a minimum contact area (VH): port the 65a661d85 diagnostic, then the rule",
+      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "verified": "2026-12-15T21:20:00Z"
+    },
+    "R389": {
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "",
+      "blocker": null,
+      "verified": "2026-12-15T21:20:00Z"
+    },
+    "R388": {
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "",
+      "blocker": null,
+      "verified": "2026-12-15T21:20:00Z"
+    },
+    "R390": {
+      "next": "system",
+      "state": "background",
+      "stage": "queued",
+      "action": "merge queue entry c42-63fdee957, then live check",
+      "blocker": null,
+      "verified": "2026-12-15T21:20:00Z"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
