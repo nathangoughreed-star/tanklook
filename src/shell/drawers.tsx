@@ -208,6 +208,7 @@ function Cost({ v, bundle, onBuy, onPrice, onShow }: { v: CostView | null; bundl
       <Prices v={v.prices} onPrice={onPrice} />
       {ask && bundle ? <ApplyConfirm plan={ask} onNo={() => setAsk(null)} onYes={() => { bundle.apply(ask); setAsk(null); }} /> : null}
       {v.gearSales ? <div class="hint">{v.gearSales.n === 1 ? '1 gear sale fits' : `${v.gearSales.n} gear sales fit`} this tank{v.gearSales.first ? `, such as ${v.gearSales.first.title} (${v.gearSales.first.off}% off)` : ''}: see On sale now in Equipment.</div> : null}
+      {v.bundleNote ? <div class="hint" data-bundle>{v.bundleNote}</div> : null}
       {v.notChosen ? <div class="hint warn" data-notchosen>{v.notChosen}. The price above leaves {v.notChosen.includes(' and ') ? 'them' : 'it'} out.</div> : null}
       {v.basics?.length ? <div class="hint warn" data-incomplete><b>{v.incomplete}.</b> The price above leaves them out:<ul class="dlist money">{v.basics.map(b => <li><span>{b.label}: not chosen yet</span><b>{b.usd ? `about ${`$${b.usd}`}` : 'with water changes'}</b></li>)}</ul></div> : null}
       <LowerIt v={v} />

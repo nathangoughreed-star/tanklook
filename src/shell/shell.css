@@ -490,6 +490,7 @@ body.placing, body.placing * { cursor: copy !important; user-select: none }
 .apphead .cluster .viewnote { left: auto; right: 0; transform: none; top: calc(100% + 8px); }
 .apphead .brand { flex: none; } .apphead .proj { min-width: 0; flex: 0 1 auto; }
 .apphead .grow { min-width: 0; }
+@media (max-width: 1539px) { .apphead .check .kitpart { display: none; } }   /* R389: no room for the kit price beside the total; the opening message and the Cost drawer have it */
 @media (max-width: 1439px) { .apphead .cluster .btn:not(:first-child) .lb { display: none; } }
 @media (max-width: 1279px) { .apphead .check .dim { display: none; } }
 @media (max-width: 1099px) { .apphead .lb { display: none; } .apphead .checkbar.head .check .lb { display: none; } }

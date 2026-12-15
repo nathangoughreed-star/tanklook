@@ -64,6 +64,8 @@ export interface Contribution {
   n?: number;
   /** lane PR1: the setup price is the user's own figure (S.priceOverrides, or the custom tank's own price): exact dollars, not scaled by the price level */
   yours?: boolean;
+  /** R389: a listed price someone can pay today (a bundle): counted as advertised, without the store price level that spreads our estimates */
+  exact?: boolean;
   /** lane PR1: with `yours`, what the sourced estimate would have been (expected dollars, price level included) */
   guessUsd?: number;
 }
