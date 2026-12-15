@@ -22,9 +22,13 @@ async function run(c, view) {
     await t.clickText('^Done$'); await sleep(800);
     const shut = async () => { await t.clickText('^Done$').catch(() => t.clickText('^Close$').catch(() => {})); await sleep(900); };
     await t.clickText('^System Evaluation'); await sleep(1800);
-    await t.shot(join(OUT, `${tag}-1-system.jpg`)); rec(`${tag} system`, flat(await t.text()).slice(0, 1600));
-    const btn = await t.ev(`(() => { const b = document.querySelector('aside.drawer [data-fix]'); return b ? b.dataset.fix + ':' + b.textContent : ''; })()`); rec(`${tag} first fix button`, btn);
-    if (btn) { await t.ev(`document.querySelector('aside.drawer [data-fix]')?.click()`); await sleep(2500); await t.shot(join(OUT, `${tag}-2-after-fix.jpg`)); rec(`${tag} after fix`, flat(await t.text()).slice(0, 1600)); }
+    await t.shot(join(OUT, `${tag}-1-system.jpg`)); rec(`${tag} system`, flat(await t.text()).slice(0, 1400));
+    await t.ev(`document.querySelector('[data-system-modal] [data-fix]')?.click()`); await sleep(1500);
+    await t.shot(join(OUT, `${tag}-2-confirm.jpg`)); rec(`${tag} confirm`, flat(await t.ev(`document.querySelector('[data-confirm]')?.innerText ?? ''`)));
+    await t.ev(`document.querySelector('[data-confirm-go]')?.click()`); await sleep(2500);
+    await t.shot(join(OUT, `${tag}-3-after-fix.jpg`)); rec(`${tag} after fix`, flat(await t.ev(`document.querySelector('[data-system-modal]')?.innerText ?? ''`)).slice(0, 700));
+    await t.ev(`document.querySelector('[data-system-modal] [data-fixall="all"]')?.click()`); await sleep(1500);
+    await t.shot(join(OUT, `${tag}-4-fixall.jpg`)); rec(`${tag} fixall`, flat(await t.ev(`document.querySelector('[data-confirm]')?.innerText ?? ''`)));
   } catch (e) { rec(`${tag} ERROR`, e.message); } finally { b.close(); }
 }
 try {

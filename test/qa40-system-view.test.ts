@@ -7,7 +7,7 @@ import { inferTech } from '../src/scene/tech';
 import { checksModel } from '../src/shell/logic/checks';
 import { evaluateTank } from '../src/scene/issues/evaluate';
 import { systemEvaluation } from '../src/scene/issues/merge';
-import { systemView } from '../src/shell/logic/systemEval';
+import { systemView, consequenceOf, combinePlans, fixesOfIssues, shortOf } from '../src/shell/logic/systemEval';
 import type { Scene } from '../src/scene/types';
 
 const P = defaultProfile();
@@ -37,5 +37,33 @@ describe('System Evaluation view-model', () => {
   it('grey tips are never removable: no dismiss field on any issue', () => {
     const sc = mix([['scarletbadis', 2]]), ev = systemEvaluation(evaluateTank(sc, sc.active, { units: 'in', P, now: 0 }), sc, sc.active);
     for (const i of ev.issues) expect('dismissed' in i).toBe(false);
+  });
+});
+
+describe('fixes: consequences and fix all', () => {
+  const setup = () => {
+    g.window = { __needWarn: true };
+    const sc = mix([['scarletbadis', 2], ['croakinggourami', 2], ['sparklinggourami', 2]]), S = sc.tanks[sc.active];
+    const m = checksModel(S, sc.active, 'in', P), ev = systemEvaluation(evaluateTank(sc, sc.active, { units: 'in', P, now: 0 }), sc, sc.active);
+    return { sc, S, m, v: systemView(ev, m) };
+  };
+  it('a fix states its cost: plants add setup cost and time; the dry run leaves the tank alone', () => {
+    const { S, v } = setup(), before = JSON.stringify(S), plan = v.areas.flatMap(a => a.issues).find(i => i.fix?.kind === 'plants')!.fix!;
+    const c = consequenceOf(S, plan, P, 0);
+    expect(c.known).toBe(true); expect(c.setup).toBeGreaterThan(0); expect(JSON.stringify(S)).toBe(before);
+  });
+  it('cards use the short line, never longer than 110 characters', () => {
+    const { m, v } = setup();
+    for (const i of v.areas.flatMap(a => a.issues)) expect(shortOf(i, m).length).toBeLessThanOrEqual(110);
+  });
+  it('fix all applies every offered fix in one step and the fixable yellow issues clear', () => {
+    const { sc, S, m, v } = setup(), plans = fixesOfIssues(v.areas.flatMap(a => a.issues));
+    expect(plans.length).toBeGreaterThan(1);
+    const T = structuredClone(S); combinePlans(plans).apply(T);
+    const sc2 = structuredClone(sc); sc2.tanks[sc2.active] = T;
+    const after = systemEvaluation(evaluateTank(sc2, sc2.active, { units: 'in', P, now: 0 }), sc2, sc2.active);
+    const before = v.yellow; expect(before).toBeGreaterThan(after.counts.yellow);
+    expect(after.issues.some(i => i.severity === 'yellow' && /plant densely/.test(i.message))).toBe(false);
+    expect(m.system).toBeUndefined();   // flag off here: the model itself is unchanged
   });
 });
