@@ -9,7 +9,7 @@ import { lifeSupportOf } from '../lifeSupport';
 import { missingNeedsOf } from '../needwarn';
 import { AREAS, type Area, type Evaluation, type Issue, type Placement, type Severity } from './model';
 
-export interface EvalCtx { units: 'in' | 'cm'; P: UserProfile; now?: number }
+export interface EvalCtx { units: 'in' | 'cm'; P: UserProfile; now?: number; /** the report builds its own warnings FROM this list, so it must not be read back into it */ skipReport?: boolean }
 
 const sevOfTone = (t: string): Severity => t === 'bad' || t === 'problem' ? 'red' : t === 'warn' || t === 'caution' ? 'yellow' : 'grey';
 
@@ -52,7 +52,7 @@ export function evaluateTank(scene: Scene, active: number, ctx: EvalCtx): Evalua
     put(`t:${it.text}`, () => ({ id: `notes.${it.id}`, ...a, severity: sev, provisional: true, message: it.text }), { surface: 'notes', group: g.title, pos: np++, id: it.id, text: it.text });
   }));
   // report
-  const rep = reportOf(scene, active, ctx.P, ctx.now ?? Date.now());
+  const rep = ctx.skipReport ? { warnings: [] as { level: string; text: string }[] } : reportOf(scene, active, ctx.P, ctx.now ?? Date.now());
   rep.warnings.forEach((w, n) => {
     const lab = m.habitat.cats.find(c => w.text.startsWith(`${c.label}: `));
     const key = byKey.has(`t:${w.text}`) || !lab ? `t:${w.text}` : `t:${w.text.slice(lab.label.length + 2)}`;

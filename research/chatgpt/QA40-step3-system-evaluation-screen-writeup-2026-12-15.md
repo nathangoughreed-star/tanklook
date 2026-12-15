@@ -31,3 +31,10 @@ Nathan: "looks good!" (icons from the left menu on every tab and card badge, fri
 
 ## Update 12-15 (night): one pill, Why lines
 Under `?checkmgr` the check bar now shows ONE "System Evaluation" pill in place of Habitat and Notes (decision Q1; both drawers remain reachable from their old deep links, and with the flag off nothing changes). Each card has a collapsed "Why" (the full line and "what would change it" from the Habitat row). Not done: "or..." alternatives (the app has one fix per issue except on the Plants card), steps 6 (heads-up, picker, plan sheet, report read the list), 8 (dogfood package, default flip) and 9 (delete old paths). The grey-tip dismiss (old step 7) is dropped by Nathan's decision. Tests 71/71 (QA40 files).
+
+## Step 6 (Nathan 12-15 "keep wiring"): report and heads-up read the list, behind `?checkmgr`
+- `ui/report.ts`: with the flag on, "Warnings and cautions" is the System Evaluation list in list order (red = Problem, yellow = Caution, grey tip = Check), so the printed report cannot disagree with the screen. On the badis tank the report drops from the old duplicated list to the merged one, with no Problem for a missing thing or an unchecked care line. Flag off = today's output (parity test).
+- Add-time heads-up says "stays in System Evaluation" instead of "stays in Notes" under the flag.
+- The species picker needed no change: it already reads the strict (red-only) view and ignores missing things since QA34; the parity test pins that.
+- Evaluation takes `skipReport` so the report is not read back into its own source. Tests: `test/qa40-views.test.ts`; 82/82 across the QA40, qa34 and qa39 files.
+- To try it: add `?checkmgr=1` to the address; Print / Full report show the new list. Everything else (Habitat, Notes drawers, deep links) still works as before.
