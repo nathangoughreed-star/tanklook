@@ -1,0 +1,99 @@
+[
+ {
+  "strikeSceneLoaded": true
+ },
+ {
+  "strikeFiresIn60s": {
+   "oscarb:77": {
+    "n": 7,
+    "last": 55.93120000004768,
+    "at": [
+     9.3,
+     16.5,
+     23.1,
+     31.8,
+     39.8,
+     45,
+     54
+    ]
+   },
+   "bettab:113": {
+    "n": 1,
+    "last": 23.025,
+    "at": [
+     21.1
+    ]
+   },
+   "neonb:131": {
+    "n": 0,
+    "last": null,
+    "at": []
+   },
+   "neonb:149": {
+    "n": 0,
+    "last": null,
+    "at": []
+   },
+   "neonb:167": {
+    "n": 0,
+    "last": null,
+    "at": []
+   },
+   "neonb:185": {
+    "n": 0,
+    "last": null,
+    "at": []
+   },
+   "neonb:203": {
+    "n": 0,
+    "last": null,
+    "at": []
+   },
+   "neonb:221": {
+    "n": 0,
+    "last": null,
+    "at": []
+   }
+  }
+ },
+ {
+  "canvas": [
+   64,
+   102,
+   512,
+   416
+  ]
+ },
+ {
+  "tapAt": [
+   120,
+   230
+  ]
+ },
+ {
+  "diag": "{\"el\":\"CANVAS.vcanvas\",\"ht\":{\"fish\":null,\"item\":null},\"st\":true}"
+ },
+ {
+  "desktop": 0
+ },
+ {
+  "canvas": [
+   0,
+   48,
+   412,
+   695
+  ]
+ },
+ {
+  "tapAt": [
+   60,
+   330
+  ]
+ },
+ {
+  "diag": "{\"el\":\"CANVAS.vcanvas\",\"ht\":{\"fish\":null,\"item\":null},\"st\":true}"
+ },
+ {
+  "mobile412": 1
+ }
+]

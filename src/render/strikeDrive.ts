@@ -6,7 +6,7 @@
 // Envelope (suction feeding order, from the general literature, to be measured): the mouth opens fast (gape peaks at 35 % of the strike), the upper jaw protrudes a little later (peak 55 %), the throat swells with the gape and the cover
 // lifts slightly; then the jaw closes and the protrusion retracts slower (the premaxilla recovers over the rest of the strike). Duration scales with fish length: 0.14 s at 300 mm, longer for small fish is NOT modelled yet.
 export const STRIKE = { on: false, now: () => (typeof performance !== 'undefined' ? performance.now() : 0) / 1000 };
-if (typeof location !== 'undefined') STRIKE.on = new URLSearchParams(location.search).get('strike') === '1';
+if (typeof location !== 'undefined') { const v = new URLSearchParams(location.search).get('strike'); STRIKE.on = v !== null && v !== '0' && v !== 'false' && v !== 'off'; } // RV3: bare `?strike` works too (Nathan's link had no =1, which silently left it off)
 export const STRIKE_PROFILE = { dur: 0.28, gapePeak: 0.95, protrPeak: 0.6, throatPeak: 0.8, operPeak: 0.35, tGape: 0.35, tProtr: 0.55 }; // placeholders (RR-AX-2); gape peak 0.95 of the oscar review range, protrusion 0.6 of the anatomy's full slide
 
 const sm = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };

@@ -1,7 +1,7 @@
 // AX1 M3: idle breathing is opt-in. Off = mouthDraw is exactly the pre-AX1 pose-field read (parity); on = pump mixed in with max().
 import { describe, it, expect, beforeEach } from 'vitest';
 import { MOUTH_U, mouthDraw } from '../src/render/mouth';
-import { BREATHE, breathChannels } from '../src/render/breathDrive';
+import { BREATHE, MOUTH_TONE, breathChannels } from '../src/render/breathDrive';
 import { MOUTH, pack } from '../src/data/mouthAnatomy';
 
 const mk = (extra: Record<string, unknown> = {}) => ({ moA: pack(MOUTH.oscar, true), moTl: 300, ...extra });
@@ -26,8 +26,8 @@ describe('breathDrive', () => {
   it('on: pump moves the channels, stays inside the review amplitudes, protrusion untouched', () => {
     BREATHE.on = true;
     const ud = mk(); let gMax = 0, oMax = 0;
-    for (let i = 0; i < 200; i++) { BREATHE.now = () => i * 0.02; mouthDraw(ud); const k = K(); gMax = Math.max(gMax, k[0]); oMax = Math.max(oMax, k[1]); expect(k[2]).toBe(0); expect(k[0]).toBeLessThanOrEqual(0.14 + 1e-6); expect(k[1]).toBeLessThanOrEqual(0.3 + 1e-6); }
-    expect(gMax).toBeGreaterThan(0.12); expect(oMax).toBeGreaterThan(0.25);
+    for (let i = 0; i < 200; i++) { BREATHE.now = () => i * 0.02; mouthDraw(ud); const k = K(); gMax = Math.max(gMax, k[0]); oMax = Math.max(oMax, k[1]); expect(k[2]).toBe(0); expect(k[0]).toBeLessThanOrEqual(0.14 * MOUTH_TONE + 1e-6); expect(k[1]).toBeLessThanOrEqual(0.3 + 1e-6); }
+    expect(gMax).toBeGreaterThan(0.12 * MOUTH_TONE); expect(oMax).toBeGreaterThan(0.25);
   });
 
   it('on: a real pose input wins (max), strike gape is not lowered', () => {
@@ -53,7 +53,7 @@ describe('breathDrive', () => {
   });
 
   it('rate: bigger fish slower, warmer water faster, per-fish phase differs', () => {
-    const cnt = (tl: number, T: number) => { BREATHE.tempC = T; const ud: Record<string, unknown> = { moTl: tl, brPh: 0 }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 6000; i++) { BREATHE.now = () => i * 0.01; breathChannels(ud, o); if (prev < 0.07 && o[0] >= 0.07) n++; prev = o[0]; } return n; };
+    const cnt = (tl: number, T: number) => { BREATHE.tempC = T; const ud: Record<string, unknown> = { moTl: tl, brPh: 0 }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 6000; i++) { BREATHE.now = () => i * 0.01; breathChannels(ud, o); if (prev < 0.03 && o[0] >= 0.03) n++; prev = o[0]; } return n; };
     expect(cnt(300, 25)).toBeLessThan(cnt(60, 25)); expect(cnt(100, 30)).toBeGreaterThan(cnt(100, 22));
     const a: Record<string, unknown> = {}, b: Record<string, unknown> = {}; breathChannels(a, [0, 0, 0]); breathChannels(b, [0, 0, 0]); expect(a.brPh).not.toBe(b.brPh);
   });
@@ -65,7 +65,7 @@ describe('breathDrive', () => {
     expect(maxStep).toBeLessThan(0.14 * 2 * Math.PI * 2.5 * 0.01 * 1.01); // no step larger than the fastest legal slope
   });
   it('RR-AX-1: rate matches the answer (oscar ~1.25 Hz at 25 C, Q10 1.7 table), cover lags 0.25 cycle', () => {
-    const f = (tl: number, T: number) => { BREATHE.tempC = T; const ud: Record<string, unknown> = { moTl: tl, brPh: 0, moArt: 'oscarb' }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 12000; i++) { BREATHE.now = () => i * 0.005; breathChannels(ud, o); if (prev < 0.07 && o[0] >= 0.07) n++; prev = o[0]; } return n / 60; };
+    const f = (tl: number, T: number) => { BREATHE.tempC = T; const ud: Record<string, unknown> = { moTl: tl, brPh: 0, moArt: 'oscarb' }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 12000; i++) { BREATHE.now = () => i * 0.005; breathChannels(ud, o); if (prev < 0.03 && o[0] >= 0.03) n++; prev = o[0]; } return n / 60; };
     expect(f(300, 25) * 60).toBeGreaterThan(70); expect(f(300, 25) * 60).toBeLessThan(80); // 75 bpm centre (45-100)
     expect(f(300, 18) / f(300, 25)).toBeCloseTo(0.69, 1); expect(f(300, 30) / f(300, 25)).toBeCloseTo(1.304, 1);
     const ud: Record<string, unknown> = { moTl: 300, brPh: 0, moArt: 'oscarb' }, o = [0, 0, 0]; BREATHE.tempC = 25; BREATHE.now = () => 0; breathChannels(ud, o);
@@ -74,9 +74,10 @@ describe('breathDrive', () => {
   });
   it('RR-AX-1: ceiling 2.5 Hz for small fish, per-group amplitudes, legacy restores the 2 Hz / .14-.30-.25 placeholders', () => {
     const peak = (art: string, tl: number) => { const ud: Record<string, unknown> = { moTl: tl, brPh: 0, moArt: art }, o = [0, 0, 0]; let g = 0, c = 0, t = 0; for (let i = 0; i < 400; i++) { BREATHE.now = () => i * 0.01; breathChannels(ud, o); g = Math.max(g, o[0]); c = Math.max(c, o[1]); t = Math.max(t, o[2]); } return [g, c, t].map(x => +x.toFixed(2)); };
-    expect(peak('oscarb', 300)).toEqual([0.14, 0.3, 0.25]); expect(peak('bronzecoryb', 50)).toEqual([0.1, 0.3, 0.25]); expect(peak('neonb', 35)).toEqual([0.1, 0.25, 0.2]); expect(peak('bluetangb', 200)).toEqual([0.14, 0.3, 0.25]);
+    const T = (g: number) => +(g * MOUTH_TONE - 1e-9).toFixed(2); // RV3: gape (mouth) centre toned down, cover and throat unchanged
+    expect(peak('oscarb', 300)).toEqual([T(0.14), 0.3, 0.25]); expect(peak('bronzecoryb', 50)).toEqual([T(0.1), 0.3, 0.25]); expect(peak('neonb', 35)).toEqual([T(0.1), 0.25, 0.2]); expect(peak('bluetangb', 200)).toEqual([T(0.14), 0.3, 0.25]);
     BREATHE.legacy = true; expect(peak('neonb', 35)).toEqual([0.14, 0.3, 0.25]); BREATHE.legacy = false;
-    const zc = (L: number, legacy: boolean) => { BREATHE.legacy = legacy; const ud: Record<string, unknown> = { moTl: L, brPh: 0 }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 6000; i++) { BREATHE.now = () => i * 0.005; breathChannels(ud, o); if (prev < 0.07 && o[0] >= 0.07) n++; prev = o[0]; } BREATHE.legacy = false; return n / 30; };
+    const zc = (L: number, legacy: boolean) => { BREATHE.legacy = legacy; const ud: Record<string, unknown> = { moTl: L, brPh: 0 }, o = [0, 0, 0]; let n = 0, prev = 0; for (let i = 0; i < 6000; i++) { BREATHE.now = () => i * 0.005; breathChannels(ud, o); if (prev < 0.03 && o[0] >= 0.03) n++; prev = o[0]; } BREATHE.legacy = false; return n / 30; };
     expect(zc(20, true)).toBeLessThan(2.05); expect(zc(20, false)).toBeGreaterThan(2.2); expect(zc(20, false)).toBeLessThan(2.55);
   });
 });
