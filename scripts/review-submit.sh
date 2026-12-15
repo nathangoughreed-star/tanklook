@@ -47,6 +47,7 @@ if [ -z "$type" ] || [ "$type" != verification ]; then
 fi
 resolve() { git rev-parse "$1^{commit}" 2>/dev/null || { echo "unknown commit $1" >&2; exit 7; }; }
 [ -z "$impl" ] || impl=$(resolve "$impl")
+[ -z "$type" ] || [ -z "$rev" ] || rev=$(resolve "$rev") # typed revisions are FULL shas (3a)
 if [ -n "$type" ]; then
   case "$type" in
     research) binds="brief:$rev";;
@@ -60,7 +61,7 @@ if [ -n "$type" ]; then
   maxseq=$(node scripts/lib/exchange.mjs max-seq --job "$job" --type "$type" --request "$request") || exit 6
   if [ "$attempt" = 2 ]; then [ -n "$seq" ] || { echo "attempt 2 needs the original --seq" >&2; exit 6; }  # the ONE automatic retry: same logical request, no duplicate check
   elif [ -n "$seq" ]; then [ "$seq" -gt "$maxseq" ] || { echo "duplicate: $job/$type/$request seq $seq already submitted" >&2; exit 5; }
-  elif [ "$maxseq" -gt 0 ]; then [ -n "$supersedes" ] || { echo "duplicate: $job/$type/$request already submitted (seq $maxseq); use --supersedes $maxseq for a corrected request" >&2; exit 5; }; seq=$((maxseq+1))
+  elif [ "$maxseq" -gt 0 ]; then [ -n "$supersedes" ] || { echo "duplicate: $job/$type/$request already submitted (seq $maxseq); use --supersedes $request:$maxseq for a corrected request" >&2; exit 5; }; seq=$((maxseq+1))
   else seq=1; fi
   mk=$(node scripts/lib/exchange.mjs build-request --job "$job" --type "$type" --request "$request" --seq "$seq" --binds "$binds" ${report:+--report "$report"} ${supersedes:+--supersedes "$supersedes"} --attempt "$attempt" ${landed:+--landed "$landed"} --timeout-min "$rtmo") || { echo "invalid typed request" >&2; exit 6; }
   reqline=$(printf '%s\n' "$mk" | sed -n 1p); resline=$(printf '%s\n' "$mk" | sed -n 2p)
