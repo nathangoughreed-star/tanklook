@@ -222,7 +222,7 @@ export function buildExchanges({ requests, comments, legacy = [], nowMs = Date.n
     const sameId = requests.filter(o => o.key === r.key);
     const higher = sameId.filter(o => o.seq > r.seq);
     const byRef = requests.find(o => o.job === r.job && o.type === r.type && o !== r && o.supersedesRef && o.supersedesRef.request === r.request && o.supersedesRef.seq === r.seq);
-    const superseded = byRef ? `${byRef.request}#${byRef.seq}` : higher.length ? higher.map(o => o.seq).sort((a, b) => a - b)[0] : null;
+    const superseded = higher.length ? higher.map(o => o.seq).sort((a, b) => a - b)[0] : byRef ? `${byRef.request}#${byRef.seq}` : null;
     const m = matchResponse(comments, r);
     let status, reason = null, operationalIssue = false;
     if (superseded != null) { status = 'blocked'; reason = `superseded by ${typeof superseded === 'number' ? 'seq ' + superseded : superseded}`; }

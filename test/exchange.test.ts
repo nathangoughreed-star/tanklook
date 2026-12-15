@@ -108,15 +108,15 @@ describe('satisfaction: a reply satisfies ONLY its own type', () => {
     expect(matchResponse([gh(line('result-review', 'response', { seq: 2 }))], r)?.status).toBe('response');
     expect(matchResponse([gh(line('result-review', 'response', { job: 'other' }))], r)).toBeNull();
   });
-  it('forged or short revision: under 12 hex characters is malformed, a 12-character true prefix validates, a different 12-character one does not', () => {
+  it('E1: typed revisions are FULL 40-hex shas and match only when equal: 12 and 39 hex are malformed in a reply, a request with a short sha is refused, a different full sha does not match', () => {
     const r = req('result-review');
-    const short = line('result-review').replace(`impl:${I}`, `impl:${I.slice(0, 11)}`);
-    expect(parseBody(short).exchange).toEqual([]); expect(matchResponse([gh(short)], r)).toBeNull();
-    const pre = line('result-review').replace(`impl:${I}`, `impl:${I.slice(0, 12)}`);
-    expect(verdictOf(matchResponse([gh(pre)], r))).toBe('validated');
-    const forged = line('result-review').replace(`impl:${I}`, `impl:${I.slice(0, 12).replace(/1$/, '3')}`);
+    for (const n of [8, 11, 12, 39]) { const short = line('result-review').replace(`impl:${I}`, `impl:${I.slice(0, n)}`); expect(parseBody(short).exchange, String(n)).toEqual([]); expect(matchResponse([gh(short)], r), String(n)).toBeNull(); }
+    const forged = line('result-review').replace(`impl:${I}`, `impl:${'3'.repeat(40)}`);
     expect(matchResponse([gh(forged)], r)?.status).toBe('response');
+    expect(verdictOf(matchResponse([gh(line('result-review'))], r))).toBe('validated');
     expect(() => buildRequest({ job: 'y', type: 'result-review', request: 'X', binds: { report: A, impl: 'abc' } })).toThrow();
+    expect(() => buildRequest({ job: 'y', type: 'result-review', request: 'X', binds: { report: A, impl: I.slice(0, 12) } })).toThrow();
+    expect(() => buildRequest({ job: 'y', type: 'result-review', request: 'X', binds: { report: A, impl: I }, landed: Q.slice(0, 12) })).toThrow();
   });
   it('no ancestor test: a descendant implementation is not equal; ONLY the explicit landed alias (same content) is', () => {
     const r = req('result-review', { landed: Q });
@@ -229,7 +229,7 @@ describe('exchange state: duplicate, supersede, timeout, rounds', () => {
     expect(buildExchanges({ requests: [{ ...req('plan-review'), packet: null, submitted: null }], comments: [], nowMs: Date.now() })[0].status).toBe('due');
   });
   it('supersede: a reply to the superseded seq is recorded but satisfies nothing; the new seq needs its own reply', () => {
-    const r1 = sub({ seq: 1 }), r2 = sub({ seq: 2, supersedes: 1 });
+    const r1 = sub({ seq: 1 }), r2 = sub({ seq: 2, supersedes: 'X1:1' });
     const stale = gh(line('plan-review', 'response', { seq: 1 }));
     let ex = buildExchanges({ requests: [r1, r2], comments: [stale], nowMs: Date.now() });
     expect(ex.find((e: any) => e.seq === 1)).toMatchObject({ status: 'blocked', reason: expect.stringMatching(/superseded by seq 2/), response: { validated: true } });
@@ -239,7 +239,7 @@ describe('exchange state: duplicate, supersede, timeout, rounds', () => {
     expect(ex.find((e: any) => e.seq === 2).status).toBe('validated');
   });
   it('supersede by another request id of the same type', () => {
-    const a = sub({ request: 'R1-a' }), b = sub({ request: 'R1-b', supersedes: 'R1-a' });
+    const a = sub({ request: 'R1-a' }), b = sub({ request: 'R1-b', supersedes: 'R1-a:1' });
     expect(buildExchanges({ requests: [a, b], comments: [], nowMs: Date.now() }).find((e: any) => e.request === 'R1-a').status).toBe('blocked');
   });
   it('timeout is BLOCKED (never silently resent); a late valid reply still validates', () => {
@@ -291,11 +291,11 @@ describe('WORKFLOW 3a verdicts and provenance (QA-17 T6)', () => {
 
 describe('reviewer claim line (overlapping runs): only a VALID claim is the review-active signal', () => {
   const rq = req('plan-review'), SUB = '2026-12-15T11:00:00Z', NOW = Date.parse('2026-12-15T12:30:00Z');
-  const cl = (o: any = {}) => { const x: any = { ...rq, ...o }; return `<!-- swp-exchange-claim v=1 job=${x.job} type=${x.type} request=${x.request} seq=${x.seq} binds=${Object.entries(x.binds).map(([k, v]) => k + ':' + v).join(',')} -->`; };
-  const act = (body: string, o: any = {}, opt: any = {}) => { const c = gh(body, o); c.created = o.at ?? '2026-12-15T12:00:00Z'; return X.reviewActive([c], rq, SUB, { nowMs: NOW, timeoutMin: 240, ...opt }); };
+  const cl = (o: any = {}) => { const x: any = { ...rq, ...o }; return `<!-- swp-exchange-claim v=1 job=${x.job} type=${x.type} request=${x.request} seq=${x.seq} attempt=${x.attempt ?? 1} binds=${Object.entries(x.binds).map(([k, v]) => k + ':' + v).join(',')} -->`; };
+  const act = (body: string, o: any = {}, opt: any = {}) => { const c = gh(body, o); c.created = o.at ?? '2026-12-15T12:00:00Z'; return X.reviewActive([c], rq, SUB, { nowMs: NOW, timeoutMin: 240, attempt: 1, ...opt }); };
   it('is never a reply, a verdict or a parse error; quoted claims are invisible; the valid form parses with its binds', () => {
     const p = parseBody(cl()); expect(p.exchange).toEqual([]); expect(p.malformed).toEqual([]); expect(p.legacy).toEqual([]); expect(p.variants).toEqual([]);
-    expect(p.claims).toEqual([expect.objectContaining({ valid: true, request: 'X1', seq: 1, type: 'plan-review', binds: rq.binds })]);
+    expect(p.claims).toEqual([expect.objectContaining({ valid: true, request: 'X1', seq: 1, attempt: 1, type: 'plan-review', binds: rq.binds })]);
     expect(parseBody('> ' + cl()).claims).toEqual([]);
     expect(matchResponse([gh(cl())], rq)).toBeNull();
     expect(gh(cl() + '\n' + line('plan-review')).exchange).toHaveLength(1);
@@ -313,7 +313,10 @@ describe('reviewer claim line (overlapping runs): only a VALID claim is the revi
     expect(act('> ' + cl())).toBe(false);
     expect(act('Working on X1 now.')).toBe(false);
     expect(act('Request X1 is malformed: missing bind.')).toBe(false); // a prose notice is no signal at all
-    expect(act(cl({ binds: { plan: rq.binds.plan.slice(0, 12), base: rq.binds.base } }))).toBe(true); // 12+ hex prefix equals, as for a reply
+    expect(act(cl({ binds: { plan: rq.binds.plan.slice(0, 12), base: rq.binds.base } }))).toBe(false); // a short revision is no revision (E1)
+    expect(act('<!-- swp-exchange-claim v=1 job=yourarium type=plan-review request=X1 seq=1 binds=' + Object.entries(rq.binds).map(([k, v]) => k + ':' + v).join(',') + ' -->')).toBe(false); // D7a: attempt is required
+    expect(act(cl(), {}, { attempt: 2 })).toBe(false); expect(act(cl({ attempt: 2 }), {}, { attempt: 2 })).toBe(true); expect(act(cl({ attempt: 2 }), {}, { attempt: 1 })).toBe(false); // D7l: a claim counts for its own attempt only
+    expect(X.reviewActive([Object.assign(gh(cl({ attempt: 2 })), { created: '2026-12-15T12:00:00Z' })], rq, '2026-12-15T12:30:00Z', { nowMs: NOW, timeoutMin: 240, attempt: 2 })).toBe(false); // posted before attempt 2 was announced
   });
   it('a claim never stops the retry: valid -> wait ONE timeout (extended -> retry anyway), anything else -> retry', () => {
     expect(X.reconcile({ req: rq, delivered: true, active: true })).toMatchObject({ action: 'wait' });
@@ -351,12 +354,16 @@ describe('QA-17 T8: header route/procedure, receipt vs gate, supersede-not-check
     expect(X.procedureFromProfile('---\nswp:\n  procedureRevision: "0.3.0"\n')).toBe('0.3.0');
   });
   it('T8f: a valid reply proves receipt only; accept may clear, action never until findings are disposed, info on a gated type only when the coordinator records it answers the questions', () => {
-    expect(X.gateEffect('plan-review', 'accept')).toMatchObject({ receipt: true, clears: true });
-    expect(X.gateEffect('plan-review', 'action').clears).toBe(false);
-    expect(X.gateEffect('plan-review', 'action', { allDisposed: true }).clears).toBe(true);
-    expect(X.gateEffect('result-review', 'info').clears).toBe(false);
-    expect(X.gateEffect('result-review', 'info', { answersQuestions: true }).clears).toBe(true);
-    expect(X.gateEffect('research', 'info', { answersQuestions: true }).clears).toBe(false);
+    const ok = { checked: true, currency: 'current', flags: [] }, g = (t: string, v: string, d?: any) => X.gateEffect(t, v, d).clears;
+    expect(X.gateEffect('plan-review', 'accept')).toMatchObject({ receipt: true, clears: false }); // receipt alone (no coordinator record) clears nothing
+    expect(g('plan-review', 'accept', ok)).toBe(true);
+    expect(g('plan-review', 'accept', { ...ok, currency: 'unknown' })).toBe(false); expect(g('plan-review', 'accept', { ...ok, currency: 'stale' })).toBe(false); expect(g('plan-review', 'accept', { ...ok, checked: false })).toBe(false);
+    expect(g('plan-review', 'accept', { ...ok, flags: ['route-defaulted'] })).toBe(false); expect(g('plan-review', 'accept', { ...ok, flags: ['procedure-defaulted'], flagsResolved: true })).toBe(true);
+    expect(g('plan-review', 'action', ok)).toBe(false); expect(g('plan-review', 'action', { ...ok, findings: ['fixed', 'open'] })).toBe(false);
+    expect(g('result-review', 'action', { ...ok, findings: ['fixed', 'referred'] })).toBe(false); expect(g('result-review', 'action', { ...ok, findings: ['fixed', 'declined'] })).toBe(true);
+    expect(g('result-review', 'info', ok)).toBe(false); expect(g('result-review', 'info', { ...ok, gateEvidence: 'finding 2 answers question 1' })).toBe(true);
+    expect(g('research', 'info', { ...ok, gateEvidence: 'x' })).toBe(false);
+    expect(g('verification', 'accept', ok)).toBe(false); expect(g('verification', 'action', { ...ok, findings: ['fixed'] })).toBe(false); // verification only closes the named findings
     const ex = buildExchanges({ requests: [{ ...m, packet: 'p', submitted: new Date().toISOString() }], comments: [gh(line('plan-review', 'response', { verdict: 'action' }))], nowMs: Date.now() })[0];
     expect(ex).toMatchObject({ status: 'validated', verdict: 'action', gate: { receipt: true, clears: false } });
   });
@@ -402,7 +409,8 @@ describe('one automatic retry: reconcile first (QA-17 T7)', () => {
   it('D1: a same-request reply from the trusted reviewer that fails validation STOPS the retry (operational issue, not escalated); an untrusted one does not; valid -> answered; none -> retry once', () => {
     const wrongBind = gh(line('plan-review', 'response', { binds: { plan: B, base: B } })), wrongSeq = gh(line('plan-review', 'response', { seq: 2 })),
       malformed = gh(line('plan-review').replace(' verdict=accept', '')), unrelated = gh('Looks interesting, will check.');
-    for (const c of [wrongBind, wrongSeq, malformed]) {
+    expect(X.reconcile({ ...base, comments: [wrongSeq] }).action).toBe('reannounce'); // a reply to ANOTHER seq never blocks recovery (E2)
+    for (const c of [wrongBind, malformed]) {
       const d = X.reconcile({ ...base, comments: [c] });
       expect(d, JSON.stringify(c.malformed)).toMatchObject({ action: 'none', state: 'reply-invalid', operationalIssue: true, escalateToNathan: false });
       expect(d.retry).toBeUndefined();
@@ -431,7 +439,7 @@ describe('one in flight (checked at submission)', () => {
   it('an open typed request counts; answered, superseded and timed-out ones do not', () => {
     expect(X.inFlight({ requests: [sent()], comments: [], nowMs: now })).toHaveLength(1);
     expect(X.inFlight({ requests: [sent()], comments: [gh(line('plan-review'))], nowMs: now })).toHaveLength(0);
-    expect(X.inFlight({ requests: [sent({ seq: 1 }), sent({ seq: 2, supersedes: 1 })], comments: [], nowMs: now })).toHaveLength(1);
+    expect(X.inFlight({ requests: [sent({ seq: 1 }), sent({ seq: 2, supersedes: 'X1:1' })], comments: [], nowMs: now })).toHaveLength(1);
     expect(X.inFlight({ requests: [{ ...sent(), submitted: old }], comments: [], nowMs: now })).toHaveLength(0);
   });
   it('an unanswered legacy packet inside the window counts; an old one (blocked) or a replied/variant-reviewed one does not', () => {
@@ -467,7 +475,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   const env = (comments: any[] = []) => { writeFileSync(cf, JSON.stringify(comments)); return { ...process.env, NODE_OPTIONS: `--import ${stub}`, FAKE_COMMENTS: cf, TMP: tmpd, TEMP: tmpd, TMPDIR: tmpd, GIT_TERMINAL_PROMPT: '0', ...IDENT, GB_WORKFLOW_PROFILES: join(root, 'profiles') }; };
   const run = (cmd: string, args: string[], comments: any[] = []) => spawnSync(cmd, args, { cwd: work, env: env(comments), encoding: 'utf8', timeout: 100000 });
   const last = (r: any) => JSON.parse(String(r.stdout).trim().split('\n').pop());
-  const ghc = (id: number, body: string, app = 'chatgpt-codex-connector', login = 'nathangoughreed-star') => ({ id, created_at: '2026-12-15T10:00:00Z', body, performed_via_github_app: app ? { slug: app } : null, user: { login: login } });
+  const ghc = (id: number, body: string, app = 'chatgpt-codex-connector', login = 'nathangoughreed-star', at = '2026-12-15T10:00:00Z') => ({ id, created_at: at, body, performed_via_github_app: app ? { slug: app } : null, user: { login: login } });
   const submit = (args: string[], comments: any[] = [], serial = false, retry = false) => run(BASH, ['scripts/review-submit.sh', '--timeout-min', '0', '--poll-s', '30', ...(serial ? [] : ['--no-serial', '1']), ...(retry ? [] : ['--no-retry', '1']), ...args], comments);
   const watchX = (type: string, request: string, seq: number, bindsStr: string, comments: any[] = [], extra: string[] = []) => run(process.execPath, ['scripts/dep-watch.mjs', 'exchange', '--job', 'yourarium', '--type', type, '--request', request, '--seq', String(seq), '--binds', bindsStr, '--lane', 'IMP1', '--timeout-min', '0', ...extra], comments);
   const packets = () => { git(['fetch', '-q', 'origin', 'review/wi1-pilot']); return git(['ls-tree', '--name-only', 'origin/review/wi1-pilot', 'research/chatgpt/']).split('\n'); };
@@ -556,10 +564,10 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     const before = packets().length;
     const dup = submit(['--lane', 'IMP1', '--report', 'research/plan.md', '--type', 'plan-review', '--request', 'R383-plan-1', '--base', sh.C0, '--req', 'R383']);
     expect(dup.status).toBe(5); expect(packets().length).toBe(before);
-    const sup = submit(['--lane', 'IMP1', '--report', 'research/plan.md', '--type', 'plan-review', '--request', 'R383-plan-1', '--base', sh.C0, '--req', 'R383', '--supersedes', '1']);
+    const sup = submit(['--lane', 'IMP1', '--report', 'research/plan.md', '--type', 'plan-review', '--request', 'R383-plan-1', '--base', sh.C0, '--req', 'R383', '--supersedes', 'R383-plan-1:1']);
     expect(sup.status, sup.stderr).toBe(2); expect(last(sup).seq).toBe(2);
     const pk2 = packets().find(p => /R383-plan-1-s2/.test(p))!; expect(pk2).toBeTruthy();
-    expect(parseBody(git(['show', `origin/review/wi1-pilot:${pk2}`])).exchange[0]).toMatchObject({ seq: 2, supersedes: 1 });
+    expect(parseBody(git(['show', `origin/review/wi1-pilot:${pk2}`])).exchange[0]).toMatchObject({ seq: 2, supersedes: 'R383-plan-1:1' });
     const old = watchX('plan-review', 'R383-plan-1', 1, `plan:${sh.PLAN},base:${sh.C0}`);
     expect(old.status).toBe(4); expect(last(old)).toMatchObject({ status: 'impossible', why: expect.stringMatching(/superseded/) });
     const bindsStr = `plan:${sh.PLAN},base:${sh.C0}`;
@@ -604,9 +612,9 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     const vb = `findings:F1,correction:${sh.IMPL},of:R383-rev-1`;
     for (const [verdict, clears] of [['action', false], ['info', false], ['accept', true]] as const) {
       const j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], [ghc(21, resp('verification', 'R383-ver-1', 1, vb, verdict))]).stdout);
-      expect(j.exchanges.find((e: any) => e.request === 'R383-ver-1'), verdict).toMatchObject({ status: 'validated', verdict, gate: { receipt: true, clears } });
+      expect(j.exchanges.find((e: any) => e.request === 'R383-ver-1'), verdict).toMatchObject({ status: 'validated', verdict, gate: { receipt: true, clears: false } }); // receipt only: the export never clears a gate by itself
     }
-    expect(X.gateEffect('verification', 'action', { allDisposed: true }).clears).toBe(true); // only the coordinator's disposal record opens it
+    expect(X.gateEffect('result-review', 'action', { checked: true, currency: 'current', findings: ['fixed', 'declined'] }).clears).toBe(true); // only the coordinator's disposal record opens it
   });
 
   it('ONE automatic retry: a timeout reconciles first, then re-announces once (attempt 2, same identity); a second timeout is BLOCKED, an operational issue, never resent, not escalated', () => {
@@ -643,7 +651,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   it('D1 end to end: an invalid reply from the trusted reviewer stops the retry: exit 2, no attempt-2 packet pushed', () => {
     const bad = resp('research', 'R383-d1-1', 1, `brief:${sh.C0}`, 'info'); // wrong brief revision
     const before = packets().length;
-    const r = submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'research', '--request', 'R383-d1-1', '--report', 'research/plan.md', '--route', 'direct'], [ghc(11, bad)], false, true);
+    const r = submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'research', '--request', 'R383-d1-1', '--report', 'research/plan.md', '--route', 'direct'], [ghc(11, bad, undefined, undefined, '2999-01-01T00:00:00Z')], false, true); // posted after this seq was sent (E2)
     expect(r.status, r.stderr).toBe(2); expect(last(r)).toMatchObject({ state: 'reply-invalid', operationalIssue: true, escalateToNathan: false });
     expect(packets().length).toBe(before + 1); expect(packets().some(p => /R383-d1-1-s1-a2/.test(p))).toBe(false);
   });
