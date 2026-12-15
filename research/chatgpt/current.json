@@ -203,8 +203,8 @@
       "stage": "approved",
       "next": "claude",
       "state": "capacity",
-      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
-      "verified": "2026-12-15T21:20:00Z",
+      "blocker": "priority 4 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "verified": "2026-12-15T22:10:00Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
@@ -339,8 +339,8 @@
       "stage": "approved",
       "next": "claude",
       "state": "capacity",
-      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
-      "verified": "2026-12-15T21:20:00Z",
+      "blocker": "priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "verified": "2026-12-15T22:10:00Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
@@ -1182,44 +1182,44 @@
       "state": "capacity",
       "stage": "approved",
       "action": "Delete the pre-build-B fish models: re-plan OM1 on current main (failed 4 times 12-02; a half-landed part caused R388), keep every saved tank loading",
-      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "blocker": "priority 3 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T22:10:00Z"
     },
     "R210": {
       "next": "claude",
       "state": "capacity",
       "stage": "approved",
       "action": "Add the ethogram prompt step to scripts/sheet-queue.py and PIPELINE.md (BH1 settled 11-28, the wait is over)",
-      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "blocker": "priority 6 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T22:10:00Z"
     },
     "R180": {
       "next": "claude",
       "state": "capacity",
       "stage": "approved",
       "action": "Hang-on-back filter on polygon tanks: reproduce the snap-back, then fix",
-      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "blocker": "priority 1 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T22:10:00Z"
     },
     "R273": {
       "next": "claude",
       "state": "capacity",
       "stage": "approved",
       "action": "Rocks rest on a minimum contact area (VH): port the 65a661d85 diagnostic, then the rule",
-      "blocker": "held for capacity: RC1 recovers the stranded builds first (audit 12-15)",
+      "blocker": "priority 2 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T22:10:00Z"
     },
     "R389": {
       "next": "none",

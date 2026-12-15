@@ -396,3 +396,20 @@ Coordinator check (C42): R149 is WRONG here, it shipped (`polyPanel`, src/shell/
 | R388 | Closed | 12-15 | Saved tank does not load (Nathan): "this tank is bugged and wont load on | A0 | no | live 5761 (coordinator) |
 | R389 | Closed | 12-15 | Bundle price (Nathan, with two screenshots): "theres a bug with these bundles where the | C | no | coordinator: active today |
 | R390 | Closed | 12-15 | Tank search (Nathan): "small fix but when searching for a tank, search all tanks, | C | no | coordinator: active today |
+## Owed work: proposed order (C42, 12-15)
+
+Nathan 12-15: "Do not restart all neglected work simultaneously. Return it to a properly prioritized workload while preserving existing authorization."
+
+Running now: RC1 (R268, R369, R318: finished builds that only need recovering), KT1 (R386 design), ER1 (R387), QA40 (R373). Nothing below starts until a lane frees up; then one at a time, in this order.
+
+| Order | Request | What | Why here / why it waits |
+|---|---|---|---|
+| 1 | R180 | Hang-on-back filter snaps back on polygon tanks | visible bug; small; first free lane |
+| 2 | R273 | Rocks that look like they float (minimum contact area) | visible in generated scenes; fits OBJ-visual-realism; waits for RC1 to say how much of 65a661d85 still applies |
+| 3 | R267 | Delete the pre-build-B fish models | removes the cause of wrong-model mistakes; risky for saved tanks, so it runs alone with a saved-tank check |
+| 4 | R142 | Fill in missing data for older species | sourced data, in batches; independent of the others |
+| 5 | R145 | Air gulping for the remaining species | polish; only where the research supports it |
+| 6 | R210 | Ethogram step when adding a species | tooling; only matters when the next new species starts |
+
+Also owed, not a request row: RR-LO-2 (glide timing) was answered in gh#9 and has not been integrated since 12-10; small, rides with R145.
+Waiting on Nathan: R168 (which name), and whether R98 (gear from product photos), R188 (more plants rebuilt) and R189 (stand apart from Aquascaper Studio) should go ahead.
