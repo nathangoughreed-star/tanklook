@@ -3,7 +3,7 @@
 // view-models are logic/files.ts. `createFiles` is the controller boot.tsx builds (it needs the viewer for thumbnails).
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Store } from '../scene/store';
-import { lockKitParts } from '../scene/locks';
+import { bundleCostNote, demandFor } from './logic/checks';
 import type { Scene } from '../scene/types';
 import { listLib } from '../scene/library';
 import { readShare, shareUrl } from '../scene/share';
@@ -22,7 +22,8 @@ import { FILE_MENU, EMPTY_LIBRARY, newProject, libraryRows, savedLine, saveAsVie
 import { Icon } from './ui';
 import { StartSheet } from './start';
 import { DealsScreen, ExamplesScreen, ExampleGrid, KITS_EVENT } from './kits';
-import { pinDeal } from '../demand/pinned';
+import { holdDeal } from './logic/deals';
+import { loadProfile } from '../ui/profileNow';
 import type { Deal } from '../data/deals';
 import { openSection } from './open';
 import type { SetupKind } from '../scene/pickerKind';
@@ -111,11 +112,10 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
     openStart: () => set({ dlg: 'start' }),
     openKits: back => set({ dlg: 'kits', kitsBack: back ?? 'start' }),
     openExamples: () => set({ dlg: 'examples' }),
-    async startDeal(deal, scene) { // SK1: the old chooser's openDeal: pin the bundle price, load the catalog tank and its gear
-      pinDeal(deal);
+    async startDeal(deal, scene) { // SK1: the old chooser's openDeal: load the catalog tank and its gear, priced as the bundle
       if (!await startProject(store, scene, P7.savedText())) return;
-      store.update(s => { const t = s.tanks[s.active]; if (t) lockKitParts(t, deal.includes); }, { history: false });   // R125: what the bundle includes is held until the user unlocks it
-      P7.setLibId(null); say(`Opened the deal "${scene.name}". Customize it; Cost and time prices the bundle. Undo brings the previous tank back.`); replaced(); openSection('tank');
+      holdDeal(store, deal);   // R125: what the bundle includes is held until the user unlocks it; R389: and priced as the bundle
+      P7.setLibId(null); say(`Opened the deal "${scene.name}". ${bundleCostNote(demandFor(store.tank, store.scene.active, loadProfile()))} Undo brings the previous tank back.`); replaced(); openSection('tank');
     },
     async peekExample(i0) {
       const list = examplesInScope().map(x => x.id), n = list.length; if (!n) return;

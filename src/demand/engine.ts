@@ -74,8 +74,8 @@ export const skillMul = (P: UserProfile, d: Domain) => FACTORS.fundamentalsShare
 
 const RISK_REPEAT = 0.5;
 const ageWiden = (asOf: string, now: number) => Math.min(FACTORS.priceAgeMax, 1 + FACTORS.priceAgePerMonth * Math.max(0, (now - Date.parse(asOf)) / (30.44 * 864e5)));
-/** The expected set-up dollars of a demand row: its mean times the price level, except the user's own figure, which is exact (lane PR1). */
-export const setupOf = (c: Contribution, pl = mean3(FACTORS.priceLevel)) => c.setup ? mean3(c.setup) * (c.yours ? 1 : pl) : 0;
+/** The expected set-up dollars of a demand row: its mean times the price level, except the user's own figure (lane PR1) and a bundle's advertised price (R389), which are exact. */
+export const setupOf = (c: Contribution, pl = mean3(FACTORS.priceLevel)) => c.setup ? mean3(c.setup) * (c.yours || c.exact ? 1 : pl) : 0;
 const pick = (r: Range3): Range3 => ({ lo: r.lo, mode: r.mode, hi: r.hi });
 /** A plant's care need met at a comfortable light, so only the CO2 / dosing mismatch can make it struggle. */
 const comfortPar = (n: PlantNeed) => { const [lo, hi] = parRange(n); return Math.min(hi, lo * 1.2 + 5); };
@@ -305,14 +305,14 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
     const parts = new Set(opts.kit.includes ?? ['tank', 'stand', 'lid', 'light', 'filter', 'heater']);
     for (const c of rows) if (parts.has(c.key)) delete c.setup;
     const k = opts.kit.priceUsd, w = Math.min(FACTORS.priceAgeMax, 1 + FACTORS.priceAgePerMonth * Math.max(0, ((opts.now ?? Date.now()) - Date.parse(opts.kit.asOf)) / (30.44 * 864e5)));
-    add('kit', opts.kit.label ?? `Kit (${opts.kit.id})`, 'tank', { setup: widen3({ lo: k * 0.85, mode: k, hi: k * 1.15 }, w) });
+    add('kit', opts.kit.label ?? `Kit (${opts.kit.id})`, 'tank', { setup: widen3({ lo: k * 0.85, mode: k, hi: k * 1.15 }, w), exact: true });
   }
   const items = fold(rows), sum = (f: (c: Contribution) => number) => items.reduce((s, c) => s + f(c), 0);
   const pl = mean3(pick(FACTORS.priceLevel));
   // lane PR1 (R315, B-16): the user's own price for a whole line (S.priceOverrides) replaces the sourced guess: exact dollars, marked "your figure"; a line with no set-up price (owned, in a kit) has nothing to override
   for (const c of items) {
     const o = S.priceOverrides?.[c.key];
-    if (c.setup && !c.yours && o !== undefined) { c.guessUsd = mean3(c.setup) * pl; c.setup = r3(o)!; c.yours = true; if (!/your figure/.test(c.label)) c.label += ' (your figure)'; }
+    if (c.setup && !c.yours && o !== undefined) { c.guessUsd = setupOf(c, pl); c.setup = r3(o)!; c.yours = true; if (!/your figure/.test(c.label)) c.label += ' (your figure)'; }
     else if (c.setup && c.yours && c.guessUsd === undefined) c.guessUsd = mean3(c.setup) * pl;
   }
   for (const c of items) if (c.livestock && c.domain && c.setup) c.lossMo = setupOf(c, pl) * mean3(pick((FACTORS.annualLoss as Record<Domain, Range3[]>)[c.domain][P.skill[c.domain]])) / 12;

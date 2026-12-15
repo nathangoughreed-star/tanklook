@@ -87,6 +87,11 @@ export function applyPlan(S: TankSetup, P: UserProfile, id: string, now = Date.n
   const worse = w.tradeoffs.filter(x => !/gph|PAR at the substrate|W heater/.test(x));
   return { deal: d, title: `${d.retailer} ${d.name}`, price: usd(d.price.usd), saving: usd(w.savingUsd), lines, worse, loses, swap: w };
 }
+/** A tank just opened from a bundle card: its parts held like a kit start (R125) and the tank priced as the bundle. The pin rides on the tank, so undo, a save and a reload
+ *  keep it. R389: this screen used the scene-level pinDeal, which only the old cost panel switched on, so every bundle opened at the price of its separate parts. */
+export function holdDeal(store: Store, d: Deal) {
+  store.update(s => { const t = s.tanks[s.active]; if (t) { lockKitParts(t, d.includes); pinTank(t, d); } }, { history: false });
+}
 /** Put the bundle's parts into the active tank as kit parts, held like a kit start (lockKitParts) and priced as the bundle (pinTank). One undo step. */
 export function applyBundle(store: Store, plan: ApplyPlan) {
   const d = plan.deal, has = (p: string) => d.includes.includes(p as never), i = store.scene.active;
