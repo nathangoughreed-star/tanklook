@@ -1,5 +1,5 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-15T21:15:39.686Z by `node scripts/status.mjs`. Source revision: origin/main 80d32080 (Build 5785). Live: build 5779 (9dbb16b3, 2026-12-15), 6 commit(s) behind main.
+Generated 2026-12-15T21:16:49.031Z by `node scripts/status.mjs`. Source revision: origin/main 80d32080 (Build 5785). Live: build 5785 (80d32080, 2026-12-15), = main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)
@@ -20,7 +20,7 @@ Git and the deployed version.json are authoritative. Only pushed branches and co
   - failed/worktree-agent-ad65b63fc8a97a15f-378a999bf @ ac1ec137c (2026-12-13): queue failed: worktree-agent-ad65b63fc8a97a15f-378a999bf
 
 ## Open requests (research/requests.md; stage computed from git + deploy)
-Stage counts: held 17, live 18, unverified (no sha; lane not in lanes.json) 178, verifying 5, implementing 17, proposed 12, approved 3. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
+Stage counts: held 17, live 18, unverified (no sha; lane not in lanes.json) 177, verifying 5, implementing 17, proposed 12, approved 3. Benchmark/review status: see Next step and the lane's research/chatgpt writeup.
 | ID | Ask | Lane | Stage | SHA / branch | Next step |
 |---|---|---|---|---|---|
 | R7  | Name for the Habitat check tile (alternatives: Animal wellbeing, Welf... | - | held | - | waits on Nathan; 2026-11-30 sweep: Nathan 2026-11-30: stays waiting |

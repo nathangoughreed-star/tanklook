@@ -1257,12 +1257,15 @@
       "verified": "2026-12-15T21:03:51Z"
     },
     "R390": {
-      "next": "claude",
-      "state": "executing",
-      "stage": "merged",
-      "action": "Check the tank search on the live site",
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "",
       "blocker": null,
-      "verified": "2026-12-15T21:14:40Z"
+      "verified": "2026-12-15T21:16:36Z",
+      "evidence": [
+        "research/screens/R390/live-5785-filtered.png"
+      ]
     },
     "R168": {
       "next": "nathan",
