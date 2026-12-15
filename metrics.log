@@ -240,3 +240,4 @@
 2026-12-15T12:34:45Z run=49539437639 result=red-1 entries=1 wall_s=521
 2026-12-15T13:36:19Z run=49549690504 result=green entries=1 landed=637b873e wall_s=863 oldest_entry_age_s=0 attempts=0
 2026-12-15T13:49:21Z run=49552731823 result=red-1 entries=1 wall_s=709
+2026-12-15T14:02:10Z run=49555281558 result=red-2 entries=2 wall_s=719
