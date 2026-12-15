@@ -1,6 +1,7 @@
+// @ts-nocheck -- node-only test (spawns git/bash/node against a scratch repo); this project's tsconfig has no node types, vitest does not type-check
 import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -461,13 +462,14 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   const work = join(root, 'work'), origin = join(root, 'origin.git'), tmpd = join(root, 'tmp'), cf = join(root, 'comments.json');
   const stub = pathToFileURL(resolve(__dirname, 'fixtures/exchange-fetch-stub.mjs')).href;
   const sh: Record<string, string> = {};
-  const git = (args: string[], cwd = work) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.autocrlf=false', ...args], { cwd, encoding: 'utf8' }); if (r.status !== 0 && !/^(clone|init)/.test(args[0])) throw new Error(args.join(' ') + ': ' + r.stderr); return (r.stdout || '').trim(); };
-  const env = (comments: any[] = []) => { writeFileSync(cf, JSON.stringify(comments)); return { ...process.env, NODE_OPTIONS: `--import ${stub}`, FAKE_COMMENTS: cf, TMP: tmpd, TEMP: tmpd, TMPDIR: tmpd, GIT_TERMINAL_PROMPT: '0', GB_WORKFLOW_PROFILES: join(root, 'profiles') }; };
+  const IDENT = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' }; // no dependence on a developer's global git identity (CI runners have none)
+  const git = (args: string[], cwd = work) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.autocrlf=false', ...args], { cwd, encoding: 'utf8', env: { ...process.env, ...IDENT } }); if (r.status !== 0 && !/^(clone|init)/.test(args[0])) throw new Error(args.join(' ') + ': ' + r.stderr); return (r.stdout || '').trim(); };
+  const env = (comments: any[] = []) => { writeFileSync(cf, JSON.stringify(comments)); return { ...process.env, NODE_OPTIONS: `--import ${stub}`, FAKE_COMMENTS: cf, TMP: tmpd, TEMP: tmpd, TMPDIR: tmpd, GIT_TERMINAL_PROMPT: '0', ...IDENT, GB_WORKFLOW_PROFILES: join(root, 'profiles') }; };
   const run = (cmd: string, args: string[], comments: any[] = []) => spawnSync(cmd, args, { cwd: work, env: env(comments), encoding: 'utf8', timeout: 100000 });
   const last = (r: any) => JSON.parse(String(r.stdout).trim().split('\n').pop());
   const ghc = (id: number, body: string, app = 'chatgpt-codex-connector', login = 'nathangoughreed-star') => ({ id, created_at: '2026-12-15T10:00:00Z', body, performed_via_github_app: app ? { slug: app } : null, user: { login: login } });
   const submit = (args: string[], comments: any[] = [], serial = false, retry = false) => run(BASH, ['scripts/review-submit.sh', '--timeout-min', '0', '--poll-s', '30', ...(serial ? [] : ['--no-serial', '1']), ...(retry ? [] : ['--no-retry', '1']), ...args], comments);
-  const watchX = (type: string, request: string, seq: number, bindsStr: string, comments: any[] = [], extra: string[] = []) => run('node', ['scripts/dep-watch.mjs', 'exchange', '--job', 'yourarium', '--type', type, '--request', request, '--seq', String(seq), '--binds', bindsStr, '--lane', 'IMP1', '--timeout-min', '0', ...extra], comments);
+  const watchX = (type: string, request: string, seq: number, bindsStr: string, comments: any[] = [], extra: string[] = []) => run(process.execPath, ['scripts/dep-watch.mjs', 'exchange', '--job', 'yourarium', '--type', type, '--request', request, '--seq', String(seq), '--binds', bindsStr, '--lane', 'IMP1', '--timeout-min', '0', ...extra], comments);
   const packets = () => { git(['fetch', '-q', 'origin', 'review/wi1-pilot']); return git(['ls-tree', '--name-only', 'origin/review/wi1-pilot', 'research/chatgpt/']).split('\n'); };
   const resp = (type: string, request: string, seq: number, bindsStr: string, verdict = 'accept') => `<!-- swp-exchange v=1 job=yourarium type=${type} request=${request} seq=${seq} binds=${bindsStr} verdict=${verdict} -->`;
 
@@ -480,7 +482,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     writeFileSync(join(work, 'research/chatgpt/current.json'), JSON.stringify({ entries: {} })); writeFileSync(join(work, 'research/chatgpt/lanes.json'), JSON.stringify({ lanes: [] }));
     mkdirSync(join(root, 'profiles'), { recursive: true }); writeFileSync(join(root, 'profiles', 'yourarium.md'), '---\nswp:\n  procedureRevision: "9.9.9"\n---\n');
     writeFileSync(join(work, 'HANDOFF.md'), '# x\n\nCoordinator of record: Coordinator 99 (since 2026-12-15)\n');
-    git(['checkout', '-q', '-B', 'main']); git(['add', '-A']); git(['commit', '-q', '-m', 'base']); sh.C0 = git(['rev-parse', 'HEAD']);
+    git(['config', 'user.name', 't']); git(['config', 'user.email', 't@t']); git(['checkout', '-q', '-B', 'main']); git(['add', '-A']); git(['commit', '-q', '-m', 'base']); sh.C0 = git(['rev-parse', 'HEAD']);
     writeFileSync(join(work, 'research/plan.md'), 'plan v1\n'); git(['add', '-A']); git(['commit', '-q', '-m', 'plan-review']); sh.PLAN = git(['rev-parse', 'HEAD']);
     writeFileSync(join(work, 'src/code.txt'), 'impl\n'); git(['add', '-A']); git(['commit', '-q', '-m', 'impl']); sh.IMPL = git(['rev-parse', 'HEAD']);
     writeFileSync(join(work, 'research/report.md'), 'report v1\n'); git(['add', '-A']); git(['commit', '-q', '-m', 'report']); sh.REP = git(['rev-parse', 'HEAD']);
@@ -496,7 +498,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     const pk = packets().filter(p => /L1-review-packet-/.test(p)); expect(pk.length).toBe(1);
     const text = git(['show', `origin/review/wi1-pilot:${pk[0]}`]); expect(text).toContain(`yourarium-review report=research/report.md revision=${sh.REP} implementation=${sh.IMPL}`);
     const lm = `<!-- yourarium-review report=research/report.md revision=${sh.REP} implementation=${sh.IMPL} -->`;
-    const watch = (c: any[]) => run('node', ['scripts/dep-watch.mjs', 'review', '--report', 'research/report.md', '--revision', sh.REP, '--impl', sh.IMPL, '--timeout-min', '0'], c);
+    const watch = (c: any[]) => run(process.execPath, ['scripts/dep-watch.mjs', 'review', '--report', 'research/report.md', '--revision', sh.REP, '--impl', sh.IMPL, '--timeout-min', '0'], c);
     expect(watch([ghc(1, lm)]).status).toBe(0);
     expect(watch([ghc(1, '> ' + lm)]).status).toBe(2);
     expect(watch([ghc(1, lm, '')]).status).toBe(2); // untrusted author
@@ -506,10 +508,10 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     writeFileSync(join(work, 'research/chatgpt/current.json'), JSON.stringify({ entries: { R9: { stage: 'implementing', next: 'chatgpt', state: 'chatgpt-review', action: `ChatGPT review of research/report.md impl ${sh.IMPL.slice(0, 10)}`, evidence: [], note: '', verified: new Date().toISOString() } } }));
     const ident = `<!-- yourarium-review report=research/report.md revision=${sh.REP} implementation=${sh.IMPL} -->`;
     const amb = `<!-- yourarium-review report=research/report.md revision=${sh.REP} implementation=deadbeefdeadbeef -->`;
-    let j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], [ghc(1, ident), ghc(2, amb)]).stdout);
+    let j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], [ghc(1, ident), ghc(2, amb)]).stdout);
     expect(j.reviews.map((x: any) => x.class).sort()).toEqual(['ambiguous', 'historical-identified']);
     expect(j.flags.some((f: any) => /COMPLETE/.test(f.text))).toBe(true);
-    j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], [ghc(2, amb)]).stdout);
+    j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], [ghc(2, amb)]).stdout);
     expect(j.reviews[0].class).toBe('ambiguous');
     expect(j.flags.some((f: any) => /COMPLETE/.test(f.text))).toBe(false);
     expect(j.flags.some((f: any) => /AMBIGUOUS/.test(f.text))).toBe(true);
@@ -540,13 +542,13 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   it('state export: exchanges[] shows the typed request, its validation, and a plan reply never closes the result review of the same row', () => {
     writeFileSync(join(work, 'research/chatgpt/current.json'), JSON.stringify({ entries: { R383: { stage: 'implementing', next: 'chatgpt', state: 'chatgpt-review', action: `ChatGPT review of research/plan.md impl ${sh.IMPL.slice(0, 10)}`, evidence: [], note: '', verified: new Date().toISOString() } } }));
     const bindsStr = `plan:${sh.PLAN},base:${sh.C0}`;
-    let j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], []).stdout);
+    let j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], []).stdout);
     expect(j.exchanges).toHaveLength(1); expect(j.exchanges[0]).toMatchObject({ type: 'plan-review', request: 'R383-plan-1', seq: 1, status: 'sent', report: 'research/plan.md' });
     expect(j.flags.some((f: any) => f.kind === 'missed-transition' && /exchange yourarium\/plan-review\/R383-plan-1/.test(f.text))).toBe(true);
-    j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], [ghc(7, resp('plan-review', 'R383-plan-1', 1, bindsStr))]).stdout);
+    j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], [ghc(7, resp('plan-review', 'R383-plan-1', 1, bindsStr))]).stdout);
     expect(j.exchanges[0]).toMatchObject({ status: 'validated', verdict: 'accept' });
     expect(j.flags.some((f: any) => /COMPLETE/.test(f.text))).toBe(false); // case I of the PR15 probe: the plan reply no longer completes a row waiting on a result review
-    j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], [ghc(7, '> ' + git(['show', `origin/review/wi1-pilot:${packets().find(p => /exchange-packet-plan-review/.test(p))}`]).split('\n').find(l => /role=request/.test(l)))]).stdout);
+    j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], [ghc(7, '> ' + git(['show', `origin/review/wi1-pilot:${packets().find(p => /exchange-packet-plan-review/.test(p))}`]).split('\n').find(l => /role=request/.test(l)))]).stdout);
     expect(j.exchanges[0].status).toBe('sent'); // quoted marker: still not a verdict
   });
 
@@ -561,7 +563,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     const old = watchX('plan-review', 'R383-plan-1', 1, `plan:${sh.PLAN},base:${sh.C0}`);
     expect(old.status).toBe(4); expect(last(old)).toMatchObject({ status: 'impossible', why: expect.stringMatching(/superseded/) });
     const bindsStr = `plan:${sh.PLAN},base:${sh.C0}`;
-    const j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], [ghc(7, resp('plan-review', 'R383-plan-1', 1, bindsStr))]).stdout);
+    const j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], [ghc(7, resp('plan-review', 'R383-plan-1', 1, bindsStr))]).stdout);
     expect(j.exchanges.find((e: any) => e.seq === 1)).toMatchObject({ status: 'blocked' });
     expect(j.exchanges.find((e: any) => e.seq === 2).status).toBe('response'); // recorded, does not validate seq 2
   });
@@ -601,7 +603,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   it('FINDINGS PROCESSING (evidence): an `action` reply is a valid receipt but keeps the gate open until the findings are disposed; accept may clear; info clears only on the coordinator record', () => {
     const vb = `findings:F1,correction:${sh.IMPL},of:R383-rev-1`;
     for (const [verdict, clears] of [['action', false], ['info', false], ['accept', true]] as const) {
-      const j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], [ghc(21, resp('verification', 'R383-ver-1', 1, vb, verdict))]).stdout);
+      const j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], [ghc(21, resp('verification', 'R383-ver-1', 1, vb, verdict))]).stdout);
       expect(j.exchanges.find((e: any) => e.request === 'R383-ver-1'), verdict).toMatchObject({ status: 'validated', verdict, gate: { receipt: true, clears } });
     }
     expect(X.gateEffect('verification', 'action', { allDisposed: true }).clears).toBe(true); // only the coordinator's disposal record opens it
@@ -617,7 +619,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     expect(m2).toMatchObject({ attempt: 2, seq: 1, key: m1.key, binds: m1.binds }); expect(m1.attempt).toBe(1);
     expect(git(['show', `origin/review/wi1-pilot:${a2}`])).toMatch(/No new content/);
     const hdr = git(['show', `origin/review/wi1-pilot:${added.find(p => !/-a2-/.test(p))}`]); expect(hdr).toMatch(/SWP-Request: v=1[\s\S]*Attempt: 1[\s\S]*Reply-Marker: <!-- swp-exchange v=1 job=yourarium type=research/);
-    const ex = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], []).stdout).exchanges.find((e: any) => e.request === 'R383-retry-1');
+    const ex = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], []).stdout).exchanges.find((e: any) => e.request === 'R383-retry-1');
     expect(ex).toMatchObject({ attempt: 2, seq: 1, status: 'sent', duplicateReplies: 0 }); // one logical request, not two
   });
 
@@ -632,7 +634,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     expect(submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'research', '--request', 'R383-job-x', '--report', 'research/plan.md', '--job', 'other-job']).status).toBe(6);
     expect(txt('R383-route-1')).toMatch(/Route: direct/); expect(txt('R383-route-1')).toMatch(/Procedure: 9\.9\.9/); expect(txt('R383-route-1')).not.toMatch(/^Flags:/m);
     expect(txt('R383-res-1')).toMatch(/^Flags: route-defaulted$/m); // submitted earlier without --route: procedure came from the profile, route was defaulted
-    const j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], []).stdout);
+    const j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], []).stdout);
     expect(j.exchanges.find((e: any) => e.request === 'R383-res-1').headerFlags).toEqual(['route-defaulted']);
     expect(j.exchanges.find((e: any) => e.request === 'R383-route-1').headerFlags).toEqual([]);
     expect(j.flags.some((f: any) => /R383-res-1.*FLAGGED \(route-defaulted\)/.test(f.text))).toBe(true);
@@ -651,7 +653,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     expect(r.status, r.stderr).toBe(2); expect(last(r)).toMatchObject({ state: 'blocked', supersedeCheck: expect.stringMatching(/^supersede not checked/) });
     const a2 = packets().find(p => /R383-ver-nr-s1-a2-/.test(p))!; expect(git(['show', `origin/review/wi1-pilot:${a2}`])).toMatch(/SWP-Request: v=1/); // the re-announce carries the header too (the reviewer instructions treat a header-less packet as malformed)
      expect(git(['show', `origin/review/wi1-pilot:${a2}`])).toMatch(/Supersede check: supersede not checked/);
-    const j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], []).stdout);
+    const j = JSON.parse(run(process.execPath, ['scripts/current-sync.mjs', '--json'], []).stdout);
     expect(j.exchanges.find((e: any) => e.request === 'R383-ver-nr').supersedeCheck).toMatch(/^supersede not checked/);
     const rr = packets().find(p => /R383-retry-1-s1-a2-/.test(p))!; expect(git(['show', `origin/review/wi1-pilot:${rr}`])).toMatch(/Supersede check: checked/);
   });
@@ -672,7 +674,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   it('COORDINATOR RESUMPTION (scratch proof): the watcher exit carries the reply to the launcher: a detached watcher is a plain background job whose exit code and last stdout line carry the result', async () => {
     const { spawn } = await import('node:child_process');
     const bindsStr = `plan:${sh.PLAN},base:${sh.C0}`;
-    const child = spawn('node', ['scripts/dep-watch.mjs', 'exchange', '--job', 'yourarium', '--type', 'plan-review', '--request', 'R383-plan-1', '--seq', '2', '--binds', bindsStr, '--lane', 'IMP1', '--timeout-min', '5', '--poll-s', '30'], { cwd: work, env: env([ghc(9, resp('plan-review', 'R383-plan-1', 2, bindsStr, 'action'))]) });
+    const child = spawn(process.execPath, ['scripts/dep-watch.mjs', 'exchange', '--job', 'yourarium', '--type', 'plan-review', '--request', 'R383-plan-1', '--seq', '2', '--binds', bindsStr, '--lane', 'IMP1', '--timeout-min', '5', '--poll-s', '30'], { cwd: work, env: env([ghc(9, resp('plan-review', 'R383-plan-1', 2, bindsStr, 'action'))]) });
     let out = ''; child.stdout.on('data', d => { out += d; });
     const code: number = await new Promise(res => child.on('exit', c => res(c as number)));
     expect(code).toBe(0); expect(JSON.parse(out.trim().split('\n').pop()!)).toMatchObject({ status: 'satisfied', verdict: 'action', resume: { wakes: 'IMP1', owner: 'Coordinator 99' } });
