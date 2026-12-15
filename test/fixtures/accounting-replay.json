@@ -1,0 +1,3515 @@
+{
+ "snapshot": "63fdee957",
+ "now": "2026-12-15T20:56:00Z",
+ "cases": [
+  {
+   "group": "partly done, rest dropped",
+   "commitment": {
+    "id": "R142",
+    "key": "R142",
+    "lane": "C28"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R142",
+     "line": 36,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-19",
+     "ask": "Backfill species-onboarding gaps for the ~100 older species (research/species-onboarding-baseline.json: 76 needs lines, 42 behaviour rows, 33 space factors, 18 tank footprints, 11 gallery pictures, 7 model records); also replace the 15 Phase 1 AqAdvisor stand-in ids with real ones. Nathan: yes, after the RX1 merge",
+     "chat": "C28 lane",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "C28 starts it after merging RX1 0ec473ad; measure one batch first",
+     "evidenceText": "Backfill species-onboarding gaps for the ~100 older species (research/species-onboarding-baseline.json: 76 needs lines, 42 behaviour rows, 33 space factors, 18 tank footprints, 11 gallery pictures, 7 model records); also replace the 15 Phase 1 AqAdvisor stand-in ids with real ones. Nathan: yes, after the RX1 merge - - - C28 starts it after merging RX1 0ec473ad; measure one batch first",
+     "key": "R142"
+    },
+    "entry": {
+     "stage": "proposed",
+     "next": "unknown",
+     "state": "unverified",
+     "blocker": null,
+     "verified": "2026-12-03T21:01:35Z",
+     "evidence": [
+      "requests.md: C28 starts it after merging RX1 (0ec473ad)",
+      "no R142 work commit on origin/main (only ledger edits)"
+     ],
+     "note": "not started per git; no Nathan go-ahead on record: coordinator to confirm before it counts as ready"
+    },
+    "laneShare": {
+     "lane": "C28",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "partly done, rest dropped",
+   "commitment": {
+    "id": "R143",
+    "key": "R143",
+    "lane": "RX2"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R143",
+     "line": 37,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-19",
+     "ask": "Onboarding rules after Nathan reviewed RX2 marine 1+2 (Nathan confirmed 11-19: apply to ALL species, old and new): (a) AqAdvisor treated as non-existent, no ids or stand-ins for new species, remove RX2's 7 stand-in rows; (b) real FishBase length-weight rows for body mass, no estimates; (c) every species gets a sex-visual (two models?) and sex-ratio (tank health, not breeding) research step; (d) keep every reputable-source tank-size figure and average them, not 'take the larger'; (e) reference photos from several angles (top, side, head-on), maybe harvested with Claude in Chrome; (f) general prices are fine",
+     "chat": "RX2 / checklist",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "RX2 redo b3bd2c44 merged for the 8 marine fish (multi-angle photos not yet collected); checklist updated; R142 backfill now covers all six rules for every species",
+     "evidenceText": "Onboarding rules after Nathan reviewed RX2 marine 1+2 (Nathan confirmed 11-19: apply to ALL species, old and new): (a) AqAdvisor treated as non-existent, no ids or stand-ins for new species, remove RX2's 7 stand-in rows; (b) real FishBase length-weight rows for body mass, no estimates; (c) every species gets a sex-visual (two models?) and sex-ratio (tank health, not breeding) research step; (d) keep every reputable-source tank-size figure and average them, not 'take the larger'; (e) reference photos from several angles (top, side, head-on), maybe harvested with Claude in Chrome; (f) general prices are fine - - - RX2 redo b3bd2c44 merged for the 8 marine fish (multi-angle photos not yet collected); checklist updated; R142 backfill now covers all six rules for every species",
+     "key": "R143"
+    },
+    "laneShare": {
+     "lane": "RX2",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "partly done, rest dropped",
+   "commitment": {
+    "id": "R145",
+    "key": "R145",
+    "lane": "R145"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R145",
+     "line": 38,
+     "section": "open",
+     "quality": "approximate (stray pipe in a cell)",
+     "cells": 9,
+     "shape": "openN",
+     "asked": "11-24",
+     "ask": "Research lane: which species on the current roster gulp air at the surface (\"do you think we could start a research lane to see which if the current roster has an air gulping behavhor and then add it in for relevant species?\"), then add the behaviour for them. The swim sim has none today (gulp / air-breath appear only as text in careNeeds, lidNeed, species.json). Candidates from the bichir chat: bichir (facultative air-breather, FishBase), bettas and gouramis (labyrinth), corydoras (intestinal gulps), kuhli loach, plecos / bristlenose; behaviour tables in src/scene/fishBehavior.ts (HOVER, BENTHIC, HABIT, STYLE, DIG) | asked in the bichir onboarding chat (R141 lane); logged by the fish-model chat",
+     "chat": "R145 lane (worktree r145-air-gulping-752836; was asked in the bichir onboarding chat, R141)",
+     "shaCol": "claude/r145-air-gulping-752836 (sha in the lane report)",
+     "merged": "-",
+     "liveCol": "lane not started: research per species (source, how often, day / night), then a surface-trip behaviour in fishBehavior.ts",
+     "next": "research/air-gulping.md done (25 yes / 6 surface-skimmers / 85 no). GULP table + surface trip in swimSim, seen on screen for cory, dwarf gourami, kuhli (research/screens/R145). Next: merge; plecos / oto (cling.ts) and ADF / axolotl / newt (crawl.ts) need the trip in those movers; bichir row acts once R141 merges Ported onto current main 2026-11-27 by the sweep chat (R181 item 1; Nathan: estimated gulp rates accepted, labelled as estimates).; 2026-11-30 sweep: merged 4dd792c9 b3034 (air gulping port), not live-checked; remaining: pleco/oto/ADF/axolotl movers. 'lane not started' above is out of date",
+     "evidenceText": "Research lane: which species on the current roster gulp air at the surface (\"do you think we could start a research lane to see which if the current roster has an air gulping behavhor and then add it in for relevant species?\"), then add the behaviour for them. The swim sim has none today (gulp / air-breath appear only as text in careNeeds, lidNeed, species.json). Candidates from the bichir chat: bichir (facultative air-breather, FishBase), bettas and gouramis (labyrinth), corydoras (intestinal gulps), kuhli loach, plecos / bristlenose; behaviour tables in src/scene/fishBehavior.ts (HOVER, BENTHIC, HABIT, STYLE, DIG) | asked in the bichir onboarding chat (R141 lane); logged by the fish-model chat claude/r145-air-gulping-752836 (sha in the lane report) - lane not started: research per species (source, how often, day / night), then a surface-trip behaviour in fishBehavior.ts research/air-gulping.md done (25 yes / 6 surface-skimmers / 85 no). GULP table + surface trip in swimSim, seen on screen for cory, dwarf gourami, kuhli (research/screens/R145). Next: merge; plecos / oto (cling.ts) and ADF / axolotl / newt (crawl.ts) need the trip in those movers; bichir row acts once R141 merges Ported onto current main 2026-11-27 by the sweep chat (R181 item 1; Nathan: estimated gulp rates accepted, labelled as estimates).; 2026-11-30 sweep: merged 4dd792c9 b3034 (air gulping port), not live-checked; remaining: pleco/oto/ADF/axolotl movers. 'lane not started' above is out of date",
+     "key": "R145"
+    },
+    "entry": {
+     "stage": "live",
+     "next": "none",
+     "state": "finished",
+     "blocker": null,
+     "verified": "2026-12-03T21:01:35Z",
+     "evidence": [
+      "4dd792c9 on origin/main and in live build f2035c71"
+     ],
+     "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); remaining movers (pleco/oto/ADF/axolotl) not tracked as authorized work"
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R162",
+    "key": "R162"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R162",
+     "line": 55,
+     "section": "open",
+     "quality": "approximate (stray pipe in a cell)",
+     "cells": 9,
+     "shape": "openN",
+     "asked": "11-25",
+     "ask": "Front door: boot never waits on fish art, old UI out of the entry, size budget; landing shows a stocked, priced, checked example with four doors by job; defects from the first-visit review; share link verified cold. | (Fable strategy review, research/fable/3-strategy-answer.md)",
+     "chat": "FD",
+     "shaCol": "branch fd-front-door",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "unit 1 live; unit 2 built on the branch, awaiting coordinator merge; cold-phone goal NOT met (26.6 s LTE cpu4); see HANDOFF FD section; 2026-11-30 sweep: unit 2 merged 58051039 b3027 (FD unit 2), not live-checked; 'awaiting merge' above is out of date; cold-phone goal still not met",
+     "evidenceText": "Front door: boot never waits on fish art, old UI out of the entry, size budget; landing shows a stocked, priced, checked example with four doors by job; defects from the first-visit review; share link verified cold. | (Fable strategy review, research/fable/3-strategy-answer.md) branch fd-front-door - - unit 1 live; unit 2 built on the branch, awaiting coordinator merge; cold-phone goal NOT met (26.6 s LTE cpu4); see HANDOFF FD section; 2026-11-30 sweep: unit 2 merged 58051039 b3027 (FD unit 2), not live-checked; 'awaiting merge' above is out of date; cold-phone goal still not met",
+     "key": "R162"
+    },
+    "entry": {
+     "stage": "held",
+     "next": "none",
+     "state": "backlog",
+     "blocker": "cold-phone goal not met (26.6 s LTE cpu4); no approved follow-up lane recorded",
+     "verified": "2026-12-03T21:01:35Z",
+     "evidence": [
+      "58051039 (FD unit 2) merged, in live build",
+      "requests.md 2026-11-30 sweep"
+     ],
+     "note": "units 1-2 merged; the unmet boot-time goal is not an authorized task today"
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R166",
+    "key": "R166"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R166",
+     "line": 59,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-26",
+     "ask": "Nathan dogfoods the competitors: what he likes vs finds annoying or lackluster in UI and overall experience. Sheet: research/competitors/dogfood-sheet.md.",
+     "chat": "(Nathan 2026-11-26, coordinator chat)",
+     "shaCol": "Nathan",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "sheet ready; waiting on Nathan",
+     "evidenceText": "Nathan dogfoods the competitors: what he likes vs finds annoying or lackluster in UI and overall experience. Sheet: research/competitors/dogfood-sheet.md. Nathan - - sheet ready; waiting on Nathan",
+     "key": "R166"
+    },
+    "entry": {
+     "stage": "proposed",
+     "next": "none",
+     "action": "deferred by Nathan 12-04; fill research/competitors/dogfood-sheet.md when he next dogfoods a competitor",
+     "state": "backlog",
+     "verified": "2026-12-04T13:55:11Z",
+     "evidence": [
+      "research/competitors/dogfood-sheet.md",
+      "requests.md: sheet ready; waiting on Nathan"
+     ]
+    },
+    "commits": [
+     {
+      "sha": "b17171bc3cabd9a0fd7fd7b5df4c8f1706f07f9c",
+      "at": "2026-12-04T08:55:11-05:00",
+      "subject": "Nathan 12-04 decisions: R229 Seneye, R7/R9 closed, R166 deferred, R287 stays reverted; current.json updated",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "never started",
+   "commitment": {
+    "id": "R168",
+    "key": "R168"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R168",
+     "line": 61,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-26",
+     "ask": "Rename before launch: Nathan, \"yes, I think we are going with Urquarium\". Earlier docs say Yourarium with a domain bought; confirm the spelling and the domain with Nathan before any rename work. Fable: do it before the first public post, since renaming after links exist throws them away.",
+     "chat": "(Nathan 2026-11-26, coordinator chat)",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "name confirmed by Nathan 2026-11-26: Urquarium. Domain status not stated. Needs a lane brief (do it before the first public post)",
+     "evidenceText": "Rename before launch: Nathan, \"yes, I think we are going with Urquarium\". Earlier docs say Yourarium with a domain bought; confirm the spelling and the domain with Nathan before any rename work. Fable: do it before the first public post, since renaming after links exist throws them away. - - - name confirmed by Nathan 2026-11-26: Urquarium. Domain status not stated. Needs a lane brief (do it before the first public post)",
+     "key": "R168"
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "partly done, rest dropped",
+   "commitment": {
+    "id": "R171",
+    "key": "R171"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R171",
+     "line": 64,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-26",
+     "ask": "Sand, gear finish (matte / satin / clear) and stone mid-detail to the spec; replaces most of R98 gear photo models.",
+     "chat": "(Fable strategy review, research/fable/ + prompts/README-tier2.md)",
+     "shaCol": "ART3",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "prompts/lane-ART3-scenery-finish.md; after BR unit 2, ART1, ART2",
+     "evidenceText": "Sand, gear finish (matte / satin / clear) and stone mid-detail to the spec; replaces most of R98 gear photo models. ART3 - - prompts/lane-ART3-scenery-finish.md; after BR unit 2, ART1, ART2",
+     "key": "R171"
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "partly done, rest dropped",
+   "commitment": {
+    "id": "R172",
+    "key": "R172"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R172",
+     "line": 65,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-26",
+     "ask": "Deferred code loading: JS + CSS before the first tank from the 1,350 KB gate to 800 KB gzip or less (Discover / Explore, herp renderers, tank catalogue, closed shell panels); falsifiable measure step first.",
+     "chat": "(Fable strategy review, research/fable/ + prompts/README-tier2.md)",
+     "shaCol": "LZ",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "prompts/lane-LZ-lazy-code.md; starts after FD unit 2 merges; 2026-11-30 sweep: not verified as a dedicated LZ merge; FD unit 2 merged b3027 and lazy-load work is on main (c27-lazy merges, e.g. 412f9f26; 5fd27602 behavior lazy import); check scope against the brief; not live-checked",
+     "evidenceText": "Deferred code loading: JS + CSS before the first tank from the 1,350 KB gate to 800 KB gzip or less (Discover / Explore, herp renderers, tank catalogue, closed shell panels); falsifiable measure step first. LZ - - prompts/lane-LZ-lazy-code.md; starts after FD unit 2 merges; 2026-11-30 sweep: not verified as a dedicated LZ merge; FD unit 2 merged b3027 and lazy-load work is on main (c27-lazy merges, e.g. 412f9f26; 5fd27602 behavior lazy import); check scope against the brief; not live-checked",
+     "key": "R172"
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "never started",
+   "commitment": {
+    "id": "R180",
+    "key": "R180"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R180",
+     "line": 73,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-26",
+     "ask": "Hang-on-back filter on a polygon tank: GD1 rim drag and the \"Hangs on\" menu still assume a box tank, so a HOB that was moved snaps back to the old back line. Follow-up to the HOB chat's 98196366 (build 2844).",
+     "chat": "(HOB chat local_032ed07b via the wake-up chat, 2026-11-26)",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "needs a lane brief",
+     "evidenceText": "Hang-on-back filter on a polygon tank: GD1 rim drag and the \"Hangs on\" menu still assume a box tank, so a HOB that was moved snaps back to the old back line. Follow-up to the HOB chat's 98196366 (build 2844). - - - needs a lane brief",
+     "key": "R180"
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "never started",
+   "commitment": {
+    "id": "R188",
+    "key": "R188",
+    "lane": "SW1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R188",
+     "line": 78,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-27",
+     "ask": "Rebuild other plants the way SW1 rebuilt the swords (be2a3107, build 2933; Nathan: \"they look so much better ... Maybe we could do this with other plants next in a new chat?\"). Next pass: Java fern on wood, crypts, ozelot sword, vallisneria, judged against scene photo-60t",
+     "chat": "(new chat; SW1 card in local_352a992e)",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "forwarded by Planted tank replication (local_d63fde35)",
+     "evidenceText": "Rebuild other plants the way SW1 rebuilt the swords (be2a3107, build 2933; Nathan: \"they look so much better ... Maybe we could do this with other plants next in a new chat?\"). Next pass: Java fern on wood, crypts, ozelot sword, vallisneria, judged against scene photo-60t - - - forwarded by Planted tank replication (local_d63fde35)",
+     "key": "R188"
+    },
+    "laneShare": {
+     "lane": "SW1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "never started",
+   "commitment": {
+    "id": "R189",
+    "key": "R189"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R189",
+     "line": 79,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-27",
+     "ask": "Differentiate from Aquascaper Studio (aquascaperstudio.com), the closest look-alike found in R166 dogfooding. Nathan: \"holy shit it is insane how similar this is to my build. This is like a code red need for differentiation\" ... \"their fish models still suck though whch is good because thats a strong point for us\". Needs scoping: what we do that they do not (fish models, real products + prices, glass solver, stocking checks...) and what to lead with",
+     "chat": "(scoping chat to start)",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "verdicts in research/competitors/dogfood-sheet.md (build 2937)",
+     "evidenceText": "Differentiate from Aquascaper Studio (aquascaperstudio.com), the closest look-alike found in R166 dogfooding. Nathan: \"holy shit it is insane how similar this is to my build. This is like a code red need for differentiation\" ... \"their fish models still suck though whch is good because thats a strong point for us\". Needs scoping: what we do that they do not (fish models, real products + prices, glass solver, stocking checks...) and what to lead with - - - verdicts in research/competitors/dogfood-sheet.md (build 2937)",
+     "key": "R189"
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "partly done, rest dropped",
+   "commitment": {
+    "id": "R190",
+    "key": "R190",
+    "lane": "VF2"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R190",
+     "line": 80,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-27",
+     "ask": "Graphics bar = Behind Glass (Steam): \"these tanks are gorgeous\". Take its scene cues, not its photo-like fish (R144): water surface reflects the scape from below, depth haze, moss on rock and wood, dense layered planting, a school of small fish at the back. Ties to R167 (look less AI-made)",
+     "chat": "VF2-B: Water surface and Show view",
+     "shaCol": "a5680c83 (S4 mirror + S6 Show view + flow ripples, Nathan's yes 11-27 / 11-28)",
+     "merged": "build 3072",
+     "liveCol": "LIVE (build 3072 in live 3075, checked 2026-11-28 C25)",
+     "next": "Done here: surface mirrors the scape from below (fx mirror, on), View > Window > Show view, ripples follow the filter current with rings from outlets (Nathan's ask 11-27). Still open: depth haze (VF2-A S5, needs his side-by-side yes), moss on rock and wood (EP1 / JM), dense planting (S7), small-fish school at the back (swim behavior, not started). Proof research/screens/VF2-B/. Screenshots research/competitors/dogfood/behind-glass/; cues in dogfood-sheet.md",
+     "evidenceText": "Graphics bar = Behind Glass (Steam): \"these tanks are gorgeous\". Take its scene cues, not its photo-like fish (R144): water surface reflects the scape from below, depth haze, moss on rock and wood, dense layered planting, a school of small fish at the back. Ties to R167 (look less AI-made) a5680c83 (S4 mirror + S6 Show view + flow ripples, Nathan's yes 11-27 / 11-28) build 3072 LIVE (build 3072 in live 3075, checked 2026-11-28 C25) Done here: surface mirrors the scape from below (fx mirror, on), View > Window > Show view, ripples follow the filter current with rings from outlets (Nathan's ask 11-27). Still open: depth haze (VF2-A S5, needs his side-by-side yes), moss on rock and wood (EP1 / JM), dense planting (S7), small-fish school at the back (swim behavior, not started). Proof research/screens/VF2-B/. Screenshots research/competitors/dogfood/behind-glass/; cues in dogfood-sheet.md",
+     "key": "R190"
+    },
+    "laneShare": {
+     "lane": "VF2",
+     "count": 3
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R209",
+    "key": "R209"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R209",
+     "line": 93,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-28",
+     "ask": "View toggle menu: selectively hide plants, hardware (gear), hardscape and animals, so a hidden animal can be found quickly. Nathan, on fish hiding in caves and roots: \"keep it real. but I want a button to selectively hide things like plants, hardware, hardscape, and animals (toggle menu). so if you want to find an animal you should be able to quickly.\" No such toggle exists today (grep).",
+     "chat": "(lane to start)",
+     "shaCol": "-",
+     "merged": "6c178745 b3224 (merge a8c1d446 b3228)",
+     "liveCol": "-",
+     "next": "small UI lane; View menu; 2026-11-30 sweep: merged b3224/b3228, not live-checked",
+     "evidenceText": "View toggle menu: selectively hide plants, hardware (gear), hardscape and animals, so a hidden animal can be found quickly. Nathan, on fish hiding in caves and roots: \"keep it real. but I want a button to selectively hide things like plants, hardware, hardscape, and animals (toggle menu). so if you want to find an animal you should be able to quickly.\" No such toggle exists today (grep). - 6c178745 b3224 (merge a8c1d446 b3228) - small UI lane; View menu; 2026-11-30 sweep: merged b3224/b3228, not live-checked",
+     "key": "R209"
+    },
+    "entry": {
+     "stage": "live",
+     "next": "none",
+     "state": "finished",
+     "blocker": null,
+     "verified": "2026-12-03T21:01:35Z",
+     "evidence": [
+      "6c178745 on origin/main and in live build f2035c71",
+      "a8c1d446 on origin/main and in live build f2035c71"
+     ],
+     "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "shas": [
+     {
+      "sha": "6c178745",
+      "onMain": true,
+      "onLive": null
+     },
+     {
+      "sha": "a8c1d446",
+      "onMain": true,
+      "onLive": null
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "never started",
+   "commitment": {
+    "id": "R210",
+    "key": "R210"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R210",
+     "line": 94,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-28",
+     "ask": "Ethogram step in new-species onboarding: right after the ref sheet in the same ChatGPT chat, the queue script alternates image prompt and ethogram prompt (template in research/behavior/, compact-plus form). Nathan: \"should be done when adding new species. maybe right after the ref sheet is generated in the same chat, so the queue script would switch back and forth between image prompt and ethogram prompt\". Touches scripts/sheet-queue.py + research/fish-sheets/PIPELINE.md.",
+     "chat": "(lane to start; sheet-queue owner)",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "wait until the BH1 design fixes the ethogram template",
+     "evidenceText": "Ethogram step in new-species onboarding: right after the ref sheet in the same ChatGPT chat, the queue script alternates image prompt and ethogram prompt (template in research/behavior/, compact-plus form). Nathan: \"should be done when adding new species. maybe right after the ref sheet is generated in the same chat, so the queue script would switch back and forth between image prompt and ethogram prompt\". Touches scripts/sheet-queue.py + research/fish-sheets/PIPELINE.md. - - - wait until the BH1 design fixes the ethogram template",
+     "key": "R210"
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R217",
+    "key": "R217",
+    "lane": "PF1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R217",
+     "line": 101,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-29",
+     "ask": "Frame rate: Nathan: \"we need to work on some optimization and if that doesnt do enough, better graphical tune down because we are getting like 3 fps on some tanks full of stuff.\" Measure first, optimise with no visible change, tune-down only if short (auto quality off per R24: his call)",
+     "chat": "PF1",
+     "shaCol": "-",
+     "merged": "3062caee b3319 (PF1 fish cards single pass)",
+     "liveCol": "-",
+     "next": "lane-PF1-frame-rate.md; 2026-11-30 sweep: merged 3062caee b3319, not live-checked. Nathan 2026-11-30: 'disregard for now' for the 3 fps tank file; PARKED",
+     "evidenceText": "Frame rate: Nathan: \"we need to work on some optimization and if that doesnt do enough, better graphical tune down because we are getting like 3 fps on some tanks full of stuff.\" Measure first, optimise with no visible change, tune-down only if short (auto quality off per R24: his call) - 3062caee b3319 (PF1 fish cards single pass) - lane-PF1-frame-rate.md; 2026-11-30 sweep: merged 3062caee b3319, not live-checked. Nathan 2026-11-30: 'disregard for now' for the 3 fps tank file; PARKED",
+     "key": "R217"
+    },
+    "entry": {
+     "stage": "held",
+     "next": "none",
+     "state": "backlog",
+     "blocker": "Nathan 2026-11-30: disregard for now (3 fps tank file); PARKED",
+     "verified": "2026-12-03T21:01:35Z",
+     "evidence": [
+      "3062caee on origin/main and in live build f2035c71",
+      "requests.md 2026-11-30 sweep"
+     ]
+    },
+    "laneShare": {
+     "lane": "PF1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R229",
+    "key": "R229"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R229",
+     "line": 113,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-30",
+     "ask": "Lighting model check (Nathan): \"we should probably revisit our lighting model and make sure it agrees with some kind of known anecdotal data, and some research on wattage, light type, water depth scenarios should be compared for our sim vs expected values.\" Validation first: published/hobbyist PAR at real depths (12/18/24 in; T5 vs LED; low/mid/high watts) vs our model (needs.ts lightFor, plantfit PAR, lightproduct.ts, FRESH_TIERS); report error per scenario before any tuning. Blocks R228 going live. Brief: prompts/lane-LM1-light-model-check.md",
+     "chat": "Nathan",
+     "shaCol": "-",
+     "merged": "72aacfba b3377, 3bb70ab1 b3379",
+     "liveCol": "-",
+     "next": "LM1 report merged 11-30 (72aacfba, research/light/lm1-check.md): model reads low (median -38%, in-water -9%); waiting on Nathan: Gensou vs Seneye evidence, then tuning; 2026-11-30 sweep: merged b3377/b3379, not live-checked; Gensou vs Seneye evidence decision waits on Nathan LM2 12-04: held as experimental (ChatGPT PR#3 review 7416407192, acceptance failed 39% vs 25%).",
+     "evidenceText": "Lighting model check (Nathan): \"we should probably revisit our lighting model and make sure it agrees with some kind of known anecdotal data, and some research on wattage, light type, water depth scenarios should be compared for our sim vs expected values.\" Validation first: published/hobbyist PAR at real depths (12/18/24 in; T5 vs LED; low/mid/high watts) vs our model (needs.ts lightFor, plantfit PAR, lightproduct.ts, FRESH_TIERS); report error per scenario before any tuning. Blocks R228 going live. Brief: prompts/lane-LM1-light-model-check.md - 72aacfba b3377, 3bb70ab1 b3379 - LM1 report merged 11-30 (72aacfba, research/light/lm1-check.md): model reads low (median -38%, in-water -9%); waiting on Nathan: Gensou vs Seneye evidence, then tuning; 2026-11-30 sweep: merged b3377/b3379, not live-checked; Gensou vs Seneye evidence decision waits on Nathan LM2 12-04: held as experimental (ChatGPT PR#3 review 7416407192, acceptance failed 39% vs 25%).",
+     "key": "R229"
+    },
+    "entry": {
+     "stage": "held",
+     "next": "none",
+     "action": "LM2 light tuning HELD as experimental; lands only if Nathan explicitly accepts the failed criterion. Open work: record actual watts/channel output/geometry/mounting height with meter readings; treat the 11 other-meter rows as comparison, not blind validation; judge the edge-brightness map separately with lateral readings or matched screenshots; do not reinstate wallW 0.1 for visual continuity",
+     "state": "backlog",
+     "verified": "2026-12-04T16:23:27Z",
+     "evidence": [
+      "PR#3 comment 7416407192 (ChatGPT review of 59acb1df: acceptance failed, 39.0% vs 25%)",
+      "research/light/lm2-criterion.md",
+      "failed/ready entry was example-lock rows (tech.test.ts:164, gearFilters.test.ts:84)"
+     ],
+     "note": "12-04: review complete; hold applied per Nathan (no further waiting question)"
+    },
+    "commits": [
+     {
+      "sha": "cdb36f4e1682f9ec6cc452aa694009a01fc4e9a5",
+      "at": "2026-12-04T11:23:52-05:00",
+      "subject": "LM2: assert criterion 2 as expected failure, record what data would settle it (R229 held)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "a49b6f09d90aa4f97c30c6d041c18e4258db718e",
+      "at": "2026-12-04T11:23:27-05:00",
+      "subject": "current-sync hardening: exact review match, UNKNOWN sources, no auto-finish while validation owed, superseded refs excluded, local session ids; R229 held; PO1 verified",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "72a724c0dd1903002f69b88270b76b495862ab9c",
+      "at": "2026-12-04T11:18:31-05:00",
+      "subject": "R229: LM2 failure cause recorded; held pending decision",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "29963c3db8b718e0a2d7436739773354127562b6",
+      "at": "2026-12-04T11:03:07-05:00",
+      "subject": "lanes.json + R229: record LM2, PO1, AI1 lanes and the true R229 state; rule: starting a lane updates both records",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "2ffec610c39faa7c5bd360f8bcba20b369f0a1ea",
+      "at": "2026-12-04T10:46:48-05:00",
+      "subject": "Merge main; R229 current: LM2 queued",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "bfc2fe2b54b0908236f3e71243af71af179830dd",
+      "at": "2026-12-04T10:46:12-05:00",
+      "subject": "R229 current: LM2 queued",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "f0dbb24bc57104142cd281f9654cae9d9ae24dd9",
+      "at": "2026-12-04T10:45:58-05:00",
+      "subject": "LM2 review packet (R229)",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "59acb1df5e968a918649a101231b18597a6e7159",
+      "at": "2026-12-04T10:44:59-05:00",
+      "subject": "LM2 (R229): tune the light model to in-water evidence: wall-image weight 0.7 -> 0, generic LED x1.15 (src/data/lightTune.json); tiered reference, scan, LOO, impact, report",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "97bbe3097318049712125104abc4e01e2abd27c1",
+      "at": "2026-12-04T10:30:46-05:00",
+      "subject": "Rule: never leave ready without a lane; ready_since field; R229 shows as a start card under Needs you (Nathan 12-04)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "1d68de7a919609307730a5900f6dcfe158f68428",
+      "at": "2026-12-04T10:30:15-05:00",
+      "subject": "R229: note why the LM2 lane is not yet running (card awaiting start)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "b17171bc3cabd9a0fd7fd7b5df4c8f1706f07f9c",
+      "at": "2026-12-04T08:55:11-05:00",
+      "subject": "Nathan 12-04 decisions: R229 Seneye, R7/R9 closed, R166 deferred, R287 stays reverted; current.json updated",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "failed": [
+     {
+      "ref": "failed/stoic-noyce-5ebfde-2ffec610",
+      "sha": "59acb1df5e968a918649a101231b18597a6e7159",
+      "at": "2026-12-04T10:44:59-05:00",
+      "subject": "LM2 (R229): tune the light model to in-water evidence: wall-image weight 0.7 -> 0, generic LED x1.15 (src/data/lightTune.json); tiered reference, scan, LOO, impact, report",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/stoic-noyce-5ebfde-2ffec610",
+      "sha": "bfc2fe2b54b0908236f3e71243af71af179830dd",
+      "at": "2026-12-04T10:46:12-05:00",
+      "subject": "R229 current: LM2 queued",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/stoic-noyce-5ebfde-59acb1df",
+      "sha": "59acb1df5e968a918649a101231b18597a6e7159",
+      "at": "2026-12-04T10:44:59-05:00",
+      "subject": "LM2 (R229): tune the light model to in-water evidence: wall-image weight 0.7 -> 0, generic LED x1.15 (src/data/lightTune.json); tiered reference, scan, LOO, impact, report",
+      "content": "not-on-main",
+      "titleOnMain": false
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "built, never merged",
+   "commitment": {
+    "id": "R267",
+    "key": "R267",
+    "lane": "OM1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R267",
+     "line": 125,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-02",
+     "ask": "Delete every pre-build-B fish model (Nathan 12-02): \"im tired of agents getting confused about which models to use. We need to delete all pre-version B animal models\". C29 count: 167 species, 122 approved build-B live, 2 with an unapproved B model (bumblebeegoby, copperband: Nathan 12-02 says HIDE until approved), 43 non-fish (shrimp, snails, crabs, crayfish, frogs, axolotl, geckos, anoles, spiders, isopods, mantis: no B pipeline; Nathan 12-02: KEEP their current models, fish only). Also the old fish rows that a B look replaces (angelfish.anatomy.json, bluetangc/d, cardinalc, discusc, etc.) and the old fish art code paths.",
+     "chat": "OM1 (starting)",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "",
+     "next": "OM1: inventory every pre-B fish model file and code path, delete them, make fishLive.json the only source, hide bumblebeegoby and copperband, keep the 43 non-fish; tests + size budget + a tank screenshot of a mixed tank",
+     "evidenceText": "Delete every pre-build-B fish model (Nathan 12-02): \"im tired of agents getting confused about which models to use. We need to delete all pre-version B animal models\". C29 count: 167 species, 122 approved build-B live, 2 with an unapproved B model (bumblebeegoby, copperband: Nathan 12-02 says HIDE until approved), 43 non-fish (shrimp, snails, crabs, crayfish, frogs, axolotl, geckos, anoles, spiders, isopods, mantis: no B pipeline; Nathan 12-02: KEEP their current models, fish only). Also the old fish rows that a B look replaces (angelfish.anatomy.json, bluetangc/d, cardinalc, discusc, etc.) and the old fish art code paths.    OM1: inventory every pre-B fish model file and code path, delete them, make fishLive.json the only source, hide bumblebeegoby and copperband, keep the 43 non-fish; tests + size budget + a tank screenshot of a mixed tank",
+     "key": "R267"
+    },
+    "commits": [
+     {
+      "sha": "eb38c54599db9e5824425d2956f7596fe00c44ba",
+      "at": "2026-12-02T13:18:31-05:00",
+      "subject": "requests: restore R267 (delete pre-build-B fish models) and R269 (stock photos) rows lost with failed/c29-r267 and failed/c29-r269 (conflicts on requests.md)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "f7537a43d544ac4dee93b5ec72c7ebcc8517d0c8",
+      "at": "2026-12-02T10:58:15-05:00",
+      "subject": "R267 queue fix 3: calibration fit (rounds 1-3a) re-blessed on the regenerated engine tables: g 0.9426 -> 0.9145, f 1.0074 -> 1.0099 (live fish sized by their build-B look)",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "09b1de261d9ae6a82291de6cdc08096f16c3b89e",
+      "at": "2026-12-02T09:56:31-05:00",
+      "subject": "R267 queue fix 2: hold moves from SPECIES to scope.ts speciesInScope (data tables keep held fish); engine tables regenerated for build-B sizing",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "d245c9f5e51d2fc15808d59bb5b6650454e4ba13",
+      "at": "2026-12-02T09:10:01-05:00",
+      "subject": "R267 queue fix: held fish stay valid rows in fishBehavior tests; finishedRange table regenerated",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "23bc693665e73e3febd63d157047bc75a0fc2ed4",
+      "at": "2026-12-02T08:30:13-05:00",
+      "subject": "R267: delete the pre-build-B fish models; hold the two unapproved build-B fish",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "53125a153b34e3f1a14569f93bb0f898df3fe8b6",
+      "at": "2026-12-02T08:03:37-05:00",
+      "subject": "requests: R267 delete pre-build-B fish models (Nathan 12-02). Docs only.",
+      "work": false,
+      "onMain": false
+     }
+    ],
+    "failed": [
+     {
+      "ref": "failed/c29-r267-53125a15",
+      "sha": "53125a153b34e3f1a14569f93bb0f898df3fe8b6",
+      "at": "2026-12-02T08:03:37-05:00",
+      "subject": "requests: R267 delete pre-build-B fish models (Nathan 12-02). Docs only.",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-09b1de26",
+      "sha": "23bc693665e73e3febd63d157047bc75a0fc2ed4",
+      "at": "2026-12-02T08:30:13-05:00",
+      "subject": "R267: delete the pre-build-B fish models; hold the two unapproved build-B fish",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-09b1de26",
+      "sha": "d245c9f5e51d2fc15808d59bb5b6650454e4ba13",
+      "at": "2026-12-02T09:10:01-05:00",
+      "subject": "R267 queue fix: held fish stay valid rows in fishBehavior tests; finishedRange table regenerated",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-09b1de26",
+      "sha": "09b1de261d9ae6a82291de6cdc08096f16c3b89e",
+      "at": "2026-12-02T09:56:31-05:00",
+      "subject": "R267 queue fix 2: hold moves from SPECIES to scope.ts speciesInScope (data tables keep held fish); engine tables regenerated for build-B sizing",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-23bc6936",
+      "sha": "23bc693665e73e3febd63d157047bc75a0fc2ed4",
+      "at": "2026-12-02T08:30:13-05:00",
+      "subject": "R267: delete the pre-build-B fish models; hold the two unapproved build-B fish",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-25a44f4a",
+      "sha": "23bc693665e73e3febd63d157047bc75a0fc2ed4",
+      "at": "2026-12-02T08:30:13-05:00",
+      "subject": "R267: delete the pre-build-B fish models; hold the two unapproved build-B fish",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-25a44f4a",
+      "sha": "d245c9f5e51d2fc15808d59bb5b6650454e4ba13",
+      "at": "2026-12-02T09:10:01-05:00",
+      "subject": "R267 queue fix: held fish stay valid rows in fishBehavior tests; finishedRange table regenerated",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-25a44f4a",
+      "sha": "09b1de261d9ae6a82291de6cdc08096f16c3b89e",
+      "at": "2026-12-02T09:56:31-05:00",
+      "subject": "R267 queue fix 2: hold moves from SPECIES to scope.ts speciesInScope (data tables keep held fish); engine tables regenerated for build-B sizing",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-25a44f4a",
+      "sha": "f7537a43d544ac4dee93b5ec72c7ebcc8517d0c8",
+      "at": "2026-12-02T10:58:15-05:00",
+      "subject": "R267 queue fix 3: calibration fit (rounds 1-3a) re-blessed on the regenerated engine tables: g 0.9426 -> 0.9145, f 1.0074 -> 1.0099 (live fish sized by their build-B look)",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-d245c9f5",
+      "sha": "23bc693665e73e3febd63d157047bc75a0fc2ed4",
+      "at": "2026-12-02T08:30:13-05:00",
+      "subject": "R267: delete the pre-build-B fish models; hold the two unapproved build-B fish",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/om1-delete-pre-b-d245c9f5",
+      "sha": "d245c9f5e51d2fc15808d59bb5b6650454e4ba13",
+      "at": "2026-12-02T09:10:01-05:00",
+      "subject": "R267 queue fix: held fish stay valid rows in fishBehavior tests; finishedRange table regenerated",
+      "content": "not-on-main",
+      "titleOnMain": false
+     }
+    ],
+    "laneShare": {
+     "lane": "OM1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "built, never merged",
+   "commitment": {
+    "id": "R268",
+    "key": "R268",
+    "lane": "SQ1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R268",
+     "line": 126,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-02",
+     "ask": "Equipment clips through the stand (Nathan 12-02, picture: a small light/heater-like piece sits on the open lower shelf of the black cabinet stand on a 40 gal breeder tank): \"could we fix equipment clipping under stands like this? Like it should be able to fit into the cabinet on the right without clipping.\"",
+     "chat": "SQ1 (starting)",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "",
+     "next": "SQ1: find where under-stand equipment (canister filters, sumps, heaters, etc.) is placed, keep it inside the cabinet bays (shelf top, doors, back, sides), picture on the 40 gal breeder + 2 other stands",
+     "evidenceText": "Equipment clips through the stand (Nathan 12-02, picture: a small light/heater-like piece sits on the open lower shelf of the black cabinet stand on a 40 gal breeder tank): \"could we fix equipment clipping under stands like this? Like it should be able to fit into the cabinet on the right without clipping.\"    SQ1: find where under-stand equipment (canister filters, sumps, heaters, etc.) is placed, keep it inside the cabinet bays (shelf top, doors, back, sides), picture on the 40 gal breeder + 2 other stands",
+     "key": "R268"
+    },
+    "commits": [
+     {
+      "sha": "a630e88a5c8a9ecc504bf1738fc4d50072934c0d",
+      "at": "2026-12-02T13:16:23-05:00",
+      "subject": "R268: standInside keeps the whole-cabinet room (sump default sizing unchanged; CI shard 3 sump.test failed on the bay-limited room). Bay still limits gear placement.",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "62026af3c82946807153c980f4632408896f7175",
+      "at": "2026-12-02T11:02:53-05:00",
+      "subject": "R268: sf.test pins the generic closed cabinet (the default stand is now an open-bay one); CI shard 5 failed on it",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "f0c6cc8cb98529093f27aa6977e6a3c17d19f7f3",
+      "at": "2026-12-02T09:00:40-05:00",
+      "subject": "R268: keep the 1352 KB first-tank budget (Nathan 12-02: 'keep the 1352')",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "b0cddc372a3028a3552bab229b47875f48b873fc",
+      "at": "2026-12-02T08:59:59-05:00",
+      "subject": "R268: drop the budget bump (OM1's deletions freed room; first tank 1237 KB)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "fe5447aec7007d665ef3a9e54dc25a1d585dfffa",
+      "at": "2026-12-02T08:58:42-05:00",
+      "subject": "Merge origin/main into TV1 branch (R265 row kept; R268, R270 rows from main)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
+      "at": "2026-12-02T08:46:36-05:00",
+      "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "501b04cb2cb3ab11b2f343326533e7f2d78701f7",
+      "at": "2026-12-02T08:27:56-05:00",
+      "subject": "requests: R268 equipment clips through stand cabinet (Nathan 12-02). Docs only.",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "failed": [
+     {
+      "ref": "failed/sq1-stand-bay-74d52873",
+      "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
+      "at": "2026-12-02T08:46:36-05:00",
+      "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-a630e88a",
+      "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
+      "at": "2026-12-02T08:46:36-05:00",
+      "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-a630e88a",
+      "sha": "b0cddc372a3028a3552bab229b47875f48b873fc",
+      "at": "2026-12-02T08:59:59-05:00",
+      "subject": "R268: drop the budget bump (OM1's deletions freed room; first tank 1237 KB)",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-a630e88a",
+      "sha": "f0c6cc8cb98529093f27aa6977e6a3c17d19f7f3",
+      "at": "2026-12-02T09:00:40-05:00",
+      "subject": "R268: keep the 1352 KB first-tank budget (Nathan 12-02: 'keep the 1352')",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-a630e88a",
+      "sha": "62026af3c82946807153c980f4632408896f7175",
+      "at": "2026-12-02T11:02:53-05:00",
+      "subject": "R268: sf.test pins the generic closed cabinet (the default stand is now an open-bay one); CI shard 5 failed on it",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-a630e88a",
+      "sha": "a630e88a5c8a9ecc504bf1738fc4d50072934c0d",
+      "at": "2026-12-02T13:16:23-05:00",
+      "subject": "R268: standInside keeps the whole-cabinet room (sump default sizing unchanged; CI shard 3 sump.test failed on the bay-limited room). Bay still limits gear placement.",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-b0cddc37",
+      "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
+      "at": "2026-12-02T08:46:36-05:00",
+      "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-b0cddc37",
+      "sha": "b0cddc372a3028a3552bab229b47875f48b873fc",
+      "at": "2026-12-02T08:59:59-05:00",
+      "subject": "R268: drop the budget bump (OM1's deletions freed room; first tank 1237 KB)",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-cd50b621",
+      "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
+      "at": "2026-12-02T08:46:36-05:00",
+      "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-cd50b621",
+      "sha": "b0cddc372a3028a3552bab229b47875f48b873fc",
+      "at": "2026-12-02T08:59:59-05:00",
+      "subject": "R268: drop the budget bump (OM1's deletions freed room; first tank 1237 KB)",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-cd50b621",
+      "sha": "f0c6cc8cb98529093f27aa6977e6a3c17d19f7f3",
+      "at": "2026-12-02T09:00:40-05:00",
+      "subject": "R268: keep the 1352 KB first-tank budget (Nathan 12-02: 'keep the 1352')",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-cd50b621",
+      "sha": "62026af3c82946807153c980f4632408896f7175",
+      "at": "2026-12-02T11:02:53-05:00",
+      "subject": "R268: sf.test pins the generic closed cabinet (the default stand is now an open-bay one); CI shard 5 failed on it",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-f0c6cc8c",
+      "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
+      "at": "2026-12-02T08:46:36-05:00",
+      "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-f0c6cc8c",
+      "sha": "b0cddc372a3028a3552bab229b47875f48b873fc",
+      "at": "2026-12-02T08:59:59-05:00",
+      "subject": "R268: drop the budget bump (OM1's deletions freed room; first tank 1237 KB)",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/sq1-stand-bay-f0c6cc8c",
+      "sha": "f0c6cc8cb98529093f27aa6977e6a3c17d19f7f3",
+      "at": "2026-12-02T09:00:40-05:00",
+      "subject": "R268: keep the 1352 KB first-tank budget (Nathan 12-02: 'keep the 1352')",
+      "content": "not-on-main",
+      "titleOnMain": false
+     }
+    ],
+    "laneShare": {
+     "lane": "SQ1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "partly done, rest dropped",
+   "commitment": {
+    "id": "R272",
+    "key": "R272"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R272",
+     "line": 130,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-02",
+     "ask": "Visual review, water and light (VW, NOT STARTED): V19 verified REAL by VR0: the glass edge strip is an unlit MeshBasicMaterial 0x3f8f72 (`src/render/build.ts` ~368 and ~867) so it stays bright green at night; V16 black cave mouths; V18 depth attenuation per water type (widens R190). V20 closed: tang colour intended (Nathan 12-02)",
+     "chat": "VW",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "waits",
+     "next": "starts after VP's review clears (review backlog over 8). Findings from research/visual-review-qa-2026-12-02.md for VW: black streaks under cave objects (V16, scene 09) have candidates contact blobs (`contact.ts`, darkness up to 0.55 under any cave), the embed berm, cast shadows; there is no AO pass, so A/B with `?fx=-contact`, `-embed`, `-shadows` one at a time on the VR0 harness before any fix. Water: WT1's rejected haze was an in-scattering veil (same factor all channels); a per-channel exp(-sigma*path) absorption-only test is different in kind and was never rendered; VF6 (shipped) is an 8% luminance-kept depth shift. Do not touch fx.glow / relief / sand / mix / sheen flags (off by Nathan's choice or awaiting his yes). Perf budget: PF1 iGPU, 15-20 ms GPU floor, plants biggest bucket; report frame ms with alternating-frame A/B",
+     "evidenceText": "Visual review, water and light (VW, NOT STARTED): V19 verified REAL by VR0: the glass edge strip is an unlit MeshBasicMaterial 0x3f8f72 (`src/render/build.ts` ~368 and ~867) so it stays bright green at night; V16 black cave mouths; V18 depth attenuation per water type (widens R190). V20 closed: tang colour intended (Nathan 12-02)   waits starts after VP's review clears (review backlog over 8). Findings from research/visual-review-qa-2026-12-02.md for VW: black streaks under cave objects (V16, scene 09) have candidates contact blobs (`contact.ts`, darkness up to 0.55 under any cave), the embed berm, cast shadows; there is no AO pass, so A/B with `?fx=-contact`, `-embed`, `-shadows` one at a time on the VR0 harness before any fix. Water: WT1's rejected haze was an in-scattering veil (same factor all channels); a per-channel exp(-sigma*path) absorption-only test is different in kind and was never rendered; VF6 (shipped) is an 8% luminance-kept depth shift. Do not touch fx.glow / relief / sand / mix / sheen flags (off by Nathan's choice or awaiting his yes). Perf budget: PF1 iGPU, 15-20 ms GPU floor, plants biggest bucket; report frame ms with alternating-frame A/B",
+     "key": "R272"
+    },
+    "commits": [
+     {
+      "sha": "f6f466afbaa7edb75b87c697d21b1a1bfaeac8b5",
+      "at": "2026-12-03T13:51:21-05:00",
+      "subject": "Regenerate ds2-looks-main golden: V16 stone-sink cap (6 mm) moves recipe-seated epiphyte positions (hash + ordered axis); item counts and substrates unchanged (R272)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "5591734026d1461099f094135b6703eb69f0e83f",
+      "at": "2026-12-03T09:39:18-05:00",
+      "subject": "V18: depth absorption (hybrid) on by default; GPU within noise (+-0.5 ms, 60 alternating pairs, 3 scenes), first-tank 1240 KB (R272)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "cc1ed81ddd783f40698e2b6197f075c87d2fe73f",
+      "at": "2026-12-03T09:31:08-05:00",
+      "subject": "V18 hybrid sheet: re-shoot the clear community ON row (it had drawn an empty tank) (R272)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "5b3e2dae0f31c9a0a097b2792ac5ba3e5fdb566e",
+      "at": "2026-12-03T09:27:01-05:00",
+      "subject": "V18 hybrid (fx absorb, still off by default): path-dependent in-scatter veil added to per-channel absorption, empty-water pass uses the same path formula; pale-stone depth test sheet (R272)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "bb30a4008d2b6c089ee2acb273704f80343fdb3e",
+      "at": "2026-12-02T11:51:58-05:00",
+      "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "d9e93260117767e5d74b6b8ccde502eef130cf6b",
+      "at": "2026-12-02T11:45:29-05:00",
+      "subject": "V16: cap stone embed sink at 6 mm (35 mm sunk stones drew black hatch streaks on the front sand; isolated by flag tests: not contact, shadows, berm, spill grains, caves) (R272)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "6c19c76ea3f18a21f7b05c27d1b37d6de088f76c",
+      "at": "2026-12-03T09:39:18-05:00",
+      "subject": "V18: depth absorption (hybrid) on by default; GPU within noise (+-0.5 ms, 60 alternating pairs, 3 scenes), first-tank 1240 KB (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "9fc7484d61905870e8ed0372f0d71c7b60c2505d",
+      "at": "2026-12-03T09:31:08-05:00",
+      "subject": "V18 hybrid sheet: re-shoot the clear community ON row (it had drawn an empty tank) (R272)",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "1d0b511b8e2c2b34f20bbace36dceede1fa3e8ab",
+      "at": "2026-12-03T09:27:01-05:00",
+      "subject": "V18 hybrid (fx absorb, still off by default): path-dependent in-scatter veil added to per-channel absorption, empty-water pass uses the same path formula; pale-stone depth test sheet (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "71bd840ab6d1ffaa4ab737a62a131d7d3ac5037f",
+      "at": "2026-12-02T11:51:58-05:00",
+      "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "2d67aaf82ffef48ca76771ccfbb6d898b975ee02",
+      "at": "2026-12-02T11:45:29-05:00",
+      "subject": "V16: cap stone embed sink at 6 mm (35 mm sunk stones drew black hatch streaks on the front sand; isolated by flag tests: not contact, shadows, berm, spill grains, caves) (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "15df0b6a0be324b82cfe4b99080b0e8d81e6e834",
+      "at": "2026-12-03T09:39:18-05:00",
+      "subject": "V18: depth absorption (hybrid) on by default; GPU within noise (+-0.5 ms, 60 alternating pairs, 3 scenes), first-tank 1240 KB (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "6e393b3b6e8cd6e1f1cb5d5294b8415c0c4c0b08",
+      "at": "2026-12-03T09:31:08-05:00",
+      "subject": "V18 hybrid sheet: re-shoot the clear community ON row (it had drawn an empty tank) (R272)",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "4be6e3ca7dc31d3bffdea3e799f5a95994b03aa4",
+      "at": "2026-12-03T09:27:01-05:00",
+      "subject": "V18 hybrid (fx absorb, still off by default): path-dependent in-scatter veil added to per-channel absorption, empty-water pass uses the same path formula; pale-stone depth test sheet (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "4bfa04e0adf34784d1ba160b269ad308beb29478",
+      "at": "2026-12-02T11:51:58-05:00",
+      "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "3c8e42ce63ee659904771a6fe7c3413310993c4e",
+      "at": "2026-12-02T11:45:29-05:00",
+      "subject": "V16: cap stone embed sink at 6 mm (35 mm sunk stones drew black hatch streaks on the front sand; isolated by flag tests: not contact, shadows, berm, spill grains, caves) (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "ad2ace654efe5be78a12ae2723aa096ca632fe7b",
+      "at": "2026-12-03T09:39:18-05:00",
+      "subject": "V18: depth absorption (hybrid) on by default; GPU within noise (+-0.5 ms, 60 alternating pairs, 3 scenes), first-tank 1240 KB (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "614f3cdb4305a19ae37b07dc9e7585c053d29143",
+      "at": "2026-12-03T09:31:08-05:00",
+      "subject": "V18 hybrid sheet: re-shoot the clear community ON row (it had drawn an empty tank) (R272)",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "01b97648a433c748dddfa1f52cfa2ca12d41a6a6",
+      "at": "2026-12-03T09:27:01-05:00",
+      "subject": "V18 hybrid (fx absorb, still off by default): path-dependent in-scatter veil added to per-channel absorption, empty-water pass uses the same path formula; pale-stone depth test sheet (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "d0ceec22d6aab4c3a1acc58de8ddf3774eaf8b18",
+      "at": "2026-12-02T11:51:58-05:00",
+      "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "01075c317c9c5fd991f6723657a15e3115f6a524",
+      "at": "2026-12-02T11:45:29-05:00",
+      "subject": "V16: cap stone embed sink at 6 mm (35 mm sunk stones drew black hatch streaks on the front sand; isolated by flag tests: not contact, shadows, berm, spill grains, caves) (R272)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "6bb4639e668a1dbc40a2dc929eef83ada41c9379",
+      "at": "2026-12-02T11:22:41-05:00",
+      "subject": "V19: glass edge strips follow the scene light (floor 0.35) so they are not bright green at night (R272)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "cccf89a435a0a0c03d53db843accbbf4e1ff4010",
+      "at": "2026-12-02T10:34:31-05:00",
+      "subject": "R272: reconciliation findings for lane VW. Docs only.",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "failed": [
+     {
+      "ref": "failed/amazing-cray-df51a3-01b97648",
+      "sha": "d0ceec22d6aab4c3a1acc58de8ddf3774eaf8b18",
+      "at": "2026-12-02T11:51:58-05:00",
+      "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
+      "content": "not-on-main",
+      "titleOnMain": true
+     },
+     {
+      "ref": "failed/amazing-cray-df51a3-614f3cdb",
+      "sha": "d0ceec22d6aab4c3a1acc58de8ddf3774eaf8b18",
+      "at": "2026-12-02T11:51:58-05:00",
+      "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
+      "content": "not-on-main",
+      "titleOnMain": true
+     },
+     {
+      "ref": "failed/amazing-cray-df51a3-ad2ace65",
+      "sha": "d0ceec22d6aab4c3a1acc58de8ddf3774eaf8b18",
+      "at": "2026-12-02T11:51:58-05:00",
+      "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
+      "content": "not-on-main",
+      "titleOnMain": true
+     },
+     {
+      "ref": "failed/amazing-cray-df51a3-ad2ace65",
+      "sha": "ad2ace654efe5be78a12ae2723aa096ca632fe7b",
+      "at": "2026-12-03T09:39:18-05:00",
+      "subject": "V18: depth absorption (hybrid) on by default; GPU within noise (+-0.5 ms, 60 alternating pairs, 3 scenes), first-tank 1240 KB (R272)",
+      "content": "not-on-main",
+      "titleOnMain": true
+     },
+     {
+      "ref": "failed/amazing-cray-df51a3-d0ceec22",
+      "sha": "d0ceec22d6aab4c3a1acc58de8ddf3774eaf8b18",
+      "at": "2026-12-02T11:51:58-05:00",
+      "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
+      "content": "not-on-main",
+      "titleOnMain": true
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "never started",
+   "commitment": {
+    "id": "R273",
+    "key": "R273"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R273",
+     "line": 131,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-02",
+     "ask": "Visual review, rock support (VH, NOT STARTED): V03 verified PARTLY by VR0: nothing hangs free (max gap 0.04 in) but 23 of 52 pieces in scene 09 and 6 of 26 in scene 07 touch on under 15 percent of their underside, so rocks read as floating. Widen R211 with a minimum contact area; then V04 coral seats and V17 settled rocks",
+     "chat": "VH",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "waits",
+     "next": "after VP; same support theme",
+     "evidenceText": "Visual review, rock support (VH, NOT STARTED): V03 verified PARTLY by VR0: nothing hangs free (max gap 0.04 in) but 23 of 52 pieces in scene 09 and 6 of 26 in scene 07 touch on under 15 percent of their underside, so rocks read as floating. Widen R211 with a minimum contact area; then V04 coral seats and V17 settled rocks   waits after VP; same support theme",
+     "key": "R273"
+    },
+    "commits": [
+     {
+      "sha": "65a661d858d88b3664cf2224409f6cf96149e53e",
+      "at": "2026-12-02T11:37:43-05:00",
+      "subject": "VH (R273): contact-footprint scoring diagnostic, stacked generated rocks stay over their support",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "35b1866bcc60a06968a54e9942fbebd107fd66ce",
+      "at": "2026-12-02T10:24:01-05:00",
+      "subject": "requests R271-R273 (visual review lanes VP, VW, VH) and prompts/lane-VP.md. Docs only.",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "failed": [
+     {
+      "ref": "failed/inspiring-bartik-6b156f-547f33fa",
+      "sha": "65a661d858d88b3664cf2224409f6cf96149e53e",
+      "at": "2026-12-02T11:37:43-05:00",
+      "subject": "VH (R273): contact-footprint scoring diagnostic, stacked generated rocks stay over their support",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/inspiring-bartik-6b156f-5b4bb272",
+      "sha": "65a661d858d88b3664cf2224409f6cf96149e53e",
+      "at": "2026-12-02T11:37:43-05:00",
+      "subject": "VH (R273): contact-footprint scoring diagnostic, stacked generated rocks stay over their support",
+      "content": "not-on-main",
+      "titleOnMain": false
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "found later",
+   "commitment": {
+    "id": "R275",
+    "key": "R275",
+    "lane": "IV1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R275",
+     "line": 133,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-02",
+     "ask": "Invertebrates get the same attention fish got (Nathan 12-02: \"what about chats for the invertebrates?\"). Step 1 audit of every invert in the app: species, model status (build C method, research/invert-model-method.md), photo records, crawl state, visual problems, one labelled contact sheet of live tank shots; step 2 rank gaps and propose at most 3 follow-up lanes. Look and coverage only; behavior stays with BH3",
+     "chat": "IV1",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "in progress",
+     "next": "audit + sheet to Nathan, then one question: which gap first",
+     "evidenceText": "Invertebrates get the same attention fish got (Nathan 12-02: \"what about chats for the invertebrates?\"). Step 1 audit of every invert in the app: species, model status (build C method, research/invert-model-method.md), photo records, crawl state, visual problems, one labelled contact sheet of live tank shots; step 2 rank gaps and propose at most 3 follow-up lanes. Look and coverage only; behavior stays with BH3   in progress audit + sheet to Nathan, then one question: which gap first",
+     "key": "R275"
+    },
+    "conflict": [
+     "R297 says R275 was reused or renumbered"
+    ],
+    "commits": [
+     {
+      "sha": "356ee915f116e3e642f66280e249c0365f4d734c",
+      "at": "2026-12-04T08:59:24-05:00",
+      "subject": "requests: renumber duplicate R275 -> R297 (SB2) and R282 -> R298 (WK1)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "367bd3d3f444da90a71dae8c4841cf34591b72f0",
+      "at": "2026-12-03T08:04:13-05:00",
+      "subject": "Fix requests.md merge markers (R275/R277/R278)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "04c4648790a88aeaebef75c462bc5a4d3e1e4879",
+      "at": "2026-12-03T07:46:37-05:00",
+      "subject": "Merge SB3 entry into main (resolve grains.ts knob union, requests R275)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "80909abafabcd92b2cccc4737fa20ac1cf55feeb",
+      "at": "2026-12-02T14:48:59-05:00",
+      "subject": "SB3: calm correlated grain colour, shaded gaps, per-product gloss (R275)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "050ec8d5565149e31fbd7ec09eb90db76a0683be",
+      "at": "2026-12-02T14:34:18-05:00",
+      "subject": "SB2 (R275): lane section archived",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "ea459dbd11a2965bfbd931ee8034c9661f305a2f",
+      "at": "2026-12-02T14:33:17-05:00",
+      "subject": "SB2 (R275) round 3: mineral mottling, veins and inclusions in the grain texture (default 0.4); closes R275",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "5922bc355326af0f181c3d6c41b3a5c1ff6699a5",
+      "at": "2026-12-02T14:21:39-05:00",
+      "subject": "SB2 (R275) round 2: glass row back to 20 faces (80 cost +3 ms for no visible gain at normal distance), backing strip, softer back-row tint, A/B knob",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "6d5c2f2f254fc3ece6638366220d8aa4cd0d2d84",
+      "at": "2026-12-02T14:03:27-05:00",
+      "subject": "SB2 (R275): substrate grains: rounder shading, packed second cross-section row, brighter gaps, no seam at the surface",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "f1a7d6e8740550e6aaec6f2d40f840a8b92703a7",
+      "at": "2026-12-02T13:41:13-05:00",
+      "subject": "BU1 (R275): Bubbler end card in Equipment (choose the end, type your own price)",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "0e70936976cb39299ea1e552708afce93bfa747c",
+      "at": "2026-12-02T13:38:16-05:00",
+      "subject": "IV1: invertebrate audit note and live contact sheet (R275)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "40b616e9739cf5d0e31d5941634e746f4c86333a",
+      "at": "2026-12-02T13:35:12-05:00",
+      "subject": "BU1 (R275): animated CO2 mist, sponge filter plume, six catalogue bubbler ends (cylinder, ball, disc, wand, curtain, ceramic) with own bubble patterns, price guess + owner override",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "52a39ad0da3490132c14a4bc6066707d5c859d40",
+      "at": "2026-12-02T13:20:16-05:00",
+      "subject": "R275: invertebrate look + behavior audit (IV1)",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "failed": [
+     {
+      "ref": "failed/confident-turing-ebec66-717e328c",
+      "sha": "40b616e9739cf5d0e31d5941634e746f4c86333a",
+      "at": "2026-12-02T13:35:12-05:00",
+      "subject": "BU1 (R275): animated CO2 mist, sponge filter plume, six catalogue bubbler ends (cylinder, ball, disc, wand, curtain, ceramic) with own bubble patterns, price guess + owner override",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/confident-turing-ebec66-85496efe",
+      "sha": "40b616e9739cf5d0e31d5941634e746f4c86333a",
+      "at": "2026-12-02T13:35:12-05:00",
+      "subject": "BU1 (R275): animated CO2 mist, sponge filter plume, six catalogue bubbler ends (cylinder, ball, disc, wand, curtain, ceramic) with own bubble patterns, price guess + owner override",
+      "content": "not-on-main",
+      "titleOnMain": false
+     },
+     {
+      "ref": "failed/confident-turing-ebec66-85496efe",
+      "sha": "f1a7d6e8740550e6aaec6f2d40f840a8b92703a7",
+      "at": "2026-12-02T13:41:13-05:00",
+      "subject": "BU1 (R275): Bubbler end card in Equipment (choose the end, type your own price)",
+      "content": "not-on-main",
+      "titleOnMain": false
+     }
+    ],
+    "laneShare": {
+     "lane": "IV1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R303",
+    "key": "R303",
+    "lane": "SG1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R303",
+     "line": 159,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-05",
+     "ask": "Tier 1 of the R302 backlog: protect saved work (B-1 guarded storage, B-2 quarantine unreadable saves + resume warnings, B-3 honest save status + image sweep, B-4 stale-tab protection keeping the camera, B-6 parser reads every field, B-7 compare undo, B-8 no-silent-wipe guard, B-9 small traps). Nathan 12-05: \"Approve Tier 1\". Acceptance tightened by ChatGPT review 7444356570 (quarantine-quota case, two editing tabs)",
+     "chat": "SG1 (B-1..4, 7, 9), SG2 (B-6, 8)",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "lanes started 12-05; close on live (verify-on-live goes to R296)",
+     "evidenceText": "Tier 1 of the R302 backlog: protect saved work (B-1 guarded storage, B-2 quarantine unreadable saves + resume warnings, B-3 honest save status + image sweep, B-4 stale-tab protection keeping the camera, B-6 parser reads every field, B-7 compare undo, B-8 no-silent-wipe guard, B-9 small traps). Nathan 12-05: \"Approve Tier 1\". Acceptance tightened by ChatGPT review 7444356570 (quarantine-quota case, two editing tabs) - - - lanes started 12-05; close on live (verify-on-live goes to R296)",
+     "key": "R303"
+    },
+    "entry": {
+     "next": "none",
+     "action": "none",
+     "state": "finished",
+     "stage": "implementing",
+     "verified": "2026-12-05T23:33:04Z",
+     "blocker": null,
+     "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
+    },
+    "commits": [
+     {
+      "sha": "589237da8d66196a30fc5aa4dbc3409f9f82dc64",
+      "at": "2026-12-05T21:41:15-05:00",
+      "subject": "R303-R308 writeup: R309-R311 landed and live; STATUS (docs only, C34)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "d145ba47a52747686017e0846b91d41dfb0fc24a",
+      "at": "2026-12-05T18:41:27-05:00",
+      "subject": "R303-R308 ChatGPT writeup (docs only, C34)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "63e3ec2824e52babc7dff5e31b0ccfce3062a2f9",
+      "at": "2026-12-05T23:33:59Z",
+      "subject": "queue: merge ready/state-R303-C34-fd57e9e1",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "fd57e9e1498bf462c7c5b017bf92e64e9399cbcf",
+      "at": "2026-12-05T18:33:17-05:00",
+      "subject": "state: R303 next,action,state,blocker,note [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "510224f9c9d3b52cd1505ee25e2021401904e4ed",
+      "at": "2026-12-05T20:58:01Z",
+      "subject": "queue: merge ready/state-R303-C34-57284ae8",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "57284ae8f5cbe27f7265c6236927453761de5b62",
+      "at": "2026-12-05T15:57:12-05:00",
+      "subject": "state: R303 action [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "3fa10b7611bb37d4dbfd6f3af01f613f539454f9",
+      "at": "2026-12-05T15:21:57-05:00",
+      "subject": "SG2 (R303, B-6 follow-on): tech rows salinity / saltmix 'none' read back",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "51c2b241face89adcbe593a09aedd94a03d6aa29",
+      "at": "2026-12-05T20:21:38Z",
+      "subject": "queue: merge ready/state-R303-C34-f6a797d0",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "f6a797d0b8b97adb920b1cfc597bc491a8978f92",
+      "at": "2026-12-05T15:20:20-05:00",
+      "subject": "state: R303 action [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "0d9b3502813ae20cdb44e3b1b99a631736577117",
+      "at": "2026-12-05T15:16:21-05:00",
+      "subject": "SG2 (R303): parseScene reads every written field; replace guard holes closed (B-6, B-8)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "61e78eb94094bd40f1f3c8a5fc90464a0d03b7e5",
+      "at": "2026-12-05T20:15:27Z",
+      "subject": "queue: merge ready/state-R303-C34-67956ed7",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "67956ed772d38fc6145f9735f5eef25f532521fa",
+      "at": "2026-12-05T15:14:44-05:00",
+      "subject": "state: R303 action [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "107e41f9a71c955499c29d2341922c01f1ba62c0",
+      "at": "2026-12-05T15:12:57-05:00",
+      "subject": "SG1 (R303): save safety B-1,2,3,4,7,9: guarded storage, quarantine unreadable saves, honest saved dot, stale-tab and camera-only writes, compare undo, small traps",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "4398f4dd0d787c370ac216d1bd2f02b411ba8efa",
+      "at": "2026-12-05T19:58:57Z",
+      "subject": "queue: merge ready/state-R303-C34-23b0c332",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "23b0c33225796e6b9ccc5aa364b92085c32673e0",
+      "at": "2026-12-05T14:58:20-05:00",
+      "subject": "state: R303 next,action,state,stage [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "bb457aa8367c77f223a530afebc9620fd4943879",
+      "at": "2026-12-05T14:56:07-05:00",
+      "subject": "R303/R304: Tier 1 approved, owner decisions recorded, SG1/SG2 lane briefs (docs only, C34)",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "built, never merged",
+   "commitment": {
+    "id": "R318",
+    "key": "R318",
+    "lane": "PE1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R318",
+     "line": 174,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-06",
+     "ask": "B-20 migration: one sourced plant trait table with corrected temperature/chemistry cautions; per-consumer migration with expected-output comparisons before any old table retires; live verdict changes behind a flag pending Nathan (R302 backlog, under R312)",
+     "chat": "PE1",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "assigned 12-06 after R317",
+     "evidenceText": "B-20 migration: one sourced plant trait table with corrected temperature/chemistry cautions; per-consumer migration with expected-output comparisons before any old table retires; live verdict changes behind a flag pending Nathan (R302 backlog, under R312) - - - assigned 12-06 after R317",
+     "key": "R318"
+    },
+    "entry": {
+     "next": "claude",
+     "action": "Nathan D4 yes (12-06): first entry = Monte Carlo carpet, PAR estimate labels, ?traits default on; tests and baselines regenerated; old-table retirement entries follow",
+     "state": "executing",
+     "stage": "implementing",
+     "blocker": null,
+     "verified": "2026-12-06T10:46:16Z",
+     "question": "Read the plant trait table before/after (research/plants/b20-before-after.md) and decide: (1) carpet item Monte Carlo (sourced) or HC Cuba (today's values)? (2) may the table's PAR numbers ship as labelled estimates? (3) switch live plant verdicts to the table by default?",
+     "recommendation": "Keep ?traits default OFF until answered; 39 of 216 live verdicts change (root tabs no longer hide crypt/sword/vallisneria at low-tech, algae a note not a hide, redroot floaters need liquid ferts, stems fit at 25 PAR); then migrate consumers one at a time.",
+     "decision": "D4 yes with all your recs (decisions.md 12-06)",
+     "objective": "OBJ-r302-backlog"
+    },
+    "commits": [
+     {
+      "sha": "29b0bf84841c7a7718baf9db060d01c2bbd61235",
+      "at": "2026-12-06T10:47:57Z",
+      "subject": "queue: merge ready/state-R318-PE1-24edbd2b",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "24edbd2b5036327b0102197c40b08a3ec239f28c",
+      "at": "2026-12-06T05:46:27-05:00",
+      "subject": "state: R318 next,action,state,decision,blocker [PE1]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "a56e7095b881d5d8fc1960d3bccf7de4b791322d",
+      "at": "2026-12-06T03:47:12-05:00",
+      "subject": "B-20 steps 3-7 (R318): fix test typecheck (unused import, process global)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "d4e8ca73b96eea5df23e1852e292c94af1659a61",
+      "at": "2026-12-06T03:46:35-05:00",
+      "subject": "B-20 steps 3-7 (R318): every consumer of the old plant tables reads through one seam behind ?traits (default off), with old-vs-new comparison report and raw data",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "f5cdfdcabe7c3e23ca15a07e9c261b406f844a45",
+      "at": "2026-12-06T07:30:26Z",
+      "subject": "queue: merge ready/state-R318-PE1-7f64af39",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "7f64af39942f8569914df81d8a99b486e5ebd3cc",
+      "at": "2026-12-06T02:29:48-05:00",
+      "subject": "state: R318 next,state,question,recommendation [PE1]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "d5492a0eab85a83972264656b9a87aaa4fb20df5",
+      "at": "2026-12-06T00:53:39-05:00",
+      "subject": "B-20 steps 0-2 (R318): unified plant trait table + one evaluation behind a default-off switch, with before/after report",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "77a7702a143f9e1bab98a6cef96da01dff2c08c4",
+      "at": "2026-12-06T05:43:14Z",
+      "subject": "queue: merge ready/state-R318-C35-8eef2b0b",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "8eef2b0b2e4551e3399424b44366513d0cb41558",
+      "at": "2026-12-06T00:43:00-05:00",
+      "subject": "state: R318 next,action,state,stage,blocker [C35]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "b1b767b759d3df50193b05ea310fdeab39f2551f",
+      "at": "2026-12-06T00:40:59-05:00",
+      "subject": "R317-R318: PE1 next items B-23 stage 1, B-20 migration (docs only, C35)",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "laneShare": {
+     "lane": "PE1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "found later",
+   "commitment": {
+    "id": "R322",
+    "key": "R322",
+    "lane": "BHG1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R322",
+     "line": 178,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-06",
+     "ask": "Tier 5 L4-R4 behaviour-system go-live gate (per species, as planned in research/behavior/bh1-first-slice.md), default off; then B-34 speed-coupled tail beat (live sim) and B-35 school patch, both behind flags. Nathan 12-06 \"Tier 5 behaviour gate\"; B-34/35 under R312",
+     "chat": "BHG1",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "proposed 12-06; lane starts on Nathan's next turn",
+     "evidenceText": "Tier 5 L4-R4 behaviour-system go-live gate (per species, as planned in research/behavior/bh1-first-slice.md), default off; then B-34 speed-coupled tail beat (live sim) and B-35 school patch, both behind flags. Nathan 12-06 \"Tier 5 behaviour gate\"; B-34/35 under R312 - - - proposed 12-06; lane starts on Nathan's next turn",
+     "key": "R322"
+    },
+    "entry": {
+     "next": "nathan",
+     "action": "BHG1 lane (subagent in C35): behaviour gate default off, then B-34, B-35 flagged",
+     "state": "nathan-decision",
+     "stage": "implementing",
+     "blocker": null,
+     "verified": "2026-12-06T08:25:28Z",
+     "question": "Two flags to turn on? (1) B-34 speed-coupled tail beat (?beatspeed), strip research/screens/R322/beatspeed-strip.png. (2) B-35 school patch (?shoal), strip research/screens/R322/shoal-strip.png. Gate (behaviorLive.json) shipped empty.",
+     "recommendation": "(2) Yes after a 2-minute look at ?shoal: 10 danios, 2 seeds x 10 min: synchronized frames 13.6 pct to 3.4, polarization under 0.5 in 2.6 to 26 pct of frames, over 0.9 in 40 to 16, nearest neighbor 1.45 to 1.54 BL (raw research/chatgpt/data/R322/b35-sync.json). (1) Leave off until you eyeball ?beatspeed: Bainbridge-based, clamped 0.6-2.0x, changes only tail-beat rate (parity test), but only your eye can judge it.",
+     "objective": "OBJ-r302-backlog"
+    },
+    "commits": [
+     {
+      "sha": "99ec2c6b6476e1b690f5ddaba66cd1fb775b235e",
+      "at": "2026-12-06T06:12:17-05:00",
+      "subject": "R322 B-35: school patch default ON in the browser (Nathan via C35: D1 yes), off-ramp ?shoal=0 / __shoal=false; B-34 stays off",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "ddd05c34a96ccecd73e0a25b9fc3e980951439fb",
+      "at": "2026-12-06T05:54:44-05:00",
+      "subject": "R322 B-34 + B-35: merge with the landed gate, resolve roam/mixSim; both flags default off",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "5708badfd526d96556831621745442119d835ce6",
+      "at": "2026-12-06T08:26:27Z",
+      "subject": "queue: merge ready/state-R322-x-a2dfa717",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "a2dfa71780c7e8c36dd5983862bf01ce96403460",
+      "at": "2026-12-06T03:25:45-05:00",
+      "subject": "state: R322 next,state,question,recommendation [x]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "a81e61fd4345a1735aadd4155343b6d1644a21c2",
+      "at": "2026-12-06T03:24:12-05:00",
+      "subject": "R322 B-35: reversible school patch (personal delays + school/shoal state), flag ?shoal default off; sync metric 13.6 -> 3.4 %; strips",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "426b4a655cc4e90f2a5e0ba7f511170303a47ce8",
+      "at": "2026-12-06T03:13:17-05:00",
+      "subject": "R322 B-35: school patch WIP",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "c6c312e42968be2fefe9c87ab021f2f1de9bd134",
+      "at": "2026-12-06T03:10:36-05:00",
+      "subject": "R322 B-34: speed-coupled tail beat (Bainbridge) in the live sim, flag ?beatspeed, default off, parity test",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "a296ca77972c763f5c18b217f1b8b5811b343ad0",
+      "at": "2026-12-06T03:05:46-05:00",
+      "subject": "R322 BHG1: per-species behavior go-live gate (behaviorLive.json, default empty) with parity test",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "266262e41b7cab21407c00943a459f3575e4422b",
+      "at": "2026-12-06T08:04:23Z",
+      "subject": "queue: merge ready/state-R322-C35-97ec47ed",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "97ec47edbd46a24c4799945f19ebf2954302d9f1",
+      "at": "2026-12-06T03:03:48-05:00",
+      "subject": "state: R322 action [C35]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "f6889254ccd68a5f2ca74c37f26216b52aba68bc",
+      "at": "2026-12-06T08:02:49Z",
+      "subject": "queue: merge ready/state-R322-C35-2baf8fe4",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "2baf8fe4d9d818c6624c59528d91e8cdb1ec7a5e",
+      "at": "2026-12-06T03:02:09-05:00",
+      "subject": "state: R322 action,state,blocker [C35]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "11d25c0a79bffadf3fe7e6e729cf6c29c7cb34c2",
+      "at": "2026-12-06T06:52:43Z",
+      "subject": "queue: merge ready/state-R322-C35-e76b96c7",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "e76b96c7f9c9dccc28e7908c549953aec5c533b1",
+      "at": "2026-12-06T01:52:08-05:00",
+      "subject": "state: R322 next,action,state,stage,blocker [C35]",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "laneShare": {
+     "lane": "BHG1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "found later",
+   "commitment": {
+    "id": "R326",
+    "key": "R326",
+    "lane": "BV1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R326",
+     "line": 182,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-06",
+     "ask": "Program 1: species-specific animal behavior (ongoing). Reconcile existing behavior backlogs (research/behavior/*, BH lanes, R322 gate), continue unfinished work, file ChatGPT research requests ahead of implementation (Nathan 12-06; charter research/programs/PROGRAMS.md)",
+     "chat": "BV1",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "started 12-06",
+     "evidenceText": "Program 1: species-specific animal behavior (ongoing). Reconcile existing behavior backlogs (research/behavior/*, BH lanes, R322 gate), continue unfinished work, file ChatGPT research requests ahead of implementation (Nathan 12-06; charter research/programs/PROGRAMS.md) - - - started 12-06",
+     "key": "R326"
+    },
+    "entry": {
+     "next": "nathan",
+     "action": "Cory per-species preview ready for a two-minute live watch",
+     "state": "nathan-decision",
+     "stage": "implementing",
+     "blocker": null,
+     "verified": "2026-12-06T17:44:40Z",
+     "question": "Watch the panda cory for about two minutes at ?bhsp=pandacory (any tank with corys). Keep it as the default cory (add pandacory to behaviorLive.json) or hold?",
+     "recommendation": "Watch it: the 1-hour trace after LO1's step guard has max speed 7.9 BL/s (was 16.6), nothing over 10, and the new system adds about 0.03-0.05 ms per step against a 0.6 ms reserve (measured sim-step-only, 4 corys). Say go and BV1 adds pandacory to behaviorLive.json.",
+     "evidence": [
+      "research/programs/behavior.md: R326 prep section (cost, post-LO1 trace)",
+      "research/screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg"
+     ],
+     "objective": "OBJ-behavior"
+    },
+    "commits": [
+     {
+      "sha": "4b32af63e8a1cfae699659225ccf076df2a2d28b",
+      "at": "2026-12-08T06:49:29-05:00",
+      "subject": "BV2 (R326): crawler contact watchdog over 16 seeds (pleco floating mean 0.023 %, oto 0); node-sim test and data",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "30e9d5faac00f5ab98cfa26dd379210fbe90319a",
+      "at": "2026-12-06T19:35:25-05:00",
+      "subject": "BV2 (R326): RR-BV-1 answer gh#6 integrated (research/bio/pandacory-timing.md); ?bhair independent air-trip timing, default OFF",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "7522521c668ddec4d8106a0e7df05b7890f30193",
+      "at": "2026-12-06T15:10:35-05:00",
+      "subject": "R326 BV1: cost guard test limits loosened for shared CI (0.33 ms flaked at 0.3)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "5ff588dcaaf9fd6d1be0f06cccc0682b759f6a1d",
+      "at": "2026-12-06T17:45:30Z",
+      "subject": "queue: merge ready/state-R326-BV1-75844ba2",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "75844ba25b671632a6329fe05fe5d6157744464f",
+      "at": "2026-12-06T12:44:53-05:00",
+      "subject": "state: R326 action,question,recommendation,evidence [BV1]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "c1cb003b4514b7f971cc79514264d08452f013ac",
+      "at": "2026-12-06T12:44:15-05:00",
+      "subject": "R326 BV1: sim-step cost guard test, post-LO1 1-hour cory trace and strip, cost numbers",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "93090725ba49c458d42193ec12f82efc87299552",
+      "at": "2026-12-06T09:46:04-05:00",
+      "subject": "R326 BV1: ?strike feed (one fireStrike per forage bite), ?stress stocking verdict in behavior (both default off, parity tests), strips, LO1 needs note",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "acc5bb4f7eda7a06b7fb43e85f06d260d934b585",
+      "at": "2026-12-06T08:41:41-05:00",
+      "subject": "R326 BV1: ?bhleaf kuhli leaf drape and ?levels schooler height levels (both default off, parity tests), RR-BV-6, strips",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "d2c7758b39119a90020447ec1388db40ce91e9e9",
+      "at": "2026-12-06T12:57:53Z",
+      "subject": "queue: merge ready/state-R326-x-c9f8fef2",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "c9f8fef218af66f0d2b0f52b2627a087d63209cb",
+      "at": "2026-12-06T07:57:13-05:00",
+      "subject": "state: R326 recommendation [x]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "aa40d291d32ce3a53c2d3557564727f70a5d0c3a",
+      "at": "2026-12-06T07:56:24-05:00",
+      "subject": "R326 BV1: crawler contact re-measure (objective 4 numbers were stale), program file notes",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "84d1cb7f58f63d21d9771f8d79c83e5a7c060787",
+      "at": "2026-12-06T07:46:21-05:00",
+      "subject": "R326 BV1: cory speed-outlier, height and cost traces; strip and speed histogram re-shot (no sim change)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "53ea6b81a9a5be8de17183882f1cd9763b064468",
+      "at": "2026-12-06T12:29:26Z",
+      "subject": "queue: merge ready/state-R326-C35-59c2bbb1",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "59c2bbb1c8eba2bd46b37df77ea2f45335b0fe35",
+      "at": "2026-12-06T07:28:42-05:00",
+      "subject": "state: R326 recommendation [C35]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "50c7f9ecd289b5896b08a5c1a15b560b7ea090ad",
+      "at": "2026-12-06T12:16:06Z",
+      "subject": "queue: merge ready/state-R326-x-93ea33d6",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "93ea33d6301aec85ef7f754cc2168ffd8d95ce3e",
+      "at": "2026-12-06T07:15:27-05:00",
+      "subject": "state: R326 next,state,question,recommendation [x]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "839e5e7bb8694e9f735bbfd419ebeb2f38ed31b6",
+      "at": "2026-12-06T07:11:11-05:00",
+      "subject": "R326 BV1: ?bhsp per-species review switch (default off), parity tests, cory off/on strip and light CPU",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "645b3c71945c99dd1a4dc630d6f550596ba53231",
+      "at": "2026-12-06T06:22:59-05:00",
+      "subject": "BV1: behavior program file and five research requests RR-BV-1..5 (docs only, R326)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "0add48f2d7b7097ee72ae0d130f9cef7a50df4a5",
+      "at": "2026-12-06T11:21:38Z",
+      "subject": "queue: merge ready/state-R326-C35-2ad417eb",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "2ad417eb2459e415d13ea16da49349ef41a8df99",
+      "at": "2026-12-06T06:20:37-05:00",
+      "subject": "state: R326 next,action,state,stage,blocker [C35]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "e6400ec2ba080223547fc00b2a96aef4977282c1",
+      "at": "2026-12-06T06:17:18-05:00",
+      "subject": "Four engineering programs R326-R329 + ChatGPT research backlog R330: charter, research-request issue template (docs only, C35)",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "laneShare": {
+     "lane": "BV1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "found later",
+   "commitment": {
+    "id": "R327",
+    "key": "R327",
+    "lane": "LO1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R327",
+     "line": 183,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-06",
+     "ask": "Program 2: general locomotion and movement realism (ongoing): swimSim/tailSim/gait/crawl, B-34 follow-up, research/behavior/loco*, speed/gait/rotation (Nathan 12-06; charter research/programs/PROGRAMS.md)",
+     "chat": "LO1",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "started 12-06",
+     "evidenceText": "Program 2: general locomotion and movement realism (ongoing): swimSim/tailSim/gait/crawl, B-34 follow-up, research/behavior/loco*, speed/gait/rotation (Nathan 12-06; charter research/programs/PROGRAMS.md) - - - started 12-06",
+     "key": "R327"
+    },
+    "entry": {
+     "next": "nathan",
+     "action": "LO1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+     "state": "nathan-decision",
+     "stage": "implementing",
+     "blocker": null,
+     "verified": "2026-12-06T18:55:25Z",
+     "question": "LO1 R327 round 3 is live (builds up to 4991): cory collide-burst root cause fixed (no flag; corys no longer walk through the coconut shell; frames over 5 BL/s with a collide push 220 per hour -> 0), ?bhleaf, ?stress spacing, ?pivot, ?glide, pec feed behind their flags (all default OFF). Which flags do you want reviewed on screen first, and is ?glide (slow share 19.6 % against a goal under 15 %, ratio 0.405 against 0.45-0.60) acceptable as tuned?",
+     "recommendation": "Review ?pivot and ?glide together on the danio school (clips under research/screens/LO1/); leave ?pulse off for schools: in a 10-danio school it raises heading reversals within 1 s by about 55-75 % (29 -> 44-50 per fish-minute), total turning only 1.13-1.19x in this harness (the 2.3x earlier figure was not reproduced). Cory go-live (R326) is no longer blocked by collide.",
+     "objective": "OBJ-locomotion"
+    },
+    "commits": [
+     {
+      "sha": "30109b3bd0119c200e46f9f8fb7f6b7a59b5637c",
+      "at": "2026-12-06T14:25:05-05:00",
+      "subject": "R327 LO1: ?pulse longest-chain close-up (off vs on, same danio school) and the chain-finding capture script",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "269a413993e0b435e769c3431b8d82004ed4aeac",
+      "at": "2026-12-06T13:56:33-05:00",
+      "subject": "R327 LO1: ?pulse school measurement (opt-in probe), stills diff table, program file",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "7f4ef014d412a3d9293ce8622f91844df1a69ced",
+      "at": "2026-12-06T18:56:18Z",
+      "subject": "queue: merge ready/state-R327-x-77acd57a",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "77acd57a528b5f85fe0c55a0580b5631cc2dabbf",
+      "at": "2026-12-06T13:55:40-05:00",
+      "subject": "state: R327 question,recommendation [x]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "5845c8254f7dbec52d920586f9ed8da9bac7fb3a",
+      "at": "2026-12-06T10:56:24-05:00",
+      "subject": "R327 LO1: kribensis jump test 3 seeds, explicit timeout (it timed out at 120 s under load)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "f6edbd9f7c78ac74dda382a4d7ec25824cf0086b",
+      "at": "2026-12-06T10:50:50-05:00",
+      "subject": "R327 LO1: program file figures corrected",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "3a2751ab770167918060b7c62235b2b009417cc3",
+      "at": "2026-12-06T10:50:38-05:00",
+      "subject": "R327 LO1: program file round 3 (cory root cause, ?bhleaf, ?stress, goldens)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "8feb0acbe4d405e6c4e15fa314da69213695d637",
+      "at": "2026-12-06T10:50:07-05:00",
+      "subject": "R327 LO1: ?stress school spacing (swimSim separation radius and tailSim follow spot shrink up to 25 % x stressNow(), flag off exact); BV1 stress golden re-recorded with the cory step guard",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "a5502c031f6f881ac4fddc61349aaf9f3cf4b088",
+      "at": "2026-12-06T10:42:54-05:00",
+      "subject": "R327 LO1: cory collide bursts root cause (step guard: no walking the snout through the coconut shell; one collide budget per frame) + ?bhleaf leaf-disc surfaces and graze goals in crawlSim; parity tests, golden re-recorded",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "6a446544668aa840e3a26706fa16ade4eaf2dfa1",
+      "at": "2026-12-06T09:53:37-05:00",
+      "subject": "R327 LO1: pecBrake/pecTurn/pecRev feed from the presented pose behind ?finart=1 (tailSim), flag off = no field; tests",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "ebafa32f68a88906dae68788b31305d0e3e2e6c9",
+      "at": "2026-12-06T09:31:41-05:00",
+      "subject": "R327 LO1: loosen collide() first-pass cap (0.1 BL let kribensis fuse in behaviorHitbox), robust thresholds in new tests; honest notes",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "b781c652562858f29cccf7e673e0ac914e41a665",
+      "at": "2026-12-06T08:39:36-05:00",
+      "subject": "R327 LO1: cap collide() first-pass push (cory 0.74 BL teleports), glide retune (peak gain, longer glide) with honest 6-seed numbers, pulse clearance rerun, program file round 2",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "890a476ef880d74e3aaec7e72d9eea47b5ec52a2",
+      "at": "2026-12-06T08:16:02-05:00",
+      "subject": "R327 LO1: ?pivot travel-coupled turn rate for burst-and-coast fish (flag, default off, estimated parameters), parity + metrics test",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "a822a6441b8740c7def335563b8d6a16effd6c59",
+      "at": "2026-12-06T08:14:38-05:00",
+      "subject": "R327 LO1: fix feeding-bout teleport (kribensis 0.69 BL single-step jump): slew-limit the drawn feeding offset; 38 -> 0 steps over 0.3 BL in 536k samples, worst 1.28 -> 0.24 BL",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "d75610e0c9143154e4094c7b1e13d4b0131fe292",
+      "at": "2026-12-06T12:23:43Z",
+      "subject": "queue: merge ready/state-R327-x-0e6b1d7b",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "0e6b1d7bf3699e0ef88e7595c4857450cc7a5fcd",
+      "at": "2026-12-06T07:23:08-05:00",
+      "subject": "state: R327 next,state,question,recommendation [x]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "032254858282006a9c3b939e139eeedffbe6e680",
+      "at": "2026-12-06T07:18:35-05:00",
+      "subject": "R327 LO1: ?glide glidier burst-and-coast shape (L4-R3), default off, parity test; motion clips for ?glide and B-34 ?beatspeed",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "e1e25a3c2cedaa4e3f94a9f83e3b099f024b5643",
+      "at": "2026-12-06T06:39:45-05:00",
+      "subject": "R327 LO1: locomotion program file (done / unfinished / next) and research requests RR-LO-1..5 (docs only)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "0c629cf9f5bcc3511398d74956c2f606890772fe",
+      "at": "2026-12-06T11:23:03Z",
+      "subject": "queue: merge ready/state-R327-C35-6655bd01",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "6655bd01929d86c3a1fb22f576da5e6bd1f83e36",
+      "at": "2026-12-06T06:22:23-05:00",
+      "subject": "state: R327 next,action,state,stage,blocker [C35]",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "laneShare": {
+     "lane": "LO1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "found later",
+   "commitment": {
+    "id": "R328",
+    "key": "R328",
+    "lane": "AX1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R328",
+     "line": 184,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-06",
+     "ask": "Program 3: mouth, jaw, gill, fin and anatomical articulation (ongoing): MG2-MG4 articulated anatomy, mouth-gills spike, fin checks, dorsal posture (Nathan 12-06; charter research/programs/PROGRAMS.md)",
+     "chat": "AX1",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "started 12-06",
+     "evidenceText": "Program 3: mouth, jaw, gill, fin and anatomical articulation (ongoing): MG2-MG4 articulated anatomy, mouth-gills spike, fin checks, dorsal posture (Nathan 12-06; charter research/programs/PROGRAMS.md) - - - started 12-06",
+     "key": "R328"
+    },
+    "entry": {
+     "next": "nathan",
+     "action": "AX1 program lane (subagent in C35): reconcile backlog, research requests, first objective",
+     "state": "nathan-decision",
+     "stage": "implementing",
+     "blocker": null,
+     "verified": "2026-12-06T14:04:39Z",
+     "question": "D8: oscar feeding strike (?strike=1, off): does the open-mouth look on the approved oscar read right? (strips ax1-strike-oscar-*-off-on.png). Also D7 ?breathe still open.",
+     "recommendation": "Approve the open-mouth look; timing stays placeholder until RR-AX-2. Breathe: approve idea, hold default until RR-AX-1. Full sheet: research/programs/articulation-decisions.md",
+     "objective": "OBJ-articulation"
+    },
+    "commits": [
+     {
+      "sha": "797fcfb93e13590b746a90c8b0f5e17ec3d122ca",
+      "at": "2026-12-08T09:36:25-05:00",
+      "subject": "AX2 R328: gill landmarks for 9 more common species (platy, molly, cherry barb, tiger barb, harlequin, white cloud, convict, yellow lab, gourami), gated behind ?breathe, mouth off; coral beauty slit fixed; run-4 strips viewed; confidence per species in articulation.md",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "e525aefd9bd7ec2450b9cb0174003c3c17ca0beb",
+      "at": "2026-12-08T07:11:02-05:00",
+      "subject": "AX2 R328: gill landmarks for 8 more families (clownfish, royal gramma, coral beauty, neon rainbow, hatchet, angelfish, goldfish, blenny), gated behind ?breathe, mouth off; strips and flag-off parity at the A/A floor",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "beae1ad831d0b8fdd620e5f239c5f7b5fa6b60e6",
+      "at": "2026-12-06T11:23:37-05:00",
+      "subject": "R328 AX1 run 10: forward LO1 pecBrake/pecTurn/pecRev behind FINART.on, pecTurn/pecRev shader terms (placeholder numbers), tests, strip",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "4fed59a6f9f3c5ef96a6b64afaa9fb41cef92db0",
+      "at": "2026-12-06T09:10:12-05:00",
+      "subject": "AX1 (R328) run 9: ventral glass-side review view, remove the redundant drawn oral disc (models already carry one), strips for bristlenose and oto",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "01b58c2c8a2d32e462005d208bbfd08d28cfa1dd",
+      "at": "2026-12-06T14:05:46Z",
+      "subject": "queue: merge ready/state-R328-C35-d0a19c52",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "d0a19c52f73b470d1feb03ddfd430073861688f5",
+      "at": "2026-12-06T09:04:46-05:00",
+      "subject": "state: R328 question,recommendation [C35]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "faec1eec71b16a651c031a5c5e60c5db5e37ff16",
+      "at": "2026-12-06T09:03:57-05:00",
+      "subject": "AX1 (R328) run 8: review-tank crash for species without anatomy fixed, oral disc behind ?lips=1, sucker-mouth photo record, parity vs main at the floor, decision sheet",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "581cbaceb5ad552e3679edc4ef8681f7cf20cf14",
+      "at": "2026-12-06T08:46:48-05:00",
+      "subject": "AX1 (R328) run 7: barbel sweep behind ?lips=1 (default off, compiled out), parity re-run, bronzecory strip",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "9156725ef653b6f94f06bc8f7e9c9dc23c9212af",
+      "at": "2026-12-06T08:29:37-05:00",
+      "subject": "AX1 (R328) run 6: oscar strike strips, braking-from-calm strip, strike trigger note for BV1",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "df7c591bb456cb34107d33b4366841c64cb423e0",
+      "at": "2026-12-06T08:22:24-05:00",
+      "subject": "AX1 (R328) run 5: compile the finArt shader terms out when the flag is off (planted parity back at the A/A floor)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "313be9a5c1b02bc0470e7acbc459059fa1329eb9",
+      "at": "2026-12-06T08:12:48-05:00",
+      "subject": "AX1 (R328) run 4: flags-off parity stills (planted, blackwater), braking flare trigger fixed (drop from peak, dead zone), feeding strike behind ?strike=1 (default off, placeholders), LO1 interface note",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "7d9960365571c567173c30e6a7efae7d35b6e57c",
+      "at": "2026-12-06T07:47:56-05:00",
+      "subject": "AX1 (R328) run 3: gills-only landmarks for 7 more families (gated, flag off = main), bronzecory strip, pectoral braking flare mechanism behind ?finart=1 (default off, placeholders), RR-AX-5/6",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "0f8526e0ae03b374e9f81f7305fb01f169c7bcc9",
+      "at": "2026-12-06T07:25:27-05:00",
+      "subject": "AX1 (R328): gills-only landmark passes (kribensis, danio, bronzecory) behind ?breathe, betta/neon/krib/danio strips, five dorsal erect/folded photo pairs (research only)",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "ef1d9bcb9a73222ce4f31d869e77e2982df3abfd",
+      "at": "2026-12-06T07:07:10-05:00",
+      "subject": "AX1 (R328): betta and neon off/on breathing strips (gills-only fish), strip script recentred on the canvas",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "8955644757bbd554690587e3f1ad08e8a78b8a53",
+      "at": "2026-12-06T11:40:54Z",
+      "subject": "queue: merge ready/state-R328-x-8f5cb201",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "8f5cb201607fb24e226ed2d49adaa100473965cc",
+      "at": "2026-12-06T06:40:03-05:00",
+      "subject": "state: R328 next,state,question,recommendation [x]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "8e7f0ed52b4267eef1c82407e36c7acc5b524adf",
+      "at": "2026-12-06T06:31:02-05:00",
+      "subject": "AX1 (R328) M3: idle breathing driver behind ?breathe=1 (default OFF), parity test, matched off/on close-up strips, per-draw cost 1.4 us",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "b817d668dc3f546073990926bc5e43b2cb04b75e",
+      "at": "2026-12-06T06:26:35-05:00",
+      "subject": "AX1 (R328): articulation program file (DONE / UNFINISHED / next / decisions) and research requests RR-AX-1..4 (docs only)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "89f7285e40f588c6b6ddfb05ac2c9b544243267a",
+      "at": "2026-12-06T11:24:22Z",
+      "subject": "queue: merge ready/state-R328-C35-48ec513a",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "48ec513ace0a65982ffcb9c7200c68a92b2df0c6",
+      "at": "2026-12-06T06:23:48-05:00",
+      "subject": "state: R328 next,action,state,stage,blocker [C35]",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "laneShare": {
+     "lane": "AX1",
+     "count": 2
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "partly done, rest dropped",
+   "commitment": {
+    "id": "R348",
+    "key": "R348"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R348",
+     "line": 199,
+     "section": "open",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-09",
+     "ask": "DQA-04C observations split from R346 (QA13 found a different cause): (a) Discover proposal preview header shows the unchanged cost ($325) while Accept moves it to $904; (b) a $41 price override moved the header by $74 and the cost line by $67 (engine arithmetic is consistent in tests: the header moves by exactly the overridden line delta, so the gap is in how the panel line figure is derived/labelled). Needs a browser/component repro on live first.",
+     "chat": "-",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "opened 12-09 by C38; repro queued behind R347 (one browser job at a time); 12-09 QA14 reproduced both on live 5307: (a) header keeps the current design cost during Discover preview ($285/$285/$865; $168/$168/$914) = labelling gap (no \"current design\" label), held as proposal; (b) $41 override: line +$67, header +$73; header applies a price-level factor ~1.06-1.09 (src/demand/engine.ts) the panel lines omit, so lines do not sum to the header -> root cause + fix in lane QA15; (b) QA15 (28c8cd8cd): confirmed omission, not policy: header sums setupOf (mean x price level) while the \"costs most to set up\" lines showed setup.mode; lines now show and sort by setupOf (read ~6-9% higher, line delta = header delta), src/shell/logic/checks.ts; (a) still held as proposal QA16 12-09 deployed 5325: PASS (b) 3/3 runs, $41 light override moved header -$73 and the Light line -$74 (rounding only); evidence research/qa/QA16/retest-run1..3. FINISHED (verify item added to R296).",
+     "evidenceText": "DQA-04C observations split from R346 (QA13 found a different cause): (a) Discover proposal preview header shows the unchanged cost ($325) while Accept moves it to $904; (b) a $41 price override moved the header by $74 and the cost line by $67 (engine arithmetic is consistent in tests: the header moves by exactly the overridden line delta, so the gap is in how the panel line figure is derived/labelled). Needs a browser/component repro on live first. - - - opened 12-09 by C38; repro queued behind R347 (one browser job at a time); 12-09 QA14 reproduced both on live 5307: (a) header keeps the current design cost during Discover preview ($285/$285/$865; $168/$168/$914) = labelling gap (no \"current design\" label), held as proposal; (b) $41 override: line +$67, header +$73; header applies a price-level factor ~1.06-1.09 (src/demand/engine.ts) the panel lines omit, so lines do not sum to the header -> root cause + fix in lane QA15; (b) QA15 (28c8cd8cd): confirmed omission, not policy: header sums setupOf (mean x price level) while the \"costs most to set up\" lines showed setup.mode; lines now show and sort by setupOf (read ~6-9% higher, line delta = header delta), src/shell/logic/checks.ts; (a) still held as proposal QA16 12-09 deployed 5325: PASS (b) 3/3 runs, $41 light override moved header -$73 and the Light line -$74 (rounding only); evidence research/qa/QA16/retest-run1..3. FINISHED (verify item added to R296).",
+     "key": "R348"
+    },
+    "commits": [
+     {
+      "sha": "27130a476568ad0632f21efd1a2edb373c376d86",
+      "at": "2026-12-09T12:51:17-05:00",
+      "subject": "C38: QA14 results (R344/R345/R346 finished on live 5307, R347 held, R348 reproduced), R349 opened",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "00b75cc638b3e1b3952ac8d5f8207dcb28b2ee3d",
+      "at": "2026-12-09T10:59:20-05:00",
+      "subject": "C38: R346 QA13 queued; R348 opened (preview header / override delta repro)",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "built, never merged",
+   "commitment": {
+    "id": "R369",
+    "key": "R369"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R369",
+     "line": 220,
+     "section": "open",
+     "quality": "free-form row (no fixed columns)",
+     "cells": 4,
+     "shape": "short",
+     "asked": "12-13",
+     "ask": "Adopt the refined round stalks (PL6): make `?roundstalk` the default. Nathan 12-13 (after seeing the PL6 pictures; crypt noted as weakest): \"commit the new round stalks\". Interpreted as default ON, `?roundstalk=0` stays as off switch. (lane PL7) | open",
+     "chat": "",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "",
+     "next": "",
+     "evidenceText": "Adopt the refined round stalks (PL6): make `?roundstalk` the default. Nathan 12-13 (after seeing the PL6 pictures; crypt noted as weakest): \"commit the new round stalks\". Interpreted as default ON, `?roundstalk=0` stays as off switch. (lane PL7) | open",
+     "key": "R369"
+    },
+    "commits": [
+     {
+      "sha": "66ad8ca002929bd93212fc14b7696e1fedf947c3",
+      "at": "2026-12-13T10:37:47-05:00",
+      "subject": "PL7 (R369): round tapered stalks are the default (?roundstalk=0 turns off); cheaper tube for tiny leaves",
+      "work": true,
+      "onMain": false
+     },
+     {
+      "sha": "b8d416989d99d3d3d7658db544b4b29f53a32403",
+      "at": "2026-12-13T09:12:19-05:00",
+      "subject": "C41: record R369 (adopt round stalks) and R370 (plant texture sheet round)",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "failed": [
+     {
+      "ref": "failed/worktree-agent-a1e22b442c5e8ec88-74bfa8245",
+      "sha": "66ad8ca002929bd93212fc14b7696e1fedf947c3",
+      "at": "2026-12-13T10:37:47-05:00",
+      "subject": "PL7 (R369): round tapered stalks are the default (?roundstalk=0 turns off); cheaper tube for tiny leaves",
+      "content": "not-on-main",
+      "titleOnMain": false
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R35",
+    "key": "R35",
+    "lane": "FA2"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R35",
+     "line": 242,
+     "section": "closed",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-14",
+     "ask": "Fish trend toward a flat white body (pygmy cory and others): find the shared cause and fix it for all fish, not per species",
+     "chat": "FA2",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "brief prompts/lane-FA2-fish-washout.md; Nathan 11-14 \"id rather find a blanket fix\"; shots research/screens/FA2/nathan-*; merged build 2039 (Nathan \"Merge as is\": 12 recipes + fish-only light cap); live check pending",
+     "evidenceText": "Fish trend toward a flat white body (pygmy cory and others): find the shared cause and fix it for all fish, not per species - - - brief prompts/lane-FA2-fish-washout.md; Nathan 11-14 \"id rather find a blanket fix\"; shots research/screens/FA2/nathan-*; merged build 2039 (Nathan \"Merge as is\": 12 recipes + fish-only light cap); live check pending",
+     "key": "R35"
+    },
+    "entry": {
+     "stage": "live",
+     "next": "none",
+     "action": "none",
+     "state": "finished",
+     "blocker": null,
+     "verified": "2026-12-04T13:57:14Z",
+     "evidence": [
+      "5340c28a on origin/main and in live build f2035c71",
+      "89063b43 on origin/main and in live build f2035c71"
+     ],
+     "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
+    },
+    "commits": [
+     {
+      "sha": "e732224a20417ab41a8c16352da841ec77dd7b35",
+      "at": "2026-12-03T16:00:33-05:00",
+      "subject": "Control Center correctness: current state only from research/chatgpt/current.json (no regex over history), eleven categories, separate stage/next/state/blocker, decisions typed blocking vs optional; regression fixtures for R288-R290, R23, R27, R35, R104",
+      "work": true,
+      "onMain": true
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "never started",
+   "commitment": {
+    "id": "R98",
+    "key": "R98",
+    "lane": "PM1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R98",
+     "line": 304,
+     "section": "closed",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-16",
+     "ask": "Every gear product drawn from its product photos like the R96 stands (color, sheen, material, shape); ~290 products. Pilot first: 7 hoods + NICREW lights, measured, then quote the full job",
+     "chat": "PM1",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "ON HOLD: Nathan 11-18 \"revisit it on friday\" (11-20) once the week is known; scope visible 94 looks ~10 % weekly vs all ~170 ~16 %; tile pictures to ride with it",
+     "evidenceText": "Every gear product drawn from its product photos like the R96 stands (color, sheen, material, shape); ~290 products. Pilot first: 7 hoods + NICREW lights, measured, then quote the full job - - - ON HOLD: Nathan 11-18 \"revisit it on friday\" (11-20) once the week is known; scope visible 94 looks ~10 % weekly vs all ~170 ~16 %; tile pictures to ride with it",
+     "key": "R98"
+    },
+    "laneShare": {
+     "lane": "PM1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R104",
+    "key": "R104",
+    "lane": "OR1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R104",
+     "line": 310,
+     "section": "closed",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "11-16",
+     "ask": "Fish info screen shows where each fish is from (native range); continent is a selectable filter in the animal picker",
+     "chat": "OR1",
+     "shaCol": "-",
+     "merged": "-",
+     "liveCol": "-",
+     "next": "lane started by C26 11-16",
+     "evidenceText": "Fish info screen shows where each fish is from (native range); continent is a selectable filter in the animal picker - - - lane started by C26 11-16",
+     "key": "R104"
+    },
+    "entry": {
+     "stage": "live",
+     "next": "none",
+     "state": "finished",
+     "blocker": null,
+     "verified": "2026-12-03T21:01:35Z",
+     "evidence": [
+      "e2ac1855 on origin/main and in live build f2035c71"
+     ],
+     "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "commits": [
+     {
+      "sha": "e732224a20417ab41a8c16352da841ec77dd7b35",
+      "at": "2026-12-03T16:00:33-05:00",
+      "subject": "Control Center correctness: current state only from research/chatgpt/current.json (no regex over history), eleven categories, separate stage/next/state/blocker, decisions typed blocking vs optional; regression fixtures for R288-R290, R23, R27, R35, R104",
+      "work": true,
+      "onMain": true
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R287",
+    "key": "R287",
+    "lane": "LZ1"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R287",
+     "line": 393,
+     "section": "closed",
+     "quality": "free-form row (no fixed columns)",
+     "cells": 5,
+     "shape": "short",
+     "asked": "12-03",
+     "ask": "Lazy build-B fish anatomy loading (A3, ChatGPT read-only audit): photofish.ts imported all 143 anatomy JSON (1.4 MB raw) eagerly; now one dynamic import per requested art, all-model path (review, ?photoart) unchanged. Ships only if cold-ab shows a real benefit and no first-picture regression; A3b = picker-open ensureLive pulling most anatomy.",
+     "chat": "LZ1",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "",
+     "next": "REVERTED 12-03: round-2 cold A/B (fixed hook, 5 rounds + throttled) showed no scene at the 10 % rule; code reverted, instrumentation fix and data kept; see research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md Ack 7412738946 (12-04 PR#3 review: revert supported, 0/3 scenes reach 10%; cold-ab residual: shared framebuffer state across GL contexts, 'settled' = any GL call >20 ms; no authorization).",
+     "evidenceText": "Lazy build-B fish anatomy loading (A3, ChatGPT read-only audit): photofish.ts imported all 143 anatomy JSON (1.4 MB raw) eagerly; now one dynamic import per requested art, all-model path (review, ?photoart) unchanged. Ships only if cold-ab shows a real benefit and no first-picture regression; A3b = picker-open ensureLive pulling most anatomy.",
+     "key": "R287"
+    },
+    "entry": {
+     "stage": "closed",
+     "next": "none",
+     "action": "stays reverted; revisit as a stacking candidate under a future performance objective",
+     "state": "backlog",
+     "verified": "2026-12-04T13:55:11Z",
+     "evidence": [
+      "e4926fac revert on main and live",
+      "research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md",
+      "PR#3 comment 7412738946"
+     ],
+     "note": "Nathan 12-04: keep reverted, but wants small gains (2-9%) re-tested as part of stacked fixes"
+    },
+    "commits": [
+     {
+      "sha": "b17171bc3cabd9a0fd7fd7b5df4c8f1706f07f9c",
+      "at": "2026-12-04T08:55:11-05:00",
+      "subject": "Nathan 12-04 decisions: R229 Seneye, R7/R9 closed, R166 deferred, R287 stays reverted; current.json updated",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "e85cefd0fd9afd06057d57fe069c8f095f327970",
+      "at": "2026-12-04T08:52:28-05:00",
+      "subject": "current.json: R287 card reflects the revert and the open follow-up question",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "48dbe3e5cae87e07bc6bd6924f99ad01c6480cc9",
+      "at": "2026-12-04T08:26:24-05:00",
+      "subject": "R287: acknowledge PR#3 review comment 7412738946 (INFO)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "71f5c89e3a81febb6157eed3cb413bb8e7cd6589",
+      "at": "2026-12-04T08:17:58-05:00",
+      "subject": "Review packets: PF2 A1/A2/A4, LZ1 R287 verdict (review-only, do not merge)",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "31a9252ffb0c96b0b06fd6076e7dc6387ad47555",
+      "at": "2026-12-03T15:50:03-05:00",
+      "subject": "Revert A3 lazy anatomy (R287): round-2 cold A/B shows no benefit; keep cold-ab vcanvas fix, --net, data, writeup",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "2e7b145b8cea9a75a933602ce6ff84a07c48446e",
+      "at": "2026-12-03T14:35:55-05:00",
+      "subject": "Workflow guardrails from ChatGPT review (gh#2), R288-R290 map gh#1-#3, R287 note on cold-ab canvas defect; communication infrastructure frozen (Nathan 2026-12-03). Docs only.",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "b9f97725e55b4c793c36001829b3fdc92df8ef8c",
+      "at": "2026-12-03T09:54:17-05:00",
+      "subject": "WIP on claude/la1-lazy-anatomy: 54554976 A3 (R287): lazy per-art anatomy imports in photofish.ts + contract tests",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "aa26d42a956321dbe01832cf2453fa9cbfe0dc7c",
+      "at": "2026-12-03T09:54:17-05:00",
+      "subject": "index on claude/la1-lazy-anatomy: 54554976 A3 (R287): lazy per-art anatomy imports in photofish.ts + contract tests",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "54554976ae10a36a2aaafc9c853b6b9a0f612a7a",
+      "at": "2026-12-03T09:53:19-05:00",
+      "subject": "A3 (R287): lazy per-art anatomy imports in photofish.ts + contract tests",
+      "work": true,
+      "onMain": true
+     }
+    ],
+    "laneShare": {
+     "lane": "LZ1",
+     "count": 1
+    },
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R296",
+    "key": "R296",
+    "lane": "C33"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R296",
+     "line": 403,
+     "section": "closed",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-04",
+     "ask": "Dogfood and check these (single bundled task, Nathan 12-04: no per-item verify rows): R35 fish white wash-out fix, R158 watch mode, R164 behavior relations + tap label, R185 substrate type-then-color picker, R186 substrate brands, R199 3D backgrounds; added 12-05 from live-but-open rows: R8 canister hoses through the cabinet back, R85 glass thickness tied to tank geometry, R134 bundle tank card glass-lid note, R135 kit hood model, R211 rock physics (real mouse drag-release), R215 room realism (room light + contact), R216 pour-substrate brush.; added 12-06 (C35): R300 `?po1=gov20` (motion-time governor budget 20 ms instead of 26; add the address flag on your own tank, orbit the camera, tell us if the softer moving image or the speed gain is worth it; the resting frame should look unchanged; ships only when PO1's code entry is live); added 12-06 (C35) from PE1 R314: B-12 plant eaters (pick goldfish, oscar or silver dollar in \"An animal I want\": no style says \"nothing in it clashes\", live plants in the finish are only anubias, Java fern and floaters; a goldfish/oscar tank with a sword, stem or carpet shows exactly one \"eaten or uprooted\" Caution, gone after swapping to anubias, fern and frogbit; CPO, mystery snail, Bolivian ram, molly and SAE show none) and B-13 substrate identity (opt-in \"show plants that fit\" with CO2 + ferts: a carpet fits on ADA Amazonia, hidden on pea gravel; Peace River, play sand and Eco-Complete read as sand/soil); added 12-06 (C35) from PR1 R315: B-16 your own price per line (Cost and time > \"Your own prices\": type a figure, the line reads \"(your figure)\" and To set up moves; Ctrl+Z or \"Use guess\" restores our guess; Save/reopen and the Share link keep it; print notes \"includes your figure\"; PR1's choices to judge: input lives only in the Cost drawer list, one figure per whole line, Suggest/compare and \"Lower it?\" still price the guess); added 12-06 (C35) from HN1 R313: B-11 (arowana + neon shows a \"Predation not researched\" line and the pill says Not checked, not Problem) and B-22 (Jack Dempsey guard area larger than kribensis; all-mbuna and reef tanks show the high-pH ammonia note, neon + cory none; betta, group and nitrate lines carry their evidence sentence; the nitrate paper was read as abstract only); added 12-06 (C35), Nathan \"add it to the dogfood list i need to check\": R322 B-35 school patch now default ON (watch a danio or tetra school for a couple of minutes: groups should alternate between a tight school and a loose shoal with individuals lagging, an alarm snaps them together; compare with `?shoal=0`); after PE1's default flip, R318 plant advice from the new trait table (a sword and a crypt in a low-tech tank without root tabs are offered; algae risk shows as a note; PAR shown as an estimate). added 12-07 (C36) from PX2 R295: the transmission-texture leak fix is live (frosted or glass-heavy tanks must look the same as before; switching tanks or scenes back and forth should no longer slow the page down over time); added 12-07 (C36), opt-in flags only, nothing changes by default, try on your own address when you have time and tell us what looks wrong: `?pl1` (richer plants; `?pl1d=0.4` default, `?pl1d=1` is the fullest), `?breathe` (gill and mouth pumping; numbers are placeholders, D7), `?detail=1` (fish detail by size; no measurable speed change either way). Source rows keep their history. + (C37 12-08) R338 fish-paused notice never triggered live (8x/20x CPU throttle, 25 s): watch for it on a slow PC; R339 \"Updating the tank\" bar seen only as events: watch for it on a slow rebuild.",
+     "chat": "C33",
+     "shaCol": "-",
+     "merged": "live",
+     "liveCol": "live",
+     "next": "Nathan dogfoods on tanklook.com and reports only what looks wrong; R299 (Haiku assistant, see bridge steps) folded in 12-04. 12-09 C37 (R343, live 5265): \"No design fits\" card buttons on their own lines; oscar fit action lists 63 tanks; File > New no prompt after Save + reload (still asks after an edit); no gallery 404s in Animals; plants-only Discover Apply leaves light/filter/heater/lid alone; Habitat \"Add a hang-on-back filter\" clears \"Filter not chosen\" on an animal-door betta.; added 12-09 by C38: QA10 per-component gear lines in Discover preview (R344), QA11 truthful delete outcome (R345), QA13 owned gear costs $0 in header/cost panel (R346), all live 5307 QA16 verify items (+ R349 on live 5340 QA18: Discover Apply with not-owned filter/heater updates gear.*.use, Undo/Redo follow): R344 preview wording \"no light (room light only)\"; R348b a price override moves the cost line and the header by the same amount.",
+     "evidenceText": "Dogfood and check these (single bundled task, Nathan 12-04: no per-item verify rows): R35 fish white wash-out fix, R158 watch mode, R164 behavior relations + tap label, R185 substrate type-then-color picker, R186 substrate brands, R199 3D backgrounds; added 12-05 from live-but-open rows: R8 canister hoses through the cabinet back, R85 glass thickness tied to tank geometry, R134 bundle tank card glass-lid note, R135 kit hood model, R211 rock physics (real mouse drag-release), R215 room realism (room light + contact), R216 pour-substrate brush.; added 12-06 (C35): R300 `?po1=gov20` (motion-time governor budget 20 ms instead of 26; add the address flag on your own tank, orbit the camera, tell us if the softer moving image or the speed gain is worth it; the resting frame should look unchanged; ships only when PO1's code entry is live); added 12-06 (C35) from PE1 R314: B-12 plant eaters (pick goldfish, oscar or silver dollar in \"An animal I want\": no style says \"nothing in it clashes\", live plants in the finish are only anubias, Java fern and floaters; a goldfish/oscar tank with a sword, stem or carpet shows exactly one \"eaten or uprooted\" Caution, gone after swapping to anubias, fern and frogbit; CPO, mystery snail, Bolivian ram, molly and SAE show none) and B-13 substrate identity (opt-in \"show plants that fit\" with CO2 + ferts: a carpet fits on ADA Amazonia, hidden on pea gravel; Peace River, play sand and Eco-Complete read as sand/soil); added 12-06 (C35) from PR1 R315: B-16 your own price per line (Cost and time > \"Your own prices\": type a figure, the line reads \"(your figure)\" and To set up moves; Ctrl+Z or \"Use guess\" restores our guess; Save/reopen and the Share link keep it; print notes \"includes your figure\"; PR1's choices to judge: input lives only in the Cost drawer list, one figure per whole line, Suggest/compare and \"Lower it?\" still price the guess); added 12-06 (C35) from HN1 R313: B-11 (arowana + neon shows a \"Predation not researched\" line and the pill says Not checked, not Problem) and B-22 (Jack Dempsey guard area larger than kribensis; all-mbuna and reef tanks show the high-pH ammonia note, neon + cory none; betta, group and nitrate lines carry their evidence sentence; the nitrate paper was read as abstract only); added 12-06 (C35), Nathan \"add it to the dogfood list i need to check\": R322 B-35 school patch now default ON (watch a danio or tetra school for a couple of minutes: groups should alternate between a tight school and a loose shoal with individuals lagging, an alarm snaps them together; compare with `?shoal=0`); after PE1's default flip, R318 plant advice from the new trait table (a sword and a crypt in a low-tech tank without root tabs are offered; algae risk shows as a note; PAR shown as an estimate). added 12-07 (C36) from PX2 R295: the transmission-texture leak fix is live (frosted or glass-heavy tanks must look the same as before; switching tanks or scenes back and forth should no longer slow the page down over time); added 12-07 (C36), opt-in flags only, nothing changes by default, try on your own address when you have time and tell us what looks wrong: `?pl1` (richer plants; `?pl1d=0.4` default, `?pl1d=1` is the fullest), `?breathe` (gill and mouth pumping; numbers are placeholders, D7), `?detail=1` (fish detail by size; no measurable speed change either way). Source rows keep their history. + (C37 12-08) R338 fish-paused notice never triggered live (8x/20x CPU throttle, 25 s): watch for it on a slow PC; R339 \"Updating the tank\" bar seen only as events: watch for it on a slow rebuild. - live live Nathan dogfoods on tanklook.com and reports only what looks wrong; R299 (Haiku assistant, see bridge steps) folded in 12-04. 12-09 C37 (R343, live 5265): \"No design fits\" card buttons on their own lines; oscar fit action lists 63 tanks; File > New no prompt after Save + reload (still asks after an edit); no gallery 404s in Animals; plants-only Discover Apply leaves light/filter/heater/lid alone; Habitat \"Add a hang-on-back filter\" clears \"Filter not chosen\" on an animal-door betta.; added 12-09 by C38: QA10 per-component gear lines in Discover preview (R344), QA11 truthful delete outcome (R345), QA13 owned gear costs $0 in header/cost panel (R346), all live 5307 QA16 verify items (+ R349 on live 5340 QA18: Discover Apply with not-owned filter/heater updates gear.*.use, Undo/Redo follow): R344 preview wording \"no light (room light only)\"; R348b a price override moves the cost line and the header by the same amount.",
+     "key": "R296"
+    },
+    "entry": {
+     "stage": "live",
+     "next": "none",
+     "action": "Nathan 12-14 accepted: look when convenient, report only what looks wrong; silence = fine, rows stay closed (event D-20261214172328-r29uxo)",
+     "state": "finished",
+     "decision": "accepted",
+     "blocker": null,
+     "verified": "2026-12-15T12:27:45Z",
+     "evidence": [
+      "all six merged and in live build f2035c71 or later (see each row)",
+      "R299 folded in 12-04 (ready/ai1-assistant-b0d72971)",
+      "Nathan accept_ai click D-20261214172328-r29uxo 2026-12-14T17:23Z"
+     ],
+     "question": "Dogfood and check these six shipped changes on the live site: R35 fish no longer wash out to white; R158 watch mode; R164 fish behavior and tap label; R185 substrate type-then-color picker and clown puke; R186 real substrate brands; R199 3D backgrounds. Anything wrong? Also R299: the plan-backed Haiku assistant (after it deploys: run npm run assistant:bridge, then open the printed link; steps in research/assistant/BRIDGE.md).",
+     "recommendation": "Look at each on tanklook.com when convenient; tell me only what looks wrong. Silence means they are fine and the rows stay closed.",
+     "reason": "Each is merged and live; only a human look at the visual result is left.",
+     "tier": 1
+    },
+    "commits": [
+     {
+      "sha": "d29d6c84f1cbfd357cd7aedf0edf1f57d537fb92",
+      "at": "2026-12-15T07:33:07-05:00",
+      "subject": "C41: record R296 accept_ai (D-20261214172328-r29uxo)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "78e73375540f974eebf8a6ec291e99d2ab903516",
+      "at": "2026-12-15T12:29:10Z",
+      "subject": "queue: merge ready/state-R296-C41-87db5c43",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "87db5c43282e793b8ccd2961fdac83d8427f390d",
+      "at": "2026-12-15T07:27:59-05:00",
+      "subject": "state: R296 next,action,state,decision,evidence [C41]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "0ba24ce5a7ff5695d680d9847c383401cdc748f8",
+      "at": "2026-12-09T12:31:03-05:00",
+      "subject": "C38: rows for PX5, NR3 live, QA10/11/13 live 5307, R296 dogfood items",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "0244a2fed663671d2857329ee2affb26662714b8",
+      "at": "2026-12-08T21:07:11-05:00",
+      "subject": "C37: R343 QA9 queued, QA6-8 live 5265, dogfood items to R296",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "4aca352b5eae7a3664a65f5b980054d845ca9f98",
+      "at": "2026-12-08T14:50:47-05:00",
+      "subject": "C37: close R338 (GQ1) and R339 (LI1) on live 5228 with VL1 shots; unseen pieces added to R296",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "56736f74f19c4c220de4a0d4f30a2038a940803e",
+      "at": "2026-12-07T14:18:30-05:00",
+      "subject": "R296: add C36 verify-on-live items (transmission leak fix, opt-in flags pl1 / breathe / detail)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "56a3c7e94eec7bd3f243874ad2f1c4e26d54eb5e",
+      "at": "2026-12-06T05:35:43-05:00",
+      "subject": "Nathan D1/D3/D4/D5 rulings recorded; R296 adds shoal + trait-table checks (docs only, C35)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "eee944f994c5e4763d831c5791052d1ea5fb29c8",
+      "at": "2026-12-06T04:15:49-05:00",
+      "subject": "PE1 live check (R296): scene generator for scripts/pe1-live-shots.mjs; export fixtureSetup from the matrix harness",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "0b5fadbed2db25cce316afe85e466bc8a6e9d4a7",
+      "at": "2026-12-06T04:15:31-05:00",
+      "subject": "PE1 live check (R296): headless-Chrome script, shots and raw results against tanklook.com build 4782: B-12, B-13, B-23 s1 pass; Discover Fill Plants still proposes rooted plants for goldfish",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "0a8d117ecab727d519052d22d2768494c47173c7",
+      "at": "2026-12-06T04:07:05-05:00",
+      "subject": "R296: add HN1 B-11/B-22 dogfood checks (docs only, C35)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "9a948937051a17e4f11bdf88f07240fca39138ce",
+      "at": "2026-12-06T03:31:59-05:00",
+      "subject": "R296: add PR1 B-16 price override dogfood checks (docs only, C35)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "07c12fd60a21e94f4b0f62b5b972e87da29cc3d3",
+      "at": "2026-12-06T00:54:15-05:00",
+      "subject": "R296: add PE1 B-12/B-13 dogfood checks (docs only, C35)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "472da30faf1b49cf2fc1fe451d0b1f8bdf17ebd7",
+      "at": "2026-12-05T21:59:52-05:00",
+      "subject": "R300 pick gov20 only; R312 standing backlog objective; R313-R316 lanes; R296 gov20 dogfood (docs only, C35)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "1d4e08eb6fa9c8bb71ed4b3b32f9fe1c45d3b53f",
+      "at": "2026-12-06T02:35:29Z",
+      "subject": "queue: merge ready/state-R296-C34-7b365b50",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "7b365b50beafac90396737ab8b3be95b9aa701e8",
+      "at": "2026-12-05T21:35:11-05:00",
+      "subject": "state: R296 action [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "faf2d0cde2065fece5cb0ada6d81e973649e215a",
+      "at": "2026-12-05T23:32:13Z",
+      "subject": "queue: merge ready/state-R296-C34-f55311ae",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "f55311ae5fce32e01ec8041168772a7924dc5ca6",
+      "at": "2026-12-05T18:31:31-05:00",
+      "subject": "state: R296 action [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "c72f49bf8854213ed524fbd3249b9bda021036cf",
+      "at": "2026-12-05T19:32:00Z",
+      "subject": "queue: merge ready/state-R296-C33-11cd1073",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "11cd107315dd50a3030badf8ca264ce2071167ce",
+      "at": "2026-12-05T14:31:14-05:00",
+      "subject": "state: R296 action [C33]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "74684a21426c45e1d000447c2648ed5efd77acda",
+      "at": "2026-12-05T14:30:49-05:00",
+      "subject": "requests: bundle 7 live-but-open rows into R296 dogfood, close R231, log PR#3 review ids (C33 check 12-05)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "1ef59d9d3754cdf2ef9b2ac8c5df0c94c4353c67",
+      "at": "2026-12-04T10:08:19-05:00",
+      "subject": "R299 folded into the single dogfood task R296 (Nathan: one dogfood row)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "99446835f67c36c729228a3be305cfd986ac1d5b",
+      "at": "2026-12-04T08:57:14-05:00",
+      "subject": "R296: single Dogfood and check these task replaces six verify rows; standing bundling rule (Nathan 12-04)",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R301",
+    "key": "R301"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R301",
+     "line": 406,
+     "section": "closed",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-04",
+     "ask": "Operational state: static lanes.json, derived execution state, state-set fast lane (light lane, no train/deploy), discrepancy-based staleness (Nathan 12-04: \"Authorized. Proceed with retiring dynamic lane status ...\"). Implemented e5aa95b9 (build 4419); report research/chatgpt/CC33-operational-state-writeup-2026-12-04.md; ChatGPT review via scripts/review-submit.sh; CC1 dashboard adaptation in progress",
+     "chat": "",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "",
+     "next": "PR#3 review 7421615293 (12-04): stale-retry + cross-field findings fixed in 9ad3b7d83 (landed). Finished 12-05.",
+     "evidenceText": "Operational state: static lanes.json, derived execution state, state-set fast lane (light lane, no train/deploy), discrepancy-based staleness (Nathan 12-04: \"Authorized. Proceed with retiring dynamic lane status ...\"). Implemented e5aa95b9 (build 4419); report research/chatgpt/CC33-operational-state-writeup-2026-12-04.md; ChatGPT review via scripts/review-submit.sh; CC1 dashboard adaptation in progress    PR#3 review 7421615293 (12-04): stale-retry + cross-field findings fixed in 9ad3b7d83 (landed). Finished 12-05.",
+     "key": "R301"
+    },
+    "entry": {
+     "next": "none",
+     "action": "none",
+     "state": "finished",
+     "stage": "verifying",
+     "verified": "2026-12-05T19:29:00Z",
+     "blocker": null,
+     "note": "12-05: review fixes landed (9ad3b7d83). Not observed yet: a state update during a running train; CC1 dashboard view"
+    },
+    "commits": [
+     {
+      "sha": "0616339c56bdcfc158b6488e5a4126c51223b180",
+      "at": "2026-12-05T19:29:28Z",
+      "subject": "queue: merge ready/state-R301-C33-998e216f",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "998e216f110268fb3b6af21a1599af5b66566739",
+      "at": "2026-12-05T14:29:02-05:00",
+      "subject": "state: R301 next,action,state,blocker,note [C33]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "5289def4d45a0ce4083e54ab9c36e5d6e39bebf2",
+      "at": "2026-12-04T19:56:08Z",
+      "subject": "queue: merge ready/state-R301-C33-4855173a",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "4855173ad863af5cce89e501961507f4fe491d86",
+      "at": "2026-12-04T14:55:27-05:00",
+      "subject": "state: R301 next,action,state,blocker [C33]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "1ff3bc540452148c40b91cc26867ca6c02f39746",
+      "at": "2026-12-04T14:54:44-05:00",
+      "subject": "R301 review fixes: state-set stale-retry by ancestry, merged-record validation, wake unverified; review watcher accepts the queue-merge sha (R299/R301 provenance); decision: ship PF2 WeakRef fix",
+      "work": true,
+      "onMain": true
+     },
+     {
+      "sha": "9d5d01934a88a1263652ef91c0cb04c5d96e7386",
+      "at": "2026-12-04T19:14:34Z",
+      "subject": "queue: merge ready/state-R301-C33-1a310212",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "41f1e702a9efa813bb1afeb35ec2d67e2eb8c746",
+      "at": "2026-12-04T14:14:15-05:00",
+      "subject": "Review packet: C33 R301 (2026-12-04)",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "1a310212bdfe0f2d8734fd9a30f4e2c5299b4d07",
+      "at": "2026-12-04T14:13:38-05:00",
+      "subject": "state: R301 next,action,state,stage [C33]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "65a0420c674d9d317d12d92f668a69f27ad53b13",
+      "at": "2026-12-04T13:57:26-05:00",
+      "subject": "R301 operational-state writeup, raw data, requests row",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "control",
+   "commitment": {
+    "id": "R302",
+    "key": "R302"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R302",
+     "line": 407,
+     "section": "closed",
+     "quality": "ok",
+     "cells": 8,
+     "shape": "open8",
+     "asked": "12-04",
+     "ask": "Audit sprint (8 Fable lanes, read-only): docs research/sprint-2026-12-04/L1-L8; summary research/chatgpt/SPRINT-audit-summary-writeup-2026-12-04.md; ChatGPT review 7423703350 (order: persistence/save honesty first, then stocking+plant honesty, checklist + one real-user test, then diversity/cadence with fixtures; owner decisions: stocking-gate policy, preview Save semantics, first door, telemetry). Next: consolidated BACKLOG.md in a fresh coordinator chat",
+     "chat": "",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "",
+     "next": "",
+     "evidenceText": "Audit sprint (8 Fable lanes, read-only): docs research/sprint-2026-12-04/L1-L8; summary research/chatgpt/SPRINT-audit-summary-writeup-2026-12-04.md; ChatGPT review 7423703350 (order: persistence/save honesty first, then stocking+plant honesty, checklist + one real-user test, then diversity/cadence with fixtures; owner decisions: stocking-gate policy, preview Save semantics, first door, telemetry). Next: consolidated BACKLOG.md in a fresh coordinator chat    ",
+     "key": "R302"
+    },
+    "entry": {
+     "next": "none",
+     "action": "Backlog done and approved (Tier 1, 4 owner decisions, B-10/15/20/21, R309-R311); each remaining Tier 2+ item needs its own objective approval",
+     "state": "finished",
+     "stage": "verifying",
+     "verified": "2026-12-06T02:45:44Z",
+     "evidence": [
+      "research/sprint-2026-12-04/BACKLOG.md"
+     ],
+     "blocker": null
+    },
+    "commits": [
+     {
+      "sha": "538d12f4e3bc0b41102858f6e29b4c929ac1edb6",
+      "at": "2026-12-10T20:06:31-05:00",
+      "subject": "Review packet: SPRINT2 R302 (2026-12-10)",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "730f9838ff793bab615886ce769610e5fb048df1",
+      "at": "2026-12-06T02:46:50Z",
+      "subject": "queue: merge ready/state-R302-C34-8f245637",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "8f245637642468a741ce0611a1fa7c6e87053495",
+      "at": "2026-12-05T21:46:06-05:00",
+      "subject": "state: R302 next,action,state,blocker [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "af4950ac18e1bfe4a2798c212f195d687022b7d0",
+      "at": "2026-12-05T14:51:47-05:00",
+      "subject": "Review packet: C34 R302 (2026-12-05)",
+      "work": false,
+      "onMain": false
+     },
+     {
+      "sha": "4d67d8fdd212fe2accf8525098be33874ebb006a",
+      "at": "2026-12-05T19:51:45Z",
+      "subject": "queue: merge ready/state-R302-C34-6ec3cbba",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "6ec3cbbadf9d55b1ce9238f6afc6e05576283186",
+      "at": "2026-12-05T14:51:09-05:00",
+      "subject": "state: R302 next,action,state,evidence [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "d042f4f6c0f51624541b65dbe5e44630575e109d",
+      "at": "2026-12-05T14:49:29-05:00",
+      "subject": "R302 writeup for ChatGPT (docs only, C34)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "f7ec441f23a37b978f3c2cc46cb0c383bd73b075",
+      "at": "2026-12-05T14:47:54-05:00",
+      "subject": "R302: consolidated audit backlog + independent challenge passes (docs only, C34)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "4622d374404c8ec511e29ed95145542bf8442cf7",
+      "at": "2026-12-05T19:40:44Z",
+      "subject": "queue: merge ready/state-R302-C34-ab36a4dd",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "ab36a4ddc89f57a12fad23749e0e663e580c64e4",
+      "at": "2026-12-05T14:40:08-05:00",
+      "subject": "state: R302 action,state [C34]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "448ed3ecbe44d918bed55cd3bd7e3555ec1a1dc3",
+      "at": "2026-12-05T14:34:40-05:00",
+      "subject": "Coordinator handoff C33 -> C34 (R302 backlog next); archive old coordinator sections; coordinator-34 brief",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "e1a5efb1dfe0535dc22f528a129ed24728cb15b8",
+      "at": "2026-12-04T20:45:44Z",
+      "subject": "queue: merge ready/state-R302-C33-a7ad0dca",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "a7ad0dca05dc8e85109747dde651a0733417cd78",
+      "at": "2026-12-04T15:45:14-05:00",
+      "subject": "state: R302 next,action,state,stage [C33]",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "e2b95a883de429435d612e3ace100e0a96c2028d",
+      "at": "2026-12-04T15:44:50-05:00",
+      "subject": "R302 audit sprint row (ChatGPT review 7423703350 acknowledged)",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "b96f05ef0a84cd076e1058914fa76a43fd9a59ee",
+      "at": "2026-12-04T15:40:25-05:00",
+      "subject": "Review packet: SPRINT R302 (2026-12-04)",
+      "work": false,
+      "onMain": false
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  },
+  {
+   "group": "never started",
+   "commitment": {
+    "id": "R386",
+    "key": "R386"
+   },
+   "evidence": {
+    "now": "2026-12-15T20:56:00Z",
+    "row": {
+     "id": "R386",
+     "line": 415,
+     "section": "closed",
+     "quality": "ok",
+     "cells": 4,
+     "shape": "closed4",
+     "asked": "",
+     "ask": "12-15",
+     "chat": "",
+     "shaCol": "",
+     "merged": "",
+     "liveCol": "live build Lock controls move into the generation/change menu (explore), hierarchical, to unclutter the UI. Nathan 12-15: \"wouldnt it make more sense to just have the lock toggles be in the menu where you select what kind of generation or change you are doing? Like the explore menu? I am trying to unclutter the UI.\" / \"I just think the hardscape should be able to be locked as a whole, or if you want to get more granular you can expand the hardscape into substrate, and individual items in the tank you can independently choose not to touch with the changes. The stocking would be done exactly like this. You can keep the whole stocking on or off, or expnd it and keep some animals and let the tool replace others.\" Design only first (pictures of today's lock controls and a mock of a collapsible Keep tree: Hardscape > substrate / items; Stocking > animals); Nathan approves before build. Relates to R373 (System Evaluation, QA40).",
+     "next": "recs accepted 12-15 (decisions.md); Nathan asked again 12-15 (\"what happened to moving all the locks to the actual discover tab?\"); design lane KT1 started 12-15",
+     "evidenceText": "recs accepted 12-15 (decisions.md); Nathan asked again 12-15 (\"what happened to moving all the locks to the actual discover tab?\"); design lane KT1 started 12-15",
+     "key": "R386"
+    },
+    "commits": [
+     {
+      "sha": "b88ff96ca5052959b2ffe958c0ee5a562f5e61a4",
+      "at": "2026-12-15T13:53:10-05:00",
+      "subject": "C42: record Nathan 12-15 clarifications, reconcile R330 backlog from the research issues, R386 recs",
+      "work": false,
+      "onMain": true
+     },
+     {
+      "sha": "e9acbd8f6be46cf04f2879ded424dfbbeef37512",
+      "at": "2026-12-15T13:50:55-05:00",
+      "subject": "C42: log R386 (lock toggles in the explore menu, hierarchical keep tree)",
+      "work": false,
+      "onMain": true
+     }
+    ],
+    "readErrors": [
+     {
+      "source": "live",
+      "problem": "deployed version unknown; live status is not concluded"
+     }
+    ]
+   }
+  }
+ ]
+}
