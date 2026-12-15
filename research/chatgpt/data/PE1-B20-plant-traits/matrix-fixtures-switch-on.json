@@ -3,6 +3,11 @@
   "id": "ex-planted",
   "changed": [
    {
+    "path": "plants.fit.carpet",
+    "off": "struggles (needs liquid ferts; needs sand, fine gravel or soil to root in)",
+    "on": "struggles (needs sand, fine gravel or soil to root in)"
+   },
+   {
     "path": "plants.fit.stem",
     "off": "plainer (stays sparse and leggy without CO2)",
     "on": "thrives"
@@ -19,6 +24,11 @@
  {
   "id": "ex-iwagumi",
   "changed": [
+   {
+    "path": "plants.fit.carpet",
+    "off": "struggles (needs liquid ferts; needs sand, fine gravel or soil to root in)",
+    "on": "struggles (needs sand, fine gravel or soil to root in)"
+   },
    {
     "path": "plants.fit.grass",
     "off": "struggles (needs root tabs in plain gravel or sand)",
@@ -53,7 +63,13 @@
  },
  {
   "id": "ex-terrarium",
-  "changed": [],
+  "changed": [
+   {
+    "path": "plants.fit.carpet",
+    "off": "struggles (needs liquid ferts)",
+    "on": "plainer (stays sparse and leggy without CO2)"
+   }
+  ],
   "gapsOff": 0,
   "gapsOn": 0
  },
@@ -184,9 +200,19 @@
   "id": "st-danio",
   "changed": [
    {
+    "path": "gen.finishLush[1]",
+    "off": "plant:crypt x2",
+    "on": "plant:carpet x5"
+   },
+   {
+    "path": "gen.finishLush[2]",
+    "off": "plant:grass x3",
+    "on": "plant:crypt x2"
+   },
+   {
     "path": "gen.finishLush[3]",
     "off": "plant:sagittaria x6",
-    "on": "plant:hairgrass x5"
+    "on": "plant:grass x3"
    },
    {
     "path": "gen.finishLush[4]",
@@ -474,14 +500,24 @@
     "on": "plant:sword x2"
    },
    {
+    "path": "verdict.pill",
+    "off": "Caution",
+    "on": "Compatible"
+   },
+   {
     "path": "verdict.cats.Environment: Caution[0]",
     "off": "2 Carpet patch: needs CO2",
-    "on": "2 Carpet patch: needs ferts"
+    "on": "(absent)"
    },
    {
     "path": "gen.finishLush[5]",
     "off": "(absent)",
     "on": "stone:lava x7"
+   },
+   {
+    "path": "verdict.cats.Environment: Compatible",
+    "off": "(absent)",
+    "on": "[]"
    }
   ],
   "gapsOff": 0,
@@ -511,14 +547,24 @@
     "on": "plant:sword x2"
    },
    {
+    "path": "verdict.pill",
+    "off": "Caution",
+    "on": "Compatible"
+   },
+   {
     "path": "verdict.cats.Environment: Caution[0]",
     "off": "2 Carpet patch: needs CO2",
-    "on": "2 Carpet patch: needs ferts"
+    "on": "(absent)"
    },
    {
     "path": "gen.finishLush[5]",
     "off": "(absent)",
     "on": "stone:lava x7"
+   },
+   {
+    "path": "verdict.cats.Environment: Compatible",
+    "off": "(absent)",
+    "on": "[]"
    }
   ],
   "gapsOff": 0,
@@ -566,12 +612,22 @@
    {
     "path": "verdict.cats.Environment: Caution[0]",
     "off": "Carpet patch: needs CO2",
-    "on": "Carpet patch: needs ferts"
+    "on": "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)"
+   },
+   {
+    "path": "verdict.cats.Environment: Caution[1]",
+    "off": "High water-change maintenance to hold nitrate near 40 ppm (see the nitrate line)",
+    "on": "(absent)"
    },
    {
     "path": "plants.fit.anacharis",
     "off": "harmed (water over 78 °F stresses it)",
     "on": "thrives"
+   },
+   {
+    "path": "plants.fit.carpet",
+    "off": "struggles (needs liquid ferts; needs sand, fine gravel or soil to root in)",
+    "on": "struggles (needs sand, fine gravel or soil to root in)"
    },
    {
     "path": "plants.fit.crypt",

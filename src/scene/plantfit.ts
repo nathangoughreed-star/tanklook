@@ -52,7 +52,8 @@ const TOO_BRIGHT = 1.4; // a plant takes this much over its range before it coun
  *  50 PAR, RESPONSE.harm.brightPar) still struggles. The borderline light state (B-23 stage 2) is held with LM2. */
 const shadeBright = (variant: string, n: NonNullable<(typeof NEEDS)[string]>): boolean => !isCoralNeed(n) && (n as PlantNeed).band === 'low' && RESPONSE[variant]?.harm?.brightPar === undefined;
 export function outcomeOf(variant: string, par: number, care: GrowFeed): Outcome {
-  if (traitsOn()) { const o = traitOutcome(variant, par, care); if (o) return o; } // B-20: a view of the one trait evaluation, behind the switch (default off)
+  // B-20: a view of the one trait evaluation (on by default since 2026-12-06; ?traits=0 is the off-ramp). A plant with a sourced HARD bright limit (marimo, RESPONSE.harm.brightPar) keeps its old rule until the table carries that limit.
+  if (traitsOn() && RESPONSE[variant]?.harm?.brightPar === undefined) { const o = traitOutcome(variant, par, care); if (o) return o; }
   const n = needOf(variant);
   if (!n || isLand(n)) return OK;
   const [lo, hi] = parRange(n), min = minPar(variant);
