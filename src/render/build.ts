@@ -2000,9 +2000,14 @@ function addContents(b: BuiltTank, S: TankSetup, T: Tank, selId: Sel, selItem: S
     animal(f, (m, w, h) => { m.userData.id = f.id; if (isSel(selId, f.id)) m.add(outline(w, h)); objs.push(m); meshes.push(m); }, o => { if (o) objs.push(o); });
     return part(key, objs, meshes);
   };
+  // R388: one animal that cannot be drawn (its model is missing or not loaded yet) is left out; it used to abort the whole build, so the tank never
+  // appeared. The key is marked so the empty part is never reused: the next build tries the animal again.
+  const safeFishPart = (f: Fish, key: string): Part => {
+    try { return fishPart(f, key); } catch (e) { console.error(`animal not drawn: ${f.species}`, e); return part(key + '!failed', [], []); }
+  };
   b.fishParts = (bare ? [] : S.fish).map(f => {
     const key = 'f' + JSON.stringify(f) + (isSel(selId, f.id) ? '*' : '') + (f.surface === 'hardscape' ? hardKey + (sitsOnLeaves(f) ? leafKey : '') : f.surface === 'under' ? leafKey : '') + (f.surface === 'glass' ? wallKey : '');
-    return take(key) ?? fishPart(f, key);
+    return take(key) ?? safeFishPart(f, key);
   });
   b.fishMeshes = b.fishParts.flatMap(p => p.meshes);
   for (const p of b.itemParts) for (const o of p.objs) o.userData.part = o.userData.plant ? PART.plants : o.userData.coral ? PART.animals : p.meshes.length ? PART.hardscape : PART.ground; // no meshes: the roots

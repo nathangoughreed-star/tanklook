@@ -36,7 +36,7 @@ function AqRow({ S }: { S: TankSetup }) {
 }
 
 /** SX1 (R152): "Who fills it?" under a bar: each species' points of the bar, biggest first, with the plain-words reasons. Built only when opened. */
-function Who({ b }: { b: HabitatView['bars'][number] }) {
+export function Who({ b }: { b: HabitatView['bars'][number] }) {
   const [open, setOpen] = useState(false);
   if (!b.why) return null;
   const w = open ? b.why() : undefined;
@@ -208,6 +208,7 @@ function Cost({ v, bundle, onBuy, onPrice, onShow }: { v: CostView | null; bundl
       <Prices v={v.prices} onPrice={onPrice} />
       {ask && bundle ? <ApplyConfirm plan={ask} onNo={() => setAsk(null)} onYes={() => { bundle.apply(ask); setAsk(null); }} /> : null}
       {v.gearSales ? <div class="hint">{v.gearSales.n === 1 ? '1 gear sale fits' : `${v.gearSales.n} gear sales fit`} this tank{v.gearSales.first ? `, such as ${v.gearSales.first.title} (${v.gearSales.first.off}% off)` : ''}: see On sale now in Equipment.</div> : null}
+      {v.bundleNote ? <div class="hint" data-bundle>{v.bundleNote}</div> : null}
       {v.notChosen ? <div class="hint warn" data-notchosen>{v.notChosen}. The price above leaves {v.notChosen.includes(' and ') ? 'them' : 'it'} out.</div> : null}
       {v.basics?.length ? <div class="hint warn" data-incomplete><b>{v.incomplete}.</b> The price above leaves them out:<ul class="dlist money">{v.basics.map(b => <li><span>{b.label}: not chosen yet</span><b>{b.usd ? `about ${`$${b.usd}`}` : 'with water changes'}</b></li>)}</ul></div> : null}
       <LowerIt v={v} />
@@ -284,7 +285,7 @@ export function DrawerBody({ id, model }: { id: CheckId; model: ChecksModel }) {
 }
 
 export function Drawer({ id, model, onClose, onFix, bundle, onBuy, onPrice, onShowPlanting, propNote }: { propNote?: string; id: CheckId; model: ChecksModel; onClose: () => void; onFix?: (p: FixPlan) => void; bundle?: BundleApply; onBuy?: (variant: string, n: number | undefined) => void; onPrice?: (key: string, usd: number | undefined) => void; onShowPlanting?: (on: boolean) => void }) {
-  const title = CHECKS.find(c => c.id === id)!.title;
+  const title = id === 'system' ? 'System Evaluation' : CHECKS.find(c => c.id === id)!.title;
   return (
     <aside class="drawer" aria-label={title}>
       <div class="sec-head"><h2>{title}</h2><button type="button" class="btn icon ghost" title="Close (Esc)" aria-label="Close" onClick={onClose}><Icon name="x" /></button></div>

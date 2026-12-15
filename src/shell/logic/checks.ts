@@ -38,11 +38,12 @@ import { rowFixesOf } from './needFix';
 import { lifeSupportOf, notChosenLine, type Missing } from '../../scene/lifeSupport';
 import { needWarnOn } from '../../scene/needwarn';
 import { basicsOf, incompleteLine, type Basic } from '../../scene/basics';
+import type { Evaluation } from '../../scene/issues/model';
 import { verdictOf, type Issue, type Verdict } from '../../scene/verdict';
 
 /** One look for every status pill in the shell (tokens.css .pill). */
 export type Tone = 'ok' | 'warn' | 'bad' | 'neutral' | 'accent';
-export type CheckId = 'habitat' | 'cost' | 'water' | 'notes';
+export type CheckId = 'habitat' | 'cost' | 'water' | 'notes' | 'system';
 export const CHECKS: { id: CheckId; title: string }[] = [
   { id: 'habitat', title: 'Habitat check' }, { id: 'cost', title: 'Cost and time' }, { id: 'water', title: 'Water' }, { id: 'notes', title: 'Notes' },
 ];
@@ -112,7 +113,19 @@ export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMe
 export function demandFor(S: TankSetup, active: number, P: UserProfile): Demand {
   return demandOf(S, P, { kit: pinnedKit(S, active, P), parts: gearParts(S), plantBundle: plantBundleOpt(S) });
 }
+/** R389: a tank priced as a bundle: the advertised price, and what the total adds for things the bundle does not include. */
+export function bundleSplit(D: Demand): { price: string; more?: string; what: string[] } | undefined {
+  const kit = D.items.find(i => i.key === 'kit'); if (!kit) return undefined;
+  const p = Math.round(setupOf(kit)), rest = D.items.filter(i => i !== kit && setupOf(i) >= 0.5).sort((a, b) => setupOf(b) - setupOf(a)), more = Math.round(D.totals.setupUsd) - p;
+  return { price: usd(p), ...(more >= 1 ? { more: usd(more) } : {}), what: rest.map(i => i.label.replace(/ \([^)]*\)$/, '').replace(/ \/ .*$/, '')) };
+}
+export function bundleCostNote(D: Demand): string {
+  const b = bundleSplit(D); if (!b) return '';
+  return b.more ? `The bundle is ${b.price}; the total also counts ${b.more} for what it does not include: ${b.what.slice(0, 6).map(w => w[0].toLowerCase() + w.slice(1)).join(', ')}${b.what.length > 6 ? ' and more' : ''}.` : `The bundle is ${b.price}.`;
+}
 export interface CostView {
+  /** R389: the bundle's own price and the rest, when the tank is priced as one */
+  bundle?: { price: string; more?: string; what: string[] }; bundleNote?: string;
   /** DL1: the one bundle worth a line (same tank, saves money, read within 14 days) and how many gear sales fit */
   /** HV: "Not chosen yet: a heater" when the animals need gear the price leaves out (scene/lifeSupport.ts) */
   notChosen?: string;
@@ -174,6 +187,7 @@ export function costView(D: Demand, k = 8, ctx?: { S: TankSetup; P: UserProfile 
     ...(ctx && basicsOf(ctx.S, ctx.P).length ? (b => ({ incomplete: incompleteLine(b), basics: b }))(basicsOf(ctx.S, ctx.P)) : {}),
     ...(deal ? { deal } : {}), ...(gs?.n ? { gearSales: gs } : {}), ...(D.atPlanting ? { planting: plantingView(D.atPlanting) } : {}),
     prices: D.items.filter(i => i.setup && (i.yours || setupOf(i) >= 0.5)).map(i => ({ key: i.key, label: (i.label.replace(/ \(your figure\)$/, '').replace('; your figure)', ')')) + (i.n && i.n > 1 ? ` × ${i.n}` : ''), usd: Math.round(setupOf(i)), guess: Math.round(i.guessUsd ?? setupOf(i)), yours: !!i.yours })),
+    ...(bundleSplit(D) ? { bundle: bundleSplit(D), bundleNote: bundleCostNote(D) } : {}),
     setup: usd(t.setupUsd), monthly: `${usd(t.upkeepUsdMo)}/mo`, minutes: `${fmtMin(t.minPerWeek)}/wk`,
     risk: Math.round(t.risk * 10) / 10, riskWord: ctx && lifeSupportOf(ctx.S).length ? `Incomplete: ${lifeSupportOf(ctx.S).map(m => m.label.replace(/^a /, '')).join(' and ')} not chosen` : riskWord(t.risk), // HV: a tank missing life support is never "Easy"
     // QA15 (R348b): each line is what the set-up total adds for it (setupOf: mean x the store price level, a typed figure exact), the same figure as the price fields and the set-up breakdown; it was the bare mode, so a $41 override moved the line by $67 and the header by $73
@@ -243,7 +257,7 @@ export function notesView(v: Verdict, brief: Brief = emptyBrief(), S?: TankSetup
 }
 
 /** Everything the check bar and the drawers show, for one tank, in one pass (each engine is memoised or cheap). */
-export interface ChecksModel { habitat: HabitatView; cost: CostView | null; water: WaterView; notes: NotesView }
+export interface ChecksModel { habitat: HabitatView; cost: CostView | null; water: WaterView; notes: NotesView; /** QA40 (R373): the System Evaluation list; present only under `?checkmgr` (scene/issues/checkmgr.ts), absent otherwise so every old surface is unchanged */ system?: Evaluation }
 export function checksModel(S: TankSetup, active: number, units: Units, P: UserProfile): ChecksModel {
   const brief = S.brief ?? emptyBrief();
   let D: Demand | null = null;
