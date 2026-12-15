@@ -123,6 +123,10 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
         ev.shas = shas.map(s => ({ sha: s, onMain: isOnMain(s), onLive: live ? isLive(s) : null }));
         const d = classifyCurrent(row, entry, { has, isOnMain, isLive, liveKnown: !!live, now: nowMs }).discrepancies;
         if (entry.stage === 'live' && !shas.some(isOnMain)) d.push('current.json says live; none of the shas in the ledger row is on main, by ancestry or by content (same patch)'); // true in both modes: "live" implies "on main"
+        // the entry's own evidence may name the commit that really carried the work (the row keeps an old branch sha). A sha that only names a
+        // BUILD ("live build f2035c71") is always on main and proves nothing, so it is never counted.
+        const evShas = shasIn(JSON.stringify(entry.evidence || []).replace(/\bbuilds?\s+[0-9a-f]{7,40}\b/gi, '')).filter(x => has(x) && isOnMain(x));
+        if (d.length && evShas.length) { ev.carriedBy = evShas[0]; d.length = 0; }
         if (d.length) ev.discrepancies = [...new Set(d)];
         if (!live && entry.stage === 'live') ev.liveUnknown = true;
       }

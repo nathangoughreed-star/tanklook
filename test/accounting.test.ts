@@ -181,6 +181,25 @@ describe('live may be unreadable: the answer must not flip with the network', ()
   it('a rewritten sha whose patch differs from every copy is a contradiction in both modes', () => {
     for (const live of [{ sha: LIVE }, null]) { const i = gatherWith(false, live); expect([i.disposition, i.group]).toEqual(['unaccounted', 'check']); expect(i.reason).toMatch(/none of the shas/); }
   });
+  describe('the entry evidence names the commit that carried the work', () => {
+    const EV = 'e1e1e1e1' + '5'.repeat(32), BUILD = 'f2035c71' + '6'.repeat(32);
+    const run2 = (evidence: string[], live: any) => {
+      const cj2 = JSON.stringify({ entries: { R9: { ...fin, evidence } } });
+      const base = mock(false), g = (a: string[], input?: string) => a[0] === 'rev-list' && (a[1] === UP || a[1] === 'origin/main') ? [UP, EV, BUILD].join('\n') : base(a, input);
+      return runAccounting(gatherAccounting({ read: p => ({ 'research/requests.md': md, 'research/chatgpt/current.json': cj2 } as any)[p] ?? null, git: g, now: NOW, live })).items[0];
+    };
+    const modes = [{ sha: LIVE }, null];
+    it('an old row sha (patch not found) plus a newer evidence sha on main = completed, naming the sha that carried it; same offline', () => {
+      const [a, b] = modes.map(l => run2(['e1e1e1e1 on origin/main and in live build f2035c71'], l));
+      for (const i of [a, b]) { expect([i.disposition, i.group]).toEqual(['completed', null]); expect(i.reason).toMatch(/e1e1e1e1 from the entry's evidence/); }
+    });
+    it('only a build sha in the evidence proves nothing: still a check, in both modes', () => {
+      for (const l of modes) { const i = run2(['in live build f2035c71'], l); expect([i.disposition, i.group]).toEqual(['unaccounted', 'check']); }
+    });
+    it('an evidence sha that is not on main = check, in both modes', () => {
+      for (const l of modes) { const i = run2(['a2a2a2a2 landed, live build f2035c71'], l); expect([i.disposition, i.group]).toEqual(['unaccounted', 'check']); }
+    });
+  });
   it('sourceRevision is the checkout HEAD, upstreamRevision is origin/main, and a file that differs from HEAD is named', () => {
     const g = gatherAccounting({ read: p => ({ 'research/requests.md': md + '| R10 | 12-02 | uncommitted | c | | | | |\n', 'research/chatgpt/current.json': cj } as any)[p] ?? null, git: mock(true), now: NOW });
     expect(g.meta.sourceRevision).toBe(HEAD); expect(g.meta.upstreamRevision).toBe(UP);
