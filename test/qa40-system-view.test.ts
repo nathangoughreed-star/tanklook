@@ -67,3 +67,16 @@ describe('fixes: consequences and fix all', () => {
     expect(m.system).toBeUndefined();   // flag off here: the model itself is unchanged
   });
 });
+
+describe('R367 coverage: every yellow has a fix button or says why not', () => {
+  it('over the example scenes and the two tanks', () => {
+    g.window = { __needWarn: true };
+    const scs: Scene[] = [...Object.keys(SCENES).map(k => parseScene(JSON.parse(SCENES[k])).scene), mix([['betta', 1]]), mix([['scarletbadis', 2], ['croakinggourami', 2], ['sparklinggourami', 2]])];
+    let yellow = 0, withFix = 0;
+    for (const sc of scs) {
+      const m = checksModel(sc.tanks[sc.active], sc.active, 'in', P), v = systemView(systemEvaluation(evaluateTank(sc, sc.active, { units: 'in', P, now: 0 }), sc, sc.active), m);
+      for (const i of v.areas.flatMap(a => a.issues).filter(i => i.severity === 'yellow')) { yellow++; if (i.fix) withFix++; expect(Boolean(i.fix) || Boolean(i.noFix && i.noFix.length)).toBe(true); }
+    }
+    expect(yellow).toBeGreaterThan(0); expect(withFix).toBeGreaterThan(0);
+  });
+});
