@@ -108,6 +108,7 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
   const open = e => !e || !['finished', 'abandoned', 'superseded'].includes(e.state);
   const laneCount = new Map(); for (const x of recs) { const l = x.commitment.lane; if (l && x.row?.kind !== 'waiting' && open(x.entry)) laneCount.set(l, (laneCount.get(l) || 0) + 1); }
 
+  const namesId = (sha, id) => ((git(['log', '-1', '--format=%s', sha]) || '').match(RID) || []).includes(id);
   const commitments = recs.map(({ commitment, row, entry }) => {
     const ev = { now };
     if (row) ev.row = row;
@@ -123,9 +124,10 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
         ev.shas = shas.map(s => ({ sha: s, onMain: isOnMain(s), onLive: live ? isLive(s) : null }));
         const d = classifyCurrent(row, entry, { has, isOnMain, isLive, liveKnown: !!live, now: nowMs }).discrepancies;
         if (entry.stage === 'live' && !shas.some(isOnMain)) d.push('current.json says live; none of the shas in the ledger row is on main, by ancestry or by content (same patch)'); // true in both modes: "live" implies "on main"
+        // Both conditions (on main, and its subject names THIS id): an unrelated sha in the evidence can never close anything.
         // the entry's own evidence may name the commit that really carried the work (the row keeps an old branch sha). A sha that only names a
         // BUILD ("live build f2035c71") is always on main and proves nothing, so it is never counted.
-        const evShas = shasIn(JSON.stringify(entry.evidence || []).replace(/\bbuilds?\s+[0-9a-f]{7,40}\b/gi, '')).filter(x => has(x) && isOnMain(x));
+        const evShas = shasIn(JSON.stringify(entry.evidence || []).replace(/\bbuilds?\s+[0-9a-f]{7,40}\b/gi, '')).filter(x => has(x) && isOnMain(x) && namesId(x, commitment.id));
         if (d.length && evShas.length) { ev.carriedBy = evShas[0]; d.length = 0; }
         if (d.length) ev.discrepancies = [...new Set(d)];
         if (!live && entry.stage === 'live') ev.liveUnknown = true;

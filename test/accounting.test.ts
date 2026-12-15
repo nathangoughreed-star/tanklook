@@ -183,15 +183,18 @@ describe('live may be unreadable: the answer must not flip with the network', ()
   });
   describe('the entry evidence names the commit that carried the work', () => {
     const EV = 'e1e1e1e1' + '5'.repeat(32), BUILD = 'f2035c71' + '6'.repeat(32);
-    const run2 = (evidence: string[], live: any) => {
+    const run2 = (evidence: string[], live: any, subject = 'R9: the delivered work') => {
       const cj2 = JSON.stringify({ entries: { R9: { ...fin, evidence } } });
-      const base = mock(false), g = (a: string[], input?: string) => a[0] === 'rev-list' && (a[1] === UP || a[1] === 'origin/main') ? [UP, EV, BUILD].join('\n') : base(a, input);
+      const base = mock(false), g = (a: string[], input?: string) => a[0] === 'rev-list' && (a[1] === UP || a[1] === 'origin/main') ? [UP, EV, BUILD].join('\n') : a[0] === 'log' && a[1] === '-1' && a.includes('--format=%s') ? subject : base(a, input);
       return runAccounting(gatherAccounting({ read: p => ({ 'research/requests.md': md, 'research/chatgpt/current.json': cj2 } as any)[p] ?? null, git: g, now: NOW, live })).items[0];
     };
     const modes = [{ sha: LIVE }, null];
     it('an old row sha (patch not found) plus a newer evidence sha on main = completed, naming the sha that carried it; same offline', () => {
       const [a, b] = modes.map(l => run2(['e1e1e1e1 on origin/main and in live build f2035c71'], l));
       for (const i of [a, b]) { expect([i.disposition, i.group]).toEqual(['completed', null]); expect(i.reason).toMatch(/e1e1e1e1 from the entry's evidence/); }
+    });
+    it('an evidence sha on main whose subject names another id, or none, closes nothing: still a check, in both modes', () => {
+      for (const l of modes) for (const subj of ['R90: something else', 'tidy up']) { const i = run2(['e1e1e1e1 on origin/main and in live build f2035c71'], l, subj); expect([i.disposition, i.group]).toEqual(['unaccounted', 'check']); }
     });
     it('only a build sha in the evidence proves nothing: still a check, in both modes', () => {
       for (const l of modes) { const i = run2(['in live build f2035c71'], l); expect([i.disposition, i.group]).toEqual(['unaccounted', 'check']); }
