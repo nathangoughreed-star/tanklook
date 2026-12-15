@@ -71,11 +71,11 @@ Where the records stand now, by the test script (it predates the deferral group)
 Scripts and data: `data/accounting-backtest.py`, `data/accounting-groups.py`, `data/accounting-backtest.json`. They model the idea; they are not the implementation.
 
 ## What gets built, after authorization
-1. `account()` in `scripts/ledger-lib.mjs`, with the dispositions above. C42.
+1. `account(commitment, evidence)` in `scripts/ledger-lib.mjs`, with the dispositions above. Observed sessions are optional evidence; without them the answer about activity is "cannot observe", never "not active". The coordinator's recorded check behind "confirmed neglected" goes in an existing field of `current.json` (which one is settled in the build). C42.
 2. One validator for saving and reading; `scripts/state-lib.mjs` uses it. Old shapes stay readable; one bad row never hides the rest. C42.
-3. `scripts/status.mjs` prints the groups. Flags in `scripts/current-sync.mjs` go only once the same cases are shown to be covered. C42.
+3. `scripts/status.mjs` prints the groups; `--json` gives the evidence gathered for each item. It cannot see sessions, so its counts may differ from the dashboard's, and its output says so. Flags in `scripts/current-sync.mjs` go only once the same cases are shown to be covered. C42.
 4. Two lines in the existing rules: closing compares the request, part by part, with the evidence and links what is left; check before ending a turn that logs a commitment. C42.
-5. Dashboard: its adapter calls `account()` on the existing refresh and shows the four groups. SWP coordinator.
+5. Dashboard: on the existing refresh its adapter imports the same `account()`, adds its own session observations as evidence, and shows the result unchanged in the four groups. For a project that has no `account()`, any record of unknown state goes in "not enough evidence", never in history or finished. SWP coordinator.
 
 ## Acceptance checks
 - R386 appears as authorized and not started, whatever section it is in and with no status entry.
@@ -83,7 +83,7 @@ Scripts and data: `data/accounting-backtest.py`, `data/accounting-groups.py`, `d
 - Partial delivery, a failed branch whose title is on main, and unrelated work under the same id do not clear a commitment.
 - Real completion, cancellation, a valid deferral, linked work with no commit yet and a genuine automatic continuation are not called neglected.
 - A missing or old source neither drops rows nor invents evidence.
-- The dashboard's groups and counts equal the function's, with nothing written.
+- The dashboard's groups and counts equal the function's result for the same evidence, with nothing written.
 - The 26 cases are replayed and reported, with the four known misses documented or shown resolved by evidence.
 - A small sample of good and deferred rows (false alarms), and three of his recent messages not used here (one pasted instruction, one change or withdrawal, one with several requests), traced to their records by hand.
 
@@ -106,6 +106,6 @@ Old records are settled in small batches inside normal `check` work, his quoted 
 
 None declined, none open.
 
-**What the reviewer did not see** (written after `0475b50eb`): the four display groups and their names, the fixed start date, the false-alarm and same-title measurements, and the output format above. The groups come from Nathan's instruction and P2-01; the result review covers all of them.
+**What the reviewer did not see** (written after `0475b50eb`): the four display groups and their names, the fixed start date, the false-alarm and same-title measurements, the output format above, and the handling of observed sessions and of projects without `account()` in steps 1, 3 and 5. The groups come from Nathan's instruction and P2-01; the result review covers all of them.
 
 The review had the full request text but did not open the repository or run anything; its verdict is on the design.
