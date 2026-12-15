@@ -8,14 +8,15 @@ clean(card, sheet, poly, root_x) -> (new card PIL image, ring pixels replaced)
   pasted = where the card differs from the fin sheet (the repainted flank) + the spec's pectoral polygon, closed;
   ring   = 13 px outside the pasted area down to 6 px inside it, left of the fin root (the gill and head are never touched);
   the ring is cloned from clean flank behind the fin: the (dx, dy) shift whose copy best matches the ring's outer context
-  (so bars and bands line up), feathered 2 px. Nothing outside the ring changes.
+  (so bars and bands line up). Pixels outside the ring keep their source bytes (scripts/fish-ghost-test.py). Opt-in: the checks here do not
+  prove that copied bars line up, so every card cleaned by this needs its own before / after look.
 score(card, sheet, poly, root_x) -> mean low-frequency colour change (0-255 RGB) the clean makes in the ring: a detector for the defect
   (fin-coloured remnant in the ring), used by the QA22 sweep (research/screens/QA22/sweep.json)."""
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
-RING_OUT, RING_IN, FEATHER = 13, 6, 2.0
+RING_OUT, RING_IN = 13, 6
 
 
 def _masks(a, b, poly, root_x):
@@ -73,8 +74,7 @@ def clean(card, sheet, poly, root_x, min_x=0):
         new[cy, cx] = low[cy, cx] + hp[cy + dy, cx + dx] * body[cy + dy, cx + dx][:, None]   # no texture from outside the body
         sd_s, sd_c = hp[cy + dy, cx + dx].std(), hp[iy, ix].std()
         if not 0.55 < sd_s / (sd_c + 1e-6) < 1.8: return card, 0   # the copied texture is not the ring's texture (bars, a second fin): leave the card alone
-    alpha = np.where(T, 1.0, nd.gaussian_filter(T.astype(float), FEATHER))   # 2 px feather skirt outside the ring
-    out = b * (1 - alpha[..., None]) + new * alpha[..., None]
+    out = np.where(T[..., None], new, b)   # byte-exact outside the ring (QA22 review R353: a blend skirt here only moved pixels by rounding)
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)), int(T.sum())
 
 

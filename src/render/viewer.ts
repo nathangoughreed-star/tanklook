@@ -744,10 +744,12 @@ export class Viewer {
   /** Rebuild on the next frame (UI-only state that changes the scene, like terrain editing). */
   /** Lane FD: no build (so no draw, no shader link) until `p` settles or `ms` pass, so a scene's fish art can load first and no fish shows the old model before the new one. */
   private buildHold = 0;
+  private builtHeld = false; // R388: a build ran while held (an opened file's library thumbnail draws at once), so it has the stand-in models
   holdBuild(p: Promise<unknown>, ms: number) {
     this.buildHold++;
-    let once = false; const free = () => { if (once) return; once = true; this.buildHold--; this.dirty = true; };
-    void p.then(free, free); setTimeout(free, ms);
+    let once = false; const free = () => { if (once) return; once = true; this.buildHold--; this.dirty = true; if (this.builtHeld && !this.buildHold) { this.builtHeld = false; this.rebuild(); } };
+    const done = () => { if (once) this.rebuild(); else free(); }; // art that came after the timeout: the tank was built without it, so build again
+    void p.then(done, free); setTimeout(free, ms);
   }
   /** A pour stroke is held (interact/pointer.ts): a scene change redraws only the ground (build.ts swapGround); turning it off rebuilds the tank once (R265 "render after"). */
   private live = false;
@@ -861,7 +863,7 @@ export class Viewer {
     }
     this.syncGearSel();
     this.setFrostPlain(levelOf().frostPlain); // a rebuilt film takes the level's look before its programs are linked
-    this.needsBuild = false; this.castRev++;
+    this.needsBuild = false; if (this.buildHold) this.builtHeld = true; this.castRev++;
   }
 
   /** Lay out viewports, frame cameras, render. Synchronous, so readouts are never a frame behind. */

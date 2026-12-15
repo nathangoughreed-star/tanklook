@@ -27,6 +27,16 @@ describe('fishLive.json (approved build-B fish)', () => {
   });
 });
 
+describe('every listed animal can be drawn (R388)', () => {
+  it('a listed species whose art is a build-B look is in fishLive.json, or nothing loads its model and the tank fails to build', async () => {
+    const { SPECIES } = await import('../src/data/species');
+    const photo = new Set(Object.values(anat).map(a => a?.anatomy?.render?.photo?.art).filter(Boolean));
+    expect(photo.size).toBeGreaterThan(100);
+    expect(SPECIES.filter(s => photo.has(s.art) && !live[s.id]).map(s => s.id)).toEqual([]);
+    for (const id of ['copperband', 'bumblebeegoby']) expect(live[id], id).toBeTruthy();
+  });
+});
+
 describe('build-B review looks stay out of the app lists', () => {
   it('model-only rows (angelb, cardinalc, bluetangd, oscarb) are findable but not listed; real species stay listed', async () => {
     const { SPECIES, REVIEW_LOOKS } = await import('../src/data/species');
