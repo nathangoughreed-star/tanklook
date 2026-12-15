@@ -393,7 +393,10 @@ export function TankPicker({ store, preview, onClose, onChosen, onMaker, libN }:
   const searching = !!q.trim();
   const custom = customRows(S, lib, u, q);
   // Two tiers, Common tanks then All tanks (Nathan 2026-11-27); a search always reaches every tank. Both counts follow the filters.
-  const commAll = useMemo(() => commercialRows(S, u, { q, chips, fits, sale, f: tf }), [S, u, q, chips, fits, sale, tf]);
+  const commFiltered = useMemo(() => commercialRows(S, u, { q, chips, fits, sale, f: tf }), [S, u, q, chips, fits, sale, tf]);
+  // R390: filters (remembered from an earlier visit too) never turn a search into "no results": when they hide every match, the matches are listed without them and the list says so
+  const unfiltered = useMemo(() => searching && !commFiltered.rows.length ? commercialRows(S, u, { q, f: { ...freshFilter(), sort: tf.sort } }) : null, [S, u, q, searching, commFiltered, tf.sort]);
+  const pastFilters = !!unfiltered?.rows.length, commAll = pastFilters ? unfiltered! : commFiltered;
   const commCommon = useMemo(() => commercialRows(S, u, { q, chips, fits, sale, f: tf, popular: true }), [S, u, q, chips, fits, sale, tf]);
   const tierAll = pickerShowsAll(allSizes, searching, commCommon.rows.length, commAll.rows.length);
   const comm = tierAll ? commAll : commCommon;
@@ -464,6 +467,7 @@ export function TankPicker({ store, preview, onClose, onChosen, onMaker, libN }:
             </div>
             <TankFilters f={tf} set={setFilter} shown={comm.rows.length} total={comm.total} brands={comm.brands} u={u} extra={chips.size + (fits ? 1 : 0) + (sale ? 1 : 0)} onClear={clearAll} />
             <div class="hint" data-testid="tank-count">{comm.rows.length} {tierAll ? "" : "common "}tank{comm.rows.length === 1 ? "" : "s"} shown</div>
+            {pastFilters ? <div class="hint" data-testid="past-filters">Your filters hide every match, so these are shown without them.</div> : null}
             {comm.rows.map(row)}
             {!tierAll ? <button type="button" class="btn sm" data-testid="show-all-sizes" onClick={() => setAllSizes(true)}>See all {commAll.rows.length} tanks</button> : null}
             {!comm.rows.length ? <div class="hint">{sale ? 'No tank sale is on record.' : 'No commercial tank matches.'}</div> : null}
