@@ -19,7 +19,9 @@ const rnd = (n: number) => Math.round(n);
 const val = <T>(c: { v: T | null }): T | null => c.v;
 
 export interface TraitInputs extends FitInputs { /** water pH and KH (dKH) when known: outside the plant's range is a caution */ pH?: number; kh?: number }
-export interface TraitResult extends FitResult { cautions: string[] }
+/** `temp`: how the water temperature sits against the table (R318 correction 1): 'outside' = inside its tolerance but outside the sourced optimum (caps "thrives" at "plainer"); 'beyond' = outside the
+ *  tolerance (never "thrives"; "struggles" with an explicit temperature reason, never "harmed": the table records no injury temperature). `tempText` is that reason, `tempDir` which side. */
+export interface TraitResult extends FitResult { cautions: string[]; temp?: 'outside' | 'beyond'; tempText?: string; tempDir?: 'warm' | 'cool' }
 
 export function traitFit(variant: string, i: TraitInputs): TraitResult {
   const t = PLANT_TRAITS[variant];
@@ -43,7 +45,16 @@ export function traitFit(variant: string, i: TraitInputs): TraitResult {
   if (liquid === 'needed' && !i.liquid) { bad.push('needs liquid ferts'); fix.push('open to liquid ferts'); }
   if (root?.need === 'needed' && !rooted) { bad.push('needs root tabs in plain gravel or sand'); fix.push('open to root tabs (or aqua soil)'); }
   if (subs === 'fine' && i.substrate === 'gravel') { bad.push('needs sand, fine gravel or soil to root in'); fix.push('fine substrate'); }
-  if (bad.length) return res('struggles', bad, fix);
+  // temperature (R318 correction 1, 2026-12-15): beyond the sourced tolerance is never "thrives" (a struggle with its own reason); inside it but outside the sourced optimum caps "thrives" at "plainer".
+  // No temperature given, or no optimum in the table (carpet): no optimum cap; the tolerance still applies when known.
+  let temp: TraitResult['temp'], tempText: string | undefined, tempDir: TraitResult['tempDir'];
+  if (T && i.tempF !== undefined) {
+    const [tl, th] = T.toleranceF, f = rnd(i.tempF); // the table is in whole deg F, so a tank at 75.2 F (24 C) is judged as 75 F
+    if (f < tl || f > th) { temp = 'beyond'; tempDir = f > th ? 'warm' : 'cool'; tempText = `water at ${f} °F is ${tempDir === 'warm' ? 'warmer' : 'cooler'} than the ${tl}-${th} °F it tolerates`; bad.push(tempText); fix.push(tempDir === 'warm' ? 'cooler water' : 'warmer water'); }
+    else if (T.optimumF && (f < T.optimumF[0] || f > T.optimumF[1])) { temp = 'outside'; tempDir = f > T.optimumF[1] ? 'warm' : 'cool'; tempText = `best at about ${T.optimumF[0]}-${T.optimumF[1]} °F; it lives fine at ${f} °F`; }
+  }
+  const resT = (state: TraitResult['state'], reasons: string[], fixes: string[] = []): TraitResult => ({ ...res(state, reasons, fixes), ...(temp ? { temp, tempText, tempDir } : {}) });
+  if (bad.length) return resT('struggles', bad, fix);
 
   const plain: string[] = [], pf: string[] = [];
   if (i.par < thrive[0]) { plain.push(`thrives from about ${rnd(thrive[0])} PAR (an estimate), grows slower and plainer at ${rnd(i.par)}`); pf.push('brighter light'); }
@@ -52,25 +63,29 @@ export function traitFit(variant: string, i: TraitInputs): TraitResult {
   if (algae !== null && carbonSrc === 'co2' && i.co2 === 'none' && i.par > algae) { plain.push(`over about ${rnd(algae)} PAR (an estimate) without CO2 its leaves may collect algae`); pf.push('dim the light', 'open to CO2'); }
   if (co2?.gain === 'large' && i.co2 === 'none') { plain.push('stays sparse and leggy without CO2'); pf.push('open to CO2'); }
   if (root?.need === 'helps' && root.gain === 'large' && !rooted) { plain.push('grows slower and plainer without root tabs or aqua soil'); pf.push('open to root tabs (or aqua soil)'); }
-  if (plain.length) return res('plainer', plain, [...new Set(pf)]);
+  if (temp === 'outside') { plain.push(tempText!); pf.push(tempDir === 'warm' ? 'cooler water' : 'warmer water'); }
+  if (plain.length) return resT('plainer', plain, [...new Set(pf)]);
   return res('thrives', []);
 }
 
 const CARE_INPUT = (care: GrowFeed): Pick<TraitInputs, 'co2' | 'liquid' | 'rootTabs' | 'substrate'> => ({ co2: care === 'co2' ? 'inject' : 'none', liquid: care !== 'low', rootTabs: care !== 'low', substrate: 'sand' });
 
 /** The live verdict ("what a tank will do to this plant"), as a view of `traitFit`. null = no table row: the caller keeps its old rule. */
-export function traitOutcome(variant: string, par: number, care: GrowFeed): Outcome | null {
+export function traitOutcome(variant: string, par: number, care: GrowFeed, tempF?: number): Outcome | null {
   const t = PLANT_TRAITS[variant]; if (!t) return null;
-  const r = traitFit(variant, { par, ...CARE_INPUT(care) }), floor = val(t.light.floor) ?? 0, th = val(t.light.thrive) ?? [0, 400];
+  const r = traitFit(variant, { par, ...CARE_INPUT(care), tempF }), floor = val(t.light.floor) ?? 0, th = val(t.light.thrive) ?? [0, 400];
   const range = `${rnd(th[0])}${th[1] < 300 ? `-${rnd(th[1])}` : '+'} PAR`;
   if (r.state === 'struggles') {
     const dim = par < floor;
+    // too warm / too cold for it (beyond the sourced tolerance): the temperature is the headline, in plain words, and it is a struggle (never "harmed": no injury temperature is recorded)
+    if (!dim && r.temp === 'beyond') return { state: 'struggle', severity: 0.5, why: 'care', short: r.tempDir === 'warm' ? 'too warm' : 'too cold', text: `This will struggle: ${r.tempText}.` };
     return dim ? { state: 'struggle', severity: Math.min(1, Math.max(0.35, (floor - par) / Math.max(floor, 1) * 1.5)), why: 'dim', short: 'too dim', text: `This will struggle at ${rnd(par)} PAR: it needs at least about ${rnd(floor)} (an estimate), and thrives at about ${range}.` }
       : { state: 'struggle', severity: 0.5, why: 'care', short: /ferts/.test(r.reasons[0]) ? 'needs ferts' : /CO2/.test(r.reasons[0]) ? 'needs CO2' : 'needs care', text: `This will struggle with ${care === 'low' ? 'low-tech care' : care === 'ferts' ? 'ferts only' : 'this care'}: it ${r.reasons[0]}.` };
   }
   if (r.state === 'plainer' || r.state === 'algae') {
-    const bright = par > th[1];
-    return { state: 'ok', severity: 0, why: bright ? 'bright' : null, short: bright ? 'bright for it' : '', text: bright ? `Bright for it at ${rnd(par)} PAR: a shade plant (about ${range}, an estimate) may collect algae; floating plants or a dimmer light help.` : `Thrives best at about ${range} (an estimate), but will live fine at ${rnd(par)} PAR (${r.reasons[0]}).` };
+    const bright = par > th[1], tOnly = r.temp === 'outside' && r.reasons.length === 1, tNote = r.temp === 'outside' && !tOnly ? ` Also ${r.tempText}.` : '';
+    if (tOnly) return { state: 'ok', severity: 0, why: null, short: '', text: `Thrives ${r.tempText}.` };
+    return { state: 'ok', severity: 0, why: bright ? 'bright' : null, short: bright ? 'bright for it' : '', text: (bright ? `Bright for it at ${rnd(par)} PAR: a shade plant (about ${range}, an estimate) may collect algae; floating plants or a dimmer light help.` : `Thrives best at about ${range} (an estimate), but will live fine at ${rnd(par)} PAR (${r.reasons[0]}).`) + tNote };
   }
   return { state: 'thrive', severity: 0, why: null, short: '', text: '' };
 }

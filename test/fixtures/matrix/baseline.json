@@ -252,10 +252,10 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "anubias": "thrives",
+     "anubias": "plainer (best at about 72-79 °F; it lives fine at 68 °F)",
      "fern": "thrives",
      "grass": "thrives",
-     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil; best at about 72-79 °F; it lives fine at 68 °F)"
     },
     "notes": [
      "The sword needs about 2 in of substrate to root where it stands (it has 1.3 in). Deepen the bed there, or move it to the deeper back.",
@@ -1844,14 +1844,14 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "anacharis": "thrives",
-     "carpet": "struggles (needs sand, fine gravel or soil to root in)",
-     "crypt": "thrives",
-     "fern": "thrives",
-     "grass": "thrives",
+     "anacharis": "plainer (best at about 68-75 °F; it lives fine at 86 °F)",
+     "carpet": "struggles (needs sand, fine gravel or soil to root in; water at 86 °F is warmer than the 68-82 °F it tolerates)",
+     "crypt": "plainer (best at about 72-79 °F; it lives fine at 86 °F)",
+     "fern": "plainer (best at about 68-82 °F; it lives fine at 86 °F)",
+     "grass": "plainer (best at about 68-82 °F; it lives fine at 86 °F)",
      "hornwort": "thrives",
-     "stem": "thrives",
-     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
+     "stem": "plainer (best at about 72-82 °F; it lives fine at 86 °F)",
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil; best at about 72-79 °F; it lives fine at 86 °F)"
     },
     "notes": []
    }
@@ -2063,9 +2063,9 @@
    "plants": {
     "substrateRead": "gravel -> gravel",
     "fit": {
-     "crypt": "thrives",
+     "crypt": "plainer (best at about 72-79 °F; it lives fine at 82 °F)",
      "stem": "thrives",
-     "sword": "plainer (grows slower and plainer without root tabs or aqua soil)"
+     "sword": "plainer (grows slower and plainer without root tabs or aqua soil; best at about 72-79 °F; it lives fine at 82 °F)"
     },
     "notes": []
    }

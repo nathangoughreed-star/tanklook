@@ -563,6 +563,8 @@ export interface HeatLoss {
 /** Heat loss through the glass and the water surface (Nathan 2026-10-19: area, tank temperature, room temperature; not
  *  gallons). Target = the user's target water temperature (Tech menu), else the one the stocked species agree on (climate.ts); the lid
  *  sets the surface loss. */
+/** The water temperature (deg C) the tank is held at when the owner has not set one: its climate's water, else 25.5 (salt) / 24 (fresh). R318: the plants' temperature verdict reads this (via waterTempF). */
+export const waterDefaultC = (S: TankSetup): number => climateOf(S).find(c => c.label === 'Water')?.at ?? (isSalt(S) ? 25.5 : 24);
 export function heatLoss(S: TankSetup, t: TechSetup = techOf(S)): HeatLoss {
   const fp = footprint(S.tank), hw = S.tank.H * Math.min(1, Math.max(0, S.water.level)) / 1000;
   // the sump (lane SF): its glass up to its water line (SUMP_FILL), its floor, and its water surface, open to the cabinet (the display's lid does not cover it)
@@ -571,7 +573,7 @@ export function heatLoss(S: TankSetup, t: TechSetup = techOf(S)): HeatLoss {
   const wallM2 = fp.perimeter / 1000 * hw + zWall, floorM2 = fp.area / 1e6 + zFloor, surfaceM2 = floorM2;
   const surf = (HEAT.surface as Record<string, number>)[S.lid] ?? HEAT.surface.open;
   const wPerK = HEAT.wall * wallM2 + HEAT.bottom * floorM2 + surf * (surfaceM2 - zFloor) + HEAT.surface.open * zFloor;
-  const targetC = t.targetC ?? climateOf(S).find(c => c.label === 'Water')?.at ?? (isSalt(S) ? 25.5 : 24), roomC = t.roomC ?? ROOM_C;
+  const targetC = t.targetC ?? waterDefaultC(S), roomC = t.roomC ?? ROOM_C;
   const dT = targetC - roomC, lossW = Math.max(0, wPerK * dT), needW = Math.max(0, wPerK * (dT + HEAT.nightDropK) * HEAT.headroom);
   // a heater built into a filter and the in-line heaters come first (lane IL1); explicit heaters the owner added follow. With none of them: the saved / sized heaters.
   const sp = specialHeaters(S, t), us = sp.length ? t.heaters ?? [] : heaterUnits(t), n = us.length + sp.length;

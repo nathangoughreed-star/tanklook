@@ -101,3 +101,33 @@ Every plant whose verdict reads "thrives" at a temperature outside its optimum r
 ## Queue entry and status
 
 Not queued. Implementation to review: commit 62d739eaf on the public branch `rc1-r318-traits`. It stays off main until this review is processed.
+
+## Correction after R318-result-1
+
+Branch `r318-correct` (from `rc1-r318-traits` c6ccaefd2 plus origin/main). Two findings, one bounded round, no other rule changed. Not pushed, not queued.
+
+**Finding 1, temperature (code: `src/scene/traitFit.ts`, wiring in `plantfit.ts`, `lightcheck.ts`, `demand/engine.ts`, `ui/stockSummary.ts`, `tech.ts`).**
+- Inside the tolerance but outside a sourced optimum: an otherwise "thrives" result becomes the existing "plainer" state, reason "best at about 68-75 °F; it lives fine at 80 °F", fix "cooler water" / "warmer water". Still passes the gate. No new state.
+- Beyond the tolerance: never "thrives"; "struggles" with "water at 90 °F is warmer than the 39-86 °F it tolerates". In the live verdict that is a struggle with short "too warm" / "too cold" and the sentence in the item text. Never "harmed": the table records no injury temperature.
+- Worse states keep their reasons (light struggle plus a temperature reason lists both). No temperature given, or no optimum (carpet): no optimum cap; carpet's 68-82 °F tolerance still applies.
+- Comparisons use whole °F (the table's resolution), so a default tank at 24 C = 75.2 °F counts as 75 °F.
+- Trace: before this round **temperature reached no user-facing verdict at all**: `fitInputs` never passed `tempF` (only tests did), and `outcomeOf` / `traitOutcome` had no temperature parameter. Now `fitInputs` passes the tank water temperature (Tech set point, else the climate's water, new `waterTempF` / `waterDefaultC`) only when the table is on (`?traits=0` is unchanged), and `outcomeOf(..., tempF)` is given it at the three sites that hold the tank (`lightOfItem`, the demand engine, the stock summary). NOT wired: `whyNot` / `fits` (the generator and kit-light eligibility, PAR and care only) and `plantNeeds.ts` picker lists (`comparablePlant`, `issuesOf`, which carry no tank). They still ignore temperature.
+- Hornwort: pinned at 86 F: thrives (optimum 50-86, tolerance 39-86); 87 F and above struggles. The two "closed" hornwort matrix gaps stay closed: the table still allows 86 F, so old "harmed" vs new "thrives" at 86 F is a real, sourced disagreement, not something this correction reopens. Decided gaps remain 2.
+
+**Verdict counts by temperature** (24 plants, 50-94 F in 2 F steps, 552 cells, PAR at the thrive midpoint, injected CO2, ferts, sand; raw: `research/chatgpt/data/RC1-R318/temperature-probe.json`, steps[tempF] = [old tables, before correction, after]). Totals: old tables 529 thrives / 23 harmed; before correction 552 thrives; after 164 thrives / 242 plainer / 146 struggles.
+
+| band (F) | cells | after: thrives | plainer | struggles |
+|---|---|---|---|---|
+| 50-66 | 216 | 17 | 143 | 56 |
+| 68-74 | 96 | 72 | 24 | 0 |
+| 76-80 | 72 | 56 | 15 | 1 |
+| 82-86 | 72 | 19 | 41 | 12 |
+| 88-94 | 96 | 0 | 19 | 77 |
+
+Every "before" cell was thrives. Plants that lose "thrives" in common tank temperatures: 74 F redroot, salvinia; 76 F marimo, anacharis; 78 F also stemred, hairgrass; 80 F anubias, marimo, crypt, balansae, sword, anacharis, ludwigia, stemred, hairgrass (plainer) and buce (struggles: its table range is 68-79 F). At the default freshwater tank (24 C) only the 74-75 F plants flip if the tank is read at 75.2 F as 75 F: none. Matrix (`node scripts/matrix-baseline.mjs`): 5 plant-fit cells change, all in the 82 F and 86 F discus tanks and one 68 F tank, each only through temperature (anubias 68 F plainer; anacharis, crypt, fern, grass, stem, sword plainer at 86 F; carpet struggles at 86 F, tolerance 68-82; crypt and sword plainer at 82 F). Nothing else in the matrix moved.
+
+**Finding 2, default-mode tests.** `test/gc1-cheap-co2.test.ts` and `test/qa38-fixit.test.ts` stay pinned to `?traits=0` as compatibility checks (both pass, 17 and 16). New `test/r318-correct.test.ts` (table ON, 22 tests) covers: stem (no CO2 recommendation: no kit, no fix, no boost), red stems and carpet (optional benefit: picker offers the cheap kit as an optional boost, not a fix), Fix it for red stems in a low-tech tank (right Habitat action, helps the plant), eligible kits by demand and tank size. No plant in the table requires CO2, so the required-demand rule is tested at its own input (`co2Candidates(S, 'needed' | 'needed-high')`: only the pressurized system for needed-high). CO2 policy untouched.
+
+Tests (single files, `--no-file-parallelism`): r318-correct 22 (+1 generator, skipped unless `GEN_R318_PROBE=1`), regressionMatrix 47 (after regeneration), tech, gearFilters, needs, demand, outcomes, setupNeeds, scapes, kitlight, conflictpaths, ab5gear, pl2-plantneeds, plantfit-gate, plantfit, plantfit-substrate, traitConsumers, traitTable, p3-items, shadeBright, gc1-cheap-co2, qa38-fixit, plus stockSummary, ev4Verdict, qa34-needwarn, ev2honestlist all pass; `npx tsc --noEmit` clean. Reproduce the probe: `GEN_R318_PROBE=1 npx vitest run test/r318-correct.test.ts --no-file-parallelism`.
+
+**Not verified:** nothing looked at in a browser; the full suite was not run (only the files above); other test files that import these modules transitively were not run; the wording of the new sentences has not been reviewed by Nathan; the optimum ranges are the table's (some single-source), not re-sourced.
