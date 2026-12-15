@@ -95,7 +95,7 @@ describe('cross-field intent validation (partial updates)', () => {
   });
 });
 describe('review match when the packet recorded the queue-merge sha (R299/R301 provenance)', () => {
-  const c = { id: 7, created: '2026-12-04T19:00:00Z', issue: 3, app: 'chatgpt-codex-connector', markers: [{ report: 'r.md', revision: 'aaaa1111bbbb', implementation: 'code1111code' }] };
+  const c = { id: 7, created: '2026-12-04T19:00:00Z', issue: 3, app: 'chatgpt-codex-connector', author: 'nathangoughreed-star', markers: [{ report: 'r.md', revision: 'aaaa1111bbbb', implementation: 'code1111code' }] };
   const want = { report: 'r.md', revision: 'aaaa1111', implementation: 'queue222' };
   it('without ancestry the code commit does not match the queue sha (the old blind spot)', () => { expect(erm([c], want)).toBeNull(); });
   it('with ancestry (the reviewed code commit is contained in the recorded sha) it matches', () => {

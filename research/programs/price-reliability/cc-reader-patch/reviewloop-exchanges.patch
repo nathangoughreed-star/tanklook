@@ -1,0 +1,212 @@
+--- a/lib/reviewloop.mjs	2026-12-15 08:30:48.764417300 -0500
++++ b/lib/reviewloop.mjs	2026-12-15 08:30:48.896069400 -0500
+@@ -1,102 +1,107 @@
+-// CCV2 gen 1 (S1, amendment A5): the REVIEW LOOP as read-only facts, and the ChatGPT work items. PURE and browser-safe (no node: imports).
+-// Inputs are what the observation cycle already collects: the project's normalized request rows and the observed facts of scripts/current-sync.mjs --json
+-// (reviews[] = PR #3 reply markers `<!-- yourarium-review report=… revision=… implementation=… -->`, flags[], sources). Nothing here writes, polls or
+-// calls anything, and ChatGPT is never shown as "running": a row or packet is "assigned" / "awaiting" only; no chat id, no liveness.
+-//
+-// WHAT THE DATA SUPPORTS (and its limits, stated on purpose):
+-//  - A packet is keyed by its report path. current-sync lists a PACKET FILE only inside its "missed-transition" flag, which is raised while no review marker
+-//    exists AND no live watcher is registered for that report. So "no watcher" is known only from that flag; its absence means a watcher exists OR the packet
+-//    was not checked, and is labelled "not flagged", never "watcher present".
+-//  - Whether a review is for the CURRENT revision is decided by current-sync (its own flags: COMPLETE = current, "does not match" = stale, UNKNOWN). The raw
+-//    markers carry the reviewed revision but not the current one; when the caller supplies currentRevisions {report: sha} the comparison is made here (prefix
+-//    match either way). A marker with neither is "unknown: not verified", never "reviewed".
+-import { describe, own, setOwn } from './describe.mjs';
+-
+-export const PACKET_STATES = ['requested', 'awaiting', 'received', 'stale', 'unknown'];
+-export const STATE_LABEL = {
+-  requested: 'requested (named by a row waiting on ChatGPT; the packet itself is not observed)',
+-  awaiting: 'awaiting ChatGPT review (packet observed, no review marker)',
+-  received: 'review received for the current revision',
+-  stale: 'stale verdict (reviewed an earlier revision)',
+-  unknown: 'unknown',
+-};
+-const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+-const str = v => (typeof v === 'string' ? v : '');
+-const list = v => (Array.isArray(v) ? v : []);
+-const cut = (s, n) => { s = str(s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+-const REPORT_RE = /research\/[\w.\-/]+\.md/g;
+-const FLAG = {
+-  complete: /^(\S+): ChatGPT review of (\S+) COMPLETE for the current revision/,
+-  stale: /^(\S+): a review of (\S+) exists \(comment \d+\) but it does not match the current revision\/implementation: (.*?)(?:; still waiting)?$/,
+-  unknown: /^(\S+): review state of (\S+) UNKNOWN: (.*)$/,
+-  missed: /^packet (\S+): no ChatGPT review yet and no live watcher registered for (\S+) on this machine/,
+-};
+-const flagText = f => (typeof f === 'string' ? f : isObj(f) ? str(f.text) || str(f.message) || str(f.flag) : '');
+-const waitsOnChatgpt = r => isObj(r) && (r.actor === 'chatgpt' || r.bucket === 'chatgpt') && r.bucket !== 'finished' && r.bucket !== 'abandoned';
+-const reportsOfRow = r => { const out = new Set(); const scan = t => { for (const m of str(t).matchAll(REPORT_RE)) out.add(m[0]); }; for (const e of list(r.evidence)) if (isObj(e)) { scan(e.label); scan(e.url); } for (const f of list(r.detail?.fields)) if (isObj(f)) scan(f.value); return [...out]; };
+-const prefixMatch = (a, b) => typeof a === 'string' && typeof b === 'string' && a.length >= 4 && b.length >= 4 && (a.startsWith(b) || b.startsWith(a));
+-
+-/** Names in review-packs/ -> one entry per pack (folder and .zip are the same pack): { name, from, to, state: 'awaiting'|'received', reviewFile }.
+- *  RULE: a pack named <prefix>-<from>-<to> is "received" when some docs/reviews/*.md heading (first line, `head`) mentions the pack's <to> sha (first 7 hex); else "awaiting". */
+-export function matchReviewPacks(names, docs) {
+-  const seen = new Set(), out = [], ds = list(docs).filter(d => isObj(d) && typeof d.head === 'string');
+-  for (const n of list(names)) {
+-    const base = str(n).replace(/\.zip$/i, ''), m = /^(.*)-([0-9a-f]{7,40})-([0-9a-f]{7,40})$/i.exec(base);
+-    if (!m || seen.has(base)) continue; seen.add(base);
+-    const to = m[3].toLowerCase().slice(0, 7), hit = ds.find(d => d.head.toLowerCase().includes(to));
+-    out.push({ name: base, from: m[2].toLowerCase().slice(0, 7), to, state: hit ? 'received' : 'awaiting', reviewFile: hit ? str(hit.name) : null });
+-  }
+-  return out;
+-}
+-
+-/**
+- * { observedGit, requests, objectiveOf(requestId) -> {id,title}|null, currentRevisions?, packs?, reviewDocs?, now? } ->
+- * { available, reason, problems[], packets[], packs[], workItems[], unplaced[], byObjective{id:[packet]}, counts }.
+- * available=false (no packets, a reason) when the sync facts are missing: that is UNKNOWN, never "no packets".
+- */
+-export function buildReviewLoop({ observedGit = null, requests = [], objectiveOf = () => null, currentRevisions = null, packs = [], reviewDocs = [] } = {}) {
+-  const out = { available: false, reason: null, problems: [], packets: [], packs: [], workItems: [], unplaced: [], byObjective: {}, counts: { packets: 0, placed: 0, unplaced: 0, noWatcher: 0, byState: Object.fromEntries(PACKET_STATES.map(s => [s, 0])), rowsAssigned: 0, packsAwaiting: 0 } };
+-  const rows = list(requests).filter(r => isObj(r) && typeof r.id === 'string'), rowById = new Map(rows.map(r => [r.id, r]));
+-  const place = ids => { for (const id of ids) { let o = null; try { o = objectiveOf(id); } catch { o = null; } if (isObj(o) && typeof o.id === 'string') return { requestId: id, objective: { id: o.id, title: cut(o.title, 120) } }; } return { requestId: ids[0] ?? null, objective: null }; };
+-  try { out.packs = matchReviewPacks(packs, reviewDocs); } catch { out.packs = []; }
+-  const d = observedGit && observedGit.ok === true && isObj(observedGit.data) ? observedGit.data : null;
+-  if (!d) out.reason = !observedGit ? 'no observed review facts for this project (no current-sync output)' : 'review facts UNKNOWN: current-sync unavailable' + (observedGit.error ? ' (' + describe(observedGit.error, 100) + ')' : '');
+-  else {
+-    out.available = true;
+-    const sources = isObj(d.sources) ? d.sources : {}, githubBad = 'github' in sources && sources.github !== 'ok' && sources.github !== true;
+-    if (githubBad) out.problems.push('GitHub review data was unreachable at the last refresh: every review state below is UNKNOWN (not evidence of "no review")');
+-    const P = new Map(); const get = report => { if (!P.has(report)) P.set(report, { report, packetFile: null, ids: new Set(), verdict: null, why: null, noWatcher: false, markers: [] }); return P.get(report); };
+-    for (const f of list(d.flags)) {
+-      const t = flagText(f); let m;
+-      if ((m = FLAG.complete.exec(t))) { const p = get(m[2]); p.verdict = 'complete'; if (rowById.has(m[1])) p.ids.add(m[1]); }
+-      else if ((m = FLAG.stale.exec(t))) { const p = get(m[2]); p.verdict = 'stale'; p.why = cut(m[3], 200); if (rowById.has(m[1])) p.ids.add(m[1]); }
+-      else if ((m = FLAG.unknown.exec(t))) { const p = get(m[2]); p.verdict = 'unknown'; p.why = cut(m[3], 200); if (rowById.has(m[1])) p.ids.add(m[1]); }
+-      else if ((m = FLAG.missed.exec(t))) { const p = get(m[2]); p.packetFile = cut(m[1], 120); p.noWatcher = true; }
+-    }
+-    for (const r of list(d.reviews)) if (isObj(r) && typeof r.report === 'string' && r.report) get(r.report).markers.push({ revision: cut(r.revision, 40) || null, implementation: cut(r.implementation, 40) || null, comment: Number.isFinite(r.comment) ? r.comment : null, created: cut(r.created, 40) || null });
+-    for (const r of rows) if (waitsOnChatgpt(r)) for (const rep of reportsOfRow(r)) get(rep).ids.add(r.id);
+-    const revs = isObj(currentRevisions) ? currentRevisions : {};
+-    for (const p of P.values()) {
+-      const ids = [...p.ids], cur = own(revs, p.report); let state, why = p.why;
+-      if (githubBad) { state = 'unknown'; why = 'GitHub review data unavailable'; }
+-      else if (p.verdict) state = p.verdict === 'complete' ? 'received' : p.verdict;
+-      else if (typeof cur === 'string' && p.markers.length) { state = p.markers.some(m => prefixMatch(m.revision, cur)) ? 'received' : 'stale'; if (state === 'stale') why = 'reviewed an earlier revision (marker revision differs from the current one)'; }
+-      else if (p.markers.length) { state = 'unknown'; why = 'a review marker exists but the current revision is not in the observed facts: not verified'; }
+-      else if (p.noWatcher) state = 'awaiting';
+-      else if (ids.length) { state = 'requested'; why = 'a row waits on ChatGPT and names this report; the packet is only listed by current-sync while no watcher is registered'; }
+-      else { state = 'unknown'; why = 'no row, marker or flag explains this report'; }
+-      const where = place(ids), row = where.requestId ? rowById.get(where.requestId) : null;
+-      out.packets.push({ report: p.report, packetFile: p.packetFile, state, stateLabel: STATE_LABEL[state], why: why || null, requestId: where.requestId, requestIds: ids, title: cut(row?.title, 100) || p.report, objective: where.objective, noWatcher: p.noWatcher,
+-        watcherNote: p.noWatcher ? 'no live watcher registered for this report (from current-sync\'s missed-transition flag)' : 'not flagged (a watcher exists or this packet was not checked)', markers: p.markers });
+-    }
+-    out.packets.sort((a, b) => PACKET_STATES.indexOf(a.state) - PACKET_STATES.indexOf(b.state) || a.report.localeCompare(b.report));
+-  }
+-  const c = out.counts; c.packets = out.packets.length;
+-  for (const p of out.packets) { c.byState[p.state]++; if (p.noWatcher) c.noWatcher++; if (p.objective) { c.placed++; (own(out.byObjective, p.objective.id) || setOwn(out.byObjective, p.objective.id, [])[p.objective.id]).push(p); } else c.unplaced++; }
+-  const covered = new Set(out.packets.flatMap(p => p.requestIds));
+-  for (const p of out.packets) out.workItems.push({ kind: 'packet', id: p.report, report: p.report, title: p.title, status: p.stateLabel, state: p.state, requestId: p.requestId, objective: p.objective, placed: !!p.objective });
+-  if (out.available) for (const r of rows) if (waitsOnChatgpt(r) && !covered.has(r.id)) { let o = null; try { o = objectiveOf(r.id); } catch { o = null; } const objective = isObj(o) && typeof o.id === 'string' ? { id: o.id, title: cut(o.title, 120) } : null; c.rowsAssigned++; out.workItems.push({ kind: 'row', id: r.id, title: cut(r.title, 100), status: 'assigned, not observed running', requestId: r.id, objective, placed: !!objective }); }
+-  for (const k of out.packs) if (k.state === 'awaiting') { c.packsAwaiting++; out.workItems.push({ kind: 'pack', id: k.name, title: k.name, status: 'awaiting ChatGPT review', requestId: null, objective: null, placed: false }); }
+-  out.unplaced = out.workItems.filter(i => !i.placed);
+-  return out;
+-}
++// CCV2 gen 1 (S1, amendment A5): the REVIEW LOOP as read-only facts, and the ChatGPT work items. PURE and browser-safe (no node: imports).
++// Inputs are what the observation cycle already collects: the project's normalized request rows and the observed facts of scripts/current-sync.mjs --json
++// (reviews[] = PR #3 reply markers `<!-- yourarium-review report=… revision=… implementation=… -->`, flags[], sources). Nothing here writes, polls or
++// calls anything, and ChatGPT is never shown as "running": a row or packet is "assigned" / "awaiting" only; no chat id, no liveness.
++//
++// WHAT THE DATA SUPPORTS (and its limits, stated on purpose):
++//  - A packet is keyed by its report path. current-sync lists a PACKET FILE only inside its "missed-transition" flag, which is raised while no review marker
++//    exists AND no live watcher is registered for that report. So "no watcher" is known only from that flag; its absence means a watcher exists OR the packet
++//    was not checked, and is labelled "not flagged", never "watcher present".
++//  - Whether a review is for the CURRENT revision is decided by current-sync (its own flags: COMPLETE = current, "does not match" = stale, UNKNOWN). The raw
++//    markers carry the reviewed revision but not the current one; when the caller supplies currentRevisions {report: sha} the comparison is made here (prefix
++//    match either way). A marker with neither is "unknown: not verified", never "reviewed".
++import { describe, own, setOwn } from './describe.mjs';
++
++export const PACKET_STATES = ['requested', 'awaiting', 'received', 'stale', 'unknown'];
++export const STATE_LABEL = {
++  requested: 'requested (named by a row waiting on ChatGPT; the packet itself is not observed)',
++  awaiting: 'awaiting ChatGPT review (packet observed, no review marker)',
++  received: 'review received for the current revision',
++  stale: 'stale verdict (reviewed an earlier revision)',
++  unknown: 'unknown',
++};
++const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
++const str = v => (typeof v === 'string' ? v : '');
++const list = v => (Array.isArray(v) ? v : []);
++const cut = (s, n) => { s = str(s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
++const REPORT_RE = /research\/[\w.\-/]+\.md/g;
++const FLAG = {
++  complete: /^(\S+): ChatGPT review of (\S+) COMPLETE for the current revision/,
++  stale: /^(\S+): a review of (\S+) exists \(comment \d+\) but it does not match the current revision\/implementation: (.*?)(?:; still waiting)?$/,
++  unknown: /^(\S+): review state of (\S+) UNKNOWN: (.*)$/,
++  missed: /^packet (\S+): no ChatGPT review yet and no live watcher registered for (\S+) on this machine/,
++};
++const flagText = f => (typeof f === 'string' ? f : isObj(f) ? str(f.text) || str(f.message) || str(f.flag) : '');
++const waitsOnChatgpt = r => isObj(r) && (r.actor === 'chatgpt' || r.bucket === 'chatgpt') && r.bucket !== 'finished' && r.bucket !== 'abandoned';
++const reportsOfRow = r => { const out = new Set(); const scan = t => { for (const m of str(t).matchAll(REPORT_RE)) out.add(m[0]); }; for (const e of list(r.evidence)) if (isObj(e)) { scan(e.label); scan(e.url); } for (const f of list(r.detail?.fields)) if (isObj(f)) scan(f.value); return [...out]; };
++const prefixMatch = (a, b) => typeof a === 'string' && typeof b === 'string' && a.length >= 4 && b.length >= 4 && (a.startsWith(b) || b.startsWith(a));
++
++/** Names in review-packs/ -> one entry per pack (folder and .zip are the same pack): { name, from, to, state: 'awaiting'|'received', reviewFile }.
++ *  RULE: a pack named <prefix>-<from>-<to> is "received" when some docs/reviews/*.md heading (first line, `head`) mentions the pack's <to> sha (first 7 hex); else "awaiting". */
++export function matchReviewPacks(names, docs) {
++  const seen = new Set(), out = [], ds = list(docs).filter(d => isObj(d) && typeof d.head === 'string');
++  for (const n of list(names)) {
++    const base = str(n).replace(/\.zip$/i, ''), m = /^(.*)-([0-9a-f]{7,40})-([0-9a-f]{7,40})$/i.exec(base);
++    if (!m || seen.has(base)) continue; seen.add(base);
++    const to = m[3].toLowerCase().slice(0, 7), hit = ds.find(d => d.head.toLowerCase().includes(to));
++    out.push({ name: base, from: m[2].toLowerCase().slice(0, 7), to, state: hit ? 'received' : 'awaiting', reviewFile: hit ? str(hit.name) : null });
++  }
++  return out;
++}
++
++/**
++ * { observedGit, requests, objectiveOf(requestId) -> {id,title}|null, currentRevisions?, packs?, reviewDocs?, now? } ->
++ * { available, reason, problems[], packets[], packs[], workItems[], unplaced[], byObjective{id:[packet]}, counts }.
++ * available=false (no packets, a reason) when the sync facts are missing: that is UNKNOWN, never "no packets".
++ */
++export function buildReviewLoop({ observedGit = null, requests = [], objectiveOf = () => null, currentRevisions = null, packs = [], reviewDocs = [] } = {}) {
++  const out = { available: false, reason: null, problems: [], packets: [], exchanges: [], packs: [], workItems: [], unplaced: [], byObjective: {}, counts: { packets: 0, placed: 0, unplaced: 0, noWatcher: 0, byState: Object.fromEntries(PACKET_STATES.map(s => [s, 0])), rowsAssigned: 0, packsAwaiting: 0 } };
++  const rows = list(requests).filter(r => isObj(r) && typeof r.id === 'string'), rowById = new Map(rows.map(r => [r.id, r]));
++  const place = ids => { for (const id of ids) { let o = null; try { o = objectiveOf(id); } catch { o = null; } if (isObj(o) && typeof o.id === 'string') return { requestId: id, objective: { id: o.id, title: cut(o.title, 120) } }; } return { requestId: ids[0] ?? null, objective: null }; };
++  try { out.packs = matchReviewPacks(packs, reviewDocs); } catch { out.packs = []; }
++  const d = observedGit && observedGit.ok === true && isObj(observedGit.data) ? observedGit.data : null;
++  if (!d) out.reason = !observedGit ? 'no observed review facts for this project (no current-sync output)' : 'review facts UNKNOWN: current-sync unavailable' + (observedGit.error ? ' (' + describe(observedGit.error, 100) + ')' : '');
++  else {
++    out.available = true;
++    // Typed exchanges (scripts/current-sync.mjs --json `exchanges[]`, IMP1): OBSERVED ONLY. One row per (job,type,request,seq); never keyed by report path.
++    // Display-only: nothing here sends, resends or triggers (OR-2, OR-21). Unknown fields are dropped; status outside the list is shown as 'unknown'.
++    const XSTATUS = ['due', 'sent', 'response', 'validated', 'ambiguous', 'blocked'];
++    for (const e of list(d.exchanges)) if (isObj(e) && typeof e.request === 'string' && typeof e.type === 'string') out.exchanges.push({ job: cut(e.job, 40), type: cut(e.type, 20), request: cut(e.request, 64), seq: Number.isFinite(e.seq) ? e.seq : null,
++      status: XSTATUS.includes(e.status) ? e.status : 'unknown', reason: cut(e.reason, 200) || null, report: cut(e.report, 160) || null, verdict: cut(e.verdict, 24) || null, binds: isObj(e.binds) ? Object.fromEntries(Object.entries(e.binds).slice(0, 6).map(([k, v]) => [cut(k, 16), cut(v, 40)])) : {} });
++    const sources = isObj(d.sources) ? d.sources : {}, githubBad = 'github' in sources && sources.github !== 'ok' && sources.github !== true;
++    if (githubBad) out.problems.push('GitHub review data was unreachable at the last refresh: every review state below is UNKNOWN (not evidence of "no review")');
++    const P = new Map(); const get = report => { if (!P.has(report)) P.set(report, { report, packetFile: null, ids: new Set(), verdict: null, why: null, noWatcher: false, markers: [] }); return P.get(report); };
++    for (const f of list(d.flags)) {
++      const t = flagText(f); let m;
++      if ((m = FLAG.complete.exec(t))) { const p = get(m[2]); p.verdict = 'complete'; if (rowById.has(m[1])) p.ids.add(m[1]); }
++      else if ((m = FLAG.stale.exec(t))) { const p = get(m[2]); p.verdict = 'stale'; p.why = cut(m[3], 200); if (rowById.has(m[1])) p.ids.add(m[1]); }
++      else if ((m = FLAG.unknown.exec(t))) { const p = get(m[2]); p.verdict = 'unknown'; p.why = cut(m[3], 200); if (rowById.has(m[1])) p.ids.add(m[1]); }
++      else if ((m = FLAG.missed.exec(t))) { const p = get(m[2]); p.packetFile = cut(m[1], 120); p.noWatcher = true; }
++    }
++    for (const r of list(d.reviews)) if (isObj(r) && typeof r.report === 'string' && r.report) get(r.report).markers.push({ revision: cut(r.revision, 40) || null, implementation: cut(r.implementation, 40) || null, comment: Number.isFinite(r.comment) ? r.comment : null, created: cut(r.created, 40) || null });
++    for (const r of rows) if (waitsOnChatgpt(r)) for (const rep of reportsOfRow(r)) get(rep).ids.add(r.id);
++    const revs = isObj(currentRevisions) ? currentRevisions : {};
++    for (const p of P.values()) {
++      const ids = [...p.ids], cur = own(revs, p.report); let state, why = p.why;
++      if (githubBad) { state = 'unknown'; why = 'GitHub review data unavailable'; }
++      else if (p.verdict) state = p.verdict === 'complete' ? 'received' : p.verdict;
++      else if (typeof cur === 'string' && p.markers.length) { state = p.markers.some(m => prefixMatch(m.revision, cur)) ? 'received' : 'stale'; if (state === 'stale') why = 'reviewed an earlier revision (marker revision differs from the current one)'; }
++      else if (p.markers.length) { state = 'unknown'; why = 'a review marker exists but the current revision is not in the observed facts: not verified'; }
++      else if (p.noWatcher) state = 'awaiting';
++      else if (ids.length) { state = 'requested'; why = 'a row waits on ChatGPT and names this report; the packet is only listed by current-sync while no watcher is registered'; }
++      else { state = 'unknown'; why = 'no row, marker or flag explains this report'; }
++      const where = place(ids), row = where.requestId ? rowById.get(where.requestId) : null;
++      out.packets.push({ report: p.report, packetFile: p.packetFile, state, stateLabel: STATE_LABEL[state], why: why || null, requestId: where.requestId, requestIds: ids, title: cut(row?.title, 100) || p.report, objective: where.objective, noWatcher: p.noWatcher,
++        watcherNote: p.noWatcher ? 'no live watcher registered for this report (from current-sync\'s missed-transition flag)' : 'not flagged (a watcher exists or this packet was not checked)', markers: p.markers });
++    }
++    out.packets.sort((a, b) => PACKET_STATES.indexOf(a.state) - PACKET_STATES.indexOf(b.state) || a.report.localeCompare(b.report));
++  }
++  const c = out.counts; c.packets = out.packets.length;
++  for (const p of out.packets) { c.byState[p.state]++; if (p.noWatcher) c.noWatcher++; if (p.objective) { c.placed++; (own(out.byObjective, p.objective.id) || setOwn(out.byObjective, p.objective.id, [])[p.objective.id]).push(p); } else c.unplaced++; }
++  const covered = new Set(out.packets.flatMap(p => p.requestIds));
++  for (const p of out.packets) out.workItems.push({ kind: 'packet', id: p.report, report: p.report, title: p.title, status: p.stateLabel, state: p.state, requestId: p.requestId, objective: p.objective, placed: !!p.objective });
++  if (out.available) for (const r of rows) if (waitsOnChatgpt(r) && !covered.has(r.id)) { let o = null; try { o = objectiveOf(r.id); } catch { o = null; } const objective = isObj(o) && typeof o.id === 'string' ? { id: o.id, title: cut(o.title, 120) } : null; c.rowsAssigned++; out.workItems.push({ kind: 'row', id: r.id, title: cut(r.title, 100), status: 'assigned, not observed running', requestId: r.id, objective, placed: !!objective }); }
++  for (const k of out.packs) if (k.state === 'awaiting') { c.packsAwaiting++; out.workItems.push({ kind: 'pack', id: k.name, title: k.name, status: 'awaiting ChatGPT review', requestId: null, objective: null, placed: false }); }
++  out.unplaced = out.workItems.filter(i => !i.placed);
++  return out;
++}
