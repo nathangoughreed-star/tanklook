@@ -17,8 +17,8 @@ const sevOfTone = (t: string): Severity => t === 'bad' || t === 'problem' ? 'red
 export function areaOf(text: string, id = '', cat = ''): { area: Area; topic: string } {
   const s = `${id} ${cat} ${text}`.toLowerCase();
   if (/^(limit|brief|hard|target)|budget|monthly|your limit/.test(id) || /^your limits/.test(cat)) return { area: 'care', topic: 'limits' };
-  if (/plant|cover|light|co2|fertili|substrate/.test(s) && !/lid|heater|filter/.test(id)) return { area: 'plants', topic: /cover|dense/.test(s) ? 'cover' : /substrate/.test(s) ? 'substrate' : 'health' };
-  if (/lid|open top|heater|filter|chiller|cabinet|\bair\b/.test(s)) return { area: 'equipment', topic: /lid|open top/.test(s) ? 'lid' : /heater|chiller/.test(s) ? 'heater' : 'filter' };
+  if (/\bplants?\b|\bcover\b|\blight\b|co2|fertili|substrate/.test(s) && !/\b(lid|heater|filter)\b/.test(id) && !/\bkept \d+ male|\bgroup\b/.test(s)) return { area: 'plants', topic: /cover|dense/.test(s) ? 'cover' : /substrate/.test(s) ? 'substrate' : 'health' };
+  if (/\b(lid|heater|filter|chiller)\b|open top|cabinet|\bair\b/.test(s)) return { area: 'equipment', topic: /\blid\b|open top/.test(s) ? 'lid' : /\b(heater|chiller)\b/.test(s) ? 'heater' : 'filter' };
   if (/nitrate|water change|ph\b|hardness|temperature|humidity/.test(s)) return { area: 'water', topic: /nitrate|water change/.test(s) ? 'nitrate' : 'chemistry' };
   if (/room|floor|tank minimum|stand|weight|glass|full/.test(s) || /^tank minimums|^spatial/.test(cat.toLowerCase())) return { area: 'tank', topic: 'size' };
   return { area: 'animals', topic: /group|male|female|pair|school/.test(s) ? 'group' : 'compatibility' };
