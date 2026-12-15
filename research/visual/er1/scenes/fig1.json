@@ -1,0 +1,127 @@
+{
+ "version": 10,
+ "name": "ER1 fig1: empty 40 gal breeder on an oak table",
+ "units": "in",
+ "tanks": [
+  {
+   "tank": {
+    "L": 914.4,
+    "H": 406.4,
+    "D": 457.2
+   },
+   "camera": {
+    "dist": 2700,
+    "az": -42.0,
+    "el": 22,
+    "zoom": 0.54
+   },
+   "render": {
+    "edge": "a2c",
+    "grid": false,
+    "rim": true,
+    "edges": true,
+    "beams": false,
+    "pop": 0.15,
+    "bg": "black",
+    "glass": "auto",
+    "bgSides": [
+     "back"
+    ],
+    "bgArc": 145,
+    "bgImages": [],
+    "glassType": "standard"
+   },
+   "light": {
+    "type": "flat",
+    "count": 2,
+    "rows": 1,
+    "pattern": "grid",
+    "spacing": 0,
+    "cone": 52,
+    "bright": 2,
+    "kelvin": 6500,
+    "room": 0.15,
+    "height": 50,
+    "watts": 17,
+    "tech": "led-white",
+    "mapStep": 10,
+    "roomAuto": true
+   },
+   "substrate": {
+    "show": true,
+    "type": "gravel",
+    "fl": 76.2,
+    "fr": 76.2,
+    "bl": 76.2,
+    "br": 76.2
+   },
+   "layout": {
+    "id": "none",
+    "seed": 1,
+    "dens": {
+     "hard": 0,
+     "plant": 0,
+     "animal": 0
+    }
+   },
+   "water": {
+    "on": true,
+    "level": 1,
+    "opacity": 0,
+    "color": "#7fb8a8"
+   },
+   "terrain": {
+    "on": false,
+    "cols": 6,
+    "rows": 4,
+    "h": [],
+    "pools": []
+   },
+   "lid": "glass",
+   "stand": {
+    "show": true,
+    "height": 762,
+    "finish": "oak",
+    "style": "table",
+    "table": {
+     "shape": "rect",
+     "L": 943,
+     "D": 486,
+     "x": 0,
+     "z": 0
+    }
+   },
+   "backdrop": {
+    "kind": "none",
+    "depth": 25,
+    "seed": 1
+   },
+   "grow": {
+    "feed": "low",
+    "time": 0,
+    "mode": "rel"
+   },
+   "condition": {
+    "level": 0
+   },
+   "person": {
+    "show": true,
+    "height": 1750,
+    "side": "right"
+   },
+   "wall": {
+    "show": true,
+    "side": "back",
+    "color": "#dcd7cc"
+   },
+   "fish": [],
+   "items": [],
+   "customTank": {
+    "name": "Custom 36 x 18 x 16 in"
+   },
+   "stockFirst": true
+  }
+ ],
+ "active": 0,
+ "camLock": true
+}

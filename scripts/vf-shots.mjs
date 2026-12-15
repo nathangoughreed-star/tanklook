@@ -17,6 +17,7 @@
 //          --rest 20 [--throttle 4]   tank left alone / orbiting / idle for 20 s per fx set, normal CPU and 4x slower (caustic safeguards)
 //          --measure   (lane ART1) per-plant-variant S / L / S>0.8 share / low-vs-top darkening, pass / fail against the gates, into vf-shots.json
 //          --plant "on=1,sat=0.9,glow=1"   (lane ART1) plant tone constants / the PT glow switch, set at load through ?plant= (dev server only)
+//          --blocks [--block 10]   (ER1) A/B for build-time fx switches: rounds (--pairs) of a block of frames per set, each after a rebuild; reports build ms
 //          --differs-from <dir>   exit 4 if any picture is byte-identical to the same-named one in <dir> (a switch that did nothing)
 //          --abplant "on=0|on=1"   (lane ART1) frame-time A/B of two plant specs on alternating frames (--pairs N)
 //          --anchors   (lane ART1) list every string-anchored shader patch that matched nothing (exit code 3 if any)
@@ -35,13 +36,16 @@ const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : arg
 const flag = k => argv.includes('--' + k);
 const SCENE_DIR = 'research/visual/vf0/scenes';
 const SCENES = opt('scenes', 'planted4,nano,reef').split(',').map(s => (s.endsWith('.json') ? s : `${SCENE_DIR}/${s}.json`));
-const FXSETS = opt('fx', 'none').split(';').map(s => s.trim()).filter(Boolean);
+const FXRAW = opt('fx', 'none').split(';').map(s => s.trim()).filter(Boolean);
+// ER1: an fx set may carry a short file / column label, `label@spec` (the default-list sets are very long file names otherwise)
+const FXLAB = new Map(FXRAW.map(s => s.includes('@') ? [s.slice(s.indexOf('@') + 1), s.slice(0, s.indexOf('@'))] : [s, null]));
+const FXSETS = FXRAW.map(s => s.includes('@') ? s.slice(s.indexOf('@') + 1) : s);
 const TIMES = opt('times', '') ? opt('times', '').split(',').map(Number) : [null];
 const OUT = opt('dir', 'research/visual/vf0'), PAIRS = +opt('pairs', 40);
 const [W, H] = opt('size', '1050x850').split('x').map(Number);
 const T0 = Date.now(), log = (...a) => console.log(`[${((Date.now() - T0) / 1000).toFixed(0).padStart(4)} s]`, ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const tag = fx => fx.replace(/(^|[,;])-/g, '$1no-').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'none';
+const tag = fx => FXLAB.get(fx) ?? (fx.replace(/(^|[,;])-/g, '$1no-').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'none');
 mkdirSync(OUT, { recursive: true });
 
 // ---------- browser over the DevTools protocol (as perf-baseline.mjs) ----------
@@ -147,6 +151,36 @@ const KIT = () => {
       __fx.set(A);
       const sum = (x, c, t) => ({ gpuMs: q(x.gpu, 0.5), gpuP95: q(x.gpu, 0.95), cpuMs: q(x.cpu, 0.5), cpuP95: q(x.cpu, 0.95), calls: c, triangles: t });
       return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), timer: !!ext };
+    },
+    /**
+     * ER1: fx set B against A for BUILD-TIME switches (a switch rebuilds the scene, and draw() would build inside the timed frame, so the
+     * per-frame alternation of `ab` is not usable): rounds of block-of-`block`-frames A, then block-of-frames B, each block after a rebuild
+     * (build time measured) and 3 untimed warm frames. Returns pooled GPU / CPU median and p95 per set, the median of the per-round
+     * paired block medians' difference (B - A), draw calls, triangles, build ms median.
+     */
+    async abBlocks(specA, specB, rounds, block) {
+      const A = fxOf(specA), B = fxOf(specB), r = { A: { gpu: [], cpu: [], bm: [], build: [] }, B: { gpu: [], cpu: [], bm: [], build: [] }, d: [], dc: [] };
+      let cA = 0, cB = 0, tA = 0, tB = 0;
+      const med = a => { const x = a.filter(k => k != null && isFinite(k)).sort((p, q) => p - q); return x.length ? x[x.length >> 1] : null; };
+      const run = async (fx, o, rd) => {
+        __fx.set(fx); v().rebuild(); const t0 = performance.now(); v().buildNow(); o.build.push(performance.now() - t0);
+        for (let i = 0; i < 3; i++) { v().draw(); await raf(); }
+        const g = [], c = []; let calls = 0, tris = 0;
+        for (let i = 0; i < block; i++) { const f = frame(); await raf(); g.push(await resolve(f.qq)); c.push(f.cpu); calls = f.calls; tris = f.tris; }
+        o.gpu.push(...g); o.cpu.push(...c); o.bm.push(med(g)); o.cm = o.cm ?? []; o.cm.push(med(c));
+        return [calls, tris];
+      };
+      for (let k = 0; k < rounds; k++) {
+        const first = k % 2 === 0; // alternate which set goes first in a round
+        let ra, rb;
+        if (first) { ra = await run(A, r.A, k); rb = await run(B, r.B, k); } else { rb = await run(B, r.B, k); ra = await run(A, r.A, k); }
+        [cA, tA] = ra; [cB, tB] = rb;
+        const ga = r.A.bm[r.A.bm.length - 1], gb = r.B.bm[r.B.bm.length - 1]; if (ga != null && gb != null) r.d.push(gb - ga);
+        r.dc.push(r.B.cm[r.B.cm.length - 1] - r.A.cm[r.A.cm.length - 1]);
+      }
+      __fx.set(A); v().rebuild(); v().buildNow();
+      const sum = (x, c, t) => ({ gpuMs: q(x.gpu, 0.5), gpuP95: q(x.gpu, 0.95), cpuMs: q(x.cpu, 0.5), cpuP95: q(x.cpu, 0.95), calls: c, triangles: t, buildMs: +med(x.build).toFixed(1) });
+      return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), cpuDelta: q(r.dc, 0.5), cpuDeltaP95: q(r.dc, 0.95), rounds, block, timer: !!ext };
     },
     /**
      * The tank left alone (or orbiting) for `secs` with fx `spec`, the caustic clock running (not frozen): draws per second,
@@ -300,7 +334,7 @@ try {
           for (const t of TIMES) { // --times: the caustic clock frozen at each (a strip of the motion); else the fixed 7.3 s
             if (t != null) await br.ev(`__fx.time(${t})`);
             const url = await br.ev('__vf.shot()'), f = `${name}-${view.replace(/[:/]/g, '-')}-${tag(fx)}${t != null ? `-t${t}` : ''}.png`;
-            save(f, url); row.shots.push(f); (grid[view] ??= []).push(url); (labels[view] ??= []).push(t != null ? `${fx} @ ${t} s` : fx);
+            save(f, url); row.shots.push(f); (grid[view] ??= []).push(url); (labels[view] ??= []).push(t != null ? `${FXLAB.get(fx) ?? fx} @ ${t} s` : FXLAB.get(fx) ?? fx);
           }
           if (TIMES[0] != null) await br.ev('__fx.time(7.3)');
         }
@@ -336,9 +370,9 @@ try {
       await br.ev(`__vf.view(${JSON.stringify(opt("abview", "front"))})`);
       const sets = FXSETS.length > 1 ? FXSETS.slice(1) : [FXSETS[0]];
       for (const fx of sets) {
-        row.ab[fx] = await br.ev(`__vf.ab(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(fx)}, ${PAIRS})`, 900_000);
-        const a = row.ab[fx];
-        log(`  ${FXSETS[0]} -> ${fx}: GPU ${a.A.gpuMs} -> ${a.B.gpuMs} ms (paired delta ${a.gpuDelta}, p95 ${a.gpuDeltaP95}); CPU p95 ${a.A.cpuP95} -> ${a.B.cpuP95}; calls ${a.A.calls} -> ${a.B.calls}`);
+        row.ab[FXLAB.get(fx) ?? fx] = await br.ev(flag('blocks') ? `__vf.abBlocks(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(fx)}, ${PAIRS}, ${+opt('block', 10)})` : `__vf.ab(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(fx)}, ${PAIRS})`, 900_000);
+        const a = row.ab[FXLAB.get(fx) ?? fx];
+        log(`  ${FXLAB.get(FXSETS[0]) ?? FXSETS[0]} -> ${FXLAB.get(fx) ?? fx}: GPU ${a.A.gpuMs} -> ${a.B.gpuMs} ms (paired delta ${a.gpuDelta}, p95 ${a.gpuDeltaP95}); CPU p95 ${a.A.cpuP95} -> ${a.B.cpuP95}; calls ${a.A.calls} -> ${a.B.calls}`);
       }
     }
   }
