@@ -488,6 +488,14 @@
     "snowflakemoray": {
       "look": "snowflakemorayb",
       "approved": "2026-11-28"
+    },
+    "bumblebeegoby": {
+      "look": "bumblebeegobyb",
+      "approved": "2026-12-02"
+    },
+    "copperband": {
+      "look": "copperbandb",
+      "approved": "2026-12-02"
     }
   }
 }
