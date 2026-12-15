@@ -1274,11 +1274,11 @@
       "stage": "proposed",
       "decision": "optional",
       "action": "answer the question",
-      "question": "Is the final product name YourArium or Urquarium?",
-      "recommendation": "YourArium: the domain yourarium.com is already bought.",
+      "question": "Final name: Urquarium, as you said on 11-26, or YourArium, whose domain you bought on 11-09?",
+      "recommendation": "Pick before the first public post. YourArium has the domain; whether an Urquarium domain is free was not checked.",
       "reason": "11-09 he chose Yourarium, 11-26 \"I think we are going with Urquarium\"; asked again 12-15",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-15T22:14:00Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
@@ -1306,11 +1306,11 @@
       "stage": "proposed",
       "decision": "optional",
       "action": "answer the question",
-      "question": "Rebuild more plants the way the swords were rebuilt (Java fern, crypts, ozelot sword, vallisneria)?",
-      "recommendation": "Yes, as the plant part of the visual realism objective, one plant first.",
+      "question": "You suggested rebuilding more plants the way the swords were rebuilt. Start with one, the Java fern?",
+      "recommendation": "Yes, after the room look lands.",
       "reason": "his words 11-27: \"Maybe we could do this with other plants next\"",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-15T22:14:00Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
@@ -1322,11 +1322,11 @@
       "stage": "proposed",
       "decision": "optional",
       "action": "answer the question",
-      "question": "Start a short study on how to stand apart from Aquascaper Studio?",
-      "recommendation": "Yes, as a one-page comparison and a lead message, before launch.",
+      "question": "You called standing apart from Aquascaper Studio a code red. Start a short study of it now?",
+      "recommendation": "Yes: a one-page comparison and what to lead with.",
       "reason": "his words 11-27: \"code red need for differentiation\"; only his verdicts were recorded",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-15T22:14:00Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
@@ -1349,36 +1349,30 @@
       ]
     },
     "R205": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "Run the species sheet queue b11 on your PC?",
-      "recommendation": "When convenient; it needs your ChatGPT session.",
-      "reason": "prompts written 11-27",
+      "next": "claude",
+      "state": "unverified",
+      "stage": "verifying",
+      "action": "Sheets are made (20 of 20 folders have images) and 16 species are live; find out why blackghost, lionfish, picasso and pictus are not",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-15T22:14:00Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Question withdrawn 12-15: he already ran the queue"
     },
     "R206": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "Run the species sheet queue b12 on your PC?",
-      "recommendation": "After b11.",
-      "reason": "prompts written 11-28",
+      "next": "claude",
+      "state": "unverified",
+      "stage": "verifying",
+      "action": "Sheets are made (20 of 20 folders have images) and 9 species are live; find out why the other 11 are not",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-15T22:14:00Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Question withdrawn 12-15: he already ran the queue"
     },
     "R237": {
       "next": "nathan",
@@ -1386,11 +1380,11 @@
       "stage": "proposed",
       "decision": "optional",
       "action": "answer the question",
-      "question": "Make the belly-view sheets for the Siamese algae eater, oto and common pleco?",
-      "recommendation": "Yes, with the b11 sheets; it unblocks the sucker-mouth fix.",
+      "question": "You asked for new sucker-mouth models. Will you run the belly-view sheets for the oto, Siamese algae eater and common pleco?",
+      "recommendation": "Yes, one ChatGPT session when convenient; nothing can be rebuilt without them.",
       "reason": "bristlenose method done first",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-15T22:14:00Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
@@ -1410,36 +1404,30 @@
       ]
     },
     "R275": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "Which invertebrate looks wrong to you first: hermit crab, marine snails, or something else?",
-      "recommendation": "Hermit crab.",
-      "reason": "his ask 12-02; audit sheet made",
+      "next": "claude",
+      "state": "unverified",
+      "stage": "verifying",
+      "action": "Compare the IV1 gap list with what IV2 rebuilt on 12-02 (hermit crab, snails, anemone); ask only if a gap is left",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-15T22:14:00Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Question withdrawn 12-15: it was stale, IV2 rebuilt the hermit crab and snails after it was asked"
     },
     "R347": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "After a retry, should the recovery copy from another browser tab stay, or is it fine that it goes?",
-      "recommendation": "Fine that it goes; fix the document. No data is lost.",
-      "reason": "12-09 QA12 and its repeat",
-      "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
-      "blocker": null,
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Correct the QA1 writeup: the other-tab recovery copy goes after a retry; no data is lost",
+      "tier": 3,
+      "verified": "2026-12-15T22:14:00Z",
+      "blocker": "priority after the owed-work order: a one-line document correction, batched with the next docs change",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Coordinator decision 12-15: the code already does this and no data is lost, so only the document changes"
     },
     "R279": {
       "next": "nathan",
