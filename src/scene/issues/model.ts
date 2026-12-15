@@ -22,6 +22,8 @@ export interface Issue {
   /** step 1: read off the old placement, not yet the R371 table */
   provisional: boolean;
   message: string;
+  /** step 2: everyone this one issue concerns (species names), unioned when same-need issues merge */
+  who?: string[];
   legacy: Placement[];
 }
 
