@@ -10,7 +10,7 @@ import { LIMITS as VLIMITS } from '../../scene/validate';
 import { defaultSetup } from '../../scene/defaults';
 import { tankRowPrice } from '../../demand/prices';
 import { POPULAR_TANK_IDS, getTankModel, modelOfVariant, outerOf, pickRimless, saleLive, soleProduct, tankFromModel, tankSaleFor, variantByKey, variantName, type TankModel, type TankVariant } from '../../data/tanks';
-import { dockGroups, optKey, previewSetup, rangeText, isBundle, type DockOpt } from '../../ui/tankDockLogic';
+import { dockGroups, optKey, previewSetup, rangeText, isBundle, type DockOpt, tankSearch } from '../../ui/tankDockLogic';
 import { applyTankPick } from '../../ui/tankPick';
 import { applyTankEdit, flatEnds, setLid } from '../../scene/tankEdit';
 import { customGlass } from '../../scene/autoGlass';
@@ -218,8 +218,8 @@ export interface PickRow {
 
 const customKey = (e: CustomTank) => `custom:${e.id}`;
 export function customRows(S: TankSetup, lib: readonly CustomTank[], u: Units, q = ''): PickRow[] {
-  const n = q.trim().toLowerCase();
-  return lib.filter(e => !n || e.name.toLowerCase().includes(n)).map(e => {
+  const match = tankSearch(q);
+  return lib.filter(e => match(e.name, gal(e.tank))).map(e => {
     const inUse = !S.product && !S.integrated && S.customTank?.id === e.id;
     return { key: customKey(e), name: e.name, custom: e, inUse, owned: !!e.owned, locked: inUse && isLocked(S, 'tank'),
       meta: `${SHAPE_WORD[shapeOf(e.tank)]} · ${dims(e.tank, u)} · ${galText(gal(e.tank))} · ${e.rim ? 'rimmed' : 'rimless'}`,
