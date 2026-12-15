@@ -22,7 +22,7 @@ describe('terrarium kit deals', () => {
     const ids = dryDealsFor(T36, NOW).map(d => d.id);
     expect(ids).toEqual(['petsmart-thrive-desert-40', 'target-reptizoo-40']); // cheapest first; Target's page read 2026-11-26
     expect(dryDealsFor(getTankModel('t48x24x24')!, NOW)).toEqual([]);
-    expect(dryDealsFor(T36, Date.parse('2026-12-31'))).toEqual([]);
+    expect(dryDealsFor(T36, Date.parse('2027-06-30'))).toEqual([]); // moved from 2026-12-31: the 12-14 price sweep re-read the Target row
   });
   it('an aquarium never gets a terrarium kit', () => {
     expect(dealsFor(40, true, NOW).some(d => d.terrarium)).toBe(false);
