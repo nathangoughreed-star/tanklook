@@ -1,0 +1,1471 @@
+{
+ "held": [
+  {
+   "week": "2026-11-02",
+   "name": "g120: SeaClear 120 gal rectangle acrylic",
+   "host": "fishtanksdirect.com",
+   "stored": 1299.99,
+   "page": 3079.99,
+   "ratio": 2.37,
+   "next_reading": 3079.99,
+   "verdict": "page value persists",
+   "url": "https://fishtanksdirect.com/clear-for-life-100-gallon-48lx24wx24h-half-cylinder-acrylic-fish-tank-100g-mezzo/"
+  },
+  {
+   "week": "2026-11-02",
+   "name": "g40b: Zoo Med Aquatic Turtle Kit 40 gal (Petco)",
+   "host": "petco.com",
+   "stored": 329.99,
+   "page": 165.0,
+   "ratio": 0.5,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petco.com/category/fish/fish-aquariums-kits/aquarium-kits-ensembles"
+  },
+  {
+   "week": "2026-11-02",
+   "name": "n_marineland_half_moon_combo_2: TARARIUM 20 Gallon Fish Tank Betta Starter Kit 100% Glass (Amazon)",
+   "host": "amazon.com",
+   "stored": 189.99,
+   "page": 89.99,
+   "ratio": 0.47,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.amazon.com/dp/B0GVY18QWW"
+  },
+  {
+   "week": "2026-11-09",
+   "name": "g10: Top Fin Angled Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 44.99,
+   "page": 89.99,
+   "ratio": 2.0,
+   "next_reading": 89.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-angled-aquarium--10-gallon-5342770.html"
+  },
+  {
+   "week": "2026-11-09",
+   "name": "g120: SeaClear 120 gal rectangle acrylic",
+   "host": "fishtanksdirect.com",
+   "stored": 1299.99,
+   "page": 3079.99,
+   "ratio": 2.37,
+   "next_reading": 3079.99,
+   "verdict": "page value persists",
+   "url": "https://fishtanksdirect.com/clear-for-life-100-gallon-48lx24wx24h-half-cylinder-acrylic-fish-tank-100g-mezzo/"
+  },
+  {
+   "week": "2026-11-09",
+   "name": "n_ewonlife_3_betta_plastic_all: Top Fin All-In-One Betta Aquarium Starter Kit 3 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 49.99,
+   "page": 27.49,
+   "ratio": 0.55,
+   "next_reading": 27.49,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5321019.html"
+  },
+  {
+   "week": "2026-11-09",
+   "name": "n_imagitarium_shallow_28: Imagitarium (Petco) Frameless Shallow 28 gal (Petco)",
+   "host": "petco.com",
+   "stored": 80.0,
+   "page": 40.0,
+   "ratio": 0.5,
+   "next_reading": 40,
+   "verdict": "page value persists",
+   "url": "https://www.petco.com/product/imagitarium-frameless-shallow-glass-aquarium"
+  },
+  {
+   "week": "2026-11-16",
+   "name": "g10: Top Fin Angled Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 44.99,
+   "page": 89.99,
+   "ratio": 2.0,
+   "next_reading": 89.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-angled-aquarium--10-gallon-5342770.html"
+  },
+  {
+   "week": "2026-11-16",
+   "name": "g120: SeaClear 120 gal rectangle acrylic",
+   "host": "fishtanksdirect.com",
+   "stored": 1299.99,
+   "page": 3079.99,
+   "ratio": 2.37,
+   "next_reading": 3079.99,
+   "verdict": "page value persists",
+   "url": "https://fishtanksdirect.com/clear-for-life-100-gallon-48lx24wx24h-half-cylinder-acrylic-fish-tank-100g-mezzo/"
+  },
+  {
+   "week": "2026-11-16",
+   "name": "g29: Clear-For-Life UniQuarium 29 Gallon Rectangle Acrylic Aquarium Built-In Filter (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 824.99,
+   "page": 429.99,
+   "ratio": 0.52,
+   "next_reading": 824.99,
+   "verdict": "back to stored",
+   "url": "https://www.petsmart.com/5188203.html"
+  },
+  {
+   "week": "2026-11-16",
+   "name": "g40b: Marineland Open Glass 40 gal (breeder footprint)",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 149.99,
+   "ratio": 2.0,
+   "next_reading": 150,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-5356187.html"
+  },
+  {
+   "week": "2026-11-16",
+   "name": "n_ewonlife_3_betta_plastic_all: Top Fin All-In-One Betta Aquarium Starter Kit 3 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 49.99,
+   "page": 27.49,
+   "ratio": 0.55,
+   "next_reading": 27.5,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5321019.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g10: Marineland Open Glass Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 35.99,
+   "page": 18.0,
+   "ratio": 0.5,
+   "next_reading": 17.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-86933.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g10: Clear-For-Life 10 Gallon Rectangle Acrylic Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 169.99,
+   "page": 299.99,
+   "ratio": 1.76,
+   "next_reading": 299.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5187082.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g10: Top Fin Angled Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 44.99,
+   "page": 89.99,
+   "ratio": 2.0,
+   "next_reading": 89.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-angled-aquarium--10-gallon-5342770.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g120: SeaClear 120 gal rectangle acrylic",
+   "host": "fishtanksdirect.com",
+   "stored": 1299.99,
+   "page": 3079.99,
+   "ratio": 2.37,
+   "next_reading": 3079.99,
+   "verdict": "page value persists",
+   "url": "https://fishtanksdirect.com/clear-for-life-100-gallon-48lx24wx24h-half-cylinder-acrylic-fish-tank-100g-mezzo/"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g2_5: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 23.99,
+   "page": 12.0,
+   "ratio": 0.5,
+   "next_reading": 11.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5356062.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g20h: Aqueon Standard Glass Rectangle (20 high) (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 79.99,
+   "page": 40.0,
+   "ratio": 0.5,
+   "next_reading": 39.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5345487.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g20l: Aqueon Standard Glass Rectangle (20 long) (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 79.99,
+   "page": 40.0,
+   "ratio": 0.5,
+   "next_reading": 39.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5356064.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g29: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 99.99,
+   "page": 50.0,
+   "ratio": 0.5,
+   "next_reading": 49.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5371593.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g40b: Marineland Open Glass 40 gal (breeder footprint)",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 150.0,
+   "ratio": 2.0,
+   "next_reading": 149.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-5356187.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "g5_5: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 29.99,
+   "page": 15.0,
+   "ratio": 0.5,
+   "next_reading": 14.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5345486.html"
+  },
+  {
+   "week": "2026-11-23",
+   "name": "n_clear_for_life_uniquarium_40: Clear-For-Life UniQuarium 40 Gallon Rectangle Acrylic Aquarium Built-In Filter (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 479.99,
+   "page": 864.99,
+   "ratio": 1.8,
+   "next_reading": 864.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5188226.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g10: Marineland Open Glass Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 35.99,
+   "page": 17.99,
+   "ratio": 0.5,
+   "next_reading": 17.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-86933.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g10: Clear-For-Life 10 Gallon Rectangle Acrylic Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 169.99,
+   "page": 299.99,
+   "ratio": 1.76,
+   "next_reading": 299.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5187082.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g10: Top Fin Angled Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 44.99,
+   "page": 89.99,
+   "ratio": 2.0,
+   "next_reading": 89.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-angled-aquarium--10-gallon-5342770.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g120: SeaClear 120 gal rectangle acrylic",
+   "host": "fishtanksdirect.com",
+   "stored": 1299.99,
+   "page": 3079.99,
+   "ratio": 2.37,
+   "next_reading": 3079.99,
+   "verdict": "page value persists",
+   "url": "https://fishtanksdirect.com/clear-for-life-100-gallon-48lx24wx24h-half-cylinder-acrylic-fish-tank-100g-mezzo/"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g2_5: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 23.99,
+   "page": 11.99,
+   "ratio": 0.5,
+   "next_reading": 11.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5356062.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g20h: Aqueon Standard Glass Rectangle (20 high) (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 79.99,
+   "page": 39.99,
+   "ratio": 0.5,
+   "next_reading": 39.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5345487.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g20l: Aqueon Standard Glass Rectangle (20 long) (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 79.99,
+   "page": 39.99,
+   "ratio": 0.5,
+   "next_reading": 39.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5356064.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g29: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 99.99,
+   "page": 49.99,
+   "ratio": 0.5,
+   "next_reading": 49.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5371593.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g40b: Marineland Open Glass 40 gal (breeder footprint)",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 149.99,
+   "ratio": 2.0,
+   "next_reading": 149.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-5356187.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "g5_5: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 29.99,
+   "page": 14.99,
+   "ratio": 0.5,
+   "next_reading": 14.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5345486.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "n_clear_for_life_uniquarium_40: Clear-For-Life UniQuarium 40 Gallon Rectangle Acrylic Aquarium Built-In Filter (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 479.99,
+   "page": 864.99,
+   "ratio": 1.8,
+   "next_reading": 864.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5188226.html"
+  },
+  {
+   "week": "2026-11-30",
+   "name": "Walmart Tetra Complete LED Aquarium Kit 10 gal",
+   "host": "walmart.com",
+   "stored": 53.71,
+   "page": 173.01,
+   "ratio": 3.22,
+   "next_reading": 80.28,
+   "verdict": "other",
+   "url": "https://www.walmart.com/ip/Tetra-10-Gallon-Glass-LED-Aquarium-Kit/1070285979"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "bow36: Top Fin Bow Front Starter Kit 36 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 89.99,
+   "page": 143.99,
+   "ratio": 1.6,
+   "next_reading": 143.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-bow-front-aquarium-starter-kit---fish-tank-starter-kit---36-gallon-5282370.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g10: Marineland Open Glass Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 35.99,
+   "page": 17.99,
+   "ratio": 0.5,
+   "next_reading": 17.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-86933.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g10: Clear-For-Life 10 Gallon Rectangle Acrylic Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 169.99,
+   "page": 299.99,
+   "ratio": 1.76,
+   "next_reading": 299.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5187082.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g10: Top Fin Angled Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 44.99,
+   "page": 89.99,
+   "ratio": 2.0,
+   "next_reading": 89.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-angled-aquarium--10-gallon-5342770.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g10: Top Fin Cube Aquarium Essentials Starter Kit",
+   "host": "petsmart.com",
+   "stored": 44.99,
+   "page": 71.99,
+   "ratio": 1.6,
+   "next_reading": 45,
+   "verdict": "back to stored",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-cube-aquarium-essentials-starter-kit---fish-tank-starter-kit---10-gallon-100213.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g120: SeaClear 120 gal rectangle acrylic",
+   "host": "fishtanksdirect.com",
+   "stored": 1299.99,
+   "page": 3079.99,
+   "ratio": 2.37,
+   "next_reading": 3079.99,
+   "verdict": "page value persists",
+   "url": "https://fishtanksdirect.com/clear-for-life-100-gallon-48lx24wx24h-half-cylinder-acrylic-fish-tank-100g-mezzo/"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g2_5: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 23.99,
+   "page": 11.99,
+   "ratio": 0.5,
+   "next_reading": 11.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5356062.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g20h: Aqueon Standard Glass Rectangle (20 high) (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 79.99,
+   "page": 39.99,
+   "ratio": 0.5,
+   "next_reading": 39.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5345487.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g20h: Top Fin Essentials Aquarium Starter Kit 20 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 119.99,
+   "ratio": 1.6,
+   "next_reading": 119.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-aquarium-starter-kit-5262265.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g20l: Aqueon Standard Glass Rectangle (20 long) (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 79.99,
+   "page": 39.99,
+   "ratio": 0.5,
+   "next_reading": 39.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5356064.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g29: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 99.99,
+   "page": 49.99,
+   "ratio": 0.5,
+   "next_reading": 49.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5371593.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g37: Top Fin Essentials Aquarium Starter Kit 29 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 82.49,
+   "page": 131.99,
+   "ratio": 1.6,
+   "next_reading": 131.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5262164.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g40b: Marineland Open Glass 40 gal (breeder footprint)",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 149.99,
+   "ratio": 2.0,
+   "next_reading": 149.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-5356187.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "g5_5: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 29.99,
+   "page": 14.99,
+   "ratio": 0.5,
+   "next_reading": 14.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5345486.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "n_clear_for_life_uniquarium_40: Clear-For-Life UniQuarium 40 Gallon Rectangle Acrylic Aquarium Built-In Filter (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 479.99,
+   "page": 864.99,
+   "ratio": 1.8,
+   "next_reading": 864.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5188226.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "n_fluval_shaker_and_cabinet_se: Top Fin Essentials Aquarium Starter Kit 37 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 89.99,
+   "page": 143.99,
+   "ratio": 1.6,
+   "next_reading": 143.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5262266.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "n_marineland_high_definition_l: Top Fin Essentials Aquarium Starter Kit 55 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 124.99,
+   "page": 199.99,
+   "ratio": 1.6,
+   "next_reading": 199.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/5262267.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "PetSmart Top Fin Bow Front Aquarium Starter Kit 36 gal",
+   "host": "petsmart.com",
+   "stored": 89.99,
+   "page": 143.99,
+   "ratio": 1.6,
+   "next_reading": 143.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-bow-front-aquarium-starter-kit----36-gallon-51163.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "PetSmart Top Fin Captivate Aquarium Starter Kit 20 gal hexagon",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 119.99,
+   "ratio": 1.6,
+   "next_reading": 119.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-captivate-aquarium-starter-kit-49928.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "PetSmart Top Fin Cube Essentials Starter Kit 10 gal",
+   "host": "petsmart.com",
+   "stored": 44.99,
+   "page": 71.99,
+   "ratio": 1.6,
+   "next_reading": 45,
+   "verdict": "back to stored",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-cube-aquarium-essentials-starter-kit---10-gallon-100213.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "PetSmart Top Fin Essentials Aquarium Starter Kit 20 gal",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 119.99,
+   "ratio": 1.6,
+   "next_reading": 119.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-aquarium-starter-kit-5262265.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "PetSmart Top Fin Essentials Aquarium Starter Kit 29 gal",
+   "host": "petsmart.com",
+   "stored": 82.49,
+   "page": 131.99,
+   "ratio": 1.6,
+   "next_reading": 131.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-all-in-one-aquarium-starter-kit---29-gallon-fish-tank-104184.html"
+  },
+  {
+   "week": "2026-12-07",
+   "name": "PetSmart Top Fin Essentials Aquarium Starter Kit 55 gal",
+   "host": "petsmart.com",
+   "stored": 124.99,
+   "page": 199.99,
+   "ratio": 1.6,
+   "next_reading": 199.99,
+   "verdict": "page value persists",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-all-in-one-aquarium-starter-kit---55-gallon-fish-tank-104186.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "bow36: Top Fin Bow Front Starter Kit 36 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 89.99,
+   "page": 143.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-bow-front-aquarium-starter-kit---fish-tank-starter-kit---36-gallon-5282370.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g10: Marineland Open Glass Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 35.99,
+   "page": 17.99,
+   "ratio": 0.5,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-86933.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g10: Clear-For-Life 10 Gallon Rectangle Acrylic Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 169.99,
+   "page": 299.99,
+   "ratio": 1.76,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5187082.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g10: Top Fin Angled Aquarium (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 44.99,
+   "page": 89.99,
+   "ratio": 2.0,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-angled-aquarium--10-gallon-5342770.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g120: SeaClear 120 gal rectangle acrylic",
+   "host": "fishtanksdirect.com",
+   "stored": 1299.99,
+   "page": 3079.99,
+   "ratio": 2.37,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://fishtanksdirect.com/clear-for-life-100-gallon-48lx24wx24h-half-cylinder-acrylic-fish-tank-100g-mezzo/"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g2_5: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 23.99,
+   "page": 11.99,
+   "ratio": 0.5,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5356062.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g20h: Aqueon Standard Glass Rectangle (20 high) (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 79.99,
+   "page": 39.99,
+   "ratio": 0.5,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5345487.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g20h: Top Fin Essentials Aquarium Starter Kit 20 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 119.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-aquarium-starter-kit-5262265.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g20l: Aqueon Standard Glass Rectangle (20 long) (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 79.99,
+   "page": 39.99,
+   "ratio": 0.5,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5356064.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g29: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 99.99,
+   "page": 49.99,
+   "ratio": 0.5,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5371593.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g37: Top Fin Essentials Aquarium Starter Kit 29 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 82.49,
+   "page": 131.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5262164.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g40b: Marineland Open Glass 40 gal (breeder footprint)",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 149.99,
+   "ratio": 2.0,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-5356187.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "g5_5: Aqueon Standard Glass Rectangle (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 29.99,
+   "page": 14.99,
+   "ratio": 0.5,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5345486.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "n_clear_for_life_uniquarium_40: Clear-For-Life UniQuarium 40 Gallon Rectangle Acrylic Aquarium Built-In Filter (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 479.99,
+   "page": 864.99,
+   "ratio": 1.8,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5188226.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "n_fluval_shaker_and_cabinet_se: Top Fin Essentials Aquarium Starter Kit 37 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 89.99,
+   "page": 143.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5262266.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "n_marineland_high_definition_l: Top Fin Essentials Aquarium Starter Kit 55 gal (PetSmart)",
+   "host": "petsmart.com",
+   "stored": 124.99,
+   "page": 199.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/5262267.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "PetSmart Top Fin Bow Front Aquarium Starter Kit 36 gal",
+   "host": "petsmart.com",
+   "stored": 89.99,
+   "page": 143.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-bow-front-aquarium-starter-kit----36-gallon-51163.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "PetSmart Top Fin Captivate Aquarium Starter Kit 20 gal hexagon",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 119.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-captivate-aquarium-starter-kit-49928.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "PetSmart Top Fin Essentials Aquarium Starter Kit 20 gal",
+   "host": "petsmart.com",
+   "stored": 74.99,
+   "page": 119.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-aquarium-starter-kit-5262265.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "PetSmart Top Fin Essentials Aquarium Starter Kit 29 gal",
+   "host": "petsmart.com",
+   "stored": 82.49,
+   "page": 131.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-all-in-one-aquarium-starter-kit---29-gallon-fish-tank-104184.html"
+  },
+  {
+   "week": "2026-12-14",
+   "name": "PetSmart Top Fin Essentials Aquarium Starter Kit 55 gal",
+   "host": "petsmart.com",
+   "stored": 124.99,
+   "page": 199.99,
+   "ratio": 1.6,
+   "next_reading": null,
+   "verdict": "no later reading",
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-all-in-one-aquarium-starter-kit---55-gallon-fish-tank-104186.html"
+  }
+ ],
+ "jump_revert": [
+  {
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-bow-front-aquarium-starter-kit---fish-tank-starter-kit---36-gallon-5282370.html",
+   "host": "petsmart.com",
+   "from_": 143.99,
+   "jump": 107.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petsmart.com/5355199.html",
+   "host": "petsmart.com",
+   "from_": 45,
+   "jump": 71.99,
+   "jump_week": "2026-12-07",
+   "back_week": "2026-12-14",
+   "jump_pct": 60
+  },
+  {
+   "url": "https://www.petsmart.com/5187082.html",
+   "host": "petsmart.com",
+   "from_": 299.99,
+   "jump": 169.99,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": -43
+  },
+  {
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-cube-aquarium-essentials-starter-kit---fish-tank-starter-kit---10-gallon-100213.html",
+   "host": "petsmart.com",
+   "from_": 44.99,
+   "jump": 71.99,
+   "jump_week": "2026-12-07",
+   "back_week": "2026-12-14",
+   "jump_pct": 60
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/infinia-150-4-aquarium-system-106-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 3399,
+   "jump": 2549.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/clear-7225-aquarium-stand-167-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 4128,
+   "jump": 3096,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/infinia-230-6-aquarium-system-167-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 5149,
+   "jump": 3861.75,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/peninsula-7225-aquarium-stand-167-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 5549,
+   "jump": 4161.75,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petsmart.com/5295572.html",
+   "host": "petsmart.com",
+   "from_": 55.99,
+   "jump": 43.99,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-30",
+   "jump_pct": -21
+  },
+  {
+   "url": "https://bulkreefsupply.com/fluval-spec-2-6-gallon-aquarium-kit-fluval.html",
+   "host": "bulkreefsupply.com",
+   "from_": 124.99,
+   "jump": 99.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -20
+  },
+  {
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-aquarium-starter-kit-5262265.html",
+   "host": "petsmart.com",
+   "from_": 119.99,
+   "jump": 89.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-2417-w-x-1735-h-20-gallon-3946408",
+   "host": "petco.com",
+   "from_": 147.99,
+   "jump": 110.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-2417-w-x-1735-h-20-gallon-3946408",
+   "host": "petco.com",
+   "from_": 110.99,
+   "jump": 147.99,
+   "jump_week": "2026-11-30",
+   "back_week": "2026-12-14",
+   "jump_pct": 33
+  },
+  {
+   "url": "https://www.petsmart.com/5188203.html",
+   "host": "petsmart.com",
+   "from_": 824.99,
+   "jump": 429.99,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": -48
+  },
+  {
+   "url": "https://www.petsmart.com/5262164.html",
+   "host": "petsmart.com",
+   "from_": 131.99,
+   "jump": 98.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-3633-w-x-159-h-40-gallons-3946424",
+   "host": "petco.com",
+   "from_": 179.99,
+   "jump": 134.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-3633-w-x-159-h-40-gallons-3946424",
+   "host": "petco.com",
+   "from_": 134.99,
+   "jump": 179.99,
+   "jump_week": "2026-11-30",
+   "back_week": "2026-12-14",
+   "jump_pct": 33
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/fluval-spec-5-gallon-aquarium-kit-fluval.html",
+   "host": "bulkreefsupply.com",
+   "from_": 153.99,
+   "jump": 123.19,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -20
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/clear-3620-aquarium-stand-49-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1378,
+   "jump": 1033.5,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/liquidart-aio-acrylic-aquarium-w-cabinet-56-gallons-liquidart.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1571.65,
+   "jump": 1849,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": 18
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/liquidart-fresh-acrylic-aquarium-w-cabinet-56-gallons-liquidart.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1401.65,
+   "jump": 1649,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": 18
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/aio-50-3-aquarium-system-49-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1599,
+   "jump": 1199.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-4775-w-x-2389-h-55-gallons-3946432",
+   "host": "petco.com",
+   "from_": 249.99,
+   "jump": 187.49,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petco.com/product/imagitarium-led-aquarium-kit-4775-w-x-2389-h-55-gallons-3946432",
+   "host": "petco.com",
+   "from_": 187.49,
+   "jump": 249.99,
+   "jump_week": "2026-11-30",
+   "back_week": "2026-12-14",
+   "jump_pct": 33
+  },
+  {
+   "url": "https://bulkreefsupply.com/marine-x-90-3-aquarium-system-59-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 2299,
+   "jump": 1724.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/liquidart-aio-acrylic-aquarium-w-cabinet-75-gallons-liquidart.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1869.15,
+   "jump": 2199,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": 18
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/liquidart-fresh-acrylic-aquarium-w-cabinet-75-gallons-liquidart.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1699.15,
+   "jump": 1999,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": 18
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/aio-65-4-aquarium-system-65-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 2049,
+   "jump": 1536.75,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/marine-ex-90-3-aquarium-system-59-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 2799,
+   "jump": 2099.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/clear-4820-aquarium-stand-72-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1808,
+   "jump": 1356,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/marine-ex-110-4-aquarium-system-79-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 3209,
+   "jump": 2406.75,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/marine-x-110-4-aquarium-system-79-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 2649,
+   "jump": 1986.75,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/peninsula-4820-aquarium-stand-79-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 3099,
+   "jump": 2324.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petsmart.com/5187084.html",
+   "host": "petsmart.com",
+   "from_": 309.99,
+   "jump": 209.99,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": -32
+  },
+  {
+   "url": "https://www.petsmart.com/5188226.html",
+   "host": "petsmart.com",
+   "from_": 864.99,
+   "jump": 479.99,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": -45
+  },
+  {
+   "url": "https://www.petsmart.com/5321019.html",
+   "host": "petsmart.com",
+   "from_": 27.5,
+   "jump": 43.99,
+   "jump_week": "2026-12-07",
+   "back_week": "2026-12-14",
+   "jump_pct": 60
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/9-gallon-fluval-flex-2-0-aquarium-fluval.html",
+   "host": "bulkreefsupply.com",
+   "from_": 174.99,
+   "jump": 139.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -20
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/deskmate-4-8-gallon-aio-nano-tank-bundle-bulk-reef-supply.html",
+   "host": "bulkreefsupply.com",
+   "from_": 299.99,
+   "jump": 254.99,
+   "jump_week": "2026-11-09",
+   "back_week": "2026-11-16",
+   "jump_pct": -15
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/deskmate-4-8-gallon-aio-nano-tank-bundle-bulk-reef-supply.html",
+   "host": "bulkreefsupply.com",
+   "from_": 299.99,
+   "jump": 224.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/fluval-spec-2-6-gallon-aquarium-kit-fluval.html",
+   "host": "bulkreefsupply.com",
+   "from_": 124.99,
+   "jump": 99.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -20
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/4-gallon-scapers-planted-aquarium-kit-aquazen.html",
+   "host": "bulkreefsupply.com",
+   "from_": 140,
+   "jump": 112,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -20
+  },
+  {
+   "url": "https://www.petsmart.com/5262266.html",
+   "host": "petsmart.com",
+   "from_": 143.99,
+   "jump": 107.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/rf-65-rimless-flat-panel-aquarium-stand-65-gal-jbj.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1490,
+   "jump": 1266.5,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -15
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/cube-25-peninsula-nano-aio-aquarium-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 319.99,
+   "jump": 239.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/15-gallon-nano-rimless-aio-aquarium-jbj.html",
+   "host": "bulkreefsupply.com",
+   "from_": 199.99,
+   "jump": 169.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -15
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/15-gallon-fluval-flex-2-0-aquarium-fluval.html",
+   "host": "bulkreefsupply.com",
+   "from_": 219.99,
+   "jump": 175.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -20
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/aio-35-2-aquarium-system-33-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1199,
+   "jump": 899.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/marine-ex-60-2-aquarium-system-36-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 2239,
+   "jump": 1679.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/marine-x-60-2-aquarium-system-36-gallons-waterbox-aquariums.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1699,
+   "jump": 1274.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/opus-g2-200-aquarium-w-grey-slim-line-cabinet-43-gallons.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1800,
+   "jump": 1530,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -15
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/liquidart-aio-acrylic-aquarium-w-cabinet-37-5-gallons-liquidart.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1401.65,
+   "jump": 1649,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": 18
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/liquidart-fresh-acrylic-aquarium-w-cabinet-37-5-gallons-liquidart.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1231.65,
+   "jump": 1449,
+   "jump_week": "2026-11-16",
+   "back_week": "2026-11-23",
+   "jump_pct": 18
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/rf-45-rimless-flat-panel-aquarium-stand-45-gal-jbj.html",
+   "host": "bulkreefsupply.com",
+   "from_": 1150,
+   "jump": 977.5,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -15
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/10-gallon-nano-rimless-aio-aquarium-jbj.html",
+   "host": "bulkreefsupply.com",
+   "from_": 149.99,
+   "jump": 127.49,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -15
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/10-gallon-scapers-planted-aquarium-kit-aquazen.html",
+   "host": "bulkreefsupply.com",
+   "from_": 180,
+   "jump": 144,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -20
+  },
+  {
+   "url": "https://www.petsmart.com/5262267.html",
+   "host": "petsmart.com",
+   "from_": 199.99,
+   "jump": 149.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/fluval-spec-16-gallon-aquarium-kit-fluval.html",
+   "host": "bulkreefsupply.com",
+   "from_": 287.99,
+   "jump": 230.39,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -20
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/peninsula-6025-aquarium-stand-136-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 4699,
+   "jump": 3524.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/clear-6025-aquarium-stand-130-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 3228,
+   "jump": 2421,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/infinia-190-5-aquarium-system-137-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 4499,
+   "jump": 3374.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/rf-25-rimless-flat-panel-aquarium-stand-25-gal-jbj.html",
+   "host": "bulkreefsupply.com",
+   "from_": 850,
+   "jump": 722.5,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -15
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/20-gallon-nano-rimless-aio-aquarium-jbj.html",
+   "host": "bulkreefsupply.com",
+   "from_": 239.99,
+   "jump": 203.99,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-12-07",
+   "jump_pct": -15
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/infinia-frag-125-4-aquarium-system-78-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 3119,
+   "jump": 2339.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/infinia-frag-155-5-aquarium-system-98-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 4099,
+   "jump": 3074.25,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.bulkreefsupply.com/infinia-frag-175-6-aquarium-system-118-gallons-waterbox.html",
+   "host": "bulkreefsupply.com",
+   "from_": 4549,
+   "jump": 3411.75,
+   "jump_week": "2026-11-23",
+   "back_week": "2026-11-30",
+   "jump_pct": -25
+  },
+  {
+   "url": "https://www.petsmart.com/fish/starter-kits/top-fin-cube-aquarium-essentials-starter-kit---10-gallon-100213.html",
+   "host": "petsmart.com",
+   "from_": 44.99,
+   "jump": 71.99,
+   "jump_week": "2026-12-07",
+   "back_week": "2026-12-14",
+   "jump_pct": 60
+  }
+ ],
+ "urls_with_series": 483,
+ "urls_any_change": 217
+}

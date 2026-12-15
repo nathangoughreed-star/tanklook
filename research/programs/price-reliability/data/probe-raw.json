@@ -1,0 +1,5011 @@
+{
+ "generated": "2026-12-15T12:59:42.856Z",
+ "robots": {
+  "www.amazon.com": {
+   "rules": [
+    [
+     "disallow",
+     "/exec/obidos/account-access-login"
+    ],
+    [
+     "disallow",
+     "/exec/obidos/change-style"
+    ],
+    [
+     "disallow",
+     "/exec/obidos/flex-sign-in"
+    ],
+    [
+     "disallow",
+     "/exec/obidos/handle-buy-box"
+    ],
+    [
+     "disallow",
+     "/exec/obidos/tg/cm/member/"
+    ],
+    [
+     "disallow",
+     "/gp/aw/help/id=sss"
+    ],
+    [
+     "disallow",
+     "/gp/cart"
+    ],
+    [
+     "disallow",
+     "/gp/flex"
+    ],
+    [
+     "disallow",
+     "/gp/product/e-mail-friend"
+    ],
+    [
+     "disallow",
+     "/gp/product/product-availability"
+    ],
+    [
+     "disallow",
+     "/gp/product/rate-this-item"
+    ],
+    [
+     "disallow",
+     "/gp/sign-in"
+    ],
+    [
+     "disallow",
+     "/gp/reader"
+    ],
+    [
+     "disallow",
+     "/gp/sitbv3/reader"
+    ],
+    [
+     "disallow",
+     "/gp/richpub/syltguides/create"
+    ],
+    [
+     "disallow",
+     "/gp/gfix"
+    ],
+    [
+     "disallow",
+     "/gp/associations/wizard.html"
+    ],
+    [
+     "disallow",
+     "/gp/dmusic/order"
+    ],
+    [
+     "disallow",
+     "/gp/legacy-handle-buy-box.html"
+    ],
+    [
+     "disallow",
+     "/gp/aws/ssop"
+    ],
+    [
+     "disallow",
+     "/gp/yourstore"
+    ],
+    [
+     "disallow",
+     "/gp/gift-central/organizer/add-wishlist"
+    ],
+    [
+     "disallow",
+     "/gp/vote"
+    ],
+    [
+     "disallow",
+     "/gp/voting/"
+    ],
+    [
+     "disallow",
+     "/gp/music/wma-pop-up"
+    ],
+    [
+     "disallow",
+     "/gp/customer-images"
+    ],
+    [
+     "disallow",
+     "/gp/richpub/listmania/createpipeline"
+    ],
+    [
+     "disallow",
+     "/gp/content-form"
+    ],
+    [
+     "disallow",
+     "/gp/pdp/invitation/invite"
+    ],
+    [
+     "disallow",
+     "/gp/customer-reviews/common/du"
+    ],
+    [
+     "disallow",
+     "/gp/customer-reviews/write-a-review.html"
+    ],
+    [
+     "disallow",
+     "/gp/associations/wizard.html"
+    ],
+    [
+     "disallow",
+     "/gp/music/clipserve"
+    ],
+    [
+     "disallow",
+     "/gp/customer-media/upload"
+    ],
+    [
+     "disallow",
+     "/gp/history"
+    ],
+    [
+     "disallow",
+     "/gp/item-dispatch"
+    ],
+    [
+     "disallow",
+     "/gp/dmusic/order/handle-buy-box.html"
+    ],
+    [
+     "disallow",
+     "/gp/recsradio"
+    ],
+    [
+     "disallow",
+     "/gp/slredirect"
+    ],
+    [
+     "disallow",
+     "/dp/shipping/"
+    ],
+    [
+     "disallow",
+     "/dp/twister-update/"
+    ],
+    [
+     "disallow",
+     "/dp/manual-submit/"
+    ],
+    [
+     "disallow",
+     "/dp/e-mail-friend/"
+    ],
+    [
+     "disallow",
+     "/dp/product-availability/"
+    ],
+    [
+     "disallow",
+     "/dp/rate-this-item/"
+    ],
+    [
+     "disallow",
+     "/gp/registry/wishlist/*/reserve"
+    ],
+    [
+     "disallow",
+     "/gp/structured-ratings/actions/get-experience.html"
+    ],
+    [
+     "disallow",
+     "/gp/twitter/"
+    ],
+    [
+     "disallow",
+     "/ap/signin"
+    ],
+    [
+     "disallow",
+     "/gp/registry/wishlist/"
+    ],
+    [
+     "disallow",
+     "/wishlist/"
+    ],
+    [
+     "allow",
+     "/wishlist/universal*"
+    ],
+    [
+     "allow",
+     "/wishlist/vendor-button*"
+    ],
+    [
+     "allow",
+     "/wishlist/get-button*"
+    ],
+    [
+     "disallow",
+     "/gp/wishlist/"
+    ],
+    [
+     "allow",
+     "/gp/wishlist/universal*"
+    ],
+    [
+     "allow",
+     "/gp/wishlist/vendor-button*"
+    ],
+    [
+     "allow",
+     "/gp/wishlist/ipad-install*"
+    ],
+    [
+     "disallow",
+     "/registry/wishlist/"
+    ],
+    [
+     "disallow",
+     "/review/common/du"
+    ],
+    [
+     "disallow",
+     "/gp/registry/search.html"
+    ],
+    [
+     "disallow",
+     "/product-reviews/B0069IY63Y"
+    ],
+    [
+     "disallow",
+     "/gp/orc/rml/"
+    ],
+    [
+     "disallow",
+     "*/gcrnsts"
+    ],
+    [
+     "disallow",
+     "/gp/gc/widget"
+    ],
+    [
+     "disallow",
+     "/gp/dmusic/mp3/player"
+    ],
+    [
+     "disallow",
+     "/gp/entity-alert/external"
+    ],
+    [
+     "disallow",
+     "/gp/customer-reviews/dynamic/sims-box"
+    ],
+    [
+     "disallow",
+     "/review/dynamic/sims-box"
+    ],
+    [
+     "disallow",
+     "/gp/redirect.html"
+    ],
+    [
+     "disallow",
+     "/gp/twister/ajaxv2"
+    ],
+    [
+     "disallow",
+     "/ss/twister/ajax"
+    ],
+    [
+     "disallow",
+     "/b?*node=7454917011"
+    ],
+    [
+     "disallow",
+     "/b?*node=7454927011"
+    ],
+    [
+     "disallow",
+     "/b?*node=7454939011"
+    ],
+    [
+     "disallow",
+     "/b?*node=7454898011"
+    ],
+    [
+     "disallow",
+     "/gp/customer-media/actions/delete/"
+    ],
+    [
+     "disallow",
+     "/gp/customer-media/actions/edit-caption/"
+    ],
+    [
+     "disallow",
+     "/gp/dmusic/"
+    ],
+    [
+     "allow",
+     "/gp/dmusic/promotions/PrimeMusic"
+    ],
+    [
+     "allow",
+     "/gp/dmusic/promotions/AmazonMusicUnlimited"
+    ],
+    [
+     "disallow",
+     "/gp/offer-listing/"
+    ],
+    [
+     "disallow",
+     "/b?*node=9052533011"
+    ],
+    [
+     "disallow",
+     "/lm/R1XIHQVKXSKBNJ"
+    ],
+    [
+     "disallow",
+     "/lm/R3HQ5WJSZK6QSO"
+    ],
+    [
+     "disallow",
+     "/surprise/"
+    ],
+    [
+     "disallow",
+     "/local/ajax/"
+    ],
+    [
+     "disallow",
+     "/gp/socialmedia/giveaways"
+    ],
+    [
+     "disallow",
+     "/gp/b2b-rd"
+    ],
+    [
+     "disallow",
+     "/gp/aw/so.html"
+    ],
+    [
+     "disallow",
+     "/reviews/iframe"
+    ],
+    [
+     "disallow",
+     "/gp/switch-language"
+    ],
+    [
+     "disallow",
+     "/ga/p/"
+    ],
+    [
+     "disallow",
+     "/gp/profile/"
+    ],
+    [
+     "disallow",
+     "/giveaway/host/setup/"
+    ],
+    [
+     "disallow",
+     "/ss/customer-reviews/lighthouse/"
+    ],
+    [
+     "disallow",
+     "/ospublishing/story/*"
+    ],
+    [
+     "disallow",
+     "/gp/aw/ol/"
+    ],
+    [
+     "disallow",
+     "/gp/promotion/"
+    ],
+    [
+     "disallow",
+     "/hz/leaderboard/top-reviewers/"
+    ],
+    [
+     "disallow",
+     "/creatorhub"
+    ],
+    [
+     "disallow",
+     "/creatorhub/*"
+    ],
+    [
+     "disallow",
+     "/slp/s$"
+    ],
+    [
+     "disallow",
+     "/-/"
+    ],
+    [
+     "allow",
+     "/-/es/"
+    ],
+    [
+     "allow",
+     "/-/en$"
+    ],
+    [
+     "allow",
+     "/-/zh_TW/"
+    ],
+    [
+     "allow",
+     "/-/zh_TW$"
+    ],
+    [
+     "allow",
+     "/-/he/"
+    ],
+    [
+     "allow",
+     "/-/he$"
+    ],
+    [
+     "disallow",
+     "/hz/help/contact/*/message/$"
+    ],
+    [
+     "disallow",
+     "/gp/aw/shoppingAids/"
+    ],
+    [
+     "disallow",
+     "/rss/people/*/reviews"
+    ],
+    [
+     "disallow",
+     "/gp/pdp/rss/*/reviews"
+    ],
+    [
+     "disallow",
+     "/gp/cdp/member-reviews/"
+    ],
+    [
+     "disallow",
+     "/gp/aw/cr/"
+    ],
+    [
+     "allow",
+     "/gp/offer-listing/B000"
+    ],
+    [
+     "allow",
+     "/gp/offer-listing/9000"
+    ],
+    [
+     "disallow",
+     "/gp/aag"
+    ],
+    [
+     "allow",
+     "/gp/aag/main?*seller=ABVFEJU8LS620"
+    ],
+    [
+     "disallow",
+     "/gp/pdp/profile/"
+    ],
+    [
+     "disallow",
+     "/gp/help/customer/express/c2c/"
+    ],
+    [
+     "disallow",
+     "/slp/*/b$"
+    ],
+    [
+     "disallow",
+     "/hz/contact-us/ajax/initiate-trusted-contact/"
+    ],
+    [
+     "disallow",
+     "/hp/video/"
+    ],
+    [
+     "disallow",
+     "/gp/video/api"
+    ],
+    [
+     "disallow",
+     "/gp/video/settings"
+    ],
+    [
+     "disallow",
+     "/gp/video/library"
+    ],
+    [
+     "disallow",
+     "/gp/video/watchlist"
+    ],
+    [
+     "disallow",
+     "/gp/video/mystuff"
+    ],
+    [
+     "disallow",
+     "/gp/video/profiles"
+    ],
+    [
+     "disallow",
+     "/gp/video/search"
+    ],
+    [
+     "disallow",
+     "/gp/video/auth"
+    ],
+    [
+     "disallow",
+     "/gp/video/salp/i"
+    ],
+    [
+     "disallow",
+     "/icdp/"
+    ],
+    [
+     "disallow",
+     "/shoptheshow/*?cat="
+    ],
+    [
+     "disallow",
+     "/shoptheshow/*&cat="
+    ]
+   ],
+   "sitemaps": []
+  },
+  "www.aqueon.com": {
+   "rules": [
+    [
+     "disallow",
+     "/test.txt"
+    ]
+   ],
+   "sitemaps": [
+    "https://www.aqueon.com/sitemap.xml"
+   ]
+  },
+  "www.bulkreefsupply.com": {
+   "rules": [
+    [
+     "disallow",
+     "/brsajax/"
+    ],
+    [
+     "disallow",
+     "/page_cache/"
+    ],
+    [
+     "disallow",
+     "/rewards_catalog/"
+    ],
+    [
+     "disallow",
+     "/asimprovedaddressvalidation/"
+    ],
+    [
+     "disallow",
+     "/notify/"
+    ],
+    [
+     "disallow",
+     "/review/product/listajax/"
+    ],
+    [
+     "disallow",
+     "/review/product/list/"
+    ],
+    [
+     "disallow",
+     "/catalog/category/view/id/"
+    ],
+    [
+     "disallow",
+     "/catalog/product/view/id/"
+    ],
+    [
+     "disallow",
+     "/errors/"
+    ],
+    [
+     "disallow",
+     "/brs-websys"
+    ],
+    [
+     "disallow",
+     "/brs/"
+    ],
+    [
+     "disallow",
+     "/tmp/"
+    ],
+    [
+     "disallow",
+     "/wishlist/"
+    ],
+    [
+     "disallow",
+     "/customer/"
+    ],
+    [
+     "disallow",
+     "/checkout/"
+    ],
+    [
+     "disallow",
+     "/productalert/"
+    ],
+    [
+     "disallow",
+     "/sales/"
+    ],
+    [
+     "disallow",
+     "/catalogsearch/"
+    ],
+    [
+     "disallow",
+     "/amsociallogin/"
+    ],
+    [
+     "disallow",
+     "/shopby"
+    ],
+    [
+     "disallow",
+     "/rest/"
+    ],
+    [
+     "disallow",
+     "/search"
+    ],
+    [
+     "disallow",
+     "/m/"
+    ],
+    [
+     "disallow",
+     "/ppc/"
+    ],
+    [
+     "disallow",
+     "/ppcnav/"
+    ],
+    [
+     "disallow",
+     "/black-friday-test-home-page"
+    ],
+    [
+     "disallow",
+     "/black-friday-test-doorbusters"
+    ],
+    [
+     "disallow",
+     "/black-friday-test-deals"
+    ],
+    [
+     "disallow",
+     "/apl-staging-*"
+    ]
+   ],
+   "sitemaps": [
+    "https://www.bulkreefsupply.com/sitemap/google_sitemap.xml",
+    "https://www.bulkreefsupply.com/sitemap/blog_sitemap.xml"
+   ]
+  },
+  "www.chewy.com": {
+   "rules": [
+    [
+     "disallow",
+     "/app/buy"
+    ],
+    [
+     "disallow",
+     "/app/deals?"
+    ],
+    [
+     "disallow",
+     "/app/account"
+    ],
+    [
+     "disallow",
+     "/app/ajax"
+    ],
+    [
+     "disallow",
+     "/app/checkout"
+    ],
+    [
+     "disallow",
+     "/*/dp/*?features"
+    ],
+    [
+     "disallow",
+     "/*/dp/*?hybrid"
+    ],
+    [
+     "disallow",
+     "/app/catalog/product-dimensions"
+    ],
+    [
+     "disallow",
+     "/app/we"
+    ],
+    [
+     "disallow",
+     "/app/write-review"
+    ],
+    [
+     "disallow",
+     "/app/review-purchases"
+    ],
+    [
+     "disallow",
+     "/app/api"
+    ],
+    [
+     "disallow",
+     "/app/subs"
+    ],
+    [
+     "disallow",
+     "/rp-resources"
+    ],
+    [
+     "disallow",
+     "*query=*"
+    ],
+    [
+     "disallow",
+     "/cc/"
+    ],
+    [
+     "disallow",
+     "/app/cc/"
+    ],
+    [
+     "disallow",
+     "/*?*ref=*"
+    ],
+    [
+     "disallow",
+     "/*lp=*"
+    ],
+    [
+     "disallow",
+     "/app/dp/*"
+    ],
+    [
+     "disallow",
+     "/api/login"
+    ],
+    [
+     "disallow",
+     "/app/login"
+    ],
+    [
+     "disallow",
+     "/app/register"
+    ],
+    [
+     "disallow",
+     "/app/resetpassword/"
+    ],
+    [
+     "disallow",
+     "/auth/"
+    ],
+    [
+     "disallow",
+     "/ca/app/login"
+    ],
+    [
+     "disallow",
+     "/ca/app/write-review"
+    ],
+    [
+     "disallow",
+     "/ca/app/review-purchases"
+    ],
+    [
+     "disallow",
+     "/ca/app/register"
+    ],
+    [
+     "disallow",
+     "/ca/app/api"
+    ],
+    [
+     "disallow",
+     "/ca/app/resetpassword"
+    ],
+    [
+     "disallow",
+     "/ca/app/account"
+    ],
+    [
+     "disallow",
+     "/ca/ca/"
+    ],
+    [
+     "disallow",
+     "/ca/auth/"
+    ],
+    [
+     "disallow",
+     "/ca/api/login"
+    ],
+    [
+     "disallow",
+     "*adId=*"
+    ],
+    [
+     "disallow",
+     "/vet-care/scheduler"
+    ],
+    [
+     "disallow",
+     "/api/event/"
+    ],
+    [
+     "disallow",
+     "login*targetUrl*"
+    ],
+    [
+     "disallow",
+     "x_tr*"
+    ],
+    [
+     "disallow",
+     "/shops/*"
+    ],
+    [
+     "disallow",
+     "/pethealth/connect-with-a-vet/guest/"
+    ],
+    [
+     "disallow",
+     "/pethealth/connect-with-a-vet/schedule-tele*"
+    ],
+    [
+     "disallow",
+     "/pethealth/connect-with-a-vet/schedule-chat*"
+    ],
+    [
+     "disallow",
+     "/plp/sheets/"
+    ]
+   ],
+   "sitemaps": [
+    "https://www.chewy.com/app/sitemap/behijkmoqrrtttvvy-sitemap_index.xml"
+   ]
+  },
+  "www.eventswholesale.com": {
+   "rules": [
+    [
+     "disallow",
+     "/orderstatus.php"
+    ],
+    [
+     "disallow",
+     "/postreview.php"
+    ],
+    [
+     "disallow",
+     "/productimage.php"
+    ],
+    [
+     "disallow",
+     "/productupdates.php"
+    ],
+    [
+     "disallow",
+     "/remote.php"
+    ],
+    [
+     "disallow",
+     "/viewfile.php"
+    ],
+    [
+     "disallow",
+     "/wishlist.php"
+    ],
+    [
+     "disallow",
+     "/admin/"
+    ],
+    [
+     "disallow",
+     "/__socialshop/"
+    ],
+    [
+     "disallow",
+     "/*?_bc_fsnf=1*"
+    ],
+    [
+     "disallow",
+     "/*&_bc_fsnf=1*"
+    ]
+   ],
+   "sitemaps": []
+  },
+  "fishtanksdirect.com": {
+   "rules": [
+    [
+     "disallow",
+     "/account.php"
+    ],
+    [
+     "disallow",
+     "/cart.php"
+    ],
+    [
+     "disallow",
+     "/checkout.php"
+    ],
+    [
+     "disallow",
+     "/checkout"
+    ],
+    [
+     "disallow",
+     "/finishorder.php"
+    ],
+    [
+     "disallow",
+     "/login.php"
+    ],
+    [
+     "disallow",
+     "/orderstatus.php"
+    ],
+    [
+     "disallow",
+     "/postreview.php"
+    ],
+    [
+     "disallow",
+     "/productimage.php"
+    ],
+    [
+     "disallow",
+     "/productupdates.php"
+    ],
+    [
+     "disallow",
+     "/remote.php"
+    ],
+    [
+     "disallow",
+     "/search.php"
+    ],
+    [
+     "disallow",
+     "/viewfile.php"
+    ],
+    [
+     "disallow",
+     "/wishlist.php"
+    ],
+    [
+     "disallow",
+     "/admin/"
+    ],
+    [
+     "disallow",
+     "/*?_bc_fsnf=1*"
+    ],
+    [
+     "disallow",
+     "/*&_bc_fsnf=1*"
+    ]
+   ],
+   "sitemaps": []
+  },
+  "fluvalaquatics.com": {
+   "rules": [
+    [
+     "disallow",
+     ""
+    ]
+   ],
+   "sitemaps": [
+    "https://fluvalaquatics.com/sitemap_index.xml"
+   ]
+  },
+  "www.glassvasesdepot.com": {
+   "rules": [
+    [
+     "allow",
+     "/"
+    ]
+   ],
+   "sitemaps": []
+  },
+  "joshsfrogs.com": {
+   "rules": [
+    [
+     "allow",
+     "/"
+    ],
+    [
+     "disallow",
+     "/a"
+    ],
+    [
+     "disallow",
+     "/api"
+    ],
+    [
+     "disallow",
+     "/admin"
+    ],
+    [
+     "disallow",
+     "/account"
+    ],
+    [
+     "disallow",
+     "/cart"
+    ],
+    [
+     "disallow",
+     "/checkout"
+    ]
+   ],
+   "sitemaps": [
+    "https://joshsfrogs.com/sitemap/sitemap.xml"
+   ]
+  },
+  "www.marineland.com": {
+   "rules": [
+    [
+     "allow",
+     "/"
+    ],
+    [
+     "disallow",
+     "/404.aspx"
+    ],
+    [
+     "disallow",
+     "/sitecore/"
+    ],
+    [
+     "disallow",
+     "/CustomError.aspx"
+    ],
+    [
+     "disallow",
+     "/*fl_"
+    ],
+    [
+     "disallow",
+     "/*bvstate="
+    ]
+   ],
+   "sitemaps": [
+    "https://www.marineland.com/sitemap.xml",
+    "https://www.marineland.com/spectrumcommercecommon/sitemap.xml"
+   ]
+  },
+  "www.petsmart.com": {
+   "rules": [
+    [
+     "allow",
+     "/*?redirected=true"
+    ],
+    [
+     "allow",
+     "/api/pdp/closest?*"
+    ],
+    [
+     "allow",
+     "/api/pdp/inventories?*"
+    ],
+    [
+     "allow",
+     "/api/search/1/indexes/p-inventories/query?*"
+    ],
+    [
+     "disallow",
+     "/*?"
+    ],
+    [
+     "disallow",
+     "/cart-and-checkout"
+    ],
+    [
+     "disallow",
+     "/cart"
+    ],
+    [
+     "disallow",
+     "/checkout"
+    ],
+    [
+     "disallow",
+     "/demandware.store"
+    ],
+    [
+     "disallow",
+     "/search"
+    ],
+    [
+     "disallow",
+     "/szt*"
+    ],
+    [
+     "disallow",
+     "/szT*"
+    ],
+    [
+     "disallow",
+     "/sZt*"
+    ],
+    [
+     "disallow",
+     "/sZT*"
+    ],
+    [
+     "disallow",
+     "/Szt*"
+    ],
+    [
+     "disallow",
+     "/SzT*"
+    ],
+    [
+     "disallow",
+     "/SZt*"
+    ],
+    [
+     "disallow",
+     "/SZT*"
+    ]
+   ],
+   "sitemaps": [
+    "https://www.petsmart.com/sitemap_index.xml"
+   ]
+  },
+  "www.petsupermarket.com": {
+   "rules": [
+    [
+     "disallow",
+     "/cart"
+    ],
+    [
+     "disallow",
+     "/checkout"
+    ],
+    [
+     "disallow",
+     "/profile"
+    ],
+    [
+     "disallow",
+     "/search"
+    ],
+    [
+     "disallow",
+     "/confirmation"
+    ],
+    [
+     "disallow",
+     "/wishlist_settings"
+    ],
+    [
+     "disallow",
+     "/wishlist"
+    ],
+    [
+     "disallow",
+     "/*pmin*"
+    ],
+    [
+     "disallow",
+     "/*pmax*"
+    ],
+    [
+     "disallow",
+     "/*prefn1*"
+    ],
+    [
+     "disallow",
+     "/*prefn2*"
+    ],
+    [
+     "disallow",
+     "/*prefn3*"
+    ],
+    [
+     "disallow",
+     "/*prefn4*"
+    ],
+    [
+     "disallow",
+     "/*prefv1*"
+    ],
+    [
+     "disallow",
+     "/*prefv2*"
+    ],
+    [
+     "disallow",
+     "/*prefv3*"
+    ],
+    [
+     "disallow",
+     "/*prefv4*"
+    ],
+    [
+     "disallow",
+     "/*srule*"
+    ]
+   ],
+   "sitemaps": [
+    "https://www.petsupermarket.com/sitemap_index.xml"
+   ]
+  },
+  "reptiledeli.com": {
+   "rules": [
+    [
+     "allow",
+     "/"
+    ],
+    [
+     "allow",
+     "/products/account"
+    ],
+    [
+     "allow",
+     "/products/orders"
+    ],
+    [
+     "allow",
+     "/products/checkout"
+    ],
+    [
+     "allow",
+     "/*/products/account"
+    ],
+    [
+     "allow",
+     "/*/products/orders"
+    ],
+    [
+     "allow",
+     "/*/products/checkout"
+    ],
+    [
+     "allow",
+     "/collections/account"
+    ],
+    [
+     "allow",
+     "/collections/orders"
+    ],
+    [
+     "allow",
+     "/collections/checkout"
+    ],
+    [
+     "allow",
+     "/*/collections/account"
+    ],
+    [
+     "allow",
+     "/*/collections/orders"
+    ],
+    [
+     "allow",
+     "/*/collections/checkout"
+    ],
+    [
+     "allow",
+     "/pages/checkout"
+    ],
+    [
+     "allow",
+     "/*/pages/checkout"
+    ],
+    [
+     "allow",
+     "/blogs/*account"
+    ],
+    [
+     "allow",
+     "/blogs/*orders"
+    ],
+    [
+     "allow",
+     "/blogs/*checkout"
+    ],
+    [
+     "allow",
+     "/*/blogs/*account"
+    ],
+    [
+     "allow",
+     "/*/blogs/*orders"
+    ],
+    [
+     "allow",
+     "/*/blogs/*checkout"
+    ],
+    [
+     "disallow",
+     "/admin"
+    ],
+    [
+     "disallow",
+     "/cart/"
+    ],
+    [
+     "disallow",
+     "/*/cart/"
+    ],
+    [
+     "disallow",
+     "/buy/"
+    ],
+    [
+     "disallow",
+     "/checkout"
+    ],
+    [
+     "disallow",
+     "/*/checkout"
+    ],
+    [
+     "disallow",
+     "/checkouts/"
+    ],
+    [
+     "disallow",
+     "/*/checkouts/"
+    ],
+    [
+     "disallow",
+     "/orders"
+    ],
+    [
+     "disallow",
+     "/*/orders"
+    ],
+    [
+     "allow",
+     "/account/login"
+    ],
+    [
+     "allow",
+     "/*/account/login"
+    ],
+    [
+     "disallow",
+     "/account"
+    ],
+    [
+     "disallow",
+     "/*/account"
+    ],
+    [
+     "disallow",
+     "/7411837"
+    ],
+    [
+     "disallow",
+     "/cdn/wpm/*.js"
+    ],
+    [
+     "disallow",
+     "/services"
+    ],
+    [
+     "disallow",
+     "/sf_*"
+    ],
+    [
+     "disallow",
+     "/.well-known/shopify/monorail"
+    ],
+    [
+     "disallow",
+     "/cart.js"
+    ],
+    [
+     "disallow",
+     "/*/cart.js"
+    ],
+    [
+     "disallow",
+     "/recommendations/products"
+    ],
+    [
+     "disallow",
+     "/*/recommendations/products"
+    ],
+    [
+     "disallow",
+     "/collections/*sort_by*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*sort_by*"
+    ],
+    [
+     "disallow",
+     "/collections/*+*"
+    ],
+    [
+     "disallow",
+     "/collections/*%2B*"
+    ],
+    [
+     "disallow",
+     "/collections/*%2b*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*+*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*%2B*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*%2b*"
+    ],
+    [
+     "disallow",
+     "/collections/*filter*&*filter*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*filter*&*filter*"
+    ],
+    [
+     "disallow",
+     "/blogs/*+*"
+    ],
+    [
+     "disallow",
+     "/blogs/*%2B*"
+    ],
+    [
+     "disallow",
+     "/blogs/*%2b*"
+    ],
+    [
+     "disallow",
+     "/*/blogs/*+*"
+    ],
+    [
+     "disallow",
+     "/*/blogs/*%2B*"
+    ],
+    [
+     "disallow",
+     "/*/blogs/*%2b*"
+    ],
+    [
+     "disallow",
+     "/*?*ls=*&ls=*"
+    ],
+    [
+     "disallow",
+     "/*?*ls%3*ls%3*"
+    ],
+    [
+     "disallow",
+     "/*?*oseid=*"
+    ],
+    [
+     "disallow",
+     "/*?*preview_theme_id=*"
+    ],
+    [
+     "disallow",
+     "/*?*preview_script_id=*"
+    ]
+   ],
+   "sitemaps": [
+    "https://www.reptiledeli.com/sitemap.xml"
+   ]
+  },
+  "shop.reptifiles.com": {
+   "rules": [
+    [
+     "allow",
+     "/"
+    ],
+    [
+     "allow",
+     "/products/account"
+    ],
+    [
+     "allow",
+     "/products/orders"
+    ],
+    [
+     "allow",
+     "/products/checkout"
+    ],
+    [
+     "allow",
+     "/*/products/account"
+    ],
+    [
+     "allow",
+     "/*/products/orders"
+    ],
+    [
+     "allow",
+     "/*/products/checkout"
+    ],
+    [
+     "allow",
+     "/collections/account"
+    ],
+    [
+     "allow",
+     "/collections/orders"
+    ],
+    [
+     "allow",
+     "/collections/checkout"
+    ],
+    [
+     "allow",
+     "/*/collections/account"
+    ],
+    [
+     "allow",
+     "/*/collections/orders"
+    ],
+    [
+     "allow",
+     "/*/collections/checkout"
+    ],
+    [
+     "allow",
+     "/pages/checkout"
+    ],
+    [
+     "allow",
+     "/*/pages/checkout"
+    ],
+    [
+     "allow",
+     "/blogs/*account"
+    ],
+    [
+     "allow",
+     "/blogs/*orders"
+    ],
+    [
+     "allow",
+     "/blogs/*checkout"
+    ],
+    [
+     "allow",
+     "/*/blogs/*account"
+    ],
+    [
+     "allow",
+     "/*/blogs/*orders"
+    ],
+    [
+     "allow",
+     "/*/blogs/*checkout"
+    ],
+    [
+     "disallow",
+     "/admin"
+    ],
+    [
+     "disallow",
+     "/cart/"
+    ],
+    [
+     "disallow",
+     "/*/cart/"
+    ],
+    [
+     "disallow",
+     "/buy/"
+    ],
+    [
+     "disallow",
+     "/checkout"
+    ],
+    [
+     "disallow",
+     "/*/checkout"
+    ],
+    [
+     "disallow",
+     "/checkouts/"
+    ],
+    [
+     "disallow",
+     "/*/checkouts/"
+    ],
+    [
+     "disallow",
+     "/orders"
+    ],
+    [
+     "disallow",
+     "/*/orders"
+    ],
+    [
+     "allow",
+     "/account/login"
+    ],
+    [
+     "allow",
+     "/*/account/login"
+    ],
+    [
+     "disallow",
+     "/account"
+    ],
+    [
+     "disallow",
+     "/*/account"
+    ],
+    [
+     "disallow",
+     "/84100415766"
+    ],
+    [
+     "disallow",
+     "/cdn/wpm/*.js"
+    ],
+    [
+     "disallow",
+     "/services"
+    ],
+    [
+     "disallow",
+     "/sf_*"
+    ],
+    [
+     "disallow",
+     "/.well-known/shopify/monorail"
+    ],
+    [
+     "disallow",
+     "/cart.js"
+    ],
+    [
+     "disallow",
+     "/*/cart.js"
+    ],
+    [
+     "disallow",
+     "/recommendations/products"
+    ],
+    [
+     "disallow",
+     "/*/recommendations/products"
+    ],
+    [
+     "disallow",
+     "/collections/*sort_by*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*sort_by*"
+    ],
+    [
+     "disallow",
+     "/collections/*+*"
+    ],
+    [
+     "disallow",
+     "/collections/*%2B*"
+    ],
+    [
+     "disallow",
+     "/collections/*%2b*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*+*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*%2B*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*%2b*"
+    ],
+    [
+     "disallow",
+     "/collections/*filter*&*filter*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*filter*&*filter*"
+    ],
+    [
+     "disallow",
+     "/blogs/*+*"
+    ],
+    [
+     "disallow",
+     "/blogs/*%2B*"
+    ],
+    [
+     "disallow",
+     "/blogs/*%2b*"
+    ],
+    [
+     "disallow",
+     "/*/blogs/*+*"
+    ],
+    [
+     "disallow",
+     "/*/blogs/*%2B*"
+    ],
+    [
+     "disallow",
+     "/*/blogs/*%2b*"
+    ],
+    [
+     "disallow",
+     "/*?*ls=*&ls=*"
+    ],
+    [
+     "disallow",
+     "/*?*ls%3*ls%3*"
+    ],
+    [
+     "disallow",
+     "/*?*oseid=*"
+    ],
+    [
+     "disallow",
+     "/*?*preview_theme_id=*"
+    ],
+    [
+     "disallow",
+     "/*?*preview_script_id=*"
+    ]
+   ],
+   "sitemaps": [
+    "https://shop.reptifiles.com/sitemap.xml"
+   ]
+  },
+  "www.tetra-fish.com": {
+   "rules": [
+    [
+     "allow",
+     "/"
+    ],
+    [
+     "disallow",
+     "/404.aspx"
+    ],
+    [
+     "disallow",
+     "*/es-us/*"
+    ],
+    [
+     "disallow",
+     "/sitecore/"
+    ],
+    [
+     "disallow",
+     "*bvstate=pg*"
+    ],
+    [
+     "disallow",
+     "*/GetStoresList"
+    ],
+    [
+     "disallow",
+     "/CustomError.aspx"
+    ],
+    [
+     "disallow",
+     "*/GetStoresListByGeoLocation"
+    ],
+    [
+     "disallow",
+     "/*fl_"
+    ],
+    [
+     "disallow",
+     "/*bvstate="
+    ]
+   ],
+   "sitemaps": [
+    "https://www.tetra-fish.com/sitemap.xml",
+    "https://www.tetra-fish.com/spectrumcommercecommon/sitemap.xml"
+   ]
+  },
+  "www.thatpetplace.com": {
+   "rules": [
+    [
+     "allow",
+     "/"
+    ],
+    [
+     "disallow",
+     "/pet/order/addToCart.web"
+    ],
+    [
+     "disallow",
+     "/pet/product/popupLargeImage.web"
+    ],
+    [
+     "disallow",
+     "/pet/order/addToWish.web"
+    ],
+    [
+     "disallow",
+     "/pet/product/emailPage.web"
+    ],
+    [
+     "disallow",
+     "/pet/group/*/c/"
+    ],
+    [
+     "disallow",
+     "/pet/group/*/p/"
+    ],
+    [
+     "disallow",
+     "/pet/cat/infoL3/*/size/"
+    ],
+    [
+     "disallow",
+     "/pet/cat/info/*/size/"
+    ],
+    [
+     "disallow",
+     "/pet/*command=paging"
+    ],
+    [
+     "disallow",
+     "/pet/*command=Search"
+    ],
+    [
+     "disallow",
+     "/pet/order/addToCart.web"
+    ],
+    [
+     "disallow",
+     "/pet/product/popupLargeImage.web"
+    ],
+    [
+     "disallow",
+     "/pet/order/addToWish.web"
+    ],
+    [
+     "disallow",
+     "/pet/product/expandSitemap.web"
+    ],
+    [
+     "disallow",
+     "/pet/product/categoryClearance.web"
+    ],
+    [
+     "disallow",
+     "/pet/product/categoryNewItem.web"
+    ],
+    [
+     "disallow",
+     "/pet/product/categoryOverstock.web"
+    ],
+    [
+     "disallow",
+     "/images/large/"
+    ],
+    [
+     "disallow",
+     "/images/suggest/"
+    ],
+    [
+     "disallow",
+     "/images/thumb/"
+    ],
+    [
+     "disallow",
+     "/images/presentation/"
+    ],
+    [
+     "disallow",
+     "/app/site/backend/additemtocart.nl"
+    ]
+   ],
+   "sitemaps": []
+  },
+  "www.walmart.com": {
+   "rules": [
+    [
+     "disallow",
+     "/0/"
+    ],
+    [
+     "disallow",
+     "/55875582/walmart-us/catalog/"
+    ],
+    [
+     "disallow",
+     "/account/"
+    ],
+    [
+     "disallow",
+     "/api/"
+    ],
+    [
+     "disallow",
+     "/collection/api/logger"
+    ],
+    [
+     "disallow",
+     "/cp/-201"
+    ],
+    [
+     "disallow",
+     "/cp/-302"
+    ],
+    [
+     "disallow",
+     "/cp/-306"
+    ],
+    [
+     "disallow",
+     "/cp/-309"
+    ],
+    [
+     "disallow",
+     "/cp/-506"
+    ],
+    [
+     "disallow",
+     "/cp/-509"
+    ],
+    [
+     "disallow",
+     "/cp/api/logger"
+    ],
+    [
+     "disallow",
+     "/cp/api/wpa"
+    ],
+    [
+     "disallow",
+     "/cservice/"
+    ],
+    [
+     "disallow",
+     "/cservice/ya_index.gsp"
+    ],
+    [
+     "disallow",
+     "/electrode/api/logger"
+    ],
+    [
+     "disallow",
+     "/email_collect/"
+    ],
+    [
+     "disallow",
+     "/giftregistry/"
+    ],
+    [
+     "disallow",
+     "/msp"
+    ],
+    [
+     "disallow",
+     "/nonConfig/api/wpa"
+    ],
+    [
+     "disallow",
+     "/popup_security.jsp"
+    ],
+    [
+     "disallow",
+     "/product/electrode/api/logger"
+    ],
+    [
+     "disallow",
+     "/product/electrode/api/wpa"
+    ],
+    [
+     "allow",
+     "/reviews/product/"
+    ],
+    [
+     "allow",
+     "/reviews/seller/"
+    ],
+    [
+     "disallow",
+     "/search"
+    ],
+    [
+     "disallow",
+     "/search/api/wpa"
+    ],
+    [
+     "disallow",
+     "*/api/wpa"
+    ],
+    [
+     "disallow",
+     "*/midas/*"
+    ],
+    [
+     "disallow",
+     "/search/search-ng.do"
+    ],
+    [
+     "disallow",
+     "/solutions/"
+    ],
+    [
+     "disallow",
+     "/store/ajax/detail-navigation"
+    ],
+    [
+     "disallow",
+     "/store/ajax/local-store"
+    ],
+    [
+     "disallow",
+     "/store/ajax/preferred"
+    ],
+    [
+     "disallow",
+     "/store/ajax/search"
+    ],
+    [
+     "disallow",
+     "/store/ajax/visited-store"
+    ],
+    [
+     "disallow",
+     "/store/category/"
+    ],
+    [
+     "disallow",
+     "/store/electrode/api/fetch-coupons"
+    ],
+    [
+     "disallow",
+     "/store/electrode/api/logger"
+    ],
+    [
+     "disallow",
+     "/store/electrode/api/p13n"
+    ],
+    [
+     "disallow",
+     "/store/electrode/api/search"
+    ],
+    [
+     "disallow",
+     "/store/electrode/api/stores"
+    ],
+    [
+     "allow",
+     "/store/finder"
+    ],
+    [
+     "disallow",
+     "/store/popular_in_grade/"
+    ],
+    [
+     "disallow",
+     "/storeLocator/"
+    ],
+    [
+     "disallow",
+     "/storeLocator/ca_storefinder_results.do"
+    ],
+    [
+     "disallow",
+     "/tealeaf"
+    ],
+    [
+     "disallow",
+     "/topic/electrode/api/logger"
+    ],
+    [
+     "disallow",
+     "/topic/electrode/api/wpa"
+    ],
+    [
+     "disallow",
+     "/typeahead/"
+    ],
+    [
+     "disallow",
+     "/wmflows/"
+    ],
+    [
+     "disallow",
+     "*/undefined/*"
+    ],
+    [
+     "disallow",
+     "/store/*/search"
+    ],
+    [
+     "disallow",
+     "/c/kp/*/page/*"
+    ],
+    [
+     "disallow",
+     "/feeds/*"
+    ],
+    [
+     "disallow",
+     "/orders"
+    ],
+    [
+     "disallow",
+     "/es/"
+    ],
+    [
+     "disallow",
+     "/swag/*"
+    ],
+    [
+     "disallow",
+     "/dad/trk"
+    ],
+    [
+     "disallow",
+     "/sp/*"
+    ]
+   ],
+   "sitemaps": [
+    "https://www.walmart.com/sitemap_category.xml",
+    "https://www.walmart.com/sitemap_store_main.xml",
+    "https://www.walmart.com/help/sitemap_gm.xml",
+    "https://www.walmart.com/sitemap_browse_fst.xml",
+    "https://www.walmart.com/sitemap_store_dept.xml",
+    "https://www.walmart.com/sitemap_tp_legacy.xml",
+    "https://www.walmart.com/sitemap_tp_at.xml",
+    "https://www.walmart.com/sitemap_tp_br.xml",
+    "https://www.walmart.com/sitemap_tp_kp.xml",
+    "https://www.walmart.com/sitemap_brp_02.xml",
+    "https://www.walmart.com/sitemap_brp_03.xml",
+    "https://www.walmart.com/sitemap_brp_04.xml",
+    "https://www.walmart.com/sitemap_brp_05.xml",
+    "https://www.walmart.com/sitemap_brp_06.xml",
+    "https://www.walmart.com/sitemap_brp_07.xml",
+    "https://www.walmart.com/sitemap_brp_08.xml",
+    "https://www.walmart.com/sitemap_brp_09.xml",
+    "https://www.walmart.com/sitemap_itp_01.xml",
+    "https://www.walmart.com/sitemap_itp_02.xml",
+    "https://www.walmart.com/sitemap_product_03.xml",
+    "https://www.walmart.com/sitemap_rp_01.xml",
+    "https://www.walmart.com/sitemap_rp_02.xml",
+    "https://www.walmart.com/sitemap_rp_03.xml",
+    "https://www.walmart.com/sitemap_rp_04.xml",
+    "https://www.walmart.com/sitemap_rp_05.xml",
+    "https://www.walmart.com/sitemap_auto_dir.xml",
+    "https://www.walmart.com/sitemap_brndshp_brand.xml",
+    "https://www.walmart.com/sitemap_sp.xml",
+    "https://www.walmart.com/sitemap_hi_ip.xml",
+    "https://www.walmart.com/sitemap_hi_tp.xml",
+    "https://www.walmart.com/sitemap_hi_bp.xml",
+    "https://www.walmart.com/sitemap_hi_mp.xml"
+   ]
+  },
+  "www.zenhabitats.com": {
+   "rules": [
+    [
+     "allow",
+     "/"
+    ],
+    [
+     "allow",
+     "/products/account"
+    ],
+    [
+     "allow",
+     "/products/orders"
+    ],
+    [
+     "allow",
+     "/products/checkout"
+    ],
+    [
+     "allow",
+     "/*/products/account"
+    ],
+    [
+     "allow",
+     "/*/products/orders"
+    ],
+    [
+     "allow",
+     "/*/products/checkout"
+    ],
+    [
+     "allow",
+     "/collections/account"
+    ],
+    [
+     "allow",
+     "/collections/orders"
+    ],
+    [
+     "allow",
+     "/collections/checkout"
+    ],
+    [
+     "allow",
+     "/*/collections/account"
+    ],
+    [
+     "allow",
+     "/*/collections/orders"
+    ],
+    [
+     "allow",
+     "/*/collections/checkout"
+    ],
+    [
+     "allow",
+     "/pages/checkout"
+    ],
+    [
+     "allow",
+     "/*/pages/checkout"
+    ],
+    [
+     "allow",
+     "/blogs/*account"
+    ],
+    [
+     "allow",
+     "/blogs/*orders"
+    ],
+    [
+     "allow",
+     "/blogs/*checkout"
+    ],
+    [
+     "allow",
+     "/*/blogs/*account"
+    ],
+    [
+     "allow",
+     "/*/blogs/*orders"
+    ],
+    [
+     "allow",
+     "/*/blogs/*checkout"
+    ],
+    [
+     "disallow",
+     "/admin"
+    ],
+    [
+     "disallow",
+     "/cart/"
+    ],
+    [
+     "disallow",
+     "/*/cart/"
+    ],
+    [
+     "disallow",
+     "/buy/"
+    ],
+    [
+     "disallow",
+     "/checkout"
+    ],
+    [
+     "disallow",
+     "/*/checkout"
+    ],
+    [
+     "disallow",
+     "/checkouts/"
+    ],
+    [
+     "disallow",
+     "/*/checkouts/"
+    ],
+    [
+     "disallow",
+     "/orders"
+    ],
+    [
+     "disallow",
+     "/*/orders"
+    ],
+    [
+     "allow",
+     "/account/login"
+    ],
+    [
+     "allow",
+     "/*/account/login"
+    ],
+    [
+     "disallow",
+     "/account"
+    ],
+    [
+     "disallow",
+     "/*/account"
+    ],
+    [
+     "disallow",
+     "/18910077"
+    ],
+    [
+     "disallow",
+     "/cdn/wpm/*.js"
+    ],
+    [
+     "disallow",
+     "/services"
+    ],
+    [
+     "disallow",
+     "/sf_*"
+    ],
+    [
+     "disallow",
+     "/.well-known/shopify/monorail"
+    ],
+    [
+     "disallow",
+     "/cart.js"
+    ],
+    [
+     "disallow",
+     "/*/cart.js"
+    ],
+    [
+     "disallow",
+     "/recommendations/products"
+    ],
+    [
+     "disallow",
+     "/*/recommendations/products"
+    ],
+    [
+     "disallow",
+     "/collections/*sort_by*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*sort_by*"
+    ],
+    [
+     "disallow",
+     "/collections/*+*"
+    ],
+    [
+     "disallow",
+     "/collections/*%2B*"
+    ],
+    [
+     "disallow",
+     "/collections/*%2b*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*+*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*%2B*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*%2b*"
+    ],
+    [
+     "disallow",
+     "/collections/*filter*&*filter*"
+    ],
+    [
+     "disallow",
+     "/*/collections/*filter*&*filter*"
+    ],
+    [
+     "disallow",
+     "/blogs/*+*"
+    ],
+    [
+     "disallow",
+     "/blogs/*%2B*"
+    ],
+    [
+     "disallow",
+     "/blogs/*%2b*"
+    ],
+    [
+     "disallow",
+     "/*/blogs/*+*"
+    ],
+    [
+     "disallow",
+     "/*/blogs/*%2B*"
+    ],
+    [
+     "disallow",
+     "/*/blogs/*%2b*"
+    ],
+    [
+     "disallow",
+     "/*?*ls=*&ls=*"
+    ],
+    [
+     "disallow",
+     "/*?*ls%3*ls%3*"
+    ],
+    [
+     "disallow",
+     "/*?*oseid=*"
+    ],
+    [
+     "disallow",
+     "/*?*preview_theme_id=*"
+    ],
+    [
+     "disallow",
+     "/*?*preview_script_id=*"
+    ]
+   ],
+   "sitemaps": [
+    "https://www.zenhabitats.com/sitemap.xml"
+   ]
+  }
+ },
+ "a": {
+  "1": {
+   "id": 1,
+   "host": "www.amazon.com",
+   "ms": 324,
+   "http": 404,
+   "bytes": 2296,
+   "finalUrl": "https://www.amazon.com/dp/B0H4FMVF5W",
+   "title": "Page Not Found",
+   "result": "dead"
+  },
+  "2": {
+   "id": 2,
+   "host": "www.amazon.com",
+   "ms": 1834,
+   "http": 200,
+   "bytes": 2156279,
+   "finalUrl": "https://www.amazon.com/dp/B09SQF651S",
+   "title": "Amazon.com : Lifegard Aquatics Bookshelf Aquarium – 6 Gallon Clear Glass Fish Tank with 5m",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "3": {
+   "id": 3,
+   "host": "www.amazon.com",
+   "ms": 1765,
+   "http": 200,
+   "bytes": 2084531,
+   "finalUrl": "https://www.amazon.com/dp/B0DMNKBWBN",
+   "title": "Amazon.com : NICREW 2.5 Gallon Nano Nature Aquarium Kit Betta Fish Tank, Basic, Black | Ul",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "4": {
+   "id": 4,
+   "host": "www.amazon.com",
+   "ms": 1755,
+   "http": 200,
+   "bytes": 1892714,
+   "finalUrl": "https://www.amazon.com/dp/B08LDWJYHY",
+   "title": "Amazon.com : | BEGONDIS Rimless Low-Iron Glass Aquarium, 9.5 Gal, 17.7 × 11 × 11.8 in | 9.",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "5": {
+   "id": 5,
+   "host": "www.amazon.com",
+   "ms": 1804,
+   "http": 200,
+   "bytes": 2029451,
+   "finalUrl": "https://www.amazon.com/dp/B0G43QKKMY",
+   "title": "Amazon.com : AQUA DAREN 6 Gallon Rimless Aquarium Fish Tank, Ultra-Clear Nano Glass Rectan",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "6": {
+   "id": 6,
+   "host": "www.amazon.com",
+   "ms": 1769,
+   "http": 200,
+   "bytes": 2180004,
+   "finalUrl": "https://www.amazon.com/dp/B0GBX2KK32",
+   "title": "Amazon.com : 3 Gallon Betta Fish Tank, Plastic, All in One Aquarium Starter Kit | 25W Heat",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "7": {
+   "id": 7,
+   "host": "www.amazon.com",
+   "ms": 1633,
+   "http": 200,
+   "bytes": 1330047,
+   "finalUrl": "https://www.amazon.com/dp/B0DNXQMQCH",
+   "title": "Amazon.com : Coralland 8-Gallon Saltwater Aquarium - Ultra Clear Low Iron Glass, 45° Angle",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "8": {
+   "id": 8,
+   "host": "www.amazon.com",
+   "ms": 1598,
+   "http": 200,
+   "bytes": 2159214,
+   "finalUrl": "https://www.amazon.com/dp/B0BR7RLV3Q",
+   "title": "Amazon.com : LANDEN Aquarium Tall 10 Gallon Ultra Clear Glass Rimless Fish Tank 30T | 11.8",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "9": {
+   "id": 9,
+   "host": "www.amazon.com",
+   "ms": 1573,
+   "http": 200,
+   "bytes": 1609132,
+   "finalUrl": "https://www.amazon.com/dp/B0HGPHR12M",
+   "title": "Amazon.com : LUXFIS Vertical Tall Fish Tank 6mm Glass 10 Gallon Rimless Aquarium | 6mm Thi",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "10": {
+   "id": 10,
+   "host": "www.amazon.com",
+   "ms": 1753,
+   "http": 200,
+   "bytes": 1548243,
+   "finalUrl": "https://www.amazon.com/dp/B0FCY3KF6V",
+   "title": "Amazon.com : 5.3 Gallon Fish Tank, Betta Fish Tank, Starter Kit, Aquarium for Beginner | L",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "11": {
+   "id": 11,
+   "host": "www.aqueon.com",
+   "ms": 431,
+   "http": 200,
+   "bytes": 105489,
+   "finalUrl": "https://www.aqueon.com/products/aquariums/frameless-cube-aquariums",
+   "title": "Frameless Cube Aquariums | Aqueon",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "12": {
+   "id": 12,
+   "host": "www.aqueon.com",
+   "ms": 400,
+   "http": 200,
+   "bytes": 105489,
+   "finalUrl": "https://www.aqueon.com/products/aquariums/frameless-cube-aquariums",
+   "title": "Frameless Cube Aquariums | Aqueon",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "13": {
+   "id": 13,
+   "host": "www.bulkreefsupply.com",
+   "ms": 365,
+   "http": 404,
+   "bytes": 362055,
+   "finalUrl": "https://www.bulkreefsupply.com/72-rimless-low-iron-glass-aquarium-w-black-stand-180-gallons-glasscages.html",
+   "title": "404 Not Found  - Bulk Reef Supply",
+   "result": "dead"
+  },
+  "14": {
+   "id": 14,
+   "host": "www.bulkreefsupply.com",
+   "ms": 205,
+   "http": 200,
+   "bytes": 527815,
+   "finalUrl": "https://www.bulkreefsupply.com/peninsula-6025-aquarium-stand-136-gallons-waterbox.html",
+   "title": "Peninsula 6025 Aquarium &amp; Stand (136 Gallons) - Waterbox  - Bulk Reef Supply",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "15": {
+   "id": 15,
+   "host": "www.bulkreefsupply.com",
+   "ms": 281,
+   "http": 200,
+   "bytes": 545396,
+   "finalUrl": "https://www.bulkreefsupply.com/reefer-max-625-g3-aquarium-system-132-gallons-red-sea.html",
+   "title": "REEFER MAX 625 G3 Aquarium System (132 Gallons)  - Bulk Reef Supply",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "16": {
+   "id": 16,
+   "host": "www.bulkreefsupply.com",
+   "ms": 270,
+   "http": 200,
+   "bytes": 531239,
+   "finalUrl": "https://www.bulkreefsupply.com/reefer-525-g3-aquarium-system-112-gallons-red-sea.html",
+   "title": "REEFER 525 G3 Aquarium System (112 Gallons)  - Bulk Reef Supply",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "17": {
+   "id": 17,
+   "host": "www.bulkreefsupply.com",
+   "ms": 218,
+   "http": 200,
+   "bytes": 553952,
+   "finalUrl": "https://www.bulkreefsupply.com/reefer-max-peninsula-s-950-g3-aquarium-system-200-gallons-red-sea.html",
+   "title": "REEFER MAX Peninsula S-950 G3 Aquarium System (200 Gallons)  - Bulk Reef Supply",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "18": {
+   "id": 18,
+   "host": "www.bulkreefsupply.com",
+   "ms": 135,
+   "http": 200,
+   "bytes": 524040,
+   "finalUrl": "https://www.bulkreefsupply.com/infinia-frag-175-6-aquarium-system-118-gallons-waterbox.html",
+   "title": "INFINIA Frag 175.6 Aquarium System (118 Gallons) - Waterbox  - Bulk Reef Supply",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "19": {
+   "id": 19,
+   "host": "www.bulkreefsupply.com",
+   "ms": 161,
+   "http": 200,
+   "bytes": 547202,
+   "finalUrl": "https://www.bulkreefsupply.com/reefer-max-peninsula-s-700-g3-aquarium-system-150-gallons-red-sea.html",
+   "title": "REEFER MAX Peninsula S-700 G3 Aquarium System (150 Gallons)  - Bulk Reef Supply",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "20": {
+   "id": 20,
+   "host": "www.bulkreefsupply.com",
+   "ms": 152,
+   "http": 200,
+   "bytes": 530919,
+   "finalUrl": "https://www.bulkreefsupply.com/reefer-peninsula-500-g3-aquarium-system-109-gallons-red-sea.html",
+   "title": "REEFER Peninsula 500 G3 Aquarium System (109 Gallons)  - Bulk Reef Supply",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "21": {
+   "id": 21,
+   "host": "www.bulkreefsupply.com",
+   "ms": 207,
+   "http": 200,
+   "bytes": 544078,
+   "finalUrl": "https://www.bulkreefsupply.com/marine-ex-60-2-aquarium-system-36-gallons-waterbox-aquariums.html",
+   "title": "MARINE EX 60.2 Aquarium System (36 Gallons)  - Bulk Reef Supply",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "22": {
+   "id": 22,
+   "host": "www.chewy.com",
+   "ms": 277,
+   "http": 429,
+   "bytes": 729,
+   "finalUrl": "https://www.chewy.com/tetra-complete-tropical-fish-aquarium/dp/1452806",
+   "result": "blocked"
+  },
+  "23": {
+   "id": 23,
+   "host": "www.eventswholesale.com",
+   "ms": 973,
+   "http": 200,
+   "bytes": 92334,
+   "finalUrl": "https://www.eventswholesale.com/bowl-vases/",
+   "title": "Glass Bowl & Pan Vases - EventsWholesale.com",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "24": {
+   "id": 24,
+   "host": "fishtanksdirect.com",
+   "ms": 339,
+   "http": 404,
+   "bytes": 128677,
+   "finalUrl": "https://fishtanksdirect.com/clear-for-life-quadra-60-gallon-24lx24wx30h-quarter-cylinder-acrylic-fish-tank-60g-quadra/",
+   "title": "Fish Tanks Direct - Not Found",
+   "result": "dead"
+  },
+  "25": {
+   "id": 25,
+   "host": "fishtanksdirect.com",
+   "ms": 444,
+   "http": 404,
+   "bytes": 126296,
+   "finalUrl": "https://fishtanksdirect.com/seaclear-50-gallon-36lx15wx20h-rectangular-acrylic-fish-tank-10-100-1250/",
+   "title": "Fish Tanks Direct - Not Found",
+   "result": "dead"
+  },
+  "26": {
+   "id": 26,
+   "host": "fishtanksdirect.com",
+   "ms": 429,
+   "http": 404,
+   "bytes": 126307,
+   "finalUrl": "https://fishtanksdirect.com/sea-clear-72-gallon-48lx18wx20h-bow-front-acrylic-fish-tank/",
+   "title": "Fish Tanks Direct - Not Found",
+   "result": "dead"
+  },
+  "27": {
+   "id": 27,
+   "host": "fluvalaquatics.com",
+   "ms": 200,
+   "http": 403,
+   "bytes": 5529,
+   "finalUrl": "https://fluvalaquatics.com/us/shop/product/siena-aquarium-set-88-us-gal-332-l",
+   "title": "Just a moment...",
+   "result": "blocked"
+  },
+  "28": {
+   "id": 28,
+   "host": "fluvalaquatics.com",
+   "result": "skipped-host-blocked"
+  },
+  "29": {
+   "id": 29,
+   "host": "www.glassvasesdepot.com",
+   "ms": 151,
+   "http": 403,
+   "bytes": 4553,
+   "finalUrl": "https://www.glassvasesdepot.com/glass-vases/basics/bubble-bowls",
+   "title": "Attention Required! | Cloudflare",
+   "result": "blocked"
+  },
+  "30": {
+   "id": 30,
+   "host": "joshsfrogs.com",
+   "ms": 556,
+   "http": 200,
+   "bytes": 224863,
+   "finalUrl": "https://joshsfrogs.com/c/habitat/enclosures",
+   "title": "Enclosures",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "31": {
+   "id": 31,
+   "host": "joshsfrogs.com",
+   "ms": 447,
+   "http": 200,
+   "bytes": 137825,
+   "finalUrl": "https://joshsfrogs.com/sp/zoo-med-naturalistic-terrarium-18x18x24-zmnt4",
+   "title": "Zoo Med Naturalistic Terrarium (18x18x24)",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "32": {
+   "id": 32,
+   "host": "www.marineland.com",
+   "ms": 557,
+   "http": 200,
+   "bytes": 59718,
+   "finalUrl": "https://www.marineland.com/products/aquariums/bio-wheel-led-aquarium-kit",
+   "title": "BIO-Wheel&#174; LED Aquarium Kit",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "33": {
+   "id": 33,
+   "host": "www.marineland.com",
+   "ms": 518,
+   "http": 200,
+   "bytes": 60501,
+   "finalUrl": "https://www.marineland.com/products/aquariums/portrait-desktop-kit",
+   "title": "Portrait Desktop Kit",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "34": {
+   "id": 34,
+   "host": "www.petco.com",
+   "ms": 93,
+   "http": 403,
+   "bytes": 5879,
+   "finalUrl": "https://www.petco.com/product/aqueon-standard-glass-aquarium-tank-20-gallon",
+   "title": "Page Not Found",
+   "result": "blocked"
+  },
+  "35": {
+   "id": 35,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "36": {
+   "id": 36,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "37": {
+   "id": 37,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "38": {
+   "id": 38,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "39": {
+   "id": 39,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "40": {
+   "id": 40,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "41": {
+   "id": 41,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "42": {
+   "id": 42,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "43": {
+   "id": 43,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "44": {
+   "id": 44,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "45": {
+   "id": 45,
+   "host": "www.petsmart.com",
+   "ms": 1224,
+   "http": 200,
+   "bytes": 333417,
+   "finalUrl": "https://www.petsmart.com/",
+   "title": "Pet Supplies, Accessories, and Pet Food - Pet Stores | PetSmart",
+   "result": "dead-redirect-home"
+  },
+  "46": {
+   "id": 46,
+   "host": "www.petsmart.com",
+   "ms": 1608,
+   "http": 200,
+   "bytes": 333417,
+   "finalUrl": "https://www.petsmart.com/",
+   "title": "Pet Supplies, Accessories, and Pet Food - Pet Stores | PetSmart",
+   "result": "dead-redirect-home"
+  },
+  "47": {
+   "id": 47,
+   "host": "www.petsmart.com",
+   "ms": 1067,
+   "http": 200,
+   "bytes": 333417,
+   "finalUrl": "https://www.petsmart.com/",
+   "title": "Pet Supplies, Accessories, and Pet Food - Pet Stores | PetSmart",
+   "result": "dead-redirect-home"
+  },
+  "48": {
+   "id": 48,
+   "host": "www.petsupermarket.com",
+   "ms": 157,
+   "http": 403,
+   "bytes": 427,
+   "finalUrl": "https://www.petsupermarket.com/fish/supplies/aquariums-starter-kits/aquariums/marineland-fish-aquarium-tank-black-29-gallon-30-x-12-x-18/PSI00861.html",
+   "result": "blocked"
+  },
+  "49": {
+   "id": 49,
+   "host": "reptiledeli.com",
+   "ms": 678,
+   "http": 200,
+   "bytes": 490784,
+   "finalUrl": "https://www.reptiledeli.com/products/reptizoo-rk0105s-18-x-18-x-18-reptile-glass-terrarium-single-hinge-door",
+   "title": "REPTIZOO - RK0105S - 18” x 18” x 18” - Reptile Glass Terrarium - Singl\n\n        &ndash; Re",
+   "ld": [],
+   "meta": [
+    179.99
+   ],
+   "state": [
+    179.99,
+    17999
+   ],
+   "layer": "meta",
+   "price": 179.99,
+   "sweepLikePrice": 179.99,
+   "result": "price"
+  },
+  "50": {
+   "id": 50,
+   "host": "sc10cdn.spectrumbrands.com",
+   "ms": 281,
+   "http": 200,
+   "bytes": 125220,
+   "finalUrl": "https://sc10cdn.spectrumbrands.com/-/media/project/spectrumcommerce/marineland/files/product-files/aquarium-products/tanks/rectangular-tanks-specs-and-sizes-template.pdf",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "51": {
+   "id": 51,
+   "host": "sc10cdn.spectrumbrands.com",
+   "ms": 467,
+   "http": 200,
+   "bytes": 125220,
+   "finalUrl": "https://sc10cdn.spectrumbrands.com/-/media/project/spectrumcommerce/marineland/files/product-files/aquarium-products/tanks/rectangular-tanks-specs-and-sizes-template.pdf",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "52": {
+   "id": 52,
+   "host": "shop.reptifiles.com",
+   "ms": 698,
+   "http": 200,
+   "bytes": 258345,
+   "finalUrl": "https://shop.reptifiles.com/",
+   "title": "ReptiFiles | Where Better Reptile Care Begins\n &ndash; Shop Reptifiles",
+   "result": "dead-redirect-home"
+  },
+  "53": {
+   "id": 53,
+   "host": "www.tetra-fish.com",
+   "ms": 572,
+   "http": 200,
+   "bytes": 50671,
+   "finalUrl": "https://www.tetra-fish.com/products/aquarium-kits/playmobil-kit",
+   "title": "Tetra&#174; PLAYMOBIL&#174; Explore Your Aquarium 10 Gallon Kit",
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "price": null,
+   "sweepLikePrice": null,
+   "result": "no-price"
+  },
+  "54": {
+   "id": 54,
+   "host": "www.thatpetplace.com",
+   "ms": 216,
+   "http": 200,
+   "bytes": 73034,
+   "finalUrl": "https://www.thatpetplace.com/seapora-reef-ready-135-gal-72x18x24",
+   "title": "Seapora - Reef Ready Aquarium 135 gal - 72x18x24 in. | thatpetplace.com",
+   "ld": [
+    1239.99
+   ],
+   "meta": [],
+   "state": [],
+   "layer": "ld",
+   "price": 1239.99,
+   "sweepLikePrice": 1239.99,
+   "result": "price"
+  },
+  "55": {
+   "id": 55,
+   "host": "vasemarket.com",
+   "ms": 144,
+   "http": 403,
+   "bytes": 6029,
+   "finalUrl": "https://vasemarket.com/glass-bubble-bowl-gbb106",
+   "title": "Attention Required! | Cloudflare",
+   "result": "blocked"
+  },
+  "56": {
+   "id": 56,
+   "host": "www.walmart.com",
+   "ms": 1471,
+   "http": 200,
+   "bytes": 534189,
+   "finalUrl": "https://www.walmart.com/ip/REPTI-ZOO-Reptile-Glass-Terrarium-48-x-18-x-36-Sliding-Doors-Reptile-Terrarium-135-Gallon/238681420",
+   "title": "REPTI-ZOO Reptile Glass Terrarium, 48&quot; x 18&quot; x 36&quot; Sliding Doors Reptile Te",
+   "ld": [],
+   "meta": [],
+   "state": [
+    1197,
+    459.99
+   ],
+   "layer": "state",
+   "price": 1197,
+   "sweepLikePrice": null,
+   "result": "price"
+  },
+  "57": {
+   "id": 57,
+   "host": "www.walmart.com",
+   "ms": 1538,
+   "http": 200,
+   "bytes": 579289,
+   "finalUrl": "https://www.walmart.com/ip/Tetra-29-Gallon-Glass-LED-Aquarium-Kit/1560621988",
+   "title": "Tetra, Aquarium Fish Tank Kit, 29 Gallon, Glass with LED Lights - Walmart.com",
+   "ld": [],
+   "meta": [],
+   "state": [
+    95.99,
+    189.97,
+    79.27
+   ],
+   "layer": "state",
+   "price": 95.99,
+   "sweepLikePrice": null,
+   "result": "price"
+  },
+  "58": {
+   "id": 58,
+   "host": "www.walmart.com",
+   "ms": 1293,
+   "http": 200,
+   "bytes": 544563,
+   "finalUrl": "https://www.walmart.com/ip/Penn-Plax-SpongeBob-SquarePants-Plastic-Starter-Kit-with-1-5-Gallon-Aquarium-Tank/226964879",
+   "title": "Penn-Plax SpongeBob SquarePants Plastic Starter Kit, 1.5 Gal Aquarium - Walmart.com",
+   "ld": [],
+   "meta": [],
+   "state": [
+    132.99,
+    279.99,
+    21.28,
+    32.37
+   ],
+   "layer": "state",
+   "price": 132.99,
+   "sweepLikePrice": null,
+   "result": "price"
+  },
+  "59": {
+   "id": 59,
+   "host": "www.zenhabitats.com",
+   "ms": 500,
+   "http": 404,
+   "bytes": 179067,
+   "finalUrl": "https://www.zenhabitats.com/products/4x2x2-reptile-enclosure-the-zen-habitat-3-0",
+   "title": "404 Not Found &ndash; Zen Habitats",
+   "result": "dead"
+  }
+ },
+ "b": {
+  "1": {
+   "id": 1,
+   "host": "www.amazon.com",
+   "loadMs": 810,
+   "ms": 5812,
+   "http": 404,
+   "h1": null,
+   "title": "Page Not Found",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 0,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "dead"
+  },
+  "2": {
+   "id": 2,
+   "host": "www.amazon.com",
+   "loadMs": 2962,
+   "ms": 8110,
+   "http": 200,
+   "h1": "Product summary presents key product information \nKeyboard shortcut  shift + alt + D",
+   "title": "Amazon.com : Lifegard Aquatics Bookshelf Aquarium – 6 Gallon Clear Glass Fish Tank with 5m",
+   "visibleFigs": [
+    10,
+    79.15,
+    79,
+    79.15,
+    79,
+    10,
+    79.15,
+    79.15,
+    89.99,
+    89.99
+   ],
+   "primaryVisible": [
+    79.15,
+    79.15,
+    79.15
+   ],
+   "bodyLen": 11246,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 79.15,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "3": {
+   "id": 3,
+   "host": "www.amazon.com",
+   "loadMs": 35654,
+   "ms": 40973,
+   "http": 200,
+   "h1": "Product summary presents key product information \nKeyboard shortcut  shift + alt + D",
+   "title": "Amazon.com : NICREW 2.5 Gallon Nano Nature Aquarium Kit Betta Fish Tank, Basic, Black | Ul",
+   "visibleFigs": [
+    10,
+    49.99,
+    49,
+    49.99,
+    49.99,
+    49.99,
+    49.99,
+    49,
+    49.99,
+    49
+   ],
+   "primaryVisible": [
+    49.99,
+    49.99,
+    49.99
+   ],
+   "bodyLen": 15602,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 49.99,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "4": {
+   "id": 4,
+   "host": "www.amazon.com",
+   "loadMs": 3135,
+   "ms": 8300,
+   "http": 200,
+   "h1": "Product summary presents key product information \nKeyboard shortcut  shift + alt + D",
+   "title": "Amazon.com : | BEGONDIS Rimless Low-Iron Glass Aquarium, 9.5 Gal, 17.7 × 11 × 11.8 in | 9.",
+   "visibleFigs": [
+    10,
+    69.99,
+    69,
+    69.99,
+    69,
+    60,
+    69.99,
+    69.99,
+    36.99,
+    36.99
+   ],
+   "primaryVisible": [
+    69.99,
+    69.99,
+    69.99
+   ],
+   "bodyLen": 11198,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 69.99,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "5": {
+   "id": 5,
+   "host": "www.amazon.com",
+   "loadMs": 2793,
+   "ms": 7943,
+   "http": 200,
+   "h1": "Product summary presents key product information \nKeyboard shortcut  shift + alt + D",
+   "title": "Amazon.com : AQUA DAREN 6 Gallon Rimless Aquarium Fish Tank, Ultra-Clear Nano Glass Rectan",
+   "visibleFigs": [
+    10,
+    53.99,
+    53,
+    53.99,
+    53,
+    10,
+    53.99,
+    53.99,
+    76.49,
+    76.49
+   ],
+   "primaryVisible": [
+    53.99,
+    53.99,
+    53.99
+   ],
+   "bodyLen": 11055,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 53.99,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "6": {
+   "id": 6,
+   "host": "www.amazon.com",
+   "loadMs": 3626,
+   "ms": 8830,
+   "http": 200,
+   "h1": "Product summary presents key product information \nKeyboard shortcut  shift + alt + D",
+   "title": "Amazon.com : 3 Gallon Betta Fish Tank, Plastic, All in One Aquarium Starter Kit | 25W Heat",
+   "visibleFigs": [
+    10,
+    63.99,
+    63,
+    57.59,
+    57,
+    57.59,
+    57,
+    63.99,
+    63,
+    10
+   ],
+   "primaryVisible": [
+    63.99,
+    63.99,
+    63.99
+   ],
+   "bodyLen": 14785,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 63.99,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "7": {
+   "id": 7,
+   "host": "www.amazon.com",
+   "loadMs": 29408,
+   "ms": 34583,
+   "http": 200,
+   "h1": "Product summary presents key product information \nKeyboard shortcut  shift + alt + D",
+   "title": "Amazon.com : Coralland 8-Gallon Saltwater Aquarium - Ultra Clear Low Iron Glass, 45° Angle",
+   "visibleFigs": [
+    10,
+    79.99,
+    79,
+    79.99,
+    79.99,
+    79.99,
+    79.99,
+    79,
+    79.99,
+    79.99
+   ],
+   "primaryVisible": [
+    79.99,
+    79.99,
+    79.99
+   ],
+   "bodyLen": 11028,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 79.99,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "8": {
+   "id": 8,
+   "host": "www.amazon.com",
+   "loadMs": 12633,
+   "ms": 17979,
+   "http": 200,
+   "h1": "Product summary presents key product information \nKeyboard shortcut  shift + alt + D",
+   "title": "Amazon.com : LANDEN Aquarium Tall 10 Gallon Ultra Clear Glass Rimless Fish Tank 30T | 11.8",
+   "visibleFigs": [
+    10,
+    135.99,
+    135,
+    135.99,
+    135,
+    10,
+    94.99,
+    94.99,
+    135.99,
+    135.99
+   ],
+   "primaryVisible": [
+    135.99,
+    135.99,
+    135.99
+   ],
+   "bodyLen": 15428,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 135.99,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "9": {
+   "id": 9,
+   "host": "www.amazon.com",
+   "loadMs": 2497,
+   "ms": 7650,
+   "http": 200,
+   "h1": "Product summary presents key product information \nKeyboard shortcut  shift + alt + D",
+   "title": "Amazon.com : LUXFIS Vertical Tall Fish Tank 6mm Glass 10 Gallon Rimless Aquarium | 6mm Thi",
+   "visibleFigs": [
+    10,
+    115,
+    115,
+    115,
+    115,
+    115,
+    115,
+    115,
+    115,
+    115
+   ],
+   "primaryVisible": [
+    115,
+    115,
+    115
+   ],
+   "bodyLen": 11701,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 115,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "10": {
+   "id": 10,
+   "host": "www.amazon.com",
+   "loadMs": 5525,
+   "ms": 10645,
+   "http": 200,
+   "h1": "Product summary presents key product information \nKeyboard shortcut  shift + alt + D",
+   "title": "Amazon.com : 5.3 Gallon Fish Tank, Betta Fish Tank, Starter Kit, Aquarium for Beginner | L",
+   "visibleFigs": [
+    10,
+    69.99,
+    69,
+    69.99,
+    69,
+    10,
+    69.99,
+    59.99,
+    69.99,
+    69
+   ],
+   "primaryVisible": [
+    69.99,
+    69.99,
+    69.99
+   ],
+   "bodyLen": 11795,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 69.99,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "11": {
+   "id": 11,
+   "host": "www.aqueon.com",
+   "loadMs": 4649,
+   "ms": 9687,
+   "http": 200,
+   "h1": "Frameless Cube Aquariums",
+   "title": "Frameless Cube Aquariums | Aqueon",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 2114,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "12": {
+   "id": 12,
+   "host": "www.aqueon.com",
+   "loadMs": 2223,
+   "ms": 7252,
+   "http": 200,
+   "h1": "Frameless Cube Aquariums",
+   "title": "Frameless Cube Aquariums | Aqueon",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 1764,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "13": {
+   "id": 13,
+   "host": "www.bulkreefsupply.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30004
+  },
+  "14": {
+   "id": 14,
+   "host": "www.bulkreefsupply.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30006
+  },
+  "15": {
+   "id": 15,
+   "host": "www.bulkreefsupply.com",
+   "loadMs": 3648,
+   "ms": 8750,
+   "http": 200,
+   "h1": "REEFER MAX 625 G3 Aquarium System (132 Gallons)",
+   "title": "REEFER MAX 625 G3 Aquarium System (132 Gallons) - Bulk Reef Supply",
+   "visibleFigs": [
+    49,
+    179
+   ],
+   "primaryVisible": [],
+   "bodyLen": 8273,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "16": {
+   "id": 16,
+   "host": "www.bulkreefsupply.com",
+   "loadMs": 2382,
+   "ms": 7440,
+   "http": 200,
+   "h1": "REEFER 525 G3 Aquarium System (112 Gallons)",
+   "title": "REEFER 525 G3 Aquarium System (112 Gallons) - Bulk Reef Supply",
+   "visibleFigs": [
+    49,
+    179
+   ],
+   "primaryVisible": [],
+   "bodyLen": 5791,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "17": {
+   "id": 17,
+   "host": "www.bulkreefsupply.com",
+   "loadMs": 1227,
+   "ms": 6274,
+   "http": 200,
+   "h1": "REEFER MAX Peninsula S-950 G3 Aquarium System (200 Gallons)",
+   "title": "REEFER MAX Peninsula S-950 G3 Aquarium System (200 Gallons) - Bulk Reef Supply",
+   "visibleFigs": [
+    49,
+    179
+   ],
+   "primaryVisible": [],
+   "bodyLen": 8291,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "18": {
+   "id": 18,
+   "host": "www.bulkreefsupply.com",
+   "loadMs": 31709,
+   "ms": 36847,
+   "http": 200,
+   "h1": "INFINIA Frag 175.6 Aquarium System (118 Gallons) - Waterbox",
+   "title": "INFINIA Frag 175.6 Aquarium System (118 Gallons) - Waterbox - Bulk Reef Supply",
+   "visibleFigs": [
+    49,
+    179
+   ],
+   "primaryVisible": [],
+   "bodyLen": 5489,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "19": {
+   "id": 19,
+   "host": "www.bulkreefsupply.com",
+   "loadMs": 2290,
+   "ms": 8344,
+   "http": 200,
+   "h1": "REEFER MAX Peninsula S-700 G3 Aquarium System (150 Gallons)",
+   "title": "REEFER MAX Peninsula S-700 G3 Aquarium System (150 Gallons) - Bulk Reef Supply",
+   "visibleFigs": [
+    49,
+    179
+   ],
+   "primaryVisible": [],
+   "bodyLen": 8290,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "20": {
+   "id": 20,
+   "host": "www.bulkreefsupply.com",
+   "loadMs": 3536,
+   "ms": 8619,
+   "http": 200,
+   "h1": "REEFER Peninsula 500 G3 Aquarium System (109 Gallons)",
+   "title": "REEFER Peninsula 500 G3 Aquarium System (109 Gallons) - Bulk Reef Supply",
+   "visibleFigs": [
+    49,
+    179
+   ],
+   "primaryVisible": [],
+   "bodyLen": 5838,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "21": {
+   "id": 21,
+   "host": "www.bulkreefsupply.com",
+   "loadMs": 3453,
+   "ms": 8516,
+   "http": 200,
+   "h1": "MARINE EX 60.2 Aquarium System (36 Gallons)",
+   "title": "MARINE EX 60.2 Aquarium System (36 Gallons) - Bulk Reef Supply",
+   "visibleFigs": [
+    49,
+    179
+   ],
+   "primaryVisible": [],
+   "bodyLen": 4688,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "22": {
+   "id": 22,
+   "host": "www.chewy.com",
+   "loadMs": 908,
+   "ms": 5926,
+   "http": 403,
+   "h1": "",
+   "title": "403 error - No treats beyond this point - Chewy",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 269,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "blocked"
+  },
+  "23": {
+   "id": 23,
+   "host": "www.eventswholesale.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30005
+  },
+  "24": {
+   "id": 24,
+   "host": "fishtanksdirect.com",
+   "loadMs": 1543,
+   "ms": 6567,
+   "http": 404,
+   "h1": "Error",
+   "title": "Fish Tanks Direct - Not Found",
+   "visibleFigs": [
+    49.99
+   ],
+   "primaryVisible": [],
+   "bodyLen": 3323,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "dead"
+  },
+  "25": {
+   "id": 25,
+   "host": "fishtanksdirect.com",
+   "loadMs": 3593,
+   "ms": 8615,
+   "http": 404,
+   "h1": "Home",
+   "title": "Fish Tanks Direct - Not Found",
+   "visibleFigs": [
+    49.99
+   ],
+   "primaryVisible": [],
+   "bodyLen": 3315,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "dead"
+  },
+  "26": {
+   "id": 26,
+   "host": "fishtanksdirect.com",
+   "loadMs": 2653,
+   "ms": 7688,
+   "http": 404,
+   "h1": "Home",
+   "title": "Fish Tanks Direct - Not Found",
+   "visibleFigs": [
+    49.99
+   ],
+   "primaryVisible": [],
+   "bodyLen": 3315,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "dead"
+  },
+  "27": {
+   "id": 27,
+   "host": "fluvalaquatics.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30013
+  },
+  "28": {
+   "id": 28,
+   "host": "fluvalaquatics.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30013
+  },
+  "29": {
+   "id": 29,
+   "host": "www.glassvasesdepot.com",
+   "loadMs": 2539,
+   "ms": 7565,
+   "http": 200,
+   "h1": "Glass Bubble Bowls",
+   "title": "Bubble Bowl for Flowers and Centerpieces | Glass Vases Depot",
+   "visibleFigs": [
+    28,
+    47.99,
+    7.58,
+    60,
+    12.08,
+    38,
+    20.5,
+    37.99,
+    37,
+    47.99
+   ],
+   "primaryVisible": [
+    28,
+    28,
+    28
+   ],
+   "bodyLen": 4168,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": 28,
+   "priceFrom": "visible-selector",
+   "result": "price"
+  },
+  "30": {
+   "id": 30,
+   "host": "joshsfrogs.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30009
+  },
+  "31": {
+   "id": 31,
+   "host": "joshsfrogs.com",
+   "loadMs": 3082,
+   "ms": 8093,
+   "http": 200,
+   "h1": "$151.43 $159.99\n (1)",
+   "title": "Zoo Med Naturalistic Terrarium (18x18x24)",
+   "visibleFigs": [
+    39.99,
+    151.43,
+    159.99,
+    151.43,
+    20.99,
+    7.99,
+    7.99
+   ],
+   "primaryVisible": [],
+   "bodyLen": 2726,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "32": {
+   "id": 32,
+   "host": "www.marineland.com",
+   "loadMs": 1743,
+   "ms": 6759,
+   "http": 200,
+   "h1": "BIO-Wheel® LED Aquarium Kit",
+   "title": "BIO-Wheel® LED Aquarium Kit",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 2062,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "33": {
+   "id": 33,
+   "host": "www.marineland.com",
+   "loadMs": 1046,
+   "ms": 6062,
+   "http": 200,
+   "h1": "Portrait Desktop Kit",
+   "title": "Portrait Desktop Kit",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 1886,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "34": {
+   "id": 34,
+   "host": "www.petco.com",
+   "loadMs": 717,
+   "ms": 5731,
+   "http": 403,
+   "h1": "Whoops! We can't find what you're looking for right now",
+   "title": "Page Not Found",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 233,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "blocked"
+  },
+  "35": {
+   "id": 35,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "36": {
+   "id": 36,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "37": {
+   "id": 37,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "38": {
+   "id": 38,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "39": {
+   "id": 39,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "40": {
+   "id": 40,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "41": {
+   "id": 41,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "42": {
+   "id": 42,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "43": {
+   "id": 43,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "44": {
+   "id": 44,
+   "host": "www.petco.com",
+   "result": "skipped-host-blocked"
+  },
+  "45": {
+   "id": 45,
+   "host": "www.petsmart.com",
+   "loadMs": 4713,
+   "ms": 10394,
+   "http": 200,
+   "h1": "Save 15% OFF $49+",
+   "title": "Pet Supplies, Accessories, and Pet Food - Pet Stores | PetSmart",
+   "visibleFigs": [
+    49,
+    49,
+    5,
+    8,
+    6,
+    13,
+    20,
+    129,
+    49
+   ],
+   "primaryVisible": [],
+   "bodyLen": 2769,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "dead-redirect-home"
+  },
+  "46": {
+   "id": 46,
+   "host": "www.petsmart.com",
+   "loadMs": 2140,
+   "ms": 7186,
+   "http": 200,
+   "h1": "Save 15% OFF $49+",
+   "title": "Pet Supplies, Accessories, and Pet Food - Pet Stores | PetSmart",
+   "visibleFigs": [
+    49,
+    49,
+    5,
+    8,
+    6,
+    13,
+    20,
+    129,
+    49
+   ],
+   "primaryVisible": [],
+   "bodyLen": 3245,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "dead-redirect-home"
+  },
+  "47": {
+   "id": 47,
+   "host": "www.petsmart.com",
+   "loadMs": 2399,
+   "ms": 7692,
+   "http": 200,
+   "h1": "Save 15% OFF $49+",
+   "title": "Pet Supplies, Accessories, and Pet Food - Pet Stores | PetSmart",
+   "visibleFigs": [
+    49,
+    49,
+    5,
+    8,
+    6,
+    13,
+    20,
+    129,
+    49
+   ],
+   "primaryVisible": [],
+   "bodyLen": 3245,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "dead-redirect-home"
+  },
+  "48": {
+   "id": 48,
+   "host": "www.petsupermarket.com",
+   "loadMs": 1678,
+   "ms": 6692,
+   "http": 403,
+   "h1": null,
+   "title": "Access to this page has been denied",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 128,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "blocked"
+  },
+  "49": {
+   "id": 49,
+   "host": "reptiledeli.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30001
+  },
+  "50": {
+   "id": 50,
+   "host": "sc10cdn.spectrumbrands.com",
+   "loadMs": 688,
+   "ms": 5700,
+   "http": 200,
+   "h1": null,
+   "title": "",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 0,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "51": {
+   "id": 51,
+   "host": "sc10cdn.spectrumbrands.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30004
+  },
+  "52": {
+   "id": 52,
+   "host": "shop.reptifiles.com",
+   "loadMs": 1521,
+   "ms": 6555,
+   "http": 200,
+   "h1": "",
+   "title": "ReptiFiles | Where Better Reptile Care Begins – Shop Reptifiles",
+   "visibleFigs": [
+    575,
+    36.52,
+    111.49,
+    324
+   ],
+   "primaryVisible": [
+    575,
+    575,
+    575
+   ],
+   "bodyLen": 1343,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "dead-redirect-home"
+  },
+  "53": {
+   "id": 53,
+   "host": "www.tetra-fish.com",
+   "loadMs": 1556,
+   "ms": 6576,
+   "http": 200,
+   "h1": "Tetra® PLAYMOBIL® Explore Your Aquarium 10 Gallon Kit",
+   "title": "Tetra® PLAYMOBIL® Explore Your Aquarium 10 Gallon Kit",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 2997,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "54": {
+   "id": 54,
+   "host": "www.thatpetplace.com",
+   "loadMs": 818,
+   "ms": 5836,
+   "http": 200,
+   "h1": "Seapora - Reef Ready Aquarium 135 gal - 72x18x24 in.",
+   "title": "Seapora - Reef Ready Aquarium 135 gal - 72x18x24 in. | thatpetplace.com",
+   "visibleFigs": [
+    10,
+    100,
+    1239.99
+   ],
+   "primaryVisible": [
+    1239.99,
+    1239.99,
+    1239.99
+   ],
+   "bodyLen": 2040,
+   "ld": [
+    1239.99
+   ],
+   "meta": [],
+   "state": [],
+   "layer": "ld",
+   "structuredPrice": 1239.99,
+   "price": 1239.99,
+   "priceFrom": "ld",
+   "result": "price"
+  },
+  "55": {
+   "id": 55,
+   "host": "vasemarket.com",
+   "loadMs": 2879,
+   "ms": 7911,
+   "http": 200,
+   "h1": "H-12\" BODY W-13.75\" LARGE GLASS BUBBLE FISH BOWL TERRARIUM VASE(PACK OF 1)",
+   "title": "11 inch wide Glass Flower Centerpiece Bubble Vase Fish Bowl",
+   "visibleFigs": [
+    23.5,
+    19.9,
+    36,
+    59.8,
+    75.8,
+    47.2,
+    72,
+    55.6,
+    46
+   ],
+   "primaryVisible": [
+    23.5,
+    23.5,
+    23.5
+   ],
+   "bodyLen": 4007,
+   "ld": [
+    23.5
+   ],
+   "meta": [
+    23.5
+   ],
+   "state": [
+    23.5
+   ],
+   "layer": "ld",
+   "structuredPrice": 23.5,
+   "price": 23.5,
+   "priceFrom": "ld",
+   "result": "price"
+  },
+  "56": {
+   "id": 56,
+   "host": "www.walmart.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30001
+  },
+  "57": {
+   "id": 57,
+   "host": "www.walmart.com",
+   "loadMs": 37694,
+   "ms": 42872,
+   "http": 200,
+   "h1": "Robot or human?",
+   "title": "Robot or human?",
+   "visibleFigs": [],
+   "primaryVisible": [],
+   "bodyLen": 211,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "58": {
+   "id": 58,
+   "host": "www.walmart.com",
+   "result": "error",
+   "error": "cdp timeout Page.navigate",
+   "ms": 30010
+  },
+  "59": {
+   "id": 59,
+   "host": "www.zenhabitats.com",
+   "loadMs": 1847,
+   "ms": 6867,
+   "http": 404,
+   "h1": "Page not found",
+   "title": "404 Not Found – Zen Habitats",
+   "visibleFigs": [
+    49,
+    49,
+    49,
+    324,
+    549,
+    549
+   ],
+   "primaryVisible": [
+    324,
+    549,
+    549
+   ],
+   "bodyLen": 2657,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "result": "dead"
+  }
+ },
+ "d": {
+  "1": {
+   "id": 1,
+   "host": "www.amazon.com",
+   "query": "EVIEUN 2.2 Gallon Small Glass Fish Tank Kit 1.8 gallon",
+   "searchUrl": "https://www.amazon.com/s?k=EVIEUN%202.2%20Gallon%20Small%20Glass%20Fish%20Tank%20Kit%201.8%20gallon",
+   "http": 200,
+   "ms": 79,
+   "candidates": [],
+   "nCandidates": 0,
+   "result": "no-candidate",
+   "msTotal": 80
+  },
+  "13": {
+   "id": 13,
+   "host": "www.bulkreefsupply.com",
+   "query": "Glasscages 72 in Rimless (180 gal) 210 gallon",
+   "searchUrl": "https://www.bulkreefsupply.com/catalogsearch/result/?q=Glasscages%2072%20in%20Rimless%20(180%20gal)%20210%20gallon",
+   "result": "robots-disallowed-search"
+  },
+  "24": {
+   "id": 24,
+   "host": "fishtanksdirect.com",
+   "query": "Clear-For-Life Quadra 60 gal quarter-cylinder acrylic (rated 60) 50 gallon",
+   "searchUrl": "https://fishtanksdirect.com/search.php?search_query=Clear-For-Life%20Quadra%2060%20gal%20quarter-cylinder%20acrylic%20(rated%2060)%2050%20gallon",
+   "result": "robots-disallowed-search"
+  },
+  "25": {
+   "id": 25,
+   "host": "fishtanksdirect.com",
+   "query": "SeaClear 50 gal rectangle acrylic (not a breeder footprint) 50 gallon",
+   "searchUrl": "https://fishtanksdirect.com/search.php?search_query=SeaClear%2050%20gal%20rectangle%20acrylic%20(not%20a%20breeder%20footprint)%2050%20gallon",
+   "result": "robots-disallowed-search"
+  },
+  "26": {
+   "id": 26,
+   "host": "fishtanksdirect.com",
+   "query": "SeaClear 72 gal bow front acrylic 72 gallon",
+   "searchUrl": "https://fishtanksdirect.com/search.php?search_query=SeaClear%2072%20gal%20bow%20front%20acrylic%2072%20gallon",
+   "result": "robots-disallowed-search"
+  },
+  "34": {
+   "id": 34,
+   "host": "www.petco.com",
+   "query": "Aqueon Standard Open-Glass Tank 20 gal long 20 gallon",
+   "searchUrl": "https://www.petco.com/shop/en/petcostore/s/Aqueon%20Standard%20Open-Glass%20Tank%2020%20gal%20long%2020%20gallon",
+   "http": 403,
+   "ms": 195,
+   "result": "blocked"
+  },
+  "35": {
+   "id": 35,
+   "host": "www.petco.com",
+   "query": "Aqueon Standard Open-Glass Tank 40 gal breeder 40 gallon",
+   "searchUrl": "https://www.petco.com/shop/en/petcostore/s/Aqueon%20Standard%20Open-Glass%20Tank%2040%20gal%20breeder%2040%20gallon",
+   "http": 403,
+   "ms": 91,
+   "result": "blocked"
+  },
+  "45": {
+   "id": 45,
+   "host": "www.petsmart.com",
+   "query": "Clear-For-Life 35 Gallon Hexagon (acrylic) 35 gallon",
+   "searchUrl": "https://www.petsmart.com/search?q=Clear-For-Life%2035%20Gallon%20Hexagon%20(acrylic)%2035%20gallon",
+   "result": "robots-disallowed-search"
+  },
+  "46": {
+   "id": 46,
+   "host": "www.petsmart.com",
+   "query": "Tetra 10 Gallon STEM Aquarium Kit 10 gallon",
+   "searchUrl": "https://www.petsmart.com/search?q=Tetra%2010%20Gallon%20STEM%20Aquarium%20Kit%2010%20gallon",
+   "result": "robots-disallowed-search"
+  },
+  "47": {
+   "id": 47,
+   "host": "www.petsmart.com",
+   "query": "Marineland Contour Aquarium Kit 3 gallon",
+   "searchUrl": "https://www.petsmart.com/search?q=Marineland%20Contour%20Aquarium%20Kit%203%20gallon",
+   "result": "robots-disallowed-search"
+  },
+  "52": {
+   "id": 52,
+   "host": "shop.reptifiles.com",
+   "query": "Zoo Med Naturalistic Terrarium 18x18x18 25.2 gallon",
+   "searchUrl": "https://shop.reptifiles.com/search?q=Zoo%20Med%20Naturalistic%20Terrarium%2018x18x18%2025.2%20gallon",
+   "http": 200,
+   "ms": 440,
+   "candidates": [
+    {
+     "url": "https://shop.reptifiles.com/collections/zoo-med",
+     "text": "Zoo Med",
+     "score": 0.17,
+     "sizeOk": false
+    },
+    {
+     "url": "https://shop.reptifiles.com/collections/ball-python",
+     "text": "Ball Python",
+     "score": 0,
+     "sizeOk": false
+    },
+    {
+     "url": "https://shop.reptifiles.com/collections/bearded-dragon",
+     "text": "Bearded Dragon",
+     "score": 0,
+     "sizeOk": false
+    }
+   ],
+   "nCandidates": 36,
+   "result": "no-candidate",
+   "msTotal": 446
+  },
+  "59": {
+   "id": 59,
+   "host": "www.zenhabitats.com",
+   "query": "Zen Habitats Zen Habitat 3.0 4x2x2 (wood) 119.7 gallon",
+   "searchUrl": "https://www.zenhabitats.com/search?q=Zen%20Habitats%20Zen%20Habitat%203.0%204x2x2%20(wood)%20119.7%20gallon",
+   "http": 200,
+   "ms": 1703,
+   "candidates": [
+    {
+     "url": "https://www.zenhabitats.com/products/4x2x2-reptile-enclosure-the-zen-habitat-3-0-pro",
+     "text": "4'x2'x2' Reptile Enclosure - The Zen Habitat 3.0 Pro (120 Gallons)",
+     "score": 0.31,
+     "sizeOk": false
+    },
+    {
+     "url": "https://www.zenhabitats.com/products/4x2x2-cabinet-stand-the-zen-habitat-3-0-pro",
+     "text": "4'x2'x2' Cabinet Stand - The Zen Habitat 3.0 Pro",
+     "score": 0.31,
+     "sizeOk": false
+    },
+    {
+     "url": "https://www.zenhabitats.com/collections/new-zen-habitats-3-0-pro",
+     "text": "✨ NEW! The Next Gen of Zen Has Arrived: Introducing 3.0 Pro",
+     "score": 0.25,
+     "sizeOk": false
+    }
+   ],
+   "nCandidates": 67,
+   "result": "no-candidate",
+   "msTotal": 1705
+  }
+ },
+ "c": {
+  "www.amazon.com": {
+   "host": "www.amazon.com",
+   "sitemaps": [],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 137,
+   "sitemapStatus": 500
+  },
+  "www.aqueon.com": {
+   "host": "www.aqueon.com",
+   "sitemaps": [
+    "https://www.aqueon.com/sitemap.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 1,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://www.aqueon.com/sitemap.xml",
+   "sitemapLocs": 325,
+   "sitemapIsIndex": false,
+   "sitemapHasLastmod": true,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://www.aqueon.com/",
+    "https://www.aqueon.com/blueiq",
+    "https://www.aqueon.com/nutrinsect"
+   ]
+  },
+  "www.bulkreefsupply.com": {
+   "host": "www.bulkreefsupply.com",
+   "sitemaps": [
+    "https://www.bulkreefsupply.com/sitemap/google_sitemap.xml",
+    "https://www.bulkreefsupply.com/sitemap/blog_sitemap.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 30,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://www.bulkreefsupply.com/sitemap/google_sitemap.xml",
+   "sitemapLocs": 1931,
+   "sitemapIsIndex": false,
+   "sitemapHasLastmod": true,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://www.bulkreefsupply.com/1-2-gallon-brs-bulk-premium-rox-0-8-carbon.html",
+    "https://www.bulkreefsupply.com/reeflo-manta-ray-5040gph.html",
+    "https://www.bulkreefsupply.com/reeflo-tiger-shark-4300gph.html"
+   ]
+  },
+  "www.chewy.com": {
+   "host": "www.chewy.com",
+   "sitemaps": [
+    "https://www.chewy.com/app/sitemap/behijkmoqrrtttvvy-sitemap_index.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 45,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://www.chewy.com/app/sitemap/behijkmoqrrtttvvy-sitemap_index.xml",
+   "sitemapLocs": 15,
+   "sitemapIsIndex": true,
+   "sitemapHasLastmod": false,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://www.chewy.com/app/sitemap/behijkmoqrrtttvvy-pdp-sitemap_index.xml",
+    "https://www.chewy.com/app/sitemap/behijkmoqrrtttvvy-product-questions-sitemap_index.xml",
+    "https://www.chewy.com/app/sitemap/behijkmoqrrtttvvy-product-reviews-sitemap_index.xml"
+   ]
+  },
+  "www.eventswholesale.com": {
+   "host": "www.eventswholesale.com",
+   "sitemaps": [],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 11,
+   "sitemapStatus": 404
+  },
+  "fishtanksdirect.com": {
+   "host": "fishtanksdirect.com",
+   "sitemaps": [],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 17,
+   "sitemapStatus": 404
+  },
+  "fluvalaquatics.com": {
+   "host": "fluvalaquatics.com",
+   "sitemaps": [
+    "https://fluvalaquatics.com/sitemap_index.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 1,
+   "sitemapStatus": 403
+  },
+  "www.glassvasesdepot.com": {
+   "host": "www.glassvasesdepot.com",
+   "sitemaps": [],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 1,
+   "sitemapStatus": 403
+  },
+  "joshsfrogs.com": {
+   "host": "joshsfrogs.com",
+   "sitemaps": [
+    "https://joshsfrogs.com/sitemap/sitemap.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 7,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://joshsfrogs.com/sitemap/sitemap.xml",
+   "sitemapLocs": 3499,
+   "sitemapIsIndex": false,
+   "sitemapHasLastmod": false,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://new.joshsfrogs.com/sp/nature-innovations-natures-look-birch-copper-20-planter-ni7299",
+    "https://new.joshsfrogs.com/sp/omega-one-newt-salamander-pellets-1-2-oz-omega63111",
+    "https://new.joshsfrogs.com/sp/penn-plax-nickelodeon-spongebob-squarepants-medium-aquarium-ornaments-spongebob-riding-a-jellyfish-3-tall-pnnsbr14"
+   ]
+  },
+  "www.marineland.com": {
+   "host": "www.marineland.com",
+   "sitemaps": [
+    "https://www.marineland.com/sitemap.xml",
+    "https://www.marineland.com/spectrumcommercecommon/sitemap.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 6,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://www.marineland.com/sitemap.xml",
+   "sitemapLocs": 421,
+   "sitemapIsIndex": false,
+   "sitemapHasLastmod": true,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://www.marineland.com/",
+    "https://www.marineland.com/en/cart",
+    "https://www.marineland.com/write-a-review"
+   ]
+  },
+  "www.petco.com": {
+   "host": "www.petco.com",
+   "sitemaps": [],
+   "shopify": null,
+   "robotsStatus": 403,
+   "sitemapStatus": 403
+  },
+  "www.petsmart.com": {
+   "host": "www.petsmart.com",
+   "sitemaps": [
+    "https://www.petsmart.com/sitemap_index.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 18,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://www.petsmart.com/sitemap_index.xml",
+   "sitemapLocs": 8,
+   "sitemapIsIndex": true,
+   "sitemapHasLastmod": true,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://www.petsmart.com/sitemap_0.xml",
+    "https://www.petsmart.com/sitemap_1.xml",
+    "https://www.petsmart.com/sitemap_2.xml"
+   ]
+  },
+  "www.petsupermarket.com": {
+   "host": "www.petsupermarket.com",
+   "sitemaps": [
+    "https://www.petsupermarket.com/sitemap_index.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 18,
+   "sitemapStatus": 403
+  },
+  "reptiledeli.com": {
+   "host": "reptiledeli.com",
+   "sitemaps": [
+    "https://www.reptiledeli.com/sitemap.xml"
+   ],
+   "shopify": {
+    "status": 200,
+    "json": false
+   },
+   "robotsStatus": 200,
+   "robotsRules": 65,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://www.reptiledeli.com/sitemap.xml",
+   "sitemapLocs": 6,
+   "sitemapIsIndex": true,
+   "sitemapHasLastmod": false,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://www.reptiledeli.com/sitemap_agentic_discovery.xml",
+    "https://www.reptiledeli.com/sitemap_products_1.xml?from=396544937&amp;to=9286310527229",
+    "https://www.reptiledeli.com/sitemap_pages_1.xml?from=18306893&amp;to=137659449597"
+   ]
+  },
+  "sc10cdn.spectrumbrands.com": {
+   "host": "sc10cdn.spectrumbrands.com",
+   "sitemaps": [],
+   "shopify": null,
+   "robotsStatus": 404,
+   "sitemapStatus": 404
+  },
+  "shop.reptifiles.com": {
+   "host": "shop.reptifiles.com",
+   "sitemaps": [
+    "https://shop.reptifiles.com/sitemap.xml"
+   ],
+   "shopify": {
+    "status": 404,
+    "json": true
+   },
+   "robotsStatus": 200,
+   "robotsRules": 65,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://shop.reptifiles.com/sitemap.xml",
+   "sitemapLocs": 5,
+   "sitemapIsIndex": true,
+   "sitemapHasLastmod": false,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://shop.reptifiles.com/sitemap_agentic_discovery.xml",
+    "https://shop.reptifiles.com/sitemap_products_1.xml?from=9122301051158&amp;to=15398556664086",
+    "https://shop.reptifiles.com/sitemap_pages_1.xml?from=130196341014&amp;to=138700718358"
+   ]
+  },
+  "www.tetra-fish.com": {
+   "host": "www.tetra-fish.com",
+   "sitemaps": [
+    "https://www.tetra-fish.com/sitemap.xml",
+    "https://www.tetra-fish.com/spectrumcommercecommon/sitemap.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 10,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://www.tetra-fish.com/sitemap.xml",
+   "sitemapLocs": 426,
+   "sitemapIsIndex": false,
+   "sitemapHasLastmod": true,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://www.tetra-fish.com/",
+    "https://www.tetra-fish.com/en/cart",
+    "https://www.tetra-fish.com/fish-type"
+   ]
+  },
+  "www.thatpetplace.com": {
+   "host": "www.thatpetplace.com",
+   "sitemaps": [],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 23,
+   "sitemapStatus": 404
+  },
+  "vasemarket.com": {
+   "host": "vasemarket.com",
+   "sitemaps": [],
+   "shopify": null,
+   "robotsStatus": 403,
+   "sitemapStatus": 403
+  },
+  "www.walmart.com": {
+   "host": "www.walmart.com",
+   "sitemaps": [
+    "https://www.walmart.com/sitemap_category.xml",
+    "https://www.walmart.com/sitemap_store_main.xml",
+    "https://www.walmart.com/help/sitemap_gm.xml",
+    "https://www.walmart.com/sitemap_browse_fst.xml",
+    "https://www.walmart.com/sitemap_store_dept.xml",
+    "https://www.walmart.com/sitemap_tp_legacy.xml"
+   ],
+   "shopify": null,
+   "robotsStatus": 200,
+   "robotsRules": 60,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://www.walmart.com/sitemap_category.xml",
+   "sitemapLocs": 3835,
+   "sitemapIsIndex": false,
+   "sitemapHasLastmod": true,
+   "sitemapHasPrice": true,
+   "sitemapSample": [
+    "https://www.walmart.com/cp/6-security-screws/5892873",
+    "https://www.walmart.com/cp/apple-ipad-announce/3148492",
+    "https://www.walmart.com/cp/asthma/3793675"
+   ]
+  },
+  "www.zenhabitats.com": {
+   "host": "www.zenhabitats.com",
+   "sitemaps": [
+    "https://www.zenhabitats.com/sitemap.xml"
+   ],
+   "shopify": {
+    "status": 404,
+    "json": true
+   },
+   "robotsStatus": 200,
+   "robotsRules": 65,
+   "sitemapStatus": 200,
+   "sitemapUrl": "https://www.zenhabitats.com/sitemap.xml",
+   "sitemapLocs": 6,
+   "sitemapIsIndex": true,
+   "sitemapHasLastmod": false,
+   "sitemapHasPrice": false,
+   "sitemapSample": [
+    "https://www.zenhabitats.com/sitemap_agentic_discovery.xml",
+    "https://www.zenhabitats.com/sitemap_products_1.xml?from=2397929144404&amp;to=10390832382036",
+    "https://www.zenhabitats.com/sitemap_pages_1.xml?from=26579664980&amp;to=116290420820"
+   ]
+  }
+ },
+ "d2": {
+  "1": {
+   "id": 1,
+   "host": "www.amazon.com",
+   "query": "EVIEUN 2.2 Gallon Small Glass Fish Tank Kit",
+   "http": 200,
+   "ms": 365,
+   "result": "no-parse"
+  },
+  "13": {
+   "id": 13,
+   "host": "www.bulkreefsupply.com",
+   "query": "Glasscages 72 in Rimless (180 gal)",
+   "result": "robots-disallowed-search"
+  },
+  "24": {
+   "id": 24,
+   "host": "fishtanksdirect.com",
+   "query": "Clear-For-Life Quadra 60 gal quarter-cylinder acrylic (rated 60)",
+   "result": "robots-disallowed-search"
+  },
+  "25": {
+   "id": 25,
+   "host": "fishtanksdirect.com",
+   "query": "SeaClear 50 gal rectangle acrylic (not a breeder footprint)",
+   "result": "robots-disallowed-search"
+  },
+  "26": {
+   "id": 26,
+   "host": "fishtanksdirect.com",
+   "query": "SeaClear 72 gal bow front acrylic",
+   "result": "robots-disallowed-search"
+  },
+  "34": {
+   "id": 34,
+   "host": "www.petco.com",
+   "query": "Aqueon Standard Open-Glass Tank 20 gal long",
+   "http": 403,
+   "ms": 248,
+   "result": "blocked"
+  },
+  "35": {
+   "id": 35,
+   "host": "www.petco.com",
+   "query": "Aqueon Standard Open-Glass Tank 40 gal breeder",
+   "http": 403,
+   "ms": 112,
+   "result": "blocked"
+  },
+  "45": {
+   "id": 45,
+   "host": "www.petsmart.com",
+   "query": "Clear-For-Life 35 Gallon Hexagon (acrylic)",
+   "result": "robots-disallowed-search"
+  },
+  "46": {
+   "id": 46,
+   "host": "www.petsmart.com",
+   "query": "Tetra 10 Gallon STEM Aquarium Kit",
+   "result": "robots-disallowed-search"
+  },
+  "47": {
+   "id": 47,
+   "host": "www.petsmart.com",
+   "query": "Marineland Contour Aquarium Kit",
+   "result": "robots-disallowed-search"
+  },
+  "52": {
+   "id": 52,
+   "host": "shop.reptifiles.com",
+   "query": "Zoo Med Naturalistic Terrarium 18x18x18",
+   "http": 200,
+   "ms": 356,
+   "candidates": [
+    {
+     "url": "https://shop.reptifiles.com/products/96x24x24-8x2x2-premium-pvc-reptile-enclosure",
+     "text": "96\"x24\"x24\" / 8'x2'x2' Premium PVC Reptile Enclosure",
+     "price": 1475
+    },
+    {
+     "url": "https://shop.reptifiles.com/products/36x24x18-premium-pvc-reptile-enclosure",
+     "text": "36\"x24\"x18\" Premium PVC Reptile Enclosure",
+     "price": 470
+    },
+    {
+     "url": "https://shop.reptifiles.com/products/72x36x36-6x3x3-premium-pvc-reptile-enclosure",
+     "text": "72\"x36\"x36\" / 6'x3'x3' Premium PVC Reptile Enclosure",
+     "price": 1750
+    },
+    {
+     "url": "https://shop.reptifiles.com/products/96x36x36-8x3x3-premium-pvc-reptile-enclosure",
+     "text": "96\"x36\"x36\" / 8'x3'x3' Premium PVC Reptile Enclosure",
+     "price": 2099
+    },
+    {
+     "url": "https://shop.reptifiles.com/products/72x24x24-6x2x2-premium-pvc-reptile-enclosure",
+     "text": "72\"x24\"x24\" / 6'x2'x2' Premium PVC Reptile Enclosure",
+     "price": 1085
+    }
+   ],
+   "result": "candidates"
+  },
+  "59": {
+   "id": 59,
+   "host": "www.zenhabitats.com",
+   "query": "Zen Habitats Zen Habitat 3.0 4x2x2 (wood)",
+   "http": 200,
+   "ms": 294,
+   "candidates": [
+    {
+     "url": "https://www.zenhabitats.com/products/4x2x2-reptile-enclosure-the-zen-habitat-3-0-pro",
+     "text": "4'x2'x2' Reptile Enclosure - The Zen Habitat 3.0 Pro (120 Gallons)",
+     "price": 324
+    },
+    {
+     "url": "https://www.zenhabitats.com/products/4x2x2-cabinet-stand-the-zen-habitat-3-0-pro",
+     "text": "4'x2'x2' Cabinet Stand - The Zen Habitat 3.0 Pro",
+     "price": 269
+    },
+    {
+     "url": "https://www.zenhabitats.com/products/2x2x2-cabinet-stand-the-zen-habitat-3-0-pro",
+     "text": "2'x2'x2' Cabinet Stand - The Zen Habitat 3.0 Pro",
+     "price": 174
+    },
+    {
+     "url": "https://www.zenhabitats.com/products/2x2x2-cabinet-stand-the-zen-habitat-3-0",
+     "text": "2'x2'x2' Cabinet Stand - The Zen Habitat 3.0",
+     "price": 139.2
+    },
+    {
+     "url": "https://www.zenhabitats.com/products/2x2x4-reptile-enclosure-the-zen-habitat-3-0-pro",
+     "text": "2'x2'x4' Reptile Enclosure - The Zen Habitat 3.0 Pro (120 Gallons)",
+     "price": 379
+    }
+   ],
+   "result": "candidates"
+  }
+ },
+ "b2": {
+  "16": {
+   "id": 16,
+   "host": "www.bulkreefsupply.com",
+   "loadMs": 1760,
+   "ms": 2827,
+   "http": 200,
+   "h1": "REEFER 525 G3 Aquarium System (112 Gallons)",
+   "title": "REEFER 525 G3 Aquarium System (112 Gallons) - Bulk Reef Supply",
+   "visibleFigs": [
+    49,
+    179
+   ],
+   "primaryVisible": [],
+   "bodyLen": 5791,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  },
+  "21": {
+   "id": 21,
+   "host": "www.bulkreefsupply.com",
+   "loadMs": 1288,
+   "ms": 2344,
+   "http": 200,
+   "h1": "MARINE EX 60.2 Aquarium System (36 Gallons)",
+   "title": "MARINE EX 60.2 Aquarium System (36 Gallons) - Bulk Reef Supply",
+   "visibleFigs": [
+    49,
+    179
+   ],
+   "primaryVisible": [],
+   "bodyLen": 4688,
+   "ld": [],
+   "meta": [],
+   "state": [],
+   "layer": null,
+   "structuredPrice": null,
+   "price": null,
+   "priceFrom": null,
+   "result": "no-price"
+  }
+ }
+}
