@@ -1,3 +1,4 @@
+// @ts-nocheck -- node-only test (files and processes); this project's tsconfig has no node types, vitest does not type-check
 // The shared PC's browser lock (scripts/lib/browser-lock.mjs; Nathan 2026-12-15: limit by free memory, timing runs alone, dead locks cleared).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
