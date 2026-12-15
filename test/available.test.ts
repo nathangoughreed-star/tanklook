@@ -85,7 +85,8 @@ describe('the brief decides Required vs Available (GS2 state -> Wants)', () => {
 describe('owned gear: Available is replaced when it does not suit, Required is kept and warned about', () => {
   const tiny = [...HEATER_PRODUCTS].sort((a, b) => a.watts - b.watts)[0];
   const base = go({ constraints: { startupUsd: cap(5000) }, animals: [{ species: 'betta', n: 1 }] }).proposals[0];
-  const b = buildsFor(base.build.animals, base.build.tank, NOW).find(x => x.id === base.build.id) ?? base.build;
+  // pin a build whose kit has no heater (a kit that includes one has nothing to credit; live deals drift)
+  const b = buildsFor(base.build.animals, base.build.tank, NOW).find(x => !x.bundle?.includes.includes('heater')) ?? base.build;
   const care = ownedAssess(b, { heater: 'care' }, true, P), avail = ownedAssess(b, { heater: tiny.id }, true, P), kept = ownedAssess(b, { heater: tiny.id }, true, P, false, { required: ['heater'] });
   it('Available + too small: not credited, replaced, with the reason', () => {
     expect(avail.saved).toBeLessThan(care.saved);

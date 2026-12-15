@@ -93,7 +93,8 @@ describe('brief storage and migration', () => {
 
 describe('Suggest reads the model', () => {
   const base = suggestSetups({ constraints: { startupUsd: cap(5000) }, animals: [{ species: 'betta', n: 1 }] }, P, 'in', NOW).proposals[0];
-  const b = buildsFor(base.build.animals, base.build.tank, NOW).find(x => x.id === base.build.id) ?? base.build;
+  // a bought kit that already includes a heater has nothing to credit, so pin a build whose kit has none (live deals drift: 2026-12-14 sweep made a Petco kit with a heater the cheapest)
+  const all = buildsFor(base.build.animals, base.build.tank, NOW), b = all.find(x => !x.bundle?.includes.includes('heater')) ?? base.build;
   const tiny = [...HEATER_PRODUCTS].sort((a, c) => a.watts - c.watts)[0], big = [...HEATER_PRODUCTS].sort((a, c) => c.watts - a.watts)[0];
 
   it('no owned items and no locks: wants are exactly what they were', () => {
