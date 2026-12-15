@@ -1073,3 +1073,23 @@ button.pctedit:disabled { cursor: default; }
 .pctedit.on input { width: 2.4em; min-width: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; text-align: right; padding: 0; }
 @media (pointer: coarse) { .pctedit.on input { font-size: 16px; width: 2.6em; } }
 .blend2 .bpct.pctedit { justify-self: end; }
+
+/* QA40 (R373) System Evaluation drawer (?checkmgr) */
+.sevchips { display: flex; gap: var(--s1); align-items: center; flex-wrap: wrap; }
+.sevchips .sevchip, .sevwho .sevchip { display: inline-block; height: auto; min-height: 0; border-radius: 999px; padding: 1px 8px; font-size: var(--fs-sm); background: var(--bg-raised); }
+.sevchips .sevchip.red { background: var(--bad-weak); color: var(--bad); }
+.sevchips .sevchip.yellow { background: var(--warn-weak); color: var(--warn); }
+.sevmail { border: 1px dashed var(--line, #ccd); border-radius: var(--r-ctl); padding: var(--s2); }
+.sevareas { flex: none; align-items: center; display: flex; flex-wrap: wrap; gap: var(--s1); overflow: visible; padding: var(--s1) 0; scrollbar-width: none; }
+.areabtn { color: inherit; font: inherit; border: 1px solid var(--line, #ccd); border-radius: 999px; padding: 4px 10px; background: var(--bg-raised); white-space: nowrap; min-height: 32px; flex: none; }
+.areabtn.on { outline: 2px solid var(--accent, #1d5fd1); }
+.areabtn .bdg { margin-left: 6px; border-radius: 999px; padding: 0 6px; background: var(--warn-weak); color: var(--warn); font-size: var(--fs-sm); }
+.areabtn.red .bdg { background: var(--bad-weak); color: var(--bad); }
+.areabtn .bdg.ok { background: var(--ok-weak); color: var(--ok); }
+.sevarea { display: grid; gap: var(--s2); margin-top: var(--s2); }
+.sevcard { border-left: 4px solid var(--line, #ccd); border-radius: var(--r-ctl); padding: var(--s2); display: grid; gap: var(--s1); background: var(--bg-raised); }
+.sevcard.red { border-left-color: var(--bad); background: var(--bad-weak); }
+.sevcard.yellow { border-left-color: var(--warn); background: var(--warn-weak); }
+.sevword { font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; opacity: .8; }
+.sevwho { display: flex; gap: var(--s1); flex-wrap: wrap; }
+.sevfix .btn { width: 100%; min-height: 44px; }

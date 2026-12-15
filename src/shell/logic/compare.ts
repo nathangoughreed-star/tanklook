@@ -73,6 +73,7 @@ export function checkFigure(m: ChecksModel, id: CheckId): string {
     case 'cost': return m.cost ? `${m.cost.setup} · ${m.cost.monthly}` : 'No price yet';
     case 'water': return `${m.water.temp} ${m.water.pill.word}`;
     case 'notes': return String(m.notes.count);
+    case 'system': return m.system ? `${m.system.counts.red} red, ${m.system.counts.yellow} yellow` : 'off';   // QA40: only under ?checkmgr
   }
 }
 const toneOf = (m: ChecksModel, id: CheckId): Tone => id === 'habitat' ? m.habitat.pill.tone : id === 'water' ? m.water.pill.tone : id === 'notes' ? m.notes.tone : 'neutral';

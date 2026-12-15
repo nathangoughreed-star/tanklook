@@ -38,11 +38,12 @@ import { rowFixesOf } from './needFix';
 import { lifeSupportOf, notChosenLine, type Missing } from '../../scene/lifeSupport';
 import { needWarnOn } from '../../scene/needwarn';
 import { basicsOf, incompleteLine, type Basic } from '../../scene/basics';
+import type { Evaluation } from '../../scene/issues/model';
 import { verdictOf, type Issue, type Verdict } from '../../scene/verdict';
 
 /** One look for every status pill in the shell (tokens.css .pill). */
 export type Tone = 'ok' | 'warn' | 'bad' | 'neutral' | 'accent';
-export type CheckId = 'habitat' | 'cost' | 'water' | 'notes';
+export type CheckId = 'habitat' | 'cost' | 'water' | 'notes' | 'system';
 export const CHECKS: { id: CheckId; title: string }[] = [
   { id: 'habitat', title: 'Habitat check' }, { id: 'cost', title: 'Cost and time' }, { id: 'water', title: 'Water' }, { id: 'notes', title: 'Notes' },
 ];
@@ -256,7 +257,7 @@ export function notesView(v: Verdict, brief: Brief = emptyBrief(), S?: TankSetup
 }
 
 /** Everything the check bar and the drawers show, for one tank, in one pass (each engine is memoised or cheap). */
-export interface ChecksModel { habitat: HabitatView; cost: CostView | null; water: WaterView; notes: NotesView }
+export interface ChecksModel { habitat: HabitatView; cost: CostView | null; water: WaterView; notes: NotesView; /** QA40 (R373): the System Evaluation list; present only under `?checkmgr` (scene/issues/checkmgr.ts), absent otherwise so every old surface is unchanged */ system?: Evaluation }
 export function checksModel(S: TankSetup, active: number, units: Units, P: UserProfile): ChecksModel {
   const brief = S.brief ?? emptyBrief();
   let D: Demand | null = null;
