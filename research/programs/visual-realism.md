@@ -45,5 +45,18 @@ Target look: soft architectural / product render. Fish stay "neither cartoony no
 
 ## Work units
 - **ER1** (investigation, running): ranks 1-4 as flagged variants, pictures and measured cost. Brief `prompts/lane-ER1-room-form.md`.
-- **ER2** (read-only, running): what is still open in-water. Feeds the second wave.
+- **ER2** (read-only, done 12-15): in-water inventory, below.
 - Next: one consolidated package to Nathan; independent review before any default changes; then ranks 5-6.
+
+## In-water inventory (ER2, 2026-12-15; read-only, from git and the records; costs are from older single-device runs)
+Second wave, in this order. HELD until ER1 reports: same machine, same fx.ts, and one picture round for Nathan instead of two.
+| Rank | Item | State | Cost |
+|---|---|---|---|
+| 1 | `absorb` (V18): colour fades with the length of water looked through | built; was on briefly, set back off by B-30 because no approval was on record. Needs a moving-water check and a matched strip | commit note: within +-0.5 ms; no table on file, re-measure |
+| 2 | Light bounce in dark places (sprint L6 D4): black cave mouths, dark undersides | designed, not built | analytic, expected near zero |
+| 3 | Water backdrop (plan RR6): brighter at the top, faint unevenness instead of one flat blue | not started | expected near zero |
+| 4 | Glass edge and meniscus polish (V19 residual) | edge dimming shipped | near zero |
+| 5 | Side panes mirror the interior (L6 D2) | untested idea | about 5 ms CPU + 5-9 ms GPU once per rest; last |
+
+Not reopened: plant muting, `mix` / `sand` (failed the 11-12 blind test), fog-like haze, V33 scale reflectivity, V17 settled rocks (held by Nathan 12-02). No bloom or full-screen pass exists.
+Open record gap: no GPU figure on file for `mirror`; `shadows` is the known expensive effect (performance.md).
