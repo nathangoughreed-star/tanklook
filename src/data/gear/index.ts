@@ -13,5 +13,6 @@ import pumps from './pumps.json';
 import inline from './inline.json';
 import overflows from './overflows.json';
 import sumps from './sumps.json';
+import bubblers from './bubblers.json';
 
-export const gearCatalog = { asOf: meta.asOf, note: meta.note, skimmers, uv, co2, ato, chillers, heaters, filters, lights, pumps, inline, overflows, sumps };
+export const gearCatalog = { asOf: meta.asOf, note: meta.note, skimmers, uv, co2, ato, chillers, heaters, filters, lights, pumps, inline, overflows, sumps, bubblers };
