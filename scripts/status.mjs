@@ -1,13 +1,26 @@
 // Generates research/chatgpt/STATUS.md for ChatGPT (it can read pushed files only). Git + deploy are authoritative;
 // lanes.json is hand-edited coordinator text and is labelled unverified. Run in the coordinator's `check`, then ship the file.
 //   node scripts/status.mjs            (writes research/chatgpt/STATUS.md; prints a one-line conclusion)
-import { execSync } from 'node:child_process';
+import { execSync, execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { gatherAccounting, runAccounting } from './accounting-evidence.mjs';
+
+// R391 commitment accounting: the evidence is gathered here (read-only), the verdicts come from account() in ledger-lib.mjs. This script cannot see
+// sessions, so its counts may differ from the dashboard's (which adds its own session observations to the same evidence).
+async function accounting({ offline }) {
+  let live = null;
+  if (!offline) { try { const r = await fetch('https://tanklook.com/version.json?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(5000) }); if (r.ok) live = await r.json(); } catch { /* unknown, reported as a read error */ } }
+  const read = p => { try { return readFileSync(p, 'utf8'); } catch { return null; } };
+  const g = (a, input) => { try { return execFileSync('git', a, { input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], maxBuffer: 1 << 27 }).trim(); } catch { return null; } };
+  return runAccounting(gatherAccounting({ read, git: g, now: new Date().toISOString(), live }));
+}
 
 // `node scripts/status.mjs --json [--offline]`: print the read-only snapshot used by the local Control Center and exit (writes nothing)
 if (process.argv.includes('--json')) {
   const { buildSnapshot } = await import('./ledger-snapshot.mjs');
-  process.stdout.write(JSON.stringify(await buildSnapshot({ offline: process.argv.includes('--offline') })));
+  const snap = await buildSnapshot({ offline: process.argv.includes('--offline') });
+  snap.accounting = await accounting({ offline: process.argv.includes('--offline') }); // one extra key; the existing keys are unchanged
+  process.stdout.write(JSON.stringify(snap));
   process.exit(0);
 }
 
@@ -96,3 +109,13 @@ ${laneRows.join('\n') || '| - | none | |'}
 `;
 writeFileSync('research/chatgpt/STATUS.md', md);
 console.log(`STATUS.md: Build ${mainN}, live ${live ? live.n : '?'}, ${open.length} open rows (${Object.entries(stageCount).map(([k, v]) => k + ' ' + v).join(', ')}), ready ${ready.length}, failed-not-on-main ${failedOpen.length}, lanes ${lanes.lanes.length}`);
+
+// commitment accounting groups (R391). neglected, check and deferred are listed briefly; "not enough evidence" is one count.
+{
+  const a = await accounting({ offline: process.argv.includes('--offline') });
+  const by = g => a.items.filter(i => i.group === g);
+  console.log(`\nCOMMITMENT ACCOUNTING (read from ${a.sourceRevision ? a.sourceRevision.slice(0, 8) : 'no revision'}; this script cannot see sessions, so counts may differ from the dashboard's)`);
+  for (const e of a.readErrors) console.log(`  source unknown: ${e.source}: ${e.problem}`);
+  console.log(`  confirmed neglected ${a.counts.neglected}, needs a check ${a.counts.check}, authorized and waiting its turn ${a.counts.deferred}, not enough evidence ${a.counts['no-evidence']} (count only)`);
+  for (const [g, label] of [['neglected', 'NEGLECTED'], ['check', 'CHECK'], ['deferred', 'DEFERRED']]) for (const i of by(g)) console.log(`  ${label} ${i.id} [${i.disposition}/${i.evidence}] ${i.reason.slice(0, 150)}`);
+}

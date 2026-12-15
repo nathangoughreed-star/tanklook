@@ -1005,12 +1005,12 @@
       "objective": "OBJ-r302-backlog"
     },
     "R318": {
-      "next": "claude",
-      "action": "Lane RC1: recover eade60e18 (plant trait table default) onto main; it failed the queue 12-06 and was never re-queued",
-      "state": "executing",
-      "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-15T21:03:51Z",
+      "next": "chatgpt",
+      "action": "Result review R318-result-1 on PR #3, then process the findings",
+      "state": "chatgpt-review",
+      "stage": "verifying",
+      "blocker": "waiting for the ChatGPT result review before it becomes the default",
+      "verified": "2026-12-15T22:52:48Z",
       "objective": "OBJ-r302-backlog",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
@@ -1177,25 +1177,27 @@
     },
     "R268": {
       "next": "claude",
-      "state": "executing",
+      "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "action": "Lane RC1: recover failed/sq1-stand-bay-a630e88a (gear fits inside the cabinet bay) onto main",
+      "action": "In the queue as ready/rc1-ship-059e22953; then look at it on the live site and close",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:03:51Z"
+      "verified": "2026-12-15T22:52:48Z",
+      "note": "Tall gear goes into the closed right side of the half-open cabinet, as he asked"
     },
     "R369": {
       "next": "claude",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "action": "Lane RC1: recover PL7 66ad8ca00 (round stalks default) onto main",
+      "action": "Find out why the recovered stalks end bluntly; they do not match the PL6 pictures he approved 12-13",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:03:51Z"
+      "verified": "2026-12-15T22:52:48Z",
+      "note": "Taken out of the recovery entry 12-15 after a close-up showed thick, cut-off stalks"
     },
     "R267": {
       "next": "claude",
@@ -1515,15 +1517,20 @@
       ]
     },
     "R373": {
-      "next": "claude",
-      "state": "executing",
-      "stage": "implementing",
-      "action": "QA40: merge queue entry 768be2bd2, live check, then one dogfood item for Nathan (?checkmgr, off)",
-      "verified": "2026-12-15T21:03:51Z",
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "verifying",
+      "action": "his answers, then the Water build (QA40), then the result review before any default change",
+      "verified": "2026-12-15T22:27:25Z",
       "blocker": null,
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
-      ]
+        "research/audits/request-audit-2026-12-15.md",
+        "research/chatgpt/QA40-care-needs-water-table-2026-12-15.md"
+      ],
+      "decision": "optional",
+      "question": "Try the new System Evaluation at tanklook.com/?checkmgr=1: does it work for you, or what should change? And should the Water rules, wording fixes and the puffer block be built?",
+      "recommendation": "Build the Water table as written and stop offering the puffer as a fit. The new screen becomes the default only after his yes and the ChatGPT result review.",
+      "note": "Live check done on build 5817. Green spotted puffer shows as a plain fit in a large freshwater tank."
     },
     "R379": {
       "next": "claude",
@@ -1740,31 +1747,30 @@
       ]
     },
     "R391": {
-      "next": "claude",
-      "state": "executing",
-      "stage": "implementing",
-      "action": "Build the accounting function, one validator and the status output; then result review",
+      "next": "chatgpt",
+      "state": "chatgpt-review",
+      "stage": "verifying",
+      "action": "Nathan carries the R391-result-1 file to ChatGPT; then process the findings",
       "tier": 1,
-      "blocker": null,
-      "verified": "2026-12-15T21:28:58Z",
+      "blocker": "waiting for the one result review of both halves",
+      "verified": "2026-12-15T22:52:48Z",
       "evidence": [
         "research/audits/R391-plan-2-review-2026-12-15.md",
         "research/audits/accounting-rule-plan-2026-12-15.md",
         "research/decisions.md"
-      ]
+      ],
+      "note": "Public half on main as 9a2b78be2 (build 5839), frozen until the review is back"
     },
     "R392": {
       "next": "claude",
-      "state": "capacity",
+      "state": "background",
       "stage": "implementing",
-      "action": "Recover the bubblers build (BU1: choice of bubbler ends, card in Equipment) from its failed branch",
-      "blocker": "next in the recovery lane after R318",
+      "action": "In the queue as ready/rc1-ship-059e22953; then look at it on the live site and close",
+      "blocker": null,
       "tier": 1,
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-15T22:52:48Z",
       "evidence": [
-        "failed/confident-turing-ebec66-717e328c",
-        "40b616e97",
-        "f1a7d6e87"
+        "research/screens/RC1/r392-rc1-card-choices.png"
       ]
     },
     "R393": {

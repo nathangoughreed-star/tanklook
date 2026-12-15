@@ -1,6 +1,6 @@
 # RC1 / R318: the unified plant trait table as the default (recovered entry), for ChatGPT result review
 
-Lane RC1 (coordinator C42), 2026-12-15. Status: **committed on branch `rc1-r318-traits`, not queued, not pushed.** It changes the plant verdicts people see, so it waits for this review before it becomes the default.
+Lane RC1 (coordinator C42), 2026-12-15. Status: **committed on branch `rc1-r318-traits` (62d739eaf), not on main.** It changes the plant verdicts people see, so it waits for this review before it becomes the default.
 
 ## What was asked vs done
 
@@ -100,4 +100,4 @@ Every plant whose verdict reads "thrives" at a temperature outside its optimum r
 
 ## Queue entry and status
 
-Not queued. Branch `rc1-r318-traits`, in the lane worktree `C:\Users\nreed\Glass Box\.claude\worktrees\agent-ad5edf2a8e0e3d760`.
+Not queued. Implementation to review: commit 62d739eaf on the public branch `rc1-r318-traits`. It stays off main until this review is processed.
