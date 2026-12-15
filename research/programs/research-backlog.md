@@ -14,10 +14,10 @@ One row per research request issue, kept by the coordinator from the lanes' prog
 | RR-BV-4 | `requests/RR-BV-4.md` | - | BV | Territorial display timing (kribensis, peacock gudgeon, bristlenose) | territory displays | open | - |
 | RR-BV-5 | `requests/RR-BV-5.md` | - | BV | Group size, cover and boldness (security drive) | security drive | open | - |
 | RR-LO-1 | `requests/RR-LO-1.md` | gh#8 | LO | Tail-beat frequency and amplitude vs speed, by body form | tail-beat model | integrated | `research/bio/tail-beat-speed.md` |
-| RR-LO-2 | `requests/RR-LO-2.md` | - | LO | Burst-and-coast and glide timing in small schoolers | schooler glide (L4-R3) | open | - |
-| RR-LO-3 | `requests/RR-LO-3.md` | - | LO | Turning radius, turn rates and body bend, routine vs escape | turns | open | - |
-| RR-LO-4 | `requests/RR-LO-4.md` | - | LO | Hovering, station holding, labriform vs body-caudal swimming | hover / pectoral swimming (shared with RR-AX-3) | open | - |
-| RR-LO-5 | `requests/RR-LO-5.md` | - | LO | Gaits of bottom dwellers, shrimp and snails | crawl gaits | open | - |
+| RR-LO-2 | `requests/RR-LO-2.md` | gh#9 | LO | Burst-and-coast and glide timing in small schoolers | schooler glide (L4-R3) | answered (READY FOR INTEGRATION, issue #9, last comment 12-10; not yet integrated) | - |
+| RR-LO-3 | `requests/RR-LO-3.md` | gh#13 (no answer yet) | LO | Turning radius, turn rates and body bend, routine vs escape | turns | open | - |
+| RR-LO-4 | `requests/RR-LO-4.md` | gh#14 (no answer yet) | LO | Hovering, station holding, labriform vs body-caudal swimming | hover / pectoral swimming (shared with RR-AX-3) | open | - |
+| RR-LO-5 | `requests/RR-LO-5.md` | gh#15 (no answer yet) | LO | Gaits of bottom dwellers, shrimp and snails | crawl gaits | open | - |
 | RR-AX-5 | `requests/RR-AX-5.md` | - | AX | Gill cover and opening anatomy by family, with visible motion | per-family cover lift for ?breathe | open | - |
 | RR-AX-6 | `requests/RR-AX-6.md` | - | AX | Lips, barbels and sucker mouths in motion | mouth articulation for catfish, loaches, plecos | open | - |
 | RR-BV-6 | `requests/RR-BV-6.md` | - | BV | Water-column use of schooling fishes | height levels (L4-R5, ?levels) | open | - |
