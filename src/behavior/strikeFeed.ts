@@ -20,3 +20,18 @@ export function feedStrike(ud: Record<string, unknown>, mouth: number, now: numb
   const last = (ud.bvStrikeAt as number | undefined) ?? -1e9; if (now - last < MIN_GAP) return false;
   ud.bvStrikeAt = now; fireStrike(ud); return true;
 }
+
+/** RV3 (R379 ask 4): why the oscar never struck. The only trigger above is a forage PECK edge on the pose mouth channel, and the oscar (a mid-water cichlid, not a bh species) never pecks; its live-sim mouth channel is only a slow resting
+ *  breath. So under ?strike nothing fired it. Added source (flag-on only): an ACT-driven strike. chase = every 0.9 s of pursuit, forage = every 1.6 s, and an oscar (art key oscarb) that is cruising or hovering makes a snap every 5-9 s at nothing in particular
+ *  (a suction-feeder's search strike; placeholder timing, not measured). Same MIN_GAP limit as feedStrike. Returns true when fired. */
+export const STRIKE_EVERY = { chase: 0.9, forage: 1.6, snapMin: 5, snapSpan: 4 };
+export function actStrike(ud: Record<string, unknown>, act: 'chase' | 'forage' | 'idle' | 'none', now: number, rnd: () => number = Math.random): boolean {
+  if (act === 'none') return false;
+  const last = (ud.bvStrikeAt as number | undefined) ?? -1e9; if (now - last < MIN_GAP) return false;
+  let due = ud.bvActDue as number | undefined;
+  const every = act === 'chase' ? STRIKE_EVERY.chase : act === 'forage' ? STRIKE_EVERY.forage : ud.moArt === 'oscarb' ? STRIKE_EVERY.snapMin + rnd() * STRIKE_EVERY.snapSpan : 0;
+  if (every === 0) return false;
+  if (due === undefined) { ud.bvActDue = now + every * (0.3 + 0.7 * rnd()); return false; }
+  if (now < due) return false;
+  ud.bvActDue = now + every; ud.bvStrikeAt = now; fireStrike(ud); return true;
+}

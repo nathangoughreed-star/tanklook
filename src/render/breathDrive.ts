@@ -16,6 +16,8 @@ const AMP: Record<string, [number, number, number]> = {
   bettab: [0.10, 0.25, 0.20], dwarfgouramib: [0.10, 0.25, 0.20],                                     // labyrinth (betta row)
   neonb: [0.10, 0.25, 0.20], daniob: [0.10, 0.25, 0.20], blackskirtb: [0.10, 0.25, 0.20], guppyb: [0.10, 0.25, 0.20], clownkillib: [0.10, 0.25, 0.20], platyb: [0.10, 0.25, 0.20], mollyb: [0.10, 0.25, 0.20], cherrybarbb: [0.10, 0.25, 0.20], tigerbarbb: [0.10, 0.25, 0.20], harlequinb: [0.10, 0.25, 0.20], whitecloudb: [0.10, 0.25, 0.20], gouramib: [0.10, 0.25, 0.20], // small characin / cyprinid / livebearer / killifish (neon row)
 };
+/** RV3 (R379 ask 3, Nathan: "gill pump looks good, tone down the mouth movement, I noticed especially on the oscar"): the gape (mouth) centre is scaled by this in the ?breathe=1 variant; the cover lift and throat are untouched. `?breathe=est` (legacy) keeps the old values. */
+export const MOUTH_TONE = 0.45;
 const AMP_DEFAULT: [number, number, number] = [0.14, 0.30, 0.25]; // no group row (blue tang, pea puffer): the old placeholder
 
 let seq = 0;
@@ -39,6 +41,6 @@ export function breathChannels(ud: Record<string, unknown>, out: number[]) {
   if (ud.brN === now && ud.brK === BREATHE.tempC + (old ? 1e4 : 0) && ud.brA === (ud.moArt ?? '') && ud.brR === rest) { const m = ud.brO as number[]; out[0] = m[0]; out[1] = m[1]; out[2] = m[2]; return; } // same clock tick, same inputs (a fish's later meshes in this frame): the same answer
   const ph = breathPhase(ud);
   const k = old ? AMP_DEFAULT : AMP[(ud.moArt as string | undefined) ?? ''] ?? AMP_DEFAULT, a = rest ? 1.25 : 1;
-  out[0] = k[0] * a * (0.5 + 0.5 * Math.sin(ph)); out[1] = k[1] * a * (0.5 + 0.5 * Math.sin(ph - (old ? 1.6 : Math.PI / 2))); out[2] = k[2] * a * (0.5 + 0.5 * Math.sin(ph));
+  out[0] = k[0] * (old ? 1 : MOUTH_TONE) * a * (0.5 + 0.5 * Math.sin(ph)); out[1] = k[1] * a * (0.5 + 0.5 * Math.sin(ph - (old ? 1.6 : Math.PI / 2))); out[2] = k[2] * a * (0.5 + 0.5 * Math.sin(ph));
   ud.brN = now; ud.brK = BREATHE.tempC + (old ? 1e4 : 0); ud.brA = ud.moArt ?? ''; ud.brR = rest; const m = (ud.brO ??= [0, 0, 0]) as number[]; m[0] = out[0]; m[1] = out[1]; m[2] = out[2];
 }
