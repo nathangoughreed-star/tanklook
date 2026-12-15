@@ -35,3 +35,8 @@ Used by C41 this session: BB3-BB5, PL5-PL10, QA33-QA41, GC1, RV1-RV3, PS1, PV1, 
 - NM1: reviewed 12-11 13:39Z under the variant marker `chatgpt-review:`; historical, clears no gate.
 - IMP1 status: latest commit 2fb3f07a8; QA-17 runner found one more drift (D1: reconcile must not re-announce when the trusted reviewer posted an INVALID reply to the same request; IMP1 resumed to fix). Only the latest IMP1 entry matters; confirm which ready/ entries landed.
 - Coordinator discovery: put the `local_...` id of the coordinator of record in the HANDOFF line and in lane briefs; lanes started with the Agent tool report by hand-back. My (C41) id: local_f6bc6b43-04fb-4eba-b9da-0ff999a48170.
+
+## Addendum 2 (C41, from QA-17; Nathan's 12-15 words are in Control Center docs/owner-requirements.md commit e1468b5)
+- Sequence (Nathan): implementation correction -> full regression -> independent review -> ChatGPT instruction alignment -> the SEPARATELY AUTHORIZED live exchange. 12-11 packets: no obsolete resubmission.
+- IMP1 blockers: D1 done (d812241f0); D3b (reconcile revisionCheckable default must be unknown, 'supersede not checked' unless positively established) sent to IMP1; also asked IMP1 to check the ChatGPT automation draft (Control Center docs/swp/qa17/chatgpt-automation-instructions-draft.md) against what review-submit.sh prints. Confirm both landed before the review.
+- New live-test precondition: the 'YourArium Review Pilot' ChatGPT automation still has legacy instructions. The draft replacement must be agreed with ChatGPT and saved by NATHAN in his account before the live exchange (do not ask him to paste ids or markers). Last completed automation run was 12-11 20:50 EST, inside the QA24/QA28/SPRINT2 burst; it posted nothing.
