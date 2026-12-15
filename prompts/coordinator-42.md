@@ -25,3 +25,13 @@ R302 backlog, large-tank perf pilot, Programs 1-4, research backlog, plant visua
 
 ## Chat IDs
 Used by C41 this session: BB3-BB5, PL5-PL10, QA33-QA41, GC1, RV1-RV3, PS1, PV1, PR15, IMP1. Free: BV3, LO3, AX3; next QA-type QA42.
+
+## Addendum (C41, QA-17 findings on the nine 12-11 PR #3 packets; peer analysis, check before acting; NO blind resends)
+- PL4 (R356): obsolete (Nathan rejected ?roundstalk 12-11; sources changed). Record superseded, do not resend.
+- QA22 (R353), QA25, QA31 (R351): still current. If the profile's result gate applies (evidence-gated or experiment verdict) resend each ONE at a time as a typed result review at current revisions, else close with a reason.
+- QA29, QA30: stale (sources changed; SPRINT2 corrected its claim). Refresh the report first or drop; do not resend.
+- QA24, QA28: implementation SHA is a merge/docs commit with no source files; name the real code commits first. QA24 also has open owner question 1 (skimmer default).
+- SPRINT2: stale (two revisions since); resend only if still wanted.
+- NM1: reviewed 12-11 13:39Z under the variant marker `chatgpt-review:`; historical, clears no gate.
+- IMP1 status: latest commit 2fb3f07a8; QA-17 runner found one more drift (D1: reconcile must not re-announce when the trusted reviewer posted an INVALID reply to the same request; IMP1 resumed to fix). Only the latest IMP1 entry matters; confirm which ready/ entries landed.
+- Coordinator discovery: put the `local_...` id of the coordinator of record in the HANDOFF line and in lane briefs; lanes started with the Agent tool report by hand-back. My (C41) id: local_f6bc6b43-04fb-4eba-b9da-0ff999a48170.
