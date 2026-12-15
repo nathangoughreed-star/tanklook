@@ -1515,15 +1515,20 @@
       ]
     },
     "R373": {
-      "next": "claude",
-      "state": "executing",
-      "stage": "implementing",
-      "action": "QA40: merge queue entry 768be2bd2, live check, then one dogfood item for Nathan (?checkmgr, off)",
-      "verified": "2026-12-15T21:03:51Z",
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "verifying",
+      "action": "his answers, then the Water build (QA40), then the result review before any default change",
+      "verified": "2026-12-15T22:27:25Z",
       "blocker": null,
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
-      ]
+        "research/audits/request-audit-2026-12-15.md",
+        "research/chatgpt/QA40-care-needs-water-table-2026-12-15.md"
+      ],
+      "decision": "optional",
+      "question": "Try the new System Evaluation at tanklook.com/?checkmgr=1: does it work for you, or what should change? And should the Water rules, wording fixes and the puffer block be built?",
+      "recommendation": "Build the Water table as written and stop offering the puffer as a fit. The new screen becomes the default only after his yes and the ChatGPT result review.",
+      "note": "Live check done on build 5817. Green spotted puffer shows as a plain fit in a large freshwater tank."
     },
     "R379": {
       "next": "claude",
