@@ -288,6 +288,37 @@ describe('WORKFLOW 3a verdicts and provenance (QA-17 T6)', () => {
   });
 });
 
+describe('QA-17 T8: header route/procedure, receipt vs gate, supersede-not-checked', () => {
+  const m = req('plan-review');
+  it('T8d/T8e: a transport kind is not a route; defaulted route or procedure is flagged in the header text; supplied ones are clean', () => {
+    expect(X.headerFlags({ route: 'automatic' })).toContain('route-not-a-route');
+    expect(X.headerFlags({ route: 'plan-and-result', procedureDefaulted: true })).toEqual(['procedure-defaulted']);
+    expect(X.headerFlags({ route: 'plan-and-result' })).toEqual([]);
+    const clean = X.buildHeader(m, { route: 'plan-and-result', procedure: '0.2.1' }); expect(clean).not.toMatch(/^Flags:/m); expect(clean).toContain('Route: plan-and-result');
+    const dflt = X.buildHeader(m, {}); expect(dflt).toMatch(/^Flags: route-defaulted, procedure-defaulted$/m); expect(dflt).toContain('Procedure: UNKNOWN');
+    expect(X.buildHeader(m, { route: 'automatic', procedure: '0.2.1' })).toMatch(/^Flags: route-not-a-route$/m);
+    expect(X.procedureFromProfile('---\nswp:\n  procedureRevision: "0.3.0"\n')).toBe('0.3.0');
+  });
+  it('T8f: a valid reply proves receipt only; accept may clear, action never until findings are disposed, info on a gated type only when the coordinator records it answers the questions', () => {
+    expect(X.gateEffect('plan-review', 'accept')).toMatchObject({ receipt: true, clears: true });
+    expect(X.gateEffect('plan-review', 'action').clears).toBe(false);
+    expect(X.gateEffect('plan-review', 'action', { allDisposed: true }).clears).toBe(true);
+    expect(X.gateEffect('result-review', 'info').clears).toBe(false);
+    expect(X.gateEffect('result-review', 'info', { answersQuestions: true }).clears).toBe(true);
+    expect(X.gateEffect('research', 'info', { answersQuestions: true }).clears).toBe(false);
+    const ex = buildExchanges({ requests: [{ ...m, packet: 'p', submitted: new Date().toISOString() }], comments: [gh(line('plan-review', 'response', { verdict: 'action' }))], nowMs: Date.now() })[0];
+    expect(ex).toMatchObject({ status: 'validated', verdict: 'action', gate: { receipt: true, clears: false } });
+  });
+  it('T8g: without a revision to look up the retry is recorded "supersede not checked", never "not superseded"', () => {
+    expect(X.reconcile({ req: m, delivered: true, revisionCheckable: false }).supersedeCheck).toMatch(/^supersede not checked/);
+    expect(X.reconcile({ req: m, delivered: true }).supersedeCheck).toMatch(/^checked/);
+    expect(X.reconcile({ req: m, delivered: true, revisionCheckable: false }).supersedeCheck).not.toMatch(/not superseded/);
+  });
+  it('T8a/T8b/T8c are covered above (request-role marker is no reply; landed alias only when declared)', () => {
+    expect(matchResponse([gh(formatMarker({ ...baseMarker('result-review', 'request'), attempt: 1, timeoutMin: 240 }))], req('result-review'))).toBeNull();
+  });
+});
+
 describe('one automatic retry: reconcile first (QA-17 T7)', () => {
   const rq = req('plan-review'), base: any = { req: rq, comments: [], delivered: true, attempt: 1 };
   it('answered, active, superseded and newer revision never retry', () => {
@@ -368,7 +399,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   const stub = pathToFileURL(resolve(__dirname, 'fixtures/exchange-fetch-stub.mjs')).href;
   const sh: Record<string, string> = {};
   const git = (args: string[], cwd = work) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.autocrlf=false', ...args], { cwd, encoding: 'utf8' }); if (r.status !== 0 && !/^(clone|init)/.test(args[0])) throw new Error(args.join(' ') + ': ' + r.stderr); return (r.stdout || '').trim(); };
-  const env = (comments: any[] = []) => { writeFileSync(cf, JSON.stringify(comments)); return { ...process.env, NODE_OPTIONS: `--import ${stub}`, FAKE_COMMENTS: cf, TMP: tmpd, TEMP: tmpd, TMPDIR: tmpd, GIT_TERMINAL_PROMPT: '0' }; };
+  const env = (comments: any[] = []) => { writeFileSync(cf, JSON.stringify(comments)); return { ...process.env, NODE_OPTIONS: `--import ${stub}`, FAKE_COMMENTS: cf, TMP: tmpd, TEMP: tmpd, TMPDIR: tmpd, GIT_TERMINAL_PROMPT: '0', GB_WORKFLOW_PROFILES: join(root, 'profiles') }; };
   const run = (cmd: string, args: string[], comments: any[] = []) => spawnSync(cmd, args, { cwd: work, env: env(comments), encoding: 'utf8', timeout: 100000 });
   const last = (r: any) => JSON.parse(String(r.stdout).trim().split('\n').pop());
   const ghc = (id: number, body: string, app = 'chatgpt-codex-connector', login = 'nathangoughreed-star') => ({ id, created_at: '2026-12-15T10:00:00Z', body, performed_via_github_app: app ? { slug: app } : null, user: { login: login } });
@@ -384,6 +415,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     mkdirSync(join(work, 'scripts/lib'), { recursive: true }); mkdirSync(join(work, 'research/chatgpt'), { recursive: true }); mkdirSync(join(work, 'src'), { recursive: true });
     for (const f of ['current-sync-lib.mjs', 'current-sync.mjs', 'dep-watch.mjs', 'review-submit.sh', 'lib/exchange.mjs']) copyFileSync(resolve(__dirname, '../scripts', f), join(work, 'scripts', f));
     writeFileSync(join(work, 'research/chatgpt/current.json'), JSON.stringify({ entries: {} })); writeFileSync(join(work, 'research/chatgpt/lanes.json'), JSON.stringify({ lanes: [] }));
+    mkdirSync(join(root, 'profiles'), { recursive: true }); writeFileSync(join(root, 'profiles', 'yourarium.md'), '---\nswp:\n  procedureRevision: "9.9.9"\n---\n');
     writeFileSync(join(work, 'HANDOFF.md'), '# x\n\nCoordinator of record: Coordinator 99 (since 2026-12-15)\n');
     git(['checkout', '-q', '-B', 'main']); git(['add', '-A']); git(['commit', '-q', '-m', 'base']); sh.C0 = git(['rev-parse', 'HEAD']);
     writeFileSync(join(work, 'research/plan.md'), 'plan v1\n'); git(['add', '-A']); git(['commit', '-q', '-m', 'plan-review']); sh.PLAN = git(['rev-parse', 'HEAD']);
@@ -517,6 +549,36 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     expect(ex).toMatchObject({ attempt: 2, seq: 1, status: 'sent', duplicateReplies: 0 }); // one logical request, not two
   });
 
+
+  it('header: procedure comes from the job profile, route must be a route (automatic is refused), a defaulted route is flagged in the packet AND exchanges[]', () => {
+    const bad = submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'research', '--request', 'R383-route-x', '--report', 'research/plan.md', '--route', 'automatic']);
+    expect(bad.status).toBe(6); expect(packets().some(p => /R383-route-x/.test(p))).toBe(false);
+    const ok = submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'research', '--request', 'R383-route-1', '--report', 'research/plan.md', '--route', 'direct']);
+    expect(ok.status, ok.stderr).toBe(2);
+    const txt = (rq: string) => git(['show', `origin/review/wi1-pilot:${packets().find(p => p.includes(rq))}`]);
+    expect(txt('R383-route-1')).toMatch(/Route: direct/); expect(txt('R383-route-1')).toMatch(/Procedure: 9\.9\.9/); expect(txt('R383-route-1')).not.toMatch(/^Flags:/m);
+    expect(txt('R383-res-1')).toMatch(/^Flags: route-defaulted$/m); // submitted earlier without --route: procedure came from the profile, route was defaulted
+    const j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], []).stdout);
+    expect(j.exchanges.find((e: any) => e.request === 'R383-res-1').headerFlags).toEqual(['route-defaulted']);
+    expect(j.exchanges.find((e: any) => e.request === 'R383-route-1').headerFlags).toEqual([]);
+    expect(j.flags.some((f: any) => /R383-res-1.*FLAGGED \(route-defaulted\)/.test(f.text))).toBe(true);
+  });
+
+  it('retry without a report path records "supersede not checked" in the attempt-2 packet and the export', () => {
+    const r = submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'verification', '--request', 'R383-ver-nr', '--findings', 'F9', '--correction', sh.IMPL, '--of', 'R383-rev-1', '--route', 'result'], [], false, true);
+    expect(r.status, r.stderr).toBe(2); expect(last(r)).toMatchObject({ state: 'blocked', supersedeCheck: expect.stringMatching(/^supersede not checked/) });
+    const a2 = packets().find(p => /R383-ver-nr-s1-a2-/.test(p))!; expect(git(['show', `origin/review/wi1-pilot:${a2}`])).toMatch(/Supersede check: supersede not checked/);
+    const j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], []).stdout);
+    expect(j.exchanges.find((e: any) => e.request === 'R383-ver-nr').supersedeCheck).toMatch(/^supersede not checked/);
+    const rr = packets().find(p => /R383-retry-1-s1-a2-/.test(p))!; expect(git(['show', `origin/review/wi1-pilot:${rr}`])).toMatch(/Supersede check: checked/);
+  });
+
+  it('several legacy packets in ONE invocation are never burst: the second waits for the first, and here (still unanswered) is blocked, nothing pushed', () => {
+    const before = packets().filter(p => /LB1-review-packet/.test(p)).length;
+    const r = submit(['--lane', 'LB1', '--report', 'research/report.md,research/plan.md', '--impl', sh.IMPL, '--req', 'R9', '--ask', 'q'], [], true);
+    expect(r.status).toBe(2); expect(r.stderr).toMatch(/BLOCKED|not sent in a burst/);
+    expect(packets().filter(p => /LB1-review-packet/.test(p)).length).toBe(before); // the in-flight requests of earlier tests hold the transport
+  });
 
   it('serial submission: with a request still in flight a typed submit is BLOCKED (exit 2), nothing is pushed, nothing resent', () => {
     const before = packets().length;

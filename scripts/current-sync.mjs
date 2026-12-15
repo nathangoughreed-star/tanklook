@@ -114,6 +114,7 @@ const exchanges = buildExchanges({ requests: exchangeRequests, comments, legacy:
 for (const e of exchanges) {
   const watched = observed.watchers.some(w => w.alive && w.kind === 'exchange' && w.ref === e.key);
   if (sources.github === 'ok' && e.status === 'sent' && !watched) flag('missed-transition', `exchange ${e.key} seq ${e.seq}: sent, no reply yet and no live watcher registered on this machine (nothing will wake the owner when it arrives)`);
+  if (e.headerFlags?.length) flag('info', `exchange ${e.key} seq ${e.seq}: request header FLAGGED (${e.headerFlags.join(', ')}): a route or procedure was defaulted rather than supplied`);
   if (e.status === 'blocked') flag('info', `exchange ${e.key} seq ${e.seq}: BLOCKED (${e.reason})`);
   if (e.status === 'response') flag('info', `exchange ${e.key} seq ${e.seq}: a reply exists but does not validate (${e.reason})`);
 }

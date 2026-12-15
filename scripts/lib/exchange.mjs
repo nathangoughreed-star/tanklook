@@ -218,7 +218,7 @@ export function buildExchanges({ requests, comments, legacy = [], nowMs = Date.n
     }
     if (status === 'sent' && !liveKeys.includes(r.key) && !r.submitted) status = 'due';
     const nValid = comments.reduce((n, c) => n + ((c.exchange || []).filter(x => x.role === 'response' && x.job === r.job && x.type === r.type && x.request === r.request && x.seq === r.seq).length && matchResponse([c], r)?.status === 'validated' ? 1 : 0), 0);
-    out.push({ job: r.job, type: r.type, request: r.request, key: r.key, seq: r.seq, attempt: r.attempt || 1, operationalIssue, escalateToNathan: false, duplicateReplies: Math.max(0, nValid - 1), status, reason, binds: r.binds, report: r.report, packet: r.packet || null, submitted: r.submitted || null,
+    out.push({ job: r.job, type: r.type, request: r.request, key: r.key, seq: r.seq, attempt: r.attempt || 1, headerFlags: (r.headerFlags || sameId.flatMap(o => o.headerFlags || [])), supersedeCheck: r.supersedeCheck || sameId.map(o => o.supersedeCheck).find(Boolean) || null, gate: m?.status === 'validated' ? gateEffect(r.type, m.verdict) : null, operationalIssue, escalateToNathan: false, duplicateReplies: Math.max(0, nValid - 1), status, reason, binds: r.binds, report: r.report, packet: r.packet || null, submitted: r.submitted || null,
       verdict: m?.status === 'validated' ? m.verdict : null, response: m ? { comment: m.id, created: m.created, validated: m.status === 'validated' } : null,
       reviewRound: r.type === 'verification' ? { of: r.binds.of, fresh: false } : { fresh: true } });
   }
@@ -259,22 +259,43 @@ export function reviewActive(comments, req, submittedIso) {
 }
 /** Reconcile before any retry. Order: valid reply (answered) -> review active (wait one more timeout) -> superseded seq or newer bound revision -> retry exactly once.
  *  A retry keeps job/type/request/seq/binds and sets attempt 2: never delivered -> resend; delivered but unanswered -> re-announce (no new content). Attempt 2 timing out = BLOCKED. */
-export function reconcile({ req, attempt = 1, delivered = true, comments = [], superseded = false, newerRevision = false, active = false, extended = false }) {
+export function reconcile({ req, attempt = 1, delivered = true, comments = [], superseded = false, newerRevision = false, active = false, extended = false, revisionCheckable = true }) {
   const m = matchResponse(comments, req);
-  if (m?.status === 'validated') return { action: 'none', state: 'answered', code: 0, escalateToNathan: false };
-  if (active && !extended) return { action: 'wait', state: 'awaiting response', code: 20, escalateToNathan: false };
-  if (superseded || newerRevision) return { action: 'none', state: 'superseded', code: 4, reason: superseded ? 'a superseding seq exists' : 'a newer bound revision exists', escalateToNathan: false };
-  if (attempt >= 2) return { action: 'none', state: 'blocked', code: 2, operationalIssue: true, escalateToNathan: false, reason: 'the retry also timed out: blocked, recorded as an operational issue; no further resend' };
-  return { action: delivered ? 'reannounce' : 'resend', state: 'sent', code: delivered ? 22 : 21, escalateToNathan: false, retry: { job: req.job, type: req.type, request: req.request, seq: req.seq, binds: req.binds, attempt: 2 } };
+  const supersedeCheck = revisionCheckable ? 'checked (seq and bound revision)' : 'supersede not checked (seq only: no report= path to look up the revision)'; // never recorded as "not superseded" when it could not run (T8g)
+  const R = d => ({ ...d, supersedeCheck });
+  if (m?.status === 'validated') return R({ action: 'none', state: 'answered', code: 0, escalateToNathan: false });
+  if (active && !extended) return R({ action: 'wait', state: 'awaiting response', code: 20, escalateToNathan: false });
+  if (superseded || newerRevision) return R({ action: 'none', state: 'superseded', code: 4, reason: superseded ? 'a superseding seq exists' : 'a newer bound revision exists', escalateToNathan: false });
+  if (attempt >= 2) return R({ action: 'none', state: 'blocked', code: 2, operationalIssue: true, escalateToNathan: false, reason: 'the retry also timed out: blocked, recorded as an operational issue; no further resend' });
+  return R({ action: delivered ? 'reannounce' : 'resend', state: 'sent', code: delivered ? 22 : 21, escalateToNathan: false, retry: { job: req.job, type: req.type, request: req.request, seq: req.seq, binds: req.binds, attempt: 2 } });
 }
 export const PHASE_OF = { research: 'none', investigation: 'investigation', 'plan-review': 'plan', 'result-review': 'result', verification: 'result' };
-/** The standard `SWP-Request: v=1` header every request opens with (WORKFLOW 3a). */
-export function buildHeader(m, { route = 'automatic', phase, scope, procedure = '0.2.1 (WORKFLOW.md section 3, retrievable on the repository)' } = {}) {
+export const ROUTES = ['direct', 'result', 'plan-and-result', 'investigation']; // SWP routes; `automatic` is a TRANSPORT kind, never a route
+const GUESS_ROUTE = { research: 'direct', investigation: 'investigation', 'plan-review': 'plan-and-result', 'result-review': 'plan-and-result', verification: 'direct' };
+/** procedureRevision from a job profile (front matter), e.g. ~/.claude/workflow/profiles/yourarium.md. -> string|null */
+export function procedureFromProfile(text) { const m = /^\s*procedureRevision:\s*"?([^"\s]+)"?/m.exec(String(text || '')); return m ? m[1] : null; }
+/** Header flags: a route that is not a route, and a route or procedure that was DEFAULTED rather than supplied (QA-17 T8d, T8e). */
+export function headerFlags({ route, routeDefaulted, procedureDefaulted }) {
+  return [!ROUTES.includes(route) && 'route-not-a-route', routeDefaulted && 'route-defaulted', procedureDefaulted && 'procedure-defaulted'].filter(Boolean);
+}
+/** What a VALID reply proves: receipt only. `accept` may clear the gate once the coordinator checks evidence and policy; `action` never clears it until findings are
+ *  disposed; `info` on a gated type clears only when the coordinator records that it answers the questions asked (T8f). A research reply gates nothing. */
+export function gateEffect(type, verdict, { allDisposed = false, answersQuestions = false } = {}) {
+  if (type === 'research') return { receipt: true, clears: false, why: 'research gates nothing; its output is cited evidence' };
+  if (verdict === 'accept') return { receipt: true, clears: true, why: 'accept: gate may clear after the coordinator checks evidence and policy text' };
+  if (verdict === 'action') return { receipt: true, clears: !!allDisposed, why: allDisposed ? 'all findings disposed' : 'action: open until every finding is disposed' };
+  return { receipt: true, clears: !!answersQuestions, why: answersQuestions ? 'coordinator recorded that it answers the questions asked' : 'info on a gated type: receipt only until the coordinator records it answers the questions asked' };
+}
+/** The standard `SWP-Request: v=1` header every request opens with (WORKFLOW 3a). route and procedure SHOULD be supplied; a default is flagged in the header text. */
+export function buildHeader(m, { route, phase, scope, procedure, procedureDefaulted } = {}) {
+  const routeDefaulted = !route, r = route || GUESS_ROUTE[m.type], pdef = procedureDefaulted || !procedure;
+  const flags = headerFlags({ route: r, routeDefaulted, procedureDefaulted: pdef });
   return ['SWP-Request: v=1', `Job: ${m.job}`, `Type: ${m.type}`, `Request: ${m.request}`,
     `Seq: ${m.seq}    Supersedes: ${m.supersedes == null ? 'none' : m.supersedes}    Attempt: ${m.attempt || 1}`,
-    `Route: ${route}    Phase: ${phase || PHASE_OF[m.type]}    Scope: ${scope || m.request}`,
+    `Route: ${r}    Phase: ${phase || PHASE_OF[m.type]}    Scope: ${scope || m.request}`,
     `Binds: ${BIND_KEYS[m.type].map(k => `${k}:${m.binds[k]}`).join(', ')}`,
-    `Procedure: ${procedure}`, `Timeout: ${m.timeoutMin} minutes    Authority: findings are advice; no scope, acceptance or release`,
+    `Procedure: ${procedure || 'UNKNOWN (job profile not readable)'}`, `Timeout: ${m.timeoutMin} minutes    Authority: findings are advice; no scope, acceptance or release`,
+    ...(flags.length ? [`Flags: ${flags.join(', ')}`] : []),
     `Reply-Marker: ${responseTemplate(m)}`].join('\n');
 }
 
@@ -308,7 +329,7 @@ export function readPackets(git, ref = REVIEW_BRANCH) {
     if (!typed && !legacy) continue;
     const text = git(`show ${ref}:${f}`) || '';
     if (legacy) legacyPackets.push(parseLegacyPacket(f, text, commits[f].subject, commits[f].at));
-    if (typed) for (const m of parseBody(text).exchange) if (m.role === 'request') requests.push({ ...m, packet: f, submitted: commits[f].at });
+    if (typed) for (const m of parseBody(text).exchange) if (m.role === 'request') requests.push({ ...m, packet: f, submitted: commits[f].at, headerFlags: ((/^Flags: (.+)$/m.exec(text) || [])[1] || '').split(/,\s*/).filter(Boolean), supersedeCheck: (/^Supersede check: (.+)$/m.exec(text) || [])[1] || null });
   }
   return { legacyPackets, requests };
 }
@@ -322,6 +343,9 @@ export function readPackets(git, ref = REVIEW_BRANCH) {
 // Exit: 0 ok, 6 invalid.
 import { pathToFileURL } from 'node:url';
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) (async () => {
   const [cmd, ...rest] = process.argv.slice(2); const opt = n => { const i = rest.indexOf('--' + n); return i >= 0 ? rest[i + 1] : undefined; };
   const git = a => { try { return execSync('git ' + a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
@@ -334,7 +358,10 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       console.log(Math.max(0, ...requests.filter(r => r.key === key).map(r => r.seq)));
     } else if (cmd === 'header') {
       const { marker } = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq') || 1), binds: opt('binds'), report: opt('report'), supersedes: opt('supersedes') && (/^\d+$/.test(opt('supersedes')) ? Number(opt('supersedes')) : opt('supersedes')), timeoutMin: opt('timeout-min') ? Number(opt('timeout-min')) : undefined, attempt: Number(opt('attempt') || 1), landed: opt('landed') });
-      console.log(buildHeader(marker, { route: opt('route'), phase: opt('phase'), scope: opt('scope'), procedure: opt('procedure') }));
+      let proc = opt('procedure');
+      if (!proc) { const dir = process.env.GB_WORKFLOW_PROFILES || join(homedir(), '.claude', 'workflow', 'profiles'); try { proc = procedureFromProfile(readFileSync(join(dir, `${marker.job}.md`), 'utf8')); } catch { /* unreadable: the header says UNKNOWN and flags procedure-defaulted */ } }
+      if (opt('route') && !ROUTES.includes(opt('route'))) { console.error(`route must be one of ${ROUTES.join('|')} ('automatic' is a transport kind, not a route)`); process.exit(6); }
+      console.log(buildHeader(marker, { route: opt('route'), phase: opt('phase'), scope: opt('scope'), procedure: proc }));
     } else if (cmd === 'reconcile') {
       git('fetch -q origin main'); git('fetch -q origin review/wi1-pilot');
       const { marker: req } = buildRequest({ job: opt('job'), type: opt('type'), request: opt('request'), seq: Number(opt('seq')), binds: opt('binds'), landed: opt('landed') });
@@ -343,7 +370,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       const docKey = ['brief', 'plan', 'report'].find(k => k in req.binds), rpath = opt('report');
       const newerRevision = !!(rpath && docKey && (git(`log -1 --format=%H origin/main -- ${rpath}`) || req.binds[docKey]) && !shaMatch(git(`log -1 --format=%H origin/main -- ${rpath}`) || req.binds[docKey], req.binds[docKey]));
       const comments = await fetchReviewComments();
-      const d = reconcile({ req, attempt: Number(opt('attempt') || 1), delivered: !!first, comments, superseded, newerRevision, active: reviewActive(comments, req, first?.submitted), extended: opt('extended') === '1' });
+      const d = reconcile({ req, revisionCheckable: !!(rpath && docKey), attempt: Number(opt('attempt') || 1), delivered: !!first, comments, superseded, newerRevision, active: reviewActive(comments, req, first?.submitted), extended: opt('extended') === '1' });
       console.log(JSON.stringify({ key: req.key, seq: req.seq, ...d })); process.exit(d.code);
     } else if (cmd === 'in-flight' || cmd === 'wait-clear') {
       // in-flight: print the open requests (exit 0 when none, 9 when some). wait-clear: poll until none (zero model tokens), or exit 2 = BLOCKED (never submit, never resend).
