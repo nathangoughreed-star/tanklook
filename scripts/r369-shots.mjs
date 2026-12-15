@@ -51,7 +51,7 @@ try {
   const sel = presets.filter(p => !only || only.includes(p.k)).sort((a, b) => rank(a.k) - rank(b.k));
   const sizeOf = p => Math.round(Math.max(120, Math.min(400, Math.sqrt(p.len[0] * p.len[1]))));
   const BASE = true; // extra: the bottom ~40 % of the plant (where the stalks are), same camera as the side view
-  const views = [{ name: 'side', cam: { az: 6, el: 1 } }];
+  const views = [{ name: 'side', cam: { az: +opt('az', 6), el: +opt('el', 1) } }];
   const zoomOf = p => Math.max(1.5, Math.min(3, 1.5 * 300 / sizeOf(p))) * ({ sword: 1.6, ozelot: 1.25 } [p.k] ?? 1.0);
   const setCam = async (v, z) => { await ev(`(()=>{const st=__gb.store;st.cam(c=>{c.az=${v.cam.az};c.el=${v.cam.el};c.zoom=${z}},0);__gb.viewer.setSwim(false);__gb.viewer.setSway(false);__gb.viewer.dirty=true;})()`); await sleep(1200); };
   const shot = async () => { const rc = JSON.parse(await ev(`(()=>{const c=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0].getBoundingClientRect();return JSON.stringify({x:c.x,y:c.y,width:c.width,height:c.height,scale:1})})()`)); return (await s('Page.captureScreenshot', { format: 'jpeg', quality: 92, clip: rc })).data; };
@@ -79,7 +79,7 @@ try {
     const jpg = await ev(`(async()=>{const L=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});const im=${JSON.stringify(im)},bx=${JSON.stringify(bx)},CELL=${CELL},HDR=${HDR};
       const names=[['flat','FLAT (off)'],['pl6','PL6 as approved (68f41a06b)'],['mine','R369 branch (default)']],imgs=await Promise.all(names.map(n=>L('data:image/jpeg;base64,'+im[n[0]])));
       const c=document.createElement('canvas');c.width=CELL*3+12;c.height=HDR*3+CELL*2;document.body.innerHTML='';document.body.style.margin='0';document.body.append(c);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-      x.fillStyle='#000';x.font='bold 13px sans-serif';x.fillText('R369 ${p.k}: side-on (az 6, el 1) | top row whole plant, bottom row stalks close-up | ${sha}',6,16);
+      x.fillStyle='#000';x.font='bold 13px sans-serif';x.fillText('R369 ${p.k}: side-on (az ${v.cam.az}, el ${v.cam.el}) | top row whole plant, bottom row stalks close-up | ${sha}',6,16);
       const cx=(bx.x0+bx.x1)/2,cy=(bx.y0+bx.y1)/2,big=Math.min(Math.max(bx.x1-bx.x0,bx.y1-bx.y0)*1.08,bx.w,bx.h),sm=Math.max(bx.x1-bx.x0,bx.y1-bx.y0)*0.38;
       const crop=(sd,cyy)=>{sd=Math.min(sd,bx.w,bx.h);return [Math.max(0,Math.min(bx.w-sd,cx-sd/2)),Math.max(0,Math.min(bx.h-sd,cyy-sd/2)),sd]};
       const C1=crop(big,cy),C2=crop(sm,bx.y1-sm*0.55);
@@ -87,7 +87,7 @@ try {
         x.drawImage(imgs[k],C1[0],C1[1],C1[2],C1[2],k*(CELL+6),HDR+18,CELL,CELL);
         x.drawImage(imgs[k],C2[0],C2[1],C2[2],C2[2],k*(CELL+6),HDR+18+CELL,CELL,CELL);}
       return c.toDataURL('image/jpeg',0.9).split(',')[1];})()`);
-    const f = join(outDir, `r369-${p.k}.jpg`); writeFileSync(f, Buffer.from(jpg, 'base64')); console.log('wrote', f);
+    const f = join(outDir, `r369-${p.k}${opt('suffix', '')}.jpg`); writeFileSync(f, Buffer.from(jpg, 'base64')); console.log('wrote', f);
   }
   console.log('done');
 } catch (e) { console.error(String(e?.stack ?? e)); process.exitCode = 1; }
