@@ -52,3 +52,12 @@ describe('roomContact soft', () => {
     expect(roomContact(base)!.geometry.getAttribute('position').count).toBe(4 * 36);
   });
 });
+
+describe('soft door gap (roomform)', async () => {
+  const { doorEdgeK } = await import('../src/render/build');
+  it('darkest at the door edge, none from the reach inward, smooth between, and never a black line', () => {
+    expect(doorEdgeK(0, 0.65)).toBeCloseTo(0.35, 5); expect(doorEdgeK(30, 0.65)).toBe(1); expect(doorEdgeK(500, 0.65)).toBe(1);
+    expect(doorEdgeK(0, 0.65)).toBeGreaterThan(0.3);
+    let prev = 0; for (let d = 0; d <= 30; d += 3) { const k = doorEdgeK(d, 0.65); expect(k).toBeGreaterThanOrEqual(prev); prev = k; }
+  });
+});

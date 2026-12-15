@@ -306,6 +306,7 @@ await dev.listen();
 const BASE = dev.resolvedUrls.local[0];
 const PLANT_Q = opt('plant', '') ? '&plant=' + encodeURIComponent(opt('plant', '').split(',').map(kv => kv.replace('=', ':')).join(';')) : ''; // --plant is read by the app at load (items.ts), the real path
 const br = await launch();
+if (opt('init', '')) await br.s('Page.addScriptToEvaluateOnNewDocument', { source: opt('init', '') }); // ER1: --init "<js>" runs before the page's own scripts on every load (dev switches such as __gbDoorGain)
 await br.s('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: +(process.env.DPR ?? 1), mobile: false });
 const result = { commit, build, dirty, when: new Date().toISOString(), size: [W, H], fx: FXSETS, gpu: null, scenes: {} };
 const save = (file, url) => writeFileSync(join(OUT, file), Buffer.from(url.split(',')[1], 'base64'));

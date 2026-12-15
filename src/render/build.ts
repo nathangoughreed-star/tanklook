@@ -126,12 +126,15 @@ const at = (p: P, y: number): [number, number, number] => [p[0], y, -p[1]];
 /** Triangles from quads / fans, with material groups, as one BufferGeometry. */
 class Tris {
   pos: number[] = []; uv: number[] = []; groups: number[] = [];
-  tri(a: number[], b: number[], c: number[], g = 0, uv?: number[][]) {
+  /** ER1 (roomform door gap): per-vertex distance (mm) to the nearest edge of a door front; 1e6 elsewhere. Only kept when `hasEdge`. */
+  edge: number[] = []; hasEdge = false;
+  tri(a: number[], b: number[], c: number[], g = 0, uv?: number[][], e?: number[]) {
     this.pos.push(...a, ...b, ...c); this.groups.push(g);
     if (uv) this.uv.push(...uv[0], ...uv[1], ...uv[2]);
+    if (this.hasEdge) this.edge.push(...(e ?? [1e6, 1e6, 1e6]));
   }
-  quad(a: number[], b: number[], c: number[], d: number[], g = 0, uv?: number[][]) {
-    this.tri(a, b, c, g, uv && [uv[0], uv[1], uv[2]]); this.tri(a, c, d, g, uv && [uv[0], uv[2], uv[3]]);
+  quad(a: number[], b: number[], c: number[], d: number[], g = 0, uv?: number[][], e?: number[]) {
+    this.tri(a, b, c, g, uv && [uv[0], uv[1], uv[2]], e && [e[0], e[1], e[2]]); this.tri(a, c, d, g, uv && [uv[0], uv[2], uv[3]], e && [e[0], e[2], e[3]]);
   }
   geometry() {
     const geo = new THREE.BufferGeometry();
@@ -139,21 +142,60 @@ class Tris {
     if (this.uv.length) geo.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
     let start = 0;
     for (let i = 1; i <= this.groups.length; i++) if (i === this.groups.length || this.groups[i] !== this.groups[start]) { geo.addGroup(start * 3, (i - start) * 3, this.groups[start]); start = i; }
+    if (this.hasEdge) geo.setAttribute('edge', new THREE.Float32BufferAttribute(this.edge, 1));
     geo.computeVertexNormals();
     return geo;
   }
+}
+
+/** ER1 (fx roomform): the soft door gap. A door front is cut finer toward its edges and each vertex there is darkened a little: a narrow, soft tone step, not a line. */
+const DOOR_EDGE = { gain: 0.65, reach: 30 };
+const edgeBreaks = (len: number) => { const r = DOOR_EDGE.reach; if (len < 2.5 * r) return [0, len]; const k = [0, r * 0.25, r * 0.6, r]; return [...k, ...k.slice(0, 3).reverse().map(x => len - x), len].filter((x, i, a) => i === 0 || x > a[i - 1] + 0.01); };
+/** Multiplier for a vertex `d` mm from a door edge: 1 - gain at the edge, 1 from `reach` in, smooth in between. */
+export const doorEdgeK = (d: number, gain = (globalThis as { __gbDoorGain?: number }).__gbDoorGain ?? DOOR_EDGE.gain) => { const t = Math.min(1, Math.max(0, d / DOOR_EDGE.reach)); return 1 - gain * (1 - t * t * (3 - 2 * t)); }; // __gbDoorGain: dev A/B switch (0 = no gap) for scripts/vf-shots.mjs --init
+function applyDoorEdge(geo: THREE.BufferGeometry, cols: ArrayLike<number> & { [i: number]: number }) {
+  const e = geo.getAttribute('edge'); if (!e) return;
+  for (let i = 0; i < e.count; i++) { const k = doorEdgeK(e.getX(i)); cols[i * 3] *= k; cols[i * 3 + 1] *= k; cols[i * 3 + 2] *= k; }
+}
+/** A box whose +z face (a door or panel front) is cut like a door front; the other five faces as BoxGeometry. */
+function fineBox(w: number, h: number, d: number) {
+  const g0 = new THREE.BoxGeometry(w, h, d).toNonIndexed(), p0 = g0.attributes.position, n0 = g0.attributes.normal, pos: number[] = [], nor: number[] = [], edge: number[] = [];
+  for (let i = 0; i < p0.count; i += 3) {
+    if (n0.getZ(i) > 0.5) continue;
+    for (let k = 0; k < 3; k++) { pos.push(p0.getX(i + k), p0.getY(i + k), p0.getZ(i + k)); nor.push(n0.getX(i + k), n0.getY(i + k), n0.getZ(i + k)); edge.push(1e6); }
+  }
+  const bx = edgeBreaks(w), by = edgeBreaks(h), z = d / 2, V = (u: number, v: number) => { pos.push(u - w / 2, v - h / 2, z); nor.push(0, 0, 1); edge.push(Math.min(u, w - u, v, h - v)); };
+  for (let i = 0; i < bx.length - 1; i++) for (let j = 0; j < by.length - 1; j++) {
+    const u0 = bx[i], u1 = bx[i + 1], v0 = by[j], v1 = by[j + 1];
+    V(u0, v0); V(u1, v0); V(u1, v1); V(u0, v0); V(u1, v1); V(u0, v1);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('edge', new THREE.Float32BufferAttribute(edge, 1));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(pos.length / 3 * 2).fill(0), 2));
+  return g;
 }
 
 /**
  * A wall of thickness between polylines `inner` and `outer` (same length), from y0 to y1: group 0 = the two big faces,
  * group 1 = the top, bottom and end strips (the glass edge). Closed = a full ring with no ends.
  */
-function wallGeometry(inner: P[], outer: P[], y0: number, y1: number, closed = false) {
-  const t = new Tris(), n = inner.length;
+function wallGeometry(inner: P[], outer: P[], y0: number, y1: number, closed = false, doorEdge = false) {
+  const t = new Tris(), n = inner.length; t.hasEdge = doorEdge;
+  const S = doorEdge ? outer.slice(1).reduce((acc, p, i) => acc + Math.hypot(p[0] - outer[i][0], p[1] - outer[i][1]), 0) : 0, bs = doorEdge ? edgeBreaks(S) : [], bys = doorEdge ? edgeBreaks(y1 - y0) : [];
+  let s0 = 0;
   for (let i = 0; i < n - 1; i++) {
     const a = inner[i], b = inner[i + 1], c = outer[i], d = outer[i + 1];
     // wound so every face points out of the solid (front faces only are drawn)
-    t.quad(at(a, y0), at(a, y1), at(b, y1), at(b, y0), 0); t.quad(at(c, y0), at(d, y0), at(d, y1), at(c, y1), 0);
+    t.quad(at(a, y0), at(a, y1), at(b, y1), at(b, y0), 0);
+    if (!doorEdge) t.quad(at(c, y0), at(d, y0), at(d, y1), at(c, y1), 0);
+    else { // ER1: the door's front face as a grid, finer toward its edges, with the distance to the nearest edge per vertex
+      const L = Math.hypot(d[0] - c[0], d[1] - c[1]), us = [0, ...bs.filter(b0 => b0 > s0 + 1 && b0 < s0 + L - 1).map(b0 => b0 - s0), L], pt = (u: number, y: number) => at([c[0] + (d[0] - c[0]) * u / L, c[1] + (d[1] - c[1]) * u / L], y);
+      const ed = (u: number, y: number) => Math.min(s0 + u, S - s0 - u, y - y0, y1 - y);
+      for (let j = 0; j < us.length - 1; j++) for (let r = 0; r < bys.length - 1; r++) {
+        const ua = us[j], ub = us[j + 1], ya = y0 + bys[r], yb = y0 + bys[r + 1];
+        t.quad(pt(ua, ya), pt(ub, ya), pt(ub, yb), pt(ua, yb), 0, undefined, [ed(ua, ya), ed(ub, ya), ed(ub, yb), ed(ua, yb)]);
+      }
+      s0 += L;
+    }
     t.quad(at(a, y1), at(c, y1), at(d, y1), at(b, y1), 1); t.quad(at(a, y0), at(b, y0), at(d, y0), at(c, y0), 1);
   }
   if (!closed) { t.quad(at(inner[0], y0), at(outer[0], y0), at(outer[0], y1), at(inner[0], y1), 1); t.quad(at(inner[n - 1], y0), at(inner[n - 1], y1), at(outer[n - 1], y1), at(outer[n - 1], y0), 1); }
@@ -492,10 +534,11 @@ export const STAND_FINISHES: Record<TankSetup['stand']['finish'], { label: strin
 /** Box faces in BoxGeometry order (+x, -x, +y, -y, +z, -z), shaded so it reads as 3D; lit as a room surface. */
 function shadedBox(w: number, h: number, d: number, color: number, grain?: Grain) {
   if (FX.roomform) { // ER1 (fx roomform): soft daylight form in vertex colours, one material (not six), tall parts split in height so the foot / head ramps show
-    const tex = grain && woodTexture(grain.finish, grain.soft), geo = new THREE.BoxGeometry(w, h, d, 1, h > 200 ? Math.min(8, Math.ceil(h / 120)) : 1, 1);
+    const tex = grain && woodTexture(grain.finish, grain.soft), panel = d <= 24 && w >= 120 && h >= 120, geo = panel ? fineBox(w, h, d) : new THREE.BoxGeometry(w, h, d, 1, h > 200 ? Math.min(8, Math.ceil(h / 120)) : 1, 1); // panel: a door or panel front (thin, large): soft gap at its edges
     const c = new THREE.Color(color).multiplyScalar(tex ? 1 / tex.userData.mean : 1);
     if (tex) applyGrainUV(geo, grain!);
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(formColors(geo, c), 3)); geo.clearGroups();
+    const fc = formColors(geo, c); if (panel) applyDoorEdge(geo, fc);
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(fc, 3)); geo.clearGroups();
     const m = new THREE.Mesh(geo, basic(0xffffff, tex ? { vertexColors: true, map: tex } : { vertexColors: true })); m.userData.room = true;
     return ink(m, color);
   }
@@ -543,7 +586,7 @@ function shadedPrism(ring: P[], y0: number, y1: number, color: number, grain?: G
 function shadedSolid(geo: THREE.BufferGeometry, color: number, grain?: Grain) {
   const tex = grain && woodTexture(grain.finish, grain.soft), n = geo.attributes.normal, c = new THREE.Color(color).multiplyScalar(tex ? 1 / tex.userData.mean : 1), cols: number[] = [];
   if (tex) applyGrainUV(geo, grain!);
-  if (FX.roomform) cols.push(...formColors(geo, c)); // ER1 (fx roomform)
+  if (FX.roomform) { const fc = formColors(geo, c); applyDoorEdge(geo, fc); cols.push(...fc); } // ER1 (fx roomform)
   else for (let i = 0; i < n.count; i++) {
     const ny = n.getY(i), nz = n.getZ(i), k = ny > 0.5 ? 1.08 : ny < -0.5 ? 0.5 : 0.78 + nz * (nz > 0 ? 0.17 : 0.08);
     cols.push(c.r * k, c.g * k, c.b * k);
@@ -634,7 +677,7 @@ function addDoors(sc: THREE.Scene, runs: P[][], top: number, h: number, color: n
     const len = runLength(r); if (len < 2 * inset + 40) continue;
     for (const [s0, s1, hs] of [[inset, len / 2 - gap, len / 2 - 45], [len / 2 + gap, len - inset, len / 2 + 45]]) {
       const back = subRun(r, s0, s1), face = proud(back, DOOR_T), line = proud(back, DOOR_T + 0.6);
-      sc.add(shadedSolid(wallGeometry(back, face, y0, y1), FX.roomform ? tone(color, 1.04) : color, { finish: wf, vertical: true, seed: 20 + di++ })); // roomform: the doors a little lighter than the carcass behind them (the drawn seam lines are not there to separate them)
+      sc.add(shadedSolid(wallGeometry(back, face, y0, y1, false, FX.roomform), FX.roomform ? tone(color, 1.04) : color, { finish: wf, vertical: true, seed: 20 + di++ })); // roomform: the doors a little lighter than the carcass behind them (the drawn seam lines are not there to separate them)
       for (const y of [y0, y1]) for (let i = 0; i < line.length - 1; i++) pts.push(...at(line[i], y), ...at(line[i + 1], y));
       for (const p of [line[0], line[line.length - 1]]) pts.push(...at(p, y1), ...at(p, y0));
       if (hs - 6 < s0 || hs + 6 > s1) continue;
