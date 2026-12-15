@@ -9,10 +9,10 @@ const NOW = '2026-12-04T19:00:00Z';
 
 describe('applyPatch', () => {
   it('changes only the targeted entry and stamps it', () => {
-    const { cur, changed } = applyPatch(base(), 'R1', { next: 'nathan', state: 'nathan-decision' }, NOW);
+    const { cur, changed } = applyPatch(base(), 'R1', { next: 'nathan', state: 'nathan-decision', decision: 'optional' }, NOW);
     expect(cur.entries.R1).toMatchObject({ next: 'nathan', state: 'nathan-decision', verified: NOW });
     expect(cur.entries.R2).toEqual(base().entries.R2);
-    expect(changed).toEqual(['next', 'state']);
+    expect(changed).toEqual(['next', 'state', 'decision']);
   });
   it('two lanes patching different entries of the SAME base merge without loss (disjoint keys)', () => {
     const a = applyPatch(base(), 'R1', { action: 'A' }, NOW).cur, b = applyPatch(base(), 'R2', { action: 'B' }, NOW).cur;
@@ -31,7 +31,7 @@ describe('applyPatch', () => {
   });
   it('an owner decision needs next=nathan, and clears when resolved', () => {
     expect(validatePatch({ state: 'nathan-decision', next: 'claude' })).not.toEqual([]);
-    const open = applyPatch(base(), 'R1', { state: 'nathan-decision', next: 'nathan', question: 'ship?' }, NOW).cur;
+    const open = applyPatch(base(), 'R1', { state: 'nathan-decision', next: 'nathan', decision: 'blocking', question: 'ship?' }, NOW).cur;
     const done = applyPatch(open, 'R1', { state: 'executing', next: 'claude', question: '' }, NOW).cur.entries.R1;
     expect(done).toMatchObject({ state: 'executing', next: 'claude' });
   });
@@ -44,7 +44,7 @@ describe('applyPatch', () => {
 describe('validation', () => {
   it('flags bad current.json values and accepts a good one', () => {
     expect(validateCurrent(base())).toEqual([]);
-    expect(validateCurrent({ entries: { R1: { state: 'stalled' } } })[0]).toMatch(/unknown state/);
+    expect(validateCurrent({ entries: { R1: { state: 'stalled' } } }).join()).toMatch(/state "stalled" is not one of/);
   });
   it('lanes.json is static: hand-kept status fields are rejected', () => {
     expect(validateLanes({ lanes: [{ id: 'A', title: 't', owner: 'o' }] })).toEqual([]);
@@ -86,12 +86,13 @@ import { validateEntry } from '../scripts/state-lib.mjs';
 import { exactReviewMatch as erm, reviewVerdict as rv } from '../scripts/current-sync-lib.mjs';
 describe('cross-field intent validation (partial updates)', () => {
   it('a decision must route to nathan, and an owner-routed entry must be a decision', () => {
-    expect(validateEntry('R1', { state: 'nathan-decision', next: 'claude', action: 'x' })[0]).toMatch(/needs next=nathan/);
-    expect(validateEntry('R1', { state: 'executing', next: 'nathan' })[0]).toMatch(/must be state nathan-decision/);
-    expect(validateEntry('R1', { state: 'nathan-decision', next: 'nathan', question: 'ship?' })).toEqual([]);
+    expect(validateEntry('R1', { stage: 'approved', state: 'nathan-decision', next: 'claude', action: 'x', decision: 'optional' })[0]).toMatch(/requires next=nathan/);
+    expect(validateEntry('R1', { stage: 'approved', state: 'executing', next: 'nathan', action: 'x' }).join()).toMatch(/must be state nathan-decision/);
+    expect(validateEntry('R1', { stage: 'proposed', state: 'nathan-decision', next: 'nathan', action: 'answer', decision: 'optional', question: 'ship?' })).toEqual([]);
   });
   it('a partial update that would leave an incoherent record is refused', () => {
     expect(() => applyPatch({ entries: { R1: { stage: 'implementing', next: 'claude', state: 'executing', action: 'a' } } }, 'R1', { state: 'nathan-decision' }, '2026-12-04T19:00:00Z')).toThrow(/resulting record invalid/);
+    expect(() => applyPatch(base(), 'R1', { next: 'nathan', state: 'nathan-decision' }, '2026-12-04T19:00:00Z')).toThrow(/decision = blocking\|optional/); // would be unreadable to the dashboard: refused
   });
 });
 describe('review match when the packet recorded the queue-merge sha (R299/R301 provenance)', () => {

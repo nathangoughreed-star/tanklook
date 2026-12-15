@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { applyPatch, validateCurrent, PATCH_FIELDS } from './state-lib.mjs';
+import { applyPatch, validateEntry, PATCH_FIELDS } from './state-lib.mjs';
 
 const argv = process.argv.slice(2), id = argv[0];
 const flag = n => argv.includes('--' + n);
@@ -34,7 +34,7 @@ function attempt() {
     const cur = JSON.parse(readFileSync(join(wt, CP), 'utf8'));
     const base = Object.fromEntries(Object.keys(patch).filter(k => k !== 'evidenceAdd').map(k => [k, cur.entries[id]?.[k] ?? null]));
     const { cur: next, changed } = applyPatch(cur, id, patch, new Date().toISOString().slice(0, 19) + 'Z', { create: flag('create') });
-    const errs = validateCurrent(next); if (errs.length) die(6, 'validation: ' + errs.slice(0, 4).join('; '));
+    const errs = validateEntry(id, next.entries[id]); if (errs.length) /* only the entry being saved: another row's old problem must not block this save */ die(6, 'validation: ' + errs.slice(0, 4).join('; '));
     if (flag('dry-run')) { console.log(JSON.stringify(next.entries[id], null, 2)); return { dry: true }; }
     writeFileSync(join(wt, CP), JSON.stringify(next, null, 2) + '\n');
     git(['-c', 'user.name=' + (gitOk(['config', 'user.name']) || 'state-set'), '-c', 'user.email=' + (gitOk(['config', 'user.email']) || 'state-set@users.noreply.github.com'),
