@@ -1074,22 +1074,56 @@ button.pctedit:disabled { cursor: default; }
 @media (pointer: coarse) { .pctedit.on input { font-size: 16px; width: 2.6em; } }
 .blend2 .bpct.pctedit { justify-self: end; }
 
-/* QA40 (R373) System Evaluation drawer (?checkmgr) */
-.sevchips { display: flex; gap: var(--s1); align-items: center; flex-wrap: wrap; }
-.sevchips .sevchip, .sevwho .sevchip { display: inline-block; height: auto; min-height: 0; border-radius: 999px; padding: 1px 8px; font-size: var(--fs-sm); background: var(--bg-raised); }
-.sevchips .sevchip.red { background: var(--bad-weak); color: var(--bad); }
-.sevchips .sevchip.yellow { background: var(--warn-weak); color: var(--warn); }
-.sevmail { border: 1px dashed var(--line, #ccd); border-radius: var(--r-ctl); padding: var(--s2); }
-.sevareas { flex: none; align-items: center; display: flex; flex-wrap: wrap; gap: var(--s1); overflow: visible; padding: var(--s1) 0; scrollbar-width: none; }
-.areabtn { color: inherit; font: inherit; border: 1px solid var(--line, #ccd); border-radius: 999px; padding: 4px 10px; background: var(--bg-raised); white-space: nowrap; min-height: 32px; flex: none; }
-.areabtn.on { outline: 2px solid var(--accent, #1d5fd1); }
-.areabtn .bdg { margin-left: 6px; border-radius: 999px; padding: 0 6px; background: var(--warn-weak); color: var(--warn); font-size: var(--fs-sm); }
-.areabtn.red .bdg { background: var(--bad-weak); color: var(--bad); }
-.areabtn .bdg.ok { background: var(--ok-weak); color: var(--ok); }
-.sevarea { display: grid; gap: var(--s2); margin-top: var(--s2); }
-.sevcard { border-left: 4px solid var(--line, #ccd); border-radius: var(--r-ctl); padding: var(--s2); display: grid; gap: var(--s1); background: var(--bg-raised); }
+/* QA40 (R373) System Evaluation: a large popup (?checkmgr). Nathan 12-15: most of the screen, tabs, minimal words, fix per card or fix all, confirm first. */
+.sysmodal-back { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; }
+.sysmodal { position: relative; width: min(1040px, 94vw); height: min(780px, 92vh); background: var(--bg-panel, var(--bg, #14181f)); color: inherit; border: 1px solid var(--line, #3a4150); border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); display: flex; flex-direction: column; overflow: hidden; }
+.sysmodal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s4); }
+.sysmodal-head h2 { margin: 0; font-size: 20px; }
+.sysverdict { opacity: .75; margin-top: 2px; }
+.sysmodal-actions { display: flex; gap: var(--s2); align-items: center; flex: none; }
+.systabs { display: flex; gap: var(--s1); padding: 0 var(--s4); border-bottom: 1px solid var(--line, #3a4150); overflow-x: auto; scrollbar-width: none; flex: none; }
+.systab { color: inherit; font: inherit; background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; white-space: nowrap; opacity: .7; cursor: pointer; min-height: 44px; }
+.systab.on { opacity: 1; border-bottom-color: var(--accent, #4f8cff); font-weight: 600; }
+.systab .bdg { margin-left: 8px; border-radius: 999px; padding: 0 8px; background: var(--warn-weak); color: var(--warn); font-size: var(--fs-sm); }
+.systab.red .bdg { background: var(--bad-weak); color: var(--bad); }
+.sysbody { flex: 1; overflow-y: auto; padding: var(--s3) var(--s4); display: grid; gap: var(--s2); align-content: start; }
+.sevcard { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: var(--s3); border-left: 4px solid var(--line, #3a4150); border-radius: var(--r-ctl); padding: var(--s2) var(--s3); background: var(--bg-raised); }
 .sevcard.red { border-left-color: var(--bad); background: var(--bad-weak); }
 .sevcard.yellow { border-left-color: var(--warn); background: var(--warn-weak); }
-.sevword { font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; opacity: .8; }
-.sevwho { display: flex; gap: var(--s1); flex-wrap: wrap; }
-.sevfix .btn { width: 100%; min-height: 44px; }
+.sevcard.grey { opacity: .8; }
+.sevmsg { font-size: 15px; }
+.sevword { font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; opacity: .65; }
+.sevwho { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.sevchip { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: var(--fs-sm); background: rgba(255, 255, 255, .08); }
+.sevgo { min-width: 72px; min-height: 40px; }
+.sysempty { opacity: .6; padding: var(--s4) 0; }
+.sysfoot { display: flex; justify-content: flex-end; padding-top: var(--s2); }
+.systips { padding-top: var(--s2); }
+.sysconfirm { position: absolute; inset: 0; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; padding: var(--s3); }
+.sysconfirm-card { width: min(560px, 100%); max-height: 100%; overflow-y: auto; background: var(--bg-panel, var(--bg, #14181f)); border: 1px solid var(--line, #3a4150); border-radius: 12px; padding: var(--s4); display: grid; gap: var(--s2); }
+.sysconfirm-card h3 { margin: 0; }
+.sysdo { margin: 0; padding-left: 18px; display: grid; gap: var(--s2); }
+.sysc { opacity: .9; }
+.systotal { font-size: 16px; }
+.sysbtns { display: flex; justify-content: flex-end; gap: var(--s2); }
+.sysbtns .btn { min-height: 44px; min-width: 96px; }
+.sevicon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, .08); }
+.sevcard.yellow .sevicon { background: rgba(255, 190, 60, .18); color: var(--warn); } .sevcard.red .sevicon { background: rgba(255, 90, 90, .2); color: var(--bad); }
+.sevicon svg, .systab svg { width: 20px; height: 20px; }
+.systab { display: inline-flex; align-items: center; gap: 8px; }
+.systab svg { opacity: .85; }
+.sysmini { display: flex; gap: 6px; margin-top: 8px; }
+.sevchip.red { background: var(--bad-weak); color: var(--bad); } .sevchip.yellow { background: var(--warn-weak); color: var(--warn); }
+.sevcard { border-radius: 14px; padding: 12px 14px; border-left-width: 0; box-shadow: inset 4px 0 0 var(--line, #3a4150); }
+.sevcard.red { box-shadow: inset 4px 0 0 var(--bad); } .sevcard.yellow { box-shadow: inset 4px 0 0 var(--warn); }
+.sysbody { gap: var(--s3); }
+.sevgo { border-radius: 999px; padding: 0 20px; }
+@media (max-width: 640px) {
+  .systab .tabname { display: none; } .systab.on .tabname { display: inline; } .systab { padding: 10px 12px; }
+  .sevcard { grid-template-columns: auto 1fr auto; } .sevicon { width: 34px; height: 34px; }
+  .sysmodal { width: 100vw; height: 100vh; border-radius: 0; border: 0; }
+  .sysmodal-head { padding: var(--s2) var(--s3); } .systabs { padding: 0 var(--s2); } .sysbody { padding: var(--s2); }
+  .sevword { display: none; }
+}
+.sevnofix { grid-column: 3 / 5; max-width: 260px; font-size: var(--fs-sm); opacity: .7; text-align: right; }
+@media (max-width: 640px) { .sevnofix { grid-column: 2 / 4; max-width: none; text-align: left; } }
