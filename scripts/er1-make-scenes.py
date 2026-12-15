@@ -16,7 +16,7 @@ t['wall'] = {'show': True, 'side': 'back', 'color': '#dcd7cc'}
 t['person'] = {'show': True, 'height': 1750, 'side': 'right'}
 t['camera'] = {'dist': 2700, 'az': float(sys.argv[1]) if len(sys.argv) > 1 else -42.0, 'el': 22, 'zoom': 0.54}
 json.dump(d, open('research/visual/er1/scenes/fig1.json', 'w'), indent=1)
-lo = copy.deepcopy(d); lo['name'] += ' (low angle, long lens)'; lo['tanks'][0]['camera'] = {'dist': 5200, 'az': t['camera']['az'], 'el': 7, 'zoom': 0.54 * 5200 / 2700}
+lo = copy.deepcopy(d); lo['name'] += ' (low angle, long lens)'; lo['tanks'][0]['camera'] = {'dist': 5200, 'az': t['camera']['az'], 'el': 7, 'zoom': 0.8}
 json.dump(lo, open('research/visual/er1/scenes/fig1-low.json', 'w'), indent=1)
 for nm, base in (('fig1-noperson', d), ('fig1-low-noperson', lo)):
     x = copy.deepcopy(base); x['name'] += ', no person'; x['tanks'][0]['person']['show'] = False

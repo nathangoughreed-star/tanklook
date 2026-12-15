@@ -568,7 +568,7 @@ function addStand(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const custom = S.stand.style === 'custom', ring = custom ? tableRing(T, S.stand.table) : offsetRing(T, t); // custom: the table's top and placement, built as a cabinet
   const runs = custom ? dirs.flatMap(d => edgeRuns(ring, d)) : dirs.flatMap(d => facingRuns(T, t, d));
   if (tankView.standOpen) { addOpenCabinet(sc, ring, dirs, runs, top, h, fin.color, wf); return; }
-  sc.add(shadedPrism(ring, top - h, top, FX.roomform ? tone(fin.color, 0.85) : fin.color, { finish: wf, seed: 1 }));
+  sc.add(shadedPrism(ring, top - h, top, FX.roomform ? tone(fin.color, 0.7) : fin.color, { finish: wf, seed: 1 }));
   addDoors(sc, runs, top, h, fin.color, wf);
 }
 
@@ -634,7 +634,7 @@ function addDoors(sc: THREE.Scene, runs: P[][], top: number, h: number, color: n
     const len = runLength(r); if (len < 2 * inset + 40) continue;
     for (const [s0, s1, hs] of [[inset, len / 2 - gap, len / 2 - 45], [len / 2 + gap, len - inset, len / 2 + 45]]) {
       const back = subRun(r, s0, s1), face = proud(back, DOOR_T), line = proud(back, DOOR_T + 0.6);
-      sc.add(shadedSolid(wallGeometry(back, face, y0, y1), FX.roomform ? tone(color, 1.14) : color, { finish: wf, vertical: true, seed: 20 + di++ })); // roomform: the doors a little lighter than the carcass behind them (the drawn seam lines are not there to separate them)
+      sc.add(shadedSolid(wallGeometry(back, face, y0, y1), FX.roomform ? tone(color, 1.04) : color, { finish: wf, vertical: true, seed: 20 + di++ })); // roomform: the doors a little lighter than the carcass behind them (the drawn seam lines are not there to separate them)
       for (const y of [y0, y1]) for (let i = 0; i < line.length - 1; i++) pts.push(...at(line[i], y), ...at(line[i + 1], y));
       for (const p of [line[0], line[line.length - 1]]) pts.push(...at(p, y1), ...at(p, y0));
       if (hs - 6 < s0 || hs + 6 > s1) continue;

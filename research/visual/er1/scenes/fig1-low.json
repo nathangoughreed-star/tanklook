@@ -13,7 +13,7 @@
     "dist": 5200,
     "az": -42.0,
     "el": 7,
-    "zoom": 1.04
+    "zoom": 0.8
    },
    "render": {
     "edge": "a2c",
