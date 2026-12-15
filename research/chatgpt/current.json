@@ -1147,11 +1147,11 @@
     },
     "R387": {
       "next": "claude",
-      "action": "ER1 results in (er1-room-form 650297e9e): pictures to Nathan, then the result review",
+      "action": "Make the four approved room changes the default (Nathan 12-15 \"yes all four\"), then the result review",
       "state": "executing",
-      "stage": "verifying",
+      "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-15T21:10:38Z",
       "objective": "OBJ-visual-realism",
       "evidence": [
         "branch er1-room-form 650297e9e",
@@ -1739,6 +1739,22 @@
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R391": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "blocking",
+      "action": "carry the plan review request to ChatGPT",
+      "question": "Please give ChatGPT the plan review request for the accounting rule and paste its answer back.",
+      "recommendation": "Carry it; nothing is built before the answer.",
+      "reason": "plan reviews go by hand in this project",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-15T21:10:38Z",
+      "evidence": [
+        "research/audits/accounting-rule-plan-2026-12-15.md"
       ]
     }
   },
