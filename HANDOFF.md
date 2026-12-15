@@ -142,6 +142,10 @@ Source: research/visual-review-qa-2026-12-02.md and the Phase 2 PDF (YourArium_P
 
 ## Lane sections (current)
 
+## C41 -> C42: coordinator handoff (2026-12-15; request R381-R385; branch c41)
+State, decisions and open items are in `prompts/coordinator-42.md` (read it first). Landed this stretch (live 5688): QA37/QA38/QA39/QA41, BB5, PL10 (crypt stalk colour), RV2 live review page, GC1 cheap CO2 (multi-unit), RV3 movement tuning + tap hit marker, two-slot browser lock. In flight: weekly price sweep, IMP1 communication contract (result review next), PV1 price-reliability plan (waits for the validated plan-review route). Nathan's words for each are in research/requests.md R376-R385 and research/decisions.md.
+
+
 ## MG5 -> MG6: gills for all fish, mouth for large fish only (2026-12-02; lane MG5, continued by MG6; request R-mouth; branch claude/charming-mestorf-6d9252)
 State: oscar mouth APPROVED by Nathan (12-02). On main/queued: oscar polish + auto-registration (`ready/charming-mestorf-6d9252-d27bf56e`, queued first), gate 2 first pass betta + neon + `branchio` channel (`ready/charming-mestorf-6d9252-5e65f894`), scope note (`...-d589de5c`). Check `git branch -r | grep -E "ready|failed"` for what landed. Notes: research/mg2-gate1.md (MG3 polish, MG5, MG5 gate 2, Scope decision); stills research/screens/MG5/.
 Decisions (Nathan 12-02): gill work for ALL fish; mouth work (jaw, lips, lining) only for larger fish (about 2.5 in and up); the oscar is the reference. Neon (1.5 in) keeps its mouth data but its jaw/lip cut turns off; betta (about 2.6 in) keeps mouth on for now, revisit after Nathan sees it in a normal tank. mg1-prototype-reference (breath.ts, uv.x zones, rate 1.9 Hz x (60/L)^0.25) stays a FALLBACK for fish without anatomy; never both on one fish.
