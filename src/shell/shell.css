@@ -1126,3 +1126,4 @@ button.pctedit:disabled { cursor: default; }
 }
 .sevnofix { grid-column: 3 / 5; max-width: 260px; font-size: var(--fs-sm); opacity: .7; text-align: right; }
 @media (max-width: 640px) { .sevnofix { grid-column: 2 / 4; max-width: none; text-align: left; } }
+.sevwhy { margin-top: 4px; } .sevwhy summary { cursor: pointer; font-size: var(--fs-sm); opacity: .7; }
