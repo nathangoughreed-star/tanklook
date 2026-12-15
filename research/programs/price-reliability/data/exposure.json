@@ -1,0 +1,32 @@
+{
+ "variants_with_url": 694,
+ "priced": 570,
+ "unpriced": 124,
+ "unreadable_variants": 367,
+ "unreadable_and_unpriced": 75,
+ "unreadable_and_priced": 292,
+ "age_all_priced": {
+  "15-30 d": 341,
+  "31-60 d": 229
+ },
+ "age_priced_unreadable": {
+  "31-60 d": 219,
+  "15-30 d": 73
+ },
+ "age_priced_by_host": {
+  "amazon.com": {
+   "31-60 d": 104
+  },
+  "petco.com": {
+   "15-30 d": 35,
+   "31-60 d": 90
+  },
+  "bulkreefsupply.com": {
+   "15-30 d": 215
+  },
+  "petsmart.com": {
+   "15-30 d": 70,
+   "31-60 d": 5
+  }
+ }
+}
