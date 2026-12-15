@@ -966,23 +966,21 @@
       "objective": "OBJ-r302-backlog"
     },
     "R315": {
-      "next": "claude",
-      "action": "B-16 queued (ready/pr1-price-override-56896f-beedaf49e): verified in the preview (override, total, undo, reload); live check after deploy",
-      "state": "executing",
+      "next": "none",
+      "action": "B-16 price override landed; live check 7d01b4884 (build 4746), dogfood row 9a9489370. Closed by C42 from git.",
+      "state": "finished",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T05:38:01Z",
-      "question": "Approve the Browser preview in the Claude app so PR1 can screenshot the Your own prices panel and queue B-16?",
-      "recommendation": "Approve; PR1 then verifies and queues in one step",
+      "verified": "2026-12-15T18:00:00Z",
       "objective": "OBJ-r302-backlog"
     },
     "R316": {
-      "next": "claude",
-      "action": "lane FM1 implementing (R302 backlog under R312)",
-      "state": "executing",
+      "next": "none",
+      "action": "FM1 lane work landed on main (B-14 bcf11279e, B-25 88ef1f100, R324 entries merged). Closed by C42 from git.",
+      "state": "finished",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T03:07:41Z",
+      "verified": "2026-12-15T18:00:00Z",
       "objective": "OBJ-r302-backlog"
     },
     "R312": {
@@ -995,12 +993,12 @@
       "objective": "OBJ-r302-backlog"
     },
     "R317": {
-      "next": "claude",
-      "action": "PE1: B-23 stage 1 (shade plants stay, advisory instead of replacement)",
-      "state": "executing",
+      "next": "none",
+      "action": "PE1 B-23 stage 1 landed; live check 0b5fadbed (B-12, B-13, B-23 s1 pass). Closed by C42 from git.",
+      "state": "finished",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T05:41:23Z",
+      "verified": "2026-12-15T18:00:00Z",
       "objective": "OBJ-r302-backlog"
     },
     "R318": {
@@ -1054,30 +1052,30 @@
       "objective": "OBJ-r302-backlog"
     },
     "R323": {
-      "next": "claude",
-      "action": "B-25 (ready/...8c7046829) and B-14 (ready/...bcf11279e) queued with screenshots; B-24/27/26 entry ready/...0d771365e on the train; live check next",
-      "state": "executing",
+      "next": "none",
+      "action": "B-25 (88ef1f100) and B-14 (bcf11279e) on main; B-24/27/26 entry merged by the train. Closed by C42 from git.",
+      "state": "finished",
       "stage": "implementing",
-      "blocker": "R316 lands first",
-      "verified": "2026-12-06T07:06:50Z",
+      "blocker": null,
+      "verified": "2026-12-15T18:00:00Z",
       "objective": "OBJ-r302-backlog"
     },
     "R324": {
-      "next": "claude",
-      "action": "B-30/B-31 on the merge train, B-32 writeup queued (ba6c367c5); then live visual checks",
-      "state": "background",
+      "next": "none",
+      "action": "B-30/B-31 merged, B-32 writeup f782c5b2f on main. Closed by C42 from git.",
+      "state": "finished",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T08:57:44Z",
+      "verified": "2026-12-15T18:00:00Z",
       "objective": "OBJ-r302-backlog"
     },
     "R325": {
-      "next": "claude",
-      "action": "B-33 measured: L6-R1 one clock NOT triggered (pose steps even on light scenes; heavy-scene unevenness from swayDue throttle). Report research/chatgpt/PO1-B33-cadence-2026-12-06.md, entry ready/po1-b33-567e649c8, packet 3 on PR #3",
-      "state": "background",
+      "next": "none",
+      "action": "B-33 measured and report landed (PO1-B33-cadence-2026-12-06.md); background job finished. Closed by C42 from git.",
+      "state": "finished",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T08:00:54Z",
+      "verified": "2026-12-15T18:00:00Z",
       "objective": "OBJ-r302-backlog"
     },
     "R326": {
