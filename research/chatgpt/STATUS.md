@@ -1,10 +1,11 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-15T20:59:53.684Z by `node scripts/status.mjs`. Source revision: origin/main 9dbb16b3 (Build 5779). Live: build 5779 (9dbb16b3, 2026-12-15), = main.
+Generated 2026-12-15T21:04:03.496Z by `node scripts/status.mjs`. Source revision: origin/main 9dbb16b3 (Build 5779). Live: build 5779 (9dbb16b3, 2026-12-15), = main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)
-- ready/ (waiting to land): 1
+- ready/ (waiting to land): 2
   - ready/c42-63fdee957 @ 63fdee957 (2026-12-15): Merge remote-tracking branch 'origin/main' into c42
+  - ready/youthful-mclaren-b5d5bd-768be2bd2 @ 768be2bd2 (2026-12-15): Merge origin/main into QA40 branch (keep R389 kit price span and my System Eval...
 - failed/ not on main: 76 of 98 failed/ entries (the rest are already on main). Newest 12 (reason: the entry's CI run or `scripts/queue-wait.sh`; commit subject shown):
   - failed/price-sweep-2026-12-14-6537f56ef @ e77a98e74 (2026-12-15): queue failed: price-sweep-2026-12-14-6537f56ef
   - failed/worktree-agent-aad7dbef06b8f8c6a-3c7616cc6 @ 10a04da29 (2026-12-15): queue failed: worktree-agent-aad7dbef06b8f8c6a-3c7616cc6

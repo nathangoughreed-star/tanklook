@@ -29,6 +29,11 @@ Temperatures in the app's data are in C; give both C and F. "Stored" is what the
 3. **For a TIP:** final wording, one line, plain English.
 4. **Tag each finding** measured / documented observation / inferred / estimated parameter. Write "no source" where there is none. Never guess a number.
 
+5. **Applies when:** tank type (fresh / marine; brackish is not modelled) and life stage (juvenile / adult), needed for 4 and 5.
+6. **Tested by:** temperature, pH, dGH, or none. Flow, oxygen and turnover are not modelled today, so a claim about them is a TIP unless a usable number exists. Say if salinity would be needed.
+7. **Outside the range:** the colour outside the preferred range and outside the acceptable range, separately. Say whether the answer should differ when the tank is outside because of the room or tap water (something to add: yellow, with the fix) or because the person chose that target (choices clash: red).
+Number the findings (W-1, W-2, ...) so each table row can cite one.
+
 Points where the sources matter most:
 - **Brackish (4, 5):** specific gravity by life stage, and whether fresh water for life is documented to harm (5) or only less good (4). The app has fresh and salt tanks and no brackish setting, so say what a truthful line is for a fresh tank AND for a marine tank.
 - **Oxygen and current (3, 8, 9):** is there any usable number (turnover per hour, flow speed, dissolved oxygen)? If hobby turnover figures are only convention, say so.
@@ -39,4 +44,4 @@ Points where the sources matter most:
 Code, other families, new species, our renderer. Public sources only; nothing private is in this request.
 
 ## How the result is used
-The answer is saved as `research/bio/care-needs-water.md` with its sources and tags. QA40 then fills a rule-or-tip table for these nine lines in which every row cites a finding in that file. **Nothing is built from it until Nathan has seen the results.**
+The answer is saved as `research/bio/care-needs-water.md` with its sources and tags. QA40 then fills a rule-or-tip table for these nine lines (`research/chatgpt/QA40-care-needs-water-table-<date>.md`, agreed with QA40 12-15) in which every row cites a finding in that file. **Nothing is built from it until Nathan has seen the results.**

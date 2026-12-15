@@ -204,11 +204,11 @@
       "next": "claude",
       "state": "capacity",
       "blocker": "priority 4 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-15T22:10:00Z",
+      "verified": "2026-12-15T21:03:51Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "note": "not started per git; no Nathan go-ahead on record: coordinator to confirm before it counts as ready",
+      "note": "Nathan: \"yes, after the RX1 merge\" (requests.md R142); batch 1 (5 species) landed",
       "action": "Backfill the rest of the older species (batch 1 of 5 species landed)"
     },
     "R7": {
@@ -340,11 +340,11 @@
       "next": "claude",
       "state": "capacity",
       "blocker": "priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-15T22:10:00Z",
+      "verified": "2026-12-15T21:03:51Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); remaining movers (pleco/oto/ADF/axolotl) not tracked as authorized work",
+      "note": "Nathan 11-24: \"then add it in for relevant species\"; gulping landed for the first group, live check not recorded",
       "action": "Add air gulping to the remaining species (plecos, oto, ADF, axolotl) where the research supports it"
     },
     "R148": {
@@ -986,12 +986,15 @@
     },
     "R312": {
       "next": "claude",
-      "action": "standing backlog objective; C35 assigns next unblocked item as lanes finish",
-      "state": "executing",
-      "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-06T03:09:28Z",
-      "objective": "OBJ-r302-backlog"
+      "action": "Standing backlog objective: next items follow the owed-work order of 12-15",
+      "state": "capacity",
+      "stage": "approved",
+      "blocker": "standing objective; was marked executing since 12-06 with no lane",
+      "verified": "2026-12-15T21:03:51Z",
+      "objective": "OBJ-r302-backlog",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
     },
     "R317": {
       "next": "none",
@@ -1008,7 +1011,7 @@
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-15T21:20:00Z",
+      "verified": "2026-12-15T21:03:51Z",
       "decision": "D4 yes with all your recs (decisions.md 12-06)",
       "objective": "OBJ-r302-backlog",
       "evidence": [
@@ -1118,16 +1121,20 @@
       "objective": "OBJ-articulation"
     },
     "R329": {
-      "next": "claude",
-      "action": "PX1: fold targets into performance.md, per-platform reference-tank measurement plan; adaptive quality behind flags",
-      "state": "executing",
+      "next": "unknown",
+      "action": "",
+      "state": "unverified",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T18:48:54Z",
+      "verified": "2026-12-15T21:03:51Z",
       "question": "Lower-end performance target: which hardware should TankLook stay smooth on (e.g. a 5-year-old laptop with integrated graphics, a mid phone, or only desktop PCs)?",
       "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer.",
       "decision": "Nathan 12-06: provisional minimum-supported targets (Iris Xe i5-1135G7 / M1 / A54 / iPhone 11 / Tab A9+ / iPad 9; UHD 620 stretch); typical 30 FPS, stress 20 FPS, p95 <=50/<=75 ms; research/programs/hardware-targets.md",
-      "objective": "OBJ-performance"
+      "objective": "OBJ-performance",
+      "note": "12-15 audit: was marked executing since 12-06; no PX1 lane found running, what remains is not checked",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
     },
     "R330": {
       "next": "chatgpt",
@@ -1140,12 +1147,16 @@
     },
     "R387": {
       "next": "claude",
-      "action": "ER1 room form study (flagged variants, pictures, measured cost) and ER2 in-water inventory running; one package to Nathan next",
+      "action": "ER1 results in (er1-room-form 650297e9e): pictures to Nathan, then the result review",
       "state": "executing",
-      "stage": "implementing",
+      "stage": "verifying",
       "blocker": null,
-      "verified": "2026-12-15T19:05:00Z",
-      "objective": "OBJ-visual-realism"
+      "verified": "2026-12-15T21:03:51Z",
+      "objective": "OBJ-visual-realism",
+      "evidence": [
+        "branch er1-room-form 650297e9e",
+        "research/programs/visual-realism.md"
+      ]
     },
     "R386": {
       "next": "claude",
@@ -1153,7 +1164,7 @@
       "stage": "approved",
       "blocker": null,
       "action": "Design lane KT1: keep tree in Discover and the other change tools, with pictures for Nathan; no build before his yes",
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T21:03:51Z"
     },
     "R268": {
       "next": "claude",
@@ -1164,7 +1175,7 @@
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T21:03:51Z"
     },
     "R369": {
       "next": "claude",
@@ -1175,7 +1186,7 @@
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T21:03:51Z"
     },
     "R267": {
       "next": "claude",
@@ -1186,7 +1197,7 @@
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T22:10:00Z"
+      "verified": "2026-12-15T21:03:51Z"
     },
     "R210": {
       "next": "claude",
@@ -1197,7 +1208,7 @@
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T22:10:00Z"
+      "verified": "2026-12-15T21:03:51Z"
     },
     "R180": {
       "next": "claude",
@@ -1208,7 +1219,7 @@
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T22:10:00Z"
+      "verified": "2026-12-15T21:03:51Z"
     },
     "R273": {
       "next": "claude",
@@ -1219,7 +1230,7 @@
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T22:10:00Z"
+      "verified": "2026-12-15T21:03:51Z"
     },
     "R389": {
       "next": "none",
@@ -1227,7 +1238,7 @@
       "stage": "live",
       "action": "",
       "blocker": null,
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T21:03:51Z"
     },
     "R388": {
       "next": "none",
@@ -1235,7 +1246,7 @@
       "stage": "live",
       "action": "",
       "blocker": null,
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T21:03:51Z"
     },
     "R390": {
       "next": "system",
@@ -1243,7 +1254,492 @@
       "stage": "queued",
       "action": "merge queue entry c42-63fdee957, then live check",
       "blocker": null,
-      "verified": "2026-12-15T21:20:00Z"
+      "verified": "2026-12-15T21:03:51Z"
+    },
+    "R168": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Is the final product name YourArium or Urquarium?",
+      "recommendation": "YourArium: the domain yourarium.com is already bought.",
+      "reason": "11-09 he chose Yourarium, 11-26 \"I think we are going with Urquarium\"; asked again 12-15",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R98": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Should all the gear be redrawn from product photos? You put this on hold 11-18 to revisit that Friday.",
+      "recommendation": "Not now: do it after the room and stand realism work.",
+      "reason": "hold lapsed 11-20 with nobody asking; about 94 visible looks",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R188": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Rebuild more plants the way the swords were rebuilt (Java fern, crypts, ozelot sword, vallisneria)?",
+      "recommendation": "Yes, as the plant part of the visual realism objective, one plant first.",
+      "reason": "his words 11-27: \"Maybe we could do this with other plants next\"",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R189": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Start a short study on how to stand apart from Aquascaper Studio?",
+      "recommendation": "Yes, as a one-page comparison and a lead message, before launch.",
+      "reason": "his words 11-27: \"code red need for differentiation\"; only his verdicts were recorded",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R167": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Which competitor screens looked too alike to you? (first of eight questions in research/ai-tells/audit.md section 5)",
+      "recommendation": "Answer only the first; the rest can follow from it.",
+      "reason": "audit finished, questions never put to him plainly",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R205": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Run the species sheet queue b11 on your PC?",
+      "recommendation": "When convenient; it needs your ChatGPT session.",
+      "reason": "prompts written 11-27",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R206": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Run the species sheet queue b12 on your PC?",
+      "recommendation": "After b11.",
+      "reason": "prompts written 11-28",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R237": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Make the belly-view sheets for the Siamese algae eater, oto and common pleco?",
+      "recommendation": "Yes, with the b11 sheets; it unblocks the sucker-mouth fix.",
+      "reason": "bristlenose method done first",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R239": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Go ahead with small fin motion and ray shading so fins look less like flat cutouts?",
+      "recommendation": "Yes: motion first, then ray shading; no full per-ray geometry.",
+      "reason": "proposed 12-01; part may already be covered by later fin work, to be checked first",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R275": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Which invertebrate looks wrong to you first: hermit crab, marine snails, or something else?",
+      "recommendation": "Hermit crab.",
+      "reason": "his ask 12-02; audit sheet made",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R347": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "After a retry, should the recovery copy from another browser tab stay, or is it fine that it goes?",
+      "recommendation": "Fine that it goes; fix the document. No data is lost.",
+      "reason": "12-09 QA12 and its repeat",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R279": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Look at the quick-turn trial for danio-type fish (off by default) and say keep or drop?",
+      "recommendation": "Look at it together with the R326 to R328 movement decisions.",
+      "reason": "built 12-03",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R277": {
+      "next": "none",
+      "state": "superseded",
+      "stage": "superseded",
+      "action": "",
+      "note": "covered by R326 (reader check 12-15)",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R143": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Apply the six onboarding rules to the older species together with R142; multi-angle photos missing for the 8 marine fish",
+      "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R190": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "implementing",
+      "action": "Remaining Behind Glass cues: moss on rock and wood, denser planting, small-fish school at the back (depth haze needs his side-by-side yes)",
+      "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R272": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "implementing",
+      "action": "V18 water depth: off since 12-06 (no approval on record, fails on blackwater); redo as a flagged variant inside OBJ-visual-realism",
+      "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R348": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Discover preview header shows the old cost without saying so: label it",
+      "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R215": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "implementing",
+      "action": "Room realism continues as R387 (ER1 room form study); RR4 to RR6 are folded into it",
+      "objective": "OBJ-visual-realism",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R373": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "implementing",
+      "action": "QA40: merge queue entry 768be2bd2, live check, then one dogfood item for Nathan (?checkmgr, off)",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R379": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "merged",
+      "action": "Live check of the RV3 movement tuning and tap marker on tanklook.com",
+      "blocker": "one scripted browser check, batched with the next live checks",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R380": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "merged",
+      "action": "Live check of the RV3 movement tuning and tap marker on tanklook.com",
+      "blocker": "one scripted browser check, batched with the next live checks",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R353": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: gudgeon fix and QA22 correction landed (build 5761); whether the sweep of other models is complete is not checked",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R381": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: PV1 investigation: outcome not checked",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R385": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: part of the review communication work; whether both points landed is not checked",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R331": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: standing plant texture objective; what remains is not checked",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R171": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: stone landed under R213; sand and gear finish not found; from a strategy review, his yes not found",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R172": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: lazy loading landed; the 800 KB target is not met; his yes to that target not found",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R170": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: offered, his pick not found",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R175": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: offered, his pick not found",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R207": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R238": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R252": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: list kept by BH2, remaining items not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R332": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R42": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: no commit under its number, not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R283": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: deferred until measured; ChatGPT spec, no yes from Nathan",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R284": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: deferred until measured; ChatGPT spec, no yes from Nathan",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R286": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: measurement-gated; may have been dropped by the PO1 work",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
