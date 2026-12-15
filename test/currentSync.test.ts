@@ -5,7 +5,7 @@ import { reviewVerdict, lifecycle, freshnessFlag, usableBranches, validationOuts
 const H = 3.6e6, NOW = Date.parse('2026-12-04T12:00:00Z'), ago = (h: number) => new Date(NOW - h * H).toISOString();
 const ok = { github: 'ok' };
 const marker = (o: any = {}) => ({ report: 'research/x.md', revision: 'rev1', implementation: 'abcd1234ef', ...o });
-const comment = (o: any = {}) => ({ id: 1, created: ago(1), issue: 3, app: 'chatgpt-codex-connector', markers: [marker()], ...o });
+const comment = (o: any = {}) => ({ id: 1, created: ago(1), issue: 3, app: 'chatgpt-codex-connector', author: 'nathangoughreed-star', markers: [marker()], ...o });
 const ctx = (o: any = {}) => ({ report: 'research/x.md', currentBlob: 'B', currentRevisionBlob: (r: string) => (r === 'rev1' || r === 'rev2' ? 'B' : 'OLD'), implShas: [], sources: ok, ...o });
 
 describe('review completion', () => {
@@ -90,7 +90,7 @@ describe('queue references', () => {
 import { exactReviewMatch } from '../scripts/current-sync-lib.mjs';
 describe('dependency watcher: exact review match', () => {
   const want = { report: 'research/x.md', revision: 'abcdef12', implementation: '12345678' };
-  const c = (o: any = {}) => ({ id: 9, created: ago(1), issue: 3, app: 'chatgpt-codex-connector', markers: [{ report: 'research/x.md', revision: 'abcdef1234567', implementation: '1234567890abc' }], ...o });
+  const c = (o: any = {}) => ({ id: 9, created: ago(1), issue: 3, app: 'chatgpt-codex-connector', author: 'nathangoughreed-star', markers: [{ report: 'research/x.md', revision: 'abcdef1234567', implementation: '1234567890abc' }], ...o });
   it('matches only the exact report, revision prefix and implementation prefix on PR#3 from the trusted app', () => {
     expect(exactReviewMatch([c()], want)).toMatchObject({ id: 9 });
     expect(exactReviewMatch([c({ markers: [{ report: 'research/x.md', revision: 'abcdef1234567', implementation: '99999999' }] })], want)).toBeNull();
