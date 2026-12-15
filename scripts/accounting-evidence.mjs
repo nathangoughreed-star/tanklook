@@ -1,10 +1,11 @@
 // Gathers the EVIDENCE that account() (scripts/ledger-lib.mjs) is judged on: the only I/O in R391 accounting. Read-only; writes nothing.
-//   gatherAccounting({ read(path) -> text|null, git(args[]) -> text|null, now: ISO, upstream: 'origin/main', live: {sha}|null, sinceDays })
+//   gatherAccounting({ read(path) -> text|null, git(args[], stdinText?) -> text|null, now: ISO, upstream: 'origin/main', live: {sha}|null, sinceDays })
 // returns { commitments: [{ commitment, evidence }], meta: { sourceTime, sourceRevision, readErrors } }. The same object is printed by
 // `node scripts/status.mjs --json` (key accounting.commitments), so another reader can replay account() on exactly these arguments.
 import { parseRequests, parseCurrent, classifyCurrent, idConflicts, shasIn, account, projectAccounting, ACCOUNTING_LIMITS } from './ledger-lib.mjs';
 
 const RID = /\bR\d{1,3}\b/g;
+const isCode = f => !(f.startsWith('research/') || f.startsWith('prompts/') || f.endsWith('.md')); // the one test for "this commit changed code"
 
 export function gatherAccounting({ read, git, now, upstream = 'origin/main', live = null, sinceDays = 14 }) {
   const readErrors = [];
@@ -22,29 +23,57 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
 
   // git facts, per id: code commits naming it (recent), and failed/ commits whose content is not on the upstream
   const sinceIso = new Date(nowMs - sinceDays * 86400000).toISOString();
-  const onUp = new Set(gitOk ? lines(['rev-list', upstream, `--since=${sinceIso}`]) : []);
+  const onUp = new Set(gitOk ? lines(['rev-list', upstream]) : []); // every commit on the upstream, one call (membership replaces a merge-base per sha)
   const commitsBy = new Map();
   if (gitOk) for (const c of (git(['log', '--all', `--since=${sinceIso}`, `--until=${now}`, '--format=@@%H|%aI|%s', '--name-only']) || '').split('@@').slice(1)) {
     const [h, ...fs] = c.trim().split('\n'); const [sha, at, ...sub] = h.split('|'); const subject = sub.join('|');
-    const work = fs.filter(Boolean).some(f => !(f.startsWith('research/') || f.startsWith('prompts/') || f.endsWith('.md')));
+    const work = fs.filter(Boolean).some(isCode);
     for (const r of new Set(subject.match(RID) || [])) (commitsBy.get(r) || commitsBy.set(r, []).get(r)).push({ sha, at, subject, work, onMain: onUp.has(sha) });
   }
-  const mainSubjects = new Set(gitOk ? lines(['log', upstream, '--format=%s', '--since=2026-11-01']) : []);
+  const mainBySubject = new Map(); // subject -> commits on the upstream (since 11-01): the only place a copy of a failed commit's patch is looked for
+  if (gitOk) for (const l of lines(['log', upstream, '--format=%H|%s', '--since=2026-11-01'])) { const i = l.indexOf('|'); (mainBySubject.get(l.slice(i + 1)) || mainBySubject.set(l.slice(i + 1), []).get(l.slice(i + 1))).push(l.slice(0, i)); }
+  const mainSubjects = { has: x => mainBySubject.has(x) };
   const readyTips = gitOk ? lines(['for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/ready/']) : [];
-  const failedBy = new Map();
-  if (gitOk) for (const ref of lines(['for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin/failed/'])) {
-    for (const l of lines(['cherry', '-v', upstream, ref])) {
-      const [sign, sha, ...sub] = l.split(' '); const subject = sub.join(' ');
-      if (sign !== '+' || /^(queue failed|Merge )/.test(subject)) continue;
-      const at = (git(['log', '-1', '--format=%aI', sha]) || '').trim() || null;
-      const inReady = readyTips.some(t => git(['merge-base', '--is-ancestor', sha, t]) !== null);
-      for (const r of new Set(subject.match(RID) || [])) (failedBy.get(r) || failedBy.set(r, []).get(r)).push({ ref: ref.replace('origin/', ''), sha, at, subject, content: inReady ? 'in-ready' : 'not-on-main', titleOnMain: mainSubjects.has(subject) });
-    }
+  const inReady = new Set(); // commits a queued entry carries that the upstream does not: one rev-list per ready tip
+  for (const t of readyTips) for (const c of lines(['rev-list', t, `^${upstream}`])) inReady.add(c);
+  const inReadyArr = [...inReady], failedRaw = [];
+  // Failed branches in a FIXED number of git calls (a call costs about half a second on the shared PC; one per ref took 50 s):
+  // one log gives the whole graph, dates and files of everything failed/ holds that the upstream lacks; the refs' reach is walked here;
+  // one diff-tree + one patch-id decide "content already on main" (what `git cherry` did per ref), against upstream commits with the same subject.
+  const failedTips = gitOk ? lines(['for-each-ref', '--format=%(refname:short) %(objectname)', 'refs/remotes/origin/failed/']).map(l => l.split(' ')) : [];
+  const graph = new Map();
+  if (failedTips.length) for (const c of (git(['log', '--format=@@%H|%P|%aI|%s', '--name-only', `^${upstream}`, ...failedTips.map(t => t[1])]) || '').split('@@').slice(1)) {
+    const [h, ...fs] = c.split('\n'); const [sha, par, at, ...sub] = h.split('|');
+    graph.set(sha, { sha, parents: par.split(' ').filter(Boolean), at, subject: sub.join('|'), files: fs.map(x => x.trim()).filter(Boolean), work: fs.map(x => x.trim()).filter(Boolean).some(isCode) });
   }
+  const cand = [...graph.values()].filter(c => Date.parse(c.at) <= nowMs && c.parents.length < 2 && !/^(queue failed|Merge )/.test(c.subject));
+  // a copy of a patch on the upstream has the same file set: index upstream commits (since the oldest candidate) by file set, then patch-id only the matches
+  const key = fs => [...fs].sort().join('\n');
+  const twins = new Map();
+  if (cand.length) {
+    const since = new Date(Math.min(...cand.map(c => Date.parse(c.at))) - 86400000).toISOString();
+    for (const c of (git(['log', upstream, '--no-merges', `--since=${since}`, '--format=@@%H', '--name-only']) || '').split('@@').slice(1)) { const [h, ...fs] = c.split('\n'); const f = fs.map(x => x.trim()).filter(Boolean); if (f.length) (twins.get(key(f)) || twins.set(key(f), []).get(key(f))).push(h.trim()); }
+  }
+  const pid = new Map(); // sha -> patch id
+  const ids = [...new Set(cand.filter(c => c.files.length && twins.has(key(c.files))).flatMap(c => [c.sha, ...twins.get(key(c.files))]))];
+  if (ids.length) { const patches = git(['diff-tree', '--stdin', '-p', '-r'], ids.join('\n') + '\n'); if (patches != null) for (const l of (git(['patch-id'], patches + '\n') || '').split('\n')) { const [id, sha] = l.split(' '); if (sha) pid.set(sha, id); } }
+  const landed = c => { const mine = pid.get(c.sha); return !!mine && (twins.get(key(c.files)) || []).some(m => pid.get(m) === mine); }; // content on main
+  for (const [ref, tip] of failedTips) {
+    const seen = new Set(), stack = [tip];
+    while (stack.length) { const x = stack.pop(); if (seen.has(x) || !graph.has(x)) continue; seen.add(x); stack.push(...graph.get(x).parents); }
+    for (const c of [...cand].reverse()) if (seen.has(c.sha) && !landed(c)) failedRaw.push({ ref: ref.replace('origin/', ''), sha: c.sha, subject: c.subject, at: c.at, work: c.work });
+  }
+  const failedBy = new Map();
+  for (const f of failedRaw) for (const r of new Set(f.subject.match(RID) || [])) (failedBy.get(r) || failedBy.set(r, []).get(r)).push({ ref: f.ref, sha: f.sha, at: f.at || null, work: f.work, subject: f.subject, content: inReady.has(f.sha) ? 'in-ready' : 'not-on-main', titleOnMain: mainSubjects.has(f.subject) });
   const conflicts = idConflicts(requests);
-  const isOnMain = s => gitOk && git(['merge-base', '--is-ancestor', s, upstream]) !== null;
-  const has = s => gitOk && git(['cat-file', '-t', s]) === 'commit';
-  const isLive = s => !!live?.sha && has(live.sha) && git(['merge-base', '--is-ancestor', s, live.sha]) !== null;
+  const upArr = [...onUp], isOnMain = s => gitOk && upArr.some(c => c.startsWith(s));
+  // which row shas exist: one cat-file --batch-check for all of them
+  const rowShas = [...new Set(requests.flatMap(r => shasIn([r.shaCol, r.merged, r.liveCol].join(' '))))];
+  const known = new Set(); // (full oids)
+  if (gitOk && rowShas.length) for (const l of (git(['cat-file', '--batch-check'], rowShas.join('\n') + '\n') || '').split('\n')) { const m = /^(\S+) commit /.exec(l); if (m) known.add(m[1]); }
+  const knownArr = () => [...known], has = s => gitOk && (known.has(s) || knownArr().some(k => k.startsWith(s)) || (!rowShas.includes(s) && git(['cat-file', '-t', s]) === 'commit'));
+  const liveArr = live?.sha && has(live.sha) ? lines(['rev-list', live.sha]) : null;
+  const isLive = s => !!liveArr && liveArr.some(c => c.startsWith(s));
   const lanes = (() => { try { return JSON.parse(laneText || '{}').lanes || []; } catch { return []; } })().map(l => l.id);
   const laneOf = r => { const w = String(r?.chat || '').match(/\b[A-Z]{1,3}\d{1,3}\b/g) || []; return w.find(x => lanes.includes(x)) || w[0] || null; };
 

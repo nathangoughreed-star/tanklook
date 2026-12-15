@@ -302,7 +302,7 @@ export function account(commitment, ev = {}) {
   };
   if (!Number.isFinite(nowMs)) return item('unaccounted', 'check', 'none', 'no usable evidence.now: nothing can be dated, so nothing is concluded');
   const entryEvidence = ok && Array.isArray(entry.evidence) ? entry.evidence.map(String) : [];
-  const recordedCheck = entryEvidence.find(x => /^research\/audits\//.test(x));
+  const recordedCheck = entryEvidence.find(x => /^research\/audits\/request-audit-[^/]*\.md$/.test(x)) // only a coordinator's request audit; a review or any other file there does not count;
   const dateOf = t => ms(t);
   const rowMs = rowDate(row?.asked || (/^\d{2}-\d{2}$/.test(row?.ask || '') ? row.ask : ''), nowMs); // a row misfiled in a 4-cell table carries its date in the ask cell
   const loggedSince = Number.isFinite(rowMs) && rowMs >= Date.parse(L.start + 'T00:00:00Z');
@@ -312,7 +312,8 @@ export function account(commitment, ev = {}) {
   const newestFailed = open.reduce((m, f) => Math.max(m, dateOf(f.at) || 0), 0);
   const newer = commits.filter(c => c.work && dateOf(c.at) > newestFailed);
   const recent = commits.filter(c => c.work && (nowMs - dateOf(c.at)) / 3.6e6 < L.recentHours).sort((a, b) => dateOf(b.at) - dateOf(a.at));
-  const builtNote = open.length ? `built work not on main (${[...new Set(open.map(f => f.ref))].slice(0, 2).join(', ')}${newer.length ? `; ${newer.length} newer commit(s) for ${id} do not contain it` : ''})` : '';
+  const codeOpen = open.filter(f => f.work !== false); // a failed commit with no code in it is a records merge, not built work
+  const builtNote = open.length ? `${codeOpen.length ? 'built work' : 'records'} not on main (${[...new Set(open.map(f => f.ref))].slice(0, 2).join(', ')}${newer.length ? `; ${newer.length} newer commit(s) for ${id} do not contain it` : ''})` : '';
 
   // 1. his words or a successor close it; superseded is not completed
   if (ok && (state === 'superseded' || state === 'abandoned')) {
@@ -336,8 +337,9 @@ export function account(commitment, ev = {}) {
   const owed = ok && entry.next === 'claude' && ['capacity', 'ready'].includes(state) && authorizedStage;
   const confirmable = owed && !!recordedCheck && !gitDown && !(def && (def.valid || def.stale)); // a stale deferral is re-checked, not declared neglected
   if (missing.length || titleOnly.length) {
+    if (ok && state === 'nathan-decision') return item('waiting', 'check', 'reported', `question to him, still open: ${clip(entry.question || entry.action, 120)}; owner nathan; also ${missing.length ? builtNote : 'a same-title match on main that is not proof'}`, entry.verified); // an open question is never hidden by a failed branch
     const why = missing.length ? builtNote : `the same title is on main but the content is not proven (${[...new Set(titleOnly.map(f => f.ref))].slice(0, 2).join(', ')}); a matching title is not a landing`;
-    if (missing.length && confirmable) return item('unaccounted', 'neglected', 'observed', `${why}; owed to him and checked by a coordinator (${recordedCheck}); ${def ? def.why : 'no deferral'}`, entry.verified);
+    if (missing.some(f => f.work !== false) && confirmable) return item('unaccounted', 'neglected', 'observed', `${why}; owed to him and checked by a coordinator (${recordedCheck}); ${def ? def.why : 'no deferral'}`, entry.verified);
     return item('unaccounted', 'check', missing.length ? 'observed' : 'conflicting', why);
   }
   if (ev.discrepancies?.length) return item('unaccounted', 'check', 'conflicting', `records contradict git: ${clip(ev.discrepancies.join('; '), 200)}`, ok ? entry.verified : null);

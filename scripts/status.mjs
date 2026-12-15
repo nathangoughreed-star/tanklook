@@ -11,7 +11,7 @@ async function accounting({ offline }) {
   let live = null;
   if (!offline) { try { const r = await fetch('https://tanklook.com/version.json?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(5000) }); if (r.ok) live = await r.json(); } catch { /* unknown, reported as a read error */ } }
   const read = p => { try { return readFileSync(p, 'utf8'); } catch { return null; } };
-  const g = a => { try { return execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 27 }).trim(); } catch { return null; } };
+  const g = (a, input) => { try { return execFileSync('git', a, { input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], maxBuffer: 1 << 27 }).trim(); } catch { return null; } };
   return runAccounting(gatherAccounting({ read, git: g, now: new Date().toISOString(), live }));
 }
 

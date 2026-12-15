@@ -97,6 +97,25 @@ describe('delivery evidence', () => {
   });
 });
 
+describe('failed commits without code, open questions, and what counts as a coordinator check', () => {
+  it('a failed commit with no code is "records not on main", never "built work"', () => {
+    const i = run({ row: row(), entry: E({ state: 'executing', blocker: null, verified: hoursAgo(300) }), failed: [failedRef({ work: false })] });
+    expect(i.group).toBe('check'); expect(i.reason).toMatch(/records not on main/); expect(i.reason).not.toMatch(/built work/);
+    expect(run({ row: row(), entry: E({ state: 'executing', blocker: null, verified: hoursAgo(300) }), failed: [failedRef({ work: true })] }).reason).toMatch(/built work not on main/);
+    expect(run({ row: row(), entry: E({ blocker: 'capacity' }), failed: [failedRef({ work: false })] }).group).not.toBe('neglected'); // a records merge never confirms neglect
+  });
+  it('a valid nathan-decision stays "waiting" with its question even when a failed branch makes the group "check"', () => {
+    const q = E({ state: 'nathan-decision', next: 'nathan', decision: 'blocking', question: 'Ship the default?', blocker: null });
+    for (const failed of [[failedRef({ work: false })], [failedRef()], [failedRef({ titleOnMain: true })]]) { const i = run({ row: row(), entry: q, failed }); expect([i.disposition, i.group]).toEqual(['waiting', 'check']); expect(i.reason).toMatch(/Ship the default\?/); }
+  });
+  it('only a request audit counts as the coordinator check: a review file under research/audits does not', () => {
+    const bad = E({ blocker: 'capacity', evidence: ['research/audits/R391-plan-2-review-2026-12-15.md'] });
+    expect(run({ row: row(), entry: bad }).group).toBe('check');
+    expect(run({ row: row(), entry: { ...bad, evidence: ['research/audits/request-audit-2026-12-15.md'] } }).group).toBe('neglected');
+    expect(run({ row: row(), entry: { ...bad, evidence: ['research/audits/other/request-audit-x.md'] } }).group).toBe('check');
+  });
+});
+
 describe('not neglected: completion, cancellation, deferral, linked work, continuation', () => {
   it('real completion with evidence', () => { expect(run({ row: row(), entry: E({ state: 'finished', stage: 'live', next: 'none', action: '', evidence: ['abc1234 on origin/main and live'] }) }).disposition).toBe('completed'); });
   it('a valid deferral (reason, place, re-confirmed) is listed as waiting its turn; the 14 day limit and a generic reason send it to check', () => {

@@ -735,6 +735,7 @@
       "ref": "failed/stoic-noyce-5ebfde-2ffec610",
       "sha": "59acb1df5e968a918649a101231b18597a6e7159",
       "at": "2026-12-04T10:44:59-05:00",
+      "work": true,
       "subject": "LM2 (R229): tune the light model to in-water evidence: wall-image weight 0.7 -> 0, generic LED x1.15 (src/data/lightTune.json); tiered reference, scan, LOO, impact, report",
       "content": "not-on-main",
       "titleOnMain": false
@@ -743,6 +744,7 @@
       "ref": "failed/stoic-noyce-5ebfde-2ffec610",
       "sha": "bfc2fe2b54b0908236f3e71243af71af179830dd",
       "at": "2026-12-04T10:46:12-05:00",
+      "work": false,
       "subject": "R229 current: LM2 queued",
       "content": "not-on-main",
       "titleOnMain": false
@@ -751,6 +753,7 @@
       "ref": "failed/stoic-noyce-5ebfde-59acb1df",
       "sha": "59acb1df5e968a918649a101231b18597a6e7159",
       "at": "2026-12-04T10:44:59-05:00",
+      "work": true,
       "subject": "LM2 (R229): tune the light model to in-water evidence: wall-image weight 0.7 -> 0, generic LED x1.15 (src/data/lightTune.json); tiered reference, scan, LOO, impact, report",
       "content": "not-on-main",
       "titleOnMain": false
@@ -839,6 +842,7 @@
       "ref": "failed/c29-r267-53125a15",
       "sha": "53125a153b34e3f1a14569f93bb0f898df3fe8b6",
       "at": "2026-12-02T08:03:37-05:00",
+      "work": false,
       "subject": "requests: R267 delete pre-build-B fish models (Nathan 12-02). Docs only.",
       "content": "not-on-main",
       "titleOnMain": false
@@ -847,6 +851,7 @@
       "ref": "failed/om1-delete-pre-b-09b1de26",
       "sha": "23bc693665e73e3febd63d157047bc75a0fc2ed4",
       "at": "2026-12-02T08:30:13-05:00",
+      "work": true,
       "subject": "R267: delete the pre-build-B fish models; hold the two unapproved build-B fish",
       "content": "not-on-main",
       "titleOnMain": false
@@ -855,6 +860,7 @@
       "ref": "failed/om1-delete-pre-b-09b1de26",
       "sha": "d245c9f5e51d2fc15808d59bb5b6650454e4ba13",
       "at": "2026-12-02T09:10:01-05:00",
+      "work": true,
       "subject": "R267 queue fix: held fish stay valid rows in fishBehavior tests; finishedRange table regenerated",
       "content": "not-on-main",
       "titleOnMain": false
@@ -863,6 +869,7 @@
       "ref": "failed/om1-delete-pre-b-09b1de26",
       "sha": "09b1de261d9ae6a82291de6cdc08096f16c3b89e",
       "at": "2026-12-02T09:56:31-05:00",
+      "work": true,
       "subject": "R267 queue fix 2: hold moves from SPECIES to scope.ts speciesInScope (data tables keep held fish); engine tables regenerated for build-B sizing",
       "content": "not-on-main",
       "titleOnMain": false
@@ -871,6 +878,7 @@
       "ref": "failed/om1-delete-pre-b-23bc6936",
       "sha": "23bc693665e73e3febd63d157047bc75a0fc2ed4",
       "at": "2026-12-02T08:30:13-05:00",
+      "work": true,
       "subject": "R267: delete the pre-build-B fish models; hold the two unapproved build-B fish",
       "content": "not-on-main",
       "titleOnMain": false
@@ -879,6 +887,7 @@
       "ref": "failed/om1-delete-pre-b-25a44f4a",
       "sha": "23bc693665e73e3febd63d157047bc75a0fc2ed4",
       "at": "2026-12-02T08:30:13-05:00",
+      "work": true,
       "subject": "R267: delete the pre-build-B fish models; hold the two unapproved build-B fish",
       "content": "not-on-main",
       "titleOnMain": false
@@ -887,6 +896,7 @@
       "ref": "failed/om1-delete-pre-b-25a44f4a",
       "sha": "d245c9f5e51d2fc15808d59bb5b6650454e4ba13",
       "at": "2026-12-02T09:10:01-05:00",
+      "work": true,
       "subject": "R267 queue fix: held fish stay valid rows in fishBehavior tests; finishedRange table regenerated",
       "content": "not-on-main",
       "titleOnMain": false
@@ -895,6 +905,7 @@
       "ref": "failed/om1-delete-pre-b-25a44f4a",
       "sha": "09b1de261d9ae6a82291de6cdc08096f16c3b89e",
       "at": "2026-12-02T09:56:31-05:00",
+      "work": true,
       "subject": "R267 queue fix 2: hold moves from SPECIES to scope.ts speciesInScope (data tables keep held fish); engine tables regenerated for build-B sizing",
       "content": "not-on-main",
       "titleOnMain": false
@@ -903,6 +914,7 @@
       "ref": "failed/om1-delete-pre-b-25a44f4a",
       "sha": "f7537a43d544ac4dee93b5ec72c7ebcc8517d0c8",
       "at": "2026-12-02T10:58:15-05:00",
+      "work": false,
       "subject": "R267 queue fix 3: calibration fit (rounds 1-3a) re-blessed on the regenerated engine tables: g 0.9426 -> 0.9145, f 1.0074 -> 1.0099 (live fish sized by their build-B look)",
       "content": "not-on-main",
       "titleOnMain": false
@@ -911,6 +923,7 @@
       "ref": "failed/om1-delete-pre-b-d245c9f5",
       "sha": "23bc693665e73e3febd63d157047bc75a0fc2ed4",
       "at": "2026-12-02T08:30:13-05:00",
+      "work": true,
       "subject": "R267: delete the pre-build-B fish models; hold the two unapproved build-B fish",
       "content": "not-on-main",
       "titleOnMain": false
@@ -919,6 +932,7 @@
       "ref": "failed/om1-delete-pre-b-d245c9f5",
       "sha": "d245c9f5e51d2fc15808d59bb5b6650454e4ba13",
       "at": "2026-12-02T09:10:01-05:00",
+      "work": true,
       "subject": "R267 queue fix: held fish stay valid rows in fishBehavior tests; finishedRange table regenerated",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1018,6 +1032,7 @@
       "ref": "failed/sq1-stand-bay-74d52873",
       "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
       "at": "2026-12-02T08:46:36-05:00",
+      "work": true,
       "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1026,6 +1041,7 @@
       "ref": "failed/sq1-stand-bay-a630e88a",
       "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
       "at": "2026-12-02T08:46:36-05:00",
+      "work": true,
       "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1034,6 +1050,7 @@
       "ref": "failed/sq1-stand-bay-a630e88a",
       "sha": "b0cddc372a3028a3552bab229b47875f48b873fc",
       "at": "2026-12-02T08:59:59-05:00",
+      "work": true,
       "subject": "R268: drop the budget bump (OM1's deletions freed room; first tank 1237 KB)",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1042,6 +1059,7 @@
       "ref": "failed/sq1-stand-bay-a630e88a",
       "sha": "f0c6cc8cb98529093f27aa6977e6a3c17d19f7f3",
       "at": "2026-12-02T09:00:40-05:00",
+      "work": true,
       "subject": "R268: keep the 1352 KB first-tank budget (Nathan 12-02: 'keep the 1352')",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1050,6 +1068,7 @@
       "ref": "failed/sq1-stand-bay-a630e88a",
       "sha": "62026af3c82946807153c980f4632408896f7175",
       "at": "2026-12-02T11:02:53-05:00",
+      "work": true,
       "subject": "R268: sf.test pins the generic closed cabinet (the default stand is now an open-bay one); CI shard 5 failed on it",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1058,6 +1077,7 @@
       "ref": "failed/sq1-stand-bay-a630e88a",
       "sha": "a630e88a5c8a9ecc504bf1738fc4d50072934c0d",
       "at": "2026-12-02T13:16:23-05:00",
+      "work": true,
       "subject": "R268: standInside keeps the whole-cabinet room (sump default sizing unchanged; CI shard 3 sump.test failed on the bay-limited room). Bay still limits gear placement.",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1066,6 +1086,7 @@
       "ref": "failed/sq1-stand-bay-b0cddc37",
       "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
       "at": "2026-12-02T08:46:36-05:00",
+      "work": true,
       "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1074,6 +1095,7 @@
       "ref": "failed/sq1-stand-bay-b0cddc37",
       "sha": "b0cddc372a3028a3552bab229b47875f48b873fc",
       "at": "2026-12-02T08:59:59-05:00",
+      "work": true,
       "subject": "R268: drop the budget bump (OM1's deletions freed room; first tank 1237 KB)",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1082,6 +1104,7 @@
       "ref": "failed/sq1-stand-bay-cd50b621",
       "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
       "at": "2026-12-02T08:46:36-05:00",
+      "work": true,
       "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1090,6 +1113,7 @@
       "ref": "failed/sq1-stand-bay-cd50b621",
       "sha": "b0cddc372a3028a3552bab229b47875f48b873fc",
       "at": "2026-12-02T08:59:59-05:00",
+      "work": true,
       "subject": "R268: drop the budget bump (OM1's deletions freed room; first tank 1237 KB)",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1098,6 +1122,7 @@
       "ref": "failed/sq1-stand-bay-cd50b621",
       "sha": "f0c6cc8cb98529093f27aa6977e6a3c17d19f7f3",
       "at": "2026-12-02T09:00:40-05:00",
+      "work": true,
       "subject": "R268: keep the 1352 KB first-tank budget (Nathan 12-02: 'keep the 1352')",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1106,6 +1131,7 @@
       "ref": "failed/sq1-stand-bay-cd50b621",
       "sha": "62026af3c82946807153c980f4632408896f7175",
       "at": "2026-12-02T11:02:53-05:00",
+      "work": true,
       "subject": "R268: sf.test pins the generic closed cabinet (the default stand is now an open-bay one); CI shard 5 failed on it",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1114,6 +1140,7 @@
       "ref": "failed/sq1-stand-bay-f0c6cc8c",
       "sha": "74d528738c354273f3702fb7b7bb8a33dbbe1e5a",
       "at": "2026-12-02T08:46:36-05:00",
+      "work": true,
       "subject": "R268: gear in an open-shelf cabinet or shelved frame stand fits the bay (under the shelf, on it, else beside + Checks note); first-tank budget 1350 -> 1352 KB",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1122,6 +1149,7 @@
       "ref": "failed/sq1-stand-bay-f0c6cc8c",
       "sha": "b0cddc372a3028a3552bab229b47875f48b873fc",
       "at": "2026-12-02T08:59:59-05:00",
+      "work": true,
       "subject": "R268: drop the budget bump (OM1's deletions freed room; first tank 1237 KB)",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1130,6 +1158,7 @@
       "ref": "failed/sq1-stand-bay-f0c6cc8c",
       "sha": "f0c6cc8cb98529093f27aa6977e6a3c17d19f7f3",
       "at": "2026-12-02T09:00:40-05:00",
+      "work": true,
       "subject": "R268: keep the 1352 KB first-tank budget (Nathan 12-02: 'keep the 1352')",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1340,6 +1369,7 @@
       "ref": "failed/amazing-cray-df51a3-01b97648",
       "sha": "d0ceec22d6aab4c3a1acc58de8ddf3774eaf8b18",
       "at": "2026-12-02T11:51:58-05:00",
+      "work": true,
       "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
       "content": "not-on-main",
       "titleOnMain": true
@@ -1348,6 +1378,7 @@
       "ref": "failed/amazing-cray-df51a3-614f3cdb",
       "sha": "d0ceec22d6aab4c3a1acc58de8ddf3774eaf8b18",
       "at": "2026-12-02T11:51:58-05:00",
+      "work": true,
       "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
       "content": "not-on-main",
       "titleOnMain": true
@@ -1356,6 +1387,7 @@
       "ref": "failed/amazing-cray-df51a3-ad2ace65",
       "sha": "d0ceec22d6aab4c3a1acc58de8ddf3774eaf8b18",
       "at": "2026-12-02T11:51:58-05:00",
+      "work": true,
       "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
       "content": "not-on-main",
       "titleOnMain": true
@@ -1364,6 +1396,7 @@
       "ref": "failed/amazing-cray-df51a3-ad2ace65",
       "sha": "ad2ace654efe5be78a12ae2723aa096ca632fe7b",
       "at": "2026-12-03T09:39:18-05:00",
+      "work": true,
       "subject": "V18: depth absorption (hybrid) on by default; GPU within noise (+-0.5 ms, 60 alternating pairs, 3 scenes), first-tank 1240 KB (R272)",
       "content": "not-on-main",
       "titleOnMain": true
@@ -1372,6 +1405,7 @@
       "ref": "failed/amazing-cray-df51a3-d0ceec22",
       "sha": "d0ceec22d6aab4c3a1acc58de8ddf3774eaf8b18",
       "at": "2026-12-02T11:51:58-05:00",
+      "work": true,
       "subject": "V18: ?fx=absorb experiment (off by default): per-channel exp(-sigma*path) replaces the VF6 depth shift and the flat filter + veil; sheet OFF vs ON (R272)",
       "content": "not-on-main",
       "titleOnMain": true
@@ -1431,6 +1465,7 @@
       "ref": "failed/inspiring-bartik-6b156f-547f33fa",
       "sha": "65a661d858d88b3664cf2224409f6cf96149e53e",
       "at": "2026-12-02T11:37:43-05:00",
+      "work": true,
       "subject": "VH (R273): contact-footprint scoring diagnostic, stacked generated rocks stay over their support",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1439,6 +1474,7 @@
       "ref": "failed/inspiring-bartik-6b156f-5b4bb272",
       "sha": "65a661d858d88b3664cf2224409f6cf96149e53e",
       "at": "2026-12-02T11:37:43-05:00",
+      "work": true,
       "subject": "VH (R273): contact-footprint scoring diagnostic, stacked generated rocks stay over their support",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1572,6 +1608,7 @@
       "ref": "failed/confident-turing-ebec66-717e328c",
       "sha": "40b616e9739cf5d0e31d5941634e746f4c86333a",
       "at": "2026-12-02T13:35:12-05:00",
+      "work": true,
       "subject": "BU1 (R275): animated CO2 mist, sponge filter plume, six catalogue bubbler ends (cylinder, ball, disc, wand, curtain, ceramic) with own bubble patterns, price guess + owner override",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1580,6 +1617,7 @@
       "ref": "failed/confident-turing-ebec66-85496efe",
       "sha": "40b616e9739cf5d0e31d5941634e746f4c86333a",
       "at": "2026-12-02T13:35:12-05:00",
+      "work": true,
       "subject": "BU1 (R275): animated CO2 mist, sponge filter plume, six catalogue bubbler ends (cylinder, ball, disc, wand, curtain, ceramic) with own bubble patterns, price guess + owner override",
       "content": "not-on-main",
       "titleOnMain": false
@@ -1588,6 +1626,7 @@
       "ref": "failed/confident-turing-ebec66-85496efe",
       "sha": "f1a7d6e8740550e6aaec6f2d40f840a8b92703a7",
       "at": "2026-12-02T13:41:13-05:00",
+      "work": true,
       "subject": "BU1 (R275): Bubbler end card in Equipment (choose the end, type your own price)",
       "content": "not-on-main",
       "titleOnMain": false
@@ -2712,6 +2751,7 @@
       "ref": "failed/worktree-agent-a1e22b442c5e8ec88-74bfa8245",
       "sha": "66ad8ca002929bd93212fc14b7696e1fedf947c3",
       "at": "2026-12-13T10:37:47-05:00",
+      "work": true,
       "subject": "PL7 (R369): round tapered stalks are the default (?roundstalk=0 turns off); cheaper tube for tiny leaves",
       "content": "not-on-main",
       "titleOnMain": false
