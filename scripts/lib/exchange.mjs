@@ -105,7 +105,7 @@ export function parseBody(body) {
     // reviewer MALFORMED-REQUEST NOTICE `<!-- swp-exchange-malformed job= type= request= seq= reason= -->`: never a reply, never a parse error; from the trusted reviewer it stops the automatic retry
     const mn = /<!--\s*swp-exchange-malformed\s+([^>]*?)-->/.exec(ln); if (mn) { const g = k => (new RegExp(`\\b${k}=(\\S+)`).exec(mn[1]) || [])[1] || null; notices.push({ job: g('job'), type: g('type'), request: g('request'), seq: g('seq') ? Number(g('seq')) : null, reason: g('reason') }); continue; }
     // reviewer CLAIM line `<!-- swp-exchange-claim request=<id> seq=<n> -->` (overlapping runs): recorded, never a reply, never malformed, never a verdict
-    const cl = /<!--\s*swp-exchange-claim\s+([^>]*?)-->/.exec(ln); if (cl) { claims.push({ request: (/request=(\S+)/.exec(cl[1]) || [])[1] || null, seq: Number((/seq=(\d+)/.exec(cl[1]) || [])[1]) || null }); continue; }
+    const cl = /^\s*<!--\s*swp-exchange-claim\s+([^>]*?)-->\s*$/.exec(ln) || /<!--\s*swp-exchange-claim\b/.exec(ln); if (cl) { claims.push(parseClaim(cl[1] || '')); continue; }
     if (!/swp-exchange(?![-\w])/.test(ln) || !/<!--/.test(ln)) continue;
     const named = { request: (/\brequest=([A-Za-z0-9._-]+)/.exec(ln) || [])[1] || null, job: (/\bjob=([A-Za-z0-9._-]+)/.exec(ln) || [])[1] || null }; // what a malformed marker NAMES, so a failed reply to a request is recognised
     const m = LINE_RE.exec(ln); if (!m) { malformed.push({ reason: 'swp-exchange marker must be on a line of its own', ...named }); continue; }
@@ -113,6 +113,14 @@ export function parseBody(body) {
     const v = validateMarker(p.attrs); if (v.ok) exchange.push(v.marker); else malformed.push({ reason: v.reason, ...named });
   }
   return { legacy, variants, exchange, malformed, claims, notices };
+}
+/** A VALID claim (WORKFLOW 3a lifecycle step 2): `<!-- swp-exchange-claim v=1 job= type= request= seq= binds= -->` on its own line. Anything else (old short form, no binds, extra fields)
+ *  is recorded as invalid and never counts as the review-active signal. -> {valid, job,type,request,seq,binds} | {valid:false} */
+export function parseClaim(attrText) {
+  const p = parseAttrs(String(attrText || '').trim()); if (p.error) return { valid: false };
+  const a = p.attrs; if (Object.keys(a).some(k => !['v', 'job', 'type', 'request', 'seq', 'binds'].includes(k))) return { valid: false };
+  const v = validateMarker({ ...a, role: 'request' }); if (!v.ok) return { valid: false };
+  const m = v.marker; return { valid: true, job: m.job, type: m.type, request: m.request, seq: m.seq, binds: m.binds };
 }
 /** The comment object every consumer uses (current-sync, dep-watch). `markers` stays the legacy-shaped list. */
 export function commentFromGithub(c, issue) {
@@ -258,10 +266,12 @@ export async function fetchReviewComments(fetchFn = globalThis.fetch) {
 }
 
 // ---------- ONE automatic retry, reconciled first (Nathan C3 2026-12-15; WORKFLOW 3a) ----------
-/** A trusted-author comment posted after the request that names it but carries no valid reply: the only OBSERVABLE sign that a review is running. */
-export function reviewActive(comments, req, submittedIso) {
-  // a trusted claim line counts as the review-active signal (wait ONE timeout, then retry: a claim from a run that died never blocks the retry)
-  return comments.some(c => isTrusted(c) && Date.parse(c.created) > Date.parse(submittedIso || 0) && (c.body || '').includes(req.request) && matchResponse([c], req)?.status !== 'validated');
+/** The only OBSERVABLE sign that a review is running: a VALID claim (see parseClaim), bounded in age. */
+export function reviewActive(comments, req, submittedIso, { nowMs = Date.now(), timeoutMin = DEFAULT_TIMEOUT_MIN } = {}) {
+  // The ONLY signal is a VALID claim (3a): trusted provenance, posted after the request, same job/type/request/seq and EVERY bind as the request (the rule a reply obeys),
+  // and no older than one timeout at reconcile time. Prose, malformed, quoted, stale, other-type/seq/revision claims never delay the retry.
+  return comments.some(c => isTrusted(c) && Date.parse(c.created) > Date.parse(submittedIso || 0) && nowMs - Date.parse(c.created) <= timeoutMin * 60000
+    && (c.claims || []).some(k => k.valid && k.job === req.job && k.type === req.type && k.request === req.request && k.seq === req.seq && !bindsOk(req, { binds: k.binds })));
 }
 /** Reconcile before any retry. Order: valid reply (answered) -> review active (wait one more timeout) -> superseded seq or newer bound revision -> retry exactly once.
  *  A retry keeps job/type/request/seq/binds and sets attempt 2: never delivered -> resend; delivered but unanswered -> re-announce (no new content). Attempt 2 timing out = BLOCKED. */
@@ -382,7 +392,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       const docKey = ['brief', 'plan', 'report'].find(k => k in req.binds), rpath = opt('report');
       const newerRevision = !!(rpath && docKey && (git(`log -1 --format=%H origin/main -- ${rpath}`) || req.binds[docKey]) && !shaMatch(git(`log -1 --format=%H origin/main -- ${rpath}`) || req.binds[docKey], req.binds[docKey]));
       const comments = await fetchReviewComments();
-      const d = reconcile({ req, revisionCheckable: !!(rpath && docKey), attempt: Number(opt('attempt') || 1), delivered: !!first, comments, superseded, newerRevision, active: reviewActive(comments, req, first?.submitted), extended: opt('extended') === '1' });
+      const d = reconcile({ req, revisionCheckable: !!(rpath && docKey), attempt: Number(opt('attempt') || 1), delivered: !!first, comments, superseded, newerRevision, active: reviewActive(comments, req, first?.submitted, { nowMs: Date.now(), timeoutMin: first?.timeoutMin ?? DEFAULT_TIMEOUT_MIN }), extended: opt('extended') === '1' });
       console.log(JSON.stringify({ key: req.key, seq: req.seq, ...d })); process.exit(d.code);
     } else if (cmd === 'in-flight' || cmd === 'wait-clear') {
       // in-flight: print the open requests (exit 0 when none, 9 when some). wait-clear: poll until none (zero model tokens), or exit 2 = BLOCKED (never submit, never resend).

@@ -288,22 +288,37 @@ describe('WORKFLOW 3a verdicts and provenance (QA-17 T6)', () => {
   });
 });
 
-describe('reviewer claim line (overlapping runs)', () => {
-  const claim = '<!-- swp-exchange-claim request=X1 seq=1 -->', rq = req('plan-review');
-  it('is ignored: no reply, not malformed, no verdict, no legacy/variant; quoted claims are invisible too', () => {
-    const p = parseBody(claim); expect(p.exchange).toEqual([]); expect(p.malformed).toEqual([]); expect(p.legacy).toEqual([]); expect(p.variants).toEqual([]);
-    expect(p.claims).toEqual([{ request: 'X1', seq: 1 }]);
-    expect(parseBody('> ' + claim).claims).toEqual([]);
-    expect(matchResponse([gh(claim)], rq)).toBeNull();
-    expect(gh(claim + '\n' + line('plan-review')).exchange).toHaveLength(1); // a real reply next to a claim still parses
+describe('reviewer claim line (overlapping runs): only a VALID claim is the review-active signal', () => {
+  const rq = req('plan-review'), SUB = '2026-12-15T11:00:00Z', NOW = Date.parse('2026-12-15T12:30:00Z');
+  const cl = (o: any = {}) => { const x: any = { ...rq, ...o }; return `<!-- swp-exchange-claim v=1 job=${x.job} type=${x.type} request=${x.request} seq=${x.seq} binds=${Object.entries(x.binds).map(([k, v]) => k + ':' + v).join(',')} -->`; };
+  const act = (body: string, o: any = {}, opt: any = {}) => { const c = gh(body, o); c.created = o.at ?? '2026-12-15T12:00:00Z'; return X.reviewActive([c], rq, SUB, { nowMs: NOW, timeoutMin: 240, ...opt }); };
+  it('is never a reply, a verdict or a parse error; quoted claims are invisible; the valid form parses with its binds', () => {
+    const p = parseBody(cl()); expect(p.exchange).toEqual([]); expect(p.malformed).toEqual([]); expect(p.legacy).toEqual([]); expect(p.variants).toEqual([]);
+    expect(p.claims).toEqual([expect.objectContaining({ valid: true, request: 'X1', seq: 1, type: 'plan-review', binds: rq.binds })]);
+    expect(parseBody('> ' + cl()).claims).toEqual([]);
+    expect(matchResponse([gh(cl())], rq)).toBeNull();
+    expect(gh(cl() + '\n' + line('plan-review')).exchange).toHaveLength(1);
+    expect(parseBody('<!-- swp-exchange-claim request=X1 seq=1 -->').claims).toEqual([{ valid: false }]);
   });
-  it('does not stop the retry (not an invalid reply); at most it is the review-active signal: wait ONE timeout, then retry (a dead run never blocks)', () => {
-    const c = gh(claim, { id: 5 }); c.created = '2026-12-15T11:00:00Z';
-    expect(X.reviewActive([c], rq, '2026-12-15T10:00:00Z')).toBe(true);
-    expect(X.reconcile({ req: rq, comments: [c], delivered: true, active: true })).toMatchObject({ action: 'wait' });
-    expect(X.reconcile({ req: rq, comments: [c], delivered: true, active: true, extended: true })).toMatchObject({ action: 'reannounce' });
-    expect(X.reconcile({ req: rq, comments: [c], delivered: true })).toMatchObject({ action: 'reannounce' });
-    expect(buildExchanges({ requests: [{ ...rq, packet: 'p', submitted: new Date().toISOString() }], comments: [c], nowMs: Date.now() })[0].status).toBe('sent');
+  it('D7: valid claim active; stale, before-request, untrusted, other type/seq/revision, old short form, quoted and prose are not', () => {
+    expect(act(cl())).toBe(true);
+    expect(act(cl(), {}, { nowMs: Date.parse('2026-12-15T16:01:00Z') })).toBe(false); // older than one timeout
+    expect(act(cl(), { at: '2026-12-15T10:59:00Z' })).toBe(false);
+    expect(act(cl(), { author: 'public-user' })).toBe(false);
+    expect(act(cl({ type: 'result-review', binds: binds['result-review'] }))).toBe(false);
+    expect(act(cl({ seq: 2 }))).toBe(false);
+    expect(act(cl({ binds: { ...rq.binds, plan: 'c'.repeat(40) } }))).toBe(false);
+    expect(act('<!-- swp-exchange-claim request=X1 seq=1 -->')).toBe(false);
+    expect(act('> ' + cl())).toBe(false);
+    expect(act('Working on X1 now.')).toBe(false);
+    expect(act('Request X1 is malformed: missing bind.')).toBe(false); // a prose notice is no signal at all
+    expect(act(cl({ binds: { plan: rq.binds.plan.slice(0, 12), base: rq.binds.base } }))).toBe(true); // 12+ hex prefix equals, as for a reply
+  });
+  it('a claim never stops the retry: valid -> wait ONE timeout (extended -> retry anyway), anything else -> retry', () => {
+    expect(X.reconcile({ req: rq, delivered: true, active: true })).toMatchObject({ action: 'wait' });
+    expect(X.reconcile({ req: rq, delivered: true, active: true, extended: true })).toMatchObject({ action: 'reannounce' });
+    expect(X.reconcile({ req: rq, delivered: true, active: false, comments: [gh(cl({ seq: 2 }))] })).toMatchObject({ action: 'reannounce' });
+    expect(buildExchanges({ requests: [{ ...rq, packet: 'p', submitted: new Date().toISOString() }], comments: [gh(cl())], nowMs: Date.now() })[0].status).toBe('sent');
   });
   it('a swp-exchange-malformed notice from the TRUSTED reviewer stops the retry (own state, operational issue, not escalated); untrusted, other request or other seq does not; never a reply or parse error', () => {
     const note = (o: any = {}, req = 'X1', extra = ' seq=1') => gh(`Request is malformed.\n<!-- swp-exchange-malformed job=yourarium type=plan-review request=${req}${extra} reason=missing-bind-base -->`, o);
@@ -372,12 +387,6 @@ describe('one automatic retry: reconcile first (QA-17 T7)', () => {
   });
   it('the retry also timing out is blocked: operational issue, no further resend, not escalated to Nathan', () => {
     expect(X.reconcile({ ...base, attempt: 2 })).toMatchObject({ action: 'none', state: 'blocked', operationalIssue: true, escalateToNathan: false });
-  });
-  it('the active-review signal is observable only as a trusted comment naming the request after submission, with no valid reply', () => {
-    const c = gh('Reviewing X1 now', { id: 4 }); c.created = '2026-12-15T11:00:00Z';
-    expect(X.reviewActive([c], rq, '2026-12-15T10:00:00Z')).toBe(true);
-    expect(X.reviewActive([c], rq, '2026-12-15T12:00:00Z')).toBe(false);
-    expect(X.reviewActive([{ ...c, author: 'x' }], rq, '2026-12-15T10:00:00Z')).toBe(false);
   });
   it('attempts collapse to ONE logical request; a second reply is a duplicate, never a second review; attempt 2 timeout is blocked with the operational issue', () => {
     const old = new Date(Date.now() - 5 * 3600e3).toISOString(), now = new Date().toISOString();
@@ -589,6 +598,15 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     expect(watchX('result-review', 'R383-rev-1', 1, `report:${sh.REP},impl:${sh.IMPL}`, [ghc(8, resp('verification', 'R383-ver-1', 1, vb))]).status).toBe(2);
   });
 
+  it('FINDINGS PROCESSING (evidence): an `action` reply is a valid receipt but keeps the gate open until the findings are disposed; accept may clear; info clears only on the coordinator record', () => {
+    const vb = `findings:F1,correction:${sh.IMPL},of:R383-rev-1`;
+    for (const [verdict, clears] of [['action', false], ['info', false], ['accept', true]] as const) {
+      const j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], [ghc(21, resp('verification', 'R383-ver-1', 1, vb, verdict))]).stdout);
+      expect(j.exchanges.find((e: any) => e.request === 'R383-ver-1'), verdict).toMatchObject({ status: 'validated', verdict, gate: { receipt: true, clears } });
+    }
+    expect(X.gateEffect('verification', 'action', { allDisposed: true }).clears).toBe(true); // only the coordinator's disposal record opens it
+  });
+
   it('ONE automatic retry: a timeout reconciles first, then re-announces once (attempt 2, same identity); a second timeout is BLOCKED, an operational issue, never resent, not escalated', () => {
     const before = packets().length;
     const r = submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'research', '--request', 'R383-retry-1', '--report', 'research/plan.md'], [], false, true);
@@ -651,7 +669,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     expect(r.status).toBe(2); expect(r.stderr).toMatch(/BLOCKED/); expect(packets().length).toBe(before);
   });
 
-  it('exit wakes the launcher: a detached watcher is a plain background job whose exit code and last stdout line carry the result', async () => {
+  it('COORDINATOR RESUMPTION (scratch proof): the watcher exit carries the reply to the launcher: a detached watcher is a plain background job whose exit code and last stdout line carry the result', async () => {
     const { spawn } = await import('node:child_process');
     const bindsStr = `plan:${sh.PLAN},base:${sh.C0}`;
     const child = spawn('node', ['scripts/dep-watch.mjs', 'exchange', '--job', 'yourarium', '--type', 'plan-review', '--request', 'R383-plan-1', '--seq', '2', '--binds', bindsStr, '--lane', 'IMP1', '--timeout-min', '5', '--poll-s', '30'], { cwd: work, env: env([ghc(9, resp('plan-review', 'R383-plan-1', 2, bindsStr, 'action'))]) });
