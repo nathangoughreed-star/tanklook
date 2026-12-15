@@ -801,15 +801,16 @@
     },
     "R296": {
       "stage": "live",
-      "next": "nathan",
-      "action": "Dogfood and check these: R35, R158, R164, R185, R186, R199, R299, R8, R85, R134, R135, R211, R215, R216 (report only what looks wrong), R303 (save bar/dot honest when storage is full; two tabs never overwrite each other), R304 (Keep/Discard on Save/Share with a growth preview open), R294/R295 (gear WeakRef), R309 (bamboo shark says 200 gal and no stock tank fits; arowana fits no stock tank), R310/R311 (axolotl now warns \"too aggressive\"; a \"would eat it\" line ends \"size cut-off is our estimate\")",
-      "state": "nathan-decision",
-      "decision": "optional",
+      "next": "none",
+      "action": "Nathan 12-14 accepted: look when convenient, report only what looks wrong; silence = fine, rows stay closed (event D-20261214172328-r29uxo)",
+      "state": "finished",
+      "decision": "accepted",
       "blocker": null,
-      "verified": "2026-12-06T02:34:52Z",
+      "verified": "2026-12-15T12:27:45Z",
       "evidence": [
         "all six merged and in live build f2035c71 or later (see each row)",
-        "R299 folded in 12-04 (ready/ai1-assistant-b0d72971)"
+        "R299 folded in 12-04 (ready/ai1-assistant-b0d72971)",
+        "Nathan accept_ai click D-20261214172328-r29uxo 2026-12-14T17:23Z"
       ],
       "question": "Dogfood and check these six shipped changes on the live site: R35 fish no longer wash out to white; R158 watch mode; R164 fish behavior and tap label; R185 substrate type-then-color picker and clown puke; R186 real substrate brands; R199 3D backgrounds. Anything wrong? Also R299: the plan-backed Haiku assistant (after it deploys: run npm run assistant:bridge, then open the printed link; steps in research/assistant/BRIDGE.md).",
       "recommendation": "Look at each on tanklook.com when convenient; tell me only what looks wrong. Silence means they are fine and the rows stay closed.",
