@@ -22,6 +22,9 @@ import { isSalt } from '../scene/stockEdit';
 import { SECTIONS, PHONE_TABS, MORE, COMES_IN, sectionOf, titleOf, railClick, escape, type SectionId } from './logic/sections';
 import type { Viewer } from '../render/viewer';
 import { Drawer } from './drawers';
+import { checkMgrOn } from '../scene/issues/checkmgr';
+import { evaluateTank } from '../scene/issues/evaluate';
+import { systemEvaluation } from '../scene/issues/merge';
 import { ViewCluster } from './view';
 import { PlumbSwitch, PlumbingView } from './plumbing';
 import { FsExit, useFs } from './fullscreen';
@@ -215,10 +218,11 @@ function WsBody({ id, tank, s8 }: { id: SectionId; tank: TankHost; s8: S8Host })
 
 function CheckBar({ m, on, onPick, head, pc }: { m: ChecksModel; on: CheckId | null; onPick: (id: CheckId) => void; head?: boolean; pc?: PropCost | null }) {
   const c = (id: CheckId, body: ComponentChildren) => (
-    <button type="button" class={`check${on === id ? ' on' : ''}`} aria-pressed={on === id} title={CHECKS.find(x => x.id === id)!.title} onClick={() => onPick(id)}>{body}</button>
+    <button type="button" class={`check${on === id ? ' on' : ''}`} aria-pressed={on === id} title={id === 'system' ? 'System Evaluation' : CHECKS.find(x => x.id === id)!.title} onClick={() => onPick(id)}>{body}</button>
   );
   const bar = (
     <div class={`checkbar${head ? ' head' : ' glass'}`} role="toolbar" aria-label="Checks">
+      {m.system ? <>{c('system', <><span class="lb">System Evaluation </span><Pill tone={m.system.counts.red ? 'bad' : m.system.counts.yellow ? 'warn' : 'ok'}>{m.system.counts.red || m.system.counts.yellow ? `${m.system.counts.red ? `${m.system.counts.red} red` : ''}${m.system.counts.red && m.system.counts.yellow ? ' · ' : ''}${m.system.counts.yellow ? `${m.system.counts.yellow} yellow` : ''}` : 'all clear'}</Pill></>)}<div class="vsep" /></> : null}
       {c('habitat', <><span class="lb">Habitat </span><Pill tone={m.habitat.pill.tone}>{m.habitat.pill.word}</Pill></>)}<div class="vsep" />
       {c('cost', m.cost && pc ? <><span class="pcfull"><span class="lb">This tank now </span><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span><span class="lb"> · With this idea </span><b>{pc.setup}</b><span class="dim"> · {pc.monthly} · {pc.minutes} ({pc.dSetup}, {pc.dMonthly}, {pc.dMinutes})</span></span><span class="pccompact" title={`Now ${m.cost.setup}; with this idea ${pc.setup} (${pc.dSetup}), ${pc.monthly}, ${pc.minutes}`}>{m.cost.setup} → <b>{pc.setup}</b></span></> : m.cost ? <><b>{m.cost.setup}</b><span class="dim"> · {m.cost.monthly} · {m.cost.minutes}</span></> : <span class="dim">No price yet</span>)}<div class="vsep" />
       {c('water', <><Icon name="drop" /> {m.water.temp} <Pill tone={m.water.pill.tone}>{m.water.pill.word}</Pill></>)}<div class="vsep" />
@@ -263,7 +267,11 @@ export function App({ store, viewHost, profile, preview, files, viewer }: AppPro
   // step 9: Compare = the Store's two tanks; each side gets its own checks (phone: one side's at a time)
   const split = store.scene.tanks.length > 1, [cmpSide, setCmpSide] = useState(0);
   const models = useMemo(() => split ? [0, 1].map(i => checksModel(store.scene.tanks[i], i, store.scene.units, profile())) : [], [slow, store, split]);
-  const model = useMemo(() => checksModel(store.tank, store.scene.active, store.scene.units, profile()), [slow, store]);
+  const model = useMemo(() => {
+    const m = checksModel(store.tank, store.scene.active, store.scene.units, profile());
+    if (checkMgrOn()) try { m.system = systemEvaluation(evaluateTank(store.scene, store.scene.active, { units: store.scene.units, P: profile() }), store.scene, store.scene.active); } catch { /* the old surfaces still work */ }   // QA40: ?checkmgr only
+    return m;
+  }, [slow, store]);
   // QA20 (?propcost): the proposal on view (Discover) priced as Apply will price it; null with the flag off, so nothing else changes
   const [onView, setOnView] = useState<Proposal | null>(null);
   const keepIdea = useRef(false);   // QA28: opening the cost drawer on a phone closes Discover, which clears the proposal on view; the drawer keeps it until it closes or a new one is shown

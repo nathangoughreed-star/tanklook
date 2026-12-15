@@ -28,7 +28,7 @@ const emptyAreas = <T,>(f: () => T) => Object.fromEntries(AREAS.map(a => [a, f()
 
 export function evaluateTank(scene: Scene, active: number, ctx: EvalCtx): Evaluation {
   const S = scene.tanks[active] ?? scene.tanks[0], us = ctx.units === 'in';
-  const m = checksModel(S, 0, ctx.units, ctx.P);
+  const m = checksModel(S, active, ctx.units, ctx.P);
   const byKey = new Map<string, Issue>(), order: Issue[] = [];
   const put = (key: string, mk: () => Omit<Issue, 'legacy'>, p: Placement) => {
     let i = byKey.get(key);
