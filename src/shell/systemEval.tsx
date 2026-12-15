@@ -8,8 +8,12 @@ import type { FixPlan } from './logic/noteFixes';
 import type { TankSetup } from '../scene/types';
 import type { UserProfile } from '../demand/types';
 import { Icon, Meter } from './ui';
+import type { IconName } from './icons';
+import type { Area } from '../scene/issues/model';
 import { Who } from './drawers';
 
+/** the same icons the left menu uses for the same things */
+const AREA_ICON: Record<Area | 'gauges', IconName> = { plants: 'plants', animals: 'animals', equipment: 'gear', tank: 'tank', water: 'drop', care: 'prefs', climate: 'sun', gauges: 'limits' };
 const WORD = { red: 'Red', yellow: 'Yellow', grey: 'Tip' } as const;
 const usd = (v: number) => `${v < 0 ? '-' : '+'}$${Math.abs(Math.round(v)).toLocaleString('en-US')}`;
 const mins = (v: number) => `${v < 0 ? '-' : '+'}${Math.abs(Math.round(v))} min/week`;
@@ -43,6 +47,7 @@ function Confirm({ plans, host, title, onNo }: { plans: FixPlan[]; host: SystemH
 function Card({ i, m, ask }: { i: AreaView['issues'][number]; m: ChecksModel; ask: (p: FixPlan[], t: string) => void }) {
   return (
     <div class={`sevcard ${i.severity}`} data-sev={i.severity} data-issue={i.id}>
+      <span class="sevicon" aria-hidden="true"><Icon name={AREA_ICON[i.area]} /></span>
       <div class="sevtext">
         <div class="sevmsg">{shortOf(i, m)}</div>
         {i.who?.length ? <div class="sevwho">{i.who.map(w => <span class="sevchip">{w}</span>)}</div> : null}
@@ -67,15 +72,15 @@ export function SystemModal({ m, host }: { m: ChecksModel; host: SystemHost }) {
     <div class="sysmodal-back" onClick={e => { if (e.target === e.currentTarget) host.onClose(); }}>
       <div class="sysmodal" role="dialog" aria-modal="true" aria-label="System Evaluation" data-system-modal>
         <div class="sysmodal-head">
-          <div><h2>System Evaluation</h2><div class="sysverdict" data-verdict>{v.verdict}</div></div>
+          <div><h2>System Evaluation</h2><div class="sysverdict" data-verdict>{v.verdict}</div><div class="sysmini"><span class="sevchip red">{v.red} red</span><span class="sevchip yellow">{v.yellow} yellow</span></div></div>
           <div class="sysmodal-actions">
             {allFixes.length > 1 ? <button type="button" class="btn primary" data-fixall="all" onClick={() => ask(allFixes, `Fix everything (${allFixes.length})`)}>Fix all ({allFixes.length})</button> : null}
             <button type="button" class="btn icon ghost" aria-label="Close" title="Close (Esc)" onClick={host.onClose}><Icon name="x" /></button>
           </div>
         </div>
         <div class="systabs" role="tablist" aria-label="Areas">
-          {v.areas.map(a => <button type="button" role="tab" aria-selected={current === a.area} class={`systab ${a.worst}${current === a.area ? ' on' : ''}`} data-tab={a.area} onClick={() => setTab(a.area)}>{a.title}{a.red + a.yellow ? <span class="bdg">{a.red + a.yellow}</span> : null}</button>)}
-          {gauges.length ? <button type="button" role="tab" aria-selected={current === 'gauges'} class={`systab${current === 'gauges' ? ' on' : ''}`} data-tab="gauges" onClick={() => setTab('gauges')}>Gauges</button> : null}
+          {v.areas.map(a => <button type="button" role="tab" aria-selected={current === a.area} class={`systab ${a.worst}${current === a.area ? ' on' : ''}`} data-tab={a.area} onClick={() => setTab(a.area)}><Icon name={AREA_ICON[a.area]} /><span class="tabname">{a.title}</span>{a.red + a.yellow ? <span class="bdg">{a.red + a.yellow}</span> : null}</button>)}
+          {gauges.length ? <button type="button" role="tab" aria-selected={current === 'gauges'} class={`systab${current === 'gauges' ? ' on' : ''}`} data-tab="gauges" onClick={() => setTab('gauges')}><Icon name={AREA_ICON.gauges} /><span class="tabname">Gauges</span></button> : null}
         </div>
         <div class="sysbody" role="tabpanel">
           {current === 'gauges' ? gauges.map(b => (
