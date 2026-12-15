@@ -226,9 +226,9 @@ function BubblerGroup({ store }: { store: Store }) {
   const cur = v.options.find(o => o.id === v.id);
   return (
     <Group title="Bubbler end" sum={cur ? cur.label : 'Plain stone'} open={open} onToggle={() => setOpen(!open)}>
-      <div class="row"><span class="lbl">End</span><span class="val"><select aria-label="Bubbler end" data-bubbler value={v.id} onChange={e => store.edit(s => setBubblerEnd(s, (e.target as HTMLSelectElement).value, v.usd))}>
+      <div class="row"><span class="lbl">End</span><span class="val"><select class="select" aria-label="Bubbler end" data-bubbler value={v.id} onChange={e => store.edit(s => setBubblerEnd(s, (e.target as HTMLSelectElement).value, v.usd))}>
         <option value="">Plain airstone</option>{v.options.map(o => <option value={o.id}>{o.label}</option>)}</select></span></div>
-      {cur ? <div class="row"><span class="lbl">Price</span><span class="val"><input type="number" min={0} step={0.5} data-bubbler-price placeholder={String(cur.guess)} value={v.usd ?? ''} aria-label="Your price for the bubbler end, dollars"
+      {cur ? <div class="row"><span class="lbl">Price</span><span class="val"><input class="input num" type="number" min={0} step={0.5} data-bubbler-price placeholder={String(cur.guess)} value={v.usd ?? ''} aria-label="Your price for the bubbler end, dollars"
         onChange={e => { const t = (e.target as HTMLInputElement).value; store.edit(s => setBubblerEnd(s, cur.id, t === '' ? undefined : Math.max(0, +t))); }} /></span><span class="unit">{v.usd === undefined ? `guess $${cur.guess}` : 'yours'}</span></div> : null}
       <div class="hint">{cur ? cur.note : 'Pick an end to change how the air bubbles: one column, a ball, a disc of six streams, a sheet along the glass, or a fine mist.'}</div>
     </Group>
