@@ -1,2 +1,3 @@
-0 ready/worktree-agent-aad7dbef06b8f8c6a-2fb3f07a8 ready/worktree-agent-aad7dbef06b8f8c6a-bca39f789
+0 ready/worktree-agent-aad7dbef06b8f8c6a-2fb3f07a8
+0 ready/worktree-agent-aad7dbef06b8f8c6a-bca39f789
 0 ready/worktree-agent-aad7dbef06b8f8c6a-38a581f65 ready/worktree-agent-aad7dbef06b8f8c6a-41629eb52
