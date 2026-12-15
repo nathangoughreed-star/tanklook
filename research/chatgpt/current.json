@@ -957,12 +957,12 @@
       "objective": "OBJ-r302-backlog"
     },
     "R314": {
-      "next": "claude",
-      "action": "B-13 and B-12 both on main (build 4688); verify on live per R296",
-      "state": "executing",
+      "next": "none",
+      "action": "B-13/B-12 on main (f432ca065, 01badc247); PE1 live check 0b5fadbed; verify items in R296 dogfood row",
+      "state": "finished",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T05:38:42Z",
+      "verified": "2026-12-15T12:31:44Z",
       "objective": "OBJ-r302-backlog"
     },
     "R315": {
