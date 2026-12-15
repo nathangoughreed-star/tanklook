@@ -1,26 +1,26 @@
-# R391-plan-1: independent plan review, one accounting rule for every commitment
+# R391-plan-2: independent plan review, one accounting rule for every commitment
 
-**Request identity.** Job: yourarium (Glass Box; public repository, public material only). Request: R391. Route: plan-and-result. **Phase: PLAN.** Request id: **R391-plan-1**. Date 2026-12-15. This is review 1 of 1 for this scope and phase, plus at most one in-scope correction. A result review is separate and comes after a build.
+**Request identity.** Job: yourarium (Glass Box; public repository, public material only). Request: R391. Route: plan-and-result. **Phase: PLAN.** Request id: **R391-plan-2**. Date 2026-12-15. It replaces R391-plan-1, which was prepared but never sent or reviewed. This is review 1 of 1 for this scope and phase, plus at most one in-scope correction. A result review is separate and comes after a build.
 **Transport: MANUAL.** Nathan carries this file to ChatGPT and brings the answer back. Nothing was posted.
 
 ## Pinned revisions
-- Plan revision: `915e7dd6480f83ef79264594a39af0c415d8544e` (`research/audits/accounting-rule-plan-2026-12-15.md`; its full text is in Appendix A, so this file can be reviewed on its own).
-- Base revision: `9dbb16b3aed68b486f4e9caf446be2a5bd426d8f` (origin/main). No implementation exists.
+- Plan revision: `0475b50eb7d1eda505ba568a5a4275be8ef1586d` (`research/audits/accounting-rule-plan-2026-12-15.md`; its full text is in Appendix A, so this file can be reviewed on its own).
+- Base revision: `80d320808dfaaab14466c014de7245ba829b2cd5` (origin/main). No implementation exists.
 - The backtest read the records at `63fdee957`.
 
 ## Evidence
 - Appendix A: the plan and the coverage table.
 - In the repository once this is merged: `research/audits/data/accounting-backtest.py` and `.json` (the script and its result for each of 390 rows), `research/audits/request-audit-2026-12-15.md` (the audit the test set comes from).
-- Code that would change: `scripts/current-sync-lib.mjs`, `scripts/current-sync.mjs`, `scripts/status.mjs`. Tests run: none, nothing is implemented. Known gaps are listed in the plan.
+- Code that would change: `scripts/current-sync-lib.mjs`, `scripts/current-sync.mjs`, `scripts/status.mjs`, `scripts/state-lib.mjs`, `scripts/ledger-lib.mjs`, and the dashboard classifier (`lib/humanize.mjs`, outside this repository; described in the plan, not readable by you). Tests run: none, nothing is implemented. Known gaps are listed in the plan.
 
 ## Questions (label every finding ACTION, material, or INFO)
 1. **The rule.** Is "accounted for by evidence, or listed as unaccounted" sound, and is it really one rule, or special cases under one name? Is any kind of dropped commitment missing from the stated blind spots?
-2. **Coverage.** Is 17 of 20 against 5 of 20 a fair comparison? The test set comes from an audit of the same records. What cheap check would expose drops that left no trace in them?
+2. **Coverage.** Is 22 of 26 against 6 of 26 a fair comparison? The first 20 come from an audit of the same records; the rule was extended after seeing four of the last six. What cheap check would expose drops that left no trace in them?
 3. **Partly finished work (R145, R190, R348).** Is a required "remaining" note on closing enough, or is there evidence in existing records that would catch these without relying on honesty?
 4. **False movement and false alarms.** Is "a commit that touches more than records and names the id, in the last 48 hours" a good sign of movement? Are 48 hours and 14 days reasonable? How should work with no commit yet count?
-5. **The long first list (271 of 390).** Is the proposed order right (contradictions, then rows with his own words, then the rest)? How can it be settled without bulk-marking rows finished on weak evidence?
+5. **The long first list (276 of 390).** Is the proposed order right (contradictions, then rows with his own words, then the rest)? How can it be settled without bulk-marking rows finished on weak evidence?
 6. **When it runs.** Is turn start, `check`, and queueing a records change enough to have shown R386 within its two hours? Is there a gap?
-7. **Size.** Is this the smallest change that meets the requirement? What would you remove?
+7. **Size.** Is this, with one validator and the dashboard half, the smallest change that meets the requirement? What would you remove?
 8. **Verdict:** PROCEED; PROCEED WITH the listed ACTION corrections; REVISE and re-review; or BLOCKED (missing evidence). State limitations.
 
 ## Authority digest (binding)
@@ -215,7 +215,7 @@ exchange states; it never sends, resends or triggers (OR-2, OR-21).
 
 ## Plan: one accounting rule for every commitment (R391)
 
-Status: PLAN, nothing implemented. Needs independent plan review first (Nathan 12-15). Author: C42.
+Status: PLAN, revision 2 (adds one validator and the dashboard half; revision 1 was never reviewed). Nothing implemented. Needs independent plan review first (Nathan 12-15). Author: C42.
 
 ### Requirement (Nathan, 12-15, exact words)
 "Both proposed warnings are useful, but would they have caught R386 before I asked about it? R386 was authorized, never started, absent from current.json and incorrectly filed under closed work. The correction must also account for authorized commitments without execution records, missing status entries, incorrectly closed work and failed submissions without exact branch references. Use the existing reconciliation results to evaluate detection coverage. I want to know which genuinely dropped commitments the proposed correction would and would not detect. Prefer a general reconciliation rule using existing records over an expanding collection of special-case warnings. Unknown status must not imply completion. Obtain independent review of the proposed approach before implementation, under our established workflow."
@@ -229,11 +229,11 @@ No. The two warnings first proposed (finished work not merged; "executing" with 
 Accounted for means exactly one of:
 1. **Closed with evidence:** a live build or screenshot on record, or Nathan's own words parking or superseding it.
 2. **Moving, observed:** a commit that touches something other than records and names the request, in the last 48 h, or a live lane session linked to it. A field that says "executing" is a claim, not evidence. A commit that only logs the request does not count.
-3. **Waiting, with a named reason and a date:** a question actually put to Nathan, or a capacity or dependency reason, re-confirmed within 14 days.
+3. **Waiting, with a named reason and a date:** a question actually put to Nathan, in an entry he can see, or a capacity or dependency reason, re-confirmed within 14 days.
 
 It runs in both directions over records that exist today:
 - every row of `research/requests.md`, **whatever section it sits in**;
-- every entry of `research/chatgpt/current.json`;
+- every entry of `research/chatgpt/current.json`; **an entry the reader cannot read counts as no entry**, so it is unaccounted whatever it says;
 - every line of `research/decisions.md` (a line with no request id is unaccounted until it gets one or is marked as a policy or an answer);
 - every commit on a `failed/` ref that is not on main by patch id or subject (matched to a request by the id in its subject; with no id it is listed on its own).
 
@@ -251,23 +251,38 @@ Both approaches were run read-only over the records as they stood at `63fdee957`
 
 R386 would have been listed from the commit that logged it (13:50 ET), at the next run of the check. Nathan asked about two hours later. That holds only if the check runs in between, so when it runs is part of the plan.
 
+#### Six more, found after the first version of this plan
+A second reader (his chat messages since 12-01, and the dashboard's own code) found six the audit had missed. They are the only items here that were not used to design the rule.
+
+| Item | What happened | Two warnings | Rule, first version | Rule, this revision |
+|---|---|---|---|---|
+| R322 R326 R327 R328 | questions for Nathan the dashboard could not show, because the entries were invalid for its reader | 0 of 4 | 0 of 4 (counted as "waiting on Nathan") | 4 of 4 |
+| Bubblers (12-02; now R392) | built, stranded on a failed branch, no row of its own | 1 | 1, under the wrong id (R275 was reused) | 1 |
+| V18 water depth (12-03) | "i approved it" was never written down; later turned off as "no approval on record" | 0 | 0 | 0 |
+| **Total (6)** | | **1** | **1** | **5** |
+
+All 26 together: two warnings 6, this revision 22. The first version scored 17 of 20 on the set it was designed around and 1 of 6 on new items. That is the clearest sign that the 17 should not be read as a general rate.
+
+Cause of the hidden questions: two validators. `state-lib.mjs validateCurrent` checks on saving, `ledger-lib.mjs validateEntry` on reading, and they disagree in both directions: eight entries passed the first and failed the second; R277 ("superseded") passes the second and fails the first. The eight were corrected on 12-15; the cause is still there.
+
 #### What it would NOT detect
 1. **Partly finished work that has live evidence:** R145, R190, R348. One part went live, so the request looks closed. Proposed: closing a row requires a `remaining:` note (none, or the id that carries the rest). This relies on an honest note; no existing record proves it.
-2. **Anything never written down:** a wish in a chat that nobody logged leaves no record. The rule cannot see it.
+2. **Anything never written down:** a wish or an approval in a chat that nobody logged leaves no record. V18 is a real case. The rule cannot see it.
 3. **Shipped but wrong or incomplete:** evidence shows that something landed, not that it does what he asked.
 4. **False movement:** a code commit that merely mentions an id hides it for 48 h.
 5. **Work in progress with no commit yet** is listed as unaccounted unless its session is linked. That is a false alarm, not a miss.
 
 #### Cost: the list starts long
-It would list 271 of 390 requests on day one: 232 with no status and no evidence, 19 closed without evidence, 10 with built work not on main, 5 unverified, 4 "executing" with no work seen, 1 waiting without a current reason. About 198 of them are probably shipped, but nobody recorded proof. Also 25 of 82 decision lines have no request id. One of those, "approved, take both live" (12-02, the copperband and goby), was dropped and broke a saved tank on 12-15 (R388).
-A list of 271 would be ignored. So: show one number plus the contradictions first (built but not on main, "executing" with no work, closed without evidence: 33 rows), then rows carrying his own words, then the rest. Settle the rest once, in batches, by checking the live app. Never bulk-mark them finished.
+It would list 276 of 390 requests on day one: 232 with no status and no evidence, 19 closed without evidence, 10 with built work not on main, 7 with an unreadable entry, 5 unverified, 2 "executing" with no work seen, 1 waiting without a current reason. About 198 of them are probably shipped, but nobody recorded proof. Also 25 of 82 decision lines have no request id. One of those, "approved, take both live" (12-02, the copperband and goby), was dropped and broke a saved tank on 12-15 (R388).
+A list of 276 would be ignored. So: show one number plus the contradictions first (built but not on main, unreadable entry, "executing" with no work, closed without evidence: 38 rows), then rows carrying his own words, then the rest. Settle the rest once, in batches, by checking the live app. Never bulk-mark them finished.
 
 ### Smallest implementation (after review and Nathan's yes)
-- One pure function, `account(commitment, evidence)`, in `scripts/current-sync-lib.mjs`, with the 20 cases above as its test, including the three it must be seen to miss.
+- One pure function, `account(commitment, evidence)`, in `scripts/current-sync-lib.mjs`, with the 26 cases above as its test, including the four it must be seen to miss.
 - `scripts/status.mjs` calls it and prints the count and the list. The flags in `current-sync.mjs` that it makes redundant are removed, not kept beside it.
 - It runs where a coordinator already runs something: at turn start and in `check`, and when a records change is queued, where a NEW unaccounted row is named so it is settled in the same turn.
-- The dashboard reads the same result and stops treating a missing entry as history. That side belongs to the Control Center coordinator.
+- **One validator.** Saving and reading use the same function, so an entry that cannot be read is refused when saved, and counts as unaccounted if it exists anyway. The second copy is deleted.
+- **Dashboard half** (built by the SWP coordinator, after this review and Nathan's yes): "Unknown state leaves history. The single classifier (lib/humanize.mjs) gives it its own group, State unknown, counted on the overview as one line per project with the coordinator responsible, expandable, with the reason (no entry, or what is invalid). It is never shown as finished, as history or as a question to Nathan. Once the accounting rule exists the dashboard reads its result and makes no judgment of its own. No new page, store, service or control."
 - No service, no schedule, no new store.
 
 ### Limits of this evidence
-The test set comes from an audit of the same records, so a drop that left no trace is missing from it by construction: 17 of 20 is coverage of KNOWN drops, not of all drops. The audit's class "shipped, never ticked" (229) was judged from text and commits, not by testing features. The live-evidence match is a text pattern and can be fooled. 48 h and 14 days are choices, not measurements. R171 and R172 came from a strategy review, and his explicit yes to them was not found.
+The test set comes from an audit of the same records, so a drop that left no trace is missing from it by construction: 17 of 20 is coverage of KNOWN drops, not of all drops; the six later finds show it. The audit's class "shipped, never ticked" (229) was judged from text and commits, not by testing features. The live-evidence match is a text pattern and can be fooled. 48 h and 14 days are choices, not measurements. R171 and R172 came from a strategy review, and his explicit yes to them was not found.

@@ -1752,7 +1752,7 @@
       "state": "nathan-decision",
       "stage": "proposed",
       "decision": "blocking",
-      "action": "carry the plan review request to ChatGPT",
+      "action": "carry R391-plan-2.md to ChatGPT",
       "question": "Please give ChatGPT the plan review request for the accounting rule and paste its answer back.",
       "recommendation": "Carry it; nothing is built before the answer.",
       "reason": "plan reviews go by hand in this project",
