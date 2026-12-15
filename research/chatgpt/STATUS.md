@@ -1,5 +1,5 @@
 # STATUS (generated; do not edit by hand)
-Generated 2026-12-15T21:23:50.835Z by `node scripts/status.mjs`. Source revision: origin/main 80d32080 (Build 5785). Live: build 5785 (80d32080, 2026-12-15), = main.
+Generated 2026-12-15T21:24:58.522Z by `node scripts/status.mjs`. Source revision: origin/main 80d32080 (Build 5785). Live: build 5785 (80d32080, 2026-12-15), = main.
 Git and the deployed version.json are authoritative. Only pushed branches and commits are visible here. Rules: `research/workflow.md`.
 
 ## Merge queue (from GitHub)

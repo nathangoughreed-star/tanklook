@@ -35,6 +35,15 @@ A failed submission clears only when its content is on main, or it is explicitly
 
 Read-only: no new page, store, service, schedule or control. It reads the function's result and has no rules of its own. If a source cannot be read it keeps the last good copy with its age, marks that source unknown, and draws no conclusion from what is missing. It says which version of the records it read, because records not yet on main are invisible to it.
 
+### Output the dashboard reads
+One object: `{ sourceTime, sourceRevision, readErrors: [{ source, problem, lastGoodAt }], counts: { <group>: n }, items: [...] }`.
+Each item: `{ id, disposition, group, evidence, reason, record, since }`.
+- `disposition`: completed, cancelled, superseded, active, waiting, deferred, not-authorized, unaccounted.
+- `group`: neglected, check, deferred, no-evidence, or null when nothing needs showing.
+- `evidence`: verified (checked against what was asked), observed (measured by the refresh), reported (a record says so), none, conflicting.
+- `reason`: one plain sentence. `record`: file and id of the existing record. `since`: when this disposition began, or null.
+It is computed on each read and never stored as a record of its own.
+
 ## When it runs
 - **On the dashboard's existing refresh**, which already watches the request and status files, so a logged commitment shows without any coordinator turn.
 - At a coordinator's turn start and in `check`.
@@ -95,4 +104,8 @@ Old records are settled in small batches inside normal `check` work, his quoted 
 | P2-05 one validator, one projection (ACTION) | Fixed: built steps 1, 2, 3 and 5; bad rows stay visible; id conflicts shown |
 | P2-06 coverage is descriptive (INFO) | Adopted: 16 of 20 reported apart from 22 of 26; false alarms measured |
 
-None declined, none open. The review had the full request text but did not open the repository or run anything; its verdict is on the design.
+None declined, none open.
+
+**What the reviewer did not see** (written after `0475b50eb`): the four display groups and their names, the fixed start date, the false-alarm and same-title measurements, and the output format above. The groups come from Nathan's instruction and P2-01; the result review covers all of them.
+
+The review had the full request text but did not open the repository or run anything; its verdict is on the design.

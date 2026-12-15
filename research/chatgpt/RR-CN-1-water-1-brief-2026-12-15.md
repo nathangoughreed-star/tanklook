@@ -1,6 +1,6 @@
 # RR-CN-1-water-1: research brief, the Water family (9 lines)
 
-Request id: `RR-CN-1-water-1`. Type: research. Route: SWP exchange (PR #3). Do not answer in an issue. **Prepared 2026-12-15, NOT submitted** (waits for the cutover to be confirmed).
+Request id: `RR-CN-1-water-1`. Type: research. Route: SWP exchange (PR #3). Do not answer in an issue. **Answer this request at the pinned commit; it is active once its request marker is on PR #3.** Verdict: info only (research, not a review of code). One family, one request.
 Program: care needs / System Evaluation (R373, chat QA40). One family only; the other families of RR-CN-1 are not part of this request.
 
 The deliverable format and colour rule are in `research/chatgpt/QA40-care-needs-research-package-2026-12-13.md` and `research/programs/requests/RR-CN-1.md`. They apply unchanged. (That package counts 139 lines; `src/data/careNeeds.ts` now holds 169. The Water family is still the same nine.)
