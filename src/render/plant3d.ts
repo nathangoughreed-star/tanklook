@@ -343,7 +343,11 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
       // PL10: a blade that shows its painted texture as it is (crypt: no 'lum' divide) is the texture's own mean colour, not the colour pair, so the stalk takes the atlas cell's mean (x its age tint)
       const ownTex = tx && cell && !lum;
       const top = (ownTex ? new THREE.Color().setRGB(mu[0], mu[1], mu[2]).multiply(new THREE.Color(1 - 0.16 * age, 1 - 0.1 * age, 1 - 0.3 * age)).multiplyScalar(bright * 0.62) : mid.clone().multiplyScalar(bright * (tx ? 0.62 : 1))), low = top.clone().lerp(new THREE.Color(0.4, 0.7, 0.3), 0.1).multiplyScalar(1.12); // (a painted blade is darker than its colour pair: the tube samples white)
-      out.tube(ctr, D0, D1, sc, 8, 6, (s, at) => tagAt(s * NP, f.pet * s, at), s => stalkDia(D0, D1, s), s => low.clone().lerp(top, s * s * (3 - 2 * s)));
+      // R369: the tube (same 8 rings: a leaf's look and droop hash on the vertex count before it, so more rings would move every leaf after it) runs on through the blade's first three segments, narrowing to a thin point along the midrib (not for a disc, whose centreline stops at the stalk's end), so a stalk seen edge-on tapers into the leaf instead of ending square beside it
+      const run = DK ? 0 : Math.min(3, NS - 1), nSeg = NP + run, sB = NP / nSeg;
+      for (let k = 1; k <= run; k++) ctr.push(V(line[(NP + k) * 3], line[(NP + k) * 3 + 1], line[(NP + k) * 3 + 2]));
+      const u = (s: number) => Math.min(1, s / sB), rowT = (i: number) => i <= NP ? f.pet * i / NP : f.pet + (1 - f.pet) * (i - NP) / NS;
+      out.tube(ctr, D0, D1, sc, 8, 6, (s, at) => tagAt(Math.min(s * nSeg, nSeg), rowT(s * nSeg), at), s => s <= sB ? stalkDia(D0, D1, u(s)) : D1 * (1 - 0.85 * (s - sB) / (1 - sB)), s => low.clone().lerp(top, u(s) * u(s) * (3 - 2 * u(s))));
     }
     pts.splice(0, cut); pbs.splice(0, cut); cs.splice(0, cut); bs.splice(0, cut); tg.splice(0, cut); uvF.splice(0, cut * 2); uvB.splice(0, cut * 2);
     out.grid(pts, cs, rows - NP, NC, bs, tg, f.thick ? pbs : undefined, tx ? { f: uvB, b: uvF } : { f: uvF, b: uvB });
