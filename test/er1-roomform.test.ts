@@ -9,12 +9,12 @@ const lum = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 const at = (nx: number, ny: number, nz: number, y = 500) => lum(roomForm(nx, ny, nz, y, 0, 1000, [1, 1, 1]));
 
 describe('ER1 switches', () => {
-  it('noink, roomform, roomwood and roomsoft exist, are off by default, have labels, and parse from ?fx=', () => {
+  it('noink, roomform, roomwood and roomsoft exist, are ON by default (Nathan 2026-12-15), have labels, and turn off from ?fx=-name', () => {
     for (const k of ['noink', 'roomform', 'roomwood', 'roomsoft'] as const) {
-      expect(FX_DEFAULT[k]).toBe(false); expect(FX_LABELS[k]?.label).toBeTruthy();
-      expect(parseFx(k)[k]).toBe(true); expect(parseFx('none')[k]).toBe(false);
+      expect(FX_DEFAULT[k]).toBe(true); expect(FX_LABELS[k]?.label).toBeTruthy();
+      expect(parseFx('-' + k)[k]).toBe(false); expect(parseFx('none')[k]).toBe(false); expect(parseFx('none,' + k)[k]).toBe(true);
     }
-    expect(parseFx('noink,roomform')).toEqual({ ...FX_DEFAULT, noink: true, roomform: true });
+    expect(parseFx('-noink,-roomform,-roomwood,-roomsoft')).toEqual({ ...FX_DEFAULT, noink: false, roomform: false, roomwood: false, roomsoft: false });
   });
 });
 

@@ -105,7 +105,9 @@ const KIT = () => {
     info.autoReset = true;
     return { cpu, qq, calls: calls - c0, tris: info.render.triangles };
   };
-  const fxOf = spec => __fx.parse(spec, __fx.parse('none'));
+  const fx0 = { ...__fx.get() }; // the page's own switches at load (the defaults, nothing in the address)
+  // ER1: spec 'default' = exactly what the page loaded with; '+<list>' = that list applied over it (e.g. '+-noink,-roomform' = the old look)
+  const fxOf = spec => spec === 'default' ? { ...fx0 } : spec.startsWith('+') ? __fx.parse(spec.slice(1), { ...fx0 }) : __fx.parse(spec, __fx.parse('none'));
   const zoom0 = st().scene.tanks[0].camera.zoom; // the saved view's zoom (close-ups change the live one)
   __fx.time?.(7.3); // caustics (VF5) frozen at one moment: every picture and A/B frame shows the same pattern
   return {
