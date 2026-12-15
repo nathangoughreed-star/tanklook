@@ -9,13 +9,14 @@ import { lifeSupportOf } from '../lifeSupport';
 import { missingNeedsOf } from '../needwarn';
 import { AREAS, type Area, type Evaluation, type Issue, type Placement, type Severity } from './model';
 
-export interface EvalCtx { units: 'in' | 'cm'; P: UserProfile; now?: number }
+export interface EvalCtx { units: 'in' | 'cm'; P: UserProfile; now?: number; /** the report builds its own warnings FROM this list, so it must not be read back into it */ skipReport?: boolean }
 
 const sevOfTone = (t: string): Severity => t === 'bad' || t === 'problem' ? 'red' : t === 'warn' || t === 'caution' ? 'yellow' : 'grey';
 
 /** provisional area by what the old surface said (step 2 replaces this with the real table) */
 export function areaOf(text: string, id = '', cat = ''): { area: Area; topic: string } {
   const s = `${id} ${cat} ${text}`.toLowerCase();
+  if (/\b\d+ animals together\b|\bkept \d+ male|\bgroup\b/.test(s) && !/need:|lid|heater|filter/.test(id)) return { area: 'animals', topic: 'group' };
   if (/^(limit|brief|hard|target)|budget|monthly|your limit/.test(id) || /^your limits/.test(cat)) return { area: 'care', topic: 'limits' };
   if (/\bplants?\b|\bcover\b|\blight\b|co2|fertili|substrate/.test(s) && !/\b(lid|heater|filter)\b/.test(id) && !/\bkept \d+ male|\bgroup\b/.test(s)) return { area: 'plants', topic: /cover|dense/.test(s) ? 'cover' : /substrate/.test(s) ? 'substrate' : 'health' };
   if (/\b(lid|heater|filter|chiller)\b|open top|cabinet|\bair\b/.test(s)) return { area: 'equipment', topic: /\blid\b|open top/.test(s) ? 'lid' : /\b(heater|chiller)\b/.test(s) ? 'heater' : 'filter' };
@@ -52,7 +53,7 @@ export function evaluateTank(scene: Scene, active: number, ctx: EvalCtx): Evalua
     put(`t:${it.text}`, () => ({ id: `notes.${it.id}`, ...a, severity: sev, provisional: true, message: it.text }), { surface: 'notes', group: g.title, pos: np++, id: it.id, text: it.text });
   }));
   // report
-  const rep = reportOf(scene, active, ctx.P, ctx.now ?? Date.now());
+  const rep = ctx.skipReport ? { warnings: [] as { level: string; text: string }[] } : reportOf(scene, active, ctx.P, ctx.now ?? Date.now());
   rep.warnings.forEach((w, n) => {
     const lab = m.habitat.cats.find(c => w.text.startsWith(`${c.label}: `));
     const key = byKey.has(`t:${w.text}`) || !lab ? `t:${w.text}` : `t:${w.text.slice(lab.label.length + 2)}`;

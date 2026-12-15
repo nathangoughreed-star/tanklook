@@ -32,6 +32,7 @@ describe('System Evaluation view-model', () => {
     const worst = v.areas.map(a => a.worst); expect(worst.indexOf('ok')).toBeGreaterThanOrEqual(worst.lastIndexOf('yellow'));
     const cover = v.areas.flatMap(a => a.issues).find(i => /plant densely/.test(i.message));
     expect(cover?.fix?.kind).toBe('plants');
+    expect(v.areas.flatMap(a => a.issues).some(i => i.why && i.why.text.length > 0)).toBe(true);   // the Why line
     expect(v.verdict).toMatch(/No red/);
   });
   it('grey tips are never removable: no dismiss field on any issue', () => {

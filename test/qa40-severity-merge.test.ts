@@ -86,3 +86,21 @@ describe('unchecked care lines say once', () => {
     expect(new Set(grey).size).toBe(grey.length);
   });
 });
+
+describe('other enclosures and repeated lines (example scenes)', () => {
+  const sv = (k: string) => { const sc = parseScene(JSON.parse(SCENES[k])).scene; return systemEvaluation(evaluateTank(sc, sc.active, { units: 'in', P, now: NOW }), sc, sc.active); };
+  it('planted: "predation not researched" is ONE grey issue naming the animals, not one per species', () => {
+    const e = sv('planted'), pred = e.issues.filter(i => /^Predation not researched/.test(i.message));
+    expect(pred.length).toBe(1); expect(pred[0].severity).toBe('grey'); expect((pred[0].who ?? []).length).toBeGreaterThan(2);
+  });
+  it('terrarium: dim light is in Climate and said once; no duplicate with an "Environment:" prefix', () => {
+    const e = sv('terrarium'), dim = e.issues.filter(i => /too dim/.test(i.message));
+    expect(dim.length).toBe(1); expect(dim[0].area).toBe('climate');
+  });
+  it('paludarium: the group line is an Animals / group issue, not Tank', () => {
+    const e = sv('paludarium'); expect(e.issues.find(i => /animals together/.test(i.message))?.topic).toBe('group');
+  });
+  it('every example scene evaluates without error and ids are unique', () => {
+    for (const k of Object.keys(SCENES)) { const e = sv(k), ids = e.issues.map(i => i.id); expect(new Set(ids).size).toBe(ids.length); }
+  });
+});

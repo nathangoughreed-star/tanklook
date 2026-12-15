@@ -21,6 +21,13 @@ export function fixOf(i: Issue, m: ChecksModel): FixPlan | undefined {
   return kind ? m.notes.fixes.find(f => f.kind === kind) : undefined;
 }
 
+/** the full wording and the changes that would clear it: the Habitat row's own `text` and `how` when it has one, else the cleaned message */
+export function whyOf(i: Issue, m: ChecksModel): { text: string; how: string[] } | undefined {
+  for (const p of i.legacy) if (p.surface === 'habitat') { const it = m.habitat.cats.find(c => c.label === p.cat)?.items.find(t => t.text === p.text); if (it) return { text: cleanMessage(it.text), how: it.how }; }
+  const text = cleanMessage(i.message);
+  return text && text !== shortOf(i, m) ? { text, how: [] } : undefined;
+}
+
 /** why a yellow has no button: what the person does instead (R367: every yellow has a fix or says why not) */
 export function noFixReason(i: Issue): string {
   const s = i.message.toLowerCase();
@@ -32,12 +39,12 @@ export function noFixReason(i: Issue): string {
   return 'Needs your choice: change it in its own section';
 }
 
-export interface AreaView { area: Area; title: string; about: string; worst: Severity | 'ok'; red: number; yellow: number; grey: number; issues: (Issue & { fix?: FixPlan; /** R367: a yellow with no one-click fix says why (never silent) */ noFix?: string })[] }
+export interface AreaView { area: Area; title: string; about: string; worst: Severity | 'ok'; red: number; yellow: number; grey: number; issues: (Issue & { fix?: FixPlan; /** R367: a yellow with no one-click fix says why (never silent) */ noFix?: string; /** the full line and what would change it, behind "Why" */ why?: { text: string; how: string[] } })[] }
 export interface SystemView { verdict: string; red: number; yellow: number; tips: number; areas: AreaView[] }
 
 export function systemView(ev: Evaluation, m: ChecksModel): SystemView {
   const areas: AreaView[] = AREAS.map(area => {
-    const issues = ev.byArea[area].map(i => { const fix = fixOf(i, m); return { ...i, ...(fix ? { fix } : i.severity === 'yellow' ? { noFix: noFixReason(i) } : {}) }; });
+    const issues = ev.byArea[area].map(i => { const fix = fixOf(i, m), why = whyOf(i, m); return { ...i, ...(why ? { why } : {}), ...(fix ? { fix } : i.severity === 'yellow' ? { noFix: noFixReason(i) } : {}) }; });
     const c = ev.counts.perArea[area];
     return { area, title: AREA_TITLE[area], about: AREA_ABOUT[area], worst: c.red ? 'red' as const : c.yellow ? 'yellow' as const : c.grey ? 'grey' as const : 'ok' as const, ...c, issues };
   });

@@ -24,11 +24,16 @@ export function systemEvaluation(ev: Evaluation, scene: Scene, active: number): 
   const S = scene.tanks[active] ?? scene.tanks[0], names = speciesNames(S);
   const whoOf = (m: string) => names.filter(n => m.toLowerCase().includes(n.toLowerCase()));
   const labels = ev.meta.cats.map(c => `${c.label}: `), stripCat = (m: string) => { const l = labels.find(x => m.startsWith(x)); return l ? m.slice(l.length) : m; };
+  const all = new Set(ev.issues.map(i => cleanMessage(i.message)));
+  const stripAny = (m: string) => { const x = /^[A-Z][A-Za-z ]{3,22}: /.exec(m); return x && all.has(cleanMessage(m.slice(x[0].length))) ? m.slice(x[0].length) : m; };
+  const climate = !S.water.on;
   const out: Issue[] = [], by = new Map<string, Issue>();
   for (const i0 of ev.issues) {
-    const i: Issue = { ...i0, message: cleanMessage(stripCat(i0.message)), severity: severityOf(i0), provisional: false, who: whoOf(i0.message), legacy: [...i0.legacy] };
+    const i: Issue = { ...i0, message: cleanMessage(stripAny(stripCat(i0.message))), area: climate && (i0.area === 'water' || /too dim|too bright|\buvb\b|humid|basking|too (hot|cold|warm)/i.test(i0.message)) ? 'climate' : i0.area, severity: severityOf(i0), provisional: false, who: whoOf(i0.message), legacy: [...i0.legacy] };
     const k = needKeyOf(i);
-    const key = k ? `need:${k}` : `m:${i.message.toLowerCase().replace(/[.;,]?\s*not checked: the tool cannot.*$/, '').replace(/\s*\(?the tool cannot check this\)?\.?$/, '')}`;
+    const predation = /^predation not researched/i.test(i.message);
+    if (predation) i.message = 'Predation not researched between some of these animals';
+    const key = predation ? 'pred' : k ? `need:${k}` : `m:${i.message.toLowerCase().replace(/[.;,]?\s*not checked: the tool cannot.*$/, '').replace(/\s*\(?the tool cannot check this\)?\.?$/, '')}`;
     const have = by.get(key);
     if (!have) { by.set(key, i); out.push(i); if (k) { i.id = `${i.area}.${k}`; } continue; }
     have.who = [...new Set([...(have.who ?? []), ...(i.who ?? [])])]; have.legacy.push(...i.legacy);

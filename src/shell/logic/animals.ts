@@ -1,6 +1,7 @@
 // UI2 shell step 4 (lane S4, 2026-11-14): the Animals section, Water look and the Selection drawer as pure view-models + edits
 // (screen map §2a rows "Section Animals", inventory rows 28-29). No DOM. Engine calls go ONLY through P2's scene/stockEdit.ts and
 // ui/logic/animalPicker.ts; the selected-animal edits are the old panel's, moved here unchanged in behaviour.
+import { checkMgrOn } from '../../scene/issues/checkmgr';
 import { missingNeedsOf, needWarnOn } from '../../scene/needwarn';
 import { SPECIES, fishTL, getSpecies, searchSpecies, gloForm, speciesOf, speciesTag, type Sex, type Species } from '../../data/species';
 import { HERP } from '../../data/herpstock';
@@ -213,7 +214,7 @@ const needNowOf = (store: Pick<StockStore, 'tank'>) => needWarnOn() ? new Set(mi
 /** QA35: the same "Heads up" for every add path (button, drop): what the add newly lacks. */
 const headsUp = (store: Pick<StockStore, 'tank'>, needNow: Set<string> | undefined): string => {
   const lack = needNow ? [...new Set(missingNeedsOf(store.tank, true).filter(n => !needNow.has(n.kind)).map(n => NEED_WORD[n.kind]))] : [];
-  return lack.length ? ` Heads up: it needs ${lack.length > 1 ? `${lack.slice(0, -1).join(', ')} and ${lack[lack.length - 1]}` : lack[0]}. That warning stays in Notes until it is met or the animal is removed.` : '';
+  return lack.length ? ` Heads up: it needs ${lack.length > 1 ? `${lack.slice(0, -1).join(', ')} and ${lack[lack.length - 1]}` : lack[0]}. That warning stays in ${checkMgrOn() ? 'System Evaluation' : 'Notes'} until it is met or the animal is removed.` : '';
 };
 
 /** CM3: the animals just added from the GloFish group come in with that colour form. */

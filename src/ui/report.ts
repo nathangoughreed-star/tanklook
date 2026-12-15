@@ -20,6 +20,9 @@ import { difficultyOf, type Difficulty } from './stockPlanLogic';
 import { OWNED_CHOICES, labelOf } from './setupBrief';
 import { loadProfile } from './demandPanel';
 import { needWarnOn } from '../scene/needwarn';
+import { checkMgrOn } from '../scene/issues/checkmgr';
+import { evaluateTank } from '../scene/issues/evaluate';
+import { systemEvaluation } from '../scene/issues/merge';
 
 export interface ReportLine { label: string; usd: number; note?: string }
 export interface ReportLiving { title: string; rows: { name: string; n: string; detail: string }[] }
@@ -86,6 +89,11 @@ export function reportOf(scene: Scene, active: number, P: UserProfile, now = Dat
   for (const n of planNeeds(S)) warn(n.severity === 'S3' && !nw ? 'problem' : 'caution', n.text);
   const rank: Record<WarnLevel, number> = { problem: 0, caution: 1, unknown: 2 };
   warnings.sort((a, b) => rank[a.level] - rank[b.level]);
+  // QA40 (R373) ?checkmgr: the report's "Warnings and cautions" is the System Evaluation list (red = Problem, yellow = Caution, grey tip = Check), so it can never disagree with the screen
+  if (checkMgrOn()) try {
+    const list = systemEvaluation(evaluateTank(scene, active, { units: 'in', P, now, skipReport: true }), scene, active).issues, LV = { red: 'problem', yellow: 'caution', grey: 'unknown' } as const;
+    warnings.length = 0; for (const i of list) warnings.push({ level: LV[i.severity], text: i.message });
+  } catch { /* keep the old list */ }
 
   const T = S.tank, gallons = Math.round(volume(T).gallons), limits: Report['limits'] = {};
   const figure: Record<LimitRow, [number, number] | undefined> = { budget: [minimum.setupUsd, ideal.setupUsd], monthly: [minimum.upkeepUsdMo, ideal.upkeepUsdMo], care: [minimum.minPerWeek, ideal.minPerWeek], tank: [gallons, gallons], hours: undefined };
