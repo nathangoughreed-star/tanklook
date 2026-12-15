@@ -4,7 +4,7 @@ Lane PR15, 2026-12-15. Investigation only: scratch copies of the scripts against
 
 ## 1. Verdict
 
-**Not without changes.** The YourArium route cannot carry a plan review safely today, and the same gap would let any second request type (investigation, verification) be mistaken for a result review. The gap is small and uniform: no component carries a phase or a type, and the one place that compares implementation SHAs treats any ancestor or descendant as equal. A single exchange contract with an explicit `type`, exact binding and a type-aware marker fixes it end to end for all three projects. Until it is approved and proven, plan review stays manual (matches the current yourarium profile: transport `manual-plan`).
+**Not without changes.** The procedure already requires phase and revision echo (WORKFLOW.md section 3); the YourArium route cannot carry a plan review safely today, and the same gap would let any second request type (investigation, verification) be mistaken for a result review. The gap is small and uniform: no component carries a phase or a type, and the one place that compares implementation SHAs treats any ancestor or descendant as equal. A single exchange contract with an explicit `type`, exact binding and a type-aware marker fixes it end to end for all three projects. Until it is approved and proven, plan review stays manual (matches the current yourarium profile: transport `manual-plan`).
 
 ## 2. Where phase is (not) represented today
 
@@ -56,7 +56,7 @@ Reply marker (the only machine-read form):
 
 `<!-- swp-exchange v=1 job=<job> type=<type> request=<request-id> seq=<n> binds=<key>:<sha>[,<key>:<sha>...] -->`
 
-The reply must echo every bind. Parsers read key=value pairs in any order and treat an unknown `type`, a missing key, or an extra unknown bind as "not a valid reply" (recorded as malformed, never as satisfied).
+The reply must echo every bind. The new prefix `swp-exchange` is read alongside the legacy `yourarium-review` marker; a legacy marker is a result-review only when its implementation sha differs from the base sha of the request (else ambiguous: recorded, satisfies nothing). Parsers read key=value pairs in any order and treat an unknown `type`, a missing key, or an extra unknown bind as "not a valid reply" (recorded as malformed, never as satisfied).
 
 ### 4.2 Types
 
@@ -83,7 +83,7 @@ Rules shared by all types:
 
 ### 4.4 Automatic resumption
 
-- Automatic transport (YourArium): submission and watch are one operation; the watcher is a background job keyed by (job, type, request-id); its exit status re-invokes the owning coordinator session. 0 = valid reply for that exact key, 2 = timeout, 3 = source failed (unknown), 4 = superseded or impossible, 5 = duplicate, 6 = bad usage. Zero model tokens while waiting. The state export publishes `exchanges[]` with type, request, seq, state (`submitted|reply|valid|malformed|superseded|timeout`), binds and comment id, so a dashboard and `check` show the type.
+- Automatic transport (YourArium): submission and watch are one operation; the watcher is a background job keyed by (job, type, request-id); its exit status re-invokes the owning coordinator session. 0 = valid reply for that exact key, 2 = timeout, 3 = source failed (unknown), 4 = superseded or impossible, 5 = duplicate, 6 = bad usage. Zero model tokens while waiting. The state export publishes `exchanges[]` with type, request, seq, state (`submitted|reply|valid|malformed|superseded|timeout`), binds and comment id, so a dashboard and `check` show the type. The reader only observes (OR-21).
 - Manual transports (Calc, Control Center): the same envelope and marker fields travel in the pack's entry page and in the reply template. There is no watcher; resumption is at import (`check`), as today. A manual transport never claims "automatic".
 
 ### 4.5 What differs by project (transport only; the contract is identical)
@@ -103,7 +103,7 @@ Smallest end-to-end change in YourArium (the only automatic route), no new infra
 
 | File | Change | Approver |
 |---|---|---|
-| `scripts/current-sync-lib.mjs` | One shared `parseExchangeMarkers(body)` (new `swp-exchange` grammar plus the legacy marker read as `type=result-review`); `exactReviewMatch` and `reviewVerdict` take `type` and compare binds exactly; `related()` only for `landed` | Nathan (route change) + independent review of the diff |
+| `scripts/current-sync-lib.mjs` | One shared `parseExchangeMarkers(body)` (new `swp-exchange` grammar read ALONGSIDE the legacy marker, not by adding `phase=` to the old one; a legacy marker counts as a result-review only when its implementation sha differs from its base sha, otherwise it is ambiguous, recorded and satisfies nothing); `exactReviewMatch` and `reviewVerdict` take `type` and compare binds exactly; `related()` only for `landed` | Nathan (route change) + independent review of the diff |
 | `scripts/dep-watch.mjs` | `review` kind takes `--type`, `--request`, `--binds`; match key and lock key include type and request; imports the shared parser instead of its own regex; exits 4 on supersede | same |
 | `scripts/review-submit.sh` | `--type` (required), `--request`, `--binds` (plan: `--plan`, `--base`); packet prints Type, Request, Binds and the exact marker; `--impl` required only for result-review | same |
 | `scripts/current-sync.mjs` | Use the shared parser; export `exchanges[]` with type; verdict flags keyed by (type, request); missed-transition check by (type, request, revision) | same |
@@ -118,6 +118,7 @@ Not changed: the trusted app list, the designated PR, `queue.sh`, merge-queue be
 
 Each needs Nathan's explicit yes; none is implied by this document. CLAUDE.md freezes communication infrastructure (manual inbox check only), and WORKFLOW.md section 4 says any route change needs his approval for that route.
 
+0. Treat this as a separate SWP revision (v0.3 or an amendment to section 3) under section 10 change control, outside v0.2; status needs-confirmation.
 1. Lift the freeze for the specific files in section 5 (a bounded change, not general unfreezing).
 2. Approve the contract text and its placement (section 7).
 3. Approve the profile edit (transport phases) for YourArium, and the template edits for Calc and Control Center through their coordinators.
@@ -126,13 +127,20 @@ Each needs Nathan's explicit yes; none is implied by this document. CLAUDE.md fr
 
 Safeguards preserved: only Nathan authorizes objectives, scope, release and acceptance; a model reply (including ChatGPT) is advice and never authorization; plan verdict never satisfies a result gate; unknown is never a pass; source failure is not a negative; public route carries only public data; trusted-app and designated-PR checks unchanged; one request in flight; one review plus one correction; no silent resend; the manual route remains the fallback.
 
-## 7. Placement (open question to the SWP coordinator)
+## 7. Placement and change control (SWP coordinator's input folded in, 2026-12-15)
 
-Question sent 2026-12-15 to the SWP coordinator ("SWP coordinator setup"): contract in a new WORKFLOW.md section (extending section 4 Transport, one rule for all projects) with each job profile and provider package carrying only its transport binding, versus a provider package. **My lean: WORKFLOW.md section plus profile transport entries**, because the types, binds and satisfaction rules are project-neutral and a provider package would restate them (the projection and drift-check rule in WORKFLOW.md would then have to police copies). Reply routing: the answer comes back to the coordinator session that launched this lane, not to this lane; the coordinator should fold it into section 4/5 of this file. I did not wait for it.
+Peer opinion from the SWP coordinator, weighed against the files (it grants nothing):
+
+- **Where it lives:** a WORKFLOW.md amendment anchored in section 3 (request and response contract), not a provider package. Each job profile keeps only its transport binding. The amendment cites, rather than restates, section 4 ("one in flight per transport", "no response within its timeout is blocked, not silently resent").
+- **Framing:** the procedure already requires phase. Section 3 items 1, 2, 6 and 7 require job, route, phase and a stable id, pinned revisions per phase (plan plus base; implementation plus report), an authority digest and the procedure revision, and the reply must echo id, phase and revisions. The finding is that **the tools (reply marker, watcher, state export, reviewloop reader) drop what the procedure already requires**, not that a new requirement is being invented. What the amendment adds: the type set beyond plan and result (research, investigation, targeted verification), exact-match satisfaction (ancestor matching only for result review), "a reply satisfies only its own type", supersede/timeout/duplicate keys, and the marker grammar as the machine form of items 1-2. That an investigation satisfies only the investigation gate rests on section 2's `investigation` route (an investigation may precede a design and never stands in for a required plan or result review).
+- **Not part of SWP v0.2.** v0.2 (audit fix F4) has a fixed approved scope owned by the coming SWP coordinator. This is a separate later revision (v0.3, or a numbered amendment to section 3) through section 10 change control, which needs Nathan's approval. State is **needs-confirmation**.
+- **One writer per file set.** Any change to the Control Center `lib/reviewloop.mjs` goes through the Control Center job's coordinator; the YourArium scripts through the YourArium coordinator; Calc templates through Calc's. This lane edits none.
+- **Owner requirements check** (`Control Center/docs/owner-requirements.md`): OR-13 (no relaying by Nathan): automatic resumption is fine; manual transports keep only the section 4 card and never ask him to paste markers or ids. OR-21 (Control Center messaging deferred): the reviewloop reader may observe the exchange state, never send, resend or trigger. OR-2/OR-3 (read-only dashboard, workflow works without it): resumption never depends on the dashboard (it is the watcher exit and `check`). OR-14 (privacy): marker fields carry job id, type, request id and shas only, never names, paths or data (this removes the report PATH from the marker's role as the key; the path stays in the packet, which travels the job's own screened route). OR-16 (one review plus one correction): a targeted verification counts as the review round of the correction (section 4.3), not as an extra review. No conflict found; OR-14 requires a decision on whether the public YourArium marker may keep the report path, which is already public data today, so YourArium keeps it as an optional bind while Calc and Control Center use request id only.
+- Origin of placement answer: received through the coordinator, not from the SWP session directly. The SWP coordinator role is "moving to a fresh session"; address the fresh one.
 
 ## 8. Tests that would prove the change (all scratch, same harness as section 3)
 
-1. Parser: legacy marker reads as `result-review`; new marker parses in any attribute order; unknown type, missing bind, extra bind, quoted or code-span marker are all malformed.
+1. Parser: legacy marker reads as `result-review` only when impl differs from base, otherwise ambiguous and non-satisfying; new marker parses in any attribute order; unknown type, missing bind, extra bind, quoted or code-span marker are all malformed.
 2. Cases B-L above re-run: C, D, I, K must become non-matches/typed; A produces a packet that names its type; F becomes usable; G fails closed.
 3. Cross-type matrix: for each of the five types as reply and as request, only the diagonal satisfies (25 cells; 5 pass).
 4. Revision binding: reply for plan rev1/base b1 does not satisfy a request for rev2 or base b2; result reply with impl I does not satisfy a request for impl I2 even when I is an ancestor; `landed` alias is the only exception.
@@ -159,4 +167,4 @@ Question sent 2026-12-15 to the SWP coordinator ("SWP coordinator setup"): contr
 
 ## 11. Not done
 
-No change to any real script, profile or route; no live exchange; no read of R383 text (not in this worktree's `research/requests.md`, scope taken from the coordinator's message); the SWP coordinator's answer on placement not yet received.
+No change to any real script, profile or route; no live exchange; no read of R383 text (not in this worktree's `research/requests.md`, scope taken from the coordinator's message). Placement answer received via the coordinator (section 7).
