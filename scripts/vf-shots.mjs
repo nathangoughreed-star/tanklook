@@ -182,7 +182,7 @@ const KIT = () => {
       }
       __fx.set(A); v().rebuild(); v().buildNow();
       const sum = (x, c, t) => ({ gpuMs: q(x.gpu, 0.5), gpuP95: q(x.gpu, 0.95), cpuMs: q(x.cpu, 0.5), cpuP95: q(x.cpu, 0.95), calls: c, triangles: t, buildMs: +med(x.build).toFixed(1) });
-      return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), cpuDelta: q(r.dc, 0.5), cpuDeltaP95: q(r.dc, 0.95), rounds, block, timer: !!ext };
+      return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), cpuDelta: q(r.dc, 0.5), cpuDeltaP95: q(r.dc, 0.95), rounds, block, timer: !!ext, deltas: r.d.map(x => +x.toFixed(3)), cpuDeltas: r.dc.map(x => +x.toFixed(3)), blockGpuA: r.A.bm, blockGpuB: r.B.bm, blockCpuA: r.A.cm, blockCpuB: r.B.cm };
     },
     /**
      * The tank left alone (or orbiting) for `secs` with fx `spec`, the caustic clock running (not frozen): draws per second,
