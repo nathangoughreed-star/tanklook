@@ -1,0 +1,11690 @@
+{
+ "sweeps": {
+  "2026-11-02": {
+   "header": {
+    "variants": 667,
+    "unchanged": 456,
+    "changed": 61,
+    "sales_seen": 11,
+    "sales_ended": 6,
+    "unpriced_shown": 10,
+    "dead": 21,
+    "held": 3,
+    "unreadable": 116
+   },
+   "counts": {
+    "plain_ok": 318,
+    "plain_dead": 17,
+    "plain_browser": 332,
+    "unreadable": 116,
+    "chrome_ok": 212,
+    "chrome_dead": 4
+   },
+   "n_queue": 332,
+   "chrome_read": 216,
+   "unreadable_computed": 116,
+   "unreadable_by_reason": {
+    "HTTP error 403": 22,
+    "no price in page source": 63,
+    "needs Chrome (petco/chewy)": 31
+   },
+   "unreadable_by_host": {
+    "petco.com": 30,
+    "aqueon.com": 20,
+    "sc10cdn.spectrumbrands.com": 17,
+    "fluvalaquatics.com": 17,
+    "marineland.com": 9,
+    "tetra-fish.com": 6,
+    "amazon.com": 4,
+    "walmart.com": 3,
+    "vasemarket.com": 2,
+    "petsupermarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "chewy.com": 1,
+    "tractorsupply.com": 1,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "unreadable_by_host_reason": {
+    "petco.com|needs Chrome (petco/chewy)": 30,
+    "aqueon.com|no price in page source": 20,
+    "sc10cdn.spectrumbrands.com|no price in page source": 17,
+    "fluvalaquatics.com|HTTP error 403": 17,
+    "marineland.com|no price in page source": 9,
+    "tetra-fish.com|no price in page source": 6,
+    "amazon.com|no price in page source": 4,
+    "walmart.com|no price in page source": 3,
+    "vasemarket.com|HTTP error 403": 2,
+    "petsupermarket.com|HTTP error 403": 2,
+    "glassvasesdepot.com|HTTP error 403": 1,
+    "eventswholesale.com|no price in page source": 1,
+    "chewy.com|needs Chrome (petco/chewy)": 1,
+    "tractorsupply.com|no price in page source": 1,
+    "coralifeproducts.com|no price in page source": 1,
+    "frontdeskreview.com|no price in page source": 1
+   },
+   "dead_by_host": {
+    "fishtanksdirect.com": 10,
+    "petsmart.com": 6,
+    "shop.reptifiles.com": 2,
+    "bulkreefsupply.com": 1,
+    "thatpetplace.com": 1,
+    "amazon.com": 1
+   },
+   "dead_by_kind": {
+    "404/410": 11,
+    "redirect to home page": 6,
+    "other: PetSmart product URL now lands on the \"F": 2,
+    "other: thatpetplace \"Page not found\"": 1,
+    "other: Amazon \"Page Not Found\"": 1
+   },
+   "dead_by_host_kind": {
+    "fishtanksdirect.com|404/410": 10,
+    "petsmart.com|redirect to home page": 4,
+    "petsmart.com|other: PetSmart product URL now lands on the \"F": 2,
+    "shop.reptifiles.com|redirect to home page": 2,
+    "bulkreefsupply.com|404/410": 1,
+    "thatpetplace.com|other: thatpetplace \"Page not found\"": 1,
+    "amazon.com|other: Amazon \"Page Not Found\"": 1
+   },
+   "plain_ok_by_host": {
+    "petsmart.com": 73,
+    "opusglassvases.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 215,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "fishtanksdirect.com": 2,
+    "thatpetplace.com": 1,
+    "frontdeskreview.com": 4,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 2
+   },
+   "plain_total_by_host": {
+    "petsmart.com": 79,
+    "fishtanksdirect.com": 12,
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "opusglassvases.com": 1,
+    "eventswholesale.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 216,
+    "sc10cdn.spectrumbrands.com": 17,
+    "petco.com": 125,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "amazon.com": 104,
+    "walmart.com": 11,
+    "frags2fishes.com": 1,
+    "chewy.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "thatpetplace.com": 4,
+    "marineland.com": 9,
+    "tractorsupply.com": 1,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 5,
+    "joshsfrogs.com": 5,
+    "shop.reptifiles.com": 2,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 2
+   },
+   "queue_by_host": {
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "sc10cdn.spectrumbrands.com": 17,
+    "petco.com": 125,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "amazon.com": 104,
+    "walmart.com": 11,
+    "chewy.com": 1,
+    "petsmart.com": 2,
+    "thatpetplace.com": 3,
+    "marineland.com": 9,
+    "tractorsupply.com": 1,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "joshsfrogs.com": 5,
+    "frontdeskreview.com": 1
+   },
+   "chrome_ok_by_host": {
+    "petco.com": 95,
+    "amazon.com": 99,
+    "walmart.com": 8,
+    "thatpetplace.com": 2,
+    "reptiledeli.com": 3,
+    "joshsfrogs.com": 5
+   }
+  },
+  "2026-11-09": {
+   "header": {
+    "variants": 667,
+    "unchanged": 312,
+    "changed": 22,
+    "sales_seen": 1,
+    "sales_ended": 0,
+    "unpriced_shown": 10,
+    "dead": 20,
+    "held": 4,
+    "unreadable": 299
+   },
+   "counts": {
+    "plain_ok": 318,
+    "plain_dead": 20,
+    "plain_browser": 329,
+    "unreadable": 299,
+    "chrome_ok": 30
+   },
+   "n_queue": 329,
+   "chrome_read": 30,
+   "unreadable_computed": 299,
+   "unreadable_by_reason": {
+    "HTTP error 403": 22,
+    "no price in page source": 153,
+    "HTTP error 503": 28,
+    "needs Chrome (petco/chewy)": 96
+   },
+   "unreadable_by_host": {
+    "amazon.com": 103,
+    "petco.com": 95,
+    "aqueon.com": 20,
+    "sc10cdn.spectrumbrands.com": 17,
+    "fluvalaquatics.com": 17,
+    "walmart.com": 11,
+    "marineland.com": 9,
+    "tetra-fish.com": 6,
+    "joshsfrogs.com": 5,
+    "reptiledeli.com": 3,
+    "vasemarket.com": 2,
+    "petsmart.com": 2,
+    "petsupermarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "chewy.com": 1,
+    "tractorsupply.com": 1,
+    "thatpetplace.com": 1,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "unreadable_by_host_reason": {
+    "petco.com|needs Chrome (petco/chewy)": 95,
+    "amazon.com|no price in page source": 75,
+    "amazon.com|HTTP error 503": 28,
+    "aqueon.com|no price in page source": 20,
+    "sc10cdn.spectrumbrands.com|no price in page source": 17,
+    "fluvalaquatics.com|HTTP error 403": 17,
+    "walmart.com|no price in page source": 11,
+    "marineland.com|no price in page source": 9,
+    "tetra-fish.com|no price in page source": 6,
+    "joshsfrogs.com|no price in page source": 5,
+    "reptiledeli.com|no price in page source": 3,
+    "vasemarket.com|HTTP error 403": 2,
+    "petsmart.com|no price in page source": 2,
+    "petsupermarket.com|HTTP error 403": 2,
+    "glassvasesdepot.com|HTTP error 403": 1,
+    "eventswholesale.com|no price in page source": 1,
+    "chewy.com|needs Chrome (petco/chewy)": 1,
+    "tractorsupply.com|no price in page source": 1,
+    "thatpetplace.com|no price in page source": 1,
+    "coralifeproducts.com|no price in page source": 1,
+    "frontdeskreview.com|no price in page source": 1
+   },
+   "dead_by_host": {
+    "fishtanksdirect.com": 10,
+    "petsmart.com": 4,
+    "shop.reptifiles.com": 2,
+    "bulkreefsupply.com": 1,
+    "thatpetplace.com": 1,
+    "amazon.com": 1,
+    "zenhabitats.com": 1
+   },
+   "dead_by_kind": {
+    "404/410": 14,
+    "redirect to home page": 6
+   },
+   "dead_by_host_kind": {
+    "fishtanksdirect.com|404/410": 10,
+    "petsmart.com|redirect to home page": 4,
+    "shop.reptifiles.com|redirect to home page": 2,
+    "bulkreefsupply.com|404/410": 1,
+    "thatpetplace.com|404/410": 1,
+    "amazon.com|404/410": 1,
+    "zenhabitats.com|404/410": 1
+   },
+   "plain_ok_by_host": {
+    "petsmart.com": 73,
+    "opusglassvases.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 215,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "fishtanksdirect.com": 2,
+    "thatpetplace.com": 2,
+    "frontdeskreview.com": 4,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 1
+   },
+   "plain_total_by_host": {
+    "petsmart.com": 79,
+    "fishtanksdirect.com": 12,
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "opusglassvases.com": 1,
+    "eventswholesale.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 216,
+    "sc10cdn.spectrumbrands.com": 17,
+    "petco.com": 125,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "amazon.com": 104,
+    "walmart.com": 11,
+    "frags2fishes.com": 1,
+    "chewy.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "thatpetplace.com": 4,
+    "marineland.com": 9,
+    "tractorsupply.com": 1,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 5,
+    "joshsfrogs.com": 5,
+    "shop.reptifiles.com": 2,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 2
+   },
+   "queue_by_host": {
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "sc10cdn.spectrumbrands.com": 17,
+    "petco.com": 125,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "amazon.com": 103,
+    "walmart.com": 11,
+    "chewy.com": 1,
+    "petsmart.com": 2,
+    "marineland.com": 9,
+    "tractorsupply.com": 1,
+    "petsupermarket.com": 2,
+    "thatpetplace.com": 1,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "joshsfrogs.com": 5,
+    "frontdeskreview.com": 1
+   },
+   "chrome_ok_by_host": {
+    "petco.com": 30
+   }
+  },
+  "2026-11-16": {
+   "header": {
+    "variants": 667,
+    "unchanged": 313,
+    "changed": 23,
+    "sales_seen": 0,
+    "sales_ended": 0,
+    "unpriced_shown": 10,
+    "dead": 19,
+    "held": 5,
+    "unreadable": 297
+   },
+   "counts": {
+    "plain_ok": 318,
+    "plain_dead": 19,
+    "plain_browser": 330,
+    "unreadable": 297,
+    "chrome_ok": 33
+   },
+   "n_queue": 330,
+   "chrome_read": 33,
+   "unreadable_computed": 297,
+   "unreadable_by_reason": {
+    "HTTP error 403": 22,
+    "no price in page source": 182,
+    "needs Chrome (petco/chewy)": 93
+   },
+   "unreadable_by_host": {
+    "amazon.com": 103,
+    "petco.com": 92,
+    "aqueon.com": 20,
+    "sc10cdn.spectrumbrands.com": 17,
+    "fluvalaquatics.com": 17,
+    "walmart.com": 11,
+    "marineland.com": 9,
+    "tetra-fish.com": 6,
+    "joshsfrogs.com": 5,
+    "reptiledeli.com": 3,
+    "vasemarket.com": 2,
+    "petsmart.com": 2,
+    "thatpetplace.com": 2,
+    "petsupermarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "chewy.com": 1,
+    "tractorsupply.com": 1,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "unreadable_by_host_reason": {
+    "amazon.com|no price in page source": 103,
+    "petco.com|needs Chrome (petco/chewy)": 92,
+    "aqueon.com|no price in page source": 20,
+    "sc10cdn.spectrumbrands.com|no price in page source": 17,
+    "fluvalaquatics.com|HTTP error 403": 17,
+    "walmart.com|no price in page source": 11,
+    "marineland.com|no price in page source": 9,
+    "tetra-fish.com|no price in page source": 6,
+    "joshsfrogs.com|no price in page source": 5,
+    "reptiledeli.com|no price in page source": 3,
+    "vasemarket.com|HTTP error 403": 2,
+    "petsmart.com|no price in page source": 2,
+    "thatpetplace.com|no price in page source": 2,
+    "petsupermarket.com|HTTP error 403": 2,
+    "glassvasesdepot.com|HTTP error 403": 1,
+    "eventswholesale.com|no price in page source": 1,
+    "chewy.com|needs Chrome (petco/chewy)": 1,
+    "tractorsupply.com|no price in page source": 1,
+    "coralifeproducts.com|no price in page source": 1,
+    "frontdeskreview.com|no price in page source": 1
+   },
+   "dead_by_host": {
+    "fishtanksdirect.com": 10,
+    "petsmart.com": 4,
+    "shop.reptifiles.com": 2,
+    "bulkreefsupply.com": 1,
+    "amazon.com": 1,
+    "zenhabitats.com": 1
+   },
+   "dead_by_kind": {
+    "404/410": 13,
+    "redirect to home page": 6
+   },
+   "dead_by_host_kind": {
+    "fishtanksdirect.com|404/410": 10,
+    "petsmart.com|redirect to home page": 4,
+    "shop.reptifiles.com|redirect to home page": 2,
+    "bulkreefsupply.com|404/410": 1,
+    "amazon.com|404/410": 1,
+    "zenhabitats.com|404/410": 1
+   },
+   "plain_ok_by_host": {
+    "petsmart.com": 73,
+    "opusglassvases.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 215,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "fishtanksdirect.com": 2,
+    "thatpetplace.com": 2,
+    "frontdeskreview.com": 4,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 1
+   },
+   "plain_total_by_host": {
+    "petsmart.com": 79,
+    "fishtanksdirect.com": 12,
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "opusglassvases.com": 1,
+    "eventswholesale.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 216,
+    "sc10cdn.spectrumbrands.com": 17,
+    "petco.com": 125,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "amazon.com": 104,
+    "walmart.com": 11,
+    "frags2fishes.com": 1,
+    "chewy.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "thatpetplace.com": 4,
+    "marineland.com": 9,
+    "tractorsupply.com": 1,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 5,
+    "joshsfrogs.com": 5,
+    "shop.reptifiles.com": 2,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 2
+   },
+   "queue_by_host": {
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "sc10cdn.spectrumbrands.com": 17,
+    "petco.com": 125,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "amazon.com": 103,
+    "walmart.com": 11,
+    "chewy.com": 1,
+    "petsmart.com": 2,
+    "thatpetplace.com": 2,
+    "marineland.com": 9,
+    "tractorsupply.com": 1,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "joshsfrogs.com": 5,
+    "frontdeskreview.com": 1
+   },
+   "chrome_ok_by_host": {
+    "petco.com": 33
+   }
+  },
+  "2026-11-23": {
+   "header": {
+    "variants": 667,
+    "unchanged": 180,
+    "changed": 145,
+    "sales_seen": 3,
+    "sales_ended": 0,
+    "unpriced_shown": 9,
+    "dead": 19,
+    "held": 11,
+    "unreadable": 303
+   },
+   "counts": {
+    "plain_ok": 317,
+    "plain_dead": 19,
+    "plain_browser": 331,
+    "unreadable": 303,
+    "chrome_ok": 28
+   },
+   "n_queue": 331,
+   "chrome_read": 28,
+   "unreadable_computed": 303,
+   "unreadable_by_reason": {
+    "HTTP error 403": 22,
+    "no price in page source": 93,
+    "needs Chrome (petco/chewy)": 98,
+    "HTTP error 503": 90
+   },
+   "unreadable_by_host": {
+    "amazon.com": 104,
+    "petco.com": 97,
+    "aqueon.com": 20,
+    "sc10cdn.spectrumbrands.com": 17,
+    "fluvalaquatics.com": 17,
+    "walmart.com": 11,
+    "marineland.com": 9,
+    "tetra-fish.com": 6,
+    "joshsfrogs.com": 5,
+    "reptiledeli.com": 3,
+    "vasemarket.com": 2,
+    "petsmart.com": 2,
+    "petsupermarket.com": 2,
+    "thatpetplace.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "chewy.com": 1,
+    "tractorsupply.com": 1,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "unreadable_by_host_reason": {
+    "petco.com|needs Chrome (petco/chewy)": 97,
+    "amazon.com|HTTP error 503": 90,
+    "aqueon.com|no price in page source": 20,
+    "sc10cdn.spectrumbrands.com|no price in page source": 17,
+    "fluvalaquatics.com|HTTP error 403": 17,
+    "amazon.com|no price in page source": 14,
+    "walmart.com|no price in page source": 11,
+    "marineland.com|no price in page source": 9,
+    "tetra-fish.com|no price in page source": 6,
+    "joshsfrogs.com|no price in page source": 5,
+    "reptiledeli.com|no price in page source": 3,
+    "vasemarket.com|HTTP error 403": 2,
+    "petsmart.com|no price in page source": 2,
+    "petsupermarket.com|HTTP error 403": 2,
+    "thatpetplace.com|no price in page source": 2,
+    "glassvasesdepot.com|HTTP error 403": 1,
+    "eventswholesale.com|no price in page source": 1,
+    "chewy.com|needs Chrome (petco/chewy)": 1,
+    "tractorsupply.com|no price in page source": 1,
+    "coralifeproducts.com|no price in page source": 1,
+    "frontdeskreview.com|no price in page source": 1
+   },
+   "dead_by_host": {
+    "fishtanksdirect.com": 10,
+    "petsmart.com": 4,
+    "shop.reptifiles.com": 2,
+    "bulkreefsupply.com": 1,
+    "thatpetplace.com": 1,
+    "zenhabitats.com": 1
+   },
+   "dead_by_kind": {
+    "404/410": 13,
+    "redirect to home page": 6
+   },
+   "dead_by_host_kind": {
+    "fishtanksdirect.com|404/410": 10,
+    "petsmart.com|redirect to home page": 4,
+    "shop.reptifiles.com|redirect to home page": 2,
+    "bulkreefsupply.com|404/410": 1,
+    "thatpetplace.com|404/410": 1,
+    "zenhabitats.com|404/410": 1
+   },
+   "plain_ok_by_host": {
+    "petsmart.com": 73,
+    "opusglassvases.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 215,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "fishtanksdirect.com": 2,
+    "thatpetplace.com": 1,
+    "frontdeskreview.com": 4,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 1
+   },
+   "plain_total_by_host": {
+    "petsmart.com": 79,
+    "fishtanksdirect.com": 12,
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "opusglassvases.com": 1,
+    "eventswholesale.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 216,
+    "sc10cdn.spectrumbrands.com": 17,
+    "petco.com": 125,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "amazon.com": 104,
+    "walmart.com": 11,
+    "frags2fishes.com": 1,
+    "chewy.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "thatpetplace.com": 4,
+    "marineland.com": 9,
+    "tractorsupply.com": 1,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 5,
+    "joshsfrogs.com": 5,
+    "shop.reptifiles.com": 2,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 2
+   },
+   "queue_by_host": {
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "sc10cdn.spectrumbrands.com": 17,
+    "petco.com": 125,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "amazon.com": 104,
+    "walmart.com": 11,
+    "chewy.com": 1,
+    "petsmart.com": 2,
+    "marineland.com": 9,
+    "tractorsupply.com": 1,
+    "petsupermarket.com": 2,
+    "thatpetplace.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "joshsfrogs.com": 5,
+    "frontdeskreview.com": 1
+   },
+   "chrome_ok_by_host": {
+    "petco.com": 28
+   }
+  },
+  "2026-11-30": {
+   "header": {
+    "variants": 704,
+    "unchanged": 239,
+    "changed": 44,
+    "sales_seen": 0,
+    "sales_ended": 3,
+    "unpriced_shown": 10,
+    "dead": 21,
+    "held": 11,
+    "unreadable": 342
+   },
+   "counts": {
+    "plain_ok": 286,
+    "plain_dead": 19,
+    "plain_browser": 399,
+    "unreadable": 346,
+    "chrome_ok": 50,
+    "chrome_dead": 3
+   },
+   "n_queue": 399,
+   "chrome_read": 53,
+   "unreadable_computed": 346,
+   "unreadable_by_reason": {
+    "HTTP error 403": 22,
+    "no price in page source": 229,
+    "needs Chrome (petco/chewy)": 95
+   },
+   "unreadable_by_host": {
+    "amazon.com": 103,
+    "petco.com": 90,
+    "bulkreefsupply.com": 47,
+    "aqueon.com": 20,
+    "sc10cdn.spectrumbrands.com": 17,
+    "fluvalaquatics.com": 17,
+    "walmart.com": 11,
+    "marineland.com": 9,
+    "tetra-fish.com": 6,
+    "chewy.com": 5,
+    "joshsfrogs.com": 5,
+    "reptiledeli.com": 3,
+    "vasemarket.com": 2,
+    "petsmart.com": 2,
+    "thatpetplace.com": 2,
+    "petsupermarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "tractorsupply.com": 1,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "unreadable_by_host_reason": {
+    "amazon.com|no price in page source": 103,
+    "petco.com|needs Chrome (petco/chewy)": 90,
+    "bulkreefsupply.com|no price in page source": 47,
+    "aqueon.com|no price in page source": 20,
+    "sc10cdn.spectrumbrands.com|no price in page source": 17,
+    "fluvalaquatics.com|HTTP error 403": 17,
+    "walmart.com|no price in page source": 11,
+    "marineland.com|no price in page source": 9,
+    "tetra-fish.com|no price in page source": 6,
+    "chewy.com|needs Chrome (petco/chewy)": 5,
+    "joshsfrogs.com|no price in page source": 5,
+    "reptiledeli.com|no price in page source": 3,
+    "vasemarket.com|HTTP error 403": 2,
+    "petsmart.com|no price in page source": 2,
+    "thatpetplace.com|no price in page source": 2,
+    "petsupermarket.com|HTTP error 403": 2,
+    "glassvasesdepot.com|HTTP error 403": 1,
+    "eventswholesale.com|no price in page source": 1,
+    "tractorsupply.com|no price in page source": 1,
+    "coralifeproducts.com|no price in page source": 1,
+    "frontdeskreview.com|no price in page source": 1
+   },
+   "dead_by_host": {
+    "fishtanksdirect.com": 10,
+    "petsmart.com": 4,
+    "petco.com": 2,
+    "shop.reptifiles.com": 2,
+    "bulkreefsupply.com": 1,
+    "tractorsupply.com": 1,
+    "amazon.com": 1,
+    "zenhabitats.com": 1
+   },
+   "dead_by_kind": {
+    "404/410": 13,
+    "other: product page now lands on the Reptile Ha": 1,
+    "redirect to home page": 6,
+    "can't find page (h1)": 2
+   },
+   "dead_by_host_kind": {
+    "fishtanksdirect.com|404/410": 10,
+    "petsmart.com|redirect to home page": 4,
+    "petco.com|can't find page (h1)": 2,
+    "shop.reptifiles.com|redirect to home page": 2,
+    "bulkreefsupply.com|404/410": 1,
+    "tractorsupply.com|other: product page now lands on the Reptile Ha": 1,
+    "amazon.com|404/410": 1,
+    "zenhabitats.com|404/410": 1
+   },
+   "plain_ok_by_host": {
+    "petsmart.com": 88,
+    "opusglassvases.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 168,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "fishtanksdirect.com": 2,
+    "thatpetplace.com": 2,
+    "frontdeskreview.com": 4,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 1
+   },
+   "plain_total_by_host": {
+    "petsmart.com": 94,
+    "fishtanksdirect.com": 12,
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "opusglassvases.com": 1,
+    "eventswholesale.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 216,
+    "sc10cdn.spectrumbrands.com": 17,
+    "amazon.com": 107,
+    "chewy.com": 5,
+    "joshsfrogs.com": 6,
+    "petco.com": 131,
+    "target.com": 1,
+    "tractorsupply.com": 2,
+    "walmart.com": 17,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "thatpetplace.com": 4,
+    "marineland.com": 9,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 5,
+    "shop.reptifiles.com": 2,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 2
+   },
+   "queue_by_host": {
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "sc10cdn.spectrumbrands.com": 17,
+    "amazon.com": 106,
+    "chewy.com": 5,
+    "joshsfrogs.com": 6,
+    "petco.com": 131,
+    "target.com": 1,
+    "tractorsupply.com": 2,
+    "walmart.com": 17,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "bulkreefsupply.com": 47,
+    "petsmart.com": 2,
+    "thatpetplace.com": 2,
+    "marineland.com": 9,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "chrome_ok_by_host": {
+    "amazon.com": 3,
+    "joshsfrogs.com": 1,
+    "petco.com": 39,
+    "target.com": 1,
+    "walmart.com": 6
+   }
+  },
+  "2026-12-07": {
+   "header": {
+    "variants": 704,
+    "unchanged": 175,
+    "changed": 79,
+    "sales_seen": 0,
+    "sales_ended": 3,
+    "unpriced_shown": 9,
+    "dead": 20,
+    "held": 17,
+    "unreadable": 367
+   },
+   "counts": {
+    "plain_ok": 264,
+    "plain_dead": 18,
+    "plain_browser": 422,
+    "unreadable": 374,
+    "chrome_ok": 45,
+    "chrome_dead": 3
+   },
+   "n_queue": 422,
+   "chrome_read": 48,
+   "unreadable_computed": 374,
+   "unreadable_by_reason": {
+    "HTTP error 403": 22,
+    "no price in page source": 159,
+    "HTTP error 503": 96,
+    "needs Chrome (petco/chewy)": 97
+   },
+   "unreadable_by_host": {
+    "amazon.com": 107,
+    "petco.com": 92,
+    "bulkreefsupply.com": 69,
+    "aqueon.com": 20,
+    "sc10cdn.spectrumbrands.com": 17,
+    "fluvalaquatics.com": 17,
+    "walmart.com": 11,
+    "marineland.com": 9,
+    "tetra-fish.com": 6,
+    "chewy.com": 5,
+    "joshsfrogs.com": 5,
+    "reptiledeli.com": 3,
+    "vasemarket.com": 2,
+    "petsmart.com": 2,
+    "petsupermarket.com": 2,
+    "thatpetplace.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "tractorsupply.com": 1,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "unreadable_by_host_reason": {
+    "amazon.com|HTTP error 503": 96,
+    "petco.com|needs Chrome (petco/chewy)": 92,
+    "bulkreefsupply.com|no price in page source": 69,
+    "aqueon.com|no price in page source": 20,
+    "sc10cdn.spectrumbrands.com|no price in page source": 17,
+    "fluvalaquatics.com|HTTP error 403": 17,
+    "amazon.com|no price in page source": 11,
+    "walmart.com|no price in page source": 11,
+    "marineland.com|no price in page source": 9,
+    "tetra-fish.com|no price in page source": 6,
+    "chewy.com|needs Chrome (petco/chewy)": 5,
+    "joshsfrogs.com|no price in page source": 5,
+    "reptiledeli.com|no price in page source": 3,
+    "vasemarket.com|HTTP error 403": 2,
+    "petsmart.com|no price in page source": 2,
+    "petsupermarket.com|HTTP error 403": 2,
+    "thatpetplace.com|no price in page source": 2,
+    "glassvasesdepot.com|HTTP error 403": 1,
+    "eventswholesale.com|no price in page source": 1,
+    "tractorsupply.com|no price in page source": 1,
+    "coralifeproducts.com|no price in page source": 1,
+    "frontdeskreview.com|no price in page source": 1
+   },
+   "dead_by_host": {
+    "fishtanksdirect.com": 10,
+    "petsmart.com": 4,
+    "petco.com": 2,
+    "shop.reptifiles.com": 2,
+    "bulkreefsupply.com": 1,
+    "tractorsupply.com": 1,
+    "zenhabitats.com": 1
+   },
+   "dead_by_kind": {
+    "404/410": 12,
+    "other: redirects to the Reptile Habitats & Terr": 1,
+    "redirect to home page": 6,
+    "can't find page (h1)": 2
+   },
+   "dead_by_host_kind": {
+    "fishtanksdirect.com|404/410": 10,
+    "petsmart.com|redirect to home page": 4,
+    "petco.com|can't find page (h1)": 2,
+    "shop.reptifiles.com|redirect to home page": 2,
+    "bulkreefsupply.com|404/410": 1,
+    "tractorsupply.com|other: redirects to the Reptile Habitats & Terr": 1,
+    "zenhabitats.com|404/410": 1
+   },
+   "plain_ok_by_host": {
+    "petsmart.com": 88,
+    "opusglassvases.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 146,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "fishtanksdirect.com": 2,
+    "thatpetplace.com": 2,
+    "frontdeskreview.com": 4,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 1
+   },
+   "plain_total_by_host": {
+    "petsmart.com": 94,
+    "fishtanksdirect.com": 12,
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "opusglassvases.com": 1,
+    "eventswholesale.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 216,
+    "sc10cdn.spectrumbrands.com": 17,
+    "amazon.com": 107,
+    "chewy.com": 5,
+    "joshsfrogs.com": 6,
+    "petco.com": 131,
+    "target.com": 1,
+    "tractorsupply.com": 2,
+    "walmart.com": 17,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "thatpetplace.com": 4,
+    "marineland.com": 9,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 5,
+    "shop.reptifiles.com": 2,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 2
+   },
+   "queue_by_host": {
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "sc10cdn.spectrumbrands.com": 17,
+    "amazon.com": 107,
+    "chewy.com": 5,
+    "joshsfrogs.com": 6,
+    "petco.com": 131,
+    "target.com": 1,
+    "tractorsupply.com": 2,
+    "walmart.com": 17,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "bulkreefsupply.com": 69,
+    "petsmart.com": 2,
+    "marineland.com": 9,
+    "petsupermarket.com": 2,
+    "thatpetplace.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "chrome_ok_by_host": {
+    "joshsfrogs.com": 1,
+    "petco.com": 37,
+    "target.com": 1,
+    "walmart.com": 6
+   }
+  },
+  "2026-12-14": {
+   "header": {
+    "variants": 704,
+    "unchanged": 172,
+    "changed": 82,
+    "sales_seen": 5,
+    "sales_ended": 3,
+    "unpriced_shown": 10,
+    "dead": 21,
+    "held": 16,
+    "unreadable": 366
+   },
+   "counts": {
+    "plain_ok": 263,
+    "plain_dead": 19,
+    "plain_browser": 422,
+    "unreadable": 373,
+    "chrome_ok": 46,
+    "chrome_dead": 3
+   },
+   "n_queue": 422,
+   "chrome_read": 49,
+   "unreadable_computed": 373,
+   "unreadable_by_reason": {
+    "HTTP error 403": 22,
+    "no price in page source": 244,
+    "needs Chrome (petco/chewy)": 96,
+    "HTTP error 412": 11
+   },
+   "unreadable_by_host": {
+    "amazon.com": 106,
+    "petco.com": 91,
+    "bulkreefsupply.com": 69,
+    "aqueon.com": 20,
+    "sc10cdn.spectrumbrands.com": 17,
+    "fluvalaquatics.com": 17,
+    "walmart.com": 11,
+    "marineland.com": 9,
+    "tetra-fish.com": 6,
+    "chewy.com": 5,
+    "joshsfrogs.com": 5,
+    "thatpetplace.com": 3,
+    "reptiledeli.com": 3,
+    "vasemarket.com": 2,
+    "petsmart.com": 2,
+    "petsupermarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "tractorsupply.com": 1,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "unreadable_by_host_reason": {
+    "amazon.com|no price in page source": 106,
+    "petco.com|needs Chrome (petco/chewy)": 91,
+    "bulkreefsupply.com|no price in page source": 69,
+    "aqueon.com|no price in page source": 20,
+    "sc10cdn.spectrumbrands.com|no price in page source": 17,
+    "fluvalaquatics.com|HTTP error 403": 17,
+    "walmart.com|HTTP error 412": 11,
+    "marineland.com|no price in page source": 9,
+    "tetra-fish.com|no price in page source": 6,
+    "chewy.com|needs Chrome (petco/chewy)": 5,
+    "joshsfrogs.com|no price in page source": 5,
+    "thatpetplace.com|no price in page source": 3,
+    "reptiledeli.com|no price in page source": 3,
+    "vasemarket.com|HTTP error 403": 2,
+    "petsmart.com|no price in page source": 2,
+    "petsupermarket.com|HTTP error 403": 2,
+    "glassvasesdepot.com|HTTP error 403": 1,
+    "eventswholesale.com|no price in page source": 1,
+    "tractorsupply.com|no price in page source": 1,
+    "coralifeproducts.com|no price in page source": 1,
+    "frontdeskreview.com|no price in page source": 1
+   },
+   "dead_by_host": {
+    "fishtanksdirect.com": 10,
+    "petsmart.com": 4,
+    "petco.com": 2,
+    "shop.reptifiles.com": 2,
+    "bulkreefsupply.com": 1,
+    "tractorsupply.com": 1,
+    "amazon.com": 1,
+    "zenhabitats.com": 1
+   },
+   "dead_by_kind": {
+    "404/410": 13,
+    "other: product URL now lands on the Reptile Hab": 1,
+    "redirect to home page": 6,
+    "can't find page (h1)": 2
+   },
+   "dead_by_host_kind": {
+    "fishtanksdirect.com|404/410": 10,
+    "petsmart.com|redirect to home page": 4,
+    "petco.com|can't find page (h1)": 2,
+    "shop.reptifiles.com|redirect to home page": 2,
+    "bulkreefsupply.com|404/410": 1,
+    "tractorsupply.com|other: product URL now lands on the Reptile Hab": 1,
+    "amazon.com|404/410": 1,
+    "zenhabitats.com|404/410": 1
+   },
+   "plain_ok_by_host": {
+    "petsmart.com": 88,
+    "opusglassvases.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 146,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "fishtanksdirect.com": 2,
+    "thatpetplace.com": 1,
+    "frontdeskreview.com": 4,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 1
+   },
+   "plain_total_by_host": {
+    "petsmart.com": 94,
+    "fishtanksdirect.com": 12,
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "opusglassvases.com": 1,
+    "eventswholesale.com": 1,
+    "customaquariums.com": 9,
+    "bulkreefsupply.com": 216,
+    "sc10cdn.spectrumbrands.com": 17,
+    "amazon.com": 107,
+    "chewy.com": 5,
+    "joshsfrogs.com": 6,
+    "petco.com": 131,
+    "target.com": 1,
+    "tractorsupply.com": 2,
+    "walmart.com": 17,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "frags2fishes.com": 1,
+    "piscespets.com": 5,
+    "natureaquariums.com": 2,
+    "thatpetplace.com": 4,
+    "marineland.com": 9,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 5,
+    "shop.reptifiles.com": 2,
+    "dubiaroaches.com": 2,
+    "pangeareptile.com": 1,
+    "zenhabitats.com": 2
+   },
+   "queue_by_host": {
+    "vasemarket.com": 2,
+    "glassvasesdepot.com": 1,
+    "eventswholesale.com": 1,
+    "sc10cdn.spectrumbrands.com": 17,
+    "amazon.com": 106,
+    "chewy.com": 5,
+    "joshsfrogs.com": 6,
+    "petco.com": 131,
+    "target.com": 1,
+    "tractorsupply.com": 2,
+    "walmart.com": 17,
+    "aqueon.com": 20,
+    "tetra-fish.com": 6,
+    "fluvalaquatics.com": 17,
+    "bulkreefsupply.com": 69,
+    "petsmart.com": 2,
+    "thatpetplace.com": 3,
+    "marineland.com": 9,
+    "petsupermarket.com": 2,
+    "reptiledeli.com": 3,
+    "coralifeproducts.com": 1,
+    "frontdeskreview.com": 1
+   },
+   "chrome_ok_by_host": {
+    "joshsfrogs.com": 1,
+    "petco.com": 38,
+    "target.com": 1,
+    "walmart.com": 6
+   }
+  }
+ },
+ "series": {
+  "https://www.petsmart.com/fish/starter-kits/top-fin-bow-front-aquarium-starter-kit---fish-tank-starter-kit---36-gallon-5282370.html": {
+   "2026-11-02": [
+    143.99,
+    null
+   ],
+   "2026-11-09": [
+    143.99,
+    null
+   ],
+   "2026-11-16": [
+    143.99,
+    null
+   ],
+   "2026-11-23": [
+    107.99,
+    null
+   ],
+   "2026-11-30": [
+    89.99,
+    null
+   ],
+   "2026-12-07": [
+    143.99,
+    null
+   ],
+   "2026-12-14": [
+    143.99,
+    null
+   ]
+  },
+  "https://opusglassvases.com/vbw1916-clear-bubble-bowl-vase-19x16/": {
+   "2026-11-02": [
+    102.25,
+    null
+   ],
+   "2026-11-09": [
+    102.25,
+    null
+   ],
+   "2026-11-16": [
+    102.25,
+    null
+   ],
+   "2026-11-23": [
+    102.25,
+    null
+   ],
+   "2026-11-30": [
+    102.25,
+    null
+   ],
+   "2026-12-07": [
+    102.25,
+    null
+   ],
+   "2026-12-14": [
+    102.25,
+    null
+   ]
+  },
+  "https://www.customaquariums.com/?p=23654": {
+   "2026-11-02": [
+    3977.52,
+    null
+   ],
+   "2026-11-09": [
+    3977.52,
+    null
+   ],
+   "2026-11-16": [
+    3977.52,
+    null
+   ],
+   "2026-11-23": [
+    3977.52,
+    null
+   ],
+   "2026-11-30": [
+    3977.52,
+    null
+   ],
+   "2026-12-07": [
+    3977.52,
+    null
+   ],
+   "2026-12-14": [
+    3977.52,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/10-nuvo-fusion-pro-aio-aquarium-bundle-innovative-marine.html": {
+   "2026-11-02": [
+    193.59,
+    null
+   ],
+   "2026-11-09": [
+    193.59,
+    null
+   ],
+   "2026-11-16": [
+    193.59,
+    null
+   ],
+   "2026-11-23": [
+    193.59,
+    null
+   ],
+   "2026-11-30": [
+    193.59,
+    null
+   ],
+   "2026-12-07": [
+    193.59,
+    null
+   ],
+   "2026-12-14": [
+    193.59,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-black-framed-glass-aquarium-10-gallon-3966935": {
+   "2026-11-02": [
+    18,
+    36
+   ],
+   "2026-11-09": [
+    18,
+    36
+   ],
+   "2026-11-30": [
+    18,
+    36
+   ],
+   "2026-12-07": [
+    18,
+    36
+   ],
+   "2026-12-14": [
+    18,
+    36
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-10-gallon-open-glass-rimless-aquarium-tank": {
+   "2026-11-02": [
+    35,
+    70
+   ],
+   "2026-11-09": [
+    35,
+    70
+   ],
+   "2026-11-16": [
+    35,
+    70
+   ],
+   "2026-11-23": [
+    35,
+    70
+   ],
+   "2026-11-30": [
+    35,
+    70
+   ],
+   "2026-12-07": [
+    35,
+    70
+   ],
+   "2026-12-14": [
+    35,
+    70
+   ]
+  },
+  "https://www.amazon.com/dp/B005VDO85E": {
+   "2026-11-02": [
+    48.25,
+    51.84
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-86933.html": {
+   "2026-11-02": [
+    35.99,
+    null
+   ],
+   "2026-11-09": [
+    35.99,
+    null
+   ],
+   "2026-11-16": [
+    35.99,
+    null
+   ],
+   "2026-11-23": [
+    18,
+    null
+   ],
+   "2026-11-30": [
+    17.99,
+    null
+   ],
+   "2026-12-07": [
+    17.99,
+    null
+   ],
+   "2026-12-14": [
+    17.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0948V2JNB": {
+   "2026-11-02": [
+    83.93,
+    89.38
+   ]
+  },
+  "https://www.amazon.com/dp/B09YS4C8KX": {
+   "2026-11-02": [
+    126.65,
+    141.55
+   ]
+  },
+  "https://www.amazon.com/dp/B09XB6TG7X": {
+   "2026-11-02": [
+    120.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B09NND4GSJ": {
+   "2026-11-02": [
+    139.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0H9YDSV4V": {
+   "2026-11-02": [
+    115.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0FZTK7RXG": {
+   "2026-11-02": [
+    74.32,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0G43P5Q5M": {
+   "2026-11-02": [
+    78.49,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0HBN3GFCG": {
+   "2026-11-02": [
+    89.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0G8FMRHN2": {
+   "2026-11-02": [
+    79.99,
+    89.99
+   ]
+  },
+  "https://www.amazon.com/dp/B08LDWJYHY": {
+   "2026-11-02": [
+    69.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/north-american-pet-aquatics-10-gallon-glass-aquarium-with-glass-lid": {
+   "2026-11-02": [
+    25,
+    50
+   ],
+   "2026-11-09": [
+    25,
+    50
+   ],
+   "2026-11-16": [
+    25,
+    50
+   ],
+   "2026-11-23": [
+    25,
+    50
+   ],
+   "2026-11-30": [
+    25,
+    50
+   ],
+   "2026-12-07": [
+    25,
+    50
+   ],
+   "2026-12-14": [
+    25,
+    50
+   ]
+  },
+  "https://www.petco.com/category/fish/fish-aquariums-kits/aquarium-kits-ensembles": {
+   "2026-11-02": [
+    149.99,
+    199.99
+   ]
+  },
+  "https://www.petsmart.com/5355199.html": {
+   "2026-11-02": [
+    44.99,
+    null
+   ],
+   "2026-11-09": [
+    44.99,
+    null
+   ],
+   "2026-11-16": [
+    44.99,
+    null
+   ],
+   "2026-11-23": [
+    45,
+    null
+   ],
+   "2026-11-30": [
+    45,
+    null
+   ],
+   "2026-12-07": [
+    71.99,
+    null
+   ],
+   "2026-12-14": [
+    45,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5308096.html": {
+   "2026-11-02": [
+    72.99,
+    null
+   ],
+   "2026-11-09": [
+    71.99,
+    null
+   ],
+   "2026-11-16": [
+    71.99,
+    null
+   ],
+   "2026-11-23": [
+    71.99,
+    null
+   ],
+   "2026-11-30": [
+    89.99,
+    null
+   ],
+   "2026-12-07": [
+    89.99,
+    null
+   ],
+   "2026-12-14": [
+    89.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187082.html": {
+   "2026-11-02": [
+    299.99,
+    null
+   ],
+   "2026-11-09": [
+    299.99,
+    null
+   ],
+   "2026-11-16": [
+    169.99,
+    null
+   ],
+   "2026-11-23": [
+    299.99,
+    null
+   ],
+   "2026-11-30": [
+    299.99,
+    null
+   ],
+   "2026-12-07": [
+    299.99,
+    null
+   ],
+   "2026-12-14": [
+    299.99,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/15316464908": {
+   "2026-11-02": [
+    52.97,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-angled-aquarium--10-gallon-5342770.html": {
+   "2026-11-02": [
+    44.99,
+    null
+   ],
+   "2026-11-09": [
+    89.99,
+    null
+   ],
+   "2026-11-16": [
+    89.99,
+    null
+   ],
+   "2026-11-23": [
+    89.99,
+    null
+   ],
+   "2026-11-30": [
+    89.99,
+    null
+   ],
+   "2026-12-07": [
+    89.99,
+    null
+   ],
+   "2026-12-14": [
+    89.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/starter-kits/top-fin-cube-aquarium-essentials-starter-kit---fish-tank-starter-kit---10-gallon-100213.html": {
+   "2026-11-02": [
+    44.99,
+    null
+   ],
+   "2026-11-09": [
+    44.99,
+    null
+   ],
+   "2026-11-16": [
+    45,
+    null
+   ],
+   "2026-11-23": [
+    45,
+    null
+   ],
+   "2026-11-30": [
+    44.99,
+    null
+   ],
+   "2026-12-07": [
+    71.99,
+    null
+   ],
+   "2026-12-14": [
+    45,
+    null
+   ]
+  },
+  "https://frags2fishes.com/aquariums/cube10starphireultraclear10gallonaquarium-waterboxaquariums/": {
+   "2026-11-02": [
+    209.99,
+    null
+   ],
+   "2026-11-09": [
+    209.99,
+    null
+   ],
+   "2026-11-16": [
+    209.99,
+    null
+   ],
+   "2026-11-23": [
+    209.99,
+    null
+   ],
+   "2026-11-30": [
+    209.99,
+    null
+   ],
+   "2026-12-07": [
+    209.99,
+    null
+   ],
+   "2026-12-14": [
+    209.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/starter-kits/top-fin-led-black-glass-aquarium-58620.html": {
+   "2026-11-02": [
+    72.99,
+    null
+   ],
+   "2026-11-09": [
+    71.99,
+    null
+   ],
+   "2026-11-16": [
+    71.99,
+    null
+   ],
+   "2026-11-23": [
+    71.99,
+    null
+   ],
+   "2026-11-30": [
+    89.99,
+    null
+   ],
+   "2026-12-07": [
+    89.99,
+    null
+   ],
+   "2026-12-14": [
+    89.99,
+    null
+   ]
+  },
+  "https://www.petco.com/shop/en/petcostore/product/imagitarium-led-aquarium-kit": {
+   "2026-11-02": [
+    162.99,
+    null
+   ],
+   "2026-11-16": [
+    162.99,
+    null
+   ],
+   "2026-11-30": [
+    162.99,
+    null
+   ],
+   "2026-12-07": [
+    162.99,
+    null
+   ],
+   "2026-12-14": [
+    69.74,
+    92.99
+   ]
+  },
+  "https://www.customaquariums.com/?p=23627": {
+   "2026-11-02": [
+    1734.39,
+    null
+   ],
+   "2026-11-09": [
+    1734.39,
+    null
+   ],
+   "2026-11-16": [
+    1734.39,
+    null
+   ],
+   "2026-11-23": [
+    1734.39,
+    null
+   ],
+   "2026-11-30": [
+    1734.39,
+    null
+   ],
+   "2026-12-07": [
+    1734.39,
+    null
+   ],
+   "2026-12-14": [
+    1734.39,
+    null
+   ]
+  },
+  "https://piscespets.com/products/marineland-aquarium-black": {
+   "2026-11-02": [
+    19.99,
+    null
+   ],
+   "2026-11-09": [
+    19.99,
+    null
+   ],
+   "2026-11-16": [
+    19.99,
+    null
+   ],
+   "2026-11-23": [
+    19.99,
+    null
+   ],
+   "2026-11-30": [
+    19.99,
+    null
+   ],
+   "2026-12-07": [
+    19.99,
+    null
+   ],
+   "2026-12-14": [
+    19.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/108-gallon-internal-overflow-rimless-aquarium-with-stand-fiji-cube.html": {
+   "2026-11-02": [
+    2359.99,
+    null
+   ],
+   "2026-11-09": [
+    2359.99,
+    null
+   ],
+   "2026-11-16": [
+    2359.99,
+    null
+   ],
+   "2026-11-23": [
+    2359.99,
+    null
+   ],
+   "2026-11-30": [
+    2359.99,
+    null
+   ],
+   "2026-12-07": [
+    2507.49,
+    null
+   ],
+   "2026-12-14": [
+    2507.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/infinia-150-4-aquarium-system-106-gallons-waterbox.html": {
+   "2026-11-02": [
+    3399,
+    null
+   ],
+   "2026-11-09": [
+    3399,
+    null
+   ],
+   "2026-11-16": [
+    3399,
+    null
+   ],
+   "2026-11-23": [
+    2549.25,
+    null
+   ],
+   "2026-11-30": [
+    3399,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/prostar-rimless-v2-150-aquarium-stand-110-gallons-pro-clear-aquatic-systems.html": {
+   "2026-11-02": [
+    2716.99,
+    null
+   ],
+   "2026-11-09": [
+    2716.99,
+    null
+   ],
+   "2026-11-16": [
+    2173.59,
+    null
+   ],
+   "2026-11-23": [
+    2173.59,
+    null
+   ],
+   "2026-11-30": [
+    2173.59,
+    null
+   ],
+   "2026-12-07": [
+    2716.99,
+    null
+   ],
+   "2026-12-14": [
+    2716.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-peninsula-500-g3-aquarium-system-109-gallons-incl-3-x-reefled-115-red-sea.html": {
+   "2026-11-02": [
+    5545,
+    null
+   ],
+   "2026-11-09": [
+    5545,
+    null
+   ],
+   "2026-11-16": [
+    5545,
+    null
+   ],
+   "2026-11-23": [
+    4879.6,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-s-550-g3-aquarium-system-118-gallons-incl-2-x-reefled-170-red-sea.html": {
+   "2026-11-02": [
+    6770,
+    null
+   ],
+   "2026-11-09": [
+    6770,
+    null
+   ],
+   "2026-11-16": [
+    6770,
+    null
+   ],
+   "2026-11-23": [
+    5957.6,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-peninsula-500-g3-aquarium-system-109-gallons-red-sea.html": {
+   "2026-11-02": [
+    7499,
+    null
+   ],
+   "2026-11-09": [
+    7499,
+    null
+   ],
+   "2026-11-16": [
+    7499,
+    null
+   ],
+   "2026-11-23": [
+    6599.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-s-550-g3-aquarium-system-118-gallons-red-sea.html": {
+   "2026-11-02": [
+    8449,
+    null
+   ],
+   "2026-11-09": [
+    8449,
+    null
+   ],
+   "2026-11-16": [
+    8449,
+    null
+   ],
+   "2026-11-23": [
+    7435.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-s-550-g3-plus-aquarium-red-sea.html": {
+   "2026-11-02": [
+    8699,
+    null
+   ],
+   "2026-11-09": [
+    8699,
+    null
+   ],
+   "2026-11-16": [
+    8699,
+    null
+   ],
+   "2026-11-23": [
+    7655.12,
+    null
+   ],
+   "2026-11-30": [
+    7655.12,
+    null
+   ],
+   "2026-12-07": [
+    8699,
+    null
+   ],
+   "2026-12-14": [
+    8699,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-peninsula-500-g3-aquarium-system-109-gallons-red-sea.html": {
+   "2026-11-02": [
+    3999,
+    null
+   ],
+   "2026-11-09": [
+    3999,
+    null
+   ],
+   "2026-11-16": [
+    3999,
+    null
+   ],
+   "2026-11-23": [
+    3519.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-s-550-g3-aquarium-system-118-gallons-red-sea.html": {
+   "2026-11-02": [
+    5299,
+    null
+   ],
+   "2026-11-09": [
+    5299,
+    null
+   ],
+   "2026-11-16": [
+    5299,
+    null
+   ],
+   "2026-11-23": [
+    4663.12,
+    null
+   ]
+  },
+  "https://natureaquariums.com/products/marineland-corner-flo-rectangular-aquarium-black-clear-1ea90-gal-48x18x24-in": {
+   "2026-11-02": [
+    495.95,
+    null
+   ],
+   "2026-11-09": [
+    495.95,
+    null
+   ],
+   "2026-11-16": [
+    495.95,
+    null
+   ],
+   "2026-11-23": [
+    495.95,
+    null
+   ],
+   "2026-11-30": [
+    549.95,
+    null
+   ],
+   "2026-12-07": [
+    549.95,
+    null
+   ],
+   "2026-12-14": [
+    549.95,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-s-550-g3-plus-aquarium-red-sea.html": {
+   "2026-11-02": [
+    5449,
+    null
+   ],
+   "2026-11-09": [
+    5449,
+    null
+   ],
+   "2026-11-16": [
+    5449,
+    null
+   ],
+   "2026-11-23": [
+    4795.12,
+    null
+   ],
+   "2026-11-30": [
+    4795.12,
+    null
+   ],
+   "2026-12-07": [
+    5449,
+    null
+   ],
+   "2026-12-14": [
+    5449,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-r120-reef-system-94-gallons-ultum-nature-systems.html": {
+   "2026-11-02": [
+    4699.99,
+    null
+   ],
+   "2026-11-09": [
+    4699.99,
+    null
+   ],
+   "2026-11-16": [
+    4699.99,
+    null
+   ],
+   "2026-11-23": [
+    4699.99,
+    null
+   ],
+   "2026-11-30": [
+    4699.99,
+    null
+   ],
+   "2026-12-07": [
+    4699.99,
+    null
+   ],
+   "2026-12-14": [
+    4699.99,
+    null
+   ]
+  },
+  "https://fishtanksdirect.com/clear-for-life-100-gallon-48lx24wx24h-half-cylinder-acrylic-fish-tank-100g-mezzo/": {
+   "2026-11-02": [
+    3079.99,
+    null
+   ],
+   "2026-11-09": [
+    3079.99,
+    null
+   ],
+   "2026-11-16": [
+    3079.99,
+    null
+   ],
+   "2026-11-23": [
+    3079.99,
+    null
+   ],
+   "2026-11-30": [
+    3079.99,
+    null
+   ],
+   "2026-12-07": [
+    3079.99,
+    null
+   ],
+   "2026-12-14": [
+    3079.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B07WNGCDSR": {
+   "2026-11-02": [
+    1495,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/108-gallon-external-overflow-rimless-aquarium-fiji-cube.html": {
+   "2026-11-02": [
+    1439.99,
+    null
+   ],
+   "2026-11-09": [
+    1439.99,
+    null
+   ],
+   "2026-11-16": [
+    1439.99,
+    null
+   ],
+   "2026-11-23": [
+    1439.99,
+    null
+   ],
+   "2026-11-30": [
+    1439.99,
+    null
+   ],
+   "2026-12-07": [
+    1529.99,
+    null
+   ],
+   "2026-12-14": [
+    1529.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/108-gallon-external-overflow-rimless-aquarium-with-stand-fiji-cube.html": {
+   "2026-11-02": [
+    2359.99,
+    null
+   ],
+   "2026-11-09": [
+    2359.99,
+    null
+   ],
+   "2026-11-16": [
+    2359.99,
+    null
+   ],
+   "2026-11-23": [
+    2359.99,
+    null
+   ],
+   "2026-11-30": [
+    2359.99,
+    null
+   ],
+   "2026-12-07": [
+    2507.49,
+    null
+   ],
+   "2026-12-14": [
+    2507.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/108-gallon-internal-overflow-rimless-aquarium-fiji-cube.html": {
+   "2026-11-02": [
+    1439.99,
+    null
+   ],
+   "2026-11-09": [
+    1439.99,
+    null
+   ],
+   "2026-11-16": [
+    1439.99,
+    null
+   ],
+   "2026-11-23": [
+    1439.99,
+    null
+   ],
+   "2026-11-30": [
+    1439.99,
+    null
+   ],
+   "2026-12-07": [
+    1529.99,
+    null
+   ],
+   "2026-12-14": [
+    1529.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/clear-for-life-125-gallon-rectangle-acrylic-aquarium-fish-tank-60x18x24-fresh-and-saltwater-16607.html": {
+   "2026-11-02": [
+    2109.99,
+    null
+   ],
+   "2026-11-09": [
+    2109.99,
+    null
+   ],
+   "2026-11-16": [
+    1729.99,
+    null
+   ],
+   "2026-11-23": [
+    1729.99,
+    null
+   ],
+   "2026-11-30": [
+    1729.99,
+    null
+   ],
+   "2026-12-07": [
+    1729.99,
+    null
+   ],
+   "2026-12-14": [
+    1729.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/clear-for-life-125-gallon-rectangle-acrylic-aquarium-fish-tank-72x18x20-fresh-and-saltwater-5188326.html": {
+   "2026-11-02": [
+    1749.99,
+    null
+   ],
+   "2026-11-09": [
+    1749.99,
+    null
+   ],
+   "2026-11-16": [
+    1749.99,
+    null
+   ],
+   "2026-11-23": [
+    1749.99,
+    null
+   ],
+   "2026-11-30": [
+    1749.99,
+    null
+   ],
+   "2026-12-07": [
+    1749.99,
+    null
+   ],
+   "2026-12-14": [
+    1749.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-high-definition-led-aquarium-and-stand-ensemble---125-gallon-led-fish-tank-kit-86934.html": {
+   "2026-11-02": [
+    704.99,
+    null
+   ],
+   "2026-11-09": [
+    699.99,
+    null
+   ],
+   "2026-11-16": [
+    699.99,
+    null
+   ],
+   "2026-11-23": [
+    699.99,
+    null
+   ],
+   "2026-11-30": [
+    649.99,
+    null
+   ],
+   "2026-12-07": [
+    999.99,
+    null
+   ],
+   "2026-12-14": [
+    999.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188263.html": {
+   "2026-11-02": [
+    2619.99,
+    null
+   ],
+   "2026-11-09": [
+    2619.99,
+    null
+   ],
+   "2026-11-16": [
+    2619.99,
+    null
+   ],
+   "2026-11-23": [
+    2619.99,
+    null
+   ],
+   "2026-11-30": [
+    2619.99,
+    null
+   ],
+   "2026-12-07": [
+    2619.99,
+    null
+   ],
+   "2026-12-14": [
+    2619.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187098.html": {
+   "2026-11-02": [
+    1749.99,
+    null
+   ],
+   "2026-11-09": [
+    1749.99,
+    null
+   ],
+   "2026-11-16": [
+    1749.99,
+    null
+   ],
+   "2026-11-23": [
+    1749.99,
+    null
+   ],
+   "2026-11-30": [
+    1749.99,
+    null
+   ],
+   "2026-12-07": [
+    1749.99,
+    null
+   ],
+   "2026-12-14": [
+    1749.99,
+    null
+   ]
+  },
+  "https://www.thatpetplace.com/seapora-reef-ready-135-gal-72x18x24": {
+   "2026-11-02": [
+    1239.99,
+    null
+   ],
+   "2026-11-09": [
+    1239.99,
+    null
+   ],
+   "2026-11-23": [
+    1239.99,
+    null
+   ],
+   "2026-12-07": [
+    1239.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0DJX41RJT": {
+   "2026-11-02": [
+    149.99,
+    null
+   ]
+  },
+  "https://www.petco.com/category/fish/fish-aquariums-kits/freestanding-large-fish-tanks": {
+   "2026-11-02": [
+    40,
+    null
+   ]
+  },
+  "https://www.customaquariums.com/product/180-gallon-glass-saltwater-aquarium/": {
+   "2026-11-02": [
+    2182.6,
+    null
+   ],
+   "2026-11-09": [
+    2182.6,
+    null
+   ],
+   "2026-11-16": [
+    2182.6,
+    null
+   ],
+   "2026-11-23": [
+    2182.6,
+    null
+   ],
+   "2026-11-30": [
+    2182.6,
+    null
+   ],
+   "2026-12-07": [
+    2182.6,
+    null
+   ],
+   "2026-12-14": [
+    2182.6,
+    null
+   ]
+  },
+  "https://www.customaquariums.com/?p=23658": {
+   "2026-11-02": [
+    5403.56,
+    null
+   ],
+   "2026-11-09": [
+    5403.56,
+    null
+   ],
+   "2026-11-16": [
+    5403.56,
+    null
+   ],
+   "2026-11-23": [
+    5403.56,
+    null
+   ],
+   "2026-11-30": [
+    5403.56,
+    null
+   ],
+   "2026-12-07": [
+    5403.56,
+    null
+   ],
+   "2026-12-14": [
+    5403.56,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187093.html": {
+   "2026-11-02": [
+    2419.99,
+    null
+   ],
+   "2026-11-09": [
+    2419.99,
+    null
+   ],
+   "2026-11-16": [
+    2419.99,
+    null
+   ],
+   "2026-11-23": [
+    2419.99,
+    null
+   ],
+   "2026-11-30": [
+    2419.99,
+    null
+   ],
+   "2026-12-07": [
+    2419.99,
+    null
+   ],
+   "2026-12-14": [
+    2419.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187081.html": {
+   "2026-11-02": [
+    3199.99,
+    null
+   ],
+   "2026-11-09": [
+    3199.99,
+    null
+   ],
+   "2026-11-16": [
+    3199.99,
+    null
+   ],
+   "2026-11-23": [
+    3199.99,
+    null
+   ],
+   "2026-11-30": [
+    3199.99,
+    null
+   ],
+   "2026-12-07": [
+    3199.99,
+    null
+   ],
+   "2026-12-14": [
+    3199.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/clear-7225-aquarium-stand-167-gallons-waterbox.html": {
+   "2026-11-02": [
+    4128,
+    null
+   ],
+   "2026-11-09": [
+    4128,
+    null
+   ],
+   "2026-11-16": [
+    4128,
+    null
+   ],
+   "2026-11-23": [
+    3096,
+    null
+   ],
+   "2026-11-30": [
+    4128,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/infinia-230-6-aquarium-system-167-gallons-waterbox.html": {
+   "2026-11-02": [
+    5149,
+    null
+   ],
+   "2026-11-09": [
+    5149,
+    null
+   ],
+   "2026-11-16": [
+    5149,
+    null
+   ],
+   "2026-11-23": [
+    3861.75,
+    null
+   ],
+   "2026-11-30": [
+    5149,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-magic-pro-180-aquarium-system.html": {
+   "2026-11-02": [
+    4999,
+    null
+   ],
+   "2026-11-09": [
+    4999,
+    null
+   ],
+   "2026-11-16": [
+    4999,
+    null
+   ],
+   "2026-11-23": [
+    4499.1,
+    null
+   ],
+   "2026-11-30": [
+    4499.1,
+    null
+   ],
+   "2026-12-07": [
+    4499.1,
+    null
+   ],
+   "2026-12-14": [
+    4499.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-peninsula-180-aquarium-system.html": {
+   "2026-11-02": [
+    5999,
+    null
+   ],
+   "2026-11-09": [
+    5999,
+    null
+   ],
+   "2026-11-16": [
+    5999,
+    null
+   ],
+   "2026-11-23": [
+    5399.1,
+    null
+   ],
+   "2026-11-30": [
+    5399.1,
+    null
+   ],
+   "2026-12-07": [
+    5399.1,
+    null
+   ],
+   "2026-12-14": [
+    5399.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/peninsula-7225-aquarium-stand-167-gallons-waterbox.html": {
+   "2026-11-02": [
+    5549,
+    null
+   ],
+   "2026-11-09": [
+    5549,
+    null
+   ],
+   "2026-11-16": [
+    5549,
+    null
+   ],
+   "2026-11-23": [
+    4161.75,
+    null
+   ],
+   "2026-11-30": [
+    5549,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/prostar-rimless-v2-230-aquarium-stand-180-gallons-pro-clear-aquatic-systems.html": {
+   "2026-11-02": [
+    4432.99,
+    null
+   ],
+   "2026-11-09": [
+    4432.99,
+    null
+   ],
+   "2026-11-16": [
+    3546.39,
+    null
+   ],
+   "2026-11-23": [
+    3546.39,
+    null
+   ],
+   "2026-11-30": [
+    3546.39,
+    null
+   ],
+   "2026-12-07": [
+    4432.99,
+    null
+   ],
+   "2026-12-14": [
+    4432.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-750-g3-aquarium-system-158-gallons-red-sea.html": {
+   "2026-11-02": [
+    5499,
+    null
+   ],
+   "2026-11-09": [
+    5499,
+    null
+   ],
+   "2026-11-16": [
+    5499,
+    null
+   ],
+   "2026-11-23": [
+    4839.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-750-g3-aquarium-system-158-gallons-incl-4-x-reefled-115-red-sea.html": {
+   "2026-11-02": [
+    7500,
+    null
+   ],
+   "2026-11-09": [
+    7500,
+    null
+   ],
+   "2026-11-16": [
+    7500,
+    null
+   ],
+   "2026-11-23": [
+    6600,
+    null
+   ]
+  },
+  "https://www.customaquariums.com/?p=23643": {
+   "2026-11-02": [
+    3365.6,
+    null
+   ],
+   "2026-11-09": [
+    3365.6,
+    null
+   ],
+   "2026-11-16": [
+    3365.6,
+    null
+   ],
+   "2026-11-23": [
+    3365.6,
+    null
+   ],
+   "2026-11-30": [
+    3365.6,
+    null
+   ],
+   "2026-12-07": [
+    3365.6,
+    null
+   ],
+   "2026-12-14": [
+    3365.6,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-s-850-g3-aquarium-system-180-gallons-incl-3-x-reefled-170-red-sea.html": {
+   "2026-11-02": [
+    9205,
+    null
+   ],
+   "2026-11-09": [
+    9205,
+    null
+   ],
+   "2026-11-16": [
+    9205,
+    null
+   ],
+   "2026-11-23": [
+    8100.4,
+    null
+   ],
+   "2026-11-30": [
+    8100.4,
+    null
+   ],
+   "2026-12-07": [
+    9205,
+    null
+   ],
+   "2026-12-14": [
+    9205,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-750-g3-aquarium-system-158-gallons-red-sea.html": {
+   "2026-11-02": [
+    9599,
+    null
+   ],
+   "2026-11-09": [
+    9599,
+    null
+   ],
+   "2026-11-16": [
+    9599,
+    null
+   ],
+   "2026-11-23": [
+    8447.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-s-850-g3-aquarium-system-180-gallons-red-sea.html": {
+   "2026-11-02": [
+    10899,
+    null
+   ],
+   "2026-11-09": [
+    10899,
+    null
+   ],
+   "2026-11-16": [
+    10899,
+    null
+   ],
+   "2026-11-23": [
+    9591.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-s-850-g3-aquarium-system-180-gallons-red-sea.html": {
+   "2026-11-02": [
+    6999,
+    null
+   ],
+   "2026-11-09": [
+    6999,
+    null
+   ],
+   "2026-11-16": [
+    6999,
+    null
+   ],
+   "2026-11-23": [
+    6159.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-r180-reef-system-147-gallons-ultum-nature-systems.html": {
+   "2026-11-02": [
+    7299.99,
+    null
+   ],
+   "2026-11-09": [
+    7299.99,
+    null
+   ],
+   "2026-11-16": [
+    7299.99,
+    null
+   ],
+   "2026-11-23": [
+    7299.99,
+    null
+   ],
+   "2026-11-30": [
+    7299.99,
+    null
+   ],
+   "2026-12-07": [
+    7299.99,
+    null
+   ],
+   "2026-12-14": [
+    7299.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/clear-for-life-180-gallon-rectangle-aquarium-acrylic-fish-tank-5187093.html": {
+   "2026-11-02": [
+    2419.99,
+    null
+   ],
+   "2026-11-09": [
+    2419.99,
+    null
+   ],
+   "2026-11-16": [
+    2419.99,
+    null
+   ],
+   "2026-11-23": [
+    2419.99,
+    null
+   ],
+   "2026-11-30": [
+    2419.99,
+    null
+   ],
+   "2026-12-07": [
+    2419.99,
+    null
+   ],
+   "2026-12-14": [
+    2419.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5356062.html": {
+   "2026-11-02": [
+    23.99,
+    null
+   ],
+   "2026-11-09": [
+    23.99,
+    null
+   ],
+   "2026-11-16": [
+    23.99,
+    null
+   ],
+   "2026-11-23": [
+    12,
+    null
+   ],
+   "2026-11-30": [
+    11.99,
+    null
+   ],
+   "2026-12-07": [
+    11.99,
+    null
+   ],
+   "2026-12-14": [
+    11.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5295572.html": {
+   "2026-11-02": [
+    56.99,
+    null
+   ],
+   "2026-11-09": [
+    55.99,
+    null
+   ],
+   "2026-11-16": [
+    43.99,
+    null
+   ],
+   "2026-11-23": [
+    43.99,
+    null
+   ],
+   "2026-11-30": [
+    54.99,
+    null
+   ],
+   "2026-12-07": [
+    54.99,
+    null
+   ],
+   "2026-12-14": [
+    54.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5285082.html": {
+   "2026-11-02": [
+    44.99,
+    null
+   ],
+   "2026-11-09": [
+    44.99,
+    null
+   ],
+   "2026-11-16": [
+    44.99,
+    null
+   ],
+   "2026-11-23": [
+    44.99,
+    null
+   ],
+   "2026-11-30": [
+    44.99,
+    null
+   ],
+   "2026-12-07": [
+    44.99,
+    null
+   ],
+   "2026-12-14": [
+    44.99,
+    null
+   ]
+  },
+  "https://bulkreefsupply.com/fluval-spec-2-6-gallon-aquarium-kit-fluval.html": {
+   "2026-11-02": [
+    124.99,
+    null
+   ],
+   "2026-11-09": [
+    124.99,
+    null
+   ],
+   "2026-11-16": [
+    124.99,
+    null
+   ],
+   "2026-11-23": [
+    99.99,
+    null
+   ],
+   "2026-11-30": [
+    99.99,
+    null
+   ],
+   "2026-12-07": [
+    124.99,
+    null
+   ],
+   "2026-12-14": [
+    124.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-25-gallon-open-glass-rimless-aquarium-tank": {
+   "2026-11-02": [
+    20,
+    40
+   ],
+   "2026-11-16": [
+    20,
+    40
+   ],
+   "2026-11-23": [
+    20,
+    40
+   ],
+   "2026-11-30": [
+    20,
+    40
+   ],
+   "2026-12-07": [
+    20,
+    40
+   ],
+   "2026-12-14": [
+    20,
+    40
+   ]
+  },
+  "https://www.amazon.com/dp/B0DMNKBWBN": {
+   "2026-11-02": [
+    49.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0H7C43L8C": {
+   "2026-11-02": [
+    45.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0BX5RH8FN": {
+   "2026-11-02": [
+    41.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5345487.html": {
+   "2026-11-02": [
+    79.99,
+    null
+   ],
+   "2026-11-09": [
+    79.99,
+    null
+   ],
+   "2026-11-16": [
+    79.99,
+    null
+   ],
+   "2026-11-23": [
+    40,
+    null
+   ],
+   "2026-11-30": [
+    39.99,
+    null
+   ],
+   "2026-12-07": [
+    39.99,
+    null
+   ],
+   "2026-12-14": [
+    39.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5380617.html": {
+   "2026-11-02": [
+    99.99,
+    null
+   ],
+   "2026-11-09": [
+    99.99,
+    null
+   ],
+   "2026-11-16": [
+    99.99,
+    null
+   ],
+   "2026-11-23": [
+    99.99,
+    null
+   ],
+   "2026-11-30": [
+    99.99,
+    null
+   ],
+   "2026-12-07": [
+    99.99,
+    null
+   ],
+   "2026-12-14": [
+    99.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B013BXDZ90": {
+   "2026-11-02": [
+    119.14,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B013BXDXTC": {
+   "2026-11-02": [
+    119.14,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B013BXE1XO": {
+   "2026-11-02": [
+    194.31,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B005VDO8OA": {
+   "2026-11-02": [
+    85.4,
+    91.8
+   ]
+  },
+  "https://www.amazon.com/dp/B0FJGN9V28": {
+   "2026-11-02": [
+    179.03,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0FPXRTPKT": {
+   "2026-11-02": [
+    77.01,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0HD78HC3N": {
+   "2026-11-02": [
+    135.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GFJQQM3L": {
+   "2026-11-02": [
+    199.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/north-american-pet-aquatics-20-gallon-glass-aquarium-with-glass-lid": {
+   "2026-11-02": [
+    50,
+    100
+   ],
+   "2026-11-09": [
+    50,
+    100
+   ],
+   "2026-11-16": [
+    50,
+    100
+   ],
+   "2026-11-23": [
+    50,
+    100
+   ],
+   "2026-11-30": [
+    50,
+    100
+   ],
+   "2026-12-07": [
+    50,
+    100
+   ],
+   "2026-12-14": [
+    50,
+    100
+   ]
+  },
+  "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-aquarium-starter-kit-5262265.html": {
+   "2026-11-02": [
+    119.99,
+    null
+   ],
+   "2026-11-09": [
+    119.99,
+    null
+   ],
+   "2026-11-16": [
+    119.99,
+    null
+   ],
+   "2026-11-23": [
+    89.99,
+    null
+   ],
+   "2026-11-30": [
+    74.99,
+    null
+   ],
+   "2026-12-07": [
+    119.99,
+    null
+   ],
+   "2026-12-14": [
+    119.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/prostar-rimless-aio-23-aquarium-stand-23-gallons-pro-clear-aquatic-systems.html": {
+   "2026-11-02": [
+    1049.99,
+    null
+   ],
+   "2026-11-09": [
+    1049.99,
+    null
+   ],
+   "2026-11-16": [
+    839.99,
+    null
+   ],
+   "2026-11-23": [
+    734.99,
+    null
+   ],
+   "2026-11-30": [
+    734.99,
+    null
+   ],
+   "2026-12-07": [
+    734.99,
+    null
+   ],
+   "2026-12-14": [
+    734.99,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/1988218289": {
+   "2026-11-02": [
+    159.97,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/424027537": {
+   "2026-11-02": [
+    158.42,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-led-bubble-wall-aquarium-kit---fish-tank-starter-kit---10-20-gallon-64706.html": {
+   "2026-11-02": [
+    149.99,
+    null
+   ],
+   "2026-11-09": [
+    149.99,
+    null
+   ],
+   "2026-11-16": [
+    149.99,
+    null
+   ],
+   "2026-11-23": [
+    149.99,
+    null
+   ],
+   "2026-11-30": [
+    149.99,
+    null
+   ],
+   "2026-12-07": [
+    149.99,
+    null
+   ],
+   "2026-12-14": [
+    149.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-led-aquarium-kit-2417-w-x-1735-h-20-gallon-3946408": {
+   "2026-11-02": [
+    147.99,
+    null
+   ],
+   "2026-11-09": [
+    147.99,
+    null
+   ],
+   "2026-11-16": [
+    147.99,
+    null
+   ],
+   "2026-11-23": [
+    110.99,
+    147.99
+   ],
+   "2026-11-30": [
+    147.99,
+    null
+   ],
+   "2026-12-07": [
+    147.99,
+    null
+   ],
+   "2026-12-14": [
+    110.99,
+    147.99
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-black-high-framed-glass-aquarium-20-gallon-3966943": {
+   "2026-11-02": [
+    40,
+    80
+   ],
+   "2026-11-09": [
+    40,
+    80
+   ],
+   "2026-11-16": [
+    40,
+    80
+   ],
+   "2026-11-23": [
+    40,
+    80
+   ],
+   "2026-11-30": [
+    40,
+    80
+   ],
+   "2026-12-07": [
+    40,
+    80
+   ],
+   "2026-12-14": [
+    40,
+    80
+   ]
+  },
+  "https://www.petsmart.com/5356064.html": {
+   "2026-11-02": [
+    79.99,
+    null
+   ],
+   "2026-11-09": [
+    79.99,
+    null
+   ],
+   "2026-11-16": [
+    79.99,
+    null
+   ],
+   "2026-11-23": [
+    40,
+    null
+   ],
+   "2026-11-30": [
+    39.99,
+    null
+   ],
+   "2026-12-07": [
+    39.99,
+    null
+   ],
+   "2026-12-14": [
+    39.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/20-nuvo-fusion-aio-long-aquarium-innovative-marine.html": {
+   "2026-11-02": [
+    135.99,
+    null
+   ],
+   "2026-11-09": [
+    169.99,
+    null
+   ],
+   "2026-11-16": [
+    169.99,
+    null
+   ],
+   "2026-11-23": [
+    169.99,
+    null
+   ],
+   "2026-11-30": [
+    169.99,
+    null
+   ],
+   "2026-12-07": [
+    169.99,
+    null
+   ],
+   "2026-12-14": [
+    169.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-black-long-framed-glass-aquarium-20-gallon-3966812": {
+   "2026-11-02": [
+    40,
+    80
+   ],
+   "2026-11-09": [
+    40,
+    80
+   ],
+   "2026-11-16": [
+    40,
+    80
+   ],
+   "2026-11-23": [
+    40,
+    80
+   ],
+   "2026-11-30": [
+    40,
+    80
+   ],
+   "2026-12-07": [
+    40,
+    80
+   ],
+   "2026-12-14": [
+    40,
+    80
+   ]
+  },
+  "https://www.amazon.com/dp/B0GKFLPB1W": {
+   "2026-11-02": [
+    219.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0CRYW1JCS": {
+   "2026-11-02": [
+    259.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/aqueon-standard-glass-aquarium-tank-20-gallon": {
+   "2026-11-02": [
+    34.99,
+    69.99
+   ],
+   "2026-11-09": [
+    34.99,
+    69.99
+   ],
+   "2026-11-16": [
+    34.99,
+    69.99
+   ],
+   "2026-11-23": [
+    34.99,
+    69.99
+   ]
+  },
+  "https://www.bulkreefsupply.com/20-nuvo-fusion-peninsula-pro-2-aio-aquarium-w-aps-pedestal-innovative-marine.html": {
+   "2026-11-02": [
+    446.4,
+    null
+   ],
+   "2026-11-09": [
+    446.4,
+    null
+   ],
+   "2026-11-16": [
+    446.4,
+    null
+   ],
+   "2026-11-23": [
+    446.4,
+    null
+   ],
+   "2026-11-30": [
+    446.4,
+    null
+   ],
+   "2026-12-07": [
+    446.4,
+    null
+   ],
+   "2026-12-14": [
+    446.4,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-peninsula-s-950-g3-aquarium-system-200-gallons-incl-4-x-reefled-170-red-sea.html": {
+   "2026-11-02": [
+    10780,
+    null
+   ],
+   "2026-11-09": [
+    10780,
+    null
+   ],
+   "2026-11-16": [
+    10780,
+    null
+   ],
+   "2026-11-23": [
+    9486.4,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-s-1000-g3-aquarium-system-210-gallons-incl-4-x-reefled-170-red-sea.html": {
+   "2026-11-02": [
+    10940,
+    null
+   ],
+   "2026-11-09": [
+    10940,
+    null
+   ],
+   "2026-11-16": [
+    10940,
+    null
+   ],
+   "2026-11-23": [
+    9627.2,
+    null
+   ],
+   "2026-11-30": [
+    9627.2,
+    null
+   ],
+   "2026-12-07": [
+    10940,
+    null
+   ],
+   "2026-12-14": [
+    10940,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-peninsula-s-950-g3-aquarium-system-200-gallons-red-sea.html": {
+   "2026-11-02": [
+    12299,
+    null
+   ],
+   "2026-11-09": [
+    12299,
+    null
+   ],
+   "2026-11-16": [
+    12299,
+    null
+   ],
+   "2026-11-23": [
+    10823.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-s-1000-g3-aquarium-system-210-gallons-red-sea.html": {
+   "2026-11-02": [
+    12499,
+    null
+   ],
+   "2026-11-09": [
+    12499,
+    null
+   ],
+   "2026-11-16": [
+    12499,
+    null
+   ],
+   "2026-11-23": [
+    10999.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-s-1000-g3-plus-aquarium-red-sea.html": {
+   "2026-11-02": [
+    12799,
+    null
+   ],
+   "2026-11-09": [
+    12799,
+    null
+   ],
+   "2026-11-16": [
+    12799,
+    null
+   ],
+   "2026-11-23": [
+    11263.12,
+    null
+   ],
+   "2026-11-30": [
+    11263.12,
+    null
+   ],
+   "2026-12-07": [
+    12799,
+    null
+   ],
+   "2026-12-14": [
+    12799,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-peninsula-s-950-g3-aquarium-system-200-gallons-red-sea.html": {
+   "2026-11-02": [
+    7799,
+    null
+   ],
+   "2026-11-09": [
+    7799,
+    null
+   ],
+   "2026-11-16": [
+    7799,
+    null
+   ],
+   "2026-11-23": [
+    6863.12,
+    null
+   ],
+   "2026-11-30": [
+    6863.12,
+    null
+   ],
+   "2026-12-07": [
+    7799,
+    null
+   ],
+   "2026-12-14": [
+    7799,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-s-1000-g3-aquarium-system-210-gallons-red-sea.html": {
+   "2026-11-02": [
+    7999,
+    null
+   ],
+   "2026-11-09": [
+    7999,
+    null
+   ],
+   "2026-11-16": [
+    7999,
+    null
+   ],
+   "2026-11-23": [
+    7039.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-s-1000-g3-plus-aquarium-red-sea.html": {
+   "2026-11-02": [
+    8199,
+    null
+   ],
+   "2026-11-09": [
+    8199,
+    null
+   ],
+   "2026-11-16": [
+    8199,
+    null
+   ],
+   "2026-11-23": [
+    7215.12,
+    null
+   ],
+   "2026-11-30": [
+    7215.12,
+    null
+   ],
+   "2026-12-07": [
+    8199,
+    null
+   ],
+   "2026-12-14": [
+    8199,
+    null
+   ]
+  },
+  "https://www.customaquariums.com/product/240-gallon-aquarium/": {
+   "2026-11-02": [
+    2983.6,
+    null
+   ],
+   "2026-11-09": [
+    2983.6,
+    null
+   ],
+   "2026-11-16": [
+    2983.6,
+    null
+   ],
+   "2026-11-23": [
+    2983.6,
+    null
+   ],
+   "2026-11-30": [
+    2983.6,
+    null
+   ],
+   "2026-12-07": [
+    2983.6,
+    null
+   ],
+   "2026-12-14": [
+    2983.6,
+    null
+   ]
+  },
+  "https://www.customaquariums.com/product/280-gallon-aquarium/": {
+   "2026-11-02": [
+    3217.8,
+    null
+   ],
+   "2026-11-09": [
+    3217.8,
+    null
+   ],
+   "2026-11-16": [
+    3217.8,
+    null
+   ],
+   "2026-11-23": [
+    3217.8,
+    null
+   ],
+   "2026-11-30": [
+    3217.8,
+    null
+   ],
+   "2026-12-07": [
+    3217.8,
+    null
+   ],
+   "2026-12-14": [
+    3217.8,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/clear-for-life-240-gallon-rectangle-aquarium-acrylic-fish-tank-5187064.html": {
+   "2026-11-02": [
+    3299.99,
+    null
+   ],
+   "2026-11-09": [
+    3299.99,
+    null
+   ],
+   "2026-11-16": [
+    3299.99,
+    null
+   ],
+   "2026-11-23": [
+    3299.99,
+    null
+   ],
+   "2026-11-30": [
+    3299.99,
+    null
+   ],
+   "2026-12-07": [
+    3299.99,
+    null
+   ],
+   "2026-12-14": [
+    3299.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187064.html": {
+   "2026-11-02": [
+    3299.99,
+    null
+   ],
+   "2026-11-09": [
+    3299.99,
+    null
+   ],
+   "2026-11-16": [
+    3299.99,
+    null
+   ],
+   "2026-11-23": [
+    3299.99,
+    null
+   ],
+   "2026-11-30": [
+    3299.99,
+    null
+   ],
+   "2026-12-07": [
+    3299.99,
+    null
+   ],
+   "2026-12-14": [
+    3299.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188307.html": {
+   "2026-11-02": [
+    4839.99,
+    null
+   ],
+   "2026-11-09": [
+    4839.99,
+    null
+   ],
+   "2026-11-16": [
+    4839.99,
+    null
+   ],
+   "2026-11-23": [
+    4839.99,
+    null
+   ],
+   "2026-11-30": [
+    4839.99,
+    null
+   ],
+   "2026-12-07": [
+    4839.99,
+    null
+   ],
+   "2026-12-14": [
+    4839.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5371593.html": {
+   "2026-11-02": [
+    99.99,
+    null
+   ],
+   "2026-11-09": [
+    99.99,
+    null
+   ],
+   "2026-11-16": [
+    99.99,
+    null
+   ],
+   "2026-11-23": [
+    50,
+    null
+   ],
+   "2026-11-30": [
+    49.99,
+    null
+   ],
+   "2026-12-07": [
+    49.99,
+    null
+   ],
+   "2026-12-14": [
+    49.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-black-framed-glass-aquarium-29-gallon-3966708": {
+   "2026-11-02": [
+    50,
+    100
+   ],
+   "2026-11-09": [
+    50,
+    100
+   ],
+   "2026-11-16": [
+    50,
+    100
+   ],
+   "2026-11-23": [
+    50,
+    100
+   ],
+   "2026-11-30": [
+    50,
+    100
+   ],
+   "2026-12-07": [
+    50,
+    100
+   ],
+   "2026-12-14": [
+    50,
+    100
+   ]
+  },
+  "https://www.amazon.com/dp/B09Y716CJC": {
+   "2026-11-02": [
+    204.18,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B08BJ9FQY7": {
+   "2026-11-02": [
+    127.22,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188203.html": {
+   "2026-11-02": [
+    824.99,
+    null
+   ],
+   "2026-11-09": [
+    824.99,
+    null
+   ],
+   "2026-11-16": [
+    429.99,
+    null
+   ],
+   "2026-11-23": [
+    824.99,
+    null
+   ],
+   "2026-11-30": [
+    824.99,
+    null
+   ],
+   "2026-12-07": [
+    824.99,
+    null
+   ],
+   "2026-12-14": [
+    824.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/clear-for-life-300-gallon-rectangle-aquarium-16375.html": {
+   "2026-11-02": [
+    4399.99,
+    null
+   ],
+   "2026-11-09": [
+    4399.99,
+    null
+   ],
+   "2026-11-16": [
+    4399.99,
+    null
+   ],
+   "2026-11-23": [
+    4399.99,
+    null
+   ],
+   "2026-11-30": [
+    4399.99,
+    null
+   ],
+   "2026-12-07": [
+    4399.99,
+    null
+   ],
+   "2026-12-14": [
+    4399.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187061.html": {
+   "2026-11-02": [
+    4399.99,
+    null
+   ],
+   "2026-11-09": [
+    4399.99,
+    null
+   ],
+   "2026-11-16": [
+    4399.99,
+    null
+   ],
+   "2026-11-23": [
+    4399.99,
+    null
+   ],
+   "2026-11-30": [
+    4399.99,
+    null
+   ],
+   "2026-12-07": [
+    4399.99,
+    null
+   ],
+   "2026-12-14": [
+    4399.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/nuvo-fusion-pro-2-40-gallon-long-aio-aquarium-innovative-marine-html.html": {
+   "2026-11-02": [
+    1240,
+    null
+   ],
+   "2026-11-09": [
+    1240,
+    null
+   ],
+   "2026-11-16": [
+    1240,
+    null
+   ],
+   "2026-11-23": [
+    1240,
+    null
+   ],
+   "2026-11-30": [
+    1240,
+    null
+   ],
+   "2026-12-07": [
+    1240,
+    null
+   ],
+   "2026-12-14": [
+    1240,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-aquarium-and-stand-ensemble---36-gallon-78697.html": {
+   "2026-11-02": [
+    249.99,
+    null
+   ],
+   "2026-11-09": [
+    249.99,
+    null
+   ],
+   "2026-11-16": [
+    249.99,
+    null
+   ],
+   "2026-11-23": [
+    249.99,
+    null
+   ],
+   "2026-11-30": [
+    249.99,
+    null
+   ],
+   "2026-12-07": [
+    249.99,
+    null
+   ],
+   "2026-12-14": [
+    249.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5262164.html": {
+   "2026-11-02": [
+    131.99,
+    null
+   ],
+   "2026-11-09": [
+    131.99,
+    null
+   ],
+   "2026-11-16": [
+    131.99,
+    null
+   ],
+   "2026-11-23": [
+    98.99,
+    null
+   ],
+   "2026-11-30": [
+    82.49,
+    null
+   ],
+   "2026-12-07": [
+    131.99,
+    null
+   ],
+   "2026-12-14": [
+    131.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5300984.html": {
+   "2026-11-02": [
+    54.99,
+    null
+   ],
+   "2026-11-09": [
+    54.99,
+    null
+   ],
+   "2026-11-16": [
+    54.99,
+    null
+   ],
+   "2026-11-23": [
+    54.99,
+    null
+   ],
+   "2026-11-30": [
+    54.99,
+    null
+   ],
+   "2026-12-07": [
+    54.99,
+    null
+   ],
+   "2026-12-14": [
+    54.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5321065.html": {
+   "2026-11-02": [
+    44.99,
+    null
+   ],
+   "2026-11-09": [
+    44.99,
+    null
+   ],
+   "2026-11-16": [
+    44.99,
+    null
+   ],
+   "2026-11-23": [
+    44.99,
+    null
+   ],
+   "2026-11-30": [
+    44.99,
+    null
+   ],
+   "2026-12-07": [
+    44.99,
+    null
+   ],
+   "2026-12-14": [
+    44.99,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/15280601414": {
+   "2026-11-02": [
+    39,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-3-gallon-open-glass-frameless-cube-aquarium-tank": {
+   "2026-11-02": [
+    30,
+    60
+   ],
+   "2026-11-09": [
+    30,
+    60
+   ],
+   "2026-11-16": [
+    30,
+    60
+   ],
+   "2026-11-23": [
+    30,
+    60
+   ],
+   "2026-11-30": [
+    30,
+    60
+   ],
+   "2026-12-07": [
+    30,
+    60
+   ],
+   "2026-12-14": [
+    30,
+    60
+   ]
+  },
+  "https://www.amazon.com/dp/B008CA7W7E": {
+   "2026-11-02": [
+    49.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0BRB5ZXQS": {
+   "2026-11-02": [
+    66.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0D4Q58FV7": {
+   "2026-11-02": [
+    58.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5321024.html": {
+   "2026-11-02": [
+    54.99,
+    null
+   ],
+   "2026-11-09": [
+    54.99,
+    null
+   ],
+   "2026-11-16": [
+    54.99,
+    null
+   ],
+   "2026-11-23": [
+    54.99,
+    null
+   ],
+   "2026-11-30": [
+    54.99,
+    null
+   ],
+   "2026-12-07": [
+    54.99,
+    null
+   ],
+   "2026-12-14": [
+    54.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-40-gallon-breeder-open-glass-aquarium-tank": {
+   "2026-11-02": [
+    75,
+    150
+   ],
+   "2026-11-09": [
+    75,
+    150
+   ],
+   "2026-11-16": [
+    75,
+    150
+   ],
+   "2026-11-23": [
+    75,
+    150
+   ],
+   "2026-11-30": [
+    75,
+    150
+   ],
+   "2026-12-07": [
+    75,
+    150
+   ],
+   "2026-12-14": [
+    75,
+    150
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-open-glass-aquarium-5356187.html": {
+   "2026-11-02": [
+    149.99,
+    null
+   ],
+   "2026-11-09": [
+    149.99,
+    null
+   ],
+   "2026-11-16": [
+    149.99,
+    null
+   ],
+   "2026-11-23": [
+    150,
+    null
+   ],
+   "2026-11-30": [
+    149.99,
+    null
+   ],
+   "2026-12-07": [
+    149.99,
+    null
+   ],
+   "2026-12-14": [
+    149.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-led-aquarium-kit-3633-w-x-159-h-40-gallons-3946424": {
+   "2026-11-02": [
+    179.99,
+    null
+   ],
+   "2026-11-09": [
+    179.99,
+    null
+   ],
+   "2026-11-16": [
+    179.99,
+    null
+   ],
+   "2026-11-23": [
+    134.99,
+    179.99
+   ],
+   "2026-11-30": [
+    179.99,
+    null
+   ],
+   "2026-12-07": [
+    179.99,
+    null
+   ],
+   "2026-12-14": [
+    134.99,
+    179.99
+   ]
+  },
+  "https://www.amazon.com/dp/B0FRZVK269": {
+   "2026-11-02": [
+    389,
+    null
+   ]
+  },
+  "https://www.petco.com/product/aqueon-standard-glass-aquarium-tank-40-gallon": {
+   "2026-11-02": [
+    75,
+    149.99
+   ],
+   "2026-11-09": [
+    75,
+    149.99
+   ],
+   "2026-11-16": [
+    75,
+    149.99
+   ],
+   "2026-11-23": [
+    75,
+    149.99
+   ]
+  },
+  "https://www.petsmart.com/5345486.html": {
+   "2026-11-02": [
+    29.99,
+    null
+   ],
+   "2026-11-09": [
+    29.99,
+    null
+   ],
+   "2026-11-16": [
+    29.99,
+    null
+   ],
+   "2026-11-23": [
+    15,
+    null
+   ],
+   "2026-11-30": [
+    14.99,
+    null
+   ],
+   "2026-12-07": [
+    14.99,
+    null
+   ],
+   "2026-12-14": [
+    14.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5355200.html": {
+   "2026-11-02": [
+    34.99,
+    null
+   ],
+   "2026-11-09": [
+    34.99,
+    null
+   ],
+   "2026-11-16": [
+    34.99,
+    null
+   ],
+   "2026-11-23": [
+    35,
+    null
+   ],
+   "2026-11-30": [
+    35,
+    null
+   ],
+   "2026-12-07": [
+    35,
+    null
+   ],
+   "2026-12-14": [
+    35,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-55-gallon-open-glass-rimless-aquarium-tank": {
+   "2026-11-02": [
+    25,
+    50
+   ],
+   "2026-11-16": [
+    25,
+    50
+   ],
+   "2026-11-23": [
+    25,
+    50
+   ],
+   "2026-11-30": [
+    25,
+    50
+   ],
+   "2026-12-07": [
+    25,
+    50
+   ],
+   "2026-12-14": [
+    25,
+    50
+   ]
+  },
+  "https://www.amazon.com/dp/B0H8S9QDN3": {
+   "2026-11-02": [
+    198.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0H6B8XBYL": {
+   "2026-11-02": [
+    85.99,
+    112
+   ]
+  },
+  "https://www.thatpetplace.com/aqueon-5g-mini-bow-led-smartclean-aquarium-kit": {
+   "2026-11-02": [
+    72.99,
+    null
+   ],
+   "2026-11-09": [
+    72.99,
+    null
+   ],
+   "2026-11-16": [
+    72.99,
+    null
+   ],
+   "2026-11-30": [
+    72.99,
+    null
+   ],
+   "2026-12-14": [
+    72.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/fluval-spec-5-gallon-aquarium-kit-fluval.html": {
+   "2026-11-02": [
+    153.99,
+    null
+   ],
+   "2026-11-09": [
+    153.99,
+    null
+   ],
+   "2026-11-16": [
+    153.99,
+    null
+   ],
+   "2026-11-23": [
+    123.19,
+    null
+   ],
+   "2026-11-30": [
+    123.19,
+    null
+   ],
+   "2026-12-07": [
+    153.99,
+    null
+   ],
+   "2026-12-14": [
+    153.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5342771.html": {
+   "2026-11-02": [
+    56.99,
+    null
+   ],
+   "2026-11-09": [
+    55.99,
+    null
+   ],
+   "2026-11-16": [
+    55.99,
+    null
+   ],
+   "2026-11-23": [
+    55.99,
+    null
+   ],
+   "2026-11-30": [
+    55.99,
+    null
+   ],
+   "2026-12-07": [
+    69.99,
+    null
+   ],
+   "2026-12-14": [
+    69.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5295564.html": {
+   "2026-11-02": [
+    56.99,
+    null
+   ],
+   "2026-11-09": [
+    55.99,
+    null
+   ],
+   "2026-11-16": [
+    55.99,
+    null
+   ],
+   "2026-11-23": [
+    55.99,
+    null
+   ],
+   "2026-11-30": [
+    69.99,
+    null
+   ],
+   "2026-12-07": [
+    69.99,
+    null
+   ],
+   "2026-12-14": [
+    69.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5285081.html": {
+   "2026-11-02": [
+    69.99,
+    null
+   ],
+   "2026-11-09": [
+    69.99,
+    null
+   ],
+   "2026-11-16": [
+    69.99,
+    null
+   ],
+   "2026-11-23": [
+    69.99,
+    null
+   ],
+   "2026-11-30": [
+    69.99,
+    null
+   ],
+   "2026-12-07": [
+    69.99,
+    null
+   ],
+   "2026-12-14": [
+    69.99,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/20000457618": {
+   "2026-11-02": [
+    42.48,
+    null
+   ]
+  },
+  "https://www.thatpetplace.com/marineland-portrait-desktop-kit-5-gal": {
+   "2026-11-02": [
+    96.99,
+    null
+   ],
+   "2026-11-16": [
+    96.99,
+    null
+   ],
+   "2026-11-30": [
+    96.99,
+    null
+   ],
+   "2026-12-07": [
+    96.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-glass-shrimp-and-aquatic-plants-aquarium": {
+   "2026-11-02": [
+    69.74,
+    92.99
+   ],
+   "2026-11-09": [
+    69.74,
+    92.99
+   ],
+   "2026-11-16": [
+    69.74,
+    92.99
+   ],
+   "2026-11-23": [
+    69.74,
+    92.99
+   ],
+   "2026-11-30": [
+    69.74,
+    92.99
+   ],
+   "2026-12-07": [
+    92.99,
+    null
+   ],
+   "2026-12-14": [
+    92.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B00DC2PLRU": {
+   "2026-11-02": [
+    84.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0H7CGG1YM": {
+   "2026-11-02": [
+    49.49,
+    54.99
+   ]
+  },
+  "https://www.amazon.com/dp/B0GY8Z64YQ": {
+   "2026-11-02": [
+    87.39,
+    null
+   ]
+  },
+  "https://www.customaquariums.com/product/50-gallon-30h-x-36l-x-12d-glass-aquarium-tank-only/": {
+   "2026-11-02": [
+    880,
+    null
+   ],
+   "2026-11-09": [
+    880,
+    null
+   ],
+   "2026-11-16": [
+    880,
+    null
+   ],
+   "2026-11-23": [
+    880,
+    null
+   ],
+   "2026-11-30": [
+    880,
+    null
+   ],
+   "2026-12-07": [
+    880,
+    null
+   ],
+   "2026-12-14": [
+    880,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/clear-3620-aquarium-stand-49-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    1378,
+    null
+   ],
+   "2026-11-09": [
+    1378,
+    null
+   ],
+   "2026-11-16": [
+    1378,
+    null
+   ],
+   "2026-11-23": [
+    1033.5,
+    null
+   ],
+   "2026-11-30": [
+    1378,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/liquidart-aio-acrylic-aquarium-w-cabinet-56-gallons-liquidart.html": {
+   "2026-11-02": [
+    1849,
+    null
+   ],
+   "2026-11-09": [
+    1571.65,
+    null
+   ],
+   "2026-11-16": [
+    1849,
+    null
+   ],
+   "2026-11-23": [
+    1571.65,
+    null
+   ],
+   "2026-11-30": [
+    1571.65,
+    null
+   ],
+   "2026-12-07": [
+    1664.1,
+    null
+   ],
+   "2026-12-14": [
+    1664.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/liquidart-fresh-acrylic-aquarium-w-cabinet-56-gallons-liquidart.html": {
+   "2026-11-02": [
+    1649,
+    null
+   ],
+   "2026-11-09": [
+    1401.65,
+    null
+   ],
+   "2026-11-16": [
+    1649,
+    null
+   ],
+   "2026-11-23": [
+    1401.65,
+    null
+   ],
+   "2026-11-30": [
+    1401.65,
+    null
+   ],
+   "2026-12-07": [
+    1484.1,
+    null
+   ],
+   "2026-12-14": [
+    1484.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-frame-250-aquarium-red-sea.html": {
+   "2026-11-02": [
+    2299,
+    null
+   ],
+   "2026-11-09": [
+    2299,
+    null
+   ],
+   "2026-11-16": [
+    2299,
+    null
+   ],
+   "2026-11-23": [
+    2023.12,
+    null
+   ],
+   "2026-11-30": [
+    2023.12,
+    null
+   ],
+   "2026-12-07": [
+    2299,
+    null
+   ],
+   "2026-12-14": [
+    2299,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-frame-max-250-aquarium-red-sea.html": {
+   "2026-11-02": [
+    5349,
+    null
+   ],
+   "2026-11-09": [
+    5349,
+    null
+   ],
+   "2026-11-16": [
+    5349,
+    null
+   ],
+   "2026-11-23": [
+    4707.12,
+    null
+   ],
+   "2026-11-30": [
+    4707.12,
+    null
+   ],
+   "2026-12-07": [
+    5349,
+    null
+   ],
+   "2026-12-14": [
+    5349,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-250-g3-aquarium-system-54-gallons-red-sea.html": {
+   "2026-11-02": [
+    2399,
+    null
+   ],
+   "2026-11-09": [
+    2399,
+    null
+   ],
+   "2026-11-16": [
+    2399,
+    null
+   ],
+   "2026-11-23": [
+    2111.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-250-g3-aquarium-system-54-gallons-incl-2-x-reefled-115-red-sea.html": {
+   "2026-11-02": [
+    3400,
+    null
+   ],
+   "2026-11-09": [
+    3400,
+    null
+   ],
+   "2026-11-16": [
+    3400,
+    null
+   ],
+   "2026-11-23": [
+    2992,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-250-g3-aquarium-system-54-gallons-red-sea.html": {
+   "2026-11-02": [
+    4999,
+    null
+   ],
+   "2026-11-09": [
+    4999,
+    null
+   ],
+   "2026-11-16": [
+    4999,
+    null
+   ],
+   "2026-11-23": [
+    4399.12,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B01NAYTJAY": {
+   "2026-11-02": [
+    599.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/aio-50-3-aquarium-system-49-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    1599,
+    null
+   ],
+   "2026-11-09": [
+    1599,
+    null
+   ],
+   "2026-11-16": [
+    1599,
+    null
+   ],
+   "2026-11-23": [
+    1199.25,
+    null
+   ],
+   "2026-11-30": [
+    1599,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/aqueon-standard-glass-rectangle-aquarium-glass-fish-tank-25-gallon---55-gallon-5356186.html": {
+   "2026-11-02": [
+    99.99,
+    null
+   ],
+   "2026-11-09": [
+    99.99,
+    null
+   ],
+   "2026-11-16": [
+    99.99,
+    null
+   ],
+   "2026-11-23": [
+    99.99,
+    null
+   ],
+   "2026-11-30": [
+    99.99,
+    null
+   ],
+   "2026-12-07": [
+    99.99,
+    null
+   ],
+   "2026-12-14": [
+    99.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-55-gallon-open-glass-aquarium-tank": {
+   "2026-11-02": [
+    100,
+    200
+   ],
+   "2026-11-09": [
+    100,
+    200
+   ],
+   "2026-11-16": [
+    100,
+    200
+   ],
+   "2026-11-23": [
+    100,
+    200
+   ],
+   "2026-11-30": [
+    100,
+    200
+   ],
+   "2026-12-07": [
+    100,
+    200
+   ],
+   "2026-12-14": [
+    100,
+    200
+   ]
+  },
+  "https://www.petsmart.com/5188244.html": {
+   "2026-11-02": [
+    1739.99,
+    null
+   ],
+   "2026-11-09": [
+    1739.99,
+    null
+   ],
+   "2026-11-16": [
+    1739.99,
+    null
+   ],
+   "2026-11-23": [
+    1739.99,
+    null
+   ],
+   "2026-11-30": [
+    1739.99,
+    null
+   ],
+   "2026-12-07": [
+    1739.99,
+    null
+   ],
+   "2026-12-14": [
+    1739.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/tetra-open-glass-aquarium-glass-fish-tank-5380173.html": {
+   "2026-11-02": [
+    99.99,
+    null
+   ],
+   "2026-11-09": [
+    99.99,
+    null
+   ],
+   "2026-11-16": [
+    99.99,
+    null
+   ],
+   "2026-11-23": [
+    99.99,
+    null
+   ],
+   "2026-11-30": [
+    99.99,
+    null
+   ],
+   "2026-12-07": [
+    99.99,
+    null
+   ],
+   "2026-12-14": [
+    99.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-led-aquarium-kit-4775-w-x-2389-h-55-gallons-3946432": {
+   "2026-11-02": [
+    249.99,
+    null
+   ],
+   "2026-11-09": [
+    249.99,
+    null
+   ],
+   "2026-11-16": [
+    249.99,
+    null
+   ],
+   "2026-11-23": [
+    187.49,
+    249.99
+   ],
+   "2026-11-30": [
+    249.99,
+    null
+   ],
+   "2026-12-07": [
+    249.99,
+    null
+   ],
+   "2026-12-14": [
+    187.49,
+    249.99
+   ]
+  },
+  "https://www.amazon.com/dp/B09WYXZ61D": {
+   "2026-11-02": [
+    378.97,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B07BJ9KPSR": {
+   "2026-11-02": [
+    423.08,
+    null
+   ]
+  },
+  "https://www.petco.com/product/aqueon-standard-glass-aquarium-tank-55-gallon-5051128-1": {
+   "2026-11-02": [
+    100,
+    199.99
+   ],
+   "2026-11-09": [
+    100,
+    199.99
+   ],
+   "2026-11-16": [
+    100,
+    199.99
+   ],
+   "2026-11-23": [
+    100,
+    199.99
+   ],
+   "2026-11-30": [
+    100,
+    199.99
+   ],
+   "2026-12-07": [
+    100,
+    199.99
+   ],
+   "2026-12-14": [
+    100,
+    199.99
+   ]
+  },
+  "https://www.petco.com/product/aqueon-standard-glass-aquarium-tank-25-gallon": {
+   "2026-11-02": [
+    57.5,
+    115
+   ],
+   "2026-11-16": [
+    57.5,
+    115
+   ],
+   "2026-11-23": [
+    57.5,
+    115
+   ],
+   "2026-11-30": [
+    57.5,
+    115
+   ],
+   "2026-12-07": [
+    57.5,
+    115
+   ],
+   "2026-12-14": [
+    57.5,
+    115
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-60-gallon-breeder-open-glass-aquarium-tank": {
+   "2026-11-02": [
+    110,
+    220
+   ],
+   "2026-11-09": [
+    110,
+    220
+   ],
+   "2026-11-16": [
+    110,
+    220
+   ],
+   "2026-11-23": [
+    110,
+    220
+   ],
+   "2026-11-30": [
+    110,
+    220
+   ],
+   "2026-12-07": [
+    110,
+    220
+   ],
+   "2026-12-14": [
+    110,
+    220
+   ]
+  },
+  "https://bulkreefsupply.com/marine-x-90-3-aquarium-system-59-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    2299,
+    null
+   ],
+   "2026-11-09": [
+    2299,
+    null
+   ],
+   "2026-11-16": [
+    2299,
+    null
+   ],
+   "2026-11-23": [
+    1724.25,
+    null
+   ],
+   "2026-11-30": [
+    2299,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/liquidart-aio-acrylic-aquarium-w-cabinet-75-gallons-liquidart.html": {
+   "2026-11-02": [
+    2199,
+    null
+   ],
+   "2026-11-09": [
+    1869.15,
+    null
+   ],
+   "2026-11-16": [
+    2199,
+    null
+   ],
+   "2026-11-23": [
+    1869.15,
+    null
+   ],
+   "2026-11-30": [
+    1869.15,
+    null
+   ],
+   "2026-12-07": [
+    1979.1,
+    null
+   ],
+   "2026-12-14": [
+    1979.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/liquidart-fresh-acrylic-aquarium-w-cabinet-75-gallons-liquidart.html": {
+   "2026-11-02": [
+    1999,
+    null
+   ],
+   "2026-11-09": [
+    1699.15,
+    null
+   ],
+   "2026-11-16": [
+    1999,
+    null
+   ],
+   "2026-11-23": [
+    1699.15,
+    null
+   ],
+   "2026-11-30": [
+    1699.15,
+    null
+   ],
+   "2026-12-07": [
+    1799.1,
+    null
+   ],
+   "2026-12-14": [
+    1799.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/aio-65-4-aquarium-system-65-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    2049,
+    null
+   ],
+   "2026-11-09": [
+    2049,
+    null
+   ],
+   "2026-11-16": [
+    2049,
+    null
+   ],
+   "2026-11-23": [
+    1536.75,
+    null
+   ],
+   "2026-11-30": [
+    2049,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188237.html": {
+   "2026-11-02": [
+    1539.99,
+    null
+   ],
+   "2026-11-09": [
+    1539.99,
+    null
+   ],
+   "2026-11-16": [
+    1539.99,
+    null
+   ],
+   "2026-11-23": [
+    1539.99,
+    null
+   ],
+   "2026-11-30": [
+    1539.99,
+    null
+   ],
+   "2026-12-07": [
+    1539.99,
+    null
+   ],
+   "2026-12-14": [
+    1539.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/marine-ex-90-3-aquarium-system-59-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    2799,
+    null
+   ],
+   "2026-11-09": [
+    2799,
+    null
+   ],
+   "2026-11-16": [
+    2799,
+    null
+   ],
+   "2026-11-23": [
+    2099.25,
+    null
+   ],
+   "2026-11-30": [
+    2799,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/prostar-rimless-v2-90-aquarium-stand-63-gallons-pro-clear-aquatic-systems.html": {
+   "2026-11-02": [
+    1869.99,
+    null
+   ],
+   "2026-11-09": [
+    1869.99,
+    null
+   ],
+   "2026-11-16": [
+    1495.99,
+    null
+   ],
+   "2026-11-23": [
+    1495.99,
+    null
+   ],
+   "2026-11-30": [
+    1495.99,
+    null
+   ],
+   "2026-12-07": [
+    1869.99,
+    null
+   ],
+   "2026-12-14": [
+    1869.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/30c-rimless-aquarium-7-gallon-ultum-nature-systems.html": {
+   "2026-11-02": [
+    87.99,
+    null
+   ],
+   "2026-11-09": [
+    87.99,
+    null
+   ],
+   "2026-11-16": [
+    87.99,
+    null
+   ],
+   "2026-11-23": [
+    87.99,
+    null
+   ],
+   "2026-11-30": [
+    87.99,
+    null
+   ],
+   "2026-12-07": [
+    87.99,
+    null
+   ],
+   "2026-12-14": [
+    87.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B088BH717W": {
+   "2026-11-02": [
+    59.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5300988.html": {
+   "2026-11-02": [
+    69.99,
+    null
+   ],
+   "2026-11-09": [
+    69.99,
+    null
+   ],
+   "2026-11-16": [
+    69.99,
+    null
+   ],
+   "2026-11-23": [
+    69.99,
+    null
+   ],
+   "2026-11-30": [
+    69.99,
+    null
+   ],
+   "2026-12-07": [
+    69.99,
+    null
+   ],
+   "2026-12-14": [
+    69.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-6-gallon-open-glass-frameless-cube-aquarium-tank": {
+   "2026-11-02": [
+    40,
+    80
+   ],
+   "2026-11-09": [
+    40,
+    80
+   ],
+   "2026-11-16": [
+    40,
+    80
+   ],
+   "2026-11-23": [
+    40,
+    80
+   ],
+   "2026-11-30": [
+    40,
+    80
+   ],
+   "2026-12-07": [
+    40,
+    80
+   ],
+   "2026-12-14": [
+    40,
+    80
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-frameless-freshwater-aquarium-kit": {
+   "2026-11-02": [
+    74.99,
+    99.99
+   ],
+   "2026-11-09": [
+    74.99,
+    99.99
+   ],
+   "2026-11-16": [
+    74.99,
+    99.99
+   ],
+   "2026-11-23": [
+    74.99,
+    99.99
+   ],
+   "2026-11-30": [
+    74.99,
+    99.99
+   ],
+   "2026-12-07": [
+    99.99,
+    null
+   ],
+   "2026-12-14": [
+    99.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B093GBKVXY": {
+   "2026-11-02": [
+    75.05,
+    79
+   ]
+  },
+  "https://www.amazon.com/dp/B0GGM9WT4D": {
+   "2026-11-02": [
+    70,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GFGS348J": {
+   "2026-11-02": [
+    49.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0G34DD79R": {
+   "2026-11-02": [
+    74.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0D4Q7BY2B": {
+   "2026-11-02": [
+    89.99,
+    null
+   ]
+  },
+  "https://www.petco.com/shop/en/petcostore/product/aqueon-standard-glass-aquarium-tank-75-gallon": {
+   "2026-11-02": [
+    160,
+    319.99
+   ],
+   "2026-11-09": [
+    160,
+    319.99
+   ],
+   "2026-11-16": [
+    160,
+    319.99
+   ],
+   "2026-11-30": [
+    160,
+    319.99
+   ],
+   "2026-12-07": [
+    160,
+    319.99
+   ],
+   "2026-12-14": [
+    160,
+    319.99
+   ]
+  },
+  "https://www.petco.com/shop/en/petcostore/product/imagitarium-75-gallon-open-glass-aquarium-tank": {
+   "2026-11-02": [
+    150,
+    300
+   ],
+   "2026-11-09": [
+    150,
+    300
+   ],
+   "2026-11-16": [
+    150,
+    300
+   ],
+   "2026-11-30": [
+    150,
+    300
+   ],
+   "2026-12-07": [
+    150,
+    300
+   ],
+   "2026-12-14": [
+    150,
+    300
+   ]
+  },
+  "https://www.amazon.com/dp/B09MVMW4F2": {
+   "2026-11-02": [
+    1049.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-75-gallon-open-glass-aquarium-tank": {
+   "2026-11-02": [
+    150,
+    300
+   ],
+   "2026-11-09": [
+    150,
+    300
+   ],
+   "2026-11-16": [
+    150,
+    300
+   ],
+   "2026-11-23": [
+    150,
+    300
+   ],
+   "2026-11-30": [
+    150,
+    300
+   ],
+   "2026-12-07": [
+    150,
+    300
+   ],
+   "2026-12-14": [
+    150,
+    300
+   ]
+  },
+  "https://www.petco.com/product/aqueon-standard-glass-aquarium-tank-75-gallon": {
+   "2026-11-02": [
+    160,
+    319.99
+   ],
+   "2026-11-09": [
+    160,
+    319.99
+   ],
+   "2026-11-16": [
+    160,
+    319.99
+   ],
+   "2026-11-23": [
+    160,
+    319.99
+   ],
+   "2026-11-30": [
+    160,
+    319.99
+   ],
+   "2026-12-07": [
+    160,
+    319.99
+   ],
+   "2026-12-14": [
+    160,
+    319.99
+   ]
+  },
+  "https://www.petsmart.com/5187102.html": {
+   "2026-11-02": [
+    1129.99,
+    null
+   ],
+   "2026-11-09": [
+    1129.99,
+    null
+   ],
+   "2026-11-16": [
+    1129.99,
+    null
+   ],
+   "2026-11-23": [
+    1129.99,
+    null
+   ],
+   "2026-11-30": [
+    1129.99,
+    null
+   ],
+   "2026-12-07": [
+    1129.99,
+    null
+   ],
+   "2026-12-14": [
+    1129.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188239.html": {
+   "2026-11-02": [
+    1489.99,
+    null
+   ],
+   "2026-11-09": [
+    1489.99,
+    null
+   ],
+   "2026-11-16": [
+    1489.99,
+    null
+   ],
+   "2026-11-23": [
+    1489.99,
+    null
+   ],
+   "2026-11-30": [
+    1489.99,
+    null
+   ],
+   "2026-12-07": [
+    1489.99,
+    null
+   ],
+   "2026-12-14": [
+    1489.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/clear-4820-aquarium-stand-72-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    1808,
+    null
+   ],
+   "2026-11-09": [
+    1808,
+    null
+   ],
+   "2026-11-16": [
+    1808,
+    null
+   ],
+   "2026-11-23": [
+    1356,
+    null
+   ],
+   "2026-11-30": [
+    1808,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/int-75-gallon-aquarium-complete-reef-system-innovative-marine.html": {
+   "2026-11-02": [
+    2624,
+    null
+   ],
+   "2026-11-09": [
+    2624,
+    null
+   ],
+   "2026-11-16": [
+    2624,
+    null
+   ],
+   "2026-11-23": [
+    2624,
+    null
+   ],
+   "2026-11-30": [
+    2624,
+    null
+   ],
+   "2026-12-07": [
+    2624,
+    null
+   ],
+   "2026-12-14": [
+    2624,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/marine-ex-110-4-aquarium-system-79-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    3209,
+    null
+   ],
+   "2026-11-09": [
+    3209,
+    null
+   ],
+   "2026-11-16": [
+    3209,
+    null
+   ],
+   "2026-11-23": [
+    2406.75,
+    null
+   ],
+   "2026-11-30": [
+    3209,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/marine-x-110-4-aquarium-system-79-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    2649,
+    null
+   ],
+   "2026-11-09": [
+    2649,
+    null
+   ],
+   "2026-11-16": [
+    2649,
+    null
+   ],
+   "2026-11-23": [
+    1986.75,
+    null
+   ],
+   "2026-11-30": [
+    2649,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/peninsula-4820-aquarium-stand-79-gallons-waterbox.html": {
+   "2026-11-02": [
+    3099,
+    null
+   ],
+   "2026-11-09": [
+    3099,
+    null
+   ],
+   "2026-11-16": [
+    3099,
+    null
+   ],
+   "2026-11-23": [
+    2324.25,
+    null
+   ],
+   "2026-11-30": [
+    3099,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-350-g3-aquarium-system-72-gallons-red-sea.html": {
+   "2026-11-02": [
+    2799,
+    null
+   ],
+   "2026-11-09": [
+    2799,
+    null
+   ],
+   "2026-11-16": [
+    2799,
+    null
+   ],
+   "2026-11-23": [
+    2463.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-350-g3-aquarium-system-72-gallons-incl-2-x-reefled-115-red-sea.html": {
+   "2026-11-02": [
+    3800,
+    null
+   ],
+   "2026-11-09": [
+    3800,
+    null
+   ],
+   "2026-11-16": [
+    3800,
+    null
+   ],
+   "2026-11-23": [
+    3344,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-350-g3-aquarium-system-72-gallons-red-sea.html": {
+   "2026-11-02": [
+    5599,
+    null
+   ],
+   "2026-11-09": [
+    5599,
+    null
+   ],
+   "2026-11-16": [
+    5599,
+    null
+   ],
+   "2026-11-23": [
+    4927.12,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-high-definition-led-ensemble---75-gallon-62017.html": {
+   "2026-11-02": [
+    499.99,
+    null
+   ],
+   "2026-11-09": [
+    499.99,
+    null
+   ],
+   "2026-11-16": [
+    499.99,
+    null
+   ],
+   "2026-11-23": [
+    499.99,
+    null
+   ],
+   "2026-11-30": [
+    499.99,
+    null
+   ],
+   "2026-12-07": [
+    499.99,
+    null
+   ],
+   "2026-12-14": [
+    499.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0DNXQMQCH": {
+   "2026-11-02": [
+    99.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5386296.html": {
+   "2026-11-02": [
+    139.99,
+    null
+   ],
+   "2026-11-09": [
+    139.99,
+    null
+   ],
+   "2026-11-16": [
+    139.99,
+    null
+   ],
+   "2026-11-23": [
+    139.99,
+    null
+   ],
+   "2026-11-30": [
+    139.99,
+    null
+   ],
+   "2026-12-07": [
+    139.99,
+    null
+   ],
+   "2026-12-14": [
+    139.99,
+    null
+   ]
+  },
+  "https://fishtanksdirect.com/clear-for-life-90R-48lx18wx24h-rectangle-uniquarium/": {
+   "2026-11-02": [
+    1899.99,
+    null
+   ],
+   "2026-11-09": [
+    1899.99,
+    null
+   ],
+   "2026-11-16": [
+    1899.99,
+    null
+   ],
+   "2026-11-23": [
+    1899.99,
+    null
+   ],
+   "2026-11-30": [
+    1899.99,
+    null
+   ],
+   "2026-12-07": [
+    1899.99,
+    null
+   ],
+   "2026-12-14": [
+    1899.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187100.html": {
+   "2026-11-02": [
+    1259.99,
+    null
+   ],
+   "2026-11-09": [
+    1259.99,
+    null
+   ],
+   "2026-11-16": [
+    1259.99,
+    null
+   ],
+   "2026-11-23": [
+    1259.99,
+    null
+   ],
+   "2026-11-30": [
+    1259.99,
+    null
+   ],
+   "2026-12-07": [
+    1259.99,
+    null
+   ],
+   "2026-12-14": [
+    1259.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187256.html": {
+   "2026-11-02": [
+    1899.99,
+    null
+   ],
+   "2026-11-09": [
+    1899.99,
+    null
+   ],
+   "2026-11-16": [
+    1899.99,
+    null
+   ],
+   "2026-11-23": [
+    1899.99,
+    null
+   ],
+   "2026-11-30": [
+    1899.99,
+    null
+   ],
+   "2026-12-07": [
+    1899.99,
+    null
+   ],
+   "2026-12-14": [
+    1899.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/reptile/habitats-and-decor/terrariums/reptizoo-glass-terrarium---reptile-habitat-enclosure---20-120-gal-5375655.html": {
+   "2026-11-02": [
+    169.99,
+    null
+   ],
+   "2026-11-09": [
+    169.99,
+    null
+   ],
+   "2026-11-16": [
+    169.99,
+    null
+   ],
+   "2026-11-23": [
+    169.99,
+    null
+   ],
+   "2026-11-30": [
+    164.99,
+    null
+   ],
+   "2026-12-07": [
+    164.99,
+    null
+   ],
+   "2026-12-14": [
+    164.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/reptile/habitats-and-decor/terrariums/zoo-med-20-gallon-leopard-gecko-reptihabitat-5351767.html": {
+   "2026-11-02": [
+    199.99,
+    null
+   ],
+   "2026-11-09": [
+    199.99,
+    null
+   ],
+   "2026-11-16": [
+    199.99,
+    null
+   ],
+   "2026-11-23": [
+    199.99,
+    null
+   ],
+   "2026-11-30": [
+    111,
+    null
+   ],
+   "2026-12-07": [
+    164.99,
+    null
+   ],
+   "2026-12-14": [
+    164.99,
+    null
+   ]
+  },
+  "https://www.reptiledeli.com/products/reptizoo-reptile-glass-terrarium-double-hinge-door-36-x-18-x-24-rhk11": {
+   "2026-11-02": [
+    349.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B09K4XJ973": {
+   "2026-11-02": [
+    79,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0G43QKKMY": {
+   "2026-11-02": [
+    53.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5230342.html": {
+   "2026-11-02": [
+    56.99,
+    null
+   ],
+   "2026-11-09": [
+    55.99,
+    null
+   ],
+   "2026-11-16": [
+    55.99,
+    null
+   ],
+   "2026-11-23": [
+    55.99,
+    null
+   ],
+   "2026-11-30": [
+    55.99,
+    null
+   ],
+   "2026-12-07": [
+    75.99,
+    null
+   ],
+   "2026-12-14": [
+    75.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0G43MFYWG": {
+   "2026-11-02": [
+    95.49,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0D4QGRJ5K": {
+   "2026-11-02": [
+    39.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188247.html": {
+   "2026-11-02": [
+    1134.99,
+    null
+   ],
+   "2026-11-09": [
+    1134.99,
+    null
+   ],
+   "2026-11-16": [
+    899.99,
+    null
+   ],
+   "2026-11-23": [
+    899.99,
+    null
+   ],
+   "2026-11-30": [
+    899.99,
+    null
+   ],
+   "2026-12-07": [
+    899.99,
+    null
+   ],
+   "2026-12-14": [
+    899.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187075.html": {
+   "2026-11-02": [
+    1319.99,
+    null
+   ],
+   "2026-11-09": [
+    1319.99,
+    null
+   ],
+   "2026-11-16": [
+    1319.99,
+    null
+   ],
+   "2026-11-23": [
+    1319.99,
+    null
+   ],
+   "2026-11-30": [
+    1319.99,
+    null
+   ],
+   "2026-12-07": [
+    1319.99,
+    null
+   ],
+   "2026-12-14": [
+    1319.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188257.html": {
+   "2026-11-02": [
+    2029.99,
+    null
+   ],
+   "2026-11-09": [
+    2029.99,
+    null
+   ],
+   "2026-11-16": [
+    2029.99,
+    null
+   ],
+   "2026-11-23": [
+    2029.99,
+    null
+   ],
+   "2026-11-30": [
+    2029.99,
+    null
+   ],
+   "2026-12-07": [
+    2029.99,
+    null
+   ],
+   "2026-12-14": [
+    2029.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188262.html": {
+   "2026-11-02": [
+    2399.9,
+    null
+   ],
+   "2026-11-09": [
+    2399.9,
+    null
+   ],
+   "2026-11-16": [
+    2399.99,
+    null
+   ],
+   "2026-11-23": [
+    2399.99,
+    null
+   ],
+   "2026-11-30": [
+    2399.99,
+    null
+   ],
+   "2026-12-07": [
+    2399.99,
+    null
+   ],
+   "2026-12-14": [
+    2399.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187084.html": {
+   "2026-11-02": [
+    309.99,
+    null
+   ],
+   "2026-11-09": [
+    309.99,
+    null
+   ],
+   "2026-11-16": [
+    209.99,
+    null
+   ],
+   "2026-11-23": [
+    309.99,
+    null
+   ],
+   "2026-11-30": [
+    309.99,
+    null
+   ],
+   "2026-12-07": [
+    309.99,
+    null
+   ],
+   "2026-12-14": [
+    309.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188235.html": {
+   "2026-11-02": [
+    1299.99,
+    null
+   ],
+   "2026-11-09": [
+    1299.99,
+    null
+   ],
+   "2026-11-16": [
+    1299.99,
+    null
+   ],
+   "2026-11-23": [
+    1299.99,
+    null
+   ],
+   "2026-11-30": [
+    1299.99,
+    null
+   ],
+   "2026-12-07": [
+    1299.99,
+    null
+   ],
+   "2026-12-14": [
+    1299.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5188226.html": {
+   "2026-11-02": [
+    864.99,
+    null
+   ],
+   "2026-11-09": [
+    864.99,
+    null
+   ],
+   "2026-11-16": [
+    479.99,
+    null
+   ],
+   "2026-11-23": [
+    864.99,
+    null
+   ],
+   "2026-11-30": [
+    864.99,
+    null
+   ],
+   "2026-12-07": [
+    864.99,
+    null
+   ],
+   "2026-12-14": [
+    864.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/38-gallon-peninsula-rimless-aio-nano-aquarium-pro-series-fiji-cube.html": {
+   "2026-11-02": [
+    583.99,
+    null
+   ],
+   "2026-11-09": [
+    583.99,
+    null
+   ],
+   "2026-11-16": [
+    583.99,
+    null
+   ],
+   "2026-11-23": [
+    583.99,
+    null
+   ],
+   "2026-11-30": [
+    583.99,
+    null
+   ],
+   "2026-12-07": [
+    620.49,
+    null
+   ],
+   "2026-12-14": [
+    620.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/prostar-rimless-aio-35-aquarium-stand-35-gallons-pro-clear-aquatic-systems.html": {
+   "2026-11-02": [
+    1249.99,
+    null
+   ],
+   "2026-11-09": [
+    1249.99,
+    null
+   ],
+   "2026-11-16": [
+    999.99,
+    null
+   ],
+   "2026-11-23": [
+    874.99,
+    null
+   ],
+   "2026-11-30": [
+    874.99,
+    null
+   ],
+   "2026-12-07": [
+    874.99,
+    null
+   ],
+   "2026-12-14": [
+    874.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0F45BXMXS": {
+   "2026-11-02": [
+    238.38,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-40a-dual-aio-aquarium-16-gallons.html": {
+   "2026-11-02": [
+    269.99,
+    null
+   ],
+   "2026-11-09": [
+    269.99,
+    null
+   ],
+   "2026-11-16": [
+    269.99,
+    null
+   ],
+   "2026-11-23": [
+    269.99,
+    null
+   ],
+   "2026-11-30": [
+    269.99,
+    null
+   ],
+   "2026-12-07": [
+    269.99,
+    null
+   ],
+   "2026-12-14": [
+    269.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GBX2KK32": {
+   "2026-11-02": [
+    62.99,
+    69.99
+   ]
+  },
+  "https://www.amazon.com/dp/B0GXZVPPJ6": {
+   "2026-11-02": [
+    61.89,
+    65.99
+   ]
+  },
+  "https://www.amazon.com/dp/B0FGJ57CZ5": {
+   "2026-11-02": [
+    45.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5300125.html": {
+   "2026-11-02": [
+    43.99,
+    null
+   ],
+   "2026-11-09": [
+    43.99,
+    null
+   ],
+   "2026-11-16": [
+    43.99,
+    null
+   ],
+   "2026-11-23": [
+    43.99,
+    null
+   ],
+   "2026-11-30": [
+    54.99,
+    null
+   ],
+   "2026-12-07": [
+    54.99,
+    null
+   ],
+   "2026-12-14": [
+    54.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5321019.html": {
+   "2026-11-02": [
+    49.99,
+    null
+   ],
+   "2026-11-09": [
+    27.49,
+    null
+   ],
+   "2026-11-16": [
+    27.49,
+    null
+   ],
+   "2026-11-23": [
+    27.5,
+    null
+   ],
+   "2026-11-30": [
+    27.5,
+    null
+   ],
+   "2026-12-07": [
+    43.99,
+    null
+   ],
+   "2026-12-14": [
+    27.5,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/5n-rimless-aquarium-4-6-gallon-ultum-nature-systems.html": {
+   "2026-11-02": [
+    61.99,
+    null
+   ],
+   "2026-11-09": [
+    61.99,
+    null
+   ],
+   "2026-11-16": [
+    61.99,
+    null
+   ],
+   "2026-11-23": [
+    61.99,
+    null
+   ],
+   "2026-11-30": [
+    61.99,
+    null
+   ],
+   "2026-12-07": [
+    61.99,
+    null
+   ],
+   "2026-12-14": [
+    61.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/48-gallon-external-overflow-rimless-aquarium-full-package-fiji-cube.html": {
+   "2026-11-02": [
+    1719.99,
+    null
+   ],
+   "2026-11-09": [
+    1719.99,
+    null
+   ],
+   "2026-11-16": [
+    1719.99,
+    null
+   ],
+   "2026-11-23": [
+    1719.99,
+    null
+   ],
+   "2026-11-30": [
+    1719.99,
+    null
+   ],
+   "2026-12-07": [
+    1827.49,
+    null
+   ],
+   "2026-12-14": [
+    1827.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/48-gallon-shallow-external-overflow-rimless-aquarium-fiji-cube-1.html": {
+   "2026-11-02": [
+    719.99,
+    null
+   ],
+   "2026-11-09": [
+    719.99,
+    null
+   ],
+   "2026-11-16": [
+    719.99,
+    null
+   ],
+   "2026-11-23": [
+    719.99,
+    null
+   ],
+   "2026-11-30": [
+    719.99,
+    null
+   ],
+   "2026-12-07": [
+    764.99,
+    null
+   ],
+   "2026-12-14": [
+    764.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/48-gallon-shallow-internal-overflow-rimless-aquarium-fiji-cube.html": {
+   "2026-11-02": [
+    719.99,
+    null
+   ],
+   "2026-11-09": [
+    719.99,
+    null
+   ],
+   "2026-11-16": [
+    719.99,
+    null
+   ],
+   "2026-11-23": [
+    719.99,
+    null
+   ],
+   "2026-11-30": [
+    719.99,
+    null
+   ],
+   "2026-12-07": [
+    764.99,
+    null
+   ],
+   "2026-12-14": [
+    764.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/ext-50-gallon-aquarium-complete-reef-system-innovative-marine.html": {
+   "2026-11-02": [
+    2128,
+    null
+   ],
+   "2026-11-09": [
+    2128,
+    null
+   ],
+   "2026-11-16": [
+    2128,
+    null
+   ],
+   "2026-11-23": [
+    2128,
+    null
+   ],
+   "2026-11-30": [
+    2128,
+    null
+   ],
+   "2026-12-07": [
+    2128,
+    null
+   ],
+   "2026-12-14": [
+    2128,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/int-50-gallon-aquarium-complete-reef-system-innovative-marine.html": {
+   "2026-11-02": [
+    2128,
+    null
+   ],
+   "2026-11-09": [
+    2128,
+    null
+   ],
+   "2026-11-16": [
+    2128,
+    null
+   ],
+   "2026-11-23": [
+    2128,
+    null
+   ],
+   "2026-11-30": [
+    2128,
+    null
+   ],
+   "2026-12-07": [
+    2128,
+    null
+   ],
+   "2026-12-14": [
+    2128,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/nuvo-fusion-pro-2-50-gallon-aio-lagoon-aquarium-innovative-marine-html.html": {
+   "2026-11-02": [
+    1400,
+    null
+   ],
+   "2026-11-09": [
+    1400,
+    null
+   ],
+   "2026-11-16": [
+    1400,
+    null
+   ],
+   "2026-11-23": [
+    1400,
+    null
+   ],
+   "2026-11-30": [
+    1400,
+    null
+   ],
+   "2026-12-07": [
+    1400,
+    null
+   ],
+   "2026-12-14": [
+    1400,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/57-gallon-external-overflow-rimless-aquarium-with-stand-fiji-cube.html": {
+   "2026-11-02": [
+    1639.99,
+    null
+   ],
+   "2026-11-09": [
+    1639.99,
+    null
+   ],
+   "2026-11-16": [
+    1639.99,
+    null
+   ],
+   "2026-11-23": [
+    1639.99,
+    null
+   ],
+   "2026-11-30": [
+    1639.99,
+    null
+   ],
+   "2026-12-07": [
+    1742.49,
+    null
+   ],
+   "2026-12-14": [
+    1742.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/57-gallon-shallow-external-overflow-rimless-aquarium-fiji-cube.html": {
+   "2026-11-02": [
+    1039.99,
+    null
+   ],
+   "2026-11-09": [
+    1039.99,
+    null
+   ],
+   "2026-11-16": [
+    1039.99,
+    null
+   ],
+   "2026-11-23": [
+    1039.99,
+    null
+   ],
+   "2026-11-30": [
+    1039.99,
+    null
+   ],
+   "2026-12-07": [
+    1104.99,
+    null
+   ],
+   "2026-12-14": [
+    1104.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/57-gallon-shallow-internal-overflow-rimless-aquarium-fiji-cube-1.html": {
+   "2026-11-02": [
+    1039.99,
+    null
+   ],
+   "2026-11-09": [
+    1039.99,
+    null
+   ],
+   "2026-11-16": [
+    1039.99,
+    null
+   ],
+   "2026-11-23": [
+    1039.99,
+    null
+   ],
+   "2026-11-30": [
+    1039.99,
+    null
+   ],
+   "2026-12-07": [
+    1104.99,
+    null
+   ],
+   "2026-12-14": [
+    1104.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/57-gallon-shallow-internal-overflow-rimless-aquarium-with-stand-fiji-cube.html": {
+   "2026-11-02": [
+    1639.99,
+    null
+   ],
+   "2026-11-09": [
+    1639.99,
+    null
+   ],
+   "2026-11-16": [
+    1639.99,
+    null
+   ],
+   "2026-11-23": [
+    1639.99,
+    null
+   ],
+   "2026-11-30": [
+    1639.99,
+    null
+   ],
+   "2026-12-07": [
+    1742.49,
+    null
+   ],
+   "2026-12-14": [
+    1742.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/sr-pro-2-60-gallon-aio-aquarium-innovative-marine-html.html": {
+   "2026-11-02": [
+    1648.8,
+    null
+   ],
+   "2026-11-09": [
+    1648.8,
+    null
+   ],
+   "2026-11-16": [
+    1648.8,
+    null
+   ],
+   "2026-11-23": [
+    1648.8,
+    null
+   ],
+   "2026-11-30": [
+    1648.8,
+    null
+   ],
+   "2026-12-07": [
+    1648.8,
+    null
+   ],
+   "2026-12-14": [
+    1648.8,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/9-gallon-fluval-flex-2-0-aquarium-fluval.html": {
+   "2026-11-02": [
+    174.99,
+    null
+   ],
+   "2026-11-09": [
+    174.99,
+    null
+   ],
+   "2026-11-16": [
+    174.99,
+    null
+   ],
+   "2026-11-23": [
+    139.99,
+    null
+   ],
+   "2026-11-30": [
+    139.99,
+    null
+   ],
+   "2026-12-07": [
+    174.99,
+    null
+   ],
+   "2026-12-14": [
+    174.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/deskmate-4-8-gallon-aio-aquarium-w-led-light-eshopps.html": {
+   "2026-11-02": [
+    179.88,
+    null
+   ],
+   "2026-11-09": [
+    179.88,
+    null
+   ],
+   "2026-11-16": [
+    179.88,
+    null
+   ],
+   "2026-11-23": [
+    179.88,
+    null
+   ],
+   "2026-11-30": [
+    179.88,
+    null
+   ],
+   "2026-12-07": [
+    179.88,
+    null
+   ],
+   "2026-12-14": [
+    179.88,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/deskmate-4-8-gallon-aio-nano-tank-bundle-bulk-reef-supply.html": {
+   "2026-11-02": [
+    299.99,
+    null
+   ],
+   "2026-11-09": [
+    254.99,
+    null
+   ],
+   "2026-11-16": [
+    299.99,
+    null
+   ],
+   "2026-11-23": [
+    224.99,
+    null
+   ],
+   "2026-11-30": [
+    224.99,
+    null
+   ],
+   "2026-12-07": [
+    299.99,
+    null
+   ],
+   "2026-12-14": [
+    299.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/fluval-spec-2-6-gallon-aquarium-kit-fluval.html": {
+   "2026-11-02": [
+    124.99,
+    null
+   ],
+   "2026-11-09": [
+    124.99,
+    null
+   ],
+   "2026-11-16": [
+    124.99,
+    null
+   ],
+   "2026-11-23": [
+    99.99,
+    null
+   ],
+   "2026-11-30": [
+    99.99,
+    null
+   ],
+   "2026-12-07": [
+    124.99,
+    null
+   ],
+   "2026-12-14": [
+    124.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/4-gallon-scapers-planted-aquarium-kit-aquazen.html": {
+   "2026-11-02": [
+    140,
+    null
+   ],
+   "2026-11-09": [
+    140,
+    null
+   ],
+   "2026-11-16": [
+    140,
+    null
+   ],
+   "2026-11-23": [
+    112,
+    null
+   ],
+   "2026-11-30": [
+    112,
+    null
+   ],
+   "2026-12-07": [
+    140,
+    null
+   ],
+   "2026-12-14": [
+    140,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5262266.html": {
+   "2026-11-02": [
+    143.99,
+    null
+   ],
+   "2026-11-09": [
+    143.99,
+    null
+   ],
+   "2026-11-16": [
+    143.99,
+    null
+   ],
+   "2026-11-23": [
+    107.99,
+    null
+   ],
+   "2026-11-30": [
+    89.99,
+    null
+   ],
+   "2026-12-07": [
+    143.99,
+    null
+   ],
+   "2026-12-14": [
+    143.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0DP9TK75H": {
+   "2026-11-02": [
+    1199,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-magic-pro-90-aquarium-system.html": {
+   "2026-11-02": [
+    2199,
+    null
+   ],
+   "2026-11-09": [
+    2199,
+    null
+   ],
+   "2026-11-16": [
+    2199,
+    null
+   ],
+   "2026-11-23": [
+    1979.1,
+    null
+   ],
+   "2026-11-30": [
+    1979.1,
+    null
+   ],
+   "2026-12-07": [
+    1979.1,
+    null
+   ],
+   "2026-12-14": [
+    1979.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-peninsula-90-aquarium-system.html": {
+   "2026-11-02": [
+    2699,
+    null
+   ],
+   "2026-11-09": [
+    2699,
+    null
+   ],
+   "2026-11-16": [
+    2699,
+    null
+   ],
+   "2026-11-23": [
+    2429.1,
+    null
+   ],
+   "2026-11-30": [
+    2429.1,
+    null
+   ],
+   "2026-12-07": [
+    2429.1,
+    null
+   ],
+   "2026-12-14": [
+    2429.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-300-g3-aquarium-system-65-gallons-red-sea.html": {
+   "2026-11-02": [
+    2599,
+    null
+   ],
+   "2026-11-09": [
+    2599,
+    null
+   ],
+   "2026-11-16": [
+    2599,
+    null
+   ],
+   "2026-11-23": [
+    2287.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-300-g3-aquarium-system-65-gallons-incl-2-x-reefled-115-red-sea.html": {
+   "2026-11-02": [
+    3600,
+    null
+   ],
+   "2026-11-09": [
+    3600,
+    null
+   ],
+   "2026-11-16": [
+    3600,
+    null
+   ],
+   "2026-11-23": [
+    3168,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-peninsula-350-g3-aquarium-system-73-gallons-incl-2-x-reefled-115-red-sea.html": {
+   "2026-11-02": [
+    4460,
+    null
+   ],
+   "2026-11-09": [
+    4460,
+    null
+   ],
+   "2026-11-16": [
+    4460,
+    null
+   ],
+   "2026-11-23": [
+    3924.8,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-300-g3-aquarium-system-65-gallons-red-sea.html": {
+   "2026-11-02": [
+    5299,
+    null
+   ],
+   "2026-11-09": [
+    5299,
+    null
+   ],
+   "2026-11-16": [
+    5299,
+    null
+   ],
+   "2026-11-23": [
+    4663.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-peninsula-350-g3-aquarium-system-73-gallons-red-sea.html": {
+   "2026-11-02": [
+    6299,
+    null
+   ],
+   "2026-11-09": [
+    6299,
+    null
+   ],
+   "2026-11-16": [
+    6299,
+    null
+   ],
+   "2026-11-23": [
+    5543.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-peninsula-350-g3-aquarium-system-73-gallons-red-sea.html": {
+   "2026-11-02": [
+    3399,
+    null
+   ],
+   "2026-11-09": [
+    3399,
+    null
+   ],
+   "2026-11-16": [
+    3399,
+    null
+   ],
+   "2026-11-23": [
+    2991.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/rf-65-rimless-flat-panel-aquarium-stand-65-gal-jbj.html": {
+   "2026-11-02": [
+    1490,
+    null
+   ],
+   "2026-11-09": [
+    1490,
+    null
+   ],
+   "2026-11-16": [
+    1490,
+    null
+   ],
+   "2026-11-23": [
+    1266.5,
+    null
+   ],
+   "2026-11-30": [
+    1266.5,
+    null
+   ],
+   "2026-12-07": [
+    1490,
+    null
+   ],
+   "2026-12-14": [
+    1490,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-r90-reef-system-61-gallons-ultum-nature-systems.html": {
+   "2026-11-02": [
+    3499.99,
+    null
+   ],
+   "2026-11-09": [
+    3499.99,
+    null
+   ],
+   "2026-11-16": [
+    3499.99,
+    null
+   ],
+   "2026-11-23": [
+    3499.99,
+    null
+   ],
+   "2026-11-30": [
+    3499.99,
+    null
+   ],
+   "2026-12-07": [
+    3499.99,
+    null
+   ],
+   "2026-12-14": [
+    3499.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/81-gallon-external-overflow-rimless-aquarium-with-stand-fiji-cube.html": {
+   "2026-11-02": [
+    1879.99,
+    null
+   ],
+   "2026-11-09": [
+    1879.99,
+    null
+   ],
+   "2026-11-16": [
+    1879.99,
+    null
+   ],
+   "2026-11-23": [
+    1879.99,
+    null
+   ],
+   "2026-11-30": [
+    1879.99,
+    null
+   ],
+   "2026-12-07": [
+    1997.49,
+    null
+   ],
+   "2026-12-14": [
+    1997.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/81-gallon-internal-overflow-rimless-aquarium-fiji-cube.html": {
+   "2026-11-02": [
+    1159.99,
+    null
+   ],
+   "2026-11-09": [
+    1159.99,
+    null
+   ],
+   "2026-11-16": [
+    1159.99,
+    null
+   ],
+   "2026-11-23": [
+    1159.99,
+    null
+   ],
+   "2026-11-30": [
+    1159.99,
+    null
+   ],
+   "2026-12-07": [
+    1232.49,
+    null
+   ],
+   "2026-12-14": [
+    1232.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/81-gallon-internal-overflow-rimless-aquarium-with-stand-fiji-cube.html": {
+   "2026-11-02": [
+    1879.99,
+    null
+   ],
+   "2026-11-09": [
+    1879.99,
+    null
+   ],
+   "2026-11-16": [
+    1879.99,
+    null
+   ],
+   "2026-11-23": [
+    1879.99,
+    null
+   ],
+   "2026-11-30": [
+    1879.99,
+    null
+   ],
+   "2026-12-07": [
+    1997.49,
+    null
+   ],
+   "2026-12-14": [
+    1997.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/ext-75-gallon-aquarium-complete-reef-system-innovative-marine.html": {
+   "2026-11-02": [
+    2624,
+    null
+   ],
+   "2026-11-09": [
+    2624,
+    null
+   ],
+   "2026-11-16": [
+    2624,
+    null
+   ],
+   "2026-11-23": [
+    2624,
+    null
+   ],
+   "2026-11-30": [
+    2624,
+    null
+   ],
+   "2026-12-07": [
+    2624,
+    null
+   ],
+   "2026-12-14": [
+    2624,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/max-nano-g2-xxl-aquarium-53-gal-red-sea.html": {
+   "2026-11-02": [
+    2049,
+    null
+   ],
+   "2026-11-09": [
+    2049,
+    null
+   ],
+   "2026-11-16": [
+    2049,
+    null
+   ],
+   "2026-11-23": [
+    1803.12,
+    null
+   ],
+   "2026-11-30": [
+    1803.12,
+    null
+   ],
+   "2026-12-07": [
+    2049,
+    null
+   ],
+   "2026-12-14": [
+    2049,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0948SZFT4": {
+   "2026-11-02": [
+    186.15,
+    197.1
+   ]
+  },
+  "https://www.amazon.com/dp/B07S6R5D2C": {
+   "2026-11-02": [
+    249.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/60u-rimless-aquarium-20-gallon-ultum-nature-systems.html": {
+   "2026-11-02": [
+    194.99,
+    null
+   ],
+   "2026-11-09": [
+    194.99,
+    null
+   ],
+   "2026-11-16": [
+    194.99,
+    null
+   ],
+   "2026-11-23": [
+    194.99,
+    null
+   ],
+   "2026-11-30": [
+    194.99,
+    null
+   ],
+   "2026-12-07": [
+    194.99,
+    null
+   ],
+   "2026-12-14": [
+    194.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/cube-25-peninsula-nano-aio-aquarium-waterbox-aquariums.html": {
+   "2026-11-02": [
+    319.99,
+    null
+   ],
+   "2026-11-09": [
+    319.99,
+    null
+   ],
+   "2026-11-16": [
+    319.99,
+    null
+   ],
+   "2026-11-23": [
+    239.99,
+    null
+   ],
+   "2026-11-30": [
+    319.99,
+    null
+   ],
+   "2026-12-07": [
+    319.99,
+    null
+   ],
+   "2026-12-14": [
+    319.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-60a-dual-aio-aquarium-20-5-gallons.html": {
+   "2026-11-02": [
+    289.99,
+    null
+   ],
+   "2026-11-09": [
+    289.99,
+    null
+   ],
+   "2026-11-16": [
+    289.99,
+    null
+   ],
+   "2026-11-23": [
+    289.99,
+    null
+   ],
+   "2026-11-30": [
+    289.99,
+    null
+   ],
+   "2026-12-07": [
+    289.99,
+    null
+   ],
+   "2026-12-14": [
+    289.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0BZ8CK9DR": {
+   "2026-11-02": [
+    84.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GRBBQ4FT": {
+   "2026-11-02": [
+    179.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-45sa-dual-aio-aquarium-5-9-gallons.html": {
+   "2026-11-02": [
+    169.99,
+    null
+   ],
+   "2026-11-09": [
+    169.99,
+    null
+   ],
+   "2026-11-16": [
+    169.99,
+    null
+   ],
+   "2026-11-23": [
+    169.99,
+    null
+   ],
+   "2026-11-30": [
+    169.99,
+    null
+   ],
+   "2026-12-07": [
+    169.99,
+    null
+   ],
+   "2026-12-14": [
+    169.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0BZ8H8FYJ": {
+   "2026-11-02": [
+    109.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/60s-rimless-aquarium-10-gallon-ultum-nature-systems.html": {
+   "2026-11-02": [
+    142.99,
+    null
+   ],
+   "2026-11-09": [
+    142.99,
+    null
+   ],
+   "2026-11-16": [
+    142.99,
+    null
+   ],
+   "2026-11-23": [
+    142.99,
+    null
+   ],
+   "2026-11-30": [
+    142.99,
+    null
+   ],
+   "2026-12-07": [
+    142.99,
+    null
+   ],
+   "2026-12-14": [
+    142.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-60sa-dual-aio-aquarium-10-2-gallons.html": {
+   "2026-11-02": [
+    249.99,
+    null
+   ],
+   "2026-11-09": [
+    249.99,
+    null
+   ],
+   "2026-11-16": [
+    249.99,
+    null
+   ],
+   "2026-11-23": [
+    249.99,
+    null
+   ],
+   "2026-11-30": [
+    249.99,
+    null
+   ],
+   "2026-12-07": [
+    249.99,
+    null
+   ],
+   "2026-12-14": [
+    249.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-high-definition-led-aquarium-and-stand-ensemble---45-gallon-94286.html": {
+   "2026-11-02": [
+    549.99,
+    null
+   ],
+   "2026-11-09": [
+    549.99,
+    null
+   ],
+   "2026-11-16": [
+    549.99,
+    null
+   ],
+   "2026-11-23": [
+    549.99,
+    null
+   ],
+   "2026-11-30": [
+    549.99,
+    null
+   ],
+   "2026-12-07": [
+    549.99,
+    null
+   ],
+   "2026-12-14": [
+    549.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0FCY3KF6V": {
+   "2026-11-02": [
+    69.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-14-gallon-open-glass-frameless-cube-aquarium-tank": {
+   "2026-11-02": [
+    60,
+    120
+   ],
+   "2026-11-09": [
+    60,
+    120
+   ],
+   "2026-11-16": [
+    60,
+    120
+   ],
+   "2026-11-23": [
+    60,
+    120
+   ],
+   "2026-11-30": [
+    60,
+    120
+   ],
+   "2026-12-07": [
+    60,
+    120
+   ],
+   "2026-12-14": [
+    60,
+    120
+   ]
+  },
+  "https://www.amazon.com/dp/B00FTDRR2W": {
+   "2026-11-02": [
+    110.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0D4QJJ6SK": {
+   "2026-11-02": [
+    159.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/15-gallon-nano-rimless-aio-aquarium-jbj.html": {
+   "2026-11-02": [
+    199.99,
+    null
+   ],
+   "2026-11-09": [
+    199.99,
+    null
+   ],
+   "2026-11-16": [
+    199.99,
+    null
+   ],
+   "2026-11-23": [
+    169.99,
+    null
+   ],
+   "2026-11-30": [
+    169.99,
+    null
+   ],
+   "2026-12-07": [
+    199.99,
+    null
+   ],
+   "2026-12-14": [
+    199.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/clownfish-anemone-aquarium-kit-hello-reef.html": {
+   "2026-11-02": [
+    501.49,
+    null
+   ],
+   "2026-11-09": [
+    501.49,
+    null
+   ],
+   "2026-11-16": [
+    501.49,
+    null
+   ],
+   "2026-11-23": [
+    501.49,
+    null
+   ],
+   "2026-11-30": [
+    454.29,
+    null
+   ],
+   "2026-12-07": [
+    499.99,
+    null
+   ],
+   "2026-12-14": [
+    499.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/helloreef-15-gallon-aquarium-black-stand-bundle-helloreef.html": {
+   "2026-11-02": [
+    399.99,
+    null
+   ],
+   "2026-11-09": [
+    399.99,
+    null
+   ],
+   "2026-11-16": [
+    399.99,
+    null
+   ],
+   "2026-11-23": [
+    319.99,
+    null
+   ],
+   "2026-11-30": [
+    319.99,
+    null
+   ],
+   "2026-12-07": [
+    319.99,
+    null
+   ],
+   "2026-12-14": [
+    319.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-master-15-gallon-aquarium-kit-bulk-reef-supply.html": {
+   "2026-11-02": [
+    1749.99,
+    null
+   ],
+   "2026-11-09": [
+    1399.99,
+    null
+   ],
+   "2026-11-16": [
+    1399.99,
+    null
+   ],
+   "2026-11-23": [
+    1312.49,
+    null
+   ],
+   "2026-11-30": [
+    1312.49,
+    null
+   ],
+   "2026-12-07": [
+    1312.49,
+    null
+   ],
+   "2026-12-14": [
+    1312.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-pro-15-gallon-aquarium-kit-bulk-reef-supply.html": {
+   "2026-11-02": [
+    999.99,
+    null
+   ],
+   "2026-11-09": [
+    799.99,
+    null
+   ],
+   "2026-11-16": [
+    799.99,
+    null
+   ],
+   "2026-11-23": [
+    749.99,
+    null
+   ],
+   "2026-11-30": [
+    749.99,
+    null
+   ],
+   "2026-12-07": [
+    749.99,
+    null
+   ],
+   "2026-12-14": [
+    749.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-35a-dual-aio-aquarium-11-gallons.html": {
+   "2026-11-02": [
+    219.99,
+    null
+   ],
+   "2026-11-09": [
+    219.99,
+    null
+   ],
+   "2026-11-16": [
+    219.99,
+    null
+   ],
+   "2026-11-23": [
+    219.99,
+    null
+   ],
+   "2026-11-30": [
+    219.99,
+    null
+   ],
+   "2026-12-07": [
+    219.99,
+    null
+   ],
+   "2026-12-14": [
+    219.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/15-gallon-fluval-flex-2-0-aquarium-fluval.html": {
+   "2026-11-02": [
+    219.99,
+    null
+   ],
+   "2026-11-09": [
+    219.99,
+    null
+   ],
+   "2026-11-16": [
+    219.99,
+    null
+   ],
+   "2026-11-23": [
+    175.99,
+    null
+   ],
+   "2026-11-30": [
+    175.99,
+    null
+   ],
+   "2026-12-07": [
+    219.99,
+    null
+   ],
+   "2026-12-14": [
+    219.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0C5WJZST9": {
+   "2026-11-02": [
+    169.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0BR7PSZ8X": {
+   "2026-11-02": [
+    149.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GGL6RG7F": {
+   "2026-11-02": [
+    90.2,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-35-gallon-open-glass-frameless-cube-aquarium-tank": {
+   "2026-11-02": [
+    100,
+    200
+   ],
+   "2026-11-09": [
+    100,
+    200
+   ],
+   "2026-11-16": [
+    100,
+    200
+   ],
+   "2026-11-23": [
+    100,
+    200
+   ],
+   "2026-11-30": [
+    100,
+    200
+   ],
+   "2026-12-07": [
+    100,
+    200
+   ],
+   "2026-12-14": [
+    100,
+    200
+   ]
+  },
+  "https://www.bulkreefsupply.com/aio-35-2-aquarium-system-33-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    1199,
+    null
+   ],
+   "2026-11-09": [
+    1199,
+    null
+   ],
+   "2026-11-16": [
+    1199,
+    null
+   ],
+   "2026-11-23": [
+    899.25,
+    null
+   ],
+   "2026-11-30": [
+    1199,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/helloreef-33-gallon-aquarium-black-stand.html": {
+   "2026-11-02": [
+    849.99,
+    null
+   ],
+   "2026-11-09": [
+    849.99,
+    null
+   ],
+   "2026-11-16": [
+    849.99,
+    null
+   ],
+   "2026-11-23": [
+    679.99,
+    null
+   ],
+   "2026-11-30": [
+    679.99,
+    null
+   ],
+   "2026-12-07": [
+    679.99,
+    null
+   ],
+   "2026-12-14": [
+    679.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/marine-ex-60-2-aquarium-system-36-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    2239,
+    null
+   ],
+   "2026-11-09": [
+    2239,
+    null
+   ],
+   "2026-11-16": [
+    2239,
+    null
+   ],
+   "2026-11-23": [
+    1679.25,
+    null
+   ],
+   "2026-11-30": [
+    2239,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/marine-x-60-2-aquarium-system-36-gallons-waterbox-aquariums.html": {
+   "2026-11-02": [
+    1699,
+    null
+   ],
+   "2026-11-09": [
+    1699,
+    null
+   ],
+   "2026-11-16": [
+    1699,
+    null
+   ],
+   "2026-11-23": [
+    1274.25,
+    null
+   ],
+   "2026-11-30": [
+    1699,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/max-nano-g2-peninsula-aquarium-26-gal-red-sea.html": {
+   "2026-11-02": [
+    949,
+    null
+   ],
+   "2026-11-09": [
+    949,
+    null
+   ],
+   "2026-11-16": [
+    949,
+    null
+   ],
+   "2026-11-23": [
+    835.12,
+    null
+   ],
+   "2026-11-30": [
+    835.12,
+    null
+   ],
+   "2026-12-07": [
+    949,
+    null
+   ],
+   "2026-12-14": [
+    949,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-tabletop-t-60-aquarium-system.html": {
+   "2026-11-02": [
+    1299,
+    null
+   ],
+   "2026-11-09": [
+    1299,
+    null
+   ],
+   "2026-11-16": [
+    1299,
+    null
+   ],
+   "2026-11-23": [
+    1169.1,
+    null
+   ],
+   "2026-11-30": [
+    1169.1,
+    null
+   ],
+   "2026-12-07": [
+    1169.1,
+    null
+   ],
+   "2026-12-14": [
+    1169.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/opus-g2-200-aquarium-w-grey-slim-line-cabinet-43-gallons.html": {
+   "2026-11-02": [
+    1800,
+    null
+   ],
+   "2026-11-09": [
+    1800,
+    null
+   ],
+   "2026-11-16": [
+    1800,
+    null
+   ],
+   "2026-11-23": [
+    1530,
+    null
+   ],
+   "2026-11-30": [
+    1530,
+    null
+   ],
+   "2026-12-07": [
+    1800,
+    null
+   ],
+   "2026-12-14": [
+    1800,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-master-33-gallon-aquarium-kit.html": {
+   "2026-11-02": [
+    2999.99,
+    null
+   ],
+   "2026-11-09": [
+    2399.99,
+    null
+   ],
+   "2026-11-16": [
+    2399.99,
+    null
+   ],
+   "2026-11-23": [
+    2249.99,
+    null
+   ],
+   "2026-11-30": [
+    2249.99,
+    null
+   ],
+   "2026-12-07": [
+    2249.99,
+    null
+   ],
+   "2026-12-14": [
+    2249.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-pro-33-gallon-aquarium-kit.html": {
+   "2026-11-02": [
+    1899.99,
+    null
+   ],
+   "2026-11-09": [
+    1519.99,
+    null
+   ],
+   "2026-11-16": [
+    1519.99,
+    null
+   ],
+   "2026-11-23": [
+    1424.99,
+    null
+   ],
+   "2026-11-30": [
+    1424.99,
+    null
+   ],
+   "2026-12-07": [
+    1424.99,
+    null
+   ],
+   "2026-12-14": [
+    1424.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-ready-33-gallon-aquarium-kit.html": {
+   "2026-11-02": [
+    1249.99,
+    null
+   ],
+   "2026-11-09": [
+    999.99,
+    null
+   ],
+   "2026-11-16": [
+    999.99,
+    null
+   ],
+   "2026-11-23": [
+    937.49,
+    null
+   ],
+   "2026-11-30": [
+    937.49,
+    null
+   ],
+   "2026-12-07": [
+    937.49,
+    null
+   ],
+   "2026-12-14": [
+    937.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-170-g3-aquarium-system-33-gallons-red-sea.html": {
+   "2026-11-02": [
+    1699,
+    null
+   ],
+   "2026-11-09": [
+    1699,
+    null
+   ],
+   "2026-11-16": [
+    1699,
+    null
+   ],
+   "2026-11-23": [
+    1495.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-170-g3-aquarium-system-33-gallons-incl-1-x-reefled-115-red-sea.html": {
+   "2026-11-02": [
+    2200,
+    null
+   ],
+   "2026-11-09": [
+    2200,
+    null
+   ],
+   "2026-11-16": [
+    2200,
+    null
+   ],
+   "2026-11-23": [
+    1936,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-170-g3-aquarium-system-33-gallons-red-sea.html": {
+   "2026-11-02": [
+    3549,
+    null
+   ],
+   "2026-11-09": [
+    3549,
+    null
+   ],
+   "2026-11-16": [
+    3549,
+    null
+   ],
+   "2026-11-23": [
+    3123.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-r60-reef-system-32-gallons-ultum-nature-systems.html": {
+   "2026-11-02": [
+    2499.99,
+    null
+   ],
+   "2026-11-09": [
+    2499.99,
+    null
+   ],
+   "2026-11-16": [
+    2499.99,
+    null
+   ],
+   "2026-11-23": [
+    2499.99,
+    null
+   ],
+   "2026-11-30": [
+    2499.99,
+    null
+   ],
+   "2026-12-07": [
+    2499.99,
+    null
+   ],
+   "2026-12-14": [
+    2499.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B00DC2BJWG": {
+   "2026-11-02": [
+    309.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0FM6KNRHG": {
+   "2026-11-02": [
+    249.99,
+    null
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-frameless-shallow-glass-aquarium": {
+   "2026-11-02": [
+    40,
+    80
+   ],
+   "2026-11-09": [
+    40,
+    80
+   ],
+   "2026-11-16": [
+    40,
+    80
+   ],
+   "2026-11-23": [
+    40,
+    80
+   ],
+   "2026-11-30": [
+    40,
+    80
+   ],
+   "2026-12-07": [
+    40,
+    80
+   ],
+   "2026-12-14": [
+    40,
+    80
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-shallow-glass-shrimp-and-aquatic-plants-aquarium": {
+   "2026-11-02": [
+    114.99,
+    null
+   ],
+   "2026-11-09": [
+    114.99,
+    null
+   ],
+   "2026-11-16": [
+    114.99,
+    null
+   ],
+   "2026-11-23": [
+    114.99,
+    null
+   ],
+   "2026-11-30": [
+    114.99,
+    null
+   ],
+   "2026-12-07": [
+    114.99,
+    null
+   ],
+   "2026-12-14": [
+    114.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0D956WMNK": {
+   "2026-11-02": [
+    249,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/25-nuvo-fusion-aio-lagoon-aquarium-innovative-marine.html": {
+   "2026-11-02": [
+    199.99,
+    null
+   ],
+   "2026-11-09": [
+    249.99,
+    null
+   ],
+   "2026-11-16": [
+    249.99,
+    null
+   ],
+   "2026-11-23": [
+    249.99,
+    null
+   ],
+   "2026-11-30": [
+    249.99,
+    null
+   ],
+   "2026-12-07": [
+    249.99,
+    null
+   ],
+   "2026-12-14": [
+    249.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/ext-170-gallon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    4210,
+    null
+   ],
+   "2026-11-09": [
+    4210,
+    null
+   ],
+   "2026-11-16": [
+    4210,
+    null
+   ],
+   "2026-11-23": [
+    4210,
+    null
+   ],
+   "2026-11-30": [
+    4210,
+    null
+   ],
+   "2026-12-07": [
+    4210,
+    null
+   ],
+   "2026-12-14": [
+    4210,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/int-170-gallon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    4210,
+    null
+   ],
+   "2026-11-09": [
+    4210,
+    null
+   ],
+   "2026-11-16": [
+    4210,
+    null
+   ],
+   "2026-11-23": [
+    4210,
+    null
+   ],
+   "2026-11-30": [
+    4210,
+    null
+   ],
+   "2026-12-07": [
+    4210,
+    null
+   ],
+   "2026-12-14": [
+    4210,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/ext-150-gallon-lagoon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    3929.5,
+    null
+   ],
+   "2026-11-09": [
+    3929.5,
+    null
+   ],
+   "2026-11-16": [
+    3929.5,
+    null
+   ],
+   "2026-11-23": [
+    3929.5,
+    null
+   ],
+   "2026-11-30": [
+    3929.5,
+    null
+   ],
+   "2026-12-07": [
+    3929.5,
+    null
+   ],
+   "2026-12-14": [
+    3929.5,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/int-150-gallon-lagoon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    3929.5,
+    null
+   ],
+   "2026-11-09": [
+    3929.5,
+    null
+   ],
+   "2026-11-16": [
+    3929.5,
+    null
+   ],
+   "2026-11-23": [
+    3929.5,
+    null
+   ],
+   "2026-11-30": [
+    3929.5,
+    null
+   ],
+   "2026-12-07": [
+    3929.5,
+    null
+   ],
+   "2026-12-14": [
+    3929.5,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/ext-112-gallon-lagoon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    3196.5,
+    null
+   ],
+   "2026-11-09": [
+    3196.5,
+    null
+   ],
+   "2026-11-16": [
+    3196.5,
+    null
+   ],
+   "2026-11-23": [
+    3196.5,
+    null
+   ],
+   "2026-11-30": [
+    3196.5,
+    null
+   ],
+   "2026-12-07": [
+    3196.5,
+    null
+   ],
+   "2026-12-14": [
+    3196.5,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/int-112-gallon-lagoon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    3196.5,
+    null
+   ],
+   "2026-11-09": [
+    3196.5,
+    null
+   ],
+   "2026-11-16": [
+    3196.5,
+    null
+   ],
+   "2026-11-23": [
+    3196.5,
+    null
+   ],
+   "2026-11-30": [
+    3196.5,
+    null
+   ],
+   "2026-12-07": [
+    3196.5,
+    null
+   ],
+   "2026-12-14": [
+    3196.5,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/ext-100-gallon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    2110,
+    null
+   ],
+   "2026-11-09": [
+    2110,
+    null
+   ],
+   "2026-11-16": [
+    2110,
+    null
+   ],
+   "2026-11-23": [
+    2110,
+    null
+   ],
+   "2026-11-30": [
+    2110,
+    null
+   ],
+   "2026-12-07": [
+    2110,
+    null
+   ],
+   "2026-12-14": [
+    2110,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/int-100-gallon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    2110,
+    null
+   ],
+   "2026-11-09": [
+    2110,
+    null
+   ],
+   "2026-11-16": [
+    2110,
+    null
+   ],
+   "2026-11-23": [
+    2110,
+    null
+   ],
+   "2026-11-30": [
+    2110,
+    null
+   ],
+   "2026-12-07": [
+    2110,
+    null
+   ],
+   "2026-12-14": [
+    2110,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-magic-pro-120-aquarium-system.html": {
+   "2026-11-02": [
+    2999.99,
+    null
+   ],
+   "2026-11-09": [
+    2999.99,
+    null
+   ],
+   "2026-11-16": [
+    2999.99,
+    null
+   ],
+   "2026-11-23": [
+    2699.99,
+    null
+   ],
+   "2026-11-30": [
+    2699.99,
+    null
+   ],
+   "2026-12-07": [
+    2699.99,
+    null
+   ],
+   "2026-12-14": [
+    2699.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-peninsula-120-aquarium-system.html": {
+   "2026-11-02": [
+    3499,
+    null
+   ],
+   "2026-11-09": [
+    3499,
+    null
+   ],
+   "2026-11-16": [
+    3499,
+    null
+   ],
+   "2026-11-23": [
+    3149.1,
+    null
+   ],
+   "2026-11-30": [
+    3149.1,
+    null
+   ],
+   "2026-12-07": [
+    3149.1,
+    null
+   ],
+   "2026-12-14": [
+    3149.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-frame-350-aquarium-red-sea.html": {
+   "2026-11-02": [
+    2799,
+    null
+   ],
+   "2026-11-09": [
+    2799,
+    null
+   ],
+   "2026-11-16": [
+    2799,
+    null
+   ],
+   "2026-11-23": [
+    2463.12,
+    null
+   ],
+   "2026-11-30": [
+    2463.12,
+    null
+   ],
+   "2026-12-07": [
+    2799,
+    null
+   ],
+   "2026-12-14": [
+    2799,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-frame-max-350-aquarium-red-sea.html": {
+   "2026-11-02": [
+    5999,
+    null
+   ],
+   "2026-11-09": [
+    5999,
+    null
+   ],
+   "2026-11-16": [
+    5999,
+    null
+   ],
+   "2026-11-23": [
+    5279.12,
+    null
+   ],
+   "2026-11-30": [
+    5279.12,
+    null
+   ],
+   "2026-12-07": [
+    5999,
+    null
+   ],
+   "2026-12-14": [
+    5999,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-425-g3-aquarium-system-91-gallons-red-sea.html": {
+   "2026-11-02": [
+    3499,
+    null
+   ],
+   "2026-11-09": [
+    3499,
+    null
+   ],
+   "2026-11-16": [
+    3499,
+    null
+   ],
+   "2026-11-23": [
+    3079.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-425-g3-aquarium-system-91-gallons-incl-2-x-reefled-115-red-sea.html": {
+   "2026-11-02": [
+    4500,
+    null
+   ],
+   "2026-11-09": [
+    4500,
+    null
+   ],
+   "2026-11-16": [
+    4500,
+    null
+   ],
+   "2026-11-23": [
+    3960,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-425-g3-aquarium-system-91-gallons-red-sea.html": {
+   "2026-11-02": [
+    6399,
+    null
+   ],
+   "2026-11-09": [
+    6399,
+    null
+   ],
+   "2026-11-16": [
+    6399,
+    null
+   ],
+   "2026-11-23": [
+    5631.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/ext-240-gallon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    7277,
+    null
+   ],
+   "2026-11-09": [
+    7277,
+    null
+   ],
+   "2026-11-16": [
+    7277,
+    null
+   ],
+   "2026-11-23": [
+    7277,
+    null
+   ],
+   "2026-11-30": [
+    7277,
+    null
+   ],
+   "2026-12-07": [
+    7277,
+    null
+   ],
+   "2026-12-14": [
+    7277,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/int-240-gallon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    7277,
+    null
+   ],
+   "2026-11-09": [
+    7277,
+    null
+   ],
+   "2026-11-16": [
+    7277,
+    null
+   ],
+   "2026-11-23": [
+    7277,
+    null
+   ],
+   "2026-11-30": [
+    7277,
+    null
+   ],
+   "2026-12-07": [
+    7277,
+    null
+   ],
+   "2026-12-14": [
+    7277,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/ext-200-gallon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    4632,
+    null
+   ],
+   "2026-11-09": [
+    4632,
+    null
+   ],
+   "2026-11-16": [
+    4632,
+    null
+   ],
+   "2026-11-23": [
+    4632,
+    null
+   ],
+   "2026-11-30": [
+    4632,
+    null
+   ],
+   "2026-12-07": [
+    4632,
+    null
+   ],
+   "2026-12-14": [
+    4632,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/ext-200-gallon-peninsula-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    4741,
+    null
+   ],
+   "2026-11-09": [
+    4741,
+    null
+   ],
+   "2026-11-16": [
+    4741,
+    null
+   ],
+   "2026-11-23": [
+    4741,
+    null
+   ],
+   "2026-11-30": [
+    4741,
+    null
+   ],
+   "2026-12-07": [
+    4741,
+    null
+   ],
+   "2026-12-14": [
+    4741,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/int-200-gallon-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    4632,
+    null
+   ],
+   "2026-11-09": [
+    4632,
+    null
+   ],
+   "2026-11-16": [
+    4632,
+    null
+   ],
+   "2026-11-23": [
+    4632,
+    null
+   ],
+   "2026-11-30": [
+    4632,
+    null
+   ],
+   "2026-12-07": [
+    4632,
+    null
+   ],
+   "2026-12-14": [
+    4632,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/int-200-gallon-peninsula-aquarium-complete-reef-system-mto-innovative-marine.html": {
+   "2026-11-02": [
+    4741,
+    null
+   ],
+   "2026-11-09": [
+    4741,
+    null
+   ],
+   "2026-11-16": [
+    4741,
+    null
+   ],
+   "2026-11-23": [
+    4741,
+    null
+   ],
+   "2026-11-30": [
+    4741,
+    null
+   ],
+   "2026-12-07": [
+    4741,
+    null
+   ],
+   "2026-12-14": [
+    4741,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/liquidart-aio-acrylic-aquarium-w-cabinet-37-5-gallons-liquidart.html": {
+   "2026-11-02": [
+    1649,
+    null
+   ],
+   "2026-11-09": [
+    1401.65,
+    null
+   ],
+   "2026-11-16": [
+    1649,
+    null
+   ],
+   "2026-11-23": [
+    1401.65,
+    null
+   ],
+   "2026-11-30": [
+    1401.65,
+    null
+   ],
+   "2026-12-07": [
+    1484.1,
+    null
+   ],
+   "2026-12-14": [
+    1484.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/liquidart-fresh-acrylic-aquarium-w-cabinet-37-5-gallons-liquidart.html": {
+   "2026-11-02": [
+    1449,
+    null
+   ],
+   "2026-11-09": [
+    1231.65,
+    null
+   ],
+   "2026-11-16": [
+    1449,
+    null
+   ],
+   "2026-11-23": [
+    1231.65,
+    null
+   ],
+   "2026-11-30": [
+    1231.65,
+    null
+   ],
+   "2026-12-07": [
+    1304.1,
+    null
+   ],
+   "2026-12-14": [
+    1304.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/max-nano-g2-xl-aquarium-33-gal-red-sea.html": {
+   "2026-11-02": [
+    1129,
+    null
+   ],
+   "2026-11-09": [
+    1129,
+    null
+   ],
+   "2026-11-16": [
+    1129,
+    null
+   ],
+   "2026-11-23": [
+    993.52,
+    null
+   ],
+   "2026-11-30": [
+    993.52,
+    null
+   ],
+   "2026-12-07": [
+    1129,
+    null
+   ],
+   "2026-12-14": [
+    1129,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-magic-pro-60-aquarium-system.html": {
+   "2026-11-02": [
+    1699,
+    null
+   ],
+   "2026-11-09": [
+    1699,
+    null
+   ],
+   "2026-11-16": [
+    1699,
+    null
+   ],
+   "2026-11-23": [
+    1529.1,
+    null
+   ],
+   "2026-11-30": [
+    1529.1,
+    null
+   ],
+   "2026-12-07": [
+    1529.1,
+    null
+   ],
+   "2026-12-14": [
+    1529.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/nuvo-fusion-pro-2-40-gallon-aio-aquarium-innovative-marine-html.html": {
+   "2026-11-02": [
+    1240,
+    null
+   ],
+   "2026-11-09": [
+    1240,
+    null
+   ],
+   "2026-11-16": [
+    1240,
+    null
+   ],
+   "2026-11-23": [
+    1240,
+    null
+   ],
+   "2026-11-30": [
+    1240,
+    null
+   ],
+   "2026-12-07": [
+    1240,
+    null
+   ],
+   "2026-12-14": [
+    1240,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/rf-45-rimless-flat-panel-aquarium-stand-45-gal-jbj.html": {
+   "2026-11-02": [
+    1150,
+    null
+   ],
+   "2026-11-09": [
+    1150,
+    null
+   ],
+   "2026-11-16": [
+    1150,
+    null
+   ],
+   "2026-11-23": [
+    977.5,
+    null
+   ],
+   "2026-11-30": [
+    977.5,
+    null
+   ],
+   "2026-12-07": [
+    1150,
+    null
+   ],
+   "2026-12-14": [
+    1150,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-r75-reef-system-42-gallons-ultum-nature-systems.html": {
+   "2026-11-02": [
+    3149.99,
+    null
+   ],
+   "2026-11-09": [
+    3149.99,
+    null
+   ],
+   "2026-11-16": [
+    3149.99,
+    null
+   ],
+   "2026-11-23": [
+    3149.99,
+    null
+   ],
+   "2026-11-30": [
+    3149.99,
+    null
+   ],
+   "2026-12-07": [
+    3149.99,
+    null
+   ],
+   "2026-12-14": [
+    3149.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/10-gallon-nano-rimless-aio-aquarium-jbj.html": {
+   "2026-11-02": [
+    149.99,
+    null
+   ],
+   "2026-11-09": [
+    149.99,
+    null
+   ],
+   "2026-11-16": [
+    149.99,
+    null
+   ],
+   "2026-11-23": [
+    127.49,
+    null
+   ],
+   "2026-11-30": [
+    127.49,
+    null
+   ],
+   "2026-12-07": [
+    149.99,
+    null
+   ],
+   "2026-12-14": [
+    149.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/10-nuvo-fusion-pro-2-aio-aquarium-bundle-innovative-marine.html": {
+   "2026-11-02": [
+    256.8,
+    null
+   ],
+   "2026-11-09": [
+    256.8,
+    null
+   ],
+   "2026-11-16": [
+    256.8,
+    null
+   ],
+   "2026-11-23": [
+    256.8,
+    null
+   ],
+   "2026-11-30": [
+    256.8,
+    null
+   ],
+   "2026-12-07": [
+    256.8,
+    null
+   ],
+   "2026-12-14": [
+    256.8,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-45a-dual-aio-aquarium-9-3-gallons.html": {
+   "2026-11-02": [
+    189.99,
+    null
+   ],
+   "2026-11-09": [
+    189.99,
+    null
+   ],
+   "2026-11-16": [
+    189.99,
+    null
+   ],
+   "2026-11-23": [
+    189.99,
+    null
+   ],
+   "2026-11-30": [
+    189.99,
+    null
+   ],
+   "2026-12-07": [
+    189.99,
+    null
+   ],
+   "2026-12-14": [
+    189.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/10-gallon-scapers-planted-aquarium-kit-aquazen.html": {
+   "2026-11-02": [
+    180,
+    null
+   ],
+   "2026-11-09": [
+    180,
+    null
+   ],
+   "2026-11-16": [
+    180,
+    null
+   ],
+   "2026-11-23": [
+    144,
+    null
+   ],
+   "2026-11-30": [
+    144,
+    null
+   ],
+   "2026-12-07": [
+    180,
+    null
+   ],
+   "2026-12-14": [
+    180,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/45u-rimless-aquarium-9-gallon-ultum-nature-systems.html": {
+   "2026-11-02": [
+    104.99,
+    null
+   ],
+   "2026-11-09": [
+    104.99,
+    null
+   ],
+   "2026-11-16": [
+    104.99,
+    null
+   ],
+   "2026-11-23": [
+    104.99,
+    null
+   ],
+   "2026-11-30": [
+    104.99,
+    null
+   ],
+   "2026-12-07": [
+    104.99,
+    null
+   ],
+   "2026-12-14": [
+    104.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GY2RR7Z9": {
+   "2026-11-02": [
+    60.99,
+    79.99
+   ]
+  },
+  "https://www.amazon.com/dp/B0GY2XPHR1": {
+   "2026-11-02": [
+    60.99,
+    79.99
+   ]
+  },
+  "https://www.amazon.com/dp/B0CMCM9PQJ": {
+   "2026-11-02": [
+    399.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0BR7QG2H1": {
+   "2026-11-02": [
+    179.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/90b-rimless-aquarium-12-gallon-ultum-nature-systems.html": {
+   "2026-11-02": [
+    159.99,
+    null
+   ],
+   "2026-11-09": [
+    159.99,
+    null
+   ],
+   "2026-11-16": [
+    159.99,
+    null
+   ],
+   "2026-11-23": [
+    159.99,
+    null
+   ],
+   "2026-11-30": [
+    159.99,
+    null
+   ],
+   "2026-12-07": [
+    159.99,
+    null
+   ],
+   "2026-12-14": [
+    159.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GLF57QM7": {
+   "2026-11-02": [
+    89.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0BR7RLV3Q": {
+   "2026-11-02": [
+    135.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0HGPHR12M": {
+   "2026-11-02": [
+    115,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0BQP4QV1B": {
+   "2026-11-02": [
+    37,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/15303459484": {
+   "2026-11-02": [
+    26.97,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B09SQF651S": {
+   "2026-11-02": [
+    79.15,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B09QY453F2": {
+   "2026-11-02": [
+    169.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5356961.html": {
+   "2026-11-02": [
+    34.99,
+    null
+   ],
+   "2026-11-09": [
+    34.99,
+    null
+   ],
+   "2026-11-16": [
+    34.99,
+    null
+   ],
+   "2026-11-23": [
+    34.99,
+    null
+   ],
+   "2026-11-30": [
+    34.99,
+    null
+   ],
+   "2026-12-07": [
+    34.99,
+    null
+   ],
+   "2026-12-14": [
+    34.99,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/16940355": {
+   "2026-11-02": [
+    46.27,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/90l-rimless-aquarium-21-gallon-ultum-nature-systems.html": {
+   "2026-11-02": [
+    289.99,
+    null
+   ],
+   "2026-11-09": [
+    289.99,
+    null
+   ],
+   "2026-11-16": [
+    289.99,
+    null
+   ],
+   "2026-11-23": [
+    289.99,
+    null
+   ],
+   "2026-11-30": [
+    289.99,
+    null
+   ],
+   "2026-12-07": [
+    289.99,
+    null
+   ],
+   "2026-12-14": [
+    289.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-90la-dual-aio-aquarium-21-gallons.html": {
+   "2026-11-02": [
+    379.99,
+    null
+   ],
+   "2026-11-09": [
+    379.99,
+    null
+   ],
+   "2026-11-16": [
+    379.99,
+    null
+   ],
+   "2026-11-23": [
+    379.99,
+    null
+   ],
+   "2026-11-30": [
+    379.99,
+    null
+   ],
+   "2026-12-07": [
+    379.99,
+    null
+   ],
+   "2026-12-14": [
+    379.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-30a-dual-aio-aquarium-7-gallons.html": {
+   "2026-11-02": [
+    169.99,
+    null
+   ],
+   "2026-11-09": [
+    169.99,
+    null
+   ],
+   "2026-11-16": [
+    169.99,
+    null
+   ],
+   "2026-11-23": [
+    169.99,
+    null
+   ],
+   "2026-11-30": [
+    169.99,
+    null
+   ],
+   "2026-12-07": [
+    169.99,
+    null
+   ],
+   "2026-12-14": [
+    169.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/32-gallon-rimless-aio-nano-aquarium-pro-series-fiji-cube.html": {
+   "2026-11-02": [
+    519.99,
+    null
+   ],
+   "2026-11-09": [
+    519.99,
+    null
+   ],
+   "2026-11-16": [
+    519.99,
+    null
+   ],
+   "2026-11-23": [
+    519.99,
+    null
+   ],
+   "2026-11-30": [
+    519.99,
+    null
+   ],
+   "2026-12-07": [
+    552.49,
+    null
+   ],
+   "2026-12-14": [
+    552.49,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GVY18QWW": {
+   "2026-11-02": [
+    89.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5248474.html": {
+   "2026-11-02": [
+    399.99,
+    null
+   ],
+   "2026-11-09": [
+    399.99,
+    null
+   ],
+   "2026-11-16": [
+    399.99,
+    null
+   ],
+   "2026-11-23": [
+    399.99,
+    null
+   ],
+   "2026-11-30": [
+    399.99,
+    null
+   ],
+   "2026-12-07": [
+    399.99,
+    null
+   ],
+   "2026-12-14": [
+    399.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5262267.html": {
+   "2026-11-02": [
+    199.99,
+    null
+   ],
+   "2026-11-09": [
+    199.99,
+    null
+   ],
+   "2026-11-16": [
+    199.99,
+    null
+   ],
+   "2026-11-23": [
+    149.99,
+    null
+   ],
+   "2026-11-30": [
+    124.99,
+    null
+   ],
+   "2026-12-07": [
+    199.99,
+    null
+   ],
+   "2026-12-14": [
+    199.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B00O8SZTKQ": {
+   "2026-11-02": [
+    109.99,
+    125.89
+   ]
+  },
+  "https://www.amazon.com/dp/B0C5WMR1C3": {
+   "2026-11-02": [
+    319.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/fluval-spec-16-gallon-aquarium-kit-fluval.html": {
+   "2026-11-02": [
+    287.99,
+    null
+   ],
+   "2026-11-09": [
+    287.99,
+    null
+   ],
+   "2026-11-16": [
+    287.99,
+    null
+   ],
+   "2026-11-23": [
+    230.39,
+    null
+   ],
+   "2026-11-30": [
+    230.39,
+    null
+   ],
+   "2026-12-07": [
+    287.99,
+    null
+   ],
+   "2026-12-14": [
+    287.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GXDBPYMF": {
+   "2026-11-02": [
+    59.99,
+    65.59
+   ]
+  },
+  "https://www.walmart.com/ip/226964879": {
+   "2026-11-02": [
+    21.28,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/prostar-rimless-v2-60-aquarium-stand-42-gallons-pro-clear-aquatic-systems.html": {
+   "2026-11-02": [
+    1499.99,
+    null
+   ],
+   "2026-11-09": [
+    1499.99,
+    null
+   ],
+   "2026-11-16": [
+    1199.99,
+    null
+   ],
+   "2026-11-23": [
+    1199.99,
+    null
+   ],
+   "2026-11-30": [
+    1199.99,
+    null
+   ],
+   "2026-12-07": [
+    1499.99,
+    null
+   ],
+   "2026-12-14": [
+    1499.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-frame-170-aquarium-red-sea.html": {
+   "2026-11-02": [
+    1649,
+    null
+   ],
+   "2026-11-09": [
+    1649,
+    null
+   ],
+   "2026-11-16": [
+    1649,
+    null
+   ],
+   "2026-11-23": [
+    1451.12,
+    null
+   ],
+   "2026-11-30": [
+    1451.12,
+    null
+   ],
+   "2026-12-07": [
+    1649,
+    null
+   ],
+   "2026-12-14": [
+    1649,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-frame-max-170-aquarium-red-sea.html": {
+   "2026-11-02": [
+    3899,
+    null
+   ],
+   "2026-11-09": [
+    3899,
+    null
+   ],
+   "2026-11-16": [
+    3899,
+    null
+   ],
+   "2026-11-23": [
+    3431.12,
+    null
+   ],
+   "2026-11-30": [
+    3431.12,
+    null
+   ],
+   "2026-12-07": [
+    3899,
+    null
+   ],
+   "2026-12-14": [
+    3899,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-200-g3-aquarium-system-42-gallons-red-sea.html": {
+   "2026-11-02": [
+    1799,
+    null
+   ],
+   "2026-11-09": [
+    1799,
+    null
+   ],
+   "2026-11-16": [
+    1799,
+    null
+   ],
+   "2026-11-23": [
+    1583.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-200-g3-aquarium-system-42-gallons-incl-1-x-reefled-115-red-sea.html": {
+   "2026-11-02": [
+    2300,
+    null
+   ],
+   "2026-11-09": [
+    2300,
+    null
+   ],
+   "2026-11-16": [
+    2300,
+    null
+   ],
+   "2026-11-23": [
+    2024,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-200-g3-aquarium-system-42-gallons-red-sea.html": {
+   "2026-11-02": [
+    3649,
+    null
+   ],
+   "2026-11-09": [
+    3649,
+    null
+   ],
+   "2026-11-16": [
+    3649,
+    null
+   ],
+   "2026-11-23": [
+    3211.12,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B07NN4F7Q5": {
+   "2026-11-02": [
+    1995,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0DZ4935FD": {
+   "2026-11-02": [
+    1999,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-magic-pro-150-aquarium-system.html": {
+   "2026-11-02": [
+    3699,
+    null
+   ],
+   "2026-11-09": [
+    3699,
+    null
+   ],
+   "2026-11-16": [
+    3699,
+    null
+   ],
+   "2026-11-23": [
+    3329.1,
+    null
+   ],
+   "2026-11-30": [
+    3329.1,
+    null
+   ],
+   "2026-12-07": [
+    3329.1,
+    null
+   ],
+   "2026-12-14": [
+    3329.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-peninsula-150-aquarium-system.html": {
+   "2026-11-02": [
+    4799,
+    null
+   ],
+   "2026-11-09": [
+    4799,
+    null
+   ],
+   "2026-11-16": [
+    4799,
+    null
+   ],
+   "2026-11-23": [
+    4319.1,
+    null
+   ],
+   "2026-11-30": [
+    4319.1,
+    null
+   ],
+   "2026-12-07": [
+    4319.1,
+    null
+   ],
+   "2026-12-14": [
+    4319.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/prostar-rimless-v2-200-aquarium-stand-150-gallons-pro-clear-aquatic-systems.html": {
+   "2026-11-02": [
+    3706.99,
+    null
+   ],
+   "2026-11-09": [
+    3706.99,
+    null
+   ],
+   "2026-11-16": [
+    2965.59,
+    null
+   ],
+   "2026-11-23": [
+    2965.59,
+    null
+   ],
+   "2026-11-30": [
+    2965.59,
+    null
+   ],
+   "2026-12-07": [
+    3706.99,
+    null
+   ],
+   "2026-12-14": [
+    3706.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-frame-500-aquarium-red-sea.html": {
+   "2026-11-02": [
+    3799,
+    null
+   ],
+   "2026-11-09": [
+    3799,
+    null
+   ],
+   "2026-11-16": [
+    3799,
+    null
+   ],
+   "2026-11-23": [
+    3343.12,
+    null
+   ],
+   "2026-11-30": [
+    3343.12,
+    null
+   ],
+   "2026-12-07": [
+    3799,
+    null
+   ],
+   "2026-12-14": [
+    3799,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reef-frame-max-500-aquarium-red-sea.html": {
+   "2026-11-02": [
+    7699,
+    null
+   ],
+   "2026-11-09": [
+    7699,
+    null
+   ],
+   "2026-11-16": [
+    7699,
+    null
+   ],
+   "2026-11-23": [
+    6775.12,
+    null
+   ],
+   "2026-11-30": [
+    6775.12,
+    null
+   ],
+   "2026-12-07": [
+    7699,
+    null
+   ],
+   "2026-12-14": [
+    7699,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-525-g3-aquarium-system-112-gallons-red-sea.html": {
+   "2026-11-02": [
+    3999,
+    null
+   ],
+   "2026-11-09": [
+    3999,
+    null
+   ],
+   "2026-11-16": [
+    3999,
+    null
+   ],
+   "2026-11-23": [
+    3519.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-625-g3-aquarium-system-132-gallons-red-sea.html": {
+   "2026-11-02": [
+    4499,
+    null
+   ],
+   "2026-11-09": [
+    4499,
+    null
+   ],
+   "2026-11-16": [
+    4499,
+    null
+   ],
+   "2026-11-23": [
+    3959.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-525-g3-aquarium-system-112-gallons-incl-2-x-reefled-170-red-sea.html": {
+   "2026-11-02": [
+    5470,
+    null
+   ],
+   "2026-11-09": [
+    5470,
+    null
+   ],
+   "2026-11-16": [
+    5470,
+    null
+   ],
+   "2026-11-23": [
+    4813.6,
+    null
+   ],
+   "2026-11-30": [
+    4813.6,
+    null
+   ],
+   "2026-12-07": [
+    5470,
+    null
+   ],
+   "2026-12-14": [
+    5470,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-625-g3-aquarium-system-132-gallons-incl-2-x-reefled-170-red-sea.html": {
+   "2026-11-02": [
+    5970,
+    null
+   ],
+   "2026-11-09": [
+    5970,
+    null
+   ],
+   "2026-11-16": [
+    5970,
+    null
+   ],
+   "2026-11-23": [
+    5253.6,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-peninsula-s-700-g3-aquarium-system-150-gallons-incl-3-x-reefled-170-red-sea.html": {
+   "2026-11-02": [
+    8770,
+    null
+   ],
+   "2026-11-09": [
+    8770,
+    null
+   ],
+   "2026-11-16": [
+    8770,
+    null
+   ],
+   "2026-11-23": [
+    7717.6,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-deluxe-s-700-g3-aquarium-system-149-gallons-incl-3-x-reefled-170-red-sea.html": {
+   "2026-11-02": [
+    8705,
+    null
+   ],
+   "2026-11-09": [
+    8705,
+    null
+   ],
+   "2026-11-16": [
+    8705,
+    null
+   ],
+   "2026-11-23": [
+    7660.4,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-525-g3-aquarium-system-112-gallons-red-sea.html": {
+   "2026-11-02": [
+    7449,
+    null
+   ],
+   "2026-11-09": [
+    7449,
+    null
+   ],
+   "2026-11-16": [
+    7449,
+    null
+   ],
+   "2026-11-23": [
+    6555.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-625-g3-aquarium-system-132-gallons-red-sea.html": {
+   "2026-11-02": [
+    7949,
+    null
+   ],
+   "2026-11-09": [
+    7949,
+    null
+   ],
+   "2026-11-16": [
+    7949,
+    null
+   ],
+   "2026-11-23": [
+    6995.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-peninsula-s-700-g3-aquarium-system-150-gallons-red-sea.html": {
+   "2026-11-02": [
+    10399,
+    null
+   ],
+   "2026-11-09": [
+    10399,
+    null
+   ],
+   "2026-11-16": [
+    10399,
+    null
+   ],
+   "2026-11-23": [
+    9151.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-max-s-700-g3-aquarium-system-149-gallons-red-sea.html": {
+   "2026-11-02": [
+    10349,
+    null
+   ],
+   "2026-11-09": [
+    10349,
+    null
+   ],
+   "2026-11-16": [
+    10349,
+    null
+   ],
+   "2026-11-23": [
+    9107.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-peninsula-s-700-g3-aquarium-system-150-gallons-red-sea.html": {
+   "2026-11-02": [
+    6499,
+    null
+   ],
+   "2026-11-09": [
+    6499,
+    null
+   ],
+   "2026-11-16": [
+    6499,
+    null
+   ],
+   "2026-11-23": [
+    5719.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/reefer-s-700-g3-aquarium-system-149-gallons-red-sea.html": {
+   "2026-11-02": [
+    6499,
+    null
+   ],
+   "2026-11-09": [
+    6499,
+    null
+   ],
+   "2026-11-16": [
+    6499,
+    null
+   ],
+   "2026-11-23": [
+    5719.12,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-r150-reef-system-118-gallons-ultum-nature-systems.html": {
+   "2026-11-02": [
+    5999.99,
+    null
+   ],
+   "2026-11-09": [
+    5999.99,
+    null
+   ],
+   "2026-11-16": [
+    5999.99,
+    null
+   ],
+   "2026-11-23": [
+    5999.99,
+    null
+   ],
+   "2026-11-30": [
+    5999.99,
+    null
+   ],
+   "2026-12-07": [
+    5999.99,
+    null
+   ],
+   "2026-12-14": [
+    5999.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/peninsula-6025-aquarium-stand-136-gallons-waterbox.html": {
+   "2026-11-02": [
+    4699,
+    null
+   ],
+   "2026-11-09": [
+    4699,
+    null
+   ],
+   "2026-11-16": [
+    4699,
+    null
+   ],
+   "2026-11-23": [
+    3524.25,
+    null
+   ],
+   "2026-11-30": [
+    4699,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/142-gallon-external-overflow-rimless-aquarium-fiji-cube.html": {
+   "2026-11-02": [
+    1879.99,
+    null
+   ],
+   "2026-11-09": [
+    1879.99,
+    null
+   ],
+   "2026-11-16": [
+    1879.99,
+    null
+   ],
+   "2026-11-23": [
+    1879.99,
+    null
+   ],
+   "2026-11-30": [
+    1879.99,
+    null
+   ],
+   "2026-12-07": [
+    1997.49,
+    null
+   ],
+   "2026-12-14": [
+    1997.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/142-gallon-external-overflow-rimless-aquarium-full-package-fiji-cube.html": {
+   "2026-11-02": [
+    3319.99,
+    null
+   ],
+   "2026-11-09": [
+    3319.99,
+    null
+   ],
+   "2026-11-16": [
+    3319.99,
+    null
+   ],
+   "2026-11-23": [
+    3319.99,
+    null
+   ],
+   "2026-11-30": [
+    3319.99,
+    null
+   ],
+   "2026-12-07": [
+    3527.49,
+    null
+   ],
+   "2026-12-14": [
+    3527.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/142-gallon-internal-overflow-rimless-aquarium-fiji-cube.html": {
+   "2026-11-02": [
+    1879.99,
+    null
+   ],
+   "2026-11-09": [
+    1879.99,
+    null
+   ],
+   "2026-11-16": [
+    1879.99,
+    null
+   ],
+   "2026-11-23": [
+    1879.99,
+    null
+   ],
+   "2026-11-30": [
+    1879.99,
+    null
+   ],
+   "2026-12-07": [
+    1997.49,
+    null
+   ],
+   "2026-12-14": [
+    1997.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/clear-6025-aquarium-stand-130-gallons-waterbox.html": {
+   "2026-11-02": [
+    3228,
+    null
+   ],
+   "2026-11-09": [
+    3228,
+    null
+   ],
+   "2026-11-16": [
+    3228,
+    null
+   ],
+   "2026-11-23": [
+    2421,
+    null
+   ],
+   "2026-11-30": [
+    3228,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/infinia-190-5-aquarium-system-137-gallons-waterbox.html": {
+   "2026-11-02": [
+    4499,
+    null
+   ],
+   "2026-11-09": [
+    4499,
+    null
+   ],
+   "2026-11-16": [
+    4499,
+    null
+   ],
+   "2026-11-23": [
+    3374.25,
+    null
+   ],
+   "2026-11-30": [
+    4499,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0H1HZ29ZB": {
+   "2026-11-02": [
+    45.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0FZTVVN63": {
+   "2026-11-02": [
+    49.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/3n-rimless-aquarium-2-9-gallon-ultum-nature-systems.html": {
+   "2026-11-02": [
+    49.99,
+    null
+   ],
+   "2026-11-09": [
+    49.99,
+    null
+   ],
+   "2026-11-16": [
+    49.99,
+    null
+   ],
+   "2026-11-23": [
+    49.99,
+    null
+   ],
+   "2026-11-30": [
+    49.99,
+    null
+   ],
+   "2026-12-07": [
+    49.99,
+    null
+   ],
+   "2026-12-14": [
+    49.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0HGK5FPYW": {
+   "2026-11-02": [
+    69.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0H87PVY65": {
+   "2026-11-02": [
+    79.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5282472.html": {
+   "2026-11-02": [
+    54.99,
+    null
+   ],
+   "2026-11-09": [
+    54.99,
+    null
+   ],
+   "2026-11-16": [
+    54.99,
+    null
+   ],
+   "2026-11-23": [
+    54.99,
+    null
+   ],
+   "2026-11-30": [
+    54.99,
+    null
+   ],
+   "2026-12-07": [
+    54.99,
+    null
+   ],
+   "2026-12-14": [
+    54.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/60l-rimless-aquarium-6-gallon-ultum-nature-systems.html": {
+   "2026-11-02": [
+    99.99,
+    null
+   ],
+   "2026-11-09": [
+    99.99,
+    null
+   ],
+   "2026-11-16": [
+    99.99,
+    null
+   ],
+   "2026-11-23": [
+    99.99,
+    null
+   ],
+   "2026-11-30": [
+    99.99,
+    null
+   ],
+   "2026-12-07": [
+    99.99,
+    null
+   ],
+   "2026-12-14": [
+    99.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/uns-r80-frag-system-52-gallons-ultum-nature-systems.html": {
+   "2026-11-02": [
+    3499.99,
+    null
+   ],
+   "2026-11-09": [
+    3499.99,
+    null
+   ],
+   "2026-11-16": [
+    3499.99,
+    null
+   ],
+   "2026-11-23": [
+    3499.99,
+    null
+   ],
+   "2026-11-30": [
+    3499.99,
+    null
+   ],
+   "2026-12-07": [
+    3499.99,
+    null
+   ],
+   "2026-12-14": [
+    3499.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GKFXWCS7": {
+   "2026-11-02": [
+    27.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0H66VZGVP": {
+   "2026-11-02": [
+    28.99,
+    36.99
+   ]
+  },
+  "https://www.amazon.com/dp/B0D3F36CTY": {
+   "2026-11-02": [
+    26.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0FJ8HDKVP": {
+   "2026-11-02": [
+    59.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0H4G1G5HL": {
+   "2026-11-02": [
+    48.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0GWCP1LNN": {
+   "2026-11-02": [
+    57.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0HBN77RDY": {
+   "2026-11-02": [
+    32.99,
+    39.99
+   ]
+  },
+  "https://www.amazon.com/dp/B0GL1H59MK": {
+   "2026-11-02": [
+    59.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/neptunian-cube-tabletop-t-45-aquarium-system.html": {
+   "2026-11-02": [
+    699,
+    null
+   ],
+   "2026-11-09": [
+    699,
+    null
+   ],
+   "2026-11-16": [
+    699,
+    null
+   ],
+   "2026-11-23": [
+    629.1,
+    null
+   ],
+   "2026-11-30": [
+    629.1,
+    null
+   ],
+   "2026-12-07": [
+    629.1,
+    null
+   ],
+   "2026-12-14": [
+    629.1,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/rf-25-rimless-flat-panel-aquarium-stand-25-gal-jbj.html": {
+   "2026-11-02": [
+    850,
+    null
+   ],
+   "2026-11-09": [
+    850,
+    null
+   ],
+   "2026-11-16": [
+    850,
+    null
+   ],
+   "2026-11-23": [
+    722.5,
+    null
+   ],
+   "2026-11-30": [
+    722.5,
+    null
+   ],
+   "2026-12-07": [
+    850,
+    null
+   ],
+   "2026-12-14": [
+    850,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/20-gallon-nano-rimless-aio-aquarium-jbj.html": {
+   "2026-11-02": [
+    239.99,
+    null
+   ],
+   "2026-11-09": [
+    239.99,
+    null
+   ],
+   "2026-11-16": [
+    239.99,
+    null
+   ],
+   "2026-11-23": [
+    203.99,
+    null
+   ],
+   "2026-11-30": [
+    203.99,
+    null
+   ],
+   "2026-12-07": [
+    239.99,
+    null
+   ],
+   "2026-12-14": [
+    239.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/5187099.html": {
+   "2026-11-02": [
+    369.99,
+    null
+   ],
+   "2026-11-09": [
+    369.99,
+    null
+   ],
+   "2026-11-16": [
+    285.99,
+    null
+   ],
+   "2026-11-23": [
+    285.99,
+    null
+   ],
+   "2026-11-30": [
+    285.99,
+    null
+   ],
+   "2026-12-07": [
+    285.99,
+    null
+   ],
+   "2026-12-14": [
+    285.99,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/max-nano-g2-cube-aquarium-20-gal-red-sea.html": {
+   "2026-11-02": [
+    799,
+    null
+   ],
+   "2026-11-09": [
+    799,
+    null
+   ],
+   "2026-11-16": [
+    799,
+    null
+   ],
+   "2026-11-23": [
+    703.12,
+    null
+   ],
+   "2026-11-30": [
+    703.12,
+    null
+   ],
+   "2026-12-07": [
+    799,
+    null
+   ],
+   "2026-12-14": [
+    799,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/76-gallon-external-overflow-rimless-aquarium-with-stand-fiji-cube.html": {
+   "2026-11-02": [
+    1959.99,
+    null
+   ],
+   "2026-11-09": [
+    1959.99,
+    null
+   ],
+   "2026-11-16": [
+    1959.99,
+    null
+   ],
+   "2026-11-23": [
+    1959.99,
+    null
+   ],
+   "2026-11-30": [
+    1959.99,
+    null
+   ],
+   "2026-12-07": [
+    2082.49,
+    null
+   ],
+   "2026-12-14": [
+    2082.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/76-gallon-shallow-external-overflow-rimless-aquarium-fiji-cube.html": {
+   "2026-11-02": [
+    1239.99,
+    null
+   ],
+   "2026-11-09": [
+    1239.99,
+    null
+   ],
+   "2026-11-16": [
+    1239.99,
+    null
+   ],
+   "2026-11-23": [
+    1239.99,
+    null
+   ],
+   "2026-11-30": [
+    1239.99,
+    null
+   ],
+   "2026-12-07": [
+    1317.49,
+    null
+   ],
+   "2026-12-14": [
+    1317.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/76-gallon-shallow-internal-overflow-rimless-aquarium-fiji-cube-1.html": {
+   "2026-11-02": [
+    1239.99,
+    null
+   ],
+   "2026-11-09": [
+    1239.99,
+    null
+   ],
+   "2026-11-16": [
+    1239.99,
+    null
+   ],
+   "2026-11-23": [
+    1239.99,
+    null
+   ],
+   "2026-11-30": [
+    1239.99,
+    null
+   ],
+   "2026-12-07": [
+    1317.49,
+    null
+   ],
+   "2026-12-14": [
+    1317.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/76-gallon-shallow-internal-overflow-rimless-aquarium-with-stand-fiji-cube.html": {
+   "2026-11-02": [
+    1959.99,
+    null
+   ],
+   "2026-11-09": [
+    1959.99,
+    null
+   ],
+   "2026-11-16": [
+    1959.99,
+    null
+   ],
+   "2026-11-23": [
+    1959.99,
+    null
+   ],
+   "2026-11-30": [
+    1959.99,
+    null
+   ],
+   "2026-12-07": [
+    2082.49,
+    null
+   ],
+   "2026-12-14": [
+    2082.49,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/infinia-frag-125-4-aquarium-system-78-gallons-waterbox.html": {
+   "2026-11-02": [
+    3119,
+    null
+   ],
+   "2026-11-09": [
+    3119,
+    null
+   ],
+   "2026-11-16": [
+    3119,
+    null
+   ],
+   "2026-11-23": [
+    2339.25,
+    null
+   ],
+   "2026-11-30": [
+    3119,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/sr-pro-2-80-gallon-aio-aquarium-innovative-marine-html.html": {
+   "2026-11-02": [
+    1912,
+    null
+   ],
+   "2026-11-09": [
+    1912,
+    null
+   ],
+   "2026-11-16": [
+    1912,
+    null
+   ],
+   "2026-11-23": [
+    1912,
+    null
+   ],
+   "2026-11-30": [
+    1912,
+    null
+   ],
+   "2026-12-07": [
+    1912,
+    null
+   ],
+   "2026-12-14": [
+    1912,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/infinia-frag-155-5-aquarium-system-98-gallons-waterbox.html": {
+   "2026-11-02": [
+    4099,
+    null
+   ],
+   "2026-11-09": [
+    4099,
+    null
+   ],
+   "2026-11-16": [
+    4099,
+    null
+   ],
+   "2026-11-23": [
+    3074.25,
+    null
+   ],
+   "2026-11-30": [
+    4099,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/infinia-frag-175-6-aquarium-system-118-gallons-waterbox.html": {
+   "2026-11-02": [
+    4549,
+    null
+   ],
+   "2026-11-09": [
+    4549,
+    null
+   ],
+   "2026-11-16": [
+    4549,
+    null
+   ],
+   "2026-11-23": [
+    3411.75,
+    null
+   ],
+   "2026-11-30": [
+    4549,
+    null
+   ]
+  },
+  "https://www.bulkreefsupply.com/sr-pro-2-120-gallon-aio-aquarium-mto-innovative-marine.html": {
+   "2026-11-02": [
+    2799,
+    null
+   ],
+   "2026-11-09": [
+    2799,
+    null
+   ],
+   "2026-11-16": [
+    2799,
+    null
+   ],
+   "2026-11-23": [
+    2799,
+    null
+   ],
+   "2026-11-30": [
+    2799,
+    null
+   ],
+   "2026-12-07": [
+    2799,
+    null
+   ],
+   "2026-12-14": [
+    2799,
+    null
+   ]
+  },
+  "https://frontdeskreview.com/product/reptile-terrariums/exo-terra-nano-12x12x12/": {
+   "2026-11-02": [
+    54.99,
+    null
+   ],
+   "2026-11-09": [
+    54.99,
+    null
+   ],
+   "2026-11-16": [
+    54.99,
+    null
+   ],
+   "2026-11-23": [
+    54.99,
+    null
+   ],
+   "2026-11-30": [
+    54.99,
+    null
+   ],
+   "2026-12-07": [
+    54.99,
+    null
+   ],
+   "2026-12-14": [
+    54.99,
+    null
+   ]
+  },
+  "https://joshsfrogs.com/c/habitat/enclosures": {
+   "2026-11-02": [
+    64.99,
+    null
+   ]
+  },
+  "https://reptiledeli.com/products/reptizoo-rk0105s-18-x-18-x-18-reptile-glass-terrarium-single-hinge-door": {
+   "2026-11-02": [
+    179.99,
+    199.99
+   ]
+  },
+  "https://dubiaroaches.com/products/24x24x48-pvc-panel-reptile-enclosure-hinged-doors": {
+   "2026-11-02": [
+    299,
+    null
+   ],
+   "2026-11-09": [
+    299,
+    null
+   ],
+   "2026-11-16": [
+    299,
+    null
+   ],
+   "2026-11-23": [
+    299,
+    null
+   ],
+   "2026-11-30": [
+    299,
+    null
+   ],
+   "2026-12-07": [
+    299,
+    null
+   ],
+   "2026-12-14": [
+    299,
+    null
+   ]
+  },
+  "https://www.pangeareptile.com/products/exo-terra-18x18x24-glass-terrarium-available-for-pick-up-at-our-warehouse-only": {
+   "2026-11-02": [
+    134.99,
+    null
+   ],
+   "2026-11-09": [
+    134.99,
+    null
+   ],
+   "2026-11-16": [
+    134.99,
+    null
+   ],
+   "2026-11-23": [
+    134.99,
+    null
+   ],
+   "2026-11-30": [
+    134.99,
+    null
+   ],
+   "2026-12-07": [
+    134.99,
+    null
+   ],
+   "2026-12-14": [
+    134.99,
+    null
+   ]
+  },
+  "https://joshsfrogs.com/sp/exo-terra-pro-terrarium--18x18x124-pt4405": {
+   "2026-11-02": [
+    169.99,
+    null
+   ]
+  },
+  "https://www.reptiledeli.com/products/reptizoo-rk0110ns-18x18x24-knock-down-reptile-glass-terrarium-single-hinge-door": {
+   "2026-11-02": [
+    199.99,
+    249.99
+   ]
+  },
+  "https://joshsfrogs.com/sp/zoo-med-naturalistic-terrarium-18x18x24-zmnt4": {
+   "2026-11-02": [
+    151.43,
+    159.99
+   ]
+  },
+  "https://frontdeskreview.com/product/reptile-terrariums/oiibo-front-opening-36x18x18/": {
+   "2026-11-02": [
+    139.99,
+    null
+   ],
+   "2026-11-09": [
+    139.99,
+    null
+   ],
+   "2026-11-16": [
+    139.99,
+    null
+   ],
+   "2026-11-23": [
+    139.99,
+    null
+   ],
+   "2026-11-30": [
+    139.99,
+    null
+   ],
+   "2026-12-07": [
+    139.99,
+    null
+   ],
+   "2026-12-14": [
+    139.99,
+    null
+   ]
+  },
+  "https://www.zenhabitats.com/products/48x24x16-reptile-enclosure-the-zen-habitat-3-0": {
+   "2026-11-02": [
+    279.2,
+    null
+   ],
+   "2026-11-09": [
+    279.2,
+    null
+   ],
+   "2026-11-16": [
+    279.2,
+    null
+   ],
+   "2026-11-23": [
+    279.2,
+    null
+   ],
+   "2026-11-30": [
+    279.2,
+    null
+   ],
+   "2026-12-07": [
+    279.2,
+    null
+   ],
+   "2026-12-14": [
+    279.2,
+    null
+   ]
+  },
+  "https://frontdeskreview.com/product/reptile-terrariums/dubia-com-4x2x2-pvc/": {
+   "2026-11-02": [
+    299,
+    null
+   ],
+   "2026-11-09": [
+    299,
+    null
+   ],
+   "2026-11-16": [
+    299,
+    null
+   ],
+   "2026-11-23": [
+    299,
+    null
+   ],
+   "2026-11-30": [
+    299,
+    null
+   ],
+   "2026-12-07": [
+    299,
+    null
+   ],
+   "2026-12-14": [
+    299,
+    null
+   ]
+  },
+  "https://www.zenhabitats.com/products/4x2x2-reptile-enclosure-the-zen-habitat-3-0": {
+   "2026-11-02": [
+    259.2,
+    null
+   ]
+  },
+  "https://frontdeskreview.com/product/reptile-terrariums/reptizoo-mini-8x8x12/": {
+   "2026-11-02": [
+    44.99,
+    null
+   ],
+   "2026-11-09": [
+    44.99,
+    null
+   ],
+   "2026-11-16": [
+    44.99,
+    null
+   ],
+   "2026-11-23": [
+    44.99,
+    null
+   ],
+   "2026-11-30": [
+    44.99,
+    null
+   ],
+   "2026-12-07": [
+    44.99,
+    null
+   ],
+   "2026-12-14": [
+    44.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0DT1VKK9S": {
+   "2026-11-30": [
+    103.99,
+    null
+   ]
+  },
+  "https://www.amazon.com/dp/B0DT1NMX61": {
+   "2026-11-30": [
+    151.99,
+    null
+   ]
+  },
+  "https://joshsfrogs.com/kp/bearded-dragon-complete-kit-24x18x18-kit0016": {
+   "2026-11-30": [
+    341.06,
+    null
+   ],
+   "2026-12-07": [
+    341.06,
+    null
+   ],
+   "2026-12-14": [
+    341.06,
+    null
+   ]
+  },
+  "https://www.petco.com/shop/en/petcostore/product/imagitarium-40-gallon-breeder-open-glass-aquarium-tank": {
+   "2026-11-30": [
+    75,
+    150
+   ],
+   "2026-12-07": [
+    75,
+    150
+   ],
+   "2026-12-14": [
+    75,
+    150
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-led-aquarium-kit-2015-w-x-126-h-10-gallon-3946395": {
+   "2026-11-30": [
+    92.99,
+    null
+   ],
+   "2026-12-07": [
+    92.99,
+    null
+   ],
+   "2026-12-14": [
+    69.74,
+    92.99
+   ]
+  },
+  "https://www.petco.com/product/imagitarium-led-aquarium-kit-3012-w-x-2082-h-29-gallon-3946416": {
+   "2026-11-30": [
+    162.99,
+    null
+   ],
+   "2026-12-07": [
+    162.99,
+    null
+   ],
+   "2026-12-14": [
+    122.24,
+    162.99
+   ]
+  },
+  "https://www.petsmart.com/fish/starter-kits/fluval-plant-fish-tank-aquarium-starter-kit---9-gallons--34-liters-100587.html": {
+   "2026-11-30": [
+    139.99,
+    null
+   ],
+   "2026-12-07": [
+    139.99,
+    null
+   ],
+   "2026-12-14": [
+    139.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-high-definition-led-aquarium-and-stand-ensemble---45-gallon-led-fish-tank-kit-94286.html": {
+   "2026-11-30": [
+    549.99,
+    null
+   ],
+   "2026-12-07": [
+    549.99,
+    null
+   ],
+   "2026-12-14": [
+    549.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-high-definition-led-ensemble---75-gallon-fish-tank-kit-with-led-62017.html": {
+   "2026-11-30": [
+    499.99,
+    null
+   ],
+   "2026-12-07": [
+    499.99,
+    null
+   ],
+   "2026-12-14": [
+    499.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/marineland-modern-led-aquarium-and-stand-ensemble---60-gallon-led-fish-tank-kit-34998.html": {
+   "2026-11-30": [
+    399.99,
+    null
+   ],
+   "2026-12-07": [
+    399.99,
+    null
+   ],
+   "2026-12-14": [
+    399.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/reptile/habitats-and-decor/terrariums/thrive-andtrade-desert-essentials-kit---40g-87137.html": {
+   "2026-11-30": [
+    129.99,
+    null
+   ],
+   "2026-12-07": [
+    130,
+    null
+   ],
+   "2026-12-14": [
+    130,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/starter-kits/top-fin-bow-front-aquarium-starter-kit----36-gallon-51163.html": {
+   "2026-11-30": [
+    89.99,
+    null
+   ],
+   "2026-12-07": [
+    143.99,
+    null
+   ],
+   "2026-12-14": [
+    143.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/starter-kits/top-fin-captivate-aquarium-starter-kit-49928.html": {
+   "2026-11-30": [
+    74.99,
+    null
+   ],
+   "2026-12-07": [
+    119.99,
+    null
+   ],
+   "2026-12-14": [
+    119.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/starter-kits/top-fin-cube-aquarium-essentials-starter-kit---10-gallon-100213.html": {
+   "2026-11-30": [
+    44.99,
+    null
+   ],
+   "2026-12-07": [
+    71.99,
+    null
+   ],
+   "2026-12-14": [
+    45,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-all-in-one-aquarium-starter-kit---29-gallon-fish-tank-104184.html": {
+   "2026-11-30": [
+    82.49,
+    null
+   ],
+   "2026-12-07": [
+    131.99,
+    null
+   ],
+   "2026-12-14": [
+    131.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/starter-kits/top-fin-essentials-all-in-one-aquarium-starter-kit---55-gallon-fish-tank-104186.html": {
+   "2026-11-30": [
+    124.99,
+    null
+   ],
+   "2026-12-07": [
+    199.99,
+    null
+   ],
+   "2026-12-14": [
+    199.99,
+    null
+   ]
+  },
+  "https://www.petsmart.com/fish/tanks-aquariums-and-nets/aquariums/top-fin-aquarium-and-stand-ensemble---36-gallon-fish-tank-78697.html": {
+   "2026-11-30": [
+    249.99,
+    null
+   ],
+   "2026-12-07": [
+    249.99,
+    null
+   ],
+   "2026-12-14": [
+    249.99,
+    null
+   ]
+  },
+  "https://www.target.com/p/-/A-88867032": {
+   "2026-11-30": [
+    199.99,
+    299.99
+   ],
+   "2026-12-07": [
+    199.99,
+    299.99
+   ],
+   "2026-12-14": [
+    199.99,
+    299.99
+   ]
+  },
+  "https://www.walmart.com/ip/Aqua-Culture-5-Gallon-Aquarium-Starter-Kit-With-LED-Lighting/20693704": {
+   "2026-11-30": [
+    36.56,
+    null
+   ],
+   "2026-12-07": [
+    36.56,
+    null
+   ],
+   "2026-12-14": [
+    36.56,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/Aqueon-Aquarium-Starter-Kit-with-LED-Lighting-20-High/424027537": {
+   "2026-11-30": [
+    158.42,
+    null
+   ],
+   "2026-12-07": [
+    179.99,
+    null
+   ],
+   "2026-12-14": [
+    179.99,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/Tetra-Aquarium-20-Gallon-Complete-Tropical-Fish-Tank-Kit-with-LED-Lighting-and-Decor-for-Freshwater-Fish/51494060": {
+   "2026-11-30": [
+    119.14,
+    null
+   ],
+   "2026-12-07": [
+    119.14,
+    null
+   ],
+   "2026-12-14": [
+    142.97,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/Tetra-10-Gallon-Glass-LED-Aquarium-Kit/1070285979": {
+   "2026-11-30": [
+    173.01,
+    null
+   ],
+   "2026-12-07": [
+    80.28,
+    null
+   ],
+   "2026-12-14": [
+    79.27,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/Vibrant-Life-10-Gallon-Aquarium-Starter-Kit-with-Blue-and-White-LED-Lights/15316464908": {
+   "2026-11-30": [
+    52.97,
+    null
+   ],
+   "2026-12-07": [
+    52.97,
+    null
+   ],
+   "2026-12-14": [
+    55.62,
+    null
+   ]
+  },
+  "https://www.walmart.com/ip/Vibrant-Life-20-Gallon-Aquarium-Starter-Kit-with-Blue-and-White-LED-Lights/15303758976": {
+   "2026-11-30": [
+    108,
+    null
+   ],
+   "2026-12-07": [
+    108,
+    null
+   ],
+   "2026-12-14": [
+    108,
+    null
+   ]
+  }
+ }
+}
