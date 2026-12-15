@@ -116,6 +116,36 @@ describe('failed commits without code, open questions, and what counts as a coor
   });
 });
 
+describe('queued entries: only queued CODE counts, and never over an open question or a valid deferral', () => {
+  const q = E({ state: 'nathan-decision', next: 'nathan', decision: 'blocking', question: 'Which one?', blocker: null });
+  it('an open question plus a queued records commit stays waiting with its question', () => {
+    const i = run({ row: row(), entry: q, failed: [failedRef({ content: 'in-ready', work: false })] });
+    expect([i.disposition, i.group]).toEqual(['waiting', null]); expect(i.reason).toMatch(/Which one\?/); expect(i.reason).not.toMatch(/continues by itself|queued/);
+  });
+  it('a deferral plus a queued records commit stays deferred', () => {
+    expect(run({ row: row(), entry: E(), failed: [failedRef({ content: 'in-ready', work: false })] }).disposition).toBe('deferred');
+  });
+  it('an open question plus queued CODE stays waiting and names the queued code', () => {
+    const i = run({ row: row(), entry: q, failed: [failedRef({ content: 'in-ready', work: true, ref: 'failed/code-1' })] });
+    expect(i.disposition).toBe('waiting'); expect(i.reason).toMatch(/Which one\?/); expect(i.reason).toMatch(/queued code failed\/code-1/);
+  });
+  it('queued code with no question and no deferral continues by itself; a queued records commit alone does not', () => {
+    const e = E({ state: 'executing', blocker: null, verified: hoursAgo(300) });
+    expect(run({ row: row(), entry: e, failed: [failedRef({ content: 'in-ready' })] }).reason).toMatch(/continues by itself/);
+    expect(run({ row: row(), entry: e, failed: [failedRef({ content: 'in-ready', work: false })] }).group).toBe('check');
+  });
+  it('a git helper that cannot take stdin falls back to git cherry instead of guessing "not landed"', () => {
+    const git = (a: string[]) => {
+      if (a[0] === 'rev-parse') return 'a'.repeat(40); if (a[0] === 'for-each-ref') return a.join(' ').includes('failed') ? 'origin/failed/x ' + 'c'.repeat(40) : '';
+      if (a[0] === 'log' && a.some(x => x.startsWith('^'))) return '@@' + 'c'.repeat(40) + '||2026-12-01T00:00:00Z|R5 thing\nsrc/a.ts\n';
+      if (a[0] === 'log' && a.includes('--no-merges')) return '@@' + 'd'.repeat(40) + '\nsrc/a.ts\n';
+      if (a[0] === 'cherry') return '- ' + 'c'.repeat(40) + ' R5 thing'; return '';
+    };
+    const g = gatherAccounting({ read: p => p.endsWith('requests.md') ? '| R5 | 12-10 | a | c | | | | |\n' : p.endsWith('current.json') ? '{"entries":{}}' : null, git, now: NOW });
+    expect(g.commitments[0].evidence.failed).toBeUndefined();
+  });
+});
+
 describe('not neglected: completion, cancellation, deferral, linked work, continuation', () => {
   it('real completion with evidence', () => { expect(run({ row: row(), entry: E({ state: 'finished', stage: 'live', next: 'none', action: '', evidence: ['abc1234 on origin/main and live'] }) }).disposition).toBe('completed'); });
   it('a valid deferral (reason, place, re-confirmed) is listed as waiting its turn; the 14 day limit and a generic reason send it to check', () => {

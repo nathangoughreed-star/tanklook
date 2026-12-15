@@ -327,11 +327,14 @@ export function account(commitment, ev = {}) {
   if (ok && state === 'backlog' && stage === 'held') return item('deferred', null, 'reported', `held${entry.note ? ': ' + clip(entry.note, 100) : ' (hand-set hold)'}; he parked it, so it is not an owed commitment${builtNote ? '; ' + builtNote : ''}`, entry.verified);
   // 3. observed work
   if (obs.active) return item('active', null, 'observed', `${obs.note}${builtNote ? '; ' + builtNote : ''}`, obs.at || null);
-  if (queued.length && !missing.length) return item('active', null, 'observed', `continues by itself: ${queued[0].ref} is inside a queued entry`, queued[0].at || null);
   if (ev.watchers && ev.watchers.some(w => w.alive)) return item('active', null, 'observed', 'continues by itself: a dependency watcher is alive (it may not wake the chat)', null);
   // 4. a valid deferral keeps authorized work in the order (built-but-unlanded work is still named)
   const def = ok && state === 'capacity' && entry.next === 'claude' ? deferralCheck(entry, nowMs, L) : null;
   if (def?.valid) return item('deferred', 'deferred', 'reported', `${clip(def.reason, 150)}; re-confirmed ${ago(nowMs, def.since)}${builtNote ? '; ' + builtNote : ''}`, def.since);
+  // 4b. queued CODE continues by itself, but only after an open question and a valid deferral: a queued records commit adds nothing
+  const codeQueued = queued.filter(f => f.work !== false);
+  if (ok && state === 'nathan-decision' && codeQueued.length) return item('waiting', null, 'reported', `question to him, still open: ${clip(entry.question || entry.action, 120)}; owner nathan; queued code ${codeQueued[0].ref} is inside a queued entry`, entry.verified);
+  if (codeQueued.length && !missing.length) return item('active', null, 'observed', `continues by itself: ${codeQueued[0].ref} is inside a queued entry`, codeQueued[0].at || null);
   // 5. built work that is not on main stays open until its content lands or it is superseded
   const authorizedStage = ok && ['approved', 'implementing', 'verifying', 'queued', 'merged'].includes(stage);
   const owed = ok && entry.next === 'claude' && ['capacity', 'ready'].includes(state) && authorizedStage;

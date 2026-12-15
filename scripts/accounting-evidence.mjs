@@ -36,7 +36,7 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
   const readyTips = gitOk ? lines(['for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/ready/']) : [];
   const inReady = new Set(); // commits a queued entry carries that the upstream does not: one rev-list per ready tip
   for (const t of readyTips) for (const c of lines(['rev-list', t, `^${upstream}`])) inReady.add(c);
-  const inReadyArr = [...inReady], failedRaw = [];
+  const inReadyArr = [...inReady], failedRaw = [], audit = []; // audit: every (ref, commit, landed) the fast method decided, for comparison with `git cherry`
   // Failed branches in a FIXED number of git calls (a call costs about half a second on the shared PC; one per ref took 50 s):
   // one log gives the whole graph, dates and files of everything failed/ holds that the upstream lacks; the refs' reach is walked here;
   // one diff-tree + one patch-id decide "content already on main" (what `git cherry` did per ref), against upstream commits with the same subject.
@@ -57,11 +57,14 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
   const pid = new Map(); // sha -> patch id
   const ids = [...new Set(cand.filter(c => c.files.length && twins.has(key(c.files))).flatMap(c => [c.sha, ...twins.get(key(c.files))]))];
   if (ids.length) { const patches = git(['diff-tree', '--stdin', '-p', '-r'], ids.join('\n') + '\n'); if (patches != null) for (const l of (git(['patch-id'], patches + '\n') || '').split('\n')) { const [id, sha] = l.split(' '); if (sha) pid.set(sha, id); } }
-  const landed = c => { const mine = pid.get(c.sha); return !!mine && (twins.get(key(c.files)) || []).some(m => pid.get(m) === mine); }; // content on main
+  // safety: if the patch ids could not be computed (a git helper that ignores stdin), do not guess "not landed": ask `git cherry` per ref instead
+  const cherryLanded = new Set();
+  if (ids.length && pid.size === 0) for (const [ref] of failedTips) for (const l of lines(['cherry', '-v', upstream, ref])) { const [sign, sha] = l.split(' '); if (sign === '-') cherryLanded.add(sha); }
+  const landed = c => cherryLanded.has(c.sha) ? true : (() => { const mine = pid.get(c.sha); return !!mine && (twins.get(key(c.files)) || []).some(m => pid.get(m) === mine); })(); // content on main
   for (const [ref, tip] of failedTips) {
     const seen = new Set(), stack = [tip];
     while (stack.length) { const x = stack.pop(); if (seen.has(x) || !graph.has(x)) continue; seen.add(x); stack.push(...graph.get(x).parents); }
-    for (const c of [...cand].reverse()) if (seen.has(c.sha) && !landed(c)) failedRaw.push({ ref: ref.replace('origin/', ''), sha: c.sha, subject: c.subject, at: c.at, work: c.work });
+    for (const c of [...cand].reverse()) if (seen.has(c.sha)) { audit.push({ ref: ref.replace('origin/', ''), sha: c.sha, landed: landed(c) }); if (!landed(c)) failedRaw.push({ ref: ref.replace('origin/', ''), sha: c.sha, subject: c.subject, at: c.at, work: c.work }); }
   }
   const failedBy = new Map();
   for (const f of failedRaw) for (const r of new Set(f.subject.match(RID) || [])) (failedBy.get(r) || failedBy.set(r, []).get(r)).push({ ref: f.ref, sha: f.sha, at: f.at || null, work: f.work, subject: f.subject, content: inReady.has(f.sha) ? 'in-ready' : 'not-on-main', titleOnMain: mainSubjects.has(f.subject) });
@@ -105,7 +108,7 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
     if (readErrors.length) ev.readErrors = readErrors.map(({ source, problem }) => ({ source, problem }));
     return { commitment, evidence: ev };
   });
-  return { commitments, meta: { sourceTime: now, sourceRevision: sourceRevision || null, readErrors } };
+  return { commitments, meta: { sourceTime: now, sourceRevision: sourceRevision || null, readErrors }, audit };
 }
 
 /** Run account() over gathered commitments and project. */
