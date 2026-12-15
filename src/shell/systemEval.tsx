@@ -50,6 +50,7 @@ function Card({ i, m, ask }: { i: AreaView['issues'][number]; m: ChecksModel; as
       <span class="sevicon" aria-hidden="true"><Icon name={AREA_ICON[i.area]} /></span>
       <div class="sevtext">
         <div class="sevmsg">{shortOf(i, m)}</div>
+        {i.why ? <details class="sevwhy"><summary>Why</summary><div class="hint">{i.why.text}</div>{i.why.how.length ? <ul class="dlist">{i.why.how.map(h => <li>{h}</li>)}</ul> : null}</details> : null}
         {i.who?.length ? <div class="sevwho">{i.who.map(w => <span class="sevchip">{w}</span>)}</div> : null}
       </div>
       <span class="sevword">{WORD[i.severity]}</span>
