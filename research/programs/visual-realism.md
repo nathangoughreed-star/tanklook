@@ -18,7 +18,7 @@ Target look: soft architectural / product render. Fish stay "neither cartoony no
 | Outlines | `ink()` on every stand, table, skirting and lid part, always on; glass lines by `render.edges` (default on) |
 | Bevels | RR5, not started. Camera / backdrop: RR6, not started |
 | Person | flat card, default on |
-| Water | `absorb` (V18) built, off, never approved |
+| Water | `absorb` (V18) built, off by mistake; Nathan approved it as the default on 12-03 ("i approved it") |
 | Measurement | `scripts/vf-shots.mjs` (locked scenes, alternating A/B GPU ms, calls, cold link), `perf-baseline.mjs`, `po1-bench.mjs` |
 
 ## Constraints in force
@@ -52,7 +52,7 @@ Target look: soft architectural / product render. Fish stay "neither cartoony no
 Second wave, in this order. HELD until ER1 reports: same machine, same fx.ts, and one picture round for Nathan instead of two.
 | Rank | Item | State | Cost |
 |---|---|---|---|
-| 1 | `absorb` (V18): colour fades with the length of water looked through | built; was on briefly, set back off by B-30 because no approval was on record. Needs a moving-water check and a matched strip | commit note: within +-0.5 ms; no table on file, re-measure |
+| 1 | `absorb` (V18): colour fades with the length of water looked through | built; was on briefly, set back off by B-30 because his approval of 12-03 was never recorded. Needs a moving-water check and a matched strip | commit note: within +-0.5 ms; no table on file, re-measure |
 | 2 | Light bounce in dark places (sprint L6 D4): black cave mouths, dark undersides | designed, not built | analytic, expected near zero |
 | 3 | Water backdrop (plan RR6): brighter at the top, faint unevenness instead of one flat blue | not started | expected near zero |
 | 4 | Glass edge and meniscus polish (V19 residual) | edge dimming shipped | near zero |

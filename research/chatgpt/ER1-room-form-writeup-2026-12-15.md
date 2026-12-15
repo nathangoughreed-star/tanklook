@@ -1,6 +1,6 @@
 # ER1 room form: four look changes, now default on the branch (writeup for result review, 2026-12-15)
 
-Lane ER1, branch `er1-room-form` (local; NOT pushed, NOT queued). Review comes before this lands as the default (Nathan, 2026-12-15).
+Lane ER1, public branch `er1-room-form` at `dc9b05ba7` (not queued, not on main). Review comes before this lands as the default (Nathan, 2026-12-15).
 
 ## What was asked
 R387 / objective "visual realism": how much of the "fish tank in SketchUp" look of the room, stand and tank goes away with changes that cost about nothing per frame. Four flagged variants, then (after Nathan saw the pictures) make them the default. Nathan's "yes all four" (12-15, on `research/visual/er1/strip-fig1.jpg`, `pair-fig1.jpg`, `pair-photo-60t.jpg`) is approval of the LOOK only. It says nothing about performance or correctness; that is what this review is for. Nothing inside the water changed.

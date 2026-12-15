@@ -8,7 +8,7 @@ git init -q --bare o.git
 git clone -q o.git seed 2>/dev/null; cd seed; git config user.name t; git config user.email t@t
 mkdir -p scripts research/chatgpt src
 for f in queue-classify queue-lib queue-light; do cp "$here/scripts/$f.sh" scripts/; done
-cp "$here/scripts/state-lib.mjs" "$here/scripts/state-set.mjs" "$here/scripts/state-validate.mjs" scripts/
+cp "$here/scripts/ledger-lib.mjs" "$here/scripts/state-lib.mjs" "$here/scripts/state-set.mjs" "$here/scripts/state-validate.mjs" scripts/
 node -e "
 const e={};for(let i=1;i<=6;i++)e['R'+i]={stage:'implementing',next:'claude',action:'a'+i,state:'executing',verified:'2026-12-04T10:00:00Z',evidence:[]};
 require('fs').writeFileSync('research/chatgpt/current.json',JSON.stringify({entries:e},null,2)+'\n');
@@ -21,7 +21,7 @@ export REMOTE=origin TMPDIR="$T"; export SMOKE_CMD="node scripts/state-validate.
 for i in 1 2 3 4 5; do git clone -q -b main ../o.git ../lane$i 2>/dev/null; done
 cd "$T"
 # five lanes at once, five different entries
-for i in 1 2 3 4 5; do (cd lane$i && git config user.name t && git config user.email t@t && node scripts/state-set.mjs R$i --next nathan --state nathan-decision --action "decision $i" --lane L$i >"$T/ss$i.log" 2>&1) & done; wait
+for i in 1 2 3 4 5; do (cd lane$i && git config user.name t && git config user.email t@t && node scripts/state-set.mjs R$i --next nathan --state nathan-decision --decision optional --action "decision $i" --lane L$i >"$T/ss$i.log" 2>&1) & done; wait
 n=$(git -C seed ls-remote --heads ../o.git 'ready/state-*' | wc -l)
 chk "five concurrent state-set calls queued five entries" "[ $n -eq 5 ]"
 cd seed; git fetch -q origin
