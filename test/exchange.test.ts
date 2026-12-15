@@ -311,7 +311,9 @@ describe('QA-17 T8: header route/procedure, receipt vs gate, supersede-not-check
   });
   it('T8g: without a revision to look up the retry is recorded "supersede not checked", never "not superseded"', () => {
     expect(X.reconcile({ req: m, delivered: true, revisionCheckable: false }).supersedeCheck).toMatch(/^supersede not checked/);
-    expect(X.reconcile({ req: m, delivered: true }).supersedeCheck).toMatch(/^checked/);
+    expect(X.reconcile({ req: m, delivered: true, revisionCheckable: true }).supersedeCheck).toMatch(/^checked/);
+    expect(X.reconcile({ req: m, delivered: true }).supersedeCheck).toMatch(/^supersede not checked/); // D3b: unknown unless positively established
+    for (const d of [X.reconcile({ req: m }), X.reconcile({ req: m, attempt: 2 }), X.reconcile({ req: m, active: true }), X.reconcile({ req: m, superseded: true })]) expect(d.supersedeCheck).toMatch(/^supersede not checked/);
     expect(X.reconcile({ req: m, delivered: true, revisionCheckable: false }).supersedeCheck).not.toMatch(/not superseded/);
   });
   it('T8a/T8b/T8c are covered above (request-role marker is no reply; landed alias only when declared)', () => {
@@ -592,7 +594,8 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   it('retry without a report path records "supersede not checked" in the attempt-2 packet and the export', () => {
     const r = submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'verification', '--request', 'R383-ver-nr', '--findings', 'F9', '--correction', sh.IMPL, '--of', 'R383-rev-1', '--route', 'result'], [], false, true);
     expect(r.status, r.stderr).toBe(2); expect(last(r)).toMatchObject({ state: 'blocked', supersedeCheck: expect.stringMatching(/^supersede not checked/) });
-    const a2 = packets().find(p => /R383-ver-nr-s1-a2-/.test(p))!; expect(git(['show', `origin/review/wi1-pilot:${a2}`])).toMatch(/Supersede check: supersede not checked/);
+    const a2 = packets().find(p => /R383-ver-nr-s1-a2-/.test(p))!; expect(git(['show', `origin/review/wi1-pilot:${a2}`])).toMatch(/SWP-Request: v=1/); // the re-announce carries the header too (the reviewer instructions treat a header-less packet as malformed)
+     expect(git(['show', `origin/review/wi1-pilot:${a2}`])).toMatch(/Supersede check: supersede not checked/);
     const j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], []).stdout);
     expect(j.exchanges.find((e: any) => e.request === 'R383-ver-nr').supersedeCheck).toMatch(/^supersede not checked/);
     const rr = packets().find(p => /R383-retry-1-s1-a2-/.test(p))!; expect(git(['show', `origin/review/wi1-pilot:${rr}`])).toMatch(/Supersede check: checked/);

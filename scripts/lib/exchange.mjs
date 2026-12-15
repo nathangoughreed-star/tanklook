@@ -260,7 +260,7 @@ export function reviewActive(comments, req, submittedIso) {
 }
 /** Reconcile before any retry. Order: valid reply (answered) -> review active (wait one more timeout) -> superseded seq or newer bound revision -> retry exactly once.
  *  A retry keeps job/type/request/seq/binds and sets attempt 2: never delivered -> resend; delivered but unanswered -> re-announce (no new content). Attempt 2 timing out = BLOCKED. */
-export function reconcile({ req, attempt = 1, delivered = true, comments = [], superseded = false, newerRevision = false, active = false, extended = false, revisionCheckable = true }) {
+export function reconcile({ req, attempt = 1, delivered = true, comments = [], superseded = false, newerRevision = false, active = false, extended = false, revisionCheckable = false }) { // revision checkability is UNKNOWN unless the caller positively establishes it (path present AND lookup done): Nathan 12-15
   const m = matchResponse(comments, req);
   const supersedeCheck = revisionCheckable ? 'checked (seq and bound revision)' : 'supersede not checked (seq only: no report= path to look up the revision)'; // never recorded as "not superseded" when it could not run (T8g)
   const R = d => ({ ...d, supersedeCheck });

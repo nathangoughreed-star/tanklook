@@ -92,6 +92,7 @@ trap 'git worktree remove --force "$wt" 2>/dev/null || true' EXIT
   { echo "# $lane exchange packet RE-ANNOUNCE ($type $request, seq $seq, attempt 2), $day"; echo
     echo "Attempt 2 of the SAME request, delivered but unanswered after its timeout. No new content: see the attempt 1 packet for the questions and evidence. Identity, seq and binds are unchanged."; echo
     echo "Supersede check: $supcheck"; echo
+    echo "Request header (same as attempt 1):"; echo; echo '```'; echo "$header"; echo '```'; echo
     echo "$reqline"; echo; echo "To reply on PR #3, write ONE line of its own (not quoted, not in a code block). Template: \`$resline\`"; } > "$pkt"
   else
   { echo "# $lane exchange packet ($type $request, seq $seq), $day"; echo
