@@ -260,3 +260,4 @@
 2026-12-15T22:12:46Z run=49656162937 result=green entries=1 landed=f75fb58f wall_s=1294 oldest_entry_age_s=0 attempts=0
 2026-12-15T22:33:36Z run=49661442530 result=green entries=1 landed=603f963a wall_s=914 oldest_entry_age_s=0 attempts=0
 2026-12-15T22:51:04Z run=49662142421 result=green entries=1 landed=11e94c8ca wall_s=1002 oldest_entry_age_s=0 attempts=0
+2026-12-15T23:02:11Z run=49667808837 result=red-1 entries=1 wall_s=517
