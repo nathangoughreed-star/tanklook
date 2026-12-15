@@ -1755,15 +1755,16 @@
       "state": "nathan-decision",
       "stage": "proposed",
       "decision": "blocking",
-      "action": "carry R391-plan-3.md to ChatGPT",
-      "question": "Please give ChatGPT the plan review request for the accounting rule and paste its answer back.",
-      "recommendation": "Carry it; nothing is built before the answer.",
-      "reason": "plan reviews go by hand in this project",
+      "action": "authorize the build, or change the plan",
+      "question": "Build the commitment accounting as corrected after the ChatGPT review?",
+      "recommendation": "Yes.",
+      "reason": "plan review processed, all five ACTION findings fixed; result review follows the build",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-15T21:20:22Z",
+      "verified": "2026-12-15T21:23:39Z",
       "evidence": [
-        "research/audits/accounting-rule-plan-2026-12-15.md"
+        "research/audits/accounting-rule-plan-2026-12-15.md",
+        "research/audits/R391-plan-2-review-2026-12-15.md"
       ]
     },
     "R392": {

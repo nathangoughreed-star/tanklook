@@ -1,16 +1,16 @@
-# R391-plan-3: independent plan review, one accounting rule for every commitment
+# R391-plan-2: independent plan review, one accounting rule for every commitment
 
-**Request identity.** Job: yourarium (Glass Box; public repository, public material only). Request: R391. Route: plan-and-result. **Phase: PLAN.** Request id: **R391-plan-3**. Date 2026-12-15. It replaces R391-plan-1 and R391-plan-2, which were prepared but never sent or reviewed. This is review 1 of 1 for this scope and phase, plus at most one in-scope correction. A result review is separate and comes after a build.
+**Request identity.** Job: yourarium (Glass Box; public repository, public material only). Request: R391. Route: plan-and-result. **Phase: PLAN.** Request id: **R391-plan-2**. Date 2026-12-15. It replaces R391-plan-1, which was prepared but never sent or reviewed. This is review 1 of 1 for this scope and phase, plus at most one in-scope correction. A result review is separate and comes after a build.
 **Transport: MANUAL.** Nathan carries this file to ChatGPT and brings the answer back. Nothing was posted.
 
 ## Pinned revisions
-- Plan revision: `eedfd21979611aad115a3cee27aa803e83bdc1d5` (`research/audits/accounting-rule-plan-2026-12-15.md`; its full text is in Appendix A, so this file can be reviewed on its own).
+- Plan revision: `0475b50eb7d1eda505ba568a5a4275be8ef1586d` (`research/audits/accounting-rule-plan-2026-12-15.md`; its full text is in Appendix A, so this file can be reviewed on its own).
 - Base revision: `80d320808dfaaab14466c014de7245ba829b2cd5` (origin/main). No implementation exists.
 - The backtest read the records at `63fdee957`.
 
 ## Evidence
 - Appendix A: the plan and the coverage table.
-- In the repository once this is merged: `research/audits/data/accounting-backtest.py` and `.json`, `accounting-groups.py` (the script and its result for each of 390 rows), `research/audits/request-audit-2026-12-15.md` (the audit the test set comes from).
+- In the repository once this is merged: `research/audits/data/accounting-backtest.py` and `.json` (the script and its result for each of 390 rows), `research/audits/request-audit-2026-12-15.md` (the audit the test set comes from).
 - Code that would change: `scripts/current-sync-lib.mjs`, `scripts/current-sync.mjs`, `scripts/status.mjs`, `scripts/state-lib.mjs`, `scripts/ledger-lib.mjs`, and the dashboard classifier (`lib/humanize.mjs`, outside this repository; described in the plan, not readable by you). Tests run: none, nothing is implemented. Known gaps are listed in the plan.
 
 ## Questions (label every finding ACTION, material, or INFO)
@@ -18,7 +18,7 @@
 2. **Coverage.** Is 22 of 26 against 6 of 26 a fair comparison? The first 20 come from an audit of the same records; the rule was extended after seeing four of the last six. What cheap check would expose drops that left no trace in them?
 3. **Partly finished work (R145, R190, R348).** Is a required "remaining" note on closing enough, or is there evidence in existing records that would catch these without relying on honesty?
 4. **False movement and false alarms.** Is "a commit that touches more than records and names the id, in the last 48 hours" a good sign of movement? Are 48 hours and 14 days reasonable? How should work with no commit yet count?
-5. **Three groups.** Is the split right (confirmed neglected, suspected discrepancy, not enough evidence), and does each stay true to "unknown is neither finished nor failed"? Before the audit 11 of the 26 known drops would have sat in the collapsed group. Is working that group off in batches an acceptable answer, or should some of those rows be listed from the start? Should new commits outrank an older failed branch?
+5. **The long first list (276 of 390).** Is the proposed order right (contradictions, then rows with his own words, then the rest)? How can it be settled without bulk-marking rows finished on weak evidence?
 6. **When it runs.** Is turn start, `check`, and queueing a records change enough to have shown R386 within its two hours? Is there a gap?
 7. **Size.** Is this, with one validator and the dashboard half, the smallest change that meets the requirement? What would you remove?
 8. **Verdict:** PROCEED; PROCEED WITH the listed ACTION corrections; REVISE and re-review; or BLOCKED (missing evidence). State limitations.
@@ -215,7 +215,7 @@ exchange states; it never sends, resends or triggers (OR-2, OR-21).
 
 ## Plan: one accounting rule for every commitment (R391)
 
-Status: PLAN, revision 3 (revision 2 added one validator and the dashboard half; this one splits the list into three groups at Nathan's instruction; no earlier revision was reviewed). Nothing implemented. Needs independent plan review first (Nathan 12-15). Author: C42.
+Status: PLAN, revision 2 (adds one validator and the dashboard half; revision 1 was never reviewed). Nothing implemented. Needs independent plan review first (Nathan 12-15). Author: C42.
 
 ### Requirement (Nathan, 12-15, exact words)
 "Both proposed warnings are useful, but would they have caught R386 before I asked about it? R386 was authorized, never started, absent from current.json and incorrectly filed under closed work. The correction must also account for authorized commitments without execution records, missing status entries, incorrectly closed work and failed submissions without exact branch references. Use the existing reconciliation results to evaluate detection coverage. I want to know which genuinely dropped commitments the proposed correction would and would not detect. Prefer a general reconciliation rule using existing records over an expanding collection of special-case warnings. Unknown status must not imply completion. Obtain independent review of the proposed approach before implementation, under our established workflow."
@@ -265,8 +265,7 @@ All 26 together: two warnings 6, this revision 22. The first version scored 17 o
 
 Cause of the hidden questions: two validators. `state-lib.mjs validateCurrent` checks on saving, `ledger-lib.mjs validateEntry` on reading, and they disagree in both directions: eight entries passed the first and failed the second; R277 ("superseded") passes the second and fails the first. The eight were corrected on 12-15; the cause is still there.
 
-#### Blind spots, documented and left open
-Nathan, 12-15: these "should be explicitly documented. Do not attempt to solve every blind spot in this implementation." Nothing below is in scope to fix, apart from the one-line closing note in item 1.
+#### What it would NOT detect
 1. **Partly finished work that has live evidence:** R145, R190, R348. One part went live, so the request looks closed. Proposed: closing a row requires a `remaining:` note (none, or the id that carries the rest). This relies on an honest note; no existing record proves it.
 2. **Anything never written down:** a wish or an approval in a chat that nobody logged leaves no record. V18 is a real case. The rule cannot see it.
 3. **Shipped but wrong or incomplete:** evidence shows that something landed, not that it does what he asked.
@@ -275,41 +274,14 @@ Nathan, 12-15: these "should be explicitly documented. Do not attempt to solve e
 
 #### Cost: the list starts long
 It would list 276 of 390 requests on day one: 232 with no status and no evidence, 19 closed without evidence, 10 with built work not on main, 7 with an unreadable entry, 5 unverified, 2 "executing" with no work seen, 1 waiting without a current reason. About 198 of them are probably shipped, but nobody recorded proof. Also 25 of 82 decision lines have no request id. One of those, "approved, take both live" (12-02, the copperband and goby), was dropped and broke a saved tank on 12-15 (R388).
-
-### Three groups, never one list
-Nathan, 12-15: "Ensure the proposed dashboard distinguishes confirmed neglected commitments, suspected discrepancies and historical records lacking sufficient evidence. Listing 271 records as equally urgent would recreate the clutter problem in another form. Unknown must not imply completed, but unknown also must not imply confirmed failure."
-
-| Group | What puts a request there | How it is shown |
-|---|---|---|
-| **1. Confirmed neglected** | His authorization is on record, a coordinator has checked that it is not delivered (evidence recorded), and nobody is working on it. **The rule never puts anything here by itself.** A stated reason such as "waits for capacity" is shown but does not remove it; only movement, delivery or his own words parking it do. | Listed one by one, oldest first |
-| **2. Suspected discrepancy** | The records contradict each other or what git shows: built but not on main, unreadable entry, "executing" with no work, closed without evidence, a wait with no current reason. Also **any request logged from the day the rule starts that has no status**. | Listed, worded "needs a check", never "failed" |
-| **3. Not enough evidence** | Logged before the rule started, no status, no proof either way | One count, collapsed, "not known to be finished or unfinished" |
-
-The start date is fixed (12-15), so a new request can never age into group 3. That is what makes R386 visible: it lands in group 2 at once.
-
-| | Before the audit | Now |
-|---|---|---|
-| Confirmed neglected | 0 | 13 |
-| Suspected discrepancy | 44 | 35 |
-| Not enough evidence | 232 | 217 |
-| Accounted for | 114 | 128 |
-| Requests | 390 | 393 |
-
-Script: `data/accounting-groups.py`. Of the 13 now, R312 is a standing objective that cannot be "neglected" and must be left out by its type, and for R239 part may already be delivered; so 11 are firm. R268, R318 and R369 are in group 2 although a lane is on them: the failed branch still wins over the new commits. A question for the reviewer.
-
-**What this split costs.** Detecting is not the same as showing. Of the 26 known drops, before the audit:
-- 11 would have been in group 2, visible: R386 R273 R267 R268 R318 R369, the four hidden questions, the bubblers;
-- **11 would have been in group 3, counted but not listed**: R98 R168 R180 R188 R189 R210 R142 R143 R171 R172 R272;
-- 4 not detected at all: R145 R190 R348 and V18.
-
-So the split is calm but would have kept 11 real drops behind a count. They came to light only because someone checked. Group 3 therefore has to be worked off: in batches, rows that quote his own words first, each moved to closed, parked, or group 1 on evidence, and never bulk-marked. The count going down is the measure. This is a one-time job, not a service.
+A list of 276 would be ignored. So: show one number plus the contradictions first (built but not on main, unreadable entry, "executing" with no work, closed without evidence: 38 rows), then rows carrying his own words, then the rest. Settle the rest once, in batches, by checking the live app. Never bulk-mark them finished.
 
 ### Smallest implementation (after review and Nathan's yes)
 - One pure function, `account(commitment, evidence)`, in `scripts/current-sync-lib.mjs`, with the 26 cases above as its test, including the four it must be seen to miss.
 - `scripts/status.mjs` calls it and prints the count and the list. The flags in `current-sync.mjs` that it makes redundant are removed, not kept beside it.
 - It runs where a coordinator already runs something: at turn start and in `check`, and when a records change is queued, where a NEW unaccounted row is named so it is settled in the same turn.
 - **One validator.** Saving and reading use the same function, so an entry that cannot be read is refused when saved, and counts as unaccounted if it exists anyway. The second copy is deleted.
-- **Dashboard half** (built by the SWP coordinator, after this review and Nathan's yes): the single classifier (`lib/humanize.mjs`) shows the three groups above, each counted on the overview as one line per project with the coordinator responsible; groups 1 and 2 expand to a list with the reason, group 3 to a count and a plain list. Nothing unknown is shown as finished, as failed, as history or as a question to Nathan. Once the accounting rule exists the dashboard reads its result and makes no judgment of its own. No new page, store, service or control.
+- **Dashboard half** (built by the SWP coordinator, after this review and Nathan's yes): "Unknown state leaves history. The single classifier (lib/humanize.mjs) gives it its own group, State unknown, counted on the overview as one line per project with the coordinator responsible, expandable, with the reason (no entry, or what is invalid). It is never shown as finished, as history or as a question to Nathan. Once the accounting rule exists the dashboard reads its result and makes no judgment of its own. No new page, store, service or control."
 - No service, no schedule, no new store.
 
 ### Limits of this evidence
