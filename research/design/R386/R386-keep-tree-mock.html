@@ -172,8 +172,7 @@ const model = () => [
  { id: 'stock', name: 'Stocking', note: '45 animals, 7 kinds', kids: [
    { id: 'a1', name: 'Neon tetra', note: '14 fish', kept: false }, { id: 'a2', name: 'Harlequin rasbora', note: '9 fish', kept: false }, { id: 'a3', name: 'Honey gourami', note: '2 fish, male', kept: true, opt: 'Exactly 2' }, { id: 'a4', name: 'Bronze corydoras', note: '6 fish', kept: false }, { id: 'a5', name: 'Otocinclus', note: '6 fish', kept: false }, { id: 'a6', name: 'Amano shrimp', note: '6 shrimp', kept: false }, { id: 'a7', name: 'Malaysian trumpet snail', note: '2 snails', kept: false }] },
  { id: 'equip', name: 'Equipment', note: 'light, filter, heater', noarea: true, kids: [
-   { id: 'e1', name: 'Light', note: 'LED light, 28 W', kept: false, cat: true }, { id: 'e2', name: 'Filter', note: 'Hang-on-back filter', kept: false, cat: true, req: 'Tetra Whisper IQ 45 Power Filter (215 GPH)' }, { id: 'e3', name: 'Heater', note: 'Heater', kept: false, cat: true },
-   { id: 'e4', name: 'CO2', note: 'Pressurized. No tool checks it', na: true }, { id: 'e5', name: 'Fertilizer', note: 'All-in-one liquid. No tool checks it', na: true }] },
+   { id: 'e1', name: 'Light', note: 'LED light, 28 W', kept: false, cat: true }, { id: 'e2', name: 'Filter', note: 'Hang-on-back filter', kept: false, cat: true, req: 'Tetra Whisper IQ 45 Power Filter (215 GPH)' }, { id: 'e3', name: 'Heater', note: 'Heater', kept: false, cat: true }] },
 ];
 const leaves = n => n.kids ? n.kids.flatMap(leaves).filter(x => !x.na) : (n.na ? [] : [n]);
 const state = n => { if (n.area) return 'all'; if (n.implicit) return 'impl'; if (!leaves(n).length) return 'none'; const l = leaves(n), k = l.filter(x => x.kept).length; return k === 0 ? 'none' : k === l.length ? 'all' : 'some'; };
@@ -197,8 +196,8 @@ function row(n, depth, open, top, inh) {
   const reqBtn = n.cat && !n.req ? `<button type="button" class="opt lnk" data-req="${n.id}">Require a product</button>` : '';
   let h = `<div class="krow${top ? ' top' : ''}${isOpen ? ' open' : ''}${n.blocked ? ' blocked' : ''}${n.na ? ' na' : ''}" data-id="${n.id}"><button type="button" class="chv${kids ? '' : ' none'}" aria-label="${isOpen ? 'Collapse' : 'Expand'} ${n.name}" aria-expanded="${isOpen}">${svg(CHEV)}</button>`
     + lock + `<span class="nm"><b>${n.name}</b><span>${n.note}</span></span><span class="st">${opt}${reqBtn}${stText}</span></div>`;
-  if (n.req) h += `<div class="krow req" data-id="${n.id}.req"><span class="chv none"></span><span class="klock reqcell" title="Required: Discover and Suggest plan around it. Other tools do not check it.">${svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>')}</span><span class="nm"><b>${n.req}</b><span>Required, not installed. Discover and Suggest plan around it; Fix and the assistant do not check it.</span></span><span class="st"><button type="button" class="opt lnk" data-unreq="${n.id}">Release</button></span></div>`;
-  if (kids && isOpen) h += `<div class="klvl">${n.kids.map(c => row(c, depth + 1, open, false, area)).join('')}</div>`;
+  if (n.req) h += `<div class="krow req" data-id="${n.id}.req"><span class="chv none"></span><span class="klock reqcell" title="Required: Discover and Suggest plan around it. Other tools do not check it.">${svg('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>')}</span><span class="nm"><b>${n.req}</b><span>Required, not installed. Discover and Suggest plan around it. Kept once installed.</span></span><span class="st"><button type="button" class="opt lnk" data-unreq="${n.id}">Release</button></span></div>`;
+  if (kids && isOpen) h += `<div class="klvl">${n.kids.map(c => row(c, depth + 1, open, false, area)).join('')}${n.noarea ? '<div class="krow more"><span class="chv none"></span><span class="klock ghostcell"></span><span class="nm"></span><span class="st"><button type="button" class="opt lnk">Require another product</button></span></div>' : ''}</div>`;
   return h;
 }
 function paint(host, M, open) {
