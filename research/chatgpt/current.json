@@ -1159,12 +1159,20 @@
       ]
     },
     "R386": {
-      "next": "claude",
-      "state": "executing",
-      "stage": "approved",
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
       "blocker": null,
-      "action": "Design lane KT1: keep tree in Discover and the other change tools, with pictures for Nathan; no build before his yes",
-      "verified": "2026-12-15T21:03:51Z"
+      "action": "approve or change the Keep list design",
+      "verified": "2026-12-15T21:11:32Z",
+      "decision": "blocking",
+      "question": "Build the Keep list in Discover as pictured, and remove the scattered padlocks?",
+      "recommendation": "Yes, as pictured.",
+      "reason": "design and pictures in research/design/R386",
+      "tier": 1,
+      "evidence": [
+        "research/design/R386-keep-tree.md"
+      ]
     },
     "R268": {
       "next": "claude",
