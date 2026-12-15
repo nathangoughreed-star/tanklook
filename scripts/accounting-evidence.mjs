@@ -7,7 +7,7 @@ import { parseRequests, parseCurrent, classifyCurrent, idConflicts, shasIn, acco
 const RID = /\bR\d{1,3}\b/g;
 const isCode = f => !(f.startsWith('research/') || f.startsWith('prompts/') || f.endsWith('.md')); // the one test for "this commit changed code"
 
-export function gatherAccounting({ read, git, now, upstream = 'origin/main', live = null, sinceDays = 14 }) {
+export function gatherAccounting({ read, git, now, upstream = 'origin/main', live = null, sinceDays = 14, head = 'HEAD' }) {
   const readErrors = [];
   const nowMs = Date.parse(now);
   const text = (p, source) => { const t = read(p); if (t == null) readErrors.push({ source, problem: `${p} could not be read`, lastGoodAt: null }); return t; };
@@ -15,8 +15,14 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
   let cur = { entries: {}, unreadable: [], objectives: [] };
   if (curText != null) { try { const j = JSON.parse(curText); cur = { ...parseCurrent(j), objectives: Array.isArray(j.objectives) ? j.objectives : [] }; } catch (e) { readErrors.push({ source: 'current.json', problem: 'not valid JSON: ' + e.message, lastGoodAt: null }); } }
   const { requests, waiting } = reqText != null ? parseRequests(reqText) : { requests: [], waiting: [] };
-  const sourceRevision = git(['rev-parse', upstream]);
-  const gitOk = sourceRevision != null;
+  const upstreamRevision = git(['rev-parse', upstream]);
+  const gitOk = upstreamRevision != null;
+  // the records are the CHECKOUT's files: report its HEAD as the revision, and say when a file differs from HEAD (uncommitted edit)
+  const sourceRevision = git(['rev-parse', head]) || null;
+  for (const p of ['research/requests.md', 'research/chatgpt/current.json', 'research/chatgpt/lanes.json']) {
+    const mine = read(p), committed = git(['show', `${head}:${p}`]);
+    if (mine != null && committed && mine.replace(/\r\n/g, '\n').trim() !== committed.replace(/\r\n/g, '\n').trim()) readErrors.push({ source: 'working-tree', problem: `${p} differs from ${head} (an edit not yet committed is read; remote readers cannot see it)`, lastGoodAt: null });
+  }
   if (!gitOk) readErrors.push({ source: 'git', problem: `cannot resolve ${upstream}; no git fact is used`, lastGoodAt: null });
   if (!live) readErrors.push({ source: 'live', problem: 'deployed version unknown; live status is not concluded', lastGoodAt: null });
   const lines = a => (git(a) || '').split('\n').filter(Boolean);
@@ -24,12 +30,18 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
   // git facts, per id: code commits naming it (recent), and failed/ commits whose content is not on the upstream
   const sinceIso = new Date(nowMs - sinceDays * 86400000).toISOString();
   const onUp = new Set(gitOk ? lines(['rev-list', upstream]) : []); // every commit on the upstream, one call (membership replaces a merge-base per sha)
+  const upArr = [...onUp];
   const commitsBy = new Map();
   if (gitOk) for (const c of (git(['log', '--all', `--since=${sinceIso}`, `--until=${now}`, '--format=@@%H|%aI|%s', '--name-only']) || '').split('@@').slice(1)) {
     const [h, ...fs] = c.trim().split('\n'); const [sha, at, ...sub] = h.split('|'); const subject = sub.join('|');
     const work = fs.filter(Boolean).some(isCode);
     for (const r of new Set(subject.match(RID) || [])) (commitsBy.get(r) || commitsBy.set(r, []).get(r)).push({ sha, at, subject, work, onMain: onUp.has(sha) });
   }
+  // which row shas exist: one cat-file --batch-check for all of them
+  const rowShas = [...new Set(requests.flatMap(r => shasIn([r.shaCol, r.merged, r.liveCol].join(' '))))];
+  const known = new Set(); // (full oids)
+  if (gitOk && rowShas.length) for (const l of (git(['cat-file', '--batch-check'], rowShas.join('\n') + '\n') || '').split('\n')) { const m = /^(\S+) commit /.exec(l); if (m) known.add(m[1]); }
+  const knownArr = () => [...known], has = s => gitOk && (known.has(s) || knownArr().some(k => k.startsWith(s)) || (!rowShas.includes(s) && git(['cat-file', '-t', s]) === 'commit'));
   const mainBySubject = new Map(); // subject -> commits on the upstream (since 11-01): the only place a copy of a failed commit's patch is looked for
   if (gitOk) for (const l of lines(['log', upstream, '--format=%H|%s', '--since=2026-11-01'])) { const i = l.indexOf('|'); (mainBySubject.get(l.slice(i + 1)) || mainBySubject.set(l.slice(i + 1), []).get(l.slice(i + 1))).push(l.slice(0, i)); }
   const mainSubjects = { has: x => mainBySubject.has(x) };
@@ -47,16 +59,24 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
     graph.set(sha, { sha, parents: par.split(' ').filter(Boolean), at, subject: sub.join('|'), files: fs.map(x => x.trim()).filter(Boolean), work: fs.map(x => x.trim()).filter(Boolean).some(isCode) });
   }
   const cand = [...graph.values()].filter(c => Date.parse(c.at) <= nowMs && c.parents.length < 2 && !/^(queue failed|Merge )/.test(c.subject));
+  // row shas the queue rewrote on landing: not an ancestor of the upstream, but their CONTENT may be (same patch id). Title alone proves nothing.
+  const fullOf = s2 => [...known].find(k => k.startsWith(s2)) || null;
+  const extra = [];
+  const unlanded = [...known].filter(k => !onUp.has(k));
+  if (gitOk && unlanded.length) for (const c of (git(['log', '--no-walk=unsorted', '--format=@@%H|%aI', '--name-only', ...unlanded]) || '').split('@@').slice(1)) { const [h, ...fs] = c.split('\n'); const [sha, at] = h.split('|'); extra.push({ sha, at, files: fs.map(x => x.trim()).filter(Boolean) }); }
   // a copy of a patch on the upstream has the same file set: index upstream commits (since the oldest candidate) by file set, then patch-id only the matches
   const key = fs => [...fs].sort().join('\n');
   const twins = new Map();
-  if (cand.length) {
-    const since = new Date(Math.min(...cand.map(c => Date.parse(c.at))) - 86400000).toISOString();
+  if (cand.length || extra.length) {
+    const since = new Date(Math.min(...[...cand, ...extra].map(c => Date.parse(c.at))) - 86400000).toISOString();
     for (const c of (git(['log', upstream, '--no-merges', `--since=${since}`, '--format=@@%H', '--name-only']) || '').split('@@').slice(1)) { const [h, ...fs] = c.split('\n'); const f = fs.map(x => x.trim()).filter(Boolean); if (f.length) (twins.get(key(f)) || twins.set(key(f), []).get(key(f))).push(h.trim()); }
   }
   const pid = new Map(); // sha -> patch id
-  const ids = [...new Set(cand.filter(c => c.files.length && twins.has(key(c.files))).flatMap(c => [c.sha, ...twins.get(key(c.files))]))];
+  const ids = [...new Set([...cand, ...extra].filter(c => c.files.length && twins.has(key(c.files))).flatMap(c => [c.sha, ...twins.get(key(c.files))]))];
   if (ids.length) { const patches = git(['diff-tree', '--stdin', '-p', '-r'], ids.join('\n') + '\n'); if (patches != null) for (const l of (git(['patch-id'], patches + '\n') || '').split('\n')) { const [id, sha] = l.split(' '); if (sha) pid.set(sha, id); } }
+  if (ids.length && pid.size === 0) readErrors.push({ source: 'patch-id', problem: 'patch ids could not be computed; rewritten shas are not matched by content', lastGoodAt: null });
+  const twinMain = new Map(); // row sha -> the commit on the upstream with the same patch (a rewritten sha that did land)
+  for (const x of extra) { const mine = pid.get(x.sha); const t = mine && (twins.get(key(x.files)) || []).find(m => m !== x.sha && pid.get(m) === mine); if (t) twinMain.set(x.sha, t); }
   // safety: if the patch ids could not be computed (a git helper that ignores stdin), do not guess "not landed": ask `git cherry` per ref instead
   const cherryLanded = new Set();
   if (ids.length && pid.size === 0) for (const [ref] of failedTips) for (const l of lines(['cherry', '-v', upstream, ref])) { const [sign, sha] = l.split(' '); if (sign === '-') cherryLanded.add(sha); }
@@ -69,14 +89,10 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
   const failedBy = new Map();
   for (const f of failedRaw) for (const r of new Set(f.subject.match(RID) || [])) (failedBy.get(r) || failedBy.set(r, []).get(r)).push({ ref: f.ref, sha: f.sha, at: f.at || null, work: f.work, subject: f.subject, content: inReady.has(f.sha) ? 'in-ready' : 'not-on-main', titleOnMain: mainSubjects.has(f.subject) });
   const conflicts = idConflicts(requests);
-  const upArr = [...onUp], isOnMain = s => gitOk && upArr.some(c => c.startsWith(s));
-  // which row shas exist: one cat-file --batch-check for all of them
-  const rowShas = [...new Set(requests.flatMap(r => shasIn([r.shaCol, r.merged, r.liveCol].join(' '))))];
-  const known = new Set(); // (full oids)
-  if (gitOk && rowShas.length) for (const l of (git(['cat-file', '--batch-check'], rowShas.join('\n') + '\n') || '').split('\n')) { const m = /^(\S+) commit /.exec(l); if (m) known.add(m[1]); }
-  const knownArr = () => [...known], has = s => gitOk && (known.has(s) || knownArr().some(k => k.startsWith(s)) || (!rowShas.includes(s) && git(['cat-file', '-t', s]) === 'commit'));
+    const isOnMain = s => { if (!gitOk) return false; const f = fullOf(s) || s; return onUp.has(f) || upArr.some(c => c.startsWith(s)) || twinMain.has(f); };
   const liveArr = live?.sha && has(live.sha) ? lines(['rev-list', live.sha]) : null;
-  const isLive = s => !!liveArr && liveArr.some(c => c.startsWith(s));
+  const liveSet = liveArr ? new Set(liveArr) : null;
+  const isLive = s => { if (!liveSet) return false; const f = fullOf(s) || s; return liveSet.has(f) || liveArr.some(c => c.startsWith(s)) || (twinMain.has(f) && liveSet.has(twinMain.get(f))); };
   const lanes = (() => { try { return JSON.parse(laneText || '{}').lanes || []; } catch { return []; } })().map(l => l.id);
   const laneOf = r => { const w = String(r?.chat || '').match(/\b[A-Z]{1,3}\d{1,3}\b/g) || []; return w.find(x => lanes.includes(x)) || w[0] || null; };
 
@@ -103,12 +119,18 @@ export function gatherAccounting({ read, git, now, upstream = 'origin/main', liv
     if (commitment.lane && laneCount.has(commitment.lane)) ev.laneShare = { lane: commitment.lane, count: laneCount.get(commitment.lane) };
     if (row && entry && !entry.__unreadable && ['merged', 'live'].includes(entry.stage)) {
       const shas = shasIn([row.shaCol, row.merged, row.liveCol].join(' ')).filter(has);
-      if (shas.length) { ev.shas = shas.map(s => ({ sha: s, onMain: isOnMain(s), onLive: live ? isLive(s) : null })); const d = classifyCurrent(row, entry, { has, isOnMain, isLive, liveKnown: !!live, now: nowMs }).discrepancies; if (d.length) ev.discrepancies = d; }
+      if (shas.length) {
+        ev.shas = shas.map(s => ({ sha: s, onMain: isOnMain(s), onLive: live ? isLive(s) : null }));
+        const d = classifyCurrent(row, entry, { has, isOnMain, isLive, liveKnown: !!live, now: nowMs }).discrepancies;
+        if (entry.stage === 'live' && !shas.some(isOnMain)) d.push('current.json says live; none of the shas in the ledger row is on main, by ancestry or by content (same patch)'); // true in both modes: "live" implies "on main"
+        if (d.length) ev.discrepancies = [...new Set(d)];
+        if (!live && entry.stage === 'live') ev.liveUnknown = true;
+      }
     }
     if (readErrors.length) ev.readErrors = readErrors.map(({ source, problem }) => ({ source, problem }));
     return { commitment, evidence: ev };
   });
-  return { commitments, meta: { sourceTime: now, sourceRevision: sourceRevision || null, readErrors }, audit };
+  return { commitments, meta: { sourceTime: now, sourceRevision, upstreamRevision: upstreamRevision || null, readErrors }, audit };
 }
 
 /** Run account() over gathered commitments and project. */

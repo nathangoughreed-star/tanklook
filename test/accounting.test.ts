@@ -146,6 +146,51 @@ describe('queued entries: only queued CODE counts, and never over an open questi
   });
 });
 
+describe('live may be unreadable: the answer must not flip with the network', () => {
+  const fin = E({ state: 'finished', stage: 'live', next: 'none', action: '', evidence: [] });
+  it('a completion that rests on live says so, is "reported", and keeps the same disposition and group', () => {
+    const on = run({ row: row({ liveCol: 'live build 5790' }), entry: fin, shas: [{ sha: 'a', onMain: true, onLive: true }] });
+    const off = run({ row: row({ liveCol: 'live build 5790' }), entry: fin, shas: [{ sha: 'a', onMain: true, onLive: null }], liveUnknown: true });
+    expect([off.disposition, off.group]).toEqual([on.disposition, on.group]); expect(on.evidence).toBe('observed'); expect(off.evidence).toBe('reported'); expect(off.reason).toMatch(/deployed version could not be read/);
+  });
+  it('a real contradiction is a check in both modes', () => {
+    const d = ['current.json says live; none of the shas in the ledger row is on main'];
+    for (const liveUnknown of [false, true]) { const i = run({ row: row(), entry: fin, discrepancies: d, liveUnknown }); expect([i.disposition, i.group]).toEqual(['unaccounted', 'check']); }
+  });
+  // a mock git whose commits are a rewritten branch sha (R9's row names it) and its copy on main; `twinPatch` decides whether the patches match
+  const FULL = 'abcdef12' + '0'.repeat(32), TWIN = 'bbbbbbbb' + '1'.repeat(32), HEAD = 'cccccccc' + '2'.repeat(32), UP = 'dddddddd' + '3'.repeat(32), LIVE = 'eeeeeeee' + '4'.repeat(32);
+  const md = '| R9 | 12-01 | an ask | c | feature abcdef12 | - | - | - |\n', cj = JSON.stringify({ entries: { R9: { ...fin, evidence: ['abcdef12 landed'] } } });
+  const mock = (twinPatch: boolean, files = { 'research/requests.md': md, 'research/chatgpt/current.json': cj }) => (a: string[], input?: string) => {
+    const j = a.join(' ');
+    if (a[0] === 'rev-parse') return a[1] === 'HEAD' ? HEAD : UP;
+    if (a[0] === 'show') return (files as any)[a[1].split(':')[1]] ?? null;
+    if (a[0] === 'rev-list') return a[1] === UP || a[1] === 'origin/main' ? UP : j.includes(LIVE) ? [LIVE, TWIN, UP].join('\n') : '';
+    if (a[0] === 'cat-file') return a.includes('--batch-check') ? FULL + ' commit 100' : 'commit';
+    if (a[0] === 'log' && a.includes('--no-walk=unsorted')) return `@@${FULL}|2026-12-01T00:00:00Z\nsrc/a.ts`;
+    if (a[0] === 'log' && a.includes('--no-merges')) return `@@${TWIN}\nsrc/a.ts`;
+    if (a[0] === 'diff-tree') return 'patches';
+    if (a[0] === 'patch-id') return twinPatch ? `P1 ${FULL}\nP1 ${TWIN}` : `P1 ${FULL}\nP2 ${TWIN}`;
+    return '';
+  };
+  const gatherWith = (twinPatch: boolean, live: any) => runAccounting(gatherAccounting({ read: p => ({ 'research/requests.md': md, 'research/chatgpt/current.json': cj } as any)[p] ?? null, git: mock(twinPatch), now: NOW, live })).items[0];
+  it('a rewritten sha whose content is on main counts as landed, with the live build known or not (title alone is never used)', () => {
+    const online = gatherWith(true, { sha: LIVE }), offline = gatherWith(true, null);
+    expect([online.disposition, online.group]).toEqual(['completed', null]); expect([offline.disposition, offline.group]).toEqual(['completed', null]);
+    expect(offline.evidence).toBe('reported');
+  });
+  it('a rewritten sha whose patch differs from every copy is a contradiction in both modes', () => {
+    for (const live of [{ sha: LIVE }, null]) { const i = gatherWith(false, live); expect([i.disposition, i.group]).toEqual(['unaccounted', 'check']); expect(i.reason).toMatch(/none of the shas/); }
+  });
+  it('sourceRevision is the checkout HEAD, upstreamRevision is origin/main, and a file that differs from HEAD is named', () => {
+    const g = gatherAccounting({ read: p => ({ 'research/requests.md': md + '| R10 | 12-02 | uncommitted | c | | | | |\n', 'research/chatgpt/current.json': cj } as any)[p] ?? null, git: mock(true), now: NOW });
+    expect(g.meta.sourceRevision).toBe(HEAD); expect(g.meta.upstreamRevision).toBe(UP);
+    const w = g.meta.readErrors.filter((e: any) => e.source === 'working-tree'); expect(w).toHaveLength(1); expect(w[0].problem).toMatch(/research\/requests\.md differs from HEAD/);
+    const clean = gatherAccounting({ read: p => ({ 'research/requests.md': md, 'research/chatgpt/current.json': cj } as any)[p] ?? null, git: mock(true), now: NOW });
+    expect(clean.meta.readErrors.filter((e: any) => e.source === 'working-tree')).toEqual([]);
+    expect(runAccounting(g).upstreamRevision).toBe(UP);
+  });
+});
+
 describe('not neglected: completion, cancellation, deferral, linked work, continuation', () => {
   it('real completion with evidence', () => { expect(run({ row: row(), entry: E({ state: 'finished', stage: 'live', next: 'none', action: '', evidence: ['abc1234 on origin/main and live'] }) }).disposition).toBe('completed'); });
   it('a valid deferral (reason, place, re-confirmed) is listed as waiting its turn; the 14 day limit and a generic reason send it to check', () => {
@@ -248,7 +293,7 @@ describe('projection and replay of the same evidence', () => {
   });
   it('projection has exactly the documented shape and counts equal the items', () => {
     const a = runAccounting(g);
-    expect(Object.keys(a).sort()).toEqual(['commitments', 'counts', 'items', 'readErrors', 'sourceRevision', 'sourceTime']);
+    expect(Object.keys(a).sort()).toEqual(['commitments', 'counts', 'items', 'readErrors', 'sourceRevision', 'sourceTime', 'upstreamRevision']);
     expect(Object.keys(a.counts)).toEqual(GROUPS);
     for (const i of a.items) expect(Object.keys(i).sort()).toEqual(['disposition', 'evidence', 'group', 'id', 'reason', 'record', 'since']);
     for (const gr of GROUPS) expect(a.counts[gr]).toBe(a.items.filter((i: any) => i.group === gr).length);

@@ -349,7 +349,7 @@ export function account(commitment, ev = {}) {
   // 6. entry-based answers
   if (ok && state === 'finished') {
     const live = rowShowsLive(row) || LIVE_EVIDENCE.test(`${entry.note || ''} ${entry.action || ''}`);
-    if (entryEvidence.length || live) return item('completed', null, live || ev.shas?.some(s => s.onLive) ? 'observed' : 'reported', `closed${entryEvidence.length ? ' with evidence ' + clip(entryEvidence[0], 70) : ''}${live ? '; the record shows a live check' : ''} (built, landed, live and accepted are separate facts; this is the record, not a part-by-part check)`, entry.verified);
+    if (entryEvidence.length || live) return item('completed', null, ev.shas?.some(s => s.onLive === true) ? 'observed' : 'reported', `closed${entryEvidence.length ? ' with evidence ' + clip(entryEvidence[0], 70) : ''}${live ? '; the record shows a live check' : ''}${ev.liveUnknown ? '; the deployed version could not be read, so this rests on the record, not on a live observation' : ''} (built, landed, live and accepted are separate facts; this is the record, not a part-by-part check)`, entry.verified);
     return item('unaccounted', 'check', 'none', 'closed with no evidence and no live check on the row', entry.verified);
   }
   if (recent.length && !(ok && ['superseded', 'abandoned'].includes(state))) return item('active', null, 'observed', `recent progress: code commit ${recent[0].sha.slice(0, 8)} ${ago(nowMs, recent[0].at)} (a commit is progress, not proof anyone is working now)${obs.note ? '; ' + obs.note : ''}`, recent[0].at);
@@ -394,6 +394,6 @@ export function account(commitment, ev = {}) {
 export function projectAccounting(items, meta = {}) {
   const counts = Object.fromEntries(GROUPS.map(g => [g, 0]));
   for (const i of items) if (i.group && g_ok(i.group)) counts[i.group]++;
-  return { sourceTime: meta.sourceTime ?? null, sourceRevision: meta.sourceRevision ?? null, readErrors: (meta.readErrors || []).map(e => ({ source: e.source, problem: e.problem, lastGoodAt: e.lastGoodAt ?? null })), counts, items };
+  return { sourceTime: meta.sourceTime ?? null, sourceRevision: meta.sourceRevision ?? null, upstreamRevision: meta.upstreamRevision ?? null, readErrors: (meta.readErrors || []).map(e => ({ source: e.source, problem: e.problem, lastGoodAt: e.lastGoodAt ?? null })), counts, items };
 }
 const g_ok = g => GROUPS.includes(g);
