@@ -37,3 +37,40 @@ export function systemView(ev: Evaluation, m: ChecksModel): SystemView {
     : yellow ? `No red: nothing you chose clashes. ${yellow} thing${yellow === 1 ? '' : 's'} would complete this tank.` : 'All clear: nothing to fix.';
   return { verdict, red, yellow, tips: grey, areas };
 }
+
+// ---- QA40 (Nathan 12-15): short lines, and what a fix costs before it is confirmed ----
+import type { TankSetup } from '../../scene/types';
+import type { UserProfile } from '../../demand/types';
+import { demandFor } from './checks';
+
+/** the one plain line for a card: the Habitat row's own short form when it has one, else the first clause of the message */
+export function shortOf(i: Issue, m: ChecksModel): string {
+  for (const p of i.legacy) {
+    if (p.surface === 'habitat') { const s = m.habitat.cats.find(c => c.label === p.cat)?.items.find(t => t.text === p.text)?.short; if (s) return s; }
+    if (p.surface === 'habitat-warning') { const s = m.habitat.warnings.find(w => w.text === p.text)?.short; if (s) return s; }
+  }
+  const first = i.message.split(/(?<=[.;])\s|: | so /)[0];
+  return first.length > 110 ? first.slice(0, 107) + '...' : first;
+}
+
+export interface Consequence { setup: number; upkeep: number; minutes: number; known: boolean }
+/** setup cost, monthly upkeep and weekly time a fix adds, from a dry run on a copy (the same demand engine the Cost drawer reads). Prices are guesses unless overridden. */
+export function consequenceOf(S: TankSetup, p: FixPlan, P: UserProfile, active: number): Consequence {
+  try {
+    const before = demandFor(S, active, P).totals, T = structuredClone(S); p.apply(T);
+    const after = demandFor(T, active, P).totals;
+    return { setup: after.setupUsd - before.setupUsd, upkeep: after.upkeepUsdMo - before.upkeepUsdMo, minutes: after.minPerWeek - before.minPerWeek, known: true };
+  } catch { return { setup: 0, upkeep: 0, minutes: 0, known: false }; }
+}
+export const sumConsequences = (cs: Consequence[]): Consequence => ({ setup: cs.reduce((s, c) => s + c.setup, 0), upkeep: cs.reduce((s, c) => s + c.upkeep, 0), minutes: cs.reduce((s, c) => s + c.minutes, 0), known: cs.every(c => c.known) });
+
+/** several fixes applied as ONE undo step (the App applies a plan inside one store update) */
+export function combinePlans(plans: FixPlan[]): FixPlan {
+  return { kind: plans[0].kind, label: `Fix ${plans.length} things`, what: plans.map(p => p.label).join(', '), count: plans.reduce((s, p) => s + p.count, 0), ids: plans.flatMap(p => p.ids), describe: plans.map(p => p.describe).join(' '), apply: t => { for (const p of plans) p.apply(t); } };
+}
+/** the distinct fixes for a set of issues (two cards can offer the same fix) */
+export function fixesOfIssues(issues: AreaView['issues']): FixPlan[] {
+  const seen = new Set<string>(), out: FixPlan[] = [];
+  for (const i of issues) if (i.fix) { const k = `${i.fix.kind}|${i.fix.label}|${i.fix.describe}`; if (!seen.has(k)) { seen.add(k); out.push(i.fix); } }
+  return out;
+}
