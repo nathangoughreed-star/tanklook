@@ -100,20 +100,24 @@ export function parseBody(body) {
   const legacy = [...text.matchAll(LEGACY_RE)].map(m => ({ report: m[1], revision: m[2], implementation: m[3] }));
   // marker VARIANTS (e.g. `<!-- chatgpt-review: report=... -->`, NM1 on 12-11): recorded as historical evidence of a review, never a verdict, never clears a gate
   const variants = [...text.matchAll(/<!--\s*chatgpt-review:?\s+([^>]*?)-->/g)].map(m => ({ report: (/report=(\S+)/.exec(m[1]) || [])[1] || null, raw: m[0].slice(0, 200) }));
-  const exchange = [], malformed = [];
+  const exchange = [], malformed = [], claims = [], notices = [];
   for (const ln of lines) {
-    if (!/swp-exchange/.test(ln) || !/<!--/.test(ln)) continue;
+    // reviewer MALFORMED-REQUEST NOTICE `<!-- swp-exchange-malformed job= type= request= seq= reason= -->`: never a reply, never a parse error; from the trusted reviewer it stops the automatic retry
+    const mn = /<!--\s*swp-exchange-malformed\s+([^>]*?)-->/.exec(ln); if (mn) { const g = k => (new RegExp(`\\b${k}=(\\S+)`).exec(mn[1]) || [])[1] || null; notices.push({ job: g('job'), type: g('type'), request: g('request'), seq: g('seq') ? Number(g('seq')) : null, reason: g('reason') }); continue; }
+    // reviewer CLAIM line `<!-- swp-exchange-claim request=<id> seq=<n> -->` (overlapping runs): recorded, never a reply, never malformed, never a verdict
+    const cl = /<!--\s*swp-exchange-claim\s+([^>]*?)-->/.exec(ln); if (cl) { claims.push({ request: (/request=(\S+)/.exec(cl[1]) || [])[1] || null, seq: Number((/seq=(\d+)/.exec(cl[1]) || [])[1]) || null }); continue; }
+    if (!/swp-exchange(?![-\w])/.test(ln) || !/<!--/.test(ln)) continue;
     const named = { request: (/\brequest=([A-Za-z0-9._-]+)/.exec(ln) || [])[1] || null, job: (/\bjob=([A-Za-z0-9._-]+)/.exec(ln) || [])[1] || null }; // what a malformed marker NAMES, so a failed reply to a request is recognised
     const m = LINE_RE.exec(ln); if (!m) { malformed.push({ reason: 'swp-exchange marker must be on a line of its own', ...named }); continue; }
     const p = parseAttrs(m[1]); if (p.error) { malformed.push({ reason: p.error, ...named }); continue; }
     const v = validateMarker(p.attrs); if (v.ok) exchange.push(v.marker); else malformed.push({ reason: v.reason, ...named });
   }
-  return { legacy, variants, exchange, malformed };
+  return { legacy, variants, exchange, malformed, claims, notices };
 }
 /** The comment object every consumer uses (current-sync, dep-watch). `markers` stays the legacy-shaped list. */
 export function commentFromGithub(c, issue) {
   const p = parseBody(c.body || '');
-  return { id: c.id, created: c.created_at, issue, app: c.performed_via_github_app?.slug || null, author: c.user?.login || null, body: c.body || '', markers: p.legacy, variants: p.variants, exchange: p.exchange, malformed: p.malformed };
+  return { id: c.id, created: c.created_at, issue, app: c.performed_via_github_app?.slug || null, author: c.user?.login || null, body: c.body || '', claims: p.claims, notices: p.notices, markers: p.legacy, variants: p.variants, exchange: p.exchange, malformed: p.malformed };
 }
 
 // ---------- building and printing requests ----------
@@ -256,6 +260,7 @@ export async function fetchReviewComments(fetchFn = globalThis.fetch) {
 // ---------- ONE automatic retry, reconciled first (Nathan C3 2026-12-15; WORKFLOW 3a) ----------
 /** A trusted-author comment posted after the request that names it but carries no valid reply: the only OBSERVABLE sign that a review is running. */
 export function reviewActive(comments, req, submittedIso) {
+  // a trusted claim line counts as the review-active signal (wait ONE timeout, then retry: a claim from a run that died never blocks the retry)
   return comments.some(c => isTrusted(c) && Date.parse(c.created) > Date.parse(submittedIso || 0) && (c.body || '').includes(req.request) && matchResponse([c], req)?.status !== 'validated');
 }
 /** Reconcile before any retry. Order: valid reply (answered) -> review active (wait one more timeout) -> superseded seq or newer bound revision -> retry exactly once.
@@ -267,6 +272,8 @@ export function reconcile({ req, attempt = 1, delivered = true, comments = [], s
   if (m?.status === 'validated') return R({ action: 'none', state: 'answered', code: 0, escalateToNathan: false });
   // A reply from the trusted reviewer to THIS request that fails validation (wrong bind or seq, or a malformed marker) STOPS the retry: re-announcing could make the reviewer
   // review the same request twice. It is recorded as an operational issue for the coordinator to read; not escalated to Nathan automatically.
+  const notice = comments.find(c => isTrusted(c) && (c.notices || []).some(x => x.request === req.request && (!x.job || x.job === req.job) && (!x.type || x.type === req.type) && (x.seq == null || x.seq === req.seq)));
+  if (notice) return R({ action: 'none', state: 'malformed-notice', code: 24, operationalIssue: true, escalateToNathan: false, reason: `the trusted reviewer reported this request as malformed (${notice.notices[0].reason || 'no reason given'}): retry stopped, coordinator to read it (comment ${notice.id})` });
   const badMarker = comments.find(c => isTrusted(c) && (c.malformed || []).some(x => x.request === req.request && (!x.job || x.job === req.job)));
   if (m?.status === 'response' || badMarker) return R({ action: 'none', state: 'reply-invalid', code: 23, operationalIssue: true, escalateToNathan: false, reason: `the trusted reviewer replied to this request but the reply does not validate (${m?.why || badMarker.malformed[0].reason}): retry stopped, coordinator to read the reply (comment ${m?.id ?? badMarker.id})` });
   if (active && !extended) return R({ action: 'wait', state: 'awaiting response', code: 20, escalateToNathan: false });
@@ -342,7 +349,7 @@ export function readPackets(git, ref = REVIEW_BRANCH) {
 // ---------- CLI for review-submit.sh ----------
 //   node scripts/lib/exchange.mjs build-request --job J --type T --request ID --seq N --binds k:v,.. [--report P] [--supersedes X] [--timeout-min N] [--attempt 1|2] [--landed SHA]
 //   node scripts/lib/exchange.mjs header <same args> [--route R] [--phase P] [--scope S] [--procedure V]  -> the SWP-Request header text
-//   node scripts/lib/exchange.mjs reconcile <job/type/request/seq/binds/attempt/extended/report> -> JSON decision; exit 0 answered, 4 superseded, 2 blocked, 20 wait, 21 resend, 22 re-announce, 23 invalid reply (retry stopped)
+//   node scripts/lib/exchange.mjs reconcile <job/type/request/seq/binds/attempt/extended/report> -> JSON decision; exit 0 answered, 4 superseded, 2 blocked, 20 wait, 21 resend, 22 re-announce, 23 invalid reply or 24 malformed notice (retry stopped)
 //        -> prints the request marker line, then the response template line
 //   node scripts/lib/exchange.mjs max-seq --job J --type T --request ID      -> prints the highest seq already on the review branch (0 if none)
 // Exit: 0 ok, 6 invalid.

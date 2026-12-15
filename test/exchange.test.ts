@@ -288,6 +288,41 @@ describe('WORKFLOW 3a verdicts and provenance (QA-17 T6)', () => {
   });
 });
 
+describe('reviewer claim line (overlapping runs)', () => {
+  const claim = '<!-- swp-exchange-claim request=X1 seq=1 -->', rq = req('plan-review');
+  it('is ignored: no reply, not malformed, no verdict, no legacy/variant; quoted claims are invisible too', () => {
+    const p = parseBody(claim); expect(p.exchange).toEqual([]); expect(p.malformed).toEqual([]); expect(p.legacy).toEqual([]); expect(p.variants).toEqual([]);
+    expect(p.claims).toEqual([{ request: 'X1', seq: 1 }]);
+    expect(parseBody('> ' + claim).claims).toEqual([]);
+    expect(matchResponse([gh(claim)], rq)).toBeNull();
+    expect(gh(claim + '\n' + line('plan-review')).exchange).toHaveLength(1); // a real reply next to a claim still parses
+  });
+  it('does not stop the retry (not an invalid reply); at most it is the review-active signal: wait ONE timeout, then retry (a dead run never blocks)', () => {
+    const c = gh(claim, { id: 5 }); c.created = '2026-12-15T11:00:00Z';
+    expect(X.reviewActive([c], rq, '2026-12-15T10:00:00Z')).toBe(true);
+    expect(X.reconcile({ req: rq, comments: [c], delivered: true, active: true })).toMatchObject({ action: 'wait' });
+    expect(X.reconcile({ req: rq, comments: [c], delivered: true, active: true, extended: true })).toMatchObject({ action: 'reannounce' });
+    expect(X.reconcile({ req: rq, comments: [c], delivered: true })).toMatchObject({ action: 'reannounce' });
+    expect(buildExchanges({ requests: [{ ...rq, packet: 'p', submitted: new Date().toISOString() }], comments: [c], nowMs: Date.now() })[0].status).toBe('sent');
+  });
+  it('a swp-exchange-malformed notice from the TRUSTED reviewer stops the retry (own state, operational issue, not escalated); untrusted, other request or other seq does not; never a reply or parse error', () => {
+    const note = (o: any = {}, req = 'X1', extra = ' seq=1') => gh(`Request is malformed.\n<!-- swp-exchange-malformed job=yourarium type=plan-review request=${req}${extra} reason=missing-bind-base -->`, o);
+    const p = parseBody(note().body); expect(p.exchange).toEqual([]); expect(p.malformed).toEqual([]); expect(p.notices).toEqual([{ job: 'yourarium', type: 'plan-review', request: 'X1', seq: 1, reason: 'missing-bind-base' }]);
+    expect(matchResponse([note()], rq)).toBeNull();
+    expect(X.reconcile({ req: rq, comments: [note()], delivered: true })).toMatchObject({ action: 'none', state: 'malformed-notice', operationalIssue: true, escalateToNathan: false });
+    expect(X.reconcile({ req: rq, comments: [note({ author: 'someone-else' })], delivered: true }).action).toBe('reannounce');
+    expect(X.reconcile({ req: rq, comments: [note({}, 'OTHER')], delivered: true }).action).toBe('reannounce');
+    expect(X.reconcile({ req: rq, comments: [note({}, 'X1', ' seq=2')], delivered: true }).action).toBe('reannounce');
+    expect(X.reconcile({ req: rq, comments: [note()], delivered: true, active: true }).state).toBe('malformed-notice');
+    expect(X.reconcile({ req: rq, comments: [note(), gh(line('plan-review'), { id: 2 })], delivered: true }).state).toBe('answered');
+    expect(parseBody('<!-- swp-exchange-whatever x=1 -->').malformed).toEqual([]);
+  });
+  it('a malformed-request NOTICE from the reviewer (prose, no reply marker) satisfies nothing', () => {
+    const n = gh('Request X1 is malformed: missing bind base. No marker here.');
+    expect(matchResponse([n], rq)).toBeNull(); expect(parseBody(n.body).exchange).toEqual([]);
+  });
+});
+
 describe('QA-17 T8: header route/procedure, receipt vs gate, supersede-not-checked', () => {
   const m = req('plan-review');
   it('T8d/T8e: a transport kind is not a route; defaulted route or procedure is flagged in the header text; supplied ones are clean', () => {
@@ -575,6 +610,8 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     const ok = submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'research', '--request', 'R383-route-1', '--report', 'research/plan.md', '--route', 'direct']);
     expect(ok.status, ok.stderr).toBe(2);
     const txt = (rq: string) => git(['show', `origin/review/wi1-pilot:${packets().find(p => p.includes(rq))}`]);
+    for (const rq of ['R383-route-1', 'R383-res-1']) { expect(txt(rq)).toMatch(/role=request job=yourarium type=/); expect(txt(rq)).toMatch(/^Job: yourarium$/m); expect(txt(rq)).toMatch(/^SWP-Request: v=1$/m); } // only job=yourarium packets are eligible for the reviewer
+    expect(submit(['--lane', 'IMP1', '--req', 'R383', '--type', 'research', '--request', 'R383-job-x', '--report', 'research/plan.md', '--job', 'other-job']).status).toBe(6);
     expect(txt('R383-route-1')).toMatch(/Route: direct/); expect(txt('R383-route-1')).toMatch(/Procedure: 9\.9\.9/); expect(txt('R383-route-1')).not.toMatch(/^Flags:/m);
     expect(txt('R383-res-1')).toMatch(/^Flags: route-defaulted$/m); // submitted earlier without --route: procedure came from the profile, route was defaulted
     const j = JSON.parse(run('node', ['scripts/current-sync.mjs', '--json'], []).stdout);
