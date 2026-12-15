@@ -206,6 +206,18 @@ describe('projection and replay of the same evidence', () => {
     expect(a.counts).toEqual({ neglected: 1, check: 0, deferred: 0, 'no-evidence': 1 });
     expect(projectAccounting([], {}).counts).toEqual({ neglected: 0, check: 0, deferred: 0, 'no-evidence': 0 });
   });
+  it('every record gets an item: items and commitments have the same length and ids; completed always has group null; unaccounted never has', () => {
+    const a = runAccounting(g);
+    expect(a.items.length).toBe(a.commitments.length); expect(a.items.map((i: any) => i.id)).toEqual(a.commitments.map((c: any) => c.commitment.key));
+    for (const c of JSON.parse(readFileSync(new URL('./fixtures/accounting-replay.json', import.meta.url), 'utf8')).cases) { const i = account(c.commitment, c.evidence); if (i.disposition === 'completed') expect(i.group).toBe(null); if (i.disposition === 'unaccounted') expect(i.group).not.toBe(null); }
+    const broken = run({ row: row(), entry: { state: 'bogus' }, discrepancies: [] }); expect(broken.group).not.toBe(null);
+    const c2 = run({ row: row(), entry: { ...E({ state: 'finished', stage: 'live', next: 'none', action: '' }), evidence: ['x'], decision: 'optional' } });
+    expect([c2.disposition, c2.group]).toEqual(['unaccounted', 'check']); // an entry with a problem can never show as completed
+  });
+  it('"superseded" can be hand-set through the same validator (R277)', () => {
+    const cur = applyPatch({ entries: { R277: E({ state: 'finished', stage: 'closed', next: 'none', action: '' }) } }, 'R277', { state: 'superseded', stage: 'superseded', note: 'covered by R326' }, NOW).cur;
+    expect(cur.entries.R277).toMatchObject({ state: 'superseded', stage: 'superseded' });
+  });
   it('commitments are plain JSON: a round trip gives the same items; the lane share counts open commitments of the lane', () => {
     const a = runAccounting(g), back = JSON.parse(JSON.stringify(a.commitments));
     expect(back.map((c: any) => account(c.commitment, c.evidence))).toEqual(a.items);

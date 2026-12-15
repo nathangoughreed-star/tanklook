@@ -293,9 +293,11 @@ export function account(commitment, ev = {}) {
   const unattached = conflict.length ? rawCommits.length + rawFailed.length : 0;
   const extra = [];
   const item = (disposition, group, evidence, reason, since = null) => {
+    if (disposition === 'unaccounted' && !group) group = 'check'; // an unknown record is never shown as nothing-to-show
     // overlays that apply to every answer: an unreadable entry and an id conflict stay visible, whatever else is known
     if (entry && problems.length) { extra.push(`status entry ${key} is unreadable (${clip(problems.join('; '), 160)})`); if (!group || group === 'no-evidence' || group === 'deferred') group = 'check'; if (evidence === 'none') evidence = 'conflicting'; }
     if (unattached) { extra.push(`${unattached} commit(s) or failed branch(es) name ${id}, which more than one record uses (${clip(conflict.join('; '), 90)}); they are not attached to any record by guess`); if (!group || group === 'no-evidence' || group === 'deferred') group = 'check'; evidence = 'conflicting'; }
+    if (disposition === 'completed' && group) disposition = 'unaccounted'; // completed means group null: a completed record with a problem is not completed
     return { id: key, disposition, group, evidence, reason: clip([reason, ...extra].filter(Boolean).join('; '), 420), record, since };
   };
   if (!Number.isFinite(nowMs)) return item('unaccounted', 'check', 'none', 'no usable evidence.now: nothing can be dated, so nothing is concluded');

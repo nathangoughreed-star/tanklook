@@ -3,9 +3,9 @@
 import { validateEntry as validateRecord, NEXT, STATE_KEYS, STAGES } from './ledger-lib.mjs'; // ONE validator for saving and reading (R391)
 export { NEXT };
 export const STATE = STATE_KEYS; // everything a record may hold; hand-setting is limited by validatePatch
-const HAND_STATES = ['executing', 'background', 'background-job', 'dependency', 'dependency-blocked', 'capacity', 'chatgpt-review', 'nathan-decision', 'ready', 'backlog', 'finished', 'unverified'];
+const HAND_STATES = ['executing', 'background', 'background-job', 'dependency', 'dependency-blocked', 'capacity', 'chatgpt-review', 'nathan-decision', 'ready', 'backlog', 'finished', 'unverified', 'superseded', 'abandoned'];
 // stages a lane may state; queued/merged/live/closed are DERIVED from git by scripts/current-sync.mjs, never hand-set
-export const HAND_STAGES = ['proposed', 'approved', 'implementing', 'verifying', 'held'];
+export const HAND_STAGES = ['proposed', 'approved', 'implementing', 'verifying', 'held', 'superseded', 'abandoned'];
 export const PATCH_FIELDS = ['next', 'action', 'state', 'stage', 'decision', 'blocker', 'question', 'recommendation', 'reason', 'tier', 'note'];
 export const ALL_STAGES = STAGES;
 export const RETIRED_LANE_KEYS = ['status', 'state', 'verified', 'unpushed']; // dynamic lane status is derived, never hand-kept
