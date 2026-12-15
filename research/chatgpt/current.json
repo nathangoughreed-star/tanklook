@@ -1459,7 +1459,7 @@
     },
     "R277": {
       "next": "none",
-      "state": "abandoned",
+      "state": "finished",
       "stage": "closed",
       "action": "",
       "note": "superseded by R326, not dropped (reader check 12-15). \"superseded\" is refused by the save check until R391 lands; set it back then",
