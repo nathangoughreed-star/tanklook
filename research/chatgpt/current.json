@@ -1159,19 +1159,16 @@
       ]
     },
     "R386": {
-      "next": "nathan",
-      "state": "nathan-decision",
+      "next": "claude",
+      "state": "executing",
       "stage": "proposed",
       "blocker": null,
-      "action": "carry R386-plan-1.md to ChatGPT, and say if the pictured design is what you want",
-      "verified": "2026-12-15T21:20:22Z",
-      "decision": "blocking",
-      "question": "Is the Keep list as pictured what you want? Please also give ChatGPT the plan review request R386-plan-1.md.",
-      "recommendation": "Yes to the look; nothing is built until the plan review is answered.",
-      "reason": "design and pictures in research/design/R386",
+      "action": "Correct the Keep list plan once for the five review findings, then bring it to Nathan for his yes to build",
+      "verified": "2026-12-15T21:28:58Z",
       "tier": 1,
       "evidence": [
-        "research/design/R386-keep-tree.md"
+        "research/design/R386-keep-tree.md",
+        "research/design/R386-plan-1-review-2026-12-15.md"
       ]
     },
     "R268": {
@@ -1751,20 +1748,17 @@
       ]
     },
     "R391": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "blocking",
-      "action": "authorize the build, or change the plan",
-      "question": "Build the commitment accounting as corrected after the ChatGPT review?",
-      "recommendation": "Yes.",
-      "reason": "plan review processed, all five ACTION findings fixed; result review follows the build",
+      "next": "claude",
+      "state": "executing",
+      "stage": "implementing",
+      "action": "Build the accounting function, one validator and the status output; then result review",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-15T21:23:39Z",
+      "verified": "2026-12-15T21:28:58Z",
       "evidence": [
+        "research/audits/R391-plan-2-review-2026-12-15.md",
         "research/audits/accounting-rule-plan-2026-12-15.md",
-        "research/audits/R391-plan-2-review-2026-12-15.md"
+        "research/decisions.md"
       ]
     },
     "R392": {
