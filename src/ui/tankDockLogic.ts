@@ -57,10 +57,23 @@ const bandRow = (id: string, band: TankBand, title: string, opts: DockOpt[]): Do
   return { id, band, title, opts, n: opts.length, ...(p.length ? { lo: Math.min(...p), hi: Math.max(...p) } : {}) };
 };
 
+const plain = (s: string) => s.toLowerCase().replace(/[-_,/"'()]+/g, ' ');
+/** R390: the tank search, word by word in any order ("60 gallon breeder", "breeder 60", "petco 40"). A number is matched whole (60 is not 160); a number with gal / gallon is the tank's gallons. */
+export function tankSearch(q: string): (text: string, gal?: number) => boolean {
+  const words = plain(q).replace(/(\d(?:\.\d+)?)\s*(?:g|gals?|gallons?)(?=\s|$)/g, '$1gal').split(/\s+/).filter(Boolean);
+  const tests = words.map(w => {
+    const n = /^(\d+(?:\.\d+)?)(gal)?$/.exec(w);
+    if (!n) { const t = /^(gallons?|gals)$/.test(w) ? 'gal' : w; return (s: string) => s.includes(t); }
+    const num = n[1].replace('.', '\\.'), re = new RegExp(`(^|[^\\d.])${num}(?!\\d)${n[2] ? '\\s*(us )?gal' : ''}`);
+    return (s: string, gal?: number) => re.test(s) || (!!n[2] && gal != null && Math.abs(gal - +n[1]) < 0.5);
+  });
+  return (text, gal) => { const s = plain(text); return tests.every(t => t(s, gal)); };
+}
+
 /** The picker's rows for a kind and a search: two groups (a bare tank; kits and bundles), each in size bands, each size smallest first with its products beneath. */
 export function dockGroups(kind: SetupKind, q = '', now = Date.now()): DockGroup[] {
-  const needle = q.trim().toLowerCase();
-  const hit = (m: TankModel) => !needle || [m.name, m.shape, ...(m.tags ?? []), ...(m.variants ?? []).flatMap(v => [v.brand, v.line ?? ''])].join(' ').toLowerCase().includes(needle);
+  const match = tankSearch(q), hit = (m: TankModel, v?: TankVariant) => match([m.name, m.shape, ...(m.tags ?? []), ...(v ? [variantName(v), v.brand, v.line ?? ''] : [])].join(' '), m.ratedGal);
+  const row = (m: TankModel, v?: TankVariant) => hit(m, v) ? [mk(m, v)] : [];
   const mk = (m: TankModel, v?: TankVariant): DockOpt => {
     const dims = v ? dimsInches({ L: v.L_in * 25.4, D: v.D_in * 25.4, H: v.H_in * 25.4 }) : dimsInches(m.outer);
     return v ? { key: optKey(m, v), m, v, name: variantName(v), gal: m.ratedGal, dims, usd: variantUsd(v, now), typical: false, range: finishedRange(m.id, kind) }
@@ -68,12 +81,12 @@ export function dockGroups(kind: SetupKind, q = '', now = Date.now()): DockGroup
   };
   const tank = new Map<TankBand, DockOpt[]>(), kit = new Map<TankBand, DockOpt[]>();
   const add = (g: Map<TankBand, DockOpt[]>, b: TankBand, ...o: DockOpt[]) => g.set(b, [...(g.get(b) ?? []), ...o]);
-  for (const m of TANK_MODELS.filter(x => offers(x, kind) && hit(x)).sort((a, c) => a.ratedGal - c.ratedGal)) {
+  for (const m of TANK_MODELS.filter(x => offers(x, kind)).sort((a, c) => a.ratedGal - c.ratedGal)) {
     const vs = m.variants ?? [];
-    if (modelIsBundle(m)) add(kit, m.band, mk(m), ...vs.map(v => mk(m, v)));
+    if (modelIsBundle(m)) add(kit, m.band, ...row(m), ...vs.flatMap(v => row(m, v)));
     else {
-      add(tank, m.band, mk(m), ...vs.filter(v => !isBundle(v)).map(v => mk(m, v)));
-      for (const v of vs.filter(isBundle)) add(kit, m.band, mk(m, v));
+      add(tank, m.band, ...row(m), ...vs.filter(v => !isBundle(v)).flatMap(v => row(m, v)));
+      for (const v of vs.filter(isBundle)) add(kit, m.band, ...row(m, v));
     }
   }
   const bands = (id: string, g: Map<TankBand, DockOpt[]>) => BANDS.filter(([b]) => g.get(b)?.length).map(([b, t]) => bandRow(`${id}:${b}`, b, t, g.get(b)!));
