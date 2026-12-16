@@ -146,7 +146,10 @@ export interface PulseCtl {
   active(i: number): boolean;
   start(i: number, dphi: number, yaw: number, speed: number, force?: boolean): void;
   /** BH5: stop an active pulse at once (an obstacle or glass came within reach mid-pulse; the ordinary fast turn takes over) */
-  cancel(i: number): void;
+  /** `why` (debug only, never read by the sim): bit 1 = K >= 0.3 near something, 2 = ovOn, 4 = not free */
+  cancel(i: number, why?: number): void;
+  /** R279 1b (flag ?pulsecalm only): called once per step for every flagged fish so a cut-short pulse's drawn body can relax; absent = nothing */
+  tick?(i: number, dt: number): void;
   /** how many pulses were cut short (dev counter) */
   cut?: number;
   step(i: number, dt: number): void;

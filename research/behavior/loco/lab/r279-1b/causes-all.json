@@ -1,0 +1,470 @@
+{
+ "old": {
+  "seeds": 10,
+  "fishMin": 492,
+  "popsPerFishMin": {
+   "mean": 0,
+   "sd": 0,
+   "ci95": 0
+  },
+  "kinksPerFishMin": {
+   "mean": 0,
+   "sd": 0,
+   "ci95": 0
+  },
+  "kinkThrBL": 0.06,
+  "kink2ndDiffBL": {
+   "p99": 0.00789999999999999,
+   "p999": 0.012099999999999972,
+   "max": 0.026300000000000018
+  },
+  "cancelsPerFishMin": {
+   "mean": 0,
+   "sd": 0,
+   "ci95": 0
+  },
+  "popClass": {
+   "cancel": {
+    "n": 0,
+    "perFishMin": 0,
+    "share": 0
+   },
+   "pulsestart": {
+    "n": 0,
+    "perFishMin": 0,
+    "share": 0
+   },
+   "pulseend": {
+    "n": 0,
+    "perFishMin": 0,
+    "share": 0
+   },
+   "calm": {
+    "n": 0,
+    "perFishMin": 0,
+    "share": 0
+   },
+   "other": {
+    "n": 0,
+    "perFishMin": 0,
+    "share": 0
+   }
+  },
+  "popSizeBL": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "tipDeltaPerFrameBL": {
+   "p50": 0.0058,
+   "p99": 0.024299999999999995,
+   "p999": 0.032900000000000006,
+   "max": 0.055900000000000005
+  },
+  "cancel": null
+ },
+ "D": {
+  "seeds": 10,
+  "fishMin": 492,
+  "popsPerFishMin": {
+   "mean": 9.36,
+   "sd": 1.09,
+   "ci95": 0.78
+  },
+  "kinksPerFishMin": {
+   "mean": 18.95,
+   "sd": 1.39,
+   "ci95": 0.99
+  },
+  "kinkThrBL": 0.06,
+  "kink2ndDiffBL": {
+   "p99": 0.024399999999999977,
+   "p999": 0.1893,
+   "max": 0.7402
+  },
+  "cancelsPerFishMin": {
+   "mean": 10.84,
+   "sd": 0.83,
+   "ci95": 0.6
+  },
+  "popClass": {
+   "cancel": {
+    "n": 2567,
+    "perFishMin": 5.221,
+    "share": 0.558
+   },
+   "pulsestart": {
+    "n": 688,
+    "perFishMin": 1.399,
+    "share": 0.15
+   },
+   "pulseend": {
+    "n": 443,
+    "perFishMin": 0.901,
+    "share": 0.096
+   },
+   "calm": {
+    "n": 657,
+    "perFishMin": 1.336,
+    "share": 0.143
+   },
+   "other": {
+    "n": 245,
+    "perFishMin": 0.498,
+    "share": 0.053
+   }
+  },
+  "popSizeBL": {
+   "p50": 0.12209999999999999,
+   "p90": 0.2209,
+   "max": 0.632
+  },
+  "tipDeltaPerFrameBL": {
+   "p50": 0.0057,
+   "p99": 0.030299999999999994,
+   "p999": 0.1335,
+   "max": 0.632
+  },
+  "cancel": {
+   "n": 5332,
+   "visibleA_gt_0_25": 1977,
+   "visiblePerFishMin": 4.02,
+   "tipJumpBL": {
+    "p50": 0.15,
+    "p90": 0.3471
+   },
+   "pulsesStarted": 4801,
+   "cancelShareOfPulses": 1.11,
+   "whyBits": {
+    "1": 5323,
+    "4": 6,
+    "5": 3
+   },
+   "ageMs": {
+    "p10": 0,
+    "p50": 16.666666666666668,
+    "p90": 83.33333333333333
+   },
+   "A": {
+    "p10": 0,
+    "p50": 0.20210115782385096,
+    "p90": 0.9111600974892908
+   },
+   "oneFrameBdeg": {
+    "p50": 38.45,
+    "p90": 74.77
+   },
+   "oneFrameCalm": {
+    "p50": 0.509,
+    "p90": 0.737
+   },
+   "steerReversedWithin300ms": {
+    "reversedWithin300ms": 777,
+    "n": 5332
+   }
+  }
+ },
+ "Dcalm": {
+  "seeds": 10,
+  "fishMin": 492,
+  "popsPerFishMin": {
+   "mean": 13.35,
+   "sd": 1.34,
+   "ci95": 0.96
+  },
+  "kinksPerFishMin": {
+   "mean": 27.44,
+   "sd": 2.24,
+   "ci95": 1.6
+  },
+  "kinkThrBL": 0.06,
+  "kink2ndDiffBL": {
+   "p99": 0.04219999999999999,
+   "p999": 0.1863,
+   "max": 0.393
+  },
+  "cancelsPerFishMin": {
+   "mean": 10.84,
+   "sd": 0.83,
+   "ci95": 0.6
+  },
+  "popClass": {
+   "cancel": {
+    "n": 1183,
+    "perFishMin": 2.406,
+    "share": 0.18
+   },
+   "pulsestart": {
+    "n": 960,
+    "perFishMin": 1.953,
+    "share": 0.146
+   },
+   "pulseend": {
+    "n": 3494,
+    "perFishMin": 7.106,
+    "share": 0.532
+   },
+   "calm": {
+    "n": 682,
+    "perFishMin": 1.387,
+    "share": 0.104
+   },
+   "other": {
+    "n": 246,
+    "perFishMin": 0.5,
+    "share": 0.037
+   }
+  },
+  "popSizeBL": {
+   "p50": 0.127,
+   "p90": 0.189,
+   "max": 0.2443
+  },
+  "tipDeltaPerFrameBL": {
+   "p50": 0.0058,
+   "p99": 0.034300000000000004,
+   "p999": 0.1613,
+   "max": 0.2443
+  },
+  "cancel": {
+   "n": 5332,
+   "visibleA_gt_0_25": 1977,
+   "visiblePerFishMin": 4.02,
+   "tipJumpBL": {
+    "p50": 0.0023000000000000034,
+    "p90": 0.0058
+   },
+   "pulsesStarted": 4801,
+   "cancelShareOfPulses": 1.11,
+   "whyBits": {
+    "1": 5323,
+    "4": 6,
+    "5": 3
+   },
+   "ageMs": {
+    "p10": 0,
+    "p50": 16.666666666666668,
+    "p90": 83.33333333333333
+   },
+   "A": {
+    "p10": 0,
+    "p50": 0.20210115782385096,
+    "p90": 0.9111600974892908
+   },
+   "oneFrameBdeg": {
+    "p50": 0,
+    "p90": 0
+   },
+   "oneFrameCalm": {
+    "p50": 0.044999999999999984,
+    "p90": 0.07799999999999996
+   },
+   "steerReversedWithin300ms": {
+    "reversedWithin300ms": 3011,
+    "n": 5332
+   }
+  }
+ },
+ "Dbend": {
+  "seeds": 10,
+  "fishMin": 492,
+  "popsPerFishMin": {
+   "mean": 8.4,
+   "sd": 0.81,
+   "ci95": 0.58
+  },
+  "kinksPerFishMin": {
+   "mean": 17.7,
+   "sd": 1.67,
+   "ci95": 1.19
+  },
+  "kinkThrBL": 0.06,
+  "kink2ndDiffBL": {
+   "p99": 0.019799999999999998,
+   "p999": 0.1785,
+   "max": 0.6951
+  },
+  "cancelsPerFishMin": {
+   "mean": 11.22,
+   "sd": 1.2,
+   "ci95": 0.85
+  },
+  "popClass": {
+   "cancel": {
+    "n": 2386,
+    "perFishMin": 4.853,
+    "share": 0.577
+   },
+   "pulsestart": {
+    "n": 616,
+    "perFishMin": 1.253,
+    "share": 0.149
+   },
+   "pulseend": {
+    "n": 416,
+    "perFishMin": 0.846,
+    "share": 0.101
+   },
+   "calm": {
+    "n": 508,
+    "perFishMin": 1.033,
+    "share": 0.123
+   },
+   "other": {
+    "n": 206,
+    "perFishMin": 0.419,
+    "share": 0.05
+   }
+  },
+  "popSizeBL": {
+   "p50": 0.11729999999999996,
+   "p90": 0.21939999999999998,
+   "max": 0.5912000000000001
+  },
+  "tipDeltaPerFrameBL": {
+   "p50": 0.005700000000000004,
+   "p99": 0.0297,
+   "p999": 0.1234,
+   "max": 0.5912000000000001
+  },
+  "cancel": {
+   "n": 5517,
+   "visibleA_gt_0_25": 1898,
+   "visiblePerFishMin": 3.86,
+   "tipJumpBL": {
+    "p50": 0.1424,
+    "p90": 0.3311
+   },
+   "pulsesStarted": 4764,
+   "cancelShareOfPulses": 1.16,
+   "whyBits": {
+    "1": 5499,
+    "4": 11,
+    "5": 7
+   },
+   "ageMs": {
+    "p10": 0,
+    "p50": 16.666666666666668,
+    "p90": 83.33333333333333
+   },
+   "A": {
+    "p10": 0,
+    "p50": 0.1926049612956035,
+    "p90": 0.9101817509595506
+   },
+   "oneFrameBdeg": {
+    "p50": 39.09,
+    "p90": 76.56
+   },
+   "oneFrameCalm": {
+    "p50": 0.5820000000000001,
+    "p90": 0.738
+   },
+   "steerReversedWithin300ms": {
+    "reversedWithin300ms": 820,
+    "n": 5517
+   }
+  }
+ },
+ "Dbendcalm": {
+  "seeds": 10,
+  "fishMin": 492,
+  "popsPerFishMin": {
+   "mean": 12.38,
+   "sd": 1.28,
+   "ci95": 0.92
+  },
+  "kinksPerFishMin": {
+   "mean": 26.18,
+   "sd": 2.52,
+   "ci95": 1.8
+  },
+  "kinkThrBL": 0.06,
+  "kink2ndDiffBL": {
+   "p99": 0.038599999999999995,
+   "p999": 0.18680000000000002,
+   "max": 0.39720000000000005
+  },
+  "cancelsPerFishMin": {
+   "mean": 11.22,
+   "sd": 1.2,
+   "ci95": 0.85
+  },
+  "popClass": {
+   "cancel": {
+    "n": 1055,
+    "perFishMin": 2.146,
+    "share": 0.173
+   },
+   "pulsestart": {
+    "n": 826,
+    "perFishMin": 1.68,
+    "share": 0.136
+   },
+   "pulseend": {
+    "n": 3470,
+    "perFishMin": 7.058,
+    "share": 0.57
+   },
+   "calm": {
+    "n": 510,
+    "perFishMin": 1.037,
+    "share": 0.084
+   },
+   "other": {
+    "n": 226,
+    "perFishMin": 0.46,
+    "share": 0.037
+   }
+  },
+  "popSizeBL": {
+   "p50": 0.125,
+   "p90": 0.19210000000000002,
+   "max": 0.2452
+  },
+  "tipDeltaPerFrameBL": {
+   "p50": 0.0058,
+   "p99": 0.0324,
+   "p999": 0.1564,
+   "max": 0.2452
+  },
+  "cancel": {
+   "n": 5517,
+   "visibleA_gt_0_25": 1898,
+   "visiblePerFishMin": 3.86,
+   "tipJumpBL": {
+    "p50": 0.0023999999999999994,
+    "p90": 0.0050000000000000044
+   },
+   "pulsesStarted": 4764,
+   "cancelShareOfPulses": 1.16,
+   "whyBits": {
+    "1": 5499,
+    "4": 11,
+    "5": 7
+   },
+   "ageMs": {
+    "p10": 0,
+    "p50": 16.666666666666668,
+    "p90": 83.33333333333333
+   },
+   "A": {
+    "p10": 0,
+    "p50": 0.1926049612956035,
+    "p90": 0.9101817509595506
+   },
+   "oneFrameBdeg": {
+    "p50": 0,
+    "p90": 0
+   },
+   "oneFrameCalm": {
+    "p50": 0.036000000000000004,
+    "p90": 0.07800000000000001
+   },
+   "steerReversedWithin300ms": {
+    "reversedWithin300ms": 3038,
+    "n": 5517
+   }
+  }
+ }
+}
