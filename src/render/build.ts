@@ -28,7 +28,7 @@ import { hoodOf } from '../data/hoods';
 import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
 import { FX } from './fx';
-import { roomContact } from './roomLight';
+import { formColors, roomContact } from './roomLight';
 import { sb2, gapShade, gapMatchColour, glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
 import { snailAspect } from '../art/snails';
 import { fishTL, getSpecies, leafUp, needsWater, speciesOf, type Species } from '../data/species';
@@ -126,12 +126,15 @@ const at = (p: P, y: number): [number, number, number] => [p[0], y, -p[1]];
 /** Triangles from quads / fans, with material groups, as one BufferGeometry. */
 class Tris {
   pos: number[] = []; uv: number[] = []; groups: number[] = [];
-  tri(a: number[], b: number[], c: number[], g = 0, uv?: number[][]) {
+  /** ER1 (roomform door gap): per-vertex distance (mm) to the nearest edge of a door front; 1e6 elsewhere. Only kept when `hasEdge`. */
+  edge: number[] = []; hasEdge = false;
+  tri(a: number[], b: number[], c: number[], g = 0, uv?: number[][], e?: number[]) {
     this.pos.push(...a, ...b, ...c); this.groups.push(g);
     if (uv) this.uv.push(...uv[0], ...uv[1], ...uv[2]);
+    if (this.hasEdge) this.edge.push(...(e ?? [1e6, 1e6, 1e6]));
   }
-  quad(a: number[], b: number[], c: number[], d: number[], g = 0, uv?: number[][]) {
-    this.tri(a, b, c, g, uv && [uv[0], uv[1], uv[2]]); this.tri(a, c, d, g, uv && [uv[0], uv[2], uv[3]]);
+  quad(a: number[], b: number[], c: number[], d: number[], g = 0, uv?: number[][], e?: number[]) {
+    this.tri(a, b, c, g, uv && [uv[0], uv[1], uv[2]], e && [e[0], e[1], e[2]]); this.tri(a, c, d, g, uv && [uv[0], uv[2], uv[3]], e && [e[0], e[2], e[3]]);
   }
   geometry() {
     const geo = new THREE.BufferGeometry();
@@ -139,21 +142,62 @@ class Tris {
     if (this.uv.length) geo.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
     let start = 0;
     for (let i = 1; i <= this.groups.length; i++) if (i === this.groups.length || this.groups[i] !== this.groups[start]) { geo.addGroup(start * 3, (i - start) * 3, this.groups[start]); start = i; }
+    if (this.hasEdge) geo.setAttribute('edge', new THREE.Float32BufferAttribute(this.edge, 1));
     geo.computeVertexNormals();
     return geo;
   }
+}
+
+/** ER1 (fx roomform): the soft door gap. A door front is cut finer toward its edges and each vertex there is darkened a little: a narrow, soft tone step, not a line. */
+const DOOR_EDGE = { gain: 0.65, reach: 30 };
+const edgeBreaks = (len: number) => { const r = DOOR_EDGE.reach; if (len < 2.5 * r) return [0, len]; const k = [0, r * 0.25, r * 0.6, r]; return [...k, ...k.slice(0, 3).reverse().map(x => len - x), len].filter((x, i, a) => i === 0 || x > a[i - 1] + 0.01); };
+/** Multiplier for a vertex `d` mm from a door edge: 1 - gain at the edge, 1 from `reach` in, smooth in between. */
+export const doorEdgeK = (d: number, gain = (globalThis as { __gbDoorGain?: number }).__gbDoorGain ?? DOOR_EDGE.gain) => { const t = Math.min(1, Math.max(0, d / DOOR_EDGE.reach)); return 1 - gain * (1 - t * t * (3 - 2 * t)); }; // __gbDoorGain: dev A/B switch (0 = no gap) for scripts/vf-shots.mjs --init
+function applyDoorEdge(geo: THREE.BufferGeometry, cols: ArrayLike<number> & { [i: number]: number }) {
+  const e = geo.getAttribute('edge'); if (!e) return;
+  for (let i = 0; i < e.count; i++) { const k = doorEdgeK(e.getX(i)); cols[i * 3] *= k; cols[i * 3 + 1] *= k; cols[i * 3 + 2] *= k; }
+}
+/** A box whose +z face (a door or panel front) is cut like a door front; the other five faces as BoxGeometry. */
+/** The soft door gap (fx roomform) applies to door FRONTS only (thin, large, and marked `door` by the caller): not back panels, side panels, shelves or raised-panel insets. __gbDoorAll: dev A/B switch = the first rule (any thin large box). */
+export const isDoorFront = (w: number, h: number, d: number, door: boolean) => (door || !!(globalThis as { __gbDoorAll?: boolean }).__gbDoorAll) && d <= 24 && w >= 120 && h >= 120;
+function fineBox(w: number, h: number, d: number) {
+  const g0 = new THREE.BoxGeometry(w, h, d).toNonIndexed(), p0 = g0.attributes.position, n0 = g0.attributes.normal, pos: number[] = [], nor: number[] = [], edge: number[] = [];
+  for (let i = 0; i < p0.count; i += 3) {
+    if (n0.getZ(i) > 0.5) continue;
+    for (let k = 0; k < 3; k++) { pos.push(p0.getX(i + k), p0.getY(i + k), p0.getZ(i + k)); nor.push(n0.getX(i + k), n0.getY(i + k), n0.getZ(i + k)); edge.push(1e6); }
+  }
+  const bx = edgeBreaks(w), by = edgeBreaks(h), z = d / 2, V = (u: number, v: number) => { pos.push(u - w / 2, v - h / 2, z); nor.push(0, 0, 1); edge.push(Math.min(u, w - u, v, h - v)); };
+  for (let i = 0; i < bx.length - 1; i++) for (let j = 0; j < by.length - 1; j++) {
+    const u0 = bx[i], u1 = bx[i + 1], v0 = by[j], v1 = by[j + 1];
+    V(u0, v0); V(u1, v0); V(u1, v1); V(u0, v0); V(u1, v1); V(u0, v1);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('edge', new THREE.Float32BufferAttribute(edge, 1));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(pos.length / 3 * 2).fill(0), 2));
+  return g;
 }
 
 /**
  * A wall of thickness between polylines `inner` and `outer` (same length), from y0 to y1: group 0 = the two big faces,
  * group 1 = the top, bottom and end strips (the glass edge). Closed = a full ring with no ends.
  */
-function wallGeometry(inner: P[], outer: P[], y0: number, y1: number, closed = false) {
-  const t = new Tris(), n = inner.length;
+function wallGeometry(inner: P[], outer: P[], y0: number, y1: number, closed = false, doorEdge = false) {
+  const t = new Tris(), n = inner.length; t.hasEdge = doorEdge;
+  const S = doorEdge ? outer.slice(1).reduce((acc, p, i) => acc + Math.hypot(p[0] - outer[i][0], p[1] - outer[i][1]), 0) : 0, bs = doorEdge ? edgeBreaks(S) : [], bys = doorEdge ? edgeBreaks(y1 - y0) : [];
+  let s0 = 0;
   for (let i = 0; i < n - 1; i++) {
     const a = inner[i], b = inner[i + 1], c = outer[i], d = outer[i + 1];
     // wound so every face points out of the solid (front faces only are drawn)
-    t.quad(at(a, y0), at(a, y1), at(b, y1), at(b, y0), 0); t.quad(at(c, y0), at(d, y0), at(d, y1), at(c, y1), 0);
+    t.quad(at(a, y0), at(a, y1), at(b, y1), at(b, y0), 0);
+    if (!doorEdge) t.quad(at(c, y0), at(d, y0), at(d, y1), at(c, y1), 0);
+    else { // ER1: the door's front face as a grid, finer toward its edges, with the distance to the nearest edge per vertex
+      const L = Math.hypot(d[0] - c[0], d[1] - c[1]), us = [0, ...bs.filter(b0 => b0 > s0 + 1 && b0 < s0 + L - 1).map(b0 => b0 - s0), L], pt = (u: number, y: number) => at([c[0] + (d[0] - c[0]) * u / L, c[1] + (d[1] - c[1]) * u / L], y);
+      const ed = (u: number, y: number) => Math.min(s0 + u, S - s0 - u, y - y0, y1 - y);
+      for (let j = 0; j < us.length - 1; j++) for (let r = 0; r < bys.length - 1; r++) {
+        const ua = us[j], ub = us[j + 1], ya = y0 + bys[r], yb = y0 + bys[r + 1];
+        t.quad(pt(ua, ya), pt(ub, ya), pt(ub, yb), pt(ua, yb), 0, undefined, [ed(ua, ya), ed(ub, ya), ed(ub, yb), ed(ua, yb)]);
+      }
+      s0 += L;
+    }
     t.quad(at(a, y1), at(c, y1), at(d, y1), at(b, y1), 1); t.quad(at(a, y0), at(b, y0), at(d, y0), at(c, y0), 1);
   }
   if (!closed) { t.quad(at(inner[0], y0), at(outer[0], y0), at(outer[0], y1), at(inner[0], y1), 1); t.quad(at(inner[n - 1], y0), at(inner[n - 1], y1), at(outer[n - 1], y1), at(outer[n - 1], y0), 1); }
@@ -180,7 +224,11 @@ const ringLines = (ring: P[], y: number) => ring.flatMap((p, i) => [...at(p, y),
 
 
 /** The thin black line drawn on glass edges (render.edges). */
-const glassLine = () => new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false });
+const glassLine = () => {
+  const m = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false });
+  if (FX.noink) m.visible = false; // ER1 (fx noink): the black glass edge lines are not drawn (three skips an invisible material: no draw call)
+  return m;
+};
 
 /**
  * A sphere's silhouette line, in the glass-edge colour: dark where the view grazes the surface (normal from `centre`
@@ -486,7 +534,16 @@ export const STAND_FINISHES: Record<TankSetup['stand']['finish'], { label: strin
 };
 
 /** Box faces in BoxGeometry order (+x, -x, +y, -y, +z, -z), shaded so it reads as 3D; lit as a room surface. */
-function shadedBox(w: number, h: number, d: number, color: number, grain?: Grain) {
+function shadedBox(w: number, h: number, d: number, color: number, grain?: Grain, door = false) {
+  if (FX.roomform) { // ER1 (fx roomform): soft daylight form in vertex colours, one material (not six), tall parts split in height so the foot / head ramps show
+    const tex = grain && woodTexture(grain.finish, grain.soft), panel = isDoorFront(w, h, d, door), geo = panel ? fineBox(w, h, d) : new THREE.BoxGeometry(w, h, d, 1, h > 200 ? Math.min(8, Math.ceil(h / 120)) : 1, 1); // panel: a door or panel front (thin, large): soft gap at its edges
+    const c = new THREE.Color(color).multiplyScalar(tex ? 1 / tex.userData.mean : 1);
+    if (tex) applyGrainUV(geo, grain!);
+    const fc = formColors(geo, c); if (panel) applyDoorEdge(geo, fc);
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(fc, 3)); geo.clearGroups();
+    const m = new THREE.Mesh(geo, basic(0xffffff, tex ? { vertexColors: true, map: tex } : { vertexColors: true })); m.userData.room = true;
+    return ink(m, color);
+  }
   const tex = grain && woodTexture(grain.finish, grain.soft), geo = new THREE.BoxGeometry(w, h, d);
   const c = new THREE.Color(color).multiplyScalar(tex ? 1 / tex.userData.mean : 1), k = [0.78, 0.78, 1.08, 0.5, 0.95, 0.7];
   if (tex) applyGrainUV(geo, grain!);
@@ -501,8 +558,11 @@ function shadedBox(w: number, h: number, d: number, color: number, grain?: Grain
  * top's curved side gets one too), in a dark shade of the piece's colour. The faces are pushed back a little so the
  * crease lines win the depth test.
  */
+/** A colour scaled by k (ER1 roomform: door / carcass tone separation). */
+const tone = (c: number, k: number) => new THREE.Color(c).multiplyScalar(k).getHex();
 const inkMats = new Map<number, [THREE.LineBasicMaterial, THREE.ShaderMaterial]>();
 function ink(m: THREE.Mesh, color: number) {
+  if (FX.noink) return m; // ER1 (fx noink): no crease lines, no silhouette hull, faces not pushed back
   let mats = inkMats.get(color);
   if (!mats) {
     const c = new THREE.Color(color).multiplyScalar(0.35), cs = c.clone().convertLinearToSRGB(); // the hull shader writes cs as is (display values)
@@ -528,7 +588,8 @@ function shadedPrism(ring: P[], y0: number, y1: number, color: number, grain?: G
 function shadedSolid(geo: THREE.BufferGeometry, color: number, grain?: Grain) {
   const tex = grain && woodTexture(grain.finish, grain.soft), n = geo.attributes.normal, c = new THREE.Color(color).multiplyScalar(tex ? 1 / tex.userData.mean : 1), cols: number[] = [];
   if (tex) applyGrainUV(geo, grain!);
-  for (let i = 0; i < n.count; i++) {
+  if (FX.roomform) { const fc = formColors(geo, c); applyDoorEdge(geo, fc); cols.push(...fc); } // ER1 (fx roomform)
+  else for (let i = 0; i < n.count; i++) {
     const ny = n.getY(i), nz = n.getZ(i), k = ny > 0.5 ? 1.08 : ny < -0.5 ? 0.5 : 0.78 + nz * (nz > 0 ? 0.17 : 0.08);
     cols.push(c.r * k, c.g * k, c.b * k);
   }
@@ -552,7 +613,7 @@ function addStand(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const custom = S.stand.style === 'custom', ring = custom ? tableRing(T, S.stand.table) : offsetRing(T, t); // custom: the table's top and placement, built as a cabinet
   const runs = custom ? dirs.flatMap(d => edgeRuns(ring, d)) : dirs.flatMap(d => facingRuns(T, t, d));
   if (tankView.standOpen) { addOpenCabinet(sc, ring, dirs, runs, top, h, fin.color, wf); return; }
-  sc.add(shadedPrism(ring, top - h, top, fin.color, { finish: wf, seed: 1 }));
+  sc.add(shadedPrism(ring, top - h, top, FX.roomform ? tone(fin.color, 0.7) : fin.color, { finish: wf, seed: 1 }));
   addDoors(sc, runs, top, h, fin.color, wf);
 }
 
@@ -571,7 +632,7 @@ function addOpenCabinet(sc: THREE.Scene, ring: P[], dirs: P[], runs: P[][], top:
       // the door from its hinge: along the run (k = +1 from the left end, -1 from the right), turned `swing` outward
       const hx = r[0][0] + e[0] * hs, hd = r[0][1] + e[1] * hs, c = Math.cos(swing), s = Math.sin(swing);
       const dir: P = [k * e[0] * c + n[0] * s, k * e[1] * c + n[1] * s], mid: P = [hx + dir[0] * w / 2 + n[0] * DOOR_T / 2, hd + dir[1] * w / 2 + n[1] * DOOR_T / 2];
-      const door = shadedBox(w, dy1 - dy0, DOOR_T, color, { finish: wf, vertical: true, seed: 40 + di++ });
+      const door = shadedBox(w, dy1 - dy0, DOOR_T, color, { finish: wf, vertical: true, seed: 40 + di++ }, true);
       door.position.set(mid[0], (dy0 + dy1) / 2, -mid[1]); door.rotation.y = Math.atan2(dir[1], dir[0]); door.userData.openDoor = true; sc.add(door);
     }
   }
@@ -618,7 +679,7 @@ function addDoors(sc: THREE.Scene, runs: P[][], top: number, h: number, color: n
     const len = runLength(r); if (len < 2 * inset + 40) continue;
     for (const [s0, s1, hs] of [[inset, len / 2 - gap, len / 2 - 45], [len / 2 + gap, len - inset, len / 2 + 45]]) {
       const back = subRun(r, s0, s1), face = proud(back, DOOR_T), line = proud(back, DOOR_T + 0.6);
-      sc.add(shadedSolid(wallGeometry(back, face, y0, y1), color, { finish: wf, vertical: true, seed: 20 + di++ }));
+      sc.add(shadedSolid(wallGeometry(back, face, y0, y1, false, FX.roomform), FX.roomform ? tone(color, 1.04) : color, { finish: wf, vertical: true, seed: 20 + di++ })); // roomform: the doors a little lighter than the carcass behind them (the drawn seam lines are not there to separate them)
       for (const y of [y0, y1]) for (let i = 0; i < line.length - 1; i++) pts.push(...at(line[i], y), ...at(line[i + 1], y));
       for (const p of [line[0], line[line.length - 1]]) pts.push(...at(p, y1), ...at(p, y0));
       if (hs - 6 < s0 || hs + 6 > s1) continue;
@@ -626,7 +687,7 @@ function addDoors(sc: THREE.Scene, runs: P[][], top: number, h: number, color: n
       const hd = shadedSolid(wallGeometry(hb, proud(hb, 22), hy0, hy1), HANDLE); hd.userData.handle = true; sc.add(hd); // click box: interact/doorBox.ts
     }
   }
-  sc.add(lines(pts, seam, 0.8));
+  if (!FX.noink) sc.add(lines(pts, seam, 0.8));
 }
 
 const DOOR_T = 18, HANDLE = 0x9a9ea4; // overlay door thickness (mm); brushed-steel bar handles
@@ -983,14 +1044,35 @@ function addPerson(sc: THREE.Scene, S: TankSetup, T: Tank) {
 const ROOM_SPAN = 120000;
 /** Half the room's width along the wall, mm: the end walls stand this far either side of the tank centre. */
 const ROOM_HALF = 2500;
+/**
+ * ER1 (fx roomform): the room floor as a grid with vertex colours: soft window light, a little brighter toward the room (away from the wall)
+ * and toward the window side (left), a little dimmer deep in the corner. Still 8000 wide (AR finds the floor by `parameters.width`) and
+ * the same size and centre once scaled, so the texture UVs and the contact shadows sit as before.
+ */
+function floorFormGeometry(T: Tank, S: TankSetup) {
+  const U = ROOM_SPAN / 8000, cut = [-60000, -24000, -12000, -6000, -3000, -1500, 0, 1500, 3000, 6000, 12000, 24000, 60000], back = S.wall.show && S.wall.side === 'back';
+  const sst = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const pos: number[] = [], col: number[] = [], nor: number[] = [], idx: number[] = [], n = cut.length;
+  for (const ly of cut) for (const lx of cut) {
+    const u = lx, f = ly; // mm from the floor's centre: u along the wall (left < 0), f toward the viewer; the plane is turned so local +y = world -z: flip
+    const k = back ? (0.9 + 0.13 * sst(-1500, 3500, -f)) * (1.04 - 0.07 * sst(-4000, 4000, u)) : 1;
+    pos.push(lx / U, ly / U, 0); nor.push(0, 0, 1); col.push(k, k, k * 0.995);
+  }
+  for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i; idx.push(a, a + 1, a + n + 1, a, a + n + 1, a + n); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  (g as unknown as { parameters: { width: number } }).parameters = { width: 8000 };
+  void T; return g;
+}
+
 /** Plain room floor under the stand/wall, so the room doesn't float in a void. One-sided (invisible from below). */
 function addFloor(sc: THREE.Scene, S: TankSetup, T: Tank) {
   if (!S.stand.show && !S.wall.show && !S.person.show) return;
   // 120 m across so zoomed all the way out (eye stepped back, lane V) its edge never shows; scaled, not resized,
   // because render/ar.ts finds the floor by its 8000 geometry width
-  const fg = new THREE.PlaneGeometry(8000, 8000), ft = FX.roomtex ? floorTexture() : null; // RR3 (fx roomtex): wood / carpet / tile, world-space UVs
+  const fg = FX.roomform ? floorFormGeometry(T, S) : new THREE.PlaneGeometry(8000, 8000), ft = FX.roomtex ? floorTexture() : null; // RR3 (fx roomtex): wood / carpet / tile, world-space UVs
   if (ft) setWorldUV(fg, ft, ROOM_SPAN / 8000);
-  const f = new THREE.Mesh(fg, ft ? basic(0xffffff, { map: ft }) : basic(0xb3aca1));
+  const f = new THREE.Mesh(fg, ft ? basic(0xffffff, FX.roomform ? { map: ft, vertexColors: true } : { map: ft }) : basic(0xb3aca1, FX.roomform ? { vertexColors: true } : {}));
   f.scale.setScalar(ROOM_SPAN / 8000); f.rotation.x = -Math.PI / 2; f.position.set(T.L / 2, floorY(T, S.render, S.stand) - 0.5, -T.D / 2);
   f.userData.room = true; sc.add(f);
 }
@@ -1007,8 +1089,28 @@ function addRoomContact(sc: THREE.Scene, S: TankSetup, T: Tank, n0: number) {
     stand: S.stand.show && !box.isEmpty() ? box : null, L: T.L, D: T.D, y0: tankUnderside(T, S.render), y1: T.H + (S.lid === 'hood' ? HOOD_H : RIM_H),
     floorY: floorY(T, S.render, S.stand), floor: S.stand.show || S.wall.show || S.person.show,
     wall: S.wall.show ? { side: S.wall.side as 'back' | 'left' | 'right' | 'corner', back: wp.back, left: wp.left, right: wp.right } : null,
+    soft: FX.roomsoft,
   });
   if (m) sc.add(m);
+}
+
+/**
+ * ER1 (fx roomform): the wall as a coarse grid with vertex colours: a little darker at the foot (floor bounce is warm and low, and the wall
+ * turns away from the window light), brightest at working height, a touch dimmer at the ceiling; on the main wall also a slow fall-off
+ * away from the window side (left). Same size and centre as the plain PlaneGeometry, so the UVs and the AR floor / wall lookups hold.
+ */
+function wallFormGeometry(w: number, h: number, win: boolean) {
+  const xs = win ? [-w / 2, -6000, -3000, 0, 3000, 6000, w / 2] : [-w / 2, w / 2], ys = [0, 250, 700, 1400, Math.max(1500, h - 500), h];
+  const sst = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const pos: number[] = [], col: number[] = [], nor: number[] = [], idx: number[] = [], nx = xs.length;
+  for (const y of ys) for (const x of xs) {
+    const k = (0.9 + 0.1 * sst(0, 1400, y)) * (1 - 0.05 * sst(h - 500, h, y)) * (win ? 1.05 - 0.1 * sst(-3500, 3500, x) : 1);
+    pos.push(x, y - h / 2, 0); nor.push(0, 0, 1); col.push(k, k * 0.998, k * 0.99);
+  }
+  for (let j = 0; j < ys.length - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i; idx.push(a, a + 1, a + nx + 1, a, a + nx + 1, a + nx); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  return g;
 }
 
 /** Room wall behind the tank, against a short end (peninsula), or two walls in a corner. One-sided, so it vanishes when viewed from behind. */
@@ -1017,15 +1119,17 @@ function addWall(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const { L, D } = T, wp = wallPlane(S, T), fy = floorY(T, S.render, S.stand);
   const ROOM_H = ceilingH(S.wall), SPAN = ROOM_SPAN, SKIRT_H = 90, SKIRT_D = Math.max(1, Math.min(14, wallGap(S))); // a skirting board thinner than the gap
   const g = new THREE.Group();
-  const panel = (w: THREE.Group, off: number) => { // off: shift along the wall (a corner wall starts at the corner)
-    const wg = new THREE.PlaneGeometry(SPAN, ROOM_H), wt = FX.roomtex ? wallTexture() : null; if (wt) setWorldUV(wg, wt); // RR3: faint paint noise
-    const wall = new THREE.Mesh(wg, basic(S.wall.color, wt ? { map: wt, userData: { wallPaint: true } } : { userData: { wallPaint: true } })); // normal +z, toward the tank; recoloured in place (patchLook)
+  const panel = (w: THREE.Group, off: number, win = false) => { // off: shift along the wall (a corner wall starts at the corner)
+    const wg = FX.roomform ? wallFormGeometry(SPAN, ROOM_H, win) : new THREE.PlaneGeometry(SPAN, ROOM_H), wt = FX.roomtex ? wallTexture() : null; if (wt) setWorldUV(wg, wt); // RR3: faint paint noise
+    const wx = FX.roomform ? { vertexColors: true } : {}; // ER1 (fx roomform): the wall's own soft gradient
+    const wall = new THREE.Mesh(wg, basic(S.wall.color, wt ? { map: wt, ...wx, userData: { wallPaint: true } } : { ...wx, userData: { wallPaint: true } })); // normal +z, toward the tank; recoloured in place (patchLook)
     wall.position.set(off, ROOM_H / 2, 0); wall.userData.room = true; w.add(wall);
     const skirt = shadedBox(SPAN, SKIRT_H, SKIRT_D, 0xf1efe9); skirt.position.set(off, SKIRT_H / 2, SKIRT_D / 2); w.add(skirt);
   };
   // a faint line down an inside corner where two walls meet, so the flat-shaded walls read as a corner (Nathan,
   // 2026-10-15); x along the wall, a step out into the room (toward -sx) so neither wall's face hides it
   const seam = (w: THREE.Group, x: number, sx: number) => {
+    if (FX.noink) return; // ER1 (fx noink)
     const l = lines([x - sx * 2, 0, 2, x - sx * 2, ROOM_H, 2], 0x000000, 0.14); l.userData.room = true; w.add(l);
   };
   // a ceiling at the wall's top, so zoomed far out the room has a lid instead of the space beyond; one-sided (seen
@@ -1038,13 +1142,13 @@ function addWall(sc: THREE.Scene, S: TankSetup, T: Tank) {
   if (S.wall.side === 'corner') { // each wall from the corner out into the room; local +x of a wall turned by a is (cos a, -sin a)
     const cw = cornerWalls(S, T);
     for (const a of [Math.PI / 4, -Math.PI / 4]) {
-      const w = new THREE.Group(); panel(w, a > 0 ? -SPAN / 2 : SPAN / 2);
+      const w = new THREE.Group(); panel(w, a > 0 ? -SPAN / 2 : SPAN / 2, false);
       w.position.set(cw.corner[0], fy, cw.corner[1]); w.rotation.y = a; sc.add(w);
       if (a > 0) { ceiling(w); seam(w, 0, 1); } // this wall runs from the corner along local -x
     }
     return;
   }
-  panel(g, 0);
+  panel(g, 0, true);
   // end walls square to the wall, ROOM_HALF either side of the tank, so the room has sides instead of a wall running
   // off forever (Nathan, 2026-10-15); in the wall's group, so they hide with it
   for (const s of [-1, 1]) {

@@ -5,6 +5,7 @@
 // Seamless (every noise is periodic over the tile), mipmapped, anisotropic. The stand's grain lives in woodGrain.ts.
 import * as THREE from 'three';
 import { hash, noise, smooth } from './woodGrain';
+import { FX } from './fx';
 
 export type FloorKind = 'wood' | 'carpet' | 'tile';
 /** The floor material. Wood by default; `?floor=carpet|tile` previews the others (a UI choice is Nathan's call, not a default). */
@@ -55,6 +56,17 @@ export function floorTexture(kind: FloorKind = roomFloor.kind) {
       const edge = Math.min(cu, 1 - cu, cv, 1 - cv), grout = 1 - smooth(0.006, 0.011, edge);
       const tone = 0.9 + (hash(ti, 3, 31) - 0.5) * 0.08 + (noise(u, v, 6, 6, 32) - 0.5) * 0.06 + (noise(u, v, 90, 90, 33) - 0.5) * 0.04, k = tone * (1 - grout) + 0.55 * grout;
       return [byte(k * 0.8), byte(k * 0.79), byte(k * 0.77)];
+    });
+  }
+  if (FX.roomwood) { // ER1 (fx roomwood): restrained plank floor: same plank width, much lower seam / gap / tone contrast, fine grain along the plank
+    return make('wood-rw', 512, WOOD_MM, (u, v) => {
+      const planks = 8, pi = Math.floor(v * planks), pv = (v * planks) % 1, stagger = hash(pi, 5, 41), pu = (u + stagger) % 1;
+      const joint = 1 - smooth(0.0, 0.003, Math.min(pu, 1 - pu));
+      const plankTone = 0.94 + hash(pi, 6, 42) * 0.12;
+      const grain = noise(u, v, 10, planks * 60, 45) * 0.07 + noise(u, v, 3, planks * 14, 46) * 0.05 + noise(u, v, 2, planks * 3, 43 + pi) * 0.04; // long soft streaks
+      const gap = 1 - smooth(0.0, 0.02, Math.min(pv, 1 - pv));
+      const k = Math.max(0.2, plankTone * (1 - grain) * (1 - 0.28 * joint) * (1 - 0.3 * gap));
+      return [byte(k * 0.71), byte(k * 0.57), byte(k * 0.41)];
     });
   }
   return make('wood', 512, WOOD_MM, (u, v) => {
