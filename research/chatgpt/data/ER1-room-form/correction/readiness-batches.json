@@ -1,0 +1,358 @@
+{
+ "scene": "fig1",
+ "what": "vf-shots scene readiness, one cold process and browser profile per run",
+ "batches": {
+  "ready1": {
+   "desc": "10 runs, 60 s timeout, no diagnostics",
+   "runs": [
+    {
+     "run": 1,
+     "ok": true,
+     "readyMs": 4
+    },
+    {
+     "run": 2,
+     "ok": false,
+     "readyMs": 60007,
+     "why": "viewer still building",
+     "canvasPx": null,
+     "hostPx": null,
+     "recoveredOnResize": null,
+     "pageError": null
+    },
+    {
+     "run": 3,
+     "ok": true,
+     "readyMs": 551
+    },
+    {
+     "run": 4,
+     "ok": true,
+     "readyMs": 4
+    },
+    {
+     "run": 5,
+     "ok": false,
+     "readyMs": 60070,
+     "why": "viewer still building",
+     "canvasPx": null,
+     "hostPx": null,
+     "recoveredOnResize": null,
+     "pageError": null
+    },
+    {
+     "run": 6,
+     "ok": true,
+     "readyMs": 2045
+    },
+    {
+     "run": 7,
+     "ok": true,
+     "readyMs": 469
+    },
+    {
+     "run": 8,
+     "ok": true,
+     "readyMs": 2696
+    },
+    {
+     "run": 9,
+     "ok": false,
+     "readyMs": 60014,
+     "why": "viewer still building",
+     "canvasPx": null,
+     "hostPx": null,
+     "recoveredOnResize": null,
+     "pageError": null
+    },
+    {
+     "run": 10,
+     "ok": false,
+     "readyMs": 60015,
+     "why": "viewer still building",
+     "canvasPx": null,
+     "hostPx": null,
+     "recoveredOnResize": null,
+     "pageError": null
+    }
+   ],
+   "failed": 4,
+   "of": 10
+  },
+  "ready": {
+   "desc": "10 runs, 30 s timeout, first diagnostics",
+   "runs": [
+    {
+     "run": 1,
+     "ok": true,
+     "readyMs": 7329
+    },
+    {
+     "run": 2,
+     "ok": true,
+     "readyMs": 1034
+    },
+    {
+     "run": 3,
+     "ok": true,
+     "readyMs": 4242
+    },
+    {
+     "run": 4,
+     "ok": true,
+     "readyMs": 3749
+    },
+    {
+     "run": 5,
+     "ok": true,
+     "readyMs": 3308
+    },
+    {
+     "run": 6,
+     "ok": true,
+     "readyMs": 1799
+    },
+    {
+     "run": 7,
+     "ok": false,
+     "readyMs": 31011,
+     "why": "viewer still building",
+     "canvasPx": null,
+     "hostPx": null,
+     "recoveredOnResize": null,
+     "pageError": null
+    },
+    {
+     "run": 8,
+     "ok": false,
+     "readyMs": 31002,
+     "why": "viewer still building",
+     "canvasPx": null,
+     "hostPx": null,
+     "recoveredOnResize": null,
+     "pageError": null
+    },
+    {
+     "run": 9,
+     "ok": false,
+     "readyMs": 31905,
+     "why": "viewer still building",
+     "canvasPx": null,
+     "hostPx": null,
+     "recoveredOnResize": null,
+     "pageError": null
+    },
+    {
+     "run": 10,
+     "ok": true,
+     "readyMs": 2279
+    }
+   ],
+   "failed": 3,
+   "of": 10
+  },
+  "ready-diag": {
+   "desc": "10 runs, 20 s timeout, error capture",
+   "runs": [
+    {
+     "run": 1,
+     "ok": true,
+     "readyMs": 3487
+    },
+    {
+     "run": 2,
+     "ok": true,
+     "readyMs": 3948
+    },
+    {
+     "run": 3,
+     "ok": true,
+     "readyMs": 3794
+    },
+    {
+     "run": 4,
+     "ok": true,
+     "readyMs": 3004
+    },
+    {
+     "run": 5,
+     "ok": true,
+     "readyMs": 3317
+    },
+    {
+     "run": 6,
+     "ok": true,
+     "readyMs": 2780
+    },
+    {
+     "run": 7,
+     "ok": true,
+     "readyMs": 4391
+    },
+    {
+     "run": 8,
+     "ok": true,
+     "readyMs": 1987
+    },
+    {
+     "run": 9,
+     "ok": true,
+     "readyMs": 4414
+    },
+    {
+     "run": 10,
+     "ok": true,
+     "readyMs": 3596
+    }
+   ],
+   "failed": 0,
+   "of": 10
+  },
+  "ready-diag2": {
+   "desc": "10 runs, 20 s timeout, error capture",
+   "runs": [
+    {
+     "run": 1,
+     "ok": true,
+     "readyMs": 2671
+    },
+    {
+     "run": 2,
+     "ok": true,
+     "readyMs": 974
+    },
+    {
+     "run": 3,
+     "ok": true,
+     "readyMs": 4653
+    },
+    {
+     "run": 4,
+     "ok": true,
+     "readyMs": 3942
+    },
+    {
+     "run": 5,
+     "ok": false,
+     "readyMs": 21029,
+     "why": "viewer still building",
+     "canvasPx": null,
+     "hostPx": null,
+     "recoveredOnResize": null,
+     "pageError": "error: InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image argument is a canvas element with a width or height of 0.\n    at Viewer.keepFrame (http://localhost:6031/src/render/viewer.ts:1011:5)\n    at Viewer.draw (http://localhost:6031/src/render/viewer.ts:1700:25)\n    at Viewer.drawGoverned (http://localhost:6031/src/render/viewer.ts:307:8)\n    at http://localhost:60"
+    },
+    {
+     "run": 6,
+     "ok": false,
+     "readyMs": 21015,
+     "why": "viewer still building",
+     "canvasPx": null,
+     "hostPx": null,
+     "recoveredOnResize": null,
+     "pageError": "error: InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image argument is a canvas element with a width or height of 0.\n    at Viewer.keepFrame (http://localhost:6031/src/render/viewer.ts:1011:5)\n    at Viewer.draw (http://localhost:6031/src/render/viewer.ts:1700:25)\n    at Viewer.drawGoverned (http://localhost:6031/src/render/viewer.ts:307:8)\n    at http://localhost:60"
+    },
+    {
+     "run": 7,
+     "ok": true,
+     "readyMs": 5
+    },
+    {
+     "run": 8,
+     "ok": true,
+     "readyMs": 2344
+    },
+    {
+     "run": 9,
+     "ok": true,
+     "readyMs": 3751
+    },
+    {
+     "run": 10,
+     "ok": true,
+     "readyMs": 3619
+    }
+   ],
+   "failed": 2,
+   "of": 10
+  },
+  "ready-diag3": {
+   "desc": "10 runs, 15 s timeout, canvas and host size",
+   "runs": [
+    {
+     "run": 1,
+     "ok": false,
+     "readyMs": 16018,
+     "why": "viewer still building",
+     "canvasPx": [
+      0,
+      60
+     ],
+     "hostPx": [
+      986,
+      802
+     ],
+     "recoveredOnResize": null,
+     "pageError": "error: InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image argument is a canvas element with a width or height of 0.\n    at Viewer.keepFrame (http://localhost:6031/src/render/viewer.ts:1011:5)\n    at Viewer.draw (http://localhost:6031/src/render/viewer.ts:1700:25)\n    at Viewer.drawGoverned (http://localhost:6031/src/render/viewer.ts:307:8)\n    at http://localhost:60"
+    },
+    {
+     "run": 2,
+     "ok": true,
+     "readyMs": 3119
+    },
+    {
+     "run": 3,
+     "ok": true,
+     "readyMs": 2937
+    },
+    {
+     "run": 4,
+     "ok": true,
+     "readyMs": 2075
+    },
+    {
+     "run": 5,
+     "ok": true,
+     "readyMs": 3605
+    },
+    {
+     "run": 6,
+     "ok": true,
+     "readyMs": 2307
+    },
+    {
+     "run": 7,
+     "ok": true,
+     "readyMs": 2116
+    },
+    {
+     "run": 8,
+     "ok": true,
+     "readyMs": 464
+    },
+    {
+     "run": 9,
+     "ok": false,
+     "readyMs": 16006,
+     "why": "viewer still building",
+     "canvasPx": [
+      0,
+      60
+     ],
+     "hostPx": [
+      986,
+      802
+     ],
+     "recoveredOnResize": null,
+     "pageError": "error: InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image argument is a canvas element with a width or height of 0.\n    at Viewer.keepFrame (http://localhost:6031/src/render/viewer.ts:1011:5)\n    at Viewer.draw (http://localhost:6031/src/render/viewer.ts:1700:25)\n    at Viewer.drawGoverned (http://localhost:6031/src/render/viewer.ts:307:8)\n    at http://localhost:60"
+    },
+    {
+     "run": 10,
+     "ok": true,
+     "readyMs": 6604
+    }
+   ],
+   "failed": 2,
+   "of": 10
+  }
+ }
+}

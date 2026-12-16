@@ -20,15 +20,19 @@
 //   sheen     shine on glossy room surfaces: a small shared reflection texture with Fresnel, faint (plan RR4, render/sheen.ts)
 //   roomcontact contact shadows in the room (plan RR2): stand on the floor, against the wall, tank-on-stand seam, wall-floor
 //             corner (render/roomLight.ts, one mesh)
+//   noink     (ER1, R387; ON, Nathan 2026-12-15 "yes all four") no ink lines on room furniture (crease lines, silhouette hull), no wall-corner seam, no black glass edge lines
+//   roomform  (ER1; ON, same) soft daylight form baked into the room parts' vertex colours (window key, ceiling fill, floor bounce, contact darkening) instead of fixed per-face factors
+//   roomwood  (ER1; ON, same) calmer wood: lower grain and plank-seam contrast, believable plank width, grain along each part
+//   roomsoft  (ER1; ON, same) wall and floor contact shadows fall off gradually from the contact (no panel edge)
 // Set from the page address: `?fx=caustics,depth,tonemap` (on), `?fx=tonemap:aces`, `?fx=-caustics` (off), `?fx=none`.
 // Shader effects read uniforms (FXU, shared by every lit program): switching them never recompiles. Build-time effects
 // (contact, ground, variety) are read when the scene is built; a change calls the listeners (the viewer rebuilds).
 // Dev server: `window.__fx` (get / set) for the A/B scripts (scripts/vf-shots.mjs).
-export type FxKey = 'caustics' | 'depth' | 'contact' | 'ground' | 'tonemap' | 'variety' | 'waterline' | 'embed' | 'mix' | 'sand' | 'shadows' | 'hue' | 'mirror' | 'relief' | 'roomlight' | 'roomcontact' | 'roomtex' | 'sheen' | 'absorb';
-export interface Fx { caustics: boolean; depth: boolean; contact: boolean; ground: boolean; tonemap: 0 | 1 | 2; variety: boolean; waterline: boolean; embed: boolean; mix: boolean; sand: boolean; shadows: boolean; hue: boolean; mirror: boolean; relief: boolean; roomlight: boolean; roomcontact: boolean; roomtex: boolean; sheen: boolean; absorb: boolean }
+export type FxKey = 'caustics' | 'depth' | 'contact' | 'ground' | 'tonemap' | 'variety' | 'waterline' | 'embed' | 'mix' | 'sand' | 'shadows' | 'hue' | 'mirror' | 'relief' | 'roomlight' | 'roomcontact' | 'roomtex' | 'sheen' | 'absorb' | 'noink' | 'roomform' | 'roomwood' | 'roomsoft';
+export interface Fx { caustics: boolean; depth: boolean; contact: boolean; ground: boolean; tonemap: 0 | 1 | 2; variety: boolean; waterline: boolean; embed: boolean; mix: boolean; sand: boolean; shadows: boolean; hue: boolean; mirror: boolean; relief: boolean; roomlight: boolean; roomcontact: boolean; roomtex: boolean; sheen: boolean; absorb: boolean; noink: boolean; roomform: boolean; roomwood: boolean; roomsoft: boolean }
 
-/** What ships (each switches on once Nathan has seen it and said yes; roomlight and roomcontact: Nathan 2026-11-29 ("Yes, both on", sheet research/visual/rr/rr12-sheet.png), lane RR; mirror: Nathan 2026-11-27, lane VF2-B; hue: Nathan 2026-11-27, lane VF2-A; variety on: Nathan 2026-11-11, lane VF-B; tonemap ACES and caustics (animated), depth and waterline: Nathan 2026-11-12, lane VF-A; contact and ground: Nathan 2026-11-12, lane VF-C; embed: Nathan 2026-11-12 blind test, lane VF-C2). */
-export const FX_DEFAULT: Readonly<Fx> = { caustics: true, depth: true, contact: true, ground: true, tonemap: 2, variety: true, waterline: true, embed: true, mix: false, sand: false, shadows: true, hue: true, mirror: true, relief: true, roomlight: true, roomcontact: true, roomtex: true, sheen: true, absorb: false };   // absorb: the V18 experiment, off until Nathan says yes (FM1/B-30, 2026-12-06: it was flipped on by 559173402 with no decision on record)
+/** What ships (noink, roomform, roomwood, roomsoft: Nathan 2026-12-15 on sheet research/visual/er1/strip-fig1.jpg, lane ER1; each switches on once Nathan has seen it and said yes; roomlight and roomcontact: Nathan 2026-11-29 ("Yes, both on", sheet research/visual/rr/rr12-sheet.png), lane RR; mirror: Nathan 2026-11-27, lane VF2-B; hue: Nathan 2026-11-27, lane VF2-A; variety on: Nathan 2026-11-11, lane VF-B; tonemap ACES and caustics (animated), depth and waterline: Nathan 2026-11-12, lane VF-A; contact and ground: Nathan 2026-11-12, lane VF-C; embed: Nathan 2026-11-12 blind test, lane VF-C2). */
+export const FX_DEFAULT: Readonly<Fx> = { caustics: true, depth: true, contact: true, ground: true, tonemap: 2, variety: true, waterline: true, embed: true, mix: false, sand: false, shadows: true, hue: true, mirror: true, relief: true, roomlight: true, roomcontact: true, roomtex: true, sheen: true, absorb: false, noink: true, roomform: true, roomwood: true, roomsoft: true };   // absorb: the V18 experiment, off until Nathan says yes (FM1/B-30, 2026-12-06: it was flipped on by 559173402 with no decision on record)
 
 const TONE: Record<string, 0 | 1 | 2> = { none: 0, off: 0, agx: 1, aces: 2 };
 
@@ -64,7 +68,7 @@ export const FXU = {
   uFxRelief: { value: FX.relief ? 1 : 0 },
   /** Shine on room surfaces and the front pane (plan RR4, render/sheen.ts). */
   uFxSheen: { value: FX.sheen ? 1 : 0 },
-  /** V18 experiment (lane VW, fx absorb; off by default, no approval on record): per-channel absorption exp(-sigma * path) replaces the VF6 depth shift and the flat water filter + veil. */
+  /** V18 experiment (lane VW, fx absorb; off by default; Nathan approved it 2026-12-03 ("i approved it"), its own check is next): per-channel absorption exp(-sigma * path) replaces the VF6 depth shift and the flat water filter + veil. */
   uFxAbs: { value: FX.absorb ? 1 : 0 },
   /** Caustic clock, seconds (render/viewer.ts advances it while caustics are on; `freezeFx` holds it for the A/B scripts). */
   uFxTime: { value: 0 },
