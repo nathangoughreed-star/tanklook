@@ -1005,12 +1005,12 @@
       "objective": "OBJ-r302-backlog"
     },
     "R318": {
-      "next": "chatgpt",
-      "action": "Result review R318-result-1 on PR #3, then process the findings",
-      "state": "chatgpt-review",
-      "stage": "verifying",
-      "blocker": "waiting for the ChatGPT result review before it becomes the default",
-      "verified": "2026-12-15T22:52:48Z",
+      "next": "claude",
+      "action": "One correction round for R318-result-1: cap thrives outside the optimum temperature, add tests with the table on",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T23:17:28Z",
       "objective": "OBJ-r302-backlog",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
@@ -1146,17 +1146,18 @@
       "objective": "OBJ-research"
     },
     "R387": {
-      "next": "claude",
-      "action": "Room look: finish the branch with the four changes on, then ChatGPT result review BEFORE it goes live (review planned, not sent)",
-      "state": "executing",
-      "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-15T21:20:22Z",
+      "next": "chatgpt",
+      "action": "Result review R387-result-1 on PR #3, then process the findings before the default flip is queued",
+      "state": "chatgpt-review",
+      "stage": "verifying",
+      "blocker": "waiting for the ChatGPT result review",
+      "verified": "2026-12-15T23:17:28Z",
       "objective": "OBJ-visual-realism",
       "evidence": [
         "branch er1-room-form 650297e9e",
         "research/programs/visual-realism.md"
-      ]
+      ],
+      "note": "He approved the look of the four changes; the soft door gap was added after and he has been shown a picture"
     },
     "R386": {
       "next": "nathan",
