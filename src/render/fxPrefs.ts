@@ -26,6 +26,10 @@ export const FX_LABELS: Record<string, { label: string; help: string }> = {
   roomtex: { label: 'Room surfaces', help: 'Wood grain or satin on the stand, faint paint texture on the wall, and a wood, carpet or tile floor.' },
   sheen: { label: 'Shine on glass, trim and stand', help: 'A faint reflection of the room on the front glass, the hood, plastic gear and glossy stands, stronger at a slant.' },
   absorb: { label: 'Depth absorption (experiment)', help: 'Water absorbs red first and more with distance: one per-colour fade by the length of water in the way, in place of the flat tint. Strong in tea-coloured water, barely there in clear water.' },
+  noink: { label: 'No outlines on furniture', help: 'Removes the drawn dark lines on the stand, table, skirting board and lid, and the black lines on glass edges.' },
+  roomform: { label: 'Soft room lighting on furniture', help: 'Stand, table and skirting are shaded as if lit by a window and the ceiling, with a warm bounce from the floor, instead of fixed face brightness.' },
+  roomwood: { label: 'Calmer wood', help: 'Lower-contrast grain and plank seams on the stand and floor, at believable plank widths.' },
+  roomsoft: { label: 'Softer room shadows', help: 'Shadows on the wall and floor fade out gradually from where things touch, with no hard panel edge.' },
   sand: { label: 'Sand detail texture', help: 'A fine speckled layer on painted sand, so it reads as sand up close.' },
 };
 export const TONE_NAMES = ['None', 'AgX', 'ACES'];

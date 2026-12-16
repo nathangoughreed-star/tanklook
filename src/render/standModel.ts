@@ -10,7 +10,7 @@ import { FX } from './fx';
 import type { StandLook } from '../data/stands';
 import { glossOf } from './sheen';
 
-type Mk = (w: number, h: number, d: number, color: number, grain?: Grain) => THREE.Mesh;
+type Mk = (w: number, h: number, d: number, color: number, grain?: Grain, door?: boolean) => THREE.Mesh; // door: a door front (build.ts shadedBox cuts its edges finer for the soft door gap); back panels, shelves, raised-panel insets are not
 const hex = (s: string | undefined, d = 0x222222) => (s && /^#[0-9a-f]{6}$/i.test(s) ? parseInt(s.slice(1), 16) : d);
 const shade = (c: number, k: number) => new THREE.Color(c).multiplyScalar(k).getHex();
 
@@ -117,7 +117,7 @@ function cabinet(g: THREE.Group, look: StandLook, sp: StandSpace, mk: Mk) {
 
 function doorPanel(g: THREE.Group, look: StandLook, mk: Mk, color: number, grain: Grain | undefined, w: number, h: number, x: number, y: number, z: number, side: number, i = 0) {
   const st = look.doorStyle ?? 'flat', tc = shade(color, 1.0), t = 14;
-  put(g, mk(w, h, t, tc, grain && { ...grain, vertical: true, seed: 20 + i }), x, y, z - t / 2 + 4);
+  put(g, mk(w, h, t, tc, grain && { ...grain, vertical: true, seed: 20 + i }, true), x, y, z - t / 2 + 4);
   const zf = z + 8;
   if (st === 'louver') { // horizontal slats, each a little proud, with a dark gap between
     const rows = Math.max(6, Math.round(h / 52)), sh = (h * 0.84) / rows;

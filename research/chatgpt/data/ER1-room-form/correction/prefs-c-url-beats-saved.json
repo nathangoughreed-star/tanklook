@@ -1,0 +1,96 @@
+{
+ "commit": "5e547a3a3",
+ "build": 5859,
+ "dirty": true,
+ "when": "2026-12-16T00:29:22.813Z",
+ "size": [
+  1050,
+  850
+ ],
+ "fx": [
+  "default"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "c-roman": {
+   "shots": [
+    "c-roman-front-default.png"
+   ],
+   "ab": {}
+  }
+ },
+ "readiness": {
+  "tried": 2,
+  "failed": 1,
+  "loads": {
+   "c-roman": {
+    "ok": true,
+    "ms": 257,
+    "calls": 187,
+    "tris": 1177998
+   }
+  },
+  "failures": [
+   {
+    "scene": "c-roman",
+    "attempt": 1,
+    "ok": false,
+    "ms": 63022,
+    "why": "viewer still building",
+    "calls": 0,
+    "tris": 0,
+    "diag": {
+     "recoveredOnResize": false,
+     "canvasBeforeNudge": [
+      0,
+      60
+     ],
+     "canvasAfterNudge": [
+      0,
+      60
+     ],
+     "visibility": "visible",
+     "focus": true,
+     "rafFramesIn1s": 61,
+     "needsBuild": true,
+     "dirty": true,
+     "reveal": {
+      "wait": false,
+      "shown": [
+       -1,
+       -1
+      ],
+      "ageMs": 63519
+     },
+     "programsLinking": 0,
+     "programsReady": 189,
+     "inner": [
+      1050,
+      850,
+      1
+     ],
+     "hostSize": [
+      986,
+      802
+     ],
+     "canvasSize": [
+      0,
+      60
+     ],
+     "canvasCss": [
+      986,
+      802
+     ],
+     "buildHold": 0,
+     "busyYield": false,
+     "revealNext": false,
+     "errors": [
+      "error: InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image argument is a canvas element with a width or height of 0.\n    at Viewer.keepFrame (http://localhost:6031/src/render/viewer.ts:1011:5)\n    at Viewer.draw (http://localhost:6031/src/render/viewer.ts:1700:25)\n    at Viewer.drawGoverned (http://localhost:6031/src/render/viewer.ts:307:8)\n    at http://localhost:60"
+     ],
+     "parallelCompile": true,
+     "url": "http://localhost:6031/?ui=1&fx=-noink,-roomform,-roomwood,-roomsoft"
+    }
+   }
+  ]
+ }
+}
