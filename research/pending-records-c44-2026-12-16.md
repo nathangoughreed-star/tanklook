@@ -1,0 +1,33 @@
+# Pending records (C44, 2026-12-16): holds Nathan's words and scope until the OR-55 repair lets decisions.md and current.json take them
+
+Reason this file exists: `research/chatgpt/current.json` and `research/decisions.md` edits are blocked behind the OR-55 state check (ready/chk44-9a7c5c4f9). Nathan 12-16 (uuid dca0931d-b40f-4ee0-903a-f57390b5626c): "Use an existing authorized pending-record mechanism if necessary, and reconcile once the repair lands." The coordinator moves every row below into decisions.md / requests.md / current.json, then marks this file reconciled.
+
+## D1. R400 edge tint: SHIP (authorization)
+- Nathan 12-16 16:14Z, uuid 68bddea5-ab7d-45ef-b89e-40e13885330f: "ship the edge tint fix."
+- Scope: lane change on branch r400 (ecfd36cbb): with `noink` on, glass edge lines in `src/render/build.ts` `glassLine()` are drawn in a polished-edge tint (green-blue 0x2f7a66 standard glass, pale teal 0x6fa5ae low-iron, 80% opacity) instead of hidden. Glass lines only; room, stand, ink untouched. Queue entry ready/r400-ecfd36cbb. Pictures: Glass-Box-r400/research/screens/R400/ (round and rect, before/after; copies on origin after landing).
+- Not covered: the faint rectangular patch near the front bottom (lane could not reproduce; needs Nathan's scene or a crop); a silicone seam (never existed, not added).
+- Status 12-16 16:30Z: queued, not landed. After it lands: live check with a picture.
+
+## D2. OBJ-env-realism-2: environmental visual realism, second attempt (new objective)
+- Nathan 12-16 16:18Z? Objective message uuid dca0931d... is the follow-up; the objective itself was typed 12-16 ~16:15Z (message right after 68bddea5, same chat). Clarifying message uuid dca0931d-b40f-4ee0-903a-f57390b5626c.
+- Objective (his words, condensed): "Achieve a substantial improvement in aquarium and environmental visual realism, moving away from the current CAD/SketchUp-like appearance toward the realistic architectural and product-rendering aesthetic of the accepted reference images, while maintaining a practical performance and compatibility envelope." Recover the original references, brief, earlier experiments and benchmarks; analyse visual differences; evaluate renderer improvements, substantial changes and hybrid static/precomputed + dynamic rendering; do not constrain to the earlier small budget; consider quality tiers for different hardware; preserve existing functionality and options; produce consistent visual comparisons with performance and loading measurements.
+- Authorized: investigation, planning, independent consultation, appropriately bounded exploratory experiments. NOT authorized: architectural replacement, production deployment, paid external services, unrestricted resource expenditure. Consolidated implementation recommendation to him after investigation and independent input (alternatives, expected visual gains, risks, resource implications, recommendation).
+- Also: this objective is the practical SWP evaluation; no separate QA campaign, no new workflow infrastructure; keep objective, workstreams, progress, blockers, decisions and next actions in existing records; he judges visuals and makes consequential decisions, does not manage workers.
+- Owner: Coordinator 44 (accountable). Route: investigation (WORKFLOW section 2); later builds take plan-and-result.
+
+## D3. Independent consultation boundary (Nathan 12-16, uuid dca0931d-b40f-4ee0-903a-f57390b5626c)
+- The automatic ChatGPT PR exchange is authorized only for engineering result reviews and biological research requests beginning RR-CN-1. Environmental rendering research is NOT in scope; do not misclassify it or reuse the RR-CN-1 prefix.
+- Use the existing authorized MANUAL route (a card to Nathan: what to send, where, why) unless he expands the automatic exchange. He is considering a bounded expansion for this objective; reconnaissance continues without waiting.
+- ChatGPT review state: planned, nothing sent.
+
+## D4. Nitrogen growth classes (Nathan 12-16, uuid dca0931d-b40f-4ee0-903a-f57390b5626c)
+- Keep the existing nitrogen growth classes unless stronger evidence shows a change improves accuracy. (R318 lane already keeps them; table classes would be a one-line change plus 12 test re-pins.)
+
+## D5. New findings to log (from lane r387-r318-ship, 12-16)
+- R401 plant picker inconsistency: default picker offers buce at 80 F with no note while "Show plants that fit" greys it out.
+- R402 temperature discrepancy: top bar reads 75 F while the target is 80 F in the pictures; cause unchecked.
+- R403 rockBudget (goldfish-palace) test times out on this PC, also on main.
+- Priority: below the realism objective; one at a time per the owed-work order.
+
+## D6. Merge-train integration blocker (shared)
+- 12-16 15:27-16:15Z: three red train runs, each one bad entry costing a slot of 15-20 min: seven of the coordinator's own docs entries (invalid state names), R267 Stage 0 (typecheck), a superseded QA40 entry. Train healthy; the 10-minute cron continues the queue. R396 failures were a requests.md row conflict (retry 3aa6dbf50). Resolution: bad entries failed out; good entries wait for the next batches. Verify they land.
