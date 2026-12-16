@@ -35,23 +35,25 @@ const SATIN_LOOK: WoodLook = { rings: 9, contrast: 0.07, pores: 0.12, warm: 0 };
 /** The finish's grain texture (shared), or null for a finish that is not wood. `userData.mean` = its mean linear brightness. */
 export function woodTexture(f: Finish, soft: boolean | 'satin' = false): THREE.DataTexture | null {
   const look = soft === 'satin' ? (FX.roomtex ? SATIN_LOOK : undefined) : soft ? SOFT_LOOK : WOOD_LOOK[f] ?? (FX.roomtex ? SATIN_LOOK : undefined); if (!look || (import.meta.env?.DEV && (globalThis as { __gbNoGrain?: boolean }).__gbNoGrain)) return null; // __gbNoGrain: dev-only A/B switch (scripts/wg1-shots.js)
-  const ck = soft === 'satin' || look === SATIN_LOOK ? 'satin' : soft ? f + '-soft' : f; let t = cache.get(ck); if (t) return t;
+  const rw = FX.roomwood, ck = (soft === 'satin' || look === SATIN_LOOK ? 'satin' : soft ? f + '-soft' : f) + (rw ? '-rw' : ''); let t = cache.get(ck); if (t) return t;
+  // ER1 (fx roomwood): calmer, finer grain: contrast and pores down, the ring wander (the zig-zag streaks) down, open oak's rings twice as many so a 60 mm leg shows a few fine lines instead of one bold one
+  const contrast = look.contrast * (rw ? 0.5 : 1), pores = look.pores * (rw ? 0.6 : 1), wander = rw ? 0.3 : 1, warm = look.warm * (rw ? 0.6 : 1), rings = look.rings * (rw && look === WOOD_LOOK.oak ? 2.6 : 1);
   const data = new Uint8Array(W * H * 4), tones = new Float32Array(W * H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const u = (x + 0.5) / W, v = (y + 0.5) / H;
     // rings wander along the board (cathedral figure): low-frequency warp of the across-grain coordinate
-    const warp = noise(u, v, 3, 2, 1) * 0.9 + noise(u, v, 7, 5, 2) * 0.35;
-    const p = (v * look.rings + warp) % 1, ring = smooth(0.5, 0.9, p) * (1 - smooth(0.9, 1, p)) + 0.25 * smooth(0, 0.08, p) * (1 - smooth(0.08, 0.3, p));
+    const warp = (noise(u, v, 3, 2, 1) * 0.9 + noise(u, v, 7, 5, 2) * 0.35) * wander;
+    const p = (v * rings + warp) % 1, ring = smooth(0.5, 0.9, p) * (1 - smooth(0.9, 1, p)) + 0.25 * smooth(0, 0.08, p) * (1 - smooth(0.08, 0.3, p));
     // pores / fine streaks: long thin flecks along the grain
     const pore = noise(u, v, 48, 220, 3) * 0.6 + noise(u, v, 24, 110, 4) * 0.4, fleck = smooth(0.55, 0.85, pore);
-    const tone = 1 - look.contrast * ring * (0.55 + 0.45 * noise(u, v, 5, 3, 5)) - look.pores * 0.3 * fleck - 0.08 * noise(u, v, 2, 3, 6);
+    const tone = 1 - contrast * ring * (0.55 + 0.45 * noise(u, v, 5, 3, 5)) - pores * 0.3 * fleck - 0.08 * (rw ? 0.5 : 1) * noise(u, v, 2, 3, 6);
     tones[y * W + x] = tone;
   }
   const top = tones.reduce((a, b) => Math.max(a, b), 0); // normalise so the lightest texel is 1
   for (let i = 0; i < tones.length; i++) {
     const k = tones[i] / top, o = i * 4;
     // dark lines go browner: red falls least, blue most
-    data[o] = Math.round(255 * Math.pow(k, 1)); data[o + 1] = Math.round(255 * Math.pow(k, 1 + 0.12 * look.warm)); data[o + 2] = Math.round(255 * Math.pow(k, 1 + 0.35 * look.warm)); data[o + 3] = 255;
+    data[o] = Math.round(255 * Math.pow(k, 1)); data[o + 1] = Math.round(255 * Math.pow(k, 1 + 0.12 * warm)); data[o + 2] = Math.round(255 * Math.pow(k, 1 + 0.35 * warm)); data[o + 3] = 255;
   }
   t = new THREE.DataTexture(data, W, H, THREE.RGBAFormat);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.needsUpdate = true;

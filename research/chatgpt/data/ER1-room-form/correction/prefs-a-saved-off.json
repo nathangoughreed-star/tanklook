@@ -1,0 +1,35 @@
+{
+ "commit": "5e547a3a3",
+ "build": 5859,
+ "dirty": true,
+ "when": "2026-12-16T00:28:57.514Z",
+ "size": [
+  1050,
+  850
+ ],
+ "fx": [
+  "default"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "c-roman": {
+   "shots": [
+    "c-roman-front-default.png"
+   ],
+   "ab": {}
+  }
+ },
+ "readiness": {
+  "tried": 1,
+  "failed": 0,
+  "loads": {
+   "c-roman": {
+    "ok": true,
+    "ms": 3861,
+    "calls": 152,
+    "tris": 1180146
+   }
+  },
+  "failures": []
+ }
+}
