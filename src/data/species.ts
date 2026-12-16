@@ -112,8 +112,14 @@ export const SPECIES: Species[] = ALL.filter((_s, i) => dogfood || !isReviewLook
 export const REVIEW_LOOKS: Species[] = ALL.filter((_s, i) => isReviewLook(RAW[i]));
 const byId = new Map(ALL.map(s => [s.id, s]));
 
-export const getSpecies = (id: string) => byId.get(id);
-export const hasSpecies = (id: string) => byId.has(id);
+/**
+ * R267: ids that once named a model-only review row (a build-B alternate that lost to another look, saved under ?photoart) and now mean its species.
+ * The rows are deleted; a saved tank or share link that names one still opens, as the species (parseScene stores the species id).
+ * Never remove an entry: a file written today may carry it. test/r267-oldIds.test.ts opens a tank with each.
+ */
+export const ALIASES: Readonly<Record<string, string>> = { bluetangb: 'bluetang', bluetangd: 'bluetang', cardinalb: 'cardinal', royalgrammac: 'royalgramma' };
+export const getSpecies = (id: string) => byId.get(id) ?? byId.get(ALIASES[id]);
+export const hasSpecies = (id: string) => byId.has(id) || byId.has(ALIASES[id]);
 /**
  * An approved build-B fish goes live (src/data/fishLive.json, applied by main.ts once its images loaded): the species is drawn
  * and sized with the build-B row's art and look from then on. Its albino and female forms keep their own art.

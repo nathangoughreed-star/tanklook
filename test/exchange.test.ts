@@ -1,7 +1,7 @@
 // @ts-nocheck -- node-only test (spawns git/bash/node against a scratch repo); this project's tsconfig has no node types, vitest does not type-check
 import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -546,9 +546,10 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   const work = join(root, 'work'), origin = join(root, 'origin.git'), tmpd = join(root, 'tmp'), cf = join(root, 'comments.json');
   const stub = pathToFileURL(resolve(__dirname, 'fixtures/exchange-fetch-stub.mjs')).href;
   const sh: Record<string, string> = {};
+  let swpBin = join(root, 'swp-allow.mjs'); // default: scope-check passes (SWP_REVIEW_BIN is a test-only override of the real tool path)
   const IDENT = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' }; // no dependence on a developer's global git identity (CI runners have none)
   const git = (args: string[], cwd = work) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.autocrlf=false', ...args], { cwd, encoding: 'utf8', env: { ...process.env, ...IDENT } }); if (r.status !== 0 && !/^(clone|init)/.test(args[0])) throw new Error(args.join(' ') + ': ' + r.stderr); return (r.stdout || '').trim(); };
-  const env = (comments: any[] = []) => { writeFileSync(cf, JSON.stringify(comments)); return { ...process.env, NODE_OPTIONS: `--import ${stub}`, FAKE_COMMENTS: cf, TMP: tmpd, TEMP: tmpd, TMPDIR: tmpd, GIT_TERMINAL_PROMPT: '0', ...IDENT, GB_WORKFLOW_PROFILES: join(root, 'profiles') }; };
+  const env = (comments: any[] = []) => { writeFileSync(cf, JSON.stringify(comments)); return { ...process.env, NODE_OPTIONS: `--import ${stub}`, FAKE_COMMENTS: cf, TMP: tmpd, TEMP: tmpd, TMPDIR: tmpd, GIT_TERMINAL_PROMPT: '0', ...IDENT, GB_WORKFLOW_PROFILES: join(root, 'profiles'), SWP_REVIEW_BIN: swpBin }; };
   const run = (cmd: string, args: string[], comments: any[] = []) => spawnSync(cmd, args, { cwd: work, env: env(comments), encoding: 'utf8', timeout: 100000 });
   const last = (r: any) => JSON.parse(String(r.stdout).trim().split('\n').pop());
   const ghc = (id: number, body: string, app = 'chatgpt-codex-connector', login = 'nathangoughreed-star', at = new Date(Date.now() + 120000).toISOString()) => ({ id, created_at: at, body, performed_via_github_app: app ? { slug: app } : null, user: { login: login } });
@@ -558,7 +559,7 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
   const resp = (type: string, request: string, seq: number, bindsStr: string, verdict = 'accept') => `<!-- swp-exchange v=1 job=yourarium type=${type} request=${request} seq=${seq} binds=${bindsStr} verdict=${verdict} -->`;
 
   beforeAll(() => {
-    mkdirSync(tmpd, { recursive: true });
+    mkdirSync(tmpd, { recursive: true }); writeFileSync(swpBin, 'process.exit(0);\n');
     git(['init', '-q', '--bare', '-b', 'main', origin], root);
     git(['clone', '-q', origin, work], root);
     mkdirSync(join(work, 'scripts/lib'), { recursive: true }); mkdirSync(join(work, 'research/chatgpt'), { recursive: true }); mkdirSync(join(work, 'src'), { recursive: true });
@@ -772,5 +773,40 @@ describe.skipIf(!haveBash)('scratch end-to-end (local bare origin, stubbed PR co
     const noPath = run(process.execPath, [...args, '--report', 'research/does-not-exist.md']); // git works, the path lookup finds nothing: undelivered -> resend, supersede NOT checked
     expect(noPath.status, noPath.stderr).toBe(21); expect(last(noPath)).toMatchObject({ supersedeCheck: expect.stringMatching(/^supersede not checked/) });
     const withPath = run(process.execPath, [...args, '--report', 'research/plan.md']); expect(last(withPath).supersedeCheck).toMatch(/^checked/);
+  });
+  // ---- scope gate (Nathan 2026-12-16): review-submit.sh asks `swp-review.mjs scope-check` before anything is written or pushed ----
+  const CC = 'C:/Users/nreed/Control Center/docs/swp/env-realism-exchange-2026-12-16/after';
+  const REAL = join(process.env.USERPROFILE || process.env.HOME || '', '.claude/workflow');
+  const haveAfter = existsSync(join(CC, 'swp-review.mjs')) && existsSync(join(CC, 'yourarium.md')) && existsSync(join(REAL, 'bin/swp-lib.mjs'));
+  const typedArgs = (id: string, type = 'investigation') => ['--lane', 'IMP1', '--report', 'research/plan.md', '--type', type, '--request', id, '--base', sh.C0, '--req', 'R400', '--ask', 'q'];
+  const pushedCount = () => packets().filter(p => /exchange-packet/.test(p)).length;
+  it('scope gate: a refusal exits 6 with the tool reason and writes/pushes nothing (stub tool that refuses)', () => {
+    const deny = join(root, 'swp-deny.mjs'); writeFileSync(deny, 'console.log(JSON.stringify({allowed:false,reason:"outside the approved scope of this transport: use the manual route"}));process.exit(1);\n');
+    const before = pushedCount(), st = git(['status', '--porcelain']); swpBin = deny;
+    try { const r = submit(typedArgs('ER2-INV-1')); expect(r.status).toBe(6); expect(r.stderr).toMatch(/scope check refused.*outside the approved scope/); expect(pushedCount()).toBe(before); expect(git(['status', '--porcelain'])).toBe(st); }
+    finally { swpBin = join(root, 'swp-allow.mjs'); }
+  });
+  it('scope gate: tool missing exits 6 and nothing is pushed; untyped legacy packets never call the tool', () => {
+    const before = pushedCount(); swpBin = join(root, 'does-not-exist.mjs');
+    try { const r = submit(typedArgs('ER2-INV-2')); expect(r.status).toBe(6); expect(r.stderr).toMatch(/scope check unavailable/); expect(pushedCount()).toBe(before);
+      const leg = submit(['--lane', 'L9', '--report', 'research/report.md', '--impl', sh.IMPL, '--req', 'R9', '--ask', 'q']); expect(leg.status, leg.stderr).toBe(2); } // legacy reaches its watcher (timeout 2), not the gate
+    finally { swpBin = join(root, 'swp-allow.mjs'); }
+  });
+  it.skipIf(!haveAfter)('scope gate against the PROPOSED real tool (after/ copy): ER2 ids refused (route not active), RR-CN-1 research and result reviews still pass', () => {
+    const bin = join(root, 'realbin'); mkdirSync(bin, { recursive: true }); mkdirSync(join(root, 'realprof'), { recursive: true });
+    copyFileSync(join(CC, 'swp-review.mjs'), join(bin, 'swp-review.mjs')); copyFileSync(join(REAL, 'bin/swp-lib.mjs'), join(bin, 'swp-lib.mjs'));
+    writeFileSync(join(root, 'lookup-config.json'), '{"pathAliases":{},"extraExcluded":[]}');
+    const prof = readFileSync(join(CC, 'yourarium.md'), 'utf8').replace(/roots: \[[^\]]*\]/, `roots: ["${work.replace(/\\/g, '/')}"]`).replace(/remotes: \[[^\]]*\]/, 'remotes: []');
+    writeFileSync(join(root, 'profiles', 'yourarium.md'), prof); // GB_WORKFLOW_PROFILES also points the exchange at this file; procedureRevision absent is flagged, which is fine here
+    const cc = spawnSync(process.execPath, [join(bin, 'swp-review.mjs'), 'scope-check', '--cwd', work, '--transport', 'review-pr', '--type', 'result-review', '--request', 'R1'], { encoding: 'utf8' });
+    if (cc.status !== 0) { writeFileSync(join(root, 'profiles', 'yourarium.md'), '---\nswp:\n  procedureRevision: "9.9.9"\n---\n'); throw new Error('proposed tool does not classify the scratch repo: ' + cc.stdout + cc.stderr); }
+    swpBin = join(bin, 'swp-review.mjs');
+    try {
+      const before = pushedCount();
+      const wrongPrefix = submit(typedArgs('R401-inv-1')); expect(wrongPrefix.status).toBe(6); expect(pushedCount()).toBe(before);
+      const wrongType = submit(typedArgs('ER2-INV-3', 'research')); expect(wrongType.status).toBe(6);
+      const pass = submit(typedArgs('RR-CN-1-a', 'research')); expect(pass.status, pass.stderr).toBe(2); expect(pass.stderr).not.toMatch(/scope check/); // passed the gate; times out at its watcher
+      expect(pushedCount()).toBe(before + 1);
+    } finally { swpBin = join(root, 'swp-allow.mjs'); writeFileSync(join(root, 'profiles', 'yourarium.md'), '---\nswp:\n  procedureRevision: "9.9.9"\n---\n'); }
   });
 });

@@ -2,7 +2,7 @@
 // Lane P2 (UI2 §7 P2): the animal picker's fit / gate / readout logic moved out of ui/panels.ts. No DOM, no store:
 // the caller passes the tank, the units and the rule set. Lane P10 will replace the experience input (`ex`, read from
 // `layout.expertise` in ONE place: `experienceIn`) with one experienceOf(area).
-import { EXPERTISE_NAME } from '../../data/care';
+import { BRACKISH_ONLY, EXPERTISE_NAME } from '../../data/care';
 import { getSpecies, SPECIES, type Species } from '../../data/species';
 import { gateOf, hasCorals, whysAnimal, type AnimalWhy } from '../../scene/animalfit';
 import type { Rules } from '../../scene/brief';
@@ -54,6 +54,10 @@ export function animalGate(s: TankSetup, units: Units, exp: 1 | 2 | 3 | null = e
 /** How each species sits in this tank. Two readings (lane S254): the cheap per-species one (animalfit.ts) is drawn at once; the exact one is the
  *  Suggest rule (pickerStrict.ts: would the stocking summary word a new Caution / Problem with it added?), worked out a slice at a time after the
  *  first paint, kept per stock signature (the picker opens often), and replaces the cheap one as it arrives. */
+/** R373 / W-5 (Nathan 2026-12-16): a species whose documented home is brackish water is never offered as a fit: the app has fresh and salt tanks and no brackish setting. A picker-level reading,
+ *  not a pair rule (it must not become a Problem line between two species). Sandbox and the unconstrained picker still list it; "Fits this tank" does not. */
+const BRACKISH_FIT = BRACKISH_ONLY;
+const NOT_OFFERED: Fit = { level: 'problem', text: 'lives in brackish water, which this app cannot judge yet, so it is not offered as a fit', more: [] };
 export function createFitter() {
   let fitKey = '', fitMemo = new Map<string, Fit>(), exact = new Map<string, Fit>(), exactRead: ((sp: Species) => Fit) | undefined, gen = 0, refining = -1;
   function fitsFor(s: TankSetup, units: Units, rules: Rules, exp: 1 | 2 | 3 | null = experienceIn(s)): (sp: Species) => Fit {
@@ -67,10 +71,10 @@ export function createFitter() {
       for (const sp of SPECIES) fitMemo.set(sp.id, sandbox ? OK_FIT : fitFrom(whysAnimal(sp, litres, ex, have, env), gated));
       exactRead = pickerReader(rules, s, units, sp => fitMemo.get(sp.id) ?? OK_FIT);
     }
-    return sp => exact.get(sp.id) ?? fitMemo.get(sp.id) ?? OK_FIT;
+    return sp => BRACKISH_FIT.has(sp.id) && rules !== 'sandbox' ? NOT_OFFERED : exact.get(sp.id) ?? fitMemo.get(sp.id) ?? OK_FIT;
   }
   /** The exact reading of one species now (the picked one: Add anyway must read what the summary will say). */
-  const exactNow = (s: TankSetup, units: Units, rules: Rules, sp: Species): Fit => { fitsFor(s, units, rules); let f = exact.get(sp.id); if (!f && exactRead) exact.set(sp.id, f = exactRead(sp)); return f ?? OK_FIT; };
+  const exactNow = (s: TankSetup, units: Units, rules: Rules, sp: Species): Fit => { if (BRACKISH_FIT.has(sp.id) && rules !== 'sandbox') return NOT_OFFERED; fitsFor(s, units, rules); let f = exact.get(sp.id); if (!f && exactRead) exact.set(sp.id, f = exactRead(sp)); return f ?? OK_FIT; };
   /** Works the exact reading through the species the picker lists (the open group first) in ~20 ms slices, then calls `done` once. */
   function refineFits(s: TankSetup, units: Units, rules: Rules, list: Species[], done: () => void) {
     fitsFor(s, units, rules); const mine = gen, todo = list.filter(sp => !exact.has(sp.id));

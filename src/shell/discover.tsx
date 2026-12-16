@@ -11,7 +11,9 @@ import type { Viewer } from '../render/viewer';
 import type { UserProfile } from '../demand';
 import type { DiscoveryProposal } from '../scene/discover';
 import { emptyBrief } from '../ui/setupBrief';
-import { createInline, applyCard, TAB_LABEL, countText, type InlineController, type Preview, type RunResult } from '../ui/discover/logic';
+import { createInline, applyCard, TAB_LABEL, countText, type InlineController, type Preview, type RunResult, type BlockerResult } from '../ui/discover/logic';
+import { keepTreeOn } from '../scene/keepFlag';
+import { KeepCard } from './keepTree';
 import { conflictCardHtml } from '../ui/infeasibleCard';
 import { discoverTabs } from '../scene/discoverScope';
 import { createRealEngine } from '../ui/ab/real';
@@ -45,6 +47,10 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
   const [fail, setFail] = useState<Extract<RunResult, { ok: false }> | undefined>();
   const [gal, setGal] = useState<Gallery | undefined>();
   const [note, setNote] = useState('');
+  /** R386 B2 (flag on): what is in the way after a no-design result: 'looking', or the search result with one Release button per group that gave a design */
+  const [blk, setBlk] = useState<BlockerResult | 'looking' | undefined>();
+  /** R386 C1 (flag on): the Keep card, open or collapsed */
+  const [keepOpen, setKeepOpen] = useState(false);
   const [, bump] = useState(0);
   const scopeKey = (scope ?? []).join();
   const show = (t: Parameters<Viewer['setPreview']>[0]) => getViewer()?.setPreview(t ? structuredClone(t) : null, false);
@@ -53,16 +59,23 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
     opts: { get P() { return profile(); } } as never,
   }), [store, scopeKey]);   // eslint-disable-line react-hooks/exhaustive-deps
   const seq = useRef(0);
-  const reset = () => { seq.current++; ctl.close(); setCur(undefined); setFail(undefined); setGal(undefined); setNote(''); setBusy(false); };
+  const reset = () => { seq.current++; ctl.close(); setCur(undefined); setFail(undefined); setBlk(undefined); setGal(undefined); setNote(''); setBusy(false); };
   // leaving the mode, the section or the scope puts the real design back in view (a preview never wrote anything)
   useEffect(() => { reset(); return () => { seq.current++; ctl.close(); }; }, [ctl]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => store.subscribe(k => { if (k === 'view' || k === 'select') return; ctl.onChange(); setCur(ctl.current()); bump(n => n + 1); }), [store, ctl]);
 
   const back = () => { reset(); setMode(null); };
   const pickMode = (m: ModeId) => { reset(); setMode(m); };
-  const finish = (r: RunResult | undefined) => { setBusy(false); if (!r) return; if (r.ok) { setCur(r.preview); setFail(undefined); } else { setCur(undefined); setFail(r); } };
+  const finish = (r: RunResult | undefined) => {
+    setBusy(false); setBlk(undefined); if (!r) return;
+    if (r.ok) { setCur(r.preview); setFail(undefined); return; }
+    setCur(undefined); setFail(r);
+    // R386 B2: with the Keep tree on, look (off the click, in short steps) for which kept group is in the way; it applies nothing
+    const p = !r.exhausted && !r.nothingMissing && keepTreeOn() ? ctl.diagnose() : undefined, my = seq.current;
+    if (p) { setBlk('looking'); void p.then(b => { if (my === seq.current) setBlk(b); }, () => { if (my === seq.current) setBlk(undefined); }); }
+  };
   const go = (fn: () => RunResult | undefined) => {
-    const my = ++seq.current; setBusy(true); setNote(''); setFail(undefined);
+    const my = ++seq.current; setBusy(true); setNote(''); setFail(undefined); setBlk(undefined);
     setTimeout(() => {
       let r: RunResult | undefined;
       try { r = fn(); } catch (e) { console.error(e); r = { ok: false, conflicts: ['Discover could not run on this design.'], relaxations: [] }; }
@@ -105,6 +118,7 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
     <div class="dscope">
       <span class="hint">{scope ? <>Looking at <b>{scopeName(scope)}</b> only</> : <>Looking at the whole design</>} · {counts}</span>
       {scope ? <button type="button" class="btn sm ghost" onClick={() => onScope(undefined)}>Whole design</button> : null}
+      {keepTreeOn() ? <KeepCard store={store} say={say} open={keepOpen} onOpen={setKeepOpen} /> : null}
     </div>
   );
 
@@ -154,6 +168,11 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
         : fail.nothingMissing ? `<div class="card dnote" role="status"><b class="t">Nothing to fill</b><span class="m">${esc(fail.conflicts[0] ?? '')}</span></div>`
           : conflictCardHtml({ conflicts: fail.conflicts, relaxations: fail.relaxations, ...(fail.kept ? { kept: fail.kept } : {}) }) }}
         onClick={e => { const el = (e.target as HTMLElement).closest<HTMLElement>('[data-a="relax"]'); if (el) { const r = fail.relaxations[Number(el.dataset.i)]; if (r) go(() => ctl.relax(r)); } }} /> : null}
+      {blk === 'looking' ? <p class="hint" role="status">Looking for what is in the way...</p> : null}
+      {blk && blk !== 'looking' ? <div class="card dnote" role="status"><b class="t">What is in the way</b><span class="m">{blk.text}</span>
+        <div class="acts">{blk.offers.map(o => <button type="button" class="btn" onClick={() => { setBlk(undefined); go(() => ctl.relax(o)); }}>{o.label}</button>)}
+          <button type="button" class="btn ghost" onClick={() => { setBlk(undefined); setKeepOpen(true); }}>Open Keep</button>
+          <button type="button" class="btn ghost" onClick={() => setBlk(undefined)}>Skip</button></div></div> : null}
       {note ? <p class="hint" role="status">{note}</p> : null}
     </div>
   );

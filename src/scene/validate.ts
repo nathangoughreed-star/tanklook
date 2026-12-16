@@ -248,7 +248,7 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
     seen.add(id);
     const base = getSpecies(f.species)!, sex = f.sex === 'f' && base.female ? 'f' as const : undefined, adult = fishTL({ sex }, base), tl = typeof f.tl === 'number' ? Math.round(num(f.tl, adult, adult * LIMITS.size[0], adult * LIMITS.size[1])) : adult;
     fish.push({
-      id, species: f.species,
+      id, species: base.id, // base.id: an alias (a deleted review row's id, R267) is stored as its species
       uid: typeof f.uid === 'string' && f.uid && f.uid.length <= 64 ? f.uid : `f${id}`, // (key order is part of the saved form: always here)
       x: num(f.x, tankA.L / 2, 0, tankA.L), y: num(f.y, tankA.H / 2, 0, tankA.H), depth: num(f.depth, tankA.D / 2, 0, tankA.D),
       yaw: num(f.yaw, 0, ...LIMITS.yaw), pitch: num(f.pitch, 0, ...LIMITS.tilt), roll: num(f.roll, 0, ...LIMITS.tilt),

@@ -4,6 +4,7 @@
 // the same either way. Care is the tank's growth feed (low-tech / ferts / CO2 + ferts). Absent `fit` = nothing changes.
 import { needOf, NEEDS, RESPONSE, isCoralNeed, isLand, minPar, parRange, type CoralNeed, type Dosing, type PlantNeed } from './lightneeds';
 import { brandOf } from '../data/substrateBrands';
+import { waterDefaultC } from './tech';
 import { traitFit, traitOutcome, traitWhyNot, traitsOf, traitsOn } from './traitFit';
 import type { GrowFeed, Item, TankSetup } from './types';
 
@@ -51,8 +52,11 @@ const TOO_BRIGHT = 1.4; // a plant takes this much over its range before it coun
  *  recommendation ('ok', why 'bright'), not a struggle, so the finish keeps it and no Caution fires. A plant whose sources give a hard bright limit (marimo browns above
  *  50 PAR, RESPONSE.harm.brightPar) still struggles. The borderline light state (B-23 stage 2) is held with LM2. */
 const shadeBright = (variant: string, n: NonNullable<(typeof NEEDS)[string]>): boolean => !isCoralNeed(n) && (n as PlantNeed).band === 'low' && RESPONSE[variant]?.harm?.brightPar === undefined;
-export function outcomeOf(variant: string, par: number, care: GrowFeed): Outcome {
-  if (traitsOn()) { const o = traitOutcome(variant, par, care); if (o) return o; } // B-20: a view of the one trait evaluation, behind the switch (default off)
+/** The tank's water temperature in deg F: the owner's set point (Tech target), else the climate's water (tech.waterDefaultC). Only a freshwater plant verdict reads it (R318 correction 1). */
+export const waterTempF = (S: TankSetup): number => ((S.tech?.targetC ?? waterDefaultC(S)) * 9) / 5 + 32;
+export function outcomeOf(variant: string, par: number, care: GrowFeed, tempF?: number): Outcome {
+  // B-20: a view of the one trait evaluation (on by default since 2026-12-06; ?traits=0 is the off-ramp). A plant with a sourced HARD bright limit (marimo, RESPONSE.harm.brightPar) keeps its old rule until the table carries that limit.
+  if (traitsOn() && RESPONSE[variant]?.harm?.brightPar === undefined) { const o = traitOutcome(variant, par, care, tempF); if (o) return o; }
   const n = needOf(variant);
   if (!n || isLand(n)) return OK;
   const [lo, hi] = parRange(n), min = minPar(variant);
@@ -176,7 +180,7 @@ export function substrateOf(s: TankSetup): SubstrateInput {
 }
 export function fitInputs(s: TankSetup, par: number): FitInputs {
   const o = s.layout.plantOpen ?? {};
-  return { par, co2: o.co2 ?? 'none', liquid: !!o.liquid, rootTabs: !!o.tabs, substrate: substrateOf(s) };
+  return { par, co2: o.co2 ?? 'none', liquid: !!o.liquid, rootTabs: !!o.tabs, substrate: substrateOf(s), ...(traitsOn() ? { tempF: waterTempF(s) } : {}) }; // the water temperature reaches only the trait table's verdict; the old tables (?traits=0) never saw it
 }
 /** The gate: thrives and grows-plainer fit; the rest are hidden by "show plants that fit". */
 export const gateFits = (s: FitState): boolean => s === 'thrives' || s === 'plainer';

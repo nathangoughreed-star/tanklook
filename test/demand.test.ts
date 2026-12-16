@@ -5,6 +5,7 @@ import { swapsFor } from '../src/demand/swaps';
 import { fitToLimits, hasLimits } from '../src/demand/fit';
 import { mean3 } from '../src/demand/range';
 import { parseScene } from '../src/scene/validate';
+import { setTraits } from '../src/scene/traitFit';
 
 // Demand model engine (lane KK phase 1, 2026-10-19). Fixed `now` keeps the price-age widening stable.
 const NOW = Date.parse('2026-11-23'); // price sweep 2026-11-23 (was 2026-11-16): sales re-checked that day are live from it, not before
@@ -19,11 +20,18 @@ const fmt = (id: string) => { const { D } = run(id); return `${id}: ${Math.round
 describe('triangle mean', () => {
   it('mean3 is the mean of the triangle', () => { expect(mean3({ lo: 2, mode: 3, hi: 10 })).toBeCloseTo(5); });
 });
-describe('plant difficulty is derived from NEEDS', () => {
-  it('floaters and epiphytes easy, CO2-required reds and carpets hard', () => {
-    for (const v of ['salvinia', 'frogbit', 'anubias', 'moss', 'crypt']) expect(plantDifficulty(v), v).toBe(0);
-    for (const v of ['stemred', 'carpet', 'rotala']) expect(plantDifficulty(v), v).toBe(2);
-    expect(plantDifficulty('sword')).toBe(1);
+describe('plant difficulty (the unified trait table by default, B-20 2026-12-06; the old NEEDS-derived rule under ?traits=0)', () => {
+  it('floaters, epiphytes, swords, stems and crypts easy; red stems, Monte Carlo and hairgrass medium (the sourced table, 1-3)', () => {
+    for (const v of ['salvinia', 'frogbit', 'anubias', 'moss', 'crypt', 'sword', 'rotala']) expect(plantDifficulty(v), v).toBe(0);
+    for (const v of ['stemred', 'carpet', 'hairgrass']) expect(plantDifficulty(v), v).toBe(1);
+  });
+  it('under ?traits=0 the old rule still holds: CO2-required reds and carpets hard', () => {
+    setTraits(false);
+    try {
+      for (const v of ['salvinia', 'frogbit', 'anubias', 'moss', 'crypt']) expect(plantDifficulty(v), v).toBe(0);
+      for (const v of ['stemred', 'carpet', 'rotala']) expect(plantDifficulty(v), v).toBe(2);
+      expect(plantDifficulty('sword')).toBe(1);
+    } finally { setTraits(undefined); }
   });
 });
 describe('demandOf on the starter examples', () => {
