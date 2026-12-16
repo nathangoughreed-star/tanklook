@@ -55,6 +55,8 @@ export interface Species {
   look: string;
   /** Set by goLive: the model this species was drawn with before its build-B look; its colour forms still repaint it. */
   formBase?: string;
+  /** The female look of a fish that has no drawing of her own (R267 E1): drawn with the species' art, so goLive moves her with it and her forms use `~fem` plans. */
+  sharedArt?: boolean;
   /** Sexually dimorphic species: the female look (own drawing, adult length, card aspect). The species itself is the male. */
   female?: Species;
   sex?: Sex;
@@ -68,7 +70,7 @@ export interface Species {
 /** 'f' = female; absent = male (or a species drawn the same either way). */
 export type Sex = 'f';
 
-interface RawSpecies { albino?: string; id: string; cat?: string; name: string; sci: string; tl: number; art: string; aspect?: number; zone?: string; kind?: string; hosts?: string[]; creep?: number; group?: string; pair?: boolean; level?: string; habitat?: string; cling?: string; note?: string; body?: string; female?: { art: string; tl: number } }
+interface RawSpecies { albino?: string; id: string; cat?: string; name: string; sci: string; tl: number; art: string; aspect?: number; zone?: string; kind?: string; hosts?: string[]; creep?: number; group?: string; pair?: boolean; level?: string; habitat?: string; cling?: string; note?: string; body?: string; female?: { art?: string; tl: number } }
 
 function resolve(r: RawSpecies): Species {
   const kind = r.kind === 'snail' ? 'snail' as const : r.kind === 'sessile' ? 'sessile' as const : undefined, zone = r.zone === 'bottom' ? 'bottom' as const : undefined;
@@ -82,8 +84,10 @@ function resolve(r: RawSpecies): Species {
   const sp: Species = { id: r.id, name: r.name, sci: r.sci, tl: r.tl, art: r.art, aspect, rest, zone, kind, surfaces, habitat, cat: CATEGORIES.some(c => c[0] === r.cat) ? r.cat as Category : 'fw-fish', group, level, note: r.note, look: r.id, ...(r.pair ? { pair: true } : {}), ...(r.hosts ? { hosts: r.hosts } : {}), ...(r.creep !== undefined ? { creep: r.creep } : {}), ...(r.body === 'snake' ? { body: 'snake' as const } : {}) };
   if ((r as { salt?: unknown }).salt === true) sp.salt = true; // marine (lane B hook 2026-10-13; absent = freshwater)
   if (r.female) {
-    const m = (artMeta(r.female.art) ?? herpMeta(r.female.art))!;
-    sp.female = { ...sp, art: r.female.art, tl: r.female.tl, aspect: m.aspect, rest: m.rest, look: r.id + '~f', sex: 'f', female: undefined };
+    // R267 E1: a fish's female has no picture of her own (her old plan is deleted): she is the species' look at the female's size, until R397
+    // draws her. A non-fish with a `female.art` (anoles, jumping spider...) keeps its own drawing.
+    const m = r.female.art ? (artMeta(r.female.art) ?? herpMeta(r.female.art))! : undefined;
+    sp.female = { ...sp, art: r.female.art ?? sp.art, tl: r.female.tl, aspect: m?.aspect ?? sp.aspect, rest: m?.rest ?? sp.rest, look: r.id + '~f', sex: 'f', female: undefined, ...(r.female.art ? {} : { sharedArt: true }) };
   }
   if (FORMS[r.id]) { sp.forms = FORMS[r.id]; if (sp.female) sp.female.forms = FORMS[r.id]; }
   if (typeof r.albino === 'string' && !kind) {
@@ -122,13 +126,15 @@ export const getSpecies = (id: string) => byId.get(id) ?? byId.get(ALIASES[id]);
 export const hasSpecies = (id: string) => byId.has(id) || byId.has(ALIASES[id]);
 /**
  * An approved build-B fish goes live (src/data/fishLive.json, applied by main.ts once its images loaded): the species is drawn
- * and sized with the build-B row's art and look from then on. Its albino and female forms keep their own art.
+ * and sized with the build-B row's art and look from then on (a fish's female with it, R267 E1). Its albino form keeps its own art.
  */
 export function goLive(id: string, look: string): boolean {
   const s = byId.get(id), l = byId.get(look);
   if (!s || !l || s === l) return false;
   s.formBase ??= s.art;   // colour forms keep repainting the old model until each form has its own sheet (formSpecies)
   s.art = l.art; s.aspect = l.aspect; s.rest = l.rest;
+  const f = s.female;
+  if (f?.sharedArt) { f.formBase ??= s.formBase; f.art = l.art; f.aspect = l.aspect; f.rest = l.rest; }   // R267 E1: she is the species' look, at her own size
   s.look = l.look;   // the look keys the baked picker still (public/gallery/<look>.webp, else drawn from the art) and the texture caches
   return true;
 }
@@ -149,7 +155,7 @@ function formSpecies(s: Species, form?: string, fin?: string): Species {
   if (!c && !t) return s;
   // a species gone live on a build-B look (goLive) has no form plans of its own: its forms repaint the old model (formBase),
   // whose plans fishgen registered at load; without this the form asked for '<look>~f:...', which has no plan (2026-11-25)
-  const base = s.formBase ?? s.art, art = formArt(base, c, t), k = s.look + '|' + art;
+  const base = s.formBase ?? s.art, art = formArt(base, c, t, s.sharedArt), k = s.look + '|' + art;
   let r = formCache.get(k);
   if (!r) { const m = artMeta(art); r = { ...s, art, look: formArt(s.look, c, t), aspect: s.formBase ? m?.aspect ?? s.aspect : s.aspect === artMeta(s.art)?.aspect ? m?.aspect ?? s.aspect : s.aspect, rest: m?.rest ?? s.rest, albinoForm: undefined, female: undefined }; formCache.set(k, r); }
   return r;

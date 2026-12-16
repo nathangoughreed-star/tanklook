@@ -730,11 +730,11 @@ export const PLANS: Record<string, Plan> = {
     marks: [{ k: 'band', u0: 0.2, u1: 0.8, v0: -0.075, v1: -0.05, c: '#f4f4e8', a: 0.7, f: 0.012 }, { k: 'blob', u: 0.52, v: -0.03, ru: 0.06, rv: 0.025, c: '#e8681c', a: 0.9 }, { k: 'blob', u: 0.68, v: -0.01, ru: 0.07, rv: 0.025, c: '#ee7a22', a: 0.9 }, { k: 'blob', u: 0.33, v: -0.025, ru: 0.045, rv: 0.02, c: '#f08a30', a: 0.85 }, { k: 'blob', u: 0.42, v: 0, ru: 0.014, rv: 0.065, c: '#141414', a: 0.9 }, { k: 'blob', u: 0.32, v: 0.035, ru: 0.05, rv: 0.025, c: '#141414', a: 0.85 }, { k: 'blob', u: 0.84, v: 0.005, ru: 0.1, rv: 0.04, c: '#b8cf3c', a: 0.75 }, { k: 'blob', u: 0.9, v: -0.04, ru: 0.045, rv: 0.012, c: '#141414', a: 0.9 }],
     finMarks: [{ k: 'band', u0: 0.55, u1: 1, v0: -0.32, v1: -0.2, c: '#171717', a: 0.85, f: 0.04 }, { k: 'band', u0: 0.5, u1: 1, v0: 0.22, v1: 0.32, c: '#e8681c', a: 0.9, f: 0.04 }],
     eye: { r: 0.026, iris: ['#d9c9a0', '#3a3a28'] } },
-  // male: the anal fin is a gonopodium (platy_f keeps the anal fin; same body)
+  // male: the anal fin is a gonopodium (the female is drawn with the species' look)
   platy: { gape: 0.03, gapeDrop: 0.008, thick: 0.5, depth: 0.36, pedU: 0.21, ped: 0.06, peak: 0.45, snout: 0.6, mouth: -0.03, shade: ['#b0482a', '#de6a3a', '#eb9a6a'], tail: { type: 'round', h: 0.17, tint: '#d87850' }, fin: '#da8a62',
     dorsal: { at: 0.62, len: 0.2, h: 0.12, rake: 0.35, lead: 0.6, drop: 0.6, trail: 0.04 }, gono: { at: 0.52, len: 0.12 }, anal: { at: 0.5, len: 0.1, h: 0.07, rake: 0.3, lead: 0.7, tip: 'point', trail: 0.03, drop: 0.4 }, pelvic: { u: 0.62, len: 0.06 },
     eye: { r: 0.034, iris: ['#cfb890', '#4a3e2c'] } },
-  // male: the anal fin is a gonopodium (molly_f keeps the anal fin; same body)
+  // male: the anal fin is a gonopodium (the female is drawn with the species' look)
   molly: { gape: 0.032, gapeDrop: 0.008, thick: 0.5, depth: 0.31, pedU: 0.24, ped: 0.065, peak: 0.45, snout: 0.55, mouth: -0.035, shade: ['#141416', '#232427', '#33353a'], tail: { type: 'round', h: 0.18, tint: '#2a2b30', a: 0.75 }, fin: '#2d2e33',
     dorsal: { at: 0.64, len: 0.28, h: 0.12, rake: 0.55, lead: 0.5, drop: 0.7, trail: 0.05, a: 0.75 }, gono: { at: 0.53, len: 0.13 }, anal: { at: 0.5, len: 0.1, h: 0.07, rake: 0.3, lead: 0.7, tip: 'point', trail: 0.03, drop: 0.4 }, pelvic: { u: 0.62, len: 0.05 },
     marks: [{ k: 'blob', u: 0.6, v: -0.02, ru: 0.15, rv: 0.08, c: '#6a7080', a: 0.18 }], eye: { r: 0.03, iris: ['#9a8a6a', '#2a2418'] } },
@@ -1177,106 +1177,13 @@ export const PLANS: Record<string, Plan> = {
     marks: [{ k: 'bars', us: [0.24, 0.33, 0.42, 0.51, 0.6, 0.69, 0.78], w: 0.03, c: '#141c2c', a: 0.8 }], eye: { r: 0.031, iris: ['#9ab4d0', '#0a0c14'] } },
 };
 
-// ---------- females of the dimorphic species (species.json `female`): the male's plan with the female's shape, fins and
-// colours. Females of these are shorter-finned and duller; livebearer females are larger, deeper bodied and carry a dark
-// gravid spot above the anal fin; dwarf cichlid females are smaller with a coloured belly.
+// `her(base, overrides)`: a plan built from another plan with its own paint (the plans below).
+// R267 E1: the 25 `<id>_f` female plans that used to be here are deleted. A female of a dimorphic fish species (species.json `female`) is drawn
+// with her species' own build-B look at the female's size until R397 draws her; only her colour / fin forms still repaint the male's old plan
+// at female strength (`<art>~f:<colour>:<fin>~fem`, below).
 // species migrated to JSON art data: the JSON plan is the sole authority (no TS entry may exist for them)
 for (const [k, v] of Object.entries(JSON_PLANS)) { if (PLANS[k]) throw new Error('fishart: ' + k + ' is migrated to JSON but PLANS still defines it'); PLANS[k] = v; }
 const her = (male: string, o: Partial<Plan>): Plan => ({ ...PLANS[male], ...o });
-Object.assign(PLANS, {
-  // short round tail and fins, deeper body, duller red with faint stress stripes, white egg spot behind the ventrals
-  betta_f: her('betta', { depth: 0.27, pedU: 0.24, ped: 0.07, peak: 0.45, shade: ['#4e2630', '#7e3440', '#a05a5a'], tail: { type: 'round', h: 0.15, tint: '#8a2a3a', a: 0.8 },
-    dorsal: { at: 0.56, len: 0.13, h: 0.08, rake: 0.6, a: 0.8 }, anal: { at: 0.64, len: 0.36, h: 0.09, rake: 0.7, a: 0.8 }, pelvic: { u: 0.69, len: 0.1, ext: 0.03, w: 0.6, tint: '#9c2236' },
-    marks: [{ k: 'band', u0: 0.28, u1: 0.85, v0: -0.045, v1: -0.025, c: '#3a1418', a: 0.35, f: 0.012 }, { k: 'band', u0: 0.28, u1: 0.8, v0: 0.02, v1: 0.04, c: '#3a1418', a: 0.3, f: 0.012 },
-      { k: 'spots', n: 30, u0: 0.35, u1: 0.85, v0: -0.08, v1: 0.08, r: 0.008, c: '#4f7fb8', a: 0.25 }, { k: 'blob', u: 0.6, v: 0.115, ru: 0.014, rv: 0.011, c: '#f4efe6', a: 0.95 }],
-    finMarks: [{ k: 'spots', n: 20, u0: 0, u1: 0.3, v0: -0.2, v1: 0.2, r: 0.01, c: '#4f7fb8', a: 0.2 }] }),
-  // larger and deeper, olive-silver with a net of scales, plain short tail, dark gravid spot, a fan anal fin (no gonopodium)
-  guppy_f: her('guppy', { thick: 0.5, depth: 0.27, pedU: 0.27, ped: 0.05, peak: 0.5, snout: 0.5, shade: ['#76785e', '#b2b196', '#dcd8c4'], tail: { type: 'notch', h: 0.14, tint: '#c8b490', a: 0.6 }, fin: '#c8bea4', gono: undefined,
-    dorsal: { u0: 0.42, u1: 0.54, h: 0.07 }, anal: { u0: 0.38, u1: 0.48, h: 0.06 }, pelvic: { u: 0.63, len: 0.05 },
-    marks: [{ k: 'blob', u: 0.5, v: 0.075, ru: 0.045, rv: 0.035, c: '#2a2420', a: 0.55 }], finMarks: [{ k: 'spots', n: 12, u0: 0.02, u1: 0.22, v0: -0.1, v1: 0.1, r: 0.01, c: '#7a6a4a', a: 0.3 }],
-    eye: { r: 0.024, iris: ['#c9b890', '#4a3e2c'] } }),
-  // Endler's female (reference: Seriously Fish photos): golden-brown back with dark scale edges, a silvery blue-white belly with iridescence, a translucent olive tail, a dark gravid spot low on the belly
-  endler_f: her('endler', { thick: 0.5, depth: 0.26, pedU: 0.27, ped: 0.05, peak: 0.5, snout: 0.5, shade: ['#6a5634', '#9c8658', '#d6dad4'], tail: { type: 'notch', h: 0.11, tint: '#b4aa78', edge: undefined, a: 0.5 }, fin: '#c4b98a', gono: undefined, shimmer: 0.6, shimmerRgb: '175,215,255',
-    dorsal: { u0: 0.42, u1: 0.54, h: 0.07, tint: '#c4b98a', a: 0.7 }, anal: { u0: 0.38, u1: 0.48, h: 0.06 }, pelvic: { u: 0.63, len: 0.05 },
-    marks: [{ k: 'blob', u: 0.5, v: 0.075, ru: 0.04, rv: 0.03, c: '#2a2a3c', a: 0.6 }, { k: 'blob', u: 0.4, v: 0.04, ru: 0.12, rv: 0.04, c: '#eef4ff', a: 0.55 }], finMarks: [],
-    eye: { r: 0.024, iris: ['#d9c9a0', '#3a3a28'] } }),
-  // no sword: a plain notched tail; deeper, a fan anal fin, gravid spot
-  swordtail_f: her('swordtail', { gono: undefined, depth: 0.24, pedU: 0.22, ped: 0.05, dorsal: { u0: 0.47, u1: 0.62, h: 0.09 }, eye: { r: 0.028, iris: ['#cfb890', '#4a3e2c'] }, shade: ['#a84a34', '#d0684a', '#e6987a'], tail: { type: 'notch', h: 0.15, tint: '#d26a48' },
-    anal: { u0: 0.38, u1: 0.5, h: 0.07 }, pelvic: { u: 0.63, len: 0.05 }, finMarks: [], marks: [{ k: 'blob', u: 0.48, v: 0.09, ru: 0.035, rv: 0.03, c: '#4a1a10', a: 0.45 }] }),
-  // silvery grey with faint brownish bars, rounded dorsal, no blue fin edges
-  dwarfgourami_f: her('dwarfgourami', { shade: ['#5f6f78', '#9ba4a3', '#cbcfc6'], tail: { type: 'round', h: 0.16, tint: '#a8aca4' }, fin: '#b0b2aa',
-    dorsal: { at: 0.62, len: 0.38, h: 0.08, spines: 0.6, nSp: 7, spineH: [0.035, 0.065], notch: 0.18, rake: 0.6 },
-    anal: { at: 0.68, len: 0.46, h: 0.1, spines: 0.5, nSp: 7, spineH: [0.03, 0.075], notch: 0.18, rake: 0.6 }, pelvic: { u: 0.72, len: 0.38, thread: true, tint: '#c8a888' },
-    marks: [0.32, 0.4, 0.48, 0.56, 0.64, 0.72, 0.8].map(u => ({ k: 'band' as const, u0: u, u1: u + 0.03, v0: -0.2, v1: 0.2, c: '#a07a5e', a: 0.3, f: 0.012 })),
-    finMarks: [{ k: 'spots', n: 20, u0: 0.05, u1: 0.6, v0: -0.3, v1: 0.3, r: 0.01, c: '#8a8478', a: 0.3 }] }),
-  // drab silvery tan with a brown stripe from eye to tail, no black throat
-  honeygourami_f: her('honeygourami', { shade: ['#8a7a5a', '#c2ae86', '#e4d8bc'], tail: { type: 'round', h: 0.15, tint: '#d0c0a0' }, fin: '#d2c4a4',
-    dorsal: { at: 0.6, len: 0.36, h: 0.075, spines: 0.6, nSp: 6, spineH: [0.03, 0.055], notch: 0.18, rake: 0.6 },
-    anal: { at: 0.67, len: 0.45, h: 0.09, spines: 0.5, nSp: 6, spineH: [0.03, 0.065], notch: 0.18, rake: 0.6 }, pelvic: { u: 0.7, len: 0.28, thread: true, tint: '#e0c898' },
-    marks: [{ k: 'band', u0: 0.24, u1: 0.84, v0: -0.012, v1: 0.022, c: '#8a6a44', a: 0.45, f: 0.05 }] }),
-  // tan-brown with the dark lateral stripe clearer, a touch deeper
-  cherrybarb_f: her('cherrybarb', { depth: 0.31, shade: ['#7c6448', '#bea27c', '#e0ceb0'], tail: { type: 'fork', h: 0.15, tint: '#c8a888' }, fin: '#cdb094',
-    marks: [{ k: 'band', u0: 0.2, u1: 0.9, v0: -0.012, v1: 0.014, c: '#3a2a1e', a: 0.75, f: 0.01 }] }),
-  // smaller and rounder, bright cherry belly, rounded fins with a gold-edged dorsal and dark dorsal spots
-  kribensis_f: her('kribensis', { belly: 0.3, depth: 0.34, peak: 0.5, tail: { type: 'round', h: 0.14, tint: '#c8ac6a' },
-    dorsal: { at: 0.8, len: 0.55, h: 0.08, spines: 0.6, nSp: 9, spineH: [0.05, 0.065], notch: 0.25, trail: 0.025, edge: '#d8b040' },
-    anal: { at: 0.5, len: 0.26, h: 0.07, spines: 0.25, nSp: 3, spineH: [0.03, 0.055], trail: 0.02 }, pelvic: { u: 0.66, len: 0.1, tint: '#7a4ca0' },
-    marks: [{ k: 'band', u0: 0.2, u1: 0.92, v0: -0.02, v1: 0.02, c: '#2a2620', a: 0.8, f: 0.012 }, { k: 'blob', u: 0.6, v: 0.12, ru: 0.18, rv: 0.08, c: '#c8305a', a: 0.9 }, { k: 'blob', u: 0.62, v: 0.1, ru: 0.08, rv: 0.04, c: '#8a3a9a', a: 0.35 }],
-    finMarks: [{ k: 'blob', u: 0.32, v: -0.18, ru: 0.025, rv: 0.025, c: '#1a1a1a', a: 0.85 }, { k: 'blob', u: 0.45, v: -0.185, ru: 0.022, rv: 0.022, c: '#1a1a1a', a: 0.8 }] }),
-  // smaller, lower dorsal, a pink belly patch, fewer blue spangles
-  gbr_f: her('gbr', { dorsal: { at: 0.8, len: 0.52, h: 0.1, spines: 0.5, nSp: 8, spineH: [0.07, 0.08], trail: 0.03, edge: '#c8443a' }, anal: { at: 0.52, len: 0.27, h: 0.09, spines: 0.25, nSp: 3, spineH: [0.04, 0.065], trail: 0.03 }, pelvic: { u: 0.67, len: 0.1, ext: 0.03, tint: '#c84a3a' },
-    marks: [{ k: 'blob', u: 0.86, v: -0.02, ru: 0.12, rv: 0.12, c: '#e0b04a', a: 0.6 }, { k: 'bars', us: [0.87], w: 0.04, c: '#1a1a1e', a: 0.85 },
-      { k: 'blob', u: 0.62, v: -0.04, ru: 0.05, rv: 0.06, c: '#1a1a1e', a: 0.75 }, { k: 'blob', u: 0.6, v: 0.14, ru: 0.13, rv: 0.07, c: '#d8587a', a: 0.75 },
-      { k: 'spots', n: 40, u0: 0.25, u1: 0.8, v0: -0.15, v1: 0.1, r: 0.011, c: '#5aa0d8', a: 0.55 }],
-    finMarks: [{ k: 'spots', n: 25, u0: 0, u1: 0.65, v0: -0.4, v1: 0.4, r: 0.01, c: '#5aa0d8', a: 0.4 }] }),
-  // greener and duller, rounder belly, smaller spots, paler fins with faint bars
-  cpd_f: her('cpd', { depth: 0.24, shade: ['#46503e', '#76806a', '#c8a07a'], tail: { type: 'lyre', h: 0.14, cut: 0.38, tint: '#d8a07a', a: 0.55 }, fin: '#d8a07a',
-    dorsal: { u0: 0.38, u1: 0.5, h: 0.07, shape: 'round', a: 0.6 }, anal: { u0: 0.3, u1: 0.46, h: 0.06, shape: 'round', a: 0.6 }, pelvic: { u: 0.58, len: 0.06, tint: '#d8a07a' },
-    marks: [{ k: 'blob', u: 0.62, v: 0.09, ru: 0.22, rv: 0.04, c: '#d8a070', a: 0.4 }, { k: 'spots', n: 40, u0: 0.24, u1: 0.84, v0: -0.08, v1: 0.05, r: 0.009, c: '#e4dcbc', a: 0.75 }],
-    finMarks: [{ k: 'bars', us: [0.055, 0.135], w: 0.02, c: '#2a2a2a', a: 0.45 }] }),
-  platy_f: her('platy', { gono: undefined }),
-  molly_f: her('molly', { gono: undefined }),
-  // rounder, no belly stripe or eye wrinkles, rounder spots, clear fins
-  peapuffer_f: her('peapuffer', { thick: 0.8, depth: 0.44, tail: { type: 'round', h: 0.12, tint: '#d4d0b8', a: 0.5 }, fin: '#d4d0b8',
-    dorsal: { u0: 0.22, u1: 0.3, h: 0.08, shape: 'round', a: 0.5 }, anal: { u0: 0.22, u1: 0.3, h: 0.07, shape: 'round', a: 0.5 },
-    marks: [{ k: 'blob', u: 0.6, v: -0.06, ru: 0.25, rv: 0.09, c: '#7ab070', a: 0.18 }, { k: 'spots', n: 10, u0: 0.27, u1: 0.8, v0: -0.14, v1: 0.04, r: 0.036, c: '#3e3c1e', a: 0.72 },
-      { k: 'spots', n: 10, u0: 0.25, u1: 0.85, v0: -0.13, v1: 0.06, r: 0.02, c: '#3e3c1e', a: 0.55 }, { k: 'spots', n: 120, u0: 0.22, u1: 0.92, v0: -0.18, v1: 0.16, r: 0.006, c: '#5a5428', a: 0.27 }] }),
-  // no orange-red breast, a rounded dorsal and a plain anal fin
-  gourami_f: her('gourami', { dorsal: { at: 0.5, len: 0.26, h: 0.08, spines: 0.35, nSp: 5, spineH: [0.05, 0.065], notch: 0.3, trail: 0.025 },
-    anal: { at: 0.7, len: 0.5, h: 0.09, spines: 0.4, nSp: 7, spineH: [0.03, 0.065], notch: 0.18, rake: 0.6, trail: 0.03 }, pelvic: { u: 0.72, len: 0.35, thread: true, tint: '#d8ccb0' },
-    marks: PLANS.gourami.marks!.slice(1) }),
-  // ---------- aquatic roster females (lane T4) ----------
-  // peacock female: drab silver-brown with faint bars, short colourless fins
-  peacock_f: her('peacock', { shade: ['#6a5a48', '#a89878', '#d8cdb0'], tail: { type: 'round', h: 0.15, tint: '#b8a888' }, fin: '#b8a888',
-    dorsal: { at: 0.8, len: 0.64, h: 0.08, spines: 0.6, nSp: 16, spineH: [0.045, 0.06], notch: 0.15, rake: 0.7, tip: 'point', trail: 0.03, drop: 0.8 },
-    anal: { at: 0.5, len: 0.25, h: 0.08, spines: 0.3, nSp: 3, spineH: [0.04, 0.06], tip: 'point', trail: 0.02 }, pelvic: { u: 0.67, len: 0.11, tint: '#b8a888' },
-    marks: [{ k: 'bars', us: [0.3, 0.42, 0.54, 0.66, 0.78], w: 0.028, c: '#4a3c2c', a: 0.35 }] }),
-  // kadango female: silver, a faint dark midline, pale fins
-  kadango_f: her('kadango', { shade: ['#6a7078', '#a8b0b4', '#e0e2e0'], tail: { type: 'fork', h: 0.16, tint: '#c0c4c4' }, fin: '#c4c8c8',
-    dorsal: { at: 0.78, len: 0.58, h: 0.09, spines: 0.55, nSp: 15, spineH: [0.05, 0.07], notch: 0.15, rake: 0.6, tip: 'point', trail: 0.03, drop: 0.7 },
-    anal: { at: 0.5, len: 0.23, h: 0.09, spines: 0.3, nSp: 3, spineH: [0.04, 0.06], tip: 'point', trail: 0.02 }, pelvic: { u: 0.67, len: 0.11, tint: '#c8cccc' },
-    marks: [{ k: 'band', u0: 0.22, u1: 0.93, v0: -0.012, v1: 0.012, c: '#3a4048', a: 0.45, f: 0.01 }] }),
-  // golden mbuna female: gold with black stripes (the male is the dark one)
-  auratus_f: her('auratus', { shade: ['#a07818', '#e0b030', '#f4dc80'], tail: { type: 'round', h: 0.14, tint: '#e0b838' }, fin: '#dcb030',
-    dorsal: { at: 0.78, len: 0.64, h: 0.09, spines: 0.65, nSp: 18, spineH: [0.05, 0.07], notch: 0.15, rake: 0.55, tip: 'point', trail: 0.03, drop: 0.75, edge: '#f4e8a0' },
-    anal: { at: 0.48, len: 0.24, h: 0.09, spines: 0.3, nSp: 3, spineH: [0.04, 0.06], tip: 'point', trail: 0.02, tint: '#d8b030' }, pelvic: { u: 0.68, len: 0.1, tint: '#d8b030' },
-    marks: [{ k: 'band', u0: 0.12, u1: 0.96, v0: -0.075, v1: -0.045, c: '#1a1814', a: 0.9, f: 0.012 }, { k: 'band', u0: 0.2, u1: 0.94, v0: 0.04, v1: 0.07, c: '#1a1814', a: 0.85, f: 0.012 }] }),
-  // yellow pelvics and anal, the dorsal's black band fainter
-  yellowlab_f: her('yellowlab', { anal: { at: 0.48, len: 0.25, h: 0.09, spines: 0.3, nSp: 3, spineH: [0.04, 0.065], notch: 0.2, tip: 'point', trail: 0.03 }, pelvic: { u: 0.68, len: 0.1, tint: '#e8c43a' },
-    finMarks: [{ k: 'band', u0: 0.18, u1: 0.8, v0: -0.4, v1: -0.196, c: '#2a2820', a: 0.5, f: 0.008 }] }),
-  // slimmer, silver with a yellow wash, no deep keel; faint bars
-  boesemani_f: her('boesemani', { depth: 0.31, angular: 0.15, shade: ['#5a6070', '#a8aab0', '#dcd4b4'], tail: { type: 'fork', h: 0.15, tint: '#d8c08a' }, fin: '#d4c094',
-    marks: [{ k: 'band', u0: 0.08, u1: 0.5, v0: -1, v1: 1, c: '#d8b86a', a: 0.6, f: 0.06 }, { k: 'bars', us: [0.52, 0.58], w: 0.02, c: '#3a3a44', a: 0.3 }],
-    finMarks: [{ k: 'band', u0: 0, u1: 0.5, v0: -1, v1: 1, c: '#d8b86a', a: 0.4, f: 0.05 }] }),
-  // small and yellow, a bold black stripe and flank spot, black leading edge on the pelvics, short round fins
-  cockatoo_f: her('cockatoo', { depth: 0.31, shade: ['#a08a3a', '#e4c440', '#f0e090'], tail: { type: 'round', h: 0.14, tint: '#e0c860' }, fin: '#e0c860',
-    dorsal: { at: 0.8, len: 0.56, h: 0.08, spines: 0.6, nSp: 10, spineH: [0.06, 0.06], notch: 0.25, rake: 0.6, trail: 0.025, edge: '#1a1a18' },
-    anal: { at: 0.5, len: 0.25, h: 0.08, spines: 0.25, nSp: 3, spineH: [0.035, 0.055], trail: 0.02 }, pelvic: { u: 0.67, len: 0.1, tint: '#1a1a18' },
-    marks: [{ k: 'band', u0: 0.22, u1: 0.93, v0: -0.018, v1: 0.018, c: '#1a1810', a: 0.95, f: 0.008 }, { k: 'blob', u: 0.55, v: 0, ru: 0.035, rv: 0.035, c: '#1a1810', a: 0.9 },
-      { k: 'blob', u: 0.9, v: 0.06, ru: 0.02, rv: 0.035, c: '#1a1810', a: 0.7 }], finMarks: [] }),
-  // smaller, the first dorsal only a little taller than the second
-  mandarin_f: her('mandarin', { dorsal: { at: 0.66, len: 0.1, h: 0.1, spines: 1, nSp: 4, spineH: [0.13, 0.1], notch: 0.2, tint: '#d0602a' } }),
-});
 
 // nano schoolers (S238, 2026-10-26): built from the chili and neon plans with their own paint; no reference photos opened, so colours are from
 // Seriously Fish's descriptions (recorded as model v1 on the review page)
@@ -1308,11 +1215,6 @@ Object.assign(PLANS, {
     finMarks: [], eye: { r: 0.028, iris: ['#d8c898', '#2a2418'] } }),
 });
 Object.assign(PLANS, {
-  // the female: smaller, rounder, an orange-pink belly patch, less green on the dorsal
-  convict_f: her('convict', { belly: 0.35, depth: 0.26, dorsal: { at: 0.8, len: 0.56, h: 0.08, spines: 0.6, nSp: 9, spineH: [0.05, 0.065], notch: 0.25, tip: 'point', trail: 0.05, rake: 0.6, tint: '#7a8480', edge: '#a8b09a' },
-    marks: [{ k: 'bars', us: [0.17, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.82], w: 0.04, c: '#14161a', a: 0.9 }, { k: 'blob', u: 0.1, v: -0.03, ru: 0.1, rv: 0.06, c: '#3c414a', a: 0.5 }, { k: 'blob', u: 0.55, v: 0.1, ru: 0.2, rv: 0.06, c: '#e87a3a', a: 0.8 }] }),
-});
-Object.assign(PLANS, {
   // Electric blue acara (reference: Aquarium Source photo, 2026-11-18): pale blue body with a green-cream flank and a visible scale net, a bright blue head and lips, a dark grey patch from the nape to the upper lip, blue-striped fins, a yellow edge on the dorsal
   electricblueacara: her('convict', { shade: ['#4f79b0', '#98b6da', '#d8e4d6'], shimmer: 0.6, shimmerRgb: '170,210,255', depth: 0.3, thick: 0.4, tail: { type: 'round', h: 0.22, tint: '#86a4dc', a: 0.85 }, fin: '#7a9ad8',
     dorsal: { at: 0.8, len: 0.56, h: 0.11, spines: 0.6, nSp: 9, spineH: [0.06, 0.08], notch: 0.15, tip: 'point', trail: 0.08, rake: 0.6, tint: '#7ea0d8', edge: '#e8d030' },
@@ -1327,9 +1229,6 @@ Object.assign(PLANS, {
     finMarks: [{ k: 'band', u0: 0.5, u1: 1, v0: -0.12, v1: -0.06, c: '#d8302a', a: 0.85, f: 0.02 }, { k: 'band', u0: 0.5, u1: 1, v0: 0.06, v1: 0.12, c: '#d8302a', a: 0.85, f: 0.02 }], eye: { r: 0.033, iris: ['#6ec8e8', '#1a3a50'] } }),
 });
 Object.assign(PLANS, {
-  // the female: paler, a clear cream tail, no red streaks, a rounder belly
-  clownkilli_f: her('clownkilli', { depth: 0.19, tail: { type: 'round', h: 0.12, tint: '#d8d0b0', a: 0.6 }, finMarks: [], shade: ['#7a6a44', '#e0d09a', '#f4eccc'],
-    marks: [{ k: 'bars', us: [0.12, 0.3, 0.5, 0.74], w: 0.075, c: '#1a1612', a: 0.85 }, { k: 'spots', n: 45, u0: 0.2, u1: 0.85, v0: -0.06, v1: 0.05, r: 0.006, c: '#3a3226', a: 0.3 }] }),
   // Peacock gudgeon (reference: Seriously Fish photos by Duncan Wraight and Hippocampus, 2026-11-18): long torpedo body, silver-blue with orange-red vertical streaks, a yellow-edged red-streaked dorsal and anal, a black tail-base spot ringed pale, a pink-lilac head
   peacockgudgeon: her('danio', { barbels: undefined, finMarks: [], thick: 0.5, depth: 0.19, shade: ['#6a7080', '#a4b4c8', '#e0e4e8'], shimmer: 0.55, shimmerRgb: '180,220,255', mouth: 0, gape: 0.03,
     tail: { type: 'round', h: 0.15, tint: '#c8a888', edge: '#e8b030', a: 0.75 }, fin: '#c89870',
@@ -1338,9 +1237,6 @@ Object.assign(PLANS, {
     eye: { r: 0.034, iris: ['#e8602a', '#2a1a10'] } }),
 });
 Object.assign(PLANS, {
-  // the female: a yellow belly, a plainer pearly body, a dark bar on the outer edge of the anal fin
-  peacockgudgeon_f: her('peacockgudgeon', { depth: 0.2, shade: ['#6a7078', '#a8b4bc', '#f0d878'], shimmer: 0.4, tail: { type: 'round', h: 0.14, tint: '#c8b898', edge: '#d8b050', a: 0.65 },
-    marks: [{ k: 'blob', u: 0.5, v: 0.07, ru: 0.28, rv: 0.05, c: '#f2cc48', a: 0.7 }, { k: 'spots', n: 40, u0: 0.28, u1: 0.9, v0: -0.05, v1: 0.03, r: 0.005, c: '#e8602a', a: 0.4 }, { k: 'blob', u: 0.93, v: 0, ru: 0.02, rv: 0.03, c: '#101010', a: 0.9 }] }),
   // False julii corydoras (reference: Seriously Fish photos, Hippocampus, 2026-11-18): silvery olive-cream body covered in small black spots, a dark broken lateral line from the gill to the tail, a black dorsal fin with a clear base, a barred tail, a pink-cream face
   falsejulii: her('pepperedcory', { shade: ['#5a5a44', '#a8a68a', '#e8e4d0'], shimmer: 0.4, shimmerRgb: '215,225,200',
     marks: [{ k: 'spots', n: 170, u0: 0.18, u1: 0.9, v0: -0.11, v1: 0.1, r: 0.0075, c: '#16160e', a: 0.85 }, { k: 'band', u0: 0.28, u1: 0.95, v0: 0.005, v1: 0.022, c: '#16160e', a: 0.75, f: 0.01 }, { k: 'blob', u: 0.12, v: 0.03, ru: 0.08, rv: 0.06, c: '#d8a898', a: 0.5 },
@@ -1354,10 +1250,6 @@ Object.assign(PLANS, {
     finMarks: [], eye: { r: 0.032, iris: ['#2a2020', '#0a0808'] } }),
 });
 Object.assign(PLANS, {
-  // the female: slimmer, a pale silver-olive body, an orange-clear tail and fins, a faint dark flank stripe
-  neonrainbow_f: her('neonrainbow', { depth: 0.22, shade: ['#6a6a58', '#b4b4a0', '#e8e4d8'], shimmer: 0.4, shimmerRgb: '220,210,255', tail: { type: 'fork', h: 0.16, tint: '#d8a070', a: 0.6 }, fin: '#d8b080',
-    dorsal: { at: 0.6, len: 0.2, h: 0.1, rake: 0.4, lead: 0.7, tip: 'point', trail: 0.04, drop: 0.3, tint: '#d8a070' }, anal: { at: 0.5, len: 0.3, h: 0.08, rake: 0.3, lead: 0.7, tip: 'point', trail: 0.03, drop: 0.3, tint: '#d8a070' }, pelvic: { u: 0.56, len: 0.07, tint: '#d8a878' },
-    marks: [{ k: 'band', u0: 0.25, u1: 0.9, v0: -0.01, v1: 0.015, c: '#4a4a3a', a: 0.35, f: 0.02 }] }),
   // Firemouth cichlid (reference: Seriously Fish photo, Unimati.dk, 2026-11-18): olive-grey body, a red-orange throat and belly, a black gill spot ringed white, a long dorsal and a rounded tail with rows of blue-green spots, pelvics striped blue, a blue-green ring in the eye
   firemouth: her('convict', { shade: ['#4a5236', '#7e8662', '#d8643a'], shimmer: 0.55, shimmerRgb: '120,220,230', depth: 0.29, thick: 0.4, tail: { type: 'round', h: 0.2, tint: '#4a6a90', a: 0.85 }, fin: '#4a6a90',
     dorsal: { at: 0.8, len: 0.6, h: 0.11, spines: 0.6, nSp: 9, spineH: [0.05, 0.075], notch: 0.2, tip: 'point', trail: 0.1, rake: 0.6, tint: '#4a6a90', edge: '#d84a2a' },
@@ -1436,7 +1328,7 @@ const shrimpPlan = (s: ShrimpSpec): Plan => ({
 const SHRIMP_PLANS = Object.fromEntries(Object.entries(SHRIMP).map(([k, s]) => [k, shrimpPlan(s)]));
 /** The body plan the 3D loft and the card cut-out use: a fish plan, or a drawn body's (shrimp). */
 // AL1: each species sold in an albino form also has its plan recoloured under `<art>~albino` (a female's too)
-for (const r of albinoSpecies.species as { albino?: string; art: string; female?: { art: string } }[]) {
+for (const r of albinoSpecies.species as { albino?: string; art: string; female?: { art?: string } }[]) {
   if (!r.albino) continue;
   for (const a of [r.art, r.female?.art]) if (a && PLANS[a]) PLANS[a + '~albino'] = albinoPlan(PLANS[a], a);
 }
@@ -1449,17 +1341,19 @@ Object.assign(PLANS, {
     eye: { r: 0.03, iris: ['#cfd4d6', '#4a4e52'] } },
 });
 
-// CM3: colour / fin forms: every combination of a species' forms is its own plan under `<art>~f:<colour>:<fin>` (a female's too)
-for (const r of albinoSpecies.species as { id: string; art: string; female?: { art: string } }[]) {
+// CM3: colour / fin forms: every combination of a species' forms is its own plan under `<art>~f:<colour>:<fin>` (a female's too: under the same key
+// plus `~fem` when she shares her species' art, R267 E1)
+for (const r of albinoSpecies.species as { id: string; art: string; female?: { art?: string } }[]) {
   const F = FORMS[r.id]; if (!F) continue;
   if (SHRIMP[r.art]) {
     registerNeo(r.art, id => formArt(r.art, id));
     for (const c of F.colour) if (NEO_BODY[c.id]) { const k = formArt(r.art, c.id); SHRIMP[k] = { ...SHRIMP[r.art], body: NEO_BODY[c.id] }; SHRIMP_PLANS[k] = shrimpPlan(SHRIMP[k]); }
     continue;
   }
-  for (const [art, female] of [[r.art, false], [r.female?.art, true]] as [string | undefined, boolean][]) {
+  const sharedFemale = !!r.female && !r.female.art;
+  for (const [art, female] of [[r.art, false], [r.female?.art ?? (sharedFemale ? r.art : undefined), true]] as [string | undefined, boolean][]) {
     if (!art || !PLANS[art]) continue;
-    for (const c of [undefined, ...F.colour.map(f => f.id)]) for (const t of [undefined, ...F.fin.map(f => f.id)]) if (c || t) PLANS[formArt(art, c, t)] = formPlan(r.id, PLANS[art], female, c, t);
+    for (const c of [undefined, ...F.colour.map(f => f.id)]) for (const t of [undefined, ...F.fin.map(f => f.id)]) if (c || t) PLANS[formArt(art, c, t, female && sharedFemale)] = formPlan(r.id, PLANS[art], female, c, t);
   }
 }
 

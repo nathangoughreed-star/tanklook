@@ -32,10 +32,11 @@ describe('CM3 colour / fin forms', () => {
   it('every form has a plan (males and females) with a card size', () => {
     for (const [id, F] of Object.entries(FORMS)) {
       const sp = getSpecies(id)!;
-      for (const a of [sp.art, sp.female?.art]) {
+      for (const [a, fem] of [[sp.art, false], [sp.female?.art, !!sp.female?.sharedArt]] as [string | undefined, boolean][]) {
         if (!a) continue;
-        for (const c of F.colour) { const k = formArt(a, c.id); expect(bodyPlan(k), k).toBeTruthy(); expect(artMeta(k), k).toBeTruthy(); }
-        for (const t of F.fin) { const k = formArt(a, undefined, t.id); expect(bodyPlan(k), k).toBeTruthy(); }
+        // R267 E1: a fish's female shares her species' art, so her form plans sit under `<art>~f:...~fem`
+        for (const c of F.colour) { const k = formArt(a, c.id, undefined, fem); expect(bodyPlan(k), k).toBeTruthy(); expect(artMeta(k), k).toBeTruthy(); }
+        for (const t of F.fin) { const k = formArt(a, undefined, t.id, fem); expect(bodyPlan(k), k).toBeTruthy(); }
       }
     }
     expect(PLANS[formArt('betta', 'koi', 'halfmoon')].tail.type).toBe('half');
