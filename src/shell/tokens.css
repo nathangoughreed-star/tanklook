@@ -19,6 +19,8 @@
   --warn: #e3a33a;        /* caution */
   --bad: #e5565b;         /* does not fit, over limit */
   --ok-weak: #3fb68b22; --warn-weak: #e3a33a26; --bad-weak: #e5565b24;
+  /* R396: care level tags (Beginner / Intermediate / Expert): a cool sequence that is none of ok / warn / bad, so a level never reads as a fit or a warning */
+  --lvl-1: #6fd3e2; --lvl-2: #c2b0ff; --lvl-3: #f79bc8;
   --glass: rgba(20,24,31,.86); /* overlays on the 3D view */
   --paper: #fbfaf7; --paper-ink: #1d1f24; /* print sheets only */
 

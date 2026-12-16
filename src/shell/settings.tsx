@@ -19,6 +19,26 @@ import { UNIT_OPTS, UNIT_NOTE, RULE_OPTS, RULE_NOTE, setUnits, chooseRules, rule
 const GROUPS_KEY = 'tanklook.ui2.settings';
 const loadOpen = (): Record<string, boolean> => { try { return { gfx: false, help: false, data: false, ...JSON.parse(localStorage.getItem(GROUPS_KEY) ?? '{}') }; } catch { return { gfx: false, help: false, data: false }; } };
 
+/** R393 (offline): saving the app on this device is the person's choice (a question on the first visit, src/shell/offlineSave.ts; this is the same choice at any time). */
+function OfflineUse() {
+  const [, bump] = useState(0);
+  const [mb, setMb] = useState<number | null>(null);
+  const [m, setM] = useState<typeof import('./offlineSave') | null>(null);
+  useEffect(() => { let un = () => {}; void import('./offlineSave').then(x => { setM(x); void x.sizeMb().then(setMb); un = x.subscribe(() => bump(n => n + 1)); }); return () => un(); }, []);
+  const s = m?.getState(), ready = !!m?.canSave();
+  const when = s?.savedAt ? new Date(s.savedAt).toLocaleDateString() : '';
+  const size = mb ? `about ${mb} MB` : 'a one-time download';
+  return (
+    <div class="sgroup"><h3>Offline use</h3>
+      <div class="hint">Save TankLook on this device and it opens, and builds tanks, with no connection. It is a one-time download ({size}; Wi-Fi is best) of the whole app, its pictures and every animal's pictures. Without it, only what you have already opened works offline. The AqAdvisor check and store links always need a connection.</div>
+      {!m ? <div class="hint">Checking…</div> : !ready ? <div class="hint">Saving needs the installed site's service worker: open tanklook.com, wait a few seconds, then come back here.</div> : <>
+        <div class="hint">{s!.phase === 'saving' ? (s!.total ? `Saving… ${s!.done} of ${s!.total} files.` : 'Saving…') : s!.phase === 'saved' ? `Saved for offline use${when ? ' (' + when + ')' : ''}. New versions are added quietly when you visit.` : s!.phase === 'failed' ? 'Some files could not be saved. Try again on a better connection.' : 'Not saved yet.'}</div>
+        <div class="acts-row"><button type="button" class="btn sm" disabled={s!.phase === 'saving'} onClick={() => m.saveNow()}>{s!.phase === 'saved' ? 'Check for missing files' : s!.phase === 'failed' ? 'Try again' : `Save for offline use${mb ? ` (about ${mb} MB)` : ''}`}</button></div>
+      </>}
+    </div>
+  );
+}
+
 function Graphics({ store, getViewer }: { store: Store; getViewer: () => Viewer | undefined }) {
   const [, bump] = useState(0);
   useEffect(() => {
@@ -88,6 +108,7 @@ export function SettingsSection({ store, getViewer }: { store: Store; getViewer:
       <div class="sgroup"><h3>Species list</h3>
         <div class="hint">Every animal we carry, with its size, care level and where it is from.</div>
         <div class="acts-row"><button type="button" class="btn sm" onClick={() => setSpecList(true)}>See all {speciesCount()} species</button></div></div>
+      <OfflineUse />
       <Group title="Graphics" sum={open.gfx ? undefined : 'quality, effects, picture'} open={open.gfx} onToggle={() => flip('gfx')}><Graphics store={store} getViewer={getViewer} /></Group>
       <Group title="Help" open={open.help} onToggle={() => flip('help')}>
         {HELP.map(h => <div class="helpblk"><b>{h.title}</b>{h.lines.map(l => <div class="hint">{l}</div>)}</div>)}

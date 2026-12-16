@@ -183,15 +183,20 @@ def title_matches(path, d):
 
 
 def single_instance(dry=False):
-    """Only one queue at a time (2026-11-24: six copies ran at once, each overwrote the clipboard and grabbed the others' downloads)."""
+    """Only one queue at a time (2026-11-24: six copies ran at once, each overwrote the clipboard and grabbed the others' downloads).
+    Starting the command IS the restart (Nathan 2026-12-16: "a single button"): any older sheet-queue run is stopped first (its lock and Ctrl+Alt+N hotkey die with it)."""
     lock = os.path.join(SHEETS, 'sheet-queue-dry.lock' if dry else 'sheet-queue.lock')
-    try:
-        pid = int(open(lock).read().strip())
-        r = subprocess.run(['tasklist', '/FI', f'PID eq {pid}', '/NH'], capture_output=True, text=True)
-        if str(pid) in r.stdout and 'python' in r.stdout.lower():
-            sys.exit(f'another sheet queue is already running (PID {pid}). Use that window, or close it (q) and run this again.\n'
-                     f'Stuck? taskkill /PID {pid} /F')
-    except (OSError, ValueError): pass
+    if not dry:
+        ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | Where-Object { $_.CommandLine -like '*sheet-queue*' -and $_.CommandLine -notlike '*--dry-run*' "
+              f"-and $_.ProcessId -ne {os.getpid()} }} | ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force; $_.ProcessId }}")
+        killed = subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, text=True).stdout.split()
+        if killed: print(f'stopped the older sheet queue run (PID {", ".join(killed)}); starting fresh.', flush=True); time.sleep(0.5)
+    else:
+        try:
+            pid = int(open(lock).read().strip())
+            r = subprocess.run(['tasklist', '/FI', f'PID eq {pid}', '/NH'], capture_output=True, text=True)
+            if str(pid) in r.stdout and 'python' in r.stdout.lower(): sys.exit(f'another dry run is already running (PID {pid}).')
+        except (OSError, ValueError): pass
     open(lock, 'w').write(str(os.getpid()))
     def release():
         try:

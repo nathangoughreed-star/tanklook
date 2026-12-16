@@ -11,10 +11,11 @@ import { PROJ_ART } from './projart';
 const base = import.meta.env.BASE_URL;
 // `v` = the build's stamp (render.photo.ver, fish-build.py): a rebuilt fish's images keep their URLs, and the browser's image cache served the
 // old opacity map across reloads (2026-11-24); the stamp makes each build's URLs new
+const artUrl = (f: string, v?: string) => `${base}art/fish/${f}.webp${v ? '?v=' + v : ''}`;
 const load = (f: string, v?: string) => new Promise<HTMLCanvasElement>((res, rej) => {
   const im = new Image();
   im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d')!.drawImage(im, 0, 0); res(c); };
-  im.onerror = () => rej(new Error('photofish: ' + f + ' failed to load')); im.src = `${base}art/fish/${f}.webp${v ? '?v=' + v : ''}`;
+  im.onerror = () => rej(new Error('photofish: ' + f + ' failed to load')); im.src = artUrl(f, v);
 });
 const files = import.meta.glob('../data/fishart/*.anatomy.json', { eager: true, import: 'default' }) as Record<string, any>;
 
@@ -57,6 +58,22 @@ const EYE_IRIS = 1.1 / 1.35;
  * src/data/fishLive.json, for every visitor). Images load in parallel; resolves to the arts that loaded, so a fish whose
  * images failed keeps its old look (main.ts swaps only those).
  */
+/** R393: every image URL loadPhotoFish would ask for, for all fish (the same files and ?v= stamps as its loads below), so Settings can save them for offline use.
+ *  Keep the file list in step with loadPhotoFish's Promise.all; test/offlineFish.test.ts checks each URL names a real file. */
+export function photoFishUrls(): string[] {
+  const out: string[] = [];
+  for (const J of Object.values(files)) {
+    const R = J.anatomy?.render?.photo;
+    if (!R) continue;
+    const id: string = R.art, v = R.ver as string | undefined;
+    out.push(artUrl(id, v), artUrl(id + '-top', v), artUrl(id + '-front', v));
+    if (R.finImg) out.push(artUrl(id + '-fin', v));
+    if (R.opacity) out.push(artUrl(id + '-op', v), artUrl(id + '-finop', v));
+    if (R.bellyImg) out.push(artUrl(id + '-belly', v));
+  }
+  return [...new Set(out)];
+}
+
 /** One load per art, however many callers ask (lane FD: a scene's fish first, the rest on idle, a fish added later). */
 const inflight = new Map<string, Promise<boolean>>();
 export async function loadPhotoFish(only?: ReadonlySet<string>): Promise<Set<string>> {
