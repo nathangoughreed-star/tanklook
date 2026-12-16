@@ -1,0 +1,1460 @@
+{
+ "when": "2026-12-15T23:30:51.984Z",
+ "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+ "size": [
+  1187,
+  870
+ ],
+ "scene": "research/visual/er1/scenes/fig1.json",
+ "query": "?ui=1",
+ "builds": {
+  "A": "origin/main",
+  "B": "er1-room-form"
+ },
+ "urls": {
+  "A": "http://127.0.0.1:4312",
+  "B": "http://127.0.0.1:4311"
+ },
+ "rows": [
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 1,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 924,
+     "framesIn1s": 62,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3947.10000000149,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3947.10000000149,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3947.10000000149,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 3947,
+   "shot20": "A-01-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 1,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 85,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4351.699999999255,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4351.699999999255,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4351.699999999255,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4352,
+   "shot20": "B-01-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 2,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 1042,
+     "framesIn1s": 59,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3937.7000000029802,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3937.7000000029802,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3937.7000000029802,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 3938,
+   "shot20": "A-02-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 2,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 340,
+     "framesIn1s": 62,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4214.300000000745,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4214.300000000745,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4214.300000000745,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4214,
+   "shot20": "B-02-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 3,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 1078,
+     "framesIn1s": 58,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3914.39999999851,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3914.39999999851,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3914.39999999851,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 3914,
+   "shot20": "A-03-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 3,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 419,
+     "framesIn1s": 58,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4121.39999999851,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4121.39999999851,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4121.39999999851,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4121,
+   "shot20": "B-03-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 4,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 888,
+     "framesIn1s": 59,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4091.60000000149,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4091.60000000149,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4091.60000000149,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4092,
+   "shot20": "A-04-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 4,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 249,
+     "framesIn1s": 58,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5188.300000000745,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5188.300000000745,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5188.300000000745,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 5188,
+   "shot20": "B-04-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 5,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 827,
+     "framesIn1s": 59,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4842.5,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4842.5,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4842.5,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4843,
+   "shot20": "A-05-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 5,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 334,
+     "framesIn1s": 58,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5166.699999999255,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5166.699999999255,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5166.699999999255,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 5167,
+   "shot20": "B-05-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 6,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 924,
+     "framesIn1s": 62,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5361.89999999851,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5361.89999999851,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5361.89999999851,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 5362,
+   "shot20": "A-06-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 6,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 559,
+     "framesIn1s": 62,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4977.599999997765,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4977.599999997765,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4977.599999997765,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4978,
+   "shot20": "B-06-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 7,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 770,
+     "framesIn1s": 64,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5288.199999999255,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5288.199999999255,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 5288.199999999255,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 5288,
+   "shot20": "A-07-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 7,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 474,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4887.60000000149,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4887.60000000149,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 62,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4887.60000000149,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4888,
+   "shot20": "B-07-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 8,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 616,
+     "framesIn1s": 64,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4366.20000000298,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4366.20000000298,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4366.20000000298,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4366,
+   "shot20": "A-08-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 8,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 85,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4537.5,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4537.5,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4537.5,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4538,
+   "shot20": "B-08-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 9,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 770,
+     "framesIn1s": 64,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4206.89999999851,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4206.89999999851,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4206.89999999851,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4207,
+   "shot20": "A-09-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 9,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 474,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4012,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4012,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4012,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4012,
+   "shot20": "B-09-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 10,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 924,
+     "framesIn1s": 64,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4306.400000002235,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 63,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4306.400000002235,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4306.400000002235,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4306,
+   "shot20": "A-10-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 10,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 425,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4935.699999999255,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4935.699999999255,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4935.699999999255,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4936,
+   "shot20": "B-10-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 11,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 827,
+     "framesIn1s": 57,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4075.89999999851,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4075.89999999851,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4075.89999999851,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4076,
+   "shot20": "A-11-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 11,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 474,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3928.699999999255,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3928.699999999255,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 3928.699999999255,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 3929,
+   "shot20": "B-11-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "origin/main",
+   "key": "A",
+   "n": 12,
+   "url": "http://127.0.0.1:4312/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 770,
+     "framesIn1s": 62,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4035.5,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4035.5,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 154,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4035.5,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4036,
+   "shot20": "A-12-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 33547,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  },
+  {
+   "build": "er1-room-form",
+   "key": "B",
+   "n": 12,
+   "url": "http://127.0.0.1:4311/?ui=1",
+   "samples": {
+    "5": {
+     "drawsIn1s": 425,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4100.300000000745,
+     "loss": 0
+    },
+    "10": {
+     "drawsIn1s": 0,
+     "framesIn1s": 61,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4100.300000000745,
+     "loss": 0
+    },
+    "20": {
+     "drawsIn1s": 0,
+     "framesIn1s": 60,
+     "lastFrameDraws": 85,
+     "canvas": {
+      "x": 64,
+      "y": 48,
+      "w": 1099,
+      "h": 730
+     },
+     "firstAt": 4100.300000000745,
+     "loss": 0
+    }
+   },
+   "firstFrameMs": 4100,
+   "shot20": "B-12-20s.png",
+   "canvas": {
+    "x": 64,
+    "y": 48,
+    "w": 1099,
+    "h": 730
+   },
+   "contextLost": 0,
+   "jpegBytes20": 27543,
+   "emptyAt20": false,
+   "consoleErrors": [],
+   "loseContextEvents": 0
+  }
+ ]
+}
