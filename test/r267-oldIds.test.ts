@@ -5,7 +5,6 @@
 // tanks as share links. A tank is "loaded" when parseScene keeps every animal with no warning, the species resolves to something drawable,
 // and the file survives a share link round trip. Nothing here builds a 3D tank; it is the data half of "every saved tank keeps loading".
 import { describe, expect, it } from 'vitest';
-import fs from 'node:fs';
 import { getSpecies, speciesOf, SPECIES } from '../src/data/species';
 import { bodyPlan } from '../src/art/fishgen';
 import fishLive from '../src/data/fishLive.json';
@@ -15,8 +14,8 @@ import { SCENES } from '../src/examples/scenes';
 import { parseScene } from '../src/scene/validate';
 import { readShare, shareHash } from '../src/scene/share';
 
-const dir = new URL('./fixtures/r267/', import.meta.url);
-const read = (f: string) => JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'));
+const fixtures = import.meta.glob('./fixtures/r267/*.json', { eager: true, import: 'default' }) as Record<string, any>;
+const read = (f: string) => { const j = fixtures['./fixtures/r267/' + f]; if (!j) throw new Error('missing corpus file ' + f); return structuredClone(j); };
 const links = read('share-links.json') as Record<string, string>;
 const live = fishLive.live as Record<string, { look: string }>;
 const anat = import.meta.glob('../src/data/fishart/*.anatomy.json', { eager: true, import: 'default' }) as Record<string, any>;
