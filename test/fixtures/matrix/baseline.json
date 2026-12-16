@@ -509,9 +509,7 @@
      ],
      "Spatial fullness: Compatible": []
     },
-    "warnings": [
-     "This tank holds about 45 gal; the stand is rated for up to 40 gal"
-    ],
+    "warnings": [],
     "support": [],
     "tankMinimum": "ok Meets recommended",
     "filterLoad": "ok 4%"
