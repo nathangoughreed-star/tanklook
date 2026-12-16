@@ -1,6 +1,10 @@
 # HANDOFF archive
 Finished lane and feature sections moved out of HANDOFF.md on 2026-10-16, verbatim, newest first.
 
+## C41 -> C42: coordinator handoff (2026-12-15; request R381-R385; branch c41)
+State, decisions and open items are in `prompts/coordinator-42.md` (read it first). Landed this stretch (live 5688): QA37/QA38/QA39/QA41, BB5, PL10 (crypt stalk colour), RV2 live review page, GC1 cheap CO2 (multi-unit), RV3 movement tuning + tap hit marker, two-slot browser lock. In flight: weekly price sweep, IMP1 communication contract (result review next), PV1 price-reliability plan (waits for the validated plan-review route). Nathan's words for each are in research/requests.md R376-R385 and research/decisions.md.
+
+
 ## Coordinator handoff 2026-12-08 (C36 -> C37)
 **Start here (C37):** brief `prompts/coordinator-37.md`. C36 is the chat titled "Coordinator 36" (cwd `C:\Users\nreed\Glass-Box-c36`), started by C34 (local_1245e300-8b30-47b6-8e05-364935689187). C36's lanes were in-process subagents (start_session is refused while Nathan is on Remote Control); they die with C36. Nathan is on vacation, follows over Remote Control.
 
