@@ -27,16 +27,20 @@ before the service worker took over the page, so none were kept (0 of 66; reprod
 the 65 first-screen files saved; Discover, Settings and Print each showed "Could not load ... Check your connection" (their lazy chunks had never
 been fetched); pictures and fish never seen before were missing.
 
-## 3. What was built (one change, no new infrastructure)
+## 3. What was built (one change, no new infrastructure; reworked 12-16 after Nathan: "prompt the user on first load to decide; still in Settings if dismissed")
 
-- `scripts/offline-list-plugin.mjs` (build): writes `dist/offline-list.json`, every file the app reaches (125 code files, 2.2 MB downloaded;
-  770 pictures, 6.4 MB). The review page's own files are left out.
-- `public/sw.js`: after a visit the page sends `precache`; the worker saves anything on the list it does not have yet (6 at a time, low
-  priority), then drops files of older builds. On every connection, phones and mobile data included (no Data Saver / 2G skip, Nathan 2026-12-16). Cache matching now ignores `Vary` (a host that sends `Vary: Origin` made
-  saved files miss). Caps raised so 130 chunks and 800 fish files are not trimmed.
-- `src/art/photofish.ts` `photoFishUrls()` and Settings > Offline use: "Save every animal (about 25 MB)", with a count of how many are saved.
-- `test/offlineFish.test.ts`: every URL the button fetches names a real file with the loader's `?v=` stamp.
+Nothing downloads on its own. The person chooses, once, on the first visit, and the same choice stays in Settings > Offline use.
 
-Cold-load budget unchanged (1325 of 1350 KB): the extra download starts after the page is quiet.
+- `scripts/offline-list-plugin.mjs` (build): writes `dist/offline-list.json`: every file the app reaches (126 code files, 775 pictures; the review page's files left out) and
+  `mb`, the whole download including every fish picture (35 MB on this build), so the question and Settings state the real size.
+- `src/shell/offlineSave.ts` (loaded lazily after the service worker is running): a first-visit question ("Save for offline use" / "Not now", asked once; either answer
+  is remembered in `tanklook.offline`), saving with progress, a "Saved for offline use" confirmation, and a quiet top-up on later visits for someone who saved (only missing files).
+- `public/sw.js`: on a `precache` message (with the page's fish picture URLs) saves everything missing, 6 at a time at low priority, reports progress, then drops
+  older builds' assets. Cache matching now ignores `Vary` (a host that sends `Vary: Origin` made saved files miss). Caps raised so 130 chunks and 800 fish files are not trimmed.
+- Settings > Offline use: the same button with the size, live progress ("Saving... 990 of 1629 files"), "Saved for offline use (date)" and "Check for missing files".
+- `src/art/photofish.ts` `photoFishUrls()`; tests `test/offlineFish.test.ts` (every URL names a real file with the loader's `?v=` stamp) and `test/offlineSave.test.ts` (the question is asked once).
 
-When a save that downloaded something finishes without a failure the worker tells the page, and the page shows a one-time message ("Saved for offline use ...", flag `tanklook.offlineNotice` in localStorage; none if storage is blocked). Settings > Offline use says about 9 MB in the background and 25 MB for every animal.
+Someone who says "Not now" keeps the old behavior: the app still opens offline once it has been visited twice, but never-opened sections, never-seen pictures and unseen fish are missing,
+and a first-ever visit followed by no connection leaves only the page itself.
+
+Cold-load budget: 1327 of 1350 KB (was 1325).

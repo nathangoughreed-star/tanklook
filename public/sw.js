@@ -1,4 +1,4 @@
-// TankLook service worker (lane W): makes the site installable and lets it open offline after one visit.
+// TankLook service worker (lane W): makes the site installable; with the person's say-so (R393) it saves the whole app so it opens offline.
 // - The page itself (navigations): network first, so a push to main shows on the next open; the cached copy only
 //   when offline.
 // - Vite's hashed files under assets/ never change: cache first, capped so old builds do not pile up.
@@ -6,10 +6,11 @@
 //   no revalidation round trip per image on a repeat visit. Without ?v= (the review page, old models): network first.
 // - Everything else on this origin: network first, cached copy when offline.
 // - Other origins (the aqadvisor proxy, fonts, CDNs) are not touched: stocking advice is never served stale.
-// - Offline (R393, 2026-12-16): after a visit the page sends 'precache' and the worker saves every app file listed in offline-list.json
-//   (scripts/offline-list-plugin.mjs: all lazy chunks, CSS, the baked species / gear / plant / tank pictures; about 9 MB, on any connection), so Discover, Settings,
-//   Print and every picture open with no connection even if the person never opened them. Files of an older build are dropped once the new set is in.
-//   The first visit's own files were fetched before this worker controlled the page, so without this a first visit left only the page itself.
+// - Offline (R393, 2026-12-16): only when the person chooses (the first-visit question or Settings > Offline use, src/shell/offlineSave.ts) the page sends
+//   'precache' and the worker saves every app file listed in offline-list.json (scripts/offline-list-plugin.mjs: all lazy chunks, CSS, the baked species / gear /
+//   plant / tank pictures) plus every fish's pictures, about 34 MB in all, so the whole app opens with no connection. Someone who chose it is topped up quietly on later
+//   visits; files of an older build are dropped once the new set is in. Nothing downloads on its own. The first visit's own files were fetched before this worker
+//   controlled the page, so without saving, a first visit leaves only the page itself.
 const CACHE = 'tanklook-v2';   // v2 (lane FD, 2026-11-25): versioned fish art is cache first
 const ASSET_CAP = 260; // files kept under assets/ (a build has about 130, all saved by precache()); the oldest go first
 const FISH_CAP = 1100;  // versioned fish images kept under art/fish/ (all 137 photo fish are about 800 files, 25 MB; a rebuilt fish leaves its old URL behind)
@@ -52,26 +53,29 @@ async function cacheFirst(req, tag = '/assets/', cap = ASSET_CAP) {
 }
 
 let saving = null;
-/** Saves what offline-list.json names that is not saved yet (6 at a time, low priority), then drops cached assets/ files of older builds. */
-function precache() {
+const tell = async (m) => { for (const c of await self.clients.matchAll()) c.postMessage(m); };
+/** Saves what offline-list.json names plus `extra` (the page's fish picture URLs) that is not saved yet (6 at a time, low priority), telling the pages how far it is;
+ *  then drops cached assets/ files of older builds. Runs only when the person chose to save (src/shell/offlineSave.ts), and to top up for someone who did. */
+function precache(extra = []) {
   return saving ??= (async () => {
     const c = await caches.open(CACHE);
-    let list; try { list = await (await fetch('./offline-list.json', { cache: 'no-cache' })).json(); } catch { return; }   // offline now, or an old deploy without the list
-    const want = [...list.code, ...list.pics].map((f) => new URL(f, self.registration.scope).href);
+    let list; try { list = await (await fetch('./offline-list.json', { cache: 'no-cache' })).json(); } catch { await tell({ type: 'offline-done', failed: true }); return; }   // offline now, or an old deploy without the list
+    const want = [...list.code, ...list.pics].map((f) => new URL(f, self.registration.scope).href).concat(extra.filter((u) => typeof u === 'string' && u.startsWith(self.registration.scope + 'art/fish/')));
     const have = new Set((await c.keys()).map((r) => r.url));
     const todo = want.filter((u) => !have.has(u));
-    let bad = 0, next = 0;
+    let bad = 0, next = 0, done = 0;
     await Promise.all(Array.from({ length: 6 }, async () => {
       while (next < todo.length) {
         const u = todo[next++];
         try { const res = await fetch(u, { priority: 'low' }); if (res.ok) await c.put(u, res); else bad++; } catch { bad++; }
+        if (++done % 15 === 0) void tell({ type: 'offline-progress', done, total: todo.length });
       }
     }));
-    if (!bad && todo.length) for (const c of await self.clients.matchAll()) c.postMessage({ type: 'offline-ready' });   // the page tells the person once (src/main.ts)
     if (!bad) { const keep = new Set(want); for (const r of await c.keys()) if (r.url.includes('/assets/') && !keep.has(r.url)) await c.delete(r); }
+    await tell({ type: 'offline-done', bad, downloaded: todo.length - bad });
   })().finally(() => { saving = null; });
 }
-self.addEventListener('message', (e) => { if (e.data && e.data.type === 'precache') e.waitUntil(precache()); });
+self.addEventListener('message', (e) => { if (e.data && e.data.type === 'precache') e.waitUntil(precache(Array.isArray(e.data.extra) ? e.data.extra : [])); });
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;

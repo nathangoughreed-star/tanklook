@@ -19,28 +19,22 @@ import { UNIT_OPTS, UNIT_NOTE, RULE_OPTS, RULE_NOTE, setUnits, chooseRules, rule
 const GROUPS_KEY = 'tanklook.ui2.settings';
 const loadOpen = (): Record<string, boolean> => { try { return { gfx: false, help: false, data: false, ...JSON.parse(localStorage.getItem(GROUPS_KEY) ?? '{}') }; } catch { return { gfx: false, help: false, data: false }; } };
 
-/** R393 (offline): the app's code and baked pictures are saved by the service worker after a visit (public/sw.js); a fish's own pictures are saved the first time it is drawn.
- *  This button saves every animal's pictures at once (about 25 MB), so any animal can be added with no connection. */
+/** R393 (offline): saving the app on this device is the person's choice (a question on the first visit, src/shell/offlineSave.ts; this is the same choice at any time). */
 function OfflineUse() {
-  const [st, setSt] = useState<{ n: number; total: number; busy: boolean; fail: number }>({ n: 0, total: 0, busy: false, fail: 0 });
-  const saved = async (urls: string[]) => { let n = 0; const c = await caches.open('tanklook-v2'); for (const u of urls) if (await c.match(new URL(u, location.href).href, { ignoreVary: true })) n++; return n; };
-  const urlsOf = async () => (await import('../art/photofish')).photoFishUrls();
-  const ready = typeof caches !== 'undefined' && !!navigator.serviceWorker?.controller;
-  useEffect(() => { if (!ready) return; void (async () => { const u = await urlsOf(); setSt({ n: await saved(u), total: u.length, busy: false, fail: 0 }); })().catch(() => {}); }, []);
-  const save = async () => {
-    const urls = await urlsOf(); let next = 0, fail = 0, done = 0;
-    setSt({ n: 0, total: urls.length, busy: true, fail: 0 });
-    await Promise.all(Array.from({ length: 4 }, async () => { while (next < urls.length) { const u = urls[next++]; try { const r = await fetch(u); if (!r.ok) fail++; } catch { fail++; } if (++done % 20 === 0) setSt(s => ({ ...s, n: done - fail })); } }));
-    setSt({ n: await saved(urls).catch(() => done - fail), total: urls.length, busy: false, fail });
-  };
-  const all = st.total > 0 && st.n >= st.total;
+  const [, bump] = useState(0);
+  const [mb, setMb] = useState<number | null>(null);
+  const [m, setM] = useState<typeof import('./offlineSave') | null>(null);
+  useEffect(() => { let un = () => {}; void import('./offlineSave').then(x => { setM(x); void x.sizeMb().then(setMb); un = x.subscribe(() => bump(n => n + 1)); }); return () => un(); }, []);
+  const s = m?.getState(), ready = !!m?.canSave();
+  const when = s?.savedAt ? new Date(s.savedAt).toLocaleDateString() : '';
+  const size = mb ? `about ${mb} MB` : 'a one-time download';
   return (
     <div class="sgroup"><h3>Offline use</h3>
-      <div class="hint">After your first visit the app quietly downloads about 9 MB in the background (on mobile data too), so the whole app, its lists and its pictures open with no connection. Each animal's own pictures (about 25 MB for all of them) are kept the first time that animal is drawn, or all at once with the button below.</div>
-      {ready ? <>
-        <div class="hint">{all ? 'Every animal is saved for offline use.' : st.total ? `${st.n} of ${st.total} animal pictures are saved.` : 'Checking what is saved…'}{st.fail ? ` ${st.fail} could not be fetched; try again on a better connection.` : ''}</div>
-        <div class="acts-row"><button type="button" class="btn sm" disabled={st.busy || all || !st.total} onClick={() => void save()}>{st.busy ? `Saving… ${st.n} of ${st.total}` : all ? 'All saved' : 'Save every animal (about 25 MB)'}</button></div>
-      </> : <div class="hint">Saving needs the installed site's service worker: open tanklook.com, wait a few seconds, then come back here.</div>}
+      <div class="hint">Save TankLook on this device and it opens, and builds tanks, with no connection. It is a one-time download ({size}; Wi-Fi is best) of the whole app, its pictures and every animal's pictures. Without it, only what you have already opened works offline. The AqAdvisor check and store links always need a connection.</div>
+      {!m ? <div class="hint">Checking…</div> : !ready ? <div class="hint">Saving needs the installed site's service worker: open tanklook.com, wait a few seconds, then come back here.</div> : <>
+        <div class="hint">{s!.phase === 'saving' ? (s!.total ? `Saving… ${s!.done} of ${s!.total} files.` : 'Saving…') : s!.phase === 'saved' ? `Saved for offline use${when ? ' (' + when + ')' : ''}. New versions are added quietly when you visit.` : s!.phase === 'failed' ? 'Some files could not be saved. Try again on a better connection.' : 'Not saved yet.'}</div>
+        <div class="acts-row"><button type="button" class="btn sm" disabled={s!.phase === 'saving'} onClick={() => m.saveNow()}>{s!.phase === 'saved' ? 'Check for missing files' : s!.phase === 'failed' ? 'Try again' : `Save for offline use${mb ? ` (about ${mb} MB)` : ''}`}</button></div>
+      </>}
     </div>
   );
 }
