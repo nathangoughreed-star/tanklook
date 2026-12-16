@@ -19,6 +19,8 @@ import { fixtureSetup, type Fixture } from './fixtures/matrix/harness';
 import { defaultSetup } from '../src/scene/defaults';
 import { IN } from '../src/scene/physics';
 import LISTS from '../research/expert-stockings.json';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // R318 (2026-12-15): the nitrogen model's plant growth classes come from the trait table when it is on (sword medium -> fast, ...); this file pins the OLD classes, so it stays on the ?traits=0 off-ramp until the nitrogen numbers are re-derived from the table
 
 const set = (on: boolean | undefined) => (N as any).setNitrogenV2?.(on);
 const TUNE0 = { ...N.PLANT_TUNE };

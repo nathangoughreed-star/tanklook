@@ -13,6 +13,8 @@ import { tileState } from '../src/ui/fullnessTile';
 import { SPECIES } from '../src/data/species';
 import { fixtureSetup, type Fixture } from './fixtures/matrix/harness';
 import { FORMULAS } from '../src/data/provenance';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // R318 (2026-12-15): the nitrogen model's plant growth classes come from the trait table when it is on (sword medium -> fast, ...); this file pins the OLD classes, so it stays on the ?traits=0 off-ramp until the nitrogen numbers are re-derived from the table
 
 const set = (on: boolean | undefined) => (N as any).setNitrogenV2?.(on);
 afterEach(() => set(undefined));
