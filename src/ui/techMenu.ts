@@ -8,6 +8,7 @@
 // with its price crossed out), and an Add button: a heater (generic, its watts editable, or any catalogued one), a filter
 // (its type, then generic or a catalogued one of that type). Removing the last shows "No heater" / "None (Walstad)".
 import { withRoomTempC } from '../scene/brief';
+import { genericModelFilterName, genericFilterName, genericHeaterName, genericLightName } from '../scene/genericName';
 import { standMisfit } from '../scene/standspace';
 import { FACTORS, demandOf } from '../demand/engine';
 import { pinnedKit } from '../demand/pinned';
@@ -142,7 +143,7 @@ export function attachTechMenu(store: Store, mount: HTMLElement, o: { profile: (
     const kind = optionDef('filter', u.kind)?.kind;
     if (!kind) return optionDef('filter', u.kind)?.label ?? u.kind;
     const f = filterFor(S, kind, u.model, u.product), n = f.n > 1 ? ` × ${f.n}` : '';
-    return f.product ? `${productName(f.product)}${f.product.gph ? ` · ${f.product.gph} gph` : ''}${n}` : `Generic ${KIND_NAME[u.kind]} · ${f.model.label.replace(/^.*\((.*)\)$/, '$1')} ${f.model.gph} gph${n}`;
+    return f.product ? `${productName(f.product)}${f.product.gph ? ` · ${f.product.gph} gph` : ''}${n}` : `${genericFilterName(S, u)} · ${f.model.gph} gph${f.n > 1 ? ' each' : ''}`;
   };
   /** What a tech-changing button does to the tank's tech ('|'-separated: verb, row or kind, index or product). */
   const candidate = (act: string, S: TankSetup): TechSetup | undefined => {
@@ -268,7 +269,7 @@ export function attachTechMenu(store: Store, mount: HTMLElement, o: { profile: (
       // a heater built into the filter, or an in-line one on the canister's return (lane IL1): the tank's heater, not a separate one to add or remove here
       if (u.builtIn) { html += card(`Built into ${esc(productName(u.builtIn))}`, undefined, false, '', `<span class="tchips"><span class="tchip good" title="The filter's own heater counts as the tank's heater: no separate heater is added and its price is in the filter's.">${u.watts} W, ${u.builtIn.heater!.minF}-${u.builtIn.heater!.maxF} °F thermostat</span><span class="tchip mute">no separate heater</span></span>`); return; }
       if (u.inline) { html += card(esc(productName(u.inline)), costs[i], false, `deli|${u.inline.id}`, `<span class="tchips"><span class="tchip mute">In-line on the canister's return · ${hoseLabel(canisterOf(S, t)?.hoseIn ?? 0.5)} hose</span><span class="tchip">${u.watts} W</span></span>`); return; }
-      const name = u.product ? esc(productName(u.product)) : 'Generic heater', j = i - nSp;
+      const name = u.product ? esc(productName(u.product)) : esc(genericHeaterName(u.watts)), j = i - nSp;
       html += card(name, costs[i], kit[i], `del|heater|${j}`, gearCard(heaterSpec(j, u.watts, u.product?.id)));
     });
     html += '</div>';
@@ -283,7 +284,7 @@ export function attachTechMenu(store: Store, mount: HTMLElement, o: { profile: (
     if (adding?.row !== 'heater') return html + `<button type="button" class="tadd" data-act="adding|heater">+ Add ${h.n ? 'another' : 'a'} heater</button>`;
     const more = Math.max(h.needW - h.totalW, 0), g = nextHeaterW(S, t), groups = ratedGroups(HEATER_PRODUCTS, volume(S.tank).gallons, heaterOrder);
     html += `<div class="tpick"><div class="hint">${!h.n ? `The tank needs about ${Math.round(h.needW)} W.` : more > 0.5 ? `About ${Math.round(more)} W more for a cold night.` : 'These cover a cold night: another one is a backup.'}</div>`;
-    html += `<div class="tstep">${prodBtn('addh|', `Generic ${g} W`, undefined, 'A generic heater: set its watts once added')}</div>${pickGroups(groups, heaterBtn, 'heaters')}`;
+    html += `<div class="tstep">${prodBtn('addh|', `Generic ${g} W heater`, undefined, 'A generic heater: set its watts once added')}</div>${pickGroups(groups, heaterBtn, 'heaters')}`;
     return html + '<button type="button" class="tcancel" data-act="adding">Cancel</button></div>';
   };
 
@@ -336,7 +337,7 @@ export function attachTechMenu(store: Store, mount: HTMLElement, o: { profile: (
     const k = adding.kind, gal = volume(S.tank).gallons, groups = ratedGroups(FILTER_PRODUCTS.filter(p => p.kind === k), gal, filterOrder);
     const gen = filterFor(S, optionDef('filter', k)!.kind as FilterKind);
     html += `<div class="hint">${esc(optionDef('filter', k)?.label ?? k)}: generic, or one we have modelled</div>`;
-    html += `<div class="tstep">${prodBtn(`addf|${k}|`, `Generic · ${gen.model.gph} gph${gen.n > 1 ? ` × ${gen.n}` : ''}`, undefined, 'Sized for this tank; step it smaller or larger once added')}</div>${pickGroups(groups, filterBtn, `${KIND_NAME[k]}s`)}`;
+    html += `<div class="tstep">${prodBtn(`addf|${k}|`, `${genericModelFilterName(gen.model, gal)} · ${gen.model.gph} gph${gen.n > 1 ? ` × ${gen.n}` : ''}`, undefined, 'Sized for this tank; step it smaller or larger once added')}</div>${pickGroups(groups, filterBtn, `${KIND_NAME[k]}s`)}`;
     return html + '<button type="button" class="tcancel" data-act="adding|filter">Back</button></div>';
   };
 
@@ -444,7 +445,7 @@ export function attachTechMenu(store: Store, mount: HTMLElement, o: { profile: (
       let name = def?.label ?? cur;
       if (r.id === 'filter' && cur === 'none' && t.filterless) name = 'No filter (Walstad style)';
       // heaters and filters: the units by name (Nathan 2026-10-20: "Top Fin Submersible Heater 50 W" readily seen)
-      if (r.id === 'heater' && cur !== 'none') name = heatLoss(S, t).units.map(u => u.product ? productName(u.product) : `Generic heater ${u.watts} W`).join(' + ');
+      if (r.id === 'heater' && cur !== 'none') name = heatLoss(S, t).units.map(u => u.product ? productName(u.product) : genericHeaterName(u.watts)).join(' + ');
       if (r.id === 'filter' && cur !== 'none') name = filterUnits(t).map(u => filterLabel(S, u)).join(' + ');
       { const rp = rowProduct(t, r.id, cur); if (rp) name = productName(rp); }
       html += `<div class="trow${open === r.id ? ' open' : ''}" data-row="${r.id}"><button type="button" class="thead" aria-expanded="${open === r.id}"><span class="tlab">${esc(r.label)}</span><span class="tcur">${esc(name)}</span>${range(c, coveredOf(S, t, r.id))}</button>`;
@@ -632,7 +633,7 @@ export function attachTechMenu(store: Store, mount: HTMLElement, o: { profile: (
       notes.push(`${cur.lengthMm} × ${cur.widthMm} × ${cur.heightMm} mm ${MOUNT_NAME[cur.mount]}${fit}${sz}. ${lightProductNote(cur)}${par}`);
       if (cur.controller) notes.push(`Controller: ${cur.controller}`);
     }
-    lightMount.innerHTML = `<div class="tunit"><div class="tuh"><span class="tun">${esc(cur ? productName(cur) : 'Generic light')}</span></div>${gearCard(lightSpec(S, fits, cur, notes))}</div>`;
+    lightMount.innerHTML = `<div class="tunit"><div class="tuh"><span class="tun">${esc(cur ? productName(cur) : genericLightName(S))}</span></div>${gearCard(lightSpec(S, fits, cur, notes))}</div>`;
   }
   lightMount?.addEventListener('change', e => { gearChange(e.target as HTMLInputElement); });
   lightMount?.addEventListener('input', slideLabel);

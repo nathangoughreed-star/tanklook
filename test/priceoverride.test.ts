@@ -69,9 +69,9 @@ describe('B-16 per-line price override: the engine', () => {
     const S = scene('planted').tanks[0];
     const row = (S2: TankSetup, name: RegExp) => planOf(S2, undefined, NOW, 'in').rows.find(r => name.test(r.item))!;
     const f = priced(S).find(c => c.key === 'filter')!;
-    expect(row({ ...S, priceOverrides: { filter: 77 } }, /^Filter/).yours).toBe(true);
-    expect(row({ ...S, priceOverrides: { filter: 77 } }, /^Filter/).item).toMatch(/your figure/);
-    expect(row({ ...S, priceOverrides: { filter: 77 } }, /^Filter/).usd).toBe(77);
+    expect(row({ ...S, priceOverrides: { filter: 77 } }, /^(Filter|Generic .*filter)/).yours).toBe(true);
+    expect(row({ ...S, priceOverrides: { filter: 77 } }, /^(Filter|Generic .*filter)/).item).toMatch(/your figure/);
+    expect(row({ ...S, priceOverrides: { filter: 77 } }, /^(Filter|Generic .*filter)/).usd).toBe(77);
     expect(f).toBeDefined();
     const plant = priced(S).find(c => c.key.startsWith('plant:'))!;
     const g = row({ ...S, priceOverrides: { [plant.key]: 12 } }, /^Live plants/);

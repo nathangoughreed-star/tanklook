@@ -3,7 +3,7 @@
 import type { TankSetup } from './types';
 import { filterFor, filterUnits, heatLoss, optionDef } from './tech';
 import { lightProduct, productName } from '../data/gearCatalog';
-import { wattsOf } from './lightout';
+import { genericFilterName, genericHeaterName, genericLightName } from './genericName';
 
 export interface OwnedLine { label: string; usd: 0; note: string; layer: 'welfare' }
 
@@ -14,12 +14,12 @@ export function ownedGearLines(S: TankSetup): OwnedLine[] {
   if (!S.water.on) return out;
   const t = S.tech;
   if (t) {
-    for (const u of heatLoss(S, t).units) if (u.owned) out.push({ label: `Heater: ${u.product ? productName(u.product) : `generic ${u.watts} W`}`, usd: 0, note: note(u), layer: 'welfare' as const });
+    for (const u of heatLoss(S, t).units) if (u.owned) out.push({ label: `Heater: ${u.product ? productName(u.product) : genericHeaterName(u.watts)}`, usd: 0, note: note(u), layer: 'welfare' as const });
     for (const u of filterUnits(t)) if (u.owned) {
       const kind = optionDef('filter', u.kind)?.kind, f = kind ? filterFor(S, kind, u.model, u.product) : undefined;
-      out.push({ label: `Filter: ${f?.product ? productName(f.product) : `generic ${u.kind}`}`, usd: 0, note: note(u), layer: 'welfare' as const });
+      out.push({ label: `Filter: ${f?.product ? productName(f.product) : genericFilterName(S, u)}`, usd: 0, note: note(u), layer: 'welfare' as const });
     }
   }
-  if (S.light.owned) { const p = lightProduct(S.light.product); out.push({ label: `Light: ${p ? productName(p) : `generic ${Math.round(wattsOf(S))} W`}`, usd: 0, note: note(S.light), layer: 'welfare' as const }); }
+  if (S.light.owned) { const p = lightProduct(S.light.product); out.push({ label: `Light: ${p ? productName(p) : genericLightName(S)}`, usd: 0, note: note(S.light), layer: 'welfare' as const }); }
   return out;
 }
