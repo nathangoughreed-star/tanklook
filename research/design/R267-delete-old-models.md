@@ -3,7 +3,7 @@
 Nathan 12-02: "im tired of agents getting confused about which models to use. We need to delete all pre-version B animal models."
 Nathan 12-16 (species-card thumbnails): "those are old models in the pic, first of all they should never be relevant so shouldnt be shown to me, second of all I thought we deleted them all?"
 
-Status of this document: step 1 (read-only inventory and plan). Nothing is deleted yet. Measured on origin/main 5792da0d6 (build 5889).
+Status of this document: step 1 (read-only inventory and plan) plus section 9 (Stage E, C1, C2 detail, 2026-12-16). Stage 0 is queued; Stage B is built and held; everything else is a plan. Measured on origin/main 5792da0d6 (build 5889).
 Prior art: lane OM1's four failed entries (`failed/om1-delete-pre-b-23bc6936`, `-d245c9f5`, `-09b1de26`, `-25a44f4a`, last one is the most complete: 118 files, +333/-14,726 lines),
 and its inventory `research/pre-b-models-inventory.md` (only on that branch, read it with `git show origin/failed/om1-delete-pre-b-25a44f4a:research/pre-b-models-inventory.md`).
 That branch is 14 days stale and cannot be merged; the plan below re-does it as small stages, taking file groups from it.
@@ -107,7 +107,7 @@ Gate (C2): corpus; fish tests; `body-mass` and calibration tests; before/after t
 
 **Stage D: documentation and guard so agents stop getting confused.** Fix `CLAUDE.md` Fish section / `PIPELINE.md` step 14 / fish-build skill ("there is only build B"), the stale header in `photofish.ts`, and add a test that fails if a new `PLANS` entry or species `art` key appears that is not a live look or a documented legacy base. Docs plus one test. Risk: none.
 
-**Stage E (DECISION FOR NATHAN, not started): forms, females and albinos still draw old plans.** Deleting the last legacy plans (38 plans, 713 derived forms; item 4) needs either a build-B sheet per female/albino look (25 + 7 sheets) or a recolour of the B model driven by `forms.json`. That is a new objective with real cost, not part of "delete"; until it is decided, those plans stay, documented as legacy bases. The one-line statement for Nathan: "forms, females and albinos of about 30 species are the only places an old model is still drawn; do you want them rebuilt on build-B models (sheets) or recoloured from the B model?"
+**Stage E (Nathan approved deleting the legacy female/albino pictures 2026-12-16; plan in section 9; not started until C43 reviews): forms, females and albinos still draw old plans.** Deleting the last legacy plans (38 plans, 713 derived forms; item 4) needs either a build-B sheet per female/albino look (25 + 7 sheets) or a recolour of the B model driven by `forms.json`. That is a new objective with real cost, not part of "delete"; until it is decided, those plans stay, documented as legacy bases. The one-line statement for Nathan: "forms, females and albinos of about 30 species are the only places an old model is still drawn; do you want them rebuilt on build-B models (sheets) or recoloured from the B model?"
 
 Order of risk (low to high): 0, A, B, D, C1, C2, E.
 
@@ -129,3 +129,50 @@ Order of risk (low to high): 0, A, B, D, C1, C2, E.
 1. **Stage C2 is the same shape that failed OM1 four times** (engine tables + calibration regenerated from deleted plans while main moves). Mitigation: it comes last, alone, rebased on a fresh main, with the regenerated tables in the same entry, and only after Stage 0's corpus exists.
 2. **The visible complaint is Stage A, not the deletions.** Deleting every plan would not change a single card thumbnail. If Stage A is skipped, Nathan will still see old models on the cards.
 3. A species whose art has no old plan depends on its `fishLive.json` row (R388). Every stage keeps the "every full fish row has a live row" test.
+
+## 9. Stage E, C1 and C2 in detail (added 2026-12-16 after Nathan's approval: "delete those, replacing their images with the generated images should be queued as work needing to be done"; replacements are row R397, sheets wait)
+
+Status: PLAN FOR REVIEW. Nothing of E, C1 or C2 is started. Stage B is built in a worktree and held until Stage 0 is on main.
+
+### 9.1 What "female look", "albino look" and "form" are in the code (they are not all the same kind of thing)
+
+| Thing | Data | What it carries besides a picture | Species |
+|---|---|---|---|
+| **Female look** | `species.json` `female: {art, tl}` on 25 live fish; saved as `sex: 'f'` on a fish | **The whole dimorphism feature.** `female.tl` is the female's adult size; `species.female` being present is what turns on: the sex toggle in the Selection drawer, the "(male)" / "(female)" stocking rows (`stockEdit.ts` rowName/inRow), sex-ratio advice and "add N females" fixes (`needFix.ts`), starter stocking in proportion, bioload by female size (`starter.ts`), tank-fit (`tankfit.ts`), pairing for territorial fish (`territory.ts`), calibration (`calib/v4.ts`), `finishedRangeBuild.ts`, the provenance rows `<id>.female.tl`. The picture is only `female.art` | auratus, betta, boesemani, cherrybarb, clownkilli, cockatoo, convict, cpd, dwarfgourami, endler, gbr, gourami, guppy, honeygourami, kadango, kribensis, mandarin, molly, neonrainbow, peacock, peacockgudgeon, peapuffer, platy, swordtail, yellowlab |
+| **Albino look** | `species.json` `albino: "<source>"` on 7 fish; saved as `albino: true`; art `<art>~albino` built from the OLD plan (`albinoPlan`, fishgen.ts:1440) | a switch, a search tag and an info row (below), nothing else | angel, bristlenose, bronzecory, oscar, pepperedcory, rainbowshark, tigerbarb |
+| **Colour / fin form** (this is what the "form" half of "colour/fin form looks" means) | `forms.json`; saved as `form` / `finForm`; art `<oldplan>~f:<colour>:<fin>` | 91 colour forms + 25 fin forms on 12 FISH species (the 13th, cherryshrimp, is a shrimp with its own plans: keep). The **GloFish picker group** (danio, tiger barb, black skirt) is built on forms | angel, betta, blackskirt, danio, discus, goldfish, guppy, molly, platy, swordtail, threespot, tigerbarb |
+
+**Decision needed from C43 / Nathan (the one thing in this plan I cannot settle with evidence): the word "female" cannot mean "remove the option".** Removing `female` from a species row would not just drop a picture; it would turn off sex ratios, female sizing and the "add females" advice for 25 species (every care rule for dimorphic fish). Recommended reading of "delete those": **delete the female PICTURE (`female.art`), keep `female.tl` and the whole sex mechanic; the female is drawn with the species' build-B look (a male-looking female) until R397 gives her a real model.** If Nathan meant removing the sex option itself, that is a much larger, separate change (care logic) and I recommend against it; say so and I will plan it separately.
+Forms: C43's sentence named 25 female and 7 albino. The 12-species forms (and the GloFish group) are a third, larger visible loss; the plan treats them as **E3, held for an explicit yes**, not assumed.
+
+### 9.2 Stage E1: female pictures (recommended; mechanics untouched)
+
+Change: `species.json` rows drop `female.art` (keep `female.tl`); `species.ts resolve` builds the female as the species' own look with the female size (`look` stays `<id>~f` only if a texture cache needs it, else `<id>`); `goLive` updates the female copy too (today it leaves `s.female` on the old art); `fishgen.ts` stops registering `_f` plans (the `her(...)` chain, lines about 1440-1465 reach only these); the `*_f` art keys leave species.json. Test pins in `forms.test.ts`, `albino.test.ts`, `fs1-*.test.ts` that assert female art are re-pointed at "female uses the species' look and the female size".
+**Saved tank / share link that holds `sex: 'f'`:** loads exactly as today (`validate.ts:249` keeps `sex` because `species.female` still exists), same size, same counts, no warning; only the picture is the base look. Corpus: the 25 females are already in `variants.json`; the test keeps asserting `sex === 'f'`, and adds "female art equals species art".
+**What the user loses visibly:** the female model of those 25 species looks like the male model in the 3D tank, the stocking row picture of "(female)" rows, the Selection drawer preview, the review page's ♀ entries. Nothing disappears from any menu or care advice. Examples where the difference is large today: guppy, platy, molly, swordtail, betta, endler, kribensis, cherry barb, gourami (female colouring is drabber).
+Size effect: the `_f` plans and the female branch of the PLANS chain (about 25 plans); gallery has no `~f` stills (checked), nothing to delete there.
+Risk: low-medium (touches `resolve`, `goLive`, species rows, 4-5 tests). Revert: `git revert`.
+
+### 9.3 Stage E2: albino pictures and the albino option (7 species)
+
+Change: remove `albino` from the 7 rows (so `albinoForm` is never built); remove `albinoPlan` and the `~albino` plans.
+**Where it shows in the UI today, and disappears:** (1) the "Albino form" switch in the Selection drawer (`shell/animals.tsx:293`); (2) the Albino tag and "Add puts it in with the albino form on" when you search "albino <fish>" (`animals.tsx:124, 226`, `species.ts wantsAlbino`: the search would then just find the normal fish); (3) the "Albino form" row in the animal info table (`shell/logic/animals.ts:468`). Nowhere else (no picker group, no deals).
+**Saved tank / share link with `albino: true`:** must still load. `validate.ts:261` already keeps `albino` only when `base.albino` exists, so today's code would silently drop it and the re-saved file would lose the flag for good. Plan: **keep the flag in the stored fish for those 7 species even while the option is off** (a small `HELD_ALBINO` set in validate.ts), draw the normal colour, and add ONE warning line on open ("N albino animals are shown in normal colour until their new models are ready"). When R397 restores the option, files saved in between still carry the flag. Corpus: add `albino: true` on all 7 (already in `variants.json`); the test flips from "albino kept and drawn" to "loads, flag kept, drawn normal, one warning".
+Risk: low. Revert: `git revert`.
+
+### 9.4 Stage E3 (HELD until C43 / Nathan say yes): colour and fin forms of 12 fish species
+
+Same pattern: `forms.json` rows for the 12 fish species removed (cherryshrimp stays); `formSpecies`, `formBase`, `formArt` plans for fish go. **Visible loss, exactly:** (1) the Forms menu in the Selection drawer (`animals.tsx:86, 294`) for those species (betta 14 colours + 8 fins, guppy 12 + 9, angelfish 8 + veil, discus 9, goldfish 6, molly, platy, swordtail, danio, tiger barb, black skirt, threespot); (2) the **GloFish group** in the animals picker, which is built on the `glo-*` forms (`pickerKind.ts:54`, `shell/logic/animals.ts:79-105`, `gloForm`): the whole group and the "Lab" origin entry for GloFish vanish; (3) form labels in the stocking/summary text.
+Saved tank with `form` / `finForm`: same pattern as albino (keep the flag, draw the base look, one warning).
+Because this removes a whole picker group, I will not plan it further without a yes.
+
+### 9.5 C1 and C2 after E
+
+- **C1** (unchanged): JSON painter (fishartjson.ts + 8 json + `flameangel.anatomy.json` + `orchiddottyback3.anatomy.json` and `orchiddottyback.webp`), `photoart.ts` and its two imports (`liveFish.ts`, `review/main.ts`; `photoart.ts` imports `orchiddottyback3.anatomy.json`, which is why Stage B leaves those two rows), `drawAngel`. Rewrite the 4 JSON-painter species rows' `art`.
+- **C2 grows once E1+E2 are done, and again if E3 is:** with no female/albino art, the legacy plans left are the bases of forms (12 fish) and the templates. After E1+E2 only the form bases (about 12 plans plus the derived `~f:` combinations, which dominate the 713 derived plans) and the two templates remain; after E1+E2+E3 **everything except the `oscar` and `pepperedcory` template plans can go**, and `species.json` art keys point at build-B arts only. That is the "only build B exists" end state; it is also what makes the guard test in Stage D enforceable ("no plan except the two templates").
+  Heavy part is unchanged: body-volume/engine tables and the calibration fit are regenerated from the plans (what failed OM1), so C2 stays last, alone, on a fresh main, with the regenerated tables in the same entry.
+
+### 9.6 Order and gates
+
+0 (queued) -> B (built, held for 0) -> D -> E1 -> E2 -> C1 -> [E3 if yes] -> C2. One queue entry each; C43's go between each. Every entry: the Stage 0 corpus test, the tests that grep the touched modules (`--no-file-parallelism`, background), `npm run build` budget, a before/after mixed-tank picture (a female, an albino, a form, a non-fish).
+Corpus additions needed by E (test-only, queued with the stage that needs them): a tank with `albino: true` on every one of the 7 and `finForm`/`form` on every form species (already in `variants.json`; the E stages change expectations, not fixtures); a fixture holding a female of each of the 25 species saved BEFORE E1 (frozen now, so E1 can prove byte-for-byte that `sex` survives).
