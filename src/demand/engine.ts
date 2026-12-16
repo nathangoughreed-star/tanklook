@@ -30,6 +30,7 @@ import { add3, mean3, r3, scale3, widen3 } from './range';
 import { buyFraction, fillWeeks, PROP, unitsAtPlanting, type AtPlantingRow } from './atplanting';
 import { interp, price as rowPrice, priceRow, tankRowPrice } from './prices';
 import { filterModelPrice } from './pricecurves';
+import { genericHeaterName, genericLightName, genericModelFilterName } from '../scene/genericName';
 import { defaultFilter, defaultHeater, filterName, matchFilter, matchHeater, type FilterSpec } from './gear';
 import { techDemand } from './tech';
 import { choreDays } from './rhythm';
@@ -161,7 +162,7 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
     // a bundle's own light with no price of its own (sold only in the kit): a basic LED bar's price for this length, not a planted light's
     const basic = !listed && S.light.bundled != null && S.light.watts === S.light.bundled;
     const lp = listed ? { lo: listed * 0.9, mode: listed, hi: listed * 1.1 } : basic ? scale3(BASIC_LED_USD_PER_IN, inch) : rowL ? scale3(rowL, !salt && inch > 48 ? inch / 48 : !salt && inch < 24 ? Math.max(0.3, inch / 24) : 1) : scale3(pick(G.lightUsdPerW), watts * sMul.setup);
-    add('light', listed && lprod ? `Light: ${lprod.brand} ${lprod.model}` : basic ? `Light (${Math.round(watts)} W, priced as a basic LED bar)` : `Light (${Math.round(watts)} W)`, 'gear', { ...(S.light.owned ? {} : { setup: price(lp) }), kwhMo: watts * G.lightHoursPerDay * 30 / 1000 }); // an owned light (lane GM6; $0 only when capable, see capableCredit above) costs no set-up: its line reads $0 "you have" (costlines.ts)
+    add('light', listed && lprod ? `Light: ${lprod.brand} ${lprod.model}` : basic ? `Light (${Math.round(watts)} W, priced as a basic LED bar)` : genericLightName(S), 'gear', { ...(S.light.owned ? {} : { setup: price(lp) }), kwhMo: watts * G.lightHoursPerDay * 30 / 1000 }); // an owned light (lane GM6; $0 only when capable, see capableCredit above) costs no set-up: its line reads $0 "you have" (costlines.ts)
   }
   // a tank started from its animals (path 1) has no filter or heater until the owner adds one (Nathan 2026-10-26: not in the price either)
   const bare = !!S.stockFirst && !opts.kit;
@@ -171,11 +172,11 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
   if (wet) {
     if (!noFilter) {
       const fm = (opts.kit?.filter && matchFilter({ ...opts.kit.filter, gal })?.model) || defaultFilter(gal);
-      add('filter', opts.kit?.filter ? `Filter (${filterName(fm)})` : 'Filter', 'gear', { setup: price(scale3(filterModelPrice(fm) ?? add3(pick(G.filter.base), scale3(pick(G.filter.perGal), gal)), sMul.setup)), upkeep: scale3(pick(G.filter.upkeepUsdMo), sMul.upkeep), kwhMo: fm.watts * 24 * 30 / 1000 });
+      add('filter', opts.kit?.filter ? `Filter (${filterName(fm)})` : genericModelFilterName(fm, gal), 'gear', { setup: price(scale3(filterModelPrice(fm) ?? add3(pick(G.filter.base), scale3(pick(G.filter.perGal), gal)), sMul.setup)), upkeep: scale3(pick(G.filter.upkeepUsdMo), sMul.upkeep), kwhMo: fm.watts * 24 * 30 / 1000 });
     }
     if (!noHeater) {
       const hm = opts.kit?.heater ? matchHeater(opts.kit.heater.watts) : defaultHeater(gal, G.heater.wattsPerGal);
-      add('heater', opts.kit?.heater ? `Heater (${hm.label})` : 'Heater', 'gear', { setup: price(scale3(rowPrice(hm.priceKey) ?? add3(pick(G.heater.base), scale3(pick(G.heater.perGal), gal)), sMul.setup)), kwhMo: (opts.kit?.heater?.watts ?? hm.watts) * 24 * 30 * G.heater.duty / 1000 });
+      add('heater', opts.kit?.heater ? `Heater (${hm.label})` : genericHeaterName(hm.watts), 'gear', { setup: price(scale3(rowPrice(hm.priceKey) ?? add3(pick(G.heater.base), scale3(pick(G.heater.perGal), gal)), sMul.setup)), kwhMo: (opts.kit?.heater?.watts ?? hm.watts) * 24 * 30 * G.heater.duty / 1000 });
     }
     if (salt) {
       // QA24: the same inferred skimmer (hang-on, or in-sump with a sump) priced by the ONE sized path techDemand uses once the gear is written down (scene/tech.ts optionCost),
