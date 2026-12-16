@@ -1276,43 +1276,36 @@
       "recommendation": "Pick before the first public post. YourArium has the domain; whether an Urquarium domain is free was not checked.",
       "reason": "11-09 he chose Yourarium, 11-26 \"I think we are going with Urquarium\"; asked again 12-15",
       "tier": 1,
-      "verified": "2026-12-15T22:14:00Z",
+      "verified": "2026-12-16T16:05:47Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Narrowed on Nathan question sheet as R168-Q2 (Urquarium or TankLook; YourArium is out)"
     },
     "R98": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "Should all the gear be redrawn from product photos? You put this on hold 11-18 to revisit that Friday.",
-      "recommendation": "Not now: do it after the room and stand realism work.",
-      "reason": "hold lapsed 11-20 with nobody asking; about 94 visible looks",
+      "next": "claude",
+      "state": "backlog",
+      "stage": "approved",
+      "action": "Redraw gear from product photos: not now; start after the room and stand realism work",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
-      "blocker": null,
+      "verified": "2026-12-16T16:05:47Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Nathan 12-16 \"yes I agree\" (decisions.md 12-16 row, R168/R188/... answers)"
     },
     "R188": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "You suggested rebuilding more plants the way the swords were rebuilt. Start with one, the Java fern?",
-      "recommendation": "Yes, after the room look lands.",
-      "reason": "his words 11-27: \"Maybe we could do this with other plants next\"",
+      "next": "claude",
+      "state": "backlog",
+      "stage": "approved",
+      "action": "Java fern rebuild: Nathan said yes but needs pictures and details of how the rebuild works BEFORE any build. After the room look is live (it is), write a plan with pictures first; no build",
       "tier": 1,
-      "verified": "2026-12-15T22:14:00Z",
-      "blocker": null,
+      "verified": "2026-12-16T16:05:47Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Nathan 12-16 (decisions.md); plan-with-pictures is the next step, not a build"
     },
     "R189": {
       "next": "nathan",
@@ -1508,20 +1501,16 @@
       ]
     },
     "R373": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "verifying",
-      "action": "his answers, then the Water build (QA40), then the result review before any default change",
-      "verified": "2026-12-15T22:27:25Z",
-      "blocker": null,
+      "next": "claude",
+      "state": "executing",
+      "stage": "queued",
+      "action": "Water build, System Evaluation fix buttons, stand-warning fix queued as ready/youthful-mclaren-b5d5bd-4d9d2a7ac (QA40); result review before any default change",
+      "verified": "2026-12-16T16:05:47Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "research/chatgpt/QA40-care-needs-water-table-2026-12-15.md"
       ],
-      "decision": "optional",
-      "question": "Try the new System Evaluation at tanklook.com/?checkmgr=1: does it work for you, or what should change? And should the Water rules, wording fixes and the puffer block be built?",
-      "recommendation": "Build the Water table as written and stop offering the puffer as a fit. The new screen becomes the default only after his yes and the ChatGPT result review.",
-      "note": "Live check done on build 5817. Green spotted puffer shows as a plain fit in a large freshwater tank."
+      "note": "Nathan 12-16: build the four Water rules, fix wording, stop offering the green spotted puffer as a fit; then asked for fix buttons and the stand-warning fix"
     },
     "R379": {
       "next": "claude",
