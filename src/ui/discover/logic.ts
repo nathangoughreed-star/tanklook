@@ -178,6 +178,9 @@ import { nextCandidates, finishSetup, gapsOf, type CandidateResult, type Candida
 import { applyProposal, deltaBetween } from '../../scene/proposal';
 import { setDiscoverTab } from '../../scene/discoverScope';
 import { newCache, type PairCache } from '../../scene/pairGen';
+import { searchBlockers, blockerText, type BlockerGroup, type BlockerOutcome } from '../../scene/candidates';
+import { keepGuard } from '../../scene/keepGuard';
+import { releaseKeeps } from '../../scene/keepTree';
 import type { Brief } from '../../scene/brief';
 import type { CandidateRecord } from '../../scene/discoveryTypes';
 
@@ -195,7 +198,7 @@ export interface Preview {
   id: number; kind: InlineKind; tab?: Tab; rec: CandidateRecord; baseRev: number; proposal: Proposal; rows: DiffRow[]; after: TankSetup; title: string; stale: boolean;
 }
 /** A smallest-change button from a no-fit result: `label` is the generator's text, `act` the edit it stands for (undefined: said, not applied). */
-export interface Relax { label: string; act?: 'unlockTank' | 'switchOn' | 'alternatives' | 'release'; tab?: Tab; /** 'release': the kept animal (uid) or species row it stops keeping */ target?: string; species?: string }
+export interface Relax { label: string; act?: 'unlockTank' | 'switchOn' | 'alternatives' | 'release'; tab?: Tab; /** 'release': the kept animal (uid) or species row it stops keeping */ target?: string; species?: string; /** R386 B2: 'release' of a whole group (releaseKeeps targets) */ targets?: string[] }
 export type RunResult =
   | { ok: true; preview: Preview }
   | { ok: false; conflicts: string[]; relaxations: Relax[]; nothingMissing?: boolean; needsChange?: boolean; /** DQ12: every design that fits was already shown (not a conflict) */ exhausted?: boolean; /** DQ12: what is kept, in words ("the tank (20 gal), 1 Oscar") */ kept?: string };
@@ -241,6 +244,28 @@ export function releasable(tank: TankSetup): Relax[] {
   return out.slice(0, 4);
 }
 
+/** R386 B2: what the blocker search found: the words, and one "Release X" offer per group that gave a design. */
+export interface BlockerResult { status: BlockerOutcome['status']; text: string; offers: Relax[]; ms: number }
+/** The kept groups the diagnostic tries releasing one at a time: the tank, the substrate, the kept hardscape, the kept plants, each kept species or animal (at most 6 animals). */
+export function blockerGroups(tank: TankSetup, tankKept: boolean): BlockerGroup[] {
+  const L = locksOf(tank), out: BlockerGroup[] = [];
+  if (tankKept) out.push({ id: 'tank', name: 'the tank', targets: ['tank'] });
+  if (L.objects.some(o => o.target === 'substrate')) out.push({ id: 'substrate', name: 'the substrate', targets: ['substrate'] });
+  for (const [id, plant, word] of [['hardscape', false, 'hardscape'], ['plants', true, 'plants']] as const) {
+    const uids = tank.items.filter(i => i.uid && (layerOf(i) === 'plant') === plant && isLocked(tank, i.uid)).map(i => i.uid!);
+    if (uids.length) out.push({ id, name: uids.length === 1 ? `the kept ${plant ? 'plant' : 'piece'}` : `the ${uids.length} kept ${word}`, targets: uids });
+  }
+  const an: BlockerGroup[] = [];
+  for (const r of L.roster) an.push({ id: `species:${r.species}`, name: getSpecies(r.species)?.name ?? r.species, targets: [`species:${r.species}`] });
+  for (const f of tank.fish) if (f.uid && isLocked(tank, f.uid) && !L.roster.some(r => r.species === f.species)) an.push({ id: f.uid, name: fishName(f), targets: [f.uid] });
+  return [...out, ...an.slice(0, 6)];
+}
+/** The proposal a candidate stands for on `tank`: a design never carries the project's own settings (same rule as the preview). */
+export function proposalOf(tank: TankSetup, rec: CandidateRecord, baseRev: number): Proposal {
+  const delta = deltaBetween(tank, rec.snapshot);
+  if (delta.set) { for (const k of ['locks', 'brief', 'constraints', 'camera', 'render', 'discoverOn']) delete (delta.set as Record<string, unknown>)[k]; if (!Object.keys(delta.set).length) delete delta.set; }
+  return { baseRev, scope: [...TABS], delta, summary: rec.facts.title };
+}
 export interface InlineDeps { brief: () => Brief; show: (tank: TankSetup | null) => void; opts?: CandidateOpts; backMax?: number }
 export type InlineApply = ApplyResult | { ok: false; reason: 'none' | 'stale' };
 export interface InlineController {
@@ -254,6 +279,8 @@ export interface InlineController {
   showBack(i: number): boolean;
   apply(): InlineApply;
   relax(r: Relax): RunResult | undefined;
+  /** R386 B2 (flag on): after a no-design result, which single kept group, when released, would give a design. A search result, not proof; applies nothing. */
+  diagnose(budgetMs?: number): Promise<BlockerResult> | undefined;
   onChange(): void;
   close(): void;
 }
@@ -319,10 +346,30 @@ export function createInline(store: Store, d: InlineDeps): InlineController {
     },
     relax(r) {
       if (r.act === 'unlockTank') ctl.unlockTank();
-      else if (r.act === 'release') store.update(s => { const t = s.tanks[s.active]; if (r.target) unlockObject(t, r.target); if (r.species) unlockRoster(t, r.species); }, { history: false });
+      else if (r.act === 'release') store.update(s => { const t = s.tanks[s.active]; if (r.target) unlockObject(t, r.target); if (r.species) unlockRoster(t, r.species); if (r.targets) releaseKeeps(t, r.targets); }, { history: false });
       else if (r.act === 'switchOn' && r.tab) store.update(s => { setDiscoverTab(s.tanks[s.active], r.tab!, true); }, { history: false });
       else if (r.act !== 'alternatives') return undefined;
       return last ? ctl.run(r.act === 'alternatives' ? 'regen' : last.kind, last.tab) : undefined;
+    },
+    diagnose(budgetMs) {
+      if (!keepTreeOn() || !last || store.frozen) return undefined;
+      const base = store.effTank, rev = store.rev, tf = tankKept(), kind = last.kind, tab = last.tab, groups = blockerGroups(base, tf);
+      if (!groups.length) return undefined;
+      const want = kind === 'fill' ? tab ?? gapTabs(base)[0] : undefined, info = PRESET_INFO[presetNow()];
+      const attempt = (g: BlockerGroup, ms: number): boolean => {
+        const t = structuredClone(base); releaseKeeps(t, g.targets);
+        const project = { tank: t, rev }, o: CandidateOpts = { units: store.scene.units, ...(d.opts ?? {}), shownKeys: [], cache: newCache(''), budgetMs: Math.max(10, ms / 4) };   // the generator stops hard at 4x its budget: this run's whole share
+        const r = want ? finishSetup(project, d.brief(), { scope: [want], n: 1 }, o) : nextCandidates(project, d.brief(), { objective: info.objective, breadth: info.breadth, tankFixed: g.id === 'tank' ? false : tf, n: 1 }, o);
+        if (!r.ok) return false;
+        // a relaxed result counts only when it also respects every OTHER keep (the guard, with just this group released)
+        const after = previewProposal(base, proposalOf(base, r.candidates[0], rev));
+        return keepGuard(base, after, { release: g.targets }).length === 0;
+      };
+      return searchBlockers(groups, attempt, budgetMs ? { budgetMs } : {}).then(out => {
+        const hit = out.found.map(id => groups.find(g => g.id === id)!);
+        const offers = hit.map((g): Relax => g.id === 'tank' ? { label: 'Release the tank', act: 'unlockTank' } : g.id.startsWith('species:') ? { label: `Release ${g.name}`, act: 'release', species: g.id.slice(8) } : { label: `Release ${g.name}`, act: 'release', targets: g.targets });
+        return { status: out.status, text: blockerText(out, hit.map(g => g.name)), offers, ms: out.ms };
+      });
     },
     onChange() {
       if (cur && !cur.stale && cur.baseRev !== store.rev) { cur.stale = true; d.show(null); }
