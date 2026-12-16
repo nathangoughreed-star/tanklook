@@ -142,6 +142,9 @@ Source: research/visual-review-qa-2026-12-02.md and the Phase 2 PDF (YourArium_P
 
 ## Lane sections (current)
 
+## C43 -> C44: coordinator handoff (2026-12-16; requests R395-R399; branch c43)
+Read `prompts/coordinator-44.md` first. Live at handoff (build 5926 live, main 5939): R387 room look (with door gap). Queued and waiting in the train: R386 Keep tree stage A, R318 (temperature wording, nitrogen on old classes), R396 card crops/tags/re-bake, R393 offline opt-in, R398 generic names, R237 ventral queue fix. Held: R267 stage B (waits on stage 0). Owed: R397 replacement looks, R399 heater mismatch. Workers: r387-r318-ship, r386-keep-tree, r396-card-crops, r393-offline, r398-generic-names, r267-delete-old, r237-ventral-queue (all started by C43; to be detached and told to report to the successor), QA40 and SWP Coordinator 4 report on their own. No outstanding Control Center claims.
+
 ## C42 -> C43: coordinator handoff (2026-12-15; requests R268, R318, R369, R386, R387, R391-R394; branch c42)
 Read `prompts/coordinator-43.md` first. Live this stretch (build 5872): gear and bubblers (R268, R392), round plant stalks (R369), blank tank on load (R394), review accounting (R391, frozen until its review). Built, not queued: room look (R387, waits on the door gap answer) and plant table (R318, waits on the temperature answer and a nitrogen fix).
 
