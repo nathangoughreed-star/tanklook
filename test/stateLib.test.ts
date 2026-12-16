@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain .mjs module
-import { applyPatch, validatePatch, validateCurrent, validateLanes, executionState, discrepancy } from '../scripts/state-lib.mjs';
+import { applyPatch, validatePatch, validateCurrent, validateLanes, executionState, discrepancy, answeredButWaiting } from '../scripts/state-lib.mjs';
 
 const base = () => ({ entries: {
   R1: { stage: 'implementing', next: 'claude', action: 'a1', state: 'executing', verified: '2026-12-04T10:00:00Z', evidence: ['x'] },
@@ -109,5 +109,33 @@ describe('review match when the packet recorded the queue-merge sha (R299/R301 p
     const ctx = { report: 'r.md', currentBlob: 'B', currentRevisionBlob: () => 'B', implShas: ['queue222'], sources: { github: 'ok' }, related: () => true };
     expect(rv([c], ctx).status).toBe('complete');
     expect(rv([c], { ...ctx, related: () => false }).status).toBe('outdated');
+  });
+});
+
+describe('answeredButWaiting (OR-55)', () => {
+  const md = (date: string, scope = 'R1, R9') => `| ${date} | "yes" | build it | ${scope} | C43 | confirmed |`;
+  const cur = (v: string, state = 'nathan-decision', next = 'nathan') => ({ entries: { R1: { state, next, verified: v }, R2: { state: 'nathan-decision', next: 'nathan', verified: '2026-12-01T00:00:00Z' } } });
+  it('an answered item left waiting fails and names the item and the row', () => {
+    const e = answeredButWaiting(cur('2026-12-16T02:58:06Z'), md('12-16'));
+    expect(e).toHaveLength(1); expect(e[0]).toMatch(/^R1: still waiting on Nathan.*row "12-16"/);
+  });
+  it('an item verified the evening before the row day also fails (12-15 21:00Z vs row 12-16)', () => {
+    expect(answeredButWaiting(cur('2026-12-15T21:00:00Z'), md('12-16'))).toHaveLength(1);
+  });
+  it('a restated and re-verified item passes, same day included', () => {
+    expect(answeredButWaiting(cur('2026-12-16T14:00:00Z'), md('12-16'))).toEqual([]);
+    expect(answeredButWaiting(cur('2026-12-16T14:00:00Z'), md('12-16 07:37'))).toEqual([]);
+  });
+  it('a time in the date cell (ET) catches a same-day stale stamp', () => {
+    expect(answeredButWaiting(cur('2026-12-16T11:00:00Z'), md('12-16 07:37'))).toHaveLength(1); // 07:37 ET = 12:37Z
+  });
+  it('moved-on items and items the row does not name pass (never closes anything)', () => {
+    expect(answeredButWaiting(cur('2026-12-15T00:00:00Z', 'executing', 'claude'), md('12-16'))).toEqual([]);
+    const c = cur('2026-12-15T00:00:00Z'); const before = JSON.stringify(c);
+    expect(answeredButWaiting(c, md('12-16', 'R9'))).toEqual([]); // R2 untouched by any row
+    expect(JSON.stringify(c)).toBe(before);
+  });
+  it('does not read R-numbers out of Nathan\'s words', () => {
+    expect(answeredButWaiting(cur('2026-12-15T00:00:00Z'), '| 12-16 | "R1 is fine" | none | C43 | confirmed |')).toEqual([]);
   });
 });

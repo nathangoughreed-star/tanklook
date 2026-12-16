@@ -101,6 +101,8 @@ import { addItem } from '../src/scene/itemEdit';
 import { LIBRARY } from '../src/scene/items';
 import { needOf, isLand } from '../src/scene/lightneeds';
 import { plantRows } from '../src/shell/logic/plantNeeds';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (R318, D4): the sourced table says stem co2=none, stemred recommended, carpet recommended (old tables: recommended / required / required), so this file's plant premises are the OLD tables; pinned to the ?traits=0 off-ramp like the other old-semantics files until it is converted
 
 describe('the sex ratio row', () => {
   const mix = (m: number, f: number) => { const S = stock(empty('g40b'), ['cherrybarb']); const base = S.fish[0]; S.fish = []; let id = 1; for (let i = 0; i < m; i++) S.fish.push({ ...base, id: id++, gender: 'm' }); for (let i = 0; i < f; i++) S.fish.push({ ...base, id: id++, gender: 'f' }); return S; };

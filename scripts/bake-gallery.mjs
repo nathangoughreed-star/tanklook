@@ -35,6 +35,30 @@ const BAKE = `(async () => {
   console.log('baked', n);
 })()`;
 
+// R396: re-bake the stills of every approved build-B species FROM THE BUILD-B ART (the card the picker draws once the species is live), cropped to the visible
+// pixels (3% margin), over the OLD-look file public/gallery/<species id>.webp (only where one exists), so no list keyed by the old look shows the old model.
+const BAKE_LIVE = `(async () => {
+  const live = (await import('/src/data/fishLive.json')).default.live, looks = new Set((await import('/src/data/galleryLooks.json')).default);
+  const { ensureLive } = await import('/src/art/liveFish.ts'), { getSpecies } = await import('/src/data/species.ts'), { drawFishCard } = await import('/src/art/placeholder.ts');
+  const ids = Object.keys(live).filter(id => live[id].look !== id && looks.has(id));
+  await ensureLive(ids);
+  let n = 0; const skipped = [];
+  for (const id of ids) {
+    const sp = getSpecies(id); if (!sp || sp.look !== live[id].look) { skipped.push(id); continue; }
+    const c = drawFishCard(sp.art, sp.aspect, 480), w = c.width, h = c.height;
+    const a = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data; let x0 = w, x1 = -1, y0 = h, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (a[(y * w + x) * 4 + 3] > 6) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) { skipped.push(id); continue; }
+    const pad = Math.max(2, Math.round(Math.max(x1 - x0, y1 - y0) * 0.03));
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+    const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+    o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+    const blob = await new Promise(r => o.toBlob(r, 'image/webp', 0.85));
+    await fetch('http://127.0.0.1:8799/' + encodeURIComponent(id) + '.webp', { method: 'POST', body: blob }); n++;
+  }
+  console.log('baked live', n, 'skipped', skipped.join(','));
+})()`;
+
 const BAKE_PLANTS = `(async () => {
   const { LIBRARY } = await import('/src/scene/items.ts'), { plantStill } = await import('/src/render/plantStill.ts');
   let n = 0;
@@ -85,4 +109,4 @@ http.createServer((req, res) => {
   if (req.method !== 'POST' || !/^((plants|gear)\/)?[\w~.@-]+\.webp$/.test(rel)) return res.writeHead(400).end();
   const parts = []; req.on('data', d => parts.push(d));
   req.on('end', () => { fs.writeFileSync(path.join(OUT, rel.startsWith('plants/') ? 'plants' : rel.startsWith('gear/') ? 'gear' : '.', name), Buffer.concat(parts)); res.writeHead(200).end(); });
-}).listen(8799, '127.0.0.1', () => console.log(`Writing to ${OUT}. Paste into the browser console:\n\n${BAKE}\n`));
+}).listen(8799, '127.0.0.1', () => console.log(`Writing to ${OUT}. Paste into the browser console:\n\n${BAKE}\n\nBuild-B re-bake of the old-look stills (R396):\n\n${BAKE_LIVE}\n`));

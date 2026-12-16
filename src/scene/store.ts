@@ -1,5 +1,8 @@
 // Holds the scene, the selection and undo/redo history. Every mutation goes through update().
-import { effectiveTank, kitViolations } from './locks';
+import { effectiveTank, kitViolations, type Violation } from './locks';
+import { keepGuard } from './keepGuard';
+import { releaseKeeps } from './keepTree';
+import { keepTreeOn } from './keepFlag';
 import { emptyScene } from './defaults';
 import { parseScene } from './validate';
 import { clearCams, eyeClear, limitOrbit } from './orbit';
@@ -195,6 +198,20 @@ export class Store {
     this.update(s => { if (s.tanks[i]) fn(s.tanks[i], s); }, opts);
   }
 
+  /** R386: what a tool's change to tank i would break among the Keeps, judged on the design as it WILL land (the same normalizing as update). Changes nothing. `release` names keeps dropped for this one change (releaseKeeps). Empty = allowed. Flag off = always allowed. */
+  guardCheck(i: number, fn: (t: TankSetup, s: Scene) => void, o: { release?: readonly string[]; addLocks?: boolean } = {}): Violation[] {
+    if (!keepTreeOn() || !this.scene.tanks[i]) return [];
+    const draft = structuredClone(this.scene); fn(draft.tanks[i], draft); Store.settle(draft);
+    return keepGuard(this.scene.tanks[i], draft.tanks[i], o);
+  }
+  /** R386: a TOOL's edit (Fix, Fix all, a bundle), through the Keep guard. Refused whole, nothing changed, when it would break a Keep (the violations name them). With `release` the named keeps are dropped and the edit made as ONE update, so one undo step restores them. Hand edits never come through here. Flag off = editTank exactly as before. */
+  guardedEdit(i: number, fn: (t: TankSetup, s: Scene) => void, o: UpdateOptions & { release?: readonly string[] } = {}): { ok: true } | { ok: false; violations: Violation[] } {
+    const { release, ...opts } = o, v = this.guardCheck(i, fn, { release });
+    if (v.length) return { ok: false, violations: v };
+    this.update(s => { const t = s.tanks[i]; if (!t) return; if (release?.length) releaseKeeps(t, release); fn(t, s); }, opts);
+    return { ok: true };
+  }
+
   /** Move a camera (not undoable): view i's (orbit / zoom in that view), or else every edited tank's (panel sliders).
    *  While the cameras are locked, both views move together. */
   cam(fn: (c: CameraSettings) => void, i?: number) {
@@ -291,6 +308,12 @@ export class Store {
   }
   /** R125: asked when an edit would change a part a kit / bundle locked. The shell shows "Unlock this locked item to continue"; `go(true)` unlocks those parts and applies the edit; `go(false)` drops it. Unset (tests, old UI) = no gate. */
   kitGate?: (hit: { name: string }[], go: (unlock: boolean) => void) => void;
+  /** The normalizing every scene edit ends with (terrain regrid, uids, kit and model holds, seating, fitting). Pure on the scene it is given: Store.update runs it on the live scene, the Keep guard on a draft. */
+  static settle(s: Scene) {
+    const regrid = (t: TankSetup) => { const te = t.terrain; if (te.h.length && !sameGrid(te, t.tank)) t.terrain = { ...sampleTerrain(t, t.tank, te.cols), on: te.on }; };
+    for (const t of s.tanks) { ensureUids(t); holdKitAndModel(t); prunePairs(t); regrid(t); swampGround(t); keepInWater(t); keepHardscapeSeated(t); keepCoralsSeated(t); fitTable(t); clearTopGear(t); for (const it of t.items) clampItem(it, t.tank, t); keepEpiphytesSeated(t); }
+    clearCams(s.tanks, s.camLock);
+  }
   private kitAsking = false; private kitOff = false;
   update(fn: (s: Scene) => void, opts: UpdateOptions = {}) {
     if (this.kitGate && !this.kitOff && (opts.kind ?? 'scene') === 'scene' && this.scene.tanks.some(t => t.locks?.objects.some(o => o.kit))) {
@@ -321,9 +344,7 @@ export class Store {
     }
     fn(this.scene);
     if (kind !== 'view' && kind !== 'select' && !reqOnly) this.rev++;
-    // a terrain grid of another kind than its tank's (copied from the other tank, or a new shape) is resampled onto it
-    const regrid = (t: TankSetup) => { const te = t.terrain; if (te.h.length && !sameGrid(te, t.tank)) t.terrain = { ...sampleTerrain(t, t.tank, te.cols), on: te.on }; };
-    if (kind === 'scene') { for (const t of this.scene.tanks) { ensureUids(t); holdKitAndModel(t); prunePairs(t); regrid(t); swampGround(t); keepInWater(t); keepHardscapeSeated(t); keepCoralsSeated(t); fitTable(t); clearTopGear(t); for (const it of t.items) clampItem(it, t.tank, t); keepEpiphytesSeated(t); } clearCams(this.scene.tanks, this.scene.camLock); }
+    if (kind === 'scene') Store.settle(this.scene);
     if (this.selId != null && !this.tank.fish.some(f => f.id === this.selId)) this.selId = null;
     if (this.selItem != null && !this.tank.items.some(it => it.id === this.selItem)) this.selItem = null;
     this.pruneExtras();

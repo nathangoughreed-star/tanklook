@@ -11,6 +11,9 @@ import { dealPartLines, dealSwaps, MIN_SAVING_USD, type DealSwap } from '../../d
 import { kitTech } from '../../demand/tech';
 import { pinTank } from '../../demand/pinned';
 import { lockKitParts, unlockObject } from '../../scene/locks';
+import { keepTreeOn } from '../../scene/keepFlag';
+import { releaseKeeps } from '../../scene/keepTree';
+import { refusalWords } from './keepFix';
 import type { Store } from '../../scene/store';
 import { gearFits, pinGear, pinnedGear, unpinGear } from '../../demand/gearDeals';
 import type { UserProfile } from '../../demand/types';
@@ -92,12 +95,12 @@ export function applyPlan(S: TankSetup, P: UserProfile, id: string, now = Date.n
 export function holdDeal(store: Store, d: Deal) {
   store.update(s => { const t = s.tanks[s.active]; if (t) { lockKitParts(t, d.includes); pinTank(t, d); } }, { history: false });
 }
-/** Put the bundle's parts into the active tank as kit parts, held like a kit start (lockKitParts) and priced as the bundle (pinTank). One undo step. */
-export function applyBundle(store: Store, plan: ApplyPlan) {
+/** Put the bundle's parts into the active tank as kit parts, held like a kit start (lockKitParts) and priced as the bundle (pinTank). One undo step.
+ *  R386 (`?keeptree`): the one explicit, scoped release stays (the light / filter / heater keeps the bundle replaces, named on the confirm by `plan.loses`); every OTHER keep is enforced, so a bundle
+ *  may not change a kept stand or lid, hardscape, plants or animals. Refused whole (nothing changed) and the blocker named; returns false then. Flag off: exactly as before. */
+export function applyBundle(store: Store, plan: ApplyPlan, say?: (text: string, bad?: boolean) => void): boolean {
   const d = plan.deal, has = (p: string) => d.includes.includes(p as never), i = store.scene.active;
-  // the replaced parts' old locks go first (a kit lock would make the store ask a second time)
-  store.editTank(i, t => { for (const [g] of LOCKED) if (has(g)) unlockObject(t, g); }, { history: false });
-  store.editTank(i, t => {
+  const swap = (t: TankSetup) => {
     const T = structuredClone(plan.swap.setup), kit = dealAsKit(d), kt = kitTech(T, kit);
     if (has('stand')) t.stand = T.stand;
     if (has('lid')) t.lid = T.lid;
@@ -110,5 +113,16 @@ export function applyBundle(store: Store, plan: ApplyPlan) {
     }
     lockKitParts(t, d.includes);
     pinTank(t, d);
-  });
+  };
+  const gone = LOCKED.filter(([g]) => has(g)).map(([g]) => g);   // the replaced parts: their old keeps go first
+  if (keepTreeOn()) {
+    const hit = store.guardCheck(i, swap, { release: gone, addLocks: true });
+    if (hit.length) { say?.(`The bundle was not applied: ${refusalWords(store.tank, hit)}.`, true); return false; }
+    store.editTank(i, t => releaseKeeps(t, gone), { history: false });
+  } else {
+    // the replaced parts' old locks go first (a kit lock would make the store ask a second time)
+    store.editTank(i, t => { for (const g of gone) unlockObject(t, g); }, { history: false });
+  }
+  store.editTank(i, swap);
+  return true;
 }

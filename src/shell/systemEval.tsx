@@ -18,13 +18,13 @@ const WORD = { red: 'Red', yellow: 'Yellow', grey: 'Tip' } as const;
 const usd = (v: number) => `${v < 0 ? '-' : '+'}$${Math.abs(Math.round(v)).toLocaleString('en-US')}`;
 const mins = (v: number) => `${v < 0 ? '-' : '+'}${Math.abs(Math.round(v))} min/week`;
 
-export interface SystemHost { S: TankSetup; P: UserProfile; active: number; onFix: (p: FixPlan) => void; onClose: () => void }
+export interface SystemHost { S: TankSetup; P: UserProfile; active: number; onFix: (p: FixPlan) => void; /** R386: with the Keep tree on, Fix all judges each plan on its own and names the ones a kept item blocks */ onFixMany?: (ps: FixPlan[]) => void; onClose: () => void }
 
 function Confirm({ plans, host, title, onNo }: { plans: FixPlan[]; host: SystemHost; title: string; onNo: () => void }) {
   const [on, setOn] = useState<boolean[]>(() => plans.map(() => true));
   const cons = useMemo(() => plans.map(p => consequenceOf(host.S, p, host.P, host.active)), [plans]);
   const chosen = plans.filter((_, n) => on[n]), total = sumConsequences(cons.filter((_, n) => on[n]));
-  const go = () => { if (!chosen.length) return; host.onFix(chosen.length === 1 ? chosen[0] : combinePlans(chosen)); onNo(); };
+  const go = () => { if (!chosen.length) return; if (host.onFixMany) host.onFixMany(chosen); else host.onFix(chosen.length === 1 ? chosen[0] : combinePlans(chosen)); onNo(); };
   return (
     <div class="sysconfirm" role="alertdialog" aria-label={title} data-confirm>
       <div class="sysconfirm-card">

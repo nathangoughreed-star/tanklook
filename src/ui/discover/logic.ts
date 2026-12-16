@@ -8,6 +8,7 @@
 import { TABS, type Tab } from '../../scene/scope';
 import { discoverTabs } from '../../scene/discoverScope';
 import { checkProposal, previewProposal, type Proposal, type ApplyResult } from '../../scene/proposal';
+import { keepTreeOn } from '../../scene/keepFlag';
 import { lockObject, unlockObject, lockRoster, unlockRoster, locksOf, isLocked } from '../../scene/locks';
 import { SUBSTRATE_KEYS } from '../../scene/locks';
 import { newUid } from '../../scene/uid';
@@ -135,7 +136,7 @@ const layerOrFish = (o: Item | Fish) => 'species' in o ? 'f' : 'i';
 export function applyCard(store: Store, p0: DiscoveryProposal, keep: boolean): ApplyResult {
   const p = withUids(p0);
   if (p.baseRev !== store.rev) return { ok: false, reason: 'stale', baseRev: p.baseRev, currentRev: store.rev };
-  const c = checkProposal(store.tank, p);
+  const c = checkProposal(store.tank, p, keepTreeOn() ? store.effTank : undefined);   // R386: Apply and keep judges the locks with the held values laid over the design, as prepareProposal does
   if (!c.ok) return { ok: false, reason: c.violations.length ? 'locks' : 'scope', outside: c.outside, violations: c.violations };
   const t = appliedTargets(p), i = store.scene.active;
   store.seal();

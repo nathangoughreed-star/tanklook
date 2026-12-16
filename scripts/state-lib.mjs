@@ -94,3 +94,47 @@ export function discrepancy(label, reported, nextActor, obs) {
   if (['dependency', 'chatgpt-review', 'dependency-blocked'].includes(reported) && nextActor === 'claude' && o.state === 'inactive') return `${label}: reported ${reported} (the lane resumes itself) but no watcher is registered and the session is inactive: nothing will wake it`;
   return null;
 }
+
+/**
+ * OR-55 answered-but-still-waiting check (READ-ONLY: reports, never edits or closes anything).
+ * A research/decisions.md row names R-items in its Scope / affected-items cells (every cell except Date and Nathan's words).
+ * If such an item in current.json is still waiting on Nathan (state nathan-decision, or next nathan) and its `verified`
+ * stamp is not LATER than the row was written, report it. The coordinator clears it by moving state on, or by restating the
+ * still-open question and re-verifying (state-set.mjs stamps `verified`), which makes it pass.
+ * Row time: a row carries only MM-DD (year = `year`, default 2026), in Nathan's local time (America/New_York). It counts as
+ * written at the START of that local day (00:00 ET, 05:00Z in winter), or at the time in the date cell when given ("12-16 07:37", ET).
+ * Why start-of-day: end-of-day would make every same-day re-verify impossible; start-of-day still flags everything verified
+ * before that morning (the 12-16 case: verified 12-15 or 12-16T02:58Z, row dated 12-16). Known gap: an item verified later on
+ * the SAME ET day as an answer recorded after it is not caught (stamp resolution is a day, not a minute); put a time in the date cell to close it.
+ */
+function etOffsetMinutes(y, m, d, hh = 0, mm = 0) { // ET offset (minutes behind UTC) for that wall-clock moment, via Intl
+  const guess = Date.UTC(y, m - 1, d, hh + 5, mm);
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(guess)).map(x => [x.type, +x.value]));
+  return Math.round((guess - Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute)) / 60000) + 0;
+}
+export function rowWrittenAt(dateCell, year = 2026) {
+  const m = /(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/.exec(dateCell || '');
+  if (!m) return null;
+  const [mo, d, hh, mi] = [+m[1], +m[2], +(m[3] ?? 0), +(m[4] ?? 0)];
+  const off = etOffsetMinutes(year, mo, d, hh, mi); // minutes to ADD to a local wall time to get UTC
+  return new Date(Date.UTC(year, mo - 1, d, hh, mi) + off * 60000);
+}
+export function answeredButWaiting(cur, decisionsMd, year = 2026) {
+  const errs = [];
+  const entries = (cur && cur.entries) || {};
+  for (const line of String(decisionsMd || '').split(/\r?\n/)) {
+    if (!line.startsWith('|')) continue;
+    const cells = line.split('|').slice(1, -1).map(s => s.trim());
+    const at = rowWrittenAt(cells[0], year);
+    if (!at || cells.length < 3) continue;
+    const ids = new Set(cells.slice(2).join(' | ').match(/\bR\d+\b/g) || []);
+    for (const id of ids) {
+      const e = entries[id];
+      if (!e || !(e.state === 'nathan-decision' || e.next === 'nathan')) continue;
+      const ver = Date.parse(e.verified || '');
+      if (Number.isFinite(ver) && ver > at.getTime()) continue;
+      errs.push(`${id}: still waiting on Nathan (state ${e.state}, next ${e.next}, verified ${e.verified || 'never'}) but decisions.md row "${cells[0]}" (written ${at.toISOString()}) names it: "${(cells[1] || '').slice(0, 70)}". Move its state on, or restate the open question and re-verify (node scripts/state-set.mjs ${id} ...)`);
+    }
+  }
+  return errs;
+}
