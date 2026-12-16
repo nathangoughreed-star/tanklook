@@ -1738,19 +1738,18 @@
       ]
     },
     "R391": {
-      "next": "chatgpt",
-      "state": "chatgpt-review",
-      "stage": "verifying",
-      "action": "Nathan carries the R391-result-1 file to ChatGPT; then process the findings",
+      "next": "nathan",
+      "state": "verifying",
+      "stage": "live",
+      "action": "Both halves deployed 12-16 14:18Z (rule 96d0d8523, dashboard bd1bb9d); the result review is processed. Remaining: Nathan acceptance after any single correction round",
       "tier": 1,
-      "blocker": "waiting for the one result review of both halves",
-      "verified": "2026-12-15T22:52:48Z",
+      "verified": "2026-12-16T15:25:13Z",
       "evidence": [
         "research/audits/R391-plan-2-review-2026-12-15.md",
         "research/audits/accounting-rule-plan-2026-12-15.md",
         "research/decisions.md"
       ],
-      "note": "Public half on main as 9a2b78be2 (build 5839), frozen until the review is back"
+      "note": "Per SWP/QA coordinator 12-16 15:20Z; acceptance not yet given by Nathan"
     },
     "R392": {
       "next": "none",
@@ -1819,8 +1818,9 @@
         "research/design (R396)",
         "lane r396-card-crops"
       ],
-      "verified": "2026-12-16T15:18:42Z",
-      "blocker": "cause of the two failed entries not yet recorded here; asked lane"
+      "verified": "2026-12-16T15:25:13Z",
+      "blocker": null,
+      "note": "Failures were a merge conflict on research/requests.md (the R396 row), not code or tests; retry 3aa6dbf50 is a clean merge, awaiting the train"
     },
     "R399": {
       "next": "claude",
