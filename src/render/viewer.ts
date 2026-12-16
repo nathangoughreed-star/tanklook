@@ -41,6 +41,7 @@ import { PERSON_BODY, PERSON_HEAD } from '../art/placeholder';
 import { inFocus, type FocusSec } from './menuFocus';
 import { gearSel, onGearSel, setPieceSource } from './gearSel';
 import type { GearPiece } from './gear3d';
+import { canCopy, hostHasWidth } from './hostSize';
 /** How far the rest of the view fades toward the room while a menu focuses it (the painted-patch fade is 0.68). */
 const MENU_FADE = 0.55;
 
@@ -506,9 +507,10 @@ export class Viewer {
     onPictureLoad(() => { this.dirty = true; });
     onBubbleLive(() => { this.dirty = true; }); // the air valve slider while it is dragged (no rebuild) // a background picture finished decoding into its texture
     // three's loop (window frames, or the XR session's while one runs); an AR session draws through xrFrame instead (render/ar.ts)
-    this.renderer.setAnimationLoop((t, f) => {
+    this.renderer.setAnimationLoop((t, f) => { try { // three schedules the next frame only after this returns: one throw would stop the loop for good (blank tank), so a failed frame is logged and the next one runs
       if (this.xrFrame && f) this.xrFrame(t, f);
       else if (this.buildHold) { /* waiting for fish art (holdBuild) */ }
+      else if (!hostHasWidth(this.host.clientWidth)) this.dirty = true; // no width yet: nothing builds, draws or reveals; the first frame with a width does
       else {
         const builtNow = this.dirty && this.needsBuild;
         // LI1 (R339): a full rebuild stalls the page 0.65-1.8 s; announce it and give the page one frame to paint the wait line first (CSS-delayed, shell/shell.css)
@@ -526,7 +528,7 @@ export class Viewer {
         else if (this.swayDue()) this.drawSway(); // plants sway (not camera motion either: no governor, no rest timer)
         else { this.govRest(); if (this.variantDue && !this.reveal && !this.needsBuild && performance.now() - this.lastDrawAt > 400) this.precompileVariant(); }
       }
-    });
+    } catch (e) { this.dirty = true; console.error('viewer frame failed', e); } });
   }
 
   private causAt = 0; private causT = 0; private causRate = CAUS_FPS; private causCpu = 0; private causGapMs = 0; private causLoopAt = 0; private causSteps = 0;
@@ -640,6 +642,7 @@ export class Viewer {
     }
     Object.assign(o.style, { left: c.offsetLeft + 'px', top: c.offsetTop + 'px', width: c.clientWidth + 'px', height: c.clientHeight + 'px' });
     const g = o.getContext('2d')!, a = Math.max(0, 1 - (now - R.fade) / Viewer.REVEAL_FADE);
+    if (!canCopy(c)) return;
     if (o.width !== c.width || o.height !== c.height) { o.width = c.width; o.height = c.height; if (last) g.drawImage(last, 0, 0, o.width, o.height); }
     else if (last) { g.globalAlpha = 1 - a; g.drawImage(last, 0, 0, o.width, o.height); g.globalAlpha = 1; } // on screen: a x overlay + (1 - a) x last frame
     o.style.opacity = '1'; R.fade = now;
@@ -654,6 +657,7 @@ export class Viewer {
   /** During a reveal, keep a copy of each frame (the canvas is cleared once shown): the next part fades in over it. */
   private keepFrame() {
     const c = this.canvas, l = this.lastFrame ??= document.createElement('canvas');
+    if (!canCopy(c)) return; // an empty canvas: drawImage would throw
     if (l.width !== c.width || l.height !== c.height) { l.width = c.width; l.height = c.height; }
     const g = l.getContext('2d')!; g.clearRect(0, 0, l.width, l.height); g.drawImage(c, 0, 0);
   }
@@ -894,6 +898,7 @@ export class Viewer {
   private exporting = false;
   private dim?: { sc: THREE.Scene; m: THREE.Mesh; cam: THREE.OrthographicCamera };
   draw() {
+    if (!hostHasWidth(this.host.clientWidth)) { this.dirty = true; return; } // no width yet (hidden page, not laid out): no build, no draw, no reveal; the first frame with a width draws
     if (this.needsBuild) this.build();
     this.scanMovers();
     const swimOn = this.swim && !this.swimAuto && !this.exporting;
