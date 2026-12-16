@@ -1408,7 +1408,7 @@
      "water ok 51%",
      "floor ok 15%",
      "min ok Meets recommended",
-     "filter ok 41%"
+     "filter ok 42%"
     ],
     "cats": {
      "Tank minimums: Compatible": [],
@@ -1422,7 +1422,7 @@
     "warnings": [],
     "support": [],
     "tankMinimum": "ok Meets recommended",
-    "filterLoad": "ok 41%"
+    "filterLoad": "ok 42%"
    },
    "pairs": {},
    "plants": {
@@ -2091,7 +2091,7 @@
      "water ok 34%",
      "floor ok 5%",
      "min near Meets minimum",
-     "filter ok 25%"
+     "filter ok 26%"
     ],
     "cats": {
      "Tank minimums: Compatible": [],
@@ -2110,7 +2110,7 @@
     ],
     "support": [],
     "tankMinimum": "near Meets minimum",
-    "filterLoad": "ok 25%"
+    "filterLoad": "ok 26%"
    },
    "pairs": {
     "mystery > molly": "prey: none; add molly to mystery: nothing",
