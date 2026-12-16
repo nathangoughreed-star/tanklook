@@ -1166,21 +1166,18 @@
       "decision": "optional"
     },
     "R386": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
+      "next": "claude",
+      "state": "executing",
+      "stage": "approved",
       "blocker": null,
-      "action": "authorize the build, or change the design",
-      "verified": "2026-12-15T21:44:36Z",
+      "action": "Keep tree build in stages (lane r386-keep-tree): stage A queued; stage B (guard) after A lands; stage C card after B; flag off until result review",
+      "verified": "2026-12-16T15:14:36Z",
       "tier": 1,
       "evidence": [
         "research/design/R386-keep-tree.md",
-        "research/design/R386-plan-1-review-2026-12-15.md"
-      ],
-      "decision": "blocking",
-      "question": "Build the Keep list as corrected and pictured?",
-      "recommendation": "Yes, in three stages behind a switch that is off; result review before it becomes the default.",
-      "reason": "plan review processed, all five findings accepted"
+        "research/design/R386-plan-1-review-2026-12-15.md",
+        "research/decisions.md 12-16 row: Nathan \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0, 2026-12-16T12:37:30Z, answering C43 question 2: build the Keep tree as corrected and pictured)"
+      ]
     },
     "R268": {
       "next": "none",
