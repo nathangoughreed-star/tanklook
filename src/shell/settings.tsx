@@ -36,7 +36,7 @@ function OfflineUse() {
   const all = st.total > 0 && st.n >= st.total;
   return (
     <div class="sgroup"><h3>Offline use</h3>
-      <div class="hint">After one visit the whole app, its lists and its pictures are kept on this device, so it opens with no connection. Each animal's own pictures are kept the first time it is drawn.</div>
+      <div class="hint">After your first visit the app quietly downloads about 9 MB in the background (on mobile data too), so the whole app, its lists and its pictures open with no connection. Each animal's own pictures (about 25 MB for all of them) are kept the first time that animal is drawn, or all at once with the button below.</div>
       {ready ? <>
         <div class="hint">{all ? 'Every animal is saved for offline use.' : st.total ? `${st.n} of ${st.total} animal pictures are saved.` : 'Checking what is saved…'}{st.fail ? ` ${st.fail} could not be fetched; try again on a better connection.` : ''}</div>
         <div class="acts-row"><button type="button" class="btn sm" disabled={st.busy || all || !st.total} onClick={() => void save()}>{st.busy ? `Saving… ${st.n} of ${st.total}` : all ? 'All saved' : 'Save every animal (about 25 MB)'}</button></div>

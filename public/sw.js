@@ -7,7 +7,7 @@
 // - Everything else on this origin: network first, cached copy when offline.
 // - Other origins (the aqadvisor proxy, fonts, CDNs) are not touched: stocking advice is never served stale.
 // - Offline (R393, 2026-12-16): after a visit the page sends 'precache' and the worker saves every app file listed in offline-list.json
-//   (scripts/offline-list-plugin.mjs: all lazy chunks, CSS, the baked species / gear / plant / tank pictures; about 7 MB), so Discover, Settings,
+//   (scripts/offline-list-plugin.mjs: all lazy chunks, CSS, the baked species / gear / plant / tank pictures; about 9 MB, on any connection), so Discover, Settings,
 //   Print and every picture open with no connection even if the person never opened them. Files of an older build are dropped once the new set is in.
 //   The first visit's own files were fetched before this worker controlled the page, so without this a first visit left only the page itself.
 const CACHE = 'tanklook-v2';   // v2 (lane FD, 2026-11-25): versioned fish art is cache first
@@ -67,6 +67,7 @@ function precache() {
         try { const res = await fetch(u, { priority: 'low' }); if (res.ok) await c.put(u, res); else bad++; } catch { bad++; }
       }
     }));
+    if (!bad && todo.length) for (const c of await self.clients.matchAll()) c.postMessage({ type: 'offline-ready' });   // the page tells the person once (src/main.ts)
     if (!bad) { const keep = new Set(want); for (const r of await c.keys()) if (r.url.includes('/assets/') && !keep.has(r.url)) await c.delete(r); }
   })().finally(() => { saving = null; });
 }

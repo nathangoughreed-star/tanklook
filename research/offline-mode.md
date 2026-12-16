@@ -32,9 +32,11 @@ been fetched); pictures and fish never seen before were missing.
 - `scripts/offline-list-plugin.mjs` (build): writes `dist/offline-list.json`, every file the app reaches (125 code files, 2.2 MB downloaded;
   770 pictures, 6.4 MB). The review page's own files are left out.
 - `public/sw.js`: after a visit the page sends `precache`; the worker saves anything on the list it does not have yet (6 at a time, low
-  priority), then drops files of older builds. Skipped on Data Saver and 2G. Cache matching now ignores `Vary` (a host that sends `Vary: Origin` made
+  priority), then drops files of older builds. On every connection, phones and mobile data included (no Data Saver / 2G skip, Nathan 2026-12-16). Cache matching now ignores `Vary` (a host that sends `Vary: Origin` made
   saved files miss). Caps raised so 130 chunks and 800 fish files are not trimmed.
 - `src/art/photofish.ts` `photoFishUrls()` and Settings > Offline use: "Save every animal (about 25 MB)", with a count of how many are saved.
 - `test/offlineFish.test.ts`: every URL the button fetches names a real file with the loader's `?v=` stamp.
 
 Cold-load budget unchanged (1325 of 1350 KB): the extra download starts after the page is quiet.
+
+When a save that downloaded something finishes without a failure the worker tells the page, and the page shows a one-time message ("Saved for offline use ...", flag `tanklook.offlineNotice` in localStorage; none if storage is blocked). Settings > Offline use says about 9 MB in the background and 25 MB for every animal.

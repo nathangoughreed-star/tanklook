@@ -14,11 +14,18 @@ const build = document.getElementById('build');
 if (build) { build.textContent = `build ${__BUILD__.n}`; build.title = `Build ${__BUILD__.n}, ${__BUILD__.date} (${__BUILD__.sha})`; }
 
 // installable app + offline after one visit (lane W, public/sw.js); not on the dev server, where it would cache HMR files
-// R393: once the page is quiet the worker saves every file the app can reach (lazy chunks, baked pictures; sw.js precache), so it opens offline whole; skipped on Data Saver and 2G
+// R393: once the page is quiet the worker saves every file the app can reach (lazy chunks, baked pictures, about 9 MB; sw.js precache), so it opens offline whole.
+// Phones get it too (no Data Saver / 2G skip, Nathan 2026-12-16). When a save finishes the worker says so and the person is told once.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => {
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data?.type !== 'offline-ready') return;
+    try { if (localStorage.getItem('tanklook.offlineNotice')) return; localStorage.setItem('tanklook.offlineNotice', '1'); } catch { return; }   // once ever; no storage, no message
+    const t = document.createElement('div'); t.className = 'toast fstatus'; t.setAttribute('role', 'status');
+    t.innerHTML = '<span>Saved for offline use: TankLook now opens and builds tanks with no connection. Settings > Offline use can also save every animal\'s pictures.</span><button type="button" class="btn icon ghost" aria-label="Dismiss">\u00d7</button>';
+    t.querySelector('button')!.onclick = () => t.remove(); setTimeout(() => t.remove(), 15000);
+    const app = document.querySelector('.ui2app'); if (app) app.after(t); else document.body.append(t);
+  });
   void navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then((reg) => {
-    const c = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (c?.saveData || /2g/.test(c?.effectiveType ?? '')) return;
     const go = () => reg.active?.postMessage({ type: 'precache' });
     if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 15000 }); else setTimeout(go, 8000);
   }).catch(() => {});
