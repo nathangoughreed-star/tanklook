@@ -8,8 +8,6 @@ import { stockingOf, massG, waterChangeFraction } from '../src/scene/stocking';
 import { setFilterless, withChoice } from '../src/scene/tech';
 import { nitrogenRows, waterChangeText } from '../src/ui/fullnessTile';
 import type { Item, TankSetup } from '../src/scene/types';
-import { setTraits } from '../src/scene/traitFit';
-setTraits(false); // R318 (2026-12-15): the nitrogen model's plant growth classes come from the trait table when it is on (sword medium -> fast, ...); this file pins the OLD classes, so it stays on the ?traits=0 off-ramp until the nitrogen numbers are re-derived from the table
 
 const bare = (stock: string[] = []): TankSetup => {
   const s = defaultSetup(); s.tank = { ...s.tank, L: 48 * IN, D: 13 * IN, H: 20 * IN }; s.water.on = true; s.water.level = 0.9; s.water.salt = false;

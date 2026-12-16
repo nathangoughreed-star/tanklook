@@ -21,8 +21,6 @@ import { planOf } from '../src/scene/plan';
 import { applyOwned, emptyOwned, syncEquipment } from '../src/ui/ownedGear';
 import { emptyBrief } from '../src/ui/setupBrief';
 import type { Item, TankSetup } from '../src/scene/types';
-import { setTraits } from '../src/scene/traitFit';
-setTraits(false); // R318 (2026-12-15): the nitrogen model's plant growth classes come from the trait table when it is on (sword medium -> fast, ...); this file pins the OLD classes, so it stays on the ?traits=0 off-ramp until the nitrogen numbers are re-derived from the table
 
 const fA = FILTER_PRODUCTS[0].id, fB = FILTER_PRODUCTS[1].id;
 const flex9 = () => TANK_MODELS.find(m => m.id === 'n_flex_9gal')!;
