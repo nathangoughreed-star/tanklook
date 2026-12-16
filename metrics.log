@@ -285,3 +285,4 @@
 2026-12-16T16:25:01Z run=49843659612 result=red-6 entries=6 wall_s=494
 2026-12-16T16:38:06Z run=49845691252 result=red-3 entries=3 wall_s=742
 2026-12-16T16:51:41Z run=49848584309 result=green entries=1 landed=51b8db988 wall_s=764 oldest_entry_age_s=0 attempts=0
+2026-12-16T17:02:40Z run=49851544863 result=red-2 entries=2 wall_s=606
