@@ -158,6 +158,8 @@ function applyDoorEdge(geo: THREE.BufferGeometry, cols: ArrayLike<number> & { [i
   for (let i = 0; i < e.count; i++) { const k = doorEdgeK(e.getX(i)); cols[i * 3] *= k; cols[i * 3 + 1] *= k; cols[i * 3 + 2] *= k; }
 }
 /** A box whose +z face (a door or panel front) is cut like a door front; the other five faces as BoxGeometry. */
+/** The soft door gap (fx roomform) applies to door FRONTS only (thin, large, and marked `door` by the caller): not back panels, side panels, shelves or raised-panel insets. __gbDoorAll: dev A/B switch = the first rule (any thin large box). */
+export const isDoorFront = (w: number, h: number, d: number, door: boolean) => (door || !!(globalThis as { __gbDoorAll?: boolean }).__gbDoorAll) && d <= 24 && w >= 120 && h >= 120;
 function fineBox(w: number, h: number, d: number) {
   const g0 = new THREE.BoxGeometry(w, h, d).toNonIndexed(), p0 = g0.attributes.position, n0 = g0.attributes.normal, pos: number[] = [], nor: number[] = [], edge: number[] = [];
   for (let i = 0; i < p0.count; i += 3) {
@@ -532,9 +534,9 @@ export const STAND_FINISHES: Record<TankSetup['stand']['finish'], { label: strin
 };
 
 /** Box faces in BoxGeometry order (+x, -x, +y, -y, +z, -z), shaded so it reads as 3D; lit as a room surface. */
-function shadedBox(w: number, h: number, d: number, color: number, grain?: Grain) {
+function shadedBox(w: number, h: number, d: number, color: number, grain?: Grain, door = false) {
   if (FX.roomform) { // ER1 (fx roomform): soft daylight form in vertex colours, one material (not six), tall parts split in height so the foot / head ramps show
-    const tex = grain && woodTexture(grain.finish, grain.soft), panel = d <= 24 && w >= 120 && h >= 120, geo = panel ? fineBox(w, h, d) : new THREE.BoxGeometry(w, h, d, 1, h > 200 ? Math.min(8, Math.ceil(h / 120)) : 1, 1); // panel: a door or panel front (thin, large): soft gap at its edges
+    const tex = grain && woodTexture(grain.finish, grain.soft), panel = isDoorFront(w, h, d, door), geo = panel ? fineBox(w, h, d) : new THREE.BoxGeometry(w, h, d, 1, h > 200 ? Math.min(8, Math.ceil(h / 120)) : 1, 1); // panel: a door or panel front (thin, large): soft gap at its edges
     const c = new THREE.Color(color).multiplyScalar(tex ? 1 / tex.userData.mean : 1);
     if (tex) applyGrainUV(geo, grain!);
     const fc = formColors(geo, c); if (panel) applyDoorEdge(geo, fc);
@@ -630,7 +632,7 @@ function addOpenCabinet(sc: THREE.Scene, ring: P[], dirs: P[], runs: P[][], top:
       // the door from its hinge: along the run (k = +1 from the left end, -1 from the right), turned `swing` outward
       const hx = r[0][0] + e[0] * hs, hd = r[0][1] + e[1] * hs, c = Math.cos(swing), s = Math.sin(swing);
       const dir: P = [k * e[0] * c + n[0] * s, k * e[1] * c + n[1] * s], mid: P = [hx + dir[0] * w / 2 + n[0] * DOOR_T / 2, hd + dir[1] * w / 2 + n[1] * DOOR_T / 2];
-      const door = shadedBox(w, dy1 - dy0, DOOR_T, color, { finish: wf, vertical: true, seed: 40 + di++ });
+      const door = shadedBox(w, dy1 - dy0, DOOR_T, color, { finish: wf, vertical: true, seed: 40 + di++ }, true);
       door.position.set(mid[0], (dy0 + dy1) / 2, -mid[1]); door.rotation.y = Math.atan2(dir[1], dir[0]); door.userData.openDoor = true; sc.add(door);
     }
   }

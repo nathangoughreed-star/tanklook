@@ -12,15 +12,16 @@ import { join } from 'node:path';
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const BUILDS = { A: opt('a', ''), B: opt('b', '') }, LABEL = { A: opt('alabel', 'origin/main'), B: opt('blabel', 'er1-room-form') };
 const N = +opt('n', 12), OUT = opt('dir', 'research/visual/er1/blank'), SCENE = opt('scene', 'research/visual/er1/scenes/fig1.json'), QUERY = opt('query', '?ui=1');
+const NOSCENE = args.includes('--noscene'); // the default first-visit page: no saved scene, no perf pref
 const [W, H] = opt('size', '1187x870').split('x').map(Number);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BROWSERS = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
 const exe = process.env.BROWSER_EXE ?? BROWSERS.find(existsSync);
 mkdirSync(OUT, { recursive: true });
-const sceneJson = readFileSync(SCENE, 'utf8');
+const sceneJson = NOSCENE ? '' : readFileSync(SCENE, 'utf8');
 
 // runs before the page's own scripts: scene into localStorage (as vf-shots does), draw-call counter on every WebGL context, loss listener
-const INIT = `(() => { try { localStorage.setItem('tanklook.scene', ${JSON.stringify(sceneJson)}); localStorage.setItem('tanklook.perf', '{"level":0,"auto":false}'); } catch (e) {}
+const INIT = `(() => { ${NOSCENE ? '' : `try { localStorage.setItem('tanklook.scene', ${JSON.stringify(sceneJson)}); localStorage.setItem('tanklook.perf', '{"level":0,"auto":false}'); } catch (e) {}`}
   const T = window.__blank = { draws: 0, ctx: 0, loss: 0, lossAt: null, restored: 0, firstAt: null, frames: 0, lastFrameDraws: 0, lastFrameAt: null, hist: [] };
   const orig = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (t, ...a) { const g = orig.call(this, t, ...a);
@@ -98,5 +99,5 @@ for (let i = 0; i < N * 2; i++) {
   await br.close(); rows.push(row);
   log(`${k} ${LABEL[k]} #${n}: first frame ${row.firstFrameMs} ms, draws/1s at 5/10/20 s ${[5, 10, 20].map(s => row.samples[s]?.drawsIn1s ?? '-').join('/')}, empty@20 ${row.emptyAt20} (jpeg ${row.jpegBytes20} B), loss ${row.contextLost}, errors ${row.consoleErrors?.length ?? '-'}${row.afterResize ? `, resize->${row.afterResize.jpegBytes} B` : ''}${row.afterDrag ? `, drag->${row.afterDrag.jpegBytes} B` : ''}${row.error ? ', ERROR ' + row.error : ''}`);
 }
-writeFileSync(join(OUT, 'blank-loads.json'), JSON.stringify({ when: new Date().toISOString(), browser: exe, size: [W, H], scene: SCENE, query: QUERY, builds: LABEL, urls: BUILDS, rows }, null, 1));
+writeFileSync(join(OUT, 'blank-loads.json'), JSON.stringify({ when: new Date().toISOString(), browser: exe, size: [W, H], scene: NOSCENE ? null : SCENE, query: QUERY, noScene: NOSCENE, builds: LABEL, urls: BUILDS, rows }, null, 1));
 log('wrote', join(OUT, 'blank-loads.json'));

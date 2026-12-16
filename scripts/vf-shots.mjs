@@ -87,14 +87,18 @@ const KIT = () => {
   const ext = gl().getExtension('EXT_disjoint_timer_query_webgl2');
   const raf = () => new Promise(r => requestAnimationFrame(() => r()));
   const q = (a, p) => { const s = a.filter(x => x != null && isFinite(x)).sort((x, y) => x - y); return s.length ? +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(2) : null; };
+  // ER1 (R387 B): every timer query is counted: valid = a result; lost = the disjoint flag threw it away; timeout = never became available; none = no extension / no query
+  const qstat = { valid: 0, lost: 0, timeout: 0, none: 0 };
   const resolve = async qq => {
-    if (!qq) return null; const g = gl();
+    if (!qq) { qstat.none++; return null; } const g = gl();
     for (let i = 0; i < 300; i++) {
-      if (g.getQueryParameter(qq, g.QUERY_RESULT_AVAILABLE)) { const bad = g.getParameter(ext.GPU_DISJOINT_EXT), ns = g.getQueryParameter(qq, g.QUERY_RESULT); g.deleteQuery(qq); return bad ? null : ns / 1e6; }
+      if (g.getQueryParameter(qq, g.QUERY_RESULT_AVAILABLE)) { const bad = g.getParameter(ext.GPU_DISJOINT_EXT), ns = g.getQueryParameter(qq, g.QUERY_RESULT); g.deleteQuery(qq); if (bad) { qstat.lost++; return null; } qstat.valid++; return ns / 1e6; }
       await raf();
     }
-    return null;
+    qstat.timeout++; return null;
   };
+  const qdiff = (a, b) => ({ valid: b.valid - a.valid, lost: b.lost - a.lost, timeout: b.timeout - a.timeout, none: b.none - a.none });
+  const qadd = (o, d) => { o.q ??= { valid: 0, lost: 0, timeout: 0, none: 0 }; for (const k in d) o.q[k] += d[k]; };
   let calls = 0; // draw calls, counted on the context
   const g0 = gl(); for (const k of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) { const f = g0[k].bind(g0); g0[k] = (...a) => { calls++; return f(...a); }; }
   const frame = () => {
@@ -114,6 +118,32 @@ const KIT = () => {
     async settle(ms = 1500) {
       for (let i = 0; i < 600 && (v().reveal || v().needsBuild); i++) await raf();
       await new Promise(r => setTimeout(r, ms)); for (let i = 0; i < 4; i++) { v().draw(); await raf(); }
+    },
+    /** ER1 (R387 A): scene readiness. True only when the SAVED scene is the one in the store (name, tank size, item count), the viewer has built and revealed it, and a
+     *  draw makes real draw calls and triangles. Otherwise ok:false after `timeout` ms; the caller counts it and stops: a blank is never recorded or thrown away quietly. */
+    async ready(exp, timeout = 60000) {
+      const t0 = performance.now(); let why = 'not started', calls = 0, tris = 0;
+      for (;;) {
+        const sc = st().scene, tk = sc?.tanks?.[0];
+        if (!tk) why = 'no scene in the store';
+        else if (exp.name && sc.name !== undefined && sc.name !== exp.name) why = 'scene name ' + sc.name + ' is not ' + exp.name;
+        else if (Math.abs(tk.tank.L - exp.L) > 0.5 || Math.abs(tk.tank.D - exp.D) > 0.5 || tk.items.length !== exp.items) why = 'the store holds another scene (tank ' + tk.tank.L + ' x ' + tk.tank.D + ', ' + tk.items.length + ' items)';
+        else if (v().reveal || v().needsBuild) why = 'viewer still building';
+        else {
+          const info = v().renderer.info; info.autoReset = false; info.reset(); v().draw(); calls = info.render.calls; tris = info.render.triangles; info.autoReset = true;
+          if (calls > 0 && tris > 0) return { ok: true, ms: Math.round(performance.now() - t0), calls, tris };
+          why = 'a draw made ' + calls + ' calls, ' + tris + ' triangles';
+        }
+        if (performance.now() - t0 > timeout) {
+          // what the stuck viewer is waiting for: frames running? reveal state? programs still linking? (the diagnosis of a blank)
+          let frames = 0; const f0 = performance.now(); while (performance.now() - f0 < 1000) { await raf(); frames++; }
+          const sz0 = [v().canvas.width, v().canvas.height]; dispatchEvent(new Event('resize')); v().invalidate(); for (let i = 0; i < 120; i++) await raf(); const recoveredOnResize = v().canvas.width > 0 && !v().needsBuild && !v().reveal, sz1 = [v().canvas.width, v().canvas.height];
+          const rv = v().reveal, props = v().renderer.properties, live = new Set(v().renderer.info.programs ?? []); let linking = 0, ready = 0;
+          for (const vp of v().vps ?? []) vp.scene?.traverse(c => { for (const m of [].concat(c.material ?? [])) { const pr = props.get(m)?.programs; for (const g of pr?.values() ?? []) if (live.has(g)) (g.isReady() ? ready++ : linking++); } });
+          return { ok: false, ms: Math.round(performance.now() - t0), why, calls, tris, diag: { recoveredOnResize, canvasBeforeNudge: sz0, canvasAfterNudge: sz1, visibility: document.visibilityState, focus: document.hasFocus(), rafFramesIn1s: frames, needsBuild: v().needsBuild, dirty: v().dirty, reveal: rv ? { wait: rv.wait, shown: rv.shown, ageMs: Math.round(performance.now() - rv.t0) } : null, programsLinking: linking, programsReady: ready, inner: [innerWidth, innerHeight, devicePixelRatio], hostSize: [v().host.clientWidth, v().host.clientHeight], canvasSize: [v().canvas.width, v().canvas.height], canvasCss: [v().canvas.clientWidth, v().canvas.clientHeight], buildHold: v().buildHold, busyYield: v().busyYield, revealNext: v().revealNext, errors: window.__errs ?? null, parallelCompile: !!v().renderer.extensions.has('KHR_parallel_shader_compile'), url: location.href } };
+        }
+        await raf();
+      }
     },
     async setFx(spec) { __fx.set(fxOf(spec)); await this.settle(300); },
     /** The canvas after a few draws (preserveDrawingBuffer is off: read in the same task as the draw). */
@@ -167,8 +197,9 @@ const KIT = () => {
       const run = async (fx, o, rd) => {
         __fx.set(fx); v().rebuild(); const t0 = performance.now(); v().buildNow(); o.build.push(performance.now() - t0);
         for (let i = 0; i < 3; i++) { v().draw(); await raf(); }
-        const g = [], c = []; let calls = 0, tris = 0;
+        const g = [], c = [], qs0 = { ...qstat }; let calls = 0, tris = 0;
         for (let i = 0; i < block; i++) { const f = frame(); await raf(); g.push(await resolve(f.qq)); c.push(f.cpu); calls = f.calls; tris = f.tris; }
+        qadd(o, qdiff(qs0, qstat));
         o.gpu.push(...g); o.cpu.push(...c); o.bm.push(med(g)); o.cm = o.cm ?? []; o.cm.push(med(c));
         return [calls, tris];
       };
@@ -181,8 +212,23 @@ const KIT = () => {
         r.dc.push(r.B.cm[r.B.cm.length - 1] - r.A.cm[r.A.cm.length - 1]);
       }
       __fx.set(A); v().rebuild(); v().buildNow();
-      const sum = (x, c, t) => ({ gpuMs: q(x.gpu, 0.5), gpuP95: q(x.gpu, 0.95), cpuMs: q(x.cpu, 0.5), cpuP95: q(x.cpu, 0.95), calls: c, triangles: t, buildMs: +med(x.build).toFixed(1) });
+      const sum = (x, c, t) => ({ gpuMs: q(x.gpu, 0.5), gpuP95: q(x.gpu, 0.95), cpuMs: q(x.cpu, 0.5), cpuP95: q(x.cpu, 0.95), calls: c, triangles: t, buildMs: +med(x.build).toFixed(1), queries: x.q });
       return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), cpuDelta: q(r.dc, 0.5), cpuDeltaP95: q(r.dc, 0.95), rounds, block, timer: !!ext, deltas: r.d.map(x => +x.toFixed(3)), cpuDeltas: r.dc.map(x => +x.toFixed(3)), blockGpuA: r.A.bm, blockGpuB: r.B.bm, blockCpuA: r.A.cm, blockCpuB: r.B.cm };
+    },
+    /**
+     * ER1 (R387 B): the normal loop with the camera orbiting, fx set A against B ALTERNATING (rounds of `secs` seconds each, A first on even rounds): the frame gap of the
+     * real rAF loop (no forced draws), p50 / p95 and the number of long frames (> 25 ms, > 50 ms) per arm, pooled and per round, plus the timer-query counts per arm.
+     */
+    async loopAlt(specA, specB, rounds, secs) {
+      const arms = { A: { gaps: [], rounds: [], q: null, n: 0 }, B: { gaps: [], rounds: [], q: null, n: 0 } };
+      for (let k = 0; k < rounds; k++) {
+        for (const key of (k % 2 === 0 ? ['A', 'B'] : ['B', 'A'])) {
+          const r = await this.rest(key === 'A' ? specA : specB, secs, true, false), a = arms[key];
+          a.rounds.push({ gapMed: r.gapMed, gapP95: r.gapP95, long25: r.gapLong25, long50: r.gapLong50, frames: r.frames, drawsPerS: r.drawsPerS, gpuMsPerDraw: r.gpuMsPerDraw }); a.n += r.frames; qadd(a, r.queries);
+        }
+      }
+      const pool = key => { const a = arms[key]; return { rounds: a.rounds, frames: a.n, gapMedMedian: q(a.rounds.map(x => x.gapMed), 0.5), gapP95Median: q(a.rounds.map(x => x.gapP95), 0.5), gapP95Max: Math.max(...a.rounds.map(x => x.gapP95)), long25: a.rounds.reduce((s, x) => s + x.long25, 0), long50: a.rounds.reduce((s, x) => s + x.long50, 0), queries: a.q }; };
+      return { A: pool('A'), B: pool('B'), rounds, secs };
     },
     /**
      * The tank left alone (or orbiting) for `secs` with fx `spec`, the caustic clock running (not frozen): draws per second,
@@ -204,10 +250,10 @@ const KIT = () => {
         }
       } finally { delete V.draw; }
       const el = (performance.now() - t0) / 1000;
-      let gpu = 0, ok = 0; for (const qq of qs) { const ms = await resolve(qq); if (ms != null) { gpu += ms; ok++; } }
+      const qs0 = { ...qstat }; let gpu = 0, ok = 0; for (const qq of qs) { const ms = await resolve(qq); if (ms != null) { gpu += ms; ok++; } }
       if (orbit) { st().cam(c => { c.az = az0; }, 0); await this.settle(200); }
       __fx.time(7.3);
-      return { drawsPerS: +(n / el).toFixed(1), cpuBusyPct: +(cpu / el / 10).toFixed(1), gpuBusyPct: ok ? +((gpu / ok) * n / el / 10).toFixed(1) : null, gpuMsPerDraw: ok ? +(gpu / ok).toFixed(2) : null, gapMed: q(gaps, 0.5), gapP95: q(gaps, 0.95), caustics: V.causState() };
+      return { drawsPerS: +(n / el).toFixed(1), cpuBusyPct: +(cpu / el / 10).toFixed(1), gpuBusyPct: ok ? +((gpu / ok) * n / el / 10).toFixed(1) : null, gpuMsPerDraw: ok ? +(gpu / ok).toFixed(2) : null, gapMed: q(gaps, 0.5), gapP95: q(gaps, 0.95), gapLong25: gaps.filter(x => x > 25).length, gapLong50: gaps.filter(x => x > 50).length, frames: gaps.length, queries: qdiff(qs0, qstat), caustics: V.causState() };
     },
     /**
      * ART1: plant colour per variant (HSV S, Rec.709 luma L of the sRGB pixels, 0..1), as rendered. A plant's pixels = those that change when
@@ -304,8 +350,11 @@ log(`vf-shots at ${commit} (build ${build}${dirty ? ', src dirty' : ''}); fx set
 const dev = await createServer({ root: process.cwd(), server: { port: 6031, strictPort: false }, logLevel: 'error' });
 await dev.listen();
 const BASE = dev.resolvedUrls.local[0];
+const READY_RETRIES = +opt('ready-retries', '0'), READY_MS = +opt('ready-ms', '60000'); // scene readiness timeout (ER1): fails loudly, counted, exit code 5
 const PLANT_Q = opt('plant', '') ? '&plant=' + encodeURIComponent(opt('plant', '').split(',').map(kv => kv.replace('=', ':')).join(';')) : ''; // --plant is read by the app at load (items.ts), the real path
 const br = await launch();
+// ER1 (R387 A): every page error and console.error / warn is kept from the first byte, so a stuck scene says why (diag in the readiness result)
+await br.s('Page.addScriptToEvaluateOnNewDocument', { source: `window.__errs = []; addEventListener('error', e => __errs.push('error: ' + (e.error?.stack || e.message).slice(0, 400))); addEventListener('unhandledrejection', e => __errs.push('rejection: ' + String(e.reason?.stack || e.reason).slice(0, 400))); for (const k of ['error', 'warn']) { const f = console[k]; console[k] = (...a) => { if (__errs.length < 20) __errs.push(k + ': ' + a.map(x => String(x?.stack || x)).join(' ').slice(0, 300)); f.apply(console, a); }; }` });
 if (opt('init', '')) await br.s('Page.addScriptToEvaluateOnNewDocument', { source: opt('init', '') }); // ER1: --init "<js>" runs before the page's own scripts on every load (dev switches such as __gbDoorGain)
 await br.s('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: +(process.env.DPR ?? 1), mobile: false });
 const result = { commit, build, dirty, when: new Date().toISOString(), size: [W, H], fx: FXSETS, gpu: null, scenes: {} };
@@ -313,15 +362,25 @@ const save = (file, url) => writeFileSync(join(OUT, file), Buffer.from(url.split
 try {
   for (const file of SCENES) {
     const name = basename(file, '.json'); log(name);
-    await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
-    for (let i = 0; i < 300 && !(await br.ev('document.readyState === "complete"').catch(() => false)); i++) await sleep(100);
-    await br.ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(file, 'utf8'))}); 1`);
-    // Performance setting back to Full quality, held (auto off): an automatic step-down in one tank's throttled orbit would
-    // otherwise carry into the next tank (it is saved in the browser) and stop the caustics there
-    await br.ev(`localStorage.setItem('tanklook.perf', '{"level":0,"auto":false}'); 1`);
-    await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
-    for (let i = 0; i < 1200 && !(await br.ev('!!(window.__gb && window.__fx && __gb.viewer)').catch(() => false)); i++) await sleep(100);
-    await br.ev(`window.__vf = (${KIT})(); 1`);
+    const sj = JSON.parse(readFileSync(file, 'utf8')), expect = { name: sj.name, L: sj.tanks[0].tank.L, D: sj.tanks[0].tank.D, items: sj.tanks[0].items.length };
+    let rd = null;
+    for (let attempt = 0; attempt <= READY_RETRIES; attempt++) {   // --ready-retries N (default 0): reload the scene up to N more times; every failed attempt is counted and logged, none is dropped
+      await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
+      for (let i = 0; i < 300 && !(await br.ev('document.readyState === "complete"').catch(() => false)); i++) await sleep(100);
+      await br.ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(file, 'utf8'))}); 1`);
+      // Performance setting back to Full quality, held (auto off): an automatic step-down in one tank's throttled orbit would
+      // otherwise carry into the next tank (it is saved in the browser) and stop the caustics there
+      await br.ev(`localStorage.setItem('tanklook.perf', '{"level":0,"auto":false}'); 1`);
+      await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
+      for (let i = 0; i < 1200 && !(await br.ev('!!(window.__gb && window.__fx && __gb.viewer)').catch(() => false)); i++) await sleep(100);
+      await br.ev(`window.__vf = (${KIT})(); 1`);
+      rd = await br.ev(`__vf.ready(${JSON.stringify(expect)}, ${READY_MS})`, READY_MS + 30_000);
+      const R = (result.readiness ??= { tried: 0, failed: 0, loads: {}, failures: [] }); R.tried++; R.loads[name] = rd;
+      if (rd.ok) break;
+      R.failed++; R.failures.push({ scene: name, attempt: attempt + 1, ...rd }); log(`READINESS FAILED for ${name} (attempt ${attempt + 1} of ${READY_RETRIES + 1}) after ${rd.ms} ms: ${rd.why}${rd.diag ? `; canvas ${rd.diag.canvasBeforeNudge} px, host ${rd.diag.hostSize}, resize ${rd.diag.recoveredOnResize ? 'recovers it' : 'does not recover it'}; ${(rd.diag.errors ?? [])[0] ?? 'no page error'}`.slice(0, 330) : ''}`);
+    }
+    if (!rd.ok) { process.exitCode = 5; log(`${name}: not ready after ${READY_RETRIES + 1} attempt(s): nothing recorded for this scene`); continue; }
+    log(`  ${name}: ready in ${rd.ms} ms (${rd.calls} draw calls, ${rd.tris} triangles)`);
     await br.ev('__vf.settle(2500)');
     result.gpu ??= await br.ev('__vf.gpu()');
     if (opt('abplant', '')) { const [a, b] = opt('abplant', '').split('|'); await br.ev('__vf.view("front")'); const r = (result.abPlant ??= {})[name] = await br.ev(`__vf.abPlant(${JSON.stringify(a)}, ${JSON.stringify(b)}, ${PAIRS})`, 900_000); log(`  plant A/B [${a}] -> [${b}]: GPU ${r.A} -> ${r.B} ms (paired delta ${r.delta}, p95 ${r.delta95}, n ${r.n})`); }
@@ -399,4 +458,4 @@ if (opt('cold')) {
   await run('npm', ['run', 'build']);
   await run('node', ['scripts/cold-ab.mjs', '--dirs', `before=${opt('cold')},after=dist`, '--views', SCENES.join(','), '--rounds', '3', '--out', join(OUT, 'cold-ab.json')]);
 }
-process.exit(0);
+process.exit(process.exitCode ?? 0);
