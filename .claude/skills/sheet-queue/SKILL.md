@@ -5,8 +5,16 @@ description: Run Nathan's ChatGPT image queue (5-row fish sheets, or ventral/bel
 
 # Sheet queue (scripts/sheet-queue.py)
 
+**The one command Nathan runs (a single Run-button block; it is also the restart, because starting it stops any older sheet-queue run, frees its lock and Ctrl+Alt+N hotkey):**
+```powershell
+python -I "C:\Users\nreed\Glass Box\.claude\worktrees\vibrant-mcnulty-abf8d1\scripts\sheet-queue.py" --ventral
+```
+(Ventral views for pleco, oto, sae. Other runs: table below; in another checkout use that checkout's absolute path.)
+
+**Rule for every future run (Nathan 2026-12-16: "always build me a script to click to do this kind of thing. I want a single button."):** every step Nathan must take is ONE Run-button command. No multi-step manual cleanup: never tell him to press q first, kill a process, delete a lock or edit a file. If a step needs cleanup, the script does it itself when started.
+
 Nathan makes the images in his own ChatGPT plan; the script does the clipboard, the new window, the filing and the signals.
-He never types a path or a prompt. You hand him ONE command in its own ```powershell block (the app adds a Run button to single-line blocks).
+He never types a path or a prompt.
 
 ## 1. Pick the run
 | Run | Command (repo root of a checkout that has the script; in a worktree use its full path) | Files |
@@ -43,11 +51,8 @@ record corrections in `research/fish-model-sheet-method.md`; run **fish-checker*
 A submitted-but-not-landed queue is actionable work (QA-23): say what evidence you expect (`ventral.webp` in the folder) and that the watcher is running.
 
 ## 5. Stuck run
-Only one queue runs at a time (lock file `C:/Users/nreed/fish-sheets/sheet-queue.lock`); a second start says "another sheet queue is already running (PID n)". Close the first window with `q`, or:
-```powershell
-Get-CimInstance Win32_Process -Filter "Name like 'python%'" | Where-Object { $_.CommandLine -like '*sheet-queue*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
-```
-(PIPELINE.md step 0.) Before saying an image did or did not arrive, read `<folder>/ventral.json` or `sheet.json` and the browser history, not only Downloads.
+Run the same one command again: it stops the older run by itself (prints "stopped the older sheet queue run (PID n); starting fresh"). Nothing to close or kill by hand. A dry run (`--dry-run`) has its own lock and never stops a real run.
+Before saying an image did or did not arrive, read `<folder>/ventral.json` or `sheet.json` and the browser history, not only Downloads.
 
 ## 6. Troubleshooting
 - **Prompt did not load / no beep:** press **Ctrl+Alt+N** (works from the ChatGPT window; if the script says the hotkey is unavailable, another program holds it) or `n` in the script window. Beep too slow or too fast: `--swap-seconds 20`.
