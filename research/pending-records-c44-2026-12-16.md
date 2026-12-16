@@ -57,3 +57,5 @@ Reason this file exists: `research/chatgpt/current.json` and `research/decisions
 - "Continue reconciling the merge queue and authoritative records as normal coordinator responsibilities."
 
 - D11 (Nathan 12-16, chat after live pictures of R400 at build 6030): "yea they look good" -> R400 accepted; current.json updated to finished/live.
+
+- D12 (C44 12-16): NEW REQUEST to log (owed by R267): blue tang mouthAnatomy re-key. src/data/mouthAnatomy.ts:37 keys blue tang to art "bluetangb" (a deleted alternate); live look is bluetangc; build.ts:2030 and fish3d.ts:22 match on x.art === sp.art so the mouth entry never matches. Needs mouth landmarks re-marked on bluetangc, then re-key. Not in R267. Also: R267 Stage B landed (c06024411), Stage D queued ready/r267-stage-d-e5368a00d; GO given for E1 only after D lands.
