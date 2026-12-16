@@ -1,0 +1,105 @@
+{
+ "commit": "db9b0a34d",
+ "build": 5750,
+ "dirty": true,
+ "when": "2026-12-15T20:14:15.401Z",
+ "size": [
+  1187,
+  870
+ ],
+ "fx": [
+  "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed,shadows,hue,mirror,relief,roomlight,roomcontact,roomtex,sheen",
+  "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed,shadows,hue,mirror,relief,roomlight,roomcontact,roomtex,sheen",
+  "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed,shadows,hue,mirror,relief,roomlight,roomcontact,roomtex,sheen,noink,roomform",
+  "caustics,depth,contact,ground,tonemap:aces,variety,waterline,embed,shadows,hue,mirror,relief,roomlight,roomcontact,roomtex,sheen,noink,roomform,roomwood,roomsoft"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "photo-60t": {
+   "shots": [],
+   "ab": {
+    "AA": {
+     "A": {
+      "gpuMs": 18.6,
+      "gpuP95": 31.63,
+      "cpuMs": 2.6,
+      "cpuP95": 3.8,
+      "calls": 285,
+      "triangles": 4611021,
+      "buildMs": 169.6
+     },
+     "B": {
+      "gpuMs": 18.61,
+      "gpuP95": 27.99,
+      "cpuMs": 2.5,
+      "cpuP95": 3.8,
+      "calls": 285,
+      "triangles": 4611021,
+      "buildMs": 170.9
+     },
+     "gpuDelta": -0.25,
+     "gpuDeltaP95": 6.32,
+     "cpuDelta": 0,
+     "cpuDeltaP95": 1,
+     "rounds": 24,
+     "block": 10,
+     "timer": true
+    },
+    "ink0+form": {
+     "A": {
+      "gpuMs": 16.91,
+      "gpuP95": 21.56,
+      "cpuMs": 2.8,
+      "cpuP95": 3.7,
+      "calls": 285,
+      "triangles": 4611021,
+      "buildMs": 170.9
+     },
+     "B": {
+      "gpuMs": 16.74,
+      "gpuP95": 25.28,
+      "cpuMs": 2.4,
+      "cpuP95": 3,
+      "calls": 188,
+      "triangles": 4611441,
+      "buildMs": 170.3
+     },
+     "gpuDelta": -0.24,
+     "gpuDeltaP95": 6.27,
+     "cpuDelta": -0.5,
+     "cpuDeltaP95": 0.3,
+     "rounds": 24,
+     "block": 10,
+     "timer": true
+    },
+    "all4": {
+     "A": {
+      "gpuMs": 19.29,
+      "gpuP95": 51.59,
+      "cpuMs": 2.3,
+      "cpuP95": 3.9,
+      "calls": 285,
+      "triangles": 4611021,
+      "buildMs": 170.2
+     },
+     "B": {
+      "gpuMs": 20.1,
+      "gpuP95": 56.99,
+      "cpuMs": 1.8,
+      "cpuP95": 3.1,
+      "calls": 188,
+      "triangles": 4613745,
+      "buildMs": 171.9
+     },
+     "gpuDelta": 0.09,
+     "gpuDeltaP95": 23.83,
+     "cpuDelta": -0.4,
+     "cpuDeltaP95": 0.1,
+     "rounds": 24,
+     "block": 10,
+     "timer": true
+    }
+   }
+  }
+ }
+}

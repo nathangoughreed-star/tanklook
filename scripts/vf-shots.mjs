@@ -17,6 +17,7 @@
 //          --rest 20 [--throttle 4]   tank left alone / orbiting / idle for 20 s per fx set, normal CPU and 4x slower (caustic safeguards)
 //          --measure   (lane ART1) per-plant-variant S / L / S>0.8 share / low-vs-top darkening, pass / fail against the gates, into vf-shots.json
 //          --plant "on=1,sat=0.9,glow=1"   (lane ART1) plant tone constants / the PT glow switch, set at load through ?plant= (dev server only)
+//          --blocks [--block 10]   (ER1) A/B for build-time fx switches: rounds (--pairs) of a block of frames per set, each after a rebuild; reports build ms
 //          --differs-from <dir>   exit 4 if any picture is byte-identical to the same-named one in <dir> (a switch that did nothing)
 //          --abplant "on=0|on=1"   (lane ART1) frame-time A/B of two plant specs on alternating frames (--pairs N)
 //          --anchors   (lane ART1) list every string-anchored shader patch that matched nothing (exit code 3 if any)
@@ -35,13 +36,16 @@ const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : arg
 const flag = k => argv.includes('--' + k);
 const SCENE_DIR = 'research/visual/vf0/scenes';
 const SCENES = opt('scenes', 'planted4,nano,reef').split(',').map(s => (s.endsWith('.json') ? s : `${SCENE_DIR}/${s}.json`));
-const FXSETS = opt('fx', 'none').split(';').map(s => s.trim()).filter(Boolean);
+const FXRAW = opt('fx', 'none').split(';').map(s => s.trim()).filter(Boolean);
+// ER1: an fx set may carry a short file / column label, `label@spec` (the default-list sets are very long file names otherwise)
+const FXLAB = new Map(FXRAW.map(s => s.includes('@') ? [s.slice(s.indexOf('@') + 1), s.slice(0, s.indexOf('@'))] : [s, null]));
+const FXSETS = FXRAW.map(s => s.includes('@') ? s.slice(s.indexOf('@') + 1) : s);
 const TIMES = opt('times', '') ? opt('times', '').split(',').map(Number) : [null];
 const OUT = opt('dir', 'research/visual/vf0'), PAIRS = +opt('pairs', 40);
 const [W, H] = opt('size', '1050x850').split('x').map(Number);
 const T0 = Date.now(), log = (...a) => console.log(`[${((Date.now() - T0) / 1000).toFixed(0).padStart(4)} s]`, ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const tag = fx => fx.replace(/(^|[,;])-/g, '$1no-').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'none';
+const tag = fx => FXLAB.get(fx) ?? (fx.replace(/(^|[,;])-/g, '$1no-').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'none');
 mkdirSync(OUT, { recursive: true });
 
 // ---------- browser over the DevTools protocol (as perf-baseline.mjs) ----------
@@ -83,14 +87,18 @@ const KIT = () => {
   const ext = gl().getExtension('EXT_disjoint_timer_query_webgl2');
   const raf = () => new Promise(r => requestAnimationFrame(() => r()));
   const q = (a, p) => { const s = a.filter(x => x != null && isFinite(x)).sort((x, y) => x - y); return s.length ? +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(2) : null; };
+  // ER1 (R387 B): every timer query is counted: valid = a result; lost = the disjoint flag threw it away; timeout = never became available; none = no extension / no query
+  const qstat = { valid: 0, lost: 0, timeout: 0, none: 0 };
   const resolve = async qq => {
-    if (!qq) return null; const g = gl();
+    if (!qq) { qstat.none++; return null; } const g = gl();
     for (let i = 0; i < 300; i++) {
-      if (g.getQueryParameter(qq, g.QUERY_RESULT_AVAILABLE)) { const bad = g.getParameter(ext.GPU_DISJOINT_EXT), ns = g.getQueryParameter(qq, g.QUERY_RESULT); g.deleteQuery(qq); return bad ? null : ns / 1e6; }
+      if (g.getQueryParameter(qq, g.QUERY_RESULT_AVAILABLE)) { const bad = g.getParameter(ext.GPU_DISJOINT_EXT), ns = g.getQueryParameter(qq, g.QUERY_RESULT); g.deleteQuery(qq); if (bad) { qstat.lost++; return null; } qstat.valid++; return ns / 1e6; }
       await raf();
     }
-    return null;
+    qstat.timeout++; return null;
   };
+  const qdiff = (a, b) => ({ valid: b.valid - a.valid, lost: b.lost - a.lost, timeout: b.timeout - a.timeout, none: b.none - a.none });
+  const qadd = (o, d) => { o.q ??= { valid: 0, lost: 0, timeout: 0, none: 0 }; for (const k in d) o.q[k] += d[k]; };
   let calls = 0; // draw calls, counted on the context
   const g0 = gl(); for (const k of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) { const f = g0[k].bind(g0); g0[k] = (...a) => { calls++; return f(...a); }; }
   const frame = () => {
@@ -101,13 +109,41 @@ const KIT = () => {
     info.autoReset = true;
     return { cpu, qq, calls: calls - c0, tris: info.render.triangles };
   };
-  const fxOf = spec => __fx.parse(spec, __fx.parse('none'));
+  const fx0 = { ...__fx.get() }; // the page's own switches at load (the defaults, nothing in the address)
+  // ER1: spec 'default' = exactly what the page loaded with; '+<list>' = that list applied over it (e.g. '+-noink,-roomform' = the old look)
+  const fxOf = spec => spec === 'default' ? { ...fx0 } : spec.startsWith('+') ? __fx.parse(spec.slice(1), { ...fx0 }) : __fx.parse(spec, __fx.parse('none'));
   const zoom0 = st().scene.tanks[0].camera.zoom; // the saved view's zoom (close-ups change the live one)
   __fx.time?.(7.3); // caustics (VF5) frozen at one moment: every picture and A/B frame shows the same pattern
   return {
     async settle(ms = 1500) {
       for (let i = 0; i < 600 && (v().reveal || v().needsBuild); i++) await raf();
       await new Promise(r => setTimeout(r, ms)); for (let i = 0; i < 4; i++) { v().draw(); await raf(); }
+    },
+    /** ER1 (R387 A): scene readiness. True only when the SAVED scene is the one in the store (name, tank size, item count), the viewer has built and revealed it, and a
+     *  draw makes real draw calls and triangles. Otherwise ok:false after `timeout` ms; the caller counts it and stops: a blank is never recorded or thrown away quietly. */
+    async ready(exp, timeout = 60000) {
+      const t0 = performance.now(); let why = 'not started', calls = 0, tris = 0;
+      for (;;) {
+        const sc = st().scene, tk = sc?.tanks?.[0];
+        if (!tk) why = 'no scene in the store';
+        else if (exp.name && sc.name !== undefined && sc.name !== exp.name) why = 'scene name ' + sc.name + ' is not ' + exp.name;
+        else if (Math.abs(tk.tank.L - exp.L) > 0.5 || Math.abs(tk.tank.D - exp.D) > 0.5 || tk.items.length !== exp.items) why = 'the store holds another scene (tank ' + tk.tank.L + ' x ' + tk.tank.D + ', ' + tk.items.length + ' items)';
+        else if (v().reveal || v().needsBuild) why = 'viewer still building';
+        else {
+          const info = v().renderer.info; info.autoReset = false; info.reset(); v().draw(); calls = info.render.calls; tris = info.render.triangles; info.autoReset = true;
+          if (calls > 0 && tris > 0) return { ok: true, ms: Math.round(performance.now() - t0), calls, tris };
+          why = 'a draw made ' + calls + ' calls, ' + tris + ' triangles';
+        }
+        if (performance.now() - t0 > timeout) {
+          // what the stuck viewer is waiting for: frames running? reveal state? programs still linking? (the diagnosis of a blank)
+          let frames = 0; const f0 = performance.now(); while (performance.now() - f0 < 1000) { await raf(); frames++; }
+          const sz0 = [v().canvas.width, v().canvas.height]; dispatchEvent(new Event('resize')); v().invalidate(); for (let i = 0; i < 120; i++) await raf(); const recoveredOnResize = v().canvas.width > 0 && !v().needsBuild && !v().reveal, sz1 = [v().canvas.width, v().canvas.height];
+          const rv = v().reveal, props = v().renderer.properties, live = new Set(v().renderer.info.programs ?? []); let linking = 0, ready = 0;
+          for (const vp of v().vps ?? []) vp.scene?.traverse(c => { for (const m of [].concat(c.material ?? [])) { const pr = props.get(m)?.programs; for (const g of pr?.values() ?? []) if (live.has(g)) (g.isReady() ? ready++ : linking++); } });
+          return { ok: false, ms: Math.round(performance.now() - t0), why, calls, tris, diag: { recoveredOnResize, canvasBeforeNudge: sz0, canvasAfterNudge: sz1, visibility: document.visibilityState, focus: document.hasFocus(), rafFramesIn1s: frames, needsBuild: v().needsBuild, dirty: v().dirty, reveal: rv ? { wait: rv.wait, shown: rv.shown, ageMs: Math.round(performance.now() - rv.t0) } : null, programsLinking: linking, programsReady: ready, inner: [innerWidth, innerHeight, devicePixelRatio], hostSize: [v().host.clientWidth, v().host.clientHeight], canvasSize: [v().canvas.width, v().canvas.height], canvasCss: [v().canvas.clientWidth, v().canvas.clientHeight], buildHold: v().buildHold, busyYield: v().busyYield, revealNext: v().revealNext, errors: window.__errs ?? null, parallelCompile: !!v().renderer.extensions.has('KHR_parallel_shader_compile'), url: location.href } };
+        }
+        await raf();
+      }
     },
     async setFx(spec) { __fx.set(fxOf(spec)); await this.settle(300); },
     /** The canvas after a few draws (preserveDrawingBuffer is off: read in the same task as the draw). */
@@ -149,6 +185,52 @@ const KIT = () => {
       return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), timer: !!ext };
     },
     /**
+     * ER1: fx set B against A for BUILD-TIME switches (a switch rebuilds the scene, and draw() would build inside the timed frame, so the
+     * per-frame alternation of `ab` is not usable): rounds of block-of-`block`-frames A, then block-of-frames B, each block after a rebuild
+     * (build time measured) and 3 untimed warm frames. Returns pooled GPU / CPU median and p95 per set, the median of the per-round
+     * paired block medians' difference (B - A), draw calls, triangles, build ms median.
+     */
+    async abBlocks(specA, specB, rounds, block) {
+      const A = fxOf(specA), B = fxOf(specB), r = { A: { gpu: [], cpu: [], bm: [], build: [] }, B: { gpu: [], cpu: [], bm: [], build: [] }, d: [], dc: [] };
+      let cA = 0, cB = 0, tA = 0, tB = 0;
+      const med = a => { const x = a.filter(k => k != null && isFinite(k)).sort((p, q) => p - q); return x.length ? x[x.length >> 1] : null; };
+      const run = async (fx, o, rd) => {
+        __fx.set(fx); v().rebuild(); const t0 = performance.now(); v().buildNow(); o.build.push(performance.now() - t0);
+        for (let i = 0; i < 3; i++) { v().draw(); await raf(); }
+        const g = [], c = [], qs0 = { ...qstat }; let calls = 0, tris = 0;
+        for (let i = 0; i < block; i++) { const f = frame(); await raf(); g.push(await resolve(f.qq)); c.push(f.cpu); calls = f.calls; tris = f.tris; }
+        qadd(o, qdiff(qs0, qstat));
+        o.gpu.push(...g); o.cpu.push(...c); o.bm.push(med(g)); o.cm = o.cm ?? []; o.cm.push(med(c));
+        return [calls, tris];
+      };
+      for (let k = 0; k < rounds; k++) {
+        const first = k % 2 === 0; // alternate which set goes first in a round
+        let ra, rb;
+        if (first) { ra = await run(A, r.A, k); rb = await run(B, r.B, k); } else { rb = await run(B, r.B, k); ra = await run(A, r.A, k); }
+        [cA, tA] = ra; [cB, tB] = rb;
+        const ga = r.A.bm[r.A.bm.length - 1], gb = r.B.bm[r.B.bm.length - 1]; if (ga != null && gb != null) r.d.push(gb - ga);
+        r.dc.push(r.B.cm[r.B.cm.length - 1] - r.A.cm[r.A.cm.length - 1]);
+      }
+      __fx.set(A); v().rebuild(); v().buildNow();
+      const sum = (x, c, t) => ({ gpuMs: q(x.gpu, 0.5), gpuP95: q(x.gpu, 0.95), cpuMs: q(x.cpu, 0.5), cpuP95: q(x.cpu, 0.95), calls: c, triangles: t, buildMs: +med(x.build).toFixed(1), queries: x.q });
+      return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), cpuDelta: q(r.dc, 0.5), cpuDeltaP95: q(r.dc, 0.95), rounds, block, timer: !!ext, deltas: r.d.map(x => +x.toFixed(3)), cpuDeltas: r.dc.map(x => +x.toFixed(3)), blockGpuA: r.A.bm, blockGpuB: r.B.bm, blockCpuA: r.A.cm, blockCpuB: r.B.cm };
+    },
+    /**
+     * ER1 (R387 B): the normal loop with the camera orbiting, fx set A against B ALTERNATING (rounds of `secs` seconds each, A first on even rounds): the frame gap of the
+     * real rAF loop (no forced draws), p50 / p95 and the number of long frames (> 25 ms, > 50 ms) per arm, pooled and per round, plus the timer-query counts per arm.
+     */
+    async loopAlt(specA, specB, rounds, secs) {
+      const arms = { A: { gaps: [], rounds: [], q: null, n: 0 }, B: { gaps: [], rounds: [], q: null, n: 0 } };
+      for (let k = 0; k < rounds; k++) {
+        for (const key of (k % 2 === 0 ? ['A', 'B'] : ['B', 'A'])) {
+          const r = await this.rest(key === 'A' ? specA : specB, secs, true, false), a = arms[key];
+          a.rounds.push({ gapMed: r.gapMed, gapP95: r.gapP95, long25: r.gapLong25, long50: r.gapLong50, frames: r.frames, drawsPerS: r.drawsPerS, gpuMsPerDraw: r.gpuMsPerDraw }); a.n += r.frames; qadd(a, r.queries);
+        }
+      }
+      const pool = key => { const a = arms[key]; return { rounds: a.rounds, frames: a.n, gapMedMedian: q(a.rounds.map(x => x.gapMed), 0.5), gapP95Median: q(a.rounds.map(x => x.gapP95), 0.5), gapP95Max: Math.max(...a.rounds.map(x => x.gapP95)), long25: a.rounds.reduce((s, x) => s + x.long25, 0), long50: a.rounds.reduce((s, x) => s + x.long50, 0), queries: a.q }; };
+      return { A: pool('A'), B: pool('B'), rounds, secs };
+    },
+    /**
      * The tank left alone (or orbiting) for `secs` with fx `spec`, the caustic clock running (not frozen): draws per second,
      * CPU busy (% of one core, the draw calls only), GPU busy (% of the GPU, timer query per draw), the loop's frame gap
      * median / p95 (ms), and what the caustic motion ended up doing (viewer.causState: moving / still and why).
@@ -168,10 +250,10 @@ const KIT = () => {
         }
       } finally { delete V.draw; }
       const el = (performance.now() - t0) / 1000;
-      let gpu = 0, ok = 0; for (const qq of qs) { const ms = await resolve(qq); if (ms != null) { gpu += ms; ok++; } }
+      const qs0 = { ...qstat }; let gpu = 0, ok = 0; for (const qq of qs) { const ms = await resolve(qq); if (ms != null) { gpu += ms; ok++; } }
       if (orbit) { st().cam(c => { c.az = az0; }, 0); await this.settle(200); }
       __fx.time(7.3);
-      return { drawsPerS: +(n / el).toFixed(1), cpuBusyPct: +(cpu / el / 10).toFixed(1), gpuBusyPct: ok ? +((gpu / ok) * n / el / 10).toFixed(1) : null, gpuMsPerDraw: ok ? +(gpu / ok).toFixed(2) : null, gapMed: q(gaps, 0.5), gapP95: q(gaps, 0.95), caustics: V.causState() };
+      return { drawsPerS: +(n / el).toFixed(1), cpuBusyPct: +(cpu / el / 10).toFixed(1), gpuBusyPct: ok ? +((gpu / ok) * n / el / 10).toFixed(1) : null, gpuMsPerDraw: ok ? +(gpu / ok).toFixed(2) : null, gapMed: q(gaps, 0.5), gapP95: q(gaps, 0.95), gapLong25: gaps.filter(x => x > 25).length, gapLong50: gaps.filter(x => x > 50).length, frames: gaps.length, queries: qdiff(qs0, qstat), caustics: V.causState() };
     },
     /**
      * ART1: plant colour per variant (HSV S, Rec.709 luma L of the sRGB pixels, 0..1), as rendered. A plant's pixels = those that change when
@@ -268,23 +350,37 @@ log(`vf-shots at ${commit} (build ${build}${dirty ? ', src dirty' : ''}); fx set
 const dev = await createServer({ root: process.cwd(), server: { port: 6031, strictPort: false }, logLevel: 'error' });
 await dev.listen();
 const BASE = dev.resolvedUrls.local[0];
+const READY_RETRIES = +opt('ready-retries', '0'), READY_MS = +opt('ready-ms', '60000'); // scene readiness timeout (ER1): fails loudly, counted, exit code 5
 const PLANT_Q = opt('plant', '') ? '&plant=' + encodeURIComponent(opt('plant', '').split(',').map(kv => kv.replace('=', ':')).join(';')) : ''; // --plant is read by the app at load (items.ts), the real path
 const br = await launch();
+// ER1 (R387 A): every page error and console.error / warn is kept from the first byte, so a stuck scene says why (diag in the readiness result)
+await br.s('Page.addScriptToEvaluateOnNewDocument', { source: `window.__errs = []; addEventListener('error', e => __errs.push('error: ' + (e.error?.stack || e.message).slice(0, 400))); addEventListener('unhandledrejection', e => __errs.push('rejection: ' + String(e.reason?.stack || e.reason).slice(0, 400))); for (const k of ['error', 'warn']) { const f = console[k]; console[k] = (...a) => { if (__errs.length < 20) __errs.push(k + ': ' + a.map(x => String(x?.stack || x)).join(' ').slice(0, 300)); f.apply(console, a); }; }` });
+if (opt('init', '')) await br.s('Page.addScriptToEvaluateOnNewDocument', { source: opt('init', '') }); // ER1: --init "<js>" runs before the page's own scripts on every load (dev switches such as __gbDoorGain)
 await br.s('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: +(process.env.DPR ?? 1), mobile: false });
 const result = { commit, build, dirty, when: new Date().toISOString(), size: [W, H], fx: FXSETS, gpu: null, scenes: {} };
 const save = (file, url) => writeFileSync(join(OUT, file), Buffer.from(url.split(',')[1], 'base64'));
 try {
   for (const file of SCENES) {
     const name = basename(file, '.json'); log(name);
-    await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
-    for (let i = 0; i < 300 && !(await br.ev('document.readyState === "complete"').catch(() => false)); i++) await sleep(100);
-    await br.ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(file, 'utf8'))}); 1`);
-    // Performance setting back to Full quality, held (auto off): an automatic step-down in one tank's throttled orbit would
-    // otherwise carry into the next tank (it is saved in the browser) and stop the caustics there
-    await br.ev(`localStorage.setItem('tanklook.perf', '{"level":0,"auto":false}'); 1`);
-    await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
-    for (let i = 0; i < 1200 && !(await br.ev('!!(window.__gb && window.__fx && __gb.viewer)').catch(() => false)); i++) await sleep(100);
-    await br.ev(`window.__vf = (${KIT})(); 1`);
+    const sj = JSON.parse(readFileSync(file, 'utf8')), expect = { name: sj.name, L: sj.tanks[0].tank.L, D: sj.tanks[0].tank.D, items: sj.tanks[0].items.length };
+    let rd = null;
+    for (let attempt = 0; attempt <= READY_RETRIES; attempt++) {   // --ready-retries N (default 0): reload the scene up to N more times; every failed attempt is counted and logged, none is dropped
+      await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
+      for (let i = 0; i < 300 && !(await br.ev('document.readyState === "complete"').catch(() => false)); i++) await sleep(100);
+      await br.ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(file, 'utf8'))}); 1`);
+      // Performance setting back to Full quality, held (auto off): an automatic step-down in one tank's throttled orbit would
+      // otherwise carry into the next tank (it is saved in the browser) and stop the caustics there
+      await br.ev(`localStorage.setItem('tanklook.perf', '{"level":0,"auto":false}'); 1`);
+      await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
+      for (let i = 0; i < 1200 && !(await br.ev('!!(window.__gb && window.__fx && __gb.viewer)').catch(() => false)); i++) await sleep(100);
+      await br.ev(`window.__vf = (${KIT})(); 1`);
+      rd = await br.ev(`__vf.ready(${JSON.stringify(expect)}, ${READY_MS})`, READY_MS + 30_000);
+      const R = (result.readiness ??= { tried: 0, failed: 0, loads: {}, failures: [] }); R.tried++; R.loads[name] = rd;
+      if (rd.ok) break;
+      R.failed++; R.failures.push({ scene: name, attempt: attempt + 1, ...rd }); log(`READINESS FAILED for ${name} (attempt ${attempt + 1} of ${READY_RETRIES + 1}) after ${rd.ms} ms: ${rd.why}${rd.diag ? `; canvas ${rd.diag.canvasBeforeNudge} px, host ${rd.diag.hostSize}, resize ${rd.diag.recoveredOnResize ? 'recovers it' : 'does not recover it'}; ${(rd.diag.errors ?? [])[0] ?? 'no page error'}`.slice(0, 330) : ''}`);
+    }
+    if (!rd.ok) { process.exitCode = 5; log(`${name}: not ready after ${READY_RETRIES + 1} attempt(s): nothing recorded for this scene`); continue; }
+    log(`  ${name}: ready in ${rd.ms} ms (${rd.calls} draw calls, ${rd.tris} triangles)`);
     await br.ev('__vf.settle(2500)');
     result.gpu ??= await br.ev('__vf.gpu()');
     if (opt('abplant', '')) { const [a, b] = opt('abplant', '').split('|'); await br.ev('__vf.view("front")'); const r = (result.abPlant ??= {})[name] = await br.ev(`__vf.abPlant(${JSON.stringify(a)}, ${JSON.stringify(b)}, ${PAIRS})`, 900_000); log(`  plant A/B [${a}] -> [${b}]: GPU ${r.A} -> ${r.B} ms (paired delta ${r.delta}, p95 ${r.delta95}, n ${r.n})`); }
@@ -300,7 +396,7 @@ try {
           for (const t of TIMES) { // --times: the caustic clock frozen at each (a strip of the motion); else the fixed 7.3 s
             if (t != null) await br.ev(`__fx.time(${t})`);
             const url = await br.ev('__vf.shot()'), f = `${name}-${view.replace(/[:/]/g, '-')}-${tag(fx)}${t != null ? `-t${t}` : ''}.png`;
-            save(f, url); row.shots.push(f); (grid[view] ??= []).push(url); (labels[view] ??= []).push(t != null ? `${fx} @ ${t} s` : fx);
+            save(f, url); row.shots.push(f); (grid[view] ??= []).push(url); (labels[view] ??= []).push(t != null ? `${FXLAB.get(fx) ?? fx} @ ${t} s` : FXLAB.get(fx) ?? fx);
           }
           if (TIMES[0] != null) await br.ev('__fx.time(7.3)');
         }
@@ -332,13 +428,18 @@ try {
       }
       await br.s('Emulation.setCPUThrottlingRate', { rate: 1 });
     }
+    if (opt('loop', '')) { // --loop SECS [--loop-rounds N]: ER1 (R387 B) the normal loop, orbiting, first fx set against the last, alternating; frame-gap p50 / p95 / long frames, timer-query counts
+      const secs = +opt('loop', '8'), rounds = +opt('loop-rounds', '4'); await br.ev('__vf.view("front")');
+      const r = row.loop = await br.ev(`__vf.loopAlt(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(FXSETS[FXSETS.length - 1])}, ${rounds}, ${secs})`, 900_000);
+      log(`  loop (orbit, ${rounds} x ${secs} s per arm, alternating) ${FXSETS[0]} vs ${FXSETS[FXSETS.length - 1]}: gap median ${r.A.gapMedMedian} vs ${r.B.gapMedMedian} ms; gap p95 (median of rounds) ${r.A.gapP95Median} vs ${r.B.gapP95Median}, worst round ${r.A.gapP95Max} vs ${r.B.gapP95Max}; long frames >25 ms ${r.A.long25} vs ${r.B.long25}, >50 ms ${r.A.long50} vs ${r.B.long50}; of ${r.A.frames} vs ${r.B.frames} frames; GPU queries valid/lost/timeout ${r.A.queries.valid}/${r.A.queries.lost}/${r.A.queries.timeout} vs ${r.B.queries.valid}/${r.B.queries.lost}/${r.B.queries.timeout}`);
+    }
     if (!flag('no-numbers')) {
       await br.ev(`__vf.view(${JSON.stringify(opt("abview", "front"))})`);
       const sets = FXSETS.length > 1 ? FXSETS.slice(1) : [FXSETS[0]];
       for (const fx of sets) {
-        row.ab[fx] = await br.ev(`__vf.ab(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(fx)}, ${PAIRS})`, 900_000);
-        const a = row.ab[fx];
-        log(`  ${FXSETS[0]} -> ${fx}: GPU ${a.A.gpuMs} -> ${a.B.gpuMs} ms (paired delta ${a.gpuDelta}, p95 ${a.gpuDeltaP95}); CPU p95 ${a.A.cpuP95} -> ${a.B.cpuP95}; calls ${a.A.calls} -> ${a.B.calls}`);
+        row.ab[FXLAB.get(fx) ?? fx] = await br.ev(flag('blocks') ? `__vf.abBlocks(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(fx)}, ${PAIRS}, ${+opt('block', 10)})` : `__vf.ab(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(fx)}, ${PAIRS})`, 900_000);
+        const a = row.ab[FXLAB.get(fx) ?? fx];
+        log(`  ${FXLAB.get(FXSETS[0]) ?? FXSETS[0]} -> ${FXLAB.get(fx) ?? fx}: GPU ${a.A.gpuMs} -> ${a.B.gpuMs} ms (paired delta ${a.gpuDelta}, p95 ${a.gpuDeltaP95}); CPU p95 ${a.A.cpuP95} -> ${a.B.cpuP95}; calls ${a.A.calls} -> ${a.B.calls}${a.A.queries ? `; GPU queries valid/lost/timeout ${a.A.queries.valid}/${a.A.queries.lost}/${a.A.queries.timeout} -> ${a.B.queries.valid}/${a.B.queries.lost}/${a.B.queries.timeout}` : ''}`);
       }
     }
   }
@@ -362,4 +463,4 @@ if (opt('cold')) {
   await run('npm', ['run', 'build']);
   await run('node', ['scripts/cold-ab.mjs', '--dirs', `before=${opt('cold')},after=dist`, '--views', SCENES.join(','), '--rounds', '3', '--out', join(OUT, 'cold-ab.json')]);
 }
-process.exit(0);
+process.exit(process.exitCode ?? 0);
