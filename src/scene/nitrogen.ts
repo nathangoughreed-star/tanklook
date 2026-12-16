@@ -30,8 +30,6 @@
 import { FILTER_MEDIA_L, MEDIA_L_PER_GPH, SPONGE_L_PER_GAL } from '../data/filtermedia';
 import type { Species } from '../data/species';
 import { LIBRARY } from './items';
-import { traitsOn } from './traitFit';
-import { traitGrowth } from './traitNeeds';
 import type { Patch, TankSetup } from './types';
 import { feedOf, filterFor, optionDef, singleFilter, techOf } from './tech';
 import { MET_CLASS, metClass, tempFactor } from './stocking';
@@ -172,7 +170,7 @@ export function plantUptake(S: TankSetup): PlantParts {
   const feed = feedOf(techOf(S)), co2 = feed === 'co2' ? 1.3 : feed === 'ferts' ? 1.1 : 1;
   for (const it of S.items) {
     if (it.kind !== 'plant' || DRY_PLANTS.has(it.variant)) continue;
-    const p0 = PLANTS[it.variant] ?? DEFAULT_PLANT, gc = traitsOn() ? traitGrowth(it.variant) : undefined, p: [PlantClass, number] = gc ? [gc, p0[1]] : p0; // B-20: the table's growth class (the fresh weight stays)
+    const p = PLANTS[it.variant] ?? DEFAULT_PLANT; // R318 (Nathan 2026-12-16): nitrogen keeps the OLD growth classes, not migrated to the trait table (the approved B-20 comparison: it moved a filter figure 25.1 -> 35.9)
     count++;
     // B-18 (flag): light from this item's own PAR (no light set = the old 0.7 stand-in; a tank with no lamp configured = not counted, a modeled default, not a claim that ambient light grows nothing); floaters sit at the surface in full light, so keep 0.7; size scales the fresh weight
     const lt = !v2 ? light : p[0] === 'float' ? (wattsOf(S) > 0 ? light : 0) : lights ? lightShare(lights.get(it.id)?.par ?? 0) : wattsOf(S) > 0 ? light : 0;

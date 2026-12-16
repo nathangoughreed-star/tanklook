@@ -1786,17 +1786,17 @@
       "verified": "2026-12-16T17:26:22Z"
     },
     "R400": {
-      "next": "claude",
-      "state": "executing",
-      "stage": "queued",
-      "action": "Glass edge tint fix queued as ready/r400-ecfd36cbb; live check with a picture after it lands. Rectangular patch not reproduced: needs Nathan scene or crop",
-      "note": "Nathan 12-16 16:14Z (uuid 68bddea5-ab7d-45ef-b89e-40e13885330f): ship the edge tint fix",
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "Edge tint live at build 6030; Nathan saw the live pictures and said they look good (12-16). Rectangular floor patch not reproduced; reopen only if he sends a crop.",
+      "note": "Nathan 12-16: ship the edge tint fix (uuid 68bddea5-ab7d-45ef-b89e-40e13885330f); accepted after live check: 'yea they look good' (chat, after C44 live pictures)",
       "objective": "OBJ-visual-realism",
       "tier": 1,
       "evidence": [
         "research/pending-records-c44-2026-12-16.md D1"
       ],
-      "verified": "2026-12-16T17:26:22Z"
+      "verified": "2026-12-16T18:43:11Z"
     },
     "R397": {
       "next": "claude",

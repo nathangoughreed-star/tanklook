@@ -15,8 +15,14 @@ const rk = { red: 0, yellow: 1, grey: 2 } as const;
 export function fixOf(i: Issue, m: ChecksModel): FixPlan | undefined {
   for (const p of i.legacy) {
     if (p.surface === 'habitat') { const f = m.habitat.cats.find(c => c.label === p.cat)?.items.find(t => t.text === p.text)?.fix; if (f) return f; }
-    if (p.surface === 'notes') { const f = m.notes.rowFixes[p.text]; if (f) return f; }
+    if (p.surface === 'notes') {
+      const f = m.notes.rowFixes[p.text]; if (f) return f;
+      const id = m.notes.groups.flatMap(g => g.items).find(t => t.text === p.text)?.id;   // R373: the Notes group buttons (deepen the bed, the temperature fixes) cover rows by note id
+      const g = id ? m.notes.fixes.find(x => x.ids.includes(id)) : undefined; if (g) return g;
+    }
+    if (p.surface === 'habitat-warning') { const f = m.habitat.warnings.find(w => w.text === p.text)?.fix; if (f) return f; }
   }
+  if (/of substrate (to root|to dig)|needs at least [0-9.]+ in of substrate/.test(i.message)) { const f = m.notes.fixes.find(x => x.kind === 'deepen'); if (f) return f; }
   const kind = /\.(lid|heater|filter)$/.exec(i.id.replace(/#\d+$/, ''))?.[1];
   return kind ? m.notes.fixes.find(f => f.kind === kind) : undefined;
 }
@@ -35,6 +41,9 @@ export function noFixReason(i: Issue): string {
   if (/light|co2|fertili/.test(s)) return 'Change it on the Plants card (light, CO2 or fertiliser)';
   if (/eat|uproot|nip/.test(s)) return 'Needs your choice: swap the plants or the animals';
   if (/nitrate|water change/.test(s)) return 'Maintenance: it is cleared by more or bigger water changes';
+  if (/bed is up to/.test(s)) return 'Needs your choice: make the bed shallower in Hardscape (or add rooted plants or Malaysian trumpet snails)';
+  if (/sharp|sand or smooth/.test(s)) return 'Needs your choice: switch the bed to sand or smooth fine gravel in Hardscape';
+  if (/stand is rated/.test(s)) return 'No listed stand is rated for this tank: pick a larger tank stand, or choose Generic, in Tank';
   if (/substrate/.test(s)) return 'Change the substrate in Hardscape';
   return 'Needs your choice: change it in its own section';
 }

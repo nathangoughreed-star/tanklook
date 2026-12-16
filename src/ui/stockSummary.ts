@@ -21,7 +21,7 @@ import { groupMinimum, stockingGroupMinimum } from '../scene/groupMin';
 import { plural } from '../scene/stocking';
 import { AIR } from '../data/climate';
 import { itemLights } from '../scene/lightcheck';
-import { outcomeOf } from '../scene/plantfit';
+import { outcomeOf, waterTempF } from '../scene/plantfit';
 import { needOf, isLand, parRange } from '../scene/lightneeds';
 import { isFloat } from '../art/plants';
 import { atRiskPlant, eatersOf, eaterPhrase } from '../data/plantEaters';
@@ -219,7 +219,7 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
   { const lights = itemLights(S), feed = S.grow?.feed ?? 'low', bad = new Map<string, { n: number; why: string }>();
     for (const it of S.items) { if (it.kind !== 'plant') continue; const n = needOf(it.variant); if (!n || isLand(n) || isFloat(it.variant)) continue;
       // no light power set (the default flat light): the PAR is unknown, so only the CO2 / fertiliser need is judged, at the middle of the plant's own light range
-      const l = lights?.get(it.id), par = l ? l.par : (([a, b]) => (a + b) / 2)(parRange(n)), oc = l ? l.outcome : outcomeOf(it.variant, par, feed);
+      const l = lights?.get(it.id), par = l ? l.par : (([a, b]) => (a + b) / 2)(parRange(n)), oc = l ? l.outcome : outcomeOf(it.variant, par, feed, waterTempF(S));
       if (oc.state === 'struggle') { const g = bad.get(it.variant); if (g) g.n++; else bad.set(it.variant, { n: 1, why: oc.short || oc.text }); } }
     for (const [v, g] of bad) { add('environment', 'caution', `${g.n > 1 ? `${g.n} ` : ''}${LIBRARY[v]?.label ?? v}: ${g.why}`, 'plants: see the Plants card'); by.environment[by.environment.length - 1].plant = true; } }
   // B-12 (R314): ONE Plants advisory when an animal that eats or digs up plants (data/plantEaters.ts, a source per species) shares the tank with live plants it would take.

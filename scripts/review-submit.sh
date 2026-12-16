@@ -39,6 +39,12 @@ if [ -z "$type" ]; then
 else
 [ -n "$lane" ] && [ -n "$req" ] && [ -n "$request" ] || { echo "typed usage: --lane --req --type --request (+ per-type fields), see header of scripts/review-submit.sh" >&2; exit 6; }
 fi
+if [ -n "$type" ]; then # scope gate (Nathan 2026-12-16): every TYPED request must be inside the approved scope of this transport, checked BEFORE anything is written or pushed. Any failure, or the tool missing = exit 6. Attempt 2 (retry) re-enters here too.
+  swpbin="${SWP_REVIEW_BIN:-$HOME/.claude/workflow/bin/swp-review.mjs}" # SWP_REVIEW_BIN is for tests only
+  [ -f "$swpbin" ] || { echo "scope check unavailable ($swpbin missing): typed request refused, use the manual route" >&2; exit 6; }
+  scr=0; sco=$(node "$swpbin" scope-check --cwd "$(pwd)" --transport review-pr --type "$type" --request "$request" 2>&1) || scr=$?
+  [ "$scr" -eq 0 ] || { echo "scope check refused ($type $request, exit $scr): $sco" >&2; exit 6; }
+fi
 git fetch -q origin main review/wi1-pilot
 if [ -z "$type" ] || [ "$type" != verification ]; then
 [ -n "$report" ] || { echo "--report is required" >&2; exit 6; }

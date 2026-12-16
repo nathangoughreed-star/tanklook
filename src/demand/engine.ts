@@ -19,7 +19,7 @@ import { hoodOf, withHoodLight, NO_HOOD_NOTE } from '../data/hoods';
 import { lidOf } from '../data/lids';
 import { growRate } from '../scene/growtime';
 import { LIBRARY } from '../scene/items';
-import { outcomeOf } from '../scene/plantfit';
+import { outcomeOf, waterTempF } from '../scene/plantfit';
 import { volume } from '../scene/physics';
 import { minFit } from '../scene/tankMin';
 import { tankSaleFor } from '../data/tanks';
@@ -210,7 +210,7 @@ export function demandOf(S: TankSetup, P: UserProfile, opts: DemandOpts = {}): D
     const cls = !wet || (n && isLand(n)) ? 'land' : n && isCoralNeed(n) ? `coral-${n.band}` : (n as PlantNeed | undefined)?.note === 'succulent' ? 'succulent' : (['easy', 'medium', 'hard'] as const)[diff];
     const unit = (DEFAULTS.plants as unknown as Record<string, { setup: Range3 }>)[cls];
     // risk: difficulty, plus a struggle (the light's verdict when set, else only the care mismatch: CO2 / dosing)
-    const out = n && !isLand(n) && !isFloat(it.variant) ? lights?.get(it.id)?.outcome ?? outcomeOf(it.variant, comfortPar(n as PlantNeed), S.grow.feed) : null;
+    const out = n && !isLand(n) && !isFloat(it.variant) ? lights?.get(it.id)?.outcome ?? outcomeOf(it.variant, comfortPar(n as PlantNeed), S.grow.feed, waterTempF(S)) : null;
     const struggle = out && out.state === 'struggle' ? Math.max(out.severity, DEFAULTS.risk.struggleMinPts) : 0;
     if (out && out.state === 'struggle') { const w = `${label}: ${out.short}`; if (!warnings.includes(w)) warnings.push(w); }
     const raw = (n && !isLand(n) ? DEFAULTS.risk.plantDifficulty[diff] : 0) + struggle;

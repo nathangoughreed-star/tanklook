@@ -23,7 +23,7 @@ import { keepInWater } from '../scene/water';
 import { clampItem } from '../scene/items';
 import { loadLibrary, type CustomTank } from '../scene/customTanks';
 import { pinPreset } from '../demand/pinned';
-import { soleProduct } from '../data/tanks';
+import { soleProduct, nominalGalOf } from '../data/tanks';
 import {
   modelCard, sitsOnSummary, lidSummary, bgSummary, bdShown, bdDepthShown, BD_KINDS, BD_TITLE, BD_DEPTH_MM, len, LIDS, lidHeld, customRows, customLine, commercialRows, commercialLine, pickerShowsAll,
   previewRow, chooseCommercial, chooseCustom, saleOf, filledLb, SIZE_CHIPS, loadGroups, saveGroups, GROUP_DEFAULT, type PickRow, type SizeChip, type TankGroup, type Units, kindView, setKind,
@@ -503,7 +503,7 @@ function StandPicker({ S, store }: { S: TankSetup; store: Store }) {
       </div> : null}
       <div class="hint tierhint">{showAll ? (made.length ? 'Made-for stands first, then larger stands whose top covers the whole tank and whose stated limits hold it.' : 'No stand is sold for this size and shape; these larger stands cover the whole tank and are within their stated weight and gallon limits. The budget uses a generic estimate until you pick one.') : 'Stands sold for this size and shape. Any that fit adds larger stands that hold it.'}</div>
       <div class="pgrid">
-        {fit.map(p => { const rate = standRatingLine(p), chk = standCheck(p, lb, gal); return (
+        {fit.map(p => { const rate = standRatingLine(p), chk = standCheck(p, lb, gal, nominalGalOf(S.tank)); return (
           <button type="button" class={`ptile stile${cur?.id === p.id ? ' on' : ''}`} aria-pressed={cur?.id === p.id} onClick={() => { clearStandNote(); store.edit(s => setStandProduct(s, p)); }}>
             <div class="tart"><StandArt p={p} /></div>
             <div class="tname">{p.brand} {p.line}</div>

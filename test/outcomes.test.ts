@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { outcomeOf } from '../src/scene/plantfit';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (2026-12-06): this file tests the OLD plant tables (the ?traits=0 off-ramp) until its consumer is retired and its expectations are converted
 
 describe('expected plant outcomes (lane OC)', () => {
   it('a hardy plant below its ideal light only gets a recommendation', () => {

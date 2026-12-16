@@ -55,3 +55,5 @@ Reason this file exists: `research/chatgpt/current.json` and `research/decisions
 - Technical considerations (interaction effects, fair tuned comparison, no premature elimination on prototype performance, lazy loading and measured build/cold-link, AR/USDZ for production candidates only, holistic acceptance against the five references): recorded in strategy.md addendum. "These are technical considerations within the existing experimental scope, not additional mandatory development phases."
 - R393: "account for the unexplained missing cache files and outstanding real-device verification through the existing workstream. No additional feature development is requested." R393 is LIVE (build 5978); lane investigates the 2+2 missing files and writes the real-phone steps.
 - "Continue reconciling the merge queue and authoritative records as normal coordinator responsibilities."
+
+- D11 (Nathan 12-16, chat after live pictures of R400 at build 6030): "yea they look good" -> R400 accepted; current.json updated to finished/live.
