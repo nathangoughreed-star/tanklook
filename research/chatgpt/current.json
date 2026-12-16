@@ -1803,6 +1803,13 @@
       "state": "executing",
       "stage": "approved",
       "verified": "2026-12-16T13:54:42Z"
+    },
+    "R398": {
+      "next": "claude",
+      "action": "Generic equipment names carry size and type (lane r398-generic-names)",
+      "state": "executing",
+      "stage": "approved",
+      "verified": "2026-12-16T13:56:31Z"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
