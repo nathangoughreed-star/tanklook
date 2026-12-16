@@ -1,5 +1,6 @@
 /**
- * Generic photo-fish loader (fish model method, research/fish-model-sheet-method.md), DOGFOOD ONLY: loaded by main.ts with `?photoart`.
+ * Generic photo-fish loader (fish model method, research/fish-model-sheet-method.md). src/art/liveFish.ts loads it for every visitor (only the
+ * approved looks in fishLive.json); the review page (src/review/main.ts) loads every build-B look, approved or not.
  * Every src/data/fishart/<id>.anatomy.json with a `render.photo` block (written by scripts/fish-build.py) is applied: measured outline and
  * thickness, the sheet's own eye, photo-cut paired fins, top and front projection layers, and the card. No per-species code.
  */

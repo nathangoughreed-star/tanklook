@@ -771,7 +771,7 @@ body.placing, body.placing * { cursor: copy !important; user-select: none }
 /* WS3: Tank, Plants, Animals and Equipment in the workspace's wide catalogue pane: their grids and forms spread out instead of a 360 px column */
 .wsbody { display: grid; gap: var(--s3); min-width: 0; align-content: start; }
 .wsbody .pgrid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--s3); }
-.wsbody .ptile { padding: var(--s3); } .wsbody .ptile .tart { width: 100%; }   /* R396: the picture frame spans the card (it was a 4:3 box at the left, the rest empty); height unchanged, so the card keeps its size */ .wsbody .ptile .tart img { width: 100%; height: 100%; object-fit: contain; }
+.wsbody .ptile { padding: var(--s3); } .wsbody .ptile .tart { width: 100%; }   /* R396: the picture frame spans the card (it was a 4:3 box at the left, the rest empty); height unchanged, so the card keeps its size */ .wsbody .ptile .tart img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }   /* R396 fix: the frame is a grid with an auto row, so height:100% resolved to auto and a tall picture (angelfish 480x620, discus, snails) spilled out of the 84px frame and was clipped top and bottom; absolute + inset pins the picture to the frame and contain fits the whole animal inside it */
 .wsbody .chips { gap: var(--s2); }
 .ws-tank > .tank, .ws-equipment > .equipment { columns: 2 340px; column-gap: var(--s4); }
 .ws-tank > * > .group, .ws-equipment > * > .group { break-inside: avoid; }
@@ -1131,3 +1131,26 @@ button.pctedit:disabled { cursor: default; }
 .sevnofix { grid-column: 3 / 5; max-width: 260px; font-size: var(--fs-sm); opacity: .7; text-align: right; }
 @media (max-width: 640px) { .sevnofix { grid-column: 2 / 4; max-width: none; text-align: left; } }
 .sevwhy { margin-top: 4px; } .sevwhy summary { cursor: pointer; font-size: var(--fs-sm); opacity: .7; }
+
+/* R386 C1: the Keep card (behind ?keeptree) */
+.dscope .keepcard { flex: 1 0 100%; padding: 0; }
+.keepcard { display: grid; gap: 0; }
+.keepcard .khead { display: flex; align-items: center; gap: var(--s2); width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: var(--s2) var(--s3); cursor: pointer; }
+.keepcard .khead.top { padding: var(--s3); }
+.keepcard .kname { display: grid; gap: 1px; min-width: 0; flex: 1; text-align: left; background: none; border: 0; color: inherit; padding: 0; font: inherit; }
+.keepcard .kexp { cursor: pointer; } .keepcard .kexp[disabled] { cursor: default; }
+.keepcard .knote, .keepcard .kcount { color: var(--text-3); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.keepcard .kbody { display: grid; gap: var(--s2); padding: 0 var(--s3) var(--s3); border-top: 1px solid var(--border, rgba(255,255,255,.08)); }
+.keepcard .kbulk { display: flex; justify-content: flex-end; gap: var(--s1); }
+.keepcard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.keepcard .kkids { padding-left: var(--s3); }
+.keepcard .krow { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; padding: 2px 0; }
+.keepcard .krow .kkids { flex-basis: 100%; }
+.keepcard .klock { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; border: 1px solid transparent; background: none; color: var(--text-3); padding: 0; flex: none; cursor: pointer; }
+.keepcard .klock.static { cursor: default; }
+.keepcard .klock .i { width: 16px; height: 16px; }
+.keepcard .klock[aria-pressed=true] { color: var(--accent); background: var(--accent-weak); border-color: var(--accent); }
+.keepcard .klock[aria-pressed=mixed] { color: var(--accent); border: 1px dashed var(--accent); }
+.keepcard .m-part > .khead .klock, .keepcard .krow.m-part > .klock { color: var(--accent); border-color: var(--accent); }
+.keepcard .m-area > .khead .klock, .keepcard .krow.m-area > .klock { color: var(--accent); background: var(--accent-weak); border-color: var(--accent); }
+.keepcard .krow.m-required > .klock { color: var(--warn, #d9a441); }

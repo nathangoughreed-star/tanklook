@@ -1,0 +1,164 @@
+{
+ "at": "2026-12-16T20:45:23.086Z",
+ "size": "1050x850",
+ "dirs": [
+  "A",
+  "B",
+  "C",
+  "Bbev"
+ ],
+ "runs": [
+  {
+   "round": 0,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "A",
+   "firstFrame": 5055,
+   "settled": 5055,
+   "glMs": 120,
+   "programs": 23,
+   "slow": [],
+   "probe": false
+  },
+  {
+   "round": 0,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "B",
+   "firstFrame": 4453,
+   "settled": 4453,
+   "glMs": 144,
+   "programs": 23,
+   "slow": [],
+   "probe": true
+  },
+  {
+   "round": 0,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "C",
+   "firstFrame": 4522,
+   "settled": 4522,
+   "glMs": 278,
+   "programs": 25,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 108,
+     "at": 1458,
+     "stack": "",
+     "len": 6745,
+     "marks": [
+      "linear"
+     ]
+    }
+   ],
+   "probe": true
+  },
+  {
+   "round": 0,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "Bbev",
+   "firstFrame": 4092,
+   "settled": 4092,
+   "glMs": 140,
+   "programs": 23,
+   "slow": [],
+   "probe": true
+  },
+  {
+   "round": 1,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "Bbev",
+   "firstFrame": 3820,
+   "settled": 3820,
+   "glMs": 100,
+   "programs": 23,
+   "slow": [],
+   "probe": true
+  },
+  {
+   "round": 1,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "C",
+   "firstFrame": 4141,
+   "settled": 4141,
+   "glMs": 246,
+   "programs": 25,
+   "slow": [],
+   "probe": true
+  },
+  {
+   "round": 1,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "B",
+   "firstFrame": 5162,
+   "settled": 5162,
+   "glMs": 188,
+   "programs": 23,
+   "slow": [],
+   "probe": true
+  },
+  {
+   "round": 1,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "A",
+   "firstFrame": 7094,
+   "settled": 7094,
+   "glMs": 419,
+   "programs": 23,
+   "slow": [
+    {
+     "call": "createShader",
+     "ms": 251,
+     "at": 2249,
+     "stack": "",
+     "len": 125,
+     "marks": []
+    }
+   ],
+   "probe": false
+  },
+  {
+   "round": 2,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "A",
+   "firstFrame": 6373,
+   "settled": 6373,
+   "glMs": 132,
+   "programs": 23,
+   "slow": [],
+   "probe": false
+  },
+  {
+   "round": 2,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "B",
+   "firstFrame": 4892,
+   "settled": 5188,
+   "glMs": 200,
+   "programs": 23,
+   "slow": [],
+   "probe": true
+  },
+  {
+   "round": 2,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "C",
+   "firstFrame": 5939,
+   "settled": 5939,
+   "glMs": 283,
+   "programs": 25,
+   "slow": [],
+   "probe": true
+  },
+  {
+   "round": 2,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "Bbev",
+   "firstFrame": 5179,
+   "settled": 5179,
+   "glMs": 126,
+   "programs": 23,
+   "slow": [],
+   "probe": true
+  }
+ ]
+}

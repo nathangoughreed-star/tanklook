@@ -55,6 +55,8 @@ Run the same one command again: it stops the older run by itself (prints "stoppe
 Before saying an image did or did not arrive, read `<folder>/ventral.json` or `sheet.json` and the browser history, not only Downloads.
 
 ## 6. Troubleshooting
+- **Checked, not assumed:** the script puts the picture on the clipboard and reads back that it is a picture; at the swap it puts the prompt on the clipboard and reads it back, compared character for character. If either check fails it STOPS with the red "STOPPED: error" box (it never leaves a second Ctrl+V to paste the picture again). After the swap it prints `PROMPT LOADED, checked on the clipboard ... Ctrl+V once, Enter. Do not paste again.`
+- **Stall warning:** 6 minutes after the prompt loaded with no download, a warning box says so ("still waiting for the image: did the prompt paste?"); press `r` in the script window to start that fish over.
 - **Prompt did not load / no beep:** press **Ctrl+Alt+N** (works from the ChatGPT window; if the script says the hotkey is unavailable, another program holds it) or `n` in the script window. Beep too slow or too fast: `--swap-seconds 20`.
 - **Second Ctrl+V pasted the picture again:** he pasted before the beep. Delete the extra attachment and paste again after the beep.
 - **Picture did not attach:** ChatGPT page was not focused. Click the message box, press `r` in the script window (reopens the window and reloads the picture), Ctrl+V again.
@@ -63,4 +65,4 @@ Before saying an image did or did not arrive, read `<folder>/ventral.json` or `s
 - **Nothing happens after download:** the browser must save to `C:\Users\nreed\Downloads` (or pass `--downloads`); a `.crdownload` file means it is not finished.
 - **No toast but a message box:** fine; the message box is the signal, the toast is a bonus.
 - **Test without ChatGPT:** `python -I scripts/sheet-queue.py --ventral --dry-run --sheets <fake sheets dir> --downloads <empty dir>` fakes the downloads, checks what is on the clipboard (image, then text) and shows the final box for 4 s.
-  Add `--swap-seconds 3` to speed it up. It cannot prove that the image ChatGPT makes is good. (Proven on his real run: ChatGPT accepts the pasted picture.)
+  Add `--swap-seconds 3` to speed it up. It cannot prove that the image ChatGPT makes is good, nor drive the real ChatGPT page (the pasted picture was accepted on Nathan's first real run). (Proven on his real run: ChatGPT accepts the pasted picture.)
