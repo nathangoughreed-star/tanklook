@@ -1834,6 +1834,19 @@
       "action": "Replacement looks for deleted female/albino forms; not started; sheets wait until base models are approved",
       "tier": 1,
       "verified": "2026-12-16T15:18:42Z"
+    },
+    "R400": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "proposed",
+      "action": "Lane investigates: which edge-softening change removed glass edges; restore glass edge definition; before/after pictures (round and rectangular tank) for Nathan; flag-free change only if he approves",
+      "objective": "OBJ-visual-realism",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-16T16:04:50Z",
+      "evidence": [
+        "Nathan screenshot 12-16 (36x36x12 custom pie tank)"
+      ]
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
