@@ -7,7 +7,7 @@ import { makeMixedSim } from '../src/behavior/mixSim';
 import { getSpecies } from '../src/data/species';
 function run(label: string, seed: number, secs: number, N: number) {
   const W: any = globalThis; if (!W.window) W.window = globalThis;
-  if (label === 'old') { delete W.__pulseTurn; delete W.__pulseVar; } else { W.__pulseTurn = true; W.__pulseVar = label; }
+  if (label === 'old') { delete W.__pulseTurn; delete W.__pulseVar; delete W.__pulseBend; } else { W.__pulseTurn = true; W.__pulseVar = label === 'Dbend' ? 'D' : label; W.__pulseBend = label === 'Dbend'; }
   const S = bh1Scene().tanks[0]; const base = S.fish.reduce((m: number, f: any) => Math.max(m, f.id), 0);
   for (let i = 0; i < N; i++) S.fish.push({ id: base + 1 + i, species: 'danio', x: 200 + (i * 71) % 500, y: 120 + (i * 37) % 200, depth: 80 + (i * 53) % 260, yaw: 0, pitch: 0, roll: 0, bend: 0 });
   const fish = S.fish.filter((f: any) => f.species === 'danio'), sp = getSpecies('danio')!, len = sp.tl;
@@ -27,5 +27,5 @@ function run(label: string, seed: number, secs: number, N: number) {
   return { degPerFishMin: Math.round(trav / fishMinutes), pulseShare: +(travPulse / Math.max(1, trav)).toFixed(2), pulseFrameShare: +(pulseFrames / frames).toFixed(3), reversalsPerFishMin: +(rev / fishMinutes).toFixed(2) };
 }
 describe.skipIf(!process.env.LO1_PULSE)('pulse school', () => {
-  it('old vs D, 10 danios, 2 seeds x 120 s', () => { for (const label of ['old', 'D']) for (const seed of [1, 2]) console.log('PULSESCHOOL', label, seed, JSON.stringify(run(label, seed, 120, 10))); }, 900_000);
+  it('old vs D, 10 danios, 2 seeds x 120 s', () => { for (const label of ['old', 'D', 'Dbend']) for (const seed of [1, 2]) console.log('PULSESCHOOL', label, seed, JSON.stringify(run(label, seed, 120, 10))); }, 900_000);
 });
