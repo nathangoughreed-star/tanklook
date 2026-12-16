@@ -42,7 +42,8 @@ import { inFocus, type FocusSec } from './menuFocus';
 import { gearSel, onGearSel, setPieceSource } from './gearSel';
 import type { GearPiece } from './gear3d';
 import { canCopy, hostHasWidth, MAX_FRAME_FAILS, retryFrame } from './hostSize';
-import { armsReady, armsWanted, loadArms } from './roomArmLoader'; // ER2 E1: lazy experimental room arms
+import { armsReady, armsWanted, awaitRoomArms, loadArms } from './roomArmLoader'; // ER2 E1: lazy experimental room arms
+import { resolveArm, sceneArm } from './roomArmChoice';
 /** How far the rest of the view fades toward the room while a menu focuses it (the painted-patch fade is 0.68). */
 const MENU_FADE = 0.55;
 
@@ -511,7 +512,7 @@ export class Viewer {
     this.renderer.setAnimationLoop((t, f) => { try { // three schedules the next frame only after this returns: one throw would stop the loop for good (blank tank), so a failed frame is logged and the next one runs
       if (this.xrFrame && f) this.xrFrame(t, f);
       else if (this.buildHold) { /* waiting for fish art (holdBuild) */ }
-      else if (armsWanted() && !armsReady()) { loadArms().then(() => { this.dirty = true; }, e => console.error('room arm chunk failed', e)); } // ER2 E1: the experimental room arms are a lazy chunk
+      else if (armsWanted() && !armsReady()) { loadArms().then(() => { this.syncArm(); this.dirty = true; }); } // ER2 E1: the experimental room arms are a lazy chunk
       else if (this.frameFails >= MAX_FRAME_FAILS && !this.dirty) { /* it kept failing: rest until something changes (an edit, a resize), or a scene that cannot be built would be rebuilt every frame and freeze the page */ return; }
       else if (!hostHasWidth(this.host.clientWidth)) this.dirty = true; // no width yet: nothing builds, draws or reveals; the first frame with a width does
       else {
@@ -763,6 +764,8 @@ export class Viewer {
   /** A pour stroke is held (interact/pointer.ts): a scene change redraws only the ground (build.ts swapGround); turning it off rebuilds the tank once (R265 "render after"). */
   private live = false;
   setLiveGround(on: boolean) { if (this.live === on) return; this.live = on; if (!on) this.rebuild(); }
+  /** ER2 E1: a scene built under another room arm than the one a build now would use (built as complete A before the arm chunk arrived, or under a flag since flipped) is rebuilt. */
+  syncArm() { const want = resolveArm(); if (this.vps.some(v => v.scene && sceneArm(v.scene) !== want)) this.rebuild(); }
   rebuild() { this.needsBuild = this.dirty = true; this.built = []; } // always a full build (textures loaded, terrain dots)
   /** Apply pending store edits to the scenes now, without drawing (an AR session draws itself: render/ar.ts). */
   buildNow() { if (this.needsBuild) this.build(); }
@@ -1248,6 +1251,7 @@ export class Viewer {
   /** Small JPEG of the current view for the saved-tanks list (drawn and read in one go: no preserved buffer needed).
    *  '' when there is nothing to picture (view collapsed or hidden): the save goes ahead without one. */
   thumbnail(w = 320): string {
+    this.syncArm(); // the arm chunk may have arrived since the last build; if it has not, this is a complete arm-A picture
     this.exporting = true; this.draw(); this.exporting = false;
     const c = this.canvas, t = document.createElement('canvas');
     if (!c.width || !c.height) return '';
@@ -1270,7 +1274,12 @@ export class Viewer {
   private content: { x0: number; x1: number; y0: number; y1: number; vx: number; vw: number }[] = [];
 
   // ---------- Export: render bigger, crop to the tanks, label split views, then save ----------
-  exportPNG(mult: number, credit?: string): Promise<Blob> {
+  /** Waits for the experimental room-arm chunk (if a flag wants it) so the picture is not taken in the wrong arm. */
+  async exportPNG(mult: number, credit?: string): Promise<Blob> { await awaitRoomArms(); this.syncArm(); return this.exportPNGNow(mult, credit); }
+  /** Same wait for the saved-tanks thumbnail, the report picture and the Discovery strip shot (their synchronous forms fall back to complete arm A). */
+  async thumbnailReady(w = 320): Promise<string> { await awaitRoomArms(); return this.thumbnail(w); }
+  async reportShotReady(w = 1200): Promise<string> { await awaitRoomArms(); return this.reportShot(w); }
+  private exportPNGNow(mult: number, credit?: string): Promise<Blob> {
     const dpr = this.fullRatio(), k = dpr * mult;
     this.govApplied = 1; this.renderer.setPixelRatio(k);
     this.exporting = true; this.draw(); this.exporting = false;

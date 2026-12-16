@@ -11,15 +11,16 @@
 // AO and visibility are constants (plus a small analytic foot term) so experiment E2 can feed cached maps into the same inputs.
 // GLSL strings are built lazily (inside functions) because lighting.ts and this file import each other.
 import * as THREE from 'three';
-import { FX, FXU } from './fx';
+import { FXU } from './fx';
 import { FORM, ROOM_KEY } from './roomLight';
 import { SHEEN_GLSL, SHEEN_U } from './sheen';
 import { WATER_FILTER_GLSL, WATER_SPAN } from './waterTint';
 import { BOW_GLSL, DEPTH_FROM, DEPTH_HUE, DEPTH_MAX, DEPTH_SAT, LU } from './lighting';
 
-export type RoomArm = 'cur' | 'min' | 'std';
-/** Which arm the room is drawn with (roomstd wins if both are on). */
-export const roomArm = (): RoomArm => FX.roomstd ? 'std' : FX.roomshader ? 'min' : 'cur';
+import { buildArm, type RoomArm } from './roomArmChoice';
+export type { RoomArm };
+/** Which arm the room is drawn with: the build-scoped choice (roomArmChoice.ts), never the live flags. */
+export const roomArm = (): RoomArm => buildArm();
 
 /** Arm numbers. foot: analytic contact (darkening of upright faces within footMm of the floor); ao / vis: constants E2 replaces with cached maps. */
 export const ROOM_SHADER = { key: FORM.key, sky: FORM.ambUp, side: FORM.ambSide, ground: FORM.ambDown, bounce: FORM.bounce, ao: 1, vis: 1, foot: 0.25, footMm: FORM.aoFootMm };

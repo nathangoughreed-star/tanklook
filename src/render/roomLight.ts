@@ -5,7 +5,7 @@
 // Built when the scene is built from the stand's real bounding box, so product stands, frames and tables all fit.
 // RR1 (fx roomlight) has no geometry: it is the room's light level and the tank's spill (lighting.ts setLightUniforms).
 import * as THREE from 'three';
-import { FX } from './fx';
+import { buildArm } from './roomArmChoice';
 
 /** Strengths (0..1 darkening at the core) and feathers (mm), tuned on photo-60t beside Nathan's photo. */
 export const RR_CONTACT = {
@@ -155,7 +155,7 @@ const KEY = new THREE.Vector3(-0.72, 0.55, 0.42).normalize(); // toward the wind
 const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export { KEY as ROOM_KEY };
 /** ER2 E1: a room-shading arm (roomshader / roomstd) is on: the room parts carry plain albedo in their vertex colours (the arm lights them per pixel), not the ER1 baked light. */
-export const roomArmOn = () => FX.roomshader || FX.roomstd;
+export const roomArmOn = () => buildArm() !== 'cur';
 export const FORM = { key: 0.5, wrap: 0.45, ambUp: 0.74, ambSide: 0.52, ambDown: 0.46, bounce: 0.1, aoFoot: 0.34, aoFootMm: 200, aoHead: 0.22, aoHeadMm: 90 };
 
 /** Brightness factor (rgb multipliers) of a surface with unit normal (nx, ny, nz) at height `y` on a part spanning y0..y0 + h (mm). */

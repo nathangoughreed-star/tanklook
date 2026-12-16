@@ -28,6 +28,7 @@ import { hoodOf } from '../data/hoods';
 import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
 import { FX } from './fx';
+import { withBuildArm } from './roomArmChoice';
 import { formColors, roomContact, roomArmOn } from './roomLight';
 import { bevelBox, bevelRadius, bevelRole, type BevelRole } from './roomBevel';
 import { sb2, gapShade, gapMatchColour, glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
@@ -1726,6 +1727,9 @@ const tagFrom = (sc: THREE.Scene, n0: number, part: (o: THREE.Object3D) => numbe
 const solidIn = (o: THREE.Object3D) => { let s = false; o.traverse(c => { s ||= !!((c as THREE.Mesh).material as THREE.Material | undefined)?.userData?.solid; }); return s; };
 
 export function buildTank(S: TankSetup & { units: Units }, T: Tank, selId: Sel, edit?: TerrainEdit, selItem: Sel = null): BuiltTank {
+  return withBuildArm(arm => { const b = buildTankArm(S, T, selId, edit, selItem); b.scene.userData.roomArm = arm; return b; }); // ER2 E1: one arm for the whole build, tagged on the scene
+}
+function buildTankArm(S: TankSetup & { units: Units }, T: Tank, selId: Sel, edit?: TerrainEdit, selItem: Sel = null): BuiltTank {
   const sc = new THREE.Scene();
   const ghost = tankView.ghost || tankView.empty; // path 1 before a tank is chosen: the animals only, in an invisible box
   if (!ghost) { addTank(sc, S, T); addWater(sc, S, T); if (S.water.on) addAlgae(sc, T, waterY(T, S.water.level), LU); tagFrom(sc, 0, () => PART.glass); }
