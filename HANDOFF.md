@@ -4,7 +4,11 @@ Living file. Project state and dated decisions go here; update in place.
 
 ## Start here (trimmed 2026-10-16)
 
-Coordinator of record: Coordinator 43, session local_dbfb7faa-7bce-426d-977f-88f5f996830f (since 2026-12-16; C42 was local_7edb2960-8933-47a5-9366-afbe08f6f6cb, C41 was local_f6bc6b43-04fb-4eba-b9da-0ff999a48170)
+<<<<<<< HEAD
+Coordinator of record: Coordinator 44, session local_1d3ae9d0-7b85-4a4c-a227-1fe6ce3e7802 (since 2026-12-16; C43 was local_dbfb7faa-7bce-426d-977f-88f5f996830f, C42 was local_7edb2960-8933-47a5-9366-afbe08f6f6cb, C41 was local_f6bc6b43-04fb-4eba-b9da-0ff999a48170)
+=======
+Coordinator of record: Coordinator 44, session local_1d3ae9d0-7b85-4a4c-a227-1fe6ce3e7802 (since 2026-12-16; C43 was local_dbfb7faa-7bce-426d-977f-88f5f996830f, C42 was local_7edb2960-8933-47a5-9366-afbe08f6f6cb)
+>>>>>>> origin/main
 **2026-11-30 MERGE QUEUE (v2 after a Fable review):** nothing is pushed to main directly, no exceptions (freeze file retired). Code work in worktrees: commit, then `bash scripts/queue.sh`; the shared folder ships docs and tooling only (`scripts/ship.sh` refuses code). GitHub tests the merge (re-tests if main moved, reverts a late landing that fails), lands + deploys only if green; red becomes `failed/<name>`. Say "queued" and end the turn; `check` lists failures. Status: `node scripts/request-status.mjs`; metric: `node scripts/red-hours.mjs`. Nathan's card: research/workflow-cheat-sheet.md.
 **2026-11-30:** every section dated before 2026-11-20 was moved verbatim to HANDOFF-archive.md (top block "Moved from HANDOFF.md on 2026-11-30"). Grep the archive by lane ID; never read either file whole.
 **Token rules (Nathan 2026-10-27, after 2026-10-26 spent a third of the weekly budget in one day):** default model Sonnet (Opus only for design / judgment, started on purpose; Fable only in fresh one-question chats, never a lane). A chat's cost is turns x context, so: no waiting turns (run tests in the background and end the turn; no watchers, Monitor loops, polling or "still waiting" / "nothing new" replies); a lane messages the coordinator once per ready sha or question; hand off at ~12 % context or ~120 turns; at most 3 lanes at once; the coordinator replies once per batch and checks usage at the start of each day (about 20 % of the weekly budget per workday; start no new lanes once the day's share is spent). Lanes read only "Start here" plus their own section; history is in HANDOFF-archive.md (grep it, don't read it whole).
@@ -141,6 +145,9 @@ Source: research/visual-review-qa-2026-12-02.md and the Phase 2 PDF (YourArium_P
 - Budgets, four separate: GPU (frame ms, triangles), CPU (draw calls, traversal), design responsiveness (generation, edit, mesh build latency), distribution (download, first-tank load). First-tank 1352 KB: measure real incremental bytes per change; lazy-load substantial geometry generators, assets, libraries (not every shader tweak). Experiments run as flagged A/B on the harness (alternating frames, warm-up, median and p95); only an approved one is merged. Perf numbers are from ONE device (PF1, Arc Pro iGPU, 1280x800, build 3316): get a second tier before any change that costs GPU.
 
 ## Lane sections (current)
+
+## C43 -> C44: coordinator handoff (2026-12-16; requests R395-R399; branch c43)
+Read `prompts/coordinator-44.md` first. Live at handoff (build 5926 live, main 5939): R387 room look (with door gap). Queued and waiting in the train: R386 Keep tree stage A, R318 (temperature wording, nitrogen on old classes), R396 card crops/tags/re-bake, R393 offline opt-in, R398 generic names, R237 ventral queue fix. Held: R267 stage B (waits on stage 0). Owed: R397 replacement looks, R399 heater mismatch. Workers: r387-r318-ship, r386-keep-tree, r396-card-crops, r393-offline, r398-generic-names, r267-delete-old, r237-ventral-queue (all started by C43; to be detached and told to report to the successor), QA40 and SWP Coordinator 4 report on their own. No outstanding Control Center claims.
 
 ## C42 -> C43: coordinator handoff (2026-12-15; requests R268, R318, R369, R386, R387, R391-R394; branch c42)
 Read `prompts/coordinator-43.md` first. Live this stretch (build 5872): gear and bubblers (R268, R392), round plant stalks (R369), blank tank on load (R394), review accounting (R391, frozen until its review). Built, not queued: room look (R387, waits on the door gap answer) and plant table (R318, waits on the temperature answer and a nitrogen fix).
