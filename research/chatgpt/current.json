@@ -1005,17 +1005,20 @@
       "objective": "OBJ-r302-backlog"
     },
     "R318": {
-      "next": "claude",
-      "action": "One correction round for R318-result-1: cap thrives outside the optimum temperature, add tests with the table on",
-      "state": "executing",
+      "next": "nathan",
+      "action": "Nathan answers; then keep nitrogen on its old growth classes, test, queue, check live",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-15T23:17:28Z",
+      "verified": "2026-12-16T02:58:06Z",
       "objective": "OBJ-r302-backlog",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
+        "research/audits/request-audit-2026-12-15.md",
+        "branch r318-correct a17faa6ad"
       ],
-      "note": "Decision: D4 yes with all your recs (decisions.md 12-06)."
+      "note": "Built on branch r318-correct a17faa6ad, not queued. nitrogen.ts follows the table although the approved report said it would not",
+      "question": "OK for plant ratings to mention water temperature, with the nitrogen numbers left as they are today?",
+      "decision": "optional"
     },
     "R319": {
       "next": "claude",
@@ -1146,18 +1149,21 @@
       "objective": "OBJ-research"
     },
     "R387": {
-      "next": "claude",
-      "action": "One correction round for R387-result-1: first-visit startup, repeat timing, cabinet and control checks",
-      "state": "executing",
+      "next": "nathan",
+      "action": "Nathan picks the door gap; then merge, test, queue, check live",
+      "state": "nathan-decision",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-16T01:20:32Z",
+      "verified": "2026-12-16T02:58:06Z",
       "objective": "OBJ-visual-realism",
       "evidence": [
         "branch er1-room-form 650297e9e",
-        "research/programs/visual-realism.md"
+        "research/programs/visual-realism.md",
+        "branch er1-room-form 5b90fab2f"
       ],
-      "note": "He approved the look of the four changes; the soft door gap was added after and he has been shown a picture"
+      "note": "Review R387-result-1 processed. Built on branch er1-room-form 5b90fab2f, not queued",
+      "question": "Ship the new room look with the soft door gap, or without it?",
+      "decision": "optional"
     },
     "R386": {
       "next": "nathan",
@@ -1450,11 +1456,11 @@
     },
     "R277": {
       "next": "none",
-      "state": "finished",
+      "state": "superseded",
       "stage": "closed",
       "action": "",
-      "note": "superseded by R326, not dropped (reader check 12-15). \"superseded\" is refused by the save check until R391 lands; set it back then",
-      "verified": "2026-12-15T21:47:06Z",
+      "note": "superseded by R326, not dropped (reader check 12-15)",
+      "verified": "2026-12-16T12:29:30Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
