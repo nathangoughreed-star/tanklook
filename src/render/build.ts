@@ -223,10 +223,13 @@ function flatGeometry(ring: P[], y: number) {
 const ringLines = (ring: P[], y: number) => ring.flatMap((p, i) => [...at(p, y), ...at(ring[(i + 1) % ring.length], y)]);
 
 
-/** The thin black line drawn on glass edges (render.edges). */
-const glassLine = () => {
-  const m = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false });
-  if (FX.noink) m.visible = false; // ER1 (fx noink): the black glass edge lines are not drawn (three skips an invisible material: no draw call)
+/** The thin line drawn on glass edges (render.edges). Black ink normally; with fx noink (ER1) no black ink, but the glass keeps its edge
+ *  line in the polished-edge tint (green-blue, pale for low-iron), so a pane still reads as having thickness (R400: with the line gone a
+ *  rimless tank showed only hairlines). */
+const glassLine = (lowIron = false) => {
+  const m = new THREE.LineBasicMaterial(FX.noink
+    ? { color: lowIron ? 0x6fa5ae : 0x2f7a66, transparent: true, opacity: 0.8, depthWrite: false }
+    : { color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false });
   return m;
 };
 
@@ -332,7 +335,7 @@ function addBowl(sc: THREE.Scene, S: TankSetup, T: Tank, add: (geo: THREE.Buffer
   }
   add(prismGeometry(circleRing(T, rOut(0), BOWL_SEG), -t, 0), 5); // bottom pane, out to the shell's foot
   // the floor's edge inside (the opening's is on the lip); the equator is not an edge, so no line there
-  if (S.render.edges) sc.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(ringLines(circleRing(T, rIn(0), BOWL_SEG), 0), 3)), glassLine()));
+  if (S.render.edges) sc.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(ringLines(circleRing(T, rIn(0), BOWL_SEG), 0), 3)), glassLine(S.render.glassType === 'lowiron')));
 }
 
 /** Height bands up an arch tank's curved front pane. */
@@ -420,7 +423,7 @@ function addTank(sc: THREE.Scene, S: TankSetup & { units: Units }, T: Tank) {
     : glassEdge(basic(0x3f8f72, { transparent: true, opacity: 0.85, depthWrite: false }));
   // pane outlines (Glass edges on): thin glass is often under a pixel thick, so its edge faces vanish; a line is always
   // >= 1 px. Thin black lines on every glass edge, inside and out (Nathan 2026-10-12)
-  const edgeLine = glassLine();
+  const edgeLine = glassLine(lowIron);
   // outline: line segments to draw instead of the geometry's own edges (a bowl's shell halves: the cut between them is not an edge)
   const add = (geo: THREE.BufferGeometry, ro: number, outline?: number[], face: THREE.Material = faceM) => {
     const g = new THREE.Mesh(geo, [face, edgeM]); g.renderOrder = ro; sc.add(g);
@@ -474,7 +477,7 @@ function addTank(sc: THREE.Scene, S: TankSetup & { units: Units }, T: Tank) {
     const box: number[] = [...ringLines(fp.ring, 0), ...ringLines(fp.ring, H)];
     if (fp.walls.length > 1) fp.walls.forEach((w, i) => { if (!arch || i > 1) box.push(...at(w.pts[0], 0), ...at(w.pts[0], H)); });
     if (arch) for (const x of [0, T.L]) for (let j = 0; j < ARCH_BANDS; j++) { const y0 = T.H * j / ARCH_BANDS, y1 = T.H * (j + 1) / ARCH_BANDS; box.push(x, y0, -frontAt(T, y0), x, y1, -frontAt(T, y1)); } // the curved front corners
-    if (R.edges) sc.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(box, 3)), glassLine()));
+    if (R.edges) sc.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(box, 3)), glassLine(R.glassType === 'lowiron')));
     if (R.rim) {
       const rm = basic(0x1a1d21), r = t + 8, h = RIM_H, inner = fp.ring, rr = offsetRing(T, r);
       for (const y0 of [H - h + 2, -t - 2]) sc.add(new THREE.Mesh(wallGeometry([...inner, inner[0]], [...rr, rr[0]], y0, y0 + h, true), rm));
@@ -930,7 +933,7 @@ function addLid(sc: THREE.Scene, S: TankSetup, T: Tank) {
   const mesh = S.lid === 'mesh';
   const faceM = mesh ? meshMaterial() : basic(0xbfe0ee, { transparent: true, opacity: 0.1, depthWrite: false });
   const edgeM = mesh ? basic(0x2b2e33) : glassEdge(basic(lowIron ? 0xa9d3da : 0x3f8f72, { transparent: true, opacity: 0.8, depthWrite: false }));
-  const lineM = glassLine(), edges = S.render.edges;
+  const lineM = glassLine(lowIron), edges = S.render.edges;
   if (shapeOf(T) !== 'rect') { addShapedCanopy(sc, T, y, pt, inset, faceM, edgeM, edges ? lineM : null); return; }
   const w = (L - 2 * inset - gap) / 2, dp = D - 2 * inset;
   for (const cx of [inset + w / 2, L - inset - w / 2]) {
