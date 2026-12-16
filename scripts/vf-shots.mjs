@@ -195,6 +195,7 @@ const KIT = () => {
       let cA = 0, cB = 0, tA = 0, tB = 0;
       const med = a => { const x = a.filter(k => k != null && isFinite(k)).sort((p, q) => p - q); return x.length ? x[x.length >> 1] : null; };
       const run = async (fx, o, rd) => {
+        if (fx.roomshader || fx.roomstd) await window.__loadArms?.(); // ER2 E1: the lazy arm chunk, loaded before the synchronous build
         __fx.set(fx); v().rebuild(); const t0 = performance.now(); v().buildNow(); o.build.push(performance.now() - t0);
         for (let i = 0; i < 3; i++) { v().draw(); await raf(); }
         const g = [], c = [], qs0 = { ...qstat }; let calls = 0, tris = 0;
@@ -390,6 +391,7 @@ try {
       const grid = {}, labels = {};
       for (const fx of FXSETS) {
         await br.ev(`__vf.setFx(${JSON.stringify(fx)})`);
+        { const er = await br.ev('window.__errs.splice(0)'); (row.errs ??= {})[FXLAB.get(fx) ?? fx] = er; log(`  [${FXLAB.get(fx) ?? fx}] console/page errors: ${er.length}${er.length ? ' ' + JSON.stringify(er).slice(0, 1500) : ''}`); } // ER2 E1: compile errors per fx set
         if (opt('pre', '')) { const r = await br.ev(opt('pre', '')); if (r != null) log('pre:', JSON.stringify(r).slice(0, 3000)); } // --pre "<js>": debug hook run in the page after each fx set (viewer = __gb.viewer)
         for (const view of opt('views', 'front,ground,rock').split(',')) {
           await br.ev(`__vf.view(${JSON.stringify(view)})`);

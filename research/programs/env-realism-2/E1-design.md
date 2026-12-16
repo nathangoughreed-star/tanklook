@@ -1,6 +1,6 @@
 # E1: room shading architecture (code + design phase, 2026-12-16, branch er2-e1)
 
-Status: code behind three flags, all OFF, defaults unchanged. No GPU, browser, render or benchmark has been run (machine rule). Typecheck and unit tests only.
+Status (updated 12-16 after the GPU run): code behind three flags, all OFF, defaults unchanged. The arm code is now a LAZY chunk (see Lazy loading); first renders, timing and cold runs are in E1-results.md. The first version of this file (written before any GPU run) said nothing had been rendered; that no longer holds.
 Installed three.js: **0.170.0** (`package.json` ^0.170.0; node_modules 0.170.0).
 
 ## How room materials work today (verified)
@@ -58,3 +58,15 @@ Sets: A default; B `roomshader`; C `roomstd`; Abev / Bbev / Cbev = each with `ro
 - **Cold link**: B should shrink the room programs; C adds one large physical program plus PMREM work at first use. Off by default means no cost unless a flag is on (programs compile only when a material uses them).
 - **Bundle (estimated without building)**: new code about 5 KB minified (about 2.5 to 3 KB gzip, mostly GLSL strings), bevel about 0.6 KB gzip, flags / labels about 0.3 KB: roughly **+3 to 4 KB gzip in the first-tank chunk** (lighting.ts imports roomShader statically). The first-tank budget is 1350 KB and the last recorded headroom was about 6-8 KB (archive: 1342-1344 of 1350 KB), so this can trip the gate: run `npm run build` before any queueing. Mitigation if it does: register `applyRoomArm` from a lazy module loaded only when a flag is on, taking it off the first-tank budget. PMREM / equirect conversion is already inside three's renderer (no new three code is pulled in).
 - **AR / USDZ**: unchanged by default. With arm B the materials stay MeshBasicMaterial (export identical). With arm C the room meshes carry MeshStandardMaterial with `wallPaint` and the 8000-wide floor geometry intact, so ar.ts still hides wall and floor; USDZ maps Standard materials (roughness included). Not exercised.
+
+
+## Lazy loading (done 12-16)
+`lighting.ts` no longer imports `roomShader.ts`. It holds a hook (`setRoomArmHook`), registered by `src/render/roomArmLoader.ts`, which dynamic-imports `roomShader` (own chunk, about 4 KB gzip) only when `roomshader` or `roomstd` is on. The viewer's frame loop holds the build until the chunk is in (`armsWanted() && !armsReady()`), so a rebuild after toggling a flag always builds with the arm; direct synchronous builds (thumbnail, vf-shots blocks) must preload with `window.__loadArms()` (dev handle, vf-shots does it). `roomBevel`, the flag labels and the albedo-only vertex colour branches remain in the first chunk (small). Measured: first-tank bundle 1330 KB with E1 vs 1327 KB for the merge base (same method, `npm run build`): +3 KB, 20 KB under 1350.
+
+## Tuning (the "reasonably tuned" arms; every value)
+The arms are matched BY CONSTRUCTION (the ER1 numbers) but came out dimmer than A on the wall (untuned: arm B wall -12 %, C -10 % of A's pixel value; floor +3 / +5 %, stand -2 / +5 %), because A's baked key is wrapped (half-Lambert, wrap .45) and the arms' key is plain max(N.L, 0): a wall facing the viewer gets N.L .42 in the arms vs about .60 wrapped in A. Tuning is a live uniform hook, `window.__rsu.tune({key, hemi, env, share})` (`roomShader.ts tuneRoom`), applied through vf-shots `--pre`; defaults are unchanged (tune() with no arguments resets).
+| arm | key (x ROOM_SHADER.key .5) | hemisphere (x .74 / .52 / .46) | env intensity | hemisphere share (C) | effect |
+|---|---|---|---|---|---|
+| B tuned | x1.45 | x1 | n/a | n/a | wall -7 %, floor +8 %, stand +5 % vs A (mean +2 %; untuned mean -4 %) |
+| C tuned | x1.30 | x1 | .50 (default .50) | .50 | wall -7 %, floor +9 %, stand +9 % vs A (mean +4 %); untuned C was wall -10 %, floor +5 %, stand +5 % (mean 0 %): the key raise helps the wall but overshoots the rest, so tuned C is a look variant, not a closer match |
+Measured on the front view of fig1 (patches: wall x 30-120 / y 200-300, floor x 850-1150 / y 700-850, stand leg x 340-370 / y 480-680, 1187x870). The wall deficit is structural (no wrap term); a wall-only gain would need a per-material factor and is not applied, to keep the tuning to scene-wide numbers. Nothing else was tuned (roughness, bounce, AO, foot, bevel radii at their defaults).

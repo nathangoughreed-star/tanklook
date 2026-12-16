@@ -141,6 +141,7 @@ export function roomEnvTexture() {
   return envTex;
 }
 
+const stdMats = new Set<THREE.MeshStandardMaterial>();
 const stdOf = new WeakMap<THREE.Material, THREE.MeshStandardMaterial>();
 /** The room-only standard material for a room mesh's basic material (shared when the basic one is shared). */
 export function standardFor(mesh: THREE.Mesh, m: THREE.MeshBasicMaterial): THREE.MeshStandardMaterial {
@@ -153,7 +154,7 @@ export function standardFor(mesh: THREE.Mesh, m: THREE.MeshBasicMaterial): THREE
   s.polygonOffset = m.polygonOffset; s.polygonOffsetFactor = m.polygonOffsetFactor; s.polygonOffsetUnits = m.polygonOffsetUnits; s.name = m.name;
   s.userData = { ...m.userData, room: true, aq: true, roomArm: 'std' }; // wallPaint / gloss stay: patchLook and ar.ts find the wall by wallPaint
   s.onBeforeCompile = roomPatchStd as unknown as THREE.Material['onBeforeCompile']; s.customProgramCacheKey = roomKeyStd;
-  stdOf.set(m, s);
+  stdOf.set(m, s); stdMats.add(s);
   return s;
 }
 
@@ -171,3 +172,14 @@ export function applyRoomArm(o: THREE.Mesh, m: THREE.Material): THREE.Material |
   m.onBeforeCompile = roomPatchMin as unknown as THREE.Material['onBeforeCompile']; m.customProgramCacheKey = roomKeyMin; m.needsUpdate = true;
   return m;
 }
+
+// ---- tuning (E1 results: "reasonably tuned" arms; every value used is listed in E1-design.md) --------------------------------------
+/** Live tuning for the experiment: scales the arm constants. key x ROOM_SHADER.key; hemi x sky / side / ground; env = arm C's envMapIntensity; share = arm C's hemisphere share. `tune()` resets. */
+export function tuneRoom(t: { key?: number; hemi?: number; env?: number; share?: number } = {}) {
+  const S = ROOM_SHADER, h = t.hemi ?? 1;
+  RSU.uRsK.value.x = S.key * (t.key ?? 1);
+  RSU.uRsHemi.value.set(S.sky * h, S.side * h, S.ground * h, S.bounce);
+  RSU.uRsStd.value = t.share ?? ROOM_STD.hemiShare;
+  ROOM_STD.env = t.env ?? 0.5; for (const s of stdMats) s.envMapIntensity = ROOM_STD.env;
+}
+if (typeof window !== 'undefined') (window as unknown as { __rsu: unknown }).__rsu = { tune: tuneRoom, RSU, ROOM_SHADER, ROOM_STD };

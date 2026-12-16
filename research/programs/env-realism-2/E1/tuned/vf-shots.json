@@ -1,0 +1,135 @@
+{
+ "commit": "a1e71c892",
+ "build": 5994,
+ "dirty": true,
+ "when": "2026-12-16T18:24:08.320Z",
+ "size": [
+  1187,
+  870
+ ],
+ "fx": [
+  "default",
+  "+roomshader",
+  "+roomstd",
+  "+roombevel",
+  "+roomshader,roombevel",
+  "+roomstd,roombevel"
+ ],
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "fig1": {
+   "shots": [
+    "fig1-front-A-t7.3.png",
+    "fig1-at-0-0-0-1-40-20-3500-A-t7.3.png",
+    "fig1-at-0--30-0-4-35-12-3500-A-t7.3.png",
+    "fig1-front-B-t7.3.png",
+    "fig1-at-0-0-0-1-40-20-3500-B-t7.3.png",
+    "fig1-at-0--30-0-4-35-12-3500-B-t7.3.png",
+    "fig1-front-C-t7.3.png",
+    "fig1-at-0-0-0-1-40-20-3500-C-t7.3.png",
+    "fig1-at-0--30-0-4-35-12-3500-C-t7.3.png",
+    "fig1-front-Abev-t7.3.png",
+    "fig1-at-0-0-0-1-40-20-3500-Abev-t7.3.png",
+    "fig1-at-0--30-0-4-35-12-3500-Abev-t7.3.png",
+    "fig1-front-Bbev-t7.3.png",
+    "fig1-at-0-0-0-1-40-20-3500-Bbev-t7.3.png",
+    "fig1-at-0--30-0-4-35-12-3500-Bbev-t7.3.png",
+    "fig1-front-Cbev-t7.3.png",
+    "fig1-at-0-0-0-1-40-20-3500-Cbev-t7.3.png",
+    "fig1-at-0--30-0-4-35-12-3500-Cbev-t7.3.png"
+   ],
+   "ab": {},
+   "errs": {
+    "A": [
+     "warn: THREE.WebGLProgram: Program Info Log: (213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (207,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(207,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (207,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(207,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (207,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(207,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (207,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(207,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (211,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(211,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va"
+    ],
+    "B": [],
+    "C": [],
+    "Abev": [],
+    "Bbev": [],
+    "Cbev": []
+   }
+  },
+  "photo-60t": {
+   "shots": [
+    "photo-60t-front-A-t7.3.png",
+    "photo-60t-at-0-0-0-1-40-20-3500-A-t7.3.png",
+    "photo-60t-at-0--30-0-4-35-12-3500-A-t7.3.png",
+    "photo-60t-front-B-t7.3.png",
+    "photo-60t-at-0-0-0-1-40-20-3500-B-t7.3.png",
+    "photo-60t-at-0--30-0-4-35-12-3500-B-t7.3.png",
+    "photo-60t-front-C-t7.3.png",
+    "photo-60t-at-0-0-0-1-40-20-3500-C-t7.3.png",
+    "photo-60t-at-0--30-0-4-35-12-3500-C-t7.3.png",
+    "photo-60t-front-Abev-t7.3.png",
+    "photo-60t-at-0-0-0-1-40-20-3500-Abev-t7.3.png",
+    "photo-60t-at-0--30-0-4-35-12-3500-Abev-t7.3.png",
+    "photo-60t-front-Bbev-t7.3.png",
+    "photo-60t-at-0-0-0-1-40-20-3500-Bbev-t7.3.png",
+    "photo-60t-at-0--30-0-4-35-12-3500-Bbev-t7.3.png",
+    "photo-60t-front-Cbev-t7.3.png",
+    "photo-60t-at-0-0-0-1-40-20-3500-Cbev-t7.3.png",
+    "photo-60t-at-0--30-0-4-35-12-3500-Cbev-t7.3.png"
+   ],
+   "ab": {},
+   "errs": {
+    "A": [
+     "warn: THREE.WebGLProgram: Program Info Log: (216,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(216,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (212,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(212,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (203,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(203,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (203,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(203,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (212,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(212,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (205,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(205,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (203,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(203,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (217,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(217,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (215,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(215,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (205,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(205,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (208,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(208,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(213,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (221,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(221,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (219,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(219,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(209,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va",
+     "warn: THREE.WebGLProgram: Program Info Log: (238,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(238,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined va"
+    ],
+    "B": [],
+    "C": [],
+    "Abev": [],
+    "Bbev": [],
+    "Cbev": []
+   }
+  }
+ },
+ "readiness": {
+  "tried": 2,
+  "failed": 0,
+  "loads": {
+   "fig1": {
+    "ok": true,
+    "ms": 4732,
+    "calls": 85,
+    "tris": 1180664
+   },
+   "photo-60t": {
+    "ok": true,
+    "ms": 27512,
+    "calls": 321,
+    "tris": 9047469
+   }
+  },
+  "failures": []
+ }
+}

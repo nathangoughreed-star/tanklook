@@ -8,3 +8,4 @@ export const armsReady = () => ready;
 export function loadArms(): Promise<void> {
   return loading ??= import('./roomShader').then(m => { setRoomArmHook(m.applyRoomArm); ready = true; });
 }
+if ((import.meta.env?.DEV || import.meta.env?.VITE_GB_HANDLE) && typeof window !== 'undefined') (window as unknown as { __loadArms: unknown }).__loadArms = loadArms; // A/B scripts (vf-shots) preload the chunk before a synchronous buildNow
