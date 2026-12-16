@@ -29,7 +29,7 @@ been fetched); pictures and fish never seen before were missing.
 
 ## 3. What was built (one change, no new infrastructure; reworked 12-16 after Nathan: "prompt the user on first load to decide; still in Settings if dismissed")
 
-Nothing downloads on its own. The person chooses, once, on the first visit, and the same choice stays in Settings > Offline use.
+This is Nathan's design (his message, session user turn uuid `8f80d098-6d3e-4308-9d0a-32d49ba1fe67`, 2026-12-16: "keep the current approach. Upon first load in, I want the user prompted with the decision to download the assets if they ever plan on using it offline. if they dismiss it at that time, it should still be available to be downloaded at any time in the settings menu."). Nothing downloads on its own. The person chooses, once, on the first visit, and the same choice stays in Settings > Offline use.
 
 - `scripts/offline-list-plugin.mjs` (build): writes `dist/offline-list.json`: every file the app reaches (126 code files, 775 pictures; the review page's files left out) and
   `mb`, the whole download including every fish picture (35 MB on this build), so the question and Settings state the real size.
