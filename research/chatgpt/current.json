@@ -1,1 +1,1907 @@
-{"schema":"research/workflow.md#current-state-fields","generated":"2026-12-03T21:01:35Z","entries":{"R23":{"stage":"closed","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["research/screens/live1994","requests.md note: LIVE 1994 checked 11-13"],"note":"closure candidate: live 1994 checked 11-13 (earlier 1950 shot was inconclusive, superseded)"},"R25":{"stage":"closed","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["fb945055 on origin/main and in live build f2035c71","727726a4 on origin/main and in live build f2035c71","research/screens/live1950","requests.md note: LIVE 1950 checked 11-13"],"note":"manual drag in the live UI and 3D backdrop on bow/poly tanks were never separately verified"},"R26":{"stage":"closed","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["research/screens/cp1","research/screens/live1950","requests.md note: LIVE 1950 checked 11-13"],"note":"closed on live check"},"W13":{"stage":"closed","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["e97c5343 commit msg: Nathan 11-16 \"W13 yes\""],"note":"question answered 11-16 (yes); the W-table row is stale; whether the glass solver landed is tracked elsewhere (R103/GS1), not verified here"},"R27":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["R65 row in Closed table (flip default, lane UF1)","requests.md note: Nathan 11-14 likes new UI, 11-15 \"yea lets go ahead\"","19 commits on origin/main mention R27"],"note":"multi-lane epic; later phases carry their own R-ids; no single next action"},"R35":{"stage":"live","next":"none","action":"none","state":"finished","blocker":null,"verified":"2026-12-04T13:57:14Z","evidence":["5340c28a on origin/main and in live build f2035c71","89063b43 on origin/main and in live build f2035c71"],"note":"merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"},"R158":{"stage":"live","next":"none","action":"none","state":"finished","blocker":null,"verified":"2026-12-04T13:57:14Z","evidence":["c3e75871 on origin/main and in live build f2035c71"],"note":"merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"},"R164":{"stage":"live","next":"none","action":"none","state":"finished","blocker":null,"verified":"2026-12-04T13:57:14Z","evidence":["c3e75871 on origin/main and in live build f2035c71"],"note":"merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"},"R185":{"stage":"live","next":"none","action":"none","state":"finished","blocker":null,"verified":"2026-12-04T13:57:14Z","evidence":["039c892e on origin/main and in live build f2035c71"],"note":"merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"},"R186":{"stage":"live","next":"none","action":"none","state":"finished","blocker":null,"verified":"2026-12-04T13:57:14Z","evidence":["039c892e on origin/main and in live build f2035c71"],"note":"merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"},"R199":{"stage":"live","next":"none","action":"none","state":"finished","blocker":null,"verified":"2026-12-04T13:57:14Z","evidence":["070b8f51 on origin/main and in live build f2035c71"],"note":"merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"},"R162":{"stage":"held","next":"none","state":"backlog","blocker":"cold-phone goal not met (26.6 s LTE cpu4); no approved follow-up lane recorded","verified":"2026-12-03T21:01:35Z","evidence":["58051039 (FD unit 2) merged, in live build","requests.md 2026-11-30 sweep"],"note":"units 1-2 merged; the unmet boot-time goal is not an authorized task today"},"R217":{"stage":"held","next":"none","state":"backlog","blocker":"Nathan 2026-11-30: disregard for now (3 fps tank file); PARKED","verified":"2026-12-03T21:01:35Z","evidence":["3062caee on origin/main and in live build f2035c71","requests.md 2026-11-30 sweep"]},"R202":{"stage":"implementing","next":"unknown","state":"unverified","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["590154a5 on origin/main and in live build f2035c71","a1b35fb6 on origin/main and in live build f2035c71","requests.md: several listed shas not on main by id"],"note":"many SO1/SO2 species landed; cannot say all 20 did without a species-by-species diff"},"R220":{"stage":"approved","next":"unknown","state":"unverified","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["cf8116cb on origin/main and in live build f2035c71","11cf71df on origin/main and in live build f2035c71","requests.md: model refresh (FP1) not done"],"note":"look fixes merged; the model refresh Nathan mentioned has no recorded authorization or lane"},"R221":{"stage":"live","next":"unknown","state":"unverified","blocker":null,"verified":"2026-12-04T17:57:56Z","evidence":["31c56457 on origin/main and in live build f2035c71","BH3 behavior stack commits on origin/main"],"note":"kuhli fix was gated behind ?bh until S2-S4 merged; the behavior stack has since landed but whether it is default was not checked"},"R142":{"stage":"approved","next":"claude","state":"capacity","blocker":"priority 4 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once","verified":"2026-12-15T21:03:51Z","evidence":["research/audits/request-audit-2026-12-15.md"],"note":"Nathan: \"yes, after the RX1 merge\" (requests.md R142); batch 1 (5 species) landed","action":"Backfill the rest of the older species (batch 1 of 5 species landed)"},"R7":{"stage":"closed","next":"none","action":"none","state":"finished","verified":"2026-12-04T13:55:11Z","evidence":["e97c5343 commit msg: Nathan 11-16 \"R7 keep Habitat\"","requests.md 2026-11-30: stays waiting"],"note":"closed by Nathan 12-04 in chat"},"R9":{"stage":"closed","next":"none","action":"none","state":"finished","verified":"2026-12-04T13:55:11Z","evidence":["1bfbc99f on origin/main and in live build f2035c71","fc1412f4 on origin/main and in live build f2035c71","e97c5343 commit msg: \"R9 fine\" 11-16","requests.md 2026-11-30: stays waiting"],"note":"closed by Nathan 12-04 in chat"},"R166":{"stage":"proposed","next":"none","action":"deferred by Nathan 12-04; fill research/competitors/dogfood-sheet.md when he next dogfoods a competitor","state":"backlog","verified":"2026-12-04T13:55:11Z","evidence":["research/competitors/dogfood-sheet.md","requests.md: sheet ready; waiting on Nathan"]},"R229":{"stage":"held","next":"none","action":"LM2 light tuning HELD as experimental; lands only if Nathan explicitly accepts the failed criterion. Open work: record actual watts/channel output/geometry/mounting height with meter readings; treat the 11 other-meter rows as comparison, not blind validation; judge the edge-brightness map separately with lateral readings or matched screenshots; do not reinstate wallW 0.1 for visual continuity","state":"backlog","verified":"2026-12-04T16:23:27Z","evidence":["PR#3 comment 7416407192 (ChatGPT review of 59acb1df: acceptance failed, 39.0% vs 25%)","research/light/lm2-criterion.md","failed/ready entry was example-lock rows (tech.test.ts:164, gearFilters.test.ts:84)"],"note":"12-04: review complete; hold applied per Nathan (no further waiting question)"},"R281":{"stage":"proposed","next":"none","action":"parked by Nathan 12-04 until more of the program is built and current issues are fixed; no provider, cap or hosting decision needed until he reopens it","state":"backlog","verified":"2026-12-04T13:58:08Z","evidence":["45b42b14 (phase 1: command boundary) on origin/main","requests.md: NOT approved, spends money"],"note":"nothing approved waits on it; phase 2 is backlog until he decides"},"R287":{"stage":"closed","next":"none","action":"stays reverted; revisit as a stacking candidate under a future performance objective","state":"backlog","verified":"2026-12-04T13:55:11Z","evidence":["e4926fac revert on main and live","research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md","PR#3 comment 7412738946"],"note":"Nathan 12-04: keep reverted, but wants small gains (2-9%) re-tested as part of stacked fixes"},"R288":{"stage":"closed","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["requests.md 12-03: review read, comments acknowledged (7391031051, 7389851309, 7390145781)","research/chatgpt/"],"note":"review complete; no pending ChatGPT request"},"R289":{"stage":"closed","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["requests.md 12-03: review read, comments acknowledged (7391031051, 7389851309, 7390145781)","research/chatgpt/"],"note":"review complete; no pending ChatGPT request"},"R290":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["requests.md 12-03: open; frozen","branch review/wi1-pilot"],"note":"standing reusable review PR, not a pending review; workflow development frozen"},"R21":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["51ed3ffe on origin/main and in live build f2035c71","cd0ba9e4 on origin/main and in live build f2035c71","75049d62 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); stop 2 and visibility fix merged"},"R145":{"stage":"approved","next":"claude","state":"capacity","blocker":"priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once","verified":"2026-12-15T21:03:51Z","evidence":["research/audits/request-audit-2026-12-15.md"],"note":"Nathan 11-24: \"then add it in for relevant species\"; gulping landed for the first group, live check not recorded","action":"Add air gulping to the remaining species (plecos, oto, ADF, axolotl) where the research supports it"},"R148":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["77bd57d4 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R150":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["34b0377c on origin/main and in live build f2035c71","8e70b648 on origin/main and in live build f2035c71","745ff9dc on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R151":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["55ccf7c0 on origin/main and in live build f2035c71","393eac6b on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); status of Nathan's leaf sheets unclear"},"R152":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["58e34327 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R153":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["58e34327 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R154":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["c3e75871 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); unit-2 live check not recorded"},"R155":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["58051039 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); part 1 (share link) only; the public gallery is a later idea, not authorized"},"R156":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["58e34327 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); WM1 12-01 juvenile size line: merge not separately verified"},"R161":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["58e34327 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R163":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["58e34327 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); method page status unclear"},"R165":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["58051039 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R169":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["76977961 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R173":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["3a79739a on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R174":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["1934b9a8 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); Nathan's b8 numbers may still be pending (optional input)"},"R176":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["6533d300 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R177":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["4dcda498 on origin/main and in live build f2035c71","6cbcd7e4 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); angel dorsal remainder open (pre-existing), not authorized"},"R178":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["89dd549c on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R204":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["c7a56040 on origin/main and in live build f2035c71","ba18274c on origin/main and in live build f2035c71","a4e65f81 on origin/main and in live build f2035c71","28fbd364 on origin/main and in live build f2035c71","6e01ea45 on origin/main and in live build f2035c71","6cf80fc2 on origin/main and in live build f2035c71","5c0066c9 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R209":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["6c178745 on origin/main and in live build f2035c71","a8c1d446 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R212":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["d1cdf103 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R216":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["9b44e2a2 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R228":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["5f4832d3 on origin/main and in live build f2035c71","0ba1ff68 on origin/main and in live build f2035c71","9cedf95a on origin/main and in live build f2035c71","93bafbc9 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R231":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["4aadb581 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); CI fix; ledger \"pending deploy check\" is moot"},"R104":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["e2ac1855 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R105":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["44a0a340 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R107":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["8a0c5519 on origin/main and in live build f2035c71","bc649c75 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R109":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["a8019e2d on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R129":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["116d1eea on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); ledger text \"C28 merges\" is stale"},"R132":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["0e6ff51a on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R133":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["5a1ae86d on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R134":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["de17c5ab on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R135":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["de17c5ab on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R136":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["175004f4 on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); ledger text \"C28 merges\" is stale"},"R137":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["f848ffbc on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R138":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["f848ffbc on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R140":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["eaec48bc on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R141":{"stage":"live","next":"none","state":"finished","blocker":null,"verified":"2026-12-03T21:01:35Z","evidence":["eaec48bc on origin/main and in live build f2035c71","2678fe8e on origin/main and in live build f2035c71"],"note":"merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"},"R294":{"stage":"verifying","next":"none","action":"none","state":"finished","blocker":null,"verified":"2026-12-06T00:13:11Z","evidence":["research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md","research/chatgpt/data/PF2-A4-retention/","research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)","fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"],"note":"WeakRef fix shipped c983faf81 (merged; Nathan authorized 12-05)"},"R295":{"stage":"verifying","next":"none","action":"none","state":"finished","blocker":null,"verified":"2026-12-06T00:12:42Z","evidence":["research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md","research/chatgpt/data/PF2-A4-retention/","research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)","fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"],"note":"WeakRef fix shipped c983faf81 (merged; Nathan authorized 12-05)"},"R296":{"stage":"live","next":"none","action":"Nathan 12-14 accepted: look when convenient, report only what looks wrong; silence = fine, rows stay closed (event D-20261214172328-r29uxo)","state":"finished","blocker":null,"verified":"2026-12-15T12:27:45Z","evidence":["all six merged and in live build f2035c71 or later (see each row)","R299 folded in 12-04 (ready/ai1-assistant-b0d72971)","Nathan accept_ai click D-20261214172328-r29uxo 2026-12-14T17:23Z"],"question":"Dogfood and check these six shipped changes on the live site: R35 fish no longer wash out to white; R158 watch mode; R164 fish behavior and tap label; R185 substrate type-then-color picker and clown puke; R186 real substrate brands; R199 3D backgrounds. Anything wrong? Also R299: the plan-backed Haiku assistant (after it deploys: run npm run assistant:bridge, then open the printed link; steps in research/assistant/BRIDGE.md).","recommendation":"Look at each on tanklook.com when convenient; tell me only what looks wrong. Silence means they are fine and the rows stay closed.","reason":"Each is merged and live; only a human look at the visual result is left.","tier":1,"note":"Decision: accepted."},"R299":{"stage":"live","next":"none","action":"none","state":"finished","blocker":null,"verified":"2026-12-08T17:46:01Z","evidence":["ready/ai1-assistant-7165f558","research/assistant/eval-2026-12-04T18-13-41.*","research/assistant/BRIDGE.md"],"note":"12-05: live (7165f558); verification bundled into R296 dogfood"},"R300":{"stage":"implementing","next":"claude","action":"gov20 code queued ready/po1-gov20-f828fe9b0; on live, Nathan dogfoods via R296","state":"background","blocker":null,"verified":"2026-12-06T03:01:48Z","evidence":["gh#5","decisions.md 12-04 row"],"note":"Decision: gov20 only (Nathan 12-06). 12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local.","question":"Which large-tank speed-ups may you try on your own laggy tank: softer image only while orbiting (gov20, +19-23 % in motion), faceted gravel up close (grain8, about +11-24 % planted), shadows off as a setting, smoother settled swimming at more GPU (cad)?","recommendation":"Try gov20 first on your own tank; hold grain8 and cad; shadows-off only as an opt-in setting later. unicache is demoted (frame-time spikes).","reason":"PO1 owner package research/chatgpt/PO1-owner-package-2026-12-05.md, rerun data research/chatgpt/data/PO1-pareto/; ChatGPT reviews 7419480214, 7447568976","tier":"1","objective":"OBJ-po1-pareto"},"R301":{"next":"none","action":"none","state":"finished","stage":"verifying","verified":"2026-12-05T19:29:00Z","blocker":null,"note":"12-05: review fixes landed (9ad3b7d83). Not observed yet: a state update during a running train; CC1 dashboard view"},"R302":{"next":"none","action":"Backlog done and approved (Tier 1, 4 owner decisions, B-10/15/20/21, R309-R311); each remaining Tier 2+ item needs its own objective approval","state":"finished","stage":"verifying","verified":"2026-12-06T02:45:44Z","evidence":["research/sprint-2026-12-04/BACKLOG.md"],"blocker":null},"R303":{"next":"none","action":"none","state":"finished","stage":"implementing","verified":"2026-12-05T23:33:04Z","blocker":null,"note":"12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"},"R304":{"next":"none","action":"none","state":"finished","stage":"implementing","blocker":null,"verified":"2026-12-05T23:34:19Z","note":"12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"},"R305":{"next":"none","action":"none","state":"finished","stage":"implementing","verified":"2026-12-05T23:38:37Z","blocker":null,"note":"12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"},"R307":{"next":"none","action":"RF1 B-21 landed (f216ff06c) and live (build 4586): judgment flag rows 88->41, prey cut-offs labeled estimates. Follow-ups R310/R311. Old failed/rf1-rule-sources-da8a73-3176784e1 is superseded (delete needs Nathan; auto mode refused)","state":"finished","stage":"implementing","verified":"2026-12-06T01:01:05Z","blocker":null},"R306":{"next":"none","action":"B-15 reproduction landed (R306); the rule change it fed became R309, approved 12-05 and live at build 4627","state":"finished","stage":"verifying","verified":"2026-12-06T02:44:09Z","blocker":null},"R308":{"next":"none","action":"none","state":"finished","stage":"implementing","verified":"2026-12-05T23:40:05Z","blocker":null,"note":"12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"},"R309":{"next":"none","action":"Live (build 4627); verification bundled into R296 (not checked on screen by C34)","state":"finished","stage":"implementing","verified":"2026-12-06T02:35:59Z","blocker":null},"R310":{"next":"none","action":"Live (build 4627); verification bundled into R296 (not checked on screen by C34)","state":"finished","stage":"implementing","verified":"2026-12-06T02:37:23Z","blocker":null},"R311":{"next":"none","action":"Live (build 4627); verification bundled into R296 (not checked on screen by C34)","state":"finished","stage":"implementing","verified":"2026-12-06T02:38:42Z","blocker":null},"R313":{"next":"none","action":"B-11/B-22 on main (95d180ff0, 27601f4b7); live checks 5e66dd443; verify items sit in the R296 dogfood row","state":"finished","stage":"implementing","blocker":null,"verified":"2026-12-15T12:29:57Z","note":"B-11 + B-22 landed on main (95d180ff0)","objective":"OBJ-r302-backlog"},"R314":{"next":"none","action":"B-13/B-12 on main (f432ca065, 01badc247); PE1 live check 0b5fadbed; verify items in R296 dogfood row","state":"finished","stage":"implementing","blocker":null,"verified":"2026-12-15T12:31:44Z","objective":"OBJ-r302-backlog"},"R315":{"next":"none","action":"B-16 price override landed; live check 7d01b4884 (build 4746), dogfood row 9a9489370. Closed by C42 from git.","state":"finished","stage":"implementing","blocker":null,"verified":"2026-12-15T18:00:00Z","objective":"OBJ-r302-backlog"},"R316":{"next":"none","action":"FM1 lane work landed on main (B-14 bcf11279e, B-25 88ef1f100, R324 entries merged). Closed by C42 from git.","state":"finished","stage":"implementing","blocker":null,"verified":"2026-12-15T18:00:00Z","objective":"OBJ-r302-backlog"},"R312":{"next":"claude","action":"Standing backlog objective: next items follow the owed-work order of 12-15","state":"capacity","stage":"approved","blocker":"standing objective; was marked executing since 12-06 with no lane","verified":"2026-12-15T21:03:51Z","objective":"OBJ-r302-backlog","evidence":["research/audits/request-audit-2026-12-15.md"]},"R317":{"next":"none","action":"PE1 B-23 stage 1 landed; live check 0b5fadbed (B-12, B-13, B-23 s1 pass). Closed by C42 from git.","state":"finished","stage":"implementing","blocker":null,"verified":"2026-12-15T18:00:00Z","objective":"OBJ-r302-backlog"},"R318":{"next":"nathan","action":"Nathan answers; then keep nitrogen on its old growth classes, test, queue, check live","state":"nathan-decision","stage":"implementing","blocker":null,"verified":"2026-12-16T02:58:06Z","objective":"OBJ-r302-backlog","evidence":["research/audits/request-audit-2026-12-15.md","branch r318-correct a17faa6ad"],"note":"Built on branch r318-correct a17faa6ad, not queued. nitrogen.ts follows the table although the approved report said it would not","question":"OK for plant ratings to mention water temperature, with the nitrogen numbers left as they are today?","decision":"optional"},"R319":{"next":"claude","action":"B-17 queued (ready/pr1-price-override-56896f-01017f697): 4 body-mass rows + space factors refit, matrix diff = all-mbuna floor 45->55, filter 27->44; writeup research/chatgpt/PR1-B17-bodymass-writeup-2026-12-06.md","state":"unverified","stage":"implementing","blocker":null,"verified":"2026-12-06T11:21:06Z"},"R320":{"next":"claude","action":"PR1: B-18 flag-off build + before/after report after B-17","state":"dependency","stage":"implementing","blocker":"R319 first","verified":"2026-12-06T06:48:58Z"},"R321":{"next":"none","action":"HN1: B-19 flag-off after B-11 lands","state":"finished","stage":"implementing","blocker":"R313 lands first","verified":"2026-12-06T11:42:37Z","question":"Turn the B-19 default predation Caution on (flag ?predation, now off)?","recommendation":"Not yet: review the 208-pair list first (research/chatgpt/HN1-B19-predation-lines-2026-12-06.md); carnivore share 0.33 is an assumption","note":"B-19 on by default (D3) landed build 4877; live check of B-11/B-19/B-22 11/11 pass"},"R322":{"next":"claude","action":"School patch is on by default (his D1 yes, 12-06). Speed-coupled tail beat: he asked 12-14 to tone it down; tuned by RV3, check it live","state":"capacity","stage":"merged","blocker":"batched with the R379 live check","verified":"2026-12-15T21:20:22Z","objective":"OBJ-r302-backlog","evidence":["research/requests.md R379 (his review notes, 12-14)"]},"R323":{"next":"none","action":"B-25 (88ef1f100) and B-14 (bcf11279e) on main; B-24/27/26 entry merged by the train. Closed by C42 from git.","state":"finished","stage":"implementing","blocker":null,"verified":"2026-12-15T18:00:00Z","objective":"OBJ-r302-backlog"},"R324":{"next":"none","action":"B-30/B-31 merged, B-32 writeup f782c5b2f on main. Closed by C42 from git.","state":"finished","stage":"implementing","blocker":null,"verified":"2026-12-15T18:00:00Z","objective":"OBJ-r302-backlog"},"R325":{"next":"none","action":"B-33 measured and report landed (PO1-B33-cadence-2026-12-06.md); background job finished. Closed by C42 from git.","state":"finished","stage":"implementing","blocker":null,"verified":"2026-12-15T18:00:00Z","objective":"OBJ-r302-backlog"},"R326":{"next":"claude","action":"Panda cory: \"scoot is good, but they are a bit too active in general\" (12-14). Tuned by RV3; check live, then bring one default yes or no","state":"capacity","stage":"merged","blocker":"batched with the R379 live check","verified":"2026-12-15T21:20:22Z","evidence":["research/programs/behavior.md: R326 prep section (cost, post-LO1 trace)","research/requests.md R379 (his review notes, 12-14)","research/screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg"],"objective":"OBJ-behavior"},"R327":{"next":"claude","action":"Glide, levels, stress spacing: \"looks right\" (12-14). Bring the defaults as one question after the R379 live check","state":"capacity","stage":"merged","blocker":"batched with the R379 live check","verified":"2026-12-15T21:20:22Z","objective":"OBJ-locomotion","evidence":["research/requests.md R379 (his review notes, 12-14)"]},"R328":{"next":"claude","action":"Oscar strike: he watched and \"He just didnt do it\"; mouth breathing to tone down. Tuned by RV3; confirm live that the strike shows, then ask again","state":"capacity","stage":"merged","blocker":"batched with the R379 live check","verified":"2026-12-15T21:20:22Z","objective":"OBJ-articulation","evidence":["research/requests.md R379 (his review notes, 12-14)"]},"R329":{"next":"unknown","action":"","state":"unverified","stage":"implementing","blocker":null,"verified":"2026-12-15T21:03:51Z","question":"Lower-end performance target: which hardware should TankLook stay smooth on (e.g. a 5-year-old laptop with integrated graphics, a mid phone, or only desktop PCs)?","recommendation":"Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer.","objective":"OBJ-performance","note":"Decision: Nathan 12-06: provisional minimum-supported targets (Iris Xe i5-1135G7 / M1 / A54 / iPhone 11 / Tab A9+ / iPad 9; UHD 620 stretch); typical 30 FPS, stress 20 FPS, p95 <=50/<=75 ms; research/programs/hardware-targets.md. 12-15 audit: was marked executing since 12-06; no PX1 lane found running, what remains is not checked","evidence":["research/audits/request-audit-2026-12-15.md"]},"R330":{"next":"chatgpt","action":"Research request files research/programs/requests/RR-*.md; answers as GitHub issues (template Research answer, label research)","state":"background","stage":"implementing","blocker":null,"verified":"2026-12-06T11:26:09Z","objective":"OBJ-research"},"R387":{"next":"nathan","action":"Nathan picks the door gap; then merge, test, queue, check live","state":"nathan-decision","stage":"implementing","blocker":null,"verified":"2026-12-16T02:58:06Z","objective":"OBJ-visual-realism","evidence":["branch er1-room-form 650297e9e","research/programs/visual-realism.md","branch er1-room-form 5b90fab2f"],"note":"Review R387-result-1 processed. Built on branch er1-room-form 5b90fab2f, not queued","question":"Ship the new room look with the soft door gap, or without it?","decision":"optional"},"R386":{"next":"claude","state":"executing","stage":"approved","blocker":null,"action":"Keep tree build in stages (lane r386-keep-tree): stage A queued; stage B (guard) after A lands; stage C card after B; flag off until result review","verified":"2026-12-16T15:14:09Z","tier":1,"evidence":["research/design/R386-keep-tree.md","research/design/R386-plan-1-review-2026-12-15.md","research/decisions.md 12-16 row: Nathan \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0, 2026-12-16T12:37:30Z, answering C43 question 2: build the Keep tree as corrected and pictured)"]},"R268":{"next":"none","state":"finished","stage":"live","blocker":null,"action":"Live in build 5867, seen on the live site","evidence":["research/screens/C42/live-r268-b5867.jpg"],"verified":"2026-12-16T01:20:32Z","note":"No gear clips the stand. On a 36 in half-open cabinet the CO2 cylinder stands beside it: canister and cylinder side by side need 14 in, the closed side has 13"},"R369":{"next":"none","state":"finished","stage":"live","blocker":null,"action":"Live in build 5864, seen on the live site","evidence":["research/screens/C42/live-r369-b5864.jpg"],"verified":"2026-12-16T01:20:32Z","note":"Stalks taper into the leaf; leaves keep their places"},"R267":{"next":"claude","state":"capacity","stage":"approved","action":"Delete the pre-build-B fish models: re-plan OM1 on current main (failed 4 times 12-02; a half-landed part caused R388), keep every saved tank loading","blocker":"priority 3 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once","evidence":["research/audits/request-audit-2026-12-15.md"],"verified":"2026-12-15T21:03:51Z"},"R210":{"next":"claude","state":"capacity","stage":"approved","action":"Add the ethogram prompt step to scripts/sheet-queue.py and PIPELINE.md (BH1 settled 11-28, the wait is over)","blocker":"priority 6 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once","evidence":["research/audits/request-audit-2026-12-15.md"],"verified":"2026-12-15T21:03:51Z"},"R180":{"next":"claude","state":"capacity","stage":"approved","action":"Hang-on-back filter on polygon tanks: reproduce the snap-back, then fix","blocker":"priority 1 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once","evidence":["research/audits/request-audit-2026-12-15.md"],"verified":"2026-12-15T21:03:51Z"},"R273":{"next":"claude","state":"capacity","stage":"approved","action":"Rocks rest on a minimum contact area (VH): port the 65a661d85 diagnostic, then the rule","blocker":"priority 2 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once","evidence":["research/audits/request-audit-2026-12-15.md"],"verified":"2026-12-15T21:03:51Z"},"R389":{"next":"none","state":"finished","stage":"live","action":"","blocker":null,"verified":"2026-12-15T21:03:51Z"},"R388":{"next":"none","state":"finished","stage":"live","action":"","blocker":null,"verified":"2026-12-15T21:03:51Z"},"R390":{"next":"none","state":"finished","stage":"live","action":"","blocker":null,"verified":"2026-12-15T21:16:36Z","evidence":["research/screens/R390/live-5785-filtered.png"]},"R168":{"next":"nathan","state":"nathan-decision","stage":"proposed","decision":"optional","action":"answer the question","question":"Final name: Urquarium, as you said on 11-26, or YourArium, whose domain you bought on 11-09?","recommendation":"Pick before the first public post. YourArium has the domain; whether an Urquarium domain is free was not checked.","reason":"11-09 he chose Yourarium, 11-26 \"I think we are going with Urquarium\"; asked again 12-15","tier":1,"verified":"2026-12-15T22:14:00Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R98":{"next":"nathan","state":"nathan-decision","stage":"proposed","decision":"optional","action":"answer the question","question":"Should all the gear be redrawn from product photos? You put this on hold 11-18 to revisit that Friday.","recommendation":"Not now: do it after the room and stand realism work.","reason":"hold lapsed 11-20 with nobody asking; about 94 visible looks","tier":1,"verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R188":{"next":"nathan","state":"nathan-decision","stage":"proposed","decision":"optional","action":"answer the question","question":"You suggested rebuilding more plants the way the swords were rebuilt. Start with one, the Java fern?","recommendation":"Yes, after the room look lands.","reason":"his words 11-27: \"Maybe we could do this with other plants next\"","tier":1,"verified":"2026-12-15T22:14:00Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R189":{"next":"nathan","state":"nathan-decision","stage":"proposed","decision":"optional","action":"answer the question","question":"You called standing apart from Aquascaper Studio a code red. Start a short study of it now?","recommendation":"Yes: a one-page comparison and what to lead with.","reason":"his words 11-27: \"code red need for differentiation\"; only his verdicts were recorded","tier":1,"verified":"2026-12-15T22:14:00Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R167":{"next":"nathan","state":"nathan-decision","stage":"proposed","decision":"optional","action":"answer the question","question":"Which competitor screens looked too alike to you? (first of eight questions in research/ai-tells/audit.md section 5)","recommendation":"Answer only the first; the rest can follow from it.","reason":"audit finished, questions never put to him plainly","tier":1,"verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R205":{"next":"claude","state":"unverified","stage":"verifying","action":"Sheets are made (20 of 20 folders have images) and 16 species are live; find out why blackghost, lionfish, picasso and pictus are not","tier":1,"verified":"2026-12-15T22:14:00Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"],"note":"Question withdrawn 12-15: he already ran the queue"},"R206":{"next":"claude","state":"unverified","stage":"verifying","action":"Sheets are made (20 of 20 folders have images) and 9 species are live; find out why the other 11 are not","tier":1,"verified":"2026-12-15T22:14:00Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"],"note":"Question withdrawn 12-15: he already ran the queue"},"R237":{"next":"nathan","state":"nathan-decision","stage":"proposed","decision":"optional","action":"answer the question","question":"You asked for new sucker-mouth models. Will you run the belly-view sheets for the oto, Siamese algae eater and common pleco?","recommendation":"Yes, one ChatGPT session when convenient; nothing can be rebuilt without them.","reason":"bristlenose method done first","tier":1,"verified":"2026-12-15T22:14:00Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R239":{"next":"claude","state":"capacity","stage":"proposed","action":"Fin motion and ray shading: authorized 12-01 (\"i would like to try all of what you said\"). Check what later fin work covered, then do the rest","tier":1,"verified":"2026-12-15T21:14:40Z","blocker":"owed-work order 12-15: Nathan \"Do not restart all neglected work simultaneously\"","evidence":["research/audits/request-audit-2026-12-15.md","research/requests.md"]},"R275":{"next":"claude","state":"unverified","stage":"verifying","action":"Compare the IV1 gap list with what IV2 rebuilt on 12-02 (hermit crab, snails, anemone); ask only if a gap is left","tier":1,"verified":"2026-12-15T22:14:00Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"],"note":"Question withdrawn 12-15: it was stale, IV2 rebuilt the hermit crab and snails after it was asked"},"R347":{"next":"claude","state":"capacity","stage":"approved","action":"Correct the QA1 writeup: the other-tab recovery copy goes after a retry; no data is lost","tier":3,"verified":"2026-12-15T22:14:00Z","blocker":"priority after the owed-work order: a one-line document correction, batched with the next docs change","evidence":["research/audits/request-audit-2026-12-15.md"],"note":"Coordinator decision 12-15: the code already does this and no data is lost, so only the document changes"},"R279":{"next":"nathan","state":"nathan-decision","stage":"proposed","decision":"optional","action":"answer the question","question":"Look at the quick-turn trial for danio-type fish (off by default) and say keep or drop?","recommendation":"Look at it together with the R326 to R328 movement decisions.","reason":"built 12-03","tier":1,"verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R277":{"next":"none","state":"superseded","stage":"closed","action":"","note":"superseded by R326, not dropped (reader check 12-15)","verified":"2026-12-16T12:29:30Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R143":{"next":"claude","state":"capacity","stage":"approved","action":"Apply the six onboarding rules to the older species together with R142; multi-angle photos missing for the 8 marine fish","blocker":"owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"","verified":"2026-12-15T21:03:51Z","evidence":["research/audits/request-audit-2026-12-15.md"]},"R190":{"next":"claude","state":"capacity","stage":"implementing","action":"Remaining Behind Glass cues: moss on rock and wood, denser planting, small-fish school at the back (depth haze needs his side-by-side yes)","blocker":"owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"","verified":"2026-12-15T21:03:51Z","evidence":["research/audits/request-audit-2026-12-15.md"]},"R272":{"next":"claude","state":"capacity","stage":"implementing","action":"Water depth colour (V18): APPROVED on by default, Nathan 12-03 \"i approved it\". Check in moving water and on a blackwater tank, then turn it on","blocker":"first water item after the room look lands (same files)","verified":"2026-12-15T21:14:40Z","evidence":["research/audits/request-audit-2026-12-15.md","research/decisions.md"]},"R348":{"next":"claude","state":"capacity","stage":"approved","action":"Discover preview header shows the old cost without saying so: label it","blocker":"owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"","verified":"2026-12-15T21:03:51Z","evidence":["research/audits/request-audit-2026-12-15.md"]},"R215":{"next":"claude","state":"executing","stage":"implementing","action":"Room realism continues as R387 (ER1 room form study); RR4 to RR6 are folded into it","objective":"OBJ-visual-realism","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R373":{"next":"nathan","state":"nathan-decision","stage":"verifying","action":"his answers, then the Water build (QA40), then the result review before any default change","verified":"2026-12-15T22:27:25Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md","research/chatgpt/QA40-care-needs-water-table-2026-12-15.md"],"decision":"optional","question":"Try the new System Evaluation at tanklook.com/?checkmgr=1: does it work for you, or what should change? And should the Water rules, wording fixes and the puffer block be built?","recommendation":"Build the Water table as written and stop offering the puffer as a fit. The new screen becomes the default only after his yes and the ChatGPT result review.","note":"Live check done on build 5817. Green spotted puffer shows as a plain fit in a large freshwater tank."},"R379":{"next":"claude","state":"capacity","stage":"merged","action":"Live check of the RV3 movement tuning and tap marker on tanklook.com","blocker":"one scripted browser check, batched with the next live checks","verified":"2026-12-15T21:03:51Z","evidence":["research/audits/request-audit-2026-12-15.md"]},"R380":{"next":"claude","state":"capacity","stage":"merged","action":"Live check of the RV3 movement tuning and tap marker on tanklook.com","blocker":"one scripted browser check, batched with the next live checks","verified":"2026-12-15T21:03:51Z","evidence":["research/audits/request-audit-2026-12-15.md"]},"R353":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: gudgeon fix and QA22 correction landed (build 5761); whether the sweep of other models is complete is not checked","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R381":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: PV1 investigation: outcome not checked","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R385":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: part of the review communication work; whether both points landed is not checked","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R331":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: standing plant texture objective; what remains is not checked","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R171":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: stone landed under R213; sand and gear finish not found; from a strategy review, his yes not found","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R172":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: lazy loading landed; the 800 KB target is not met; his yes to that target not found","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R170":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: offered, his pick not found","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R175":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: offered, his pick not found","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R207":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: not determined","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R238":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: not determined","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R252":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: list kept by BH2, remaining items not determined","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R332":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: not determined","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R42":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: no commit under its number, not determined","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R283":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: deferred until measured; ChatGPT spec, no yes from Nathan","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R284":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: deferred until measured; ChatGPT spec, no yes from Nathan","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R286":{"next":"unknown","state":"unverified","stage":"proposed","action":"","note":"12-15 audit: measurement-gated; may have been dropped by the PO1 work","verified":"2026-12-15T21:03:51Z","blocker":null,"evidence":["research/audits/request-audit-2026-12-15.md"]},"R391":{"next":"chatgpt","state":"chatgpt-review","stage":"verifying","action":"Nathan carries the R391-result-1 file to ChatGPT; then process the findings","tier":1,"blocker":"waiting for the one result review of both halves","verified":"2026-12-15T22:52:48Z","evidence":["research/audits/R391-plan-2-review-2026-12-15.md","research/audits/accounting-rule-plan-2026-12-15.md","research/decisions.md"],"note":"Public half on main as 9a2b78be2 (build 5839), frozen until the review is back"},"R392":{"next":"none","state":"finished","stage":"live","action":"Live in build 5867, seen on the live site","blocker":null,"tier":1,"verified":"2026-12-16T01:20:32Z","evidence":["research/screens/C42/live-r392-b5867.jpg"],"note":"The choice and price now survive save and load (lost on reload in build 5857)"},"R393":{"next":"nathan","state":"nathan-decision","stage":"proposed","decision":"optional","action":"answer the question","question":"The app works only partly without internet: after one online visit it reopens with saved tanks, but sections never opened and fish never seen are missing. Build a full offline mode?","recommendation":"Not now; later, with an app-store style install.","reason":"tested 12-08; his yes or no was never given","tier":1,"blocker":null,"verified":"2026-12-15T21:14:40Z","evidence":["HANDOFF-archive.md"]},"R395":{"next":"claude","action":"R391 correction round (our half queued as c43-232c5d939, SWP4 half done); research pace via QA40 (RR-CN-2 after Water live); decision list answered 12-16","state":"executing","stage":"approved","verified":"2026-12-16T13:54:42Z"},"R398":{"next":"claude","action":"Generic equipment names carry size and type (lane r398-generic-names)","state":"executing","stage":"approved","verified":"2026-12-16T13:56:31Z"}},"synced":"2026-12-15T16:22:22.955Z","objectives":[{"id":"OBJ-r302-backlog","title":"Reviewed R302 sprint backlog as a standing development objective (R312)","state":"active","criteria":"research/decisions.md#12-06 R312; research/requests.md R312"},{"id":"OBJ-po1-pareto","title":"Large-tank performance and visual-quality Pareto pilot, gov20 only (R300, gh#5)","state":"active","criteria":"research/requests.md R300; github issue #5","accountable":"local_5a334d8d-d329-4548-b3ce-58cbab778aae"},{"id":"OBJ-behavior","title":"Program 1: species-specific animal behavior (R326)","state":"active","criteria":"research/programs/PROGRAMS.md"},{"id":"OBJ-locomotion","title":"Program 2: general locomotion and movement realism (R327)","state":"active","criteria":"research/programs/PROGRAMS.md"},{"id":"OBJ-articulation","title":"Program 3: mouth, jaw, gill, fin and anatomical articulation (R328)","state":"active","criteria":"research/programs/articulation-decisions.md"},{"id":"OBJ-performance","title":"Program 4: performance and frame rate on the provisional hardware targets (R329)","state":"active","criteria":"research/programs/hardware-targets.md"},{"id":"OBJ-research","title":"ChatGPT biological research backlog and hourly answer pipeline (R330, R333)","state":"active","criteria":"research/programs/research-backlog.md"},{"id":"OBJ-plant-visual","title":"Plant visual completeness: finish the aquatic plant texture library (R331)","state":"active","criteria":"research/programs/plant-visual.md"},{"id":"OBJ-fish-detail","title":"Fish detail by size: larger fish get proportionally more detail and compute (R332)","state":"active","criteria":"research/programs/fish-detail-allocation.md"},{"id":"OBJ-visual-realism","title":"Program 5: visual realism of the whole rendered scene at acceptable cost (R387)","state":"active","criteria":"research/programs/visual-realism.md","accountable":"local_dbfb7faa-7bce-426d-977f-88f5f996830f"}]}
+{
+  "schema": "research/workflow.md#current-state-fields",
+  "generated": "2026-12-03T21:01:35Z",
+  "entries": {
+    "R23": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "research/screens/live1994",
+        "requests.md note: LIVE 1994 checked 11-13"
+      ],
+      "note": "closure candidate: live 1994 checked 11-13 (earlier 1950 shot was inconclusive, superseded)"
+    },
+    "R25": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "fb945055 on origin/main and in live build f2035c71",
+        "727726a4 on origin/main and in live build f2035c71",
+        "research/screens/live1950",
+        "requests.md note: LIVE 1950 checked 11-13"
+      ],
+      "note": "manual drag in the live UI and 3D backdrop on bow/poly tanks were never separately verified"
+    },
+    "R26": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "research/screens/cp1",
+        "research/screens/live1950",
+        "requests.md note: LIVE 1950 checked 11-13"
+      ],
+      "note": "closed on live check"
+    },
+    "W13": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "e97c5343 commit msg: Nathan 11-16 \"W13 yes\""
+      ],
+      "note": "question answered 11-16 (yes); the W-table row is stale; whether the glass solver landed is tracked elsewhere (R103/GS1), not verified here"
+    },
+    "R27": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "R65 row in Closed table (flip default, lane UF1)",
+        "requests.md note: Nathan 11-14 likes new UI, 11-15 \"yea lets go ahead\"",
+        "19 commits on origin/main mention R27"
+      ],
+      "note": "multi-lane epic; later phases carry their own R-ids; no single next action"
+    },
+    "R35": {
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-04T13:57:14Z",
+      "evidence": [
+        "5340c28a on origin/main and in live build f2035c71",
+        "89063b43 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
+    },
+    "R158": {
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-04T13:57:14Z",
+      "evidence": [
+        "c3e75871 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
+    },
+    "R164": {
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-04T13:57:14Z",
+      "evidence": [
+        "c3e75871 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
+    },
+    "R185": {
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-04T13:57:14Z",
+      "evidence": [
+        "039c892e on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
+    },
+    "R186": {
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-04T13:57:14Z",
+      "evidence": [
+        "039c892e on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
+    },
+    "R199": {
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-04T13:57:14Z",
+      "evidence": [
+        "070b8f51 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and in the live build; bundled into R296 (one dogfood task for Nathan, no per-item rows)"
+    },
+    "R162": {
+      "stage": "held",
+      "next": "none",
+      "state": "backlog",
+      "blocker": "cold-phone goal not met (26.6 s LTE cpu4); no approved follow-up lane recorded",
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58051039 (FD unit 2) merged, in live build",
+        "requests.md 2026-11-30 sweep"
+      ],
+      "note": "units 1-2 merged; the unmet boot-time goal is not an authorized task today"
+    },
+    "R217": {
+      "stage": "held",
+      "next": "none",
+      "state": "backlog",
+      "blocker": "Nathan 2026-11-30: disregard for now (3 fps tank file); PARKED",
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "3062caee on origin/main and in live build f2035c71",
+        "requests.md 2026-11-30 sweep"
+      ]
+    },
+    "R202": {
+      "stage": "implementing",
+      "next": "unknown",
+      "state": "unverified",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "590154a5 on origin/main and in live build f2035c71",
+        "a1b35fb6 on origin/main and in live build f2035c71",
+        "requests.md: several listed shas not on main by id"
+      ],
+      "note": "many SO1/SO2 species landed; cannot say all 20 did without a species-by-species diff"
+    },
+    "R220": {
+      "stage": "approved",
+      "next": "unknown",
+      "state": "unverified",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "cf8116cb on origin/main and in live build f2035c71",
+        "11cf71df on origin/main and in live build f2035c71",
+        "requests.md: model refresh (FP1) not done"
+      ],
+      "note": "look fixes merged; the model refresh Nathan mentioned has no recorded authorization or lane"
+    },
+    "R221": {
+      "stage": "live",
+      "next": "unknown",
+      "state": "unverified",
+      "blocker": null,
+      "verified": "2026-12-04T17:57:56Z",
+      "evidence": [
+        "31c56457 on origin/main and in live build f2035c71",
+        "BH3 behavior stack commits on origin/main"
+      ],
+      "note": "kuhli fix was gated behind ?bh until S2-S4 merged; the behavior stack has since landed but whether it is default was not checked"
+    },
+    "R142": {
+      "stage": "approved",
+      "next": "claude",
+      "state": "capacity",
+      "blocker": "priority 4 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "note": "Nathan: \"yes, after the RX1 merge\" (requests.md R142); batch 1 (5 species) landed",
+      "action": "Backfill the rest of the older species (batch 1 of 5 species landed)"
+    },
+    "R7": {
+      "stage": "closed",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "verified": "2026-12-04T13:55:11Z",
+      "evidence": [
+        "e97c5343 commit msg: Nathan 11-16 \"R7 keep Habitat\"",
+        "requests.md 2026-11-30: stays waiting"
+      ],
+      "note": "closed by Nathan 12-04 in chat"
+    },
+    "R9": {
+      "stage": "closed",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "verified": "2026-12-04T13:55:11Z",
+      "evidence": [
+        "1bfbc99f on origin/main and in live build f2035c71",
+        "fc1412f4 on origin/main and in live build f2035c71",
+        "e97c5343 commit msg: \"R9 fine\" 11-16",
+        "requests.md 2026-11-30: stays waiting"
+      ],
+      "note": "closed by Nathan 12-04 in chat"
+    },
+    "R166": {
+      "stage": "proposed",
+      "next": "none",
+      "action": "deferred by Nathan 12-04; fill research/competitors/dogfood-sheet.md when he next dogfoods a competitor",
+      "state": "backlog",
+      "verified": "2026-12-04T13:55:11Z",
+      "evidence": [
+        "research/competitors/dogfood-sheet.md",
+        "requests.md: sheet ready; waiting on Nathan"
+      ]
+    },
+    "R229": {
+      "stage": "held",
+      "next": "none",
+      "action": "LM2 light tuning HELD as experimental; lands only if Nathan explicitly accepts the failed criterion. Open work: record actual watts/channel output/geometry/mounting height with meter readings; treat the 11 other-meter rows as comparison, not blind validation; judge the edge-brightness map separately with lateral readings or matched screenshots; do not reinstate wallW 0.1 for visual continuity",
+      "state": "backlog",
+      "verified": "2026-12-04T16:23:27Z",
+      "evidence": [
+        "PR#3 comment 7416407192 (ChatGPT review of 59acb1df: acceptance failed, 39.0% vs 25%)",
+        "research/light/lm2-criterion.md",
+        "failed/ready entry was example-lock rows (tech.test.ts:164, gearFilters.test.ts:84)"
+      ],
+      "note": "12-04: review complete; hold applied per Nathan (no further waiting question)"
+    },
+    "R281": {
+      "stage": "proposed",
+      "next": "none",
+      "action": "parked by Nathan 12-04 until more of the program is built and current issues are fixed; no provider, cap or hosting decision needed until he reopens it",
+      "state": "backlog",
+      "verified": "2026-12-04T13:58:08Z",
+      "evidence": [
+        "45b42b14 (phase 1: command boundary) on origin/main",
+        "requests.md: NOT approved, spends money"
+      ],
+      "note": "nothing approved waits on it; phase 2 is backlog until he decides"
+    },
+    "R287": {
+      "stage": "closed",
+      "next": "none",
+      "action": "stays reverted; revisit as a stacking candidate under a future performance objective",
+      "state": "backlog",
+      "verified": "2026-12-04T13:55:11Z",
+      "evidence": [
+        "e4926fac revert on main and live",
+        "research/chatgpt/LZ1-A3-lazy-anatomy-writeup-2026-12-03.md",
+        "PR#3 comment 7412738946"
+      ],
+      "note": "Nathan 12-04: keep reverted, but wants small gains (2-9%) re-tested as part of stacked fixes"
+    },
+    "R288": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "requests.md 12-03: review read, comments acknowledged (7391031051, 7389851309, 7390145781)",
+        "research/chatgpt/"
+      ],
+      "note": "review complete; no pending ChatGPT request"
+    },
+    "R289": {
+      "stage": "closed",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "requests.md 12-03: review read, comments acknowledged (7391031051, 7389851309, 7390145781)",
+        "research/chatgpt/"
+      ],
+      "note": "review complete; no pending ChatGPT request"
+    },
+    "R290": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "requests.md 12-03: open; frozen",
+        "branch review/wi1-pilot"
+      ],
+      "note": "standing reusable review PR, not a pending review; workflow development frozen"
+    },
+    "R21": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "51ed3ffe on origin/main and in live build f2035c71",
+        "cd0ba9e4 on origin/main and in live build f2035c71",
+        "75049d62 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); stop 2 and visibility fix merged"
+    },
+    "R145": {
+      "stage": "approved",
+      "next": "claude",
+      "state": "capacity",
+      "blocker": "priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "note": "Nathan 11-24: \"then add it in for relevant species\"; gulping landed for the first group, live check not recorded",
+      "action": "Add air gulping to the remaining species (plecos, oto, ADF, axolotl) where the research supports it"
+    },
+    "R148": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "77bd57d4 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R150": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "34b0377c on origin/main and in live build f2035c71",
+        "8e70b648 on origin/main and in live build f2035c71",
+        "745ff9dc on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R151": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "55ccf7c0 on origin/main and in live build f2035c71",
+        "393eac6b on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); status of Nathan's leaf sheets unclear"
+    },
+    "R152": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R153": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R154": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "c3e75871 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); unit-2 live check not recorded"
+    },
+    "R155": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58051039 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); part 1 (share link) only; the public gallery is a later idea, not authorized"
+    },
+    "R156": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); WM1 12-01 juvenile size line: merge not separately verified"
+    },
+    "R161": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R163": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58e34327 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); method page status unclear"
+    },
+    "R165": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "58051039 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R169": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "76977961 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R173": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "3a79739a on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R174": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "1934b9a8 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); Nathan's b8 numbers may still be pending (optional input)"
+    },
+    "R176": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "6533d300 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R177": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "4dcda498 on origin/main and in live build f2035c71",
+        "6cbcd7e4 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); angel dorsal remainder open (pre-existing), not authorized"
+    },
+    "R178": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "89dd549c on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R204": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "c7a56040 on origin/main and in live build f2035c71",
+        "ba18274c on origin/main and in live build f2035c71",
+        "a4e65f81 on origin/main and in live build f2035c71",
+        "28fbd364 on origin/main and in live build f2035c71",
+        "6e01ea45 on origin/main and in live build f2035c71",
+        "6cf80fc2 on origin/main and in live build f2035c71",
+        "5c0066c9 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R209": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "6c178745 on origin/main and in live build f2035c71",
+        "a8c1d446 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R212": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "d1cdf103 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R216": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "9b44e2a2 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R228": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "5f4832d3 on origin/main and in live build f2035c71",
+        "0ba1ff68 on origin/main and in live build f2035c71",
+        "9cedf95a on origin/main and in live build f2035c71",
+        "93bafbc9 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R231": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "4aadb581 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); CI fix; ledger \"pending deploy check\" is moot"
+    },
+    "R104": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "e2ac1855 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R105": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "44a0a340 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R107": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "8a0c5519 on origin/main and in live build f2035c71",
+        "bc649c75 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R109": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "a8019e2d on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R129": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "116d1eea on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); ledger text \"C28 merges\" is stale"
+    },
+    "R132": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "0e6ff51a on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R133": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "5a1ae86d on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R134": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "de17c5ab on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R135": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "de17c5ab on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R136": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "175004f4 on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot); ledger text \"C28 merges\" is stale"
+    },
+    "R137": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "f848ffbc on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R138": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "f848ffbc on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R140": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "eaec48bc on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R141": {
+      "stage": "live",
+      "next": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-03T21:01:35Z",
+      "evidence": [
+        "eaec48bc on origin/main and in live build f2035c71",
+        "2678fe8e on origin/main and in live build f2035c71"
+      ],
+      "note": "merged and deployed; no live screenshot recorded (ledger closes on a live screenshot)"
+    },
+    "R294": {
+      "stage": "verifying",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-06T00:13:11Z",
+      "evidence": [
+        "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
+        "research/chatgpt/data/PF2-A4-retention/",
+        "research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)",
+        "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
+      ],
+      "note": "WeakRef fix shipped c983faf81 (merged; Nathan authorized 12-05)"
+    },
+    "R295": {
+      "stage": "verifying",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-06T00:12:42Z",
+      "evidence": [
+        "research/chatgpt/PF2-A4-retention-attribution-writeup-2026-12-04.md",
+        "research/chatgpt/data/PF2-A4-retention/",
+        "research/chatgpt/PF2-A4-retention-review-packet-2026-12-04.md (review/wi1-pilot)",
+        "fix commit 4afa4a56 on branch claude/pf2-a4-gear-live"
+      ],
+      "note": "WeakRef fix shipped c983faf81 (merged; Nathan authorized 12-05)"
+    },
+    "R296": {
+      "stage": "live",
+      "next": "none",
+      "action": "Nathan 12-14 accepted: look when convenient, report only what looks wrong; silence = fine, rows stay closed (event D-20261214172328-r29uxo)",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-15T12:27:45Z",
+      "evidence": [
+        "all six merged and in live build f2035c71 or later (see each row)",
+        "R299 folded in 12-04 (ready/ai1-assistant-b0d72971)",
+        "Nathan accept_ai click D-20261214172328-r29uxo 2026-12-14T17:23Z"
+      ],
+      "question": "Dogfood and check these six shipped changes on the live site: R35 fish no longer wash out to white; R158 watch mode; R164 fish behavior and tap label; R185 substrate type-then-color picker and clown puke; R186 real substrate brands; R199 3D backgrounds. Anything wrong? Also R299: the plan-backed Haiku assistant (after it deploys: run npm run assistant:bridge, then open the printed link; steps in research/assistant/BRIDGE.md).",
+      "recommendation": "Look at each on tanklook.com when convenient; tell me only what looks wrong. Silence means they are fine and the rows stay closed.",
+      "reason": "Each is merged and live; only a human look at the visual result is left.",
+      "tier": 1,
+      "note": "Decision: accepted."
+    },
+    "R299": {
+      "stage": "live",
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "blocker": null,
+      "verified": "2026-12-08T17:46:01Z",
+      "evidence": [
+        "ready/ai1-assistant-7165f558",
+        "research/assistant/eval-2026-12-04T18-13-41.*",
+        "research/assistant/BRIDGE.md"
+      ],
+      "note": "12-05: live (7165f558); verification bundled into R296 dogfood"
+    },
+    "R300": {
+      "stage": "implementing",
+      "next": "claude",
+      "action": "gov20 code queued ready/po1-gov20-f828fe9b0; on live, Nathan dogfoods via R296",
+      "state": "background",
+      "blocker": null,
+      "verified": "2026-12-06T03:01:48Z",
+      "evidence": [
+        "gh#5",
+        "decisions.md 12-04 row"
+      ],
+      "note": "Decision: gov20 only (Nathan 12-06). 12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local.",
+      "question": "Which large-tank speed-ups may you try on your own laggy tank: softer image only while orbiting (gov20, +19-23 % in motion), faceted gravel up close (grain8, about +11-24 % planted), shadows off as a setting, smoother settled swimming at more GPU (cad)?",
+      "recommendation": "Try gov20 first on your own tank; hold grain8 and cad; shadows-off only as an opt-in setting later. unicache is demoted (frame-time spikes).",
+      "reason": "PO1 owner package research/chatgpt/PO1-owner-package-2026-12-05.md, rerun data research/chatgpt/data/PO1-pareto/; ChatGPT reviews 7419480214, 7447568976",
+      "tier": "1",
+      "objective": "OBJ-po1-pareto"
+    },
+    "R301": {
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "stage": "verifying",
+      "verified": "2026-12-05T19:29:00Z",
+      "blocker": null,
+      "note": "12-05: review fixes landed (9ad3b7d83). Not observed yet: a state update during a running train; CC1 dashboard view"
+    },
+    "R302": {
+      "next": "none",
+      "action": "Backlog done and approved (Tier 1, 4 owner decisions, B-10/15/20/21, R309-R311); each remaining Tier 2+ item needs its own objective approval",
+      "state": "finished",
+      "stage": "verifying",
+      "verified": "2026-12-06T02:45:44Z",
+      "evidence": [
+        "research/sprint-2026-12-04/BACKLOG.md"
+      ],
+      "blocker": null
+    },
+    "R303": {
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "stage": "implementing",
+      "verified": "2026-12-05T23:33:04Z",
+      "blocker": null,
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
+    },
+    "R304": {
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-05T23:34:19Z",
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
+    },
+    "R305": {
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "stage": "implementing",
+      "verified": "2026-12-05T23:38:37Z",
+      "blocker": null,
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
+    },
+    "R307": {
+      "next": "none",
+      "action": "RF1 B-21 landed (f216ff06c) and live (build 4586): judgment flag rows 88->41, prey cut-offs labeled estimates. Follow-ups R310/R311. Old failed/rf1-rule-sources-da8a73-3176784e1 is superseded (delete needs Nathan; auto mode refused)",
+      "state": "finished",
+      "stage": "implementing",
+      "verified": "2026-12-06T01:01:05Z",
+      "blocker": null
+    },
+    "R306": {
+      "next": "none",
+      "action": "B-15 reproduction landed (R306); the rule change it fed became R309, approved 12-05 and live at build 4627",
+      "state": "finished",
+      "stage": "verifying",
+      "verified": "2026-12-06T02:44:09Z",
+      "blocker": null
+    },
+    "R308": {
+      "next": "none",
+      "action": "none",
+      "state": "finished",
+      "stage": "implementing",
+      "verified": "2026-12-05T23:40:05Z",
+      "blocker": null,
+      "note": "12-05: live (build 4566); on-screen check by C34 for R304 Keep/Discard + reload; remaining verification bundled into R296"
+    },
+    "R309": {
+      "next": "none",
+      "action": "Live (build 4627); verification bundled into R296 (not checked on screen by C34)",
+      "state": "finished",
+      "stage": "implementing",
+      "verified": "2026-12-06T02:35:59Z",
+      "blocker": null
+    },
+    "R310": {
+      "next": "none",
+      "action": "Live (build 4627); verification bundled into R296 (not checked on screen by C34)",
+      "state": "finished",
+      "stage": "implementing",
+      "verified": "2026-12-06T02:37:23Z",
+      "blocker": null
+    },
+    "R311": {
+      "next": "none",
+      "action": "Live (build 4627); verification bundled into R296 (not checked on screen by C34)",
+      "state": "finished",
+      "stage": "implementing",
+      "verified": "2026-12-06T02:38:42Z",
+      "blocker": null
+    },
+    "R313": {
+      "next": "none",
+      "action": "B-11/B-22 on main (95d180ff0, 27601f4b7); live checks 5e66dd443; verify items sit in the R296 dogfood row",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T12:29:57Z",
+      "note": "B-11 + B-22 landed on main (95d180ff0)",
+      "objective": "OBJ-r302-backlog"
+    },
+    "R314": {
+      "next": "none",
+      "action": "B-13/B-12 on main (f432ca065, 01badc247); PE1 live check 0b5fadbed; verify items in R296 dogfood row",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T12:31:44Z",
+      "objective": "OBJ-r302-backlog"
+    },
+    "R315": {
+      "next": "none",
+      "action": "B-16 price override landed; live check 7d01b4884 (build 4746), dogfood row 9a9489370. Closed by C42 from git.",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T18:00:00Z",
+      "objective": "OBJ-r302-backlog"
+    },
+    "R316": {
+      "next": "none",
+      "action": "FM1 lane work landed on main (B-14 bcf11279e, B-25 88ef1f100, R324 entries merged). Closed by C42 from git.",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T18:00:00Z",
+      "objective": "OBJ-r302-backlog"
+    },
+    "R312": {
+      "next": "claude",
+      "action": "Standing backlog objective: next items follow the owed-work order of 12-15",
+      "state": "capacity",
+      "stage": "approved",
+      "blocker": "standing objective; was marked executing since 12-06 with no lane",
+      "verified": "2026-12-15T21:03:51Z",
+      "objective": "OBJ-r302-backlog",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R317": {
+      "next": "none",
+      "action": "PE1 B-23 stage 1 landed; live check 0b5fadbed (B-12, B-13, B-23 s1 pass). Closed by C42 from git.",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T18:00:00Z",
+      "objective": "OBJ-r302-backlog"
+    },
+    "R318": {
+      "next": "claude",
+      "action": "Queued as ready/r318-correct-706dc05bf (temperature wording; nitrogen keeps its old growth classes; tests re-pinned). After it lands: live picture from lane r387-r318-ship",
+      "state": "verifying",
+      "stage": "queued",
+      "verified": "2026-12-16T15:18:42Z",
+      "objective": "OBJ-r302-backlog",
+      "evidence": [
+        "branch ready/r318-correct-706dc05bf"
+      ],
+      "note": "12-16 Nathan answered: plant ratings may mention water temperature, nitrogen unchanged (12-16)"
+    },
+    "R319": {
+      "next": "claude",
+      "action": "B-17 queued (ready/pr1-price-override-56896f-01017f697): 4 body-mass rows + space factors refit, matrix diff = all-mbuna floor 45->55, filter 27->44; writeup research/chatgpt/PR1-B17-bodymass-writeup-2026-12-06.md",
+      "state": "unverified",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:21:06Z"
+    },
+    "R320": {
+      "next": "claude",
+      "action": "PR1: B-18 flag-off build + before/after report after B-17",
+      "state": "dependency",
+      "stage": "implementing",
+      "blocker": "R319 first",
+      "verified": "2026-12-06T06:48:58Z"
+    },
+    "R321": {
+      "next": "none",
+      "action": "HN1: B-19 flag-off after B-11 lands",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": "R313 lands first",
+      "verified": "2026-12-06T11:42:37Z",
+      "question": "Turn the B-19 default predation Caution on (flag ?predation, now off)?",
+      "recommendation": "Not yet: review the 208-pair list first (research/chatgpt/HN1-B19-predation-lines-2026-12-06.md); carnivore share 0.33 is an assumption",
+      "note": "B-19 on by default (D3) landed build 4877; live check of B-11/B-19/B-22 11/11 pass"
+    },
+    "R322": {
+      "next": "claude",
+      "action": "School patch is on by default (his D1 yes, 12-06). Speed-coupled tail beat: he asked 12-14 to tone it down; tuned by RV3, check it live",
+      "state": "capacity",
+      "stage": "merged",
+      "blocker": "batched with the R379 live check",
+      "verified": "2026-12-15T21:20:22Z",
+      "objective": "OBJ-r302-backlog",
+      "evidence": [
+        "research/requests.md R379 (his review notes, 12-14)"
+      ]
+    },
+    "R323": {
+      "next": "none",
+      "action": "B-25 (88ef1f100) and B-14 (bcf11279e) on main; B-24/27/26 entry merged by the train. Closed by C42 from git.",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T18:00:00Z",
+      "objective": "OBJ-r302-backlog"
+    },
+    "R324": {
+      "next": "none",
+      "action": "B-30/B-31 merged, B-32 writeup f782c5b2f on main. Closed by C42 from git.",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T18:00:00Z",
+      "objective": "OBJ-r302-backlog"
+    },
+    "R325": {
+      "next": "none",
+      "action": "B-33 measured and report landed (PO1-B33-cadence-2026-12-06.md); background job finished. Closed by C42 from git.",
+      "state": "finished",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T18:00:00Z",
+      "objective": "OBJ-r302-backlog"
+    },
+    "R326": {
+      "next": "claude",
+      "action": "Panda cory: \"scoot is good, but they are a bit too active in general\" (12-14). Tuned by RV3; check live, then bring one default yes or no",
+      "state": "capacity",
+      "stage": "merged",
+      "blocker": "batched with the R379 live check",
+      "verified": "2026-12-15T21:20:22Z",
+      "evidence": [
+        "research/programs/behavior.md: R326 prep section (cost, post-LO1 trace)",
+        "research/requests.md R379 (his review notes, 12-14)",
+        "research/screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg"
+      ],
+      "objective": "OBJ-behavior"
+    },
+    "R327": {
+      "next": "claude",
+      "action": "Glide, levels, stress spacing: \"looks right\" (12-14). Bring the defaults as one question after the R379 live check",
+      "state": "capacity",
+      "stage": "merged",
+      "blocker": "batched with the R379 live check",
+      "verified": "2026-12-15T21:20:22Z",
+      "objective": "OBJ-locomotion",
+      "evidence": [
+        "research/requests.md R379 (his review notes, 12-14)"
+      ]
+    },
+    "R328": {
+      "next": "claude",
+      "action": "Oscar strike: he watched and \"He just didnt do it\"; mouth breathing to tone down. Tuned by RV3; confirm live that the strike shows, then ask again",
+      "state": "capacity",
+      "stage": "merged",
+      "blocker": "batched with the R379 live check",
+      "verified": "2026-12-15T21:20:22Z",
+      "objective": "OBJ-articulation",
+      "evidence": [
+        "research/requests.md R379 (his review notes, 12-14)"
+      ]
+    },
+    "R329": {
+      "next": "unknown",
+      "action": "",
+      "state": "unverified",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T21:03:51Z",
+      "question": "Lower-end performance target: which hardware should TankLook stay smooth on (e.g. a 5-year-old laptop with integrated graphics, a mid phone, or only desktop PCs)?",
+      "recommendation": "Integrated-graphics laptop at 1080p as the floor; phones best-effort. PX1 uses DPR 2 + 4x CPU throttle as a proxy until you answer.",
+      "objective": "OBJ-performance",
+      "note": "Decision: Nathan 12-06: provisional minimum-supported targets (Iris Xe i5-1135G7 / M1 / A54 / iPhone 11 / Tab A9+ / iPad 9; UHD 620 stretch); typical 30 FPS, stress 20 FPS, p95 <=50/<=75 ms; research/programs/hardware-targets.md. 12-15 audit: was marked executing since 12-06; no PX1 lane found running, what remains is not checked",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R330": {
+      "next": "chatgpt",
+      "action": "Research request files research/programs/requests/RR-*.md; answers as GitHub issues (template Research answer, label research)",
+      "state": "background",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-06T11:26:09Z",
+      "objective": "OBJ-research"
+    },
+    "R387": {
+      "next": "claude",
+      "action": "Room look with soft door gap is live; lane owes the live screenshot and a writeup on main",
+      "state": "live",
+      "stage": "live",
+      "verified": "2026-12-16T15:18:42Z",
+      "objective": "OBJ-visual-realism",
+      "evidence": [
+        "branch er1-room-form 650297e9e",
+        "research/programs/visual-realism.md",
+        "branch er1-room-form 5b90fab2f"
+      ],
+      "note": "12-16 Nathan answered: ship WITH the soft door gap (12-16)"
+    },
+    "R386": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "approved",
+      "action": "Keep tree in three stages (lane r386-keep-tree): stage A landed on main (no UI change); stage B (guard) next, then stage C (card); switch stays off until result review",
+      "verified": "2026-12-16T15:18:42Z",
+      "tier": 1,
+      "evidence": [
+        "research/design/R386-keep-tree.md",
+        "research/decisions.md 12-16: Nathan \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0, 12:37Z, build as corrected and pictured)"
+      ]
+    },
+    "R268": {
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "blocker": null,
+      "action": "Live in build 5867, seen on the live site",
+      "evidence": [
+        "research/screens/C42/live-r268-b5867.jpg"
+      ],
+      "verified": "2026-12-16T01:20:32Z",
+      "note": "No gear clips the stand. On a 36 in half-open cabinet the CO2 cylinder stands beside it: canister and cylinder side by side need 14 in, the closed side has 13"
+    },
+    "R369": {
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "blocker": null,
+      "action": "Live in build 5864, seen on the live site",
+      "evidence": [
+        "research/screens/C42/live-r369-b5864.jpg"
+      ],
+      "verified": "2026-12-16T01:20:32Z",
+      "note": "Stalks taper into the leaf; leaves keep their places"
+    },
+    "R267": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "approved",
+      "action": "Stage 0 (saved-tank corpus test) is in the train; Stage B built (e99d1b399) and HELD until Stage 0 lands. Order: 0, B, D, E1 (female picture only), E2 (albino), C1, C2; one stage at a time on the coordinator's go",
+      "evidence": [
+        "research/design/R267-delete-old-models.md",
+        "research/decisions.md 12-16 (delete legacy female/albino looks)"
+      ],
+      "verified": "2026-12-16T15:18:42Z",
+      "note": "E3 (91 colour + 25 fin forms, GloFish group) NOT approved: Nathan question below in R267-E3"
+    },
+    "R210": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Add the ethogram prompt step to scripts/sheet-queue.py and PIPELINE.md (BH1 settled 11-28, the wait is over)",
+      "blocker": "priority 6 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "verified": "2026-12-15T21:03:51Z"
+    },
+    "R180": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Hang-on-back filter on polygon tanks: reproduce the snap-back, then fix",
+      "blocker": "priority 1 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "verified": "2026-12-15T21:03:51Z"
+    },
+    "R273": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Rocks rest on a minimum contact area (VH): port the 65a661d85 diagnostic, then the rule",
+      "blocker": "priority 2 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "verified": "2026-12-15T21:03:51Z"
+    },
+    "R389": {
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "",
+      "blocker": null,
+      "verified": "2026-12-15T21:03:51Z"
+    },
+    "R388": {
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "",
+      "blocker": null,
+      "verified": "2026-12-15T21:03:51Z"
+    },
+    "R390": {
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "",
+      "blocker": null,
+      "verified": "2026-12-15T21:16:36Z",
+      "evidence": [
+        "research/screens/R390/live-5785-filtered.png"
+      ]
+    },
+    "R168": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Final name: Urquarium, as you said on 11-26, or YourArium, whose domain you bought on 11-09?",
+      "recommendation": "Pick before the first public post. YourArium has the domain; whether an Urquarium domain is free was not checked.",
+      "reason": "11-09 he chose Yourarium, 11-26 \"I think we are going with Urquarium\"; asked again 12-15",
+      "tier": 1,
+      "verified": "2026-12-15T22:14:00Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R98": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Should all the gear be redrawn from product photos? You put this on hold 11-18 to revisit that Friday.",
+      "recommendation": "Not now: do it after the room and stand realism work.",
+      "reason": "hold lapsed 11-20 with nobody asking; about 94 visible looks",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R188": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "You suggested rebuilding more plants the way the swords were rebuilt. Start with one, the Java fern?",
+      "recommendation": "Yes, after the room look lands.",
+      "reason": "his words 11-27: \"Maybe we could do this with other plants next\"",
+      "tier": 1,
+      "verified": "2026-12-15T22:14:00Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R189": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "verifying",
+      "action": "Study finished (research/competitors/12-aquascaper-studio-study.md); answer its open questions",
+      "tier": 1,
+      "verified": "2026-12-16T15:18:42Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "decision": "optional",
+      "question": "Who is the target user: the planner (\"plan a tank that works and what it costs\") or the aquascaper?",
+      "recommendation": "Lead with the planner: plan a tank that works and what it costs; it is what Aquascaper Studio does not do.",
+      "reason": "Tradeoff: planner-first widens the audience and uses our fish/equipment/cost data; aquascaper-first competes head-on on looks where they are ahead. Deferring costs nothing today but the study's four questions block the positioning copy and any marketing page. Non-blocking for current build work."
+    },
+    "R167": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Which competitor screens looked too alike to you? (first of eight questions in research/ai-tells/audit.md section 5)",
+      "recommendation": "Answer only the first; the rest can follow from it.",
+      "reason": "audit finished, questions never put to him plainly",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R205": {
+      "next": "claude",
+      "state": "unverified",
+      "stage": "verifying",
+      "action": "Sheets are made (20 of 20 folders have images) and 16 species are live; find out why blackghost, lionfish, picasso and pictus are not",
+      "tier": 1,
+      "verified": "2026-12-15T22:14:00Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "note": "Question withdrawn 12-15: he already ran the queue"
+    },
+    "R206": {
+      "next": "claude",
+      "state": "unverified",
+      "stage": "verifying",
+      "action": "Sheets are made (20 of 20 folders have images) and 9 species are live; find out why the other 11 are not",
+      "tier": 1,
+      "verified": "2026-12-15T22:14:00Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "note": "Question withdrawn 12-15: he already ran the queue"
+    },
+    "R237": {
+      "next": "nathan",
+      "state": "executing",
+      "stage": "approved",
+      "action": "Belly-sheet script and skill are on main. Nathan runs the one-line command (Run button) for the oto, Siamese algae eater and common pleco sheets; the pleco watcher then starts the rebuild. Lane r237-ventral-queue gives the command",
+      "tier": 1,
+      "verified": "2026-12-16T15:18:42Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "note": "12-16 Nathan answered: yes, will run the belly-view sheets"
+    },
+    "R239": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "proposed",
+      "action": "Fin motion and ray shading: authorized 12-01 (\"i would like to try all of what you said\"). Check what later fin work covered, then do the rest",
+      "tier": 1,
+      "verified": "2026-12-15T21:14:40Z",
+      "blocker": "owed-work order 12-15: Nathan \"Do not restart all neglected work simultaneously\"",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md",
+        "research/requests.md"
+      ]
+    },
+    "R275": {
+      "next": "claude",
+      "state": "unverified",
+      "stage": "verifying",
+      "action": "Compare the IV1 gap list with what IV2 rebuilt on 12-02 (hermit crab, snails, anemone); ask only if a gap is left",
+      "tier": 1,
+      "verified": "2026-12-15T22:14:00Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "note": "Question withdrawn 12-15: it was stale, IV2 rebuilt the hermit crab and snails after it was asked"
+    },
+    "R347": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Correct the QA1 writeup: the other-tab recovery copy goes after a retry; no data is lost",
+      "tier": 3,
+      "verified": "2026-12-15T22:14:00Z",
+      "blocker": "priority after the owed-work order: a one-line document correction, batched with the next docs change",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ],
+      "note": "Coordinator decision 12-15: the code already does this and no data is lost, so only the document changes"
+    },
+    "R279": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Look at the quick-turn trial for danio-type fish (off by default) and say keep or drop?",
+      "recommendation": "Look at it together with the R326 to R328 movement decisions.",
+      "reason": "built 12-03",
+      "tier": 1,
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R277": {
+      "next": "none",
+      "state": "superseded",
+      "stage": "closed",
+      "action": "",
+      "note": "superseded by R326, not dropped (reader check 12-15)",
+      "verified": "2026-12-16T12:29:30Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R143": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Apply the six onboarding rules to the older species together with R142; multi-angle photos missing for the 8 marine fish",
+      "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R190": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "implementing",
+      "action": "Remaining Behind Glass cues: moss on rock and wood, denser planting, small-fish school at the back (depth haze needs his side-by-side yes)",
+      "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R272": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "implementing",
+      "action": "Water depth colour (V18): APPROVED on by default, Nathan 12-03 \"i approved it\". Check in moving water and on a blackwater tank, then turn it on",
+      "blocker": "first water item after the room look lands (same files)",
+      "verified": "2026-12-15T21:14:40Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md",
+        "research/decisions.md"
+      ]
+    },
+    "R348": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Discover preview header shows the old cost without saying so: label it",
+      "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R215": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "implementing",
+      "action": "Room realism continues as R387 (ER1 room form study); RR4 to RR6 are folded into it",
+      "objective": "OBJ-visual-realism",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R373": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "verifying",
+      "action": "his answers, then the Water build (QA40), then the result review before any default change",
+      "verified": "2026-12-15T22:27:25Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md",
+        "research/chatgpt/QA40-care-needs-water-table-2026-12-15.md"
+      ],
+      "decision": "optional",
+      "question": "Try the new System Evaluation at tanklook.com/?checkmgr=1: does it work for you, or what should change? And should the Water rules, wording fixes and the puffer block be built?",
+      "recommendation": "Build the Water table as written and stop offering the puffer as a fit. The new screen becomes the default only after his yes and the ChatGPT result review.",
+      "note": "Live check done on build 5817. Green spotted puffer shows as a plain fit in a large freshwater tank."
+    },
+    "R379": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "merged",
+      "action": "Live check of the RV3 movement tuning and tap marker on tanklook.com",
+      "blocker": "one scripted browser check, batched with the next live checks",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R380": {
+      "next": "claude",
+      "state": "capacity",
+      "stage": "merged",
+      "action": "Live check of the RV3 movement tuning and tap marker on tanklook.com",
+      "blocker": "one scripted browser check, batched with the next live checks",
+      "verified": "2026-12-15T21:03:51Z",
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R353": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: gudgeon fix and QA22 correction landed (build 5761); whether the sweep of other models is complete is not checked",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R381": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: PV1 investigation: outcome not checked",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R385": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: part of the review communication work; whether both points landed is not checked",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R331": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: standing plant texture objective; what remains is not checked",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R171": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: stone landed under R213; sand and gear finish not found; from a strategy review, his yes not found",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R172": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: lazy loading landed; the 800 KB target is not met; his yes to that target not found",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R170": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: offered, his pick not found",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R175": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: offered, his pick not found",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R207": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R238": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R252": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: list kept by BH2, remaining items not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R332": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R42": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: no commit under its number, not determined",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R283": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: deferred until measured; ChatGPT spec, no yes from Nathan",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R284": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: deferred until measured; ChatGPT spec, no yes from Nathan",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R286": {
+      "next": "unknown",
+      "state": "unverified",
+      "stage": "proposed",
+      "action": "",
+      "note": "12-15 audit: measurement-gated; may have been dropped by the PO1 work",
+      "verified": "2026-12-15T21:03:51Z",
+      "blocker": null,
+      "evidence": [
+        "research/audits/request-audit-2026-12-15.md"
+      ]
+    },
+    "R391": {
+      "next": "chatgpt",
+      "state": "chatgpt-review",
+      "stage": "verifying",
+      "action": "Nathan carries the R391-result-1 file to ChatGPT; then process the findings",
+      "tier": 1,
+      "blocker": "waiting for the one result review of both halves",
+      "verified": "2026-12-15T22:52:48Z",
+      "evidence": [
+        "research/audits/R391-plan-2-review-2026-12-15.md",
+        "research/audits/accounting-rule-plan-2026-12-15.md",
+        "research/decisions.md"
+      ],
+      "note": "Public half on main as 9a2b78be2 (build 5839), frozen until the review is back"
+    },
+    "R392": {
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "Live in build 5867, seen on the live site",
+      "blocker": null,
+      "tier": 1,
+      "verified": "2026-12-16T01:20:32Z",
+      "evidence": [
+        "research/screens/C42/live-r392-b5867.jpg"
+      ],
+      "note": "The choice and price now survive save and load (lost on reload in build 5857)"
+    },
+    "R393": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "verifying",
+      "action": "Offline mode (opt-in: first-visit question, Settings > Offline use) is built and queued, 3 entries ready/epic-driscoll-30f23d-*; not tested on a real phone. Answer the bundling question",
+      "tier": 1,
+      "verified": "2026-12-16T15:18:42Z",
+      "evidence": [
+        "HANDOFF-archive.md"
+      ],
+      "decision": "optional",
+      "question": "Keep the current opt-in offline approach, or bundle the whole site in an app (days of work, store review on every update, separate saved tanks)? Also: prompt before the large fish-picture download?",
+      "recommendation": "Keep the opt-in approach; ask before the big fish-picture download.",
+      "reason": "Bundling gives true offline but costs days, a store review per update and tanks that do not sync with the web copy; opt-in ships now with no review. Deferring leaves opt-in in place (no harm). Blocks nothing."
+    },
+    "R395": {
+      "next": "claude",
+      "action": "R391 correction round (our half queued as c43-232c5d939, SWP4 half done); research pace via QA40 (RR-CN-2 after Water live); decision list answered 12-16",
+      "state": "executing",
+      "stage": "approved",
+      "verified": "2026-12-16T13:54:42Z"
+    },
+    "R398": {
+      "next": "claude",
+      "action": "Generic equipment names with size and type: ready/gifted-bose-e38dd8-159b4d264 waits in the train; live check after it lands (lane r398-generic-names)",
+      "state": "executing",
+      "stage": "queued",
+      "verified": "2026-12-16T15:18:42Z"
+    },
+    "R267-E3": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "decision": "optional",
+      "action": "answer the question",
+      "question": "Delete the 91 colour forms and 25 fin forms too (the GloFish group goes until replacements exist)?",
+      "recommendation": "Not yet: hold E3 until replacement looks (R397) exist.",
+      "reason": "Tradeoff: deleting now finishes the clean-up and shrinks the app, but removes the GloFish and colour-form fish with nothing in their place; holding keeps old art that is not drawn to our photo method. Deferring blocks only R267 stage E3; stages 0 through C2 proceed. Affected: R267, R397.",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-16T15:18:42Z",
+      "evidence": [
+        "research/design/R267-delete-old-models.md"
+      ]
+    },
+    "R396": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "queued",
+      "action": "Two entries failed (failed/priceless-swanson-f3ca13-323e7afd0 and -3a026b1ab); lane re-queued as ready/priceless-swanson-f3ca13-3aa6dbf50, waiting in the train. After it lands: live check with a picture and the per-card source table (lane r396-card-crops)",
+      "evidence": [
+        "research/design (R396)",
+        "lane r396-card-crops"
+      ],
+      "verified": "2026-12-16T15:18:42Z",
+      "blocker": "cause of the two failed entries not yet recorded here; asked lane"
+    },
+    "R399": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "action": "Heater size disagrees between Equipment and the shopping list; not started; decide by heater-sizing research, one thing at a time per the owed-work order",
+      "tier": 1,
+      "verified": "2026-12-16T15:18:42Z"
+    },
+    "R397": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "action": "Replacement looks for deleted female/albino forms; not started; sheets wait until base models are approved",
+      "tier": 1,
+      "verified": "2026-12-16T15:18:42Z"
+    }
+  },
+  "synced": "2026-12-15T16:22:22.955Z",
+  "objectives": [
+    {
+      "id": "OBJ-r302-backlog",
+      "title": "Reviewed R302 sprint backlog as a standing development objective (R312)",
+      "state": "active",
+      "criteria": "research/decisions.md#12-06 R312; research/requests.md R312"
+    },
+    {
+      "id": "OBJ-po1-pareto",
+      "title": "Large-tank performance and visual-quality Pareto pilot, gov20 only (R300, gh#5)",
+      "state": "active",
+      "criteria": "research/requests.md R300; github issue #5",
+      "accountable": "local_5a334d8d-d329-4548-b3ce-58cbab778aae"
+    },
+    {
+      "id": "OBJ-behavior",
+      "title": "Program 1: species-specific animal behavior (R326)",
+      "state": "active",
+      "criteria": "research/programs/PROGRAMS.md"
+    },
+    {
+      "id": "OBJ-locomotion",
+      "title": "Program 2: general locomotion and movement realism (R327)",
+      "state": "active",
+      "criteria": "research/programs/PROGRAMS.md"
+    },
+    {
+      "id": "OBJ-articulation",
+      "title": "Program 3: mouth, jaw, gill, fin and anatomical articulation (R328)",
+      "state": "active",
+      "criteria": "research/programs/articulation-decisions.md"
+    },
+    {
+      "id": "OBJ-performance",
+      "title": "Program 4: performance and frame rate on the provisional hardware targets (R329)",
+      "state": "active",
+      "criteria": "research/programs/hardware-targets.md"
+    },
+    {
+      "id": "OBJ-research",
+      "title": "ChatGPT biological research backlog and hourly answer pipeline (R330, R333)",
+      "state": "active",
+      "criteria": "research/programs/research-backlog.md"
+    },
+    {
+      "id": "OBJ-plant-visual",
+      "title": "Plant visual completeness: finish the aquatic plant texture library (R331)",
+      "state": "active",
+      "criteria": "research/programs/plant-visual.md"
+    },
+    {
+      "id": "OBJ-fish-detail",
+      "title": "Fish detail by size: larger fish get proportionally more detail and compute (R332)",
+      "state": "active",
+      "criteria": "research/programs/fish-detail-allocation.md"
+    },
+    {
+      "id": "OBJ-visual-realism",
+      "title": "Program 5: visual realism of the whole rendered scene at acceptable cost (R387)",
+      "state": "active",
+      "criteria": "research/programs/visual-realism.md",
+      "accountable": "local_dbfb7faa-7bce-426d-977f-88f5f996830f"
+    }
+  ]
+}
