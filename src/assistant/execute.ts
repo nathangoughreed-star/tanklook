@@ -10,6 +10,8 @@ import { chooseCommercial, filledLb } from '../shell/logic/tank';
 import { putOnFloor, setStandProduct } from '../scene/placement';
 import { applyProposal, checkProposal, deltaBetween, type Proposal } from '../scene/proposal';
 import { kitViolations } from '../scene/locks';
+import { keepTreeOn } from '../scene/keepFlag';
+import { refusalWords } from '../shell/logic/keepFix';
 import { regenerateKeepingLocks } from '../ui/projectStart';
 import { DEFAULT_DENS } from '../scene/items';
 import { volume } from '../scene/physics';
@@ -88,7 +90,8 @@ export function runCommands(store: Store, input: unknown, openMenu?: OpenMenu): 
     const next = structuredClone(store.scene); next.tanks[next.active] = draft;
     if (kitViolations(store.scene.tanks, next.tanks).length) return rej('kit_locked', firstEdit, 'A kit or bundle locks part of this design; unlock it first.');
     const proposal: Proposal = { baseRev: b.expectedRevision, scope: [...TABS], delta: deltaBetween(store.tank, draft), summary: 'assistant batch' };
-    if (!checkProposal(store.tank, proposal, store.effTank).ok) return rej('locked', firstEdit, 'A locked item would change; nothing was applied.');
+    const chk = checkProposal(store.tank, proposal, store.effTank);
+    if (!chk.ok) return rej('locked', firstEdit, keepTreeOn() && chk.violations.length ? `${refusalWords(store.tank, chk.violations)[0].toUpperCase()}${refusalWords(store.tank, chk.violations).slice(1)}, so nothing was applied.` : 'A locked item would change; nothing was applied.');   // R386: a kept item that blocks the batch is named (still atomic)
     const r = applyProposal(store, proposal);
     if (!r.ok) return rej(r.reason, firstEdit, 'The engine refused the edit; nothing was applied.');
   }

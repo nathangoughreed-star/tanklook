@@ -143,7 +143,7 @@ const countOf = (t: TankSetup, sp: string) => t.fish.reduce((n, f) => n + +(f.sp
 /** Is this roster lock met by the animals of `t`? */
 export const rosterMet = (t: TankSetup, r: RosterLock) => { const c = countOf(t, r.species); return r.mode === 'exact' ? c === r.n : r.mode === 'atLeast' ? c >= r.n : c >= 1; };
 
-export type ViolationKind = 'removed' | 'changed' | 'roster' | 'substrate' | 'tank' | 'locks';
+export type ViolationKind = 'removed' | 'changed' | 'roster' | 'substrate' | 'tank' | 'locks' | 'area';
 export interface Violation { kind: ViolationKind; target: string; props?: string[]; detail: string }
 
 /** Every way `after` breaks a lock that `before` did not (a lock the user's own edits already broke is not charged to the proposal): a held object removed or its held properties changed, the tank or the substrate changed, a roster floor crossed. Pure. */
