@@ -179,6 +179,19 @@ export function tankChoices(opts: { terrariums?: boolean } = {}): TankChoice[] {
 
 /** Catalog volume in US gallons from the derived interior (what the check compares with ratedGal). */
 export const modelGallons = (m: TankModel) => volume(tankFromModel(m)).gallons;
+let RECT_INTERIORS: { t: Tank; gal: number }[] | undefined;
+/** R373 (Nathan 12-16): the "sold as" gallons of a rectangular tank, read from the catalogue by its interior size, because a stand's rating is for the size
+ *  the tank is sold as: a 36 x 18 x 16 in tank is a 40 breeder (40, though it holds 44.9 true); a 48 x 18 tank is a 75 or a 90 by its height. Undefined for a custom size. */
+export function nominalGalOf(T: Tank): number | undefined {
+  if (shapeOf(T) !== 'rect') return undefined;
+  RECT_INTERIORS ??= TANK_MODELS.filter(m => !m.terrarium && (m.shape ?? 'rect') === 'rect').map(m => ({ t: tankFromModel(m), gal: m.ratedGal }));
+  let best: number | undefined, bd = Infinity;
+  for (const { t, gal } of RECT_INTERIORS) {
+    const dl = Math.abs(t.L / T.L - 1), dd = Math.abs(t.D / T.D - 1), dh = Math.abs(t.H / T.H - 1);
+    if (dl <= 0.03 && dd <= 0.05 && dh <= 0.04 && dl + dd + dh < bd) { bd = dl + dd + dh; best = gal; }
+  }
+  return best;
+}
 
 /** Rimless when the product says so (a variant's own flag wins over its size's). */
 export const pickRimless = (m: TankModel, v?: TankVariant) => !!(v ? v.rimless ?? m.rimless : m.rimless);

@@ -8,7 +8,9 @@ import { checksModel } from '../src/shell/logic/checks';
 import { evaluateTank } from '../src/scene/issues/evaluate';
 import { systemEvaluation } from '../src/scene/issues/merge';
 import { systemView } from '../src/shell/logic/systemEval';
-import { standCheck, standMatch, standProduct } from '../src/data/stands';
+import { STAND_PRODUCTS, standCheck, standMatch, standProduct } from '../src/data/stands';
+import { getTankModel, nominalGalOf, tankFromModel } from '../src/data/tanks';
+import { volume } from '../src/scene/physics';
 import type { Scene } from '../src/scene/types';
 
 const P = defaultProfile();
@@ -32,12 +34,18 @@ describe('R373 follow-up: fix buttons on substrate and stand yellows', () => {
   it('blackwater example: no stand-rating yellow (the default stand is one rated for the tank)', () => {
     expect(issues(load('blackwater')).some(i => /stand is rated/.test(i.message))).toBe(false);
   });
-  it('a stand sold for this tank is not warned for its gallon rating (a "40 gal" stand under a 36 x 18 x 16 in 40 breeder, 44.9 gal true)', () => {
+  it('sold-as size decides: a 40 breeder (44.9 gal true) on a "40 gal" stand is fine; a 90 on a stand rated 75 with the same footprint is warned', () => {
     const sc = load('blackwater'), S = sc.tanks[sc.active];
+    expect(nominalGalOf(S.tank)).toBe(40);
     S.stand.product = 'seapora-roman-36';
-    expect(standCheck(standProduct('seapora-roman-36'), 0, 44.9, true)).toBeUndefined();
-    expect(standCheck(standProduct('seapora-roman-36'), 0, 44.9, false)?.level).toBe('soft');
+    expect(standCheck(standProduct('seapora-roman-36'), 0, 44.9, 40)).toBeUndefined();
     expect(issues(sc).some(i => /stand is rated/.test(i.message))).toBe(false);
+    const t90 = tankFromModel(getTankModel('g90')!), t75 = tankFromModel(getTankModel('g75')!);
+    expect(nominalGalOf(t90)).toBe(90); expect(nominalGalOf(t75)).toBe(75);
+    const p75 = STAND_PRODUCTS.find(p => p.ratedGal === 75 && standMatch(p, t90) === 'made');
+    expect(p75, 'a 75-rated stand with the 90 gal footprint').toBeTruthy();
+    expect(standCheck(p75, 0, volume(t90).gallons, 90)?.text).toMatch(/90 gal tank.*rated for up to 75/);
+    expect(standCheck(p75, 0, volume(t75).gallons, 75)).toBeUndefined();
   });
   it('a larger stand rated below the tank gets a one-click stand that holds it, and applying it clears the warning', () => {
     const sc = load('blackwater'), S = sc.tanks[sc.active], p = standProduct('seapora-roman-36')!;

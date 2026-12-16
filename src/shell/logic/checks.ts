@@ -26,7 +26,8 @@ import { gearParts } from '../../demand/gearDeals';
 import { lowerIt, type LowerItem } from './lowerIt';
 import { bundleLine,gearSaleCount, type BundleLine, type GearSale } from './deals';
 import { plantBundleOpt } from '../../demand/plantBundles';
-import { standOf, standCheck, standMatch, standsFor, standLabel, standRatingLine } from '../../data/stands';
+import { nominalGalOf } from '../../data/tanks';
+import { standOf, standCheck, standsFor, standLabel, standRatingLine } from '../../data/stands';
 import { setStandProduct } from '../../scene/placement';
 import { filledLb } from './tank';
 import { volume } from '../../scene/physics';
@@ -56,7 +57,7 @@ export const toneOfBar = (b: Bar): Tone => b.level === 'over' ? 'bad' : b.level 
 // ---------- Habitat ----------
 /** R373: the one-click fix for "the stand is rated for less than this tank": the best listed stand that holds the filled tank (made-for first, then cheapest). Undefined = none listed. */
 function standFixOf(S: TankSetup, lb: number, gal: number): FixPlan | undefined {
-  const cur = standOf(S), pick = standsFor(S.tank, true, { lb, gal }).find(p => p.id !== cur?.id && !standCheck(p, lb, gal, standMatch(p, S.tank) === 'made'));
+  const cur = standOf(S), sold = nominalGalOf(S.tank), pick = standsFor(S.tank, true, { lb, gal, ...(sold !== undefined ? { sold } : {}) }).find(p => p.id !== cur?.id && !standCheck(p, lb, gal, sold));
   if (!pick) return undefined;
   const rate = standRatingLine(pick);
   return {
@@ -112,7 +113,7 @@ export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMe
     ...(st.compat ? [{ tone: st.compat.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: st.compat.text, ...briefOf(st.compat.text) }] : []),
     ...st.mins.map(w => ({ tone: w.level === 'over' && !w.soft ? 'bad' as Tone : 'warn' as Tone, text: w.text, ...briefOf(w.text) })),
   ];
-  const sc = (() => { try { const sp = standOf(S); return sp ? standCheck(sp, filledLb(S), volume(S.tank).gallons, standMatch(sp, S.tank) === 'made') : undefined; } catch { return undefined; } })();
+  const sc = (() => { try { const sp = standOf(S); return sp ? standCheck(sp, filledLb(S), volume(S.tank).gallons, nominalGalOf(S.tank)) : undefined; } catch { return undefined; } })();
   if (sc) { const fix = (() => { try { return standFixOf(S, filledLb(S), volume(S.tank).gallons); } catch { return undefined; } })(); warnings.push({ tone: sc.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: sc.text, ...briefOf(sc.text), ...(fix ? { fix } : {}) }); }
   return {
     ...(!empty && nitrateRowsOn() ? (() => { const nitrate = nitrateView(r.nitrogen); return nitrate ? { nitrate } : {}; })() : {}),

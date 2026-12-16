@@ -74,9 +74,9 @@ export function standMatch(p: StandProduct, T: Tank): StandMatch | undefined {
 export const standFits = (p: StandProduct, T: Tank): boolean => !!standMatch(p, T);
 /** The stands for this tank: made for it only, or (all) every stand that holds it, made-for first, then cheapest first. With `load` (the filled tank), a larger stand
  *  is left out when the tank is over its stated weight limit or gallon rating (Nathan 2026-11-28: "and under the stands weight limit"); a made-for stand stays, with its warning. */
-export function standsFor(T: Tank, all = false, load?: { lb: number; gal: number }): StandProduct[] {
+export function standsFor(T: Tank, all = false, load?: { lb: number; gal: number; sold?: number }): StandProduct[] {
   const m = new Map(STAND_PRODUCTS.filter(p => !p.hidden && !p.kitOnly).map(p => [p, standMatch(p, T)] as const));
-  return [...m].filter(([p, k]) => k === 'made' || (all && k === 'fits' && !(load && standCheck(p, load.lb, load.gal)))).sort(([a, ka], [b, kb]) => +(ka !== 'made') - +(kb !== 'made') || a.priceUsd - b.priceUsd).map(([p]) => p);
+  return [...m].filter(([p, k]) => k === 'made' || (all && k === 'fits' && !(load && standCheck(p, load.lb, load.gal, load.sold)))).sort(([a, ka], [b, kb]) => +(ka !== 'made') - +(kb !== 'made') || a.priceUsd - b.priceUsd).map(([p]) => p);
 }
 /** The stand a setup has: its picked product while it fits, else the cheapest fitting one of the drawn kind (cabinet or frame) in the drawn finish. undefined = generic estimate. */
 export function standOf(S: Pick<TankSetup, 'tank' | 'stand'>): StandProduct | undefined {
@@ -99,11 +99,12 @@ export const standRatingLine = (p: Pick<StandProduct, 'ratedGal' | 'maxLoadLb'>)
 export interface StandCheck { level: 'over' | 'soft'; text: string }
 /** R108: a stand holding a tank heavier than its stated weight capacity is a clear warning; a tank bigger than its rated gallons a softer note.
  *  No stated rating, nothing to say (and nothing implied). filledLb = the tank filled to the line (shell/logic/tank.ts filledLb). */
-export function standCheck(p: Pick<StandProduct, 'ratedGal' | 'maxLoadLb'> | undefined, filledLb: number, gallons: number, madeForThisTank = false): StandCheck | undefined {
+export function standCheck(p: Pick<StandProduct, 'ratedGal' | 'maxLoadLb'> | undefined, filledLb: number, gallons: number, soldAsGal?: number): StandCheck | undefined {
   if (!p) return undefined;
   if (p.maxLoadLb && filledLb > p.maxLoadLb) return { level: 'over', text: `Filled tank ~${Math.round(filledLb / 10) * 10} lb is over this stand's ${p.maxLoadLb} lb rating` };
   // R122: a stand "for a 55" is fine under a true-volume 55 (about 56 gal); allow the usual ~6 % gap between sold-as and true volume
-  // R373 (Nathan 12-16): a stand sold for this tank's footprint is rated for the tank it is made for, whatever its true volume (a "40 gal" stand under a 36 x 18 x 16 in 40 breeder, 44.9 gal true): no gallon note then; the weight limit above still applies
-  if (!madeForThisTank && p.ratedGal && gallons > p.ratedGal * 1.06 + 0.5) return { level: 'soft', text: `This tank holds about ${Math.round(gallons)} gal; the stand is rated for up to ${p.ratedGal} gal` };
+  // R373 (Nathan 12-16): with the size the tank is sold as (a 36 x 18 x 16 in tank is a 40 breeder, 44.9 gal true) a "40 gal" stand is right for it, but a 90 on a stand rated 75
+  // is not, though both have the same footprint: compare the rating with the sold-as gallons, no slack. A custom size (none given) keeps the true-volume check with its 6 % gap.
+  if (p.ratedGal && (soldAsGal !== undefined ? soldAsGal > p.ratedGal : gallons > p.ratedGal * 1.06 + 0.5)) return { level: 'soft', text: soldAsGal !== undefined ? `This is a ${soldAsGal} gal tank (about ${Math.round(gallons)} gal true); the stand is rated for up to ${p.ratedGal} gal` : `This tank holds about ${Math.round(gallons)} gal; the stand is rated for up to ${p.ratedGal} gal` };
   return undefined;
 }
