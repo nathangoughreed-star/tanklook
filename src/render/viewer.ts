@@ -41,7 +41,7 @@ import { PERSON_BODY, PERSON_HEAD } from '../art/placeholder';
 import { inFocus, type FocusSec } from './menuFocus';
 import { gearSel, onGearSel, setPieceSource } from './gearSel';
 import type { GearPiece } from './gear3d';
-import { canCopy, hostHasWidth } from './hostSize';
+import { canCopy, hostHasWidth, MAX_FRAME_FAILS, retryFrame } from './hostSize';
 /** How far the rest of the view fades toward the room while a menu focuses it (the painted-patch fade is 0.68). */
 const MENU_FADE = 0.55;
 
@@ -510,6 +510,7 @@ export class Viewer {
     this.renderer.setAnimationLoop((t, f) => { try { // three schedules the next frame only after this returns: one throw would stop the loop for good (blank tank), so a failed frame is logged and the next one runs
       if (this.xrFrame && f) this.xrFrame(t, f);
       else if (this.buildHold) { /* waiting for fish art (holdBuild) */ }
+      else if (this.frameFails >= MAX_FRAME_FAILS && !this.dirty) { /* it kept failing: rest until something changes (an edit, a resize), or a scene that cannot be built would be rebuilt every frame and freeze the page */ return; }
       else if (!hostHasWidth(this.host.clientWidth)) this.dirty = true; // no width yet: nothing builds, draws or reveals; the first frame with a width does
       else {
         const builtNow = this.dirty && this.needsBuild;
@@ -528,9 +529,11 @@ export class Viewer {
         else if (this.swayDue()) this.drawSway(); // plants sway (not camera motion either: no governor, no rest timer)
         else { this.govRest(); if (this.variantDue && !this.reveal && !this.needsBuild && performance.now() - this.lastDrawAt > 400) this.precompileVariant(); }
       }
-    } catch (e) { this.dirty = true; console.error('viewer frame failed', e); } });
+      this.frameFails = 0;
+    } catch (e) { this.dirty = retryFrame(++this.frameFails); console.error('viewer frame failed', e); } });
   }
 
+  private frameFails = 0; // frames in a row that threw
   private causAt = 0; private causT = 0; private causRate = CAUS_FPS; private causCpu = 0; private causGapMs = 0; private causLoopAt = 0; private causSteps = 0;
   private lastInput = performance.now();
   /** The loop's frame gap past one 60 Hz frame, averaged, while the caustics animate (a GPU that cannot keep up delays the loop). */
