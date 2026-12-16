@@ -40,9 +40,10 @@ afterEach(() => { plant3d.variety = false; });
 describe('plant variety (lane VF-B)', () => {
   it('switch off: every plant exactly as before', () => {
     plant3d.variety = false;
-    const tex = plant3d.tex; plant3d.tex = 'paint'; // (the colours were recorded in the painted-texture mode; the default is 'lum' since 2026-11-26)
+    const tex = plant3d.tex, rs = plant3d.roundStalk; plant3d.tex = 'paint'; // (the colours were recorded in the painted-texture mode; the default is 'lum' since 2026-11-26)
+    plant3d.roundStalk = false; // PL7 (R369): round stalks are the default now; these pins are the flat-sheet stalks (unchanged), so the flag is forced off here
     const gs = CASES.map(([t, s, h, c], i) => [`${i}:${t}`, plantGeometry(t, s, h, c)] as const);
-    plant3d.tex = tex;
+    plant3d.tex = tex; plant3d.roundStalk = rs;
     expect(Object.fromEntries(gs.map(([k, g]) => [k, `${g.attributes.position.count}/${g.index?.count ?? 0}/${hash(g, 'position')}`]))).toEqual(SHAPES);
     expect(Object.fromEntries(gs.map(([k, g]) => [k, hash(g, 'color')]))).toEqual(COLOURS);
   });

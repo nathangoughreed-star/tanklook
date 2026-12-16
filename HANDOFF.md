@@ -4,7 +4,7 @@ Living file. Project state and dated decisions go here; update in place.
 
 ## Start here (trimmed 2026-10-16)
 
-Coordinator of record: Coordinator 42, session local_7edb2960-8933-47a5-9366-afbe08f6f6cb (since 2026-12-15; C41 was local_f6bc6b43-04fb-4eba-b9da-0ff999a48170)
+Coordinator of record: Coordinator 43, session local_dbfb7faa-7bce-426d-977f-88f5f996830f (since 2026-12-16; C42 was local_7edb2960-8933-47a5-9366-afbe08f6f6cb, C41 was local_f6bc6b43-04fb-4eba-b9da-0ff999a48170)
 **2026-11-30 MERGE QUEUE (v2 after a Fable review):** nothing is pushed to main directly, no exceptions (freeze file retired). Code work in worktrees: commit, then `bash scripts/queue.sh`; the shared folder ships docs and tooling only (`scripts/ship.sh` refuses code). GitHub tests the merge (re-tests if main moved, reverts a late landing that fails), lands + deploys only if green; red becomes `failed/<name>`. Say "queued" and end the turn; `check` lists failures. Status: `node scripts/request-status.mjs`; metric: `node scripts/red-hours.mjs`. Nathan's card: research/workflow-cheat-sheet.md.
 **2026-11-30:** every section dated before 2026-11-20 was moved verbatim to HANDOFF-archive.md (top block "Moved from HANDOFF.md on 2026-11-30"). Grep the archive by lane ID; never read either file whole.
 **Token rules (Nathan 2026-10-27, after 2026-10-26 spent a third of the weekly budget in one day):** default model Sonnet (Opus only for design / judgment, started on purpose; Fable only in fresh one-question chats, never a lane). A chat's cost is turns x context, so: no waiting turns (run tests in the background and end the turn; no watchers, Monitor loops, polling or "still waiting" / "nothing new" replies); a lane messages the coordinator once per ready sha or question; hand off at ~12 % context or ~120 turns; at most 3 lanes at once; the coordinator replies once per batch and checks usage at the start of each day (about 20 % of the weekly budget per workday; start no new lanes once the day's share is spent). Lanes read only "Start here" plus their own section; history is in HANDOFF-archive.md (grep it, don't read it whole).
@@ -142,9 +142,8 @@ Source: research/visual-review-qa-2026-12-02.md and the Phase 2 PDF (YourArium_P
 
 ## Lane sections (current)
 
-## C41 -> C42: coordinator handoff (2026-12-15; request R381-R385; branch c41)
-State, decisions and open items are in `prompts/coordinator-42.md` (read it first). Landed this stretch (live 5688): QA37/QA38/QA39/QA41, BB5, PL10 (crypt stalk colour), RV2 live review page, GC1 cheap CO2 (multi-unit), RV3 movement tuning + tap hit marker, two-slot browser lock. In flight: weekly price sweep, IMP1 communication contract (result review next), PV1 price-reliability plan (waits for the validated plan-review route). Nathan's words for each are in research/requests.md R376-R385 and research/decisions.md.
-
+## C42 -> C43: coordinator handoff (2026-12-15; requests R268, R318, R369, R386, R387, R391-R394; branch c42)
+Read `prompts/coordinator-43.md` first. Live this stretch (build 5872): gear and bubblers (R268, R392), round plant stalks (R369), blank tank on load (R394), review accounting (R391, frozen until its review). Built, not queued: room look (R387, waits on the door gap answer) and plant table (R318, waits on the temperature answer and a nitrogen fix).
 
 ## MG5 -> MG6: gills for all fish, mouth for large fish only (2026-12-02; lane MG5, continued by MG6; request R-mouth; branch claude/charming-mestorf-6d9252)
 State: oscar mouth APPROVED by Nathan (12-02). On main/queued: oscar polish + auto-registration (`ready/charming-mestorf-6d9252-d27bf56e`, queued first), gate 2 first pass betta + neon + `branchio` channel (`ready/charming-mestorf-6d9252-5e65f894`), scope note (`...-d589de5c`). Check `git branch -r | grep -E "ready|failed"` for what landed. Notes: research/mg2-gate1.md (MG3 polish, MG5, MG5 gate 2, Scope decision); stills research/screens/MG5/.
