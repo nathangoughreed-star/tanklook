@@ -14,7 +14,10 @@ const build = document.getElementById('build');
 if (build) { build.textContent = `build ${__BUILD__.n}`; build.title = `Build ${__BUILD__.n}, ${__BUILD__.date} (${__BUILD__.sha})`; }
 
 // installable app + offline after one visit (lane W, public/sw.js); not on the dev server, where it would cache HMR files
-if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => { void navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+// R393: saving the app for offline use is the person's choice (a question on the first visit, then Settings > Offline use); nothing downloads before they say yes. src/shell/offlineSave.ts, public/sw.js
+if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => {
+  void navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => import('./shell/offlineSave')).then((m) => m.initOffline()).catch(() => {});
+});
 
 const view = document.getElementById('view')!;
 if (!webglAvailable()) {
