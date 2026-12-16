@@ -2,7 +2,7 @@
 // (data/care.ts). whyAnimal returns the main blocking reason, or null when nothing blocks; whysAnimal returns every reason, blocking
 // ones first, then the material concerns that do not block (`concern`), for the display. Advice only: the list grays it, nothing
 // blocks adding it. Temperature is judged on the whole stocking (temprange.ts), not pair by pair (2026-10-22).
-import { CARE, EXPERTISE_NAME, SHRIMP, preyKnowledge, type Expertise } from '../data/care';
+import { BRACKISH_ONLY, CARE, EXPERTISE_NAME, SHRIMP, preyKnowledge, type Expertise } from '../data/care';
 import type { Species } from '../data/species';
 import { shareOf } from '../data/growth';
 import { ARMORED_BOTTOM_PREY, IGNORES_ARMORED_BOTTOM, PREDATOR_DIET, defaultPredationOn, preyLengthShare } from '../data/predationDefault';
@@ -73,6 +73,7 @@ export function whysAnimal(sp: Species, litres: number, expertise: Expertise, pr
   // S245: no care entry = not enough information, never the empty list that means "suits"
   if (!c) return [{ kind: 'compat', text: `not enough information: no care data for ${sp.name}` }];
   const out: AnimalWhy[] = [];
+  if (BRACKISH_ONLY.has(sp.id)) out.push({ kind: 'compat', text: 'compatibility: lives in brackish water, which this app cannot judge yet, so it is not offered as a fit' });
   if (c.care > expertise) out.push({ kind: 'expertise', text: `expertise: ${EXPERTISE_NAME[c.care].toLowerCase()} animal, you chose ${EXPERTISE_NAME[expertise].toLowerCase()}` });
   if (env.fit) { const m = env.fit(sp); if (m.pct > MIN_SLACK_PCT) out.push({ kind: 'size', text: `tank size: ${m.reason}` }); }
   else if (litres < c.minL) out.push({ kind: 'size', text: `tank size: wants at least ${c.minL} L, this tank is ${Math.round(litres)} L` });
