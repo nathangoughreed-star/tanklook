@@ -129,6 +129,8 @@ class Sheets {
   anc: number[] = []; gr: number[] = []; pc: number[] = []; par: number[] = []; apar: number[] = []; em: number[] = [];
   /** Variety (lane VF-B): each grid's colours from vertex `from` on jittered as one leaf. */
   jit?: (col: number[], from: number) => void;
+  /** R369: vertices this sheet holds beyond what the flat stalk strips would have given (the round tubes minus the strip rows they replace). A leaf's look and droop hash on `vertices - adj`, so they do not depend on the stalk style; owner / anchor arrays keep the real count. */
+  adj = 0;
   constructor(public pieces: number[][]) {}
   /** A grid of rows x cols points (row-major), with the base colour per point; front = as given, back = reversed. */
   grid(p: THREE.Vector3[], c: THREE.Color[], rows: number, cols: number, back: THREE.Color[] | undefined, tg: Tag[], pb?: THREE.Vector3[], uv?: { f: number[]; b: number[] }) {
@@ -232,10 +234,10 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
   // a painted leaf texture (lane PT): the leaf's cell (no random draw: the look index of its colour pair, else a hash of
   // where it sits in the buffer) or, for a strap, the atlas column for its length
   const tx = f.tex && plant3d.tex !== 'off' ? texOf(f.tex) : undefined, lum = plant3d.tex === 'lum' && !PAINT_OWN.has(f.tex!);
-  const cell = tx?.kind === 'leaf' ? tx.cells[cellIndex(f.cols.indexOf(cols), out.pos.length / 3, tx.cells.length)] : undefined, strap = tx?.kind === 'strap' ? strapAlong(f.strapMm ? { ...tx, baseMm: f.strapMm[0], tipMm: f.strapMm[1] } : tx, L) : undefined;
+  const cell = tx?.kind === 'leaf' ? tx.cells[cellIndex(f.cols.indexOf(cols), out.pos.length / 3 - out.adj, tx.cells.length)] : undefined, strap = tx?.kind === 'strap' ? strapAlong(f.strapMm ? { ...tx, baseMm: f.strapMm[0], tipMm: f.strapMm[1] } : tx, L) : undefined;
   const v0 = tx?.kind === 'leaf' ? tx.v0 : 0, mu = cell?.mu ?? (tx?.kind === 'strap' ? tx.mean : [1, 1, 1]), mn = cell?.mn ?? mu, uvF: number[] = [], uvB: number[] = [];
   // leaf character (painted types only, no random draw: hashes of the leaf's place in the buffer): its own droop, and an age (older = a little yellower and darker)
-  const hz1 = (k: number) => { const x = Math.sin((out.pos.length / 3 + 1) * k) * 43758.5453; return x - Math.floor(x); };
+  const hz1 = (k: number) => { const x = Math.sin((out.pos.length / 3 - out.adj + 1) * k) * 43758.5453; return x - Math.floor(x); };
   const archK = tx ? 0.7 + 0.6 * hz1(12.9898) : 1, age = tx && !f.rect ? hz1(78.233) ** 2 : 0;
   // spots (optional): soft round blobs at (along, across), round on the leaf itself (across scaled by the width)
   const spot = f.spots ? new THREE.Color(f.spots.col) : null, blobs = f.spots ? Array.from({ length: Math.round(between(r, f.spots.n)) }, () => [0.08 + r() * 0.85, (r() - 0.5) * 1.6, 0.6 + r() * 0.4]) : [];
@@ -337,14 +339,20 @@ function leaf(out: Sheets, f: Leaf3D, stalkCol: string, base: THREE.Vector3, yaw
   if (round) {
     // the stalk: a tube through the same centreline (rows 0..NP), tagged like the sheet rows it replaces; then drop those rows (the blade's first row sits where the tube ends)
     const sc = stalk.clone().multiplyScalar(bright), cut = NP * NC, ctr = Array.from({ length: NP + 1 }, (_, i) => V(line[i * 3], line[i * 3 + 1], line[i * 3 + 2]));
+    const nv0 = out.pos.length / 3;
     if (v1) out.tube(ctr, D0, D1, sc, NP * 2, 5, (s, at) => tagAt(s * NP, f.pet * s, at));
     else {
       // top colour = the blade's base colour (centre column), the crown a little paler and greener, as a real petiole is
       // PL10: a blade that shows its painted texture as it is (crypt: no 'lum' divide) is the texture's own mean colour, not the colour pair, so the stalk takes the atlas cell's mean (x its age tint)
       const ownTex = tx && cell && !lum;
       const top = (ownTex ? new THREE.Color().setRGB(mu[0], mu[1], mu[2]).multiply(new THREE.Color(1 - 0.16 * age, 1 - 0.1 * age, 1 - 0.3 * age)).multiplyScalar(bright * 0.62) : mid.clone().multiplyScalar(bright * (tx ? 0.62 : 1))), low = top.clone().lerp(new THREE.Color(0.4, 0.7, 0.3), 0.1).multiplyScalar(1.12); // (a painted blade is darker than its colour pair: the tube samples white)
-      out.tube(ctr, D0, D1, sc, 8, 6, (s, at) => tagAt(s * NP, f.pet * s, at), s => stalkDia(D0, D1, s), s => low.clone().lerp(top, s * s * (3 - 2 * s)));
+      // R369: the tube (same 8 rings: a leaf's look and droop hash on the vertex count before it, so more rings would move every leaf after it) runs on through the blade's first three segments, narrowing to a thin point along the midrib (not for a disc, whose centreline stops at the stalk's end), so a stalk seen edge-on tapers into the leaf instead of ending square beside it
+      const run = DK ? 0 : Math.min(3, NS - 1), nSeg = NP + run, sB = NP / nSeg;
+      for (let k = 1; k <= run; k++) ctr.push(V(line[(NP + k) * 3], line[(NP + k) * 3 + 1], line[(NP + k) * 3 + 2]));
+      const u = (s: number) => Math.min(1, s / sB), rowT = (i: number) => i <= NP ? f.pet * i / NP : f.pet + (1 - f.pet) * (i - NP) / NS;
+      out.tube(ctr, D0, D1, sc, 8, 6, (s, at) => tagAt(Math.min(s * nSeg, nSeg), rowT(s * nSeg), at), s => s <= sB ? stalkDia(D0, D1, u(s)) : D1 * (1 - 0.85 * (s - sB) / (1 - sB)), s => low.clone().lerp(top, u(s) * u(s) * (3 - 2 * u(s))));
     }
+    out.adj += out.pos.length / 3 - nv0 - cut * 2; // (the tube's vertices less the strip rows left out, front and back)
     pts.splice(0, cut); pbs.splice(0, cut); cs.splice(0, cut); bs.splice(0, cut); tg.splice(0, cut); uvF.splice(0, cut * 2); uvB.splice(0, cut * 2);
     out.grid(pts, cs, rows - NP, NC, bs, tg, f.thick ? pbs : undefined, tx ? { f: uvB, b: uvF } : { f: uvF, b: uvB });
     return c;
