@@ -1,0 +1,164 @@
+
+> tanklook@0.2.0 build
+> node scripts/gallery-manifest.mjs && tsc --noEmit && vite build && node scripts/size-budget.mjs
+
+gallery manifest: 145 baked stills -> src/data/galleryLooks.json
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 822 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/version.json                                                  0.05 kB │ gzip:   0.06 kB
+dist/review.html                                                   3.45 kB │ gzip:   1.04 kB
+dist/assets/reef-jgmpAaYv.jpg                                     10.71 kB
+dist/assets/ss2-arid-C9oZuCWx.jpg                                 11.61 kB
+dist/assets/planted-BK88uc55.jpg                                  12.97 kB
+dist/assets/petsmart-topfin-ensemble-36-C6PsuSKw.jpg              13.14 kB
+dist/assets/betta-bowl-DOChCL08.jpg                               13.63 kB
+dist/assets/terrarium-z6HtHqAU.jpg                                14.66 kB
+dist/assets/petsmart-marineland-modern-60-3EGggKMi.jpg            15.35 kB
+dist/assets/iwagumi-Byk6LB54.jpg                                  16.88 kB
+dist/assets/ss2-python-B3vNgj24.jpg                               17.01 kB
+dist/assets/ss2-blackwater-DaRbzdSy.jpg                           17.61 kB
+dist/assets/ss2-clownnano-DnERUgt1.jpg                            18.02 kB
+dist/assets/petsmart-marineland-hd-led-ensemble-75-rqA0uJB2.jpg   18.43 kB
+dist/assets/ss2-rainforest-CKwqCWIH.jpg                           25.75 kB
+dist/assets/paludarium-DQql3KpB.jpg                               34.20 kB
+dist/index.html                                                   69.20 kB │ gzip:  19.18 kB
+dist/assets/backdropWorker-CMexgU-P.js                           229.73 kB
+dist/assets/plantWorker-Ca6RJefg.js                              774.98 kB
+dist/assets/testDish-BskJTlCE.css                                  1.00 kB │ gzip:   0.51 kB
+dist/assets/review-_iHW3NU7.css                                    2.76 kB │ gzip:   1.05 kB
+dist/assets/main-DTXl8aWY.css                                    124.29 kB │ gzip:  25.27 kB
+dist/assets/types-DpFKdNW_.js                                      0.07 kB │ gzip:   0.08 kB
+dist/assets/examples-DGkZO3PH.js                                   0.09 kB │ gzip:   0.09 kB
+dist/assets/affordance-D3ldP_mQ.js                                 0.11 kB │ gzip:   0.11 kB
+dist/assets/species-Bxvm6VJG.js                                    0.11 kB │ gzip:   0.12 kB
+dist/assets/mind-C1Zk_a5e.js                                       0.13 kB │ gzip:   0.13 kB
+dist/assets/stress-D31Z0eMq.js                                     0.17 kB │ gzip:   0.16 kB
+dist/assets/validate-BieIw1DA.js                                   0.19 kB │ gzip:   0.16 kB
+dist/assets/makefit-BofanlbK.js                                    0.20 kB │ gzip:   0.17 kB
+dist/assets/checkmgr-BSm8lMxG.js                                   0.23 kB │ gzip:   0.18 kB
+dist/assets/levels-DpQccYP4.js                                     0.40 kB │ gzip:   0.28 kB
+dist/assets/scope-DttogOCu.js                                      0.46 kB │ gzip:   0.29 kB
+dist/assets/modulepreload-polyfill-P2Xu9kJm.js                     0.67 kB │ gzip:   0.38 kB
+dist/assets/lo2Scene-uPN7Jbc1.js                                   0.68 kB │ gzip:   0.44 kB
+dist/assets/gz1Scene-BmwEyt4z.js                                   0.75 kB │ gzip:   0.51 kB
+dist/assets/lightproduct-X3PNPINT.js                               0.76 kB │ gzip:   0.46 kB
+dist/assets/photoart-DOKLPMcM.js                                   1.10 kB │ gzip:   0.68 kB
+dist/assets/infeasibleCard-D2F2YnZb.js                             1.13 kB │ gzip:   0.64 kB
+dist/assets/open-C_SSGt4o.js                                       1.15 kB │ gzip:   0.55 kB
+dist/assets/plantStill-36AQS_bx.js                                 1.39 kB │ gzip:   0.83 kB
+dist/assets/growtime-D02WBKd7.js                                   1.49 kB │ gzip:   0.73 kB
+dist/assets/preload-helper-CRzLMJPS.js                             1.53 kB │ gzip:   0.80 kB
+dist/assets/experienceGate-I-uzhM2u.js                             1.57 kB │ gzip:   0.83 kB
+dist/assets/defaults--tyZJzbV.js                                   1.65 kB │ gzip:   0.96 kB
+dist/assets/fx-BoPZLyW-.js                                         1.71 kB │ gzip:   0.86 kB
+dist/assets/fins1Scene-B_kingis.js                                 1.78 kB │ gzip:   1.12 kB
+dist/assets/rockPile-3voH3_Sk.js                                   1.81 kB │ gzip:   0.97 kB
+dist/assets/bh1Scene-nO6A8yVa.js                                   1.95 kB │ gzip:   1.06 kB
+dist/assets/gearStill-D_NEIEpE.js                                  2.14 kB │ gzip:   1.20 kB
+dist/assets/lightcheck-UQ0aSTGz.js                                 2.35 kB │ gzip:   1.13 kB
+dist/assets/mouth1Scene-BUgqBPLS.js                                2.51 kB │ gzip:   1.39 kB
+dist/assets/overlay-Cu69CAs-.js                                    2.62 kB │ gzip:   1.42 kB
+dist/assets/examples-Bmx44Uwv.js                                   2.68 kB │ gzip:   1.23 kB
+dist/assets/mouthParts-atPyfd2f.js                                 2.98 kB │ gzip:   1.49 kB
+dist/assets/techEdit-BRlx2RWD.js                                   3.06 kB │ gzip:   1.27 kB
+dist/assets/priceChart-DQW7vkeg.js                                 3.21 kB │ gzip:   1.62 kB
+dist/assets/loco1Scene-CXPbybWh.js                                 3.39 kB │ gzip:   1.85 kB
+dist/assets/displayClips-CTXDCgD4.js                               3.41 kB │ gzip:   1.53 kB
+dist/assets/params-C6DxVVR8.js                                     3.44 kB │ gzip:   1.25 kB
+dist/assets/workspace-Fb6TUf9o.js                                  3.62 kB │ gzip:   1.45 kB
+dist/assets/orchiddottyback3.anatomy-CW8aNUe0.js                   3.84 kB │ gzip:   1.96 kB
+dist/assets/ideasButton-DUY1FN8d.js                                3.84 kB │ gzip:   1.98 kB
+dist/assets/blend-DAnbLWce.js                                      4.28 kB │ gzip:   1.77 kB
+dist/assets/main-BTufrAXn.js                                       4.38 kB │ gzip:   2.31 kB
+dist/assets/benchPage-BAjjqVBK.js                                  5.74 kB │ gzip:   2.86 kB
+dist/assets/sectionWs-DNfz8vk2.js                                  6.03 kB │ gzip:   2.33 kB
+dist/assets/swimWorld-YeRNGqpt.js                                  6.21 kB │ gzip:   3.03 kB
+dist/assets/prefs-7a6lr1Bv.js                                      6.45 kB │ gzip:   2.71 kB
+dist/assets/BufferGeometryUtils-B68cQPbn.js                        7.14 kB │ gzip:   2.24 kB
+dist/assets/mouthAnatomy-B6GPDSrU.js                               7.77 kB │ gzip:   2.31 kB
+dist/assets/qualityNotice-CNhkumIh.js                              8.18 kB │ gzip:   3.51 kB
+dist/assets/ui-Dcdb2lY6.js                                         8.22 kB │ gzip:   3.62 kB
+dist/assets/settings-CKOmSToA.js                                   8.50 kB │ gzip:   3.54 kB
+dist/assets/scapeWs-Bd68wwxx.js                                    9.10 kB │ gzip:   3.66 kB
+dist/assets/demand-defaults-xEsvZEKs.js                            9.32 kB │ gzip:   3.68 kB
+dist/assets/species-DmxSHHSM.js                                   10.32 kB │ gzip:   3.47 kB
+dist/assets/demandPanel-OrXXSdaU.js                               10.53 kB │ gzip:   4.32 kB
+dist/assets/plants-CqzA5b4W.js                                    11.02 kB │ gzip:   4.33 kB
+dist/assets/scatter-CFFQlj-V.js                                   11.43 kB │ gzip:   4.84 kB
+dist/assets/pctEdit-Dp_iXomM.js                                   12.25 kB │ gzip:   4.75 kB
+dist/assets/testDish-CJE5j2Z7.js                                  12.39 kB │ gzip:   4.92 kB
+dist/assets/constraints-BfjrW1_D.js                               12.67 kB │ gzip:   5.17 kB
+dist/assets/jsxRuntime.module-CJMJ-TWk.js                         13.40 kB │ gzip:   5.50 kB
+dist/assets/algae-CyGmf8v2.js                                     13.87 kB │ gzip:   5.47 kB
+dist/assets/print-ChD12zCo.js                                     14.56 kB │ gzip:   5.52 kB
+dist/assets/animalfit-Co7mrci2.js                                 14.87 kB │ gzip:   6.25 kB
+dist/assets/evaluate-C0M0tKgz.js                                  15.16 kB │ gzip:   5.93 kB
+dist/assets/mind-BZ7jnJpu.js                                      15.30 kB │ gzip:   5.70 kB
+dist/assets/projart-4obs8Byn.js                                   15.58 kB │ gzip:   6.21 kB
+dist/assets/locks-CWqW_EQd.js                                     15.74 kB │ gzip:   6.18 kB
+dist/assets/projectStart-BV17gIUC.js                              15.96 kB │ gzip:   6.27 kB
+dist/assets/newTank-DZLWjl7H.js                                   16.52 kB │ gzip:   5.78 kB
+dist/assets/crawlSim-B2MzsAAw.js                                  17.21 kB │ gzip:   6.75 kB
+dist/assets/assistant-B8FC_lRI.js                                 17.74 kB │ gzip:   6.87 kB
+dist/assets/affordance-ZnQHiTqp.js                                22.05 kB │ gzip:   9.01 kB
+dist/assets/placeholder-DcMcTAf5.js                               22.25 kB │ gzip:   8.96 kB
+dist/assets/validate-3_f6Nbk2.js                                  23.84 kB │ gzip:   9.41 kB
+dist/assets/swim-DCEs_V5Z.js                                      27.24 kB │ gzip:  10.63 kB
+dist/assets/review-ZUpG-ObU.js                                    29.43 kB │ gzip:   9.87 kB
+dist/assets/pool-C2R6msMO.js                                      30.98 kB │ gzip:  11.60 kB
+dist/assets/discoverLite-CNVp5tZB.js                              32.84 kB │ gzip:  11.97 kB
+dist/assets/pairs-CKVt9DId.js                                     39.33 kB │ gzip:  11.80 kB
+dist/assets/swimSim-rJVRUS46.js                                   40.58 kB │ gzip:  17.00 kB
+dist/assets/workspace-CLqGPZvL.js                                 40.65 kB │ gzip:  15.21 kB
+dist/assets/GLTFLoader-BoPR2UkT.js                                44.51 kB │ gzip:  13.03 kB
+dist/assets/lighting-BQVxM1Yc.js                                  58.05 kB │ gzip:  23.20 kB
+dist/assets/mixSim-B9Q3Cnl2.js                                    62.07 kB │ gzip:  23.34 kB
+dist/assets/maker-DmYOeIwH.js                                     69.90 kB │ gzip:  24.09 kB
+dist/assets/logic-CRbOUz_Q.js                                     70.64 kB │ gzip:  25.14 kB
+dist/assets/tank-DRo6Rsdy.js                                      76.98 kB │ gzip:  25.81 kB
+dist/assets/bench-stress-B_t8kUss.js                              79.19 kB │ gzip:  19.03 kB
+dist/assets/checks-VZf_vl-l.js                                    95.48 kB │ gzip:  36.09 kB
+dist/assets/discover-DiVl4HOc.js                                 100.22 kB │ gzip:  36.19 kB
+dist/assets/pour-JlLxSpgm.js                                     108.84 kB │ gzip:  40.13 kB
+dist/assets/price-history-57OqPhqo.js                            109.51 kB │ gzip:  19.45 kB
+dist/assets/files-Cidp-sEN.js                                    139.88 kB │ gzip:  49.75 kB
+dist/assets/rockgen-BXhMy6N8.js                                  143.37 kB │ gzip:  54.84 kB
+dist/assets/items-CZxW9j5W.js                                    159.99 kB │ gzip:  62.58 kB
+dist/assets/items-put_c9B4.js                                    187.01 kB │ gzip:  60.03 kB
+dist/assets/scenes-CYN49XYD.js                                   191.84 kB │ gzip:  30.71 kB
+dist/assets/stocking-BPfke9yT.js                                 240.30 kB │ gzip:  58.12 kB
+dist/assets/recipes-DKWRmzgZ.js                                  243.26 kB │ gzip:  73.23 kB
+dist/assets/boot-d-4pT-cr.js                                     274.36 kB │ gzip:  79.74 kB
+dist/assets/build-CO3yC_M6.js                                    316.45 kB │ gzip: 119.78 kB
+dist/assets/lightout-CAOdnSAq.js                                 331.20 kB │ gzip:  58.10 kB
+dist/assets/substrateBrands-kPizEHy4.js                          373.39 kB │ gzip: 111.92 kB
+dist/assets/three.module-DBvCe10I.js                             555.49 kB │ gzip: 141.43 kB
+dist/assets/photofish-B2r8gmn_.js                                662.20 kB │ gzip: 169.93 kB
+dist/assets/temprange-2cncf428.js                                749.69 kB │ gzip: 161.06 kB
+
+✓ built in 3.85s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 2.9s of this 3.8s build (76%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin vite:prepare-out-dir renderStart (35%, 1.3s, 1 call)
+  - plugin vite:css-post transform (31%, 1.2s, 6 calls)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+4 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin vite:asset load (26 calls)
+  - plugin vite:css transform (6 calls)
+  - plugin vite:build-html transform (2 calls)
+  … and 1 more
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+cold-load JS + CSS, gzip (largest 8 of 63):
+    157 KB  temprange-2cncf428.js  (static import)
+    137 KB  three.module-DBvCe10I.js  (static import)
+    116 KB  build-CO3yC_M6.js  (static import)
+    108 KB  substrateBrands-kPizEHy4.js  (static import)
+     78 KB  boot-d-4pT-cr.js  (shell (dynamic))
+     71 KB  recipes-DKWRmzgZ.js  (static import)
+     61 KB  items-CZxW9j5W.js  (static import)
+     58 KB  items-put_c9B4.js  (static import)
+   1327 KB  TOTAL before the first tank (budget 1350 KB)
