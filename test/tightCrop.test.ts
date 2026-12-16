@@ -18,11 +18,12 @@ describe('R396 tight card crop', () => {
 });
 
 // R396 fix: the card picture is pinned to its 84px frame (absolute + inset), so contain fits a tall picture inside it
-import { readFileSync } from 'node:fs';
+// @ts-expect-error node only (no node types in this project)
+const fs = await import('node:fs');
 describe('card picture frame CSS', () => {
   it('pins the picture to the frame instead of letting an auto grid row grow it', () => {
-    const css = readFileSync(new URL('../src/shell/shell.css', import.meta.url), 'utf8');
-    const rule = css.split('\n').find(l => l.includes('.wsbody .ptile .tart img'))!;
+    const css = fs.readFileSync('src/shell/shell.css', 'utf8') as string;
+    const rule = css.split('\n').find((l: string) => l.includes('.wsbody .ptile .tart img'))!;
     expect(rule).toMatch(/position:\s*absolute/); expect(rule).toMatch(/inset:\s*0/); expect(rule).toMatch(/object-fit:\s*contain/);
   });
 });
