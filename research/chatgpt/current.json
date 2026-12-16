@@ -1456,11 +1456,11 @@
     },
     "R277": {
       "next": "none",
-      "state": "finished",
+      "state": "superseded",
       "stage": "closed",
       "action": "",
-      "note": "superseded by R326, not dropped (reader check 12-15). \"superseded\" is refused by the save check until R391 lands; set it back then",
-      "verified": "2026-12-15T21:47:06Z",
+      "note": "superseded by R326, not dropped (reader check 12-15)",
+      "verified": "2026-12-16T12:29:30Z",
       "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
