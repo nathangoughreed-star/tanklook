@@ -4,10 +4,11 @@ import { FX, FX_DEFAULT, parseFx, setFx } from '../src/render/fx';
 import { FX_LABELS } from '../src/render/fxPrefs';
 import { BEVEL_MM, bevelBox, bevelRadius, bevelRole, parseBevel } from '../src/render/roomBevel';
 import { formColors } from '../src/render/roomLight';
-import { applyLighting } from '../src/render/lighting';
+import { applyLighting, setRoomArmHook } from '../src/render/lighting';
 import { RSU, ROOM_SHADER, applyRoomArm, roomArm, roomEnvRadiance, roomEnvTexture, roomKeyMin, roomKeyStd, roomPatchMin, roomPatchStd } from '../src/render/roomShader';
 
 // ER2 experiment E1: three switches (all off), bevel geometry, the arm patches (string anchors, no GPU), the material routing in applyLighting
+setRoomArmHook(applyRoomArm); // production registers this lazily (roomArmLoader.ts)
 afterEach(() => setFx({ roomshader: false, roomstd: false, roombevel: false }));
 
 const room = (mat: THREE.Material, geo: THREE.BufferGeometry = new THREE.BoxGeometry(100, 100, 100)) => { const m: THREE.Mesh<THREE.BufferGeometry, THREE.Material | THREE.Material[]> = new THREE.Mesh(geo, mat); m.userData.room = true; return m; };

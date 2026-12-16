@@ -42,6 +42,7 @@ import { inFocus, type FocusSec } from './menuFocus';
 import { gearSel, onGearSel, setPieceSource } from './gearSel';
 import type { GearPiece } from './gear3d';
 import { canCopy, hostHasWidth, MAX_FRAME_FAILS, retryFrame } from './hostSize';
+import { armsReady, armsWanted, loadArms } from './roomArmLoader'; // ER2 E1: lazy experimental room arms
 /** How far the rest of the view fades toward the room while a menu focuses it (the painted-patch fade is 0.68). */
 const MENU_FADE = 0.55;
 
@@ -510,6 +511,7 @@ export class Viewer {
     this.renderer.setAnimationLoop((t, f) => { try { // three schedules the next frame only after this returns: one throw would stop the loop for good (blank tank), so a failed frame is logged and the next one runs
       if (this.xrFrame && f) this.xrFrame(t, f);
       else if (this.buildHold) { /* waiting for fish art (holdBuild) */ }
+      else if (armsWanted() && !armsReady()) { loadArms().then(() => { this.dirty = true; }, e => console.error('room arm chunk failed', e)); } // ER2 E1: the experimental room arms are a lazy chunk
       else if (this.frameFails >= MAX_FRAME_FAILS && !this.dirty) { /* it kept failing: rest until something changes (an edit, a resize), or a scene that cannot be built would be rebuilt every frame and freeze the page */ return; }
       else if (!hostHasWidth(this.host.clientWidth)) this.dirty = true; // no width yet: nothing builds, draws or reveals; the first frame with a width does
       else {

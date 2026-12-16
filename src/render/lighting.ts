@@ -24,7 +24,9 @@ import { addProductLight } from './light3d';
 import { CAST, CAST_GLSL } from './castShadow';
 import { roomOf } from '../scene/roomlight';
 import { SHEEN_U, SHEEN_GLSL } from './sheen';
-import { applyRoomArm } from './roomShader'; // ER2 E1 (fx roomshader / roomstd)
+// ER2 E1 (fx roomshader / roomstd): the arm code lives in roomShader.ts, a LAZY chunk registered here by roomArmLoader.ts, so the default first-tank chunk does not grow
+let applyRoomArm: ((o: THREE.Mesh, m: THREE.Material) => THREE.Material | null) | null = null;
+export const setRoomArmHook = (f: typeof applyRoomArm) => { applyRoomArm = f; };
 import { AQ_MAX, LAMP_Y, LUXW, barZ, beamExp, emitters, ledBarDepth, lampHeight, mountOf, lightEnvCached, lightOutCached, renderBright, fixtureOf, techOf, tubeLayout, tubeOf, type Emitter, type LightEnv, type LightScene } from '../scene/lightout';
 // the fixture geometry lives with the light-output model now (lane K); re-exported so importers stay as they were
 export { AQ_MAX, LAMP_Y, emitters, fitSpots, lampHeight, type Emitter } from '../scene/lightout';
@@ -737,7 +739,7 @@ export function applyLighting(sc: THREE.Scene) {
       const m = list[i];
       if (!((m as THREE.MeshBasicMaterial).isMeshBasicMaterial || m.userData.frost) || (m.transparent && !m.userData.cached) || m.userData.aq) continue;
       if (o.userData.room) { m.userData.room = true; const g = o.userData.gloss ?? m.userData.gloss; if (g) m.userData.gloss = g; }
-      if (o.userData.room && (FX.roomshader || FX.roomstd)) { const r = applyRoomArm(mesh, m); if (r) { if (r !== m) { list[i] = r; swapped = true; } continue; } } // ER2 E1: the room arms (default off)
+      if (o.userData.room && (FX.roomshader || FX.roomstd) && applyRoomArm) { const r = applyRoomArm(mesh, m); if (r) { if (r !== m) { list[i] = r; swapped = true; } continue; } } // ER2 E1: the room arms (default off)
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
       m.userData.aq = true; m.userData.card = !!m.userData.cached && !m.userData.fish;
       m.onBeforeCompile = aqPatch; m.customProgramCacheKey = progKey; m.needsUpdate = true;
