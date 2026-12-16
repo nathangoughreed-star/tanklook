@@ -1796,6 +1796,14 @@
       "evidence": [
         "HANDOFF-archive.md"
       ]
+    },
+    "R397": {
+      "next": "claude",
+      "action": "Replacement looks from generated sheets for the deleted female/albino forms; owed work, waits for R267 stage E and the no-colour-forms-yet rule",
+      "state": "capacity",
+      "stage": "approved",
+      "blocker": "owed work, not started: sheets wait for base models approved (Nathan 12-16: queue as work to be done)",
+      "verified": "2026-12-16T13:55:57Z"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
