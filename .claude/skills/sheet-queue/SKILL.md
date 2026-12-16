@@ -36,9 +36,9 @@ Why two pastes: ChatGPT's box takes a picture or text from one paste, not both; 
 ## 4. Landing trigger (the chat that wants the images starts by itself)
 Do not poll. After handing Nathan the command, start ONE background watcher per fish, in build order (its exit re-invokes you):
 ```
-node ~/.claude/workflow/bin/swp-watch.mjs --label r237-pleco --check "test -s C:/Users/nreed/fish-sheets/pleco-b8-gen/ventral.webp" --timeout-min 480
+node ~/.claude/workflow/bin/swp-watch.mjs --label r237-pleco --check "node -e \"process.exit(require('fs').existsSync('C:/Users/nreed/fish-sheets/pleco-b8-gen/ventral.json')?0:1)\"" --timeout-min 480
 ```
-(5-row: `... /sheet.webp`.) When it exits, check `<folder>/ventral.json` (download name, title_match), LOOK at the image (is it the right fish, snout right, belly view, black background) and then start the build per the **fish-build** skill / `research/fish-sheets/PIPELINE.md`;
+(The check runs under cmd.exe, so use node, not `test`. `ventral.json` is written after `ventral.webp`, so the image is complete when it exists. 5-row: `.../sheet.json`.) When it exits, check `<folder>/ventral.json` (download name, title_match), LOOK at the image (is it the right fish, snout right, belly view, black background) and then start the build per the **fish-build** skill / `research/fish-sheets/PIPELINE.md`;
 record corrections in `research/fish-model-sheet-method.md`; run **fish-checker**; queue with `scripts/queue.sh`; show Nathan with **fish-review**; a model goes live only through `src/data/fishLive.json` after his approval. One fish at a time, then start the next fish's watcher.
 A submitted-but-not-landed queue is actionable work (QA-23): say what evidence you expect (`ventral.webp` in the folder) and that the watcher is running.
 
