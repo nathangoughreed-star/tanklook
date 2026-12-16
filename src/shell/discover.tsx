@@ -13,6 +13,7 @@ import type { DiscoveryProposal } from '../scene/discover';
 import { emptyBrief } from '../ui/setupBrief';
 import { createInline, applyCard, TAB_LABEL, countText, type InlineController, type Preview, type RunResult, type BlockerResult } from '../ui/discover/logic';
 import { keepTreeOn } from '../scene/keepFlag';
+import { KeepCard } from './keepTree';
 import { conflictCardHtml } from '../ui/infeasibleCard';
 import { discoverTabs } from '../scene/discoverScope';
 import { createRealEngine } from '../ui/ab/real';
@@ -48,6 +49,8 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
   const [note, setNote] = useState('');
   /** R386 B2 (flag on): what is in the way after a no-design result: 'looking', or the search result with one Release button per group that gave a design */
   const [blk, setBlk] = useState<BlockerResult | 'looking' | undefined>();
+  /** R386 C1 (flag on): the Keep card, open or collapsed */
+  const [keepOpen, setKeepOpen] = useState(false);
   const [, bump] = useState(0);
   const scopeKey = (scope ?? []).join();
   const show = (t: Parameters<Viewer['setPreview']>[0]) => getViewer()?.setPreview(t ? structuredClone(t) : null, false);
@@ -115,6 +118,7 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
     <div class="dscope">
       <span class="hint">{scope ? <>Looking at <b>{scopeName(scope)}</b> only</> : <>Looking at the whole design</>} · {counts}</span>
       {scope ? <button type="button" class="btn sm ghost" onClick={() => onScope(undefined)}>Whole design</button> : null}
+      {keepTreeOn() ? <KeepCard store={store} say={say} open={keepOpen} onOpen={setKeepOpen} /> : null}
     </div>
   );
 
@@ -167,6 +171,7 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
       {blk === 'looking' ? <p class="hint" role="status">Looking for what is in the way...</p> : null}
       {blk && blk !== 'looking' ? <div class="card dnote" role="status"><b class="t">What is in the way</b><span class="m">{blk.text}</span>
         <div class="acts">{blk.offers.map(o => <button type="button" class="btn" onClick={() => { setBlk(undefined); go(() => ctl.relax(o)); }}>{o.label}</button>)}
+          <button type="button" class="btn ghost" onClick={() => { setBlk(undefined); setKeepOpen(true); }}>Open Keep</button>
           <button type="button" class="btn ghost" onClick={() => setBlk(undefined)}>Skip</button></div></div> : null}
       {note ? <p class="hint" role="status">{note}</p> : null}
     </div>
