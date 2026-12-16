@@ -143,7 +143,7 @@ const countOf = (t: TankSetup, sp: string) => t.fish.reduce((n, f) => n + +(f.sp
 /** Is this roster lock met by the animals of `t`? */
 export const rosterMet = (t: TankSetup, r: RosterLock) => { const c = countOf(t, r.species); return r.mode === 'exact' ? c === r.n : r.mode === 'atLeast' ? c >= r.n : c >= 1; };
 
-export type ViolationKind = 'removed' | 'changed' | 'roster' | 'substrate' | 'tank' | 'locks';
+export type ViolationKind = 'removed' | 'changed' | 'roster' | 'substrate' | 'tank' | 'locks' | 'area';
 export interface Violation { kind: ViolationKind; target: string; props?: string[]; detail: string }
 
 /** Every way `after` breaks a lock that `before` did not (a lock the user's own edits already broke is not charged to the proposal): a held object removed or its held properties changed, the tank or the substrate changed, a roster floor crossed. Pure. */
@@ -186,7 +186,7 @@ const MODES: readonly RosterMode[] = ['exact', 'atLeast', 'speciesOnly'];
 /** Validate saved locks (anything malformed is dropped); undefined when nothing is left. */
 export function parseLocks(raw: unknown): Locks | undefined {
   if (!raw || typeof raw !== 'object') return undefined;
-  const r = raw as { objects?: unknown; roster?: unknown }, objects: ObjectLock[] = [], roster: RosterLock[] = [], seenO = new Set<string>(), seenR = new Set<string>();
+  const r = raw as { objects?: unknown; roster?: unknown; tankFree?: unknown }, objects: ObjectLock[] = [], roster: RosterLock[] = [], seenO = new Set<string>(), seenR = new Set<string>();
   for (const o of Array.isArray(r.objects) ? r.objects.slice(0, 2000) : []) {
     const t = (o as ObjectLock | null)?.target; if (typeof t !== 'string' || !t || seenO.has(t)) continue; seenO.add(t);
     const props = Array.isArray((o as ObjectLock).props) ? (o as ObjectLock).props!.filter((p): p is string => typeof p === 'string').slice(0, 12) : [];
@@ -197,7 +197,8 @@ export function parseLocks(raw: unknown): Locks | undefined {
     const q = x as RosterLock | null; if (!q || typeof q.species !== 'string' || seenR.has(q.species) || !MODES.includes(q.mode)) continue; seenR.add(q.species);
     roster.push({ species: q.species, mode: q.mode, n: Number.isFinite(q.n) ? Math.max(1, Math.min(999, Math.round(q.n))) : 1 });
   }
-  return objects.length || roster.length ? { objects, roster } : undefined;
+  const tankFree = r.tankFree === true;   // R386: a lone `tankFree` is real state, not an empty lock list
+  return objects.length || roster.length || tankFree ? { objects, roster, ...(tankFree ? { tankFree: true as const } : {}) } : undefined;
 }
 
 /** v10 migration: the brief's locked roster rows (`status: 'locked'`) become `exact` roster locks. */

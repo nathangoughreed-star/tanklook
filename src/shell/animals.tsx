@@ -33,6 +33,7 @@ import { freshFilter, saveFilter } from './logic/tankFilter';
 import { PICKER_EVENT } from './open';
 import { isBaked } from './logic/gallery';
 import { PctEdit } from './pctEdit';
+import { tightCrop, cachedCrop } from './tightCrop';
 
 const FITS_KEY = 'tanklook.ui2.fits';
 const loadFits = () => { try { return localStorage.getItem(FITS_KEY) !== '0'; } catch { return true; } };
@@ -64,8 +65,11 @@ export function FishArt({ id, look: lookProp, big, art }: { id: string; look: st
     if (u === undefined) { try { const sp = getSpecies(id)!; u = (sp.kind === 'sessile' ? drawSessileCard(sp.art, 480) : sp.kind === 'snail' ? drawSnailCard(sp.art, 'side', 480) : drawFishCard(art ?? sp.art, art ? speciesAspectOf(art, sp.aspect) : sp.aspect, 480)).toDataURL(); } catch { u = ''; } paint.set(look, u); }
     if (u && u !== drawn) setSrc(u);
   };
+  const [crop, setCrop] = useState<[string, string]>(['', '']);   // R396: card pictures cropped to the animal's visible pixels
+  useEffect(() => { if (big || !src) return; let on = true; void tightCrop(src).then(u => { if (on) setCrop([src, u]); }); return () => { on = false; }; }, [src, big]);
+  const shown = big || !src ? src : (crop[0] === src ? crop[1] : cachedCrop(src)) || src;
   if (wait) return <span class={`fishart wait${big ? ' big' : ''}`} aria-hidden="true" />;
-  return <img class={`fishart${big ? ' big' : ''}`} src={src || undefined} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={() => { setBad(look); fallback(); }} />;
+  return <img class={`fishart${big ? ' big' : ''}`} src={shown || undefined} alt="" loading={big ? 'eager' : 'lazy'} draggable={false} onError={() => { setBad(look); fallback(); }} />;
 }
 
 /** CM3: one swatch: a small render of the fish in that form (same card art as the tank, no baked file: forms are not in the gallery). */
@@ -224,7 +228,7 @@ export function AnimalsSection({ store, getViewer, pending }: { store: Store; ge
                 onPointerDown={e => { if (!getViewer || (e.target as HTMLElement).closest('button')) return; dragOut(e, sp.name, getViewer, store, (at, overView) => { if (at || overView) report(dropSpecies(store, sp, undefined, at ?? undefined, pct, albinoSearch && !!sp.albino && !r.glo, r.glo)); }); }} title={r.level !== 'ok' ? [r.reason, ...r.more, 'Still addable: Add anyway.'].join('; ') : noteIn(sp.note ?? '', units)}>
                 <div class="tart"><FishArt id={r.id} look={r.look} art={r.art} /><button type="button" class="info" aria-label={`${r.name}: details`} title="Details" onClick={() => setPvId(r.id)}>i</button></div>
                 <div class="tname">{r.name}{r.tag ? <b class="tag">{r.tag}</b> : null}{albinoSearch && sp.albino ? <b class="tag albino" title="Add puts it in with the albino form on">Albino</b> : null}</div>
-                <div class="tmeta"><span>{r.size}</span>{r.care ? <span class="care">{r.care}</span> : null}</div>
+                <div class="tmeta"><span>{r.size}</span>{r.care ? <span class="care" data-lvl={r.care}>{r.care}</span> : null}</div>
                 {r.reason ? <small class={`why ${tone(r.level)}`}>{r.reason}{r.more.length ? ` (+${r.more.length} more)` : ''}</small> : null}
                 <button type="button" class={`btn sm${r.level === 'ok' ? '' : ' ghost'}`} title={sp.female ? 'Adds the males and females in the proportion the species is kept' : `Add ${r.startCount > 1 ? r.startCount : 'one'}`}
                   onClick={() => add(sp, r.glo)}>{r.level === 'ok' ? `Add${r.startCount > 1 ? ' ' + r.startCount : ''}` : 'Add anyway'}</button>
@@ -242,7 +246,7 @@ export function AnimalsSection({ store, getViewer, pending }: { store: Store; ge
               <div class="ptile held" data-held-id={r.id} title={[r.reason, ...r.more].join('; ')}>
                 <div class="tart"><FishArt id={r.id} look={r.look} /></div>
                 <div class="tname">{r.name}{r.tag ? <b class="tag">{r.tag}</b> : null}</div>
-                <div class="tmeta"><span>Adult {r.size}</span>{r.care ? <span class="care">{r.care}</span> : null}</div>
+                <div class="tmeta"><span>Adult {r.size}</span>{r.care ? <span class="care" data-lvl={r.care}>{r.care}</span> : null}</div>
                 <small class={`why ${tone(r.level)}`}>{r.reason}{r.more.length ? ` (+${r.more.length} more)` : ''}</small>
                 {r.needGal !== undefined ? <button type="button" class="btn sm ghost" title={`Open the tank list at ${r.needGal} gal and up, the smallest size that holds it`} onClick={() => tanksThatFit(r.needGal!)}>Tanks that fit ({r.needGal}+ gal)</button> : <small class="hint">Turn off "Fits this tank" to add it anyway.</small>}
               </div>
