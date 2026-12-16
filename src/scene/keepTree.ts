@@ -285,3 +285,44 @@ export function releaseAll(t: TankSetup): void {
 }
 /** Does the design hold any keep at all (for the "Release all" button)? */
 export const anyKept = (t: TankSetup): boolean => !!t.discoverOn || locksOf(t).objects.length > 0 || (t.locks?.roster.length ?? 0) > 0;
+
+// ------------------------------------------------------------------------------------------------ release targets and plain names (Stage B)
+/** Release the keeps named by `targets`, in place: an object-lock target (a uid, 'tank', 'substrate', 'backdrop', 'light', 'filter', 'heater'), `species:<id>` (a roster lock) or `area:<tab>` (the Discover switch back on).
+ *  A gear part also drops its required product (the one lock, as the tree shows it). The ONLY way a tool's edit may drop a keep (keepGuard's `release`, Store.guardedEdit). */
+export function releaseKeeps(t: TankSetup, targets: readonly string[]): void {
+  for (const x of targets) {
+    if (x.startsWith('species:')) unlockRoster(t, x.slice(8));
+    else if (x.startsWith('area:')) setDiscoverTab(t, x.slice(5) as Tab, true);
+    else { unlockObject(t, x); if (isPart(x)) unkeepGear(t, x); }
+  }
+}
+
+/** Names a person would use for what a violation touched (the shell passes its richer piece names in Stage C; the scene default is the library label and the species id). */
+export const sceneNames = (speciesName: (id: string) => string, itemLabel: (variant: string) => string): KeepNames => ({
+  item: (t, it) => `${itemLabel(it.variant)} ${t.items.filter(q => q.variant === it.variant && q.id <= it.id).length}`,
+  species: speciesName, gear: (_c, i) => i, cat: c => c,
+});
+const GEAR_WORD: Record<string, string> = { light: 'Light', filter: 'Filter', heater: 'Heater', stand: 'Stand color' };
+const AREA_WORD: Record<string, string> = { tank: 'Tank', hardscape: 'Hardscape', substrate: 'Substrate', plants: 'Plants', animals: 'Animals' };
+/** The tree path of what a violation names: "Tank > Size and shape", "Hardscape > River stone 1", "Animals > Kuhli loach", "Equipment > Light". `v.target` is a uid, 'tank', 'substrate', 'backdrop', a gear part, a species (roster) or a tab (area). */
+export function keepPath(t: TankSetup, v: { kind: string; target: string; props?: string[] }, names: KeepNames = defaultNames): string {
+  if (v.kind === 'locks') return 'Keep';
+  if (v.kind === 'area') return `${AREA_WORD[v.target] ?? v.target} (whole area kept)`;
+  if (v.kind === 'roster') return `Animals > ${names.species(v.target)}`;
+  if (v.target === 'tank') return `Tank > ${(v.props?.length ? v.props : ['dimensions']).map(g => TANK_GROUP_LABEL[g] ?? g).join(', ')}`;
+  if (v.target === 'substrate') return 'Hardscape > Substrate';
+  if (v.target === 'backdrop') return 'Hardscape > Backdrop';
+  if (GEAR_WORD[v.target]) return `Equipment > ${GEAR_WORD[v.target]}`;
+  const it = t.items.find(i => i.uid === v.target);
+  if (it) return `${layerOf(it) === 'plant' ? 'Plants' : 'Hardscape'} > ${names.item(t, it)}`;
+  const f = t.fish.find(x => x.uid === v.target);
+  if (f) return `Animals > ${names.species(f.species)} (1 animal kept)`;
+  return 'a kept item';
+}
+/** "Tank > Size and shape is kept" words for a list of violations (distinct, in order). */
+export function keepWords(t: TankSetup, vs: readonly { kind: string; target: string; props?: string[] }[], names: KeepNames = defaultNames): string[] {
+  return [...new Set(vs.map(v => keepPath(t, v, names)))];
+}
+/** The release targets that would clear these violations (what "Release X" passes back): the target of each, or `area:<tab>`; a 'locks' violation has none (a tool may never change the Keep settings). */
+export const releaseTargetsOf = (vs: readonly { kind: string; target: string }[]): string[] =>
+  [...new Set(vs.filter(v => v.kind !== 'locks').map(v => v.kind === 'area' ? `area:${v.target}` : v.kind === 'roster' ? `species:${v.target}` : v.target))];
