@@ -1,0 +1,18 @@
+import { describe, it, expect } from 'vitest';
+import { alphaBox, paddedBox } from '../src/shell/tightCrop';
+
+const px = (w: number, h: number, on: [number, number][]) => { const d = new Uint8ClampedArray(w * h * 4); for (const [x, y] of on) d[(y * w + x) * 4 + 3] = 255; return d; };
+
+describe('R396 tight card crop', () => {
+  it('finds the visible-pixel box (end-exclusive)', () => {
+    expect(alphaBox(px(10, 8, [[2, 1], [6, 5]]), 10, 8)).toEqual({ x0: 2, y0: 1, x1: 7, y1: 6 });
+  });
+  it('ignores faint haze and returns null for an empty picture', () => {
+    const d = px(4, 4, []); d[3] = 3;
+    expect(alphaBox(d, 4, 4)).toBeNull();
+  });
+  it('pads by a small margin and stays inside the picture', () => {
+    const b = paddedBox({ x0: 0, y0: 40, x1: 100, y1: 60 }, 100, 100);
+    expect(b.x0).toBe(0); expect(b.x1).toBe(100); expect(b.y0).toBe(37); expect(b.y1).toBe(63);
+  });
+});

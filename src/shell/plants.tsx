@@ -43,7 +43,7 @@ function CoralsPicker({ store, q, setQ }: { store: Store; q: string; setQ: (q: s
           <div class="ptile coral" data-coral={c.id} title={c.hint}>
             <div class="tart"><PlantArt id={c.id} /></div>
             <div class="tname">{c.label}</div>
-            <div class="tmeta"><span>{c.size}</span>{c.care ? <span class="care">{c.care}</span> : null}</div>
+            <div class="tmeta"><span>{c.size}</span>{c.care ? <span class="care" data-lvl={c.care}>{c.care}</span> : null}</div>
             <div class="tmeta"><span>{c.light}</span></div>
             <small class="why">{c.place}</small>
             <button type="button" class="btn sm" onClick={() => addCoral(store, c.id)}>Add</button>
@@ -143,7 +143,7 @@ export function PlantsSection({ store, getViewer }: { store: Store; getViewer: (
               <div class={`ptile${c.why ? ' gated' : ''}`} data-plant={c.id} title={c.why ? `${c.why}. Still addable: Add anyway.` : c.hint} onPointerDown={e => { if (!(e.target as HTMLElement).closest('button')) dragPiece(e, c.id, getViewer, store); }}>
                 <div class="tart"><PlantArt id={c.id} /><button type="button" class="pinfo" aria-label={`${c.label}: details`} title="Details" onClick={() => setPvId(c.id)}>i</button></div>
                 <div class="tname">{c.label}</div>
-                <div class="tmeta"><span>{c.size}</span>{c.care ? <span class="care">{c.care}</span> : null}</div>
+                <div class="tmeta"><span>{c.size}</span>{c.care ? <span class="care" data-lvl={c.care}>{c.care}</span> : null}</div>
                 {c.light ? <div class="tmeta"><span>{c.light}</span></div> : null}
                 {c.why ? <small class="why warn">{c.why}</small> : null}
                 <button type="button" class={`btn sm${c.why ? ' ghost' : ''}`} onClick={() => addPiece(store, c.id)}>{c.why ? 'Add anyway' : 'Add'}</button>
