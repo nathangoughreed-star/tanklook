@@ -428,13 +428,18 @@ try {
       }
       await br.s('Emulation.setCPUThrottlingRate', { rate: 1 });
     }
+    if (opt('loop', '')) { // --loop SECS [--loop-rounds N]: ER1 (R387 B) the normal loop, orbiting, first fx set against the last, alternating; frame-gap p50 / p95 / long frames, timer-query counts
+      const secs = +opt('loop', '8'), rounds = +opt('loop-rounds', '4'); await br.ev('__vf.view("front")');
+      const r = row.loop = await br.ev(`__vf.loopAlt(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(FXSETS[FXSETS.length - 1])}, ${rounds}, ${secs})`, 900_000);
+      log(`  loop (orbit, ${rounds} x ${secs} s per arm, alternating) ${FXSETS[0]} vs ${FXSETS[FXSETS.length - 1]}: gap median ${r.A.gapMedMedian} vs ${r.B.gapMedMedian} ms; gap p95 (median of rounds) ${r.A.gapP95Median} vs ${r.B.gapP95Median}, worst round ${r.A.gapP95Max} vs ${r.B.gapP95Max}; long frames >25 ms ${r.A.long25} vs ${r.B.long25}, >50 ms ${r.A.long50} vs ${r.B.long50}; of ${r.A.frames} vs ${r.B.frames} frames; GPU queries valid/lost/timeout ${r.A.queries.valid}/${r.A.queries.lost}/${r.A.queries.timeout} vs ${r.B.queries.valid}/${r.B.queries.lost}/${r.B.queries.timeout}`);
+    }
     if (!flag('no-numbers')) {
       await br.ev(`__vf.view(${JSON.stringify(opt("abview", "front"))})`);
       const sets = FXSETS.length > 1 ? FXSETS.slice(1) : [FXSETS[0]];
       for (const fx of sets) {
         row.ab[FXLAB.get(fx) ?? fx] = await br.ev(flag('blocks') ? `__vf.abBlocks(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(fx)}, ${PAIRS}, ${+opt('block', 10)})` : `__vf.ab(${JSON.stringify(FXSETS[0])}, ${JSON.stringify(fx)}, ${PAIRS})`, 900_000);
         const a = row.ab[FXLAB.get(fx) ?? fx];
-        log(`  ${FXLAB.get(FXSETS[0]) ?? FXSETS[0]} -> ${FXLAB.get(fx) ?? fx}: GPU ${a.A.gpuMs} -> ${a.B.gpuMs} ms (paired delta ${a.gpuDelta}, p95 ${a.gpuDeltaP95}); CPU p95 ${a.A.cpuP95} -> ${a.B.cpuP95}; calls ${a.A.calls} -> ${a.B.calls}`);
+        log(`  ${FXLAB.get(FXSETS[0]) ?? FXSETS[0]} -> ${FXLAB.get(fx) ?? fx}: GPU ${a.A.gpuMs} -> ${a.B.gpuMs} ms (paired delta ${a.gpuDelta}, p95 ${a.gpuDeltaP95}); CPU p95 ${a.A.cpuP95} -> ${a.B.cpuP95}; calls ${a.A.calls} -> ${a.B.calls}${a.A.queries ? `; GPU queries valid/lost/timeout ${a.A.queries.valid}/${a.A.queries.lost}/${a.A.queries.timeout} -> ${a.B.queries.valid}/${a.B.queries.lost}/${a.B.queries.timeout}` : ''}`);
       }
     }
   }

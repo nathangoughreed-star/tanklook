@@ -8,7 +8,7 @@ import { addProductStand } from '../src/render/standModel';
 import { STAND_PRODUCTS } from '../src/data/stands';
 import { roomObjects } from '../src/render/ar';
 import { FX, FX_DEFAULT, setFx } from '../src/render/fx';
-import { applySavedFx, chooseFx, lockedByUrl, readPrefs } from '../src/render/fxPrefs';
+import { applySavedFx, chooseFx, readPrefs } from '../src/render/fxPrefs';
 
 const noop: any = new Proxy(function () {}, { get: (_t, k) => k === 'data' ? new Uint8ClampedArray(4 * 512 * 512) : k === Symbol.toPrimitive ? () => 0 : noop, apply: () => noop, set: () => true });
 const canvas = () => ({ width: 1, height: 1, style: {}, getContext: () => noop, toDataURL: () => '', addEventListener() {} });
@@ -78,7 +78,7 @@ describe('AR floor lookup (render/ar.ts finds the room floor by its geometry wid
     for (const on of [false, true]) {
       setFx({ roomform: on, noink: on, roomwood: on, roomsoft: on });
       const S = setup(), sc = buildTank({ ...S, units: 'cm' }, S.tank, null).scene, room = roomObjects(sc);
-      const floors = room.filter(o => (o as THREE.Mesh).geometry?.parameters?.width === 8000);
+      const floors = room.filter(o => ((o as THREE.Mesh).geometry as unknown as { parameters?: { width?: number } } | undefined)?.parameters?.width === 8000);
       found[String(on)] = { floors: floors.length, room: room.length };
       expect(floors.length, 'roomform ' + on).toBe(1);
     }
