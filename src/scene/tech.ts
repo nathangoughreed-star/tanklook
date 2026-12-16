@@ -16,7 +16,7 @@ import { price as rowPrice, tankRowPrice } from '../demand/prices';
 import { filterModelPrice } from '../demand/pricecurves';
 import type { Range3 } from '../demand/types';
 import { volume } from './physics';
-import { filterProduct, genericCanisterHoseIn, genericHeaterW, heaterProduct, inlineProduct, listedPrice, pumpProduct, PUMP_GEAR_KINDS, reefOptionProducts, reefProduct, skimmerSuitsGal, type AtoProduct, type ChillerProduct, type FilterProduct, type HeaterProduct, type InlineProduct, type PumpProduct, type SkimmerProduct, type UvProduct } from '../data/gearCatalog';
+import { bubblerProduct, filterProduct, genericCanisterHoseIn, genericHeaterW, heaterProduct, inlineProduct, listedPrice, pumpProduct, PUMP_GEAR_KINDS, reefOptionProducts, reefProduct, skimmerSuitsGal, type AtoProduct, type ChillerProduct, type FilterProduct, type HeaterProduct, type InlineProduct, type PumpProduct, type SkimmerProduct, type UvProduct } from '../data/gearCatalog';
 import { footprint } from './shape';
 import { needOf, isCoralNeed, isLand, type PlantNeed } from './lightneeds';
 import { isFloat } from '../art/plants';
@@ -75,6 +75,8 @@ export interface TechSetup {
    *  replaces that part's generic price and watts, the flow rows count its gal/h, and it is drawn at its own size and colours;
    *  absent = the generic pump, priced and powered as before */
   pumps?: Record<string, string>;
+  /** BU1: the end of the airline, a catalogue bubbler (data/gear/bubblers.json) kept under `pumps.bubbler`; its price is a sourced guess, and this is the owner's own price for it, USD (absent = the guess) */
+  bubblerUsd?: number;
   /** real products picked from the reef / planted gear catalogue (lane GX), tech.json row id -> gear-catalog id: skimmer, surfskim,
    *  uv, co2, ato, chiller. Each must belong to the row's chosen option (reefOptionProducts); absent = the generic part */
   products?: Record<string, string>;
@@ -734,6 +736,8 @@ export function optionCost(S: TankSetup, row: string, opt: string, o: { kwhUsd?:
       if ((gp as { kind?: string }).kind === 'regulator') est = true; // the cylinder is bought on top: the listed price is a floor
     }
     if (!setup) { const u = unitPrice(g.price); if (u) { setup = s3(u.r, sizeK(g, gal, 'price')); est = u.est; } }
+    // BU1: a catalogue bubbler end is bought on top of the pump (the generic pump's price includes a plain stone, so this is a small overcount for a picked pump); the owner's own price overrides the guess
+    if (id === 'airpump' && row === 'air') { const bp = bubblerProduct(t.pumps?.bubbler); if (bp) { setup = a3(setup ?? Z, pricePoint(t.bubblerUsd ?? bp.priceUsd)); if (t.bubblerUsd === undefined) est = true; } }
     // PB2: a catalogue sump tank is the sump part's price; a catalogue overflow box is bought on top of the generic drain / return plumbing
     if (row === 'filter' && opt === 'sump' && (id === 'sump' || id === 'plumbing')) {
       const pp = rowProduct(t, id === 'sump' ? 'sump' : 'overflow', opt), lp = pp && listedPrice(pp);
@@ -908,6 +912,8 @@ export function parseTech(raw: unknown): TechSetup | undefined {
   if (r.pumps && typeof r.pumps === 'object') {
     const pumps: Record<string, string> = {};
     for (const [gear, id] of Object.entries(r.pumps as Record<string, unknown>)) { const p = typeof id === 'string' ? pumpProduct(id) : undefined; if (p && PUMP_GEAR_KINDS[gear]?.includes(p.kind)) pumps[gear] = p.id; }
+    const end = (r.pumps as Record<string, unknown>).bubbler, bp = typeof end === 'string' ? bubblerProduct(end) : undefined; // R392: the airline's end sits under `pumps` but is not a pump (was dropped on load)
+    if (bp) { pumps.bubbler = bp.id; if (typeof r.bubblerUsd === 'number' && isFinite(r.bubblerUsd) && r.bubblerUsd >= 0) t.bubblerUsd = r.bubblerUsd; }
     if (Object.keys(pumps).length) t.pumps = pumps;
   }
   if (r.products && typeof r.products === 'object') {
@@ -949,7 +955,7 @@ export function parseTech(raw: unknown): TechSetup | undefined {
   if (typeof r.airValve === 'number' && isFinite(r.airValve)) t.airValve = Math.min(1, Math.max(0, r.airValve)); // the air pump's valve (2026-11-27)
   if (r.returnOutlet === 'spraybar' || r.returnOutlet === 'nozzle') t.returnOutlet = r.returnOutlet; // was dropped on load (the outlet reset to the lily pipe)
   // lane GV9: a Tech-menu edit saves only the rows set by hand (keepSet), so a tech of a room / tank temperature or gear places alone is kept too
-  return Object.keys(rows).length || t.preset || t.heaters || t.filters || t.filterless || t.returnInline || t.sump || t.roomC !== undefined || t.targetC !== undefined || t.measuredC !== undefined || t.place || t.airValve !== undefined || t.returnOutlet ? t : undefined;
+  return Object.keys(rows).length || t.preset || t.heaters || t.filters || t.filterless || t.returnInline || t.sump || t.roomC !== undefined || t.targetC !== undefined || t.measuredC !== undefined || t.place || t.airValve !== undefined || t.returnOutlet || t.pumps?.bubbler ? t : undefined;
 }
 
 /** The filter option the budget assumes while the owner has chosen none (filterState 'unset'): what inferTech picks for a tank not started from its animals

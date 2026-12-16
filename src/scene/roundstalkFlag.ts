@@ -1,9 +1,9 @@
-// PL4 (R356): the ?roundstalk flag, default OFF. On: a leaf with a petiole (render/plant3d.ts leaf(), pet > 0) draws its bare stalk as a thin tapered round
+// PL4 (R356): the ?roundstalk flag. PL7 (R369): default ON; `?roundstalk=0|off|false` or `window.__roundStalk=false` turns it off. On: a leaf with a petiole (render/plant3d.ts leaf(), pet > 0) draws its bare stalk as a thin tapered round
 // tube (5 sides) instead of the narrow strip of the flat leaf sheet, which vanishes edge-on. `window.__roundStalk` overrides the URL (tests, the harness).
 export function roundStalkOn(search: string = typeof location === 'undefined' ? '' : location.search): boolean {
   const w = (globalThis as unknown as { __roundStalk?: boolean }).__roundStalk; if (w !== undefined) return w;
   const v = new URLSearchParams(search).get('roundstalk');
-  return v !== null && v !== '0' && v !== 'false' && v !== 'off';
+  return v === null || (v !== '0' && v !== 'false' && v !== 'off');
 }
 
 /** PL6: `window.__roundStalkV1` or `?roundstalkv1` keeps the PL4 tube (linear taper, fixed ratio, flat stalk colour) for the before/after pictures. */

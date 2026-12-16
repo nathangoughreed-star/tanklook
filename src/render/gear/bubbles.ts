@@ -19,6 +19,9 @@ export interface BubbleStream {
   /** BB1 (R350, ?co2mist): a CO2 diffuser's mist rather than an airstone column: much finer, denser, slower, drifts with the flow, dissolves
    *  near the top instead of popping, and ignores the air valve. `rise` mm/s; `drift` = how far it is carried sideways by the top (x, z mm). */
   mist?: { rise: number; drift: [number, number] };
+  /** BU1 (R392): a catalogue bubbler end's own pattern: rise speed as a multiple of the 9 in/s bubble (a fine ceramic mist rises at about 0.45), and `rings: false` = no pop ring
+   *  at the surface. Absent = an airstone column as before (tanks without these keep the original shader and buffers). */
+  riseK?: number; rings?: boolean;
 }
 
 /** Shared clock (s) and the live valve while the slider is held (-1 = each tank's own saved valve). viewer.ts sets uBubT. */
@@ -172,19 +175,19 @@ const ring = (() => { const pos: number[] = [], idx: number[] = []; for (let i =
 export function bubbleMesh(streams: BubbleStream[], valve: number): THREE.Mesh | null {
   if (!streams.length) return null;
   const pos: number[] = [], idx: number[] = [], org: number[] = [], aa: number[] = [], bb: number[] = [], cc: number[] = [];
-  const hasMist = streams.some(st => st.mist);
+  const hasMist = streams.some(st => st.mist || st.riseK !== undefined || st.rings === false);
   const box = new THREE.Box3();
   let si = 0;
   for (const st of streams) {
     const H = st.top - st.p.y; if (H < 8) continue;
-    const rise = st.mist?.rise ?? RISE, mist = !!st.mist;
-    const L = FORM + H / rise + SIT + (mist ? 0 : RING);
+    const rise = st.mist?.rise ?? RISE * (st.riseK ?? 1), mist = !!st.mist, rings = st.rings !== false;
+    const L = FORM + H / rise + SIT + (mist ? 0 : rings ? RING : 0);
     // enough slots for the most bubbles this column can show (valve wide open on this pump), capped
     const n = Math.min(mist ? 500 : 320, Math.max(4, Math.ceil(st.rate * Math.min(1.4, st.k) * L)));
     const B = [L, st.rmax, st.spread, st.k];
     for (let i = 0; i < n; i++) {
       const seed = ((si * 0.618034 + i * 0.137) % 1) + si * 0.01, phase = (i + 0.6 * frac(Math.sin(i * 12.9898 + si * 78.233) * 43758.5)) / n;
-      for (const [g, kind] of (mist ? [[grain, 2]] : [[ball, 0], [ring, 1]]) as readonly (readonly [typeof ball, number])[]) {
+      for (const [g, kind] of (mist ? [[grain, 2]] : rings ? [[ball, 0], [ring, 1]] : [[ball, 0]]) as readonly (readonly [typeof ball, number])[]) {
         const v0 = pos.length / 3;
         pos.push(...g.pos); for (const j of g.idx) idx.push(v0 + j);
         for (let j = 0; j < g.pos.length / 3; j++) { org.push(st.p.x, st.p.y, st.p.z); aa.push(phase, seed, H, kind); bb.push(...B); if (hasMist) cc.push(rise, st.mist?.drift[0] ?? 0, st.mist?.drift[1] ?? 0); }
