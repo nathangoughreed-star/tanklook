@@ -34,7 +34,7 @@ describe('L2: the door tank with 2 clownfish, ?fitgear off vs on', () => {
   const line = (r: { rows: { label: string; setup: string }[] }, re: RegExp) => r.rows.find(x => re.test(x.label))?.setup;
   it('both flows put a hang-on filter on this 16 gal marine tank (inferTech), so the filter choice is not the flag', () => {
     const off = door(false), on = door(true);
-    expect(line(off.v, /^Filter$/)).toBeDefined(); expect(line(on.v, /Hang-on-back filter/)).toBeDefined();
+    expect(line(off.v, /^(Filter|Generic .*filter)$/)).toBeDefined(); expect(line(on.v, /Hang-on-back filter/)).toBeDefined();
   });
   // Same tank, same inferred gear (skimmer row 'hob'): writing the gear down explicitly (flag on) should not move the skimmer's price. It moves $302 -> $136: engine.ts:180 prices the no-tech
   // path with the in-sump skimmer row (gear:skimmer, not sized to the tank) while techDemand prices the inferred 'hob' skimmer sized to 16 gal.

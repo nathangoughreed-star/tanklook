@@ -168,7 +168,7 @@ first). Send with SendUserFile, ask approve / fix per fish. Images of a question
 - After any squash/rebase: `git diff --name-status` vs origin/main; any D outside your files = stale base.
 
 ## 14. Go live (after approval only)
-- Add `<id>: {look: "<id>b" (or c), approved: "<date>"}` to `src/data/fishLive.json`. Check `species.ts` `goLive`; albino and female forms keep old art.
+- Add `<id>: {look: "<id>b" (or c), approved: "<date>"}` to `src/data/fishLive.json`. Check `species.ts` `goLive`. Until R267 stages E1/E2 land, albino and female pictures and colour/fin forms still repaint the species' old procedural plan (`formBase`); that is a leftover being removed, not a look to match. A new species needs a species row whose `art` is its build-B look; `test/r267-noNewOldModels.test.ts` fails on a new procedural plan or old-style art key.
 - `npm run build` (includes tsc), then the fish tests (`test/fishLive.test.ts`, plus the ones for what you touched). No full local vitest.
 - Ship (step 13). "Merged" and "live" are different: say which.
 

@@ -46,6 +46,32 @@ def clipboard_kind():
     return subprocess.run(['powershell', '-NoProfile', '-STA', '-Command', ps], capture_output=True, text=True).stdout.strip()
 
 
+def clipboard_text():
+    """The text now on the clipboard ('' if none), read back with Get-Clipboard."""
+    r = subprocess.run(['powershell', '-NoProfile', '-STA', '-Command', "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Clipboard -Raw"], capture_output=True, text=True, encoding='utf-8')
+    return (r.stdout or '').replace('\r\n', '\n').strip()
+
+
+def load_picture(path):
+    """Picture on the clipboard, and PROVEN to be there; otherwise stop loudly (never leave Nathan pasting the wrong thing)."""
+    clip_image(path)
+    for _ in range(10):
+        if clipboard_kind() == 'image': return
+        time.sleep(0.3)
+    raise RuntimeError(f'the picture did not reach the clipboard ({path}); nothing was opened')
+
+
+def load_prompt(prompt):
+    """Prompt text on the clipboard, and PROVEN to be there (read back and compared). If the clipboard does not hold exactly the prompt, raise: the
+    queue then stops with the error box instead of letting a second Ctrl+V paste the picture again (Nathan 2026-12-16: 'kept pasting the image over and over')."""
+    clip(prompt)
+    want = prompt.replace('\r\n', '\n').strip()
+    for _ in range(10):
+        if clipboard_kind() == 'text' and clipboard_text() == want: return
+        time.sleep(0.3)
+    raise RuntimeError('the prompt text did not reach the clipboard (the clipboard still holds the picture or something else). Nothing was pasted by the script; start the command again.')
+
+
 _VDOWN = [False]
 
 
@@ -87,7 +113,7 @@ def beep_swap():
     except Exception: pass
 
 
-def notify(kind, title, msg, dry=False):
+def notify(kind, title, msg, dry=False, block=True):
     """The 'queue complete' signal: beeps + an always-on-top message box + a best-effort toast. kind: 'ok' | 'warn' | 'error'.
     ok = three rising beeps, information icon; warn (stopped early / skipped) and error (crash) = two low beeps, warning / stop icon."""
     print(f'\n*** {title}: {msg}', flush=True)
@@ -106,8 +132,10 @@ def notify(kind, title, msg, dry=False):
     try:
         import ctypes
         flags = {'ok': 0x40, 'warn': 0x30, 'error': 0x10}[kind] | 0x40000 | 0x10000   # icon | TOPMOST | SETFOREGROUND
-        if dry: ctypes.windll.user32.MessageBoxTimeoutW(0, msg, title, flags, 0, 4000)   # auto-closes after 4 s in tests
-        else: ctypes.windll.user32.MessageBoxW(0, msg, title, flags)
+        box = (lambda: ctypes.windll.user32.MessageBoxTimeoutW(0, msg, title, flags, 0, 4000)) if dry else (lambda: ctypes.windll.user32.MessageBoxW(0, msg, title, flags))   # tests: auto-closes after 4 s
+        if block: box()
+        else:
+            import threading; threading.Thread(target=box, daemon=True).start()
     except Exception: pass
 
 
@@ -205,6 +233,7 @@ def single_instance(dry=False):
     atexit.register(release)
 
 
+STALL_S = 360   # minutes-ish a generation may take before the script says so (6 min)
 DEFAULT_PROMPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'research', 'fish-sheets', 'prompts', 'ventral-r237-oto-sae-pleco.md')
 
 
@@ -225,7 +254,7 @@ def ventral_items(ids, prompts_file):
 
 def main(argv):
     global SHEETS
-    opt = {argv[i]: argv[i + 1] for i in range(len(argv) - 1) if argv[i] in ('--downloads', '--prompts', '--sheets', '--swap-seconds')}
+    opt = {argv[i]: argv[i + 1] for i in range(len(argv) - 1) if argv[i] in ('--downloads', '--prompts', '--sheets', '--swap-seconds', '--fake-dl-seconds')}
     if '--sheets' in opt: SHEETS = opt['--sheets']
     dry = '--dry-run' in argv; ventral = '--ventral' in argv
     single_instance(dry); swap_s = float(opt.get('--swap-seconds', 12)); start_hotkey() if '--ventral' in argv else None
@@ -258,15 +287,20 @@ def main(argv):
                 os.replace(target, os.path.join(d, f'{out}-prev-{k}.webp'))
             def ask():
                 if ventral:
-                    clip_image(it['image']); state['stage'] = 0; state['t0'] = time.time(); ctrl_v_pressed(); HOT.clear()   # picture is on the clipboard now
+                    load_picture(it['image']); state['stage'] = 0; state['t0'] = time.time(); state['warned'] = False; ctrl_v_pressed(); HOT.clear()   # picture is on the clipboard now
                     if dry: print(f'  [dry-run] clipboard holds: {clipboard_kind()} (want image)', flush=True)
                 else: clip(prompt)
                 if not noopen: webbrowser.open('https://chatgpt.com/', new=1)
             def swap(why):
-                clip(prompt); state['stage'] = 2; beep_swap(); print(f'  PROMPT LOADED ({why}): Ctrl+V, Enter', flush=True)
+                load_prompt(prompt); state['stage'] = 2; state['t_swap'] = time.time(); beep_swap(); print(f'  PROMPT LOADED, checked on the clipboard ({why}): Ctrl+V once, Enter. Do not paste again.', flush=True)
                 if dry: print(f'  [dry-run] clipboard holds: {clipboard_kind()} (want text)', flush=True)
             def tick(k):
-                if not ventral or state['stage'] == 2: return
+                if not ventral: return
+                if state['stage'] == 2:   # stall watchdog: the prompt is loaded but no image has come back
+                    if not state['warned'] and time.time() - state['t_swap'] > (20 if dry else STALL_S):
+                        state['warned'] = True
+                        notify('warn', 'Sheet queue: still waiting for the image', f'{name}: the prompt has been on the clipboard for {int((time.time() - state["t_swap"]) / 60) or 1}+ min and no image has been downloaded. Did the prompt paste (Enter pressed, image finished, download clicked)? Press r in the script window to start this fish over.', dry, block=False)
+                    return
                 if k == 'n' or HOT.is_set(): swap('hotkey' if HOT.is_set() else 'n key')
                 elif state['stage'] == 0 and ctrl_v_pressed(): state['stage'] = 1; state['t'] = time.time()   # optional extra: swap 2 s after a sensed Ctrl+V
                 elif state['stage'] == 1 and time.time() - state['t'] >= 2: swap('after your Ctrl+V')
@@ -276,7 +310,7 @@ def main(argv):
             if dry:   # fake the ChatGPT download: a picture named like ChatGPT titles it appears after 4 s
                 import threading
                 def fake(dd=dl, nm=name):
-                    time.sleep(min(swap_s, 6) + 2); Image.new('RGB', (300, 200), (n * 40 % 255, 90, 150)).save(os.path.join(dd, f'{nm.split("-")[0]} fake ventral view.png'))
+                    time.sleep(float(opt.get('--fake-dl-seconds', min(swap_s, 6) + 2))); Image.new('RGB', (300, 200), (n * 40 % 255, 90, 150)).save(os.path.join(dd, f'{nm.split("-")[0]} fake ventral view.png'))
                 threading.Thread(target=fake, daemon=True).start()
             got = wait_download(dl, before, ask, tick)
             # Title check (2026-11-25: a gourami download from another chat was filed as the harlequin). It no longer stops the queue

@@ -1,0 +1,2249 @@
+{
+ "at": "2026-12-16T18:57:54.882Z",
+ "size": "1050x850",
+ "dirs": [
+  "A",
+  "B",
+  "C",
+  "Bbev"
+ ],
+ "runs": [
+  {
+   "round": 0,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "A",
+   "firstFrame": 5740,
+   "settled": 5740,
+   "glMs": 93,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1026
+    },
+    {
+     "firstFrame": 863
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "B",
+   "firstFrame": 3110,
+   "settled": 3110,
+   "glMs": 75,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1013
+    },
+    {
+     "firstFrame": 763
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "C",
+   "firstFrame": 3278,
+   "settled": 3278,
+   "glMs": 80,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 962
+    },
+    {
+     "firstFrame": 788
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "Bbev",
+   "firstFrame": 3601,
+   "settled": 3601,
+   "glMs": 74,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 969
+    },
+    {
+     "firstFrame": 770
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "A",
+   "firstFrame": 6924,
+   "settled": 24618,
+   "glMs": 17875,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1974,
+     "at": 20521,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1834,
+     "at": 22506,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1648,
+     "at": 7010,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1026,
+     "at": 16636,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1023,
+     "at": 8691,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1019,
+     "at": 15615,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3854
+    },
+    {
+     "firstFrame": 3489
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "B",
+   "firstFrame": 6738,
+   "settled": 24526,
+   "glMs": 17571,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1857,
+     "at": 20626,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1758,
+     "at": 22496,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1592,
+     "at": 7225,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1022,
+     "at": 15736,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1005,
+     "at": 16760,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 973,
+     "at": 8819,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3757
+    },
+    {
+     "firstFrame": 3583
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "C",
+   "firstFrame": 7263,
+   "settled": 25685,
+   "glMs": 18619,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2001,
+     "at": 21558,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1974,
+     "at": 7352,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1840,
+     "at": 23569,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1168,
+     "at": 9343,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1030,
+     "at": 16643,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1016,
+     "at": 11474,
+     "stack": "",
+     "len": 38877,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3918
+    },
+    {
+     "firstFrame": 3627
+    }
+   ]
+  },
+  {
+   "round": 0,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "Bbev",
+   "firstFrame": 7795,
+   "settled": 37909,
+   "glMs": 30175,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 4090,
+     "at": 30642,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2899,
+     "at": 34762,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2274,
+     "at": 28268,
+     "stack": "",
+     "len": 38898,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2194,
+     "at": 15933,
+     "stack": "",
+     "len": 39374,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2194,
+     "at": 20137,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2184,
+     "at": 22336,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3924
+    },
+    {
+     "firstFrame": 3595
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "Bbev",
+   "firstFrame": 3899,
+   "settled": 3899,
+   "glMs": 96,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 952
+    },
+    {
+     "firstFrame": 767
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "C",
+   "firstFrame": 4130,
+   "settled": 4130,
+   "glMs": 139,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 977
+    },
+    {
+     "firstFrame": 893
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "B",
+   "firstFrame": 4919,
+   "settled": 4919,
+   "glMs": 132,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 2202
+    },
+    {
+     "firstFrame": 1947
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "A",
+   "firstFrame": 4790,
+   "settled": 4790,
+   "glMs": 126,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 2285
+    },
+    {
+     "firstFrame": 2135
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "Bbev",
+   "firstFrame": 10198,
+   "settled": 32880,
+   "glMs": 22723,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2607,
+     "at": 27652,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2125,
+     "at": 30271,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1933,
+     "at": 10568,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1468,
+     "at": 12504,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1329,
+     "at": 22587,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1328,
+     "at": 23918,
+     "stack": "",
+     "len": 38882,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 9802
+    },
+    {
+     "firstFrame": 9264
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "C",
+   "firstFrame": 13197,
+   "settled": 33687,
+   "glMs": 21757,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2310,
+     "at": 13311,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2074,
+     "at": 29384,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1866,
+     "at": 31470,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1620,
+     "at": 21776,
+     "stack": "",
+     "len": 39374,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1432,
+     "at": 15625,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1339,
+     "at": 20430,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 6816
+    },
+    {
+     "firstFrame": 7760
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "B",
+   "firstFrame": 13503,
+   "settled": 42152,
+   "glMs": 29114,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2964,
+     "at": 13604,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2396,
+     "at": 16585,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2067,
+     "at": 25800,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2052,
+     "at": 20965,
+     "stack": "",
+     "len": 38877,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2045,
+     "at": 23022,
+     "stack": "",
+     "len": 38861,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2013,
+     "at": 27873,
+     "stack": "",
+     "len": 39374,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3871
+    },
+    {
+     "firstFrame": 3583
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "A",
+   "firstFrame": 7447,
+   "settled": 27652,
+   "glMs": 20422,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2264,
+     "at": 7556,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1938,
+     "at": 25374,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1920,
+     "at": 23443,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1438,
+     "at": 16618,
+     "stack": "",
+     "len": 38877,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1329,
+     "at": 18060,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1225,
+     "at": 9823,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 5237
+    },
+    {
+     "firstFrame": 4866
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "A",
+   "firstFrame": 4880,
+   "settled": 4880,
+   "glMs": 126,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1057
+    },
+    {
+     "firstFrame": 925
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "B",
+   "firstFrame": 4301,
+   "settled": 4301,
+   "glMs": 95,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1080
+    },
+    {
+     "firstFrame": 1167
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "C",
+   "firstFrame": 4753,
+   "settled": 4753,
+   "glMs": 125,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1486
+    },
+    {
+     "firstFrame": 948
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "Bbev",
+   "firstFrame": 4983,
+   "settled": 4983,
+   "glMs": 113,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1974
+    },
+    {
+     "firstFrame": 1230
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "A",
+   "firstFrame": 11932,
+   "settled": 36218,
+   "glMs": 24695,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2681,
+     "at": 30832,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2320,
+     "at": 33525,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2000,
+     "at": 12041,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1697,
+     "at": 17294,
+     "stack": "",
+     "len": 38877,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1684,
+     "at": 15607,
+     "stack": "",
+     "len": 39459,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1548,
+     "at": 14057,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4602
+    },
+    {
+     "firstFrame": 4136
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "B",
+   "firstFrame": 8662,
+   "settled": 29875,
+   "glMs": 21519,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2829,
+     "at": 8768,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2215,
+     "at": 25374,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1929,
+     "at": 27602,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1842,
+     "at": 11613,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1396,
+     "at": 13458,
+     "stack": "",
+     "len": 39459,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1165,
+     "at": 14855,
+     "stack": "",
+     "len": 38877,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 5266
+    },
+    {
+     "firstFrame": 3689
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "C",
+   "firstFrame": 9320,
+   "settled": 33711,
+   "glMs": 24535,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 4593,
+     "at": 14035,
+     "stack": "",
+     "len": 38877,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2266,
+     "at": 29202,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1902,
+     "at": 31485,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1874,
+     "at": 9435,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1552,
+     "at": 18631,
+     "stack": "",
+     "len": 38861,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1357,
+     "at": 12665,
+     "stack": "",
+     "len": 39459,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4611
+    },
+    {
+     "firstFrame": 4235
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "Bbev",
+   "firstFrame": 8311,
+   "settled": 26908,
+   "glMs": 18800,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2099,
+     "at": 8402,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1907,
+     "at": 22938,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1794,
+     "at": 24855,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1324,
+     "at": 10504,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1085,
+     "at": 11831,
+     "stack": "",
+     "len": 39459,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1033,
+     "at": 17994,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3904
+    },
+    {
+     "firstFrame": 3568
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "Bbev",
+   "firstFrame": 3859,
+   "settled": 3859,
+   "glMs": 82,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1062
+    },
+    {
+     "firstFrame": 822
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "C",
+   "firstFrame": 3713,
+   "settled": 3713,
+   "glMs": 87,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1073
+    },
+    {
+     "firstFrame": 786
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "B",
+   "firstFrame": 3899,
+   "settled": 3899,
+   "glMs": 89,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1092
+    },
+    {
+     "firstFrame": 787
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "A",
+   "firstFrame": 3556,
+   "settled": 3556,
+   "glMs": 82,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 984
+    },
+    {
+     "firstFrame": 898
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "Bbev",
+   "firstFrame": 7399,
+   "settled": 26265,
+   "glMs": 18508,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1951,
+     "at": 22241,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1885,
+     "at": 8031,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1803,
+     "at": 24203,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1246,
+     "at": 9919,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1028,
+     "at": 17281,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1018,
+     "at": 18312,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3971
+    },
+    {
+     "firstFrame": 3676
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "C",
+   "firstFrame": 7972,
+   "settled": 25951,
+   "glMs": 18184,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1993,
+     "at": 21865,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1842,
+     "at": 23869,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1680,
+     "at": 8090,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1064,
+     "at": 9772,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1040,
+     "at": 16886,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1021,
+     "at": 17928,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4577
+    },
+    {
+     "firstFrame": 3662
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "B",
+   "firstFrame": 8501,
+   "settled": 26085,
+   "glMs": 17720,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1898,
+     "at": 22135,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1786,
+     "at": 24044,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1508,
+     "at": 8612,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1059,
+     "at": 17179,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1039,
+     "at": 10122,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1015,
+     "at": 18241,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3855
+    },
+    {
+     "firstFrame": 3539
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "A",
+   "firstFrame": 8417,
+   "settled": 26541,
+   "glMs": 18302,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1973,
+     "at": 22473,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1837,
+     "at": 24456,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1631,
+     "at": 8503,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1237,
+     "at": 10137,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1052,
+     "at": 17456,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1022,
+     "at": 18511,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 3817
+    },
+    {
+     "firstFrame": 3705
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "A",
+   "firstFrame": 3583,
+   "settled": 3583,
+   "glMs": 91,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 972
+    },
+    {
+     "firstFrame": 760
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "B",
+   "firstFrame": 3383,
+   "settled": 3383,
+   "glMs": 80,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 992
+    },
+    {
+     "firstFrame": 785
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "C",
+   "firstFrame": 3792,
+   "settled": 3792,
+   "glMs": 89,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1013
+    },
+    {
+     "firstFrame": 777
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "research/visual/er1/scenes/fig1.json",
+   "build": "Bbev",
+   "firstFrame": 3468,
+   "settled": 3468,
+   "glMs": 99,
+   "programs": 23,
+   "slow": [],
+   "warm": [
+    {
+     "firstFrame": 1071
+    },
+    {
+     "firstFrame": 781
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "A",
+   "firstFrame": 7267,
+   "settled": 25544,
+   "glMs": 18420,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1942,
+     "at": 21510,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1845,
+     "at": 7373,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1830,
+     "at": 23463,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1167,
+     "at": 9254,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1048,
+     "at": 16550,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1020,
+     "at": 14544,
+     "stack": "",
+     "len": 39374,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4448
+    },
+    {
+     "firstFrame": 4356
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "B",
+   "firstFrame": 8488,
+   "settled": 27386,
+   "glMs": 19050,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2091,
+     "at": 24947,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1962,
+     "at": 22973,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1938,
+     "at": 8591,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1154,
+     "at": 10531,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1075,
+     "at": 18907,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1054,
+     "at": 17851,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4350
+    },
+    {
+     "firstFrame": 4143
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "C",
+   "firstFrame": 9202,
+   "settled": 27806,
+   "glMs": 18745,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1922,
+     "at": 23697,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1843,
+     "at": 25639,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1720,
+     "at": 9305,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1171,
+     "at": 11027,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1114,
+     "at": 13261,
+     "stack": "",
+     "len": 38877,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1058,
+     "at": 12200,
+     "stack": "",
+     "len": 39459,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4222
+    },
+    {
+     "firstFrame": 4048
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "view": "research/visual/vf0/scenes/photo-60t.json",
+   "build": "Bbev",
+   "firstFrame": 8285,
+   "settled": 28078,
+   "glMs": 20055,
+   "programs": 74,
+   "slow": [
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2288,
+     "at": 8333,
+     "stack": "",
+     "len": 38864,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 2008,
+     "at": 23874,
+     "stack": "",
+     "len": 50507,
+     "marks": [
+      "gritK",
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1873,
+     "at": 25895,
+     "stack": "",
+     "len": 43902,
+     "marks": [
+      "vGlassW",
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1265,
+     "at": 10629,
+     "stack": "",
+     "len": 38843,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1170,
+     "at": 18379,
+     "stack": "",
+     "len": 39976,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    },
+    {
+     "call": "getProgramInfoLog",
+     "ms": 1165,
+     "at": 19552,
+     "stack": "",
+     "len": 39958,
+     "marks": [
+      "aqLight",
+      "transmission",
+      "linear"
+     ]
+    }
+   ],
+   "warm": [
+    {
+     "firstFrame": 4271
+    },
+    {
+     "firstFrame": 3962
+    }
+   ]
+  }
+ ]
+}

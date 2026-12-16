@@ -13,6 +13,7 @@ import {
   FILTER_PRODUCTS, HEATER_PRODUCTS, REEF_ROWS, hoseLabel, inlineFor, inlineKinds, type InlineKind, filterProduct, heaterProduct, lightProduct, lightsFor, listedPrice, productName, pumpProduct, pumpRatedFor, pumpsFor,
   reefOptionProducts, reefProduct, skimmerSuitsGal, type SkimmerProduct, type ChillerProduct, type UvProduct, type SumpProduct, type OverflowProduct,
 } from '../../data/gearCatalog';
+import { genericFilterName, genericHeaterName, genericLightName, genericOtherName } from '../../scene/genericName';
 import { hoodProduct, hoodsFor, lightIsHoods, hoodOf } from '../../data/hoods';
 import { volume } from '../../scene/physics';
 import { fmtTempHalf } from '../../units';
@@ -169,11 +170,21 @@ function catalogue(S: TankSetup, cat: CatId, units: Units): Entry[] {
 }
 
 /** A name for any item id a category can hold: a product's, "Generic <thing>", or the id itself (an owned-sheet answer). */
-export function itemName(cat: string, item: string): string {
-  if (item === GENERIC) return `Generic ${SINGULAR[cat as CatId] ?? cat}`;
+export function itemName(cat: string, item: string, S?: TankSetup): string {
+  if (item === GENERIC) return S ? genericName(S, cat) : `Generic ${SINGULAR[cat as CatId] ?? cat}`;
   const c = customOf(item); if (c) return c.name;
   const p = filterProduct(item) ?? heaterProduct(item) ?? lightProduct(item) ?? pumpProduct(item) ?? reefProduct(cat, item) ?? hoodProduct(item);
   return p ? productName(p) : item;
+}
+
+/** R398: the generic item of a category named with its size and type, from this tank's real numbers. */
+function genericName(S: TankSetup, cat: string): string {
+  const t = techOf(S);
+  if (cat === 'filter') { const u = filterUnits(t)[0]; return u ? genericFilterName(S, u) : 'Generic filter'; }
+  if (cat === 'heater') { const u = heatLoss(S).units[0]; return u ? genericHeaterName(u.watts) : 'Generic heater'; }
+  if (cat === 'light') return genericLightName(S);
+  const sing = SINGULAR[cat as CatId] ?? cat, o = rowsFor(S).find(r => r.id === cat)?.options.find(x => x.id === (t.rows[cat] ?? 'none'));
+  return genericOtherName(S, sing, o?.label, cat);
 }
 
 export interface CategoryView {
@@ -199,7 +210,7 @@ export function categoryView(S: TankSetup, cat: CatId, units: Units, o: { showAl
   const bs = bandSpec(S, cat, units);
   const row = (item: string, e: Entry | undefined, own: boolean): GearRow => ({
     type: e ? e.ty : 'Any brand', band: e ? bs.labelOf(e.sz) : bs.labels[0],
-    cat, item, name: e?.name ?? itemName(cat, item), sub: e?.sub ?? (item === GENERIC ? 'any brand' : customOf(item) ? `your own${customOf(item)!.watts ? ` · ${customOf(item)!.watts} W` : ''}` : ''),
+    cat, item, name: e?.name ?? itemName(cat, item, S), sub: e?.sub ?? (item === GENERIC ? 'any brand' : customOf(item) ? `your own${customOf(item)!.watts ? ` · ${customOf(item)!.watts} W` : ''}` : ''),
     price: own ? 'Owned · $0' : priceText(e), fit: e?.fit ?? null, owned: own, inUse: inUse === item, locked: isLockedItem(g, cat, item), ...(e?.hood ? { hood: true } : {}),
   });
   const ownedRows = ownedFor(g, cat).map(it => row(it, list.find(x => x.item === it), true));
@@ -240,7 +251,7 @@ const FIVE = new Set<string>(GROUPS.flatMap(g => g.kinds));
 /** Nathan's five categories (and "More equipment" for reef / reptile kinds he did not list), each with its kinds and a one-line status: what is chosen, or "none". */
 export function categoryGroups(S: TankSetup): CategoryGroup[] {
   const have: CatId[] = categories(S).map(c => c.id).filter(id => id !== 'ferts'), g = gearOfTank(S); // fertiliser lives in the Plants card (PL2), not here
-  const status = (id: CatId): KindStatus => { const u = inUseItem(S, id); return { id, label: LABEL[id], status: u ? itemName(id, u) : 'none', owned: g[id]?.owned.length ?? 0 }; };
+  const status = (id: CatId): KindStatus => { const u = inUseItem(S, id); return { id, label: LABEL[id], status: u ? itemName(id, u, S) : 'none', owned: g[id]?.owned.length ?? 0 }; };
   const groups = [...GROUPS, { id: 'more', label: 'More equipment', kinds: have.filter(c => !FIVE.has(c)) }];
   return groups.map(x => ({ id: x.id, label: x.label, kinds: x.kinds.filter(k => have.includes(k)).map(status) })).filter(x => x.kinds.length);
 }

@@ -1,6 +1,7 @@
 // UI2 shell step 6 (lane S6): the Lighting group of the Light category and the Light map controls (screen map §2a "Section Equipment", inventory rows 146, 147).
 // Pure view-models; the edits write `S.light` / `S.render` through store.edit exactly as the old Lighting section does.
 import { lightOutCached, wattsOf } from '../../scene/lightout';
+import { genericLightName } from '../../scene/genericName';
 import { withHoodLight, hoodOf } from '../../data/hoods';
 import { productOn } from '../../scene/lightproduct';
 import { productName } from '../../data/gearCatalog';
@@ -21,7 +22,7 @@ export function lightView(S: TankSetup): LightView {
   const T = withHoodLight(S), hood = S.lid === 'hood' ? hoodOf(S) : undefined, p = productOn(S.light), w = wattsOf(T);
   const o = w > 0 ? lightOutCached(T) : null, par = o ? Math.round(o.mean) : null;
   const inHood = !!hood && !S.light.product;
-  const name = inHood ? `${productName(hood!)} hood, ${hood!.light.watts} W built in` : p ? `${productName(p)}, ${p.watts} W` : w > 0 ? `Generic light, ${Math.round(w)} W` : 'No light power set';
+  const name = inHood ? `${productName(hood!)} hood, ${hood!.light.watts} W built in` : p ? `${productName(p)}, ${p.watts} W` : w > 0 ? genericLightName(T) : 'No light power set';
   return { name, watts: Math.round(w), par, parText: par === null ? 'Set the light\'s power to see PAR.' : `About ${par} PAR on the substrate (${p?.par ? 'published figure' : 'estimated from the watts'}).`, inHood };
 }
 

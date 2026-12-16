@@ -14,7 +14,7 @@ Every chat commits its own finished work itself, right away, and queues it with 
 
 ## Fish
 - Every new species and look change is drawn from real photos (two or more per look, one per sex), with a written look and the photo URLs recorded (`research/species-art-method.md`).
-- "The model" means the **build-B** model unless Nathan says otherwise. `src/data/fishLive.json` lists the approved ones; a fish not in it still draws its old model live, so ask if unsure which he is looking at.
+- "The model" means the **build-B** model unless Nathan says otherwise. `src/data/fishLive.json` lists the approved ones, and every one of the 124 fish species is in it (R267, 2026-12-16): **there is no "old model" to choose from, only build B**. What still exists of the pre-build-B drawings is a leftover, not an option: the procedural plans in `src/art/fishgen.ts` (the brief pre-load fallback and the base that female, albino and colour/fin-form pictures repaint), and species-card stills in `public/gallery` not yet re-baked. R267 is deleting them in stages (`research/design/R267-delete-old-models.md`); `test/r267-noNewOldModels.test.ts` fails if a new one is added. Never draw a new fish or form as a procedural plan.
 - Building or fixing a model: the **fish-build** skill (runbook `research/fish-sheets/PIPELINE.md`). Showing models to Nathan: the **fish-review** skill.
 
 ## Other house rules

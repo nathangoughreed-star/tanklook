@@ -45,7 +45,7 @@ describe('a light product is in the cost', () => {
     const a = row(S), g = row(G), p = lightProduct('hygger-978-48-54')!;
     expect(a.label).toBe(`Light: ${p.brand} ${p.model}`);
     expect(mean3(a.setup!)).toBeGreaterThan(p.priceUsd! * 0.9); expect(mean3(a.setup!)).toBeLessThan(p.priceUsd! * 1.3);
-    expect(g.label).toMatch(/^Light \(/);
+    expect(g.label).toMatch(/^Generic .*light/); // R398: generic rows carry watts + lamp type (intended naming)
     expect(a.kwhMo).toBeCloseTo(g.kwhMo ?? 0, 6);
   });
 });
