@@ -2,7 +2,7 @@
 // `searchCatalog` answers the model's bounded catalog queries from the REAL catalogs (tanks.json, stands.json), so every id it can
 // propose exists. Both only read; neither touches the store.
 import { TANK_MODELS, modelGallons, getTankModel } from '../data/tanks';
-import { standOf, standsFor, standCheck, standLabel } from '../data/stands';
+import { standOf, standsFor, standCheck, standMatch, standLabel } from '../data/stands';
 import { filledLb } from '../shell/logic/tank';
 import { volume } from '../scene/physics';
 import { IN } from '../units';
@@ -61,6 +61,6 @@ export function searchCatalog(store: Store, q: SearchQuery): SearchResult {
   }
   const T = store.tank, gal = volume(T.tank).gallons, lb = filledLb(T);
   const fit = standsFor(T.tank, true, { lb, gal }).map(p => ({ p, s: score(`${p.brand} ${p.line} ${p.color} ${p.finish} ${p.kind}`.toLowerCase()) })).filter(r => r.s > 0).sort((a, b) => b.s - a.s || a.p.priceUsd - b.p.priceUsd);
-  return { kind: 'stand', total: fit.length, hits: fit.slice(0, limit).map(({ p }) => ({ id: p.id, label: standLabel(p), kind: p.kind, finish: p.finish, color: p.color, priceUsd: Math.round(p.priceUsd), warn: standCheck(p, lb, gal)?.text ?? null })),
+  return { kind: 'stand', total: fit.length, hits: fit.slice(0, limit).map(({ p }) => ({ id: p.id, label: standLabel(p), kind: p.kind, finish: p.finish, color: p.color, priceUsd: Math.round(p.priceUsd), warn: standCheck(p, lb, gal, standMatch(p, T.tank) === 'made')?.text ?? null })),
     note: fit.length ? 'Only stands that fit the current tank.' : 'No stand product fits the current tank size; the budget uses a generic estimate.' };
 }

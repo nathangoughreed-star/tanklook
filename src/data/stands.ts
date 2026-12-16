@@ -99,10 +99,11 @@ export const standRatingLine = (p: Pick<StandProduct, 'ratedGal' | 'maxLoadLb'>)
 export interface StandCheck { level: 'over' | 'soft'; text: string }
 /** R108: a stand holding a tank heavier than its stated weight capacity is a clear warning; a tank bigger than its rated gallons a softer note.
  *  No stated rating, nothing to say (and nothing implied). filledLb = the tank filled to the line (shell/logic/tank.ts filledLb). */
-export function standCheck(p: Pick<StandProduct, 'ratedGal' | 'maxLoadLb'> | undefined, filledLb: number, gallons: number): StandCheck | undefined {
+export function standCheck(p: Pick<StandProduct, 'ratedGal' | 'maxLoadLb'> | undefined, filledLb: number, gallons: number, madeForThisTank = false): StandCheck | undefined {
   if (!p) return undefined;
   if (p.maxLoadLb && filledLb > p.maxLoadLb) return { level: 'over', text: `Filled tank ~${Math.round(filledLb / 10) * 10} lb is over this stand's ${p.maxLoadLb} lb rating` };
   // R122: a stand "for a 55" is fine under a true-volume 55 (about 56 gal); allow the usual ~6 % gap between sold-as and true volume
-  if (p.ratedGal && gallons > p.ratedGal * 1.06 + 0.5) return { level: 'soft', text: `This tank holds about ${Math.round(gallons)} gal; the stand is rated for up to ${p.ratedGal} gal` };
+  // R373 (Nathan 12-16): a stand sold for this tank's footprint is rated for the tank it is made for, whatever its true volume (a "40 gal" stand under a 36 x 18 x 16 in 40 breeder, 44.9 gal true): no gallon note then; the weight limit above still applies
+  if (!madeForThisTank && p.ratedGal && gallons > p.ratedGal * 1.06 + 0.5) return { level: 'soft', text: `This tank holds about ${Math.round(gallons)} gal; the stand is rated for up to ${p.ratedGal} gal` };
   return undefined;
 }

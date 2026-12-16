@@ -26,7 +26,8 @@ import { gearParts } from '../../demand/gearDeals';
 import { lowerIt, type LowerItem } from './lowerIt';
 import { bundleLine,gearSaleCount, type BundleLine, type GearSale } from './deals';
 import { plantBundleOpt } from '../../demand/plantBundles';
-import { standOf, standCheck } from '../../data/stands';
+import { standOf, standCheck, standMatch, standsFor, standLabel, standRatingLine } from '../../data/stands';
+import { setStandProduct } from '../../scene/placement';
 import { filledLb } from './tank';
 import { volume } from '../../scene/physics';
 import { climateOf, climateText, climateChart, type Climate, type Status } from '../../data/climate';
@@ -53,6 +54,18 @@ const TONE: Record<CatLevel, Tone> = { ok: 'ok', caution: 'warn', problem: 'bad'
 export const toneOfBar = (b: Bar): Tone => b.level === 'over' ? 'bad' : b.level === 'near' ? 'warn' : 'ok';
 
 // ---------- Habitat ----------
+/** R373: the one-click fix for "the stand is rated for less than this tank": the best listed stand that holds the filled tank (made-for first, then cheapest). Undefined = none listed. */
+function standFixOf(S: TankSetup, lb: number, gal: number): FixPlan | undefined {
+  const cur = standOf(S), pick = standsFor(S.tank, true, { lb, gal }).find(p => p.id !== cur?.id && !standCheck(p, lb, gal, standMatch(p, S.tank) === 'made'));
+  if (!pick) return undefined;
+  const rate = standRatingLine(pick);
+  return {
+    kind: 'stand', label: 'Fix this', what: `Use the ${standLabel(pick)}`, count: 1, ids: ['stand:rating'],
+    describe: `Swaps the stand under this tank for the ${standLabel(pick)} (${rate ?? 'no rating stated'}, about $${Math.round(pick.priceUsd)}, ${pick.seller}${pick.est.includes('priceUsd') ? ', price is a guess' : ''}). The tank itself is not touched.`,
+    apply: t => { setStandProduct(t, pick); },
+  };
+}
+
 export interface HabitatView {
   /** nothing to judge: no water or no animals */
   empty: boolean;
@@ -60,7 +73,7 @@ export interface HabitatView {
   sizeLine: string;
   cats: { label: string; word: string; tone: Tone; items: { text: string; /** R242: the one plain line (the full text is behind the tap) and the changes that would clear it */ short: string; how: string[]; /** HV: the one-click fix that states its effect (shell/logic/lifeFix.ts), for a missing heater or filter */ fix?: FixPlan; /** R117: the "Fix it" button's destination, when the row has an obvious section */ go?: GoTarget }[] }[];
   bars: { key: string; label: string; bar: Bar; tone: Tone; top: TopRow[]; topLines: string[]; /** HV: the Room bar's working: ticks at 75 and 100, the count-as line, the headroom */ room?: RoomWorking; /** SX1 (R152): the per-species working, computed when opened */ why?: () => WhyData }[];
-  warnings: { tone: Tone; text: string; short: string; how: string[] }[];
+  warnings: { tone: Tone; text: string; short: string; how: string[]; /** R373: a stand that holds this tank, when one is listed */ fix?: FixPlan }[];
   /** QA33 (R357): the nitrate and water-change rows; present only under `?nitrate` (scene/nitrateFlag.ts), absent otherwise so the drawer is unchanged */
   nitrate?: NitrateView;
   /** B-22 (R313): the pH-aware ammonia and blackwater notes for the stocked species (scene/waterNotes.ts); text only, no verdict */
@@ -99,8 +112,8 @@ export function habitatView(S: TankSetup, units: Units, r: Stocking = stockingMe
     ...(st.compat ? [{ tone: st.compat.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: st.compat.text, ...briefOf(st.compat.text) }] : []),
     ...st.mins.map(w => ({ tone: w.level === 'over' && !w.soft ? 'bad' as Tone : 'warn' as Tone, text: w.text, ...briefOf(w.text) })),
   ];
-  const sc = (() => { try { const sp = standOf(S); return sp ? standCheck(sp, filledLb(S), volume(S.tank).gallons) : undefined; } catch { return undefined; } })();
-  if (sc) warnings.push({ tone: sc.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: sc.text, ...briefOf(sc.text) });
+  const sc = (() => { try { const sp = standOf(S); return sp ? standCheck(sp, filledLb(S), volume(S.tank).gallons, standMatch(sp, S.tank) === 'made') : undefined; } catch { return undefined; } })();
+  if (sc) { const fix = (() => { try { return standFixOf(S, filledLb(S), volume(S.tank).gallons); } catch { return undefined; } })(); warnings.push({ tone: sc.level === 'over' ? 'bad' as Tone : 'warn' as Tone, text: sc.text, ...briefOf(sc.text), ...(fix ? { fix } : {}) }); }
   return {
     ...(!empty && nitrateRowsOn() ? (() => { const nitrate = nitrateView(r.nitrogen); return nitrate ? { nitrate } : {}; })() : {}),
     empty, tank: S, waterNotes: empty ? [] : waterNotes([...new Set(S.fish.map(f => f.species))].flatMap(id => { const x = getSpecies(id); return x ? [x] : []; })), support: empty ? [] : support, pill, sizeLine: tankSizeLine(S, r, units), reason: st.reason, warnings, bars,
