@@ -208,7 +208,7 @@ export function buildDecisions(requests, waiting = [], entries = {}) {
 // failure; "cannot observe" is never "not active". No I/O and no clock in here: time arrives as evidence.now (ISO), and every age is
 // computed from evidence timestamps on each call. The dashboard calls account() again with the same evidence, a fresh `now` and its own
 // `sessions`; scripts/accounting-evidence.mjs gathers the evidence from git and the records.
-export const ACCOUNTING_LIMITS = { recentHours: 48, deferralDays: 14, start: '2026-12-15' }; // settings, not proof of anything
+export const ACCOUNTING_LIMITS = { recentHours: 48, deferralDays: 14, start: '2026-12-15', sessionFreshMinutes: 10, checkDays: 7 }; // settings, not proof of anything
 export const GROUPS = ['neglected', 'check', 'deferred', 'no-evidence'];
 const GENERIC_REASON = /^(capacity|no capacity|waiting|busy|later|backlog|todo|tbd|none|n\/a|low priority|not now)\.?$/i;
 const PLACE = /priority \d+|\d+ of \d+|\border\b|\bafter\b|batched with|\bbehind\b|next in|\btier\b/i;
@@ -246,22 +246,31 @@ export function idConflicts(requests) {
 }
 
 /** What the observed sessions are worth for ONE commitment. sessions = {observedAt, linked:[{id,title,basis,lane,runtime,lastActivityAt}]} or absent.
- *  Absent = cannot observe. A lane link says the LANE is busy, not that it is busy with this commitment: it proves activity only when the
- *  lane carries exactly this one open commitment (evidence.laneShare.count === 1). Idle or stale is inactivity, never "finished". */
-export function observeSessions(sessions, laneShare) {
+ *  Absent = cannot observe. The sender includes `sessions` only when a chat is linked (lanes.json) and the observation is fresh; an empty `linked`,
+ *  an unreadable or future observedAt, or one older than L.sessionFreshMinutes is NOT an observation (R391 R4: never proof of inactivity).
+ *  A lane link says the LANE is busy, not that it is busy with this commitment: it proves activity only when the lane carries exactly this one
+ *  open commitment (evidence.laneShare.count === 1). All linked chats idle/stale = a negative observation at observedAt; any working chat = positive. */
+export function observeSessions(sessions, laneShare, nowMs = NaN, L = ACCOUNTING_LIMITS) {
   if (!sessions || !Array.isArray(sessions.linked)) return { seen: false, active: false, note: '' };
-  const L = sessions.linked;
-  if (!L.length) return { seen: true, active: false, none: true, note: 'session records are readable and none is linked to this commitment' };
-  const direct = L.filter(x => x.basis !== 'lane' && x.runtime === 'working');
+  const at = ms(sessions.observedAt);
+  if (!Number.isFinite(at)) return { seen: false, active: false, note: 'the session observation has no readable time, so it is not used' };
+  if (Number.isFinite(nowMs)) {
+    const min = (nowMs - at) / 60000;
+    if (min < -1) return { seen: false, active: false, note: 'the session observation is dated after evidence.now, so it is not used' };
+    if (min > L.sessionFreshMinutes) return { seen: false, active: false, stale: true, note: `the session observation is ${Math.round(min)} min old (limit ${L.sessionFreshMinutes}), so it is not used` };
+  }
+  const list = sessions.linked;
+  if (!list.length) return { seen: false, active: false, none: true, note: 'no chat is linked to this commitment: that is "cannot observe", never proof of inactivity' };
+  const direct = list.filter(x => x.basis !== 'lane' && x.runtime === 'working');
   if (direct.length) return { seen: true, active: true, at: direct[0].lastActivityAt || sessions.observedAt, note: `a linked session is working (${clip(direct[0].title || direct[0].id, 60)})` };
-  const lane = L.filter(x => x.basis === 'lane' && x.runtime === 'working');
+  const lane = list.filter(x => x.basis === 'lane' && x.runtime === 'working');
   if (lane.length) {
     const n = laneShare?.count;
     if (n === 1) return { seen: true, active: true, at: lane[0].lastActivityAt || sessions.observedAt, note: `lane ${lane[0].lane} is working and carries only this open commitment (it may still be on something not recorded)` };
-    return { seen: true, active: false, note: `lane ${lane[0].lane} is working, but it carries ${n > 1 ? n + ' open commitments' : 'an unknown number of commitments'}, so a busy lane is not proof for this one` };
+    return { seen: false, active: false, note: `lane ${lane[0].lane} is working, but it carries ${n > 1 ? n + ' open commitments' : 'an unknown number of commitments'}, so a busy lane is not proof for this one` };
   }
-  const states = [...new Set(L.map(x => x.runtime || 'unknown'))];
-  return { seen: true, active: false, note: `linked ${states.join('/')}: that is inactivity or unknown, not a finding that the work is done or stuck` };
+  const states = [...new Set(list.map(x => x.runtime || 'unknown'))];
+  return { seen: true, active: false, at: sessions.observedAt, note: `linked ${states.join('/')} at ${sessions.observedAt}: that is inactivity or unknown, not a finding that the work is done or stuck` };
 }
 
 /** Is a capacity deferral valid (authorized, owed, credible reason, a place in the order, re-confirmed within the limit)? */
@@ -278,7 +287,10 @@ export function deferralCheck(e, nowMs, L = ACCOUNTING_LIMITS) {
 /** account(commitment, evidence) -> { id, disposition, group, evidence, reason, record, since }. PURE.
  *  commitment: { id, key?, lane? }  (one per RECORD: a reused id is two commitments)
  *  evidence: { now(ISO), row?, entry?, conflict?:[why], commits?:[{sha,at,subject,work}], failed?:[{ref,sha,at,subject,content:'on-main'|'in-ready'|'not-on-main'|'unknown',titleOnMain}],
- *              discrepancies?:[text], sessions?, laneShare?:{lane,count}, standing?:{id,state}, openQuestion?:bool, readErrors?:[{source,problem}], limits? }
+ *              discrepancies?:[text], sessions?, laneShare?:{lane,count}, standing?:{id,state}, openQuestion?:bool, readErrors?:[{source,problem}], limits?,
+ *              negativeCheck?:{id,path,date,scope} (a recorded check that THIS id is not started/active), closure?:{successors:{id:{exists,ambiguous}}, evidenceShas:[{sha,onMain,namesId}]},
+ *              decisions?:[{date,status}] (decisions.md rows naming this id), orphan?:bool (current.json entry with no row), carriedBy?, shas?, watchers? }
+ *  row.kind 'decision' | 'submission' | 'universe' marks a commitment the universe pass found with no record (R391 R1); it is always a check.
  *  disposition: completed | cancelled | superseded | active | waiting | deferred | not-authorized | unaccounted
  *  group: neglected | check | deferred | no-evidence | null.  evidence quality: verified | observed | reported | none | conflicting */
 export function account(commitment, ev = {}) {
@@ -286,14 +298,16 @@ export function account(commitment, ev = {}) {
   const nowMs = ms(ev.now), row = ev.row || null, entry = ev.entry && typeof ev.entry === 'object' ? ev.entry : null;
   const problems = entry ? (entry.__unreadable ? [entry.__unreadable] : validateEntry(entry)) : [], ok = !!entry && !problems.length;
   const state = ok ? entry.state : null, stage = ok ? entry.stage : null;
-  const record = [row ? `research/requests.md ${row.key || id}` : null, entry ? `research/chatgpt/current.json ${key}` : null].filter(Boolean).join('; ') || `research/requests.md ${id}`;
-  const gitDown = (ev.readErrors || []).some(e => e.source === 'git');
+  const record = row?.record || [row ? `research/requests.md ${row.key || id}` : null, entry ? `research/chatgpt/current.json ${key}` : null].filter(Boolean).join('; ') || `research/requests.md ${id}`;
+  const gitErrs = (ev.readErrors || []).filter(e => /^git(:|$)/.test(e.source)), gitDown = gitErrs.length > 0; // any failed git read: no conclusion that needs git is confirmed
   const conflict = ev.conflict || [], rawCommits = ev.commits || [], rawFailed = ev.failed || [];
   const commits = conflict.length ? [] : rawCommits, failed = conflict.length ? [] : rawFailed;
   const unattached = conflict.length ? rawCommits.length + rawFailed.length : 0;
   const extra = [];
   const item = (disposition, group, evidence, reason, since = null) => {
     if (disposition === 'unaccounted' && !group) group = 'check'; // an unknown record is never shown as nothing-to-show
+    if (ev.orphan && !row) { extra.push(`current.json entry ${key} has no row in requests.md or the Waiting table (reconcile it)`); if (!group || group === 'no-evidence' || group === 'deferred') group = 'check'; }
+    if (gitDown && disposition === 'completed') { extra.push(`git could not be fully read (${[...new Set(gitErrs.map(e => e.source))].join(', ')}), so stranded or unlanded work cannot be excluded`); group = 'check'; evidence = 'conflicting'; }
     // overlays that apply to every answer: an unreadable entry and an id conflict stay visible, whatever else is known
     if (entry && problems.length) { extra.push(`status entry ${key} is unreadable (${clip(problems.join('; '), 160)})`); if (!group || group === 'no-evidence' || group === 'deferred') group = 'check'; if (evidence === 'none') evidence = 'conflicting'; }
     if (unattached) { extra.push(`${unattached} commit(s) or failed branch(es) name ${id}, which more than one record uses (${clip(conflict.join('; '), 90)}); they are not attached to any record by guess`); if (!group || group === 'no-evidence' || group === 'deferred') group = 'check'; evidence = 'conflicting'; }
@@ -301,60 +315,95 @@ export function account(commitment, ev = {}) {
     return { id: key, disposition, group, evidence, reason: clip([reason, ...extra].filter(Boolean).join('; '), 420), record, since };
   };
   if (!Number.isFinite(nowMs)) return item('unaccounted', 'check', 'none', 'no usable evidence.now: nothing can be dated, so nothing is concluded');
+  // 0. the universe pass found a commitment with no record, or a source it could not read: always a check, never silence (R391 R1)
+  if (row && ['decision', 'submission', 'universe'].includes(row.kind)) return item('unaccounted', 'check', row.kind === 'universe' ? 'none' : 'reported', row.reason, row.at || null);
   const entryEvidence = ok && Array.isArray(entry.evidence) ? entry.evidence.map(String) : [];
-  const recordedCheck = entryEvidence.find(x => /^research\/audits\/request-audit-[^/]*\.md$/.test(x)) // only a coordinator's request audit; a review or any other file there does not count;
   const dateOf = t => ms(t);
+  const startMs = Date.parse(L.start + 'T00:00:00Z');
+  const verifiedMs = ok ? parseVerified(entry.verified) : NaN;
+  const isNew = ok && Number.isFinite(verifiedMs) && verifiedMs >= startMs; // new or changed since the rule started: needs a specific basis; older closures stay "reported"
+  // R4: Confirmed neglected needs a recorded negative check that names THIS id, with a date and a scope (not merely a link to an audit file)
+  const nc = ev.negativeCheck || null, ncMs = nc ? ms(nc.date) : NaN;
+  const ncOwn = !!nc && (nc.id === id || nc.id === key) && !!cell(nc.path) && cell(nc.scope).length >= 8 && Number.isFinite(ncMs) && ncMs <= nowMs + 60000;
+  const ncStale = ncOwn && (nowMs - ncMs) / 86400000 > L.checkDays;
+  const negOk = ncOwn && !ncStale;
+  const ncText = nc ? `${nc.path}, ${nc.date}: ${clip(nc.scope, 70)}` : '';
   const rowMs = rowDate(row?.asked || (/^\d{2}-\d{2}$/.test(row?.ask || '') ? row.ask : ''), nowMs); // a row misfiled in a 4-cell table carries its date in the ask cell
-  const loggedSince = Number.isFinite(rowMs) && rowMs >= Date.parse(L.start + 'T00:00:00Z');
-  const obs = observeSessions(ev.sessions, ev.laneShare);
+  const loggedSince = Number.isFinite(rowMs) && rowMs >= startMs;
+  const obs = observeSessions(ev.sessions, ev.laneShare, nowMs, L);
   const open = failed.filter(f => f.content === 'not-on-main');
-  const missing = open.filter(f => !f.titleOnMain), titleOnly = open.filter(f => f.titleOnMain), queued = failed.filter(f => f.content === 'in-ready');
+  const missing = open.filter(f => !f.titleOnMain), titleOnly = open.filter(f => f.titleOnMain), queued = failed.filter(f => f.content === 'in-ready'), unknownF = failed.filter(f => f.content === 'unknown');
   const newestFailed = open.reduce((m, f) => Math.max(m, dateOf(f.at) || 0), 0);
   const newer = commits.filter(c => c.work && dateOf(c.at) > newestFailed);
-  const recent = commits.filter(c => c.work && (nowMs - dateOf(c.at)) / 3.6e6 < L.recentHours).sort((a, b) => dateOf(b.at) - dateOf(a.at));
+  const recentAll = commits.filter(c => c.work && (nowMs - dateOf(c.at)) / 3.6e6 < L.recentHours).sort((a, b) => dateOf(b.at) - dateOf(a.at));
+  // a recent commit is progress, but it does not hide a check: not when a recorded negative check is dated after it, and not when a fresh observation of idle chats is newer than it
+  const recent = recentAll.filter(c => !(negOk && dateOf(c.at) <= ncMs) && !(obs.seen && !obs.active && ms(obs.at) > dateOf(c.at)));
   const codeOpen = open.filter(f => f.work !== false); // a failed commit with no code in it is a records merge, not built work
   const builtNote = open.length ? `${codeOpen.length ? 'built work' : 'records'} not on main (${[...new Set(open.map(f => f.ref))].slice(0, 2).join(', ')}${newer.length ? `; ${newer.length} newer commit(s) for ${id} do not contain it` : ''})` : '';
+  // R3: the owner's decision is recorded: a quoted owner decision in the note, or a confirmed decisions.md row that names this id
+  const noteText = ok ? [entry.note, entry.action, entry.reason].filter(Boolean).join(' ') : '';
+  const ownerWords = (/"[^"]{10,}"/.test(noteText) && /nathan/i.test(noteText)) || (ev.decisions || []).some(d => !/unconfirmed|relayed/i.test(String(d.status || '')));
+  const idRe = new RegExp('\\b' + id.replace(/#\d+$/, '') + '\\b');
+  const idPath = x => /^[\w./-]+\.[a-z]{2,4}$/i.test(x) && idRe.test(x); // a file path that names this request
+  const noNewWork = !commits.some(c => c.work && dateOf(c.at) > ncMs);
 
   // 1. his words or a successor close it; superseded is not completed
   if (ok && (state === 'superseded' || state === 'abandoned')) {
-    const note = [entry.note, entry.action, entry.reason].filter(Boolean).join(' '), succ = [...new Set(note.match(/\bR\d+\b/g) || [])].filter(x => x !== id);
-    if (succ.length || /nathan|"/i.test(note)) return item(state === 'superseded' ? 'superseded' : 'cancelled', null, 'reported', `marked ${state}${succ.length ? `; successor ${succ.join(', ')} is accounted for on its own row` : ''}: ${clip(note, 100)}`, entry.verified);
-    return item('unaccounted', 'check', 'reported', `marked ${state} but no successor is named and none of his words are recorded`, entry.verified);
+    const succ = [...new Set(noteText.match(/\bR\d+\b/g) || [])].filter(x => x !== id), kind = state === 'superseded' ? 'superseded' : 'cancelled';
+    if (!isNew) { // an old closure stays as reported
+      if (succ.length || /nathan|"/i.test(noteText)) return item(kind, null, 'reported', `marked ${state}${succ.length ? `; successor ${succ.join(', ')} is accounted for on its own row` : ''}: ${clip(noteText, 100)}`, entry.verified);
+      return item('unaccounted', 'check', 'reported', `marked ${state} but no successor is named and none of his words are recorded`, entry.verified);
+    }
+    const sv = ev.closure?.successors || {}, goodSucc = succ.filter(x => sv[x]?.exists && !sv[x].ambiguous);
+    if (goodSucc.length) return item(kind, null, 'reported', `marked ${state}; successor ${goodSucc.join(', ')} has its own record and is accounted for there: ${clip(noteText, 100)}`, entry.verified);
+    if (ownerWords) return item(kind, null, 'reported', `marked ${state} on his recorded decision: ${clip(noteText, 100)}`, entry.verified);
+    return item('unaccounted', 'check', 'reported', `marked ${state} but ${succ.length ? `the named successor ${succ.join(', ')} has no unambiguous record` : 'no successor is named'} and no quoted decision of his or decisions.md row names this request`, entry.verified);
   }
   // 2. a standing objective is accounted for by its work items, not by itself (R312)
   if (ok && ev.standing?.state === 'active' && ['capacity', 'ready', 'executing'].includes(state)) return item('active', null, 'reported', `standing objective ${ev.standing.id} is active; its items are accounted for on their own rows, so it is never "neglected"`, entry.verified);
-  // 2b. his own hold: he parked it on purpose, so built-but-unlanded work does not make it a discrepancy
-  if (ok && state === 'backlog' && stage === 'held') return item('deferred', null, 'reported', `held${entry.note ? ': ' + clip(entry.note, 100) : ' (hand-set hold)'}; he parked it, so it is not an owed commitment${builtNote ? '; ' + builtNote : ''}`, entry.verified);
+  // 2b. his own hold: he parked it on purpose, so built-but-unlanded work does not make it a discrepancy; a hand-set hold with no recorded decision of his is a claim to check
+  if (ok && state === 'backlog' && stage === 'held') {
+    if (isNew && !ownerWords) return item('unaccounted', 'check', 'reported', `marked held but no quoted decision of his and no decisions.md row names this request${entry.note ? ': ' + clip(entry.note, 80) : ''}`, entry.verified);
+    return item('deferred', null, 'reported', `held${entry.note ? ': ' + clip(entry.note, 100) : ' (hand-set hold)'}; he parked it, so it is not an owed commitment${builtNote ? '; ' + builtNote : ''}`, entry.verified);
+  }
   // 3. observed work
   if (obs.active) return item('active', null, 'observed', `${obs.note}${builtNote ? '; ' + builtNote : ''}`, obs.at || null);
   if (ev.watchers && ev.watchers.some(w => w.alive)) return item('active', null, 'observed', 'continues by itself: a dependency watcher is alive (it may not wake the chat)', null);
   // 4. a valid deferral keeps authorized work in the order (built-but-unlanded work is still named)
   const def = ok && state === 'capacity' && entry.next === 'claude' ? deferralCheck(entry, nowMs, L) : null;
   if (def?.valid) return item('deferred', 'deferred', 'reported', `${clip(def.reason, 150)}; re-confirmed ${ago(nowMs, def.since)}${builtNote ? '; ' + builtNote : ''}`, def.since);
-  // 4b. queued CODE continues by itself, but only after an open question and a valid deferral: a queued records commit adds nothing
+  // 4b. queued CODE continues by itself, but only after an open question and a valid deferral: a queued records commit adds nothing; queued is queued, not proof of anything running
   const codeQueued = queued.filter(f => f.work !== false);
   if (ok && state === 'nathan-decision' && codeQueued.length) return item('waiting', null, 'reported', `question to him, still open: ${clip(entry.question || entry.action, 120)}; owner nathan; queued code ${codeQueued[0].ref} is inside a queued entry`, entry.verified);
-  if (codeQueued.length && !missing.length) return item('active', null, 'observed', `continues by itself: ${codeQueued[0].ref} is inside a queued entry`, codeQueued[0].at || null);
+  if (codeQueued.length && !missing.length) return item('active', null, 'observed', `continues by itself: ${codeQueued[0].ref} is inside a queued entry (queued, not landed)`, codeQueued[0].at || null);
   // 5. built work that is not on main stays open until its content lands or it is superseded
   const authorizedStage = ok && ['approved', 'implementing', 'verifying', 'queued', 'merged'].includes(stage);
   const owed = ok && entry.next === 'claude' && ['capacity', 'ready'].includes(state) && authorizedStage;
-  const confirmable = owed && !!recordedCheck && !gitDown && !(def && (def.valid || def.stale)); // a stale deferral is re-checked, not declared neglected
-  if (missing.length || titleOnly.length) {
-    if (ok && state === 'nathan-decision') return item('waiting', 'check', 'reported', `question to him, still open: ${clip(entry.question || entry.action, 120)}; owner nathan; also ${missing.length ? builtNote : 'a same-title match on main that is not proof'}`, entry.verified); // an open question is never hidden by a failed branch
-    const why = missing.length ? builtNote : `the same title is on main but the content is not proven (${[...new Set(titleOnly.map(f => f.ref))].slice(0, 2).join(', ')}); a matching title is not a landing`;
-    if (missing.some(f => f.work !== false) && confirmable) return item('unaccounted', 'neglected', 'observed', `${why}; owed to him and checked by a coordinator (${recordedCheck}); ${def ? def.why : 'no deferral'}`, entry.verified);
+  // Confirmed neglected: owed, a recorded negative check for THIS id (dated, scoped, fresh), nothing newer than that check, readable git, no valid or stale deferral.
+  // Sessions never confirm it: absent or empty `linked` is "cannot observe"; a positive observation already returned above.
+  const confirmable = owed && negOk && noNewWork && !gitDown && !(def && (def.valid || def.stale)); // a stale deferral is re-checked, not declared neglected
+  const whyNot = !owed ? '' : gitDown ? 'git cannot be fully read, so nothing is confirmed' : !nc ? 'no recorded check naming this request' : !ncOwn ? `the recorded check (${nc.path}) does not name this request with a date and scope` : ncStale ? `the recorded check is ${ago(nowMs, nc.date)}, older than ${L.checkDays} days` : !noNewWork ? 'a code commit is newer than the recorded check' : '';
+  if (missing.length || titleOnly.length || unknownF.length) {
+    if (ok && state === 'nathan-decision') return item('waiting', 'check', 'reported', `question to him, still open: ${clip(entry.question || entry.action, 120)}; owner nathan; also ${missing.length ? builtNote : unknownF.length ? 'a failed branch that could not be compared with main' : 'a same-title match on main that is not proof'}`, entry.verified); // an open question is never hidden by a failed branch
+    const why = missing.length ? builtNote : titleOnly.length ? `the same title is on main but the content is not proven (${[...new Set(titleOnly.map(f => f.ref))].slice(0, 2).join(', ')}); a matching title is not a landing` : `a failed branch (${[...new Set(unknownF.map(f => f.ref))].slice(0, 2).join(', ')}) could not be compared with main (patch ids unreadable): neither landed nor stranded is known`;
+    if (missing.some(f => f.work !== false) && confirmable) return item('unaccounted', 'neglected', 'observed', `${why}; owed to him and checked by a coordinator (${ncText}); ${def ? def.why : 'no deferral'}`, entry.verified);
     return item('unaccounted', 'check', missing.length ? 'observed' : 'conflicting', why);
   }
   if (ev.discrepancies?.length) return item('unaccounted', 'check', 'conflicting', `records contradict git: ${clip(ev.discrepancies.join('; '), 200)}`, ok ? entry.verified : null);
   // 6. entry-based answers
   if (ok && state === 'finished') {
     const live = rowShowsLive(row) || LIVE_EVIDENCE.test(`${entry.note || ''} ${entry.action || ''}`);
-    if (entryEvidence.length || live) return item('completed', null, ev.shas?.some(s => s.onLive === true) ? 'observed' : 'reported', `closed${entryEvidence.length ? ' with evidence ' + clip(entryEvidence[0], 70) : ''}${live ? '; the record shows a live check' : ''}${ev.carriedBy ? `; the row names an old branch sha, and ${String(ev.carriedBy).slice(0, 8)} from the entry's evidence (on main) carries the delivery` : ''}${ev.liveUnknown ? '; the deployed version could not be read, so this rests on the record, not on a live observation' : ''} (built, landed, live and accepted are separate facts; this is the record, not a part-by-part check)`, entry.verified);
-    return item('unaccounted', 'check', 'none', 'closed with no evidence and no live check on the row', entry.verified);
+    const cl = ev.closure || {};
+    const shaBasis = (cl.evidenceShas || []).find(x => x.onMain && x.namesId) || (ev.carriedBy ? { sha: ev.carriedBy } : null) || (ev.shas || []).find(x => x.onMain);
+    const pathBasis = entryEvidence.find(idPath);
+    const basis = shaBasis ? `commit ${String(shaBasis.sha).slice(0, 8)} on main` : rowShowsLive(row) ? 'the row records a live check' : pathBasis ? `record ${clip(pathBasis, 60)} names this request` : '';
+    if (!isNew ? (entryEvidence.length || live) : !!basis) return item('completed', null, ev.shas?.some(s => s.onLive === true) ? 'observed' : 'reported', `closed${isNew ? ' on ' + basis : entryEvidence.length ? ' with evidence ' + clip(entryEvidence[0], 70) : ''}${live ? '; the record shows a live check' : ''}${ev.carriedBy ? `; the row names an old branch sha, and ${String(ev.carriedBy).slice(0, 8)} from the entry's evidence (on main) carries the delivery` : ''}${ev.liveUnknown ? '; the deployed version could not be read, so this rests on the record, not on a live observation' : ''} (built, landed, live and accepted are separate facts; this is the record, not a part-by-part check)`, entry.verified);
+    if (!isNew) return item('unaccounted', 'check', 'none', 'closed with no evidence and no live check on the row', entry.verified);
+    return item('unaccounted', 'check', 'reported', `marked finished but nothing specific closes it: ${entryEvidence.length ? 'the evidence (' + clip(entryEvidence.join(', '), 70) + ') is not a commit on main that names this request, a live check on the row, or a record that names it' : 'no evidence'}`, entry.verified);
   }
   if (recent.length && !(ok && ['superseded', 'abandoned'].includes(state))) return item('active', null, 'observed', `recent progress: code commit ${recent[0].sha.slice(0, 8)} ${ago(nowMs, recent[0].at)} (a commit is progress, not proof anyone is working now)${obs.note ? '; ' + obs.note : ''}`, recent[0].at);
   if (ok) {
-    const v = parseVerified(entry.verified), days = (nowMs - v) / 86400000, hours = days * 24;
+    const v = verifiedMs, days = (nowMs - v) / 86400000, hours = days * 24;
     if (state === 'nathan-decision') return item('waiting', null, 'reported', `question to him, still open: ${clip(entry.question || entry.action, 150)}; owner nathan`, entry.verified);
     if (['dependency', 'dependency-blocked', 'chatgpt-review'].includes(state)) {
       const reason = cell(entry.blocker || entry.note || ''), next = cell(entry.action || '');
@@ -364,6 +413,7 @@ export function account(commitment, ev = {}) {
     if (['background', 'background-job'].includes(state)) {
       if (days > L.deferralDays) return item('unaccounted', 'check', 'reported', `reported as a background job but the record is ${Math.floor(days)} days old`, entry.verified);
       if (ev.watchers && !ev.watchers.some(w => w.alive)) return item('unaccounted', 'check', 'conflicting', 'reported as a background job, but no job or watcher is observed running', entry.verified);
+      if (hours > L.recentHours) return item('unaccounted', 'check', 'reported', `reported as a background job ${ago(nowMs, entry.verified)}; no process, watcher or session is observed, so it is only a claim`, entry.verified);
       return item('active', null, 'reported', `continues by itself (reported background job, record ${ago(nowMs, entry.verified)}); no process observed from here`, entry.verified);
     }
     if (state === 'executing') {
@@ -373,8 +423,8 @@ export function account(commitment, ev = {}) {
     }
     if (['capacity', 'ready'].includes(state)) {
       const why = def ? def.why : state === 'ready' ? 'state ready with no lane and no hold' : 'not a valid deferral';
-      if (confirmable) return item('unaccounted', 'neglected', 'reported', `owed to him, not started, not active, no valid deferral (${why}); checked by a coordinator (${recordedCheck})`, entry.verified);
-      if (owed) return item('unaccounted', 'check', 'reported', `owed to him with no valid deferral (${why}); ${gitDown ? 'git cannot be read, so nothing is confirmed' : 'no coordinator check recorded in the entry evidence'}`, entry.verified);
+      if (confirmable) return item('unaccounted', 'neglected', 'reported', `owed to him, not started, not active, no valid deferral (${why}); negative check recorded (${ncText})${obs.seen ? '; ' + obs.note : ''}`, entry.verified);
+      if (owed) return item('unaccounted', 'check', 'reported', `owed to him with no valid deferral (${why}); not confirmed neglected: ${whyNot}${obs.note ? '; ' + obs.note : ''}`, entry.verified);
       return item('unaccounted', 'check', 'reported', `${state} with next=${entry.next} at stage ${stage}: ${why}`, entry.verified);
     }
     if (state === 'backlog') {
