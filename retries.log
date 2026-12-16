@@ -14,3 +14,4 @@
 2026-12-13 6127f7cb test/ps1.test.ts > PS1: Keep / Lock never write the working design design, undo stack and rev are identical after any sequence of keeps and locks
 2026-12-16 3d7da616 test/pl2-plantneeds.test.ts > fixes a too-dim plant offers a stronger light that really raises the PAR
 2026-12-16 a9e71c9d test/dq4.test.ts > scenario 19: taste reranks, structure revalidates live: after a vote the champion pair is RERANKED from the cached designs; a new lock builds a fresh pool
+2026-12-16 cfc680ad test/ps1.test.ts > PS1: Keep / Lock never write the working design design, undo stack and rev are identical after any sequence of keeps and locks
