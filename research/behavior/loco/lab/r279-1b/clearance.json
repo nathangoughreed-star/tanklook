@@ -1,0 +1,117 @@
+{
+ "old": {
+  "framesInsideSolid_per_fishMin(drawn)": {
+   "mean": 27.9,
+   "sd": 8.6,
+   "ci95": 6.1
+  },
+  "framesInsideSolid_per_fishMin(straight body, same pose)": {
+   "mean": 30.9,
+   "sd": 8.6,
+   "ci95": 6.2
+  },
+  "extra_due_to_bend": {
+   "mean": 0.9,
+   "sd": 0.6,
+   "ci95": 0.4
+  },
+  "frames_within_4mm_per_fishMin": {
+   "mean": 73.1,
+   "sd": 11.8,
+   "ci95": 8.4
+  },
+  "minClearanceMm": -19
+ },
+ "D": {
+  "framesInsideSolid_per_fishMin(drawn)": {
+   "mean": 35.7,
+   "sd": 11.4,
+   "ci95": 8.1
+  },
+  "framesInsideSolid_per_fishMin(straight body, same pose)": {
+   "mean": 39.3,
+   "sd": 11.3,
+   "ci95": 8.1
+  },
+  "extra_due_to_bend": {
+   "mean": 1.4,
+   "sd": 0.8,
+   "ci95": 0.6
+  },
+  "frames_within_4mm_per_fishMin": {
+   "mean": 86.3,
+   "sd": 16.3,
+   "ci95": 11.6
+  },
+  "minClearanceMm": -19
+ },
+ "Dcalm": {
+  "framesInsideSolid_per_fishMin(drawn)": {
+   "mean": 35.7,
+   "sd": 11.4,
+   "ci95": 8.1
+  },
+  "framesInsideSolid_per_fishMin(straight body, same pose)": {
+   "mean": 39.3,
+   "sd": 11.3,
+   "ci95": 8.1
+  },
+  "extra_due_to_bend": {
+   "mean": 1.4,
+   "sd": 0.8,
+   "ci95": 0.6
+  },
+  "frames_within_4mm_per_fishMin": {
+   "mean": 86.4,
+   "sd": 16.3,
+   "ci95": 11.7
+  },
+  "minClearanceMm": -19
+ },
+ "Dbend": {
+  "framesInsideSolid_per_fishMin(drawn)": {
+   "mean": 31.5,
+   "sd": 10.5,
+   "ci95": 7.5
+  },
+  "framesInsideSolid_per_fishMin(straight body, same pose)": {
+   "mean": 34.9,
+   "sd": 11,
+   "ci95": 7.9
+  },
+  "extra_due_to_bend": {
+   "mean": 1.2,
+   "sd": 0.8,
+   "ci95": 0.5
+  },
+  "frames_within_4mm_per_fishMin": {
+   "mean": 86.6,
+   "sd": 19.1,
+   "ci95": 13.6
+  },
+  "minClearanceMm": -19
+ },
+ "Dbendcalm": {
+  "framesInsideSolid_per_fishMin(drawn)": {
+   "mean": 31.5,
+   "sd": 10.5,
+   "ci95": 7.5
+  },
+  "framesInsideSolid_per_fishMin(straight body, same pose)": {
+   "mean": 34.9,
+   "sd": 11,
+   "ci95": 7.9
+  },
+  "extra_due_to_bend": {
+   "mean": 1.2,
+   "sd": 0.8,
+   "ci95": 0.6
+  },
+  "frames_within_4mm_per_fishMin": {
+   "mean": 86.6,
+   "sd": 19,
+   "ci95": 13.6
+  },
+  "minClearanceMm": -19
+ }
+}
