@@ -11,6 +11,8 @@ import type { Fish, Item, TankSetup } from './types';
 import type { Store } from './store';
 import { reconcileGearAfterApply } from './gearSync';
 import { holdIntegrated } from './integrated';
+import { areaViolations, modelLockIntent } from './keepGuard';
+import { keepTreeOn } from './keepFlag';
 
 /** Edits to one keyed list: by uid, so renumbered ids never matter. */
 export interface ListDelta<T> { add?: T[]; remove?: string[]; change?: { uid: string; set: Partial<T> }[] }
@@ -51,12 +53,8 @@ export function previewProposal(tank: TankSetup, p: Proposal): TankSetup {
   return ensureUids(t);
 }
 
-/** QA5 (QA-002 follow-up): the equipment model's lock intent as plain data: per category, its locked items (sorted); categories with none are omitted, so a missing gear model and an empty one read the same. */
-export const modelLockIntent = (t: TankSetup): Record<string, string[]> => {
-  const g = t.brief?.project?.gear ?? {}, out: Record<string, string[]> = {};
-  for (const cat of Object.keys(g).sort()) { const l = g[cat]?.locked; if (l?.length) out[cat] = [...l].sort(); }
-  return out;
-};
+/** QA5 (QA-002 follow-up): the equipment model's lock intent as plain data. Lives in keepGuard.ts now: one reading for every guarded path. */
+export { modelLockIntent };
 
 export interface Check { ok: boolean; after: TankSetup; touches: Touches; /** tabs touched outside the scope */ outside: Tab[]; violations: Violation[] }
 
@@ -73,6 +71,7 @@ export function checkProposal(tank: TankSetup, p: Proposal, lockBase?: TankSetup
   if (!same(base.locks, after.locks)) violations.push({ kind: 'locks', target: 'locks', detail: 'A proposal cannot change locks.' });
   // QA5: the same rule for the equipment model's lock intent (brief.project.gear[cat].locked), which `locks` does not carry: a proposal never adds, drops or replaces it either.
   else if (!same(modelLockIntent(base), modelLockIntent(after))) violations.push({ kind: 'locks', target: 'locks', detail: 'A proposal cannot change locks.' });
+  if (keepTreeOn()) violations.push(...areaViolations(base, after));   // R386: an area whose switch is off is kept whole, for every tool that goes through here (Suggest adopt, assistant, Make This Mine, Compare ...)
   const outside = outOfScope(touches, p.scope);
   return { ok: !outside.length && !violations.length, after, touches, outside, violations };
 }
