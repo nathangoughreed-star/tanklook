@@ -1765,19 +1765,16 @@
       "note": "The choice and price now survive save and load (lost on reload in build 5857)"
     },
     "R393": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "verifying",
-      "action": "Offline mode (opt-in: first-visit question, Settings > Offline use) is built and queued, 3 entries ready/epic-driscoll-30f23d-*; not tested on a real phone. Answer the bundling question",
+      "next": "claude",
+      "state": "executing",
+      "stage": "queued",
+      "action": "Offline mode (opt-in first-visit question + Settings > Offline use) queued as ready/epic-driscoll-30f23d-defe7bb51; live check on a real phone not yet done; lane does the tanklook.com live check on landing",
       "tier": 1,
-      "verified": "2026-12-16T15:18:42Z",
+      "verified": "2026-12-16T15:37:45Z",
       "evidence": [
         "HANDOFF-archive.md"
       ],
-      "decision": "optional",
-      "question": "Keep the current opt-in offline approach, or bundle the whole site in an app (days of work, store review on every update, separate saved tanks)? Also: prompt before the large fish-picture download?",
-      "recommendation": "Keep the opt-in approach; ask before the big fish-picture download.",
-      "reason": "Bundling gives true offline but costs days, a store review per update and tanks that do not sync with the web copy; opt-in ships now with no review. Deferring leaves opt-in in place (no harm). Blocks nothing."
+      "note": "Nathan 12-16 13:49Z (uuid 8f80d098-6d3e-4308-9d0a-32d49ba1fe67): keep the current approach, first-visit prompt, Settings fallback. Bundling rejected. Optional: an offline indicator banner is not built"
     },
     "R395": {
       "next": "claude",
