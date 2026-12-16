@@ -64,6 +64,9 @@ export const preyKnowledge = (id: string): 'predator' | 'harmless' | 'unknown' =
 /** The shrimp in the catalogue, for prey.inverts (the catalogue has no shrimp kind; test/invertprey.test.ts keeps this list whole). */
 export const SHRIMP: ReadonlySet<string> = new Set(['cherryshrimp', 'amano', 'cleanershrimp']);
 const A = (care: Expertise, minL: number, temper: 0 | 1 | 2, temp?: [number, number], x: Partial<AnimalCare> = {}): AnimalCare => ({ care, minL, temper, ...(temp ? { temp } : {}), ...x });
+/** R373 / W-5 (Nathan 2026-12-16, "Yes to all recommended"): species whose documented home is brackish water. The app has fresh and salt tanks and no brackish setting, so
+ *  none of them is offered as a fit in either (the evidence does not support a green fit; research/chatgpt/QA40-care-needs-water-table-2026-12-15.md). */
+export const BRACKISH_ONLY: ReadonlySet<string> = new Set(['greenspotpuffer']);
 export const CARE: Record<string, AnimalCare> = {
   neon: A(1, 54, 0, [21, 25], { tol: [20, 26] }), cardinal: A(1, 54, 0, [24, 28]), ember: A(1, 41, 0, [23, 28]), dwarfpencil: A(2, 41, 0, [24, 28]), rummynose: A(1, 76, 0, [24, 28]),
   blackskirt: A(1, 61, 1, [22, 26], { tol: [20, 28], nip: true }), harlequin: A(1, 54, 0, [22, 27]), chili: A(2, 20, 0, [22, 28]), danio: A(1, 40, 0, [18, 25], { nip: true }), whitecloud: A(1, 54, 0, [16, 22]),
