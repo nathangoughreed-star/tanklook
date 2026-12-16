@@ -1796,6 +1796,13 @@
       "evidence": [
         "HANDOFF-archive.md"
       ]
+    },
+    "R396": {
+      "next": "claude",
+      "action": "Tighter card crops, colour-coded difficulty tags, re-bake of 119 card stills from build-B (lane r396-card-crops); queued, live check pending",
+      "state": "executing",
+      "stage": "approved",
+      "verified": "2026-12-16T13:55:22Z"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
