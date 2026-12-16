@@ -1,0 +1,38 @@
+{
+ "default-buce": {
+  "text": "i | Bucephalandra | to 5.9″ tall | Beginner | Low light | Add",
+  "cls": "ptile"
+ },
+ "default-fern": {
+  "text": "i | Java fern | to 11.8″ tall | Beginner | Low light | Add",
+  "cls": "ptile"
+ },
+ "default-sagittaria": {
+  "text": "i | Dwarf sagittaria | to 5.9″ tall | Beginner | Low light | Add",
+  "cls": "ptile"
+ },
+ "suit-buce": {
+  "text": "i | Bucephalandra | to 5.9″ tall | Beginner | Low light | Add",
+  "cls": "ptile"
+ },
+ "suit-fern": {
+  "text": "i | Java fern | to 11.8″ tall | Beginner | Low light | Add",
+  "cls": "ptile"
+ },
+ "suit-sagittaria": {
+  "text": "i | Dwarf sagittaria | to 5.9″ tall | Beginner | Low light | Add",
+  "cls": "ptile"
+ },
+ "fit-buce": null,
+ "fit-fern": {
+  "text": "i | Java fern | to 11.8″ tall | Beginner | Low light | Add",
+  "cls": "ptile"
+ },
+ "fit-sagittaria": {
+  "text": "i | Dwarf sagittaria | to 5.9″ tall | Beginner | Low light | Add",
+  "cls": "ptile"
+ },
+ "fit-body-around-buce": "t, open to liquid ferts)\nAdd anyway\nON WOOD AND ROCK 4\ni\nJava fern\nto 11.8″ tall\nBeginner\nLow light\nAdd\ni\nAnubias\nto 7.1″ tall\nBeginner\nLow light\nAdd\ni\nJava moss\nto 3.9″ tall\nBeginner\nLow light\nAdd\ni\nBucephalandra\nto 5.9″ tall\nBeginner\nLow light\nwater at 80 °F is warmer than the 68-79 °F it tolerates (would help: cooler water)\nAdd anyway\nFLOATING 4\ni\nSalvinia\nspreads to 23.6″\nBeginner\nMedium light\nAdd\ni\nAmazon frogbit\nspreads to 27.6″\nBeginner\nMedium light\nAdd\ni\nWater lettuce\nspreads to 27.6″\nBeginner\nMedium light\nAdd\ni\nRed root floaters\nspreads to 23.6″\nBeginner\nMedium light\nneeds liquid fert",
+ "fit-hint": "Grayed: does not do well at 37 PAR with nothing added. Each says what would bring it back.",
+ "fit-greyed-list": "greyed\nChoose a care level (Care above) first, then this list can be filtered to what suits the tank. Care level not chosen yet.\nShow plants that fit (light, CO2, ferts)\nGrayed: does not do well at 37 PAR with nothing added. Each says what would bring it back.\nOpen to CO2\nNo CO2\nLiquid carbon\nCO2 injection\nOpen to liquid ferts\nOpen to root tabs\nAll\n42\nForeground and carpet\n3\nMidground\n4\nBackground and stems\n7\nOn wood and rock\n4\nFloating\n4\nEmersed and houseplants\n8\nArtificial\n12\nFOREGROUND AND CARPET 3\ni\nDwarf sagittaria\nto 5.9″ tall\nBeginner\nLow light\nAdd\ni\nCarpet patch\nspreads to 15.7″\nExpert\nMediu"
+}

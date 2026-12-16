@@ -1005,20 +1005,17 @@
       "objective": "OBJ-r302-backlog"
     },
     "R318": {
-      "next": "nathan",
-      "action": "Nathan answers; then keep nitrogen on its old growth classes, test, queue, check live",
-      "state": "nathan-decision",
-      "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-16T02:58:06Z",
+      "next": "claude",
+      "action": "Queued as ready/r318-correct-706dc05bf in the train (temperature wording; nitrogen keeps its old growth classes; tests re-pinned); live picture from lane r387-r318-ship after it lands",
+      "state": "executing",
+      "stage": "queued",
+      "verified": "2026-12-16T17:26:22Z",
       "objective": "OBJ-r302-backlog",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "branch r318-correct a17faa6ad"
       ],
-      "note": "Built on branch r318-correct a17faa6ad, not queued. nitrogen.ts follows the table although the approved report said it would not",
-      "question": "OK for plant ratings to mention water temperature, with the nitrogen numbers left as they are today?",
-      "decision": "optional"
+      "note": "Nathan 12-16: temperature may be mentioned, nitrogen unchanged; keep the old nitrogen classes unless stronger evidence (12-16)"
     },
     "R319": {
       "next": "claude",
@@ -1149,38 +1146,32 @@
       "objective": "OBJ-research"
     },
     "R387": {
-      "next": "nathan",
-      "action": "Nathan picks the door gap; then merge, test, queue, check live",
-      "state": "nathan-decision",
-      "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-16T02:58:06Z",
+      "next": "claude",
+      "action": "Room look with soft door gap is live (build 5912); writeup on main",
+      "state": "finished",
+      "stage": "live",
+      "verified": "2026-12-16T17:26:22Z",
       "objective": "OBJ-visual-realism",
       "evidence": [
         "branch er1-room-form 650297e9e",
         "research/programs/visual-realism.md",
         "branch er1-room-form 5b90fab2f"
       ],
-      "note": "Review R387-result-1 processed. Built on branch er1-room-form 5b90fab2f, not queued",
-      "question": "Ship the new room look with the soft door gap, or without it?",
-      "decision": "optional"
+      "note": "Nathan 12-16: ship with the soft door gap (decisions.md)"
     },
     "R386": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "blocker": null,
-      "action": "authorize the build, or change the design",
-      "verified": "2026-12-15T21:44:36Z",
+      "next": "claude",
+      "state": "executing",
+      "stage": "approved",
+      "action": "Keep tree in three stages (lane r386-keep-tree): stage A on main (no UI change); stage B (guard) next, then C (card); switch off until result review",
+      "verified": "2026-12-16T17:26:22Z",
       "tier": 1,
       "evidence": [
         "research/design/R386-keep-tree.md",
-        "research/design/R386-plan-1-review-2026-12-15.md"
+        "research/design/R386-plan-1-review-2026-12-15.md",
+        "research/decisions.md 12-16 row: Nathan \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0, 2026-12-16T12:37:30Z, answering C43 question 2: build the Keep tree as corrected and pictured)"
       ],
-      "decision": "blocking",
-      "question": "Build the Keep list as corrected and pictured?",
-      "recommendation": "Yes, in three stages behind a switch that is off; result review before it becomes the default.",
-      "reason": "plan review processed, all five findings accepted"
+      "note": "Nathan 12-16 \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0)"
     },
     "R268": {
       "next": "none",
@@ -1208,14 +1199,14 @@
     },
     "R267": {
       "next": "claude",
-      "state": "capacity",
+      "state": "executing",
       "stage": "approved",
-      "action": "Delete the pre-build-B fish models: re-plan OM1 on current main (failed 4 times 12-02; a half-landed part caused R388), keep every saved tank loading",
-      "blocker": "priority 3 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "action": "Stage 0 (saved-tank corpus test) re-queued as ready/r267-stage0-67948bb1d; Stage B built and held until Stage 0 lands; order 0,B,D,E1,E2,C1,C2 one stage at a time on the coordinator go",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:03:51Z"
+      "verified": "2026-12-16T17:26:22Z",
+      "note": "E3 not approved; asked on the sheet when Stage 0 lands"
     },
     "R210": {
       "next": "claude",
@@ -1281,81 +1272,67 @@
       "next": "nathan",
       "state": "nathan-decision",
       "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "Final name: Urquarium, as you said on 11-26, or YourArium, whose domain you bought on 11-09?",
-      "recommendation": "Pick before the first public post. YourArium has the domain; whether an Urquarium domain is free was not checked.",
-      "reason": "11-09 he chose Yourarium, 11-26 \"I think we are going with Urquarium\"; asked again 12-15",
+      "action": "R168-Q2 stays on Nathan's board (deferred by him, no note)",
       "tier": 1,
-      "verified": "2026-12-15T22:14:00Z",
-      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "decision": "optional",
+      "question": "Urquarium or TankLook? (YourArium is out)",
+      "recommendation": "Decide before the first public post.",
+      "reason": "Nathan 12-16: stuck between Urquarium and TankLook; deferred follow-up"
     },
     "R98": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "Should all the gear be redrawn from product photos? You put this on hold 11-18 to revisit that Friday.",
-      "recommendation": "Not now: do it after the room and stand realism work.",
-      "reason": "hold lapsed 11-20 with nobody asking; about 94 visible looks",
+      "next": "claude",
+      "state": "backlog",
+      "stage": "approved",
+      "action": "Redraw gear from product photos: not now; after the room and stand realism work",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
-      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Nathan 12-16 \"yes I agree\""
     },
     "R188": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "You suggested rebuilding more plants the way the swords were rebuilt. Start with one, the Java fern?",
-      "recommendation": "Yes, after the room look lands.",
-      "reason": "his words 11-27: \"Maybe we could do this with other plants next\"",
+      "next": "claude",
+      "state": "backlog",
+      "stage": "approved",
+      "action": "Java fern rebuild: plan with pictures first (Nathan wants pics and details before any build); no build",
       "tier": 1,
-      "verified": "2026-12-15T22:14:00Z",
-      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Nathan 12-16"
     },
     "R189": {
       "next": "nathan",
       "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "You called standing apart from Aquascaper Studio a code red. Start a short study of it now?",
-      "recommendation": "Yes: a one-page comparison and what to lead with.",
-      "reason": "his words 11-27: \"code red need for differentiation\"; only his verdicts were recorded",
+      "stage": "verifying",
+      "action": "R189-Q2 stays on Nathan's board (deferred by him, no note)",
       "tier": 1,
-      "verified": "2026-12-15T22:14:00Z",
-      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "decision": "optional",
+      "question": "Home page: planner first or designer first?",
+      "recommendation": "Planner first: plan a tank that works and what it costs.",
+      "reason": "Study finished (research/competitors/12-aquascaper-studio-study.md); planner-first uses our fish, equipment and cost data; non-blocking"
     },
     "R167": {
-      "next": "nathan",
-      "state": "nathan-decision",
+      "next": "claude",
+      "state": "backlog",
       "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "Which competitor screens looked too alike to you? (first of eight questions in research/ai-tells/audit.md section 5)",
-      "recommendation": "Answer only the first; the rest can follow from it.",
-      "reason": "audit finished, questions never put to him plainly",
+      "action": "Styling alternatives for an A/B (palette, rounded filter buttons, small capital labels); ChatGPT brainstorm by the manual route; after the realism objective; no live change",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
-      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "note": "Nathan 12-16 16:45Z sheet answer (event D-20261216164518-a5dhge); logged as R404"
     },
     "R205": {
       "next": "claude",
@@ -1386,18 +1363,17 @@
     "R237": {
       "next": "nathan",
       "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "You asked for new sucker-mouth models. Will you run the belly-view sheets for the oto, Siamese algae eater and common pleco?",
-      "recommendation": "Yes, one ChatGPT session when convenient; nothing can be rebuilt without them.",
-      "reason": "bristlenose method done first",
+      "stage": "approved",
+      "action": "Nathan runs the one-line belly-sheet command (see his question sheet steps); the pleco watcher then starts the rebuild",
       "tier": 1,
-      "verified": "2026-12-15T22:14:00Z",
-      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "decision": "optional",
+      "question": "Run the belly-view sheets for the oto, Siamese algae eater and common pleco (one command)?",
+      "recommendation": "Yes, when convenient; nothing can be rebuilt without them.",
+      "reason": "Nathan 12-16: yes, give me the script; script and skill are on main"
     },
     "R239": {
       "next": "claude",
@@ -1442,17 +1418,16 @@
       "next": "nathan",
       "state": "nathan-decision",
       "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "Look at the quick-turn trial for danio-type fish (off by default) and say keep or drop?",
-      "recommendation": "Look at it together with the R326 to R328 movement decisions.",
-      "reason": "built 12-03",
+      "action": "answer R279-Q2 on the question sheet",
       "tier": 1,
-      "verified": "2026-12-15T21:03:51Z",
-      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "decision": "optional",
+      "question": "The danio quick turn bends less than the real fish mainly because our body is one smooth arc; match the real fish, or keep it as is?",
+      "recommendation": "Match the real fish, shown side by side before it ships; the trial stays off by default.",
+      "reason": "88 deg real vs 75 deg ours; tight mid-body curve 2.5 times tighter in the real fish; timing is not the cause. Waiting costs nothing."
     },
     "R277": {
       "next": "none",
@@ -1524,20 +1499,16 @@
       ]
     },
     "R373": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "verifying",
-      "action": "his answers, then the Water build (QA40), then the result review before any default change",
-      "verified": "2026-12-15T22:27:25Z",
-      "blocker": null,
+      "next": "claude",
+      "state": "executing",
+      "stage": "queued",
+      "action": "Water build, System Evaluation fix buttons and stand-warning fix in ready/youthful-mclaren-b5d5bd-4d9d2a7ac (QA40); result review before any default change",
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "research/chatgpt/QA40-care-needs-water-table-2026-12-15.md"
       ],
-      "decision": "optional",
-      "question": "Try the new System Evaluation at tanklook.com/?checkmgr=1: does it work for you, or what should change? And should the Water rules, wording fixes and the puffer block be built?",
-      "recommendation": "Build the Water table as written and stop offering the puffer as a fit. The new screen becomes the default only after his yes and the ChatGPT result review.",
-      "note": "Live check done on build 5817. Green spotted puffer shows as a plain fit in a large freshwater tank."
+      "note": "Nathan 12-16 answers recorded in decisions.md"
     },
     "R379": {
       "next": "claude",
@@ -1754,19 +1725,18 @@
       ]
     },
     "R391": {
-      "next": "chatgpt",
-      "state": "chatgpt-review",
+      "next": "claude",
+      "state": "executing",
       "stage": "verifying",
-      "action": "Nathan carries the R391-result-1 file to ChatGPT; then process the findings",
+      "action": "Both halves deployed 12-16 14:18Z (rule 96d0d8523, dashboard bd1bb9d); the review is processed; one bounded correction round authorized by Nathan; verify the combined result before bringing it forward for his acceptance",
       "tier": 1,
-      "blocker": "waiting for the one result review of both halves",
-      "verified": "2026-12-15T22:52:48Z",
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "research/audits/R391-plan-2-review-2026-12-15.md",
         "research/audits/accounting-rule-plan-2026-12-15.md",
         "research/decisions.md"
       ],
-      "note": "Public half on main as 9a2b78be2 (build 5839), frozen until the review is back"
+      "note": "Nathan 12-16 12:38Z (uuid fe81aaa3-4aa3-4cf4-bc6e-374654e2baf8): one bounded correction round"
     },
     "R392": {
       "next": "none",
@@ -1782,20 +1752,106 @@
       "note": "The choice and price now survive save and load (lost on reload in build 5857)"
     },
     "R393": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
-      "decision": "optional",
-      "action": "answer the question",
-      "question": "The app works only partly without internet: after one online visit it reopens with saved tanks, but sections never opened and fish never seen are missing. Build a full offline mode?",
-      "recommendation": "Not now; later, with an app-store style install.",
-      "reason": "tested 12-08; his yes or no was never given",
+      "next": "claude",
+      "state": "finished",
+      "stage": "live",
+      "action": "Offline mode live (build 5978); lane checks 2+2 files missing from the live cache and writes real-phone steps",
       "tier": 1,
-      "blocker": null,
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-16T17:26:22Z",
       "evidence": [
         "HANDOFF-archive.md"
-      ]
+      ],
+      "note": "Nathan 12-16 13:49Z (uuid 8f80d098-6d3e-4308-9d0a-32d49ba1fe67): keep current approach, first-visit prompt, Settings fallback"
+    },
+    "R395": {
+      "next": "claude",
+      "action": "R391 correction round (our half queued as c43-232c5d939, SWP4 half done); research pace via QA40 (RR-CN-2 after Water live); decision list answered 12-16",
+      "state": "executing",
+      "stage": "approved",
+      "verified": "2026-12-16T13:54:42Z"
+    },
+    "R398": {
+      "next": "claude",
+      "action": "ready/gifted-bose-e38dd8-159b4d264 waits in the train; live check after it lands (lane r398-generic-names)",
+      "state": "executing",
+      "stage": "queued",
+      "verified": "2026-12-16T17:26:22Z"
+    },
+    "R396": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "queued",
+      "action": "Retry ready/priceless-swanson-f3ca13-3aa6dbf50 waits in the train; live check and per-card source table after it lands (lane r396-card-crops)",
+      "note": "Earlier failures were a requests.md row conflict, not code",
+      "verified": "2026-12-16T17:26:22Z"
+    },
+    "R400": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "queued",
+      "action": "Glass edge tint fix queued as ready/r400-ecfd36cbb; live check with a picture after it lands. Rectangular patch not reproduced: needs Nathan scene or crop",
+      "note": "Nathan 12-16 16:14Z (uuid 68bddea5-ab7d-45ef-b89e-40e13885330f): ship the edge tint fix",
+      "objective": "OBJ-visual-realism",
+      "tier": 1,
+      "evidence": [
+        "research/pending-records-c44-2026-12-16.md D1"
+      ],
+      "verified": "2026-12-16T17:26:22Z"
+    },
+    "R397": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
+      "action": "Replacement looks for the deleted female/albino forms; not started; sheets wait until base models are approved"
+    },
+    "R399": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
+      "action": "Heater size disagrees between Equipment and the shopping list; not started; decide by heater-sizing research"
+    },
+    "R401": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
+      "action": "Plant picker: buce offered at 80 F with no note while Show plants that fit greys it out; not started (below the realism objective)"
+    },
+    "R402": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
+      "action": "Temperature: top bar reads 75 F while the target is 80 F in the pictures; cause unchecked; not started"
+    },
+    "R403": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
+      "action": "rockBudget (goldfish-palace) test times out on this PC, also on main; not started"
+    },
+    "R404": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-16T17:26:22Z",
+      "action": "Styling alternatives for A/B from Nathan's R167 answer; see R167",
+      "note": "Nathan 12-16 16:45Z"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
@@ -1861,6 +1917,13 @@
       "state": "active",
       "criteria": "research/programs/visual-realism.md",
       "accountable": "local_dbfb7faa-7bce-426d-977f-88f5f996830f"
+    },
+    {
+      "id": "OBJ-env-realism-2",
+      "title": "Environmental visual realism, second attempt (toward the five accepted reference images; investigation, bounded experiments, consolidated recommendation)",
+      "state": "active",
+      "criteria": "research/programs/env-realism-2/strategy.md; research/pending-records-c44-2026-12-16.md D2, D3, D7, D9, D10",
+      "accountable": "local_1d3ae9d0-7b85-4a4c-a227-1fe6ce3e7802"
     }
   ]
 }

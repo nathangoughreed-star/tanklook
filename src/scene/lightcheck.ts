@@ -4,10 +4,10 @@ import { isCarpet, isFloat } from '../art/plants';
 import { LIBRARY, itemDims } from './items';
 import { bandsAt, lightEnvCached, lightOutCached, parOf, wattsOf, type LightScene } from './lightout';
 import { needOf, FRESH_TIERS, isCoralNeed, isLand, parRange, type LightVerdict } from './lightneeds';
-import { outcomeOf, type Outcome } from './plantfit';
+import { outcomeOf, waterTempF, type Outcome } from './plantfit';
 import { groundHeight } from './terrain';
 import { lightProduct } from '../data/gearCatalog';
-import type { Fish, GrowFeed, Item } from './types';
+import type { Fish, GrowFeed, Item, TankSetup } from './types';
 import { getSpecies } from '../data/species';
 import { sessileSpec } from '../art/sessile';
 
@@ -49,7 +49,7 @@ export function lightOfItem(S: LightScene & { grow?: { feed: GrowFeed } }, env: 
   if (!n || isLand(n) || isFloat(it.variant)) return null;
   const base = groundHeight(S, S.tank, it.x, it.depth) + it.lift, h = itemDims(it)[1];
   const par = parOf(bandsAt(env, [it.x, base + (it.kind === 'coral' ? h * 0.8 : 4), -it.depth]));
-  const outcome = outcomeOf(it.variant, par, S.grow?.feed ?? 'low');
+  const outcome = outcomeOf(it.variant, par, S.grow?.feed ?? 'low', it.kind === 'plant' && 'water' in S ? waterTempF(S as unknown as TankSetup) : undefined); // R318: a plant's verdict reads the tank's water temperature
   return { par, outcome, verdict: outcome.why === 'dim' ? 'dim' : outcome.why === 'bright' ? 'bright' : 'fine' };
 }
 /** What this plant will look like in this tank, if it struggles: 0 = healthy .. 1 = badly (null/0 when the light is not set). */
