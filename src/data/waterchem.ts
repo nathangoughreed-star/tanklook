@@ -52,7 +52,7 @@ export const CHEM: Record<string, { ph: R; gh?: R; phOk?: R; ghOk?: R }> = {
   jackdempsey: { ph: [6.5, 8.0], gh: [8, 20], phOk: [6.0, 8.0] },
   frontosa: { ph: [8.0, 9.0], gh: [10, 20] },
   denison: { ph: [6.8, 7.8], gh: [5, 25], phOk: [6.5, 7.8] },
-  congotetra: { ph: [6.0, 7.5], gh: [4, 18], phOk: [6.0, 8.0] },
+  congotetra: { ph: [6.0, 7.5], gh: [5, 18], phOk: [6.0, 7.8] },
   swordtail: { ph: [7, 8], gh: [9, 25] }, betta: { ph: [6.0, 7.5], gh: [1, 15], phOk: [5.0, 8.0] }, dwarfgourami: { ph: [6.0, 7.5], gh: [2, 18] }, honeygourami: { ph: [6.0, 7.5], gh: [2, 15] },
   gourami: { ph: [5.5, 8], gh: [3, 35] }, gbr: { ph: [4, 7], gh: [1, 8] }, bolivianram: { ph: [6.0, 7.5], gh: [1, 10] }, kribensis: { ph: [6.0, 7.5], gh: [0, 12] },
   cockatoo: { ph: [5, 6], gh: [2, 15] },

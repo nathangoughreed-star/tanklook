@@ -509,9 +509,7 @@
      ],
      "Spatial fullness: Compatible": []
     },
-    "warnings": [
-     "This tank holds about 45 gal; the stand is rated for up to 40 gal"
-    ],
+    "warnings": [],
     "support": [],
     "tankMinimum": "ok Meets recommended",
     "filterLoad": "ok 4%"
@@ -1508,7 +1506,7 @@
     ]
    },
    "verdict": {
-    "pill": "Caution · 5 not checked",
+    "pill": "Caution · 4 not checked",
     "sizeLine": "Tank 48 × 18 in, 78.8 gal of water",
     "bars": [
      "water ok 24%",
@@ -1525,7 +1523,6 @@
       "Jack Dempsey cichlid: Tankmates: pugnacious and eats any fish that fits its mouth; keep only with robust, similar-sized cichlids and catfish, never peaceful or small fish (the tool cannot check this)",
       "Jack Dempsey cichlid: Breeding: pairs are hostile to their own kind and to similar-shaped fish; give caves and flat rocks, and separate rivals (the tool cannot check this)",
       "Jack Dempsey cichlid: Substrate and plants: digs in sand and uproots plants; use fine sand, dim light, and plants tied to wood or rock (the tool cannot check this)",
-      "Jack Dempsey cichlid: Water: below about 78 F it is calmer (Aquariadise); warmer water raises aggression (the tool cannot check this)",
       "Jack Dempsey cichlid digs up rooted plants: Amazon sword, Vallisneria will be eaten or uprooted. Anubias and Java fern tied to wood or rock, floating plants and artificial plants last"
      ],
      "Behavior: Compatible": [],
