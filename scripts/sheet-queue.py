@@ -10,13 +10,14 @@ Usage: python scripts/sheet-queue.py --all              every C:/Users/nreed/fis
        python scripts/sheet-queue.py <folder> [<folder>...] [--redo] [--downloads DIR] [--no-open]
   --redo keeps an existing sheet.webp as sheet-prev-<n>.webp and asks again. Then tell the fish chat "sheets are in".
 
-VENTRAL / belly run (R237, 2026-12-16): python scripts/sheet-queue.py --ventral [pleco,oto,sae] [--prompts FILE] [--redo]
-  Per fish, a NEW ChatGPT window opens with that fish's sheet IMAGE on the clipboard. Nathan's part: Ctrl+V (image attaches; the script sees the
-  keypress, waits 2 s, and swaps the clipboard to the fish's ventral prompt text), Ctrl+V again (prompt), Enter, wait, click download.
+VENTRAL / belly run (R237, 2026-12-16): python scripts/sheet-queue.py --ventral [pleco,oto,sae] [--prompts FILE] [--redo] [--swap-seconds 12]
+  Per fish, a NEW ChatGPT window opens with that fish's sheet IMAGE on the clipboard. Nathan's part: Ctrl+V (image attaches), WAIT FOR THE BEEP,
+  Ctrl+V again (prompt), Enter, wait, click download. The script keeps the picture on the clipboard for --swap-seconds (default 12) after the window
+  opens, then swaps the clipboard to the fish's ventral prompt and beeps twice. Optional earlier swaps: the global hotkey Ctrl+Alt+N (works from the
+  ChatGPT window), a sensed Ctrl+V (swaps 2 s after it), or n in the script window. s / r / q as above.
   The download is filed as <fish folder>/ventral.webp (+ ventral.json, ventral-download.<ext>) and the next fish opens by itself.
-  n = swap to the prompt now (if the Ctrl+V sensing missed), s / r / q as above.  Progress is "n of N done" and is written to
-  C:/Users/nreed/fish-sheets/ventral-queue-status.json.  A message box + beeps say "queue complete" or "stopped early / error".
-  --dry-run: fake downloads and a fake clipboard check, nothing opened (tests; see .claude/skills/sheet-queue/SKILL.md).
+  Progress is "n of N done", also written to C:/Users/nreed/fish-sheets/ventral-queue-status.json.  A message box + beeps say "queue complete"
+  or "stopped early / error".  --dry-run: fake downloads, nothing opened (tests; see .claude/skills/sheet-queue/SKILL.md).
 The 5-row run also ends with a message box now."""
 import sys, os, re, time, glob, json, shutil, subprocess, webbrowser, atexit
 from PIL import Image
@@ -57,6 +58,33 @@ def ctrl_v_pressed():
         rising = (down and not _VDOWN[0]) or bool(v & 1); _VDOWN[0] = down
         return bool(ctrl and rising)
     except Exception: return False
+
+
+HOT = None   # threading.Event set by the Ctrl+Alt+N global hotkey
+
+
+def start_hotkey():
+    """Ctrl+Alt+N from anywhere (e.g. the ChatGPT window) forces the picture -> prompt swap. RegisterHotKey on a helper thread; no hook, nothing recorded."""
+    global HOT
+    import threading, ctypes
+    from ctypes import wintypes
+    HOT = threading.Event(); ok = threading.Event(); res = {}
+    def loop():
+        u = ctypes.windll.user32
+        res['ok'] = bool(u.RegisterHotKey(None, 1, 0x1 | 0x2, 0x4E))   # MOD_ALT | MOD_CONTROL, N
+        ok.set()
+        if not res['ok']: return
+        m = wintypes.MSG()
+        while u.GetMessageW(ctypes.byref(m), None, 0, 0) > 0:
+            if m.message == 0x312: HOT.set()
+    threading.Thread(target=loop, daemon=True).start(); ok.wait(3)
+    if not res.get('ok'): print('  (hotkey Ctrl+Alt+N unavailable: another program holds it; the timer still swaps)', flush=True)
+
+
+def beep_swap():
+    try:
+        import winsound; winsound.Beep(1000, 200); time.sleep(0.1); winsound.Beep(1300, 300)
+    except Exception: pass
 
 
 def notify(kind, title, msg, dry=False):
@@ -155,15 +183,20 @@ def title_matches(path, d):
 
 
 def single_instance(dry=False):
-    """Only one queue at a time (2026-11-24: six copies ran at once, each overwrote the clipboard and grabbed the others' downloads)."""
+    """Only one queue at a time (2026-11-24: six copies ran at once, each overwrote the clipboard and grabbed the others' downloads).
+    Starting the command IS the restart (Nathan 2026-12-16: "a single button"): any older sheet-queue run is stopped first (its lock and Ctrl+Alt+N hotkey die with it)."""
     lock = os.path.join(SHEETS, 'sheet-queue-dry.lock' if dry else 'sheet-queue.lock')
-    try:
-        pid = int(open(lock).read().strip())
-        r = subprocess.run(['tasklist', '/FI', f'PID eq {pid}', '/NH'], capture_output=True, text=True)
-        if str(pid) in r.stdout and 'python' in r.stdout.lower():
-            sys.exit(f'another sheet queue is already running (PID {pid}). Use that window, or close it (q) and run this again.\n'
-                     f'Stuck? taskkill /PID {pid} /F')
-    except (OSError, ValueError): pass
+    if not dry:
+        ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | Where-Object { $_.CommandLine -like '*sheet-queue*' -and $_.CommandLine -notlike '*--dry-run*' "
+              f"-and $_.ProcessId -ne {os.getpid()} }} | ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force; $_.ProcessId }}")
+        killed = subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, text=True).stdout.split()
+        if killed: print(f'stopped the older sheet queue run (PID {", ".join(killed)}); starting fresh.', flush=True); time.sleep(0.5)
+    else:
+        try:
+            pid = int(open(lock).read().strip())
+            r = subprocess.run(['tasklist', '/FI', f'PID eq {pid}', '/NH'], capture_output=True, text=True)
+            if str(pid) in r.stdout and 'python' in r.stdout.lower(): sys.exit(f'another dry run is already running (PID {pid}).')
+        except (OSError, ValueError): pass
     open(lock, 'w').write(str(os.getpid()))
     def release():
         try:
@@ -192,10 +225,10 @@ def ventral_items(ids, prompts_file):
 
 def main(argv):
     global SHEETS
-    opt = {argv[i]: argv[i + 1] for i in range(len(argv) - 1) if argv[i] in ('--downloads', '--prompts', '--sheets')}
+    opt = {argv[i]: argv[i + 1] for i in range(len(argv) - 1) if argv[i] in ('--downloads', '--prompts', '--sheets', '--swap-seconds')}
     if '--sheets' in opt: SHEETS = opt['--sheets']
     dry = '--dry-run' in argv; ventral = '--ventral' in argv
-    single_instance(dry)
+    single_instance(dry); swap_s = float(opt.get('--swap-seconds', 12)); start_hotkey() if '--ventral' in argv else None
     dl = opt.get('--downloads', os.path.join(os.path.expanduser('~'), 'Downloads')); redo = '--redo' in argv; noopen = '--no-open' in argv or dry
     flagvals = {v for k, v in opt.items()}
     pos = [a for a in argv if not a.startswith('--') and a not in flagvals]
@@ -211,7 +244,7 @@ def main(argv):
     for p in glob.glob(SHEETS + '/*/sheet-download.*') + glob.glob(SHEETS + '/*/ventral-download.*'): FILED.add(digest(p))   # earlier runs' downloads count as repeats too
     if not items: sys.exit('nothing in the queue (folders need prompt.txt' + ('' if redo else ' and no sheet.webp') + ')')
     total = len(items); what = 'ventral view' if ventral else 'sheet'
-    if ventral: print(f'{total} ventral view(s) to make: {[i["name"] for i in items]}.\nPer fish: Ctrl+V (picture), Ctrl+V (prompt, loads itself 2 s after the first), Enter, wait, click download.  n = load the prompt now, s = skip, r = reopen, q = quit\n')
+    if ventral: print(f'{total} ventral view(s) to make: {[i["name"] for i in items]}.\nPer fish: Ctrl+V (picture), WAIT FOR THE BEEP (the prompt loads by itself {swap_s:g} s after the window opens), Ctrl+V (prompt), Enter, wait, click download.\n  Early swap: Ctrl+Alt+N anywhere, or n here.  s = skip, r = reopen, q = quit\n')
     else: print(f'{total} sheet(s) to make. Per fish: Ctrl+V, Enter, wait, click download.  s = skip, r = reopen, q = quit\n')
     done, skipped, landed, quit_early = [], [], [], False; state = {'stage': 0, 't': 0.0}
     write_status(status, 'running', 0, total)
@@ -225,24 +258,25 @@ def main(argv):
                 os.replace(target, os.path.join(d, f'{out}-prev-{k}.webp'))
             def ask():
                 if ventral:
-                    clip_image(it['image']); state['stage'] = 0; ctrl_v_pressed()   # flush the key state, then wait for Nathan's Ctrl+V
+                    clip_image(it['image']); state['stage'] = 0; state['t0'] = time.time(); ctrl_v_pressed(); HOT.clear()   # picture is on the clipboard now
                     if dry: print(f'  [dry-run] clipboard holds: {clipboard_kind()} (want image)', flush=True)
                 else: clip(prompt)
                 if not noopen: webbrowser.open('https://chatgpt.com/', new=1)
+            def swap(why):
+                clip(prompt); state['stage'] = 2; beep_swap(); print(f'  PROMPT LOADED ({why}): Ctrl+V, Enter', flush=True)
+                if dry: print(f'  [dry-run] clipboard holds: {clipboard_kind()} (want text)', flush=True)
             def tick(k):
-                if not ventral: return
-                if state['stage'] == 0:
-                    if k == 'n': clip(prompt); state['stage'] = 2; print('  prompt copied: Ctrl+V, Enter', flush=True)
-                    elif (dry and time.time() - state['t0'] > 1.5) or ctrl_v_pressed(): state['stage'] = 1; state['t'] = time.time(); print('  picture pasted: prompt loads in 2 s...', flush=True)
-                elif state['stage'] == 1 and time.time() - state['t'] >= (0.5 if dry else 2):
-                    clip(prompt); state['stage'] = 2; print('  prompt copied: Ctrl+V, Enter', flush=True)
-                    if dry: print(f'  [dry-run] clipboard holds: {clipboard_kind()} (want text)', flush=True)
-            before = images(dl); state['t0'] = time.time(); ask()
-            print(f'[{n}/{total}] {name}: ' + ('picture copied, new ChatGPT window opened. Ctrl+V it.' if ventral else 'prompt copied, new ChatGPT chat opened.') + ' Waiting for the download...', flush=True)
+                if not ventral or state['stage'] == 2: return
+                if k == 'n' or HOT.is_set(): swap('hotkey' if HOT.is_set() else 'n key')
+                elif state['stage'] == 0 and ctrl_v_pressed(): state['stage'] = 1; state['t'] = time.time()   # optional extra: swap 2 s after a sensed Ctrl+V
+                elif state['stage'] == 1 and time.time() - state['t'] >= 2: swap('after your Ctrl+V')
+                elif time.time() - state['t0'] >= swap_s: swap(f'{swap_s:g} s timer')
+            before = images(dl); ask()
+            print(f'[{n}/{total}] {name}: ' + ('picture copied, new ChatGPT window opened. Ctrl+V it, then wait for the beep.' if ventral else 'prompt copied, new ChatGPT chat opened.') + ' Waiting for the download...', flush=True)
             if dry:   # fake the ChatGPT download: a picture named like ChatGPT titles it appears after 4 s
                 import threading
                 def fake(dd=dl, nm=name):
-                    time.sleep(4); Image.new('RGB', (300, 200), (n * 40 % 255, 90, 150)).save(os.path.join(dd, f'{nm.split("-")[0]} fake ventral view.png'))
+                    time.sleep(min(swap_s, 6) + 2); Image.new('RGB', (300, 200), (n * 40 % 255, 90, 150)).save(os.path.join(dd, f'{nm.split("-")[0]} fake ventral view.png'))
                 threading.Thread(target=fake, daemon=True).start()
             got = wait_download(dl, before, ask, tick)
             # Title check (2026-11-25: a gourami download from another chat was filed as the harlequin). It no longer stops the queue
