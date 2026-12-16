@@ -176,3 +176,11 @@ Because this removes a whole picker group, I will not plan it further without a 
 
 0 (queued) -> B (built, held for 0) -> D -> E1 -> E2 -> C1 -> [E3 if yes] -> C2. One queue entry each; C43's go between each. Every entry: the Stage 0 corpus test, the tests that grep the touched modules (`--no-file-parallelism`, background), `npm run build` budget, a before/after mixed-tank picture (a female, an albino, a form, a non-fish).
 Corpus additions needed by E (test-only, queued with the stage that needs them): a tank with `albino: true` on every one of the 7 and `finForm`/`form` on every form species (already in `variants.json`; the E stages change expectations, not fixtures); a fixture holding a female of each of the 25 species saved BEFORE E1 (frozen now, so E1 can prove byte-for-byte that `sex` survives).
+
+### 9.7 Decisions recorded (C43, 2026-12-16) and owed items
+
+- **E1 confirmed:** delete only the female PICTURE (`female.art`); the female is drawn with the species' build-B look until R397; sex, size and all sex mechanics stay (Nathan: replace the images with generated ones, not remove the option).
+- **E2 confirmed:** albino option off for the 7 species; a saved `albino: true` keeps its flag, draws normal colour, one warning line on open.
+- **E3 NOT approved.** C43 asks Nathan with pictures. E3 is out of the order until C43 says so; nothing in E1, E2, C1 or C2 may depend on it. (Until E3 is decided, the form bases `formBase` and the form plans stay, so C2 cannot take them: C2 then covers only the plans no form uses.)
+- **Order:** 0 -> B -> D -> E1 -> E2 -> C1 -> C2, C43's go between each, one report per stage.
+- **Owed item (not fixed here): blue tang mouth/gill data.** `src/data/mouthAnatomy.ts:37` keys the blue tang's landmarks to art `bluetangb` (an old alternate; its sheet coordinates are for `public/art/fish/bluetangb.webp`), but the live look is `bluetangc`. `build.ts:2030` and `fish3d.ts:22` match mouth data by `x.art === sp.art`, so the entry has never matched the live fish; the entry is also `gate: 'breathe'`, `mouth: false`. Stage B deletes `bluetangb.webp` and its anatomy row, which leaves this entry pointing at a missing sheet (behaviour unchanged: it already does nothing). Owed: re-mark the landmarks on the `bluetangc` sheet and re-key the entry. Not part of R267.
