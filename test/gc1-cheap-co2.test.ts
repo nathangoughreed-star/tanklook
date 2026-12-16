@@ -12,6 +12,8 @@ import { defaultProfile } from '../src/demand/types';
 import { commitTech } from '../src/scene/techEdit';
 import { LIGHT_PRODUCTS } from '../src/data/gearCatalog';
 import { pickLightProduct } from '../src/scene/techEdit';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (R318, D4): the sourced table says stem co2=none, stemred recommended, carpet recommended (old tables: recommended / required / required), so this file's plant premises are the OLD tables; pinned to the ?traits=0 off-ramp like the other old-semantics files until it is converted
 
 /** A fresh tank of about `gal` gallons with a bar light and these plants. */
 const stocked = (ids: string[], gal = 10) => {
