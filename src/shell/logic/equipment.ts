@@ -3,9 +3,10 @@
 // in use marked, and an independent "Use this one for sure" lock per item. Pure: no DOM. Engine calls go only through scene/techEdit.ts (P4),
 // scene/gearOwn.ts (P8) and src/units.ts; the catalogue lists are read from data/gearCatalog.ts and data/hoods.ts.
 import { tempIssues } from './lidTemp';
+import { bubblerProduct, BUBBLER_PRODUCTS } from '../../data/gearCatalog';
 import { breakNote, releaseProduct } from '../../scene/integrated';
 import type { Store } from '../../scene/store';
-import { commitTech, withTech, addReturnInline, removeReturnInline, setReturnOutlet, addHeater, pickHeaterProduct, tuneHeater, addFilter, pickFilterProduct, tuneFilter, setPump, setAirValve, setRowProduct, pickLightProduct, tuneLight, pickPreset, setHeaterWatts, setLightWatts } from '../../scene/techEdit';
+import { setBubbler, commitTech, withTech, addReturnInline, removeReturnInline, setReturnOutlet, addHeater, pickHeaterProduct, tuneHeater, addFilter, pickFilterProduct, tuneFilter, setPump, setAirValve, setRowProduct, pickLightProduct, tuneLight, pickPreset, setHeaterWatts, setLightWatts } from '../../scene/techEdit';
 import { editGear, gearItemOf, gearOfTank, GENERIC, isLockedItem, isOwned, lockItem, ownItem, ownedFor, setInUse, unlockItem, unownItem, type GearModel } from '../../scene/gearOwn';
 import { airValveOf, deliveredFlow, filterUnits, heatLoss, heaterUnits, withUnits, presetsFor, roomOf, rowsFor, specialHeaters, techOf, withChoice, rowProduct, GEAR } from '../../scene/tech';
 import {
@@ -413,6 +414,13 @@ export const removeInline = (S: TankSetup, id: string): void => commitTech(S, s 
 export const setOutlet = (S: TankSetup, kind: 'lily' | 'spraybar' | 'nozzle'): void => commitTech(S, s => setReturnOutlet(s, kind));
 /** The air pump's valve (Nathan 2026-11-27), 0..1. */
 export const setValve = (S: TankSetup, v: number): void => commitTech(S, s => setAirValve(s, v));
+/** BU1: the end of the airline (data/gear/bubblers.json). `id` '' = the plain stone; `usd` the owner's own price (undefined = the sourced guess). Null unless the tank runs an airstone. */
+export function bubblerView(S: TankSetup): { id: string; usd?: number; options: { id: string; label: string; guess: number; note: string }[] } | null {
+  if (!S.tech || !S.water.on || techOf(S).rows.air !== 'airstone') return null;
+  const t = techOf(S);
+  return { id: bubblerProduct(t.pumps?.bubbler)?.id ?? '', usd: t.bubblerUsd, options: BUBBLER_PRODUCTS.map(b => ({ id: b.id, label: `${b.brand} ${b.model}`, guess: b.priceUsd, note: b.note })) };
+}
+export const setBubblerEnd = (S: TankSetup, id: string, usd?: number): void => commitTech(S, s => setBubbler(s, id, usd));
 /** The air valve card: null when nothing in the tank runs on air (no airstone, no sponge filter). */
 export function airView(S: TankSetup): { valve: number; columns: string; stone: boolean; sponges: number } | null {
   if (!S.tech || !S.water.on) return null;

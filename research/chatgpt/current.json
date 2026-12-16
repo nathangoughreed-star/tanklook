@@ -1005,12 +1005,12 @@
       "objective": "OBJ-r302-backlog"
     },
     "R318": {
-      "next": "chatgpt",
-      "action": "Result review R318-result-1 on PR #3, then process the findings",
-      "state": "chatgpt-review",
-      "stage": "verifying",
-      "blocker": "waiting for the ChatGPT result review before it becomes the default",
-      "verified": "2026-12-15T22:52:48Z",
+      "next": "claude",
+      "action": "One correction round for R318-result-1: cap thrives outside the optimum temperature, add tests with the table on",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-15T23:17:28Z",
       "objective": "OBJ-r302-backlog",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
@@ -1147,16 +1147,17 @@
     },
     "R387": {
       "next": "claude",
-      "action": "Room look: finish the branch with the four changes on, then ChatGPT result review BEFORE it goes live (review planned, not sent)",
+      "action": "One correction round for R387-result-1: first-visit startup, repeat timing, cabinet and control checks",
       "state": "executing",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-15T21:20:22Z",
+      "verified": "2026-12-16T01:20:32Z",
       "objective": "OBJ-visual-realism",
       "evidence": [
         "branch er1-room-form 650297e9e",
         "research/programs/visual-realism.md"
-      ]
+      ],
+      "note": "He approved the look of the four changes; the soft door gap was added after and he has been shown a picture"
     },
     "R386": {
       "next": "nathan",
@@ -1176,28 +1177,28 @@
       "reason": "plan review processed, all five findings accepted"
     },
     "R268": {
-      "next": "claude",
-      "state": "background",
-      "stage": "implementing",
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
       "blocker": null,
-      "action": "In the queue as ready/rc1-ship-059e22953; then look at it on the live site and close",
+      "action": "Live in build 5867, seen on the live site",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
+        "research/screens/C42/live-r268-b5867.jpg"
       ],
-      "verified": "2026-12-15T22:52:48Z",
-      "note": "Tall gear goes into the closed right side of the half-open cabinet, as he asked"
+      "verified": "2026-12-16T01:20:32Z",
+      "note": "No gear clips the stand. On a 36 in half-open cabinet the CO2 cylinder stands beside it: canister and cylinder side by side need 14 in, the closed side has 13"
     },
     "R369": {
-      "next": "claude",
-      "state": "executing",
-      "stage": "implementing",
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
       "blocker": null,
-      "action": "Find out why the recovered stalks end bluntly; they do not match the PL6 pictures he approved 12-13",
+      "action": "Live in build 5864, seen on the live site",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
+        "research/screens/C42/live-r369-b5864.jpg"
       ],
-      "verified": "2026-12-15T22:52:48Z",
-      "note": "Taken out of the recovery entry 12-15 after a close-up showed thick, cut-off stalks"
+      "verified": "2026-12-16T01:20:32Z",
+      "note": "Stalks taper into the leaf; leaves keep their places"
     },
     "R267": {
       "next": "claude",
@@ -1762,16 +1763,17 @@
       "note": "Public half on main as 9a2b78be2 (build 5839), frozen until the review is back"
     },
     "R392": {
-      "next": "claude",
-      "state": "background",
-      "stage": "implementing",
-      "action": "In the queue as ready/rc1-ship-059e22953; then look at it on the live site and close",
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "Live in build 5867, seen on the live site",
       "blocker": null,
       "tier": 1,
-      "verified": "2026-12-15T22:52:48Z",
+      "verified": "2026-12-16T01:20:32Z",
       "evidence": [
-        "research/screens/RC1/r392-rc1-card-choices.png"
-      ]
+        "research/screens/C42/live-r392-b5867.jpg"
+      ],
+      "note": "The choice and price now survive save and load (lost on reload in build 5857)"
     },
     "R393": {
       "next": "nathan",

@@ -25,6 +25,7 @@ function tris(g: THREE.BufferGeometry) {
 
 describe('plant growth', () => {
   it('a plant with no growth of its own draws exactly as before growth existed', () => {
+    const rs = plant3d.roundStalk; plant3d.roundStalk = false; // R369: round stalks are the default now; this fixture is the flat-sheet stalk, unchanged
     plant3d.tex = 'off'; // (the fixture predates the leaf textures, lane PT: textured types carry white vertex colours)
     try {
     for (const type of OLD) for (const seed of [1, 7, 4242]) {
@@ -33,7 +34,7 @@ describe('plant growth', () => {
       const now = revealPlant(plantGeometry(type, seed, h, clump), growthOf(type, h));
       expect(tris(now), `${type} seed ${seed}`).toEqual(tris(plantBefore(type, seed, h, clump)));
     }
-    } finally { plant3d.tex = 'lum'; }
+    } finally { plant3d.tex = 'lum'; plant3d.roundStalk = rs; }
   });
 
   it('growth is back-solved from the saved size, and the grown size follows the species curve', () => {

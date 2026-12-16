@@ -8,6 +8,7 @@ import { tankUnderside } from '../src/scene/physics';
 import { glassThickness } from '../src/scene/physics';
 import { CUT_R } from '../src/render/gear/common';
 import { cabinetGear, PUMP_W, UV_W, CO2_CYL_R } from '../src/scene/cabinetGear';
+import { standBay } from '../src/scene/standspace';
 import type { TankSetup } from '../src/scene/types';
 
 const noop: any = new Proxy(function () {}, { get: (_t, k) => k === 'data' ? new Uint8ClampedArray(4 * 512 * 512) : k === Symbol.toPrimitive ? () => 0 : noop, apply: () => noop, set: () => true });
@@ -21,7 +22,9 @@ const scene = (style: 'cabinet' | 'frame' | 'table', show = true): TankSetup => 
   S.tech = { ...(S.tech ?? {}), rows: { ...(S.tech?.rows ?? {}), filter: 'canister', co2: 'none' } } as TankSetup['tech'];
   return S;
 };
-const full = (): TankSetup => { const S = scene('cabinet'); S.tech = { ...(S.tech ?? {}), filters: undefined, rows: { filter: 'canister', air: 'airstone', uv: 'uv', co2: 'pressurized', heater: 'none' } } as TankSetup['tech']; return S; };
+// a cabinet with doors across the whole front: one clear space inside. The default stand look is half open with a shelf and a divider (R268),
+// where the row would pass through them; its own layout is checked in sq1baygear.test.ts and by the last case of this block.
+const full = (product = 'af-40b-cabinet'): TankSetup => { const S = scene('cabinet'); if (product) S.stand.product = product; S.tech = { ...(S.tech ?? {}), filters: undefined, rows: { filter: 'canister', air: 'airstone', uv: 'uv', co2: 'pressurized', heater: 'none' } } as TankSetup['tech']; return S; };
 const routes = (S: TankSetup) => buildGear(S, S.tank, []).flatMap(m => (m.userData.hoseRoutes as THREE.Vector3[][] | undefined) ?? []);
 
 describe('every under-tank piece goes inside a cabinet (lane CB3, R83)', () => {
@@ -49,6 +52,12 @@ describe('every under-tank piece goes inside a cabinet (lane CB3, R83)', () => {
       if (p.y >= top - 26) continue;
       expect(p.z >= zOuter || (p.z >= zOuter - 20 && Math.abs(p.y - (top - 68)) <= CUT_R), `line at y=${p.y.toFixed(0)} z=${p.z.toFixed(0)}`).toBe(true);
     }
+  });
+  it('R268: the default half-open cabinet holds all but the CO2 cylinder, which stands beside it with a note, and no piece crosses the divider', () => {
+    const S = full(''), cg = cabinetGear(S)!, b = standBay(S)!;
+    expect([cg.canisterBeside, cg.uvBeside, cg.pumpBeside, cg.co2Beside]).toEqual([false, false, false, true]);
+    expect(cg.notes.filter(n => /CO2 cylinder.*beside the stand/.test(n))).toHaveLength(1);
+    for (const [x, w] of [[cg.canisterX!, 190], [cg.uvX!, UV_W], [cg.pumpX!, PUMP_W]] as const) expect([b, b.closed!].some(r => x - w / 2 >= r.x0 && x + w / 2 <= r.x1)).toBe(true);
   });
 });
 describe('canister hoses and the cabinet back panel', () => {
