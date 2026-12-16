@@ -21,11 +21,11 @@ A new ventral batch = a prompts file in the same shape as `research/fish-sheets/
 The fish folder is `<id>-<batch>-gen` with a `sheet.webp`; the picture attached is its ChatGPT original `sheet-download.*` (else `sheet.webp`).
 
 ## 2. What Nathan does per fish (tell him in these 3 lines)
-**Ventral run:** (1) A new ChatGPT window opens with the fish's sheet picture on the clipboard: **Ctrl+V** (picture attaches). (2) About 2 s later the script puts the prompt on the clipboard
-by itself (it sees the first Ctrl+V; if it misses, press `n` in the script window): **Ctrl+V**, **Enter**. (3) When the image is made, click **download**; the script files it as `ventral.webp`, says
-`LANDED n of N done`, and opens the next fish. Keys in the script window: `n` load prompt now, `s` skip, `r` reopen this fish, `q` quit.
+**Ventral run:** (1) A new ChatGPT window opens with the fish's sheet picture on the clipboard: **Ctrl+V** (picture attaches). (2) **Wait for the beep** (two beeps, 12 s after the window opened; the script then swaps the clipboard to the ventral prompt by itself): **Ctrl+V** again, **Enter**.
+(3) When the image is made, click **download**; the script files it as `ventral.webp`, says `LANDED n of N done`, and opens the next fish.
+Early swap, only if he is faster than the timer: **Ctrl+Alt+N** from anywhere (global hotkey, no need to leave ChatGPT). Keys in the script window: `n` load prompt now, `s` skip, `r` reopen this fish, `q` quit. `--swap-seconds N` changes the 12 s.
 **5-row run:** Ctrl+V (prompt), Enter, wait, download. Same keys minus `n`.
-Why two pastes: ChatGPT's box takes a picture or text from one paste, not both; the script times the swap so he never leaves the ChatGPT window.
+Why a timer: ChatGPT's box takes a picture or text per paste, not both, and a script cannot see that a paste happened (a keypress sensor for Ctrl+V did NOT fire in Nathan's first real run, 2026-12-16, so it is only an optional extra now). The timer needs nothing from him but the beep.
 
 ## 3. The done signal
 - **Complete:** three rising beeps, a topmost message box "Sheet queue COMPLETE: All N ... filed", a toast, and the console line `done: N of N`.
@@ -36,9 +36,9 @@ Why two pastes: ChatGPT's box takes a picture or text from one paste, not both; 
 ## 4. Landing trigger (the chat that wants the images starts by itself)
 Do not poll. After handing Nathan the command, start ONE background watcher per fish, in build order (its exit re-invokes you):
 ```
-node ~/.claude/workflow/bin/swp-watch.mjs --label r237-pleco --check "test -s C:/Users/nreed/fish-sheets/pleco-b8-gen/ventral.webp" --timeout-min 480
+node ~/.claude/workflow/bin/swp-watch.mjs --label r237-pleco --check "node -e \"process.exit(require('fs').existsSync('C:/Users/nreed/fish-sheets/pleco-b8-gen/ventral.json')?0:1)\"" --timeout-min 480
 ```
-(5-row: `... /sheet.webp`.) When it exits, check `<folder>/ventral.json` (download name, title_match), LOOK at the image (is it the right fish, snout right, belly view, black background) and then start the build per the **fish-build** skill / `research/fish-sheets/PIPELINE.md`;
+(The check runs under cmd.exe, so use node, not `test`. `ventral.json` is written after `ventral.webp`, so the image is complete when it exists. 5-row: `.../sheet.json`.) When it exits, check `<folder>/ventral.json` (download name, title_match), LOOK at the image (is it the right fish, snout right, belly view, black background) and then start the build per the **fish-build** skill / `research/fish-sheets/PIPELINE.md`;
 record corrections in `research/fish-model-sheet-method.md`; run **fish-checker**; queue with `scripts/queue.sh`; show Nathan with **fish-review**; a model goes live only through `src/data/fishLive.json` after his approval. One fish at a time, then start the next fish's watcher.
 A submitted-but-not-landed queue is actionable work (QA-23): say what evidence you expect (`ventral.webp` in the folder) and that the watcher is running.
 
@@ -50,11 +50,12 @@ Get-CimInstance Win32_Process -Filter "Name like 'python%'" | Where-Object { $_.
 (PIPELINE.md step 0.) Before saying an image did or did not arrive, read `<folder>/ventral.json` or `sheet.json` and the browser history, not only Downloads.
 
 ## 6. Troubleshooting
-- **Prompt did not load after the picture paste:** press `n` in the script window (or Alt+Tab, `n`); the Ctrl+V sensing only watches the keyboard, so pasting with the mouse menu is not seen.
+- **Prompt did not load / no beep:** press **Ctrl+Alt+N** (works from the ChatGPT window; if the script says the hotkey is unavailable, another program holds it) or `n` in the script window. Beep too slow or too fast: `--swap-seconds 20`.
+- **Second Ctrl+V pasted the picture again:** he pasted before the beep. Delete the extra attachment and paste again after the beep.
 - **Picture did not attach:** ChatGPT page was not focused. Click the message box, press `r` in the script window (reopens the window and reloads the picture), Ctrl+V again.
 - **Wrong image filed** (title shares no word with the fish: `NOTE` line and `title_match: false` in the json): look at it before building; redo with `--redo`.
 - **Repeat download of the previous fish:** ignored by hash (`ignored ...: a repeat download`).
 - **Nothing happens after download:** the browser must save to `C:\Users\nreed\Downloads` (or pass `--downloads`); a `.crdownload` file means it is not finished.
 - **No toast but a message box:** fine; the message box is the signal, the toast is a bonus.
-- **Test without ChatGPT:** `python -I scripts/sheet-queue.py --ventral --dry-run --sheets <fake sheets dir> --downloads <empty dir>` fakes the Ctrl+V, the clipboard check and the downloads and shows the final box for 4 s.
-  It cannot prove: ChatGPT accepts the pasted picture, the Ctrl+V sensing with his keyboard layout, or that the image it makes is good.
+- **Test without ChatGPT:** `python -I scripts/sheet-queue.py --ventral --dry-run --sheets <fake sheets dir> --downloads <empty dir>` fakes the downloads, checks what is on the clipboard (image, then text) and shows the final box for 4 s.
+  Add `--swap-seconds 3` to speed it up. It cannot prove that the image ChatGPT makes is good. (Proven on his real run: ChatGPT accepts the pasted picture.)
