@@ -29,6 +29,14 @@ describe('bubbler ends (R392)', () => {
     S.tech = setBubbler(S, id, 12.5); expect(techOf(S).bubblerUsd).toBe(12.5); expect(bubblerView(S)!.usd).toBe(12.5);
     S.tech = setBubbler(S, ''); expect(techOf(S).bubblerUsd).toBeUndefined();
   });
+  it('the end and the owner\'s price survive save and load; a made-up end or a bad price is dropped', () => {
+    const load = (S: TankSetup, edit: (t: any) => void = () => {}) => { const sc = parseScene(JSON.parse(SCENES['planted'])).scene, j = JSON.parse(JSON.stringify({ ...sc, tanks: sc.tanks.map((x, i) => i === sc.active ? S : x) })); edit(j.tanks[sc.active].tech); const b = parseScene(j).scene; return techOf(b.tanks[b.active]); };
+    for (const g of BUBBLER_PRODUCTS) { const S = airTank(); S.tech = setBubbler(S, g.id, 12.5); const t = load(S); expect(t.pumps?.bubbler).toBe(g.id); expect(t.bubblerUsd).toBe(12.5); }
+    const S = airTank(); S.tech = setBubbler(S, BUBBLER_PRODUCTS[0].id); expect(load(S).bubblerUsd).toBeUndefined();
+    expect(load(S, t => { t.pumps.bubbler = 'nope'; t.bubblerUsd = 3; }).pumps?.bubbler).toBeUndefined();
+    expect(load(S, t => { t.bubblerUsd = -4; }).bubblerUsd).toBeUndefined();
+    expect(load(S, t => { t.rows = {}; }).pumps?.bubbler).toBe(BUBBLER_PRODUCTS[0].id);
+  });
   it('a picked end adds its price on top of the pump (guess, then the owner\'s own price)', () => {
     const base = optionCost(airTank(), 'air', 'airstone', {}), S = airTank(), g = BUBBLER_PRODUCTS[0];
     S.tech = setBubbler(S, g.id); const guess = optionCost(S, 'air', 'airstone', {});
