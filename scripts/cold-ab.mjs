@@ -16,7 +16,7 @@ import { basename, join } from 'node:path';
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
-const DIRS = opt('dirs', 'dist').split(',').map(s => { const [n, p0] = s.includes('=') ? s.split('=') : [s, s]; const [p, q] = p0.split('?'); return { name: n, dir: p, q: (q ?? '').replaceAll('+', ',') }; }); // ER2 E1: `name=dist?fx=roomshader` = the same build opened with that page query (one build, one arm per entry)
+const DIRS = opt('dirs', 'dist').split(',').map(s => { const [n, p0] = s.includes('=') ? [s.slice(0, s.indexOf('=')), s.slice(s.indexOf('=') + 1)] : [s, s]; const [p, q] = p0.split('?'); return { name: n, dir: p, q: (q ?? '').replaceAll('+', ',') }; }); // ER2 E1: `name=dist?fx=roomshader` = the same build opened with that page query (one build, one arm per entry)
 const VIEWS = opt('views', readdirSync('src/examples').filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).join(',')).split(',');
 const ROUNDS = +opt('rounds', 3), OUT = opt('out', 'research/efficiency/EF1-cold-ab.json');
 const SHOTS = opt('shots', null), PROBE = opt('probe', null), DONE = opt('done', null), WARM = +opt('warm', 0), NET = opt('net', null)?.split(',').map(Number) ?? null;

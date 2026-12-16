@@ -14,8 +14,11 @@ LP="powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lowprio.ps1"
 case "$1" in
   shots) $LP node scripts/vf-shots.mjs --scenes $F,$P --fx "$SETS" --views front --no-numbers --size 1187x870 --times 7.3 --sheet --dir $E/shots ;;
   time)  for S in $F $P; do $LP node scripts/vf-shots.mjs --scenes $S --fx "$TSETS" --no-shots --blocks --pairs 24 --block 10 --size 1187x870 --dir $E/time-$(basename $S .json) || exit 1; done ;;
-  cold)  # (not through lowprio: its param binder reads --out as -OutVariable)
+  cold)  # (not through lowprio: its param binder reads --out as -OutVariable). No warm reloads (--warm 0): the cold number is the first load only.
+         # --probe records, on each cold load, whether the lazy roomShader chunk was fetched; er2-e1-armcheck.mjs then fails the run unless A=false and every flagged arm=true (positive activation check).
          [ -d dist ] || { echo "run npm run build first (background it)"; exit 1; }
-         node scripts/cold-ab.mjs --dirs "A=dist,B=dist?fx=roomshader,C=dist?fx=roomstd,Bbev=dist?fx=roomshader+roombevel" --views $F,$P --rounds 5 --warm 2 --out $E/cold-ab.json ;;
+         R=${3:-5}; V=${2:-$F,$P}
+         node scripts/cold-ab.mjs --dirs "A=dist,B=dist?fx=roomshader,C=dist?fx=roomstd,Bbev=dist?fx=roomshader+roombevel" --views $V --rounds $R --warm 0 \
+           --probe "performance.getEntriesByType('resource').some(r=>/roomShader/.test(r.name))" --out $E/cold-ab.json && node scripts/er2-e1-armcheck.mjs $E/cold-ab.json ;;   # usage: er2-e1.sh cold [views] [rounds]
   *) echo "usage: er2-e1.sh shots|time|cold"; exit 2 ;;
 esac
