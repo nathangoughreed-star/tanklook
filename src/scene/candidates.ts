@@ -169,3 +169,39 @@ export function nextCandidates(project: PairProject, brief: Brief, req: Candidat
 
 /** "Finish my setup" (decision D2, "Fill only the gaps"): objective 'complete' over the open tabs, the tank staying as it is, the look made for it. Everything present stays; only what a category lacks is added. */
 export const finishSetup = (project: PairProject, brief: Brief, req: Omit<CandidateRequest, 'objective' | 'tankFixed'> = {}, opts: CandidateOpts = {}): CandidateResult => nextCandidates(project, brief, { ...req, objective: 'complete', tankFixed: true }, opts);
+
+// ---------------------------------------------------------------------------------------------------------------- R386 Stage B2: the blocker diagnostic
+// A search result, not proof. After a "no design" result the caller re-runs the same request once per kept GROUP with that group released, under ONE shared time budget, yielding to the page between runs.
+// A relaxed result counts only when `tryRelease` says its candidate also passes the Keep guard against every other keep. No subset search: one group at a time.
+export interface BlockerGroup { id: string; /** what the person calls it ("the tank", "Honey gourami") */ name: string; /** releaseKeeps targets */ targets: string[] }
+export interface BlockerOutcome { status: 'found' | 'none' | 'timeout'; /** ids of the groups whose release gave a design, in the order tried */ found: string[]; tried: number; ms: number }
+export interface BlockerOpts {
+  /** the one shared budget (default 800 ms) */ budgetMs?: number;
+  /** the clock (default performance.now) */ clock?: () => number;
+  /** yield to the page between runs (default: a macrotask) */ pause?: () => Promise<void>;
+}
+/** `tryRelease(group, budgetMs)` runs the request with that group released and answers whether a design that passes the guard was found; `budgetMs` is that run's share of what is left. */
+export async function searchBlockers(groups: readonly BlockerGroup[], tryRelease: (g: BlockerGroup, budgetMs: number) => boolean, o: BlockerOpts = {}): Promise<BlockerOutcome> {
+  const clock = o.clock ?? (() => performance.now()), pause = o.pause ?? (() => new Promise<void>(r => setTimeout(r, 0))), t0 = clock(), deadline = t0 + (o.budgetMs ?? 800);
+  const found: string[] = []; let tried = 0, out = false;
+  for (const [i, g] of groups.entries()) {
+    const left = deadline - clock();
+    if (left <= 0) { out = true; break; }
+    let ok = false;
+    try { ok = tryRelease(g, Math.max(40, left / (groups.length - i))); } catch { ok = false; }   // a run that cannot be made finds nothing
+    tried++; if (ok) found.push(g.id);
+    if (i < groups.length - 1) await pause();
+  }
+  const ms = Math.round(clock() - t0);
+  return { status: out ? 'timeout' : found.length ? 'found' : 'none', found, tried, ms };
+}
+/** The words for a blocker outcome (wording fixed by the R386 design, section 5). `names` are the found groups' names, in order. */
+export function blockerText(o: BlockerOutcome, names: readonly string[]): string {
+  if (o.status === 'timeout' && !names.length) return `Stopped looking after ${Math.max(1, Math.round(o.ms / 1000))} second${o.ms >= 1500 ? 's' : ''}; this is not an answer. Open Keep to release something, or try again.`;
+  if (names.length) {
+    const first = `A design was found when ${names[0]} was released`, more = names.slice(1).map(n => `another when ${n} was released`);
+    const list = more.length ? `${first}, ${more.length > 1 ? more.slice(0, -1).join(', ') + ', and ' + more[more.length - 1] : 'and ' + more[0]}` : first;
+    return `${list}. This is a search result, not proof: other kept items may also matter.${o.status === 'timeout' ? ' Stopped looking early, so there may be more.' : ''}`;
+  }
+  return 'No single release gave a design. Two or more kept items, or something else such as your limits, may be involved. Open Keep to release some.';
+}

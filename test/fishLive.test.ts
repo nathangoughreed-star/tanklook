@@ -38,10 +38,10 @@ describe('every listed animal can be drawn (R388)', () => {
 });
 
 describe('build-B review looks stay out of the app lists', () => {
-  it('model-only rows (angelb, cardinalc, bluetangd, oscarb) are findable but not listed; real species stay listed', async () => {
+  it('model-only rows (angelb, cardinalc, bluetangc, oscarb) are findable but not listed; real species stay listed', async () => {
     const { SPECIES, REVIEW_LOOKS } = await import('../src/data/species');
     const listed = new Set(SPECIES.map(s => s.id)), review = new Set(REVIEW_LOOKS.map(s => s.id));
-    for (const id of ['angelb', 'cardinalc', 'bluetangd', 'oscarb', 'royalgrammab']) { expect(listed.has(id), id).toBe(false); expect(review.has(id), id).toBe(true); expect(getSpecies(id), id).toBeTruthy(); }
+    for (const id of ['angelb', 'cardinalc', 'bluetangc', 'oscarb', 'royalgrammab']) { expect(listed.has(id), id).toBe(false); expect(review.has(id), id).toBe(true); expect(getSpecies(id), id).toBeTruthy(); }
     for (const id of ['angel', 'cardinal', 'bluetang', 'oscar', 'royalgramma', 'betta', 'goldfish', 'comet', 'flameangel', 'peapuffer', 'bichir', 'clownknife', 'bambooshark']) expect(listed.has(id), id).toBe(true);
   });
 });
