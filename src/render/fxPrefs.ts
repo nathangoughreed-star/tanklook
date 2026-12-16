@@ -30,6 +30,9 @@ export const FX_LABELS: Record<string, { label: string; help: string }> = {
   roomform: { label: 'Soft room lighting on furniture', help: 'Stand, table and skirting are shaded as if lit by a window and the ceiling, with a warm bounce from the floor, instead of fixed face brightness.' },
   roomwood: { label: 'Calmer wood', help: 'Lower-contrast grain and plank seams on the stand and floor, at believable plank widths.' },
   roomsoft: { label: 'Softer room shadows', help: 'Shadows on the wall and floor fade out gradually from where things touch, with no hard panel edge.' },
+  roomshader: { label: 'Room shader (experiment)', help: 'Experiment E1: stand, wall and floor are lit per pixel by a small dedicated shader (window key plus sky and floor fill) instead of colours baked into the geometry.' },
+  roomstd: { label: 'Room physical material (experiment)', help: 'Experiment E1: stand, wall and floor use a standard physically based material with one shared room environment, for the stand, wall and floor only.' },
+  roombevel: { label: 'Small bevels on furniture (experiment)', help: 'Experiment E1: stand boxes, the table top and the skirting get a real 1 to 4 mm rounded edge that catches the light.' },
   sand: { label: 'Sand detail texture', help: 'A fine speckled layer on painted sand, so it reads as sand up close.' },
 };
 export const TONE_NAMES = ['None', 'AgX', 'ACES'];

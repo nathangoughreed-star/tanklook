@@ -4,7 +4,7 @@
 // so load from other chats lands on both alike. Records navigation -> first frame (the first WebGL draw call + the next
 // animation frame) and the ms spent in WebGL calls before it, with the calls over 100 ms (the program: gritK marks the
 // hardscape material, "linear" its transmission-pass variant).
-// Options: --rounds 3  --views betta-bowl,iwagumi,... (or scene .json paths)  --shots <dir> (a screenshot per view and build, once settled)
+// Options: --dirs a=dist,b=dist?fx=roomshader (a `?query` after the dir opens it with that page query, `+` stands for `,`: arms of one build)   --rounds 3  --views betta-bowl,iwagumi,... (or scene .json paths)  --shots <dir> (a screenshot per view and build, once settled)
 //          --probe <page expression> (logged per load)  --done <page expression> (also wait until it is true; lane PL: the reveal's last part)  --wait 1500 (x 100 ms before giving up)  --size 1050x850  --out research/efficiency/EF1-cold-ab.json
 //          --warm N (then N reloads in the same profile, programs cached: warm first frame)
 import { tempProfile } from './lib/temp-profile.mjs';
@@ -16,7 +16,7 @@ import { basename, join } from 'node:path';
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
-const DIRS = opt('dirs', 'dist').split(',').map(s => { const [n, p] = s.includes('=') ? s.split('=') : [s, s]; return { name: n, dir: p }; });
+const DIRS = opt('dirs', 'dist').split(',').map(s => { const [n, p0] = s.includes('=') ? s.split('=') : [s, s]; const [p, q] = p0.split('?'); return { name: n, dir: p, q: (q ?? '').replaceAll('+', ',') }; }); // ER2 E1: `name=dist?fx=roomshader` = the same build opened with that page query (one build, one arm per entry)
 const VIEWS = opt('views', readdirSync('src/examples').filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).join(',')).split(',');
 const ROUNDS = +opt('rounds', 3), OUT = opt('out', 'research/efficiency/EF1-cold-ab.json');
 const SHOTS = opt('shots', null), PROBE = opt('probe', null), DONE = opt('done', null), WARM = +opt('warm', 0), NET = opt('net', null)?.split(',').map(Number) ?? null;
@@ -101,7 +101,7 @@ async function cold(d, view) {
     await br.s('Page.navigate', { url: d.base + '__none' }); await sleep(300);
     await br.ev(`localStorage.setItem('tanklook.scene', ${JSON.stringify(readFileSync(view.endsWith('.json') ? view : `src/examples/${view}.json`, 'utf8'))}); 1`);
     if (NET) { await br.s('Network.enable'); await br.s('Network.emulateNetworkConditions', { offline: false, latency: NET[0], downloadThroughput: NET[1] * 125, uploadThroughput: NET[1] * 125 }); }   // --net <latency ms>,<down kbit/s> (LZ1 round 2)
-    await br.s('Page.navigate', { url: d.base });
+    await br.s('Page.navigate', { url: d.base + (d.q ? '?' + d.q : '') });
     for (let i = 0; i < +opt('wait', 1500); i++) {
       // done once nothing has linked for 4 s after the first frame: 'settled' = the end of the last WebGL call over 20 ms
       // (a program link), i.e. when the whole picture is up even if the app draws in steps
@@ -112,7 +112,7 @@ async function cold(d, view) {
         if (SHOTS) writeFileSync(`${SHOTS}/${basename(view, '.json')}-${d.name}.png`, Buffer.from((await br.s('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
         if (WARM) r.warm = [];
         for (let k = 0; k < WARM; k++) {
-          await br.s('Page.navigate', { url: d.base });
+          await br.s('Page.navigate', { url: d.base + (d.q ? '?' + d.q : '') });
           for (let j = 0; j < 600; j++) {
             await sleep(50);
             const f = await br.ev('window.__perf && window.__perf.firstFrame').catch(() => null);

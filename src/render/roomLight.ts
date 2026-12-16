@@ -5,6 +5,7 @@
 // Built when the scene is built from the stand's real bounding box, so product stands, frames and tables all fit.
 // RR1 (fx roomlight) has no geometry: it is the room's light level and the tank's spill (lighting.ts setLightUniforms).
 import * as THREE from 'three';
+import { FX } from './fx';
 
 /** Strengths (0..1 darkening at the core) and feathers (mm), tuned on photo-60t beside Nathan's photo. */
 export const RR_CONTACT = {
@@ -152,6 +153,9 @@ export function roomContact(r: RoomContactIn): THREE.Mesh | null {
 // ---------------------------------------------------------------------------------------------------------------------------
 const KEY = new THREE.Vector3(-0.72, 0.55, 0.42).normalize(); // toward the window: left, above, in front of the tank (x along the tank, +z toward the viewer)
 const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export { KEY as ROOM_KEY };
+/** ER2 E1: a room-shading arm (roomshader / roomstd) is on: the room parts carry plain albedo in their vertex colours (the arm lights them per pixel), not the ER1 baked light. */
+export const roomArmOn = () => FX.roomshader || FX.roomstd;
 export const FORM = { key: 0.5, wrap: 0.45, ambUp: 0.74, ambSide: 0.52, ambDown: 0.46, bounce: 0.1, aoFoot: 0.34, aoFootMm: 200, aoHead: 0.22, aoHeadMm: 90 };
 
 /** Brightness factor (rgb multipliers) of a surface with unit normal (nx, ny, nz) at height `y` on a part spanning y0..y0 + h (mm). */
@@ -171,6 +175,7 @@ export function roomForm(nx: number, ny: number, nz: number, y: number, y0: numb
 /** Per-vertex colours for a part's geometry (normals needed): the surface colour `c` (already divided by any texture mean) times the room form. Y is the geometry's own y (world for prisms, local for boxes: only differences matter). */
 export function formColors(geo: THREE.BufferGeometry, c: THREE.Color): Float32Array {
   const pos = geo.attributes.position, n = geo.attributes.normal, out = new Float32Array(pos.count * 3), r: [number, number, number] = [1, 1, 1];
+  if (roomArmOn()) { for (let i = 0; i < pos.count; i++) { out[i * 3] = c.r; out[i * 3 + 1] = c.g; out[i * 3 + 2] = c.b; } return out; } // ER2 E1 arms: albedo only
   geo.computeBoundingBox(); const y0 = geo.boundingBox!.min.y, h = geo.boundingBox!.max.y - y0;
   for (let i = 0; i < pos.count; i++) {
     roomForm(n.getX(i), n.getY(i), n.getZ(i), pos.getY(i), y0, h, r);

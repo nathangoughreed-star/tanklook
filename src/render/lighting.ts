@@ -24,6 +24,7 @@ import { addProductLight } from './light3d';
 import { CAST, CAST_GLSL } from './castShadow';
 import { roomOf } from '../scene/roomlight';
 import { SHEEN_U, SHEEN_GLSL } from './sheen';
+import { applyRoomArm } from './roomShader'; // ER2 E1 (fx roomshader / roomstd)
 import { AQ_MAX, LAMP_Y, LUXW, barZ, beamExp, emitters, ledBarDepth, lampHeight, mountOf, lightEnvCached, lightOutCached, renderBright, fixtureOf, techOf, tubeLayout, tubeOf, type Emitter, type LightEnv, type LightScene } from '../scene/lightout';
 // the fixture geometry lives with the light-output model now (lane K); re-exported so importers stay as they were
 export { AQ_MAX, LAMP_Y, emitters, fitSpots, lampHeight, type Emitter } from '../scene/lightout';
@@ -174,7 +175,7 @@ export function setWaterUniforms(T: Tank, w: WaterSettings, pop = 0, cond?: Cond
 /** Clips the water slab segment [a, b] (fractions of dv from o) to the footprint's half-planes in plan (uClipN = 0: the box). */
 /** The big uniform arrays are flat Float32Arrays: three's upload of a Vector3 / Vector4 array copies it element by element (toArray + flatten) at every material switch, ~7 ms a frame with 40 fish (2026-11-25). */
 function setVec4(a: Float32Array, i: number, e: ArrayLike<number>) { const o = 4 * i; a[o] = e[0]; a[o + 1] = e[1]; a[o + 2] = e[2]; a[o + 3] = e[3]; }
-const BOW_GLSL = `uniform vec3 uClip[${AQ_CLIP}]; uniform int uClipN;
+export const BOW_GLSL = `uniform vec3 uClip[${AQ_CLIP}]; uniform int uClipN;
 void aqBow(vec3 o, vec3 dv, inout float a, inout float b) {
   for (int i = 0; i < ${AQ_CLIP}; i++) {
     if (i >= uClipN) break;
@@ -731,13 +732,17 @@ export function applyLighting(sc: THREE.Scene) {
   sc.traverse(o => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh || o.userData.nolight) return;
-    for (const m of ([] as THREE.Material[]).concat(mesh.material)) {
+    const list = ([] as THREE.Material[]).concat(mesh.material); let swapped = false;
+    for (let i = 0; i < list.length; i++) {
+      const m = list[i];
       if (!((m as THREE.MeshBasicMaterial).isMeshBasicMaterial || m.userData.frost) || (m.transparent && !m.userData.cached) || m.userData.aq) continue;
       if (o.userData.room) { m.userData.room = true; const g = o.userData.gloss ?? m.userData.gloss; if (g) m.userData.gloss = g; }
+      if (o.userData.room && (FX.roomshader || FX.roomstd)) { const r = applyRoomArm(mesh, m); if (r) { if (r !== m) { list[i] = r; swapped = true; } continue; } } // ER2 E1: the room arms (default off)
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
       m.userData.aq = true; m.userData.card = !!m.userData.cached && !m.userData.fish;
       m.onBeforeCompile = aqPatch; m.customProgramCacheKey = progKey; m.needsUpdate = true;
     }
+    if (swapped) mesh.material = Array.isArray(mesh.material) ? list : list[0];
   });
 }
 

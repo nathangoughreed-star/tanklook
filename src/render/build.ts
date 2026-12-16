@@ -28,7 +28,8 @@ import { hoodOf } from '../data/hoods';
 import { standOf } from '../data/stands';
 import { bermRise, contactKey, contactObjects } from './contact';
 import { FX } from './fx';
-import { formColors, roomContact } from './roomLight';
+import { formColors, roomContact, roomArmOn } from './roomLight';
+import { bevelBox, bevelRadius, bevelRole, type BevelRole } from './roomBevel';
 import { sb2, gapShade, gapMatchColour, glassGrains, grainLook, grainMeshes, grainPatchy, grainTop, groundTint } from './grains';
 import { snailAspect } from '../art/snails';
 import { fishTL, getSpecies, leafUp, needsWater, speciesOf, type Species } from '../data/species';
@@ -534,9 +535,9 @@ export const STAND_FINISHES: Record<TankSetup['stand']['finish'], { label: strin
 };
 
 /** Box faces in BoxGeometry order (+x, -x, +y, -y, +z, -z), shaded so it reads as 3D; lit as a room surface. */
-function shadedBox(w: number, h: number, d: number, color: number, grain?: Grain, door = false) {
+function shadedBox(w: number, h: number, d: number, color: number, grain?: Grain, door = false, role?: BevelRole) {
   if (FX.roomform) { // ER1 (fx roomform): soft daylight form in vertex colours, one material (not six), tall parts split in height so the foot / head ramps show
-    const tex = grain && woodTexture(grain.finish, grain.soft), panel = isDoorFront(w, h, d, door), geo = panel ? fineBox(w, h, d) : new THREE.BoxGeometry(w, h, d, 1, h > 200 ? Math.min(8, Math.ceil(h / 120)) : 1, 1); // panel: a door or panel front (thin, large): soft gap at its edges
+    const tex = grain && woodTexture(grain.finish, grain.soft), panel = isDoorFront(w, h, d, door), geo = panel ? fineBox(w, h, d) : FX.roombevel ? bevelBox(w, h, d, bevelRadius(bevelRole(w, h, d, role), w, h, d), h > 200 ? Math.min(8, Math.ceil(h / 120)) : 1) : new THREE.BoxGeometry(w, h, d, 1, h > 200 ? Math.min(8, Math.ceil(h / 120)) : 1, 1); // panel: a door or panel front (thin, large): soft gap at its edges
     const c = new THREE.Color(color).multiplyScalar(tex ? 1 / tex.userData.mean : 1);
     if (tex) applyGrainUV(geo, grain!);
     const fc = formColors(geo, c); if (panel) applyDoorEdge(geo, fc);
@@ -709,7 +710,8 @@ function proud(r: P[], d: number): P[] {
 function addTableStand(sc: THREE.Scene, S: TankSetup, T: Tank, top: number, h: number, color: number, wf: Grain['finish']) {
   const tb = S.stand.table, topT = Math.min(TABLE_TOP, h / 4), apronH = Math.min(90, h / 6), leg = Math.min(60, h / 8);
   const inset = Math.min(50, tb.L / 8, tb.D / 8), y0 = top - h;
-  sc.add(shadedPrism(tableRing(T, tb), top - topT, top, color, { finish: wf, seed: 60 }));
+  if (FX.roombevel && tb.shape !== 'round') { const [tx, td] = tableCentre(T, tb), tp = shadedBox(tb.L, topT, tb.D, color, { finish: wf, seed: 60 }, false, 'top'); tp.position.set(tx, top - topT / 2, -td); sc.add(tp); } // ER2 E1 (fx roombevel): a rect top as a bevelled box (a round top stays a prism)
+  else sc.add(shadedPrism(tableRing(T, tb), top - topT, top, color, { finish: wf, seed: 60 }));
   const [cx, cd] = tableCentre(T, tb), r = tb.L / 2 - inset;
   const apron = tableRing(T, tb).map(([x, d]) => [cx + (x - cx) * (1 - inset / (tb.L / 2)), cd + (d - cd) * (1 - inset / (tb.D / 2))] as P);
   sc.add(shadedPrism(apron, top - topT - apronH, top - topT, color, { finish: wf, seed: 61 }));
@@ -1060,7 +1062,7 @@ function floorFormGeometry(T: Tank, S: TankSetup) {
   }
   for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i; idx.push(a, a + 1, a + n + 1, a, a + n + 1, a + n); }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(roomArmOn() ? col.map(() => 1) : col, 3)); g.setIndex(idx); // ER2 E1 arms: albedo only, no baked light
   (g as unknown as { parameters: { width: number } }).parameters = { width: 8000 };
   void T; return g;
 }
@@ -1109,7 +1111,7 @@ function wallFormGeometry(w: number, h: number, win: boolean) {
   }
   for (let j = 0; j < ys.length - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i; idx.push(a, a + 1, a + nx + 1, a, a + nx + 1, a + nx); }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(roomArmOn() ? col.map(() => 1) : col, 3)); g.setIndex(idx); // ER2 E1 arms: albedo only, no baked light
   return g;
 }
 
@@ -1124,7 +1126,7 @@ function addWall(sc: THREE.Scene, S: TankSetup, T: Tank) {
     const wx = FX.roomform ? { vertexColors: true } : {}; // ER1 (fx roomform): the wall's own soft gradient
     const wall = new THREE.Mesh(wg, basic(S.wall.color, wt ? { map: wt, ...wx, userData: { wallPaint: true } } : { ...wx, userData: { wallPaint: true } })); // normal +z, toward the tank; recoloured in place (patchLook)
     wall.position.set(off, ROOM_H / 2, 0); wall.userData.room = true; w.add(wall);
-    const skirt = shadedBox(SPAN, SKIRT_H, SKIRT_D, 0xf1efe9); skirt.position.set(off, SKIRT_H / 2, SKIRT_D / 2); w.add(skirt);
+    const skirt = shadedBox(SPAN, SKIRT_H, SKIRT_D, 0xf1efe9, undefined, false, 'trim'); skirt.position.set(off, SKIRT_H / 2, SKIRT_D / 2); w.add(skirt);
   };
   // a faint line down an inside corner where two walls meet, so the flat-shaded walls read as a corner (Nathan,
   // 2026-10-15); x along the wall, a step out into the room (toward -sx) so neither wall's face hides it
