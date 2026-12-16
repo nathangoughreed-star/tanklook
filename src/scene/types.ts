@@ -512,7 +512,7 @@ export interface RosterLock { species: string; mode: RosterMode; n: number }
 export interface ObjectLock { target: string; props?: string[]; /** R125: put on by starting from a kit or bundle (the parts it includes). Unlike a Discovery lock it also stops the user's own swap, until they unlock it (store.kitGate). */ kit?: true; /** PS1: the value this lock holds when the working design does not have it (a lock made in Discovery from a candidate card). Discovery reads the working design with these laid over it (locks.ts effectiveTank); Make It Yours makes them real. Absent = the lock holds whatever the working design has. */ held?: HeldValue }
 /** What a Discovery lock holds: a patch of TankSetup keys (tank / substrate+terrain+patches / backdrop / light / tech / stand) or one whole piece. */
 export interface HeldValue { patch?: Record<string, unknown>; item?: Item }
-export interface Locks { objects: ObjectLock[]; roster: RosterLock[] }
+export interface Locks { objects: ObjectLock[]; roster: RosterLock[]; /** R386: the person released the implicit Discover tank default ("Let Discover pick a different tank"). Only matters while no tank lock exists; a tank lock always wins. Absent = the default stands. */ tankFree?: boolean }
 
 /** `model` a data/tanks.json size id; `key` the maker's product at that size (data/tanks.ts variantKey), absent for the catalogue size
  *  with no maker; `sig` the tank as picked (scene/integrated.ts tankSig), filled in on the first edit. */
