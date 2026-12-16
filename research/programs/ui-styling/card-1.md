@@ -1,0 +1,49 @@
+# Consultation card 1 (manual route): independent styling directions for TankLook
+
+State: READY, nothing sent. Route: MANUAL card; Nathan pastes it into ChatGPT by hand (Nathan 12-16: manual route; the automatic PR exchange is not used for this). Type: research and brainstorm (R404 / R167). Review limit: one review plus one in-scope correction, then stop. ChatGPT's answer is advice only; it authorizes nothing and changes no default.
+
+## What Nathan does (one paste-ready action)
+1. Open one new ChatGPT chat.
+2. Attach these 8 of our own screenshots (all in `research/programs/ui-styling/shots/`, our own UI, no third-party images):
+   `desktop-02-tank-view.png`, `desktop-05-animals-schooling-list.png`, `desktop-06-plants.png`, `desktop-07-equipment.png`, `phone-02-tank-view.png`, `phone-05-animals-schooling-list.png`, `phone-06-plants.png`, `phone-03-discover.png`
+   (the other shots in that folder are optional extras; `research/programs/ui-styling/inventory.md` is optional context: attach it if the chat allows a ninth file).
+3. Paste everything under "PROMPT" below, send, and save ChatGPT's reply to the repo path `research/programs/ui-styling/consultation-1-response-chatgpt-<date>.md` (or paste it back to the chat that asked you).
+
+## PROMPT (paste from here to the end of the section)
+You are giving independent design input for TankLook, a free web app (three.js 3D, runs in the browser, no account) where anyone, from a first-time aquarium owner to an experienced aquascaper, can plan a tank, evaluate whether the animals, plants and gear fit together, get inspired by example looks, and learn why a choice is good or bad. It has a 3D tank view in the middle, a left icon rail, a header strip of live status (habitat verdict, cost, temperature, notes), editing panels (Tank, Hardscape, Plants, Animals, Equipment), a Discover mode for ideas, a Habitat check and System Evaluation, a printable shopping list, and settings. It runs on desktop and on phones (bottom tab bar, bottom sheets). Today it has a single dark theme.
+
+The owner (Nathan) looked at the app and said the things that stand out as generic are: "the dark blue color palette stands out the most, but also the rounded filter buttons and small capital labels." He wants the app to look more artisan and distinct (fewer of the defaults that make software look machine-made), without losing user-friendliness or professionalism, and wants to A/B test a few full styling directions side by side. Attached are 8 screenshots of the current UI (desktop and phone).
+
+Our current style system, so you can give concrete overrides: surfaces `#14181f / #1b2029 / #242a35 / #2c3340` (one blue-slate hue), line `#2f3644`, text `#e8ebf1 / #a4adbd / #6e7789`, one accent `#4f8cff`, status `#3fb68b / #e3a33a / #e5565b`, care-level tags `#6fd3e2 / #c2b0ff / #f79bc8`; font stack "Segoe UI, system-ui, -apple-system, Roboto" (nothing bundled; one family, sizes 11/12/13/15/20 px); control radius 6 px, card radius 10 px, chips and badges fully round; control height 30 px (24 px small); 4 px spacing grid; labels use 11 px uppercase with 0.06em tracking; rail icons stacked over 10.5 px labels with a 3 px accent bar on the active item; flat surfaces, 1 px borders, one soft shadow for dialogs, a blur-glass overlay on the 3D view.
+
+Constraints (non-negotiable):
+- Accessibility: WCAG AA contrast for text (4.5:1) and UI components (3:1); visible focus; touch targets at least 44 px on phone; do not rely on color alone (green/amber/red verdicts must have text or shape).
+- Keep every function and the information density needed for the work; this is a tool people use for long sessions, not a landing page.
+- Everything must be expressible as design tokens plus a small set of structural overrides, so each direction can be a switchable theme (a `?theme=<id>` override layer; the default does not change).
+- Fonts must be free to self-host (SIL OFL or similar), at most two families, Latin subset woff2; total added font weight should stay under about 120 KB; the app has a hard 1350 KB bundle budget, so no icon packs or image-heavy chrome.
+- The 3D scene (water, glass, fish, plants) is rendered separately and is already vivid; the UI chrome must not fight it, and the fish and plant art must not be recoloured.
+- US units in all copy (gallons, inches, deg F).
+- No dark-pattern gamification, mascots, or hype copy.
+
+What I want back:
+1. An audit: of the attached screens, which choices read as generic or machine-made, ranked, and which ones already feel hand-made and should be kept. Be specific (element, why). Do not assume the three Nathan named are the only ones.
+2. THREE to FOUR meaningfully DIFFERENT, internally coherent directions (not variations of one idea; at least one should keep a dark theme and at least one should be a light or mid-tone theme). For each: a name and a one-sentence concept; the personality it gives the app; and concrete values: surfaces (4-6 hex), text (3), accent and the status colors with contrast ratios against their backgrounds, typeface pairing (heading/body; free fonts only) with sizes, weights and line-heights, label treatment (replace or keep small caps; case, size, tracking), button and chip geometry (radius, height, border or fill, hover/selected/focus states, how filter chips differ from status badges), segmented controls, cards and panels (borders vs fills vs shadows, density, spacing scale), the left rail and phone bottom bar (active-state treatment), iconography (stroke weight, corner style, whether to drop the sparkle icon), 3D-view overlays, and microcopy voice where relevant (for example names such as "Discover", "Get started", "Surprise me"). Keep a table per direction so I can paste values straight into CSS variables.
+3. For each direction: why it suits this audience (beginners through experts, desktop and phone), the main risk (legibility, density, cost, brand drift, font weight, cultural associations) and how we would detect it.
+4. Which two directions you would A/B first, and how to compare them fairly: the same screens and states side by side at 1440 and 390 px wide, what to hold constant, what task or question to ask a viewer, and what would make you drop a direction.
+5. Anything we are missing that you would check before choosing (for example: dark-on-dark glare around the 3D view, color-blind checks, print stylesheet, brand mark).
+Please be concrete rather than general, say where you are unsure, and label opinion versus established practice. Do not suggest changes to functionality.
+
+## Claude's own read (context, not sent unless Nathan wants it)
+- Prior competitor audit (`research/ai-tells/audit.md`) found 8 of 13 competitors use dark slate plus one saturated accent; our blue `#4f8cff` avoids Tailwind defaults but the shape is the same. Our copy, flat surfaces and 0 UI gradients already feel hand-made; keep them. Lesson recorded there: character comes from specifics and unevenness, not decoration.
+- Biggest tells in our own build (counts in `inventory.md`): blue-slate palette and blue accent (198 accent uses), pill chips/badges (21 pill-radius rules), small uppercase labels (17 rules, `.cap` about 38 uses), system-font-only single family, generic icon-over-label rail and sparkle icon / "Discover" naming.
+- Directions I would expect back (a hypothesis for ChatGPT to challenge): a warm paper/linen light theme with a serif display face; a deep green or charcoal-brown dark theme drawn from the scape (moss, wood); a mid-tone slate "workshop" theme with square-ish geometry and plain-text labels; a high-contrast neutral theme with minimal color.
+
+## Bounded exploration plan (after ChatGPT answers; nothing below starts before then)
+1. Prerequisite lane (small, no visible change at default): tokenize what is hard-coded: casing/tracking/size of `.cap` (`--cap-case`, `--cap-track`, `--cap-size`), chip and badge radius (`--r-chip`, `--r-badge`), `#fff` literals (`--on-accent`), rail label size and active-style hook, header chip geometry, fonts (`--font-head`, `--font-body`). Proof: default screenshots pixel-identical to `shots/` (same script, `capture-shots.mjs`).
+2. Theme layer: `src/shell/themes.css` with `[data-theme="<id>"]` blocks overriding those tokens plus a few structural rules; `?theme=<id>` read once at boot sets `document.documentElement.dataset.theme` (not persisted unless the URL carries it; no param = today's default, exactly). Fonts load only when their theme is active (separate lazy `@font-face` file, so the default bundle and budget are unchanged; build budget check 1350 KB). The 3D room colors stay as they are unless a theme needs a matching clear color (separate token read by the viewer).
+3. Build the 3 to 4 directions ChatGPT and Claude agree on (merge their answer with our own read; one in-scope pass), each as one theme block.
+4. A/B for Nathan: one contact sheet per direction pair: the same 8 screens (tank view, Discover, Animals Schooling list, Plants, Equipment/shopping list, Cost and time, Habitat check, Settings, Start sheet) at 1440 and 390, same scene (`planted.json`), side by side with the current default, generated by `capture-shots.mjs` with `?theme=<id>` (links per theme on the preview deploy, so he can also click through live). Plus a numbers table per theme: contrast ratios, added font KB, bundle delta.
+5. Nathan picks (or rejects); any default change is a separate decision of his and goes through the normal merge queue with before/after shots. Until then every theme is URL-only.
+
+## Known limits
+Screenshots are headless Edge renders of the live build (fresh profile, `planted.json` scene), not real devices; motion, hover and focus states are not shown. The competitor look is documented only in `research/ai-tells/audit.md`; no competitor images are in this folder.
