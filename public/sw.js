@@ -6,9 +6,13 @@
 //   no revalidation round trip per image on a repeat visit. Without ?v= (the review page, old models): network first.
 // - Everything else on this origin: network first, cached copy when offline.
 // - Other origins (the aqadvisor proxy, fonts, CDNs) are not touched: stocking advice is never served stale.
+// - Offline (R393, 2026-12-16): after a visit the page sends 'precache' and the worker saves every app file listed in offline-list.json
+//   (scripts/offline-list-plugin.mjs: all lazy chunks, CSS, the baked species / gear / plant / tank pictures; about 7 MB), so Discover, Settings,
+//   Print and every picture open with no connection even if the person never opened them. Files of an older build are dropped once the new set is in.
+//   The first visit's own files were fetched before this worker controlled the page, so without this a first visit left only the page itself.
 const CACHE = 'tanklook-v2';   // v2 (lane FD, 2026-11-25): versioned fish art is cache first
-const ASSET_CAP = 120; // files kept under assets/; the oldest go first
-const FISH_CAP = 700;  // versioned fish images kept under art/fish/ (about 6 MB per build of all of them; a rebuilt fish leaves its old URL behind)
+const ASSET_CAP = 260; // files kept under assets/ (a build has about 130, all saved by precache()); the oldest go first
+const FISH_CAP = 1100;  // versioned fish images kept under art/fish/ (all 137 photo fish are about 800 files, 25 MB; a rebuilt fish leaves its old URL behind)
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './manifest.webmanifest'])).then(() => self.skipWaiting()));
@@ -28,7 +32,7 @@ async function networkFirst(req, key) {
     if (res.ok) await c.put(key ?? req, res.clone());
     return res;
   } catch (err) {
-    const hit = await c.match(key ?? req);
+    const hit = await c.match(key ?? req, { ignoreVary: true });
     if (hit) return hit;
     throw err;
   }
@@ -36,7 +40,7 @@ async function networkFirst(req, key) {
 
 async function cacheFirst(req, tag = '/assets/', cap = ASSET_CAP) {
   const c = await caches.open(CACHE);
-  const hit = await c.match(req);
+  const hit = await c.match(req, { ignoreVary: true });   // ignoreVary: a host that sends Vary: Origin (vite preview) would not match a file saved by precache(), which sends no Origin
   if (hit) return hit;
   const res = await fetch(req);
   if (res.ok) {
@@ -46,6 +50,27 @@ async function cacheFirst(req, tag = '/assets/', cap = ASSET_CAP) {
   }
   return res;
 }
+
+let saving = null;
+/** Saves what offline-list.json names that is not saved yet (6 at a time, low priority), then drops cached assets/ files of older builds. */
+function precache() {
+  return saving ??= (async () => {
+    const c = await caches.open(CACHE);
+    let list; try { list = await (await fetch('./offline-list.json', { cache: 'no-cache' })).json(); } catch { return; }   // offline now, or an old deploy without the list
+    const want = [...list.code, ...list.pics].map((f) => new URL(f, self.registration.scope).href);
+    const have = new Set((await c.keys()).map((r) => r.url));
+    const todo = want.filter((u) => !have.has(u));
+    let bad = 0, next = 0;
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      while (next < todo.length) {
+        const u = todo[next++];
+        try { const res = await fetch(u, { priority: 'low' }); if (res.ok) await c.put(u, res); else bad++; } catch { bad++; }
+      }
+    }));
+    if (!bad) { const keep = new Set(want); for (const r of await c.keys()) if (r.url.includes('/assets/') && !keep.has(r.url)) await c.delete(r); }
+  })().finally(() => { saving = null; });
+}
+self.addEventListener('message', (e) => { if (e.data && e.data.type === 'precache') e.waitUntil(precache()); });
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;

@@ -19,6 +19,32 @@ import { UNIT_OPTS, UNIT_NOTE, RULE_OPTS, RULE_NOTE, setUnits, chooseRules, rule
 const GROUPS_KEY = 'tanklook.ui2.settings';
 const loadOpen = (): Record<string, boolean> => { try { return { gfx: false, help: false, data: false, ...JSON.parse(localStorage.getItem(GROUPS_KEY) ?? '{}') }; } catch { return { gfx: false, help: false, data: false }; } };
 
+/** R393 (offline): the app's code and baked pictures are saved by the service worker after a visit (public/sw.js); a fish's own pictures are saved the first time it is drawn.
+ *  This button saves every animal's pictures at once (about 25 MB), so any animal can be added with no connection. */
+function OfflineUse() {
+  const [st, setSt] = useState<{ n: number; total: number; busy: boolean; fail: number }>({ n: 0, total: 0, busy: false, fail: 0 });
+  const saved = async (urls: string[]) => { let n = 0; const c = await caches.open('tanklook-v2'); for (const u of urls) if (await c.match(new URL(u, location.href).href, { ignoreVary: true })) n++; return n; };
+  const urlsOf = async () => (await import('../art/photofish')).photoFishUrls();
+  const ready = typeof caches !== 'undefined' && !!navigator.serviceWorker?.controller;
+  useEffect(() => { if (!ready) return; void (async () => { const u = await urlsOf(); setSt({ n: await saved(u), total: u.length, busy: false, fail: 0 }); })().catch(() => {}); }, []);
+  const save = async () => {
+    const urls = await urlsOf(); let next = 0, fail = 0, done = 0;
+    setSt({ n: 0, total: urls.length, busy: true, fail: 0 });
+    await Promise.all(Array.from({ length: 4 }, async () => { while (next < urls.length) { const u = urls[next++]; try { const r = await fetch(u); if (!r.ok) fail++; } catch { fail++; } if (++done % 20 === 0) setSt(s => ({ ...s, n: done - fail })); } }));
+    setSt({ n: await saved(urls).catch(() => done - fail), total: urls.length, busy: false, fail });
+  };
+  const all = st.total > 0 && st.n >= st.total;
+  return (
+    <div class="sgroup"><h3>Offline use</h3>
+      <div class="hint">After one visit the whole app, its lists and its pictures are kept on this device, so it opens with no connection. Each animal's own pictures are kept the first time it is drawn.</div>
+      {ready ? <>
+        <div class="hint">{all ? 'Every animal is saved for offline use.' : st.total ? `${st.n} of ${st.total} animal pictures are saved.` : 'Checking what is saved…'}{st.fail ? ` ${st.fail} could not be fetched; try again on a better connection.` : ''}</div>
+        <div class="acts-row"><button type="button" class="btn sm" disabled={st.busy || all || !st.total} onClick={() => void save()}>{st.busy ? `Saving… ${st.n} of ${st.total}` : all ? 'All saved' : 'Save every animal (about 25 MB)'}</button></div>
+      </> : <div class="hint">Saving needs the installed site's service worker: open tanklook.com, wait a few seconds, then come back here.</div>}
+    </div>
+  );
+}
+
 function Graphics({ store, getViewer }: { store: Store; getViewer: () => Viewer | undefined }) {
   const [, bump] = useState(0);
   useEffect(() => {
@@ -88,6 +114,7 @@ export function SettingsSection({ store, getViewer }: { store: Store; getViewer:
       <div class="sgroup"><h3>Species list</h3>
         <div class="hint">Every animal we carry, with its size, care level and where it is from.</div>
         <div class="acts-row"><button type="button" class="btn sm" onClick={() => setSpecList(true)}>See all {speciesCount()} species</button></div></div>
+      <OfflineUse />
       <Group title="Graphics" sum={open.gfx ? undefined : 'quality, effects, picture'} open={open.gfx} onToggle={() => flip('gfx')}><Graphics store={store} getViewer={getViewer} /></Group>
       <Group title="Help" open={open.help} onToggle={() => flip('help')}>
         {HELP.map(h => <div class="helpblk"><b>{h.title}</b>{h.lines.map(l => <div class="hint">{l}</div>)}</div>)}
