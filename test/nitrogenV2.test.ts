@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import * as N from '../src/scene/nitrogen';
+import { setTraits } from '../src/scene/traitFit';
 import { defaultSetup } from '../src/scene/defaults';
 import { IN } from '../src/scene/physics';
 import { starterAnimals } from '../src/scene/starter';
@@ -90,7 +91,9 @@ if (process.env.NR1_PARITY === '1') {
 
     it('flag off: stocking numbers are identical to the recorded pre-change engine on every matrix fixture and starter', () => {
       set(false);
-      const want = JSON.parse(fs.readFileSync(PARITY, 'utf8')), got = collect();
+      setTraits(false); // R318: the recorded file predates the trait table; the starter generator picks its plants from the table when it is on, so this parity is checked on the off-ramp (nitrogen itself no longer reads the table)
+      let got: any; try { got = collect(); } finally { setTraits(undefined); }
+      const want = JSON.parse(fs.readFileSync(PARITY, 'utf8'));
       expect(Object.keys(got).length).toBeGreaterThan(300);
       expect(got).toEqual(want);
     }, 300000);

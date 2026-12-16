@@ -3821,23 +3821,23 @@
     "floorPar": {
      "value": null,
      "status": "unsourced",
-     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
-     "proposed": 40
+     "reason": "no page read gives PAR; proposed = the generic stem-plant estimate (Monte Carlo is medium to high light on all three pages; HC Cuba, high, had 40)",
+     "proposed": 15
     },
     "thrivePar": {
      "value": null,
      "status": "unsourced",
-     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
+     "reason": "no page read gives PAR; proposed = the generic stem-plant estimate (medium to high), was 50-150 for HC Cuba",
      "proposed": [
-      50,
-      150
+      30,
+      100
      ]
     },
     "algaeOverPar": {
      "value": null,
      "status": "unsourced",
-     "reason": "no page read gives PAR (Flowgrow, Aquasabi and Guidarium give words only); proposed = current RESPONSE estimate",
-     "proposed": 50
+     "reason": "no page read gives PAR; proposed = the generic stem-plant estimate, was 50 for HC Cuba",
+     "proposed": 60
     }
    },
    "co2": {
@@ -3862,8 +3862,8 @@
    "liquidFerts": {
     "value": null,
     "status": "unsourced",
-    "reason": "liquid-fert column not re-sourced in PT1 (PG1 values and URLs in research/sourcing/pg1 stand)",
-    "proposed": "needed"
+    "reason": "Monte Carlo pages: \"balanced nutrients promote growth\" (Aquasabi), mixed feeder (Guidarium): helps, not needed (HC Cuba was needed); the liquid-fert column is otherwise not re-sourced",
+    "proposed": "helps"
    },
    "liquidCarbon": {
     "value": null,
@@ -3950,14 +3950,14 @@
     ]
    },
    "difficulty": {
-    "value": 3,
+    "value": 2,
     "status": "sourced",
     "sources": [
      "https://www.flowgrow.de/db/aquaticplants/micranthemum-tweediei",
      "https://www.aquasabi.de/Micranthemum-tweediei-Montecarlo-3_1",
      "https://guidarium.com/plants/monte-carlo"
     ],
-    "note": "CL1 level kept (its own 2-4 pages in research/sourcing/cl1); words read here: {\"flowgrow\":\"easy\",\"aquasabi\":\"Medium\",\"guidarium\":\"Intermediate\"}"
+    "note": "Monte Carlo (Nathan 12-06 via C35: D4 yes, carpet = Monte Carlo). Pages: Flowgrow \"medium to high\" / easy, Aquasabi \"Medium\", Guidarium \"Moderate\" / Intermediate. HC Cuba kept the old values (high light, difficult). Words read: flowgrow easy, aquasabi Medium, guidarium Intermediate = 2."
    },
    "extras": {
     "heightFlowgrow": "1 - 3 cm",
@@ -3991,7 +3991,8 @@
      ],
      "cl1": 3
     }
-   }
+   },
+   "decision": "Monte Carlo (Nathan 12-06 via C35: D4 yes, carpet = Monte Carlo). Pages: Flowgrow \"medium to high\" / easy, Aquasabi \"Medium\", Guidarium \"Moderate\" / Intermediate. HC Cuba kept the old values (high light, difficult)."
   },
   {
    "id": "hairgrass",

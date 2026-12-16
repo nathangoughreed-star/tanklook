@@ -8,6 +8,8 @@ import type { Tank, TankSetup } from '../src/scene/types';
 import { KITS } from '../src/data/kits';
 import { TANK_MODELS, tankFromModel, tankFromOuter } from '../src/data/tanks';
 import { IN, volume } from '../src/scene/physics';
+import { setTraits } from '../src/scene/traitFit';
+setTraits(false); // B-20 default flip (2026-12-06): this file tests the OLD plant tables (the ?traits=0 off-ramp) until its consumer is retired and its expectations are converted
 
 const tank = (L: number, H: number, D: number, extra: Partial<Tank> = {}): Tank => ({ L: L * IN, H: H * IN, D: D * IN, ...extra });
 const setupOn = (t: Tank, salt = false): TankSetup => { const s = defaultSetup(); return { ...s, tank: t, items: [], water: { ...s.water, salt } }; };
