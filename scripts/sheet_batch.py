@@ -154,7 +154,7 @@ def ref_board(sheets, key):
 
 
 # Nathan 2026-12-17: A/B pilot of the prompt itself. A = format only (ChatGPT decides what the fish looks like); B = today's prompt (we describe it). Three species, one sheet per arm.
-AB_SPECIES = ['agassizii', 'clownknife', 'copperband']   # round 2 (Nathan 2026-12-17: new species, less famous than the round-1 angelfish / clown loach / neon tetra)
+AB_SPECIES = ['copperband']   # round 2 (Nathan 2026-12-17: new species, less famous than the round-1 angelfish / clown loach / neon tetra)
 AB_FORMAT = '''Create a reference sheet of a single adult {name} ({sci}) for 3D model reconstruction.
 
 Draw the fish as you know it really looks. Its body shape, proportions, colours, markings and fins are entirely yours to decide from what you know of the real animal. Only the format below is fixed.
