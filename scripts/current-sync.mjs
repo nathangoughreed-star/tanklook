@@ -10,7 +10,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { STAGE, REVIEW_PR_COMMENTS, reviewVerdict, lifecycle, freshnessFlag, usableBranches, isDuplicateRequeue, suffixSha, fetchStatus } from './current-sync-lib.mjs';
+import { STAGE, REVIEW_PR_COMMENTS, reviewVerdict, lifecycle, freshnessFlag, usableBranches, isDuplicateRequeue, suffixSha, fetchStatus, bindQueueEntries, queueNamesIn } from './current-sync-lib.mjs';
 import { commentFromGithub, readPackets, classifyLegacy, buildExchanges, scopeRounds } from './lib/exchange.mjs';
 
 const WRITE = process.argv.includes('--write') && !process.argv.includes('--json');
@@ -22,6 +22,9 @@ sources.queue = fetchStatus({ fetched: git('fetch -q --prune origin "+refs/heads
 const fresh = sources.git === 'ok' && sources.queue === 'ok'; // only a fresh read may advance a stage or call a queue entry absent
 const REPO = 'nathangoughreed-star/tanklook';
 const exists = sha => git(`cat-file -t ${sha}`) === 'commit';
+const canon = sha => { if (!/^[0-9a-f]{7,40}$|^origin\/(ready|failed)\/[\w.-]+$/.test(sha || '')) return null; const full = git(`rev-parse --verify --quiet ${sha}`); return full && /^[0-9a-f]{40}$/.test(full) && exists(full) ? full : null; }; // full commit id; an ambiguous or unknown prefix gives null (no ^{commit}: cmd.exe eats the caret)
+const tipOf = n => (readyNames.includes(n) ? canon(`origin/ready/${n}`) : failedNames.includes(n) ? canon(`origin/failed/${n}`) : null);
+const mergeOf = n => { const m = (git(`log origin/main --format=%H%x09%s -F --grep="ready/${n}"`) || '').split('\n').map(l => l.split('\t')).find(([, subj]) => subj && new RegExp(`merge ready/${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|$)`).test(subj)); return m ? m[0] : null; };
 const isAnc = (a, b) => git(`merge-base --is-ancestor ${a} ${b} && echo y`) === 'y';
 const onMain = sha => isAnc(sha, 'origin/main');
 let live = null;
@@ -61,10 +64,13 @@ const advanced = [], flags = [];
 const flag = (kind, text) => flags.push({ kind, text });
 for (const [id, e] of Object.entries(cur.entries)) {
   const text = JSON.stringify([e.evidence, e.action, e.note]);
-  const allBranches = [...new Set([...text.matchAll(/(?:ready|failed)\/([\w.-]+)/g)].map(m => m[1]))];
+  const allBranches = queueNamesIn(text);
   const branches = usableBranches(allBranches, { failedNames, supersededFailed, readyContainedInOther: readyContained });
-  let shas = [...new Set(branches.map(sfx).filter(x => x && exists(x)))];
-  if (!shas.length && e.stage === 'merged') shas = [...new Set([...text.matchAll(/\b[0-9a-f]{8,40}\b/g)].map(m => m[0]).filter(exists))];
+  // review 2026-12-17 F1: every required (usable) entry must be bound to a real queue entry or merge record; one unverified entry means no stage is derived from the others
+  const bound = fresh ? bindQueueEntries(branches, { canon, tipOf, isAnc, mergeOf }) : { shas: [], unverified: [] };
+  let shas = bound.shas;
+  if (!shas.length && !branches.length && e.stage === 'merged') shas = [...new Set([...text.matchAll(/\b[0-9a-f]{8,40}\b/g)].map(m => canon(m[0])).filter(Boolean))];
+  if (['queued', 'merged'].includes(e.stage) && bound.unverified.length) flag('unknown', `${id}: stage ${e.stage} not re-derived: queue entry ${bound.unverified.map(u => u.name + ' (' + u.why + ')').join('; ')} could not be verified as the recorded change`);
   if (['queued', 'merged'].includes(e.stage) && shas.length && !fresh) flag('unknown', `${id}: stage ${e.stage} not re-derived: git source ${sources.git}, queue refs ${sources.queue} (cached data is shown, never trusted as current)`);
   if (['queued', 'merged'].includes(e.stage) && shas.length && fresh) {
     if (sources.live !== 'ok' && shas.every(onMain)) { /* merged is provable from git; live is UNKNOWN without the deploy */ }
@@ -76,6 +82,8 @@ for (const [id, e] of Object.entries(cur.entries)) {
       if (WRITE) Object.assign(e, patch, { stage: target, verified: new Date().toISOString().slice(0, 19) + 'Z' });
     }
   }
+  // F3 (review 2026-12-17): a failed/ or requeue conclusion is a CURRENT fact; with cached refs it is unknown, never a definitive instruction
+  if (!fresh) { if (allBranches.some(b => failedNames.includes(b))) flag('unknown', `${id}: queue state not re-derived (git ${sources.git}, queue refs ${sources.queue}); last-observed failed/ entry shown, not classified`); } else
   for (const b of allBranches) if (failedNames.includes(b) && !supersededFailed(b)) flag('queue', `${id}: queue entry ${b} is under failed/ and not superseded by a re-queue or by main`);
   if (sources.live !== 'ok' && e.stage === 'merged') flag('unknown', `${id}: live status UNKNOWN (deploy version.json unreachable); not advanced`);
   if (e.next === 'chatgpt' || e.state === 'chatgpt-review') {
@@ -111,7 +119,7 @@ if (sources.github === 'ok') for (const pk of packets) {
   const watched = observed.watchers.some(w => w.alive && w.ref === rep);
   if (!reviewed && !watched) flag('missed-transition', `packet ${pk.split('/').pop()}: no ChatGPT review yet and no live watcher registered for ${rep} on this machine (nothing will wake the lane when the review arrives)`);
 }
-for (const n of failedNames.filter(n => /^state-/.test(n))) if (!supersededFailed(n)) flag('queue', `operational-state update failed/${n} did not land (re-run state-set --wait)`);
+if (fresh) for (const n of failedNames.filter(n => /^state-/.test(n))) if (!supersededFailed(n)) flag('queue', `operational-state update failed/${n} did not land (re-run state-set --wait)`);
 // typed exchanges (research|investigation|plan|result|verification): state per request; observational only (never sends or triggers)
 const exchanges = buildExchanges({ requests: exchangeRequests, comments, legacy: legacyReviews, nowMs: now, liveKeys: observed.watchers.filter(w => w.alive && w.kind === 'exchange').map(w => w.ref) });
 for (const e of exchanges) {
@@ -132,7 +140,7 @@ const seen = new Set(), uniq = flags.filter(f => !seen.has(f.text) && seen.add(f
 if (WRITE) { cur.synced = new Date().toISOString(); writeFileSync(CP, JSON.stringify(cur, null, 2) + '\n'); }
 if (JSON_OUT) {
   console.log(JSON.stringify({ generated: new Date().toISOString(), sources, main: git('rev-parse origin/main'), mainDate: git('log -1 --format=%cI origin/main'), live: live ? { sha: live.sha, n: live.n } : null,
-    observed, queue: { ready: readyNames, failed: failedNames.map(n => ({ name: n, superseded: supersededFailed(n) })) },
+    observed, queue: { fresh, observed: fresh ? 'fetched this run' : 'last observed (cached), not current', ready: readyNames, failed: failedNames.map(n => ({ name: n, superseded: fresh ? supersededFailed(n) : null })) },
     reviews: legacyReviews, exchanges, blockedLegacyPackets: sources.github === 'ok' ? unansweredLegacy.map(p => ({ packet: p.file, report: p.report, submitted: p.at })) : null, advanced, flags: uniq }, null, 2));
 } else {
   console.log(`current-sync: ${Object.keys(cur.entries).length} entries, ${lanes.lanes.length} registered lanes, ${advanced.length} git-derived advances${WRITE ? ' (written)' : ' (not written; use --write)'}, ${uniq.length} flags; sources git=${sources.git} live=${sources.live} github=${sources.github}`);

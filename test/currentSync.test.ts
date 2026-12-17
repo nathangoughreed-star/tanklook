@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain .mjs module
-import { reviewVerdict, lifecycle, freshnessFlag, usableBranches, validationOutstanding, isDuplicateRequeue } from '../scripts/current-sync-lib.mjs';
+import { reviewVerdict, lifecycle, freshnessFlag, usableBranches, validationOutstanding, isDuplicateRequeue, bindQueueEntries, queueNamesIn } from '../scripts/current-sync-lib.mjs';
 
 const H = 3.6e6, NOW = Date.parse('2026-12-04T12:00:00Z'), ago = (h: number) => new Date(NOW - h * H).toISOString();
 const ok = { github: 'ok' };
@@ -135,5 +135,39 @@ describe('source freshness (F3)', () => {
     expect(fetchStatus({ fetched: true, haveRef: true })).toBe('ok');
     expect(fetchStatus({ fetched: false, haveRef: false })).toBe('failed');
     expect(fetchStatus({ fetched: true, haveRef: false })).toBe('failed');
+  });
+});
+
+describe('queue entry binding (review 2026-12-17, F1)', () => {
+  const C1 = 'a'.repeat(40), C2 = 'b'.repeat(40), M = 'c'.repeat(40);
+  const io = (o: any = {}) => ({
+    canon: (s: string) => ({ aaaaaaaaa: C1, bbbbbbbbb: C2 }[s] ?? null),
+    tipOf: () => null, mergeOf: () => null, isAnc: (a: string, b: string) => a === b, ...o,
+  });
+  it('binds an entry whose own ref tip is the named commit', () => {
+    const r = bindQueueEntries(['x-aaaaaaaaa'], io({ tipOf: () => C1 }));
+    expect(r.shas).toEqual([C1]); expect(r.unverified).toEqual([]);
+  });
+  it('binds a disappeared entry through main\'s own merge record of exactly that name', () => {
+    const r = bindQueueEntries(['x-aaaaaaaaa'], io({ mergeOf: () => M, isAnc: (a: string, b: string) => a === C1 && b === M }));
+    expect(r.shas).toEqual([C1]);
+  });
+  it('a fabricated name with an unrelated commit suffix binds to nothing', () => {
+    const r = bindQueueEntries(['not-a-real-entry-aaaaaaaaa'], io());
+    expect(r.shas).toEqual([]); expect(r.unverified[0].why).toMatch(/no queue ref and no merge record/);
+  });
+  it('one unverified required entry stops the whole set from asserting a landing', () => {
+    const r = bindQueueEntries(['x-aaaaaaaaa', 'unknown-bbbbbbbbb'], io({ tipOf: (n: string) => (n === 'x-aaaaaaaaa' ? C1 : null) }));
+    expect(r.shas).toEqual([]); expect(r.unverified.map(u => u.name)).toEqual(['unknown-bbbbbbbbb']);
+  });
+  it('an ambiguous or unknown prefix is unverified', () => {
+    expect(bindQueueEntries(['x-ccccccccc'], io()).unverified[0].why).toMatch(/unambiguous/);
+  });
+  it('an entry on record that does not contain the named commit is unverified', () => {
+    const r = bindQueueEntries(['x-aaaaaaaaa'], io({ tipOf: () => C2 }));
+    expect(r.unverified[0].why).toMatch(/does not contain/);
+  });
+  it('queueNamesIn ends a name at the token end, not at a dot', () => {
+    expect(queueNamesIn('see ready/abc-123456789. Then failed/def-abcdef012.more and ready/abc-123456789')).toEqual(['abc-123456789', 'def-abcdef012.more']);
   });
 });
