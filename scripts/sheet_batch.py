@@ -591,7 +591,7 @@ def run_gui(b, downloads):
     tk.Label(root, textvariable=big, font=('Segoe UI', 13, 'bold'), wraplength=440, justify='left').pack(anchor='w', padx=10, pady=(10, 0))
     tk.Label(root, textvariable=small, justify='left', wraplength=440).pack(anchor='w', padx=10)
     fr = tk.Frame(root); fr.pack(fill='x', padx=10, pady=6)
-    msg = tk.StringVar(value='Ctrl+Alt+N anywhere = next fish')
+    msg = tk.StringVar(value='Ctrl+Alt+N anywhere = next prompt on the clipboard')
     def nxt():
         try: x = b.issue_next()
         except Exception as e: msg.set(f'CLIPBOARD ERROR: {e}'); return
@@ -609,7 +609,7 @@ def run_gui(b, downloads):
         root.after(20, watch_paste)
     def skip():
         x = b.skip(); msg.set(f'skipped {x["title"]}' if x else 'nothing to skip'); refresh()
-    ttk.Button(fr, text='Next fish: copy its photos  (Ctrl+Alt+N)', command=nxt).pack(fill='x'); fr2 = tk.Frame(root); fr2.pack(fill='x', padx=10)
+    ttk.Button(fr, text='Copy next prompt  (Ctrl+Alt+N)', command=nxt).pack(fill='x'); fr2 = tk.Frame(root); fr2.pack(fill='x', padx=10)
     ttk.Button(fr2, text='Prompt now (Ctrl+Alt+M)', command=again).pack(side='left', expand=True, fill='x'); ttk.Button(fr2, text='Photos again', command=photos).pack(side='left', expand=True, fill='x'); ttk.Button(fr2, text='Skip next', command=skip).pack(side='left', expand=True, fill='x')
     tk.Label(root, textvariable=msg, fg='#075', wraplength=440, justify='left').pack(anchor='w', padx=10, pady=4)
     tk.Label(root, text='Waiting for a sheet (code, item, minutes since issued):', anchor='w').pack(anchor='w', padx=10)
