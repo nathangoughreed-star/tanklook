@@ -1997,6 +1997,15 @@
       "evidence": [
         "research/requests.md R251"
       ]
+    },
+    "R415": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "blocker": null,
+      "verified": "2026-12-17T19:55:00Z",
+      "objective": "OBJ-behavior",
+      "action": "Behavior differences between the sexes, filed by Nathan 12-17 as future work. Not started."
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
