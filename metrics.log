@@ -329,3 +329,4 @@
 2026-12-17T19:08:33Z run=50132122677 result=red-1 entries=1 wall_s=651
 2026-12-17T19:58:04Z run=50141021988 result=green entries=1 landed=611c78a22 wall_s=972 oldest_entry_age_s=0 attempts=0
 2026-12-17T20:33:38Z run=50147841820 result=green entries=1 landed=9c189c556 wall_s=1017 oldest_entry_age_s=0 attempts=0
+2026-12-17T20:38:32Z run=50149325285 result=green entries=4 landed=0b5d57a35 wall_s=247 oldest_entry_age_s=0 attempts=0
