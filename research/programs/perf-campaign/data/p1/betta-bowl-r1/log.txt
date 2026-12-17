@@ -1,0 +1,8 @@
+[   0 s] vf-shots at 59d7a41c0 (build 6149); fx sets: default | default | none
+[   1 s] betta-bowl
+[  15 s]   betta-bowl: ready in 2609 ms (219 draw calls, 323059 triangles)
+[  38 s]   AA -> AA: GPU 9.58 -> 9.07 ms (paired delta -0.06, p95 1.54); CPU p95 3.1 -> 3.1; calls 219 -> 219; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  58 s]   AA -> fxnone: GPU 8.94 -> 5.55 ms (paired delta -2.95, p95 0.16); CPU p95 2.6 -> 2.8; calls 219 -> 274; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  59 s] wrote research\programs\perf-campaign\data\p1\betta-bowl-r1\vf-shots.json
+
+--stderr--
