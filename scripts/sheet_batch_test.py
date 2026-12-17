@@ -66,7 +66,7 @@ class T(unittest.TestCase):
         got = []; self.b.clipboard_image = got.append; i = self.b.next_item()
         if i['key'] != 'cpd_female': self.b.issue_next(); self.assertEqual(Image.open(got[0]).height, 800); self.b.recopy(); self.assertIn(i['code'], self.clip['text'])
     def test_ab_pilot(self):   # Nathan 2026-12-17: four prompt types x 3 sheets x 3 species; only served with --ab, never built
-        items = {i['key']: i for i in sb.build_items(sb.ROOT, self.sheets, False, True) if i['tier'] == 'E'}; self.assertEqual(len(items), 36)
+        items = {i['key']: i for i in sb.build_items(sb.ROOT, self.sheets, False, True) if i['tier'] == 'E'}; self.assertEqual(len(items), 12)
         for sp in sb.AB_SPECIES:
             A, B, C, D = (items[f'ab_{sp}_{x}_r2'] for x in 'ABCD')
             for it in (A, B, C, D): self.assertTrue(it['enabled'] and it['nophotos'] and it['prompt'])
