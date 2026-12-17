@@ -74,12 +74,12 @@ export interface Species {
 /** 'f' = female; absent = male (or a species drawn the same either way). */
 export type Sex = 'f';
 
-interface RawSpecies { albino?: string; albinoHeld?: string; id: string; cat?: string; name: string; sci: string; tl: number; art: string; aspect?: number; zone?: string; kind?: string; hosts?: string[]; creep?: number; group?: string; pair?: boolean; level?: string; habitat?: string; cling?: string; note?: string; body?: string; female?: { art?: string; tl: number } }
+interface RawSpecies { albino?: string; albinoHeld?: string; id: string; cat?: string; name: string; sci: string; tl: number; art: string; aspect?: number; rest?: number; zone?: string; kind?: string; hosts?: string[]; creep?: number; group?: string; pair?: boolean; level?: string; habitat?: string; cling?: string; note?: string; body?: string; female?: { art?: string; tl: number } }
 
 function resolve(r: RawSpecies): Species {
   const kind = r.kind === 'snail' ? 'snail' as const : r.kind === 'sessile' ? 'sessile' as const : undefined, zone = r.zone === 'bottom' ? 'bottom' as const : undefined;
   const meta = kind === 'snail' ? { aspect: snailAspect(r.art, 'side'), rest: snailRest(r.art) } : kind === 'sessile' ? sessileMeta(r.art) : artMeta(r.art) ?? herpMeta(r.art);
-  const aspect = r.aspect ?? meta?.aspect ?? 0.4, rest = meta?.rest ?? aspect / 2;
+  const aspect = r.aspect ?? meta?.aspect ?? 0.4, rest = r.rest ?? meta?.rest ?? aspect / 2;   // R267 C2: a row may carry its pre-load size (the deleted old plan's), until its build-B images load and goLive swaps it
   const habitat: Habitat = kind === 'snail' ? 'both' : r.habitat === 'land' || r.habitat === 'both' ? r.habitat : 'water';
   const group = r.group === 'school' || r.group === 'shoal' ? r.group : undefined, level = r.level === 'top' || r.level === 'low' ? r.level : undefined;
   const surfaces: Surface[] | undefined = kind === 'sessile' ? ['floor', 'hardscape'] : kind || r.cling === 'any' ? (habitat === 'land' ? ['floor', 'glass', 'hardscape'] : ['floor', 'glass', 'hardscape', 'under']) : // land climbers (frogs, geckos, spiders) do not hang under aquatic leaves

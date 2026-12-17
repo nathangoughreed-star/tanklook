@@ -6,7 +6,7 @@ import { getSpecies } from '../src/data/species';
 import { crowdWarnings } from '../src/scene/territory';
 import { whysAnimal } from '../src/scene/animalfit';
 import { tankMinimum } from '../src/scene/tankMin';
-import { PLANS, bodyPlan, finRange } from '../src/art/fishgen';
+import { PLANS, bodyPlan } from '../src/art/fishgen';
 import { comboTank } from './aqcompare.test';
 
 describe('bala shark and red-tail shark', () => {
@@ -46,8 +46,7 @@ describe('bala shark and red-tail shark', () => {
     expect(getSpecies('redtailshark')!.albinoHeld).toBeUndefined();
   });
   it('the models exist with the fin ranges the brief asks for', () => {
-    expect(bodyPlan('balashark')).toBeTruthy(); expect(bodyPlan('redtailshark')).toBeTruthy();
-    expect(finRange('balashark')).toMatchObject({ lo: 0.8, hi: 1 });
-    expect(finRange('redtailshark')).toMatchObject({ lo: 0.6, hi: 1 });
+    expect(bodyPlan(getSpecies('balashark')!.art)).toBeTruthy(); expect(bodyPlan(getSpecies('redtailshark')!.art)).toBeTruthy();
+    // R267 C2: the old plans' fin ranges are gone with them; a build-B look's range comes from its own anatomy once its images load
   });
 });

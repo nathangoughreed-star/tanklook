@@ -1,6 +1,6 @@
 import { herpMeta } from '../src/art/herps';
 import { describe, expect, it } from 'vitest';
-import { artMeta } from '../src/art/fishgen';
+import { artMeta, bodyPlan } from '../src/art/fishgen';
 import { SPECIES, fishTL, getSpecies, speciesOf } from '../src/data/species';
 import { defaultScene } from '../src/scene/defaults';
 import { randomSize } from '../src/scene/scatter';
@@ -15,7 +15,7 @@ describe('male / female looks', () => {
     expect(dim.length).toBeGreaterThanOrEqual(9);
     for (const s of dim) {
       const f = s.female!;
-      expect(artMeta(f.art) ?? herpMeta(f.art), f.art).toBeTruthy();
+      expect(f.sharedArt ? bodyPlan(f.art) : artMeta(f.art) ?? herpMeta(f.art), f.art).toBeTruthy();   // a fish's is a build-B look (the oscar template until its images load)
       if (!f.sharedArt) expect(f.art).not.toBe(s.art); else expect(f.art).toBe(s.art);   // a fish's female has no picture of her own; the non-fish keep theirs
       expect(f.look).toBe(s.id + '~f');
       expect(f.sex).toBe('f');

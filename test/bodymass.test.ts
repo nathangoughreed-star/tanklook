@@ -1,6 +1,8 @@
 // Body mass data (lane SE). The mass of every species is FishBase length-weight (a * (L/10)^b grams, L in mm), with the
 // loft's volume as a cross-check (scripts/body-mass.mjs flags outliers). `GEN_BODYVOLUME=1 npx vitest run test/bodymass.test.ts`
 // rewrites src/data/bodyvolume.json after a body plan changes; otherwise the stored volumes are checked against the models.
+// R267 C2: the old procedural plans of 81 fish are deleted (build B is the only model). Their stored volumes stay as recorded facts (the cross-checks
+// below read them); only a species that still has a plan is checked against it, and regenerating keeps the recorded volumes of the deleted ones.
 import { describe, expect, it } from 'vitest';
 import { PLANS } from '../src/art/fishgen';
 import { SPECIES } from '../src/data/species';
@@ -14,13 +16,13 @@ describe('body mass data', () => {
     it('recorded', async () => {
       // @ts-expect-error node only (no node types in this project)
       const fs = await import('node:fs');
-      fs.writeFileSync(new URL('../src/data/bodyvolume.json', import.meta.url), JSON.stringify(now, null, 1) + '\n');
+      fs.writeFileSync(new URL('../src/data/bodyvolume.json', import.meta.url), JSON.stringify({ ...STORED, ...now }, null, 1) + '\n');
     });
     return;
   }
   it('stored model volumes (cm3 at the species length) match the body plans', () => {
     const stored = STORED as Record<string, number>;
-    expect(Object.keys(stored).sort()).toEqual(Object.keys(now).sort());
+    for (const id in now) expect(stored[id], `${id} has a stored volume`).toBeDefined();
     for (const id in now) expect(Math.abs(stored[id] / now[id] - 1), id).toBeLessThan(0.01);
   });
 });
