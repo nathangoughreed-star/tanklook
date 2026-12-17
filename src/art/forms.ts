@@ -9,7 +9,8 @@ export interface SpeciesForms { src: string; colour: FormDef[]; fin: FormDef[]; 
 export const FORMS = Object.fromEntries(Object.entries(data.species as Record<string, Partial<SpeciesForms>>).map(([k, v]) => [k, { src: v.src ?? '', colour: v.colour ?? [], fin: v.fin ?? [], finNote: v.finNote, colourNote: v.colourNote } as SpeciesForms])) as Record<string, SpeciesForms>;
 
 /** The art / look key of a species drawing in a colour form and / or a fin form. */
-export const formArt = (art: string, form?: string, fin?: string) => form || fin ? `${art}~f:${form ?? ''}:${fin ?? ''}` : art;
+/** `female`: a female that shares her species' art (R267 E1) has her own form plans, at female strength, under the same key plus `~fem`. */
+export const formArt = (art: string, form?: string, fin?: string, female?: boolean) => form || fin ? `${art}~f:${form ?? ''}:${fin ?? ''}${female ? '~fem' : ''}` : art;
 
 type Marks = NonNullable<Plan['marks']>;
 type Patch = (p: Plan, female: boolean) => Plan;
