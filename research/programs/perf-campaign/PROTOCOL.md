@@ -1,0 +1,26 @@
+# P1 quiet-baseline protocol (declared 2026-12-16, BEFORE any P1 data was collected)
+
+Status labels: everything below is a plan; results are labelled measured / estimate / hypothesis in `data/p1/summary.md`.
+Binding sources: CAMPAIGN.md section 2-4, E2-plan.md section 8 (items 1 and 2), perf-harness.md.
+
+## Method (what one run is)
+- Tool: `scripts/vf-shots.mjs --blocks --raw` (the same alternate-block method as `env-realism-2/baseline.md`, so numbers compare), patched only to keep per-frame arrays (`--raw`) and to fail on the wrong GPU (`--require-gpu Arc`). Orchestrator `scripts/p1-run.mjs`, analysis `scripts/p1-analyze.mjs` (written before collection).
+- Per run: a fresh headless Edge (hardware GPU, `--use-angle=d3d11`), vite dev server, 1187x870, DPR 1, app-default fx, Full quality with the adaptive governor held off. Three fx arms in one page: control `default`, `AA` (= default again, the negative control) and `fxnone` (all fx off, the known-effect positive control: baseline.md saw -0.87 / -3.29 / -6.93 / -7.80 ms). 24 rounds x 10-frame blocks per arm, each block after a scene rebuild; arm order within a round alternates every round (counterbalanced).
+- Scenes: fig1, betta-bowl, photo-60t, bench-stress (files as in baseline `run-timing.sh`). GPU time = EXT_disjoint_timer_query_webgl2 around `viewer.draw()`; CPU ms = JS time of `draw()`.
+- Ambient: `typeperf` every 2 s from 20 s before each run: total CPU %, CPU performance % and MHz, GPU 3D engine utilization per adapter LUID, thermal-zone temperature (raw units). The 20 s pre-window is "ambient before the job"; the rest is "during" (ambient plus the job itself; the job cannot be separated from ambient inside the run). The sampler adds a small load of its own.
+- Order: 6 rounds; each round runs every scene once, scene order shuffled per round with a seeded PRNG (seed 20261216, `data/p1/plan.json`). One throwaway warm-up run (bench-stress, discarded, never analyzed) precedes round 1 for thermal / driver-cache stabilization. Heavy lock via `scripts/lowprio.ps1` (BelowNormal priority, as the baseline). One job at a time. Power plan Balanced, AC, unchanged.
+
+## Declared before looking
+- Warm-up/rebuild discard: the first 2 of 24 blocks (20 frames) of every arm of every run are dropped from analysis (the harness already draws 3 frames after each rebuild before timing). 22 blocks / 220 frames per arm per run are analyzed.
+- Runs: planned n = 6 independent runs per scene (>= 5 required; the sixth is spare for an invalid run). Stopping rule: fixed. No run is added or dropped because of its result. A run is replaced only for a failed harness check (below), at most once; failed runs stay on disk with `meta.ok = false`.
+- Confidence: 95 % two-sided, Student t over the run-level statistics (df = n-1).
+- Statistics per scene (all computed on A/A and, identically, on the known-effect arm): (1) median statistic: per-run median of the 22 paired block deltas (arm B minus arm A), interval across runs; (2) tail statistic (E2-plan 8.1): per-run p95(B frames) minus p95(A frames) over the retained frames, interval across runs, labelled exploratory at n = 6 because the empirical p95 is near the maximum; p99 is reported as descriptive only; (3) level: median / p95 / p99 of retained A-arm frames, per run and across runs, with the half-range of run medians as the run-to-run spread; (4) CPU ms the same way (descriptive).
+- Resolution: for each of 0.1 / 0.25 / 0.5 / 1.0 / 2.0 ms, a difference is "resolved" only if the run-level 95 % half-width of the A/A statistic is <= that threshold; otherwise the report gives the runs needed (t-based) and says "unresolved". Unresolved is never read as equivalent.
+- Comparison with the shared-machine baseline: baseline.md per-run p50/p95 and its A/A (24 blocks x 3 runs) spreads, same scenes and size, against these runs; the ratio of spreads quantifies the variability removed (or not).
+- Ambient is recorded, not gated: the machine has a persistent 7-11 % CPU floor from desktop tools (WINDOW.md). It is quantified (P0 per-process sample and per-run typeperf), never removed. Any run with pre-window CPU above 25 % or GPU 3D (Intel adapter) above 10 % is flagged in the summary, not silently dropped.
+
+## Harness checks (a failed check fails the run; no silent fallback)
+Clean committed tree (`git status --porcelain` empty apart from the ignored node_modules junction and `data/`); HEAD SHA recorded; WebGL UNMASKED_RENDERER matches /Arc/ (Intel Arc Pro iGPU, the adapter the project always uses; the RTX 500 Ada is NOT selected, headless Edge picks the Intel adapter by default; not forced, only verified); scene readiness (name, tank size, item count); timer-query validity >= 95 % of frames; A/A arms identical draw calls and triangles (negative control); fx-none arm present with per-frame data (positive control: expected GPU delta sign negative; aggregate test in the summary). Browser exe and user agent, DPR, viewport recorded per run. Dev server build config (unminified dev modules), not the production bundle: the same as baseline.md; labelled.
+
+## Not covered here
+CPU-vs-GPU separation beyond the CPU draw-call ms; production-build timing; NVIDIA adapter; cold start (P2).
