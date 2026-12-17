@@ -59,6 +59,11 @@ export const SOLD_BY: Record<string, SoldBy> = {
   // catfish, puffers
   bristlenose: S('sexed', false, 'LiveFishDirect offers a sex selection on its bristlenose pages; eBay sells 2 male + 1 female colony packs; many shops sell unsexed juveniles (sexing a 1 in fish is guesswork)'),
   peapuffer: S('unsexed', false, 'sold unsexed; sexing small puffers is hard; no listing found with a sex option'),
+  // R-sex audit 2026-12-17 (research/programs/sex-differentiation-audit-2026-12-17.md): species with a female look and no earlier call
+  betta: S('sexed', true, 'checked 2026-12-17 by search results (Petco and PetSmart pages were not readable): Petco and PetSmart list male and female veiltail / halfmoon bettas as separate products; Nu Aqua sells a female betta'),
+  regaljumper: S('sexed', true, 'checked 2026-12-17: Josh\'s Frogs has a page "for one MALE Regal Jumping Spider" (read); search results show Bugs In Cyberspace male, female and sexed-pair listings and Roach Crossing male / female / unsexed prices; spiderlings are sold unsexed'),
+  mandarin: S('sexed', false, 'checked 2026-12-17 by search results only: Live Aquaria sells single males, Aquatics Unlimited, Biota, Daphne Oram and Masterfisch sell male / female pairs or separate sexes; many shops still sell an unsexed single'),
+  honeygourami: S('unsexed', false, 'checked 2026-12-17 by search results only: Aquahuna picks the sex at random, eBay and Petco list no sex, Live Aquaria lists none; males are only the showier fish'),
   // inverts
   cherryshrimp: S('unsexed', false, 'sold by the dozen with no sex choice (the ratio is only a breeding tip)'),
   cpo: S('sexed', true, 'Aquatic Arts sells an unsexed single, a guaranteed female and a male / female pair; males and females are easy to tell apart'),
