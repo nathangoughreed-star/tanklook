@@ -1820,7 +1820,7 @@
       "tier": 1,
       "blocker": null,
       "verified": "2026-12-16T17:26:22Z",
-      "action": "Replacement looks for the deleted female/albino forms; not started; sheets wait until base models are approved. Female looks for species SOLD_BY marks sexed OR that are significantly sexually dimorphic (Nathan 12-17, R413); albino looks only for species commonly sold albino (Nathan 12-17); 7 held species checked, see research/programs/R397-albino-sold-check.md; C45 assigns when the base-model rule lifts"
+      "action": "Replacement looks for the deleted female/albino forms; not started; sheets wait until base models are approved. Female looks for species SOLD_BY marks sexed OR that are significantly sexually dimorphic (Nathan 12-17, R413); dimorphism gaps found by research/programs/R413-dimorphism-research.md (11 significant species, 9 without a separate female look) feed this scope; albino looks only for species commonly sold albino (Nathan 12-17); 7 held species checked, see research/programs/R397-albino-sold-check.md; C45 assigns when the base-model rule lifts"
     },
     "R399": {
       "next": "claude",
@@ -1952,12 +1952,13 @@
       "stage": "proposed",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-17T17:00:00Z",
+      "verified": "2026-12-17T18:00:00Z",
       "decision": "optional",
-      "action": "Sex differentiation only where sold by sex or significantly dimorphic; dimorphic species keep two models (Nathan 12-17). Open: whether Male/Female rows, Sex buttons and default split go for unsexed-sold, non-dimorphic species; ticket R413-Q2",
+      "action": "Dimorphism research done (research/programs/R413-dimorphism-research.md: 37 unsexed-sold species, 11 significant, 17 modest, 6 none-known, 3 unclear; 9 gaps led by pearl gourami, cherry shrimp, CPD, golden mbuna). Nathan decides, table in front of him, whether the Male/Female rows, Sex buttons and 2M/4F start go for unsexed-sold species without significant dimorphism (ticket R413-Q2); no implementation authorized",
       "evidence": [
         "research/decisions.md 12-17",
-        "research/programs/sex-differentiation-audit-2026-12-17.md"
+        "research/programs/sex-differentiation-audit-2026-12-17.md",
+        "research/programs/R413-dimorphism-research.md"
       ]
     },
     "R412": {
