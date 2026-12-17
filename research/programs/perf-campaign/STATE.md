@@ -1,11 +1,8 @@
-# Perf campaign state (runner stage 1; update in place)
-- Phase: P0, P1, P2 DONE (P0.md, P1.md, P2.md).
-- Phase: P0 and P1 DONE (P0.md, P1.md); stage 1 complete. Branch `worktree-agent-a9982aedd5f37a973`.
-- Protocol: PROTOCOL.md (committed before any P1 data, commit 75f007ef6). Orchestrator `scripts/p1-run.mjs`, analysis `scripts/p1-analyze.mjs`.
-- Raw data: `data/p0/` (env, smoke run), `data/p1/<scene>-r<k>/` (vf-shots.json with per-frame arrays, ambient.csv, log.txt, meta.json), `data/p1/summary.{json,md}` after analysis.
-- P1 data complete (24 runs + warm-up, all ok). Re-analyze: `node research/programs/perf-campaign/scripts/p1-analyze.mjs`. Resume script if ever needed: `p1-run.mjs --warmup --rounds 6` (skips done runs).
-- Anomalies: see P0.md (4 idle headless browsers from other chats; frequency counter unusable).
-- Next (P2): P2 = clean-tree E1 warm confirmation (branch er2/e1-code tip 54cf4a8a3, never a dirty tree), replace the invalid cold results for photo-60t and fig1 with n >= 5 and the activation check (`er2-e1-armcheck.mjs`, `cold-ab.mjs`), E2.0.
-- Next command for P2 (on a fresh worktree at er2/e1-code tip 54cf4a8a3 + this branch merged in, clean tree): see research/programs/env-realism-2/E1/data/scripts/er2-e1.after-review.sh (warm confirmation) and cold-ab.mjs with er2-e1-armcheck.mjs; n >= 5; declare protocol first as for P1 (PROTOCOL-P2.md).
+# Perf campaign state (runner stages 1-2; update in place)
 
-- P2 DONE 2026-12-17 (P2.md, PROTOCOL-P2.md; data/p2/). Next: P3 inventory. Measurement branch p2-e1-measure (E1 code + harness port) is not queued; results queue from branch worktree-agent-acc8919a6ab77b44b.
+- Phase: P0, P1 DONE (P0.md, P1.md). P3 PARTLY done (P3.md: inventory complete; T1 fishu and T2 gov20 retested, both UNRESOLVED; T3 retention, T4 arthropods, T5 plant cost, T6 detail NOT RUN, ordered next T5, T3, T4, T6). P4 DONE for harness A (4 scenes, GPU degraded on bench-stress, CPU only on photo-60t) and harness B (3 scenes; bench-stress not run) (P4.md). P2 DONE by another runner (P2.md, PROTOCOL-P2.md, data/p2/; measurement branch p2-e1-measure not queued; results from branch worktree-agent-acc8919a6ab77b44b).
+- Protocols (all committed before the data they govern): PROTOCOL-P3.md (+ Addendum A), PROTOCOL-P4.md (+ D1 timer validity, D2 smaller B design, D3 bench-stress dropped from B, D4 wrong-spec first B pass).
+- Scripts: scripts/p3-run.mjs, p3-analyze.mjs (T1/T2); p4-split.mjs, p4-split-analyze.mjs (A); p4b-run.mjs, p4b-analyze.mjs (B). Build for P3/P4: `VITE_GB_HANDLE=1 node node_modules/vite/bin/vite.js build --outDir dist-perf2` (gitignored).
+- Data: data/p3/{t1,t2}, data/p4/{split,build,build-invalid-specs,build-failed-bench-stress-r1}.
+- Anomalies: fig1 has no fish so the swim loop does not redraw (T1 not measurable); photo-60t timer queries invalid in p4-split (cause unknown, fine in po1-bench / vf-shots); dev-server bench-stress runs out of memory after ~100 rebuilds; the node_modules junction was created in this worktree (ignored).
+- Next: T5 (`?pl1` trim/tier vs full, photo-60t GPU resolves to ~0.1 ms in po1-bench), then T3, T4, T6; then P5 scaling (gov20 needs a scene in the 20-26 ms motion band).

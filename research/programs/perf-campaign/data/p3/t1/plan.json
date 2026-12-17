@@ -1,0 +1,110 @@
+[
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/er1/scenes/fig1.json",
+  "id": "fig1-ctrl",
+  "q": "?x=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(false); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/er1/scenes/fig1.json",
+  "id": "fig1-var",
+  "q": "?po1=fishu",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(true); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/er1/scenes/fig1.json",
+  "id": "fig1-aa",
+  "q": "?x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(false); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/betta-bowl.json",
+  "id": "betta-bowl-ctrl",
+  "q": "?x=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(false); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/betta-bowl.json",
+  "id": "betta-bowl-var",
+  "q": "?po1=fishu",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(true); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/betta-bowl.json",
+  "id": "betta-bowl-aa",
+  "q": "?x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(false); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-ctrl",
+  "q": "?x=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(false); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-var",
+  "q": "?po1=fishu",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(true); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-aa",
+  "q": "?x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(false); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-ctrl",
+  "q": "?x=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(false); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-var",
+  "q": "?po1=fishu",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(true); return 1; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-aa",
+  "q": "?x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(false); return 1; })()"
+ }
+]

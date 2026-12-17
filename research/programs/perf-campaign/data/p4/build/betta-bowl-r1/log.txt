@@ -1,0 +1,13 @@
+[   0 s] vf-shots at bd550d55a (build 6160); fx sets: default | default | +-contact | +-ground | +-embed | +-variety | +-roomtex,-roomform,-roomwood,-roomsoft,-noink,-roomcontact,-roomlight,-sheen | none
+[   1 s] betta-bowl
+[  11 s]   betta-bowl: ready in 8804 ms (219 draw calls, 323059 triangles)
+[  21 s]   AA -> AA: GPU 5.57 -> 5.63 ms (paired delta 0.03, p95 1.72); CPU p95 3.1 -> 2.8; calls 219 -> 219; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  28 s]   AA -> contact: GPU 5.62 -> 5.65 ms (paired delta 0, p95 0.23); CPU p95 2.6 -> 2.8; calls 219 -> 218; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  36 s]   AA -> ground: GPU 5.66 -> 5.65 ms (paired delta 0.05, p95 0.06); CPU p95 5.2 -> 3.1; calls 219 -> 219; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  43 s]   AA -> embed: GPU 5.63 -> 5.71 ms (paired delta 0.08, p95 0.24); CPU p95 2.8 -> 2.5; calls 219 -> 217; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  50 s]   AA -> variety: GPU 5.61 -> 5.49 ms (paired delta -0.11, p95 0); CPU p95 3.2 -> 2.4; calls 219 -> 219; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  57 s]   AA -> roomlook: GPU 5.61 -> 5.57 ms (paired delta -0.02, p95 0.01); CPU p95 2.9 -> 2.7; calls 219 -> 277; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  65 s]   AA -> fxnone: GPU 5.73 -> 3.55 ms (paired delta -2.22, p95 -2.01); CPU p95 5 -> 4; calls 219 -> 274; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  66 s] wrote research\programs\perf-campaign\data\p4\build\betta-bowl-r1\vf-shots.json
+
+--stderr--
