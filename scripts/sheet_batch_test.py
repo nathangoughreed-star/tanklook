@@ -68,7 +68,7 @@ class T(unittest.TestCase):
     def test_ab_pilot(self):   # Nathan 2026-12-17: A = format only, B = today's described prompt; only served with --ab, never built
         items = {i['key']: i for i in sb.build_items(sb.ROOT, self.sheets, False, True) if i['tier'] == 'E'}; self.assertEqual(len(items), 9)
         for sp in sb.AB_SPECIES:
-            C = items[f'ab_{sp}_C']; self.assertTrue(C['blocked'] and not C['nophotos']); A, B = items[f'ab_{sp}_A'], items[f'ab_{sp}_B']; self.assertTrue(A['enabled'] and A['nophotos'] and A['prompt'])
+            C = items[f'ab_{sp}_C']; self.assertTrue(C['prompt'] and C['nophotos'] and 'attached to this message' in C['prompt']); A, B = items[f'ab_{sp}_A'], items[f'ab_{sp}_B']; self.assertTrue(A['enabled'] and A['nophotos'] and A['prompt'])
             for w in ('silver', 'stripe', 'bar ', '%', 'compressed'): self.assertNotIn(w, A['prompt'].lower())
             self.assertIn('MASTER GEOMETRY', B['prompt']) if B['prompt'] else None; self.assertNotIn('REFERENCE PHOTOS', A['prompt'] + (B['prompt'] or ''))
         self.assertFalse(any(i['enabled'] for i in sb.build_items(sb.ROOT, self.sheets) if i['tier'] == 'E'))

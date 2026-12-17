@@ -172,7 +172,7 @@ ROW 5: an exact recolouring of the full side view in row 1, in flat colours with
 CONSISTENCY: rows 1, 2 and 5 share the same body silhouette; rows 1 and 5 share the same full silhouette including fins; rows 2 and 3 have the same length and aligned ends; the front-view width matches the top-view width; every fin attaches at the same place in the picture and its colour map.'''
 
 
-AB_C_LINE = '\n\nREFERENCE PHOTOS of this species are attached (one picture, {n} photo{s} side by side). Use them to decide how the fish looks. Do not copy the photo background, lighting, pose or any lettering; draw one clean specimen in the format above.'
+AB_C_LINE = '\n\nREFERENCE PHOTOS of this species are attached to this message. Use them to decide how the fish looks. Do not copy the photo background, lighting, pose or any lettering; draw one clean specimen in the format above.'
 
 
 def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False, with_ab=False):
@@ -221,11 +221,10 @@ def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False, with_ab=Fals
     for i in AB_SPECIES:   # E: the pilot. No photos, no look text, no builds.
         if i not in fish: continue
         r = fish[i]; st = base_species_txt(sheets, i); arms = {'A': (AB_FORMAT.format(name=r['name'], sci=r['sci']), None), 'B': item_prompt(sheets, i, None)}
-        nC = len(ref_photos(sheets, f'ab_{i}_C'))   # C = A's prompt + a couple of real photos; ChatGPT still decides everything
-        arms['C'] = (AB_FORMAT.format(name=r['name'], sci=r['sci']) + AB_C_LINE.format(n=nC, s='' if nC == 1 else 's'), None if nC else f'needs 2+ photos in batch/refs/ab_{i}_C/')
+        arms['C'] = (AB_FORMAT.format(name=r['name'], sci=r['sci']) + AB_C_LINE, None)   # C = A's prompt + photos Nathan pastes into the chat himself (his choice, after the prompt); ChatGPT still decides everything
         for arm, (pr, why) in arms.items():
             items.append({'key': f'ab_{i}_{arm}', 'tier': 'E', 'base': i, 'kind': 'ab', 'title': f'A/B/C {r["name"]}: ' + {'A': 'A format only', 'B': 'B described (today)', 'C': 'C format + photos'}[arm], 'name': r['name'], 'sci': r['sci'], 'tl': r['tl'],
-                          'buildId': '', 'look': {'A': 'none (ChatGPT decides)', 'B': 'species.txt', 'C': 'photos only'}[arm], 'prompt': pr if not why else None, 'blocked': why, 'enabled': with_ab, 'nophotos': arm != 'C'})
+                          'buildId': '', 'look': {'A': 'none (ChatGPT decides)', 'B': 'species.txt', 'C': 'photos only'}[arm], 'prompt': pr if not why else None, 'blocked': why, 'enabled': with_ab, 'nophotos': True})
     codes = make_codes([x['key'] for x in items], jload(os.path.join(sheets, 'batch', 'codes.json'), {}))
     jsave(os.path.join(sheets, 'batch', 'codes.json'), codes)
     for x in items: x['code'] = codes[x['key']]
