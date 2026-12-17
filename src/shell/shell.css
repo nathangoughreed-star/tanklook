@@ -1159,6 +1159,6 @@ button.pctedit:disabled { cursor: default; }
 .keepcard .kreq { margin: 6px 0 2px 28px; display: flex; flex-direction: column; gap: 6px; }
 .keepcard .kother { align-self: flex-start; opacity: 0.85; }
 .keepcard .kpick { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; }
-.keepcard .kplist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 240px; overflow: auto; }
+.keepcard .kplist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .keepcard .kplist li { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
 .keepcard .kcats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }

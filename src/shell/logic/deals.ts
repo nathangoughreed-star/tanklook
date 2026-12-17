@@ -12,8 +12,9 @@ import { kitTech } from '../../demand/tech';
 import { pinTank } from '../../demand/pinned';
 import { lockKitParts, unlockObject } from '../../scene/locks';
 import { keepTreeOn } from '../../scene/keepFlag';
-import { releaseKeeps } from '../../scene/keepTree';
-import { refusalWords } from './keepFix';
+import { keepTreeOf, releaseKeeps } from '../../scene/keepTree';
+import type { Violation } from '../../scene/locks';
+import { refusalWords, shellNames } from './keepFix';
 import type { Store } from '../../scene/store';
 import { gearFits, pinGear, pinnedGear, unpinGear } from '../../demand/gearDeals';
 import type { UserProfile } from '../../demand/types';
@@ -98,8 +99,8 @@ export function holdDeal(store: Store, d: Deal) {
 /** Put the bundle's parts into the active tank as kit parts, held like a kit start (lockKitParts) and priced as the bundle (pinTank). One undo step.
  *  R386 (`?keeptree`): the one explicit, scoped release stays (the light / filter / heater keeps the bundle replaces, named on the confirm by `plan.loses`); every OTHER keep is enforced, so a bundle
  *  may not change a kept stand or lid, hardscape, plants or animals. Refused whole (nothing changed) and the blocker named; returns false then. Flag off: exactly as before. */
-export function applyBundle(store: Store, plan: ApplyPlan, say?: (text: string, bad?: boolean) => void): boolean {
-  const d = plan.deal, has = (p: string) => d.includes.includes(p as never), i = store.scene.active;
+function swapOf(plan: ApplyPlan) {
+  const d = plan.deal, has = (p: string) => d.includes.includes(p as never);
   const swap = (t: TankSetup) => {
     const T = structuredClone(plan.swap.setup), kit = dealAsKit(d), kt = kitTech(T, kit);
     if (has('stand')) t.stand = T.stand;
@@ -115,6 +116,24 @@ export function applyBundle(store: Store, plan: ApplyPlan, say?: (text: string, 
     pinTank(t, d);
   };
   const gone = LOCKED.filter(([g]) => has(g)).map(([g]) => g);   // the replaced parts: their old keeps go first
+  return { swap, gone };
+}
+/** R386 C3: what would stop this bundle today (`?keeptree` only): the keeps it may NOT clear, as violations. Empty = it can be applied. Changes nothing. */
+export function bundleBlockers(store: Store, plan: ApplyPlan): Violation[] {
+  if (!keepTreeOn()) return [];
+  const { swap, gone } = swapOf(plan);
+  return store.guardCheck(store.scene.active, swap, { release: gone, addLocks: true });
+}
+/** R386 C3: every keep this bundle clears when applied, by its tree name (the light, filter or heater it replaces: kept, required, or from a kit). */
+export function bundleClears(t: TankSetup, plan: ApplyPlan): string[] {
+  const rows = keepTreeOf(t, shellNames).groups.find(g => g.id === 'equipment')?.rows ?? [];
+  return LOCKED.filter(([g]) => plan.deal.includes.includes(g as never)).flatMap(([g]) => {
+    const r = rows.find(x => x.id === `gear:${g}`);
+    return r && (r.mark === 'kept' || r.mark === 'required') ? [`Equipment > ${r.label} ${r.mark === 'required' ? '(a product you required)' : r.kit ? '(from the kit you started from)' : '(you kept it)'} is released`] : [];
+  });
+}
+export function applyBundle(store: Store, plan: ApplyPlan, say?: (text: string, bad?: boolean) => void): boolean {
+  const i = store.scene.active, { swap, gone } = swapOf(plan);
   if (keepTreeOn()) {
     const hit = store.guardCheck(i, swap, { release: gone, addLocks: true });
     if (hit.length) { say?.(`The bundle was not applied: ${refusalWords(store.tank, hit)}.`, true); return false; }

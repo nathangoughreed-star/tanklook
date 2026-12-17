@@ -9,6 +9,7 @@ import { shellNames } from './logic/keepFix';
 import { allCategories, categoryView, pickLock, catLabel, type CatId } from './logic/equipment';
 import { Icon } from './ui';
 
+const PARTS = ['light', 'filter', 'heater'];
 const ON = new Set(['area', 'kept']);
 const isOn = (m: string) => ON.has(m);
 /** pressing a row: keep it when it is free or only the Discover-only default, else release it */
@@ -28,16 +29,16 @@ export function keepSummary(groups: readonly KeepGroup[]): { count: number; text
   return { count, text: names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ', ...' : '') : 'Nothing kept' };
 }
 
-export interface KeepCardProps { store: Store; say: (text: string, bad?: boolean) => void; open: boolean; onOpen: (open: boolean) => void }
+export interface KeepCardProps { store: Store; say: (text: string, bad?: boolean) => void; open: boolean; onOpen: (open: boolean) => void; /** told after every change to the store, so a screen that judged something against the keeps (the Fix confirm) can judge again */ onChange?: () => void }
 
-export function KeepCard({ store, say, open, onOpen }: KeepCardProps) {
+export function KeepCard({ store, say, open, onOpen, onChange }: KeepCardProps) {
   const [, bump] = useState(0);
   /** a bundle's lock waiting for the person's yes */
   const [kit, setKit] = useState<{ label: string; run: () => void } | undefined>();
   /** Equipment: the category whose products are listed to pick one to require, or the open list of other categories */
   const [pick, setPick] = useState<CatId | undefined>(), [other, setOther] = useState(false);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ animals: true });
-  useEffect(() => store.subscribe(k => { if (k === 'view' || k === 'select') return; bump(n => n + 1); }), [store]);
+  useEffect(() => store.subscribe(k => { if (k === 'view' || k === 'select') return; bump(n => n + 1); onChange?.(); }), [store]);
   const t = store.tank, tree = keepTreeOf(t, shellNames), sum = keepSummary(tree.groups);
 
   /** Run one transition as ONE undo step; a bundle's lock asks first, a kept area says why a member cannot move. */
@@ -71,7 +72,7 @@ export function KeepCard({ store, say, open, onOpen }: KeepCardProps) {
   };
   const equipTail = () => (
     <div class="kreq">
-      {picker()}
+      {pick && !PARTS.includes(pick) ? picker() : null}
       {!pick ? (other
         ? <div class="card kpick" role="group" aria-label="Require another product"><b class="t">Which kind of product?</b>
             <ul class="kcats">{allCategories().filter(c => c.id !== 'light' && c.id !== 'filter' && c.id !== 'heater').map(c => <li key={c.id}><button type="button" class="btn sm ghost" onClick={() => { setPick(c.id); setOther(false); }}>{c.label}</button></li>)}</ul>
@@ -88,6 +89,7 @@ export function KeepCard({ store, say, open, onOpen }: KeepCardProps) {
         <span class="kname"><b>{r.label}</b>{r.note ? <span class="knote">{r.note}</span> : null}</span>
         {r.id.startsWith('item:') && r.mark === 'kept' && !r.kit ? <button type="button" class="btn sm ghost kpin" onClick={() => pin(r)} title={r.note === 'Pinned' ? 'Let it move again' : 'Hold its position too'}>{r.note === 'Pinned' ? 'Pinned' : 'May move'}</button> : null}
         {r.id.startsWith('gear:') && r.mark === 'free' ? <button type="button" class="btn sm ghost kpin" onClick={() => setPick(r.id.slice(5) as CatId)} title="Plan around a product you do not have yet">Require a product</button> : null}
+        {pick && r.id === `gear:${pick}` ? picker() : null}
         {r.kids?.length ? <ul class="kkids">{r.kids.map(k => rowView(k, depth + 1))}</ul> : null}
       </li>
     );
