@@ -1852,6 +1852,95 @@
       "verified": "2026-12-16T17:26:22Z",
       "action": "Styling alternatives for A/B from Nathan's R167 answer; see R167",
       "note": "Nathan 12-16 16:45Z"
+    },
+    "R405": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T13:05:09Z",
+      "action": "Re-mark blue tang mouth landmarks on bluetangc, then re-key src/data/mouthAnatomy.ts",
+      "note": "Owed by R267; record from pending-records D12",
+      "evidence": [
+        "research/pending-records-c44-2026-12-16.md D12"
+      ]
+    },
+    "R406": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T13:05:09Z",
+      "action": "C45 investigating DF01/DF02 freezes and startup against the held trace; extends R300 and campaign P6",
+      "note": "Dogfooding DF01, DF02 (12-16); trace held privately",
+      "objective": "OBJ-performance"
+    },
+    "R407": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T13:05:09Z",
+      "action": "C45 investigating DF03/DF08 substrate cost, quality scaling and GPU-selection hint (P5/P7)",
+      "note": "Dogfooding DF03, DF08 (12-16)",
+      "objective": "OBJ-performance"
+    },
+    "R408": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T13:05:09Z",
+      "action": "Reproduce watchman goby glass clipping and tail/fin seams (DF04, DF07); confirm species first",
+      "note": "Dogfooding DF04, DF07; screenshots held privately",
+      "objective": "OBJ-articulation"
+    },
+    "R409": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T13:05:09Z",
+      "action": "C45 starting the marine behavior pilot and home-base design on existing affordances (DF05, DF12)",
+      "note": "Dogfooding DF05, DF12; extends R208, R210, R322, R379, R279",
+      "objective": "OBJ-behavior"
+    },
+    "R410": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T13:05:09Z",
+      "action": "C45 reproducing the 33% marine stocking reading and building a marine calibration set (DF06)",
+      "note": "Dogfooding DF06; exact tank volume and cardinalfish species unconfirmed"
+    },
+    "R411": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T13:05:09Z",
+      "action": "Triage DF09 caustics on substrate cross-section, DF10 CO2 bubble speed, DF11 leaf kinks at glass",
+      "note": "Dogfooding DF09, DF10, DF11",
+      "objective": "OBJ-visual-realism"
+    },
+    "R412": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T13:05:09Z",
+      "action": "Design first: original procedural wood and rock builders (DF13, DF14); independent of R404",
+      "note": "Dogfooding DF13, DF14; third-party references held privately",
+      "objective": "OBJ-visual-realism"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
@@ -1924,6 +2013,12 @@
       "state": "active",
       "criteria": "research/programs/env-realism-2/strategy.md; research/pending-records-c44-2026-12-16.md D2, D3, D7, D9, D10",
       "accountable": "local_1d3ae9d0-7b85-4a4c-a227-1fe6ce3e7802"
+    },
+    {
+      "id": "OBJ-env-realism-2",
+      "title": "Environmental visual realism, second attempt: investigation and bounded experiments, recommendation to Nathan first (C44, 12-16)",
+      "state": "active",
+      "criteria": "research/programs/env-realism-2/strategy.md; research/decisions.md 12-16 rows"
     }
   ]
 }
