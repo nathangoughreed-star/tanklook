@@ -1,0 +1,74 @@
+{
+ "sha": "cee37b16323a20932843a4d4350b83a6c9906d78",
+ "power": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+ "start": "2026-12-17T03:31:51.660Z",
+ "rounds": 6,
+ "end": "2026-12-17T03:52:50.338Z",
+ "exit": 0,
+ "ambient": {
+  "columns": {
+   "gpu3d": 196,
+   "temp": 1
+  },
+  "before": {
+   "n": 9,
+   "cpuMean": 10.13,
+   "cpuP95": 13.88,
+   "cpuMax": 13.88,
+   "perfMeanPct": 187.72,
+   "freqMeanMHz": 1154,
+   "gpu3dByLuid": {
+    "0x00000000_0x000135EE": {
+     "mean": 1.03,
+     "p95": 1.72,
+     "max": 1.72
+    },
+    "0x00000000_0x00013AC4": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "0x00000000_0x00013B02": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    }
+   },
+   "tempMaxRaw": 342,
+   "tempMeanRaw": 334.67
+  },
+  "during": {
+   "n": 593,
+   "cpuMean": 33.39,
+   "cpuP95": 79.65,
+   "cpuMax": 92.07,
+   "perfMeanPct": 259.02,
+   "freqMeanMHz": 1154,
+   "gpu3dByLuid": {
+    "0x00000000_0x000135EE": {
+     "mean": 1.4,
+     "p95": 2.06,
+     "max": 4.43
+    },
+    "0x00000000_0x00013AC4": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "0x00000000_0x00013B02": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    }
+   },
+   "tempMaxRaw": 357,
+   "tempMeanRaw": 347.16
+  }
+ },
+ "a2ProbeAllFalse": true,
+ "armcheck": {
+  "exit": 0,
+  "out": "arm activation (roomShader chunk fetched per cold load): {\"A\":\"0/12\",\"B\":\"12/12\",\"C\":\"12/12\",\"Bbev\":\"12/12\"}\nactivation check passed\n"
+ },
+ "ok": true
+}

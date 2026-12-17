@@ -1,0 +1,16 @@
+[   0 s] vf-shots at 59d7a41c0 (build 6149); fx sets: default | default | none
+[   1 s] betta-bowl
+[  11 s]   betta-bowl: ready in 3085 ms (219 draw calls, 323059 triangles)
+[  33 s]   AA -> AA: GPU 4.32 -> 4.93 ms (paired delta 0.33, p95 2.2); CPU p95 2.4 -> 2.4; calls 219 -> 219; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  53 s]   AA -> fxnone: GPU 4.83 -> 3.71 ms (paired delta -1.29, p95 -0.11); CPU p95 2.2 -> 2.7; calls 219 -> 274; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  53 s] wrote research\programs\perf-campaign\data\p1\betta-bowl-r3\vf-shots.json
+
+--stderr--
+[2m8:36:18 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mTHREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: MeshBasicMaterial
+
+Program Info Log: 
+
+

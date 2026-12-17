@@ -1,0 +1,20 @@
+[   0 s] vf-shots at cee37b163 (build 6000); fx sets: default | default | +roomshader | +roomstd | +roombevel | +roomshader,roombevel | +roomstd,roombevel
+[   1 s] betta-bowl
+[  11 s]   betta-bowl: ready in 3482 ms (214 draw calls, 323059 triangles)
+[  35 s]   AA -> AA: GPU 6.45 -> 6.44 ms (paired delta 0, p95 0.16); CPU p95 3 -> 2.9; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  55 s]   AA -> B: GPU 6.46 -> 6.36 ms (paired delta -0.08, p95 0.07); CPU p95 2.6 -> 2.5; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  76 s]   AA -> C: GPU 6.49 -> 6.51 ms (paired delta 0.03, p95 0.41); CPU p95 3 -> 3; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  98 s]   AA -> Abev: GPU 6.52 -> 6.53 ms (paired delta -0.01, p95 0.15); CPU p95 2.9 -> 2.8; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 118 s]   AA -> Bbev: GPU 6.49 -> 6.38 ms (paired delta -0.12, p95 0.05); CPU p95 3 -> 2.6; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 138 s]   AA -> Cbev: GPU 6.44 -> 6.48 ms (paired delta 0.04, p95 0.28); CPU p95 2.7 -> 3; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 139 s] wrote research\programs\perf-campaign\data\p2\warm\betta-bowl-r4\vf-shots.json
+
+--stderr--
+[2m10:06:43 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mTHREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: MeshBasicMaterial
+
+Program Info Log: 
+
+

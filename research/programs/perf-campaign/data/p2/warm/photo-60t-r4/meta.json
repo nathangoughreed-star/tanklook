@@ -1,0 +1,134 @@
+{
+ "id": "photo-60t-r4",
+ "scene": "photo-60t",
+ "round": 4,
+ "attempt": 1,
+ "sha": "cee37b16323a20932843a4d4350b83a6c9906d78",
+ "dirtyLines": [],
+ "power": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+ "start": "2026-12-17T02:57:45.499Z",
+ "argvScene": "research/visual/vf0/scenes/photo-60t.json",
+ "end": "2026-12-17T03:04:05.020Z",
+ "exit": 0,
+ "ambient": {
+  "columns": {
+   "gpu3d": 196,
+   "temp": 1
+  },
+  "before": {
+   "n": 9,
+   "cpuMean": 12.01,
+   "cpuP95": 22.74,
+   "cpuMax": 22.74,
+   "perfMeanPct": 197.41,
+   "freqMeanMHz": 1154,
+   "gpu3dByLuid": {
+    "0x00000000_0x000135EE": {
+     "mean": 1.62,
+     "p95": 5.01,
+     "max": 5.01
+    },
+    "0x00000000_0x00013AC4": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "0x00000000_0x00013B02": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    }
+   },
+   "tempMaxRaw": 345,
+   "tempMeanRaw": 340.78
+  },
+  "during": {
+   "n": 178,
+   "cpuMean": 20.35,
+   "cpuP95": 33.37,
+   "cpuMax": 90.88,
+   "perfMeanPct": 259.52,
+   "freqMeanMHz": 1154,
+   "gpu3dByLuid": {
+    "0x00000000_0x000135EE": {
+     "mean": 1.18,
+     "p95": 1.78,
+     "max": 3.65
+    },
+    "0x00000000_0x00013AC4": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "0x00000000_0x00013B02": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    }
+   },
+   "tempMaxRaw": 362,
+   "tempMeanRaw": 348.08
+  }
+ },
+ "activation": {
+  "AA": {
+   "callsA": 188,
+   "callsB": 188,
+   "trisA": 4618101,
+   "trisB": 4618101,
+   "differs": false
+  },
+  "B": {
+   "callsA": 188,
+   "callsB": 188,
+   "trisA": 4618101,
+   "trisB": 4618101,
+   "differs": false
+  },
+  "C": {
+   "callsA": 188,
+   "callsB": 188,
+   "trisA": 4618101,
+   "trisB": 4618101,
+   "differs": false
+  },
+  "Abev": {
+   "callsA": 188,
+   "callsB": 188,
+   "trisA": 4618101,
+   "trisB": 4619429,
+   "differs": true
+  },
+  "Bbev": {
+   "callsA": 188,
+   "callsB": 188,
+   "trisA": 4618101,
+   "trisB": 4619429,
+   "differs": true
+  },
+  "Cbev": {
+   "callsA": 188,
+   "callsB": 188,
+   "trisA": 4618101,
+   "trisB": 4619429,
+   "differs": true
+  }
+ },
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "env": {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "dpr": 1,
+  "inner": [
+   1187,
+   870
+  ],
+  "hc": 22
+ },
+ "exe": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+ "size": [
+  1187,
+  870
+ ],
+ "checks": [],
+ "ok": true
+}

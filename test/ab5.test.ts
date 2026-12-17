@@ -53,7 +53,7 @@ describe('Combine', () => {
     const hi = structuredClone(B); hi.snapshot.items = hi.snapshot.items.filter(i => layerOf(i) !== 'plant' || ['carpet', 'stemred', 'rotala'].includes(i.variant));
     const o = combine(low, hi, 'plants', P(), B0); expect(o.ok).toBe(true); if (!o.ok) return;
     expect(o.record.snapshot.light.watts).toBeGreaterThan(8); expect(o.notes.some(n => /stronger light/.test(n))).toBe(true);
-    const buy = o.record.facts.toBuy.find(l => /^Light/.test(l.label)); expect(buy).toBeTruthy(); expect(buy!.label).not.toMatch(/\(8 W\)/);
+    const buy = o.record.facts.toBuy.find(l => /^(Light|Generic \d+ W .*light)/.test(l.label)); expect(buy).toBeTruthy(); expect(buy!.label).not.toMatch(/\(8 W\)|^Generic 8 W/);  // R398: a generic light's line reads "Generic 28 W LED light"
   }, 120000);
   it("B's big animals in a small A are trimmed or refused with a reason, never an invalid design", () => {
     const big = structuredClone(B); big.snapshot.fish = fishOf('oscar', 5, 300);

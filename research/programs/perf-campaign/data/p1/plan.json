@@ -1,0 +1,106 @@
+{
+ "seed": 20261216,
+ "rounds": 6,
+ "plan": [
+  {
+   "scene": "bench-stress",
+   "round": 0
+  },
+  {
+   "scene": "bench-stress",
+   "round": 1
+  },
+  {
+   "scene": "fig1",
+   "round": 1
+  },
+  {
+   "scene": "photo-60t",
+   "round": 1
+  },
+  {
+   "scene": "betta-bowl",
+   "round": 1
+  },
+  {
+   "scene": "bench-stress",
+   "round": 2
+  },
+  {
+   "scene": "photo-60t",
+   "round": 2
+  },
+  {
+   "scene": "fig1",
+   "round": 2
+  },
+  {
+   "scene": "betta-bowl",
+   "round": 2
+  },
+  {
+   "scene": "photo-60t",
+   "round": 3
+  },
+  {
+   "scene": "bench-stress",
+   "round": 3
+  },
+  {
+   "scene": "fig1",
+   "round": 3
+  },
+  {
+   "scene": "betta-bowl",
+   "round": 3
+  },
+  {
+   "scene": "fig1",
+   "round": 4
+  },
+  {
+   "scene": "bench-stress",
+   "round": 4
+  },
+  {
+   "scene": "photo-60t",
+   "round": 4
+  },
+  {
+   "scene": "betta-bowl",
+   "round": 4
+  },
+  {
+   "scene": "bench-stress",
+   "round": 5
+  },
+  {
+   "scene": "photo-60t",
+   "round": 5
+  },
+  {
+   "scene": "fig1",
+   "round": 5
+  },
+  {
+   "scene": "betta-bowl",
+   "round": 5
+  },
+  {
+   "scene": "photo-60t",
+   "round": 6
+  },
+  {
+   "scene": "bench-stress",
+   "round": 6
+  },
+  {
+   "scene": "fig1",
+   "round": 6
+  },
+  {
+   "scene": "betta-bowl",
+   "round": 6
+  }
+ ]
+}

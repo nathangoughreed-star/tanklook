@@ -18,6 +18,7 @@
 //          --measure   (lane ART1) per-plant-variant S / L / S>0.8 share / low-vs-top darkening, pass / fail against the gates, into vf-shots.json
 //          --plant "on=1,sat=0.9,glow=1"   (lane ART1) plant tone constants / the PT glow switch, set at load through ?plant= (dev server only)
 //          --blocks [--block 10]   (ER1) A/B for build-time fx switches: rounds (--pairs) of a block of frames per set, each after a rebuild; reports build ms
+//          --raw   (perf-campaign) keep per-frame GPU/CPU ms in the --blocks JSON;  --require-gpu <regex>   fail (exit 6) unless WebGL UNMASKED_RENDERER matches
 //          --differs-from <dir>   exit 4 if any picture is byte-identical to the same-named one in <dir> (a switch that did nothing)
 //          --abplant "on=0|on=1"   (lane ART1) frame-time A/B of two plant specs on alternating frames (--pairs N)
 //          --anchors   (lane ART1) list every string-anchored shader patch that matched nothing (exit code 3 if any)
@@ -41,6 +42,7 @@ const FXRAW = opt('fx', 'none').split(';').map(s => s.trim()).filter(Boolean);
 const FXLAB = new Map(FXRAW.map(s => s.includes('@') ? [s.slice(s.indexOf('@') + 1), s.slice(0, s.indexOf('@'))] : [s, null]));
 const FXSETS = FXRAW.map(s => s.includes('@') ? s.slice(s.indexOf('@') + 1) : s);
 const TIMES = opt('times', '') ? opt('times', '').split(',').map(Number) : [null];
+const RAW = flag('raw'); // perf-campaign: --raw keeps every per-frame GPU/CPU ms of the --blocks A/B in the JSON
 const OUT = opt('dir', 'research/visual/vf0'), PAIRS = +opt('pairs', 40);
 const [W, H] = opt('size', '1050x850').split('x').map(Number);
 const T0 = Date.now(), log = (...a) => console.log(`[${((Date.now() - T0) / 1000).toFixed(0).padStart(4)} s]`, ...a);
@@ -213,7 +215,7 @@ const KIT = () => {
       }
       __fx.set(A); v().rebuild(); v().buildNow();
       const sum = (x, c, t) => ({ gpuMs: q(x.gpu, 0.5), gpuP95: q(x.gpu, 0.95), cpuMs: q(x.cpu, 0.5), cpuP95: q(x.cpu, 0.95), calls: c, triangles: t, buildMs: +med(x.build).toFixed(1), queries: x.q });
-      return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), cpuDelta: q(r.dc, 0.5), cpuDeltaP95: q(r.dc, 0.95), rounds, block, timer: !!ext, deltas: r.d.map(x => +x.toFixed(3)), cpuDeltas: r.dc.map(x => +x.toFixed(3)), blockGpuA: r.A.bm, blockGpuB: r.B.bm, blockCpuA: r.A.cm, blockCpuB: r.B.cm };
+      return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), cpuDelta: q(r.dc, 0.5), cpuDeltaP95: q(r.dc, 0.95), rounds, block, timer: !!ext, deltas: r.d.map(x => +x.toFixed(3)), cpuDeltas: r.dc.map(x => +x.toFixed(3)), blockGpuA: r.A.bm, blockGpuB: r.B.bm, blockCpuA: r.A.cm, blockCpuB: r.B.cm, ...(window.__RAW ? { rawGpuA: r.A.gpu, rawGpuB: r.B.gpu, rawCpuA: r.A.cpu, rawCpuB: r.B.cpu, buildA: r.A.build, buildB: r.B.build } : {}) };
     },
     /**
      * ER1 (R387 B): the normal loop with the camera orbiting, fx set A against B ALTERNATING (rounds of `secs` seconds each, A first on even rounds): the frame gap of the
@@ -373,7 +375,7 @@ try {
       await br.ev(`localStorage.setItem('tanklook.perf', '{"level":0,"auto":false}'); 1`);
       await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
       for (let i = 0; i < 1200 && !(await br.ev('!!(window.__gb && window.__fx && __gb.viewer)').catch(() => false)); i++) await sleep(100);
-      await br.ev(`window.__vf = (${KIT})(); 1`);
+      await br.ev(`window.__RAW = ${RAW}; window.__vf = (${KIT})(); 1`);
       rd = await br.ev(`__vf.ready(${JSON.stringify(expect)}, ${READY_MS})`, READY_MS + 30_000);
       const R = (result.readiness ??= { tried: 0, failed: 0, loads: {}, failures: [] }); R.tried++; R.loads[name] = rd;
       if (rd.ok) break;
@@ -383,6 +385,10 @@ try {
     log(`  ${name}: ready in ${rd.ms} ms (${rd.calls} draw calls, ${rd.tris} triangles)`);
     await br.ev('__vf.settle(2500)');
     result.gpu ??= await br.ev('__vf.gpu()');
+    if (!result.env) { // perf-campaign: harness validation record (browser, DPR, viewport); --require-gpu <regex> fails the run (exit 6) on any other adapter, no silent fallback
+      result.env = await br.ev('({ ua: navigator.userAgent, dpr: devicePixelRatio, inner: [innerWidth, innerHeight], hc: navigator.hardwareConcurrency })'); result.exe = exe;
+      if (opt('require-gpu', '') && !new RegExp(opt('require-gpu', ''), 'i').test(result.gpu ?? '')) { process.exitCode = 6; log(`GPU CHECK FAILED: ${result.gpu} does not match ${opt('require-gpu', '')}`); throw new Error('gpu check failed'); }
+    }
     if (opt('abplant', '')) { const [a, b] = opt('abplant', '').split('|'); await br.ev('__vf.view("front")'); const r = (result.abPlant ??= {})[name] = await br.ev(`__vf.abPlant(${JSON.stringify(a)}, ${JSON.stringify(b)}, ${PAIRS})`, 900_000); log(`  plant A/B [${a}] -> [${b}]: GPU ${r.A} -> ${r.B} ms (paired delta ${r.delta}, p95 ${r.delta95}, n ${r.n})`); }
     if (flag('anchors')) { const m = (result.anchors ??= {})[name] = await br.ev('__vf.anchors()'); for (const [k, n] of m) log(`  MISSING ANCHOR x${n}: ${k}`); log(`  ${name}: ${m.length} missing shader anchor(s)`); if (m.length) process.exitCode = 3; }
     const row = result.scenes[name] = { shots: [], ab: {} };

@@ -1,0 +1,12 @@
+[   0 s] vf-shots at cee37b163 (build 6000); fx sets: default | default | +roomshader | +roomstd | +roombevel | +roomshader,roombevel | +roomstd,roombevel
+[   1 s] betta-bowl
+[  12 s]   betta-bowl: ready in 3757 ms (214 draw calls, 323059 triangles)
+[  35 s]   AA -> AA: GPU 6.45 -> 6.47 ms (paired delta 0.04, p95 0.79); CPU p95 2.8 -> 2.8; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  55 s]   AA -> B: GPU 6.45 -> 6.34 ms (paired delta -0.1, p95 0.2); CPU p95 2.7 -> 2.7; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  76 s]   AA -> C: GPU 6.47 -> 6.52 ms (paired delta 0.02, p95 0.27); CPU p95 2.7 -> 2.8; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  98 s]   AA -> Abev: GPU 6.49 -> 6.44 ms (paired delta -0.04, p95 0.07); CPU p95 2.4 -> 2.6; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 118 s]   AA -> Bbev: GPU 6.49 -> 6.37 ms (paired delta -0.11, p95 0.07); CPU p95 2.6 -> 2.5; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 140 s]   AA -> Cbev: GPU 6.47 -> 6.48 ms (paired delta 0.02, p95 0.24); CPU p95 2.6 -> 2.7; calls 214 -> 214; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 141 s] wrote research\programs\perf-campaign\data\p2\warm\betta-bowl-r6\vf-shots.json
+
+--stderr--

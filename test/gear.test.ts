@@ -50,7 +50,7 @@ describe('engine uses the matched model', () => {
     expect(big.label).toContain('Canister');
     expect(big.kwhMo).toBeCloseTo(12 * 24 * 30 / 1000, 5);
     expect(kw({ kit: { ...kit, heater: { watts: 300 } } }, 'heater').kwhMo!).toBeGreaterThan(kw({ kit: { ...kit, heater: { watts: 50 } } }, 'heater').kwhMo!);
-    expect(kw({}, 'filter').label).toBe('Filter');
+    expect(kw({}, 'filter').label).toMatch(/^Generic \d+ gallon .+ filter$/);   // R398: size and type in the name
   });
   it('a deal inherits its kit gear only for the parts it includes', () => {
     const k = KITS.find(x => x.heater?.watts)!;

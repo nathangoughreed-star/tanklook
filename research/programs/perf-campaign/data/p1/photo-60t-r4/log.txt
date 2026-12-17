@@ -1,0 +1,16 @@
+[   0 s] vf-shots at 59d7a41c0 (build 6149); fx sets: default | default | none
+[   1 s] photo-60t
+[  29 s]   photo-60t: ready in 25610 ms (333 draw calls, 9047469 triangles)
+[  78 s]   AA -> AA: GPU 16.91 -> 17.08 ms (paired delta 0.06, p95 7.97); CPU p95 3 -> 3; calls 194 -> 194; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 120 s]   AA -> fxnone: GPU 16.85 -> 15.29 ms (paired delta -1.69, p95 -0.72); CPU p95 3.1 -> 3.6; calls 194 -> 279; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 121 s] wrote research\programs\perf-campaign\data\p1\photo-60t-r4\vf-shots.json
+
+--stderr--
+[2m8:46:38 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mTHREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: MeshBasicMaterial
+
+Program Info Log: 
+
+

@@ -1,0 +1,8 @@
+[   0 s] vf-shots at 59d7a41c0 (build 6149); fx sets: default | default | none
+[   1 s] photo-60t
+[  28 s]   photo-60t: ready in 18177 ms (333 draw calls, 9047469 triangles)
+[  76 s]   AA -> AA: GPU 16.83 -> 16.6 ms (paired delta -0.04, p95 3.77); CPU p95 2.9 -> 2.9; calls 194 -> 194; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 119 s]   AA -> fxnone: GPU 16.65 -> 15.02 ms (paired delta -1.58, p95 4.49); CPU p95 3 -> 3.5; calls 194 -> 279; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 120 s] wrote research\programs\perf-campaign\data\p1\photo-60t-r2\vf-shots.json
+
+--stderr--

@@ -214,7 +214,7 @@ export function wsSide(S: TankSetup, id: SectionId): WsSide {
   }
   if (id === 'equipment') {
     const used = categories(S).filter(c => c.id !== 'ferts').map(c => ({ c, it: inUseItem(S, c.id) })).filter(x => x.it);
-    return { sub: '', chips: [], lines: used.map(({ c, it }) => [c.label, itemName(c.id, it!)] as [string, string]), empty: 'No gear chosen yet.' };
+    return { sub: '', chips: [], lines: used.map(({ c, it }) => [c.label, itemName(c.id, it!, S)] as [string, string]), empty: 'No gear chosen yet.' };
   }
   return { sub: '', chips: [], lines: tankLines(S), empty: '' };
 }
