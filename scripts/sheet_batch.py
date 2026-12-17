@@ -154,7 +154,7 @@ def ref_board(sheets, key):
 
 
 # Nathan 2026-12-17: A/B pilot of the prompt itself. A = format only (ChatGPT decides what the fish looks like); B = today's prompt (we describe it). Three species, one sheet per arm.
-AB_SPECIES = ['angel', 'clownloach', 'neon']
+AB_SPECIES = ['agassizii', 'clownknife', 'copperband']   # round 2 (Nathan 2026-12-17: new species, less famous than the round-1 angelfish / clown loach / neon tetra)
 AB_FORMAT = '''Create a reference sheet of a single adult {name} ({sci}) for 3D model reconstruction.
 
 Draw the fish as you know it really looks. Its body shape, proportions, colours, markings and fins are entirely yours to decide from what you know of the real animal. Only the format below is fixed.
@@ -248,18 +248,11 @@ def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False, with_ab=Fals
                 cl = (f'FORM: draw the "{fm["name"]}" {axis} form of this species as hobby shops sell it (form id {fm["id"]}). '
                       + ('Colouring and pattern follow that form name; ' if axis == 'colour' else 'Fin shape follows that form name; ') + 'body proportions and fin attachment points stay as the normal fish.')
                 add('D', f'{i}_{axis}_{fm["id"]}', i, 'form', f'{fish[i]["name"]} {fm["name"]} ({axis} form)', cl, fish[i]['tl'], look='form name only (no photos yet)')
-    for i in AB_SPECIES:   # E: the pilot. No photos, no look text, no builds.
-        if i not in fish: continue
-        r = fish[i]; st = base_species_txt(sheets, i); arms = {'A': (AB_FORMAT.format(name=r['name'], sci=r['sci']), None), 'B': item_prompt(sheets, i, None)}
-        arms['C'] = (AB_FORMAT.format(name=r['name'], sci=r['sci']) + AB_C_LINE, None)   # C = A's prompt + photos Nathan pastes into the chat himself (his choice, after the prompt); ChatGPT still decides everything
-        for arm, (pr, why) in arms.items():
-            items.append({'key': f'ab_{i}_{arm}', 'tier': 'E', 'base': i, 'kind': 'ab', 'title': f'A/B/C {r["name"]}: ' + {'A': 'A format only', 'B': 'B described (today)', 'C': 'C format + photos'}[arm], 'name': r['name'], 'sci': r['sci'], 'tl': r['tl'],
-                          'buildId': '', 'look': {'A': 'none (ChatGPT decides)', 'B': 'species.txt', 'C': 'photos only'}[arm], 'prompt': pr if not why else None, 'blocked': why, 'enabled': with_ab, 'nophotos': True})
-    for i in AB_SPECIES:   # round 2: replicates 2 and 3 of A, B, C and three of D
+    for i in AB_SPECIES:   # the pilot (tier E): types 1-4 (A-D), three sheets each. No look text beyond type 2's, no builds.
         if i not in fish: continue
         r = fish[i]; fmt = AB_FORMAT.format(name=r['name'], sci=r['sci']); b0, bwhy = item_prompt(sheets, i, None)
         txt = {'A': fmt, 'B': b0, 'C': fmt + AB_C_LINE, 'D': AB_GEOM.format(name=r['name'], sci=r['sci'])}
-        for arm, n in [(a, n) for a in 'ABC' for n in (2, 3)] + [('D', n) for n in (1, 2, 3)]:
+        for arm, n in [(a, n) for a in 'ABCD' for n in (1, 2, 3)]:
             items.append({'key': f'ab_{i}_{arm}_r{n}', 'tier': 'E', 'base': i, 'kind': 'ab', 'title': f'{r["name"]}: ' + {'A': 'type 1', 'B': 'type 2', 'C': 'type 3', 'D': 'type 4'}[arm] + f' #{n}', 'name': r['name'], 'sci': r['sci'], 'tl': r['tl'],
                           'buildId': '', 'look': 'round 2', 'prompt': txt[arm] if txt[arm] else None, 'blocked': bwhy if arm == 'B' else None, 'enabled': with_ab, 'nophotos': True})
     codes = make_codes([x['key'] for x in items], jload(os.path.join(sheets, 'batch', 'codes.json'), {}))
@@ -795,9 +788,9 @@ def scan(b):
             im = Image.open(p).convert('RGB'); im.thumbnail((680, 1020)); c.paste(im, (i * 700, 40)); d.text((i * 700 + 8, 6), t, font=font, fill='white')
         c.save(os.path.join(out, x['key'] + '.png'))
     for i in AB_SPECIES:   # the pilot: approved sheet | A (format only) | B (described) | C (format + photos), one picture per species
-        ps = [(os.path.join(os.path.dirname(base_species_txt(b.sheets, i) or ''), 'sheet.webp'), 'CURRENT (approved)')] + [(os.path.join(b.folder(f'ab_{i}_{arm}'), 'sheet.webp'), t) for arm, t in (('A', 'A: format only'), ('B', 'B: described'), ('C', 'C: format+photos'))]
+        ps = [(os.path.join(os.path.dirname(base_species_txt(b.sheets, i) or ''), 'sheet.webp'), 'CURRENT (approved)')] + [(os.path.join(b.folder(f'ab_{i}_{arm}_r1'), 'sheet.webp'), t) for arm, t in (('A', 'A: format only'), ('B', 'B: described'), ('C', 'C: format+photos'), ('D', 'D: format+photos+geometry'))]
         if sum(os.path.exists(p) for p, _ in ps) < 2: continue
-        c = Image.new('RGB', (2800, 1060), '#222'); d = ImageDraw.Draw(c)
+        c = Image.new('RGB', (3500, 1060), '#222'); d = ImageDraw.Draw(c)
         for j, (p, t) in enumerate(ps):
             if os.path.exists(p): im = Image.open(p).convert('RGB'); im.thumbnail((680, 1020)); c.paste(im, (j * 700, 40))
             d.text((j * 700 + 8, 6), f'{i}  {t}', font=font, fill='white')
