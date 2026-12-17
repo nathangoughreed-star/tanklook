@@ -326,3 +326,4 @@
 2026-12-17T16:44:56Z run=50101785125 result=red-1 entries=1 wall_s=805
 2026-12-17T16:56:55Z run=50104880882 result=red-1 entries=1 wall_s=664
 2026-12-17T17:09:58Z run=50107397726 result=green entries=1 landed=985200e41 wall_s=731 oldest_entry_age_s=0 attempts=0
+2026-12-17T19:08:33Z run=50132122677 result=red-1 entries=1 wall_s=651
