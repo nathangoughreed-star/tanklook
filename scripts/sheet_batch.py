@@ -24,7 +24,7 @@ DEFAULT_SHEETS = 'C:/Users/nreed/fish-sheets'
 IMG_EXT = ('.png', '.jpg', '.jpeg', '.webp')
 CODE_ALPHABET = 'CDEFHJKMNPRTUVWXY'   # 17 capital letters that the OCR and the image model rarely swap with each other or with digits
 CODE_LEN = 5
-TIER_NAME = {'A': 'no approved build-B model', 'B': 'separate female look', 'C': 'albino look', 'D': 'colour / fin form (off by default)'}
+TIER_NAME = {'A': 'no approved build-B model', 'B': 'separate female look', 'C': 'albino look', 'D': 'colour / fin form (off by default)', 'E': 'A/B prompt pilot (only with --ab)'}
 DEFAULT_TIERS = 'ABC'
 FILING_LINE = ('FILING CODE (the only text allowed anywhere on the canvas; it overrides the "no labels" rule above): print exactly the five capital letters {code} once, '
                'in plain white sans-serif capitals about 2 % of the canvas height, in the top-left corner of the canvas on the black background, clear of every fish, fin and view. '
@@ -153,7 +153,26 @@ def ref_board(sheets, key):
     p = os.path.join(sheets, 'batch', 'refs', key + '-board.png'); out.save(p); return p
 
 
-def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False):
+# Nathan 2026-12-17: A/B pilot of the prompt itself. A = format only (ChatGPT decides what the fish looks like); B = today's prompt (we describe it). Three species, one sheet per arm.
+AB_SPECIES = ['angel', 'clownloach', 'neon']
+AB_FORMAT = '''Create a reference sheet of a single adult {name} ({sci}) for 3D model reconstruction.
+
+Draw the fish as you know it really looks. Its body shape, proportions, colours, markings and fins are entirely yours to decide from what you know of the real animal. Only the format below is fixed.
+
+FORMAT
+* Portrait canvas, 2:3 width-to-height ratio, pure black (#000000) background.
+* Six views in five horizontal rows, separated by empty black space. Row 4 holds two views side by side.
+* Every view shows the exact same specimen at the exact same physical scale. True orthographic views, no perspective. No labels, rulers, borders, shadows or extra objects.
+ROW 1: side view with all fins. Left flank, head pointing right, body axis horizontal, fins in a neutral resting position (do not spread them).
+ROW 2: the same side view directly below at the same scale and position, with every fin removed along its attachment line. Same body silhouette as row 1.
+ROW 3: top view of the finless body, head pointing right, aligned with row 2.
+ROW 4 left: front view of the finless body, looking at the mouth.
+ROW 4 right: the same front silhouette as flat colours with the pectoral and pelvic fins added at their attachment points. Body solid mid-grey (#808080), pectoral fins solid yellow (#FFFF00), pelvic fins solid cyan (#00FFFF). No other fins, no texture or shading.
+ROW 5: an exact recolouring of the full side view in row 1, in flat colours with no texture, shading or outlines: body mid-grey (#808080), dorsal fin red (#FF0000), anal fin green (#00FF00), caudal fin blue (#0000FF), pectoral fin yellow (#FFFF00), pelvic fin cyan (#00FFFF), eye white (#FFFFFF), background black. Put a small solid black dot where the pectoral fin attaches to the body. Leave out any colour for a fin the species does not have.
+CONSISTENCY: rows 1, 2 and 5 share the same body silhouette; rows 1 and 5 share the same full silhouette including fins; rows 2 and 3 have the same length and aligned ends; the front-view width matches the top-view width; every fin attaches at the same place in the picture and its colour map.'''
+
+
+def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False, with_ab=False):
     """The whole list (all tiers, forms included; `enabled` says whether the feeder serves it). Re-computable: same repo, same list."""
     S = read_species(root); live = json.load(open(os.path.join(root, 'src', 'data', 'fishLive.json'), encoding='utf-8'))['live']
     sold = sold_sexed(root); gaps, table = r413(root); looks = os.path.join(sheets, 'batch', 'looks'); items = []
@@ -165,7 +184,7 @@ def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False):
         r = S[base]
         items.append({'key': key, 'tier': tier, 'base': base, 'kind': kind, 'title': title, 'name': r['name'], 'sci': r['sci'], 'tl': tl,
                       'buildId': re.sub(r'[^a-z0-9]', '', key.lower()) + 'b', 'look': look, 'prompt': prompt, 'blocked': why,
-                      'enabled': tier in 'ABC' or with_forms, **kw})
+                      'enabled': (tier in 'ABC' or with_forms) if tier != 'E' else with_ab, **kw})
     for i, r in fish.items():   # A: no approved build-B look
         if i not in live: add('A', i, i, 'base', f'{r["name"]} (base model)', None, r['tl'], look='species.txt')
     def lookfile(key):
@@ -196,6 +215,12 @@ def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False):
                 cl = (f'FORM: draw the "{fm["name"]}" {axis} form of this species as hobby shops sell it (form id {fm["id"]}). '
                       + ('Colouring and pattern follow that form name; ' if axis == 'colour' else 'Fin shape follows that form name; ') + 'body proportions and fin attachment points stay as the normal fish.')
                 add('D', f'{i}_{axis}_{fm["id"]}', i, 'form', f'{fish[i]["name"]} {fm["name"]} ({axis} form)', cl, fish[i]['tl'], look='form name only (no photos yet)')
+    for i in AB_SPECIES:   # E: the pilot. No photos, no look text, no builds.
+        if i not in fish: continue
+        r = fish[i]; st = base_species_txt(sheets, i); arms = {'A': (AB_FORMAT.format(name=r['name'], sci=r['sci']), None), 'B': item_prompt(sheets, i, None)}
+        for arm, (pr, why) in arms.items():
+            items.append({'key': f'ab_{i}_{arm}', 'tier': 'E', 'base': i, 'kind': 'ab', 'title': f'A/B {r["name"]}: {"A format only" if arm == "A" else "B described (today)"}', 'name': r['name'], 'sci': r['sci'], 'tl': r['tl'],
+                          'buildId': '', 'look': 'A: none (ChatGPT decides)' if arm == 'A' else 'species.txt', 'prompt': pr if not why else None, 'blocked': why, 'enabled': with_ab, 'nophotos': True})
     codes = make_codes([x['key'] for x in items], jload(os.path.join(sheets, 'batch', 'codes.json'), {}))
     jsave(os.path.join(sheets, 'batch', 'codes.json'), codes)
     for x in items: x['code'] = codes[x['key']]
@@ -204,7 +229,7 @@ def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False):
 
 def counts(items):
     out = {}
-    for t in 'ABCD':
+    for t in 'ABCDE':
         its = [x for x in items if x['tier'] == t]
         out[t] = {'total': len(its), 'ready': sum(1 for x in its if not x['blocked']), 'blocked': sum(1 for x in its if x['blocked'])}
     return out
@@ -340,9 +365,9 @@ def sha(path):
 
 # ---------------------------------------------------------------- 4. filing
 class Batch:
-    def __init__(self, sheets=DEFAULT_SHEETS, root=ROOT, tiers=DEFAULT_TIERS, forms=False, clipboard=None, dry=False):
+    def __init__(self, sheets=DEFAULT_SHEETS, root=ROOT, tiers=DEFAULT_TIERS, forms=False, clipboard=None, dry=False, ab=False):
         self.sheets = sheets; self.root = root; self.dry = dry; self.base = os.path.join(sheets, 'batch'); os.makedirs(self.base, exist_ok=True)
-        self.tiers = tiers + ('D' if forms and 'D' not in tiers else ''); self.items = build_items(root, sheets, forms); self.by = {x['key']: x for x in self.items}
+        self.tiers = 'E' if ab else tiers + ('D' if forms and 'D' not in tiers else ''); self.items = build_items(root, sheets, forms, ab); self.by = {x['key']: x for x in self.items}
         self.codes = {x['key']: x['code'] for x in self.items}; self.state = State(os.path.join(self.base, 'state.json')); self.clipboard = clipboard; self.clipboard_image = None
         self.events = queue.Queue(); self.last = None; self.buildq = queue.Queue(); self.lock = threading.RLock(); self.inbox = os.path.join(self.base, 'inbox'); os.makedirs(self.inbox, exist_ok=True)
         os.makedirs(os.path.join(self.base, 'items'), exist_ok=True)
@@ -354,7 +379,7 @@ class Batch:
         self.state.save()
     def folder(self, key): return os.path.join(self.base, 'items', key)
     def feed_queue(self):
-        order = {t: i for i, t in enumerate('ABCD')}
+        order = {t: i for i, t in enumerate('ABCDE')}
         return [x for x in sorted(self.items, key=lambda x: (order[x['tier']], x['key'])) if x['enabled'] and x['tier'] in self.tiers and not x['blocked']
                 and self.state.get(x['key']).get('status') in ('new', None)]
     def next_item(self):
@@ -365,7 +390,7 @@ class Batch:
         with self.lock:
             x = self.next_item()
             if not x: return None
-            (self.clipboard_image or (lambda p: self.clipboard(self.prompt_for(x))))(ref_board(self.sheets, x['key']))   # photos first; the prompt follows after the paste (recopy)
+            (self.clipboard_image if self.clipboard_image and not x.get('nophotos') else (lambda p: self.clipboard(self.prompt_for(x))))(None if x.get('nophotos') else ref_board(self.sheets, x['key']))   # photos first; the prompt follows after the paste (recopy)
             self.state.issue(x['key'], x['code']); self.last = x['key']; return x
     def recopy(self):
         with self.lock:
@@ -528,6 +553,7 @@ class Builder(threading.Thread):
         while not self.stop.is_set():
             try: key = self.b.buildq.get(timeout=1)
             except queue.Empty: continue
+            if self.b.by.get(key, {}).get('tier') == 'E': continue   # the A/B pilot is judged by eye, never built
             self.b.state.set(key, status='building'); self.b.write_status(); say(f'building {key} ...')
             try: r = self.fn(self.b, key); say(f'built {key}: {"ok" if r.get("ok") else "FAILED"} {r.get("checks", "")}')
             except Exception as e: self.b.state.set(key, status='failed'); say(f'build error {key}: {e}')
@@ -566,7 +592,8 @@ def run_gui(b, downloads):
         try: x = b.issue_next()
         except Exception as e: msg.set(f'CLIPBOARD ERROR: {e}'); return
         
-        if x: sq.ctrl_v_pressed(); swap.update(wait=True, at=None)
+        if x and not x.get('nophotos'): sq.ctrl_v_pressed(); swap.update(wait=True, at=None)
+        if x and x.get('nophotos'): msg.set(f'PROMPT copied: {x["title"]}  [{x["code"]}]. NEW chat: Ctrl+V, Enter'); refresh(); return
         msg.set(f'PHOTOS of {x["title"]} copied. NEW chat: Ctrl+V, wait for the beep, Ctrl+V again (prompt), Enter' if x else 'Nothing left to issue.'); refresh()
     def again():
         swap.update(wait=False, at=None); x = b.recopy(); msg.set(f'PROMPT of {x["title"]} copied: Ctrl+V, Enter' if x else 'nothing issued yet'); refresh()
@@ -726,6 +753,14 @@ def scan(b):
         for i, (p, t) in enumerate(((cur, 'CURRENT ' + x['base']), (new, 'NEW ' + x['key'] + '  ' + flag))):
             im = Image.open(p).convert('RGB'); im.thumbnail((680, 1020)); c.paste(im, (i * 700, 40)); d.text((i * 700 + 8, 6), t, font=font, fill='white')
         c.save(os.path.join(out, x['key'] + '.png'))
+    for i in AB_SPECIES:   # the pilot: approved sheet | A (format only) | B (described), one picture per species
+        ps = [(os.path.join(os.path.dirname(base_species_txt(b.sheets, i) or ''), 'sheet.webp'), 'CURRENT (approved)')] + [(os.path.join(b.folder(f'ab_{i}_{arm}'), 'sheet.webp'), t) for arm, t in (('A', 'A: format only'), ('B', 'B: described'))]
+        if sum(os.path.exists(p) for p, _ in ps) < 2: continue
+        c = Image.new('RGB', (2100, 1060), '#222'); d = ImageDraw.Draw(c)
+        for j, (p, t) in enumerate(ps):
+            if os.path.exists(p): im = Image.open(p).convert('RGB'); im.thumbnail((680, 1020)); c.paste(im, (j * 700, 40))
+            d.text((j * 700 + 8, 6), f'{i}  {t}', font=font, fill='white')
+        c.save(os.path.join(out, f'ab_{i}.png'))
     L = ['# Accuracy scan: new sheet against the current model sheet', '', 'Change in share of body: depth, fin areas, tail length. Colour = 0 same .. 1 nothing in common. The numbers only find look-alikes; the written look is checked by eye.', '',
          '| item | depth | dorsal | anal | tail | tail length | colour | flag |', '|---|---|---|---|---|---|---|---|']
     for k, ch, col, f in rows: L.append(f'| {k} | ' + ' | '.join(f'{ch[n]:+.0%}' if n in ch else '-' for n in ('depth', 'dorsal', 'anal', 'tail', 'tail_len')) + f' | {col:.2f} | {f} |')
@@ -744,16 +779,16 @@ def redo(b, key):
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('cmd', nargs='?', default='run', choices=['run', 'list', 'status', 'file', 'ocr-check', 'dry-run', 'scan', 'redo'])
     ap.add_argument('args', nargs='*'); ap.add_argument('--sheets', default=DEFAULT_SHEETS); ap.add_argument('--downloads', default=os.path.join(os.path.expanduser('~'), 'Downloads'))
-    ap.add_argument('--forms', action='store_true', help='also serve tier D (colour / fin forms): only after every base model is approved'); ap.add_argument('--n', type=int, default=30)
+    ap.add_argument('--forms', action='store_true', help='also serve tier D (colour / fin forms): only after every base model is approved'); ap.add_argument('--n', type=int, default=30); ap.add_argument('--ab', action='store_true', help='serve ONLY the A/B prompt pilot (tier E, 3 species x 2 arms)')
     a = ap.parse_args(argv); sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     if a.cmd == 'dry-run': sys.exit(0 if dry_run() else 1)
     if a.cmd == 'ocr-check': ocr_check(a.sheets, a.n); return
     if a.cmd == 'list':
-        items = build_items(ROOT, a.sheets, a.forms); c = counts(items); p = write_missing_md(items, a.sheets)
-        for t in 'ABCD': print(f'tier {t} {TIER_NAME[t]}: {c[t]["total"]} (ready {c[t]["ready"]}, held {c[t]["blocked"]})')
+        items = build_items(ROOT, a.sheets, a.forms, a.ab); c = counts(items); p = write_missing_md(items, a.sheets)
+        for t in 'ABCDE': print(f'tier {t} {TIER_NAME[t]}: {c[t]["total"]} (ready {c[t]["ready"]}, held {c[t]["blocked"]})')
         print(f'{sum(1 for x in items if x["enabled"] and not x["blocked"])} prompts ready to serve now (forms {"on" if a.forms else "off"}). Written: {p}'); return
     if a.cmd in ('status', 'file', 'scan', 'redo'):
-        b = Batch(a.sheets, ROOT, forms=a.forms)
+        b = Batch(a.sheets, ROOT, forms=a.forms, ab=a.ab)
         if a.cmd == 'file':
             if len(a.args) != 2: sys.exit('usage: sheet_batch.py file <image> <item key>')
             print(b.file_from_inbox(os.path.abspath(a.args[0]), a.args[1])); b.write_status(); return
@@ -762,7 +797,7 @@ def main(argv):
             for k in a.args: print(redo(b, k))
             b.write_status(); return
         print(open(b.write_status(), encoding='utf-8').read()); return
-    require_worktree(); single_instance(a.sheets); b = Batch(a.sheets, ROOT, forms=a.forms); b.write_missing = write_missing_md(b.items, a.sheets)
+    require_worktree(); single_instance(a.sheets); b = Batch(a.sheets, ROOT, forms=a.forms, ab=a.ab); b.write_missing = write_missing_md(b.items, a.sheets)
     c = counts(b.items); say('missing models: ' + ', '.join(f'{t} {c[t]["ready"]} ready / {c[t]["blocked"]} held' for t in 'ABCD') + f'.  Window opens; Ctrl+Alt+N = next prompt. Watching {a.downloads}')
     run_gui(b, a.downloads)
 

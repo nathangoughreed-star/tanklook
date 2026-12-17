@@ -65,6 +65,14 @@ class T(unittest.TestCase):
         b2 = os.path.join(self.sheets, 'batch', 'refs', 'cpd_female'); shutil.rmtree(b2); self.assertIn('reference photos', {i['key']: i for i in sb.build_items(sb.ROOT, self.sheets)}['cpd_female']['blocked'])
         got = []; self.b.clipboard_image = got.append; i = self.b.next_item()
         if i['key'] != 'cpd_female': self.b.issue_next(); self.assertEqual(Image.open(got[0]).height, 800); self.b.recopy(); self.assertIn(i['code'], self.clip['text'])
+    def test_ab_pilot(self):   # Nathan 2026-12-17: A = format only, B = today's described prompt; only served with --ab, never built
+        items = {i['key']: i for i in sb.build_items(sb.ROOT, self.sheets, False, True) if i['tier'] == 'E'}; self.assertEqual(len(items), 6)
+        for sp in sb.AB_SPECIES:
+            A, B = items[f'ab_{sp}_A'], items[f'ab_{sp}_B']; self.assertTrue(A['enabled'] and A['nophotos'] and A['prompt'])
+            for w in ('silver', 'stripe', 'bar ', '%', 'compressed'): self.assertNotIn(w, A['prompt'].lower())
+            self.assertIn('MASTER GEOMETRY', B['prompt']) if B['prompt'] else None; self.assertNotIn('REFERENCE PHOTOS', A['prompt'] + (B['prompt'] or ''))
+        self.assertFalse(any(i['enabled'] for i in sb.build_items(sb.ROOT, self.sheets) if i['tier'] == 'E'))
+        self.assertEqual(sb.Batch(self.sheets, sb.ROOT, ab=True).tiers, 'E')
     def test_sex_rule(self):   # Nathan 2026-12-17: only shape / colour dimorphism gets a sheet; the sheet is the sex the model does not show
         keys = {x['key'] for x in self.b.items}; held = {x['key'] for x in self.b.items if x['blocked']}
         self.assertIn('auratus_male', keys); self.assertNotIn('auratus_female', keys); self.assertIn('clownkilli_female', held)   # no written look: held, never a pasted research row
