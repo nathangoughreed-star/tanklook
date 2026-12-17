@@ -1988,12 +1988,12 @@
     },
     "R251": {
       "next": "claude",
-      "state": "executing",
-      "stage": "implementing",
-      "blocker": null,
-      "verified": "2026-12-17T17:30:00Z",
+      "state": "background",
+      "stage": "verifying",
+      "blocker": "merge train, then live; then Nathan look",
+      "verified": "2026-12-17T19:20:00Z",
       "objective": "OBJ-behavior",
-      "action": "Reopened 12-17: Nathan says fish still vibrate in place near hardscape (first report 12-01, BH2 fix since). C46 lane R251-2: reproduce, find the avoidance/pushout oscillation, fix with a regression test, queue; Nathan accepts on a live look.",
+      "action": "R251-2 queued as ready/r251-2-bda55c71a (not merged/live). Cause: limit cycle in settle() vs collide() in src/behavior/tailSim.ts for hover rests inside body clearance. Fix: learned push offset + give up a spot more than 0.3 body lengths inside geometry. Reversals per near-second: kribensis 13.07 to 0.99, angel 3.49 to 1.62, gudgeon 0.40 to 0.01, betta 0.15 to 0.02; tests behaviorRestJitter (new), behaviorJitter, behaviorHitbox, lo1CoryCollide pass; full suite not run. Residual angel buzz about 0.2 mm; free-swimming and panda cory not changed. Acceptance = Nathan live look at resting kribensis and angels near rock and wood.",
       "evidence": [
         "research/requests.md R251"
       ]
