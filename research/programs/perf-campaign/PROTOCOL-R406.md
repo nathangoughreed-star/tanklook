@@ -1,0 +1,23 @@
+# R406 responsiveness protocol (declared 2026-12-17, BEFORE any R406 data was collected)
+
+Status labels in results: measured / estimate / hypothesis. Unresolved is never read as equivalent. Plan source: `R406-test-plan.md` (T1-T4, fixes a-c), `R406-trace-triage.md`.
+Not an exclusive window: other sessions run on this PC. This protocol therefore (1) records ambient CPU/GPU before and during every run and (2) judges only effects that are large relative to the A/A spread measured in the same session.
+
+## Method
+- Harness: `scripts/r406-run.mjs` (new, harness-only, no app edit). One job = one fresh headless Edge profile (hardware GPU, `--use-angle=d3d11`, vsync/frame cap off as po1-bench), 1050x850, DPR 1, seeded Math.random, one page, run through `scripts/lowprio.ps1` (BelowNormal, one heavy job at a time). Production bundle built with `VITE_GB_HANDLE=1` (minified; class-method names survive). Probes injected by CDP before page load: long tasks + long-animation-frame, rAF frame intervals, WebGL link/compile/introspection call timing, `toDataURL` count/ms/size/caller, `buildAndLink`/`hitTest0`/`handleAt`/`standAt`/`roam.update`/`cling.update`/`crawl.update` timing.
+- Per run recorded: full 40-char SHA of the tree that produced the dist, dist name, scene file + fish/item counts, `UNMASKED_RENDERER` (run FAILS unless it matches /Arc/, the Intel Arc iGPU; the RTX is not selected), user agent, ambient from `typeperf` (total CPU %, GPU 3D per adapter) 10 s before and during the run (`scripts/ambient.mjs`).
+- Scenes: derived copies of `src/examples/bench-stress.json` (fish list truncated to N = 0/5/20/50, items kept), `research/visual/vf0/scenes/photo-60t.json` (stand shown, 2 fish, 21 items), `src/examples/planted.json` (45 fish, 56 items).
+
+## Statistics and stopping rules (fixed; no run added or dropped because of its result)
+- Level statistics are per-run values (median, p95, p99, max, counts); across runs: mean and 95 % two-sided Student t interval over run-level values (df = n-1). Matched before/after: paired by round, ABBA order, interval on the paired differences. A/A (same dist, two arms) in every matched comparison gives the noise width; an effect counts only if its interval excludes 0 AND is larger than the A/A half-width.
+- T1 hover: n = 5 fresh runs per scene; per run 300 real CDP mouse moves (16 ms pitch) plus 200 in-page direct calls of `hitTest0` and `handleAt`; first 20 moves and first 20 direct calls discarded (JIT warm-up). Statistic: per-run median ms per call (and p95). 
+- T2 `toDataURL` per full build: n = 3 fresh runs per fish count (0, 5, 20, 50); count and summed ms during load to first usable frame (counts are deterministic and exact; ms has t interval); slope per fish by least squares over the 12 runs. First (cold) load of each dist is a discarded warm-up.
+- T3 link time by edit type: n = 3 fresh runs; edits applied in a fixed order after settle (substrate type, substrate show off/on, move an item, add a fish; quality-level change only if reachable without app edits); statistic: summed and max ms in `linkProgram`/`getProgramParameter`/`getProgramInfoLog`/`getShaderInfoLog`/`compileShader` per edit, long tasks per edit, `viewer.lastBuild` per edit. Descriptive; n = 3, so intervals are wide and labelled exploratory.
+- T4 swim field: ms per `roam.update` (steady state median vs max in the 2 s after each edit type), `worldKey` stringify cost by in-page microbench (1,000 calls). n = 3 runs.
+- Before/after (fixes a, b): arms A1 (baseline dist), B (fix dist), A2 (baseline again, the A/A control); 6 rounds, arm order rotated per round (ABBA-style counterbalance), one discarded warm-up round per dist. Metrics per run: time to first rendered / first usable frame (cold load), long-task counts >50/100/500 ms and max, frame interval p50/p95/p99/max over the 5 s after usable, `toDataURL` count/ms, per-move hover ms. Pixel check: canvas readback (PNG hash) of a settled, frozen-time frame in each arm must be identical (fx time frozen, swim/sway off) and `hitTest0` results over a fixed 40-point grid must be identical.
+- Time limit: an item that would exceed about 20 minutes is skipped and said so.
+- Ambient is recorded, not gated. Flag runs with pre-window CPU > 25 % or Intel GPU 3D > 10 %; the costs here are tens to thousands of ms of main-thread CPU so moderate ambient matters little, but it is reported with each result.
+- Resolution: unresolved (interval includes 0 or wider than the A/A half-width) is reported as unresolved, never as no effect.
+
+## Queue rule
+Only a fix that is behavior- and pixel-identical, covered by a test, and measured as an improvement with an interval excluding 0 is queued. Anything else stays on a branch. No default flipped.
