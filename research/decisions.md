@@ -6,6 +6,7 @@ Seeded 2026-12-03 from HANDOFF.md, which records these second-hand (coordinator 
 
 | Date | Nathan's words | Scope | Source | Status |
 |---|---|---|---|---|
+| 12-17 | "Default for royal gramma now (Royal grammas move the new way for everyone; the flag stays as an off switch.)" (sheet answer D-20261217194031-t1pn7x to R409-gramma-default) | Royal gramma goes live on the new behavior system (src/data/behaviorLive.json, first species); off switch `?bhsp=none` | sheet, event D-20261217194031-t1pn7x | built by C46, queued with this row |
 | 12-17 | "I like the new movement" (sheet answer D-20261217182341-dwy34d to R379: does the panda cory with ?bhsp=pandacory look calmer and right) | R379 calm tuning accepted: fold the calm tuning into species.json with a parity test (PIPELINE step 13); no default changed by this answer beyond that fold | sheet, event D-20261217182341-dwy34d | recorded; fold queued as backlog work for a lane when capacity allows |
 | 12-17 | "it works." (sheet answer D-20261217182341-5di5ps to R393-PHONE: offline mode on his real Android phone) | R393 phone offline check passed | sheet, event D-20261217182341-5di5ps | recorded; R393-PHONE closed |
 | 12-17 | "Go with the recommendation: Accept C4 as built; it stays behind ?keeptree and is not a default." (sheet answer D-20261217182341-omgmr1 to R386-C4) | R386 stage C4 accepted; stays behind ?keeptree, not a default. Default-on is a separate, unasked decision | sheet, event D-20261217182341-omgmr1 | recorded; R386 accepted at C4 |

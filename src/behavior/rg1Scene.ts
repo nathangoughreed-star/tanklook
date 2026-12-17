@@ -1,4 +1,4 @@
-// R409 royal gramma pilot review tank, `?scene=rg1` (never saved; lazy). Legacy sim: `?scene=rg1`. Flagged: `?scene=rg1&bhsp=royalgramma` (default off everywhere else).
+// R409 royal gramma pilot review tank, `?scene=rg1` (never saved; lazy). New behavior (live for every visitor since 2026-12-17): `?scene=rg1`. Legacy sim: `?scene=rg1&bhsp=none`.
 // 36 x 18 x 16 in, 2 in of aragonite, one cave (coconut) and one rock pile with crevices, three royal grammas (two compete for the cave; the rock pile is the second home).
 import { bareSetup, defaultScene } from '../scene/defaults';
 import { makeItem } from '../scene/items';

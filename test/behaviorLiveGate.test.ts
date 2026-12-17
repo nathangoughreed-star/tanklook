@@ -17,9 +17,9 @@ const specs: SwimmerSpec[] = S.fish.filter(f => f.species !== 'bristlenose').map
   return { id: f.id, len, zone: 'water', band: [0.1, 0.9], kind: f.species, tall: len * 0.2, home: { x: f.x, y: f.y, z: -f.depth, yaw: 0, pitch: 0, roll: 0 } } as SwimmerSpec;
 });
 describe('behavior go-live gate (R322)', () => {
-  it('ships empty: no species is live, so no visitor runs the new system', () => {
-    expect(Object.keys(behaviorLive.live)).toEqual([]);
-    for (const k of Object.keys(BH_SPECIES)) expect(bhOnFor(k)).toBe(false);
+  it('only the species Nathan approved are live', () => {
+    expect(Object.keys(behaviorLive.live)).toEqual(['royalgramma']);
+    for (const k of Object.keys(BH_SPECIES)) expect(bhOnFor(k)).toBe(k === 'royalgramma');
     expect(bhOnFor(undefined)).toBe(false);
   });
   it('gate off: the mixed sim poses equal today\'s sim frame for frame (pilots included)', () => {
@@ -49,8 +49,10 @@ describe('behavior go-live gate (R322)', () => {
       expect(bhParams('?scene=bh1&bhsp=none').on).toBe(false);
       expect(bhParams('?bh&bhsp=pandacory').on).toBe(true);
     });
-    it('without the param every species is off; with it only the named one is on', () => {
+    it('without the param only live species are on; with it only the named one is, and none switches live species off', () => {
       vi.stubGlobal('location', { search: '' });
+      for (const k of Object.keys(BH_SPECIES)) expect(bhOnFor(k)).toBe(k === 'royalgramma');
+      vi.stubGlobal('location', { search: '?bhsp=none' });
       for (const k of Object.keys(BH_SPECIES)) expect(bhOnFor(k)).toBe(false);
       vi.stubGlobal('location', { search: '?bhsp=pandacory' });
       expect(bhOnFor('pandacory')).toBe(true);
