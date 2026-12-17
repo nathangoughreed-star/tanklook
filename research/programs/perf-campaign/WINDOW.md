@@ -16,3 +16,4 @@ Closed 2026-12-17 (CST morning). Done: P0, P1, P2, P3 inventory plus fishu and g
 - Wait rule: background watcher scripts/quiet-watch.mjs, quiet = 10 consecutive 30 s blocks (5 min) with CPU mean <= 12 % and GPU 3D <= 5 %; gives up after 2 h (then dashboard decision and release). Log: data/w2/quiet-watch.json.
 - Usage at open: weekly 83 %, 5-hour 13 %. Stop rule: 5-hour > 85 % or weekly > 95 %.
 - Disposition checked at open (origin/main build 6283): ready/worktree-agent-acc8919a6ab77b44b-106c86f93 LANDED (175c04599), ready/worktree-agent-aca84a725e19380b5-4cce865db LANDED (030482b0c), ready/c45-c5286b511 LANDED (226531d67).
+- Window 2 END 2026-12-17T23:41Z: quiet reached after 48 min; T5, T6, T4 run, T3 failed twice (launcher), results in W2.md. Hold released by one message each to Coordinator 9 and the SWP/QA coordinator; no benchmark process left (stale T3 headless Edge trees killed by profile name).
