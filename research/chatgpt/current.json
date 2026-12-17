@@ -1820,7 +1820,7 @@
       "tier": 1,
       "blocker": null,
       "verified": "2026-12-16T17:26:22Z",
-      "action": "Replacement looks for the deleted female/albino forms; not started; sheets wait until base models are approved. Female looks only for species SOLD_BY marks sexed; albino looks only for species commonly sold albino (Nathan 12-17); 7 held species checked, see research/programs/R397-albino-sold-check.md; C45 assigns when the base-model rule lifts"
+      "action": "Replacement looks for the deleted female/albino forms; not started; sheets wait until base models are approved. Female looks for species SOLD_BY marks sexed OR that are significantly sexually dimorphic (Nathan 12-17, R413); albino looks only for species commonly sold albino (Nathan 12-17); 7 held species checked, see research/programs/R397-albino-sold-check.md; C45 assigns when the base-model rule lifts"
     },
     "R399": {
       "next": "claude",
@@ -1945,6 +1945,20 @@
       "action": "Triage DF09 caustics on substrate cross-section, DF10 CO2 bubble speed, DF11 leaf kinks at glass",
       "note": "Dogfooding DF09, DF10, DF11",
       "objective": "OBJ-visual-realism"
+    },
+    "R413": {
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T17:00:00Z",
+      "decision": "optional",
+      "action": "Sex differentiation only where sold by sex or significantly dimorphic; dimorphic species keep two models (Nathan 12-17). Open: whether Male/Female rows, Sex buttons and default split go for unsexed-sold, non-dimorphic species; ticket R413-Q2",
+      "evidence": [
+        "research/decisions.md 12-17",
+        "research/programs/sex-differentiation-audit-2026-12-17.md"
+      ]
     },
     "R412": {
       "next": "claude",
