@@ -26,11 +26,11 @@ const out = { fails, scenes: {} }, md = ['# P4 harness A summary (GPU timer vali
 for (const [scene, rs0] of Object.entries(runs)) {
   const rs = rs0.filter(r => r.ok), conds = Object.keys(rs[0]?.o ?? {}).filter(c => c !== 'all');
   const row = { n: rs.length, gpuValidMean: r2(mean(rs.map(r => r.valid))), gpuValidMin: r2(Math.min(...rs.map(r => r.valid))), sha: rs[0]?.sha, canvas: rs[0]?.canvas, inventory: rs[0]?.inv, ctrlGpu: ci(rs.map(r => r.o.all.gpu)), ctrlCpu: ci(rs.map(r => r.o.all.cpu)), ctrlCalls: rs[0]?.o.all.calls, ctrlTris: rs[0]?.o.all.tris, conds: {} };
-  const aaG = ci(rs.map(r => r.o.all.gpu - r.o.AA.gpu)), aaC = ci(rs.map(r => r.o.all.cpu - r.o.AA.cpu));
+  const dn = (a, b) => (a == null || b == null ? null : a - b), aaG = ci(rs.map(r => dn(r.o.all.gpu, r.o.AA.gpu))), aaC = ci(rs.map(r => r.o.all.cpu - r.o.AA.cpu));
   row.aa = { gpu: aaG, cpu: aaC };
   for (const c of conds) {
     if (c === 'AA') continue;
-    const g = ci(rs.map(r => r.o.all.gpu - r.o[c].gpu)), p = ci(rs.map(r => r.o.all.cpu - r.o[c].cpu));
+    const g = ci(rs.map(r => dn(r.o.all.gpu, r.o[c].gpu))), p = ci(rs.map(r => r.o.all.cpu - r.o[c].cpu));
     const v = (x, a) => x.mean == null ? 'GPU not measured (timer invalid)' : (a.lo > 0 || a.hi < 0) ? 'control biased' : (x.lo > 0 || x.hi < 0) ? (Math.abs(x.mean) < a.half ? 'resolved sign, below A/A resolution' : 'resolved') : 'unresolved';
     row.conds[c] = { gpuSaving: g, cpuSaving: p, gpuPct: g.mean == null ? null : r2(100 * g.mean / row.ctrlGpu.mean), cpuPct: r2(100 * p.mean / row.ctrlCpu.mean), calls: rs[0].o[c].calls, tris: rs[0].o[c].tris, active: rs[0].o[c].calls !== rs[0].o.all.calls || rs[0].o[c].tris !== rs[0].o.all.tris || /^fx:/.test(c), gpuVerdict: v(g, aaG), cpuVerdict: v(p, aaC) };
   }

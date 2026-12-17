@@ -9,8 +9,9 @@ import { fileURLToPath } from 'node:url';
 import { startAmbient, summarize } from './ambient.mjs';
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
 const PAIRS = +opt('pairs', 12), SMOKE = argv.includes('--smoke'), ROUNDS = SMOKE ? 0 : +opt('rounds', 6), OUT = opt('out', 'research/programs/perf-campaign/data/p4/build'), SEED = 20261217, PRE_MS = 20_000;
-const SCENES = { fig1: 'research/visual/er1/scenes/fig1.json', 'betta-bowl': 'src/examples/betta-bowl.json', 'photo-60t': 'research/visual/vf0/scenes/photo-60t.json', 'bench-stress': 'src/examples/bench-stress.json' };
-const SETS = 'default@default;AA@default;contact@-contact;ground@-ground;embed@-embed;variety@-variety;roomlook@-roomtex,-roomform,-roomwood,-roomsoft,-noink,-roomcontact,-roomlight,-sheen;fxnone@none';
+const ALLSCENES = { fig1: 'research/visual/er1/scenes/fig1.json', 'betta-bowl': 'src/examples/betta-bowl.json', 'photo-60t': 'research/visual/vf0/scenes/photo-60t.json', 'bench-stress': 'src/examples/bench-stress.json' };
+const SCENES = Object.fromEntries(Object.entries(ALLSCENES).filter(([k]) => opt('scenes', Object.keys(ALLSCENES).join(',')).split(',').includes(k))); // --scenes a,b: harness-B subset (bench-stress exhausts the dev server's memory after ~100 rebuilds, see PROTOCOL-P4 D3)
+const SETS = 'default@default;AA@default;contact@+-contact;ground@+-ground;embed@+-embed;variety@+-variety;roomlook@+-roomtex,-roomform,-roomwood,-roomsoft,-noink,-roomcontact,-roomlight,-sheen;fxnone@none'; // '+list' = that list applied over the page's defaults (vf-shots fxOf); WITHOUT the '+' a spec is applied over `none` (first launch, data/p4/build-invalid-specs)
 const sh = c => execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function rng(seed) { let a = seed; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }

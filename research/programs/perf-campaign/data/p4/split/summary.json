@@ -1,115 +1,601 @@
 {
- "fails": [
-  {
-   "f": "run-bench-stress-r1.json.gz",
-   "why": [
-    "timer valid 0.81"
-   ]
-  },
-  {
-   "f": "run-bench-stress-r2.json.gz",
-   "why": [
-    "timer valid 0.77"
-   ]
-  },
-  {
-   "f": "run-bench-stress-r3.json.gz",
-   "why": [
-    "timer valid 0.89"
-   ]
-  },
-  {
-   "f": "run-bench-stress-r4.json.gz",
-   "why": [
-    "timer valid 0.78"
-   ]
-  },
-  {
-   "f": "run-bench-stress-r5.json.gz",
-   "why": [
-    "timer valid 0.86"
-   ]
-  },
-  {
-   "f": "run-bench-stress-r6.json.gz",
-   "why": [
-    "timer valid 0.81"
-   ]
-  },
-  {
-   "f": "run-photo-60t-r1.json.gz",
-   "why": [
-    "timer valid 0.00"
-   ]
-  },
-  {
-   "f": "run-photo-60t-r2.json.gz",
-   "why": [
-    "timer valid 0.00"
-   ]
-  },
-  {
-   "f": "run-photo-60t-r3.json.gz",
-   "why": [
-    "timer valid 0.00"
-   ]
-  },
-  {
-   "f": "run-photo-60t-r4.json.gz",
-   "why": [
-    "timer valid 0.00"
-   ]
-  },
-  {
-   "f": "run-photo-60t-r5.json.gz",
-   "why": [
-    "timer valid 0.00"
-   ]
-  },
-  {
-   "f": "run-photo-60t-r6.json.gz",
-   "why": [
-    "timer valid 0.00"
-   ]
-  }
- ],
+ "fails": [],
  "scenes": {
   "bench-stress": {
-   "n": 0,
+   "n": 6,
+   "gpuValidMean": 0.82,
+   "gpuValidMin": 0.77,
+   "sha": "a8611074b97149ebec47eb778e7d7eb348e5db03",
+   "canvas": [
+    1123,
+    822
+   ],
+   "inventory": {
+    "unflagged:Mesh:MeshBasicMaterial": {
+     "meshes": 97,
+     "tris": 526800,
+     "names": [
+      "roomContact"
+     ]
+    },
+    "unflagged:LineSegments:LineBasicMaterial": {
+     "meshes": 7,
+     "tris": 50.666666666666664,
+     "names": []
+    },
+    "unflagged:Mesh:ShaderMaterial": {
+     "meshes": 140,
+     "tris": 710146,
+     "names": []
+    },
+    "sub+post": {
+     "meshes": 3,
+     "tris": 11526,
+     "names": []
+    },
+    "post": {
+     "meshes": 14,
+     "tris": 497720,
+     "names": []
+    },
+    "room": {
+     "meshes": 14,
+     "tris": 9918,
+     "names": []
+    },
+    "solid": {
+     "meshes": 30,
+     "tris": 344826,
+     "names": []
+    },
+    "plants": {
+     "meshes": 260,
+     "tris": 2715688,
+     "names": []
+    },
+    "sub": {
+     "meshes": 1,
+     "tris": 46080,
+     "names": []
+    },
+    "fish": {
+     "meshes": 1689,
+     "tris": 3394686,
+     "names": []
+    },
+    "card": {
+     "meshes": 5,
+     "tris": 10,
+     "names": []
+    },
+    "glow": {
+     "meshes": 1,
+     "tris": 12480,
+     "names": []
+    }
+   },
    "ctrlGpu": {
-    "n": 0,
-    "mean": null,
-    "half": null,
-    "lo": null,
-    "hi": null
+    "n": 6,
+    "mean": 41.68,
+    "half": 2.68,
+    "lo": 39.01,
+    "hi": 44.36
    },
    "ctrlCpu": {
-    "n": 0,
-    "mean": null,
-    "half": null,
-    "lo": null,
-    "hi": null
+    "n": 6,
+    "mean": 40.66,
+    "half": 4.1,
+    "lo": 36.55,
+    "hi": 44.76
    },
-   "conds": {},
+   "ctrlCalls": 2282,
+   "ctrlTris": 8281160,
+   "conds": {
+    "hide:unflagged:Mesh:MeshBasicMaterial": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 2.91,
+      "half": 1.63,
+      "lo": 1.29,
+      "hi": 4.54
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.26,
+      "half": 2.72,
+      "lo": -2.47,
+      "hi": 2.98
+     },
+     "gpuPct": 6.98,
+     "cpuPct": 0.64,
+     "calls": 2213,
+     "tris": 7754386,
+     "active": true,
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:unflagged:LineSegments:LineBasicMaterial": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": -0.42,
+      "half": 0.96,
+      "lo": -1.38,
+      "hi": 0.54
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.1,
+      "half": 3.65,
+      "lo": -3.75,
+      "hi": 3.55
+     },
+     "gpuPct": -1.01,
+     "cpuPct": -0.25,
+     "calls": 2275,
+     "tris": 8281160,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:unflagged:Mesh:ShaderMaterial": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 0.54,
+      "half": 1.03,
+      "lo": -0.49,
+      "hi": 1.57
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.5,
+      "half": 2.73,
+      "lo": -3.23,
+      "hi": 2.23
+     },
+     "gpuPct": 1.3,
+     "cpuPct": -1.23,
+     "calls": 2142,
+     "tris": 7571014,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:sub+post": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 0.76,
+      "half": 1.2,
+      "lo": -0.44,
+      "hi": 1.96
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -1.13,
+      "half": 3.18,
+      "lo": -4.32,
+      "hi": 2.05
+     },
+     "gpuPct": 1.82,
+     "cpuPct": -2.78,
+     "calls": 2279,
+     "tris": 8269634,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:post": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 1.59,
+      "half": 1.44,
+      "lo": 0.16,
+      "hi": 3.03
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.52,
+      "half": 3.97,
+      "lo": -3.44,
+      "hi": 4.49
+     },
+     "gpuPct": 3.81,
+     "cpuPct": 1.28,
+     "calls": 2268,
+     "tris": 7783440,
+     "active": true,
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:room": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 0.17,
+      "half": 1.2,
+      "lo": -1.03,
+      "hi": 1.36
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.45,
+      "half": 2.82,
+      "lo": -3.27,
+      "hi": 2.37
+     },
+     "gpuPct": 0.41,
+     "cpuPct": -1.11,
+     "calls": 2268,
+     "tris": 8271242,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:solid": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 5.17,
+      "half": 1.38,
+      "lo": 3.79,
+      "hi": 6.55
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 1.57,
+      "half": 2.52,
+      "lo": -0.94,
+      "hi": 4.09
+     },
+     "gpuPct": 12.4,
+     "cpuPct": 3.86,
+     "calls": 2252,
+     "tris": 7936334,
+     "active": true,
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:sub": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 0.25,
+      "half": 1.44,
+      "lo": -1.19,
+      "hi": 1.69
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 1.52,
+      "half": 2.83,
+      "lo": -1.31,
+      "hi": 4.36
+     },
+     "gpuPct": 0.6,
+     "cpuPct": 3.74,
+     "calls": 2281,
+     "tris": 8235080,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:card": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 0.49,
+      "half": 1.61,
+      "lo": -1.11,
+      "hi": 2.1
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.27,
+      "half": 1.53,
+      "lo": -1.8,
+      "hi": 1.27
+     },
+     "gpuPct": 1.18,
+     "cpuPct": -0.66,
+     "calls": 2247,
+     "tris": 8235040,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:glow": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": -0.49,
+      "half": 1.05,
+      "lo": -1.54,
+      "hi": 0.56
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.84,
+      "half": 3.18,
+      "lo": -4.02,
+      "hi": 2.34
+     },
+     "gpuPct": -1.18,
+     "cpuPct": -2.07,
+     "calls": 2282,
+     "tris": 8281160,
+     "active": false,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:fish": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 9.71,
+      "half": 1.73,
+      "lo": 7.97,
+      "hi": 11.44
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 30.93,
+      "half": 3.15,
+      "lo": 27.77,
+      "hi": 34.08
+     },
+     "gpuPct": 23.3,
+     "cpuPct": 76.07,
+     "calls": 436,
+     "tris": 4169706,
+     "active": true,
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "resolved"
+    },
+    "hide:plants": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 16.36,
+      "half": 2.17,
+      "lo": 14.19,
+      "hi": 18.52
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 2.43,
+      "half": 3.47,
+      "lo": -1.04,
+      "hi": 5.9
+     },
+     "gpuPct": 39.25,
+     "cpuPct": 5.98,
+     "calls": 2022,
+     "tris": 5565472,
+     "active": true,
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:other": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 12.52,
+      "half": 1.05,
+      "lo": 11.47,
+      "hi": 13.57
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 2.22,
+      "half": 3.54,
+      "lo": -1.32,
+      "hi": 5.76
+     },
+     "gpuPct": 30.04,
+     "cpuPct": 5.46,
+     "calls": 1969,
+     "tris": 6088050,
+     "active": true,
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:fish+plants": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 26.24,
+      "half": 2.26,
+      "lo": 23.98,
+      "hi": 28.5
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 32.77,
+      "half": 3.28,
+      "lo": 29.49,
+      "hi": 36.06
+     },
+     "gpuPct": 62.96,
+     "cpuPct": 80.6,
+     "calls": 176,
+     "tris": 1454018,
+     "active": true,
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "resolved"
+    },
+    "hide:everything": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 41.34,
+      "half": 2.66,
+      "lo": 38.67,
+      "hi": 44
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 34.56,
+      "half": 3.51,
+      "lo": 31.05,
+      "hi": 38.06
+     },
+     "gpuPct": 99.18,
+     "cpuPct": 85,
+     "calls": 34,
+     "tris": 13716,
+     "active": true,
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "resolved"
+    },
+    "fx:caustics": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 0.15,
+      "half": 1.87,
+      "lo": -1.72,
+      "hi": 2.02
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.71,
+      "half": 1.92,
+      "lo": -1.21,
+      "hi": 2.62
+     },
+     "gpuPct": 0.36,
+     "cpuPct": 1.75,
+     "calls": 2282,
+     "tris": 8281160,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "fx:shadows": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": 4.07,
+      "half": 0.4,
+      "lo": 3.67,
+      "hi": 4.48
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.29,
+      "half": 4.51,
+      "lo": -4.81,
+      "hi": 4.22
+     },
+     "gpuPct": 9.76,
+     "cpuPct": -0.71,
+     "calls": 2282,
+     "tris": 8281160,
+     "active": true,
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "unresolved"
+    },
+    "fx:mirror": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": -0.87,
+      "half": 1.21,
+      "lo": -2.08,
+      "hi": 0.35
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 1.8,
+      "half": 3.53,
+      "lo": -1.73,
+      "hi": 5.33
+     },
+     "gpuPct": -2.09,
+     "cpuPct": 4.43,
+     "calls": 2282,
+     "tris": 8281160,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "fx:depth": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": -0.63,
+      "half": 1.45,
+      "lo": -2.08,
+      "hi": 0.81
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 1.05,
+      "half": 1.95,
+      "lo": -0.9,
+      "hi": 3
+     },
+     "gpuPct": -1.51,
+     "cpuPct": 2.58,
+     "calls": 2282,
+     "tris": 8281160,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "fx:relief": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": -0.38,
+      "half": 0.98,
+      "lo": -1.36,
+      "hi": 0.6
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -1.45,
+      "half": 3.56,
+      "lo": -5.01,
+      "hi": 2.11
+     },
+     "gpuPct": -0.91,
+     "cpuPct": -3.57,
+     "calls": 2282,
+     "tris": 8281160,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    },
+    "fx:roomlight": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": -0.2,
+      "half": 0.44,
+      "lo": -0.64,
+      "hi": 0.24
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.29,
+      "half": 2.63,
+      "lo": -2.33,
+      "hi": 2.92
+     },
+     "gpuPct": -0.48,
+     "cpuPct": 0.71,
+     "calls": 2282,
+     "tris": 8281160,
+     "active": true,
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved"
+    }
+   },
    "aa": {
     "gpu": {
-     "n": 0,
-     "mean": null,
-     "half": null,
-     "lo": null,
-     "hi": null
+     "n": 6,
+     "mean": -0.23,
+     "half": 1.45,
+     "lo": -1.68,
+     "hi": 1.23
     },
     "cpu": {
-     "n": 0,
-     "mean": null,
-     "half": null,
-     "lo": null,
-     "hi": null
+     "n": 6,
+     "mean": -2.59,
+     "half": 4.9,
+     "lo": -7.49,
+     "hi": 2.3
     }
    }
   },
   "betta-bowl": {
    "n": 6,
+   "gpuValidMean": 1,
+   "gpuValidMin": 1,
    "sha": "a8611074b97149ebec47eb778e7d7eb348e5db03",
    "canvas": [
     1123,
@@ -643,6 +1129,8 @@
   },
   "fig1": {
    "n": 6,
+   "gpuValidMean": 1,
+   "gpuValidMin": 1,
    "sha": "a029aa2daf11eddc629fe17595544c6b0977cd4c",
    "canvas": [
     1123,
@@ -1111,36 +1599,565 @@
    }
   },
   "photo-60t": {
-   "n": 0,
+   "n": 6,
+   "gpuValidMean": 0,
+   "gpuValidMin": 0,
+   "sha": "a8611074b97149ebec47eb778e7d7eb348e5db03",
+   "canvas": [
+    1123,
+    822
+   ],
+   "inventory": {
+    "unflagged:Mesh:MeshBasicMaterial": {
+     "meshes": 82,
+     "tris": 1661272,
+     "names": [
+      "roomContact"
+     ]
+    },
+    "unflagged:LineSegments:LineBasicMaterial": {
+     "meshes": 8,
+     "tris": 53.33333333333333,
+     "names": []
+    },
+    "unflagged:Mesh:ShaderMaterial": {
+     "meshes": 5,
+     "tris": 17810,
+     "names": []
+    },
+    "sub+post": {
+     "meshes": 3,
+     "tris": 17182,
+     "names": []
+    },
+    "post": {
+     "meshes": 22,
+     "tris": 2533440,
+     "names": []
+    },
+    "room": {
+     "meshes": 26,
+     "tris": 15926,
+     "names": []
+    },
+    "solid": {
+     "meshes": 8,
+     "tris": 136833,
+     "names": []
+    },
+    "plants": {
+     "meshes": 14,
+     "tris": 155984,
+     "names": []
+    },
+    "sub": {
+     "meshes": 1,
+     "tris": 10752,
+     "names": []
+    },
+    "fish": {
+     "meshes": 18,
+     "tris": 64780,
+     "names": []
+    },
+    "glow": {
+     "meshes": 4,
+     "tris": 2816,
+     "names": []
+    }
+   },
    "ctrlGpu": {
-    "n": 0,
+    "n": 6,
     "mean": null,
     "half": null,
     "lo": null,
     "hi": null
    },
    "ctrlCpu": {
-    "n": 0,
-    "mean": null,
-    "half": null,
-    "lo": null,
-    "hi": null
+    "n": 6,
+    "mean": 2.92,
+    "half": 1.29,
+    "lo": 1.63,
+    "hi": 4.21
    },
-   "conds": {},
+   "ctrlCalls": 192,
+   "ctrlTris": 4618061,
+   "conds": {
+    "hide:unflagged:Mesh:MeshBasicMaterial": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.67,
+      "half": 0.4,
+      "lo": 0.27,
+      "hi": 1.08
+     },
+     "gpuPct": null,
+     "cpuPct": 22.95,
+     "calls": 103,
+     "tris": 2955435,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "resolved"
+    },
+    "hide:unflagged:LineSegments:LineBasicMaterial": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.22,
+      "half": 0.23,
+      "lo": -0.45,
+      "hi": 0
+     },
+     "gpuPct": null,
+     "cpuPct": -7.53,
+     "calls": 184,
+     "tris": 4618061,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:unflagged:Mesh:ShaderMaterial": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.03,
+      "half": 0.36,
+      "lo": -0.33,
+      "hi": 0.38
+     },
+     "gpuPct": null,
+     "cpuPct": 1.03,
+     "calls": 187,
+     "tris": 4600251,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:sub+post": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.04,
+      "half": 0.26,
+      "lo": -0.31,
+      "hi": 0.22
+     },
+     "gpuPct": null,
+     "cpuPct": -1.37,
+     "calls": 189,
+     "tris": 4600879,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:post": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.04,
+      "half": 0.11,
+      "lo": -0.07,
+      "hi": 0.15
+     },
+     "gpuPct": null,
+     "cpuPct": 1.37,
+     "calls": 170,
+     "tris": 2084621,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:room": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.29,
+      "half": 0.1,
+      "lo": 0.19,
+      "hi": 0.39
+     },
+     "gpuPct": null,
+     "cpuPct": 9.93,
+     "calls": 172,
+     "tris": 4602223,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "resolved sign, below A/A resolution"
+    },
+    "hide:solid": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.3,
+      "half": 0.35,
+      "lo": -0.65,
+      "hi": 0.05
+     },
+     "gpuPct": null,
+     "cpuPct": -10.27,
+     "calls": 184,
+     "tris": 4481228,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:sub": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.22,
+      "half": 0.35,
+      "lo": -0.57,
+      "hi": 0.13
+     },
+     "gpuPct": null,
+     "cpuPct": -7.53,
+     "calls": 191,
+     "tris": 4607309,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:glow": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.22,
+      "half": 0.36,
+      "lo": -0.58,
+      "hi": 0.15
+     },
+     "gpuPct": null,
+     "cpuPct": -7.53,
+     "calls": 188,
+     "tris": 4615245,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:fish": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.12,
+      "half": 0.39,
+      "lo": -0.27,
+      "hi": 0.5
+     },
+     "gpuPct": null,
+     "cpuPct": 4.11,
+     "calls": 172,
+     "tris": 4538945,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:plants": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.07,
+      "half": 0.1,
+      "lo": -0.04,
+      "hi": 0.17
+     },
+     "gpuPct": null,
+     "cpuPct": 2.4,
+     "calls": 178,
+     "tris": 4462077,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "hide:other": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 1.64,
+      "half": 0.87,
+      "lo": 0.77,
+      "hi": 2.51
+     },
+     "gpuPct": null,
+     "cpuPct": 56.16,
+     "calls": 32,
+     "tris": 220764,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "resolved"
+    },
+    "hide:fish+plants": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 0.4,
+      "half": 0.18,
+      "lo": 0.22,
+      "hi": 0.58
+     },
+     "gpuPct": null,
+     "cpuPct": 13.7,
+     "calls": 158,
+     "tris": 4382961,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "resolved sign, below A/A resolution"
+    },
+    "hide:everything": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": 2.23,
+      "half": 1.13,
+      "lo": 1.1,
+      "hi": 3.36
+     },
+     "gpuPct": null,
+     "cpuPct": 76.37,
+     "calls": 0,
+     "tris": 0,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "resolved"
+    },
+    "fx:caustics": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.27,
+      "half": 0.27,
+      "lo": -0.54,
+      "hi": -0.01
+     },
+     "gpuPct": null,
+     "cpuPct": -9.25,
+     "calls": 192,
+     "tris": 4618061,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "resolved sign, below A/A resolution"
+    },
+    "fx:shadows": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.11,
+      "half": 0.26,
+      "lo": -0.37,
+      "hi": 0.15
+     },
+     "gpuPct": null,
+     "cpuPct": -3.77,
+     "calls": 192,
+     "tris": 4618061,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "fx:mirror": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.04,
+      "half": 0.2,
+      "lo": -0.24,
+      "hi": 0.16
+     },
+     "gpuPct": null,
+     "cpuPct": -1.37,
+     "calls": 192,
+     "tris": 4618061,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "fx:depth": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.22,
+      "half": 0.36,
+      "lo": -0.58,
+      "hi": 0.15
+     },
+     "gpuPct": null,
+     "cpuPct": -7.53,
+     "calls": 192,
+     "tris": 4618061,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "fx:relief": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.17,
+      "half": 0.23,
+      "lo": -0.4,
+      "hi": 0.06
+     },
+     "gpuPct": null,
+     "cpuPct": -5.82,
+     "calls": 192,
+     "tris": 4618061,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    },
+    "fx:roomlight": {
+     "gpuSaving": {
+      "n": 6,
+      "mean": null,
+      "half": null,
+      "lo": null,
+      "hi": null
+     },
+     "cpuSaving": {
+      "n": 6,
+      "mean": -0.1,
+      "half": 0.15,
+      "lo": -0.25,
+      "hi": 0.05
+     },
+     "gpuPct": null,
+     "cpuPct": -3.42,
+     "calls": 192,
+     "tris": 4618061,
+     "active": true,
+     "gpuVerdict": "GPU not measured (timer invalid)",
+     "cpuVerdict": "unresolved"
+    }
+   },
    "aa": {
     "gpu": {
-     "n": 0,
+     "n": 6,
      "mean": null,
      "half": null,
      "lo": null,
      "hi": null
     },
     "cpu": {
-     "n": 0,
-     "mean": null,
-     "half": null,
-     "lo": null,
-     "hi": null
+     "n": 6,
+     "mean": -0.15,
+     "half": 0.44,
+     "lo": -0.59,
+     "hi": 0.29
     }
    }
   }
