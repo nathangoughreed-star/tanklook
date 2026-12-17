@@ -1,0 +1,8 @@
+[   0 s] vf-shots at 59d7a41c0 (build 6149); fx sets: default | default | none
+[   1 s] fig1
+[   6 s]   fig1: ready in 135 ms (93 draw calls, 1180664 triangles)
+[  25 s]   AA -> AA: GPU 4.39 -> 4.55 ms (paired delta -0.2, p95 1.31); CPU p95 1.5 -> 1.5; calls 93 -> 93; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  42 s]   AA -> fxnone: GPU 4.14 -> 3.55 ms (paired delta -0.4, p95 0.84); CPU p95 1.4 -> 1.8; calls 93 -> 152; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[  43 s] wrote research\programs\perf-campaign\data\p1\fig1-r2\vf-shots.json
+
+--stderr--

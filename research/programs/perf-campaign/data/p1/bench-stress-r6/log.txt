@@ -1,0 +1,8 @@
+[   0 s] vf-shots at 59d7a41c0 (build 6149); fx sets: default | default | none
+[   1 s] bench-stress
+[  24 s]   bench-stress: ready in 19755 ms (2284 draw calls, 8281304 triangles)
+[ 193 s]   AA -> AA: GPU 21.16 -> 20.77 ms (paired delta -0.34, p95 1.87); CPU p95 36.3 -> 34.8; calls 2284 -> 2284; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 431 s]   AA -> fxnone: GPU 23.18 -> 20.26 ms (paired delta -2.44, p95 -0.03); CPU p95 39.4 -> 42.1; calls 2284 -> 2310; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 432 s] wrote research\programs\perf-campaign\data\p1\bench-stress-r6\vf-shots.json
+
+--stderr--
