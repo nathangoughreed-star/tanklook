@@ -1,5 +1,7 @@
 # Pending records (C44, 2026-12-16): holds Nathan's words and scope until the OR-55 repair lets decisions.md and current.json take them
 
+**RECONCILED 2026-12-17 (records lane for C45).** D1, D11 -> decisions.md (R400 ship/accept); D2, D7, D9, D10 -> decisions.md + objective OBJ-env-realism-2 in current.json; D3 -> decisions.md (activation of the ER2 exchange unverified here); D4 -> decisions.md; D5 -> already requests R401-R403; D6 -> operational, no record; D8 -> decisions.md (R404 already in requests.md; r279q outcome unverified); D12 -> requests R405 + current.json. This file is now history.
+
 Reason this file exists: `research/chatgpt/current.json` and `research/decisions.md` edits are blocked behind the OR-55 state check (ready/chk44-9a7c5c4f9). Nathan 12-16 (uuid dca0931d-b40f-4ee0-903a-f57390b5626c): "Use an existing authorized pending-record mechanism if necessary, and reconcile once the repair lands." The coordinator moves every row below into decisions.md / requests.md / current.json, then marks this file reconciled.
 
 ## D1. R400 edge tint: SHIP (authorization)
