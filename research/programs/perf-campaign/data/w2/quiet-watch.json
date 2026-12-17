@@ -1,0 +1,12 @@
+{
+ "status": "watching",
+ "startedAt": "2026-12-17T21:19:01.084Z",
+ "now": "2026-12-17T21:19:01.085Z",
+ "thresholds": {
+  "CPU_MAX": 12,
+  "GPU_MAX": 5,
+  "NEED": 10
+ },
+ "streak": 0,
+ "log": []
+}
