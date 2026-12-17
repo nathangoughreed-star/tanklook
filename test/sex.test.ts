@@ -10,13 +10,13 @@ import { parseScene } from '../src/scene/validate';
 const fish = (species: string, extra: Partial<Fish> = {}): Fish => ({ id: 1, species, x: 300, y: 150, depth: 150, yaw: 0, pitch: 0, roll: 0, bend: 0, ...extra });
 
 describe('male / female looks', () => {
-  it('every female has its own drawing, a look key and an adult length', () => {
+  it('every female has a drawing (a fish\'s is the species\' own look, R267 E1), a look key and an adult length', () => {
     const dim = SPECIES.filter(s => s.female);
     expect(dim.length).toBeGreaterThanOrEqual(9);
     for (const s of dim) {
       const f = s.female!;
       expect(artMeta(f.art) ?? herpMeta(f.art), f.art).toBeTruthy();
-      expect(f.art).not.toBe(s.art);
+      if (!f.sharedArt) expect(f.art).not.toBe(s.art); else expect(f.art).toBe(s.art);   // a fish's female has no picture of her own; the non-fish keep theirs
       expect(f.look).toBe(s.id + '~f');
       expect(f.sex).toBe('f');
       expect(f.id).toBe(s.id);

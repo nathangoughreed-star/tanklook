@@ -48,7 +48,7 @@ describe('CM3 colour / fin forms', () => {
   });
   it('speciesOf draws the form of a fish that carries one, and ignores unknown ids', () => {
     expect(speciesOf({ species: 'betta', form: 'koi' })!.art).toBe(formArt('betta', 'koi'));
-    expect(speciesOf({ species: 'betta', form: 'koi', sex: 'f' })!.art).toBe(formArt('betta_f', 'koi'));
+    expect(speciesOf({ species: 'betta', form: 'koi', sex: 'f' })!.art).toBe(formArt('betta', 'koi', undefined, true));   // R267 E1: she shares the species' art; her form plan is the `~fem` one
     expect(speciesOf({ species: 'betta', form: 'nope' })!.art).toBe('betta');
     expect(speciesOf({ species: 'neon', form: 'koi' })!.art).toBe('tetra');
     expect(speciesOf({ species: 'betta', form: 'koi' })!.tl).toBe(getSpecies('betta')!.tl);
