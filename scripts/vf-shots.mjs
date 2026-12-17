@@ -215,7 +215,7 @@ const KIT = () => {
       }
       __fx.set(A); v().rebuild(); v().buildNow();
       const sum = (x, c, t) => ({ gpuMs: q(x.gpu, 0.5), gpuP95: q(x.gpu, 0.95), cpuMs: q(x.cpu, 0.5), cpuP95: q(x.cpu, 0.95), calls: c, triangles: t, buildMs: +med(x.build).toFixed(1), queries: x.q });
-      return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), cpuDelta: q(r.dc, 0.5), cpuDeltaP95: q(r.dc, 0.95), rounds, block, timer: !!ext, deltas: r.d.map(x => +x.toFixed(3)), cpuDeltas: r.dc.map(x => +x.toFixed(3)), blockGpuA: r.A.bm, blockGpuB: r.B.bm, blockCpuA: r.A.cm, blockCpuB: r.B.cm, ...(RAW ? { rawGpuA: r.A.gpu, rawGpuB: r.B.gpu, rawCpuA: r.A.cpu, rawCpuB: r.B.cpu, buildA: r.A.build, buildB: r.B.build } : {}) };
+      return { A: sum(r.A, cA, tA), B: sum(r.B, cB, tB), gpuDelta: q(r.d, 0.5), gpuDeltaP95: q(r.d, 0.95), cpuDelta: q(r.dc, 0.5), cpuDeltaP95: q(r.dc, 0.95), rounds, block, timer: !!ext, deltas: r.d.map(x => +x.toFixed(3)), cpuDeltas: r.dc.map(x => +x.toFixed(3)), blockGpuA: r.A.bm, blockGpuB: r.B.bm, blockCpuA: r.A.cm, blockCpuB: r.B.cm, ...(window.__RAW ? { rawGpuA: r.A.gpu, rawGpuB: r.B.gpu, rawCpuA: r.A.cpu, rawCpuB: r.B.cpu, buildA: r.A.build, buildB: r.B.build } : {}) };
     },
     /**
      * ER1 (R387 B): the normal loop with the camera orbiting, fx set A against B ALTERNATING (rounds of `secs` seconds each, A first on even rounds): the frame gap of the
@@ -375,7 +375,7 @@ try {
       await br.ev(`localStorage.setItem('tanklook.perf', '{"level":0,"auto":false}'); 1`);
       await br.s('Page.navigate', { url: BASE + '?ui=1' + PLANT_Q });
       for (let i = 0; i < 1200 && !(await br.ev('!!(window.__gb && window.__fx && __gb.viewer)').catch(() => false)); i++) await sleep(100);
-      await br.ev(`window.__vf = (${KIT})(); 1`);
+      await br.ev(`window.__RAW = ${RAW}; window.__vf = (${KIT})(); 1`);
       rd = await br.ev(`__vf.ready(${JSON.stringify(expect)}, ${READY_MS})`, READY_MS + 30_000);
       const R = (result.readiness ??= { tried: 0, failed: 0, loads: {}, failures: [] }); R.tried++; R.loads[name] = rd;
       if (rd.ok) break;
