@@ -835,10 +835,10 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "gov20 code landed (ready/po1-gov20-f828fe9b0, ancestor of origin/main; opt-in ?po1=gov20, defaults unchanged). Request not finished: P2-P4 landed as docs; P5, P6, P7 and the remaining P3 retests continue; Nathan dogfoods gov20 via R296 once he runs it",
-      "state": "background",
-      "blocker": null,
-      "verified": "2026-12-17T16:00:00Z",
+      "action": "gov20 landed opt-in (?po1=gov20, defaults unchanged). Campaign P0-P4 done, window closed 12-17; P5 scaling, P6 startup, P7 hardware not started; follow-ons tracked under R406/R407. Owner C46.",
+      "state": "capacity",
+      "blocker": "no second perf window until narrow tests have decision value; first a fresh Chrome trace from Nathan (one-button ticket not yet prepared)",
+      "verified": "2026-12-17T19:00:00Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
@@ -1027,11 +1027,11 @@
     },
     "R320": {
       "next": "claude",
-      "action": "PR1: B-18 flag-off build + before/after report after B-17",
-      "state": "dependency",
+      "action": "B-18 landed (5888afa86; NR3 live nitrate shots eb6697d88). R319/B-17 landed earlier, so the dependency is met. Acceptance and a live look are not recorded; owed: bring to Nathan with the shots when he next reviews water/stocking.",
+      "state": "unverified",
       "stage": "implementing",
-      "blocker": "R319 first",
-      "verified": "2026-12-06T06:48:58Z"
+      "blocker": null,
+      "verified": "2026-12-17T19:00:00Z"
     },
     "R321": {
       "next": "none",
@@ -1046,11 +1046,11 @@
     },
     "R322": {
       "next": "claude",
-      "action": "School patch is on by default (his D1 yes, 12-06). Speed-coupled tail beat: he asked 12-14 to tone it down; tuned by RV3, check it live",
+      "action": "School patch default-on (his D1 yes). Tail-beat tone-down tuned by RV3; the R379 live check is DONE (Nathan 12-17 accepted the new movement), so nothing waits on it. Remaining: fold into species.json with the R379 parity test, then a headless live check that the tail beat reads calmer; no question for Nathan unless it fails.",
       "state": "capacity",
       "stage": "merged",
-      "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:20:22Z",
+      "blocker": "capacity: one lane at a time (weekly allowance 80% used); the R379 prerequisite is met",
+      "verified": "2026-12-17T19:00:00Z",
       "objective": "OBJ-r302-backlog",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
@@ -1085,11 +1085,11 @@
     },
     "R326": {
       "next": "claude",
-      "action": "Panda cory: \"scoot is good, but they are a bit too active in general\" (12-14). Tuned by RV3; check live, then bring one default yes or no",
+      "action": "Panda cory calm tuning ACCEPTED by Nathan 12-17 (D-20261217182341-dwy34d). Remaining: the species.json fold with parity test (this is the R379 fold); then closed. No further question needed.",
       "state": "capacity",
       "stage": "merged",
-      "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:20:22Z",
+      "blocker": "capacity: one lane at a time (weekly allowance 80% used); the R379 prerequisite is met",
+      "verified": "2026-12-17T19:00:00Z",
       "evidence": [
         "research/programs/behavior.md: R326 prep section (cost, post-LO1 trace)",
         "research/requests.md R379 (his review notes, 12-14)",
@@ -1099,11 +1099,11 @@
     },
     "R327": {
       "next": "claude",
-      "action": "Glide, levels, stress spacing: \"looks right\" (12-14). Bring the defaults as one question after the R379 live check",
+      "action": "Glide, levels, stress spacing: \"looks right\" (12-14). R379 check done; remaining: one default yes/no question for Nathan, prepared with a live-look do-ticket when a lane has capacity (not prepared yet).",
       "state": "capacity",
       "stage": "merged",
-      "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:20:22Z",
+      "blocker": "capacity: one lane at a time (weekly allowance 80% used); the R379 prerequisite is met",
+      "verified": "2026-12-17T19:00:00Z",
       "objective": "OBJ-locomotion",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
@@ -1111,11 +1111,11 @@
     },
     "R328": {
       "next": "claude",
-      "action": "Oscar strike: he watched and \"He just didnt do it\"; mouth breathing to tone down. Tuned by RV3; confirm live that the strike shows, then ask again",
+      "action": "Oscar strike: tuned by RV3. R379 check done (that was panda cory, not the oscar). Remaining: a headless check that the strike shows live, then a do-ticket for Nathan if it does; not started.",
       "state": "capacity",
       "stage": "merged",
-      "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:20:22Z",
+      "blocker": "capacity: one lane at a time (weekly allowance 80% used); the R379 prerequisite is met",
+      "verified": "2026-12-17T19:00:00Z",
       "objective": "OBJ-articulation",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
@@ -1736,17 +1736,18 @@
     },
     "R391": {
       "next": "claude",
-      "state": "executing",
+      "state": "background",
       "stage": "verifying",
-      "action": "Both halves deployed 12-16 14:18Z (rule 96d0d8523, dashboard bd1bb9d); the review is processed; one bounded correction round authorized by Nathan; verify the combined result before bringing it forward for his acceptance",
+      "action": "Conditionally accepted (OR-53). Our correction landed (98b613cc0, rule 96d0d8523). Remaining and owned by the SWP/QA coordinator: verify merged content equals the tested revision and the combined checks still hold, then bring forward for Nathan acceptance.",
       "tier": 1,
-      "verified": "2026-12-16T17:26:22Z",
+      "verified": "2026-12-17T19:00:00Z",
       "evidence": [
         "research/audits/R391-plan-2-review-2026-12-15.md",
         "research/audits/accounting-rule-plan-2026-12-15.md",
         "research/decisions.md"
       ],
-      "note": "Nathan 12-16 12:38Z (uuid fe81aaa3-4aa3-4cf4-bc6e-374654e2baf8): one bounded correction round"
+      "note": "Nathan 12-16 12:38Z (uuid fe81aaa3-4aa3-4cf4-bc6e-374654e2baf8): one bounded correction round",
+      "blocker": "SWP/QA coordinator verification (local_43ad1b63-3c4f-4cde-b117-af213dd0704c)"
     },
     "R392": {
       "next": "none",
