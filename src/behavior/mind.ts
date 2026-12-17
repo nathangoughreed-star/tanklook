@@ -124,6 +124,8 @@ export interface ColonyEntry { id: number; kind: string; sex: string; x: number;
   rad?: number; goal?: { x: number; y: number; z: number; yaw: number }; pile?: boolean }
 export class Colony {
   readonly all = new Map<number, ColonyEntry>();
+  /** R409 S1: each owner's home by item identity (item id + remembered point), kept across sim rebuilds (a tank edit builds a new affordance map; place ids are positional). */
+  readonly homeMem = new Map<number, { item: number | null; p: V3 }>();
   private react = new Map<number, (x: number, y: number, z: number, spread: boolean) => void>();
   private wake = new Map<number, number>();
   /** S5: the encounter scripts (dominance, courting) of everyone in this colony. */

@@ -1,0 +1,123 @@
+{
+ "legacy": {
+  "cpuStepMsMean": 0.094,
+  "cpuStepMsP95": 0.1,
+  "behaviors": null,
+  "fish": [
+   {
+    "fish": 1,
+    "refPlace": "cave-mouth item 1",
+    "claimedHome": null,
+    "distMedianBL": 2.9,
+    "distP95BL": 6.1,
+    "distMaxBL": 6.8,
+    "timeWithin1_5BL": 0.039,
+    "timeWithin3BL": 0.514,
+    "timeWithin6BL": 0.944,
+    "excursions": 8,
+    "speedMedianBLs": 0.41,
+    "speedP95BLs": 1.19,
+    "restShare": 0.283,
+    "maxSampleStepBL": 1.71
+   },
+   {
+    "fish": 2,
+    "refPlace": "cave-mouth item 1",
+    "claimedHome": null,
+    "distMedianBL": 2.7,
+    "distP95BL": 4.1,
+    "distMaxBL": 6.1,
+    "timeWithin1_5BL": 0.109,
+    "timeWithin3BL": 0.627,
+    "timeWithin6BL": 0.996,
+    "excursions": 14,
+    "speedMedianBLs": 0.43,
+    "speedP95BLs": 1.33,
+    "restShare": 0.153,
+    "maxSampleStepBL": 1.89
+   },
+   {
+    "fish": 3,
+    "refPlace": "crevice item 6",
+    "claimedHome": null,
+    "distMedianBL": 2.6,
+    "distP95BL": 3.8,
+    "distMaxBL": 5.1,
+    "timeWithin1_5BL": 0.04,
+    "timeWithin3BL": 0.707,
+    "timeWithin6BL": 1.0,
+    "excursions": 10,
+    "speedMedianBLs": 0.39,
+    "speedP95BLs": 1.43,
+    "restShare": 0.165,
+    "maxSampleStepBL": 1.75
+   }
+  ]
+ },
+ "gated": {
+  "cpuStepMsMean": 0.404,
+  "cpuStepMsP95": 0.6,
+  "behaviors": {
+   "display": 24,
+   "display>": 119,
+   "explore": 658,
+   "explore>": 341,
+   "hide": 39,
+   "hide>": 3,
+   "home": 1373,
+   "home>": 345,
+   "rest": 349,
+   "rest>": 349
+  },
+  "fish": [
+   {
+    "fish": 1,
+    "refPlace": "cave-mouth item 1",
+    "claimedHome": "cave-mouth item 1",
+    "distMedianBL": 0.2,
+    "distP95BL": 4.0,
+    "distMaxBL": 4.8,
+    "timeWithin1_5BL": 0.691,
+    "timeWithin3BL": 0.83,
+    "timeWithin6BL": 1.0,
+    "excursions": 9,
+    "speedMedianBLs": 0.0,
+    "speedP95BLs": 0.71,
+    "restShare": 0.695,
+    "maxSampleStepBL": 0.7
+   },
+   {
+    "fish": 2,
+    "refPlace": "cave-mouth item 1",
+    "claimedHome": "crevice item 2",
+    "distMedianBL": 1.2,
+    "distP95BL": 3.0,
+    "distMaxBL": 3.3,
+    "timeWithin1_5BL": 0.609,
+    "timeWithin3BL": 0.954,
+    "timeWithin6BL": 1.0,
+    "excursions": 2,
+    "speedMedianBLs": 0.02,
+    "speedP95BLs": 0.49,
+    "restShare": 0.673,
+    "maxSampleStepBL": 1.28
+   },
+   {
+    "fish": 3,
+    "refPlace": "crevice item 6",
+    "claimedHome": "crevice item 6",
+    "distMedianBL": 0.5,
+    "distP95BL": 2.3,
+    "distMaxBL": 4.2,
+    "timeWithin1_5BL": 0.912,
+    "timeWithin3BL": 0.978,
+    "timeWithin6BL": 1.0,
+    "excursions": 3,
+    "speedMedianBLs": 0.01,
+    "speedP95BLs": 0.65,
+    "restShare": 0.701,
+    "maxSampleStepBL": 2.04
+   }
+  ]
+ }
+}

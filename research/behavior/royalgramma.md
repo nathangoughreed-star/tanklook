@@ -1,0 +1,11 @@
+# Royal gramma marine pilot, slice S0/S1 (R409; coordinator C45; 2026-12-17)
+
+Status: built, flagged, OFF by default. `?bhsp=royalgramma` (any tank), review tank `?scene=rg1` (legacy) vs `?scene=rg1&bhsp=royalgramma` (gated). No `behaviorLive.json` entry, no default flip. Go-live needs Nathan's approval after he sees it move. Nathan's order (D-20261217145627-pacl2p): royal gramma, then watchman goby WITHOUT the shrimp-dug mound.
+
+What it is: a `royalgramma` row in `src/behavior/species.json` using the existing owned-home machinery (hover at a claimed crevice / cave mouth / overhang, excursions inside the home range, dart back on a startle, a frontal "gape" display toward another gramma). Plus S1: `Colony.homeMem` (mind.ts) and a pre-claim pass in `tailSim.ts`, so a rebuilt sim (any tank edit builds a new affordance map and place ids are positional) gives each owner its remembered home back by ITEM identity (same item, nearest remembered point) before anyone claims a new one. Applies to every owned-home species (gudgeon, kribensis); with no rebuild it changes nothing.
+
+Grounding: the only source-backed facts are in `marine-pilot-and-home-bases.md` section 3 (Wikipedia Royal gramma): territory across rocks and crevices, favorite hiding places, darts into holes when startled, defends it with a gape display, stays more toward the bottom but feeds mid-water, kept singly or in pairs (one crevice per fish), tends to stay in one area. No source gives a time budget, range, rate or speed: every number in the row is a HYPOTHESIS (copied from the nearest freshwater cave owner or chosen small): home range 6 body lengths, holds, behavior weights, display guard / cool, depth preference. The row's `_royalgramma` note says so.
+
+Not modelled: orienting to the nearest surface (upside down under a ledge), chasing other species, pairs, any day/night. Pose rows are hover only.
+
+Evidence: `test/behaviorRoyalGramma.test.ts` (competing owners, missing homes, edits, removal, late home, clearance, 30 vs 60 Hz, cost); `research/screens/R409/` (`rg1-legacy-vs-gated.jpg`, `rg1-metrics.json`, raw `on.json` / `off.json` positions every 0.5 s over 600 sim s). Reproduce: `powershell -File scripts/lowprio.ps1 node scripts/rg1-strip.mjs <base> on <dir>`, same with `off`, then `python scripts/rg1-analyze.py <dir>`.

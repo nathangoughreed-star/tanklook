@@ -1061,5 +1061,30 @@
         ]
       }
     }
+  },
+  "_royalgramma": "R409 S0/S1 royal gramma (catalog id royalgramma; marine pilot 1, `?bhsp=royalgramma`, default off). The ONLY source-grounded facts (research/behavior/marine-pilot-and-home-bases.md section 3, Wikipedia Royal gramma, read): it stays more toward the bottom but feeds from mid-water; stakes out a territory across rocks and crevices, has favorite hiding places, darts back into holes when startled; defends the territory (gape display, chases small fish); kept singly or in pairs, a crevice per fish; tends to stay in one area. NO source gives a time budget, excursion range, display rate or speed, so EVERY number below is a conservative HYPOTHESIS copied from the nearest freshwater cave-owner (peacock gudgeon / kribensis) or chosen small: home.range 6 body lengths, holds, display cool, depth.pref, freeze. Not claimed biologically accurate. Not modelled: orienting to the nearest surface (upside down under a ledge), chasing other species, pairs.",
+  "royalgramma": {
+    "zone": "water",
+    "gait": "darter",
+    "rest": [10, 30],
+    "tilt": 0,
+    "moveTilt": 0,
+    "places": [
+      ["crevice", 3, "hover"],
+      ["cave-mouth", 3, "hover"],
+      ["overhang", 2, "hover"]
+    ],
+    "mind": {
+      "w": { "rest": 1, "forage": 0, "explore": 1, "follow": 0, "hide": 0.6, "home": 1 },
+      "rise": { "rest": 0.015, "forage": 0.025, "explore": 0.025, "company": 0.02 },
+      "fall": { "rest": 0.05, "forage": 0.05, "explore": 0.12, "company": 0.08 },
+      "escape": { "tags": ["crevice", "cave-mouth", "overhang"], "how": "dart", "speed": 2.2, "freeze": [5, 14], "spread": 0.5, "run": 4 },
+      "home": { "kind": "owned", "tags": ["crevice", "cave-mouth", "overhang"], "range": 6, "pose": "hover", "roam": 0.02 },
+      "depth": { "pref": [0.05, 0.55], "pull": 0.35 },
+      "group": { "kind": "none", "pull": 0, "radius": 4 },
+      "forage": { "kind": "pick", "eat": 0.04, "time": [5, 10], "other": false },
+      "display": { "rivals": [], "sameSex": true, "guard": 5, "meet": 6, "style": "frontal", "show": [1.5, 3.5], "charge": 2, "speed": 2, "chase": 2.5, "cool": 240 },
+      "hold": { "rest": [8, 25], "home": [6, 20], "explore": [4, 10] }
+    }
   }
 }
