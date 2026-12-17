@@ -1985,6 +1985,18 @@
         "research/decisions.md 12-17",
         "research/requests.md R414"
       ]
+    },
+    "R251": {
+      "next": "claude",
+      "state": "executing",
+      "stage": "implementing",
+      "blocker": null,
+      "verified": "2026-12-17T17:30:00Z",
+      "objective": "OBJ-behavior",
+      "action": "Reopened 12-17: Nathan says fish still vibrate in place near hardscape (first report 12-01, BH2 fix since). C46 lane R251-2: reproduce, find the avoidance/pushout oscillation, fix with a regression test, queue; Nathan accepts on a live look.",
+      "evidence": [
+        "research/requests.md R251"
+      ]
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
