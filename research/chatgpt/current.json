@@ -1198,20 +1198,18 @@
       "note": "Stalks taper into the leaf; leaves keep their places"
     },
     "R267": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "approved",
-      "action": "Stages 0, B, D, E1, E2, C1, C2 are landed on main and live (build 6207 live; C2 merge 71edab992). Stage E3 (colour and fin forms of 12 fish species; removes a whole picker group) is HELD until Nathan says yes; not finished. Whether the E3 question is on his board is unverified (check the question board / ticket list)",
+      "next": "none",
+      "state": "finished",
+      "stage": "live",
+      "action": "Stages 0, B, D, E1, E2, C1, C2 landed on main and live; E3 closed as A by Nathan 12-17 (\"A: keep for now, rebuild on build-B later\"), nothing deleted. 15 old plans remain on purpose (12 form bases, gourami, oscar, pepperedcory). The owed rebuild is R414",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md",
-        "67948bb1d (stage 0), fe3fedc57 (C2) on origin/main; live 6207 (node scripts/live-status.mjs 12-17)"
+        "research/decisions.md 12-17",
+        "research/design/r267-e3/README.md",
+        "fe3fedc57 (C2) on origin/main; live build 6213+ (node scripts/live-status.mjs 12-17)"
       ],
-      "verified": "2026-12-17T16:00:00Z",
-      "note": "Landed is not finished: E3 plus the remaining C2 form-base work depend on Nathan's answer. Branch r267-stage0-67948bb1d (9 hex digits) is an ancestor of origin/main; the old 'queued' wording was a record gap, not a pending queue entry",
-      "decision": "optional",
-      "question": "Stage E3 of R267: delete the colour and fin forms (Forms menu) of 12 fish species, e.g. betta 14 colours + 8 fins? Pictures needed with the question (design doc section 9.4)",
-      "recommendation": "None recorded; the plan says it will not be planned further without a yes",
-      "reason": "research/design/R267-delete-old-models-plan.md 9.4 (E3 held); C2 cannot take the form bases while E3 is undecided"
+      "verified": "2026-12-17T20:00:00Z",
+      "note": "Finished except the owed rebuild (R414). Not done by design: bluetangd.json leftover spec; engine re-baseline to build-B sizes (backlog line on R414, not asked). Other lanes: R405, R397, stage A (R396)",
+      "blocker": null
     },
     "R210": {
       "next": "claude",
@@ -1971,6 +1969,19 @@
       "action": "Design first: original procedural wood and rock builders (DF13, DF14); independent of R404",
       "note": "Dogfooding DF13, DF14; third-party references held privately",
       "objective": "OBJ-visual-realism"
+    },
+    "R414": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "tier": 1,
+      "blocker": null,
+      "verified": "2026-12-17T20:00:00Z",
+      "action": "Rebuild the 12 species colour/fin forms on build-B, then delete the last legacy plans; owed by R267 E3 (Nathan 12-17: keep for now, rebuild later). Not started; owner unassigned; waits on approved base models per the no-colour-forms-yet rule unless Nathan says otherwise. Linked R147, R397. Backlog line, not asked: the engine re-baseline to build-B sizes (separate engine change)",
+      "evidence": [
+        "research/decisions.md 12-17",
+        "research/requests.md R414"
+      ]
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
