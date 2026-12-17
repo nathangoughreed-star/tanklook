@@ -1160,11 +1160,11 @@
       "note": "Nathan 12-16: ship with the soft door gap (decisions.md)"
     },
     "R386": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "verifying",
-      "action": "Stages A to C4 merged and live (build 6237), behind ?keeptree only. Waits on Nathan: do-ticket R386-C4 (try it, accept or say what to put back). Not browser-verified: piece-editor hint, locked-row padlock, This-or-that refusal wording, bundle-blocked message, phone width. Default-on for ?keeptree is a later decision, asked only after C4 is accepted. Worker handed off; no authorized work remains.",
-      "verified": "2026-12-17T17:00:00Z",
+      "next": "none",
+      "state": "finished",
+      "stage": "closed",
+      "action": "Stages A to C4 accepted by Nathan 12-17 (D-20261217182341-omgmr1); stays behind ?keeptree, not a default. Default-on is a separate decision, not yet asked.",
+      "verified": "2026-12-17T18:40:00Z",
       "tier": 1,
       "evidence": [
         "research/design/R386-keep-tree.md",
@@ -1172,8 +1172,7 @@
         "research/decisions.md 12-16 row: Nathan \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0, 2026-12-16T12:37:30Z, answering C43 question 2: build the Keep tree as corrected and pictured)"
       ],
       "note": "Nathan 12-16 \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0)",
-      "blocker": "Nathan accepting R386-C4",
-      "decision": "optional"
+      "blocker": null
     },
     "R268": {
       "next": "none",
@@ -1518,19 +1517,19 @@
       "note": "Nathan 12-16 answers recorded in decisions.md. Next check owner: Coordinator 45 / lane QA40 when the eel source page can be read; nothing resumes this automatically"
     },
     "R379": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "merged",
-      "action": "RV3 calm tuning landed flag-off (?bhsp=pandacory; no default changed). Headless measurement 12-17: rest 56.4% vs 68.6% old, still busier than hoped. Remaining acceptance: Nathan looks at https://tanklook.com/?scene=bh1&bhsp=pandacory against ?bhsp=none (ticket R379-LOOK on his board). Afterwards the calm tuning must be folded into species data with a parity test",
-      "verified": "2026-12-17T16:00:00Z",
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Nathan 12-17 accepted the new movement (D-20261217182341-dwy34d). Fold the calm tuning into species.json with a parity test (PIPELINE step 13). Not started: capacity-gated, one lane when a slot is free.",
+      "verified": "2026-12-17T18:40:00Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "decision": "optional",
       "question": "Does the panda cory with ?bhsp=pandacory look calmer and right compared with ?bhsp=none?",
       "recommendation": "Look at both links; the headless numbers are not approval",
       "reason": "C45 lane D measurement (commit 1068eea1c); R379 row; ticket R379-LOOK (existence on the board unverified by this lane)",
-      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption)."
+      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption).",
+      "blocker": "capacity: one lane at a time; weekly allowance 80% used"
     },
     "R380": {
       "next": "claude",
@@ -1763,16 +1762,17 @@
       "note": "The choice and price now survive save and load (lost on reload in build 5857)"
     },
     "R393": {
-      "next": "claude",
+      "next": "none",
       "state": "finished",
-      "stage": "live",
-      "action": "Offline mode live (build 5978); lane checks 2+2 files missing from the live cache and writes real-phone steps",
+      "stage": "closed",
+      "action": "Phone offline check: Nathan 12-17 \"it works.\" (D-20261217182341-5di5ps)",
       "tier": 1,
-      "verified": "2026-12-16T17:26:22Z",
+      "verified": "2026-12-17T18:40:00Z",
       "evidence": [
         "HANDOFF-archive.md"
       ],
-      "note": "Nathan 12-16 13:49Z (uuid 8f80d098-6d3e-4308-9d0a-32d49ba1fe67): keep current approach, first-visit prompt, Settings fallback"
+      "note": "Nathan 12-16 13:49Z (uuid 8f80d098-6d3e-4308-9d0a-32d49ba1fe67): keep current approach, first-visit prompt, Settings fallback",
+      "blocker": null
     },
     "R395": {
       "next": "claude",
@@ -1915,16 +1915,15 @@
       "objective": "OBJ-articulation"
     },
     "R409": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "proposed",
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
       "tier": 1,
-      "blocker": "Nathan look at the gramma",
-      "verified": "2026-12-17T17:00:00Z",
-      "action": "C46 owner. Royal gramma pilot live, flag off (?scene=rg1&bhsp=royalgramma vs ?scene=rg1). Waits on Nathan look: do-ticket R409-gramma. Watchman goby held until he has seen the gramma; no shrimp-dug mound.",
+      "blocker": "capacity: one lane at a time; weekly allowance 80% used",
+      "verified": "2026-12-17T18:40:00Z",
+      "action": "Gramma pilot accepted: new better, keep (D-20261217182341-yrzfk5). Next: watchman goby pilot (his order; no shrimp-dug mound), capacity-gated; default-on for royal gramma asked as R409-gramma-default.",
       "note": "Dogfooding DF05, DF12; extends R208, R210, R322, R379, R279",
-      "objective": "OBJ-behavior",
-      "decision": "optional"
+      "objective": "OBJ-behavior"
     },
     "R410": {
       "next": "claude",
