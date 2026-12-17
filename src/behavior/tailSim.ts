@@ -271,6 +271,14 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     return [G.p[0] + n[0] * off, G.p[1] + n[1] * off, G.p[2] + n[2] * off];
   };
 
+  /** R409 S1: a rebuilt sim (a tank edit makes a new map; place ids are positional) gives every owner its remembered home back FIRST, matched by item identity (same item, nearest remembered point), before anyone claims a new one. */
+  const kept = new Map<number, Place>();
+  for (const spec of specs) {
+    const sp = BH_SPECIES[spec.kind ?? ''], m = colony.homeMem.get(spec.id);
+    if (!sp || sp.mind.home.kind !== 'owned' || spec.sex === 'f' || !m || m.item == null) continue;
+    const tags = sp.mind.home.tags ?? [], c = map.places.filter(q => q.item === m.item && tags.includes(q.tag) && q.owner == null).sort((p, q) => dist3(p.p, m.p) - dist3(q.p, m.p))[0];
+    if (c && map.claim(c, spec.id, true)) kept.set(spec.id, c);
+  }
   for (const spec of specs) {
     const sp = BH_SPECIES[spec.kind ?? ''];
     if (!sp) continue;
@@ -280,8 +288,8 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
       x: h.x, y: h.y, z: h.z, yaw: h.yaw, pitch: 0, roll: 0, speed: 0, mode: 'go', goal: mkGoal([h.x, h.y, h.z], [0, 1, 0], 'hover', null, null, 'rest'), restT: 0, rad, tall: spec.tall ?? rad, act: ACT.swim, best: 1e9, stuckT: 0, t: 0, ph: rnd() * 6.28, burstT: 0, av: [0, 0, 0], bend: 0, lastYaw: h.yaw, bank: 0, side: 1, sideT: 0, wv: null, headOn: false, fightT: 0, lastDiff: 0, dYaw: 0, dPitch: 0, bw: 99, bd: [0, 1, 0], gt: 0, lw: 99, sdt: 0.05, contact: 0, cN: [0, 1, 0], cGap: 0 };
     // an owned home: a male claims the nearest free cave mouth or overhang for good
     if (sp.mind.home.kind === 'owned' && spec.sex !== 'f') {
-      const tags = sp.mind.home.tags ?? [], c = map.places.filter(q => tags.includes(q.tag) && (q.owner == null || q.owner === spec.id)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0];
-      if (c && map.claim(c, spec.id, true)) a.home = c;
+      const tags = sp.mind.home.tags ?? [], c = kept.get(spec.id) ?? map.places.filter(q => tags.includes(q.tag) && (q.owner == null || q.owner === spec.id)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0];
+      if (c && (kept.has(spec.id) || map.claim(c, spec.id, true))) { a.home = c; colony.homeMem.set(spec.id, { item: c.item, p: [c.p[0], c.p[1], c.p[2]] }); } else colony.homeMem.delete(spec.id); // R409 S1: remembered by item identity
     }
     if (sp.mind.home.kind === 'owned' && spec.sex === 'f') a.anchor = map.places.filter(q => (sp.mind.home.tags ?? []).includes(q.tag)).sort((p, q) => dist3(p.p, [h.x, h.y, h.z]) - dist3(q.p, [h.x, h.y, h.z]))[0] ?? null; // R248: she stays near the cave too
     colony.set(ce);
