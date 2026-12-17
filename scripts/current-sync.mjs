@@ -136,6 +136,7 @@ const variantReports = new Set(comments.flatMap(c => (c.variants || []).map(v =>
 for (const v of comments.flatMap(c => (c.variants || []).map(x => ({ ...x, comment: c.id })))) flag('info', `PR#3 comment ${v.comment}: marker variant "chatgpt-review:" for ${v.report || '?'} recorded as HISTORICAL; it clears no gate`);
 const unansweredLegacy = legacyPackets.filter(p => p.structured && p.at && now - Date.parse(p.at) > 240 * 60000 && !comments.some(c => c.markers.some(m => m.report === p.report)) && !variantReports.has(p.report));
 if (sources.github === 'ok' && unansweredLegacy.length) flag('info', `${unansweredLegacy.length} legacy review packet(s) have no review marker and are past the 240 min window: BLOCKED, not resent automatically (${unansweredLegacy.slice(0, 5).map(p => p.file.split('/').pop()).join(', ')}${unansweredLegacy.length > 5 ? ', ...' : ''}); the owner decides, one packet at a time`);
+if (!fresh) flag('unknown', `review verdicts and 'current revision' comparisons use the LAST-OBSERVED origin/main (git ${sources.git}, queue refs ${sources.queue}); they describe an earlier moment, not now`);
 const seen = new Set(), uniq = flags.filter(f => !seen.has(f.text) && seen.add(f.text));
 if (WRITE) { cur.synced = new Date().toISOString(); writeFileSync(CP, JSON.stringify(cur, null, 2) + '\n'); }
 if (JSON_OUT) {
