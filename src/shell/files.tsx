@@ -20,6 +20,7 @@ import { createAskQueue } from './logic/askQueue';
 import { SaveBar, useSaveProblem } from './saveBar';
 import { FILE_MENU, EMPTY_LIBRARY, newProject, libraryRows, savedLine, saveAsView, hashOf, previewAskText, type FileAction } from './logic/files';
 import { Icon } from './ui';
+import { keepTreeOn } from '../scene/keepFlag';
 import { StartSheet } from './start';
 import { DealsScreen, ExamplesScreen, ExampleGrid, KITS_EVENT } from './kits';
 import { holdDeal } from './logic/deals';
@@ -52,7 +53,7 @@ export function createFiles(store: Store, thumb: () => string, afterReplace: () 
   // R125: a swap of something the bundle included first asks; Unlock lets it through (and keeps it unlocked), Cancel drops the edit
   store.kitGate = (hit, go) => {
     const names = hit.map(h => h.name).join(' and ');
-    void ask({ title: 'Unlock this locked item to continue', text: `Locked because it came with your bundle: the ${names}. Unlock it to change it; undo puts the change back, and you can lock it again with "Use this one for sure".`,
+    void ask({ title: 'Unlock this locked item to continue', text: `Locked because it came with your bundle: the ${names}. Unlock it to change it; undo puts the change back, and you can lock it again ${keepTreeOn() ? 'in Discover > Keep' : 'with "Use this one for sure"'}.`,
       actions: [{ label: 'Cancel', value: 'no' }, { label: 'Unlock', value: 'yes', primary: true }] }).then(v => go(v === 'yes'));
   };
   /** SG3 (R304, D5): a growth Time preview is open, so what is on screen is a what-if. Save, Share and Download first ask Keep / Discard; Cancel stays in the preview and does nothing. true = go ahead (the preview is closed). */

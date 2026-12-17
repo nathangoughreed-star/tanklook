@@ -15,6 +15,7 @@ import { Icon } from './ui';
 import { PctEdit, pctOf } from './pctEdit';
 import { MAX_GRAINS } from '../scene/blend';
 import { grain3D } from '../art/placeholder';
+import { keepTreeOn } from '../scene/keepFlag';
 
 /** Pieces can be picked and dragged in the view only while their section is open (as the old shell: its menu open). Boot's attachPointer reads this. */
 export const pickItems: { sec: ScapeSec | null } = { sec: null };
@@ -126,8 +127,8 @@ export function PieceEditor({ store, sec }: { store: Store; sec: ScapeSec }) {
         </div>
       ) : null}
       <div class="btns">
-        <button type="button" class={`btn sm${v.kept ? ' on' : ''}`} aria-pressed={v.kept} title={v.kept ? 'Kept: Discover will not change it. Press to release.' : `Keep this: Discover will not change what it is (${KEEP_PROPS.join(', ')}); it may still move.`}
-          onClick={() => toggleKeep(store, id)}><Icon name="lock" /> {v.kept ? 'Kept' : 'Keep'}</button>
+        {keepTreeOn() ? <span class="hint" data-keephint="piece"><Icon name="lock" /> {v.kept ? 'Kept. Release it in Discover > Keep.' : 'To keep it, use Discover > Keep.'}</span> : <button type="button" class={`btn sm${v.kept ? ' on' : ''}`} aria-pressed={v.kept} title={v.kept ? 'Kept: Discover will not change it. Press to release.' : `Keep this: Discover will not change what it is (${KEEP_PROPS.join(', ')}); it may still move.`}
+          onClick={() => toggleKeep(store, id)}><Icon name="lock" /> {v.kept ? 'Kept' : 'Keep'}</button>}
         {v.gen ? null : <button type="button" class="btn sm" title="A new random look" onClick={() => reshapePiece(store, id)}>Reshape</button>}
         <button type="button" class="btn sm" title="Set it down on the ground" onClick={() => dropPiece(store, id)}>Drop</button>
         <button type="button" class="btn sm" title="A copy beside it, turned" onClick={() => duplicatePiece(store, id)}>Duplicate</button>

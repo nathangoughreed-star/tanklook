@@ -6,7 +6,7 @@ import { keepTreeOf, setMemberKept, setAreaKept, releaseAll, type KeepRow, type 
 import { lockViolations, locksOf } from '../src/scene/locks';
 import { keepSummary, keepsOnPress, pressable, releaseOnly } from '../src/shell/keepTree';
 import { shellNames } from '../src/shell/logic/keepFix';
-import { allCategories, categoryView, pickLock } from '../src/shell/logic/equipment';
+import { allCategories, categoryView, pickLock, itemName } from '../src/shell/logic/equipment';
 import { gearOfTank, isLockedItem } from '../src/scene/gearOwn';
 import type { TankSetup } from '../src/scene/types';
 
@@ -93,6 +93,11 @@ describe('the Keep card, Equipment branch: requiring a product (C2)', () => {
     pickLock(s, 'light', pick.item, true, () => true);
     const r = rowOf(t, 'gear:light'); expect(r.mark).toBe('required'); expect(r.note).toContain('Discover and Suggest plan around it');
     press(t, 'gear:light'); expect(rowOf(t, 'gear:light').mark).not.toBe('required'); expect(isLockedItem(gearOfTank(t), 'light', pick.item)).toBe(false);
+  });
+  it('C4: a required product is named as a person reads it, never by its catalogue id', () => {
+    const t = base(), s = fake(t), v = categoryView(t, 'light', 'in', { showAll: true }), pick = v.buy.find(r => !r.inUse && /-/.test(r.item))!;
+    pickLock(s, 'light', pick.item, true, () => true);
+    const r = rowOf(t, 'gear:light'); expect(r.note).toContain(itemName('light', pick.item)); expect(r.note).not.toContain(pick.item);
   });
   it('requiring survives a save and reload', () => {
     const t = base(), s = fake(t), item = categoryView(t, 'co2', 'in', { showAll: true }).buy[0].item; pickLock(s, 'co2', item, true, () => true);

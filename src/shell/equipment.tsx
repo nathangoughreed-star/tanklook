@@ -17,6 +17,7 @@ import { setLiveValve } from '../render/gear/bubbles';
 import { orientOf, withOrient, hangOn, type Orient } from '../interact/gearDrag';
 import { gearSales, useGearSale, DEAL_NOTE, type GearSale } from './logic/deals';
 import { Group, Icon, Pill } from './ui';
+import { keepTreeOn } from '../scene/keepFlag';
 import { openSection, OPEN_EVENT } from './open';
 import { takeOpen } from './logic/sections';
 import type { SectionId } from './logic/sections';
@@ -65,8 +66,10 @@ function Row({ r, store, cat }: { r: GearRow; store: Store; cat: CatId }) {
           <span class="acts">
             {r.inUse ? null : <button type="button" class="btn sm" title={r.owned ? 'Use the one you own' : 'Put this on the design'} onClick={use}>Use</button>}
             {r.item === GENERIC && !r.owned ? null : <button type="button" class="btn sm ghost own" title={r.owned ? 'You no longer have it (it leaves the I own list)' : 'You have this one: it costs $0'} onClick={own}>{r.owned ? 'Not mine' : 'I own it'}</button>}
-            <button type="button" class={`btn icon sm ghost lockbtn${r.locked ? ' on' : ''}`} aria-pressed={r.locked} aria-label={r.locked ? `Release ${r.name}` : `Use ${r.name} for sure`}
-              title={r.locked ? 'Used for sure: Discover and Suggest keep this. Click to release.' : 'Use this one for sure (owned or not, in use or not)'} onClick={lock}><Icon name="lock" /></button>
+            {keepTreeOn()   // R386 C4: Keep and Require live in Discover > Keep (Equipment branch); a locked row only shows its padlock
+              ? (r.locked ? <span class="lockbtn on static" role="img" aria-label={`${r.name} is kept or required`} title="Kept or required. Change it in Discover > Keep."><Icon name="lock" /></span> : null)
+              : <button type="button" class={`btn icon sm ghost lockbtn${r.locked ? ' on' : ''}`} aria-pressed={r.locked} aria-label={r.locked ? `Release ${r.name}` : `Use ${r.name} for sure`}
+                title={r.locked ? 'Used for sure: Discover and Suggest keep this. Click to release.' : 'Use this one for sure (owned or not, in use or not)'} onClick={lock}><Icon name="lock" /></button>}
           </span>
         </span>
       </span>
@@ -241,6 +244,7 @@ function KindBody({ store, units, cat }: { store: Store; units: 'in' | 'cm'; cat
   return (
     <div class="kb">
       {v.warnings.length ? <div class="catwarn" role="status" data-temp-warn>{v.warnings.map(w => <div>{w}</div>)}</div> : null}
+      {keepTreeOn() ? <div class="catnote" data-keephint="equipment"><Icon name="lock" /> To keep or require a product, use Discover &gt; Keep &gt; Equipment.</div> : null}
       {v.note ? <div class="catnote">{v.note}{v.roomLink ? <> <button type="button" class="linkbtn" onClick={() => gotoSection('constraints', 'home')}>Edit the room in Constraints</button></> : null}</div> : null}
       <Group title="I own" sum={v.owned.length ? `${v.owned.length} · ${ownSum(v.owned.length)}` : ownSum(0)} open={own} onToggle={() => setOwn(!own)}>
         {v.owned.map(r => <Row r={r} store={store} cat={cat} />)}
