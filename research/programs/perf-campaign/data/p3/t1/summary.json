@@ -1,0 +1,233 @@
+{
+ "item": "t1",
+ "sha": "5acb581ca86d8c84a918deb34aa827f07f884288",
+ "fails": [],
+ "scenes": {
+  "bench-stress": {
+   "reps": 6,
+   "stats": {
+    "cpuP50": {
+     "level": 35.117,
+     "varMean": 30.8,
+     "delta": {
+      "n": 6,
+      "mean": -4.317,
+      "half": 9.739,
+      "lo": -14.056,
+      "hi": 5.422
+     },
+     "pct": -12.293,
+     "aa": {
+      "n": 6,
+      "mean": -1.05,
+      "half": 10.409,
+      "lo": -11.459,
+      "hi": 9.359
+     },
+     "resolution": 10.409,
+     "verdict": "unresolved"
+    },
+    "gpuP50": {
+     "level": 42.031,
+     "varMean": 39.466,
+     "delta": {
+      "n": 6,
+      "mean": -2.565,
+      "half": 5.157,
+      "lo": -7.722,
+      "hi": 2.593
+     },
+     "pct": -6.103,
+     "aa": {
+      "n": 6,
+      "mean": -0.932,
+      "half": 5.43,
+      "lo": -6.362,
+      "hi": 4.498
+     },
+     "resolution": 5.43,
+     "verdict": "unresolved"
+    },
+    "gpuP95": {
+     "level": 60.165,
+     "varMean": 52.006,
+     "delta": {
+      "n": 6,
+      "mean": -8.159,
+      "half": 16.301,
+      "lo": -24.46,
+      "hi": 8.142
+     },
+     "pct": -13.561,
+     "aa": {
+      "n": 6,
+      "mean": -5.181,
+      "half": 20.59,
+      "lo": -25.771,
+      "hi": 15.409
+     },
+     "resolution": 20.59,
+     "verdict": "unresolved"
+    }
+   },
+   "callsEqualAA": true,
+   "busyMax": 34
+  },
+  "betta-bowl": {
+   "reps": 6,
+   "stats": {
+    "cpuP50": {
+     "level": 1.767,
+     "varMean": 1.783,
+     "delta": {
+      "n": 6,
+      "mean": 0.017,
+      "half": 0.214,
+      "lo": -0.198,
+      "hi": 0.231
+     },
+     "pct": 0.962,
+     "aa": {
+      "n": 6,
+      "mean": 0.05,
+      "half": 0.272,
+      "lo": -0.222,
+      "hi": 0.322
+     },
+     "resolution": 0.272,
+     "verdict": "unresolved"
+    },
+    "gpuP50": {
+     "level": 12.732,
+     "varMean": 13.214,
+     "delta": {
+      "n": 6,
+      "mean": 0.482,
+      "half": 3.092,
+      "lo": -2.61,
+      "hi": 3.574
+     },
+     "pct": 3.786,
+     "aa": {
+      "n": 6,
+      "mean": -0.263,
+      "half": 2.907,
+      "lo": -3.171,
+      "hi": 2.644
+     },
+     "resolution": 2.907,
+     "verdict": "unresolved"
+    },
+    "gpuP95": {
+     "level": 16.022,
+     "varMean": 16.062,
+     "delta": {
+      "n": 6,
+      "mean": 0.04,
+      "half": 0.738,
+      "lo": -0.698,
+      "hi": 0.778
+     },
+     "pct": 0.25,
+     "aa": {
+      "n": 6,
+      "mean": -0.207,
+      "half": 0.306,
+      "lo": -0.513,
+      "hi": 0.099
+     },
+     "resolution": 0.306,
+     "verdict": "unresolved"
+    }
+   },
+   "callsEqualAA": true,
+   "busyMax": 34
+  },
+  "fig1": {
+   "reps": 6,
+   "stats": {
+    "cpuP50": {
+     "note": "insufficient data"
+    },
+    "gpuP50": {
+     "note": "insufficient data"
+    },
+    "gpuP95": {
+     "note": "insufficient data"
+    }
+   },
+   "callsEqualAA": true,
+   "busyMax": 43
+  },
+  "photo-60t": {
+   "reps": 6,
+   "stats": {
+    "cpuP50": {
+     "level": 4.45,
+     "varMean": 4.133,
+     "delta": {
+      "n": 6,
+      "mean": -0.317,
+      "half": 0.859,
+      "lo": -1.176,
+      "hi": 0.542
+     },
+     "pct": -7.124,
+     "aa": {
+      "n": 6,
+      "mean": 0.333,
+      "half": 2.246,
+      "lo": -1.913,
+      "hi": 2.579
+     },
+     "resolution": 2.246,
+     "verdict": "unresolved"
+    },
+    "gpuP50": {
+     "level": 24.118,
+     "varMean": 24.076,
+     "delta": {
+      "n": 6,
+      "mean": -0.042,
+      "half": 0.113,
+      "lo": -0.155,
+      "hi": 0.07
+     },
+     "pct": -0.174,
+     "aa": {
+      "n": 6,
+      "mean": -0.051,
+      "half": 0.1,
+      "lo": -0.151,
+      "hi": 0.05
+     },
+     "resolution": 0.1,
+     "verdict": "unresolved"
+    },
+    "gpuP95": {
+     "level": 25.209,
+     "varMean": 25.642,
+     "delta": {
+      "n": 6,
+      "mean": 0.433,
+      "half": 0.736,
+      "lo": -0.302,
+      "hi": 1.169
+     },
+     "pct": 1.718,
+     "aa": {
+      "n": 6,
+      "mean": -0.32,
+      "half": 0.473,
+      "lo": -0.793,
+      "hi": 0.152
+     },
+     "resolution": 0.473,
+     "verdict": "unresolved"
+    }
+   },
+   "callsEqualAA": true,
+   "busyMax": 52
+  }
+ }
+}
