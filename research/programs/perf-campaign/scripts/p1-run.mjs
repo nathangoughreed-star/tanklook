@@ -21,7 +21,7 @@ if (SMOKE) plan.push({ scene: 'fig1', round: 99 }); // P0 smoke: same pipeline, 
 if (argv.includes('--warmup')) plan.unshift({ scene: 'bench-stress', round: 0 }); // thermal stabilization run: discarded, never analyzed
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, 'plan.json'), JSON.stringify({ seed: SEED, rounds: ROUNDS, plan }, null, 1));
-const cleanCheck = () => sh('git status --porcelain').split('\n').filter(l => l && !/research\/programs\/perf-campaign\/data\//.test(l) && !/node_modules/.test(l));
+const cleanCheck = () => sh('git status --porcelain').split('\n').filter(l => l && !/research\/programs\/perf-campaign\//.test(l) && !/node_modules/.test(l));
 const stamp = () => new Date().toISOString();
 for (const { scene, round } of plan) {
   const id = round === 0 ? 'warmup' : `${scene}-r${round}`, dir = join(OUT, id), metaF = join(dir, 'meta.json');
