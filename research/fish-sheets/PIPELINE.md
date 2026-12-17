@@ -58,6 +58,7 @@ One runbook, start to finish. Entry point for every fish chat. Written 2026-11-2
 - Gate: the filler runs without error; warnings about "long" / "thin" are only warnings. Commit the prompts.
 
 ## 5. Sheets (Nathan)
+- **Many chats at once (2026-12-17): `scripts/sheet_batch.py`, see `BATCH.md`** (feeder window, code-identified filing, auto-build to a status table) for the female / albino / form looks and any missing base model. The rules below are for `sheet-queue.py`.
 - `python scripts/sheet-queue.py --all` from the shared folder, one copy only. Per fish he clears the box, pastes, Enter, downloads.
   Files `sheet.webp` + `sheet.json`. Redo one: `python scripts/sheet-queue.py <folder> --redo`.
 - **Guard against a mis-filed sheet (b7, 2026-11-25):** the queue files the FIRST new image in Downloads, whichever ChatGPT chat made it.
