@@ -2,6 +2,7 @@
 // "clean visuals with minimal words organized into tabs", a fix button each or fix all, and a confirm screen saying what it will do and what it costs).
 // It reads ChecksModel.system (scene/issues). Habitat and Notes stay beside it until the cut-over step.
 import { useMemo, useState } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
 import type { ChecksModel } from './logic/checks';
 import { systemView, shortOf, consequenceOf, sumConsequences, combinePlans, fixesOfIssues, type AreaView } from './logic/systemEval';
 import type { FixPlan } from './logic/noteFixes';
@@ -18,26 +19,35 @@ const WORD = { red: 'Red', yellow: 'Yellow', grey: 'Tip' } as const;
 const usd = (v: number) => `${v < 0 ? '-' : '+'}$${Math.abs(Math.round(v)).toLocaleString('en-US')}`;
 const mins = (v: number) => `${v < 0 ? '-' : '+'}${Math.abs(Math.round(v))} min/week`;
 
-export interface SystemHost { S: TankSetup; P: UserProfile; active: number; onFix: (p: FixPlan) => void; /** R386: with the Keep tree on, Fix all judges each plan on its own and names the ones a kept item blocks */ onFixMany?: (ps: FixPlan[]) => void; onClose: () => void }
+export interface SystemHost { S: TankSetup; P: UserProfile; active: number; onFix: (p: FixPlan) => void; /** R386: with the Keep tree on, Fix all judges each plan on its own and names the ones a kept item blocks */ onFixMany?: (ps: FixPlan[], release?: ReadonlyMap<FixPlan, readonly string[]>) => void; /** R386 C3: why a plan is blocked by a keep right now (with `release` already released); undefined = allowed */ judge?: (p: FixPlan, release: readonly string[]) => { words: string; names: string[]; targets: string[] } | undefined; /** R386 C3: the Keep card, shown in the confirm so a kept item can be released without leaving it */ renderKeep?: (open: boolean, onOpen: (open: boolean) => void, onChange: () => void) => ComponentChildren; onClose: () => void }
 
 function Confirm({ plans, host, title, onNo }: { plans: FixPlan[]; host: SystemHost; title: string; onNo: () => void }) {
-  const [on, setOn] = useState<boolean[]>(() => plans.map(() => true));
+  /** R386 C3: the keeps each plan has been told to release (Release X, then checked again); a plan a keep blocks starts unticked */
+  const [rel, setRel] = useState<string[][]>(() => plans.map(() => [])), [relNames, setRelNames] = useState<string[][]>(() => plans.map(() => []));
+  const [kOpen, setKOpen] = useState(false), [ver, setVer] = useState(0);
+  const block = useMemo(() => plans.map((p, n) => host.judge?.(p, rel[n])), [plans, rel, ver]);
+  const [on, setOn] = useState<boolean[]>(() => plans.map(p => !host.judge?.(p, [])));
   const cons = useMemo(() => plans.map(p => consequenceOf(host.S, p, host.P, host.active)), [plans]);
-  const chosen = plans.filter((_, n) => on[n]), total = sumConsequences(cons.filter((_, n) => on[n]));
-  const go = () => { if (!chosen.length) return; if (host.onFixMany) host.onFixMany(chosen); else host.onFix(chosen.length === 1 ? chosen[0] : combinePlans(chosen)); onNo(); };
+  const okAt = (n: number) => on[n] && !block[n];
+  const chosen = plans.filter((_, n) => okAt(n)), total = sumConsequences(cons.filter((_, n) => okAt(n)));
+  const release = () => { const m = new Map<FixPlan, readonly string[]>(); plans.forEach((p, n) => { if (okAt(n) && rel[n].length) m.set(p, rel[n]); }); return m; };
+  const go = () => { if (!chosen.length) return; if (host.onFixMany) host.onFixMany(chosen, release()); else host.onFix(chosen.length === 1 ? chosen[0] : combinePlans(chosen)); onNo(); };
   return (
     <div class="sysconfirm" role="alertdialog" aria-label={title} data-confirm>
       <div class="sysconfirm-card">
         <h3>{title}</h3>
         <div class="cap">What it will do</div>
         <ul class="sysdo">{plans.map((p, n) => (
-          <li>{plans.length > 1 ? <label><input type="checkbox" checked={on[n]} onChange={() => setOn(on.map((v, k) => k === n ? !v : v))} /> <b>{p.label}</b></label> : <b>{p.label}</b>}
+          <li>{plans.length > 1 ? <label><input type="checkbox" checked={okAt(n)} disabled={!!block[n]} onChange={() => setOn(on.map((v, k) => k === n ? !v : v))} /> <b>{p.label}</b></label> : <b>{p.label}</b>}
             <div class="hint">{p.describe}</div>
+            {block[n] ? <div class="hint warn" role="alert" data-blocked>Not possible: {block[n]!.words}.{block[n]!.targets.length ? <> <button type="button" class="btn sm" data-release onClick={() => { setRel(rel.map((r, k) => k === n ? [...new Set([...r, ...block[n]!.targets])] : r)); setRelNames(relNames.map((r, k) => k === n ? [...new Set([...r, ...block[n]!.names])] : r)); setOn(on.map((v, k) => k === n ? true : v)); }}>Release {block[n]!.names.join(' and ')}, then check again</button></> : null}</div>
+              : rel[n].length ? <div class="hint" data-releasing>Releases {relNames[n].join(' and ')} when you confirm; undo puts it back.</div> : null}
             {cons[n].known ? <div class="hint sysc">{usd(cons[n].setup)} to buy · {usd(cons[n].upkeep)}/month · {mins(cons[n].minutes)}</div> : null}</li>
         ))}</ul>
         <div class="cap">What it costs you</div>
         <div class="systotal" data-total>{total.known ? <><b>{usd(total.setup)}</b> to buy · <b>{usd(total.upkeep)}</b>/month · <b>{mins(total.minutes)}</b></> : 'The cost could not be worked out.'}</div>
         <div class="hint">Prices are our guesses; you can enter your own in the Cost screen. It is one undo step.</div>
+        {host.renderKeep ? host.renderKeep(kOpen, setKOpen, () => setVer(v => v + 1)) : null}
         <div class="sysbtns"><button type="button" class="btn" onClick={onNo}>Cancel</button><button type="button" class="btn primary" data-confirm-go disabled={!chosen.length} onClick={go}>Confirm{chosen.length > 1 ? ` (${chosen.length})` : ''}</button></div>
       </div>
     </div>

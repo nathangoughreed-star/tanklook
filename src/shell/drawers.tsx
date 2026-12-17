@@ -108,8 +108,9 @@ function LowerIt({ v }: { v: CostView }) {
   );
 }
 /** R136: what Apply on the bundle card does, one line per swapped part; nothing changes until Apply is pressed in the confirm. */
-export interface BundleApply { plan: (id: string) => ApplyPlan | undefined; apply: (p: ApplyPlan) => void }
-function ApplyConfirm({ plan, onYes, onNo }: { plan: ApplyPlan; onYes: () => void; onNo: () => void }) {
+export interface BundleApply { plan: (id: string) => ApplyPlan | undefined; apply: (p: ApplyPlan) => void; /** R386 (`?keeptree`): why the bundle cannot be applied now (a kept item it may not change), and every keep it clears by tree name */ blocked?: (p: ApplyPlan) => string | undefined; clears?: (p: ApplyPlan) => string[] }
+function ApplyConfirm({ plan, onYes, onNo, bundle }: { plan: ApplyPlan; onYes: () => void; onNo: () => void; bundle?: BundleApply }) {
+  const blocked = bundle?.blocked?.(plan), clears = bundle?.clears?.(plan), loses = clears ?? plan.loses;
   return (
     <div class="scrim" onClick={e => { if (e.target === e.currentTarget) onNo(); }}>
       <div class="dlg" role="dialog" aria-modal="true" aria-label="Apply this bundle" data-applybundle={plan.deal.id}>
@@ -119,9 +120,10 @@ function ApplyConfirm({ plan, onYes, onNo }: { plan: ApplyPlan; onYes: () => voi
           <div class="cap">Swapped into your build</div>
           <ul class="dlist">{plan.lines.map(l => <li>{l}</li>)}</ul>
           {plan.worse.length ? <><div class="cap">Also worse for this build</div><ul class="dlist">{plan.worse.map(l => <li>{l}</li>)}</ul></> : null}
-          {plan.loses.length ? <><div class="cap">What you lose</div><ul class="dlist">{plan.loses.map(l => <li>{l}</li>)}</ul></> : null}
+          {loses.length ? <><div class="cap">{clears ? 'Keeps it clears' : 'What you lose'}</div><ul class="dlist">{loses.map(l => <li>{l}</li>)}</ul></> : null}
+          {blocked ? <div class="hint warn" role="alert" data-applyblocked>This bundle cannot be applied: {blocked}. A bundle never changes what you kept, other than the light, filter and heater it replaces. Release that in Keep (Discover), then apply it again.</div> : null}
           <div class="hint">The bundle's parts are held like a kit start (unlock one to change it), and Cost and time prices the bundle. Undo puts your parts back. Your animals, plants and hardscape do not change.</div>
-          <div class="dacts"><button type="button" class="btn" data-applycancel onClick={onNo}>Cancel</button><button type="button" class="btn primary" data-applyyes onClick={onYes}>Apply</button></div>
+          <div class="dacts"><button type="button" class="btn" data-applycancel onClick={onNo}>Cancel</button><button type="button" class="btn primary" data-applyyes disabled={!!blocked} onClick={onYes}>Apply</button></div>
         </div>
       </div>
     </div>
@@ -206,7 +208,7 @@ function Cost({ v, bundle, onBuy, onPrice, onShow }: { v: CostView | null; bundl
       ) : null}
       {v.planting ? <Planting v={v.planting} onBuy={onBuy} onShow={onShow} /> : null}
       <Prices v={v.prices} onPrice={onPrice} />
-      {ask && bundle ? <ApplyConfirm plan={ask} onNo={() => setAsk(null)} onYes={() => { bundle.apply(ask); setAsk(null); }} /> : null}
+      {ask && bundle ? <ApplyConfirm plan={ask} bundle={bundle} onNo={() => setAsk(null)} onYes={() => { bundle.apply(ask); setAsk(null); }} /> : null}
       {v.gearSales ? <div class="hint">{v.gearSales.n === 1 ? '1 gear sale fits' : `${v.gearSales.n} gear sales fit`} this tank{v.gearSales.first ? `, such as ${v.gearSales.first.title} (${v.gearSales.first.off}% off)` : ''}: see On sale now in Equipment.</div> : null}
       {v.bundleNote ? <div class="hint" data-bundle>{v.bundleNote}</div> : null}
       {v.notChosen ? <div class="hint warn" data-notchosen>{v.notChosen}. The price above leaves {v.notChosen.includes(' and ') ? 'them' : 'it'} out.</div> : null}
